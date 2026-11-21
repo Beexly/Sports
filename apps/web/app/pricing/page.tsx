@@ -8,6 +8,8 @@ import {
 } from "@/lib/packages/catalog";
 import { verifiedLedger, formatWlp, formatUnits } from "@/lib/ledger/verified-ledger-view";
 import { sanitizePlainFootballText } from "@/lib/writeups/coach-writeup-engine";
+import { isTerminalV2PricingEnabled } from "@/lib/pricing/terminal-v2-tiers";
+import { TerminalV2PricingView } from "@/components/pricing/terminal-v2-pricing-view";
 
 export const metadata: Metadata = {
   title: { absolute: "Pricing & Plans | Galaxy Sports Edge" },
@@ -24,6 +26,17 @@ function formatPackPrice(pkg: PickPackageOffering): string {
 }
 
 export default async function PricingPage(): Promise<JSX.Element> {
+  if (isTerminalV2PricingEnabled()) {
+    return (
+      <div className="relative min-h-screen w-full bg-[#08090C] text-[#EDE8E0]">
+        <Nav />
+        <main id="main-content">
+          <TerminalV2PricingView />
+        </main>
+        <Footer />
+      </div>
+    );
+  }
   return (
     <div className="relative min-h-screen w-full bg-[#08090C] text-[#EDE8E0]">
       <Nav />

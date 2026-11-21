@@ -81,6 +81,15 @@ const CALCULATORS = [
     accentBar: "bg-mineral",
     accentText: "text-ultraviolet-glow",
   },
+  {
+    title: "SGP Hidden-Vig Calculator",
+    href: "/tools/sgp-hidden-vig-calculator",
+    body: "Compute classical Frechet-Hoeffding bounds and the hidden hold percentage inside any same-game parlay quote.",
+    when: "Before building a multi-leg SGP: check how much extra margin the book tucked into correlation.",
+    formula: "FH = [max(0, Σpᵢ − (k−1)), min(pᵢ)]",
+    accentBar: "bg-plasma",
+    accentText: "text-plasma-glow",
+  },
 ] as const;
 
 const PRINCIPLES = [
