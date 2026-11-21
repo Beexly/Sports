@@ -639,3 +639,26 @@ WATCH 1, CONTEXT-ONLY 1, INVENTORIED 83. Material items:
 RoundtableSN personnel-adjusted defensive EPA table,
 abhigyanbuilds 7-repo AI curriculum, sfdata9ers and
 RoundtableSN EPA tables. Running corpus total: 13,318 records.
+
+## Delta 2026-11-21 X Analytics AM (landed 2026-11-21)
+
+Source: AGENTS.md section 21 (staging section-21.md in the
+gse-advanced-metrics-benchmark-sweep goal), from the Nov 21 AM
+run: about 215 posts after watermark 2123793594863734876
+through 9:08 AM CT Nov 21, across 21 accounts; new watermark
+2124155913757978954. Delta file
+delta-2026-11-21-x-analytics-am.jsonl: 70 records (6 dossier +
+64 inventoried; 20 ID-keyed + 50 slug-keyed), all verdicts
+INVENTORIED (analytics lane is neutral inventory), 60,468
+bytes. Duplicates skipped: 9, all already recorded in the
+x-for-you lane Nov 20 deltas. Skipped with reasons: GridironInfo_
+sacks and interceptions odds, FantasyPtsData favorites and
+Allen line notes, PFF betting links (the rest of the PFF bullet
+converted as a coverage record), one out-of-window matchup
+card. Section split: genuinely new 8, different-angle 13,
+keyword searches 6, per-account inventory 43. Material items:
+hawkblogger Badass Rating (formula printed), SumerSight From
+Pressure to Sack family, sfdata9ers ball placement set,
+Dynatyze Playoff SOS Weeks 15-17 by position with public
+endpoint, RoundtableSN turnover-worthy throw rate. Running
+corpus total: 13,388 records.
