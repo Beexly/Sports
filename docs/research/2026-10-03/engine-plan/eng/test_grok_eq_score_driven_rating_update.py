@@ -1,22 +1,23 @@
-import unittest
+import pytest
 from grok_eq_score_driven_rating_update import score_driven_rating_update
 
-class TestScoreDrivenRatingUpdate(unittest.TestCase):
-    def test_basic_update(self):
-        self.assertAlmostEqual(score_driven_rating_update(1500.0, 32.0, 0.5), 1516.0)
+def test_positive_score():
+    assert score_driven_rating_update(1500, 1.0, 16) == 1516
 
-    def test_negative_score(self):
-        self.assertAlmostEqual(score_driven_rating_update(1600.0, 16.0, -1.0), 1584.0)
+def test_negative_score():
+    assert score_driven_rating_update(1500, -0.5, 16) == 1492
 
-    def test_fail_closed_non_numeric(self):
-        self.assertIsNone(score_driven_rating_update("bad", 16.0, 0.1))
+def test_zero_score():
+    assert score_driven_rating_update(1500, 0, 16) == 1500
 
-    def test_fail_closed_inf(self):
-        self.assertIsNone(score_driven_rating_update(1500.0, float("inf"), 0.1))
+def test_fail_closed_negative_rating():
+    with pytest.raises(ValueError):
+        score_driven_rating_update(-10, 1.0)
 
-    def test_fail_closed_nonpositive_K(self):
-        self.assertIsNone(score_driven_rating_update(1500.0, 0.0, 0.1))
-        self.assertIsNone(score_driven_rating_update(1500.0, -1.0, 0.1))
+def test_fail_closed_k_factor():
+    with pytest.raises(ValueError):
+        score_driven_rating_update(1500, 1.0, k_factor=0)
 
-if __name__ == "__main__":
-    unittest.main()
+def test_fail_closed_type():
+    with pytest.raises(TypeError):
+        score_driven_rating_update("1500", 1.0)
