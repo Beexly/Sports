@@ -147,6 +147,44 @@ export function buildProofOpenApiSpec(opts: BuildProofOpenApiOptions = {}) {
           },
         },
       },
+      "/api/proof/ots/{digestHex}": {
+        get: {
+          operationId: "getProofOtsAnchor",
+          summary: "OpenTimestamps (.ots) commitment artifact for a 64-hex SHA-256 digest.",
+          description:
+            "Returns a deterministic upgradeable .ots commitment file for the supplied 64-character SHA-256 Merkle root or receipt hash, or JSON metadata reporting calendar-pending vs bitcoin-attested status when format=json is requested.",
+          parameters: [
+            {
+              name: "digestHex",
+              in: "path",
+              required: true,
+              description: "A 64-character lowercase or uppercase hexadecimal SHA-256 digest.",
+              schema: { type: "string", pattern: "^[0-9a-fA-F]{64}$" },
+            },
+            {
+              name: "format",
+              in: "query",
+              required: false,
+              description: "Return raw .ots bytes ('ots', default) or structured JSON status ('json').",
+              schema: { type: "string", enum: ["ots", "json"], default: "ots" },
+            },
+          ],
+          responses: {
+            "200": {
+              description: "Binary .ots commitment or JSON inspection metadata.",
+              content: {
+                "application/vnd.opentimestamps.ots": {
+                  schema: { type: "string", format: "binary" },
+                },
+                "application/json": {
+                  schema: { type: "object" },
+                },
+              },
+            },
+            "400": { description: "Missing or malformed 64-hex SHA-256 digest." },
+          },
+        },
+      },
       "/api/verify": {
         get: {
           operationId: "verifyReceipt",

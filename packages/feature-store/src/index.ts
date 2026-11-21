@@ -37,3 +37,9 @@ export {
   type MaterializePlanInput,
   type MaterializePlan,
 } from "./feast-arch.js";
+export {
+  admitAsOfWeatherFeatureWrites,
+  type WeatherUpstreamSource,
+  type AsOfWeatherObservationInput,
+  type WeatherPitAdmissionResult,
+} from "./weather-pit-bridge.js";

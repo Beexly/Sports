@@ -6131,3 +6131,62 @@ export {
   type PhiloxKey,
   type PhiloxWords,
 } from "./fabric/index.js";
+
+// OpenTimestamps (.ots) detached commitment proofs (trustless time serialization)
+export {
+  HEADER_MAGIC as OTS_HEADER_MAGIC,
+  MAJOR_VERSION as OTS_MAJOR_VERSION,
+  TAG_SHA256 as OTS_TAG_SHA256,
+  TAG_APPEND as OTS_TAG_APPEND,
+  TAG_PREPEND as OTS_TAG_PREPEND,
+  TAG_ATTESTATION as OTS_TAG_ATTESTATION,
+  TAG_CONTINUE as OTS_TAG_CONTINUE,
+  PENDING_ATTESTATION_TAG as OTS_PENDING_ATTESTATION_TAG,
+  BITCOIN_ATTESTATION_TAG as OTS_BITCOIN_ATTESTATION_TAG,
+  DEFAULT_CALENDARS as OTS_DEFAULT_CALENDARS,
+  ByteReader as OtsByteReader,
+  bytesEqual as otsBytesEqual,
+  hexToBytes as otsHexToBytes,
+  bytesToHex as otsBytesToHex,
+  emptyNode as otsEmptyNode,
+  serializeTimestampNode,
+  deserializeTimestampNode,
+  buildDetachedOts,
+  serializeDetached,
+  deserializeDetached,
+  submitToCalendars,
+  isBitcoinAttested,
+  otsStatus,
+  type Attestation as OtsAttestation,
+  type Op as OtsOp,
+  type TimestampNode as OtsTimestampNode,
+  type DetachedOts,
+} from "./ots-anchor.js";
+
+// Also expose standard short names for ots-proof helpers and tests
+export {
+  HEADER_MAGIC,
+  MAJOR_VERSION,
+  TAG_SHA256,
+  TAG_APPEND,
+  TAG_PREPEND,
+  TAG_ATTESTATION,
+  TAG_CONTINUE,
+  PENDING_ATTESTATION_TAG,
+  BITCOIN_ATTESTATION_TAG,
+  DEFAULT_CALENDARS,
+  ByteReader,
+  bytesEqual,
+  hexToBytes,
+  bytesToHex,
+  emptyNode,
+} from "./ots-anchor.js";
+
+// 32-team roof-posture stadium registry composing STADIUM_COORDINATES + Weather Edge
+export {
+  NFL_STADIUM_VENUE_REGISTRY,
+  normalizeNflTeamAbbr,
+  resolveAsOfStadiumSite,
+  type RoofPosture,
+  type NflStadiumVenueSpec,
+} from "./edge-lab/stadium-registry.js";

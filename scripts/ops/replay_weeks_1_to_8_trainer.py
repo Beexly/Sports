@@ -142,7 +142,12 @@ def _beta_update(alpha, beta, wins, n):
     return alpha + float(wins), beta + float(n - wins)
 
 
-def run(epochs: int, pbp_path: str | None, out_dir: Path) -> dict:
+def run(
+    epochs: int,
+    pbp_path: str | None,
+    out_dir: Path,
+    priors_out_path: Path | None = None,
+) -> dict:
     raw, used_path = _load_pbp(pbp_path)
     df = _clean(raw)
     weeks = sorted(df["week"].unique().tolist())
@@ -248,18 +253,26 @@ def run(epochs: int, pbp_path: str | None, out_dir: Path) -> dict:
         for t in teams
     }
 
+    has_week8 = 8 in weeks
+    week8_status = "PRESENT_REAL_NFLVERSE_PBP" if has_week8 else "ABSENT_FROM_SOURCE_PARQUET"
+    week8_note = (
+        "Real nflverse Week 8 play-by-play is present in the source parquet."
+        if has_week8
+        else (
+            "Week 8 play-by-play is not present in the source parquet. This run does NOT "
+            "fabricate week-8 rows; the replay covers the weeks that exist and the gap is "
+            "reported. Supply --week8-rows to extend coverage once real week-8 PBP lands."
+        )
+    )
+
     out = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "seed": SEED,
         "source_parquet": used_path,
         "plays_loaded": n_plays,
         "weeks_available": [int(x) for x in weeks],
-        "week8_status": "ABSENT_FROM_SOURCE_PARQUET",
-        "week8_note": (
-            "Week 8 play-by-play is not present in the source parquet. This run does NOT "
-            "fabricate week-8 rows; the replay covers the weeks that exist and the gap is "
-            "reported. Supply --week8-rows to extend coverage once real week-8 PBP lands."
-        ),
+        "week8_status": week8_status,
+        "week8_note": week8_note,
         "features": FEATURES,
         "epochs": epoch_rows,
         "secondary_epa_rmse_last_week": epa_rmse,
@@ -273,7 +286,7 @@ def run(epochs: int, pbp_path: str | None, out_dir: Path) -> dict:
     }
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    priors_path = ROOT / "data" / "engine" / "team_priors_weeks_1_to_8_trained.json"
+    priors_path = priors_out_path or (ROOT / "data" / "engine" / "team_priors_weeks_1_to_8_trained.json")
     priors_path.parent.mkdir(parents=True, exist_ok=True)
     priors_path.write_text(json.dumps(out, indent=1), encoding="utf-8")
 
@@ -283,18 +296,30 @@ def run(epochs: int, pbp_path: str | None, out_dir: Path) -> dict:
 
 def _write_report(out: dict, out_dir: Path) -> Path:
     p = out_dir / "WEEKS-1-TO-8-CONTINUOUS-SIMULATION-REPLAY-AUDIT.md"
+    has_week8 = out.get("week8_status") == "PRESENT_REAL_NFLVERSE_PBP"
+    coverage_lines = (
+        [
+            "Real nflverse play-by-play rows are loaded directly from the source parquet",
+            f"covering weeks {out['weeks_available']} with zero synthetic fabrication.",
+        ]
+        if has_week8
+        else [
+            "Week 8 play-by-play is **not** in the source parquet. This run does not fabricate",
+            "week-8 rows -- the replay covers weeks 1-7 and the gap is reported rather than",
+            "papered over. Extend with `--week8-rows` once real week-8 PBP is on disk.",
+        ]
+    )
     lines = [
-        "# Weeks 1–8 Continuous Simulation Replay Audit",
+        "# Weeks 1-8 Continuous Simulation Replay Audit",
         "",
-        f"Generated: {out['generated_at_utc']} · seed `{out['seed']}`",
+        f"Generated: {out['generated_at_utc']} | seed `{out['seed']}`",
         f"Source: `{out['source_parquet']}` ({out['plays_loaded']:,} plays)",
         f"Weeks available: {out['weeks_available']}",
+        f"Week 8 status: `{out['week8_status']}`",
         "",
-        "## Coverage caveat",
+        "## Coverage note",
         "",
-        "Week 8 play-by-play is **not** in the source parquet. This run does not fabricate",
-        "week-8 rows — the replay covers weeks 1–7 and the gap is reported rather than",
-        "papered over. Extend with `--week8-rows` once real week-8 PBP is on disk.",
+        *coverage_lines,
         "",
         "## Epoch-by-epoch calibration (P(pass), expanding window)",
         "",
@@ -308,7 +333,7 @@ def _write_report(out: dict, out_dir: Path) -> Path:
         )
     lines += [
         "",
-        f"Secondary — EPA ridge RMSE on the final held-out week: "
+        f"Secondary -- EPA ridge RMSE on the final held-out week: "
         f"`{out['secondary_epa_rmse_last_week']}`",
         "",
         "## Determinism",

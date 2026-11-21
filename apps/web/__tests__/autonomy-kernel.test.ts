@@ -330,6 +330,44 @@ describe("autonomy operating kernel", () => {
       );
     });
   });
+
+  describe("structural storefront, Stage 0 roster, and epistemic drift monitors", () => {
+    it("routes QUARANTINE_SETTLED_STOREFRONT_PACK (P0), REFRESH_STAGE0_ROSTER_ASOF (P1), and REVIEW_EPISTEMIC_CALIBRATION_DRIFT (P2) strictly to ownerQueue", () => {
+      const plan = planAutonomyCycle(
+        baseObs({
+          pregameCadence: { stage0RosterAgeDays: 5 },
+          storefrontAndCloud: {
+            whopApiKeyPresent: true,
+            whopPaidCheckoutGapCount: 0,
+            settledPackStillForSaleCount: 1,
+            aiGatewayKeyPresent: true,
+            nousFreePromoExpiringOrExpired: false,
+            cloudOrCronDriftDetected: false,
+            cloudDriftDetail: null,
+            imminentFilingDeadlines: [],
+          },
+          epistemicCalibrationDriftDetected: true,
+          epistemicCalibrationDriftDetail: "wave44 placebo p=0.06786 on n=149",
+        }),
+      );
+      expect(plan.severity).toBe("P0");
+      for (const kind of [
+        "QUARANTINE_SETTLED_STOREFRONT_PACK",
+        "REFRESH_STAGE0_ROSTER_ASOF",
+        "REVIEW_EPISTEMIC_CALIBRATION_DRIFT",
+      ] as const) {
+        const ownerAct = plan.ownerQueue.find((a) => a.kind === kind);
+        expect(ownerAct).toBeDefined();
+        expect(ownerAct!.requiresOwner).toBe(true);
+        expect(ownerAct!.autonomousSafe).toBe(false);
+        expect(plan.autonomousQueue.some((a) => a.kind === kind)).toBe(false);
+      }
+      expect(plan.introspection.contradictions.some((c) => c.includes("Settled FINAL pack"))).toBe(
+        true,
+      );
+      expect(plan.introspection.refuseDefaultHeld).toBe(true);
+    });
+  });
 });
 
 describe("settlement learning loop", () => {

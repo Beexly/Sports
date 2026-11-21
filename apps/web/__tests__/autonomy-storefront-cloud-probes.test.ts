@@ -3,6 +3,7 @@ import {
   planAutonomyCycle,
   type AutonomyObservation,
 } from "@/lib/autonomy/operating-kernel";
+import { LIVE_PACKAGE_CATALOG, type PickPackageOffering } from "@/lib/packages/catalog";
 import { probePregameCadenceObservation } from "@/lib/autonomy/pregame-cadence-probe";
 import { probeStorefrontAndCloudHealth } from "@/lib/autonomy/storefront-and-cloud-probe";
 
@@ -86,5 +87,33 @@ describe("pregame-cadence-probe and storefront-and-cloud-probe (pure)", () => {
       expect(act.autonomousSafe).toBe(false);
     }
     expect(plan.introspection.refuseDefaultHeld).toBe(true);
+  });
+
+  it("reports settledPackStillForSaleCount=0 on LIVE_PACKAGE_CATALOG and detects unquarantined FINAL packs", () => {
+    const clean = probeStorefrontAndCloudHealth({
+      now: new Date("2026-11-21T12:00:00Z"),
+      env: {},
+      catalog: LIVE_PACKAGE_CATALOG,
+    });
+    expect(clean.settledPackStillForSaleCount).toBe(0);
+
+    const syntheticBadPack: PickPackageOffering = {
+      ...LIVE_PACKAGE_CATALOG[0]!,
+      slug: "synthetic-final-still-forsale",
+      badge: "FINAL - SETTLED TEST",
+      forSale: true,
+    };
+    const dirty = probeStorefrontAndCloudHealth({
+      now: new Date("2026-11-21T12:00:00Z"),
+      env: {},
+      catalog: [...LIVE_PACKAGE_CATALOG, syntheticBadPack],
+    });
+    expect(dirty.settledPackStillForSaleCount).toBe(1);
+
+    const plan = planAutonomyCycle(baseObs({ storefrontAndCloud: dirty }));
+    expect(plan.ownerQueue.some((a) => a.kind === "QUARANTINE_SETTLED_STOREFRONT_PACK")).toBe(true);
+    expect(plan.autonomousQueue.some((a) => a.kind === "QUARANTINE_SETTLED_STOREFRONT_PACK")).toBe(
+      false,
+    );
   });
 });

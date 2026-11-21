@@ -134,6 +134,11 @@ export function buildMachineProof(opts: BuildMachineProofOptions = {}): MachineP
       url: `${base}/api/proof/verification-spec.json`,
       description: "The trustless conformance spec: the exact hash-chain algorithm plus synthetic known-answer test vectors, so you can build your own verifier in any language and check us with zero trust in our code.",
     },
+    {
+      rel: "ots-anchor",
+      url: `${base}/api/proof/ots/<64-hex-sha256>`,
+      description: "OpenTimestamps (.ots) commitment file for any 64-hex SHA-256 Merkle root or receipt hash (add ?format=json for calendar-pending vs bitcoin-attested metadata).",
+    },
   ];
 
   const verifyMethod: readonly string[] = [

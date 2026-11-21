@@ -1,8 +1,8 @@
 {
- "generated_at_utc": "2026-11-16T04:08:35+00:00",
+ "generated_at_utc": "2026-11-21T13:54:35+00:00",
  "seed": 20261103,
- "source_parquet": "C:\\Users\\Garrett\\Sports-wt-triage\\intelligence\\coaching\\data\\play_by_play_2026.parquet",
- "plays_loaded": 13131,
+ "source_parquet": "C:\\Users\\Garrett\\Sports-worktrees\\overnight-goal-2026-11-21\\intelligence\\coaching\\data\\play_by_play_2026.parquet",
+ "plays_loaded": 18376,
  "weeks_available": [
   1,
   2,
@@ -10,10 +10,13 @@
   4,
   5,
   6,
-  7
+  7,
+  8,
+  9,
+  10
  ],
- "week8_status": "ABSENT_FROM_SOURCE_PARQUET",
- "week8_note": "Week 8 play-by-play is not present in the source parquet. This run does NOT fabricate week-8 rows; the replay covers the weeks that exist and the gap is reported. Supply --week8-rows to extend coverage once real week-8 PBP lands.",
+ "week8_status": "PRESENT_REAL_NFLVERSE_PBP",
+ "week8_note": "Real nflverse Week 8 play-by-play is present in the source parquet.",
  "features": [
   "down",
   "ydstogo",
@@ -25,251 +28,266 @@
  "epochs": [
   {
    "epoch": 1,
-   "plays_graded": 11224,
+   "plays_graded": 16469,
    "weeks_covered": [
     2,
     3,
     4,
     5,
     6,
-    7
+    7,
+    8,
+    9,
+    10
    ],
-   "brier_pass": 0.212546,
-   "logloss_pass": 0.614978,
-   "ece_pass": 0.031889,
-   "prior_alpha_sum": 7581.135,
-   "prior_beta_sum": 5549.865
+   "brier_pass": 0.21417,
+   "logloss_pass": 0.61979,
+   "ece_pass": 0.028574,
+   "prior_alpha_sum": 10538.3458,
+   "prior_beta_sum": 7837.6542
   },
   {
    "epoch": 2,
-   "plays_graded": 11224,
+   "plays_graded": 16469,
    "weeks_covered": [
     2,
     3,
     4,
     5,
     6,
-    7
+    7,
+    8,
+    9,
+    10
    ],
-   "brier_pass": 0.211736,
-   "logloss_pass": 0.612738,
-   "ece_pass": 0.024264,
-   "prior_alpha_sum": 7583.5675,
-   "prior_beta_sum": 5547.4325
+   "brier_pass": 0.213464,
+   "logloss_pass": 0.618023,
+   "ece_pass": 0.026517,
+   "prior_alpha_sum": 10540.6729,
+   "prior_beta_sum": 7835.3271
   },
   {
    "epoch": 3,
-   "plays_graded": 11224,
+   "plays_graded": 16469,
    "weeks_covered": [
     2,
     3,
     4,
     5,
     6,
-    7
+    7,
+    8,
+    9,
+    10
    ],
-   "brier_pass": 0.211735,
-   "logloss_pass": 0.612736,
-   "ece_pass": 0.024363,
-   "prior_alpha_sum": 7584.7837,
-   "prior_beta_sum": 5546.2163
+   "brier_pass": 0.213464,
+   "logloss_pass": 0.618022,
+   "ece_pass": 0.026487,
+   "prior_alpha_sum": 10541.8365,
+   "prior_beta_sum": 7834.1635
   },
   {
    "epoch": 4,
-   "plays_graded": 11224,
+   "plays_graded": 16469,
    "weeks_covered": [
     2,
     3,
     4,
     5,
     6,
-    7
+    7,
+    8,
+    9,
+    10
    ],
-   "brier_pass": 0.211735,
-   "logloss_pass": 0.612735,
-   "ece_pass": 0.024368,
-   "prior_alpha_sum": 7585.3919,
-   "prior_beta_sum": 5545.6081
+   "brier_pass": 0.213464,
+   "logloss_pass": 0.618022,
+   "ece_pass": 0.026489,
+   "prior_alpha_sum": 10542.4182,
+   "prior_beta_sum": 7833.5818
   },
   {
    "epoch": 5,
-   "plays_graded": 11224,
+   "plays_graded": 16469,
    "weeks_covered": [
     2,
     3,
     4,
     5,
     6,
-    7
+    7,
+    8,
+    9,
+    10
    ],
-   "brier_pass": 0.211734,
-   "logloss_pass": 0.612734,
-   "ece_pass": 0.024371,
-   "prior_alpha_sum": 7585.6959,
-   "prior_beta_sum": 5545.3041
+   "brier_pass": 0.213464,
+   "logloss_pass": 0.618022,
+   "ece_pass": 0.02643,
+   "prior_alpha_sum": 10542.7091,
+   "prior_beta_sum": 7833.2909
   }
  ],
- "secondary_epa_rmse_last_week": 1.376543,
+ "secondary_epa_rmse_last_week": 1.162574,
  "team_priors": {
   "ARI": {
-   "pass_rate_alpha": 295.9845,
-   "pass_rate_beta": 178.0155,
-   "pass_rate_posterior_mean": 0.62444
+   "pass_rate_alpha": 399.9837,
+   "pass_rate_beta": 234.0163,
+   "pass_rate_posterior_mean": 0.630889
   },
   "ATL": {
-   "pass_rate_alpha": 215.9975,
-   "pass_rate_beta": 199.0025,
-   "pass_rate_posterior_mean": 0.520476
+   "pass_rate_alpha": 316.9951,
+   "pass_rate_beta": 271.0049,
+   "pass_rate_posterior_mean": 0.539107
   },
   "BAL": {
-   "pass_rate_alpha": 217.9982,
-   "pass_rate_beta": 206.0018,
-   "pass_rate_posterior_mean": 0.514147
+   "pass_rate_alpha": 317.9953,
+   "pass_rate_beta": 273.0047,
+   "pass_rate_posterior_mean": 0.538063
   },
   "BUF": {
-   "pass_rate_alpha": 182.9973,
-   "pass_rate_beta": 168.0027,
-   "pass_rate_posterior_mean": 0.52136
+   "pass_rate_alpha": 275.0001,
+   "pass_rate_beta": 275.9999,
+   "pass_rate_posterior_mean": 0.499093
   },
   "CAR": {
-   "pass_rate_alpha": 248.9828,
-   "pass_rate_beta": 141.0172,
-   "pass_rate_posterior_mean": 0.638417
+   "pass_rate_alpha": 369.9836,
+   "pass_rate_beta": 216.0164,
+   "pass_rate_posterior_mean": 0.631371
   },
   "CHI": {
-   "pass_rate_alpha": 257.9976,
-   "pass_rate_beta": 239.0024,
-   "pass_rate_posterior_mean": 0.51911
+   "pass_rate_alpha": 330.9962,
+   "pass_rate_beta": 293.0038,
+   "pass_rate_posterior_mean": 0.530443
   },
   "CIN": {
-   "pass_rate_alpha": 228.9829,
-   "pass_rate_beta": 130.0171,
-   "pass_rate_posterior_mean": 0.637835
+   "pass_rate_alpha": 353.9815,
+   "pass_rate_beta": 192.0185,
+   "pass_rate_posterior_mean": 0.648318
   },
   "CLE": {
-   "pass_rate_alpha": 235.9913,
-   "pass_rate_beta": 178.0087,
-   "pass_rate_posterior_mean": 0.570027
+   "pass_rate_alpha": 363.9881,
+   "pass_rate_beta": 247.0119,
+   "pass_rate_posterior_mean": 0.595725
   },
   "DAL": {
-   "pass_rate_alpha": 279.983,
-   "pass_rate_beta": 160.017,
-   "pass_rate_posterior_mean": 0.636325
+   "pass_rate_alpha": 401.9859,
+   "pass_rate_beta": 254.0141,
+   "pass_rate_posterior_mean": 0.612783
   },
   "DEN": {
-   "pass_rate_alpha": 226.9903,
-   "pass_rate_beta": 166.0097,
-   "pass_rate_posterior_mean": 0.577584
+   "pass_rate_alpha": 297.9898,
+   "pass_rate_beta": 214.0102,
+   "pass_rate_posterior_mean": 0.582011
   },
   "DET": {
-   "pass_rate_alpha": 234.9882,
-   "pass_rate_beta": 160.0118,
-   "pass_rate_posterior_mean": 0.594907
+   "pass_rate_alpha": 326.9922,
+   "pass_rate_beta": 254.0078,
+   "pass_rate_posterior_mean": 0.562809
   },
   "GB": {
-   "pass_rate_alpha": 284.9782,
-   "pass_rate_beta": 137.0218,
-   "pass_rate_posterior_mean": 0.675304
+   "pass_rate_alpha": 394.9812,
+   "pass_rate_beta": 212.0188,
+   "pass_rate_posterior_mean": 0.65071
   },
   "HOU": {
-   "pass_rate_alpha": 258.9862,
-   "pass_rate_beta": 165.0138,
-   "pass_rate_posterior_mean": 0.610817
+   "pass_rate_alpha": 335.9863,
+   "pass_rate_beta": 215.0137,
+   "pass_rate_posterior_mean": 0.609776
   },
   "IND": {
-   "pass_rate_alpha": 257.9918,
-   "pass_rate_beta": 198.0082,
-   "pass_rate_posterior_mean": 0.565772
+   "pass_rate_alpha": 350.9927,
+   "pass_rate_beta": 277.0073,
+   "pass_rate_posterior_mean": 0.558906
   },
   "JAX": {
-   "pass_rate_alpha": 192.9944,
-   "pass_rate_beta": 161.0056,
-   "pass_rate_posterior_mean": 0.545182
+   "pass_rate_alpha": 273.9982,
+   "pass_rate_beta": 259.0018,
+   "pass_rate_posterior_mean": 0.514068
   },
   "KC": {
-   "pass_rate_alpha": 197.9924,
-   "pass_rate_beta": 155.0076,
-   "pass_rate_posterior_mean": 0.560885
+   "pass_rate_alpha": 309.9917,
+   "pass_rate_beta": 237.0083,
+   "pass_rate_posterior_mean": 0.566712
   },
   "LA": {
-   "pass_rate_alpha": 288.9852,
-   "pass_rate_beta": 178.0148,
-   "pass_rate_posterior_mean": 0.618812
+   "pass_rate_alpha": 385.9899,
+   "pass_rate_beta": 278.0101,
+   "pass_rate_posterior_mean": 0.58131
   },
   "LAC": {
-   "pass_rate_alpha": 200.9946,
-   "pass_rate_beta": 169.0054,
-   "pass_rate_posterior_mean": 0.543229
+   "pass_rate_alpha": 291.9962,
+   "pass_rate_beta": 258.0038,
+   "pass_rate_posterior_mean": 0.530902
   },
   "LV": {
-   "pass_rate_alpha": 272.9848,
-   "pass_rate_beta": 166.0152,
-   "pass_rate_posterior_mean": 0.621833
+   "pass_rate_alpha": 366.9865,
+   "pass_rate_beta": 236.0135,
+   "pass_rate_posterior_mean": 0.608601
   },
   "MIA": {
-   "pass_rate_alpha": 166.0006,
-   "pass_rate_beta": 168.9994,
-   "pass_rate_posterior_mean": 0.495524
+   "pass_rate_alpha": 266.9966,
+   "pass_rate_beta": 239.0034,
+   "pass_rate_posterior_mean": 0.527661
   },
   "MIN": {
-   "pass_rate_alpha": 180.9981,
-   "pass_rate_beta": 170.0019,
-   "pass_rate_posterior_mean": 0.515664
+   "pass_rate_alpha": 279.9938,
+   "pass_rate_beta": 229.0062,
+   "pass_rate_posterior_mean": 0.550086
   },
   "NE": {
-   "pass_rate_alpha": 231.9948,
-   "pass_rate_beta": 196.0052,
-   "pass_rate_posterior_mean": 0.542044
+   "pass_rate_alpha": 332.993,
+   "pass_rate_beta": 266.007,
+   "pass_rate_posterior_mean": 0.555915
   },
   "NO": {
-   "pass_rate_alpha": 286.9839,
-   "pass_rate_beta": 169.0161,
-   "pass_rate_posterior_mean": 0.629351
+   "pass_rate_alpha": 364.985,
+   "pass_rate_beta": 223.015,
+   "pass_rate_posterior_mean": 0.620723
   },
   "NYG": {
-   "pass_rate_alpha": 256.9915,
-   "pass_rate_beta": 195.0085,
-   "pass_rate_posterior_mean": 0.568565
+   "pass_rate_alpha": 326.9918,
+   "pass_rate_beta": 251.0082,
+   "pass_rate_posterior_mean": 0.56573
   },
   "NYJ": {
-   "pass_rate_alpha": 226.9914,
-   "pass_rate_beta": 172.0086,
-   "pass_rate_posterior_mean": 0.568901
+   "pass_rate_alpha": 342.9899,
+   "pass_rate_beta": 247.0101,
+   "pass_rate_posterior_mean": 0.581339
   },
   "PHI": {
-   "pass_rate_alpha": 252.9854,
-   "pass_rate_beta": 157.0146,
-   "pass_rate_posterior_mean": 0.617038
+   "pass_rate_alpha": 331.9861,
+   "pass_rate_beta": 211.0139,
+   "pass_rate_posterior_mean": 0.611392
   },
   "PIT": {
-   "pass_rate_alpha": 283.9808,
-   "pass_rate_beta": 150.0192,
-   "pass_rate_posterior_mean": 0.654334
+   "pass_rate_alpha": 343.9842,
+   "pass_rate_beta": 205.0158,
+   "pass_rate_posterior_mean": 0.626565
   },
   "SEA": {
-   "pass_rate_alpha": 239.9948,
-   "pass_rate_beta": 203.0052,
-   "pass_rate_posterior_mean": 0.541749
+   "pass_rate_alpha": 324.9958,
+   "pass_rate_beta": 284.0042,
+   "pass_rate_posterior_mean": 0.533655
   },
   "SF": {
-   "pass_rate_alpha": 215.995,
-   "pass_rate_beta": 184.005,
-   "pass_rate_posterior_mean": 0.539988
+   "pass_rate_alpha": 274.9974,
+   "pass_rate_beta": 253.0026,
+   "pass_rate_posterior_mean": 0.520828
   },
   "TB": {
-   "pass_rate_alpha": 226.9968,
-   "pass_rate_beta": 205.0032,
-   "pass_rate_posterior_mean": 0.525456
+   "pass_rate_alpha": 267.0024,
+   "pass_rate_beta": 287.9976,
+   "pass_rate_posterior_mean": 0.481085
   },
   "TEN": {
-   "pass_rate_alpha": 218.9903,
-   "pass_rate_beta": 160.0097,
-   "pass_rate_posterior_mean": 0.577811
+   "pass_rate_alpha": 300.9882,
+   "pass_rate_beta": 205.0118,
+   "pass_rate_posterior_mean": 0.594838
   },
   "WAS": {
-   "pass_rate_alpha": 213.9912,
-   "pass_rate_beta": 161.0088,
-   "pass_rate_posterior_mean": 0.570643
+   "pass_rate_alpha": 316.9909,
+   "pass_rate_beta": 236.0091,
+   "pass_rate_posterior_mean": 0.57322
   }
  },
  "determinism": "expanding-window walk-forward, lbfgs solver, fixed seed; no stochastic step feeds reported metrics",

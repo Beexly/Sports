@@ -20,15 +20,18 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
 import sys
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any, Sequence
 
 DEFAULT_REMOTE_ROOT = "gdrive:GSE-Ultra-30TB-Vault"
+_HOME = Path.home()
+_WIN_DRIVE_RE = re.compile(r"^[A-Za-z]:[\\/]")
 
 PROTECTED_DIR_NAMES: frozenset[str] = frozenset({
     "wt-owner",
@@ -50,28 +53,48 @@ PROTECTED_DIR_NAMES: frozenset[str] = frozenset({
     "gse-ml-service",
 })
 
+PROTECTED_WINDOWS_PREFIXES: tuple[str, ...] = (
+    "c:\\c\\wt-owner",
+    "c:\\c\\wt-migration",
+    "c:\\c\\wt-wp22",
+    "c:\\windows",
+)
+
 PROTECTED_EXACT_PREFIXES: tuple[Path, ...] = (
-    Path(r"C:\c\wt-owner"),
-    Path(r"C:\c\wt-migration"),
-    Path(r"C:\c\wt-wp22"),
-    Path(r"C:\Users\Garrett\Sports"),
-    Path(r"C:\Users\Garrett\Sports-worktrees"),
-    Path(r"C:\Users\Garrett\.hermes"),
-    Path(r"C:\Users\Garrett\.gemini"),
-    Path(r"C:\Users\Garrett\.ssh"),
-    Path(r"C:\Users\Garrett\.aws"),
-    Path(r"C:\Users\Garrett\Offline_Credential_Vault"),
-    Path(r"C:\Users\Garrett\gse-ml-service"),
-    Path(r"C:\Windows"),
+    _HOME / "Sports",
+    _HOME / "Sports-worktrees",
+    _HOME / ".hermes",
+    _HOME / ".gemini",
+    _HOME / ".ssh",
+    _HOME / ".aws",
+    _HOME / "Offline_Credential_Vault",
+    _HOME / "gse-ml-service",
 )
 
 
-def is_protected_path(candidate: Path) -> bool:
+def is_protected_path(candidate: Path | str) -> bool:
     """Return True if candidate overlaps any protected workspace, credential, or OS tree."""
+    raw = str(candidate)
+    if _WIN_DRIVE_RE.match(raw):
+        # Parse Windows drive paths without calling PosixPath.resolve(), which on
+        # Linux CI would prepend the repository cwd (/work/Sports/Sports) and
+        # cause unrelated Windows paths (e.g. iCloudPhotos) to match "sports".
+        win_p = PureWindowsPath(raw)
+        win_norm = str(win_p).lower().rstrip("\\")
+        for pref in PROTECTED_WINDOWS_PREFIXES:
+            if win_norm == pref or win_norm.startswith(pref + "\\") or pref.startswith(win_norm + "\\"):
+                return True
+        for part in win_p.parts:
+            p_low = part.lower().strip("\\/:")
+            if p_low in PROTECTED_DIR_NAMES or p_low.startswith(".env"):
+                return True
+        return False
+
+    p_obj = Path(raw).expanduser()
     try:
-        resolved = candidate.expanduser().resolve(strict=False)
+        resolved = p_obj.resolve(strict=False)
     except OSError:
-        resolved = candidate.expanduser()
+        resolved = p_obj
     low_str = str(resolved).lower()
     for pref in PROTECTED_EXACT_PREFIXES:
         p_low = str(pref).lower()
@@ -79,9 +102,7 @@ def is_protected_path(candidate: Path) -> bool:
             return True
     for part in resolved.parts:
         p_low = part.lower().strip("\\/:")
-        if p_low in PROTECTED_DIR_NAMES:
-            return True
-        if p_low.startswith(".env"):
+        if p_low in PROTECTED_DIR_NAMES or p_low.startswith(".env"):
             return True
     if (resolved / ".git").exists() and resolved.name.lower().startswith("wt-"):
         return True
@@ -309,7 +330,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--src", help="Source path for verify-offload")
     ap.add_argument("--remote", help="Remote gdrive: URI for verify-offload")
     ap.add_argument("--targets-json", help="JSON file of [[src, remote_dest], ...] pairs for batch-move")
-    ap.add_argument("--manifest", default=r"C:\Users\Garrett\OFFLOADED_TO_GDRIVE_30TB_VAULT_MANIFEST_2026_11_20.json")
+    ap.add_argument("--manifest", default=str(_HOME / "OFFLOADED_TO_GDRIVE_30TB_VAULT_MANIFEST_2026_11_20.json"))
     ap.add_argument("--log-file", default="")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)

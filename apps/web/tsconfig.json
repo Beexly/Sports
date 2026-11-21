@@ -36,6 +36,12 @@
       ],
       "@sports/stealth-skeleton-provider": [
         "../../packages/stealth-skeleton-provider/src/index.ts"
+      ],
+      "@sports/prediction-engine": [
+        "../../packages/prediction-engine/src/index.ts"
+      ],
+      "@sports/prediction-engine/*": [
+        "../../packages/prediction-engine/*"
       ]
     },
     "baseUrl": ".",

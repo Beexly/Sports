@@ -52,7 +52,11 @@ export type AutonomyActionKind =
   | "ALERT_STOREFRONT_CHECKOUT_GAP"
   | "ALERT_AI_GATEWAY_OR_FREE_LANE_CLIFF"
   | "ALERT_CLOUD_CREDIT_OR_CRON_DRIFT"
-  | "ALERT_FILING_DEADLINE_IMMINENT";
+  | "ALERT_FILING_DEADLINE_IMMINENT"
+  // Structural monitors (owner-only quarantine / refresh / calibration review)
+  | "QUARANTINE_SETTLED_STOREFRONT_PACK"
+  | "REFRESH_STAGE0_ROSTER_ASOF"
+  | "REVIEW_EPISTEMIC_CALIBRATION_DRIFT";
 
 export interface AutonomyAction {
   readonly kind: AutonomyActionKind;
@@ -77,6 +81,7 @@ export interface PregameCadenceObservation {
   readonly engineIntegrityLeakDetected?: boolean;
   readonly integrityLeakDetail?: string | null;
   readonly activeSlot?: string | null;
+  readonly stage0RosterAgeDays?: number | null;
 }
 
 export interface AutonomyObservation {
@@ -116,6 +121,9 @@ export interface AutonomyObservation {
   readonly gsiRuleInDoctrineHeld?: boolean;
   /** Read-only storefront checkout, AI gateway, cloud cron drift & deadline probe. */
   readonly storefrontAndCloud?: StorefrontAndCloudObservation | null;
+  /** Optional epistemic calibration drift indicator (walk-forward MAE / placebo p-value shift). */
+  readonly epistemicCalibrationDriftDetected?: boolean;
+  readonly epistemicCalibrationDriftDetail?: string | null;
 }
 
 /** I8 SLA: free-spine durable snap age ceiling (minutes). */
@@ -425,6 +433,20 @@ export function planAutonomyCycle(obs: AutonomyObservation): AutonomyPlan {
         autonomousSafe: false,
       });
     }
+
+    if (typeof pc.stage0RosterAgeDays === "number" && pc.stage0RosterAgeDays > 3) {
+      severity = worse(severity, "P1");
+      actions.push({
+        kind: "REFRESH_STAGE0_ROSTER_ASOF",
+        priority: 870,
+        severity: "P1",
+        title: "Refresh stale Stage 0 roster and starter snapshot",
+        detail: `Stage 0 roster snapshot is ${pc.stage0RosterAgeDays}d old (>3d SLA). Re-sync live starters, IR activations, and depth chart transactions before running pregame sims.`,
+        target: "data:rosters:stage0-asof",
+        requiresOwner: true,
+        autonomousSafe: false,
+      });
+    }
   }
 
   // ── Compound-Intelligence Fabric & GSI ADR-0003 Doctrine (Wave 14/16) ──
@@ -467,6 +489,19 @@ export function planAutonomyCycle(obs: AutonomyObservation): AutonomyPlan {
   // ── Pure Storefront, AI Gateway, Cloud Cron & Filing Deadline Advisories ─
   if (obs.storefrontAndCloud) {
     const sc = obs.storefrontAndCloud;
+    if ((sc.settledPackStillForSaleCount ?? 0) > 0) {
+      severity = worse(severity, "P0");
+      actions.push({
+        kind: "QUARANTINE_SETTLED_STOREFRONT_PACK",
+        priority: 1150,
+        severity: "P0",
+        title: "Quarantine settled storefront pack still marked for sale",
+        detail: `${sc.settledPackStillForSaleCount} finalized pack(s) carry a FINAL badge while still marked forSale. Set forSale: false immediately.`,
+        target: "storefront:catalog:settled-pack-guard",
+        requiresOwner: true,
+        autonomousSafe: false,
+      });
+    }
     if (!sc.whopApiKeyPresent || sc.whopPaidCheckoutGapCount > 0) {
       severity = worse(severity, "P1");
       actions.push({
@@ -519,6 +554,22 @@ export function planAutonomyCycle(obs: AutonomyObservation): AutonomyPlan {
         autonomousSafe: false,
       });
     }
+  }
+
+  if (obs.epistemicCalibrationDriftDetected === true) {
+    severity = worse(severity, "P2");
+    actions.push({
+      kind: "REVIEW_EPISTEMIC_CALIBRATION_DRIFT",
+      priority: 380,
+      severity: "P2",
+      title: "Review OOS calibration or Rademacher placebo drift",
+      detail:
+        obs.epistemicCalibrationDriftDetail ??
+        "Walk-forward margin MAE or Rademacher placebo p-value drifted on newly settled games; review features without relaxing empirical floors.",
+      target: "evaluation:epistemic-gate:review",
+      requiresOwner: true,
+      autonomousSafe: false,
+    });
   }
 
   // ── Law / refuse-default (always reinforce when public surfaces look tempting) ─
@@ -674,6 +725,9 @@ function introspect(
   }
   if (obs.gsiRuleInDoctrineHeld === false) {
     contradictions.push("GSI ADR-0003 rule-in-only doctrine breached — clearance contamination quarantined.");
+  }
+  if ((obs.storefrontAndCloud?.settledPackStillForSaleCount ?? 0) > 0) {
+    contradictions.push("Settled FINAL pack still marked forSale in storefront catalog -- commercial quarantine required.");
   }
 
   const growthEdges: string[] = [];

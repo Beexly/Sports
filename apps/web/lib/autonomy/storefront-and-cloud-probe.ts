@@ -3,9 +3,12 @@
  * Feeds owner-gated advisories into planAutonomyCycle(); never executes actions.
  */
 
+import { LIVE_PACKAGE_CATALOG, type PickPackageOffering } from "@/lib/packages/catalog";
+
 export interface StorefrontAndCloudObservation {
   readonly whopApiKeyPresent: boolean;
   readonly whopPaidCheckoutGapCount: number;
+  readonly settledPackStillForSaleCount?: number;
   readonly aiGatewayKeyPresent: boolean;
   readonly nousFreePromoExpiringOrExpired: boolean;
   readonly cloudOrCronDriftDetected: boolean;
@@ -24,10 +27,12 @@ const NOUS_FREE_PROMO_CUTOFF_MS = Date.parse("2026-11-23T15:00:00Z");
 export function probeStorefrontAndCloudHealth(params: {
   readonly now?: Date;
   readonly env?: Record<string, string | undefined>;
+  readonly catalog?: readonly PickPackageOffering[];
 } = {}): StorefrontAndCloudObservation {
   const now = params.now ?? new Date();
   const nowMs = now.getTime();
   const env = params.env ?? process.env;
+  const catalog = params.catalog ?? LIVE_PACKAGE_CATALOG;
 
   const whopApiKeyPresent = Boolean((env["WHOP_API_KEY"] ?? "").trim());
   const whopEnvKeys = [
@@ -36,6 +41,9 @@ export function probeStorefrontAndCloudHealth(params: {
     "WHOP_CHECKOUT_MEMBERSHIP_FOUNDING",
   ];
   const missingWhopUrls = whopEnvKeys.filter((k) => !(env[k] ?? "").trim()).length;
+  const settledPackStillForSaleCount = catalog.filter(
+    (p) => /^FINAL\b/i.test(p.badge ?? "") && p.forSale !== false,
+  ).length;
 
   const aiGatewayKeyPresent = Boolean(
     (env["AI_GATEWAY_API_KEY"] ?? env["VERCEL_AI_GATEWAY_API_KEY"] ?? "").trim(),
@@ -61,6 +69,7 @@ export function probeStorefrontAndCloudHealth(params: {
   return {
     whopApiKeyPresent,
     whopPaidCheckoutGapCount: missingWhopUrls,
+    settledPackStillForSaleCount,
     aiGatewayKeyPresent,
     nousFreePromoExpiringOrExpired,
     cloudOrCronDriftDetected,

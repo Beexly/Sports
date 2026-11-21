@@ -166,6 +166,33 @@ def test_calibration_metrics_governance_locks_and_offload_guards(tmp_path: Path,
     assert is_protected_path(Path(r"C:\Users\Garrett\.hermes")) is True
     assert is_protected_path(Path(r"C:\Users\Garrett\iCloudPhotos")) is False
 
+    # Cross-platform POSIX-cwd regression: Linux cwd inside Sports/Sports must never
+    # taint Windows drive paths via Path.resolve().
+    win_icloud = "\\".join(["C:", "Users", "Garrett", "iCloudPhotos"])
+    win_hermes = "\\".join(["C:", "Users", "Garrett", ".hermes"])
+    monkeypatch.chdir(REPO_ROOT)
+    assert is_protected_path(Path(win_icloud)) is False
+    assert is_protected_path(Path(win_hermes)) is True
+    assert is_protected_path(REPO_ROOT) is True
+
+    # Jev-skill fallback on Linux CI when jevkit is absent
+    import intelligence.reasoning.live_cognitive_self_improvement_engine as cog
+
+    monkeypatch.setitem(sys.modules, "jevkit", None)
+    cog._CACHED_FLEET_SKILL_CATALOG = None
+    fallback_catalog = cog.discover_fleet_skills_catalog()
+    assert len(fallback_catalog) >= 150
+    trivial = cog.run_jev_skill_select_and_merged_turn_routing("thanks, that worked")
+    assert trivial["status"] == "ok"
+    assert trivial.get("skipped") == "trivial"
+    assert trivial["latency_ms"] == 0
+    active = cog.run_jev_skill_select_and_merged_turn_routing(
+        "Run gse-connected-game-workflow and jev-skill-select for NFL Week 9"
+    )
+    assert active["status"] == "ok"
+    assert active["needs_skill"] >= 0.5
+    assert len(active["skills"]) >= 1
+
     # Tinker bridge fails closed when TINKER_API_KEY is absent without leaking secrets
     monkeypatch.delenv("TINKER_API_KEY", raising=False)
     empty_env = tmp_path / "missing.env"

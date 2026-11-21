@@ -45,12 +45,32 @@ def test_deterministic_across_runs(out, second_run):
     assert out["team_priors"] == second_run["team_priors"]
 
 
-def test_no_fabricated_week8(out):
-    assert out["week8_status"] == "ABSENT_FROM_SOURCE_PARQUET"
-    assert 8 not in out["weeks_available"]
-    # coverage must be the weeks that exist, not invented ones
-    assert out["weeks_available"] == [1, 2, 3, 4, 5, 6, 7]
+def test_no_fabricated_week8(out, tmp_path):
+    raw, _ = trainer._load_pbp(None)
+    clean_df = trainer._clean(raw)
+    expected_weeks = sorted(clean_df["week"].astype(int).unique().tolist())
+
+    assert out["weeks_available"] == expected_weeks
+    assert out["plays_loaded"] == len(clean_df)
+    expected_status = (
+        "PRESENT_REAL_NFLVERSE_PBP" if 8 in expected_weeks else "ABSENT_FROM_SOURCE_PARQUET"
+    )
+    assert out["week8_status"] == expected_status
     assert out["plays_loaded"] > 10_000
+
+    # Anti-fabrication guard: when source parquet has only Weeks 1-7, Week 8 must
+    # stay absent and report ABSENT_FROM_SOURCE_PARQUET rather than synthesizing rows.
+    w17_parquet = tmp_path / "pbp_w1_7.parquet"
+    raw[raw["week"] <= 7].to_parquet(w17_parquet, index=False)
+    out_w17 = trainer.run(
+        epochs=2,
+        pbp_path=str(w17_parquet),
+        out_dir=tmp_path / "audit_w17",
+        priors_out_path=tmp_path / "priors_w17.json",
+    )
+    assert out_w17["week8_status"] == "ABSENT_FROM_SOURCE_PARQUET"
+    assert 8 not in out_w17["weeks_available"]
+    assert out_w17["weeks_available"] == [1, 2, 3, 4, 5, 6, 7]
 
 
 def test_metrics_are_calibrated(out):
@@ -93,7 +113,12 @@ def test_cli_writes_artifacts(tmp_path):
     )
     assert r.returncode == 0, r.stderr[-2000:]
     assert "brier=" in r.stdout
-    assert "week8: ABSENT_FROM_SOURCE_PARQUET" in r.stdout
+    raw, _ = trainer._load_pbp(None)
+    expected_weeks = sorted(trainer._clean(raw)["week"].astype(int).unique().tolist())
+    expected_status = (
+        "PRESENT_REAL_NFLVERSE_PBP" if 8 in expected_weeks else "ABSENT_FROM_SOURCE_PARQUET"
+    )
+    assert f"week8: {expected_status}" in r.stdout
     assert (ROOT / "data" / "engine" / "team_priors_weeks_1_to_8_trained.json").exists()
     assert (tmp_path / "WEEKS-1-TO-8-CONTINUOUS-SIMULATION-REPLAY-AUDIT.md").exists()
 
