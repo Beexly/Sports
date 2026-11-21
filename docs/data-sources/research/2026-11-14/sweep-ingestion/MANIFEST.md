@@ -662,3 +662,20 @@ Pressure to Sack family, sfdata9ers ball placement set,
 Dynatyze Playoff SOS Weeks 15-17 by position with public
 endpoint, RoundtableSN turnover-worthy throw rate. Running
 corpus total: 13,388 records.
+
+## Delta 2026-11-21 X AM (landed 2026-11-21)
+
+Source: ~/workspace/x-for-you-sweep/reports/2026-11-21-AM.md.
+100 feed rows collected (81 organic + 19 ads, 0 trading-bot
+skips) plus 117 watchlist posts (25 NEW, 92 SEEN); 35 unique
+NEW posts with status IDs; seen index 7,429 to 7,538. Delta
+file delta-2026-11-21-x-am.jsonl: 41 records (28 dossier-post
+records covering all 20 dossiers + 13 inventoried; 36 ID-keyed
++ 5 slug-keyed), 0 duplicates, 70,638 bytes. Verdicts:
+TEST 9, WATCH 10, LEARN-ONLY 8, CONTEXT-ONLY 1, INVENTORIED 13.
+Skipped with reasons: 67 NO-ID feed lines (raw inventory only),
+1 ad, 1 sportsbook tool note, 3 unsourced sightings/mentions.
+Material items: nflfastR pace shift dataset, TARGET TRENDS
+AFC rebuild, ball placement chart, WR open/covered EPA,
+contested catch rates, Texans OL pass-block breakdown.
+Running corpus total: 13,429 records.
