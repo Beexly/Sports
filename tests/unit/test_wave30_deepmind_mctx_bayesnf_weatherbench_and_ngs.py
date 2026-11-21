@@ -158,6 +158,7 @@ def test_wave30_ruo_and_arithmancer_compliance_holds() -> None:
         )
 
 
+@pytest.mark.usefixtures("stage0_frozen_clock")
 def test_wave30_stage2_integrator_registry_346_report_and_rlvr_210() -> None:
     """Verify Stage-2 bridge, 81 new URLs -> 346/346 WIRED_V3, clean report, and 210 RLVR."""
     assert len(WAVE30_NEW_OSS_ENTRIES) == 81

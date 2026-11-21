@@ -1,0 +1,128 @@
+{
+  "schema": "stream_16d_gate_receipt_v1",
+  "oos_walkforward_2026_w4_w10": {
+    "schema": "stream_16d_walkforward_oos_v1",
+    "eval_weeks": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "n_team_games": 204,
+    "components": {
+      "off_yac_share_resilience": {
+        "n": 203,
+        "promoted": true,
+        "production_weight": 1.0,
+        "b_prior": 0.45,
+        "k": 12.0,
+        "baseline_mse": 3.795435,
+        "raw_mse": 3.864213,
+        "eb_mse": 3.460763,
+        "beats_baseline": true,
+        "beats_raw": true,
+        "oos_corr": 0.3163
+      },
+      "def_yac_per_cmp_suppression": {
+        "n": 203,
+        "promoted": true,
+        "production_weight": 1.0,
+        "b_prior": 0.45,
+        "k": 12.0,
+        "baseline_mse": 3.795435,
+        "raw_mse": 4.250162,
+        "eb_mse": 3.754685,
+        "beats_baseline": true,
+        "beats_raw": true,
+        "oos_corr": 0.1258
+      },
+      "def_pass_breakup_rate": {
+        "n": 204,
+        "promoted": true,
+        "production_weight": 1.0,
+        "b_prior": 0.45,
+        "k": 12.0,
+        "baseline_mse": 0.003562,
+        "raw_mse": 0.004059,
+        "eb_mse": 0.003529,
+        "beats_baseline": true,
+        "beats_raw": true,
+        "oos_corr": 0.1237
+      },
+      "off_penalty_discipline_epa": {
+        "n": 204,
+        "promoted": false,
+        "production_weight": 0.0,
+        "b_prior": 0.45,
+        "k": 12.0,
+        "baseline_mse": 0.000411,
+        "raw_mse": 0.000496,
+        "eb_mse": 0.000414,
+        "beats_baseline": false,
+        "beats_raw": true,
+        "oos_corr": 0.0802
+      },
+      "def_dpi_roughing_rate": {
+        "n": 204,
+        "promoted": false,
+        "production_weight": 0.0,
+        "b_prior": 0.45,
+        "k": 12.0,
+        "baseline_mse": 0.001101,
+        "raw_mse": 0.001278,
+        "eb_mse": 0.001101,
+        "beats_baseline": false,
+        "beats_raw": true,
+        "oos_corr": 0.0667
+      }
+    },
+    "promoted_components": [
+      "off_yac_share_resilience",
+      "def_yac_per_cmp_suppression",
+      "def_pass_breakup_rate"
+    ],
+    "null_hold_components": [
+      "off_penalty_discipline_epa",
+      "def_dpi_roughing_rate"
+    ],
+    "all_promoted_components_beat_baseline": true
+  },
+  "week9_causal_block_check": {
+    "schema": "stream_16d_pfr_week11_overlay_v1",
+    "causal_eligible": false,
+    "target_week": 9,
+    "away_team": "IND",
+    "home_team": "HOU",
+    "away_overlay": 0.0,
+    "home_overlay": 0.0,
+    "net_overlay": 0.0,
+    "reason": "STRICT_CAUSAL_BLOCK_W1_TO_W10"
+  },
+  "week11_pfr_overlay_sample": {
+    "schema": "stream_16d_pfr_week11_overlay_v1",
+    "causal_eligible": true,
+    "target_week": 11,
+    "away_team": "IND",
+    "home_team": "HOU",
+    "away_summary": {
+      "total_penalties_flagged": 13.0,
+      "mean_def_pass_rating_allowed": 92.67,
+      "mean_def_missed_tackle_pct": 6.98,
+      "mean_rec_yac_per_rec": 5.16,
+      "mean_qb_pocket_time": 2.25
+    },
+    "home_summary": {
+      "total_penalties_flagged": 23.0,
+      "mean_def_pass_rating_allowed": 79.08,
+      "mean_def_missed_tackle_pct": 7.35,
+      "mean_rec_yac_per_rec": 4.75,
+      "mean_qb_pocket_time": 2.267
+    },
+    "away_overlay": 0.015,
+    "home_overlay": 0.009165,
+    "net_overlay": 0.005835
+  }
+}

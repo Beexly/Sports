@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -32,12 +33,27 @@ import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_COMPENDIUM_JSON = REPO_ROOT / "data" / "nflverse" / "gse_master_compendium_2026_11_20.json"
-PDF_CANDIDATES = (
-    Path(r"C:\Users\Garrett\Downloads\GSEMasterDataCompendium20261120 (1).pdf"),
-    Path(r"C:\Users\Garrett\Downloads\GSEMasterDataCompendium20261120.pdf"),
+_ENV_PDF = os.environ.get("GSE_COMPENDIUM_PDF_PATH", "").strip()
+_ENV_ZIP = os.environ.get("GSE_PFR_BUNDLE_ZIP_PATH", "").strip()
+PDF_CANDIDATES = tuple(
+    p
+    for p in (
+        Path(_ENV_PDF) if _ENV_PDF else None,
+        REPO_ROOT / "data" / "nflverse" / "GSEMasterDataCompendium20261120 (1).pdf",
+        REPO_ROOT / "data" / "nflverse" / "GSEMasterDataCompendium20261120.pdf",
+        Path.home() / "Downloads" / "GSEMasterDataCompendium20261120 (1).pdf",
+        Path.home() / "Downloads" / "GSEMasterDataCompendium20261120.pdf",
+    )
+    if p is not None
 )
-ZIP_CANDIDATES = (
-    Path(r"C:\Users\Garrett\Downloads\pfr_2026_11_19_agent_bundle.zip"),
+ZIP_CANDIDATES = tuple(
+    p
+    for p in (
+        Path(_ENV_ZIP) if _ENV_ZIP else None,
+        REPO_ROOT / "data" / "nflverse" / "pfr_2026_11_19_agent_bundle.zip",
+        Path.home() / "Downloads" / "pfr_2026_11_19_agent_bundle.zip",
+    )
+    if p is not None
 )
 
 FULL_TEAM_TO_ABBR: dict[str, str] = {

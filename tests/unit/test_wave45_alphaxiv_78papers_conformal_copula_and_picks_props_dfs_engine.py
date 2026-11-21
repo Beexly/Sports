@@ -152,7 +152,7 @@ def test_wave45_causal_nfl_props_milp_dfs_placebo_ast_and_wiring(
     assert float(harmony["max_kkt_harmony_residual"]) < 1e-6
 
     audit = evaluate_w45_martingale_and_shortcut_audit(REPO_ROOT)
-    assert int(audit["games_audited"]) == 147
+    assert int(audit["games_audited"]) == 149
     assert int(audit["null_placebo_draws"]) == 500
     assert float(audit["empirical_p_value"]) <= 0.015
     assert audit["beats_null_99pct"] is True

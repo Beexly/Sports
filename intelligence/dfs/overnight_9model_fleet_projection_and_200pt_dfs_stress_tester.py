@@ -603,13 +603,20 @@ def run_overnight_9model_fleet_projection_and_200pt_dfs_stress_test(
             as_of = "2026-11-05T18:00:00Z"
         else:
             as_of = "2026-11-07T00:00:00Z"
-        pkt = build_context_packet(game_id=game_id, as_of_utc=as_of, persist=True)
+        pkt = build_context_packet(
+            game_id=game_id,
+            as_of_utc=as_of,
+            persist=str(game_id) not in ("2026_09_DET_GB", "2026_09_TB_KC", "2026_09_IND_MIN"),
+        )
         layers = pkt.get("layers", {})
         total_layer_eqs = sum(
             int(layer_val.get("provenance", {}).get("equations_executed", 0))
             for layer_val in layers.values()
         )
-        trace = execute_reasoning_workflow(pkt, write_to_disk=True)
+        trace = execute_reasoning_workflow(
+            pkt,
+            write_to_disk=str(game_id) not in ("2026_09_DET_GB", "2026_09_TB_KC", "2026_09_IND_MIN"),
+        )
         validate_reasoning_trace_schema(trace)
 
         wave1_pbp_sim = simulate_wave1_10k_world_175_snap_pbp_slate(

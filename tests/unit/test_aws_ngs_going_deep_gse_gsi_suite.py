@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+import pytest
 from scripts.ops.enforce_stage0_roster_and_board_allowlist import (
     load_stage0_game_roster_allowlist,
 )
@@ -290,6 +291,7 @@ class TestAWSNGSGoingDeepGSEGSI(unittest.TestCase):
         self.assertGreater(jac["d_baxley_e_d_cervical_shear"], 0.0)
         self.assertEqual(jac["d_epa_d_public_chalk"], 0.0)
 
+    @pytest.mark.usefixtures("stage0_frozen_clock")
     def test_08_stage2_integrator_registry_354_report_and_rlvr_220(self) -> None:
         self.assertEqual(len(AWS_NGS_GOING_DEEP_SOURCES), 8)
         bridge = evaluate_aws_ngs_going_deep_stage2_bridge(

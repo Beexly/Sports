@@ -139,7 +139,7 @@ def test_wave44_causal_nfl_hold_placebo_baitbench_ast_and_wiring(tmp_path: Path)
     assert -1.25 <= float(tot["total_shift_pts"]) <= 1.25
 
     audit = evaluate_w44_martingale_and_baitbench_shortcut_audit(REPO_ROOT)
-    assert int(audit["games_audited"]) == 147
+    assert int(audit["games_audited"]) == 149
     assert int(audit["null_placebo_draws"]) == 500
     assert float(audit["empirical_p_value"]) <= 0.05
     assert audit["beats_null_95pct"] is True

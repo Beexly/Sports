@@ -171,7 +171,7 @@ def test_wave43_nfl_causal_iwsp_ebm_placebo_quarantine_and_ast(tmp_path: Path) -
     assert -1.25 <= float(tot["total_shift_pts"]) <= 1.25
 
     placebo = evaluate_w43_martingale_placebo_audit(REPO_ROOT)
-    assert int(placebo["games_audited"]) == 147
+    assert int(placebo["games_audited"]) == 149
     assert int(placebo["null_placebo_draws"]) == 200
     assert placebo["beats_null_95pct"] is True
     assert float(placebo["empirical_p_value"]) < 0.05

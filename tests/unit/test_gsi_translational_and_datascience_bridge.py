@@ -245,6 +245,7 @@ def test_multiomics_annotation_enforces_ruo_and_non_negative_counts() -> None:
         )
 
 
+@pytest.mark.usefixtures("stage0_frozen_clock")
 def test_stage2_live_wiring_composer_tasks_and_adr0003_cap() -> None:
     """Verify Stage-2 GSI/HotSwap live wiring, ADR-0003 injury cap, and Composer callables."""
     from scripts.ops.gse_connected_game_workflow import (

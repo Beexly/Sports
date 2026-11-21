@@ -215,8 +215,8 @@ def test_wave48_vault_audit_causal_signals_wf_showdown_martingale_and_wiring(
     assert int(cs_tel["sha256_exact_matches"]) == 6
 
     audit = evaluate_w48_martingale_and_shortcut_audit(REPO_ROOT)
-    assert int(audit["games_audited"]) == 147
-    assert int(audit["total_games_audited"]) == 148
+    assert int(audit["games_audited"]) == 149
+    assert int(audit["total_games_audited"]) == 150
     assert int(audit["null_placebo_draws"]) == 500
     assert float(audit["margin_empirical_p_value"]) <= 0.05
     assert audit["beats_null_95pct"] is True

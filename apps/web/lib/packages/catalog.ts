@@ -228,7 +228,7 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     includesProps: true,
     includesSgp: true,
     includesDfs: true,
-    forSale: true,
+    forSale: false,
   },
   {
     id: "sunday-nfl-5pct-slate",

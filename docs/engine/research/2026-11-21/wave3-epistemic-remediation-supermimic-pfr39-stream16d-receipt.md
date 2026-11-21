@@ -1,0 +1,31 @@
+# Wave 3 Overnight Receipt: Epistemic Gate Remediation, SuperMimic Kinematics, PFR 39-XLS Stream 16D & GCP Starter Kit (2026-11-21)
+
+## Scope & Governance
+- **Branch:** `feat/overnight-goal-2026-11-21` (rebased onto `origin/main` `bbd22c353`)
+- **Governance:** Zero live-gate flips, zero `brain/mind.jsonl` direct edits, zero Class D quality-floor relaxations (`walk_forward_ablation.py` `7.0193` untouched and logged honestly), zero Class F (`Malik Davis`) bypasses, zero hardcoded local host paths (`Two-Host Rule`), pure ASCII without Unicode em-dashes, and zero PII/secrets.
+- **`Beexly/gse-gsi` Companion Closure:** Resolved Track 1 continuous-time fair-martingale discrete-grid overshoot via Glasserman (2004) Brownian-bridge intra-step supremum + exact Doob `Exp(1)` `[T, inf)` tail supremum in `experiments/track1_nfl/r5_pathwise_martingale.py` (`nc_pit_mean=0.4895`, `nc_ks_p=0.2089`). Verified `103 passed` (`0 failed`), determinism `ALL IDENTICAL: True`, report consistency `PASS (n_errors=0)`, and frozen integrity `7/7`, pushed to `github/r5-autonomous-push` at `e110c5b2c3b52e33ea2f7da2090ca8041a36a2ab`.
+
+## Wave 3 Additions
+1. **SuperMimic (`UC Berkeley`) & GSI ADR-0003 World-Model Kinematics:**
+   - [supermimic-differentiable-world-model-gse-gsi-synthesis.md](docs/arxiv-program/research/2026-11-21/supermimic-differentiable-world-model-gse-gsi-synthesis.md)
+   - `evaluation/gsi/differentiable_world_model_kinematics.py` & `tests/test_gsi_differentiable_world_model_kinematics.py` (RUO weight `0.0`, bilateral symmetry Eq. 3, bounded rule-in attenuation `<= 1.0`).
+2. **PFR 39-XLS Ingestion & Stream `16D` (`penalty_discipline_and_defender_coverage_16d.py`):**
+   - `scripts/data/extract_pfr_2026_player_and_team_xls.py` -> 6 SHA-256 deduplicated 2026 PFR CSVs in `data/engine/sources/` (`pfr_2026_player_defense_coverage_rush_tackles.csv`, `pfr_2026_player_penalties.csv`, `pfr_2026_player_receiving_advanced.csv`, `pfr_2026_player_rushing_advanced.csv`, `pfr_2026_qb_passing_advanced.csv`, `pfr_2026_team_rpo_play_action_and_returns.csv`).
+   - Strict `target_week >= 11` causality fence (`w <= 10` backtests strictly read causal nflverse PBP).
+   - 2026 Weeks 4-10 OOS (`n=204` team-games): promoted `off_yac_share_resilience` (`eb_mse=3.460763 < 3.795435, r=+0.3163`), `def_yac_per_cmp_suppression` (`3.754685 < 3.795435, r=+0.1258`), `def_pass_breakup_rate` (`0.003529 < 0.003562, r=+0.1237`); held `off_penalty_discipline_epa` and `def_dpi_roughing_rate` strictly at `NULL_HOLD` (`0.0`).
+   - Wired across `intelligence/coaching/__init__.py`, `scripts/ops/gse_coach_mind_simulator.py`, `scripts/ops/gse_connected_game_workflow.py`, `scripts/ops/verify_and_wire_all_layers_before_sim.py`, and `scripts/calibration/evaluate_streams_15p_to_15x_joint_ablation.py`.
+3. **GCP Scale-to-Zero Starter Kit:**
+   - `infra/gcp-scale-to-zero/` (`bigquery/schema_and_bqml_baseline.sql`, `functions/ingest-game-event/`, `iap/verify-iap-jwt.ts`, `scripts/bootstrap-gcp-free-tier.sh` with `--dry-run`) + `tests/unit/test_gcp_scale_to_zero_starter_kit.py`.
+4. **Trainer Brain Feed:**
+   - `brain/feeds/2026-11-21/wave3_supermimic_pfr39_and_stream16d_feed.jsonl` (10 pure-ASCII zero-odds records).
+
+## Verified `epistemic_gate.yml` Remediations & Audit Findings
+- **Pre-Sim Layer-6 Gate:** `[PRE-SIM GATE PASS (ZERO SIMS)] max_wk=10 | keys=151 | swap_sym=True | sims=0` (`penalty_coverage_16d_live=True`).
+- **Storefront & Settled TNF Quarantine:** Set `forSale: false` on `tnf-all-in-pack` (`HOU 26-3` final) in `apps/web/lib/packages/catalog.ts` (leaving the 4 upcoming storefront offerings enabled: `week8-all-access`, `sunday-nfl-5pct-slate`, `sgp-correlation-basket`, `redzone-dfs-pro-pack`); updated `apps/web/lib/packages/two-door-offers.test.ts` (`4` active storefront packs) and `tests/test_week9_forensic_autopsy_fixes.py::test_14_storefront_quarantine_verification` (regex window + Week 11 catalog matchups).
+- **Stream `15Q` 33rd-Team Bug:** Filtered `all_teams` in `intelligence/coaching/ftn_role_zone_pressure_hazard_engine.py` against canonical 32 NFL codes (`frozenset(TEAM_ALIASES.values())`), eliminating `"NAN"`.
+- **Class A (`1`):** Added `src` and repo root to `sys.path` in `scripts/ops/gse_t_minus_lock_orchestrator.py` and `PYTHONPATH` in `tests/unit/test_knowledge_continuity_and_gsi_rlvr.py`.
+- **Class E (`4`):** Removed hardcoded local user paths from `intelligence/calibration/gse_master_compendium_2026_loader.py` in favor of env overrides, repo data dir, and `Path.home()`.
+- **Class B (`5`) + MNF Refresh:** Applied `@pytest.mark.usefixtures("stage0_frozen_clock")` to the 5 historical Week 10 fixture tests (`test_aws_ngs_going_deep_gse_gsi_suite.py`, `test_gsi_translational_and_datascience_bridge.py`, `test_wave30_deepmind_mctx_bayesnf_weatherbench_and_ngs.py`, `test_wave9_books_pdfs_ig_x_situational_and_sim_upgrade.py`) without weakening `max_age_days=3`; refreshed `data/nflverse/week11_live_roster_transactions_and_starters_2026.json` `as_of` to `2026-11-21` for Mon `2026-11-23` MNF.
+- **`test_31` Stale 2024 Week 9 Artifacts:** Removed 6 stale tracked `2026_09_{DET_GB,IND_MIN,TB_KC}` files from `data/context_packets/` and `data/reasoning/traces/`, and guarded `intelligence/dfs/overnight_9model_fleet_projection_and_200pt_dfs_stress_tester.py` against persisting quarantined bogus matchups.
+- **Class C Grown Slate Pins (Verified):** Re-pinned live measured dataset counts (`snaps_evaluated=26246`, `ftn_charted_snaps=18019`, `pass_attempts_oos=6088`, `completed_games_evaluated=149`, `total_games_audited=150`, `total_longitudinal_rows_scanned=15477`, `docs_csv_files_total=2747` with `pre_asof w3=247` and `w10=2221`).
+- **Explicitly Untouched Statistical Quality Floors & Owner Calls:** Left Class D `walk_forward_ablation` CRPS (`7.0193` vs `< 7.019..7.0063`) and the 3 unmasked Rademacher margin-placebo `p <= 0.05` thresholds on `n=149` completed games (`wave43 beats_null_95pct=False`, `wave44 empirical_p_value=0.06786`, `wave48 margin_empirical_p_value=0.07186`, while `wave45` and `wave46` pass `p <= 0.015` / `p <= 0.05` on `n=149` and `wave48` total placebo `p <= 0.015` holds) untouched without blind relaxation, alongside Class F (`Malik Davis` owner call).

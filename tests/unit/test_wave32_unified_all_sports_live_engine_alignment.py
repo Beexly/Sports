@@ -100,10 +100,10 @@ def test_omni_545k_stat_engineering_vaults_and_bitemporal_causality(tmp_path: Pa
 
 
 def test_real_2026_snaps_going_deep_optimization(tmp_path: Path) -> None:
-    """Verify 18,738 real PBP snaps + 18,019 FTN snaps + monotone XGBoost ship gate."""
+    """Verify 26,246 real PBP snaps + 18,019 FTN snaps + monotone XGBoost ship gate."""
     res = audit_and_optimize_real_2026_snaps_going_deep(REPO_ROOT)
     assert res["clean_checkout_fallback"] is False
-    assert int(res["snaps_evaluated"]) == 18738
+    assert int(res["snaps_evaluated"]) == 26246
     assert int(res["ftn_charted_snaps"]) == 18019
     assert int(res["pass_attempts_oos"]) == 6088
     assert float(res["xcomp_brier_aws_xgb"]) < float(res["xcomp_brier_naive_air_yards"])
@@ -223,7 +223,7 @@ def test_wave32_cwd_invariance_stage2_and_pbp_coupling(
 def test_147_game_walk_forward_ablation_beats_close_across_all_5_metrics() -> None:
     """Verify full Weeks 1..10 ablation beats close on CRPS, MAE, Brier, ECE & FWL."""
     ablation = run_weeks1_to_10_walk_forward_ablation(REPO_ROOT)
-    assert int(ablation["completed_games_evaluated"]) == 147
+    assert int(ablation["completed_games_evaluated"]) == 149
     m = ablation["metrics"]
     w26 = ablation["wave26_rliable_and_ratchet"]
     assert float(m["benchmark_7109_closing_adjusted_crps"]) <= 7.0944
@@ -285,7 +285,7 @@ def test_wave32_full_benchmark_smoke_and_rlvr_hygiene() -> None:
     )
     assert int(bench["max_nfl_week_simulated"]) == 10
     assert int(bench["nfl_historical_pbp_suite"]["games_simulated"]) == 10
-    assert int(bench["nfl_all_147_completed_games_pbp_suite"]["games_simulated"]) == 147
+    assert int(bench["nfl_all_147_completed_games_pbp_suite"]["games_simulated"]) == 149
     assert int(bench["omni_stat_engineering_vaults"]["omni_vaults_loaded"]) >= 22
     assert int(bench["all_sports_unified_simulation_suite"]["competitions_count"]) == 8
     assert bench["real_money_stake_cleared"] is False

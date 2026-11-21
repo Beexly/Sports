@@ -33,7 +33,10 @@ from evaluation.frozen.score_walkforward_calibration_v1 import (
     expected_calibration_error,
     paired_brier_empirical_bernstein_lcb,
 )
-from intelligence.coaching.pfr_learned_trench_scheme_contact_engine import normalize_nfl_team
+from intelligence.coaching.pfr_learned_trench_scheme_contact_engine import (
+    TEAM_ALIASES,
+    normalize_nfl_team,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PBP_2026_PATH = REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w10.parquet"
@@ -380,7 +383,8 @@ def compute_causal_15q_profiles(as_of_week: Optional[int] = None) -> Dict[str, A
     ref_week = (max_wk + 1) if as_of_week is None else int(as_of_week)
 
     sub = merged[(merged["week"].astype(int) < ref_week) & (merged["pass_attempt"] == 1)].copy()
-    all_teams = sorted({t for t in merged["off_norm"].unique().tolist() if len(t) in (2, 3)})
+    valid_32 = frozenset(TEAM_ALIASES.values())
+    all_teams = sorted({t for t in merged["off_norm"].unique().tolist() if t in valid_32})
     if len(sub) < 50:
         return {
             "available": False,

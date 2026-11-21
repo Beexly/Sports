@@ -49,6 +49,9 @@ from intelligence.coaching.causal_third_down_cpoe_st_engine import (
 from intelligence.coaching.causal_sequencing_trench_punting_engine import (
     evaluate_causal_16b_seq_trench_punt_matchup,
 )
+from intelligence.coaching.penalty_discipline_and_defender_coverage_16d import (
+    evaluate_causal_16d_penalty_coverage_matchup,
+)
 from intelligence.coaching.causal_pace_and_penalty_discipline_engine import (
     evaluate_causal_15u_pace_matchup,
 )
@@ -91,6 +94,7 @@ STREAM_NAMES: Tuple[str, ...] = (
     "15Z_ol_half",
     "16A_3d_cpoe_st",
     "16B_seq_trench_punt",
+    "16D_pen_cov",
 )
 
 
@@ -172,6 +176,7 @@ def extract_causal_game_feature_matrix(
         b15z = evaluate_causal_15z_ol_half_matchup(aw, hm, ctx, as_of_week=wk)
         b16a = evaluate_causal_16a_3d_cpoe_st_matchup(aw, hm, ctx, as_of_week=wk)
         b16b = evaluate_causal_16b_seq_trench_punt_matchup(aw, hm, ctx, as_of_week=wk)
+        b16d = evaluate_causal_16d_penalty_coverage_matchup(aw, hm, ctx, as_of_week=wk)
 
         hm_ml = float(g["home_moneyline"]) if pd.notna(g["home_moneyline"]) else -110.0
         aw_ml = float(g["away_moneyline"]) if pd.notna(g["away_moneyline"]) else -110.0
@@ -209,6 +214,7 @@ def extract_causal_game_feature_matrix(
                 "15Z_ol_half": -float(b15z["stream_15z_net_ol_half_diff"]),
                 "16A_3d_cpoe_st": -float(b16a["stream_16a_net_3d_cpoe_st_diff"]),
                 "16B_seq_trench_punt": -float(b16b["stream_16b_net_seq_trench_punt_diff"]),
+                "16D_pen_cov": -float(b16d["stream_16d_net_pen_cov_diff"]),
             }
         )
 

@@ -184,9 +184,9 @@ describe("catalog backward compatibility (homepage + legacy consumers)", () => {
 
   it("orderPacksForStorefront still works off PickPackageOffering[]", () => {
     const ordered = orderPacksForStorefront(LIVE_PACKAGE_CATALOG);
-    expect(ordered).toHaveLength(5);
+    expect(ordered).toHaveLength(4);
     expect(ordered[0].slug).toBe("week8-all-access");
-    expect(ordered.some((p) => p.slug === "tnf-all-in-pack")).toBe(true);
+    expect(ordered.some((p) => p.slug === "tnf-all-in-pack")).toBe(false);
   });
 
   it("getPackageBySlug still resolves legacy slugs and aliases", () => {

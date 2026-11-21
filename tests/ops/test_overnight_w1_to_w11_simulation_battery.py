@@ -13,7 +13,7 @@ def test_overnight_battery_fast_mode_produces_sealed_w1_10_matrix_and_w11_slate(
         write_artifacts=False,
     )
     assert report["schema"] == "gse.overnight.w1_to_w11.simulation_battery.v1"
-    assert report["w1_to_w10_oos"]["games_evaluated"] == 147
+    assert report["w1_to_w10_oos"]["games_evaluated"] == 149
     assert float(report["w1_to_w10_oos"]["baseline"]["norm_crps"]) <= 7.0063
     assert float(report["w1_to_w10_oos"]["baseline"]["ece"]) <= 0.0705
     assert len(report["theory_ablation_leaderboard"]) >= 12

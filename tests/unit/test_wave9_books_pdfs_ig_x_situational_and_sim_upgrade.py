@@ -34,6 +34,7 @@ from gse_engine.compute.corpus_situational_integrator import (
 )
 
 
+@pytest.mark.usefixtures("stage0_frozen_clock")
 def test_phase_a_all_five_corpus_pillars_wired_on_week10_matchup() -> None:
     """Every Book, PDF, IG, X, Situational 279, and Coaching pillar must be load-bearing."""
     s0 = load_stage0_game_roster_allowlist("NE", "DET", week=10)
@@ -221,6 +222,7 @@ def test_pbp_simulator_responds_directly_to_stage2_load_bearing_priors() -> None
     assert callable(compile_all_books_pdfs_ig_x_and_situational_priors)
 
 
+@pytest.mark.usefixtures("stage0_frozen_clock")
 def test_wave12_intelligence_efficiency_and_snap_effectiveness() -> None:
     """Verify Wave 12 deep pillar telemetry, cached speed, and snap-level sim coupling."""
     assert hasattr(TeamPillarSignals, "__slots__")

@@ -23,6 +23,9 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+for _p in (str(REPO_ROOT / "src"), str(REPO_ROOT)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 _ESPN_INACTIVE_INJURY_STATUSES = {"out", "injured reserve", "doubtful"}
 _ESPN_INACTIVE_ROSTER_STATUS_TYPES = {

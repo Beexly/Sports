@@ -765,7 +765,7 @@ def test_14_storefront_quarantine_verification() -> None:
 
     # 1. tnf-all-in-pack must have forSale: false
     tnf_block_match = re.search(
-        r'slug:\s*"tnf-all-in-pack"[\s\S]{0,1200}?forSale:\s*(true|false)',
+        r'slug:\s*"tnf-all-in-pack"[\s\S]{0,2500}?forSale:\s*(true|false)',
         catalog_text,
     )
     assert tnf_block_match is not None, "Could not locate tnf-all-in-pack block in catalog.ts"
@@ -779,11 +779,11 @@ def test_14_storefront_quarantine_verification() -> None:
     ]:
         assert "Mark Andrews OVER 2.5" not in content, f"Found banned teaser in {path_name}"
 
-    # 3. Active Week 10 slate content present in the catalog (canonical slate
-    # surface). Rolled from Week 9 tokens 2026-11-13: the packages page moved to
+    # 3. Active Week 11 slate content present in the catalog (canonical slate
+    # surface). Rolled from Week 10 tokens 2026-11-21: the packages page moved to
     # "link, never quote" copy, so matchup presence is enforced on catalog.ts
     # only; the stale-matchup absence check below still covers all three files.
-    for matchup in ("NE @ DET", "KC @ ATL", "HOU @ CLE", "LAC @ BAL"):
+    for matchup in ("IND @ HOU", "TEN @ DAL", "TB @ DET", "PIT @ PHI"):
         assert matchup in catalog_text, f"Missing {matchup} in catalog.ts"
 
     # 4. Zero stale 2024 Week 9 matchups (DET @ GB, MIA @ BUF, IND @ MIN, TB @ KC) in storefront

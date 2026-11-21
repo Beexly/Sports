@@ -120,6 +120,7 @@ def verify_layer_6_corpus_streams_15l_15m_and_data_freshness() -> Dict[str, Any]
         causal_ol_continuity_and_half_splits_engine,
         causal_third_down_cpoe_st_engine,
         causal_sequencing_trench_punting_engine,
+        penalty_discipline_and_defender_coverage_16d,
         whitefield_and_nflverse_metrics_engine,
     )
     from scripts.ops.gse_coach_mind_simulator import (
@@ -311,6 +312,15 @@ def verify_layer_6_corpus_streams_15l_15m_and_data_freshness() -> Dict[str, Any]
         "stream_16b_away_null_hold_edge",
         "stream_16b_home_null_hold_edge",
         "stream_16b_net_seq_trench_punt_diff",
+        "stream_16d_away_yac_resilience_edge",
+        "stream_16d_home_yac_resilience_edge",
+        "stream_16d_away_def_yac_suppression_edge",
+        "stream_16d_home_def_yac_suppression_edge",
+        "stream_16d_away_def_pbu_edge",
+        "stream_16d_home_def_pbu_edge",
+        "stream_16d_away_null_hold_edge",
+        "stream_16d_home_null_hold_edge",
+        "stream_16d_net_pen_cov_diff",
         "julia_carleman_5level_audit_ready",
     ]
     missing = [k for k in required_cond_keys if k not in cond or cond[k] is None]
@@ -379,6 +389,10 @@ def verify_layer_6_corpus_streams_15l_15m_and_data_freshness() -> Dict[str, Any]
         ("stream_16b_away_trench_bt_edge", "stream_16b_home_trench_bt_edge"),
         ("stream_16b_away_punt_fp_edge", "stream_16b_home_punt_fp_edge"),
         ("stream_16b_away_null_hold_edge", "stream_16b_home_null_hold_edge"),
+        ("stream_16d_away_yac_resilience_edge", "stream_16d_home_yac_resilience_edge"),
+        ("stream_16d_away_def_yac_suppression_edge", "stream_16d_home_def_yac_suppression_edge"),
+        ("stream_16d_away_def_pbu_edge", "stream_16d_home_def_pbu_edge"),
+        ("stream_16d_away_null_hold_edge", "stream_16d_home_null_hold_edge"),
     ]
     for ka, kh in swap_pairs:
         if abs(float(cond[ka]) - float(cond_sw[kh])) > 1e-6 or abs(float(cond[kh]) - float(cond_sw[ka])) > 1e-6:
@@ -421,6 +435,10 @@ def verify_layer_6_corpus_streams_15l_15m_and_data_freshness() -> Dict[str, Any]
         raise RuntimeError("[PRE-SIM GATE FAIL] stream_16b_net_seq_trench_punt_diff antisymmetry violated.")
     if float(cond["stream_16b_away_null_hold_edge"]) != 0.0 or float(cond["stream_16b_home_null_hold_edge"]) != 0.0:
         raise RuntimeError("[PRE-SIM GATE FAIL] Stream 16B null hold must remain strictly 0.0.")
+    if abs(float(cond["stream_16d_net_pen_cov_diff"]) + float(cond_sw["stream_16d_net_pen_cov_diff"])) > 1e-6:
+        raise RuntimeError("[PRE-SIM GATE FAIL] stream_16d_net_pen_cov_diff antisymmetry violated.")
+    if float(cond["stream_16d_away_null_hold_edge"]) != 0.0 or float(cond["stream_16d_home_null_hold_edge"]) != 0.0:
+        raise RuntimeError("[PRE-SIM GATE FAIL] Stream 16D null hold must remain strictly 0.0.")
     if abs(float(cond["stream_15n_kickoff_yl_differential"]) + float(cond_sw["stream_15n_kickoff_yl_differential"])) > 1e-6:
         raise RuntimeError("LAYER6_KICKOFF_ANTISYMMETRY_BROKEN")
     if float(cond["stream_15m_home_questionable_sigma"]) <= float(cond["stream_15m_away_questionable_sigma"]):
@@ -494,6 +512,10 @@ def verify_layer_6_corpus_streams_15l_15m_and_data_freshness() -> Dict[str, Any]
         "sequencing_trench_punting_16b_live": hasattr(
             causal_sequencing_trench_punting_engine,
             "evaluate_causal_16b_seq_trench_punt_matchup",
+        ),
+        "penalty_coverage_16d_live": hasattr(
+            penalty_discipline_and_defender_coverage_16d,
+            "evaluate_causal_16d_penalty_coverage_matchup",
         ),
         "ftn_joined_rows": int(deep_15n.get("ftn_joined_rows", 0)),
         "snap_rows": int(deep_15n.get("snap_rows", 0)),

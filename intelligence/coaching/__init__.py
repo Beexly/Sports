@@ -23,6 +23,7 @@ from . import (
     causal_third_down_cpoe_st_engine,
     causal_sequencing_trench_punting_engine,
     spatial_ghosts_and_step_turn_evaluator,
+    penalty_discipline_and_defender_coverage_16d,
 )
 from .provider import CoachingEngineProvider
 
@@ -46,4 +47,5 @@ __all__ = ["common", "load", "proe", "fingerprint", "tenures", "regime",
            "causal_third_down_cpoe_st_engine",
            "causal_sequencing_trench_punting_engine",
            "spatial_ghosts_and_step_turn_evaluator",
+           "penalty_discipline_and_defender_coverage_16d",
            "CoachingEngineProvider"]

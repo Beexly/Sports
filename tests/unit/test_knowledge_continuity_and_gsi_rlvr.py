@@ -114,7 +114,13 @@ def test_future_week_simulation_hold_gate_blocks_week11_without_approval() -> No
         cwd=str(REPO_ROOT),
         capture_output=True,
         text=True,
-        env={**dict(__import__("os").environ), "GSE_OPERATOR_APPROVED_SIM_WEEKS": ""},
+        env={
+            **dict(__import__("os").environ),
+            "GSE_OPERATOR_APPROVED_SIM_WEEKS": "",
+            "PYTHONPATH": __import__("os").pathsep.join(
+                [str(REPO_ROOT / "src"), str(REPO_ROOT)]
+            ),
+        },
         check=False,
     )
     assert proc.returncode != 0
