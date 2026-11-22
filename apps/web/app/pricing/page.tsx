@@ -14,7 +14,7 @@ import { TerminalV2PricingView } from "@/components/pricing/terminal-v2-pricing-
 export const metadata: Metadata = {
   title: { absolute: "Pricing & Plans | Galaxy Sports Edge" },
   description:
-    "No monthly subscription needed right now. One-time Week 10 NFL packs: Player Props & SGPs ($29), Sunday & MNF Best Bets ($39), RedZone Standalone DFS ($39.99), and All-Access Bundle ($49). Every settled result is recomputed from the database and published at /record.",
+    "No monthly subscription needed right now. One-time Week 11 Sunday, SNF, MNF & Week 12 Thanksgiving NFL packs: Player Props & SGPs ($29), Sunday & MNF Best Bets ($39), RedZone Standalone DFS ($39.99), and All-Access Bundle ($49). Every settled result is recomputed from the database and published at /record.",
   alternates: { canonical: "/pricing" },
 };
 

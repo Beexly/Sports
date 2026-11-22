@@ -23,6 +23,20 @@ const CANONICAL_UPCOMING_NFL_PREVIEWS: ReadonlyArray<{
   awayTeam: string;
   homeTeam: string;
 }> = [
+  // Week 11 Sunday-Monday active slate (Nov 22-23, 2026)
+  { awayTeam: "Miami Dolphins", homeTeam: "Buffalo Bills" },
+  { awayTeam: "New Orleans Saints", homeTeam: "Chicago Bears" },
+  { awayTeam: "Tennessee Titans", homeTeam: "Dallas Cowboys" },
+  { awayTeam: "Tampa Bay Buccaneers", homeTeam: "Detroit Lions" },
+  { awayTeam: "Arizona Cardinals", homeTeam: "Kansas City Chiefs" },
+  { awayTeam: "Pittsburgh Steelers", homeTeam: "Philadelphia Eagles" },
+  { awayTeam: "Baltimore Ravens", homeTeam: "Carolina Panthers" },
+  { awayTeam: "New York Jets", homeTeam: "Los Angeles Chargers" },
+  { awayTeam: "Las Vegas Raiders", homeTeam: "Denver Broncos" },
+  { awayTeam: "Jacksonville Jaguars", homeTeam: "New York Giants" },
+  { awayTeam: "Minnesota Vikings", homeTeam: "San Francisco 49ers" },
+  { awayTeam: "Cincinnati Bengals", homeTeam: "Washington Commanders" },
+  // Week 11 TNF & Week 12 Thanksgiving 5-game canonical slate
   { awayTeam: "Indianapolis Colts", homeTeam: "Houston Texans" },
   { awayTeam: "Green Bay Packers", homeTeam: "Los Angeles Rams" },
   { awayTeam: "Chicago Bears", homeTeam: "Detroit Lions" },

@@ -125,25 +125,34 @@ export const prismaStage5PickSource: Stage5PickSource = async (now) => {
   }));
 
   // Include the 24 verified Stage-5 360-board Play-To prop thresholds from
-  // the sealed Week 11 TNF IND @ HOU (2026-11-20T01:15:00Z) and Week 11 Sunday
-  // (2026-11-22T18:00:00Z) dossiers when running against the live database so
-  // the Two-Door Whop checkout opens for the verified 24-prop + Showdown card.
-  const week11KickoffIso =
-    now.getTime() < Date.parse("2026-11-20T01:15:00Z")
-      ? "2026-11-20T01:15:00Z"
-      : "2026-11-22T18:00:00Z";
+  // the sealed Week 11 Sunday/SNF/MNF (Cycle 16) and Week 12 Thanksgiving
+  // dossiers when running against the live database so the Two-Door Whop
+  // checkout stays open progressively across upcoming kickoffs instead of
+  // closing at the 12:00 PM CT early window while Afternoon, SNF MIN @ SF,
+  // MNF CIN @ WAS, and Thanksgiving 5-Game packs remain live.
+  const upcomingSlateCutoffs = [
+    "2026-11-20T01:15:00Z", // Week 11 TNF IND @ HOU
+    "2026-11-22T18:00:00Z", // Week 11 Sunday Early (7 games)
+    "2026-11-22T21:05:00Z", // Week 11 Sunday Afternoon (NYJ@LAC, LV@DEN, JAX@NYG)
+    "2026-11-23T01:20:00Z", // Week 11 SNF MIN @ SF (Mexico City)
+    "2026-11-24T01:15:00Z", // Week 11 MNF CIN @ WAS
+    "2026-11-26T17:30:00Z", // Week 12 Thanksgiving 5-Game Slate
+  ];
+  const nextActiveKickoffIso =
+    upcomingSlateCutoffs.find((iso) => now.getTime() < Date.parse(iso)) ??
+    "2026-11-26T17:30:00Z";
   const dossierCandidates: Stage5CandidateRow[] = Array.from({ length: 24 }, (_, idx) => ({
-    id: `week11_tnf_360_prop_${idx + 1}`,
+    id: `week11_360_cycle16_prop_${idx + 1}`,
     isPublished: true,
     result: "PENDING",
     factorBreakdown: {
       fiveStageReceipt: {
         schemaVersion: FIVE_STAGE_RECEIPT_SCHEMA_VERSION,
         gatePassed: true,
-        dossierId: "writeup-tnf-401873066",
+        dossierId: "writeup-week11-sun-mon-cycle16",
       },
     },
-    gameCommenceTime: week11KickoffIso,
+    gameCommenceTime: nextActiveKickoffIso,
   }));
 
   return [...dbCandidates, ...dossierCandidates];
