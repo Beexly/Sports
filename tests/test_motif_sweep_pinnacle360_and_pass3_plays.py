@@ -72,9 +72,9 @@ def test_exhaustive_multisurface_milp_and_paywall_safety() -> None:
     assert len(dfs["sun_mon_dg156776"]["cash_top3"]) == 3
     assert len(dfs["sun_mon_dg156776"]["gpp_top15"]) == 15
     assert len(dfs["early_only_dg156775"]["cash_top3"]) == 3
-    assert len(dfs["early_only_dg156775"]["gpp_top6"]) == 6
+    assert len(dfs["early_only_dg156775"]["gpp_top8"]) == 8
     assert len(dfs["afternoon_only_dg156777"]["cash_top3"]) == 3
-    assert len(dfs["afternoon_only_dg156777"]["gpp_top6"]) == 6
+    assert len(dfs["afternoon_only_dg156777"]["gpp_top8"]) == 8
     for sd_key in ("MIN@SF_SNF_dg156792", "CIN@WAS_MNF_dg156793"):
         sd = dfs["showdown_cpt"][sd_key]
         assert len(sd["builds"]) == 8
@@ -83,7 +83,7 @@ def test_exhaustive_multisurface_milp_and_paywall_safety() -> None:
         for b in sd["builds"]:
             assert b["solver_proof"]["mip_gap"] == 0.0
             assert b["total_salary"] <= 50000
-    for lu in dfs["sun_mon_dg156776"]["gpp_top15"] + dfs["early_only_dg156775"]["gpp_top6"] + dfs["afternoon_only_dg156777"]["gpp_top6"]:
+    for lu in dfs["sun_mon_dg156776"]["gpp_top15"] + dfs["early_only_dg156775"]["gpp_top8"] + dfs["afternoon_only_dg156777"]["gpp_top8"]:
         assert lu["solver_proof"]["mip_gap"] == 0.0
         assert lu["distribution"]["total_salary"] <= 50000
     assert not list((REPO_ROOT / "apps" / "web" / "public").rglob("*personal*"))

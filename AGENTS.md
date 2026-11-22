@@ -23758,3 +23758,19 @@ Counts (timeline items in window, originals + replies + reposts): @PFF ~27, @cma
   - Re-solved all `5` DraftKings surfaces (`dg=156776` `3+15`, `dg=156775` `3+6`, `dg=156777` `3+6`, `MIN@SF dg=156792` & `CIN@WAS dg=156793` `8+8` with `5` unique Captains each, `mip_rel_gap = 0.0`).
 - **Next-Layer Verification Suite (`10/10` Pytest, `19/19` Web Vitest / `458/458` Tests, `38/38` Guardrails):**
   - Ran `19` additional `apps/web` Vitest suites (cron auth enforcement `201` tests, DFS/game-room/slate-twin paywalls, `no-bet` adversary, Stripe checkout/webhook/mutation invariants, calibration math/Kelly/public state, mobile-nav IA): **`19/19` files, `458/458` tests PASS**; `pytest` `10/10` PASS; `npm run nova:cycle:dry` OK; `definition-of-done.mjs` `4/4` PASS; `scripts/guardrails/run-all.mjs` **`38/38` PASS** (`155543ms`, RC `0`); live storefront `storefront_ok = True` (`/api/picks*` fail-closed `503`).
+
+---
+
+## 2026-11-22 OVERNIGHT REALIGN CYCLE 7 VERIFICATION (QB-SEPARATED RB RUSH PHYSICS + 3+8 EARLY/AFTERNOON MILP + MOBILE CORE TSC + 230/230 AUTH/WHOP/PICKS VITEST + 38/38 GUARDRAILS)
+
+- **Logged At:** `2026-11-22T03:20:14Z` (`2026-11-21T21:20:14-06:00`, Branch `feat/overnight-goal-2026-11-21`, Cycle 5 SHAs: `Beexly/Sports` `main` `bf79d2f391635bef89850555ca455cf1f5dd6ef8`, `Beexly/agent-bus` `ff89c99`; Cycle 6 SHAs: `Beexly/Sports` `main` `e28f19fe758ba0ed0265a9beac0467e2b47565ab`, `Beexly/agent-bus` `5b5673f`)
+- **Physical QB-vs-RB Rushing Separation (`run_nov22_sun_mon_jev_full_slate_sim.py`, `run_nov22_sun_mon_jev_pass3_and_variations.py`):**
+  - Separated starter QB scrambling/designed rush expectation (`qb_rush_expectation * 0.85`) from team rushing totals BEFORE allocating conserved RB rushing shares (`team_rb_rush_yds = max(42.0, (team_rush_yds - qb_rush_expectation * 0.85) * 0.86)`, `team_rb_rush_att = clip(team_rb_rush_yds / 3.95, 10.0, 38.0)`), plus weighted `_eb_rush_weight` role clarity (`0.30 * dk_avg + 0.45 * sal_prior`).
+  - **Stage 4 Calibration Gains (Cycle 6 -> Cycle 7 across `12` games & `543` two-sided Pinnacle props):**
+    - `full_total_mae`: `3.046 -> 3.030`, `full_spread_mae`: `3.458 -> 3.438`, `h1_total_mae`: `1.118 -> 1.105`, `h1_spread_mae`: `2.127 -> 2.118`, `q1_total_mae`: `1.852 -> 1.844`, `q1_spread_mae`: `0.944`.
+    - Briers: `full_ml`: `0.01198 -> 0.01148`, `h1_ml`: `0.00829 -> 0.00803`, `q1_ml`: `0.00614 -> 0.00604`, `full_total`: `0.01855 -> 0.01846`, `full_spread`: `0.02330`.
+    - Props (`287` qualified): `overall_prop_mae_vs_line`: `3.604 -> 3.578`, `rush_yds` `mae_vs_line` `7.650 -> 7.401` (`median_signed_diff = +1.720`, `brier = 0.04543` vs `0.04708`), `rush_att` `brier = 0.04858` (vs `0.05289`), `max_conservation_residual = 6.66e-16`.
+- **Deepened 5-Surface Exact MILP (`solve_nov22_pass3_exhaustive_multisurface_personal_plays.py`):**
+  - Expanded Early-Only (`dg=156775`) and Afternoon-Only (`dg=156777`) GPP portfolios from `6 -> 8` builds each (`3+15` Sun-Mon, `3+8` Early, `3+8` Afternoon, `8+8` Official Showdown CPT `MIN@SF dg=156792` & `CIN@WAS dg=156793` with `5` unique CPTs each), all `mip_rel_gap = 0.0`.
+- **Next-Layer Audits & Zero-Failure Verification:**
+  - Fresh live Layer 1-7 data refresh (`active_pool=543`, `excluded=87`, `refs=HONEST_EMPTY_UNPOSTED_PREGAME`); `apps/mobile` `lint-rules --self-test` (`9/9`), `lint-rules` (`48` files, `0` violations), `tsc -p apps/mobile/tsconfig.core.json --noEmit` (exit `0`), `npm run mobile:test` **`150/150` PASS (`0` FAIL)**; `pytest` `10/10` PASS; `19` additional `apps/web` Vitest suites (admin auth gate, AI control plane authority, middleware contract, picks gates & stale kill-switch, public record manifests, settle-picks free-first & paid governor, Whop/Telegram entitlements, proof-of-record): **`19/19` files, `230/230` tests PASS**; `nova:cycle:dry` OK; `definition-of-done.mjs` `4/4` PASS; `scripts/guardrails/run-all.mjs` **`38/38` PASS** (`152883ms`, RC `0`).

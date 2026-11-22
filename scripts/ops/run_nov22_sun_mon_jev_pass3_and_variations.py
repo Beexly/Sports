@@ -311,7 +311,6 @@ def simulate_pass3_worlds(
             mu_tm_pts = float(np.mean(team_pts))
             team_pass_yds = np.clip(anchor_pass + (team_pts - mu_tm_pts) * 4.2 + (script_pass_w - pass_share) * 170.0 + 28.0 * z_tm, 105.0, 455.0)
             team_rush_yds = np.clip(anchor_rush + (team_pts - mu_tm_pts) * 2.1 - (script_pass_w - pass_share) * 105.0 + 18.0 * z_tm, 42.0, 265.0)
-            team_rush_att = np.clip(team_rush_yds / 4.35, 11.0, 42.0)
             team_pass_tds = np.clip(team_tds * script_pass_w * 1.08, 0.4, 5.5)
             team_rush_tds = np.clip(team_tds * (1.0 - script_pass_w * 0.88), 0.15, 4.0)
             team_comps = np.clip(team_pass_yds / 10.9, 12.0, 38.0)
@@ -341,13 +340,13 @@ def simulate_pass3_worlds(
                 sal_prior = max(0.0, (float(pl["salary"]) - 3500.0) / 360.0)
                 if gp == 0 and dk_avg <= 0.1:
                     return 0.02
-                role_prior = max(0.15, 0.35 * dk_avg + 0.25 * sal_prior)
+                role_prior = max(0.15, 0.30 * dk_avg + 0.45 * sal_prior)
                 u = pl.get("pbp_usage")
                 if u and gp > 0:
                     pbp_rush_val = (
                         float(u.get("rush_yds", 0.0)) * 0.12
-                        + float(u.get("rush_att", 0.0)) * 0.30
-                        + float(u.get("rush_tds", 0.0)) * 1.5
+                        + float(u.get("rush_att", 0.0)) * 0.35
+                        + float(u.get("rush_tds", 0.0)) * 1.2
                     ) / gp
                     w_pbp = gp / (gp + 3.0)
                     return max(0.04, w_pbp * pbp_rush_val + (1.0 - w_pbp) * role_prior)
@@ -378,6 +377,7 @@ def simulate_pass3_worlds(
                 res_err = float(np.max(np.abs(rec_shares.sum(axis=1) - 1.0)))
                 max_conservation_residual = max(max_conservation_residual, res_err)
 
+            qb_rush_expectation = 14.0
             qbs.sort(key=lambda i: (0 if pool[i]["name"] == tm_ctx["qb1"] else 1, -pool[i]["salary"], -pool[i]["pbp_dk_pg"]))
             for rank_q, qb_i in enumerate(qbs):
                 is_daniels = "jalon daniels" in pool[qb_i]["name"].lower()
@@ -404,6 +404,7 @@ def simulate_pass3_worlds(
                     else:
                         qb_rush_base = prior_rush
                         qb_int_lambda = float(np.clip(0.55 + tm_j["jev_turnover_rate"] * 8.5, 0.25, 1.45))
+                    qb_rush_expectation = float(np.clip(qb_rush_base, 3.0, 52.0))
                     qb_rush_sd = max(6.0, 0.55 * qb_rush_base + 5.5)
                     qb_r_yds = np.clip(qb_rush_base + rng.normal(0.0, qb_rush_sd, size=N_WORLDS), -2.0, 95.0)
                     qb_r_td = (rng.random(N_WORLDS) < float(np.clip(0.03 + 0.006 * qb_rush_base, 0.03, 0.34))).astype(np.float64)
@@ -432,10 +433,13 @@ def simulate_pass3_worlds(
                     rush_yds[:, qb_i] = qb_r_yds.astype(np.float32)
                     rush_att[:, qb_i] = np.clip(qb_r_yds / 5.4, 0.0, 14.0).astype(np.float32)
 
+            team_rb_rush_yds = np.maximum(42.0, (team_rush_yds - qb_rush_expectation * 0.85) * 0.86)
+            team_rb_rush_att = np.clip(team_rb_rush_yds / 3.95, 10.0, 38.0)
+
             rbs.sort(key=lambda i: (-_eb_rush_weight(pool[i]), -pool[i]["salary"]))
             rb_shares = np.zeros((N_WORLDS, len(rbs)), dtype=np.float64)
             if rbs:
-                rb_raw = np.power(np.array([_eb_rush_weight(pool[i]) for i in rbs], dtype=np.float64), 1.25)
+                rb_raw = np.power(np.array([_eb_rush_weight(pool[i]) for i in rbs], dtype=np.float64), 1.20)
                 rb_alpha = np.maximum(0.02, (rb_raw / max(1e-9, rb_raw.sum())) * 13.0)
                 rb_draws = rng.gamma(rb_alpha, 1.0, size=(N_WORLDS, len(rbs)))
                 rb_shares = rb_draws / np.maximum(1e-9, rb_draws.sum(axis=1, keepdims=True))
@@ -454,8 +458,8 @@ def simulate_pass3_worlds(
 
             for col_r, r_i in enumerate(rbs):
                 sh_r = rb_shares[:, col_r]
-                p_ru = team_rush_yds * sh_r * 0.81
-                p_ru_att = team_rush_att * sh_r * 0.84
+                p_ru = team_rb_rush_yds * sh_r
+                p_ru_att = team_rb_rush_att * sh_r
                 p_rutd = rng.poisson(np.clip(team_rush_tds * sh_r, 0.0, 3.0))
                 rush_yds[:, r_i] = p_ru.astype(np.float32)
                 rush_att[:, r_i] = p_ru_att.astype(np.float32)

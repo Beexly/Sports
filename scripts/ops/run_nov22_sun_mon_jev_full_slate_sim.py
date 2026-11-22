@@ -627,10 +627,12 @@ def simulate_10k_conserved_worlds(
                 assert float(np.max(np.abs(rec_shares.sum(axis=1) - 1.0))) < 1e-6
 
             # Allocate QBs (QB1 gets ~97% unless backup scenarios)
+            qb_rush_expectation = 14.0
             qbs.sort(key=lambda i: (0 if pool[i]["name"] == tm_ctx["qb1"] else 1, -pool[i]["salary"], -pool[i]["pbp_dk_pg"]))
             for rank_q, qb_i in enumerate(qbs):
                 if rank_q == 0:
                     qb_rush_base = 18.0 + (22.0 if "allen" in pool[qb_i]["name"].lower() or "daniels" in pool[qb_i]["name"].lower() or "mahomes" in pool[qb_i]["name"].lower() or "kyler" in pool[qb_i]["name"].lower() else 4.0)
+                    qb_rush_expectation = float(np.clip(qb_rush_base, 4.0, 52.0))
                     qb_rush_yds = np.clip(qb_rush_base + rng.normal(0.0, 14.0, size=N_WORLDS), -2.0, 95.0)
                     qb_rush_td = (rng.random(N_WORLDS) < (0.28 if qb_rush_base > 25.0 else 0.11)).astype(np.float64)
                     qb_ints = rng.poisson(np.clip(0.55 + tm_j["jev_turnover_rate"] * 8.5, 0.25, 1.45), size=N_WORLDS)
@@ -672,9 +674,10 @@ def simulate_10k_conserved_worlds(
                     + np.where(p_rec_yds >= 100.0, 3.0, 0.0)
                 )
 
+            team_rb_rush_yds = np.maximum(42.0, (team_rush_yds - qb_rush_expectation * 0.85) * 0.86)
             for col_r, r_i in enumerate(rbs):
                 sh_r = rb_shares[:, col_r]
-                p_rush_yds = team_rush_yds * sh_r * 0.81
+                p_rush_yds = team_rb_rush_yds * sh_r
                 p_rush_tds = rng.poisson(np.clip(team_rush_tds * sh_r, 0.0, 3.0))
                 rush_pts = p_rush_yds * 0.1 + p_rush_tds * 6.0 + np.where(p_rush_yds >= 100.0, 3.0, 0.0)
                 tot_rb = rush_pts + rec_pts_by_idx.get(r_i, 0.0)

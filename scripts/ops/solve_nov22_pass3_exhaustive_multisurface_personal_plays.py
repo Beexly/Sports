@@ -362,7 +362,7 @@ def main() -> int:
     _, ev_out_gpp = solve_classic_portfolio(ev_out_pool, worlds_ev_out, ev_out_pool, 1, 3, "EVANS-OUT", qb_cap=2, skill_cap=2)
 
     # Early-Only dg=156775 (match by normalized name+team+position since DK assigns separate IDs per draftGroup!)
-    print("[PASS 3 SOLVER] Solving Sunday Early-Only Classic (dg=156775) Cash=3, GPP=6...", flush=True)
+    print("[PASS 3 SOLVER] Solving Sunday Early-Only Classic (dg=156775) Cash=3, GPP=8...", flush=True)
     early_csv = REPO_ROOT / "data" / "dfs" / "dk_salaries_nov22_early_dg156775_2026_11_21.csv"
     early_rows_by_key: dict[tuple[str, str, str], dict[str, str]] = {}
     with early_csv.open("r", encoding="utf-8-sig", newline="") as f:
@@ -385,11 +385,11 @@ def main() -> int:
             early_pool.append(p_copy)
     early_worlds = worlds_base[:, early_idx]
     early_comb = compute_exact_combinatorial_space(early_pool, 50000)
-    early_cash, early_gpp = solve_classic_portfolio(early_pool, early_worlds, early_pool, 3, 6, "PASS3-EARLY", qb_cap=3, skill_cap=4)
+    early_cash, early_gpp = solve_classic_portfolio(early_pool, early_worlds, early_pool, 3, 8, "PASS3-EARLY", qb_cap=3, skill_cap=4)
     _write_dk_csv(REPO_ROOT / "data" / "dfs" / "garrett_personal_nov22_early_dg156775_optimal_dk_upload_2026_11_21.csv", early_cash + early_gpp)
 
     # Afternoon-Only dg=156777 (NYJ@LAC, JAX@NYG, LV@DEN)
-    print("[PASS 3 SOLVER] Solving Sunday Afternoon-Only Classic (dg=156777) Cash=3, GPP=6...", flush=True)
+    print("[PASS 3 SOLVER] Solving Sunday Afternoon-Only Classic (dg=156777) Cash=3, GPP=8...", flush=True)
     aft_csv = REPO_ROOT / "data" / "dfs" / "dk_salaries_nov22_afternoon_dg156777_2026_11_21.csv"
     aft_rows_by_key: dict[tuple[str, str, str], dict[str, str]] = {}
     with aft_csv.open("r", encoding="utf-8-sig", newline="") as f:
@@ -411,7 +411,7 @@ def main() -> int:
             aft_pool.append(p_copy)
     aft_worlds = worlds_base[:, aft_idx]
     aft_comb = compute_exact_combinatorial_space(aft_pool, 50000)
-    aft_cash, aft_gpp = solve_classic_portfolio(aft_pool, aft_worlds, aft_pool, 3, 6, "PASS3-AFT", qb_cap=3, skill_cap=4)
+    aft_cash, aft_gpp = solve_classic_portfolio(aft_pool, aft_worlds, aft_pool, 3, 8, "PASS3-AFT", qb_cap=3, skill_cap=4)
     _write_dk_csv(REPO_ROOT / "data" / "dfs" / "garrett_personal_nov22_afternoon_dg156777_optimal_dk_upload_2026_11_21.csv", aft_cash + aft_gpp)
 
     # Primetime Showdowns using REAL official DraftKings CPT & FLEX CSVs (dg=156792, dg=156793)
@@ -448,12 +448,14 @@ def main() -> int:
         "early_only_dg156775": {
             "combinatorial_space": early_comb,
             "cash_top3": early_cash,
-            "gpp_top6": early_gpp,
+            "gpp_top6": early_gpp[:6],
+            "gpp_top8": early_gpp,
         },
         "afternoon_only_dg156777": {
             "combinatorial_space": aft_comb,
             "cash_top3": aft_cash,
-            "gpp_top6": aft_gpp,
+            "gpp_top6": aft_gpp[:6],
+            "gpp_top8": aft_gpp,
         },
         "showdown_cpt": {
             "MIN@SF_SNF_dg156792": sd_min_sf,
@@ -483,14 +485,14 @@ def main() -> int:
         for sl, p in lu["slots"].items():
             md.append(f"- **{sl}:** {p['name']} ({p['team']} vs {p['opponent']}, `${p['salary']:,}`, mean `{p['sim_mean']}`, `{p['status']}`)")
 
-    md += ["", "## 3. Sunday Early-Only (`dg=156775`) Optimal Cash (3) & GPP (6)"]
+    md += ["", "## 3. Sunday Early-Only (`dg=156775`) Optimal Cash (3) & GPP (8)"]
     for lu in early_cash + early_gpp[:3]:
         d = lu["distribution"]
         md.append(f"### {lu['id']} -- Salary `${d['total_salary']:,}` | Mean `{d['sim_mean']}` | p90 `{d['sim_p90']}` | JEV `{lu['jev_stress']['jev_confidence_score']}`")
         for sl, p in lu["slots"].items():
             md.append(f"- **{sl}:** {p['name']} ({p['team']} vs {p['opponent']}, `${p['salary']:,}`, mean `{p['sim_mean']}`, `{p['status']}`)")
 
-    md += ["", "## 3B. Sunday Afternoon-Only (`dg=156777`) Optimal Cash (3) & GPP (6)"]
+    md += ["", "## 3B. Sunday Afternoon-Only (`dg=156777`) Optimal Cash (3) & GPP (8)"]
     for lu in aft_cash + aft_gpp[:3]:
         d = lu["distribution"]
         md.append(f"### {lu['id']} -- Salary `${d['total_salary']:,}` | Mean `{d['sim_mean']}` | p90 `{d['sim_p90']}` | JEV `{lu['jev_stress']['jev_confidence_score']}`")
@@ -513,7 +515,7 @@ def main() -> int:
     out_md = REPO_ROOT / "docs" / "dfs" / "research" / "2026-11-21" / "NOV22-PASS3-MULTISURFACE-JEV-PERSONAL-PLAYS.md"
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
 
-    print(f"[PASS 3 MULTISURFACE COMPLETE] dg=156776 (3+15), dg=156775 (3+6), dg=156777 (3+6), Official Showdown dg=156792 & 156793 (8+8) -> {out_json}")
+    print(f"[PASS 3 MULTISURFACE COMPLETE] dg=156776 (3+15), dg=156775 (3+8), dg=156777 (3+8), Official Showdown dg=156792 & 156793 (8+8) -> {out_json}")
     return 0
 
 
