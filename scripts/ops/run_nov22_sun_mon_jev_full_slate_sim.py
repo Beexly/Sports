@@ -674,7 +674,7 @@ def simulate_10k_conserved_worlds(
                     + np.where(p_rec_yds >= 100.0, 3.0, 0.0)
                 )
 
-            team_rb_rush_yds = np.maximum(42.0, (team_rush_yds - qb_rush_expectation * 0.85) * 0.86)
+            team_rb_rush_yds = np.maximum(40.0, (team_rush_yds - qb_rush_expectation * 0.85) * 0.82)
             for col_r, r_i in enumerate(rbs):
                 sh_r = rb_shares[:, col_r]
                 p_rush_yds = team_rb_rush_yds * sh_r

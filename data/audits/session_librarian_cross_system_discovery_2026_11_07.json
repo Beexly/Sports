@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-20T07:31:41.499527+00:00",
+  "generated_at_utc": "2026-11-22T03:45:38.470561+00:00",
   "skill": "session-librarian",
   "mutation_safety_status": "READ_ONLY_DISCOVERY_AND_PLAN_ONLY_ZERO_MUTATIONS",
   "cross_system_checklist_8_of_8": {
@@ -9,94 +9,94 @@
       "sessions_discovered": 20,
       "recent_sessions": [
         {
-          "id": "local-9e80f414d6b0613a70fff3f3cfd63c240d578a0e21e7be512d0947d6e1f1b171",
-          "title": null,
-          "model": "qwen/qwen4-max:free",
-          "billing_provider": "custom",
-          "source": "cron",
-          "started": "2026-11-19 23:10:29",
-          "last_active": "2026-11-20 01:07:42"
-        },
-        {
-          "id": "local-597db3cb659b2032522b137897250e63b1e22b56ff1650ef7b2dd1251e804092",
-          "title": "takeover-build-loop \u00b7 Nov 19 19:09",
-          "model": "qwen/qwen4-max:free",
-          "billing_provider": "custom",
-          "source": "cron",
-          "started": "2026-11-19 18:50:49",
-          "last_active": "2026-11-19 19:09:13"
-        },
-        {
-          "id": "local-bb0d2b5d6055264d5097a8c06c3ff1b7a61564784dfdaba3ab3aa3fd71b65c44",
-          "title": "cadence-v2.5-thu-1630 \u00b7 Nov 19 16:55",
-          "model": "qwen/qwen4-max:free",
-          "billing_provider": "custom",
-          "source": "cron",
-          "started": "2026-11-19 16:31:24",
-          "last_active": "2026-11-19 16:55:27"
-        },
-        {
-          "id": "local-66d9f73817ac80f53f397ffc75d9c1643ccecddb26ff3bd16798678e8d64e679",
-          "title": "takeover-build-loop \u00b7 Nov 19 14:50",
-          "model": "qwen/qwen4-max:free",
-          "billing_provider": "custom",
-          "source": "cron",
-          "started": "2026-11-19 13:30:05",
-          "last_active": "2026-11-19 14:50:19"
-        },
-        {
-          "id": "local-155dcf785172b84459086d326214493e75ff2059c3bd49f893e8cc9ebda42c64",
-          "title": "Charcuterie customer info",
-          "model": "qwen4-max",
-          "billing_provider": "custom",
-          "source": "local",
-          "started": "2026-11-16 11:57:08",
-          "last_active": "2026-11-19 09:49:02"
-        },
-        {
-          "id": "local-74344ea357d8d5d2852757a9ebde442f138c76b25cc07fc07d62ce67849f0f28",
-          "title": "takeover-build-loop \u00b7 Nov 19 09:29",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
-          "source": "cron",
-          "started": "2026-11-19 08:02:35",
-          "last_active": "2026-11-19 09:29:26"
-        },
-        {
-          "id": "local-827ae42f59cb115e1ce8dafeca8dbd6c69aa38a17f18f17c84a393ae9c100421",
-          "title": "morning-standup-brief \u00b7 Nov 19 09:09",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
-          "source": "cron",
-          "started": "2026-11-19 09:08:35",
-          "last_active": "2026-11-19 09:08:50"
-        },
-        {
-          "id": "local-b759e85059da8aa6291f4ed6dc26d9617be1513bdb0a54a245481c647486cf7f",
-          "title": "takeover-build-loop \u00b7 Nov 19 04:02",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
-          "source": "cron",
-          "started": "2026-11-19 02:25:28",
-          "last_active": "2026-11-19 04:01:24"
-        },
-        {
-          "id": "local-f322925257edc211389575234b0d1c091bcf3f9fcbabd4297906d3a0a62f448a",
-          "title": "Access charcuterie wolf v8 ecosystem files",
+          "id": "local-f3e4abe9636f337e63e2098fd0046cafd4ac54ccc25b433ce361321a7aba0272",
+          "title": "Resume ip tv session",
           "model": "deepseek/deepseek-v4.1-flash-1017",
-          "billing_provider": "antigravity-subscription-directsdk",
+          "billing_provider": "custom",
           "source": "local",
-          "started": "2026-11-17 11:30:46",
-          "last_active": "2026-11-18 22:47:55"
+          "started": "2026-11-21 14:56:40",
+          "last_active": "2026-11-21 17:00:54"
         },
         {
-          "id": "local-9573574a96fd7af0dbf382e1d67d75637f162b315fe957acdac59e64891a0158",
-          "title": "takeover-build-loop \u00b7 Nov 18 21:28",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
+          "id": "local-d6661b9fb48fd4fd83abba35afb5628c8a79e3b4c558128fdae10b48f25c075c",
+          "title": "Audit and optimize local network TCP/IP",
+          "model": "baidu/ernie-5.5-flash-preview:free",
+          "billing_provider": "nous",
+          "source": "local",
+          "started": "2026-11-21 13:57:50",
+          "last_active": "2026-11-21 14:55:27"
+        },
+        {
+          "id": "local-cfd79c436adf4e526447452d15f80e02456dd52b59097f4976a5de4611b5cea1",
+          "title": "takeover-build-loop \u00b7 Nov 21 14:44",
+          "model": "qwen/qwen4-max:free",
+          "billing_provider": "custom",
           "source": "cron",
-          "started": "2026-11-18 20:19:28",
-          "last_active": "2026-11-18 21:27:53"
+          "started": "2026-11-21 14:04:06",
+          "last_active": "2026-11-21 14:44:17"
+        },
+        {
+          "id": "local-2674bec06b5fe0bbc6da43f248036d5a4b4303427ee7b7faa03fc0bf340191cb",
+          "title": "takeover-build-loop \u00b7 Nov 21 10:03",
+          "model": "qwen/qwen4-max:free",
+          "billing_provider": "custom",
+          "source": "cron",
+          "started": "2026-11-21 08:28:02",
+          "last_active": "2026-11-21 10:02:30"
+        },
+        {
+          "id": "local-745f897a7268d3c96ed8a62668c515737e0b10da70a99088ddb08750cd9786c8",
+          "title": "morning-standup-brief \u00b7 Nov 21 09:29",
+          "model": "qwen/qwen4-max:free",
+          "billing_provider": "custom",
+          "source": "cron",
+          "started": "2026-11-21 09:08:31",
+          "last_active": "2026-11-21 09:28:58"
+        },
+        {
+          "id": "local-770416f6316a058bf31a5c89d76293ac530a4955932683c291692af82b32b47d",
+          "title": "takeover-build-loop \u00b7 Nov 21 04:19",
+          "model": "qwen/qwen4-max:free",
+          "billing_provider": "custom",
+          "source": "cron",
+          "started": "2026-11-21 03:36:29",
+          "last_active": "2026-11-21 04:19:21"
+        },
+        {
+          "id": "local-9b2b1942b573359703d0ad1f4fa06cde570741604058816c5f30ef2bdf690d7b",
+          "title": "takeover-build-loop \u00b7 Nov 20 23:36",
+          "model": "qwen/qwen4-max:free",
+          "billing_provider": "custom",
+          "source": "cron",
+          "started": "2026-11-20 22:17:53",
+          "last_active": "2026-11-20 23:35:45"
+        },
+        {
+          "id": "local-cf33f638967e6a9ed6c8c1c9d71ee4cef31c93679e8b5ef30f850dd32c85f794",
+          "title": "ops-powershell-terminal-fix",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "billing_provider": "custom",
+          "source": "local",
+          "started": "2026-11-20 23:23:20",
+          "last_active": "2026-11-20 23:33:00"
+        },
+        {
+          "id": "local-4ed8159b80eccc4bdbbae6f724490baeee41d7738bce0053bbe50dff8f36d8f7",
+          "title": "takeover-build-loop \u00b7 Nov 20 18:18",
+          "model": "qwen/qwen4-max:free",
+          "billing_provider": null,
+          "source": "cron",
+          "started": "2026-11-20 18:02:39",
+          "last_active": "2026-11-20 18:18:06"
+        },
+        {
+          "id": "local-9fd99322b0bea02af9e08bcba8f2b27914ff3a1fdfb35141c9ab33feaf3a0460",
+          "title": "cadence-v3.0-fri-1630 \u00b7 Nov 20 16:53",
+          "model": "qwen/qwen4-max:free",
+          "billing_provider": null,
+          "source": "cron",
+          "started": "2026-11-20 16:31:15",
+          "last_active": "2026-11-20 16:53:03"
         }
       ]
     },
@@ -123,13 +123,13 @@
       ]
     },
     "4_docs_7_buckets": {
-      "dfs": 131,
-      "predictions": 356,
-      "props": 37,
+      "dfs": 133,
+      "predictions": 359,
+      "props": 38,
       "fantasy": 29,
-      "engine": 2412,
-      "data-sources": 579,
-      "arxiv-program": 1595
+      "engine": 2440,
+      "data-sources": 581,
+      "arxiv-program": 1597
     },
     "5_downloads_dk_exports": [
       "DKSalaries (1).csv",
@@ -140,34 +140,26 @@
       "DKSalaries.csv"
     ],
     "6_git_recent_commits": [
-      "6168cfadc feat(ops,intelligence): add live Week 11 TNF 24-prop/Showdown/-bankroll grader & 32-team 2026 PBP situational/trench/quarter priors",
-      "3b9992d98 fix(tnf,paywall): render all 24 IND @ HOU PLAY props, Play-To limits, Branch B 4-leg SGP & Week 11 Showdown DFS",
-      "265908a13 fix(whop,unlock): migrate verifyWhopMembership to v1 API & auto-unlock PaywallRevealCard on Whop purchase redirect",
-      "df09ae0b3 feat(storefront,whop): unlock stage-5 two-door Whop checkout for Week 11 TNF 24-prop card & wire 12 live Whop plans",
-      "fcfdf4790 feat(week11,tnf): publish live IND @ HOU 24-prop writeup, 77-market board, JEV spine & Stripe/Whop storefront",
-      "fca039460 docs(handoff): epistemic-gate tranche 5 \u2014 44 -> 34 (10 fixed, 0 new), ci.yml validation resurrection, Malik Davis finding named",
-      "513914bc0 fix(epistemic-gate): tranche 5 \u2014 Stage-0 clock pins, ledger single-source, ci.yml validation repair (#1303)",
-      "42a073e58 fix(epistemic-gate): make the settlement regression tests hermetic \u2014 no live ESPN write (#1302)",
-      "1605968bc docs(handoff): epistemic-gate tranche 3 \u2014 suite runs end-to-end (12 collection errors -> 0, 59 real failures visible)",
-      "9fcf0b71f fix(epistemic-gate): add sympy dep + isolated TS compiler for parity tests (#1300)",
-      "bbe77e677 Merge pull request #1291 from Beexly/feat/pregame-engine-dfs-harmony-2026-11-15",
-      "f34a8665f feat(guardrails,w11): verify 100pct corpus wiring and emit Week 11 TNF zero-surprise preflight receipt",
-      "0bd35ee86 chore(ops,gsi): consolidate Vercel crons 40->16, document route IA, GSI RUO grant brief, and hygiene audit",
-      "18eb015b5 docs(gcp,ops): author Motif P1/P2 decision packs and founder program evidence URL verifier",
-      "31ccc4931 feat(ops,gcp): implement Motif P0 L10 observability, L2+L5 event contracts, L6+L7 IAP/IAM, and L9 vault guard"
+      "7e438b5ea chore(ops): overnight REALIGN Cycle 7 -- QB-separated RB rush physics, 3+8 MILP & 230/230 security Vitest",
+      "e28f19fe7 chore(ops): overnight REALIGN Cycle 6 -- mobile 150/150 fix, Motif x-pm, 543-prop Stage 4 & 458/458 Vitest",
+      "bf79d2f39 chore(ops): overnight REALIGN Cycle 5 -- spread de-stretch (3.343 MAE), RB rush cal, Showdown 8+8 corr & 38/38 guardrails",
+      "c093f6e53 feat(sweep): pull & ingest Motif 2026-11-21 ig-pm delta (56 records, 13364 dedup / 174 mind-feed rows)",
+      "64a3c6cb2 feat(realign): cycle 4 pf_pg/pa_pg compendium calibration leap (0.02711 Brier, 1.127 1H MAE), 3+15 Sun-Mon / 5-surface MILP, and contract/crypto/Nova checks",
+      "bf9a66cc4 feat(realign): cycle 3 PBP EB decomposition + Stage 4 calibration (0.0306 Brier), official 5-surface DK Classic & Showdown CPT plays, extra guardrails, and Motif ig-am pull",
+      "43500164a docs(sweep-check): log Nov 21 ig-am/ig-pm/x-pm Motif-VM boundary transparently without reconstruction",
+      "59f146bfd feat(realign): cycle 2 Motif 13258-record sweep, Pinnacle 360 two-sided price-check, Pass 3 deepened JEV, and exhaustive multisurface HiGHS plays",
+      "d53879210 feat(realign): cycle 1 Week 11 Sun-Mon full-slate JEV sim, Nov 21 sweep wiring, exhaustive personal HiGHS plays, and storefront E2E audit",
+      "be1463b85 feat(dual-entity,v2): wire GSN LLC / GSI clean-room artifacts, 8-table bitemporal SQL, 2 CFR 200 effort & 30TB sanitizers, gated Terminal V2 Stripe/Whop & SGP Hidden-Vig tool",
+      "3e6b9c7f2 Merge remote-tracking branch 'origin/main' into feat/overnight-goal-2026-11-21",
+      "063ecdbf9 Nov 21 09:08 CT morning analytics sweep (window through 2124155913757978954): hawkblogger Badass Rating (Sumer Sports charting, formula printed), SumerSight From Pressure to Sack family (edge/interior expected sacks per 100, QB sacks vs expected, DIPRA), sfdata Ball Placement Without Pressure / QB Completions by Air Yards / Accuracy Under Pressure, Dynatyze Playoff SOS Weeks 15-17 by position, Gridiron Aggressiveness full 32, RoundtableSN turnover-worthy throw rate. 20 CSVs under docs/research/2026-11-21/full-tables/.",
+      "d9e390ed8 test(wave5): full-estate verification ledger and purged walk-forward experiments (E1-E3)",
+      "32187130d feat(wave4): wire OTS proof API, 32-stadium PIT weather bridge, autonomy monitors, CI fixes & trials ledger",
+      "832c97333 feat(engine,epistemic,gcp,pfr): add Stream 16D, SuperMimic kinematics, GCP starter kit & epistemic fixes"
     ],
     "7_cron_registry_jobs_count": 28,
     "8_working_tree_verified": true
   },
-  "proposed_organization_plan_table": [
-    {
-      "session_id": "local-9e80f414d6b0613a70fff3f3cfd63c240d578a0e21e7be512d0947d6e1f1b171",
-      "current_title": "<untitled>",
-      "proposed_action": "RENAME_CANDIDATE (awaiting user confirmation)",
-      "proposed_new_title": "gse-week9-session-local-9e",
-      "reason": "Generic/empty session title reduces `/resume <title>` prefix discoverability."
-    }
-  ],
+  "proposed_organization_plan_table": [],
   "cross_session_immunization_bank": [
     {
       "id": "IMM-01",

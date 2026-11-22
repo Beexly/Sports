@@ -294,12 +294,14 @@ def simulate_pass3_worlds(
             def_pass_ypg = float((opp_comp.get("defense_pg") or {}).get("pass_y_pg") or 220.0)
             off_rush_ypg = float((off_comp.get("offense_pg") or {}).get("rush_y_pg") or 112.0)
             def_rush_ypg = float((opp_comp.get("defense_pg") or {}).get("rush_y_pg") or 112.0)
-            qb_pbp_py = off_pass_ypg
+            off_pass_gross = off_pass_ypg + 5.5
+            def_pass_gross = def_pass_ypg + 5.5
+            qb_pbp_py = off_pass_gross
             if starter_qb and starter_qb.get("pbp_usage") and int(starter_qb.get("player_gp") or 0) > 0:
                 qgp = int(starter_qb["player_gp"])
                 w_qb = qgp / (qgp + 3.0)
-                qb_pbp_py = w_qb * (float(starter_qb["pbp_usage"].get("pass_yds", 0.0)) / qgp) + (1.0 - w_qb) * off_pass_ypg
-            anchor_pass = 0.50 * qb_pbp_py + 0.25 * off_pass_ypg + 0.25 * def_pass_ypg
+                qb_pbp_py = w_qb * (float(starter_qb["pbp_usage"].get("pass_yds", 0.0)) / qgp) + (1.0 - w_qb) * off_pass_gross
+            anchor_pass = 0.50 * qb_pbp_py + 0.25 * off_pass_gross + 0.25 * def_pass_gross
             anchor_rush = 0.55 * off_rush_ypg + 0.45 * def_rush_ypg
 
             team_tds = np.maximum(0.5, (team_pts - 4.5) / 6.8)
@@ -433,7 +435,21 @@ def simulate_pass3_worlds(
                     rush_yds[:, qb_i] = qb_r_yds.astype(np.float32)
                     rush_att[:, qb_i] = np.clip(qb_r_yds / 5.4, 0.0, 14.0).astype(np.float32)
 
-            team_rb_rush_yds = np.maximum(42.0, (team_rush_yds - qb_rush_expectation * 0.85) * 0.86)
+            # Anchor RB rushing pool via active roster PBP EB sum + non-QB team trench rush baseline
+            rb_eb_yds_list = []
+            for r_i in rbs:
+                pl_r = pool[r_i]
+                gp_r = max(0, int(pl_r.get("player_gp") or 0))
+                u_r = pl_r.get("pbp_usage") or {}
+                sal_r_est = max(6.0, (float(pl_r["salary"]) - 3400.0) / 72.0)
+                if gp_r > 0:
+                    w_r = gp_r / (gp_r + 3.0)
+                    rb_eb_yds_list.append(w_r * (float(u_r.get("rush_yds", 0.0)) / gp_r) + (1.0 - w_r) * sal_r_est)
+                elif float(pl_r["dk_avg_ppg"]) >= 1.5 or float(pl_r["salary"]) >= 4500:
+                    rb_eb_yds_list.append(sal_r_est)
+            rb_pbp_team_anchor = float(np.clip(sum(rb_eb_yds_list), 40.0, 165.0)) if rb_eb_yds_list else 84.0
+            team_rb_base = np.maximum(40.0, (team_rush_yds - qb_rush_expectation * 0.85) * 0.82)
+            team_rb_rush_yds = np.clip(0.55 * team_rb_base + 0.45 * (0.93 * rb_pbp_team_anchor + (team_rush_yds - anchor_rush) * 0.65), 38.0, 205.0)
             team_rb_rush_att = np.clip(team_rb_rush_yds / 3.95, 10.0, 38.0)
 
             rbs.sort(key=lambda i: (-_eb_rush_weight(pool[i]), -pool[i]["salary"]))
@@ -816,6 +832,21 @@ def main() -> int:
         if (pv.get("1Q") or {}).get("moneyline"):
             q1_ml_briers.append((float(pv["1Q"]["moneyline"]["model_prob"]) - float(pv["1Q"]["moneyline"]["fair_prob"])) ** 2)
 
+    # Reliability / Selectivity Breakdown across Qualified Signals (Evaluation Only)
+    buckets: dict[str, list[float]] = {"50-59": [], "60-69": [], "70-79": [], "80+": []}
+    for pv in period_verdicts.values():
+        for per_d in pv.values():
+            for mkt_d in per_d.values():
+                if not isinstance(mkt_d, dict) or not mkt_d.get("publishAllowed"):
+                    continue
+                cf = int(str(mkt_d.get("confidence", "50/100")).split("/")[0])
+                bkey = "80+" if cf >= 80 else ("70-79" if cf >= 70 else ("60-69" if cf >= 60 else "50-59"))
+                buckets[bkey].append(float(mkt_d.get("edge", 0.0)))
+    for pp in qual_props:
+        cf = int(str(pp.get("confidence", "50/100")).split("/")[0])
+        bkey = "80+" if cf >= 80 else ("70-79" if cf >= 70 else ("60-69" if cf >= 60 else "50-59"))
+        buckets[bkey].append(float(pp.get("edge", 0.0)))
+
     cal_summary = {
         "period_calibration_vs_pinnacle": {
             "full_total_mae": round(float(np.mean(tot_errs)), 3) if tot_errs else None,
@@ -829,6 +860,10 @@ def main() -> int:
             "q1_ml_brier_vs_fair": round(float(np.mean(q1_ml_briers)), 5) if q1_ml_briers else None,
             "full_spread_brier_vs_fair": round(float(np.mean(spr_briers)), 5) if spr_briers else None,
             "full_total_brier_vs_fair": round(float(np.mean(tot_briers)), 5) if tot_briers else None,
+        },
+        "gate_selectivity_buckets": {
+            bk: {"count": len(vals), "mean_edge": round(float(np.mean(vals)), 4) if vals else 0.0}
+            for bk, vals in buckets.items()
         },
         "overall_prop_brier_vs_fair": round(float(np.mean([r["brier_vs_fair"] for lst in by_mkt_diag.values() for r in lst])), 5),
         "overall_prop_mae_vs_line": round(float(np.mean([r["abs_diff"] for lst in by_mkt_diag.values() for r in lst])), 3),
@@ -882,10 +917,13 @@ def main() -> int:
     per_cal = cal_summary["period_calibration_vs_pinnacle"]
     md += [
         "",
-        "## 2. Cycle 6 Stage 4 Calibration Diagnostics vs. Pinnacle Fair Lines (Evaluation Only)",
+        "## 2. Cycle 8 Stage 4 Calibration Diagnostics vs. Pinnacle Fair Lines (Evaluation Only)",
         f"- **Game/Period vs. Pinnacle (`12` games):** Full Total MAE `{per_cal['full_total_mae']}` | Spread MAE `{per_cal['full_spread_mae']}` | 1H Total/Spread MAE `{per_cal['h1_total_mae']}` / `{per_cal['h1_spread_mae']}` | 1Q Total/Spread MAE `{per_cal['q1_total_mae']}` / `{per_cal['q1_spread_mae']}`",
         f"- **Game/Period Briers vs Fair:** Full ML `{per_cal['full_ml_brier_vs_fair']}` | 1H ML `{per_cal['h1_ml_brier_vs_fair']}` | 1Q ML `{per_cal['q1_ml_brier_vs_fair']}` | Spread `{per_cal['full_spread_brier_vs_fair']}` | Total `{per_cal['full_total_brier_vs_fair']}`",
         f"- **Overall Prop Brier vs Fair:** `{cal_summary['overall_prop_brier_vs_fair']}` | **Prop MAE vs Line:** `{cal_summary['overall_prop_mae_vs_line']}` | **Mean |Prob Gap|:** `{cal_summary['overall_mean_abs_prob_gap']}`",
+        "- **Gate Selectivity Buckets (n / mean edge):** " + " | ".join(
+            f"`{bk}`: {bd['count']} ({bd['mean_edge']:+.4f})" for bk, bd in cal_summary["gate_selectivity_buckets"].items()
+        ),
         "",
         "| Market | Count | MAE vs Line | Median Signed Diff | Brier vs Fair |",
         "|---|---:|---:|---:|---:|",

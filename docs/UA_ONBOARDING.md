@@ -1,10 +1,10 @@
 # Galaxy Sports Edge (GSE) & Stealth-Skeleton Autonomous Intelligence Engine — Architecture & Knowledge Graph Onboarding Guide
 
-- **Analyzed At:** `2026-11-16T04:08:22.165876+00:00`
-- **Git Commit:** `648991cffd3c6169c6150d0a6ad190abe847ec33`
+- **Analyzed At:** `2026-11-22T03:45:38.850755+00:00`
+- **Git Commit:** `7e438b5ea5cc5c55edcbdc075ca2a7e38cd95382`
 - **Languages:** `python, typescript, c, cpp, sql, markdown`
 - **Frameworks:** `Next.js, Cloudflare Workers, Pytest, Vitest, Bazel, NumPy/SciPy`
-- **Knowledge Graph Nodes / Edges / Layers:** `194 nodes` / `197 edges` / `9 layers`
+- **Knowledge Graph Nodes / Edges / Layers:** `199 nodes` / `202 edges` / `9 layers`
 
 ## 1. Project Overview
 
@@ -117,19 +117,19 @@ Examine `workers/stealth-skeleton-provider/src/index.ts` and `apps/web/lib/write
 ## 4. Complexity Hotspots (Approach Carefully)
 
 - **`intelligence/data_sources/firecrawl_alexandria_live_sync.py`** (`555 lines`): firecrawl_alexandria_live_sync.py (555 lines) in Stage 0 Data, Schedule & Active Roster Ingestion Layer.
-- **`packages/prediction-engine/src/nfl/master-situational-reasoning-aggregator.ts`** (`1154 lines`): master-situational-reasoning-aggregator.ts (1154 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.
+- **`packages/prediction-engine/src/nfl/master-situational-reasoning-aggregator.ts`** (`1238 lines`): master-situational-reasoning-aggregator.ts (1238 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.
 - **`packages/prediction-engine/src/nfl/x-situational-80-rules.ts`** (`1119 lines`): x-situational-80-rules.ts (1119 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.
 - **`packages/mcp-equations-server/src/mcp-cognitive-router.ts`** (`943 lines`): mcp-cognitive-router.ts (943 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.
-- **`scripts/ops/gse_connected_game_workflow.py`** (`6382 lines`): gse_connected_game_workflow.py (6382 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.
+- **`scripts/ops/gse_connected_game_workflow.py`** (`7742 lines`): gse_connected_game_workflow.py (7742 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.
 - **`intelligence/native_kernels/native_bridge.py`** (`479 lines`): native_bridge.py (479 lines) in Stage 3 Native C11/C++20 AVX2 & Correlated Trajectory Layer.
-- **`intelligence/reasoning/live_cognitive_self_improvement_engine.py`** (`777 lines`): live_cognitive_self_improvement_engine.py (777 lines) in L1-L5 Specialist Synthesis, 18-Authority Eval & Cognitive Self-Improvement Layer.
+- **`intelligence/reasoning/live_cognitive_self_improvement_engine.py`** (`899 lines`): live_cognitive_self_improvement_engine.py (899 lines) in L1-L5 Specialist Synthesis, 18-Authority Eval & Cognitive Self-Improvement Layer.
 - **`intelligence/routing/stealth_skeleton_external_eval_and_distillation.py`** (`1666 lines`): stealth_skeleton_external_eval_and_distillation.py (1666 lines) in L1-L5 Specialist Synthesis, 18-Authority Eval & Cognitive Self-Improvement Layer.
 - **`intelligence/reasoning/understand_anything_and_session_librarian_engine.py`** (`1192 lines`): understand_anything_and_session_librarian_engine.py (1192 lines) in L1-L5 Specialist Synthesis, 18-Authority Eval & Cognitive Self-Improvement Layer.
 - **`intelligence/dfs/dfs_and_fantasy_accuracy_engine.py`** (`735 lines`): dfs_and_fantasy_accuracy_engine.py (735 lines) in Two-Stage Sim-to-DFS Player Pool, 19-Equation Frontier & MILP Layer.
 - **`scripts/dfs/build_week9_dual_slate_dfs_packets.py`** (`1060 lines`): build_week9_dual_slate_dfs_packets.py (1060 lines) in Two-Stage Sim-to-DFS Player Pool, 19-Equation Frontier & MILP Layer.
-- **`scripts/ops/dfs_stochastic_milp_optimizer.py`** (`892 lines`): dfs_stochastic_milp_optimizer.py (892 lines) in Two-Stage Sim-to-DFS Player Pool, 19-Equation Frontier & MILP Layer.
-- **`apps/web/lib/writeups/coach-writeup-engine.ts`** (`3306 lines`): coach-writeup-engine.ts (3306 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.
-- **`apps/web/components/redline/redline-world.tsx`** (`890 lines`): redline-world.tsx (890 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.
+- **`scripts/ops/dfs_stochastic_milp_optimizer.py`** (`924 lines`): dfs_stochastic_milp_optimizer.py (924 lines) in Two-Stage Sim-to-DFS Player Pool, 19-Equation Frontier & MILP Layer.
+- **`apps/web/lib/writeups/coach-writeup-engine.ts`** (`3670 lines`): coach-writeup-engine.ts (3670 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.
+- **`apps/web/components/redline/redline-world.tsx`** (`873 lines`): redline-world.tsx (873 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.
 - **`intelligence/performance/full_stack_performance_and_data_optimizer.py`** (`654 lines`): full_stack_performance_and_data_optimizer.py (654 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.
 - **`intelligence/seo/seo_and_lcp_optimization_engine.py`** (`489 lines`): seo_and_lcp_optimization_engine.py (489 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.
 
@@ -150,7 +150,7 @@ Examine `workers/stealth-skeleton-provider/src/index.ts` and `apps/web/lib/write
 
 ## 6. Recent Diff & Blast-Radius Overlay (`/understand-diff`)
 
-- **Changed Files (`HEAD~1..HEAD`):** `146`
-- **Changed Graph Nodes:** `41`
-- **1-Hop Affected Nodes:** `1`
-- **Blast Radius Risk Score:** `0.83`
+- **Changed Files (`HEAD~1..HEAD`):** `27`
+- **Changed Graph Nodes:** `0`
+- **1-Hop Affected Nodes:** `0`
+- **Blast Radius Risk Score:** `0.0`

@@ -352,9 +352,9 @@ def main() -> int:
     ev_in_pool = sum3["players_evans_100pct_active"]
     ev_out_pool = sum3["players_evans_0pct_out"]
 
-    print("[PASS 3 SOLVER] Solving Sun-Mon Classic (dg=156776) Cash=3, GPP=15...", flush=True)
+    print("[PASS 3 SOLVER] Solving Sun-Mon Classic (dg=156776) Cash=3, GPP=18...", flush=True)
     sunmon_comb = compute_exact_combinatorial_space(base_pool, 50000)
-    sunmon_cash, sunmon_gpp = solve_classic_portfolio(base_pool, worlds_base, base_pool, 3, 15, "PASS3-SUNMON")
+    sunmon_cash, sunmon_gpp = solve_classic_portfolio(base_pool, worlds_base, base_pool, 3, 18, "PASS3-SUNMON")
     _write_dk_csv(REPO_ROOT / "data" / "dfs" / "garrett_personal_nov22_sun_mon_pass3_optimal_dk_upload_2026_11_21.csv", sunmon_cash + sunmon_gpp)
 
     # Evans 100% ACTIVE vs Evans 0% OUT Top 3 comparison
@@ -433,15 +433,38 @@ def main() -> int:
         n_builds=8,
     )
 
+    def _portfolio_telemetry(lus: list[dict[str, Any]]) -> dict[str, Any]:
+        exp_counts: dict[str, int] = {}
+        for lu in lus:
+            for sl, pl in lu["slots"].items():
+                exp_counts[pl["name"]] = exp_counts.get(pl["name"], 0) + 1
+        top_exp = sorted(
+            [{"player": k, "count": cnt, "pct": round(100.0 * cnt / max(1, len(lus)), 1)} for k, cnt in exp_counts.items()],
+            key=lambda x: (-x["count"], x["player"]),
+        )[:12]
+        return {
+            "lineups_count": len(lus),
+            "avg_sim_mean": round(float(np.mean([lu["distribution"]["sim_mean"] for lu in lus])), 2),
+            "avg_sim_p90": round(float(np.mean([lu["distribution"]["sim_p90"] for lu in lus])), 2),
+            "max_sim_p99": round(max(lu["distribution"]["sim_p99"] for lu in lus), 2),
+            "top_exposures": top_exp,
+        }
+
     out_payload = {
         "schema": "gse_nov22_pass3_multisurface_personal_plays_v1",
         "generated_at_utc": _utc_now(),
         "solver_certificate": {"solver": "HiGHS_MILP_exact", "mip_rel_gap": 0.0, "sampled_subsets_used": False},
+        "portfolio_telemetry": {
+            "sun_mon_dg156776_gpp": _portfolio_telemetry(sunmon_gpp),
+            "early_only_dg156775_gpp": _portfolio_telemetry(early_gpp),
+            "afternoon_only_dg156777_gpp": _portfolio_telemetry(aft_gpp),
+        },
         "sun_mon_dg156776": {
             "combinatorial_space": sunmon_comb,
             "cash_top3": sunmon_cash,
             "gpp_top12": sunmon_gpp[:12],
-            "gpp_top15": sunmon_gpp,
+            "gpp_top15": sunmon_gpp[:15],
+            "gpp_top18": sunmon_gpp,
             "evans_100pct_active_gpp_top3": ev_in_gpp,
             "evans_0pct_out_gpp_top3": ev_out_gpp,
         },
@@ -515,7 +538,7 @@ def main() -> int:
     out_md = REPO_ROOT / "docs" / "dfs" / "research" / "2026-11-21" / "NOV22-PASS3-MULTISURFACE-JEV-PERSONAL-PLAYS.md"
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
 
-    print(f"[PASS 3 MULTISURFACE COMPLETE] dg=156776 (3+15), dg=156775 (3+8), dg=156777 (3+8), Official Showdown dg=156792 & 156793 (8+8) -> {out_json}")
+    print(f"[PASS 3 MULTISURFACE COMPLETE] dg=156776 (3+18), dg=156775 (3+8), dg=156777 (3+8), Official Showdown dg=156792 & 156793 (8+8) -> {out_json}")
     return 0
 
 

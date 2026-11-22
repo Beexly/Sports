@@ -18,8 +18,8 @@
       "Bazel",
       "NumPy/SciPy"
     ],
-    "analyzedAt": "2026-11-16T04:08:22.165876+00:00",
-    "gitCommitHash": "648991cffd3c6169c6150d0a6ad190abe847ec33",
+    "analyzedAt": "2026-11-22T03:45:38.850755+00:00",
+    "gitCommitHash": "7e438b5ea5cc5c55edcbdc075ca2a7e38cd95382",
     "figmaTokenConfigured": false
   },
   "nodes": [
@@ -131,8 +131,8 @@
       "type": "file",
       "name": "preflight_live_roster_injury_gate.py",
       "filePath": "scripts/ops/preflight_live_roster_injury_gate.py",
-      "sizeLines": 240,
-      "summary": "preflight_live_roster_injury_gate.py (240 lines) in Stage 0 Data, Schedule & Active Roster Ingestion Layer.",
+      "sizeLines": 300,
+      "summary": "preflight_live_roster_injury_gate.py (300 lines) in Stage 0 Data, Schedule & Active Roster Ingestion Layer.",
       "tags": [
         "py",
         "data-and-schedule-ingestion"
@@ -144,8 +144,8 @@
       "type": "class",
       "name": "PreflightRosterGateError",
       "filePath": "scripts/ops/preflight_live_roster_injury_gate.py",
-      "lineStart": 28,
-      "lineEnd": 29,
+      "lineStart": 31,
+      "lineEnd": 32,
       "summary": "Raised when Stage 0 fails. Callers must not catch and continue.",
       "tags": [
         "python",
@@ -159,9 +159,9 @@
       "type": "function",
       "name": "load_config",
       "filePath": "scripts/ops/preflight_live_roster_injury_gate.py",
-      "lineStart": 32,
-      "lineEnd": 42,
-      "summary": "Function `load_config` in `scripts/ops/preflight_live_roster_injury_gate.py`.",
+      "lineStart": 35,
+      "lineEnd": 46,
+      "summary": "Load and validate the Stage-0 roster transaction config.",
       "tags": [
         "python",
         "function",
@@ -174,9 +174,9 @@
       "type": "function",
       "name": "_norm",
       "filePath": "scripts/ops/preflight_live_roster_injury_gate.py",
-      "lineStart": 45,
-      "lineEnd": 51,
-      "summary": "Function `_norm` in `scripts/ops/preflight_live_roster_injury_gate.py`.",
+      "lineStart": 49,
+      "lineEnd": 68,
+      "summary": "Normalize player names for resilient cross-feed matching.",
       "tags": [
         "python",
         "function",
@@ -189,9 +189,9 @@
       "type": "function",
       "name": "apply_gate",
       "filePath": "scripts/ops/preflight_live_roster_injury_gate.py",
-      "lineStart": 54,
-      "lineEnd": 121,
-      "summary": "Return (clean_df, removal_log). status_col may be absent from df.",
+      "lineStart": 71,
+      "lineEnd": 154,
+      "summary": "Apply Stage-0 roster gate; return (clean_df, removal_log).",
       "tags": [
         "python",
         "function",
@@ -204,9 +204,9 @@
       "type": "function",
       "name": "assert_lineup_clean",
       "filePath": "scripts/ops/preflight_live_roster_injury_gate.py",
-      "lineStart": 124,
-      "lineEnd": 157,
-      "summary": "Function `assert_lineup_clean` in `scripts/ops/preflight_live_roster_injury_gate.py`.",
+      "lineStart": 157,
+      "lineEnd": 192,
+      "summary": "Assert that a lineup contains no Stage-0-blocked or traded-away players.",
       "tags": [
         "python",
         "function",
@@ -219,9 +219,9 @@
       "type": "function",
       "name": "assert_lineup_rules",
       "filePath": "scripts/ops/preflight_live_roster_injury_gate.py",
-      "lineStart": 160,
-      "lineEnd": 168,
-      "summary": "Function `assert_lineup_rules` in `scripts/ops/preflight_live_roster_injury_gate.py`.",
+      "lineStart": 195,
+      "lineEnd": 211,
+      "summary": "Assert classic DFS roster construction rules (salary floor and team limits).",
       "tags": [
         "python",
         "function",
@@ -234,8 +234,8 @@
       "type": "function",
       "name": "_week_config_path",
       "filePath": "scripts/ops/preflight_live_roster_injury_gate.py",
-      "lineStart": 171,
-      "lineEnd": 173,
+      "lineStart": 214,
+      "lineEnd": 217,
       "summary": "Canonical per-week roster/transaction config naming convention.",
       "tags": [
         "python",
@@ -249,9 +249,9 @@
       "type": "function",
       "name": "resolve_active_week",
       "filePath": "scripts/ops/preflight_live_roster_injury_gate.py",
-      "lineStart": 176,
-      "lineEnd": 190,
-      "summary": "Resolve current NFL week dynamically from repo scoreboard / Stage-0 files (never pinned to Week 9).",
+      "lineStart": 220,
+      "lineEnd": 235,
+      "summary": "Resolve current NFL week dynamically from repo scoreboard / Stage-0 files.",
       "tags": [
         "python",
         "function",
@@ -264,8 +264,8 @@
       "type": "function",
       "name": "discover_latest_stage0_config",
       "filePath": "scripts/ops/preflight_live_roster_injury_gate.py",
-      "lineStart": 193,
-      "lineEnd": 202,
+      "lineStart": 238,
+      "lineEnd": 252,
       "summary": "Return `(resolved_week, config_path)` for `week='auto'` or an explicit week number.",
       "tags": [
         "python",
@@ -279,9 +279,9 @@
       "type": "function",
       "name": "require_week",
       "filePath": "scripts/ops/preflight_live_roster_injury_gate.py",
-      "lineStart": 205,
-      "lineEnd": 231,
-      "summary": "Hard gate for any simulation/pick entry point: a roster config for `week` must exist and be fresh.",
+      "lineStart": 255,
+      "lineEnd": 291,
+      "summary": "Hard gate for simulation/pick entry points: roster config must be fresh.",
       "tags": [
         "python",
         "function",
@@ -294,9 +294,9 @@
       "type": "function",
       "name": "qb1_out_roles",
       "filePath": "scripts/ops/preflight_live_roster_injury_gate.py",
-      "lineStart": 234,
-      "lineEnd": 240,
-      "summary": "team -> ['QB1'] for teams whose QB1 slot is vacated by an excluded QB (feeds injury reallocation).",
+      "lineStart": 294,
+      "lineEnd": 300,
+      "summary": "Team -> ['QB1'] for teams whose QB1 slot is vacated by an excluded QB.",
       "tags": [
         "python",
         "function",
@@ -485,8 +485,8 @@
       "type": "file",
       "name": "master-situational-reasoning-aggregator.ts",
       "filePath": "packages/prediction-engine/src/nfl/master-situational-reasoning-aggregator.ts",
-      "sizeLines": 1154,
-      "summary": "master-situational-reasoning-aggregator.ts (1154 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.",
+      "sizeLines": 1238,
+      "summary": "master-situational-reasoning-aggregator.ts (1238 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.",
       "tags": [
         "ts",
         "situational-and-coaching-intelligence"
@@ -524,8 +524,8 @@
       "type": "file",
       "name": "gse_connected_game_workflow.py",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "sizeLines": 6382,
-      "summary": "gse_connected_game_workflow.py (6382 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.",
+      "sizeLines": 7742,
+      "summary": "gse_connected_game_workflow.py (7742 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.",
       "tags": [
         "py",
         "situational-and-coaching-intelligence"
@@ -537,8 +537,8 @@
       "type": "function",
       "name": "build_armed_context_and_reasoning_trace",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 104,
-      "lineEnd": 113,
+      "lineStart": 129,
+      "lineEnd": 138,
       "summary": "Build a point-in-time ContextPacket and execute the 26-layer ReasoningTrace workflow.",
       "tags": [
         "python",
@@ -552,9 +552,69 @@
       "type": "function",
       "name": "_is_week10_corpus_wire_first_ready",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 118,
-      "lineEnd": 145,
+      "lineStart": 143,
+      "lineEnd": 170,
       "summary": "Release Week 10+ hold once 07_corpus_wired receipt shows drain complete and corpus priors ran.",
+      "tags": [
+        "python",
+        "function",
+        "gse_connected_game_workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/ops/gse_connected_game_workflow.py:calibrate_qb_rush_distribution",
+      "type": "function",
+      "name": "calibrate_qb_rush_distribution",
+      "filePath": "scripts/ops/gse_connected_game_workflow.py",
+      "lineStart": 226,
+      "lineEnd": 284,
+      "summary": "Calibrate per-world QB scramble carries and rushing yards preserving zero/negative kneeldowns.",
+      "tags": [
+        "python",
+        "function",
+        "gse_connected_game_workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/ops/gse_connected_game_workflow.py:enforce_joint_qb_pass_coherence",
+      "type": "function",
+      "name": "enforce_joint_qb_pass_coherence",
+      "filePath": "scripts/ops/gse_connected_game_workflow.py",
+      "lineStart": 287,
+      "lineEnd": 336,
+      "summary": "Enforce physically coherent (pass_yds, pass_att, pass_comp) trajectories per world.",
+      "tags": [
+        "python",
+        "function",
+        "gse_connected_game_workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/ops/gse_connected_game_workflow.py:veto_contradictory_same_qb_props",
+      "type": "function",
+      "name": "veto_contradictory_same_qb_props",
+      "filePath": "scripts/ops/gse_connected_game_workflow.py",
+      "lineStart": 339,
+      "lineEnd": 376,
+      "summary": "Block contradictory same-QB passing volume bets (e.g. UNDER comp + OVER att or OVER TDs + UNDER yds).",
+      "tags": [
+        "python",
+        "function",
+        "gse_connected_game_workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/ops/gse_connected_game_workflow.py:allocate_conserved_receptions",
+      "type": "function",
+      "name": "allocate_conserved_receptions",
+      "filePath": "scripts/ops/gse_connected_game_workflow.py",
+      "lineStart": 379,
+      "lineEnd": 430,
+      "summary": "Allocate conserved per-world receptions summing identically to team completions.",
       "tags": [
         "python",
         "function",
@@ -567,8 +627,8 @@
       "type": "function",
       "name": "redistribute_vacated_team_volume",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 195,
-      "lineEnd": 286,
+      "lineStart": 433,
+      "lineEnd": 524,
       "summary": "Vacated-volume conservation using Sinkhorn-style proportional reallocation and role caps.",
       "tags": [
         "python",
@@ -582,8 +642,8 @@
       "type": "function",
       "name": "assert_pbp_conservation",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 289,
-      "lineEnd": 315,
+      "lineStart": 527,
+      "lineEnd": 553,
       "summary": "Tightened PBP conservation assert ensuring exact world-level conservation",
       "tags": [
         "python",
@@ -597,8 +657,8 @@
       "type": "function",
       "name": "_lookup_espn_scoreboard_kickoff",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 731,
-      "lineEnd": 761,
+      "lineStart": 969,
+      "lineEnd": 999,
       "summary": "Resolve the real kickoff from the repo's ESPN week scoreboard (no fabrication).",
       "tags": [
         "python",
@@ -612,8 +672,8 @@
       "type": "function",
       "name": "_parse_american_int",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 764,
-      "lineEnd": 775,
+      "lineStart": 1002,
+      "lineEnd": 1013,
       "summary": "Function `_parse_american_int` in `scripts/ops/gse_connected_game_workflow.py`.",
       "tags": [
         "python",
@@ -627,8 +687,8 @@
       "type": "function",
       "name": "_get_espn_scoreboard_odds_lookup",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 778,
-      "lineEnd": 848,
+      "lineStart": 1016,
+      "lineEnd": 1086,
       "summary": "Function `_get_espn_scoreboard_odds_lookup` in `scripts/ops/gse_connected_game_workflow.py`.",
       "tags": [
         "python",
@@ -642,8 +702,8 @@
       "type": "function",
       "name": "_get_espn_week9_odds_lookup",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 851,
-      "lineEnd": 852,
+      "lineStart": 1089,
+      "lineEnd": 1090,
       "summary": "Function `_get_espn_week9_odds_lookup` in `scripts/ops/gse_connected_game_workflow.py`.",
       "tags": [
         "python",
@@ -657,9 +717,69 @@
       "type": "function",
       "name": "_get_espn_week10_odds_lookup",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 855,
-      "lineEnd": 856,
+      "lineStart": 1093,
+      "lineEnd": 1094,
       "summary": "Function `_get_espn_week10_odds_lookup` in `scripts/ops/gse_connected_game_workflow.py`.",
+      "tags": [
+        "python",
+        "function",
+        "gse_connected_game_workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/ops/gse_connected_game_workflow.py:_norm_qb_pbp_abbr",
+      "type": "function",
+      "name": "_norm_qb_pbp_abbr",
+      "filePath": "scripts/ops/gse_connected_game_workflow.py",
+      "lineStart": 1097,
+      "lineEnd": 1106,
+      "summary": "Convert full player name (e.g. 'Tommy DeVito', 'C.J. Stroud') to nflverse PBP form ('T.DeVito', 'C.Stroud').",
+      "tags": [
+        "python",
+        "function",
+        "gse_connected_game_workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/ops/gse_connected_game_workflow.py:_verify_parquet_magic_or_raise",
+      "type": "function",
+      "name": "_verify_parquet_magic_or_raise",
+      "filePath": "scripts/ops/gse_connected_game_workflow.py",
+      "lineStart": 1109,
+      "lineEnd": 1117,
+      "summary": "Fail closed via feed_guard before reading Parquet feeds.",
+      "tags": [
+        "python",
+        "function",
+        "gse_connected_game_workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/ops/gse_connected_game_workflow.py:_get_2026_pbp_team_rates_and_qb_attempts",
+      "type": "function",
+      "name": "_get_2026_pbp_team_rates_and_qb_attempts",
+      "filePath": "scripts/ops/gse_connected_game_workflow.py",
+      "lineStart": 1120,
+      "lineEnd": 1265,
+      "summary": "Return cached pre-cutoff (<=max_week) 2026 PBP team off/def rates + 2024-2026 career QB dropbacks.",
+      "tags": [
+        "python",
+        "function",
+        "gse_connected_game_workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/ops/gse_connected_game_workflow.py:_infer_week_qb_tier",
+      "type": "function",
+      "name": "_infer_week_qb_tier",
+      "filePath": "scripts/ops/gse_connected_game_workflow.py",
+      "lineStart": 1268,
+      "lineEnd": 1294,
+      "summary": "Infer ('QB1' | 'QB2_BACKUP' | 'EMERGENCY_QB3_UDFA', starter_name) from Week Stage-0 config & 2026 PBP.",
       "tags": [
         "python",
         "function",
@@ -672,129 +792,9 @@
       "type": "function",
       "name": "_get_matchup_env",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 859,
-      "lineEnd": 977,
+      "lineStart": 1297,
+      "lineEnd": 1417,
       "summary": "Function `_get_matchup_env` in `scripts/ops/gse_connected_game_workflow.py`.",
-      "tags": [
-        "python",
-        "function",
-        "gse_connected_game_workflow"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "function:scripts/ops/gse_connected_game_workflow.py:_get_2026_team_pbp_ftn_stats",
-      "type": "function",
-      "name": "_get_2026_team_pbp_ftn_stats",
-      "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 980,
-      "lineEnd": 1146,
-      "summary": "Compute and cache all 32 NFL teams' real 2026 PBP + FTN charting metrics from",
-      "tags": [
-        "python",
-        "function",
-        "gse_connected_game_workflow"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "function:scripts/ops/gse_connected_game_workflow.py:_run_l1_to_l5_specialist_reasoning_trace",
-      "type": "function",
-      "name": "_run_l1_to_l5_specialist_reasoning_trace",
-      "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1149,
-      "lineEnd": 1337,
-      "summary": "Execute the real Python L1-L5 Specialist Reasoning Engine (`intelligence/reasoning/orchestrator.py`)",
-      "tags": [
-        "python",
-        "function",
-        "gse_connected_game_workflow"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "function:scripts/ops/gse_connected_game_workflow.py:_sanitize_json",
-      "type": "function",
-      "name": "_sanitize_json",
-      "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1340,
-      "lineEnd": 1349,
-      "summary": "Function `_sanitize_json` in `scripts/ops/gse_connected_game_workflow.py`.",
-      "tags": [
-        "python",
-        "function",
-        "gse_connected_game_workflow"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:scripts/ops/gse_connected_game_workflow.py:_sha256_obj",
-      "type": "function",
-      "name": "_sha256_obj",
-      "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1352,
-      "lineEnd": 1355,
-      "summary": "Function `_sha256_obj` in `scripts/ops/gse_connected_game_workflow.py`.",
-      "tags": [
-        "python",
-        "function",
-        "gse_connected_game_workflow"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:scripts/ops/gse_connected_game_workflow.py:_american_to_implied",
-      "type": "function",
-      "name": "_american_to_implied",
-      "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1358,
-      "lineEnd": 1361,
-      "summary": "Function `_american_to_implied` in `scripts/ops/gse_connected_game_workflow.py`.",
-      "tags": [
-        "python",
-        "function",
-        "gse_connected_game_workflow"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:scripts/ops/gse_connected_game_workflow.py:_devig_two_way",
-      "type": "function",
-      "name": "_devig_two_way",
-      "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1364,
-      "lineEnd": 1368,
-      "summary": "Function `_devig_two_way` in `scripts/ops/gse_connected_game_workflow.py`.",
-      "tags": [
-        "python",
-        "function",
-        "gse_connected_game_workflow"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:scripts/ops/gse_connected_game_workflow.py:_quantiles_from_vec",
-      "type": "function",
-      "name": "_quantiles_from_vec",
-      "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1371,
-      "lineEnd": 1403,
-      "summary": "Function `_quantiles_from_vec` in `scripts/ops/gse_connected_game_workflow.py`.",
-      "tags": [
-        "python",
-        "function",
-        "gse_connected_game_workflow"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:scripts/ops/gse_connected_game_workflow.py:_ensure_dynamic_jev_spine",
-      "type": "function",
-      "name": "_ensure_dynamic_jev_spine",
-      "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1406,
-      "lineEnd": 1564,
-      "summary": "Resolve or dynamically generate the 158-snap JEV Full-Game Spine for (away, home, week)",
       "tags": [
         "python",
         "function",
@@ -966,8 +966,8 @@
       "type": "config",
       "name": "BUILD.bazel",
       "filePath": "BUILD.bazel",
-      "sizeLines": 37,
-      "summary": "BUILD.bazel (37 lines) in Stage 3 Native C11/C++20 AVX2 & Correlated Trajectory Layer.",
+      "sizeLines": 55,
+      "summary": "BUILD.bazel (55 lines) in Stage 3 Native C11/C++20 AVX2 & Correlated Trajectory Layer.",
       "tags": [
         "bazel",
         "native-c11-cpp20-simulation-kernels"
@@ -1022,8 +1022,8 @@
       "type": "file",
       "name": "live_cognitive_self_improvement_engine.py",
       "filePath": "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
-      "sizeLines": 777,
-      "summary": "live_cognitive_self_improvement_engine.py (777 lines) in L1-L5 Specialist Synthesis, 18-Authority Eval & Cognitive Self-Improvement Layer.",
+      "sizeLines": 899,
+      "summary": "live_cognitive_self_improvement_engine.py (899 lines) in L1-L5 Specialist Synthesis, 18-Authority Eval & Cognitive Self-Improvement Layer.",
       "tags": [
         "py",
         "reasoning-and-cognitive-self-improvement"
@@ -1031,12 +1031,72 @@
       "complexity": "complex"
     },
     {
+      "id": "function:intelligence/reasoning/live_cognitive_self_improvement_engine.py:_parse_skill_frontmatter",
+      "type": "function",
+      "name": "_parse_skill_frontmatter",
+      "filePath": "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
+      "lineStart": 86,
+      "lineEnd": 109,
+      "summary": "Function `_parse_skill_frontmatter` in `intelligence/reasoning/live_cognitive_self_improvement_engine.py`.",
+      "tags": [
+        "python",
+        "function",
+        "live_cognitive_self_improvement_engine"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:intelligence/reasoning/live_cognitive_self_improvement_engine.py:_discover_repo_and_audit_skills_fallback",
+      "type": "function",
+      "name": "_discover_repo_and_audit_skills_fallback",
+      "filePath": "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
+      "lineStart": 112,
+      "lineEnd": 154,
+      "summary": "Pure-Python cross-platform skill discovery so clean Linux CI has >= 150 verified skills.",
+      "tags": [
+        "python",
+        "function",
+        "live_cognitive_self_improvement_engine"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:intelligence/reasoning/live_cognitive_self_improvement_engine.py:_looks_trivial_fallback",
+      "type": "function",
+      "name": "_looks_trivial_fallback",
+      "filePath": "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
+      "lineStart": 157,
+      "lineEnd": 182,
+      "summary": "Function `_looks_trivial_fallback` in `intelligence/reasoning/live_cognitive_self_improvement_engine.py`.",
+      "tags": [
+        "python",
+        "function",
+        "live_cognitive_self_improvement_engine"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:intelligence/reasoning/live_cognitive_self_improvement_engine.py:_is_sensitive_fallback",
+      "type": "function",
+      "name": "_is_sensitive_fallback",
+      "filePath": "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
+      "lineStart": 185,
+      "lineEnd": 187,
+      "summary": "Function `_is_sensitive_fallback` in `intelligence/reasoning/live_cognitive_self_improvement_engine.py`.",
+      "tags": [
+        "python",
+        "function",
+        "live_cognitive_self_improvement_engine"
+      ],
+      "complexity": "moderate"
+    },
+    {
       "id": "function:intelligence/reasoning/live_cognitive_self_improvement_engine.py:discover_fleet_skills_catalog",
       "type": "function",
       "name": "discover_fleet_skills_catalog",
       "filePath": "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
-      "lineStart": 71,
-      "lineEnd": 108,
+      "lineStart": 190,
+      "lineEnd": 228,
       "summary": "Discover all installed skills across Hermes, `.agents/skills`, `.gemini/config/skills`,",
       "tags": [
         "python",
@@ -1050,9 +1110,9 @@
       "type": "function",
       "name": "run_jev_skill_select_and_merged_turn_routing",
       "filePath": "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
-      "lineStart": 111,
-      "lineEnd": 227,
-      "summary": "Implements `/jev-skill-select` (`jevkit.skillpick` + `jevkit.turn` + `jevkit.route`):",
+      "lineStart": 231,
+      "lineEnd": 349,
+      "summary": "Implements `/jev-skill-select` (`jevkit.skillpick` + `jevkit.turn` + `jevkit.route`)",
       "tags": [
         "python",
         "function",
@@ -1065,8 +1125,8 @@
       "type": "function",
       "name": "pava_monotone_quantiles",
       "filePath": "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
-      "lineStart": 234,
-      "lineEnd": 252,
+      "lineStart": 356,
+      "lineEnd": 374,
       "summary": "Pool-Adjacent-Violators Algorithm (PAVA) with non-negativity projection:",
       "tags": [
         "python",
@@ -1080,8 +1140,8 @@
       "type": "function",
       "name": "verify_symbolic_and_probabilistic_axioms",
       "filePath": "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
-      "lineStart": 255,
-      "lineEnd": 288,
+      "lineStart": 377,
+      "lineEnd": 410,
       "summary": "Symbolic & Probabilistic Axiom Verifier:",
       "tags": [
         "python",
@@ -1095,8 +1155,8 @@
       "type": "function",
       "name": "compute_latch_and_foresight_tactical_lookahead",
       "filePath": "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
-      "lineStart": 294,
-      "lineEnd": 348,
+      "lineStart": 416,
+      "lineEnd": 470,
       "summary": "Applies `StealthMark 1.8.10` (`https://stealthmodels.com/`) game-theoretic planning to live football:",
       "tags": [
         "python",
@@ -1110,8 +1170,8 @@
       "type": "function",
       "name": "compute_scenario_bradley_terry_specialist_weights",
       "filePath": "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
-      "lineStart": 386,
-      "lineEnd": 424,
+      "lineStart": 508,
+      "lineEnd": 546,
       "summary": "Implements `arXiv:2509.05346` (\"Beyond Benchmarking: Scenario-Based Evaluation of LLMs\")",
       "tags": [
         "python",
@@ -1125,8 +1185,8 @@
       "type": "function",
       "name": "run_counterfactual_perturbation_stress_test",
       "filePath": "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
-      "lineStart": 430,
-      "lineEnd": 478,
+      "lineStart": 552,
+      "lineEnd": 600,
       "summary": "Implements `arXiv:2606.25057` dynamic contamination-free counterfactual evaluation:",
       "tags": [
         "python",
@@ -1140,8 +1200,8 @@
       "type": "function",
       "name": "compute_live_18_authority_situational_and_tactical_upgrade",
       "filePath": "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
-      "lineStart": 484,
-      "lineEnd": 578,
+      "lineStart": 606,
+      "lineEnd": 700,
       "summary": "Called directly inside `compile_stage1_to_stage2_simulation_priors()` in",
       "tags": [
         "python",
@@ -1155,8 +1215,8 @@
       "type": "function",
       "name": "run_live_18_authority_cognitive_upgrade_on_trace",
       "filePath": "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
-      "lineStart": 584,
-      "lineEnd": 670,
+      "lineStart": 706,
+      "lineEnd": 792,
       "summary": "Runs at the end of `AnalysisEngine.analyze()` in `intelligence/reasoning/engine.py`:",
       "tags": [
         "python",
@@ -1170,8 +1230,8 @@
       "type": "function",
       "name": "apply_live_18_authority_dfs_pool_and_lineup_upgrade",
       "filePath": "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
-      "lineStart": 676,
-      "lineEnd": 777,
+      "lineStart": 798,
+      "lineEnd": 899,
       "summary": "Applies the 18-Authority Cognitive & Tactical Self-Improvement Engine to the",
       "tags": [
         "python",
@@ -2191,8 +2251,8 @@
       "type": "file",
       "name": "dfs_stochastic_milp_optimizer.py",
       "filePath": "scripts/ops/dfs_stochastic_milp_optimizer.py",
-      "sizeLines": 892,
-      "summary": "dfs_stochastic_milp_optimizer.py (892 lines) in Two-Stage Sim-to-DFS Player Pool, 19-Equation Frontier & MILP Layer.",
+      "sizeLines": 924,
+      "summary": "dfs_stochastic_milp_optimizer.py (924 lines) in Two-Stage Sim-to-DFS Player Pool, 19-Equation Frontier & MILP Layer.",
       "tags": [
         "py",
         "dfs-stochastic-milp-and-19-equations"
@@ -2320,6 +2380,21 @@
       "complexity": "moderate"
     },
     {
+      "id": "function:scripts/ops/dfs_stochastic_milp_optimizer.py:solve_k22_milp_lineup",
+      "type": "function",
+      "name": "solve_k22_milp_lineup",
+      "filePath": "scripts/ops/dfs_stochastic_milp_optimizer.py",
+      "lineStart": 883,
+      "lineEnd": 912,
+      "summary": "Delegate K22 Cash DRO+CVaR or GPP DPP+ROV_FLEX MILP solver cleanly.",
+      "tags": [
+        "python",
+        "function",
+        "dfs_stochastic_milp_optimizer"
+      ],
+      "complexity": "moderate"
+    },
+    {
       "id": "file:workers/stealth-skeleton-provider/src/index.ts",
       "type": "file",
       "name": "index.ts",
@@ -2380,13 +2455,13 @@
       "type": "file",
       "name": "sgp-copula.ts",
       "filePath": "packages/prediction-engine/src/nfl/sgp-copula.ts",
-      "sizeLines": 101,
-      "summary": "sgp-copula.ts (101 lines) in Cloudflare Edge Worker (`stealth-skeleton-provider`) & Telemetry Layer.",
+      "sizeLines": 326,
+      "summary": "sgp-copula.ts (326 lines) in Cloudflare Edge Worker (`stealth-skeleton-provider`) & Telemetry Layer.",
       "tags": [
         "ts",
         "stealth-skeleton-worker-and-eval-suite"
       ],
-      "complexity": "simple"
+      "complexity": "moderate"
     },
     {
       "id": "file:packages/prediction-engine/src/nfl/no-bet-gate.ts",
@@ -2406,8 +2481,8 @@
       "type": "file",
       "name": "coach-writeup-engine.ts",
       "filePath": "apps/web/lib/writeups/coach-writeup-engine.ts",
-      "sizeLines": 3306,
-      "summary": "coach-writeup-engine.ts (3306 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.",
+      "sizeLines": 3670,
+      "summary": "coach-writeup-engine.ts (3670 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.",
       "tags": [
         "ts",
         "web-mobile-and-seo-surfaces"
@@ -2419,8 +2494,8 @@
       "type": "file",
       "name": "redline-world.tsx",
       "filePath": "apps/web/components/redline/redline-world.tsx",
-      "sizeLines": 890,
-      "summary": "redline-world.tsx (890 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.",
+      "sizeLines": 873,
+      "summary": "redline-world.tsx (873 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.",
       "tags": [
         "tsx",
         "web-mobile-and-seo-surfaces"
@@ -3048,6 +3123,34 @@
     },
     {
       "source": "file:scripts/ops/gse_connected_game_workflow.py",
+      "target": "function:scripts/ops/gse_connected_game_workflow.py:calibrate_qb_rush_distribution",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/ops/gse_connected_game_workflow.py",
+      "target": "function:scripts/ops/gse_connected_game_workflow.py:enforce_joint_qb_pass_coherence",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/ops/gse_connected_game_workflow.py",
+      "target": "function:scripts/ops/gse_connected_game_workflow.py:veto_contradictory_same_qb_props",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/ops/gse_connected_game_workflow.py",
+      "target": "function:scripts/ops/gse_connected_game_workflow.py:allocate_conserved_receptions",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/ops/gse_connected_game_workflow.py",
       "target": "function:scripts/ops/gse_connected_game_workflow.py:redistribute_vacated_team_volume",
       "type": "contains",
       "direction": "directed",
@@ -3097,63 +3200,35 @@
     },
     {
       "source": "file:scripts/ops/gse_connected_game_workflow.py",
+      "target": "function:scripts/ops/gse_connected_game_workflow.py:_norm_qb_pbp_abbr",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/ops/gse_connected_game_workflow.py",
+      "target": "function:scripts/ops/gse_connected_game_workflow.py:_verify_parquet_magic_or_raise",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/ops/gse_connected_game_workflow.py",
+      "target": "function:scripts/ops/gse_connected_game_workflow.py:_get_2026_pbp_team_rates_and_qb_attempts",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/ops/gse_connected_game_workflow.py",
+      "target": "function:scripts/ops/gse_connected_game_workflow.py:_infer_week_qb_tier",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/ops/gse_connected_game_workflow.py",
       "target": "function:scripts/ops/gse_connected_game_workflow.py:_get_matchup_env",
-      "type": "contains",
-      "direction": "directed",
-      "weight": 1.0
-    },
-    {
-      "source": "file:scripts/ops/gse_connected_game_workflow.py",
-      "target": "function:scripts/ops/gse_connected_game_workflow.py:_get_2026_team_pbp_ftn_stats",
-      "type": "contains",
-      "direction": "directed",
-      "weight": 1.0
-    },
-    {
-      "source": "file:scripts/ops/gse_connected_game_workflow.py",
-      "target": "function:scripts/ops/gse_connected_game_workflow.py:_run_l1_to_l5_specialist_reasoning_trace",
-      "type": "contains",
-      "direction": "directed",
-      "weight": 1.0
-    },
-    {
-      "source": "file:scripts/ops/gse_connected_game_workflow.py",
-      "target": "function:scripts/ops/gse_connected_game_workflow.py:_sanitize_json",
-      "type": "contains",
-      "direction": "directed",
-      "weight": 1.0
-    },
-    {
-      "source": "file:scripts/ops/gse_connected_game_workflow.py",
-      "target": "function:scripts/ops/gse_connected_game_workflow.py:_sha256_obj",
-      "type": "contains",
-      "direction": "directed",
-      "weight": 1.0
-    },
-    {
-      "source": "file:scripts/ops/gse_connected_game_workflow.py",
-      "target": "function:scripts/ops/gse_connected_game_workflow.py:_american_to_implied",
-      "type": "contains",
-      "direction": "directed",
-      "weight": 1.0
-    },
-    {
-      "source": "file:scripts/ops/gse_connected_game_workflow.py",
-      "target": "function:scripts/ops/gse_connected_game_workflow.py:_devig_two_way",
-      "type": "contains",
-      "direction": "directed",
-      "weight": 1.0
-    },
-    {
-      "source": "file:scripts/ops/gse_connected_game_workflow.py",
-      "target": "function:scripts/ops/gse_connected_game_workflow.py:_quantiles_from_vec",
-      "type": "contains",
-      "direction": "directed",
-      "weight": 1.0
-    },
-    {
-      "source": "file:scripts/ops/gse_connected_game_workflow.py",
-      "target": "function:scripts/ops/gse_connected_game_workflow.py:_ensure_dynamic_jev_spine",
       "type": "contains",
       "direction": "directed",
       "weight": 1.0
@@ -3224,6 +3299,34 @@
     {
       "source": "file:intelligence/reasoning/engine.py",
       "target": "function:intelligence/reasoning/engine.py:analyze",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:intelligence/reasoning/live_cognitive_self_improvement_engine.py",
+      "target": "function:intelligence/reasoning/live_cognitive_self_improvement_engine.py:_parse_skill_frontmatter",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:intelligence/reasoning/live_cognitive_self_improvement_engine.py",
+      "target": "function:intelligence/reasoning/live_cognitive_self_improvement_engine.py:_discover_repo_and_audit_skills_fallback",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:intelligence/reasoning/live_cognitive_self_improvement_engine.py",
+      "target": "function:intelligence/reasoning/live_cognitive_self_improvement_engine.py:_looks_trivial_fallback",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:intelligence/reasoning/live_cognitive_self_improvement_engine.py",
+      "target": "function:intelligence/reasoning/live_cognitive_self_improvement_engine.py:_is_sensitive_fallback",
       "type": "contains",
       "direction": "directed",
       "weight": 1.0
@@ -3882,6 +3985,13 @@
     {
       "source": "file:scripts/ops/dfs_stochastic_milp_optimizer.py",
       "target": "function:scripts/ops/dfs_stochastic_milp_optimizer.py:build_sample_week9_dfs_slate_pool",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/ops/dfs_stochastic_milp_optimizer.py",
+      "target": "function:scripts/ops/dfs_stochastic_milp_optimizer.py:solve_k22_milp_lineup",
       "type": "contains",
       "direction": "directed",
       "weight": 1.0

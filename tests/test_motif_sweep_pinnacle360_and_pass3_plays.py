@@ -53,9 +53,11 @@ def test_pass3_simulation_conservation_and_stage5_format() -> None:
     assert "calibration_diagnostics_vs_pinnacle" in v
     cal = v["calibration_diagnostics_vs_pinnacle"]
     assert "period_calibration_vs_pinnacle" in cal
+    assert "gate_selectivity_buckets" in cal
     assert cal["period_calibration_vs_pinnacle"]["full_spread_mae"] < 3.6
     assert cal["period_calibration_vs_pinnacle"]["h1_spread_mae"] < 3.0
     assert abs(cal["by_market"]["rush_yds"]["median_signed_diff"]) < 2.5
+    assert abs(cal["by_market"]["pass_yds"]["median_signed_diff"]) < 3.0
     assert cal["overall_prop_brier_vs_fair"] < 0.04
     assert v["player_props_evaluated"] >= 500
     for pp in v["player_prop_verdicts"]:
@@ -70,7 +72,8 @@ def test_exhaustive_multisurface_milp_and_paywall_safety() -> None:
     assert dfs["solver_certificate"]["mip_rel_gap"] == 0.0
     assert dfs["solver_certificate"]["sampled_subsets_used"] is False
     assert len(dfs["sun_mon_dg156776"]["cash_top3"]) == 3
-    assert len(dfs["sun_mon_dg156776"]["gpp_top15"]) == 15
+    assert len(dfs["sun_mon_dg156776"]["gpp_top18"]) == 18
+    assert "portfolio_telemetry" in dfs
     assert len(dfs["early_only_dg156775"]["cash_top3"]) == 3
     assert len(dfs["early_only_dg156775"]["gpp_top8"]) == 8
     assert len(dfs["afternoon_only_dg156777"]["cash_top3"]) == 3
@@ -83,7 +86,7 @@ def test_exhaustive_multisurface_milp_and_paywall_safety() -> None:
         for b in sd["builds"]:
             assert b["solver_proof"]["mip_gap"] == 0.0
             assert b["total_salary"] <= 50000
-    for lu in dfs["sun_mon_dg156776"]["gpp_top15"] + dfs["early_only_dg156775"]["gpp_top8"] + dfs["afternoon_only_dg156777"]["gpp_top8"]:
+    for lu in dfs["sun_mon_dg156776"]["gpp_top18"] + dfs["early_only_dg156775"]["gpp_top8"] + dfs["afternoon_only_dg156777"]["gpp_top8"]:
         assert lu["solver_proof"]["mip_gap"] == 0.0
         assert lu["distribution"]["total_salary"] <= 50000
     assert not list((REPO_ROOT / "apps" / "web" / "public").rglob("*personal*"))

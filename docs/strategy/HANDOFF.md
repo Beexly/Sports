@@ -3,6 +3,13 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-22 (2026-11-21 CT -- Overnight REALIGN Cycle 8: Gross Pass +5.5 & Active-RB PBP Anchor (3.535 Prop MAE / 0.01587 pass_yds Brier), 3+18 MILP Telemetry, 54/54 Pytest, 188/188 Vitest & 38/38 Guardrails)
+
+- **What changed**: Added `+5.5` net-to-gross pass yardage calibration on compendium `pass_y_pg` (`anchor_pass`), blended `0.45 * active_rb_pbp_team_anchor` (`0.93` scale) with `0.55 * team_rb_base` (`0.82` non-QB sweep factor, `3.95` ypc carries), added monotonic `gate_selectivity_buckets` (`50-59`/`60-69`/`70-79`/`80+`) in `run_nov22_sun_mon_jev_pass3_and_variations.py`, and expanded `dg=156776` GPP portfolio from `15 -> 18` builds (`3+18`) with `portfolio_telemetry` in `solve_nov22_pass3_exhaustive_multisurface_personal_plays.py` and `tests/test_motif_sweep_pinnacle360_and_pass3_plays.py`.
+- **What was proven**: Best Cycle 1-8 Stage 4 calibration (`overall_prop_brier_vs_fair = 0.02840`, `overall_prop_mae_vs_line = 3.535`, `pass_yds MAE = 13.016 / med +0.840 / Brier = 0.01587`, `rec_yds Brier = 0.02567`, `rush_yds MAE = 7.139 / med +1.880`, `full_ml_brier = 0.01146`, `full_total_brier = 0.01823`, monotonic selectivity edges `+0.0873 < +0.1302 < +0.2444`); `5`-surface exact MILP `mip_rel_gap = 0.0`; `apps/mobile` `tsc` + `lint-rules` + **`150/150` PASS**; **`54/54` Pytest PASS** across `13` engine/gate/physics/copula suites; **`19/19` files (`188/188` tests) Web Vitest PASS**; `nova:cycle:dry`, DoD (`4/4`), and `run-all.mjs` **`38/38` PASS**.
+- **What was not**: Referees remain `HONEST_EMPTY_UNPOSTED_PREGAME`; `brain/mind.jsonl` & Neon Postgres untouched.
+- **What the next role must do**: Continue overnight/Sunday AM Cycle 9 monitoring for ESPN active/inactive reports (`Mike Evans (Q)`, `Baker Mayfield (Q)`), referee crews, and weather/line updates until Garrett checks in.
+
 ## 2026-11-22 (2026-11-21 CT -- Overnight REALIGN Cycle 7: QB-Separated RB Rush Physics (7.401 MAE / +1.72 Median), 3+8 Early/Afternoon MILP, Mobile Core tsc + 150/150 Tests, 230/230 Auth/Whop/Picks Vitest & 38/38 Guardrails)
 
 - **What changed**: Moved QB rushing expectation calculation before RB share allocation and subtracted `qb_rush_expectation * 0.85` from team rush totals (`* 0.86` WR-sweep factor, `team_rb_rush_att = team_rb_rush_yds / 3.95`) across `run_nov22_sun_mon_jev_full_slate_sim.py` and `run_nov22_sun_mon_jev_pass3_and_variations.py`, plus `0.30 * dk_avg + 0.45 * sal_prior` in `_eb_rush_weight`; expanded `dg=156775` & `dg=156777` GPP portfolios from `6 -> 8` builds each in `solve_nov22_pass3_exhaustive_multisurface_personal_plays.py`; updated `tests/test_motif_sweep_pinnacle360_and_pass3_plays.py`.
