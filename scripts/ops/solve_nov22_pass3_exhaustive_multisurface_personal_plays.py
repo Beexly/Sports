@@ -391,6 +391,21 @@ def main() -> int:
     early_cash, early_gpp = solve_classic_portfolio(early_pool, early_worlds, early_pool, 3, 8, "PASS3-EARLY", qb_cap=3, skill_cap=4)
     _write_dk_csv(REPO_ROOT / "data" / "dfs" / "garrett_personal_nov22_early_dg156775_optimal_dk_upload_2026_11_21.csv", early_cash + early_gpp)
 
+    # Early-Only (dg=156775) Baker Mayfield 0% OUT Contingency (TB Jalon Daniels pivot)
+    early_baker_idx, early_baker_pool = [], []
+    for i, p in enumerate(baker_out_pool):
+        nm_k = "".join(ch for ch in p["name"].lower() if ch.isalnum())
+        er = early_rows_by_key.get((nm_k, p["team"], p["position"]))
+        if er:
+            early_baker_idx.append(i)
+            p_copy = dict(p)
+            p_copy["dk_id"] = str(er["ID"]).strip()
+            p_copy["name_plus_id"] = str(er["Name + ID"]).strip()
+            p_copy["salary"] = int(float(er["Salary"]))
+            early_baker_pool.append(p_copy)
+    early_baker_worlds = worlds_baker_out[:, early_baker_idx]
+    _, early_baker_out_gpp = solve_classic_portfolio(early_baker_pool, early_baker_worlds, early_baker_pool, 1, 3, "EARLY-BAKER-OUT", qb_cap=2, skill_cap=2)
+
     # Afternoon-Only dg=156777 (NYJ@LAC, JAX@NYG, LV@DEN)
     print("[PASS 3 SOLVER] Solving Sunday Afternoon-Only Classic (dg=156777) Cash=3, GPP=8...", flush=True)
     aft_csv = REPO_ROOT / "data" / "dfs" / "dk_salaries_nov22_afternoon_dg156777_2026_11_21.csv"
@@ -417,8 +432,8 @@ def main() -> int:
     aft_cash, aft_gpp = solve_classic_portfolio(aft_pool, aft_worlds, aft_pool, 3, 8, "PASS3-AFT", qb_cap=3, skill_cap=4)
     _write_dk_csv(REPO_ROOT / "data" / "dfs" / "garrett_personal_nov22_afternoon_dg156777_optimal_dk_upload_2026_11_21.csv", aft_cash + aft_gpp)
 
-    # Primetime Showdowns using REAL official DraftKings CPT & FLEX CSVs (dg=156792, dg=156793)
-    print("[PASS 3 SOLVER] Solving MIN@SF SNF (dg=156792) & CIN@WAS MNF (dg=156793) Official DK Showdown CPT builds...", flush=True)
+    # Primetime Showdowns using REAL official DraftKings CPT & FLEX CSVs (dg=156792, dg=156793) + Mike Evans 0% OUT SNF Showdown contingency
+    print("[PASS 3 SOLVER] Solving MIN@SF SNF (dg=156792, baseline + Evans 0% OUT) & CIN@WAS MNF (dg=156793) Official DK Showdown CPT builds...", flush=True)
     sd_min_sf = solve_showdown_cpt_milp(
         "MIN@SF",
         base_pool,
@@ -426,6 +441,15 @@ def main() -> int:
         REPO_ROOT / "data" / "dfs" / "dk_salaries_nov22_snf_min_sf_dg156792_2026_11_21.csv",
         REPO_ROOT / "data" / "dfs" / "garrett_personal_nov22_snf_min_sf_dg156792_showdown_upload_2026_11_21.csv",
         n_builds=10,
+    )
+    sd_min_sf_evans_out = solve_showdown_cpt_milp(
+        "MIN@SF",
+        ev_out_pool,
+        worlds_ev_out,
+        REPO_ROOT / "data" / "dfs" / "dk_salaries_nov22_snf_min_sf_dg156792_2026_11_21.csv",
+        REPO_ROOT / "data" / "dfs" / "garrett_personal_nov22_snf_min_sf_dg156792_evans_out_showdown_upload_2026_11_21.csv",
+        n_builds=5,
+        max_cpt_reuse=2,
     )
     sd_cin_was = solve_showdown_cpt_milp(
         "CIN@WAS",
@@ -460,8 +484,10 @@ def main() -> int:
         "portfolio_telemetry": {
             "sun_mon_dg156776_gpp": _portfolio_telemetry(sunmon_gpp),
             "early_only_dg156775_gpp": _portfolio_telemetry(early_gpp),
+            "early_only_dg156775_baker_out": _portfolio_telemetry(early_baker_out_gpp),
             "afternoon_only_dg156777_gpp": _portfolio_telemetry(aft_gpp),
             "showdown_min_sf": {"builds": len(sd_min_sf["builds"]), "unique_captains": sd_min_sf["unique_captains"], "avg_sim_mean": round(float(np.mean([b["sim_mean"] for b in sd_min_sf["builds"]])), 2)},
+            "showdown_min_sf_evans_out": {"builds": len(sd_min_sf_evans_out["builds"]), "unique_captains": sd_min_sf_evans_out["unique_captains"], "avg_sim_mean": round(float(np.mean([b["sim_mean"] for b in sd_min_sf_evans_out["builds"]])), 2)},
             "showdown_cin_was": {"builds": len(sd_cin_was["builds"]), "unique_captains": sd_cin_was["unique_captains"], "avg_sim_mean": round(float(np.mean([b["sim_mean"] for b in sd_cin_was["builds"]])), 2)},
         },
         "sun_mon_dg156776": {
@@ -479,6 +505,7 @@ def main() -> int:
             "cash_top3": early_cash,
             "gpp_top6": early_gpp[:6],
             "gpp_top8": early_gpp,
+            "baker_0pct_out_gpp_top3": early_baker_out_gpp,
         },
         "afternoon_only_dg156777": {
             "combinatorial_space": aft_comb,
@@ -488,6 +515,7 @@ def main() -> int:
         },
         "showdown_cpt": {
             "MIN@SF_SNF_dg156792": sd_min_sf,
+            "MIN@SF_SNF_dg156792_evans_0pct_out": sd_min_sf_evans_out,
             "CIN@WAS_MNF_dg156793": sd_cin_was,
         },
     }
@@ -528,18 +556,23 @@ def main() -> int:
         for sl, p in lu["slots"].items():
             md.append(f"- **{sl}:** {p['name']} ({p['team']} vs {p['opponent']}, `${p['salary']:,}`, mean `{p['sim_mean']}`, `{p['status']}`)")
 
-    md += ["", "## 4. Counterfactual Branches (`Mike Evans 100% ACTIVE` vs `Mike Evans 0% OUT` & `Baker Mayfield 0% OUT`)"]
+    md += ["", "## 4. Counterfactual Branches (`Mike Evans 100% ACTIVE` vs `Mike Evans 0% OUT` & `Baker Mayfield 0% OUT` incl. Early-Only)"]
     for label_b, lst_b in (
-        ("Evans 100% ACTIVE", ev_in_gpp),
-        ("Evans 0% OUT (Sinkhorn SF Reallocation)", ev_out_gpp),
-        ("Baker Mayfield 0% OUT (TB Jalon Daniels Contingency)", baker_out_gpp),
+        ("Evans 100% ACTIVE (Sun-Mon)", ev_in_gpp),
+        ("Evans 0% OUT (Sun-Mon Sinkhorn SF Reallocation)", ev_out_gpp),
+        ("Baker Mayfield 0% OUT (Sun-Mon TB Jalon Daniels)", baker_out_gpp),
+        ("Baker Mayfield 0% OUT (Early-Only dg=156775)", early_baker_out_gpp),
     ):
         lu = lst_b[0]
         d = lu["distribution"]
         md.append(f"- **{label_b} (`{lu['id']}`):** Mean `{d['sim_mean']}` | p99 `{d['sim_p99']}` | Stack `{lu['qb_stack']}` | Bring-back `{lu['bring_back']}`")
 
     md += ["", "## 5. Official DK Showdown CPT (`1.5x CPT + 5 FLEX`, Official Salaries & Upload CSVs)"]
-    for sd_lbl, sd_obj in (("SNF MIN@SF (dg=156792, Mexico City 7,218ft)", sd_min_sf), ("MNF CIN@WAS (dg=156793)", sd_cin_was)):
+    for sd_lbl, sd_obj in (
+        ("SNF MIN@SF (dg=156792, Mexico City 7,218ft)", sd_min_sf),
+        ("SNF MIN@SF Evans 0% OUT Contingency (dg=156792)", sd_min_sf_evans_out),
+        ("MNF CIN@WAS (dg=156793)", sd_cin_was),
+    ):
         md.append(f"### {sd_lbl} (`{sd_obj['eligible_players']}` active pool, `{sd_obj['unique_captains']}` unique Captains | CSV: `{sd_obj['upload_csv']}`)")
         for b in sd_obj["builds"]:
             flex_str = ", ".join(f"{fl['name']} ({fl['team']} ${fl['salary']:,})" for fl in b["FLEX"])
@@ -548,7 +581,7 @@ def main() -> int:
     out_md = REPO_ROOT / "docs" / "dfs" / "research" / "2026-11-21" / "NOV22-PASS3-MULTISURFACE-JEV-PERSONAL-PLAYS.md"
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
 
-    print(f"[PASS 3 MULTISURFACE COMPLETE] dg=156776 (3+18), dg=156775 (3+8), dg=156777 (3+8), Official Showdown dg=156792 & 156793 (10+10) -> {out_json}")
+    print(f"[PASS 3 MULTISURFACE COMPLETE] dg=156776 (3+18), dg=156775 (3+8 + Baker-OUT 3), dg=156777 (3+8), Official Showdown dg=156792 (10 + Evans-OUT 5) & dg=156793 (10) -> {out_json}")
     return 0
 
 

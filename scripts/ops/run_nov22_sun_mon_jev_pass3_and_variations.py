@@ -275,6 +275,7 @@ def simulate_pass3_worlds(
             "sim_1q_home_spread_mean": round(float(np.mean(q1_hm - q1_aw)), 2),
             "home_1q_win_prob": round(float(np.mean(q1_hm > q1_aw)), 4),
         }
+        exp_off_tds_game = 0.0
 
         for tm, opp_tm, team_pts, opp_pts, tm_ctx, tm_j, tm_p2, off_comp, opp_comp, z_tm, z_opp in (
             (aw, hm, pts_aw, pts_hm, aw_ctx, aw_j, aw_p2, aw_comp, hm_comp, z_aw, z_hm),
@@ -304,7 +305,8 @@ def simulate_pass3_worlds(
             anchor_pass = 0.50 * qb_pbp_py + 0.25 * off_pass_gross + 0.25 * def_pass_gross
             anchor_rush = 0.55 * off_rush_ypg + 0.45 * def_rush_ypg
 
-            team_tds = np.maximum(0.5, (team_pts - 4.5) / 6.8)
+            team_off_tds = np.maximum(0.35, (team_pts - 5.6) / 7.0)
+            exp_off_tds_game += float(np.mean(team_off_tds))
             pass_share = float(np.clip(
                 0.55 * tm_j["jev_pass_rate"] + 0.45 * tm_ctx["early_down_pass_rate"] + 0.04 * tm_p2["net_pass_efficiency_tilt"],
                 0.44, 0.72,
@@ -313,28 +315,48 @@ def simulate_pass3_worlds(
             mu_tm_pts = float(np.mean(team_pts))
             team_pass_yds = np.clip(anchor_pass + (team_pts - mu_tm_pts) * 4.2 + (script_pass_w - pass_share) * 145.0 + 28.0 * z_tm, 105.0, 455.0)
             team_rush_yds = np.clip(anchor_rush + (team_pts - mu_tm_pts) * 2.1 - (script_pass_w - pass_share) * 105.0 + 18.0 * z_tm, 42.0, 265.0)
-            team_pass_tds = np.clip(team_tds * script_pass_w * 1.08, 0.4, 5.5)
-            team_rush_tds = np.clip(team_tds * (1.0 - script_pass_w * 0.88), 0.15, 4.0)
+            pass_td_share = np.clip(script_pass_w * 1.08, 0.42, 0.78)
+            team_pass_tds = np.clip(team_off_tds * pass_td_share, 0.25, 5.2)
+            team_total_rush_tds = np.maximum(0.12, team_off_tds - team_pass_tds)
             team_comps = np.clip(team_pass_yds / 10.9, 12.0, 38.0)
 
-            def _eb_rec_weight(pl: dict[str, Any]) -> float:
+            def _eb_comp_weight(pl: dict[str, Any]) -> float:
                 gp = max(0, int(pl.get("player_gp") or 0))
                 dk_avg = float(pl["dk_avg_ppg"])
                 sal_prior = max(0.0, (float(pl["salary"]) - 2800.0) / 360.0)
                 if gp == 0 and dk_avg <= 0.1:
                     return 0.06
-                role_prior = (0.78 * dk_avg + 0.22 * sal_prior) if pl["position"] in ("WR", "TE") else max(0.35, 0.28 * dk_avg + 0.08 * sal_prior)
+                role_prior = (0.70 * dk_avg + 0.22 * sal_prior) if pl["position"] in ("WR", "TE") else max(0.45, 0.36 * dk_avg + 0.12 * sal_prior)
                 u = pl.get("pbp_usage")
                 if u and gp > 0:
-                    pbp_rec_val = (
-                        float(u.get("rec_yds", 0.0)) * 0.1
-                        + float(u.get("receptions", 0.0)) * 1.0
-                        + float(u.get("targets", 0.0)) * 0.45
-                        + float(u.get("rec_tds", 0.0)) * 4.0
-                    ) / gp
+                    pbp_comp_val = (float(u.get("receptions", 0.0)) * 1.0 + float(u.get("targets", 0.0)) * 0.45) / gp
                     w_pbp = gp / (gp + 3.0)
-                    return max(0.10, w_pbp * pbp_rec_val + (1.0 - w_pbp) * role_prior)
+                    return max(0.10, w_pbp * pbp_comp_val + (1.0 - w_pbp) * role_prior)
                 return max(0.10, role_prior)
+
+            def _eb_ypr(pl: dict[str, Any]) -> float:
+                pos_prior = {"WR": 12.6, "TE": 10.2, "RB": 7.5}.get(pl["position"], 10.5)
+                u = pl.get("pbp_usage") or {}
+                rec_cnt = float(u.get("receptions", 0.0))
+                if rec_cnt >= 3.0:
+                    obs_ypr = float(np.clip(float(u.get("rec_yds", 0.0)) / rec_cnt, 4.5, 22.0))
+                    w_ypr = rec_cnt / (rec_cnt + 18.0)
+                    return float(np.clip(w_ypr * obs_ypr + (1.0 - w_ypr) * pos_prior, 5.5, 19.5))
+                return pos_prior
+
+            def _eb_rz_td_weight(pl: dict[str, Any]) -> float:
+                gp = max(0, int(pl.get("player_gp") or 0))
+                base_c = _eb_comp_weight(pl) * (1.15 if pl["position"] in ("WR", "TE") else 0.65)
+                u = pl.get("pbp_usage")
+                if u and gp > 0:
+                    pbp_rz = (
+                        float(u.get("rz_targets", 0.0)) * 0.55
+                        + float(u.get("rec_tds", 0.0)) * 2.2
+                        + float(u.get("receptions", 0.0)) * 0.12
+                    ) / gp
+                    w_pbp = gp / (gp + 4.0)
+                    return max(0.05, w_pbp * pbp_rz + (1.0 - w_pbp) * base_c)
+                return max(0.05, base_c)
 
             def _eb_rush_weight(pl: dict[str, Any]) -> float:
                 gp = max(0, int(pl.get("player_gp") or 0))
@@ -357,10 +379,16 @@ def simulate_pass3_worlds(
                     return max(0.04, w_pbp * pbp_rush_val + (1.0 - w_pbp) * role_prior)
                 return max(0.04, role_prior)
 
-            rec_candidates = sorted(wrs_tes + rbs[:4], key=lambda i: (-_eb_rec_weight(pool[i]), -pool[i]["salary"]))
-            rec_shares = np.zeros((N_WORLDS, len(rec_candidates)), dtype=np.float64)
+            rec_candidates = sorted(wrs_tes + rbs[:4], key=lambda i: (-_eb_comp_weight(pool[i]), -pool[i]["salary"]))
+            comp_shares = np.zeros((N_WORLDS, len(rec_candidates)), dtype=np.float64)
+            yds_shares = np.zeros((N_WORLDS, len(rec_candidates)), dtype=np.float64)
+            rec_td_shares = np.zeros((N_WORLDS, len(rec_candidates)), dtype=np.float64)
+            eb_ypr_vec = np.array([_eb_ypr(pool[i]) for i in rec_candidates], dtype=np.float64) if rec_candidates else np.zeros(0, dtype=np.float64)
+            team_w_ypr = np.ones(N_WORLDS, dtype=np.float64) * 10.9
             if rec_candidates:
-                raw_w = np.array([_eb_rec_weight(pool[i]) for i in rec_candidates], dtype=np.float64)
+                raw_w = np.array([_eb_comp_weight(pool[i]) for i in rec_candidates], dtype=np.float64)
+                rz_w = np.array([_eb_rz_td_weight(pool[i]) for i in rec_candidates], dtype=np.float64)
+                rz_prior_vec = rz_w / max(1e-9, rz_w.sum())
                 for ex in tm_ctx["excluded_players"]:
                     if ex.get("position") in ("WR", "TE") and float(ex.get("dk_avg_ppg", 0)) >= 9.0:
                         sinkhorn_reallocate_weights(COST_MATRIX_5X5, np.array([0.30, 0.22, 0.14, 0.18, 0.16]), [], eps=0.002)
@@ -374,15 +402,24 @@ def simulate_pass3_worlds(
                     elif pool[p_i]["status"] == "Q":
                         q_active[:, col_j] = (rng.random(N_WORLDS) < 0.72).astype(np.float64)
 
-                # Calibrated weekly receiving share dispersion (conc=15.5 avoids synthetic low-variance certainty)
-                alpha_vec = np.maximum(0.02, (raw_w / max(1e-9, raw_w.sum())) * 15.5)
+                # Conserved completion, yardage (position/aDOT YPR), and red-zone receiving TD shares
+                alpha_vec = np.maximum(0.02, (raw_w / max(1e-9, raw_w.sum())) * 13.5)
                 dir_draws = rng.gamma(alpha_vec, 1.0, size=(N_WORLDS, len(rec_candidates))) * q_active
-                dir_sums = np.maximum(1e-9, dir_draws.sum(axis=1, keepdims=True))
-                rec_shares = dir_draws / dir_sums
-                res_err = float(np.max(np.abs(rec_shares.sum(axis=1) - 1.0)))
-                max_conservation_residual = max(max_conservation_residual, res_err)
+                comp_shares = dir_draws / np.maximum(1e-9, dir_draws.sum(axis=1, keepdims=True))
+                yds_raw = comp_shares * eb_ypr_vec[None, :]
+                team_w_ypr = np.maximum(1e-6, yds_raw.sum(axis=1))
+                yds_shares = yds_raw / team_w_ypr[:, None]
+                rz_raw = (0.72 * comp_shares + 0.28 * rz_prior_vec[None, :]) * q_active
+                rec_td_shares = rz_raw / np.maximum(1e-9, rz_raw.sum(axis=1, keepdims=True))
+                max_conservation_residual = max(
+                    max_conservation_residual,
+                    float(np.max(np.abs(comp_shares.sum(axis=1) - 1.0))),
+                    float(np.max(np.abs(yds_shares.sum(axis=1) - 1.0))),
+                    float(np.max(np.abs(rec_td_shares.sum(axis=1) - 1.0))),
+                )
 
             qb_rush_expectation = 14.0
+            qb_r_td_lam_team = 0.0
             qbs.sort(key=lambda i: (0 if pool[i]["name"] == tm_ctx["qb1"] else 1, -pool[i]["salary"], -pool[i]["pbp_dk_pg"]))
             for rank_q, qb_i in enumerate(qbs):
                 is_daniels = "jalon daniels" in pool[qb_i]["name"].lower()
@@ -412,7 +449,15 @@ def simulate_pass3_worlds(
                     qb_rush_expectation = float(np.clip(qb_rush_base, 3.0, 52.0))
                     qb_rush_sd = max(6.0, 0.55 * qb_rush_base + 5.5)
                     qb_r_yds = np.clip(qb_rush_base + rng.normal(0.0, qb_rush_sd, size=N_WORLDS), -2.0, 95.0)
-                    qb_r_td = (rng.random(N_WORLDS) < float(np.clip(0.03 + 0.006 * qb_rush_base, 0.03, 0.34))).astype(np.float64)
+                    prior_qrtd = float(np.clip(0.03 + 0.007 * qb_rush_base, 0.03, 0.36))
+                    if q_u and q_gp > 0:
+                        w_qt = q_gp / (q_gp + 4.0)
+                        raw_qrtd = w_qt * (float(q_u.get("rush_tds", 0.0)) / q_gp) + (1.0 - w_qt) * prior_qrtd
+                    else:
+                        raw_qrtd = prior_qrtd
+                    qb_r_td_lam = float(np.clip(raw_qrtd, 0.02, min(0.75, 0.55 * float(np.mean(team_total_rush_tds)))))
+                    qb_r_td_lam_team = qb_r_td_lam
+                    qb_r_td = rng.poisson(qb_r_td_lam, size=N_WORLDS).astype(np.float64)
                     qb_int = rng.poisson(qb_int_lambda, size=N_WORLDS)
                     qb_ptd = rng.poisson(np.clip(team_pass_tds, 0.2, 5.5))
                     qb_pass_w = np.clip(team_pass_yds + rng.normal(0.0, 26.0, size=N_WORLDS), 85.0, 470.0)
@@ -436,6 +481,7 @@ def simulate_pass3_worlds(
                     pass_tds[:, qb_i] = qb_ptd.astype(np.float32)
                     ints_arr[:, qb_i] = qb_int.astype(np.float32)
                     rush_yds[:, qb_i] = qb_r_yds.astype(np.float32)
+                    any_tds[:, qb_i] += qb_r_td.astype(np.float32)
                     fallback_qb_att = 1.15 + np.maximum(0.0, qb_r_yds) / 5.1
                     if q_u and q_gp > 0:
                         pbp_q_att = float(q_u.get("rush_att", 0.0)) / q_gp
@@ -443,8 +489,18 @@ def simulate_pass3_worlds(
                         qb_att_mu = np.maximum(0.2, w_q * pbp_q_att + (1.0 - w_q) * fallback_qb_att)
                     else:
                         qb_att_mu = np.maximum(0.2, fallback_qb_att)
-                    qb_r_att = np.clip(rng.poisson(qb_att_mu) * 0.45 + qb_att_mu * 0.55, 0.0, 16.0)
+                    qb_r_att = np.clip(rng.poisson(np.maximum(0.1, qb_att_mu * rng.gamma(9.0, 1.0 / 9.0, size=N_WORLDS))), 0, 18).astype(np.float64)
                     rush_att[:, qb_i] = qb_r_att.astype(np.float32)
+
+            # Precompute active WR/TE jet-sweep rush TD expectation so RB rush TDs conserve total offensive TDs exactly
+            wr_sweep_td_lams: dict[int, float] = {}
+            for w_i in wrs_tes:
+                w_u = pool[w_i].get("pbp_usage")
+                w_gp = max(0, int(pool[w_i].get("player_gp") or 0))
+                if w_u and w_gp >= 2 and float(w_u.get("rush_tds", 0.0)) > 0.0:
+                    w_eb = w_gp / (w_gp + 3.0)
+                    wr_sweep_td_lams[w_i] = float(np.clip((float(w_u["rush_tds"]) / w_gp) * w_eb, 0.01, 0.25))
+            team_rb_rush_tds = np.maximum(0.08, team_total_rush_tds - qb_r_td_lam_team - sum(wr_sweep_td_lams.values()))
 
             # Anchor RB rushing pool via active roster PBP EB sum + Sinkhorn RB1-OUT vacancy + non-QB trench baseline
             rb_out_vacated = False
@@ -485,11 +541,14 @@ def simulate_pass3_worlds(
 
             rec_pts_by_idx: dict[int, np.ndarray] = {}
             for col_j, p_i in enumerate(rec_candidates):
-                sh = rec_shares[:, col_j]
-                rec_disp = rng.gamma(14.0, 1.0 / 14.0, size=N_WORLDS)
-                p_ry = team_pass_yds * sh * 0.97 * (0.65 * rec_disp + 0.35)
-                p_rc = team_comps * sh * rec_disp
-                p_rtd = rng.poisson(np.clip(team_pass_tds * sh, 0.0, 3.5))
+                sh_c = comp_shares[:, col_j]
+                sh_td = rec_td_shares[:, col_j]
+                p_rc = rng.poisson(np.where(sh_c > 1e-6, team_comps * sh_c, 0.0)).astype(np.float64)
+                player_ypr_w = np.clip((team_pass_yds / np.maximum(1.0, team_comps)) * (eb_ypr_vec[col_j] / team_w_ypr), 3.0, 28.0)
+                k_ypr = np.maximum(2.5, 3.2 * p_rc)
+                ypr_shock = rng.gamma(k_ypr, 1.0 / k_ypr)
+                p_ry = p_rc * player_ypr_w * ypr_shock
+                p_rtd = rng.poisson(np.clip(team_pass_tds * sh_td, 0.0, 3.5))
                 rec_yds[:, p_i] = p_ry.astype(np.float32)
                 receptions[:, p_i] = p_rc.astype(np.float32)
                 any_tds[:, p_i] += p_rtd.astype(np.float32)
@@ -500,8 +559,8 @@ def simulate_pass3_worlds(
                 ypc_shock = rng.gamma(6.5, 1.0 / 6.5, size=N_WORLDS)
                 att_shock = 0.55 * ypc_shock + 0.45 * rng.gamma(11.0, 1.0 / 11.0, size=N_WORLDS)
                 p_ru = team_rb_rush_yds * sh_r * ypc_shock
-                p_ru_att = team_rb_rush_att * sh_r * att_shock
-                p_rutd = rng.poisson(np.clip(team_rush_tds * sh_r, 0.0, 3.0))
+                p_ru_att = rng.poisson(np.maximum(0.05, team_rb_rush_att * sh_r * att_shock)).astype(np.float64)
+                p_rutd = rng.poisson(np.clip(team_rb_rush_tds * sh_r, 0.0, 3.0))
                 rush_yds[:, r_i] = p_ru.astype(np.float32)
                 rush_att[:, r_i] = p_ru_att.astype(np.float32)
                 any_tds[:, r_i] += p_rutd.astype(np.float32)
@@ -522,6 +581,10 @@ def simulate_pass3_worlds(
                     rush_yds[:, w_i] = wr_ry.astype(np.float32)
                     rush_att[:, w_i] = rng.poisson(wr_att_mu, size=N_WORLDS).astype(np.float32)
                     wr_tot = wr_tot + wr_ry * 0.1
+                if w_i in wr_sweep_td_lams:
+                    wr_rtd = rng.poisson(wr_sweep_td_lams[w_i], size=N_WORLDS)
+                    any_tds[:, w_i] += wr_rtd.astype(np.float32)
+                    wr_tot = wr_tot + wr_rtd * 6.0
                 worlds_dk[:, w_i] = np.clip(wr_tot, 0.0, 52.0).astype(np.float32)
 
             for d_i in dsts:
@@ -536,6 +599,8 @@ def simulate_pass3_worlds(
                 tov_d = rng.poisson(np.clip(1.1 + (opp_j["jev_turnover_rate"] - 0.025) * 18.0, 0.4, 3.2), size=N_WORLDS)
                 dst_td = (rng.random(N_WORLDS) < 0.11).astype(np.float64) * 6.0
                 worlds_dk[:, d_i] = np.clip(pa_pts + sacks * 1.0 + tov_d * 2.0 + dst_td, -4.0, 32.0).astype(np.float32)
+
+        game_summaries[m]["expected_off_tds"] = round(exp_off_tds_game, 3)
 
     player_summaries = []
     for idx, p in enumerate(pool):
@@ -705,6 +770,7 @@ def evaluate_360_stage5_gate(
                 "matchup": m,
                 "player": pp["player"],
                 "team": pool[p_idx]["team"],
+                "position": pool[p_idx]["position"],
                 "player_gp": gp,
                 "status": pool[p_idx]["status"],
                 "market": mkt,
@@ -831,15 +897,49 @@ def main() -> int:
     period_verdicts, prop_verdicts = evaluate_360_stage5_gate(sim_base, pin360, pkg["active_pool"])
     qual_props = [x for x in prop_verdicts if x["publishAllowed"]]
 
-    # Cycle 3 Post-Sim Stage 4 Calibration Diagnostics vs Pinnacle Fair Lines (ZERO leakage into sim!)
+    # Cycle 3-11 Post-Sim Stage 4 Calibration Diagnostics vs Pinnacle Fair Lines (ZERO leakage into sim!)
     by_mkt_diag: dict[str, list[dict[str, float]]] = {}
+    by_pos_mkt_diffs: dict[str, list[float]] = {}
     for x in prop_verdicts:
+        diff_v = float(x["sim_mean"]) - float(x["line"])
         by_mkt_diag.setdefault(x["market"], []).append({
-            "diff": float(x["sim_mean"]) - float(x["line"]),
-            "abs_diff": abs(float(x["sim_mean"]) - float(x["line"])),
+            "diff": diff_v,
+            "abs_diff": abs(diff_v),
             "brier_vs_fair": (float(x["model_prob"]) - float(x["fair_prob"])) ** 2,
             "abs_prob_gap": abs(float(x["model_prob"]) - float(x["fair_prob"])),
         })
+        if x["market"] in ("anytime_td", "rec_yds", "receptions", "rush_att", "rush_yds"):
+            pos_k = f"{x['market']}:{x.get('position', '?')}"
+            by_pos_mkt_diffs.setdefault(pos_k, []).append(diff_v)
+
+    by_position_market_bias = {
+        pm_k: {
+            "n": len(vals),
+            "median_signed_diff": round(float(np.median(vals)), 3),
+            "mean_signed_diff": round(float(np.mean(vals)), 3),
+        }
+        for pm_k, vals in sorted(by_pos_mkt_diffs.items())
+    }
+
+    per_game_td_cons: dict[str, dict[str, float]] = {}
+    for m, gs in sorted(sim_base["game_summaries"].items()):
+        sim_tds_m = sum(
+            float(np.mean(sim_base["any_tds"][:, i]))
+            for i, p in enumerate(pkg["active_pool"])
+            if p["matchup"] == m
+        )
+        exp_tds_m = float(gs.get("expected_off_tds") or 0.0)
+        per_game_td_cons[m] = {
+            "sim_player_any_tds_sum": round(sim_tds_m, 3),
+            "expected_off_tds": round(exp_tds_m, 3),
+            "abs_diff": round(abs(sim_tds_m - exp_tds_m), 4),
+        }
+    td_conservation_audit = {
+        "games_audited": len(per_game_td_cons),
+        "max_abs_td_diff": round(max((v["abs_diff"] for v in per_game_td_cons.values()), default=0.0), 4),
+        "per_game": per_game_td_cons,
+    }
+
     # Period & Game-Level Stage 4 Calibration Diagnostics vs Pinnacle Fair Lines (Evaluation Only)
     tot_errs, spr_errs, h1_errs, q1_errs = [], [], [], []
     h1_spr_errs, q1_spr_errs, ml_briers, h1_ml_briers, q1_ml_briers, spr_briers, tot_briers = [], [], [], [], [], [], []
@@ -931,6 +1031,8 @@ def main() -> int:
             "full_total_brier_vs_fair": round(float(np.mean(tot_briers)), 5) if tot_briers else None,
         },
         "per_game_spread_total_audit": per_game_audit,
+        "td_conservation_audit": td_conservation_audit,
+        "by_position_market_bias": by_position_market_bias,
         "gate_selectivity_buckets": {
             bk: {"count": len(vals), "mean_edge": round(float(np.mean(vals)), 4) if vals else 0.0}
             for bk, vals in buckets.items()
@@ -989,10 +1091,11 @@ def main() -> int:
     per_cal = cal_summary["period_calibration_vs_pinnacle"]
     md += [
         "",
-        "## 2. Cycle 10 Stage 4 Calibration Diagnostics vs. Pinnacle Fair Lines (Evaluation Only)",
+        f"## 2. Cycle 11 Stage 4 Calibration Diagnostics vs. Pinnacle Fair Lines (Evaluation Only)",
         f"- **Game/Period vs. Pinnacle (`12` games):** Full Total MAE `{per_cal['full_total_mae']}` | Spread MAE `{per_cal['full_spread_mae']}` | 1H Total/Spread MAE `{per_cal['h1_total_mae']}` / `{per_cal['h1_spread_mae']}` | 1Q Total/Spread MAE `{per_cal['q1_total_mae']}` / `{per_cal['q1_spread_mae']}`",
         f"- **Game/Period Briers vs Fair:** Full ML `{per_cal['full_ml_brier_vs_fair']}` | 1H ML `{per_cal['h1_ml_brier_vs_fair']}` | 1Q ML `{per_cal['q1_ml_brier_vs_fair']}` | Spread `{per_cal['full_spread_brier_vs_fair']}` | Total `{per_cal['full_total_brier_vs_fair']}`",
         f"- **Overall Prop Brier vs Fair:** `{cal_summary['overall_prop_brier_vs_fair']}` | **Prop 4-Bin ECE:** `{cal_summary['prop_ece_4bin']}` | **Prop MAE vs Line:** `{cal_summary['overall_prop_mae_vs_line']}` | **Mean |Prob Gap|:** `{cal_summary['overall_mean_abs_prob_gap']}`",
+        f"- **TD Conservation (`12` games):** max_abs_td_diff `{td_conservation_audit['max_abs_td_diff']}` | **Positional Bias (med):** `anytime_td:RB` `{by_position_market_bias.get('anytime_td:RB', {}).get('median_signed_diff', 0.0):+.3f}` | `rec_yds:RB` `{by_position_market_bias.get('rec_yds:RB', {}).get('median_signed_diff', 0.0):+.3f}` | `rec_yds:WR` `{by_position_market_bias.get('rec_yds:WR', {}).get('median_signed_diff', 0.0):+.3f}` | `receptions:RB` `{by_position_market_bias.get('receptions:RB', {}).get('median_signed_diff', 0.0):+.3f}`",
         "- **Gate Selectivity Buckets (n / mean edge):** " + " | ".join(
             f"`{bk}`: {bd['count']} ({bd['mean_edge']:+.4f})" for bk, bd in cal_summary["gate_selectivity_buckets"].items()
         ),

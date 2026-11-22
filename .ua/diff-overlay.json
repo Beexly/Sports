@@ -1,13 +1,12 @@
 {
   "version": "1.0.0",
   "baseBranch": "main",
-  "generatedAt": "2026-11-22T04:49:41.420154+00:00",
+  "generatedAt": "2026-11-22T05:55:21.709651+00:00",
   "changedFiles": [
     ".ua/diff-overlay.json",
     ".ua/knowledge-graph.json",
     ".ua/meta.json",
     "AGENTS.md",
-    "apps/web/__tests__/durable-write-store.test.ts",
     "data/audits/connector_and_customer_e2e_audit_2026_11_21.json",
     "data/audits/nov22_sun_mon_data_freshness_manifest_2026_11_21.json",
     "data/audits/session_librarian_cross_system_discovery_2026_11_07.json",
@@ -36,7 +35,7 @@
     "docs/dfs/research/2026-11-21/NOV22-PASS3-MULTISURFACE-JEV-PERSONAL-PLAYS.md",
     "docs/predictions/research/2026-11-21/nov22-sun-mon-360-pinnacle-stage5-private-review.md",
     "docs/strategy/HANDOFF.md",
-    "packages/db/src/durable-write-guard.ts",
+    "scripts/ops/run_nov22_sun_mon_jev_full_slate_sim.py",
     "scripts/ops/run_nov22_sun_mon_jev_pass3_and_variations.py",
     "scripts/ops/solve_nov22_pass3_exhaustive_multisurface_personal_plays.py",
     "tests/test_motif_sweep_pinnacle360_and_pass3_plays.py"

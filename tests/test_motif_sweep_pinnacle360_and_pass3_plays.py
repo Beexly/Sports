@@ -61,9 +61,19 @@ def test_pass3_simulation_conservation_and_stage5_format() -> None:
     assert cal["by_market"]["rush_yds"]["brier_vs_fair"] < 0.043
     assert cal["overall_prop_brier_vs_fair"] < 0.04
     assert "prop_ece_4bin" in cal
-    assert cal["prop_ece_4bin"] < 0.16
+    assert cal["prop_ece_4bin"] < 0.12581
+    assert cal["overall_prop_brier_vs_fair"] < 0.02495
+    assert "by_position_market_bias" in cal
+    assert "td_conservation_audit" in cal
+    assert cal["td_conservation_audit"]["games_audited"] == 12
+    assert cal["td_conservation_audit"]["max_abs_td_diff"] < 0.35
+    assert abs(cal["by_position_market_bias"]["rec_yds:RB"]["median_signed_diff"]) < 3.0
+    assert abs(cal["by_position_market_bias"]["anytime_td:RB"]["median_signed_diff"]) < 0.45
     assert len(cal["per_game_spread_total_audit"]) == 12
     assert v["player_props_evaluated"] >= 500
+    allen_atd = next(p for p in v["player_prop_verdicts"] if p["player"] == "Josh Allen" and p["market"] == "anytime_td")
+    assert allen_atd["sim_mean"] > 0.15
+    assert allen_atd["model_prob"] < 0.85
     deebo_ru = next(p for p in v["player_prop_verdicts"] if p["player"] == "Deebo Samuel Sr." and p["market"] == "rush_yds")
     assert deebo_ru["sim_mean"] > 1.0
     for pp in v["player_prop_verdicts"]:
@@ -86,12 +96,16 @@ def test_exhaustive_multisurface_milp_and_paywall_safety() -> None:
     assert "portfolio_telemetry" in dfs
     assert len(dfs["early_only_dg156775"]["cash_top3"]) == 3
     assert len(dfs["early_only_dg156775"]["gpp_top8"]) == 8
+    assert len(dfs["early_only_dg156775"]["baker_0pct_out_gpp_top3"]) == 3
+    for lu in dfs["early_only_dg156775"]["baker_0pct_out_gpp_top3"]:
+        assert lu["solver_proof"]["mip_gap"] == 0.0
+        assert lu["distribution"]["total_salary"] <= 50000
     assert len(dfs["afternoon_only_dg156777"]["cash_top3"]) == 3
     assert len(dfs["afternoon_only_dg156777"]["gpp_top8"]) == 8
-    for sd_key in ("MIN@SF_SNF_dg156792", "CIN@WAS_MNF_dg156793"):
+    for sd_key, exp_builds in (("MIN@SF_SNF_dg156792", 10), ("MIN@SF_SNF_dg156792_evans_0pct_out", 5), ("CIN@WAS_MNF_dg156793", 10)):
         sd = dfs["showdown_cpt"][sd_key]
-        assert len(sd["builds"]) == 10
-        assert sd["unique_captains"] >= 5
+        assert len(sd["builds"]) == exp_builds
+        assert sd["unique_captains"] >= (3 if exp_builds == 5 else 5)
         assert (REPO_ROOT / sd["upload_csv"]).exists()
         for b in sd["builds"]:
             assert b["solver_proof"]["mip_gap"] == 0.0

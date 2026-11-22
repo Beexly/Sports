@@ -320,6 +320,23 @@ def run_all_layers() -> dict[str, Any]:
     dk_rows = list(csv.DictReader(io.StringIO(dk_sun_mon_raw)))
     sb = _fetch_json(ESPN_SB_URL)
     sb_out = REPO_ROOT / "data" / "engine" / "espn_2026_week11_scoreboard.json"
+    # Preserve previously captured closing odds when ESPN drops `odds` after a game reaches STATUS_FINAL (e.g. IND@HOU TNF).
+    prior_odds_by_eid: dict[str, Any] = {}
+    if sb_out.is_file():
+        try:
+            prev_sb = json.loads(sb_out.read_text(encoding="utf-8"))
+            for p_ev in prev_sb.get("events", []):
+                p_comp = (p_ev.get("competitions") or [{}])[0]
+                if p_comp.get("odds"):
+                    prior_odds_by_eid[str(p_ev.get("id"))] = p_comp["odds"]
+        except (OSError, json.JSONDecodeError):
+            pass
+    for ev in sb.get("events", []):
+        comps_ev = ev.get("competitions") or []
+        if comps_ev and not comps_ev[0].get("odds"):
+            prev_odds = prior_odds_by_eid.get(str(ev.get("id")))
+            if prev_odds:
+                comps_ev[0]["odds"] = prev_odds
     sb_out.write_text(json.dumps(sb, indent=2) + "\n", encoding="utf-8")
 
     # Filter the 12 Sun-Mon games (2026-11-22 and 2026-11-23 UTC kickoffs, excluding TNF IND@HOU final)

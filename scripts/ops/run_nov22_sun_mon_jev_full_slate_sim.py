@@ -570,19 +570,20 @@ def simulate_10k_conserved_worlds(
             if not idxs:
                 continue
 
-            # Team total offensive TDs & yards coupled directly to team_pts
-            team_tds = np.maximum(0.5, (team_pts - 4.5) / 6.8)
+            # Team total offensive TDs & yards coupled strictly to conserved team_pts
+            team_off_tds = np.maximum(0.35, (team_pts - 5.6) / 7.0)
             pass_share = float(np.clip(
                 0.55 * tm_j["jev_pass_rate"] + 0.45 * tm_ctx["early_down_pass_rate"]
                 + (0.04 * tm_p2["net_pass_efficiency_tilt"] if tm_p2 else 0.0),
                 0.42, 0.72,
             ))
-            # If trailing (z_opp > z_tm), shift pass share upward (realistic game-script elasticity)
+            # If trailing (opp_pts > team_pts), shift pass share upward (realistic game-script elasticity)
             script_pass_w = np.clip(pass_share + 0.0055 * (opp_pts - team_pts), 0.38, 0.78)
             team_pass_yds = np.clip(150.0 + (team_pts - 10.0) * 5.6 + (script_pass_w - 0.55) * 180.0 + 34.0 * z_tm, 95.0, 440.0)
             team_rush_yds = np.clip(78.0 + (team_pts - 12.0) * 2.2 - (script_pass_w - 0.55) * 110.0 + 22.0 * z_tm, 35.0, 260.0)
-            team_pass_tds = np.clip(team_tds * script_pass_w * 1.05, 0.3, 5.5)
-            team_rush_tds = np.clip(team_tds * (1.0 - script_pass_w * 0.92), 0.1, 4.0)
+            pass_td_share = np.clip(script_pass_w * 1.08, 0.42, 0.78)
+            team_pass_tds = np.clip(team_off_tds * pass_td_share, 0.25, 5.2)
+            team_rush_tds = np.maximum(0.08, team_off_tds - team_pass_tds - 0.18)
             team_comps = np.clip(team_pass_yds / 11.2, 10.0, 38.0)
 
             # Separate position buckets

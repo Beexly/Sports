@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-22T04:49:39.978389+00:00",
+  "generated_at_utc": "2026-11-22T05:55:20.249436+00:00",
   "skill": "session-librarian",
   "mutation_safety_status": "READ_ONLY_DISCOVERY_AND_PLAN_ONLY_ZERO_MUTATIONS",
   "cross_system_checklist_8_of_8": {
@@ -15,7 +15,7 @@
           "billing_provider": "custom",
           "source": "cron",
           "started": "2026-11-21 22:40:05",
-          "last_active": "2026-11-21 22:48:46"
+          "last_active": "2026-11-21 23:55:01"
         },
         {
           "id": "local-f3e4abe9636f337e63e2098fd0046cafd4ac54ccc25b433ce361321a7aba0272",
@@ -140,6 +140,7 @@
       "DKSalaries.csv"
     ],
     "6_git_recent_commits": [
+      "5c960d98a Cycle 10: Score-margin game-script & PBP QB rushing (0.02495 Brier), Baker 0% OUT, 8/8 packages (4,899 tests), 306 Web + 150 Mobile + 93 Pytest + 38/38 guardrails",
       "f422c52f9 chore(ops): overnight REALIGN Cycle 9 -- Gamma dispersion (0.02598 Brier), 10+10 Showdown & v2-confirm-session durable-write fix",
       "9f5eae490 chore(ops): overnight REALIGN Cycle 8 -- gross pass +5.5, active-RB anchor, 3+18 MILP telemetry & 54/54 pytest",
       "7e438b5ea chore(ops): overnight REALIGN Cycle 7 -- QB-separated RB rush physics, 3+8 MILP & 230/230 security Vitest",
@@ -153,8 +154,7 @@
       "d53879210 feat(realign): cycle 1 Week 11 Sun-Mon full-slate JEV sim, Nov 21 sweep wiring, exhaustive personal HiGHS plays, and storefront E2E audit",
       "be1463b85 feat(dual-entity,v2): wire GSN LLC / GSI clean-room artifacts, 8-table bitemporal SQL, 2 CFR 200 effort & 30TB sanitizers, gated Terminal V2 Stripe/Whop & SGP Hidden-Vig tool",
       "3e6b9c7f2 Merge remote-tracking branch 'origin/main' into feat/overnight-goal-2026-11-21",
-      "063ecdbf9 Nov 21 09:08 CT morning analytics sweep (window through 2124155913757978954): hawkblogger Badass Rating (Sumer Sports charting, formula printed), SumerSight From Pressure to Sack family (edge/interior expected sacks per 100, QB sacks vs expected, DIPRA), sfdata Ball Placement Without Pressure / QB Completions by Air Yards / Accuracy Under Pressure, Dynatyze Playoff SOS Weeks 15-17 by position, Gridiron Aggressiveness full 32, RoundtableSN turnover-worthy throw rate. 20 CSVs under docs/research/2026-11-21/full-tables/.",
-      "d9e390ed8 test(wave5): full-estate verification ledger and purged walk-forward experiments (E1-E3)"
+      "063ecdbf9 Nov 21 09:08 CT morning analytics sweep (window through 2124155913757978954): hawkblogger Badass Rating (Sumer Sports charting, formula printed), SumerSight From Pressure to Sack family (edge/interior expected sacks per 100, QB sacks vs expected, DIPRA), sfdata Ball Placement Without Pressure / QB Completions by Air Yards / Accuracy Under Pressure, Dynatyze Playoff SOS Weeks 15-17 by position, Gridiron Aggressiveness full 32, RoundtableSN turnover-worthy throw rate. 20 CSVs under docs/research/2026-11-21/full-tables/."
     ],
     "7_cron_registry_jobs_count": 28,
     "8_working_tree_verified": true
