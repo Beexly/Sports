@@ -679,3 +679,21 @@ Material items: nflfastR pace shift dataset, TARGET TRENDS
 AFC rebuild, ball placement chart, WR open/covered EPA,
 contested catch rates, Texans OL pass-block breakdown.
 Running corpus total: 13,429 records.
+
+## Delta 2026-11-21 IG AM (landed 2026-11-21)
+
+Source: ~/workspace/ig-for-you-sweep/reports/2026-11-21-AM.md.
+Standalone delta file (never appended to the base feed):
+delta-2026-11-21-ig-am.jsonl: 50 records (20 dossier +
+30 inventoried; all 50 ID-keyed by shortcode), 2 duplicates
+skipped, 44,708 bytes. Verdicts as printed (base forms):
+TEST 2, CONTEXT-ONLY 44 (incl. qualified variants),
+LEARN-ONLY 4 (all verified variants).
+Skipped with reasons: 13 ads (report ADS WITH SUBSTANCE
+section), 2 duplicates already in corpus
+(delta-2026-11-20-ig-pm.jsonl), 0 sportsbook items present.
+Reconciliation: 50 records + 2 duplicates + 13 ads = 65,
+matching the report headline count (65 feed positions).
+Material items: Linger local personal AI agent (PolyStrata
+MoE engine), NVIDIA SkillEvaluator (fleet skill gate).
+Running corpus total: 13,479 records.
