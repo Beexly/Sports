@@ -836,7 +836,8 @@ def _build_two_wave_tournament_lineups_with_exposure_and_hamming_guards(
     for j in range(n_pool):
         comp = 0.44 * g_shocks[pool_games[j]] + 0.48 * t_shocks[pool_teams[j]] + 0.52 * ind_shocks[:, j]
         bonus_step = np.where(comp >= 1.15, 3.0, 0.0) if pool_pos[j] != "DST" else 0.0
-        Y_worlds[:, j] = np.clip(pool_means[j] + pool_sds[j] * comp + bonus_step, 0.0, None)
+        upper_cap = 52.0 if pool_pos[j] != "DST" else 32.0
+        Y_worlds[:, j] = np.clip(pool_means[j] + pool_sds[j] * comp + bonus_step, 0.0, upper_cap)
 
     pos_groups = {
         pos_c: [i for i, p in enumerate(curated_records) if str(p["position"]) == pos_c]

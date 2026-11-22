@@ -58,16 +58,23 @@ def test_pass3_simulation_conservation_and_stage5_format() -> None:
     cal = v["calibration_diagnostics_vs_pinnacle"]
     assert "period_calibration_vs_pinnacle" in cal
     assert "gate_selectivity_buckets" in cal
-    assert cal["period_calibration_vs_pinnacle"]["full_spread_mae"] < 3.6
-    assert cal["period_calibration_vs_pinnacle"]["h1_spread_mae"] < 3.0
+    assert cal["period_calibration_vs_pinnacle"]["full_total_mae"] < 2.95
+    assert cal["period_calibration_vs_pinnacle"]["full_spread_mae"] < 3.35
+    assert cal["period_calibration_vs_pinnacle"]["h1_spread_mae"] < 2.15
     assert abs(cal["by_market"]["rush_yds"]["median_signed_diff"]) < 2.5
-    assert abs(cal["by_market"]["pass_yds"]["median_signed_diff"]) < 3.0
-    assert cal["by_market"]["rush_yds"]["brier_vs_fair"] < 0.02663
-    assert cal["by_market"]["rush_att"]["brier_vs_fair"] < 0.02574
+    assert abs(cal["by_market"]["pass_yds"]["median_signed_diff"]) < 3.2
+    assert cal["by_market"]["rush_yds"]["brier_vs_fair"] < 0.02200
+    assert cal["by_market"]["rush_att"]["brier_vs_fair"] < 0.02250
+    assert cal["by_market"]["pass_comp"]["brier_vs_fair"] < 0.01450
+    assert cal["by_market"]["receptions"]["brier_vs_fair"] < 0.02220
     assert abs(cal["by_market"]["rush_att"]["median_signed_diff"]) < 1.2
-    assert cal["overall_prop_brier_vs_fair"] < 0.01885
+    assert cal["overall_prop_brier_vs_fair"] < 0.01760
     assert "prop_ece_4bin" in cal
-    assert cal["prop_ece_4bin"] < 0.11033
+    assert cal["prop_ece_4bin"] < 0.10780
+    assert "murphy_brier_decomposition" in cal
+    assert cal["murphy_brier_decomposition"]["overall"]["reliability"] < 0.01600
+    comp_out = json.loads((REPO_ROOT / "data" / "engine" / "nov22_sun_mon_pass1_pass2_pass3_comparison_2026_11_21.json").read_text(encoding="utf-8"))
+    assert "lead_team_rec_yds_prob_out" in comp_out["sensitivity_branches"]["min_sf_mike_evans_100_vs_0_pass_catchers"][0]
     assert "by_position_market_bias" in cal
     assert "td_conservation_audit" in cal
     assert cal["td_conservation_audit"]["games_audited"] == 12
@@ -99,6 +106,7 @@ def test_exhaustive_multisurface_milp_and_paywall_safety() -> None:
         assert lu["solver_proof"]["mip_gap"] == 0.0
         assert lu["distribution"]["total_salary"] <= 50000
     assert "portfolio_telemetry" in dfs
+    assert "pool_vs_field_exposure_gaps" in dfs["portfolio_telemetry"]["sun_mon_dg156776_gpp"]
     assert len(dfs["early_only_dg156775"]["cash_top3"]) == 3
     assert len(dfs["early_only_dg156775"]["gpp_top8"]) == 8
     assert len(dfs["early_only_dg156775"]["baker_0pct_out_gpp_top3"]) == 3

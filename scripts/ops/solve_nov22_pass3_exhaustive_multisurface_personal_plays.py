@@ -460,7 +460,7 @@ def main() -> int:
         n_builds=10,
     )
 
-    def _portfolio_telemetry(lus: list[dict[str, Any]]) -> dict[str, Any]:
+    def _portfolio_telemetry(lus: list[dict[str, Any]], slate_pool: list[dict[str, Any]]) -> dict[str, Any]:
         exp_counts: dict[str, int] = {}
         for lu in lus:
             for sl, pl in lu["slots"].items():
@@ -469,12 +469,48 @@ def main() -> int:
             [{"player": k, "count": cnt, "pct": round(100.0 * cnt / max(1, len(lus)), 1)} for k, cnt in exp_counts.items()],
             key=lambda x: (-x["count"], x["player"]),
         )[:12]
+        pos_budgets = {"QB": 100.0, "RB": 235.0, "WR": 340.0, "TE": 125.0, "DST": 100.0}
+        est_field: dict[str, float] = {}
+        for pos_k, budget in pos_budgets.items():
+            pos_pl = [p for p in slate_pool if p["position"] == pos_k and float(p.get("sim_mean") or 0.0) > 0.25 and p.get("status") != "OUT"]
+            if not pos_pl:
+                continue
+            raw_s = np.array([
+                0.60 * (float(p["sim_mean"]) / max(3.0, float(p["salary"]) / 1000.0)) + 0.14 * float(p["sim_mean"])
+                for p in pos_pl
+            ], dtype=np.float64)
+            ex_s = np.exp(np.clip(raw_s - float(np.max(raw_s)), -12.0, 0.0))
+            ex_s /= max(1e-9, float(np.sum(ex_s)))
+            for p, w_f in zip(pos_pl, ex_s):
+                est_field[p["name"]] = round(float(w_f * budget), 1)
+        seen_names = {p["name"] for p in slate_pool}
+        gap_rows = []
+        for nm in seen_names:
+            p_pct = round(100.0 * exp_counts.get(nm, 0) / max(1, len(lus)), 1)
+            f_pct = est_field.get(nm, 0.0)
+            if p_pct > 0.0 or f_pct >= 1.5:
+                pos_nm = next((p["position"] for p in slate_pool if p["name"] == nm), "?")
+                gap_rows.append({
+                    "player": nm,
+                    "position": pos_nm,
+                    "pool_pct": p_pct,
+                    "est_field_pct": f_pct,
+                    "gap_pct": round(p_pct - f_pct, 1),
+                })
+        over_g = sorted([g for g in gap_rows if g["gap_pct"] > 0.0], key=lambda x: (-x["gap_pct"], x["player"]))[:10]
+        under_g = sorted([g for g in gap_rows if g["gap_pct"] < 0.0], key=lambda x: (x["gap_pct"], x["player"]))[:10]
         return {
             "lineups_count": len(lus),
             "avg_sim_mean": round(float(np.mean([lu["distribution"]["sim_mean"] for lu in lus])), 2),
             "avg_sim_p90": round(float(np.mean([lu["distribution"]["sim_p90"] for lu in lus])), 2),
             "max_sim_p99": round(max(lu["distribution"]["sim_p99"] for lu in lus), 2),
             "top_exposures": top_exp,
+            "pool_vs_field_exposure_gaps": {
+                "top_overweights": over_g,
+                "top_underweights_fades": under_g,
+                "max_overweight_gap_pct": over_g[0]["gap_pct"] if over_g else 0.0,
+                "max_underweight_gap_pct": under_g[0]["gap_pct"] if under_g else 0.0,
+            },
         }
 
     out_payload = {
@@ -482,10 +518,10 @@ def main() -> int:
         "generated_at_utc": _utc_now(),
         "solver_certificate": {"solver": "HiGHS_MILP_exact", "mip_rel_gap": 0.0, "sampled_subsets_used": False},
         "portfolio_telemetry": {
-            "sun_mon_dg156776_gpp": _portfolio_telemetry(sunmon_gpp),
-            "early_only_dg156775_gpp": _portfolio_telemetry(early_gpp),
-            "early_only_dg156775_baker_out": _portfolio_telemetry(early_baker_out_gpp),
-            "afternoon_only_dg156777_gpp": _portfolio_telemetry(aft_gpp),
+            "sun_mon_dg156776_gpp": _portfolio_telemetry(sunmon_gpp, base_pool),
+            "early_only_dg156775_gpp": _portfolio_telemetry(early_gpp, early_pool),
+            "early_only_dg156775_baker_out": _portfolio_telemetry(early_baker_out_gpp, early_baker_pool),
+            "afternoon_only_dg156777_gpp": _portfolio_telemetry(aft_gpp, aft_pool),
             "showdown_min_sf": {"builds": len(sd_min_sf["builds"]), "unique_captains": sd_min_sf["unique_captains"], "avg_sim_mean": round(float(np.mean([b["sim_mean"] for b in sd_min_sf["builds"]])), 2)},
             "showdown_min_sf_evans_out": {"builds": len(sd_min_sf_evans_out["builds"]), "unique_captains": sd_min_sf_evans_out["unique_captains"], "avg_sim_mean": round(float(np.mean([b["sim_mean"] for b in sd_min_sf_evans_out["builds"]])), 2)},
             "showdown_cin_was": {"builds": len(sd_cin_was["builds"]), "unique_captains": sd_cin_was["unique_captains"], "avg_sim_mean": round(float(np.mean([b["sim_mean"] for b in sd_cin_was["builds"]])), 2)},

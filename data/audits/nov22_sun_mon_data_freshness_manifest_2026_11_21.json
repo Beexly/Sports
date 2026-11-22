@@ -1,7 +1,7 @@
 {
   "schema": "gse_data_freshness_manifest_v1",
-  "generated_at_utc": "2026-11-22T08:00:16Z",
-  "run_started_utc": "2026-11-22T08:00:06Z",
+  "generated_at_utc": "2026-11-22T09:02:41Z",
+  "run_started_utc": "2026-11-22T09:02:32Z",
   "canonical_espn_week": 11,
   "slate_dates": "2026-11-22 to 2026-11-23",
   "layers": {
@@ -106,30 +106,30 @@
       "status": "FRESH_SEPARATED_PRICECHECK_ONLY",
       "used_in_simulation_features": false,
       "games_fetched": 12,
-      "total_prop_items": 20436,
+      "total_prop_items": 20462,
       "total_two_sided_priced": 0,
       "market_pricecheck_path": "data\\engine\\nov22_sun_mon_12game_live_market_pricecheck_2026_11_21.json"
     }
   },
   "layer_7_pinnacle_360_pricecheck": {
-    "fetched_at_utc": "2026-11-22T08:00:16Z",
+    "fetched_at_utc": "2026-11-22T09:02:41Z",
     "used_in_simulation_features": false,
     "games_count": 12,
     "total_two_sided_period_markets": 705,
     "total_two_sided_player_props": 574,
     "total_game_props": 192,
     "player_prop_categories": {
-      "receptions": 137,
       "rec_yds": 137,
-      "pass_yds": 23,
-      "pass_comp": 23,
       "rush_yds": 66,
-      "fg_made": 24,
-      "ints": 23,
-      "pass_att": 23,
+      "rush_att": 35,
+      "receptions": 137,
       "anytime_td": 60,
+      "pass_yds": 23,
       "pass_tds": 23,
-      "rush_att": 35
+      "fg_made": 24,
+      "pass_att": 23,
+      "pass_comp": 23,
+      "ints": 23
     }
   }
 }
