@@ -317,9 +317,9 @@ def main() -> int:
     ev_in_pool = sum3["players_evans_100pct_active"]
     ev_out_pool = sum3["players_evans_0pct_out"]
 
-    print("[PASS 3 SOLVER] Solving Sun-Mon Classic (dg=156776) Cash=3, GPP=12...", flush=True)
+    print("[PASS 3 SOLVER] Solving Sun-Mon Classic (dg=156776) Cash=3, GPP=15...", flush=True)
     sunmon_comb = compute_exact_combinatorial_space(base_pool, 50000)
-    sunmon_cash, sunmon_gpp = solve_classic_portfolio(base_pool, worlds_base, base_pool, 3, 12, "PASS3-SUNMON")
+    sunmon_cash, sunmon_gpp = solve_classic_portfolio(base_pool, worlds_base, base_pool, 3, 15, "PASS3-SUNMON")
     _write_dk_csv(REPO_ROOT / "data" / "dfs" / "garrett_personal_nov22_sun_mon_pass3_optimal_dk_upload_2026_11_21.csv", sunmon_cash + sunmon_gpp)
 
     # Evans 100% ACTIVE vs Evans 0% OUT Top 3 comparison
@@ -405,7 +405,8 @@ def main() -> int:
         "sun_mon_dg156776": {
             "combinatorial_space": sunmon_comb,
             "cash_top3": sunmon_cash,
-            "gpp_top12": sunmon_gpp,
+            "gpp_top12": sunmon_gpp[:12],
+            "gpp_top15": sunmon_gpp,
             "evans_100pct_active_gpp_top3": ev_in_gpp,
             "evans_0pct_out_gpp_top3": ev_out_gpp,
         },

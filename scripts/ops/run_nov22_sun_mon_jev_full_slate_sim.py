@@ -73,8 +73,8 @@ def _build_team_summary_for_game(game: dict[str, Any], side: str, pool: list[dic
     qbs = sorted([p for p in tm_players if p["position"] == "QB"], key=lambda x: (-x["salary"], -x["pbp_dk_pg"]))
 
     srs_val = float((comp.get("srs") or {}).get("srs") or 0.0)
-    off_ppg = float((comp.get("offense_pg") or {}).get("pts_per_game") or 22.0)
-    def_ppg = float((comp.get("defense_pg") or {}).get("pts_allowed_per_game") or 22.0)
+    off_ppg = float((comp.get("offense_pg") or {}).get("pf_pg") or (comp.get("offense_pg") or {}).get("pts_per_game") or 22.0)
+    def_ppg = float((comp.get("defense_pg") or {}).get("pa_pg") or (comp.get("defense_pg") or {}).get("pts_allowed_per_game") or 22.0)
     rz_td = float((comp.get("conversions") or {}).get("rz_td_pct") or 0.56)
     proe = float(ftn.get("proe") or 0.0)
     pace = float(ftn.get("neutral_pace_sec") or 27.3)
@@ -510,25 +510,27 @@ def simulate_10k_conserved_worlds(
         wind_pen = -0.08 * max(0.0, wind - 12.0) if not wx.get("indoor", False) else 0.0
         elev_boost = 0.75 if float(wx.get("elev_ft", 0.0)) >= 5000 else 0.0
 
-        def _team_mu_pts(off_c: dict[str, Any], def_c: dict[str, Any], off_j: dict[str, Any], tm_p2: dict[str, Any] | None, is_home: bool) -> float:
-            base = 22.0 + 0.42 * (off_c["off_ppg"] - 22.0) + 0.38 * (def_c["def_ppg_allowed"] - 22.0)
-            base += 0.35 * (off_c["srs"] - def_c["srs"])
-            base += (off_c["off_epa"] - def_c["def_epa"]) * 18.0
-            base += 1.45 if is_home else -0.35
-            base += (off_j["jev_coach_edge_noul"] - 0.5) * 4.2 + (off_j["jev_explosive_rate"] - 0.13) * 14.0
-            base -= (off_j["jev_turnover_rate"] - 0.025) * 28.0
+        def _team_mu_pts(off_c: dict[str, Any], def_c: dict[str, Any], off_j: dict[str, Any], tm_p2: dict[str, Any] | None, off_comp: dict[str, Any], def_comp: dict[str, Any], is_home: bool) -> float:
+            o_ppg = float((off_comp.get("offense_pg") or {}).get("pf_pg") or off_c.get("off_ppg") or 22.2)
+            d_ppg = float((def_comp.get("defense_pg") or {}).get("pa_pg") or def_c.get("def_ppg_allowed") or 22.2)
+            base = 22.2 + 0.55 * (o_ppg - 22.2) + 0.50 * (d_ppg - 22.2)
+            base += 0.22 * (off_c["srs"] - def_c["srs"])
+            base += (off_c["off_epa"] - def_c["def_epa"]) * 5.5
+            base += 1.60 if is_home else -0.40
+            base += (off_j["jev_coach_edge_noul"] - 0.5) * 3.8 + (off_j["jev_explosive_rate"] - 0.13) * 12.0
+            base -= (off_j["jev_turnover_rate"] - 0.025) * 24.0
             base += wind_pen + elev_boost
             if tm_p2:
-                base += tm_p2["net_pass_efficiency_tilt"] * 2.4
-                base -= (tm_p2["trench_pressure_risk_noul"] - 0.45) * 3.0
-                base += (tm_p2["ground_dominance_noul"] - 0.45) * 1.8
-                base -= tm_p2["altitude_2h_fatigue_boost"] * 12.0
-            return float(np.clip(base, 11.5, 36.5))
+                base += tm_p2["net_pass_efficiency_tilt"] * 2.2
+                base -= (tm_p2["trench_pressure_risk_noul"] - 0.45) * 2.6
+                base += (tm_p2["ground_dominance_noul"] - 0.45) * 1.6
+                base -= tm_p2["altitude_2h_fatigue_boost"] * 10.0
+            return float(np.clip(base, 9.5, 42.0))
 
         aw_p2 = p2["team_pass2_deltas"][aw] if p2 else None
         hm_p2 = p2["team_pass2_deltas"][hm] if p2 else None
-        mu_aw = _team_mu_pts(aw_ctx, hm_ctx, aw_j, aw_p2, is_home=False)
-        mu_hm = _team_mu_pts(hm_ctx, aw_ctx, hm_j, hm_p2, is_home=True)
+        mu_aw = _team_mu_pts(aw_ctx, hm_ctx, aw_j, aw_p2, g.get("away_compendium") or {}, g.get("home_compendium") or {}, is_home=False)
+        mu_hm = _team_mu_pts(hm_ctx, aw_ctx, hm_j, hm_p2, g.get("home_compendium") or {}, g.get("away_compendium") or {}, is_home=True)
 
         # Shared game environment factor (Student-t nu=4 pace/shootout shock) + team latent factors
         t_raw = rng.standard_t(df=4.0, size=(N_WORLDS, 3))

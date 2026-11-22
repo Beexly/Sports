@@ -23708,3 +23708,18 @@ Counts (timeline items in window, originals + replies + reposts): @PFF ~27, @cma
 - **Motif `ig-am` Pull & Extra Verification Layer:**
   - Pulled Motif's newly landed `delta-2026-11-21-ig-am.jsonl` (`a6265cb84`, `50` records, remote corpus `13,479`) and re-ran `intelligence/ingestion/motif_sweep_corpus_ingestor.py` (`33` JSONLs, `14,127` raw / `13,308` dedup / `167` mind-feed rows). `ig-pm` and `x-pm` not yet on `origin/motif/sweep-ingestion-2026-11-14`; re-check scheduled next hour.
   - Audited live HTTPS security headers on `https://www.galaxysportsedge.com` (`HSTS`, `CSP`, `X-Frame-Options: DENY`, `nosniff`), ran `nova:runtime:test`, `test:ai-transport-import-boundary`, `test:ingestion-clearance` (`18/18`), `test:node-runtime-pin` (`24/24`), `test:node-version-parity` (`10/10`), and `apps/mobile/scripts/lint-rules.js --self-test` (`9/9 rules fire`).
+
+---
+
+## 2026-11-22 OVERNIGHT REALIGN CYCLE 4 VERIFICATION (PF_PG / PA_PG + PASS_Y_PG COMPENDIUM CALIBRATION + 5-SURFACE 3+15 MILP + CONTRACT/CRYPTO GUARDRAILS)
+
+- **Logged At:** `2026-11-22T01:42:19Z` (`2026-11-21T19:42:19-06:00`, Branch `feat/overnight-goal-2026-11-21`)
+- **Compendium Key Fix (`pf_pg`/`pa_pg`/`pass_y_pg`) & Orthogonalized Team Physics (`run_nov22_sun_mon_jev_full_slate_sim.py`, `run_nov22_sun_mon_jev_pass3_and_variations.py`):**
+  - Replaced `pts_per_game`/`pts_allowed_per_game` (`None` silent fallback to `22.0`) with actual `gse_master_compendium_2026_11_20.json` keys (`pf_pg`, `pa_pg`, `pass_y_pg`, `rush_y_pg`), removed double-counted `SRS + EPA` spread variance (`0.22 * srs_diff + 5.5 * epa_diff`), and anchored `team_pass_yds` cleanly on `(QB PBP pass_yds/gp + team pass_y_pg + opp def pass_y_pg)` with ZERO Pinnacle feature leakage (`used_in_simulation_features: False`).
+  - **Stage 4 Game/Period & Player Prop Calibration Leap vs Pinnacle (`462` two-sided props, `12` games):**
+    - Period Totals MAE: `1H = 1.127`, `1Q = 1.882`, `Full = 3.042`, `Spread MAE = 5.492`, `ML Brier vs Fair = 0.03022`.
+    - Prop Calibration (Cycle 3 -> Cycle 4): overall Prop Brier `0.03060 -> 0.02711`, overall Prop MAE `4.671 -> 3.853`, `pass_yds` MAE `25.733 -> 13.040` (median `-8.26 -> -2.06`, Brier `0.03422 -> 0.01665`), `rec_yds` MAE `6.922 -> 6.353` (median `+0.275`), `receptions` MAE `0.706 -> 0.619` (median `-0.185`). `max_conservation_residual = 6.66e-16`; `243 / 462` props cleared `edge >= 0.085` & `gp >= 3` non-Q gate.
+- **Deepened 5-Surface Exact HiGHS Optimization (`mip_rel_gap = 0.0`, `solve_nov22_pass3_exhaustive_multisurface_personal_plays.py`):**
+  - Expanded `Sun-Mon (dg=156776)` GPP portfolio `12 -> 15` correlated builds + `3` Cash (`18` classic lineups + `6` `Mike Evans` counterfactuals), `Early-Only (dg=156775)` `3+6`, `Afternoon-Only (dg=156777)` `3+6`, and `MIN@SF (dg=156792)` + `CIN@WAS (dg=156793)` Showdown CPT (`5+5` official builds, `3` unique Captains each).
+- **Next-Layer Security/Contract/Nova Checks & Sweep Re-Check:**
+  - Verified `eval-contracts` (`35`), `no-zk-overclaim` (`845` files), `affiliate-structural-separation`, `sealed-holdout-open-scan`, `pedersen-opener-boundary`, `actor-minting-boundary` (`5,016` files), `client-ip-boundary` (`5,016` files), `openapi-security-scan` (`3`), `sql-identifier-case` (`85` SQL, `0` new), `shell-defensive` (`28` scripts, `0` new), `test:nova-inventory` (`39/39`), and `nova:test` (`34/34`). `origin/motif/sweep-ingestion-2026-11-14` checked at `19:38 CT` (`ig-am` present; awaiting Motif `ig-pm`/`x-pm`).

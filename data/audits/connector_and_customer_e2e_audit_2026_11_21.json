@@ -1,45 +1,45 @@
 {
   "schema": "gse_connector_and_customer_e2e_audit_v1",
-  "audited_at_utc": "2026-11-22T01:29:00Z",
+  "audited_at_utc": "2026-11-22T01:42:18Z",
   "live_storefront_checks": {
     "/": {
       "status": 200,
-      "latency_ms": 201.0,
+      "latency_ms": 312.1,
       "bytes_sampled": 19971,
       "leaked_terms": [],
       "ok": true
     },
     "/pricing": {
       "status": 200,
-      "latency_ms": 140.4,
+      "latency_ms": 144.8,
       "bytes_sampled": 19985,
       "leaked_terms": [],
       "ok": true
     },
     "/packages": {
       "status": 200,
-      "latency_ms": 796.9,
+      "latency_ms": 850.1,
       "bytes_sampled": 19998,
       "leaked_terms": [],
       "ok": true
     },
     "/fantasy/dfs": {
       "status": 200,
-      "latency_ms": 270.1,
+      "latency_ms": 275.4,
       "bytes_sampled": 19987,
       "leaked_terms": [],
       "ok": true
     },
     "/record": {
       "status": 200,
-      "latency_ms": 185.2,
+      "latency_ms": 136.6,
       "bytes_sampled": 19989,
       "leaked_terms": [],
       "ok": true
     },
     "/tools": {
       "status": 200,
-      "latency_ms": 130.1,
+      "latency_ms": 163.3,
       "bytes_sampled": 19990,
       "leaked_terms": [],
       "ok": true
@@ -48,49 +48,49 @@
   "live_api_checks": {
     "/api/picks": {
       "status": 503,
-      "latency_ms": 203.3,
+      "latency_ms": 215.2,
       "error": "HTTP Error 503: Service Unavailable"
     },
     "/api/picks/daily-slate": {
       "status": 503,
-      "latency_ms": 178.6,
+      "latency_ms": 281.0,
       "error": "HTTP Error 503: Service Unavailable"
     },
     "/api/packages/checkout?action=status": {
       "status": 200,
-      "latency_ms": 175.4,
+      "latency_ms": 201.6,
       "bytes_sampled": 567
     }
   },
   "connectors": {
     "espn_scoreboard": {
       "status": 200,
-      "latency_ms": 138.8,
+      "latency_ms": 185.6,
       "bytes_sampled": 19998
     },
     "draftkings_dg156776": {
       "status": 200,
-      "latency_ms": 132.2,
+      "latency_ms": 204.4,
       "bytes_sampled": 19998
     },
     "open_meteo": {
       "status": 200,
-      "latency_ms": 218.8,
+      "latency_ms": 225.4,
       "bytes_sampled": 4288
     },
     "sx_bet": {
       "status": 200,
-      "latency_ms": 211.2,
+      "latency_ms": 265.7,
       "bytes_sampled": 20000
     },
     "kalshi": {
       "status": 200,
-      "latency_ms": 117.8,
-      "bytes_sampled": 19120
+      "latency_ms": 110.8,
+      "bytes_sampled": 20000
     },
     "pinnacle_guest": {
       "status": 200,
-      "latency_ms": 83.0,
+      "latency_ms": 138.5,
       "bytes_sampled": 20000
     },
     "github_cli": {

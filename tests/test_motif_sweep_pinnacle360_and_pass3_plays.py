@@ -51,6 +51,8 @@ def test_pass3_simulation_conservation_and_stage5_format() -> None:
     assert kendre["player_gp"] >= 4
     assert v["used_pinnacle_in_simulation_features"] is False
     assert "calibration_diagnostics_vs_pinnacle" in v
+    assert "period_calibration_vs_pinnacle" in v["calibration_diagnostics_vs_pinnacle"]
+    assert v["calibration_diagnostics_vs_pinnacle"]["overall_prop_brier_vs_fair"] < 0.04
     assert v["player_props_evaluated"] >= 200
     for pp in v["player_prop_verdicts"]:
         assert re.match(r"^\d{2}/100$", pp["confidence"])
@@ -64,7 +66,7 @@ def test_exhaustive_multisurface_milp_and_paywall_safety() -> None:
     assert dfs["solver_certificate"]["mip_rel_gap"] == 0.0
     assert dfs["solver_certificate"]["sampled_subsets_used"] is False
     assert len(dfs["sun_mon_dg156776"]["cash_top3"]) == 3
-    assert len(dfs["sun_mon_dg156776"]["gpp_top12"]) == 12
+    assert len(dfs["sun_mon_dg156776"]["gpp_top15"]) == 15
     assert len(dfs["early_only_dg156775"]["cash_top3"]) == 3
     assert len(dfs["early_only_dg156775"]["gpp_top6"]) == 6
     assert len(dfs["afternoon_only_dg156777"]["cash_top3"]) == 3
@@ -77,7 +79,7 @@ def test_exhaustive_multisurface_milp_and_paywall_safety() -> None:
         for b in sd["builds"]:
             assert b["solver_proof"]["mip_gap"] == 0.0
             assert b["total_salary"] <= 50000
-    for lu in dfs["sun_mon_dg156776"]["gpp_top12"] + dfs["early_only_dg156775"]["gpp_top6"] + dfs["afternoon_only_dg156777"]["gpp_top6"]:
+    for lu in dfs["sun_mon_dg156776"]["gpp_top15"] + dfs["early_only_dg156775"]["gpp_top6"] + dfs["afternoon_only_dg156777"]["gpp_top6"]:
         assert lu["solver_proof"]["mip_gap"] == 0.0
         assert lu["distribution"]["total_salary"] <= 50000
     assert not list((REPO_ROOT / "apps" / "web" / "public").rglob("*personal*"))
