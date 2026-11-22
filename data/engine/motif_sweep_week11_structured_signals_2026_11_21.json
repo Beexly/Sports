@@ -1,14 +1,14 @@
 {
   "schema": "gse_motif_sweep_week11_signals_v1",
-  "generated_at_utc": "2026-11-22T01:28:56Z",
+  "generated_at_utc": "2026-11-22T01:51:13Z",
   "provenance_policy": "research_and_learn_only_no_direct_commercial_resale",
-  "jsonl_files_count": 33,
-  "raw_records_parsed": 14127,
-  "unique_dedup_records": 13308,
+  "jsonl_files_count": 34,
+  "raw_records_parsed": 14183,
+  "unique_dedup_records": 13364,
   "verdict_bucket_counts": {
-    "LEARN-ONLY": 1456,
-    "CONTEXT-ONLY": 916,
-    "TEST": 652,
+    "LEARN-ONLY": 1462,
+    "CONTEXT-ONLY": 965,
+    "TEST": 653,
     "UNSPECIFIED": 8212,
     "WATCH": 159,
     "ADOPT": 42,
@@ -17,7 +17,7 @@
     "SKIP": 1
   },
   "lane_counts": {
-    "ig-for-you": 623,
+    "ig-for-you": 679,
     "x-for-you": 2015,
     "x-analytics": 683,
     "ig_for_you": 2763,
@@ -26,13 +26,13 @@
   },
   "team_signals": {
     "ARI": {
-      "pressure_and_ol_score": 7.55,
-      "coverage_and_separation_score": 4.65,
+      "pressure_and_ol_score": 8.525,
+      "coverage_and_separation_score": 5.625,
       "run_scheme_and_ypc_score": 0.0,
       "pace_and_quarter_script_score": 6.35,
       "qb_efficiency_and_cpoe_score": 2.35,
-      "leverage_and_situational_score": 2.4,
-      "signal_hits": 35,
+      "leverage_and_situational_score": 3.375,
+      "signal_hits": 36,
       "recent_nov19_21_highlights": [
         {
           "date": "2026-11-19",
@@ -51,17 +51,28 @@
           "categories": [
             "pressure_and_ol"
           ]
+        },
+        {
+          "date": "2026-11-21",
+          "author": "@dugoutforever",
+          "verdict": "LEARN-ONLY",
+          "title": "Ketel Marte trade 'inevitable'",
+          "categories": [
+            "pressure_and_ol",
+            "coverage_and_separation",
+            "leverage_and_situational"
+          ]
         }
       ]
     },
     "BAL": {
-      "pressure_and_ol_score": 10.45,
-      "coverage_and_separation_score": 6.5,
+      "pressure_and_ol_score": 11.425,
+      "coverage_and_separation_score": 7.475,
       "run_scheme_and_ypc_score": 0.0,
       "pace_and_quarter_script_score": 9.35,
       "qb_efficiency_and_cpoe_score": 1.85,
-      "leverage_and_situational_score": 4.3,
-      "signal_hits": 37,
+      "leverage_and_situational_score": 5.275,
+      "signal_hits": 38,
       "recent_nov19_21_highlights": [
         {
           "date": "2026-11-19",
@@ -89,6 +100,17 @@
           "verdict": "TEST",
           "title": "Week 11 playoff leverage, 20,000 simulated seasons",
           "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-21",
+          "author": "@dugoutforever",
+          "verdict": "LEARN-ONLY",
+          "title": "Ketel Marte trade 'inevitable'",
+          "categories": [
+            "pressure_and_ol",
+            "coverage_and_separation",
             "leverage_and_situational"
           ]
         }
@@ -1243,13 +1265,13 @@
       ]
     },
     "TB": {
-      "pressure_and_ol_score": 18.05,
-      "coverage_and_separation_score": 2.1,
+      "pressure_and_ol_score": 19.025,
+      "coverage_and_separation_score": 3.075,
       "run_scheme_and_ypc_score": 0.65,
       "pace_and_quarter_script_score": 1.35,
       "qb_efficiency_and_cpoe_score": 2.875,
-      "leverage_and_situational_score": 8.15,
-      "signal_hits": 46,
+      "leverage_and_situational_score": 9.125,
+      "signal_hits": 47,
       "recent_nov19_21_highlights": [
         {
           "date": "2026-11-19",

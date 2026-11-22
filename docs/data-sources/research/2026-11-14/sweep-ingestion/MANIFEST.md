@@ -697,3 +697,27 @@ matching the report headline count (65 feed positions).
 Material items: Linger local personal AI agent (PolyStrata
 MoE engine), NVIDIA SkillEvaluator (fleet skill gate).
 Running corpus total: 13,479 records.
+
+## Delta 2026-11-21 IG PM (landed 2026-11-21)
+
+Source: ~/workspace/ig-for-you-sweep/reports/2026-11-21-PM.md.
+Standalone delta file (never appended to the base feed):
+delta-2026-11-21-ig-pm.jsonl: 56 records (20 dossier +
+36 inventoried; all 56 ID-keyed by shortcode), 1 duplicate
+skipped, 45,075 bytes. Verdicts as printed (base forms):
+TEST 1, LEARN-ONLY 6, CONTEXT-ONLY 49 (incl. qualified
+variants).
+Skipped with reasons: 14 ads + 1 paid partnership (report
+ADS AND PAID PARTNERSHIP section), 1 duplicate already in
+corpus (ScareScore, also AM selected 16), 0 sportsbook
+promotions (one DraftKings joke-reel sighting kept as
+CONTEXT-ONLY per the report classification; no odds or
+offer content, DraftKings lane remains closed).
+Reconciliation: 56 records + 1 duplicate = 57 organic,
+matching the report count proof (72 feed positions =
+14 ads + 1 paid partnership + 57 organic).
+Material items: OpenMotion agent video studio (Motion.md
+format; Content OS non-footage lane only, standing footage
+rule untouched), GrapheneOS verified Pixel-only
+(Family Shield).
+Running corpus total: 13,535 records.
