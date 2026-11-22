@@ -309,9 +309,9 @@ def simulate_pass3_worlds(
                 0.55 * tm_j["jev_pass_rate"] + 0.45 * tm_ctx["early_down_pass_rate"] + 0.04 * tm_p2["net_pass_efficiency_tilt"],
                 0.44, 0.72,
             ))
-            script_pass_w = np.clip(pass_share + 0.045 * (z_opp - z_tm), 0.40, 0.76)
+            script_pass_w = np.clip(pass_share + 0.0055 * (opp_pts - team_pts), 0.38, 0.78)
             mu_tm_pts = float(np.mean(team_pts))
-            team_pass_yds = np.clip(anchor_pass + (team_pts - mu_tm_pts) * 4.2 + (script_pass_w - pass_share) * 170.0 + 28.0 * z_tm, 105.0, 455.0)
+            team_pass_yds = np.clip(anchor_pass + (team_pts - mu_tm_pts) * 4.2 + (script_pass_w - pass_share) * 145.0 + 28.0 * z_tm, 105.0, 455.0)
             team_rush_yds = np.clip(anchor_rush + (team_pts - mu_tm_pts) * 2.1 - (script_pass_w - pass_share) * 105.0 + 18.0 * z_tm, 42.0, 265.0)
             team_pass_tds = np.clip(team_tds * script_pass_w * 1.08, 0.4, 5.5)
             team_rush_tds = np.clip(team_tds * (1.0 - script_pass_w * 0.88), 0.15, 4.0)
@@ -436,7 +436,15 @@ def simulate_pass3_worlds(
                     pass_tds[:, qb_i] = qb_ptd.astype(np.float32)
                     ints_arr[:, qb_i] = qb_int.astype(np.float32)
                     rush_yds[:, qb_i] = qb_r_yds.astype(np.float32)
-                    rush_att[:, qb_i] = np.clip(qb_r_yds / 5.4, 0.0, 14.0).astype(np.float32)
+                    fallback_qb_att = 1.15 + np.maximum(0.0, qb_r_yds) / 5.1
+                    if q_u and q_gp > 0:
+                        pbp_q_att = float(q_u.get("rush_att", 0.0)) / q_gp
+                        w_q = q_gp / (q_gp + 3.0)
+                        qb_att_mu = np.maximum(0.2, w_q * pbp_q_att + (1.0 - w_q) * fallback_qb_att)
+                    else:
+                        qb_att_mu = np.maximum(0.2, fallback_qb_att)
+                    qb_r_att = np.clip(rng.poisson(qb_att_mu) * 0.45 + qb_att_mu * 0.55, 0.0, 16.0)
+                    rush_att[:, qb_i] = qb_r_att.astype(np.float32)
 
             # Anchor RB rushing pool via active roster PBP EB sum + Sinkhorn RB1-OUT vacancy + non-QB trench baseline
             rb_out_vacated = False
@@ -754,6 +762,7 @@ def main() -> int:
         worlds_dk=sim_base["worlds_dk"],
         worlds_evans_active=sim_evans_in["worlds_dk"],
         worlds_evans_out=sim_evans_out["worlds_dk"],
+        worlds_baker_out=sim_baker_out["worlds_dk"],
         pass_yds=sim_base["pass_yds"],
         pass_tds=sim_base["pass_tds"],
         ints=sim_base["ints"],
@@ -774,6 +783,7 @@ def main() -> int:
         "players_baseline": sim_base["player_summaries"],
         "players_evans_100pct_active": sim_evans_in["player_summaries"],
         "players_evans_0pct_out": sim_evans_out["player_summaries"],
+        "players_baker_0pct_out": sim_baker_out["player_summaries"],
     }, indent=2) + "\n", encoding="utf-8")
 
     # Sensitivity & Pass 1 -> 2 -> 3 comparison
@@ -833,16 +843,29 @@ def main() -> int:
     # Period & Game-Level Stage 4 Calibration Diagnostics vs Pinnacle Fair Lines (Evaluation Only)
     tot_errs, spr_errs, h1_errs, q1_errs = [], [], [], []
     h1_spr_errs, q1_spr_errs, ml_briers, h1_ml_briers, q1_ml_briers, spr_briers, tot_briers = [], [], [], [], [], [], []
+    per_game_audit: dict[str, dict[str, float | None]] = {}
     for m, pv in period_verdicts.items():
         fg = pv.get("full_game") or {}
-        if fg.get("total") and fg["total"].get("market_line") is not None:
-            tot_errs.append(abs(float(fg["total"]["sim_mean_total"]) - float(fg["total"]["market_line"])))
+        pin_pers = (pin360.get("games") or {}).get(m, {}).get("periods") or {}
+        pin_tot = (fg.get("total") or {}).get("market_line")
+        sim_tot = float(sim_base["game_summaries"][m]["sim_total_mean"])
+        if fg.get("total") and pin_tot is not None:
+            tot_errs.append(abs(float(fg["total"]["sim_mean_total"]) - float(pin_tot)))
             if fg["total"].get("model_prob") is not None and fg["total"].get("fair_prob") is not None:
                 tot_briers.append((float(fg["total"]["model_prob"]) - float(fg["total"]["fair_prob"])) ** 2)
-        pin_pers = (pin360.get("games") or {}).get(m, {}).get("periods") or {}
         pin_spr = (pin_pers.get("full_game") or {}).get("spread") or {}
-        if pin_spr.get("home_line") is not None:
-            spr_errs.append(abs(float(sim_base["game_summaries"][m]["sim_home_spread_mean"]) - (-float(pin_spr["home_line"]))))
+        pin_home_spr = -float(pin_spr["home_line"]) if pin_spr.get("home_line") is not None else None
+        sim_home_spr = float(sim_base["game_summaries"][m]["sim_home_spread_mean"])
+        if pin_home_spr is not None:
+            spr_errs.append(abs(sim_home_spr - pin_home_spr))
+        per_game_audit[m] = {
+            "sim_total": round(sim_tot, 2),
+            "pin_total": float(pin_tot) if pin_tot is not None else None,
+            "total_err": round(sim_tot - float(pin_tot), 2) if pin_tot is not None else None,
+            "sim_home_spread": round(sim_home_spr, 2),
+            "pin_home_spread": round(pin_home_spr, 2) if pin_home_spr is not None else None,
+            "spread_err": round(sim_home_spr - pin_home_spr, 2) if pin_home_spr is not None else None,
+        }
         if fg.get("spread") and fg["spread"].get("model_prob") is not None:
             spr_briers.append((float(fg["spread"]["model_prob"]) - float(fg["spread"]["fair_prob"])) ** 2)
         if (pv.get("1H") or {}).get("total") and pv["1H"]["total"].get("market_line") is not None:
@@ -877,6 +900,22 @@ def main() -> int:
         bkey = "80+" if cf >= 80 else ("70-79" if cf >= 70 else ("60-69" if cf >= 60 else "50-59"))
         buckets[bkey].append(float(pp.get("edge", 0.0)))
 
+    # 4-Bin Probability ECE across all matched props vs Pinnacle Fair Probabilities (Evaluation Only)
+    ece_edges = [("<0.60", 0.0, 0.60), ("0.60-0.70", 0.60, 0.70), ("0.70-0.80", 0.70, 0.80), ("0.80-1.00", 0.80, 1.01)]
+    ece_bins: list[dict[str, Any]] = []
+    prop_ece_num = 0.0
+    for lbl, lo_e, hi_e in ece_edges:
+        in_bin = [r for r in prop_verdicts if lo_e <= float(r["model_prob"]) < hi_e]
+        if in_bin:
+            mp = float(np.mean([float(r["model_prob"]) for r in in_bin]))
+            fp = float(np.mean([float(r["fair_prob"]) for r in in_bin]))
+            gap = abs(mp - fp)
+            prop_ece_num += len(in_bin) * gap
+            ece_bins.append({"bin": lbl, "n": len(in_bin), "mean_model_prob": round(mp, 4), "mean_fair_prob": round(fp, 4), "abs_gap": round(gap, 4)})
+        else:
+            ece_bins.append({"bin": lbl, "n": 0, "mean_model_prob": None, "mean_fair_prob": None, "abs_gap": 0.0})
+    prop_ece_4bin = round(prop_ece_num / max(1, len(prop_verdicts)), 5)
+
     cal_summary = {
         "period_calibration_vs_pinnacle": {
             "full_total_mae": round(float(np.mean(tot_errs)), 3) if tot_errs else None,
@@ -891,10 +930,13 @@ def main() -> int:
             "full_spread_brier_vs_fair": round(float(np.mean(spr_briers)), 5) if spr_briers else None,
             "full_total_brier_vs_fair": round(float(np.mean(tot_briers)), 5) if tot_briers else None,
         },
+        "per_game_spread_total_audit": per_game_audit,
         "gate_selectivity_buckets": {
             bk: {"count": len(vals), "mean_edge": round(float(np.mean(vals)), 4) if vals else 0.0}
             for bk, vals in buckets.items()
         },
+        "prop_ece_4bin": prop_ece_4bin,
+        "ece_bins": ece_bins,
         "overall_prop_brier_vs_fair": round(float(np.mean([r["brier_vs_fair"] for lst in by_mkt_diag.values() for r in lst])), 5),
         "overall_prop_mae_vs_line": round(float(np.mean([r["abs_diff"] for lst in by_mkt_diag.values() for r in lst])), 3),
         "overall_mean_abs_prob_gap": round(float(np.mean([r["abs_prob_gap"] for lst in by_mkt_diag.values() for r in lst])), 4),
@@ -947,10 +989,10 @@ def main() -> int:
     per_cal = cal_summary["period_calibration_vs_pinnacle"]
     md += [
         "",
-        "## 2. Cycle 9 Stage 4 Calibration Diagnostics vs. Pinnacle Fair Lines (Evaluation Only)",
+        "## 2. Cycle 10 Stage 4 Calibration Diagnostics vs. Pinnacle Fair Lines (Evaluation Only)",
         f"- **Game/Period vs. Pinnacle (`12` games):** Full Total MAE `{per_cal['full_total_mae']}` | Spread MAE `{per_cal['full_spread_mae']}` | 1H Total/Spread MAE `{per_cal['h1_total_mae']}` / `{per_cal['h1_spread_mae']}` | 1Q Total/Spread MAE `{per_cal['q1_total_mae']}` / `{per_cal['q1_spread_mae']}`",
         f"- **Game/Period Briers vs Fair:** Full ML `{per_cal['full_ml_brier_vs_fair']}` | 1H ML `{per_cal['h1_ml_brier_vs_fair']}` | 1Q ML `{per_cal['q1_ml_brier_vs_fair']}` | Spread `{per_cal['full_spread_brier_vs_fair']}` | Total `{per_cal['full_total_brier_vs_fair']}`",
-        f"- **Overall Prop Brier vs Fair:** `{cal_summary['overall_prop_brier_vs_fair']}` | **Prop MAE vs Line:** `{cal_summary['overall_prop_mae_vs_line']}` | **Mean |Prob Gap|:** `{cal_summary['overall_mean_abs_prob_gap']}`",
+        f"- **Overall Prop Brier vs Fair:** `{cal_summary['overall_prop_brier_vs_fair']}` | **Prop 4-Bin ECE:** `{cal_summary['prop_ece_4bin']}` | **Prop MAE vs Line:** `{cal_summary['overall_prop_mae_vs_line']}` | **Mean |Prob Gap|:** `{cal_summary['overall_mean_abs_prob_gap']}`",
         "- **Gate Selectivity Buckets (n / mean edge):** " + " | ".join(
             f"`{bk}`: {bd['count']} ({bd['mean_edge']:+.4f})" for bk, bd in cal_summary["gate_selectivity_buckets"].items()
         ),

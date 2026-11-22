@@ -1,6 +1,6 @@
 {
   "schema": "gse_nov22_sun_mon_market_pricecheck_v1",
-  "fetched_at_utc": "2026-11-22T04:03:07Z",
+  "fetched_at_utc": "2026-11-22T04:32:01Z",
   "used_in_simulation_features": false,
   "games": {
     "ARI@KC": {
@@ -12,13 +12,13 @@
         "over_under": 40.5,
         "over_odds": -114,
         "under_odds": -105,
-        "away_ml": 910,
-        "home_ml": -1620,
-        "away_spread_odds": -108,
-        "home_spread_odds": -111
+        "away_ml": 860,
+        "home_ml": -1480,
+        "away_spread_odds": -113,
+        "home_spread_odds": -106
       },
       "market_type_count": 77,
-      "props_count": 1645,
+      "props_count": 1653,
       "two_sided_priced_count": 0,
       "props": [
         {
@@ -61,7 +61,7 @@
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:52Z"
+          "last_updated": "2026-11-22T07:11Z"
         },
         {
           "market": "Total Passing Yards (incl. overtime)",
@@ -75,7 +75,7 @@
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:52Z"
+          "last_updated": "2026-11-22T07:11Z"
         },
         {
           "market": "Total Pass Completions (incl. overtime)",
@@ -216,6 +216,34 @@
           "single_side_odds": null,
           "has_two_sided_odds": false,
           "last_updated": "2026-11-22T02:12Z"
+        },
+        {
+          "market": "Total Carries (incl. overtime)",
+          "athlete": "Bam Knight",
+          "athlete_id": "4427728",
+          "position": "RB",
+          "team": "ARI",
+          "line": 7.5,
+          "open_line": 7.5,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:08Z"
+        },
+        {
+          "market": "Total Carries (incl. overtime)",
+          "athlete": "Bam Knight",
+          "athlete_id": "4427728",
+          "position": "RB",
+          "team": "ARI",
+          "line": 7.5,
+          "open_line": 7.5,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:08Z"
         },
         {
           "market": "Total Carries (incl. overtime)",
@@ -565,7 +593,7 @@
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:52Z"
+          "last_updated": "2026-11-22T07:08Z"
         },
         {
           "market": "Total Receiving Yards (incl. overtime)",
@@ -579,7 +607,7 @@
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:52Z"
+          "last_updated": "2026-11-22T07:08Z"
         },
         {
           "market": "Total Receiving Yards (incl. overtime)",
@@ -9049,7 +9077,7 @@
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:52Z"
+          "last_updated": "2026-11-22T07:08Z"
         },
         {
           "market": "Receiving Yards Milestones",
@@ -10225,7 +10253,7 @@
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-21T18:25Z"
+          "last_updated": "2026-11-22T07:08Z"
         },
         {
           "market": "Receiving Yards Milestones",
@@ -13488,6 +13516,90 @@
           "single_side_odds": null,
           "has_two_sided_odds": false,
           "last_updated": "2026-11-18T06:35Z"
+        },
+        {
+          "market": "Rushing Attempts Milestones",
+          "athlete": "Bam Knight",
+          "athlete_id": "4427728",
+          "position": "RB",
+          "team": "ARI",
+          "line": 6.0,
+          "open_line": 8.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:08Z"
+        },
+        {
+          "market": "Rushing Attempts Milestones",
+          "athlete": "Bam Knight",
+          "athlete_id": "4427728",
+          "position": "RB",
+          "team": "ARI",
+          "line": 8.0,
+          "open_line": 8.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:08Z"
+        },
+        {
+          "market": "Rushing Attempts Milestones",
+          "athlete": "Bam Knight",
+          "athlete_id": "4427728",
+          "position": "RB",
+          "team": "ARI",
+          "line": 10.0,
+          "open_line": 8.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:08Z"
+        },
+        {
+          "market": "Rushing Attempts Milestones",
+          "athlete": "Bam Knight",
+          "athlete_id": "4427728",
+          "position": "RB",
+          "team": "ARI",
+          "line": 12.0,
+          "open_line": 8.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:08Z"
+        },
+        {
+          "market": "Rushing Attempts Milestones",
+          "athlete": "Bam Knight",
+          "athlete_id": "4427728",
+          "position": "RB",
+          "team": "ARI",
+          "line": 14.0,
+          "open_line": 8.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:08Z"
+        },
+        {
+          "market": "Rushing Attempts Milestones",
+          "athlete": "Bam Knight",
+          "athlete_id": "4427728",
+          "position": "RB",
+          "team": "ARI",
+          "line": 4.0,
+          "open_line": 8.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:08Z"
         },
         {
           "market": "Rushing Attempts Milestones",
@@ -21789,7 +21901,7 @@
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T00:03Z"
+          "last_updated": "2026-11-22T07:08Z"
         },
         {
           "market": "Receiving Yards Milestones - 1st Half",
@@ -23068,7 +23180,7 @@
         "home_spread_odds": -115
       },
       "market_type_count": 77,
-      "props_count": 1716,
+      "props_count": 1715,
       "two_sided_priced_count": 0,
       "props": [
         {
@@ -37077,20 +37189,6 @@
           "athlete_id": "4685720",
           "position": "QB",
           "team": "CAR",
-          "line": 44.0,
-          "open_line": 35.0,
-          "over_odds": null,
-          "under_odds": null,
-          "single_side_odds": null,
-          "has_two_sided_odds": false,
-          "last_updated": "2026-11-18T07:50Z"
-        },
-        {
-          "market": "Passing Attempts Milestones",
-          "athlete": "Bryce Young",
-          "athlete_id": "4685720",
-          "position": "QB",
-          "team": "CAR",
           "line": 46.0,
           "open_line": 35.0,
           "over_odds": null,
@@ -41459,20 +41557,6 @@
           "athlete_id": "4685720",
           "position": "QB",
           "team": "CAR",
-          "line": 420.0,
-          "open_line": 260.0,
-          "over_odds": null,
-          "under_odds": null,
-          "single_side_odds": null,
-          "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T01:52Z"
-        },
-        {
-          "market": "Passing + Rushing Yards Milestones",
-          "athlete": "Bryce Young",
-          "athlete_id": "4685720",
-          "position": "QB",
-          "team": "CAR",
           "line": 247.0,
           "open_line": 260.0,
           "over_odds": null,
@@ -41704,6 +41788,20 @@
           "single_side_odds": null,
           "has_two_sided_odds": false,
           "last_updated": "2026-11-21T19:51Z"
+        },
+        {
+          "market": "Sacks Milestones",
+          "athlete": "Mike Green",
+          "athlete_id": "4683188",
+          "position": "LB",
+          "team": "BAL",
+          "line": 3.0,
+          "open_line": 1.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T05:57Z"
         },
         {
           "market": "Passing Yards Milestones - 1st Quarter",
@@ -70436,13 +70534,13 @@
         "over_under": 45.5,
         "over_odds": -114,
         "under_odds": -106,
-        "away_ml": -255,
+        "away_ml": -254,
         "home_ml": 210,
         "away_spread_odds": -110,
         "home_spread_odds": -109
       },
       "market_type_count": 77,
-      "props_count": 1674,
+      "props_count": 1677,
       "two_sided_priced_count": 0,
       "props": [
         {
@@ -70479,13 +70577,13 @@
           "athlete_id": "4433970",
           "position": "QB",
           "team": "NYG",
-          "line": 210.5,
+          "line": 211.5,
           "open_line": 217.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:38Z"
+          "last_updated": "2026-11-22T06:39Z"
         },
         {
           "market": "Total Passing Yards (incl. overtime)",
@@ -70493,13 +70591,13 @@
           "athlete_id": "4433970",
           "position": "QB",
           "team": "NYG",
-          "line": 210.5,
+          "line": 211.5,
           "open_line": 217.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:38Z"
+          "last_updated": "2026-11-22T06:39Z"
         },
         {
           "market": "Total Pass Completions (incl. overtime)",
@@ -70927,13 +71025,13 @@
           "athlete_id": "4361050",
           "position": "TE",
           "team": "NYG",
-          "line": 50.5,
+          "line": 48.5,
           "open_line": 56.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-21T04:34Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "Total Receiving Yards (incl. overtime)",
@@ -70941,13 +71039,13 @@
           "athlete_id": "4361050",
           "position": "TE",
           "team": "NYG",
-          "line": 50.5,
+          "line": 48.5,
           "open_line": 56.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-21T04:34Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "Total Receiving Yards (incl. overtime)",
@@ -71017,7 +71115,21 @@
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:49Z"
+          "last_updated": "2026-11-22T07:22Z"
+        },
+        {
+          "market": "Total Receiving Yards (incl. overtime)",
+          "athlete": "Parker Washington",
+          "athlete_id": "4432620",
+          "position": "WR",
+          "team": "JAX",
+          "line": 66.5,
+          "open_line": 65.5,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:22Z"
         },
         {
           "market": "Total Receiving Yards (incl. overtime)",
@@ -71053,13 +71165,13 @@
           "athlete_id": "4595348",
           "position": "WR",
           "team": "NYG",
-          "line": 69.5,
+          "line": 70.5,
           "open_line": 64.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:38Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "Total Receiving Yards (incl. overtime)",
@@ -71067,13 +71179,13 @@
           "athlete_id": "4595348",
           "position": "WR",
           "team": "NYG",
-          "line": 69.5,
+          "line": 70.5,
           "open_line": 64.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:38Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "Total Receiving Yards (incl. overtime)",
@@ -71165,13 +71277,13 @@
           "athlete_id": "4696981",
           "position": "RB",
           "team": "NYG",
-          "line": 14.5,
+          "line": 12.5,
           "open_line": 12.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:37Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "Total Receiving Yards (incl. overtime)",
@@ -71179,13 +71291,13 @@
           "athlete_id": "4696981",
           "position": "RB",
           "team": "NYG",
-          "line": 14.5,
+          "line": 12.5,
           "open_line": 12.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:37Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "Total Receiving Yards (incl. overtime)",
@@ -71753,7 +71865,7 @@
           "athlete_id": "4360310",
           "position": "QB",
           "team": "JAX",
-          "line": 38.5,
+          "line": 37.5,
           "open_line": 38.5,
           "over_odds": null,
           "under_odds": null,
@@ -71767,7 +71879,7 @@
           "athlete_id": "4360310",
           "position": "QB",
           "team": "JAX",
-          "line": 38.5,
+          "line": 37.5,
           "open_line": 38.5,
           "over_odds": null,
           "under_odds": null,
@@ -71893,13 +72005,13 @@
           "athlete_id": "4040655",
           "position": "WR",
           "team": "NYG",
-          "line": 12.5,
+          "line": 13.5,
           "open_line": 11.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-21T01:16Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "Longest Reception (incl. overtime)",
@@ -71907,13 +72019,13 @@
           "athlete_id": "4040655",
           "position": "WR",
           "team": "NYG",
-          "line": 12.5,
+          "line": 13.5,
           "open_line": 11.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-21T01:16Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "Longest Reception (incl. overtime)",
@@ -71921,13 +72033,13 @@
           "athlete_id": "4361050",
           "position": "TE",
           "team": "NYG",
-          "line": 18.5,
+          "line": 17.5,
           "open_line": 19.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-21T04:34Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "Longest Reception (incl. overtime)",
@@ -71935,13 +72047,13 @@
           "athlete_id": "4361050",
           "position": "TE",
           "team": "NYG",
-          "line": 18.5,
+          "line": 17.5,
           "open_line": 19.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-21T04:34Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "Longest Reception (incl. overtime)",
@@ -72201,7 +72313,7 @@
           "athlete_id": "4696981",
           "position": "RB",
           "team": "NYG",
-          "line": 71.5,
+          "line": 70.5,
           "open_line": 72.5,
           "over_odds": null,
           "under_odds": null,
@@ -72215,7 +72327,7 @@
           "athlete_id": "4696981",
           "position": "RB",
           "team": "NYG",
-          "line": 71.5,
+          "line": 70.5,
           "open_line": 72.5,
           "over_odds": null,
           "under_odds": null,
@@ -72347,7 +72459,7 @@
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:42Z"
+          "last_updated": "2026-11-22T07:21Z"
         },
         {
           "market": "Longest Rush (incl. overtime)",
@@ -72361,7 +72473,7 @@
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:42Z"
+          "last_updated": "2026-11-22T07:21Z"
         },
         {
           "market": "Total Kicking Points (incl. overtime)",
@@ -78753,13 +78865,13 @@
           "athlete_id": "4361050",
           "position": "TE",
           "team": "NYG",
-          "line": 21.5,
+          "line": 20.5,
           "open_line": 22.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:37Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "1st Half Total Receiving Yards",
@@ -78767,13 +78879,13 @@
           "athlete_id": "4361050",
           "position": "TE",
           "team": "NYG",
-          "line": 21.5,
+          "line": 20.5,
           "open_line": 22.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:37Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "1st Half Total Receiving Yards",
@@ -78815,7 +78927,7 @@
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:49Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "1st Half Total Receiving Yards",
@@ -78829,7 +78941,7 @@
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:49Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "1st Half Total Receiving Yards",
@@ -78837,13 +78949,13 @@
           "athlete_id": "4595348",
           "position": "WR",
           "team": "NYG",
-          "line": 29.5,
+          "line": 30.5,
           "open_line": 26.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:38Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "1st Half Total Receiving Yards",
@@ -78851,13 +78963,13 @@
           "athlete_id": "4595348",
           "position": "WR",
           "team": "NYG",
-          "line": 29.5,
+          "line": 30.5,
           "open_line": 26.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:38Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "1st Half Total Receiving Yards",
@@ -79131,13 +79243,13 @@
           "athlete_id": "4361050",
           "position": "TE",
           "team": "NYG",
-          "line": 7.5,
+          "line": 6.5,
           "open_line": 6.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-21T03:35Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "1st Quarter Total Receiving Yards",
@@ -79145,13 +79257,13 @@
           "athlete_id": "4361050",
           "position": "TE",
           "team": "NYG",
-          "line": 7.5,
+          "line": 6.5,
           "open_line": 6.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-21T03:35Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "1st Quarter Total Receiving Yards",
@@ -80139,13 +80251,13 @@
           "athlete_id": "4433970",
           "position": "QB",
           "team": "NYG",
-          "line": 211.0,
+          "line": 212.0,
           "open_line": 220.0,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:38Z"
+          "last_updated": "2026-11-22T06:39Z"
         },
         {
           "market": "Receiving Yards Milestones",
@@ -80755,27 +80867,13 @@
           "athlete_id": "4361050",
           "position": "TE",
           "team": "NYG",
-          "line": 150.0,
+          "line": 49.0,
           "open_line": 60.0,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:35Z"
-        },
-        {
-          "market": "Receiving Yards Milestones",
-          "athlete": "Isaiah Likely",
-          "athlete_id": "4361050",
-          "position": "TE",
-          "team": "NYG",
-          "line": 51.0,
-          "open_line": 60.0,
-          "over_odds": null,
-          "under_odds": null,
-          "single_side_odds": null,
-          "has_two_sided_odds": false,
-          "last_updated": "2026-11-21T04:34Z"
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "Receiving Yards Milestones",
@@ -81377,7 +81475,7 @@
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:43Z"
+          "last_updated": "2026-11-22T07:22Z"
         },
         {
           "market": "Receiving Yards Milestones",
@@ -81784,6 +81882,34 @@
           "single_side_odds": null,
           "has_two_sided_odds": false,
           "last_updated": "2026-11-17T23:26Z"
+        },
+        {
+          "market": "Receiving Yards Milestones",
+          "athlete": "Malik Nabers",
+          "athlete_id": "4595348",
+          "position": "WR",
+          "team": "NYG",
+          "line": 190.0,
+          "open_line": 65.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T06:39Z"
+        },
+        {
+          "market": "Receiving Yards Milestones",
+          "athlete": "Malik Nabers",
+          "athlete_id": "4595348",
+          "position": "WR",
+          "team": "NYG",
+          "line": 71.0,
+          "open_line": 65.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "Receiving Yards Milestones",
@@ -82400,6 +82526,20 @@
           "single_side_odds": null,
           "has_two_sided_odds": false,
           "last_updated": "2026-11-17T23:26Z"
+        },
+        {
+          "market": "Receiving Yards Milestones",
+          "athlete": "Cam Skattebo",
+          "athlete_id": "4696981",
+          "position": "RB",
+          "team": "NYG",
+          "line": 13.0,
+          "open_line": 15.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:23Z"
         },
         {
           "market": "Receiving Yards Milestones",
@@ -83849,13 +83989,13 @@
           "athlete_id": "4696981",
           "position": "RB",
           "team": "NYG",
-          "line": 72.0,
+          "line": 71.0,
           "open_line": 73.0,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:38Z"
+          "last_updated": "2026-11-18T05:44Z"
         },
         {
           "market": "Rushing + Receiving Yards Milestones",
@@ -90589,7 +90729,7 @@
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-18T05:43Z"
+          "last_updated": "2026-11-22T07:22Z"
         },
         {
           "market": "Receiving Yards Milestones - 1st Quarter",
@@ -190172,7 +190312,7 @@
         "home_spread_odds": -115
       },
       "market_type_count": 77,
-      "props_count": 1765,
+      "props_count": 1771,
       "two_sided_priced_count": 0,
       "props": [
         {
@@ -190601,13 +190741,13 @@
           "athlete_id": "4685382",
           "position": "RB",
           "team": "LAC",
-          "line": 64.5,
+          "line": 63.5,
           "open_line": 62.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T02:27Z"
+          "last_updated": "2026-11-22T07:05Z"
         },
         {
           "market": "Total Rushing Yards (incl. overtime)",
@@ -190615,13 +190755,13 @@
           "athlete_id": "4685382",
           "position": "RB",
           "team": "LAC",
-          "line": 64.5,
+          "line": 63.5,
           "open_line": 61.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T02:27Z"
+          "last_updated": "2026-11-22T07:05Z"
         },
         {
           "market": "Total Receiving Yards (incl. overtime)",
@@ -190706,6 +190846,34 @@
           "single_side_odds": null,
           "has_two_sided_odds": false,
           "last_updated": "2026-11-22T02:40Z"
+        },
+        {
+          "market": "Total Receiving Yards (incl. overtime)",
+          "athlete": "Kimani Vidal",
+          "athlete_id": "4430968",
+          "position": "RB",
+          "team": "LAC",
+          "line": 7.5,
+          "open_line": 7.5,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:06Z"
+        },
+        {
+          "market": "Total Receiving Yards (incl. overtime)",
+          "athlete": "Kimani Vidal",
+          "athlete_id": "4430968",
+          "position": "RB",
+          "team": "LAC",
+          "line": 7.5,
+          "open_line": 7.5,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "Total Receiving Yards (incl. overtime)",
@@ -190797,13 +190965,13 @@
           "athlete_id": "4612826",
           "position": "WR",
           "team": "LAC",
-          "line": 41.5,
+          "line": 39.5,
           "open_line": 41.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:23Z"
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "Total Receiving Yards (incl. overtime)",
@@ -190811,13 +190979,13 @@
           "athlete_id": "4612826",
           "position": "WR",
           "team": "LAC",
-          "line": 41.5,
+          "line": 39.5,
           "open_line": 41.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:23Z"
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "Total Receiving Yards (incl. overtime)",
@@ -191042,6 +191210,34 @@
           "single_side_odds": null,
           "has_two_sided_odds": false,
           "last_updated": "2026-11-22T02:33Z"
+        },
+        {
+          "market": "Total Receptions (incl. overtime)",
+          "athlete": "Kimani Vidal",
+          "athlete_id": "4430968",
+          "position": "RB",
+          "team": "LAC",
+          "line": 1.5,
+          "open_line": 1.5,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:06Z"
+        },
+        {
+          "market": "Total Receptions (incl. overtime)",
+          "athlete": "Kimani Vidal",
+          "athlete_id": "4430968",
+          "position": "RB",
+          "team": "LAC",
+          "line": 1.5,
+          "open_line": 1.5,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "Total Receptions (incl. overtime)",
@@ -191497,7 +191693,7 @@
           "athlete_id": "4241263",
           "position": "TE",
           "team": "LAC",
-          "line": 9.5,
+          "line": 10.5,
           "open_line": 9.5,
           "over_odds": null,
           "under_odds": null,
@@ -191511,7 +191707,7 @@
           "athlete_id": "4241263",
           "position": "TE",
           "team": "LAC",
-          "line": 9.5,
+          "line": 10.5,
           "open_line": 9.5,
           "over_odds": null,
           "under_odds": null,
@@ -191637,13 +191833,13 @@
           "athlete_id": "4612826",
           "position": "WR",
           "team": "LAC",
-          "line": 19.5,
+          "line": 18.5,
           "open_line": 19.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T02:43Z"
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "Longest Reception (incl. overtime)",
@@ -191651,13 +191847,13 @@
           "athlete_id": "4612826",
           "position": "WR",
           "team": "LAC",
-          "line": 19.5,
+          "line": 18.5,
           "open_line": 19.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T02:43Z"
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "Longest Reception (incl. overtime)",
@@ -191665,13 +191861,13 @@
           "athlete_id": "4686612",
           "position": "WR",
           "team": "LAC",
-          "line": 19.5,
+          "line": 20.5,
           "open_line": 19.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T02:43Z"
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "Longest Reception (incl. overtime)",
@@ -191679,13 +191875,13 @@
           "athlete_id": "4686612",
           "position": "WR",
           "team": "LAC",
-          "line": 19.5,
+          "line": 20.5,
           "open_line": 19.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T02:43Z"
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "Longest Reception (incl. overtime)",
@@ -191773,6 +191969,34 @@
         },
         {
           "market": "Total Rushing Plus Receiving Yards (incl. overtime)",
+          "athlete": "Kimani Vidal",
+          "athlete_id": "4430968",
+          "position": "RB",
+          "team": "LAC",
+          "line": 25.5,
+          "open_line": 25.5,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:06Z"
+        },
+        {
+          "market": "Total Rushing Plus Receiving Yards (incl. overtime)",
+          "athlete": "Kimani Vidal",
+          "athlete_id": "4430968",
+          "position": "RB",
+          "team": "LAC",
+          "line": 25.5,
+          "open_line": 25.5,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:06Z"
+        },
+        {
+          "market": "Total Rushing Plus Receiving Yards (incl. overtime)",
           "athlete": "Keaton Mitchell",
           "athlete_id": "4596334",
           "position": "RB",
@@ -191833,13 +192057,13 @@
           "athlete_id": "4685382",
           "position": "RB",
           "team": "LAC",
-          "line": 74.5,
+          "line": 72.5,
           "open_line": 72.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:31Z"
+          "last_updated": "2026-11-22T07:05Z"
         },
         {
           "market": "Total Rushing Plus Receiving Yards (incl. overtime)",
@@ -191847,13 +192071,13 @@
           "athlete_id": "4685382",
           "position": "RB",
           "team": "LAC",
-          "line": 74.5,
+          "line": 72.5,
           "open_line": 72.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:31Z"
+          "last_updated": "2026-11-22T07:05Z"
         },
         {
           "market": "Longest Rush (incl. overtime)",
@@ -194993,20 +195217,6 @@
         },
         {
           "market": "Player to score 3 or more touchdowns",
-          "athlete": "Derius Davis",
-          "athlete_id": "4362477",
-          "position": "WR",
-          "team": "LAC",
-          "line": null,
-          "open_line": null,
-          "over_odds": null,
-          "under_odds": null,
-          "single_side_odds": null,
-          "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:31Z"
-        },
-        {
-          "market": "Player to score 3 or more touchdowns",
           "athlete": "Breece Hall",
           "athlete_id": "4427366",
           "position": "RB",
@@ -195053,20 +195263,6 @@
           "athlete_id": "4569618",
           "position": "WR",
           "team": "NYJ",
-          "line": null,
-          "open_line": null,
-          "over_odds": null,
-          "under_odds": null,
-          "single_side_odds": null,
-          "has_two_sided_odds": false,
-          "last_updated": "2026-11-19T12:40Z"
-        },
-        {
-          "market": "Player to score 3 or more touchdowns",
-          "athlete": "Oronde Gadsden",
-          "athlete_id": "4595342",
-          "position": "TE",
-          "team": "LAC",
           "line": null,
           "open_line": null,
           "over_odds": null,
@@ -198357,13 +198553,13 @@
           "athlete_id": "4429025",
           "position": "WR",
           "team": "LAC",
-          "line": 11.5,
+          "line": 10.5,
           "open_line": 11.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:28Z"
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "1st Half Total Receiving Yards",
@@ -198371,13 +198567,13 @@
           "athlete_id": "4429025",
           "position": "WR",
           "team": "LAC",
-          "line": 11.5,
+          "line": 10.5,
           "open_line": 11.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:28Z"
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "1st Half Total Receiving Yards",
@@ -198441,13 +198637,13 @@
           "athlete_id": "4612826",
           "position": "WR",
           "team": "LAC",
-          "line": 18.5,
+          "line": 17.5,
           "open_line": 18.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:29Z"
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "1st Half Total Receiving Yards",
@@ -198455,13 +198651,13 @@
           "athlete_id": "4612826",
           "position": "WR",
           "team": "LAC",
-          "line": 18.5,
+          "line": 17.5,
           "open_line": 18.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:29Z"
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "1st Half Total Receiving Yards",
@@ -198693,7 +198889,7 @@
           "athlete_id": "4685382",
           "position": "RB",
           "team": "LAC",
-          "line": 30.5,
+          "line": 29.5,
           "open_line": 28.5,
           "over_odds": null,
           "under_odds": null,
@@ -198707,7 +198903,7 @@
           "athlete_id": "4685382",
           "position": "RB",
           "team": "LAC",
-          "line": 30.5,
+          "line": 29.5,
           "open_line": 28.5,
           "over_odds": null,
           "under_odds": null,
@@ -198973,7 +199169,7 @@
           "athlete_id": "4686612",
           "position": "WR",
           "team": "LAC",
-          "line": 1.5,
+          "line": 0.5,
           "open_line": 1.5,
           "over_odds": null,
           "under_odds": null,
@@ -198987,7 +199183,7 @@
           "athlete_id": "4686612",
           "position": "WR",
           "team": "LAC",
-          "line": 1.5,
+          "line": 0.5,
           "open_line": 1.5,
           "over_odds": null,
           "under_odds": null,
@@ -199869,6 +200065,20 @@
           "athlete_id": "4038941",
           "position": "QB",
           "team": "LAC",
+          "line": 370.0,
+          "open_line": 210.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:08Z"
+        },
+        {
+          "market": "Passing Yards Milestones",
+          "athlete": "Justin Herbert",
+          "athlete_id": "4038941",
+          "position": "QB",
+          "team": "LAC",
           "line": 203.0,
           "open_line": 210.0,
           "over_odds": null,
@@ -200401,20 +200611,6 @@
           "athlete_id": "4429025",
           "position": "WR",
           "team": "LAC",
-          "line": 120.0,
-          "open_line": 25.0,
-          "over_odds": null,
-          "under_odds": null,
-          "single_side_odds": null,
-          "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:39Z"
-        },
-        {
-          "market": "Receiving Yards Milestones",
-          "athlete": "Quentin Johnston",
-          "athlete_id": "4429025",
-          "position": "WR",
-          "team": "LAC",
           "line": 24.0,
           "open_line": 25.0,
           "over_odds": null,
@@ -200422,6 +200618,76 @@
           "single_side_odds": null,
           "has_two_sided_odds": false,
           "last_updated": "2026-11-22T02:40Z"
+        },
+        {
+          "market": "Receiving Yards Milestones",
+          "athlete": "Kimani Vidal",
+          "athlete_id": "4430968",
+          "position": "RB",
+          "team": "LAC",
+          "line": 10.0,
+          "open_line": 10.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:06Z"
+        },
+        {
+          "market": "Receiving Yards Milestones",
+          "athlete": "Kimani Vidal",
+          "athlete_id": "4430968",
+          "position": "RB",
+          "team": "LAC",
+          "line": 15.0,
+          "open_line": 10.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:06Z"
+        },
+        {
+          "market": "Receiving Yards Milestones",
+          "athlete": "Kimani Vidal",
+          "athlete_id": "4430968",
+          "position": "RB",
+          "team": "LAC",
+          "line": 30.0,
+          "open_line": 10.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:06Z"
+        },
+        {
+          "market": "Receiving Yards Milestones",
+          "athlete": "Kimani Vidal",
+          "athlete_id": "4430968",
+          "position": "RB",
+          "team": "LAC",
+          "line": 40.0,
+          "open_line": 10.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:06Z"
+        },
+        {
+          "market": "Receiving Yards Milestones",
+          "athlete": "Kimani Vidal",
+          "athlete_id": "4430968",
+          "position": "RB",
+          "team": "LAC",
+          "line": 50.0,
+          "open_line": 10.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "Receiving Yards Milestones",
@@ -201262,20 +201528,6 @@
           "single_side_odds": null,
           "has_two_sided_odds": false,
           "last_updated": "2026-11-22T02:39Z"
-        },
-        {
-          "market": "Receiving Yards Milestones",
-          "athlete": "Ladd McConkey",
-          "athlete_id": "4612826",
-          "position": "WR",
-          "team": "LAC",
-          "line": 42.0,
-          "open_line": 42.0,
-          "over_odds": null,
-          "under_odds": null,
-          "single_side_odds": null,
-          "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:23Z"
         },
         {
           "market": "Receiving Yards Milestones",
@@ -203299,27 +203551,13 @@
           "athlete_id": "4685382",
           "position": "RB",
           "team": "LAC",
-          "line": 65.0,
+          "line": 64.0,
           "open_line": 62.0,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T02:14Z"
-        },
-        {
-          "market": "Rushing Yards Milestones",
-          "athlete": "Omarion Hampton",
-          "athlete_id": "4685382",
-          "position": "RB",
-          "team": "LAC",
-          "line": 170.0,
-          "open_line": 62.0,
-          "over_odds": null,
-          "under_odds": null,
-          "single_side_odds": null,
-          "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:19Z"
+          "last_updated": "2026-11-20T18:17Z"
         },
         {
           "market": "Rushing + Receiving Yards Milestones",
@@ -203544,6 +203782,20 @@
           "single_side_odds": null,
           "has_two_sided_odds": false,
           "last_updated": "2026-11-22T05:19Z"
+        },
+        {
+          "market": "Rushing + Receiving Yards Milestones",
+          "athlete": "Kimani Vidal",
+          "athlete_id": "4430968",
+          "position": "RB",
+          "team": "LAC",
+          "line": 26.0,
+          "open_line": 26.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "Rushing + Receiving Yards Milestones",
@@ -204041,13 +204293,13 @@
           "athlete_id": "4685382",
           "position": "RB",
           "team": "LAC",
-          "line": 75.0,
+          "line": 73.0,
           "open_line": 73.0,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:30Z"
+          "last_updated": "2026-11-20T01:47Z"
         },
         {
           "market": "Rushing + Receiving Yards Milestones",
@@ -204061,7 +204313,7 @@
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-20T15:13Z"
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "Passing Touchdown Milestones",
@@ -204154,20 +204406,6 @@
           "position": "QB",
           "team": "LAC",
           "line": 3.0,
-          "open_line": 2.0,
-          "over_odds": null,
-          "under_odds": null,
-          "single_side_odds": null,
-          "has_two_sided_odds": false,
-          "last_updated": "2026-11-19T04:01Z"
-        },
-        {
-          "market": "Passing Touchdown Milestones",
-          "athlete": "Justin Herbert",
-          "athlete_id": "4038941",
-          "position": "QB",
-          "team": "LAC",
-          "line": 4.0,
           "open_line": 2.0,
           "over_odds": null,
           "under_odds": null,
@@ -205182,6 +205420,20 @@
           "single_side_odds": null,
           "has_two_sided_odds": false,
           "last_updated": "2026-11-22T02:32Z"
+        },
+        {
+          "market": "Receptions Milestones",
+          "athlete": "Kimani Vidal",
+          "athlete_id": "4430968",
+          "position": "RB",
+          "team": "LAC",
+          "line": 2.0,
+          "open_line": 2.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T07:06Z"
         },
         {
           "market": "Receptions Milestones",
@@ -213039,20 +213291,6 @@
         },
         {
           "market": "Receiving Yards Milestones - 1st Half",
-          "athlete": "Quentin Johnston",
-          "athlete_id": "4429025",
-          "position": "WR",
-          "team": "LAC",
-          "line": 55.0,
-          "open_line": 15.0,
-          "over_odds": null,
-          "under_odds": null,
-          "single_side_odds": null,
-          "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T05:28Z"
-        },
-        {
-          "market": "Receiving Yards Milestones - 1st Half",
           "athlete": "Garrett Wilson",
           "athlete_id": "4569618",
           "position": "WR",
@@ -213638,20 +213876,6 @@
           "single_side_odds": null,
           "has_two_sided_odds": false,
           "last_updated": "2026-11-22T02:55Z"
-        },
-        {
-          "market": "Receiving Yards Milestones - 1st Half",
-          "athlete": "Ladd McConkey",
-          "athlete_id": "4612826",
-          "position": "WR",
-          "team": "LAC",
-          "line": 70.0,
-          "open_line": 20.0,
-          "over_odds": null,
-          "under_odds": null,
-          "single_side_odds": null,
-          "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:34Z"
         },
         {
           "market": "Receiving Yards Milestones - 1st Half",
@@ -214897,12 +215121,12 @@
         "over_odds": -108,
         "under_odds": -111,
         "away_ml": -189,
-        "home_ml": 159,
+        "home_ml": 158,
         "away_spread_odds": -111,
         "home_spread_odds": -109
       },
       "market_type_count": 77,
-      "props_count": 1616,
+      "props_count": 1614,
       "two_sided_priced_count": 0,
       "props": [
         {
@@ -220497,13 +220721,13 @@
           "athlete_id": "",
           "position": "",
           "team": "",
-          "line": 18.5,
+          "line": 19.5,
           "open_line": 19.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T04:27Z"
+          "last_updated": "2026-11-22T06:35Z"
         },
         {
           "market": "1st Half Total",
@@ -220511,13 +220735,13 @@
           "athlete_id": "",
           "position": "",
           "team": "",
-          "line": 18.5,
+          "line": 19.5,
           "open_line": 19.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T04:27Z"
+          "last_updated": "2026-11-22T06:35Z"
         },
         {
           "market": "1st Half Moneyline",
@@ -225127,20 +225351,6 @@
         },
         {
           "market": "Receiving Yards Milestones",
-          "athlete": "Pat Freiermuth",
-          "athlete_id": "4361411",
-          "position": "TE",
-          "team": "PIT",
-          "line": 90.0,
-          "open_line": 25.0,
-          "over_odds": null,
-          "under_odds": null,
-          "single_side_odds": null,
-          "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T04:04Z"
-        },
-        {
-          "market": "Receiving Yards Milestones",
           "athlete": "Darnell Washington",
           "athlete_id": "4430802",
           "position": "TE",
@@ -226216,20 +226426,6 @@
           "single_side_odds": null,
           "has_two_sided_odds": false,
           "last_updated": "2026-11-20T23:57Z"
-        },
-        {
-          "market": "Receiving Yards Milestones",
-          "athlete": "Makai Lemon",
-          "athlete_id": "4870795",
-          "position": "WR",
-          "team": "PHI",
-          "line": 100.0,
-          "open_line": 25.0,
-          "over_odds": null,
-          "under_odds": null,
-          "single_side_odds": null,
-          "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T04:00Z"
         },
         {
           "market": "Receiving Yards Milestones",
@@ -261940,7 +262136,7 @@
         "home_spread_odds": -106
       },
       "market_type_count": 76,
-      "props_count": 1672,
+      "props_count": 1675,
       "two_sided_priced_count": 0,
       "props": [
         {
@@ -262229,13 +262425,13 @@
           "athlete_id": "4361579",
           "position": "RB",
           "team": "DAL",
-          "line": 76.5,
+          "line": 77.5,
           "open_line": 80.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:56Z"
+          "last_updated": "2026-11-22T07:02Z"
         },
         {
           "market": "Total Rushing Yards (incl. overtime)",
@@ -262243,13 +262439,13 @@
           "athlete_id": "4361579",
           "position": "RB",
           "team": "DAL",
-          "line": 76.5,
+          "line": 77.5,
           "open_line": 80.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:56Z"
+          "last_updated": "2026-11-22T07:02Z"
         },
         {
           "market": "Total Rushing Yards (incl. overtime)",
@@ -263545,13 +263741,13 @@
           "athlete_id": "4361579",
           "position": "RB",
           "team": "DAL",
-          "line": 91.5,
+          "line": 92.5,
           "open_line": 96.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:56Z"
+          "last_updated": "2026-11-22T07:02Z"
         },
         {
           "market": "Total Rushing Plus Receiving Yards (incl. overtime)",
@@ -263559,13 +263755,13 @@
           "athlete_id": "4361579",
           "position": "RB",
           "team": "DAL",
-          "line": 91.5,
+          "line": 92.5,
           "open_line": 96.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:56Z"
+          "last_updated": "2026-11-22T07:02Z"
         },
         {
           "market": "Longest Rush (incl. overtime)",
@@ -263601,7 +263797,7 @@
           "athlete_id": "3916148",
           "position": "RB",
           "team": "TEN",
-          "line": 17.5,
+          "line": 16.5,
           "open_line": 16.5,
           "over_odds": null,
           "under_odds": null,
@@ -263615,7 +263811,7 @@
           "athlete_id": "3916148",
           "position": "RB",
           "team": "TEN",
-          "line": 17.5,
+          "line": 16.5,
           "open_line": 16.5,
           "over_odds": null,
           "under_odds": null,
@@ -264329,13 +264525,13 @@
           "athlete_id": "4870805",
           "position": "LB",
           "team": "TEN",
-          "line": 3.5,
+          "line": 4.5,
           "open_line": 3.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T04:54Z"
+          "last_updated": "2026-11-22T07:02Z"
         },
         {
           "market": "Total Tackles (incl. overtime)",
@@ -264343,13 +264539,13 @@
           "athlete_id": "4870805",
           "position": "LB",
           "team": "TEN",
-          "line": 3.5,
+          "line": 4.5,
           "open_line": 3.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T04:54Z"
+          "last_updated": "2026-11-22T07:02Z"
         },
         {
           "market": "Total Tackles Plus Assists (incl. overtime)",
@@ -264385,13 +264581,13 @@
           "athlete_id": "4369835",
           "position": "CB",
           "team": "TEN",
-          "line": 4.5,
+          "line": 5.5,
           "open_line": 5.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:56Z"
+          "last_updated": "2026-11-22T07:02Z"
         },
         {
           "market": "Total Tackles Plus Assists (incl. overtime)",
@@ -264399,13 +264595,13 @@
           "athlete_id": "4369835",
           "position": "CB",
           "team": "TEN",
-          "line": 4.5,
+          "line": 5.5,
           "open_line": 5.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-22T06:56Z"
+          "last_updated": "2026-11-22T07:02Z"
         },
         {
           "market": "Total Tackles Plus Assists (incl. overtime)",
@@ -264567,13 +264763,13 @@
           "athlete_id": "4870805",
           "position": "LB",
           "team": "TEN",
-          "line": 7.5,
+          "line": 8.5,
           "open_line": 7.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-21T22:22Z"
+          "last_updated": "2026-11-22T07:02Z"
         },
         {
           "market": "Total Tackles Plus Assists (incl. overtime)",
@@ -264581,13 +264777,13 @@
           "athlete_id": "4870805",
           "position": "LB",
           "team": "TEN",
-          "line": 7.5,
+          "line": 8.5,
           "open_line": 7.5,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
           "has_two_sided_odds": false,
-          "last_updated": "2026-11-21T22:22Z"
+          "last_updated": "2026-11-22T07:02Z"
         },
         {
           "market": "First Touchdown Scorer",
@@ -274045,7 +274241,7 @@
           "athlete_id": "4361579",
           "position": "RB",
           "team": "DAL",
-          "line": 77.0,
+          "line": 78.0,
           "open_line": 81.0,
           "over_odds": null,
           "under_odds": null,
@@ -274675,7 +274871,7 @@
           "athlete_id": "4361579",
           "position": "RB",
           "team": "DAL",
-          "line": 92.0,
+          "line": 93.0,
           "open_line": 100.0,
           "over_odds": null,
           "under_odds": null,
@@ -277181,6 +277377,20 @@
           "athlete_id": "4369835",
           "position": "CB",
           "team": "TEN",
+          "line": 3.0,
+          "open_line": 6.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T04:49Z"
+        },
+        {
+          "market": "Tackles + Assists Milestones",
+          "athlete": "Alontae Taylor",
+          "athlete_id": "4369835",
+          "position": "CB",
+          "team": "TEN",
           "line": 4.0,
           "open_line": 6.0,
           "over_odds": null,
@@ -278596,7 +278806,7 @@
           "position": "CB",
           "team": "TEN",
           "line": 8.0,
-          "open_line": null,
+          "open_line": 4.0,
           "over_odds": null,
           "under_odds": null,
           "single_side_odds": null,
@@ -279064,6 +279274,20 @@
           "single_side_odds": null,
           "has_two_sided_odds": false,
           "last_updated": "2026-11-21T22:22Z"
+        },
+        {
+          "market": "Tackles Milestones",
+          "athlete": "Anthony Hill Jr.",
+          "athlete_id": "4870805",
+          "position": "LB",
+          "team": "TEN",
+          "line": 9.0,
+          "open_line": 5.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T06:55Z"
         },
         {
           "market": "Passing + Rushing Yards Milestones",
@@ -284860,6 +285084,20 @@
           "single_side_odds": null,
           "has_two_sided_odds": false,
           "last_updated": "2026-11-22T00:10Z"
+        },
+        {
+          "market": "Assists Milestones (Football)",
+          "athlete": "Alontae Taylor",
+          "athlete_id": "4369835",
+          "position": "CB",
+          "team": "TEN",
+          "line": 1.0,
+          "open_line": 2.0,
+          "over_odds": null,
+          "under_odds": null,
+          "single_side_odds": null,
+          "has_two_sided_odds": false,
+          "last_updated": "2026-11-22T04:49Z"
         },
         {
           "market": "Assists Milestones (Football)",

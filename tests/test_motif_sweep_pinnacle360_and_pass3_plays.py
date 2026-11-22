@@ -60,6 +60,9 @@ def test_pass3_simulation_conservation_and_stage5_format() -> None:
     assert abs(cal["by_market"]["pass_yds"]["median_signed_diff"]) < 3.0
     assert cal["by_market"]["rush_yds"]["brier_vs_fair"] < 0.043
     assert cal["overall_prop_brier_vs_fair"] < 0.04
+    assert "prop_ece_4bin" in cal
+    assert cal["prop_ece_4bin"] < 0.16
+    assert len(cal["per_game_spread_total_audit"]) == 12
     assert v["player_props_evaluated"] >= 500
     deebo_ru = next(p for p in v["player_prop_verdicts"] if p["player"] == "Deebo Samuel Sr." and p["market"] == "rush_yds")
     assert deebo_ru["sim_mean"] > 1.0
@@ -76,6 +79,10 @@ def test_exhaustive_multisurface_milp_and_paywall_safety() -> None:
     assert dfs["solver_certificate"]["sampled_subsets_used"] is False
     assert len(dfs["sun_mon_dg156776"]["cash_top3"]) == 3
     assert len(dfs["sun_mon_dg156776"]["gpp_top18"]) == 18
+    assert len(dfs["sun_mon_dg156776"]["baker_0pct_out_gpp_top3"]) == 3
+    for lu in dfs["sun_mon_dg156776"]["baker_0pct_out_gpp_top3"]:
+        assert lu["solver_proof"]["mip_gap"] == 0.0
+        assert lu["distribution"]["total_salary"] <= 50000
     assert "portfolio_telemetry" in dfs
     assert len(dfs["early_only_dg156775"]["cash_top3"]) == 3
     assert len(dfs["early_only_dg156775"]["gpp_top8"]) == 8

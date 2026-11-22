@@ -347,19 +347,22 @@ def main() -> int:
     worlds_base = npz3["worlds_dk"]
     worlds_ev_in = npz3["worlds_evans_active"]
     worlds_ev_out = npz3["worlds_evans_out"]
+    worlds_baker_out = npz3["worlds_baker_out"]
 
     base_pool = sum3["players_baseline"]
     ev_in_pool = sum3["players_evans_100pct_active"]
     ev_out_pool = sum3["players_evans_0pct_out"]
+    baker_out_pool = sum3["players_baker_0pct_out"]
 
     print("[PASS 3 SOLVER] Solving Sun-Mon Classic (dg=156776) Cash=3, GPP=18...", flush=True)
     sunmon_comb = compute_exact_combinatorial_space(base_pool, 50000)
     sunmon_cash, sunmon_gpp = solve_classic_portfolio(base_pool, worlds_base, base_pool, 3, 18, "PASS3-SUNMON")
     _write_dk_csv(REPO_ROOT / "data" / "dfs" / "garrett_personal_nov22_sun_mon_pass3_optimal_dk_upload_2026_11_21.csv", sunmon_cash + sunmon_gpp)
 
-    # Evans 100% ACTIVE vs Evans 0% OUT Top 3 comparison
+    # Evans 100% ACTIVE vs Evans 0% OUT & Baker Mayfield 0% OUT Top 3 comparison
     _, ev_in_gpp = solve_classic_portfolio(ev_in_pool, worlds_ev_in, ev_in_pool, 1, 3, "EVANS-ACTIVE", qb_cap=2, skill_cap=2)
     _, ev_out_gpp = solve_classic_portfolio(ev_out_pool, worlds_ev_out, ev_out_pool, 1, 3, "EVANS-OUT", qb_cap=2, skill_cap=2)
+    _, baker_out_gpp = solve_classic_portfolio(baker_out_pool, worlds_baker_out, baker_out_pool, 1, 3, "BAKER-OUT", qb_cap=2, skill_cap=2)
 
     # Early-Only dg=156775 (match by normalized name+team+position since DK assigns separate IDs per draftGroup!)
     print("[PASS 3 SOLVER] Solving Sunday Early-Only Classic (dg=156775) Cash=3, GPP=8...", flush=True)
@@ -469,6 +472,7 @@ def main() -> int:
             "gpp_top18": sunmon_gpp,
             "evans_100pct_active_gpp_top3": ev_in_gpp,
             "evans_0pct_out_gpp_top3": ev_out_gpp,
+            "baker_0pct_out_gpp_top3": baker_out_gpp,
         },
         "early_only_dg156775": {
             "combinatorial_space": early_comb,
@@ -524,8 +528,12 @@ def main() -> int:
         for sl, p in lu["slots"].items():
             md.append(f"- **{sl}:** {p['name']} ({p['team']} vs {p['opponent']}, `${p['salary']:,}`, mean `{p['sim_mean']}`, `{p['status']}`)")
 
-    md += ["", "## 4. Counterfactual Branches (`Mike Evans 100% ACTIVE` vs `Mike Evans 0% OUT`)"]
-    for label_b, lst_b in (("Evans 100% ACTIVE", ev_in_gpp), ("Evans 0% OUT (Sinkhorn SF Reallocation)", ev_out_gpp)):
+    md += ["", "## 4. Counterfactual Branches (`Mike Evans 100% ACTIVE` vs `Mike Evans 0% OUT` & `Baker Mayfield 0% OUT`)"]
+    for label_b, lst_b in (
+        ("Evans 100% ACTIVE", ev_in_gpp),
+        ("Evans 0% OUT (Sinkhorn SF Reallocation)", ev_out_gpp),
+        ("Baker Mayfield 0% OUT (TB Jalon Daniels Contingency)", baker_out_gpp),
+    ):
         lu = lst_b[0]
         d = lu["distribution"]
         md.append(f"- **{label_b} (`{lu['id']}`):** Mean `{d['sim_mean']}` | p99 `{d['sim_p99']}` | Stack `{lu['qb_stack']}` | Bring-back `{lu['bring_back']}`")

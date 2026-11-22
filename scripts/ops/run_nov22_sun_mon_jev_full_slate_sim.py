@@ -578,7 +578,7 @@ def simulate_10k_conserved_worlds(
                 0.42, 0.72,
             ))
             # If trailing (z_opp > z_tm), shift pass share upward (realistic game-script elasticity)
-            script_pass_w = np.clip(pass_share + 0.045 * (z_opp - z_tm), 0.38, 0.78)
+            script_pass_w = np.clip(pass_share + 0.0055 * (opp_pts - team_pts), 0.38, 0.78)
             team_pass_yds = np.clip(150.0 + (team_pts - 10.0) * 5.6 + (script_pass_w - 0.55) * 180.0 + 34.0 * z_tm, 95.0, 440.0)
             team_rush_yds = np.clip(78.0 + (team_pts - 12.0) * 2.2 - (script_pass_w - 0.55) * 110.0 + 22.0 * z_tm, 35.0, 260.0)
             team_pass_tds = np.clip(team_tds * script_pass_w * 1.05, 0.3, 5.5)
