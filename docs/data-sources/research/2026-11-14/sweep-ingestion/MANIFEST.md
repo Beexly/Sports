@@ -721,3 +721,26 @@ format; Content OS non-footage lane only, standing footage
 rule untouched), GrapheneOS verified Pixel-only
 (Family Shield).
 Running corpus total: 13,535 records.
+## 2026-11-21 X For You PM delta
+
+File: delta-2026-11-21-x-pm.jsonl (64,391 bytes, 48 records)
+Source report: 2026-11-21-PM.md (X For You discovery sweep,
+evening run). 26 dossier-post records covering the report's
+20 dossiers (F1-F11 one post each, W1-W6 one each, W7 three
+posts, W8 two posts, W9 four posts) plus 22 inventoried.
+All 48 records ID-keyed (every NEW item carried a verified
+status ID), 0 slug-keyed. Verdicts: TEST 8, WATCH 6,
+LEARN-ONLY 10, ADOPT 1, CONTEXT-ONLY 1, INVENTORIED 22.
+0 duplicates among the 48 NEW candidates against 15,221
+existing records scanned (41 dedupe source files); the
+report's one SEEN feed post (@The_Coach_A "Flores Paradox")
+confirmed already in corpus by item_key. 88 NO-ID feed lines
+skipped as raw inventory only (prior X delta handling),
+3 TRADING-SKIP feed rows skipped per the report's own
+hard-exclusion class, 0 ads (no Promoted row in the feed),
+0 sportsbook promotions (StatsHub bookmaker-coverage posts
+recorded as sightings with nothing claimed, per AM delta
+precedent). Motif spot-verified the delta against the final
+report file: 49 unique status IDs in the report = 48 delta
+keys + the 1 SEEN re-open.
+Running corpus total: 13,583 records.
