@@ -1,0 +1,44 @@
+{
+  "schema": "gse_nov22_jev_pass3_overlay_v1",
+  "generated_at_utc": "2026-11-22T00:43:07Z",
+  "matchup": "PIT@PHI",
+  "q1_scoring_share_shift": -0.0072,
+  "h1_scoring_share_shift": 0.00105,
+  "away_pass3_pts_delta": 0.5138,
+  "home_pass3_pts_delta": 0.0952,
+  "motif_conviction_noul": 0.43,
+  "raw_answers": {
+    "q1_opening_script_tempo": {
+      "type": "choice",
+      "choice": "balanced",
+      "probabilities": {
+        "slow_conservative": 0.3,
+        "balanced": 0.64,
+        "fast_explosive": 0.06
+      },
+      "confidence": 0.46
+    },
+    "half1_vs_half2_skew": {
+      "type": "choice",
+      "choice": "even_split",
+      "probabilities": {
+        "first_half_heavy": 0.31,
+        "even_split": 0.41,
+        "second_half_surge": 0.28
+      },
+      "confidence": 0.11
+    },
+    "away_trench_advantage": {
+      "type": "noul",
+      "noul": 0.75
+    },
+    "home_trench_advantage": {
+      "type": "noul",
+      "noul": 0.53
+    },
+    "motif_signal_conviction": {
+      "type": "noul",
+      "noul": 0.43
+    }
+  }
+}

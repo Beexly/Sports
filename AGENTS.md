@@ -23672,3 +23672,22 @@ Counts (timeline items in window, originals + replies + reposts): @PFF ~27, @cma
   - Provably optimal `mip_rel_gap = 0.0` over `315,131,850,493,608,115` exact `<= $50,000` feasible 9-man combos (`315,170,836,692,096,000` unrestricted). Private personal portfolio (`Cash=3`, `GPP=12`, `GlobalTop=10`, plus `10` `Mike Evans (Q)` SNF/MNF late-swap pivots) saved strictly behind private repo docs/files (`docs/dfs/research/2026-11-21/NOV22-SUN-MON-JEV-EXHAUSTIVE-PERSONAL-PLAYS.md`, `data/dfs/garrett_personal_nov22_sun_mon_optimal_dk_upload_2026_11_21.csv`), zero presence in `apps/web/public`.
 - **Storefront E2E, Connectors & Brain Feed:**
   - Live storefront routes HTTP `200` (`leaked_terms=[]`), `/api/picks` & `/api/picks/daily-slate` fail-closed `503`, external connectors HTTP `200` (`espn_scoreboard`, `draftkings_dg156776`, `open_meteo`, `sx_bet`, `kalshi`, `pinnacle_guest`), `brain/feeds/2026-11-21/nov21_analytics_sweep_and_jev_sun_mon_feed.jsonl` (`3` rows). Verification ledger: `docs/predictions/research/2026-11-21/nov22-sun-mon-realign-verification-ledger.md`.
+
+---
+
+## 2026-11-22 OVERNIGHT REALIGN CYCLE 2 VERIFICATION (MOTIF SWEEP + PINNACLE 360 + PASS 3 MULTISURFACE)
+
+- **Logged At:** `2026-11-22T00:52:10Z` (`2026-11-21T18:52:10-06:00`, Branch `feat/overnight-goal-2026-11-21`)
+- **Motif Sweep Corpus Ingestion (`intelligence/ingestion/motif_sweep_corpus_ingestor.py`):**
+  - Pulled `docs/data-sources/research/2026-11-14/sweep-ingestion/` (`32` JSONL files, `14,077` raw rows, `13,258` deduplicated records across `research_and_learn_only` provenance; zero retired `docs/research/` paths touched).
+  - Extracted structured signals across all `24` active Sun-Mon teams (`data/engine/motif_sweep_week11_structured_signals_2026_11_21.json`) and emitted `161` trainer-ready mind-feed rows to `brain/feeds/2026-11-21/motif_sweep_corpus_12353_feed.jsonl`.
+- **Layer 7 Live Pinnacle 360 Price-Check (`scripts/ops/fetch_pinnacle_360_pricecheck.py`):**
+  - Strictly LAST (`used_in_simulation_features: false`): fetched `705` two-sided period markets (`Full`, `1H`, `1Q` ML/Spread/Total/Team Total), `574` two-sided Player Props across `11` categories, and `192` Game Props across all `12` Sun-Mon Week 11 games with Class B de-vigged fair probabilities.
+- **Pass 3 Deepened JEV, Usage/PBP Calibration Fix & Sensitivity Variations (`scripts/ops/run_nov22_sun_mon_jev_pass3_and_variations.py`):**
+  - Fixed cross-team initial+last PBP collision (`lookup_pbp_player`) and active-roster Sinkhorn scratch bug (`max_conservation_residual = 6.66e-16`), tightening post-sim Player Prop alignment vs Pinnacle across `462` matched props (`rec_yds` avg diff `-0.41`, `receptions` avg diff `-0.16`, `rush_yds` avg diff `-0.87`).
+  - Simulated `10,000` conserved worlds (`worlds_dk`, `1Q`/`1H`/`Full` period scores, and full player stat vectors) + `Mike Evans 100% ACTIVE` vs `0% OUT` (`George Kittle +2.68`, `Deebo Samuel Sr. +2.43`) and `Baker Mayfield -> Jalon Daniels` counterfactual branches.
+  - Private Stage 5 Conjunction Review saved to `docs/predictions/research/2026-11-21/nov22-sun-mon-360-pinnacle-stage5-private-review.md`.
+- **Exhaustive Multi-Surface HiGHS Personal Plays (`scripts/ops/solve_nov22_pass3_exhaustive_multisurface_personal_plays.py`):**
+  - Solved with `mip_rel_gap = 0.0` (zero sampled subsets): `Sun-Mon Classic (dg=156776)` (`315,131,850,493,608,115` feasible combos; Cash `3`, GPP `12`, plus `Evans ACTIVE` vs `OUT` optimal branches), `Early-Only (dg=156775)` (`2,123,538,394,854,657` feasible combos across `313` active players; Cash `3`, GPP `6`), and `MIN@SF` SNF + `CIN@WAS` MNF Showdown CPT (`5 + 5` builds).
+- **E2E & Guardrail Verification:**
+  - `storefront_ok = True` (`200` on `/`, `/pricing`, `/packages`, `/fantasy/dfs`, `/record`, `/tools`, `leaked_terms = []`, `/api/picks*` fail-closed `503`), `apps_web_public_has_no_personal_plays = True`, Neon preserved untouched.

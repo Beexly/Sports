@@ -1,0 +1,1423 @@
+{
+  "schema": "gse_motif_sweep_week11_signals_v1",
+  "generated_at_utc": "2026-11-22T00:43:06Z",
+  "provenance_policy": "research_and_learn_only_no_direct_commercial_resale",
+  "jsonl_files_count": 32,
+  "raw_records_parsed": 14077,
+  "unique_dedup_records": 13258,
+  "verdict_bucket_counts": {
+    "LEARN-ONLY": 1452,
+    "CONTEXT-ONLY": 872,
+    "TEST": 650,
+    "UNSPECIFIED": 8212,
+    "WATCH": 159,
+    "ADOPT": 42,
+    "INVENTORIED": 1805,
+    "OTHER": 65,
+    "SKIP": 1
+  },
+  "lane_counts": {
+    "ig-for-you": 573,
+    "x-for-you": 2015,
+    "x-analytics": 683,
+    "ig_for_you": 2763,
+    "x_analytics": 1615,
+    "x_for_you": 5609
+  },
+  "team_signals": {
+    "ARI": {
+      "pressure_and_ol_score": 7.55,
+      "coverage_and_separation_score": 4.65,
+      "run_scheme_and_ypc_score": 0.0,
+      "pace_and_quarter_script_score": 6.35,
+      "qb_efficiency_and_cpoe_score": 2.35,
+      "leverage_and_situational_score": 2.4,
+      "signal_hits": 35,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@AzJace",
+          "verdict": "INVENTORIED",
+          "title": "NFL Draft Prospects for the Arizona Cardinals [image]",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@GridironInfo_",
+          "verdict": "INVENTORIED",
+          "title": "Longest active sack-free streaks among FBS players",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        }
+      ]
+    },
+    "BAL": {
+      "pressure_and_ol_score": 10.45,
+      "coverage_and_separation_score": 6.5,
+      "run_scheme_and_ypc_score": 0.0,
+      "pace_and_quarter_script_score": 9.35,
+      "qb_efficiency_and_cpoe_score": 1.85,
+      "leverage_and_situational_score": 4.3,
+      "signal_hits": 37,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@ghatz_28",
+          "verdict": "TEST",
+          "title": "WR YAC efficiency (Statyx) + the Statyx platform and API, verified",
+          "categories": [
+            "pressure_and_ol",
+            "coverage_and_separation",
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@mrcaseb",
+          "verdict": "TEST",
+          "title": "Week 11 Playoff Leverage from 50,000 simulations + nflverse provenance",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@StickToTheModel",
+          "verdict": "TEST",
+          "title": "Week 11 playoff leverage, 20,000 simulated seasons",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        }
+      ]
+    },
+    "BUF": {
+      "pressure_and_ol_score": 15.125,
+      "coverage_and_separation_score": 5.375,
+      "run_scheme_and_ypc_score": 8.0,
+      "pace_and_quarter_script_score": 11.525,
+      "qb_efficiency_and_cpoe_score": 7.1,
+      "leverage_and_situational_score": 12.05,
+      "signal_hits": 55,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@ffdataroma",
+          "verdict": "TEST",
+          "title": "QB ANY/A vs CPOE through Week 10 (data: @FantasyPtsData)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PattonAnalytics",
+          "verdict": "TEST",
+          "title": "QB performance in neutral situations + expected-pass-rate efficiency curve (StatRankings)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@ghatz_28",
+          "verdict": "TEST",
+          "title": "WR YAC efficiency (Statyx) + the Statyx platform and API, verified",
+          "categories": [
+            "pressure_and_ol",
+            "coverage_and_separation",
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@DynatyzeFF",
+          "verdict": "INVENTORIED",
+          "title": "Week 11 Cheat Sheet: Matchup Rater podium and slate tables (QB/RB/WR/TE)",
+          "categories": [
+            "coverage_and_separation"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@GridironInfo_",
+          "verdict": "INVENTORIED",
+          "title": "QB success rate leaders",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@hawkblogger",
+          "verdict": "INVENTORIED",
+          "title": "Top-selling NFL jerseys, first half of the season",
+          "categories": [
+            "pace_and_quarter_script"
+          ]
+        }
+      ]
+    },
+    "CAR": {
+      "pressure_and_ol_score": 20.4,
+      "coverage_and_separation_score": 8.7,
+      "run_scheme_and_ypc_score": 1.0,
+      "pace_and_quarter_script_score": 7.85,
+      "qb_efficiency_and_cpoe_score": 3.975,
+      "leverage_and_situational_score": 4.3,
+      "signal_hits": 62,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@KyleM_FF",
+          "verdict": "LEARN-ONLY",
+          "title": "WR catch rate on catchable targets vs contested catch rate, 2025-2026 (data: @FantasyPtsData)",
+          "categories": [
+            "coverage_and_separation"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@theStevenRuiz",
+          "verdict": "INVENTORIED",
+          "title": "Cam Newton Carolina OL note, quoting @Timo_NFL frame-level video [video]",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PFF",
+          "verdict": "INVENTORIED",
+          "title": "2027 NFL Draft big board top 10",
+          "categories": [
+            "coverage_and_separation"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@mrcaseb",
+          "verdict": "TEST",
+          "title": "Week 11 Playoff Leverage from 50,000 simulations + nflverse provenance",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@csv_enjoyer",
+          "verdict": "TEST",
+          "title": "NFL pace-of-play summary, 2000-2026 (weekly thread)",
+          "categories": [
+            "coverage_and_separation",
+            "pace_and_quarter_script"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@GridironInfo_",
+          "verdict": "INVENTORIED",
+          "title": "Longest active sack-free streaks among FBS players",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        }
+      ]
+    },
+    "CHI": {
+      "pressure_and_ol_score": 20.825,
+      "coverage_and_separation_score": 8.95,
+      "run_scheme_and_ypc_score": 0.0,
+      "pace_and_quarter_script_score": 4.275,
+      "qb_efficiency_and_cpoe_score": 13.75,
+      "leverage_and_situational_score": 8.175,
+      "signal_hits": 83,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@ssshornikova",
+          "verdict": "CONTEXT-ONLY",
+          "title": "Forest reel, Russian caption",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@ffdataroma",
+          "verdict": "TEST",
+          "title": "QB ANY/A vs CPOE through Week 10 (data: @FantasyPtsData)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@AdamSchefter",
+          "verdict": "INVENTORIED",
+          "title": "Bears WR Luther Burden III cleared concussion protocol [text] - HEALTH LIST",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@MagicSportsGuy",
+          "verdict": "INVENTORIED",
+          "title": "Quarterbacks Under Pressure: passer rating clean vs pressured",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@GridironInfo_",
+          "verdict": "INVENTORIED",
+          "title": "Every team's last No. 1 overall pick",
+          "categories": [
+            "pace_and_quarter_script"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@EstablishTheRun",
+          "verdict": "INVENTORIED",
+          "title": "Snaps and Pace update through Week 10",
+          "categories": [
+            "pace_and_quarter_script"
+          ]
+        }
+      ]
+    },
+    "CIN": {
+      "pressure_and_ol_score": 24.875,
+      "coverage_and_separation_score": 6.275,
+      "run_scheme_and_ypc_score": 8.35,
+      "pace_and_quarter_script_score": 20.525,
+      "qb_efficiency_and_cpoe_score": 7.55,
+      "leverage_and_situational_score": 15.525,
+      "signal_hits": 74,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@ffdataroma",
+          "verdict": "TEST",
+          "title": "QB ANY/A vs CPOE through Week 10 (data: @FantasyPtsData)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@Doug_Analytics",
+          "verdict": "LEARN-ONLY",
+          "title": "How each defense influences opponent time to throw (data: NFL Pro)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PattonAnalytics",
+          "verdict": "TEST",
+          "title": "QB performance in neutral situations + expected-pass-rate efficiency curve (StatRankings)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@MagicSportsGuy",
+          "verdict": "INVENTORIED",
+          "title": "Quarterbacks Under Pressure: passer rating clean vs pressured",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PFF",
+          "verdict": "INVENTORIED",
+          "title": "QB/Receiver Report: Burrow to Higgins connection",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@DynatyzeFF",
+          "verdict": "INVENTORIED",
+          "title": "Week 11 Cheat Sheet: Matchup Rater podium and slate tables (QB/RB/WR/TE)",
+          "categories": [
+            "coverage_and_separation"
+          ]
+        }
+      ]
+    },
+    "DAL": {
+      "pressure_and_ol_score": 13.875,
+      "coverage_and_separation_score": 7.15,
+      "run_scheme_and_ypc_score": 0.0,
+      "pace_and_quarter_script_score": 1.35,
+      "qb_efficiency_and_cpoe_score": 3.9,
+      "leverage_and_situational_score": 1.225,
+      "signal_hits": 42,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@ffdataroma",
+          "verdict": "TEST",
+          "title": "QB ANY/A vs CPOE through Week 10 (data: @FantasyPtsData)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@Doug_Analytics",
+          "verdict": "LEARN-ONLY",
+          "title": "How each defense influences opponent time to throw (data: NFL Pro)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PFF",
+          "verdict": "INVENTORIED",
+          "title": "QB/Receiver Report: Prescott to Lamb connection",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@DynatyzeFF",
+          "verdict": "INVENTORIED",
+          "title": "Week 11 Cheat Sheet: Matchup Rater podium and slate tables (QB/RB/WR/TE)",
+          "categories": [
+            "coverage_and_separation"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@DynatyzeFF",
+          "verdict": "INVENTORIED",
+          "title": "Rest-of-season strength of schedule by position (softest and hardest five)",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@GridironInfo_",
+          "verdict": "INVENTORIED",
+          "title": "QB CPOE leaders",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        }
+      ]
+    },
+    "DEN": {
+      "pressure_and_ol_score": 11.675,
+      "coverage_and_separation_score": 7.5,
+      "run_scheme_and_ypc_score": 2.0,
+      "pace_and_quarter_script_score": 1.575,
+      "qb_efficiency_and_cpoe_score": 8.1,
+      "leverage_and_situational_score": 3.1,
+      "signal_hits": 53,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@ffdataroma",
+          "verdict": "TEST",
+          "title": "QB ANY/A vs CPOE through Week 10 (data: @FantasyPtsData)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PattonAnalytics",
+          "verdict": "TEST",
+          "title": "QB performance in neutral situations + expected-pass-rate efficiency curve (StatRankings)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@DynatyzeFF",
+          "verdict": "INVENTORIED",
+          "title": "Rest-of-season strength of schedule by position (softest and hardest five)",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@GridironInfo_",
+          "verdict": "INVENTORIED",
+          "title": "QB success rate leaders",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PattonAnalytics",
+          "verdict": "INVENTORIED",
+          "title": "Pressure rate by down",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@EstablishTheRun",
+          "verdict": "INVENTORIED",
+          "title": "Snaps and Pace update through Week 10",
+          "categories": [
+            "pace_and_quarter_script"
+          ]
+        }
+      ]
+    },
+    "DET": {
+      "pressure_and_ol_score": 13.775,
+      "coverage_and_separation_score": 7.225,
+      "run_scheme_and_ypc_score": 11.0,
+      "pace_and_quarter_script_score": 12.25,
+      "qb_efficiency_and_cpoe_score": 8.4,
+      "leverage_and_situational_score": 19.35,
+      "signal_hits": 64,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@ffdataroma",
+          "verdict": "TEST",
+          "title": "QB ANY/A vs CPOE through Week 10 (data: @FantasyPtsData)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PFF",
+          "verdict": "INVENTORIED",
+          "title": "Most sacks this season by team",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@DynatyzeFF",
+          "verdict": "INVENTORIED",
+          "title": "Week 11 Cheat Sheet: Matchup Rater podium and slate tables (QB/RB/WR/TE)",
+          "categories": [
+            "coverage_and_separation"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@DynatyzeFF",
+          "verdict": "INVENTORIED",
+          "title": "Rest-of-season strength of schedule by position (softest and hardest five)",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@ScottBarrettDFB",
+          "verdict": "INVENTORIED",
+          "title": "Rest-of-season RB rankings (Nov 11)",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@mrcaseb",
+          "verdict": "TEST",
+          "title": "Week 11 Playoff Leverage from 50,000 simulations + nflverse provenance",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        }
+      ]
+    },
+    "JAX": {
+      "pressure_and_ol_score": 23.25,
+      "coverage_and_separation_score": 11.075,
+      "run_scheme_and_ypc_score": 9.0,
+      "pace_and_quarter_script_score": 9.875,
+      "qb_efficiency_and_cpoe_score": 9.3,
+      "leverage_and_situational_score": 18.65,
+      "signal_hits": 58,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@ffdataroma",
+          "verdict": "TEST",
+          "title": "QB ANY/A vs CPOE through Week 10 (data: @FantasyPtsData)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@Doug_Analytics",
+          "verdict": "LEARN-ONLY",
+          "title": "How each defense influences opponent time to throw (data: NFL Pro)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PattonAnalytics",
+          "verdict": "TEST",
+          "title": "QB performance in neutral situations + expected-pass-rate efficiency curve (StatRankings)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@ghatz_28",
+          "verdict": "TEST",
+          "title": "WR YAC efficiency (Statyx) + the Statyx platform and API, verified",
+          "categories": [
+            "pressure_and_ol",
+            "coverage_and_separation",
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@MagicSportsGuy",
+          "verdict": "INVENTORIED",
+          "title": "Quarterbacks Under Pressure: passer rating clean vs pressured",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@DynatyzeFF",
+          "verdict": "INVENTORIED",
+          "title": "Rest-of-season strength of schedule by position (softest and hardest five)",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        }
+      ]
+    },
+    "KC": {
+      "pressure_and_ol_score": 28.9,
+      "coverage_and_separation_score": 12.375,
+      "run_scheme_and_ypc_score": 11.7,
+      "pace_and_quarter_script_score": 11.0,
+      "qb_efficiency_and_cpoe_score": 16.175,
+      "leverage_and_situational_score": 12.0,
+      "signal_hits": 89,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@ffdataroma",
+          "verdict": "TEST",
+          "title": "QB ANY/A vs CPOE through Week 10 (data: @FantasyPtsData)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@Doug_Analytics",
+          "verdict": "LEARN-ONLY",
+          "title": "How each defense influences opponent time to throw (data: NFL Pro)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PattonAnalytics",
+          "verdict": "TEST",
+          "title": "QB performance in neutral situations + expected-pass-rate efficiency curve (StatRankings)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@run_the_sims",
+          "verdict": "LEARN-ONLY",
+          "title": "Passer rating allowed by cornerbacks (McDuffie 29.1) (data: @PFF, @SumerSports)",
+          "categories": [
+            "coverage_and_separation"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@SumerSports",
+          "verdict": "TEST",
+          "title": "The Mahomes deep throw: aDOT drift and the Week 10 return (3 posts)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@SumerSports",
+          "verdict": "TEST",
+          "title": "The Mahomes deep throw: aDOT drift and the Week 10 return (3 posts)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        }
+      ]
+    },
+    "LAC": {
+      "pressure_and_ol_score": 14.975,
+      "coverage_and_separation_score": 5.1,
+      "run_scheme_and_ypc_score": 3.0,
+      "pace_and_quarter_script_score": 4.35,
+      "qb_efficiency_and_cpoe_score": 5.925,
+      "leverage_and_situational_score": 7.45,
+      "signal_hits": 45,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@ffdataroma",
+          "verdict": "TEST",
+          "title": "QB ANY/A vs CPOE through Week 10 (data: @FantasyPtsData)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PattonAnalytics",
+          "verdict": "TEST",
+          "title": "QB performance in neutral situations + expected-pass-rate efficiency curve (StatRankings)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@jmthrivept",
+          "verdict": "INVENTORIED",
+          "title": "Charlie Kolar in concussion protocol",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@GridironInfo_",
+          "verdict": "INVENTORIED",
+          "title": "QB CPOE leaders",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@GridironInfo_",
+          "verdict": "LEARN-ONLY",
+          "title": "Leaderboard cluster: aDOT leaders, EPA/play leaders, QB turnover leaders, dropback outcome mix (4 posts)",
+          "categories": [
+            "pressure_and_ol",
+            "qb_efficiency_and_cpoe",
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@GridironInfo_",
+          "verdict": "LEARN-ONLY",
+          "title": "Leaderboard cluster: aDOT leaders, EPA/play leaders, QB turnover leaders, dropback outcome mix (4 posts)",
+          "categories": [
+            "pressure_and_ol",
+            "qb_efficiency_and_cpoe",
+            "leverage_and_situational"
+          ]
+        }
+      ]
+    },
+    "LV": {
+      "pressure_and_ol_score": 8.0,
+      "coverage_and_separation_score": 3.725,
+      "run_scheme_and_ypc_score": 4.35,
+      "pace_and_quarter_script_score": 2.35,
+      "qb_efficiency_and_cpoe_score": 0.35,
+      "leverage_and_situational_score": 5.525,
+      "signal_hits": 32,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@F1",
+          "verdict": "INVENTORIED",
+          "title": "Verstappen fourth world title, Las Vegas 2024 [video]",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@RyanPaganetti",
+          "verdict": "INVENTORIED",
+          "title": "Morgan Moses stance tell: 90% pass hands together, 78% run hands apart",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@DynatyzeFF",
+          "verdict": "INVENTORIED",
+          "title": "Rest-of-season strength of schedule by position (softest and hardest five)",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@MHolder95",
+          "verdict": "INVENTORIED",
+          "title": "Malcolm Koonce pressures and pass rush win rate split (PFF)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@br_hoops + @uhcougarmbk + @big12conference",
+          "verdict": "LEARN-ONLY",
+          "title": "Houston wins Players Era 8: beats No. 1 Florida and No. 11 Kansas back-to-back",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@The_Coach_A",
+          "verdict": "LEARN-ONLY",
+          "title": "Seattle 'Chop' and 'Stride' simulated pressures (Witherspoon)",
+          "categories": [
+            "pressure_and_ol",
+            "coverage_and_separation",
+            "leverage_and_situational"
+          ]
+        }
+      ]
+    },
+    "MIA": {
+      "pressure_and_ol_score": 0.35,
+      "coverage_and_separation_score": 0.7,
+      "run_scheme_and_ypc_score": 2.35,
+      "pace_and_quarter_script_score": 1.7,
+      "qb_efficiency_and_cpoe_score": 1.7,
+      "leverage_and_situational_score": 2.925,
+      "signal_hits": 16,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@etribune",
+          "verdict": "CONTEXT-ONLY",
+          "title": "Fort Lauderdale / Miami airport flooding",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        }
+      ]
+    },
+    "MIN": {
+      "pressure_and_ol_score": 47.95,
+      "coverage_and_separation_score": 13.975,
+      "run_scheme_and_ypc_score": 0.65,
+      "pace_and_quarter_script_score": 8.875,
+      "qb_efficiency_and_cpoe_score": 5.9,
+      "leverage_and_situational_score": 9.875,
+      "signal_hits": 100,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@Doug_Analytics",
+          "verdict": "LEARN-ONLY",
+          "title": "How each defense influences opponent time to throw (data: NFL Pro)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@The_Coach_A",
+          "verdict": "LEARN-ONLY",
+          "title": "The Flores Paradox (MatchQuarters)",
+          "categories": [
+            "pressure_and_ol",
+            "coverage_and_separation"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@The_Coach_A",
+          "verdict": "INVENTORIED",
+          "title": "[WATCHLIST] MatchQuarters Monday note quoting @NFL_DougFarrar Vikings blitz / Rams dime [image]",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PFF",
+          "verdict": "INVENTORIED",
+          "title": "Most sacks this season by team",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@RoundtableSN",
+          "verdict": "INVENTORIED",
+          "title": "Coverage shells by defense, all 32",
+          "categories": [
+            "coverage_and_separation"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PattonAnalytics",
+          "verdict": "INVENTORIED",
+          "title": "Pressure rate by down",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        }
+      ]
+    },
+    "NO": {
+      "pressure_and_ol_score": 9.725,
+      "coverage_and_separation_score": 4.2,
+      "run_scheme_and_ypc_score": 0.35,
+      "pace_and_quarter_script_score": 3.7,
+      "qb_efficiency_and_cpoe_score": 3.85,
+      "leverage_and_situational_score": 6.55,
+      "signal_hits": 33,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@MagicSportsGuy",
+          "verdict": "INVENTORIED",
+          "title": "1st half vs 2nd half splits: Olave and Parker Washington",
+          "categories": [
+            "pace_and_quarter_script"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@EstablishTheRun",
+          "verdict": "INVENTORIED",
+          "title": "Snaps and Pace update through Week 10",
+          "categories": [
+            "pace_and_quarter_script"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@mrcaseb",
+          "verdict": "TEST",
+          "title": "Week 11 Playoff Leverage from 50,000 simulations + nflverse provenance",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@StickToTheModel",
+          "verdict": "TEST",
+          "title": "Week 11 playoff leverage, 20,000 simulated seasons",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@ihartitz",
+          "verdict": "LEARN-ONLY",
+          "title": "Saints offensive line collapse: Fuaga, McCoy, Richards all OUT",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-21",
+          "author": "@BOT23749",
+          "verdict": "TEST",
+          "title": "Ball Placement Without Pressure, Weeks 1-10 (chart: @sfdata9ers / Fantasy Points Data)",
+          "categories": [
+            "pressure_and_ol",
+            "qb_efficiency_and_cpoe"
+          ]
+        }
+      ]
+    },
+    "NYG": {
+      "pressure_and_ol_score": 26.025,
+      "coverage_and_separation_score": 9.1,
+      "run_scheme_and_ypc_score": 2.0,
+      "pace_and_quarter_script_score": 1.525,
+      "qb_efficiency_and_cpoe_score": 10.45,
+      "leverage_and_situational_score": 8.75,
+      "signal_hits": 71,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@Doug_Analytics",
+          "verdict": "LEARN-ONLY",
+          "title": "How each defense influences opponent time to throw (data: NFL Pro)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@GridironInfo_",
+          "verdict": "INVENTORIED",
+          "title": "Every team's last No. 1 overall pick",
+          "categories": [
+            "pace_and_quarter_script"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@GridironInfo_",
+          "verdict": "LEARN-ONLY",
+          "title": "Leaderboard cluster: aDOT leaders, EPA/play leaders, QB turnover leaders, dropback outcome mix (4 posts)",
+          "categories": [
+            "pressure_and_ol",
+            "qb_efficiency_and_cpoe",
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@GridironInfo_",
+          "verdict": "LEARN-ONLY",
+          "title": "Leaderboard cluster: aDOT leaders, EPA/play leaders, QB turnover leaders, dropback outcome mix (4 posts)",
+          "categories": [
+            "pressure_and_ol",
+            "qb_efficiency_and_cpoe",
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@GridironInfo_",
+          "verdict": "LEARN-ONLY",
+          "title": "Leaderboard cluster: aDOT leaders, EPA/play leaders, QB turnover leaders, dropback outcome mix (4 posts)",
+          "categories": [
+            "pressure_and_ol",
+            "qb_efficiency_and_cpoe",
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@GridironInfo_",
+          "verdict": "LEARN-ONLY",
+          "title": "Leaderboard cluster: aDOT leaders, EPA/play leaders, QB turnover leaders, dropback outcome mix (4 posts)",
+          "categories": [
+            "pressure_and_ol",
+            "qb_efficiency_and_cpoe",
+            "leverage_and_situational"
+          ]
+        }
+      ]
+    },
+    "NYJ": {
+      "pressure_and_ol_score": 11.725,
+      "coverage_and_separation_score": 7.275,
+      "run_scheme_and_ypc_score": 1.35,
+      "pace_and_quarter_script_score": 2.0,
+      "qb_efficiency_and_cpoe_score": 4.2,
+      "leverage_and_situational_score": 1.0,
+      "signal_hits": 38,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@ffdataroma",
+          "verdict": "TEST",
+          "title": "QB ANY/A vs CPOE through Week 10 (data: @FantasyPtsData)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@RyanPaganetti",
+          "verdict": "INVENTORIED",
+          "title": "Morgan Moses stance tell: 90% pass hands together, 78% run hands apart",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@sfdata9ers",
+          "verdict": "LEARN-ONLY",
+          "title": "QB EPA/play before vs after their first INT (2026 Weeks 1-10)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@Timo_NFL",
+          "verdict": "CONTEXT-ONLY",
+          "title": "Jets draft-pick probability snapshot",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-21",
+          "author": "@FantasyPtsData",
+          "verdict": "INVENTORIED",
+          "title": "Separation Win Rate top 5, WRs, Weeks 1-10",
+          "categories": [
+            "coverage_and_separation"
+          ]
+        }
+      ]
+    },
+    "PHI": {
+      "pressure_and_ol_score": 1.7,
+      "coverage_and_separation_score": 1.35,
+      "run_scheme_and_ypc_score": 0.7,
+      "pace_and_quarter_script_score": 1.0,
+      "qb_efficiency_and_cpoe_score": 0.7,
+      "leverage_and_situational_score": 2.825,
+      "signal_hits": 15,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@denizselman33",
+          "verdict": "LEARN-ONLY",
+          "title": "Eagles 3-and-out vs score-rate outlier chart (2026 thru Week 10)",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@StickToTheModel",
+          "verdict": "TEST",
+          "title": "Week 11 playoff leverage, 20,000 simulated seasons",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        }
+      ]
+    },
+    "PIT": {
+      "pressure_and_ol_score": 17.15,
+      "coverage_and_separation_score": 3.7,
+      "run_scheme_and_ypc_score": 0.0,
+      "pace_and_quarter_script_score": 1.35,
+      "qb_efficiency_and_cpoe_score": 3.55,
+      "leverage_and_situational_score": 5.8,
+      "signal_hits": 40,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@ffdataroma",
+          "verdict": "TEST",
+          "title": "QB ANY/A vs CPOE through Week 10 (data: @FantasyPtsData)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@Doug_Analytics",
+          "verdict": "LEARN-ONLY",
+          "title": "How each defense influences opponent time to throw (data: NFL Pro)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PFF",
+          "verdict": "INVENTORIED",
+          "title": "Most sacks this season by team",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@StickToTheModel",
+          "verdict": "TEST",
+          "title": "Week 11 playoff leverage, 20,000 simulated seasons",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        }
+      ]
+    },
+    "SF": {
+      "pressure_and_ol_score": 41.3,
+      "coverage_and_separation_score": 15.1,
+      "run_scheme_and_ypc_score": 10.0,
+      "pace_and_quarter_script_score": 16.8,
+      "qb_efficiency_and_cpoe_score": 13.4,
+      "leverage_and_situational_score": 27.125,
+      "signal_hits": 126,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@ffdataroma",
+          "verdict": "TEST",
+          "title": "QB ANY/A vs CPOE through Week 10 (data: @FantasyPtsData)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PattonAnalytics",
+          "verdict": "TEST",
+          "title": "QB performance in neutral situations + expected-pass-rate efficiency curve (StatRankings)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@Timo_NFL",
+          "verdict": "INVENTORIED",
+          "title": "Reply clarifying the Rams/Seahawks rooting-interest point: not forcing any fan to root for the 49ers (no image/chart/video)",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PattonAnalytics",
+          "verdict": "INVENTORIED",
+          "title": "Brock Purdy MVP / 49ers offense, MIN at SF [image]",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@MagicSportsGuy",
+          "verdict": "INVENTORIED",
+          "title": "Quarterbacks Under Pressure: passer rating clean vs pressured",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@benbbaldwin",
+          "verdict": "INVENTORIED",
+          "title": "Adjusted EPA + PFF Grade Blend through Week 10 (36 QBs)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        }
+      ]
+    },
+    "TB": {
+      "pressure_and_ol_score": 18.05,
+      "coverage_and_separation_score": 2.1,
+      "run_scheme_and_ypc_score": 0.65,
+      "pace_and_quarter_script_score": 1.35,
+      "qb_efficiency_and_cpoe_score": 2.875,
+      "leverage_and_situational_score": 8.15,
+      "signal_hits": 46,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@Doug_Analytics",
+          "verdict": "LEARN-ONLY",
+          "title": "How each defense influences opponent time to throw (data: NFL Pro)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PattonAnalytics",
+          "verdict": "TEST",
+          "title": "QB performance in neutral situations + expected-pass-rate efficiency curve (StatRankings)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@mrcaseb",
+          "verdict": "TEST",
+          "title": "Week 11 Playoff Leverage from 50,000 simulations + nflverse provenance",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@PattonAnalytics",
+          "verdict": "INVENTORIED",
+          "title": "Baker Mayfield has avoided 17 sacks (6th most)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@ARKNDJL",
+          "verdict": "INVENTORIED",
+          "title": "QB EPA/CPOE ranks before and after the Bucs game (reply)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@StickToTheModel",
+          "verdict": "TEST",
+          "title": "Week 11 playoff leverage, 20,000 simulated seasons",
+          "categories": [
+            "leverage_and_situational"
+          ]
+        }
+      ]
+    },
+    "TEN": {
+      "pressure_and_ol_score": 3.95,
+      "coverage_and_separation_score": 2.35,
+      "run_scheme_and_ypc_score": 0.0,
+      "pace_and_quarter_script_score": 0.65,
+      "qb_efficiency_and_cpoe_score": 1.05,
+      "leverage_and_situational_score": 0.7,
+      "signal_hits": 18,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@Doug_Analytics",
+          "verdict": "LEARN-ONLY",
+          "title": "How each defense influences opponent time to throw (data: NFL Pro)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@JoeBanner13",
+          "verdict": "INVENTORIED",
+          "title": "Pass Defense Power Rankings Week 10 quote (Seahawks top, Titans bottom) [image/chart]",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@GridironInfo_",
+          "verdict": "INVENTORIED",
+          "title": "Longest active sack-free streaks among FBS players",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-20",
+          "author": "@SharpFootball",
+          "verdict": "INVENTORIED",
+          "title": "Titans defense pressure rate (Week 11 worksheet)",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        }
+      ]
+    },
+    "WAS": {
+      "pressure_and_ol_score": 20.4,
+      "coverage_and_separation_score": 9.4,
+      "run_scheme_and_ypc_score": 0.0,
+      "pace_and_quarter_script_score": 7.4,
+      "qb_efficiency_and_cpoe_score": 4.2,
+      "leverage_and_situational_score": 1.75,
+      "signal_hits": 67,
+      "recent_nov19_21_highlights": [
+        {
+          "date": "2026-11-19",
+          "author": "@abc7chicago",
+          "verdict": "CONTEXT-ONLY",
+          "title": "Aurora school threat ruled false",
+          "categories": [
+            "pressure_and_ol"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@ffdataroma",
+          "verdict": "TEST",
+          "title": "QB ANY/A vs CPOE through Week 10 (data: @FantasyPtsData)",
+          "categories": [
+            "qb_efficiency_and_cpoe"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@MagicSportsGuy",
+          "verdict": "INVENTORIED",
+          "title": "1st half vs 2nd half splits: Olave and Parker Washington",
+          "categories": [
+            "pace_and_quarter_script"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@PFF",
+          "verdict": "INVENTORIED",
+          "title": "Man vs Zone splits: YPRR top 5",
+          "categories": [
+            "coverage_and_separation"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@statyxio",
+          "verdict": "INVENTORIED",
+          "title": "Washington WR targets vs man coverage, last 3 seasons",
+          "categories": [
+            "coverage_and_separation"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "author": "@EstablishTheRun",
+          "verdict": "INVENTORIED",
+          "title": "Snaps and Pace update through Week 10",
+          "categories": [
+            "pace_and_quarter_script"
+          ]
+        }
+      ]
+    }
+  }
+}

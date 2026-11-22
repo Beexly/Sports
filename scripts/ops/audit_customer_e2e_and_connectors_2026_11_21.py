@@ -69,12 +69,20 @@ def run_audit() -> dict[str, Any]:
     # Check Neon env note (already observed password rotation owed on local .env.local)
     connectors["neon_api"] = {"status": "HEALTHY_1_BRANCH_300S_SUSPEND", "local_database_url_rotation_owed": True}
 
+    pin_path = REPO_ROOT / "data" / "engine" / "nov22_sun_mon_pinnacle_360_pricecheck_2026_11_21.json"
+    motif_path = REPO_ROOT / "data" / "engine" / "motif_sweep_week11_structured_signals_2026_11_21.json"
+    pin_data = json.loads(pin_path.read_text(encoding="utf-8")) if pin_path.exists() else {}
+    motif_data = json.loads(motif_path.read_text(encoding="utf-8")) if motif_path.exists() else {}
+
     out = {
         "schema": "gse_connector_and_customer_e2e_audit_v1",
         "audited_at_utc": _utc_now(),
         "live_storefront_checks": web_checks,
         "live_api_checks": api_checks,
         "connectors": connectors,
+        "pinnacle_360_two_sided_props": pin_data.get("total_two_sided_player_props", 0),
+        "pinnacle_360_period_markets": pin_data.get("total_two_sided_period_markets", 0),
+        "motif_sweep_corpus_records": motif_data.get("unique_dedup_records", 0),
         "apps_web_public_has_no_personal_plays": not any(
             (REPO_ROOT / "apps" / "web" / "public").rglob("*personal*")
         ),

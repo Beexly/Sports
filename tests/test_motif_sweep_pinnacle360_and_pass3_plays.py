@@ -1,0 +1,73 @@
+"""Verification suite for Cycle 2 Motif sweep corpus, Pinnacle 360 devig, Pass 3 JEV, and multi-surface HiGHS MILP."""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def test_motif_sweep_corpus_ingested_and_isolated() -> None:
+    sig_path = REPO_ROOT / "data" / "engine" / "motif_sweep_week11_structured_signals_2026_11_21.json"
+    feed_path = REPO_ROOT / "brain" / "feeds" / "2026-11-21" / "motif_sweep_corpus_12353_feed.jsonl"
+    assert sig_path.exists()
+    assert feed_path.exists()
+    data = json.loads(sig_path.read_text(encoding="utf-8"))
+    assert data["provenance_policy"] == "research_and_learn_only_no_direct_commercial_resale"
+    assert data["jsonl_files_count"] >= 30
+    assert data["unique_dedup_records"] >= 12000
+    assert len(data["team_signals"]) == 24
+    assert len([l for l in feed_path.read_text(encoding="utf-8").splitlines() if l.strip()]) >= 50
+
+
+def test_pinnacle_360_devig_and_pricecheck_only_isolation() -> None:
+    pin_path = REPO_ROOT / "data" / "engine" / "nov22_sun_mon_pinnacle_360_pricecheck_2026_11_21.json"
+    assert pin_path.exists()
+    pin = json.loads(pin_path.read_text(encoding="utf-8"))
+    assert pin["used_in_simulation_features"] is False
+    assert pin["games_count"] == 12
+    assert pin["total_two_sided_period_markets"] >= 600
+    assert pin["total_two_sided_player_props"] >= 500
+    for m, g in pin["games"].items():
+        assert g["used_in_simulation_features"] is False
+        for pp in g["player_props"]:
+            assert abs((pp["fair_over_prob"] + pp["fair_under_prob"]) - 1.0) < 1e-3, f"Unbalanced devig on {m} {pp['description']}"
+
+
+def test_pass3_simulation_conservation_and_stage5_format() -> None:
+    sum_path = REPO_ROOT / "data" / "engine" / "nov22_sun_mon_jev_pass3_summary_2026_11_21.json"
+    v_path = REPO_ROOT / "data" / "engine" / "nov22_sun_mon_360_stage5_verdicts_2026_11_21.json"
+    assert sum_path.exists()
+    assert v_path.exists()
+    s = json.loads(sum_path.read_text(encoding="utf-8"))
+    v = json.loads(v_path.read_text(encoding="utf-8"))
+    assert s["n_worlds"] == 10000
+    assert s["max_conservation_residual"] < 1e-6
+    assert v["used_pinnacle_in_simulation_features"] is False
+    assert v["player_props_evaluated"] >= 200
+    for pp in v["player_prop_verdicts"]:
+        assert re.match(r"^\d{2}/100$", pp["confidence"])
+        assert pp["units"].endswith("u")
+
+
+def test_exhaustive_multisurface_milp_and_paywall_safety() -> None:
+    dfs_path = REPO_ROOT / "data" / "dfs" / "nov22_pass3_multisurface_exhaustive_personal_plays_2026_11_21.json"
+    assert dfs_path.exists()
+    dfs = json.loads(dfs_path.read_text(encoding="utf-8"))
+    assert dfs["solver_certificate"]["mip_rel_gap"] == 0.0
+    assert dfs["solver_certificate"]["sampled_subsets_used"] is False
+    assert len(dfs["sun_mon_dg156776"]["cash_top3"]) == 3
+    assert len(dfs["sun_mon_dg156776"]["gpp_top12"]) == 12
+    assert len(dfs["early_only_dg156775"]["cash_top3"]) == 3
+    assert len(dfs["early_only_dg156775"]["gpp_top6"]) == 6
+    assert len(dfs["showdown_cpt"]["MIN@SF_SNF"]["builds"]) == 5
+    assert len(dfs["showdown_cpt"]["CIN@WAS_MNF"]["builds"]) == 5
+    for lu in dfs["sun_mon_dg156776"]["gpp_top12"] + dfs["early_only_dg156775"]["gpp_top6"]:
+        assert lu["solver_proof"]["mip_gap"] == 0.0
+        assert lu["distribution"]["total_salary"] <= 50000
+    for b in dfs["showdown_cpt"]["MIN@SF_SNF"]["builds"] + dfs["showdown_cpt"]["CIN@WAS_MNF"]["builds"]:
+        assert b["solver_proof"]["mip_gap"] == 0.0
+        assert b["total_salary"] <= 50000
+    assert not list((REPO_ROOT / "apps" / "web" / "public").rglob("*personal*"))

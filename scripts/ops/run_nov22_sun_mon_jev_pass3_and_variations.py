@@ -1,0 +1,750 @@
+#!/usr/bin/env python3
+"""Pass 3 Deepened JEV Simulation, Sensitivity Branches & 360 Pinnacle Stage 5 Gate.
+
+Integrates Layer 1-6 reasoning package, cached 1,719 Pass-1 JEV snaps, Pass-2 overlays,
+and newly ingested Motif sweep signals (docs/data-sources/research/2026-11-14/sweep-ingestion).
+Queries jevkit.client.ask (~typesafe/jev-latest) for Pass 3 period & trench overlays,
+simulates 10,000 conserved worlds (tracking 1Q, 1H, Full-Game scores and full player stat
+vectors), executes Mike Evans & Baker Mayfield counterfactual sensitivity branches, and
+LAST evaluates all Full/1H/1Q/Team-Total/Player-Prop markets against live Pinnacle 360
+Class B de-vigged fair lines.
+"""
+from __future__ import annotations
+
+import concurrent.futures
+import json
+import math
+import pathlib
+import sys
+import time
+from datetime import datetime, timezone
+from typing import Any
+
+import numpy as np
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
+HERMES_JEV_PATH = pathlib.Path(r"C:\Users\Garrett\hermes-jev-skills")
+for p in (str(HERMES_JEV_PATH), str(REPO_ROOT), str(REPO_ROOT / "scripts" / "ops")):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+from jevkit import client as jev_client  # noqa: E402
+from scripts.ops.gse_coach_mind_simulator import sinkhorn_reallocate_weights  # noqa: E402
+
+COST_MATRIX_5X5 = (
+    (0.05, 0.35, 0.55, 0.75, 0.90),
+    (0.35, 0.05, 0.28, 0.50, 0.75),
+    (0.55, 0.28, 0.05, 0.42, 0.65),
+    (0.75, 0.50, 0.42, 0.05, 0.48),
+    (0.90, 0.75, 0.65, 0.48, 0.05),
+)
+
+N_WORLDS = 10_000
+
+
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _norm_player(name: str) -> str:
+    s = (name or "").lower().replace(".", "").replace("'", "").replace("-", " ")
+    toks = [t for t in s.split() if t not in {"jr", "sr", "ii", "iii", "iv", "v"}]
+    return "".join(toks)
+
+
+def _ask_jev_with_retry(state: dict[str, Any], questions: dict[str, Any], retries: int = 3) -> dict[str, Any]:
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        try:
+            resp = jev_client.ask(state, questions)
+            return resp["answers"]
+        except Exception as exc:
+            last_err = exc
+            time.sleep(0.4 * (attempt + 1))
+    raise RuntimeError(f"JEV API failure after {retries} attempts: {last_err}")
+
+
+def run_pass3_motif_jev_overlay(
+    game: dict[str, Any],
+    pass1_spine: dict[str, Any],
+    pass2_overlay: dict[str, Any],
+    motif_signals: dict[str, Any],
+    spine_dir: pathlib.Path,
+) -> dict[str, Any]:
+    m = game["matchup"]
+    aw, hm = game["away"], game["home"]
+    out_path = spine_dir / f"{aw.lower()}_{hm.lower()}_pass3_motif_jev.json"
+    if out_path.exists():
+        cached = json.loads(out_path.read_text(encoding="utf-8"))
+        if cached.get("schema") == "gse_nov22_jev_pass3_overlay_v1":
+            return cached
+
+    aw_ctx, hm_ctx = pass1_spine["away_ctx"], pass1_spine["home_ctx"]
+    team_sig = motif_signals.get("team_signals") or {}
+    aw_ms = team_sig.get(aw, {})
+    hm_ms = team_sig.get(hm, {})
+
+    state = {
+        "matchup": m,
+        "venue": game["venue"],
+        "weather": game["weather"],
+        "away_ctx": {
+            "team": aw,
+            "qb1": aw_ctx["qb1"],
+            "srs": aw_ctx["srs"],
+            "proe": aw_ctx["proe"],
+            "motif_highlights": [h.get("title") for h in aw_ms.get("recent_nov19_21_highlights", [])[:4]],
+            "pass2_deltas": pass2_overlay["team_pass2_deltas"][aw],
+        },
+        "home_ctx": {
+            "team": hm,
+            "qb1": hm_ctx["qb1"],
+            "srs": hm_ctx["srs"],
+            "proe": hm_ctx["proe"],
+            "motif_highlights": [h.get("title") for h in hm_ms.get("recent_nov19_21_highlights", [])[:4]],
+            "pass2_deltas": pass2_overlay["team_pass2_deltas"][hm],
+        },
+    }
+    qs = {
+        "q1_opening_script_tempo": jev_client.choice(
+            f"1st-Quarter opening 15-script pace & efficiency for {m}",
+            {"slow_conservative": "Methodical / punt-heavy Q1", "balanced": "League-average Q1 flow", "fast_explosive": "Scripted explosive Q1 scoring"},
+        ),
+        "half1_vs_half2_skew": jev_client.choice(
+            f"First-half vs Second-half scoring distribution in {m}",
+            {"first_half_heavy": "Front-loaded 1H scoring", "even_split": "Balanced 1H/2H", "second_half_surge": "2H adjustment / fatigue surge"},
+        ),
+        "away_trench_advantage": jev_client.noul(f"{aw} wins line-of-scrimmage trench & pressure matchup against {hm}"),
+        "home_trench_advantage": jev_client.noul(f"{hm} wins line-of-scrimmage trench & pressure matchup against {aw}"),
+        "motif_signal_conviction": jev_client.noul(f"Recent Nov 19-21 coaching/scheme/OL/pressure intelligence shifts baseline expectation in {m}"),
+    }
+    ans = _ask_jev_with_retry(state, qs)
+
+    q1_fast = float(ans["q1_opening_script_tempo"]["probabilities"].get("fast_explosive", 0.3))
+    q1_slow = float(ans["q1_opening_script_tempo"]["probabilities"].get("slow_conservative", 0.3))
+    h1_heavy = float(ans["half1_vs_half2_skew"]["probabilities"].get("first_half_heavy", 0.3))
+    h2_heavy = float(ans["half1_vs_half2_skew"]["probabilities"].get("second_half_surge", 0.3))
+    aw_tr = float(ans["away_trench_advantage"]["noul"])
+    hm_tr = float(ans["home_trench_advantage"]["noul"])
+    conv = float(ans["motif_signal_conviction"]["noul"])
+
+    out = {
+        "schema": "gse_nov22_jev_pass3_overlay_v1",
+        "generated_at_utc": _utc_now(),
+        "matchup": m,
+        "q1_scoring_share_shift": round(0.03 * (q1_fast - q1_slow), 5),
+        "h1_scoring_share_shift": round(0.035 * (h1_heavy - h2_heavy), 5),
+        "away_pass3_pts_delta": round((aw_tr - 0.48) * 2.2 * (0.65 + 0.5 * conv), 4),
+        "home_pass3_pts_delta": round((hm_tr - 0.48) * 2.2 * (0.65 + 0.5 * conv), 4),
+        "motif_conviction_noul": round(conv, 4),
+        "raw_answers": ans,
+    }
+    out_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    return out
+
+
+def simulate_pass3_worlds(
+    pkg: dict[str, Any],
+    spines_by_matchup: dict[str, dict[str, Any]],
+    pass2_by_matchup: dict[str, dict[str, Any]],
+    pass3_by_matchup: dict[str, dict[str, Any]],
+    evans_override: float | None = None,
+    mayfield_override: float | None = None,
+    seed: int = 20261123,
+) -> dict[str, Any]:
+    """Run 10,000 correlated worlds tracking period scores, DK points, and player stats."""
+    rng = np.random.default_rng(seed)
+    pool = list(pkg["active_pool"])
+    games = list(pkg["games"])
+    n_players = len(pool)
+
+    worlds_dk = np.zeros((N_WORLDS, n_players), dtype=np.float32)
+    pass_yds = np.zeros((N_WORLDS, n_players), dtype=np.float32)
+    pass_tds = np.zeros((N_WORLDS, n_players), dtype=np.float32)
+    ints_arr = np.zeros((N_WORLDS, n_players), dtype=np.float32)
+    rush_yds = np.zeros((N_WORLDS, n_players), dtype=np.float32)
+    rec_yds = np.zeros((N_WORLDS, n_players), dtype=np.float32)
+    receptions = np.zeros((N_WORLDS, n_players), dtype=np.float32)
+    any_tds = np.zeros((N_WORLDS, n_players), dtype=np.float32)
+
+    player_idx_by_team: dict[str, list[int]] = {}
+    for idx, p in enumerate(pool):
+        player_idx_by_team.setdefault(p["team"], []).append(idx)
+
+    game_summaries: dict[str, Any] = {}
+    game_period_worlds: dict[str, dict[str, np.ndarray]] = {}
+    max_conservation_residual = 0.0
+
+    for g in games:
+        m = g["matchup"]
+        aw, hm = g["away"], g["home"]
+        sp = spines_by_matchup[m]
+        p2 = pass2_by_matchup[m]
+        p3 = pass3_by_matchup[m]
+        aw_ctx, hm_ctx = sp["away_ctx"], sp["home_ctx"]
+        aw_j, hm_j = sp["team_jev_agg"][aw], sp["team_jev_agg"][hm]
+
+        wx = g["weather"]
+        wind = float(wx.get("wind_mph", 5.0))
+        wind_pen = -0.08 * max(0.0, wind - 12.0) if not wx.get("indoor", False) else 0.0
+        elev_boost = 0.75 if float(wx.get("elev_ft", 0.0)) >= 5000 else 0.0
+
+        def _team_mu_pts(off_c: dict[str, Any], def_c: dict[str, Any], off_j: dict[str, Any], tm_p2: dict[str, Any], p3_delta: float, is_home: bool) -> float:
+            base = 22.0 + 0.42 * (off_c["off_ppg"] - 22.0) + 0.38 * (def_c["def_ppg_allowed"] - 22.0)
+            base += 0.35 * (off_c["srs"] - def_c["srs"])
+            base += (off_c["off_epa"] - def_c["def_epa"]) * 18.0
+            base += 1.45 if is_home else -0.35
+            base += (off_j["jev_coach_edge_noul"] - 0.5) * 4.2 + (off_j["jev_explosive_rate"] - 0.13) * 14.0
+            base -= (off_j["jev_turnover_rate"] - 0.025) * 28.0
+            base += wind_pen + elev_boost
+            base += tm_p2["net_pass_efficiency_tilt"] * 2.4
+            base -= (tm_p2["trench_pressure_risk_noul"] - 0.45) * 3.0
+            base += (tm_p2["ground_dominance_noul"] - 0.45) * 1.8
+            base -= tm_p2["altitude_2h_fatigue_boost"] * 12.0
+            base += p3_delta
+            if mayfield_override == 0.0 and off_c["team"] == "TB":
+                base -= 2.45
+            if evans_override == 0.0 and off_c["team"] == "SF":
+                base -= 0.75
+            elif evans_override == 1.0 and off_c["team"] == "SF":
+                base += 0.45
+            return float(np.clip(base, 11.5, 37.5))
+
+        aw_p2, hm_p2 = p2["team_pass2_deltas"][aw], p2["team_pass2_deltas"][hm]
+        mu_aw = _team_mu_pts(aw_ctx, hm_ctx, aw_j, aw_p2, p3["away_pass3_pts_delta"], is_home=False)
+        mu_hm = _team_mu_pts(hm_ctx, aw_ctx, hm_j, hm_p2, p3["home_pass3_pts_delta"], is_home=True)
+
+        t_raw = rng.standard_t(df=4.0, size=(N_WORLDS, 3))
+        z_env = t_raw[:, 0] / math.sqrt(2.0)
+        z_aw = 0.55 * z_env + 0.835 * (t_raw[:, 1] / math.sqrt(2.0))
+        z_hm = 0.55 * z_env + 0.835 * (t_raw[:, 2] / math.sqrt(2.0))
+        z_script = rng.normal(0.0, 1.0, size=N_WORLDS)
+        pts_aw = np.clip(mu_aw + 7.2 * z_aw + 2.4 * z_script, 3.0, 56.0)
+        pts_hm = np.clip(mu_hm + 7.2 * z_hm - 2.4 * z_script, 3.0, 56.0)
+
+        # Split full-game scores into 1Q and 1H using JEV Pass 3 opening-script & 1H/2H skew
+        q1_share_mu = float(np.clip(0.225 + p3["q1_scoring_share_shift"], 0.16, 0.30))
+        h1_share_mu = float(np.clip(0.495 + p3["h1_scoring_share_shift"], 0.42, 0.58))
+        # Dirichlet period split across (Q1, Q2, H2) -> preserves Q1 + Q2 = 1H and 1H + H2 = Full exactly!
+        alpha_per = np.array([q1_share_mu, max(0.14, h1_share_mu - q1_share_mu), max(0.32, 1.0 - h1_share_mu)]) * 18.0
+        per_aw = rng.dirichlet(alpha_per, size=N_WORLDS)
+        per_hm = rng.dirichlet(alpha_per, size=N_WORLDS)
+        q1_aw, h1_aw = pts_aw * per_aw[:, 0], pts_aw * (per_aw[:, 0] + per_aw[:, 1])
+        q1_hm, h1_hm = pts_hm * per_hm[:, 0], pts_hm * (per_hm[:, 0] + per_hm[:, 1])
+
+        game_period_worlds[m] = {
+            "pts_aw": pts_aw, "pts_hm": pts_hm,
+            "h1_aw": h1_aw, "h1_hm": h1_hm,
+            "q1_aw": q1_aw, "q1_hm": q1_hm,
+        }
+        game_summaries[m] = {
+            "away": aw, "home": hm,
+            "sim_away_mean": round(float(np.mean(pts_aw)), 2),
+            "sim_home_mean": round(float(np.mean(pts_hm)), 2),
+            "sim_total_mean": round(float(np.mean(pts_aw + pts_hm)), 2),
+            "sim_home_spread_mean": round(float(np.mean(pts_hm - pts_aw)), 2),
+            "home_win_prob": round(float(np.mean(pts_hm > pts_aw)), 4),
+            "away_win_prob": round(float(np.mean(pts_aw > pts_hm)), 4),
+            "sim_1h_total_mean": round(float(np.mean(h1_aw + h1_hm)), 2),
+            "sim_1h_home_spread_mean": round(float(np.mean(h1_hm - h1_aw)), 2),
+            "home_1h_win_prob": round(float(np.mean(h1_hm > h1_aw)), 4),
+            "sim_1q_total_mean": round(float(np.mean(q1_aw + q1_hm)), 2),
+            "sim_1q_home_spread_mean": round(float(np.mean(q1_hm - q1_aw)), 2),
+            "home_1q_win_prob": round(float(np.mean(q1_hm > q1_aw)), 4),
+        }
+
+        for tm, team_pts, opp_pts, tm_ctx, tm_j, tm_p2, z_tm, z_opp in (
+            (aw, pts_aw, pts_hm, aw_ctx, aw_j, aw_p2, z_aw, z_hm),
+            (hm, pts_hm, pts_aw, hm_ctx, hm_j, hm_p2, z_hm, z_aw),
+        ):
+            idxs = player_idx_by_team.get(tm, [])
+            if not idxs:
+                continue
+
+            team_tds = np.maximum(0.5, (team_pts - 4.5) / 6.8)
+            pass_share = float(np.clip(
+                0.55 * tm_j["jev_pass_rate"] + 0.45 * tm_ctx["early_down_pass_rate"] + 0.04 * tm_p2["net_pass_efficiency_tilt"],
+                0.44, 0.72,
+            ))
+            script_pass_w = np.clip(pass_share + 0.045 * (z_opp - z_tm), 0.40, 0.76)
+            team_pass_yds = np.clip(218.0 + (team_pts - 22.0) * 5.2 + (script_pass_w - 0.56) * 210.0 + 36.0 * z_tm, 115.0, 445.0)
+            team_rush_yds = np.clip(108.0 + (team_pts - 22.0) * 2.4 - (script_pass_w - 0.56) * 120.0 + 24.0 * z_tm, 42.0, 265.0)
+            team_pass_tds = np.clip(team_tds * script_pass_w * 1.08, 0.4, 5.5)
+            team_rush_tds = np.clip(team_tds * (1.0 - script_pass_w * 0.88), 0.15, 4.0)
+            team_comps = np.clip(team_pass_yds / 10.9, 12.0, 38.0)
+
+            qbs = [i for i in idxs if pool[i]["position"] == "QB"]
+            rbs = [i for i in idxs if pool[i]["position"] == "RB"]
+            wrs_tes = [i for i in idxs if pool[i]["position"] in ("WR", "TE")]
+            dsts = [i for i in idxs if pool[i]["position"] == "DST"]
+
+            def _eb_usage(pl: dict[str, Any]) -> float:
+                gp = max(0, int(pl.get("player_gp") or 0))
+                dk_avg = float(pl["dk_avg_ppg"])
+                pbp_pg = float(pl["pbp_dk_pg"])
+                sal_prior = max(0.0, (float(pl["salary"]) - 3000.0) / 380.0)
+                if gp == 0 and dk_avg <= 0.1:
+                    return 0.08
+                w_pbp = gp / (gp + 4.0)
+                base_prior = 0.78 * dk_avg + 0.22 * sal_prior
+                return max(0.15, w_pbp * pbp_pg + (1.0 - w_pbp) * base_prior)
+
+            rec_candidates = sorted(wrs_tes + rbs[:2], key=lambda i: (-_eb_usage(pool[i]), -pool[i]["salary"]))
+            rec_shares = np.zeros((N_WORLDS, len(rec_candidates)), dtype=np.float64)
+            if rec_candidates:
+                raw_w = np.array([
+                    _eb_usage(pool[i]) * (1.20 if pool[i]["position"] in ("WR", "TE") else 0.24)
+                    for i in rec_candidates
+                ], dtype=np.float64)
+                # Active team Sinkhorn reallocation over top-5 pass catchers ONLY when an injury/Q scratch occurs on a primary pass-catcher
+                scratched_roles = []
+                for ex in tm_ctx["excluded_players"]:
+                    if ex.get("position") in ("WR", "TE") and float(ex.get("dk_avg_ppg", 0)) >= 9.0:
+                        scratched_roles.append("WR2")
+                        break
+                if scratched_roles and len(rec_candidates) >= 5:
+                    base5 = np.array([0.30, 0.22, 0.14, 0.18, 0.16], dtype=np.float64)
+                    # Exclude WR2 slot only by scaling top-4 non-WR2 recipients gently via Sinkhorn conservation
+                    sh5, _ = sinkhorn_reallocate_weights(COST_MATRIX_5X5, base5, [], eps=0.002)
+                    for rank_idx in range(5):
+                        raw_w[rank_idx] *= (sh5[rank_idx] / max(1e-6, base5[rank_idx]))
+
+                q_active = np.ones((N_WORLDS, len(rec_candidates)), dtype=np.float64)
+                for col_j, p_i in enumerate(rec_candidates):
+                    nm_l = pool[p_i]["name"].lower()
+                    if "mike evans" in nm_l and evans_override is not None:
+                        q_active[:, col_j] = float(evans_override)
+                    elif pool[p_i]["status"] == "Q":
+                        q_active[:, col_j] = (rng.random(N_WORLDS) < 0.72).astype(np.float64)
+
+                # Keep Dirichlet concentration proportional to true usage without inflating inactive bench players!
+                alpha_vec = np.maximum(0.02, (raw_w / max(1e-9, raw_w.sum())) * 28.0)
+                dir_draws = rng.gamma(alpha_vec, 1.0, size=(N_WORLDS, len(rec_candidates))) * q_active
+                dir_sums = np.maximum(1e-9, dir_draws.sum(axis=1, keepdims=True))
+                rec_shares = dir_draws / dir_sums
+                res_err = float(np.max(np.abs(rec_shares.sum(axis=1) - 1.0)))
+                max_conservation_residual = max(max_conservation_residual, res_err)
+
+            qbs.sort(key=lambda i: (0 if pool[i]["name"] == tm_ctx["qb1"] else 1, -pool[i]["salary"], -pool[i]["pbp_dk_pg"]))
+            for rank_q, qb_i in enumerate(qbs):
+                is_daniels = "jalon daniels" in pool[qb_i]["name"].lower()
+                is_mayfield = "baker mayfield" in pool[qb_i]["name"].lower()
+                if (mayfield_override == 0.0 and is_mayfield) or (mayfield_override != 0.0 and rank_q > 0):
+                    worlds_dk[:, qb_i] = 0.0
+                    continue
+                if mayfield_override == 0.0 and tm == "TB" and not is_daniels:
+                    worlds_dk[:, qb_i] = 0.0
+                    continue
+                if rank_q == 0 or (mayfield_override == 0.0 and is_daniels):
+                    nm_q = pool[qb_i]["name"].lower()
+                    if any(x in nm_q for x in ("allen", "jayden daniels", "jackson")):
+                        qb_rush_base, qb_rush_sd = 34.0, 16.0
+                    elif any(x in nm_q for x in ("mahomes", "nix", "herbert", "williams", "lawrence", "mayfield", "ward", "mccarthy")):
+                        qb_rush_base, qb_rush_sd = 16.0, 11.0
+                    else:
+                        qb_rush_base, qb_rush_sd = 3.5, 5.5
+                    qb_r_yds = np.clip(qb_rush_base + rng.normal(0.0, qb_rush_sd, size=N_WORLDS), -2.0, 95.0)
+                    qb_r_td = (rng.random(N_WORLDS) < (0.28 if qb_rush_base > 25.0 else (0.12 if qb_rush_base > 10.0 else 0.03))).astype(np.float64)
+                    qb_int = rng.poisson(np.clip(0.55 + tm_j["jev_turnover_rate"] * 8.5, 0.25, 1.45), size=N_WORLDS)
+                    qb_ptd = rng.poisson(np.clip(team_pass_tds, 0.2, 5.5))
+                    qb_pts = (
+                        team_pass_yds * 0.04
+                        + qb_ptd * 4.0
+                        - qb_int * 1.0
+                        + qb_r_yds * 0.1
+                        + qb_r_td * 6.0
+                        + np.where(team_pass_yds >= 300.0, 3.0, 0.0)
+                    )
+                    if pool[qb_i]["status"] == "Q" and mayfield_override is None:
+                        qb_pts = qb_pts * np.where(rng.random(N_WORLDS) < 0.85, 1.0, 0.35)
+                    worlds_dk[:, qb_i] = np.clip(qb_pts, -2.0, 52.0).astype(np.float32)
+                    pass_yds[:, qb_i] = team_pass_yds.astype(np.float32)
+                    pass_tds[:, qb_i] = qb_ptd.astype(np.float32)
+                    ints_arr[:, qb_i] = qb_int.astype(np.float32)
+                    rush_yds[:, qb_i] = qb_r_yds.astype(np.float32)
+
+            rbs.sort(key=lambda i: (-_eb_usage(pool[i]), -pool[i]["salary"]))
+            rb_shares = np.zeros((N_WORLDS, len(rbs)), dtype=np.float64)
+            if rbs:
+                rb_raw = np.array([_eb_usage(pool[i]) for i in rbs], dtype=np.float64)
+                rb_alpha = np.maximum(0.35, (rb_raw / rb_raw.sum()) * 14.0)
+                rb_draws = rng.gamma(rb_alpha, 1.0, size=(N_WORLDS, len(rbs)))
+                rb_shares = rb_draws / np.maximum(1e-9, rb_draws.sum(axis=1, keepdims=True))
+                max_conservation_residual = max(max_conservation_residual, float(np.max(np.abs(rb_shares.sum(axis=1) - 1.0))))
+
+            rec_pts_by_idx: dict[int, np.ndarray] = {}
+            for col_j, p_i in enumerate(rec_candidates):
+                sh = rec_shares[:, col_j]
+                p_ry = team_pass_yds * sh * 0.97
+                p_rc = team_comps * sh
+                p_rtd = rng.poisson(np.clip(team_pass_tds * sh, 0.0, 3.5))
+                rec_yds[:, p_i] = p_ry.astype(np.float32)
+                receptions[:, p_i] = p_rc.astype(np.float32)
+                any_tds[:, p_i] += p_rtd.astype(np.float32)
+                rec_pts_by_idx[p_i] = p_rc * 1.0 + p_ry * 0.1 + p_rtd * 6.0 + np.where(p_ry >= 100.0, 3.0, 0.0)
+
+            for col_r, r_i in enumerate(rbs):
+                sh_r = rb_shares[:, col_r]
+                p_ru = team_rush_yds * sh_r * 0.88
+                p_rutd = rng.poisson(np.clip(team_rush_tds * sh_r, 0.0, 3.0))
+                rush_yds[:, r_i] = p_ru.astype(np.float32)
+                any_tds[:, r_i] += p_rutd.astype(np.float32)
+                rush_pts = p_ru * 0.1 + p_rutd * 6.0 + np.where(p_ru >= 100.0, 3.0, 0.0)
+                worlds_dk[:, r_i] = np.clip(rush_pts + rec_pts_by_idx.get(r_i, 0.0), 0.0, 52.0).astype(np.float32)
+
+            for w_i in wrs_tes:
+                worlds_dk[:, w_i] = np.clip(rec_pts_by_idx.get(w_i, np.zeros(N_WORLDS)), 0.0, 52.0).astype(np.float32)
+
+            for d_i in dsts:
+                pa_pts = np.where(opp_pts < 1, 10.0,
+                         np.where(opp_pts < 7, 7.0,
+                         np.where(opp_pts < 14, 4.0,
+                         np.where(opp_pts < 21, 1.0,
+                         np.where(opp_pts < 28, 0.0,
+                         np.where(opp_pts < 35, -1.0, -4.0))))))
+                opp_j = sp["team_jev_agg"][hm if tm == aw else aw]
+                sacks = rng.poisson(np.clip(2.3 + (tm_j["jev_pressure_noul"] - 0.35) * 3.0, 0.8, 5.5), size=N_WORLDS)
+                tov_d = rng.poisson(np.clip(1.1 + (opp_j["jev_turnover_rate"] - 0.025) * 18.0, 0.4, 3.2), size=N_WORLDS)
+                dst_td = (rng.random(N_WORLDS) < 0.11).astype(np.float64) * 6.0
+                worlds_dk[:, d_i] = np.clip(pa_pts + sacks * 1.0 + tov_d * 2.0 + dst_td, -4.0, 32.0).astype(np.float32)
+
+    player_summaries = []
+    for idx, p in enumerate(pool):
+        w_vec = worlds_dk[:, idx].astype(np.float64)
+        mean_v = float(np.mean(w_vec))
+        med_v = float(np.median(w_vec))
+        sorted_w = np.sort(w_vec)
+        cvar20 = float(np.mean(sorted_w[: max(1, int(0.20 * N_WORLDS))]))
+        sal_k = max(1.0, p["salary"] / 1000.0)
+        boom_thresh = 3.0 * sal_k if p["position"] != "DST" else 12.0
+        player_summaries.append({
+            **{k: p[k] for k in ("dk_id", "name_plus_id", "name", "position", "roster_position", "salary", "team", "opponent", "matchup", "kickoff_utc", "status", "player_gp", "pbp_dk_pg", "dk_avg_ppg")},
+            "sim_mean": round(mean_v, 3),
+            "sim_median": round(med_v, 3),
+            "sim_std": round(float(np.std(w_vec)), 3),
+            "sim_p10": round(float(np.percentile(w_vec, 10)), 3),
+            "sim_p90": round(float(np.percentile(w_vec, 90)), 3),
+            "sim_p99": round(float(np.percentile(w_vec, 99)), 3),
+            "sim_cvar20": round(cvar20, 3),
+            "boom_prob": round(float(np.mean(w_vec >= boom_thresh)), 4),
+            "pts_per_1k": round(mean_v / sal_k, 3),
+        })
+
+    return {
+        "worlds_dk": worlds_dk,
+        "pass_yds": pass_yds,
+        "pass_tds": pass_tds,
+        "ints": ints_arr,
+        "rush_yds": rush_yds,
+        "rec_yds": rec_yds,
+        "receptions": receptions,
+        "any_tds": any_tds,
+        "max_conservation_residual": max_conservation_residual,
+        "game_summaries": game_summaries,
+        "game_period_worlds": game_period_worlds,
+        "player_summaries": player_summaries,
+    }
+
+
+def evaluate_360_stage5_gate(
+    sim: dict[str, Any],
+    pinnacle_360: dict[str, Any],
+    pool: list[dict[str, Any]],
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Compare Pass 3 distributions LAST against Pinnacle 360 markets (Full/1H/1Q/Props)."""
+    assert pinnacle_360.get("used_in_simulation_features") is False
+    idx_by_name = {_norm_player(p["name"]): idx for idx, p in enumerate(pool)}
+    period_verdicts: dict[str, Any] = {}
+    prop_verdicts: list[dict[str, Any]] = []
+
+    for m, pw in sorted(sim["game_period_worlds"].items()):
+        pin_g = (pinnacle_360.get("games") or {}).get(m, {})
+        pin_pers = pin_g.get("periods") or {}
+        m_res: dict[str, Any] = {}
+
+        period_vecs = {
+            "full_game": (pw["pts_aw"], pw["pts_hm"]),
+            "1H": (pw["h1_aw"], pw["h1_hm"]),
+            "1Q": (pw["q1_aw"], pw["q1_hm"]),
+        }
+        for per_name, (aw_v, hm_v) in period_vecs.items():
+            pm = pin_pers.get(per_name) or {}
+            per_out: dict[str, Any] = {}
+            if "moneyline" in pm:
+                ml = pm["moneyline"]
+                fh, fa = ml.get("fair_home_prob"), ml.get("fair_away_prob")
+                mh = float(np.mean(hm_v > aw_v))
+                ma = float(np.mean(aw_v > hm_v))
+                if fh and fa:
+                    edge_h, edge_a = mh - fh, ma - fa
+                    best_edge = max(edge_h, edge_a)
+                    side_pick = f"{m.split('@')[1]} ML" if edge_h >= edge_a else f"{m.split('@')[0]} ML"
+                    qual = best_edge >= 0.045
+                    conf = int(round(np.clip(50.0 + best_edge * 220.0, 40.0, 88.0)))
+                    per_out["moneyline"] = {
+                        "side": side_pick if qual else "PASS",
+                        "model_prob": round(mh if edge_h >= edge_a else ma, 4),
+                        "fair_prob": round(fh if edge_h >= edge_a else fa, 4),
+                        "edge": round(best_edge, 4),
+                        "confidence": f"{conf}/100",
+                        "units": "1.0u" if best_edge >= 0.075 else ("0.5u" if qual else "0.0u"),
+                        "publishAllowed": qual,
+                    }
+            if "spread" in pm:
+                sp = pm["spread"]
+                hl = sp.get("home_line")
+                fh, fa = sp.get("fair_home_cover_prob"), sp.get("fair_away_cover_prob")
+                if hl is not None and fh and fa:
+                    mh = float(np.mean((hm_v - aw_v + float(hl)) > 0))
+                    ma = float(np.mean((aw_v - hm_v - float(hl)) > 0))
+                    edge_h, edge_a = mh - fh, ma - fa
+                    best_edge = max(edge_h, edge_a)
+                    qual = best_edge >= 0.050
+                    conf = int(round(np.clip(50.0 + best_edge * 210.0, 40.0, 86.0)))
+                    per_out["spread"] = {
+                        "side": (f"{m.split('@')[1]} {hl:+g}" if edge_h >= edge_a else f"{m.split('@')[0]} {-float(hl):+g}") if qual else "PASS",
+                        "model_prob": round(mh if edge_h >= edge_a else ma, 4),
+                        "fair_prob": round(fh if edge_h >= edge_a else fa, 4),
+                        "edge": round(best_edge, 4),
+                        "confidence": f"{conf}/100",
+                        "units": "1.0u" if best_edge >= 0.08 else ("0.5u" if qual else "0.0u"),
+                        "publishAllowed": qual,
+                    }
+            if "total" in pm:
+                tot = pm["total"]
+                ln = tot.get("line")
+                fo, fu = tot.get("fair_over_prob"), tot.get("fair_under_prob")
+                if ln is not None and fo and fu:
+                    g_tot = hm_v + aw_v
+                    mo = float(np.mean(g_tot > float(ln)))
+                    mu = float(np.mean(g_tot < float(ln)))
+                    eo, eu = mo - fo, mu - fu
+                    best_edge = max(eo, eu)
+                    qual = best_edge >= 0.050
+                    conf = int(round(np.clip(50.0 + best_edge * 210.0, 40.0, 86.0)))
+                    per_out["total"] = {
+                        "side": (f"OVER {ln}" if eo >= eu else f"UNDER {ln}") if qual else "PASS",
+                        "sim_mean_total": round(float(np.mean(g_tot)), 2),
+                        "market_line": ln,
+                        "edge": round(best_edge, 4),
+                        "confidence": f"{conf}/100",
+                        "units": "1.0u" if best_edge >= 0.08 else ("0.5u" if qual else "0.0u"),
+                        "publishAllowed": qual,
+                    }
+            m_res[per_name] = per_out
+        period_verdicts[m] = m_res
+
+        # Player Props price-check (strict gp >= 3 & abs(edge) >= 0.065 gate)
+        stat_arrays = {
+            "pass_yds": sim["pass_yds"],
+            "pass_tds": sim["pass_tds"],
+            "ints": sim["ints"],
+            "rush_yds": sim["rush_yds"],
+            "rec_yds": sim["rec_yds"],
+            "receptions": sim["receptions"],
+            "anytime_td": sim["any_tds"],
+        }
+        for pp in pin_g.get("player_props") or []:
+            mkt = pp.get("market")
+            if mkt not in stat_arrays or pp.get("line") is None:
+                continue
+            p_idx = idx_by_name.get(_norm_player(pp["player"]))
+            if p_idx is None:
+                continue
+            gp = int(pool[p_idx].get("player_gp") or 0)
+            arr = stat_arrays[mkt][:, p_idx].astype(np.float64)
+            line_v = float(pp["line"])
+            mo = float(np.mean(arr > line_v))
+            mu = float(np.mean(arr < line_v))
+            fo, fu = pp.get("fair_over_prob"), pp.get("fair_under_prob")
+            if not fo or not fu:
+                continue
+            eo, eu = mo - fo, mu - fu
+            best_edge = max(eo, eu)
+            side = "OVER" if eo >= eu else "UNDER"
+            qual = (gp >= 3) and (pool[p_idx]["status"] != "Q") and (best_edge >= 0.085) and (float(np.mean(arr)) > 0.1)
+            conf = int(round(np.clip(50.0 + best_edge * 180.0, 40.0, 84.0)))
+            prop_verdicts.append({
+                "matchup": m,
+                "player": pp["player"],
+                "team": pool[p_idx]["team"],
+                "player_gp": gp,
+                "status": pool[p_idx]["status"],
+                "market": mkt,
+                "line": line_v,
+                "sim_mean": round(float(np.mean(arr)), 2),
+                "recommended": f"{side} {line_v}" if qual else "PASS",
+                "model_prob": round(mo if eo >= eu else mu, 4),
+                "fair_prob": round(fo if eo >= eu else fu, 4),
+                "edge": round(best_edge, 4),
+                "confidence": f"{conf}/100",
+                "units": "0.5u" if qual else "0.0u",
+                "publishAllowed": qual,
+            })
+
+    prop_verdicts.sort(key=lambda x: (-int(x["publishAllowed"]), -x["edge"]))
+    return period_verdicts, prop_verdicts
+
+
+def main() -> int:
+    pkg = json.loads((REPO_ROOT / "data" / "engine" / "nov22_sun_mon_presim_reasoning_package_2026_11_21.json").read_text(encoding="utf-8"))
+    motif = json.loads((REPO_ROOT / "data" / "engine" / "motif_sweep_week11_structured_signals_2026_11_21.json").read_text(encoding="utf-8"))
+    pin360 = json.loads((REPO_ROOT / "data" / "engine" / "nov22_sun_mon_pinnacle_360_pricecheck_2026_11_21.json").read_text(encoding="utf-8"))
+    cmp12 = json.loads((REPO_ROOT / "data" / "engine" / "nov22_sun_mon_jev_pass1_vs_pass2_comparison_2026_11_21.json").read_text(encoding="utf-8"))
+    spine_dir = REPO_ROOT / "data" / "engine" / "jev_spines_nov22_sun_mon"
+
+    spines_by_matchup = {}
+    pass2_by_matchup = {}
+    for g in pkg["games"]:
+        m, aw, hm = g["matchup"], g["away"].lower(), g["home"].lower()
+        spines_by_matchup[m] = json.loads((spine_dir / f"{aw}_{hm}_pass1_jev_spine.json").read_text(encoding="utf-8"))
+        pass2_by_matchup[m] = json.loads((spine_dir / f"{aw}_{hm}_pass2_deepened_jev.json").read_text(encoding="utf-8"))
+
+    print("[PASS 3 JEV] Querying JEV overlays over Motif + Pass 1/2 context across 12 games...", flush=True)
+    pass3_by_matchup: dict[str, dict[str, Any]] = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        futs = {
+            ex.submit(run_pass3_motif_jev_overlay, g, spines_by_matchup[g["matchup"]], pass2_by_matchup[g["matchup"]], motif, spine_dir): g["matchup"]
+            for g in pkg["games"]
+        }
+        for fut in concurrent.futures.as_completed(futs):
+            m = futs[fut]
+            pass3_by_matchup[m] = fut.result()
+
+    print("[PASS 3 SIM] Running 10,000 conserved baseline worlds + Evans/Mayfield counterfactual branches...", flush=True)
+    sim_base = simulate_pass3_worlds(pkg, spines_by_matchup, pass2_by_matchup, pass3_by_matchup, seed=20261123)
+    sim_evans_in = simulate_pass3_worlds(pkg, spines_by_matchup, pass2_by_matchup, pass3_by_matchup, evans_override=1.0, seed=20261124)
+    sim_evans_out = simulate_pass3_worlds(pkg, spines_by_matchup, pass2_by_matchup, pass3_by_matchup, evans_override=0.0, seed=20261125)
+    sim_baker_out = simulate_pass3_worlds(pkg, spines_by_matchup, pass2_by_matchup, pass3_by_matchup, mayfield_override=0.0, seed=20261126)
+
+    assert sim_base["max_conservation_residual"] < 1e-6
+
+    npz_path = REPO_ROOT / "data" / "engine" / "nov22_sun_mon_jev_pass3_worlds_2026_11_21.npz"
+    np.savez_compressed(
+        npz_path,
+        worlds_dk=sim_base["worlds_dk"],
+        worlds_evans_active=sim_evans_in["worlds_dk"],
+        worlds_evans_out=sim_evans_out["worlds_dk"],
+        pass_yds=sim_base["pass_yds"],
+        pass_tds=sim_base["pass_tds"],
+        ints=sim_base["ints"],
+        rush_yds=sim_base["rush_yds"],
+        rec_yds=sim_base["rec_yds"],
+        receptions=sim_base["receptions"],
+        any_tds=sim_base["any_tds"],
+    )
+
+    sum_path = REPO_ROOT / "data" / "engine" / "nov22_sun_mon_jev_pass3_summary_2026_11_21.json"
+    sum_path.write_text(json.dumps({
+        "schema": "gse_nov22_pass3_summary_v1",
+        "generated_at_utc": _utc_now(),
+        "n_worlds": N_WORLDS,
+        "n_players": len(pkg["active_pool"]),
+        "max_conservation_residual": sim_base["max_conservation_residual"],
+        "games": sim_base["game_summaries"],
+        "players_baseline": sim_base["player_summaries"],
+        "players_evans_100pct_active": sim_evans_in["player_summaries"],
+        "players_evans_0pct_out": sim_evans_out["player_summaries"],
+    }, indent=2) + "\n", encoding="utf-8")
+
+    # Sensitivity & Pass 1 -> 2 -> 3 comparison
+    sf_idx = [i for i, p in enumerate(pkg["active_pool"]) if p["team"] == "SF" and p["position"] in ("WR", "TE")]
+    tb_qbs = [i for i, p in enumerate(pkg["active_pool"]) if p["team"] == "TB" and p["position"] == "QB"]
+    comp_out = {
+        "schema": "gse_nov22_pass1_2_3_comparison_v1",
+        "generated_at_utc": _utc_now(),
+        "games": {
+            m: {
+                "pass1_total": cmp12["games_comparison"][m]["pass1_total_mean"],
+                "pass2_total": cmp12["games_comparison"][m]["pass2_total_mean"],
+                "pass3_total": sim_base["game_summaries"][m]["sim_total_mean"],
+                "delta_p2_to_p3": round(sim_base["game_summaries"][m]["sim_total_mean"] - cmp12["games_comparison"][m]["pass2_total_mean"], 2),
+                "pass3_1h_total": sim_base["game_summaries"][m]["sim_1h_total_mean"],
+                "pass3_1q_total": sim_base["game_summaries"][m]["sim_1q_total_mean"],
+                "pass3_spread": sim_base["game_summaries"][m]["sim_home_spread_mean"],
+            }
+            for m in sorted(sim_base["game_summaries"].keys())
+        },
+        "sensitivity_branches": {
+            "min_sf_mike_evans_100_vs_0_pass_catchers": [
+                {
+                    "name": pkg["active_pool"][i]["name"],
+                    "mean_evans_in": sim_evans_in["player_summaries"][i]["sim_mean"],
+                    "mean_evans_out": sim_evans_out["player_summaries"][i]["sim_mean"],
+                    "delta": round(sim_evans_out["player_summaries"][i]["sim_mean"] - sim_evans_in["player_summaries"][i]["sim_mean"], 2),
+                }
+                for i in sf_idx
+            ],
+            "tb_det_baker_out_qb_shift": [
+                {
+                    "name": pkg["active_pool"][i]["name"],
+                    "mean_base": sim_base["player_summaries"][i]["sim_mean"],
+                    "mean_baker_out": sim_baker_out["player_summaries"][i]["sim_mean"],
+                }
+                for i in tb_qbs
+            ],
+        },
+    }
+    (REPO_ROOT / "data" / "engine" / "nov22_sun_mon_pass1_pass2_pass3_comparison_2026_11_21.json").write_text(
+        json.dumps(comp_out, indent=2) + "\n", encoding="utf-8"
+    )
+
+    period_verdicts, prop_verdicts = evaluate_360_stage5_gate(sim_base, pin360, pkg["active_pool"])
+    qual_props = [x for x in prop_verdicts if x["publishAllowed"]]
+    stage5_json = {
+        "schema": "gse_nov22_360_stage5_verdicts_v1",
+        "generated_at_utc": _utc_now(),
+        "used_pinnacle_in_simulation_features": False,
+        "period_verdicts": period_verdicts,
+        "player_props_evaluated": len(prop_verdicts),
+        "player_props_qualified": len(qual_props),
+        "player_prop_verdicts": prop_verdicts,
+    }
+    (REPO_ROOT / "data" / "engine" / "nov22_sun_mon_360_stage5_verdicts_2026_11_21.json").write_text(
+        json.dumps(stage5_json, indent=2) + "\n", encoding="utf-8"
+    )
+
+    # Render private Stage 5 Pinnacle 360 review markdown
+    md = [
+        "# Week 11 (Nov 22-23, 2026) Pass 3 JEV vs. Live Pinnacle 360 Stage 5 Private Review",
+        "",
+        "> **PRIVATE PAYWALLED REVIEW:** Pinnacle prices used STRICTLY LAST (`used_in_simulation_features: false`). Stake units normalized at `1u = $5`.",
+        "",
+        "## 1. Full-Game, 1H & 1Q Conjunction Gate vs. Pinnacle Arcadia",
+        "| Matchup | Full Total (Sim/Mkt) | Full Edge Verdict | 1H Verdict | 1Q Verdict |",
+        "|---|---:|---|---|---|",
+    ]
+    for m, pv in sorted(period_verdicts.items()):
+        fg_t = (pv.get("full_game") or {}).get("total") or {}
+        fg_ml = (pv.get("full_game") or {}).get("moneyline") or {}
+        h1_ml = (pv.get("1H") or {}).get("moneyline") or {}
+        q1_ml = (pv.get("1Q") or {}).get("moneyline") or {}
+        md.append(
+            f"| `{m}` | {fg_t.get('sim_mean_total', '-')} / {fg_t.get('market_line', '-')} "
+            f"| {fg_ml.get('side', 'PASS')} ({fg_ml.get('confidence', '50/100')}, {fg_ml.get('units', '0.0u')}) "
+            f"| {h1_ml.get('side', 'PASS')} ({h1_ml.get('confidence', '50/100')}) "
+            f"| {q1_ml.get('side', 'PASS')} ({q1_ml.get('confidence', '50/100')}) |"
+        )
+    md += [
+        "",
+        f"## 2. Two-Sided Player Props Evaluated (`{len(prop_verdicts)}` matched, `{len(qual_props)}` qualified `gp >= 3`, non-Q)",
+        "| Matchup | Player (GP) | Market | Line | Sim Mean | Verdict | Conf | Units |",
+        "|---|---|---|---:|---:|---|---|---|",
+    ]
+    for pp in prop_verdicts[:25]:
+        md.append(
+            f"| `{pp['matchup']}` | {pp['player']} ({pp['player_gp']}) | {pp['market']} | {pp['line']} | {pp['sim_mean']} | {pp['recommended']} | {pp['confidence']} | {pp['units']} |"
+        )
+    (REPO_ROOT / "docs" / "predictions" / "research" / "2026-11-21" / "nov22-sun-mon-360-pinnacle-stage5-private-review.md").write_text(
+        "\n".join(md) + "\n", encoding="utf-8"
+    )
+
+    print(
+        f"[PASS 3 COMPLETE] max_residual={sim_base['max_conservation_residual']:.2e} "
+        f"| props_matched={len(prop_verdicts)} | props_qualified={len(qual_props)}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

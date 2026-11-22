@@ -229,21 +229,28 @@ def compute_layer1_pbp_usage(repo_root: pathlib.Path) -> dict[str, Any]:
     }
 
 
-def lookup_pbp_player(pbp_usage: dict[str, Any], full_name: str, team: str) -> dict[str, Any] | None:
+def lookup_pbp_player(pbp_usage: dict[str, Any], full_name: str, team: str, dk_avg_ppg: float = 0.0) -> dict[str, Any] | None:
     by_team = pbp_usage["by_team_key"]
     by_name = pbp_usage["by_name"]
     t = normalize_team(team)
     parts = [p for p in full_name.replace(".", " ").replace("'", "").replace("-", " ").split() if p.lower() not in {"jr", "sr", "ii", "iii", "iv", "v"}]
-    candidates = [_norm_player(full_name)]
+    full_k = _norm_player(full_name)
+    candidates = [full_k]
     if len(parts) >= 2:
         candidates.append((parts[0][0] + parts[-1]).lower())
         candidates.append((parts[0][:2] + parts[-1]).lower())
     for c in candidates:
         if f"{c}|{t}" in by_team:
             return by_team[f"{c}|{t}"]
-    for c in candidates:
-        if c in by_name:
-            return by_name[c]
+    # Cross-team fallback only for verified traded veterans or full exact-name matches with active DK avg
+    standing_trades = {"genosmith", "mikeevans", "kennethwalker", "kennethwalkeriii"}
+    if full_k in standing_trades and len(parts) >= 2:
+        init_k = (parts[0][0] + parts[-1]).lower()
+        for c in (full_k, init_k):
+            if c in by_name:
+                return by_name[c]
+    if dk_avg_ppg > 0.0 and full_k in by_name:
+        return by_name[full_k]
     return None
 
 
@@ -395,12 +402,12 @@ def run_all_layers() -> dict[str, Any]:
         elif "OUT" in eff_status:
             eff_status = "OUT"
 
-        pbp_rec = lookup_pbp_player(pbp_usage, nm, tm)
+        dk_avg = float(r.get("AvgPointsPerGame") or 0.0)
+        pbp_rec = lookup_pbp_player(pbp_usage, nm, tm, dk_avg_ppg=dk_avg)
         swp_rec = lookup_player_sweep(sweep_data, nm)
 
         # Build honest Layer 1 per-player usage metrics (true player_gp!)
         player_gp = int(pbp_rec["player_gp"]) if pbp_rec else 0
-        dk_avg = float(r.get("AvgPointsPerGame") or 0.0)
         pbp_dk_pg = float(pbp_rec["dk_pts_per_gp"]) if pbp_rec else dk_avg
 
         # Standing ruling enforcement

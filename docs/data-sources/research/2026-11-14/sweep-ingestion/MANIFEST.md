@@ -1,4 +1,4 @@
-# Sweep ingestion -- MOTIF-SWEEP-INGEST-01
+# Sweep ingestion — MOTIF-SWEEP-INGEST-01
 
 Ordered by Garrett Baxley, 2026-11-14 05:07 CT: put all of the Instagram and X
 sweeps done for sports into the reasoning engine. Executed and verified by
@@ -51,12 +51,12 @@ source_file, source_section). These are feeds for the reasoning layer.
 
 ## Gap audit
 
-1. **IG 2026-11-04 AM -- ~53 inventoried-only posts unrecoverable.** That
+1. **IG 2026-11-04 AM — ~53 inventoried-only posts unrecoverable.** That
    run's raw feed-inventory.md is a header only ("list in browser handoff");
    the handoff never landed and the seen index carries no inventory section
    for the run. The posts exist nowhere on disk. The run's 20 dossiers are
    in the feed. Closing this would need the original browser session, which
-   no longer exists -- recorded as a source loss, not a backlog item.
+   no longer exists — recorded as a source loss, not a backlog item.
 2. **X-200 Round 2 (2026-11-04, 102 posts)** ingested at inventory grade
    from seen-index lines. Their full dossiers live in the X-200 working
    documents under ~/workspace/x-for-you-sweep/, not in report files.
@@ -64,7 +64,7 @@ source_file, source_section). These are feeds for the reasoning layer.
    records have no permalink in any source (the browser exposed none);
    their identity is author + text slug.
 4. **Verdicts kept as printed**, including CONTEXT-ONLY and compound
-   verdicts (e.g. "TEST (EPA rank) / LEARN-ONLY (split)"). Not normalized --
+   verdicts (e.g. "TEST (EPA rank) / LEARN-ONLY (split)"). Not normalized —
    the feed preserves the sweep's own judgment tokens.
 5. **Content is source material, not verified fact.** Player, stat, and
    injury claims were ingested as printed, labeled by source_file, for the
@@ -80,12 +80,17 @@ Local working files: ~/workspace/sweep-ingestion/ (shards, parsers, logs).
 
 ## 2026-11-14 AM X analytics delta
 
-Delta feed: `x-analytics-feed-2026-11-14-am-delta.jsonl`, 7 records converted
-from `x-intel-2026-11-14-09.md` (the ENGINE IDEAS section of the Nov 14 09:08
-CT morning sweep). All 7 records are slug-keyed: the intel file prints no post
-status IDs. One inventoried item was skipped as a duplicate: QB Supporting
-Cast Score (@sfdata9ers), whose slug key `sfdata9ers-qb-supporting-cast-score`
-already exists in `x-analytics-feed.jsonl`. Gaps carried from the run log:
+Delta feed: `x-analytics-feed-2026-11-14-am-delta.jsonl`, 66 records converted
+from `x-intel-2026-11-14-09.md` (the Nov 14 09:08 CT morning sweep: the ENGINE
+IDEAS summary plus the full AGENTS.md section inventory behind it, staged at
+`staging-2026-11-14-09/section-14.md`). The first pass filed 7 grouped records
+from the ENGINE IDEAS bullets; an expansion pass then added 59 records so each
+distinct inventoried item (named metrics, card sets, endpoints, different-angle
+notes, and lane-level items) has its own record. All 66 records are slug-keyed:
+no record uses a post status ID as its key. One inventoried item was skipped
+as a duplicate: QB Supporting Cast Score (@sfdata9ers), whose slug key
+`sfdata9ers-qb-supporting-cast-score` already exists in
+`x-analytics-feed.jsonl`. Gaps carried from the run log:
 FTNData protected (stayed unfollowed and protected); NFLResearcher dark (its
 timeline still does not load); the Dhanani Packers cutup was not retrieved
 (the post exists, Nov 10, out of window; its ID is the only piece still open
@@ -100,7 +105,7 @@ discovery sweep AM run of 2026-11-14 (source report:
 ~/workspace/x-for-you-sweep/reports/2026-11-14-AM.md). Same 16-key schema
 (`motif.sweep_feed.v1`), lane `x-for-you`, run_slot `AM`.
 
-- Records: 116 total -- 26 dossier records (20 dossiers: 9 watchlist covering
+- Records: 116 total — 26 dossier records (20 dossiers: 9 watchlist covering
   15 posts, counting W6's seven matchup cards as one dossier over seven
   posts; 11 feed dossiers) and 90 inventory records.
 - Of the inventory records, 16 are inventoried-only NEW posts with verified
@@ -143,17 +148,534 @@ Gaps named in the report's own gap audit, carried with this delta:
    inventory rows (Schefter, Pelissero); they were ingested as printed, not
    verified.
 
-## 2026-11-14 AM deltas & merged totals
-
-- Delta feed: `ig-for-you-feed-2026-11-14-am-delta.jsonl` (43 records, commit `5c0b6a19f`), merged cleanly into `ig-for-you-feed.jsonl` (2,720 -> 2,763 records).
-- Delta feed: `x-for-you-feed-2026-11-14-am-delta.jsonl` (116 records, commit `54ac21147`), merged cleanly into `x-for-you-feed.jsonl` (5,609 -> 5,725 records).
-- Delta feed: `x-analytics-feed-2026-11-14-am-delta.jsonl` (66 records, commit `6b85d6b27`), merged uniquely by `item_key` into `x-analytics-feed.jsonl` (1615 -> 1681 records).
-- Merged totals on branch: `ig-for-you-feed.jsonl` (2,763) + `x-for-you-feed.jsonl` (5,725) + `x-analytics-feed.jsonl` (1681) = **10,169** unique records.
-
 ## 2026-11-14 PM IG delta
 
-Delta feed: `ig-for-you-feed-2026-11-14-pm-delta.jsonl`, 42 records converted from the Instagram For You PM run of 2026-11-14 (`motif/sweep-ingestion-2026-11-14`). Running feed total with PM deltas appended: 10,211.
+Delta feed: `ig-for-you-feed-2026-11-14-pm-delta.jsonl`, 42 records converted
+from the Instagram For You PM run of 2026-11-14 (source report:
+~/workspace/ig-for-you-sweep/reports/2026-11-14-PM.md). 20 dossier records
+(PM-01 to PM-20) and 22 inventoried-only records; 2 duplicates against the
+base feed and the AM delta were skipped at conversion. All 42 records use
+the same 16-key schema; 0 key collisions with the base feed or the AM delta.
+Running feed total: 10,211 records (9,944 base + 43 IG AM + 116 X For You AM
++ 66 X analytics AM + 42 IG PM). Gap carried from the run's own audit: the
+PM-01 dossier (the five-repo video-clipping stack: WhisperX, PySceneDetect,
+Auto-Editor, Remotion, FFmpeg) is missing verified license and star/commit
+detail for its repos because the run's GitHub API check did not return
+before filing; the fallback recorded in the report is a direct LICENSE read
+per repo before any Remotion test. Poster numbers in the delta are claims
+as printed, not verified facts.
 
 ## 2026-11-14 PM X delta
 
-Delta feed: `x-for-you-feed-2026-11-14-pm-delta.jsonl`, 113 records converted from the X For You PM run of 2026-11-14 (`motif/sweep-ingestion-2026-11-14`). Running feed total with PM deltas appended: 10,324.
+Delta feed: `x-for-you-feed-2026-11-14-pm-delta.jsonl`, 113 records converted
+from the X For You PM run of 2026-11-14 (source report:
+~/workspace/x-for-you-sweep/reports/2026-11-14-PM.md). 22 dossier records and
+91 inventoried-only records (27 with verified status IDs, 59 NO-ID rows
+slug-keyed, 5 TRADING-SKIP rows kept per the AM pattern). 5 duplicates
+against the base feed and the AM delta were skipped at conversion, and 5
+NO-ID rows were skipped because their generic keys already exist in the AM
+delta. Running feed total: 10,324 records (9,944 base + 43 IG AM + 116 X For
+You AM + 66 X analytics AM + 42 IG PM + 113 X For You PM). Gaps carried from
+the run's own audit: 68 feed rows were inventoried without status IDs in the
+run itself (59 of them are slug-keyed here); chart-locked values stay
+UNVERIFIED as printed. Poster numbers in the delta are claims as printed,
+not verified facts.
+
+## 2026-11-15 AM deltas (three lanes)
+
+IG For You AM delta: `ig-for-you-feed-2026-11-15-am-delta.jsonl`, 44 records
+(20 dossier, 24 inventoried) from ~/workspace/ig-for-you-sweep/reports/
+2026-11-15-AM.md; 0 duplicates skipped at conversion.
+
+X For You AM delta: `x-for-you-feed-2026-11-15-am-delta.jsonl`, 122 records
+(45 dossier, 77 inventoried) from ~/workspace/x-for-you-sweep/reports/
+2026-11-15-AM.md; 1 duplicate and 3 NO-ID rows skipped at conversion. Gap
+carried from the run's own audit: 72 organic feed rows were inventoried
+without status IDs (the feed route's known capture loss); the slug-keyed
+records here carry their payloads as printed.
+
+X analytics AM delta: `x-analytics-feed-2026-11-15-am-delta.jsonl`, 63
+records converted from x-intel-2026-11-15-09.md plus the staged section-15
+inventory; 0 duplicates skipped. Note: the sweep's own push of the Nov 15
+AGENTS.md section and its 44 CSVs to Beexly/Sports main was stopped by a
+GitHub API rate limit (HTTP 403) on the worker's attempt; the staged files
+remain in the sweep goal's hidden_files staging directory and the next run
+is instructed to land them first. This delta was converted from the local
+staged copies, so the engine feed does not wait on that push.
+
+Running feed total: 10,553 records (10,324 through 2026-11-14 PM + 44 IG AM
++ 122 X For You AM + 63 X analytics AM). Poster numbers in the deltas are
+claims as printed, not verified facts.
+
+## 2026-11-15 PM delta (Instagram lane; other PM lanes pending)
+
+IG For You PM delta: `delta-2026-11-15-ig-pm.jsonl`, 44 records
+(20 dossier, 24 inventoried) from ~/workspace/ig-for-you-sweep/reports/
+2026-11-15-PM.md; counts verified against the report on 2026-11-16
+(~02:05 UTC) by the proactivity research run. Headline dossier:
+TradingAgents (TauricResearch/TradingAgents, 122,726 stars, Apache-2.0;
+the post's "MIT" label is wrong), filed TEST as a fleet
+architecture / transcript-audit specimen.
+
+Status correction carried with this delta: the inventoried Oracle Cloud
+Always Free item (INV-20) is verified as an offer, but Garrett ruled
+Oracle out on 2026-10-16 (his earlier account was closed after sitting
+idle; "dont worry about that"). It must NOT be carried in the feed as a
+live TEST or claim recommendation; its status is closed-by-Garrett's-
+ruling. Everything else in the delta stands as printed.
+
+Running feed total: 10,597 records (10,553 through 2026-11-15 AM + 44 IG
+PM). X For You PM and X analytics PM deltas for 2026-11-15 had not
+landed in this directory at verification time.
+
+Landing confirmation (Motif, 2026-11-15 evening): the delta was
+Motif-verified (44 records, 16-key schema exact, 0 collisions against
+base plus prior deltas, no em/en dashes) and appended to
+ig-for-you-feed.jsonl; the feed was pushed to this branch (commit
+f897381) and the remote size read back at 1,952,453 bytes, matching the
+local file byte-for-byte. The Oracle record (item_key DfwXBcUND-Q)
+carries verdict CLOSED in the feed itself, with the status correction
+appended to its summary, per the ruling above.
+
+## 2026-11-15 PM delta (X For You lane; X analytics PM pending)
+
+X For You PM delta: `delta-2026-11-15-x-pm.jsonl`, 155 records
+(53 dossier posts across 20 dossiers, 38 inventoried with verified
+status IDs, 64 NO-ID slug-keyed feed-inventory rows; 3 NO-ID rows
+skipped on slug collisions, 20 ads and 1 trading-skip excluded) from
+~/workspace/x-for-you-sweep/reports/2026-11-15-PM.md. Motif-verified:
+every line parses, 16-key schema exact, 0 collisions against base plus
+prior deltas, no em/en dashes, 170,478 bytes. Appended to
+x-for-you-feed.jsonl (now 5,764 records, 4,159,791 bytes).
+
+Running feed total: 10,752 records (10,597 through 2026-11-15 IG PM +
+155 X For You PM). X analytics PM delta for 2026-11-15 converts when
+that run completes. Poster numbers in the deltas are claims as printed,
+not verified facts.
+
+## 2026-11-16 AM deltas (IG For You + X For You lanes)
+
+IG For You AM delta: `delta-2026-11-16-ig-am.jsonl`, 45 records
+(20 dossiered posts plus inventoried items with codes; 2 duplicates
+skipped against the feed, 9 slug-keyed) from
+~/workspace/ig-for-you-sweep/reports/2026-11-16-AM.md. The run's own
+gap audit records 9 NOCODE feed positions lost when the browser tab
+failed mid-run; those items are not in the feed. Motif-verified: every
+line parses, 16-key schema exact, 0 collisions against the feed, no
+em/en dashes, 38,492 bytes. Appended to ig-for-you-feed.jsonl (now
+2,809 records, 1,990,945 bytes).
+
+X For You AM delta: `delta-2026-11-16-x-am.jsonl`, 151 records
+(48 dossier posts with verified status IDs across 20 dossiers, plus
+inventoried items; 74 NO-ID slug-keyed, 1 NO-ID row skipped on a slug
+collision, 0 duplicates) from
+~/workspace/x-for-you-sweep/reports/2026-11-16-AM.md. The report's gap
+audit records 77 organic feed rows inventoried without status IDs (the
+known feed-route loss). Motif-verified: every line parses, 16-key
+schema exact, 0 collisions against the feed, no em/en dashes, 159,214
+bytes. Appended to x-for-you-feed.jsonl (now 5,915 records, 4,319,005
+bytes).
+
+Running feed total: 10,948 records. Still pending: 2026-11-15 X
+analytics PM delta and the 2026-11-16 analytics AM section (the Nov 16
+AM analytics run returned Lane A only; lanes B and C were still
+pending at filing, so no section was staged for that date yet). The
+Nov 15 analytics section plus its 44 CSVs did land on Sports main
+(commit 7305b78, per the analytics worker's Nov 16 report).
+
+## 2026-11-16 PM delta (IG For You lane)
+
+IG For You PM delta: `delta-2026-11-16-ig-pm.jsonl`, 46 records
+(20 dossier + 26 inventoried, every post with a shortcode, 0 slug-keyed,
+0 duplicates, 0 collisions) from
+~/workspace/ig-for-you-sweep/reports/2026-11-16-PM.md. The run saw 60
+feed positions (13 ads + 1 sponsored partnership excluded, 46 organic
+NEW). Strongest find: Capri Desktop (mochiiwuff/capri-desktop), a
+desktop companion that narrates Claude Code, Codex, and Antigravity
+sessions via hooks, verdict TEST; license is Other/NOASSERTION on the
+repo with secondary sources citing PolyForm Noncommercial 1.0.0.
+Motif-verified: every line parses, 16-key schema exact, 0 collisions
+against the feed, no em/en dashes, 41,175 bytes. Appended to
+ig-for-you-feed.jsonl (now 2,855 records, 2,032,120 bytes).
+
+Running feed total: 10,994 records. Still pending: 2026-11-15 X
+analytics PM delta and the 2026-11-16 analytics AM section (Lane A
+only at last check).
+
+## 2026-11-16 PM delta (X For You lane)
+
+X For You PM delta: `delta-2026-11-16-x-pm.jsonl`, 158 records
+(60 dossier posts with verified status IDs across 20 dossiers, 30
+inventoried with verified status IDs, 68 NO-ID slug-keyed; 0
+duplicates, 0 collisions) from
+~/workspace/x-for-you-sweep/reports/2026-11-16-PM.md. The run found
+90 unique NEW with verified IDs (79 watchlist + 11 feed); 70 NO-ID
+feed rows reconcile as the 68 slug records plus 2 trading-skip rows
+excluded by convention, and 19 ad rows were excluded. One report
+typo noted: the gap audit says 31 inventoried-only with IDs, but the
+count proof and Appendix A both list 30, and 60 + 30 = the verified
+90 NEW total. Strongest finds: MVP zone screen thresholds (TEST),
+PattonAnalytics target concentration and XPass volatility (TEST),
+the sfdata9ers bundle (TEST). Motif-verified: every line parses,
+16-key schema exact, 0 collisions against the feed, no em/en dashes,
+164,992 bytes. Appended to x-for-you-feed.jsonl (now 6,073 records,
+4,483,997 bytes).
+
+Running feed total: 11,152 records. Still pending: 2026-11-15 X
+analytics PM delta and the 2026-11-16 analytics AM section (Lane A
+only at last check).
+
+## Delta 2026-11-17 IG AM (landed 2026-11-17)
+
+Source: ~/workspace/ig-for-you-sweep/reports/2026-11-17-AM.md. 49 records
+(21 dossier + 28 inventoried), 0 duplicates skipped, 0 slug-keyed (all 49
+posts carried shortcodes), 41,772 bytes appended. One intra-report
+duplicate collapsed by the converter (Rescript Df2LhDgAB7R appeared in both
+the inventoried list and the spotlight dossier; kept as one dossier
+record). Verdicts as printed: 40 CONTEXT-ONLY, 8 LEARN-ONLY, 1 TEST
+(Rescript, wassgha/rescript, PolyForm Noncommercial 1.0.0 license trap
+noted in the dossier). Run counts: 63 feed positions = 14 ads excluded +
+49 organic, all NEW, 0 duplicates against the seen index. IG feed now
+2,904 records. Running feed total: 11,201 records.
+
+## Delta 2026-11-17 X AM (landed 2026-11-17)
+
+Source: ~/workspace/x-for-you-sweep/reports/2026-11-17-AM.md. 148 records
+(51 dossier posts across 20 dossiers + 28 inventoried with status IDs +
+69 NO-ID slug-keyed), 0 duplicates, 6 NO-ID rows skipped on slug
+collisions, 162,462 bytes appended. Reconciliation: 79 unique NEW with
+IDs = 51 dossier + 28 inventoried; 76 NO-ID feed lines = 69 slug records
++ 6 collision skips + 1 trading-skip excluded; 15 ad rows excluded.
+X feed now 6,221 records. Running feed total: 11,349 records.
+
+## Delta 2026-11-16 + 2026-11-17 X analytics catch-up (landed 2026-11-17)
+
+Source: x-intel-2026-11-17-09.md (the 48-hour catch-up run that resolved
+the incomplete 2026-11-16 sweep) plus its staged section-16.md and
+section-17.md, used to assign each item to its sweep day and recover
+status IDs. 170 records (55 dated 2026-11-16, 115 dated 2026-11-17),
+118 keyed by X status ID, 52 slug-keyed, 0 duplicates, 0 collisions,
+168,647 bytes appended to x-analytics-feed.jsonl (now 1,785 records).
+Two items excluded under the zero sportsbook rule (a Kalshi season-odds
+table and a matchup card whose printed header is betting lines; the
+same matchup's stat-only recap cards were included). Verdict
+INVENTORIED throughout, per the neutral inventory standard. Running
+feed total: 11,519 records.
+
+Path note (found 2026-11-17, no data lost): the base x-analytics feed
+lives at the pre-rebucket path docs/research/2026-11-14/sweep-ingestion/
+x-analytics-feed.jsonl (1,161,563 bytes before this append, byte match
+with the local base), while the IG and X feeds and this MANIFEST live
+under docs/data-sources/research/2026-11-14/sweep-ingestion/. The
+2026-11-14 and 2026-11-15 analytics deltas remain standalone files in
+the new-path directory; their records are part of the corpus totals.
+
+## Delta 2026-11-17 X For You PM (landed 2026-11-17)
+
+Source: ~/workspace/x-for-you-sweep/reports/2026-11-17-PM.md. Sweep:
+100 feed rows (80 organic, 20 ads, 2 trading-skip) plus 118 watchlist
+pulls; 85 unique NEW with verified IDs (76 watchlist + 9 feed); 20
+dossiers covering 34 posts; seen index 6,327 to 6,488. Delta: 152
+records (34 dossier + 49 inventoried with IDs + 69 NO-ID slug-keyed),
+0 duplicates, 0 collisions, 0 slug-collision skips, 140,468 bytes
+appended to x-for-you-feed.jsonl (now 6,373 records). Four items
+excluded under the zero sportsbook rule (two inventoried picks posts
+carrying odds/stakes, a picks promo, and a devig results post).
+Reconciliation: 85 NEW with IDs = 34 dossier + 51 inventoried, minus
+2 excluded = 83 landed with IDs; 73 NO-ID feed lines minus 2 excluded
+= 69 slug records (2 trading-skip ad rows were never candidates).
+Strongest finds: PattonAnalytics Substack game-script QB efficiency
+piece (TEST); WalrusQuant/sports-leader-mcp, MIT verified, 43 tools,
+30 leagues (TEST). Running feed total: 11,671 records.
+
+## Delta 2026-11-17 IG For You PM (landed 2026-11-18)
+
+Source: ~/workspace/ig-for-you-sweep/reports/2026-11-17-PM.md. Sweep:
+63 feed positions = 13 ads + 3 paid partnerships (both excluded) +
+47 organic, all 47 NEW with shortcodes, 0 duplicates, 0 NOCODE loss;
+20 dossiers + 27 inventoried-only. Delta: 47 records (20 dossier +
+27 inventoried), 0 duplicates, 0 collisions, 0 slug-keyed, 41,281
+bytes appended to ig-for-you-feed.jsonl (now 2,951 records). The
+run's three substance-carrying ads (Aikido Security free plan,
+Runway inside ChatGPT, Gemini 4 inside Antigravity) were dossiered
+in the report but stay out of the feed per the ads exclusion; the
+organic feed's tool/repo yield was zero for the second straight run,
+a pattern the report's synthesis names. Media gaps carried from the
+report: post-page video black on 24 of 47 posts; carousel slides
+unread at positions 44, 47, 51. Running feed total: 11,718 records.
+
+## Delta 2026-11-18 IG For You AM (landed 2026-11-18)
+
+Source: ~/workspace/ig-for-you-sweep/reports/2026-11-18-AM.md. Sweep:
+60 feed positions = 13 ads + 1 partnership (excluded) + 46 organic;
+45 NEW organic, 1 duplicate skipped; 20 dossiers + 25 inventoried-
+only, all with shortcodes, no NOCODE loss. Delta: 45 records
+(20 dossier + 25 inventoried), 0 duplicates, 0 collisions,
+0 slug-keyed, 48,050 bytes appended to ig-for-you-feed.jsonl (now
+2,996 records). Strongest finds: AG-UI protocol (TEST), Java4Shell
+CVE-2026-114938 patch check (TEST), Higgsfield Short Drama Studio
+inside Claude (TEST). Running feed total: 11,763 records.
+
+## Delta 2026-11-18 X analytics AM (landed 2026-11-18)
+
+Source: x-intel-2026-11-18-09.md (run log: run-log-2026-11-18-09.md).
+The sweep itself pushed Sports main commit c06a813 (AGENTS.md
+2026-11-18 section + 85 CSVs in docs/research/2026-11-18/full-
+tables/); final watermark 2123070718476750961. Delta: 164 records
+(154 ID-keyed + 10 slug-keyed), 16 duplicates skipped (all cross-
+lane, already in the X For You feed), 3 slug-collision skips
+(@FTNData, @NFLResearcher, @NerdingonNFL account-state slugs,
+unchanged from 2026-11-17), 4 sportsbook items excluded, 161,233
+bytes appended to x-analytics-feed.jsonl (now 1,949 records). New
+inventory of note: QB Turnover Rate with printed definition
+(sfdata9ers), PROE and ARBY (MagicSportsGuy / StatRankings),
+QB Aggressiveness and CPOE tables (GridironInfo_), efficiency by
+expected pass rate (PattonAnalytics), Dynatyze WAR, PFF Accuracy
+Tracker, plus endpoints for nflmcp, csv_enjoyer, PigskinLab,
+SH8Model, sharpshotcalc. Running feed total: 11,927 records.
+Path note stands: this feed lives at the pre-rebucket path below.
+
+## Delta 2026-11-18 IG For You PM (landed 2026-11-18)
+
+Source: ~/workspace/ig-for-you-sweep/reports/2026-11-18-PM.md.
+Sweep shortfall, recorded in the report's gap audit: 63 feed
+positions inventoried; 19 coded NEW posts dossiered (4 feed-
+verified + 1 reload-only + 14 by-catch); 44 positions inventoried-
+only with NO shortcode - the feed view did not expose shortcodes
+and the recovery pass came too late for high-volume accounts.
+Those 44 are a named source loss, not backlog (same failure mode
+as the 2026-11-16 AM run's 9 NOCODE positions). Delta: 19 records,
+all dossier-grade and shortcode-keyed, 0 duplicates, 0 collisions,
+30,866 bytes appended to ig-for-you-feed.jsonl (now 3,015
+records). Strongest finds: Gemini 4 Neon reel (Df5nhTRRFbK),
+EvolvingInfra, Agent Substrate runtime, RustingStrata engine,
+QR Snip extension. Running feed total: 11,946 records.
+
+## Delta 2026-11-18 X For You AM (landed 2026-11-18)
+
+Source: ~/workspace/x-for-you-sweep/reports/2026-11-18-AM.md.
+Delta: 137 records (31 dossier + 31 inventoried with IDs + 75
+NO-ID slug-keyed), 4 duplicates skipped, 1 slug-collision skip,
+4 sportsbook/trading items excluded, 130,560 bytes appended to
+x-for-you-feed.jsonl (now 6,510 records). Running feed total:
+12,083 records.
+
+## Delta 2026-11-18 X For You PM (landed 2026-11-18)
+
+Source: ~/workspace/x-for-you-sweep/reports/2026-11-18-PM.md.
+Sweep: feed route 80 organic + 20 ads inventoried, 2 trading-bot
+rows excluded; watchlist 15 accounts (79 NEW + 38 SEEN); deduped
+to 87 unique NEW with verified IDs; 71 feed rows inventoried
+without status IDs (named loss). Delta: 156 records (39 dossier +
+48 inventoried with IDs + 69 NO-ID slug-keyed), 0 duplicates,
+0 slug-collision skips, 2 sportsbook/trading items excluded,
+162,871 bytes appended to x-for-you-feed.jsonl (now 6,666
+records). Key finds: W1 Timo Riske / SumerSports frame-level
+threat study; F2 repo set with corrected stars and licenses
+(Screenpipe not OSI, Chatterbox retired); F8 CS329Z lectures
+verified; the W5/W7/W8/W9 pressure stack. Running feed total:
+12,239 records. All 2026-11-18 runs are now ingested (IG AM,
+analytics AM, IG PM, X AM, X PM).
+
+## Delta 2026-11-19 IG For You AM (landed 2026-11-19)
+
+Source: ~/workspace/ig-for-you-sweep/reports/2026-11-19-AM.md.
+Sweep: 57 feed positions (12 ads excluded, 45 organic, all 45
+coded, 0 NOCODE); 44 NEW after dedupe (1 duplicate skipped:
+@samanthashlleyyy Df5xpgLoJO_, already seen 2026-11-18 PM).
+Delta file delta-2026-11-19-ig-am.jsonl: 44 records (20 dossier +
+24 inventoried-only), all shortcode-keyed, 0 slug-keyed, 0
+collisions against base feeds and all prior deltas, 36,680 bytes.
+Strongest find: dots.ocr (rednote-hilab/dots.ocr, MIT, 1.7B
+open-source document parser with LaTeX formula extraction,
+primary source verified, TEST) for the book-scanning, MarkItDown,
+and Firecrawl v2 lanes. Also: Muse Try On launch announcement
+(@alexandr, Meta, LEARN-ONLY, maps to the style_tryon lane) and
+jiangshan-map interactive China atlas (DeanChensj/jiangshan-map,
+GPL-3.0, design-pattern reference). Running corpus total: 12,283
+records.
+
+## Delta 2026-11-19 X For You AM (landed 2026-11-19)
+
+Source: ~/workspace/x-for-you-sweep/reports/2026-11-19-AM.md.
+Sweep: 60 unique NEW posts with verified IDs (52 watchlist +
+9 feed - 1 overlap); 20 dossiers covering 25 posts; 35
+inventoried-only with IDs; 119 NO-ID feed rows in the seen index
+(43 pass 1 + 76 pass 2); 1 trading-bot post skipped; 1 health
+item recorded. Delta file delta-2026-11-19-x-am.jsonl: 178
+records (25 dossier + 35 inventoried with IDs + 118 NO-ID
+slug-keyed), 0 duplicates, 0 slug-collision skips, 1 sportsbook
+item excluded, 173,484 bytes. Key finds: F7 defense influence
+on time to throw (Jaguars -0.17s), W4 Flores Paradox scheme,
+W13 Watt sack-pressure persistence, F2 interior defensive line
+production grading, F4 linebacker contact rate vs alignment.
+Running corpus total: 12,461 records.
+
+## Delta 2026-11-19 IG For You PM (landed 2026-11-19)
+
+Source: ~/workspace/ig-for-you-sweep/reports/2026-11-19-PM.md.
+Sweep: 60 feed positions (11 ads excluded, 49 organic); 48 NEW
+after dedupe (1 duplicate skipped at collection); 0 NOCODE.
+Delta file delta-2026-11-19-ig-pm.jsonl: 48 records (20 dossier +
+28 inventoried-only), all shortcode-keyed, 0 duplicates,
+0 collisions, 41,646 bytes. Strongest items: Higgsfield Black
+Friday pricing post (UNVERIFIED claim; deadline unsettled between
+Nov 20 countdown and Nov 30 per trackers), Anthropic IPO debut
+(verified via WSJ/AP/Reuters wires), JPMorgan vendor cyberattack
+(verified via bank statement and coverage). Running corpus total:
+12,509 records. All 2026-11-19 runs ingested so far: IG AM,
+X AM, IG PM. The 2026-11-19 X analytics AM run is incomplete
+(Lane B browser result not received; staging holds Lane A and
+Lane C raw files only, nothing published) and remains pending.
+
+## Delta 2026-11-19 X For You PM (landed 2026-11-19)
+
+Source: ~/workspace/x-for-you-sweep/reports/2026-11-19-PM.md.
+Sweep: 77 unique NEW with verified IDs (70 watchlist + 9 feed,
+2 overlap removed); 20 dossiers covering 39 posts; 38
+inventoried-only with IDs; 72 feed rows inventoried without
+status IDs (named loss in the report gap audit).
+Delta file delta-2026-11-19-x-pm.jsonl: 148 records (39 dossier
++ 109 inventoried; 77 ID-keyed + 71 slug-keyed), 1 duplicate
+skipped, 0 collisions, 164,605 bytes. Strongest items:
+@sfdata9ers defensive EPA/play by quarter table, QB EPA pre/post
+INT extremes, @SumerSports live NFL charting free-first-game,
+@StatsHubCom MCP server (soccer-only). Running corpus total:
+12,657 records. All 2026-11-19 runs are now ingested except the
+X analytics AM run, which is incomplete (Lane B browser result
+not received; Lane A and Lane C staging saved, nothing
+published) and remains pending.
+
+## Delta 2026-11-20 IG For You AM (landed 2026-11-20)
+
+Source: ~/workspace/ig-for-you-sweep/reports/2026-11-20-AM.md.
+Sweep: 63 positions (50 organic + 13 ads excluded); 48 NEW
+organic (2 duplicates skipped at collection); 0 NOCODE.
+Delta file delta-2026-11-20-ig-am.jsonl: 48 records (20 dossier
++ 28 inventoried-only), all shortcode-keyed, 0 duplicates,
+0 collisions, 46,682 bytes. Strongest items: Marimba
+(charcot.ai) open-source typed-decision speech model (arXiv
+2611.18330, Apache-2.0; post misstates the backbone, paper uses
+Qwen3-ASR 0.6B), banks vs AI-agent liability terms shift
+(verified via TechCrunch; Family Shield relevance). Running
+corpus total: 12,705 records.
+
+## Delta 2026-11-20 X analytics AM (landed 2026-11-20)
+
+Source: ~/workspace/goals/gse-advanced-metrics-benchmark-sweep/
+hidden_files/staging-2026-11-20-09/section-20.md (the 2026-11-20
+AGENTS.md inventory section; the run covered a 48-hour window,
+2026-11-19 09:08 to 2026-11-20 09:08 CT, Sports commit 07d1d44,
+watermark 2123070718476750961 to 2123793594863734876).
+Delta file delta-2026-11-20-x-analytics-am.jsonl: 160 records
+(18 dossier + 142 inventoried; 14 ID-keyed + 146 slug-keyed),
+18 duplicates skipped, 0 collisions, 138,543 bytes. Material
+items: Ihartitz Mismatch Manifesto (TruMedia), sfdata tables
+(10+ yard rush, points off turnovers, batted passes, defensive
+EPA by quarter), SumerSports Stroud pressure EPA card,
+benbbaldwin 2nd-and-10 run rates. Running corpus total: 12,865
+records. The 2026-11-19 analytics delta (same catch-up run,
+section-19.md) is being converted and lands separately.
+
+## Delta 2026-11-20 X For You AM (landed 2026-11-20)
+
+Source: ~/workspace/x-for-you-sweep/reports/2026-11-20-AM.md.
+Sweep: 60 unique NEW with verified IDs (51 watchlist + 9 feed);
+29 posts fully dissected in 11 dossiers; 100 feed rows
+inventoried, 73 without status IDs (browser limitation, named
+in the report gap audit).
+Delta file delta-2026-11-20-x-am.jsonl: 121 records (28 dossier
++ 93 inventoried; 54 ID-keyed + 67 slug-keyed), 13 duplicates
+skipped, 0 collisions, 129,664 bytes. Running corpus total:
+12,986 records.
+
+## Delta 2026-11-19 X analytics AM (landed 2026-11-20)
+
+Source: ~/workspace/goals/gse-advanced-metrics-benchmark-sweep/
+hidden_files/staging-2026-11-20-09/section-19.md (the 2026-11-19
+AGENTS.md inventory section). The original 2026-11-19 AM run was
+incomplete (Lane B never arrived); the 2026-11-20 catch-up run
+completed the 48-hour window and published both days (Sports
+commit 07d1d44), which unblocked this delta.
+Delta file delta-2026-11-19-x-analytics-am.jsonl: 160 records
+(63 dossier + 97 inventoried; 115 ID-keyed + 45 slug-keyed),
+31 duplicates skipped, 0 collisions, 164,764 bytes. Material
+items: RyanPaganetti Morgan Moses stance tell, benbbaldwin
+Adjusted EPA plus PFF Grade Blend (36-QB table), Patton and
+StatRankings Play Caller Tendencies, RoundtableSN 32-team
+defensive tables, tejfbanalytics Mahomes deep-throw CPOE by
+receiver. Running corpus total: 13,146 records.
+
+## Delta 2026-11-20 IG PM (landed 2026-11-20)
+
+Source: ~/workspace/ig-for-you-sweep/reports/2026-11-20-PM.md.
+66 feed positions (52 organic + 14 ads); 52/52 organic NEW,
+0 duplicates skipped, 32 inventoried-only items all saved with
+codes (no inventory loss). Delta file
+delta-2026-11-20-ig-pm.jsonl: 52 records (20 dossier + 32
+inventoried; all 52 shortcode-keyed, 0 slug-keyed), 0 collisions,
+45,304 bytes after lane/source_file normalization to the
+corpus convention (lane ig-for-you, source_file basename).
+Verdicts: CONTEXT-ONLY 42, LEARN-ONLY 9, WATCH 1.
+Material items: Tufazip v2 compression benchmark (enwik9,
+0.843 bits/byte, rank 13), NASDAQ -5.28 percent session verified
+across outlets, Higgsfield Black Friday discount verified to
+Nov 30 (bundle claim unverified), fal.ai ad (1,500+ models plus
+MCP server, no free tier). Running corpus total: 13,198 records.
+
+## Delta 2026-11-20 X PM (landed 2026-11-20)
+
+Source: ~/workspace/x-for-you-sweep/reports/2026-11-20-PM.md.
+60 unique NEW posts with status IDs (51 watchlist + 9 feed),
+20 dossiers covering 37 posts. Delta file
+delta-2026-11-20-x-pm.jsonl: 120 records (37 dossier + 83
+inventoried; 59 ID-keyed + 61 slug-keyed NO-ID feed rows),
+1 duplicate skipped, 8 further items skipped with reasons in
+the report (4 text-matches to dossiered watchlist posts,
+2 SEEN in AM, 1 quoted-original counted once, 2 sportsbook
+exclusions plus 1 sportsbook promo among inventoried),
+126,297 bytes. Verdicts: TEST 8, ADOPT 1, LEARN-ONLY 26,
+WATCH 1, CONTEXT-ONLY 1, INVENTORIED 83. Material items:
+RoundtableSN personnel-adjusted defensive EPA table,
+abhigyanbuilds 7-repo AI curriculum, sfdata9ers and
+RoundtableSN EPA tables. Running corpus total: 13,318 records.
+
+## Delta 2026-11-21 X Analytics AM (landed 2026-11-21)
+
+Source: AGENTS.md section 21 (staging section-21.md in the
+gse-advanced-metrics-benchmark-sweep goal), from the Nov 21 AM
+run: about 215 posts after watermark 2123793594863734876
+through 9:08 AM CT Nov 21, across 21 accounts; new watermark
+2124155913757978954. Delta file
+delta-2026-11-21-x-analytics-am.jsonl: 70 records (6 dossier +
+64 inventoried; 20 ID-keyed + 50 slug-keyed), all verdicts
+INVENTORIED (analytics lane is neutral inventory), 60,468
+bytes. Duplicates skipped: 9, all already recorded in the
+x-for-you lane Nov 20 deltas. Skipped with reasons: GridironInfo_
+sacks and interceptions odds, FantasyPtsData favorites and
+Allen line notes, PFF betting links (the rest of the PFF bullet
+converted as a coverage record), one out-of-window matchup
+card. Section split: genuinely new 8, different-angle 13,
+keyword searches 6, per-account inventory 43. Material items:
+hawkblogger Badass Rating (formula printed), SumerSight From
+Pressure to Sack family, sfdata9ers ball placement set,
+Dynatyze Playoff SOS Weeks 15-17 by position with public
+endpoint, RoundtableSN turnover-worthy throw rate. Running
+corpus total: 13,388 records.
+
+## Delta 2026-11-21 X AM (landed 2026-11-21)
+
+Source: ~/workspace/x-for-you-sweep/reports/2026-11-21-AM.md.
+100 feed rows collected (81 organic + 19 ads, 0 trading-bot
+skips) plus 117 watchlist posts (25 NEW, 92 SEEN); 35 unique
+NEW posts with status IDs; seen index 7,429 to 7,538. Delta
+file delta-2026-11-21-x-am.jsonl: 41 records (28 dossier-post
+records covering all 20 dossiers + 13 inventoried; 36 ID-keyed
++ 5 slug-keyed), 0 duplicates, 70,638 bytes. Verdicts:
+TEST 9, WATCH 10, LEARN-ONLY 8, CONTEXT-ONLY 1, INVENTORIED 13.
+Skipped with reasons: 67 NO-ID feed lines (raw inventory only),
+1 ad, 1 sportsbook tool note, 3 unsourced sightings/mentions.
+Material items: nflfastR pace shift dataset, TARGET TRENDS
+AFC rebuild, ball placement chart, WR open/covered EPA,
+contested catch rates, Texans OL pass-block breakdown.
+Running corpus total: 13,429 records.

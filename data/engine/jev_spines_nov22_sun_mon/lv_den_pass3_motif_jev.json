@@ -1,0 +1,44 @@
+{
+  "schema": "gse_nov22_jev_pass3_overlay_v1",
+  "generated_at_utc": "2026-11-22T00:43:07Z",
+  "matchup": "LV@DEN",
+  "q1_scoring_share_shift": 0.0018,
+  "h1_scoring_share_shift": 0.00245,
+  "away_pass3_pts_delta": -0.3616,
+  "home_pass3_pts_delta": 0.5328,
+  "motif_conviction_noul": 0.43,
+  "raw_answers": {
+    "q1_opening_script_tempo": {
+      "type": "choice",
+      "choice": "balanced",
+      "probabilities": {
+        "slow_conservative": 0.15,
+        "balanced": 0.64,
+        "fast_explosive": 0.21
+      },
+      "confidence": 0.46
+    },
+    "half1_vs_half2_skew": {
+      "type": "choice",
+      "choice": "first_half_heavy",
+      "probabilities": {
+        "first_half_heavy": 0.4,
+        "even_split": 0.27,
+        "second_half_surge": 0.33
+      },
+      "confidence": 0.1
+    },
+    "away_trench_advantage": {
+      "type": "noul",
+      "noul": 0.29
+    },
+    "home_trench_advantage": {
+      "type": "noul",
+      "noul": 0.76
+    },
+    "motif_signal_conviction": {
+      "type": "noul",
+      "noul": 0.43
+    }
+  }
+}
