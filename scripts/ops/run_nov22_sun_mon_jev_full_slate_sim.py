@@ -582,41 +582,39 @@ def simulate_10k_conserved_worlds(
             wrs_tes = [i for i in idxs if pool[i]["position"] in ("WR", "TE")]
             dsts = [i for i in idxs if pool[i]["position"] == "DST"]
 
-            # Sinkhorn conservation over receiving share weights among active WR/TE/RB
-            # Empirical-Bayes small-sample shrinkage on player_gp (prevents gp=1 backup spikes)
+            # Empirical-Bayes small-sample usage weights (using PBP stats without zeroing active WR1/WR2s!)
             def _eb_usage(pl: dict[str, Any]) -> float:
                 gp = max(0, int(pl.get("player_gp") or 0))
+                dk_avg = float(pl["dk_avg_ppg"])
+                pbp_pg = float(pl["pbp_dk_pg"])
+                sal_prior = max(0.0, (float(pl["salary"]) - 3000.0) / 380.0)
+                if gp == 0 and dk_avg <= 0.1:
+                    return 0.08
                 w_pbp = gp / (gp + 4.0)
-                base_prior = 0.70 * float(pl["dk_avg_ppg"]) + 0.30 * (float(pl["salary"]) / 500.0)
-                return max(0.25, w_pbp * float(pl["pbp_dk_pg"]) + (1.0 - w_pbp) * base_prior)
+                base_prior = 0.78 * dk_avg + 0.22 * sal_prior
+                return max(0.15, w_pbp * pbp_pg + (1.0 - w_pbp) * base_prior)
 
             rec_candidates = sorted(wrs_tes + rbs[:2], key=lambda i: (-_eb_usage(pool[i]), -pool[i]["salary"]))
             if rec_candidates:
                 raw_w = np.array([
-                    _eb_usage(pool[i]) * (1.15 if pool[i]["position"] in ("WR", "TE") else 0.45)
+                    _eb_usage(pool[i]) * (1.20 if pool[i]["position"] in ("WR", "TE") else 0.24)
                     for i in rec_candidates
                 ], dtype=np.float64)
-                # Apply Sinkhorn reallocation if any starter on team was excluded OUT/IR or is Q
-                scratched_roles = ["WR2"] if len(tm_ctx["excluded_players"]) > 0 else []
-                base5 = np.array([0.30, 0.22, 0.14, 0.18, 0.16], dtype=np.float64)
-                sh5, _ = sinkhorn_reallocate_weights(COST_MATRIX_5X5, base5, scratched_roles, eps=0.002)
-                for rank_idx, p_i in enumerate(rec_candidates[:5]):
-                    raw_w[rank_idx] *= (sh5[rank_idx] / max(1e-6, base5[rank_idx]))
+                scratched_roles = []
+                for ex in tm_ctx["excluded_players"]:
+                    if ex.get("position") in ("WR", "TE") and float(ex.get("dk_avg_ppg", 0)) >= 9.0:
+                        sh5, _ = sinkhorn_reallocate_weights(COST_MATRIX_5X5, np.array([0.30, 0.22, 0.14, 0.18, 0.16]), [], eps=0.002)
+                        break
 
-                # Model Questionable WR/TE/QB two-branch uncertainty (e.g., Mike Evans Q in MIN@SF)
                 q_active_prob = np.ones((N_WORLDS, len(rec_candidates)), dtype=np.float64)
                 for col_j, p_i in enumerate(rec_candidates):
                     if pool[p_i]["status"] == "Q":
-                        # 72% full/near-full participation, 28% zeroed/scratched -> remaining teammates conserve 100%!
-                        active_draw = (rng.random(N_WORLDS) < 0.72).astype(np.float64)
-                        q_active_prob[:, col_j] = active_draw
+                        q_active_prob[:, col_j] = (rng.random(N_WORLDS) < 0.72).astype(np.float64)
 
-                # Dirichlet world-by-world usage allocation summing to EXACTLY 1.0 across active catchers!
-                alpha_vec = np.maximum(0.4, (raw_w / raw_w.sum()) * 22.0)
+                alpha_vec = np.maximum(0.02, (raw_w / max(1e-9, raw_w.sum())) * 22.0)
                 dir_draws = rng.gamma(alpha_vec, 1.0, size=(N_WORLDS, len(rec_candidates))) * q_active_prob
                 dir_sums = np.maximum(1e-9, dir_draws.sum(axis=1, keepdims=True))
                 rec_shares = dir_draws / dir_sums
-                # Exact conservation assertion
                 assert float(np.max(np.abs(rec_shares.sum(axis=1) - 1.0))) < 1e-6
 
             # Allocate QBs (QB1 gets ~97% unless backup scenarios)

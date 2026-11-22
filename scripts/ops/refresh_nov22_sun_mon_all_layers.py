@@ -42,6 +42,9 @@ from scripts.ops.fetch_slate_two_sided_props import (  # noqa: E402
 
 DK_SUN_MON_URL = "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=21&draftGroupId=156776"
 DK_EARLY_URL = "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=21&draftGroupId=156775"
+DK_AFTERNOON_URL = "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=21&draftGroupId=156777"
+DK_SNF_SD_URL = "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=159&draftGroupId=156792"
+DK_MNF_SD_URL = "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=159&draftGroupId=156793"
 ESPN_SB_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
 
 # 12 Sun-Mon games (ESPN canonical Week 11, 2026-11-22 to 2026-11-23)
@@ -236,13 +239,17 @@ def lookup_pbp_player(pbp_usage: dict[str, Any], full_name: str, team: str, dk_a
     parts = [p for p in full_name.replace(".", " ").replace("'", "").replace("-", " ").split() if p.lower() not in {"jr", "sr", "ii", "iii", "iv", "v"}]
     full_k = _norm_player(full_name)
     candidates = [full_k]
+    if len(parts) >= 3:
+        # Handle compound surnames like "Amon-Ra St. Brown" -> "A.St. Brown" ("astbrown")
+        candidates.append((parts[0][0] + "".join(parts[-2:])).lower())
+        candidates.append((parts[0][0] + "".join(parts[1:])).lower())
     if len(parts) >= 2:
         candidates.append((parts[0][0] + parts[-1]).lower())
         candidates.append((parts[0][:2] + parts[-1]).lower())
     for c in candidates:
         if f"{c}|{t}" in by_team:
             return by_team[f"{c}|{t}"]
-    # Cross-team fallback only for verified traded veterans or full exact-name matches with active DK avg
+    # Cross-team fallback only for verified traded veterans, exact full matches, or compatible-usage active transfers
     standing_trades = {"genosmith", "mikeevans", "kennethwalker", "kennethwalkeriii"}
     if full_k in standing_trades and len(parts) >= 2:
         init_k = (parts[0][0] + parts[-1]).lower()
@@ -251,6 +258,11 @@ def lookup_pbp_player(pbp_usage: dict[str, Any], full_name: str, team: str, dk_a
                 return by_name[c]
     if dk_avg_ppg > 0.0 and full_k in by_name:
         return by_name[full_k]
+    if dk_avg_ppg >= 3.0 and len(parts) >= 2:
+        for c in candidates[1:]:
+            rec = by_name.get(c)
+            if rec and abs(float(rec.get("dk_pts_per_gp", 0.0)) - dk_avg_ppg) <= max(6.5, 0.55 * dk_avg_ppg):
+                return rec
     return None
 
 
@@ -287,14 +299,23 @@ def run_all_layers() -> dict[str, Any]:
     comp_path = REPO_ROOT / "data" / "nflverse" / "gse_master_compendium_2026_11_20.json"
     compendium = json.loads(comp_path.read_text(encoding="utf-8")) if comp_path.exists() else {}
 
-    print(f"[STEP 2] Layer 2: Pulling live DK dg=156776 (Sun-Mon) & dg=156775 (Early) CSVs + ESPN scoreboard...", flush=True)
+    print(f"[STEP 2] Layer 2: Pulling live DK dg=156776 (Sun-Mon), 156775 (Early), 156777 (Afternoon), 156792/156793 (Showdown) CSVs + ESPN scoreboard...", flush=True)
     dk_sun_mon_raw = _fetch_text(DK_SUN_MON_URL)
     dk_early_raw = _fetch_text(DK_EARLY_URL)
+    dk_aft_raw = _fetch_text(DK_AFTERNOON_URL)
+    dk_snf_raw = _fetch_text(DK_SNF_SD_URL)
+    dk_mnf_raw = _fetch_text(DK_MNF_SD_URL)
     dk_sun_mon_path = REPO_ROOT / "data" / "dfs" / "dk_salaries_nov22_sun_mon_dg156776_2026_11_21.csv"
     dk_early_path = REPO_ROOT / "data" / "dfs" / "dk_salaries_nov22_early_dg156775_2026_11_21.csv"
+    dk_aft_path = REPO_ROOT / "data" / "dfs" / "dk_salaries_nov22_afternoon_dg156777_2026_11_21.csv"
+    dk_snf_path = REPO_ROOT / "data" / "dfs" / "dk_salaries_nov22_snf_min_sf_dg156792_2026_11_21.csv"
+    dk_mnf_path = REPO_ROOT / "data" / "dfs" / "dk_salaries_nov23_mnf_cin_was_dg156793_2026_11_21.csv"
     dk_sun_mon_path.parent.mkdir(parents=True, exist_ok=True)
     dk_sun_mon_path.write_text(dk_sun_mon_raw, encoding="utf-8")
     dk_early_path.write_text(dk_early_raw, encoding="utf-8")
+    dk_aft_path.write_text(dk_aft_raw, encoding="utf-8")
+    dk_snf_path.write_text(dk_snf_raw, encoding="utf-8")
+    dk_mnf_path.write_text(dk_mnf_raw, encoding="utf-8")
 
     dk_rows = list(csv.DictReader(io.StringIO(dk_sun_mon_raw)))
     sb = _fetch_json(ESPN_SB_URL)

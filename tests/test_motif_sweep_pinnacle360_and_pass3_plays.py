@@ -45,7 +45,12 @@ def test_pass3_simulation_conservation_and_stage5_format() -> None:
     v = json.loads(v_path.read_text(encoding="utf-8"))
     assert s["n_worlds"] == 10000
     assert s["max_conservation_residual"] < 1e-6
+    amon = next(p for p in s["players_baseline"] if p["name"] == "Amon-Ra St. Brown")
+    kendre = next(p for p in s["players_baseline"] if p["name"] == "Kendre Miller")
+    assert amon["player_gp"] >= 4
+    assert kendre["player_gp"] >= 4
     assert v["used_pinnacle_in_simulation_features"] is False
+    assert "calibration_diagnostics_vs_pinnacle" in v
     assert v["player_props_evaluated"] >= 200
     for pp in v["player_prop_verdicts"]:
         assert re.match(r"^\d{2}/100$", pp["confidence"])
@@ -62,12 +67,17 @@ def test_exhaustive_multisurface_milp_and_paywall_safety() -> None:
     assert len(dfs["sun_mon_dg156776"]["gpp_top12"]) == 12
     assert len(dfs["early_only_dg156775"]["cash_top3"]) == 3
     assert len(dfs["early_only_dg156775"]["gpp_top6"]) == 6
-    assert len(dfs["showdown_cpt"]["MIN@SF_SNF"]["builds"]) == 5
-    assert len(dfs["showdown_cpt"]["CIN@WAS_MNF"]["builds"]) == 5
-    for lu in dfs["sun_mon_dg156776"]["gpp_top12"] + dfs["early_only_dg156775"]["gpp_top6"]:
+    assert len(dfs["afternoon_only_dg156777"]["cash_top3"]) == 3
+    assert len(dfs["afternoon_only_dg156777"]["gpp_top6"]) == 6
+    for sd_key in ("MIN@SF_SNF_dg156792", "CIN@WAS_MNF_dg156793"):
+        sd = dfs["showdown_cpt"][sd_key]
+        assert len(sd["builds"]) == 5
+        assert sd["unique_captains"] >= 3
+        assert (REPO_ROOT / sd["upload_csv"]).exists()
+        for b in sd["builds"]:
+            assert b["solver_proof"]["mip_gap"] == 0.0
+            assert b["total_salary"] <= 50000
+    for lu in dfs["sun_mon_dg156776"]["gpp_top12"] + dfs["early_only_dg156775"]["gpp_top6"] + dfs["afternoon_only_dg156777"]["gpp_top6"]:
         assert lu["solver_proof"]["mip_gap"] == 0.0
         assert lu["distribution"]["total_salary"] <= 50000
-    for b in dfs["showdown_cpt"]["MIN@SF_SNF"]["builds"] + dfs["showdown_cpt"]["CIN@WAS_MNF"]["builds"]:
-        assert b["solver_proof"]["mip_gap"] == 0.0
-        assert b["total_salary"] <= 50000
     assert not list((REPO_ROOT / "apps" / "web" / "public").rglob("*personal*"))

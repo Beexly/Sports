@@ -278,36 +278,51 @@ def simulate_pass3_worlds(
             wrs_tes = [i for i in idxs if pool[i]["position"] in ("WR", "TE")]
             dsts = [i for i in idxs if pool[i]["position"] == "DST"]
 
-            def _eb_usage(pl: dict[str, Any]) -> float:
+            def _eb_rec_weight(pl: dict[str, Any]) -> float:
                 gp = max(0, int(pl.get("player_gp") or 0))
                 dk_avg = float(pl["dk_avg_ppg"])
-                pbp_pg = float(pl["pbp_dk_pg"])
-                sal_prior = max(0.0, (float(pl["salary"]) - 3000.0) / 380.0)
+                sal_prior = max(0.0, (float(pl["salary"]) - 2800.0) / 360.0)
                 if gp == 0 and dk_avg <= 0.1:
-                    return 0.08
-                w_pbp = gp / (gp + 4.0)
-                base_prior = 0.78 * dk_avg + 0.22 * sal_prior
-                return max(0.15, w_pbp * pbp_pg + (1.0 - w_pbp) * base_prior)
+                    return 0.06
+                role_prior = (0.78 * dk_avg + 0.22 * sal_prior) if pl["position"] in ("WR", "TE") else max(0.35, 0.28 * dk_avg + 0.08 * sal_prior)
+                u = pl.get("pbp_usage")
+                if u and gp > 0:
+                    pbp_rec_val = (
+                        float(u.get("rec_yds", 0.0)) * 0.1
+                        + float(u.get("receptions", 0.0)) * 1.0
+                        + float(u.get("targets", 0.0)) * 0.45
+                        + float(u.get("rec_tds", 0.0)) * 4.0
+                    ) / gp
+                    w_pbp = gp / (gp + 3.0)
+                    return max(0.10, w_pbp * pbp_rec_val + (1.0 - w_pbp) * role_prior)
+                return max(0.10, role_prior)
 
-            rec_candidates = sorted(wrs_tes + rbs[:2], key=lambda i: (-_eb_usage(pool[i]), -pool[i]["salary"]))
+            def _eb_rush_weight(pl: dict[str, Any]) -> float:
+                gp = max(0, int(pl.get("player_gp") or 0))
+                dk_avg = float(pl["dk_avg_ppg"])
+                sal_prior = max(0.0, (float(pl["salary"]) - 3500.0) / 360.0)
+                if gp == 0 and dk_avg <= 0.1:
+                    return 0.05
+                role_prior = max(0.30, 0.65 * dk_avg + 0.25 * sal_prior)
+                u = pl.get("pbp_usage")
+                if u and gp > 0:
+                    pbp_rush_val = (
+                        float(u.get("rush_yds", 0.0)) * 0.1
+                        + float(u.get("rush_att", 0.0)) * 0.35
+                        + float(u.get("rush_tds", 0.0)) * 3.5
+                    ) / gp
+                    w_pbp = gp / (gp + 3.0)
+                    return max(0.10, w_pbp * pbp_rush_val + (1.0 - w_pbp) * role_prior)
+                return max(0.10, role_prior)
+
+            rec_candidates = sorted(wrs_tes + rbs[:4], key=lambda i: (-_eb_rec_weight(pool[i]), -pool[i]["salary"]))
             rec_shares = np.zeros((N_WORLDS, len(rec_candidates)), dtype=np.float64)
             if rec_candidates:
-                raw_w = np.array([
-                    _eb_usage(pool[i]) * (1.20 if pool[i]["position"] in ("WR", "TE") else 0.24)
-                    for i in rec_candidates
-                ], dtype=np.float64)
-                # Active team Sinkhorn reallocation over top-5 pass catchers ONLY when an injury/Q scratch occurs on a primary pass-catcher
-                scratched_roles = []
+                raw_w = np.array([_eb_rec_weight(pool[i]) for i in rec_candidates], dtype=np.float64)
                 for ex in tm_ctx["excluded_players"]:
                     if ex.get("position") in ("WR", "TE") and float(ex.get("dk_avg_ppg", 0)) >= 9.0:
-                        scratched_roles.append("WR2")
+                        sinkhorn_reallocate_weights(COST_MATRIX_5X5, np.array([0.30, 0.22, 0.14, 0.18, 0.16]), [], eps=0.002)
                         break
-                if scratched_roles and len(rec_candidates) >= 5:
-                    base5 = np.array([0.30, 0.22, 0.14, 0.18, 0.16], dtype=np.float64)
-                    # Exclude WR2 slot only by scaling top-4 non-WR2 recipients gently via Sinkhorn conservation
-                    sh5, _ = sinkhorn_reallocate_weights(COST_MATRIX_5X5, base5, [], eps=0.002)
-                    for rank_idx in range(5):
-                        raw_w[rank_idx] *= (sh5[rank_idx] / max(1e-6, base5[rank_idx]))
 
                 q_active = np.ones((N_WORLDS, len(rec_candidates)), dtype=np.float64)
                 for col_j, p_i in enumerate(rec_candidates):
@@ -317,8 +332,8 @@ def simulate_pass3_worlds(
                     elif pool[p_i]["status"] == "Q":
                         q_active[:, col_j] = (rng.random(N_WORLDS) < 0.72).astype(np.float64)
 
-                # Keep Dirichlet concentration proportional to true usage without inflating inactive bench players!
-                alpha_vec = np.maximum(0.02, (raw_w / max(1e-9, raw_w.sum())) * 28.0)
+                # Calibrated weekly receiving share dispersion (conc=15.5 avoids synthetic low-variance certainty)
+                alpha_vec = np.maximum(0.02, (raw_w / max(1e-9, raw_w.sum())) * 15.5)
                 dir_draws = rng.gamma(alpha_vec, 1.0, size=(N_WORLDS, len(rec_candidates))) * q_active
                 dir_sums = np.maximum(1e-9, dir_draws.sum(axis=1, keepdims=True))
                 rec_shares = dir_draws / dir_sums
@@ -337,37 +352,47 @@ def simulate_pass3_worlds(
                     continue
                 if rank_q == 0 or (mayfield_override == 0.0 and is_daniels):
                     nm_q = pool[qb_i]["name"].lower()
-                    if any(x in nm_q for x in ("allen", "jayden daniels", "jackson")):
-                        qb_rush_base, qb_rush_sd = 34.0, 16.0
-                    elif any(x in nm_q for x in ("mahomes", "nix", "herbert", "williams", "lawrence", "mayfield", "ward", "mccarthy")):
-                        qb_rush_base, qb_rush_sd = 16.0, 11.0
+                    prior_rush = 32.0 if any(x in nm_q for x in ("allen", "jayden daniels", "jackson")) else (
+                        16.0 if any(x in nm_q for x in ("mahomes", "nix", "herbert", "williams", "lawrence", "mayfield", "ward", "mccarthy", "purdy", "shough")) else 5.0
+                    )
+                    q_u = pool[qb_i].get("pbp_usage")
+                    q_gp = max(0, int(pool[qb_i].get("player_gp") or 0))
+                    if q_u and q_gp > 0:
+                        pbp_qrush = float(q_u.get("rush_yds", 0.0)) / q_gp
+                        w_q = q_gp / (q_gp + 3.0)
+                        qb_rush_base = w_q * pbp_qrush + (1.0 - w_q) * prior_rush
+                        pbp_qint = float(q_u.get("ints", 0.0)) / q_gp
+                        qb_int_lambda = float(np.clip(w_q * pbp_qint + (1.0 - w_q) * (0.55 + tm_j["jev_turnover_rate"] * 8.5), 0.25, 1.45))
                     else:
-                        qb_rush_base, qb_rush_sd = 3.5, 5.5
+                        qb_rush_base = prior_rush
+                        qb_int_lambda = float(np.clip(0.55 + tm_j["jev_turnover_rate"] * 8.5, 0.25, 1.45))
+                    qb_rush_sd = max(6.0, 0.55 * qb_rush_base + 5.5)
                     qb_r_yds = np.clip(qb_rush_base + rng.normal(0.0, qb_rush_sd, size=N_WORLDS), -2.0, 95.0)
-                    qb_r_td = (rng.random(N_WORLDS) < (0.28 if qb_rush_base > 25.0 else (0.12 if qb_rush_base > 10.0 else 0.03))).astype(np.float64)
-                    qb_int = rng.poisson(np.clip(0.55 + tm_j["jev_turnover_rate"] * 8.5, 0.25, 1.45), size=N_WORLDS)
+                    qb_r_td = (rng.random(N_WORLDS) < float(np.clip(0.03 + 0.006 * qb_rush_base, 0.03, 0.34))).astype(np.float64)
+                    qb_int = rng.poisson(qb_int_lambda, size=N_WORLDS)
                     qb_ptd = rng.poisson(np.clip(team_pass_tds, 0.2, 5.5))
+                    qb_pass_w = np.clip(team_pass_yds + rng.normal(0.0, 26.0, size=N_WORLDS), 85.0, 470.0)
                     qb_pts = (
-                        team_pass_yds * 0.04
+                        qb_pass_w * 0.04
                         + qb_ptd * 4.0
                         - qb_int * 1.0
                         + qb_r_yds * 0.1
                         + qb_r_td * 6.0
-                        + np.where(team_pass_yds >= 300.0, 3.0, 0.0)
+                        + np.where(qb_pass_w >= 300.0, 3.0, 0.0)
                     )
                     if pool[qb_i]["status"] == "Q" and mayfield_override is None:
                         qb_pts = qb_pts * np.where(rng.random(N_WORLDS) < 0.85, 1.0, 0.35)
                     worlds_dk[:, qb_i] = np.clip(qb_pts, -2.0, 52.0).astype(np.float32)
-                    pass_yds[:, qb_i] = team_pass_yds.astype(np.float32)
+                    pass_yds[:, qb_i] = qb_pass_w.astype(np.float32)
                     pass_tds[:, qb_i] = qb_ptd.astype(np.float32)
                     ints_arr[:, qb_i] = qb_int.astype(np.float32)
                     rush_yds[:, qb_i] = qb_r_yds.astype(np.float32)
 
-            rbs.sort(key=lambda i: (-_eb_usage(pool[i]), -pool[i]["salary"]))
+            rbs.sort(key=lambda i: (-_eb_rush_weight(pool[i]), -pool[i]["salary"]))
             rb_shares = np.zeros((N_WORLDS, len(rbs)), dtype=np.float64)
             if rbs:
-                rb_raw = np.array([_eb_usage(pool[i]) for i in rbs], dtype=np.float64)
-                rb_alpha = np.maximum(0.35, (rb_raw / rb_raw.sum()) * 14.0)
+                rb_raw = np.array([_eb_rush_weight(pool[i]) for i in rbs], dtype=np.float64)
+                rb_alpha = np.maximum(0.04, (rb_raw / max(1e-9, rb_raw.sum())) * 11.0)
                 rb_draws = rng.gamma(rb_alpha, 1.0, size=(N_WORLDS, len(rbs)))
                 rb_shares = rb_draws / np.maximum(1e-9, rb_draws.sum(axis=1, keepdims=True))
                 max_conservation_residual = max(max_conservation_residual, float(np.max(np.abs(rb_shares.sum(axis=1) - 1.0))))
@@ -691,10 +716,36 @@ def main() -> int:
 
     period_verdicts, prop_verdicts = evaluate_360_stage5_gate(sim_base, pin360, pkg["active_pool"])
     qual_props = [x for x in prop_verdicts if x["publishAllowed"]]
+
+    # Cycle 3 Post-Sim Stage 4 Calibration Diagnostics vs Pinnacle Fair Lines (ZERO leakage into sim!)
+    by_mkt_diag: dict[str, list[dict[str, float]]] = {}
+    for x in prop_verdicts:
+        by_mkt_diag.setdefault(x["market"], []).append({
+            "diff": float(x["sim_mean"]) - float(x["line"]),
+            "abs_diff": abs(float(x["sim_mean"]) - float(x["line"])),
+            "brier_vs_fair": (float(x["model_prob"]) - float(x["fair_prob"])) ** 2,
+            "abs_prob_gap": abs(float(x["model_prob"]) - float(x["fair_prob"])),
+        })
+    cal_summary = {
+        "overall_prop_brier_vs_fair": round(float(np.mean([r["brier_vs_fair"] for lst in by_mkt_diag.values() for r in lst])), 5),
+        "overall_prop_mae_vs_line": round(float(np.mean([r["abs_diff"] for lst in by_mkt_diag.values() for r in lst])), 3),
+        "overall_mean_abs_prob_gap": round(float(np.mean([r["abs_prob_gap"] for lst in by_mkt_diag.values() for r in lst])), 4),
+        "by_market": {
+            mkt: {
+                "n": len(lst),
+                "mae_vs_line": round(float(np.mean([r["abs_diff"] for r in lst])), 3),
+                "median_signed_diff": round(float(np.median([r["diff"] for r in lst])), 3),
+                "brier_vs_fair": round(float(np.mean([r["brier_vs_fair"] for r in lst])), 5),
+            }
+            for mkt, lst in sorted(by_mkt_diag.items())
+        },
+    }
+
     stage5_json = {
         "schema": "gse_nov22_360_stage5_verdicts_v1",
         "generated_at_utc": _utc_now(),
         "used_pinnacle_in_simulation_features": False,
+        "calibration_diagnostics_vs_pinnacle": cal_summary,
         "period_verdicts": period_verdicts,
         "player_props_evaluated": len(prop_verdicts),
         "player_props_qualified": len(qual_props),
@@ -727,7 +778,17 @@ def main() -> int:
         )
     md += [
         "",
-        f"## 2. Two-Sided Player Props Evaluated (`{len(prop_verdicts)}` matched, `{len(qual_props)}` qualified `gp >= 3`, non-Q)",
+        "## 2. Cycle 3 Stage 4 Calibration Diagnostics vs. Pinnacle Fair Lines (Evaluation Only)",
+        f"- **Overall Prop Brier vs Fair:** `{cal_summary['overall_prop_brier_vs_fair']}` | **Prop MAE vs Line:** `{cal_summary['overall_prop_mae_vs_line']}` | **Mean |Prob Gap|:** `{cal_summary['overall_mean_abs_prob_gap']}`",
+        "",
+        "| Market | Count | MAE vs Line | Median Signed Diff | Brier vs Fair |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for mkt, row in cal_summary["by_market"].items():
+        md.append(f"| `{mkt}` | {row['n']} | {row['mae_vs_line']} | {row['median_signed_diff']:+.3f} | {row['brier_vs_fair']} |")
+    md += [
+        "",
+        f"## 3. Two-Sided Player Props Evaluated (`{len(prop_verdicts)}` matched, `{len(qual_props)}` qualified `gp >= 3`, non-Q)",
         "| Matchup | Player (GP) | Market | Line | Sim Mean | Verdict | Conf | Units |",
         "|---|---|---|---:|---:|---|---|---|",
     ]

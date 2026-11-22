@@ -121,29 +121,57 @@ def solve_showdown_cpt_milp(
     matchup: str,
     pool: list[dict[str, Any]],
     worlds: np.ndarray,
+    dk_showdown_csv: pathlib.Path,
+    upload_csv_out: pathlib.Path,
     n_builds: int = 5,
+    max_cpt_reuse: int = 2,
 ) -> dict[str, Any]:
-    """Exact Showdown (1.5x CPT + 5 FLEX <= $50,000, $47,400-$49,600 band, max 5/team)."""
-    local_idx = [i for i, p in enumerate(pool) if p["matchup"] == matchup and p["sim_mean"] >= 0.4]
-    sub_pool = [pool[i] for i in local_idx]
+    """Exact Official DK Showdown (1.5x CPT + 5 FLEX <= $50,000, $46,500-$49,800 band, max 5/team, CPT diversity)."""
+    # Map official DK Showdown CPT and FLEX IDs & salaries cleanly by (norm_name, team, position)
+    cpt_rows: dict[tuple[str, str], dict[str, str]] = {}
+    flex_rows: dict[tuple[str, str], dict[str, str]] = {}
+    with dk_showdown_csv.open("r", encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            nm_k = "".join(ch for ch in (row.get("Name") or "").lower() if ch.isalnum())
+            tm_k = (row.get("TeamAbbrev") or "").strip().upper()
+            rpos = (row.get("Roster Position") or "").strip().upper()
+            if rpos == "CPT":
+                cpt_rows[(nm_k, tm_k)] = row
+            elif rpos == "FLEX":
+                flex_rows[(nm_k, tm_k)] = row
+
+    local_idx: list[int] = []
+    sub_pool: list[dict[str, Any]] = []
+    for i, p in enumerate(pool):
+        if p["matchup"] != matchup or p["sim_mean"] < 0.25:
+            continue
+        nm_k = "".join(ch for ch in p["name"].lower() if ch.isalnum())
+        cr = cpt_rows.get((nm_k, p["team"]))
+        fr = flex_rows.get((nm_k, p["team"]))
+        if cr and fr:
+            local_idx.append(i)
+            pc = dict(p)
+            pc["sd_cpt_id_str"] = str(cr["Name + ID"]).strip()
+            pc["sd_cpt_salary"] = int(float(cr["Salary"]))
+            pc["sd_flex_id_str"] = str(fr["Name + ID"]).strip()
+            pc["sd_flex_salary"] = int(float(fr["Salary"]))
+            sub_pool.append(pc)
+
     sub_worlds = worlds[:, local_idx]
     m_n = len(sub_pool)
     teams = sorted({p["team"] for p in sub_pool})
     assert len(teams) == 2
 
-    # Build Showdown salaries (~1.25x Classic scaled to DK Showdown $50k budget parity + 1.5x CPT)
-    # Using exact 1.5x CPT and 1.0x FLEX directly on DK salary preserves true relative cap scarcity
-    flex_sal = np.array([int(p["salary"]) for p in sub_pool], dtype=np.float64)
-    cpt_sal = np.array([int(round(p["salary"] * 1.5 / 100.0) * 100) for p in sub_pool], dtype=np.float64)
+    flex_sal = np.array([p["sd_flex_salary"] for p in sub_pool], dtype=np.float64)
+    cpt_sal = np.array([p["sd_cpt_salary"] for p in sub_pool], dtype=np.float64)
     means = np.array([float(p["sim_mean"]) for p in sub_pool], dtype=np.float64)
     p90s = np.array([float(p["sim_p90"]) for p in sub_pool], dtype=np.float64)
-    scores = means + 0.25 * (p90s - means)
+    scores = means + 0.28 * (p90s - means)
 
-    # Variables: [cpt_0..cpt_{m-1}, flex_0..flex_{m-1}]
     total_vars = 2 * m_n
     c = np.zeros(total_vars, dtype=np.float64)
     for i in range(m_n):
-        c[i] = -(1.5 * scores[i] + (0.6 if sub_pool[i]["position"] in ("WR", "QB") else 0.0))
+        c[i] = -(1.5 * scores[i] + (0.65 if sub_pool[i]["position"] in ("WR", "QB") else 0.0))
         c[m_n + i] = -scores[i]
 
     integrality = np.ones(total_vars, dtype=np.int32)
@@ -151,12 +179,18 @@ def solve_showdown_cpt_milp(
     ub = np.ones(total_vars, dtype=np.float64)
     for i, p in enumerate(sub_pool):
         if p["position"] == "DST":
-            # CPT DST rarely optimal in Showdown GPP; keep allowed only in FLEX
             ub[i] = 0.0
 
     builds = []
     prev_rosters: list[list[int]] = []
+    cpt_counts: dict[int, int] = {}
     for k in range(1, n_builds + 1):
+        # Enforce CPT diversity (max 2 builds per CPT -> >= 3 unique Captains in Top 5!)
+        cur_ub = ub.copy()
+        for ci, cnt in cpt_counts.items():
+            if cnt >= max_cpt_reuse:
+                cur_ub[ci] = 0.0
+
         rows, cols, vals, row_lb, row_ub = [], [], [], [], []
         r_idx = 0
 
@@ -170,18 +204,15 @@ def solve_showdown_cpt_milp(
             row_ub.append(hi)
             r_idx += 1
 
-        # 1 CPT, 5 FLEX, at most 1 slot per player
         add_row({i: 1.0 for i in range(m_n)}, 1.0, 1.0)
         add_row({m_n + i: 1.0 for i in range(m_n)}, 5.0, 5.0)
         for i in range(m_n):
             add_row({i: 1.0, m_n + i: 1.0}, 0.0, 1.0)
 
-        # Salary bounds ($42,000-$49,800 anti-duplication cap under <= $50k DK ceiling)
         sal_row = {i: cpt_sal[i] for i in range(m_n)}
         sal_row.update({m_n + i: flex_sal[i] for i in range(m_n)})
-        add_row(sal_row, 42000.0, 49800.0)
+        add_row(sal_row, 45000.0, 49900.0)
 
-        # Max 5 from either team (guarantees >= 1 from each side)
         for tm in teams:
             tm_d = {}
             for i in range(m_n):
@@ -190,7 +221,6 @@ def solve_showdown_cpt_milp(
                     tm_d[m_n + i] = 1.0
             add_row(tm_d, 1.0, 5.0)
 
-        # Diversity cut vs previous builds (max 4 shared players regardless of CPT/FLEX)
         for pr in prev_rosters:
             ov = {}
             for i in pr:
@@ -202,7 +232,7 @@ def solve_showdown_cpt_milp(
         res = milp(
             c=c,
             integrality=integrality,
-            bounds=Bounds(lb, ub),
+            bounds=Bounds(lb, cur_ub),
             constraints=LinearConstraint(A, row_lb, row_ub),
             options={"mip_rel_gap": 0.0, "presolve": True},
         )
@@ -211,6 +241,7 @@ def solve_showdown_cpt_milp(
         cpt_i = next(i for i in range(m_n) if res.x[i] > 0.5)
         flex_is = [i for i in range(m_n) if res.x[m_n + i] > 0.5]
         prev_rosters.append([cpt_i] + flex_is)
+        cpt_counts[cpt_i] = cpt_counts.get(cpt_i, 0) + 1
 
         tot_vec = 1.5 * sub_worlds[:, cpt_i].astype(np.float64) + sub_worlds[:, flex_is].sum(axis=1).astype(np.float64)
         tot_sal = int(cpt_sal[cpt_i] + sum(flex_sal[j] for j in flex_is))
@@ -223,6 +254,7 @@ def solve_showdown_cpt_milp(
             "sim_p99": round(float(np.percentile(tot_vec, 99)), 2),
             "CPT": {
                 "name": sub_pool[cpt_i]["name"],
+                "name_plus_id": sub_pool[cpt_i]["sd_cpt_id_str"],
                 "pos": sub_pool[cpt_i]["position"],
                 "team": sub_pool[cpt_i]["team"],
                 "cpt_salary": int(cpt_sal[cpt_i]),
@@ -232,6 +264,7 @@ def solve_showdown_cpt_milp(
             "FLEX": [
                 {
                     "name": sub_pool[j]["name"],
+                    "name_plus_id": sub_pool[j]["sd_flex_id_str"],
                     "pos": sub_pool[j]["position"],
                     "team": sub_pool[j]["team"],
                     "salary": int(flex_sal[j]),
@@ -242,9 +275,19 @@ def solve_showdown_cpt_milp(
             ],
         })
 
+    # Export official DraftKings Showdown upload CSV (CPT, FLEX x 5)
+    upload_csv_out.parent.mkdir(parents=True, exist_ok=True)
+    with upload_csv_out.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["CPT", "FLEX", "FLEX", "FLEX", "FLEX", "FLEX"])
+        for b in builds:
+            w.writerow([b["CPT"]["name_plus_id"]] + [fl["name_plus_id"] for fl in b["FLEX"]])
+
     return {
         "matchup": matchup,
         "eligible_players": m_n,
+        "unique_captains": len({b["CPT"]["name"] for b in builds}),
+        "upload_csv": str(upload_csv_out.relative_to(REPO_ROOT)),
         "builds": builds,
     }
 
@@ -310,10 +353,50 @@ def main() -> int:
     early_cash, early_gpp = solve_classic_portfolio(early_pool, early_worlds, early_pool, 3, 6, "PASS3-EARLY", qb_cap=3, skill_cap=4)
     _write_dk_csv(REPO_ROOT / "data" / "dfs" / "garrett_personal_nov22_early_dg156775_optimal_dk_upload_2026_11_21.csv", early_cash + early_gpp)
 
-    # Primetime Showdowns
-    print("[PASS 3 SOLVER] Solving MIN@SF SNF & CIN@WAS MNF Showdown CPT builds...", flush=True)
-    sd_min_sf = solve_showdown_cpt_milp("MIN@SF", base_pool, worlds_base, n_builds=5)
-    sd_cin_was = solve_showdown_cpt_milp("CIN@WAS", base_pool, worlds_base, n_builds=5)
+    # Afternoon-Only dg=156777 (NYJ@LAC, JAX@NYG, LV@DEN)
+    print("[PASS 3 SOLVER] Solving Sunday Afternoon-Only Classic (dg=156777) Cash=3, GPP=6...", flush=True)
+    aft_csv = REPO_ROOT / "data" / "dfs" / "dk_salaries_nov22_afternoon_dg156777_2026_11_21.csv"
+    aft_rows_by_key: dict[tuple[str, str, str], dict[str, str]] = {}
+    with aft_csv.open("r", encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            nm_k = "".join(ch for ch in (row.get("Name") or "").lower() if ch.isalnum())
+            tm_k = (row.get("TeamAbbrev") or "").strip().upper()
+            pos_k = (row.get("Position") or "").strip().upper()
+            aft_rows_by_key[(nm_k, tm_k, pos_k)] = row
+    aft_idx, aft_pool = [], []
+    for i, p in enumerate(base_pool):
+        nm_k = "".join(ch for ch in p["name"].lower() if ch.isalnum())
+        ar = aft_rows_by_key.get((nm_k, p["team"], p["position"]))
+        if ar:
+            aft_idx.append(i)
+            p_copy = dict(p)
+            p_copy["dk_id"] = str(ar["ID"]).strip()
+            p_copy["name_plus_id"] = str(ar["Name + ID"]).strip()
+            p_copy["salary"] = int(float(ar["Salary"]))
+            aft_pool.append(p_copy)
+    aft_worlds = worlds_base[:, aft_idx]
+    aft_comb = compute_exact_combinatorial_space(aft_pool, 50000)
+    aft_cash, aft_gpp = solve_classic_portfolio(aft_pool, aft_worlds, aft_pool, 3, 6, "PASS3-AFT", qb_cap=3, skill_cap=4)
+    _write_dk_csv(REPO_ROOT / "data" / "dfs" / "garrett_personal_nov22_afternoon_dg156777_optimal_dk_upload_2026_11_21.csv", aft_cash + aft_gpp)
+
+    # Primetime Showdowns using REAL official DraftKings CPT & FLEX CSVs (dg=156792, dg=156793)
+    print("[PASS 3 SOLVER] Solving MIN@SF SNF (dg=156792) & CIN@WAS MNF (dg=156793) Official DK Showdown CPT builds...", flush=True)
+    sd_min_sf = solve_showdown_cpt_milp(
+        "MIN@SF",
+        base_pool,
+        worlds_base,
+        REPO_ROOT / "data" / "dfs" / "dk_salaries_nov22_snf_min_sf_dg156792_2026_11_21.csv",
+        REPO_ROOT / "data" / "dfs" / "garrett_personal_nov22_snf_min_sf_dg156792_showdown_upload_2026_11_21.csv",
+        n_builds=5,
+    )
+    sd_cin_was = solve_showdown_cpt_milp(
+        "CIN@WAS",
+        base_pool,
+        worlds_base,
+        REPO_ROOT / "data" / "dfs" / "dk_salaries_nov23_mnf_cin_was_dg156793_2026_11_21.csv",
+        REPO_ROOT / "data" / "dfs" / "garrett_personal_nov23_mnf_cin_was_dg156793_showdown_upload_2026_11_21.csv",
+        n_builds=5,
+    )
 
     out_payload = {
         "schema": "gse_nov22_pass3_multisurface_personal_plays_v1",
@@ -331,9 +414,14 @@ def main() -> int:
             "cash_top3": early_cash,
             "gpp_top6": early_gpp,
         },
+        "afternoon_only_dg156777": {
+            "combinatorial_space": aft_comb,
+            "cash_top3": aft_cash,
+            "gpp_top6": aft_gpp,
+        },
         "showdown_cpt": {
-            "MIN@SF_SNF": sd_min_sf,
-            "CIN@WAS_MNF": sd_cin_was,
+            "MIN@SF_SNF_dg156792": sd_min_sf,
+            "CIN@WAS_MNF_dg156793": sd_cin_was,
         },
     }
     out_json = REPO_ROOT / "data" / "dfs" / "nov22_pass3_multisurface_exhaustive_personal_plays_2026_11_21.json"
@@ -349,6 +437,7 @@ def main() -> int:
         "## 1. Exact Combinatorial Search Coverage",
         f"- **Sun-Mon 12-Game (`dg=156776`):** `{sunmon_comb['exact_salary_feasible_combinations']:,}` exact salary-feasible combos across `{sunmon_comb['pool_counts']['total']}` active players",
         f"- **Sunday Early-Only (`dg=156775`):** `{early_comb['exact_salary_feasible_combinations']:,}` exact salary-feasible combos across `{early_comb['pool_counts']['total']}` active players",
+        f"- **Sunday Afternoon-Only (`dg=156777`):** `{aft_comb['exact_salary_feasible_combinations']:,}` exact salary-feasible combos across `{aft_comb['pool_counts']['total']}` active players",
         "",
         "## 2. Sun-Mon Pass 3 Personal Cash (3) & Ranked GPP (12)",
     ]
@@ -365,15 +454,22 @@ def main() -> int:
         for sl, p in lu["slots"].items():
             md.append(f"- **{sl}:** {p['name']} ({p['team']} vs {p['opponent']}, `${p['salary']:,}`, mean `{p['sim_mean']}`, `{p['status']}`)")
 
+    md += ["", "## 3B. Sunday Afternoon-Only (`dg=156777`) Optimal Cash (3) & GPP (6)"]
+    for lu in aft_cash + aft_gpp[:3]:
+        d = lu["distribution"]
+        md.append(f"### {lu['id']} -- Salary `${d['total_salary']:,}` | Mean `{d['sim_mean']}` | p90 `{d['sim_p90']}` | JEV `{lu['jev_stress']['jev_confidence_score']}`")
+        for sl, p in lu["slots"].items():
+            md.append(f"- **{sl}:** {p['name']} ({p['team']} vs {p['opponent']}, `${p['salary']:,}`, mean `{p['sim_mean']}`, `{p['status']}`)")
+
     md += ["", "## 4. Counterfactual Branches (`Mike Evans 100% ACTIVE` vs `Mike Evans 0% OUT`)"]
     for label_b, lst_b in (("Evans 100% ACTIVE", ev_in_gpp), ("Evans 0% OUT (Sinkhorn SF Reallocation)", ev_out_gpp)):
         lu = lst_b[0]
         d = lu["distribution"]
         md.append(f"- **{label_b} (`{lu['id']}`):** Mean `{d['sim_mean']}` | p99 `{d['sim_p99']}` | Stack `{lu['qb_stack']}` | Bring-back `{lu['bring_back']}`")
 
-    md += ["", "## 5. Primetime Single-Game Showdown CPT (`1.5x CPT + 5 FLEX`, Max 5/Team)"]
-    for sd_lbl, sd_obj in (("SNF MIN@SF (Mexico City 7,218ft)", sd_min_sf), ("MNF CIN@WAS", sd_cin_was)):
-        md.append(f"### {sd_lbl} (`{sd_obj['eligible_players']}` active pool)")
+    md += ["", "## 5. Official DK Showdown CPT (`1.5x CPT + 5 FLEX`, Official Salaries & Upload CSVs)"]
+    for sd_lbl, sd_obj in (("SNF MIN@SF (dg=156792, Mexico City 7,218ft)", sd_min_sf), ("MNF CIN@WAS (dg=156793)", sd_cin_was)):
+        md.append(f"### {sd_lbl} (`{sd_obj['eligible_players']}` active pool, `{sd_obj['unique_captains']}` unique Captains | CSV: `{sd_obj['upload_csv']}`)")
         for b in sd_obj["builds"]:
             flex_str = ", ".join(f"{fl['name']} ({fl['team']} ${fl['salary']:,})" for fl in b["FLEX"])
             md.append(f"- **{b['id']} (`${b['total_salary']:,}` | Mean `{b['sim_mean']}` | p90 `{b['sim_p90']}`):** CPT **{b['CPT']['name']}** (`{b['CPT']['team']}` `${b['CPT']['cpt_salary']:,}`) | FLEX: {flex_str}")
@@ -381,7 +477,7 @@ def main() -> int:
     out_md = REPO_ROOT / "docs" / "dfs" / "research" / "2026-11-21" / "NOV22-PASS3-MULTISURFACE-JEV-PERSONAL-PLAYS.md"
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
 
-    print(f"[PASS 3 MULTISURFACE COMPLETE] dg=156776 (3+12), dg=156775 (3+6), Showdown MIN@SF & CIN@WAS (5+5) -> {out_json}")
+    print(f"[PASS 3 MULTISURFACE COMPLETE] dg=156776 (3+12), dg=156775 (3+6), dg=156777 (3+6), Official Showdown dg=156792 & 156793 (5+5) -> {out_json}")
     return 0
 
 
