@@ -12,15 +12,19 @@ Class B de-vigged fair lines.
 from __future__ import annotations
 
 import concurrent.futures
+import csv
 import json
 import math
 import pathlib
+import re
 import sys
 import time
+import unicodedata
 from datetime import datetime, timezone
 from typing import Any
 
 import numpy as np
+import pandas as pd
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERMES_JEV_PATH = pathlib.Path(r"C:\Users\Garrett\hermes-jev-skills")
@@ -47,9 +51,108 @@ def _utc_now() -> str:
 
 
 def _norm_player(name: str) -> str:
-    s = (name or "").lower().replace(".", "").replace("'", "").replace("-", " ")
+    s = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode("ascii").lower()
+    s = s.replace(".", "").replace("'", "").replace("-", " ")
     toks = [t for t in s.split() if t not in {"jr", "sr", "ii", "iii", "iv", "v"}]
     return "".join(toks)
+
+
+_FG_DRIVE_CACHE: dict[str, Any] | None = None
+
+
+def _load_pbp_fg_and_drive_priors() -> dict[str, Any]:
+    """Fit 2026 W1-10 PBP hierarchical FG logistic curve, per-kicker EB offsets, and team drive FGA rates."""
+    global _FG_DRIVE_CACHE
+    if _FG_DRIVE_CACHE is not None:
+        return _FG_DRIVE_CACHE
+
+    pbp_path = REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w10.parquet"
+    rosters_path = REPO_ROOT / "data" / "nflverse" / "rosters_2026.csv"
+    w = np.array([2.0236, -1.0248, -0.0500, 0.2120], dtype=np.float64)
+    team_eb_fga: dict[str, float] = {}
+    team_eb_dist: dict[str, float] = {}
+    kicker_eb_logit: dict[str, float] = {}
+    kicker_gp: dict[str, int] = {}
+    kicker_teams: dict[str, str] = {}
+    team_kicker_norm: dict[str, str] = {}
+
+    if pbp_path.exists():
+        df = pd.read_parquet(
+            pbp_path,
+            columns=[
+                "game_id", "week", "posteam", "field_goal_attempt",
+                "field_goal_result", "kick_distance", "kicker_player_name",
+                "wind", "roof",
+            ],
+        )
+        tgames = df[["game_id", "posteam"]].dropna().drop_duplicates()
+        tm_gp = tgames.groupby("posteam").size().to_dict()
+        fg = df[df["field_goal_attempt"] == 1].copy()
+        if len(fg) >= 50:
+            fg["made"] = (fg["field_goal_result"] == "made").astype(float)
+            fg["wind_clean"] = fg["wind"].fillna(0.0).where(~fg["roof"].isin(["dome", "closed"]), 0.0)
+            fg["outdoor"] = (~fg["roof"].isin(["dome", "closed"])).astype(float)
+            fg["dist_c"] = (fg["kick_distance"].fillna(40.0) - 40.0) / 10.0
+            X = np.column_stack([
+                np.ones(len(fg)),
+                fg["dist_c"].to_numpy(),
+                (fg["wind_clean"] / 10.0).to_numpy(),
+                fg["outdoor"].to_numpy(),
+            ])
+            y = fg["made"].to_numpy()
+            w_fit = np.zeros(4, dtype=np.float64)
+            for _ in range(25):
+                z = np.clip(X @ w_fit, -10.0, 10.0)
+                p_fit = 1.0 / (1.0 + np.exp(-z))
+                W = np.maximum(1e-6, p_fit * (1.0 - p_fit))
+                grad = X.T @ (p_fit - y) + 1e-3 * w_fit
+                H = (X.T * W) @ X + 1e-3 * np.eye(4)
+                w_fit -= np.linalg.solve(H, grad)
+            w = w_fit
+            fg["p_hat"] = 1.0 / (1.0 + np.exp(-np.clip(X @ w, -10.0, 10.0)))
+            league_fga = float(len(fg)) / max(1, len(tgames))
+            for tm, sub_tm in fg.groupby("posteam"):
+                n_g = int(tm_gp.get(str(tm), 9))
+                team_eb_fga[str(tm)] = (len(sub_tm) + 4.0 * league_fga) / float(n_g + 4.0)
+                team_eb_dist[str(tm)] = (float(sub_tm["kick_distance"].sum()) + 4.0 * 40.8) / float(len(sub_tm) + 4.0)
+                latest_k = str(sub_tm.sort_values("week").iloc[-1]["kicker_player_name"] or "")
+                if latest_k:
+                    team_kicker_norm[str(tm)] = _norm_player(latest_k)
+            for k_raw, sub_k in fg.groupby("kicker_player_name"):
+                att_k = float(len(sub_k))
+                made_k = float(sub_k["made"].sum())
+                exp_k = float(sub_k["p_hat"].sum())
+                var_k = float((sub_k["p_hat"] * (1.0 - sub_k["p_hat"])).sum())
+                shrunk_lo = (made_k - exp_k) / max(2.5, var_k + 6.0)
+                kicker_eb_logit[_norm_player(str(k_raw))] = float(np.clip(shrunk_lo, -0.45, 0.45))
+                kicker_gp[_norm_player(str(k_raw))] = int(sub_k["game_id"].nunique())
+
+    if rosters_path.exists():
+        with rosters_path.open("r", encoding="utf-8", errors="replace") as f:
+            for row in csv.DictReader(f):
+                if row.get("position") == "K" or row.get("depth_chart_position") == "K":
+                    nk = _norm_player(row.get("full_name") or "")
+                    tm = str(row.get("team") or "").strip().upper()
+                    if nk and tm:
+                        kicker_teams[nk] = tm
+                        # Link full-name kicker to PBP initial-surname kicker stats if available
+                        parts = (row.get("full_name") or "").split()
+                        if len(parts) >= 2:
+                            init_key = _norm_player(f"{parts[0][0]}.{parts[-1]}")
+                            if init_key in kicker_eb_logit and nk not in kicker_eb_logit:
+                                kicker_eb_logit[nk] = kicker_eb_logit[init_key]
+                                kicker_gp[nk] = kicker_gp.get(init_key, 6)
+
+    _FG_DRIVE_CACHE = {
+        "weights": w,
+        "team_eb_fga": team_eb_fga,
+        "team_eb_dist": team_eb_dist,
+        "kicker_eb_logit": kicker_eb_logit,
+        "kicker_gp": kicker_gp,
+        "kicker_teams": kicker_teams,
+        "team_kicker_norm": team_kicker_norm,
+    }
+    return _FG_DRIVE_CACHE
 
 
 def _ask_jev_with_retry(state: dict[str, Any], questions: dict[str, Any], retries: int = 3) -> dict[str, Any]:
@@ -176,6 +279,8 @@ def simulate_pass3_worlds(
 
     game_summaries: dict[str, Any] = {}
     game_period_worlds: dict[str, dict[str, np.ndarray]] = {}
+    team_fg_made: dict[str, np.ndarray] = {}
+    fg_priors = _load_pbp_fg_and_drive_priors()
     max_conservation_residual = 0.0
 
     for g in games:
@@ -233,7 +338,7 @@ def simulate_pass3_worlds(
         net_ppg_diff = (hm_o_ppg - hm_d_ppg) - (aw_o_ppg - aw_d_ppg)
         srs_diff = float(hm_ctx["srs"] - aw_ctx["srs"])
         net_epa_diff = float((hm_ctx["off_epa"] - hm_ctx["def_epa"]) - (aw_ctx["off_epa"] - aw_ctx["def_epa"]))
-        exp_margin = 1.85 + 0.28 * net_ppg_diff + 0.275 * srs_diff + 4.0 * net_epa_diff + 0.65 * (sit_hm - sit_aw)
+        exp_margin = 1.85 + 0.24 * net_ppg_diff + 0.25 * srs_diff + 4.0 * net_epa_diff + 0.65 * (sit_hm - sit_aw)
         mu_aw = float(np.clip(0.5 * (exp_tot - exp_margin), 9.5, 42.0))
         mu_hm = float(np.clip(0.5 * (exp_tot + exp_margin), 9.5, 42.0))
 
@@ -242,14 +347,14 @@ def simulate_pass3_worlds(
         z_aw = 0.55 * z_env + 0.835 * (t_raw[:, 1] / math.sqrt(2.0))
         z_hm = 0.55 * z_env + 0.835 * (t_raw[:, 2] / math.sqrt(2.0))
         z_script = rng.normal(0.0, 1.0, size=N_WORLDS)
-        pts_aw = np.clip(mu_aw + 7.2 * z_aw + 2.4 * z_script, 3.0, 56.0)
-        pts_hm = np.clip(mu_hm + 7.2 * z_hm - 2.4 * z_script, 3.0, 56.0)
+        pts_aw = np.clip(mu_aw + 7.2 * z_aw + 4.4 * z_script, 3.0, 56.0)
+        pts_hm = np.clip(mu_hm + 7.2 * z_hm - 4.4 * z_script, 3.0, 56.0)
 
         # Split full-game scores into 1Q and 1H using JEV Pass 3 opening-script & 1H/2H skew
         q1_share_mu = float(np.clip(0.225 + p3["q1_scoring_share_shift"], 0.16, 0.30))
-        h1_share_mu = float(np.clip(0.495 + p3["h1_scoring_share_shift"], 0.42, 0.58))
+        h1_share_mu = float(np.clip(0.508 + p3["h1_scoring_share_shift"], 0.43, 0.59))
         # Dirichlet period split across (Q1, Q2, H2) -> preserves Q1 + Q2 = 1H and 1H + H2 = Full exactly!
-        alpha_per = np.array([q1_share_mu, max(0.14, h1_share_mu - q1_share_mu), max(0.32, 1.0 - h1_share_mu)]) * 18.0
+        alpha_per = np.array([q1_share_mu, max(0.14, h1_share_mu - q1_share_mu), max(0.32, 1.0 - h1_share_mu)]) * 9.5
         per_aw = rng.dirichlet(alpha_per, size=N_WORLDS)
         per_hm = rng.dirichlet(alpha_per, size=N_WORLDS)
         q1_aw, h1_aw = pts_aw * per_aw[:, 0], pts_aw * (per_aw[:, 0] + per_aw[:, 1])
@@ -297,8 +402,8 @@ def simulate_pass3_worlds(
             def_pass_ypg = float((opp_comp.get("defense_pg") or {}).get("pass_y_pg") or 220.0)
             off_rush_ypg = float((off_comp.get("offense_pg") or {}).get("rush_y_pg") or 112.0)
             def_rush_ypg = float((opp_comp.get("defense_pg") or {}).get("rush_y_pg") or 112.0)
-            off_pass_gross = off_pass_ypg + 5.5
-            def_pass_gross = def_pass_ypg + 5.5
+            off_pass_gross = off_pass_ypg + 9.5
+            def_pass_gross = def_pass_ypg + 9.5
             qb_pbp_py = off_pass_gross
             if starter_qb and starter_qb.get("pbp_usage") and int(starter_qb.get("player_gp") or 0) > 0:
                 qgp = int(starter_qb["player_gp"])
@@ -307,7 +412,31 @@ def simulate_pass3_worlds(
             anchor_pass = 0.50 * qb_pbp_py + 0.25 * off_pass_gross + 0.25 * def_pass_gross
             anchor_rush = 0.55 * off_rush_ypg + 0.45 * def_rush_ypg
 
-            team_off_tds = np.maximum(0.35, (team_pts - 5.6) / 7.0)
+            # Hierarchical PBP Field Goal + Drive-Outcome Kicking Layer (Masters #5 + Sweeps #5)
+            tm_eb_fga = float(fg_priors["team_eb_fga"].get(tm, 2.09))
+            tm_avg_k_dist = float(fg_priors["team_eb_dist"].get(tm, 40.8))
+            is_outdoor_fg = 0.0 if wx.get("indoor", False) else 1.0
+            wind_fg_pen = -0.05 * (wind / 10.0) if (is_outdoor_fg > 0.5 and wind >= 8.0) else float(fg_priors["weights"][2]) * (0.0 if is_outdoor_fg < 0.5 else wind / 10.0)
+            elev_fg_boost = 0.14 if float(wx.get("elev_ft", 0.0)) >= 5000 else 0.0
+            k_norm_tm = fg_priors["team_kicker_norm"].get(tm, "")
+            k_eb_lo = float(fg_priors["kicker_eb_logit"].get(k_norm_tm, 0.0))
+            logit_fg = (
+                float(fg_priors["weights"][0])
+                + float(fg_priors["weights"][1]) * ((tm_avg_k_dist - 40.0) / 10.0)
+                + wind_fg_pen
+                + float(fg_priors["weights"][3]) * is_outdoor_fg
+                + elev_fg_boost
+                + k_eb_lo
+            )
+            p_fg_make = float(np.clip(1.0 / (1.0 + math.exp(-float(np.clip(logit_fg, -6.0, 6.0)))), 0.62, 0.94))
+            wp_world_pre = 1.0 / (1.0 + np.exp(-np.clip((team_pts - opp_pts) / 7.5, -6.0, 6.0)))
+            mu_fga_tm = np.clip((0.55 * tm_eb_fga + 0.45 * (2.09 + 0.032 * (team_pts - 22.2))) * 0.92 * np.where(wp_world_pre < 0.30, 0.84, 1.00), 0.85, 3.4)
+            fga_w = rng.poisson(np.maximum(0.25, mu_fga_tm * rng.gamma(8.5, 1.0 / 8.5, size=N_WORLDS)))
+            fg_made_w = rng.binomial(fga_w, p_fg_make)
+            team_fg_made[tm] = fg_made_w.astype(np.float32)
+            mean_fg_pts = 3.0 * float(np.mean(fg_made_w))
+
+            team_off_tds = np.maximum(0.35, (team_pts - (0.50 * 5.6 + 0.50 * (mean_fg_pts + 0.15))) / 6.98)
             exp_off_tds_game += float(np.mean(team_off_tds))
             pass_share = float(np.clip(
                 0.55 * tm_j["jev_pass_rate"] + 0.45 * tm_ctx["early_down_pass_rate"] + 0.04 * tm_p2["net_pass_efficiency_tilt"],
@@ -329,34 +458,49 @@ def simulate_pass3_worlds(
                 q_ypcomp = float(np.clip(float(starter_qb["pbp_usage"].get("pass_yds", 0.0)) / q_cp, 8.6, 13.8))
                 w_qypc = q_cp / (q_cp + 65.0)
                 eb_ypcomp = float(np.clip(w_qypc * q_ypcomp + (1.0 - w_qypc) * eb_ypcomp, 8.8, 13.4))
-            team_comps = np.clip(team_pass_yds / eb_ypcomp, 12.0, 38.0)
+            team_comps = np.clip(team_pass_yds / (eb_ypcomp * 0.985), 12.0, 38.0)
 
             def _eb_comp_weight(pl: dict[str, Any]) -> float:
                 gp = max(0, int(pl.get("player_gp") or 0))
                 dk_avg = float(pl["dk_avg_ppg"])
                 sal_prior = max(0.0, (float(pl["salary"]) - 2800.0) / 360.0)
                 if gp == 0 and dk_avg <= 0.1:
-                    return 0.06
-                role_prior = (0.70 * dk_avg + 0.22 * sal_prior) if pl["position"] in ("WR", "TE") else max(0.45, 0.36 * dk_avg + 0.12 * sal_prior)
+                    return 0.004
+                pos_p = pl["position"]
+                role_prior = (
+                    (0.58 * dk_avg + 0.24 * sal_prior)
+                    if pos_p in ("WR", "TE")
+                    else float(np.clip(0.14 * dk_avg + 0.06 * sal_prior, 0.35, 3.00))
+                )
                 u = pl.get("pbp_usage")
                 if u and gp > 0:
-                    rec_pg_s = float(u.get("receptions", 0.0)) / gp
+                    rec_cnt = float(u.get("receptions", 0.0))
+                    tgt_cnt = float(u.get("targets", 0.0))
+                    rec_pg_s = rec_cnt / gp
                     ewma_rec_pg = float(u.get("ewma_receptions_pg", rec_pg_s))
-                    rec_rate = 0.45 * ewma_rec_pg + 0.55 * rec_pg_s
-                    tgt_rate = float(u.get("targets", 0.0)) / gp
-                    pbp_comp_val = rec_rate * 1.0 + tgt_rate * 0.45
-                    w_pbp = gp / (gp + 3.0)
-                    return max(0.10, w_pbp * pbp_comp_val + (1.0 - w_pbp) * role_prior)
-                return max(0.10, role_prior)
+                    l4_gp_r = int(u.get("l4_gp") or 0)
+                    if l4_gp_r >= 1:
+                        l4_rec_pg = float(u.get("l4_receptions", 0.0)) / float(l4_gp_r)
+                        w_l4_r = l4_gp_r / (l4_gp_r + 1.5)
+                        rec_rate = w_l4_r * l4_rec_pg + (1.0 - w_l4_r) * (0.50 * ewma_rec_pg + 0.50 * rec_pg_s)
+                    else:
+                        rec_rate = 0.78 * ewma_rec_pg
+                    pos_cr_prior = 0.78 if pos_p == "RB" else (0.73 if pos_p == "TE" else 0.62)
+                    eb_cr = float(np.clip((rec_cnt + 3.0 * pos_cr_prior) / (tgt_cnt + 3.0), 0.50, 0.85))
+                    tgt_rate = tgt_cnt / gp
+                    pbp_comp_val = (rec_rate * 1.12 + (tgt_rate * eb_cr) * 0.42) * (1.08 if pos_p == "RB" else 1.0)
+                    w_pbp = gp / (gp + (1.8 if pos_p == "RB" else 2.5))
+                    return max(0.015, w_pbp * pbp_comp_val + (1.0 - w_pbp) * role_prior)
+                return max(0.015, role_prior)
 
             def _eb_ypr(pl: dict[str, Any]) -> float:
-                pos_prior = {"WR": 12.6, "TE": 10.2, "RB": 7.5}.get(pl["position"], 10.5)
+                pos_prior = {"WR": 12.5, "TE": 10.1, "RB": 6.2}.get(pl["position"], 10.5)
                 u = pl.get("pbp_usage") or {}
                 rec_cnt = float(u.get("receptions", 0.0))
                 if rec_cnt >= 3.0:
-                    obs_ypr = float(np.clip(float(u.get("rec_yds", 0.0)) / rec_cnt, 4.5, 22.0))
-                    w_ypr = rec_cnt / (rec_cnt + 18.0)
-                    return float(np.clip(w_ypr * obs_ypr + (1.0 - w_ypr) * pos_prior, 5.5, 19.5))
+                    obs_ypr = float(np.clip(float(u.get("rec_yds", 0.0)) / rec_cnt, 3.8, 22.0))
+                    w_ypr = rec_cnt / (rec_cnt + 14.0)
+                    return float(np.clip(w_ypr * obs_ypr + (1.0 - w_ypr) * pos_prior, 4.4, 19.5))
                 return pos_prior
 
             def _eb_rz_td_weight(pl: dict[str, Any]) -> float:
@@ -420,7 +564,10 @@ def simulate_pass3_worlds(
                     return float(np.clip(w_y * obs_ypc + (1.0 - w_y) * 4.00, 3.05, 5.35))
                 return 4.00
 
-            rec_candidates = sorted(wrs_tes + rbs[:4], key=lambda i: (-_eb_comp_weight(pool[i]), -pool[i]["salary"]))
+            all_rec_sorted = sorted(wrs_tes + rbs[:4], key=lambda i: (-_eb_comp_weight(pool[i]), -pool[i]["salary"]))
+            rec_candidates = [i for i in all_rec_sorted if _eb_comp_weight(pool[i]) >= 0.04 or float(pool[i]["salary"]) >= 3500.0]
+            if len(rec_candidates) < 3:
+                rec_candidates = all_rec_sorted[:max(3, len(all_rec_sorted))]
             comp_shares = np.zeros((N_WORLDS, len(rec_candidates)), dtype=np.float64)
             yds_shares = np.zeros((N_WORLDS, len(rec_candidates)), dtype=np.float64)
             rec_td_shares = np.zeros((N_WORLDS, len(rec_candidates)), dtype=np.float64)
@@ -444,7 +591,7 @@ def simulate_pass3_worlds(
                         q_active[:, col_j] = (rng.random(N_WORLDS) < 0.72).astype(np.float64)
 
                 # Conserved completion, yardage (position/aDOT YPR), and red-zone receiving TD shares
-                alpha_vec = np.maximum(0.02, (raw_w / max(1e-9, raw_w.sum())) * 13.5)
+                alpha_vec = np.maximum(0.005, (raw_w / max(1e-9, raw_w.sum())) * 15.5)
                 dir_draws = rng.gamma(alpha_vec, 1.0, size=(N_WORLDS, len(rec_candidates))) * q_active
                 comp_shares = dir_draws / np.maximum(1e-9, dir_draws.sum(axis=1, keepdims=True))
                 yds_raw = comp_shares * eb_ypr_vec[None, :]
@@ -639,6 +786,15 @@ def simulate_pass3_worlds(
                 rb_alpha = np.maximum(0.02, (rb_raw / max(1e-9, rb_raw.sum())) * 8.5)
                 rb_draws = rng.gamma(rb_alpha, 1.0, size=(N_WORLDS, len(active_rbs)))
                 rb_att_shares = rb_draws / np.maximum(1e-9, rb_draws.sum(axis=1, keepdims=True))
+                if len(active_rbs) >= 2:
+                    blowout_shift = np.clip((wp_world - 0.78) / 0.22, 0.0, 1.0) * 0.22
+                    take_rb1 = rb_att_shares[:, 0] * blowout_shift
+                    rb_att_shares[:, 0] -= take_rb1
+                    if len(active_rbs) >= 3:
+                        rb_att_shares[:, 1] += 0.70 * take_rb1
+                        rb_att_shares[:, 2] += 0.30 * take_rb1
+                    else:
+                        rb_att_shares[:, 1] += take_rb1
                 rb_yds_raw = rb_att_shares * eb_ypc_vec[None, :]
                 team_rb_w_ypc = np.maximum(2.5, rb_yds_raw.sum(axis=1))
                 rb_yds_shares = rb_yds_raw / team_rb_w_ypc[:, None]
@@ -757,6 +913,9 @@ def simulate_pass3_worlds(
         "max_conservation_residual": max_conservation_residual,
         "game_summaries": game_summaries,
         "game_period_worlds": game_period_worlds,
+        "team_fg_made": team_fg_made,
+        "kicker_roster_teams": fg_priors["kicker_teams"],
+        "kicker_gp_map": fg_priors["kicker_gp"],
         "player_summaries": player_summaries,
     }
 
@@ -864,15 +1023,44 @@ def evaluate_360_stage5_gate(
             "receptions": sim["receptions"],
             "anytime_td": sim["any_tds"],
         }
+        k_roster_teams = sim.get("kicker_roster_teams") or {}
+        k_gp_map = sim.get("kicker_gp_map") or {}
+        team_fg_map = sim.get("team_fg_made") or {}
+        aw_g, hm_g = m.split("@")
+        known_k_teams = {
+            k_roster_teams[_norm_player(pp["player"])]
+            for pp in (pin_g.get("player_props") or [])
+            if pp.get("market") == "fg_made" and k_roster_teams.get(_norm_player(pp["player"])) in (aw_g, hm_g)
+        }
+        other_k_team = next(iter({aw_g, hm_g} - known_k_teams), None)
+
         for pp in pin_g.get("player_props") or []:
             mkt = pp.get("market")
-            if mkt not in stat_arrays or pp.get("line") is None:
+            if pp.get("line") is None:
                 continue
-            p_idx = idx_by_name.get(_norm_player(pp["player"]))
-            if p_idx is None:
+            if mkt == "fg_made":
+                nk_p = _norm_player(pp["player"])
+                k_tm = k_roster_teams.get(nk_p)
+                if k_tm not in (aw_g, hm_g):
+                    k_tm = other_k_team
+                if not k_tm or k_tm not in team_fg_map:
+                    continue
+                gp = int(k_gp_map.get(nk_p, 6))
+                pos_p = "K"
+                status_p = "ACTIVE"
+                arr = team_fg_map[k_tm].astype(np.float64)
+                p_team = k_tm
+            elif mkt in stat_arrays:
+                p_idx = idx_by_name.get(_norm_player(pp["player"]))
+                if p_idx is None:
+                    continue
+                gp = int(pool[p_idx].get("player_gp") or 0)
+                pos_p = pool[p_idx]["position"]
+                status_p = pool[p_idx]["status"]
+                arr = stat_arrays[mkt][:, p_idx].astype(np.float64)
+                p_team = pool[p_idx]["team"]
+            else:
                 continue
-            gp = int(pool[p_idx].get("player_gp") or 0)
-            arr = stat_arrays[mkt][:, p_idx].astype(np.float64)
             line_v = float(pp["line"])
             mo = float(np.mean(arr > line_v))
             mu = float(np.mean(arr < line_v))
@@ -882,15 +1070,15 @@ def evaluate_360_stage5_gate(
             eo, eu = mo - fo, mu - fu
             best_edge = max(eo, eu)
             side = "OVER" if eo >= eu else "UNDER"
-            qual = (gp >= 3) and (pool[p_idx]["status"] != "Q") and (best_edge >= 0.085) and (float(np.mean(arr)) > 0.1)
+            qual = (gp >= 3) and (status_p != "Q") and (best_edge >= 0.085) and (float(np.mean(arr)) > 0.1)
             conf = int(round(np.clip(50.0 + best_edge * 180.0, 40.0, 84.0)))
             prop_verdicts.append({
                 "matchup": m,
                 "player": pp["player"],
-                "team": pool[p_idx]["team"],
-                "position": pool[p_idx]["position"],
+                "team": p_team,
+                "position": pos_p,
                 "player_gp": gp,
-                "status": pool[p_idx]["status"],
+                "status": status_p,
                 "market": mkt,
                 "line": line_v,
                 "sim_mean": round(float(np.mean(arr)), 2),

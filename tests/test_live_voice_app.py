@@ -181,7 +181,7 @@ def test_priors_section_reports_epoch_metrics():
     assert pri["available"] is True, "team priors artifact must be present for this check"
     assert pri["epochs_run"] >= 1
     assert pri["team_priors_count"] >= 1
-    assert pri["week8_status"] in {"ABSENT_FROM_SOURCE_PARQUET", "INCLUDED"}
+    assert pri["week8_status"] in {"ABSENT_FROM_SOURCE_PARQUET", "INCLUDED", "PRESENT_REAL_NFLVERSE_PBP"}
     # The trainer emits brier_pass/logloss_pass/ece_pass. If the digest reads the
     # wrong keys these come back None and the spoken briefing silently loses every
     # calibration number -- so assert them non-None, not truthy-if-present.
