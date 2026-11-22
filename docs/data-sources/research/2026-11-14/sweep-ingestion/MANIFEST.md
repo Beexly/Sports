@@ -744,3 +744,45 @@ precedent). Motif spot-verified the delta against the final
 report file: 49 unique status IDs in the report = 48 delta
 keys + the 1 SEEN re-open.
 Running corpus total: 13,583 records.
+## 2026-11-22 X analytics AM delta
+
+File: delta-2026-11-22-x-analytics-am.jsonl (38,136 bytes, 44 records)
+Source: section-22.md (GSE advanced-metrics benchmark sweep,
+morning run 2026-11-22; section landed on Sports main at
+1e5e17e with 8 full-table CSVs in docs/research/2026-11-22/
+full-tables/). All 44 records verdict INVENTORIED.
+Breakdown: 4 genuinely new (Ball Placement when Pressured,
+WR Avg Separation Leaders, WR Avg Separation by Team,
+EPA/Play Allowed to Opposing QBs by Week PARTIAL),
+13 different-angle notes, 5 data-endpoint records,
+18 per-account coverage, 4 home-feed/term-search records.
+4 ID-keyed, 40 slug-keyed. 8 section items skipped as
+duplicates already in corpus via the x-for-you lane
+(Off-Target Throw Rate, Total QB EPA when Pressured,
+QB efficiency when blitzed, CFB pressure-free streaks,
+Matchup Cards, QB vs OL sack responsibility, Open Route
+Rate) plus 2 intra-section duplicates. Ball Placement
+when Pressured kept as a distinct-status-ID record with
+full 29-row values; its relationship to the values-unread
+x-for-you record is stated in its summary. Motif
+spot-verified: 44 lines, 16 keys in canonical order,
+0 em/en dashes, headline items present.
+Running corpus total: 13,627 records.
+## 2026-11-22 IG For You AM delta
+
+File: delta-2026-11-22-ig-am.jsonl (51,999 bytes, 54 records)
+Source report: 2026-11-22-AM.md (Instagram For You
+discovery sweep, morning run). All 54 NEW organic posts:
+20 dossiers + 34 inventoried-only (34/34 with codes).
+All 54 shortcode-keyed, 0 media-ID-keyed, 0 slug-keyed.
+0 duplicates against the full corpus. Verdicts:
+TEST (bundle) 1 (dossier 01, 10-repo @gittrend.io
+carousel), TEST 1 (prism-download-manager), LEARN-ONLY 2,
+CONTEXT-ONLY 50. 13 ads excluded by rule. Strongest:
+obra/superpowers, pingdotgg/t3code, morluto/rea,
+FortoGraphy/prism-download-manager. Provenance catches
+in the report: ARTEX translation (upstream Autumn-27),
+Prism name collision with the Yigder/Prism YT Music
+client. Motif spot-verified: 54 lines, 16 keys in
+canonical order, 0 em/en dashes, headline items present.
+Running corpus total: 13,681 records.
