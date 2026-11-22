@@ -40,7 +40,13 @@ def normalize_team(code: str) -> str:
 
 
 def fetch_json(url: str, timeout: int = 12) -> dict[str, Any]:
-    req = urllib.request.Request(url, headers={"User-Agent": "GSE-Slate-Fetcher/2.0"})
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "application/json",
+        },
+    )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 

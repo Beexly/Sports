@@ -23655,3 +23655,20 @@ Counts (timeline items in window, originals + replies + reposts): @PFF ~27, @cma
 - Filed as printed, not reconciled: @sfdata9ers Accuracy Under Pressure rank gap (no rank 8 in the read list); Negative Air Yards values as printed (Mahomes 25% listed first, then Herbert 29%, Stroud 30%).
 - NOT wired: inventory only, per charter. Innovation kernels are recorded above as attributed notes, not build orders.
 - Attack running on each gap: next run starts after watermark 2124155913757978954 and re-checks the out-of-window Baltimore vs Carolina card (2124158676072010151), the PARTIAL charts above, and @FTNData / @NFLResearcher / @NerdingonNFL access.
+
+---
+
+## 2026-11-21 OVERNIGHT REALIGN CYCLE 1 VERIFICATION
+
+- **Logged At:** `2026-11-21T18:11:00-06:00` (Branch `feat/overnight-goal-2026-11-21`)
+- **Scope & Canonical Slate ID:** Combined Sun-Mon NFL slate (`2026-11-22` to `2026-11-23`), indexed by ESPN 2026 Scoreboard & DraftKings `dg=156776` as canonical **Week 11** (`12` Sun-Mon games; `ATL, CLE, GB, LAR, NE, SEA` on bye; TNF `IND@HOU` `STATUS_FINAL`).
+- **Layer 1-7 Data Refresh (`scripts/ops/refresh_nov22_sun_mon_all_layers.py`):**
+  - `26,246` PBP rows (`Weeks 1-10`); `20` Nov 21 sweep tables wired (`137` players indexed in `intelligence/ingestion/nov21_analytics_sweep_loader.py` with initial+last name merging); `630` DK `dg=156776` rows (`543` active pool, `87` excluded `OUT`/`IR`/`D`); `120` live ESPN injuries; `24` FTN teams; `24` compendium teams; `7,218 ft` Mexico City & `5,280 ft` Denver elevation factors.
+  - Standing rulings enforced: `Geno Smith` (`NYJ` QB1 `$4,900` ACTIVE), `Mike Evans` (`SF` WR `$6,000` `Q`), `Kenneth Walker III` (`KC` RB `$9,000` `OUT`).
+  - Honest-empty & price-check-only gates: Referee assignments = `HONEST_EMPTY_UNPOSTED_PREGAME`; Odds/props `used_in_simulation_features: false` (`19,242` prop items, `0` two-sided over/under priced Saturday evening; game ML/spread/totals 100% live two-sided).
+- **Multi-Pass Snap-by-Snap JEV Simulation (`scripts/ops/run_nov22_sun_mon_jev_full_slate_sim.py`):**
+  - Executed `1,719` Pass-1 live JEV snaps (`~typesafe/jev-latest`) across all 12 games, deepened Pass-2 situational overlays + Empirical-Bayes (`gp / (gp + 4.0)`) usage shrinkage regenerating `10,000 x 543` worlds. Stage 5 Conjunction Gate marked `LV@DEN` `PASS` (`publishAllowed: false`); `11` ML verdicts qualified vs DK fair probs.
+- **Exhaustive HiGHS Personal Lineups (`scripts/ops/solve_nov22_sun_mon_exhaustive_personal_plays.py`):**
+  - Provably optimal `mip_rel_gap = 0.0` over `315,131,850,493,608,115` exact `<= $50,000` feasible 9-man combos (`315,170,836,692,096,000` unrestricted). Private personal portfolio (`Cash=3`, `GPP=12`, `GlobalTop=10`, plus `10` `Mike Evans (Q)` SNF/MNF late-swap pivots) saved strictly behind private repo docs/files (`docs/dfs/research/2026-11-21/NOV22-SUN-MON-JEV-EXHAUSTIVE-PERSONAL-PLAYS.md`, `data/dfs/garrett_personal_nov22_sun_mon_optimal_dk_upload_2026_11_21.csv`), zero presence in `apps/web/public`.
+- **Storefront E2E, Connectors & Brain Feed:**
+  - Live storefront routes HTTP `200` (`leaked_terms=[]`), `/api/picks` & `/api/picks/daily-slate` fail-closed `503`, external connectors HTTP `200` (`espn_scoreboard`, `draftkings_dg156776`, `open_meteo`, `sx_bet`, `kalshi`, `pinnacle_guest`), `brain/feeds/2026-11-21/nov21_analytics_sweep_and_jev_sun_mon_feed.jsonl` (`3` rows). Verification ledger: `docs/predictions/research/2026-11-21/nov22-sun-mon-realign-verification-ledger.md`.

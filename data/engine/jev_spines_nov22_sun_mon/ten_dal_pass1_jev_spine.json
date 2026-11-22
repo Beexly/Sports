@@ -1,0 +1,4982 @@
+{
+  "schema": "gse_nov22_jev_pass1_spine_v1",
+  "generated_at_utc": "2026-11-21T23:58:53Z",
+  "matchup": "TEN@DAL",
+  "snap_count": 142,
+  "away_ctx": {
+    "team": "TEN",
+    "qb1": "Cam Ward",
+    "qb1_status": "ACTIVE",
+    "rb1": "Tony Pollard",
+    "wr1": "Carnell Tate",
+    "wr2": "Calvin Ridley",
+    "srs": -9.0,
+    "off_ppg": 22.0,
+    "def_ppg_allowed": 22.0,
+    "rz_td_pct": 0.542,
+    "proe": -0.1018,
+    "early_down_pass_rate": 0.47383000000000003,
+    "pace_sec": 29.37,
+    "off_epa": -0.1345,
+    "def_epa": 0.0571,
+    "blitz_rate": 0.2417,
+    "man_rate": 0.3323,
+    "qb_sweep": {
+      "display_name": "Cam Ward",
+      "qb_aggressiveness_pct": 10.0,
+      "turnover_worthy_throw_rate_pct": 2.4
+    },
+    "rb1_sweep": {
+      "display_name": "Tony Pollard",
+      "badass_rating": 56.0,
+      "yards_after_contact": 3.5,
+      "yards_before_contact": 1.0,
+      "missed_tackles_per_10_carries": 1.4,
+      "yards_per_carry": 4.4
+    },
+    "wr1_sweep": {},
+    "team_sweep": {
+      "playoff_sos_qb_rank": 14.3,
+      "playoff_sos_rb_rank": 8.0,
+      "playoff_sos_te_rank": 13.3,
+      "playoff_sos_wr_rank": 16.0
+    },
+    "excluded_players": [
+      {
+        "name": "Wan'Dale Robinson",
+        "pos": "WR",
+        "team": "TEN",
+        "salary": 5000,
+        "status": "IR"
+      },
+      {
+        "name": "Tyjae Spears",
+        "pos": "RB",
+        "team": "TEN",
+        "salary": 4500,
+        "status": "IR"
+      },
+      {
+        "name": "Jaren Kanak",
+        "pos": "TE",
+        "team": "TEN",
+        "salary": 2500,
+        "status": "IR"
+      }
+    ],
+    "questionable_players": [
+      "Carnell Tate"
+    ]
+  },
+  "home_ctx": {
+    "team": "DAL",
+    "qb1": "Dak Prescott",
+    "qb1_status": "ACTIVE",
+    "rb1": "Javonte Williams",
+    "wr1": "CeeDee Lamb",
+    "wr2": "George Pickens",
+    "srs": -1.7,
+    "off_ppg": 22.0,
+    "def_ppg_allowed": 22.0,
+    "rz_td_pct": 0.737,
+    "proe": -0.0136,
+    "early_down_pass_rate": 0.5311600000000001,
+    "pace_sec": 27.18,
+    "off_epa": 0.114,
+    "def_epa": 0.1384,
+    "blitz_rate": 0.2366,
+    "man_rate": 0.3228,
+    "qb_sweep": {
+      "display_name": "Dak Prescott",
+      "qb_aggressiveness_pct": 19.0,
+      "turnover_worthy_throw_rate_pct": 2.8,
+      "sacks_per_pressure_vs_expected_pp": -4.4
+    },
+    "rb1_sweep": {
+      "display_name": "Javonte Williams",
+      "badass_rating": 48.0,
+      "yards_after_contact": 2.8,
+      "yards_before_contact": 1.3,
+      "missed_tackles_per_10_carries": 1.4,
+      "yards_per_carry": 4.1
+    },
+    "wr1_sweep": {
+      "display_name": "CeeDee Lamb",
+      "contested_catches": 16
+    },
+    "team_sweep": {
+      "playoff_sos_qb_rank": 20.0,
+      "playoff_sos_rb_rank": 28.3,
+      "playoff_sos_te_rank": 22.3,
+      "playoff_sos_wr_rank": 21.0
+    },
+    "excluded_players": [
+      {
+        "name": "Tyler Goodson",
+        "pos": "RB",
+        "team": "DAL",
+        "salary": 4000,
+        "status": "IR"
+      },
+      {
+        "name": "Malik Davis",
+        "pos": "RB",
+        "team": "DAL",
+        "salary": 4000,
+        "status": "IR"
+      },
+      {
+        "name": "Jake Ferguson",
+        "pos": "TE",
+        "team": "DAL",
+        "salary": 3600,
+        "status": "OUT"
+      },
+      {
+        "name": "Jonathan Mingo",
+        "pos": "WR",
+        "team": "DAL",
+        "salary": 3000,
+        "status": "OUT"
+      },
+      {
+        "name": "Princeton Fant",
+        "pos": "TE",
+        "team": "DAL",
+        "salary": 2500,
+        "status": "IR"
+      }
+    ],
+    "questionable_players": [
+      "Luke Schoonmaker"
+    ]
+  },
+  "team_jev_agg": {
+    "TEN": {
+      "snaps_sampled": 55,
+      "jev_pass_rate": 0.6424,
+      "jev_explosive_rate": 0.0731,
+      "jev_sack_tfl_rate": 0.0571,
+      "jev_turnover_rate": 0.0413,
+      "jev_pressure_noul": 0.3733,
+      "jev_coach_edge_noul": 0.3891,
+      "jev_role_shares": {
+        "WR1": 0.6711,
+        "WR2": 0.1285,
+        "WR3": 0.0678,
+        "TE1": 0.0795,
+        "RB1": 0.0531
+      }
+    },
+    "DAL": {
+      "snaps_sampled": 87,
+      "jev_pass_rate": 0.6438,
+      "jev_explosive_rate": 0.1006,
+      "jev_sack_tfl_rate": 0.0323,
+      "jev_turnover_rate": 0.0211,
+      "jev_pressure_noul": 0.2717,
+      "jev_coach_edge_noul": 0.6508,
+      "jev_role_shares": {
+        "WR1": 0.7417,
+        "WR2": 0.0109,
+        "WR3": 0.0303,
+        "TE1": 0.0585,
+        "RB1": 0.1585
+      }
+    }
+  },
+  "snaps": [
+    {
+      "snap": 1,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.22,
+        "outside_zone_run": 0.16,
+        "quick_game_rpo": 0.3,
+        "play_action_intermediate": 0.23,
+        "deep_shot_pass": 0.04,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.1,
+        "short_gain_1_4": 0.23,
+        "chain_mover_5_11": 0.52,
+        "explosive_12_24": 0.09,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.16,
+        "WR1": 0.77,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 2,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.22,
+        "outside_zone_run": 0.15,
+        "quick_game_rpo": 0.29,
+        "play_action_intermediate": 0.23,
+        "deep_shot_pass": 0.05,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.15,
+        "short_gain_1_4": 0.21,
+        "chain_mover_5_11": 0.52,
+        "explosive_12_24": 0.08,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.13,
+        "WR1": 0.8,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.25,
+      "p_edge": 0.68,
+      "pts": 0
+    },
+    {
+      "snap": 3,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 3,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.13,
+        "outside_zone_run": 0.1,
+        "quick_game_rpo": 0.28,
+        "play_action_intermediate": 0.38,
+        "deep_shot_pass": 0.04,
+        "screen_or_draw": 0.07
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.15,
+        "short_gain_1_4": 0.25,
+        "chain_mover_5_11": 0.48,
+        "explosive_12_24": 0.07,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.12,
+        "WR1": 0.79,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.65,
+      "pts": 0
+    },
+    {
+      "snap": 4,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 4,
+      "ydstogo": 8,
+      "off_probs": {
+        "inside_zone_run": 0.06,
+        "outside_zone_run": 0.05,
+        "quick_game_rpo": 0.33,
+        "play_action_intermediate": 0.43,
+        "deep_shot_pass": 0.07,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.06,
+        "no_gain_or_inc": 0.38,
+        "short_gain_1_4": 0.15,
+        "chain_mover_5_11": 0.32,
+        "explosive_12_24": 0.06,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.09,
+        "WR1": 0.82,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.63,
+      "pts": 0
+    },
+    {
+      "snap": 5,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 4,
+      "ydstogo": 8,
+      "off_probs": {
+        "go_for_it_pass": 0.26,
+        "go_for_it_run": 0.05,
+        "field_goal_attempt": 0.31,
+        "punt": 0.38
+      },
+      "out_probs": {
+        "turnover": 0.07,
+        "sack_or_tfl": 0.11,
+        "no_gain_or_inc": 0.38,
+        "short_gain_1_4": 0.12,
+        "chain_mover_5_11": 0.22,
+        "explosive_12_24": 0.08,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.11,
+        "WR1": 0.77,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.63,
+      "pts": 0
+    },
+    {
+      "snap": 6,
+      "qtr": 1,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 9,
+      "off_probs": {
+        "inside_zone_run": 0.17,
+        "outside_zone_run": 0.14,
+        "quick_game_rpo": 0.32,
+        "play_action_intermediate": 0.23,
+        "deep_shot_pass": 0.07,
+        "screen_or_draw": 0.07
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.18,
+        "short_gain_1_4": 0.3,
+        "chain_mover_5_11": 0.43,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.7,
+        "WR2": 0.13,
+        "WR3": 0.06,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.34,
+      "p_edge": 0.41,
+      "pts": 0
+    },
+    {
+      "snap": 7,
+      "qtr": 1,
+      "poss": "TEN",
+      "down": 3,
+      "ydstogo": 1,
+      "off_probs": {
+        "inside_zone_run": 0.1,
+        "outside_zone_run": 0.09,
+        "quick_game_rpo": 0.34,
+        "play_action_intermediate": 0.32,
+        "deep_shot_pass": 0.05,
+        "screen_or_draw": 0.1
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.2,
+        "short_gain_1_4": 0.27,
+        "chain_mover_5_11": 0.42,
+        "explosive_12_24": 0.04,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.67,
+        "WR2": 0.15,
+        "WR3": 0.06,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.34,
+      "p_edge": 0.42,
+      "pts": 0
+    },
+    {
+      "snap": 8,
+      "qtr": 1,
+      "poss": "TEN",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.44,
+        "outside_zone_run": 0.11,
+        "quick_game_rpo": 0.32,
+        "play_action_intermediate": 0.06,
+        "deep_shot_pass": 0.01,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.19,
+        "short_gain_1_4": 0.74,
+        "chain_mover_5_11": 0.03,
+        "explosive_12_24": 0.01,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.09,
+        "WR1": 0.63,
+        "WR2": 0.1,
+        "WR3": 0.05,
+        "TE1": 0.13
+      },
+      "p_pressure": 0.37,
+      "p_edge": 0.44,
+      "pts": 0
+    },
+    {
+      "snap": 9,
+      "qtr": 1,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.2,
+        "outside_zone_run": 0.15,
+        "quick_game_rpo": 0.32,
+        "play_action_intermediate": 0.2,
+        "deep_shot_pass": 0.05,
+        "screen_or_draw": 0.08
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.23,
+        "short_gain_1_4": 0.31,
+        "chain_mover_5_11": 0.36,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.06,
+        "WR1": 0.62,
+        "WR2": 0.18,
+        "WR3": 0.07,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.34,
+      "p_edge": 0.41,
+      "pts": 0
+    },
+    {
+      "snap": 10,
+      "qtr": 1,
+      "poss": "TEN",
+      "down": 3,
+      "ydstogo": 1,
+      "off_probs": {
+        "inside_zone_run": 0.12,
+        "outside_zone_run": 0.1,
+        "quick_game_rpo": 0.34,
+        "play_action_intermediate": 0.29,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.21,
+        "short_gain_1_4": 0.3,
+        "chain_mover_5_11": 0.36,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.7,
+        "WR2": 0.12,
+        "WR3": 0.07,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.35,
+      "p_edge": 0.4,
+      "pts": 0
+    },
+    {
+      "snap": 11,
+      "qtr": 1,
+      "poss": "TEN",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.43,
+        "outside_zone_run": 0.1,
+        "quick_game_rpo": 0.34,
+        "play_action_intermediate": 0.05,
+        "deep_shot_pass": 0.01,
+        "screen_or_draw": 0.07
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.18,
+        "short_gain_1_4": 0.74,
+        "chain_mover_5_11": 0.03,
+        "explosive_12_24": 0.01,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.08,
+        "WR1": 0.66,
+        "WR2": 0.07,
+        "WR3": 0.05,
+        "TE1": 0.14
+      },
+      "p_pressure": 0.36,
+      "p_edge": 0.45,
+      "pts": 0
+    },
+    {
+      "snap": 12,
+      "qtr": 1,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 8,
+      "off_probs": {
+        "inside_zone_run": 0.23,
+        "outside_zone_run": 0.18,
+        "quick_game_rpo": 0.31,
+        "play_action_intermediate": 0.16,
+        "deep_shot_pass": 0.04,
+        "screen_or_draw": 0.08
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.22,
+        "short_gain_1_4": 0.32,
+        "chain_mover_5_11": 0.36,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.06,
+        "WR1": 0.7,
+        "WR2": 0.13,
+        "WR3": 0.06,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.34,
+      "p_edge": 0.42,
+      "pts": 0
+    },
+    {
+      "snap": 13,
+      "qtr": 1,
+      "poss": "TEN",
+      "down": 3,
+      "ydstogo": 6,
+      "off_probs": {
+        "inside_zone_run": 0.13,
+        "outside_zone_run": 0.09,
+        "quick_game_rpo": 0.33,
+        "play_action_intermediate": 0.31,
+        "deep_shot_pass": 0.04,
+        "screen_or_draw": 0.1
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.23,
+        "short_gain_1_4": 0.25,
+        "chain_mover_5_11": 0.42,
+        "explosive_12_24": 0.04,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.07,
+        "WR1": 0.61,
+        "WR2": 0.15,
+        "WR3": 0.07,
+        "TE1": 0.1
+      },
+      "p_pressure": 0.36,
+      "p_edge": 0.43,
+      "pts": 0
+    },
+    {
+      "snap": 14,
+      "qtr": 1,
+      "poss": "TEN",
+      "down": 4,
+      "ydstogo": 6,
+      "off_probs": {
+        "inside_zone_run": 0.09,
+        "outside_zone_run": 0.05,
+        "quick_game_rpo": 0.48,
+        "play_action_intermediate": 0.27,
+        "deep_shot_pass": 0.03,
+        "screen_or_draw": 0.08
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.08,
+        "no_gain_or_inc": 0.36,
+        "short_gain_1_4": 0.26,
+        "chain_mover_5_11": 0.25,
+        "explosive_12_24": 0.02,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.61,
+        "WR2": 0.18,
+        "WR3": 0.07,
+        "TE1": 0.09
+      },
+      "p_pressure": 0.35,
+      "p_edge": 0.42,
+      "pts": 0
+    },
+    {
+      "snap": 15,
+      "qtr": 1,
+      "poss": "TEN",
+      "down": 4,
+      "ydstogo": 6,
+      "off_probs": {
+        "go_for_it_pass": 0.21,
+        "go_for_it_run": 0.07,
+        "field_goal_attempt": 0.26,
+        "punt": 0.46
+      },
+      "out_probs": {
+        "turnover": 0.09,
+        "sack_or_tfl": 0.07,
+        "no_gain_or_inc": 0.43,
+        "short_gain_1_4": 0.16,
+        "chain_mover_5_11": 0.19,
+        "explosive_12_24": 0.04,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.06,
+        "WR1": 0.58,
+        "WR2": 0.17,
+        "WR3": 0.08,
+        "TE1": 0.11
+      },
+      "p_pressure": 0.36,
+      "p_edge": 0.39,
+      "pts": 0
+    },
+    {
+      "snap": 16,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 5,
+      "off_probs": {
+        "inside_zone_run": 0.24,
+        "outside_zone_run": 0.17,
+        "quick_game_rpo": 0.27,
+        "play_action_intermediate": 0.23,
+        "deep_shot_pass": 0.04,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.14,
+        "short_gain_1_4": 0.25,
+        "chain_mover_5_11": 0.49,
+        "explosive_12_24": 0.08,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.13,
+        "WR1": 0.79,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.69,
+      "pts": 0
+    },
+    {
+      "snap": 17,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.2,
+        "outside_zone_run": 0.11,
+        "quick_game_rpo": 0.33,
+        "play_action_intermediate": 0.27,
+        "deep_shot_pass": 0.02,
+        "screen_or_draw": 0.07
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.12,
+        "short_gain_1_4": 0.36,
+        "chain_mover_5_11": 0.42,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.16,
+        "WR1": 0.74,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.25,
+      "p_edge": 0.65,
+      "pts": 0
+    },
+    {
+      "snap": 18,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 14,
+      "off_probs": {
+        "inside_zone_run": 0.25,
+        "outside_zone_run": 0.17,
+        "quick_game_rpo": 0.27,
+        "play_action_intermediate": 0.21,
+        "deep_shot_pass": 0.05,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.11,
+        "short_gain_1_4": 0.23,
+        "chain_mover_5_11": 0.53,
+        "explosive_12_24": 0.08,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.15,
+        "WR1": 0.78,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.64,
+      "pts": 0
+    },
+    {
+      "snap": 19,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 3,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.07,
+        "outside_zone_run": 0.07,
+        "quick_game_rpo": 0.17,
+        "play_action_intermediate": 0.43,
+        "deep_shot_pass": 0.17,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.2,
+        "short_gain_1_4": 0.16,
+        "chain_mover_5_11": 0.25,
+        "explosive_12_24": 0.31,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.12,
+        "WR1": 0.79,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.68,
+      "pts": 0
+    },
+    {
+      "snap": 20,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 4,
+      "ydstogo": 2,
+      "off_probs": {
+        "inside_zone_run": 0.05,
+        "outside_zone_run": 0.04,
+        "quick_game_rpo": 0.3,
+        "play_action_intermediate": 0.46,
+        "deep_shot_pass": 0.08,
+        "screen_or_draw": 0.07
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.06,
+        "no_gain_or_inc": 0.35,
+        "short_gain_1_4": 0.16,
+        "chain_mover_5_11": 0.33,
+        "explosive_12_24": 0.07,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.11,
+        "WR1": 0.8,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.58,
+      "pts": 0
+    },
+    {
+      "snap": 21,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "go_for_it_pass": 0.23,
+        "go_for_it_run": 0.24,
+        "field_goal_attempt": 0.28,
+        "punt": 0.25
+      },
+      "out_probs": {
+        "turnover": 0.06,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.18,
+        "short_gain_1_4": 0.58,
+        "chain_mover_5_11": 0.08,
+        "explosive_12_24": 0.04,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.16,
+        "WR1": 0.71,
+        "WR2": 0.02,
+        "WR3": 0.04,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.61,
+      "pts": 0
+    },
+    {
+      "snap": 22,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.17,
+        "outside_zone_run": 0.13,
+        "quick_game_rpo": 0.32,
+        "play_action_intermediate": 0.29,
+        "deep_shot_pass": 0.04,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.11,
+        "short_gain_1_4": 0.2,
+        "chain_mover_5_11": 0.57,
+        "explosive_12_24": 0.08,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.12,
+        "WR1": 0.81,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 23,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.17,
+        "outside_zone_run": 0.13,
+        "quick_game_rpo": 0.31,
+        "play_action_intermediate": 0.3,
+        "deep_shot_pass": 0.04,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.16,
+        "short_gain_1_4": 0.2,
+        "chain_mover_5_11": 0.53,
+        "explosive_12_24": 0.07,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.1,
+        "WR1": 0.82,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.64,
+      "pts": 0
+    },
+    {
+      "snap": 24,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 5,
+      "off_probs": {
+        "inside_zone_run": 0.16,
+        "outside_zone_run": 0.09,
+        "quick_game_rpo": 0.3,
+        "play_action_intermediate": 0.33,
+        "deep_shot_pass": 0.07,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.15,
+        "short_gain_1_4": 0.18,
+        "chain_mover_5_11": 0.52,
+        "explosive_12_24": 0.09,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.13,
+        "WR1": 0.79,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.66,
+      "pts": 0
+    },
+    {
+      "snap": 25,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 4,
+      "off_probs": {
+        "inside_zone_run": 0.2,
+        "outside_zone_run": 0.09,
+        "quick_game_rpo": 0.36,
+        "play_action_intermediate": 0.26,
+        "deep_shot_pass": 0.03,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.11,
+        "short_gain_1_4": 0.29,
+        "chain_mover_5_11": 0.47,
+        "explosive_12_24": 0.07,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.17,
+        "WR1": 0.71,
+        "WR2": 0.02,
+        "WR3": 0.04,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.66,
+      "pts": 0
+    },
+    {
+      "snap": 26,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 2,
+      "off_probs": {
+        "inside_zone_run": 0.28,
+        "outside_zone_run": 0.09,
+        "quick_game_rpo": 0.35,
+        "play_action_intermediate": 0.12,
+        "deep_shot_pass": 0.1,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.06,
+        "short_gain_1_4": 0.68,
+        "chain_mover_5_11": 0.13,
+        "explosive_12_24": 0.08,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.14,
+        "WR1": 0.77,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.65,
+      "pts": 0
+    },
+    {
+      "snap": 27,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 2,
+      "off_probs": {
+        "inside_zone_run": 0.42,
+        "outside_zone_run": 0.08,
+        "quick_game_rpo": 0.34,
+        "play_action_intermediate": 0.1,
+        "deep_shot_pass": 0.02,
+        "screen_or_draw": 0.04
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.05,
+        "short_gain_1_4": 0.83,
+        "chain_mover_5_11": 0.05,
+        "explosive_12_24": 0.03,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.39,
+        "WR1": 0.5,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.63,
+      "pts": 7
+    },
+    {
+      "snap": 28,
+      "qtr": 1,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.16,
+        "outside_zone_run": 0.13,
+        "quick_game_rpo": 0.37,
+        "play_action_intermediate": 0.19,
+        "deep_shot_pass": 0.07,
+        "screen_or_draw": 0.08
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.27,
+        "short_gain_1_4": 0.27,
+        "chain_mover_5_11": 0.32,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.75,
+        "WR2": 0.1,
+        "WR3": 0.05,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.37,
+      "p_edge": 0.38,
+      "pts": 0
+    },
+    {
+      "snap": 29,
+      "qtr": 1,
+      "poss": "TEN",
+      "down": 3,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.13,
+        "outside_zone_run": 0.1,
+        "quick_game_rpo": 0.32,
+        "play_action_intermediate": 0.3,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.06,
+        "no_gain_or_inc": 0.24,
+        "short_gain_1_4": 0.28,
+        "chain_mover_5_11": 0.33,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.72,
+        "WR2": 0.12,
+        "WR3": 0.06,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.37,
+      "p_edge": 0.36,
+      "pts": 0
+    },
+    {
+      "snap": 30,
+      "qtr": 1,
+      "poss": "TEN",
+      "down": 4,
+      "ydstogo": 5,
+      "off_probs": {
+        "inside_zone_run": 0.07,
+        "outside_zone_run": 0.05,
+        "quick_game_rpo": 0.37,
+        "play_action_intermediate": 0.37,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.08
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.1,
+        "no_gain_or_inc": 0.47,
+        "short_gain_1_4": 0.12,
+        "chain_mover_5_11": 0.24,
+        "explosive_12_24": 0.03,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.04,
+        "WR1": 0.68,
+        "WR2": 0.14,
+        "WR3": 0.07,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.38,
+      "p_edge": 0.34,
+      "pts": 0
+    },
+    {
+      "snap": 31,
+      "qtr": 1,
+      "poss": "TEN",
+      "down": 4,
+      "ydstogo": 5,
+      "off_probs": {
+        "go_for_it_pass": 0.18,
+        "go_for_it_run": 0.07,
+        "field_goal_attempt": 0.25,
+        "punt": 0.5
+      },
+      "out_probs": {
+        "turnover": 0.1,
+        "sack_or_tfl": 0.09,
+        "no_gain_or_inc": 0.4,
+        "short_gain_1_4": 0.16,
+        "chain_mover_5_11": 0.21,
+        "explosive_12_24": 0.03,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.59,
+        "WR2": 0.17,
+        "WR3": 0.09,
+        "TE1": 0.1
+      },
+      "p_pressure": 0.39,
+      "p_edge": 0.38,
+      "pts": 0
+    },
+    {
+      "snap": 32,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.19,
+        "outside_zone_run": 0.15,
+        "quick_game_rpo": 0.27,
+        "play_action_intermediate": 0.24,
+        "deep_shot_pass": 0.08,
+        "screen_or_draw": 0.07
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.13,
+        "short_gain_1_4": 0.17,
+        "chain_mover_5_11": 0.56,
+        "explosive_12_24": 0.09,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.13,
+        "WR1": 0.8,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 33,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 4,
+      "off_probs": {
+        "inside_zone_run": 0.22,
+        "outside_zone_run": 0.16,
+        "quick_game_rpo": 0.26,
+        "play_action_intermediate": 0.25,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.12,
+        "short_gain_1_4": 0.18,
+        "chain_mover_5_11": 0.56,
+        "explosive_12_24": 0.09,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.13,
+        "WR1": 0.79,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.65,
+      "pts": 0
+    },
+    {
+      "snap": 34,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 3,
+      "ydstogo": 1,
+      "off_probs": {
+        "inside_zone_run": 0.21,
+        "outside_zone_run": 0.11,
+        "quick_game_rpo": 0.32,
+        "play_action_intermediate": 0.27,
+        "deep_shot_pass": 0.03,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.07,
+        "short_gain_1_4": 0.72,
+        "chain_mover_5_11": 0.13,
+        "explosive_12_24": 0.04,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.16,
+        "WR1": 0.74,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.66,
+      "pts": 0
+    },
+    {
+      "snap": 35,
+      "qtr": 1,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.43,
+        "outside_zone_run": 0.12,
+        "quick_game_rpo": 0.29,
+        "play_action_intermediate": 0.11,
+        "deep_shot_pass": 0.01,
+        "screen_or_draw": 0.04
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.11,
+        "short_gain_1_4": 0.79,
+        "chain_mover_5_11": 0.05,
+        "explosive_12_24": 0.02,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.33,
+        "WR1": 0.53,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.1
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.65,
+      "pts": 0
+    },
+    {
+      "snap": 36,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.19,
+        "outside_zone_run": 0.14,
+        "quick_game_rpo": 0.24,
+        "play_action_intermediate": 0.3,
+        "deep_shot_pass": 0.07,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.07,
+        "short_gain_1_4": 0.16,
+        "chain_mover_5_11": 0.61,
+        "explosive_12_24": 0.11,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.11,
+        "WR1": 0.82,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.65,
+      "pts": 0
+    },
+    {
+      "snap": 37,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 1,
+      "off_probs": {
+        "inside_zone_run": 0.14,
+        "outside_zone_run": 0.1,
+        "quick_game_rpo": 0.3,
+        "play_action_intermediate": 0.36,
+        "deep_shot_pass": 0.04,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.08,
+        "short_gain_1_4": 0.16,
+        "chain_mover_5_11": 0.64,
+        "explosive_12_24": 0.08,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.15,
+        "WR1": 0.77,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.66,
+      "pts": 0
+    },
+    {
+      "snap": 38,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.48,
+        "outside_zone_run": 0.13,
+        "quick_game_rpo": 0.22,
+        "play_action_intermediate": 0.12,
+        "deep_shot_pass": 0.01,
+        "screen_or_draw": 0.04
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.04,
+        "short_gain_1_4": 0.85,
+        "chain_mover_5_11": 0.06,
+        "explosive_12_24": 0.02,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.37,
+        "WR1": 0.51,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 39,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 2,
+      "off_probs": {
+        "inside_zone_run": 0.16,
+        "outside_zone_run": 0.1,
+        "quick_game_rpo": 0.28,
+        "play_action_intermediate": 0.35,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.09,
+        "short_gain_1_4": 0.18,
+        "chain_mover_5_11": 0.59,
+        "explosive_12_24": 0.09,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.11,
+        "WR1": 0.82,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 40,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 3,
+      "ydstogo": 1,
+      "off_probs": {
+        "inside_zone_run": 0.27,
+        "outside_zone_run": 0.08,
+        "quick_game_rpo": 0.33,
+        "play_action_intermediate": 0.23,
+        "deep_shot_pass": 0.03,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.03,
+        "short_gain_1_4": 0.84,
+        "chain_mover_5_11": 0.06,
+        "explosive_12_24": 0.04,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.21,
+        "WR1": 0.68,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.29,
+      "p_edge": 0.64,
+      "pts": 0
+    },
+    {
+      "snap": 41,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.31,
+        "outside_zone_run": 0.08,
+        "quick_game_rpo": 0.35,
+        "play_action_intermediate": 0.2,
+        "deep_shot_pass": 0.01,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.14,
+        "short_gain_1_4": 0.75,
+        "chain_mover_5_11": 0.05,
+        "explosive_12_24": 0.02,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.18,
+        "WR1": 0.69,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.65,
+      "pts": 0
+    },
+    {
+      "snap": 42,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.14,
+        "outside_zone_run": 0.09,
+        "quick_game_rpo": 0.28,
+        "play_action_intermediate": 0.35,
+        "deep_shot_pass": 0.09,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.09,
+        "short_gain_1_4": 0.13,
+        "chain_mover_5_11": 0.6,
+        "explosive_12_24": 0.11,
+        "breakaway_25_plus": 0.03
+      },
+      "tgt_probs": {
+        "RB1": 0.12,
+        "WR1": 0.8,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 43,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 3,
+      "ydstogo": 1,
+      "off_probs": {
+        "inside_zone_run": 0.09,
+        "outside_zone_run": 0.05,
+        "quick_game_rpo": 0.26,
+        "play_action_intermediate": 0.48,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.12,
+        "short_gain_1_4": 0.18,
+        "chain_mover_5_11": 0.53,
+        "explosive_12_24": 0.1,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.13,
+        "WR1": 0.78,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.65,
+      "pts": 0
+    },
+    {
+      "snap": 44,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 6,
+      "off_probs": {
+        "inside_zone_run": 0.38,
+        "outside_zone_run": 0.07,
+        "quick_game_rpo": 0.36,
+        "play_action_intermediate": 0.12,
+        "deep_shot_pass": 0.02,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.08,
+        "short_gain_1_4": 0.8,
+        "chain_mover_5_11": 0.06,
+        "explosive_12_24": 0.03,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.28,
+        "WR1": 0.57,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.1
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 45,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 1,
+      "off_probs": {
+        "inside_zone_run": 0.23,
+        "outside_zone_run": 0.06,
+        "quick_game_rpo": 0.32,
+        "play_action_intermediate": 0.26,
+        "deep_shot_pass": 0.09,
+        "screen_or_draw": 0.04
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.06,
+        "short_gain_1_4": 0.13,
+        "chain_mover_5_11": 0.6,
+        "explosive_12_24": 0.13,
+        "breakaway_25_plus": 0.04
+      },
+      "tgt_probs": {
+        "RB1": 0.13,
+        "WR1": 0.77,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.68,
+      "pts": 0
+    },
+    {
+      "snap": 46,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 3,
+      "ydstogo": 5,
+      "off_probs": {
+        "inside_zone_run": 0.42,
+        "outside_zone_run": 0.08,
+        "quick_game_rpo": 0.31,
+        "play_action_intermediate": 0.08,
+        "deep_shot_pass": 0.07,
+        "screen_or_draw": 0.04
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.04,
+        "short_gain_1_4": 0.84,
+        "chain_mover_5_11": 0.06,
+        "explosive_12_24": 0.03,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.35,
+        "WR1": 0.52,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.09
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.66,
+      "pts": 0
+    },
+    {
+      "snap": 47,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 4,
+      "ydstogo": 4,
+      "off_probs": {
+        "inside_zone_run": 0.18,
+        "outside_zone_run": 0.04,
+        "quick_game_rpo": 0.44,
+        "play_action_intermediate": 0.2,
+        "deep_shot_pass": 0.08,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.17,
+        "short_gain_1_4": 0.19,
+        "chain_mover_5_11": 0.49,
+        "explosive_12_24": 0.07,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.08,
+        "WR1": 0.78,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.09
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.63,
+      "pts": 0
+    },
+    {
+      "snap": 48,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 5,
+      "ydstogo": 4,
+      "off_probs": {
+        "go_for_it_pass": 0.49,
+        "go_for_it_run": 0.12,
+        "field_goal_attempt": 0.35,
+        "punt": 0.04
+      },
+      "out_probs": {
+        "turnover": 0.1,
+        "sack_or_tfl": 0.06,
+        "no_gain_or_inc": 0.23,
+        "short_gain_1_4": 0.46,
+        "chain_mover_5_11": 0.07,
+        "explosive_12_24": 0.06,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.12,
+        "WR1": 0.75,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.6,
+      "pts": 0
+    },
+    {
+      "snap": 49,
+      "qtr": 2,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 3,
+      "off_probs": {
+        "inside_zone_run": 0.15,
+        "outside_zone_run": 0.12,
+        "quick_game_rpo": 0.35,
+        "play_action_intermediate": 0.23,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.21,
+        "short_gain_1_4": 0.3,
+        "chain_mover_5_11": 0.37,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.71,
+        "WR2": 0.12,
+        "WR3": 0.06,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.33,
+      "p_edge": 0.4,
+      "pts": 0
+    },
+    {
+      "snap": 50,
+      "qtr": 2,
+      "poss": "TEN",
+      "down": 3,
+      "ydstogo": 3,
+      "off_probs": {
+        "inside_zone_run": 0.19,
+        "outside_zone_run": 0.09,
+        "quick_game_rpo": 0.47,
+        "play_action_intermediate": 0.16,
+        "deep_shot_pass": 0.01,
+        "screen_or_draw": 0.08
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.15,
+        "short_gain_1_4": 0.72,
+        "chain_mover_5_11": 0.06,
+        "explosive_12_24": 0.02,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.07,
+        "WR1": 0.65,
+        "WR2": 0.11,
+        "WR3": 0.07,
+        "TE1": 0.1
+      },
+      "p_pressure": 0.37,
+      "p_edge": 0.41,
+      "pts": 0
+    },
+    {
+      "snap": 51,
+      "qtr": 2,
+      "poss": "TEN",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.12,
+        "outside_zone_run": 0.06,
+        "quick_game_rpo": 0.53,
+        "play_action_intermediate": 0.18,
+        "deep_shot_pass": 0.02,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.21,
+        "short_gain_1_4": 0.64,
+        "chain_mover_5_11": 0.06,
+        "explosive_12_24": 0.02,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.64,
+        "WR2": 0.11,
+        "WR3": 0.06,
+        "TE1": 0.14
+      },
+      "p_pressure": 0.39,
+      "p_edge": 0.4,
+      "pts": 0
+    },
+    {
+      "snap": 52,
+      "qtr": 2,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 6,
+      "off_probs": {
+        "inside_zone_run": 0.16,
+        "outside_zone_run": 0.12,
+        "quick_game_rpo": 0.34,
+        "play_action_intermediate": 0.24,
+        "deep_shot_pass": 0.05,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.18,
+        "short_gain_1_4": 0.27,
+        "chain_mover_5_11": 0.44,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.73,
+        "WR2": 0.11,
+        "WR3": 0.06,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.36,
+      "p_edge": 0.4,
+      "pts": 0
+    },
+    {
+      "snap": 53,
+      "qtr": 2,
+      "poss": "TEN",
+      "down": 3,
+      "ydstogo": 2,
+      "off_probs": {
+        "inside_zone_run": 0.16,
+        "outside_zone_run": 0.09,
+        "quick_game_rpo": 0.39,
+        "play_action_intermediate": 0.25,
+        "deep_shot_pass": 0.02,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.19,
+        "short_gain_1_4": 0.3,
+        "chain_mover_5_11": 0.41,
+        "explosive_12_24": 0.03,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.06,
+        "WR1": 0.64,
+        "WR2": 0.14,
+        "WR3": 0.08,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.38,
+      "p_edge": 0.4,
+      "pts": 0
+    },
+    {
+      "snap": 54,
+      "qtr": 2,
+      "poss": "TEN",
+      "down": 4,
+      "ydstogo": 2,
+      "off_probs": {
+        "inside_zone_run": 0.18,
+        "outside_zone_run": 0.07,
+        "quick_game_rpo": 0.53,
+        "play_action_intermediate": 0.14,
+        "deep_shot_pass": 0.01,
+        "screen_or_draw": 0.07
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.24,
+        "short_gain_1_4": 0.61,
+        "chain_mover_5_11": 0.06,
+        "explosive_12_24": 0.02,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.04,
+        "WR1": 0.66,
+        "WR2": 0.11,
+        "WR3": 0.09,
+        "TE1": 0.1
+      },
+      "p_pressure": 0.36,
+      "p_edge": 0.42,
+      "pts": 0
+    },
+    {
+      "snap": 55,
+      "qtr": 2,
+      "poss": "TEN",
+      "down": 4,
+      "ydstogo": 2,
+      "off_probs": {
+        "go_for_it_pass": 0.22,
+        "go_for_it_run": 0.14,
+        "field_goal_attempt": 0.2,
+        "punt": 0.44
+      },
+      "out_probs": {
+        "turnover": 0.12,
+        "sack_or_tfl": 0.06,
+        "no_gain_or_inc": 0.32,
+        "short_gain_1_4": 0.44,
+        "chain_mover_5_11": 0.04,
+        "explosive_12_24": 0.02,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.69,
+        "WR2": 0.1,
+        "WR3": 0.07,
+        "TE1": 0.09
+      },
+      "p_pressure": 0.39,
+      "p_edge": 0.37,
+      "pts": 0
+    },
+    {
+      "snap": 56,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 15,
+      "off_probs": {
+        "inside_zone_run": 0.18,
+        "outside_zone_run": 0.15,
+        "quick_game_rpo": 0.28,
+        "play_action_intermediate": 0.27,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.1,
+        "short_gain_1_4": 0.18,
+        "chain_mover_5_11": 0.56,
+        "explosive_12_24": 0.1,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.18,
+        "WR1": 0.74,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.64,
+      "pts": 0
+    },
+    {
+      "snap": 57,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 3,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.07,
+        "outside_zone_run": 0.06,
+        "quick_game_rpo": 0.17,
+        "play_action_intermediate": 0.48,
+        "deep_shot_pass": 0.12,
+        "screen_or_draw": 0.1
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.21,
+        "short_gain_1_4": 0.16,
+        "chain_mover_5_11": 0.23,
+        "explosive_12_24": 0.3,
+        "breakaway_25_plus": 0.03
+      },
+      "tgt_probs": {
+        "RB1": 0.12,
+        "WR1": 0.78,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.61,
+      "pts": 0
+    },
+    {
+      "snap": 58,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 4,
+      "ydstogo": 5,
+      "off_probs": {
+        "inside_zone_run": 0.04,
+        "outside_zone_run": 0.03,
+        "quick_game_rpo": 0.33,
+        "play_action_intermediate": 0.47,
+        "deep_shot_pass": 0.07,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.07,
+        "no_gain_or_inc": 0.32,
+        "short_gain_1_4": 0.14,
+        "chain_mover_5_11": 0.35,
+        "explosive_12_24": 0.08,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.11,
+        "WR1": 0.79,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.29,
+      "p_edge": 0.61,
+      "pts": 0
+    },
+    {
+      "snap": 59,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "go_for_it_pass": 0.29,
+        "go_for_it_run": 0.1,
+        "field_goal_attempt": 0.44,
+        "punt": 0.17
+      },
+      "out_probs": {
+        "turnover": 0.09,
+        "sack_or_tfl": 0.06,
+        "no_gain_or_inc": 0.37,
+        "short_gain_1_4": 0.15,
+        "chain_mover_5_11": 0.27,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.1,
+        "WR1": 0.77,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.29,
+      "p_edge": 0.6,
+      "pts": 0
+    },
+    {
+      "snap": 60,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 7,
+      "off_probs": {
+        "inside_zone_run": 0.19,
+        "outside_zone_run": 0.14,
+        "quick_game_rpo": 0.26,
+        "play_action_intermediate": 0.3,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.08,
+        "short_gain_1_4": 0.13,
+        "chain_mover_5_11": 0.65,
+        "explosive_12_24": 0.09,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.13,
+        "WR1": 0.8,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.66,
+      "pts": 0
+    },
+    {
+      "snap": 61,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.14,
+        "outside_zone_run": 0.08,
+        "quick_game_rpo": 0.28,
+        "play_action_intermediate": 0.4,
+        "deep_shot_pass": 0.03,
+        "screen_or_draw": 0.07
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.14,
+        "short_gain_1_4": 0.22,
+        "chain_mover_5_11": 0.5,
+        "explosive_12_24": 0.07,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.14,
+        "WR1": 0.77,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.66,
+      "pts": 0
+    },
+    {
+      "snap": 62,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 8,
+      "off_probs": {
+        "inside_zone_run": 0.17,
+        "outside_zone_run": 0.12,
+        "quick_game_rpo": 0.26,
+        "play_action_intermediate": 0.33,
+        "deep_shot_pass": 0.07,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.11,
+        "short_gain_1_4": 0.17,
+        "chain_mover_5_11": 0.57,
+        "explosive_12_24": 0.09,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.15,
+        "WR1": 0.77,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.25,
+      "p_edge": 0.64,
+      "pts": 0
+    },
+    {
+      "snap": 63,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.11,
+        "outside_zone_run": 0.07,
+        "quick_game_rpo": 0.31,
+        "play_action_intermediate": 0.42,
+        "deep_shot_pass": 0.03,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.11,
+        "short_gain_1_4": 0.19,
+        "chain_mover_5_11": 0.57,
+        "explosive_12_24": 0.07,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.14,
+        "WR1": 0.76,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.62,
+      "pts": 0
+    },
+    {
+      "snap": 64,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 3,
+      "off_probs": {
+        "inside_zone_run": 0.16,
+        "outside_zone_run": 0.1,
+        "quick_game_rpo": 0.27,
+        "play_action_intermediate": 0.36,
+        "deep_shot_pass": 0.05,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.1,
+        "short_gain_1_4": 0.16,
+        "chain_mover_5_11": 0.6,
+        "explosive_12_24": 0.09,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.11,
+        "WR1": 0.81,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.65,
+      "pts": 0
+    },
+    {
+      "snap": 65,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.16,
+        "outside_zone_run": 0.06,
+        "quick_game_rpo": 0.36,
+        "play_action_intermediate": 0.32,
+        "deep_shot_pass": 0.04,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.09,
+        "short_gain_1_4": 0.75,
+        "chain_mover_5_11": 0.08,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.15,
+        "WR1": 0.75,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.64,
+      "pts": 0
+    },
+    {
+      "snap": 66,
+      "qtr": 2,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.18,
+        "outside_zone_run": 0.07,
+        "quick_game_rpo": 0.32,
+        "play_action_intermediate": 0.27,
+        "deep_shot_pass": 0.1,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.09,
+        "short_gain_1_4": 0.13,
+        "chain_mover_5_11": 0.57,
+        "explosive_12_24": 0.13,
+        "breakaway_25_plus": 0.03
+      },
+      "tgt_probs": {
+        "RB1": 0.13,
+        "WR1": 0.8,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.66,
+      "pts": 7
+    },
+    {
+      "snap": 67,
+      "qtr": 2,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 1,
+      "off_probs": {
+        "inside_zone_run": 0.18,
+        "outside_zone_run": 0.11,
+        "quick_game_rpo": 0.35,
+        "play_action_intermediate": 0.21,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.2,
+        "short_gain_1_4": 0.26,
+        "chain_mover_5_11": 0.38,
+        "explosive_12_24": 0.07,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.73,
+        "WR2": 0.1,
+        "WR3": 0.05,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.38,
+      "p_edge": 0.38,
+      "pts": 0
+    },
+    {
+      "snap": 68,
+      "qtr": 2,
+      "poss": "TEN",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.41,
+        "outside_zone_run": 0.12,
+        "quick_game_rpo": 0.3,
+        "play_action_intermediate": 0.07,
+        "deep_shot_pass": 0.01,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.1,
+        "short_gain_1_4": 0.81,
+        "chain_mover_5_11": 0.03,
+        "explosive_12_24": 0.01,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.08,
+        "WR1": 0.7,
+        "WR2": 0.09,
+        "WR3": 0.05,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.38,
+      "p_edge": 0.4,
+      "pts": 0
+    },
+    {
+      "snap": 69,
+      "qtr": 2,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 4,
+      "off_probs": {
+        "inside_zone_run": 0.19,
+        "outside_zone_run": 0.11,
+        "quick_game_rpo": 0.36,
+        "play_action_intermediate": 0.19,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.22,
+        "short_gain_1_4": 0.25,
+        "chain_mover_5_11": 0.4,
+        "explosive_12_24": 0.06,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.67,
+        "WR2": 0.16,
+        "WR3": 0.06,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.36,
+      "p_edge": 0.39,
+      "pts": 0
+    },
+    {
+      "snap": 70,
+      "qtr": 2,
+      "poss": "TEN",
+      "down": 3,
+      "ydstogo": 4,
+      "off_probs": {
+        "inside_zone_run": 0.14,
+        "outside_zone_run": 0.08,
+        "quick_game_rpo": 0.46,
+        "play_action_intermediate": 0.21,
+        "deep_shot_pass": 0.02,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.16,
+        "short_gain_1_4": 0.63,
+        "chain_mover_5_11": 0.1,
+        "explosive_12_24": 0.03,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.04,
+        "WR1": 0.65,
+        "WR2": 0.16,
+        "WR3": 0.07,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.39,
+      "p_edge": 0.4,
+      "pts": 0
+    },
+    {
+      "snap": 71,
+      "qtr": 2,
+      "poss": "TEN",
+      "down": 4,
+      "ydstogo": 3,
+      "off_probs": {
+        "inside_zone_run": 0.07,
+        "outside_zone_run": 0.04,
+        "quick_game_rpo": 0.56,
+        "play_action_intermediate": 0.21,
+        "deep_shot_pass": 0.03,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.04,
+        "sack_or_tfl": 0.07,
+        "no_gain_or_inc": 0.27,
+        "short_gain_1_4": 0.5,
+        "chain_mover_5_11": 0.08,
+        "explosive_12_24": 0.03,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.04,
+        "WR1": 0.67,
+        "WR2": 0.13,
+        "WR3": 0.07,
+        "TE1": 0.09
+      },
+      "p_pressure": 0.37,
+      "p_edge": 0.39,
+      "pts": 0
+    },
+    {
+      "snap": 72,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 4,
+      "ydstogo": 3,
+      "off_probs": {
+        "go_for_it_pass": 0.22,
+        "go_for_it_run": 0.12,
+        "field_goal_attempt": 0.28,
+        "punt": 0.38
+      },
+      "out_probs": {
+        "turnover": 0.1,
+        "sack_or_tfl": 0.08,
+        "no_gain_or_inc": 0.31,
+        "short_gain_1_4": 0.41,
+        "chain_mover_5_11": 0.06,
+        "explosive_12_24": 0.03,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.06,
+        "WR1": 0.63,
+        "WR2": 0.11,
+        "WR3": 0.1,
+        "TE1": 0.1
+      },
+      "p_pressure": 0.37,
+      "p_edge": 0.37,
+      "pts": 0
+    },
+    {
+      "snap": 73,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.16,
+        "outside_zone_run": 0.12,
+        "quick_game_rpo": 0.27,
+        "play_action_intermediate": 0.33,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.07,
+        "short_gain_1_4": 0.17,
+        "chain_mover_5_11": 0.59,
+        "explosive_12_24": 0.11,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.11,
+        "WR1": 0.81,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 74,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 3,
+      "off_probs": {
+        "inside_zone_run": 0.18,
+        "outside_zone_run": 0.12,
+        "quick_game_rpo": 0.28,
+        "play_action_intermediate": 0.33,
+        "deep_shot_pass": 0.04,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.09,
+        "short_gain_1_4": 0.17,
+        "chain_mover_5_11": 0.59,
+        "explosive_12_24": 0.1,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.13,
+        "WR1": 0.8,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 75,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 3,
+      "ydstogo": 2,
+      "off_probs": {
+        "inside_zone_run": 0.25,
+        "outside_zone_run": 0.1,
+        "quick_game_rpo": 0.3,
+        "play_action_intermediate": 0.27,
+        "deep_shot_pass": 0.02,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.04,
+        "short_gain_1_4": 0.76,
+        "chain_mover_5_11": 0.11,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.17,
+        "WR1": 0.71,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.65,
+      "pts": 0
+    },
+    {
+      "snap": 76,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 4,
+      "ydstogo": 2,
+      "off_probs": {
+        "inside_zone_run": 0.22,
+        "outside_zone_run": 0.08,
+        "quick_game_rpo": 0.42,
+        "play_action_intermediate": 0.2,
+        "deep_shot_pass": 0.02,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.12,
+        "short_gain_1_4": 0.65,
+        "chain_mover_5_11": 0.11,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.17,
+        "WR1": 0.71,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.3,
+      "p_edge": 0.68,
+      "pts": 0
+    },
+    {
+      "snap": 77,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 5,
+      "ydstogo": 2,
+      "off_probs": {
+        "go_for_it_pass": 0.23,
+        "go_for_it_run": 0.22,
+        "field_goal_attempt": 0.37,
+        "punt": 0.18
+      },
+      "out_probs": {
+        "turnover": 0.06,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.21,
+        "short_gain_1_4": 0.58,
+        "chain_mover_5_11": 0.06,
+        "explosive_12_24": 0.04,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.15,
+        "WR1": 0.71,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.09
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.6,
+      "pts": 0
+    },
+    {
+      "snap": 78,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 12,
+      "off_probs": {
+        "inside_zone_run": 0.15,
+        "outside_zone_run": 0.11,
+        "quick_game_rpo": 0.36,
+        "play_action_intermediate": 0.25,
+        "deep_shot_pass": 0.05,
+        "screen_or_draw": 0.08
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.19,
+        "short_gain_1_4": 0.26,
+        "chain_mover_5_11": 0.4,
+        "explosive_12_24": 0.06,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.06,
+        "WR1": 0.7,
+        "WR2": 0.12,
+        "WR3": 0.06,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.36,
+      "p_edge": 0.37,
+      "pts": 0
+    },
+    {
+      "snap": 79,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 3,
+      "ydstogo": 5,
+      "off_probs": {
+        "inside_zone_run": 0.07,
+        "outside_zone_run": 0.06,
+        "quick_game_rpo": 0.26,
+        "play_action_intermediate": 0.41,
+        "deep_shot_pass": 0.1,
+        "screen_or_draw": 0.1
+      },
+      "out_probs": {
+        "turnover": 0.04,
+        "sack_or_tfl": 0.06,
+        "no_gain_or_inc": 0.21,
+        "short_gain_1_4": 0.2,
+        "chain_mover_5_11": 0.21,
+        "explosive_12_24": 0.27,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.06,
+        "WR1": 0.63,
+        "WR2": 0.16,
+        "WR3": 0.07,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.36,
+      "p_edge": 0.37,
+      "pts": 0
+    },
+    {
+      "snap": 80,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.09,
+        "outside_zone_run": 0.05,
+        "quick_game_rpo": 0.46,
+        "play_action_intermediate": 0.28,
+        "deep_shot_pass": 0.03,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.04,
+        "sack_or_tfl": 0.07,
+        "no_gain_or_inc": 0.26,
+        "short_gain_1_4": 0.26,
+        "chain_mover_5_11": 0.32,
+        "explosive_12_24": 0.04,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.65,
+        "WR2": 0.13,
+        "WR3": 0.07,
+        "TE1": 0.1
+      },
+      "p_pressure": 0.37,
+      "p_edge": 0.38,
+      "pts": 0
+    },
+    {
+      "snap": 81,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 4,
+      "off_probs": {
+        "inside_zone_run": 0.17,
+        "outside_zone_run": 0.11,
+        "quick_game_rpo": 0.3,
+        "play_action_intermediate": 0.24,
+        "deep_shot_pass": 0.1,
+        "screen_or_draw": 0.08
+      },
+      "out_probs": {
+        "turnover": 0.04,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.2,
+        "short_gain_1_4": 0.24,
+        "chain_mover_5_11": 0.36,
+        "explosive_12_24": 0.1,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.07,
+        "WR1": 0.69,
+        "WR2": 0.12,
+        "WR3": 0.06,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.38,
+      "p_edge": 0.4,
+      "pts": 0
+    },
+    {
+      "snap": 82,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 3,
+      "ydstogo": 1,
+      "off_probs": {
+        "inside_zone_run": 0.17,
+        "outside_zone_run": 0.08,
+        "quick_game_rpo": 0.39,
+        "play_action_intermediate": 0.28,
+        "deep_shot_pass": 0.02,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.1,
+        "short_gain_1_4": 0.67,
+        "chain_mover_5_11": 0.11,
+        "explosive_12_24": 0.04,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.06,
+        "WR1": 0.69,
+        "WR2": 0.1,
+        "WR3": 0.07,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.36,
+      "p_edge": 0.41,
+      "pts": 0
+    },
+    {
+      "snap": 83,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 4,
+      "ydstogo": 3,
+      "off_probs": {
+        "inside_zone_run": 0.42,
+        "outside_zone_run": 0.09,
+        "quick_game_rpo": 0.32,
+        "play_action_intermediate": 0.1,
+        "deep_shot_pass": 0.01,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.14,
+        "short_gain_1_4": 0.76,
+        "chain_mover_5_11": 0.03,
+        "explosive_12_24": 0.01,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.08,
+        "WR1": 0.64,
+        "WR2": 0.07,
+        "WR3": 0.06,
+        "TE1": 0.15
+      },
+      "p_pressure": 0.4,
+      "p_edge": 0.38,
+      "pts": 0
+    },
+    {
+      "snap": 84,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 4,
+      "ydstogo": 3,
+      "off_probs": {
+        "go_for_it_pass": 0.31,
+        "go_for_it_run": 0.13,
+        "field_goal_attempt": 0.39,
+        "punt": 0.17
+      },
+      "out_probs": {
+        "turnover": 0.15,
+        "sack_or_tfl": 0.09,
+        "no_gain_or_inc": 0.32,
+        "short_gain_1_4": 0.35,
+        "chain_mover_5_11": 0.05,
+        "explosive_12_24": 0.03,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.68,
+        "WR2": 0.1,
+        "WR3": 0.07,
+        "TE1": 0.1
+      },
+      "p_pressure": 0.4,
+      "p_edge": 0.36,
+      "pts": 3
+    },
+    {
+      "snap": 85,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.19,
+        "outside_zone_run": 0.13,
+        "quick_game_rpo": 0.25,
+        "play_action_intermediate": 0.31,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.07,
+        "short_gain_1_4": 0.15,
+        "chain_mover_5_11": 0.63,
+        "explosive_12_24": 0.1,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.13,
+        "WR1": 0.8,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.69,
+      "pts": 0
+    },
+    {
+      "snap": 86,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 1,
+      "off_probs": {
+        "inside_zone_run": 0.16,
+        "outside_zone_run": 0.12,
+        "quick_game_rpo": 0.28,
+        "play_action_intermediate": 0.32,
+        "deep_shot_pass": 0.07,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.08,
+        "short_gain_1_4": 0.17,
+        "chain_mover_5_11": 0.59,
+        "explosive_12_24": 0.1,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.14,
+        "WR1": 0.79,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.69,
+      "pts": 0
+    },
+    {
+      "snap": 87,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.53,
+        "outside_zone_run": 0.11,
+        "quick_game_rpo": 0.19,
+        "play_action_intermediate": 0.12,
+        "deep_shot_pass": 0.01,
+        "screen_or_draw": 0.04
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.01,
+        "no_gain_or_inc": 0.04,
+        "short_gain_1_4": 0.87,
+        "chain_mover_5_11": 0.05,
+        "explosive_12_24": 0.02,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.5,
+        "WR1": 0.37,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.09
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.68,
+      "pts": 0
+    },
+    {
+      "snap": 88,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 2,
+      "off_probs": {
+        "inside_zone_run": 0.18,
+        "outside_zone_run": 0.11,
+        "quick_game_rpo": 0.27,
+        "play_action_intermediate": 0.33,
+        "deep_shot_pass": 0.05,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.06,
+        "short_gain_1_4": 0.14,
+        "chain_mover_5_11": 0.63,
+        "explosive_12_24": 0.11,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.13,
+        "WR1": 0.79,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 89,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.36,
+        "outside_zone_run": 0.12,
+        "quick_game_rpo": 0.26,
+        "play_action_intermediate": 0.18,
+        "deep_shot_pass": 0.02,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.04,
+        "short_gain_1_4": 0.81,
+        "chain_mover_5_11": 0.07,
+        "explosive_12_24": 0.04,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.31,
+        "WR1": 0.58,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.7,
+      "pts": 0
+    },
+    {
+      "snap": 90,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 16,
+      "off_probs": {
+        "inside_zone_run": 0.15,
+        "outside_zone_run": 0.11,
+        "quick_game_rpo": 0.25,
+        "play_action_intermediate": 0.38,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.08,
+        "short_gain_1_4": 0.15,
+        "chain_mover_5_11": 0.62,
+        "explosive_12_24": 0.1,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.15,
+        "WR1": 0.77,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 91,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 3,
+      "ydstogo": 7,
+      "off_probs": {
+        "inside_zone_run": 0.06,
+        "outside_zone_run": 0.05,
+        "quick_game_rpo": 0.16,
+        "play_action_intermediate": 0.49,
+        "deep_shot_pass": 0.14,
+        "screen_or_draw": 0.1
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.14,
+        "short_gain_1_4": 0.14,
+        "chain_mover_5_11": 0.25,
+        "explosive_12_24": 0.38,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.14,
+        "WR1": 0.75,
+        "WR2": 0.02,
+        "WR3": 0.04,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.66,
+      "pts": 0
+    },
+    {
+      "snap": 92,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 4,
+      "ydstogo": 4,
+      "off_probs": {
+        "inside_zone_run": 0.07,
+        "outside_zone_run": 0.04,
+        "quick_game_rpo": 0.32,
+        "play_action_intermediate": 0.49,
+        "deep_shot_pass": 0.03,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.06,
+        "no_gain_or_inc": 0.21,
+        "short_gain_1_4": 0.21,
+        "chain_mover_5_11": 0.4,
+        "explosive_12_24": 0.08,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.12,
+        "WR1": 0.78,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.66,
+      "pts": 0
+    },
+    {
+      "snap": 93,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 4,
+      "ydstogo": 4,
+      "off_probs": {
+        "go_for_it_pass": 0.39,
+        "go_for_it_run": 0.09,
+        "field_goal_attempt": 0.45,
+        "punt": 0.07
+      },
+      "out_probs": {
+        "turnover": 0.06,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.24,
+        "short_gain_1_4": 0.43,
+        "chain_mover_5_11": 0.11,
+        "explosive_12_24": 0.08,
+        "breakaway_25_plus": 0.03
+      },
+      "tgt_probs": {
+        "RB1": 0.1,
+        "WR1": 0.77,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.29,
+      "p_edge": 0.63,
+      "pts": 3
+    },
+    {
+      "snap": 94,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 16,
+      "off_probs": {
+        "inside_zone_run": 0.17,
+        "outside_zone_run": 0.13,
+        "quick_game_rpo": 0.34,
+        "play_action_intermediate": 0.22,
+        "deep_shot_pass": 0.05,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.18,
+        "short_gain_1_4": 0.27,
+        "chain_mover_5_11": 0.41,
+        "explosive_12_24": 0.06,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.06,
+        "WR1": 0.72,
+        "WR2": 0.11,
+        "WR3": 0.06,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.37,
+      "p_edge": 0.4,
+      "pts": 0
+    },
+    {
+      "snap": 95,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 3,
+      "ydstogo": 16,
+      "off_probs": {
+        "inside_zone_run": 0.06,
+        "outside_zone_run": 0.05,
+        "quick_game_rpo": 0.23,
+        "play_action_intermediate": 0.39,
+        "deep_shot_pass": 0.14,
+        "screen_or_draw": 0.13
+      },
+      "out_probs": {
+        "turnover": 0.04,
+        "sack_or_tfl": 0.07,
+        "no_gain_or_inc": 0.23,
+        "short_gain_1_4": 0.17,
+        "chain_mover_5_11": 0.22,
+        "explosive_12_24": 0.25,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.04,
+        "WR1": 0.68,
+        "WR2": 0.14,
+        "WR3": 0.07,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.38,
+      "p_edge": 0.36,
+      "pts": 0
+    },
+    {
+      "snap": 96,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 4,
+      "ydstogo": 16,
+      "off_probs": {
+        "inside_zone_run": 0.03,
+        "outside_zone_run": 0.03,
+        "quick_game_rpo": 0.2,
+        "play_action_intermediate": 0.37,
+        "deep_shot_pass": 0.26,
+        "screen_or_draw": 0.11
+      },
+      "out_probs": {
+        "turnover": 0.04,
+        "sack_or_tfl": 0.12,
+        "no_gain_or_inc": 0.37,
+        "short_gain_1_4": 0.11,
+        "chain_mover_5_11": 0.16,
+        "explosive_12_24": 0.19,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.04,
+        "WR1": 0.68,
+        "WR2": 0.13,
+        "WR3": 0.06,
+        "TE1": 0.09
+      },
+      "p_pressure": 0.38,
+      "p_edge": 0.36,
+      "pts": 0
+    },
+    {
+      "snap": 97,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 4,
+      "ydstogo": 16,
+      "off_probs": {
+        "go_for_it_pass": 0.16,
+        "go_for_it_run": 0.02,
+        "field_goal_attempt": 0.15,
+        "punt": 0.67
+      },
+      "out_probs": {
+        "turnover": 0.13,
+        "sack_or_tfl": 0.09,
+        "no_gain_or_inc": 0.48,
+        "short_gain_1_4": 0.07,
+        "chain_mover_5_11": 0.07,
+        "explosive_12_24": 0.14,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.06,
+        "WR1": 0.62,
+        "WR2": 0.17,
+        "WR3": 0.07,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.4,
+      "p_edge": 0.35,
+      "pts": 0
+    },
+    {
+      "snap": 98,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.2,
+        "outside_zone_run": 0.12,
+        "quick_game_rpo": 0.23,
+        "play_action_intermediate": 0.33,
+        "deep_shot_pass": 0.07,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.09,
+        "short_gain_1_4": 0.16,
+        "chain_mover_5_11": 0.56,
+        "explosive_12_24": 0.12,
+        "breakaway_25_plus": 0.03
+      },
+      "tgt_probs": {
+        "RB1": 0.12,
+        "WR1": 0.81,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.68,
+      "pts": 0
+    },
+    {
+      "snap": 99,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 2,
+      "off_probs": {
+        "inside_zone_run": 0.17,
+        "outside_zone_run": 0.12,
+        "quick_game_rpo": 0.24,
+        "play_action_intermediate": 0.34,
+        "deep_shot_pass": 0.07,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.05,
+        "short_gain_1_4": 0.14,
+        "chain_mover_5_11": 0.64,
+        "explosive_12_24": 0.12,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.15,
+        "WR1": 0.77,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.68,
+      "pts": 0
+    },
+    {
+      "snap": 100,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 2,
+      "off_probs": {
+        "inside_zone_run": 0.31,
+        "outside_zone_run": 0.1,
+        "quick_game_rpo": 0.33,
+        "play_action_intermediate": 0.19,
+        "deep_shot_pass": 0.02,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.04,
+        "short_gain_1_4": 0.81,
+        "chain_mover_5_11": 0.07,
+        "explosive_12_24": 0.04,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.34,
+        "WR1": 0.54,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.65,
+      "pts": 0
+    },
+    {
+      "snap": 101,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 4,
+      "off_probs": {
+        "inside_zone_run": 0.19,
+        "outside_zone_run": 0.13,
+        "quick_game_rpo": 0.32,
+        "play_action_intermediate": 0.22,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.08
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.17,
+        "short_gain_1_4": 0.27,
+        "chain_mover_5_11": 0.4,
+        "explosive_12_24": 0.07,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.73,
+        "WR2": 0.1,
+        "WR3": 0.06,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.36,
+      "p_edge": 0.38,
+      "pts": 0
+    },
+    {
+      "snap": 102,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.18,
+        "outside_zone_run": 0.09,
+        "quick_game_rpo": 0.45,
+        "play_action_intermediate": 0.18,
+        "deep_shot_pass": 0.01,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.17,
+        "short_gain_1_4": 0.63,
+        "chain_mover_5_11": 0.1,
+        "explosive_12_24": 0.03,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.04,
+        "WR1": 0.7,
+        "WR2": 0.13,
+        "WR3": 0.07,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.37,
+      "p_edge": 0.38,
+      "pts": 0
+    },
+    {
+      "snap": 103,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 4,
+      "off_probs": {
+        "inside_zone_run": 0.13,
+        "outside_zone_run": 0.09,
+        "quick_game_rpo": 0.37,
+        "play_action_intermediate": 0.26,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.06,
+        "no_gain_or_inc": 0.19,
+        "short_gain_1_4": 0.23,
+        "chain_mover_5_11": 0.4,
+        "explosive_12_24": 0.08,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.69,
+        "WR2": 0.13,
+        "WR3": 0.07,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.37,
+      "p_edge": 0.38,
+      "pts": 0
+    },
+    {
+      "snap": 104,
+      "qtr": 3,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 4,
+      "off_probs": {
+        "inside_zone_run": 0.18,
+        "outside_zone_run": 0.08,
+        "quick_game_rpo": 0.45,
+        "play_action_intermediate": 0.19,
+        "deep_shot_pass": 0.02,
+        "screen_or_draw": 0.08
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.11,
+        "short_gain_1_4": 0.67,
+        "chain_mover_5_11": 0.11,
+        "explosive_12_24": 0.04,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.64,
+        "WR2": 0.15,
+        "WR3": 0.08,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.37,
+      "p_edge": 0.41,
+      "pts": 0
+    },
+    {
+      "snap": 105,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 8,
+      "off_probs": {
+        "inside_zone_run": 0.19,
+        "outside_zone_run": 0.14,
+        "quick_game_rpo": 0.26,
+        "play_action_intermediate": 0.29,
+        "deep_shot_pass": 0.07,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.08,
+        "short_gain_1_4": 0.11,
+        "chain_mover_5_11": 0.61,
+        "explosive_12_24": 0.14,
+        "breakaway_25_plus": 0.03
+      },
+      "tgt_probs": {
+        "RB1": 0.15,
+        "WR1": 0.77,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.66,
+      "pts": 0
+    },
+    {
+      "snap": 106,
+      "qtr": 3,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.13,
+        "outside_zone_run": 0.08,
+        "quick_game_rpo": 0.26,
+        "play_action_intermediate": 0.4,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.07
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.11,
+        "short_gain_1_4": 0.15,
+        "chain_mover_5_11": 0.57,
+        "explosive_12_24": 0.09,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.11,
+        "WR1": 0.79,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.62,
+      "pts": 0
+    },
+    {
+      "snap": 107,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.18,
+        "outside_zone_run": 0.12,
+        "quick_game_rpo": 0.26,
+        "play_action_intermediate": 0.3,
+        "deep_shot_pass": 0.08,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.06,
+        "short_gain_1_4": 0.13,
+        "chain_mover_5_11": 0.63,
+        "explosive_12_24": 0.12,
+        "breakaway_25_plus": 0.03
+      },
+      "tgt_probs": {
+        "RB1": 0.14,
+        "WR1": 0.79,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 108,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 8,
+      "off_probs": {
+        "inside_zone_run": 0.18,
+        "outside_zone_run": 0.11,
+        "quick_game_rpo": 0.27,
+        "play_action_intermediate": 0.33,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.07,
+        "short_gain_1_4": 0.13,
+        "chain_mover_5_11": 0.62,
+        "explosive_12_24": 0.12,
+        "breakaway_25_plus": 0.03
+      },
+      "tgt_probs": {
+        "RB1": 0.14,
+        "WR1": 0.79,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.66,
+      "pts": 0
+    },
+    {
+      "snap": 109,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 3,
+      "ydstogo": 4,
+      "off_probs": {
+        "inside_zone_run": 0.12,
+        "outside_zone_run": 0.07,
+        "quick_game_rpo": 0.25,
+        "play_action_intermediate": 0.45,
+        "deep_shot_pass": 0.04,
+        "screen_or_draw": 0.07
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.1,
+        "short_gain_1_4": 0.16,
+        "chain_mover_5_11": 0.61,
+        "explosive_12_24": 0.07,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.12,
+        "WR1": 0.77,
+        "WR2": 0.02,
+        "WR3": 0.03,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.65,
+      "pts": 0
+    },
+    {
+      "snap": 110,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 4,
+      "ydstogo": 1,
+      "off_probs": {
+        "inside_zone_run": 0.08,
+        "outside_zone_run": 0.04,
+        "quick_game_rpo": 0.43,
+        "play_action_intermediate": 0.38,
+        "deep_shot_pass": 0.02,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.14,
+        "short_gain_1_4": 0.56,
+        "chain_mover_5_11": 0.18,
+        "explosive_12_24": 0.06,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.11,
+        "WR1": 0.77,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.29,
+      "p_edge": 0.62,
+      "pts": 0
+    },
+    {
+      "snap": 111,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "go_for_it_pass": 0.17,
+        "go_for_it_run": 0.42,
+        "field_goal_attempt": 0.35,
+        "punt": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.04,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.18,
+        "short_gain_1_4": 0.68,
+        "chain_mover_5_11": 0.03,
+        "explosive_12_24": 0.03,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.21,
+        "WR1": 0.63,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.11
+      },
+      "p_pressure": 0.29,
+      "p_edge": 0.61,
+      "pts": 0
+    },
+    {
+      "snap": 112,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 2,
+      "off_probs": {
+        "inside_zone_run": 0.16,
+        "outside_zone_run": 0.11,
+        "quick_game_rpo": 0.26,
+        "play_action_intermediate": 0.35,
+        "deep_shot_pass": 0.07,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.07,
+        "short_gain_1_4": 0.14,
+        "chain_mover_5_11": 0.59,
+        "explosive_12_24": 0.13,
+        "breakaway_25_plus": 0.03
+      },
+      "tgt_probs": {
+        "RB1": 0.14,
+        "WR1": 0.78,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 113,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 3,
+      "ydstogo": 1,
+      "off_probs": {
+        "inside_zone_run": 0.34,
+        "outside_zone_run": 0.1,
+        "quick_game_rpo": 0.27,
+        "play_action_intermediate": 0.22,
+        "deep_shot_pass": 0.02,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.01,
+        "no_gain_or_inc": 0.04,
+        "short_gain_1_4": 0.85,
+        "chain_mover_5_11": 0.05,
+        "explosive_12_24": 0.03,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.29,
+        "WR1": 0.6,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 114,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.43,
+        "outside_zone_run": 0.1,
+        "quick_game_rpo": 0.29,
+        "play_action_intermediate": 0.12,
+        "deep_shot_pass": 0.01,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.08,
+        "short_gain_1_4": 0.8,
+        "chain_mover_5_11": 0.06,
+        "explosive_12_24": 0.03,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.22,
+        "WR1": 0.62,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.11
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.66,
+      "pts": 0
+    },
+    {
+      "snap": 115,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 6,
+      "off_probs": {
+        "inside_zone_run": 0.16,
+        "outside_zone_run": 0.09,
+        "quick_game_rpo": 0.28,
+        "play_action_intermediate": 0.33,
+        "deep_shot_pass": 0.09,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.08,
+        "short_gain_1_4": 0.15,
+        "chain_mover_5_11": 0.6,
+        "explosive_12_24": 0.12,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.12,
+        "WR1": 0.78,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.65,
+      "pts": 0
+    },
+    {
+      "snap": 116,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 3,
+      "ydstogo": 4,
+      "off_probs": {
+        "inside_zone_run": 0.17,
+        "outside_zone_run": 0.06,
+        "quick_game_rpo": 0.26,
+        "play_action_intermediate": 0.42,
+        "deep_shot_pass": 0.03,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.08,
+        "short_gain_1_4": 0.21,
+        "chain_mover_5_11": 0.57,
+        "explosive_12_24": 0.08,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.11,
+        "WR1": 0.8,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.65,
+      "pts": 0
+    },
+    {
+      "snap": 117,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 4,
+      "ydstogo": 3,
+      "off_probs": {
+        "inside_zone_run": 0.09,
+        "outside_zone_run": 0.03,
+        "quick_game_rpo": 0.41,
+        "play_action_intermediate": 0.4,
+        "deep_shot_pass": 0.02,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.12,
+        "short_gain_1_4": 0.59,
+        "chain_mover_5_11": 0.16,
+        "explosive_12_24": 0.07,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.12,
+        "WR1": 0.75,
+        "WR2": 0.01,
+        "WR3": 0.05,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.65,
+      "pts": 0
+    },
+    {
+      "snap": 118,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 4,
+      "ydstogo": 3,
+      "off_probs": {
+        "go_for_it_pass": 0.4,
+        "go_for_it_run": 0.12,
+        "field_goal_attempt": 0.42,
+        "punt": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.07,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.28,
+        "short_gain_1_4": 0.46,
+        "chain_mover_5_11": 0.07,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.16,
+        "WR1": 0.7,
+        "WR2": 0.02,
+        "WR3": 0.04,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.6,
+      "pts": 3
+    },
+    {
+      "snap": 119,
+      "qtr": 4,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 9,
+      "off_probs": {
+        "inside_zone_run": 0.18,
+        "outside_zone_run": 0.12,
+        "quick_game_rpo": 0.34,
+        "play_action_intermediate": 0.22,
+        "deep_shot_pass": 0.05,
+        "screen_or_draw": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.22,
+        "short_gain_1_4": 0.27,
+        "chain_mover_5_11": 0.37,
+        "explosive_12_24": 0.06,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.69,
+        "WR2": 0.13,
+        "WR3": 0.07,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.38,
+      "p_edge": 0.39,
+      "pts": 0
+    },
+    {
+      "snap": 120,
+      "qtr": 4,
+      "poss": "TEN",
+      "down": 3,
+      "ydstogo": 1,
+      "off_probs": {
+        "inside_zone_run": 0.1,
+        "outside_zone_run": 0.08,
+        "quick_game_rpo": 0.4,
+        "play_action_intermediate": 0.26,
+        "deep_shot_pass": 0.05,
+        "screen_or_draw": 0.11
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.06,
+        "no_gain_or_inc": 0.22,
+        "short_gain_1_4": 0.27,
+        "chain_mover_5_11": 0.37,
+        "explosive_12_24": 0.04,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.04,
+        "WR1": 0.69,
+        "WR2": 0.14,
+        "WR3": 0.07,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.39,
+      "p_edge": 0.37,
+      "pts": 0
+    },
+    {
+      "snap": 121,
+      "qtr": 4,
+      "poss": "TEN",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.36,
+        "outside_zone_run": 0.11,
+        "quick_game_rpo": 0.38,
+        "play_action_intermediate": 0.06,
+        "deep_shot_pass": 0.01,
+        "screen_or_draw": 0.08
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.17,
+        "short_gain_1_4": 0.74,
+        "chain_mover_5_11": 0.03,
+        "explosive_12_24": 0.01,
+        "breakaway_25_plus": 0.0
+      },
+      "tgt_probs": {
+        "RB1": 0.07,
+        "WR1": 0.66,
+        "WR2": 0.11,
+        "WR3": 0.07,
+        "TE1": 0.09
+      },
+      "p_pressure": 0.39,
+      "p_edge": 0.42,
+      "pts": 0
+    },
+    {
+      "snap": 122,
+      "qtr": 4,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.16,
+        "outside_zone_run": 0.12,
+        "quick_game_rpo": 0.31,
+        "play_action_intermediate": 0.23,
+        "deep_shot_pass": 0.07,
+        "screen_or_draw": 0.11
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.21,
+        "short_gain_1_4": 0.27,
+        "chain_mover_5_11": 0.37,
+        "explosive_12_24": 0.06,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.06,
+        "WR1": 0.7,
+        "WR2": 0.13,
+        "WR3": 0.06,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.36,
+      "p_edge": 0.4,
+      "pts": 0
+    },
+    {
+      "snap": 123,
+      "qtr": 4,
+      "poss": "TEN",
+      "down": 3,
+      "ydstogo": 12,
+      "off_probs": {
+        "inside_zone_run": 0.1,
+        "outside_zone_run": 0.08,
+        "quick_game_rpo": 0.37,
+        "play_action_intermediate": 0.28,
+        "deep_shot_pass": 0.07,
+        "screen_or_draw": 0.1
+      },
+      "out_probs": {
+        "turnover": 0.04,
+        "sack_or_tfl": 0.06,
+        "no_gain_or_inc": 0.25,
+        "short_gain_1_4": 0.24,
+        "chain_mover_5_11": 0.35,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.04,
+        "WR1": 0.66,
+        "WR2": 0.16,
+        "WR3": 0.07,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.39,
+      "p_edge": 0.38,
+      "pts": 0
+    },
+    {
+      "snap": 124,
+      "qtr": 4,
+      "poss": "TEN",
+      "down": 4,
+      "ydstogo": 8,
+      "off_probs": {
+        "inside_zone_run": 0.04,
+        "outside_zone_run": 0.03,
+        "quick_game_rpo": 0.29,
+        "play_action_intermediate": 0.38,
+        "deep_shot_pass": 0.15,
+        "screen_or_draw": 0.11
+      },
+      "out_probs": {
+        "turnover": 0.05,
+        "sack_or_tfl": 0.08,
+        "no_gain_or_inc": 0.37,
+        "short_gain_1_4": 0.11,
+        "chain_mover_5_11": 0.13,
+        "explosive_12_24": 0.25,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.04,
+        "WR1": 0.61,
+        "WR2": 0.16,
+        "WR3": 0.09,
+        "TE1": 0.1
+      },
+      "p_pressure": 0.38,
+      "p_edge": 0.37,
+      "pts": 0
+    },
+    {
+      "snap": 125,
+      "qtr": 4,
+      "poss": "TEN",
+      "down": 4,
+      "ydstogo": 8,
+      "off_probs": {
+        "go_for_it_pass": 0.17,
+        "go_for_it_run": 0.05,
+        "field_goal_attempt": 0.21,
+        "punt": 0.57
+      },
+      "out_probs": {
+        "turnover": 0.1,
+        "sack_or_tfl": 0.11,
+        "no_gain_or_inc": 0.51,
+        "short_gain_1_4": 0.07,
+        "chain_mover_5_11": 0.17,
+        "explosive_12_24": 0.03,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.61,
+        "WR2": 0.17,
+        "WR3": 0.09,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.4,
+      "p_edge": 0.38,
+      "pts": 0
+    },
+    {
+      "snap": 126,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 8,
+      "off_probs": {
+        "inside_zone_run": 0.2,
+        "outside_zone_run": 0.12,
+        "quick_game_rpo": 0.26,
+        "play_action_intermediate": 0.28,
+        "deep_shot_pass": 0.08,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.01,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.08,
+        "short_gain_1_4": 0.14,
+        "chain_mover_5_11": 0.6,
+        "explosive_12_24": 0.12,
+        "breakaway_25_plus": 0.03
+      },
+      "tgt_probs": {
+        "RB1": 0.14,
+        "WR1": 0.79,
+        "WR2": 0.01,
+        "WR3": 0.02,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.27,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 127,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 3,
+      "ydstogo": 6,
+      "off_probs": {
+        "inside_zone_run": 0.12,
+        "outside_zone_run": 0.07,
+        "quick_game_rpo": 0.26,
+        "play_action_intermediate": 0.42,
+        "deep_shot_pass": 0.06,
+        "screen_or_draw": 0.07
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.04,
+        "no_gain_or_inc": 0.1,
+        "short_gain_1_4": 0.16,
+        "chain_mover_5_11": 0.58,
+        "explosive_12_24": 0.09,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.13,
+        "WR1": 0.77,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.64,
+      "pts": 0
+    },
+    {
+      "snap": 128,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 4,
+      "ydstogo": 5,
+      "off_probs": {
+        "inside_zone_run": 0.11,
+        "outside_zone_run": 0.05,
+        "quick_game_rpo": 0.35,
+        "play_action_intermediate": 0.41,
+        "deep_shot_pass": 0.03,
+        "screen_or_draw": 0.05
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.23,
+        "short_gain_1_4": 0.2,
+        "chain_mover_5_11": 0.43,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.11,
+        "WR1": 0.77,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.3,
+      "p_edge": 0.66,
+      "pts": 0
+    },
+    {
+      "snap": 129,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 5,
+      "ydstogo": 5,
+      "off_probs": {
+        "go_for_it_pass": 0.25,
+        "go_for_it_run": 0.1,
+        "field_goal_attempt": 0.44,
+        "punt": 0.21
+      },
+      "out_probs": {
+        "turnover": 0.05,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.29,
+        "short_gain_1_4": 0.16,
+        "chain_mover_5_11": 0.36,
+        "explosive_12_24": 0.06,
+        "breakaway_25_plus": 0.03
+      },
+      "tgt_probs": {
+        "RB1": 0.15,
+        "WR1": 0.73,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.29,
+      "p_edge": 0.63,
+      "pts": 0
+    },
+    {
+      "snap": 130,
+      "qtr": 4,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.15,
+        "outside_zone_run": 0.11,
+        "quick_game_rpo": 0.33,
+        "play_action_intermediate": 0.23,
+        "deep_shot_pass": 0.08,
+        "screen_or_draw": 0.1
+      },
+      "out_probs": {
+        "turnover": 0.04,
+        "sack_or_tfl": 0.06,
+        "no_gain_or_inc": 0.18,
+        "short_gain_1_4": 0.23,
+        "chain_mover_5_11": 0.39,
+        "explosive_12_24": 0.09,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.7,
+        "WR2": 0.12,
+        "WR3": 0.07,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.38,
+      "p_edge": 0.39,
+      "pts": 0
+    },
+    {
+      "snap": 131,
+      "qtr": 4,
+      "poss": "TEN",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.08,
+        "outside_zone_run": 0.06,
+        "quick_game_rpo": 0.35,
+        "play_action_intermediate": 0.31,
+        "deep_shot_pass": 0.1,
+        "screen_or_draw": 0.1
+      },
+      "out_probs": {
+        "turnover": 0.05,
+        "sack_or_tfl": 0.08,
+        "no_gain_or_inc": 0.22,
+        "short_gain_1_4": 0.24,
+        "chain_mover_5_11": 0.34,
+        "explosive_12_24": 0.06,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.04,
+        "WR1": 0.73,
+        "WR2": 0.11,
+        "WR3": 0.06,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.39,
+      "p_edge": 0.38,
+      "pts": 0
+    },
+    {
+      "snap": 132,
+      "qtr": 4,
+      "poss": "TEN",
+      "down": 2,
+      "ydstogo": 16,
+      "off_probs": {
+        "inside_zone_run": 0.14,
+        "outside_zone_run": 0.09,
+        "quick_game_rpo": 0.34,
+        "play_action_intermediate": 0.25,
+        "deep_shot_pass": 0.1,
+        "screen_or_draw": 0.08
+      },
+      "out_probs": {
+        "turnover": 0.05,
+        "sack_or_tfl": 0.07,
+        "no_gain_or_inc": 0.19,
+        "short_gain_1_4": 0.21,
+        "chain_mover_5_11": 0.37,
+        "explosive_12_24": 0.09,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.04,
+        "WR1": 0.75,
+        "WR2": 0.1,
+        "WR3": 0.06,
+        "TE1": 0.05
+      },
+      "p_pressure": 0.37,
+      "p_edge": 0.38,
+      "pts": 0
+    },
+    {
+      "snap": 133,
+      "qtr": 4,
+      "poss": "TEN",
+      "down": 3,
+      "ydstogo": 14,
+      "off_probs": {
+        "inside_zone_run": 0.06,
+        "outside_zone_run": 0.04,
+        "quick_game_rpo": 0.25,
+        "play_action_intermediate": 0.32,
+        "deep_shot_pass": 0.2,
+        "screen_or_draw": 0.13
+      },
+      "out_probs": {
+        "turnover": 0.07,
+        "sack_or_tfl": 0.1,
+        "no_gain_or_inc": 0.26,
+        "short_gain_1_4": 0.16,
+        "chain_mover_5_11": 0.16,
+        "explosive_12_24": 0.24,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.04,
+        "WR1": 0.64,
+        "WR2": 0.16,
+        "WR3": 0.07,
+        "TE1": 0.09
+      },
+      "p_pressure": 0.4,
+      "p_edge": 0.38,
+      "pts": 0
+    },
+    {
+      "snap": 134,
+      "qtr": 4,
+      "poss": "TEN",
+      "down": 4,
+      "ydstogo": 1,
+      "off_probs": {
+        "inside_zone_run": 0.04,
+        "outside_zone_run": 0.03,
+        "quick_game_rpo": 0.23,
+        "play_action_intermediate": 0.42,
+        "deep_shot_pass": 0.18,
+        "screen_or_draw": 0.1
+      },
+      "out_probs": {
+        "turnover": 0.06,
+        "sack_or_tfl": 0.11,
+        "no_gain_or_inc": 0.4,
+        "short_gain_1_4": 0.1,
+        "chain_mover_5_11": 0.13,
+        "explosive_12_24": 0.19,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.03,
+        "WR1": 0.68,
+        "WR2": 0.14,
+        "WR3": 0.08,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.4,
+      "p_edge": 0.35,
+      "pts": 0
+    },
+    {
+      "snap": 135,
+      "qtr": 4,
+      "poss": "TEN",
+      "down": 5,
+      "ydstogo": 1,
+      "off_probs": {
+        "go_for_it_pass": 0.24,
+        "go_for_it_run": 0.42,
+        "field_goal_attempt": 0.3,
+        "punt": 0.04
+      },
+      "out_probs": {
+        "turnover": 0.09,
+        "sack_or_tfl": 0.06,
+        "no_gain_or_inc": 0.23,
+        "short_gain_1_4": 0.57,
+        "chain_mover_5_11": 0.02,
+        "explosive_12_24": 0.02,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.05,
+        "WR1": 0.66,
+        "WR2": 0.12,
+        "WR3": 0.07,
+        "TE1": 0.1
+      },
+      "p_pressure": 0.42,
+      "p_edge": 0.34,
+      "pts": 0
+    },
+    {
+      "snap": 136,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.15,
+        "outside_zone_run": 0.1,
+        "quick_game_rpo": 0.27,
+        "play_action_intermediate": 0.31,
+        "deep_shot_pass": 0.11,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.09,
+        "short_gain_1_4": 0.12,
+        "chain_mover_5_11": 0.59,
+        "explosive_12_24": 0.12,
+        "breakaway_25_plus": 0.03
+      },
+      "tgt_probs": {
+        "RB1": 0.12,
+        "WR1": 0.8,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.66,
+      "pts": 0
+    },
+    {
+      "snap": 137,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 3,
+      "off_probs": {
+        "inside_zone_run": 0.17,
+        "outside_zone_run": 0.14,
+        "quick_game_rpo": 0.24,
+        "play_action_intermediate": 0.3,
+        "deep_shot_pass": 0.09,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.02,
+        "sack_or_tfl": 0.02,
+        "no_gain_or_inc": 0.07,
+        "short_gain_1_4": 0.13,
+        "chain_mover_5_11": 0.62,
+        "explosive_12_24": 0.11,
+        "breakaway_25_plus": 0.03
+      },
+      "tgt_probs": {
+        "RB1": 0.14,
+        "WR1": 0.77,
+        "WR2": 0.02,
+        "WR3": 0.03,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.26,
+      "p_edge": 0.67,
+      "pts": 0
+    },
+    {
+      "snap": 138,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.21,
+        "outside_zone_run": 0.11,
+        "quick_game_rpo": 0.32,
+        "play_action_intermediate": 0.25,
+        "deep_shot_pass": 0.04,
+        "screen_or_draw": 0.07
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.09,
+        "short_gain_1_4": 0.7,
+        "chain_mover_5_11": 0.09,
+        "explosive_12_24": 0.05,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.18,
+        "WR1": 0.69,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.08
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.63,
+      "pts": 0
+    },
+    {
+      "snap": 139,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 2,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.16,
+        "outside_zone_run": 0.1,
+        "quick_game_rpo": 0.27,
+        "play_action_intermediate": 0.31,
+        "deep_shot_pass": 0.1,
+        "screen_or_draw": 0.06
+      },
+      "out_probs": {
+        "turnover": 0.03,
+        "sack_or_tfl": 0.03,
+        "no_gain_or_inc": 0.11,
+        "short_gain_1_4": 0.15,
+        "chain_mover_5_11": 0.52,
+        "explosive_12_24": 0.12,
+        "breakaway_25_plus": 0.04
+      },
+      "tgt_probs": {
+        "RB1": 0.12,
+        "WR1": 0.8,
+        "WR2": 0.01,
+        "WR3": 0.03,
+        "TE1": 0.04
+      },
+      "p_pressure": 0.3,
+      "p_edge": 0.64,
+      "pts": 0
+    },
+    {
+      "snap": 140,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 3,
+      "ydstogo": 10,
+      "off_probs": {
+        "inside_zone_run": 0.1,
+        "outside_zone_run": 0.07,
+        "quick_game_rpo": 0.29,
+        "play_action_intermediate": 0.35,
+        "deep_shot_pass": 0.11,
+        "screen_or_draw": 0.08
+      },
+      "out_probs": {
+        "turnover": 0.04,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.15,
+        "short_gain_1_4": 0.17,
+        "chain_mover_5_11": 0.48,
+        "explosive_12_24": 0.1,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.15,
+        "WR1": 0.74,
+        "WR2": 0.01,
+        "WR3": 0.04,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.28,
+      "p_edge": 0.62,
+      "pts": 0
+    },
+    {
+      "snap": 141,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 4,
+      "ydstogo": 2,
+      "off_probs": {
+        "inside_zone_run": 0.07,
+        "outside_zone_run": 0.04,
+        "quick_game_rpo": 0.3,
+        "play_action_intermediate": 0.38,
+        "deep_shot_pass": 0.14,
+        "screen_or_draw": 0.07
+      },
+      "out_probs": {
+        "turnover": 0.07,
+        "sack_or_tfl": 0.08,
+        "no_gain_or_inc": 0.3,
+        "short_gain_1_4": 0.13,
+        "chain_mover_5_11": 0.31,
+        "explosive_12_24": 0.09,
+        "breakaway_25_plus": 0.02
+      },
+      "tgt_probs": {
+        "RB1": 0.11,
+        "WR1": 0.78,
+        "WR2": 0.02,
+        "WR3": 0.03,
+        "TE1": 0.06
+      },
+      "p_pressure": 0.31,
+      "p_edge": 0.64,
+      "pts": 0
+    },
+    {
+      "snap": 142,
+      "qtr": 4,
+      "poss": "DAL",
+      "down": 1,
+      "ydstogo": 10,
+      "off_probs": {
+        "go_for_it_pass": 0.32,
+        "go_for_it_run": 0.21,
+        "field_goal_attempt": 0.38,
+        "punt": 0.09
+      },
+      "out_probs": {
+        "turnover": 0.07,
+        "sack_or_tfl": 0.05,
+        "no_gain_or_inc": 0.18,
+        "short_gain_1_4": 0.63,
+        "chain_mover_5_11": 0.04,
+        "explosive_12_24": 0.02,
+        "breakaway_25_plus": 0.01
+      },
+      "tgt_probs": {
+        "RB1": 0.2,
+        "WR1": 0.67,
+        "WR2": 0.02,
+        "WR3": 0.04,
+        "TE1": 0.07
+      },
+      "p_pressure": 0.29,
+      "p_edge": 0.65,
+      "pts": 0
+    }
+  ]
+}

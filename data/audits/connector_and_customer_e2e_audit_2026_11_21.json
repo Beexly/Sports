@@ -1,0 +1,109 @@
+{
+  "schema": "gse_connector_and_customer_e2e_audit_v1",
+  "audited_at_utc": "2026-11-22T00:00:00Z",
+  "live_storefront_checks": {
+    "/": {
+      "status": 200,
+      "latency_ms": 295.0,
+      "bytes_sampled": 19971,
+      "leaked_terms": [],
+      "ok": true
+    },
+    "/pricing": {
+      "status": 200,
+      "latency_ms": 200.4,
+      "bytes_sampled": 19985,
+      "leaked_terms": [],
+      "ok": true
+    },
+    "/packages": {
+      "status": 200,
+      "latency_ms": 354.5,
+      "bytes_sampled": 19988,
+      "leaked_terms": [],
+      "ok": true
+    },
+    "/fantasy/dfs": {
+      "status": 200,
+      "latency_ms": 213.0,
+      "bytes_sampled": 19987,
+      "leaked_terms": [],
+      "ok": true
+    },
+    "/record": {
+      "status": 200,
+      "latency_ms": 132.5,
+      "bytes_sampled": 19989,
+      "leaked_terms": [],
+      "ok": true
+    },
+    "/tools": {
+      "status": 200,
+      "latency_ms": 173.3,
+      "bytes_sampled": 19990,
+      "leaked_terms": [],
+      "ok": true
+    }
+  },
+  "live_api_checks": {
+    "/api/picks": {
+      "status": 503,
+      "latency_ms": 499.6,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "/api/picks/daily-slate": {
+      "status": 503,
+      "latency_ms": 182.5,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "/api/packages/checkout?action=status": {
+      "status": 200,
+      "latency_ms": 265.0,
+      "bytes_sampled": 567
+    }
+  },
+  "connectors": {
+    "espn_scoreboard": {
+      "status": 200,
+      "latency_ms": 161.0,
+      "bytes_sampled": 19998
+    },
+    "draftkings_dg156776": {
+      "status": 200,
+      "latency_ms": 173.7,
+      "bytes_sampled": 19998
+    },
+    "open_meteo": {
+      "status": 200,
+      "latency_ms": 215.1,
+      "bytes_sampled": 4296
+    },
+    "sx_bet": {
+      "status": 200,
+      "latency_ms": 273.5,
+      "bytes_sampled": 20000
+    },
+    "kalshi": {
+      "status": 200,
+      "latency_ms": 99.8,
+      "bytes_sampled": 19144
+    },
+    "pinnacle_guest": {
+      "status": 200,
+      "latency_ms": 98.3,
+      "bytes_sampled": 20000
+    },
+    "github_cli": {
+      "status": 200,
+      "ok": true
+    },
+    "jevkit_client": {
+      "status": 200
+    },
+    "neon_api": {
+      "status": "HEALTHY_1_BRANCH_300S_SUSPEND",
+      "local_database_url_rotation_owed": true
+    }
+  },
+  "apps_web_public_has_no_personal_plays": true
+}

@@ -1,0 +1,241 @@
+{
+  "schema": "gse_nov22_jev_pass2_overlay_v1",
+  "generated_at_utc": "2026-11-22T00:00:12Z",
+  "matchup": "NO@CHI",
+  "team_pass2_deltas": {
+    "NO": {
+      "trench_pressure_risk_noul": 0.395,
+      "ground_dominance_noul": 0.3475,
+      "q_contingency_noul": 0.155,
+      "net_pass_efficiency_tilt": 0.2125,
+      "altitude_2h_fatigue_boost": 0.0,
+      "regimes": [
+        {
+          "regime": "early_down_script",
+          "answers": {
+            "trench_pressure_risk": {
+              "type": "noul",
+              "noul": 0.36
+            },
+            "pass_efficiency_shift": {
+              "type": "choice",
+              "choice": "upgrade",
+              "probabilities": {
+                "downgrade": 0.11,
+                "neutral": 0.42,
+                "upgrade": 0.47
+              },
+              "confidence": 0.2
+            },
+            "ground_dominance": {
+              "type": "noul",
+              "noul": 0.35
+            },
+            "q_contingency_active_impact": {
+              "type": "noul",
+              "noul": 0.15
+            }
+          }
+        },
+        {
+          "regime": "third_and_medium",
+          "answers": {
+            "trench_pressure_risk": {
+              "type": "noul",
+              "noul": 0.38
+            },
+            "pass_efficiency_shift": {
+              "type": "choice",
+              "choice": "upgrade",
+              "probabilities": {
+                "downgrade": 0.19,
+                "neutral": 0.21,
+                "upgrade": 0.6
+              },
+              "confidence": 0.4
+            },
+            "ground_dominance": {
+              "type": "noul",
+              "noul": 0.33
+            },
+            "q_contingency_active_impact": {
+              "type": "noul",
+              "noul": 0.15
+            }
+          }
+        },
+        {
+          "regime": "redzone_td_execution",
+          "answers": {
+            "trench_pressure_risk": {
+              "type": "noul",
+              "noul": 0.36
+            },
+            "pass_efficiency_shift": {
+              "type": "choice",
+              "choice": "upgrade",
+              "probabilities": {
+                "downgrade": 0.15,
+                "neutral": 0.29,
+                "upgrade": 0.56
+              },
+              "confidence": 0.34
+            },
+            "ground_dominance": {
+              "type": "noul",
+              "noul": 0.4
+            },
+            "q_contingency_active_impact": {
+              "type": "noul",
+              "noul": 0.16
+            }
+          }
+        },
+        {
+          "regime": "second_half_fatigue_altitude",
+          "answers": {
+            "trench_pressure_risk": {
+              "type": "noul",
+              "noul": 0.48
+            },
+            "pass_efficiency_shift": {
+              "type": "choice",
+              "choice": "downgrade",
+              "probabilities": {
+                "downgrade": 0.59,
+                "neutral": 0.15,
+                "upgrade": 0.26
+              },
+              "confidence": 0.38
+            },
+            "ground_dominance": {
+              "type": "noul",
+              "noul": 0.31
+            },
+            "q_contingency_active_impact": {
+              "type": "noul",
+              "noul": 0.16
+            }
+          }
+        }
+      ]
+    },
+    "CHI": {
+      "trench_pressure_risk_noul": 0.39,
+      "ground_dominance_noul": 0.2875,
+      "q_contingency_noul": 0.4225,
+      "net_pass_efficiency_tilt": 0.4125,
+      "altitude_2h_fatigue_boost": 0.0,
+      "regimes": [
+        {
+          "regime": "early_down_script",
+          "answers": {
+            "trench_pressure_risk": {
+              "type": "noul",
+              "noul": 0.38
+            },
+            "pass_efficiency_shift": {
+              "type": "choice",
+              "choice": "upgrade",
+              "probabilities": {
+                "downgrade": 0.07,
+                "neutral": 0.46,
+                "upgrade": 0.47
+              },
+              "confidence": 0.2
+            },
+            "ground_dominance": {
+              "type": "noul",
+              "noul": 0.28
+            },
+            "q_contingency_active_impact": {
+              "type": "noul",
+              "noul": 0.43
+            }
+          }
+        },
+        {
+          "regime": "third_and_medium",
+          "answers": {
+            "trench_pressure_risk": {
+              "type": "noul",
+              "noul": 0.39
+            },
+            "pass_efficiency_shift": {
+              "type": "choice",
+              "choice": "upgrade",
+              "probabilities": {
+                "downgrade": 0.08,
+                "neutral": 0.2,
+                "upgrade": 0.72
+              },
+              "confidence": 0.58
+            },
+            "ground_dominance": {
+              "type": "noul",
+              "noul": 0.3
+            },
+            "q_contingency_active_impact": {
+              "type": "noul",
+              "noul": 0.41
+            }
+          }
+        },
+        {
+          "regime": "redzone_td_execution",
+          "answers": {
+            "trench_pressure_risk": {
+              "type": "noul",
+              "noul": 0.37
+            },
+            "pass_efficiency_shift": {
+              "type": "choice",
+              "choice": "upgrade",
+              "probabilities": {
+                "downgrade": 0.08,
+                "neutral": 0.24,
+                "upgrade": 0.68
+              },
+              "confidence": 0.52
+            },
+            "ground_dominance": {
+              "type": "noul",
+              "noul": 0.28
+            },
+            "q_contingency_active_impact": {
+              "type": "noul",
+              "noul": 0.41
+            }
+          }
+        },
+        {
+          "regime": "second_half_fatigue_altitude",
+          "answers": {
+            "trench_pressure_risk": {
+              "type": "noul",
+              "noul": 0.42
+            },
+            "pass_efficiency_shift": {
+              "type": "choice",
+              "choice": "upgrade",
+              "probabilities": {
+                "downgrade": 0.4,
+                "neutral": 0.19,
+                "upgrade": 0.41
+              },
+              "confidence": 0.11
+            },
+            "ground_dominance": {
+              "type": "noul",
+              "noul": 0.29
+            },
+            "q_contingency_active_impact": {
+              "type": "noul",
+              "noul": 0.44
+            }
+          }
+        }
+      ]
+    }
+  }
+}

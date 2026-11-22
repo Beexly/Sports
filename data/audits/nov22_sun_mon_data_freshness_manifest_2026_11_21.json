@@ -1,0 +1,114 @@
+{
+  "schema": "gse_data_freshness_manifest_v1",
+  "generated_at_utc": "2026-11-21T23:55:43Z",
+  "run_started_utc": "2026-11-21T23:55:35Z",
+  "canonical_espn_week": 11,
+  "slate_dates": "2026-11-22 to 2026-11-23",
+  "layers": {
+    "layer1_usage": {
+      "status": "FRESH",
+      "pbp_parquet_rows": 26246,
+      "pbp_weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "pbp_mtime_utc": "2026-11-21T07:17:20Z",
+      "nov21_sweep_tables_loaded": 20,
+      "nov21_sweep_players_indexed": 137
+    },
+    "layer2_health_injuries": {
+      "status": "FRESH_POST_SAT_DEADLINE",
+      "dk_sun_mon_dg156776_rows": 630,
+      "dk_active_pool": 543,
+      "dk_excluded_out_ir_d": 87,
+      "espn_live_injuries_count": 120,
+      "nflverse_injuries_csv_mtime_utc": "2026-11-21T07:17:19Z"
+    },
+    "layer3_matchups_standing_rulings": {
+      "geno_smith_nyj_qb": true,
+      "mike_evans_sf_wr_status": "Q",
+      "kenneth_walker_iii_kc_out": true
+    },
+    "layer4_situational_coaching": {
+      "status": "FRESH",
+      "ftn_teams_loaded": 24,
+      "compendium_teams_loaded": 24
+    },
+    "layer5_venues_weather_refs": {
+      "weather_status": "FRESH_OPEN_METEO_KICKOFF_HOURLY",
+      "mexico_city_elevation_ft": 7218,
+      "denver_elevation_ft": 5280,
+      "referee_status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+      "officials_by_matchup": {
+        "MIA@BUF": {
+          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "officials": []
+        },
+        "NO@CHI": {
+          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "officials": []
+        },
+        "TEN@DAL": {
+          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "officials": []
+        },
+        "TB@DET": {
+          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "officials": []
+        },
+        "ARI@KC": {
+          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "officials": []
+        },
+        "PIT@PHI": {
+          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "officials": []
+        },
+        "BAL@CAR": {
+          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "officials": []
+        },
+        "NYJ@LAC": {
+          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "officials": []
+        },
+        "LV@DEN": {
+          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "officials": []
+        },
+        "JAX@NYG": {
+          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "officials": []
+        },
+        "MIN@SF": {
+          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "officials": []
+        },
+        "CIN@WAS": {
+          "status": "HONEST_EMPTY_UNPOSTED_PREGAME",
+          "officials": []
+        }
+      }
+    },
+    "layer6_compendium_and_bus": {
+      "status": "FRESH",
+      "compendium_schema": "gse_master_compendium_2026_v1"
+    },
+    "layer7_books_pricecheck_last": {
+      "status": "FRESH_SEPARATED_PRICECHECK_ONLY",
+      "used_in_simulation_features": false,
+      "games_fetched": 12,
+      "total_prop_items": 19284,
+      "total_two_sided_priced": 0,
+      "market_pricecheck_path": "data\\engine\\nov22_sun_mon_12game_live_market_pricecheck_2026_11_21.json"
+    }
+  }
+}

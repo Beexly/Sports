@@ -2,7 +2,7 @@
   "schema": "gse.preflight_roster_gate.v1",
   "week": 11,
   "as_of": "2026-11-21",
-  "generated_utc": "2026-11-21T12:00:00+00:00",
+  "generated_utc": "2026-11-21T23:55:43Z",
   "verified_by": "build_live_stage0_truth (ADR-0007 / ADR-0008 unified truth v2)",
   "note": "Synced from gse-unified-stage0-truth-v2",
   "max_age_days": 3,
@@ -600,7 +600,7 @@
     }
   ],
   "confirmed_qb1": {
-    "ARI": "Carson Beck",
+    "ARI": "Josh Johnson",
     "ATL": "Michael Penix Jr.",
     "BAL": "Jacoby Brissett",
     "BUF": "Josh Allen",
@@ -629,7 +629,7 @@
     "CHI": "Caleb Williams",
     "DEN": "Bo Nix",
     "NYG": "J.J. McCarthy",
-    "PHI": "Joe Milton",
+    "PHI": "Joe Milton III",
     "TB": "Baker Mayfield",
     "WAS": "Jayden Daniels"
   },
@@ -691,5 +691,10 @@
     "IND@HOU": {
       "HOU RB:David Montgomery": 2.15
     }
+  },
+  "standing_rulings": {
+    "geno_smith_nyj_qb": true,
+    "mike_evans_sf_wr_status": "Q",
+    "kenneth_walker_iii_kc_out": true
   }
 }

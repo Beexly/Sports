@@ -1,0 +1,2936 @@
+{
+  "schema": "gse_nov22_jev_pass1_vs_pass2_v1",
+  "generated_at_utc": "2026-11-22T00:09:15Z",
+  "total_jev_snaps_pass1": 1719,
+  "total_worlds_per_game": 10000,
+  "games_comparison": {
+    "ARI@KC": {
+      "pass1_total_mean": 44.86,
+      "pass2_total_mean": 44.0,
+      "delta_total": -0.86,
+      "pass1_home_spread": 16.2,
+      "pass2_home_spread": 18.37,
+      "delta_spread": 2.17,
+      "pass2_deltas": {
+        "ARI": {
+          "trench_pressure_risk_noul": 0.65,
+          "ground_dominance_noul": 0.375,
+          "q_contingency_noul": 0.2725,
+          "net_pass_efficiency_tilt": -0.3375,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.66
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.2,
+                    "neutral": 0.76,
+                    "upgrade": 0.04
+                  },
+                  "confidence": 0.64
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.35
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.2
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.66
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.29,
+                    "neutral": 0.62,
+                    "upgrade": 0.09
+                  },
+                  "confidence": 0.43
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.37
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.35
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.66
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.26,
+                    "neutral": 0.68,
+                    "upgrade": 0.06
+                  },
+                  "confidence": 0.52
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.4
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.21
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.62
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.8,
+                    "neutral": 0.19,
+                    "upgrade": 0.01
+                  },
+                  "confidence": 0.7
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.38
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.33
+                }
+              }
+            }
+          ]
+        },
+        "KC": {
+          "trench_pressure_risk_noul": 0.385,
+          "ground_dominance_noul": 0.1025,
+          "q_contingency_noul": 0.1225,
+          "net_pass_efficiency_tilt": 0.4225,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.34
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.05,
+                    "neutral": 0.37,
+                    "upgrade": 0.58
+                  },
+                  "confidence": 0.37
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.11
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.1
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.36
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.1,
+                    "neutral": 0.15,
+                    "upgrade": 0.75
+                  },
+                  "confidence": 0.62
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.09
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.13
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.37
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.08,
+                    "neutral": 0.22,
+                    "upgrade": 0.7
+                  },
+                  "confidence": 0.55
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.09
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.12
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.47
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.45,
+                    "neutral": 0.21,
+                    "upgrade": 0.34
+                  },
+                  "confidence": 0.18
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.12
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.14
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "BAL@CAR": {
+      "pass1_total_mean": 43.29,
+      "pass2_total_mean": 43.09,
+      "delta_total": -0.2,
+      "pass1_home_spread": 4.94,
+      "pass2_home_spread": 5.29,
+      "delta_spread": 0.35,
+      "pass2_deltas": {
+        "BAL": {
+          "trench_pressure_risk_noul": 0.46,
+          "ground_dominance_noul": 0.42,
+          "q_contingency_noul": 0.23,
+          "net_pass_efficiency_tilt": -0.1025,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.44
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.34,
+                    "neutral": 0.44,
+                    "upgrade": 0.22
+                  },
+                  "confidence": 0.16
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.39
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.13
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.46
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.29,
+                    "neutral": 0.24,
+                    "upgrade": 0.47
+                  },
+                  "confidence": 0.2
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.44
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.22
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.46
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.36,
+                    "neutral": 0.32,
+                    "upgrade": 0.32
+                  },
+                  "confidence": 0.04
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.47
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.14
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.48
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.63,
+                    "neutral": 0.17,
+                    "upgrade": 0.2
+                  },
+                  "confidence": 0.44
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.38
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.43
+                }
+              }
+            }
+          ]
+        },
+        "CAR": {
+          "trench_pressure_risk_noul": 0.4925,
+          "ground_dominance_noul": 0.4775,
+          "q_contingency_noul": 0.485,
+          "net_pass_efficiency_tilt": 0.085,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.46
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.13,
+                    "neutral": 0.53,
+                    "upgrade": 0.34
+                  },
+                  "confidence": 0.3
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.46
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.44
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.47
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.22,
+                    "neutral": 0.22,
+                    "upgrade": 0.56
+                  },
+                  "confidence": 0.34
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.48
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.53
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.44
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.22,
+                    "neutral": 0.35,
+                    "upgrade": 0.43
+                  },
+                  "confidence": 0.14
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.48
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.49
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.6
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.62,
+                    "neutral": 0.18,
+                    "upgrade": 0.2
+                  },
+                  "confidence": 0.43
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.49
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.48
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "CIN@WAS": {
+      "pass1_total_mean": 45.59,
+      "pass2_total_mean": 45.33,
+      "delta_total": -0.26,
+      "pass1_home_spread": -10.29,
+      "pass2_home_spread": -12.59,
+      "delta_spread": -2.3,
+      "pass2_deltas": {
+        "CIN": {
+          "trench_pressure_risk_noul": 0.4075,
+          "ground_dominance_noul": 0.3875,
+          "q_contingency_noul": 0.2075,
+          "net_pass_efficiency_tilt": 0.4225,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.42
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.08,
+                    "neutral": 0.43,
+                    "upgrade": 0.49
+                  },
+                  "confidence": 0.24
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.37
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.15
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.37
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.09,
+                    "neutral": 0.18,
+                    "upgrade": 0.73
+                  },
+                  "confidence": 0.6
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.38
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.23
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.39
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.09,
+                    "neutral": 0.25,
+                    "upgrade": 0.66
+                  },
+                  "confidence": 0.49
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.39
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.17
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.45
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.37,
+                    "neutral": 0.19,
+                    "upgrade": 0.44
+                  },
+                  "confidence": 0.16
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.41
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.28
+                }
+              }
+            }
+          ]
+        },
+        "WAS": {
+          "trench_pressure_risk_noul": 0.61,
+          "ground_dominance_noul": 0.2775,
+          "q_contingency_noul": 0.575,
+          "net_pass_efficiency_tilt": -0.25,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.57
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.19,
+                    "neutral": 0.64,
+                    "upgrade": 0.17
+                  },
+                  "confidence": 0.46
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.27
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.56
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.61
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.39,
+                    "neutral": 0.38,
+                    "upgrade": 0.23
+                  },
+                  "confidence": 0.09
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.27
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.63
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.64
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.32,
+                    "neutral": 0.48,
+                    "upgrade": 0.2
+                  },
+                  "confidence": 0.22
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.29
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.42
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.62
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.74,
+                    "neutral": 0.22,
+                    "upgrade": 0.04
+                  },
+                  "confidence": 0.61
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.28
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.69
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "JAX@NYG": {
+      "pass1_total_mean": 46.93,
+      "pass2_total_mean": 46.96,
+      "delta_total": 0.03,
+      "pass1_home_spread": -11.66,
+      "pass2_home_spread": -13.06,
+      "delta_spread": -1.4,
+      "pass2_deltas": {
+        "JAX": {
+          "trench_pressure_risk_noul": 0.4275,
+          "ground_dominance_noul": 0.425,
+          "q_contingency_noul": 0.1075,
+          "net_pass_efficiency_tilt": 0.26,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.41
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.08,
+                    "neutral": 0.54,
+                    "upgrade": 0.38
+                  },
+                  "confidence": 0.31
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.41
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.11
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.41
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.15,
+                    "neutral": 0.25,
+                    "upgrade": 0.6
+                  },
+                  "confidence": 0.4
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.4
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.1
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.38
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.13,
+                    "neutral": 0.3,
+                    "upgrade": 0.57
+                  },
+                  "confidence": 0.35
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.46
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.1
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.51
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.45,
+                    "neutral": 0.25,
+                    "upgrade": 0.3
+                  },
+                  "confidence": 0.18
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.43
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.12
+                }
+              }
+            }
+          ]
+        },
+        "NYG": {
+          "trench_pressure_risk_noul": 0.54,
+          "ground_dominance_noul": 0.3775,
+          "q_contingency_noul": 0.155,
+          "net_pass_efficiency_tilt": -0.11,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.51
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.06,
+                    "neutral": 0.83,
+                    "upgrade": 0.11
+                  },
+                  "confidence": 0.74
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.37
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.15
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.56
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.08,
+                    "neutral": 0.77,
+                    "upgrade": 0.15
+                  },
+                  "confidence": 0.66
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.38
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.16
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.55
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.07,
+                    "neutral": 0.8,
+                    "upgrade": 0.13
+                  },
+                  "confidence": 0.7
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.37
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.14
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.54
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.63,
+                    "neutral": 0.36,
+                    "upgrade": 0.01
+                  },
+                  "confidence": 0.44
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.39
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.17
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "LV@DEN": {
+      "pass1_total_mean": 44.48,
+      "pass2_total_mean": 42.6,
+      "delta_total": -1.88,
+      "pass1_home_spread": 5.09,
+      "pass2_home_spread": 6.99,
+      "delta_spread": 1.9,
+      "pass2_deltas": {
+        "LV": {
+          "trench_pressure_risk_noul": 0.5975,
+          "ground_dominance_noul": 0.29,
+          "q_contingency_noul": 0.45,
+          "net_pass_efficiency_tilt": -0.275,
+          "altitude_2h_fatigue_boost": 0.035,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.57
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.12,
+                    "neutral": 0.85,
+                    "upgrade": 0.03
+                  },
+                  "confidence": 0.77
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.28
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.46
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.61
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.15,
+                    "neutral": 0.78,
+                    "upgrade": 0.07
+                  },
+                  "confidence": 0.67
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.26
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.47
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.59
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.16,
+                    "neutral": 0.78,
+                    "upgrade": 0.06
+                  },
+                  "confidence": 0.67
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.31
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.43
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.62
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.83,
+                    "neutral": 0.17,
+                    "upgrade": 0.0
+                  },
+                  "confidence": 0.74
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.31
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.44
+                }
+              }
+            }
+          ]
+        },
+        "DEN": {
+          "trench_pressure_risk_noul": 0.455,
+          "ground_dominance_noul": 0.255,
+          "q_contingency_noul": 0.1275,
+          "net_pass_efficiency_tilt": 0.2225,
+          "altitude_2h_fatigue_boost": 0.015,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.42
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.1,
+                    "neutral": 0.43,
+                    "upgrade": 0.47
+                  },
+                  "confidence": 0.2
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.25
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.12
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.44
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.11,
+                    "neutral": 0.21,
+                    "upgrade": 0.68
+                  },
+                  "confidence": 0.52
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.24
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.12
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.45
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.14,
+                    "neutral": 0.33,
+                    "upgrade": 0.53
+                  },
+                  "confidence": 0.3
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.29
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.13
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.51
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.65,
+                    "neutral": 0.14,
+                    "upgrade": 0.21
+                  },
+                  "confidence": 0.48
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.24
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.14
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "MIA@BUF": {
+      "pass1_total_mean": 42.51,
+      "pass2_total_mean": 43.31,
+      "delta_total": 0.8,
+      "pass1_home_spread": 18.34,
+      "pass2_home_spread": 19.18,
+      "delta_spread": 0.84,
+      "pass2_deltas": {
+        "MIA": {
+          "trench_pressure_risk_noul": 0.58,
+          "ground_dominance_noul": 0.375,
+          "q_contingency_noul": 0.2375,
+          "net_pass_efficiency_tilt": -0.26,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.54
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.1,
+                    "neutral": 0.87,
+                    "upgrade": 0.03
+                  },
+                  "confidence": 0.8
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.37
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.2
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.58
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.13,
+                    "neutral": 0.79,
+                    "upgrade": 0.08
+                  },
+                  "confidence": 0.68
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.35
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.32
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.63
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.2,
+                    "neutral": 0.74,
+                    "upgrade": 0.06
+                  },
+                  "confidence": 0.61
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.4
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.24
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.57
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.79,
+                    "neutral": 0.2,
+                    "upgrade": 0.01
+                  },
+                  "confidence": 0.68
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.38
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.19
+                }
+              }
+            }
+          ]
+        },
+        "BUF": {
+          "trench_pressure_risk_noul": 0.395,
+          "ground_dominance_noul": 0.355,
+          "q_contingency_noul": 0.4,
+          "net_pass_efficiency_tilt": 0.305,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.34
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.08,
+                    "neutral": 0.41,
+                    "upgrade": 0.51
+                  },
+                  "confidence": 0.26
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.36
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.34
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.38
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.14,
+                    "neutral": 0.24,
+                    "upgrade": 0.62
+                  },
+                  "confidence": 0.43
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.34
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.45
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.36
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.14,
+                    "neutral": 0.19,
+                    "upgrade": 0.67
+                  },
+                  "confidence": 0.5
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.36
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.36
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.5
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.52,
+                    "neutral": 0.18,
+                    "upgrade": 0.3
+                  },
+                  "confidence": 0.28
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.36
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.45
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "MIN@SF": {
+      "pass1_total_mean": 50.61,
+      "pass2_total_mean": 51.37,
+      "delta_total": 0.76,
+      "pass1_home_spread": 10.05,
+      "pass2_home_spread": 11.75,
+      "delta_spread": 1.7,
+      "pass2_deltas": {
+        "MIN": {
+          "trench_pressure_risk_noul": 0.4575,
+          "ground_dominance_noul": 0.27,
+          "q_contingency_noul": 0.1925,
+          "net_pass_efficiency_tilt": 0.1425,
+          "altitude_2h_fatigue_boost": 0.035,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.43
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.13,
+                    "neutral": 0.42,
+                    "upgrade": 0.45
+                  },
+                  "confidence": 0.18
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.26
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.14
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.43
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.19,
+                    "neutral": 0.19,
+                    "upgrade": 0.62
+                  },
+                  "confidence": 0.43
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.27
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.24
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.41
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.18,
+                    "neutral": 0.27,
+                    "upgrade": 0.55
+                  },
+                  "confidence": 0.33
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.28
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.16
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.56
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.71,
+                    "neutral": 0.13,
+                    "upgrade": 0.16
+                  },
+                  "confidence": 0.56
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.27
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.23
+                }
+              }
+            }
+          ]
+        },
+        "SF": {
+          "trench_pressure_risk_noul": 0.405,
+          "ground_dominance_noul": 0.635,
+          "q_contingency_noul": 0.4975,
+          "net_pass_efficiency_tilt": 0.375,
+          "altitude_2h_fatigue_boost": 0.015,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.35
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.07,
+                    "neutral": 0.44,
+                    "upgrade": 0.49
+                  },
+                  "confidence": 0.24
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.65
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.47
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.42
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.11,
+                    "neutral": 0.18,
+                    "upgrade": 0.71
+                  },
+                  "confidence": 0.56
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.65
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.53
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.4
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.11,
+                    "neutral": 0.26,
+                    "upgrade": 0.63
+                  },
+                  "confidence": 0.44
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.65
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.42
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.45
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.41,
+                    "neutral": 0.22,
+                    "upgrade": 0.37
+                  },
+                  "confidence": 0.11
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.59
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.57
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "NO@CHI": {
+      "pass1_total_mean": 41.88,
+      "pass2_total_mean": 43.27,
+      "delta_total": 1.39,
+      "pass1_home_spread": 10.74,
+      "pass2_home_spread": 10.85,
+      "delta_spread": 0.11,
+      "pass2_deltas": {
+        "NO": {
+          "trench_pressure_risk_noul": 0.395,
+          "ground_dominance_noul": 0.3475,
+          "q_contingency_noul": 0.155,
+          "net_pass_efficiency_tilt": 0.2125,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.36
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.11,
+                    "neutral": 0.42,
+                    "upgrade": 0.47
+                  },
+                  "confidence": 0.2
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.35
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.15
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.38
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.19,
+                    "neutral": 0.21,
+                    "upgrade": 0.6
+                  },
+                  "confidence": 0.4
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.33
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.15
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.36
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.15,
+                    "neutral": 0.29,
+                    "upgrade": 0.56
+                  },
+                  "confidence": 0.34
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.4
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.16
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.48
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.59,
+                    "neutral": 0.15,
+                    "upgrade": 0.26
+                  },
+                  "confidence": 0.38
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.31
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.16
+                }
+              }
+            }
+          ]
+        },
+        "CHI": {
+          "trench_pressure_risk_noul": 0.39,
+          "ground_dominance_noul": 0.2875,
+          "q_contingency_noul": 0.4225,
+          "net_pass_efficiency_tilt": 0.4125,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.38
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.07,
+                    "neutral": 0.46,
+                    "upgrade": 0.47
+                  },
+                  "confidence": 0.2
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.28
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.43
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.39
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.08,
+                    "neutral": 0.2,
+                    "upgrade": 0.72
+                  },
+                  "confidence": 0.58
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.3
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.41
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.37
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.08,
+                    "neutral": 0.24,
+                    "upgrade": 0.68
+                  },
+                  "confidence": 0.52
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.28
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.41
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.42
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.4,
+                    "neutral": 0.19,
+                    "upgrade": 0.41
+                  },
+                  "confidence": 0.11
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.29
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.44
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "NYJ@LAC": {
+      "pass1_total_mean": 40.65,
+      "pass2_total_mean": 39.24,
+      "delta_total": -1.41,
+      "pass1_home_spread": -5.2,
+      "pass2_home_spread": -2.45,
+      "delta_spread": 2.75,
+      "pass2_deltas": {
+        "NYJ": {
+          "trench_pressure_risk_noul": 0.6825,
+          "ground_dominance_noul": 0.23,
+          "q_contingency_noul": 0.115,
+          "net_pass_efficiency_tilt": -0.52,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.67
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.38,
+                    "neutral": 0.52,
+                    "upgrade": 0.1
+                  },
+                  "confidence": 0.28
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.23
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.11
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.7
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.67,
+                    "neutral": 0.26,
+                    "upgrade": 0.07
+                  },
+                  "confidence": 0.5
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.2
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.12
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.7
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.52,
+                    "neutral": 0.33,
+                    "upgrade": 0.15
+                  },
+                  "confidence": 0.28
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.26
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.11
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.66
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.85,
+                    "neutral": 0.13,
+                    "upgrade": 0.02
+                  },
+                  "confidence": 0.77
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.23
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.12
+                }
+              }
+            }
+          ]
+        },
+        "LAC": {
+          "trench_pressure_risk_noul": 0.3775,
+          "ground_dominance_noul": 0.27,
+          "q_contingency_noul": 0.3975,
+          "net_pass_efficiency_tilt": 0.285,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.36
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.08,
+                    "neutral": 0.49,
+                    "upgrade": 0.43
+                  },
+                  "confidence": 0.24
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.25
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.36
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.36
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.09,
+                    "neutral": 0.28,
+                    "upgrade": 0.63
+                  },
+                  "confidence": 0.44
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.26
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.41
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.37
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.11,
+                    "neutral": 0.32,
+                    "upgrade": 0.57
+                  },
+                  "confidence": 0.35
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.3
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.41
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.42
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.47,
+                    "neutral": 0.27,
+                    "upgrade": 0.26
+                  },
+                  "confidence": 0.2
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.27
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.41
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "PIT@PHI": {
+      "pass1_total_mean": 40.21,
+      "pass2_total_mean": 39.11,
+      "delta_total": -1.1,
+      "pass1_home_spread": -5.79,
+      "pass2_home_spread": -7.86,
+      "delta_spread": -2.07,
+      "pass2_deltas": {
+        "PIT": {
+          "trench_pressure_risk_noul": 0.47,
+          "ground_dominance_noul": 0.7025,
+          "q_contingency_noul": 0.3425,
+          "net_pass_efficiency_tilt": 0.0175,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.45
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.11,
+                    "neutral": 0.6,
+                    "upgrade": 0.29
+                  },
+                  "confidence": 0.4
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.66
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.31
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.44
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.15,
+                    "neutral": 0.4,
+                    "upgrade": 0.45
+                  },
+                  "confidence": 0.18
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.75
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.37
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.48
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.16,
+                    "neutral": 0.49,
+                    "upgrade": 0.35
+                  },
+                  "confidence": 0.24
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.69
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.33
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.51
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.66,
+                    "neutral": 0.28,
+                    "upgrade": 0.06
+                  },
+                  "confidence": 0.49
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.71
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.36
+                }
+              }
+            }
+          ]
+        },
+        "PHI": {
+          "trench_pressure_risk_noul": 0.6625,
+          "ground_dominance_noul": 0.4,
+          "q_contingency_noul": 0.4625,
+          "net_pass_efficiency_tilt": -0.295,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.66
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.22,
+                    "neutral": 0.71,
+                    "upgrade": 0.07
+                  },
+                  "confidence": 0.56
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.42
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.4
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.65
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.3,
+                    "neutral": 0.57,
+                    "upgrade": 0.13
+                  },
+                  "confidence": 0.35
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.39
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.56
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.66
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.28,
+                    "neutral": 0.64,
+                    "upgrade": 0.08
+                  },
+                  "confidence": 0.46
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.41
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.42
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.68
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.68,
+                    "neutral": 0.3,
+                    "upgrade": 0.02
+                  },
+                  "confidence": 0.52
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.38
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.47
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "TB@DET": {
+      "pass1_total_mean": 43.49,
+      "pass2_total_mean": 41.94,
+      "delta_total": -1.55,
+      "pass1_home_spread": 11.23,
+      "pass2_home_spread": 10.76,
+      "delta_spread": -0.47,
+      "pass2_deltas": {
+        "TB": {
+          "trench_pressure_risk_noul": 0.5375,
+          "ground_dominance_noul": 0.5775,
+          "q_contingency_noul": 0.44,
+          "net_pass_efficiency_tilt": -0.2375,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.53
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.23,
+                    "neutral": 0.6,
+                    "upgrade": 0.17
+                  },
+                  "confidence": 0.4
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.55
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.43
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.53
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.28,
+                    "neutral": 0.47,
+                    "upgrade": 0.25
+                  },
+                  "confidence": 0.2
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.6
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.47
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.54
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.26,
+                    "neutral": 0.51,
+                    "upgrade": 0.23
+                  },
+                  "confidence": 0.26
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.61
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.39
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.55
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.85,
+                    "neutral": 0.13,
+                    "upgrade": 0.02
+                  },
+                  "confidence": 0.77
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.55
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.47
+                }
+              }
+            }
+          ]
+        },
+        "DET": {
+          "trench_pressure_risk_noul": 0.6075,
+          "ground_dominance_noul": 0.665,
+          "q_contingency_noul": 0.28,
+          "net_pass_efficiency_tilt": -0.325,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.57
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.21,
+                    "neutral": 0.56,
+                    "upgrade": 0.23
+                  },
+                  "confidence": 0.34
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.66
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.26
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.59
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.52,
+                    "neutral": 0.29,
+                    "upgrade": 0.19
+                  },
+                  "confidence": 0.28
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.68
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.28
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.67
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.4,
+                    "neutral": 0.37,
+                    "upgrade": 0.23
+                  },
+                  "confidence": 0.1
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.68
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.32
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.6
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.84,
+                    "neutral": 0.14,
+                    "upgrade": 0.02
+                  },
+                  "confidence": 0.76
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.64
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.26
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "TEN@DAL": {
+      "pass1_total_mean": 40.21,
+      "pass2_total_mean": 40.4,
+      "delta_total": 0.19,
+      "pass1_home_spread": 14.28,
+      "pass2_home_spread": 15.88,
+      "delta_spread": 1.6,
+      "pass2_deltas": {
+        "TEN": {
+          "trench_pressure_risk_noul": 0.5425,
+          "ground_dominance_noul": 0.4475,
+          "q_contingency_noul": 0.34,
+          "net_pass_efficiency_tilt": -0.18,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.51
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.12,
+                    "neutral": 0.77,
+                    "upgrade": 0.11
+                  },
+                  "confidence": 0.66
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.44
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.31
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.55
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.25,
+                    "neutral": 0.54,
+                    "upgrade": 0.21
+                  },
+                  "confidence": 0.31
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.44
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.38
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.56
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.19,
+                    "neutral": 0.59,
+                    "upgrade": 0.22
+                  },
+                  "confidence": 0.38
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.46
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.34
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.55
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.74,
+                    "neutral": 0.22,
+                    "upgrade": 0.04
+                  },
+                  "confidence": 0.61
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.45
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.33
+                }
+              }
+            }
+          ]
+        },
+        "DAL": {
+          "trench_pressure_risk_noul": 0.4275,
+          "ground_dominance_noul": 0.3325,
+          "q_contingency_noul": 0.3525,
+          "net_pass_efficiency_tilt": 0.33,
+          "altitude_2h_fatigue_boost": 0.0,
+          "regimes": [
+            {
+              "regime": "early_down_script",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.42
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "neutral",
+                  "probabilities": {
+                    "downgrade": 0.07,
+                    "neutral": 0.5,
+                    "upgrade": 0.43
+                  },
+                  "confidence": 0.25
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.34
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.3
+                }
+              }
+            },
+            {
+              "regime": "third_and_medium",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.4
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.13,
+                    "neutral": 0.2,
+                    "upgrade": 0.67
+                  },
+                  "confidence": 0.5
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.32
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.37
+                }
+              }
+            },
+            {
+              "regime": "redzone_td_execution",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.42
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "upgrade",
+                  "probabilities": {
+                    "downgrade": 0.13,
+                    "neutral": 0.27,
+                    "upgrade": 0.6
+                  },
+                  "confidence": 0.4
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.35
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.37
+                }
+              }
+            },
+            {
+              "regime": "second_half_fatigue_altitude",
+              "answers": {
+                "trench_pressure_risk": {
+                  "type": "noul",
+                  "noul": 0.47
+                },
+                "pass_efficiency_shift": {
+                  "type": "choice",
+                  "choice": "downgrade",
+                  "probabilities": {
+                    "downgrade": 0.41,
+                    "neutral": 0.23,
+                    "upgrade": 0.36
+                  },
+                  "confidence": 0.11
+                },
+                "ground_dominance": {
+                  "type": "noul",
+                  "noul": 0.32
+                },
+                "q_contingency_active_impact": {
+                  "type": "noul",
+                  "noul": 0.37
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
