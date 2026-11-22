@@ -9,7 +9,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
-const cal = require("/tmp/gsebuild/lib/calibration.js");
+const { requireBuild } = require("./helpers/resolve-build");
+const cal = requireBuild("lib/calibration.js");
 
 /* ── Brier ─────────────────────────────────────────────────────────────── */
 

@@ -11,8 +11,9 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
-const { GseClient } = require("/tmp/gsebuild/api/client.js");
-const { Cache, MemoryCacheStorage } = require("/tmp/gsebuild/api/cache.js");
+const { requireBuild } = require("./helpers/resolve-build");
+const { GseClient } = requireBuild("api/client.js");
+const { Cache, MemoryCacheStorage } = requireBuild("api/cache.js");
 
 const BASE = "https://www.galaxysportsedge.com";
 

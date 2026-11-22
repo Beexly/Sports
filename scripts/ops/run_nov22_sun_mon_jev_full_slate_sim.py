@@ -652,8 +652,8 @@ def simulate_10k_conserved_worlds(
             # Allocate rushing shares among RBs (conserved to 1.0, EB-shrunk on player_gp)
             rbs.sort(key=lambda i: (-_eb_usage(pool[i]), -pool[i]["salary"]))
             if rbs:
-                rb_raw = np.array([_eb_usage(pool[i]) for i in rbs], dtype=np.float64)
-                rb_alpha = np.maximum(0.35, (rb_raw / rb_raw.sum()) * 14.0)
+                rb_raw = np.power(np.array([_eb_usage(pool[i]) for i in rbs], dtype=np.float64), 1.25)
+                rb_alpha = np.maximum(0.02, (rb_raw / max(1e-9, rb_raw.sum())) * 13.0)
                 rb_draws = rng.gamma(rb_alpha, 1.0, size=(N_WORLDS, len(rbs)))
                 rb_shares = rb_draws / np.maximum(1e-9, rb_draws.sum(axis=1, keepdims=True))
                 assert float(np.max(np.abs(rb_shares.sum(axis=1) - 1.0))) < 1e-6
@@ -674,7 +674,7 @@ def simulate_10k_conserved_worlds(
 
             for col_r, r_i in enumerate(rbs):
                 sh_r = rb_shares[:, col_r]
-                p_rush_yds = team_rush_yds * sh_r * 0.78
+                p_rush_yds = team_rush_yds * sh_r * 0.81
                 p_rush_tds = rng.poisson(np.clip(team_rush_tds * sh_r, 0.0, 3.0))
                 rush_pts = p_rush_yds * 0.1 + p_rush_tds * 6.0 + np.where(p_rush_yds >= 100.0, 3.0, 0.0)
                 tot_rb = rush_pts + rec_pts_by_idx.get(r_i, 0.0)

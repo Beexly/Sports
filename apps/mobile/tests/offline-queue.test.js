@@ -10,12 +10,13 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
+const { requireBuild } = require("./helpers/resolve-build");
 const {
   OfflineQueue,
   MemoryQueueStorage,
   QUEUEABLE_KINDS,
   classifyWriteResult,
-} = require("/tmp/gsebuild/lib/offline-queue.js");
+} = requireBuild("lib/offline-queue.js");
 
 let seq = 0;
 /**

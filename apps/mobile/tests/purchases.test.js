@@ -10,13 +10,14 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
+const { requireBuild } = require("./helpers/resolve-build");
 const {
   settlePurchase,
   reconcile,
   toSubmission,
   iosPurchaseOptions,
   userFacingPurchaseMessage,
-} = require("/tmp/gsebuild/lib/purchases.js");
+} = requireBuild("lib/purchases.js");
 
 const SUBMISSION = {
   productId: "com.galaxysportsedge.app.pro.monthly",

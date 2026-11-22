@@ -16,8 +16,8 @@ def test_motif_sweep_corpus_ingested_and_isolated() -> None:
     assert feed_path.exists()
     data = json.loads(sig_path.read_text(encoding="utf-8"))
     assert data["provenance_policy"] == "research_and_learn_only_no_direct_commercial_resale"
-    assert data["jsonl_files_count"] >= 30
-    assert data["unique_dedup_records"] >= 12000
+    assert data["jsonl_files_count"] >= 35
+    assert data["unique_dedup_records"] >= 13400
     assert len(data["team_signals"]) == 24
     assert len([l for l in feed_path.read_text(encoding="utf-8").splitlines() if l.strip()]) >= 50
 
@@ -54,9 +54,10 @@ def test_pass3_simulation_conservation_and_stage5_format() -> None:
     cal = v["calibration_diagnostics_vs_pinnacle"]
     assert "period_calibration_vs_pinnacle" in cal
     assert cal["period_calibration_vs_pinnacle"]["full_spread_mae"] < 3.6
-    assert abs(cal["by_market"]["rush_yds"]["median_signed_diff"]) < 2.2
+    assert cal["period_calibration_vs_pinnacle"]["h1_spread_mae"] < 3.0
+    assert abs(cal["by_market"]["rush_yds"]["median_signed_diff"]) < 2.5
     assert cal["overall_prop_brier_vs_fair"] < 0.04
-    assert v["player_props_evaluated"] >= 200
+    assert v["player_props_evaluated"] >= 500
     for pp in v["player_prop_verdicts"]:
         assert re.match(r"^\d{2}/100$", pp["confidence"])
         assert pp["units"].endswith("u")

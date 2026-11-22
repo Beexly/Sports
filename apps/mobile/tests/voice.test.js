@@ -6,38 +6,54 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
-const voice = require("/tmp/gsebuild/lib/voice.js");
+const fs = require("node:fs");
+const path = require("node:path");
+const { requireBuild } = require("./helpers/resolve-build");
+const voice = requireBuild("lib/voice.js");
+
+const SERVER_VOCAB_PATH = path.resolve(
+  __dirname,
+  "../../../apps/web/lib/positioning-vocab.json",
+);
 
 test("the banned list mirrors the server's positioning vocabulary", () => {
-  // The server list, transcribed. If the server adds a phrase, this fails.
-  const expected = [
-    "AI-powered",
-    "AI powered",
-    "powered by AI",
-    "AI-driven",
-    "AI driven",
-    "AI-assisted",
-    "AI assisted",
-    "AI-based",
-    "AI based",
-    "AI-enabled",
-    "AI enabled",
-    "AI-generated",
-    "AI generated",
-    "AI-generated pick",
-    "AI-generated picks",
-    "AI generated pick",
-    "AI generated picks",
-    "AI picks",
-    "AI pick",
-    "our AI",
-    "artificial intelligence",
-    "machine learning",
-    "machine learning model",
-    "ML model",
-    "AI agents",
-    "multimodal intelligence",
-  ];
+  const expected = fs.existsSync(SERVER_VOCAB_PATH)
+    ? JSON.parse(fs.readFileSync(SERVER_VOCAB_PATH, "utf8")).bannedPhrases
+    : [
+        "AI-powered",
+        "AI powered",
+        "powered by AI",
+        "AI-driven",
+        "AI driven",
+        "AI-assisted",
+        "AI assisted",
+        "AI-based",
+        "AI based",
+        "AI-enabled",
+        "AI enabled",
+        "AI-generated",
+        "AI generated",
+        "AI-generated pick",
+        "AI-generated picks",
+        "AI generated pick",
+        "AI generated picks",
+        "AI picks",
+        "AI pick",
+        "our AI",
+        "artificial intelligence",
+        "machine learning",
+        "machine learning model",
+        "ML model",
+        "AI agents",
+        "multimodal intelligence",
+        "22,750,000 snap evaluations",
+        "10-Layer Autonomous Engine",
+        "deep-math dossiers",
+        "Romano CQR honest conformal intervals",
+        "Optimal Transport certificates",
+        "31-11 banner is retracted",
+        "TNF card 14-6",
+      ];
   assert.deepEqual([...voice.BANNED_PHRASES], expected);
 });
 

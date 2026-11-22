@@ -160,9 +160,12 @@ def simulate_pass3_worlds(
 
     worlds_dk = np.zeros((N_WORLDS, n_players), dtype=np.float32)
     pass_yds = np.zeros((N_WORLDS, n_players), dtype=np.float32)
+    pass_att = np.zeros((N_WORLDS, n_players), dtype=np.float32)
+    pass_comp = np.zeros((N_WORLDS, n_players), dtype=np.float32)
     pass_tds = np.zeros((N_WORLDS, n_players), dtype=np.float32)
     ints_arr = np.zeros((N_WORLDS, n_players), dtype=np.float32)
     rush_yds = np.zeros((N_WORLDS, n_players), dtype=np.float32)
+    rush_att = np.zeros((N_WORLDS, n_players), dtype=np.float32)
     rec_yds = np.zeros((N_WORLDS, n_players), dtype=np.float32)
     receptions = np.zeros((N_WORLDS, n_players), dtype=np.float32)
     any_tds = np.zeros((N_WORLDS, n_players), dtype=np.float32)
@@ -308,6 +311,7 @@ def simulate_pass3_worlds(
             mu_tm_pts = float(np.mean(team_pts))
             team_pass_yds = np.clip(anchor_pass + (team_pts - mu_tm_pts) * 4.2 + (script_pass_w - pass_share) * 170.0 + 28.0 * z_tm, 105.0, 455.0)
             team_rush_yds = np.clip(anchor_rush + (team_pts - mu_tm_pts) * 2.1 - (script_pass_w - pass_share) * 105.0 + 18.0 * z_tm, 42.0, 265.0)
+            team_rush_att = np.clip(team_rush_yds / 4.35, 11.0, 42.0)
             team_pass_tds = np.clip(team_tds * script_pass_w * 1.08, 0.4, 5.5)
             team_rush_tds = np.clip(team_tds * (1.0 - script_pass_w * 0.88), 0.15, 4.0)
             team_comps = np.clip(team_pass_yds / 10.9, 12.0, 38.0)
@@ -336,18 +340,18 @@ def simulate_pass3_worlds(
                 dk_avg = float(pl["dk_avg_ppg"])
                 sal_prior = max(0.0, (float(pl["salary"]) - 3500.0) / 360.0)
                 if gp == 0 and dk_avg <= 0.1:
-                    return 0.05
-                role_prior = max(0.30, 0.65 * dk_avg + 0.25 * sal_prior)
+                    return 0.02
+                role_prior = max(0.15, 0.35 * dk_avg + 0.25 * sal_prior)
                 u = pl.get("pbp_usage")
                 if u and gp > 0:
                     pbp_rush_val = (
-                        float(u.get("rush_yds", 0.0)) * 0.1
-                        + float(u.get("rush_att", 0.0)) * 0.35
-                        + float(u.get("rush_tds", 0.0)) * 3.5
+                        float(u.get("rush_yds", 0.0)) * 0.12
+                        + float(u.get("rush_att", 0.0)) * 0.30
+                        + float(u.get("rush_tds", 0.0)) * 1.5
                     ) / gp
                     w_pbp = gp / (gp + 3.0)
-                    return max(0.10, w_pbp * pbp_rush_val + (1.0 - w_pbp) * role_prior)
-                return max(0.10, role_prior)
+                    return max(0.04, w_pbp * pbp_rush_val + (1.0 - w_pbp) * role_prior)
+                return max(0.04, role_prior)
 
             rec_candidates = sorted(wrs_tes + rbs[:4], key=lambda i: (-_eb_rec_weight(pool[i]), -pool[i]["salary"]))
             rec_shares = np.zeros((N_WORLDS, len(rec_candidates)), dtype=np.float64)
@@ -406,6 +410,9 @@ def simulate_pass3_worlds(
                     qb_int = rng.poisson(qb_int_lambda, size=N_WORLDS)
                     qb_ptd = rng.poisson(np.clip(team_pass_tds, 0.2, 5.5))
                     qb_pass_w = np.clip(team_pass_yds + rng.normal(0.0, 26.0, size=N_WORLDS), 85.0, 470.0)
+                    qb_comp_rate = float(np.clip(0.652 + 0.04 * tm_p2["net_pass_efficiency_tilt"], 0.58, 0.72))
+                    qb_comp_w = np.clip(team_comps + rng.normal(0.0, 3.1, size=N_WORLDS), 8.0, 44.0)
+                    qb_att_w = np.clip(qb_comp_w / qb_comp_rate + rng.normal(0.0, 2.0, size=N_WORLDS), 14.0, 56.0)
                     qb_pts = (
                         qb_pass_w * 0.04
                         + qb_ptd * 4.0
@@ -418,15 +425,18 @@ def simulate_pass3_worlds(
                         qb_pts = qb_pts * np.where(rng.random(N_WORLDS) < 0.85, 1.0, 0.35)
                     worlds_dk[:, qb_i] = np.clip(qb_pts, -2.0, 52.0).astype(np.float32)
                     pass_yds[:, qb_i] = qb_pass_w.astype(np.float32)
+                    pass_att[:, qb_i] = qb_att_w.astype(np.float32)
+                    pass_comp[:, qb_i] = qb_comp_w.astype(np.float32)
                     pass_tds[:, qb_i] = qb_ptd.astype(np.float32)
                     ints_arr[:, qb_i] = qb_int.astype(np.float32)
                     rush_yds[:, qb_i] = qb_r_yds.astype(np.float32)
+                    rush_att[:, qb_i] = np.clip(qb_r_yds / 5.4, 0.0, 14.0).astype(np.float32)
 
             rbs.sort(key=lambda i: (-_eb_rush_weight(pool[i]), -pool[i]["salary"]))
             rb_shares = np.zeros((N_WORLDS, len(rbs)), dtype=np.float64)
             if rbs:
-                rb_raw = np.array([_eb_rush_weight(pool[i]) for i in rbs], dtype=np.float64)
-                rb_alpha = np.maximum(0.04, (rb_raw / max(1e-9, rb_raw.sum())) * 11.0)
+                rb_raw = np.power(np.array([_eb_rush_weight(pool[i]) for i in rbs], dtype=np.float64), 1.25)
+                rb_alpha = np.maximum(0.02, (rb_raw / max(1e-9, rb_raw.sum())) * 13.0)
                 rb_draws = rng.gamma(rb_alpha, 1.0, size=(N_WORLDS, len(rbs)))
                 rb_shares = rb_draws / np.maximum(1e-9, rb_draws.sum(axis=1, keepdims=True))
                 max_conservation_residual = max(max_conservation_residual, float(np.max(np.abs(rb_shares.sum(axis=1) - 1.0))))
@@ -444,9 +454,11 @@ def simulate_pass3_worlds(
 
             for col_r, r_i in enumerate(rbs):
                 sh_r = rb_shares[:, col_r]
-                p_ru = team_rush_yds * sh_r * 0.78
+                p_ru = team_rush_yds * sh_r * 0.81
+                p_ru_att = team_rush_att * sh_r * 0.84
                 p_rutd = rng.poisson(np.clip(team_rush_tds * sh_r, 0.0, 3.0))
                 rush_yds[:, r_i] = p_ru.astype(np.float32)
+                rush_att[:, r_i] = p_ru_att.astype(np.float32)
                 any_tds[:, r_i] += p_rutd.astype(np.float32)
                 rush_pts = p_ru * 0.1 + p_rutd * 6.0 + np.where(p_ru >= 100.0, 3.0, 0.0)
                 worlds_dk[:, r_i] = np.clip(rush_pts + rec_pts_by_idx.get(r_i, 0.0), 0.0, 52.0).astype(np.float32)
@@ -492,9 +504,12 @@ def simulate_pass3_worlds(
     return {
         "worlds_dk": worlds_dk,
         "pass_yds": pass_yds,
+        "pass_att": pass_att,
+        "pass_comp": pass_comp,
         "pass_tds": pass_tds,
         "ints": ints_arr,
         "rush_yds": rush_yds,
+        "rush_att": rush_att,
         "rec_yds": rec_yds,
         "receptions": receptions,
         "any_tds": any_tds,
@@ -585,6 +600,8 @@ def evaluate_360_stage5_gate(
                         "side": (f"OVER {ln}" if eo >= eu else f"UNDER {ln}") if qual else "PASS",
                         "sim_mean_total": round(float(np.mean(g_tot)), 2),
                         "market_line": ln,
+                        "model_prob": round(mo if eo >= eu else mu, 4),
+                        "fair_prob": round(fo if eo >= eu else fu, 4),
                         "edge": round(best_edge, 4),
                         "confidence": f"{conf}/100",
                         "units": "1.0u" if best_edge >= 0.08 else ("0.5u" if qual else "0.0u"),
@@ -596,9 +613,12 @@ def evaluate_360_stage5_gate(
         # Player Props price-check (strict gp >= 3 & abs(edge) >= 0.065 gate)
         stat_arrays = {
             "pass_yds": sim["pass_yds"],
+            "pass_att": sim["pass_att"],
+            "pass_comp": sim["pass_comp"],
             "pass_tds": sim["pass_tds"],
             "ints": sim["ints"],
             "rush_yds": sim["rush_yds"],
+            "rush_att": sim["rush_att"],
             "rec_yds": sim["rec_yds"],
             "receptions": sim["receptions"],
             "anytime_td": sim["any_tds"],
@@ -761,28 +781,50 @@ def main() -> int:
             "abs_prob_gap": abs(float(x["model_prob"]) - float(x["fair_prob"])),
         })
     # Period & Game-Level Stage 4 Calibration Diagnostics vs Pinnacle Fair Lines (Evaluation Only)
-    tot_errs, spr_errs, h1_errs, q1_errs, ml_briers = [], [], [], [], []
+    tot_errs, spr_errs, h1_errs, q1_errs = [], [], [], []
+    h1_spr_errs, q1_spr_errs, ml_briers, h1_ml_briers, q1_ml_briers, spr_briers, tot_briers = [], [], [], [], [], [], []
     for m, pv in period_verdicts.items():
         fg = pv.get("full_game") or {}
         if fg.get("total") and fg["total"].get("market_line") is not None:
             tot_errs.append(abs(float(fg["total"]["sim_mean_total"]) - float(fg["total"]["market_line"])))
-        pin_spr = ((pin360.get("games") or {}).get(m, {}).get("periods") or {}).get("full_game", {}).get("spread") or {}
+            if fg["total"].get("model_prob") is not None and fg["total"].get("fair_prob") is not None:
+                tot_briers.append((float(fg["total"]["model_prob"]) - float(fg["total"]["fair_prob"])) ** 2)
+        pin_pers = (pin360.get("games") or {}).get(m, {}).get("periods") or {}
+        pin_spr = (pin_pers.get("full_game") or {}).get("spread") or {}
         if pin_spr.get("home_line") is not None:
             spr_errs.append(abs(float(sim_base["game_summaries"][m]["sim_home_spread_mean"]) - (-float(pin_spr["home_line"]))))
+        if fg.get("spread") and fg["spread"].get("model_prob") is not None:
+            spr_briers.append((float(fg["spread"]["model_prob"]) - float(fg["spread"]["fair_prob"])) ** 2)
         if (pv.get("1H") or {}).get("total") and pv["1H"]["total"].get("market_line") is not None:
             h1_errs.append(abs(float(pv["1H"]["total"]["sim_mean_total"]) - float(pv["1H"]["total"]["market_line"])))
+        pin_h1_spr = (pin_pers.get("1H") or {}).get("spread") or {}
+        if pin_h1_spr.get("home_line") is not None:
+            h1_spr_errs.append(abs(float(sim_base["game_summaries"][m]["sim_1h_home_spread_mean"]) - (-float(pin_h1_spr["home_line"]))))
         if (pv.get("1Q") or {}).get("total") and pv["1Q"]["total"].get("market_line") is not None:
             q1_errs.append(abs(float(pv["1Q"]["total"]["sim_mean_total"]) - float(pv["1Q"]["total"]["market_line"])))
+        pin_q1_spr = (pin_pers.get("1Q") or {}).get("spread") or {}
+        if pin_q1_spr.get("home_line") is not None:
+            q1_spr_errs.append(abs(float(sim_base["game_summaries"][m]["sim_1q_home_spread_mean"]) - (-float(pin_q1_spr["home_line"]))))
         if fg.get("moneyline"):
             ml_briers.append((float(fg["moneyline"]["model_prob"]) - float(fg["moneyline"]["fair_prob"])) ** 2)
+        if (pv.get("1H") or {}).get("moneyline"):
+            h1_ml_briers.append((float(pv["1H"]["moneyline"]["model_prob"]) - float(pv["1H"]["moneyline"]["fair_prob"])) ** 2)
+        if (pv.get("1Q") or {}).get("moneyline"):
+            q1_ml_briers.append((float(pv["1Q"]["moneyline"]["model_prob"]) - float(pv["1Q"]["moneyline"]["fair_prob"])) ** 2)
 
     cal_summary = {
         "period_calibration_vs_pinnacle": {
             "full_total_mae": round(float(np.mean(tot_errs)), 3) if tot_errs else None,
             "full_spread_mae": round(float(np.mean(spr_errs)), 3) if spr_errs else None,
             "h1_total_mae": round(float(np.mean(h1_errs)), 3) if h1_errs else None,
+            "h1_spread_mae": round(float(np.mean(h1_spr_errs)), 3) if h1_spr_errs else None,
             "q1_total_mae": round(float(np.mean(q1_errs)), 3) if q1_errs else None,
+            "q1_spread_mae": round(float(np.mean(q1_spr_errs)), 3) if q1_spr_errs else None,
             "full_ml_brier_vs_fair": round(float(np.mean(ml_briers)), 5) if ml_briers else None,
+            "h1_ml_brier_vs_fair": round(float(np.mean(h1_ml_briers)), 5) if h1_ml_briers else None,
+            "q1_ml_brier_vs_fair": round(float(np.mean(q1_ml_briers)), 5) if q1_ml_briers else None,
+            "full_spread_brier_vs_fair": round(float(np.mean(spr_briers)), 5) if spr_briers else None,
+            "full_total_brier_vs_fair": round(float(np.mean(tot_briers)), 5) if tot_briers else None,
         },
         "overall_prop_brier_vs_fair": round(float(np.mean([r["brier_vs_fair"] for lst in by_mkt_diag.values() for r in lst])), 5),
         "overall_prop_mae_vs_line": round(float(np.mean([r["abs_diff"] for lst in by_mkt_diag.values() for r in lst])), 3),
@@ -836,8 +878,9 @@ def main() -> int:
     per_cal = cal_summary["period_calibration_vs_pinnacle"]
     md += [
         "",
-        "## 2. Cycle 4 Stage 4 Calibration Diagnostics vs. Pinnacle Fair Lines (Evaluation Only)",
-        f"- **Game/Period vs. Pinnacle (`12` games):** Full Total MAE `{per_cal['full_total_mae']}` | Spread MAE `{per_cal['full_spread_mae']}` | 1H Total MAE `{per_cal['h1_total_mae']}` | 1Q Total MAE `{per_cal['q1_total_mae']}` | ML Brier vs Fair `{per_cal['full_ml_brier_vs_fair']}`",
+        "## 2. Cycle 6 Stage 4 Calibration Diagnostics vs. Pinnacle Fair Lines (Evaluation Only)",
+        f"- **Game/Period vs. Pinnacle (`12` games):** Full Total MAE `{per_cal['full_total_mae']}` | Spread MAE `{per_cal['full_spread_mae']}` | 1H Total/Spread MAE `{per_cal['h1_total_mae']}` / `{per_cal['h1_spread_mae']}` | 1Q Total/Spread MAE `{per_cal['q1_total_mae']}` / `{per_cal['q1_spread_mae']}`",
+        f"- **Game/Period Briers vs Fair:** Full ML `{per_cal['full_ml_brier_vs_fair']}` | 1H ML `{per_cal['h1_ml_brier_vs_fair']}` | 1Q ML `{per_cal['q1_ml_brier_vs_fair']}` | Spread `{per_cal['full_spread_brier_vs_fair']}` | Total `{per_cal['full_total_brier_vs_fair']}`",
         f"- **Overall Prop Brier vs Fair:** `{cal_summary['overall_prop_brier_vs_fair']}` | **Prop MAE vs Line:** `{cal_summary['overall_prop_mae_vs_line']}` | **Mean |Prob Gap|:** `{cal_summary['overall_mean_abs_prob_gap']}`",
         "",
         "| Market | Count | MAE vs Line | Median Signed Diff | Brier vs Fair |",

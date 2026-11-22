@@ -3,9 +3,11 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const path = require("node:path");
+const { requireBuild } = require("./helpers/resolve-build");
 
-const fmt = require("/tmp/gsebuild/lib/format.js");
-const ent = require("/tmp/gsebuild/lib/entitlements.js");
+const fmt = requireBuild("lib/format.js");
+const ent = requireBuild("lib/entitlements.js");
 
 /* ── The real minus ────────────────────────────────────────────────────── */
 
@@ -122,8 +124,10 @@ test("displayToken preserves authored all-caps but does not guess initialisms", 
    ENTITLEMENTS PARITY
    ══════════════════════════════════════════════════════════════════════════ */
 
-const SPORTS_REPO_TYPES =
-  "/var/minis/workspace/gse-ios/sports-meta/packages/types/src/index.ts";
+const MONOREPO_TYPES = path.resolve(__dirname, "../../../packages/types/src/index.ts");
+const SPORTS_REPO_TYPES = fs.existsSync(MONOREPO_TYPES)
+  ? MONOREPO_TYPES
+  : "/var/minis/workspace/gse-ios/sports-meta/packages/types/src/index.ts";
 
 test("the entitlement table is transcribed, not invented", () => {
   // Reads the server's own source if the repo checkout is present, and asserts
@@ -197,7 +201,7 @@ test("no module in the app may unlock data from an entitlement flag", () => {
   // A crude but effective source guard: the tiers file may not import a
   // component or a screen, so nothing can read `canSee*` to render data.
   const src = fs.readFileSync(
-    "/var/minis/workspace/gse-ios/app/src/lib/entitlements.ts",
+    path.resolve(__dirname, "../src/lib/entitlements.ts"),
     "utf8",
   );
   assert.ok(!/from "@\/components/.test(src), "entitlements.ts must not import components");

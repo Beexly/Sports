@@ -11,7 +11,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
-const trust = require("/tmp/gsebuild/lib/trust.js");
+const { requireBuild } = require("./helpers/resolve-build");
+const trust = requireBuild("lib/trust.js");
 
 const NOW = new Date("2026-09-15T12:00:00Z");
 
