@@ -84,6 +84,17 @@ describe("evaluateDurableWriteStore", () => {
   it("registers stripe-reconcile as a known capability (GSE-SEC-033)", () => {
     expect(DURABLE_WRITE_CAPABILITIES).toContain("stripe-reconcile");
   });
+
+  it("registers v2-confirm-session as a known capability and allows durable writes", () => {
+    expect(DURABLE_WRITE_CAPABILITIES).toContain("v2-confirm-session");
+    expect(
+      evaluateDurableWriteStore({
+        capability: "v2-confirm-session",
+        stubModeActive: false,
+        databaseUrl: REAL_URL,
+      }),
+    ).toEqual({ ok: true, capability: "v2-confirm-session" });
+  });
 });
 
 describe("DurableWriteStoreUnavailableError", () => {

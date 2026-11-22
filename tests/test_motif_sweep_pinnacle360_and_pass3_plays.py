@@ -58,8 +58,11 @@ def test_pass3_simulation_conservation_and_stage5_format() -> None:
     assert cal["period_calibration_vs_pinnacle"]["h1_spread_mae"] < 3.0
     assert abs(cal["by_market"]["rush_yds"]["median_signed_diff"]) < 2.5
     assert abs(cal["by_market"]["pass_yds"]["median_signed_diff"]) < 3.0
+    assert cal["by_market"]["rush_yds"]["brier_vs_fair"] < 0.043
     assert cal["overall_prop_brier_vs_fair"] < 0.04
     assert v["player_props_evaluated"] >= 500
+    deebo_ru = next(p for p in v["player_prop_verdicts"] if p["player"] == "Deebo Samuel Sr." and p["market"] == "rush_yds")
+    assert deebo_ru["sim_mean"] > 1.0
     for pp in v["player_prop_verdicts"]:
         assert re.match(r"^\d{2}/100$", pp["confidence"])
         assert pp["units"].endswith("u")
@@ -80,8 +83,8 @@ def test_exhaustive_multisurface_milp_and_paywall_safety() -> None:
     assert len(dfs["afternoon_only_dg156777"]["gpp_top8"]) == 8
     for sd_key in ("MIN@SF_SNF_dg156792", "CIN@WAS_MNF_dg156793"):
         sd = dfs["showdown_cpt"][sd_key]
-        assert len(sd["builds"]) == 8
-        assert sd["unique_captains"] >= 4
+        assert len(sd["builds"]) == 10
+        assert sd["unique_captains"] >= 5
         assert (REPO_ROOT / sd["upload_csv"]).exists()
         for b in sd["builds"]:
             assert b["solver_proof"]["mip_gap"] == 0.0

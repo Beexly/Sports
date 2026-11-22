@@ -422,7 +422,7 @@ def main() -> int:
         worlds_base,
         REPO_ROOT / "data" / "dfs" / "dk_salaries_nov22_snf_min_sf_dg156792_2026_11_21.csv",
         REPO_ROOT / "data" / "dfs" / "garrett_personal_nov22_snf_min_sf_dg156792_showdown_upload_2026_11_21.csv",
-        n_builds=8,
+        n_builds=10,
     )
     sd_cin_was = solve_showdown_cpt_milp(
         "CIN@WAS",
@@ -430,7 +430,7 @@ def main() -> int:
         worlds_base,
         REPO_ROOT / "data" / "dfs" / "dk_salaries_nov23_mnf_cin_was_dg156793_2026_11_21.csv",
         REPO_ROOT / "data" / "dfs" / "garrett_personal_nov23_mnf_cin_was_dg156793_showdown_upload_2026_11_21.csv",
-        n_builds=8,
+        n_builds=10,
     )
 
     def _portfolio_telemetry(lus: list[dict[str, Any]]) -> dict[str, Any]:
@@ -458,6 +458,8 @@ def main() -> int:
             "sun_mon_dg156776_gpp": _portfolio_telemetry(sunmon_gpp),
             "early_only_dg156775_gpp": _portfolio_telemetry(early_gpp),
             "afternoon_only_dg156777_gpp": _portfolio_telemetry(aft_gpp),
+            "showdown_min_sf": {"builds": len(sd_min_sf["builds"]), "unique_captains": sd_min_sf["unique_captains"], "avg_sim_mean": round(float(np.mean([b["sim_mean"] for b in sd_min_sf["builds"]])), 2)},
+            "showdown_cin_was": {"builds": len(sd_cin_was["builds"]), "unique_captains": sd_cin_was["unique_captains"], "avg_sim_mean": round(float(np.mean([b["sim_mean"] for b in sd_cin_was["builds"]])), 2)},
         },
         "sun_mon_dg156776": {
             "combinatorial_space": sunmon_comb,
@@ -538,7 +540,7 @@ def main() -> int:
     out_md = REPO_ROOT / "docs" / "dfs" / "research" / "2026-11-21" / "NOV22-PASS3-MULTISURFACE-JEV-PERSONAL-PLAYS.md"
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
 
-    print(f"[PASS 3 MULTISURFACE COMPLETE] dg=156776 (3+18), dg=156775 (3+8), dg=156777 (3+8), Official Showdown dg=156792 & 156793 (8+8) -> {out_json}")
+    print(f"[PASS 3 MULTISURFACE COMPLETE] dg=156776 (3+18), dg=156775 (3+8), dg=156777 (3+8), Official Showdown dg=156792 & 156793 (10+10) -> {out_json}")
     return 0
 
 

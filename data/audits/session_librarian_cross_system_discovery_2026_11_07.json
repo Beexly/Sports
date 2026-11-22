@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-22T03:45:38.470561+00:00",
+  "generated_at_utc": "2026-11-22T04:16:15.742877+00:00",
   "skill": "session-librarian",
   "mutation_safety_status": "READ_ONLY_DISCOVERY_AND_PLAN_ONLY_ZERO_MUTATIONS",
   "cross_system_checklist_8_of_8": {
@@ -140,6 +140,7 @@
       "DKSalaries.csv"
     ],
     "6_git_recent_commits": [
+      "9f5eae490 chore(ops): overnight REALIGN Cycle 8 -- gross pass +5.5, active-RB anchor, 3+18 MILP telemetry & 54/54 pytest",
       "7e438b5ea chore(ops): overnight REALIGN Cycle 7 -- QB-separated RB rush physics, 3+8 MILP & 230/230 security Vitest",
       "e28f19fe7 chore(ops): overnight REALIGN Cycle 6 -- mobile 150/150 fix, Motif x-pm, 543-prop Stage 4 & 458/458 Vitest",
       "bf79d2f39 chore(ops): overnight REALIGN Cycle 5 -- spread de-stretch (3.343 MAE), RB rush cal, Showdown 8+8 corr & 38/38 guardrails",
@@ -153,8 +154,7 @@
       "3e6b9c7f2 Merge remote-tracking branch 'origin/main' into feat/overnight-goal-2026-11-21",
       "063ecdbf9 Nov 21 09:08 CT morning analytics sweep (window through 2124155913757978954): hawkblogger Badass Rating (Sumer Sports charting, formula printed), SumerSight From Pressure to Sack family (edge/interior expected sacks per 100, QB sacks vs expected, DIPRA), sfdata Ball Placement Without Pressure / QB Completions by Air Yards / Accuracy Under Pressure, Dynatyze Playoff SOS Weeks 15-17 by position, Gridiron Aggressiveness full 32, RoundtableSN turnover-worthy throw rate. 20 CSVs under docs/research/2026-11-21/full-tables/.",
       "d9e390ed8 test(wave5): full-estate verification ledger and purged walk-forward experiments (E1-E3)",
-      "32187130d feat(wave4): wire OTS proof API, 32-stadium PIT weather bridge, autonomy monitors, CI fixes & trials ledger",
-      "832c97333 feat(engine,epistemic,gcp,pfr): add Stream 16D, SuperMimic kinematics, GCP starter kit & epistemic fixes"
+      "32187130d feat(wave4): wire OTS proof API, 32-stadium PIT weather bridge, autonomy monitors, CI fixes & trials ledger"
     ],
     "7_cron_registry_jobs_count": 28,
     "8_working_tree_verified": true
