@@ -183,30 +183,41 @@ def validate_pool_and_lineups(
                 s for s in slots
                 if isinstance(s, dict) and _norm(s.get("slot")).upper() == "FLEX"
             ]
-            non_flex_rwt = [
-                s for s in slots
-                if isinstance(s, dict)
-                and _norm(s.get("slot")).upper() in ("RB", "WR", "TE")
-                and _norm(s.get("pos") or s.get("position") or s.get("slot")).upper()
-                in ("RB", "WR", "TE")
-            ]
-            if flex_players and non_flex_rwt:
-                def _win_rank(team_str: str) -> int:
-                    tu = team_str.upper()
-                    if tu in ("LAC", "BAL"):
-                        return 3
-                    if tu in ("PIT", "CIN"):
-                        return 2
-                    if tu in LATE_WINDOW_TEAMS:
-                        return 1
-                    return 0
-
-                flex_rank = _win_rank(_norm(flex_players[0].get("team")))
-                max_non_flex_rank = max(_win_rank(_norm(s.get("team"))) for s in non_flex_rwt)
-                if max_non_flex_rank > flex_rank:
-                    errors.append(
-                        f"Lineup {idx} violates late-swap FLEX ordering (early player in FLEX)"
+            if flex_players:
+                flex_pos = _norm(
+                    flex_players[0].get("pos") or flex_players[0].get("position")
+                ).upper()
+                non_flex_same_pos = [
+                    s for s in slots
+                    if isinstance(s, dict)
+                    and _norm(s.get("slot")).upper() in ("RB", "WR", "TE")
+                    and (
+                        _norm(s.get("pos") or s.get("position") or s.get("slot")).upper()
+                        == flex_pos
+                        if flex_pos in ("RB", "WR", "TE")
+                        else _norm(s.get("pos") or s.get("position") or s.get("slot")).upper()
+                        in ("RB", "WR", "TE")
                     )
+                ]
+                if non_flex_same_pos:
+                    def _win_rank(team_str: str) -> int:
+                        tu = team_str.upper()
+                        if tu in ("LAC", "BAL"):
+                            return 3
+                        if tu in ("PIT", "CIN"):
+                            return 2
+                        if tu in LATE_WINDOW_TEAMS:
+                            return 1
+                        return 0
+
+                    flex_rank = _win_rank(_norm(flex_players[0].get("team")))
+                    max_non_flex_rank = max(
+                        _win_rank(_norm(s.get("team"))) for s in non_flex_same_pos
+                    )
+                    if max_non_flex_rank > flex_rank:
+                        errors.append(
+                            f"Lineup {idx} violates late-swap FLEX ordering (early player in FLEX)"
+                        )
         elif slate_type == "showdown":
             if len(slots) != 6:
                 errors.append(f"Showdown lineup {idx} must have 6 players, got {len(slots)}")
@@ -273,6 +284,34 @@ def test_impeccable_dfs_validator_self_tests() -> None:
     )
     assert any("DST" in e for e in lu_errs)
     assert any("FLEX" in e for e in lu_errs)
+
+    valid_cross_pos_flex = {
+        "lineups": [{
+            "slots": [
+                {
+                    "slot": "QB", "pos": "QB", "name": "Patrick Mahomes",
+                    "team": "KC", "salary": 7000,
+                },
+                {"slot": "RB", "pos": "RB", "name": "Breece Hall", "team": "KC", "salary": 6500},
+                {"slot": "RB", "pos": "RB", "name": "James Cook III", "team": "BUF", "salary": 6400},
+                {"slot": "WR", "pos": "WR", "name": "Rashee Rice", "team": "KC", "salary": 6200},
+                {"slot": "WR", "pos": "WR", "name": "George Pickens", "team": "PIT", "salary": 6000},
+                {"slot": "WR", "pos": "WR", "name": "Garrett Wilson", "team": "NYJ", "salary": 5800},
+                {"slot": "TE", "pos": "TE", "name": "Travis Kelce", "team": "KC", "salary": 5500},
+                {
+                    "slot": "FLEX", "pos": "RB", "name": "Christian McCaffrey",
+                    "team": "SF", "salary": 4000,
+                },
+                {"slot": "DST", "pos": "DST", "name": "Titans", "team": "TEN", "salary": 2400},
+            ]
+        }]
+    }
+    assert (
+        validate_pool_and_lineups(
+            valid_cross_pos_flex, is_main_slate=False, slate_type="classic"
+        )
+        == []
+    )
 
 
 def _load_json_or_skip(filename: str) -> Any:

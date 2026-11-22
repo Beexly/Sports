@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "baseBranch": "main",
-  "generatedAt": "2026-11-22T05:55:21.709651+00:00",
+  "generatedAt": "2026-11-22T07:29:05.532854+00:00",
   "changedFiles": [
     ".ua/diff-overlay.json",
     ".ua/knowledge-graph.json",
@@ -13,6 +13,7 @@
     "data/audits/stealth_skeleton_official_external_eval_manifest_2026_11_07.json",
     "data/dfs/garrett_personal_nov22_afternoon_dg156777_optimal_dk_upload_2026_11_21.csv",
     "data/dfs/garrett_personal_nov22_early_dg156775_optimal_dk_upload_2026_11_21.csv",
+    "data/dfs/garrett_personal_nov22_snf_min_sf_dg156792_evans_out_showdown_upload_2026_11_21.csv",
     "data/dfs/garrett_personal_nov22_snf_min_sf_dg156792_showdown_upload_2026_11_21.csv",
     "data/dfs/garrett_personal_nov22_sun_mon_pass3_optimal_dk_upload_2026_11_21.csv",
     "data/dfs/garrett_personal_nov23_mnf_cin_was_dg156793_showdown_upload_2026_11_21.csv",
@@ -35,10 +36,12 @@
     "docs/dfs/research/2026-11-21/NOV22-PASS3-MULTISURFACE-JEV-PERSONAL-PLAYS.md",
     "docs/predictions/research/2026-11-21/nov22-sun-mon-360-pinnacle-stage5-private-review.md",
     "docs/strategy/HANDOFF.md",
+    "scripts/ops/refresh_nov22_sun_mon_all_layers.py",
     "scripts/ops/run_nov22_sun_mon_jev_full_slate_sim.py",
     "scripts/ops/run_nov22_sun_mon_jev_pass3_and_variations.py",
     "scripts/ops/solve_nov22_pass3_exhaustive_multisurface_personal_plays.py",
-    "tests/test_motif_sweep_pinnacle360_and_pass3_plays.py"
+    "tests/test_motif_sweep_pinnacle360_and_pass3_plays.py",
+    "workers/stealth-skeleton-provider/tsconfig.json"
   ],
   "changedNodeIds": [],
   "affectedNodeIds": [],

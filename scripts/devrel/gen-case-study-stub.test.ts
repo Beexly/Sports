@@ -51,11 +51,14 @@ describe("gen-case-study-stub script (end-to-end)", () => {
     writeFileSync(fixturePath, JSON.stringify(events, null, 2), "utf8");
 
     const env = { ...process.env, CASE_STUDY_OUTPUT_DIR: workDir };
-    execFileSync(
-      "npx",
-      ["tsx", join(repoRoot, "scripts", "devrel", "gen-case-study-stub.ts"), fixturePath, "cloudflare"],
-      { cwd: repoRoot, env },
-    );
+    const tsxCli = join(repoRoot, "node_modules", "tsx", "dist", "cli.mjs");
+    const runGen = () =>
+      execFileSync(
+        process.execPath,
+        [tsxCli, join(repoRoot, "scripts", "devrel", "gen-case-study-stub.ts"), fixturePath, "cloudflare"],
+        { cwd: repoRoot, env },
+      );
+    runGen();
 
     const outPath = join(workDir, "draft-cloudflare.md");
     const content = readFileSync(outPath, "utf8");
@@ -65,11 +68,7 @@ describe("gen-case-study-stub script (end-to-end)", () => {
     expect(content).toContain("**Estimated cost proxy**: $12.00");
 
     // Rerun to confirm it overwrites cleanly rather than appending/duplicating.
-    execFileSync(
-      "npx",
-      ["tsx", join(repoRoot, "scripts", "devrel", "gen-case-study-stub.ts"), fixturePath, "cloudflare"],
-      { cwd: repoRoot, env },
-    );
+    runGen();
     const rerunContent = readFileSync(outPath, "utf8");
     expect(rerunContent).toBe(content);
     expect((rerunContent.match(/# Governed agents on cloudflare/g) ?? []).length).toBe(1);

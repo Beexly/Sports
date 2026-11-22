@@ -89,8 +89,9 @@ def _fetch_json(url: str, timeout: int = 20) -> dict[str, Any]:
 def compute_layer1_pbp_usage(repo_root: pathlib.Path) -> dict[str, Any]:
     pbp_path = repo_root / "data" / "nflverse" / "pbp_2026_w1_w10.parquet"
     pbp = pd.read_parquet(pbp_path)
-    # Build true per-player games played and per-game averages
+    # Build true per-player games played, L4 active usage, and EWMA recency averages
     player_stats: dict[str, dict[str, Any]] = {}
+    team_weeks: dict[str, set[int]] = {}
 
     def ensure(name: str, team: str) -> dict[str, Any]:
         k = (_norm_player(name), normalize_team(team))
@@ -100,6 +101,7 @@ def compute_layer1_pbp_usage(repo_root: pathlib.Path) -> dict[str, Any]:
                 "name": name,
                 "team": normalize_team(team),
                 "weeks": set(),
+                "by_week": {},
                 "pass_att": 0,
                 "completions": 0,
                 "pass_yds": 0.0,
@@ -121,6 +123,19 @@ def compute_layer1_pbp_usage(repo_root: pathlib.Path) -> dict[str, Any]:
             }
         return player_stats[key_str]
 
+    def _wk_bucket(rec: dict[str, Any], wk_int: int) -> dict[str, float]:
+        bw = rec["by_week"]
+        if wk_int not in bw:
+            bw[wk_int] = {
+                "rush_att": 0.0,
+                "rush_yds": 0.0,
+                "rush_tds": 0.0,
+                "targets": 0.0,
+                "receptions": 0.0,
+                "rec_yds": 0.0,
+            }
+        return bw[wk_int]
+
     def _flag(v: Any) -> int:
         if v is None or pd.isna(v):
             return 0
@@ -134,6 +149,9 @@ def compute_layer1_pbp_usage(repo_root: pathlib.Path) -> dict[str, Any]:
         if not posteam:
             continue
         wk = getattr(row, "week", None)
+        wk_int = int(wk) if (wk is not None and not pd.isna(wk)) else None
+        if wk_int is not None:
+            team_weeks.setdefault(posteam, set()).add(wk_int)
         yl = getattr(row, "yardline_100", 100)
         is_rz = (yl is not None and not pd.isna(yl) and float(yl) <= 20.0)
         epa_val = getattr(row, "epa", 0.0)
@@ -154,8 +172,8 @@ def compute_layer1_pbp_usage(repo_root: pathlib.Path) -> dict[str, Any]:
         passer = getattr(row, "passer_player_name", None)
         if passer and not pd.isna(passer) and pass_att == 1 and sack == 0:
             ps = ensure(str(passer), posteam)
-            if wk is not None and not pd.isna(wk):
-                ps["weeks"].add(int(wk))
+            if wk_int is not None:
+                ps["weeks"].add(wk_int)
             ps["pass_att"] += 1
             ps["completions"] += comp
             ps["pass_yds"] += yds
@@ -168,8 +186,13 @@ def compute_layer1_pbp_usage(repo_root: pathlib.Path) -> dict[str, Any]:
         rusher = getattr(row, "rusher_player_name", None)
         if rusher and not pd.isna(rusher) and rush_att == 1:
             rs = ensure(str(rusher), posteam)
-            if wk is not None and not pd.isna(wk):
-                rs["weeks"].add(int(wk))
+            if wk_int is not None:
+                rs["weeks"].add(wk_int)
+                rbk = _wk_bucket(rs, wk_int)
+                rbk["rush_att"] += 1.0
+                rbk["rush_yds"] += yds
+                if _flag(getattr(row, "rush_touchdown", 0)) == 1:
+                    rbk["rush_tds"] += float(td)
             rs["rush_att"] += 1
             rs["rush_yds"] += yds
             rs["rush_tds"] += td if _flag(getattr(row, "rush_touchdown", 0)) == 1 else 0
@@ -182,8 +205,13 @@ def compute_layer1_pbp_usage(repo_root: pathlib.Path) -> dict[str, Any]:
         rec = getattr(row, "receiver_player_name", None)
         if rec and not pd.isna(rec) and pass_att == 1 and sack == 0:
             ws = ensure(str(rec), posteam)
-            if wk is not None and not pd.isna(wk):
-                ws["weeks"].add(int(wk))
+            if wk_int is not None:
+                ws["weeks"].add(wk_int)
+                wbk = _wk_bucket(ws, wk_int)
+                wbk["targets"] += 1.0
+                wbk["receptions"] += float(comp)
+                if comp == 1:
+                    wbk["rec_yds"] += yds
             ws["targets"] += 1
             ws["receptions"] += comp
             ws["rec_yds"] += yds if comp == 1 else 0.0
@@ -197,9 +225,24 @@ def compute_layer1_pbp_usage(repo_root: pathlib.Path) -> dict[str, Any]:
     # Also build name-only index (handles traded players like Geno Smith, Mike Evans, Kenneth Walker III)
     by_name: dict[str, dict[str, Any]] = {}
     for k, v in player_stats.items():
-        gp = max(1, len(v["weeks"]))
+        wks_sorted = sorted(v["weeks"])
+        gp = max(1, len(wks_sorted))
         v["player_gp"] = gp
-        v["weeks"] = sorted(v["weeks"])
+        v["weeks"] = wks_sorted
+        tm_l4_set = set(sorted(team_weeks.get(v["team"], set()))[-4:])
+        l4_active_wks = [w for w in wks_sorted if w in tm_l4_set]
+        bw = v["by_week"]
+        v["l4_gp"] = len(l4_active_wks)
+        v["l4_rush_att"] = int(round(sum(bw[w]["rush_att"] for w in l4_active_wks if w in bw)))
+        v["l4_rush_yds"] = round(sum(bw[w]["rush_yds"] for w in l4_active_wks if w in bw), 1)
+        v["l4_receptions"] = int(round(sum(bw[w]["receptions"] for w in l4_active_wks if w in bw)))
+        v["l4_rec_yds"] = round(sum(bw[w]["rec_yds"] for w in l4_active_wks if w in bw), 1)
+        w_den = sum(0.78 ** (10 - w) for w in wks_sorted)
+        v["ewma_rush_att_pg"] = round(sum((0.78 ** (10 - w)) * bw[w]["rush_att"] for w in wks_sorted if w in bw) / max(1e-9, w_den), 3)
+        v["ewma_rush_yds_pg"] = round(sum((0.78 ** (10 - w)) * bw[w]["rush_yds"] for w in wks_sorted if w in bw) / max(1e-9, w_den), 3)
+        v["ewma_receptions_pg"] = round(sum((0.78 ** (10 - w)) * bw[w]["receptions"] for w in wks_sorted if w in bw) / max(1e-9, w_den), 3)
+        v["ewma_rec_yds_pg"] = round(sum((0.78 ** (10 - w)) * bw[w]["rec_yds"] for w in wks_sorted if w in bw) / max(1e-9, w_den), 3)
+        v.pop("by_week", None)
         dk_pts = (
             v["pass_yds"] * 0.04
             + v["pass_tds"] * 4.0
@@ -239,6 +282,9 @@ def lookup_pbp_player(pbp_usage: dict[str, Any], full_name: str, team: str, dk_a
     parts = [p for p in full_name.replace(".", " ").replace("'", "").replace("-", " ").split() if p.lower() not in {"jr", "sr", "ii", "iii", "iv", "v"}]
     full_k = _norm_player(full_name)
     candidates = [full_k]
+    alias_map = {"bamknight": "zknight"}
+    if full_k in alias_map:
+        candidates.append(alias_map[full_k])
     if len(parts) >= 3:
         # Handle compound surnames like "Amon-Ra St. Brown" -> "A.St. Brown" ("astbrown")
         candidates.append((parts[0][0] + "".join(parts[-2:])).lower())
@@ -246,6 +292,7 @@ def lookup_pbp_player(pbp_usage: dict[str, Any], full_name: str, team: str, dk_a
     if len(parts) >= 2:
         candidates.append((parts[0][0] + parts[-1]).lower())
         candidates.append((parts[0][:2] + parts[-1]).lower())
+        candidates.append((parts[0][:3] + parts[-1]).lower())
     for c in candidates:
         if f"{c}|{t}" in by_team:
             return by_team[f"{c}|{t}"]
@@ -474,6 +521,8 @@ def run_all_layers() -> dict[str, Any]:
                     "pass_att", "completions", "pass_yds", "pass_tds", "ints",
                     "rush_att", "rush_yds", "rush_tds", "targets", "receptions",
                     "rec_yds", "rec_tds", "rz_targets", "rz_carries", "air_yards",
+                    "l4_gp", "l4_rush_att", "l4_rush_yds", "l4_receptions", "l4_rec_yds",
+                    "ewma_rush_att_pg", "ewma_rush_yds_pg", "ewma_receptions_pg", "ewma_rec_yds_pg",
                 )
             } if pbp_rec else None,
             "nov21_sweep": swp_rec if swp_rec else None,

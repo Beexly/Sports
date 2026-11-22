@@ -47,8 +47,12 @@ def test_pass3_simulation_conservation_and_stage5_format() -> None:
     assert s["max_conservation_residual"] < 1e-6
     amon = next(p for p in s["players_baseline"] if p["name"] == "Amon-Ra St. Brown")
     kendre = next(p for p in s["players_baseline"] if p["name"] == "Kendre Miller")
+    bam = next(p for p in s["players_baseline"] if p["name"] == "Bam Knight")
+    btj = next(p for p in s["players_baseline"] if p["name"] == "Brian Thomas Jr.")
     assert amon["player_gp"] >= 4
     assert kendre["player_gp"] >= 4
+    assert bam["player_gp"] >= 4
+    assert btj["player_gp"] >= 4
     assert v["used_pinnacle_in_simulation_features"] is False
     assert "calibration_diagnostics_vs_pinnacle" in v
     cal = v["calibration_diagnostics_vs_pinnacle"]
@@ -58,11 +62,10 @@ def test_pass3_simulation_conservation_and_stage5_format() -> None:
     assert cal["period_calibration_vs_pinnacle"]["h1_spread_mae"] < 3.0
     assert abs(cal["by_market"]["rush_yds"]["median_signed_diff"]) < 2.5
     assert abs(cal["by_market"]["pass_yds"]["median_signed_diff"]) < 3.0
-    assert cal["by_market"]["rush_yds"]["brier_vs_fair"] < 0.043
-    assert cal["overall_prop_brier_vs_fair"] < 0.04
+    assert cal["by_market"]["rush_yds"]["brier_vs_fair"] < 0.03088
+    assert cal["overall_prop_brier_vs_fair"] < 0.01890
     assert "prop_ece_4bin" in cal
-    assert cal["prop_ece_4bin"] < 0.12581
-    assert cal["overall_prop_brier_vs_fair"] < 0.02495
+    assert cal["prop_ece_4bin"] < 0.11200
     assert "by_position_market_bias" in cal
     assert "td_conservation_audit" in cal
     assert cal["td_conservation_audit"]["games_audited"] == 12
