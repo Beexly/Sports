@@ -62,10 +62,12 @@ def test_pass3_simulation_conservation_and_stage5_format() -> None:
     assert cal["period_calibration_vs_pinnacle"]["h1_spread_mae"] < 3.0
     assert abs(cal["by_market"]["rush_yds"]["median_signed_diff"]) < 2.5
     assert abs(cal["by_market"]["pass_yds"]["median_signed_diff"]) < 3.0
-    assert cal["by_market"]["rush_yds"]["brier_vs_fair"] < 0.03088
-    assert cal["overall_prop_brier_vs_fair"] < 0.01890
+    assert cal["by_market"]["rush_yds"]["brier_vs_fair"] < 0.02663
+    assert cal["by_market"]["rush_att"]["brier_vs_fair"] < 0.02574
+    assert abs(cal["by_market"]["rush_att"]["median_signed_diff"]) < 1.2
+    assert cal["overall_prop_brier_vs_fair"] < 0.01885
     assert "prop_ece_4bin" in cal
-    assert cal["prop_ece_4bin"] < 0.11200
+    assert cal["prop_ece_4bin"] < 0.11033
     assert "by_position_market_bias" in cal
     assert "td_conservation_audit" in cal
     assert cal["td_conservation_audit"]["games_audited"] == 12

@@ -1,7 +1,7 @@
 # Galaxy Sports Edge (GSE) & Stealth-Skeleton Autonomous Intelligence Engine — Architecture & Knowledge Graph Onboarding Guide
 
-- **Analyzed At:** `2026-11-22T07:29:04.895514+00:00`
-- **Git Commit:** `4188c5c0e17e9702ac92450528c0aa2a5eff266f`
+- **Analyzed At:** `2026-11-22T08:25:39.162074+00:00`
+- **Git Commit:** `a5b2d50232504225b918df9ecfb3b88045ec748b`
 - **Languages:** `python, typescript, c, cpp, sql, markdown`
 - **Frameworks:** `Next.js, Cloudflare Workers, Pytest, Vitest, Bazel, NumPy/SciPy`
 - **Knowledge Graph Nodes / Edges / Layers:** `199 nodes` / `202 edges` / `9 layers`
@@ -150,7 +150,7 @@ Examine `workers/stealth-skeleton-provider/src/index.ts` and `apps/web/lib/write
 
 ## 6. Recent Diff & Blast-Radius Overlay (`/understand-diff`)
 
-- **Changed Files (`HEAD~1..HEAD`):** `39`
+- **Changed Files (`HEAD~1..HEAD`):** `40`
 - **Changed Graph Nodes:** `0`
 - **1-Hop Affected Nodes:** `0`
 - **Blast Radius Risk Score:** `0.0`

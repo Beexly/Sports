@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-22T07:29:04.490062+00:00",
+  "generated_at_utc": "2026-11-22T08:25:38.720545+00:00",
   "skill": "session-librarian",
   "mutation_safety_status": "READ_ONLY_DISCOVERY_AND_PLAN_ONLY_ZERO_MUTATIONS",
   "cross_system_checklist_8_of_8": {
@@ -15,7 +15,7 @@
           "billing_provider": "custom",
           "source": "cron",
           "started": "2026-11-21 22:40:05",
-          "last_active": "2026-11-22 01:28:05"
+          "last_active": "2026-11-22 02:24:43"
         },
         {
           "id": "local-f3e4abe9636f337e63e2098fd0046cafd4ac54ccc25b433ce361321a7aba0272",
@@ -140,6 +140,7 @@
       "DKSalaries.csv"
     ],
     "6_git_recent_commits": [
+      "a5b2d5023 cycle 12: ewma/l4 compound poisson-gamma rush calibration (0.02663 rush_yds, 0.01885 overall), 37/37 scripts, 117/117 web vitest (sgp metadata), 32/32 pytest (flex late-swap), 38/38 guardrails",
       "4188c5c0e Cycle 11: Conserved TD/YPR & QB any_tds physics (0.01890 Brier / 0.11200 ECE), Evans/Baker contingencies, 14 packages + 7 workers (TS6059 fix), 63 Web + 24 Pytest (IND@HOU odds fix) + 38/38 guardrails",
       "5c960d98a Cycle 10: Score-margin game-script & PBP QB rushing (0.02495 Brier), Baker 0% OUT, 8/8 packages (4,899 tests), 306 Web + 150 Mobile + 93 Pytest + 38/38 guardrails",
       "f422c52f9 chore(ops): overnight REALIGN Cycle 9 -- Gamma dispersion (0.02598 Brier), 10+10 Showdown & v2-confirm-session durable-write fix",
@@ -153,8 +154,7 @@
       "43500164a docs(sweep-check): log Nov 21 ig-am/ig-pm/x-pm Motif-VM boundary transparently without reconstruction",
       "59f146bfd feat(realign): cycle 2 Motif 13258-record sweep, Pinnacle 360 two-sided price-check, Pass 3 deepened JEV, and exhaustive multisurface HiGHS plays",
       "d53879210 feat(realign): cycle 1 Week 11 Sun-Mon full-slate JEV sim, Nov 21 sweep wiring, exhaustive personal HiGHS plays, and storefront E2E audit",
-      "be1463b85 feat(dual-entity,v2): wire GSN LLC / GSI clean-room artifacts, 8-table bitemporal SQL, 2 CFR 200 effort & 30TB sanitizers, gated Terminal V2 Stripe/Whop & SGP Hidden-Vig tool",
-      "3e6b9c7f2 Merge remote-tracking branch 'origin/main' into feat/overnight-goal-2026-11-21"
+      "be1463b85 feat(dual-entity,v2): wire GSN LLC / GSI clean-room artifacts, 8-table bitemporal SQL, 2 CFR 200 effort & 30TB sanitizers, gated Terminal V2 Stripe/Whop & SGP Hidden-Vig tool"
     ],
     "7_cron_registry_jobs_count": 28,
     "8_working_tree_verified": true

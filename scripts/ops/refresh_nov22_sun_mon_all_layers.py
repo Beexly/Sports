@@ -92,6 +92,10 @@ def compute_layer1_pbp_usage(repo_root: pathlib.Path) -> dict[str, Any]:
     # Build true per-player games played, L4 active usage, and EWMA recency averages
     player_stats: dict[str, dict[str, Any]] = {}
     team_weeks: dict[str, set[int]] = {}
+    def_weeks: dict[str, set[int]] = {}
+    off_rush_by_wk: dict[str, dict[int, dict[str, float]]] = {}
+    def_rush_by_wk: dict[str, dict[int, dict[str, float]]] = {}
+    off_pass_totals: dict[str, dict[str, float]] = {}
 
     def ensure(name: str, team: str) -> dict[str, Any]:
         k = (_norm_player(name), normalize_team(team))
@@ -171,6 +175,11 @@ def compute_layer1_pbp_usage(repo_root: pathlib.Path) -> dict[str, Any]:
 
         passer = getattr(row, "passer_player_name", None)
         if passer and not pd.isna(passer) and pass_att == 1 and sack == 0:
+            pt = off_pass_totals.setdefault(posteam, {"att": 0.0, "comp": 0.0, "yds": 0.0})
+            pt["att"] += 1.0
+            pt["comp"] += float(comp)
+            if comp == 1:
+                pt["yds"] += yds
             ps = ensure(str(passer), posteam)
             if wk_int is not None:
                 ps["weeks"].add(wk_int)
@@ -182,6 +191,17 @@ def compute_layer1_pbp_usage(repo_root: pathlib.Path) -> dict[str, Any]:
             ps["fumbles_lost"] += fum_lost
             ps["epa_sum"] += epa
             ps["plays"] += 1
+
+        if rush_att == 1 and wk_int is not None:
+            ob = off_rush_by_wk.setdefault(posteam, {}).setdefault(wk_int, {"att": 0.0, "yds": 0.0})
+            ob["att"] += 1.0
+            ob["yds"] += yds
+            defteam = normalize_team(str(getattr(row, "defteam", "") or ""))
+            if defteam:
+                def_weeks.setdefault(defteam, set()).add(wk_int)
+                db = def_rush_by_wk.setdefault(defteam, {}).setdefault(wk_int, {"att": 0.0, "yds": 0.0})
+                db["att"] += 1.0
+                db["yds"] += yds
 
         rusher = getattr(row, "rusher_player_name", None)
         if rusher and not pd.isna(rusher) and rush_att == 1:
@@ -266,12 +286,44 @@ def compute_layer1_pbp_usage(repo_root: pathlib.Path) -> dict[str, Any]:
     for nm_k, v in by_name.items():
         by_init_last[nm_k] = v
 
+    # Build conserved team-level offensive/defensive rushing and passing summaries directly from PBP
+    team_pbp_summary: dict[str, dict[str, Any]] = {}
+    for tm in sorted(team_weeks.keys() | def_weeks.keys()):
+        wks_sorted = sorted(team_weeks.get(tm, set()))
+        games_w10 = max(1, len(wks_sorted))
+        l4_wks = set(wks_sorted[-4:])
+        games_l4 = max(1, len(l4_wks))
+        obw = off_rush_by_wk.get(tm, {})
+
+        dwks_sorted = sorted(def_weeks.get(tm, set()))
+        dg_w10 = max(1, len(dwks_sorted))
+        dl4_wks = set(dwks_sorted[-4:])
+        dg_l4 = max(1, len(dl4_wks))
+        dbw = def_rush_by_wk.get(tm, {})
+
+        pt = off_pass_totals.get(tm, {"att": 0.0, "comp": 0.0, "yds": 0.0})
+        team_pbp_summary[tm] = {
+            "games_w10": games_w10,
+            "games_l4": games_l4,
+            "off_rush_att_pg_w10": round(sum(obw[w]["att"] for w in wks_sorted if w in obw) / games_w10, 3),
+            "off_rush_att_pg_l4": round(sum(obw[w]["att"] for w in l4_wks if w in obw) / games_l4, 3),
+            "off_rush_yds_pg_w10": round(sum(obw[w]["yds"] for w in wks_sorted if w in obw) / games_w10, 2),
+            "off_rush_yds_pg_l4": round(sum(obw[w]["yds"] for w in l4_wks if w in obw) / games_l4, 2),
+            "def_rush_att_allowed_pg_w10": round(sum(dbw[w]["att"] for w in dwks_sorted if w in dbw) / dg_w10, 3),
+            "def_rush_att_allowed_pg_l4": round(sum(dbw[w]["att"] for w in dl4_wks if w in dbw) / dg_l4, 3),
+            "def_rush_yds_allowed_pg_w10": round(sum(dbw[w]["yds"] for w in dwks_sorted if w in dbw) / dg_w10, 2),
+            "def_rush_yds_allowed_pg_l4": round(sum(dbw[w]["yds"] for w in dl4_wks if w in dbw) / dg_l4, 2),
+            "off_comp_rate_w10": round(pt["comp"] / max(1.0, pt["att"]), 4),
+            "off_yds_per_comp_w10": round(pt["yds"] / max(1.0, pt["comp"]), 3),
+        }
+
     return {
         "pbp_rows": int(len(pbp)),
         "pbp_weeks": sorted(int(w) for w in pbp["week"].dropna().unique().tolist()),
         "pbp_mtime_utc": datetime.fromtimestamp(pbp_path.stat().st_mtime, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "by_team_key": player_stats,
         "by_name": by_init_last,
+        "team_pbp_summary": team_pbp_summary,
     }
 
 
@@ -650,6 +702,8 @@ def run_all_layers() -> dict[str, Any]:
             "home_ftn": hm_ftn,
             "away_compendium": aw_comp,
             "home_compendium": hm_comp,
+            "away_pbp_team": pbp_usage["team_pbp_summary"].get(aw, {}),
+            "home_pbp_team": pbp_usage["team_pbp_summary"].get(hm, {}),
             "away_sweep": (sweep_data.get("teams") or {}).get(aw, {}),
             "home_sweep": (sweep_data.get("teams") or {}).get(hm, {}),
             "injuries": [x for x in all_live_injuries if normalize_team(x["team"]) in (aw, hm)],

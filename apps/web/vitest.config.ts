@@ -22,8 +22,10 @@ export default defineConfig({
     // @sports/prediction-engine) pays a one-time cold Vite transform that alone
     // is ~12s, and under full-suite CPU contention (the guardrail subprocess
     // tests saturate cores) that can tip a trivial import past a 30s ceiling and
-    // flake. 60s clears the cold-transform edge without masking a real hang.
+    // flake. 60s clears the cold-transform edge for both tests and dynamic-import
+    // beforeEach/beforeAll hooks without masking a real hang.
     testTimeout: 60_000,
+    hookTimeout: 60_000,
     server: {
       deps: {
         // Inline next-auth so Vite transforms it and resolves its internal bare
