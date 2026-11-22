@@ -168,11 +168,41 @@ def solve_showdown_cpt_milp(
     p90s = np.array([float(p["sim_p90"]) for p in sub_pool], dtype=np.float64)
     scores = means + 0.28 * (p90s - means)
 
-    total_vars = 2 * m_n
+    # Compute empirical 10k-world correlation stack bonuses (same-team QB<->pass-catcher + opponent bring-back)
+    sw_std = np.std(sub_worlds, axis=0)
+    valid_corr = np.zeros((m_n, m_n), dtype=np.float64)
+    for i in range(m_n):
+        for j in range(m_n):
+            if i == j or sw_std[i] < 1e-6 or sw_std[j] < 1e-6:
+                continue
+            valid_corr[i, j] = float(np.corrcoef(sub_worlds[:, i], sub_worlds[:, j])[0, 1])
+
+    pair_bonuses: list[tuple[int, int, float]] = []
+    for i in range(m_n):
+        for j in range(m_n):
+            if i == j:
+                continue
+            r_ij = valid_corr[i, j]
+            same_tm = sub_pool[i]["team"] == sub_pool[j]["team"]
+            pos_pair = {sub_pool[i]["position"], sub_pool[j]["position"]}
+            bonus = 0.0
+            if same_tm and "QB" in pos_pair and ("WR" in pos_pair or "TE" in pos_pair):
+                bonus = max(0.35, max(0.0, r_ij) * 3.0)
+            elif not same_tm and sub_pool[i]["position"] in ("QB", "WR", "TE") and sub_pool[j]["position"] in ("WR", "TE", "RB") and r_ij > 0.02:
+                bonus = r_ij * 2.0
+            elif same_tm and r_ij > 0.14:
+                bonus = r_ij * 1.5
+            if bonus >= 0.15:
+                pair_bonuses.append((i, j, round(bonus, 4)))
+
+    n_pairs = len(pair_bonuses)
+    total_vars = 2 * m_n + n_pairs
     c = np.zeros(total_vars, dtype=np.float64)
     for i in range(m_n):
         c[i] = -(1.5 * scores[i] + (0.65 if sub_pool[i]["position"] in ("WR", "QB") else 0.0))
         c[m_n + i] = -scores[i]
+    for k_p, (_, _, bonus) in enumerate(pair_bonuses):
+        c[2 * m_n + k_p] = -bonus
 
     integrality = np.ones(total_vars, dtype=np.int32)
     lb = np.zeros(total_vars, dtype=np.float64)
@@ -185,7 +215,7 @@ def solve_showdown_cpt_milp(
     prev_rosters: list[list[int]] = []
     cpt_counts: dict[int, int] = {}
     for k in range(1, n_builds + 1):
-        # Enforce CPT diversity (max 2 builds per CPT -> >= 3 unique Captains in Top 5!)
+        # Enforce CPT diversity (max 2 builds per CPT -> >= 4 unique Captains in Top 8!)
         cur_ub = ub.copy()
         for ci, cnt in cpt_counts.items():
             if cnt >= max_cpt_reuse:
@@ -208,6 +238,11 @@ def solve_showdown_cpt_milp(
         add_row({m_n + i: 1.0 for i in range(m_n)}, 5.0, 5.0)
         for i in range(m_n):
             add_row({i: 1.0, m_n + i: 1.0}, 0.0, 1.0)
+
+        for k_p, (ci, fj, _) in enumerate(pair_bonuses):
+            z_col = 2 * m_n + k_p
+            add_row({z_col: 1.0, ci: -1.0}, -1.0, 0.0)
+            add_row({z_col: 1.0, m_n + fj: -1.0}, -1.0, 0.0)
 
         sal_row = {i: cpt_sal[i] for i in range(m_n)}
         sal_row.update({m_n + i: flex_sal[i] for i in range(m_n)})
@@ -387,7 +422,7 @@ def main() -> int:
         worlds_base,
         REPO_ROOT / "data" / "dfs" / "dk_salaries_nov22_snf_min_sf_dg156792_2026_11_21.csv",
         REPO_ROOT / "data" / "dfs" / "garrett_personal_nov22_snf_min_sf_dg156792_showdown_upload_2026_11_21.csv",
-        n_builds=5,
+        n_builds=8,
     )
     sd_cin_was = solve_showdown_cpt_milp(
         "CIN@WAS",
@@ -395,7 +430,7 @@ def main() -> int:
         worlds_base,
         REPO_ROOT / "data" / "dfs" / "dk_salaries_nov23_mnf_cin_was_dg156793_2026_11_21.csv",
         REPO_ROOT / "data" / "dfs" / "garrett_personal_nov23_mnf_cin_was_dg156793_showdown_upload_2026_11_21.csv",
-        n_builds=5,
+        n_builds=8,
     )
 
     out_payload = {
@@ -478,7 +513,7 @@ def main() -> int:
     out_md = REPO_ROOT / "docs" / "dfs" / "research" / "2026-11-21" / "NOV22-PASS3-MULTISURFACE-JEV-PERSONAL-PLAYS.md"
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
 
-    print(f"[PASS 3 MULTISURFACE COMPLETE] dg=156776 (3+12), dg=156775 (3+6), dg=156777 (3+6), Official Showdown dg=156792 & 156793 (5+5) -> {out_json}")
+    print(f"[PASS 3 MULTISURFACE COMPLETE] dg=156776 (3+15), dg=156775 (3+6), dg=156777 (3+6), Official Showdown dg=156792 & 156793 (8+8) -> {out_json}")
     return 0
 
 

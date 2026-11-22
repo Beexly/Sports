@@ -51,8 +51,11 @@ def test_pass3_simulation_conservation_and_stage5_format() -> None:
     assert kendre["player_gp"] >= 4
     assert v["used_pinnacle_in_simulation_features"] is False
     assert "calibration_diagnostics_vs_pinnacle" in v
-    assert "period_calibration_vs_pinnacle" in v["calibration_diagnostics_vs_pinnacle"]
-    assert v["calibration_diagnostics_vs_pinnacle"]["overall_prop_brier_vs_fair"] < 0.04
+    cal = v["calibration_diagnostics_vs_pinnacle"]
+    assert "period_calibration_vs_pinnacle" in cal
+    assert cal["period_calibration_vs_pinnacle"]["full_spread_mae"] < 3.6
+    assert abs(cal["by_market"]["rush_yds"]["median_signed_diff"]) < 2.2
+    assert cal["overall_prop_brier_vs_fair"] < 0.04
     assert v["player_props_evaluated"] >= 200
     for pp in v["player_prop_verdicts"]:
         assert re.match(r"^\d{2}/100$", pp["confidence"])
@@ -73,8 +76,8 @@ def test_exhaustive_multisurface_milp_and_paywall_safety() -> None:
     assert len(dfs["afternoon_only_dg156777"]["gpp_top6"]) == 6
     for sd_key in ("MIN@SF_SNF_dg156792", "CIN@WAS_MNF_dg156793"):
         sd = dfs["showdown_cpt"][sd_key]
-        assert len(sd["builds"]) == 5
-        assert sd["unique_captains"] >= 3
+        assert len(sd["builds"]) == 8
+        assert sd["unique_captains"] >= 4
         assert (REPO_ROOT / sd["upload_csv"]).exists()
         for b in sd["builds"]:
             assert b["solver_proof"]["mip_gap"] == 0.0

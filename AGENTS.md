@@ -23724,3 +23724,20 @@ Counts (timeline items in window, originals + replies + reposts): @PFF ~27, @cma
 - **Next-Layer Security/Contract/Nova Checks & Sweep Re-Check:**
   - Verified `eval-contracts` (`35`), `no-zk-overclaim` (`845` files), `affiliate-structural-separation`, `sealed-holdout-open-scan`, `pedersen-opener-boundary`, `actor-minting-boundary` (`5,016` files), `client-ip-boundary` (`5,016` files), `openapi-security-scan` (`3`), `sql-identifier-case` (`85` SQL, `0` new), `shell-defensive` (`28` scripts, `0` new), `test:nova-inventory` (`39/39`), and `nova:test` (`34/34`). `origin/motif/sweep-ingestion-2026-11-14` checked at `19:38 CT` (`ig-am` present; awaiting Motif `ig-pm`/`x-pm`).
   - **19:51 CT Motif `ig-pm` Pull (`ee75c92`):** Pulled newly landed `delta-2026-11-21-ig-pm.jsonl` (`56` records, `45,075` bytes, remote corpus `13,535`) and re-ran `intelligence/ingestion/motif_sweep_corpus_ingestor.py` (`34` JSONLs, `14,183` raw / `13,364` dedup / `174` trainer-ready mind-feed rows); verified clean via `trust-gate`, `secret-scan`, `commercial-copy-scan`, `ingestion-source-clearance`, `no-raw-ngs-export`. `x-pm` queued on ~`20:15 CT` wakeup.
+
+---
+
+## 2026-11-22 OVERNIGHT REALIGN CYCLE 5 VERIFICATION (SPREAD DE-STRETCH 3.343 MAE + RB RUSH BIAS FIX + SHOWDOWN CORRELATION STACKS + FULL 38/38 GUARDRAIL SUITE)
+
+- **Logged At:** `2026-11-22T02:17:17Z` (`2026-11-21T20:17:17-06:00`, Branch `feat/overnight-goal-2026-11-21`)
+- **Decoupled Margin Physics & RB Rush Calibration (`run_nov22_sun_mon_jev_full_slate_sim.py`, `run_nov22_sun_mon_jev_pass3_and_variations.py`):**
+  - Eliminated `1.95x` symmetric spread over-stretch by decoupling `exp_tot = raw_aw + raw_hm` from orthogonalized `exp_margin = 1.85 + 0.24 * net_ppg_diff + 0.22 * srs_diff + 4.0 * net_epa_diff + 0.65 * (sit_hm - sit_aw)` (zero Pinnacle features; `used_in_simulation_features: False`).
+  - Adjusted RB rushing allocation share factor `0.88 -> 0.78` inside conserved `team_rush_yds` (`max_conservation_residual = 6.66e-16`), accounting for QB/WR scramble and jet-sweep share.
+  - **Cycle 4 -> Cycle 5 Stage 4 Pinnacle Calibration (`12` games, `462` two-sided props):**
+    - `full_spread_mae`: `5.492 -> 3.343` (`-39.1%`), `full_ml_brier_vs_fair`: `0.03022 -> 0.01170` (`-61.3%`), `h1_total_mae`: `1.127 -> 1.126`, `q1_total_mae`: `1.882 -> 1.865`, `full_total_mae`: `3.084`.
+    - `overall_prop_brier_vs_fair`: `0.02711 -> 0.02706`, `overall_prop_mae_vs_line`: `3.853 -> 3.795`, `rush_yds` `median_signed_diff`: `+3.040 -> +1.740` (`239 / 462` props qualified `edge >= 0.085` & `gp >= 3` non-Q).
+- **Deepened Showdown Correlation MILP (`solve_nov22_pass3_exhaustive_multisurface_personal_plays.py`):**
+  - Added empirical `10,000`-world CPT x FLEX McCormick pairwise correlation bonuses inside `solve_showdown_cpt_milp` (`mip_rel_gap = 0.0`) and expanded both `MIN@SF (dg=156792)` and `CIN@WAS (dg=156793)` Showdown CSV portfolios from `5 -> 8` builds (`5` unique Captains each).
+- **Security/Paywall/Stripe Vitest + Full 38-Guard Verification (`tests/test_motif_sweep_pinnacle360_and_pass3_plays.py`):**
+  - `pytest` (`3` suites): `10 passed` in `1.02s`; `apps/web` Vitest (`14` paywall, entitlement, Stripe webhook, checkout attempt, SGP Hoeffding, production-env-guard files): `14/14` files (`138/138` tests passed); `npm run nova:cycle:dry` exited `0`; `definition-of-done.mjs` `4/4` PASS; `scripts/guardrails/run-all.mjs` **`38/38 passed`** (`156313ms`, RC `0`); live `galaxysportsedge.com` HTTP `200` (`leaked_terms = []`), `/api/picks` & `/api/picks/daily-slate` fail-closed `503`.
+  - **Motif `x-pm` Check (`20:17 CT`):** Checked `origin/motif/sweep-ingestion-2026-11-14`; `delta-2026-11-21-x-pm.jsonl` not yet landed (`4` `2026-11-21` files present), re-armed on `30`-min wakeup timer for Cycle 6.

@@ -189,7 +189,7 @@ def simulate_pass3_worlds(
         wind_pen = -0.08 * max(0.0, wind - 12.0) if not wx.get("indoor", False) else 0.0
         elev_boost = 0.75 if float(wx.get("elev_ft", 0.0)) >= 5000 else 0.0
 
-        def _team_mu_pts(
+        def _team_raw_and_sit(
             off_c: dict[str, Any],
             def_c: dict[str, Any],
             off_j: dict[str, Any],
@@ -198,33 +198,41 @@ def simulate_pass3_worlds(
             off_comp: dict[str, Any],
             def_comp: dict[str, Any],
             is_home: bool,
-        ) -> float:
+        ) -> tuple[float, float, float, float]:
             o_ppg = float((off_comp.get("offense_pg") or {}).get("pf_pg") or off_c.get("off_ppg") or 22.2)
             d_ppg = float((def_comp.get("defense_pg") or {}).get("pa_pg") or def_c.get("def_ppg_allowed") or 22.2)
             base = 22.2 + 0.55 * (o_ppg - 22.2) + 0.50 * (d_ppg - 22.2)
             base += 0.22 * (off_c["srs"] - def_c["srs"])
             base += (off_c["off_epa"] - def_c["def_epa"]) * 5.5
-            base += 1.60 if is_home else -0.40
-            base += (off_j["jev_coach_edge_noul"] - 0.5) * 3.8 + (off_j["jev_explosive_rate"] - 0.13) * 12.0
-            base -= (off_j["jev_turnover_rate"] - 0.025) * 24.0
-            base += wind_pen + elev_boost
-            base += tm_p2["net_pass_efficiency_tilt"] * 2.2
-            base -= (tm_p2["trench_pressure_risk_noul"] - 0.45) * 2.6
-            base += (tm_p2["ground_dominance_noul"] - 0.45) * 1.6
-            base -= tm_p2["altitude_2h_fatigue_boost"] * 10.0
-            base += p3_delta
+            sit = 1.60 if is_home else -0.40
+            sit += (off_j["jev_coach_edge_noul"] - 0.5) * 3.8 + (off_j["jev_explosive_rate"] - 0.13) * 12.0
+            sit -= (off_j["jev_turnover_rate"] - 0.025) * 24.0
+            sit += wind_pen + elev_boost
+            sit += tm_p2["net_pass_efficiency_tilt"] * 2.2
+            sit -= (tm_p2["trench_pressure_risk_noul"] - 0.45) * 2.6
+            sit += (tm_p2["ground_dominance_noul"] - 0.45) * 1.6
+            sit -= tm_p2["altitude_2h_fatigue_boost"] * 10.0
+            sit += p3_delta
             if mayfield_override == 0.0 and off_c["team"] == "TB":
-                base -= 2.45
+                sit -= 2.45
             if evans_override == 0.0 and off_c["team"] == "SF":
-                base -= 0.75
+                sit -= 0.75
             elif evans_override == 1.0 and off_c["team"] == "SF":
-                base += 0.45
-            return float(np.clip(base, 9.5, 42.0))
+                sit += 0.45
+            return (base + sit, sit, o_ppg, d_ppg)
 
         aw_p2, hm_p2 = p2["team_pass2_deltas"][aw], p2["team_pass2_deltas"][hm]
         aw_comp, hm_comp = g.get("away_compendium") or {}, g.get("home_compendium") or {}
-        mu_aw = _team_mu_pts(aw_ctx, hm_ctx, aw_j, aw_p2, p3["away_pass3_pts_delta"], aw_comp, hm_comp, is_home=False)
-        mu_hm = _team_mu_pts(hm_ctx, aw_ctx, hm_j, hm_p2, p3["home_pass3_pts_delta"], hm_comp, aw_comp, is_home=True)
+        raw_aw, sit_aw, aw_o_ppg, aw_d_ppg = _team_raw_and_sit(aw_ctx, hm_ctx, aw_j, aw_p2, p3["away_pass3_pts_delta"], aw_comp, hm_comp, is_home=False)
+        raw_hm, sit_hm, hm_o_ppg, hm_d_ppg = _team_raw_and_sit(hm_ctx, aw_ctx, hm_j, hm_p2, p3["home_pass3_pts_delta"], hm_comp, aw_comp, is_home=True)
+        # Decouple orthogonalized expected margin from total so SRS/PPG/EPA do not double-count 1.95x on side spreads
+        exp_tot = float(np.clip(raw_aw + raw_hm, 28.0, 74.0))
+        net_ppg_diff = (hm_o_ppg - hm_d_ppg) - (aw_o_ppg - aw_d_ppg)
+        srs_diff = float(hm_ctx["srs"] - aw_ctx["srs"])
+        net_epa_diff = float((hm_ctx["off_epa"] - hm_ctx["def_epa"]) - (aw_ctx["off_epa"] - aw_ctx["def_epa"]))
+        exp_margin = 1.85 + 0.24 * net_ppg_diff + 0.22 * srs_diff + 4.0 * net_epa_diff + 0.65 * (sit_hm - sit_aw)
+        mu_aw = float(np.clip(0.5 * (exp_tot - exp_margin), 9.5, 42.0))
+        mu_hm = float(np.clip(0.5 * (exp_tot + exp_margin), 9.5, 42.0))
 
         t_raw = rng.standard_t(df=4.0, size=(N_WORLDS, 3))
         z_env = t_raw[:, 0] / math.sqrt(2.0)
@@ -436,7 +444,7 @@ def simulate_pass3_worlds(
 
             for col_r, r_i in enumerate(rbs):
                 sh_r = rb_shares[:, col_r]
-                p_ru = team_rush_yds * sh_r * 0.88
+                p_ru = team_rush_yds * sh_r * 0.78
                 p_rutd = rng.poisson(np.clip(team_rush_tds * sh_r, 0.0, 3.0))
                 rush_yds[:, r_i] = p_ru.astype(np.float32)
                 any_tds[:, r_i] += p_rutd.astype(np.float32)
