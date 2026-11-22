@@ -786,3 +786,28 @@ Prism name collision with the Yigder/Prism YT Music
 client. Motif spot-verified: 54 lines, 16 keys in
 canonical order, 0 em/en dashes, headline items present.
 Running corpus total: 13,681 records.
+## 2026-11-22 X For You AM delta
+
+File: delta-2026-11-22-x-am.jsonl (50,369 bytes, 38 records)
+Source report: 2026-11-22-AM.md (X For You discovery sweep,
+morning run). 23 dossier records (20 dossiers; F1, F4, W2,
+W6 cover 2 posts each, one record per post) plus 15
+inventoried-only. All 38 records ID-keyed, 0 slug-keyed,
+0 duplicates against 13,646 existing keys scanned.
+Verdicts: TEST 9, LEARN-ONLY 6, CONTEXT-ONLY 8,
+INVENTORIED 15. 87 NO-ID feed lines skipped as raw
+inventory only (report + seen index hold them); the
+report's gap audit names that class as a loss. Health
+list (McConkey cleared, Carter questionable, Pierce
+shut down, Adams Week 14, Nacua out unverified) lives
+in the report; its posted items are covered once in
+this delta. W4 (GridironInfo MIN@SF matchup card RT)
+kept as a distinct-status-ID record with its
+relationship to the 2026-11-21 PM original stated in
+the record, per the Ball Placement precedent. Primary
+source verified in the run: MatchQuarters Bowles
+article. Catch-up targets unrecovered, third straight
+run; sfdata9ers archive deep-pass owed. Motif
+spot-verified: 38 lines, 16 keys in canonical order,
+0 em/en dashes, headline items present.
+Running corpus total: 13,719 records.
