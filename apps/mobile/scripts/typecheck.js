@@ -24,18 +24,19 @@
  */
 
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 
 /**
  * Locate TypeScript.
  *
- * Order: an explicit override, then a normal local install, then the shared
- * toolchain this project was developed against (the host could not `npm install`
- * react-native, so the SDK 57 type set lives outside the project there).
+ * Order: an explicit override, then a normal local install, then the monorepo
+ * root workspace install, then the shared toolchain on the iSH build host.
  */
 const TS_CANDIDATES = [
   process.env.GSE_TS_PATH,
   path.join(__dirname, "..", "node_modules", "typescript"),
+  path.join(__dirname, "..", "..", "..", "node_modules", "typescript"),
   "/opt/gsetools/node_modules/typescript",
 ].filter(Boolean);
 
@@ -60,9 +61,15 @@ try {
   process.exit(2);
 }
 
-const configArg = process.argv[2] ?? path.join(__dirname, "..", "tsconfig.check.json");
+const hasExpoDeps = fs.existsSync(path.join(__dirname, "..", "node_modules", "expo"));
+const defaultConfig = path.join(
+  __dirname,
+  "..",
+  hasExpoDeps ? "tsconfig.check.json" : "tsconfig.core.json",
+);
+const configArg = process.argv[2] ?? defaultConfig;
 const configPath = path.resolve(configArg);
-const outPath = process.env.GSE_TYPECHECK_REPORT || "/tmp/gse-typecheck.txt";
+const outPath = process.env.GSE_TYPECHECK_REPORT || path.join(os.tmpdir(), "gse-typecheck.txt");
 
 function writeReport(text) {
   // Write, flush and fsync. An unsynced write on this host can be lost when the

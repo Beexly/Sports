@@ -321,6 +321,7 @@ def build_dynamic_league_wide_denylist_for_matchup(
     away: str = "JAX",
     home: str = "BAL",
     week: int = 9,
+    today: date | None = None,
 ) -> dict[str, str]:
     """
     Build a dynamic 32-team league-wide denylist for `(away, home, week)` from
@@ -332,13 +333,13 @@ def build_dynamic_league_wide_denylist_for_matchup(
          is in `("Out", "IR", "Injured Reserve")`.
       3. All static `OFF_ROSTER_HALLUCINATION_DENYLIST` and `week{week}` `excluded_players`.
     """
-    cache_key = (away.upper(), home.upper(), int(week))
+    cache_key = (away.upper(), home.upper(), int(week), today.isoformat() if today else None)
     if cache_key in _DYNAMIC_DENYLIST_CACHE:
         return dict(_DYNAMIC_DENYLIST_CACHE[cache_key])
 
     denylist: dict[str, str] = _effective_hallucination_denylist(away, home, week)
     try:
-        stage0_cfg = require_week(week)
+        stage0_cfg = require_week(week, today=today)
         stage0_cfg = apply_stage0_qb1_live_starter_resolutions(stage0_cfg, week)
     except (FileNotFoundError, OSError, ValueError, TypeError, KeyError, RuntimeError):
         stage0_cfg = {}

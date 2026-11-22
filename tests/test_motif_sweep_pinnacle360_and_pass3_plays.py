@@ -62,22 +62,22 @@ def test_pass3_simulation_conservation_and_stage5_format() -> None:
     assert cal["period_calibration_vs_pinnacle"]["full_spread_mae"] < 3.35
     assert cal["period_calibration_vs_pinnacle"]["h1_total_mae"] < 1.20
     assert cal["period_calibration_vs_pinnacle"]["h1_spread_mae"] < 2.15
-    assert cal["period_calibration_vs_pinnacle"]["full_ml_brier_vs_fair"] < 0.0105
-    assert cal["period_calibration_vs_pinnacle"]["q1_ml_brier_vs_fair"] < 0.0055
+    assert cal["period_calibration_vs_pinnacle"]["full_ml_brier_vs_fair"] < 0.0095
+    assert cal["period_calibration_vs_pinnacle"]["q1_ml_brier_vs_fair"] < 0.0050
     assert abs(cal["by_market"]["rush_yds"]["median_signed_diff"]) < 2.5
     assert abs(cal["by_market"]["pass_yds"]["median_signed_diff"]) < 3.2
     assert cal["by_market"]["rush_yds"]["brier_vs_fair"] < 0.02100
-    assert cal["by_market"]["rush_att"]["brier_vs_fair"] < 0.02150
+    assert cal["by_market"]["rush_att"]["brier_vs_fair"] < 0.01950
     assert cal["by_market"]["pass_comp"]["brier_vs_fair"] < 0.01300
-    assert cal["by_market"]["receptions"]["brier_vs_fair"] < 0.02050
+    assert cal["by_market"]["receptions"]["brier_vs_fair"] < 0.02000
     assert "fg_made" in cal["by_market"] and cal["by_market"]["fg_made"]["n"] >= 20
-    assert cal["by_market"]["fg_made"]["brier_vs_fair"] < 0.01200
-    assert abs(cal["by_market"]["rush_att"]["median_signed_diff"]) < 1.2
-    assert cal["overall_prop_brier_vs_fair"] < 0.01660
+    assert cal["by_market"]["fg_made"]["brier_vs_fair"] < 0.00900
+    assert abs(cal["by_market"]["rush_att"]["median_signed_diff"]) < 1.0
+    assert cal["overall_prop_brier_vs_fair"] < 0.01600
     assert "prop_ece_4bin" in cal
-    assert cal["prop_ece_4bin"] < 0.10400
+    assert cal["prop_ece_4bin"] < 0.10250
     assert "murphy_brier_decomposition" in cal
-    assert cal["murphy_brier_decomposition"]["overall"]["reliability"] < 0.01400
+    assert cal["murphy_brier_decomposition"]["overall"]["reliability"] < 0.01320
     comp_out = json.loads((REPO_ROOT / "data" / "engine" / "nov22_sun_mon_pass1_pass2_pass3_comparison_2026_11_21.json").read_text(encoding="utf-8"))
     assert "lead_team_rec_yds_prob_out" in comp_out["sensitivity_branches"]["min_sf_mike_evans_100_vs_0_pass_catchers"][0]
     assert "by_position_market_bias" in cal

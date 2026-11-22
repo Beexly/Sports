@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { computeFrechetHoeffdingSgp } from "@/lib/tools/sgp-frechet-hoeffding";
+import { Footer } from "@/components/ui/footer";
+import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 
 export function SgpHiddenVigCalculatorClient(): JSX.Element {
   const [leg1, setLeg1] = useState("-110");
@@ -131,7 +133,9 @@ export function SgpHiddenVigCalculatorClient(): JSX.Element {
             <p className="text-sm text-[#FF4D2E]">{parsed.error}</p>
           )}
         </div>
+        <RiskDisclosure variant="compact" className="mt-8" />
       </div>
+      <Footer />
     </div>
   );
 }

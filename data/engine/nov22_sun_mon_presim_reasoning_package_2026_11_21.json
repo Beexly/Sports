@@ -1,6 +1,6 @@
 {
   "schema": "gse_nov22_sun_mon_presim_reasoning_v1",
-  "generated_at_utc": "2026-11-22T10:47:02Z",
+  "generated_at_utc": "2026-11-22T13:26:43Z",
   "canonical_espn_week": 11,
   "slate_dates": "2026-11-22 to 2026-11-23",
   "standing_rulings_verified": {
@@ -51,11 +51,11 @@
       "kickoff_utc": "2026-11-22T18:00Z",
       "venue": "Highmark Stadium",
       "weather": {
-        "fetched_at_utc": "2026-11-22T10:46:57Z",
+        "fetched_at_utc": "2026-11-22T13:26:36Z",
         "kickoff_hour_utc": "2026-11-22T18:00",
-        "temp_f": 67.9,
-        "wind_mph": 14.7,
-        "gust_mph": 22.8,
+        "temp_f": 67.0,
+        "wind_mph": 13.3,
+        "gust_mph": 22.6,
         "precip_prob_pct": 1.0,
         "precip_mm": 0.0,
         "indoor": false,
@@ -512,12 +512,12 @@
       "kickoff_utc": "2026-11-22T18:00Z",
       "venue": "Soldier Field",
       "weather": {
-        "fetched_at_utc": "2026-11-22T10:46:57Z",
+        "fetched_at_utc": "2026-11-22T13:26:36Z",
         "kickoff_hour_utc": "2026-11-22T18:00",
-        "temp_f": 55.7,
-        "wind_mph": 8.3,
-        "gust_mph": 18.6,
-        "precip_prob_pct": 84.0,
+        "temp_f": 54.6,
+        "wind_mph": 14.2,
+        "gust_mph": 25.9,
+        "precip_prob_pct": 73.0,
         "precip_mm": 0.4,
         "indoor": false,
         "elev_ft": 594
@@ -992,11 +992,11 @@
         "wind_mph": 0.0,
         "elev_ft": 615,
         "raw_outdoor": {
-          "fetched_at_utc": "2026-11-22T10:46:57Z",
+          "fetched_at_utc": "2026-11-22T13:26:36Z",
           "kickoff_hour_utc": "2026-11-22T18:00",
-          "temp_f": 58.3,
-          "wind_mph": 14.6,
-          "gust_mph": 22.8,
+          "temp_f": 57.3,
+          "wind_mph": 14.7,
+          "gust_mph": 24.6,
           "precip_prob_pct": 0.0,
           "precip_mm": 0.0
         }
@@ -1350,6 +1350,16 @@
         },
         {
           "team": "TEN",
+          "athlete": "Carnell Tate",
+          "athlete_id": "4871023",
+          "position": "WR",
+          "status": "Questionable",
+          "injury_type": "Shoulder",
+          "detail": "Not Specified",
+          "updated_at": "2026-11-22T12:40Z"
+        },
+        {
+          "team": "TEN",
           "athlete": "Jaylen Harrell",
           "athlete_id": "4429058",
           "position": "LB",
@@ -1367,16 +1377,6 @@
           "injury_type": "Knee",
           "detail": "Not Specified",
           "updated_at": "2026-11-21T18:44Z"
-        },
-        {
-          "team": "TEN",
-          "athlete": "Carnell Tate",
-          "athlete_id": "4871023",
-          "position": "WR",
-          "status": "Questionable",
-          "injury_type": "Shoulder",
-          "detail": "Not Specified",
-          "updated_at": "2026-11-21T16:43Z"
         },
         {
           "team": "TEN",
@@ -1471,11 +1471,11 @@
         "wind_mph": 0.0,
         "elev_ft": 600,
         "raw_outdoor": {
-          "fetched_at_utc": "2026-11-22T10:46:59Z",
+          "fetched_at_utc": "2026-11-22T13:26:38Z",
           "kickoff_hour_utc": "2026-11-22T18:00",
-          "temp_f": 61.4,
-          "wind_mph": 9.6,
-          "gust_mph": 23.9,
+          "temp_f": 61.0,
+          "wind_mph": 8.1,
+          "gust_mph": 19.9,
           "precip_prob_pct": 1.0,
           "precip_mm": 0.0
         }
@@ -1847,7 +1847,7 @@
           "status": "Questionable",
           "injury_type": "Foot",
           "detail": "Strain",
-          "updated_at": "2026-11-21T15:31Z"
+          "updated_at": "2026-11-22T12:24Z"
         },
         {
           "team": "TB",
@@ -1929,11 +1929,11 @@
       "kickoff_utc": "2026-11-22T18:00Z",
       "venue": "Arrowhead Stadium",
       "weather": {
-        "fetched_at_utc": "2026-11-22T10:46:59Z",
+        "fetched_at_utc": "2026-11-22T13:26:38Z",
         "kickoff_hour_utc": "2026-11-22T18:00",
-        "temp_f": 46.1,
-        "wind_mph": 15.0,
-        "gust_mph": 25.5,
+        "temp_f": 45.4,
+        "wind_mph": 15.2,
+        "gust_mph": 24.6,
         "precip_prob_pct": 0.0,
         "precip_mm": 0.0,
         "indoor": false,
@@ -2460,12 +2460,12 @@
       "kickoff_utc": "2026-11-22T18:00Z",
       "venue": "Lincoln Financial Field",
       "weather": {
-        "fetched_at_utc": "2026-11-22T10:46:59Z",
+        "fetched_at_utc": "2026-11-22T13:26:38Z",
         "kickoff_hour_utc": "2026-11-22T18:00",
-        "temp_f": 62.4,
-        "wind_mph": 8.8,
-        "gust_mph": 17.0,
-        "precip_prob_pct": 3.0,
+        "temp_f": 63.7,
+        "wind_mph": 7.6,
+        "gust_mph": 16.6,
+        "precip_prob_pct": 7.0,
         "precip_mm": 0.0,
         "indoor": false,
         "elev_ft": 25
@@ -2921,13 +2921,13 @@
       "kickoff_utc": "2026-11-22T18:00Z",
       "venue": "Bank of America Stadium",
       "weather": {
-        "fetched_at_utc": "2026-11-22T10:47:00Z",
+        "fetched_at_utc": "2026-11-22T13:26:40Z",
         "kickoff_hour_utc": "2026-11-22T18:00",
-        "temp_f": 61.3,
-        "wind_mph": 6.9,
-        "gust_mph": 11.6,
-        "precip_prob_pct": 30.0,
-        "precip_mm": 0.0,
+        "temp_f": 59.1,
+        "wind_mph": 7.8,
+        "gust_mph": 19.0,
+        "precip_prob_pct": 27.0,
+        "precip_mm": 0.4,
         "indoor": false,
         "elev_ft": 750
       },
@@ -3387,11 +3387,11 @@
         "wind_mph": 0.0,
         "elev_ft": 130,
         "raw_outdoor": {
-          "fetched_at_utc": "2026-11-22T10:47:00Z",
+          "fetched_at_utc": "2026-11-22T13:26:40Z",
           "kickoff_hour_utc": "2026-11-22T21:00",
-          "temp_f": 68.7,
-          "wind_mph": 3.8,
-          "gust_mph": 5.8,
+          "temp_f": 68.5,
+          "wind_mph": 5.4,
+          "gust_mph": 8.5,
           "precip_prob_pct": 0.0,
           "precip_mm": 0.0
         }
@@ -3695,6 +3695,16 @@
       "injuries": [
         {
           "team": "LAC",
+          "athlete": "Ladd McConkey",
+          "athlete_id": "4612826",
+          "position": "WR",
+          "status": "Questionable",
+          "injury_type": "Back",
+          "detail": "Spasms",
+          "updated_at": "2026-11-22T12:33Z"
+        },
+        {
+          "team": "LAC",
           "athlete": "Rodney Shelley",
           "athlete_id": "4838693",
           "position": "CB",
@@ -3732,16 +3742,6 @@
           "injury_type": "Calf",
           "detail": "Not Specified",
           "updated_at": "2026-11-21T01:31Z"
-        },
-        {
-          "team": "LAC",
-          "athlete": "Tarheeb Still",
-          "athlete_id": "4432571",
-          "position": "CB",
-          "status": "Questionable",
-          "injury_type": "Ankle",
-          "detail": "",
-          "updated_at": "2026-11-21T00:26Z"
         },
         {
           "team": "NYJ",
@@ -3854,11 +3854,11 @@
       "kickoff_utc": "2026-11-22T21:25Z",
       "venue": "Empower Field at Mile High",
       "weather": {
-        "fetched_at_utc": "2026-11-22T10:47:00Z",
+        "fetched_at_utc": "2026-11-22T13:26:41Z",
         "kickoff_hour_utc": "2026-11-22T21:00",
-        "temp_f": 43.0,
-        "wind_mph": 7.7,
-        "gust_mph": 9.2,
+        "temp_f": 40.4,
+        "wind_mph": 8.2,
+        "gust_mph": 10.3,
         "precip_prob_pct": 0.0,
         "precip_mm": 0.0,
         "indoor": false,
@@ -4294,12 +4294,12 @@
       "kickoff_utc": "2026-11-22T21:25Z",
       "venue": "MetLife Stadium",
       "weather": {
-        "fetched_at_utc": "2026-11-22T10:47:02Z",
+        "fetched_at_utc": "2026-11-22T13:26:41Z",
         "kickoff_hour_utc": "2026-11-22T21:00",
-        "temp_f": 55.6,
-        "wind_mph": 8.5,
-        "gust_mph": 16.1,
-        "precip_prob_pct": 21.0,
+        "temp_f": 57.8,
+        "wind_mph": 7.7,
+        "gust_mph": 16.6,
+        "precip_prob_pct": 41.0,
         "precip_mm": 1.4,
         "indoor": false,
         "elev_ft": 10
@@ -4748,12 +4748,12 @@
       "kickoff_utc": "2026-11-23T01:20Z",
       "venue": "Estadio Banorte (Mexico City)",
       "weather": {
-        "fetched_at_utc": "2026-11-22T10:47:02Z",
+        "fetched_at_utc": "2026-11-22T13:26:41Z",
         "kickoff_hour_utc": "2026-11-23T01:00",
-        "temp_f": 64.2,
-        "wind_mph": 2.0,
-        "gust_mph": 8.7,
-        "precip_prob_pct": 65.0,
+        "temp_f": 66.2,
+        "wind_mph": 0.4,
+        "gust_mph": 5.4,
+        "precip_prob_pct": 58.0,
         "precip_mm": 0.0,
         "indoor": false,
         "elev_ft": 7218
@@ -5063,6 +5063,16 @@
       "injuries": [
         {
           "team": "SF",
+          "athlete": "Mike Evans",
+          "athlete_id": "16737",
+          "position": "WR",
+          "status": "Questionable",
+          "injury_type": "Achilles",
+          "detail": "Tendinitis",
+          "updated_at": "2026-11-22T12:13Z"
+        },
+        {
+          "team": "SF",
           "athlete": "Nate Hobbs",
           "athlete_id": "4240542",
           "position": "CB",
@@ -5100,16 +5110,6 @@
           "injury_type": "Illness",
           "detail": "Not Specified",
           "updated_at": "2026-11-21T00:40Z"
-        },
-        {
-          "team": "SF",
-          "athlete": "Mike Evans",
-          "athlete_id": "16737",
-          "position": "WR",
-          "status": "Questionable",
-          "injury_type": "Achilles",
-          "detail": "Tendinitis",
-          "updated_at": "2026-11-20T19:26Z"
         },
         {
           "team": "MIN",
@@ -5243,7 +5243,7 @@
       "kickoff_utc": "2026-11-24T01:15Z",
       "venue": "Northwest Stadium",
       "weather": {
-        "fetched_at_utc": "2026-11-22T10:47:02Z",
+        "fetched_at_utc": "2026-11-22T13:26:43Z",
         "kickoff_hour_utc": "2026-11-24T01:00",
         "temp_f": 44.3,
         "wind_mph": 6.7,
@@ -9684,7 +9684,7 @@
       "kickoff_utc": "2026-11-22T21:05Z",
       "dk_avg_ppg": 8.6,
       "status": "Q",
-      "injury_detail": "",
+      "injury_detail": "Back",
       "player_gp": 6,
       "pbp_dk_pg": 8.6,
       "pbp_usage": {

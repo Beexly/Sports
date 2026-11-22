@@ -42,6 +42,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -59,7 +60,7 @@ from scripts.ops.enforce_stage0_roster_and_board_allowlist import (  # noqa: E40
 
 
 def test_stage0_roster_and_contamination_gate():
-    allowlist = load_stage0_game_roster_allowlist("JAX", "BAL", 9)
+    allowlist = load_stage0_game_roster_allowlist("JAX", "BAL", 9, today=date(2026, 11, 7))
 
     # Verify QB1 starters and emergency QB2 trade
     assert allowlist["confirmed_qb1"]["JAX"] == "Trevor Lawrence"
@@ -271,7 +272,7 @@ def test_connected_workflow_master_receipt_and_markdown_dossier():
     )
     assert md_path.is_file(), f"Missing Markdown Dossier: {md_path}"
     md_text = md_path.read_text(encoding="utf-8")
-    allowlist = load_stage0_game_roster_allowlist("JAX", "BAL", 9)
+    allowlist = load_stage0_game_roster_allowlist("JAX", "BAL", 9, today=date(2026, 11, 7))
     assert_zero_roster_contamination(md_text, allowlist, "markdown_dossier")
     assert "15,947" in md_text
     assert "16-5" in md_text
@@ -280,10 +281,10 @@ def test_connected_workflow_master_receipt_and_markdown_dossier():
 
 
 def test_dynamic_32_team_league_wide_denylist():
-    allowlist = load_stage0_game_roster_allowlist("JAX", "BAL", 9)
+    allowlist = load_stage0_game_roster_allowlist("JAX", "BAL", 9, today=date(2026, 11, 7))
     assert allowlist["dynamic_league_wide_denylist_count"] >= 2400
 
-    dyn_jax_bal = build_dynamic_league_wide_denylist_for_matchup("JAX", "BAL", 9)
+    dyn_jax_bal = build_dynamic_league_wide_denylist_for_matchup("JAX", "BAL", 9, today=date(2026, 11, 7))
     assert len(dyn_jax_bal) >= 2400
 
     # Any player from another NFL team (e.g., Mahomes on KC, Chase on CIN, Barkley on PHI)
@@ -298,7 +299,7 @@ def test_dynamic_32_team_league_wide_denylist():
             )
 
     # Works dynamically for any other matchup (e.g., CIN @ CHI)
-    dyn_cin_chi = build_dynamic_league_wide_denylist_for_matchup("CIN", "CHI", 9)
+    dyn_cin_chi = build_dynamic_league_wide_denylist_for_matchup("CIN", "CHI", 9, today=date(2026, 11, 7))
     assert "trevor lawrence" in dyn_cin_chi
     assert "derrick henry" in dyn_cin_chi
 

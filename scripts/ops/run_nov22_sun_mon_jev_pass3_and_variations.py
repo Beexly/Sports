@@ -485,10 +485,11 @@ def simulate_pass3_worlds(
                         rec_rate = w_l4_r * l4_rec_pg + (1.0 - w_l4_r) * (0.50 * ewma_rec_pg + 0.50 * rec_pg_s)
                     else:
                         rec_rate = 0.78 * ewma_rec_pg
-                    pos_cr_prior = 0.78 if pos_p == "RB" else (0.73 if pos_p == "TE" else 0.62)
+                    pos_cr_prior = 0.78 if pos_p == "RB" else (0.75 if pos_p == "TE" else 0.62)
                     eb_cr = float(np.clip((rec_cnt + 3.0 * pos_cr_prior) / (tgt_cnt + 3.0), 0.50, 0.85))
                     tgt_rate = tgt_cnt / gp
-                    pbp_comp_val = (rec_rate * 1.12 + (tgt_rate * eb_cr) * 0.42) * (1.08 if pos_p == "RB" else 1.0)
+                    pos_rec_mult = 1.08 if pos_p == "RB" else (1.06 if pos_p == "TE" else 1.0)
+                    pbp_comp_val = (rec_rate * 1.12 + (tgt_rate * eb_cr) * 0.42) * pos_rec_mult
                     w_pbp = gp / (gp + (1.8 if pos_p == "RB" else 2.5))
                     return max(0.015, w_pbp * pbp_comp_val + (1.0 - w_pbp) * role_prior)
                 return max(0.015, role_prior)
@@ -537,14 +538,14 @@ def simulate_pass3_worlds(
                     if l4_gp >= 1:
                         l4_ra_pg = float(u.get("l4_rush_att", 0.0)) / float(l4_gp)
                         l4_ry_pg = float(u.get("l4_rush_yds", 0.0)) / float(l4_gp)
-                        w_l4 = l4_gp / (l4_gp + 1.5)
+                        w_l4 = l4_gp / (l4_gp + (2.5 if sal < 4500.0 else 1.5))
                         rec_ra = w_l4 * l4_ra_pg + (1.0 - w_l4) * ewma_ra
                         rec_ry = w_l4 * l4_ry_pg + (1.0 - w_l4) * ewma_ry
                     else:
                         rec_ra = 0.65 * ewma_ra
                         rec_ry = 0.60 * ewma_ry
                     pbp_rush_val = rec_ry * 0.10 + rec_ra * 0.48 + (float(u.get("rush_tds", 0.0)) / gp) * 1.1
-                    w_pbp = gp / (gp + 3.5)
+                    w_pbp = gp / (gp + (2.4 if sal >= 5200.0 else 3.5))
                     if l4_gp == 0 and max_tm_rb_sal - sal >= 1200.0 and dk_avg < 6.0:
                         w_pbp = min(w_pbp, 0.35)
                     w_val = max(0.04, w_pbp * pbp_rush_val + (1.0 - w_pbp) * role_prior)
@@ -553,6 +554,8 @@ def simulate_pass3_worlds(
                     w_val = max(0.04, role_prior)
                 if max_tm_rb_sal >= 5400.0 and ((sal <= 4150.0 and gp <= 3 and dk_avg < 4.5) or (sal <= 4400.0 and l4_gp == 0 and dk_avg < 5.0)):
                     w_val *= 0.40
+                elif max_tm_rb_sal >= 5200.0 and sal <= 4250.0 and gp >= 2 and dk_avg < 4.0:
+                    w_val *= 0.65
                 return w_val
 
             def _eb_ypc(pl: dict[str, Any]) -> float:
@@ -773,26 +776,27 @@ def simulate_pass3_worlds(
                 12.0, 48.0,
             )
             raw_rb_rush_att = np.maximum(10.0, team_all_rush_att - qb_rush_att_exp - wr_sweep_att_exp)
-            team_rb_rush_att = np.clip(raw_rb_rush_att * 0.935, 10.0, 35.0)
+            team_rb_rush_att = np.clip(raw_rb_rush_att * 0.962, 10.0, 36.0)
 
             rb_att_shares = np.zeros((N_WORLDS, len(active_rbs)), dtype=np.float64)
             rb_yds_shares = np.zeros((N_WORLDS, len(active_rbs)), dtype=np.float64)
             eb_ypc_vec = np.array([_eb_ypc(pool[i]) for i in active_rbs], dtype=np.float64) if active_rbs else np.zeros(0, dtype=np.float64)
             team_rb_w_ypc = np.full(N_WORLDS, 4.00, dtype=np.float64)
             if active_rbs:
-                rb_raw = np.power(np.array([_eb_rush_weight(pool[i]) for i in active_rbs], dtype=np.float64), 1.16)
+                rb_raw = np.power(np.array([_eb_rush_weight(pool[i]) for i in active_rbs], dtype=np.float64), 1.08)
                 if rb_out_vacated:
                     rb_raw[0] *= 1.45
-                rb_alpha = np.maximum(0.02, (rb_raw / max(1e-9, rb_raw.sum())) * 8.5)
+                rb_alpha = np.maximum(0.02, (rb_raw / max(1e-9, rb_raw.sum())) * 10.5)
                 rb_draws = rng.gamma(rb_alpha, 1.0, size=(N_WORLDS, len(active_rbs)))
                 rb_att_shares = rb_draws / np.maximum(1e-9, rb_draws.sum(axis=1, keepdims=True))
                 if len(active_rbs) >= 2:
-                    blowout_shift = np.clip((wp_world - 0.78) / 0.22, 0.0, 1.0) * 0.22
+                    # True 4Q garbage-time fraction (~25% of game snaps): transfer up to 26% of 4Q (~6.5% full-game) carries when wp_world > 0.78
+                    blowout_shift = np.clip((wp_world - 0.78) / 0.22, 0.0, 1.0) * 0.065
                     take_rb1 = rb_att_shares[:, 0] * blowout_shift
                     rb_att_shares[:, 0] -= take_rb1
                     if len(active_rbs) >= 3:
-                        rb_att_shares[:, 1] += 0.70 * take_rb1
-                        rb_att_shares[:, 2] += 0.30 * take_rb1
+                        rb_att_shares[:, 1] += 0.75 * take_rb1
+                        rb_att_shares[:, 2] += 0.25 * take_rb1
                     else:
                         rb_att_shares[:, 1] += take_rb1
                 rb_yds_raw = rb_att_shares * eb_ypc_vec[None, :]
@@ -805,7 +809,7 @@ def simulate_pass3_worlds(
                 )
             team_rb_yds_from_total = np.maximum(36.0, team_rush_yds - qb_rush_expectation - wr_sweep_yds_exp)
             matchup_rb_ypc = np.clip(team_rb_yds_from_total / np.maximum(1.0, raw_rb_rush_att), 3.05, 5.15)
-            team_rb_ypc_eff = (0.50 * matchup_rb_ypc + 0.50 * team_rb_w_ypc) * 0.935
+            team_rb_ypc_eff = (0.50 * matchup_rb_ypc + 0.50 * team_rb_w_ypc) * 0.922
             team_rb_rush_yds = np.clip(team_rb_rush_att * team_rb_ypc_eff, 36.0, 195.0)
 
             rec_pts_by_idx: dict[int, np.ndarray] = {}
