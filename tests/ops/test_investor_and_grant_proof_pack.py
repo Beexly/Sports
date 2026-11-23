@@ -20,3 +20,9 @@ def test_grant_and_investor_packet_clean_and_backed_by_live_routes():
     assert len(pkt["social_funnel_posts"]) >= 2
     # Must not leak paid pick selections in social funnel drafts
     assert not re.search(r"publishAllowed[\"']?:\s*true", serialized, re.IGNORECASE)
+    vb = pkt["verification_benchmarks"]
+    assert vb["galaxy_math_core"]["version"] == "1.0.0"
+    assert len(vb["galaxy_math_core"]["determinism_sha256"]) == 64
+    assert vb["gsi_research"]["firmware_sram_bytes"] == 264
+    assert vb["gsi_research"]["mmp13_excluded"] is True
+    assert len(vb["gse_gsi"]["frozen_scorer_sha256"]) == 64

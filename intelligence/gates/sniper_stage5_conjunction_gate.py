@@ -15,6 +15,10 @@ from typing import Any, Mapping, Sequence
 import numpy as np
 
 from intelligence.calibration.oof_logit_temp_calibration import logit, sigmoid
+from intelligence.math_core_bridge import (
+    evaluate_crc_ess_gate,
+    sinkhorn_zero_inactive_reallocate,
+)
 from intelligence.portfolio.correlated_card_optimizer import _pearson_corr
 
 
@@ -156,12 +160,27 @@ def build_sniper_and_research_cards(
             research_log.append(c)
             continue
 
-        if adv_verdict in {"NO_BET", "ABSTAIN"}:
+        if adv_verdict in {"NO_BET", "ABSTAIN", "ESS_ABSTAIN"}:
             c["publishAllowed"] = False
-            c["decision"] = "PASS_CONFORMAL_NO_BET"
-            c["gate_reason"] = f"PASS_CONFORMAL_NO_BET: conformal advisory verdict={adv_verdict} for {matchup}."
+            c["decision"] = "PASS_CRC_ESS_ABSTAIN" if adv_verdict == "ESS_ABSTAIN" else "PASS_CONFORMAL_NO_BET"
+            c["gate_reason"] = f"{c['decision']}: conformal advisory verdict={adv_verdict} for {matchup}."
             research_log.append(c)
             continue
+
+        crc_n = c.get("calib_n", adv.get("n"))
+        crc_ess = c.get("ess", adv.get("ess"))
+        if crc_n is not None and crc_ess is not None:
+            crc_alpha = float(c.get("conformal_alpha", adv.get("alpha", 0.10)))
+            crc_check = evaluate_crc_ess_gate(int(crc_n), crc_alpha, float(crc_ess))
+            if not crc_check["publishAllowed"]:
+                c["publishAllowed"] = False
+                c["decision"] = str(crc_check["decision"])
+                c["gate_reason"] = (
+                    f"{crc_check['decision']}: n={crc_n}, ess={crc_ess}, "
+                    f"c_hat={crc_check['c_hat']:.2f} > {crc_check['max_c_hat']}."
+                )
+                research_log.append(c)
+                continue
 
         if edge < 0.015 or w_lb < float(mkt_p) - 0.025:
             c["publishAllowed"] = False

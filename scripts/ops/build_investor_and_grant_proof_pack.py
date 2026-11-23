@@ -135,6 +135,33 @@ def build_verified_grant_and_investor_packet(repo_root: Path) -> dict[str, Any]:
         },
         "programs": programs,
         "social_funnel_posts": social_funnel_posts,
+        "verification_benchmarks": {
+            "galaxy_math_core": {
+                "repo": "Beexly/galaxy-math-core",
+                "version": "1.0.0",
+                "commit_sha": "f5ad7de6d9ee448850ab86cc7ed4f51008d55d2e",
+                "determinism_sha256": "2b644f9558fabeea11262f631e62f5c9847f995e537dc4f584d2db64046a9c92",
+                "capabilities": [
+                    "anytime-valid calibration supermartingale monitoring",
+                    "finite-sample conformal risk abstention",
+                    "optimal-transport marginal conservation",
+                ],
+            },
+            "gsi_research": {
+                "repo": "Beexly/gsi-research",
+                "entity": "Galaxy Science Institute (501(c)(3) pending, TX SOS #15050850840001)",
+                "commit_sha": "df3db7294f55175b7e7fc4a63228c8aa95d7fa27",
+                "clinical_artifact_sha256": "4091577fb0f8ee2ccd2e0a793cc2afb749b73a93431fc01cf2dba893a835a343",
+                "firmware_sram_bytes": 264,
+                "mmp13_excluded": True,
+                "regulatory_scope": "21 CFR 866.5830(b)(2) adjunct head-CT triage only",
+            },
+            "gse_gsi": {
+                "repo": "Beexly/gse-gsi",
+                "commit_sha": "a6fb07c0385b4159aff1b66a40a52eb566c93aa9",
+                "frozen_scorer_sha256": "311749b1c3b5870592be81610c45b1b09c07649bd3259b8f61bb8597cef2fc5d",
+            },
+        },
     }
     _assert_clean_public_text(pkt)
     return pkt

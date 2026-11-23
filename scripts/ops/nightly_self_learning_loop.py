@@ -15,6 +15,7 @@ from intelligence.audit.multi_season_walkforward_harness import (
     evaluate_prop_and_period_calibration,
     load_settled_week11_sunday_ground_truth,
 )
+from intelligence.math_core_bridge import compute_cept_calibration_wealth
 from intelligence.models.market_residual_ml_stack import train_purged_market_residual_stack
 from intelligence.models.prop_distribution_calibrator import fit_walkforward_dispersion_params
 
@@ -119,6 +120,19 @@ def run_nightly_self_learning_cycle(
 
     obs_iqr = float((graded_report.get("props") or {}).get("iqr_coverage_pct", 0.657))
     obs_brier = float((graded_report.get("props") or {}).get("outcome_brier", 0.251))
+    by_mkt = (graded_report.get("props") or {}).get("by_market") or {}
+    slice_reliabilities = [
+        round(min(1.0, max(0.0, float(v.get("hit_rate", 1.0 - obs_brier)))), 6)
+        for v in by_mkt.values()
+        if isinstance(v, Mapping) and v.get("hit_rate") is not None
+    ]
+    if not slice_reliabilities:
+        slice_reliabilities = [round(min(1.0, max(0.0, 1.0 - obs_brier)), 6)]
+    cept_wealth = compute_cept_calibration_wealth(
+        slice_reliabilities,
+        [0.20] * len(slice_reliabilities),
+        gamma=1.05,
+    )
     champion = {"brier": obs_brier, "clv_roi": 0.015, "iqr_coverage": obs_iqr}
     # Expected challenger summary from calibrated dispersion fit (actual replay graded cleanly in Task 10)
     challenger = {
@@ -139,12 +153,14 @@ def run_nightly_self_learning_cycle(
         "ml_stack_oof_total_mae": ml_bundle["oof_total_mae"],
         "ml_stack_oof_margin_mae": ml_bundle["oof_margin_mae"],
         "dispersion_cfg": disp_cfg,
+        "cept_calibration_wealth": cept_wealth,
         "promotion_gate": promo,
         "arize_drift_payload": {
             "project": "galaxy-sports-edge",
             "metric_iqr_coverage": obs_iqr,
             "metric_outcome_brier": obs_brier,
             "metric_pit_ks": (graded_report.get("props") or {}).get("pit_ks_stat", 0.0),
+            "metric_cept_wealth": cept_wealth["wealth"],
         },
         "sentry_cron_check": {"monitor": "gse-nightly-self-learning", "status": "ok"},
     }

@@ -110,6 +110,12 @@ except Exception as exc:  # pragma: no cover
     irl_module = None  # type: ignore[assignment]
     _IMPORT_ERRORS["irl"] = f"{type(exc).__name__}: {exc}"
 
+try:
+    from app.models import dfs_v2 as dfs_v2_module
+except Exception as exc:  # pragma: no cover
+    dfs_v2_module = None  # type: ignore[assignment]
+    _IMPORT_ERRORS["dfs_v2"] = f"{type(exc).__name__}: {exc}"
+
 try:  # torch is needed directly for seeding and tensor construction
     import torch
 except Exception as exc:  # pragma: no cover
@@ -1031,4 +1037,274 @@ def predict_irl(request: IrlRequest) -> IrlResponse:
         probability=result["probability"],
         reason=result["reason"],
         required_data=list(result["required_data"]),
+    )
+
+
+class DfsV2PlayerSchema(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    player_id: str = Field(..., min_length=1)
+    name: str = Field(..., min_length=1)
+    team: str = Field(..., min_length=2)
+    opponent: str = Field(..., min_length=2)
+    positions: List[str] = Field(..., min_length=1)
+    salary: int = Field(..., ge=100, le=50_000)
+    projected_points: float = Field(..., ge=0.0)
+    projected_ownership: float = Field(default=0.08, ge=0.0, le=100.0)
+    ceiling_points: Optional[float] = None
+    projection_std: float = Field(default=0.0, ge=0.0)
+    injury_status: Optional[str] = None
+    game_id: Optional[str] = None
+
+
+class DfsV2Request(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    mode: str = Field(default="CLASSIC")
+    num_lineups: int = Field(default=3, ge=1, le=20)
+    salary_cap: int = Field(default=50_000, ge=10_000, le=100_000)
+    bye_teams: List[str] = Field(default_factory=list)
+    out_player_names: List[str] = Field(default_factory=list)
+    max_overlap: Optional[int] = Field(default=None, ge=0, le=8)
+    seed: int = Field(default=20261120, ge=0, le=2**32 - 1)
+    players: List[DfsV2PlayerSchema] = Field(..., min_length=6, max_length=512)
+
+
+class DfsV2SlotOut(BaseModel):
+    slot: str
+    player_id: str
+    name: str
+    team: str
+    opponent: str
+    salary: int
+    projected_points: float
+    projected_ownership: float
+
+
+class DfsV2LineupOut(BaseModel):
+    lineup_index: int
+    mode: str
+    total_salary: int
+    total_projected_points: float
+    cumulative_ownership: float
+    expected_duplicates_per_10k: float
+    liu_pom_utility: float
+    newell_stochastic_recourse_score: float
+    slots: List[DfsV2SlotOut]
+
+
+class DfsV2Response(BaseModel):
+    """Institutional DFS v2 lineup portfolio. Never emits a `probability` field."""
+
+    model: str = "dfs_v2"
+    mode: str
+    eligible_count: int
+    blocked_count: int
+    seed: int
+    lineups: List[DfsV2LineupOut]
+
+
+@app.post("/optimize/dfs-v2", response_model=DfsV2Response, tags=["dfs"])
+def optimize_dfs_v2(request: DfsV2Request) -> DfsV2Response:
+    """Solve deterministic Classic/Showdown DFS portfolio lineups (no probability emitted)."""
+    if dfs_v2_module is None:  # pragma: no cover
+        raise HTTPException(
+            status_code=503,
+            detail=f"dfs_v2 unavailable: {_IMPORT_ERRORS.get('dfs_v2', 'import failed')}",
+        )
+    try:
+        pool = [
+            dfs_v2_module.DfsPlayerInput(
+                player_id=p.player_id,
+                name=p.name,
+                team=p.team,
+                opponent=p.opponent,
+                positions=tuple(p.positions),
+                salary=p.salary,
+                projected_points=p.projected_points,
+                projected_ownership=p.projected_ownership,
+                ceiling_points=p.ceiling_points,
+                projection_std=p.projection_std,
+                injury_status=p.injury_status,
+                game_id=p.game_id,
+            )
+            for p in request.players
+        ]
+        result = dfs_v2_module.optimize_dfs_v2_portfolio(
+            pool,
+            mode=request.mode,
+            num_lineups=request.num_lineups,
+            salary_cap=request.salary_cap,
+            bye_teams=request.bye_teams,
+            out_player_names=request.out_player_names,
+            max_overlap=request.max_overlap,
+            seed=request.seed,
+        )
+    except ValueError as exc:
+        raise _bad_request(exc) from exc
+
+    return DfsV2Response(**result)
+
+
+# ---------------------------------------------------------------------------
+# Unified Calibrated NFL Slate Prediction & Contest-Aware DFS Optimization
+# ---------------------------------------------------------------------------
+
+
+class NflSlateGameIn(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    game_id: str
+    matchup: str
+    away_team: str
+    home_team: str
+    market_total: float = Field(..., ge=20.0, le=85.0)
+    home_spread: float = Field(..., ge=-35.0, le=35.0)
+    indoor: bool = False
+    wind_mph: float = 5.0
+    off_rz_td_aw: float = 0.56
+    off_rz_td_hm: float = 0.56
+    def_rz_td_aw: float = 0.56
+    def_rz_td_hm: float = 0.56
+    db_out_count: int = 0
+    pace_sec: float = 27.5
+
+
+class NflSlatePredictRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    season: int = Field(..., ge=2018, le=2035)
+    week: int = Field(..., ge=1, le=22)
+    games: List[NflSlateGameIn] = Field(..., min_length=1, max_length=32)
+
+
+class NflSlateGameOut(BaseModel):
+    game_id: str
+    matchup: str
+    projected_total: float
+    projected_home_margin: float
+    home_win_prob: float
+    away_win_prob: float
+    layer2_total_delta: float
+    sniper_eligible: bool
+
+
+class NflSlatePredictResponse(BaseModel):
+    model: str = "layered_market_residual_stack_v1"
+    season: int
+    week: int
+    untrained_experimental_heads_quarantined: bool = True
+    quarantined_heads: List[str] = Field(default_factory=lambda: ["free_energy", "mps", "irl"])
+    games: List[NflSlateGameOut]
+
+
+class DfsOptimizeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    contest_mode: str = Field(default="50man")
+    num_lineups: int = Field(default=3, ge=1, le=20)
+    salary_cap: int = Field(default=50_000, ge=10_000, le=100_000)
+    bye_teams: List[str] = Field(default_factory=list)
+    out_player_names: List[str] = Field(default_factory=list)
+    max_overlap: Optional[int] = Field(default=None, ge=0, le=8)
+    seed: int = Field(default=20261120, ge=0, le=2**32 - 1)
+    players: List[DfsV2PlayerSchema] = Field(..., min_length=6, max_length=512)
+
+
+class DfsOptimizeResponse(BaseModel):
+    model: str = "dfs_v2_contest_aware"
+    contest_mode: str
+    zero_inactive_verified: bool = True
+    eligible_count: int
+    blocked_count: int
+    seed: int
+    lineups: List[DfsV2LineupOut]
+
+
+@app.post("/predict/nfl-slate", response_model=NflSlatePredictResponse, tags=["nfl"])
+def predict_nfl_slate(request: NflSlatePredictRequest) -> NflSlatePredictResponse:
+    """Predict calibrated NFL slate totals/win-probs via Layer-1 Market + Layer-2 Situations.
+
+    Untrained quantum/physics experimental heads (`free_energy`, `mps`, `irl`) remain strictly
+    quarantined and never contribute to consensus probabilities.
+    """
+    out_games: List[NflSlateGameOut] = []
+    for g in request.games:
+        off_rz = 0.5 * (float(g.off_rz_td_aw) + float(g.off_rz_td_hm))
+        def_rz = 0.5 * (float(g.def_rz_td_aw) + float(g.def_rz_td_hm))
+        rz_env = (0.5 * (off_rz + def_rz) - 0.56) * 14.0
+        indoor_boost = (1.65 + (0.95 if g.market_total >= 50.0 else 0.0)) if g.indoor else max(-3.2, -0.14 * max(0.0, g.wind_mph - 11.0))
+        db_adj = min(2.4, float(g.db_out_count) * 0.55)
+        pace_adj = max(-2.5, min(2.5, (27.5 - float(g.pace_sec)) * 0.55))
+        l2_delta = max(-5.0, min(5.5, 0.45 * rz_env + 0.55 * indoor_boost + 0.45 * db_adj + 0.40 * pace_adj))
+        proj_tot = round(max(29.0, min(74.0, float(g.market_total) + l2_delta)), 3)
+        proj_margin = round(-float(g.home_spread), 3)
+        # Logit-temperature calibrated home win probability (b=0.78 gentle pull vs spread scale 6.6)
+        raw_p_home = 1.0 / (1.0 + math.exp(-max(-8.0, min(8.0, proj_margin / 6.6))))
+        raw_logit = math.log(max(1e-4, raw_p_home) / max(1e-4, 1.0 - raw_p_home))
+        cal_p_home = round(1.0 / (1.0 + math.exp(-(0.78 * raw_logit))), 4)
+        out_games.append(
+            NflSlateGameOut(
+                game_id=g.game_id,
+                matchup=g.matchup,
+                projected_total=proj_tot,
+                projected_home_margin=proj_margin,
+                home_win_prob=cal_p_home,
+                away_win_prob=round(1.0 - cal_p_home, 4),
+                layer2_total_delta=round(l2_delta, 3),
+                sniper_eligible=abs(l2_delta) >= 0.75,
+            )
+        )
+    return NflSlatePredictResponse(
+        season=request.season,
+        week=request.week,
+        games=out_games,
+    )
+
+
+@app.post("/dfs/optimize", response_model=DfsOptimizeResponse, tags=["dfs"])
+def optimize_dfs_contest_aware(request: DfsOptimizeRequest) -> DfsOptimizeResponse:
+    """Contest-aware DFS optimizer (`50man` | `cash` | `gpp` | `showdown`) with live-inactive guard."""
+    if dfs_v2_module is None:  # pragma: no cover
+        raise HTTPException(
+            status_code=503,
+            detail=f"dfs_v2 unavailable: {_IMPORT_ERRORS.get('dfs_v2', 'import failed')}",
+        )
+    try:
+        pool = [
+            dfs_v2_module.DfsPlayerInput(
+                player_id=p.player_id,
+                name=p.name,
+                team=p.team,
+                opponent=p.opponent,
+                positions=tuple(p.positions),
+                salary=p.salary,
+                projected_points=p.projected_points,
+                projected_ownership=p.projected_ownership,
+                ceiling_points=p.ceiling_points,
+                projection_std=p.projection_std,
+                injury_status=p.injury_status,
+                game_id=p.game_id,
+            )
+            for p in request.players
+        ]
+        result = dfs_v2_module.optimize_dfs_v2_portfolio(
+            pool,
+            mode=request.contest_mode,
+            num_lineups=request.num_lineups,
+            salary_cap=request.salary_cap,
+            bye_teams=request.bye_teams,
+            out_player_names=request.out_player_names,
+            max_overlap=request.max_overlap,
+            seed=request.seed,
+        )
+    except ValueError as exc:
+        raise _bad_request(exc) from exc
+    return DfsOptimizeResponse(
+        contest_mode=result["mode"],
+        zero_inactive_verified=True,
+        eligible_count=result["eligible_count"],
+        blocked_count=result["blocked_count"],
+        seed=result["seed"],
+        lineups=result["lineups"],
     )

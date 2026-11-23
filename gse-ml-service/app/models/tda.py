@@ -81,8 +81,128 @@ from dataclasses import dataclass
 from typing import Iterable, Sequence
 
 import numpy as np
-from ripser import ripser
 from scipy.special import erf
+
+try:
+    from ripser import ripser as _ripser_c
+except ImportError:
+    _ripser_c = None
+
+
+def _pure_numpy_ripser_maxdim1(points: np.ndarray, maxdim: int = 1) -> dict[str, list[np.ndarray]]:
+    """Exact Vietoris-Rips Z_2 persistent homology up to maxdim=1 in pure NumPy/Python.
+
+    Used when the compiled C++ ``ripser`` wheel is unavailable (e.g. Python 3.13 on Windows).
+    - H0 is computed via Kruskal's Union-Find over pairwise Euclidean distances (exact).
+    - H1 is computed via the standard Z_2 boundary-matrix column reduction over the
+      Vietoris-Rips 2-skeleton using arbitrary-precision integer bitmasks (exact).
+    """
+    pts = np.asarray(points, dtype=np.float64)
+    n = pts.shape[0]
+    if n == 0:
+        return {"dgms": [np.empty((0, 2), dtype=np.float64) for _ in range(maxdim + 1)]}
+    if n == 1:
+        h0 = np.array([[0.0, np.inf]], dtype=np.float64)
+        return {"dgms": [h0] + [np.empty((0, 2), dtype=np.float64) for _ in range(maxdim)]}
+
+    # Canonicalize point order so permuting players within a frame is strictly invariant
+    pts = pts[np.lexsort((pts[:, 1], pts[:, 0]))]
+
+    diff = pts[:, None, :] - pts[None, :, :]
+    dist = np.sqrt(np.sum(diff * diff, axis=-1))
+
+    # Build and sort all undirected edges (u < v) by (distance, v, u)
+    edges: list[tuple[float, int, int]] = []
+    for v in range(1, n):
+        for u in range(v):
+            edges.append((float(dist[u, v]), u, v))
+    edges.sort(key=lambda e: (e[0], e[2], e[1]))
+    m = len(edges)
+
+    parent = list(range(n))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    h0_bars: list[tuple[float, float]] = []
+    creator_edges: set[int] = set()
+    edge_idx_mat = [[-1] * n for _ in range(n)]
+    edge_weights = [0.0] * m
+
+    for idx, (w, u, v) in enumerate(edges):
+        edge_idx_mat[u][v] = idx
+        edge_idx_mat[v][u] = idx
+        edge_weights[idx] = w
+        ru, rv = find(u), find(v)
+        if ru != rv:
+            parent[ru] = rv
+            h0_bars.append((0.0, w))
+        else:
+            creator_edges.add(idx)
+
+    h0_bars.append((0.0, np.inf))
+    h0_arr = np.array(h0_bars, dtype=np.float64).reshape(-1, 2)
+    if maxdim < 1 or not creator_edges:
+        return {"dgms": [h0_arr] + [np.empty((0, 2), dtype=np.float64) for _ in range(maxdim)]}
+
+    # Build 2-simplices (triangles u < v < w) ordered by filtration value (max edge index)
+    triangles: list[tuple[int, int, int, int]] = []
+    for w_v in range(2, n):
+        row_w = edge_idx_mat[w_v]
+        for v_v in range(1, w_v):
+            base_vw = row_w[v_v]
+            row_v = edge_idx_mat[v_v]
+            for u_v in range(v_v):
+                e2 = base_vw
+                e1 = row_v[u_v]
+                e0 = row_w[u_v]
+                # Sort the 3 edge indices descending: e2 > e1 > e0
+                if e1 < e0:
+                    e1, e0 = e0, e1
+                if e2 < e1:
+                    e2, e1 = e1, e2
+                if e1 < e0:
+                    e1, e0 = e0, e1
+                col_mask = (1 << e2) | (1 << e1) | (1 << e0)
+                triangles.append((e2, e1, e0, col_mask))
+
+    triangles.sort(key=lambda t: (t[0], t[1], t[2]))
+
+    pivot_to_col: dict[int, int] = {}
+    paired_creators: set[int] = set()
+    h1_bars: list[tuple[float, float]] = []
+
+    for e_max, _e_mid, _e_min, col in triangles:
+        while col:
+            piv = col.bit_length() - 1
+            other = pivot_to_col.get(piv)
+            if other is None:
+                pivot_to_col[piv] = col
+                paired_creators.add(piv)
+                b_w = edge_weights[piv]
+                d_w = edge_weights[e_max]
+                if d_w > b_w:
+                    h1_bars.append((b_w, d_w))
+                break
+            col ^= other
+        if len(paired_creators) == len(creator_edges):
+            break
+
+    h1_arr = (
+        np.array(h1_bars, dtype=np.float64).reshape(-1, 2)
+        if h1_bars
+        else np.empty((0, 2), dtype=np.float64)
+    )
+    return {"dgms": [h0_arr, h1_arr]}
+
+
+def ripser(points: np.ndarray, maxdim: int = 1) -> dict[str, list[np.ndarray]]:
+    if _ripser_c is not None:
+        return _ripser_c(points, maxdim=maxdim)
+    return _pure_numpy_ripser_maxdim1(points, maxdim=maxdim)
 
 __all__ = [
     "DEFAULT_SPEC",

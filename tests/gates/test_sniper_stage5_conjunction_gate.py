@@ -1,8 +1,11 @@
+import math
 import numpy as np
 from intelligence.gates.sniper_stage5_conjunction_gate import (
     build_sniper_and_research_cards,
     calibrate_stage5_probability,
     detect_unexplained_market_divergence,
+    evaluate_crc_ess_gate,
+    sinkhorn_zero_inactive_reallocate,
 )
 
 
@@ -64,3 +67,60 @@ def test_oof_calibration_shrinks_overconfident_raw_prob():
     )
     assert 0.55 <= cal_p <= 0.76
     assert 55 <= conf_int <= 76
+
+
+def test_crc_ess_gate_abstains_on_collapsed_ess():
+    ess_fail = evaluate_crc_ess_gate(n=100, alpha=0.10, ess=5.0)
+    assert ess_fail["status"] == "ESS_ABSTAIN"
+    assert ess_fail["publishAllowed"] is False
+    assert ess_fail["order_index"] is None
+    assert ess_fail["c_hat"] > 12.42
+
+    small_fail = evaluate_crc_ess_gate(n=5, alpha=0.10, ess=5.0)
+    assert small_fail["status"] == "ABSTAIN"
+    assert small_fail["publishAllowed"] is False
+
+    ok = evaluate_crc_ess_gate(n=100, alpha=0.10, ess=80.0)
+    assert ok["status"] == "OK"
+    assert ok["publishAllowed"] is True
+    assert ok["order_index"] == 91
+
+    cand = {
+        "id": "CIN_ML_ESS_TEST",
+        "matchup": "CIN@WAS",
+        "market_family": "side",
+        "period": "full_ml",
+        "calibrated_prob": 0.64,
+        "market_fair_prob": 0.52,
+        "wilson_lower_90": 0.60,
+        "edge_vs_market": 0.12,
+        "publishAllowed": True,
+    }
+    bundle = build_sniper_and_research_cards(
+        [cand],
+        [],
+        {},
+        {"CIN@WAS": {"verdict": "COVERED", "n": 100, "alpha": 0.10, "ess": 5.0}},
+    )
+    assert len(bundle["sniper_card"]) == 0
+    assert len(bundle["standard_card"]) == 0
+    assert bundle["research_lean_log"][0]["decision"] == "PASS_CRC_ESS_ABSTAIN"
+    assert bundle["research_lean_log"][0]["publishAllowed"] is False
+
+
+def test_sinkhorn_zero_inactive_reallocate_exact_conservation():
+    src = [0.35, 0.40, 0.25]
+    tgt = [0.0, 0.60, 0.40]
+    cost = [
+        [0.10, 0.20, 0.25],
+        [0.25, 0.10, 0.20],
+        [0.30, 0.20, 0.10],
+    ]
+    res = sinkhorn_zero_inactive_reallocate(src, tgt, cost, eps=0.05, iters=200)
+    assert res["reallocated_weights"][0] == 0.0
+    assert res["pi"][0][0] == 0.0 and res["pi"][1][0] == 0.0 and res["pi"][2][0] == 0.0
+    for val in res["reallocated_weights"]:
+        assert math.isfinite(val)
+    assert abs(sum(res["reallocated_weights"]) - 1.0) < 1e-9
+    assert abs(res["reallocated_weights"][1] - 0.60) < 1e-9
+    assert abs(res["reallocated_weights"][2] - 0.40) < 1e-9

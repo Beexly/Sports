@@ -2,6 +2,7 @@ from pathlib import Path
 import pytest
 
 from scripts.ops.nightly_self_learning_loop import (
+    compute_cept_calibration_wealth,
     evaluate_three_leg_promotion_gate,
     run_nightly_self_learning_cycle,
 )
@@ -35,3 +36,15 @@ def test_nightly_loop_stages_mind_without_touching_single_writer_brain_jsonl(tmp
     assert len(staged_files) == 1
     assert (tmp_path / "telemetry.json").exists()
     assert res["promotion_gate"]["evaluated"] is True
+    assert "cept_calibration_wealth" in res
+    assert res["cept_calibration_wealth"]["wealth"] >= 0.0
+
+
+def test_cept_calibration_wealth_anytime_valid():
+    y = [0.82, 0.79, 0.76, 0.85]
+    lam = [0.25, 0.25, 0.25, 0.25]
+    w1 = compute_cept_calibration_wealth(y, lam, gamma=1.1)
+    w2 = compute_cept_calibration_wealth(y, lam, gamma=1.6)
+    assert w1["wealth"] >= 0.0
+    assert w2["wealth"] >= 0.0
+    assert w2["wealth"] <= w1["wealth"]
