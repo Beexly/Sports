@@ -3,6 +3,20 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-23 (2026-11-23 CT -- Muse/Motif `2026-11-22 PM` Sweep Verification, 172-Game Tracking Index, `W11` DTW / `TEN@DAL` Proofs & Week 12 Situational Overlay)
+
+- **What changed**:
+  - Built read-only Archive.org + Google Sheets indexer (`intelligence/tracking/neilball_172_tracking_index.py`) and fail-closed registry/router entries (`neilball-archive-nfl-tracking-172`, `gameonpaper-nfl`, both `cleared: false`) in `apps/web/lib/scraping/source-rights-registry.ts` and `apps/web/lib/data-sources/source-router.ts`.
+  - Built `@yim0e` 1,000-trial sign-flip selection-bias correction (`intelligence/audit/extremum_selection_correction.py`), Week 11 verification pipeline (`scripts/ops/verify_and_wire_nov22_pm_sweep.py`), Week 12 situational overlay (`data/engine/week12_situational_and_luck_overlay_2026_11_23.json`), trainer-ready feed (`brain/feeds/2026-11-23/trainer_feed_pm_sweep_verified_2026_11_23.jsonl`), and unit tests (`tests/audit/test_pm_sweep_verification_and_tracking_index.py`).
+- **What was proven**:
+  - `@neilmjohnson` tracking index matched `172/173` games (`32` playoff games, all `32` teams, `2021–2023`, `169` `.7z` files = `2.275 GB`, `5.0 Hz`, `licenseurl: NONE_STATED` -> kept `RESEARCH_LEARN_ONLY_UNCLEARED`).
+  - Provenance checks: `github.com/anthropics/mcp-adapter` = HTTP `404`, `anthropic.com/engineering/code-execution-with-mcp` = `200`, `gameonpaper.com/nfl` = `200`, `5/5` IG PM GitHub repos verified live.
+  - Closed unread Sweep Gaps #1 & #2 via fresh `pbp_2026_w1_w11.parquet` (`data/nflverse/pbp_2026_w1_w10.parquet` kept untouched): Dak `TEN@DAL` = `0.6639` EPA/play (`#1` since 2022 across 53 games; `#1` 2026 sign-flip adjusted `p_true_rank_1=0.185`), Cowboys OL `#3/322` (`99.4`th pct), `BAL@CAR` non-turnover DTW = `60.28% / 39.72%` (`0.0028` diff vs `@nfl_simulator` `60/40`), `Jonah Coleman` `24/111/3 TD`, `Brock Purdy` `21/27 255y 3 TD`, `WAS` Cross-Dog context verified, and `Justin Herbert` concussion protocol verified on live ESPN `/injuries` (`Questionable`, `2026-11-29`).
+- **What was not / owner action needed**:
+  - Bulk `.7z` tracking downloads remain blocked pending legal terms review. Active GitHub Actions billing block flagged in `handoff/TAKEOVER_2026_11_22_EVENING_AUDIT.md` requires owner billing attention before `17:50 CST` MNF cron firing.
+- **Next role must do**:
+  - Grade MNF `CIN @ WAS` tonight and apply `2026_12_NE_LAC` Herbert concussion gate plus `BAL@HOU` / `CAR@TB` luck-regression overlays when building Week 12 slates. ---
+
 ## 2026-11-23 (2026-11-23 CT -- Cycle 17 Full-Stack Overhaul: OOS Calibration, 50-Man DFS Field Simulator, `/dfs` Live Salaries, `/autonomy-kernel` Advisories, Nightly Self-Learning & Grant Proof Pack)
 
 - **What changed**:

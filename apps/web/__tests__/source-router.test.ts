@@ -21,6 +21,8 @@ const UNCLEARED_IDS = new Set([
   "fpl-official",
   "nhl-web-api",
   "henrygd-ncaa",
+  "neilball-archive-nfl-tracking-172",
+  "gameonpaper-nfl",
 ]);
 
 describe("source-router: free-first orchestration + clearance honesty", () => {

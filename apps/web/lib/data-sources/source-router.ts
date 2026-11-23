@@ -346,6 +346,28 @@ export const PLATFORM_SOURCES: readonly PlatformSource[] = [
     registrySourceId: null,
     note: "Enterprise, likely future-paid. Reference architecture only.",
   },
+  {
+    id: "neilball-archive-nfl-tracking-172",
+    name: "Archive.org 172-Game NFL Tracking Index (@neilmjohnson)",
+    tier: "free_unlimited",
+    cleared: false,
+    quality: "medium",
+    sports: ["nfl"],
+    needs: ["play_by_play", "player_stats"],
+    registrySourceId: "neilball-archive-nfl-tracking-172",
+    note: "Research/learn-only fail-closed candidate (`licenseurl: NONE_STATED` on Archive.org). Metadata indexed; blocked for commercial/bulk automation without counsel clearance.",
+  },
+  {
+    id: "gameonpaper-nfl",
+    name: "Game on Paper NFL (EPA / PGWE Mirror)",
+    tier: "free_unlimited",
+    cleared: false,
+    quality: "high",
+    sports: ["nfl", "ncaaf"],
+    needs: ["team_stats", "player_stats", "play_by_play"],
+    registrySourceId: "gameonpaper-nfl",
+    note: "Manual research & QA cross-check mirror for nflverse EPA, success rate, havoc, and Post-Game Win Expectancy (DTW).",
+  },
 ];
 
 const FREE_TIERS: ReadonlySet<CostTier> = new Set<CostTier>(["free_unlimited", "free_quota"]);

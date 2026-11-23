@@ -854,6 +854,41 @@ export const SOURCE_RIGHTS_REGISTRY: readonly SourceRightsEntry[] = [
       "logs short factual claims (pundit, claim, date) into Airwave intake: facts with " +
       "attribution, no recordings, no transcripts, no automated capture.",
   },
+  {
+    source_id: "neilball-archive-nfl-tracking-172",
+    source_name: "Internet Archive 172-Game NFL Player Tracking Collection (indexed by @neilmjohnson)",
+    source_url: "https://archive.org/details/american-football-player-tracking-data",
+    terms_url: null,
+    robots_url: null,
+    jurisdiction: "US",
+    source_type: "open_dataset",
+    status: "permission_required",
+    automation_allowed: false,
+    public_logged_off_allowed: true,
+    commercial_display_allowed: false,
+    storage_allowed: false,
+    derived_analytics_allowed: false,
+    model_training_allowed: false,
+    attribution_required: true,
+    attribution_text: "Index by Neil Johnson (neilball.org); raw Archive.org collection",
+    personal_data_risk: "none",
+    copyright_expression_risk: "low",
+    database_right_risk: "high",
+    technical_controls_detected: false,
+    cease_and_desist_received: false,
+    reviewed_at: "2026-11-23",
+    reviewed_by: "internal",
+    evidence_urls: [
+      "https://www.neilball.org/p/free-nfl-player-tracking-data-for-172-games-including-two-super-bowls",
+      "https://archive.org/details/american-football-player-tracking-data",
+      "https://archive.org/metadata/american-football-player-tracking-data",
+    ],
+    unlock_condition:
+      "Verify uploader provenance and legal distribution rights (Archive.org metadata shows licenseurl=NONE_STATED) with counsel before any automated download, storage, or commercial model training.",
+    vendor_contact: null,
+    notes:
+      "X PM 2026-11-22 discovery (@neilmjohnson). Archive.org metadata lists 169 .7z tracking files spanning 2021-09-23 through Super Bowl LVIII (2024-02-11) with licenseurl=NONE_STATED. Fail-closed research/learn-only posture: index metadata only; no bulk download or commercial ingestion.",
+  },
 
   // ── Manual research only ─────────────────────────────────────────────────────
   {
@@ -896,6 +931,40 @@ export const SOURCE_RIGHTS_REGISTRY: readonly SourceRightsEntry[] = [
       "to the public show and manually logs short factual claims (pundit, claim, date) " +
       "into Airwave intake. No recordings, no transcripts, no automated capture until " +
       "the unlock condition is met.",
+  },
+  {
+    source_id: "gameonpaper-nfl",
+    source_name: "Game on Paper NFL (EPA / Success / PGWE Dashboard)",
+    source_url: "https://gameonpaper.com/nfl",
+    terms_url: null,
+    robots_url: null,
+    jurisdiction: "US",
+    source_type: "sports_scores_aggregator",
+    status: "manual_research_only",
+    automation_allowed: false,
+    public_logged_off_allowed: true,
+    commercial_display_allowed: false,
+    storage_allowed: false,
+    derived_analytics_allowed: false,
+    model_training_allowed: false,
+    attribution_required: true,
+    attribution_text: "Game on Paper (gameonpaper.com/nfl)",
+    personal_data_risk: "none",
+    copyright_expression_risk: "medium",
+    database_right_risk: "low",
+    technical_controls_detected: false,
+    cease_and_desist_received: false,
+    reviewed_at: "2026-11-23",
+    reviewed_by: "internal",
+    evidence_urls: [
+      "https://gameonpaper.com/nfl",
+      "https://github.com/saiemgilani/game-on-paper-app",
+    ],
+    unlock_condition:
+      "Confirm open-source MIT/Apache repository license and upstream ESPN/nflverse attribution terms before automated scraping or derivative display.",
+    vendor_contact: null,
+    notes:
+      "X PM 2026-11-22 discovery (@gameonpaper). Verified live HTTP 200 on gameonpaper.com/nfl and individual NFL game boxes (e.g. TEN@DAL 401873073, BAL@CAR 401873068). Used strictly as a manual research and independent EPA/success/PGWE cross-check mirror.",
   },
 
   // ── Excluded ─────────────────────────────────────────────────────────────────

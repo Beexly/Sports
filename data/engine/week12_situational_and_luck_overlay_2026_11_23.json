@@ -1,0 +1,568 @@
+{
+  "schema": "gse_week12_situational_and_luck_overlay_v1",
+  "generated_at_utc": "2026-11-23T15:50:41Z",
+  "source_pbp": "data/nflverse/pbp_2026_w1_w11.parquet",
+  "neilball_172_tracking_status": {
+    "matched_games": 172,
+    "playoff_games": 32,
+    "rights_posture": "RESEARCH_LEARN_ONLY_UNCLEARED",
+    "cleared": false
+  },
+  "provenance_checks": {
+    "claimed_mcp_adapter_repo": {
+      "url": "https://github.com/anthropics/mcp-adapter",
+      "http_status": 404
+    },
+    "anthropic_code_exec_mcp_post": {
+      "url": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+      "http_status": 200
+    },
+    "game_on_paper_nfl": {
+      "url": "https://gameonpaper.com/nfl",
+      "http_status": 200
+    },
+    "nfl_what_if": {
+      "url": "https://nfl-what-if.mrcaseb.com",
+      "http_status": 200
+    }
+  },
+  "ig_pm_five_repos_verified": [
+    {
+      "full_name": "GoogleChrome/modern-web-guidance-src",
+      "html_url": "https://github.com/GoogleChrome/modern-web-guidance-src",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-23T15:43:18Z",
+      "stargazers_count": 10444
+    },
+    {
+      "full_name": "alibaba/open-code-review",
+      "html_url": "https://github.com/alibaba/open-code-review",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-23T03:49:55Z",
+      "stargazers_count": 55619
+    },
+    {
+      "full_name": "backnotprop/plannotator",
+      "html_url": "https://github.com/backnotprop/plannotator",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-23T15:41:59Z",
+      "stargazers_count": 14614
+    },
+    {
+      "full_name": "google-labs-code/stitch-skills",
+      "html_url": "https://github.com/google-labs-code/stitch-skills",
+      "license": "Apache-2.0",
+      "pushed_at": "2026-11-20T18:08:01Z",
+      "stargazers_count": 12159
+    },
+    {
+      "full_name": "mvanhorn/last30days-skill",
+      "html_url": "https://github.com/mvanhorn/last30days-skill",
+      "license": "MIT",
+      "pushed_at": "2026-11-23T01:00:01Z",
+      "stargazers_count": 73235
+    }
+  ],
+  "dak_prescott_and_cowboys_ol_verified": {
+    "dak_ten_dal_2026_w11": {
+      "dropbacks": 37,
+      "qb_epa_per_play": 0.6639,
+      "epa_per_dropback": 0.6639,
+      "matches_sfdata_0_66_claim": true
+    },
+    "dak_best_since_2022_check": {
+      "games_evaluated_2023_to_2026_w11": 53,
+      "top_5_games_since_2023": [
+        {
+          "season": 2026,
+          "week": 11,
+          "qb_plays_est": 37,
+          "qb_epa_per_play_est": 0.6639,
+          "source": "pbp_2026_w1_w11"
+        },
+        {
+          "season": 2023,
+          "week": 10,
+          "qb_plays_est": 37,
+          "qb_epa_per_play_est": 0.589,
+          "source": "player_stats_weekly_archive"
+        },
+        {
+          "season": 2023,
+          "week": 12,
+          "qb_plays_est": 33,
+          "qb_epa_per_play_est": 0.5784,
+          "source": "player_stats_weekly_archive"
+        },
+        {
+          "season": 2025,
+          "week": 4,
+          "qb_plays_est": 42,
+          "qb_epa_per_play_est": 0.5683,
+          "source": "stats_player_week_2025"
+        },
+        {
+          "season": 2025,
+          "week": 6,
+          "qb_plays_est": 36,
+          "qb_epa_per_play_est": 0.4711,
+          "source": "stats_player_week_2025"
+        }
+      ],
+      "is_w11_ten_dal_best_since_2022": true
+    },
+    "yim0e_2026_qb_sign_flip_correction": {
+      "dak_prescott": {
+        "entity": "D.Prescott",
+        "n_windows": 11,
+        "mean_value": 0.2322,
+        "raw_max": 0.6639,
+        "null_expected_max": 0.5141,
+        "selection_adjusted_excess": 0.1498,
+        "p_true_rank_1": 0.185,
+        "adjusted_rank": 1
+      },
+      "top_5_adjusted_qbs_2026": [
+        {
+          "entity": "D.Prescott",
+          "n_windows": 11,
+          "mean_value": 0.2322,
+          "raw_max": 0.6639,
+          "null_expected_max": 0.5141,
+          "selection_adjusted_excess": 0.1498,
+          "p_true_rank_1": 0.185,
+          "adjusted_rank": 1
+        },
+        {
+          "entity": "J.Love",
+          "n_windows": 10,
+          "mean_value": 0.1444,
+          "raw_max": 0.6415,
+          "null_expected_max": 0.502,
+          "selection_adjusted_excess": 0.1395,
+          "p_true_rank_1": 0.116,
+          "adjusted_rank": 2
+        },
+        {
+          "entity": "K.Cousins",
+          "n_windows": 11,
+          "mean_value": 0.1364,
+          "raw_max": 0.5261,
+          "null_expected_max": 0.3947,
+          "selection_adjusted_excess": 0.1314,
+          "p_true_rank_1": 0.08,
+          "adjusted_rank": 3
+        },
+        {
+          "entity": "B.Purdy",
+          "n_windows": 10,
+          "mean_value": 0.3912,
+          "raw_max": 0.8954,
+          "null_expected_max": 0.7726,
+          "selection_adjusted_excess": 0.1228,
+          "p_true_rank_1": 0.072,
+          "adjusted_rank": 4
+        },
+        {
+          "entity": "D.Lock",
+          "n_windows": 4,
+          "mean_value": 0.3372,
+          "raw_max": 0.4956,
+          "null_expected_max": 0.3759,
+          "selection_adjusted_excess": 0.1197,
+          "p_true_rank_1": 0.079,
+          "adjusted_rank": 5
+        }
+      ]
+    },
+    "cowboys_ol_ten_dal_2026_w11": {
+      "game_id": "2026_11_TEN_DAL",
+      "posteam": "DAL",
+      "dropbacks": 37,
+      "sacks_allowed": 0,
+      "sack_rate_allowed": 0.0,
+      "qb_hit_rate_allowed": 0.027,
+      "rushes": 29,
+      "rush_epa_per_att": 0.2447,
+      "rush_success_rate": 0.5517,
+      "stuff_rate_allowed": 0.0345,
+      "composite_ol_score": 1.2088,
+      "rank_out_of_all_2026_team_games": 3,
+      "total_2026_team_games_ranked": 322,
+      "percentile": 99.4
+    }
+  },
+  "week11_deserve_to_win_verification": [
+    {
+      "game_id": "2026_11_BAL_CAR",
+      "away": "BAL",
+      "home": "CAR",
+      "away_score": 33,
+      "home_score": 35,
+      "gse_dtw_away": 0.4328,
+      "gse_dtw_home": 0.5672,
+      "no_to_dtw_away": 0.6028,
+      "no_to_dtw_home": 0.3972,
+      "home_luck_residual": 0.6028,
+      "away_net_epa_sum": 2.26,
+      "home_net_epa_sum": 4.25,
+      "away_no_turnover_epa_sum": 11.41,
+      "home_no_turnover_epa_sum": 8.42,
+      "nfl_simulator_claimed_dtw_away": 0.6,
+      "nfl_simulator_claimed_dtw_home": 0.4,
+      "abs_diff_vs_no_to_dtw": 0.0028
+    },
+    {
+      "game_id": "2026_11_JAX_NYG",
+      "away": "JAX",
+      "home": "NYG",
+      "away_score": 18,
+      "home_score": 23,
+      "gse_dtw_away": 0.528,
+      "gse_dtw_home": 0.472,
+      "no_to_dtw_away": 0.5594,
+      "no_to_dtw_home": 0.4406,
+      "home_luck_residual": 0.5594,
+      "away_net_epa_sum": -7.45,
+      "home_net_epa_sum": -8.5,
+      "away_no_turnover_epa_sum": -0.79,
+      "home_no_turnover_epa_sum": -2.39,
+      "nfl_simulator_claimed_dtw_away": null,
+      "nfl_simulator_claimed_dtw_home": null,
+      "abs_diff_vs_no_to_dtw": null
+    },
+    {
+      "game_id": "2026_11_LV_DEN",
+      "away": "LV",
+      "home": "DEN",
+      "away_score": 24,
+      "home_score": 38,
+      "gse_dtw_away": 0.3235,
+      "gse_dtw_home": 0.6765,
+      "no_to_dtw_away": 0.4915,
+      "no_to_dtw_home": 0.5085,
+      "home_luck_residual": 0.4915,
+      "away_net_epa_sum": -1.46,
+      "home_net_epa_sum": 4.74,
+      "away_no_turnover_epa_sum": 4.97,
+      "home_no_turnover_epa_sum": 5.05,
+      "nfl_simulator_claimed_dtw_away": null,
+      "nfl_simulator_claimed_dtw_home": null,
+      "abs_diff_vs_no_to_dtw": null
+    },
+    {
+      "game_id": "2026_11_PIT_PHI",
+      "away": "PIT",
+      "home": "PHI",
+      "away_score": 16,
+      "home_score": 19,
+      "gse_dtw_away": 0.4327,
+      "gse_dtw_home": 0.5673,
+      "no_to_dtw_away": 0.4419,
+      "no_to_dtw_home": 0.5581,
+      "home_luck_residual": 0.4419,
+      "away_net_epa_sum": -8.75,
+      "home_net_epa_sum": -7.22,
+      "away_no_turnover_epa_sum": -8.75,
+      "home_no_turnover_epa_sum": -7.22,
+      "nfl_simulator_claimed_dtw_away": 0.46,
+      "nfl_simulator_claimed_dtw_home": 0.54,
+      "abs_diff_vs_no_to_dtw": 0.0181
+    },
+    {
+      "game_id": "2026_11_NO_CHI",
+      "away": "NO",
+      "home": "CHI",
+      "away_score": 13,
+      "home_score": 21,
+      "gse_dtw_away": 0.3796,
+      "gse_dtw_home": 0.6204,
+      "no_to_dtw_away": 0.3463,
+      "no_to_dtw_home": 0.6537,
+      "home_luck_residual": 0.3463,
+      "away_net_epa_sum": -9.49,
+      "home_net_epa_sum": -5.48,
+      "away_no_turnover_epa_sum": -2.87,
+      "home_no_turnover_epa_sum": 1.63,
+      "nfl_simulator_claimed_dtw_away": 0.24,
+      "nfl_simulator_claimed_dtw_home": 0.76,
+      "abs_diff_vs_no_to_dtw": 0.1063
+    },
+    {
+      "game_id": "2026_11_NYJ_LAC",
+      "away": "NYJ",
+      "home": "LAC",
+      "away_score": 27,
+      "home_score": 24,
+      "gse_dtw_away": 0.7461,
+      "gse_dtw_home": 0.2539,
+      "no_to_dtw_away": 0.7358,
+      "no_to_dtw_home": 0.2642,
+      "home_luck_residual": -0.2642,
+      "away_net_epa_sum": 13.39,
+      "home_net_epa_sum": 6.9,
+      "away_no_turnover_epa_sum": 13.39,
+      "home_no_turnover_epa_sum": 6.9,
+      "nfl_simulator_claimed_dtw_away": null,
+      "nfl_simulator_claimed_dtw_home": null,
+      "abs_diff_vs_no_to_dtw": null
+    },
+    {
+      "game_id": "2026_11_TB_DET",
+      "away": "TB",
+      "home": "DET",
+      "away_score": 21,
+      "home_score": 31,
+      "gse_dtw_away": 0.1364,
+      "gse_dtw_home": 0.8636,
+      "no_to_dtw_away": 0.1438,
+      "no_to_dtw_home": 0.8562,
+      "home_luck_residual": 0.1438,
+      "away_net_epa_sum": 3.78,
+      "home_net_epa_sum": 15.64,
+      "away_no_turnover_epa_sum": 3.78,
+      "home_no_turnover_epa_sum": 15.64,
+      "nfl_simulator_claimed_dtw_away": 0.06,
+      "nfl_simulator_claimed_dtw_home": 0.94,
+      "abs_diff_vs_no_to_dtw": 0.0838
+    },
+    {
+      "game_id": "2026_11_MIN_SF",
+      "away": "MIN",
+      "home": "SF",
+      "away_score": 10,
+      "home_score": 35,
+      "gse_dtw_away": 0.0192,
+      "gse_dtw_home": 0.9808,
+      "no_to_dtw_away": 0.0739,
+      "no_to_dtw_home": 0.9261,
+      "home_luck_residual": 0.0739,
+      "away_net_epa_sum": -7.5,
+      "home_net_epa_sum": 16.58,
+      "away_no_turnover_epa_sum": 2.32,
+      "home_no_turnover_epa_sum": 16.58,
+      "nfl_simulator_claimed_dtw_away": null,
+      "nfl_simulator_claimed_dtw_home": null,
+      "abs_diff_vs_no_to_dtw": null
+    },
+    {
+      "game_id": "2026_11_TEN_DAL",
+      "away": "TEN",
+      "home": "DAL",
+      "away_score": 30,
+      "home_score": 51,
+      "gse_dtw_away": 0.0326,
+      "gse_dtw_home": 0.9674,
+      "no_to_dtw_away": 0.0649,
+      "no_to_dtw_home": 0.9351,
+      "home_luck_residual": 0.0649,
+      "away_net_epa_sum": 2.47,
+      "home_net_epa_sum": 27.52,
+      "away_no_turnover_epa_sum": 10.02,
+      "home_no_turnover_epa_sum": 27.52,
+      "nfl_simulator_claimed_dtw_away": 0.02,
+      "nfl_simulator_claimed_dtw_home": 0.98,
+      "abs_diff_vs_no_to_dtw": 0.0449
+    },
+    {
+      "game_id": "2026_11_IND_HOU",
+      "away": "IND",
+      "home": "HOU",
+      "away_score": 3,
+      "home_score": 26,
+      "gse_dtw_away": 0.0389,
+      "gse_dtw_home": 0.9611,
+      "no_to_dtw_away": 0.0275,
+      "no_to_dtw_home": 0.9725,
+      "home_luck_residual": 0.0275,
+      "away_net_epa_sum": -14.95,
+      "home_net_epa_sum": 4.06,
+      "away_no_turnover_epa_sum": -14.16,
+      "home_no_turnover_epa_sum": 6.58,
+      "nfl_simulator_claimed_dtw_away": null,
+      "nfl_simulator_claimed_dtw_home": null,
+      "abs_diff_vs_no_to_dtw": null
+    },
+    {
+      "game_id": "2026_11_MIA_BUF",
+      "away": "MIA",
+      "home": "BUF",
+      "away_score": 9,
+      "home_score": 26,
+      "gse_dtw_away": 0.063,
+      "gse_dtw_home": 0.937,
+      "no_to_dtw_away": 0.0155,
+      "no_to_dtw_home": 0.9845,
+      "home_luck_residual": 0.0155,
+      "away_net_epa_sum": -14.43,
+      "home_net_epa_sum": 3.07,
+      "away_no_turnover_epa_sum": -13.47,
+      "home_no_turnover_epa_sum": 8.8,
+      "nfl_simulator_claimed_dtw_away": 0.06,
+      "nfl_simulator_claimed_dtw_home": 0.94,
+      "abs_diff_vs_no_to_dtw": 0.0445
+    },
+    {
+      "game_id": "2026_11_ARI_KC",
+      "away": "ARI",
+      "home": "KC",
+      "away_score": 7,
+      "home_score": 34,
+      "gse_dtw_away": 0.0044,
+      "gse_dtw_home": 0.9956,
+      "no_to_dtw_away": 0.0035,
+      "no_to_dtw_home": 0.9965,
+      "home_luck_residual": 0.0035,
+      "away_net_epa_sum": -6.92,
+      "home_net_epa_sum": 18.13,
+      "away_no_turnover_epa_sum": -6.92,
+      "home_no_turnover_epa_sum": 18.13,
+      "nfl_simulator_claimed_dtw_away": 0.05,
+      "nfl_simulator_claimed_dtw_home": 0.95,
+      "abs_diff_vs_no_to_dtw": 0.0465
+    }
+  ],
+  "lv_den_sumer_and_cross_dog_verified": {
+    "lv_den_game_on_paper_check": {
+      "DEN": {
+        "off_epa_per_play": 0.0697,
+        "off_total_epa": 4.74,
+        "off_success_rate": 0.4853,
+        "off_epa_per_dropback": 0.0837,
+        "off_epa_per_rush": 0.0364,
+        "off_explosive_rate": 0.0882,
+        "def_run_stuff_rate": 0.125,
+        "def_havoc_rate_proxy": 0.2121
+      },
+      "LV": {
+        "off_epa_per_play": -0.0221,
+        "off_total_epa": -1.46,
+        "off_success_rate": 0.3333,
+        "off_epa_per_dropback": 0.0064,
+        "off_epa_per_rush": -0.0035,
+        "off_explosive_rate": 0.0606,
+        "def_run_stuff_rate": 0.1562,
+        "def_havoc_rate_proxy": 0.1029
+      }
+    },
+    "sumersports_jonah_coleman": {
+      "carries": 24,
+      "rush_yards": 111,
+      "rush_tds": 3,
+      "epa_per_carry": 0.196,
+      "success_rate": 0.6667
+    },
+    "sumersports_purdy_min_sf_full_game": {
+      "dropbacks": 27,
+      "pass_att": 27,
+      "completions": 21,
+      "passing_yards": 255,
+      "passing_tds": 3,
+      "interceptions": 0,
+      "sacks_taken": 1,
+      "epa_per_dropback": 0.6438
+    },
+    "mnf_cin_was_cross_dog_matchup_context": {
+      "source_article": "https://www.matchquarters.com/p/commanders-cross-dog-blitz-spread-sets",
+      "was_dc_scheme": "Daronte Jones (ex-Flores MIN Passing Game Coordinator; Cross-Dog A-gap double-ILB utility pressure, ~20% lower blitz rate than MIN)",
+      "was_def_sack_rate_2026_w1_11": 0.0483,
+      "was_def_qb_hit_rate_2026_w1_11": 0.1367,
+      "was_def_epa_per_dropback_allowed": 0.0735,
+      "cin_off_sack_rate_allowed_2026_w1_11": 0.0437,
+      "cin_off_qb_hit_rate_allowed": 0.1639
+    }
+  },
+  "week12_game_flags": {
+    "2026_12_CIN_WAS_MNF_NOV23": {
+      "note": "Commanders Cross-Dog A-gap double-ILB utility pressure (Daronte Jones / Flores tree, ~20% lower blitz rate than MIN). Keep high pass-protection/checkdown awareness on Burrow/Brown.",
+      "metrics": {
+        "source_article": "https://www.matchquarters.com/p/commanders-cross-dog-blitz-spread-sets",
+        "was_dc_scheme": "Daronte Jones (ex-Flores MIN Passing Game Coordinator; Cross-Dog A-gap double-ILB utility pressure, ~20% lower blitz rate than MIN)",
+        "was_def_sack_rate_2026_w1_11": 0.0483,
+        "was_def_qb_hit_rate_2026_w1_11": 0.1367,
+        "was_def_epa_per_dropback_allowed": 0.0735,
+        "cin_off_sack_rate_allowed_2026_w1_11": 0.0437,
+        "cin_off_qb_hit_rate_allowed": 0.1639
+      }
+    },
+    "2026_12_PHI_DAL": {
+      "flag": "DAL_WEEK11_OL_AND_DAK_EXTREMUM_VERIFIED_WITH_YIM0E_SHRINK",
+      "summary": "Dak posted 0.6639 EPA/play on 37 dropbacks vs TEN (#3/322 OL composite score, 0 sacks); @yim0e sign-flip selection correction caps extremum hype (p_true_rank_1=0.185)."
+    },
+    "2026_12_DEN_PIT": {
+      "flag": "DEN_JONAH_COLEMAN_WORKHORSE_AND_LOW_EXPLOSIVE_CAUTION",
+      "summary": "Jonah Coleman logged 24 car / 111 yds / 3 TDs (+0.196 EPA/att, 66.7% succ), while DEN offensive explosive rate was 8.8%."
+    },
+    "2026_12_BAL_HOU": {
+      "flag": "BAL_POSITIVE_LUCK_REGRESSION_CANDIDATE",
+      "w11_bal_car": {
+        "game_id": "2026_11_BAL_CAR",
+        "away": "BAL",
+        "home": "CAR",
+        "away_score": 33,
+        "home_score": 35,
+        "gse_dtw_away": 0.4328,
+        "gse_dtw_home": 0.5672,
+        "no_to_dtw_away": 0.6028,
+        "no_to_dtw_home": 0.3972,
+        "home_luck_residual": 0.6028,
+        "away_net_epa_sum": 2.26,
+        "home_net_epa_sum": 4.25,
+        "away_no_turnover_epa_sum": 11.41,
+        "home_no_turnover_epa_sum": 8.42,
+        "nfl_simulator_claimed_dtw_away": 0.6,
+        "nfl_simulator_claimed_dtw_home": 0.4,
+        "abs_diff_vs_no_to_dtw": 0.0028
+      }
+    },
+    "2026_12_CAR_TB": {
+      "flag": "CAR_FADE_THE_LUCK_REGRESSION_CANDIDATE",
+      "w11_bal_car": {
+        "game_id": "2026_11_BAL_CAR",
+        "away": "BAL",
+        "home": "CAR",
+        "away_score": 33,
+        "home_score": 35,
+        "gse_dtw_away": 0.4328,
+        "gse_dtw_home": 0.5672,
+        "no_to_dtw_away": 0.6028,
+        "no_to_dtw_home": 0.3972,
+        "home_luck_residual": 0.6028,
+        "away_net_epa_sum": 2.26,
+        "home_net_epa_sum": 4.25,
+        "away_no_turnover_epa_sum": 11.41,
+        "home_no_turnover_epa_sum": 8.42,
+        "nfl_simulator_claimed_dtw_away": 0.6,
+        "nfl_simulator_claimed_dtw_home": 0.4,
+        "abs_diff_vs_no_to_dtw": 0.0028
+      }
+    },
+    "2026_12_NE_LAC": {
+      "flag": "JUSTIN_HERBERT_CONCUSSION_PROTOCOL_MONITOR",
+      "herbert_injury_check": {
+        "player": "Justin Herbert",
+        "team": "LAC",
+        "status": "Questionable",
+        "date_utc": "2026-11-23T00:32Z",
+        "injury_type": "Concussion",
+        "return_date_target": "2026-11-29",
+        "short_comment": "Herbert entered the concussion protocol after Sunday's 27-24 loss to the Jets, Noah Furtado of The Athletic reports.",
+        "week12_action": "CONCUSSION_PROTOCOL_MONITOR_BLOCK_LAC_PASSING_UNTIL_CLEARED",
+        "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries"
+      }
+    }
+  },
+  "draft_order_tank_watch_w11_snapshot": {
+    "source": "@StickToTheModel X PM F9 (2026-11-22)",
+    "top_7_2027_round1_snapshot": [
+      "TEN",
+      "LAC",
+      "MIA",
+      "NYJ",
+      "NYJ",
+      "ARI",
+      "TB"
+    ],
+    "note": "December tanking/motivation asymmetry prior queued for Week 14 re-check."
+  }
+}
