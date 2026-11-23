@@ -5,6 +5,7 @@ WORKDIR /app
 COPY scripts/ops/gse_ev_pickem_scanner.py /app/scripts/ops/gse_ev_pickem_scanner.py
 COPY scripts/ops/gse_pregame_sniper_job.py /app/scripts/ops/gse_pregame_sniper_job.py
 COPY scripts/ops/gse_postgame_grader_job.py /app/scripts/ops/gse_postgame_grader_job.py
+COPY scripts/ops/gse_live_context_autosync.py /app/scripts/ops/gse_live_context_autosync.py
 COPY scripts/ops/generate_founder_scorecard.py /app/scripts/ops/generate_founder_scorecard.py
 COPY scripts/ops/gse_sniper_card.py /app/scripts/ops/gse_sniper_card.py
 COPY scripts/ops/verify_sniper_walkforward_2026.py /app/scripts/ops/verify_sniper_walkforward_2026.py

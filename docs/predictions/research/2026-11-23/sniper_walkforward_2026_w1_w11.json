@@ -13,33 +13,194 @@
     "concentration": 10.978,
     "max_concentration": 12.42
   },
-  "overall_brier_model": 0.24368,
+  "overall_brier_model": 0.23656,
   "overall_brier_close_baseline": 0.25,
-  "hmnn_2004_06963v3_elbo_brier": 0.24902,
-  "hmnn_2004_06963v3_mean_ci95_width": 0.4992,
+  "hmnn_2004_06963v3_elbo_brier": 0.23929,
+  "hmnn_2004_06963v3_mean_ci95_width": 0.5073,
   "environment_metrics": {
     "indoor_dome": {
       "games": 34,
-      "ece": 0.16657,
-      "brier_model": 0.20011,
+      "ece": 0.08177,
+      "brier_model": 0.18037,
       "brier_close_baseline": 0.25
     },
     "outdoor": {
       "games": 77,
-      "ece": 0.04042,
-      "brier_model": 0.26291,
+      "ece": 0.07483,
+      "brier_model": 0.26138,
       "brier_close_baseline": 0.25
     }
   },
   "sniper5_filtered": {
-    "bets_placed": 0,
-    "wins": 0,
-    "losses": 0,
-    "pushes": 0,
-    "win_rate": 0.0,
-    "net_units_at_minus_110": 0,
-    "roi": 0.0,
+    "bets_placed": 16,
+    "wins": 5,
+    "losses": 10,
+    "pushes": 1,
+    "win_rate": 0.3333,
+    "net_units_at_minus_110": -5.4545,
+    "roi": -0.3636,
     "walkforward_verified_positive": false,
-    "bets": []
+    "bets": [
+      {
+        "week": 5,
+        "game_id": "2026_05_BAL_ATL",
+        "selection": "ATL HOME",
+        "environment": "outdoor",
+        "p_mean": 0.612,
+        "p_low_90": 0.5939,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 5,
+        "game_id": "2026_05_PHI_JAX",
+        "selection": "JAX HOME",
+        "environment": "outdoor",
+        "p_mean": 0.6142,
+        "p_low_90": 0.5927,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 5,
+        "game_id": "2026_05_HOU_TEN",
+        "selection": "TEN HOME",
+        "environment": "outdoor",
+        "p_mean": 0.6081,
+        "p_low_90": 0.5911,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 5,
+        "game_id": "2026_05_CIN_MIA",
+        "selection": "MIA HOME",
+        "environment": "outdoor",
+        "p_mean": 0.598,
+        "p_low_90": 0.5808,
+        "result": "PUSH",
+        "units": 0.0
+      },
+      {
+        "week": 5,
+        "game_id": "2026_05_SF_SEA",
+        "selection": "SEA HOME",
+        "environment": "outdoor",
+        "p_mean": 0.5925,
+        "p_low_90": 0.5744,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 5,
+        "game_id": "2026_05_CLE_NYJ",
+        "selection": "NYJ HOME",
+        "environment": "outdoor",
+        "p_mean": 0.5901,
+        "p_low_90": 0.5743,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 5,
+        "game_id": "2026_05_LV_NE",
+        "selection": "NE HOME",
+        "environment": "outdoor",
+        "p_mean": 0.5878,
+        "p_low_90": 0.5694,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 5,
+        "game_id": "2026_05_IND_PIT",
+        "selection": "PIT HOME",
+        "environment": "outdoor",
+        "p_mean": 0.5858,
+        "p_low_90": 0.567,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 6,
+        "game_id": "2026_06_NO_NYG",
+        "selection": "NYG HOME",
+        "environment": "outdoor",
+        "p_mean": 0.5833,
+        "p_low_90": 0.5652,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 6,
+        "game_id": "2026_06_LAC_KC",
+        "selection": "KC HOME",
+        "environment": "outdoor",
+        "p_mean": 0.5778,
+        "p_low_90": 0.5624,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 6,
+        "game_id": "2026_06_WAS_SF",
+        "selection": "SF HOME",
+        "environment": "outdoor",
+        "p_mean": 0.5834,
+        "p_low_90": 0.5611,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 6,
+        "game_id": "2026_06_PIT_TB",
+        "selection": "TB HOME",
+        "environment": "outdoor",
+        "p_mean": 0.5762,
+        "p_low_90": 0.5608,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 6,
+        "game_id": "2026_06_TEN_IND",
+        "selection": "IND HOME",
+        "environment": "outdoor",
+        "p_mean": 0.5771,
+        "p_low_90": 0.5606,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 6,
+        "game_id": "2026_06_NYJ_NE",
+        "selection": "NE HOME",
+        "environment": "outdoor",
+        "p_mean": 0.5781,
+        "p_low_90": 0.5603,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 6,
+        "game_id": "2026_06_HOU_JAX",
+        "selection": "JAX HOME",
+        "environment": "outdoor",
+        "p_mean": 0.5746,
+        "p_low_90": 0.56,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 6,
+        "game_id": "2026_06_SEA_DEN",
+        "selection": "DEN HOME",
+        "environment": "outdoor",
+        "p_mean": 0.5751,
+        "p_low_90": 0.56,
+        "result": "WIN",
+        "units": 0.9091
+      }
+    ]
   }
 }

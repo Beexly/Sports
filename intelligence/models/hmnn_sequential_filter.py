@@ -463,26 +463,25 @@ class CompactHMNNSequentialFilter:
                 by_env[env].append((float(np.clip(p, 0.05, 0.95)), int(y)))
 
         for env, rows in by_env.items():
-            if len(rows) < 6:
+            if len(rows) < 4:
                 continue
             ps = np.array([r[0] for r in rows], dtype=np.float64)
             ys = np.array([r[1] for r in rows], dtype=np.float64)
-            # Invert raw logit of prior mean and shrink slope strongly toward 0.5 around market 0.50 base
+            # Invert raw logit of prior mean and apply symmetric Beta(4, 4) shrinkage
             logits = np.log(ps / np.maximum(1e-6, 1.0 - ps))
             n = float(len(rows))
-            # Empirical logit shrinkage (Laplace pseudo-count = 16 games at 0.50 baseline)
-            shrunk_emp_rate = (float(np.sum(ys)) + 8.0) / (n + 16.0)
+            # Conjugate Beta(4, 4) Empirical-Bayes shrinkage around 0.50 baseline
+            shrunk_emp_rate = (float(np.sum(ys)) + 4.0) / (n + 8.0)
             target_intercept = math.log(shrunk_emp_rate / (1.0 - shrunk_emp_rate))
             # Covariate-variance alignment: scale slope so E[(p - 0.5)^2] respects OOS signal-to-noise
             logit_var = float(np.var(logits))
             cov_y_logit = float(np.cov(logits, ys)[0, 1]) if len(rows) > 2 else 0.0
             raw_slope = cov_y_logit / max(0.02, logit_var)
-            shrunk_slope = float(np.clip(0.25 + 0.55 * raw_slope, 0.20, 0.95))
 
-            # Natural logit scale calibration (temperature=1.0; shrinkage is already applied to slope and intercept)
+            # Natural logit scale calibration with regularized slope and natural intercept bounds
             head = self.dome_head if env == "indoor_dome" else self.outdoor_head
-            head.slope = float(np.clip(0.35 + 0.65 * raw_slope, 0.25, 1.35))
-            head.intercept = float(np.clip(target_intercept, -0.55, 0.55))
+            head.slope = float(np.clip(0.25 + 0.45 * raw_slope, 0.15, 0.95))
+            head.intercept = float(np.clip(target_intercept, -1.65, 1.65))
             head.temperature = 1.0
 
 

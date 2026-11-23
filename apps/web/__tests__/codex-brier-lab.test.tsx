@@ -24,9 +24,12 @@ beforeAll(() => {
   });
 });
 
+import CodexHubPage from "@/app/codex/page";
 import CodexEpisodeOnePage from "@/app/codex/01/page";
+import CodexEpisodeTwoPage from "@/app/codex/02/page";
+import CodexEpisodeThreePage from "@/app/codex/03/page";
 
-describe("/codex/01 Nova Brier Bluff Tax Lab", () => {
+describe("/codex/* Interactive Nova Math Codex Labs", () => {
   it("renders Brier score equation, coin-flip 0.2500 benchmark, and simulates 95 max-heat tout 0.3025", async () => {
     const { container, getByRole, getByText } = render(<CodexEpisodeOnePage />);
     await waitFor(() => {
@@ -41,5 +44,19 @@ describe("/codex/01 Nova Brier Bluff Tax Lab", () => {
       expect(container.textContent ?? "").toContain("0.3025");
       expect(container.textContent ?? "").toContain("Worse Than 0.2500 Coin Flip");
     });
+  });
+
+  it("renders /codex hub and interactive /codex/02 Sobol and /codex/03 Key-Number labs", async () => {
+    const hub = render(<CodexHubPage />);
+    expect(hub.container.textContent ?? "").toContain("Interactive Football Math Labs");
+    expect(hub.container.textContent ?? "").toContain("Codex #01");
+    expect(hub.container.textContent ?? "").toContain("Codex #02");
+    expect(hub.container.textContent ?? "").toContain("Codex #03");
+
+    const c2 = render(<CodexEpisodeTwoPage />);
+    expect(c2.container.textContent ?? "").toContain("Owen-Scrambled Sobol RQMC");
+
+    const c3 = render(<CodexEpisodeThreePage />);
+    expect(c3.container.textContent ?? "").toContain("Smooth Gaussian vs NFL 3 & 7 Lattice Tilting");
   });
 });

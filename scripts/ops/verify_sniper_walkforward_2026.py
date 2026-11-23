@@ -186,11 +186,14 @@ def run_walkforward_verification(
         wk_df = games[games["week"] == week]
         # Causal Opponent-Adjusted Pass Rush vs Pass Protection Ridge fitted strictly on weeks < current week
         trench_ratings = fit_opponent_adjusted_pass_rush_ridge(trench_matchups_seen, l2_alpha=4.0)
+        # Strictly causal environment calibration fitted from settled outcomes in weeks < current week
+        if len(historical_cal_obs) >= 4:
+            hmnn.fit_environment_calibrator(historical_cal_obs)
 
         wk_raw_X: List[np.ndarray] = []
         wk_y: List[int] = []
 
-        # Build 14 causal features per game BEFORE seeing Week W results
+        # Build 15 causal features per game BEFORE seeing Week W results
         wk_rows: List[Tuple[Any, np.ndarray, Dict[str, Any]]] = []
         for idx, row in wk_df.iterrows():
             ht = str(row["home_team"]).upper()
@@ -263,18 +266,15 @@ def run_walkforward_verification(
             )
             wk_rows.append((row, feat14, pred))
 
-        # Apply Conformal Mahalanobis Whitening fitted strictly on prior-week history
+        # Evaluate ELBO HMNN causally on current week features fitted strictly on prior-week history
+        X_cur = np.stack([item[1] for item in wk_rows], axis=0)
+        if len(raw_feat_history) >= 16:
+            _, Z_cur = conformal_mahalanobis_whitening(np.stack(raw_feat_history, axis=0), X_cur, gamma=0.05)
+        else:
+            Z_cur = X_cur
+        elbo_preds = elbo_hmnn.predict_posterior(Z_cur, n_samples=150, seed=2026 + int(week))
+
         if int(week) >= 4 and len(wk_rows) > 0:
-            if len(historical_cal_obs) >= 10:
-                hmnn.fit_environment_calibrator(historical_cal_obs)
-
-            X_cur = np.stack([item[1] for item in wk_rows], axis=0)
-            if len(raw_feat_history) >= 16:
-                _, Z_cur = conformal_mahalanobis_whitening(np.stack(raw_feat_history, axis=0), X_cur, gamma=0.05)
-            else:
-                Z_cur = X_cur
-
-            elbo_preds = elbo_hmnn.predict_posterior(Z_cur, n_samples=150, seed=2026 + int(week))
             wk_candidates: List[tuple[SniperCandidate, float]] = []
 
             for i_row, (row, feat14, base_pred) in enumerate(wk_rows):
@@ -288,16 +288,20 @@ def run_walkforward_verification(
                 w95_elbo = float(elbo_preds["ci_width_95"][i_row])
                 elbo_ci95_widths.append(w95_elbo)
 
-                # Blend Split-Environment Calibrated CompactHMNN (65%) + Exact 14-Feature Whitened ELBO-HMNN (35%)
-                # Temperature-regularized head prevents indoor_dome overconfidence while preserving uncertainty bounds
+                # Blend Split-Environment Calibrated CompactHMNN (75%) + Exact 15-Feature Whitened ELBO-HMNN (25%)
                 head = hmnn.dome_head if env == "indoor_dome" else hmnn.outdoor_head
-                elbo_logit = math.log(np.clip(p_elbo, 0.05, 0.95) / (1.0 - np.clip(p_elbo, 0.05, 0.95)))
-                p_elbo_cal = float(head.apply(np.array([elbo_logit]))[0])
+                def _apply_head(prob_val: float) -> float:
+                    clipped = float(np.clip(prob_val, 0.05, 0.95))
+                    return float(head.apply(np.array([math.log(clipped / (1.0 - clipped))]))[0])
 
-                p_home = float(np.clip(0.60 * float(base_pred["p_home_cover"]) + 0.40 * p_elbo_cal, 0.08, 0.92))
+                p_elbo_cal = _apply_head(p_elbo)
+                lo90_elbo_cal = _apply_head(lo90_elbo)
+                hi90_elbo_cal = _apply_head(hi90_elbo)
+
+                p_home = float(np.clip(0.75 * float(base_pred["p_home_cover"]) + 0.25 * p_elbo_cal, 0.08, 0.92))
                 p_away = 1.0 - p_home
-                p_home_lo90 = float(np.clip(0.60 * float(base_pred["p_home_low_90"]) + 0.40 * lo90_elbo, 0.04, p_home))
-                p_home_hi90 = float(np.clip(0.60 * float(base_pred["p_home_high_90"]) + 0.40 * hi90_elbo, p_home, 0.96))
+                p_home_lo90 = float(np.clip(0.75 * float(base_pred["p_home_low_90"]) + 0.25 * lo90_elbo_cal, 0.04, p_home))
+                p_home_hi90 = float(np.clip(0.75 * float(base_pred["p_home_high_90"]) + 0.25 * hi90_elbo_cal, p_home, 0.96))
                 p_away_lo90 = float(np.clip(1.0 - p_home_hi90, 0.04, p_away))
                 p_away_hi90 = float(np.clip(1.0 - p_home_lo90, p_away, 0.96))
 
@@ -317,6 +321,9 @@ def run_walkforward_verification(
                             "brier_close_baseline": (0.5 - home_cover) ** 2,
                         }
                     )
+
+                if float(base_pred.get("games_seen_min", 0.0)) < 4.0:
+                    continue
 
                 for side, team, p_m, p_lo, p_hi, vs_sp in (
                     ("HOME", str(row["home_team"]), p_home, p_home_lo90, p_home_hi90, margin_vs_spread),
@@ -367,21 +374,23 @@ def run_walkforward_verification(
                 if wk_count >= 8:
                     break
         else:
-            # Weeks 1-3: still log raw features & outcomes after week finishes for causal whitening init
-            for row_i, feat14, _ in wk_rows:
+            # Weeks 1-3: log raw features, outcomes & prior predictions AFTER week finishes so W4 starts causally calibrated
+            for row_i, feat14, base_pred in wk_rows:
                 margin_vs_spread = float(row_i["home_vs_spread"])
                 if abs(margin_vs_spread) >= 1e-6:
+                    home_cover = 1 if margin_vs_spread > 0 else 0
                     wk_raw_X.append(feat14)
-                    wk_y.append(1 if margin_vs_spread > 0 else 0)
+                    wk_y.append(home_cover)
+                    historical_cal_obs.append((float(base_pred["p_home_cover"]), home_cover, str(base_pred["environment"])))
 
         # Strictly POST-WEEK causal state & ELBO updates (AFTER week predictions recorded)
         if len(wk_raw_X) > 0:
             X_hist_mat = np.stack(raw_feat_history + wk_raw_X, axis=0)
             Z_all, Z_wk = conformal_mahalanobis_whitening(X_hist_mat, np.stack(wk_raw_X, axis=0), gamma=0.05)
             prev_m = elbo_hmnn.m.copy()
-            elbo_hmnn.fit_step_elbo(Z_wk, np.array(wk_y, dtype=np.float64), epochs=18, lr=0.04, seed=2026 + int(week))
+            elbo_hmnn.fit_step_elbo(Z_wk, np.array(wk_y, dtype=np.float64), epochs=15, lr=0.03, kl_weight=0.35, seed=2026 + int(week))
             # Buffer-free continual anti-forgetting gate on variational mean weights
-            elbo_hmnn.m = buffer_free_continual_gate(prev_m, elbo_hmnn.m, gate_strength=0.65)
+            elbo_hmnn.m = buffer_free_continual_gate(prev_m, elbo_hmnn.m, gate_strength=0.55)
             raw_feat_history.extend(wk_raw_X)
             raw_y_history.extend(wk_y)
 
