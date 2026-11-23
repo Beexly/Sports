@@ -860,3 +860,70 @@ sportsbook exclusion. Catch-up targets unrecovered, fourth
 straight run. Motif spot-verified: 75 lines, 16 keys in
 canonical order, 0 em/en dashes, headline items present.
 Running corpus total: 13,840 records.
+## 2026-11-23 X analytics AM delta
+
+File: delta-2026-11-23-x-analytics-am.jsonl (35,528 bytes, 29 records)
+Source: section-23.md (GSE advanced-metrics benchmark sweep,
+morning run); section landed on Sports main at 9f84102 with
+18 CSVs in docs/research/2026-11-23/full-tables/. 14 ID-keyed,
+15 slug-keyed, all verdicts INVENTORIED. 1 duplicate skipped:
+2124615172107190443 (@sfdata9ers Early-Window QB EPA/Play,
+Dak Prescott 0.66) already held as a dossier record in the
+2026-11-22 X PM delta. 16 records from "Genuinely new"
+(full QB EPA/Play table Weeks 1-11, GridironInfo_ recaps,
+SumerStar cards, Statyx postgame card), 11 new-cut records
+(QB-vs-blitz kernel set, pressure-control kernel, TTT YoY
+delta, Downs TPRR / Mahomes aDOT split), 1 endpoint record
+(jsonify.com weekly 2026 NFL dataset), 1 per-account metric
+(Tai Felton target share). Market boxes on the CIN vs WAS
+matchup card omitted under the zero-sportsbook-content rule;
+the 14 stat rows and CSV reference are carried in full.
+Motif spot-verified: 29 lines, 16 keys in canonical order,
+0 em/en dashes, headline items present.
+Running corpus total: 13,869 records.
+## 2026-11-23 Instagram For You AM delta
+
+File: delta-2026-11-23-ig-am.jsonl (74,272 bytes, 107 records)
+Source report: 2026-11-23-AM.md (Instagram For You discovery
+sweep, morning run). 139 feed positions (108 organic, 31 ads),
+107 NEW organic, 1 duplicate skipped by the sweep itself, 20
+posts fully dossiered, 87 inventoried-only, all with
+shortcodes (zero inventory loss). All 107 records ID-keyed,
+0 slug-keyed, 0 duplicates against 13,834 existing keys
+scanned. Standout: Linger (simplexai-labs/linger) dossier
+carries verified GitHub API figures (4,126 stars vs the post's
+stale 3.8k), the modified-Apache license trap, and PolyStrata
+as upstream sibling in provenance. Five-post NVIDIA/Jensen
+Huang claim cluster quarantined as UNVERIFIED (verdicts carry
+the parenthetical forms as printed). Inventoried-only items
+carry CONTEXT-ONLY per the landed convention. Motif
+spot-verified: 107 lines, 16 keys in canonical order,
+0 em/en dashes, headline items present.
+Running corpus total: 13,976 records.
+## 2026-11-23 X For You AM delta
+
+File: delta-2026-11-23-x-am.jsonl (69,140 bytes, 58 records)
+Source report: 2026-11-23-AM.md (X For You discovery sweep,
+morning run). Feed 101 rows (14 opened, 0 ads, 2 trading-bot
+skips); watchlist 119 returned (55 NEW + 64 SEEN, all 15
+accounts). 29 dossier records (20 dossiers, one record per
+post, multi-post dossiers split) plus 29 inventoried-only.
+All 58 records ID-keyed, 0 slug-keyed. 9 duplicates skipped,
+all already held in today's x-analytics AM delta (the
+analytics lane captured them first): the W1 Purdy extremum
+main post, W4 Carter/Coleman/Dak, and 5 GridironInfo_
+inventoried posts. Verdicts: TEST 7, LEARN-ONLY 20,
+CONTEXT-ONLY 2, INVENTORIED 29. Skipped: 87 NO-ID feed rows
+(raw inventory only; named as a loss in the report's gap
+audit), 2 trading-bot posts (hard exclusion), 1 health item
+(Colton McKivitz leg injury; its corroborating sfdata9ers RT
+is in the delta as an inventoried record with the health
+relationship stated). One transcription conflict flagged
+inside its record rather than propagated: W3 NYJ @ LAC, the
+post's own figures (NYJ 78% / LAC 22%) agree with the dossier
+header while the report body reverses the split. Provenance
+correction carried: MeMo (arXiv 2605.15156) is NUS-led, not
+the poster's claimed MIT paper. Motif spot-verified: 58
+lines, 16 keys in canonical order, 0 em/en dashes, headline
+items present.
+Running corpus total: 14,034 records.
