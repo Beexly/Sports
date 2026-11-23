@@ -113,6 +113,35 @@ export default function CalibrationProofRoomPage(): JSX.Element {
           auditability, separate from finished-release evaluation.
         </p>
 
+        {/* Model-Epoch Separation */}
+        <section className="mt-10 surface-card p-6 sm:p-8">
+          <h2 className="font-display text-2xl uppercase tracking-tight">
+            Model-Epoch Separation (Legacy v1 vs Causal Walk-Forward)
+          </h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-xl border border-mineral bg-eclipse/50 p-4">
+              <div className="font-mono text-xs uppercase tracking-wider text-ion-2">
+                Epoch 1 - Legacy Heuristic Development Log
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-ion-1">
+                Early-season picks settled before causal walk-forward and indoor-dome calibration
+                fixes were deployed. Preserved read-only on /record for auditability; never mixed
+                into active edge claims.
+              </p>
+            </div>
+            <div className="rounded-xl border border-mineral bg-eclipse/50 p-4">
+              <div className="font-mono text-xs uppercase tracking-wider text-verify">
+                Epoch 2 - Causal Walk-Forward &amp; Environment Split
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-ion-1">
+                Uses strictly causal opponent-adjusted trench, aerodynamic weather, short-week
+                recovery, and separate indoor/outdoor heads. Holds bottom-up Sniper cards in honest
+                PASS mode until out-of-sample thresholds clear.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Confidence distribution */}
         <section className="mt-12 surface-card p-6 sm:p-8">
           <h2 className="font-display text-2xl uppercase tracking-tight">
@@ -167,6 +196,9 @@ export default function CalibrationProofRoomPage(): JSX.Element {
             </Link>
             <Link href="/board" className="btn btn-ghost">
               Today&apos;s board
+            </Link>
+            <Link href="/codex/01" className="btn btn-ghost">
+              Codex #01: Brier Bluff Tax Lab
             </Link>
           </div>
         </section>

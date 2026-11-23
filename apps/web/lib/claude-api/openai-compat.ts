@@ -55,21 +55,27 @@ export async function callOpenAiCompatMessages(
     headers.Authorization = `Bearer ${request.apiKey.trim()}`;
   }
 
+  const isOpenRouter = url.includes("openrouter.ai");
+  const requestBody: Record<string, unknown> = {
+    model: request.model,
+    max_tokens: request.maxTokens,
+    temperature: request.temperature,
+    messages: [
+      { role: "system", content: request.system },
+      { role: "user", content: request.user },
+    ],
+  };
+  if (isOpenRouter) {
+    requestBody.provider = { data_collection: "deny" };
+  }
+
   const startedAt = Date.now();
   let response: Response;
   try {
     response = await fetchImpl(url, {
       method: "POST",
       headers,
-      body: JSON.stringify({
-        model: request.model,
-        max_tokens: request.maxTokens,
-        temperature: request.temperature,
-        messages: [
-          { role: "system", content: request.system },
-          { role: "user", content: request.user },
-        ],
-      }),
+      body: JSON.stringify(requestBody),
     });
   } catch (err) {
     const durationMs = Date.now() - startedAt;

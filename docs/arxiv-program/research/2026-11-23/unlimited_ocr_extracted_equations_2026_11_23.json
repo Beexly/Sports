@@ -1,0 +1,5406 @@
+{
+  "schema": "gse.unlimited_ocr2_corpus_sweep.v1",
+  "generated_utc": "2026-11-23T21:21:20.592848+00:00",
+  "pdfs_scanned": 90,
+  "errors_count": 0,
+  "total_equations_extracted": 593,
+  "matrix_registration": {
+    "total_equations": 9952,
+    "ocr2_registered": 77,
+    "citable_verified": 2428,
+    "computed": 5352,
+    "load_bearing": 7780
+  },
+  "documents": [
+    {
+      "file_name": "1908.02423v1.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\1908.02423v1.pdf",
+      "sha256_16": "50c8cda2158f6859",
+      "pages": 19,
+      "title": "ROUTE IDENTIFICATION IN THE NATIONAL FOOTBALL LEAGUE A PREPRINT Dani Chu  Department of Statistics & Actuarial Sciences ",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 2,
+          "equation_text": "degree P on t in[0, 1] by",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "tp(1  t)P  p, p = 0, . . . , P",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "p (t), t in[0, 1],",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "with control points theta0, . . . , thetaP . The output for a given input t, given the control points theta, are the coordinates of the",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "degree P, de ned by theta, which is a (P + 1)   2 matrix, and an additive Gaussian error term  i, a mi   2 matrix. The",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "yi = Titheta +  i",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "The regression matrix, Ti, has dimension mi   (P + 1) and is evaluated at tij, where tij in[0, 1].",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "with labels updated at each step. As such, we let z = (z1, . . . , zn) be the current label of a given route, such that",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 3,
+          "equation_text": "zi in{1, . . . , K}. Our assumption claims that there exists some correct set of labels z for our collection of routes.",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 3,
+          "equation_text": "given ti as f(yi|ti) = N(yi|Titheta, sigma2I). Now we can consider a mixture of K of these conditional distributions. Then",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "P(yi|Ti, thetak, sigma2",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "alphakN(yi|Tithetak, sigma2",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "2004.06963v3.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\2004.06963v3.pdf",
+      "sha256_16": "7723658b186fced2",
+      "pages": 26,
+      "title": "Hidden Markov Neural Networks Lorenzo Rimella ESOMAS, University of Torino and Collegio Carlo Alberto, Torino, IT Nick W",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 2,
+          "equation_text": "For a time horizon T inN, a Hidden Markov model (HMM) is a bivariate process composed",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "by an unobserved Markov chain (Wt)t=0,...,T , called the hidden process, and a collection of",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "observations (Dt)t=1,...,T , called the observed process, where the single observation at t is con-",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "is valued in D whose form is model specific (discrete, Rd with d inN, etc.). To describe the",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "and the emission distribution. We use lambda0( ) for the probability density function of W0 (initial",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "v inV can be thought of as a triplet (l, i, j) saying that the weight W v",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "l  1 = 0) in the layer l  1 with the hidden unit j in the layer l (which might be the output",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "p(Wt 1, Wt) =",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "Wt 1, Wt inRV .",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "t := CtP t 1,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "with a variational approximation qthetat belonging to a pre-specified class of distributions Q. The",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "approximate distribution qthetat is uniquely identified inside the class of distributions by a vector",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "2025-NFL-Record-and-Fact-Book.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\2025-NFL-Record-and-Fact-Book.pdf",
+      "sha256_16": "d2553d863326656b",
+      "pages": 842,
+      "title": "2025-NFL-Record-and-Fact-Book",
+      "primary_signal_family": 4,
+      "primary_category": "E",
+      "primary_cluster": "sequential_bayesian",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 24,
+          "equation_text": "Needs 28 touchdown passes to surpass Josh Allen (167)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 24,
+          "equation_text": "Needs 11 touchdown receptions to surpass Dez Bryant (56)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 24,
+          "equation_text": "Needs seven tackles for loss to surpass Von Miller (111)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 25,
+          "equation_text": "nine seasons, joining DeMarcus Ware (79), Reggie White (79)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 26,
+          "equation_text": "Smith (164), LaDainian Tomlinson (145), Marcus Allen (123)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 26,
+          "equation_text": "Needs one rushing touchdown to surpass Jim Brown (106)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 26,
+          "equation_text": "Needs two touchdowns to surpass Shaun Alexander (112)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 28,
+          "equation_text": "CEEDEE LAMB, Dallas, can surpass Jarvis Landry (564)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 28,
+          "equation_text": "Needs one touchdown pass to surpass Dan Marino (245)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 48,
+          "equation_text": "615,027 (2023)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 53,
+          "equation_text": "Bullock, Corey (1)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 53,
+          "equation_text": "Dalcourt, Darrian (1)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "2204.06240v3.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\2204.06240v3.pdf",
+      "sha256_16": "90654b18f04a2c19",
+      "pages": 18,
+      "title": "CowClip: Reducing CTR Prediction Model Training Time from 12 hours to 10 minutes on 1 GPU Zangwei Zheng1* Pengtai Xu1  X",
+      "primary_signal_family": 4,
+      "primary_category": "E",
+      "primary_cluster": "sequential_bayesian",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 3,
+          "equation_text": "i=1, where y in{0, 1} denotes whether the user",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "k inx) = count(idfj",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "In training the network, we use a batch size of b = |B|,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "regularization weight are denoted as   and lambda. The total num-",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "gradL(w, x) + lambda",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "wt+1 =     Opt(wt, gt).",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "rate   and L2-regularization weight lambda should be adjusted for",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "k inB) = 1  (1  P(idfj",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "k inx))b ~=0; while for the",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "k is infrequent . (1)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "bedding w. Denote the weight update as  w = wt  wt+1.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "Consider the expected update in a large batch B  = Ss",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "2309.09089v2.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\2309.09089v2.pdf",
+      "sha256_16": "fe8f788e3b443ebc",
+      "pages": 10,
+      "title": "ON THE GEOMETRY AND DYNAMICAL FORMULATION OF THE SINKHORN ALGORITHM FOR OPTIMAL TRANSPORT KLAS MODIN On the occasion of ",
+      "primary_signal_family": 4,
+      "primary_category": "E",
+      "primary_cluster": "sequential_bayesian",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 2,
+          "equation_text": "sf =  f  log",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "sg =  g  log",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "Here, rho0 and rho1 are two strictly positive and smooth densities with the same total",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "M. In the special case M = Rn then",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "sf =  f  g + log rho0  T (g),",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "sg =  g  f + log rho1  T (f),",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "T (f) := log",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "Let rho0 and rho1 be two atomic measures on M",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "where xi, yi inRn and the weights pi > 0 and qi > 0 fulfill P",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "change variables a(x, s) = exp(f(x, s)) and b(x, s) = exp(g(x, s)) then the integral",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "sa =  a log",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "sb =  b log",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "2309.15253.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\2309.15253.pdf",
+      "sha256_16": "f51c564b2295b08c",
+      "pages": 32,
+      "title": "Method and Validation for Optimal Lineup Creation for Daily Fantasy Football Using Machine Learning and Linear Programmi",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 7,
+      "equations": [
+        {
+          "page": 4,
+          "equation_text": "objective historical data - here, from the 2018 regular NFL season - and (2)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 9,
+          "equation_text": "layer and an output layer. The hidden layer uses sigmoid hidden neurons, and",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 11,
+          "equation_text": "nRB = 2, nWR = 3, nTE = 2,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 11,
+          "equation_text": "nRB = 2, nWR = 4, nTE = 1,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 11,
+          "equation_text": "nRB = 3, nWR = 3, nTE = 1.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 12,
+          "equation_text": "heteroscedastic t-test. The significance threshold was set a priori to alpha = 0.05.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 15,
+          "equation_text": "d = 0.49 to d = 1.08, indicating medium to large effect sizes every week that was",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "2309.15253v2.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\2309.15253v2.pdf",
+      "sha256_16": "f51c564b2295b08c",
+      "pages": 32,
+      "title": "Method and Validation for Optimal Lineup Creation for Daily Fantasy Football Using Machine Learning and Linear Programmi",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 7,
+      "equations": [
+        {
+          "page": 4,
+          "equation_text": "objective historical data - here, from the 2018 regular NFL season - and (2)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 9,
+          "equation_text": "layer and an output layer. The hidden layer uses sigmoid hidden neurons, and",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 11,
+          "equation_text": "nRB = 2, nWR = 3, nTE = 2,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 11,
+          "equation_text": "nRB = 2, nWR = 4, nTE = 1,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 11,
+          "equation_text": "nRB = 3, nWR = 3, nTE = 1.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 12,
+          "equation_text": "heteroscedastic t-test. The significance threshold was set a priori to alpha = 0.05.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 15,
+          "equation_text": "d = 0.49 to d = 1.08, indicating medium to large effect sizes every week that was",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "2406.19314v2.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\2406.19314v2.pdf",
+      "sha256_16": "38207db0331896e9",
+      "pages": 37,
+      "title": "Published as a conference paper at ICLR 2025 LIVEBENCH: A CHALLENGING, CONTAMINATION-LIMITED LLM BENCHMARK Colin White 1",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 9,
+      "equations": [
+        {
+          "page": 6,
+          "equation_text": "are private. We choose tasks to update based primarily on two factors: (1) the oldest tasks, and (2)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 24,
+          "equation_text": "How many complex numbers satisfy the equation z5 = z, where z is the conjugate of the",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 24,
+          "equation_text": "Real numbers x and y with x, y > 1 satisfy logx(yx) = logy(x4y) = 10. What is the",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 26,
+          "equation_text": "For example, a simple n = 2 version is as follows:  Ka says Yoland tells the truth. Yoland lies. Does",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 28,
+          "equation_text": "C inA as a function which maps row indices to strings; i.e., for 0 <=i < t, we have Ci : N  Sum ,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 28,
+          "equation_text": "C,  lj | (Ci, lj) inCTA",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 29,
+          "equation_text": "M(sigma, L) inL,  C inA, M(sigma, L) inCTA",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 29,
+          "equation_text": "retrieve sigma1       sigma5 column samples from C, with replacement, providing them as context for the LLM.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 29,
+          "equation_text": "ak = bl can be used to join the the tables in a way that matches with the provided ground-truth",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "2503.04638v3.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\2503.04638v3.pdf",
+      "sha256_16": "eecb78016dfa84fe",
+      "pages": 26,
+      "title": "No Forgetting Learning: Buffer-free Continual Learning Classification Mohammad Ali Vahedifar and Qi Zhang  DIGIT and Dep",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 2,
+          "equation_text": "We decompose the network into three components: the shared backbone thetas, the old task head thetat, and",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "the new task head thetat+1. Each component is either trained (T) or frozen (F), yielding 23 = 8 possible",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "Gradients from thetat+1 alter features needed by frozen thetat; directly causes forgetting.",
+          "signalFamilyIdx": 2,
+          "category": "B",
+          "cluster": "biomechanics_fatigue"
+        },
+        {
+          "page": 3,
+          "equation_text": "LoRA ( W=AB)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "Step 2 (#6) freezes the backbone and old head, training only the new head thetat+1. This initializes the",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "to produce the output and superscript i indexes the pipeline step. In Step 1, NN1(thetas, thetat) is trained on",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "dataset Dt = (Xt, Yt) for task Tt with ct classes in class set Ct, and Xt as the data samples and Yt",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "When a new task Tt+1 arrives with dataset Dt+1 = (Xt+1, Yt+1), the goal is to learn the combined",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "task Tt  Tt+1 over C = Ct  Ct+1 without revisiting Dt. To enable knowledge transfer, we compute",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "Ht = NN1 Xt+1; theta",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "In Step 2, we freeze theta",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "t and train only the new head thetat+1:",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "2505.02170v1.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\2505.02170v1.pdf",
+      "sha256_16": "9fc664d10a3637fe",
+      "pages": 18,
+      "title": "Data-Driven Team Selection in Fantasy Premier League Using Integer Programming and Predictive Modeling Approach Danial R",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 4,
+          "equation_text": "xj in{0, 1} for j = 1, 2, . . . , n: Binary decision variable, where xj = 1 if player j is selected and xj = 0",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "yj in{0, 1} for j = 1, 2, . . . , n: Binary decision variable, where yj = 1 if player j is selected as captain",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "and yj = 0 otherwise.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "j = 1, 2, . . . , n",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "k in{GK, DEF, MID, FWD}",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "t = 1, 2, . . . , 20",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "exceeded. Although decision-makers are free to define any budget below 100, in this study b = 83.5. The",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "Where x is the decision vector in a feasible set X, u inU represents the uncertain parameters within the",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "U = {c inRn : cj in[ cj  dj,  cj + dj]  j} ,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "Simple Average = 1",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "The weight i is assigned to the i-th point (pi), where i = 1, 2, . . . , N. The weights are, then, normalized",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "Weighted Average =",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "2512.24601v3.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\2512.24601v3.pdf",
+      "sha256_16": "8567362c22768d9b",
+      "pages": 43,
+      "title": "Recursive Language Models Alex L. Zhang MIT CSAIL altzhang@mit.edu Tim Kraska MIT CSAIL kraska@mit.edu Omar Khattab",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 1,
+          "equation_text": "Figure 1: A comparison of GPT-5 and a corresponding RLM(recursion depth=1) using GPT-5 on",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "arbitrary-length prompt string P inSum , an RLM interacts with a persistent external environment E",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "and returns a response string Y inSum (Figure 2). We would like effectively unbounded input tokens",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "state  InitREPL(prompt=P)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "RLM(model, depth=N), e.g. RLM(GPT-5, depth=2), and assume depth=1 if not stated otherwise.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "RLM (recursion depth=0)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "RLM (recursion depth=1)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "RLM (recursion depth=2)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "RLM (recursion depth=3)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "GPT-5-mini ingesting 6-11M input tokens is $1.50  $2.75, while RLM(GPT-5, depth=1) has an",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "the RLM(depth=1) with GPT-5 and Qwen3-Coder outperform the base model by 28.4% and 33.3%",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "of <=0.1%, while the RLM(depth=1) using these models achieve F1 scores of 58.0% and 23.1%",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "2603.25901v1.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\2603.25901v1.pdf",
+      "sha256_16": "bddb5857491ecac2",
+      "pages": 19,
+      "title": "Decoding Defensive Coverage Responsibilities in American Football Using Factorized Attention Based Transformer Models Ke",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 18,
+          "equation_text": "Lmatchup =  1",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 18,
+          "equation_text": "r =0 exp(Zd,r )",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 18,
+          "equation_text": "where Zd,r is the logit score for defender d covering receiver r, R is the number",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 18,
+          "equation_text": "Lcoverage =  1",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 18,
+          "equation_text": "[c = c ] log",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 18,
+          "equation_text": "c =1 exp(zd,c )",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 18,
+          "equation_text": "where zd,c is the logit score for each defender having coverage assignment c, C",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 18,
+          "equation_text": "receiver) logit to a large negative value (-1e9) before the softmax operation. The",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 18,
+          "equation_text": "the number of players, zj is the logit for player j, and zd refers to the logit of",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 18,
+          "equation_text": "Ltarget =  log",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 19,
+          "equation_text": "(max_lr = 2e 4,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 19,
+          "equation_text": "total_steps =",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "2606.15874v1.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\2606.15874v1.pdf",
+      "sha256_16": "785609f7dad50b90",
+      "pages": 7,
+      "title": "LLM-as-Code: Agentic Programming for Agent Harness Junjia Qi  City University of Hong Kong China junjiaqi2-c@my.cityu.ed",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 11,
+      "equations": [
+        {
+          "page": 3,
+          "equation_text": "paper = fetch(url) # plain Python",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "s = agent_call(\"summarize\", text) # ask LLM",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "report = gen_report(summaries) # ask LLM",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "Agent Context = A   B   C (Depth 3)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "= A   B   D (Depth 2)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "SKILL_FEATURE_ADDITION = [",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "patches = []",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "patch = fix_issue(repo, issue) # calls LLM",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "Agent S3 [4] w/ Opus 4.5 bBoN (N=1)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "Agent S3 w/ GPT-5 bBoN (N=10)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "Agent S3 w/ Opus 4.5 + GPT-5 bBoN (N=10)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "2608.04103v1.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\2608.04103v1.pdf",
+      "sha256_16": "22099d0ae495339b",
+      "pages": 24,
+      "title": "Reconstructing non-Abelian braiding and fusion without anyon transport Lucy Byles,1 Matthew D. Horner,2 Benjamin T. H. V",
+      "primary_signal_family": 0,
+      "primary_category": "C",
+      "primary_cluster": "trench_pressure",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 1,
+          "equation_text": "output-state fidelities of F R = 0.9988 and F F = 0.9987. Combining these primitives produces a",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 1,
+          "equation_text": "cal d = 6 qudits together with non-unitary ribbon and",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "protocol. Although the original D(S3) plaquette contains four d = 6 qudits, the relevant ribbon and projection operators act",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "ij = |(F abc",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "squared phase (RA)2 = (RB)2 = (R+)2 and the non-",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "G   G = A + B + G",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "where   = e2 i/3. Experimentally, we access the sectors",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "i, j in{+, G}, with + = A + B denoting the composite",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "contains four d = 6 qudits, but the ribbon and projec-",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "anyons created at one end of the two ribbons rho1 and rho2.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "tinguishes the i = + and i = G sectors.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "measured, as only the Hadamard ancilla outcomes p0 and p1 are used. The i = + circuit gives Re",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "6085_Accelerating_Sinkhorn_alg.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\6085_Accelerating_Sinkhorn_alg.pdf",
+      "sha256_16": "3ce21d1a77e3742f",
+      "pages": 20,
+      "title": "Published as a conference paper at ICLR 2024 ACCELERATING SINKHORN ALGORITHM WITH SPARSE NEWTON ITERATIONS Xun Tang , Mi",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 1,
+          "equation_text": "P :P 1=r,P  1=c C   P + 1",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 1,
+          "equation_text": "where   > 0 is the entropy regularization parameter, C inRn n is the cost matrix, c, r inRn are",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 1,
+          "equation_text": "respectively the source and target density, and H(P) := P",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 1,
+          "equation_text": "Find diagonal matrix X, Y so that P = X exp(  C)Y satisfies P1 = r, P  1 = c.1",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "f(x, y) :=  1",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "(x , y ) = arg maxx,y f(x, y). We emphasize that f is concave, allowing routine convex optimiza-",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "(grad2f)v =  gradf in Newton s algorithm efficiently with sparse approximation. In particular, we",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "matrix M inRm n is defined by  (M) :=  M 0",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "mn . Furthermore, a matrix M inRm n is (lambda,  )-",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "M) <=lambda and  M",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "Theorem. (Informal version of Theorem 1) Assume minP :P 1=r,P  1=c C P admits a unique",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "As grad2f is approximately sparse, one can approximate grad2f with a relaxed target sparsity lambda =",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "_OceanofPDF.com_Flawed_Prophets_-_Tirthak_Saha.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\_OceanofPDF.com_Flawed_Prophets_-_Tirthak_Saha.pdf",
+      "sha256_16": "f6a38fd42f1e55aa",
+      "pages": 236,
+      "title": "Flawed Prophets  Why we love predicting the future,  and how we can be better at it.",
+      "primary_signal_family": 4,
+      "primary_category": "E",
+      "primary_cluster": "sequential_bayesian",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "_OceanofPDF.com_Football_-_Chuck_Klosterman.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\_OceanofPDF.com_Football_-_Chuck_Klosterman.pdf",
+      "sha256_16": "dd64067bf2fccd16",
+      "pages": 24,
+      "title": "_OceanofPDF.com_Football_-_Chuck_Klosterman",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "_OceanofPDF.com_Football_Analytics_with_Python_n_R_-_Eric_Eager.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\_OceanofPDF.com_Football_Analytics_with_Python_n_R_-_Eric_Eager.pdf",
+      "sha256_16": "a5a4832b85d408d1",
+      "pages": 485,
+      "title": "_OceanofPDF.com_Football_Analytics_with_Python_n_R_-_Eric_Eager",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 36,
+          "equation_text": "In R, either <- or = may be used to create variables. We use",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 37,
+          "equation_text": "inputs such as \"team == 'GB'\" because",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 38,
+          "equation_text": "pbp_r <- load_pbp(2021)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 38,
+          "equation_text": "plays occurred (play_type == \"pass\") and where air_yards are not",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 39,
+          "equation_text": "filter(play_type == 'pass' & !is.na(air_yards))",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 39,
+          "equation_text": "summarize(n = n(), adot = mean(air_yards)) |>",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 39,
+          "equation_text": "filter(n >= 100 & !is.na(passer)) |>",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 39,
+          "equation_text": "print(n = Inf)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 41,
+          "equation_text": "pbp_py = nfl.import_pbp_data([2021])",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 42,
+          "equation_text": "filter_crit = 'play_type == \"pass\" & air_yards.notnull()'",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 42,
+          "equation_text": "pbp_py_p = (",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 42,
+          "equation_text": "pbp_py_p.columns = list(map(\"_\".join, pbp_py_p.columns.values))",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "_OceanofPDF.com_Freezing_Cold_Takes_NFL_-_Fred_Segal.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\_OceanofPDF.com_Freezing_Cold_Takes_NFL_-_Fred_Segal.pdf",
+      "sha256_16": "abc103f81135c718",
+      "pages": 310,
+      "title": "_OceanofPDF.com_Freezing_Cold_Takes_NFL_-_Fred_Segal",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 5,
+      "equations": [
+        {
+          "page": 38,
+          "equation_text": "SEEN IT THIS FAST  (2013)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 39,
+          "equation_text": "THE REVOLUTION HAS BEGUN INDEED  (2013)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 43,
+          "equation_text": "GOTTA WEAR SHADES  (2014)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 44,
+          "equation_text": "EVER BEEN AROUND  (2015)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 50,
+          "equation_text": "THE INAUGURAL BALTIMORE RAVENS SEASON (1996)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "_OceanofPDF.com_Predictive_Data_Modelling_for_Biomedical_Data_-_Poonam_Tanwar.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\_OceanofPDF.com_Predictive_Data_Modelling_for_Biomedical_Data_-_Poonam_Tanwar.pdf",
+      "sha256_16": "497281a2c6e8f7ce",
+      "pages": 0,
+      "title": "_OceanofPDF.com_Predictive_Data_Modelling_for_Biomedical_Data_-_Poonam_Tanwar",
+      "primary_signal_family": 4,
+      "primary_category": "E",
+      "primary_cluster": "sequential_bayesian",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "_OceanofPDF.com_Predictive_Modelling_for_Football_Analytics_-_Leonardo_Egidi.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\_OceanofPDF.com_Predictive_Modelling_for_Football_Analytics_-_Leonardo_Egidi.pdf",
+      "sha256_16": "eb930faa6be64948",
+      "pages": 262,
+      "title": "_OceanofPDF.com_Predictive_Modelling_for_Football_Analytics_-_Leonardo_Egidi",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 11,
+          "equation_text": "Scaled double Poisson from Dixon and Coles (1997)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 23,
+          "equation_text": "Pij = Pr(i > j) =",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 23,
+          "equation_text": "where Pij = Pr(i > j) is the probability of i team winning j team, and Bi is",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 23,
+          "equation_text": "log Pr(i > j)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 23,
+          "equation_text": "Pr(j > i) = betai  betaj.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 23,
+          "equation_text": "betai that represent the abilities of the teams. The beta s need to be constrained",
+          "signalFamilyIdx": 2,
+          "category": "B",
+          "cluster": "biomechanics_fatigue"
+        },
+        {
+          "page": 23,
+          "equation_text": "the different estimated beta s.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 24,
+          "equation_text": "theta > 0 in the following way",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 24,
+          "equation_text": "Pij = Pr(i > j)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 24,
+          "equation_text": "Pji = Pr(j > i)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 24,
+          "equation_text": "(Bj + thetaBi)(Bi + thetaBj),",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 24,
+          "equation_text": "for   >=0. These two models introduce an additional parameter (theta or  ) to",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "_OceanofPDF.com_Sparse_Graphical_Modeling_for_High_Dimensional_Data_-_Faming_Liang.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\_OceanofPDF.com_Sparse_Graphical_Modeling_for_High_Dimensional_Data_-_Faming_Liang.pdf",
+      "sha256_16": "61bbae8a5115feff",
+      "pages": 151,
+      "title": "_OceanofPDF.com_Sparse_Graphical_Modeling_for_High_Dimensional_Data_-_Faming_Liang",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 8,
+          "equation_text": "psi-Learning Method",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 8,
+          "equation_text": "psi-Partial Correlation Coefficient",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 8,
+          "equation_text": "psi-Learning Algorithm",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 8,
+          "equation_text": "psi-Learning with Extra Data",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 8,
+          "equation_text": "Consistency of the psi-Learning Algorithm",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 9,
+          "equation_text": "psi-Score Transformation",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 16,
+          "equation_text": "A correlation graph G = (V,E) of Gaussian random variables",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 16,
+          "equation_text": "of X10. Given the correlation graph G, we have psi1,10 = rho1,10|2,3, i.e.,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 16,
+          "equation_text": "Histogram of the psi-scores for a dataset simulated with the AR(2)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 16,
+          "equation_text": "psi-scores, and the small bar represents the cutoff value for the",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 16,
+          "equation_text": "significant psi-scores.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 16,
+          "equation_text": "Edges of the GRN learned by the psi-learning algorithm with the",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "_OceanofPDF.com_The_Billion-Dollar_Bet_-_JF_Sachs.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\_OceanofPDF.com_The_Billion-Dollar_Bet_-_JF_Sachs.pdf",
+      "sha256_16": "8a2088a1cb933bbb",
+      "pages": 356,
+      "title": "_OceanofPDF.com_The_Billion-Dollar_Bet_-_JF_Sachs",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 1,
+      "equations": [
+        {
+          "page": 7,
+          "equation_text": "Launch (2020)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "_OceanofPDF.com_The_logic_of_sports_betting_-_Ed_Miller.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\_OceanofPDF.com_The_logic_of_sports_betting_-_Ed_Miller.pdf",
+      "sha256_16": "457c38ae522fbd69",
+      "pages": 241,
+      "title": "_OceanofPDF.com_The_logic_of_sports_betting_-_Ed_Miller",
+      "primary_signal_family": 4,
+      "primary_category": "E",
+      "primary_cluster": "sequential_bayesian",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 25,
+          "equation_text": "BE% = 100 / (100 + 120) = 45.5%",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 25,
+          "equation_text": "BE% = 100 / (100 + 390) = 20.4%",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 25,
+          "equation_text": "BE% = 110 / (100 + 110) = 52.4%",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 25,
+          "equation_text": "BE% = 260 / (100 + 260) = 72.2%",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 25,
+          "equation_text": "Break-even percentage = Risk / (Risk + Win)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 26,
+          "equation_text": "above. The break-even for -130 is 130 / 230 = 56.5%. So you re",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 26,
+          "equation_text": "The break-even percentage of -340 is 340 / 440 = 77.3%. The",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 27,
+          "equation_text": "percentage of 100 / 230 = 43.5%. Or you can bet on the Dodgers",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 27,
+          "equation_text": "at a break-even win percentage of 150 / 250 = 60.0%.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 27,
+          "equation_text": "The break-even percentage for -130 is 130 / 230 = 56.5%.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 28,
+          "equation_text": "The total amount bet is $150 + $108.69 = $258.69",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 29,
+          "equation_text": "percentage of 1.91 is 1 / 1.91 = 52.4%. The break-even",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "a-machine-learning-model-for-analysis-and-prediction-of-football-match-outcomes-in-the-english-premier-league-4850.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\a-machine-learning-model-for-analysis-and-prediction-of-football-match-outcomes-in-the-english-premier-league-4850.pdf",
+      "sha256_16": "c779561366c3c451",
+      "pages": 9,
+      "title": "INTERNATIONAL JOURNAL OF RESEARCH AND INNOVATION IN APPLIED SCIENCE (IJRIAS) ISSN No. 2454-6194 | DOI: 10.51584/IJRIAS |",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 2,
+      "equations": [
+        {
+          "page": 3,
+          "equation_text": "adaptation showcased an advancement in leveraging evolving data. Consequently, Silva and Pinto (2022)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "F1-Score = 2 x",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "A_Genetic_Algorithm_for_Optimizing_Fantasy_Footbal.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\A_Genetic_Algorithm_for_Optimizing_Fantasy_Footbal.pdf",
+      "sha256_16": "1182ba2089f5465c",
+      "pages": 19,
+      "title": "A Genetic Algorithm for Optimizing Fantasy Football Trades with Playoff Biasing EVAN PARSHALL , Independent Researcher, ",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 3,
+          "equation_text": "and      , with |  | <= and |  | <= (default  = 3, as larger trades are often unrealistic and less likely to be",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "= (  \\   )    and",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "= (  \\   )    , maintaining valid",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "The unweighted gain for team A is   =  (",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "after the trade. Similarly, for team B,   =  (",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "gains:   , =  (",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "where   is the playoff weight (default 1.2), and   = (  +          )/  is the non-playoff weight, with",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "= |   [  , 17]| (number of remaining playoff weeks) and   the number of remaining non-playoff weeks.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "=   when per-week gains are constant, but amplifies playoff-week improvements otherwise,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "(1) Elite selection: Retain high-quality trades using hybrid elitism. Select the top  trades overall (default  = 15)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "(1) Default:  = 1.0,  = 1.0,  = 0.25, playoff weight = 1.2.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "(2) High playoff bias:  = 1.0,  = 1.0,  = 0.25, playoff weight = 1.5.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Aerodynamic_drag_measurement_of_American_footballs.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Aerodynamic_drag_measurement_of_American_footballs.pdf",
+      "sha256_16": "8f1b901cdf92653e",
+      "pages": 6,
+      "title": "Procedia Engineering  34 ( 2012 )  98 - 103  1877-7058   2012 Published by Elsevier Ltd. doi: 10.1016/j.proeng.2012.04.0",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "applied-predictive-modeling-max-kuhn-kjell-johnson_1518.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\applied-predictive-modeling-max-kuhn-kjell-johnson_1518.pdf",
+      "sha256_16": "3f1401eb4930ba5b",
+      "pages": 615,
+      "title": "Max Kuhn   Kjell Johnson Applied  Predictive  Modeling",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 18,
+          "equation_text": "address each of these in subsequent chapters. The common culprits include (1)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 18,
+          "equation_text": "inadequate pre-processing of the data, (2) inadequate model validation, (3)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 27,
+          "equation_text": "case of the music genre data set, the number of samples (n = 12,496) is much",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 27,
+          "equation_text": "greater than the number of predictors (P = 191). All predictive models handle",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 27,
+          "equation_text": "permeability data set has signi cantly fewer samples (n = 165) than predic-",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 27,
+          "equation_text": "tors (P = 1,107). When this occurs, predictive models such as multiple linear",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 30,
+          "equation_text": "n = the number of data points",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 30,
+          "equation_text": "P = the number of predictors",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 30,
+          "equation_text": "yi = the ith observed value of the outcome, i = 1 . . . n",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 30,
+          "equation_text": "yi = the predicted outcome of the ith data point, i = 1 . . . n",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 31,
+          "equation_text": "y = the average or sample mean of the n observed values of the outcome",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 31,
+          "equation_text": "y = a vector of all n outcome values",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "BabakHamadani-PredictingNFLGames.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\BabakHamadani-PredictingNFLGames.pdf",
+      "sha256_16": "a0bfa233a50df920",
+      "pages": 5,
+      "title": "Predicting the outcome of NFL games using machine learning  Babak Hamadani  bhamadan-AT-stanford.edu  cs229 - Stanford U",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 1,
+      "equations": [
+        {
+          "page": 1,
+          "equation_text": "I used svm-light with linear, polynomial and tangent kernels. I also tried the sigmoid kernel for",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Beyond-the-Expert_-An-Algorithmic-Approach-to-Correcting-Expert-Bias-in-Fantasy-Football-Projections_Jayanti.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Beyond-the-Expert_-An-Algorithmic-Approach-to-Correcting-Expert-Bias-in-Fantasy-Football-Projections_Jayanti.pdf",
+      "sha256_16": "fa98f538eb79f1e2",
+      "pages": 15,
+      "title": "BEYOND THE EXPERT: AN ALGORITHMIC APPROACH TO CORRECTING EXPERT BIAS IN FANTASY FOOTBALL PROJECTIONS Vishnu Datta Jayant",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 5,
+      "equations": [
+        {
+          "page": 4,
+          "equation_text": "FPSkill = RecY",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "i=1(yi   yi)2",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "i=1(yi   y)2",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "Spearman s Rank Correlation Coefficient (rho), where di represents the difference between the predicted and actual rank for each",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 14,
+          "equation_text": "philiphyde1/nfl-stats-1999-2022?select=yearly_player_stats_offense.csv",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Chapter-1-Mental-Game-of-Football.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Chapter-1-Mental-Game-of-Football.pdf",
+      "sha256_16": "0ba1f34dd8801fd3",
+      "pages": 70,
+      "title": "Playing the Game One Play at a Time  1  www.BrianCain.com    The Mental Game of Football  Playing the Game One Play at a",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 1,
+      "equations": [
+        {
+          "page": 45,
+          "equation_text": "PRIDE = Personal Responsibility In Daily Excellence",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Chen_et_al_2026_A_simulator-based_quantum_framework_for_molecular_dynamics_AcadQuant8550.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Chen_et_al_2026_A_simulator-based_quantum_framework_for_molecular_dynamics_AcadQuant8550.pdf",
+      "sha256_16": "21ea2892a2af2b6c",
+      "pages": 34,
+      "title": "Academia Quantum 10.20935/AcadQuant8550 Research Article A simulator-based quantum framework for molecular dynamics and ",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 1,
+          "equation_text": "2 = 0.99784 and a relative  2 error of 2.70%. For the dynamic problem, the five-qubit restarted systems",
+          "signalFamilyIdx": 2,
+          "category": "B",
+          "cluster": "biomechanics_fatigue"
+        },
+        {
+          "page": 3,
+          "equation_text": "around the common linear-system form Ax = b and solved using Variational Quantum Linear Solver (VQLS).",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "mechanics model  Ax = b  {Hnum, Hden}  min",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "This pipeline is used for all three cases, while the construction of Ax = b and the trial-state embedding are",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "Hnum = A |      |A.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "( ) = 1    ( )|Hnum| ( )",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "( )|Hden| ( ) = 1",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "xVQLS =    ,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "rel =  (  ) for the ideal analytic evaluation used",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "-qubit Hermitian operator H in 2  2 , the simulator writes Equation (8):",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "P in{I, X, Y, Z}  ,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "= 2  Tr (P H) .",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Computational and Mathematical Methods in Medicine - 2022 - Chang - The Application of Transcranial Electrical Stimulation.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Computational and Mathematical Methods in Medicine - 2022 - Chang - The Application of Transcranial Electrical Stimulation.pdf",
+      "sha256_16": "de2ae95059f3041f",
+      "pages": 11,
+      "title": "Research Article The Application of Transcranial Electrical Stimulation in Sports Psychology Shuzhi Chang 1,2 1Teaching ",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 6,
+          "equation_text": "R =  R1 +  R2:",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "lambda denotes the diagonal matrix composed of eigenvalues",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "f i = var Zi",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "where x is an n-dimensional vector and yi inf0, 1g. We",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "de ne N j j inf0, 1g  as the number of samples of the j-th",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "class and N j j inf0, 1g  as the set of samples of the j-th class,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "G1 = wTSum0w + wTSum1w:",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "G2 = wTmu0  wTmu1",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 8,
+          "equation_text": "(4) Stimulation frequency: 10 Hz (mean of mu rhythm)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 10,
+          "equation_text": "formed on the four experimental groups, F  3, 24  = 10:436,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 10,
+          "equation_text": "compared to the prestimulus group experiment, p1 = 0:08 >",
+          "signalFamilyIdx": 2,
+          "category": "B",
+          "cluster": "biomechanics_fatigue"
+        },
+        {
+          "page": 10,
+          "equation_text": "0:05 and p2 = 0:002 < 0:05, respectively, and tACS group",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Computational and Mathematical Methods in Medicine - 2022 - Li - Retracted  Research on Application of Sports Training.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Computational and Mathematical Methods in Medicine - 2022 - Li - Retracted  Research on Application of Sports Training.pdf",
+      "sha256_16": "ccf7e4a9cce0481f",
+      "pages": 12,
+      "title": "Retraction Retracted: Research on Application of Sports Training Performance Prediction Based on Convolutional Neural Ne",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 10,
+      "equations": [
+        {
+          "page": 4,
+          "equation_text": "the sports training image data set is Di = fd1, d2, d3,  , dig",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "as C = fc1, c2, c3,  , cmg. We assume that among the base",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "Careai = eGain Z",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "tutes the target prediction sample set, and Y = fy1, y2, y3,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "In the formula, lambdai represents di erent multiple linear",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "regression coe cients and sigmai represents di erent residual",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "Among them, the calculation formula of lambdai is",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "= S lambda1f a,b 1 + lambda2f a 1,b 1 + lambda3f a 1,b",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "E1 = round f a,b  f a,b",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "In the formula, psi is the weight matrix.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Computational and Mathematical Methods in Medicine - 2022 - Song - Retracted  Data Fusion Algorithm for Myocardial.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Computational and Mathematical Methods in Medicine - 2022 - Song - Retracted  Data Fusion Algorithm for Myocardial.pdf",
+      "sha256_16": "ba02ecd74c59bb70",
+      "pages": 14,
+      "title": "Retraction Retracted: Data Fusion Algorithm for Myocardial Proteomics and Its Research in Sports Computational and Mathe",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 10,
+      "equations": [
+        {
+          "page": 7,
+          "equation_text": "G = Io, A, alpha, Ib",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "rithms is represented by alpha. Equation (2) is the basic",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "S i    = S f1, f2,  f n",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "i = 1  Si/",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "bi =  bi s1",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "=    b + q",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "agent length is phi; phi   e is the energy consumption calcula-",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 8,
+          "equation_text": "T I    = 1  delta  I    =",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 8,
+          "equation_text": "n I    = n1  n2",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 8,
+          "equation_text": "I    = SumI1 I2 In I1",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Computational and Mathematical Methods in Medicine - 2022 - Wang - Retracted  Sports Feedback System Based on Video Digital.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Computational and Mathematical Methods in Medicine - 2022 - Wang - Retracted  Sports Feedback System Based on Video Digital.pdf",
+      "sha256_16": "97c4439670f61331",
+      "pages": 11,
+      "title": "Retraction Retracted: Sports Feedback System Based on Video Digital Processing Computational and Mathematical Methods in",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 11,
+      "equations": [
+        {
+          "page": 6,
+          "equation_text": "_xi = f i xi+1, Xi",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "_xn = f n u, Xn",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": ", i = 1,  , n,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "where x =  x1, x2,:  , xn T is the system state, Xi =  x1,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "function, f n is a continuous function, and u inR is the con-",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "QT = RX + RY",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "ing matrix P can be expressed as P = UD 1/2, U is the matrix",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "RX + RY is whitened by P, there are GX = PTRXP and GY =",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 7,
+          "equation_text": "PTRYP;so, GX = PTRXP and GY = PTRYP have the same",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 8,
+          "equation_text": "R = 0:6745 delta z",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 8,
+          "equation_text": "where vi = Xi   X represents residual error or residual",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Computational_Modeling_in_Biomechanics.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Computational_Modeling_in_Biomechanics.pdf",
+      "sha256_16": "7f562160334e9ab1",
+      "pages": 7,
+      "title": "Computational Modeling in Biomechanics",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "conformal_whitening_system_spec.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\conformal_whitening_system_spec.pdf",
+      "sha256_16": "58cb26d4ddc76e50",
+      "pages": 5,
+      "title": "THE CONFORMAL WHITENING & OPTIMAL TRANSPORT ENGINE Version: 2.0-Alpha-Uncharted Core Objective: Shatter the baseline AUC",
+      "primary_signal_family": 0,
+      "primary_category": "C",
+      "primary_cluster": "trench_pressure",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 2,
+          "equation_text": "Sum_{t, K} = &frac11;{K-1} Sum_{i=0}^{K-1} (X_{t-i} - mu_{t,K})(X_{t-i} - mu_{t,K})^T",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "Z_t = (Sum_{t, K} + gamma I)^{-1/2} (X_t - mu_{t,K})",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "alpha_i = \\max \\left( \\hat{q}_{ lpha/2}(X_i) - Y_i, Y_i - \\hat{q}_{1 - lpha/2}(X_i) ight) / \\sigma(X_i)",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 3,
+          "equation_text": "def __init__(self, window_size=12, regularization=1e-5):",
+          "signalFamilyIdx": 1,
+          "category": "A",
+          "cluster": "weather_physics"
+        },
+        {
+          "page": 3,
+          "equation_text": "self.window_size = window_size",
+          "signalFamilyIdx": 1,
+          "category": "A",
+          "cluster": "weather_physics"
+        },
+        {
+          "page": 3,
+          "equation_text": "self.gamma = regularization",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 3,
+          "equation_text": "self.calibrated_threshold = None",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 3,
+          "equation_text": "N, D = matrix.shape",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 3,
+          "equation_text": "rolling_covs = []",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 3,
+          "equation_text": "rolling_means = []",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 3,
+          "equation_text": "start_idx = max(0, t - self.window_size + 1)",
+          "signalFamilyIdx": 1,
+          "category": "A",
+          "cluster": "weather_physics"
+        },
+        {
+          "page": 3,
+          "equation_text": "window_data = matrix[start_idx:t+1]",
+          "signalFamilyIdx": 1,
+          "category": "A",
+          "cluster": "weather_physics"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Corentin-Herbinet-Using-Machine-Learning-techniques-to-predict-the-outcome-of-profressional-football-matches.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Corentin-Herbinet-Using-Machine-Learning-techniques-to-predict-the-outcome-of-profressional-football-matches.pdf",
+      "sha256_16": "126b76d992f22922",
+      "pages": 73,
+      "title": "INDIVIDUAL PROJECT REPORT DEPARTMENT OF COMPUTING IMPERIAL COLLEGE OF SCIENCE, TECHNOLOGY AND MEDICINE Predicting Footba",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 17,
+          "equation_text": "y = beta0 + beta1x1 + ... + betamxm +",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 17,
+          "equation_text": "the betak are the weights that have to be found",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 17,
+          "equation_text": "Linear Regression  ts a linear model with weights  beta = (  beta1, ...,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 17,
+          "equation_text": "betam) by minimizing",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 17,
+          "equation_text": "predicted responses Xbeta where X is the matrix of input variables in the dataset. This",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 17,
+          "equation_text": "beta = minbeta kXbeta  Y k2",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 17,
+          "equation_text": "Once the model has been  tted with the best possible weight beta, the Linear Regres-",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 17,
+          "equation_text": "1 p(x)) = beta0 + beta1x1 + ... + betamxm",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 19,
+          "equation_text": "P(y|x1, ..., xn) = P(y)P(x1,...,xn|y)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 20,
+          "equation_text": "2 sigma2y exp( (xi  y)2",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 20,
+          "equation_text": "where the sigmay and  y parameters are estimated using Maximum Likelihood Estima-",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 23,
+          "equation_text": "tion value through its activation function f: aj = f(pj). The neuron s output oj is",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Data_Mining_in_Sports_A_Research_Overvie.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Data_Mining_in_Sports_A_Research_Overvie.pdf",
+      "sha256_16": "3fd02a5b94d9a804",
+      "pages": 76,
+      "title": "Data Mining in Sports: A Research Overview Osama K. Solieman MIS Masters Project August 2006",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 10,
+      "equations": [
+        {
+          "page": 26,
+          "equation_text": "uPER = (1/MP)*",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 26,
+          "equation_text": "factor = (2/3) - (0.5*(lgAST / lgFG)) / (2*(lgFG / lgFT))",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 26,
+          "equation_text": "VOP = lgPTS / (lgFGA - lgORB + lgTO + 0.44*lgFTA)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 26,
+          "equation_text": "DRBP = (lgTRB - lgORB) / lgTRB (Basketball-Reference.com)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 28,
+          "equation_text": "(1) MARGIN =  0 +  1X1 +  2X2 + . . . +  KXK +  , where",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 28,
+          "equation_text": "MARGIN = 100 * (home team points per possession - away team points per",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 28,
+          "equation_text": "X1 = 1 if player 1 is playing at home, = -1 if player 1 is playing away, = 0 if player",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 28,
+          "equation_text": "XK = 1 if player K is playing at home, = -1 if player K is playing away, = 0 if",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 28,
+          "equation_text": "= i.i.d. error term",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 29,
+          "equation_text": "Y =  0 +  1X1 +  2X2 + . . . +  13X14 +  , where",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "DFL-Opt _ A Daily Fantasy Lineup Optimizer.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\DFL-Opt _ A Daily Fantasy Lineup Optimizer.pdf",
+      "sha256_16": "17f3200760124027",
+      "pages": 34,
+      "title": "Montclair State University  Montclair State University  Montclair State University Digital  Montclair State University D",
+      "primary_signal_family": 4,
+      "primary_category": "E",
+      "primary_cluster": "sequential_bayesian",
+      "equations_extracted_count": 2,
+      "equations": [
+        {
+          "page": 15,
+          "equation_text": "one for CPT position and another for UTIL. Formally, we have a set P = {1, 2, . . . , m, m + 1, m",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 16,
+          "equation_text": "Constraint (1) ensures that a player s total salary does not exceed 50,000. Constraints (2)",
+          "signalFamilyIdx": 2,
+          "category": "B",
+          "cluster": "biomechanics_fatigue"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "DFS_Revision_1_May2019 (1).pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\DFS_Revision_1_May2019 (1).pdf",
+      "sha256_16": "22f930dd49ce518f",
+      "pages": 53,
+      "title": "How to Play Fantasy Sports Strategically (and Win) Martin B. Haugh Imperial College Business School Imperial College m.h",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 5,
+          "equation_text": "We assume there are a total of P athletes / real-world players whose performance, delta inRP , in a given round",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 5,
+          "equation_text": "in the fantasy sports competition is to choose a portfolio w in{0,1}P of athletes. Typically, there are many",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 5,
+          "equation_text": "constraints on w. For example, in a typical NFL DFS contest, we will only be allowed to select C = 9 athletes",
+          "signalFamilyIdx": 2,
+          "category": "B",
+          "cluster": "biomechanics_fatigue"
+        },
+        {
+          "page": 5,
+          "equation_text": "out of a total of P ~=100 to 300 NFL players. Each athlete also has a certain  cost  and our portfolio cannot",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 5,
+          "equation_text": "w in{0,1}P that satisfy these constraints.",
+          "signalFamilyIdx": 2,
+          "category": "B",
+          "cluster": "biomechanics_fatigue"
+        },
+        {
+          "page": 5,
+          "equation_text": "opponents and we use Wop  = {wo}O",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 5,
+          "equation_text": "o=1 to denote their portfolios with each wo inW.",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 5,
+          "equation_text": "NFL athletes. Our portfolio then realizes a points total of F  = w delta whereas our opponents  realized points",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 5,
+          "equation_text": "totals are Go  = w",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 5,
+          "equation_text": "odelta for o = 1,...,O. All portfolios are then ranked according to their points total and the",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 5,
+          "equation_text": "typical values of r are r = (O + N)/2 and r = (O + N)/5 with corresponding payo s of R = 2 and R = 5",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 5,
+          "equation_text": "assuming an entry fee of 1 per portfolio. The (r = (O + N)/2,R = 2) case is called a double-up competition",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Dr-BGR-ISBN-53-Sports-Psychology.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Dr-BGR-ISBN-53-Sports-Psychology.pdf",
+      "sha256_16": "15e83acba3ad7598",
+      "pages": 219,
+      "title": "Sports Psychology Sports Psychology Dr. S. Velkumar Dr. P. Muthuveera  Dr. J. Suresh  Dr. M. Sathish",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "E-book-Mastering-the-art-of-player-development.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\E-book-Mastering-the-art-of-player-development.pdf",
+      "sha256_16": "e3ed225f930d5615",
+      "pages": 18,
+      "title": "Mastering  the art  of  player development BY TACTALYSE",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Football Analytics with Python and R_ Learning Data Science.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Football Analytics with Python and R_ Learning Data Science.pdf",
+      "sha256_16": "708938c12c8aa7c9",
+      "pages": 488,
+      "title": "Football Analytics with Python and R_ Learning Data Science",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 37,
+          "equation_text": "In R, either <- or = may be used to create variables. We use <- for two reasons. First, in this book",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 38,
+          "equation_text": "combination of quotes later for inputs such as \"team == 'GB'\" because you ll need to nest quotes",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 39,
+          "equation_text": "pbp_r <- load_pbp(2021)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 39,
+          "equation_text": "plays occurred (play_type == \"pass\") and where air_yards are not",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 40,
+          "equation_text": "filter(play_type == 'pass' & !is.na(air_yards))",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 40,
+          "equation_text": "summarize(n = n(), adot = mean(air_yards)) |>",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 40,
+          "equation_text": "filter(n >= 100 & !is.na(passer)) |>",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 40,
+          "equation_text": "print(n = Inf)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 42,
+          "equation_text": "pbp_py = nfl.import_pbp_data([2021])",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 43,
+          "equation_text": "filter_crit = 'play_type == \"pass\" & air_yards.notnull()'",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 43,
+          "equation_text": "pbp_py_p = (",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 43,
+          "equation_text": "pbp_py_p.columns = list(map(\"_\".join, pbp_py_p.columns.values))",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Football Analytics-Sid.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Football Analytics-Sid.pdf",
+      "sha256_16": "cd4315587311afb7",
+      "pages": 21,
+      "title": "1 | P a g e",
+      "primary_signal_family": 4,
+      "primary_category": "E",
+      "primary_cluster": "sequential_bayesian",
+      "equations_extracted_count": 1,
+      "equations": [
+        {
+          "page": 10,
+          "equation_text": "coefficient values. M = x1, N=y2, ax + by = c defines the linear span of the regularisation terms.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Football+Coaching+Guide.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Football+Coaching+Guide.pdf",
+      "sha256_16": "e9936732335d402a",
+      "pages": 133,
+      "title": "FOOTBALL (SOCCER) COACHING GUIDE",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "football-analytics-101-readthedocs-io-en-latest.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\football-analytics-101-readthedocs-io-en-latest.pdf",
+      "sha256_16": "44cb0d3ca8590fef",
+      "pages": 14,
+      "title": "Football-Analytics-101 Jun 30, 2020",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Football.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Football.pdf",
+      "sha256_16": "6dfa40d7363937ad",
+      "pages": 20,
+      "title": "MENTAL TOUGHNESS TRAINING MANUAL  FOR FOOTBALL",
+      "primary_signal_family": 0,
+      "primary_category": "C",
+      "primary_cluster": "trench_pressure",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "footballreport.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\footballreport.pdf",
+      "sha256_16": "f936139ce0c226e0",
+      "pages": 19,
+      "title": "An Introduction to Football Analytics and Modelling Dimitrios Kotsis 2066447 1 Introduction Association Football is one ",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 3,
+          "equation_text": "Figure 1: Attack Momentum for two matches from Premier League 2021-2022SofaScore (2022)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "League Muller (2022)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "(b) Number of goals conceded SportsMole (2022)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "P(X = k) = exp( lambda)lambdak",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "x = 0, 1, 2, .",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "The Poisson model implies that the mean coincides with the variance, namely E(X) = V ar(X) =",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "lambda, where lambda can be interpreted as the expected number of goals for this team.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "lambda to be the scoring rate of a team, which can be reasonably estimated by:",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "lambda = Number of goals scored",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "lambda = 1.75 and:",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "P(Tottenham scores 2 goals) = 1.752   e 1.75",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "= 0.266091 or 26.61%.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Foundations_of_Probabilistic_Programming.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Foundations_of_Probabilistic_Programming.pdf",
+      "sha256_16": "444b4cfacfdac8a2",
+      "pages": 584,
+      "title": "https://doi.org/10.1017/9781108770750 Published online by Cambridge University Press",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 7,
+          "equation_text": "On Probabilistic lambda-Calculi",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 14,
+          "equation_text": "ing a probabilistic version of the lambda-calculus, the backbone language for functional",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 18,
+          "equation_text": "while x==0 do",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 18,
+          "equation_text": "1/2 : x := 1",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 18,
+          "equation_text": "1/2 : x := 0",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 19,
+          "equation_text": "example, p = 1/2. We will show in Section 1.3 how the mathematical interpretation",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 19,
+          "equation_text": "while u!=0 || v!=0 do",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 19,
+          "equation_text": "v:=v+(x+y-1)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 20,
+          "equation_text": "if (x*x+y*y) < 1 then n:=n+1;",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 20,
+          "equation_text": "particular x in[0,1] is zero. Such probability distributions are called continuous.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 21,
+          "equation_text": "x:=x+2*coin()*d",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 21,
+          "equation_text": "the concept of length. Given an interval [a, b]  R, its length is of course  ([a, b]) =",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "GSEMasterDataCompendium20261120 (1).pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\GSEMasterDataCompendium20261120 (1).pdf",
+      "sha256_16": "47a180db4707d303",
+      "pages": 62,
+      "title": "GALAXY SPORTS EDGE   UNIFIED MULTI-SOURCE REFERENCE   NOVEMBER 2026 Master Data Compendium: 2026 NFL Analytics, Research",
+      "primary_signal_family": 0,
+      "primary_category": "C",
+      "primary_cluster": "trench_pressure",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 1,
+          "equation_text": "Exact duplicates consolidated: (0)=(4)=(13) Drive Totals; (30)=",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 1,
+          "equation_text": "(38) Adv. Defense PG; PFR 11_19.docx = (1).docx. Multi-team",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 54,
+          "equation_text": "distance, yard line, time, timeouts). EPA =",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 54,
+          "equation_text": "definitions: (1) EPA-based: EPA > 0; (2)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 54,
+          "equation_text": "Yards-to-go thresholds: 1st down >= 50%",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 54,
+          "equation_text": "of needed yards, 2nd down >= 70% of",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 54,
+          "equation_text": "needed yards, 3rd/4th down = 1st down or",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 55,
+          "equation_text": "hold their block for >=2.5s?",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        },
+        {
+          "page": 56,
+          "equation_text": "Random Forest (matriculation >=1",
+          "signalFamilyIdx": 2,
+          "category": "B",
+          "cluster": "biomechanics_fatigue"
+        },
+        {
+          "page": 56,
+          "equation_text": "R =0.17, test RMSE=904.6.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 56,
+          "equation_text": "E[delta_catch] (neg=better):",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 56,
+          "equation_text": "Jackson (-7.35). r=0.65 vs YAC.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "How-to-Lie-with-Statistics.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\How-to-Lie-with-Statistics.pdf",
+      "sha256_16": "ea06fc5c3f7c7fed",
+      "pages": 141,
+      "title": "S tatistics How to Lie with By DARRELL   HUFF Pictures by IRVING GELS",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "InterJourMathematicaComputationalMethods.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\InterJourMathematicaComputationalMethods.pdf",
+      "sha256_16": "590762fceb4f7177",
+      "pages": 17,
+      "title": "Gaming and strategic choices to American football    ARTURO YEE1, EUNICE CAMPIR N2 AND MAT AS ALVARADO3  1 Faculty of In",
+      "primary_signal_family": 4,
+      "primary_category": "E",
+      "primary_cluster": "sequential_bayesian",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 3,
+          "equation_text": "to the action of player   in   = {1,   ,   }. Let",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "= (  1,   ,     ;   1,   ,      ) be the game in normal",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "a strategy is a sequence of actions       =",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "1          ,       in Sum   the set of simple plays.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "a strategy profile (  1,   ,     ) in  1           , is",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "S   is the set of strategies for   ,       in S  .",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "(  1,   ,     ) =   ,   in  .",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "Vector    = (  1,   ,     ) is said to dominate     =",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "in{1, . . . ,   },     >=          in{1, . . . ,   }:    >",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "Let   = (  1,   ,     ) be a strategy profile, and",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "= (  1(  ),   ,     (  )) be the vector with all of the",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "in  ,      in     (2).",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Introductory_Chapter_Computer_Simulation.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Introductory_Chapter_Computer_Simulation.pdf",
+      "sha256_16": "703d85662453484e",
+      "pages": 5,
+      "title": "Selection of our books indexed in the Book Citation Index  in Web of Science  Core Collection (BKCI) Interested in publi",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "learn-to-code-with-fantasy-football.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\learn-to-code-with-fantasy-football.pdf",
+      "sha256_16": "87077fd38d01b0bc",
+      "pages": 276,
+      "title": "learn-to-code-with-fantasy-football",
+      "primary_signal_family": 4,
+      "primary_category": "E",
+      "primary_cluster": "sequential_bayesian",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 16,
+          "equation_text": "In [2]: x = 1",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 17,
+          "equation_text": "In [3]: x = 9/0",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 22,
+          "equation_text": "would be 100*16=1600 rows long.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 26,
+          "equation_text": "output variable = model(input variables)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 27,
+          "equation_text": "player s points for some week in 2020 = model(player s 2020 ADP, weather for that week in 2020)",
+          "signalFamilyIdx": 1,
+          "category": "A",
+          "cluster": "weather_physics"
+        },
+        {
+          "page": 34,
+          "equation_text": "In [1]: pts_per_passing_td = 4",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 34,
+          "equation_text": "pts_per_passing_td is 4, the assignment statement itself, pts_per_passing_td = 4, doesn t",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 35,
+          "equation_text": "evaluated first (4   3 = 1), and then the result gets (re)assigned to pts_per_passing_td, overwriting",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 35,
+          "equation_text": "In [4]: pts_per_passing_td = pts_per_passing_td - 3",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 35,
+          "equation_text": "In [6]: over_under = 48",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 35,
+          "equation_text": "In [7]: wind_speed = 22.8",
+          "signalFamilyIdx": 1,
+          "category": "A",
+          "cluster": "weather_physics"
+        },
+        {
+          "page": 35,
+          "equation_text": "In [8]: starting_qb = 'Tom Brady'",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Machinelearningningforsportresultsprediction_systematicreview.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Machinelearningningforsportresultsprediction_systematicreview.pdf",
+      "sha256_16": "c2926bf34e1e82b9",
+      "pages": 8,
+      "title": "International Journal of Information Technology and Applied Sciences  ISSN (2709-2208)  Int. J. Inf. Tec. App. Sci. 3, N",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 1,
+      "equations": [
+        {
+          "page": 4,
+          "equation_text": "(RPS) = 0.208256",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "mathematics-in-football-final-draft-pdf-ariana-aziz-1.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\mathematics-in-football-final-draft-pdf-ariana-aziz-1.pdf",
+      "sha256_16": "a519d725ed72de5b",
+      "pages": 4,
+      "title": "Mathematics in Football: Modelling and Game Theory      Compared to more simple sports such as tennis, basketball and bo",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Maths Project.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Maths Project.pdf",
+      "sha256_16": "20eb19dccb57c7a5",
+      "pages": 69,
+      "title": "Efficient Algorithms for Optimising Fantasy Football Team Selection Daniel Travers School of Mathematics and Statistics ",
+      "primary_signal_family": 0,
+      "primary_category": "C",
+      "primary_cluster": "trench_pressure",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 10,
+          "equation_text": "Forward Predicted Points = [2  xYC90   1  xRC90   3",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 11,
+          "equation_text": "Goalkeeper Predicted Points = [2  xYC90   1  xRC90   3",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 12,
+          "equation_text": "Defender Predicted Points = [2  xYC90   1  xRC90   3",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 12,
+          "equation_text": "Midfielder Predicted Points = [2  xYC90   1  xRC90   3",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 19,
+          "equation_text": "if i = 0 or w = 0",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 19,
+          "equation_text": "m[i, w] = m[i  1, w]",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 20,
+          "equation_text": "m[i, w] = max (m[i  1, w], m[i  1, w  wi] + vi)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 23,
+          "equation_text": "process of the greedy algorithm. In fact, in the case where we choose k=1, we recreate the",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 24,
+          "equation_text": "have guessed that there would be a unimodal distribution, approximately around k = 6,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 25,
+          "equation_text": "future. A long time horizon of k = 10 is enough time for difficult fixtures and easy fixtures",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 25,
+          "equation_text": "Table 4.3: The Recursive Knapsack Algorithm s Total Season Performance for k = 2",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        },
+        {
+          "page": 34,
+          "equation_text": "whatsoever in the best-scoring solution in the initial population, which was the k = 2",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "ModelTrainingandOptimization.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\ModelTrainingandOptimization.pdf",
+      "sha256_16": "e991120d178aa57f",
+      "pages": 6,
+      "title": "Model Training and Optimization Author Praise Peace, Winner olabiyi, Jane Donald, Edwin Frank, Elizabeth Henry Date: 5/1",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "NFL Career Success as Predicted by NFL Scouting Combine (1).pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\NFL Career Success as Predicted by NFL Scouting Combine (1).pdf",
+      "sha256_16": "451e1bbf5594e009",
+      "pages": 16,
+      "title": "NFL Career Success as Predicted by NFL Scouting Combine Brian Szekely1, Christian Sinnott1, Savannah Halow1, Gregory Rya",
+      "primary_signal_family": 0,
+      "primary_category": "C",
+      "primary_cluster": "trench_pressure",
+      "equations_extracted_count": 1,
+      "equations": [
+        {
+          "page": 2,
+          "equation_text": "algorithm returns large error and low explained variance (RMSE=1,210 snaps; R2=0.17).",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "nfl flag situational play book_prd.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\nfl flag situational play book_prd.pdf",
+      "sha256_16": "496dbb45e58c355d",
+      "pages": 35,
+      "title": "Revised:05012020 05/2020 11/18/2020 Situational Playbook O ensive Plays",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "NFL Football - Playbook.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\NFL Football - Playbook.pdf",
+      "sha256_16": "80ce108796684a1d",
+      "pages": 2,
+      "title": "2610-0950 (C)  -------------------~  MRTT~L ~L~r:rnanu:s    I NtElliViSiON T~telligent Television  OFFENSE - Run, Kick a",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "NFL Ghosts A framework for evaluating defender positioning with conditional density estimation.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\NFL Ghosts A framework for evaluating defender positioning with conditional density estimation.pdf",
+      "sha256_16": "f896470b14be1f83",
+      "pages": 34,
+      "title": "arXiv:2406.17220v2  [stat.AP]  22 Jun 2025 NFL Ghosts: A framework for evaluating defender positioning with conditional ",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 4,
+          "equation_text": "strategy is to define space ownership for each player on the field. For example, Yurko et al. (2020)",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 5,
+          "equation_text": "model to generate benchmark player and team performances. More recently, Srinivasan et al. (2023)",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 10,
+          "equation_text": "Following the notation in Pospisil and Lee (2019), let thetat represent the tree structure for tree t",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 10,
+          "equation_text": "and R(X , thetat) denote the feature space region covered by its terminal leaf node for observation X .",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 10,
+          "equation_text": "For observation X , the weight for each observation i = 1, . . . , n in the training data across T trees",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 10,
+          "equation_text": "1(Xi inR(X , thetat))",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 10,
+          "equation_text": "i=1 1(Xi inR(X , thetat)).",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 10,
+          "equation_text": "f(Y | X ) =",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 10,
+          "equation_text": "on the RFCDE software described in detail by Dalmasso et al. (2020) and use T = 500 trees to",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 10,
+          "equation_text": "EPVcatch = E[V | Xcatch],",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 11,
+          "equation_text": "noisy features (Dalmasso et al., 2020). We consider three evaluation metrics for the YAC model: (1)",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 12,
+          "equation_text": "deltacatch = EPVcatch  EPV ghost",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "NFL step-and-turn A generative framework for evaluating player movement in American football.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\NFL step-and-turn A generative framework for evaluating player movement in American football.pdf",
+      "sha256_16": "25577be0aab39867",
+      "pages": 32,
+      "title": "NFL step-and-turn: A generative framework for evaluating player movement in American football Quang Nguyen Ronald Yurko ",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 2,
+          "equation_text": "(2020) model hypothetical catch probability on passing plays, while Yurko et al. (2020)",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 2,
+          "equation_text": "(Nguyen and Yurko, 2025b). Recently, Nguyen and Yurko (2025a) and Michels et al. (2026)",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 3,
+          "equation_text": "ghosting approach later appears in basketball and American football. Seidl et al. (2018)",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 7,
+          "equation_text": "ijt = E[Lijt | Xijt],",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 7,
+          "equation_text": "ijt , for h = 1, . . . , H. The resulting collection {  (1)",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 7,
+          "equation_text": "Formally, let (xt, yt) be the observed player location at frame t of a play, for t = 1, . . . , T+",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 8,
+          "equation_text": "expressed as st =",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 8,
+          "equation_text": "The turn angle phit is the change in bearing between two consecutive time intervals",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 8,
+          "equation_text": "[t  1, t] and [t, t + 1]. That is, phit = bt  bt 1, where the bearing angle bt in[  ,  ] is",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 8,
+          "equation_text": "defined as bt = atan2(yt+1  yt, xt+1  xt).",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 9,
+          "equation_text": "ijt beta(SL) + uj + vk,",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        },
+        {
+          "page": 9,
+          "equation_text": "the coefficients beta(SL) as fixed effects. Rather than using features for all players, we choose",
+          "signalFamilyIdx": 3,
+          "category": "D",
+          "cluster": "coverage_spatial"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "NFL-Win-Probability.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\NFL-Win-Probability.pdf",
+      "sha256_16": "d1f36addec22c548",
+      "pages": 27,
+      "title": "Running Head: ESTIMATING WIN PROBABILITY  1        Estimating Win Probability for NFL Games    John Ruscio and Kevin Bra",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 4,
+          "equation_text": "probabilities were estimated by creating 500 trees in a random forest (ntree = 500) that was",
+          "signalFamilyIdx": 2,
+          "category": "B",
+          "cluster": "biomechanics_fatigue"
+        },
+        {
+          "page": 4,
+          "equation_text": "point (mtry = 2); each tree was complete when no further splits could be made while still",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "maintaining a minimum of 200 cases per terminal node (nodesize = 200). Data from the 2012",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "described by Lock and Nettleton (2014), with ntree = 500, nodesize = 200, and mtry = 2. Lock",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 4,
+          "equation_text": "MPFR = (pts.off - pts.def) + exp.pts + line / (60 / min.rem),",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "SDPFR = uncertainty   sqrt(min.rem / 60),",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "PFR uses uncertainty = 13.45 based on their analysis of historical game outcomes. Expected",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "(i.e., under the most favorable conditions, 1st and goal from the 1 yard line, exp.pts = 6.971) and",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "7 / (60 / 15) = 7 / 4 = 1.75 points. Three quarters of the game have been played, so the Vegas line",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 11,
+          "equation_text": "regression analyses using four predictors: (1) test year, (2) number of years of training data, (3)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 12,
+          "equation_text": "PFR model (MSE = .15185). We do not believe this is a substantial difference, but it does seem",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 14,
+          "equation_text": "exhibited MSE = .1509. This indicates some improvement over the original PFR model (with",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "nfl_way-to-play-playbook.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\nfl_way-to-play-playbook.pdf",
+      "sha256_16": "827684137629ff03",
+      "pages": 26,
+      "title": "T H E P L A Y B O O K",
+      "primary_signal_family": 0,
+      "primary_category": "C",
+      "primary_cluster": "trench_pressure",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Numerical_Methods_and_Applications_in_Biomechanica.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Numerical_Methods_and_Applications_in_Biomechanica.pdf",
+      "sha256_16": "6e9c2fd3a37280d4",
+      "pages": 2,
+      "title": "Editorial Numerical Methods and Applications in Biomechanical Modeling 2014 Eduardo Soudah,1 Eddie Y. K. Ng,2 Zhonghua S",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Opponent-Adjusted Evaluation of NFL Pass Protection and Pass Rush.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Opponent-Adjusted Evaluation of NFL Pass Protection and Pass Rush.pdf",
+      "sha256_16": "43ccbe697f1509a8",
+      "pages": 27,
+      "title": "Opponent-Adjusted Evaluation of NFL Pass Protection and Pass Rush Jonathan Pipping-Gam n , Maximilian Gebauer , Victoria",
+      "primary_signal_family": 0,
+      "primary_category": "C",
+      "primary_cluster": "trench_pressure",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 5,
+          "equation_text": "Let Yk indicate an early pass rush win in matchup k, with probability pk = Pr(Yk = 1).",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        },
+        {
+          "page": 5,
+          "equation_text": "mk = |Jk|. The indicator Dk records overlapping help, as defined in Section 2.1. We model",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        },
+        {
+          "page": 5,
+          "equation_text": "logit(pk) = alpha + ri(k)  1",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        },
+        {
+          "page": 6,
+          "equation_text": "we center player effects at zero within each role and adjust alpha to preserve fitted probabilities.",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        },
+        {
+          "page": 6,
+          "equation_text": "Let Ck denote the rusher s final pass rush outcome in matchup k, taking values in C =",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        },
+        {
+          "page": 6,
+          "equation_text": "k,c = alphac + ri(k),c  1",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        },
+        {
+          "page": 6,
+          "equation_text": "Pr(Ck = c) =",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        },
+        {
+          "page": 6,
+          "equation_text": "dinC exp( k,d),",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        },
+        {
+          "page": 7,
+          "equation_text": "EPA = beta0 + betawinW + betapressureP + betasackS + f(z ) +   .",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        },
+        {
+          "page": 7,
+          "equation_text": "Let bbetac denote the fitted EPA coefficient for outcome c, with bbetaloss = 0. Since lower offensive",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        },
+        {
+          "page": 7,
+          "equation_text": "EPA favors the defense, the corresponding disruption value is  bbetac. We express these values",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        },
+        {
+          "page": 10,
+          "equation_text": "choices of   = 2 for early outcomes and   = 10 for final outcomes, while retuned historical baselines",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "ops-2026-NFL-Rulebook-FINAL.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\ops-2026-NFL-Rulebook-FINAL.pdf",
+      "sha256_16": "144cec5bffd2725b",
+      "pages": 91,
+      "title": "2026  OFFICIAL PLAYING RULES   OF THE  NATIONAL FOOTBALL LEAGUE",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 1,
+      "equations": [
+        {
+          "page": 56,
+          "equation_text": "regardless of whether the defensive player also uses his arms to tackle the passer by encircling or grasping him; or (2)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Optimising_Daily_Fantasy_Sports_Teams_with_Artific.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Optimising_Daily_Fantasy_Sports_Teams_with_Artific.pdf",
+      "sha256_16": "972b23c08bd79229",
+      "pages": 15,
+      "title": "International Journal of Computer Science in Sport",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 4,
+      "equations": [
+        {
+          "page": 6,
+          "equation_text": "the next copy of the network. This output is calculated using a sigmoid layer, which",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "decides which parts of the current cell state will be kept. The output of the sigmoid gate",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 8,
+          "equation_text": "number of WRs = 3). Finally, the team will be checked to ensure that the number of real-world",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 8,
+          "equation_text": "single gameweek was QB=37.8, WR=30.4, RB=32.1, TE= 17, K=17, DEF=21.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Physiological_and_Biomechanical_Monitoring_in_Amer.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Physiological_and_Biomechanical_Monitoring_in_Amer.pdf",
+      "sha256_16": "2fd1114882b7ece2",
+      "pages": 31,
+      "title": "Citation: Nocera, A.; Sbrollini, A.; Romagnoli, S.; Morettini, M.; Gambi, E.; Burattini, L. Physiological and Biomechani",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 1,
+          "equation_text": "from PubMed (n = 368), Web of Science (n = 665), and Scopus (n = 596). The records were analyzed,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 1,
+          "equation_text": "biomechanics of concussion (n = 55), biomechanics of footwear (n = 6), biomechanics of sport-related",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 1,
+          "equation_text": "movements (n = 6), the aerodynamics of football and catch (n = 3), injury prediction (n = 8), heat",
+          "signalFamilyIdx": 1,
+          "category": "A",
+          "cluster": "weather_physics"
+        },
+        {
+          "page": 1,
+          "equation_text": "monitoring of physiological parameters (n = 8), and monitoring of the training load (n = 25). The",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "Globally, 1629 studies were identi ed from PubMed (n = 368), Scopus (n = 596), and",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 3,
+          "equation_text": "Web of Science (n = 665). After duplicate removal, the title screening procedure reduced the",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 14,
+          "equation_text": "trunk inclination, head inclination, verticality = (180-trunk",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 14,
+          "equation_text": "inclination) + (180-trunk head);  eld of view = % height of",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 15,
+          "equation_text": "opposite hand. Goal = the highest number of touches in",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 16,
+          "equation_text": "factor model in 2015 [130] due to the greater number of players involved (n = 145 over",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 19,
+          "equation_text": "(>22.5 km/h) intensity distance; max range = computed as",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 28,
+          "equation_text": "impact-dependent increase in plasma S100beta levels in collegiate football players. J. Neurotrauma 2017, 34, 2254-2260. [CrossRef]",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Player_Progression_Guide_Template__331225796__Full_Book-20190725135347.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Player_Progression_Guide_Template__331225796__Full_Book-20190725135347.pdf",
+      "sha256_16": "86c2083f3ce1ef77",
+      "pages": 282,
+      "title": "FOOTBALL   DEVELOPMENT  MODEL usafootball.com/fdm PLAYER            PROGRESSION GUIDE",
+      "primary_signal_family": 0,
+      "primary_category": "C",
+      "primary_cluster": "trench_pressure",
+      "equations_extracted_count": 1,
+      "equations": [
+        {
+          "page": 23,
+          "equation_text": "= Ball Carrier",
+          "signalFamilyIdx": 1,
+          "category": "A",
+          "cluster": "weather_physics"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Playfair-Data-NFL-Visual-Analytics-Consulting-Case-Study.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Playfair-Data-NFL-Visual-Analytics-Consulting-Case-Study.pdf",
+      "sha256_16": "45f4388edfc5f482",
+      "pages": 24,
+      "title": "Mobility & Opportunity Trends in the NFL  A Case Study",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 1,
+      "equations": [
+        {
+          "page": 23,
+          "equation_text": "bias#:~:text=What%20is%20implicit%20bias%3F,retaining%20a%20diverse%20scientific%20workforce.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Predict_To_Succeed_Optimal_Sequential_Fa.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Predict_To_Succeed_Optimal_Sequential_Fa.pdf",
+      "sha256_16": "eadbf131373983af",
+      "pages": 3,
+      "title": "Predict To Succeed: Optimal Sequential Fantasy Football Squad Formation Using Machine Learning Tools Arseniy Stolyarov, ",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 1,
+      "equations": [
+        {
+          "page": 2,
+          "equation_text": "as expected number of points scored by the player i inI in the gameweek gw.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Predicting_NFL_Point_Spreads_via_Machine_Learning.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Predicting_NFL_Point_Spreads_via_Machine_Learning.pdf",
+      "sha256_16": "08288b6f889b2113",
+      "pages": 18,
+      "title": "DOI: 10.4018/IJDA.342851 International Journal of Data Analytics Volume 5   Issue 1  This article published as an Open A",
+      "primary_signal_family": 2,
+      "primary_category": "B",
+      "primary_cluster": "biomechanics_fatigue",
+      "equations_extracted_count": 2,
+      "equations": [
+        {
+          "page": 5,
+          "equation_text": "accurate) and logistic regression was better for the 2001 season (56.97% accurate). Wadsworth (2016)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 13,
+          "equation_text": "are employed in ANNs; the most commonly used are sigmoid (logistic), hyperbolic tangent, ReLU",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "prob-weber.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\prob-weber.pdf",
+      "sha256_16": "24a0356a632fde8d",
+      "pages": 117,
+      "title": "Probability About these notes. Many people have written excellent notes for introductory courses in probability. Mine dr",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 8,
+          "equation_text": "=13,983,816, or 7.15112   10 8.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 9,
+          "equation_text": "16 (= 2   2   2   2) possible results for the next 4 games. So P(A wins) = 11/16. It",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 9,
+          "equation_text": "space is  = { 1,  2, . . .}. Choosing a particular point   in provides an observation.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 9,
+          "equation_text": "2. For any events A, B in ,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 9,
+          "equation_text": "The complement event Ac =  \\ A is the event that A does not occur, or",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 9,
+          "equation_text": "A  B =  is  A and B are mutually exclusive or disjoint events .",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 10,
+          "equation_text": "number of equally likely outcomes,  = { 1, . . . ,  N}. For A   ,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 10,
+          "equation_text": "P(A) = number of outcomes in A",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 10,
+          "equation_text": "number of outcomes in  = |A|",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 10,
+          "equation_text": "= {(a1, . . . , ar) : 0 <=ai <=9,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 10,
+          "equation_text": "i = 1, . . . , r}.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 10,
+          "equation_text": "Let Ak = [no digit exceeds k], or as a subset of",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "PVAMU_MSU_FOOTBALL_GAMENOTES_2024.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\PVAMU_MSU_FOOTBALL_GAMENOTES_2024.pdf",
+      "sha256_16": "3af38b782e75a3fd",
+      "pages": 23,
+      "title": "p    su   FOOTBALL GAME NOTES  11x SWAC CHAMPIONS | 5x HBCU NATIONAL CHAMPIONS 11x SWAC CHAMPIONS | 5x HBCU NATIONAL CHA",
+      "primary_signal_family": 0,
+      "primary_category": "C",
+      "primary_cluster": "trench_pressure",
+      "equations_extracted_count": 3,
+      "equations": [
+        {
+          "page": 21,
+          "equation_text": "(47),(37),(16)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 21,
+          "equation_text": "54,(21),(40)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 21,
+          "equation_text": "(34),(22),(41)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Sinkhorn_rate.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Sinkhorn_rate.pdf",
+      "sha256_16": "f8fe22384426c3f6",
+      "pages": 30,
+      "title": "On the Convergence Rate of Sinkhorn s Algorithm  Promit Ghosal  Marcel Nutz  April 5, 2025 Abstract We study Sinkhorn s ",
+      "primary_signal_family": 4,
+      "primary_category": "E",
+      "primary_cluster": "sequential_bayesian",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 1,
+          "equation_text": "H( t|  )+H(  | t) = O(t 1) where H denotes relative entropy and",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 1,
+          "equation_text": "optimal transport problem with regularization parameter   in(0,  ) is",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 1,
+          "equation_text": "H( |    ) :=",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "mal transport problem corresponding to   = 0, especially for computing",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "result, the cost function of principal interest is c(x, y) = |x  y|p on Rd   Rd,",
+          "signalFamilyIdx": 2,
+          "category": "B",
+          "cluster": "biomechanics_fatigue"
+        },
+        {
+          "page": 2,
+          "equation_text": "especially for p = 2, and the convergence properties as    0 are an active",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "2t := arg min",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "2t+1 := arg min",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "mulation produces two sequences of functions phit : X  R and psit : Y  R.",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "Namely, we initialize at phi0 := 0 and define for t >=0 the iterates",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "psit(y) :=  log",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        },
+        {
+          "page": 2,
+          "equation_text": "ephit(x) c(x,y)/   (dx),",
+          "signalFamilyIdx": 5,
+          "category": "F",
+          "cluster": "conformal_portfolio"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Sovereign GSE and GSI Execution Directive.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Sovereign GSE and GSI Execution Directive.pdf",
+      "sha256_16": "23b116bc70bbee2f",
+      "pages": 15,
+      "title": "Sovereign GSE and GSI Execution Directive https://gemini.google.com/app/889347634df22135 User prompt: # SOVEREIGN EXECUT",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 1,
+          "equation_text": "`jevkit` (10,000 worlds x 175 snaps = 1,750,000 snaps/game). Protected by",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 1,
+          "equation_text": "down/timeout WP bleed with pre-seal inverse-MDP quantile $\\tau = 0.42$ and",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 1,
+          "equation_text": "`QB_QUESTIONABLE_EV_WEIGHTED_EPA_DROPOFF = 0.0947`). - **4 JEV (`jevkit`) Game-",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 1,
+          "equation_text": "pts}$, wind $\\ge 15\\text{ mph} = -5.41\\text{ pts}$), One-Score Situational Chess ($\\le 7\\text{ pt}$",
+          "signalFamilyIdx": 1,
+          "category": "A",
+          "cluster": "weather_physics"
+        },
+        {
+          "page": 2,
+          "equation_text": "kneels} = -2.15\\text{ QB rush yds}$) / Two-Minute Prevent Checkdown Regimes. - **Real-Time",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "ODE $B_i(t)$ + 3-mode Prony/Ogden ($\\tau_1=0.05\\text{s}, \\tau_2=2.5\\text{s},",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "\\tau_3=65.0\\text{s}$) sulcal strain to price live in-game trenches, IDP tackle spikes, and second-",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        },
+        {
+          "page": 2,
+          "equation_text": "(`observed_at <= t`), `CollegeGuard` (blocking NFL $\\sigma=13.36/13.45$, $\\text{HFA}=1.56$, bye",
+          "signalFamilyIdx": 0,
+          "category": "C",
+          "cluster": "trench_pressure"
+        },
+        {
+          "page": 2,
+          "equation_text": "$=-2.33$ from CFB $\\sigma=15.15$, total $\\sigma=15.81$, $\\text{HFA}=4.32$, bye $=+0.01$,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "vigging ($z=0.0476$), and Flow Pump (L4) move-leadership diffing across Pinnacle, Caesars/WH,",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "$\\sigma=12.07$, Pinnacle $\\sigma=12.21$, DraftKings $\\sigma=13.16$ vs. true NFL",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 2,
+          "equation_text": "$\\sigma=13.36$; DraftKings CFB prop $\\sigma_{\\text{DK}}/\\sigma_{\\text{emp}} \\approx 0.94$). -",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Sports-Tech-Annual-Chapter-4-Betting-Fantasy-Sports.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Sports-Tech-Annual-Chapter-4-Betting-Fantasy-Sports.pdf",
+      "sha256_16": "183ff906564e3b91",
+      "pages": 26,
+      "title": "BETTING &  FANTASY  SPORTS",
+      "primary_signal_family": 4,
+      "primary_category": "E",
+      "primary_cluster": "sequential_bayesian",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "stat928_notes.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\stat928_notes.pdf",
+      "sha256_16": "ffb064a7d4053f60",
+      "pages": 261,
+      "title": "Statistical Learning and Sequential Prediction Alexander Rakhlin and Karthik Sridharan DRAFT September 7, 2014",
+      "primary_signal_family": 4,
+      "primary_category": "E",
+      "primary_cluster": "sequential_bayesian",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 13,
+          "equation_text": "sample y1,..., yn drawn i.i.d. from such a distribution with an unknown bias p in",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 13,
+          "equation_text": "(CLT), we know that1 |p   yn| = OP",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 13,
+          "equation_text": "E|p   yn| = O(n 1/2) .",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 13,
+          "equation_text": "tion yn = OP(an) means that for any delta > 0, there exists an R > 0 such that P",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 14,
+          "equation_text": "aim is to make a good binary forecast by in{0,1} rather than to estimate p. The",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 14,
+          "equation_text": "and observe that the minimum is attained at y = I",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 14,
+          "equation_text": "= min{p,1 p}.",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 14,
+          "equation_text": "well. It is rather clear that we should predict with the majority vote by = I",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 15,
+          "equation_text": "= 1 yt. Such an unfortunate sequence can be found for any deter-",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 15,
+          "equation_text": "Let qt in[0,1] denote the bias of the distribution from which we draw the ran-",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 15,
+          "equation_text": "Blackwell. Let Lt 1 be the point in [0,1]2 with coordinates (  yt 1,  ct 1) where  ct 1 =",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 15,
+          "equation_text": "individual sequence framework? For instance, for which functions phin : {0,1}n  R",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Statement 10_26_26 (449K, PDF).pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Statement 10_26_26 (449K, PDF).pdf",
+      "sha256_16": "b28537d7ee70c01c",
+      "pages": 11,
+      "title": "Wells Fargo Everyday Checking  October 26, 2026        Page 1 of 11  Questions?  Available by phone 24 hours a day, 7 da",
+      "primary_signal_family": 0,
+      "primary_category": "C",
+      "primary_cluster": "trench_pressure",
+      "equations_extracted_count": 1,
+      "equations": [
+        {
+          "page": 1,
+          "equation_text": "Write: Wells Fargo Bank, N.A. (808)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "The Essential Smart Football PDF.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\The Essential Smart Football PDF.pdf",
+      "sha256_16": "ad9810d410796b42",
+      "pages": 192,
+      "title": "The Essential Smart Football PDF Chris B. Brown",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "The Quantitative Analysis and Visualization of NFL Passing Routes.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\The Quantitative Analysis and Visualization of NFL Passing Routes.pdf",
+      "sha256_16": "e92fc1232fcb9bdb",
+      "pages": 26,
+      "title": "University of Arkansas, Fayetteville  University of Arkansas, Fayetteville  ScholarWorks@UARK  ScholarWorks@UARK  Comput",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "The_mechanical_interactions_between_an_American_fo.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\The_mechanical_interactions_between_an_American_fo.pdf",
+      "sha256_16": "b757a5cb7422887b",
+      "pages": 18,
+      "title": "Full Terms & Conditions of access and use can be found at http://www.tandfonline.com/action/journalInformation?journalCo",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 1,
+      "equations": [
+        {
+          "page": 4,
+          "equation_text": "representing elite athletes through three tests that re ect generic classes of tasks: (1)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "The_NFL_Coaching_Network_Analysis_of_the_Social_Ne.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\The_NFL_Coaching_Network_Analysis_of_the_Social_Ne.pdf",
+      "sha256_16": "310bf021b21df9a1",
+      "pages": 8,
+      "title": "The NFL Coaching Network: Analysis of the Social Network Among Professional Football Coaches Andrew Fast and David Jense",
+      "primary_signal_family": 3,
+      "primary_category": "D",
+      "primary_cluster": "coverage_spatial",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 5,
+          "equation_text": "Degree >= 10.0",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "(PastTeam.wins <= 4)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 5,
+          "equation_text": "HeadCoach.year with team <= 1. Not surprisingly, teams",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "year_with_team <= 1.0",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "Proportion >= 0.667",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "Proportion >= 0.833",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "champ_coach = 0.0",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "Proportion >= 1.0",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": ".made_playoffs = 0",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "Count >= 5.0",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": ".year_with_team <= 1.0",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 6,
+          "equation_text": "Proportion >= 0.34",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "The_Probabilistic_Relevance_Framework_BM25_and_Bey.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\The_Probabilistic_Relevance_Framework_BM25_and_Bey.pdf",
+      "sha256_16": "11a9ef825dfd3fe5",
+      "pages": 59,
+      "title": "Foundations and Trends R  in Information Retrieval Vol. 3, No. 4 (2009) 333-389 c 2009 S. Robertson and H. Zaragoza DOI:",
+      "primary_signal_family": 4,
+      "primary_category": "E",
+      "primary_cluster": "sequential_bayesian",
+      "equations_extracted_count": 12,
+      "equations": [
+        {
+          "page": 9,
+          "equation_text": "notation P(rel|d,q) to denote P(Rel = rel|d,q).",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 9,
+          "equation_text": "d := (tf 1,...,tf |V|),",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 9,
+          "equation_text": "query: q := (qtf 1,...,qtf |V|)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 9,
+          "equation_text": "q := {i|qtf i > 0}",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 10,
+          "equation_text": "= P(d|rel,q)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 10,
+          "equation_text": "P(TF i = tf i |rel,q)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 10,
+          "equation_text": "P(TF i = tf i |rel)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 10,
+          "equation_text": "log P(TF i = tf i |rel)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 11,
+          "equation_text": "monotonous increasing function of p in[0,1).",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 11,
+          "equation_text": "3 P(ab|c) = P(a|c)P(b|c).",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 12,
+          "equation_text": "cies (tf i)iinV are assumed to be generated as stochastic observations",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 12,
+          "equation_text": "P (a,b|c) = P (a|c)",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "Visualizing NFL Player Metrics.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\Visualizing NFL Player Metrics.pdf",
+      "sha256_16": "b1dde96c213846eb",
+      "pages": 1,
+      "title": "Visualizing NFL Player Metrics Abstract This project is dedicated to reshaping the  exploration of NFL player data [1]. ",
+      "primary_signal_family": 1,
+      "primary_category": "A",
+      "primary_cluster": "weather_physics",
+      "equations_extracted_count": 0,
+      "equations": [],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    },
+    {
+      "file_name": "WHITEPAPER_DITO_Quantum_computing_guide_navigating_future_2024.pdf",
+      "path": "C:\\Users\\Garrett\\Downloads\\WHITEPAPER_DITO_Quantum_computing_guide_navigating_future_2024.pdf",
+      "sha256_16": "d80c7a67ac36e9f8",
+      "pages": 105,
+      "title": "Quantum computing:  Practical guide to  navigating the future",
+      "primary_signal_family": 4,
+      "primary_category": "E",
+      "primary_cluster": "sequential_bayesian",
+      "equations_extracted_count": 3,
+      "equations": [
+        {
+          "page": 19,
+          "equation_text": "Mathematically fidelity = 100% - error rate",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 29,
+          "equation_text": "such as T =100. A classical computer would require an astronomical 2100 time",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        },
+        {
+          "page": 30,
+          "equation_text": "a task in 1,000 steps, compared to 1,0002 = 1,000,000 steps on a classical",
+          "signalFamilyIdx": 4,
+          "category": "E",
+          "cluster": "sequential_bayesian"
+        }
+      ],
+      "extraction_engine": "pymupdf-multipage-formula-parser"
+    }
+  ],
+  "errors": []
+}

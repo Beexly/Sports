@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const DEFAULT_TAGS = ["nfl-stats", "nfl-standings", "nfl-active-slate"] as const;
-const REVALIDATE_PATHS = ["/", "/ev", "/pricing", "/fantasy/dfs", "/stats", "/standings", "/matchups", "/record", "/packages"] as const;
+const REVALIDATE_PATHS = ["/", "/ev", "/codex/01", "/calibration", "/pricing", "/fantasy/dfs", "/stats", "/standings", "/matchups", "/record", "/packages"] as const;
 const SAFE_TAG_RE = /^[a-zA-Z0-9][a-zA-Z0-9:_-]{0,63}$/;
 
 function extractBearer(header: string | null): string | null {

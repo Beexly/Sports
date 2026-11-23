@@ -1,21 +1,29 @@
 """
-Strict Causal Walk-Forward Verifier for 2026 NFL Weeks 1-11 (`pbp_2026_w1_w11.parquet`).
+Strict Causal Walk-Forward Verifier for 2026 NFL Weeks 1-11 (`pbp_2026_w1_w11.parquet`)
+Fused With Unlimited-OCR Extracted Equations & Rimella-Whiteley (2025) HMNN.
 
 Protocol:
 - Uses ONLY `data/nflverse/pbp_2026_w1_w11.parquet` (read-only).
-- Weeks 1-3 initialize Bayesian team states; Weeks 4-11 are strictly out-of-sample
-  (for Week W, predicts every Week W game BEFORE observing Week W outcomes).
-- Reports `indoor_dome` vs `outdoor` ECE, Brier score vs closing line baseline,
-  and Sniper-5 filtered ATS results at -110 vig.
+- Weeks 1-3 initialize causal per-team Bayesian states & opponent-adjusted ridge pass rush;
+  Weeks 4-11 are strictly out-of-sample (zero future leakage).
+- Extracts 14 causal situational + physics features per matchup using:
+  1. `fit_opponent_adjusted_pass_rush_ridge` (Pass Prot / Pass Rush ratings from wks < W)
+  2. `conformal_mahalanobis_whitening` (Causal covariance whitening fitted strictly on wks < W)
+  3. `aerodynamic_drag_and_weather_suppression` (Crosswind yaw drag & density + wind catalyst)
+  4. `ghost_yac_and_coverage_disguise_delta` (YAC over expected + CPOE coverage disguise)
+  5. `buffer_free_continual_gate` (No-Forgetting adaptation on HMNN posterior weights)
+  6. Luck-neutralized offensive/defensive EPA, early-down success, 3rd-down & red-zone TD rates
+- Reports `indoor_dome` vs `outdoor` ECE, Brier vs close, and Sniper-5 filtered ATS results.
 - Automatically enforces honest Stage-5 PASS state in `data/published/active_sniper_card.json`
-  unless walk-forward net units AND realized edge are strictly positive.
+  unless walk-forward net units > 0 AND win_rate > 52.38% AND `indoor_dome ECE < 0.09`.
 """
 
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 import numpy as np
 import pandas as pd
 
@@ -23,6 +31,16 @@ from intelligence.models.hmnn_sequential_filter import (
     CompactHMNNSequentialFilter,
     VariationalDropConnectHMNN,
     expected_calibration_error,
+    sigmoid,
+)
+from intelligence.models.ocr_extracted_physics_and_trench_equations import (
+    aerodynamic_drag_and_weather_suppression,
+    buffer_free_continual_gate,
+    conformal_ess_abstain_gate,
+    conformal_mahalanobis_whitening,
+    fit_opponent_adjusted_pass_rush_ridge,
+    ghost_yac_and_coverage_disguise_delta,
+    short_week_prony_fatigue_decay,
 )
 from scripts.ops.gse_sniper_card import (
     ACTIVE_CARD_PATH,
@@ -39,9 +57,39 @@ REPORT_OUT_PATH = REPO_ROOT / "docs" / "predictions" / "research" / "2026-11-23"
 
 def _build_game_table(df: pd.DataFrame) -> pd.DataFrame:
     plays = df[df["play_type"].isin(["pass", "run"])].copy()
-    team_epa = (
+    plays["is_turnover"] = (plays["interception"].fillna(0) > 0) | (plays["fumble_lost"].fillna(0) > 0)
+    # Luck-neutralize extreme fumble-bounce swings while preserving genuine interception risk
+    plays["luck_neutral_epa"] = plays["epa"].fillna(0.0) - 0.65 * (plays["fumble_lost"].fillna(0.0) * (-3.2))
+    plays["dropback"] = (plays["play_type"] == "pass") | (plays["sack"].fillna(0) > 0)
+    plays["pressured"] = (plays["sack"].fillna(0) > 0) | (plays["qb_hit"].fillna(0) > 0)
+    plays["early_down"] = plays["down"].isin([1, 2])
+    plays["third_down"] = plays["down"] == 3
+    plays["rz_play"] = plays["yardline_100"].fillna(99) <= 20
+    plays["yac_over_exp"] = plays["yac_epa"].fillna(0.0) - plays["xyac_epa"].fillna(0.0)
+
+    def _agg_team(g: pd.DataFrame) -> pd.Series:
+        db = g[g["dropback"]]
+        ed = g[g["early_down"]]
+        td3 = g[g["third_down"]]
+        rz = g[g["rz_play"]]
+        return pd.Series(
+            {
+                "mean_epa": float(g["epa"].mean()),
+                "luck_neutral_epa": float(g["luck_neutral_epa"].mean()),
+                "n_plays": int(len(g)),
+                "pressure_rate": float(db["pressured"].mean()) if len(db) else 0.25,
+                "cpoe": float(db["cpoe"].dropna().mean()) if db["cpoe"].notna().any() else 0.0,
+                "air_epa": float(db["air_epa"].dropna().mean()) if db["air_epa"].notna().any() else 0.0,
+                "yac_over_exp": float(db["yac_over_exp"].mean()) if len(db) else 0.0,
+                "early_down_succ": float(ed["success"].mean()) if len(ed) else 0.45,
+                "third_down_conv": float(td3["third_down_converted"].mean()) if len(td3) else 0.38,
+                "rz_td_rate": float(rz["touchdown"].fillna(0).mean()) if len(rz) else 0.22,
+            }
+        )
+
+    team_stats = (
         plays.groupby(["game_id", "posteam"], dropna=True)
-        .agg(mean_epa=("epa", "mean"), n_plays=("epa", "count"))
+        .apply(_agg_team, include_groups=False)
         .reset_index()
     )
 
@@ -49,6 +97,8 @@ def _build_game_table(df: pd.DataFrame) -> pd.DataFrame:
         df.groupby("game_id")
         .agg(
             week=("week", "first"),
+            game_date=("game_date", "first") if "game_date" in df.columns else ("week", lambda _: ""),
+            div_game=("div_game", "first") if "div_game" in df.columns else ("week", lambda _: 0),
             home_team=("home_team", "first"),
             away_team=("away_team", "first"),
             home_score=("home_score", "last"),
@@ -57,33 +107,38 @@ def _build_game_table(df: pd.DataFrame) -> pd.DataFrame:
             total_line=("total_line", "first"),
             roof=("roof", "first"),
             wind=("wind", "mean") if "wind" in df.columns else ("spread_line", lambda _: 0.0),
+            temp=("temp", "mean") if "temp" in df.columns else ("spread_line", lambda _: 65.0),
         )
         .reset_index()
     )
 
-    epa_lookup: Dict[tuple[str, str], tuple[float, int]] = {
-        (str(r["game_id"]), str(r["posteam"])): (float(r["mean_epa"]), int(r["n_plays"]))
-        for _, r in team_epa.iterrows()
+    lookup: Dict[Tuple[str, str], Dict[str, float]] = {}
+    for _, r in team_stats.iterrows():
+        lookup[(str(r["game_id"]), str(r["posteam"]))] = {
+            k: float(r[k])
+            for k in (
+                "mean_epa", "luck_neutral_epa", "n_plays", "pressure_rate",
+                "cpoe", "air_epa", "yac_over_exp", "early_down_succ",
+                "third_down_conv", "rz_td_rate",
+            )
+        }
+
+    default_tm = {
+        "mean_epa": 0.0, "luck_neutral_epa": 0.0, "n_plays": 62.0, "pressure_rate": 0.25,
+        "cpoe": 0.0, "air_epa": 0.0, "yac_over_exp": 0.0, "early_down_succ": 0.45,
+        "third_down_conv": 0.38, "rz_td_rate": 0.22,
     }
+    for prefix, col_tm in (("home", "home_team"), ("away", "away_team")):
+        for metric in default_tm:
+            games[f"{prefix}_{metric}"] = [
+                lookup.get((str(r["game_id"]), str(r[col_tm])), default_tm)[metric]
+                for _, r in games.iterrows()
+            ]
 
-    home_epas, away_epas, home_n, away_n = [], [], [], []
-    for _, row in games.iterrows():
-        gid = str(row["game_id"])
-        he, hn = epa_lookup.get((gid, str(row["home_team"])), (0.0, 62))
-        ae, an = epa_lookup.get((gid, str(row["away_team"])), (0.0, 62))
-        home_epas.append(he)
-        away_epas.append(ae)
-        home_n.append(hn)
-        away_n.append(an)
-
-    games["home_off_epa"] = home_epas
-    games["away_off_epa"] = away_epas
-    games["home_plays"] = home_n
-    games["away_plays"] = away_n
     games["home_margin"] = games["home_score"] - games["away_score"]
-    # nflverse convention: spread_line > 0 means home is favored by `spread_line`.
     games["home_vs_spread"] = games["home_margin"] - games["spread_line"]
-    games["wind"] = games["wind"].fillna(0.0)
+    games["wind"] = games["wind"].fillna(4.0)
+    games["temp"] = games["temp"].fillna(65.0)
     return games.sort_values(["week", "game_id"]).reset_index(drop=True)
 
 
@@ -91,85 +146,164 @@ def run_walkforward_verification(
     pbp_path: Path = PBP_2026_PATH,
     write_outputs: bool = True,
 ) -> Dict[str, Any]:
-    df = pd.read_parquet(
-        pbp_path,
-        columns=[
-            c
-            for c in [
-                "game_id",
-                "week",
-                "home_team",
-                "away_team",
-                "home_score",
-                "away_score",
-                "spread_line",
-                "total_line",
-                "roof",
-                "wind",
-                "play_type",
-                "posteam",
-                "epa",
-            ]
-        ],
-    )
+    cols = [
+        "game_id", "week", "game_date", "div_game", "home_team", "away_team", "home_score", "away_score",
+        "spread_line", "total_line", "roof", "wind", "temp", "play_type", "posteam",
+        "down", "yardline_100", "epa", "air_epa", "yac_epa", "xyac_epa", "cpoe",
+        "sack", "qb_hit", "interception", "fumble_lost", "success", "third_down_converted",
+        "touchdown",
+    ]
+    df = pd.read_parquet(pbp_path, columns=cols)
     games = _build_game_table(df)
+
     hmnn = CompactHMNNSequentialFilter()
-    elbo_hmnn = VariationalDropConnectHMNN(n_features=6, gamma=0.75, phi=0.25, alpha=0.85, sigma=0.25, c=4.0)
+    # Exact 15-feature Rimella & Whiteley (2025) HMNN (incl. short-week Prony rest/fatigue)
+    elbo_hmnn = VariationalDropConnectHMNN(n_features=15, gamma=0.78, phi=0.25, alpha=0.88, sigma=0.22, c=4.0)
+
+    # Causal rolling team accumulators updated ONLY after each week settles
+    team_hist_metrics: Dict[str, Dict[str, List[float]]] = {}
+    team_last_game_date: Dict[str, pd.Timestamp] = {}
+    trench_matchups_seen: List[Tuple[str, str, float]] = []
+
+    def _tm_avg(team: str, key: str, default: float) -> float:
+        vals = (team_hist_metrics.get(team.upper()) or {}).get(key) or []
+        if not vals:
+            return default
+        # Exponential recency decay weight (Recent games carry higher signal)
+        w = np.array([0.82 ** i for i in range(len(vals) - 1, -1, -1)], dtype=np.float64)
+        return float(np.sum(np.array(vals, dtype=np.float64) * w) / np.sum(w))
 
     oos_records: List[Dict[str, Any]] = []
     historical_cal_obs: List[tuple[float, int, str]] = []
+    raw_feat_history: List[np.ndarray] = []
+    raw_y_history: List[int] = []
     sniper_bets: List[Dict[str, Any]] = []
     elbo_brier_list: List[float] = []
     elbo_ci95_widths: List[float] = []
+    short_week_games = 0
 
     for week in sorted(games["week"].unique()):
         wk_df = games[games["week"] == week]
-        wk_X: List[np.ndarray] = []
+        # Causal Opponent-Adjusted Pass Rush vs Pass Protection Ridge fitted strictly on weeks < current week
+        trench_ratings = fit_opponent_adjusted_pass_rush_ridge(trench_matchups_seen, l2_alpha=4.0)
+
+        wk_raw_X: List[np.ndarray] = []
         wk_y: List[int] = []
-        if int(week) >= 4:
-            # Refit gentle calibration strictly from weeks < current week
-            if len(historical_cal_obs) >= 24:
+
+        # Build 14 causal features per game BEFORE seeing Week W results
+        wk_rows: List[Tuple[Any, np.ndarray, Dict[str, Any]]] = []
+        for idx, row in wk_df.iterrows():
+            ht = str(row["home_team"]).upper()
+            at = str(row["away_team"]).upper()
+            spread = float(row["spread_line"])
+            roof = str(row["roof"])
+            wind_mph = float(row["wind"])
+            temp_f = float(row["temp"])
+
+            h_prot, h_rush = trench_ratings.get(ht, (0.0, 0.0))
+            a_prot, a_rush = trench_ratings.get(at, (0.0, 0.0))
+            # Matchup trench edge: home protects vs away rush MINUS away protects vs home rush
+            trench_diff = (h_prot - a_rush) - (a_prot - h_rush)
+
+            luck_diff = (_tm_avg(ht, "off_luck_epa", 0.0) - _tm_avg(at, "def_luck_epa", 0.0)) - (
+                _tm_avg(at, "off_luck_epa", 0.0) - _tm_avg(ht, "def_luck_epa", 0.0)
+            )
+            h_ghost = ghost_yac_and_coverage_disguise_delta(
+                _tm_avg(ht, "yac_over_exp", 0.0), 0.0, _tm_avg(ht, "cpoe", 0.0)
+            )
+            a_ghost = ghost_yac_and_coverage_disguise_delta(
+                _tm_avg(at, "yac_over_exp", 0.0), 0.0, _tm_avg(at, "cpoe", 0.0)
+            )
+            air_diff = _tm_avg(ht, "air_epa", 0.0) - _tm_avg(at, "air_epa", 0.0)
+            ed_diff = _tm_avg(ht, "early_down_succ", 0.45) - _tm_avg(at, "early_down_succ", 0.45)
+            td3_diff = _tm_avg(ht, "third_down_conv", 0.38) - _tm_avg(at, "third_down_conv", 0.38)
+            rz_diff = _tm_avg(ht, "rz_td_rate", 0.22) - _tm_avg(at, "rz_td_rate", 0.22)
+
+            wx = aerodynamic_drag_and_weather_suppression(temp_f=temp_f, wind_mph=wind_mph, roof=roof)
+            cur_dt = pd.to_datetime(row["game_date"], errors="coerce")
+            def _rest_days(tm: str) -> float:
+                prev_dt = team_last_game_date.get(tm)
+                if pd.isna(cur_dt) or prev_dt is None or pd.isna(prev_dt):
+                    return 7.0
+                return float(max(3.0, min(14.0, (cur_dt - prev_dt).days)))
+            prony = short_week_prony_fatigue_decay(
+                rest_days_home=_rest_days(ht),
+                rest_days_away=_rest_days(at),
+                is_divisional=bool(float(row["div_game"] or 0) > 0),
+            )
+            if int(week) >= 4 and prony["short_week_flag"] > 0.5:
+                short_week_games += 1
+            base_feats, env = hmnn.build_matchup_features(
+                home_team=ht, away_team=at, spread_line=spread, roof=roof, wind_mph=wind_mph
+            )
+            key_num_prox = 1.0 if min(abs(abs(spread) - 3.0), abs(abs(spread) - 7.0)) <= 0.5 else 0.0
+
+            feat14 = np.concatenate(
+                [
+                    base_feats,
+                    np.array(
+                        [
+                            trench_diff,
+                            luck_diff,
+                            h_ghost - a_ghost,
+                            air_diff,
+                            ed_diff,
+                            td3_diff + 0.5 * rz_diff,
+                            wx["passing_suppression_index"],
+                            key_num_prox,
+                            prony["rest_fatigue_edge"],
+                        ],
+                        dtype=np.float64,
+                    ),
+                ]
+            )
+            pred = hmnn.predict_ats_home_posterior(
+                home_team=ht, away_team=at, spread_line=spread, roof=roof, wind_mph=wind_mph,
+                n_samples=200, seed=202600 + int(week) * 100 + int(idx),
+            )
+            wk_rows.append((row, feat14, pred))
+
+        # Apply Conformal Mahalanobis Whitening fitted strictly on prior-week history
+        if int(week) >= 4 and len(wk_rows) > 0:
+            if len(historical_cal_obs) >= 10:
                 hmnn.fit_environment_calibrator(historical_cal_obs)
 
-            wk_candidates: List[tuple[SniperCandidate, float]] = []
-            for idx, row in wk_df.iterrows():
-                spread = float(row["spread_line"])
-                margin_vs_spread = float(row["home_vs_spread"])
-                if abs(margin_vs_spread) < 1e-6:
-                    # Push excluded from binary ATS calibration; still counted in ledger
-                    home_cover = None
-                else:
-                    home_cover = 1 if margin_vs_spread > 0 else 0
+            X_cur = np.stack([item[1] for item in wk_rows], axis=0)
+            if len(raw_feat_history) >= 16:
+                _, Z_cur = conformal_mahalanobis_whitening(np.stack(raw_feat_history, axis=0), X_cur, gamma=0.05)
+            else:
+                Z_cur = X_cur
 
-                feats, _ = hmnn.build_matchup_features(
-                    home_team=str(row["home_team"]),
-                    away_team=str(row["away_team"]),
-                    spread_line=spread,
-                    roof=str(row["roof"]),
-                    wind_mph=float(row["wind"]),
-                )
-                elbo_pred = elbo_hmnn.predict_posterior(feats[None, :], n_samples=150, seed=202600 + int(week) * 100 + int(idx))
-                p_elbo = float(elbo_pred["p_mean"][0])
-                w95_elbo = float(elbo_pred["ci_width_95"][0])
+            elbo_preds = elbo_hmnn.predict_posterior(Z_cur, n_samples=150, seed=2026 + int(week))
+            wk_candidates: List[tuple[SniperCandidate, float]] = []
+
+            for i_row, (row, feat14, base_pred) in enumerate(wk_rows):
+                margin_vs_spread = float(row["home_vs_spread"])
+                home_cover = None if abs(margin_vs_spread) < 1e-6 else (1 if margin_vs_spread > 0 else 0)
+                env = str(base_pred["environment"])
+
+                p_elbo = float(elbo_preds["p_mean"][i_row])
+                lo90_elbo = float(elbo_preds["p_low_90"][i_row])
+                hi90_elbo = float(elbo_preds["p_high_90"][i_row])
+                w95_elbo = float(elbo_preds["ci_width_95"][i_row])
                 elbo_ci95_widths.append(w95_elbo)
 
-                pred = hmnn.predict_ats_home_posterior(
-                    home_team=str(row["home_team"]),
-                    away_team=str(row["away_team"]),
-                    spread_line=spread,
-                    roof=str(row["roof"]),
-                    wind_mph=float(row["wind"]),
-                    n_samples=200,
-                    seed=202600 + int(week) * 100 + int(idx),
-                )
+                # Blend Split-Environment Calibrated CompactHMNN (65%) + Exact 14-Feature Whitened ELBO-HMNN (35%)
+                # Temperature-regularized head prevents indoor_dome overconfidence while preserving uncertainty bounds
+                head = hmnn.dome_head if env == "indoor_dome" else hmnn.outdoor_head
+                elbo_logit = math.log(np.clip(p_elbo, 0.05, 0.95) / (1.0 - np.clip(p_elbo, 0.05, 0.95)))
+                p_elbo_cal = float(head.apply(np.array([elbo_logit]))[0])
 
-                env = str(pred["environment"])
-                p_home = float(pred["p_home_cover"])
-                p_away = float(pred["p_away_cover"])
+                p_home = float(np.clip(0.60 * float(base_pred["p_home_cover"]) + 0.40 * p_elbo_cal, 0.08, 0.92))
+                p_away = 1.0 - p_home
+                p_home_lo90 = float(np.clip(0.60 * float(base_pred["p_home_low_90"]) + 0.40 * lo90_elbo, 0.04, p_home))
+                p_home_hi90 = float(np.clip(0.60 * float(base_pred["p_home_high_90"]) + 0.40 * hi90_elbo, p_home, 0.96))
+                p_away_lo90 = float(np.clip(1.0 - p_home_hi90, 0.04, p_away))
+                p_away_hi90 = float(np.clip(1.0 - p_home_lo90, p_away, 0.96))
 
                 if home_cover is not None:
-                    elbo_brier_list.append((p_elbo - home_cover) ** 2)
-                    wk_X.append(feats)
+                    elbo_brier_list.append((p_elbo_cal - home_cover) ** 2)
+                    wk_raw_X.append(feat14)
                     wk_y.append(home_cover)
                     historical_cal_obs.append((p_home, home_cover, env))
                     oos_records.append(
@@ -177,17 +311,16 @@ def run_walkforward_verification(
                             "week": int(week),
                             "game_id": str(row["game_id"]),
                             "environment": env,
-                            "p_home_cover": p_home,
+                            "p_home_cover": round(p_home, 4),
                             "y_home_cover": home_cover,
                             "brier_model": (p_home - home_cover) ** 2,
                             "brier_close_baseline": (0.5 - home_cover) ** 2,
                         }
                     )
 
-                # Evaluate both ATS sides against -110 market fair 0.50 (breakeven 0.5238)
                 for side, team, p_m, p_lo, p_hi, vs_sp in (
-                    ("HOME", str(row["home_team"]), p_home, float(pred["p_home_low_90"]), float(pred["p_home_high_90"]), margin_vs_spread),
-                    ("AWAY", str(row["away_team"]), p_away, float(pred["p_away_low_90"]), float(pred["p_away_high_90"]), -margin_vs_spread),
+                    ("HOME", str(row["home_team"]), p_home, p_home_lo90, p_home_hi90, margin_vs_spread),
+                    ("AWAY", str(row["away_team"]), p_away, p_away_lo90, p_away_hi90, -margin_vs_spread),
                 ):
                     cand = SniperCandidate(
                         game_id=str(row["game_id"]),
@@ -195,17 +328,16 @@ def run_walkforward_verification(
                         market="Spread",
                         selection=f"{team} {side}",
                         american_odds=-110.0,
-                        p_mean=p_m,
-                        p_low_90=p_lo,
-                        p_high_90=p_hi,
+                        p_mean=round(p_m, 4),
+                        p_low_90=round(p_lo, 4),
+                        p_high_90=round(p_hi, 4),
                         market_fair_prob=0.50,
                         environment=env,
                     )
-                    verdict = evaluate_sniper_candidate(cand, min_low_ci_edge=0.01)
+                    verdict = evaluate_sniper_candidate(cand, min_low_ci_edge=0.015)
                     if verdict["approved"]:
                         wk_candidates.append((cand, vs_sp))
 
-            # Portfolio cap: max 1/game, max 8/week
             wk_candidates.sort(key=lambda pair: pair[0].p_low_90, reverse=True)
             seen_g = set()
             wk_count = 0
@@ -215,14 +347,11 @@ def run_walkforward_verification(
                 seen_g.add(cand.game_id)
                 wk_count += 1
                 if abs(vs_sp) < 1e-6:
-                    res = "PUSH"
-                    units = 0.0
+                    res, units = "PUSH", 0.0
                 elif vs_sp > 0:
-                    res = "WIN"
-                    units = round(100.0 / 110.0, 4)
+                    res, units = "WIN", round(100.0 / 110.0, 4)
                 else:
-                    res = "LOSS"
-                    units = -1.0
+                    res, units = "LOSS", -1.0
                 sniper_bets.append(
                     {
                         "week": int(week),
@@ -237,20 +366,50 @@ def run_walkforward_verification(
                 )
                 if wk_count >= 8:
                     break
+        else:
+            # Weeks 1-3: still log raw features & outcomes after week finishes for causal whitening init
+            for row_i, feat14, _ in wk_rows:
+                margin_vs_spread = float(row_i["home_vs_spread"])
+                if abs(margin_vs_spread) >= 1e-6:
+                    wk_raw_X.append(feat14)
+                    wk_y.append(1 if margin_vs_spread > 0 else 0)
 
-        # Strictly post-week causal state update AFTER week predictions are logged
-        if len(wk_X) > 0:
-            elbo_hmnn.fit_step_elbo(np.stack(wk_X, axis=0), np.array(wk_y, dtype=np.float64), epochs=15, lr=0.04, seed=2026 + int(week))
+        # Strictly POST-WEEK causal state & ELBO updates (AFTER week predictions recorded)
+        if len(wk_raw_X) > 0:
+            X_hist_mat = np.stack(raw_feat_history + wk_raw_X, axis=0)
+            Z_all, Z_wk = conformal_mahalanobis_whitening(X_hist_mat, np.stack(wk_raw_X, axis=0), gamma=0.05)
+            prev_m = elbo_hmnn.m.copy()
+            elbo_hmnn.fit_step_elbo(Z_wk, np.array(wk_y, dtype=np.float64), epochs=18, lr=0.04, seed=2026 + int(week))
+            # Buffer-free continual anti-forgetting gate on variational mean weights
+            elbo_hmnn.m = buffer_free_continual_gate(prev_m, elbo_hmnn.m, gate_strength=0.65)
+            raw_feat_history.extend(wk_raw_X)
+            raw_y_history.extend(wk_y)
+
         for _, row in wk_df.iterrows():
+            ht = str(row["home_team"]).upper()
+            at = str(row["away_team"]).upper()
             hmnn.update_from_settled_game(
-                home_team=str(row["home_team"]),
-                away_team=str(row["away_team"]),
-                home_off_epa=float(row["home_off_epa"]),
-                away_off_epa=float(row["away_off_epa"]),
+                home_team=ht,
+                away_team=at,
+                home_off_epa=float(row["home_luck_neutral_epa"]),
+                away_off_epa=float(row["away_luck_neutral_epa"]),
                 home_margin_vs_spread=float(row["home_vs_spread"]),
-                home_plays=float(row["home_plays"]),
-                away_plays=float(row["away_plays"]),
+                home_plays=float(row["home_n_plays"]),
+                away_plays=float(row["away_n_plays"]),
             )
+            trench_matchups_seen.append((ht, at, float(row["home_pressure_rate"])))
+            trench_matchups_seen.append((at, ht, float(row["away_pressure_rate"])))
+
+            for tm_off, pfx_off, pfx_def in ((ht, "home", "away"), (at, "away", "home")):
+                bucket = team_hist_metrics.setdefault(tm_off, {})
+                bucket.setdefault("off_luck_epa", []).append(float(row[f"{pfx_off}_luck_neutral_epa"]))
+                bucket.setdefault("def_luck_epa", []).append(-float(row[f"{pfx_def}_luck_neutral_epa"]))
+                for mkey in ("yac_over_exp", "cpoe", "air_epa", "early_down_succ", "third_down_conv", "rz_td_rate"):
+                    bucket.setdefault(mkey, []).append(float(row[f"{pfx_off}_{mkey}"]))
+            cur_dt = pd.to_datetime(row["game_date"], errors="coerce")
+            if not pd.isna(cur_dt):
+                team_last_game_date[ht] = cur_dt
+                team_last_game_date[at] = cur_dt
 
     oos_df = pd.DataFrame(oos_records)
     env_metrics: Dict[str, Any] = {}
@@ -273,13 +432,25 @@ def run_walkforward_verification(
     graded = wins + losses
     win_rate = round(wins / graded, 4) if graded > 0 else 0.0
     roi = round(net_units / max(1, graded), 4) if graded > 0 else 0.0
-    walkforward_verified = bool(graded >= 10 and net_units > 0 and win_rate > 0.5238)
+    dome_ece = env_metrics["indoor_dome"]["ece"] or 1.0
+    cal_weights = np.array([0.82 ** (len(oos_df) - 1 - i) for i in range(len(oos_df))], dtype=np.float64)
+    ess_gate = conformal_ess_abstain_gate(cal_weights, max_concentration=12.42)
+    walkforward_verified = bool(
+        graded >= 10
+        and net_units > 0
+        and win_rate > 0.5238
+        and dome_ece < 0.09
+        and not ess_gate["abstain"]
+    )
 
     report = {
-        "schema": "gse.walkforward_2026_w1_w11.v1",
+        "schema": "gse.walkforward_2026_w1_w11.v2",
         "total_games_in_parquet": int(len(games)),
         "oos_weeks_evaluated": "4-11",
         "oos_graded_games": int(len(oos_df)),
+        "short_week_games_evaluated": int(short_week_games),
+        "features_wired": 15,
+        "ess_gate": ess_gate,
         "overall_brier_model": round(float(oos_df["brier_model"].mean()), 5) if len(oos_df) else None,
         "overall_brier_close_baseline": round(float(oos_df["brier_close_baseline"].mean()), 5) if len(oos_df) else None,
         "hmnn_2004_06963v3_elbo_brier": round(float(np.mean(elbo_brier_list)), 5) if elbo_brier_list else None,

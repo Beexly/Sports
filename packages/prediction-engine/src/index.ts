@@ -6190,3 +6190,16 @@ export {
   type RoofPosture,
   type NflStadiumVenueSpec,
 } from "./edge-lab/stadium-registry.js";
+
+export {
+  getAsOfGameWeather,
+  buildForecastUrl,
+  buildHistoricalForecastUrl,
+  __internals as weatherEdgeInternals,
+  type StadiumSite,
+  type GameWeatherQuery,
+  type WeatherSource as NflWeatherEdgeSource,
+  type CandidateSignals as WeatherCandidateSignals,
+  type WeatherFeatures,
+  type WeatherDeps,
+} from "./nfl/weather-edge.js";

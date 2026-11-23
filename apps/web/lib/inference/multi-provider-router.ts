@@ -428,6 +428,7 @@ async function callOpenRouterWithCostTracking(
         model: candidate.model,
         max_tokens: req.maxTokens ?? 1024,
         temperature: req.temperature ?? 0.2,
+        provider: { data_collection: "deny" },
         messages: [
           { role: "system", content: req.system },
           { role: "user", content: req.user },

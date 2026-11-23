@@ -167,6 +167,7 @@ class ModelRouter:
                 "messages": messages,
                 "temperature": temperature,
                 "max_tokens": 4096,
+                "provider": {"data_collection": "deny"},
             }
             req = urllib.request.Request(
                 url,

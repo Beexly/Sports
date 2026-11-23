@@ -88,6 +88,7 @@ const ROUTES: ReadonlyArray<{
   { path: "/verify", priority: 0.6, changeFrequency: "daily" },
   { path: "/clv", priority: 0.7, changeFrequency: "daily" },
   { path: "/calibration", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/codex/01", priority: 0.75, changeFrequency: "weekly" },
   { path: "/fable", priority: 0.6, changeFrequency: "weekly" },
   { path: "/kill-ledger", priority: 0.6, changeFrequency: "monthly" },
   { path: "/bookgrade", priority: 0.6, changeFrequency: "monthly" },
