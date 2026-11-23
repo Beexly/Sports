@@ -1,6 +1,6 @@
 {
   "schema": "gse_week12_thanksgiving_pack_v1",
-  "generated_at_utc": "2026-11-23T13:12:09Z",
+  "generated_at_utc": "2026-11-23T18:38:46Z",
   "sku": "week-12-thanksgiving-slate",
   "price_usd": 14,
   "games": [
@@ -41,11 +41,7 @@
       "projected_total": 47.643,
       "projected_home_margin": 8.178,
       "ml_total_residual": 0.2596,
-      "ml_margin_residual": -0.322,
-      "situational_context": {
-        "flag": "DAL_WEEK11_OL_AND_DAK_EXTREMUM_VERIFIED_WITH_YIM0E_SHRINK",
-        "summary": "Dak posted 0.6639 EPA/play on 37 dropbacks vs TEN (#3/322 OL composite score, 0 sacks); @yim0e sign-flip selection correction caps extremum hype (p_true_rank_1=0.185)."
-      }
+      "ml_margin_residual": -0.322
     },
     {
       "game_id": "2026_12_KC_BUF",
@@ -71,12 +67,7 @@
       "projected_total": 40.453,
       "projected_home_margin": -1.462,
       "ml_total_residual": -0.0855,
-      "ml_margin_residual": 0.0383,
-      "situational_context": {
-        "flag": "DEN_JONAH_COLEMAN_WORKHORSE_AND_LOW_EXPLOSIVE_CAUTION",
-        "summary": "Jonah Coleman logged 24 car / 111 yds / 3 TDs (+0.196 EPA/att, 66.7% succ), while DEN offensive explosive rate was 8.8%."
-      }
+      "ml_margin_residual": 0.0383
     }
-  ],
-  "situational_overlay_ref": "data/engine/week12_situational_and_luck_overlay_2026_11_23.json"
+  ]
 }

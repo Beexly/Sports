@@ -44,6 +44,12 @@ COST_MATRIX_5X5 = (
 )
 
 N_WORLDS = 10_000
+# Cycle 17.1 publishable prop markets. pass_yds / pass_att stay research-only: W11 full-board hit rates
+# were 28.6% and 38.1% (n=21 each), so the evidence does not support publishing them yet.
+PUBLISHABLE_PROP_MARKETS = {"rush_yds", "rush_att", "receptions", "rec_yds", "pass_comp", "pass_tds", "ints", "fg_made", "anytime_td"}
+# Cycle 17.1 generative Dirichlet concentrations (dispersion is produced natively, no post-sim affine hack)
+TARGET_CONC_GENERATIVE = 28.0
+RUSH_CONC_GENERATIVE = 26.0
 
 
 def _utc_now() -> str:
@@ -286,7 +292,7 @@ def simulate_pass3_worlds(
         simulate_drive_stall_field_goals,
     )
 
-    disp_cfg = fit_walkforward_dispersion_params()
+    disp_cfg = {**fit_walkforward_dispersion_params(), "target_conc": TARGET_CONC_GENERATIVE, "rush_conc": RUSH_CONC_GENERATIVE}
     game_summaries: dict[str, Any] = {}
     game_period_worlds: dict[str, dict[str, np.ndarray]] = {}
     team_fg_made: dict[str, np.ndarray] = {}
@@ -363,8 +369,8 @@ def simulate_pass3_worlds(
             residual_bundle=g.get("residual_bundle"),
             mode="layered_stack",
         )
-        mu_aw = float(np.clip(0.5 * layered["mu_aw"] + 0.5 * (0.5 * (exp_tot - exp_margin)), 9.5, 42.0))
-        mu_hm = float(np.clip(0.5 * layered["mu_hm"] + 0.5 * (0.5 * (exp_tot + exp_margin)), 9.5, 42.0))
+        mu_aw = float(np.clip(0.80 * layered["mu_aw"] + 0.20 * (0.5 * (exp_tot - exp_margin)), 9.5, 42.0))
+        mu_hm = float(np.clip(0.80 * layered["mu_hm"] + 0.20 * (0.5 * (exp_tot + exp_margin)), 9.5, 42.0))
 
         t_raw = rng.standard_t(df=4.0, size=(N_WORLDS, 3))
         z_env = t_raw[:, 0] / math.sqrt(2.0)
@@ -493,7 +499,7 @@ def simulate_pass3_worlds(
             team_comps = np.clip(team_pass_yds / (eb_ypcomp * 0.985), 12.0, 38.0)
 
             def _eb_comp_weight(pl: dict[str, Any]) -> float:
-                gp = max(0, int(pl.get("player_gp") or 0))
+                gp = max(0, int(pl.get("healthy_gp") or pl.get("player_gp") or 0))
                 dk_avg = float(pl["dk_avg_ppg"])
                 sal_prior = max(0.0, (float(pl["salary"]) - 2800.0) / 360.0)
                 if gp == 0 and dk_avg <= 0.1:
@@ -504,7 +510,7 @@ def simulate_pass3_worlds(
                     if pos_p in ("WR", "TE")
                     else float(np.clip(0.14 * dk_avg + 0.06 * sal_prior, 0.35, 3.00))
                 )
-                u = pl.get("pbp_usage")
+                u = (pl.get("healthy_pbp_usage") or pl.get("pbp_usage"))
                 if u and gp > 0:
                     rec_cnt = float(u.get("receptions", 0.0))
                     tgt_cnt = float(u.get("targets", 0.0))
@@ -528,7 +534,7 @@ def simulate_pass3_worlds(
 
             def _eb_ypr(pl: dict[str, Any]) -> float:
                 pos_prior = {"WR": 12.5, "TE": 10.1, "RB": 6.2}.get(pl["position"], 10.5)
-                u = pl.get("pbp_usage") or {}
+                u = (pl.get("healthy_pbp_usage") or pl.get("pbp_usage")) or {}
                 rec_cnt = float(u.get("receptions", 0.0))
                 if rec_cnt >= 3.0:
                     obs_ypr = float(np.clip(float(u.get("rec_yds", 0.0)) / rec_cnt, 3.8, 22.0))
@@ -537,9 +543,9 @@ def simulate_pass3_worlds(
                 return pos_prior
 
             def _eb_rz_td_weight(pl: dict[str, Any]) -> float:
-                gp = max(0, int(pl.get("player_gp") or 0))
+                gp = max(0, int(pl.get("healthy_gp") or pl.get("player_gp") or 0))
                 base_c = _eb_comp_weight(pl) * (1.15 if pl["position"] in ("WR", "TE") else 0.65)
-                u = pl.get("pbp_usage")
+                u = (pl.get("healthy_pbp_usage") or pl.get("pbp_usage"))
                 if u and gp > 0:
                     pbp_rz = (
                         float(u.get("rz_targets", 0.0)) * 0.55
@@ -553,7 +559,7 @@ def simulate_pass3_worlds(
             max_tm_rb_sal = max((float(pool[i]["salary"]) for i in rbs), default=4000.0)
 
             def _eb_rush_weight(pl: dict[str, Any]) -> float:
-                gp = max(0, int(pl.get("player_gp") or 0))
+                gp = max(0, int(pl.get("healthy_gp") or pl.get("player_gp") or 0))
                 dk_avg = float(pl["dk_avg_ppg"])
                 sal = float(pl["salary"])
                 sal_prior = max(0.0, (sal - 3500.0) / 310.0)
@@ -562,7 +568,7 @@ def simulate_pass3_worlds(
                 if gp == 0 and dk_avg <= 0.1:
                     return 0.02
                 role_prior = max(0.20, 0.30 * dk_avg + 0.55 * sal_prior)
-                u = pl.get("pbp_usage")
+                u = (pl.get("healthy_pbp_usage") or pl.get("pbp_usage"))
                 if u and gp >= 2:
                     ewma_ra = float(u.get("ewma_rush_att_pg", float(u.get("rush_att", 0.0)) / gp))
                     ewma_ry = float(u.get("ewma_rush_yds_pg", float(u.get("rush_yds", 0.0)) / gp))
@@ -591,7 +597,7 @@ def simulate_pass3_worlds(
                 return w_val
 
             def _eb_ypc(pl: dict[str, Any]) -> float:
-                u = pl.get("pbp_usage") or {}
+                u = (pl.get("healthy_pbp_usage") or pl.get("pbp_usage")) or {}
                 att = float(u.get("rush_att", 0.0))
                 if att >= 8.0:
                     obs_ypc = float(np.clip(float(u.get("rush_yds", 0.0)) / att, 2.5, 6.2))
@@ -999,7 +1005,7 @@ def evaluate_360_stage5_gate(
                     pick_home = (mh - fh) >= (ma - fa)
                     raw_p = mh if pick_home else ma
                     fair_p = float(fh if pick_home else fa)
-                    cal_p, conf = calibrate_stage5_probability(raw_p, "period_ml", healthy_gp=8, market_fair_prob=fair_p, market_blend_weight=0.35)
+                    cal_p, conf = calibrate_stage5_probability(raw_p, "period_ml", healthy_gp=8, market_fair_prob=fair_p, market_blend_weight=0.58)
                     edge_cal = cal_p - fair_p
                     side_pick = f"{hm_g} ML" if pick_home else f"{aw_g} ML"
                     cid = f"{m}|{per_name}|moneyline"
@@ -1010,6 +1016,7 @@ def evaluate_360_stage5_gate(
                         "matchup": m,
                         "period": per_name,
                         "market_family": "moneyline",
+                        "direction": "ML",
                         "side": side_pick if qual else "PASS",
                         "raw_model_prob": round(raw_p, 4),
                         "calibrated_prob": cal_p,
@@ -1035,7 +1042,7 @@ def evaluate_360_stage5_gate(
                     pick_home = (mh - fh) >= (ma - fa)
                     raw_p = mh if pick_home else ma
                     fair_p = float(fh if pick_home else fa)
-                    cal_p, conf = calibrate_stage5_probability(raw_p, "period_spread", healthy_gp=8, market_fair_prob=fair_p, market_blend_weight=0.35)
+                    cal_p, conf = calibrate_stage5_probability(raw_p, "period_spread", healthy_gp=8, market_fair_prob=fair_p, market_blend_weight=0.58)
                     edge_cal = cal_p - fair_p
                     side_lbl = f"{hm_g} {hl:+g}" if pick_home else f"{aw_g} {-float(hl):+g}"
                     cid = f"{m}|{per_name}|spread"
@@ -1046,6 +1053,7 @@ def evaluate_360_stage5_gate(
                         "matchup": m,
                         "period": per_name,
                         "market_family": "spread",
+                        "direction": "SPREAD",
                         "side": side_lbl if qual else "PASS",
                         "raw_model_prob": round(raw_p, 4),
                         "calibrated_prob": cal_p,
@@ -1072,7 +1080,7 @@ def evaluate_360_stage5_gate(
                     pick_over = (mo - fo) >= (mu - fu)
                     raw_p = mo if pick_over else mu
                     fair_p = float(fo if pick_over else fu)
-                    cal_p, conf = calibrate_stage5_probability(raw_p, "period_total", healthy_gp=8, market_fair_prob=fair_p, market_blend_weight=0.35)
+                    cal_p, conf = calibrate_stage5_probability(raw_p, "period_total", healthy_gp=8, market_fair_prob=fair_p, market_blend_weight=0.58)
                     edge_cal = cal_p - fair_p
                     side_lbl = f"OVER {ln}" if pick_over else f"UNDER {ln}"
                     cid = f"{m}|{per_name}|total"
@@ -1083,8 +1091,11 @@ def evaluate_360_stage5_gate(
                         "matchup": m,
                         "period": per_name,
                         "market_family": "total",
+                        "direction": "OVER" if pick_over else "UNDER",
                         "side": side_lbl if qual else "PASS",
                         "sim_mean_total": round(float(np.mean(g_tot)), 2),
+                        "sim_mean": round(float(np.mean(g_tot)), 2),
+                        "line": float(ln),
                         "market_line": ln,
                         "raw_model_prob": round(raw_p, 4),
                         "calibrated_prob": cal_p,
@@ -1183,7 +1194,7 @@ def evaluate_360_stage5_gate(
             qual = (
                 (gp >= 4)
                 and (status_p != "Q")
-                and (mkt in {"rush_yds", "receptions", "rec_yds", "pass_comp", "fg_made"})
+                and (mkt in PUBLISHABLE_PROP_MARKETS)
                 and (edge_cal >= 0.018)
                 and (arr_mean > 0.1)
                 and bool(div_check["publishAllowed"])
@@ -1216,6 +1227,11 @@ def evaluate_360_stage5_gate(
                 "publishAllowed": qual,
                 "decision": div_check["decision"] if not div_check["publishAllowed"] else ("QUALIFY" if qual else "PASS"),
             }
+            _gs = sim["game_summaries"].get(m, {})
+            _hm_margin = float(_gs.get("sim_home_spread_mean", 0.0))
+            pv_obj["direction"] = side
+            pv_obj["healthy_gp"] = gp
+            pv_obj["projected_team_margin"] = round(_hm_margin if p_team == hm_g else -_hm_margin, 2)
             prop_verdicts.append(pv_obj)
             prop_cands.append(pv_obj)
 

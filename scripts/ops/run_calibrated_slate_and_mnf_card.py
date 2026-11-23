@@ -126,8 +126,83 @@ def _attach_layer1_and_residuals(
         g["residual_bundle"] = ml_bundle
 
 
+def _healthy_week_stats(pbp_path: Path) -> dict[tuple[str, str], dict[int, dict[str, float]]]:
+    """Per (abbrev-name key, team) per-week box stats from read-only PBP (W1-W10)."""
+    cols = [
+        "week", "posteam", "passer_player_name", "rusher_player_name", "receiver_player_name",
+        "pass_attempt", "complete_pass", "passing_yards", "pass_touchdown", "interception",
+        "rush_attempt", "rushing_yards", "rush_touchdown", "receiving_yards",
+    ]
+    df = pd.read_parquet(pbp_path, columns=cols)
+    out: dict[tuple[str, str], dict[int, dict[str, float]]] = {}
+
+    def _add(name: Any, team: Any, wk: Any, vals: dict[str, float]) -> None:
+        if name is None or (isinstance(name, float) and np.isnan(name)) or team is None:
+            return
+        key = (norm_player(str(name)), str(team))
+        slot = out.setdefault(key, {}).setdefault(int(wk), {})
+        for k, v in vals.items():
+            slot[k] = slot.get(k, 0.0) + float(v)
+
+    for r in df[df["passer_player_name"].notna()].groupby(["passer_player_name", "posteam", "week"]).agg(
+        pass_att=("pass_attempt", "sum"), completions=("complete_pass", "sum"),
+        pass_yds=("passing_yards", "sum"), pass_tds=("pass_touchdown", "sum"), ints=("interception", "sum"),
+    ).reset_index().itertuples(index=False):
+        _add(r.passer_player_name, r.posteam, r.week, {
+            "pass_att": r.pass_att, "completions": r.completions, "pass_yds": r.pass_yds,
+            "pass_tds": r.pass_tds, "ints": r.ints,
+        })
+    for r in df[df["rusher_player_name"].notna()].groupby(["rusher_player_name", "posteam", "week"]).agg(
+        rush_att=("rush_attempt", "sum"), rush_yds=("rushing_yards", "sum"), rush_tds=("rush_touchdown", "sum"),
+    ).reset_index().itertuples(index=False):
+        _add(r.rusher_player_name, r.posteam, r.week, {
+            "rush_att": r.rush_att, "rush_yds": r.rush_yds, "rush_tds": r.rush_tds,
+        })
+    rec_df = df[df["receiver_player_name"].notna()]
+    for r in rec_df.groupby(["receiver_player_name", "posteam", "week"]).agg(
+        targets=("pass_attempt", "sum"), receptions=("complete_pass", "sum"),
+        rec_yds=("receiving_yards", "sum"), rec_tds=("pass_touchdown", "sum"),
+    ).reset_index().itertuples(index=False):
+        _add(r.receiver_player_name, r.posteam, r.week, {
+            "targets": r.targets, "receptions": r.receptions, "rec_yds": r.rec_yds, "rec_tds": r.rec_tds,
+        })
+    return out
+
+
+def _abbrev_key(full_name: str) -> str:
+    parts = (full_name or "").replace(".", ". ").split()
+    parts = [p for p in parts if p]
+    if len(parts) >= 2:
+        return norm_player(f"{parts[0][0]}.{parts[-1]}")
+    return norm_player(full_name)
+
+
+def _rebuild_usage_from_weeks(base: dict[str, Any], weeks: dict[int, dict[str, float]], healthy: set[int]) -> dict[str, Any] | None:
+    """Recompute cumulative / L4 / EWMA usage strictly across healthy (>=22% snap) weeks."""
+    hw = sorted(w for w in weeks if w in healthy)
+    if not hw:
+        return None
+    sum_keys = ("pass_att", "completions", "pass_yds", "pass_tds", "ints", "rush_att", "rush_yds",
+                "rush_tds", "targets", "receptions", "rec_yds", "rec_tds")
+    out = dict(base)
+    for k in sum_keys:
+        out[k] = float(sum(weeks[w].get(k, 0.0) for w in hw))
+    last4 = hw[-4:]
+    out["l4_gp"] = len(last4)
+    for k in ("rush_att", "rush_yds", "receptions", "rec_yds"):
+        out[f"l4_{k}"] = float(sum(weeks[w].get(k, 0.0) for w in last4))
+    for k, ek in (("rush_att", "ewma_rush_att_pg"), ("rush_yds", "ewma_rush_yds_pg"),
+                  ("receptions", "ewma_receptions_pg"), ("rec_yds", "ewma_rec_yds_pg")):
+        e = None
+        for w in hw:
+            v = float(weeks[w].get(k, 0.0))
+            e = v if e is None else 0.55 * v + 0.45 * e
+        out[ek] = round(float(e or 0.0), 3)
+    return out
+
+
 def _tune_healthy_usage_on_pool(pkg: dict[str, Any]) -> None:
-    """Apply snap_counts_2026_w1_w10 healthy-GP updates cleanly onto pkg active_pool."""
+    """Attach snap-filtered `healthy_gp` AND `healthy_pbp_usage` (injury-exit weeks excluded) per player."""
     snap_p = REPO_ROOT / "data" / "nflverse" / "snap_counts_2026_w1_w10.parquet"
     if not snap_p.exists():
         return
@@ -142,37 +217,47 @@ def _tune_healthy_usage_on_pool(pkg: dict[str, Any]) -> None:
             wk = int(getattr(row, "week", 0) or 0)
             if nk and wk > 0:
                 snap_wks.setdefault(nk, set()).add(wk)
+    pbp_p = REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w10.parquet"
+    week_stats = _healthy_week_stats(pbp_p) if pbp_p.exists() else {}
     for p in pkg["active_pool"]:
         nk = norm_player(p["name"])
         hw = snap_wks.get(nk)
-        if hw:
-            p["healthy_gp"] = len(hw)
+        if not hw:
+            continue
+        p["healthy_gp"] = len(hw)
+        wk_map = week_stats.get((_abbrev_key(p["name"]), str(p.get("team"))))
+        base = p.get("pbp_usage")
+        if wk_map and base:
+            active_weeks = {w for w, st in wk_map.items() if sum(st.values()) > 0}
+            if active_weeks - hw:  # at least one injury-exit / low-snap week to exclude
+                rebuilt = _rebuild_usage_from_weeks(base, wk_map, hw)
+                if rebuilt is not None:
+                    p["healthy_pbp_usage"] = rebuilt
+                    p["healthy_gp"] = len([w for w in wk_map if w in hw]) or p["healthy_gp"]
+
+
+_DISCRETE_COUNT_KEYS = ("pass_att", "pass_comp", "rush_att", "receptions")
+_CONTINUOUS_YARD_KEYS = {"pass_yds": 1.06, "rush_yds": 1.06, "rec_yds": 1.06}
 
 
 def _calibrate_post_sim_scale_for_iqr(sim: dict[str, Any], pkg: dict[str, Any], pin360: dict[str, Any]) -> dict[str, Any]:
-    """Apply pre-game W1-10 empirical CV ratios preserving unbiased means & 50% IQR."""
+    """Cycle 17.1: never touch discrete integer counts; mean-preserving power dispersion on yardage only.
+
+    Discrete counts (receptions, attempts, completions, FG, INT, TDs) stay exact integers. Yardage keeps
+    zero-stat worlds at exactly 0.0 and column means equal to the input means (no clipping bias).
+    """
     out = dict(sim)
-    scale_map = {
-        "pass_yds": 1.16,
-        "pass_att": 1.02,
-        "pass_comp": 1.00,
-        "rush_yds": 1.19,
-        "rush_att": 0.96,
-        "rec_yds": 1.19,
-        "receptions": 1.22,
-    }
-    for key, alpha in scale_map.items():
+    for key, alpha in _CONTINUOUS_YARD_KEYS.items():
         arr = np.asarray(sim[key], dtype=np.float64)
         mu = arr.mean(axis=0, keepdims=True)
-        scaled = np.maximum(0.0, mu + alpha * (arr - mu))
+        pos = np.maximum(0.0, arr)
+        pow_arr = np.power(pos + 1e-6, alpha)
+        pow_mean = np.maximum(1e-9, pow_arr.mean(axis=0, keepdims=True))
+        scaled = np.where(pos > 0.0, pow_arr * (np.maximum(mu, 0.0) / pow_mean), 0.0)
+        # exact mean restoration (zeros stay zero)
+        s_mean = scaled.mean(axis=0, keepdims=True)
+        scaled = np.where(s_mean > 1e-9, scaled * (np.maximum(mu, 0.0) / np.maximum(s_mean, 1e-9)), scaled)
         out[key] = scaled.astype(np.float32)
-
-    fg_new = {}
-    for tm, vec in (sim.get("team_fg_made") or {}).items():
-        v64 = vec.astype(np.float64)
-        mu = float(np.mean(v64))
-        fg_new[tm] = np.clip(mu + 0.95 * (v64 - mu), 0.0, 6.0).astype(np.float32)
-    out["team_fg_made"] = fg_new
     return out
 
 

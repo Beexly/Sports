@@ -1,0 +1,1251 @@
+{
+ "schema": "gse_week11_full_grain_learning_audit_v1",
+ "generated_at_utc": "2026-11-23T19:03:03Z",
+ "pbp_rows_audited": 2050,
+ "scrimmage_snaps_audited": 1477,
+ "jev_spine_snaps_audited": 1883,
+ "jev_spine_snaps_audited_completed_games": 1743,
+ "games_completed_audited": 12,
+ "mnf_pending_game": "CIN@WAS",
+ "evaluated_board_rows": 3030,
+ "audit_rows": 644,
+ "audit_rows_by_grain": {
+  "GRAIN_1_TEAM_SNAP_SPINE": 224,
+  "GRAIN_1B_SNAP_STATE_CELL": 40,
+  "GRAIN_2_SIM_PASS_PROGRESSION": 258,
+  "GRAIN_3_PASS_DISCIPLINE_SUMMARY": 23,
+  "GRAIN_4_COACHING_AND_CHARTING_SIGNALS": 81,
+  "GRAIN_5_DFS_MILP_PORTFOLIO": 18
+ },
+ "board_rows_by_source": {
+  "CYCLE16_PROPS": 567,
+  "CYCLE17_1_PROPS": 567,
+  "CYCLE16_PERIODS": 108,
+  "CYCLE17_1_PERIODS": 108,
+  "TNF_IND_HOU_STAGE5": 1561,
+  "DFS_sun_mon_dg156776": 57,
+  "DFS_early_only_dg156775": 20,
+  "DFS_afternoon_only_dg156777": 17,
+  "DFS_MIN@SF_SNF_dg156792": 10,
+  "DFS_MIN@SF_SNF_dg156792_evans_0pct_out": 5,
+  "DFS_CIN@WAS_MNF_dg156793": 10
+ },
+ "board_outcomes": {
+  "WON": 1335,
+  "LOST": 897,
+  "PENDING": 142,
+  "VOID": 2,
+  "UNGRADED_NO_PBP_RECORD": 12,
+  "PUSHED": 10,
+  "UNGRADED_NO_INVOLVEMENT_OR_STAT": 11,
+  "UNGRADED_EXOTIC_OR_UNMAPPED": 542,
+  "DFS": 79
+ },
+ "snap_state_cells": [
+  {
+   "cell": "early_down_1_2|H1",
+   "metric": "pass_prob_cell",
+   "pred": 0.6181,
+   "act": 0.5449,
+   "spine_n": 506,
+   "pbp_n": 534
+  },
+  {
+   "cell": "early_down_1_2|H1",
+   "metric": "explosive_prob_cell",
+   "pred": 0.0727,
+   "act": 0.1461,
+   "spine_n": 506,
+   "pbp_n": 534
+  },
+  {
+   "cell": "early_down_1_2|H1",
+   "metric": "sack_tfl_prob_cell",
+   "pred": 0.0339,
+   "act": 0.0655,
+   "spine_n": 506,
+   "pbp_n": 534
+  },
+  {
+   "cell": "early_down_1_2|H1",
+   "metric": "turnover_prob_cell",
+   "pred": 0.0156,
+   "act": 0.0131,
+   "spine_n": 506,
+   "pbp_n": 534
+  },
+  {
+   "cell": "early_down_1_2|H2",
+   "metric": "pass_prob_cell",
+   "pred": 0.6239,
+   "act": 0.5176,
+   "spine_n": 543,
+   "pbp_n": 512
+  },
+  {
+   "cell": "early_down_1_2|H2",
+   "metric": "explosive_prob_cell",
+   "pred": 0.0929,
+   "act": 0.1172,
+   "spine_n": 543,
+   "pbp_n": 512
+  },
+  {
+   "cell": "early_down_1_2|H2",
+   "metric": "sack_tfl_prob_cell",
+   "pred": 0.0394,
+   "act": 0.0684,
+   "spine_n": 543,
+   "pbp_n": 512
+  },
+  {
+   "cell": "early_down_1_2|H2",
+   "metric": "turnover_prob_cell",
+   "pred": 0.022,
+   "act": 0.0137,
+   "spine_n": 543,
+   "pbp_n": 512
+  },
+  {
+   "cell": "fourth_down|H1",
+   "metric": "pass_prob_cell",
+   "pred": 0.7533,
+   "act": 0.2308,
+   "spine_n": 124,
+   "pbp_n": 13
+  },
+  {
+   "cell": "fourth_down|H1",
+   "metric": "explosive_prob_cell",
+   "pred": 0.0702,
+   "act": 0.1538,
+   "spine_n": 124,
+   "pbp_n": 13
+  },
+  {
+   "cell": "fourth_down|H1",
+   "metric": "sack_tfl_prob_cell",
+   "pred": 0.0721,
+   "act": 0.0769,
+   "spine_n": 124,
+   "pbp_n": 13
+  },
+  {
+   "cell": "fourth_down|H1",
+   "metric": "turnover_prob_cell",
+   "pred": 0.0428,
+   "act": 0.0,
+   "spine_n": 124,
+   "pbp_n": 13
+  },
+  {
+   "cell": "fourth_down|H2",
+   "metric": "pass_prob_cell",
+   "pred": 0.7525,
+   "act": 0.75,
+   "spine_n": 96,
+   "pbp_n": 20
+  },
+  {
+   "cell": "fourth_down|H2",
+   "metric": "explosive_prob_cell",
+   "pred": 0.0753,
+   "act": 0.2,
+   "spine_n": 96,
+   "pbp_n": 20
+  },
+  {
+   "cell": "fourth_down|H2",
+   "metric": "sack_tfl_prob_cell",
+   "pred": 0.0778,
+   "act": 0.1,
+   "spine_n": 96,
+   "pbp_n": 20
+  },
+  {
+   "cell": "fourth_down|H2",
+   "metric": "turnover_prob_cell",
+   "pred": 0.0565,
+   "act": 0.0,
+   "spine_n": 96,
+   "pbp_n": 20
+  },
+  {
+   "cell": "third_down|H1",
+   "metric": "pass_prob_cell",
+   "pred": 0.6836,
+   "act": 0.8015,
+   "spine_n": 149,
+   "pbp_n": 136
+  },
+  {
+   "cell": "third_down|H1",
+   "metric": "explosive_prob_cell",
+   "pred": 0.0643,
+   "act": 0.1838,
+   "spine_n": 149,
+   "pbp_n": 136
+  },
+  {
+   "cell": "third_down|H1",
+   "metric": "sack_tfl_prob_cell",
+   "pred": 0.0434,
+   "act": 0.1029,
+   "spine_n": 149,
+   "pbp_n": 136
+  },
+  {
+   "cell": "third_down|H1",
+   "metric": "turnover_prob_cell",
+   "pred": 0.0167,
+   "act": 0.0221,
+   "spine_n": 149,
+   "pbp_n": 136
+  },
+  {
+   "cell": "third_down|H2",
+   "metric": "pass_prob_cell",
+   "pred": 0.7078,
+   "act": 0.7755,
+   "spine_n": 126,
+   "pbp_n": 147
+  },
+  {
+   "cell": "third_down|H2",
+   "metric": "explosive_prob_cell",
+   "pred": 0.0874,
+   "act": 0.1905,
+   "spine_n": 126,
+   "pbp_n": 147
+  },
+  {
+   "cell": "third_down|H2",
+   "metric": "sack_tfl_prob_cell",
+   "pred": 0.0526,
+   "act": 0.0612,
+   "spine_n": 126,
+   "pbp_n": 147
+  },
+  {
+   "cell": "third_down|H2",
+   "metric": "turnover_prob_cell",
+   "pred": 0.0277,
+   "act": 0.0136,
+   "spine_n": 126,
+   "pbp_n": 147
+  }
+ ],
+ "score_state_cells": [
+  {
+   "state": "leading_7plus",
+   "metric": "pass_prob_cell",
+   "pred": 0.6534,
+   "act": 0.5775,
+   "n": 355
+  },
+  {
+   "state": "leading_7plus",
+   "metric": "explosive_prob_cell",
+   "pred": 0.0799,
+   "act": 0.1493,
+   "n": 355
+  },
+  {
+   "state": "neutral_within_6",
+   "metric": "pass_prob_cell",
+   "pred": 0.6534,
+   "act": 0.5098,
+   "n": 461
+  },
+  {
+   "state": "neutral_within_6",
+   "metric": "explosive_prob_cell",
+   "pred": 0.0799,
+   "act": 0.1627,
+   "n": 461
+  },
+  {
+   "state": "trailing_7plus",
+   "metric": "pass_prob_cell",
+   "pred": 0.6534,
+   "act": 0.6539,
+   "n": 549
+  },
+  {
+   "state": "trailing_7plus",
+   "metric": "explosive_prob_cell",
+   "pred": 0.0799,
+   "act": 0.1257,
+   "n": 549
+  }
+ ],
+ "sim_pass_slate": {
+  "Layer1_Pinnacle_Close|full_total": {
+   "mae": 10.636,
+   "bias": 4.909,
+   "n": 11
+  },
+  "Layer1_Pinnacle_Close|full_home_margin": {
+   "mae": 7.636,
+   "bias": 5.818,
+   "n": 11
+  },
+  "Layer1_Pinnacle_Close|1H_total": {
+   "mae": 8.545,
+   "bias": 6.636,
+   "n": 11
+  },
+  "Layer1_Pinnacle_Close|1H_home_margin": {
+   "mae": 8.182,
+   "bias": 5.727,
+   "n": 11
+  },
+  "Layer1_Pinnacle_Close|1Q_total": {
+   "mae": 5.727,
+   "bias": 1.182,
+   "n": 11
+  },
+  "Layer1_Pinnacle_Close|1Q_home_margin": {
+   "mae": 4.591,
+   "bias": 3.318,
+   "n": 11
+  },
+  "Layer1_Pinnacle_Close|full_winner": {
+   "accuracy": 0.727,
+   "brier": 0.1724,
+   "n": 11
+  },
+  "Layer1_Pinnacle_Close|1H_winner": {
+   "accuracy": 0.636,
+   "brier": 0.182,
+   "n": 11
+  },
+  "Layer1_Pinnacle_Close|1Q_winner": {
+   "accuracy": 0.625,
+   "brier": 0.1289,
+   "n": 11
+  },
+  "Pass1_JEV_Spine|full_total": {
+   "mae": 15.455,
+   "bias": 5.818,
+   "n": 11
+  },
+  "Pass1_JEV_Spine|full_home_margin": {
+   "mae": 19.455,
+   "bias": -0.182,
+   "n": 11
+  },
+  "Cycle16_minus_Pass3|full_total": {
+   "mae": 11.318,
+   "bias": 4.966,
+   "n": 11
+  },
+  "Cycle16_minus_Pass3|full_home_margin": {
+   "mae": 7.837,
+   "bias": 6.268,
+   "n": 11
+  },
+  "Cycle16_10k_MC|full_total": {
+   "mae": 11.39,
+   "bias": 4.759,
+   "n": 11
+  },
+  "Cycle16_10k_MC|full_home_margin": {
+   "mae": 7.546,
+   "bias": 5.706,
+   "n": 11
+  },
+  "Cycle16_10k_MC|1H_total": {
+   "mae": 8.066,
+   "bias": 6.319,
+   "n": 11
+  },
+  "Cycle16_10k_MC|1H_home_margin": {
+   "mae": 8.773,
+   "bias": 5.955,
+   "n": 11
+  },
+  "Cycle16_10k_MC|1Q_total": {
+   "mae": 5.534,
+   "bias": -0.319,
+   "n": 11
+  },
+  "Cycle16_10k_MC|1Q_home_margin": {
+   "mae": 5.182,
+   "bias": 3.291,
+   "n": 11
+  },
+  "Cycle16_10k_MC|full_winner": {
+   "accuracy": 0.727,
+   "brier": 0.1484,
+   "n": 11
+  },
+  "Cycle16_10k_MC|1H_winner": {
+   "accuracy": 0.636,
+   "brier": 0.1867,
+   "n": 11
+  },
+  "Cycle16_10k_MC|1Q_winner": {
+   "accuracy": 0.625,
+   "brier": 0.1466,
+   "n": 11
+  },
+  "Cycle17_1_Calibrated|full_total": {
+   "mae": 10.519,
+   "bias": 4.105,
+   "n": 11
+  },
+  "Cycle17_1_Calibrated|1H_total": {
+   "mae": 8.361,
+   "bias": 6.528,
+   "n": 11
+  },
+  "Cycle17_1_Calibrated|1Q_total": {
+   "mae": 5.609,
+   "bias": 0.107,
+   "n": 11
+  }
+ },
+ "pass2_tilt_corr": {
+  "vs_epa": 0.232,
+  "vs_pass_oe": 0.358
+ },
+ "pass_discipline": {
+  "C16_PROPS_PUBLISHED": {
+   "items": 238,
+   "won": 124,
+   "lost": 112,
+   "pushed": 0,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.5254,
+   "sim_1u_pnl_if_taken": 0.73,
+   "avoided_pnl": null,
+   "mean_model_prob": 0.6535
+  },
+  "C16_PROPS_PASS_LEANS": {
+   "items": 287,
+   "won": 135,
+   "lost": 148,
+   "pushed": 0,
+   "ungraded": 4,
+   "pending": 0,
+   "hit_rate": 0.477,
+   "sim_1u_pnl_if_taken": -25.27,
+   "avoided_pnl": 25.27,
+   "mean_model_prob": 0.5672
+  },
+  "C16_PERIODS_PUBLISHED": {
+   "items": 64,
+   "won": 28,
+   "lost": 33,
+   "pushed": 3,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.459,
+   "sim_1u_pnl_if_taken": -7.55,
+   "avoided_pnl": null,
+   "mean_model_prob": 0.5784
+  },
+  "C16_PERIODS_PASS_LEANS": {
+   "items": 35,
+   "won": 16,
+   "lost": 17,
+   "pushed": 2,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.4848,
+   "sim_1u_pnl_if_taken": -2.45,
+   "avoided_pnl": 2.45,
+   "mean_model_prob": 0.4986
+  },
+  "C16_PUBLISHED_SURVIVORS_OF_GUARDS": {
+   "items": 195,
+   "won": 101,
+   "lost": 91,
+   "pushed": 3,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.526,
+   "sim_1u_pnl_if_taken": 0.82,
+   "avoided_pnl": null,
+   "mean_model_prob": 0.641
+  },
+  "C16_PUBLISHED_BLOCKED_BY_ANY_GUARD": {
+   "items": 107,
+   "won": 51,
+   "lost": 54,
+   "pushed": 0,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.4857,
+   "sim_1u_pnl_if_taken": -7.64,
+   "avoided_pnl": 7.64,
+   "mean_model_prob": 0.6315
+  },
+  "C16_PUBLISHED_BLOCKED_BY_PASS_HIGH_TOTAL_SHOOTOUT_UNDER": {
+   "items": 1,
+   "won": 0,
+   "lost": 1,
+   "pushed": 0,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.0,
+   "sim_1u_pnl_if_taken": -1.0,
+   "avoided_pnl": 1.0,
+   "mean_model_prob": 0.7529
+  },
+  "C16_PUBLISHED_BLOCKED_BY_PASS_MEAN_DIRECTION_CONFLICT": {
+   "items": 51,
+   "won": 22,
+   "lost": 28,
+   "pushed": 0,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.44,
+   "sim_1u_pnl_if_taken": -8.0,
+   "avoided_pnl": 8.0,
+   "mean_model_prob": 0.5739
+  },
+  "C16_PUBLISHED_BLOCKED_BY_PASS_RETURNING_RB_UNDER_GUARD": {
+   "items": 10,
+   "won": 4,
+   "lost": 6,
+   "pushed": 0,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.4,
+   "sim_1u_pnl_if_taken": -2.36,
+   "avoided_pnl": 2.36,
+   "mean_model_prob": 0.7204
+  },
+  "C16_PUBLISHED_BLOCKED_BY_PASS_SUB_50_CALIBRATED_PROB": {
+   "items": 3,
+   "won": 2,
+   "lost": 1,
+   "pushed": 0,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.6667,
+   "sim_1u_pnl_if_taken": 0.82,
+   "avoided_pnl": -0.82,
+   "mean_model_prob": 0.4487
+  },
+  "C16_PUBLISHED_BLOCKED_BY_PASS_TRAILING_SCRIPT_REC_UNDER": {
+   "items": 42,
+   "won": 23,
+   "lost": 18,
+   "pushed": 0,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.561,
+   "sim_1u_pnl_if_taken": 2.91,
+   "avoided_pnl": -2.91,
+   "mean_model_prob": 0.6903
+  },
+  "C17_1_FULL_BOARD_BLOCKED_BY_PASS_1Q_COINTOSS_VARIANCE": {
+   "items": 22,
+   "won": 6,
+   "lost": 12,
+   "pushed": 4,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.3333,
+   "sim_1u_pnl_if_taken": -6.55,
+   "avoided_pnl": 6.55,
+   "mean_model_prob": 0.4405
+  },
+  "C17_1_FULL_BOARD_BLOCKED_BY_PASS_HIGH_TOTAL_SHOOTOUT_UNDER": {
+   "items": 1,
+   "won": 0,
+   "lost": 1,
+   "pushed": 0,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.0,
+   "sim_1u_pnl_if_taken": -1.0,
+   "avoided_pnl": 1.0,
+   "mean_model_prob": 0.5274
+  },
+  "C17_1_FULL_BOARD_BLOCKED_BY_PASS_MEAN_DIRECTION_CONFLICT": {
+   "items": 155,
+   "won": 70,
+   "lost": 84,
+   "pushed": 0,
+   "ungraded": 1,
+   "pending": 0,
+   "hit_rate": 0.4545,
+   "sim_1u_pnl_if_taken": -20.36,
+   "avoided_pnl": 20.36,
+   "mean_model_prob": 0.4811
+  },
+  "C17_1_FULL_BOARD_BLOCKED_BY_PASS_RETURNING_RB_UNDER_GUARD": {
+   "items": 11,
+   "won": 2,
+   "lost": 9,
+   "pushed": 0,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.1818,
+   "sim_1u_pnl_if_taken": -7.18,
+   "avoided_pnl": 7.18,
+   "mean_model_prob": 0.5531
+  },
+  "C17_1_FULL_BOARD_BLOCKED_BY_PASS_SUB_50_CALIBRATED_PROB": {
+   "items": 54,
+   "won": 22,
+   "lost": 32,
+   "pushed": 0,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.4074,
+   "sim_1u_pnl_if_taken": -12.0,
+   "avoided_pnl": 12.0,
+   "mean_model_prob": 0.474
+  },
+  "C17_1_FULL_BOARD_BLOCKED_BY_PASS_TRAILING_SCRIPT_REC_UNDER": {
+   "items": 53,
+   "won": 29,
+   "lost": 22,
+   "pushed": 0,
+   "ungraded": 2,
+   "pending": 0,
+   "hit_rate": 0.5686,
+   "sim_1u_pnl_if_taken": 4.36,
+   "avoided_pnl": -4.36,
+   "mean_model_prob": 0.5575
+  },
+  "C17_1_PROPS_PUBLISHED_REPLAY": {
+   "items": 43,
+   "won": 22,
+   "lost": 21,
+   "pushed": 0,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.5116,
+   "sim_1u_pnl_if_taken": -1.0,
+   "avoided_pnl": null,
+   "mean_model_prob": 0.547
+  },
+  "C17_1_PROPS_ALL_LEANS": {
+   "items": 525,
+   "won": 254,
+   "lost": 263,
+   "pushed": 0,
+   "ungraded": 8,
+   "pending": 0,
+   "hit_rate": 0.4913,
+   "sim_1u_pnl_if_taken": -32.09,
+   "avoided_pnl": 32.09,
+   "mean_model_prob": 0.5294
+  },
+  "TNF_STANDARD_LINES_ALL_PASS": {
+   "items": 410,
+   "won": 54,
+   "lost": 56,
+   "pushed": 0,
+   "ungraded": 300,
+   "pending": 0,
+   "hit_rate": 0.4909,
+   "sim_1u_pnl_if_taken": -6.91,
+   "avoided_pnl": 6.91,
+   "mean_model_prob": 0.6895
+  },
+  "TNF_MILESTONE_LADDERS_ALL_PASS": {
+   "items": 1151,
+   "won": 674,
+   "lost": 224,
+   "pushed": 0,
+   "ungraded": 253,
+   "pending": 0,
+   "hit_rate": 0.7506,
+   "sim_1u_pnl_if_taken": 0.0,
+   "avoided_pnl": -0.0,
+   "mean_model_prob": 0.6786
+  },
+  "TNF_STANDARD_GRADED_OVERS": {
+   "items": 71,
+   "won": 30,
+   "lost": 41,
+   "pushed": 0,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.4225,
+   "sim_1u_pnl_if_taken": -13.73,
+   "avoided_pnl": 13.73,
+   "mean_model_prob": 0.6424
+  },
+  "TNF_STANDARD_GRADED_UNDERS": {
+   "items": 33,
+   "won": 21,
+   "lost": 12,
+   "pushed": 0,
+   "ungraded": 0,
+   "pending": 0,
+   "hit_rate": 0.6364,
+   "sim_1u_pnl_if_taken": 7.09,
+   "avoided_pnl": -7.09,
+   "mean_model_prob": 0.6295
+  }
+ },
+ "motif_axis_corr": {
+  "pressure_and_ol_score": -0.107,
+  "coverage_and_separation_score": 0.043,
+  "run_scheme_and_ypc_score": 0.014,
+  "pace_and_quarter_script_score": -0.067,
+  "qb_efficiency_and_cpoe_score": -0.027,
+  "leverage_and_situational_score": -0.175
+ },
+ "proe_sign_agreement": 0.545,
+ "dfs": {
+  "CIN@WAS_MNF_dg156793|showdown": {
+   "n": 10,
+   "graded": 0,
+   "pending": 10
+  },
+  "MIN@SF_SNF_dg156792|showdown": {
+   "n": 10,
+   "graded": 10,
+   "mean_sim": 78.42,
+   "mean_realized": 76.08,
+   "best": 88.7,
+   "worst": 68.65,
+   "share_beat_sim": 0.3,
+   "pending": 0
+  },
+  "MIN@SF_SNF_dg156792_evans_0pct_out|showdown": {
+   "n": 5,
+   "graded": 5,
+   "mean_sim": 80.72,
+   "mean_realized": 78.61,
+   "best": 91.3,
+   "worst": 69.9,
+   "share_beat_sim": 0.4,
+   "pending": 0
+  },
+  "afternoon_only_dg156777|cash_top3": {
+   "n": 3,
+   "graded": 3,
+   "mean_sim": 117.3,
+   "mean_realized": 113.49,
+   "best": 118.58,
+   "worst": 104.32,
+   "share_beat_sim": 0.667,
+   "pending": 0
+  },
+  "afternoon_only_dg156777|gpp_top6": {
+   "n": 6,
+   "graded": 6,
+   "mean_sim": 112.27,
+   "mean_realized": 119.85,
+   "best": 148.78,
+   "worst": 88.78,
+   "share_beat_sim": 0.833,
+   "pending": 0
+  },
+  "afternoon_only_dg156777|gpp_top8": {
+   "n": 8,
+   "graded": 8,
+   "mean_sim": 107.54,
+   "mean_realized": 109.77,
+   "best": 148.78,
+   "worst": 73.7,
+   "share_beat_sim": 0.625,
+   "pending": 0
+  },
+  "early_only_dg156775|baker_0pct_out_gpp_top3": {
+   "n": 3,
+   "graded": 3,
+   "mean_sim": 140.37,
+   "mean_realized": 108.17,
+   "best": 131.2,
+   "worst": 72.44,
+   "share_beat_sim": 0.0,
+   "pending": 0
+  },
+  "early_only_dg156775|cash_top3": {
+   "n": 3,
+   "graded": 3,
+   "mean_sim": 150.55,
+   "mean_realized": 116.31,
+   "best": 128.34,
+   "worst": 98.54,
+   "share_beat_sim": 0.0,
+   "pending": 0
+  },
+  "early_only_dg156775|gpp_top6": {
+   "n": 6,
+   "graded": 6,
+   "mean_sim": 140.56,
+   "mean_realized": 114.67,
+   "best": 131.2,
+   "worst": 72.44,
+   "share_beat_sim": 0.0,
+   "pending": 0
+  },
+  "early_only_dg156775|gpp_top8": {
+   "n": 8,
+   "graded": 8,
+   "mean_sim": 136.53,
+   "mean_realized": 118.19,
+   "best": 137.3,
+   "worst": 72.44,
+   "share_beat_sim": 0.125,
+   "pending": 0
+  },
+  "sun_mon_dg156776|baker_0pct_out_gpp_top3": {
+   "n": 3,
+   "graded": 1,
+   "mean_sim": 147.99,
+   "mean_realized": 126.48,
+   "best": 126.48,
+   "worst": 126.48,
+   "share_beat_sim": 0.0,
+   "pending": 2
+  },
+  "sun_mon_dg156776|cash_top3": {
+   "n": 3,
+   "graded": 2,
+   "mean_sim": 150.87,
+   "mean_realized": 129.19,
+   "best": 136.34,
+   "worst": 122.04,
+   "share_beat_sim": 0.0,
+   "pending": 1
+  },
+  "sun_mon_dg156776|evans_0pct_out_gpp_top3": {
+   "n": 3,
+   "graded": 2,
+   "mean_sim": 147.84,
+   "mean_realized": 142.65,
+   "best": 158.82,
+   "worst": 126.48,
+   "share_beat_sim": 0.5,
+   "pending": 1
+  },
+  "sun_mon_dg156776|evans_100pct_active_gpp_top3": {
+   "n": 3,
+   "graded": 2,
+   "mean_sim": 148.34,
+   "mean_realized": 135.44,
+   "best": 144.4,
+   "worst": 126.48,
+   "share_beat_sim": 0.0,
+   "pending": 1
+  },
+  "sun_mon_dg156776|gpp_top12": {
+   "n": 12,
+   "graded": 5,
+   "mean_sim": 143.34,
+   "mean_realized": 139.78,
+   "best": 166.5,
+   "worst": 117.38,
+   "share_beat_sim": 0.4,
+   "pending": 7
+  },
+  "sun_mon_dg156776|gpp_top15": {
+   "n": 15,
+   "graded": 7,
+   "mean_sim": 138.25,
+   "mean_realized": 138.98,
+   "best": 166.5,
+   "worst": 117.38,
+   "share_beat_sim": 0.571,
+   "pending": 8
+  },
+  "sun_mon_dg156776|gpp_top18": {
+   "n": 18,
+   "graded": 8,
+   "mean_sim": 136.48,
+   "mean_realized": 136.13,
+   "best": 166.5,
+   "worst": 116.16,
+   "share_beat_sim": 0.5,
+   "pending": 10
+  }
+ },
+ "dfs_builds_total": 119,
+ "tnf_ungraded_markets": {
+  "Tackles + Assists Milestones": 94,
+  "Tackles Milestones": 58,
+  "Assists Milestones (Football)": 56,
+  "Team Total Points": 40,
+  "First Touchdown Scorer": 25,
+  "Last Touchdown Scorer": 25,
+  "Anytime Touchdown Scorer": 25,
+  "1st Half Touchdown Scorer": 25,
+  "1st Quarter Touchdown Scorer": 25,
+  "First Team Touchdown Scorer": 25,
+  "Player to score 2 or more touchdowns": 23,
+  "Sacks Milestones": 18,
+  "Player to score 3 or more touchdowns": 16,
+  "Total Assists (incl. overtime)": 10,
+  "Total Tackles (incl. overtime)": 10,
+  "Total Tackles Plus Assists (incl. overtime)": 10,
+  "Kicking Points Milestones": 10,
+  "Field Goals Made Milestones": 8,
+  "Total Sacks (incl. overtime)": 3,
+  "Total Kicking Points (incl. overtime)": 2,
+  "Total Extra Points Made (incl. overtime)": 2,
+  "Total Field Goals Made (incl. overtime)": 2,
+  "1st Half Moneyline": 2,
+  "1st Half Spread": 2,
+  "1st Quarter Moneyline": 2
+ },
+ "per_game": {
+  "IND@HOU": {
+   "actual": "IND 3 - HOU 26",
+   "total": 29,
+   "home_margin": 23,
+   "narrative": "IND 3 at HOU 26 (29 total): HOU led 26-3 after Q3, Montgomery 26 carries for 107y.",
+   "IND_pass_rate_pred_act": [
+    0.8615,
+    0.6458
+   ],
+   "IND_epa_per_play": -0.3115,
+   "IND_rz": "0/1",
+   "IND_penalties": 2,
+   "HOU_pass_rate_pred_act": [
+    0.7688,
+    0.4375
+   ],
+   "HOU_epa_per_play": 0.0634,
+   "HOU_rz": "1/2",
+   "HOU_penalties": 4
+  },
+  "ARI@KC": {
+   "actual": "ARI 7 - KC 34",
+   "total": 41,
+   "home_margin": 27,
+   "narrative": "ARI 7 at KC 34 (41 total): KC led 14-0 after Q1 and 27-7 at half, backup QB buried.",
+   "c16_total": 44.18,
+   "c16_total_err": -3.18,
+   "pin_total": 40.5,
+   "pin_total_err": 0.5,
+   "c16_margin": 11.46,
+   "c16_margin_err": 15.54,
+   "ledger_outcomes": {
+    "LOST": 20,
+    "WON": 11,
+    "VOID": 2
+   },
+   "ARI_pass_rate_pred_act": [
+    0.5822,
+    0.6182
+   ],
+   "ARI_epa_per_play": -0.1257,
+   "ARI_rz": "1/1",
+   "ARI_penalties": 4,
+   "KC_pass_rate_pred_act": [
+    0.7389,
+    0.5797
+   ],
+   "KC_epa_per_play": 0.2628,
+   "KC_rz": "3/5",
+   "KC_penalties": 2
+  },
+  "BAL@CAR": {
+   "actual": "BAL 33 - CAR 35",
+   "total": 68,
+   "home_margin": 2,
+   "narrative": "BAL 33 at CAR 35 (68 total): four BAL turnovers fueled CAR.",
+   "c16_total": 46.22,
+   "c16_total_err": 21.78,
+   "pin_total": 43.5,
+   "pin_total_err": 24.5,
+   "c16_margin": 5.62,
+   "c16_margin_err": -3.62,
+   "ledger_outcomes": {
+    "WON": 15,
+    "LOST": 14
+   },
+   "BAL_pass_rate_pred_act": [
+    0.4986,
+    0.6393
+   ],
+   "BAL_epa_per_play": 0.0371,
+   "BAL_rz": "2/3",
+   "BAL_penalties": 5,
+   "CAR_pass_rate_pred_act": [
+    0.63,
+    0.4925
+   ],
+   "CAR_epa_per_play": 0.0635,
+   "CAR_rz": "3/6",
+   "CAR_penalties": 6
+  },
+  "JAX@NYG": {
+   "actual": "JAX 18 - NYG 23",
+   "total": 41,
+   "home_margin": 5,
+   "narrative": "JAX 18 at NYG 23 (41 total): NYG led 20-6 at half, JAX 1-for-5 in the red zone with 13 penalties.",
+   "c16_total": 46.06,
+   "c16_total_err": -5.06,
+   "pin_total": 45.0,
+   "pin_total_err": -4.0,
+   "c16_margin": -3.41,
+   "c16_margin_err": 8.41,
+   "ledger_outcomes": {
+    "WON": 16,
+    "LOST": 14
+   },
+   "JAX_pass_rate_pred_act": [
+    0.5522,
+    0.75
+   ],
+   "JAX_epa_per_play": -0.1096,
+   "JAX_rz": "1/6",
+   "JAX_penalties": 13,
+   "NYG_pass_rate_pred_act": [
+    0.5155,
+    0.6452
+   ],
+   "NYG_epa_per_play": -0.1372,
+   "NYG_rz": "2/3",
+   "NYG_penalties": 6
+  },
+  "LV@DEN": {
+   "actual": "LV 24 - DEN 38",
+   "total": 62,
+   "home_margin": 14,
+   "narrative": "LV 24 at DEN 38 (62 total): DEN 4-for-4 in the red zone, LV 9 penalties and 5 sacks.",
+   "c16_total": 46.36,
+   "c16_total_err": 15.64,
+   "pin_total": 41.0,
+   "pin_total_err": 21.0,
+   "c16_margin": 4.79,
+   "c16_margin_err": 9.21,
+   "ledger_outcomes": {
+    "LOST": 17,
+    "WON": 11
+   },
+   "LV_pass_rate_pred_act": [
+    0.5649,
+    0.6364
+   ],
+   "LV_epa_per_play": -0.0221,
+   "LV_rz": "2/3",
+   "LV_penalties": 9,
+   "DEN_pass_rate_pred_act": [
+    0.4495,
+    0.5294
+   ],
+   "DEN_epa_per_play": 0.0697,
+   "DEN_rz": "4/5",
+   "DEN_penalties": 2
+  },
+  "MIA@BUF": {
+   "actual": "MIA 9 - BUF 26",
+   "total": 35,
+   "home_margin": 17,
+   "narrative": "MIA 9 at BUF 26 (35 total): BUF stalled 2-for-5 in the red zone, 2 Allen INTs, 7 FGs.",
+   "c16_total": 46.05,
+   "c16_total_err": -11.05,
+   "pin_total": 44.5,
+   "pin_total_err": -9.5,
+   "c16_margin": 14.03,
+   "c16_margin_err": 2.97,
+   "ledger_outcomes": {
+    "PUSHED": 1,
+    "LOST": 5,
+    "WON": 6
+   },
+   "MIA_pass_rate_pred_act": [
+    0.4922,
+    0.6364
+   ],
+   "MIA_epa_per_play": -0.2624,
+   "MIA_rz": "0/1",
+   "MIA_penalties": 3,
+   "BUF_pass_rate_pred_act": [
+    0.5207,
+    0.6533
+   ],
+   "BUF_epa_per_play": 0.041,
+   "BUF_rz": "2/5",
+   "BUF_penalties": 7
+  },
+  "MIN@SF": {
+   "actual": "MIN 10 - SF 35",
+   "total": 45,
+   "home_margin": 25,
+   "narrative": "MIN 10 at SF 35 (45 total): SF scored 21 in Q2, Evans active with 6 for 109 and a TD.",
+   "c16_total": 45.15,
+   "c16_total_err": -0.15,
+   "pin_total": 46.0,
+   "pin_total_err": -1.0,
+   "c16_margin": 9.81,
+   "c16_margin_err": 15.19,
+   "ledger_outcomes": {
+    "WON": 24,
+    "PUSHED": 1,
+    "LOST": 19
+   },
+   "MIN_pass_rate_pred_act": [
+    0.6988,
+    0.6769
+   ],
+   "MIN_epa_per_play": -0.1154,
+   "MIN_rz": "1/3",
+   "MIN_penalties": 3,
+   "SF_pass_rate_pred_act": [
+    0.6621,
+    0.56
+   ],
+   "SF_epa_per_play": 0.3316,
+   "SF_rz": "4/4",
+   "SF_penalties": 6
+  },
+  "NO@CHI": {
+   "actual": "NO 13 - CHI 21",
+   "total": 34,
+   "home_margin": 8,
+   "narrative": "NO 13 at CHI 21 (34 total): tight 8-point script matching the projection.",
+   "c16_total": 46.75,
+   "c16_total_err": -12.75,
+   "pin_total": 48.5,
+   "pin_total_err": -14.5,
+   "c16_margin": 7.31,
+   "c16_margin_err": 0.69,
+   "ledger_outcomes": {
+    "LOST": 14,
+    "WON": 23,
+    "PUSHED": 1
+   },
+   "NO_pass_rate_pred_act": [
+    0.5654,
+    0.6857
+   ],
+   "NO_epa_per_play": -0.1356,
+   "NO_rz": "1/2",
+   "NO_penalties": 7,
+   "CHI_pass_rate_pred_act": [
+    0.6026,
+    0.4464
+   ],
+   "CHI_epa_per_play": -0.0978,
+   "CHI_rz": "2/3",
+   "CHI_penalties": 3
+  },
+  "NYJ@LAC": {
+   "actual": "NYJ 27 - LAC 24",
+   "total": 51,
+   "home_margin": -3,
+   "narrative": "NYJ 27 at LAC 24 (51 total): 6-for-7 red-zone TDs and zero turnovers.",
+   "c16_total": 39.77,
+   "c16_total_err": 11.23,
+   "pin_total": 41.5,
+   "pin_total_err": 9.5,
+   "c16_margin": 3.5,
+   "c16_margin_err": -6.5,
+   "ledger_outcomes": {
+    "LOST": 13,
+    "WON": 13
+   },
+   "NYJ_pass_rate_pred_act": [
+    0.5039,
+    0.3729
+   ],
+   "NYJ_epa_per_play": 0.2269,
+   "NYJ_rz": "3/4",
+   "NYJ_penalties": 4,
+   "LAC_pass_rate_pred_act": [
+    0.6694,
+    0.4737
+   ],
+   "LAC_epa_per_play": 0.121,
+   "LAC_rz": "3/3",
+   "LAC_penalties": 6
+  },
+  "PIT@PHI": {
+   "actual": "PIT 16 - PHI 19",
+   "total": 35,
+   "home_margin": 3,
+   "narrative": "PIT 16 at PHI 19 (35 total): red-zone stalls turned into 7 combined field goals.",
+   "c16_total": 39.28,
+   "c16_total_err": -4.28,
+   "pin_total": 37.5,
+   "pin_total_err": -2.5,
+   "c16_margin": -3.17,
+   "c16_margin_err": 6.17,
+   "ledger_outcomes": {
+    "WON": 14,
+    "LOST": 10
+   },
+   "PIT_pass_rate_pred_act": [
+    0.7386,
+    0.7101
+   ],
+   "PIT_epa_per_play": -0.1268,
+   "PIT_rz": "1/3",
+   "PIT_penalties": 6,
+   "PHI_pass_rate_pred_act": [
+    0.5008,
+    0.5
+   ],
+   "PHI_epa_per_play": -0.1505,
+   "PHI_rz": "0/1",
+   "PHI_penalties": 4
+  },
+  "TB@DET": {
+   "actual": "TB 21 - DET 31",
+   "total": 52,
+   "home_margin": 10,
+   "narrative": "TB 21 at DET 31 (52 total): 0-0 first quarter then 35 second-half points.",
+   "c16_total": 44.05,
+   "c16_total_err": 7.95,
+   "pin_total": 47.5,
+   "pin_total_err": 4.5,
+   "c16_margin": 5.45,
+   "c16_margin_err": 4.55,
+   "ledger_outcomes": {
+    "WON": 10,
+    "LOST": 10
+   },
+   "TB_pass_rate_pred_act": [
+    0.5756,
+    0.5625
+   ],
+   "TB_epa_per_play": 0.0591,
+   "TB_rz": "2/3",
+   "TB_penalties": 8,
+   "DET_pass_rate_pred_act": [
+    0.6066,
+    0.5179
+   ],
+   "DET_epa_per_play": 0.2793,
+   "DET_rz": "3/3",
+   "DET_penalties": 8
+  },
+  "TEN@DAL": {
+   "actual": "TEN 30 - DAL 51",
+   "total": 81,
+   "home_margin": 21,
+   "narrative": "TEN 30 at DAL 51 (81 total): DAL 7.6 YPP and 6-for-6 in the red zone, shootout.",
+   "c16_total": 48.78,
+   "c16_total_err": 32.22,
+   "pin_total": 55.5,
+   "pin_total_err": 25.5,
+   "c16_margin": 10.84,
+   "c16_margin_err": 10.16,
+   "ledger_outcomes": {
+    "WON": 15,
+    "LOST": 13
+   },
+   "TEN_pass_rate_pred_act": [
+    0.6424,
+    0.5484
+   ],
+   "TEN_epa_per_play": 0.0398,
+   "TEN_rz": "2/5",
+   "TEN_penalties": 8,
+   "DAL_pass_rate_pred_act": [
+    0.6438,
+    0.5397
+   ],
+   "DAL_epa_per_play": 0.4369,
+   "DAL_rz": "6/6",
+   "DAL_penalties": 11
+  }
+ }
+}

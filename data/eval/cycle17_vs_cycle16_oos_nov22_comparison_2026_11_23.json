@@ -1,6 +1,6 @@
 {
   "schema": "gse_cycle17_vs_cycle16_oos_comparison_v1",
-  "generated_at_utc": "2026-11-23T13:11:55Z",
+  "generated_at_utc": "2026-11-23T18:38:34Z",
   "ml_stack_w10": {
     "n_train_rows": 2021,
     "oof_total_mae": 10.307
@@ -193,7 +193,7 @@
     "periods": {
       "overall": {
         "wins": 0,
-        "losses": 0,
+        "losses": 1,
         "pushes": 0
       },
       "by_period": {
@@ -204,7 +204,7 @@
         },
         "1H": {
           "wins": 0,
-          "losses": 0,
+          "losses": 1,
           "pushes": 0
         },
         "1Q": {
@@ -213,31 +213,47 @@
           "pushes": 0
         }
       },
-      "by_market": {}
+      "by_market": {
+        "moneyline": {
+          "wins": 0,
+          "losses": 1,
+          "pushes": 0
+        }
+      }
     },
     "props": {
       "overall": {
-        "wins": 21,
-        "losses": 23,
-        "total": 44
+        "wins": 22,
+        "losses": 21,
+        "total": 43
       },
       "by_direction": {
         "OVER": {
           "wins": 7,
-          "losses": 3
+          "losses": 5
         },
         "UNDER": {
-          "wins": 14,
-          "losses": 20
+          "wins": 15,
+          "losses": 16
         }
       },
       "by_market": {
-        "fg_made": {
+        "anytime_td": {
           "wins": 1,
+          "losses": 2,
+          "hit_rate": 0.3333,
+          "signed_bias": 0.24,
+          "mae": 0.487,
+          "iqr_hits": 3,
+          "iqr_n": 3,
+          "iqr_pct": 1.0
+        },
+        "fg_made": {
+          "wins": 2,
           "losses": 0,
           "hit_rate": 1.0,
-          "signed_bias": 1.45,
-          "mae": 1.45,
+          "signed_bias": 0.035,
+          "mae": 1.425,
           "iqr_hits": 0,
           "iqr_n": 0,
           "iqr_pct": null
@@ -246,57 +262,77 @@
           "wins": 1,
           "losses": 0,
           "hit_rate": 1.0,
-          "signed_bias": -0.47,
-          "mae": 0.47,
+          "signed_bias": -0.57,
+          "mae": 0.57,
           "iqr_hits": 1,
           "iqr_n": 1,
           "iqr_pct": 1.0
         },
+        "pass_tds": {
+          "wins": 0,
+          "losses": 1,
+          "hit_rate": 0.0,
+          "signed_bias": 2.01,
+          "mae": 2.01,
+          "iqr_hits": 0,
+          "iqr_n": 1,
+          "iqr_pct": 0.0
+        },
         "rec_yds": {
-          "wins": 4,
-          "losses": 6,
-          "hit_rate": 0.4,
-          "signed_bias": 8.571,
-          "mae": 27.603,
-          "iqr_hits": 3,
-          "iqr_n": 10,
-          "iqr_pct": 0.3
+          "wins": 7,
+          "losses": 7,
+          "hit_rate": 0.5,
+          "signed_bias": 7.219,
+          "mae": 24.994,
+          "iqr_hits": 5,
+          "iqr_n": 14,
+          "iqr_pct": 0.3571
         },
         "receptions": {
-          "wins": 9,
-          "losses": 12,
+          "wins": 3,
+          "losses": 4,
           "hit_rate": 0.4286,
-          "signed_bias": 0.637,
-          "mae": 1.07,
-          "iqr_hits": 15,
-          "iqr_n": 21,
-          "iqr_pct": 0.7143
+          "signed_bias": 1.481,
+          "mae": 1.713,
+          "iqr_hits": 3,
+          "iqr_n": 7,
+          "iqr_pct": 0.4286
+        },
+        "rush_att": {
+          "wins": 1,
+          "losses": 1,
+          "hit_rate": 0.5,
+          "signed_bias": 1.2,
+          "mae": 1.2,
+          "iqr_hits": 2,
+          "iqr_n": 2,
+          "iqr_pct": 1.0
         },
         "rush_yds": {
-          "wins": 6,
-          "losses": 5,
-          "hit_rate": 0.5455,
-          "signed_bias": 8.476,
-          "mae": 21.996,
-          "iqr_hits": 5,
-          "iqr_n": 11,
-          "iqr_pct": 0.4545
+          "wins": 7,
+          "losses": 6,
+          "hit_rate": 0.5385,
+          "signed_bias": -8.105,
+          "mae": 22.858,
+          "iqr_hits": 4,
+          "iqr_n": 13,
+          "iqr_pct": 0.3077
         }
       },
-      "iqr_hits": 24,
-      "iqr_n": 43,
-      "iqr_coverage_pct": 0.5581,
-      "range_80_pct": 0.8372,
-      "realized_ece_4bin": 0.06042,
-      "outcome_brier": 0.24596,
-      "pit_ks_stat": 0.2349
+      "iqr_hits": 18,
+      "iqr_n": 41,
+      "iqr_coverage_pct": 0.439,
+      "range_80_pct": 0.8049,
+      "realized_ece_4bin": 0.05291,
+      "outcome_brier": 0.25144,
+      "pit_ks_stat": 0.1912
     }
   },
   "cycle17_oos_full_board": {
     "periods": {
       "overall": {
         "wins": 0,
-        "losses": 0,
+        "losses": 1,
         "pushes": 0
       },
       "by_period": {
@@ -307,7 +343,7 @@
         },
         "1H": {
           "wins": 0,
-          "losses": 0,
+          "losses": 1,
           "pushes": 0
         },
         "1Q": {
@@ -316,22 +352,28 @@
           "pushes": 0
         }
       },
-      "by_market": {}
+      "by_market": {
+        "moneyline": {
+          "wins": 0,
+          "losses": 1,
+          "pushes": 0
+        }
+      }
     },
     "props": {
       "overall": {
-        "wins": 209,
-        "losses": 218,
+        "wins": 207,
+        "losses": 220,
         "total": 427
       },
       "by_direction": {
         "OVER": {
-          "wins": 60,
-          "losses": 66
+          "wins": 56,
+          "losses": 64
         },
         "UNDER": {
-          "wins": 149,
-          "losses": 152
+          "wins": 151,
+          "losses": 156
         }
       },
       "by_market": {
@@ -339,18 +381,18 @@
           "wins": 9,
           "losses": 13,
           "hit_rate": 0.4091,
-          "signed_bias": 0.138,
-          "mae": 1.106,
+          "signed_bias": 0.13,
+          "mae": 1.108,
           "iqr_hits": 0,
           "iqr_n": 0,
           "iqr_pct": null
         },
         "pass_att": {
-          "wins": 8,
-          "losses": 13,
-          "hit_rate": 0.381,
-          "signed_bias": 2.023,
-          "mae": 7.83,
+          "wins": 9,
+          "losses": 12,
+          "hit_rate": 0.4286,
+          "signed_bias": 2.018,
+          "mae": 7.856,
           "iqr_hits": 10,
           "iqr_n": 21,
           "iqr_pct": 0.4762
@@ -359,8 +401,8 @@
           "wins": 9,
           "losses": 12,
           "hit_rate": 0.4286,
-          "signed_bias": 1.114,
-          "mae": 4.769,
+          "signed_bias": 1.109,
+          "mae": 4.784,
           "iqr_hits": 11,
           "iqr_n": 21,
           "iqr_pct": 0.5238
@@ -369,74 +411,74 @@
           "wins": 6,
           "losses": 15,
           "hit_rate": 0.2857,
-          "signed_bias": 12.021,
-          "mae": 52.697,
+          "signed_bias": 11.924,
+          "mae": 53.104,
           "iqr_hits": 9,
           "iqr_n": 21,
           "iqr_pct": 0.4286
         },
         "rec_yds": {
-          "wins": 65,
-          "losses": 59,
-          "hit_rate": 0.5242,
-          "signed_bias": 0.684,
-          "mae": 19.797,
-          "iqr_hits": 66,
+          "wins": 62,
+          "losses": 62,
+          "hit_rate": 0.5,
+          "signed_bias": 1.201,
+          "mae": 19.817,
+          "iqr_hits": 62,
           "iqr_n": 124,
-          "iqr_pct": 0.5323
+          "iqr_pct": 0.5
         },
         "receptions": {
-          "wins": 64,
-          "losses": 60,
-          "hit_rate": 0.5161,
-          "signed_bias": 0.116,
-          "mae": 1.573,
+          "wins": 63,
+          "losses": 61,
+          "hit_rate": 0.5081,
+          "signed_bias": 0.176,
+          "mae": 1.585,
           "iqr_hits": 82,
           "iqr_n": 124,
           "iqr_pct": 0.6613
         },
         "rush_att": {
-          "wins": 17,
-          "losses": 16,
-          "hit_rate": 0.5152,
-          "signed_bias": -0.608,
-          "mae": 3.579,
-          "iqr_hits": 19,
+          "wins": 18,
+          "losses": 15,
+          "hit_rate": 0.5455,
+          "signed_bias": -0.567,
+          "mae": 3.58,
+          "iqr_hits": 24,
           "iqr_n": 33,
-          "iqr_pct": 0.5758
+          "iqr_pct": 0.7273
         },
         "rush_yds": {
           "wins": 31,
           "losses": 30,
           "hit_rate": 0.5082,
-          "signed_bias": -1.079,
-          "mae": 18.117,
-          "iqr_hits": 28,
+          "signed_bias": -0.684,
+          "mae": 18.367,
+          "iqr_hits": 25,
           "iqr_n": 61,
-          "iqr_pct": 0.459
+          "iqr_pct": 0.4098
         }
       },
-      "iqr_hits": 225,
+      "iqr_hits": 223,
       "iqr_n": 405,
-      "iqr_coverage_pct": 0.5556,
-      "range_80_pct": 0.8321,
-      "realized_ece_4bin": 0.05674,
-      "outcome_brier": 0.25574,
-      "pit_ks_stat": 0.0847
+      "iqr_coverage_pct": 0.5506,
+      "range_80_pct": 0.8074,
+      "realized_ece_4bin": 0.06693,
+      "outcome_brier": 0.25701,
+      "pit_ks_stat": 0.0722
     }
   },
   "tier_monotonicity": {
-    "STANDARD_TIER_B": {
-      "wins": 14,
-      "losses": 16
-    },
     "SNIPER_TIER_A": {
-      "wins": 6,
+      "wins": 7,
       "losses": 7
     },
+    "STANDARD_TIER_B": {
+      "wins": 14,
+      "losses": 14
+    },
     "RESEARCH_TIER_C": {
-      "wins": 238,
-      "losses": 235
+      "wins": 247,
+      "losses": 227
     }
   },
   "multi_side_games_count": 0,
@@ -459,52 +501,52 @@
         }
       },
       {
-        "id": "50MAN-2",
-        "realized_dk_pts": 127.18,
-        "field_beat_rate": 0.449,
+        "id": "50MAN-1",
+        "realized_dk_pts": 134.92,
+        "field_beat_rate": 0.6122,
         "breakdown": {
           "Chuba Hubbard": 27.0,
           "Trey McBride": 14.8,
           "Tony Pollard": 14.0,
           "Emmett Johnson": 27.3,
-          "Tyler Shough": 15.28,
+          "Cam Ward": 23.22,
           "Carnell Tate": 13.8,
-          "Jordyn Tyson": 2.0,
+          "Emeka Egbuka": 3.8,
           "Caleb Douglas": 5.0,
-          "Giants": 8.0
+          "Eagles": 6.0
         }
       }
     ],
-    "best_dk_pts": 127.18,
-    "mean_dk_pts": 124.61
+    "best_dk_pts": 134.92,
+    "mean_dk_pts": 128.48
   },
   "c17_top_50man_lineup": {
-    "id": "50MAN-2",
+    "id": "50MAN-1",
     "slots": {
       "QB": {
-        "dk_id": "44981579",
-        "name_plus_id": "Tyler Shough (44981579)",
-        "name": "Tyler Shough",
+        "dk_id": "44981582",
+        "name_plus_id": "Cam Ward (44981582)",
+        "name": "Cam Ward",
         "position": "QB",
         "roster_position": "QB",
-        "salary": 5800,
-        "team": "NO",
-        "opponent": "CHI",
-        "matchup": "NO@CHI",
+        "salary": 5500,
+        "team": "TEN",
+        "opponent": "DAL",
+        "matchup": "TEN@DAL",
         "kickoff_utc": "2026-11-22T18:00Z",
         "status": "ACTIVE",
         "player_gp": 9,
-        "pbp_dk_pg": 18.62,
-        "dk_avg_ppg": 18.8,
-        "sim_mean": 17.837,
-        "sim_median": 16.397,
-        "sim_std": 7.995,
-        "sim_p10": 8.894,
-        "sim_p90": 29.062,
-        "sim_p99": 41.584,
-        "sim_cvar20": 8.615,
-        "boom_prob": 0.4493,
-        "pts_per_1k": 3.075,
+        "pbp_dk_pg": 13.22,
+        "dk_avg_ppg": 14.4,
+        "sim_mean": 17.261,
+        "sim_median": 15.8,
+        "sim_std": 8.523,
+        "sim_p10": 7.669,
+        "sim_p90": 29.07,
+        "sim_p99": 42.555,
+        "sim_cvar20": 7.354,
+        "boom_prob": 0.4659,
+        "pts_per_1k": 3.138,
         "game_total": 44.5
       },
       "RB1": {
@@ -522,15 +564,15 @@
         "player_gp": 9,
         "pbp_dk_pg": 20.09,
         "dk_avg_ppg": 20.8,
-        "sim_mean": 24.113,
-        "sim_median": 21.79,
-        "sim_std": 12.985,
-        "sim_p10": 8.797,
-        "sim_p90": 44.056,
+        "sim_mean": 24.075,
+        "sim_median": 21.862,
+        "sim_std": 13.015,
+        "sim_p10": 8.676,
+        "sim_p90": 44.244,
         "sim_p99": 52.0,
-        "sim_cvar20": 8.44,
-        "boom_prob": 0.4813,
-        "pts_per_1k": 3.215,
+        "sim_cvar20": 8.341,
+        "boom_prob": 0.4832,
+        "pts_per_1k": 3.21,
         "game_total": 44.5
       },
       "RB2": {
@@ -548,15 +590,15 @@
         "player_gp": 9,
         "pbp_dk_pg": 15.6,
         "dk_avg_ppg": 16.3,
-        "sim_mean": 21.22,
-        "sim_median": 18.201,
-        "sim_std": 12.613,
-        "sim_p10": 7.397,
-        "sim_p90": 40.439,
+        "sim_mean": 21.726,
+        "sim_median": 18.966,
+        "sim_std": 12.87,
+        "sim_p10": 7.311,
+        "sim_p90": 41.49,
         "sim_p99": 52.0,
-        "sim_cvar20": 7.081,
-        "boom_prob": 0.4631,
-        "pts_per_1k": 3.265,
+        "sim_cvar20": 7.013,
+        "boom_prob": 0.4847,
+        "pts_per_1k": 3.342,
         "game_total": 44.5
       },
       "WR1": {
@@ -574,41 +616,41 @@
         "player_gp": 7,
         "pbp_dk_pg": 11.61,
         "dk_avg_ppg": 11.8,
-        "sim_mean": 14.103,
-        "sim_median": 12.524,
-        "sim_std": 8.658,
-        "sim_p10": 4.393,
-        "sim_p90": 25.98,
-        "sim_p99": 40.422,
-        "sim_cvar20": 4.168,
-        "boom_prob": 0.316,
-        "pts_per_1k": 2.564,
+        "sim_mean": 14.314,
+        "sim_median": 12.523,
+        "sim_std": 9.258,
+        "sim_p10": 4.164,
+        "sim_p90": 27.21,
+        "sim_p99": 43.395,
+        "sim_cvar20": 3.884,
+        "boom_prob": 0.3179,
+        "pts_per_1k": 2.602,
         "game_total": 44.5
       },
       "WR2": {
-        "dk_id": "44981992",
-        "name_plus_id": "Jordyn Tyson (44981992)",
-        "name": "Jordyn Tyson",
+        "dk_id": "44981990",
+        "name_plus_id": "Emeka Egbuka (44981990)",
+        "name": "Emeka Egbuka",
         "position": "WR",
         "roster_position": "WR/FLEX",
         "salary": 5200,
-        "team": "NO",
-        "opponent": "CHI",
-        "matchup": "NO@CHI",
+        "team": "TB",
+        "opponent": "DET",
+        "matchup": "TB@DET",
         "kickoff_utc": "2026-11-22T18:00Z",
         "status": "ACTIVE",
-        "player_gp": 2,
-        "pbp_dk_pg": 13.0,
-        "dk_avg_ppg": 12.5,
-        "sim_mean": 11.962,
-        "sim_median": 10.632,
-        "sim_std": 7.436,
-        "sim_p10": 3.73,
-        "sim_p90": 22.069,
-        "sim_p99": 36.217,
-        "sim_cvar20": 3.468,
-        "boom_prob": 0.2569,
-        "pts_per_1k": 2.3,
+        "player_gp": 7,
+        "pbp_dk_pg": 11.14,
+        "dk_avg_ppg": 11.1,
+        "sim_mean": 12.856,
+        "sim_median": 11.356,
+        "sim_std": 8.392,
+        "sim_p10": 3.663,
+        "sim_p90": 24.349,
+        "sim_p99": 39.197,
+        "sim_cvar20": 3.402,
+        "boom_prob": 0.2995,
+        "pts_per_1k": 2.472,
         "game_total": 44.5
       },
       "WR3": {
@@ -626,15 +668,15 @@
         "player_gp": 6,
         "pbp_dk_pg": 11.78,
         "dk_avg_ppg": 11.8,
-        "sim_mean": 11.663,
-        "sim_median": 10.092,
-        "sim_std": 7.994,
-        "sim_p10": 2.786,
-        "sim_p90": 23.001,
-        "sim_p99": 35.643,
-        "sim_cvar20": 2.738,
-        "boom_prob": 0.3305,
-        "pts_per_1k": 2.651,
+        "sim_mean": 11.967,
+        "sim_median": 10.25,
+        "sim_std": 8.478,
+        "sim_p10": 2.679,
+        "sim_p90": 24.097,
+        "sim_p99": 37.547,
+        "sim_cvar20": 2.578,
+        "boom_prob": 0.3464,
+        "pts_per_1k": 2.72,
         "game_total": 44.5
       },
       "TE": {
@@ -652,15 +694,15 @@
         "player_gp": 10,
         "pbp_dk_pg": 17.15,
         "dk_avg_ppg": 17.5,
-        "sim_mean": 20.578,
-        "sim_median": 18.618,
-        "sim_std": 10.029,
-        "sim_p10": 8.977,
-        "sim_p90": 34.5,
-        "sim_p99": 48.771,
-        "sim_cvar20": 8.469,
-        "boom_prob": 0.4512,
-        "pts_per_1k": 3.118,
+        "sim_mean": 21.473,
+        "sim_median": 19.207,
+        "sim_std": 10.667,
+        "sim_p10": 9.212,
+        "sim_p90": 36.45,
+        "sim_p99": 51.917,
+        "sim_cvar20": 8.636,
+        "boom_prob": 0.4791,
+        "pts_per_1k": 3.253,
         "game_total": 44.5
       },
       "FLEX": {
@@ -678,41 +720,41 @@
         "player_gp": 7,
         "pbp_dk_pg": 10.66,
         "dk_avg_ppg": 11.3,
-        "sim_mean": 26.135,
-        "sim_median": 24.39,
-        "sim_std": 13.268,
-        "sim_p10": 9.407,
-        "sim_p90": 46.594,
+        "sim_mean": 25.222,
+        "sim_median": 23.416,
+        "sim_std": 13.014,
+        "sim_p10": 8.812,
+        "sim_p90": 44.796,
         "sim_p99": 52.0,
-        "sim_cvar20": 9.243,
-        "boom_prob": 0.678,
-        "pts_per_1k": 4.356,
+        "sim_cvar20": 8.709,
+        "boom_prob": 0.6605,
+        "pts_per_1k": 4.204,
         "game_total": 44.5
       },
       "DST": {
-        "dk_id": "44982696",
-        "name_plus_id": "Giants (44982696)",
-        "name": "Giants",
+        "dk_id": "44982689",
+        "name_plus_id": "Eagles (44982689)",
+        "name": "Eagles",
         "position": "DST",
         "roster_position": "DST",
-        "salary": 2200,
-        "team": "NYG",
-        "opponent": "JAX",
-        "matchup": "JAX@NYG",
-        "kickoff_utc": "2026-11-22T21:25Z",
+        "salary": 2700,
+        "team": "PHI",
+        "opponent": "PIT",
+        "matchup": "PIT@PHI",
+        "kickoff_utc": "2026-11-22T18:00Z",
         "status": "ACTIVE",
         "player_gp": 0,
-        "pbp_dk_pg": 6.0,
-        "dk_avg_ppg": 6.0,
-        "sim_mean": 4.999,
-        "sim_median": 5.0,
-        "sim_std": 4.383,
-        "sim_p10": 0.0,
-        "sim_p90": 11.0,
-        "sim_p99": 17.0,
-        "sim_cvar20": -0.607,
-        "boom_prob": 0.0798,
-        "pts_per_1k": 2.272,
+        "pbp_dk_pg": 3.0,
+        "dk_avg_ppg": 3.0,
+        "sim_mean": 6.258,
+        "sim_median": 6.0,
+        "sim_std": 4.586,
+        "sim_p10": 1.0,
+        "sim_p90": 13.0,
+        "sim_p99": 18.0,
+        "sim_cvar20": 0.381,
+        "boom_prob": 0.1345,
+        "pts_per_1k": 2.318,
         "game_total": 44.5
       }
     },
@@ -721,15 +763,15 @@
       "Trey McBride|ARI|TE",
       "Tony Pollard|TEN|RB",
       "Emmett Johnson|KC|RB",
-      "Tyler Shough|NO|QB",
+      "Cam Ward|TEN|QB",
       "Carnell Tate|TEN|WR",
-      "Jordyn Tyson|NO|WR",
+      "Emeka Egbuka|TB|WR",
       "Caleb Douglas|MIA|WR",
-      "Giants|NYG|DST"
+      "Eagles|PHI|DST"
     ],
-    "salary_used": 49700,
-    "sim_mean": 152.61,
-    "win_1st_of_50_prob": 0.7376,
-    "score_50man_objective": 56.6448
+    "salary_used": 49900,
+    "sim_mean": 155.15,
+    "win_1st_of_50_prob": 0.7632,
+    "score_50man_objective": 58.7221
   }
 }

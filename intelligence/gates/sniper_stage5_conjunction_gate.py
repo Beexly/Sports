@@ -131,6 +131,117 @@ def _positive_finite(value: Any) -> float | None:
     return out if math.isfinite(out) and out > 0.0 else None
 
 
+_RETURNING_RB_MARKETS = {"rush_yds", "rush_att"}
+_TRAILING_SCRIPT_MARKETS = {"receptions", "rec_yds", "pass_att", "pass_comp", "pass_yds"}
+_BINARY_TWO_WAY_EXEMPT = {"anytime_td", "fg_made"}
+
+
+def _finite_or_none(value: Any) -> float | None:
+    """Finite float or None (bools and non-numerics rejected)."""
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        out = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return out if math.isfinite(out) else None
+
+
+def check_postmortem_structural_guards(cand: Mapping[str, Any]) -> dict[str, Any]:
+    """Cycle 17.1 structural guards distilled from the Week 11 weekend post-mortem.
+
+    Every guard fires ONLY when the optional fields it needs are present on the
+    candidate, so legacy candidates (without `direction`, `sim_mean`, ...) pass untouched.
+    Returns {"publishAllowed": bool, "decision": str, "gate_reason": str}.
+    """
+    clear = {"publishAllowed": True, "decision": "CLEAR", "gate_reason": "No structural guard tripped."}
+    direction = str(cand.get("direction") or "").upper()
+    market = str(cand.get("market") or "").lower()
+    family = str(cand.get("market_family") or "").lower()
+    period = str(cand.get("period") or "")
+    sim_mean = _finite_or_none(cand.get("sim_mean"))
+    line = _finite_or_none(cand.get("line"))
+    if line is None:
+        line = _finite_or_none(cand.get("market_line"))
+
+    # 1. Mean-vs-line direction conflict (the UNDER 1.5 while projecting 1.7-2.0 Poisson artifact)
+    if direction in {"OVER", "UNDER"} and sim_mean is not None and line is not None:
+        if (direction == "UNDER" and sim_mean >= line) or (direction == "OVER" and sim_mean <= line):
+            return {
+                "publishAllowed": False,
+                "decision": "PASS_MEAN_DIRECTION_CONFLICT",
+                "gate_reason": (
+                    f"PASS_MEAN_DIRECTION_CONFLICT: {direction} {line:g} while projected mean is {sim_mean:g}."
+                ),
+            }
+    if (
+        direction in {"OVER", "UNDER"}
+        and market
+        and market not in _BINARY_TWO_WAY_EXEMPT
+        and not family
+        and cand.get("calibrated_prob") is not None
+        and (_finite_or_none(cand.get("calibrated_prob")) or 0.5) < 0.50
+    ):
+        return {
+            "publishAllowed": False,
+            "decision": "PASS_SUB_50_CALIBRATED_PROB",
+            "gate_reason": "PASS_SUB_50_CALIBRATED_PROB: calibrated probability is below 50% on a two-way prop.",
+        }
+
+    # 2. Returning / thin-sample RB rushing UNDER trap
+    healthy_gp = cand.get("healthy_gp")
+    if (
+        str(cand.get("position") or "").upper() == "RB"
+        and market in _RETURNING_RB_MARKETS
+        and direction == "UNDER"
+        and healthy_gp is not None
+        and _finite_or_none(healthy_gp) is not None
+        and int(float(healthy_gp)) <= 5
+    ):
+        return {
+            "publishAllowed": False,
+            "decision": "PASS_RETURNING_RB_UNDER_GUARD",
+            "gate_reason": f"PASS_RETURNING_RB_UNDER_GUARD: RB rush UNDER with healthy_gp={healthy_gp} (<=5).",
+        }
+
+    # 3. Trailing-script garbage-time volume trap
+    margin = _finite_or_none(cand.get("projected_team_margin"))
+    if market in _TRAILING_SCRIPT_MARKETS and direction == "UNDER" and margin is not None and margin <= -3.5:
+        return {
+            "publishAllowed": False,
+            "decision": "PASS_TRAILING_SCRIPT_REC_UNDER",
+            "gate_reason": (
+                f"PASS_TRAILING_SCRIPT_REC_UNDER: {market} UNDER for a team projected {margin:+.1f} (trailing script)."
+            ),
+        }
+
+    # 4. 1Q single-possession coin-toss variance
+    edge = _finite_or_none(cand.get("edge_vs_market"))
+    if edge is None:
+        edge = _finite_or_none(cand.get("edge"))
+    if period == "1Q" and (family in {"spread", "moneyline", "side"}) and edge is not None and edge < 0.055:
+        return {
+            "publishAllowed": False,
+            "decision": "PASS_1Q_COINTOSS_VARIANCE",
+            "gate_reason": f"PASS_1Q_COINTOSS_VARIANCE: 1Q side/ML edge {edge:.3f} < 0.055 floor.",
+        }
+
+    # 5. High-total dome shootout UNDER without a verified weather/injury catalyst
+    if (
+        family == "total"
+        and direction == "UNDER"
+        and line is not None
+        and line >= 52.0
+        and not bool(cand.get("has_weather_or_injury_catalyst"))
+    ):
+        return {
+            "publishAllowed": False,
+            "decision": "PASS_HIGH_TOTAL_SHOOTOUT_UNDER",
+            "gate_reason": f"PASS_HIGH_TOTAL_SHOOTOUT_UNDER: UNDER {line:g} (>=52) with no weather/injury catalyst.",
+        }
+    return clear
+
+
 def _is_side_period_candidate(cand: Mapping[str, Any]) -> bool:
     fam = str(cand.get("market_family") or cand.get("market") or "").lower()
     return fam in {"side", "spread", "moneyline"}
@@ -168,6 +279,14 @@ def build_sniper_and_research_cards(
         if not c.get("publishAllowed", False) or mkt_p is None:
             c["publishAllowed"] = False
             c.setdefault("decision", "PASS_BELOW_THRESHOLD")
+            research_log.append(c)
+            continue
+
+        guard = check_postmortem_structural_guards(c)
+        if not guard["publishAllowed"]:
+            c["publishAllowed"] = False
+            c["decision"] = guard["decision"]
+            c["gate_reason"] = guard["gate_reason"]
             research_log.append(c)
             continue
 
