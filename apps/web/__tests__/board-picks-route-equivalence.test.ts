@@ -64,7 +64,7 @@ describe("Board vs Picks differentiation", () => {
 
   it("the nav names the picks job; the board stays accessible via its dedicated route", () => {
     expect(nav).toContain('label: "Picks", href: "/picks"');
-    expect(nav).toContain("Locked Week 10 board");
+    expect(nav).toContain("Locked NFL slate board");
     expect(nav).not.toContain('href: "/board"');
   });
 

@@ -41,7 +41,8 @@
         "../../packages/prediction-engine/src/index.ts"
       ],
       "@sports/prediction-engine/*": [
-        "../../packages/prediction-engine/*"
+        "../../packages/prediction-engine/*",
+        "../../packages/prediction-engine/src/*"
       ]
     },
     "baseUrl": ".",

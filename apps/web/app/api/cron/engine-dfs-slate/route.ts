@@ -29,7 +29,7 @@ import {
   registerEngineDfsProvider,
   type EngineSlateReport,
 } from "@/lib/fantasy/engine-slate";
-import { fetchDfsOptimizePortfolio } from "@sports/prediction-engine/ensemble/remote-model-client";
+import { fetchDfsOptimizePortfolio } from "@sports/prediction-engine/src/ensemble/remote-model-client";
 
 export const dynamic = "force-dynamic";
 const MAX_TAKE = 20;

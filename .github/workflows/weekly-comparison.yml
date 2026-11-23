@@ -11,8 +11,9 @@ name: Weekly Shadow vs Live Comparison
 # favorable verdict would be exactly the cherry-picking this repo's own
 # slate-commitment / proof-receipt machinery exists to prevent elsewhere.
 on:
-  schedule:
-    - cron: "0 13 * * 1" # Monday 13:00 UTC
+  # Paused 2026-11-23: Beexly/Sports is private (3,000-min cap); public feed sync runs on Beexly/gse-public-nfl-feed
+  # schedule:
+  #   - cron: "0 13 * * 1" # Monday 13:00 UTC
   workflow_dispatch:
 
 permissions:

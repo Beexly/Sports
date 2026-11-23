@@ -135,7 +135,7 @@ describe("Packages Storefront & Paywall Reveal Vault", () => {
     expect(container.textContent).not.toMatch(/10,000|simulation|dropbacks|%/i);
 
     // Verify all 14 writeups use XX/100 confidence and honest PLAY/PASS gating
-    expect(LIVE_SLATE_COACH_WRITEUPS.length).toBe(14);
+    expect(LIVE_SLATE_COACH_WRITEUPS.length).toBe(20);
     for (const w of LIVE_SLATE_COACH_WRITEUPS) {
       expect(w.sideTotalCall.sideConfidence).toMatch(/^\d{1,3}\/100$/);
       expect(w.sideTotalCall.totalConfidence).toMatch(/^\d{1,3}\/100$/);
@@ -158,8 +158,10 @@ describe("Packages Storefront & Paywall Reveal Vault", () => {
     // half-point line, and (when PLAY) a positive expected CLV. A prop on a
     // player who is not in this game is the defect these assertions exist for.
     const mnfWriteups = LIVE_SLATE_COACH_WRITEUPS.filter((w) => w.windowSlot === "MNF");
-    expect(mnfWriteups.length).toBe(1);
-    const mnfWriteup = mnfWriteups[0]!;
+    // Week 10 MNF (LAC @ BAL) plus the Week 11 MNF (CIN @ WAS) PASS-only entry.
+    expect(mnfWriteups.length).toBe(2);
+    expect(mnfWriteups.map((w) => w.matchup)).toContain("Cincinnati Bengals @ Washington Commanders");
+    const mnfWriteup = mnfWriteups.find((w) => w.matchup === "Los Angeles Chargers @ Baltimore Ravens")!;
     expect(mnfWriteup.matchup).toBe("Los Angeles Chargers @ Baltimore Ravens");
     expect(["PLAY", "PASS"]).toContain(mnfWriteup.sideTotalCall.sideDecision);
     expect(["PLAY", "PASS"]).toContain(mnfWriteup.sideTotalCall.totalDecision);

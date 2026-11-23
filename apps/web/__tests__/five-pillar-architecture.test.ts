@@ -11,7 +11,7 @@ import {
 describe("Storefront & honest settled-record architecture", () => {
   it("exposes the four storefront doors over the sealed board with zero Telegram", () => {
     expect(FIVE_REVENUE_PILLARS).toEqual([
-      { label: "Picks", href: "/picks", desc: "Locked Week 10 board" },
+      { label: "Picks", href: "/picks", desc: "Locked NFL slate board" },
       { label: "Props", href: "/props", desc: "Locked props and watchlist" },
       { label: "Packs", href: "/packages", desc: "Galaxy Picks packages" },
       { label: "DFS", href: "/fantasy/dfs", desc: "DFS lineup optimizer" },
@@ -43,7 +43,7 @@ describe("Storefront & honest settled-record architecture", () => {
     expect(formatConfidenceScore("78/100")).toBe("78/100");
     expect(() => formatConfidenceScore("78%")).toThrow(/Percent '%' is forbidden/);
 
-    expect(LIVE_SLATE_COACH_WRITEUPS.length).toBe(14);
+    expect(LIVE_SLATE_COACH_WRITEUPS.length).toBe(20);
 
     let passCount = 0;
     let playCount = 0;

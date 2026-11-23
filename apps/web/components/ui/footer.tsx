@@ -82,7 +82,7 @@ export function Footer() {
           </div>
         </div>
         <p className="disclaim py-5" style={{ maxWidth: "52rem" }}>
-          {BRAND_NAME} delivers market signals, not certainty. One input in a
+          {BRAND_NAME} delivers structured game-environment analysis, not certainty. One input in a
           disciplined decision, never the decision itself. Set limits before
           emotion enters. Only stake what you can afford to lose without changing
           your week. Past results promise nothing about the next one.{" "}

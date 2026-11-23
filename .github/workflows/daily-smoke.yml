@@ -14,9 +14,10 @@ name: Daily Smoke Test
 # Exit codes: 0 SHIP / 1 WATCH (warning) / 2 FAIL (regression)
 
 on:
-  schedule:
-    - cron: "30 13 * * *"  # 13:30 UTC = ~9:30am ET / 6:30am PT
-    - cron: "30 8 * * *"   # 08:30 UTC = 02:30am CST verified-ledger sync check
+  # Paused 2026-11-23: Beexly/Sports is private (3,000-min cap); public feed sync runs on Beexly/gse-public-nfl-feed
+  # schedule:
+  #   - cron: "30 13 * * *"  # 13:30 UTC = ~9:30am ET / 6:30am PT
+  #   - cron: "30 8 * * *"   # 08:30 UTC = 02:30am CST verified-ledger sync check
   workflow_dispatch:
 
 concurrency:

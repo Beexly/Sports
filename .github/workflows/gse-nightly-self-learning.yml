@@ -1,8 +1,9 @@
 name: GSE Nightly Self-Learning Loop & Challenger Gate
 
 on:
-  schedule:
-    - cron: "0 6 * * *"
+  # Paused 2026-11-23: Beexly/Sports is private (3,000-min cap); public feed sync runs on Beexly/gse-public-nfl-feed
+  # schedule:
+  #   - cron: "0 6 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

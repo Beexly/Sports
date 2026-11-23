@@ -16,10 +16,16 @@ export interface StorefrontAndCloudObservation {
   readonly imminentFilingDeadlines: readonly string[];
 }
 
-const TRACKED_DEADLINES: ReadonlyArray<{ readonly id: string; readonly isoDate: string }> = [
-  { id: "Mozilla-Human-Scale-AI-2026-11-20", isoDate: "2026-11-21T07:59:00Z" },
-  { id: "TX-SOS-GSI-Cure-15043440630001-2026-12-10", isoDate: "2026-12-10T23:59:00Z" },
-  { id: "DOE-SBIR-2026-12-16", isoDate: "2026-12-16T23:59:00Z" },
+const TRACKED_DEADLINES: ReadonlyArray<{
+  readonly id: string;
+  readonly isoDate: string;
+  readonly warnDays?: number;
+}> = [
+  { id: "Mozilla-Human-Scale-AI-2026-11-20", isoDate: "2026-11-21T07:59:00Z", warnDays: 10 },
+  { id: "PostHog-Startup-50k-Credits-Expiry-2026-11-29", isoDate: "2026-11-29T23:59:00Z", warnDays: 10 },
+  { id: "Nova-Higgsfield-218-Credits-Expiry-2026-12-06", isoDate: "2026-12-06T23:59:00Z", warnDays: 14 },
+  { id: "TX-SOS-GSI-Cure-15043440630001-2026-12-10", isoDate: "2026-12-10T23:59:00Z", warnDays: 10 },
+  { id: "DOE-SBIR-2026-12-16", isoDate: "2026-12-16T23:59:00Z", warnDays: 10 },
 ];
 
 const NOUS_FREE_PROMO_CUTOFF_MS = Date.parse("2026-11-23T15:00:00Z");
@@ -61,7 +67,8 @@ export function probeStorefrontAndCloudHealth(params: {
   const imminentFilingDeadlines: string[] = [];
   for (const d of TRACKED_DEADLINES) {
     const msLeft = Date.parse(d.isoDate) - nowMs;
-    if (msLeft > -6 * 3600 * 1000 && msLeft <= 10 * 24 * 3600 * 1000) {
+    const warnDays = d.warnDays ?? 10;
+    if (msLeft > -6 * 3600 * 1000 && msLeft <= warnDays * 24 * 3600 * 1000) {
       imminentFilingDeadlines.push(d.id);
     }
   }

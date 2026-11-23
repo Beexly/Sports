@@ -1,20 +1,21 @@
 name: GSE Connected 5-Stage Gameday & Overnight Orchestrator
 
 on:
-  schedule:
-    # Weekly Sequenced Roster, Injury & Scoreboard Venue Sync Windows (UTC)
-    - cron: "0 15 * * 2"     # Tuesday Roster Baseline (32-team ESPN sync)
-    - cron: "0 21 * * 3,4,5" # Wed-Fri Practice & Injury Delta Windows
-    # T-85m Pregame Connected 5-Stage Windows (UTC)
-    - cron: "35 16 * * 0"     # T-85m Sunday Early (1:00 PM ET slate)
-    - cron: "40 19 * * 0"     # T-85m Sunday Late (4:05/4:25 PM ET slate)
-    - cron: "50 23 * * 0,1,4" # T-85m SNF / MNF / TNF primetime windows
-    # Halftime Live 2H Re-Simulation Windows (UTC)
-    - cron: "30 19 * * 0"     # Halftime Sunday Early slate
-    - cron: "35 22 * * 0"     # Halftime Sunday Late slate
-    - cron: "15 2 * * 1,2,5"  # Halftime SNF / MNF / TNF primetime windows
-    # Daily Overnight Corpus & Mind Consolidation (UTC)
-    - cron: "0 4 * * *"       # Daily 4:00 AM UTC (11:00 PM ET) overnight shift
+  # Paused 2026-11-23: Beexly/Sports is private (3,000-min cap); public feed sync runs on Beexly/gse-public-nfl-feed
+  # schedule:
+  #   # Weekly Sequenced Roster, Injury & Scoreboard Venue Sync Windows (UTC)
+  #   - cron: "0 15 * * 2"     # Tuesday Roster Baseline (32-team ESPN sync)
+  #   - cron: "0 21 * * 3,4,5" # Wed-Fri Practice & Injury Delta Windows
+  #   # T-85m Pregame Connected 5-Stage Windows (UTC)
+  #   - cron: "35 16 * * 0"     # T-85m Sunday Early (1:00 PM ET slate)
+  #   - cron: "40 19 * * 0"     # T-85m Sunday Late (4:05/4:25 PM ET slate)
+  #   - cron: "50 23 * * 0,1,4" # T-85m SNF / MNF / TNF primetime windows
+  #   # Halftime Live 2H Re-Simulation Windows (UTC)
+  #   - cron: "30 19 * * 0"     # Halftime Sunday Early slate
+  #   - cron: "35 22 * * 0"     # Halftime Sunday Late slate
+  #   - cron: "15 2 * * 1,2,5"  # Halftime SNF / MNF / TNF primetime windows
+  #   # Daily Overnight Corpus & Mind Consolidation (UTC)
+  #   - cron: "0 4 * * *"       # Daily 4:00 AM UTC (11:00 PM ET) overnight shift
   workflow_dispatch:
     inputs:
       mode:

@@ -77,8 +77,25 @@ describe("Fantasy & DFS Storefront IA", () => {
       expect(pkg.creditBackPriceCents).toBeNull();
     }
 
-    expect(LIVE_SLATE_COACH_WRITEUPS.length).toBe(14);
+    expect(LIVE_SLATE_COACH_WRITEUPS.length).toBe(20);
+    // Legacy verified-slate writeups carry complete DFS stacks. The Week 11 MNF and
+    // Week 12 holiday entries (gameId 2026_W11_* / 2026_W12_*) are PASS-only placeholders
+    // with no verified salaries or projections, so they must stay EMPTY rather than invent data.
+    const isPlaceholder = (gameId: string): boolean => /^2026_W1[12]_/.test(gameId);
+    expect(LIVE_SLATE_COACH_WRITEUPS.filter((w) => isPlaceholder(w.gameId))).toHaveLength(6);
     for (const w of LIVE_SLATE_COACH_WRITEUPS) {
+      if (isPlaceholder(w.gameId)) {
+        expect(w.dfsStacks.captainPicks).toEqual([]);
+        expect(w.dfsStacks.cashCore).toEqual([]);
+        expect(w.dfsStacks.gppStacks).toEqual([]);
+        expect(w.topProps).toEqual([]);
+        expect(w.sideTotalCall.sideDecision).toBe("PASS");
+        expect(w.sideTotalCall.totalDecision).toBe("PASS");
+        expect(w.sideTotalCall.sideExpectedClv).toBe(0);
+        expect(w.sideTotalCall.sideConfidence).toMatch(/^\d{1,3}\/100$/);
+        expect(w.sideTotalCall.totalConfidence).toMatch(/^\d{1,3}\/100$/);
+        continue;
+      }
       expect(w.dfsStacks.captainPicks.length).toBeGreaterThanOrEqual(2);
       expect(w.dfsStacks.cashCore.length).toBeGreaterThanOrEqual(2);
       expect(w.dfsStacks.gppStacks.length).toBeGreaterThanOrEqual(1);

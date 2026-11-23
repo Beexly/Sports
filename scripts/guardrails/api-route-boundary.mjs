@@ -52,7 +52,7 @@ const GUARD_PATTERNS = [
   /requireApiKey|verifyApiKey|api[_-]?key|API_KEY/,
   /entitlement|requireEntitlement/i,
   // cron
-  /cronAuthError|cronAuthorize|assertCron|CRON_SECRET/,
+  /cronAuthError|cronAuthorize|assertCron|CRON_SECRET|GSE_REVALIDATE_SECRET/,
   // webhook signatures
   /stripe-signature|constructEvent/,
   /whop-signature|verifyWhopWebhookSignature/,

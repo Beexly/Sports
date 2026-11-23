@@ -1937,7 +1937,7 @@ export async function processSport(
           status: "GATED",
           reasonCode: isThin ? "INSUFFICIENT_BOOKMAKERS" : "NO_CONVICTION_EDGE",
           reason: isThin
-            ? "Market depth insufficient: fewer than 2 distinct bookmakers quoting line"
+            ? "Insufficient independent price discovery across reference feeds"
             : "Line within market efficiency band; model conviction below publishing threshold",
           confidence: null,
           edgeIndex: null,

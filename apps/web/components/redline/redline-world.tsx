@@ -483,7 +483,7 @@ export function RedlineWorld({
                   className={`real-gate${selectedSlug === pack.slug ? " selected" : ""}`}
                   onClick={() => openPurchase(pack)}
                 >
-                  <small>{pack.badge ?? "WEEK 10 PACK"}</small>
+                  <small>{pack.badge ?? "ACTIVE SLATE PACK"}</small>
                   <strong>{pack.title.split("(")[0]?.trim()}</strong>
                   <span className="gate-sub">{pack.subtitle}</span>
                   <b>{price(pack)}</b>

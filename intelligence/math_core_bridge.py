@@ -103,10 +103,37 @@ except ImportError:  # pragma: no cover - isolated CI fallback mirror
         return pi
 
     def haugh_singal_penalty(alpha: Sequence[float], weights: Sequence[float]) -> float:
+        if len(alpha) != len(weights) or len(alpha) == 0:
+            raise ValueError("ErrInvalidArg: alpha and weights mismatch")
         a_sum = sum(_norm_f64(a) for a in alpha)
         if a_sum <= 0.0:
             raise ValueError("ErrInvalidArg: sum(alpha) > 0 required")
         return _norm_f64(sum(_norm_f64(w) * (a / a_sum) for w, a in zip(weights, alpha)))
+
+
+def _safe_float(value: Any) -> float | None:
+    try:
+        out = float(value)
+    except (ValueError, TypeError, OverflowError):
+        return None
+    return out if math.isfinite(out) else None
+
+
+def _crc_invalid_input(n: Any, alpha: Any, ess: Any, reason: str) -> dict[str, Any]:
+    """Fail-closed record for unusable CRC/ESS inputs (never raises)."""
+    n_val = _safe_float(n)
+    return {
+        "status": "INVALID_INPUT",
+        "decision": "PASS_CRC_INVALID_INPUT",
+        "publishAllowed": False,
+        "order_index": None,
+        "c_hat": None,
+        "max_c_hat": MAX_CONCENTRATION_C_HAT,
+        "n": int(n_val) if n_val is not None else None,
+        "ess": _safe_float(ess),
+        "alpha": _safe_float(alpha),
+        "reason": reason,
+    }
 
 
 def evaluate_crc_ess_gate(
@@ -115,11 +142,23 @@ def evaluate_crc_ess_gate(
     ess: float | None = None,
 ) -> dict[str, Any]:
     """Fail-closed weighted conformal risk gate enforcing Barber c_hat <= 12.42."""
-    n_int = int(n)
-    ess_eff = float(n_int) if ess is None else float(ess)
-    c_hat = round(float(n_int) / max(1e-12, ess_eff), 6) if ess_eff > 0.0 else math.inf
     try:
-        idx = crc_order_index(n_int, float(alpha), ess_eff)
+        n_int = int(n)
+        alpha_f = float(alpha)
+        ess_eff = float(n_int) if ess is None else float(ess)
+    except (ValueError, TypeError, OverflowError) as exc:
+        return _crc_invalid_input(n, alpha, ess, f"ErrInvalidArg: non-numeric n/alpha/ess ({exc})")
+    c_hat = (
+        round(float(n_int) / max(1e-12, ess_eff), 6)
+        if math.isfinite(ess_eff) and ess_eff > 0.0
+        else math.inf
+    )
+    try:
+        idx = crc_order_index(n_int, alpha_f, ess_eff)
+    except (ValueError, TypeError) as exc:
+        invalid = _crc_invalid_input(n_int, alpha_f, ess_eff, str(exc))
+        invalid["c_hat"] = c_hat if math.isfinite(c_hat) and n_int > 0 and ess_eff > 0.0 else None
+        return invalid
     except RuntimeError as exc:
         msg = str(exc)
         if "EssAbstain" in msg:
@@ -188,6 +227,14 @@ def sinkhorn_zero_inactive_reallocate(
     """Optimal-transport weight reallocation assigning exact 0.0 mass to inactive/scratched slots."""
     r = [max(0.0, float(x)) for x in source_weights]
     c = [max(0.0, float(x)) for x in target_marginals]
+    if sum(r) <= 0.0 or sum(c) <= 0.0:
+        return {
+            "pi": [[0.0] * len(c) for _ in range(len(r))],
+            "reallocated_weights": [0.0] * len(c),
+            "total_mass": 0.0,
+            "inactive_slots": list(range(len(c))),
+            "status": "NO_ACTIVE_MASS",
+        }
     pi = log_sinkhorn(r, c, cost_matrix, eps=float(eps), iters=int(iters))
     m_rows = len(r)
     n_cols = len(c)

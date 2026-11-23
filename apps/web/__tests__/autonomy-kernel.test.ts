@@ -9,6 +9,7 @@ import {
   summarizeLearningBatch,
   sourceTrustDirective,
 } from "@/lib/autonomy/settlement-learning";
+import { probeStorefrontAndCloudHealth } from "@/lib/autonomy/storefront-and-cloud-probe";
 
 function baseObs(over: Partial<AutonomyObservation> = {}): AutonomyObservation {
   return {
@@ -366,6 +367,31 @@ describe("autonomy operating kernel", () => {
         true,
       );
       expect(plan.introspection.refuseDefaultHeld).toBe(true);
+    });
+
+    it("surfaces PostHog ($50k, Nov 29) and Nova Higgsfield (218 credits, Dec 6) deadlines on 2026-11-23T16:30:00Z", () => {
+      const sc = probeStorefrontAndCloudHealth({
+        now: new Date("2026-11-23T16:30:00Z"),
+        env: {},
+      });
+      expect(sc.imminentFilingDeadlines).toContain("PostHog-Startup-50k-Credits-Expiry-2026-11-29");
+      expect(sc.imminentFilingDeadlines).toContain("Nova-Higgsfield-218-Credits-Expiry-2026-12-06");
+
+      const plan = planAutonomyCycle(
+        baseObs({
+          observedAt: "2026-11-23T16:30:00.000Z",
+          storefrontAndCloud: sc,
+        }),
+      );
+      const alert = plan.ownerQueue.find((a) => a.kind === "ALERT_FILING_DEADLINE_IMMINENT");
+      expect(alert).toBeDefined();
+      expect(alert!.requiresOwner).toBe(true);
+      expect(alert!.autonomousSafe).toBe(false);
+      expect(alert!.detail).toContain("PostHog-Startup-50k-Credits-Expiry-2026-11-29");
+      expect(alert!.detail).toContain("Nova-Higgsfield-218-Credits-Expiry-2026-12-06");
+      expect(plan.autonomousQueue.some((a) => a.kind === "ALERT_FILING_DEADLINE_IMMINENT")).toBe(
+        false,
+      );
     });
   });
 });

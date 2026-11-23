@@ -265,11 +265,25 @@ export function evaluate(report, accepted, today) {
 
 function runAudit() {
   let raw;
+  // Under `npm run`, a user/global npm_config_allow_scripts leaks into this child
+  // `npm audit`, and npm 12 rejects it ("--allow-scripts is not allowed in
+  // project-scoped installs"). The project's own allowScripts policy lives in
+  // package.json/.npmrc, so drop only that inherited variable.
+  const auditEnv = { ...process.env };
+  for (const key of Object.keys(auditEnv)) {
+    if (/^npm_config_allow_scripts$/i.test(key)) delete auditEnv[key];
+  }
   try {
     raw = execFileSync(
       "npm",
       ["audit", "--json", ...(includeDev ? [] : ["--omit=dev"])],
-      { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"], shell: process.platform === "win32" },
+      {
+        encoding: "utf8",
+        maxBuffer: 64 * 1024 * 1024,
+        stdio: ["ignore", "pipe", "ignore"],
+        shell: process.platform === "win32",
+        env: auditEnv,
+      },
     );
   } catch (error) {
     // npm audit exits non-zero when it finds anything; the JSON is still on stdout.

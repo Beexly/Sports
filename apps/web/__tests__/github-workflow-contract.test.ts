@@ -186,8 +186,20 @@ function declaredSchedules(body: string): string[] {
   return [...body.matchAll(/^\s*-\s*cron:\s*["']([^"']+)["']/gm)].map((m) => m[1]!);
 }
 
+/** Cron literals that sit inside a commented-out (paused) schedule block. */
+function pausedScheduleLiterals(body: string): string[] {
+  return [...body.matchAll(/^\s*#\s*-\s*cron:\s*["']([^"']+)["']/gm)].map((m) => m[1]!);
+}
+
 function guardReferencedSchedules(body: string): string[] {
   return [...body.matchAll(/github\.event\.schedule\s*==\s*'([^']+)'/g)].map((m) => m[1]!);
+}
+
+/** The intentional 2026-11-23 schedule pause marker (private-repo minutes cap). */
+const PAUSE_MARKER = /^\s*#\s*Paused 2026-11-23\b/m;
+
+function isPaused(body: string): boolean {
+  return PAUSE_MARKER.test(body);
 }
 
 /**
@@ -198,23 +210,88 @@ function guardReferencedSchedules(body: string): string[] {
  * Exact-match pin, same discipline as above.
  */
 const KNOWN_ORPHAN_GUARDS: readonly string[] = [
-  // external-cron.yml `refresh-odds` guards on '*/30 * * * *', which `on.schedule`
-  // does not declare, so the job never fires on schedule.
-  // FOUNDER FIX: add `- cron: "*/30 * * * *"` to `on.schedule`, or repoint the
-  // guard at a declared literal. Note this job is one of the three
-  // INGESTION_OBSERVABLE_PATHS that scheduler-liveness reads.
-  "external-cron.yml */30 * * * *",
+  // (empty) The former `external-cron.yml */30 * * * *` entry now lives under
+  // KNOWN_PAUSED_WORKFLOWS: that workflow's whole schedule block is paused.
 ];
+
+/**
+ * Workflows whose `on.schedule` block was intentionally commented out under a
+ * `# Paused 2026-11-23` marker (Beexly/Sports is private with a 3,000-minute cap;
+ * public feed sync runs on Beexly/gse-public-nfl-feed).
+ *
+ * Value = the `github.event.schedule == '...'` guard literals that have no ACTIVE
+ * cron declaration while paused (tolerated orphans). EXACT-match pin: a NEW paused
+ * workflow, a removed marker, or a changed guard set fails this suite. When the
+ * schedule is restored, delete the entry here so the strict contract takes over.
+ * The external-cron.yml every-30-minutes guard was already an orphan before the pause.
+ */
+const KNOWN_PAUSED_WORKFLOWS: Readonly<Record<string, readonly string[]>> = {
+  "codeql.yml": [],
+  "daily-smoke.yml": [],
+  "external-cron.yml": [
+    "*/30 * * * *",
+    "10 * * * *",
+    "15 * * * *",
+    "22 * * * *",
+    "25 * * * *",
+    "40 */6 * * *",
+    "5 */2 * * *",
+  ],
+  "external-watchdog.yml": [],
+  "gse-connected-5stage-gameday-orchestrator.yml": [
+    "0 15 * * 2",
+    "0 21 * * 3,4,5",
+    "0 4 * * *",
+    "15 2 * * 1,2,5",
+    "30 19 * * 0",
+    "35 16 * * 0",
+    "35 22 * * 0",
+    "40 19 * * 0",
+    "50 23 * * 0,1,4",
+  ],
+  "gse-nightly-self-learning.yml": [],
+  "gse-security-and-dns-guard.yml": [],
+  "gse-site-wide-autonomous-fabric.yml": [],
+  "weekly-comparison.yml": [],
+};
 
 describe("workflow schedule literals", () => {
   it("every `- cron:` literal is a well-formed 5-field expression", () => {
     for (const { name, body } of workflowFiles()) {
-      for (const schedule of declaredSchedules(body)) {
+      for (const schedule of [...declaredSchedules(body), ...pausedScheduleLiterals(body)]) {
         expect(
           schedule.trim().split(/\s+/),
           `${name} declares a malformed cron "${schedule}"`,
         ).toHaveLength(5);
       }
+    }
+  });
+
+  it("no workflow has an ACTIVE (uncommented) `- cron:` line right now", () => {
+    const active = workflowFiles()
+      .filter(({ body }) => declaredSchedules(body).length > 0)
+      .map(({ name }) => name);
+    expect(active).toEqual([]);
+    for (const { name, body } of workflowFiles()) {
+      expect(body, `${name} must not carry an uncommented cron line`).not.toMatch(
+        /^\s*-\s*cron:/m,
+      );
+    }
+  });
+
+  it("the paused-workflow pin matches the marker set exactly (no new pauses, no lost markers)", () => {
+    const withMarker = workflowFiles()
+      .filter(({ body }) => isPaused(body))
+      .map(({ name }) => name)
+      .sort();
+    expect(withMarker).toEqual(Object.keys(KNOWN_PAUSED_WORKFLOWS).sort());
+
+    for (const { name, body } of workflowFiles()) {
+      if (!(name in KNOWN_PAUSED_WORKFLOWS)) continue;
+      expect(isPaused(body), `${name} lost its "# Paused 2026-11-23" marker`).toBe(true);
+      expect(declaredSchedules(body), `${name} is pinned paused but has an active cron`).toEqual(
+        [],
+      );
     }
   });
 
@@ -224,10 +301,19 @@ describe("workflow schedule literals", () => {
     // and guessing one would be a lie. That null is fine for `weekly-comparison`.
     // It is NOT fine here: external-cron is the ingestion backstop, and
     // `scheduler-liveness.ts` derives its thresholds from exactly this cadence.
+    //
+    // While the 2026-11-23 pause is in force the schedule block is commented out:
+    // the marker must be present, no cron may be active, and the PAUSED literals
+    // must stay modellable so restoring the block cannot silently break liveness.
     const externalCron = workflowFiles().find((f) => f.name === "external-cron.yml");
     expect(externalCron).toBeDefined();
 
-    const schedules = declaredSchedules(externalCron!.body);
+    const active = declaredSchedules(externalCron!.body);
+    const paused = isPaused(externalCron!.body);
+    const schedules = active.length > 0 ? active : pausedScheduleLiterals(externalCron!.body);
+    if (active.length === 0) {
+      expect(paused, "external-cron.yml has no active cron and no pause marker").toBe(true);
+    }
     expect(schedules.length).toBeGreaterThan(0);
     for (const schedule of schedules) {
       const gap = expectedMaxGapMinutes(schedule);
@@ -238,16 +324,30 @@ describe("workflow schedule literals", () => {
 
   it("no job guards on a cron literal the workflow never declares", () => {
     const orphans: string[] = [];
+    const pausedOrphans: Record<string, string[]> = {};
     for (const { name, body } of workflowFiles()) {
       const declared = new Set(declaredSchedules(body));
+      const bucket: string[] = [];
       for (const referenced of new Set(guardReferencedSchedules(body))) {
-        if (!declared.has(referenced)) orphans.push(`${name} ${referenced}`);
+        if (!declared.has(referenced)) bucket.push(referenced);
+      }
+      if (name in KNOWN_PAUSED_WORKFLOWS) {
+        pausedOrphans[name] = bucket.sort();
+      } else {
+        for (const referenced of bucket) orphans.push(`${name} ${referenced}`);
       }
     }
 
     // EXACT equality — see the header. Empty means the founder fixed it: delete
     // the pin. Larger means a job was just made permanently unreachable.
     expect(orphans.sort()).toEqual([...KNOWN_ORPHAN_GUARDS].sort());
+
+    // Paused workflows tolerate exactly the pinned guard set, no more, no less.
+    for (const [name, pinned] of Object.entries(KNOWN_PAUSED_WORKFLOWS)) {
+      expect(pausedOrphans[name] ?? [], `${name} paused-orphan guard set changed`).toEqual(
+        [...pinned].sort(),
+      );
+    }
   });
 
   it("finds schedule guards at all (parser sanity)", () => {

@@ -21,7 +21,14 @@ import { LIVE_WEEK8_2026_BOARD } from "./week8-2026-board";
 export { LIVE_WEEK8_2026_BOARD };
 export type { Week8BoardCard } from "./week8-2026-board";
 
-export type WindowSlot = 'TNF' | 'SUN_EARLY' | 'SUN_LATE' | 'SNF' | 'MNF' | 'SUN_MAIN';
+export type WindowSlot =
+  | 'TNF'
+  | 'SUN_EARLY'
+  | 'SUN_LATE'
+  | 'SNF'
+  | 'MNF'
+  | 'SUN_MAIN'
+  | 'THANKSGIVING_SLATE';
 
 export interface PaceOfPlay {
   neutralSecPerSnap: number;
@@ -153,10 +160,15 @@ export function sanitizePlainFootballText(input: string): string {
  * Ensures no stale "Tonight · Thursday Night Football" badge ever renders on Friday/Weekend slates.
  */
 export function formatWindowSlotLabel(windowSlot: string, matchup?: string): string {
-  if (matchup && /Panthers|Packers/i.test(matchup)) {
+  if (matchup && /Carolina Panthers @ Green Bay Packers/i.test(matchup)) {
     return "Week 8 TNF settled (CAR @ GB)";
   }
+  if (windowSlot === "MNF" && matchup && /Cincinnati Bengals @ Washington Commanders/i.test(matchup)) {
+    return "Week 11 Monday Night Football (CIN @ WAS, 8:15 PM ET)";
+  }
   switch (windowSlot) {
+    case "THANKSGIVING_SLATE":
+      return "Week 12 Holiday & Thanksgiving Slate";
     case "TNF":
       return "Week 11 Thursday Night Football (IND @ HOU)";
     case "SUN_EARLY":
@@ -3538,6 +3550,390 @@ export const LIVE_SLATE_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "hf": [
         "hf:nfelo-coaching-priors"
       ]
+    }
+  },
+  {
+    "id": "writeup-mnf-2026_W11_CIN_WAS",
+    "gameId": "2026_W11_CIN_WAS",
+    "matchup": "Cincinnati Bengals @ Washington Commanders",
+    "awayTeam": "Cincinnati Bengals",
+    "homeTeam": "Washington Commanders",
+    "kickoff": "2026-11-24T01:15:00Z",
+    "windowSlot": "MNF",
+    "paceOfPlay": {
+      "neutralSecPerSnap": 30.2,
+      "passEpaPlay": 0.126,
+      "rushEpaPlay": -0.024,
+      "noHuddleRate": 0.069,
+      "notes": "CIN (30.9s) and WAS (29.4s) average 30.2 neutral seconds per snap across Weeks 1-11 play-by-play at Northwest Stadium."
+    },
+    "schemeMatchup": {
+      "coverageShell": "Coverage detail for CIN @ WAS is not published yet.",
+      "blitzRateVsPressureToSack": "Pressure detail for CIN @ WAS is not published yet.",
+      "personnelTendencies": "Cincinnati Bengals (7-2) at Washington Commanders (3-5-1) entering the game.",
+      "coachingEdge": "No coaching edge is asserted for this game.",
+      "notes": "Records are final results through Week 11 Sunday."
+    },
+    "sideTotalCall": {
+      "sideSelection": "PASS - no side",
+      "sideConfidence": "50/100",
+      "sideExpectedClv": 0.0,
+      "sideDecision": "PASS",
+      "totalSelection": "PASS - no total",
+      "totalConfidence": "50/100",
+      "totalExpectedClv": 0.0,
+      "totalDecision": "PASS",
+      "rationale": "Market efficient - no forced bet"
+    },
+    "topProps": [],
+    "correlatedSgpTicket": {
+      "title": "CIN @ WAS Same-Game Parlay",
+      "legs": [
+        {
+          "description": "No approved correlated legs on CIN @ WAS.",
+          "pickType": "PASS",
+          "selection": "CIN @ WAS PASS",
+          "confidence": "50/100",
+          "expectedClv": 0.0,
+          "decision": "PASS"
+        }
+      ],
+      "jointWinProb": 0.0,
+      "fairOdds": "n/a",
+      "marketOdds": "n/a",
+      "edgeScore": 0.0,
+      "correlationRationale": "PASS - no correlated combination on CIN @ WAS is cleared."
+    },
+    "dfsStacks": {
+      "captainPicks": [],
+      "cashCore": [],
+      "gppStacks": []
+    },
+    "quadEngineCitations": {
+      "arxiv": [],
+      "openalex": [],
+      "kaggle": [],
+      "hf": []
+    }
+  },
+  {
+    "id": "writeup-thanksgiving_slate-2026_W12_GB_LAR",
+    "gameId": "2026_W12_GB_LAR",
+    "matchup": "Green Bay Packers @ Los Angeles Rams",
+    "awayTeam": "Green Bay Packers",
+    "homeTeam": "Los Angeles Rams",
+    "kickoff": "2026-11-26T01:15:00Z",
+    "windowSlot": "THANKSGIVING_SLATE",
+    "paceOfPlay": {
+      "neutralSecPerSnap": 29.9,
+      "passEpaPlay": 0.107,
+      "rushEpaPlay": -0.076,
+      "noHuddleRate": 0.094,
+      "notes": "GB (30.7s) and LAR (29.1s) average 29.9 neutral seconds per snap across Weeks 1-11 play-by-play indoors at SoFi Stadium."
+    },
+    "schemeMatchup": {
+      "coverageShell": "Coverage detail for GB @ LAR is not published yet.",
+      "blitzRateVsPressureToSack": "Pressure detail for GB @ LAR is not published yet.",
+      "personnelTendencies": "Green Bay Packers (6-4) at Los Angeles Rams (6-4) entering the game.",
+      "coachingEdge": "No coaching edge is asserted for this game.",
+      "notes": "Records are final results through Week 11 Sunday."
+    },
+    "sideTotalCall": {
+      "sideSelection": "PASS - no side",
+      "sideConfidence": "50/100",
+      "sideExpectedClv": 0.0,
+      "sideDecision": "PASS",
+      "totalSelection": "PASS - no total",
+      "totalConfidence": "50/100",
+      "totalExpectedClv": 0.0,
+      "totalDecision": "PASS",
+      "rationale": "Market efficient - no forced bet"
+    },
+    "topProps": [],
+    "correlatedSgpTicket": {
+      "title": "GB @ LAR Same-Game Parlay",
+      "legs": [
+        {
+          "description": "No approved correlated legs on GB @ LAR.",
+          "pickType": "PASS",
+          "selection": "GB @ LAR PASS",
+          "confidence": "50/100",
+          "expectedClv": 0.0,
+          "decision": "PASS"
+        }
+      ],
+      "jointWinProb": 0.0,
+      "fairOdds": "n/a",
+      "marketOdds": "n/a",
+      "edgeScore": 0.0,
+      "correlationRationale": "PASS - no correlated combination on GB @ LAR is cleared."
+    },
+    "dfsStacks": {
+      "captainPicks": [],
+      "cashCore": [],
+      "gppStacks": []
+    },
+    "quadEngineCitations": {
+      "arxiv": [],
+      "openalex": [],
+      "kaggle": [],
+      "hf": []
+    }
+  },
+  {
+    "id": "writeup-thanksgiving_slate-2026_W12_CHI_DET",
+    "gameId": "2026_W12_CHI_DET",
+    "matchup": "Chicago Bears @ Detroit Lions",
+    "awayTeam": "Chicago Bears",
+    "homeTeam": "Detroit Lions",
+    "kickoff": "2026-11-26T17:30:00Z",
+    "windowSlot": "THANKSGIVING_SLATE",
+    "paceOfPlay": {
+      "neutralSecPerSnap": 31.0,
+      "passEpaPlay": 0.126,
+      "rushEpaPlay": 0.013,
+      "noHuddleRate": 0.049,
+      "notes": "CHI (30.6s) and DET (31.4s) average 31.0 neutral seconds per snap across Weeks 1-11 play-by-play indoors at Ford Field."
+    },
+    "schemeMatchup": {
+      "coverageShell": "Coverage detail for CHI @ DET is not published yet.",
+      "blitzRateVsPressureToSack": "Pressure detail for CHI @ DET is not published yet.",
+      "personnelTendencies": "Chicago Bears (8-2) at Detroit Lions (8-2) entering the game.",
+      "coachingEdge": "No coaching edge is asserted for this game.",
+      "notes": "Records are final results through Week 11 Sunday."
+    },
+    "sideTotalCall": {
+      "sideSelection": "PASS - no side",
+      "sideConfidence": "50/100",
+      "sideExpectedClv": 0.0,
+      "sideDecision": "PASS",
+      "totalSelection": "PASS - no total",
+      "totalConfidence": "50/100",
+      "totalExpectedClv": 0.0,
+      "totalDecision": "PASS",
+      "rationale": "Market efficient - no forced bet"
+    },
+    "topProps": [],
+    "correlatedSgpTicket": {
+      "title": "CHI @ DET Same-Game Parlay",
+      "legs": [
+        {
+          "description": "No approved correlated legs on CHI @ DET.",
+          "pickType": "PASS",
+          "selection": "CHI @ DET PASS",
+          "confidence": "50/100",
+          "expectedClv": 0.0,
+          "decision": "PASS"
+        }
+      ],
+      "jointWinProb": 0.0,
+      "fairOdds": "n/a",
+      "marketOdds": "n/a",
+      "edgeScore": 0.0,
+      "correlationRationale": "PASS - no correlated combination on CHI @ DET is cleared."
+    },
+    "dfsStacks": {
+      "captainPicks": [],
+      "cashCore": [],
+      "gppStacks": []
+    },
+    "quadEngineCitations": {
+      "arxiv": [],
+      "openalex": [],
+      "kaggle": [],
+      "hf": []
+    }
+  },
+  {
+    "id": "writeup-thanksgiving_slate-2026_W12_PHI_DAL",
+    "gameId": "2026_W12_PHI_DAL",
+    "matchup": "Philadelphia Eagles @ Dallas Cowboys",
+    "awayTeam": "Philadelphia Eagles",
+    "homeTeam": "Dallas Cowboys",
+    "kickoff": "2026-11-26T21:30:00Z",
+    "windowSlot": "THANKSGIVING_SLATE",
+    "paceOfPlay": {
+      "neutralSecPerSnap": 29.4,
+      "passEpaPlay": 0.024,
+      "rushEpaPlay": -0.015,
+      "noHuddleRate": 0.119,
+      "notes": "PHI (30.0s) and DAL (28.8s) average 29.4 neutral seconds per snap across Weeks 1-11 play-by-play at AT&T Stadium."
+    },
+    "schemeMatchup": {
+      "coverageShell": "Coverage detail for PHI @ DAL is not published yet.",
+      "blitzRateVsPressureToSack": "Pressure detail for PHI @ DAL is not published yet.",
+      "personnelTendencies": "Philadelphia Eagles (3-7) at Dallas Cowboys (5-6) entering the game.",
+      "coachingEdge": "No coaching edge is asserted for this game.",
+      "notes": "Records are final results through Week 11 Sunday."
+    },
+    "sideTotalCall": {
+      "sideSelection": "PASS - no side",
+      "sideConfidence": "50/100",
+      "sideExpectedClv": 0.0,
+      "sideDecision": "PASS",
+      "totalSelection": "PASS - no total",
+      "totalConfidence": "50/100",
+      "totalExpectedClv": 0.0,
+      "totalDecision": "PASS",
+      "rationale": "Market efficient - no forced bet"
+    },
+    "topProps": [],
+    "correlatedSgpTicket": {
+      "title": "PHI @ DAL Same-Game Parlay",
+      "legs": [
+        {
+          "description": "No approved correlated legs on PHI @ DAL.",
+          "pickType": "PASS",
+          "selection": "PHI @ DAL PASS",
+          "confidence": "50/100",
+          "expectedClv": 0.0,
+          "decision": "PASS"
+        }
+      ],
+      "jointWinProb": 0.0,
+      "fairOdds": "n/a",
+      "marketOdds": "n/a",
+      "edgeScore": 0.0,
+      "correlationRationale": "PASS - no correlated combination on PHI @ DAL is cleared."
+    },
+    "dfsStacks": {
+      "captainPicks": [],
+      "cashCore": [],
+      "gppStacks": []
+    },
+    "quadEngineCitations": {
+      "arxiv": [],
+      "openalex": [],
+      "kaggle": [],
+      "hf": []
+    }
+  },
+  {
+    "id": "writeup-thanksgiving_slate-2026_W12_KC_BUF",
+    "gameId": "2026_W12_KC_BUF",
+    "matchup": "Kansas City Chiefs @ Buffalo Bills",
+    "awayTeam": "Kansas City Chiefs",
+    "homeTeam": "Buffalo Bills",
+    "kickoff": "2026-11-27T01:20:00Z",
+    "windowSlot": "THANKSGIVING_SLATE",
+    "paceOfPlay": {
+      "neutralSecPerSnap": 29.9,
+      "passEpaPlay": 0.164,
+      "rushEpaPlay": 0.092,
+      "noHuddleRate": 0.028,
+      "notes": "KC (29.5s) and BUF (30.2s) average 29.9 neutral seconds per snap across Weeks 1-11 play-by-play at Highmark Stadium."
+    },
+    "schemeMatchup": {
+      "coverageShell": "Coverage detail for KC @ BUF is not published yet.",
+      "blitzRateVsPressureToSack": "Pressure detail for KC @ BUF is not published yet.",
+      "personnelTendencies": "Kansas City Chiefs (8-2) at Buffalo Bills (9-1) entering the game.",
+      "coachingEdge": "No coaching edge is asserted for this game.",
+      "notes": "Records are final results through Week 11 Sunday."
+    },
+    "sideTotalCall": {
+      "sideSelection": "PASS - no side",
+      "sideConfidence": "50/100",
+      "sideExpectedClv": 0.0,
+      "sideDecision": "PASS",
+      "totalSelection": "PASS - no total",
+      "totalConfidence": "50/100",
+      "totalExpectedClv": 0.0,
+      "totalDecision": "PASS",
+      "rationale": "Market efficient - no forced bet"
+    },
+    "topProps": [],
+    "correlatedSgpTicket": {
+      "title": "KC @ BUF Same-Game Parlay",
+      "legs": [
+        {
+          "description": "No approved correlated legs on KC @ BUF.",
+          "pickType": "PASS",
+          "selection": "KC @ BUF PASS",
+          "confidence": "50/100",
+          "expectedClv": 0.0,
+          "decision": "PASS"
+        }
+      ],
+      "jointWinProb": 0.0,
+      "fairOdds": "n/a",
+      "marketOdds": "n/a",
+      "edgeScore": 0.0,
+      "correlationRationale": "PASS - no correlated combination on KC @ BUF is cleared."
+    },
+    "dfsStacks": {
+      "captainPicks": [],
+      "cashCore": [],
+      "gppStacks": []
+    },
+    "quadEngineCitations": {
+      "arxiv": [],
+      "openalex": [],
+      "kaggle": [],
+      "hf": []
+    }
+  },
+  {
+    "id": "writeup-thanksgiving_slate-2026_W12_DEN_PIT",
+    "gameId": "2026_W12_DEN_PIT",
+    "matchup": "Denver Broncos @ Pittsburgh Steelers",
+    "awayTeam": "Denver Broncos",
+    "homeTeam": "Pittsburgh Steelers",
+    "kickoff": "2026-11-27T20:00:00Z",
+    "windowSlot": "THANKSGIVING_SLATE",
+    "paceOfPlay": {
+      "neutralSecPerSnap": 30.5,
+      "passEpaPlay": -0.029,
+      "rushEpaPlay": 0.029,
+      "noHuddleRate": 0.074,
+      "notes": "DEN (29.6s) and PIT (31.3s) average 30.5 neutral seconds per snap across Weeks 1-11 play-by-play at Acrisure Stadium."
+    },
+    "schemeMatchup": {
+      "coverageShell": "Coverage detail for DEN @ PIT is not published yet.",
+      "blitzRateVsPressureToSack": "Pressure detail for DEN @ PIT is not published yet.",
+      "personnelTendencies": "Denver Broncos (8-2) at Pittsburgh Steelers (6-4) entering the game.",
+      "coachingEdge": "No coaching edge is asserted for this game.",
+      "notes": "Records are final results through Week 11 Sunday."
+    },
+    "sideTotalCall": {
+      "sideSelection": "PASS - no side",
+      "sideConfidence": "50/100",
+      "sideExpectedClv": 0.0,
+      "sideDecision": "PASS",
+      "totalSelection": "PASS - no total",
+      "totalConfidence": "50/100",
+      "totalExpectedClv": 0.0,
+      "totalDecision": "PASS",
+      "rationale": "Market efficient - no forced bet"
+    },
+    "topProps": [],
+    "correlatedSgpTicket": {
+      "title": "DEN @ PIT Same-Game Parlay",
+      "legs": [
+        {
+          "description": "No approved correlated legs on DEN @ PIT.",
+          "pickType": "PASS",
+          "selection": "DEN @ PIT PASS",
+          "confidence": "50/100",
+          "expectedClv": 0.0,
+          "decision": "PASS"
+        }
+      ],
+      "jointWinProb": 0.0,
+      "fairOdds": "n/a",
+      "marketOdds": "n/a",
+      "edgeScore": 0.0,
+      "correlationRationale": "PASS - no correlated combination on DEN @ PIT is cleared."
+    },
+    "dfsStacks": {
+      "captainPicks": [],
+      "cashCore": [],
+      "gppStacks": []
+    },
+    "quadEngineCitations": {
+      "arxiv": [],
+      "openalex": [],
+      "kaggle": [],
+      "hf": []
     }
   }
 ];

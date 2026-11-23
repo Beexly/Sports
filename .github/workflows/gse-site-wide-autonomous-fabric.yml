@@ -1,9 +1,10 @@
 name: GSE Site-Wide Autonomous Fabric
 
 on:
-  schedule:
-    # Runs outside the Neon autosuspend quiet window (08:30-12:30 UTC).
-    - cron: "12 0,4,13,17,21 * * *"
+  # Paused 2026-11-23: Beexly/Sports is private (3,000-min cap); public feed sync runs on Beexly/gse-public-nfl-feed
+  # schedule:
+  #   # Runs outside the Neon autosuspend quiet window (08:30-12:30 UTC).
+  #   - cron: "12 0,4,13,17,21 * * *"
   workflow_dispatch:
     inputs:
       model_lane:

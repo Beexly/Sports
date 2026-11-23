@@ -22,8 +22,9 @@ name: External Watchdog (Galaxy Sports Edge)
 # otherwise find out it died.
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"
+  # Paused 2026-11-23: Beexly/Sports is private (3,000-min cap); public feed sync runs on Beexly/gse-public-nfl-feed
+  # schedule:
+  #   - cron: "*/30 * * * *"
   workflow_dispatch: {}
 
 jobs:

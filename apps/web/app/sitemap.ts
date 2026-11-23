@@ -55,6 +55,8 @@ const ROUTES: ReadonlyArray<{
   { path: "/record", priority: 0.85, changeFrequency: "daily" },
   { path: "/props", priority: 0.8, changeFrequency: "daily" },
   { path: "/dfs", priority: 0.75, changeFrequency: "daily" },
+  { path: "/standings", priority: 0.75, changeFrequency: "daily" },
+  { path: "/matchups", priority: 0.8, changeFrequency: "daily" },
   { path: "/partners", priority: 0.65, changeFrequency: "weekly" },
   { path: "/media-kit", priority: 0.6, changeFrequency: "monthly" },
   { path: "/picks", priority: 0.55, changeFrequency: "daily" },

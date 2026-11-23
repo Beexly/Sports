@@ -25,23 +25,24 @@ name: External Cron (Galaxy Sports Edge)
 # AUTONOMY_EXECUTE=true on production (route-side).
 
 on:
-  schedule:
-    # PRIVATE-REPO MINUTES ECONOMY: keep cadence lean.
-    # Hourly on the :15 — settle picks whose games have completed.
-    - cron: "15 * * * *"
-    # Every 2h at :05 — free multi-source spine + IngestionRun SUCCESS stamp
-    # (under 240m SLA; ~12 jobs/day). I3/I8 durable free-spine heartbeat.
-    - cron: "5 */2 * * *"
-    # Every 6h at :40 — nflverse player-stats free SUCCESS multi-writer
-    # (heavier job; free-spine keeps health green between runs).
-    - cron: "40 */6 * * *"
-    # Hourly at :22 — autonomy plan (+ execute when AUTONOMY_EXECUTE=true).
-    # Fills I2 freshness self-heal between free-spine ticks (age > 90m).
-    - cron: "22 * * * *"
-    # Hourly at :10 — autonomous board fill (ESPN seed + odds dual-path + signals).
-    - cron: "10 * * * *"
-    # Hourly at :25 — signal slate only (independent fair values).
-    - cron: "25 * * * *"
+  # Paused 2026-11-23: Beexly/Sports is private (3,000-min cap); public feed sync runs on Beexly/gse-public-nfl-feed
+  # schedule:
+  #   # PRIVATE-REPO MINUTES ECONOMY: keep cadence lean.
+  #   # Hourly on the :15 — settle picks whose games have completed.
+  #   - cron: "15 * * * *"
+  #   # Every 2h at :05 — free multi-source spine + IngestionRun SUCCESS stamp
+  #   # (under 240m SLA; ~12 jobs/day). I3/I8 durable free-spine heartbeat.
+  #   - cron: "5 */2 * * *"
+  #   # Every 6h at :40 — nflverse player-stats free SUCCESS multi-writer
+  #   # (heavier job; free-spine keeps health green between runs).
+  #   - cron: "40 */6 * * *"
+  #   # Hourly at :22 — autonomy plan (+ execute when AUTONOMY_EXECUTE=true).
+  #   # Fills I2 freshness self-heal between free-spine ticks (age > 90m).
+  #   - cron: "22 * * * *"
+  #   # Hourly at :10 — autonomous board fill (ESPN seed + odds dual-path + signals).
+  #   - cron: "10 * * * *"
+  #   # Hourly at :25 — signal slate only (independent fair values).
+  #   - cron: "25 * * * *"
   workflow_dispatch:
     inputs:
       target:

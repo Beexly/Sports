@@ -368,6 +368,17 @@ export const PLATFORM_SOURCES: readonly PlatformSource[] = [
     registrySourceId: "gameonpaper-nfl",
     note: "Manual research & QA cross-check mirror for nflverse EPA, success rate, havoc, and Post-Game Win Expectancy (DTW).",
   },
+  {
+    id: "jsonify-nfl-2026",
+    name: "Jsonify 2026 NFL Weekly EPA / CPOE / Target-Share Feed (@Jsonify)",
+    tier: "free_unlimited",
+    cleared: false,
+    quality: "medium",
+    sports: ["nfl"],
+    needs: ["player_stats", "team_stats", "play_by_play"],
+    registrySourceId: "jsonify-nfl-2026",
+    note: "Fail-closed (@Jsonify Nov 23 AM 2026 NFL EPA/CPOE/target-share weekly dataset); requires full endpoint URL & terms verification before clearance.",
+  },
 ];
 
 const FREE_TIERS: ReadonlySet<CostTier> = new Set<CostTier>(["free_unlimited", "free_quota"]);

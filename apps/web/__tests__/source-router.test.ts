@@ -23,6 +23,7 @@ const UNCLEARED_IDS = new Set([
   "henrygd-ncaa",
   "neilball-archive-nfl-tracking-172",
   "gameonpaper-nfl",
+  "jsonify-nfl-2026",
 ]);
 
 describe("source-router: free-first orchestration + clearance honesty", () => {

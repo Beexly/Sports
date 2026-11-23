@@ -9,7 +9,7 @@ import {
 describe("Coach Writeup Engine & Week 8 10,000-Sim Board", () => {
   it("publishes the live 2026 week 8 board and 14 data-backed 10,000-sim writeups with honest PLAY/PASS selectivity", () => {
     expect(LIVE_WEEK8_2026_BOARD).toHaveLength(14);
-    expect(LIVE_SLATE_COACH_WRITEUPS).toHaveLength(14);
+    expect(LIVE_SLATE_COACH_WRITEUPS).toHaveLength(20);
 
     const slots = new Set(LIVE_WEEK8_2026_BOARD.map((w) => w.windowSlot));
     expect(slots.has("TNF")).toBe(true);

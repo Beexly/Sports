@@ -120,6 +120,17 @@ def _cand_hit_vector(
     return None
 
 
+def _positive_finite(value: Any) -> float | None:
+    """Coerce to a finite float > 0, else None (bools and non-numerics rejected)."""
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        out = float(value)
+    except (ValueError, TypeError, OverflowError):
+        return None
+    return out if math.isfinite(out) and out > 0.0 else None
+
+
 def _is_side_period_candidate(cand: Mapping[str, Any]) -> bool:
     fam = str(cand.get("market_family") or cand.get("market") or "").lower()
     return fam in {"side", "spread", "moneyline"}
@@ -169,16 +180,34 @@ def build_sniper_and_research_cards(
 
         crc_n = c.get("calib_n", adv.get("n"))
         crc_ess = c.get("ess", adv.get("ess"))
-        if crc_n is not None and crc_ess is not None:
-            crc_alpha = float(c.get("conformal_alpha", adv.get("alpha", 0.10)))
-            crc_check = evaluate_crc_ess_gate(int(crc_n), crc_alpha, float(crc_ess))
+        if crc_n is not None or crc_ess is not None:
+            n_val = _positive_finite(crc_n)
+            ess_val = _positive_finite(crc_ess)
+            alpha_val = _positive_finite(c.get("conformal_alpha", adv.get("alpha", 0.10)))
+            if n_val is None or ess_val is None or alpha_val is None:
+                c["publishAllowed"] = False
+                c["decision"] = "PASS_CRC_INVALID_INPUT"
+                c["gate_reason"] = (
+                    "PASS_CRC_INVALID_INPUT: calib_n, ess and conformal alpha must all be "
+                    f"present, numeric and > 0 (calib_n={crc_n!r}, ess={crc_ess!r})."
+                )
+                research_log.append(c)
+                continue
+            crc_check = evaluate_crc_ess_gate(int(n_val), alpha_val, ess_val)
             if not crc_check["publishAllowed"]:
                 c["publishAllowed"] = False
                 c["decision"] = str(crc_check["decision"])
-                c["gate_reason"] = (
-                    f"{crc_check['decision']}: n={crc_n}, ess={crc_ess}, "
-                    f"c_hat={crc_check['c_hat']:.2f} > {crc_check['max_c_hat']}."
-                )
+                c_hat_val = crc_check.get("c_hat")
+                if isinstance(c_hat_val, (int, float)):
+                    c["gate_reason"] = (
+                        f"{crc_check['decision']}: n={crc_n}, ess={crc_ess}, "
+                        f"c_hat={c_hat_val:.2f} > {crc_check['max_c_hat']}."
+                    )
+                else:
+                    c["gate_reason"] = (
+                        f"{crc_check['decision']}: n={crc_n}, ess={crc_ess}, "
+                        f"{crc_check.get('reason', 'invalid conformal inputs')}."
+                    )
                 research_log.append(c)
                 continue
 

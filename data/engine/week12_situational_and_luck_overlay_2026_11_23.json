@@ -564,5 +564,1915 @@
       "TB"
     ],
     "note": "December tanking/motivation asymmetry prior queued for Week 14 re-check."
+  },
+  "nov23_am_analytics_verified": {
+    "generated_at_utc": "2026-11-23T17:30:04Z",
+    "tables_parsed_count": 18,
+    "parsed_tables_summary": {
+      "csv_file_count": 18,
+      "csv_files": [
+        "cmain7-survivor-grid-2124713296334921799.csv",
+        "gridironinfo-49ers-boxscore-vs-vikings-2124838041218949403.csv",
+        "gridironinfo-fewest-points-thanksgiving-2124865620382454202.csv",
+        "gridironinfo-game-recap-jax-vs-nyg-team-totals-2124701721410609235.csv",
+        "gridironinfo-game-recap-min-vs-sf-team-totals-2124838041218949403.csv",
+        "gridironinfo-giants-boxscore-vs-jaguars-2124701721410609235.csv",
+        "gridironinfo-jaguars-boxscore-at-giants-2124701721410609235.csv",
+        "gridironinfo-matchup-card-cin-vs-was-2124627766460944811.csv",
+        "gridironinfo-vikings-boxscore-at-49ers-2124838041218949403.csv",
+        "gridironinfo-week11-penalty-yards-2124877176063373479.csv",
+        "gridironinfo-week11-points-per-drive-2124869365254267242.csv",
+        "pff-best-passer-rating-vs-vikings-noid.csv",
+        "pff-highest-route-separation-rates-nov20-repost.csv",
+        "sfdata9ers-early-window-qb-epa-play-2124615172107190443.csv",
+        "sfdata9ers-qb-epa-play-allowed-by-week-2124718658823782539.csv",
+        "sfdata9ers-sf-vs-flores-defenses-quoted.csv",
+        "sumersports-sumerstar-dak-prescott-2124874578879017392.csv",
+        "sumersports-sumerstar-jonah-coleman-2124877695464964235.csv"
+      ],
+      "sfdata9ers_qb_epa_allowed_32_teams": [
+        {
+          "rank": 1,
+          "def": "MIN",
+          "ovr": -0.14
+        },
+        {
+          "rank": 2,
+          "def": "LA",
+          "ovr": -0.05
+        },
+        {
+          "rank": 3,
+          "def": "TB",
+          "ovr": -0.04
+        },
+        {
+          "rank": 4,
+          "def": "SEA",
+          "ovr": -0.04
+        },
+        {
+          "rank": 5,
+          "def": "KC",
+          "ovr": -0.03
+        },
+        {
+          "rank": 6,
+          "def": "JAX",
+          "ovr": -0.02
+        },
+        {
+          "rank": 7,
+          "def": "GB",
+          "ovr": 0.0
+        },
+        {
+          "rank": 8,
+          "def": "BUF",
+          "ovr": 0.01
+        },
+        {
+          "rank": 9,
+          "def": "CHI",
+          "ovr": 0.02
+        },
+        {
+          "rank": 10,
+          "def": "DEN",
+          "ovr": 0.02
+        },
+        {
+          "rank": 11,
+          "def": "HOU",
+          "ovr": 0.03
+        },
+        {
+          "rank": 12,
+          "def": "CLE",
+          "ovr": 0.03
+        },
+        {
+          "rank": 13,
+          "def": "CIN",
+          "ovr": 0.03
+        },
+        {
+          "rank": 14,
+          "def": "PIT",
+          "ovr": 0.04
+        },
+        {
+          "rank": 15,
+          "def": "NYG",
+          "ovr": 0.04
+        },
+        {
+          "rank": 16,
+          "def": "CAR",
+          "ovr": 0.09
+        },
+        {
+          "rank": 17,
+          "def": "IND",
+          "ovr": 0.1
+        },
+        {
+          "rank": 18,
+          "def": "SF",
+          "ovr": 0.11
+        },
+        {
+          "rank": 19,
+          "def": "NO",
+          "ovr": 0.11
+        },
+        {
+          "rank": 20,
+          "def": "WAS",
+          "ovr": 0.11
+        },
+        {
+          "rank": 21,
+          "def": "ATL",
+          "ovr": 0.12
+        },
+        {
+          "rank": 22,
+          "def": "LAC",
+          "ovr": 0.12
+        },
+        {
+          "rank": 23,
+          "def": "PHI",
+          "ovr": 0.13
+        },
+        {
+          "rank": 24,
+          "def": "BAL",
+          "ovr": 0.13
+        },
+        {
+          "rank": 25,
+          "def": "DET",
+          "ovr": 0.14
+        },
+        {
+          "rank": 26,
+          "def": "NE",
+          "ovr": 0.14
+        },
+        {
+          "rank": 27,
+          "def": "LV",
+          "ovr": 0.16
+        },
+        {
+          "rank": 28,
+          "def": "MIA",
+          "ovr": 0.16
+        },
+        {
+          "rank": 29,
+          "def": "NYJ",
+          "ovr": 0.21
+        },
+        {
+          "rank": 30,
+          "def": "DAL",
+          "ovr": 0.23
+        },
+        {
+          "rank": 31,
+          "def": "TEN",
+          "ovr": 0.25
+        },
+        {
+          "rank": 32,
+          "def": "ARI",
+          "ovr": 0.29
+        }
+      ],
+      "sfdata9ers_early_window_16_qbs": [
+        {
+          "rank": 1,
+          "qb": "Dak Prescott",
+          "epa_play": 0.66
+        },
+        {
+          "rank": 2,
+          "qb": "Patrick Mahomes",
+          "epa_play": 0.49
+        },
+        {
+          "rank": 3,
+          "qb": "Jared Goff",
+          "epa_play": 0.34
+        },
+        {
+          "rank": 4,
+          "qb": "Baker Mayfield",
+          "epa_play": 0.2
+        },
+        {
+          "rank": 5,
+          "qb": "Jacoby Brissett",
+          "epa_play": 0.19
+        },
+        {
+          "rank": 6,
+          "qb": "CJ Stroud",
+          "epa_play": 0.17
+        },
+        {
+          "rank": 7,
+          "qb": "Bryce Young",
+          "epa_play": 0.12
+        },
+        {
+          "rank": 8,
+          "qb": "Cam Ward",
+          "epa_play": 0.12
+        },
+        {
+          "rank": 9,
+          "qb": "Caleb Williams",
+          "epa_play": 0.09
+        },
+        {
+          "rank": 10,
+          "qb": "Josh Allen",
+          "epa_play": -0.05
+        },
+        {
+          "rank": 11,
+          "qb": "Aaron Rodgers",
+          "epa_play": -0.07
+        },
+        {
+          "rank": 12,
+          "qb": "Tyler Shough",
+          "epa_play": -0.07
+        },
+        {
+          "rank": 13,
+          "qb": "Josh Johnson",
+          "epa_play": -0.1
+        },
+        {
+          "rank": 14,
+          "qb": "Joe Milton",
+          "epa_play": -0.2
+        },
+        {
+          "rank": 15,
+          "qb": "Daniel Jones",
+          "epa_play": -0.26
+        },
+        {
+          "rank": 16,
+          "qb": "Kyle McCord",
+          "epa_play": -0.29
+        }
+      ],
+      "sfdata9ers_sf_vs_flores_quoted": [
+        {
+          "year": "2020",
+          "wk": "5",
+          "opp": "MIA",
+          "success_rate_pct": "46.9",
+          "success_hist_pctile": "69.4",
+          "epa_per_dropback": "-0.31",
+          "epa_db_hist_pctile": "9.5",
+          "epa_per_rush": "0.13",
+          "epa_rush_hist_pctile": "87.0",
+          "explosive_play_rate_pct": "5.6",
+          "explosive_hist_pctile": "13.8",
+          "result": "L 17-43"
+        },
+        {
+          "year": "2023",
+          "wk": "7",
+          "opp": "MIN",
+          "success_rate_pct": "56.9",
+          "success_hist_pctile": "97.3",
+          "epa_per_dropback": "0.24",
+          "epa_db_hist_pctile": "73.1",
+          "epa_per_rush": "-0.23",
+          "epa_rush_hist_pctile": "27.0",
+          "explosive_play_rate_pct": "7.7",
+          "explosive_hist_pctile": "30.0",
+          "result": "L 17-22"
+        },
+        {
+          "year": "2024",
+          "wk": "2",
+          "opp": "MIN",
+          "success_rate_pct": "50.0",
+          "success_hist_pctile": "84.2",
+          "epa_per_dropback": "-0.0",
+          "epa_db_hist_pctile": "39.5",
+          "epa_per_rush": "-0.11",
+          "epa_rush_hist_pctile": "46.5",
+          "explosive_play_rate_pct": "13.1",
+          "explosive_hist_pctile": "78.2",
+          "result": "L 17-23"
+        }
+      ],
+      "gridironinfo_w11_penalty_yards": [
+        {
+          "rank": 1,
+          "team": "DAL",
+          "penalty_yards": 128
+        },
+        {
+          "rank": 2,
+          "team": "JAX",
+          "penalty_yards": 107
+        },
+        {
+          "rank": 3,
+          "team": "DET",
+          "penalty_yards": 72
+        },
+        {
+          "rank": 4,
+          "team": "LV",
+          "penalty_yards": 63
+        },
+        {
+          "rank": 5,
+          "team": "TEN",
+          "penalty_yards": 60
+        },
+        {
+          "rank": 6,
+          "team": "TB",
+          "penalty_yards": 58
+        },
+        {
+          "rank": 7,
+          "team": "CAR",
+          "penalty_yards": 54
+        },
+        {
+          "rank": 8,
+          "team": "LAC",
+          "penalty_yards": 50
+        },
+        {
+          "rank": 9,
+          "team": "PIT",
+          "penalty_yards": 49
+        },
+        {
+          "rank": 10,
+          "team": "SF",
+          "penalty_yards": 49
+        },
+        {
+          "rank": 11,
+          "team": "BUF",
+          "penalty_yards": 48
+        },
+        {
+          "rank": 12,
+          "team": "NYG",
+          "penalty_yards": 46
+        },
+        {
+          "rank": 13,
+          "team": "BAL",
+          "penalty_yards": 41
+        },
+        {
+          "rank": 14,
+          "team": "NO",
+          "penalty_yards": 30
+        },
+        {
+          "rank": 15,
+          "team": "ARI",
+          "penalty_yards": 25
+        },
+        {
+          "rank": 16,
+          "team": "MIA",
+          "penalty_yards": 25
+        },
+        {
+          "rank": 17,
+          "team": "PHI",
+          "penalty_yards": 25
+        },
+        {
+          "rank": 18,
+          "team": "HOU",
+          "penalty_yards": 23
+        },
+        {
+          "rank": 19,
+          "team": "MIN",
+          "penalty_yards": 23
+        },
+        {
+          "rank": 20,
+          "team": "NYJ",
+          "penalty_yards": 18
+        },
+        {
+          "rank": 21,
+          "team": "CHI",
+          "penalty_yards": 15
+        },
+        {
+          "rank": 22,
+          "team": "IND",
+          "penalty_yards": 15
+        },
+        {
+          "rank": 23,
+          "team": "KC",
+          "penalty_yards": 15
+        },
+        {
+          "rank": 24,
+          "team": "DEN",
+          "penalty_yards": 10
+        }
+      ],
+      "gridironinfo_w11_points_per_drive": [
+        {
+          "printed_order": 1,
+          "team": "DAL",
+          "points_per_drive": 6.38
+        },
+        {
+          "printed_order": 2,
+          "team": "NYJ",
+          "points_per_drive": 4.5
+        },
+        {
+          "printed_order": 3,
+          "team": "LAC",
+          "points_per_drive": 4.0
+        },
+        {
+          "printed_order": 4,
+          "team": "DET",
+          "points_per_drive": 3.88
+        },
+        {
+          "printed_order": 5,
+          "team": "KC",
+          "points_per_drive": 3.78
+        },
+        {
+          "printed_order": 6,
+          "team": "SF",
+          "points_per_drive": 3.5
+        },
+        {
+          "printed_order": 7,
+          "team": "TEN",
+          "points_per_drive": 3.33
+        },
+        {
+          "printed_order": 8,
+          "team": "CAR",
+          "points_per_drive": 2.92
+        },
+        {
+          "printed_order": 9,
+          "team": "BUF",
+          "points_per_drive": 2.6
+        },
+        {
+          "printed_order": 10,
+          "team": "DEN",
+          "points_per_drive": 2.58
+        },
+        {
+          "printed_order": 11,
+          "team": "HOU",
+          "points_per_drive": 2.3
+        },
+        {
+          "printed_order": 12,
+          "team": "TB",
+          "points_per_drive": 2.33
+        },
+        {
+          "printed_order": 13,
+          "team": "BAL",
+          "points_per_drive": 2.18
+        },
+        {
+          "printed_order": 14,
+          "team": "NYG",
+          "points_per_drive": 1.92
+        },
+        {
+          "printed_order": 15,
+          "team": "CHI",
+          "points_per_drive": 1.9
+        },
+        {
+          "printed_order": 16,
+          "team": "LV",
+          "points_per_drive": 1.85
+        },
+        {
+          "printed_order": 17,
+          "team": "PHI",
+          "points_per_drive": 1.73
+        },
+        {
+          "printed_order": 18,
+          "team": "JAX",
+          "points_per_drive": 1.64
+        },
+        {
+          "printed_order": 19,
+          "team": "PIT",
+          "points_per_drive": 1.45
+        },
+        {
+          "printed_order": 20,
+          "team": "NO",
+          "points_per_drive": 1.18
+        },
+        {
+          "printed_order": 21,
+          "team": "MIN",
+          "points_per_drive": 1.0
+        },
+        {
+          "printed_order": 22,
+          "team": "MIA",
+          "points_per_drive": 0.9
+        },
+        {
+          "printed_order": 23,
+          "team": "ARI",
+          "points_per_drive": 0.78
+        },
+        {
+          "printed_order": 24,
+          "team": "IND",
+          "points_per_drive": 0.3
+        }
+      ],
+      "gridironinfo_thanksgiving_fewest_points": [
+        {
+          "rank": "T1",
+          "team1": "Elyria (OH) Athletics",
+          "score1": 0,
+          "team2": "Columbus Panhandles",
+          "score2": 0,
+          "date": "1920-11-25",
+          "result": "TIE",
+          "combined_points": 0
+        },
+        {
+          "rank": "T1",
+          "team1": "Bears",
+          "score1": 0,
+          "team2": "Cardinals",
+          "score2": 0,
+          "date": "1925-11-29",
+          "result": "TIE",
+          "combined_points": 0
+        },
+        {
+          "rank": "T1",
+          "team1": "Bears",
+          "score1": 0,
+          "team2": "Cardinals",
+          "score2": 0,
+          "date": "1926-11-25",
+          "result": "TIE",
+          "combined_points": 0
+        },
+        {
+          "rank": "T1",
+          "team1": "Canton Bulldogs",
+          "score1": 0,
+          "team2": "Akron Pros",
+          "score2": 0,
+          "date": "1923-11-29",
+          "result": "TIE",
+          "combined_points": 0
+        },
+        {
+          "rank": "T1",
+          "team1": "Frankford Yellowjackets",
+          "score1": 0,
+          "team2": "Packers",
+          "score2": 0,
+          "date": "1929-11-28",
+          "result": "TIE",
+          "combined_points": 0
+        },
+        {
+          "rank": "T6",
+          "team1": "Akron Pros",
+          "score1": 2,
+          "team2": "Buffalo All-Americans",
+          "score2": 0,
+          "date": "1922-11-30",
+          "result": "WIN",
+          "combined_points": 2
+        },
+        {
+          "rank": "T6",
+          "team1": "Frankford Yellowjackets",
+          "score1": 2,
+          "team2": "Packers",
+          "score2": 0,
+          "date": "1928-11-29",
+          "result": "WIN",
+          "combined_points": 2
+        },
+        {
+          "rank": "T8",
+          "team1": "Racine Legion",
+          "score1": 3,
+          "team2": "Milwaukee Badgers",
+          "score2": 0,
+          "date": "1922-11-30",
+          "result": "WIN",
+          "combined_points": 3
+        },
+        {
+          "rank": "T8",
+          "team1": "Bears",
+          "score1": 3,
+          "team2": "Cardinals",
+          "score2": 0,
+          "date": "1923-11-29",
+          "result": "WIN",
+          "combined_points": 3
+        },
+        {
+          "rank": "T8",
+          "team1": "Cardinals",
+          "score1": 3,
+          "team2": "Bears",
+          "score2": 0,
+          "date": "1927-11-24",
+          "result": "WIN",
+          "combined_points": 3
+        }
+      ],
+      "gridironinfo_min_sf_recap": {
+        "team_totals": [
+          {
+            "stat": "Total EPA",
+            "min": "-7.5",
+            "sf": "16.6",
+            "nfl_avg": "0.0"
+          },
+          {
+            "stat": "EPA/Play",
+            "min": "-0.12",
+            "sf": "-0.33",
+            "nfl_avg": "-0.09"
+          },
+          {
+            "stat": "Success Rate %",
+            "min": "43",
+            "sf": "54",
+            "nfl_avg": "43"
+          },
+          {
+            "stat": "Yards/Play",
+            "min": "5.0",
+            "sf": "6.9",
+            "nfl_avg": "5.4"
+          },
+          {
+            "stat": "aDOT",
+            "min": "8.8",
+            "sf": "5.6",
+            "nfl_avg": "7.9"
+          },
+          {
+            "stat": "CPOE",
+            "min": "-4.1",
+            "sf": "16.7",
+            "nfl_avg": "0.1"
+          },
+          {
+            "stat": "Pass SR%",
+            "min": "43",
+            "sf": "68",
+            "nfl_avg": "45"
+          },
+          {
+            "stat": "EPA/DB",
+            "min": "-0.2",
+            "sf": "0.61",
+            "nfl_avg": "0.05"
+          },
+          {
+            "stat": "Rush SR%",
+            "min": "43",
+            "sf": "36",
+            "nfl_avg": "41"
+          },
+          {
+            "stat": "EPA/ATT",
+            "min": "0.05",
+            "sf": "-0.02",
+            "nfl_avg": "-0.04"
+          },
+          {
+            "stat": "Average Drive Start",
+            "min": "OWN 26",
+            "sf": "OWN 25",
+            "nfl_avg": "OWN 31"
+          },
+          {
+            "stat": "Series Conversion Rate %",
+            "min": "70",
+            "sf": "83",
+            "nfl_avg": "71"
+          },
+          {
+            "stat": "3rd Down Conversion",
+            "min": "50% (7/14)",
+            "sf": "50% (4/8)",
+            "nfl_avg": "40%"
+          },
+          {
+            "stat": "4th Down Conversion",
+            "min": "33% (1/3)",
+            "sf": "[no value shown] (0/0)",
+            "nfl_avg": "55%"
+          },
+          {
+            "stat": "Yards/Drive",
+            "min": "36.0",
+            "sf": "43.0",
+            "nfl_avg": "32.2"
+          },
+          {
+            "stat": "Explosive Play %",
+            "min": "9",
+            "sf": "8",
+            "nfl_avg": "9"
+          },
+          {
+            "stat": "Red Zone EPA/Play",
+            "min": "-0.58",
+            "sf": "1.12",
+            "nfl_avg": "0.02"
+          },
+          {
+            "stat": "Turnovers",
+            "min": "2",
+            "sf": "0",
+            "nfl_avg": "1.3"
+          },
+          {
+            "stat": "Dropback EPA",
+            "min": "-8.6",
+            "sf": "17.1",
+            "nfl_avg": ""
+          },
+          {
+            "stat": "Designed Run EPA",
+            "min": "1.1",
+            "sf": "-0.5",
+            "nfl_avg": ""
+          },
+          {
+            "stat": "Offense EPA",
+            "min": "-7.5",
+            "sf": "16.6",
+            "nfl_avg": ""
+          }
+        ],
+        "sf_boxscore_rows": 18,
+        "min_boxscore_rows": 19
+      },
+      "gridironinfo_jax_nyg_recap": {
+        "team_totals": [
+          {
+            "stat": "Total EPA",
+            "jax": "-7.5",
+            "nyg": "-8.5",
+            "nfl_avg": "0.0"
+          },
+          {
+            "stat": "EPA/Play",
+            "jax": "-0.11",
+            "nyg": "-0.14",
+            "nfl_avg": "-0.09"
+          },
+          {
+            "stat": "Success Rate %",
+            "jax": "40",
+            "nyg": "35",
+            "nfl_avg": "43"
+          },
+          {
+            "stat": "Yards/Play",
+            "jax": "5.2",
+            "nyg": "3.9",
+            "nfl_avg": "5.4"
+          },
+          {
+            "stat": "aDOT",
+            "jax": "11.7",
+            "nyg": "12.2",
+            "nfl_avg": "7.9"
+          },
+          {
+            "stat": "CPOE",
+            "jax": "-2.1",
+            "nyg": "-15.2",
+            "nfl_avg": "0.1"
+          },
+          {
+            "stat": "Pass SR%",
+            "jax": "41",
+            "nyg": "40",
+            "nfl_avg": "45"
+          },
+          {
+            "stat": "EPA/DB",
+            "jax": "-0.14",
+            "nyg": "-0.02",
+            "nfl_avg": "0.05"
+          },
+          {
+            "stat": "Rush SR%",
+            "jax": "35",
+            "nyg": "36",
+            "nfl_avg": "41"
+          },
+          {
+            "stat": "EPA/ATT",
+            "jax": "-0.02",
+            "nyg": "-0.16",
+            "nfl_avg": "-0.04"
+          },
+          {
+            "stat": "Average Drive Start",
+            "jax": "OWN 31",
+            "nyg": "OWN 37",
+            "nfl_avg": "OWN 31"
+          },
+          {
+            "stat": "Series Conversion Rate %",
+            "jax": "64",
+            "nyg": "65",
+            "nfl_avg": "71"
+          },
+          {
+            "stat": "3rd Down Conversion",
+            "jax": "33% (5/15)",
+            "nyg": "29% (4/14)",
+            "nfl_avg": "40%"
+          },
+          {
+            "stat": "4th Down Conversion",
+            "jax": "50% (1/2)",
+            "nyg": "100% (2/2)",
+            "nfl_avg": "55%"
+          },
+          {
+            "stat": "Yards/Drive",
+            "jax": "32.3",
+            "nyg": "20.2",
+            "nfl_avg": "32.2"
+          },
+          {
+            "stat": "Explosive Play %",
+            "jax": "10",
+            "nyg": "6",
+            "nfl_avg": "9"
+          },
+          {
+            "stat": "Red Zone EPA/Play",
+            "jax": "-0.52",
+            "nyg": "-0.01",
+            "nfl_avg": "0.02"
+          },
+          {
+            "stat": "Turnovers",
+            "jax": "2",
+            "nyg": "1",
+            "nfl_avg": "1.3"
+          },
+          {
+            "stat": "Dropback EPA",
+            "jax": "-7.2",
+            "nyg": "-0.9",
+            "nfl_avg": ""
+          },
+          {
+            "stat": "Designed Run EPA",
+            "jax": "-0.3",
+            "nyg": "-7.6",
+            "nfl_avg": ""
+          },
+          {
+            "stat": "Offense EPA",
+            "jax": "-7.5",
+            "nyg": "-8.5",
+            "nfl_avg": ""
+          }
+        ],
+        "nyg_boxscore_rows": 19,
+        "jax_boxscore_rows": 16
+      },
+      "gridironinfo_cin_was_matchup_card": [
+        {
+          "side": "CIN offense vs WAS defense",
+          "stat": "Points",
+          "offense_rank": 3,
+          "offense_value": 30.9,
+          "defense_allowed_rank": 29,
+          "defense_allowed_value": 24.8
+        },
+        {
+          "side": "CIN offense vs WAS defense",
+          "stat": "Pass Yards",
+          "offense_rank": 1,
+          "offense_value": 310.6,
+          "defense_allowed_rank": 29,
+          "defense_allowed_value": 260.1
+        },
+        {
+          "side": "CIN offense vs WAS defense",
+          "stat": "Rushing Yards by RB",
+          "offense_rank": 25,
+          "offense_value": 72.4,
+          "defense_allowed_rank": 11,
+          "defense_allowed_value": 79.3
+        },
+        {
+          "side": "CIN offense vs WAS defense",
+          "stat": "Rushing Yards by QB",
+          "offense_rank": 24,
+          "offense_value": 9.4,
+          "defense_allowed_rank": 29,
+          "defense_allowed_value": 21.9
+        },
+        {
+          "side": "CIN offense vs WAS defense",
+          "stat": "Receiving Yards by WR",
+          "offense_rank": 1,
+          "offense_value": 225.8,
+          "defense_allowed_rank": 18,
+          "defense_allowed_value": 149.2
+        },
+        {
+          "side": "CIN offense vs WAS defense",
+          "stat": "Receiving Yards by TE",
+          "offense_rank": 21,
+          "offense_value": 46.9,
+          "defense_allowed_rank": 30,
+          "defense_allowed_value": 76.1
+        },
+        {
+          "side": "CIN offense vs WAS defense",
+          "stat": "Receiving Yards by RB",
+          "offense_rank": 10,
+          "offense_value": 37.9,
+          "defense_allowed_rank": 19,
+          "defense_allowed_value": 34.8
+        },
+        {
+          "side": "WAS offense vs CIN defense",
+          "stat": "Points",
+          "offense_rank": 21,
+          "offense_value": 21.8,
+          "defense_allowed_rank": 10,
+          "defense_allowed_value": 21.4
+        },
+        {
+          "side": "WAS offense vs CIN defense",
+          "stat": "Pass Yards",
+          "offense_rank": 20,
+          "offense_value": 225.0,
+          "defense_allowed_rank": 16,
+          "defense_allowed_value": 237.1
+        },
+        {
+          "side": "WAS offense vs CIN defense",
+          "stat": "Rushing Yards by RB",
+          "offense_rank": 23,
+          "offense_value": 78.4,
+          "defense_allowed_rank": 13,
+          "defense_allowed_value": 87.9
+        },
+        {
+          "side": "WAS offense vs CIN defense",
+          "stat": "Rushing Yards by QB",
+          "offense_rank": 1,
+          "offense_value": 38.3,
+          "defense_allowed_rank": 31,
+          "defense_allowed_value": 28.2
+        },
+        {
+          "side": "WAS offense vs CIN defense",
+          "stat": "Receiving Yards by WR",
+          "offense_rank": 11,
+          "offense_value": 155.2,
+          "defense_allowed_rank": 6,
+          "defense_allowed_value": 128.3
+        },
+        {
+          "side": "WAS offense vs CIN defense",
+          "stat": "Receiving Yards by TE",
+          "offense_rank": 24,
+          "offense_value": 40.0,
+          "defense_allowed_rank": 30,
+          "defense_allowed_value": 76.1
+        },
+        {
+          "side": "WAS offense vs CIN defense",
+          "stat": "Receiving Yards by RB",
+          "offense_rank": 19,
+          "offense_value": 28.3,
+          "defense_allowed_rank": 15,
+          "defense_allowed_value": 32.7
+        }
+      ],
+      "sumersports_dak_prescott_w11": [
+        {
+          "player": "Dak Prescott",
+          "team": "Dallas Cowboys",
+          "pos": "QB",
+          "number": "4",
+          "week": "11",
+          "opponent": "Tennessee",
+          "stat": "Passing Yards",
+          "value": "325",
+          "percentile": "87th"
+        },
+        {
+          "player": "Dak Prescott",
+          "team": "Dallas Cowboys",
+          "pos": "QB",
+          "number": "4",
+          "week": "11",
+          "opponent": "Tennessee",
+          "stat": "Total Touchdowns",
+          "value": "5",
+          "percentile": "99th"
+        },
+        {
+          "player": "Dak Prescott",
+          "team": "Dallas Cowboys",
+          "pos": "QB",
+          "number": "4",
+          "week": "11",
+          "opponent": "Tennessee",
+          "stat": "EPA per Dropback",
+          "value": "0.85",
+          "percentile": "99th"
+        },
+        {
+          "player": "Dak Prescott",
+          "team": "Dallas Cowboys",
+          "pos": "QB",
+          "number": "4",
+          "week": "11",
+          "opponent": "Tennessee",
+          "stat": "Success Rate",
+          "value": "80.6%",
+          "percentile": "99th"
+        }
+      ],
+      "sumersports_jonah_coleman_w11": [
+        {
+          "player": "Jonah Coleman",
+          "team": "Denver Broncos",
+          "pos": "RB",
+          "number": "20",
+          "week": "11",
+          "opponent": "Las Vegas",
+          "stat": "Carries",
+          "value": "24",
+          "percentile": "93rd"
+        },
+        {
+          "player": "Jonah Coleman",
+          "team": "Denver Broncos",
+          "pos": "RB",
+          "number": "20",
+          "week": "11",
+          "opponent": "Las Vegas",
+          "stat": "Rushing Yards",
+          "value": "111",
+          "percentile": "88th"
+        },
+        {
+          "player": "Jonah Coleman",
+          "team": "Denver Broncos",
+          "pos": "RB",
+          "number": "20",
+          "week": "11",
+          "opponent": "Las Vegas",
+          "stat": "Rushing Touchdowns",
+          "value": "3",
+          "percentile": "99th"
+        },
+        {
+          "player": "Jonah Coleman",
+          "team": "Denver Broncos",
+          "pos": "RB",
+          "number": "20",
+          "week": "11",
+          "opponent": "Las Vegas",
+          "stat": "Rushing Success Rate",
+          "value": "66.7%",
+          "percentile": "97th"
+        }
+      ],
+      "pff_passers_vs_vikings": [
+        {
+          "rank": 1,
+          "qb": "Brock Purdy",
+          "passer_rating": 146.0
+        },
+        {
+          "rank": 2,
+          "qb": "Jared Goff",
+          "passer_rating": 88.1
+        },
+        {
+          "rank": 3,
+          "qb": "Josh Allen",
+          "passer_rating": 87.3
+        },
+        {
+          "rank": 4,
+          "qb": "Jordan Love",
+          "passer_rating": 87.0
+        },
+        {
+          "rank": 5,
+          "qb": "Baker Mayfield",
+          "passer_rating": 67.9
+        },
+        {
+          "rank": 6,
+          "qb": "Malik Willis",
+          "passer_rating": 67.0
+        },
+        {
+          "rank": 7,
+          "qb": "Caleb Williams",
+          "passer_rating": 56.3
+        },
+        {
+          "rank": 8,
+          "qb": "Daniel Jones",
+          "passer_rating": 52.8
+        },
+        {
+          "rank": 9,
+          "qb": "Tyler Shough",
+          "passer_rating": 38.1
+        }
+      ],
+      "pff_route_separation_rates": [
+        {
+          "rank": 1,
+          "wr": "Chris Godwin",
+          "route_separation_rate_pct": 96.4
+        },
+        {
+          "rank": 2,
+          "wr": "Rashee Rice",
+          "route_separation_rate_pct": 95.7
+        },
+        {
+          "rank": 3,
+          "wr": "Kalif Raymond",
+          "route_separation_rate_pct": 94.1
+        },
+        {
+          "rank": 4,
+          "wr": "Makai Lemon",
+          "route_separation_rate_pct": 93.6
+        },
+        {
+          "rank": 5,
+          "wr": "Jerry Jeudy",
+          "route_separation_rate_pct": 92.9
+        }
+      ],
+      "cmain7_survivor_grid": [
+        {
+          "entry": "22",
+          "wk1": "JAC",
+          "wk2": "SF",
+          "wk3": "BUF",
+          "wk4": "BAL",
+          "wk5": "HOU",
+          "wk6": "NE",
+          "wk7": "DAL",
+          "wk8": "WAS",
+          "wk9": "KC+CHI",
+          "wk10": "IND",
+          "wk11": "DEN"
+        },
+        {
+          "entry": "28",
+          "wk1": "LV",
+          "wk2": "SF",
+          "wk3": "DET",
+          "wk4": "BAL",
+          "wk5": "HOU",
+          "wk6": "CAR",
+          "wk7": "MIN",
+          "wk8": "CIN",
+          "wk9": "NYG+KC",
+          "wk10": "LA",
+          "wk11": "BUF"
+        },
+        {
+          "entry": "107",
+          "wk1": "PIT",
+          "wk2": "NE",
+          "wk3": "KC",
+          "wk4": "BAL",
+          "wk5": "JAC",
+          "wk6": "SF",
+          "wk7": "MIN",
+          "wk8": "GB",
+          "wk9": "NO+LA",
+          "wk10": "BUF",
+          "wk11": "CHI"
+        },
+        {
+          "entry": "1 (Own 100%)",
+          "wk1": "PIT",
+          "wk2": "SF",
+          "wk3": "KC",
+          "wk4": "SEA",
+          "wk5": "HOU",
+          "wk6": "NE",
+          "wk7": "DEN",
+          "wk8": "CIN",
+          "wk9": "NO+CHI",
+          "wk10": "LA",
+          "wk11": "DAL"
+        }
+      ]
+    },
+    "pbp_cross_verification": {
+      "penalty_yards_checks": [
+        {
+          "team": "DAL",
+          "csv_penalty_yards": 128,
+          "pbp_penalty_yards": 128,
+          "exact_match": true
+        },
+        {
+          "team": "JAX",
+          "csv_penalty_yards": 107,
+          "pbp_penalty_yards": 107,
+          "exact_match": true
+        },
+        {
+          "team": "DET",
+          "csv_penalty_yards": 72,
+          "pbp_penalty_yards": 72,
+          "exact_match": true
+        },
+        {
+          "team": "LV",
+          "csv_penalty_yards": 63,
+          "pbp_penalty_yards": 63,
+          "exact_match": true
+        },
+        {
+          "team": "TEN",
+          "csv_penalty_yards": 60,
+          "pbp_penalty_yards": 60,
+          "exact_match": true
+        },
+        {
+          "team": "TB",
+          "csv_penalty_yards": 58,
+          "pbp_penalty_yards": 58,
+          "exact_match": true
+        },
+        {
+          "team": "CAR",
+          "csv_penalty_yards": 54,
+          "pbp_penalty_yards": 54,
+          "exact_match": true
+        },
+        {
+          "team": "LAC",
+          "csv_penalty_yards": 50,
+          "pbp_penalty_yards": 50,
+          "exact_match": true
+        },
+        {
+          "team": "PIT",
+          "csv_penalty_yards": 49,
+          "pbp_penalty_yards": 49,
+          "exact_match": true
+        },
+        {
+          "team": "SF",
+          "csv_penalty_yards": 49,
+          "pbp_penalty_yards": 49,
+          "exact_match": true
+        },
+        {
+          "team": "BUF",
+          "csv_penalty_yards": 48,
+          "pbp_penalty_yards": 48,
+          "exact_match": true
+        },
+        {
+          "team": "NYG",
+          "csv_penalty_yards": 46,
+          "pbp_penalty_yards": 46,
+          "exact_match": true
+        },
+        {
+          "team": "BAL",
+          "csv_penalty_yards": 41,
+          "pbp_penalty_yards": 41,
+          "exact_match": true
+        },
+        {
+          "team": "NO",
+          "csv_penalty_yards": 30,
+          "pbp_penalty_yards": 30,
+          "exact_match": true
+        },
+        {
+          "team": "ARI",
+          "csv_penalty_yards": 25,
+          "pbp_penalty_yards": 25,
+          "exact_match": true
+        },
+        {
+          "team": "MIA",
+          "csv_penalty_yards": 25,
+          "pbp_penalty_yards": 25,
+          "exact_match": true
+        },
+        {
+          "team": "PHI",
+          "csv_penalty_yards": 25,
+          "pbp_penalty_yards": 25,
+          "exact_match": true
+        },
+        {
+          "team": "HOU",
+          "csv_penalty_yards": 23,
+          "pbp_penalty_yards": 23,
+          "exact_match": true
+        },
+        {
+          "team": "MIN",
+          "csv_penalty_yards": 23,
+          "pbp_penalty_yards": 23,
+          "exact_match": true
+        },
+        {
+          "team": "NYJ",
+          "csv_penalty_yards": 18,
+          "pbp_penalty_yards": 18,
+          "exact_match": true
+        },
+        {
+          "team": "CHI",
+          "csv_penalty_yards": 15,
+          "pbp_penalty_yards": 15,
+          "exact_match": true
+        },
+        {
+          "team": "IND",
+          "csv_penalty_yards": 15,
+          "pbp_penalty_yards": 15,
+          "exact_match": true
+        },
+        {
+          "team": "KC",
+          "csv_penalty_yards": 15,
+          "pbp_penalty_yards": 15,
+          "exact_match": true
+        },
+        {
+          "team": "DEN",
+          "csv_penalty_yards": 10,
+          "pbp_penalty_yards": 10,
+          "exact_match": true
+        }
+      ],
+      "all_24_penalty_yards_exact_match": true,
+      "min_sf_pbp_check": {
+        "MIN": {
+          "plays": 65,
+          "total_epa": -7.5,
+          "epa_per_play": -0.1154,
+          "success_rate": 0.4308
+        },
+        "SF": {
+          "plays": 50,
+          "total_epa": 16.58,
+          "epa_per_play": 0.3316,
+          "success_rate": 0.54
+        }
+      },
+      "min_sf_csv_sf_epa_play_sign_typo_detected": {
+        "csv_value": -0.33,
+        "pbp_verified_value": 0.3316,
+        "note": "CSV row EPA/Play for SF lists -0.33 (dropped minus/plus sign typo); actual EPA/play is +0.3316 (+16.58 total EPA / 50 plays)."
+      },
+      "jax_nyg_pbp_check": {
+        "JAX": {
+          "plays": 68,
+          "total_epa": -7.45,
+          "epa_per_play": -0.1096,
+          "success_rate": 0.3971
+        },
+        "NYG": {
+          "plays": 62,
+          "total_epa": -8.5,
+          "epa_per_play": -0.1372,
+          "success_rate": 0.3548
+        }
+      },
+      "cin_was_pbp_check": {
+        "CIN": {
+          "games": 9,
+          "off_pass_yards_per_game": 310.6,
+          "def_pass_yards_allowed_per_game": 237.1,
+          "off_qb_rush_yards_per_game": 10.0,
+          "def_qb_rush_yards_allowed_per_game": 35.9
+        },
+        "WAS": {
+          "games": 9,
+          "off_pass_yards_per_game": 225.0,
+          "def_pass_yards_allowed_per_game": 260.1,
+          "off_qb_rush_yards_per_game": 39.0,
+          "def_qb_rush_yards_allowed_per_game": 22.7
+        }
+      }
+    },
+    "innovation_kernels": {
+      "vikings_blitz_pressure_gap": {
+        "ftn_w1_7_min_blitz_rate_pct": 71.36,
+        "ftn_w1_7_league_ex_min_blitz_rate_pct": 30.67,
+        "ftn_blitz_rate_gap_pp": 40.69,
+        "sfdata9ers_min_def_rank": 1,
+        "sfdata9ers_min_ovr_qb_epa_allowed": -0.14,
+        "pbp_w1_11_min_def_rank": 1,
+        "pbp_w1_11_min_qb_epa_allowed_per_play": -0.0815,
+        "pbp_w1_10_min_dropbacks": 308,
+        "pbp_w1_10_min_qb_epa_per_db_allowed": -0.1338,
+        "pbp_w1_10_min_sack_rate_pct": 12.01,
+        "pbp_w1_10_min_qb_hit_rate_pct": 25.65,
+        "pbp_w1_10_min_cpoe_allowed": -6.16,
+        "pbp_w11_vs_sf_min_qb_epa_per_db_allowed": 0.6096,
+        "pbp_w11_vs_sf_min_sack_rate_pct": 3.57,
+        "pbp_league_ex_min_sack_rate_pct": 6.33
+      },
+      "purdy_splits_and_flores_answer": {
+        "pff_rank_vs_vikings": 1,
+        "pff_claimed_passer_rating_vs_min": 146.0,
+        "pbp_verified_passer_rating_vs_min": 146.0,
+        "next_closest_qb_vs_min": {
+          "qb": "Jared Goff",
+          "passer_rating": 88.1,
+          "gap": 57.9
+        },
+        "w11_vs_min_line": {
+          "completions": 21,
+          "attempts": 26,
+          "dropbacks": 27,
+          "yards": 255,
+          "tds": 3,
+          "ints": 0,
+          "sacks": 1,
+          "epa_per_dropback": 0.6438,
+          "cpoe": 16.86,
+          "adot_air_yards": 5.92,
+          "success_rate_pct": 70.37
+        },
+        "season_w1_10_baseline": {
+          "dropbacks": 277,
+          "epa_per_dropback": 0.3021,
+          "cpoe": 5.43,
+          "adot_air_yards": 8.11,
+          "sack_rate_pct": 4.69
+        },
+        "flores_answer_adot_delta": -2.18,
+        "historical_sf_vs_flores_csv": [
+          {
+            "year": "2020",
+            "wk": "5",
+            "opp": "MIA",
+            "success_rate_pct": "46.9",
+            "success_hist_pctile": "69.4",
+            "epa_per_dropback": "-0.31",
+            "epa_db_hist_pctile": "9.5",
+            "epa_per_rush": "0.13",
+            "epa_rush_hist_pctile": "87.0",
+            "explosive_play_rate_pct": "5.6",
+            "explosive_hist_pctile": "13.8",
+            "result": "L 17-43"
+          },
+          {
+            "year": "2023",
+            "wk": "7",
+            "opp": "MIN",
+            "success_rate_pct": "56.9",
+            "success_hist_pctile": "97.3",
+            "epa_per_dropback": "0.24",
+            "epa_db_hist_pctile": "73.1",
+            "epa_per_rush": "-0.23",
+            "epa_rush_hist_pctile": "27.0",
+            "explosive_play_rate_pct": "7.7",
+            "explosive_hist_pctile": "30.0",
+            "result": "L 17-22"
+          },
+          {
+            "year": "2024",
+            "wk": "2",
+            "opp": "MIN",
+            "success_rate_pct": "50.0",
+            "success_hist_pctile": "84.2",
+            "epa_per_dropback": "-0.0",
+            "epa_db_hist_pctile": "39.5",
+            "epa_per_rush": "-0.11",
+            "epa_rush_hist_pctile": "46.5",
+            "explosive_play_rate_pct": "13.1",
+            "explosive_hist_pctile": "78.2",
+            "result": "L 17-23"
+          }
+        ]
+      },
+      "cam_ward_ttt_delta": {
+        "ngs_2026_league_avg_ttt_sec": 2.843,
+        "ngs_w1_10_ward_avg_ttt_sec": 2.808,
+        "ngs_w1_5_ward_avg_ttt_sec": 2.973,
+        "ngs_w6_10_ward_avg_ttt_sec": 2.601,
+        "ttt_delta_w6_10_vs_w1_5_sec": -0.372,
+        "fastest_week_ttt": {
+          "week": 6,
+          "avg_time_to_throw": 2.478
+        },
+        "sfdata9ers_w11_early_window_rank": 8,
+        "sfdata9ers_w11_early_window_epa_play": 0.12,
+        "pbp_w11_full_game": {
+          "plays": 36,
+          "sacks": 5,
+          "qb_epa_per_play": 0.0462,
+          "cpoe": 5.12,
+          "air_yards_mean": 8.24
+        }
+      },
+      "chris_godwin_separation_96_4": {
+        "pff_rank": 1,
+        "pff_route_separation_rate_pct": 96.4,
+        "pff_runner_up": {
+          "wr": "Rashee Rice",
+          "route_separation_rate_pct": 95.7
+        },
+        "ngs_2026_qualified_weeks": [
+          {
+            "week": 4,
+            "targets": 7,
+            "receptions": 6,
+            "yards": 31,
+            "avg_separation": 4.221
+          },
+          {
+            "week": 6,
+            "targets": 8,
+            "receptions": 4,
+            "yards": 37,
+            "avg_separation": 3.889
+          },
+          {
+            "week": 7,
+            "targets": 5,
+            "receptions": 4,
+            "yards": 27,
+            "avg_separation": 6.219
+          }
+        ],
+        "ngs_2026_mean_separation_yds": 4.776,
+        "ngs_2025_mean_separation_yds": 2.769,
+        "pbp_2026_w1_11": {
+          "games": 10,
+          "targets": 41,
+          "receptions": 32,
+          "catch_rate_pct": 78.0,
+          "receiving_yards": 272,
+          "epa_per_target": 0.1841,
+          "air_yards_mean": 3.85,
+          "yac_mean_on_catches": 6.28
+        }
+      }
+    },
+    "cin_was_mnf_matchup_card": {
+      "source_csv": "docs/research/2026-11-23/full-tables/gridironinfo-matchup-card-cin-vs-was-2124627766460944811.csv",
+      "game_id": "2026_12_CIN_WAS",
+      "rows": [
+        {
+          "side": "CIN offense vs WAS defense",
+          "stat": "Points",
+          "offense_rank": 3,
+          "offense_value": 30.9,
+          "defense_allowed_rank": 29,
+          "defense_allowed_value": 24.8
+        },
+        {
+          "side": "CIN offense vs WAS defense",
+          "stat": "Pass Yards",
+          "offense_rank": 1,
+          "offense_value": 310.6,
+          "defense_allowed_rank": 29,
+          "defense_allowed_value": 260.1
+        },
+        {
+          "side": "CIN offense vs WAS defense",
+          "stat": "Rushing Yards by RB",
+          "offense_rank": 25,
+          "offense_value": 72.4,
+          "defense_allowed_rank": 11,
+          "defense_allowed_value": 79.3
+        },
+        {
+          "side": "CIN offense vs WAS defense",
+          "stat": "Rushing Yards by QB",
+          "offense_rank": 24,
+          "offense_value": 9.4,
+          "defense_allowed_rank": 29,
+          "defense_allowed_value": 21.9
+        },
+        {
+          "side": "CIN offense vs WAS defense",
+          "stat": "Receiving Yards by WR",
+          "offense_rank": 1,
+          "offense_value": 225.8,
+          "defense_allowed_rank": 18,
+          "defense_allowed_value": 149.2
+        },
+        {
+          "side": "CIN offense vs WAS defense",
+          "stat": "Receiving Yards by TE",
+          "offense_rank": 21,
+          "offense_value": 46.9,
+          "defense_allowed_rank": 30,
+          "defense_allowed_value": 76.1
+        },
+        {
+          "side": "CIN offense vs WAS defense",
+          "stat": "Receiving Yards by RB",
+          "offense_rank": 10,
+          "offense_value": 37.9,
+          "defense_allowed_rank": 19,
+          "defense_allowed_value": 34.8
+        },
+        {
+          "side": "WAS offense vs CIN defense",
+          "stat": "Points",
+          "offense_rank": 21,
+          "offense_value": 21.8,
+          "defense_allowed_rank": 10,
+          "defense_allowed_value": 21.4
+        },
+        {
+          "side": "WAS offense vs CIN defense",
+          "stat": "Pass Yards",
+          "offense_rank": 20,
+          "offense_value": 225.0,
+          "defense_allowed_rank": 16,
+          "defense_allowed_value": 237.1
+        },
+        {
+          "side": "WAS offense vs CIN defense",
+          "stat": "Rushing Yards by RB",
+          "offense_rank": 23,
+          "offense_value": 78.4,
+          "defense_allowed_rank": 13,
+          "defense_allowed_value": 87.9
+        },
+        {
+          "side": "WAS offense vs CIN defense",
+          "stat": "Rushing Yards by QB",
+          "offense_rank": 1,
+          "offense_value": 38.3,
+          "defense_allowed_rank": 31,
+          "defense_allowed_value": 28.2
+        },
+        {
+          "side": "WAS offense vs CIN defense",
+          "stat": "Receiving Yards by WR",
+          "offense_rank": 11,
+          "offense_value": 155.2,
+          "defense_allowed_rank": 6,
+          "defense_allowed_value": 128.3
+        },
+        {
+          "side": "WAS offense vs CIN defense",
+          "stat": "Receiving Yards by TE",
+          "offense_rank": 24,
+          "offense_value": 40.0,
+          "defense_allowed_rank": 30,
+          "defense_allowed_value": 76.1
+        },
+        {
+          "side": "WAS offense vs CIN defense",
+          "stat": "Receiving Yards by RB",
+          "offense_rank": 19,
+          "offense_value": 28.3,
+          "defense_allowed_rank": 15,
+          "defense_allowed_value": 32.7
+        }
+      ],
+      "pbp_cross_check": {
+        "CIN": {
+          "games": 9,
+          "off_pass_yards_per_game": 310.6,
+          "def_pass_yards_allowed_per_game": 237.1,
+          "off_qb_rush_yards_per_game": 10.0,
+          "def_qb_rush_yards_allowed_per_game": 35.9
+        },
+        "WAS": {
+          "games": 9,
+          "off_pass_yards_per_game": 225.0,
+          "def_pass_yards_allowed_per_game": 260.1,
+          "off_qb_rush_yards_per_game": 39.0,
+          "def_qb_rush_yards_allowed_per_game": 22.7
+        }
+      }
+    },
+    "thanksgiving_historical_scoring_context": {
+      "source_csv": "docs/research/2026-11-23/full-tables/gridironinfo-fewest-points-thanksgiving-2124865620382454202.csv",
+      "games_count": 10,
+      "era_span": [
+        "1920-11-25",
+        "1929-11-28"
+      ],
+      "zero_point_ties": 5,
+      "max_combined_points_in_top10": 3,
+      "note": "All 10 lowest-scoring NFL Thanksgiving games occurred in the 1920-1929 leather-helmet era (0-3 combined points); modern indoor/spread Thanksgiving totals should not be anchored to pre-forward-pass baselines.",
+      "games": [
+        {
+          "rank": "T1",
+          "team1": "Elyria (OH) Athletics",
+          "score1": 0,
+          "team2": "Columbus Panhandles",
+          "score2": 0,
+          "date": "1920-11-25",
+          "result": "TIE",
+          "combined_points": 0
+        },
+        {
+          "rank": "T1",
+          "team1": "Bears",
+          "score1": 0,
+          "team2": "Cardinals",
+          "score2": 0,
+          "date": "1925-11-29",
+          "result": "TIE",
+          "combined_points": 0
+        },
+        {
+          "rank": "T1",
+          "team1": "Bears",
+          "score1": 0,
+          "team2": "Cardinals",
+          "score2": 0,
+          "date": "1926-11-25",
+          "result": "TIE",
+          "combined_points": 0
+        },
+        {
+          "rank": "T1",
+          "team1": "Canton Bulldogs",
+          "score1": 0,
+          "team2": "Akron Pros",
+          "score2": 0,
+          "date": "1923-11-29",
+          "result": "TIE",
+          "combined_points": 0
+        },
+        {
+          "rank": "T1",
+          "team1": "Frankford Yellowjackets",
+          "score1": 0,
+          "team2": "Packers",
+          "score2": 0,
+          "date": "1929-11-28",
+          "result": "TIE",
+          "combined_points": 0
+        },
+        {
+          "rank": "T6",
+          "team1": "Akron Pros",
+          "score1": 2,
+          "team2": "Buffalo All-Americans",
+          "score2": 0,
+          "date": "1922-11-30",
+          "result": "WIN",
+          "combined_points": 2
+        },
+        {
+          "rank": "T6",
+          "team1": "Frankford Yellowjackets",
+          "score1": 2,
+          "team2": "Packers",
+          "score2": 0,
+          "date": "1928-11-29",
+          "result": "WIN",
+          "combined_points": 2
+        },
+        {
+          "rank": "T8",
+          "team1": "Racine Legion",
+          "score1": 3,
+          "team2": "Milwaukee Badgers",
+          "score2": 0,
+          "date": "1922-11-30",
+          "result": "WIN",
+          "combined_points": 3
+        },
+        {
+          "rank": "T8",
+          "team1": "Bears",
+          "score1": 3,
+          "team2": "Cardinals",
+          "score2": 0,
+          "date": "1923-11-29",
+          "result": "WIN",
+          "combined_points": 3
+        },
+        {
+          "rank": "T8",
+          "team1": "Cardinals",
+          "score1": 3,
+          "team2": "Bears",
+          "score2": 0,
+          "date": "1927-11-24",
+          "result": "WIN",
+          "combined_points": 3
+        }
+      ]
+    },
+    "justin_herbert_concussion_protocol": {
+      "status": "reported_monitor",
+      "status_basis": "reported_unconfirmed_by_primary_team_injury_report",
+      "sources": [
+        "The Athletic via ESPN injuries feed note already in the overlay",
+        "Muse/Motif X PM sweep note: Schefter sighting after the inventory closed (not independently verified here)"
+      ],
+      "week12_game_id": "2026_12_NE_LAC",
+      "flag": "JUSTIN_HERBERT_CONCUSSION_PROTOCOL_MONITOR",
+      "reported_designation": "Questionable",
+      "injury_type": "Concussion",
+      "week12_action": "CONCUSSION_PROTOCOL_MONITOR_BLOCK_LAC_PASSING_UNTIL_CLEARED"
+    },
+    "external_source_verdicts": {
+      "jsonify-nfl-2026": {
+        "verdict": "permission_required",
+        "cleared": false,
+        "source_url": "https://jsonify.com",
+        "note": "@Jsonify Nov 23 AM 2026 NFL EPA/CPOE/target-share weekly dataset requires full endpoint URL & terms verification before clearance."
+      },
+      "simplexai-labs/linger": {
+        "repo": "simplexai-labs/linger",
+        "html_url": "https://github.com/simplexai-labs/linger",
+        "stars_at_sweep": 4131,
+        "stars_live_verified": 4133,
+        "license": "NOASSERTION",
+        "verdict": "NOASSERTION_RESEARCH_ONLY",
+        "policy_status": "RESEARCH_ONLY_BLOCKED_WITHOUT_OSI_LICENSE",
+        "ig_nvidia_jensen_huang_claims": "QUARANTINED_UNVERIFIED",
+        "quarantined_claims_count": 5,
+        "note": "Repository reports license=NOASSERTION (non-OSI custom/unclear license). Blocked from production integration; 5 unverified NVIDIA/Jensen Huang IG claims remain quarantined.",
+        "pushed_at": "2026-11-23T16:57:20Z"
+      },
+      "FTNData_protected": {
+        "verdict": "UNRETRIEVED_GAP",
+        "cleared": false,
+        "note": "Protected X account / login-gated external feed; zero scraping attempted. Internal nflverse CC-BY-SA-4.0 ftn_charting_2026.parquet (W1-7) used for blitz/box charting."
+      }
+    },
+    "quarantined_and_boundary_gaps": {
+      "ig_nvidia_jensen_huang_claims_count": 5,
+      "ig_nvidia_jensen_huang_status": "QUARANTINED_UNVERIFIED",
+      "boundary_items_count": 16,
+      "boundary_items_status": "UNVERIFIED_BOUNDARY_GAP"
+    }
   }
 }

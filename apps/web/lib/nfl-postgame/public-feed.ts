@@ -1,0 +1,682 @@
+export interface StandingsTeamRow {
+  readonly team: string;
+  readonly division: string;
+  readonly conference: "AFC" | "NFC";
+  readonly wins: number;
+  readonly losses: number;
+  readonly ties: number;
+  readonly winPct: string;
+  readonly winPctNum: number;
+  readonly pf: number;
+  readonly pa: number;
+  readonly pd: number;
+}
+
+export interface Week11GameRow {
+  readonly week: number;
+  readonly day: string;
+  readonly date: string;
+  readonly timeEt: string;
+  readonly status: string;
+  readonly visitor: string;
+  readonly visitorPts: number | null;
+  readonly home: string;
+  readonly homePts: number | null;
+  readonly resultMargin: string;
+}
+
+export interface SlateGameItem {
+  readonly day: string;
+  readonly date: string;
+  readonly timeEt: string;
+  readonly matchup: string;
+  readonly away: string;
+  readonly home: string;
+  readonly label: string;
+}
+
+export interface ActiveNflSlateBanner {
+  readonly phase: "WEEK_11_MNF" | "WEEK_12_THANKSGIVING";
+  readonly week: 11 | 12;
+  readonly eyebrow: string;
+  readonly headline: string;
+  readonly summary: string;
+  readonly games: readonly SlateGameItem[];
+}
+
+export interface PublicNflPostgameFeed {
+  readonly schemaVersion: string;
+  readonly generatedAtUtc: string;
+  readonly asOf: string;
+  readonly season: number;
+  readonly activeWeek: number;
+  readonly sourceMode: "remote-feed" | "sleep-window-fallback" | "static-fallback";
+  readonly afcStandings: readonly StandingsTeamRow[];
+  readonly nfcStandings: readonly StandingsTeamRow[];
+  readonly week11Games: readonly Week11GameRow[];
+  readonly week12HolidayGames: readonly SlateGameItem[];
+  readonly activeSlate: ActiveNflSlateBanner;
+}
+
+export const DEFAULT_PUBLIC_NFL_FEED_URL =
+  "https://raw.githubusercontent.com/Beexly/gse-public-nfl-feed/main/data/2026/latest/master_dataset.json";
+
+export const WEEK12_TRANSITION_UTC_MS = Date.parse("2026-11-24T05:00:00Z");
+
+export const WEEK11_MNF_GAME: SlateGameItem = {
+  day: "Mon",
+  date: "2026-11-23",
+  timeEt: "8:15 PM ET",
+  matchup: "CIN @ WAS",
+  away: "Cincinnati Bengals",
+  home: "Washington Commanders",
+  label: "Monday Night Football",
+};
+
+export const WEEK12_HOLIDAY_SCHEDULE: readonly SlateGameItem[] = [
+  {
+    day: "Wed",
+    date: "2026-11-25",
+    timeEt: "8:15 PM ET",
+    matchup: "GB @ LAR",
+    away: "Green Bay Packers",
+    home: "Los Angeles Rams",
+    label: "Holiday Opener",
+  },
+  {
+    day: "Thu",
+    date: "2026-11-26",
+    timeEt: "12:30 PM ET",
+    matchup: "CHI @ DET",
+    away: "Chicago Bears",
+    home: "Detroit Lions",
+    label: "Thanksgiving Early",
+  },
+  {
+    day: "Thu",
+    date: "2026-11-26",
+    timeEt: "4:30 PM ET",
+    matchup: "PHI @ DAL",
+    away: "Philadelphia Eagles",
+    home: "Dallas Cowboys",
+    label: "Thanksgiving Late",
+  },
+  {
+    day: "Thu",
+    date: "2026-11-26",
+    timeEt: "8:20 PM ET",
+    matchup: "KC @ BUF",
+    away: "Kansas City Chiefs",
+    home: "Buffalo Bills",
+    label: "Thanksgiving Primetime",
+  },
+  {
+    day: "Fri",
+    date: "2026-11-27",
+    timeEt: "3:00 PM ET",
+    matchup: "DEN @ PIT",
+    away: "Denver Broncos",
+    home: "Pittsburgh Steelers",
+    label: "Black Friday Matchup",
+  },
+] as const;
+
+type RawStandingsTuple = readonly [
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+];
+
+const STATIC_AFC_ROWS: readonly RawStandingsTuple[] = [
+  ["Buffalo Bills*", "AFC East", "9", "1", "0", ".900", "313", "208", "105"],
+  ["New England Patriots", "AFC East", "5", "5", "0", ".500", "221", "242", "-21"],
+  ["New York Jets", "AFC East", "3", "8", "0", ".273", "221", "278", "-57"],
+  ["Miami Dolphins", "AFC East", "1", "9", "0", ".100", "157", "250", "-93"],
+  ["Cincinnati Bengals*", "AFC North", "7", "2", "0", ".778", "278", "193", "85"],
+  ["Cleveland Browns+", "AFC North", "6", "4", "0", ".600", "188", "220", "-32"],
+  ["Pittsburgh Steelers+", "AFC North", "6", "4", "0", ".600", "214", "201", "13"],
+  ["Baltimore Ravens", "AFC North", "4", "7", "0", ".364", "242", "294", "-52"],
+  ["Jacksonville Jaguars*", "AFC South", "7", "3", "0", ".700", "287", "167", "120"],
+  ["Houston Texans", "AFC South", "4", "6", "0", ".400", "259", "222", "37"],
+  ["Indianapolis Colts", "AFC South", "3", "8", "0", ".273", "211", "297", "-86"],
+  ["Tennessee Titans", "AFC South", "1", "9", "0", ".100", "197", "290", "-93"],
+  ["Denver Broncos*", "AFC West", "8", "2", "0", ".800", "236", "210", "26"],
+  ["Kansas City Chiefs*", "AFC West", "8", "2", "0", ".800", "271", "163", "108"],
+  ["Las Vegas Raiders", "AFC West", "4", "7", "0", ".364", "275", "327", "-52"],
+  ["Los Angeles Chargers", "AFC West", "1", "9", "0", ".100", "168", "266", "-98"],
+] as const;
+
+const STATIC_NFC_ROWS: readonly RawStandingsTuple[] = [
+  ["New York Giants*", "NFC East", "6", "3", "1", ".650", "226", "214", "12"],
+  ["Dallas Cowboys", "NFC East", "5", "6", "0", ".455", "337", "312", "25"],
+  ["Washington Commanders", "NFC East", "3", "5", "1", ".389", "196", "223", "-27"],
+  ["Philadelphia Eagles", "NFC East", "3", "7", "0", ".300", "167", "237", "-70"],
+  ["Detroit Lions*", "NFC North", "8", "2", "0", ".800", "288", "220", "68"],
+  ["Chicago Bears*", "NFC North", "8", "2", "0", ".800", "262", "197", "65"],
+  ["Minnesota Vikings+", "NFC North", "7", "3", "0", ".700", "186", "161", "25"],
+  ["Green Bay Packers+", "NFC North", "6", "4", "0", ".600", "226", "221", "5"],
+  ["Carolina Panthers*", "NFC South", "5", "5", "0", ".500", "254", "269", "-15"],
+  ["Tampa Bay Buccaneers", "NFC South", "3", "7", "0", ".300", "223", "209", "14"],
+  ["Atlanta Falcons", "NFC South", "3", "7", "0", ".300", "201", "258", "-57"],
+  ["New Orleans Saints", "NFC South", "3", "7", "0", ".300", "215", "257", "-42"],
+  ["San Francisco 49ers*", "NFC West", "9", "1", "0", ".900", "316", "206", "110"],
+  ["Seattle Seahawks", "NFC West", "6", "4", "0", ".600", "223", "175", "48"],
+  ["Los Angeles Rams", "NFC West", "6", "4", "0", ".600", "248", "187", "61"],
+  ["Arizona Cardinals", "NFC West", "3", "8", "0", ".273", "191", "323", "-132"],
+] as const;
+
+type RawWeek11Tuple = readonly [
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+];
+
+const STATIC_WEEK11_ROWS: readonly RawWeek11Tuple[] = [
+  ["11", "Thu", "2026-11-19", "8:15PM", "FINAL", "Indianapolis Colts", "3", "Houston Texans", "26", "Houston Texans +23"],
+  ["11", "Sun", "2026-11-22", "1:00PM", "FINAL", "Miami Dolphins", "9", "Buffalo Bills", "26", "Buffalo Bills +17"],
+  ["11", "Sun", "2026-11-22", "1:00PM", "FINAL", "Baltimore Ravens", "33", "Carolina Panthers", "35", "Carolina Panthers +2"],
+  ["11", "Sun", "2026-11-22", "1:00PM", "FINAL", "New Orleans Saints", "13", "Chicago Bears", "21", "Chicago Bears +8"],
+  ["11", "Sun", "2026-11-22", "1:00PM", "FINAL", "Tennessee Titans", "30", "Dallas Cowboys", "51", "Dallas Cowboys +21"],
+  ["11", "Sun", "2026-11-22", "1:00PM", "FINAL", "Tampa Bay Buccaneers", "21", "Detroit Lions", "31", "Detroit Lions +10"],
+  ["11", "Sun", "2026-11-22", "1:00PM", "FINAL", "Arizona Cardinals", "7", "Kansas City Chiefs", "34", "Kansas City Chiefs +27"],
+  ["11", "Sun", "2026-11-22", "1:00PM", "FINAL", "Pittsburgh Steelers", "16", "Philadelphia Eagles", "19", "Philadelphia Eagles +3"],
+  ["11", "Sun", "2026-11-22", "4:05PM", "FINAL", "New York Jets", "27", "Los Angeles Chargers", "24", "New York Jets +3"],
+  ["11", "Sun", "2026-11-22", "4:25PM", "FINAL", "Las Vegas Raiders", "24", "Denver Broncos", "38", "Denver Broncos +14"],
+  ["11", "Sun", "2026-11-22", "4:25PM", "FINAL", "Jacksonville Jaguars", "18", "New York Giants", "23", "New York Giants +5"],
+  ["11", "Sun", "2026-11-22", "8:20PM", "FINAL", "Minnesota Vikings", "10", "San Francisco 49ers", "35", "San Francisco 49ers +25"],
+  ["11", "Mon", "2026-11-23", "8:15PM", "MNF_TONIGHT", "Cincinnati Bengals", "", "Washington Commanders", "", "CIN (7-2) @ WAS (3-5-1)"],
+] as const;
+
+function parseNum(value: unknown, fallback = 0): number {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function parseNullableInt(value: unknown): number | null {
+  if (value === null || value === undefined) return null;
+  const trimmed = String(value).trim();
+  if (!trimmed) return null;
+  const parsed = Number.parseInt(trimmed, 10);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function cleanTeamName(value: unknown): string {
+  return String(value ?? "")
+    .replace(/[\s*+]+$/, "")
+    .trim();
+}
+
+function compareStandings(a: StandingsTeamRow, b: StandingsTeamRow): number {
+  if (b.winPctNum !== a.winPctNum) return b.winPctNum - a.winPctNum;
+  if (b.pd !== a.pd) return b.pd - a.pd;
+  return a.team.localeCompare(b.team);
+}
+
+function formatWinPct(wins: number, losses: number, ties: number): string {
+  const games = wins + losses + ties;
+  const pct = games > 0 ? (wins + ties / 2) / games : 0;
+  const fixed = pct.toFixed(3);
+  return fixed.startsWith("0.") ? fixed.slice(1) : fixed;
+}
+
+/**
+ * Maps legacy table rows. Only the factual columns are read:
+ * Tm, Division, W, L, T, W-L%, PF, PA, PD (indexes 0-8).
+ */
+function mapStandingsRows(
+  rows: readonly (readonly string[])[],
+  conference: "AFC" | "NFC",
+): StandingsTeamRow[] {
+  return rows
+    .filter((r) => r.length >= 9)
+    .map((r) => {
+      const winPct = String(r[5] ?? ".000");
+      return {
+        team: cleanTeamName(r[0]),
+        division: String(r[1] ?? ""),
+        conference,
+        wins: parseNum(r[2]),
+        losses: parseNum(r[3]),
+        ties: parseNum(r[4]),
+        winPct,
+        winPctNum: parseNum(winPct),
+        pf: parseNum(r[6]),
+        pa: parseNum(r[7]),
+        pd: parseNum(r[8]),
+      };
+    })
+    .sort(compareStandings);
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function pickString(record: Record<string, unknown>, keys: readonly string[]): string | null {
+  for (const key of keys) {
+    const v = record[key];
+    if (typeof v === "string" && v.trim()) return v.trim();
+  }
+  return null;
+}
+
+function pickNumber(record: Record<string, unknown>, keys: readonly string[]): number | null {
+  for (const key of keys) {
+    const v = record[key];
+    if (typeof v === "number" && Number.isFinite(v)) return v;
+    if (typeof v === "string" && v.trim() !== "") {
+      const n = Number(v);
+      if (Number.isFinite(n)) return n;
+    }
+  }
+  return null;
+}
+
+function pickNullableInt(record: Record<string, unknown>, keys: readonly string[]): number | null {
+  const n = pickNumber(record, keys);
+  return n === null ? null : Math.trunc(n);
+}
+
+function parseFactualStandingsRow(value: unknown): StandingsTeamRow | null {
+  if (!isRecord(value)) return null;
+  const teamRaw = pickString(value, ["team"]);
+  const division = pickString(value, ["division"]);
+  const wins = pickNumber(value, ["wins"]);
+  const losses = pickNumber(value, ["losses"]);
+  const ties = pickNumber(value, ["ties"]);
+  const pf = pickNumber(value, ["pf"]);
+  const pa = pickNumber(value, ["pa"]);
+  const pd = pickNumber(value, ["pd"]);
+  if (
+    teamRaw === null ||
+    division === null ||
+    wins === null ||
+    losses === null ||
+    ties === null ||
+    pf === null ||
+    pa === null ||
+    pd === null
+  ) {
+    return null;
+  }
+  const confRaw = (pickString(value, ["conference"]) ?? division).toUpperCase();
+  const conference: "AFC" | "NFC" | null = confRaw.startsWith("AFC")
+    ? "AFC"
+    : confRaw.startsWith("NFC")
+      ? "NFC"
+      : null;
+  if (conference === null) return null;
+  const pctText = pickString(value, ["win_pct", "winPct"]);
+  const pctNum = pickNumber(value, ["win_pct", "winPct"]);
+  const winPctNum = pctNum ?? parseNum(pctText);
+  const winPct =
+    pctText !== null && pctText.startsWith(".")
+      ? pctText
+      : pctNum !== null && pctNum >= 0 && pctNum <= 1
+        ? pctNum.toFixed(3).replace(/^0/, "")
+        : formatWinPct(wins, losses, ties);
+  return {
+    team: cleanTeamName(teamRaw),
+    division,
+    conference,
+    wins,
+    losses,
+    ties,
+    winPct,
+    winPctNum,
+    pf,
+    pa,
+    pd,
+  };
+}
+
+function parseFactualStandings(
+  value: unknown,
+): { afc: StandingsTeamRow[]; nfc: StandingsTeamRow[] } | null {
+  if (!Array.isArray(value)) return null;
+  const rows: StandingsTeamRow[] = [];
+  for (const item of value) {
+    const row = parseFactualStandingsRow(item);
+    if (row === null) return null;
+    rows.push(row);
+  }
+  const afc = rows.filter((r) => r.conference === "AFC").sort(compareStandings);
+  const nfc = rows.filter((r) => r.conference === "NFC").sort(compareStandings);
+  if (afc.length !== 16 || nfc.length !== 16) return null;
+  return { afc, nfc };
+}
+
+function parseFactualWeek11(value: unknown): Week11GameRow[] | null {
+  if (!Array.isArray(value) || value.length === 0) return null;
+  const games: Week11GameRow[] = [];
+  for (const item of value) {
+    if (!isRecord(item)) return null;
+    const visitor = pickString(item, ["visitor", "away"]);
+    const home = pickString(item, ["home"]);
+    const date = pickString(item, ["date"]);
+    if (visitor === null || home === null || date === null) return null;
+    games.push({
+      week: pickNumber(item, ["week"]) ?? 11,
+      day: pickString(item, ["day"]) ?? "",
+      date,
+      timeEt: pickString(item, ["time_et", "timeEt"]) ?? "",
+      status: pickString(item, ["status"]) ?? "",
+      visitor,
+      visitorPts: pickNullableInt(item, ["visitor_pts", "away_pts"]),
+      home,
+      homePts: pickNullableInt(item, ["home_pts"]),
+      resultMargin: pickString(item, ["result_margin", "resultMargin", "note"]) ?? "",
+    });
+  }
+  return games;
+}
+
+function parseFactualWeek12(value: unknown): SlateGameItem[] | null {
+  if (!Array.isArray(value) || value.length === 0) return null;
+  const games: SlateGameItem[] = [];
+  for (const item of value) {
+    if (!isRecord(item)) return null;
+    const away = pickString(item, ["away", "visitor"]);
+    const home = pickString(item, ["home"]);
+    const date = pickString(item, ["date"]);
+    const matchup = pickString(item, ["matchup"]);
+    if (away === null || home === null || date === null || matchup === null) return null;
+    games.push({
+      day: pickString(item, ["day"]) ?? "",
+      date,
+      timeEt: pickString(item, ["time_et", "timeEt"]) ?? "",
+      matchup,
+      away,
+      home,
+      label: pickString(item, ["label"]) ?? "",
+    });
+  }
+  return games;
+}
+
+function mapWeek11Rows(rows: readonly (readonly string[])[]): Week11GameRow[] {
+  return rows
+    .filter((r) => r.length >= 10)
+    .map((r) => ({
+      week: parseNum(r[0], 11),
+      day: String(r[1] ?? ""),
+      date: String(r[2] ?? ""),
+      timeEt: String(r[3] ?? ""),
+      status: String(r[4] ?? ""),
+      visitor: String(r[5] ?? ""),
+      visitorPts: parseNullableInt(r[6]),
+      home: String(r[7] ?? ""),
+      homePts: parseNullableInt(r[8]),
+      resultMargin: String(r[9] ?? ""),
+    }));
+}
+
+function isMnfComplete(games: readonly Week11GameRow[]): boolean {
+  const mnf = games.find(
+    (g) =>
+      g.day.toLowerCase() === "mon" ||
+      (g.visitor.includes("Cincinnati") && g.home.includes("Washington")),
+  );
+  if (!mnf) return false;
+  const upper = mnf.status.trim().toUpperCase();
+  return upper === "FINAL" || upper === "STATUS_FINAL";
+}
+
+/**
+ * Returns true during the Neon database zero-wake maintenance window:
+ * 02:30 through 06:30 America/Chicago (inclusive of 02:30, exclusive of 06:30).
+ */
+export function inNeonSleepWindow(now: Date = new Date()): boolean {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(now);
+
+  const hourStr = parts.find((p) => p.type === "hour")?.value ?? "0";
+  const minuteStr = parts.find((p) => p.type === "minute")?.value ?? "0";
+  const hour = Number.parseInt(hourStr, 10) % 24;
+  const minute = Number.parseInt(minuteStr, 10);
+  const totalMinutes = hour * 60 + minute;
+
+  return totalMinutes >= 150 && totalMinutes < 390;
+}
+
+/**
+ * Resolves the active NFL slate banner.
+ * Shows Week 11 MNF (`Cincinnati Bengals @ Washington Commanders`, Nov 23 8:15 PM ET)
+ * until MNF finishes or `now >= 2026-11-24T05:00:00Z`, then auto-advances to the
+ * Week 12 Holiday & Thanksgiving Slate.
+ */
+export function resolveActiveNflSlateBanner(
+  now: Date = new Date(),
+  mnfFinal = false,
+): ActiveNflSlateBanner {
+  if (mnfFinal || now.getTime() >= WEEK12_TRANSITION_UTC_MS) {
+    return {
+      phase: "WEEK_12_THANKSGIVING",
+      week: 12,
+      eyebrow: "Active NFL Slate · Week 12 Holiday & Thanksgiving",
+      headline: "Week 12 Holiday & Thanksgiving Slate",
+      summary:
+        "Holiday slate opens Wed Nov 25 (GB @ LAR), continues Thanksgiving Thu Nov 26 (CHI @ DET, PHI @ DAL, KC @ BUF), and closes Fri Nov 27 (DEN @ PIT).",
+      games: WEEK12_HOLIDAY_SCHEDULE,
+    };
+  }
+
+  return {
+    phase: "WEEK_11_MNF",
+    week: 11,
+    eyebrow: "Active NFL Slate · Week 11 Monday Night Football",
+    headline: "Week 11 MNF: Cincinnati Bengals @ Washington Commanders",
+    summary:
+      "Mon Nov 23, 8:15 PM ET · Week 12 Holiday & Thanksgiving Slate opens Wed Nov 25 (GB @ LAR) followed by Thu Nov 26 (CHI @ DET, PHI @ DAL, KC @ BUF) and Fri Nov 27 (DEN @ PIT).",
+    games: [WEEK11_MNF_GAME],
+  };
+}
+
+interface RawMasterDataset {
+  readonly schema_version?: unknown;
+  readonly generated_at_utc?: unknown;
+  readonly nfl_season?: unknown;
+  readonly active_nfl_week?: unknown;
+  readonly factual_nfl_postgame?: unknown;
+  readonly tables?: {
+    readonly pfr_2026_afc_standings_post_wk11_sun?: {
+      readonly as_of?: unknown;
+      readonly rows?: unknown;
+    };
+    readonly pfr_2026_nfc_standings_post_wk11_sun?: {
+      readonly as_of?: unknown;
+      readonly rows?: unknown;
+    };
+    readonly pfr_2026_week11_scores_and_mnf?: {
+      readonly as_of?: unknown;
+      readonly rows?: unknown;
+    };
+  };
+}
+
+function isStringRowMatrix(value: unknown): value is string[][] {
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    value.every((row) => Array.isArray(row) && row.every((cell) => typeof cell === "string"))
+  );
+}
+
+/**
+ * Once the Week 12 transition has passed (or MNF is final) a lingering
+ * "MNF_TONIGHT" status must never render as a live "tonight" badge.
+ */
+export function normaliseWeek11Games(
+  games: readonly Week11GameRow[],
+  now: Date,
+  mnfFinal: boolean,
+): Week11GameRow[] {
+  const transitioned = mnfFinal || now.getTime() >= WEEK12_TRANSITION_UTC_MS;
+  return games.map((g) =>
+    transitioned && g.status.trim().toUpperCase() === "MNF_TONIGHT"
+      ? { ...g, status: "COMPLETED_WINDOW" }
+      : { ...g },
+  );
+}
+
+function buildStaticFeed(
+  now: Date,
+  sourceMode: "sleep-window-fallback" | "static-fallback",
+): PublicNflPostgameFeed {
+  const rawGames = mapWeek11Rows(STATIC_WEEK11_ROWS);
+  const mnfFinal = isMnfComplete(rawGames);
+  const week11Games = normaliseWeek11Games(rawGames, now, mnfFinal);
+  return {
+    schemaVersion: "2026.11.23-post-wk11-sunday-v2",
+    generatedAtUtc: "2026-11-23T16:30:00Z",
+    asOf: "2026-11-23T09:01:00-05:00",
+    season: 2026,
+    activeWeek: mnfFinal || now.getTime() >= WEEK12_TRANSITION_UTC_MS ? 12 : 11,
+    sourceMode,
+    afcStandings: mapStandingsRows(STATIC_AFC_ROWS, "AFC"),
+    nfcStandings: mapStandingsRows(STATIC_NFC_ROWS, "NFC"),
+    week11Games,
+    week12HolidayGames: WEEK12_HOLIDAY_SCHEDULE,
+    activeSlate: resolveActiveNflSlateBanner(now, mnfFinal),
+  };
+}
+
+interface ResolvedRemoteTables {
+  readonly afc: StandingsTeamRow[];
+  readonly nfc: StandingsTeamRow[];
+  readonly week11Games: Week11GameRow[];
+  readonly week12Games: readonly SlateGameItem[];
+  readonly asOf: string;
+}
+
+const DEFAULT_AS_OF = "2026-11-23T09:01:00-05:00";
+
+/**
+ * Resolves remote tables, preferring `factual_nfl_postgame` and falling back to
+ * the legacy `pfr_2026_*` tables (factual columns only). Returns null when
+ * neither shape validates so the caller can use the built-in snapshot.
+ */
+function resolveRemoteTables(parsed: RawMasterDataset): ResolvedRemoteTables | null {
+  const factual = isRecord(parsed.factual_nfl_postgame) ? parsed.factual_nfl_postgame : null;
+  if (factual !== null) {
+    const standings = parseFactualStandings(factual["standings"]);
+    const week11 = parseFactualWeek11(factual["week11_scores"]);
+    if (standings !== null && week11 !== null) {
+      return {
+        afc: standings.afc,
+        nfc: standings.nfc,
+        week11Games: week11,
+        week12Games: parseFactualWeek12(factual["week12_holiday_slate"] ?? factual["week12_slate"]) ?? WEEK12_HOLIDAY_SCHEDULE,
+        asOf: pickString(factual, ["as_of", "asOf"]) ?? DEFAULT_AS_OF,
+      };
+    }
+  }
+
+  const afcTable = parsed.tables?.pfr_2026_afc_standings_post_wk11_sun;
+  const nfcRows = parsed.tables?.pfr_2026_nfc_standings_post_wk11_sun?.rows;
+  const wk11Rows = parsed.tables?.pfr_2026_week11_scores_and_mnf?.rows;
+  const afcRows = afcTable?.rows;
+  if (isStringRowMatrix(afcRows) && isStringRowMatrix(nfcRows) && isStringRowMatrix(wk11Rows)) {
+    const afc = mapStandingsRows(afcRows, "AFC");
+    const nfc = mapStandingsRows(nfcRows, "NFC");
+    if (afc.length === 16 && nfc.length === 16) {
+      return {
+        afc,
+        nfc,
+        week11Games: mapWeek11Rows(wk11Rows),
+        week12Games: WEEK12_HOLIDAY_SCHEDULE,
+        asOf: typeof afcTable?.as_of === "string" ? afcTable.as_of : DEFAULT_AS_OF,
+      };
+    }
+  }
+  return null;
+}
+
+/**
+ * Loads the public post-game NFL standings, Week 11 finals, and active slate.
+ * Uses ISR revalidation tags (`nfl-stats`, `nfl-standings`, `nfl-active-slate`),
+ * respects the Neon 02:30-06:30 America/Chicago zero-wake window, and falls back
+ * cleanly to the verified post-Week-11-Sunday snapshot on any fetch error.
+ */
+export async function loadPublicNflPostgameFeed(options?: {
+  readonly now?: Date;
+}): Promise<PublicNflPostgameFeed> {
+  const now = options?.now ?? new Date();
+
+  if (inNeonSleepWindow(now)) {
+    return buildStaticFeed(now, "sleep-window-fallback");
+  }
+
+  const feedUrl = process.env["GSE_PUBLIC_NFL_FEED_URL"]?.trim() || DEFAULT_PUBLIC_NFL_FEED_URL;
+
+  try {
+    const response = await fetch(feedUrl, {
+      next: {
+        revalidate: 300,
+        tags: ["nfl-stats", "nfl-standings", "nfl-active-slate"],
+      },
+      signal: AbortSignal.timeout(5000),
+    });
+
+    if (!response.ok) {
+      return buildStaticFeed(now, "static-fallback");
+    }
+
+    const parsedJson: unknown = await response.json();
+    if (!isRecord(parsedJson)) {
+      return buildStaticFeed(now, "static-fallback");
+    }
+    const parsed: RawMasterDataset = parsedJson;
+    const resolved = resolveRemoteTables(parsed);
+    if (resolved === null) {
+      return buildStaticFeed(now, "static-fallback");
+    }
+
+    const mnfFinal = isMnfComplete(resolved.week11Games);
+    const week11Games = normaliseWeek11Games(resolved.week11Games, now, mnfFinal);
+    const baseSlate = resolveActiveNflSlateBanner(now, mnfFinal);
+    const activeSlate: ActiveNflSlateBanner =
+      baseSlate.phase === "WEEK_12_THANKSGIVING"
+        ? { ...baseSlate, games: resolved.week12Games }
+        : baseSlate;
+
+    return {
+      schemaVersion:
+        typeof parsed.schema_version === "string"
+          ? parsed.schema_version
+          : "2026.11.23-post-wk11-sunday-v2",
+      generatedAtUtc:
+        typeof parsed.generated_at_utc === "string"
+          ? parsed.generated_at_utc
+          : "2026-11-23T16:30:00Z",
+      asOf: resolved.asOf,
+      season: typeof parsed.nfl_season === "number" ? parsed.nfl_season : 2026,
+      activeWeek: activeSlate.week,
+      sourceMode: "remote-feed",
+      afcStandings: resolved.afc,
+      nfcStandings: resolved.nfc,
+      week11Games,
+      week12HolidayGames: resolved.week12Games,
+      activeSlate,
+    };
+  } catch {
+    return buildStaticFeed(now, "static-fallback");
+  }
+}

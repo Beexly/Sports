@@ -136,22 +136,23 @@ bold "6. External cron workflow state"
 # unauthenticated calls look like "workflow missing" and falsely fail CI (WATCH).
 gh_tok="${GITHUB_TOKEN:-${GH_TOKEN:-}}"
 if [ -n "$gh_tok" ]; then
-  wf_json=$(curl -sS --max-time 8     -H "Authorization: Bearer $gh_tok"     -H "Accept: application/vnd.github+json"     "https://api.github.com/repos/Beexly/Sports/actions/workflows" 2>/dev/null || echo "{}")
-else
-  wf_json=$(curl -sS --max-time 6     -H "Accept: application/vnd.github+json"     "https://api.github.com/repos/Beexly/Sports/actions/workflows" 2>/dev/null || echo "{}")
-fi
-compact_wf_json=$(printf "%s" "$wf_json" | tr -d '\n\r\t ')
-if printf "%s" "$compact_wf_json" | grep -q '"path":".github/workflows/external-cron.yml"'; then
-  if printf "%s" "$compact_wf_json" | grep -q '"state":"active"[^}]*"path":".github/workflows/external-cron.yml"\|"path":".github/workflows/external-cron.yml"[^}]*"state":"active"'; then
-    state="active - External Cron (Galaxy Sports Edge)"
+  wf_json=$(curl -sS --max-time 8 \
+    -H "Authorization: Bearer $gh_tok" \
+    -H "Accept: application/vnd.github+json" \
+    "https://api.github.com/repos/Beexly/Sports/actions/workflows" 2>/dev/null || echo "{}")
+  compact_wf_json=$(printf "%s" "$wf_json" | tr -d '\n\r\t ')
+  if printf "%s" "$compact_wf_json" | grep -q '"path":".github/workflows/external-cron.yml"'; then
+    if printf "%s" "$compact_wf_json" | grep -q '"state":"active"[^}]*"path":".github/workflows/external-cron.yml"\|"path":".github/workflows/external-cron.yml"[^}]*"state":"active"'; then
+      state="active - External Cron (Galaxy Sports Edge)"
+    else
+      state="found - External Cron (Galaxy Sports Edge)"
+    fi
   else
-    state="found - External Cron (Galaxy Sports Edge)"
+    state="no-cron-workflow-found"
   fi
-elif [ -z "$gh_tok" ]; then
-  # Local/unauth: cannot prove private workflow existence — soft warn only
-  state="unauth-skip"
 else
-  state="no-cron-workflow-found"
+  # Unauthenticated: Beexly/Sports is private, so skip the GitHub API probe cleanly.
+  state="unauth-skip"
 fi
 case "$state" in
   active*)              ok "external cron: $state" ;;

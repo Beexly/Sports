@@ -889,6 +889,37 @@ export const SOURCE_RIGHTS_REGISTRY: readonly SourceRightsEntry[] = [
     notes:
       "X PM 2026-11-22 discovery (@neilmjohnson). Archive.org metadata lists 169 .7z tracking files spanning 2021-09-23 through Super Bowl LVIII (2024-02-11) with licenseurl=NONE_STATED. Fail-closed research/learn-only posture: index metadata only; no bulk download or commercial ingestion.",
   },
+  {
+    source_id: "jsonify-nfl-2026",
+    source_name: "Jsonify 2026 NFL Weekly EPA / CPOE / Target-Share Feed (@Jsonify)",
+    source_url: "https://jsonify.com",
+    terms_url: null,
+    robots_url: null,
+    jurisdiction: "US",
+    source_type: "sports_data_api",
+    status: "permission_required",
+    automation_allowed: false,
+    public_logged_off_allowed: false,
+    commercial_display_allowed: false,
+    storage_allowed: false,
+    derived_analytics_allowed: false,
+    model_training_allowed: false,
+    attribution_required: false,
+    attribution_text: null,
+    personal_data_risk: "none",
+    copyright_expression_risk: "medium",
+    database_right_risk: "medium",
+    technical_controls_detected: false,
+    cease_and_desist_received: false,
+    reviewed_at: "2026-11-23",
+    reviewed_by: "internal",
+    evidence_urls: ["https://jsonify.com"],
+    unlock_condition:
+      "Verify full endpoint URL, machine-readable terms of service, and redistribution/commercial rights before enabling automation or storage.",
+    vendor_contact: null,
+    notes:
+      "X AM 2026-11-23 discovery (@Jsonify). @Jsonify Nov 23 AM 2026 NFL EPA/CPOE/target-share weekly dataset requires full endpoint URL & terms verification before clearance. Fail-closed until verified.",
+  },
 
   // ── Manual research only ─────────────────────────────────────────────────────
   {
