@@ -99,16 +99,17 @@ async function runWatchdogAudit(env: Env): Promise<{
   const mlUrl = (env.ML_SERVICE_URL ?? "https://gse-ml-service-z3nslqwvla-uc.a.run.app").replace(/\/+$/, "");
   const publicFeedUrl = "https://raw.githubusercontent.com/Beexly/gse-public-nfl-feed/main/data/2026/latest/master_dataset.json";
 
-  const [health, evApi, codexHub, mlHealth, publicFeedProbe, nflScoreboard] = await Promise.all([
+  const [health, evApi, contextApi, codexHub, mlHealth, publicFeedProbe, nflScoreboard] = await Promise.all([
     probeUrl("web_health", `${origin}/api/health`),
     probeUrl("ev_api", `${origin}/api/ev`),
-    probeUrl("codex_01", `${origin}/codex/01`),
+    probeUrl("context_api", `${origin}/api/context`),
+    probeUrl("codex_hub", `${origin}/codex`),
     probeUrl("ml_service", `${mlUrl}/health`),
     probeUrl("public_nfl_feed", publicFeedUrl),
     readEspnScoreboardSummary(),
   ]);
 
-  const surfaces = [health, evApi, codexHub, mlHealth, publicFeedProbe];
+  const surfaces = [health, evApi, contextApi, codexHub, mlHealth, publicFeedProbe];
   const allHealthy = surfaces.every((s) => s.ok) && nflScoreboard.ok;
   return {
     ok: true,
@@ -161,9 +162,10 @@ export default {
       });
     }
 
-    // Warm edge /ev cache, Cloud Run ML sidecar, and check ESPN final whistles in parallel
-    const [, , sb] = await Promise.all([
+    // Warm edge /ev + /api/context caches, Cloud Run ML sidecar, and check ESPN final whistles in parallel
+    const [, , , sb] = await Promise.all([
       probeUrl("ev_warm", `${origin}/api/ev`),
+      probeUrl("context_warm", `${origin}/api/context`),
       probeUrl("ml_warm", `${mlUrl}/health`),
       readEspnScoreboardSummary(),
     ]);

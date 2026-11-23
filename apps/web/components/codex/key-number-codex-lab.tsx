@@ -148,7 +148,8 @@ export function KeyNumberCodexLab(): JSX.Element {
 
       <div className="flex flex-wrap gap-3">
         <Link href="/codex/02" className="btn btn-ghost">Back: Codex #02 (Sobol)</Link>
-        <Link href="/codex" className="btn btn-primary">All Codex Labs</Link>
+        <Link href="/codex/04" className="btn btn-primary">Next: Codex #04 (Kneeldown Clock)</Link>
+        <Link href="/codex" className="btn btn-ghost">All Codex Labs</Link>
         <Link href="/ev" className="btn btn-ghost">Live Price-Gap Scanner</Link>
       </div>
     </div>

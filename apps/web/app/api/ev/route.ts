@@ -85,6 +85,12 @@ const STAT_ALIASES: Readonly<Record<string, string>> = {
   passing_yards: "pass_yds",
   pass_yards: "pass_yds",
   pass_yds: "pass_yds",
+  passing_tds: "pass_tds",
+  pass_tds: "pass_tds",
+  passing_attempts: "pass_att",
+  pass_att: "pass_att",
+  passing_completions: "pass_completions",
+  pass_completions: "pass_completions",
   rushing_yds: "rush_yds",
   rush_yards: "rush_yds",
   rush_yds: "rush_yds",
@@ -92,12 +98,105 @@ const STAT_ALIASES: Readonly<Record<string, string>> = {
   rec_yards: "rec_yds",
   rec_yds: "rec_yds",
   receptions: "receptions",
+  rush_plus_rec_yds: "rush_rec_yds",
+  rush_rec_yds: "rush_rec_yds",
   points: "pts",
   pts: "pts",
   rebounds: "reb",
+  rebs: "reb",
+  reb: "reb",
   assists: "ast",
+  asts: "ast",
+  ast: "ast",
+  pts_rebs_asts: "pra",
+  points_rebs_asts: "pra",
+  pra: "pra",
+  three_pointers_made: "threes",
+  "3_pt_made": "threes",
+  threes: "threes",
   shots_on_goal: "sog",
+  sog: "sog",
+  saves: "saves",
+  goalie_saves: "saves",
 };
+
+export const SAME_TEAM_CORRELATIONS: Readonly<Record<string, number>> = {
+  "pass_yds|rec_yds": 0.48,
+  "pass_yds|receptions": 0.36,
+  "pass_tds|rec_yds": 0.35,
+  "pass_att|receptions": 0.34,
+  "pass_completions|receptions": 0.38,
+  "pass_tds|receptions": 0.28,
+  "pts|ast": 0.24,
+  "threes|ast": 0.22,
+  "pra|ast": 0.20,
+  "sog|pts": 0.22,
+  "sog|ast": 0.18,
+};
+
+function lookupCorrelationRho(statA: string, statB: string): number | undefined {
+  return (
+    SAME_TEAM_CORRELATIONS[`${statA}|${statB}`] ??
+    SAME_TEAM_CORRELATIONS[`${statB}|${statA}`]
+  );
+}
+
+/** Pairs distinct teammates on the same book and direction with positive correlation rho. */
+export function buildCorrelatedSlips(
+  edges: readonly EvOpportunityRow[],
+  maxSlips = 8,
+): CorrelatedSlipRow[] {
+  const byTeam = new Map<string, EvOpportunityRow[]>();
+  for (const edge of edges) {
+    const team = (edge.team || "").trim().toUpperCase();
+    if (!team) continue;
+    const key = `${edge.sport.toUpperCase()}|${team}`;
+    const group = byTeam.get(key);
+    if (group) group.push(edge);
+    else byTeam.set(key, [edge]);
+  }
+
+  const bestByPair = new Map<string, CorrelatedSlipRow>();
+  for (const [groupKey, group] of byTeam.entries()) {
+    if (group.length < 2) continue;
+    const [sport, team] = groupKey.split("|");
+    for (let i = 0; i < group.length; i += 1) {
+      for (let j = i + 1; j < group.length; j += 1) {
+        const a = group[i];
+        const b = group[j];
+        if (!a || !b) continue;
+        if (a.player_name === b.player_name || a.book !== b.book || a.direction !== b.direction) {
+          continue;
+        }
+        const rho = lookupCorrelationRho(a.stat_key, b.stat_key);
+        if (!rho || rho <= 0) continue;
+
+        const avgEv = (a.ev_5flex_pct + b.ev_5flex_pct) / 2;
+        const combinedEvScore = Math.round((avgEv + rho * 8.0) * 100) / 100;
+        const pairKey = [a.player_name, b.player_name].sort().join("|") + "|" + a.book;
+        const candidate: CorrelatedSlipRow = {
+          sport: sport ?? a.sport.toUpperCase(),
+          team: team ?? a.team.toUpperCase(),
+          book: a.book,
+          correlation_rho: rho,
+          combined_ev_score: combinedEvScore,
+          legs: [
+            `${a.player_name} ${a.direction} ${a.soft_line} ${a.stat_display}`,
+            `${b.player_name} ${b.direction} ${b.soft_line} ${b.stat_display}`,
+          ],
+        };
+        const prev = bestByPair.get(pairKey);
+        if (!prev || candidate.combined_ev_score > prev.combined_ev_score) {
+          bestByPair.set(pairKey, candidate);
+        }
+      }
+    }
+  }
+
+  return [...bestByPair.values()]
+    .sort((a, b) => b.combined_ev_score - a.combined_ev_score)
+    .slice(0, maxSlips);
+}
 
 function normStat(raw: string): string {
   const k = raw.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
@@ -239,16 +338,32 @@ async function fetchLiveCrossBookBoard(): Promise<EvBoardPayload> {
   );
 
   edges.sort((a, b) => b.ev_5flex_pct - a.ev_5flex_pct);
+  const correlatedSlips = buildCorrelatedSlips(edges, 8);
   return {
     generated_at: new Date().toISOString(),
     counts: {
       total_edges: edges.length,
       cross_book_gaps: edges.length,
-      correlated_slips: 0,
+      correlated_slips: correlatedSlips.length,
       by_sport: bySport,
     },
     edges,
-    correlated_slips: [],
+    correlated_slips: correlatedSlips,
+  };
+}
+
+function enrichBoardWithCorrelatedSlips(payload: EvBoardPayload): EvBoardPayload {
+  if (payload.correlated_slips.length > 0 || payload.edges.length === 0) {
+    return payload;
+  }
+  const correlatedSlips = buildCorrelatedSlips(payload.edges, 8);
+  return {
+    ...payload,
+    counts: {
+      ...payload.counts,
+      correlated_slips: correlatedSlips.length,
+    },
+    correlated_slips: correlatedSlips,
   };
 }
 
@@ -261,12 +376,13 @@ export async function loadEvBoard(): Promise<EvBoardPayload> {
   if (disk && disk.edges.length > 0) {
     const ageMs = now - Date.parse(disk.generated_at);
     if (Number.isFinite(ageMs) && ageMs < 30 * 60 * 1000) {
-      cachedBoard = { expiresAt: now + MEMORY_CACHE_TTL_MS, payload: disk };
-      return disk;
+      const enriched = enrichBoardWithCorrelatedSlips(disk);
+      cachedBoard = { expiresAt: now + MEMORY_CACHE_TTL_MS, payload: enriched };
+      return enriched;
     }
   }
   const live = await fetchLiveCrossBookBoard();
-  const payload = live.edges.length > 0 ? live : (disk ?? live);
+  const payload = live.edges.length > 0 ? live : (disk ? enrichBoardWithCorrelatedSlips(disk) : live);
   cachedBoard = { expiresAt: now + MEMORY_CACHE_TTL_MS, payload };
   return payload;
 }

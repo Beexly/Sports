@@ -94,9 +94,11 @@ def build_daily_funnel_drafts(
 
     ev_counts = ev.get("counts") or {}
     total_edges = int(ev_counts.get("total_edges") or 0)
+    corr_slips = int(ev_counts.get("correlated_slips") or 0)
     by_sport = ev_counts.get("by_sport") or {}
+    corr_phrase = f" and {corr_slips} correlated same-team stacks" if corr_slips > 0 else ""
     ev_post = (
-        f"Live Cross-Book Soft-Line Pulse: {total_edges} standard line discrepancies surfaced across "
+        f"Live Cross-Book Soft-Line Pulse: {total_edges} standard line discrepancies{corr_phrase} surfaced across "
         f"PrizePicks vs Underdog (NFL {by_sport.get('NFL', 0)}, NBA {by_sport.get('NBA', 0)}, "
         f"NHL {by_sport.get('NHL', 0)}). Specific player legs remain gated inside GSE Pro."
     )
@@ -105,10 +107,10 @@ def build_daily_funnel_drafts(
     dome_ece = (env_wf.get("indoor_dome") or {}).get("ece")
     out_ece = (env_wf.get("outdoor") or {}).get("ece")
     codex_post = (
-        "GSE Math Codex 01-03 is live: (1) Why a 2-and-1 tout at 95 loses to a coin flip under Brier Score "
-        "(0.3025 vs 0.2500), (2) Why pseudo-random simulations clump vs Sobol sequences, and "
-        f"(3) Why NFL 3 and 7 key numbers break bell curves. Current causal W4-11 calibration ECE: "
-        f"Dome {dome_ece} / Outdoor {out_ece}."
+        "All 6 GSE Math Codex labs (01-06) are live: (1) Brier Bluff Tax (0.3025 vs 0.2500 coin flip), "
+        "(2) Owen-scrambled Sobol RQMC, (3) NFL 3 & 7 Key-Number Lattice, (4) Rule 4 Kneeldown Absorption, "
+        "(5) Frechet-Hoeffding Copula Bounds, and (6) SHA-256 Pre-Kickoff Commit Seals. "
+        f"Causal W4-11 calibration ECE: Dome {dome_ece} / Outdoor {out_ece}."
     )
 
     drafts = [
@@ -131,7 +133,7 @@ def build_daily_funnel_drafts(
             "category": "nova_guided_learning",
             "draft_only": True,
             "root_post": sanitize_ascii_copy(codex_post),
-            "self_reply": "Try all 3 interactive Guided Learning labs: https://www.galaxysportsedge.com/codex",
+            "self_reply": "Try all 6 interactive Guided Learning labs: https://www.galaxysportsedge.com/codex",
         },
     ]
 

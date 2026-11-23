@@ -31,6 +31,12 @@ export default async function EvScannerPage({
     return okSport && okBook;
   });
 
+  const matchingSlips = board.correlated_slips.filter((s) => {
+    const okSport = sportFilter === "ALL" || s.sport.toUpperCase() === sportFilter;
+    const okBook = bookFilter === "all" || s.book.toLowerCase() === bookFilter;
+    return okSport && okBook;
+  });
+
   const visibleEdges = isPro ? matching : matching.slice(0, 3);
   const hiddenCount = Math.max(0, matching.length - visibleEdges.length);
 
@@ -138,6 +144,83 @@ export default async function EvScannerPage({
               >
                 Unlock All {matching.length} Live Edges →
               </Link>
+            </div>
+          )}
+        </section>
+
+        <section className="mt-10 border-t border-[#252833] pt-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FF4D2E]">
+                Gaussian Copula Pairing · Same-Book Positive Stacks
+              </p>
+              <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-white">
+                Same-Team Correlated Pick&apos;em Stacks
+              </h2>
+            </div>
+            <Link
+              href="/codex/05"
+              className="font-mono text-xs uppercase tracking-wider text-[#C4BFB6] hover:text-white"
+            >
+              Inspect Copula Correlation Math →
+            </Link>
+          </div>
+
+          {isPro ? (
+            matchingSlips.length === 0 ? (
+              <div className="mt-5 border border-[#252833] bg-[#0E1015] p-6 text-sm text-[#C4BFB6]">
+                No qualifying same-team correlated stacks passed the {sportFilter} threshold right now.
+              </div>
+            ) : (
+              <div className="mt-5 grid gap-4 md:grid-cols-2">
+                {matchingSlips.map((slip) => (
+                  <article
+                    key={`${slip.sport}-${slip.team}-${slip.book}-${slip.legs.join("|")}`}
+                    className="border border-[#252833] bg-[#0E1015] p-5"
+                  >
+                    <div className="flex items-center justify-between font-mono text-xs">
+                      <span className="font-semibold text-[#FF4D2E]">
+                        {slip.sport} · {slip.team} · {slip.book}
+                      </span>
+                      <span className="text-emerald-400">
+                        rho +{slip.correlation_rho.toFixed(2)} · Score {slip.combined_ev_score.toFixed(2)}
+                      </span>
+                    </div>
+                    <ul className="mt-3 space-y-1.5 font-mono text-xs text-white">
+                      {slip.legs.map((leg) => (
+                        <li key={leg} className="border-l-2 border-[#FF4D2E] pl-3">
+                          {leg}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            )
+          ) : (
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border border-[#252833] bg-[#12141C] p-6">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-400">
+                  {matchingSlips.length} live same-team correlated stacks detected
+                </p>
+                <p className="mt-1 max-w-2xl text-xs text-[#C4BFB6]">
+                  Positive same-team prop pairings (QB passing + WR receiving yards/receptions, NBA points + assists) are sealed for Pro members.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/codex/05"
+                  className="inline-flex min-h-[42px] items-center justify-center rounded border border-[#252833] px-4 text-xs font-semibold uppercase tracking-wider text-[#EDE8E0] hover:border-[#FF4D2E]"
+                >
+                  Inspect Copula Correlation Math
+                </Link>
+                <Link
+                  href="/pricing#season-membership"
+                  className="inline-flex min-h-[42px] items-center justify-center rounded bg-[#FF4D2E] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
+                >
+                  Unlock Pro Correlated Slips →
+                </Link>
+              </div>
             </div>
           )}
         </section>

@@ -7,9 +7,9 @@
 - **Self-Reply Funnel Link:** Live matchups and public ledger: https://www.galaxysportsedge.com/matchups | https://www.galaxysportsedge.com/record
 
 ## Draft 2: `draft_crossbook_pulse` (`soft_book_macro`)
-- **Root Post (zero external links):** Live Cross-Book Soft-Line Pulse: 156 standard line discrepancies surfaced across PrizePicks vs Underdog (NFL 31, NBA 123, NHL 2). Specific player legs remain gated inside GSE Pro.
+- **Root Post (zero external links):** Live Cross-Book Soft-Line Pulse: 34 standard line discrepancies surfaced across PrizePicks vs Underdog (NFL 32, NBA 0, NHL 2). Specific player legs remain gated inside GSE Pro.
 - **Self-Reply Funnel Link:** Inspect top public price gaps and GSE Pro Founding access: https://www.galaxysportsedge.com/ev
 
 ## Draft 3: `draft_nova_codex` (`nova_guided_learning`)
-- **Root Post (zero external links):** GSE Math Codex 01-03 is live: (1) Why a 2-and-1 tout at 95 loses to a coin flip under Brier Score (0.3025 vs 0.2500), (2) Why pseudo-random simulations clump vs Sobol sequences, and (3) Why NFL 3 and 7 key numbers break bell curves. Current causal W4-11 calibration ECE: Dome 0.08177 / Outdoor 0.07483.
-- **Self-Reply Funnel Link:** Try all 3 interactive Guided Learning labs: https://www.galaxysportsedge.com/codex
+- **Root Post (zero external links):** All 6 GSE Math Codex labs (01-06) are live: (1) Brier Bluff Tax (0.3025 vs 0.2500 coin flip), (2) Owen-scrambled Sobol RQMC, (3) NFL 3 & 7 Key-Number Lattice, (4) Rule 4 Kneeldown Absorption, (5) Frechet-Hoeffding Copula Bounds, and (6) SHA-256 Pre-Kickoff Commit Seals. Causal W4-11 calibration ECE: Dome 0.08177 / Outdoor 0.07483.
+- **Self-Reply Funnel Link:** Try all 6 interactive Guided Learning labs: https://www.galaxysportsedge.com/codex

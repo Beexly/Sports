@@ -6,7 +6,7 @@ import { Footer } from "@/components/ui/footer";
 export const metadata: Metadata = {
   title: { absolute: "GSE Math Codex - Guided Learning Hub | Galaxy Sports Edge" },
   description:
-    "Interactive Guided Learning notebooks with Nova unpacking Brier calibration, Owen-scrambled Sobol quasi-Monte Carlo, and NFL 3 and 7 key-number scoring lattices.",
+    "Interactive Guided Learning notebooks with Nova unpacking Brier calibration, Sobol quasi-Monte Carlo, 3 and 7 key-number lattices, Rule 4 kneeldown clock collapse, copula bounds, and SHA-256 commit seals.",
   alternates: { canonical: "/codex" },
 };
 
@@ -44,24 +44,24 @@ const EPISODES: ReadonlyArray<{
   },
   {
     id: "Codex #04",
-    href: null,
-    status: "COMING SOON",
+    href: "/codex/04",
+    status: "LIVE NOW",
     title: "Rule 4 Kneeldown Clock Collapse",
     concept: "Terminal Timeout Absorption Time",
     hook: "How late-game timeout math collapses terminal drive variance to deterministic victory.",
   },
   {
     id: "Codex #05",
-    href: null,
-    status: "COMING SOON",
+    href: "/codex/05",
+    status: "LIVE NOW",
     title: "Parlay Correlation & Copula Bounds",
     concept: "Frechet-Hoeffding Dependent Legs",
     hook: "Why multiplying independent legs hides joint dependence across QB yards and WR receptions.",
   },
   {
     id: "Codex #06",
-    href: null,
-    status: "COMING SOON",
+    href: "/codex/06",
+    status: "LIVE NOW",
     title: "Pre-Kickoff Cryptographic Commit Seals",
     concept: "Immutable Pre-Game Timestamp Hashing",
     hook: "Inspect how altering a single kickoff probability breaks a 64-character public digest.",

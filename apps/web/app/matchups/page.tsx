@@ -47,6 +47,14 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
             <Link href="/standings" className="text-plasma hover:text-ion-white">
               View AFC &amp; NFC standings →
             </Link>
+            <span>·</span>
+            <Link href="/api/context" className="text-plasma hover:text-ion-white">
+              Live weather &amp; injuries JSON
+            </Link>
+            <span>·</span>
+            <Link href="/codex" className="text-plasma hover:text-ion-white">
+              Interactive Math Codex
+            </Link>
           </div>
         </header>
 
