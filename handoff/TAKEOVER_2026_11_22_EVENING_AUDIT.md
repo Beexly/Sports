@@ -109,6 +109,18 @@ trusts their state; every claim below was re-probed this run.
 4. Free-tier 429s were systemic today (3 jobs). `nous-qwen4-promo-sunset-guard`
    exists — watch the promo sunset.
 
+## Addendum (23:55 CST, same run)
+
+The 22:00 CST daily overnight shift (04:00Z) ALSO fired into the block:
+orchestrator run created 2026-11-23T04:05:49Z on `babb23cb3`, conclusion
+failure (0-step signature). The SNF halftime window (02:25Z run on
+`53730816a`) failed likewise. As of this addendum the next orchestrator
+firings are **Mon 17:50 CST (MNF T-85m, 23:50Z)** and **Mon 20:15 CST (MNF
+halftime, 02:15Z Tue)**, then Tue 09:00 CST roster baseline. The owner
+billing-fix deadline is now Monday's MNF windows. This run stretched
+18:40→23:55 CST on free-tier latency — re-probe `date` and the latest run
+before trusting any window claim in this note.
+
 ## Re-verify commands
 
 ```bash
