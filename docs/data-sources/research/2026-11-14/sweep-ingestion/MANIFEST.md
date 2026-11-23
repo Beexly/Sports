@@ -811,3 +811,52 @@ run; sfdata9ers archive deep-pass owed. Motif
 spot-verified: 38 lines, 16 keys in canonical order,
 0 em/en dashes, headline items present.
 Running corpus total: 13,719 records.
+## 2026-11-22 Instagram For You PM delta
+
+File: delta-2026-11-22-ig-pm.jsonl (38,078 bytes, 46 records)
+Source report: 2026-11-22-PM.md (Instagram For You discovery
+sweep, evening run). 63 feed positions (50 organic + 13 ads),
+46 NEW, 4 duplicates skipped by the sweep itself, 20 posts
+fully dossiered, 26 inventoried-only, all with shortcodes
+(no loss). All 46 records ID-keyed (shortcode), 0 slug-keyed,
+0 duplicates against 15,404 existing keys scanned across all
+lanes. Selected 02 (5-repo carousel: GoogleChrome
+modern-web-guidance-src, alibaba/open-code-review,
+backnotprop/plannotator, google-labs-code/stitch-skills,
+mvanhorn/last30days-skill) written as ONE bundle record with
+verdict TEST (bundle), per the 2026-11-22 AM carousel
+precedent; all five repos carried in full with verified
+GitHub API figures. Inventoried-only items carry
+CONTEXT-ONLY per the landed convention. One inventory line's
+Kalshi market-odds mention omitted under the
+zero-sportsbook-content rule; the substance is retained.
+Motif spot-verified: 46 lines, 16 keys in canonical order,
+0 em/en dashes, headline items present.
+Running corpus total: 13,765 records.
+## 2026-11-22 X For You PM delta
+
+File: delta-2026-11-22-x-pm.jsonl (106,542 bytes, 75 records)
+Source report: 2026-11-22-PM.md (X For You discovery sweep,
+evening run). Feed 103 rows (102 distinct, 0 promoted, 2
+trading-bot skips); watchlist 117 returned (64 NEW + 53 SEEN,
+all 15 accounts, no rate limit). 30 dossier records (20
+dossiers, one record per post; F9's follow-up post carries no
+status ID and is covered inside F9's record) plus 45
+inventoried-only. All 75 records ID-keyed, 0 slug-keyed,
+0 duplicates. Verdicts: TEST 12, LEARN-ONLY 15, WATCH 1,
+CONTEXT-ONLY 2, INVENTORIED 45. Skipped: 96 NO-ID feed rows
+(raw inventory only; the report's gap audit names the class
+as a loss), 1 watchlist odds-celebration post excluded under
+the zero-sportsbook-content rule, 1 health item (Justin
+Herbert concussion protocol, Schefter post-inventory
+sighting, no status ID) held in the report only. F1 carries
+the provenance correction: the claimed anthropics/mcp-adapter
+repo is HTTP 404; the real source is Anthropic's Nov 4, 2025
+code-execution post. Count note: the report's gap audit says
+47 inventoried-only watchlist items and its run notes say 48;
+the authoritative ID list (64 NEW watchlist IDs, 18 in
+dossiers) yields 46 candidates, 45 written after the
+sportsbook exclusion. Catch-up targets unrecovered, fourth
+straight run. Motif spot-verified: 75 lines, 16 keys in
+canonical order, 0 em/en dashes, headline items present.
+Running corpus total: 13,840 records.
