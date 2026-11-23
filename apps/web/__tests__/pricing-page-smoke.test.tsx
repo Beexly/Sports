@@ -3,18 +3,14 @@ import { render, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 
 /**
- * Smoke test: /pricing  -  the revenue conversion page (sealed-era design).
+ * Smoke test: /pricing - unified Whop Two-Door revenue page.
  *
- * Monthly subscriptions are under construction; /pricing is the static
- * pay-per-slate catalog: an under-construction banner, CTAs to /packages
- * and /fantasy/dfs, and one card per LIVE_PACKAGE_CATALOG entry whose
- * "Open Pack" buttons deep-link to /packages#<slug>. The money promises on
- * this page: NO subscription exists to cancel or to refund  -  the only
- * purchase is a one-time pack checkout, and no monthly price is advertised.
- *
- * Nav, Footer, and motion components are stubbed as before.
+ * Verifies Door 1 (continuous GSE Pro & Elite Membership unlocking +EV Scanner,
+ * Sniper 5, and DraftKings DFS) and Door 2 (Stage-5 gated Single-Slate NFL Packs
+ * synced with TWO_DOOR_PACK_OFFERS), along with key conversion routes (/ev,
+ * /packages, /fantasy/dfs, /record).
  */
-import { LIVE_PACKAGE_CATALOG } from "@/lib/packages/catalog";
+import { TWO_DOOR_PACK_OFFERS } from "@/lib/packages/two-door-offers";
 vi.mock("@/components/ui/nav", () => ({
   Nav: (): null => null,
 }));
@@ -65,29 +61,25 @@ describe("/pricing smoke", () => {
     });
   });
 
-  it("renders the under-construction headline, the pack catalog, and zero monthly price", async () => {
+  it("renders unified Two-Door Pro & Single-Slate Whop checkout with /ev and /packages links", async () => {
     const { container, getByText, getAllByRole } = render(await PricingPage());
     await waitFor(() => {
-      expect(getByText("No Monthly Subscription Needed Right Now")).toBeInTheDocument();
+      expect(getByText("GSE Pro & Elite Membership")).toBeInTheDocument();
     });
     const text = container.textContent ?? "";
-    // Pin the money posture that must survive edits to /pricing.
-    expect(text).toMatch(/under construction/i);
-    expect(text).toMatch(/one-time/i);
-    // No subscription ladder, no founding-rate headline, no monthly price.
-    expect(text).not.toMatch(/locked for the life/i);
-    expect(text).not.toMatch(/3-day money-back/i);
-    expect(text).not.toMatch(/\$\s?[\d.]+\s*\/\s*(?:mo|month)/i);
-    // One card per catalog pack, each with a deep-linking Open Pack CTA.
-    expect(getAllByRole("heading", { level: 3 })).toHaveLength(LIVE_PACKAGE_CATALOG.length);
-    for (const pkg of LIVE_PACKAGE_CATALOG) {
-      expect(getByText(pkg.title)).toBeInTheDocument();
+    expect(text).toMatch(/Founding monthly rate/i);
+    expect(text).toMatch(/\$39\/mo/);
+    expect(text).toMatch(/30-Day Closing-Line Audit Pledge/i);
+    expect(text).toMatch(/Single-Slate NFL Packs/i);
+    // One level-3 heading per Two-Door Single-Slate pack offer.
+    expect(getAllByRole("heading", { level: 3 })).toHaveLength(TWO_DOOR_PACK_OFFERS.length);
+    for (const offer of TWO_DOOR_PACK_OFFERS) {
+      expect(getByText(offer.title)).toBeInTheDocument();
     }
     const hrefs = Array.from(container.querySelectorAll("a")).map((a) => a.getAttribute("href"));
+    expect(hrefs).toContain("/ev");
     expect(hrefs).toContain("/packages");
     expect(hrefs).toContain("/fantasy/dfs");
-    for (const pkg of LIVE_PACKAGE_CATALOG) {
-      expect(hrefs).toContain(`/packages#${pkg.slug}`);
-    }
+    expect(hrefs).toContain("/record");
   });
 });

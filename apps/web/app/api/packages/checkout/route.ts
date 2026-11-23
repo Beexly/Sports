@@ -294,10 +294,12 @@ async function respondWhopCheckout(
     tier: string;
     envKey: string;
     anchor: string;
+    requireStage5Play?: boolean;
   },
 ): Promise<NextResponse> {
   const gate = await getStage5GateStatus();
-  if (!gate.checkoutEnabled) {
+  const requireStage5 = ctx.requireStage5Play !== false;
+  if (requireStage5 && !gate.checkoutEnabled) {
     if (ctx.isFormSubmit) {
       return NextResponse.redirect(
         `${ctx.origin}/packages?checkout=closed#${ctx.anchor}`,
@@ -349,7 +351,7 @@ async function respondWhopCheckout(
   );
 }
 
-/** Door 1 — Season Membership (founding monthly / standard monthly / rest-of-season). */
+/** Door 1 — Continuous GSE Pro/Elite Membership (live +EV Scanner, DK DFS & Sniper 5). */
 async function handleMembershipCheckout(
   ctx: WhopCheckoutContext & { plan?: string },
 ): Promise<NextResponse> {
@@ -367,6 +369,7 @@ async function handleMembershipCheckout(
     tier: plan.id,
     envKey: plan.whopCheckoutEnv,
     anchor: "season-membership",
+    requireStage5Play: false,
   });
 }
 

@@ -161,9 +161,17 @@ export function mapWhopEventToGseEntitlement(envelope: WhopWebhookEnvelope): Gse
   const recoveryUrl = typeof data.recovery_url === "string" ? data.recovery_url : null;
 
   let action: GseWhopEntitlementGrant["action"] = "IGNORE";
-  if (envelope.type === "payment.succeeded" || envelope.type === "membership.activated") {
+  if (
+    envelope.type === "payment.succeeded" ||
+    envelope.type === "membership.activated" ||
+    envelope.type === "membership.went_valid"
+  ) {
     action = "GRANT";
-  } else if (envelope.type === "refund.created") {
+  } else if (
+    envelope.type === "refund.created" ||
+    envelope.type === "dispute.created" ||
+    envelope.type === "membership.went_invalid"
+  ) {
     action = "REVOKE";
   } else if (envelope.type === "payment.requires_action" || envelope.type === "payment.failed") {
     action = "RECOVERY_REQUIRED";

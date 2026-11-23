@@ -4,11 +4,13 @@
  */
 
 import { LIVE_PACKAGE_CATALOG, type PickPackageOffering } from "@/lib/packages/catalog";
+import { isPackWindowOpen } from "@/lib/packages/current-slate-meta";
 
 export interface StorefrontAndCloudObservation {
   readonly whopApiKeyPresent: boolean;
   readonly whopPaidCheckoutGapCount: number;
   readonly settledPackStillForSaleCount?: number;
+  readonly evScannerFresh?: boolean;
   readonly aiGatewayKeyPresent: boolean;
   readonly nousFreePromoExpiringOrExpired: boolean;
   readonly cloudOrCronDriftDetected: boolean;
@@ -47,9 +49,11 @@ export function probeStorefrontAndCloudHealth(params: {
     "WHOP_CHECKOUT_MEMBERSHIP_FOUNDING",
   ];
   const missingWhopUrls = whopEnvKeys.filter((k) => !(env[k] ?? "").trim()).length;
-  const settledPackStillForSaleCount = catalog.filter(
-    (p) => /^FINAL\b/i.test(p.badge ?? "") && p.forSale !== false,
-  ).length;
+  const settledPackStillForSaleCount = catalog.filter((p) => {
+    const expiredByBadge = /^FINAL\b/i.test(p.badge ?? "");
+    const expiredByWindow = Boolean(p.windowEndsUtc && !isPackWindowOpen(now, p.windowEndsUtc));
+    return (expiredByBadge || expiredByWindow) && p.forSale !== false;
+  }).length;
 
   const aiGatewayKeyPresent = Boolean(
     (env["AI_GATEWAY_API_KEY"] ?? env["VERCEL_AI_GATEWAY_API_KEY"] ?? "").trim(),

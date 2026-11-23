@@ -159,10 +159,49 @@ export async function POST(req: Request) {
         });
       }
 
+      case "membership.activated":
       case "membership.went_valid": {
-        const membershipId = data.id || data.membership_id;
-        const userId = data.user_id || data.user?.id;
-        const planId = data.plan_id || data.plan?.id;
+        const membershipId = String(data.id || data.membership_id || `whop_mem_${Date.now()}`);
+        const userId = data.user_id || data.user?.id || null;
+        const email = typeof (data.email || data.user?.email) === "string"
+          ? String(data.email || data.user?.email).trim().toLowerCase()
+          : null;
+        const planId = data.plan_id || data.plan?.id || null;
+        const packageSlug = String(
+          data.metadata?.gse_pack_slug ||
+          data.metadata?.packageSlug ||
+          "global-multisport-pro",
+        );
+        const amountCents = Number(data.amount ?? data.final_amount ?? 3900) || 3900;
+
+        await recordPurchaseLedgerEntry({
+          sessionId: membershipId,
+          packageSlug,
+          customerEmail: email,
+          userId: typeof userId === "string" ? userId : null,
+          amountCents,
+          currency: String(data.currency || "usd"),
+          metadata: { provider: "whop_membership", action, planId: String(planId ?? "") },
+        });
+
+        if (email) {
+          await db.user
+            .findFirst({ where: { email }, select: { id: true } })
+            .then((u) => {
+              if (!u?.id) return null;
+              return db.subscription.upsert({
+                where: { userId: u.id },
+                update: { tier: "PRO", status: "ACTIVE", pastDueSince: null },
+                create: {
+                  userId: u.id,
+                  stripeCustomerId: `whop:${typeof userId === "string" ? userId : u.id}`,
+                  tier: "PRO",
+                  status: "ACTIVE",
+                },
+              });
+            })
+            .catch(() => null);
+        }
 
         return NextResponse.json({
           received: true,

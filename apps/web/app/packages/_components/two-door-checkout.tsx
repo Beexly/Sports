@@ -17,7 +17,7 @@ import type {
   SingleSlatePackOffer,
   MembershipPlanId,
 } from "@/lib/packages/two-door-offers";
-import { MEMBERSHIP_PLANS, FOUNDING_SEAT_COPY } from "@/lib/packages/two-door-offers";
+import { MEMBERSHIP_PLANS } from "@/lib/packages/two-door-offers";
 
 type CheckoutState = "idle" | "loading" | "error";
 
@@ -284,7 +284,7 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
       <div className="grid gap-2 sm:grid-cols-3">
         {MEMBERSHIP_PLANS.map((plan) => {
           const configured = availability[plan.id];
-          const enabled = gate.checkoutEnabled && configured;
+          const enabled = configured;
           const isFounding = plan.id === "founding-monthly";
           return (
             <button
@@ -305,10 +305,10 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
             >
               <span className={`${eyebrow} block ${enabled && isFounding ? "text-plasma-ink" : ""}`}>
                 {plan.id === "founding-monthly"
-                  ? "Founding rate"
+                  ? "Founding rate · Pro"
                   : plan.id === "standard-monthly"
-                    ? "Standard rate"
-                    : "One-time"}
+                    ? "Elite full suite"
+                    : "Rest of season"}
               </span>
               <span className="mt-1.5 block font-numerals text-2xl font-semibold tabular-nums">
                 ${(plan.priceCents / 100).toFixed(2).replace(/\.00$/, "")}
@@ -318,10 +318,10 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
               </span>
               <span className="mt-1 block text-xs leading-5 opacity-80">
                 {plan.id === "founding-monthly"
-                  ? FOUNDING_SEAT_COPY
+                  ? "Live +EV Scanner + Sniper 5 + DK DFS"
                   : plan.id === "standard-monthly"
-                    ? "After the first 100 members"
-                    : "Rest of season + playoffs"}
+                    ? "Full +EV board + Correlated Slips + MME"
+                    : "Rest of season + NFL Playoffs"}
               </span>
               {state === "loading" && activePlan === plan.id && (
                 <span className="mt-1 block text-xs">Opening checkout…</span>
@@ -333,14 +333,14 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
 
       {!gate.checkoutEnabled ? (
         <DisabledNote>
-          Membership checkout is closed while no official play has cleared the five-stage
-          check. We will not take your money for a slate we are passing on. The founding
-          rate is held for the first 100 members once checkout opens.
+          Members get immediate access to the live multi-sport +EV &amp; Pick&apos;em edge scanner
+          and DraftKings DFS cores today. Single-slate NFL Sniper packs remain in honest PASS
+          mode until an upcoming play clears all five verification checks.
         </DisabledNote>
       ) : (
         <DisabledNote>
           {Object.values(availability).some(Boolean)
-            ? "Plans without an open button are still being set up with our payment provider. Nothing has been charged."
+            ? "Instant Whop checkout with direct browser unlock and 30-Day Positive-CLV Pledge."
             : "Checkout is not open yet: our payment provider is still being set up. Nothing has been charged."}
         </DisabledNote>
       )}

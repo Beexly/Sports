@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY scripts/ops/gse_ev_pickem_scanner.py /app/scripts/ops/gse_ev_pickem_scanner.py
+RUN pip install --no-cache-dir requests numpy pandas
+
+ENV PYTHONPATH=/app
+CMD ["python", "scripts/ops/gse_ev_pickem_scanner.py"]

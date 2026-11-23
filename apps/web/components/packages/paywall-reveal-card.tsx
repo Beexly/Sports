@@ -8,10 +8,8 @@ import {
   sanitizePlainFootballText,
   type CoachGameWriteup,
 } from "@/lib/writeups/coach-writeup-engine";
-import {
-  STAGE0_VERIFIED_WEEK9_DFS_LINEUPS,
-  THALER_SEGREGATED_BUNDLE_VALUATION,
-} from "@/lib/engine/engine-live-bridge";
+import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
+import { THALER_SEGREGATED_BUNDLE_VALUATION } from "@/lib/engine/engine-live-bridge";
 
 export { sanitizePlainFootballText };
 
@@ -585,44 +583,23 @@ export function PaywallRevealCard({
                   </div>
                 </>
               ) : (
-                <>
-                  <h4 className="rl-display mt-3 text-3xl text-ion-white">2 Optimal Lineups &amp; Core Pool</h4>
+                <div className="mt-6 rounded border border-mineral bg-eclipse p-6">
+                  <span className="rl-eyebrow text-plasma">
+                    {getActiveSlateMeta().slateLabel} DraftKings Slate Portfolio
+                  </span>
+                  <h4 className="rl-display mt-2 text-2xl text-ion-white">
+                    DraftKings Lineup Cores &amp; Builder Open
+                  </h4>
                   <p className="mt-2 max-w-[65ch] text-sm text-ion-1">
-                    Built from film study, offensive and defensive line protection splits, active injury replacements, and ownership leverage across the slate.
+                    Access the active DraftKings Classic and Showdown cores directly inside the DFS Suite once unlocked.
                   </p>
-
-                  <div className="mt-8 grid gap-8 lg:grid-cols-2">
-                    <div className="rounded border border-mineral bg-eclipse p-6">
-                      <span className="rl-eyebrow text-plasma">{STAGE0_VERIFIED_WEEK9_DFS_LINEUPS.cashFlagship.tag}</span>
-                      <div className="mt-1 font-display text-xl text-ion-white">
-                        {STAGE0_VERIFIED_WEEK9_DFS_LINEUPS.cashFlagship.salary} · {STAGE0_VERIFIED_WEEK9_DFS_LINEUPS.cashFlagship.projectedPts}
-                      </div>
-                      <ul className="mt-4 space-y-2 text-sm">
-                        {STAGE0_VERIFIED_WEEK9_DFS_LINEUPS.cashFlagship.slots.map((slot) => (
-                          <li key={slot.pos} className="flex justify-between border-b border-mineral/50 pb-1.5">
-                            <span><strong>{slot.pos}</strong> {slot.player}</span>
-                            <span className="text-ion-1">{slot.detail}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="rounded border border-mineral bg-eclipse p-6">
-                      <span className="rl-eyebrow text-plasma">{STAGE0_VERIFIED_WEEK9_DFS_LINEUPS.gppTournament.tag}</span>
-                      <div className="mt-1 font-display text-xl text-ion-white">
-                        {STAGE0_VERIFIED_WEEK9_DFS_LINEUPS.gppTournament.salary} · {STAGE0_VERIFIED_WEEK9_DFS_LINEUPS.gppTournament.projectedPts}
-                      </div>
-                      <ul className="mt-4 space-y-2 text-sm">
-                        {STAGE0_VERIFIED_WEEK9_DFS_LINEUPS.gppTournament.slots.map((slot) => (
-                          <li key={slot.pos} className="flex justify-between border-b border-mineral/50 pb-1.5">
-                            <span><strong>{slot.pos}</strong> {slot.player}</span>
-                            <span className="text-ion-1">{slot.detail}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </>
+                  <Link
+                    href="/fantasy/dfs"
+                    className="mt-4 inline-flex border border-plasma px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-plasma hover:bg-plasma hover:text-plasma-ink"
+                  >
+                    Open DraftKings DFS Suite -&gt;
+                  </Link>
+                </div>
               )}
             </div>
           )}

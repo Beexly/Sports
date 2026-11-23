@@ -4,45 +4,40 @@ import {
   PUBLIC_RECORD_POLICY,
   SUPERSEDED_RECORD_NOTE,
 } from "@/lib/ledger/public-record";
+import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 
 /**
- * `/llms-full.txt` — Extended Football Matchup, Props, Parlays & DFS Reference
+ * `/llms-full.txt` -- Extended Multi-Sport +EV Scanner, NFL Sniper & DraftKings DFS Reference
  */
 export async function GET() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://galaxysportsedge.com";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.galaxysportsedge.com";
+  const activeSlate = getActiveSlateMeta();
 
-  const body = `# Galaxy Sports Edge (GSE) — Complete NFL Matchup, Props, Parlays & DFS Reference (${siteUrl})
+  const body = `# Galaxy Sports Edge (GSE) -- Complete +EV Scanner, NFL Sniper & DraftKings DFS Reference (${siteUrl})
 
 ## 1. Overview
-Galaxy Sports Edge (${siteUrl}) provides plain-English, film-backed NFL analysis across:
-- **NFL Game Picks:** Against the spread (ATS), game totals, team totals, and moneyline value spots.
-- **360-Degree NFL Player Props:** Quarter and half props, quarterback passing and rushing, running back carries and receiving, wide receiver and tight end target shares, kicking props, defensive sacks and tackles, and touchdown scorers.
-- **DraftKings & FanDuel NFL DFS:** Showdown captain-mode lineups, main-slate cash-game cores, and correlated tournament stacks.
-- **Correlated Same-Game Parlays (SGPs):** Multi-leg tickets built around connected on-field game scripts rather than disconnected box-score guesses.
+Galaxy Sports Edge (${siteUrl}) provides plain-English sports market analytics and edge software across:
+- **Multi-Sport Soft-Book +EV Scanner (/ev):** Real-time PrizePicks & Underdog edge comparison against sharp two-sided consensus across NFL, NBA, NHL, and CFB.
+- **NFL Sniper Picks (/picks · ${activeSlate.slateLabel}):** Strictly capped at 3-8 official plays per week (max 1 per game) with XX/100 conviction ratings and free pass discipline notes.
+- **DraftKings NFL DFS (/fantasy/dfs):** Showdown captain-mode lineups, main-slate cash-game cores, and correlated tournament stacks.
 
 Official Settled Record (recomputed from the settlement database): **${PUBLIC_RECORD_LINE}**
 Calibration law: ${PUBLIC_RECORD_POLICY}
 Superseded snapshot: ${SUPERSEDED_RECORD_NOTE}
 
-## 2. Our 5-Step Football Breakdown Process (GSE & GSI)
-1. **Step 1 — Active 32-Team Roster, Beat-Writer & GSI Sports Medicine Verification:**
-   - Confirms active starting quarterbacks, offensive line availability, injured reserve and mid-week practice-report participation across all 32 NFL beat desks, and vacated target/carry shares before grading any market.
-   - **Galaxy Sports Institute (GSI) Sports Medicine & Biomechanics:** Evaluates position-specific return-to-play degradation curves across high-ankle syndesmotic sprains, hamstring sprint-speed caps and re-injury risk, turf toe push-off loss, quarterback rib/shoulder velocity changes, concussion return protocols, and short-week trench recovery deficits.
-2. **Step 2 — Coaching Trees, Tendencies & Film Charting:**
-   - Evaluates head coach, offensive coordinator, and defensive coordinator play-calling trees, pass rate over expectation, neutral pace, motion at the snap, personnel groupings (11, 12, 21), blitz and stunt tendencies, and two-high vs single-high coverage shells.
-3. **Step 3 — Offensive & Defensive Line Trench Matchups:**
-   - Measures pocket protection time, weakest-link offensive line pressure leaks, edge rush win rates, interior run-blocking displacement, and fourth-quarter defensive front fatigue.
-4. **Step 4 — Situational, Officiating & Weather Context:**
-   - Accounts for Thursday Night short rest, cross-country travel, altitude, referee crew penalty tendencies, outdoor wind and precipitation effects on kicking and deep passing, and late-game clock scripts.
-5. **Step 5 — Two-Sided De-Vigged Line Comparison & Pass Discipline:**
-   - Compares our fair football price against live de-vigged sportsbook odds. Confidence is always displayed as XX/100 (never as a raw percentage), and any market without clear line value is marked PASS · NO BET.
+## 2. Our 5-Step Verification Process
+1. **Step 1 - Active 32-Team Roster & Injury Verification:** Confirms active starters and pre-kickoff inactive designations before pricing any market.
+2. **Step 2 - Coaching Tendencies & Trench Matchups:** Evaluates play-calling tendencies, pass rate over expectation, neutral pace, protection rates, and coverage shells.
+3. **Step 3 - Sequential Form & Uncertainty Bounds:** Tracks weekly form shifts with conservative credible intervals; uncertain spots default to PASS.
+4. **Step 4 - Divergence Audit vs Sharp Consensus:** Any projection deviating too sharply from sharp market consensus is quarantined for manual/injury audit.
+5. **Step 5 - Sniper Cap & Pass Discipline:** Conviction is displayed as XX/100 (never raw %), and markets without verified value are marked PASS - NO BET.
 
 ## 3. Primary Links
-- Live Verified Board: ${siteUrl}/board
-- Football Packages & Storefront: ${siteUrl}/packages
-- Calibration & Settled Record: ${siteUrl}/calibration
-- DraftKings & FanDuel DFS Hub: ${siteUrl}/fantasy/dfs
-- Film & Matchup Research Notes: ${siteUrl}/research
+- Live Multi-Sport +EV Scanner: ${siteUrl}/ev
+- NFL Sniper Picks & Pass Notes: ${siteUrl}/picks
+- Verified Settlement Ledger: ${siteUrl}/record
+- Pricing & Whop Checkout: ${siteUrl}/pricing
+- DraftKings DFS Hub: ${siteUrl}/fantasy/dfs
 - Summary Guide: ${siteUrl}/llms.txt
 `;
 

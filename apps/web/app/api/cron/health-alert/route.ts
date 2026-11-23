@@ -20,6 +20,9 @@
 
 import { NextResponse } from "next/server";
 import { cronAuthError } from "@/lib/cron/authorize";
+import { isNeonSleepWindow, neonSleepSkipResponse } from "@/lib/cron/neon-sleep-window";
+import { probePregameCadenceObservation } from "@/lib/autonomy/pregame-cadence-probe";
+import { probeStorefrontAndCloudHealth } from "@/lib/autonomy/storefront-and-cloud-probe";
 import { computeLiveCapabilityProbes } from "@/lib/health/live-capability-probes";
 import {
   classifyHealthAlertSnapshot,
@@ -125,6 +128,11 @@ export async function GET(request: Request): Promise<NextResponse> {
   const denied = cronAuthError(request);
   if (denied) return denied;
 
+  const url = new URL(request.url);
+  if (isNeonSleepWindow(new Date(), url.searchParams.get("force"))) {
+    return neonSleepSkipResponse("health-alert");
+  }
+
   const started = Date.now();
   const probes = await computeLiveCapabilityProbes();
   // Post-publish calibration drift marker (durable, read-only here). The loader
@@ -191,6 +199,20 @@ export async function GET(request: Request): Promise<NextResponse> {
       /* probe already covers unavailable */
     }
 
+    let openPicks: number | null = null;
+    let canonicalSettled: number | null = null;
+    try {
+      const [openCount, settledCount] = await Promise.all([
+        db.pick.count({ where: { result: "PENDING", isPublished: true } }),
+        db.pick.count({ where: { isBootstrap: false, result: { in: ["WIN", "LOSS", "PUSH"] } } }),
+      ]);
+      openPicks = openCount;
+      canonicalSettled = settledCount;
+    } catch {
+      /* keep null when DB is stubbed or unavailable */
+    }
+    const liveBoardEnabled = envFlag("LIVE_BOARD");
+
     autonomy = planAutonomyCycle({
       observedAt: new Date().toISOString(),
       deploymentSha,
@@ -205,15 +227,17 @@ export async function GET(request: Request): Promise<NextResponse> {
       stpAutoEligible: null,
       stpExceptions: null,
       burnDraining: null,
-      liveBoardEnabled: envFlag("LIVE_BOARD"),
+      liveBoardEnabled,
       publicPicksEnabled: envFlag("PUBLIC_PICKS_ENABLED"),
       performanceStatsEnabled: envFlag("PERFORMANCE_STATS_ENABLED"),
       publishLedgerEnabled: envFlag("PUBLISH_LEDGER"),
-      draftOnly: !envFlag("LIVE_BOARD"),
-      boardSuppressed: true, // health-alert does not load board; assume conservative
-      openPicks: null,
-      canonicalSettled: null,
+      draftOnly: !liveBoardEnabled,
+      boardSuppressed: !liveBoardEnabled || (openPicks ?? 0) === 0,
+      openPicks,
+      canonicalSettled,
       minSettledForLearning: gates.minSettledPicksForLearning ?? 100,
+      pregameCadence: probePregameCadenceObservation(),
+      storefrontAndCloud: probeStorefrontAndCloudHealth(),
     });
   } catch (err) {
     console.warn(

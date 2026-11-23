@@ -1,12 +1,175 @@
 /**
- * Single Source of Truth for the active storefront NFL slate metadata.
+ * Single Source of Truth for the auto-rotating 2026 NFL slate calendar.
  *
- * Keeps /packages, RedlineWorld, and storefront metadata synchronized with the
- * active Week 11 slate without hardcoding retired Week 9 / Week 10 labels.
+ * Automatically transitions week-by-week from Week 11 MNF -> Week 12 Thanksgiving
+ * -> Week 12 Sunday -> Weeks 13-18 -> NFL Playoffs without manual code edits.
  */
 
-import { WEEK8_GAME_DAY_CATALOG_METADATA } from "@/lib/packages/catalog";
-import { WEEK11_VERIFIED_SLATE, type PackWindowSlot } from "@/lib/packages/two-door-offers";
+import type { PackWindowSlot } from "@/lib/packages/two-door-offers";
+
+export interface ScheduledSlateWindow {
+  readonly season: number;
+  readonly week: number;
+  readonly slateKey: string;
+  readonly slateLabel: string;
+  readonly primetimeLabel: string;
+  readonly tnfMatchup: string;
+  readonly tnfKickoffIso: string;
+  readonly sundayMainDateLabel: string;
+  readonly mnfMatchup: string;
+  readonly mnfCutoffIso: string;
+  readonly matchupsSummary: string;
+  readonly startsAtIso: string;
+  readonly endsAtIso: string;
+}
+
+export const NFL_2026_SCHEDULE_WINDOWS: readonly ScheduledSlateWindow[] = [
+  {
+    season: 2026,
+    week: 11,
+    slateKey: "week-11-mnf",
+    slateLabel: "Week 11",
+    primetimeLabel: "MNF CIN @ WAS",
+    tnfMatchup: "IND @ HOU",
+    tnfKickoffIso: "2026-11-20T01:15:00Z",
+    sundayMainDateLabel: "Sun Nov 22",
+    mnfMatchup: "CIN @ WAS",
+    mnfCutoffIso: "2026-11-24T04:30:00Z",
+    matchupsSummary: "MNF CIN @ WAS · Up Next: Week 12 Thanksgiving 5-Game Slate",
+    startsAtIso: "2026-11-18T00:00:00Z",
+    endsAtIso: "2026-11-24T04:30:00Z",
+  },
+  {
+    season: 2026,
+    week: 12,
+    slateKey: "week-12-thanksgiving",
+    slateLabel: "Week 12 Thanksgiving",
+    primetimeLabel: "Thanksgiving 5-Game Holiday Slate",
+    tnfMatchup: "CHI @ DET · PHI @ DAL · KC @ BUF",
+    tnfKickoffIso: "2026-11-26T17:30:00Z",
+    sundayMainDateLabel: "Thu Nov 26 - Sun Nov 29",
+    mnfMatchup: "Week 12 MNF",
+    mnfCutoffIso: "2026-12-01T04:30:00Z",
+    matchupsSummary: "GB @ LAR · CHI @ DET · PHI @ DAL · KC @ BUF · DEN @ PIT",
+    startsAtIso: "2026-11-24T04:30:00Z",
+    endsAtIso: "2026-12-01T04:30:00Z",
+  },
+  {
+    season: 2026,
+    week: 13,
+    slateKey: "week-13",
+    slateLabel: "Week 13",
+    primetimeLabel: "Week 13 Primetime + Sunday Main",
+    tnfMatchup: "Week 13 TNF",
+    tnfKickoffIso: "2026-12-04T01:15:00Z",
+    sundayMainDateLabel: "Sun Dec 6",
+    mnfMatchup: "Week 13 MNF",
+    mnfCutoffIso: "2026-12-08T04:30:00Z",
+    matchupsSummary: "Week 13 Full NFL Card + Live +EV Props & Pick'em Edges",
+    startsAtIso: "2026-12-01T04:30:00Z",
+    endsAtIso: "2026-12-08T04:30:00Z",
+  },
+  {
+    season: 2026,
+    week: 14,
+    slateKey: "week-14",
+    slateLabel: "Week 14",
+    primetimeLabel: "Week 14 Primetime + Sunday Main",
+    tnfMatchup: "Week 14 TNF",
+    tnfKickoffIso: "2026-12-11T01:15:00Z",
+    sundayMainDateLabel: "Sun Dec 13",
+    mnfMatchup: "Week 14 MNF",
+    mnfCutoffIso: "2026-12-15T04:30:00Z",
+    matchupsSummary: "Week 14 Full NFL Card + Live +EV Props & Pick'em Edges",
+    startsAtIso: "2026-12-08T04:30:00Z",
+    endsAtIso: "2026-12-15T04:30:00Z",
+  },
+  {
+    season: 2026,
+    week: 15,
+    slateKey: "week-15",
+    slateLabel: "Week 15",
+    primetimeLabel: "Week 15 Primetime + Sunday Main",
+    tnfMatchup: "Week 15 TNF",
+    tnfKickoffIso: "2026-12-18T01:15:00Z",
+    sundayMainDateLabel: "Sun Dec 20",
+    mnfMatchup: "Week 15 MNF",
+    mnfCutoffIso: "2026-12-22T04:30:00Z",
+    matchupsSummary: "Week 15 Full NFL Card + Live +EV Props & Pick'em Edges",
+    startsAtIso: "2026-12-15T04:30:00Z",
+    endsAtIso: "2026-12-22T04:30:00Z",
+  },
+  {
+    season: 2026,
+    week: 16,
+    slateKey: "week-16",
+    slateLabel: "Week 16",
+    primetimeLabel: "Week 16 Holiday + Sunday Main",
+    tnfMatchup: "Week 16 TNF",
+    tnfKickoffIso: "2026-12-25T01:15:00Z",
+    sundayMainDateLabel: "Sun Dec 27",
+    mnfMatchup: "Week 16 MNF",
+    mnfCutoffIso: "2026-12-29T04:30:00Z",
+    matchupsSummary: "Week 16 Playoff Push Slate + Live +EV Props & DK DFS",
+    startsAtIso: "2026-12-22T04:30:00Z",
+    endsAtIso: "2026-12-29T04:30:00Z",
+  },
+  {
+    season: 2026,
+    week: 17,
+    slateKey: "week-17",
+    slateLabel: "Week 17",
+    primetimeLabel: "Week 17 Clincher Slate",
+    tnfMatchup: "Week 17 TNF",
+    tnfKickoffIso: "2027-01-01T01:15:00Z",
+    sundayMainDateLabel: "Sun Jan 3",
+    mnfMatchup: "Week 17 MNF",
+    mnfCutoffIso: "2027-01-05T04:30:00Z",
+    matchupsSummary: "Week 17 NFL Playoff Clinchers + Multi-Sport +EV Board",
+    startsAtIso: "2026-12-29T04:30:00Z",
+    endsAtIso: "2027-01-05T04:30:00Z",
+  },
+  {
+    season: 2026,
+    week: 18,
+    slateKey: "week-18",
+    slateLabel: "Week 18",
+    primetimeLabel: "Week 18 Finale + Incentive Slate",
+    tnfMatchup: "Week 18 Sat",
+    tnfKickoffIso: "2027-01-09T21:30:00Z",
+    sundayMainDateLabel: "Sun Jan 10",
+    mnfMatchup: "Season Finale",
+    mnfCutoffIso: "2027-01-12T04:30:00Z",
+    matchupsSummary: "Week 18 Seeding & Contract Incentives Slate",
+    startsAtIso: "2027-01-05T04:30:00Z",
+    endsAtIso: "2027-01-12T04:30:00Z",
+  },
+  {
+    season: 2026,
+    week: 19,
+    slateKey: "postseason",
+    slateLabel: "NFL Playoffs",
+    primetimeLabel: "NFL Postseason Slate",
+    tnfMatchup: "Playoff Opener",
+    tnfKickoffIso: "2027-01-16T21:30:00Z",
+    sundayMainDateLabel: "Jan - Feb 2027",
+    mnfMatchup: "Super Bowl LXI",
+    mnfCutoffIso: "2027-02-15T06:00:00Z",
+    matchupsSummary: "NFL Playoffs + Daily Multi-Sport NBA/NHL/CFB +EV Scanner",
+    startsAtIso: "2027-01-12T04:30:00Z",
+    endsAtIso: "2027-06-01T00:00:00Z",
+  },
+];
+
+export function resolveActiveNflSlate(now: Date = new Date()): ScheduledSlateWindow {
+  const ms = now.getTime();
+  for (const w of NFL_2026_SCHEDULE_WINDOWS) {
+    if (ms < Date.parse(w.endsAtIso)) {
+      return w;
+    }
+  }
+  return NFL_2026_SCHEDULE_WINDOWS[NFL_2026_SCHEDULE_WINDOWS.length - 1]!;
+}
 
 export interface ActiveSlateMeta {
   readonly season: number;
@@ -22,51 +185,38 @@ export interface ActiveSlateMeta {
   readonly matchupsSummary: string;
 }
 
-/**
- * Week 11 Sunday main-window date label. Verified 2026 schedule: TNF Thu Nov 19
- * (IND @ HOU) -> Sunday Nov 22 -> MNF Mon Nov 23 (CIN @ WSH). Matches the
- * SUN_* cutoffs in isPackWindowOpen below.
- */
-const SUNDAY_MAIN_DATE_LABEL = "Sun Nov 22";
+export function getActiveSlateMeta(now: Date = new Date()): ActiveSlateMeta {
+  const active = resolveActiveNflSlate(now);
+  return {
+    season: active.season,
+    week: active.week,
+    slateLabel: active.slateLabel,
+    headerLabel: `Galaxy Sports Edge - ${active.slateLabel} - Live Market +EV & Sniper Desk`,
+    deskEyebrow: `GALAXY SPORTS EDGE · ${active.slateLabel.toUpperCase()} DESK`,
+    tnfMatchup: active.tnfMatchup,
+    tnfKickoffIso: active.tnfKickoffIso,
+    sundayMainDateLabel: active.sundayMainDateLabel,
+    mnfMatchup: active.mnfMatchup,
+    slateWindowLabel: `${active.slateLabel}: ${active.matchupsSummary}`,
+    matchupsSummary: active.matchupsSummary,
+  };
+}
+
+export const ACTIVE_SLATE_META: ActiveSlateMeta = getActiveSlateMeta();
 
 /**
- * MNF matchup is DERIVED from the verified slate's games array — never a second
- * hardcoded matchup literal that can drift from the schedule (the waves-1-4
- * rewrite referenced a phantom WEEK11_VERIFIED_SLATE.mnfMatchup field).
- */
-const MNF_GAME = WEEK11_VERIFIED_SLATE.games.find((g) => g.window === "MNF");
-
-export const ACTIVE_SLATE_META: ActiveSlateMeta = {
-  season: WEEK11_VERIFIED_SLATE.season,
-  week: WEEK11_VERIFIED_SLATE.week,
-  slateLabel: `Week ${WEEK11_VERIFIED_SLATE.week}`,
-  headerLabel: `Galaxy Sports Edge - Week ${WEEK11_VERIFIED_SLATE.week} - Storefront`,
-  deskEyebrow: `REDZONE · WEEK ${WEEK11_VERIFIED_SLATE.week} NFL DESK`,
-  tnfMatchup: WEEK11_VERIFIED_SLATE.tnfMatchup,
-  tnfKickoffIso: "2026-11-20T01:15:00Z",
-  sundayMainDateLabel: SUNDAY_MAIN_DATE_LABEL,
-  mnfMatchup: MNF_GAME?.matchup ?? "TBD",
-  slateWindowLabel: WEEK8_GAME_DAY_CATALOG_METADATA.slateWindowLabel,
-  matchupsSummary: "IND @ HOU · TEN @ DAL · TB @ DET · PIT @ PHI · MIN @ SF · CIN @ WSH",
-};
-
-/**
- * Computes whether a package window slot is still open for kickoff at `now`.
- * Keeps weekly and weekend passes open through the Monday Night Football window.
+ * Computes whether a package window slot is still open at `now`.
+ * Keeps active weekly/weekend passes open through the active slate's MNF cutoff.
  */
 export function isPackWindowOpen(windowSlot: PackWindowSlot | string, now: Date = new Date()): boolean {
-  const cutoffsMs: Record<string, number> = {
-    TNF: Date.parse("2026-11-20T01:20:00Z"),
-    SUN_EARLY: Date.parse("2026-11-22T18:00:00Z"),
-    SUN_MAIN: Date.parse("2026-11-22T18:00:00Z"),
-    SUN_LATE: Date.parse("2026-11-22T21:25:00Z"),
-    SNF: Date.parse("2026-11-23T01:20:00Z"),
-    MNF: Date.parse("2026-11-24T01:15:00Z"),
-    WEEKEND_PASS: Date.parse("2026-11-24T01:15:00Z"),
-    WEEKLY_PASS: Date.parse("2026-11-24T01:15:00Z"),
-    THANKSGIVING_SLATE: Date.parse("2026-11-27T01:20:00Z"),
-  };
-  const cutoff = cutoffsMs[windowSlot];
-  if (!cutoff || !Number.isFinite(cutoff)) return true;
-  return now.getTime() < cutoff;
+  const active = resolveActiveNflSlate(now);
+  const cutoffMs = Date.parse(active.mnfCutoffIso);
+  if (windowSlot === "TNF" && active.week === 11) {
+    return now.getTime() < Date.parse(active.tnfKickoffIso);
+  }
+  if (windowSlot === "THANKSGIVING_SLATE") {
+    return now.getTime() < Date.parse("2026-11-28T05:00:00Z");
+  }
+  if (!Number.isFinite(cutoffMs)) return true;
+  return now.getTime() < cutoffMs;
 }

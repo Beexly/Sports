@@ -1,0 +1,59 @@
+from __future__ import annotations
+
+from pathlib import Path
+from scripts.ops.gse_sniper_card import (
+    SniperCandidate,
+    build_sniper_card,
+    evaluate_sniper_candidate,
+)
+
+
+def test_sniper5_quarantines_banned_markets_juiced_ml_outlier_edges_and_uncatalyzed_unders(tmp_path: Path):
+    banned_cases = [
+        SniperCandidate("g1", "DAL@KC", "1Q Spread", "KC -1.5", -110, 0.58, 0.54, 0.62, 0.50),
+        SniperCandidate("g2", "DAL@KC", "Same Game Parlay", "KC + Over", +140, 0.55, 0.48, 0.61, 0.42),
+        SniperCandidate("g3", "DAL@KC", "Moneyline", "KC ML", -240, 0.76, 0.72, 0.80, 0.68),
+        SniperCandidate("g4", "DAL@KC", "Passing Yards", "Patrick Mahomes Over 275.5", -110, 0.60, 0.55, 0.65, 0.50),
+        SniperCandidate("g5", "DAL@KC", "FG Made", "Aubrey Over 1.5", +105, 0.57, 0.52, 0.62, 0.48),
+        SniperCandidate("g6", "DAL@KC", "Total Points", "UNDER 49.5", -110, 0.59, 0.55, 0.63, 0.50, catalyzed_under=False),
+        # Suspicious >12% claimed edge spike trap
+        SniperCandidate("g7", "DAL@KC", "Spread", "KC -3.5", -110, 0.68, 0.61, 0.74, 0.50),
+        # Fails DropConnect lower-bound 90% CI gate (mean=0.55 but low_90=0.49 < 0.5388)
+        SniperCandidate("g8", "DAL@KC", "Spread", "KC -3.5", -110, 0.55, 0.49, 0.61, 0.50),
+        # Stale roster feed
+        SniperCandidate("g9", "DAL@KC", "Spread", "KC -3.5", -110, 0.59, 0.55, 0.63, 0.50, roster_fresh_verified=False),
+    ]
+    for cand in banned_cases:
+        res = evaluate_sniper_candidate(cand)
+        assert res["approved"] is False, f"Expected quarantine for {cand}"
+
+    good = SniperCandidate("g10", "DET@GB", "Spread", "DET -2.5", -110, 0.59, 0.55, 0.63, 0.50)
+    assert evaluate_sniper_candidate(good)["approved"] is True
+
+    # Walk-forward unverified locks card into PASS_WALKFORWARD_PENDING with zero leaked plays
+    out = tmp_path / "active_sniper_card.json"
+    locked = build_sniper_card(
+        candidates=[good],
+        walkforward_verified=False,
+        walkforward_summary={"record": "0-0-0"},
+        output_path=out,
+    )
+    assert locked["status"] == "PASS_WALKFORWARD_PENDING"
+    assert locked["unlocked"] is False
+    assert locked["plays"] == []
+
+    # Walk-forward verified caps at max_weekly_plays=8 and 1/game
+    many = [
+        SniperCandidate(f"game_{i//2}", "A@B", "Spread", f"Team {i}", -110, 0.59, 0.54 + 0.002 * i, 0.63, 0.50)
+        for i in range(20)
+    ]
+    active = build_sniper_card(
+        candidates=many,
+        walkforward_verified=True,
+        walkforward_summary={"record": "22-14-0", "roi": 0.14},
+        output_path=out,
+    )
+    assert active["status"] == "ACTIVE"
+    assert active["unlocked"] is True
+    assert len(active["plays"]) == 8
+    assert len({p["game_id"] for p in active["plays"]}) == 8

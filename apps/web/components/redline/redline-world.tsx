@@ -45,27 +45,24 @@ const LEDGER_LINE = `${LEDGER.verifiedRecord} (${LEDGER.verifiedUnits} - see /re
 const SLATE_WINDOW_LINE = `${ACTIVE_SLATE_META.slateLabel.toUpperCase()} · ${ACTIVE_SLATE_META.matchupsSummary}`;
 
 const SEALED_MAIN_CALLS = [
-  { matchup: "IND @ HOU", selection: "[SEALED - MEMBER ACCESS] Week 11 TNF Game-Script & Totals Call", market: "TNF Primetime", conf: "84/100", freeTeaser: false },
-  { matchup: "TEN @ DAL", selection: "[SEALED - MEMBER ACCESS] Week 11 Sunday Main Slate Spread Call", market: "Spread", conf: "85/100", freeTeaser: false },
-  { matchup: "TB @ DET", selection: "[SEALED - MEMBER ACCESS] Ford Field Indoor Tempo Total Call", market: "Total", conf: "83/100", freeTeaser: false },
-  { matchup: "PIT @ PHI", selection: "[SEALED - MEMBER ACCESS] Week 11 Afternoon Trench Matchup Call", market: "Spread", conf: "81/100", freeTeaser: false },
-  { matchup: "MIN @ SF", selection: "[SEALED - MEMBER ACCESS] Sunday Night Football Primetime Main Line", market: "SNF Card", conf: "82/100", freeTeaser: false },
-  { matchup: "CIN @ WSH", selection: "[SEALED - MEMBER ACCESS] Monday Night Football Sealed Card", market: "MNF Card", conf: "80/100", freeTeaser: false },
+  { matchup: "GB @ LAR", selection: "[SEALED - MEMBER ACCESS] Active Slate Spread & Totals Review", market: "Thanksgiving", conf: "82/100", freeTeaser: false },
+  { matchup: "CHI @ DET", selection: "[SEALED - MEMBER ACCESS] Active Slate Trench & Pace Read", market: "Total", conf: "80/100", freeTeaser: false },
+  { matchup: "PHI @ DAL", selection: "[SEALED - MEMBER ACCESS] Active Slate Division Matchup Read", market: "Spread", conf: "81/100", freeTeaser: false },
+  { matchup: "KC @ BUF", selection: "[SEALED - MEMBER ACCESS] Active Slate Primetime Read", market: "Main Line", conf: "82/100", freeTeaser: false },
+  { matchup: "DEN @ PIT", selection: "[SEALED - MEMBER ACCESS] Active Slate Trench Protection Read", market: "Total", conf: "79/100", freeTeaser: false },
 ] as const;
 
 const SEALED_PROPS = [
-  { matchup: "IND @ HOU", player: "Week 11 TNF Prop #1 (QB Pass Attempts / Passing Yards)", prop: "[SEALED - MEMBER ACCESS]", conf: "84/100", freeTeaser: false },
-  { matchup: "IND @ HOU", player: "Week 11 TNF Prop #2 (WR1 Target-Share Receptions)", prop: "[SEALED - MEMBER ACCESS]", conf: "82/100", freeTeaser: false },
-  { matchup: "TEN @ DAL", player: "Week 11 Sunday Main Slate Prop #3 (TEN/DAL)", prop: "[SEALED - MEMBER ACCESS]", conf: "85/100", freeTeaser: false },
-  { matchup: "TB @ DET", player: "Week 11 Sunday Main Slate Prop #4 (TB/DET)", prop: "[SEALED - MEMBER ACCESS]", conf: "84/100", freeTeaser: false },
-  { matchup: "MIN @ SF", player: "Week 11 Sunday Night Football Prop #5 (MIN/SF)", prop: "[SEALED - MEMBER ACCESS]", conf: "82/100", freeTeaser: false },
-  { matchup: "CIN @ WSH", player: "Week 11 Monday Night Football Prop #6 (CIN/WSH)", prop: "[SEALED - MEMBER ACCESS]", conf: "81/100", freeTeaser: false },
+  { matchup: "GB @ LAR", player: "Active Slate Prop #1 (Workhorse Rush Volume)", prop: "[SEALED - MEMBER ACCESS]", conf: "81/100", freeTeaser: false },
+  { matchup: "CHI @ DET", player: "Active Slate Prop #2 (Primary WR Target Share)", prop: "[SEALED - MEMBER ACCESS]", conf: "80/100", freeTeaser: false },
+  { matchup: "PHI @ DAL", player: "Active Slate Prop #3 (QB Completion Rate)", prop: "[SEALED - MEMBER ACCESS]", conf: "79/100", freeTeaser: false },
+  { matchup: "KC @ BUF", player: "Active Slate Prop #4 (TE Red-Zone Targets)", prop: "[SEALED - MEMBER ACCESS]", conf: "82/100", freeTeaser: false },
+  { matchup: "DEN @ PIT", player: "Active Slate Prop #5 (QB Interception Risk)", prop: "[SEALED - MEMBER ACCESS]", conf: "80/100", freeTeaser: false },
 ] as const;
 
 const SEALED_SGPS = [
-  { matchup: "IND @ HOU", legs: "[SEALED - MEMBER ACCESS · 3 CORRELATED LEGS REDACTED UNTIL UNLOCK]", odds: "Fair SEALED / Book +380" },
-  { matchup: "TB @ DET", legs: "[SEALED - MEMBER ACCESS · 3 CORRELATED LEGS REDACTED UNTIL UNLOCK]", odds: "Fair SEALED / Book +420" },
-  { matchup: "CIN @ WSH", legs: "[SEALED - MEMBER ACCESS · 3 CORRELATED LEGS REDACTED UNTIL UNLOCK]", odds: "Fair SEALED / Book +450" },
+  { matchup: "Thanksgiving", legs: "[SEALED - MEMBER ACCESS · PICK'EM +EV SLIP BUILDER ON /EV]", odds: "Member Portal" },
+  { matchup: "KC @ BUF", legs: "[SEALED - MEMBER ACCESS · CORRELATED GAME-SCRIPT VIEW]", odds: "Member Portal" },
 ] as const;
 
 const DFS_CORE_POOL = STAGE0_VERIFIED_DFS_CORE_POOL;
@@ -73,15 +70,15 @@ const DFS_CORE_POOL = STAGE0_VERIFIED_DFS_CORE_POOL;
 const WEEK11_FREE_GAME_ENVIRONMENT_ANALYTICS = [
   {
     metric: "Public Record & Pass Discipline",
-    breakdown: "Every graded play, loss, and pass is published on the public ledger at /record - checkout only opens when at least one official play clears all five checks.",
+    breakdown: "Every graded play, loss, and pass is published on /record - single-slate checkout opens only when plays clear all five Sniper checks.",
   },
   {
-    metric: "IND @ HOU (TNF · Reliant Stadium · Week 11)",
-    breakdown: "Indianapolis road tempo vs Houston pass-rush pressure rates, red-zone stall rates feeding field-goal volume, and late afternoon inactive monitoring.",
+    metric: "Live Multi-Sport +EV Scanner (/ev)",
+    breakdown: "Real-time PrizePicks & Underdog edge comparison against de-vigged sharp consensus across NFL, NBA, NHL, and CFB.",
   },
   {
-    metric: "TEN @ DAL & TB @ DET (Week 11 Sunday Main Slate)",
-    breakdown: "Indoor pace, early-down pass rates, offensive line protection splits, and red-zone goal-line carry concentration ahead of Sunday kickoff.",
+    metric: `${ACTIVE_SLATE_META.slateLabel} Trench & Pace Watch`,
+    breakdown: `Neutral snap pace, offensive line protection splits, and pre-kickoff injury tracking across ${ACTIVE_SLATE_META.matchupsSummary}.`,
   },
 ] as const;
 

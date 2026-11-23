@@ -69,18 +69,18 @@ export default async function DfsSuitePage() {
 
   return (
     <FantasyShell
-      eyebrow="Daily Fantasy Football · DraftKings & FanDuel Lineups"
+      eyebrow="Daily Fantasy Football · DraftKings Lineups"
       accent="cyan"
       projectionsBadge={false}
       title={
         <>
           NFL DFS Slate Portfolio:{" "}
           <span className="gse-editorial" style={{ fontSize: "1.08em" }}>
-            DraftKings ($50K) &amp; FanDuel ($60K) Cash &amp; GPP Lineups.
+            DraftKings ($50K) Cash &amp; GPP Lineups.
           </span>
         </>
       }
-      intro="Built from film study, offensive and defensive line matchups, verified active rosters, and how each game script actually plays out on the field before comparing against DraftKings and FanDuel salaries."
+      intro="Built from film study, offensive and defensive line matchups, verified active rosters, and how each game script actually plays out on the field before comparing against DraftKings salaries."
       note={note}
       wide
     >
@@ -98,7 +98,7 @@ export default async function DfsSuitePage() {
             How We Break Down the Slate for Cash Games &amp; Tournaments
           </h2>
           <p className="mt-2 max-w-4xl text-sm leading-6 text-ion-1">
-            Every week we grade how coordinators called the previous game, how injuries change the offensive line and target tree, and which matchups set up for back-and-forth scoring before comparing against DraftKings and FanDuel salaries.
+            Every week we grade how coordinators called the previous game, how injuries change the offensive line and target tree, and which matchups set up for back-and-forth scoring before comparing against DraftKings salaries.
           </p>
         </div>
 

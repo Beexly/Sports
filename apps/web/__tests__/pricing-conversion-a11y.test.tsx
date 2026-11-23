@@ -120,30 +120,31 @@ describe("/pricing plan-card feature lists  -  included vs excluded is in the a1
   });
 });
 describe("/pricing pack catalog  -  heading and link structure", () => {
-  it("renders every pack title as a level-3 heading", async () => {
+  it("renders every Single-Slate Two-Door pack title as a level-3 heading", async () => {
+    const { TWO_DOOR_PACK_OFFERS } = await import("@/lib/packages/two-door-offers");
     const { getAllByRole } = render(await PricingPage());
     const headings = getAllByRole("heading", { level: 3 });
-    expect(headings.length).toEqual(LIVE_PACKAGE_CATALOG.length);
+    expect(headings.length).toEqual(TWO_DOOR_PACK_OFFERS.length);
     expect(headings.map((h) => h.textContent)).toEqual(
-      LIVE_PACKAGE_CATALOG.map((p) => p.title),
+      TWO_DOOR_PACK_OFFERS.map((p) => p.title),
     );
   });
 
-  it("gives every pack an Open Pack CTA link to its /packages anchor", async () => {
+  it("exposes clear CTA links to /ev, /packages, /fantasy/dfs, and /record", async () => {
     const { getAllByRole } = render(await PricingPage());
     const links = getAllByRole("link");
-    for (const pkg of LIVE_PACKAGE_CATALOG) {
+    for (const target of ["/ev", "/packages", "/fantasy/dfs", "/record"]) {
       expect(
-        links.some((a) => a.getAttribute("href") === `/packages#${pkg.slug}`),
-        `no CTA to /packages#${pkg.slug}`,
+        links.some((a) => a.getAttribute("href") === target),
+        `missing CTA link to ${target}`,
       ).toBe(true);
     }
   });
 
-  it("preserves the heading hierarchy: h1 page, h2 catalog section, h3 packs", async () => {
+  it("preserves the heading hierarchy: h1 page, h2 Two-Door sections, h3 single-slate packs", async () => {
     const { getByRole, getAllByRole } = render(await PricingPage());
     expect(getByRole("heading", { level: 1 })).toBeInTheDocument();
-    expect(getByRole("heading", { level: 2 })).toBeInTheDocument();
+    expect(getAllByRole("heading", { level: 2 }).length).toBeGreaterThanOrEqual(2);
     expect(getAllByRole("heading", { level: 3 }).length).toBeGreaterThan(0);
   });
 });

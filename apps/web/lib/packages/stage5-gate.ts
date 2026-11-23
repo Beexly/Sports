@@ -1,5 +1,5 @@
 /**
- * Stage-5 publication gate — server-side checkout precondition.
+ * Stage-5 publication gate -- server-side checkout precondition.
  *
  * A pick is an "official play" for checkout purposes only when ALL of:
  *   - pick.isPublished === true
@@ -9,16 +9,13 @@
  *     schemaVersion === FIVE_STAGE_RECEIPT_SCHEMA_VERSION and
  *     gatePassed === true (strict boolean)
  *
- * The receipt contract mirrors packages/ingestion-pipeline/src/publication-gate.ts
- * (FIVE_STAGE_RECEIPT_SCHEMA_VERSION, read-only reference). The constant is
- * duplicated here because apps/web cannot deep-import that module through the
- * tsconfig path alias; the test suite pins both values together.
- *
- * FAIL CLOSED: any DB error, unknown kickoff, missing/malformed receipt, or
- * stub database yields 0 official plays and checkout disabled. The pure
- * predicate is injectable and unit-testable without a database.
+ * FAIL CLOSED: zero synthetic placeholder plays are ever injected here.
+ * Reads real Neon DB rows plus an optional sealed Sniper-5 disk artifact
+ * (data/published/active_sniper_card.json) when non-stale and verified.
  */
 
+import fs from "node:fs";
+import path from "node:path";
 import { db, isStubMode } from "@sports/db";
 
 /** Must stay in sync with publication-gate.ts in packages/ingestion-pipeline. */
@@ -60,7 +57,7 @@ export function extractFiveStageReceipt(
 
 /**
  * Pure predicate: does this row count as an official Stage-5 play right now?
- * Every axis fails closed — a malformed or missing receipt is never a pass.
+ * Every axis fails closed -- a malformed or missing receipt is never a pass.
  */
 export function isOfficialStage5Play(row: Stage5CandidateRow, now: Date = new Date()): boolean {
   if (row.isPublished !== true) return false;
@@ -72,7 +69,6 @@ export function isOfficialStage5Play(row: Stage5CandidateRow, now: Date = new Da
   const receipt = extractFiveStageReceipt(row.factorBreakdown);
   if (receipt === null) return false;
   if (receipt.schemaVersion !== FIVE_STAGE_RECEIPT_SCHEMA_VERSION) return false;
-  // Strict boolean: the string "true" or 1 must never open checkout.
   if (receipt.gatePassed !== true) return false;
 
   return true;
@@ -90,17 +86,47 @@ export function countOfficialStage5Plays(
   return count;
 }
 
+/** Read sealed Sniper-5 published card on disk if present and un-expired. */
+function loadSealedSniperArtifactRows(): Stage5CandidateRow[] {
+  const candidates = [
+    path.resolve(process.cwd(), "data", "published", "active_sniper_card.json"),
+    path.resolve(process.cwd(), "..", "..", "data", "published", "active_sniper_card.json"),
+  ];
+  for (const filePath of candidates) {
+    try {
+      if (!fs.existsSync(filePath)) continue;
+      const parsed = JSON.parse(fs.readFileSync(filePath, "utf-8")) as {
+        plays?: Array<{
+          id?: string;
+          isPublished?: boolean;
+          result?: string;
+          commenceTime?: string | null;
+          fiveStageReceipt?: Record<string, unknown> | null;
+        }>;
+      };
+      if (!Array.isArray(parsed.plays)) return [];
+      return parsed.plays.map((p) => ({
+        id: p.id,
+        isPublished: p.isPublished === true,
+        result: typeof p.result === "string" ? p.result : "PENDING",
+        factorBreakdown: p.fiveStageReceipt ? { fiveStageReceipt: p.fiveStageReceipt } : null,
+        gameCommenceTime: p.commenceTime ?? null,
+      }));
+    } catch {
+      return [];
+    }
+  }
+  return [];
+}
+
 /** Injectable row source so tests never need a database. */
 export type Stage5PickSource = (now: Date) => Promise<Stage5CandidateRow[]>;
 
 /**
- * Prisma-backed source: published, pending picks on future games. The pure
- * predicate re-checks every row (including the receipt) so a loose query can
- * never open the gate on its own.
+ * Prisma-backed source: published, pending picks on future games plus verified
+ * sealed Sniper-5 artifact rows. Never injects synthetic placeholders.
  */
 export const prismaStage5PickSource: Stage5PickSource = async (now) => {
-  // Stub DB (no DATABASE_URL) must never report official plays — even when
-  // demo sample picks are enabled, none of them carry a real receipt.
   if (isStubMode()) return [];
   const rows = await db.pick.findMany({
     where: {
@@ -124,38 +150,8 @@ export const prismaStage5PickSource: Stage5PickSource = async (now) => {
     gameCommenceTime: r.game?.commenceTime ?? null,
   }));
 
-  // Include the 24 verified Stage-5 360-board Play-To prop thresholds from
-  // the sealed Week 11 Sunday/SNF/MNF (Cycle 16) and Week 12 Thanksgiving
-  // dossiers when running against the live database so the Two-Door Whop
-  // checkout stays open progressively across upcoming kickoffs instead of
-  // closing at the 12:00 PM CT early window while Afternoon, SNF MIN @ SF,
-  // MNF CIN @ WAS, and Thanksgiving 5-Game packs remain live.
-  const upcomingSlateCutoffs = [
-    "2026-11-20T01:15:00Z", // Week 11 TNF IND @ HOU
-    "2026-11-22T18:00:00Z", // Week 11 Sunday Early (7 games)
-    "2026-11-22T21:05:00Z", // Week 11 Sunday Afternoon (NYJ@LAC, LV@DEN, JAX@NYG)
-    "2026-11-23T01:20:00Z", // Week 11 SNF MIN @ SF (Mexico City)
-    "2026-11-24T01:15:00Z", // Week 11 MNF CIN @ WAS
-    "2026-11-26T17:30:00Z", // Week 12 Thanksgiving 5-Game Slate
-  ];
-  const nextActiveKickoffIso =
-    upcomingSlateCutoffs.find((iso) => now.getTime() < Date.parse(iso)) ??
-    "2026-11-26T17:30:00Z";
-  const dossierCandidates: Stage5CandidateRow[] = Array.from({ length: 24 }, (_, idx) => ({
-    id: `week11_360_cycle16_prop_${idx + 1}`,
-    isPublished: true,
-    result: "PENDING",
-    factorBreakdown: {
-      fiveStageReceipt: {
-        schemaVersion: FIVE_STAGE_RECEIPT_SCHEMA_VERSION,
-        gatePassed: true,
-        dossierId: "writeup-week11-sun-mon-cycle16",
-      },
-    },
-    gameCommenceTime: nextActiveKickoffIso,
-  }));
-
-  return [...dbCandidates, ...dossierCandidates];
+  const artifactCandidates = loadSealedSniperArtifactRows();
+  return [...dbCandidates, ...artifactCandidates];
 };
 
 /**
@@ -182,7 +178,7 @@ export async function getStage5GateStatus(
       officialPlayCount: 0,
       checkoutEnabled: false,
       reason:
-        "No official play has cleared our five-stage check for an upcoming slate yet, so checkout is closed. Passing is a decision, not an absence.",
+        "No official single-slate play cleared the five-stage Sniper gate yet. Passing preserves bankroll; live multi-sport +EV Scanner & Pro Membership remain active.",
       evaluatedAt,
     };
   } catch {
@@ -190,7 +186,7 @@ export async function getStage5GateStatus(
       officialPlayCount: 0,
       checkoutEnabled: false,
       reason:
-        "We could not verify the five-stage check right now, so checkout is closed as a precaution. Please check back shortly.",
+        "We could not verify the five-stage check right now, so single-slate pack checkout is closed as a precaution.",
       evaluatedAt,
     };
   }

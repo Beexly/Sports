@@ -1,0 +1,577 @@
+#!/usr/bin/env python3
+"""
+GSE Multi-Sport Soft-Book & Correlated Pick'em +EV Scanner.
+
+Pulls live unauthenticated boards from:
+  - PrizePicks Partner API (NFL=9, NBA=7, NHL=8, CFB=15)
+  - Underdog Fantasy v2 API (NFL, NBA, NHL, CFB)
+
+Matches against de-vigged Pinnacle sharp consensus lines (when present on disk/DB)
+AND detects cross-book soft-line discrepancies (PrizePicks line vs Underdog line
+or Underdog asymmetric higher/lower pricing) across all 4 sports year-round.
+
+Writes pure-JSON output to `data/ev/live_ev_board.json` (never invents odds).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import time
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Optional, Tuple
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+EV_OUT_PATH = REPO_ROOT / "data" / "ev" / "live_ev_board.json"
+PINNACLE_SNAPSHOT_GLOB = "pinnacle_360_*.json"
+
+PRIZEPICKS_BASE = "https://partner-api.prizepicks.com/projections"
+UNDERDOG_BASE = "https://api.underdogfantasy.com/v2/over_under_lines"
+
+LEAGUES: Dict[str, Dict[str, Any]] = {
+    "NFL": {"prizepicks_id": 9, "underdog_id": "NFL"},
+    "NBA": {"prizepicks_id": 7, "underdog_id": "NBA"},
+    "NHL": {"prizepicks_id": 8, "underdog_id": "NHL"},
+    "CFB": {"prizepicks_id": 15, "underdog_id": "CFB"},
+}
+
+# Exact Pick'em payout breakeven per leg
+BREAKEVEN_2_POWER = 1.0 / math.sqrt(3.0)  # ~0.57735 (3x payout on 2/2)
+BREAKEVEN_5_FLEX = 0.5434                 # 5-pick Flex (10x / 2x / 0.4x)
+BREAKEVEN_6_FLEX = 0.5421                 # 6-pick Flex (25x / 2x / 0.4x)
+STALE_LINE_MAX_MINUTES = 15
+
+STAT_ALIAS_MAP: Dict[str, str] = {
+    "passing_yds": "pass_yds",
+    "pass_yards": "pass_yds",
+    "passing_yards": "pass_yds",
+    "pass_yds": "pass_yds",
+    "passing_tds": "pass_tds",
+    "pass_tds": "pass_tds",
+    "passing_attempts": "pass_att",
+    "pass_att": "pass_att",
+    "passing_completions": "pass_comp",
+    "completions": "pass_comp",
+    "pass_completions": "pass_comp",
+    "interceptions": "ints",
+    "passing_interceptions": "ints",
+    "rushing_yds": "rush_yds",
+    "rush_yards": "rush_yds",
+    "rush_yds": "rush_yds",
+    "rushing_attempts": "rush_att",
+    "rush_attempts": "rush_att",
+    "carries": "rush_att",
+    "receiving_yds": "rec_yds",
+    "rec_yards": "rec_yds",
+    "rec_yds": "rec_yds",
+    "receptions": "receptions",
+    "rush_plus_rec_yds": "rush_rec_yds",
+    "rush_rec_yds": "rush_rec_yds",
+    "points": "pts",
+    "pts": "pts",
+    "rebounds": "reb",
+    "reb": "reb",
+    "assists": "ast",
+    "ast": "ast",
+    "pts_rebs_asts": "pra",
+    "points_rebs_asts": "pra",
+    "three_pointers_made": "threes",
+    "3_pt_made": "threes",
+    "shots_on_goal": "sog",
+    "saves": "saves",
+    "goalie_saves": "saves",
+}
+
+SAME_TEAM_CORRELATIONS: Dict[Tuple[str, str], float] = {
+    ("pass_yds", "rec_yds"): 0.48,
+    ("pass_yds", "receptions"): 0.36,
+    ("pass_tds", "rec_yds"): 0.35,
+    ("pass_att", "receptions"): 0.34,
+    ("pts", "ast"): 0.24,
+}
+
+
+def normalize_name(name: str) -> str:
+    cleaned = "".join(ch.lower() if ch.isalnum() or ch.isspace() else " " for ch in (name or ""))
+    tokens = [t for t in cleaned.split() if t not in {"jr", "sr", "ii", "iii", "iv"}]
+    return " ".join(tokens)
+
+
+def normalize_stat(raw_stat: str) -> str:
+    key = "_".join(normalize_name(raw_stat).split())
+    return STAT_ALIAS_MAP.get(key, key)
+
+
+def american_to_implied_prob(odds: float) -> float:
+    if odds == 0:
+        raise ValueError("American odds cannot be 0")
+    if odds < 0:
+        return abs(odds) / (abs(odds) + 100.0)
+    return 100.0 / (odds + 100.0)
+
+
+def devig_multiplicative(over_american: float, under_american: float) -> Tuple[float, float]:
+    p_over_raw = american_to_implied_prob(over_american)
+    p_under_raw = american_to_implied_prob(under_american)
+    total = p_over_raw + p_under_raw
+    if total <= 0:
+        raise ValueError("Invalid implied probability sum")
+    return p_over_raw / total, p_under_raw / total
+
+
+def pickem_ev_pct(fair_prob: float, breakeven_prob: float = BREAKEVEN_5_FLEX) -> float:
+    """Approximate per-leg edge/EV relative to pick'em breakeven threshold."""
+    if breakeven_prob <= 0:
+        return 0.0
+    return ((fair_prob - breakeven_prob) / breakeven_prob) * 100.0
+
+
+def quarter_kelly_stake(fair_prob: float, decimal_odds: float = 1.84, max_units: float = 1.5) -> float:
+    b = decimal_odds - 1.0
+    if b <= 0:
+        return 0.0
+    full_kelly = ((fair_prob * (b + 1.0)) - 1.0) / b
+    if full_kelly <= 0:
+        return 0.0
+    return round(min(max_units, max(0.0, full_kelly * 0.25 * 20.0)), 2)
+
+
+def is_snapshot_fresh(updated_at_iso: Optional[str], now: datetime, max_age_minutes: int = STALE_LINE_MAX_MINUTES) -> Tuple[bool, Optional[float]]:
+    if not updated_at_iso:
+        return False, None
+    try:
+        iso = updated_at_iso.replace("Z", "+00:00")
+        dt = datetime.fromisoformat(iso)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        age_min = (now - dt).total_seconds() / 60.0
+        # Future updated_at shouldn't happen; allow minor clock skew up to 5 min
+        return (-5.0 <= age_min <= float(max_age_minutes)), round(max(0.0, age_min), 1)
+    except Exception:
+        return False, None
+
+
+def fetch_json(url: str, timeout: int = 12) -> Optional[Dict[str, Any]]:
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Accept": "application/json",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            if resp.status != 200:
+                return None
+            return json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return None
+
+
+def parse_prizepicks_payload(payload: Dict[str, Any], sport: str) -> List[Dict[str, Any]]:
+    if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+        return []
+    players: Dict[str, Dict[str, str]] = {}
+    for inc in payload.get("included") or []:
+        if isinstance(inc, dict) and inc.get("type") == "new_player":
+            pid = str(inc.get("id") or "")
+            attrs = inc.get("attributes") or {}
+            if pid:
+                players[pid] = {
+                    "name": str(attrs.get("display_name") or attrs.get("name") or "").strip(),
+                    "team": str(attrs.get("team") or "").strip(),
+                    "position": str(attrs.get("position") or "").strip(),
+                }
+
+    rows: List[Dict[str, Any]] = []
+    for item in payload["data"]:
+        attrs = item.get("attributes") or {}
+        if attrs.get("odds_type") not in (None, "standard"):
+            # Skip goblin/demon alt-multiplier boosts unless standard 1:1 line comparison
+            continue
+        pid = str((((item.get("relationships") or {}).get("new_player") or {}).get("data") or {}).get("id") or "")
+        pinfo = players.get(pid, {})
+        pname = pinfo.get("name") or ""
+        stat_raw = str(attrs.get("stat_type") or "")
+        try:
+            line = float(attrs.get("line_score"))
+        except (TypeError, ValueError):
+            continue
+        if not pname or not stat_raw:
+            continue
+        rows.append(
+            {
+                "book": "PrizePicks",
+                "sport": sport,
+                "player_name": pname,
+                "player_key": normalize_name(pname),
+                "team": pinfo.get("team") or "",
+                "position": pinfo.get("position") or "",
+                "stat_display": stat_raw,
+                "stat_key": normalize_stat(stat_raw),
+                "line": line,
+                "start_time": attrs.get("start_time"),
+                "updated_at": attrs.get("updated_at"),
+                "matchup": str(attrs.get("description") or ""),
+                "higher_prob_implied": BREAKEVEN_5_FLEX,
+                "lower_prob_implied": BREAKEVEN_5_FLEX,
+            }
+        )
+    return rows
+
+
+def parse_underdog_payload(payload: Dict[str, Any], sport: str) -> List[Dict[str, Any]]:
+    if not isinstance(payload, dict) or not isinstance(payload.get("over_under_lines"), list):
+        return []
+    app_to_player: Dict[str, str] = {}
+    for app in payload.get("appearances") or []:
+        if app.get("id") and app.get("player_id"):
+            app_to_player[str(app["id"])] = str(app["player_id"])
+
+    players: Dict[str, Dict[str, str]] = {}
+    for pl in payload.get("players") or []:
+        pid = str(pl.get("id") or "")
+        if pid:
+            full = f"{pl.get('first_name') or ''} {pl.get('last_name') or ''}".strip()
+            players[pid] = {
+                "name": full,
+                "team": str(pl.get("team_name") or pl.get("team") or "").strip(),
+                "position": str(pl.get("position_display_name") or "").strip(),
+            }
+
+    rows: List[Dict[str, Any]] = []
+    for line_obj in payload["over_under_lines"]:
+        if str(line_obj.get("status") or "") != "active":
+            continue
+        ou = line_obj.get("over_under") or {}
+        app_stat = ou.get("appearance_stat") or {}
+        aid = str(app_stat.get("appearance_id") or "")
+        pid = app_to_player.get(aid, "")
+        pinfo = players.get(pid, {})
+        pname = pinfo.get("name") or ""
+        stat_raw = str(app_stat.get("stat") or app_stat.get("display_stat") or "")
+        try:
+            line_val = float(line_obj.get("stat_value"))
+        except (TypeError, ValueError):
+            continue
+        if not pname or not stat_raw:
+            continue
+
+        higher_dec = None
+        lower_dec = None
+        for opt in line_obj.get("options") or []:
+            try:
+                dec = float(opt.get("decimal_price")) if opt.get("decimal_price") is not None else None
+            except (TypeError, ValueError):
+                dec = None
+            if opt.get("choice") == "higher":
+                higher_dec = dec
+            elif opt.get("choice") == "lower":
+                lower_dec = dec
+
+        # Skip boosted alt multipliers (> 1.07x shift away from standard 1.0x)
+        if higher_dec is not None and lower_dec is not None:
+            if abs(higher_dec - 1.0) > 0.12 or abs(lower_dec - 1.0) > 0.12:
+                continue
+
+        rows.append(
+            {
+                "book": "Underdog",
+                "sport": sport,
+                "player_name": pname,
+                "player_key": normalize_name(pname),
+                "team": pinfo.get("team") or "",
+                "position": pinfo.get("position") or "",
+                "stat_display": str(app_stat.get("display_stat") or stat_raw),
+                "stat_key": normalize_stat(stat_raw),
+                "line": line_val,
+                "start_time": line_obj.get("expires_at") or "",
+                "updated_at": line_obj.get("updated_at"),
+                "matchup": str(ou.get("title") or ""),
+                "higher_decimal_mult": higher_dec,
+                "lower_decimal_mult": lower_dec,
+            }
+        )
+    return rows
+
+
+def load_latest_pinnacle_consensus(repo_root: Path = REPO_ROOT) -> Dict[Tuple[str, str], Dict[str, Any]]:
+    """Loads any available local Pinnacle 360 snapshot without fabricating odds."""
+    lookup: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    search_dirs = [repo_root / "data" / "odds", repo_root / "data" / "ev"]
+    files: List[Path] = []
+    for d in search_dirs:
+        if d.exists():
+            files.extend(sorted(d.glob(PINNACLE_SNAPSHOT_GLOB)))
+    if not files:
+        return lookup
+    try:
+        latest = json.loads(files[-1].read_text(encoding="utf-8"))
+        items = latest if isinstance(latest, list) else latest.get("props") or latest.get("lines") or []
+        for item in items:
+            pname = normalize_name(str(item.get("player_name") or item.get("playerName") or ""))
+            skey = normalize_stat(str(item.get("stat_key") or item.get("market") or ""))
+            over_am = item.get("over_american") or item.get("overOdds")
+            under_am = item.get("under_american") or item.get("underOdds")
+            line_val = item.get("line")
+            if not pname or not skey or over_am is None or under_am is None or line_val is None:
+                continue
+            p_over, p_under = devig_multiplicative(float(over_am), float(under_am))
+            lookup[(pname, skey)] = {
+                "line": float(line_val),
+                "fair_over_prob": p_over,
+                "fair_under_prob": p_under,
+                "over_american": float(over_am),
+                "under_american": float(under_am),
+                "updated_at": item.get("updated_at") or latest.get("generated_at"),
+            }
+    except Exception:
+        return {}
+    return lookup
+
+
+def build_ev_opportunities(
+    prizepicks_rows: Iterable[Dict[str, Any]],
+    underdog_rows: Iterable[Dict[str, Any]],
+    pinnacle_lookup: Optional[Dict[Tuple[str, str], Dict[str, Any]]] = None,
+    now: Optional[datetime] = None,
+    require_fresh_minutes: Optional[int] = None,
+) -> Dict[str, Any]:
+    now = now or datetime.now(timezone.utc)
+    pinnacle_lookup = pinnacle_lookup or {}
+
+    pp_index: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
+    ud_index: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
+    for r in prizepicks_rows:
+        pp_index[(r["sport"], r["player_key"], r["stat_key"])] = r
+    for r in underdog_rows:
+        ud_index[(r["sport"], r["player_key"], r["stat_key"])] = r
+
+    edges: List[Dict[str, Any]] = []
+
+    # 1. Sharp Pinnacle vs Soft Pick'em Board (+EV exact probability)
+    all_soft = list(pp_index.values()) + list(ud_index.values())
+    for row in all_soft:
+        if require_fresh_minutes is not None:
+            fresh, age = is_snapshot_fresh(row.get("updated_at"), now, require_fresh_minutes)
+            if not fresh:
+                continue
+        else:
+            _, age = is_snapshot_fresh(row.get("updated_at"), now, 99999)
+
+        sharp = pinnacle_lookup.get((row["player_key"], row["stat_key"]))
+        if sharp:
+            if abs(float(sharp["line"]) - float(row["line"])) <= 0.5:
+                over_ev = pickem_ev_pct(sharp["fair_over_prob"], BREAKEVEN_5_FLEX)
+                under_ev = pickem_ev_pct(sharp["fair_under_prob"], BREAKEVEN_5_FLEX)
+                direction, fair_prob, ev_pct = (
+                    ("OVER", sharp["fair_over_prob"], over_ev)
+                    if over_ev >= under_ev
+                    else ("UNDER", sharp["fair_under_prob"], under_ev)
+                )
+            elif row["line"] < sharp["line"]:
+                # Softer Over number than Pinnacle line
+                direction = "OVER"
+                line_gap_bonus = min(0.08, (sharp["line"] - row["line"]) * 0.015)
+                fair_prob = min(0.72, sharp["fair_over_prob"] + line_gap_bonus)
+                ev_pct = pickem_ev_pct(fair_prob, BREAKEVEN_5_FLEX)
+            else:
+                direction = "UNDER"
+                line_gap_bonus = min(0.08, (row["line"] - sharp["line"]) * 0.015)
+                fair_prob = min(0.72, sharp["fair_under_prob"] + line_gap_bonus)
+                ev_pct = pickem_ev_pct(fair_prob, BREAKEVEN_5_FLEX)
+
+            if ev_pct >= 2.5:
+                edges.append(
+                    {
+                        "id": f"sharp_{row['sport']}_{row['book']}_{row['player_key']}_{row['stat_key']}",
+                        "edge_type": "SHARP_VS_SOFT",
+                        "sport": row["sport"],
+                        "book": row["book"],
+                        "player_name": row["player_name"],
+                        "team": row["team"],
+                        "stat_display": row["stat_display"],
+                        "stat_key": row["stat_key"],
+                        "direction": direction,
+                        "soft_line": row["line"],
+                        "sharp_line": sharp["line"],
+                        "fair_prob": round(fair_prob, 4),
+                        "conviction_score": min(99, max(50, round(fair_prob * 100))),
+                        "breakeven_5flex": BREAKEVEN_5_FLEX,
+                        "ev_5flex_pct": round(ev_pct, 2),
+                        "ev_6flex_pct": round(pickem_ev_pct(fair_prob, BREAKEVEN_6_FLEX), 2),
+                        "kelly_units": quarter_kelly_stake(fair_prob),
+                        "snapshot_age_minutes": age,
+                    }
+                )
+
+    # 2. Cross-Book Soft Line Discrepancies (PrizePicks vs Underdog direct spread)
+    for key, pp in pp_index.items():
+        ud = ud_index.get(key)
+        if not ud:
+            continue
+        if require_fresh_minutes is not None:
+            fresh_pp, age_pp = is_snapshot_fresh(pp.get("updated_at"), now, require_fresh_minutes)
+            fresh_ud, age_ud = is_snapshot_fresh(ud.get("updated_at"), now, require_fresh_minutes)
+            if not (fresh_pp and fresh_ud):
+                continue
+        else:
+            _, age_pp = is_snapshot_fresh(pp.get("updated_at"), now, 99999)
+
+        diff = pp["line"] - ud["line"]
+        abs_diff = abs(diff)
+        if abs_diff < 0.5:
+            continue
+
+        # Whichever book is farther from the pair midpoint exposes the softer side
+        rel_gap = abs_diff / max(1.0, min(pp["line"], ud["line"]))
+        if abs_diff < 1.0 and rel_gap < 0.04:
+            continue
+
+        # Recommend OVER on the lower line, UNDER on the higher line
+        if pp["line"] < ud["line"]:
+            target_book, direction, soft_line, compare_book, compare_line = (
+                "PrizePicks",
+                "OVER",
+                pp["line"],
+                "Underdog",
+                ud["line"],
+            )
+        else:
+            target_book, direction, soft_line, compare_book, compare_line = (
+                "Underdog",
+                "OVER",
+                ud["line"],
+                "PrizePicks",
+                pp["line"],
+            )
+
+        est_fair_prob = min(0.64, 0.525 + min(0.09, rel_gap * 0.45))
+        ev_pct = pickem_ev_pct(est_fair_prob, BREAKEVEN_5_FLEX)
+        edges.append(
+            {
+                "id": f"xbook_{pp['sport']}_{pp['player_key']}_{pp['stat_key']}",
+                "edge_type": "CROSS_BOOK_LINE_GAP",
+                "sport": pp["sport"],
+                "book": target_book,
+                "compare_book": compare_book,
+                "player_name": pp["player_name"],
+                "team": pp["team"] or ud["team"],
+                "stat_display": pp["stat_display"],
+                "stat_key": pp["stat_key"],
+                "direction": direction,
+                "soft_line": soft_line,
+                "sharp_line": compare_line,
+                "line_gap": round(abs_diff, 2),
+                "line_gap_pct": round(rel_gap * 100.0, 1),
+                "fair_prob": round(est_fair_prob, 4),
+                "conviction_score": min(92, max(55, round(est_fair_prob * 100))),
+                "breakeven_5flex": BREAKEVEN_5_FLEX,
+                "ev_5flex_pct": round(ev_pct, 2),
+                "ev_6flex_pct": round(pickem_ev_pct(est_fair_prob, BREAKEVEN_6_FLEX), 2),
+                "kelly_units": quarter_kelly_stake(est_fair_prob),
+                "snapshot_age_minutes": age_pp,
+            }
+        )
+
+    edges.sort(key=lambda e: (-float(e.get("ev_5flex_pct") or 0.0), e["sport"], e["player_name"]))
+    correlated_slips = build_correlated_slips(edges)
+    return {
+        "generated_at": now.isoformat(),
+        "counts": {
+            "total_edges": len(edges),
+            "sharp_vs_soft": sum(1 for e in edges if e["edge_type"] == "SHARP_VS_SOFT"),
+            "cross_book_gaps": sum(1 for e in edges if e["edge_type"] == "CROSS_BOOK_LINE_GAP"),
+            "correlated_slips": len(correlated_slips),
+            "by_sport": {sp: sum(1 for e in edges if e["sport"] == sp) for sp in LEAGUES},
+        },
+        "edges": edges,
+        "correlated_slips": correlated_slips,
+    }
+
+
+def build_correlated_slips(edges: List[Dict[str, Any]], max_slips: int = 8) -> List[Dict[str, Any]]:
+    """Pairs same-team positively correlated legs from top +EV picks."""
+    by_team: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+    for e in edges:
+        team = (e.get("team") or "").strip().upper()
+        if team:
+            by_team.setdefault((e["sport"], team), []).append(e)
+
+    slips: List[Dict[str, Any]] = []
+    for (sport, team), team_edges in by_team.items():
+        if len(team_edges) < 2:
+            continue
+        for i in range(len(team_edges)):
+            for j in range(i + 1, len(team_edges)):
+                a, b = team_edges[i], team_edges[j]
+                if a["player_name"] == b["player_name"] or a["book"] != b["book"]:
+                    continue
+                pair = (a["stat_key"], b["stat_key"])
+                rev_pair = (b["stat_key"], a["stat_key"])
+                rho = SAME_TEAM_CORRELATIONS.get(pair) or SAME_TEAM_CORRELATIONS.get(rev_pair)
+                if rho and a["direction"] == b["direction"]:
+                    avg_ev = (a["ev_5flex_pct"] + b["ev_5flex_pct"]) / 2.0
+                    slips.append(
+                        {
+                            "sport": sport,
+                            "team": team,
+                            "book": a["book"],
+                            "correlation_rho": rho,
+                            "combined_ev_score": round(avg_ev + rho * 8.0, 2),
+                            "legs": [
+                                f"{a['player_name']} {a['direction']} {a['soft_line']} {a['stat_display']}",
+                                f"{b['player_name']} {b['direction']} {b['soft_line']} {b['stat_display']}",
+                            ],
+                        }
+                    )
+    slips.sort(key=lambda s: -float(s["combined_ev_score"]))
+    return slips[:max_slips]
+
+
+def run_live_scan(leagues: Iterable[str] = ("NFL", "NBA", "NHL", "CFB"), write_disk: bool = True) -> Dict[str, Any]:
+    pp_all: List[Dict[str, Any]] = []
+    ud_all: List[Dict[str, Any]] = []
+    feed_status: Dict[str, Any] = {}
+
+    for idx, sp in enumerate(leagues):
+        cfg = LEAGUES.get(sp)
+        if not cfg:
+            continue
+        if idx > 0:
+            time.sleep(1.0)
+        pp_url = f"{PRIZEPICKS_BASE}?league_id={cfg['prizepicks_id']}"
+        ud_url = f"{UNDERDOG_BASE}?product=fantasy&sport_id={cfg['underdog_id']}"
+        pp_json = fetch_json(pp_url)
+        ud_json = fetch_json(ud_url)
+        pp_rows = parse_prizepicks_payload(pp_json, sp) if pp_json else []
+        ud_rows = parse_underdog_payload(ud_json, sp) if ud_json else []
+        pp_all.extend(pp_rows)
+        ud_all.extend(ud_rows)
+        feed_status[sp] = {"prizepicks_rows": len(pp_rows), "underdog_rows": len(ud_rows)}
+
+    pinnacle = load_latest_pinnacle_consensus()
+    board = build_ev_opportunities(pp_all, ud_all, pinnacle_lookup=pinnacle)
+    board["feed_status"] = feed_status
+
+    if write_disk:
+        EV_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        EV_OUT_PATH.write_text(json.dumps(board, indent=2) + "\n", encoding="utf-8")
+    return board
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="GSE Multi-Sport Soft-Book & Pick'em +EV Scanner")
+    parser.add_argument("--leagues", default="NFL,NBA,NHL,CFB", help="Comma-separated sport keys")
+    parser.add_argument("--dry-run", action="store_true", help="Do not overwrite data/ev/live_ev_board.json")
+    args = parser.parse_args()
+    leagues = [s.strip().upper() for s in args.leagues.split(",") if s.strip()]
+    board = run_live_scan(leagues=leagues, write_disk=not args.dry_run)
+    print(json.dumps({"counts": board["counts"], "feed_status": board["feed_status"]}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

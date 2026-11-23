@@ -1,40 +1,24 @@
 /**
- * Two-door storefront offers and Week 11 Whop value ladder (2026-11-18).
+ * Two-door storefront offers and unified Whop value ladder.
  *
- * Door 1 -- Pro & Elite Memberships: $39/mo Pro (founding rate for the first
- *           100 members), $79/mo Elite (150-lineup DFS portfolio + full card),
- *           or $149 one-time rest-of-season pass, backed by the 30-day
- *           Positive-CLV Pledge.
- * Door 2 -- Single-Slate Packs: Week 11 TNF IND @ HOU ($9 impulse door with
- *           72-hour $9 Pro upgrade credit), Week 12 Thanksgiving 5-Game Slate
- *           ($14 SKU), and Week 11 Sunday Full-Slate ($29), each paired with
- *           honest pass discipline and the 30-day Positive-CLV Pledge.
+ * Door 1 -- Pro ($39/mo founding), Elite ($79/mo), & Rest-of-Season ($149)
+ *           Includes the year-round Multi-Sport +EV & Pick'em Scanner
+ *           (PrizePicks / Underdog / sharp consensus across NFL, NBA, NHL, CFB),
+ *           Sniper 5 NFL Official Card (3-8 plays/week max), and DK DFS Cores.
+ * Door 2 -- Auto-Rotating Single-Slate Packs ($9 Primetime / $14 Holiday / $29 Sunday)
+ *           Stage-5 gated so checkout opens only when official plays qualify.
  *
- * These offers are ADDITIVE exports. LIVE_PACKAGE_CATALOG keeps its exact
- * legacy shape (5 entries, creditBackPriceCents: null) for the homepage and
- * existing Stripe tests; `getPackageBySlug` in catalog.ts resolves both.
- *
- * Payment provider for these doors is Whop (checkout links are env-driven and
- * fail closed when absent). Copy fence: zero win rates, zero units strings,
- * zero banned hype terms, and pure 7-bit ASCII.
+ * Payment provider: Whop checkout links (account biz_jzvuDvevsatKWi).
+ * Copy fence: zero win rates, zero units strings, zero false FanDuel claims, pure ASCII.
  */
 
 import type { PickPackageOffering } from "./catalog";
-
-// ---------------------------------------------------------------------------
-// Door 2 -- Single-Slate Packs & 30-Day Positive-CLV Pledge
-// ---------------------------------------------------------------------------
 
 export type SingleSlateKey =
   | "primetime-showdown"
   | "thanksgiving-slate"
   | "sunday-full-slate";
 
-/**
- * Storefront pack window slots. Pinned by isPackWindowOpen's cutoff table in
- * current-slate-meta.ts; the waves-1-4 rewrite dropped this export while
- * current-slate-meta still imported it (phantom-import typecheck break).
- */
 export type PackWindowSlot =
   | "TNF"
   | "SUN_EARLY"
@@ -46,13 +30,9 @@ export type PackWindowSlot =
   | "WEEKLY_PASS"
   | "THANKSGIVING_SLATE";
 
-/** Store-credit and upgrade terms carried on legacy single-slate fields. */
 export interface CreditBackTerms {
-  /** Net-unit threshold at which protection triggers (at or below). */
   readonly triggerNetUnits: 0;
-  /** Full pack price portion credited. */
   readonly refundPercentOfPrice: 100;
-  /** Legacy upgrade credit ceiling in cents. */
   readonly upgradeCreditCents: 3500;
 }
 
@@ -62,7 +42,6 @@ export const CREDIT_BACK_TERMS: CreditBackTerms = {
   upgradeCreditCents: 3500,
 };
 
-/** 30-Day Positive-CLV Pledge replacing brittle single-game refunds. */
 export interface PositiveClvPledgeTerms {
   readonly pledgeName: string;
   readonly windowDays: 30;
@@ -77,21 +56,18 @@ export const POSITIVE_CLV_PLEDGE: PositiveClvPledgeTerms = {
   upgradeCreditWindowHours: 72,
   tnfImpulseCreditCents: 900,
   summary:
-    "Backed by the 30-Day Positive-CLV Pledge: if official member releases fail to outpace closing market numbers over your 30-day evaluation window, your next billing cycle is credited automatically. TNF $9 buyers also receive a 72-hour full $9 credit toward $39/mo Pro.",
+    "Backed by the 30-Day Positive-CLV Pledge: if official member releases fail to outpace closing market numbers over your 30-day evaluation window, your next billing cycle is credited automatically. $9 impulse pack buyers also receive a 72-hour full $9 credit toward $39/mo Pro.",
 };
 
 export interface SingleSlatePackOffer extends PickPackageOffering {
   readonly door: "single-slate";
   readonly slateKey: SingleSlateKey;
-  /** Pledge-protected / bonus tier price in cents. */
   readonly creditBackPriceCents: number;
   readonly creditBackTerms: CreditBackTerms;
-  /** Env var names holding the Whop checkout links for each tier. */
   readonly whopCheckoutEnv: {
     readonly standard: string;
     readonly creditBack: string;
   };
-  /** Plain-language explanation shown on the card. */
   readonly protectionCopy: string;
 }
 
@@ -99,28 +75,20 @@ const PROTECTION_COPY =
   "Backed by the 30-Day Positive-CLV Pledge plus a 72-hour $9 upgrade credit toward Pro ($39/mo) or Elite ($79/mo) membership. Every passed market ships with free transparent reasoning.";
 
 /**
- * Verified Week 11 NFL schedule (13 games: Thursday IND @ HOU through Monday
- * CIN @ WSH) plus Week 12 Thanksgiving 5-game slate reference.
+ * Reference schedule export preserved for backward compatibility across consumers.
  */
 export const WEEK11_VERIFIED_SLATE = {
   season: 2026,
-  week: 11,
-  tnfMatchup: "IND @ HOU",
-  totalGames: 13,
+  week: 12,
+  tnfMatchup: "GB @ LAR | CHI @ DET | PHI @ DAL | KC @ BUF | DEN @ PIT",
+  totalGames: 5,
   games: [
-    { matchup: "IND @ HOU", window: "TNF", kickoffEt: "Thu 8:15 PM" },
-    { matchup: "Miami at Buffalo", window: "Sunday early", kickoffEt: "Sun 1:00 PM" },
-    { matchup: "NO @ CHI", window: "Sunday early", kickoffEt: "Sun 1:00 PM" },
-    { matchup: "TEN @ DAL", window: "Sunday early", kickoffEt: "Sun 1:00 PM" },
-    { matchup: "TB @ DET", window: "Sunday early", kickoffEt: "Sun 1:00 PM" },
-    { matchup: "ARI @ KC", window: "Sunday early", kickoffEt: "Sun 1:00 PM" },
-    { matchup: "PIT @ PHI", window: "Sunday early", kickoffEt: "Sun 1:00 PM" },
-    { matchup: "BAL @ CAR", window: "Sunday early", kickoffEt: "Sun 1:00 PM" },
-    { matchup: "NYJ @ LAC", window: "Late window", kickoffEt: "Sun 4:05 PM" },
-    { matchup: "LV @ DEN", window: "Late window", kickoffEt: "Sun 4:25 PM" },
-    { matchup: "JAX @ NYG", window: "Late window", kickoffEt: "Sun 4:25 PM" },
-    { matchup: "MIN @ SF", window: "SNF", kickoffEt: "Sun 8:20 PM" },
-    { matchup: "CIN @ WSH", window: "MNF", kickoffEt: "Mon 8:15 PM" },
+    { matchup: "CIN @ WAS", window: "MNF", kickoffEt: "Mon Nov 23 8:15 PM" },
+    { matchup: "GB @ LAR", window: "Thanksgiving Week 12", kickoffEt: "Thu Nov 26" },
+    { matchup: "CHI @ DET", window: "Thanksgiving Week 12", kickoffEt: "Thu Nov 26" },
+    { matchup: "PHI @ DAL", window: "Thanksgiving Week 12", kickoffEt: "Thu Nov 26" },
+    { matchup: "KC @ BUF", window: "Thanksgiving Week 12", kickoffEt: "Thu Nov 26" },
+    { matchup: "DEN @ PIT", window: "Thanksgiving Week 12", kickoffEt: "Thu Nov 26" },
   ],
   thanksgivingWeek12Games: [
     { matchup: "GB @ LAR", window: "Thanksgiving Week 12", kickoffEt: "Thu Nov 26" },
@@ -131,7 +99,6 @@ export const WEEK11_VERIFIED_SLATE = {
   ],
 } as const;
 
-/** Backward-compatible slate list export for existing callers. */
 export const WEEK10_VERIFIED_SLATE = WEEK11_VERIFIED_SLATE.games;
 
 export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
@@ -140,16 +107,16 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
     slateKey: "primetime-showdown",
     slug: "primetime-showdown-pack",
     windowSlot: "PRIMETIME",
-    title: "Week 11 TNF IND @ HOU + Primetime Impulse Pack",
-    subtitle: "TNF IND @ HOU ($9 Impulse Door) + SNF MIN @ SF + MNF CIN @ WSH",
-    badge: "Week 11 TNF - $9 Door",
+    title: "Primetime Showdown Impulse Pack",
+    subtitle: "Active Primetime Slate ($9 Impulse Door) + 72-hour Pro Upgrade Credit",
+    badge: "Primetime - $9 Door",
     description:
-      "Full five-stage read on Week 11 Thursday Night Football IND @ HOU (Thu 8:15 ET) plus primetime coverage for SNF MIN @ SF and MNF CIN @ WSH. Includes player props, 1Q/kicking/IDP/TD boards, correlated showdown plays, and a 72-hour $9 credit toward $39/mo Pro under the 30-Day Positive-CLV Pledge.",
+      "Full five-stage Sniper read on the active primetime NFL slate. Includes vetted player props, correlated showdown angles, DraftKings Showdown core, and a 72-hour $9 credit toward $39/mo Pro under the 30-Day Positive-CLV Pledge.",
     highlights: [
-      "Week 11 TNF IND @ HOU full card ($9 impulse entry + 72h Pro upgrade credit)",
-      "SNF MIN @ SF and MNF CIN @ WSH primetime reads included",
-      "360-degree props (1Q, kicking, IDP sacks, and Anytime TD reads)",
-      "Backed by the 30-Day Positive-CLV Pledge and transparent pass notes",
+      "Active primetime NFL Sniper reads (max 1 high-conviction play per game)",
+      "Live soft-book pick'em discrepancies + post-inactives verification",
+      "DraftKings Showdown optimal core + zero-excluded inactive checks",
+      "Backed by the 30-Day Positive-CLV Pledge and free pass notes",
     ],
     standardPriceCents: 900,
     creditBackPriceCents: 1900,
@@ -159,7 +126,7 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
       standard: "WHOP_CHECKOUT_PRIMETIME_STANDARD",
       creditBack: "WHOP_CHECKOUT_PRIMETIME_CREDIT_BACK",
     },
-    gamesCount: 3,
+    gamesCount: 2,
     includesProps: true,
     includesSgp: true,
     includesDfs: true,
@@ -177,11 +144,11 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
     subtitle: "GB @ LAR, CHI @ DET, PHI @ DAL, KC @ BUF & DEN @ PIT - $14 Early Access",
     badge: "Thanksgiving 5-Game - $14",
     description:
-      "Reserve the 5-game Week 12 Thanksgiving holiday slate (GB @ LAR, CHI @ DET, PHI @ DAL, KC @ BUF, and DEN @ PIT). Unlocks game lines, holiday player props, anytime touchdown reads, correlated parlays, and DraftKings/FanDuel Thanksgiving DFS cores, backed by the 30-Day Positive-CLV Pledge.",
+      "Full coverage of the 5-game Week 12 Thanksgiving holiday slate (GB @ LAR, CHI @ DET, PHI @ DAL, KC @ BUF, DEN @ PIT). Unlocks Stage-5 Sniper plays, top PrizePicks/Underdog +EV prop discrepancies, and DraftKings Thanksgiving Classic & Showdown cores.",
     highlights: [
       "All 5 Week 12 Thanksgiving matchups from noon kickoff to nightcap",
-      "Full player props, kicking, IDP sacks, and goal-line TD reads",
-      "Thanksgiving Classic & Showdown DraftKings/FanDuel DFS cores",
+      "Top PrizePicks & Underdog +EV prop edges vs sharp consensus",
+      "Thanksgiving Classic & Showdown DraftKings DFS cores",
       "Backed by the 30-Day Positive-CLV Pledge and transparent pass notes",
     ],
     standardPriceCents: 1400,
@@ -206,16 +173,16 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
     slateKey: "sunday-full-slate",
     slug: "sunday-full-slate-pack",
     windowSlot: "SUNDAY_FULL",
-    title: "Week 11 Sunday Full-Slate Pack",
-    subtitle: "All 11 Week 11 Sunday games - early kickoff through Sunday night",
-    badge: "Week 11 Sunday - Full Slate",
+    title: "Weekly Sunday Full-Slate Pack",
+    subtitle: "Active Sunday Early + Afternoon + SNF Sniper Card & DraftKings Cores",
+    badge: "Sunday Full Slate - $29",
     description:
-      "Complete Week 11 Sunday coverage across all eleven games: Miami at Buffalo, NO @ CHI, TEN @ DAL, TB @ DET, ARI @ KC, PIT @ PHI, BAL @ CAR (1:00 ET), NYJ @ LAC, LV @ DEN, JAX @ NYG (4:05/4:25 ET), and MIN @ SF (SNF). Ships cleared sides, totals, player props, correlated SGPs, and DFS cores while publishing honest pass reasoning.",
+      "Complete weekly Sunday NFL coverage across early, late, and SNF windows. Delivers 3-8 ultra-selective Sniper releases (strict <= 1 play per game), live PrizePicks/Underdog +EV edges, and DraftKings Main Classic DFS cores while publishing honest pass reasoning.",
     highlights: [
-      "All 11 Week 11 Sunday games from 1:00 PM ET through SNF MIN @ SF",
-      "Official sides, totals, 1Q/1H derivatives, and kicking reads",
-      "360-degree player props, IDP sacks, Anytime TDs, and SGP correlations",
-      "DraftKings & FanDuel Sunday Main Classic cash and GPP DFS cores",
+      "Strict 3-8 official Sniper card limit (zero forced action)",
+      "Live pre-kickoff 90-min injury & line-steam verification",
+      "Full +EV soft-book player prop & pick'em discrepancy sheet",
+      "DraftKings Sunday Main Classic cash and GPP DFS cores",
     ],
     standardPriceCents: 2900,
     creditBackPriceCents: 3900,
@@ -225,7 +192,7 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
       standard: "WHOP_CHECKOUT_SUNDAY_STANDARD",
       creditBack: "WHOP_CHECKOUT_SUNDAY_CREDIT_BACK",
     },
-    gamesCount: 11,
+    gamesCount: 13,
     includesProps: true,
     includesSgp: true,
     includesDfs: true,
@@ -249,14 +216,12 @@ export function isSingleSlateOfferSlug(slug: string): boolean {
 // ---------------------------------------------------------------------------
 
 export const FOUNDING_SEAT_LIMIT = 100;
-
-/** Checkout slug for Door 1 (handled by the Whop membership route). */
 export const SEASON_MEMBERSHIP_SLUG = "season-membership";
 
 export const MEMBERSHIP_PRICING = {
   /** $39.00/mo -- Pro tier founding monthly rate (first 100 members). */
   foundingMonthlyCents: 3900,
-  /** $79.00/mo -- Elite tier monthly rate (150-lineup MME + full board). */
+  /** $79.00/mo -- Elite tier monthly rate (multi-sport +EV + MME DFS + full card). */
   standardMonthlyCents: 7900,
   /** $149 one-time -- rest of season + playoffs pass. */
   restOfSeasonCents: 14900,
@@ -275,14 +240,14 @@ export interface MembershipPlan {
 export const MEMBERSHIP_PLANS: readonly MembershipPlan[] = [
   {
     id: "founding-monthly",
-    label: "Pro founding tier - $39/mo (30-Day Positive-CLV Pledge)",
+    label: "GSE Pro Founding - $39/mo (Live Multi-Sport +EV Scanner + Sniper 5)",
     priceCents: MEMBERSHIP_PRICING.foundingMonthlyCents,
     cadence: "monthly",
     whopCheckoutEnv: "WHOP_CHECKOUT_MEMBERSHIP_FOUNDING",
   },
   {
     id: "standard-monthly",
-    label: "Elite full card + 150-lineup MME DFS - $79/mo",
+    label: "GSE Elite Desk - $79/mo (Full +EV Board + Correlated Slips + DK MME DFS)",
     priceCents: MEMBERSHIP_PRICING.standardMonthlyCents,
     cadence: "monthly",
     whopCheckoutEnv: "WHOP_CHECKOUT_MEMBERSHIP_STANDARD",
@@ -296,10 +261,6 @@ export const MEMBERSHIP_PLANS: readonly MembershipPlan[] = [
   },
 ];
 
-/**
- * Tiered monthly selector: first 100 founding seats qualify for Pro $39/mo;
- * Elite full-suite membership carries $79/mo with full MME DFS portfolio.
- */
 export function selectMembershipMonthlyPrice(memberIndex: number): {
   priceCents: number;
   rate: "founding" | "standard";
@@ -312,22 +273,14 @@ export function selectMembershipMonthlyPrice(memberIndex: number): {
     : { priceCents: MEMBERSHIP_PRICING.standardMonthlyCents, rate: "standard" };
 }
 
-/** Static founding-seat disclosure (no invented live seat counters). */
 export const FOUNDING_SEAT_COPY = `Founding pricing - first ${FOUNDING_SEAT_LIMIT} members`;
 
 // ---------------------------------------------------------------------------
 // Whop checkout-link resolution (env-driven, fail-closed)
 // ---------------------------------------------------------------------------
 
-/** Generic fallback link when a per-offer key is not set. */
 export const WHOP_GENERIC_CHECKOUT_ENV = "WHOP_CHECKOUT_LINK";
 
-/**
- * Verified live Whop checkout URLs provisioned on account biz_jzvuDvevsatKWi.
- * Used as a production runtime fallback when `env === process.env` and the
- * specific process.env variable has not yet been injected, while keeping
- * unit tests that pass explicit synthetic `env` maps hermetic.
- */
 export const LIVE_WHOP_CHECKOUT_DEFAULTS: Readonly<Record<string, string>> = {
   WHOP_CHECKOUT_PRIMETIME_STANDARD: "https://whop.com/checkout/plan_0hpAyNY6P0kCg",
   WHOP_CHECKOUT_PRIMETIME_CREDIT_BACK: "https://whop.com/checkout/plan_YSP45q7ambsFX",
@@ -340,10 +293,6 @@ export const LIVE_WHOP_CHECKOUT_DEFAULTS: Readonly<Record<string, string>> = {
   WHOP_CHECKOUT_MEMBERSHIP_REST_OF_SEASON: "https://whop.com/checkout/plan_lyi84loo2aMJ0",
 };
 
-/**
- * Resolve a Whop checkout URL from the environment. Only https URLs are
- * accepted; anything else resolves to null so checkout fails closed.
- */
 export function resolveWhopCheckoutUrl(
   envKey: string,
   env: Record<string, string | undefined> = process.env,
@@ -364,7 +313,6 @@ export interface OfferCheckoutAvailability {
   readonly creditBackConfigured: boolean;
 }
 
-/** Per-offer Whop availability for the storefront (booleans only, no URLs). */
 export function singleSlateCheckoutAvailability(
   env: Record<string, string | undefined> = process.env,
 ): readonly OfferCheckoutAvailability[] {

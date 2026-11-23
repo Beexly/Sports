@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-11-23T20:18:08.907034+00:00",
+  "counts": {
+    "total_edges": 3,
+    "sharp_vs_soft": 0,
+    "cross_book_gaps": 3,
+    "correlated_slips": 0,
+    "by_sport": {
+      "NFL": 0,
+      "NBA": 0,
+      "NHL": 3,
+      "CFB": 0
+    }
+  },
+  "edges": [
+    {
+      "id": "xbook_NHL_dylan cozens_pts",
+      "edge_type": "CROSS_BOOK_LINE_GAP",
+      "sport": "NHL",
+      "book": "PrizePicks",
+      "compare_book": "Underdog",
+      "player_name": "Dylan Cozens",
+      "team": "OTT",
+      "stat_display": "Points",
+      "stat_key": "pts",
+      "direction": "OVER",
+      "soft_line": 0.5,
+      "sharp_line": 1.5,
+      "line_gap": 1.0,
+      "line_gap_pct": 100.0,
+      "fair_prob": 0.615,
+      "conviction_score": 62,
+      "breakeven_5flex": 0.5434,
+      "ev_5flex_pct": 13.18,
+      "ev_6flex_pct": 13.45,
+      "kelly_units": 0.78,
+      "snapshot_age_minutes": 151.8
+    },
+    {
+      "id": "xbook_NHL_josh morrissey_ast",
+      "edge_type": "CROSS_BOOK_LINE_GAP",
+      "sport": "NHL",
+      "book": "PrizePicks",
+      "compare_book": "Underdog",
+      "player_name": "Josh Morrissey",
+      "team": "WPG",
+      "stat_display": "Assists",
+      "stat_key": "ast",
+      "direction": "OVER",
+      "soft_line": 0.5,
+      "sharp_line": 1.5,
+      "line_gap": 1.0,
+      "line_gap_pct": 100.0,
+      "fair_prob": 0.615,
+      "conviction_score": 62,
+      "breakeven_5flex": 0.5434,
+      "ev_5flex_pct": 13.18,
+      "ev_6flex_pct": 13.45,
+      "kelly_units": 0.78,
+      "snapshot_age_minutes": 147.3
+    },
+    {
+      "id": "xbook_NHL_mikhail sergachev_ast",
+      "edge_type": "CROSS_BOOK_LINE_GAP",
+      "sport": "NHL",
+      "book": "PrizePicks",
+      "compare_book": "Underdog",
+      "player_name": "Mikhail Sergachev",
+      "team": "UTA",
+      "stat_display": "Assists",
+      "stat_key": "ast",
+      "direction": "OVER",
+      "soft_line": 0.5,
+      "sharp_line": 1.5,
+      "line_gap": 1.0,
+      "line_gap_pct": 100.0,
+      "fair_prob": 0.615,
+      "conviction_score": 62,
+      "breakeven_5flex": 0.5434,
+      "ev_5flex_pct": 13.18,
+      "ev_6flex_pct": 13.45,
+      "kelly_units": 0.78,
+      "snapshot_age_minutes": 128.5
+    }
+  ],
+  "correlated_slips": [],
+  "feed_status": {
+    "NFL": {
+      "prizepicks_rows": 707,
+      "underdog_rows": 468
+    },
+    "NBA": {
+      "prizepicks_rows": 1677,
+      "underdog_rows": 228
+    },
+    "NHL": {
+      "prizepicks_rows": 341,
+      "underdog_rows": 430
+    },
+    "CFB": {
+      "prizepicks_rows": 0,
+      "underdog_rows": 436
+    }
+  }
+}

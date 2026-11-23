@@ -4,6 +4,7 @@
  */
 
 import type { PregameCadenceObservation } from "@/lib/autonomy/operating-kernel";
+import { resolveActiveNflSlate } from "@/lib/packages/current-slate-meta";
 
 export interface ChicagoClockParts {
   readonly weekday: string;
@@ -59,6 +60,7 @@ export function probePregameCadenceObservation(params: {
     (clock.weekday === "Sun" && ((clock.hour === 10 && clock.minute >= 30) || clock.hour === 11)) ||
     (clock.weekday === "Mon" && ((clock.hour === 17 && clock.minute >= 45) || clock.hour === 18));
 
+  const slate = resolveActiveNflSlate(now);
   const activeSlot =
     clock.weekday === "Thu"
       ? "TNF"
@@ -66,7 +68,7 @@ export function probePregameCadenceObservation(params: {
         ? "MNF"
         : clock.weekday === "Sun"
           ? "SUN_MAIN"
-          : "WEEK11_SLATE";
+          : `WEEK${slate.week}_SLATE`;
 
   const leakFlag = env["GSE_ENGINE_INTEGRITY_LEAK_DETECTED"]?.trim().toLowerCase() === "true";
 

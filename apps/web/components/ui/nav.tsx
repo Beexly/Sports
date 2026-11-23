@@ -20,10 +20,11 @@ export interface RevenuePillar {
  * Exact routes representing core commercial and tactical value streams.
  */
 export const FIVE_REVENUE_PILLARS: readonly RevenuePillar[] = [
-  { label: "Picks", href: "/picks", desc: "Locked NFL slate board" },
-  { label: "Props", href: "/props", desc: "Locked props and watchlist" },
-  { label: "Packs", href: "/packages", desc: "Galaxy Picks packages" },
-  { label: "DFS", href: "/fantasy/dfs", desc: "DFS lineup optimizer" },
+  { label: "Live +EV", href: "/ev", desc: "Multi-sport PrizePicks & Underdog edge scanner" },
+  { label: "Sniper Picks", href: "/picks", desc: "Strict 3-8 plays/week NFL Sniper board" },
+  { label: "DK DFS", href: "/fantasy/dfs", desc: "DraftKings Cash & GPP lineup builder" },
+  { label: "Record", href: "/record", desc: "Verified public settlement ledger" },
+  { label: "Pricing", href: "/pricing", desc: "Pro membership & auto-rotating slate packs" },
 ];
 
 export const COMMERCIAL_REVENUE_PILLARS = FIVE_REVENUE_PILLARS;
@@ -40,8 +41,9 @@ function NavChrome({ right }: { readonly right: ReactNode }) {
           <BrandLockup />
 
           <nav className="nav-links" aria-label="Primary">
-            <a href="/packages">GALAXY PICKS (PAID)</a>
-            <a href="/fantasy/dfs">DFS</a>
+            <a href="/ev">LIVE +EV</a>
+            <a href="/pricing">PRO &amp; PACKS</a>
+            <a href="/record">RECORD</a>
           </nav>
         </div>
 

@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { db } from "@sports/db";
+import { recordPurchaseLedgerEntry } from "@/lib/packages/purchase-ledger";
 
 export const WHOP_V2_PINNED_API_VERSION_DATE = "2026-08-14";
 
@@ -156,7 +157,11 @@ export async function POST(req: Request): Promise<NextResponse> {
   const mappedTier = metadata.tier === "GSE_PRO" ? "PRO" : "ELITE";
 
   let nextStatus: "ACTIVE" | "PAST_DUE_GRACE" | "CANCELED" | "REVOKED" | "IGNORED" = "IGNORED";
-  if (envelope.type === "membership.activated" || envelope.type === "payment.succeeded") {
+  if (
+    envelope.type === "membership.activated" ||
+    envelope.type === "membership.went_valid" ||
+    envelope.type === "payment.succeeded"
+  ) {
     nextStatus = "ACTIVE";
     REVOKED_USERS.delete(userId);
     DISCORD_ROLE_SYNC_QUEUE.push({
@@ -164,6 +169,23 @@ export async function POST(req: Request): Promise<NextResponse> {
       action: "ADD_ROLE",
       tier: mappedTier,
       enqueuedAt: Date.now(),
+    });
+    const packageSlug =
+      typeof metadata.gse_pack_slug === "string" ? metadata.gse_pack_slug : "global-multisport-pro";
+    const amountCents = Number(data.amount ?? data.final_amount ?? 3900) || 3900;
+    await recordPurchaseLedgerEntry({
+      sessionId: String(data.id || envelope.id),
+      packageSlug,
+      customerEmail: email ? email.trim().toLowerCase() : null,
+      userId,
+      amountCents,
+      currency: String(data.currency || "usd"),
+      metadata: {
+        provider: "whop_v2",
+        whopEventId: envelope.id,
+        tier: mappedTier,
+        discordSyncAction: "ADD_ROLE",
+      },
     });
     if (email) {
       await db.user
@@ -185,7 +207,23 @@ export async function POST(req: Request): Promise<NextResponse> {
     }
   } else if (envelope.type === "payment.failed" || envelope.type === "payment.requires_action") {
     nextStatus = "PAST_DUE_GRACE";
-  } else if (envelope.type === "membership.updated" && data.status === "canceled") {
+    if (email) {
+      await db.user
+        .findFirst({ where: { email: email.trim().toLowerCase() }, select: { id: true } })
+        .then((u) =>
+          u?.id
+            ? db.subscription.updateMany({
+                where: { userId: u.id },
+                data: { status: "PAST_DUE", pastDueSince: new Date() },
+              })
+            : null,
+        )
+        .catch(() => null);
+    }
+  } else if (
+    (envelope.type === "membership.updated" && data.status === "canceled") ||
+    envelope.type === "membership.went_invalid"
+  ) {
     nextStatus = "CANCELED";
     REVOKED_USERS.add(userId);
     DISCORD_ROLE_SYNC_QUEUE.push({
@@ -194,6 +232,19 @@ export async function POST(req: Request): Promise<NextResponse> {
       tier: "OPEN_FIELD",
       enqueuedAt: Date.now(),
     });
+    if (email) {
+      await db.user
+        .findFirst({ where: { email: email.trim().toLowerCase() }, select: { id: true } })
+        .then((u) =>
+          u?.id
+            ? db.subscription.updateMany({
+                where: { userId: u.id },
+                data: { tier: "FREE", status: "CANCELED" },
+              })
+            : null,
+        )
+        .catch(() => null);
+    }
   } else if (envelope.type === "refund.created" || envelope.type === "dispute.created") {
     nextStatus = "REVOKED";
     REVOKED_USERS.add(userId);
@@ -203,6 +254,19 @@ export async function POST(req: Request): Promise<NextResponse> {
       tier: "OPEN_FIELD",
       enqueuedAt: Date.now(),
     });
+    if (email) {
+      await db.user
+        .findFirst({ where: { email: email.trim().toLowerCase() }, select: { id: true } })
+        .then((u) =>
+          u?.id
+            ? db.subscription.updateMany({
+                where: { userId: u.id },
+                data: { tier: "FREE", status: "CANCELED" },
+              })
+            : null,
+        )
+        .catch(() => null);
+    }
   }
 
   return NextResponse.json({

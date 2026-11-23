@@ -1036,8 +1036,15 @@ def build_jev_state_tensor(
             + float(off_p.get("go_for_it_pass", 0.0))
             + 0.5 * float(off_p.get("screen_or_draw", 0.0))
         )
-        # Debias 4-pass-vs-2-run menu skew & single-trajectory snowball drift into a bounded residual around 0.54
-        pass_p = float(np.clip(0.54 + np.clip(raw_pass_p - 0.61, -0.05, 0.05), 0.45, 0.62))
+        # Neutral JEV pass probability stays bounded in [0.45, 0.60] around 0.54 (simulate_matchup_pbp applies score-script shifts per world).
+        # Also record empirical 2026 score-script-conditioned anchor separately (`close`: 0.564, `leading_7+`: 0.484, `trailing_7+`: 0.652).
+        pass_p = float(np.clip(0.54 + np.clip(raw_pass_p - 0.61, -0.05, 0.05), 0.45, 0.60))
+        _script_pass_anchor = {
+            "leading_7+": 0.484,
+            "close": 0.564,
+            "trailing_7+": 0.652,
+        }.get(ss, 0.564)
+        script_pass_p = float(np.clip(_script_pass_anchor + np.clip(raw_pass_p - 0.61, -0.05, 0.05), 0.42, 0.72))
         press_noul = float(jev.get("pressure_disruption_noul", 0.32))
         tgt_p = (jev.get("target_carrier") or {}).get("probabilities") or {}
         rb1_p = float(tgt_p.get("RB1", 0.50))
@@ -1045,22 +1052,25 @@ def build_jev_state_tensor(
 
         res_play = s.get("resolved_play") or {}
         cal_out = res_play.get("calibrated_outcome_probs") or (jev.get("snap_outcome") or {}).get("probabilities") or {}
+        explosive_p = float(cal_out.get("explosive_12_24", 0.08)) + float(cal_out.get("breakaway_25_plus", 0.02))
+        # Blend JEV explosive tail toward 2026 empirical explosive rate (0.145)
+        calibrated_explosive_p = float(np.clip(0.5 * explosive_p + 0.5 * 0.145, 0.04, 0.24))
         pos_gain_p = (
             float(cal_out.get("short_gain_1_4", 0.25))
             + float(cal_out.get("chain_mover_5_11", 0.22))
-            + float(cal_out.get("explosive_12_24", 0.08))
-            + float(cal_out.get("breakaway_25_plus", 0.02))
+            + calibrated_explosive_p
         )
 
-        rec = (pass_p, press_noul, rb1_p, wr1_p, pos_gain_p, raw_pass_p)
+        rec = (pass_p, press_noul, rb1_p, wr1_p, pos_gain_p, raw_pass_p, script_pass_p)
         buckets.setdefault((off, db, fz, ss), []).append(rec)
         team_buckets.setdefault(off, []).append(rec)
 
-    def _summarize(rows: list[tuple[float, float, float, float, float, float]]) -> dict:
+    def _summarize(rows: list[tuple[float, float, float, float, float, float, float]]) -> dict:
         arr = np.asarray(rows, dtype=np.float64)
         return {
             "count": len(rows),
             "pass_prob": round(float(np.mean(arr[:, 0])), 4),
+            "script_conditioned_pass_prob": round(float(np.mean(arr[:, 6])), 4),
             "raw_pass_prob": round(float(np.mean(arr[:, 5])), 4),
             "pressure_disruption_noul": round(float(np.mean(arr[:, 1])), 4),
             "rb1_target_prob": round(float(np.mean(arr[:, 2])), 4),

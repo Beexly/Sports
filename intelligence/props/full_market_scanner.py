@@ -26,6 +26,8 @@ Fixes the three structural blind spots exposed on MNF (WSH @ SF, game_id 4018730
 
 from __future__ import annotations
 
+import csv
+from datetime import datetime, timezone
 import json
 import math
 from pathlib import Path
@@ -37,12 +39,52 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEPTH_CHART_PATH = REPO_ROOT / "docs" / "data-sources" / "research" / "2026-10-13" / "depthcharts" / "espn-depthcharts-2026.json"
 INJURIES_PATH = REPO_ROOT / "docs" / "data-sources" / "research" / "2026-10-18" / "injuries" / "espn_nfl_injuries_week6.json"
 PROPS_ARCHIVE_DIR = REPO_ROOT / "docs" / "data-sources" / "research" / "props-archive"
+NFLVERSE_DIR = REPO_ROOT / "data" / "nflverse"
 
-BLOCKED_INJURY_STATUSES = {"Out", "Injured Reserve", "Suspension", "Inactive"}
+BLOCKED_INJURY_STATUSES = {"Out", "Injured Reserve", "Suspension", "Inactive", "IR", "PUP", "O", "OUT", "SUSP", "OUT_FOR_SEASON", "D", "DOUBTFUL"}
 
 
 class RosterGroundingError(ValueError):
     """Raised when a player is not on the verified 2026 active roster/archive or is ruled OUT/IR/Suspended."""
+
+
+class RosterFreshnessError(RosterGroundingError):
+    """Raised when roster/injury feeds are stale beyond the pre-kickoff freshness SLA."""
+
+
+def resolve_latest_depth_chart_path() -> Path:
+    candidates = sorted(
+        (REPO_ROOT / "docs" / "data-sources" / "research").glob("*/depthcharts/*.json"),
+        key=lambda p: (p.parent.parent.name, p.stat().st_mtime),
+    )
+    return candidates[-1] if candidates else DEPTH_CHART_PATH
+
+
+def resolve_latest_injuries_paths() -> Tuple[Path, Optional[Path], Optional[Path]]:
+    espn_candidates = sorted(
+        (REPO_ROOT / "docs" / "data-sources" / "research").glob("*/injuries/espn*.json"),
+        key=lambda p: (p.parent.parent.name, p.stat().st_mtime),
+    )
+    live_tx_candidates = sorted(
+        NFLVERSE_DIR.glob("week*_live_roster_transactions_and_starters_2026.json"),
+        key=lambda p: (int("".join(ch for ch in p.name.split("_")[0] if ch.isdigit()) or 0), p.stat().st_mtime),
+    )
+    csv_path = NFLVERSE_DIR / "injuries_2026.csv"
+    return (
+        espn_candidates[-1] if espn_candidates else INJURIES_PATH,
+        live_tx_candidates[-1] if live_tx_candidates else None,
+        csv_path if csv_path.is_file() else None,
+    )
+
+
+def _parse_iso_utc(raw: Optional[str]) -> Optional[datetime]:
+    if not raw:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
 
 
 def load_verified_game_entities(
@@ -51,16 +93,52 @@ def load_verified_game_entities(
     home_team: str,
     away_full_name: str,
     home_full_name: str,
+    strict_freshness: bool = False,
+    max_age_hours: float = 6.0,
+    reference_utc: Optional[datetime] = None,
 ) -> Dict[str, Any]:
     """
     Loads the verified 2026 depth chart, injury report, and prop archive for a game.
-    Returns active players, excluded (Out/IR/Suspended) players, and indexed prop markets.
+    Resolves the newest available depth-chart/injury/live-transaction artifacts, checks
+    optional pre-kickoff freshness SLA, and returns active & excluded entities.
     """
-    with open(DEPTH_CHART_PATH, "r", encoding="utf-8") as f:
-        dc_raw = json.load(f)["teams"]
+    depth_path = resolve_latest_depth_chart_path()
+    inj_path, live_tx_path, inj_csv_path = resolve_latest_injuries_paths()
 
-    with open(INJURIES_PATH, "r", encoding="utf-8") as f:
-        inj_raw = json.load(f)["teams"]
+    with open(depth_path, "r", encoding="utf-8") as f:
+        dc_doc = json.load(f)
+    dc_raw = dc_doc["teams"]
+
+    with open(inj_path, "r", encoding="utf-8") as f:
+        inj_doc = json.load(f)
+    inj_raw = inj_doc["teams"]
+
+    live_tx_doc: Optional[Dict[str, Any]] = None
+    if live_tx_path and live_tx_path.is_file():
+        with open(live_tx_path, "r", encoding="utf-8") as f:
+            live_tx_doc = json.load(f)
+
+    if strict_freshness:
+        now_utc = reference_utc or datetime.now(timezone.utc)
+        ts_candidates = [
+            _parse_iso_utc((live_tx_doc or {}).get("generated_utc")),
+            _parse_iso_utc(inj_doc.get("generated_utc") or inj_doc.get("fetched_at")),
+        ]
+        freshest_ts = max((t for t in ts_candidates if t is not None), default=None)
+        if freshest_ts is None:
+            # Fall back to newest file mtime on disk among injury/live roster artifacts
+            mtimes = [inj_path.stat().st_mtime]
+            if live_tx_path and live_tx_path.is_file():
+                mtimes.append(live_tx_path.stat().st_mtime)
+            if inj_csv_path and inj_csv_path.is_file():
+                mtimes.append(inj_csv_path.stat().st_mtime)
+            freshest_ts = datetime.fromtimestamp(max(mtimes), tz=timezone.utc)
+        age_hours = (now_utc - freshest_ts).total_seconds() / 3600.0
+        if age_hours > max_age_hours:
+            raise RosterFreshnessError(
+                f"STALE_ROSTER_INJURY_FEED: newest feed age={age_hours:.2f}h exceeds {max_age_hours:.1f}h SLA "
+                f"(inj={inj_path.name}, live_tx={live_tx_path.name if live_tx_path else 'none'})"
+            )
 
     archive_files = sorted(PROPS_ARCHIVE_DIR.glob(f"{game_id}_*.json"))
     if not archive_files:
@@ -97,6 +175,34 @@ def load_verified_game_entities(
                         "position": p.get("position", ""),
                         "status": status,
                         "comment": p.get("comment", ""),
+                    }
+
+    if live_tx_doc:
+        for entry in live_tx_doc.get("excluded_players", []):
+            tm = str(entry.get("team", "")).upper()
+            if tm in (away_team.upper(), home_team.upper()):
+                name = str(entry.get("name", "")).strip()
+                if name and name not in excluded_players:
+                    excluded_players[name] = {
+                        "position": str(entry.get("position", "")),
+                        "status": "Out",
+                        "comment": str(entry.get("reason", "live_tx_excluded")),
+                    }
+
+    if inj_csv_path and inj_csv_path.is_file():
+        with open(inj_csv_path, "r", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                tm = str(row.get("team", "")).upper()
+                if tm not in (away_team.upper(), home_team.upper()):
+                    continue
+                status = str(row.get("report_status") or row.get("status") or "").strip()
+                name = str(row.get("full_name") or row.get("player_name") or "").strip()
+                if name and status in BLOCKED_INJURY_STATUSES and name not in excluded_players:
+                    excluded_players[name] = {
+                        "position": str(row.get("position", "")),
+                        "status": status,
+                        "comment": str(row.get("report_primary_injury") or "injuries_2026.csv"),
                     }
 
     archive_players: Set[str] = set()

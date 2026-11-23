@@ -81,7 +81,15 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
   const session = await auth();
   if (!session?.user?.id) {
-    return jsonNoStore({ error: "Unauthorized" }, { status: 401 });
+    return jsonNoStore(
+      {
+        error: "Sign in to link a Stripe subscription to your account, or use instant Whop checkout on /pricing.",
+        code: "auth_required",
+        signInUrl: "/auth/signin?callbackUrl=/pricing",
+        whopPricingUrl: "/pricing",
+      },
+      { status: 401 },
+    );
   }
 
   // Defense-in-depth on Stripe resource creation: 10 checkout attempts / 5 min

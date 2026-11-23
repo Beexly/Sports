@@ -5,36 +5,40 @@ import {
   PUBLIC_RECORD_POLICY,
   SUPERSEDED_RECORD_NOTE,
 } from "@/lib/ledger/public-record";
+import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 
 /**
  * `/llms.txt` -- Standardized Search & Discovery Manifest
  */
 export async function GET() {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.galaxysportsedge.com";
+  const activeSlate = getActiveSlateMeta();
 
-  const body = `# Galaxy Sports Edge (GSE) -- NFL Picks, Player Props, DraftKings & FanDuel DFS, Fantasy Football & Line Value
+  const body = `# Galaxy Sports Edge (GSE) -- Live Multi-Sport +EV Scanner, NFL Sniper Picks & DraftKings DFS
 
-> Galaxy Sports Edge (${siteUrl}) is an NFL and multi-sport football analysis platform built on film tendencies, offensive and defensive line matchups, blitz and coverage shells, verified 32-team injury reports, two-sided sportsbook de-vigging, Same-Game Parlay game-script pricing, and DraftKings & FanDuel DFS lineup building.
+> Galaxy Sports Edge (${siteUrl}) provides live multi-sport PrizePicks/Underdog +EV discrepancy scanning (NFL, NBA, NHL, CFB), ultra-selective NFL Sniper analysis (3-8 plays/week max), and DraftKings DFS lineups for ${activeSlate.slateLabel}.
 
-## Why Football Bettors & DFS Players Use Galaxy Sports Edge
-- **Film & Trench Matchup Grading:** Every NFL matchup is graded from offensive and defensive line pass protection, blitz and stunt rates, man/zone coverage shells, neutral pace, and red-zone play-calling tendencies.
-- **Galaxy Sports Institute (GSI) Sports Medicine & Biomechanics:** Tracks position-specific return-to-play degradation curves (high-ankle syndesmotic cutting loss, hamstring sprint caps and re-injury risk, turf toe, quarterback rib/shoulder velocity loss, and short-week trench recovery deficits).
-- **Verified 32-Team Injury, Beat-Writer & Depth Chart Tracking:** Tracks active starters, mid-week practice participation, open-media rep velocity across all 32 NFL beat desks, and target/carry redistribution before any spread, total, prop, or DFS lineup is published.
-- **De-Vigged Line Value & Pass Discipline:** Compares our fair football price against two-sided de-vigged sportsbook lines. Any market without clear value is marked PASS - NO BET.
+## Why Sports Analysts & DFS Players Use Galaxy Sports Edge
+- **Live Multi-Sport Soft-Book +EV Scanner:** Compares live PrizePicks and Underdog lines against de-vigged sharp two-sided market consensus.
+- **Sniper 5 Pass Discipline:** Official bottom-up NFL plays are strictly capped at 3-8 per week (max 1 per game) after divergence and pre-kickoff inactive audits. Any market without clear value is marked PASS - NO BET.
+- **Film & Trench Matchup Grading:** Evaluates offensive/defensive line protection, blitz and stunt rates, coverage shells, neutral pace, and red-zone tendencies.
+- **Verified 32-Team Injury & Depth Chart Tracking:** Confirms active starters and vacated targets/carries ahead of kickoff.
 - **Official Settled NFL Record (recomputed from the settlement database):** ${PUBLIC_RECORD_LINE}
 - **Stake-Normalized Ledger Disclosure:** ${PUBLIC_RECORD_NORMALIZED_BANNER}
 - **Calibration Law:** ${PUBLIC_RECORD_POLICY}
 - **Superseded snapshot:** ${SUPERSEDED_RECORD_NOTE}
 
 ## Verify our record yourself
+- [Live Multi-Sport +EV Scanner](${siteUrl}/ev): Real-time PrizePicks & Underdog edge board vs de-vigged sharp consensus.
 - [Official Verified NFL Record](${siteUrl}/record): Recomputed win-loss-push record, stake-normalized +25.82u flat 1u view, CLV trail, and settlement ledger.
-- [Sealed NFL Player Props & 360-Degree Watchlist](${siteUrl}/props): Watchlist triggers, pass discipline notes, and sealed member props.
-- [NFL Packages & Whop Instant Unlock](${siteUrl}/packages): Week 11 TNF IND @ HOU $9 impulse door, Week 12 Thanksgiving 5-Game $14 pack, Sunday Full Slate, and $39/mo Pro / $79/mo Elite with the 30-Day Positive-CLV Pledge.
-- [Free Parlay X-Ray Scanner](${siteUrl}/parlay-mri): Paste multi-leg tickets to diagnose correlation and compounding vigorish.
-- [DraftKings & FanDuel NFL DFS Hub](${siteUrl}/dfs): Cash-game cores, tournament stacks, and injury value plays.
-- [Sports Betting Calculators & Tools](${siteUrl}/tools): CLV calculator, EV calculator, no-vig calculator, odds converter, parlay calculator, and line-movement tracker.
-- [Creator & Sponsor Partnerships](${siteUrl}/partners): Affiliate revenue sharing and non-gambling sponsor inquiries.
-- [Extended Football Guide](${siteUrl}/llms-full.txt): Complete overview of our 5-step football grading workflow.
+- [NFL Sniper Picks & Watchlist](${siteUrl}/picks): Sealed Sniper plays and free pass discipline notes.
+- [Player Props & Pass Discipline](${siteUrl}/props): Active sealed player prop market view and pregame injury gates.
+- [Single-Slate Packages & Whop Checkout](${siteUrl}/packages): Stage-5 gated single-slate NFL packs and Door 1 Pro checkout status.
+- [Pro Membership & Auto-Rotating Slate Packs](${siteUrl}/pricing): Unified Whop checkout for $39/mo Pro (+EV Scanner + Sniper 5 + DK DFS) and $9/$14/${"$"}29 single-slate packs.
+- [DraftKings NFL DFS Hub](${siteUrl}/fantasy/dfs): DraftKings Cash-game cores and tournament stacks.
+- [Parlay X-Ray & Hold Calculator](${siteUrl}/parlay-mri): Free structural audit showing book hold and correlated leg risk.
+- [Sports Betting Calculators & Tools](${siteUrl}/tools): CLV calculator, EV calculator, no-vig calculator, odds converter, and parlay X-Ray.
+- [Extended Football Guide](${siteUrl}/llms-full.txt): Complete overview of our 5-step grading workflow.
 `;
 
   return new NextResponse(body, {

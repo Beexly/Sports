@@ -1,0 +1,11 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-f"
+      - "infra/gcp/Dockerfile.gse-jobs"
+      - "-t"
+      - "gcr.io/$PROJECT_ID/gse-ev-scanner-job:latest"
+      - "."
+images:
+  - "gcr.io/$PROJECT_ID/gse-ev-scanner-job:latest"
