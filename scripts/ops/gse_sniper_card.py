@@ -1,5 +1,5 @@
 """
-Sniper 5 Hard Conjunction Gate & Portfolio Card Builder.
+Sniper 5 Hard Conjunction Gate, Weekly Regress Kill-Switch & Portfolio Card Builder.
 
 Strict rules:
 - Max 3-8 official NFL plays per week, max 1 play per game.
@@ -7,6 +7,8 @@ Strict rules:
   FG Made, Passing Yards, Pass Attempts, and un-catalyzed Totals UNDER.
 - Quarantines suspicious >12% claimed Pinnacle/sharp edge spikes (stale-prior / missing-injury traps).
 - Enforces DropConnect 90% posterior lower bound `p_low_90 > market_implied_prob + min_ev_buffer`.
+- Weekly Regress Kill-Switch: if rolling Sniper units <= -5.0u OR 30-day CLV < 0,
+  bottom-up Sniper flips to PASS_KILL_SWITCH_ACTIVE while Engine A (/ev) stays live.
 - Never emits an unlocked card unless walk-forward proof is verified positive.
 """
 
@@ -38,6 +40,30 @@ def american_odds_to_breakeven(american_odds: float) -> float:
     if american_odds < 0:
         return (-american_odds) / (-american_odds + 100.0)
     return 100.0 / (american_odds + 100.0)
+
+
+def evaluate_weekly_regress_kill_switch(
+    rolling_units: float,
+    clv_30d: float,
+    unit_floor: float = -5.0,
+) -> Dict[str, Any]:
+    """
+    Operational Guardrail #3:
+    If rolling Sniper 5 units <= -5.0u or 30-day realized CLV < 0,
+    flip bottom-up Sniper 5 to PASS-only while keeping Engine A (/ev) live.
+    """
+    breaches: List[str] = []
+    if rolling_units <= unit_floor:
+        breaches.append(f"ROLLING_UNITS_BREACH:{rolling_units:.2f}<={unit_floor:.2f}")
+    if clv_30d < 0.0:
+        breaches.append(f"NEGATIVE_30D_CLV:{clv_30d:.4f}<0")
+    return {
+        "triggered": len(breaches) > 0,
+        "breaches": breaches,
+        "rolling_units": round(float(rolling_units), 4),
+        "clv_30d": round(float(clv_30d), 4),
+        "unit_floor": unit_floor,
+    }
 
 
 @dataclass
@@ -107,9 +133,12 @@ def build_sniper_card(
     walkforward_summary: Dict[str, Any],
     max_weekly_plays: int = 8,
     min_weekly_plays: int = 3,
+    rolling_units: float = 0.0,
+    clv_30d: float = 0.0,
     output_path: Path = ACTIVE_CARD_PATH,
 ) -> Dict[str, Any]:
     now_iso = datetime.now(timezone.utc).isoformat()
+    kill_switch = evaluate_weekly_regress_kill_switch(rolling_units=rolling_units, clv_30d=clv_30d)
     scored: List[Dict[str, Any]] = []
     quarantined: List[Dict[str, Any]] = []
 
@@ -124,7 +153,6 @@ def build_sniper_card(
         else:
             quarantined.append(row)
 
-    # Max 1 play per game_id, ranked by conservative lower-bound edge
     scored.sort(key=lambda r: r["conservative_edge_vs_vig"], reverse=True)
     selected: List[Dict[str, Any]] = []
     seen_games = set()
@@ -136,10 +164,15 @@ def build_sniper_card(
         if len(selected) >= max_weekly_plays:
             break
 
-    unlocked = bool(walkforward_verified and len(selected) >= 1)
-    status = "ACTIVE" if unlocked else "PASS_WALKFORWARD_PENDING"
-    if walkforward_verified and len(selected) == 0:
+    unlocked = bool((not kill_switch["triggered"]) and walkforward_verified and len(selected) >= 1)
+    if kill_switch["triggered"]:
+        status = "PASS_KILL_SWITCH_ACTIVE"
+    elif unlocked:
+        status = "ACTIVE"
+    elif walkforward_verified and len(selected) == 0:
         status = "PASS_NO_QUALIFYING_EDGE"
+    else:
+        status = "PASS_WALKFORWARD_PENDING"
 
     payload = {
         "schema": "gse.sniper5_card.v1",
@@ -148,6 +181,7 @@ def build_sniper_card(
         "unlocked": unlocked,
         "max_weekly_plays": max_weekly_plays,
         "target_range": f"{min_weekly_plays}-{max_weekly_plays}",
+        "kill_switch": kill_switch,
         "walkforward_summary": walkforward_summary,
         "plays": selected if unlocked else [],
         "quarantined_count": len(quarantined),
@@ -155,7 +189,11 @@ def build_sniper_card(
         "public_message": (
             "Sniper 5 card active (walk-forward verified)."
             if unlocked
-            else "Bottom-up NFL Sniper 5 is currently in PASS / walk-forward discipline mode until out-of-sample ROI clears -110 vig. Live Pro coverage uses real-time Positive-EV soft-book & pick'em lines on /ev."
+            else (
+                "Bottom-up NFL Sniper 5 paused automatically by weekly drawdown/CLV kill-switch while /ev Scanner continues live."
+                if kill_switch["triggered"]
+                else "Bottom-up NFL Sniper 5 is currently in PASS / walk-forward discipline mode until out-of-sample ROI clears -110 vig. Live Pro coverage uses real-time Positive-EV soft-book & pick'em lines on /ev."
+            )
         ),
     }
 

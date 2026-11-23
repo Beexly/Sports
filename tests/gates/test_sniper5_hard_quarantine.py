@@ -5,6 +5,7 @@ from scripts.ops.gse_sniper_card import (
     SniperCandidate,
     build_sniper_card,
     evaluate_sniper_candidate,
+    evaluate_weekly_regress_kill_switch,
 )
 
 
@@ -57,3 +58,18 @@ def test_sniper5_quarantines_banned_markets_juiced_ml_outlier_edges_and_uncataly
     assert active["unlocked"] is True
     assert len(active["plays"]) == 8
     assert len({p["game_id"] for p in active["plays"]}) == 8
+
+    # Weekly regress kill-switch shuts down Sniper 5 if rolling_units <= -5.0u or 30d CLV < 0
+    assert evaluate_weekly_regress_kill_switch(-5.0, 0.01)["triggered"] is True
+    assert evaluate_weekly_regress_kill_switch(2.0, -0.005)["triggered"] is True
+    killed = build_sniper_card(
+        candidates=[good],
+        walkforward_verified=True,
+        walkforward_summary={"record": "22-14-0"},
+        rolling_units=-5.5,
+        clv_30d=0.01,
+        output_path=out,
+    )
+    assert killed["status"] == "PASS_KILL_SWITCH_ACTIVE"
+    assert killed["unlocked"] is False
+    assert killed["plays"] == []

@@ -97,6 +97,7 @@ const GUARDS = [
     "pre-sim-total-intelligence-gate",
     ["python", "scripts/guardrails/pre_sim_total_intelligence_gate.py", "--repo-root", ".", "--self-test"],
   ],
+  ["anti-staleness-and-honesty-guard", ["node", "scripts/guardrails/anti-staleness-and-honesty-guard.mjs"]],
 ];
 
 /**

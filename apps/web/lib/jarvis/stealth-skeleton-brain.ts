@@ -610,40 +610,13 @@ export function runJarvisJynxAutonomousBrain(req: {
 
   const gatedGameCalls: JarvisJynxBetCall[] = [
     {
-      matchup: "NE @ DET",
+      matchup: `${WEEK8_GAME_DAY_CATALOG_METADATA.slateWindowLabel} Featured Game`,
       market: "Spread",
-      selection: "DET -7.0",
-      convictionScore: "84/100",
-      clvBps: 112,
-      stageGateDecision: "PLAY",
-      note: "Detroit slot efficiency and trench protection advantage in Miami.",
-    },
-    {
-      matchup: "KC @ ATL",
-      market: "Spread",
-      selection: "GB -3.0",
-      convictionScore: "83/100",
-      clvBps: 105,
-      stageGateDecision: "PLAY",
-      note: "Jordan Love two-TE play-action seam leverage and Gillette ground control.",
-    },
-    {
-      matchup: "LAC @ BAL",
-      market: "Total",
-      selection: "Control Tempo & Red-Zone Field Goal Environment",
-      convictionScore: "81/100",
-      clvBps: 94,
-      stageGateDecision: "PLAY",
-      note: "Dome pressure vs disguised two-high coverage shells favors stalled red-zone drives and kicking volume.",
-    },
-    {
-      matchup: "WSH @ NYG",
-      market: "Spread",
-      selection: "Main Line Steamed Across Key Numbers 3 & 7",
-      convictionScore: "54/100",
-      clvBps: 12,
+      selection: "PASS - Stage-5 Walk-Forward Audit Active",
+      convictionScore: "62/100",
+      clvBps: 0,
       stageGateDecision: "PASS",
-      note: "5-Stage Conjunction Gate PASS discipline: line steamed across key numbers 3 and 7; pivot to player prop markets.",
+      note: "Pass discipline held until walk-forward out-of-sample ROI clears -110 vig; live soft-book price gaps remain open on /ev.",
     },
   ];
 
@@ -655,7 +628,7 @@ export function runJarvisJynxAutonomousBrain(req: {
     )
     .slice(0, 6)
     .map((p) => ({
-      matchup: primaryWriteup?.matchup ?? "Week 10 Slate",
+      matchup: primaryWriteup?.matchup ?? WEEK8_GAME_DAY_CATALOG_METADATA.slateWindowLabel,
       market: p.propType,
       selection: `${p.playerName} ${p.side} ${p.line} ${p.propType}`,
       convictionScore: p.confidence,
@@ -673,23 +646,23 @@ export function runJarvisJynxAutonomousBrain(req: {
     correlationNote: sgp.correlation.replace(/[\u2014\u2013]/g, "-"),
   }));
 
-  // Public social templates: market categories and matchup environment notes ONLY — zero leaked picks!
+  // Public social templates: market categories and matchup environment notes ONLY -- zero leaked picks!
   const contentPack: JarvisJynxContentPack = {
     xPost:
-      `[GSE AUTONOMOUS DESK · ${modelUsed}] Verified Season Record: ${PUBLIC_RECORD_LINE}. ` +
-      `Week 10 Sunday Main Slate (NE @ DET, KC @ ATL, HOU @ CLE) & MNF (LAC @ BAL) 360-degree market categories live: ` +
-      `Game Lines, 1Q/1H Scripts, Red-Zone Kicking FGM, Receiving Volume Props, Correlated SGPs & 14-Player DFS Core. ` +
-      `Full locked card at galaxysportsedge.com/packages.`,
+      `[GSE AUTONOMOUS DESK | ${modelUsed}] Verified Season Record: ${PUBLIC_RECORD_LINE}. ` +
+      `${WEEK8_GAME_DAY_CATALOG_METADATA.slateWindowLabel} market coverage live across ` +
+      `Multi-Sport +EV Pick'em discrepancies (/ev), Trench Protection, Red-Zone Tempo & DraftKings NFL DFS Cores. ` +
+      `Unified Pro & single-slate status at galaxysportsedge.com/pricing.`,
     igCarouselCaption:
-      `Slide 1: Week 10 Autonomous Game-Day Briefing (${WEEK8_GAME_DAY_CATALOG_METADATA.slateWindowLabel}). ` +
-      `Slide 2: Verified Ledger ${PUBLIC_RECORD_LINE} · Composite ${dynamicComposite.formattedScore} across 7 suites. ` +
-      `Slide 3: DFS Optimal Cash Flagship (${STAGE0_VERIFIED_WEEK9_DFS_LINEUPS.cashFlagship.salary} · ${STAGE0_VERIFIED_WEEK9_DFS_LINEUPS.cashFlagship.projectedPts}). ` +
-      `Slide 4: GSI Biomechanics & 4Q Trench Fatigue Overlay. Unlock the full card at galaxysportsedge.com/packages.`,
+      `Slide 1: ${WEEK8_GAME_DAY_CATALOG_METADATA.slateWindowLabel} Game-Day Briefing. ` +
+      `Slide 2: Verified Ledger ${PUBLIC_RECORD_LINE} | Composite ${dynamicComposite.formattedScore} across 7 suites. ` +
+      `Slide 3: Live Multi-Sport PrizePicks & Underdog Price-Gap Board (/ev). ` +
+      `Slide 4: Fourth-Quarter Fatigue & Trench Win-Rate Overlay. Access Pro & DFS at galaxysportsedge.com/pricing.`,
     chalkboardReelScript:
-      `Hook (0-3s): Why the market misprices second-half blitz hot-reads and red-zone stall scripts in Week 10. ` +
+      `Hook (0-3s): Why the market misprices second-half blitz hot-reads and red-zone stall scripts in ${WEEK8_GAME_DAY_CATALOG_METADATA.slateWindowLabel}. ` +
       `Body (3-18s): Disguised pressure packages force faster time-to-throw and funnel targets into high-percentage intermediate route trees while elevating field-goal attempt floors inside the 25-yard line. ` +
       `Every active depth chart and injury redistribution is verified before a single play clears the gate. ` +
-      `CTA (18-25s): Tap the link in bio for our verified ${PUBLIC_RECORD_COUNTS} (${PUBLIC_RECORD_UNITS}) Week 10 card at galaxysportsedge.com/packages.`,
+      `CTA (18-25s): Tap the link in bio for our verified ${PUBLIC_RECORD_COUNTS} (${PUBLIC_RECORD_UNITS}) ledger at galaxysportsedge.com/pricing.`,
     socialArchiveStats: "132 IG + 100 X verified social assets indexed in corpus",
   };
 

@@ -1,6 +1,6 @@
 /**
  * Search & Discovery Metadata Module for Galaxy Sports Edge (`apps/web`).
- * Evergreen, accurate across all active slates (zero hardcoded Week 10 or FanDuel bloat).
+ * Evergreen, accurate across all active slates (zero hardcoded stale-week or unbacked second-book bloat).
  */
 
 import { PUBLIC_RECORD_AS_OF, PUBLIC_RECORD_LINE } from "@/lib/ledger/public-record";

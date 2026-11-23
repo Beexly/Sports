@@ -21,6 +21,7 @@ import pandas as pd
 
 from intelligence.models.hmnn_sequential_filter import (
     CompactHMNNSequentialFilter,
+    VariationalDropConnectHMNN,
     expected_calibration_error,
 )
 from scripts.ops.gse_sniper_card import (
@@ -113,13 +114,18 @@ def run_walkforward_verification(
     )
     games = _build_game_table(df)
     hmnn = CompactHMNNSequentialFilter()
+    elbo_hmnn = VariationalDropConnectHMNN(n_features=6, gamma=0.75, phi=0.25, alpha=0.85, sigma=0.25, c=4.0)
 
     oos_records: List[Dict[str, Any]] = []
     historical_cal_obs: List[tuple[float, int, str]] = []
     sniper_bets: List[Dict[str, Any]] = []
+    elbo_brier_list: List[float] = []
+    elbo_ci95_widths: List[float] = []
 
     for week in sorted(games["week"].unique()):
         wk_df = games[games["week"] == week]
+        wk_X: List[np.ndarray] = []
+        wk_y: List[int] = []
         if int(week) >= 4:
             # Refit gentle calibration strictly from weeks < current week
             if len(historical_cal_obs) >= 24:
@@ -134,6 +140,18 @@ def run_walkforward_verification(
                     home_cover = None
                 else:
                     home_cover = 1 if margin_vs_spread > 0 else 0
+
+                feats, _ = hmnn.build_matchup_features(
+                    home_team=str(row["home_team"]),
+                    away_team=str(row["away_team"]),
+                    spread_line=spread,
+                    roof=str(row["roof"]),
+                    wind_mph=float(row["wind"]),
+                )
+                elbo_pred = elbo_hmnn.predict_posterior(feats[None, :], n_samples=150, seed=202600 + int(week) * 100 + int(idx))
+                p_elbo = float(elbo_pred["p_mean"][0])
+                w95_elbo = float(elbo_pred["ci_width_95"][0])
+                elbo_ci95_widths.append(w95_elbo)
 
                 pred = hmnn.predict_ats_home_posterior(
                     home_team=str(row["home_team"]),
@@ -150,6 +168,9 @@ def run_walkforward_verification(
                 p_away = float(pred["p_away_cover"])
 
                 if home_cover is not None:
+                    elbo_brier_list.append((p_elbo - home_cover) ** 2)
+                    wk_X.append(feats)
+                    wk_y.append(home_cover)
                     historical_cal_obs.append((p_home, home_cover, env))
                     oos_records.append(
                         {
@@ -218,6 +239,8 @@ def run_walkforward_verification(
                     break
 
         # Strictly post-week causal state update AFTER week predictions are logged
+        if len(wk_X) > 0:
+            elbo_hmnn.fit_step_elbo(np.stack(wk_X, axis=0), np.array(wk_y, dtype=np.float64), epochs=15, lr=0.04, seed=2026 + int(week))
         for _, row in wk_df.iterrows():
             hmnn.update_from_settled_game(
                 home_team=str(row["home_team"]),
@@ -259,6 +282,8 @@ def run_walkforward_verification(
         "oos_graded_games": int(len(oos_df)),
         "overall_brier_model": round(float(oos_df["brier_model"].mean()), 5) if len(oos_df) else None,
         "overall_brier_close_baseline": round(float(oos_df["brier_close_baseline"].mean()), 5) if len(oos_df) else None,
+        "hmnn_2004_06963v3_elbo_brier": round(float(np.mean(elbo_brier_list)), 5) if elbo_brier_list else None,
+        "hmnn_2004_06963v3_mean_ci95_width": round(float(np.mean(elbo_ci95_widths)), 4) if elbo_ci95_widths else None,
         "environment_metrics": env_metrics,
         "sniper5_filtered": {
             "bets_placed": len(sniper_bets),

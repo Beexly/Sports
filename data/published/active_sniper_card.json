@@ -1,10 +1,17 @@
 {
   "schema": "gse.sniper5_card.v1",
-  "generated_utc": "2026-11-23T20:34:24.580235+00:00",
+  "generated_utc": "2026-11-23T21:04:02.226648+00:00",
   "status": "PASS_WALKFORWARD_PENDING",
   "unlocked": false,
   "max_weekly_plays": 8,
   "target_range": "3-8",
+  "kill_switch": {
+    "triggered": false,
+    "breaches": [],
+    "rolling_units": 0.0,
+    "clv_30d": 0.0,
+    "unit_floor": -5.0
+  },
   "walkforward_summary": {
     "oos_weeks": "4-11",
     "record": "3-4-0",
