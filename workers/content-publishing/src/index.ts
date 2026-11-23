@@ -47,6 +47,47 @@ export async function runContentPublisher(
   }));
 }
 
+export interface SocialFunnelDraft {
+  readonly id: string;
+  readonly channel: "X_GALAXYSPORTSHQ";
+  readonly headline: string;
+  readonly body: string;
+  readonly ctaUrl: string;
+  readonly draftOnly: true;
+  readonly publishAllowed: false;
+}
+
+/**
+ * Plain-English game-environment & Thanksgiving funnel copy templates (paywall-safe,
+ * strictly draft-only until an explicit operator approves publishing).
+ */
+export function buildThanksgivingAndDailySocialDrafts(
+  siteUrl: string = "https://www.galaxysportsedge.com",
+): ReadonlyArray<SocialFunnelDraft> {
+  return [
+    {
+      id: "mnf-cin-was-env-2026-11-23",
+      channel: "X_GALAXYSPORTSHQ",
+      headline: "MNF Environment Check: CIN at WAS",
+      body:
+        "Protection stress and indoor neutral pace point toward clean situational leverage on Monday Night Football. Free game environment notes and transparent pass discipline are live.",
+      ctaUrl: `${siteUrl}/dfs`,
+      draftOnly: true,
+      publishAllowed: false,
+    },
+    {
+      id: "thanksgiving-week12-5game-pack-2026-11-26",
+      channel: "X_GALAXYSPORTSHQ",
+      headline: "Thanksgiving Week 12 Five-Game Slate",
+      body:
+        "Early-access Thanksgiving pack covering GB at LAR, CHI at DET, PHI at DAL, KC at BUF, and DEN at PIT -- backed by our 30-Day Positive-CLV Pledge.",
+      ctaUrl: `${siteUrl}/packages`,
+      draftOnly: true,
+      publishAllowed: false,
+    },
+  ];
+}
+
 async function main(): Promise<void> {
   if (!CONTENT_WORKER_ENABLED) {
     // eslint-disable-next-line no-console

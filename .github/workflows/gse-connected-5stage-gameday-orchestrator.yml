@@ -124,11 +124,13 @@ jobs:
         with:
           name: gse-pregame-5stage-receipts-${{ github.run_id }}
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 30
           path: |
             data/eval/overnight_w1_to_w11_simulation_battery_2026_11_18.json
             data/eval/dark_intelligence_bakeoff_leaderboard_2026_11_18.json
+            data/eval/nightly_self_learning_telemetry.json
             data/engine/week11_unified_sealed_projections_2026_11_18.json
+            data/engine/sniper_merkle_commitment_latest.json
             data/eval/w11_tnf_zero_surprise_preflight_receipt_2026_11_18.json
             apps/web/lib/slate/current-sealed-slate.json
 

@@ -56,7 +56,10 @@ export type AutonomyActionKind =
   // Structural monitors (owner-only quarantine / refresh / calibration review)
   | "QUARANTINE_SETTLED_STOREFRONT_PACK"
   | "REFRESH_STAGE0_ROSTER_ASOF"
-  | "REVIEW_EPISTEMIC_CALIBRATION_DRIFT";
+  | "REVIEW_EPISTEMIC_CALIBRATION_DRIFT"
+  // Pure owner advisories for live /dfs salary/sidecar wiring & 3-leg challenger promotion
+  | "WIRE_LIVE_DFS_SALARY_OR_ML_SIDECAR"
+  | "PROMOTE_THREE_LEG_CHALLENGER_MODEL";
 
 export interface AutonomyAction {
   readonly kind: AutonomyActionKind;
@@ -124,6 +127,10 @@ export interface AutonomyObservation {
   /** Optional epistemic calibration drift indicator (walk-forward MAE / placebo p-value shift). */
   readonly epistemicCalibrationDriftDetected?: boolean;
   readonly epistemicCalibrationDriftDetail?: string | null;
+  /** Optional readiness booleans for live /dfs sidecar, DK draftgroup feed, & 3-leg challenger gate. */
+  readonly mlSidecarConfigured?: boolean;
+  readonly dfsDraftGroupConfigured?: boolean;
+  readonly threeLegChallengerEligible?: boolean;
 }
 
 /** I8 SLA: free-spine durable snap age ceiling (minutes). */
@@ -567,6 +574,36 @@ export function planAutonomyCycle(obs: AutonomyObservation): AutonomyPlan {
         obs.epistemicCalibrationDriftDetail ??
         "Walk-forward margin MAE or Rademacher placebo p-value drifted on newly settled games; review features without relaxing empirical floors.",
       target: "evaluation:epistemic-gate:review",
+      requiresOwner: true,
+      autonomousSafe: false,
+    });
+  }
+
+  if (obs.mlSidecarConfigured === false || obs.dfsDraftGroupConfigured === false) {
+    severity = worse(severity, "P2");
+    actions.push({
+      kind: "WIRE_LIVE_DFS_SALARY_OR_ML_SIDECAR",
+      priority: 260,
+      severity: "P2",
+      title: "Configure GSE_ML_SERVICE_URL and DK_DRAFT_GROUP_ID for live /dfs",
+      detail:
+        "Live /dfs optimizer requires GSE_ML_SERVICE_URL and DK_DRAFT_GROUP_ID; owner must configure production env secrets without fabricating salaries.",
+      target: "env:GSE_ML_SERVICE_URL|DK_DRAFT_GROUP_ID",
+      requiresOwner: true,
+      autonomousSafe: false,
+    });
+  }
+
+  if (obs.threeLegChallengerEligible === true) {
+    severity = worse(severity, "P3");
+    actions.push({
+      kind: "PROMOTE_THREE_LEG_CHALLENGER_MODEL",
+      priority: 210,
+      severity: "P3",
+      title: "Review 3-leg Challenger promotion candidate",
+      detail:
+        "Challenger cleared OOS Brier, CLV/ROI, and 50%-centered IQR legs in nightly self-learning; owner review required before model promotion.",
+      target: "evaluation:model-promotion-gate",
       requiresOwner: true,
       autonomousSafe: false,
     });

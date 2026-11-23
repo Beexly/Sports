@@ -25,9 +25,11 @@ import { isLiveDfs, resolveDfsSlateProvider } from "@/lib/integrations/dfs";
 import { isConfigured } from "@/lib/integrations/providers";
 import {
   buildEngineSlate,
+  fetchLiveDraftKingsSalaryMap,
   registerEngineDfsProvider,
   type EngineSlateReport,
 } from "@/lib/fantasy/engine-slate";
+import { fetchDfsOptimizePortfolio } from "@sports/prediction-engine/ensemble/remote-model-client";
 
 export const dynamic = "force-dynamic";
 const MAX_TAKE = 20;
@@ -37,6 +39,10 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   if (auth) return auth;
 
   const now = new Date().toISOString();
+  const draftGroupId =
+    request.nextUrl.searchParams.get("draftGroupId")?.trim() ||
+    process.env["DK_DRAFT_GROUP_ID"]?.trim() ||
+    undefined;
 
   // Read-only: count what IS available so the report can say "0 projections"
   // honestly rather than because a query failed.
@@ -56,9 +62,18 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     captureError(err, { route: "cron/engine-dfs-slate" });
   }
 
+  const liveSalaries = draftGroupId ? await fetchLiveDraftKingsSalaryMap(draftGroupId) : null;
+
   let report: EngineSlateReport;
   try {
-    report = await buildEngineSlate({ season, week, now });
+    report = await buildEngineSlate({
+      season,
+      week,
+      now,
+      draftGroupId,
+      salaryByPlayerName: liveSalaries?.ok ? liveSalaries.byName : undefined,
+      salaryByPlayerId: liveSalaries?.ok ? liveSalaries.byId : undefined,
+    });
   } catch (err) {
     captureError(err, { route: "cron/engine-dfs-slate" });
     return NextResponse.json(
@@ -73,17 +88,29 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     );
   }
 
-  // WIRE-UP (motif/audit-fix-props-2026-10-01): this route's header has always
-  // claimed to be "the call site `registerDfsSlateProvider` never had" — now
-  // it actually is one. Register the engine-backed provider with the freshly
-  // built slate so `activeDfsSlate()` can serve measured data instead of the
-  // illustrative fixture.
-  //
-  // Law 3 is respected: registration happens ONLY when the founder's
-  // DFS_PROVIDER flag is set (`isConfigured("dfs")`). Without it,
-  // `resolveDfsSlateProvider` keeps returning the illustrative slate, so
-  // registration alone flips nothing live. The route stays read-only: no DB
-  // write, no flag set, no published number moves.
+  let optimized50ManLineups: unknown = null;
+  const mlUrl = process.env["GSE_ML_SERVICE_URL"]?.trim();
+  if (mlUrl && report.salaryIsReal && report.players.length >= 9) {
+    const res = await fetchDfsOptimizePortfolio(mlUrl, {
+      contest_mode: "50man",
+      num_lineups: 3,
+      players: report.players.slice(0, 180).map((p) => ({
+        player_id: p.id,
+        name: p.name,
+        team: p.team,
+        opponent: p.opp,
+        positions: [p.pos],
+        salary: p.salary,
+        projected_points: p.proj,
+        projected_ownership: p.own,
+        ceiling_points: p.ceiling,
+      })),
+    });
+    if (res.ok) {
+      optimized50ManLineups = res.data.lineups;
+    }
+  }
+
   if (isConfigured("dfs", process.env)) {
     const handle = registerEngineDfsProvider({ season, week, now });
     handle.cache = report;
@@ -95,8 +122,10 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     generatedAt: now,
     season,
     week,
+    draftGroupId: draftGroupId ?? null,
     players: report.players.length,
     dropped: report.dropped.length,
+    optimized50ManLineups,
     sample: report.players.slice(0, MAX_TAKE).map((p) => ({
       name: p.name,
       pos: p.pos,
@@ -111,8 +140,8 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       projection: `MEASURED mean fantasyPointsPpr over the last ${report.window} real games`,
       floorCeiling: `MEASURED observed min/max in the same ${report.window}-game window`,
       salary: report.salaryIsReal
-        ? "licensed feed"
-        : "NOT REAL - no licensed feed, salary is 0 and the cap is a no-op",
+        ? "live DraftKings public draftgroup salary feed"
+        : "UNAVAILABLE - no draftGroupId salary feed loaded; empty slate returned fail-closed",
       ownership: report.ownershipIsAssumed
         ? "ASSUMED neutral 0.5 - not derivable from any repo source, the tournament edge depends on it"
         : "projected",

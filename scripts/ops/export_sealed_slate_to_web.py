@@ -372,6 +372,44 @@ def export_sealed_slate(
     return board
 
 
+def export_dual_surface_slate(
+    source_path: Path = DEFAULT_SOURCE_PATH,
+    public_out: Path = DEFAULT_OUTPUT_PATH,
+    member_out: Path = REPO_ROOT / "data" / "engine" / "member-unlocked-slate.json",
+    sniper_card_path: Path | None = None,
+    dfs_csv_routes: dict[str, str] | None = None,
+    now_utc: datetime | None = None,
+) -> dict[str, Any]:
+    """Export BOTH redacted public sealed slate AND server-only paid-member Sniper/CSV bundle."""
+    public_board = export_sealed_slate(
+        source_path=source_path,
+        output_path=public_out,
+        now_utc=now_utc,
+    )
+    sniper_plays: list[dict[str, Any]] = []
+    if sniper_card_path is not None and sniper_card_path.exists():
+        raw_sniper = json.loads(sniper_card_path.read_text(encoding="utf-8"))
+        if isinstance(raw_sniper, dict):
+            sniper_plays = list(raw_sniper.get("sniper_card") or [])
+        elif isinstance(raw_sniper, list):
+            sniper_plays = list(raw_sniper)
+
+    member_bundle = {
+        "season": public_board["season"],
+        "week": public_board["week"],
+        "seal_digest": public_board["seal_digest"],
+        "generated_at": public_board["generated_at"],
+        "sniperCard": sniper_plays,
+        "dfsCsvExports": dfs_csv_routes or {
+            "mnf_showdown": "/api/packages/mnf-showdown-csv?slug=primetime-showdown",
+            "thanksgiving_pack": "/api/packages/thanksgiving-csv?slug=thanksgiving-slate",
+        },
+    }
+    member_out.parent.mkdir(parents=True, exist_ok=True)
+    member_out.write_text(json.dumps(member_bundle, indent=2, ensure_ascii=True) + "\n", encoding="ascii")
+    return {"public": public_board, "member": member_bundle}
+
+
 def main() -> int:
     """CLI entrypoint to export Week 11 sealed slate JSON for apps/web."""
     board = export_sealed_slate()

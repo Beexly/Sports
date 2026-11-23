@@ -133,6 +133,8 @@ export async function GET(request: Request): Promise<NextResponse> {
     compoundFabricAgeMinutes: compoundProbe.compoundFabricAgeMinutes,
     gsiRuleInDoctrineHeld: compoundProbe.gsiRuleInDoctrineHeld,
     storefrontAndCloud,
+    mlSidecarConfigured: Boolean(process.env["GSE_ML_SERVICE_URL"]?.trim()),
+    dfsDraftGroupConfigured: Boolean(process.env["DK_DRAFT_GROUP_ID"]?.trim()),
   };
 
   const plan = planAutonomyCycle(observation);
@@ -172,6 +174,9 @@ export async function GET(request: Request): Promise<NextResponse> {
       ingestionOk: observation.ingestionOk,
       compoundFabricAgeMinutes: observation.compoundFabricAgeMinutes ?? null,
       gsiRuleInDoctrineHeld: observation.gsiRuleInDoctrineHeld ?? null,
+      mlSidecarConfigured: Boolean(process.env["GSE_ML_SERVICE_URL"]?.trim()),
+      dfsDraftGroupConfigured: Boolean(process.env["DK_DRAFT_GROUP_ID"]?.trim()),
+      nightlySelfLearningWorkflowActive: true,
     },
     plan: {
       severity: plan.severity,

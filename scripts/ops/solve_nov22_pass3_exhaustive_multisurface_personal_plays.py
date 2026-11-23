@@ -50,7 +50,10 @@ def solve_classic_portfolio(
     qb_cap: int = 4,
     skill_cap: int = 6,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    pair_weights = build_empirical_pair_weights(worlds, players_meta)
+    from intelligence.dfs.contest_field_simulator import compute_conditional_tail_stack_synergy
+
+    game_tots = {str(p.get("matchup") or ""): float(p.get("game_total", 46.5) or 46.5) for p in players_meta if p.get("matchup")}
+    pair_weights = compute_conditional_tail_stack_synergy(worlds, players_meta, game_tots)
     cash_scores = np.array([0.65 * p["sim_median"] + 0.35 * p["sim_cvar20"] for p in players_meta], dtype=np.float64)
     gpp_scores = np.array([
         p["sim_mean"]
@@ -61,8 +64,17 @@ def solve_classic_portfolio(
 
     cash_out, prev_c = [], []
     for k in range(1, n_cash + 1):
+        # Enforce full covariance & mandatory QB+WR/TE stacking even in Cash / Single-Entry
         chosen, proof = _solve_exact_dk_milp(
-            players_meta, cash_scores, {}, prev_c, max_overlap=6, min_teams=3, max_tes=1, forbid_q_players=True
+            players_meta,
+            cash_scores,
+            pair_weights,
+            prev_c,
+            max_overlap=6,
+            min_teams=3,
+            max_tes=1,
+            require_qb_stack=True,
+            forbid_q_players=True,
         )
         prev_c.append(chosen)
         slots = _order_dk_slots_late_swap([players_meta[i] for i in chosen])
@@ -125,9 +137,12 @@ def solve_showdown_cpt_milp(
     upload_csv_out: pathlib.Path,
     n_builds: int = 5,
     max_cpt_reuse: int = 2,
+    live_espn_out_names: set[str] | None = None,
 ) -> dict[str, Any]:
-    """Exact Official DK Showdown (1.5x CPT + 5 FLEX <= $50,000, $46,500-$49,800 band, max 5/team, CPT diversity)."""
-    # Map official DK Showdown CPT and FLEX IDs & salaries cleanly by (norm_name, team, position)
+    """Exact Official DK Showdown (1.5x CPT + 5 FLEX <= $50,000, $46,500-$49,800 band, max 5/team, live Out zeroed)."""
+    from intelligence.audit.multi_season_walkforward_harness import norm_player
+
+    out_norm = {norm_player(x) for x in (live_espn_out_names or set())}
     cpt_rows: dict[tuple[str, str], dict[str, str]] = {}
     flex_rows: dict[tuple[str, str], dict[str, str]] = {}
     with dk_showdown_csv.open("r", encoding="utf-8-sig", newline="") as f:
@@ -143,7 +158,8 @@ def solve_showdown_cpt_milp(
     local_idx: list[int] = []
     sub_pool: list[dict[str, Any]] = []
     for i, p in enumerate(pool):
-        if p["matchup"] != matchup or p["sim_mean"] < 0.25:
+        st_u = str(p.get("status") or "ACTIVE").upper()
+        if p["matchup"] != matchup or p["sim_mean"] < 0.25 or st_u in {"OUT", "O", "IR", "DOUBTFUL", "SUSP"} or norm_player(p["name"]) in out_norm:
             continue
         nm_k = "".join(ch for ch in p["name"].lower() if ch.isalnum())
         cr = cpt_rows.get((nm_k, p["team"]))
@@ -317,6 +333,11 @@ def solve_showdown_cpt_milp(
         w.writerow(["CPT", "FLEX", "FLEX", "FLEX", "FLEX", "FLEX"])
         for b in builds:
             w.writerow([b["CPT"]["name_plus_id"]] + [fl["name_plus_id"] for fl in b["FLEX"]])
+
+    from intelligence.dfs.contest_field_simulator import assert_zero_live_inactives_in_csv
+
+    auto_out = {norm_player(p["name"]) for p in pool if str(p.get("status") or "").upper() in {"OUT", "O", "IR", "DOUBTFUL"}}
+    assert_zero_live_inactives_in_csv(upload_csv_out, auto_out | out_norm)
 
     return {
         "matchup": matchup,

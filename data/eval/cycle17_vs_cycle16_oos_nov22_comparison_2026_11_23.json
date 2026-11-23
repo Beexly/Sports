@@ -1,0 +1,735 @@
+{
+  "schema": "gse_cycle17_vs_cycle16_oos_comparison_v1",
+  "generated_at_utc": "2026-11-23T13:11:55Z",
+  "ml_stack_w10": {
+    "n_train_rows": 2021,
+    "oof_total_mae": 10.307
+  },
+  "cycle16_baseline": {
+    "periods": {
+      "overall": {
+        "wins": 28,
+        "losses": 34,
+        "pushes": 2
+      },
+      "by_period": {
+        "full_game": {
+          "wins": 14,
+          "losses": 10,
+          "pushes": 1
+        },
+        "1H": {
+          "wins": 10,
+          "losses": 11,
+          "pushes": 0
+        },
+        "1Q": {
+          "wins": 4,
+          "losses": 13,
+          "pushes": 1
+        }
+      },
+      "by_market": {
+        "spread": {
+          "wins": 10,
+          "losses": 15,
+          "pushes": 2
+        },
+        "moneyline": {
+          "wins": 8,
+          "losses": 11,
+          "pushes": 0
+        },
+        "total_under": {
+          "wins": 2,
+          "losses": 6,
+          "pushes": 0
+        },
+        "total_over": {
+          "wins": 8,
+          "losses": 2,
+          "pushes": 0
+        }
+      }
+    },
+    "props": {
+      "overall": {
+        "wins": 126,
+        "losses": 112,
+        "total": 238
+      },
+      "by_direction": {
+        "OVER": {
+          "wins": 24,
+          "losses": 14
+        },
+        "UNDER": {
+          "wins": 102,
+          "losses": 98
+        }
+      },
+      "by_market": {
+        "anytime_td": {
+          "wins": 13,
+          "losses": 8,
+          "hit_rate": 0.619,
+          "signed_bias": 0.09,
+          "mae": 0.41,
+          "iqr_hits": 20,
+          "iqr_n": 21,
+          "iqr_pct": 0.9524
+        },
+        "fg_made": {
+          "wins": 3,
+          "losses": 6,
+          "hit_rate": 0.3333,
+          "signed_bias": 0.321,
+          "mae": 1.297,
+          "iqr_hits": 0,
+          "iqr_n": 0,
+          "iqr_pct": null
+        },
+        "ints": {
+          "wins": 4,
+          "losses": 1,
+          "hit_rate": 0.8,
+          "signed_bias": -0.116,
+          "mae": 0.696,
+          "iqr_hits": 4,
+          "iqr_n": 5,
+          "iqr_pct": 0.8
+        },
+        "pass_att": {
+          "wins": 4,
+          "losses": 4,
+          "hit_rate": 0.5,
+          "signed_bias": 3.034,
+          "mae": 7.521,
+          "iqr_hits": 0,
+          "iqr_n": 0,
+          "iqr_pct": null
+        },
+        "pass_comp": {
+          "wins": 3,
+          "losses": 2,
+          "hit_rate": 0.6,
+          "signed_bias": 0.716,
+          "mae": 3.76,
+          "iqr_hits": 0,
+          "iqr_n": 0,
+          "iqr_pct": null
+        },
+        "pass_tds": {
+          "wins": 3,
+          "losses": 4,
+          "hit_rate": 0.4286,
+          "signed_bias": 0.66,
+          "mae": 0.92,
+          "iqr_hits": 5,
+          "iqr_n": 7,
+          "iqr_pct": 0.7143
+        },
+        "pass_yds": {
+          "wins": 3,
+          "losses": 5,
+          "hit_rate": 0.375,
+          "signed_bias": 3.984,
+          "mae": 32.486,
+          "iqr_hits": 5,
+          "iqr_n": 8,
+          "iqr_pct": 0.625
+        },
+        "rec_yds": {
+          "wins": 34,
+          "losses": 30,
+          "hit_rate": 0.5312,
+          "signed_bias": 1.885,
+          "mae": 18.488,
+          "iqr_hits": 35,
+          "iqr_n": 64,
+          "iqr_pct": 0.5469
+        },
+        "receptions": {
+          "wins": 34,
+          "losses": 37,
+          "hit_rate": 0.4789,
+          "signed_bias": 0.419,
+          "mae": 1.301,
+          "iqr_hits": 55,
+          "iqr_n": 71,
+          "iqr_pct": 0.7746
+        },
+        "rush_att": {
+          "wins": 11,
+          "losses": 6,
+          "hit_rate": 0.6471,
+          "signed_bias": 1.638,
+          "mae": 4.076,
+          "iqr_hits": 0,
+          "iqr_n": 0,
+          "iqr_pct": null
+        },
+        "rush_yds": {
+          "wins": 14,
+          "losses": 9,
+          "hit_rate": 0.6087,
+          "signed_bias": 11.003,
+          "mae": 21.701,
+          "iqr_hits": 10,
+          "iqr_n": 23,
+          "iqr_pct": 0.4348
+        }
+      },
+      "iqr_hits": 134,
+      "iqr_n": 199,
+      "iqr_coverage_pct": 0.6734,
+      "range_80_pct": 0.9045,
+      "realized_ece_4bin": 0.1241,
+      "outcome_brier": 0.26332,
+      "pit_ks_stat": 0.1476
+    }
+  },
+  "cycle17_oos": {
+    "periods": {
+      "overall": {
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0
+      },
+      "by_period": {
+        "full_game": {
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0
+        },
+        "1H": {
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0
+        },
+        "1Q": {
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0
+        }
+      },
+      "by_market": {}
+    },
+    "props": {
+      "overall": {
+        "wins": 21,
+        "losses": 23,
+        "total": 44
+      },
+      "by_direction": {
+        "OVER": {
+          "wins": 7,
+          "losses": 3
+        },
+        "UNDER": {
+          "wins": 14,
+          "losses": 20
+        }
+      },
+      "by_market": {
+        "fg_made": {
+          "wins": 1,
+          "losses": 0,
+          "hit_rate": 1.0,
+          "signed_bias": 1.45,
+          "mae": 1.45,
+          "iqr_hits": 0,
+          "iqr_n": 0,
+          "iqr_pct": null
+        },
+        "pass_comp": {
+          "wins": 1,
+          "losses": 0,
+          "hit_rate": 1.0,
+          "signed_bias": -0.47,
+          "mae": 0.47,
+          "iqr_hits": 1,
+          "iqr_n": 1,
+          "iqr_pct": 1.0
+        },
+        "rec_yds": {
+          "wins": 4,
+          "losses": 6,
+          "hit_rate": 0.4,
+          "signed_bias": 8.571,
+          "mae": 27.603,
+          "iqr_hits": 3,
+          "iqr_n": 10,
+          "iqr_pct": 0.3
+        },
+        "receptions": {
+          "wins": 9,
+          "losses": 12,
+          "hit_rate": 0.4286,
+          "signed_bias": 0.637,
+          "mae": 1.07,
+          "iqr_hits": 15,
+          "iqr_n": 21,
+          "iqr_pct": 0.7143
+        },
+        "rush_yds": {
+          "wins": 6,
+          "losses": 5,
+          "hit_rate": 0.5455,
+          "signed_bias": 8.476,
+          "mae": 21.996,
+          "iqr_hits": 5,
+          "iqr_n": 11,
+          "iqr_pct": 0.4545
+        }
+      },
+      "iqr_hits": 24,
+      "iqr_n": 43,
+      "iqr_coverage_pct": 0.5581,
+      "range_80_pct": 0.8372,
+      "realized_ece_4bin": 0.06042,
+      "outcome_brier": 0.24596,
+      "pit_ks_stat": 0.2349
+    }
+  },
+  "cycle17_oos_full_board": {
+    "periods": {
+      "overall": {
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0
+      },
+      "by_period": {
+        "full_game": {
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0
+        },
+        "1H": {
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0
+        },
+        "1Q": {
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0
+        }
+      },
+      "by_market": {}
+    },
+    "props": {
+      "overall": {
+        "wins": 209,
+        "losses": 218,
+        "total": 427
+      },
+      "by_direction": {
+        "OVER": {
+          "wins": 60,
+          "losses": 66
+        },
+        "UNDER": {
+          "wins": 149,
+          "losses": 152
+        }
+      },
+      "by_market": {
+        "fg_made": {
+          "wins": 9,
+          "losses": 13,
+          "hit_rate": 0.4091,
+          "signed_bias": 0.138,
+          "mae": 1.106,
+          "iqr_hits": 0,
+          "iqr_n": 0,
+          "iqr_pct": null
+        },
+        "pass_att": {
+          "wins": 8,
+          "losses": 13,
+          "hit_rate": 0.381,
+          "signed_bias": 2.023,
+          "mae": 7.83,
+          "iqr_hits": 10,
+          "iqr_n": 21,
+          "iqr_pct": 0.4762
+        },
+        "pass_comp": {
+          "wins": 9,
+          "losses": 12,
+          "hit_rate": 0.4286,
+          "signed_bias": 1.114,
+          "mae": 4.769,
+          "iqr_hits": 11,
+          "iqr_n": 21,
+          "iqr_pct": 0.5238
+        },
+        "pass_yds": {
+          "wins": 6,
+          "losses": 15,
+          "hit_rate": 0.2857,
+          "signed_bias": 12.021,
+          "mae": 52.697,
+          "iqr_hits": 9,
+          "iqr_n": 21,
+          "iqr_pct": 0.4286
+        },
+        "rec_yds": {
+          "wins": 65,
+          "losses": 59,
+          "hit_rate": 0.5242,
+          "signed_bias": 0.684,
+          "mae": 19.797,
+          "iqr_hits": 66,
+          "iqr_n": 124,
+          "iqr_pct": 0.5323
+        },
+        "receptions": {
+          "wins": 64,
+          "losses": 60,
+          "hit_rate": 0.5161,
+          "signed_bias": 0.116,
+          "mae": 1.573,
+          "iqr_hits": 82,
+          "iqr_n": 124,
+          "iqr_pct": 0.6613
+        },
+        "rush_att": {
+          "wins": 17,
+          "losses": 16,
+          "hit_rate": 0.5152,
+          "signed_bias": -0.608,
+          "mae": 3.579,
+          "iqr_hits": 19,
+          "iqr_n": 33,
+          "iqr_pct": 0.5758
+        },
+        "rush_yds": {
+          "wins": 31,
+          "losses": 30,
+          "hit_rate": 0.5082,
+          "signed_bias": -1.079,
+          "mae": 18.117,
+          "iqr_hits": 28,
+          "iqr_n": 61,
+          "iqr_pct": 0.459
+        }
+      },
+      "iqr_hits": 225,
+      "iqr_n": 405,
+      "iqr_coverage_pct": 0.5556,
+      "range_80_pct": 0.8321,
+      "realized_ece_4bin": 0.05674,
+      "outcome_brier": 0.25574,
+      "pit_ks_stat": 0.0847
+    }
+  },
+  "tier_monotonicity": {
+    "STANDARD_TIER_B": {
+      "wins": 14,
+      "losses": 16
+    },
+    "SNIPER_TIER_A": {
+      "wins": 6,
+      "losses": 7
+    },
+    "RESEARCH_TIER_C": {
+      "wins": 238,
+      "losses": 235
+    }
+  },
+  "multi_side_games_count": 0,
+  "dfs_backtest": {
+    "lineups": [
+      {
+        "id": "CYCLE16-CASH-1",
+        "realized_dk_pts": 122.04,
+        "field_beat_rate": 0.3673,
+        "breakdown": {
+          "Joe Milton III": 6.34,
+          "Chuba Hubbard": 27.0,
+          "Tony Pollard": 14.0,
+          "Luther Burden III": 3.3,
+          "Khalil Shakir": 18.3,
+          "Caleb Douglas": 5.0,
+          "Trey McBride": 14.8,
+          "Emmett Johnson": 27.3,
+          "Cowboys": 6.0
+        }
+      },
+      {
+        "id": "50MAN-2",
+        "realized_dk_pts": 127.18,
+        "field_beat_rate": 0.449,
+        "breakdown": {
+          "Chuba Hubbard": 27.0,
+          "Trey McBride": 14.8,
+          "Tony Pollard": 14.0,
+          "Emmett Johnson": 27.3,
+          "Tyler Shough": 15.28,
+          "Carnell Tate": 13.8,
+          "Jordyn Tyson": 2.0,
+          "Caleb Douglas": 5.0,
+          "Giants": 8.0
+        }
+      }
+    ],
+    "best_dk_pts": 127.18,
+    "mean_dk_pts": 124.61
+  },
+  "c17_top_50man_lineup": {
+    "id": "50MAN-2",
+    "slots": {
+      "QB": {
+        "dk_id": "44981579",
+        "name_plus_id": "Tyler Shough (44981579)",
+        "name": "Tyler Shough",
+        "position": "QB",
+        "roster_position": "QB",
+        "salary": 5800,
+        "team": "NO",
+        "opponent": "CHI",
+        "matchup": "NO@CHI",
+        "kickoff_utc": "2026-11-22T18:00Z",
+        "status": "ACTIVE",
+        "player_gp": 9,
+        "pbp_dk_pg": 18.62,
+        "dk_avg_ppg": 18.8,
+        "sim_mean": 17.837,
+        "sim_median": 16.397,
+        "sim_std": 7.995,
+        "sim_p10": 8.894,
+        "sim_p90": 29.062,
+        "sim_p99": 41.584,
+        "sim_cvar20": 8.615,
+        "boom_prob": 0.4493,
+        "pts_per_1k": 3.075,
+        "game_total": 44.5
+      },
+      "RB1": {
+        "dk_id": "44981662",
+        "name_plus_id": "Chuba Hubbard (44981662)",
+        "name": "Chuba Hubbard",
+        "position": "RB",
+        "roster_position": "RB/FLEX",
+        "salary": 7500,
+        "team": "CAR",
+        "opponent": "BAL",
+        "matchup": "BAL@CAR",
+        "kickoff_utc": "2026-11-22T18:00Z",
+        "status": "ACTIVE",
+        "player_gp": 9,
+        "pbp_dk_pg": 20.09,
+        "dk_avg_ppg": 20.8,
+        "sim_mean": 24.113,
+        "sim_median": 21.79,
+        "sim_std": 12.985,
+        "sim_p10": 8.797,
+        "sim_p90": 44.056,
+        "sim_p99": 52.0,
+        "sim_cvar20": 8.44,
+        "boom_prob": 0.4813,
+        "pts_per_1k": 3.215,
+        "game_total": 44.5
+      },
+      "RB2": {
+        "dk_id": "44981676",
+        "name_plus_id": "Tony Pollard (44981676)",
+        "name": "Tony Pollard",
+        "position": "RB",
+        "roster_position": "RB/FLEX",
+        "salary": 6500,
+        "team": "TEN",
+        "opponent": "DAL",
+        "matchup": "TEN@DAL",
+        "kickoff_utc": "2026-11-22T18:00Z",
+        "status": "ACTIVE",
+        "player_gp": 9,
+        "pbp_dk_pg": 15.6,
+        "dk_avg_ppg": 16.3,
+        "sim_mean": 21.22,
+        "sim_median": 18.201,
+        "sim_std": 12.613,
+        "sim_p10": 7.397,
+        "sim_p90": 40.439,
+        "sim_p99": 52.0,
+        "sim_cvar20": 7.081,
+        "boom_prob": 0.4631,
+        "pts_per_1k": 3.265,
+        "game_total": 44.5
+      },
+      "WR1": {
+        "dk_id": "44981982",
+        "name_plus_id": "Carnell Tate (44981982)",
+        "name": "Carnell Tate",
+        "position": "WR",
+        "roster_position": "WR/FLEX",
+        "salary": 5500,
+        "team": "TEN",
+        "opponent": "DAL",
+        "matchup": "TEN@DAL",
+        "kickoff_utc": "2026-11-22T18:00Z",
+        "status": "Q",
+        "player_gp": 7,
+        "pbp_dk_pg": 11.61,
+        "dk_avg_ppg": 11.8,
+        "sim_mean": 14.103,
+        "sim_median": 12.524,
+        "sim_std": 8.658,
+        "sim_p10": 4.393,
+        "sim_p90": 25.98,
+        "sim_p99": 40.422,
+        "sim_cvar20": 4.168,
+        "boom_prob": 0.316,
+        "pts_per_1k": 2.564,
+        "game_total": 44.5
+      },
+      "WR2": {
+        "dk_id": "44981992",
+        "name_plus_id": "Jordyn Tyson (44981992)",
+        "name": "Jordyn Tyson",
+        "position": "WR",
+        "roster_position": "WR/FLEX",
+        "salary": 5200,
+        "team": "NO",
+        "opponent": "CHI",
+        "matchup": "NO@CHI",
+        "kickoff_utc": "2026-11-22T18:00Z",
+        "status": "ACTIVE",
+        "player_gp": 2,
+        "pbp_dk_pg": 13.0,
+        "dk_avg_ppg": 12.5,
+        "sim_mean": 11.962,
+        "sim_median": 10.632,
+        "sim_std": 7.436,
+        "sim_p10": 3.73,
+        "sim_p90": 22.069,
+        "sim_p99": 36.217,
+        "sim_cvar20": 3.468,
+        "boom_prob": 0.2569,
+        "pts_per_1k": 2.3,
+        "game_total": 44.5
+      },
+      "WR3": {
+        "dk_id": "44982028",
+        "name_plus_id": "Caleb Douglas (44982028)",
+        "name": "Caleb Douglas",
+        "position": "WR",
+        "roster_position": "WR/FLEX",
+        "salary": 4400,
+        "team": "MIA",
+        "opponent": "BUF",
+        "matchup": "MIA@BUF",
+        "kickoff_utc": "2026-11-22T18:00Z",
+        "status": "ACTIVE",
+        "player_gp": 6,
+        "pbp_dk_pg": 11.78,
+        "dk_avg_ppg": 11.8,
+        "sim_mean": 11.663,
+        "sim_median": 10.092,
+        "sim_std": 7.994,
+        "sim_p10": 2.786,
+        "sim_p90": 23.001,
+        "sim_p99": 35.643,
+        "sim_cvar20": 2.738,
+        "boom_prob": 0.3305,
+        "pts_per_1k": 2.651,
+        "game_total": 44.5
+      },
+      "TE": {
+        "dk_id": "44982398",
+        "name_plus_id": "Trey McBride (44982398)",
+        "name": "Trey McBride",
+        "position": "TE",
+        "roster_position": "TE/FLEX",
+        "salary": 6600,
+        "team": "ARI",
+        "opponent": "KC",
+        "matchup": "ARI@KC",
+        "kickoff_utc": "2026-11-22T18:00Z",
+        "status": "ACTIVE",
+        "player_gp": 10,
+        "pbp_dk_pg": 17.15,
+        "dk_avg_ppg": 17.5,
+        "sim_mean": 20.578,
+        "sim_median": 18.618,
+        "sim_std": 10.029,
+        "sim_p10": 8.977,
+        "sim_p90": 34.5,
+        "sim_p99": 48.771,
+        "sim_cvar20": 8.469,
+        "boom_prob": 0.4512,
+        "pts_per_1k": 3.118,
+        "game_total": 44.5
+      },
+      "FLEX": {
+        "dk_id": "44981684",
+        "name_plus_id": "Emmett Johnson (44981684)",
+        "name": "Emmett Johnson",
+        "position": "RB",
+        "roster_position": "RB/FLEX",
+        "salary": 6000,
+        "team": "KC",
+        "opponent": "ARI",
+        "matchup": "ARI@KC",
+        "kickoff_utc": "2026-11-22T18:00Z",
+        "status": "ACTIVE",
+        "player_gp": 7,
+        "pbp_dk_pg": 10.66,
+        "dk_avg_ppg": 11.3,
+        "sim_mean": 26.135,
+        "sim_median": 24.39,
+        "sim_std": 13.268,
+        "sim_p10": 9.407,
+        "sim_p90": 46.594,
+        "sim_p99": 52.0,
+        "sim_cvar20": 9.243,
+        "boom_prob": 0.678,
+        "pts_per_1k": 4.356,
+        "game_total": 44.5
+      },
+      "DST": {
+        "dk_id": "44982696",
+        "name_plus_id": "Giants (44982696)",
+        "name": "Giants",
+        "position": "DST",
+        "roster_position": "DST",
+        "salary": 2200,
+        "team": "NYG",
+        "opponent": "JAX",
+        "matchup": "JAX@NYG",
+        "kickoff_utc": "2026-11-22T21:25Z",
+        "status": "ACTIVE",
+        "player_gp": 0,
+        "pbp_dk_pg": 6.0,
+        "dk_avg_ppg": 6.0,
+        "sim_mean": 4.999,
+        "sim_median": 5.0,
+        "sim_std": 4.383,
+        "sim_p10": 0.0,
+        "sim_p90": 11.0,
+        "sim_p99": 17.0,
+        "sim_cvar20": -0.607,
+        "boom_prob": 0.0798,
+        "pts_per_1k": 2.272,
+        "game_total": 44.5
+      }
+    },
+    "players": [
+      "Chuba Hubbard|CAR|RB",
+      "Trey McBride|ARI|TE",
+      "Tony Pollard|TEN|RB",
+      "Emmett Johnson|KC|RB",
+      "Tyler Shough|NO|QB",
+      "Carnell Tate|TEN|WR",
+      "Jordyn Tyson|NO|WR",
+      "Caleb Douglas|MIA|WR",
+      "Giants|NYG|DST"
+    ],
+    "salary_used": 49700,
+    "sim_mean": 152.61,
+    "win_1st_of_50_prob": 0.7376,
+    "score_50man_objective": 56.6448
+  }
+}

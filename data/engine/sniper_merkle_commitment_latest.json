@@ -1,0 +1,45 @@
+{
+  "schema": "gse_merkle_slate_commitment_v1",
+  "slateKey": "w11_mnf_cin_was_sniper",
+  "frozenAtUtc": "2026-11-23T13:12:00Z",
+  "committed_count": 4,
+  "merkle_root": "840fbfa98801c95c8cd860759e842fc33af63b0693b86ee5ebb7ede7ea1b06c6",
+  "leaves": [
+    {
+      "pickId": "w11_mnf_chigokonkwo_rec_yds",
+      "canonicalPayload": "2026_11_CIN_WAS|REC_YDS|Chig Okonkwo UNDER 43.5|43.5|-110|STRONG_PLAY|2026-11-24T01:15:00Z",
+      "contentHash": "e4c0bbc6ffe0a2b9bac4b9a042f10966ccf2a04ffec3cfde198dab1541b208a3",
+      "frozenAt": "2026-11-23T13:12:00Z",
+      "kickoffAt": "2026-11-24T01:15:00Z",
+      "grade": "STRONG_PLAY"
+    },
+    {
+      "pickId": "w11_mnf_jaydendaniels_rush_yds",
+      "canonicalPayload": "2026_11_CIN_WAS|RUSH_YDS|Jayden Daniels UNDER 41.5|41.5|-110|STRONG_PLAY|2026-11-24T01:15:00Z",
+      "contentHash": "b8a451c04a8d329efe74600445e92fd808963b30d411835dcb742a596698aaac",
+      "frozenAt": "2026-11-23T13:12:00Z",
+      "kickoffAt": "2026-11-24T01:15:00Z",
+      "grade": "STRONG_PLAY"
+    },
+    {
+      "pickId": "w11_mnf_antoniowilliams_receptions",
+      "canonicalPayload": "2026_11_CIN_WAS|RECEPTIONS|Antonio Williams UNDER 3.5|3.5|-110|ELITE_PLAY|2026-11-24T01:15:00Z",
+      "contentHash": "0a80e4532fb4c37646eeaac23fe711e878b89b5f355890030ecbeadabdbc1b6a",
+      "frozenAt": "2026-11-23T13:12:00Z",
+      "kickoffAt": "2026-11-24T01:15:00Z",
+      "grade": "ELITE_PLAY"
+    },
+    {
+      "pickId": "w11_mnf_chasebrown_rec_yds",
+      "canonicalPayload": "2026_11_CIN_WAS|REC_YDS|Chase Brown UNDER 26.5|26.5|-110|STRONG_PLAY|2026-11-24T01:15:00Z",
+      "contentHash": "554e7b96331460d8d5fe3413a5c5867f90e671989f910929a01b606cf69977db",
+      "frozenAt": "2026-11-23T13:12:00Z",
+      "kickoffAt": "2026-11-24T01:15:00Z",
+      "grade": "STRONG_PLAY"
+    }
+  ],
+  "targets": {
+    "neon_configured": false,
+    "r2_configured": false
+  }
+}

@@ -68,6 +68,12 @@ export interface EngineSlateOptions {
   readonly now: string;
   /** Licensed salary feed, when one exists. Absent = salaryIsReal false. */
   readonly salaryByPlayerId?: Readonly<Record<string, number>>;
+  /** Live DraftKings salary feed keyed by normalized player name. */
+  readonly salaryByPlayerName?: Readonly<Record<string, number>>;
+  /** Optional DraftKings draftGroupId to fetch live public salary CSV. */
+  readonly draftGroupId?: string;
+  /** Injected fetch for deterministic tests without live network. */
+  readonly fetchImpl?: typeof fetch;
   /** Measured adjustment magnitudes; absent = adjustments stay uncalibrated. */
   readonly magnitudes?: Readonly<Record<string, number>>;
   /** Minimum games in the window for a player to be projectable at all. */
@@ -105,11 +111,101 @@ export interface EngineSlateReport {
 }
 
 const NEUTRAL_OWNERSHIP = 0.5;
+const DK_AVAILABLE_PLAYERS_URL = "https://www.draftkings.com/lineup/getavailableplayerscsv";
+
+export function normalizePlayerNameKey(name: string): string {
+  return name
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((tok) => tok.length > 0 && !new Set(["jr", "sr", "ii", "iii", "iv", "v"]).has(tok))
+    .join("");
+}
+
+function splitCsvLine(line: string): string[] {
+  const out: string[] = [];
+  let cur = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i += 1) {
+    const ch = line[i]!;
+    if (ch === '"') {
+      inQuotes = !inQuotes;
+    } else if (ch === "," && !inQuotes) {
+      out.push(cur.trim());
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+export function parseDraftKingsSalaryCsv(csvText: string): {
+  readonly byName: Record<string, number>;
+  readonly byId: Record<string, number>;
+} {
+  const lines = csvText.split(/\r?\n/).filter((l) => l.trim().length > 0);
+  if (lines.length < 2) return { byName: {}, byId: {} };
+  const headers = splitCsvLine(lines[0]!).map((h) => h.toLowerCase());
+  const nameIdx = headers.findIndex((h) => h === "name");
+  const idIdx = headers.findIndex((h) => h === "id");
+  const salIdx = headers.findIndex((h) => h === "salary");
+  if (nameIdx < 0 || salIdx < 0) return { byName: {}, byId: {} };
+
+  const byName: Record<string, number> = {};
+  const byId: Record<string, number> = {};
+  for (let i = 1; i < lines.length; i += 1) {
+    const cols = splitCsvLine(lines[i]!);
+    const rawName = cols[nameIdx] ?? "";
+    const rawId = idIdx >= 0 ? (cols[idIdx] ?? "") : "";
+    const sal = Number(cols[salIdx] ?? "0");
+    if (!rawName || !Number.isFinite(sal) || sal <= 0) continue;
+    const nk = normalizePlayerNameKey(rawName);
+    if (nk) byName[nk] = sal;
+    if (rawId) byId[rawId] = sal;
+  }
+  return { byName, byId };
+}
+
+export async function fetchLiveDraftKingsSalaryMap(
+  draftGroupId: string,
+  fetchImpl?: typeof fetch,
+): Promise<{ readonly byName: Record<string, number>; readonly byId: Record<string, number>; readonly ok: boolean }> {
+  const cleanId = draftGroupId.replace(/[^\d]/g, "");
+  if (!cleanId) return { byName: {}, byId: {}, ok: false };
+  const fetcher = fetchImpl ?? fetch;
+  try {
+    const resp = await fetcher(
+      `${DK_AVAILABLE_PLAYERS_URL}?contestTypeId=21&draftGroupId=${cleanId}`,
+      { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(4000) },
+    );
+    if (!resp.ok) return { byName: {}, byId: {}, ok: false };
+    const text = await resp.text();
+    const parsed = parseDraftKingsSalaryCsv(text);
+    const ok = Object.keys(parsed.byName).length > 0;
+    return { ...parsed, ok };
+  } catch {
+    return { byName: {}, byId: {}, ok: false };
+  }
+}
 
 export async function buildEngineSlate(
   options: EngineSlateOptions,
 ): Promise<EngineSlateReport> {
   const { season, week, now, minGames = 2 } = options;
+  let salaryByName = options.salaryByPlayerName;
+  let salaryById = options.salaryByPlayerId;
+  if (!salaryByName && !salaryById && options.draftGroupId) {
+    const live = await fetchLiveDraftKingsSalaryMap(options.draftGroupId, options.fetchImpl);
+    if (live.ok) {
+      salaryByName = live.byName;
+      salaryById = live.byId;
+    }
+  }
+  const hasSalaryFeed = salaryById !== undefined || salaryByName !== undefined;
 
   // Real, measured per-game production. Ordered so `take` yields the most
   // RECENT games, which is what a projection window means.
@@ -233,7 +329,19 @@ export async function buildEngineSlate(
     const fp = rollup.get(playerId)?.find((x) => x.target === "fantasy_points");
     if (fp) finalProj = applyFantasyAdjustment(proj, fp.net, adjustmentsCalibrated);
 
-    const salary = options.salaryByPlayerId?.[playerId];
+    const salary =
+      salaryById?.[playerId] ??
+      salaryByName?.[normalizePlayerNameKey(meta.fullName)];
+
+    if (hasSalaryFeed && (salary === undefined || salary <= 0)) {
+      dropped.push({
+        playerId,
+        name: meta.fullName,
+        games: w.games,
+        reason: "missing live DraftKings salary — zero-salary fiction blocked",
+      });
+      continue;
+    }
 
     out.push({
       id: playerId,
@@ -256,7 +364,7 @@ export async function buildEngineSlate(
     dropped,
     adjustmentCount: adjustments.length,
     adjustmentsCalibrated,
-    salaryIsReal: options.salaryByPlayerId !== undefined,
+    salaryIsReal: hasSalaryFeed,
     ownershipIsAssumed: true,
     window: PROJECTION_WINDOW,
     season,

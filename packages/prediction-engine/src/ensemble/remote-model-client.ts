@@ -119,10 +119,16 @@ export const DEFAULT_TIMEOUT_MS = 2000;
 /** Canonical ML sidecar endpoint paths (`/predict/etkf` & `/predict/tda`). */
 export const GSE_ML_PREDICT_ETKF_PATH = "/predict/etkf" as const;
 export const GSE_ML_PREDICT_TDA_PATH = "/predict/tda" as const;
+export const GSE_ML_PREDICT_NFL_SLATE_PATH = "/predict/nfl-slate" as const;
+export const GSE_ML_DFS_OPTIMIZE_PATH = "/dfs/optimize" as const;
 
 export function buildGseMlServiceEndpointUrl(
   baseUrl: string,
-  path: typeof GSE_ML_PREDICT_ETKF_PATH | typeof GSE_ML_PREDICT_TDA_PATH,
+  path:
+    | typeof GSE_ML_PREDICT_ETKF_PATH
+    | typeof GSE_ML_PREDICT_TDA_PATH
+    | typeof GSE_ML_PREDICT_NFL_SLATE_PATH
+    | typeof GSE_ML_DFS_OPTIMIZE_PATH,
 ): string {
   const trimmed = baseUrl.trim();
   let end = trimmed.length;
@@ -732,4 +738,135 @@ export async function guardedFetchModelPrediction(
     breaker.recordOutcome(endpoint.name, "failure", nowMs);
     return { name: endpoint.name, reason: "network_error", detail: describeError(err) };
   }
+}
+
+export interface NflSlateGamePayload {
+  readonly game_id: string;
+  readonly matchup: string;
+  readonly away_team: string;
+  readonly home_team: string;
+  readonly market_total: number;
+  readonly home_spread: number;
+  readonly indoor?: boolean;
+  readonly wind_mph?: number;
+  readonly off_rz_td_aw?: number;
+  readonly off_rz_td_hm?: number;
+  readonly def_rz_td_aw?: number;
+  readonly def_rz_td_hm?: number;
+  readonly db_out_count?: number;
+  readonly pace_sec?: number;
+}
+
+export interface NflSlatePredictResponse {
+  readonly model: string;
+  readonly season: number;
+  readonly week: number;
+  readonly untrained_experimental_heads_quarantined: boolean;
+  readonly quarantined_heads: readonly string[];
+  readonly games: readonly {
+    readonly game_id: string;
+    readonly matchup: string;
+    readonly projected_total: number;
+    readonly projected_home_margin: number;
+    readonly home_win_prob: number;
+    readonly away_win_prob: number;
+    readonly layer2_total_delta: number;
+    readonly sniper_eligible: boolean;
+  }[];
+}
+
+export interface DfsOptimizePlayerPayload {
+  readonly player_id: string;
+  readonly name: string;
+  readonly team: string;
+  readonly opponent: string;
+  readonly positions: readonly string[];
+  readonly salary: number;
+  readonly projected_points: number;
+  readonly projected_ownership?: number;
+  readonly ceiling_points?: number;
+  readonly projection_std?: number;
+  readonly injury_status?: string;
+  readonly game_id?: string;
+}
+
+export interface DfsOptimizeResponse {
+  readonly model: string;
+  readonly contest_mode: string;
+  readonly zero_inactive_verified: boolean;
+  readonly eligible_count: number;
+  readonly blocked_count: number;
+  readonly seed: number;
+  readonly lineups: readonly {
+    readonly lineup_index: number;
+    readonly mode: string;
+    readonly total_salary: number;
+    readonly total_projected_points: number;
+    readonly slots: readonly {
+      readonly slot: string;
+      readonly player_id: string;
+      readonly name: string;
+      readonly team: string;
+      readonly salary: number;
+      readonly projected_points: number;
+    }[];
+  }[];
+}
+
+async function postValidatedSidecarJson<T>(
+  baseUrl: string,
+  path: typeof GSE_ML_PREDICT_NFL_SLATE_PATH | typeof GSE_ML_DFS_OPTIMIZE_PATH,
+  payload: unknown,
+  deps: FetchModelPredictionDeps = {},
+  timeoutMs: number = 4000,
+): Promise<{ ok: true; data: T } | { ok: false; detail: string }> {
+  const url = buildGseMlServiceEndpointUrl(baseUrl, path);
+  const check = validateEndpointUrl(url);
+  if (!check.ok) {
+    return { ok: false, detail: check.detail ?? "invalid gse-ml-service URL" };
+  }
+  const fetchImpl = deps.fetch ?? fetch;
+  try {
+    const resp = await fetchImpl(url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+      redirect: "manual",
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (resp.status >= 300 && resp.status < 400) {
+      const loc = resp.headers.get("location") ?? "";
+      if (locationIsInternalTargetLocation(loc)) {
+        return { ok: false, detail: `blocked internal redirect: ${loc}` };
+      }
+    }
+    if (!resp.ok) {
+      return { ok: false, detail: `HTTP ${resp.status}` };
+    }
+    const data = (await resp.json()) as T;
+    return { ok: true, data };
+  } catch (err) {
+    return { ok: false, detail: describeError(err) };
+  }
+}
+
+export function fetchNflSlatePredictions(
+  baseUrl: string,
+  payload: { readonly season: number; readonly week: number; readonly games: readonly NflSlateGamePayload[] },
+  deps: FetchModelPredictionDeps = {},
+): Promise<{ ok: true; data: NflSlatePredictResponse } | { ok: false; detail: string }> {
+  return postValidatedSidecarJson<NflSlatePredictResponse>(baseUrl, GSE_ML_PREDICT_NFL_SLATE_PATH, payload, deps);
+}
+
+export function fetchDfsOptimizePortfolio(
+  baseUrl: string,
+  payload: {
+    readonly contest_mode: "50man" | "cash" | "gpp" | "showdown" | "classic";
+    readonly num_lineups: number;
+    readonly out_player_names?: readonly string[];
+    readonly players: readonly DfsOptimizePlayerPayload[];
+  },
+  deps: FetchModelPredictionDeps = {},
+): Promise<{ ok: true; data: DfsOptimizeResponse } | { ok: false; detail: string }> {
+  return postValidatedSidecarJson<DfsOptimizeResponse>(baseUrl, GSE_ML_DFS_OPTIMIZE_PATH, payload, deps);
 }

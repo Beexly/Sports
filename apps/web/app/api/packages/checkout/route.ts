@@ -15,6 +15,7 @@ import {
   membershipCheckoutAvailability,
 } from "@/lib/packages/two-door-offers";
 import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
+import { trackConversionFunnelEvent } from "@/lib/packages/member-delivery";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -147,6 +148,7 @@ export async function POST(req: Request) {
         { status: 400 },
       );
     }
+    void trackConversionFunnelEvent("checkout_started", { packageSlug, creditBack, plan });
 
     const origin = resolveSafeOrigin(req);
 

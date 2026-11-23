@@ -296,40 +296,23 @@ def _solve_exact_dk_milp(
 
 
 def build_empirical_pair_weights(worlds: np.ndarray, pool: list[dict[str, Any]]) -> dict[tuple[int, int], float]:
-    """Extract empirical Pass-2 simulation correlation bonuses between same-game players."""
+    """Extract empirical upper-tail simulation correlation bonuses (fixes shootout WR1+WR2 sign bug)."""
+    from intelligence.dfs.contest_field_simulator import compute_conditional_tail_stack_synergy
+
+    game_tots = {str(p.get("matchup") or ""): float(p.get("game_total", 46.5) or 46.5) for p in pool if p.get("matchup")}
+    raw_pairs = compute_conditional_tail_stack_synergy(worlds, pool, game_tots)
+    # Also enforce classic QB/WR minimum stack affinity floor and DST fade
     n = len(pool)
-    # Standardize worlds
-    w64 = worlds.astype(np.float64)
-    means = w64.mean(axis=0)
-    stds = np.maximum(1e-6, w64.std(axis=0))
-    pairs: dict[tuple[int, int], float] = {}
+    pairs: dict[tuple[int, int], float] = dict(raw_pairs)
     for i in range(n):
-        if pool[i]["sim_mean"] < 3.0 and pool[i]["position"] != "DST":
-            continue
         for j in range(i + 1, n):
-            if pool[j]["sim_mean"] < 3.0 and pool[j]["position"] != "DST":
+            if pool[i].get("matchup") != pool[j].get("matchup"):
                 continue
-            if pool[i]["matchup"] != pool[j]["matchup"]:
-                continue
-            corr = float(np.mean((w64[:, i] - means[i]) * (w64[:, j] - means[j])) / (stds[i] * stds[j]))
             pos_i, pos_j = pool[i]["position"], pool[j]["position"]
             tm_i, tm_j = pool[i]["team"], pool[j]["team"]
-            bonus = 0.0
-            if tm_i == tm_j:
-                if (pos_i == "QB" and pos_j in ("WR", "TE")) or (pos_j == "QB" and pos_i in ("WR", "TE")):
-                    bonus = max(1.5, 4.5 * corr)
-                elif pos_i == "RB" and pos_j == "RB":
-                    bonus = min(-1.5, -2.5 * abs(corr))
-                elif pos_i in ("WR", "TE") and pos_j in ("WR", "TE"):
-                    bonus = min(0.0, 2.0 * corr)
-            else:
-                if (pos_i == "QB" and pos_j in ("WR", "TE")) or (pos_j == "QB" and pos_i in ("WR", "TE")):
-                    bonus = max(0.8, 2.8 * max(0.0, corr))
-                elif (pos_i == "DST" and pos_j != "DST") or (pos_j == "DST" and pos_i != "DST"):
-                    bonus = min(-1.8, -3.5 * abs(corr))
-            if abs(bonus) >= 0.35:
-                pairs[(i, j)] = round(bonus, 4)
-    return pairs
+            if tm_i != tm_j and ((pos_i == "DST" and pos_j != "DST") or (pos_j == "DST" and pos_i != "DST")):
+                pairs[(i, j)] = min(pairs.get((i, j), 0.0), -1.8)
+    return {k: v for k, v in pairs.items() if abs(v) >= 0.35}
 
 
 def _build_evans_late_swap_pivots(pool: list[dict[str, Any]]) -> list[dict[str, Any]]:

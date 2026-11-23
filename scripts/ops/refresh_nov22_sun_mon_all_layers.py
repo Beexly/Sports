@@ -242,26 +242,61 @@ def compute_layer1_pbp_usage(repo_root: pathlib.Path) -> dict[str, Any]:
             ws["epa_sum"] += epa
             ws["plays"] += 1
 
+    snap_map: dict[str, dict[int, float]] = {}
+    snap_by_name: dict[str, dict[int, float]] = {}
+    snap_path = repo_root / "data" / "nflverse" / "snap_counts_2026_w1_w10.parquet"
+    if snap_path.exists():
+        try:
+            sdf = pd.read_parquet(snap_path)
+            for sr in sdf.itertuples(index=False):
+                snm = _norm_player(str(getattr(sr, "player", "") or ""))
+                stm = normalize_team(str(getattr(sr, "team", "") or ""))
+                swk = int(getattr(sr, "week", 0) or 0)
+                spct_raw = getattr(sr, "offense_pct", None)
+                if not snm or swk <= 0 or spct_raw is None or pd.isna(spct_raw):
+                    continue
+                spct = float(spct_raw)
+                snap_map.setdefault(f"{snm}|{stm}", {})[swk] = spct
+                snap_by_name.setdefault(snm, {})[swk] = max(spct, snap_by_name.get(snm, {}).get(swk, 0.0))
+        except Exception:
+            pass
+
+    from intelligence.models.prop_distribution_calibrator import compute_healthy_role_usage
+
     # Also build name-only index (handles traded players like Geno Smith, Mike Evans, Kenneth Walker III)
     by_name: dict[str, dict[str, Any]] = {}
     for k, v in player_stats.items():
         wks_sorted = sorted(v["weeks"])
-        gp = max(1, len(wks_sorted))
-        v["player_gp"] = gp
-        v["weeks"] = wks_sorted
-        tm_l4_set = set(sorted(team_weeks.get(v["team"], set()))[-4:])
-        l4_active_wks = [w for w in wks_sorted if w in tm_l4_set]
         bw = v["by_week"]
+        pl_snaps = snap_map.get(k) or snap_by_name.get(_norm_player(v["name"])) or {}
+        healthy = compute_healthy_role_usage(bw, pl_snaps, min_healthy_snap_pct=0.22)
+        h_wks = healthy["healthy_weeks"] or wks_sorted
+        gp = max(1, int(healthy["healthy_gp"] or len(wks_sorted)))
+        v["player_gp"] = gp
+        v["healthy_gp"] = gp
+        v["raw_gp"] = len(wks_sorted)
+        v["excluded_exit_weeks"] = healthy["excluded_exit_weeks"]
+        v["weeks"] = h_wks
+        tm_l4_set = set(sorted(team_weeks.get(v["team"], set()))[-4:])
+        l4_active_wks = [w for w in h_wks if w in tm_l4_set]
         v["l4_gp"] = len(l4_active_wks)
         v["l4_rush_att"] = int(round(sum(bw[w]["rush_att"] for w in l4_active_wks if w in bw)))
         v["l4_rush_yds"] = round(sum(bw[w]["rush_yds"] for w in l4_active_wks if w in bw), 1)
         v["l4_receptions"] = int(round(sum(bw[w]["receptions"] for w in l4_active_wks if w in bw)))
         v["l4_rec_yds"] = round(sum(bw[w]["rec_yds"] for w in l4_active_wks if w in bw), 1)
-        w_den = sum(0.78 ** (10 - w) for w in wks_sorted)
-        v["ewma_rush_att_pg"] = round(sum((0.78 ** (10 - w)) * bw[w]["rush_att"] for w in wks_sorted if w in bw) / max(1e-9, w_den), 3)
-        v["ewma_rush_yds_pg"] = round(sum((0.78 ** (10 - w)) * bw[w]["rush_yds"] for w in wks_sorted if w in bw) / max(1e-9, w_den), 3)
-        v["ewma_receptions_pg"] = round(sum((0.78 ** (10 - w)) * bw[w]["receptions"] for w in wks_sorted if w in bw) / max(1e-9, w_den), 3)
-        v["ewma_rec_yds_pg"] = round(sum((0.78 ** (10 - w)) * bw[w]["rec_yds"] for w in wks_sorted if w in bw) / max(1e-9, w_den), 3)
+        w_den = sum(0.78 ** (10 - w) for w in h_wks)
+        v["ewma_rush_att_pg"] = round(sum((0.78 ** (10 - w)) * bw[w]["rush_att"] for w in h_wks if w in bw) / max(1e-9, w_den), 3)
+        v["ewma_rush_yds_pg"] = round(sum((0.78 ** (10 - w)) * bw[w]["rush_yds"] for w in h_wks if w in bw) / max(1e-9, w_den), 3)
+        v["ewma_receptions_pg"] = round(sum((0.78 ** (10 - w)) * bw[w]["receptions"] for w in h_wks if w in bw) / max(1e-9, w_den), 3)
+        v["ewma_rec_yds_pg"] = round(sum((0.78 ** (10 - w)) * bw[w]["rec_yds"] for w in h_wks if w in bw) / max(1e-9, w_den), 3)
+        # Recompute healthy totals for clean per-game rates when injury-exit weeks excluded
+        if healthy["excluded_exit_weeks"]:
+            v["rush_att"] = int(round(healthy["totals"]["rush_att"]))
+            v["rush_yds"] = round(healthy["totals"]["rush_yds"], 1)
+            v["rush_tds"] = int(round(healthy["totals"]["rush_tds"]))
+            v["targets"] = int(round(healthy["totals"]["targets"]))
+            v["receptions"] = int(round(healthy["totals"]["receptions"]))
+            v["rec_yds"] = round(healthy["totals"]["rec_yds"], 1)
         v.pop("by_week", None)
         dk_pts = (
             v["pass_yds"] * 0.04

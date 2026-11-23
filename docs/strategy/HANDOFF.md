@@ -3,6 +3,22 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-23 (2026-11-23 CT -- Cycle 17 Full-Stack Overhaul: OOS Calibration, 50-Man DFS Field Simulator, `/dfs` Live Salaries, `/autonomy-kernel` Advisories, Nightly Self-Learning & Grant Proof Pack)
+
+- **What changed**:
+  - Added purged walk-forward feature store & Cycle 16/17 ground-truth benchmark (`intelligence/audit/multi_season_walkforward_harness.py`, `data/nflverse/week11_sunday_actuals_2026_11_22.json`).
+  - Replaced hardcoded Cycle 16 scalars (`0.962*0.922` RB cuts, `0.92*0.84` FGA deflator, continuous Dirichlet `1Q`, `0.72` Q-DNP zero-injection, spot-starter QB1 inheritance) with `intelligence/models/market_residual_ml_stack.py`, `prop_distribution_calibrator.py`, and `period_and_total_engine.py`, wired into `refresh_nov22_sun_mon_all_layers.py`, `run_nov22_sun_mon_jev_pass3_and_variations.py`, and `scripts/ops/gse_connected_game_workflow.py`.
+  - Replaced linear Stage-5 confidence formula with `intelligence/gates/sniper_stage5_conjunction_gate.py` (OOF logit-temp + Layer-1 market anchoring, `>1.35-1.75 SD` unexplained divergence firewall, joint `|rho| <= 0.35`, max `1` side/ML period bet per matchup via `correlated_card_optimizer.py`).
+  - Built `intelligence/dfs/contest_field_simulator.py` (`50-Man League` 49-opponent simulator, backup-QB passing prior, positive shootout `WR+WR` upper-tail synergy, live ESPN `Out` hard lock & CSV validator) and wired `POST /predict/nfl-slate` + `POST /dfs/optimize` (`gse-ml-service/app/main.py`) straight into `packages/prediction-engine/src/ensemble/remote-model-client.ts`, `apps/web/lib/fantasy/engine-slate.ts`, and `apps/web/app/api/cron/engine-dfs-slate/route.ts`.
+  - Built nightly self-learning loop + 3-leg Challenger promotion gate (`scripts/ops/nightly_self_learning_loop.py`, `.github/workflows/gse-nightly-self-learning.yml`, strict `data/mind_staging/` staging), `platform_health_and_hook_doctor.py`, pre-kickoff Merkle commitment builder (`commit_sniper_slate_to_neon_and_r2.py`), dual-surface member delivery (`member-delivery.ts`, `export_dual_surface_slate`), `build_investor_and_grant_proof_pack.py`, and owner-only advisories (`WIRE_LIVE_DFS_SALARY_OR_ML_SIDECAR`, `PROMOTE_THREE_LEG_CHALLENGER_MODEL`) inside `apps/web/lib/autonomy/operating-kernel.ts`.
+- **What was proven**:
+  - Strict OOS Nov 22 replay (`2019-2026 W10` train -> `W11 Nov 22` Sunday 11-game test): `rush_yds` signed bias `-1.079` yds (from `+11.003`), `fg_made` bias `+0.138` (from `+0.321`), `p10-p90` coverage `0.8321` (from `0.9045`), `p25-p75` IQR `0.5556` (from `0.6734`), card ECE `0.06042` (from `0.1241`), `multi_side_games = 0` (vs `28-34` period volume), and `50MAN-2` scored `127.18` DK pts (`44.9%` beat rate vs Cycle 16 Cash #1 `122.04` / `36.73%`).
+  - Full test verification: `20/20` Python tests across 7 Cycle 17 test files, `360 passed, 3 skipped` in `gse-ml-service/app/tests/`, `29` autonomy kernel/executor tests + `57` web Vitest tests, `5` content-publishing tests, `node scripts/trust-gate.mjs`, `node apps/mobile/scripts/lint-rules.js`, and `python scripts/guardrails/connected-workflow-dossier-guard.py`.
+- **What was not / host caveat**:
+  - `npm run guardrails` passed `37/38`; `dependency-audit` failed in the local Windows environment due to host `npm` config (`--allow-scripts is not allowed in project-scoped installs`). Live MNF (`CIN @ WAS`) settles tonight (Nov 23) and Week 12 Thanksgiving slates launch Thu Nov 26.
+- **Next role must do**:
+  - Verify MNF `CIN @ WAS` post-game grading via `scripts/ops/nightly_self_learning_loop.py` and monitor `/packages` & `/dfs` after setting production `GSE_ML_SERVICE_URL` and `DK_DRAFT_GROUP_ID`. ---
+
 ## 2026-11-22 (2026-11-22 CT -- Overnight REALIGN Cycle 16: Leading Sim/5-Surface MILP, `rush_att` Workhorse/4Q-Blowout Fix (`0.02042 -> 0.01826`), Cycle 15 Step 4 Failures Closed (`apps/mobile` Typecheck `0` & `65` Pytest `488/488`), `181` Web Suites & Helpline Disclosure Fix)
 
 - **What changed**:

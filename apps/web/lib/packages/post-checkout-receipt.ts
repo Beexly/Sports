@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/seo/site-url";
+import { trackConversionFunnelEvent } from "@/lib/packages/member-delivery";
 
 export interface PostCheckoutReceiptInput {
   readonly email: string | null | undefined;
@@ -28,6 +29,12 @@ export async function sendPostCheckoutUnlockReceipt(
   input: PostCheckoutReceiptInput,
 ): Promise<PostCheckoutReceiptResult> {
   const unlockUrl = buildPackageUnlockUrl(input.packageSlug, input.sessionId);
+  void trackConversionFunnelEvent("unlock_verified", {
+    packageSlug: input.packageSlug,
+    sessionId: input.sessionId,
+    amountCents: input.amountCents,
+    email: input.email ?? undefined,
+  });
   const email = (input.email ?? "").trim();
   const resendKey = (process.env.RESEND_API_KEY ?? "").trim();
 

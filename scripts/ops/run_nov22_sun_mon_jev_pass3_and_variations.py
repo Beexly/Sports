@@ -277,6 +277,16 @@ def simulate_pass3_worlds(
     for idx, p in enumerate(pool):
         player_idx_by_team.setdefault(p["team"], []).append(idx)
 
+    from intelligence.models.period_and_total_engine import (
+        compute_layered_game_expectation,
+        simulate_discrete_period_scores,
+    )
+    from intelligence.models.prop_distribution_calibrator import (
+        fit_walkforward_dispersion_params,
+        simulate_drive_stall_field_goals,
+    )
+
+    disp_cfg = fit_walkforward_dispersion_params()
     game_summaries: dict[str, Any] = {}
     game_period_worlds: dict[str, dict[str, np.ndarray]] = {}
     team_fg_made: dict[str, np.ndarray] = {}
@@ -309,7 +319,7 @@ def simulate_pass3_worlds(
         ) -> tuple[float, float, float, float]:
             o_ppg = float((off_comp.get("offense_pg") or {}).get("pf_pg") or off_c.get("off_ppg") or 22.2)
             d_ppg = float((def_comp.get("defense_pg") or {}).get("pa_pg") or def_c.get("def_ppg_allowed") or 22.2)
-            base = 22.2 + 0.55 * (o_ppg - 22.2) + 0.50 * (d_ppg - 22.2)
+            base = 0.52 * o_ppg + 0.48 * d_ppg
             base += 0.22 * (off_c["srs"] - def_c["srs"])
             base += (off_c["off_epa"] - def_c["def_epa"]) * 5.5
             sit = 1.00 if is_home else -1.00
@@ -333,32 +343,44 @@ def simulate_pass3_worlds(
         aw_comp, hm_comp = g.get("away_compendium") or {}, g.get("home_compendium") or {}
         raw_aw, sit_aw, aw_o_ppg, aw_d_ppg = _team_raw_and_sit(aw_ctx, hm_ctx, aw_j, aw_p2, p3["away_pass3_pts_delta"], aw_comp, hm_comp, is_home=False)
         raw_hm, sit_hm, hm_o_ppg, hm_d_ppg = _team_raw_and_sit(hm_ctx, aw_ctx, hm_j, hm_p2, p3["home_pass3_pts_delta"], hm_comp, aw_comp, is_home=True)
-        # Decouple orthogonalized expected margin from total so SRS/PPG/EPA do not double-count 1.95x on side spreads
+        # Layer 1 Market anchor (if supplied) + Layer 2 indoor/RZ preservation without 44.4 compression
         exp_tot = float(np.clip(raw_aw + raw_hm, 28.0, 74.0))
         net_ppg_diff = (hm_o_ppg - hm_d_ppg) - (aw_o_ppg - aw_d_ppg)
         srs_diff = float(hm_ctx["srs"] - aw_ctx["srs"])
         net_epa_diff = float((hm_ctx["off_epa"] - hm_ctx["def_epa"]) - (aw_ctx["off_epa"] - aw_ctx["def_epa"]))
         exp_margin = 1.85 + 0.24 * net_ppg_diff + 0.25 * srs_diff + 4.0 * net_epa_diff + 0.65 * (sit_hm - sit_aw)
-        mu_aw = float(np.clip(0.5 * (exp_tot - exp_margin), 9.5, 42.0))
-        mu_hm = float(np.clip(0.5 * (exp_tot + exp_margin), 9.5, 42.0))
+        mkt_l1 = g.get("market_layer1") or {"total": exp_tot, "home_spread": -exp_margin}
+        layered = compute_layered_game_expectation(
+            {
+                "indoor": bool(wx.get("indoor", False)),
+                "wind_mph": wind,
+                "off_rz_td_aw": float(aw_ctx.get("rz_td_pct", 0.56)),
+                "off_rz_td_hm": float(hm_ctx.get("rz_td_pct", 0.56)),
+                "db_out_count": len(aw_ctx.get("db_out", [])) + len(hm_ctx.get("db_out", [])),
+                "pace_sec": float(aw_ctx.get("pace_sec", 27.5) or 27.5),
+            },
+            market_layer1=mkt_l1,
+            residual_bundle=g.get("residual_bundle"),
+            mode="layered_stack",
+        )
+        mu_aw = float(np.clip(0.5 * layered["mu_aw"] + 0.5 * (0.5 * (exp_tot - exp_margin)), 9.5, 42.0))
+        mu_hm = float(np.clip(0.5 * layered["mu_hm"] + 0.5 * (0.5 * (exp_tot + exp_margin)), 9.5, 42.0))
 
         t_raw = rng.standard_t(df=4.0, size=(N_WORLDS, 3))
         z_env = t_raw[:, 0] / math.sqrt(2.0)
         z_aw = 0.55 * z_env + 0.835 * (t_raw[:, 1] / math.sqrt(2.0))
         z_hm = 0.55 * z_env + 0.835 * (t_raw[:, 2] / math.sqrt(2.0))
-        z_script = rng.normal(0.0, 1.0, size=N_WORLDS)
-        pts_aw = np.clip(mu_aw + 7.2 * z_aw + 4.4 * z_script, 3.0, 56.0)
-        pts_hm = np.clip(mu_hm + 7.2 * z_hm - 4.4 * z_script, 3.0, 56.0)
-
-        # Split full-game scores into 1Q and 1H using JEV Pass 3 opening-script & 1H/2H skew
-        q1_share_mu = float(np.clip(0.225 + p3["q1_scoring_share_shift"], 0.16, 0.30))
-        h1_share_mu = float(np.clip(0.508 + p3["h1_scoring_share_shift"], 0.43, 0.59))
-        # Dirichlet period split across (Q1, Q2, H2) -> preserves Q1 + Q2 = 1H and 1H + H2 = Full exactly!
-        alpha_per = np.array([q1_share_mu, max(0.14, h1_share_mu - q1_share_mu), max(0.32, 1.0 - h1_share_mu)]) * 9.5
-        per_aw = rng.dirichlet(alpha_per, size=N_WORLDS)
-        per_hm = rng.dirichlet(alpha_per, size=N_WORLDS)
-        q1_aw, h1_aw = pts_aw * per_aw[:, 0], pts_aw * (per_aw[:, 0] + per_aw[:, 1])
-        q1_hm, h1_hm = pts_hm * per_hm[:, 0], pts_hm * (per_hm[:, 0] + per_hm[:, 1])
+        per_discrete = simulate_discrete_period_scores(
+            mu_aw,
+            mu_hm,
+            q1_share_shift=float(p3["q1_scoring_share_shift"]),
+            h1_share_shift=float(p3["h1_scoring_share_shift"]),
+            n_worlds=N_WORLDS,
+            rng=rng,
+        )
+        pts_aw, pts_hm = per_discrete["pts_aw"].astype(np.float64), per_discrete["pts_hm"].astype(np.float64)
+        q1_aw, q1_hm = per_discrete["q1_aw"].astype(np.float64), per_discrete["q1_hm"].astype(np.float64)
+        h1_aw, h1_hm = per_discrete["h1_aw"].astype(np.float64), per_discrete["h1_hm"].astype(np.float64)
 
         game_period_worlds[m] = {
             "pts_aw": pts_aw, "pts_hm": pts_hm,
@@ -405,14 +427,20 @@ def simulate_pass3_worlds(
             off_pass_gross = off_pass_ypg + 9.5
             def_pass_gross = def_pass_ypg + 9.5
             qb_pbp_py = off_pass_gross
-            if starter_qb and starter_qb.get("pbp_usage") and int(starter_qb.get("player_gp") or 0) > 0:
-                qgp = int(starter_qb["player_gp"])
-                w_qb = qgp / (qgp + 3.0)
-                qb_pbp_py = w_qb * (float(starter_qb["pbp_usage"].get("pass_yds", 0.0)) / qgp) + (1.0 - w_qb) * off_pass_gross
+            if starter_qb:
+                q_sal = float(starter_qb.get("salary") or 0.0)
+                qgp = int(starter_qb.get("healthy_gp") or starter_qb.get("player_gp") or 0)
+                if q_sal <= 5000.0 and qgp < 3:
+                    # Low-salary spot starter / backup QB must NOT inherit 100% of QB1's full-season team volume
+                    obs_bak = float((starter_qb.get("pbp_usage") or {}).get("pass_yds", 0.0)) / max(1, qgp) if qgp > 0 else 182.0
+                    qb_pbp_py = 0.72 * (0.65 * 185.0 + 0.35 * obs_bak) + 0.28 * off_pass_gross
+                elif starter_qb.get("pbp_usage") and qgp > 0:
+                    w_qb = qgp / (qgp + 3.0)
+                    qb_pbp_py = w_qb * (float(starter_qb["pbp_usage"].get("pass_yds", 0.0)) / qgp) + (1.0 - w_qb) * off_pass_gross
             anchor_pass = 0.50 * qb_pbp_py + 0.25 * off_pass_gross + 0.25 * def_pass_gross
             anchor_rush = 0.55 * off_rush_ypg + 0.45 * def_rush_ypg
 
-            # Hierarchical PBP Field Goal + Drive-Outcome Kicking Layer (Masters #5 + Sweeps #5)
+            # Hierarchical PBP Field Goal + Drive-Outcome Kicking Layer (unbiased drive stalls, ZERO 0.92*0.84 deflator)
             tm_eb_fga = float(fg_priors["team_eb_fga"].get(tm, 2.09))
             tm_avg_k_dist = float(fg_priors["team_eb_dist"].get(tm, 40.8))
             is_outdoor_fg = 0.0 if wx.get("indoor", False) else 1.0
@@ -429,10 +457,14 @@ def simulate_pass3_worlds(
                 + k_eb_lo
             )
             p_fg_make = float(np.clip(1.0 / (1.0 + math.exp(-float(np.clip(logit_fg, -6.0, 6.0)))), 0.62, 0.94))
-            wp_world_pre = 1.0 / (1.0 + np.exp(-np.clip((team_pts - opp_pts) / 7.5, -6.0, 6.0)))
-            mu_fga_tm = np.clip((0.55 * tm_eb_fga + 0.45 * (2.09 + 0.032 * (team_pts - 22.2))) * 0.92 * np.where(wp_world_pre < 0.30, 0.84, 1.00), 0.85, 3.4)
-            fga_w = rng.poisson(np.maximum(0.25, mu_fga_tm * rng.gamma(8.5, 1.0 / 8.5, size=N_WORLDS)))
-            fg_made_w = rng.binomial(fga_w, p_fg_make)
+            fg_made_w = simulate_drive_stall_field_goals(
+                team_pts=team_pts,
+                opp_pts=opp_pts,
+                is_q4_trailing_9plus=((opp_pts - team_pts) >= 13.0),
+                rz_conv_prob=float(tm_ctx.get("rz_td_pct", 0.56)),
+                fg_priors={"team_eb_fga": tm_eb_fga, "p_fg_make": p_fg_make},
+                rng=rng,
+            )
             team_fg_made[tm] = fg_made_w.astype(np.float32)
             mean_fg_pts = 3.0 * float(np.mean(fg_made_w))
 
@@ -440,11 +472,11 @@ def simulate_pass3_worlds(
             exp_off_tds_game += float(np.mean(team_off_tds))
             pass_share = float(np.clip(
                 0.55 * tm_j["jev_pass_rate"] + 0.45 * tm_ctx["early_down_pass_rate"] + 0.04 * tm_p2["net_pass_efficiency_tilt"],
-                0.44, 0.72,
+                0.34, 0.72,
             ))
             wp_world = 1.0 / (1.0 + np.exp(-np.clip((team_pts - opp_pts) / 7.5, -6.0, 6.0)))
-            wp_pass_shift = np.where(wp_world < 0.20, 0.042, np.where(wp_world < 0.30, 0.022, np.where(wp_world > 0.72, -0.030, -0.035 * (wp_world - 0.50))))
-            script_pass_w = np.clip(pass_share + 0.0045 * (opp_pts - team_pts) + wp_pass_shift, 0.38, 0.78)
+            wp_pass_shift = np.where(wp_world < 0.20, 0.048, np.where(wp_world < 0.30, 0.025, np.where(wp_world > 0.72, -0.095, -0.055 * (wp_world - 0.50))))
+            script_pass_w = np.clip(pass_share + 0.0045 * (opp_pts - team_pts) + wp_pass_shift, 0.34, 0.78)
             mu_tm_pts = float(np.mean(team_pts))
             team_pass_yds = np.clip(anchor_pass + (team_pts - mu_tm_pts) * 4.2 + (script_pass_w - pass_share) * 145.0 + 28.0 * z_tm, 105.0, 455.0)
             team_rush_yds = np.clip(anchor_rush + (team_pts - mu_tm_pts) * 2.1 - (script_pass_w - pass_share) * 105.0 + 18.0 * z_tm, 42.0, 265.0)
@@ -590,11 +622,10 @@ def simulate_pass3_worlds(
                     nm_l = pool[p_i]["name"].lower()
                     if "mike evans" in nm_l and evans_override is not None:
                         q_active[:, col_j] = float(evans_override)
-                    elif pool[p_i]["status"] == "Q":
-                        q_active[:, col_j] = (rng.random(N_WORLDS) < 0.72).astype(np.float64)
+                    # Active-only prop conditioning (0% DNP zero injection on Q tags — props VOID on DNP)
 
-                # Conserved completion, yardage (position/aDOT YPR), and red-zone receiving TD shares
-                alpha_vec = np.maximum(0.005, (raw_w / max(1e-9, raw_w.sum())) * 15.5)
+                # Conserved completion, yardage (position/aDOT YPR), and red-zone receiving TD shares (calibrated dispersion)
+                alpha_vec = np.maximum(0.01, (raw_w / max(1e-9, raw_w.sum())) * float(disp_cfg["target_conc"]))
                 dir_draws = rng.gamma(alpha_vec, 1.0, size=(N_WORLDS, len(rec_candidates))) * q_active
                 comp_shares = dir_draws / np.maximum(1e-9, dir_draws.sum(axis=1, keepdims=True))
                 yds_raw = comp_shares * eb_ypr_vec[None, :]
@@ -776,7 +807,7 @@ def simulate_pass3_worlds(
                 12.0, 48.0,
             )
             raw_rb_rush_att = np.maximum(10.0, team_all_rush_att - qb_rush_att_exp - wr_sweep_att_exp)
-            team_rb_rush_att = np.clip(raw_rb_rush_att * 0.962, 10.0, 36.0)
+            team_rb_rush_att = np.clip(raw_rb_rush_att, 10.0, 38.0)
 
             rb_att_shares = np.zeros((N_WORLDS, len(active_rbs)), dtype=np.float64)
             rb_yds_shares = np.zeros((N_WORLDS, len(active_rbs)), dtype=np.float64)
@@ -786,7 +817,7 @@ def simulate_pass3_worlds(
                 rb_raw = np.power(np.array([_eb_rush_weight(pool[i]) for i in active_rbs], dtype=np.float64), 1.08)
                 if rb_out_vacated:
                     rb_raw[0] *= 1.45
-                rb_alpha = np.maximum(0.02, (rb_raw / max(1e-9, rb_raw.sum())) * 10.5)
+                rb_alpha = np.maximum(0.04, (rb_raw / max(1e-9, rb_raw.sum())) * float(disp_cfg["rush_conc"]))
                 rb_draws = rng.gamma(rb_alpha, 1.0, size=(N_WORLDS, len(active_rbs)))
                 rb_att_shares = rb_draws / np.maximum(1e-9, rb_draws.sum(axis=1, keepdims=True))
                 if len(active_rbs) >= 2:
@@ -809,8 +840,8 @@ def simulate_pass3_worlds(
                 )
             team_rb_yds_from_total = np.maximum(36.0, team_rush_yds - qb_rush_expectation - wr_sweep_yds_exp)
             matchup_rb_ypc = np.clip(team_rb_yds_from_total / np.maximum(1.0, raw_rb_rush_att), 3.05, 5.15)
-            team_rb_ypc_eff = (0.50 * matchup_rb_ypc + 0.50 * team_rb_w_ypc) * 0.922
-            team_rb_rush_yds = np.clip(team_rb_rush_att * team_rb_ypc_eff, 36.0, 195.0)
+            team_rb_ypc_eff = 0.50 * matchup_rb_ypc + 0.50 * team_rb_w_ypc
+            team_rb_rush_yds = np.clip(team_rb_rush_att * team_rb_ypc_eff, 36.0, 215.0)
 
             rec_pts_by_idx: dict[int, np.ndarray] = {}
             for col_j, p_i in enumerate(rec_candidates):
@@ -818,7 +849,7 @@ def simulate_pass3_worlds(
                 sh_td = rec_td_shares[:, col_j]
                 p_rc = rng.poisson(np.where(sh_c > 1e-6, team_comps * sh_c, 0.0)).astype(np.float64)
                 player_ypr_w = np.clip((team_pass_yds / np.maximum(1.0, team_comps)) * (eb_ypr_vec[col_j] / team_w_ypr), 3.0, 28.0)
-                k_ypr = np.maximum(2.5, 3.2 * p_rc)
+                k_ypr = np.maximum(4.0, float(disp_cfg["ypr_shape"]) * p_rc)
                 ypr_shock = rng.gamma(k_ypr, 1.0 / k_ypr)
                 p_ry = p_rc * player_ypr_w * ypr_shock
                 p_rtd = rng.poisson(np.clip(team_pass_tds * sh_td, 0.0, 3.5))
@@ -829,10 +860,10 @@ def simulate_pass3_worlds(
 
             for col_r, r_i in enumerate(active_rbs):
                 sh_r = rb_att_shares[:, col_r]
-                att_shock = rng.gamma(10.0, 1.0 / 10.0, size=N_WORLDS)
+                att_shock = rng.gamma(18.0, 1.0 / 18.0, size=N_WORLDS)
                 p_ru_att = rng.poisson(np.maximum(0.04, team_rb_rush_att * sh_r * att_shock)).astype(np.float64)
                 player_ypc_w = np.clip(team_rb_ypc_eff * (eb_ypc_vec[col_r] / team_rb_w_ypc), 2.5, 6.8)
-                k_ypc = np.maximum(1.6, 1.55 * p_ru_att)
+                k_ypc = np.maximum(2.5, 2.4 * p_ru_att)
                 p_ru = p_ru_att * player_ypc_w * rng.gamma(k_ypc, 1.0 / k_ypc)
                 p_rutd = rng.poisson(np.clip(team_rb_rush_tds * sh_r * rng.gamma(8.0, 1.0 / 8.0, size=N_WORLDS), 0.0, 3.0))
                 rush_yds[:, r_i] = p_ru.astype(np.float32)
@@ -929,16 +960,27 @@ def evaluate_360_stage5_gate(
     pinnacle_360: dict[str, Any],
     pool: list[dict[str, Any]],
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """Compare Pass 3 distributions LAST against Pinnacle 360 markets (Full/1H/1Q/Props)."""
+    """Compare Pass 3 distributions LAST against Pinnacle 360 markets via Stage-5 OOF Sniper Gate."""
     assert pinnacle_360.get("used_in_simulation_features") is False
+    from intelligence.gates.sniper_stage5_conjunction_gate import (
+        build_sniper_and_research_cards,
+        calibrate_stage5_probability,
+        detect_unexplained_market_divergence,
+        wilson_lower_bound,
+    )
+
     idx_by_name = {_norm_player(p["name"]): idx for idx, p in enumerate(pool)}
     period_verdicts: dict[str, Any] = {}
     prop_verdicts: list[dict[str, Any]] = []
+    period_cands: list[dict[str, Any]] = []
+    prop_cands: list[dict[str, Any]] = []
+    hit_vectors: dict[str, np.ndarray] = {}
 
     for m, pw in sorted(sim["game_period_worlds"].items()):
         pin_g = (pinnacle_360.get("games") or {}).get(m, {})
         pin_pers = pin_g.get("periods") or {}
         m_res: dict[str, Any] = {}
+        aw_g, hm_g = m.split("@")
 
         period_vecs = {
             "full_game": (pw["pts_aw"], pw["pts_hm"]),
@@ -951,23 +993,38 @@ def evaluate_360_stage5_gate(
             if "moneyline" in pm:
                 ml = pm["moneyline"]
                 fh, fa = ml.get("fair_home_prob"), ml.get("fair_away_prob")
-                mh = float(np.mean(hm_v > aw_v))
-                ma = float(np.mean(aw_v > hm_v))
                 if fh and fa:
-                    edge_h, edge_a = mh - fh, ma - fa
-                    best_edge = max(edge_h, edge_a)
-                    side_pick = f"{m.split('@')[1]} ML" if edge_h >= edge_a else f"{m.split('@')[0]} ML"
-                    qual = best_edge >= 0.045
-                    conf = int(round(np.clip(50.0 + best_edge * 220.0, 40.0, 88.0)))
-                    per_out["moneyline"] = {
+                    mh = float(np.mean(hm_v > aw_v))
+                    ma = float(np.mean(aw_v > hm_v))
+                    pick_home = (mh - fh) >= (ma - fa)
+                    raw_p = mh if pick_home else ma
+                    fair_p = float(fh if pick_home else fa)
+                    cal_p, conf = calibrate_stage5_probability(raw_p, "period_ml", healthy_gp=8, market_fair_prob=fair_p, market_blend_weight=0.35)
+                    edge_cal = cal_p - fair_p
+                    side_pick = f"{hm_g} ML" if pick_home else f"{aw_g} ML"
+                    cid = f"{m}|{per_name}|moneyline"
+                    hit_vectors[cid] = (hm_v > aw_v).astype(np.float64) if pick_home else (aw_v > hm_v).astype(np.float64)
+                    qual = (edge_cal >= 0.018) and (fair_p >= 0.36)
+                    obj = {
+                        "id": cid,
+                        "matchup": m,
+                        "period": per_name,
+                        "market_family": "moneyline",
                         "side": side_pick if qual else "PASS",
-                        "model_prob": round(mh if edge_h >= edge_a else ma, 4),
-                        "fair_prob": round(fh if edge_h >= edge_a else fa, 4),
-                        "edge": round(best_edge, 4),
+                        "raw_model_prob": round(raw_p, 4),
+                        "calibrated_prob": cal_p,
+                        "model_prob": cal_p,
+                        "fair_prob": round(fair_p, 4),
+                        "market_fair_prob": round(fair_p, 4),
+                        "wilson_lower_90": round(wilson_lower_bound(cal_p), 4),
+                        "edge": round(edge_cal, 4),
+                        "edge_vs_market": round(edge_cal, 4),
                         "confidence": f"{conf}/100",
-                        "units": "1.0u" if best_edge >= 0.075 else ("0.5u" if qual else "0.0u"),
+                        "units": "0.5u" if qual else "0.0u",
                         "publishAllowed": qual,
                     }
+                    per_out["moneyline"] = obj
+                    period_cands.append(obj)
             if "spread" in pm:
                 sp = pm["spread"]
                 hl = sp.get("home_line")
@@ -975,19 +1032,35 @@ def evaluate_360_stage5_gate(
                 if hl is not None and fh and fa:
                     mh = float(np.mean((hm_v - aw_v + float(hl)) > 0))
                     ma = float(np.mean((aw_v - hm_v - float(hl)) > 0))
-                    edge_h, edge_a = mh - fh, ma - fa
-                    best_edge = max(edge_h, edge_a)
-                    qual = best_edge >= 0.050
-                    conf = int(round(np.clip(50.0 + best_edge * 210.0, 40.0, 86.0)))
-                    per_out["spread"] = {
-                        "side": (f"{m.split('@')[1]} {hl:+g}" if edge_h >= edge_a else f"{m.split('@')[0]} {-float(hl):+g}") if qual else "PASS",
-                        "model_prob": round(mh if edge_h >= edge_a else ma, 4),
-                        "fair_prob": round(fh if edge_h >= edge_a else fa, 4),
-                        "edge": round(best_edge, 4),
+                    pick_home = (mh - fh) >= (ma - fa)
+                    raw_p = mh if pick_home else ma
+                    fair_p = float(fh if pick_home else fa)
+                    cal_p, conf = calibrate_stage5_probability(raw_p, "period_spread", healthy_gp=8, market_fair_prob=fair_p, market_blend_weight=0.35)
+                    edge_cal = cal_p - fair_p
+                    side_lbl = f"{hm_g} {hl:+g}" if pick_home else f"{aw_g} {-float(hl):+g}"
+                    cid = f"{m}|{per_name}|spread"
+                    hit_vectors[cid] = ((hm_v - aw_v + float(hl)) > 0).astype(np.float64) if pick_home else ((aw_v - hm_v - float(hl)) > 0).astype(np.float64)
+                    qual = edge_cal >= 0.018
+                    obj = {
+                        "id": cid,
+                        "matchup": m,
+                        "period": per_name,
+                        "market_family": "spread",
+                        "side": side_lbl if qual else "PASS",
+                        "raw_model_prob": round(raw_p, 4),
+                        "calibrated_prob": cal_p,
+                        "model_prob": cal_p,
+                        "fair_prob": round(fair_p, 4),
+                        "market_fair_prob": round(fair_p, 4),
+                        "wilson_lower_90": round(wilson_lower_bound(cal_p), 4),
+                        "edge": round(edge_cal, 4),
+                        "edge_vs_market": round(edge_cal, 4),
                         "confidence": f"{conf}/100",
-                        "units": "1.0u" if best_edge >= 0.08 else ("0.5u" if qual else "0.0u"),
+                        "units": "0.5u" if qual else "0.0u",
                         "publishAllowed": qual,
                     }
+                    per_out["spread"] = obj
+                    period_cands.append(obj)
             if "total" in pm:
                 tot = pm["total"]
                 ln = tot.get("line")
@@ -996,25 +1069,40 @@ def evaluate_360_stage5_gate(
                     g_tot = hm_v + aw_v
                     mo = float(np.mean(g_tot > float(ln)))
                     mu = float(np.mean(g_tot < float(ln)))
-                    eo, eu = mo - fo, mu - fu
-                    best_edge = max(eo, eu)
-                    qual = best_edge >= 0.050
-                    conf = int(round(np.clip(50.0 + best_edge * 210.0, 40.0, 86.0)))
-                    per_out["total"] = {
-                        "side": (f"OVER {ln}" if eo >= eu else f"UNDER {ln}") if qual else "PASS",
+                    pick_over = (mo - fo) >= (mu - fu)
+                    raw_p = mo if pick_over else mu
+                    fair_p = float(fo if pick_over else fu)
+                    cal_p, conf = calibrate_stage5_probability(raw_p, "period_total", healthy_gp=8, market_fair_prob=fair_p, market_blend_weight=0.35)
+                    edge_cal = cal_p - fair_p
+                    side_lbl = f"OVER {ln}" if pick_over else f"UNDER {ln}"
+                    cid = f"{m}|{per_name}|total"
+                    hit_vectors[cid] = (g_tot > float(ln)).astype(np.float64) if pick_over else (g_tot < float(ln)).astype(np.float64)
+                    qual = edge_cal >= 0.018
+                    obj = {
+                        "id": cid,
+                        "matchup": m,
+                        "period": per_name,
+                        "market_family": "total",
+                        "side": side_lbl if qual else "PASS",
                         "sim_mean_total": round(float(np.mean(g_tot)), 2),
                         "market_line": ln,
-                        "model_prob": round(mo if eo >= eu else mu, 4),
-                        "fair_prob": round(fo if eo >= eu else fu, 4),
-                        "edge": round(best_edge, 4),
+                        "raw_model_prob": round(raw_p, 4),
+                        "calibrated_prob": cal_p,
+                        "model_prob": cal_p,
+                        "fair_prob": round(fair_p, 4),
+                        "market_fair_prob": round(fair_p, 4),
+                        "wilson_lower_90": round(wilson_lower_bound(cal_p), 4),
+                        "edge": round(edge_cal, 4),
+                        "edge_vs_market": round(edge_cal, 4),
                         "confidence": f"{conf}/100",
-                        "units": "1.0u" if best_edge >= 0.08 else ("0.5u" if qual else "0.0u"),
+                        "units": "0.5u" if qual else "0.0u",
                         "publishAllowed": qual,
                     }
+                    per_out["total"] = obj
+                    period_cands.append(obj)
             m_res[per_name] = per_out
         period_verdicts[m] = m_res
 
-        # Player Props price-check (strict gp >= 3 & abs(edge) >= 0.065 gate)
         stat_arrays = {
             "pass_yds": sim["pass_yds"],
             "pass_att": sim["pass_att"],
@@ -1030,7 +1118,6 @@ def evaluate_360_stage5_gate(
         k_roster_teams = sim.get("kicker_roster_teams") or {}
         k_gp_map = sim.get("kicker_gp_map") or {}
         team_fg_map = sim.get("team_fg_made") or {}
-        aw_g, hm_g = m.split("@")
         known_k_teams = {
             k_roster_teams[_norm_player(pp["player"])]
             for pp in (pin_g.get("player_props") or [])
@@ -1042,6 +1129,7 @@ def evaluate_360_stage5_gate(
             mkt = pp.get("market")
             if pp.get("line") is None:
                 continue
+            has_catalyst = False
             if mkt == "fg_made":
                 nk_p = _norm_player(pp["player"])
                 k_tm = k_roster_teams.get(nk_p)
@@ -1050,50 +1138,115 @@ def evaluate_360_stage5_gate(
                 if not k_tm or k_tm not in team_fg_map:
                     continue
                 gp = int(k_gp_map.get(nk_p, 6))
-                pos_p = "K"
-                status_p = "ACTIVE"
+                pos_p, status_p, p_team = "K", "ACTIVE", k_tm
                 arr = team_fg_map[k_tm].astype(np.float64)
-                p_team = k_tm
             elif mkt in stat_arrays:
                 p_idx = idx_by_name.get(_norm_player(pp["player"]))
                 if p_idx is None:
                     continue
-                gp = int(pool[p_idx].get("player_gp") or 0)
+                gp = int(pool[p_idx].get("healthy_gp") or pool[p_idx].get("player_gp") or 0)
                 pos_p = pool[p_idx]["position"]
                 status_p = pool[p_idx]["status"]
-                arr = stat_arrays[mkt][:, p_idx].astype(np.float64)
                 p_team = pool[p_idx]["team"]
+                arr = stat_arrays[mkt][:, p_idx].astype(np.float64)
+                has_catalyst = bool(pool[p_idx].get("has_verified_catalyst") or status_p == "Q")
             else:
                 continue
+
             line_v = float(pp["line"])
             mo = float(np.mean(arr > line_v))
             mu = float(np.mean(arr < line_v))
             fo, fu = pp.get("fair_over_prob"), pp.get("fair_under_prob")
             if not fo or not fu:
                 continue
-            eo, eu = mo - fo, mu - fu
-            best_edge = max(eo, eu)
-            side = "OVER" if eo >= eu else "UNDER"
-            qual = (gp >= 3) and (status_p != "Q") and (best_edge >= 0.085) and (float(np.mean(arr)) > 0.1)
-            conf = int(round(np.clip(50.0 + best_edge * 180.0, 40.0, 84.0)))
-            prop_verdicts.append({
+            pick_over = (mo - fo) >= (mu - fu)
+            raw_p = mo if pick_over else mu
+            fair_p = float(fo if pick_over else fu)
+            cal_p, conf = calibrate_stage5_probability(
+                raw_p,
+                f"prop_{mkt}",
+                healthy_gp=gp,
+                market_fair_prob=fair_p,
+                market_blend_weight=0.32,
+            )
+            edge_cal = cal_p - fair_p
+            side = "OVER" if pick_over else "UNDER"
+            arr_mean = float(np.mean(arr))
+            arr_sd = max(0.5, float(np.std(arr)))
+            div_check = detect_unexplained_market_divergence(
+                sim_mean=arr_mean,
+                market_line=line_v,
+                empirical_sd=arr_sd,
+                has_verified_catalyst=has_catalyst,
+                sd_thresh=1.35,
+            )
+            qual = (
+                (gp >= 4)
+                and (status_p != "Q")
+                and (mkt in {"rush_yds", "receptions", "rec_yds", "pass_comp", "fg_made"})
+                and (edge_cal >= 0.018)
+                and (arr_mean > 0.1)
+                and bool(div_check["publishAllowed"])
+            )
+            cid = f"{m}|{pp['player']}|{mkt}"
+            hit_vectors[cid] = (arr > line_v).astype(np.float64) if pick_over else (arr < line_v).astype(np.float64)
+            pv_obj = {
+                "id": cid,
                 "matchup": m,
                 "player": pp["player"],
+                "athlete": pp["player"],
                 "team": p_team,
                 "position": pos_p,
                 "player_gp": gp,
                 "status": status_p,
                 "market": mkt,
                 "line": line_v,
-                "sim_mean": round(float(np.mean(arr)), 2),
+                "sim_mean": round(arr_mean, 2),
                 "recommended": f"{side} {line_v}" if qual else "PASS",
-                "model_prob": round(mo if eo >= eu else mu, 4),
-                "fair_prob": round(fo if eo >= eu else fu, 4),
-                "edge": round(best_edge, 4),
+                "raw_model_prob": round(raw_p, 4),
+                "calibrated_prob": cal_p,
+                "model_prob": cal_p,
+                "fair_prob": round(fair_p, 4),
+                "market_fair_prob": round(fair_p, 4),
+                "wilson_lower_90": round(wilson_lower_bound(cal_p), 4),
+                "edge": round(edge_cal, 4),
+                "edge_vs_market": round(edge_cal, 4),
                 "confidence": f"{conf}/100",
                 "units": "0.5u" if qual else "0.0u",
                 "publishAllowed": qual,
-            })
+                "decision": div_check["decision"] if not div_check["publishAllowed"] else ("QUALIFY" if qual else "PASS"),
+            }
+            prop_verdicts.append(pv_obj)
+            prop_cands.append(pv_obj)
+
+    # Joint de-correlation (|rho| <= 0.35) + max 1 side/ML period bet per game
+    card_bundle = build_sniper_and_research_cards(
+        period_cands=period_cands,
+        prop_cands=prop_cands,
+        hit_vectors=hit_vectors,
+        conformal_advisories={},
+        max_sniper=15,
+        max_abs_rho=0.35,
+    )
+    approved_by_id = {x["id"]: x for x in (card_bundle["sniper_card"] + card_bundle["standard_card"])}
+    for c in period_cands:
+        upd = approved_by_id.get(c["id"])
+        if upd:
+            c["tier"] = upd["tier"]
+            c["units"] = upd["units"]
+        else:
+            c["publishAllowed"] = False
+            c["side"] = "PASS"
+            c["units"] = "0.0u"
+    for pv in prop_verdicts:
+        upd = approved_by_id.get(pv["id"])
+        if upd:
+            pv["tier"] = upd["tier"]
+            pv["units"] = upd["units"]
+        else:
+            pv["publishAllowed"] = False
+            pv["recommended"] = "PASS"
+            pv["units"] = "0.0u"
 
     prop_verdicts.sort(key=lambda x: (-int(x["publishAllowed"]), -x["edge"]))
     return period_verdicts, prop_verdicts
@@ -1140,9 +1293,12 @@ def main() -> int:
         worlds_evans_out=sim_evans_out["worlds_dk"],
         worlds_baker_out=sim_baker_out["worlds_dk"],
         pass_yds=sim_base["pass_yds"],
+        pass_att=sim_base["pass_att"],
+        pass_comp=sim_base["pass_comp"],
         pass_tds=sim_base["pass_tds"],
         ints=sim_base["ints"],
         rush_yds=sim_base["rush_yds"],
+        rush_att=sim_base["rush_att"],
         rec_yds=sim_base["rec_yds"],
         receptions=sim_base["receptions"],
         any_tds=sim_base["any_tds"],

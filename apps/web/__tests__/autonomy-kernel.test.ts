@@ -451,4 +451,31 @@ describe("settlement learning loop", () => {
     expect(d.singleSourceShare).toBe(0.6);
     expect(d.directive).toMatch(/high_single_source/);
   });
+
+  it("emits owner-only advisory when live DFS sidecar or DK draftGroupId is unconfigured", () => {
+    const plan = planAutonomyCycle(
+      baseObs({
+        mlSidecarConfigured: false,
+        dfsDraftGroupConfigured: false,
+      }),
+    );
+    const dfsAdv = plan.ownerQueue.find((a) => a.kind === "WIRE_LIVE_DFS_SALARY_OR_ML_SIDECAR");
+    expect(dfsAdv).toBeDefined();
+    expect(dfsAdv!.requiresOwner).toBe(true);
+    expect(dfsAdv!.autonomousSafe).toBe(false);
+    expect(plan.autonomousQueue.some((a) => a.kind === "WIRE_LIVE_DFS_SALARY_OR_ML_SIDECAR")).toBe(false);
+  });
+
+  it("emits owner-only advisory when 3-leg challenger model is eligible without flipping gates", () => {
+    const plan = planAutonomyCycle(
+      baseObs({
+        threeLegChallengerEligible: true,
+      }),
+    );
+    const promo = plan.ownerQueue.find((a) => a.kind === "PROMOTE_THREE_LEG_CHALLENGER_MODEL");
+    expect(promo).toBeDefined();
+    expect(promo!.requiresOwner).toBe(true);
+    expect(promo!.autonomousSafe).toBe(false);
+    expect(plan.introspection.refuseDefaultHeld).toBe(true);
+  });
 });

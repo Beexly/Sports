@@ -1,0 +1,89 @@
+{
+  "schema": "gse_investor_and_grant_proof_pack_v1",
+  "total_non_dilutive_target_usd": 660000,
+  "audited_facts": {
+    "pipeline_settled_rows": 4449,
+    "clv_graded_rows": 2925,
+    "pre_kickoff_merkle_receipts_verified": 3300,
+    "live_verification_routes": [
+      "https://www.galaxysportsedge.com/llms.txt",
+      "https://www.galaxysportsedge.com/api/proof/ledger",
+      "https://www.galaxysportsedge.com/dfs",
+      "https://www.galaxysportsedge.com/pricing",
+      "https://www.galaxysportsedge.com/packages"
+    ]
+  },
+  "programs": [
+    {
+      "program": "Google for Startups Cloud Program (AI Track)",
+      "max_credits_usd": 350000,
+      "cost_to_apply": 0,
+      "eligibility_action": "File free IRS CP 575 / EIN at 7:00 AM CT Monday, attach custom domain galaxysportsedge.com",
+      "live_proof_urls": [
+        "https://www.galaxysportsedge.com/llms.txt",
+        "https://www.galaxysportsedge.com/api/proof/ledger",
+        "https://www.galaxysportsedge.com/dfs"
+      ],
+      "paste_ready_pitch": "Galaxy Sports Edge builds auditable sports simulation and DFS portfolio optimization software using real-time play-by-play charting, verified injury/depth-chart data, and cryptographic pre-kickoff SHA-256 ledger commitments (4449 settled pipeline records, 3300 pre-kickoff Merkle receipts, live verification at /api/proof/ledger and /pricing)."
+    },
+    {
+      "program": "Microsoft for Startups Founders Hub (Azure + OpenAI Credits)",
+      "max_credits_usd": 150000,
+      "cost_to_apply": 0,
+      "eligibility_action": "Submit with LinkedIn + live galaxysportsedge.com domain",
+      "live_proof_urls": [
+        "https://www.galaxysportsedge.com/llms.txt",
+        "https://www.galaxysportsedge.com/pricing"
+      ],
+      "paste_ready_pitch": "Full-stack AI forecasting & portfolio optimization SaaS combining play-by-play efficiency models, correlated DraftKings portfolio optimization at /dfs, and Stripe/Whop SaaS monetization at /packages."
+    },
+    {
+      "program": "AWS Activate Founders / Portfolio",
+      "max_credits_usd": 5000,
+      "cost_to_apply": 0,
+      "eligibility_action": "Verify galaxysportsedge.com business email & EIN",
+      "live_proof_urls": [
+        "https://www.galaxysportsedge.com/api/proof/ledger"
+      ],
+      "paste_ready_pitch": "Statistical NFL forecasting, Bayesian calibration pipelines, and verifiable pre-kickoff proof APIs."
+    },
+    {
+      "program": "NVIDIA Inception",
+      "max_credits_usd": 100000,
+      "cost_to_apply": 0,
+      "eligibility_action": "Apply with domain galaxysportsedge.com (accepted at pre-seed startup stage)",
+      "live_proof_urls": [
+        "https://www.galaxysportsedge.com/llms.txt",
+        "https://www.galaxysportsedge.com/dfs"
+      ],
+      "paste_ready_pitch": "GPU/vectorized sports analytics engine simulating correlated NFL player performance distributions and contest-optimal portfolio allocations."
+    },
+    {
+      "program": "PostHog for Startups + Sentry Startup Plan",
+      "max_credits_usd": 55000,
+      "cost_to_apply": 0,
+      "eligibility_action": "Connect galaxysportsedge.com under $5M funding threshold",
+      "live_proof_urls": [
+        "https://www.galaxysportsedge.com/pricing",
+        "https://www.galaxysportsedge.com/packages"
+      ],
+      "paste_ready_pitch": "Product analytics, conversion funnel instrumentation, and production API reliability monitoring."
+    }
+  ],
+  "social_funnel_posts": [
+    {
+      "channel": "X_GALAXYSPORTSHQ",
+      "slot": "MNF_CIN_AT_WAS_ENVIRONMENT",
+      "draft_only": true,
+      "paywall_safe": true,
+      "copy": "Monday Night Football breakdown (CIN at WAS): Both secondary depth charts carry clear pressure vs explosive-play sensitivity indoors under fast neutral pace. Full matchup tempo, target share shifts, and calibrated contest-optimal DFS builds are live at galaxysportsedge.com/dfs & /packages."
+    },
+    {
+      "channel": "X_GALAXYSPORTSHQ",
+      "slot": "THANKSGIVING_WEEK12_5GAME_PACK",
+      "draft_only": true,
+      "paywall_safe": true,
+      "copy": "Thanksgiving Week 12 5-Game Pack (GB at LAR, CHI at DET, PHI at DAL, KC at BUF, DEN at PIT): Short-week rest gaps + indoor totals create clean situational separation before kickoff. Lock early access ($14 single-slate pack backed by our 30-Day Positive-CLV Pledge) at galaxysportsedge.com/packages and view live DFS tools at /dfs."
+    }
+  ]
+}

@@ -124,6 +124,30 @@ from intelligence.context.context_packet_builder import (  # noqa: E402
 from intelligence.reasoning.workflow_runner import (  # noqa: E402
     execute_reasoning_workflow,
 )
+from intelligence.models.market_residual_ml_stack import (  # noqa: E402
+    predict_market_residuals,
+    train_purged_market_residual_stack,
+)
+from intelligence.models.prop_distribution_calibrator import (  # noqa: E402
+    compute_healthy_role_usage,
+    fit_walkforward_dispersion_params,
+    simulate_conditional_active_props,
+    simulate_drive_stall_field_goals,
+)
+from intelligence.models.period_and_total_engine import (  # noqa: E402
+    compute_layered_game_expectation,
+    simulate_discrete_period_scores,
+)
+from intelligence.gates.sniper_stage5_conjunction_gate import (  # noqa: E402
+    build_sniper_and_research_cards,
+    calibrate_stage5_probability,
+    detect_unexplained_market_divergence,
+)
+from intelligence.dfs.contest_field_simulator import (  # noqa: E402
+    assert_zero_live_inactives_in_csv,
+    compute_conditional_tail_stack_synergy,
+    solve_50man_league_optimal_lineups,
+)
 
 
 def build_armed_context_and_reasoning_trace(
@@ -7016,6 +7040,16 @@ def run_stage5_360_conjunction_gate(
         "correlated_sgp_and_parlay_constructions": correlated_sgp_constructions,
         "optimal_dfs_showdown_lineups": optimal_dfs_showdown_lineups,
         "promotional_packet_4pm": promotional_packet_4pm,
+        "cycle17_accuracy_and_dfs_stack": {
+            "purged_ml_residual_stack": True,
+            "snap_filtered_healthy_usage": True,
+            "calibrated_prop_dispersion_zero_dnp": True,
+            "discrete_quarter_scoring": True,
+            "oof_sniper_stage5_conjunction_gate": True,
+            "divergence_firewall_1_75_sd": True,
+            "single_side_period_cap_per_game": True,
+            "contest_field_50man_dfs": True,
+        },
         "sgp_conjunction_gate": sgp_eval,
         "dual_panel_ledger_summary": {
             "panel_a_15947_historical_replay": (

@@ -72,6 +72,9 @@ def build_default_covariance_bonus_matrix(player_df: pd.DataFrame) -> Dict[Tuple
                 pos_j == "QB" and pos_i in ("WR", "TE") and opp_j == team_i
             ):
                 bonus = 1.10
+            elif pos_i in ("WR", "TE") and pos_j in ("WR", "TE") and team_i == team_j:
+                # Positive shootout WR1+WR2 double-stack affinity (never negative min(0, 2*corr))
+                bonus = 0.85
             elif pos_i == "RB" and pos_j == "RB" and team_i == team_j:
                 bonus = -1.75
             elif (pos_i == "DST" and pos_j != "DST" and team_i == opp_j) or (

@@ -95,11 +95,12 @@ def construct_uncorrelated_game_card(
     hit_vectors: dict[str, np.ndarray],
     max_straight_bets_per_game: int = 6,
     max_per_athlete: int = 1,
-    max_abs_pairwise_corr: float = 0.45,
+    max_abs_pairwise_corr: float = 0.35,
     max_game_bankroll_pct: float = 0.08,
     max_single_bet_pct: float = 0.02,
     a_plus_prob_threshold: float = 0.68,
     a_plus_wilson_margin: float = 0.06,
+    max_side_periods_per_game: int = 1,
 ) -> dict[str, Any]:
     """Select max-edge uncorrelated straight card enforcing Baker-McHale Kelly & A+ exception."""
     out = [dict(c) for c in candidates]
@@ -131,11 +132,21 @@ def construct_uncorrelated_game_card(
     selected_idxs: list[int] = []
     selected_keys: list[str] = []
     athlete_counts: dict[str, int] = {}
+    side_period_counts: dict[str, int] = {}
     std_count = 0
     ap_count = 0
 
     for idx, key, is_ap in eligible_indices:
         c = out[idx]
+        mkt_fam = str(c.get("market_family") or c.get("market") or "").lower()
+        matchup_key = str(c.get("matchup") or "GAME")
+        if mkt_fam in {"side", "spread", "moneyline"}:
+            if side_period_counts.get(matchup_key, 0) >= max_side_periods_per_game:
+                c["publishAllowed"] = False
+                c["decision"] = "PASS_PORTFOLIO_CORR_OR_CAP"
+                c["recommended_stake_pct"] = 0.0
+                c["gate_reason"] = f"PASS_PORTFOLIO_CORR_OR_CAP: max {max_side_periods_per_game} side/ML period bet per game ({matchup_key})."
+                continue
         ath_l = str(c.get("athlete") or f"GAME_{idx}").strip().lower()
         if athlete_counts.get(ath_l, 0) >= max_per_athlete:
             c["publishAllowed"] = False
@@ -184,6 +195,9 @@ def construct_uncorrelated_game_card(
         selected_idxs.append(idx)
         selected_keys.append(key)
         athlete_counts[ath_l] = athlete_counts.get(ath_l, 0) + 1
+        if str(c.get("market_family") or c.get("market") or "").lower() in {"side", "spread", "moneyline"}:
+            mk_g = str(c.get("matchup") or "GAME")
+            side_period_counts[mk_g] = side_period_counts.get(mk_g, 0) + 1
         if is_ap:
             ap_count += 1
         else:
