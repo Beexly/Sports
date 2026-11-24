@@ -15,7 +15,11 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 
+from intelligence.features.bdb_trench_combine_physics import compute_soe_reliability_shrinkage
 from intelligence.features.multi_season_ngs_ftn_qbr_feature_store import build_causal_player_week_frame
+from intelligence.features.wave_ac_bdb_combine_motion_voronoi_and_flm_kernels import (
+    compute_frame_first_wr_separation_prior,
+)
 from intelligence.models.wave_z_gse_omega_v3_autoresearch_engine import (
     compute_receiver_spatial_leverage,
     run_ngs_rfid_nonstationary_huber_aci_benchmark,
@@ -429,3 +433,32 @@ def evaluate_ngs_rfid_nonstationary_huber_aci(
         repo_root=Path(repo_root),
         half_life_seasons=float(half_life_seasons),
     )
+
+
+def compute_rookie_wr_combine_frame_and_soe_prior(
+    height_in: float | str,
+    weight_lbs: float,
+    observed_soe: float = 0.0,
+    route_count: int = 0,
+    is_te: bool = False,
+    forty_s: float | None = None,
+) -> dict[str, float]:
+    """Blend Frame-First Combine anthropometric separation prior with 29-route Empirical-Bayes shrunk SOE."""
+    ff = compute_frame_first_wr_separation_prior(
+        height_in=height_in,
+        weight_lbs=weight_lbs,
+        is_te=is_te,
+        forty_s=forty_s,
+    )
+    shrunk_soe = compute_soe_reliability_shrinkage(
+        observed_soe=float(observed_soe),
+        route_count=int(route_count),
+        half_life_routes=29.0,
+        prior_soe=0.0,
+    )
+    blended_sep = float(ff["frame_first_sep_prior_yds"]) + 0.5 * shrunk_soe
+    return {
+        **ff,
+        "shrunk_soe_yds": round(shrunk_soe, 4),
+        "blended_separation_expectation_yds": round(blended_sep, 4),
+    }

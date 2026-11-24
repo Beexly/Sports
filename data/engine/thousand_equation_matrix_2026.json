@@ -1,7 +1,7 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
   "generated_at_utc": "2026-11-23T23:51:35Z",
-  "total_equations": 10067,
+  "total_equations": 10077,
   "citable_verified_count": 2432,
   "computed_count": 5359,
   "inference_quarantined_count": 2172,
@@ -152607,7 +152607,97 @@
       "formula": "L_w(p,y)=int_p^y (y-u)w(u)du; alpha_{t+1}=alpha_t+gamma*(alpha-I[|r_t|>Q_{1-alpha_t}(w_{<t})])",
       "source": "arXiv:2606.03332 + 2608.28482 + 2106.00170",
       "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-001",
+      "family": "F_WAC_FrameFirst_Anthrometrics",
+      "family_name": "Frame-First Anthropometric Separation & 29-Route SOE Blend",
+      "name": "Height/Weight/BMI Prior + Empirical Bayes Rookie SOE",
+      "formula": "bmi = 703*wt/ht^2; sep_blend = prior(ht,wt) + 0.5*(N/(N+29))*SOE_obs",
+      "source": "will-rice/bdb-2027 (Apache-2.0) + takayuki-0127",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-002",
+      "family": "F_WAC_Route_Unpredictability",
+      "family_name": "Integrated Continuous Route Unpredictability",
+      "name": "Time-Integrated Normalized Shannon Entropy Across 6 Route Families",
+      "formula": "IU = (1/T) int_0^T (-sum_k p_k(t) log p_k(t) / log K) dt",
+      "source": "ddrisco11/nfl-big-data-bowl-2027",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-003",
+      "family": "F_WAC_DB_Drive_Plus",
+      "family_name": "DB Drive+ Post-Turn Speed & Split-Half Fingerprint Novelty",
+      "name": "Frozen 100-Scale Post-Turn Grade & Cosine Top-1 Identification",
+      "formula": "DrivePlus = 100 + 10*z(v_post_turn); novelty = 1 - R^2(E_ssl ~ X_phys)",
+      "source": "ahanjain97-prog/bdb2027-drive-plus",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-004",
+      "family": "F_WAC_Bounded_Voronoi",
+      "family_name": "Boundary-Reflected Bounded Voronoi Ball-Carrier Pitch Control",
+      "name": "4-Wall Mirrored Voronoi Cell Area via Shoelace",
+      "formula": "V_closed = Shoelace(Voronoi(P union Reflect_4walls(P)) intersect Field)",
+      "source": "mpchang/uncovering-missed-tackle-opportunities",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-005",
+      "family": "F_WAC_SpearmanBrown_Mirage",
+      "family_name": "Spearman-Brown Combine Reliability & Attenuation Ceiling",
+      "name": "Multi-Rep ICC & Observable Correlation Upper Bound",
+      "formula": "ICC(k) = k*r1/(1+(k-1)*r1); r_max = sqrt(ICC_X(k)*ICC_Y(m))",
+      "source": "Ro-Yadav + tejrai07 + rajm012 + monyzliang",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-006",
+      "family": "F_WAC_Mirror_DRR_COD",
+      "family_name": "Reversal-Loss Profile & DB DRR Change-of-Direction Efficiency",
+      "name": "Deceleration-Reorientation-Reacceleration Index (with OL Null Guard)",
+      "formula": "rev_loss = (v_entry - v_min)/v_entry; DRR = (1 - 0.55*rev_loss)*(0.5 + 0.5*|cos(o-dir)|)",
+      "source": "Hermes-25 + BROCKUGANDA/shadowline (MIT)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-007",
+      "family": "F_WAC_Edge_Bend_Centripetal",
+      "family_name": "Edge-Rusher Centripetal Bend Lean & Arc-Apex Trench Clock",
+      "name": "Implied Lean Angle & Peak Bend Speed Efficiency",
+      "formula": "a_c = s^2*(|dtheta|/dt)/s*0.9144; lean = arctan(a_c/g); bend_eff = s*sin(lean)",
+      "source": "kazuhiro3381 + athishrs + Jopared",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-008",
+      "family": "F_WAC_Residual_CV_FLM_T7",
+      "family_name": "Residual-on-CV Trajectory Forecasting & T7 Conformal Net Benefit",
+      "name": "Masked Seq2Seq ADE/FDE & Vickers-Elkin Draft Rule Lift",
+      "formula": "p_t+h = x_t + h*v_t + delta_res; NB(p_t) = TP/N - (FP/N)*(p_t/(1-p_t))",
+      "source": "Nabidnur/bdb2027-combine-flm (CC-BY-NC-4.0 math) + rocinc",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-009",
+      "family": "F_WAC_DLT_Planar_Homography",
+      "family_name": "Planar 8-DOF Direct Linear Transform Broadcast Homography",
+      "name": "SVD Planar Broadcast-to-Field Projection",
+      "formula": "A*h = 0 solved via SVD; (X,Y) = (H[0].u/H[2].u, H[1].u/H[2].u)",
+      "source": "roboflow/sports ViewTransformer (MIT)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-010",
+      "family": "F_WAC_Punt_Risk_REL02_Guard",
+      "family_name": "Special-Teams Punt Fair-Catch/Muff EPA & REL-02 Join Fan-Out Guard",
+      "name": "Gunner Separation Muff Risk + Fail-Closed 1:N Row Expansion Guard",
+      "formula": "p_muff = clip(0.015 + 0.035*max(0,2.5-sep)/2.5, 0.01, 0.12); assert rows_out/rows_in <= cap",
+      "source": "natehawk2/BDB2022 + nfl4th + Abdelhaleem1 REL-02",
+      "production_allowed": true
     }
   ],
-  "matrix_sha256": "2f942bf439ffdd323ac786049236e1a842786c411fe4216d07decb0e80d7c5fc"
+  "matrix_sha256": "b6abca6f8dec5ae2739fe692fa843c1d8049218d325e6fec3cb6f51b04fbfafd"
 }

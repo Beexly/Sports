@@ -3,6 +3,20 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24 (Wave AC -- 42 NFL / BDB 2022-2027 / nflverse / Roboflow / HuggingFace / Kaggle Audit, Clean-Room Kernels & Empirical Transfer)
+
+- **What changed**:
+  - Created `intelligence/features/wave_ac_bdb_combine_motion_voronoi_and_flm_kernels.py` implementing 14 clean-room functions (`parse_height_inches`, `compute_frame_first_wr_separation_prior`, `fit_predict_frame_first_wr_separation`, `compute_integrated_route_unpredictability`, `compute_db_drive_plus_and_fingerprint_novelty`, `compute_bounded_voronoi_pitch_control`, `compute_spearman_brown_rep_reliability_and_ceiling`, `compute_mirror_reversal_loss_and_drr_cod`, `compute_edge_bend_centripetal_lean`, `forecast_residual_cv_trajectory_and_t7_net_benefit`, `evaluate_t7_conformal_draft_decision`, `compute_planar_dlt_homography_projection`, `compute_punt_hang_return_muff_epa_risk`, `validate_bdb2027_join_fanout_guard`).
+  - Wired live into `intelligence/features/bdb_trench_combine_physics.py` (7 re-exported Wave AC symbols) and `intelligence/models/prop_quantile_matchup_engine.py` (`compute_rookie_wr_combine_frame_and_soe_prior` blending Frame-First anthropometric prior with 29-route shrunk SOE).
+  - Executed `scripts/ops/run_wave_ac_42_bdb_nflverse_roboflow_flm_benchmark.py`: cataloged all 42 submitted URLs (quarantining `nflverse/nflverse-pfr` GPL-3.0, HuggingFace `CC-BY-NC-4.0`, and Kaggle `CC-BY-NC-4.0`, and documenting paste-split 404s `nflverse/nflv` and `nflverse/nflreadpyerse-data`), registered `EQ-WAC-001`..`EQ-WAC-010` (`total_equations=10,077`, synchronized `matrix_sha256`), staged `data/mind_staging/mind_2026_11_24_wave_ac_42_bdb_nflverse_links.jsonl`, rebuilt additive LanceDB Mind (`20,350` docs), synced Waves S/V/W/X/Y/Z/AA/AB eval JSONs, and wrote `docs/data-sources/research/2026-11-24/wave_ac_42_bdb_nflverse_roboflow_flm_synthesis_2026_11_24.md`.
+- **What was proven**:
+  - Out-of-class WR/TE Combine -> NGS Receiving Separation (`draft <= 2021` train `n=257`, blind `>= 2022` test `n=89`, REL-02 fan-out `ratio=0.1985`): `Frame-First Anthropometric` `RMSE=0.49448 yds` (`Spearman rho=0.62041`) vs `40-yd + Draft Pick` `RMSE=0.55797` (`rho=0.41366`) vs `1-Rep Cone/Shuttle` `RMSE=0.59749` (`rho=0.40000`).
+  - BDB 2025 (`n=16,124` plays): Play-Action dropback EPA `0.09739` vs non-PA `-0.04986` (`BH-q=0.0`), Unblocked Pressure EPA `-0.57058` vs blocked `0.03090` (`BH-q=0.0`); 2026 PBP punts (`n=1,153`); `kaggle_bdb2027` rookie `>=1` inactive/IR rate `0.5065` (`n=1,540`); DLT homography reprojection RMSE `0.0`.
+- **What was not**:
+  - `data/nflverse/pbp/`, `lancedb_mind/`, and `brain/mind.jsonl` stay untracked/untouched; GPL-3.0 and CC-BY-NC-4.0 assets remain strictly excluded from commercial production runtime.
+- **Next role must do**:
+  - Enforce `validate_bdb2027_join_fanout_guard` on all 1:N tracking joins and keep `matrix_sha256` synchronized across additive updates. ---
+
 ## 2026-11-24 (Wave AB -- 26 alphaXiv / arXiv Papers Synthesis, Credal Foundry Gate & Real NFL Benchmarks)
 
 - **What changed**:

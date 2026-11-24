@@ -24,6 +24,16 @@ import pandas as pd
 from scipy.optimize import least_squares
 from scipy.stats import spearmanr
 
+from intelligence.features.wave_ac_bdb_combine_motion_voronoi_and_flm_kernels import (
+    compute_bounded_voronoi_pitch_control,
+    compute_db_drive_plus_and_fingerprint_novelty,
+    compute_edge_bend_centripetal_lean,
+    compute_frame_first_wr_separation_prior,
+    compute_integrated_route_unpredictability,
+    compute_planar_dlt_homography_projection,
+    compute_spearman_brown_rep_reliability_and_ceiling,
+)
+
 _LBS_TO_KG = 0.45359237
 _IN_TO_M = 0.0254
 _YDS_TO_M = 0.9144
@@ -562,3 +572,27 @@ def build_combine_and_bdb2027_transfer_table(repo_root: Path) -> dict[str, Any]:
         "biomechanical_evaluated_rows": int(len(tdf)),
         "transfer_correlations_fdr": raw_stats,
     }
+
+
+__all__ = [
+    "compute_pass_rush_strain",
+    "fit_sprint_exponential_kinematics",
+    "compute_combine_biomechanical_power",
+    "compute_soe_reliability_shrinkage",
+    "compute_play_10hz_kinematics",
+    "compute_route_turn_and_speed_cv",
+    "compute_defensive_lane_shoelace_area",
+    "compute_motion_coverage_overlap_volatility",
+    "compute_tackle_pursuit_opportunity",
+    "compute_nfl4th_decision_wp",
+    "compute_playoff_clinch_motivation_state",
+    "apply_benjamini_hochberg_fdr",
+    "build_combine_and_bdb2027_transfer_table",
+    "compute_frame_first_wr_separation_prior",
+    "compute_integrated_route_unpredictability",
+    "compute_db_drive_plus_and_fingerprint_novelty",
+    "compute_bounded_voronoi_pitch_control",
+    "compute_spearman_brown_rep_reliability_and_ceiling",
+    "compute_edge_bend_centripetal_lean",
+    "compute_planar_dlt_homography_projection",
+]
