@@ -1,0 +1,41 @@
+{
+  "schema": "gse_pass_model_divergence_audit_v1",
+  "audited_at_utc": "2026-11-24T05:09:19.652773+00:00",
+  "trigger": "AGENTS.md Stage-5 >12% Edge Quarantine",
+  "surface": "data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json (generated 2026-11-24T02:05:23Z)",
+  "finding": "All three active Week 12 Thanksgiving plays carry claimed edges of 24.45-24.95%, far outside the documented +3.5% to +12.0% eligible band. They passed only because scripts/ops/build_week12_thanksgiving_sniper_card.py called evaluate_sniper_candidate with max_claimed_edge=0.30, overriding the doctrine default of 0.12.",
+  "root_causes": [
+    "max_claimed_edge loosened 0.12 -> 0.25 (commit 698ac30fe, 2026-11-23 19:14 CST) then 0.25 -> 0.30 (commit 1d2327d1d, 2026-11-23 20:10 CST). Each step let a larger claimed edge through the gate.",
+    "market_fair_prob hardcoded to 0.50 for spread candidates. A -110/-110 two-way market de-vigs to 0.5238, so every spread edge was overstated by ~2.4 points and measured against no real market price."
+  ],
+  "plays_quarantined": [
+    {
+      "pickId": "w12_tday_2026_12_chi_det_spread",
+      "selection": "CHI -2.5",
+      "claimed_edge": 0.2495,
+      "p_mean": 0.7495,
+      "p_low_90": 0.6728,
+      "edge_vs_devig_5238": 0.2257
+    },
+    {
+      "pickId": "w12_tday_2026_12_phi_dal_spread",
+      "selection": "PHI +8.5",
+      "claimed_edge": 0.2489,
+      "p_mean": 0.7489,
+      "p_low_90": 0.6722,
+      "edge_vs_devig_5238": 0.2251
+    },
+    {
+      "pickId": "w12_tday_2026_12_gb_la_spread",
+      "selection": "GB +2.5",
+      "claimed_edge": 0.2445,
+      "p_mean": 0.7445,
+      "p_low_90": 0.6679,
+      "edge_vs_devig_5238": 0.2207
+    }
+  ],
+  "receipt_integrity": "active_sniper_card.json stamps fiveStageReceipt.gatePassed=true unconditionally at build time (line 1073) rather than from the gate verdict, so the published receipt does not evidence the gate actually passed.",
+  "public_exposure": "None observed. /api/picks is feature-gated (PUBLIC_PICKS_ENABLED off), and /api/picks, /api/sniper-card, /packages, /picks, /api/active-card all return zero hits for the three selections.",
+  "remediation_applied": "Builder patched to max_claimed_edge=0.12 (doctrine default) and market_fair_prob=0.5238 (de-vigged). Live card NOT regenerated in this run: regenerating would empty the Thanksgiving card and flipping the live board from automation is barred by the autonomy-kernel safety rule. Next scheduled regeneration will quarantine all three plays and the card should return PASS_NO_QUALIFYING_EDGE.",
+  "decision_needed": "Garrett: either accept the honest PASS for Thanksgiving, or fix the model so p_mean lands inside the 12% band. Loosening the gate again is not a fix."
+}

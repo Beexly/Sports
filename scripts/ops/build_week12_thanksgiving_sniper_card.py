@@ -878,10 +878,13 @@ def build_week12_thanksgiving_sniper_card(
                 p_mean=round(p_m, 4),
                 p_low_90=round(p_lo, 4),
                 p_high_90=round(p_hi, 4),
-                market_fair_prob=0.50,
+                # De-vigged fair prob for a -110/-110 two-way market is 0.5238,
+                # not 0.50. Using 0.50 manufactured ~2.4 pts of fake edge on every
+                # spread and let the >12% quarantine band be bypassed.
+                market_fair_prob=0.5238,
                 environment=env,
             )
-            verdict = evaluate_sniper_candidate(cand, max_claimed_edge=0.30, min_low_ci_edge=0.015)
+            verdict = evaluate_sniper_candidate(cand, max_claimed_edge=0.12, min_low_ci_edge=0.015)
             side_checks.append({"side": side_lbl, "selection": cand.selection, "line": line_val, "p_mean": cand.p_mean, "p_low_90": cand.p_low_90, "p_high_90": cand.p_high_90, **verdict})
             if verdict["approved"]:
                 if game_approved is None or cand.p_low_90 > game_approved[0].p_low_90:
