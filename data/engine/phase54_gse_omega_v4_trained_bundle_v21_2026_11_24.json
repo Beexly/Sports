@@ -1,0 +1,73 @@
+{
+  "schema": "PHASE54_GSE_OMEGA_V4_DYNAMIC_SWITCHING_V21",
+  "status": "OK",
+  "generated_at": "2026-11-24T15:00:52Z",
+  "elapsed_sec": 103.66,
+  "zero_bookmaker_verified": true,
+  "state_space_meta": {
+    "leak_cleaned_wk11_finals_applied": 13,
+    "final_dyn_hfa_pts": 2.2371,
+    "final_fast_league_total_pts": 46.7716,
+    "team_healthy_qb1_epa": {
+      "ARI": -0.02113,
+      "ATL": 0.01056,
+      "BAL": 0.09036,
+      "BUF": 0.16792,
+      "CAR": 0.00121,
+      "CHI": 0.07101,
+      "CIN": 0.13763,
+      "CLE": -0.04337,
+      "DAL": 0.10043,
+      "DEN": 0.03707,
+      "DET": 0.13458,
+      "GB": 0.1229,
+      "HOU": 0.05781,
+      "IND": -0.01823,
+      "JAX": 0.11754,
+      "KC": 0.09984,
+      "LAC": -0.03278,
+      "LAR": 0.10575,
+      "LV": 0.03008,
+      "MIA": 0.00219,
+      "MIN": 0.00915,
+      "NE": 0.114,
+      "NO": 0.01332,
+      "NYG": -0.00926,
+      "NYJ": -0.03227,
+      "PHI": 0.06224,
+      "PIT": -0.03377,
+      "SEA": 0.06705,
+      "SF": 0.15926,
+      "TB": 0.03833,
+      "TEN": -0.07488,
+      "WAS": 0.07194
+    }
+  },
+  "walkforward_2016_2026": {
+    "n_games": 2913,
+    "win_acc_pct": 64.85,
+    "brier": 0.2175,
+    "delta_brier_vs_v20": 0.00016,
+    "probast_cal_slope": 1.0102,
+    "ece_10bin": 0.024,
+    "murphy_decomposition": {
+      "brier": 0.217503,
+      "reliability": 0.000576,
+      "resolution": 0.030747,
+      "uncertainty": 0.247674
+    },
+    "total_mae_pts": 10.729,
+    "total_naive_mae_pts": 11.031
+  },
+  "unseen_2022_2025_slice": {
+    "n_games": 1136,
+    "win_acc_pct": 64.96,
+    "brier": 0.21861
+  },
+  "week11_2026_leak_cleaned_holdout": {
+    "n_games": 13,
+    "win_acc_pct": 69.23,
+    "brier": 0.1957,
+    "tnf_pre_standings_leak_removed": true
+  }
+}

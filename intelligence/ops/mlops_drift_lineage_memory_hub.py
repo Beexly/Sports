@@ -433,6 +433,46 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Phases 50-52 V20 Law: use L1/Huber+GBDT+CatBoost+MLP on fat-tailed WR/RB/Receptions (WR blind 25.532 yds DM z=-6.102, RB 25.855 yds DM z=-4.778, TD Hazard DM z=-8.365) and Gaussian-regularized models on thin-tailed QB passing (56.881 blind); price 200-pt DFS & same-game parlays strictly with real empirical MP-denoised Student-t(df=5) correlations (rho_QB_WR1=+0.5407 -> +10.42 P99 pts, +9.33pp 2-leg copula edge) under BK-70 CVaR-Kelly <= 7.5% drawdown cap.",
         "confidence_impact": "ENFORCE_V20_ALL_POS_AND_COPULA_CVAR",
     },
+    {
+        "lesson_id": "MEM-31",
+        "type": "HARD_RULE",
+        "domain": "sheaf_cohomology_and_bitemporal_tnf_hygiene",
+        "condition": "external_table_ingest_or_midweek_standings_snapshot",
+        "rule": "Phase 53 Bitemporal & Sheaf Law (BK-117..BK-120, AP-12): subtract completed TNF results from pre-Sunday standings before historical holdout scoring; run K18 [0,1] vs [0,100] Wasserstein/KS scale & Spearman >= +0.85 polarity assertion gate; reconcile multi-source feeds via Sheaf Cohomology coboundary delta_0; deflate multi-filter cherry-picks via Romano-Wolf (2.59 sigma at M=192).",
+        "confidence_impact": "ENFORCE_SHEAF_AND_ZERO_TNF_LEAK",
+    },
+    {
+        "lesson_id": "MEM-32",
+        "type": "HARD_RULE",
+        "domain": "omega_v4_switching_lds_and_backup_loss_damping",
+        "condition": "qb_or_coach_transition_or_short_term_backup_loss",
+        "rule": "Phase 54 GSE-Omega v4.0 Law (BK-121..BK-126): decay QB play counts by 0.64 offseason / 0.972 weekly; spike Kalman (+2.8) & TrueSkill (+3.2) variance on QB/HC switches; damp downward team roster updates by 0.58x when a short-term backup (<130 plays) loses; serialize 45-tree Depth-2 GBDT to exact JSON (<1e-12 parity) under online <s 3-week purged CPCV.",
+        "confidence_impact": "ENFORCE_SWITCHING_LDS_AND_BACKUP_DAMPING",
+    },
+    {
+        "lesson_id": "MEM-33",
+        "type": "HARD_RULE",
+        "domain": "cox_weibull_trench_rk4_aero_sinkhorn_and_adp_firewall",
+        "condition": "ol_cluster_injury_or_outdoor_wind_or_vacated_targets_or_dfs_chalk",
+        "rule": "Phase 55 V22 Physics & SUTVA Law (BK-127..BK-132, AP-04/AP-06/AP-07): price OL survival multiplicatively via Cox-Weibull weak-link hazards (never arithmetic OL means); apply 1.28x synthetic-turf lower-body torque hazard and Buck-Dalton dt=0.01s 3D RK4 stadium ballistics; reallocate vacated targets across 12 spatial cells with zero OTHER_TEAM_* orphan sinks; enforce 0.0 public DFS chalk Jacobian in Stages 1-3.",
+        "confidence_impact": "ENFORCE_WEAK_LINK_SUTVA_AND_CHALK_FIREWALL",
+    },
+    {
+        "lesson_id": "MEM-34",
+        "type": "HARD_RULE",
+        "domain": "rulebook_2026_zero_stat_dpi_kneeldowns_and_hessian_spine",
+        "condition": "favorite_qb_rush_prop_or_dpi_heavy_crew_or_mutual_def_spine_out",
+        "rule": "Phase 56 V23 Rulebook & 26-Layer Law (BK-133..BK-138, AP-02/AP-08/AP-13): deduct -1.2 yds/kneel from favorite Q4 QB rushing props (PASS_KNEELDOWN_HOOK_RISK); credit Rule 8-5 spot-foul DPI to team drive EP with 0.0 QB/WR stat yards; evaluate all 26 layers with zero early-abort; veto un-catalyzed Totals UNDER when mutual defensive MOF spine losses trigger positive 2nd-order Hessian shootout lift.",
+        "confidence_impact": "ENFORCE_KNEELDOWN_ZERO_DPI_AND_HESSIAN_VETO",
+    },
+    {
+        "lesson_id": "MEM-35",
+        "type": "HARD_RULE",
+        "domain": "v25_pareto_naci_props_track2_isolation_and_ville_gate",
+        "condition": "all_position_prop_intervals_or_rvine_sgp_or_model_promotion",
+        "rule": "Phases 57-59 Sovereign V25 Law (BK-139..BK-148, AP-01/AP-10/AP-11): couple pre-kickoff game environment + Spatial_WOPR into heteroskedastic N-ACI/TA-CQR prop intervals; keep Track-2 market surface (Shin, SCOP monotone spline, FWL/Lowdin, [U_inj, U_steam] commutator) 100% isolated from Track 1; include real DST variance + ROV_FLEX late-swap option value in 9-man DFS; promote challenger ensembles strictly via pymoo NSGA-III, zero-luck 16-coalition Shapley, Holm-Bonferroni, and Ville aGRAPA martingale wealth.",
+        "confidence_impact": "ENFORCE_V25_PARETO_NACI_AND_VILLE_GATE",
+    },
 ]
 
 

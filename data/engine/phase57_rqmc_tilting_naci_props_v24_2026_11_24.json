@@ -1,0 +1,65 @@
+{
+  "schema": "PHASE57_RQMC_TILTING_NACI_GAME_COUPLED_PROPS_V24",
+  "status": "OK",
+  "generated_at": "2026-11-24T16:26:49Z",
+  "elapsed_sec": 133.2,
+  "zero_bookmaker_verified": true,
+  "rqmc_variance_proof": {
+    "n_worlds": 1024,
+    "dim": 16,
+    "var_crude_mc": 2.8818426094054144,
+    "var_rqmc_cv": 0.00011209340333865131,
+    "variance_ratio_rqmc_cv_over_mc": 3.8896434861783994e-05,
+    "mean_estimate": 241.35608
+  },
+  "markets": {
+    "qb_passing_yards": {
+      "n_oos_player_weeks": 4560,
+      "v20_reference_mae": 58.507,
+      "v24_game_coupled_mae": 57.719,
+      "blind_2024_2026_mae": 56.21,
+      "n_aci_80_coverage": 0.8058,
+      "n_aci_80_winkler": 253.056,
+      "homo_aci_80_winkler": 251.373,
+      "n_aci_90_coverage": 0.9118,
+      "n_aci_90_winkler": 297.333,
+      "homo_aci_90_winkler": 298.42
+    },
+    "rb_rushing_yards": {
+      "n_oos_player_weeks": 4426,
+      "v20_reference_mae": 25.855,
+      "v24_game_coupled_mae": 25.798,
+      "blind_2024_2026_mae": 26.364,
+      "n_aci_80_coverage": 0.7999,
+      "n_aci_80_winkler": 118.684,
+      "homo_aci_80_winkler": 122.771,
+      "n_aci_90_coverage": 0.8994,
+      "n_aci_90_winkler": 146.967,
+      "homo_aci_90_winkler": 155.771
+    },
+    "wr_te_receiving_yards": {
+      "n_oos_player_weeks": 10577,
+      "v20_reference_mae": 26.203,
+      "v24_game_coupled_mae": 26.121,
+      "blind_2024_2026_mae": 25.528,
+      "n_aci_80_coverage": 0.8039,
+      "n_aci_80_winkler": 115.595,
+      "homo_aci_80_winkler": 119.871,
+      "n_aci_90_coverage": 0.9068,
+      "n_aci_90_winkler": 139.79,
+      "homo_aci_90_winkler": 149.385
+    },
+    "wr_te_receptions": {
+      "n_oos_player_weeks": 10577,
+      "v20_reference_mae": 1.617,
+      "v24_game_coupled_mae": 1.615,
+      "blind_2024_2026_mae": 1.604,
+      "n_aci_80_coverage": 0.7984,
+      "n_aci_80_winkler": 7.308,
+      "homo_aci_80_winkler": 7.5,
+      "n_aci_90_coverage": 0.9021,
+      "n_aci_90_winkler": 8.739,
+      "homo_aci_90_winkler": 9.166
+    }
+  }
+}

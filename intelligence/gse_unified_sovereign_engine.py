@@ -1,21 +1,21 @@
 """
-Phase 41: Galaxy Sports Edge (GSE) Unified Sovereign Master Orchestrator.
+Galaxy Sports Edge (GSE) Unified Sovereign Master Orchestrator (V25).
 
-Single unified production spine wiring ALL 5 intelligence surfaces and ALL 54
-verified book/paper/dataset mathematical kernels (BK-01..BK-54) under Garrett's
+Single unified production spine wiring ALL 5 intelligence surfaces and ALL 148
+verified book/paper/dataset mathematical kernels (BK-01..BK-148) under Garrett's
 non-negotiable doctrines:
-  - 0.0% sportsbook probability shrinkage (pure fundamentals + orthogonal catalysts)
-  - Strictly causal walk-forward proof only (ZERO future leakage)
-  - 80%+ precision standard via ruthless PASS-first discipline & Venn-ABERS lower bounds
+  - 0.0% sportsbook probability shrinkage on Track 1 (pure fundamentals + orthogonal catalysts)
+  - Strictly causal walk-forward proof only (ZERO future leakage, bitemporal trade/TNF/N-ACI checks)
+  - 80%+ precision standard via ruthless PASS-first discipline & Venn-ABERS / N-ACI lower bounds
   - Zero blanket market bans (every market priced with real physics/models)
-  - Fail-closed 10-Gate DraftKings DFS release lock + 10,000-world 200-pt MILP portfolio
+  - Fail-closed 10-Gate DraftKings DFS release lock + $50,000-capped HiGHS MILP 200-pt portfolio
 
 Surfaces exposed:
-  1. Pregame Player Props       (`BK-01..35`, `BK-40..46`, `BK-48..52`)
-  2. NFL Game Sides/Totals/ML   (`BK-08`, `BK-09`, `BK-29`, `BK-34`, `BK-41`, `BK-49`, `BK-50`, `BK-51`)
-  3. Live In-Game Bayesian Arb  (`BK-36`, `BK-37`, `BK-38`, `MEM-11..13`)
-  4. Correlated Parlays & SGPs  (`BK-38`, `BK-54` cross-game Ultra-Sniper 2/3-leg + positive copula)
-  5. 200+ Pt DraftKings DFS     (`BK-47` 10-Gate lock + `BK-53` 10,000-world Student-t copula HiGHS MILP)
+  1. Pregame Player Props       (`BK-01..35`, `BK-40..52`, `BK-107..110`, `BK-139..143`)
+  2. NFL Game Sides/Totals/ML   (`BK-08..09`, `BK-93..106`, `BK-121..138`, `BK-147..148`)
+  3. Live In-Game Bayesian Arb  (`BK-36..38`, `MEM-11..13`)
+  4. Correlated Parlays & SGPs  (`BK-38`, `BK-54`, `BK-114`, `BK-145` 5-Regime R-Vine Copula)
+  5. 200+ Pt DraftKings DFS     (`BK-47`, `BK-53`, `BK-112..113`, `BK-146` $50,000 MILP + ROV_FLEX)
 """
 
 from __future__ import annotations
@@ -163,6 +163,13 @@ PROOF_ARTIFACTS = {
     "phase50_all_position_rfid_props_v20": REPO_ROOT / "data" / "engine" / "phase50_all_position_rfid_prop_super_engine_v20_2026_11_24.json",
     "phase51_200pt_dfs_copula_parlay_v20": REPO_ROOT / "data" / "engine" / "phase51_200pt_dfs_copula_parlay_v20_2026_11_24.json",
     "phase52_314k_100pct_coverage_v20": REPO_ROOT / "data" / "engine" / "phase52_314k_100pct_coverage_and_v20_master_audit_2026_11_24.json",
+    "phase53_60table_sheaf_v21": REPO_ROOT / "data" / "engine" / "phase53_multimodal_60table_sheaf_audit_v21_2026_11_24.json",
+    "phase54_gse_omega_v4_v21": REPO_ROOT / "data" / "engine" / "phase54_gse_omega_v4_trained_bundle_v21_2026_11_24.json",
+    "phase55_physics_biomech_v22": REPO_ROOT / "data" / "engine" / "phase55_physics_biomech_spatial_v22_2026_11_24.json",
+    "phase56_rulebook_26layers_v23": REPO_ROOT / "data" / "engine" / "phase56_rulebook_referee_26layers_v23_2026_11_24.json",
+    "phase57_rqmc_naci_props_v24": REPO_ROOT / "data" / "engine" / "phase57_rqmc_tilting_naci_props_v24_2026_11_24.json",
+    "phase58_market_rvine_dro_dfs_v24": REPO_ROOT / "data" / "engine" / "phase58_market_rvine_dro_dfs_v24_2026_11_24.json",
+    "phase59_v25_pareto_ville_scoreboard": REPO_ROOT / "data" / "engine" / "phase59_v25_pareto_ville_master_scoreboard_2026_11_24.json",
 }
 
 
@@ -181,7 +188,7 @@ class GSESovereignMasterEngine:
             kernels = json.loads(KERNEL_REGISTRY_PATH.read_text(encoding="utf-8")).get("kernels", [])
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V20",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V25",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),

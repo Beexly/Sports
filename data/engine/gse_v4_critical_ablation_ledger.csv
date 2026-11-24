@@ -1,0 +1,4 @@
+generation,n_games,oos_brier,total_mae_pts,note
+GSE-Omega-v2.0,2913,0.21802,10.89,15-feature static spine without QB/coach switching or backup loss damping
+V20-DeepMultiModal-Phase49,2913,0.21734,11.031,"28-season QB ID + Off/Def EPA + 6-family stack (cumulative QB plays, undamped backup losses)"
+V21-GSE-Omega-v4.0-Phase54,2913,0.2175,10.729,0.64/0.972 QB decay + 0.58x backup loss damping + Switching-LDS spikes + Online <s CPCV + FTN Ridge Deconv + 45-tree JSON GBDT

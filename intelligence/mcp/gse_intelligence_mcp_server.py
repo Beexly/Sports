@@ -537,7 +537,7 @@ class GSEIntelligenceMCPServer:
             },
             {
                 "name": "critique_with_mem0_memory",
-                "description": "Audit a prop candidate against Mem0/Letta episodic betting lessons (MEM-01..MEM-09).",
+                "description": "Audit a prop candidate against Mem0/Letta episodic betting lessons (MEM-01..MEM-35).",
                 "inputSchema": {
                     "type": "object",
                     "properties": {
@@ -567,6 +567,46 @@ class GSEIntelligenceMCPServer:
                 "description": "Return GSE_SOVEREIGN_MASTER_ENGINE_V20 unified OOS scoreboard (Phases 49-52) and 100.0% 314,166-page (28/28 domains, 16/16 equation families) coverage audit.",
                 "inputSchema": {"type": "object", "properties": {}},
             },
+            {
+                "name": "evaluate_omega_v4_switching_naci",
+                "description": "Run GSE-Omega v4.0 standalone 45-tree JSON GBDT (<1e-12 parity) self-test and live pre-kickoff Week 12 injury/QB2 re-scoring.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "injury_updates": {"type": "object", "description": "Team -> {qb_out, backup_plays, backup_epa_pp}"},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_k01_k25_spec_kernels",
+                "description": "Evaluate institutional K01-K25 physics (RK4 aerodynamics, RTP decay, Cox-Weibull trench, Sinkhorn 12-cell, RQMC, Rule 4 kneeldown, 26-layer compiler, 2nd-order Hessian, 5-regime R-Vine, and Shapley/Ville) kernels.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "home_def_spine_loss": {"type": "number", "default": 0.5},
+                        "away_def_spine_loss": {"type": "number", "default": 0.5},
+                        "blocker_win_probs": {"type": "array", "items": {"type": "number"}},
+                    },
+                },
+            },
+            {
+                "name": "run_sheaf_multisource_consistency_audit",
+                "description": "Run BK-117 Sheaf Cohomology multi-source feed consistency engine classifying consistent, statistical, structural, or self_consistent_wrong_vs_ledger.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "espn_vec": {"type": "array", "items": {"type": "number"}},
+                        "nflverse_vec": {"type": "array", "items": {"type": "number"}},
+                        "pfr_vec": {"type": "array", "items": {"type": "number"}},
+                    },
+                    "required": ["espn_vec", "nflverse_vec", "pfr_vec"],
+                },
+            },
+            {
+                "name": "query_v25_pareto_ville_scoreboard",
+                "description": "Return GSE_SOVEREIGN_MASTER_ENGINE_V25 pymoo NSGA-III Pareto + Holm-Bonferroni + Ville aGRAPA martingale scoreboard and 13/13 AP-01..AP-13 guard status.",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
         ]
 
     @staticmethod
@@ -575,25 +615,25 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of verified kernels, LanceDB corpus, Mem0 lessons, and OOS proofs.",
+                "description": "Live inventory of 148 verified kernels (BK-01..BK-148), LanceDB corpus, 35 Mem0 lessons, and 29/29 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper mathematical kernels (BK-01..BK-34).",
+                "description": "All verified book/paper mathematical kernels (BK-01..BK-148).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://memory/episodic",
                 "name": "Mem0 Episodic Betting Memory",
-                "description": "Persistent causal betting lessons and circuit-breaker guardrails.",
+                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-35).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest Prop Confluence v8 and Game Confluence v5 walk-forward results.",
+                "description": "Latest V25 Pareto/Mondrian Game, V24 Game-Coupled N-ACI Prop, Prop v8, and Game v5 walk-forward results.",
                 "mimeType": "application/json",
             },
         ]
@@ -1005,6 +1045,81 @@ class GSEIntelligenceMCPServer:
                     "cumulative_equations_scanned": cov["cumulative_equations_scanned"],
                     "scoreboard": d["v20_master_oos_scoreboard"],
                 }
+        elif name == "evaluate_omega_v4_switching_naci":
+            from intelligence.models.gse_omega_v4_dynamic_engine import (
+                STANDALONE_V4_BUNDLE_JSON,
+                run_self_test,
+                score_week12_with_injuries,
+            )
+
+            bundle = json.loads(STANDALONE_V4_BUNDLE_JSON.read_text(encoding="utf-8"))
+            res = {
+                "self_test": run_self_test(bundle),
+                "week12_card": score_week12_with_injuries(bundle, dict(arguments.get("injury_updates") or {})),
+            }
+        elif name == "evaluate_k01_k25_spec_kernels":
+            import numpy as _np
+            from intelligence.kernels.biomech_trench_rk4_and_spatial_ghosts_v22 import (
+                bk127_k14_biomech_rtp_decay_and_early_exit_hazard,
+                bk128_k08_cox_weibull_shared_frailty_trench,
+                bk129_k16_rk4_prolate_aerodynamics_and_q4_metabolic_decay,
+                bk131_k04_sinkhorn_vmls_12cell_sutva_reallocator,
+            )
+            from intelligence.models.phase56_rulebook_referee_26layers_retraining_v23 import (
+                bk135_k11_rule4_endgame_kneeldown_checkdown_ot,
+                bk137_unified_26_layer_situational_feature_compiler,
+                bk138_second_order_hessian_spine_attrition,
+            )
+            from intelligence.models.phase58_market_surface_rvine_dro_lateswap_dfs_v24 import (
+                bk145_k13_k21_regime_factor_rvine_and_conformal_kelly,
+            )
+
+            b_probs = arguments.get("blocker_win_probs") or [0.95, 0.94, 0.95, 0.93, 0.68]
+            res = {
+                "trench_survival": bk128_k08_cox_weibull_shared_frailty_trench(b_probs, _np.zeros(5), frailty_var=0.0),
+                "rk4_aerodynamics": bk129_k16_rk4_prolate_aerodynamics_and_q4_metabolic_decay(12.0, 0.55, 1609.0, 14.0, 270.0, "DEN"),
+                "rtp_biomech": bk127_k14_biomech_rtp_decay_and_early_exit_hazard("hamstring", weeks_since_return=1, is_synthetic_turf=True),
+                "sinkhorn_12cell_orphan_mass": bk131_k04_sinkhorn_vmls_12cell_sutva_reallocator(
+                    ["WR1", "WR2", "TE1"], _np.full((3, 12), 1.0 / 36.0), [0, 1, 1], [0.0, 0.58, 0.52]
+                )["orphan_sink_mass"],
+                "hessian_spine": bk138_second_order_hessian_spine_attrition(
+                    home_def_spine_loss=float(arguments.get("home_def_spine_loss", 0.5)),
+                    away_def_spine_loss=float(arguments.get("away_def_spine_loss", 0.5)),
+                ),
+                "kneeldown_check": bk135_k11_rule4_endgame_kneeldown_checkdown_ot(
+                    pre_kneel_qb_rush_yds=36.0, qb_rush_prop_line=35.5, p_lead_1_to_16_q4=0.60
+                ),
+                "layers_26_check": bk137_unified_26_layer_situational_feature_compiler("KC", "BUF", 2026, 12, track1_zero_market=True)["layers_evaluated_count"],
+                "rvine_shootout_gumbel": bk145_k13_k21_regime_factor_rvine_and_conformal_kelly((0.52, 0.50), "Shootout_Gumbel", 0.50),
+            }
+        elif name == "run_sheaf_multisource_consistency_audit":
+            import numpy as _np
+            from intelligence.warehouse.phase53_multimodal_60table_and_sheaf_reconciler_v21 import (
+                bk117_sheaf_cohomology_multisource_reconciler,
+            )
+
+            ev = _np.asarray(arguments["espn_vec"], dtype=float)
+            nv = _np.asarray(arguments["nflverse_vec"], dtype=float)
+            pv = _np.asarray(arguments["pfr_vec"], dtype=float)
+            sh = bk117_sheaf_cohomology_multisource_reconciler(
+                {"espn": ev, "nflverse": nv, "pfr": pv},
+                {("espn", "nflverse"): 1.0, ("nflverse", "pfr"): 1.0, ("espn", "pfr"): 1.0},
+                ledger_anchor=ev,
+            )
+            sh["reconciled_vector"] = _np.round(sh["reconciled_vector"], 4).tolist()
+            res = sh
+        elif name == "query_v25_pareto_ville_scoreboard":
+            p59 = REPO_ROOT / "data" / "engine" / "phase59_v25_pareto_ville_master_scoreboard_2026_11_24.json"
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            if not p59.exists():
+                res = {"ok": False, "error": "PHASE59_SCOREBOARD_NOT_FOUND"}
+            else:
+                res = {
+                    "ok": True,
+                    "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V25",
+                    "verified_kernels_count": len(reg.get("kernels", [])),
+                    "scoreboard": json.loads(p59.read_text(encoding="utf-8")),
+                }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -1027,6 +1142,7 @@ class GSEIntelligenceMCPServer:
                 "lancedb_present": LANCEDB_DIR.exists(),
                 "prop_v8_proof_present": PROP_V8_JSON.exists(),
                 "game_v5_proof_present": GAME_V5_JSON.exists(),
+                "v25_pareto_proof_present": (REPO_ROOT / "data" / "engine" / "phase59_v25_pareto_ville_master_scoreboard_2026_11_24.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -1035,7 +1151,11 @@ class GSEIntelligenceMCPServer:
             payload = {"lessons": self.memory.lessons}
         elif uri == "gse://validation/latest":
             prop_p = PROP_V8_JSON if PROP_V8_JSON.exists() else PROP_V7_JSON
+            p57 = REPO_ROOT / "data" / "engine" / "phase57_rqmc_tilting_naci_props_v24_2026_11_24.json"
+            p59 = REPO_ROOT / "data" / "engine" / "phase59_v25_pareto_ville_master_scoreboard_2026_11_24.json"
             payload = {
+                "v25_pareto_scoreboard": json.loads(p59.read_text(encoding="utf-8")) if p59.exists() else None,
+                "v24_game_coupled_props": json.loads(p57.read_text(encoding="utf-8")) if p57.exists() else None,
                 "prop_validation": json.loads(prop_p.read_text(encoding="utf-8")) if prop_p.exists() else None,
                 "game_validation": json.loads(GAME_V5_JSON.read_text(encoding="utf-8")) if GAME_V5_JSON.exists() else None,
             }

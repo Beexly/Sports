@@ -1,0 +1,170 @@
+{
+  "schema": "PHASE55_PHYSICS_BIOMECH_SPATIAL_V22",
+  "status": "OK",
+  "generated_at": "2026-11-24T16:21:09Z",
+  "elapsed_sec": 202.4,
+  "v21_reference_brier": 0.2175,
+  "v22_game_walkforward": {
+    "n_games": 2913,
+    "win_acc_pct": 65.4,
+    "brier": 0.21731,
+    "delta_brier_vs_v21": -0.00019,
+    "probast_cal_slope": 0.9883,
+    "ece_10bin": 0.0263,
+    "murphy_decomposition": {
+      "brier": 0.217305,
+      "reliability": 0.000574,
+      "resolution": 0.030942,
+      "uncertainty": 0.247674
+    }
+  },
+  "ap04_weak_link_verified": true,
+  "ap06_chalk_jacobian_norm": 0.0,
+  "ap07_orphan_sink_mass": 0.0,
+  "week12_2026_v22": [
+    {
+      "game_id": "2026_12_GB_LA",
+      "away_team": "GB",
+      "home_team": "LAR",
+      "is_dome": 1,
+      "p_v22": 0.6363287245109112,
+      "m_v22": 4.901000879518273,
+      "fast_total_proj": 46.455666376933884
+    },
+    {
+      "game_id": "2026_12_CHI_DET",
+      "away_team": "CHI",
+      "home_team": "DET",
+      "is_dome": 1,
+      "p_v22": 0.510047588470885,
+      "m_v22": 1.780693507335109,
+      "fast_total_proj": 47.22231184580866
+    },
+    {
+      "game_id": "2026_12_KC_BUF",
+      "away_team": "KC",
+      "home_team": "BUF",
+      "is_dome": 0,
+      "p_v22": 0.5550604018680392,
+      "m_v22": 2.7791311585009915,
+      "fast_total_proj": 44.82924292337948
+    },
+    {
+      "game_id": "2026_12_PHI_DAL",
+      "away_team": "PHI",
+      "home_team": "DAL",
+      "is_dome": 0,
+      "p_v22": 0.6329706227908085,
+      "m_v22": 5.036874083919395,
+      "fast_total_proj": 50.262090936500556
+    },
+    {
+      "game_id": "2026_12_DEN_PIT",
+      "away_team": "DEN",
+      "home_team": "PIT",
+      "is_dome": 0,
+      "p_v22": 0.5190823133510138,
+      "m_v22": 1.5793694827696656,
+      "fast_total_proj": 43.87002361777362
+    },
+    {
+      "game_id": "2026_12_ATL_MIN",
+      "away_team": "ATL",
+      "home_team": "MIN",
+      "is_dome": 1,
+      "p_v22": 0.6674199535561938,
+      "m_v22": 5.614016975079735,
+      "fast_total_proj": 42.016828787639874
+    },
+    {
+      "game_id": "2026_12_BAL_HOU",
+      "away_team": "BAL",
+      "home_team": "HOU",
+      "is_dome": 0,
+      "p_v22": 0.7129539737784507,
+      "m_v22": 7.454844971823054,
+      "fast_total_proj": 47.98867228871897
+    },
+    {
+      "game_id": "2026_12_LV_CLE",
+      "away_team": "LV",
+      "home_team": "CLE",
+      "is_dome": 0,
+      "p_v22": 0.6459736680434044,
+      "m_v22": 6.077894286759657,
+      "fast_total_proj": 47.39654759327439
+    },
+    {
+      "game_id": "2026_12_NE_LAC",
+      "away_team": "NE",
+      "home_team": "LAC",
+      "is_dome": 1,
+      "p_v22": 0.4304899368722716,
+      "m_v22": -1.4154438325266372,
+      "fast_total_proj": 48.10481373588107
+    },
+    {
+      "game_id": "2026_12_NO_CIN",
+      "away_team": "NO",
+      "home_team": "CIN",
+      "is_dome": 0,
+      "p_v22": 0.6649927447260755,
+      "m_v22": 6.410166707694756,
+      "fast_total_proj": 47.366774627556865
+    },
+    {
+      "game_id": "2026_12_NYG_IND",
+      "away_team": "NYG",
+      "home_team": "IND",
+      "is_dome": 0,
+      "p_v22": 0.4206488530887764,
+      "m_v22": -1.251695239751332,
+      "fast_total_proj": 43.936566141210754
+    },
+    {
+      "game_id": "2026_12_NYJ_MIA",
+      "away_team": "NYJ",
+      "home_team": "MIA",
+      "is_dome": 0,
+      "p_v22": 0.5448727112067306,
+      "m_v22": 2.046029884983462,
+      "fast_total_proj": 43.237927819709434
+    },
+    {
+      "game_id": "2026_12_SEA_SF",
+      "away_team": "SEA",
+      "home_team": "SF",
+      "is_dome": 0,
+      "p_v22": 0.5224812400875635,
+      "m_v22": 1.1856284141591213,
+      "fast_total_proj": 45.316349540831716
+    },
+    {
+      "game_id": "2026_12_TEN_JAX",
+      "away_team": "TEN",
+      "home_team": "JAX",
+      "is_dome": 0,
+      "p_v22": 0.7353791649257383,
+      "m_v22": 9.724525922186759,
+      "fast_total_proj": 50.80979648032538
+    },
+    {
+      "game_id": "2026_12_WAS_ARI",
+      "away_team": "WAS",
+      "home_team": "ARI",
+      "is_dome": 0,
+      "p_v22": 0.40140345261876487,
+      "m_v22": -1.9430333405690337,
+      "fast_total_proj": 44.26501297844503
+    },
+    {
+      "game_id": "2026_12_CAR_TB",
+      "away_team": "CAR",
+      "home_team": "TB",
+      "is_dome": 0,
+      "p_v22": 0.5782604035398762,
+      "m_v22": 3.395434955458043,
+      "fast_total_proj": 45.939191732657726
+    }
+  ]
+}
