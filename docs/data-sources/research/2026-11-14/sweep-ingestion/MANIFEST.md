@@ -1027,3 +1027,29 @@ public endpoint this run. Motif spot-verified: 22 lines, 16
 keys in canonical order, 0 em/en dashes, headline items
 present.
 Running corpus total: 14,218 records.
+## 2026-11-24 X For You AM delta
+
+File: delta-2026-11-24-x-am.jsonl (95,341 bytes, 68 records)
+Source report: 2026-11-24-AM.md (X For You discovery sweep,
+morning run). 100 feed rows (0 promoted, 0 trading bots
+counted; 1 trading-bot post in the refreshed feed flagged
+and never opened per the standing exclusion), watchlist 115
+posts (60 NEW + 55 SEEN). 35 dossier records + 33
+inventoried-only, all 68 ID-keyed, 0 slug-keyed. Verdicts as
+printed: TEST 25, LEARN-ONLY 10, INVENTORIED 33. 1 duplicate
+skipped: 2125250590704034223 (SumerSports pressure post),
+already held as the watermark record in the 2026-11-24
+x-analytics AM delta. 1 health item skipped per the
+news-only rule (HaydenWinks, Jeremiyah Love ankle). Internal
+report inconsistency flagged: the gap audit claims 71
+unique NEW posts with IDs, but post 2125235492765696197 is
+both a feed row and a watchlist NEW post, so the true unique
+count is 70 - exactly what the appends contain; no items
+invented. Named loss: 89 feed rows with author and payload
+but no status IDs (browser route limitation); payloads
+preserved in the run feed-inventory.md. Strongest: EVstrike
+free tier, nfl_simulator net lucky wins via nflverse,
+SumerSports QB pressure sensitivity, TejF Washington nickel
+defense. Motif spot-verified: 68 lines, 16 keys in canonical
+order, 0 em/en dashes, headline items present.
+Running corpus total: 14,286 records.
