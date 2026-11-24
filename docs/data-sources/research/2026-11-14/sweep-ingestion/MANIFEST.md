@@ -993,3 +993,37 @@ trial, recorded in the report only, terms UNVERIFIED).
 Motif spot-verified: 51 lines, 16 keys in canonical order,
 0 em/en dashes, headline items present.
 Running corpus total: 14,196 records.
+## 2026-11-24 X analytics AM delta
+
+File: delta-2026-11-24-x-analytics-am.jsonl (36,342 bytes,
+22 records)
+Source section: x-intel-2026-11-24-09.md (the run's section
+copy; md5-identical to staging section-24.md), landed on
+Sports main at 30f93ff with 19 CSVs under
+docs/research/2026-11-24/full-tables/. Note: the benchmark
+archive moved this run - root AGENTS.md was slimmed and the
+running inventory now lives in
+docs/archive/AGENTS_HISTORY_2026_11.md. Window: after
+watermark 2124881937366151208 through 2026-11-24 09:30 CT;
+new watermark 2125250590704034223. 12 dossier records + 10
+inventoried (9 new-cut angles + 1 per-account bundle); 3
+ID-keyed, 19 slug-keyed; verdict INVENTORIED throughout per
+lane convention. 4 duplicates skipped (SumerStar Carter,
+Karlaftis, Lamb; GridironInfo Week 11 Drive Start).
+STALE-DATA FLAG: the corpus's Nov 23 Drive Start records
+carry the superseded as-printed claims (24 rows, footer
+2025); this run verified the corrections (26 rows, footers
+2026, NYG 37.3 top, BAL 23.1 bottom, nflverse source) and
+the corrected values live in the section and landed CSV,
+not in a new record, because the key was already held. The
+same applies to the full SumerStar Carter/Karlaftis/Lamb
+card values: verified in the section/CSV, not re-recorded.
+New metrics: Patton EPA-per-completion YAC/air split,
+FantasyPtsData Explosive Run Rate and RB EPA/run by season,
+Sumer missed tackle rate (PARTIAL) and blitz EPA,
+NFLResearcher Burrow NGS pass-TD splits. SumerStar Evans
+and Simmons cards observed but unread - no records. No new
+public endpoint this run. Motif spot-verified: 22 lines, 16
+keys in canonical order, 0 em/en dashes, headline items
+present.
+Running corpus total: 14,218 records.
