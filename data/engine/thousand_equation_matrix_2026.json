@@ -1,7 +1,7 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
   "generated_at_utc": "2026-11-23T23:51:35Z",
-  "total_equations": 10077,
+  "total_equations": 10083,
   "citable_verified_count": 2432,
   "computed_count": 5359,
   "inference_quarantined_count": 2172,
@@ -152697,7 +152697,61 @@
       "formula": "p_muff = clip(0.015 + 0.035*max(0,2.5-sep)/2.5, 0.01, 0.12); assert rows_out/rows_in <= cap",
       "source": "natehawk2/BDB2022 + nfl4th + Abdelhaleem1 REL-02",
       "production_allowed": true
+    },
+    {
+      "id": "EQ-WAD-001",
+      "family": "F_WAD_NFL_Ghosts_RFCDE",
+      "family_name": "Random-Forest Conditional Density Estimation (RFCDE)",
+      "name": "Leaf-Proximity Weighted Conditional YAC Density & CRPS",
+      "formula": "f_hat(y|x) = sum_i w_RF(x, x_i) * K_h(y - y_i); w_RF(x,x_i) = (1/B) sum_b I[L_b(x)=L_b(x_i)]/|L_b(x)|",
+      "source": "arXiv:2406.17220v2 (NFL Ghosts Private Library)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAD-002",
+      "family": "F_WAD_Ghost_Defender_EPV",
+      "family_name": "2D Counterfactual Ghost Defender Delta-EPV",
+      "name": "Observed Defender Positioning Minus Ghost Expectation",
+      "formula": "DeltaEPV_ghost = EPV_obs(d_tj) - int int g_hat(u,v|z) * EPV(u,v) dudv",
+      "source": "arXiv:2406.17220v2 (NFL Ghosts Private Library)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAD-003",
+      "family": "F_WAD_SuperMimic_SHAC",
+      "family_name": "Differentiable Survival-Weighted SHAC Rollout",
+      "name": "Analytic Backprop Through Soft Termination Survival",
+      "formula": "J = sum_{t=0}^{H-1} gamma^t c_{t+1} r_t + gamma^H c_H V_H; c_{t+1} = c_t (1 - d_t)",
+      "source": "SuperMimic (alphaXiv Private Library)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAD-004",
+      "family": "F_WAD_Szekely_Combine_Hurdle",
+      "family_name": "Two-Stage NFL Scouting Combine Matriculation Hurdle",
+      "name": "Binary NFL Entry Classification Followed by Matriculated Snap Regression",
+      "formula": "Stage1: P(Snaps >= 1 | Combine); Stage2: E[Snaps | Snaps >= 1, Combine]",
+      "source": "arXiv:2303.05774v1 (Combine Career Success Private Library)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAD-005",
+      "family": "F_WAD_Hanin_IZOF_Arousal",
+      "family_name": "Hanin Individual Zones of Optimal Functioning (IZOF)",
+      "name": "Smooth Inverted-U Arousal EPA Efficiency Modifier",
+      "formula": "E(a) = exp(-0.5 * (max(0, |a - a*| - w_z/2) / w_z)^2)",
+      "source": "Master Data Compendium Part III Ch. 5 (Private Library)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAD-006",
+      "family": "F_WAD_AlphaXiv_MCP_Transport",
+      "family_name": "Stateless Streamable HTTP MCP v1 Transport & Write Guard",
+      "name": "Bearer JSON-RPC/SSE 25-Tool Registry with Fail-Closed Mutation Lock",
+      "formula": "call_tool(n, args) -> PermissionError if (n in MUTATING_10 and not allow_writes)",
+      "source": "api.alphaxiv.org/mcp/v1 (MCP 2025-11-25)",
+      "production_allowed": true
     }
   ],
-  "matrix_sha256": "b6abca6f8dec5ae2739fe692fa843c1d8049218d325e6fec3cb6f51b04fbfafd"
+  "matrix_sha256": "eead541e24d8b2e27e892eb527683fed73c2f805ec77da5daa92aa66830cc62f"
 }

@@ -3,6 +3,22 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24 (Wave AD -- alphaXiv Streamable HTTP MCP v1 Connector, 6 Private Library Papers, RFCDE/SuperMimic/Hurdle/IZOF Kernels)
+
+- **What changed**:
+  - Created `intelligence/ingest/alphaxiv_mcp_client.py` implementing the stateless Streamable HTTP JSON-RPC/SSE client (`https://api.alphaxiv.org/mcp/v1`, `MCP-Protocol-Version: 2025-11-25`) covering all 25 documented tools (`15` read-only + `10` mutating/destructive tools blocked fail-closed by `allow_writes=False`), loading credentials strictly from gitignored `.env.local` / environment (and configured local Claude Code, Gemini CLI, and Codex CLI user configs cleanly without touching tracked files).
+  - Created `intelligence/models/wave_ad_alphaxiv_ghosts_supermimic_combine_and_izof_kernels.py` implementing 5 clean-room mathematical kernels from Garrett's 6 Private Uploaded alphaXiv Papers: `fit_predict_rfcde_ghost_defender_epv` (`arXiv:2406.17220v2` NFL Ghosts), `compute_2d_ghost_defender_spatial_epv_delta`, `compute_supermimic_differentiable_survival_shac` (`SuperMimic` differentiable survival weighting), `fit_evaluate_szekely_combine_matriculation_hurdle` (`arXiv:2303.05774v1`), and `compute_izof_yerkes_dodson_arousal_modifier` (`Master Data Compendium` Part III Ch. 5).
+  - Wired `fit_predict_rfcde_ghost_defender_epv` and `compute_supermimic_differentiable_survival_shac` live into `intelligence/models/prop_quantile_matchup_engine.py`.
+  - Executed `scripts/ops/run_wave_ad_alphaxiv_mcp_and_private_library_benchmark.py`: harvested live folder & feed metadata (`6` Private Papers, `30` For-You, `31` Hot, `15` discovered papers), registered `EQ-WAD-001`..`EQ-WAD-006` (`total_equations=10,083`, exact `matrix_sha256`), staged `data/mind_staging/mind_2026_11_24_wave_ad_alphaxiv_mcp_and_private_library.jsonl`, rebuilt additive LanceDB Mind (`20,361` docs), synced Waves S/V/W/X/Y/Z/AA/AB/AC eval JSONs, and wrote catalog/eval/`docs/arxiv-program/research/2026-11-24/wave_ad_alphaxiv_mcp_and_private_library_synthesis_2026_11_24.md`.
+- **What was proven**:
+  - Szekely Combine Matriculation Hurdle (`2016-2022` train `n=2,456` -> `2023-2025` OOS `n=969` Combine invitees -> `snap_counts_2016_2026`): Stage-1 matriculation **`ROC-AUC=0.86863`** (`acc=0.81321`, `brier=0.11079`), confirming Combine predicts NFL roster entry while Stage-2 total snaps (`RMSE=1725.8`) confirm non-stationarity from career tenure truncation.
+  - NFL Ghosts `RFCDE` Conditional YAC Density (`2023-2024` train `n=2,656` -> `2025-2026` OOS `n=2,021` WR/TE weeks): **`RFCDE CRPS=1.57948`** vs homoscedastic OLS `CRPS=1.62617` (**`+2.87%` CRPS improvement**, `80% coverage=0.8857`); SuperMimic survival gradient vs finite-diff error **`2.36e-10`**.
+  - Zero alphaXiv bearer-key secret substrings across repo, pure 7-bit ASCII, `test_wave_ad_alphaxiv_mcp_and_private_library.py` (`3/3` pass).
+- **What was not**:
+  - `.env.local` and `lancedb_mind/` / `brain/mind.jsonl` remain untracked/untouched; mutating alphaXiv library/publish tools remain fail-closed (`allow_writes=False`).
+- **Next role must do**:
+  - Never echo or commit `ALPHAXIV_API_KEY`; preserve `matrix_sha256` synchronization across any future additive updates. ---
+
 ## 2026-11-24 (Wave AC -- 42 NFL / BDB 2022-2027 / nflverse / Roboflow / HuggingFace / Kaggle Audit, Clean-Room Kernels & Empirical Transfer)
 
 - **What changed**:

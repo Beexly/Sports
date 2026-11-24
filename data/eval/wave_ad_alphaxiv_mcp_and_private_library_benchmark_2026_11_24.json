@@ -1,0 +1,189 @@
+{
+  "wave": "Wave_AD",
+  "date": "2026-11-24",
+  "lancedb_index_summary": {
+    "ok": true,
+    "db_dir": "data/nflverse/pbp/lancedb_mind",
+    "doc_count": 20361,
+    "native_lancedb": true,
+    "embed_dim": 256
+  },
+  "lancedb_optimize_summary": {
+    "ok": true,
+    "table": "mind_corpus",
+    "max_segments_cap": 4
+  },
+  "lancedb_recall_titles": [
+    "alphaXiv Streamable HTTP MCP v1 Connector (25 Tools, Read-Only Guard, Zero Secrets)",
+    "MCP cost critique: wiring 50 tool schemas into every turn (MCP architecture cheat sheet)",
+    "4. papers-we-love/papers-we-love"
+  ],
+  "live_mcp_harvest": {
+    "endpoint": "https://api.alphaxiv.org/mcp/v1",
+    "protocol_version": "2025-11-25",
+    "read_only_guard_enforced": true,
+    "folders": [
+      {
+        "folder_id": "01a1f79d-0575-749a-8b45-c0414f041144",
+        "name": "Private Papers",
+        "type": "private-papers",
+        "paper_count": 6
+      },
+      {
+        "folder_id": "019f737f-8e1f-77b6-b803-e2c8bcb3edbc",
+        "name": "Want to read",
+        "type": "default-to-read",
+        "paper_count": 0
+      },
+      {
+        "folder_id": "019f737f-8e1f-7fa7-ab23-def457087566",
+        "name": "Reading",
+        "type": "default-reading",
+        "paper_count": 0
+      },
+      {
+        "folder_id": "019f737f-8e1f-757a-9db0-f477744d8251",
+        "name": "Completed",
+        "type": "default-completed",
+        "paper_count": 0
+      },
+      {
+        "folder_id": "019f737f-8e1f-737f-a507-0b5325c762b8",
+        "name": "My publications",
+        "type": "default-publications",
+        "paper_count": 0
+      }
+    ],
+    "private_papers": [
+      {
+        "universal_paper_id": "dcf4a4f9-f7bd-4c68-8e13-d1a7e267b4e6",
+        "title": "Master Data Compendium: 2026 NFL Analytics, Research, Coaching & GCP Architecture",
+        "publication_date": "2026-11-20"
+      },
+      {
+        "universal_paper_id": "d4920977-ab47-4cd3-a81d-b46de3e51bad",
+        "title": "SuperMimic: Scaling Humanoid Whole-Body Control With One Differentiable World Model",
+        "publication_date": "2026-11-20"
+      },
+      {
+        "universal_paper_id": "25840493-2758-4dd6-a762-31aa30bb8941",
+        "title": "Opponent-Adjusted Evaluation of NFL Pass Protection and Pass Rush",
+        "publication_date": "2026-11-20"
+      },
+      {
+        "universal_paper_id": "543faa03-a5ed-4463-b625-e503c79ccd43",
+        "title": "NFL Ghosts: A Framework for Evaluating Defender Positioning With Conditional Density Estimation",
+        "publication_date": "2026-11-20"
+      },
+      {
+        "universal_paper_id": "020297e0-42f5-408f-91ad-3a06f4e56929",
+        "title": "NFL Step-and-Turn: A Generative Framework for Evaluating Player Movement in American Football",
+        "publication_date": "2026-11-20"
+      },
+      {
+        "universal_paper_id": "f0377783-5179-4a4b-818b-9413e295e199",
+        "title": "NFL Career Success as Predicted by NFL Scouting Combine",
+        "publication_date": "2026-11-20"
+      }
+    ],
+    "annotated_status": "The user has no notes or highlights on any paper.",
+    "for_you_count": 30,
+    "for_you_sample_ids": [
+      "2611.08977",
+      "2611.harness-cg",
+      "2611.05417",
+      "2611.composable-soft-prompt-distillation",
+      "2611.23001",
+      "2610.exponential-time-hypothesis-refutation",
+      "2611.weight-space-programming-associative-memory",
+      "2611.13378",
+      "2611.agent-adaptive-llm-serving",
+      "2611.05051"
+    ],
+    "hot_feed_count": 31,
+    "hot_feed_sample_ids": [
+      "2611.30325",
+      "2611.30111",
+      "2611.31002",
+      "2611.31240",
+      "2603.17417",
+      "2611.30714",
+      "2611.28298",
+      "2611.30017",
+      "2611.glm-5",
+      "2611.30813"
+    ],
+    "discover_status": "ok",
+    "discovered_paper_ids": [
+      "10.1101/2025.09.18.677041",
+      "1804.05753",
+      "2403.12977",
+      "2406.00814",
+      "2501.05873",
+      "2509.09962",
+      "2511.18248",
+      "2511.18730",
+      "2601.18774",
+      "2603.17866",
+      "2607.01722",
+      "2607.16675",
+      "2610.04813",
+      "2610.21691",
+      "2610.36183"
+    ]
+  },
+  "benchmark_1_szekely_combine_hurdle": {
+    "train_combine_years": "2016-2022",
+    "test_combine_years": "2023-2025",
+    "n_train": 2456,
+    "n_test": 969,
+    "test_matriculation_rate": 0.81321,
+    "stage1_matriculation_accuracy": 0.81321,
+    "stage1_matriculation_brier": 0.11079,
+    "stage1_matriculation_roc_auc": 0.86863,
+    "n_test_matriculated": 788,
+    "stage2_matriculated_snaps_rmse": 1725.8,
+    "stage2_matriculated_snaps_r2": -2.35978
+  },
+  "benchmark_2_nfl_ghosts_rfcde_ngs": {
+    "n_train_2023_2024": 2656,
+    "n_oos_wr_te_weeks": 2021,
+    "rfcde_mae_yds": 2.23504,
+    "ols_mae_yds": 2.23846,
+    "rfcde_80_coverage": 0.8857,
+    "ols_80_coverage": 0.88174,
+    "rfcde_mean_crps": 1.57948,
+    "ols_mean_crps": 1.62617,
+    "crps_improvement_pct": 2.871
+  },
+  "benchmark_3_supermimic_and_izof_proofs": {
+    "supermimic_expected_return_j": 4.270912,
+    "supermimic_terminal_survival_prob": 0.418889,
+    "max_analytic_vs_fd_grad_error": 2.3594548537175797e-10,
+    "ghost_defender_2d_spatial": {
+      "observed_epv": 0.14,
+      "ghost_baseline_epv": 0.3975,
+      "delta_epv_vs_ghost": -0.2575
+    },
+    "izof_profiles": {
+      "in_zone": {
+        "arousal_level": 0.55,
+        "izof_efficiency": 1.0,
+        "epa_play_modifier": 0.065,
+        "regime": "IN_IZOF_FLOW"
+      },
+      "under_aroused": {
+        "arousal_level": 0.12,
+        "izof_efficiency": 0.16797,
+        "epa_play_modifier": -0.04316,
+        "regime": "UNDER_AROUSED"
+      },
+      "over_aroused": {
+        "arousal_level": 0.95,
+        "izof_efficiency": 0.22695,
+        "epa_play_modifier": -0.0355,
+        "regime": "OVER_AROUSED"
+      }
+    }
+  }
+}

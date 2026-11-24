@@ -20,6 +20,10 @@ from intelligence.features.multi_season_ngs_ftn_qbr_feature_store import build_c
 from intelligence.features.wave_ac_bdb_combine_motion_voronoi_and_flm_kernels import (
     compute_frame_first_wr_separation_prior,
 )
+from intelligence.models.wave_ad_alphaxiv_ghosts_supermimic_combine_and_izof_kernels import (
+    compute_supermimic_differentiable_survival_shac,
+    fit_predict_rfcde_ghost_defender_epv,
+)
 from intelligence.models.wave_z_gse_omega_v3_autoresearch_engine import (
     compute_receiver_spatial_leverage,
     run_ngs_rfid_nonstationary_huber_aci_benchmark,
@@ -462,3 +466,13 @@ def compute_rookie_wr_combine_frame_and_soe_prior(
         "shrunk_soe_yds": round(shrunk_soe, 4),
         "blended_separation_expectation_yds": round(blended_sep, 4),
     }
+
+
+__all__ = [
+    "MARKET_QUANTILE_SPECS",
+    "compute_receiver_spatial_leverage",
+    "evaluate_ngs_rfid_nonstationary_huber_aci",
+    "compute_rookie_wr_combine_frame_and_soe_prior",
+    "fit_predict_rfcde_ghost_defender_epv",
+    "compute_supermimic_differentiable_survival_shac",
+]

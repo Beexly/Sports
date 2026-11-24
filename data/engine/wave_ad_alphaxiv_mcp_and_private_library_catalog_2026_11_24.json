@@ -1,0 +1,112 @@
+{
+  "wave": "Wave_AD",
+  "date": "2026-11-24",
+  "mcp_endpoint": "https://api.alphaxiv.org/mcp/v1",
+  "mcp_protocol_version": "2025-11-25",
+  "mcp_tool_count": 25,
+  "research_read_tools": [
+    "get_for_you_feed",
+    "get_hot_feed",
+    "discover_papers",
+    "get_paper_content",
+    "answer_pdf_queries",
+    "read_files_from_github_repository"
+  ],
+  "researcher_read_tools": [
+    "find_researchers",
+    "get_researcher",
+    "get_researcher_papers",
+    "resolve_researchers",
+    "list_followed_researchers"
+  ],
+  "library_read_tools": [
+    "list_library",
+    "get_paper_notes",
+    "list_annotated_papers",
+    "get_upload_instructions"
+  ],
+  "mutating_or_destructive_tools": [
+    "create_folder",
+    "delete_folder",
+    "edit_private_paper_metadata",
+    "follow_researcher",
+    "move_papers_between_folders",
+    "publish_paper",
+    "remove_papers_from_folder",
+    "rename_folder",
+    "save_papers_to_folder",
+    "unfollow_researcher"
+  ],
+  "live_private_library_paper_count": 6,
+  "live_private_papers": [
+    {
+      "universal_paper_id": "dcf4a4f9-f7bd-4c68-8e13-d1a7e267b4e6",
+      "title": "Master Data Compendium: 2026 NFL Analytics, Research, Coaching & GCP Architecture",
+      "publication_date": "2026-11-20"
+    },
+    {
+      "universal_paper_id": "d4920977-ab47-4cd3-a81d-b46de3e51bad",
+      "title": "SuperMimic: Scaling Humanoid Whole-Body Control With One Differentiable World Model",
+      "publication_date": "2026-11-20"
+    },
+    {
+      "universal_paper_id": "25840493-2758-4dd6-a762-31aa30bb8941",
+      "title": "Opponent-Adjusted Evaluation of NFL Pass Protection and Pass Rush",
+      "publication_date": "2026-11-20"
+    },
+    {
+      "universal_paper_id": "543faa03-a5ed-4463-b625-e503c79ccd43",
+      "title": "NFL Ghosts: A Framework for Evaluating Defender Positioning With Conditional Density Estimation",
+      "publication_date": "2026-11-20"
+    },
+    {
+      "universal_paper_id": "020297e0-42f5-408f-91ad-3a06f4e56929",
+      "title": "NFL Step-and-Turn: A Generative Framework for Evaluating Player Movement in American Football",
+      "publication_date": "2026-11-20"
+    },
+    {
+      "universal_paper_id": "f0377783-5179-4a4b-818b-9413e295e199",
+      "title": "NFL Career Success as Predicted by NFL Scouting Combine",
+      "publication_date": "2026-11-20"
+    }
+  ],
+  "live_folders": [
+    {
+      "folder_id": "01a1f79d-0575-749a-8b45-c0414f041144",
+      "name": "Private Papers",
+      "type": "private-papers",
+      "paper_count": 6
+    },
+    {
+      "folder_id": "019f737f-8e1f-77b6-b803-e2c8bcb3edbc",
+      "name": "Want to read",
+      "type": "default-to-read",
+      "paper_count": 0
+    },
+    {
+      "folder_id": "019f737f-8e1f-7fa7-ab23-def457087566",
+      "name": "Reading",
+      "type": "default-reading",
+      "paper_count": 0
+    },
+    {
+      "folder_id": "019f737f-8e1f-757a-9db0-f477744d8251",
+      "name": "Completed",
+      "type": "default-completed",
+      "paper_count": 0
+    },
+    {
+      "folder_id": "019f737f-8e1f-737f-a507-0b5325c762b8",
+      "name": "My publications",
+      "type": "default-publications",
+      "paper_count": 0
+    }
+  ],
+  "wired_production_modules": [
+    "intelligence/ingest/alphaxiv_mcp_client.py (AlphaXivMCPClient)",
+    "intelligence/models/wave_ad_alphaxiv_ghosts_supermimic_combine_and_izof_kernels.py",
+    "intelligence/models/prop_quantile_matchup_engine.py (RFCDE + SuperMimic SHAC re-exports)"
+  ],
+  "total_equations_in_matrix": 10083,
+  "matrix_sha256": "eead541e24d8b2e27e892eb527683fed73c2f805ec77da5daa92aa66830cc62f"
+}
