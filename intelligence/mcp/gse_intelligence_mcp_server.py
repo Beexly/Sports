@@ -730,6 +730,29 @@ class GSEIntelligenceMCPServer:
                     },
                 },
             },
+            {
+                "name": "evaluate_wave_ac_ad_frame_voronoi_punt_shac_izof",
+                "description": "Run Phases 80-82 Sovereign V38 Wave AC/AD Frame-First WR/TE separation, Spearman-Brown Combine disattenuation, bounded Voronoi, 2D RFCDE Ghosts, SuperMimic SHAC survival, Hanin IZOF arousal, and Student-t(df=7) x Bivariate Poisson key-number PMF (BK-223..BK-229).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "height_in": {"type": "number", "default": 73.0},
+                        "weight_lb": {"type": "number", "default": 205.0},
+                        "forty_sec": {"type": "number", "default": 4.45},
+                        "career_snaps": {"type": "integer", "default": 0},
+                        "is_rookie": {"type": "boolean", "default": False},
+                        "arousal_level": {"type": "number", "default": 0.55},
+                        "mu_margin": {"type": "number", "default": 3.5},
+                        "total_pts": {"type": "number", "default": 45.0},
+                        "is_dome": {"type": "boolean", "default": False},
+                    },
+                },
+            },
+            {
+                "name": "query_v38_grand_unification_scoreboard",
+                "description": "Return GSE_SOVEREIGN_MASTER_ENGINE_V38 11-pillar Grand Hemisphere Unification scoreboard (0.216889 OOS Brier, 91.03% Top-5% Credal acc), 232 verified kernels, and 10,083-equation matrix status (BK-221..BK-232).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
         ]
 
     @staticmethod
@@ -738,25 +761,25 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 220 verified kernels (BK-01..BK-220), LanceDB corpus, 48 Mem0 lessons, and 44/44 OOS proofs.",
+                "description": "Live inventory of 232 verified kernels (BK-01..BK-232), LanceDB corpus, 50 Mem0 lessons, 10,083 equations, and 50/50 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper/sweep/alphaXiv mathematical kernels (BK-01..BK-220).",
+                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AD mathematical kernels (BK-01..BK-232).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://memory/episodic",
                 "name": "Mem0 Episodic Betting Memory",
-                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-48).",
+                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-50).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest V36 Live-alphaXiv Ghosts/TMLE/Snap-Timing, V35 Credal/Blackwell, V33 Glicko-2/SDR, and V28 Prop results.",
+                "description": "Latest V38 Grand Hemisphere Unification (0.216889 Brier), V36 Live-alphaXiv, V35 Credal/Blackwell, V33 Glicko-2/SDR, and V28 Prop results.",
                 "mimeType": "application/json",
             },
         ]
@@ -1477,6 +1500,44 @@ class GSEIntelligenceMCPServer:
                 "snap_timing_and_supermimic": st,
                 "v36_scoreboard": json.loads(p78.read_text(encoding="utf-8")) if p78.exists() else None,
             }
+        elif name == "evaluate_wave_ac_ad_frame_voronoi_punt_shac_izof":
+            from intelligence.models.phase80_81_wave_aa_ad_grand_unification_v38 import (
+                bk223_wave_ac_ad_frame_first_voronoi_rfcde_prop_bridge,
+                bk224_student_t7_bivariate_key_number_hybrid_pmf,
+            )
+
+            bridge = bk223_wave_ac_ad_frame_first_voronoi_rfcde_prop_bridge(
+                height_in=float(arguments.get("height_in", 73.0)),
+                weight_lb=float(arguments.get("weight_lb", 205.0)),
+                forty_sec=float(arguments.get("forty_sec", 4.45)),
+                career_snaps=int(arguments.get("career_snaps", 0)),
+                is_rookie=bool(arguments.get("is_rookie", False)),
+                arousal_level=float(arguments.get("arousal_level", 0.55)),
+            )
+            hyb = bk224_student_t7_bivariate_key_number_hybrid_pmf(
+                mu_margin=float(arguments.get("mu_margin", 3.5)),
+                total_pts=float(arguments.get("total_pts", 45.0)),
+                is_dome=bool(arguments.get("is_dome", False)),
+            )
+            res = {"ok": True, "prop_bridge": bridge, "hybrid_key_number_pmf": hyb}
+        elif name == "query_v38_grand_unification_scoreboard":
+            p81 = REPO_ROOT / "data" / "engine" / "phase81_v38_wave_aa_ad_grand_unification_2026_11_24.json"
+            eq_p = REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json"
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            eq_cnt = 0
+            if eq_p.exists():
+                eq_obj = json.loads(eq_p.read_text(encoding="utf-8"))
+                eq_cnt = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
+            if not p81.exists():
+                res = {"ok": False, "error": "PHASE81_V38_SCOREBOARD_NOT_FOUND"}
+            else:
+                res = {
+                    "ok": True,
+                    "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V38",
+                    "verified_kernels_count": len(reg.get("kernels", [])),
+                    "thousand_equation_matrix_count": eq_cnt,
+                    "scoreboard": json.loads(p81.read_text(encoding="utf-8")),
+                }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -1502,6 +1563,7 @@ class GSEIntelligenceMCPServer:
                 "v25_pareto_proof_present": (REPO_ROOT / "data" / "engine" / "phase59_v25_pareto_ville_master_scoreboard_2026_11_24.json").exists(),
                 "v30_pareto_spci_proof_present": (REPO_ROOT / "data" / "engine" / "phase67_v30_pareto_spci_master_scoreboard_2026_11_24.json").exists(),
                 "v35_credal_blackwell_proof_present": (REPO_ROOT / "data" / "engine" / "phase75_v35_credal_blackwell_master_scoreboard_2026_11_24.json").exists(),
+                "v38_grand_unification_proof_present": (REPO_ROOT / "data" / "engine" / "phase81_v38_wave_aa_ad_grand_unification_2026_11_24.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -1515,7 +1577,9 @@ class GSEIntelligenceMCPServer:
             p64 = REPO_ROOT / "data" / "engine" / "phase64_ybc_mtf_noscreen_dirichlet_props_v28_2026_11_24.json"
             p67 = REPO_ROOT / "data" / "engine" / "phase67_v30_pareto_spci_master_scoreboard_2026_11_24.json"
             p75 = REPO_ROOT / "data" / "engine" / "phase75_v35_credal_blackwell_master_scoreboard_2026_11_24.json"
+            p81 = REPO_ROOT / "data" / "engine" / "phase81_v38_wave_aa_ad_grand_unification_2026_11_24.json"
             payload = {
+                "v38_grand_unification_scoreboard": json.loads(p81.read_text(encoding="utf-8")) if p81.exists() else None,
                 "v35_credal_blackwell_scoreboard": json.loads(p75.read_text(encoding="utf-8")) if p75.exists() else None,
                 "v30_pareto_spci_scoreboard": json.loads(p67.read_text(encoding="utf-8")) if p67.exists() else None,
                 "v28_all_position_props": json.loads(p64.read_text(encoding="utf-8")) if p64.exists() else None,

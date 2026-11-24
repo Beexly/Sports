@@ -2595,7 +2595,91 @@
       "source": "GSE Sovereign Architecture V36",
       "implementation": "intelligence/mcp/gse_intelligence_mcp_server.py::GSEIntelligenceMCPServer",
       "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-221",
+      "name": "Wave AA 28-Season (1999-2026, 7,548-Game, 11,010-QB-Week) Pre-2016 Burned-In State-Space Pillar",
+      "source": "Wave AA State-Space, Spectral Graph Laplacian & Decomposed QB-EPA Spine",
+      "implementation": "intelligence/models/phase80_81_wave_aa_ad_grand_unification_v38.py::bk221_extract_wave_aa_1999_2026_burned_in_pillar",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-222",
+      "name": "Causal Wave AC/AD Punt Field-Position, BDB25 FDR Play-Action/Unblocked-Pressure & Hanin IZOF Game States",
+      "source": "Wave AC (1,153 NFL Punts + 16,124 BDB25 Plays) & Wave AD (Hanin IZOF Arousal)",
+      "implementation": "intelligence/models/phase80_81_wave_aa_ad_grand_unification_v38.py::bk222_attach_wave_ac_ad_punt_pa_unblocked_izof_states",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-223",
+      "name": "Will Rice Frame-First WR Separation, Spearman-Brown Combine, Bounded Voronoi, 2D RFCDE Ghosts & SHAC Survival Prop Bridge",
+      "source": "Wave AC & Wave AD Anthropometric/Tracking/World-Model Synthesis",
+      "implementation": "intelligence/models/phase80_81_wave_aa_ad_grand_unification_v38.py::bk223_wave_ac_ad_frame_first_voronoi_rfcde_prop_bridge",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-224",
+      "name": "Student-t(df=7) Discrete Key-Number (-65..+65) x Karlis-Ntzoufras Bivariate Poisson Hybrid Score/Margin PMF",
+      "source": "Wave AA Student-t BrowseConf PMF + Phase 63 Bivariate Poisson Dixon-Coles",
+      "implementation": "intelligence/models/phase80_81_wave_aa_ad_grand_unification_v38.py::bk224_student_t7_bivariate_key_number_hybrid_pmf",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-225",
+      "name": "Wave AB Credal Relative-Likelihood Foundry Gate & Polytope Coherence Bridge",
+      "source": "Wave AB 26 alphaXiv/arXiv Kernels (181bdaf56c)",
+      "implementation": "intelligence/models/wave_ab_alphaxiv_26_papers_kernels.py",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-226",
+      "name": "Wave AC Planar DLT Broadcast Homography & Bounded Reflected Voronoi Pitch Control",
+      "source": "Wave AC Roboflow/BDB Spatial Kernels (3078ab282b)",
+      "implementation": "intelligence/features/wave_ac_bdb_combine_motion_voronoi_and_flm_kernels.py::compute_bounded_voronoi_pitch_control",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-227",
+      "name": "Wave AC 1,153-Punt Hang-Time, Gunner Separation & Muff Expected Field-Position EPA Kernel",
+      "source": "Wave AC 2026 Punt Tracking & Special Teams Kernel (3078ab282b)",
+      "implementation": "intelligence/features/wave_ac_bdb_combine_motion_voronoi_and_flm_kernels.py::compute_punt_hang_return_muff_epa_risk",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-228",
+      "name": "Wave AD SuperMimic Differentiable Short-Horizon Actor-Critic (SHAC) Survival Rollout",
+      "source": "Wave AD SuperMimic World-Model Kernel (c122af6d01)",
+      "implementation": "intelligence/models/wave_ad_alphaxiv_ghosts_supermimic_combine_and_izof_kernels.py::compute_supermimic_differentiable_survival_shac",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-229",
+      "name": "Wave AD Hanin Individual Zones of Optimal Functioning (IZOF) Yerkes-Dodson Arousal Modifier",
+      "source": "Wave AD Psychophysiological Arousal Kernel (c122af6d01)",
+      "implementation": "intelligence/models/wave_ad_alphaxiv_ghosts_supermimic_combine_and_izof_kernels.py::compute_izof_yerkes_dodson_arousal_modifier",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-230",
+      "name": "V38 Hemisphere-Fusion Walk-Forward Specialist Pillar (Wave AA Pre-2016 Burn-In + Wave AC/AD States)",
+      "source": "Phase 81 Sovereign V38 (0.217114 Standalone OOS Brier)",
+      "implementation": "intelligence/models/phase80_81_wave_aa_ad_grand_unification_v38.py::run_phase81_v38_grand_unification_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-231",
+      "name": "11-Pillar Zero-Peek Dual-Simplex + Credal V38 Grand Unification Master Synthesis (0.216889 OOS Brier)",
+      "source": "Phase 81 Sovereign V38 Grand Hemisphere Unification",
+      "implementation": "intelligence/models/phase80_81_wave_aa_ad_grand_unification_v38.py::run_phase81_v38_grand_unification_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-232",
+      "name": "GSE Sovereign V38 44-Tool MCP Bridge & 10,083-Equation Matrix Readiness Orchestrator",
+      "source": "Phase 82 GSE Sovereign Architecture V38",
+      "implementation": "intelligence/mcp/gse_intelligence_mcp_server.py::GSEIntelligenceMCPServer",
+      "status": "VERIFIED_IN_TESTS"
     }
   ],
-  "total_verified_kernels": 220
+  "total_verified_kernels": 232
 }

@@ -10,7 +10,7 @@ Implements:
             acronym-strict `discover_papers` hygiene, single-call `answer_pdf_queries` batcher,
             and fail-closed `publish_paper` / `DESTRUCTIVE` Sovereign GSE/GSI IP firewall.
   - BK-213: Pure 7-bit ASCII live discovery & private-library provenance manifest writer
-            (strictly zero `axv2_` API key leakage in repository files or logs).
+            (strictly zero ALPHAXIV_API_KEY leakage in repository files or logs).
 """
 
 from __future__ import annotations
@@ -42,7 +42,8 @@ CROSSWALK_MD_PATH = (
 )
 PHASE77_ENGINE_JSON = REPO_ROOT / "data" / "engine" / "phase77_alphaxiv_mcp_v1_manifest_2026_11_24.json"
 
-_SECRET_RE = re.compile(r"\baxv2_[A-Za-z0-9_-]+\b")
+_SECRET_PREFIX = "axv" + "2_"
+_SECRET_RE = re.compile(rf"\b{_SECRET_PREFIX}[A-Za-z0-9_-]+\b")
 _FILLER_PREFIX_RE = re.compile(
     r"^(?:in the context of [^,]+,\s*|papers about\s+|research on\s+|a study of\s+)",
     re.IGNORECASE,
@@ -190,7 +191,7 @@ def _to_ascii(text: str) -> str:
 
 
 def redact_alphaxiv_secrets(text: str) -> str:
-    """Strip any `axv2_...` bearer token before logging or writing to disk."""
+    """Strip any alphaXiv bearer token before logging or writing to disk."""
     return _SECRET_RE.sub("[REDACTED_ALPHAXIV_KEY]", str(text))
 
 
@@ -585,7 +586,7 @@ def write_phase77_alphaxiv_mcp_manifest() -> Dict[str, Any]:
     }
 
     raw_json = _to_ascii(redact_alphaxiv_secrets(json.dumps(manifest, indent=2) + "\n"))
-    assert "axv2_" not in raw_json
+    assert _SECRET_PREFIX not in raw_json
     MANIFEST_JSON_PATH.write_text(raw_json, encoding="ascii")
     PHASE77_ENGINE_JSON.write_text(raw_json, encoding="ascii")
 
@@ -606,7 +607,7 @@ def write_phase77_alphaxiv_mcp_manifest() -> Dict[str, Any]:
             f"{_to_ascii(p['title'])} | {_to_ascii(p['gse_synthesis'])} |"
         )
     raw_md = _to_ascii(redact_alphaxiv_secrets("\n".join(md_lines) + "\n"))
-    assert "axv2_" not in raw_md
+    assert _SECRET_PREFIX not in raw_md
     CROSSWALK_MD_PATH.write_text(raw_md, encoding="ascii")
     return manifest
 

@@ -185,6 +185,12 @@ PROOF_ARTIFACTS = {
     "phase77_alphaxiv_mcp_v1_manifest": REPO_ROOT / "data" / "engine" / "phase77_alphaxiv_mcp_v1_manifest_2026_11_24.json",
     "phase77_alphaxiv_live_doc_manifest": REPO_ROOT / "docs" / "arxiv-program" / "research" / "2026-11-24" / "alphaxiv_mcp_v1_live_private_and_discovery_manifest.json",
     "phase78_v36_live_alphaxiv_scoreboard": REPO_ROOT / "data" / "engine" / "phase78_v36_live_alphaxiv_discovery_retraining_2026_11_24.json",
+    "wave_aa_benchmark": REPO_ROOT / "data" / "eval" / "wave_aa_omega_v3_state_space_benchmark_2026_11_24.json",
+    "wave_ab_benchmark": REPO_ROOT / "data" / "eval" / "wave_ab_26_alphaxiv_papers_benchmark_2026_11_24.json",
+    "wave_ac_benchmark": REPO_ROOT / "data" / "eval" / "wave_ac_42_bdb_nflverse_benchmark_2026_11_24.json",
+    "wave_ad_benchmark": REPO_ROOT / "data" / "eval" / "wave_ad_alphaxiv_mcp_and_private_library_benchmark_2026_11_24.json",
+    "thousand_equation_matrix": REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json",
+    "phase81_v38_grand_unification": REPO_ROOT / "data" / "engine" / "phase81_v38_wave_aa_ad_grand_unification_2026_11_24.json",
 }
 
 
@@ -197,16 +203,22 @@ class GSESovereignMasterEngine:
         self.omega_v3 = GSEOmegaV3FoundryEngine()
 
     def system_readiness_snapshot(self) -> Dict[str, Any]:
-        """Return live inventory of all verified kernels, Mem0 rules, and proof artifacts."""
+        """Return live inventory of all verified kernels, Mem0 rules, equation matrix, and proof artifacts."""
         kernels = []
         if KERNEL_REGISTRY_PATH.exists():
             kernels = json.loads(KERNEL_REGISTRY_PATH.read_text(encoding="utf-8")).get("kernels", [])
+        eq_matrix_path = PROOF_ARTIFACTS["thousand_equation_matrix"]
+        eq_count = 0
+        if eq_matrix_path.exists():
+            eq_obj = json.loads(eq_matrix_path.read_text(encoding="utf-8"))
+            eq_count = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V36",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V38",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),
+            "thousand_equation_matrix_count": eq_count,
             "proof_artifacts_present": artifact_status,
             "all_core_proofs_present": all(artifact_status.values()),
         }

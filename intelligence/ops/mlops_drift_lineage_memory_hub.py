@@ -577,6 +577,22 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Phase 78 Tracking & World-Model Law (BK-214..BK-215, BK-217; arXiv:2406.17220, 2603.25901, 2602.10784, 2502.16313, SuperMimic): integrate 1D YAC RFCDE against factored 2D-location x inverse-distance-3D-trajectory Ghost Defenders (12-week maturity); couple pre-snap motion NHMM Man/Zone decoding with pre-snap-to-arrival Coverage Disguise & Double-Coverage rates; credit high QB Gamma snap-timing CV (1/sqrt(alpha_q)) with opposing motion-havoc suppression.",
         "confidence_impact": "+1_SNAP_TIMING_HAVOC_AND_DISGUISE_GHOSTS",
     },
+    {
+        "lesson_id": "MEM-49",
+        "type": "HARD_RULE",
+        "domain": "bdb25_fdr_play_action_unblocked_pressure_frame_first_and_rookie_ina_hazard",
+        "condition": "bdb25_coverage_pa_unblocked_or_wr_combine_or_rookie_availability",
+        "rule": "Wave AC BDB25 & Anthropometric Law (BK-222..BK-223): on 16,124 BDB25 plays under Benjamini-Hochberg FDR, Play-Action (+0.097 EPA, q=0.0) and Unblocked Pressure (-0.571 EPA, q=0.0) survive while raw Man vs Zone (q=0.0726) does NOT; price rookie WR/TE separation from Will Rice Frame-First anthropometrics (Spearman rho=0.6204 vs 0.4137 stopwatch-40) + Spearman-Brown Combine disattenuation; apply the empirical 50.65% rookie season INA/IR hazard discount to season-long rookie availability.",
+        "confidence_impact": "ENFORCE_BDB25_FDR_FRAME_FIRST_AND_ROOKIE_HAZARD",
+    },
+    {
+        "lesson_id": "MEM-50",
+        "type": "HARD_RULE",
+        "domain": "grand_hemisphere_unification_wave_aa_ad_with_sovereign_v33_v36",
+        "condition": "nfl_game_state_space_burnin_or_key_number_margin_pricing",
+        "rule": "Phases 80-82 Sovereign V38 Grand Unification Law (BK-221..BK-232): fuse Wave AA's 28-season (1999-2026, 7,548-game, 11,010-QB-week) pre-2016 burned-in state-space + Student-t(df=7) discrete key-number BrowseConf PMF + Wave AC 1,153-punt field-position/muff value + Wave AD SuperMimic SHAC survival & Hanin IZOF arousal curve directly with Sovereign V33/V36 Adaptive Glicko-2/SDR/Trench-BT/Otting-HMM/TMLE-Kicker/Credal Polytope (achieving 0.216889 zero-bookmaker OOS Brier across 2,913 games).",
+        "confidence_impact": "ENFORCE_V38_11PILLAR_GRAND_UNIFICATION",
+    },
 ]
 
 
