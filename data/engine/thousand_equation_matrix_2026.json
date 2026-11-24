@@ -1,7 +1,7 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
   "generated_at_utc": "2026-11-23T23:51:35Z",
-  "total_equations": 10057,
+  "total_equations": 10067,
   "citable_verified_count": 2432,
   "computed_count": 5359,
   "inference_quarantined_count": 2172,
@@ -152517,7 +152517,97 @@
       "formula": "Brier_binned = sum_k (n_k/N)(p_k - y_k)^2 - sum_k (n_k/N)(y_k - y_bar)^2 + y_bar*(1 - y_bar)",
       "source": "Murphy (1973) + PROBAST Audit",
       "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-001",
+      "family": "F_WAB_Covariate_Sticky_HMM",
+      "family_name": "Covariate-Driven Sticky Hidden Markov State Filter & Sojourn",
+      "name": "Forward Play-Call Transition Likelihood & Geometric State Sojourn",
+      "formula": "Gamma_{ij}(x) propto exp(kappa*I[i=j] + eta_{ij}^T x); Predict_{t|t-1} = alpha_{t-1} Gamma(x_t); E[sojourn_H] = 1/(1 - p^{HH})",
+      "source": "arXiv:2003.10791 + 2303.17863 + 2308.02414 + 2611.08445",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-002",
+      "family": "F_WAB_Copula_HMM_Momentum",
+      "family_name": "Bivariate Gaussian Copula HMM Emission",
+      "name": "Joint Correlated Momentum Density",
+      "formula": "c_rho(u_1,u_2) = (1-rho^2)^{-1/2} exp(-(rho^2(z_1^2+z_2^2) - 2*rho*z_1*z_2)/(2*(1-rho^2)))",
+      "source": "arXiv:2002.01193",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-003",
+      "family": "F_WAB_Tracking_GCA_StepTurn",
+      "family_name": "Tracking Ghosting Counterfactual Advantage & von Mises Step-and-Turn",
+      "name": "Closing Convergence, GCA Threat Saved & Half-Tangent Turn Link",
+      "formula": "GCA = min_g Threat(ghost_g) - Threat(actual); tan(mu_TA/2) = alpha_0 + X*beta_TA",
+      "source": "arXiv:2601.00748 + 2603.17866 + 2109.07570",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-004",
+      "family": "F_WAB_Trench_Ridge_BradleyTerry",
+      "family_name": "Opponent-Adjusted Ridge Bradley-Terry Pass Protection & Disruption",
+      "name": "Double-Team Weighted Rush vs Block Ratings & Sack-Normalized Disruption",
+      "formula": "logit(p_k) = alpha + r_{i(k)} - (1/m_k)*sum_{j in J_k} b_j + delta*I[m_k>=2]; w_c = beta_c / beta_sack",
+      "source": "arXiv:2604.01491",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-005",
+      "family": "F_WAB_Catalytic_Multinomial_EP",
+      "family_name": "Drive-Weighted Catalytic-Prior Multinomial Expected Points",
+      "name": "Synthetic Anchor Regularized 7-Class NFL EP",
+      "formula": "min -sum_obs (1/N_drive) log p(y|x) - (tau/K)*sum_cat pi_0(y|x_cat) log p(y|x_cat)",
+      "source": "arXiv:2409.04889",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-006",
+      "family": "F_WAB_Elo_SDR_Adaptive_Glicko2",
+      "family_name": "Sliced Inverse Regression of Elo Trajectories & Shock Glicko-2",
+      "name": "Sufficient Dimension Reduction & Roster-Shock RD Inflation",
+      "formula": "M_SIR = sum_h p_h m_h m_h^T; RD' = sqrt(RD^2 + sig^2 + gamma_shock*shock)",
+      "source": "arXiv:2606.24171 + 2607.01722 + 2501.05873 + 2508.05891",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-007",
+      "family": "F_WAB_Fast_Resistance_Laplacian",
+      "family_name": "Fast Non-Iterative Effective Resistance Graph Laplacian",
+      "name": "Underdetermined Regime (n < p) Resistance Graph Reconstruction",
+      "formula": "R_hat_{ij} = (S_{ii} + S_{jj} - 2*S_{ij})^gamma; W_{ij} = 1/(R_hat_{ij} + eps)",
+      "source": "arXiv:2609.23668",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-008",
+      "family": "F_WAB_Joint_Bayes_Expert_Agg",
+      "family_name": "Self-Calibrated Joint Disagreement & Multi-Rate Online Bayesian Aggregation",
+      "name": "Disagreement Contingency Pooling & Substitutable Extremization",
+      "formula": "w_{t+1}^{(m)}(eta) propto w_t^{(m)}(eta)*exp(-eta*l_t^{(m)}); f(p_1..p_m, max-min)",
+      "source": "arXiv:2607.20239 + 2607.08744 + 2606.31020 + 2111.03153 + 2604.24517",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-009",
+      "family": "F_WAB_Credal_Coherence_Polytope",
+      "family_name": "Relative-Likelihood Credal Interval & Binary-KL Marginal Polytope Projection",
+      "name": "Epistemic Uncertainty Efficiency & Convex Coherence Metric",
+      "formula": "C(x)={p: L(p)/L(p_ML)>=alpha}; L*(q)=min_{p in C(E)} sum D_{BinKL}(p_i||q_i)",
+      "source": "arXiv:2505.22332 + 2503.16395 + 2412.02777",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-010",
+      "family": "F_WAB_Tailored_Bregman_Local_ACI",
+      "family_name": "Downstream-Tailored Bregman Proper Scoring & Locally-Weighted ACI",
+      "name": "IPW Curvature Bregman Loss & Kernel-Weighted Shift Conformal Intervals",
+      "formula": "L_w(p,y)=int_p^y (y-u)w(u)du; alpha_{t+1}=alpha_t+gamma*(alpha-I[|r_t|>Q_{1-alpha_t}(w_{<t})])",
+      "source": "arXiv:2606.03332 + 2608.28482 + 2106.00170",
+      "production_allowed": true
     }
   ],
-  "matrix_sha256": "33cdfeff1e77b033602cd63cff9ca589f47dd3b28328edbd8a8401658e1d0290"
+  "matrix_sha256": "2f942bf439ffdd323ac786049236e1a842786c411fe4216d07decb0e80d7c5fc"
 }

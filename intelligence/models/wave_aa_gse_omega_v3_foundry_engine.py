@@ -32,6 +32,11 @@ from intelligence.features.wave_aa_state_space_graph_laplacian_qb_spine import (
     OMEGA_V3_BASE_12_FEATURES,
     build_1999_2026_omega_state_space_spine,
 )
+from intelligence.models.wave_ab_credal_aggregation_coherence_and_scoring import (
+    compute_relative_likelihood_credal_set,
+    project_beliefs_to_coherent_polytope,
+    score_imprecise_credal_forecast,
+)
 from intelligence.models.wave_z_gse_omega_v3_autoresearch_engine import (
     compute_murphy_brier_decomposition,
     compute_paired_diebold_mariano,
@@ -363,6 +368,43 @@ class GSEOmegaV3FoundryEngine:
                 "Depth2_Histogram_GBDT": round(p_gbdt, 4),
             },
         )
+
+    def predict_matchup_with_credal_and_bregman(
+        self,
+        away_team: str,
+        home_team: str,
+        raw_features: Mapping[str, float],
+        alpha_cut: float = 0.50,
+        pseudo_n: float = 45.0,
+    ) -> dict[str, Any]:
+        """Compute line-free forecast with Relative-Likelihood Credal band and Binary-KL coherent nested tails."""
+        fc = self.predict_matchup(away_team, home_team, raw_features)
+        _, pmf = browseconf_student_t_key_number_pmf(
+            fc.expected_home_margin, self.huber_sigma_pts, fc.epistemic_quadrature_sd_pts, df=7.0
+        )
+        p_ge7 = float(np.sum(pmf[GRID_M >= 7]))
+        p_ge3 = float(np.sum(pmf[GRID_M >= 3]))
+        breg = project_beliefs_to_coherent_polytope(
+            [p_ge7, p_ge3, fc.home_win_probability],
+            order_pairs=((0, 1), (1, 2)),
+            mode="binary_kl",
+        )
+        credal = compute_relative_likelihood_credal_set(
+            list(fc.family_probabilities.values()),
+            pseudo_n=pseudo_n,
+            alpha_cut=alpha_cut,
+        )
+        out = asdict(fc)
+        out["credal_lower"] = credal["credal_lower"]
+        out["credal_upper"] = credal["credal_upper"]
+        out["credal_efficiency"] = credal["credal_efficiency"]
+        out["credal_high_certainty"] = not credal["straddles_even"]
+        out["bregman_incoherence_kl"] = float(breg["incoherence_divergence"])
+        out["coherent_nested_win_3_7"] = [round(float(v), 6) for v in reversed(breg["p_coherent"])]
+        out["imprecise_score_if_home_wins"] = round(
+            score_imprecise_credal_forecast(credal["credal_lower"], credal["credal_upper"], 1.0), 6
+        )
+        return out
 
 
 def _walkforward_eval_spine(

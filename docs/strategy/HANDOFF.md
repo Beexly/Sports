@@ -3,6 +3,22 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24 (Wave AB -- 26 alphaXiv / arXiv Papers Synthesis, Credal Foundry Gate & Real NFL Benchmarks)
+
+- **What changed**:
+  - Created `intelligence/features/wave_ab_hmm_trench_movement_and_sdr_kernels.py` implementing 12 clean-room state-space, tracking, trench, and spectral kernels across 15 papers (`CovariateDrivenStickyHMM` for 2003.10791/2303.17863/2308.02414/2611.08445, `compute_gaussian_copula_hmm_emission` 2002.01193, `compute_defensive_convergence_and_gca` 2601.00748, `fit_ridge_bradley_terry_pass_block` 2604.01491, `evaluate_step_and_turn_von_mises` 2603.17866, `fit_catalytic_prior_multinomial_ep` 2409.04889, `encode_fuzzy_spatial_formation` 2109.07570, `simulate_quantity_quality_match_outcomes` 2501.05873, `adaptive_glicko2_shock_update` 2607.01722, `fit_transform_elo_history_sdr` 2606.24171, `dynamic_commensurate_bivariate_poisson_probs` 2508.05891, `estimate_fast_resistance_graph_laplacian` 2609.23668).
+  - Created `intelligence/models/wave_ab_credal_aggregation_coherence_and_scoring.py` implementing 10 aggregation, proper scoring, credal uncertainty, Bregman polytope coherence, and locally-weighted ACI kernels across 11 papers (`aggregate_substitutable_extremized` 2111.03153, `aggregate_prior_agnostic_minimax` 2604.24517, `recalibrate_joint_expert_contingency` 2607.08744/2606.31020, `run_adaptive_bayesian_online_expert_grid` 2607.20239, `compute_relative_likelihood_credal_set` 2505.22332, `score_imprecise_credal_forecast` 2503.16395, `project_beliefs_to_coherent_polytope` 2412.02777, `compute_tailored_bregman_scoring_loss` 2606.03332, `evaluate_proper_scoring_rule_family` 2608.28482, `run_locally_weighted_aci` 2106.00170).
+  - Wired `compute_relative_likelihood_credal_set`, `project_beliefs_to_coherent_polytope`, and `score_imprecise_credal_forecast` into `GSEOmegaV3FoundryEngine.predict_matchup_with_credal_and_bregman` (`intelligence/models/wave_aa_gse_omega_v3_foundry_engine.py`) and exported `run_locally_weighted_aci` from `intelligence/models/wave_z_gse_omega_v3_autoresearch_engine.py`.
+  - Executed `scripts/ops/run_wave_ab_26_alphaxiv_papers_benchmark.py`: registered `EQ-WAB-001`..`EQ-WAB-010` (`total_equations=10,067`, synchronized `matrix_sha256`), staged `data/mind_staging/mind_2026_11_24_wave_ab_26_alphaxiv_papers.jsonl`, rebuilt additive LanceDB Mind (`20,297` docs), synced Waves S/V/W/X/Y/Z/AA eval JSONs, and wrote catalog/eval/`docs/arxiv-program/research/2026-11-24/wave_ab_26_alphaxiv_papers_synthesis_and_benchmarks_2026_11_24.md`.
+- **What was proven**:
+  - 10-Season NFL Spine (`2016-2025`, `n=2,751`, line-free): `OnlineBayes` Brier `0.21824` (`acc=0.6492`), `JointDisagreementAgg` Brier `0.21807` (`cox_slope=0.98305`), non-straddling Credal subset (`n=1,599`) **`acc=0.7192, Brier=0.19808`**, Locally-Weighted 90% ACI realized `0.90041` (`min_local_cov=0.8829`).
+  - 2026 PBP Blind OOS (`W6-W10`, `n=8,676` plays / `1,493` drives): Sticky Covariate HMM LogLoss `0.60364` vs static logistic `0.60777` (`DM z=-5.643`, stationary `[0.4743, 0.5257]`).
+  - `tests/models/test_wave_ab_26_alphaxiv_papers.py` (`3/3` pass) and Semgrep (`0` findings across 6 Python targets).
+- **What was not**:
+  - `data/nflverse/pbp/arxiv_wave_ab/`, `lancedb_mind/`, and `brain/mind.jsonl` stay untracked/untouched.
+- **Next role must do**:
+  - Keep `matrix_sha256` synchronized and preserve `FORBIDDEN_MARKET_COLS` fail-closed isolation. ---
+
 ## 2026-11-24 (Hermes takeover cycle - quiet-window aware refresh SLA: the nightly /api/health 503)
 
 **Changed:** `/api/health` no longer counts the declared Neon quiet window as staleness. `refresh-sla.ts` owns the window bounds (`REFRESH_QUIET_START_MINUTES_CT = 150`, `REFRESH_QUIET_END_MINUTES_CT = 390`, 02:30-06:30 CT), `getQuietZoneMinuteOfDay`, `isRefreshQuietWindow`, `quietWindowOverlapMinutes` and `classifyRefreshFreshnessQuietWindowAware`; `lib/cron/neon-sleep-window.ts` imports those bounds instead of duplicating 150/390; `live-capability-probes.ts` keeps the raw `ageMinutes` for display, adds `effectiveAgeMinutes`, and computes the 503 verdict from the effective age; `health-alert-decision.ts` applies its 90m paging threshold to the effective age and prints both numbers when they differ. Doc: `docs/engine/research/2026-11-24/quiet-window-aware-refresh-sla.md`.

@@ -1,0 +1,279 @@
+{
+  "wave": "Wave_AB",
+  "date": "2026-11-24",
+  "paper_count": 26,
+  "lancedb_index_summary": {
+    "ok": true,
+    "db_dir": "data/nflverse/pbp/lancedb_mind",
+    "doc_count": 20297,
+    "native_lancedb": true,
+    "embed_dim": 256
+  },
+  "lancedb_optimize_summary": {
+    "ok": true,
+    "table": "mind_corpus",
+    "max_segments_cap": 4
+  },
+  "lancedb_recall_titles": [
+    "Equation 4.19 (Machine Learning A Probabilistic Perspective by Kevin P. Murphy (z-lib.org).zip::Machine Learning A Probabilistic Perspective by Kevin P. Murphy ",
+    "NFL Ghosts: A framework for evaluating defender positioning with conditional density estimation",
+    "Autonomous Deduction Engine Architecture: Live Optimal Transport, Multi-Marginal Relaxation, and Analytic Number-Theoretic Gate Integration"
+  ],
+  "benchmark_a_10season_spine": {
+    "n_oos_games": 2751,
+    "elo_scalar_vs_sdr_2606_24171": {
+      "scalar_elo_brier": 0.221672,
+      "scalar_elo_acc": 0.63577,
+      "sdr_elo_brier": 0.221461,
+      "sdr_elo_acc": 0.64049,
+      "dm_z_sdr_vs_scalar": {
+        "n": 2751,
+        "mean_diff": -0.0002116708589823204,
+        "hac_se": 0.0001963470567500528,
+        "dm_z": -1.0780444712842046,
+        "p_value_one_sided": 0.1405069552268558,
+        "p_value_two_sided": 0.2810139104537116
+      }
+    },
+    "aggregation_and_proper_scoring": {
+      "oih_best_single_family_brier": 0.218036,
+      "online_bayesian_grid_2607_20239": {
+        "brier": 0.218236,
+        "log_loss": 0.625629,
+        "accuracy": 0.64922,
+        "final_expert_weights": [
+          0.28048,
+          0.27441,
+          0.25754,
+          0.18757
+        ]
+      },
+      "joint_disagreement_agg_2607_08744_31020": {
+        "brier": 0.218071,
+        "accuracy": 0.64704,
+        "probast": {
+          "n": 2751,
+          "cox_intercept": -0.03964,
+          "cox_slope": 0.98305,
+          "citl": -0.04331,
+          "ece": 0.0184,
+          "brier": 0.21807,
+          "log_loss": 0.62564,
+          "murphy_rel": 0.000552,
+          "murphy_res": 0.029294,
+          "murphy_unc": 0.247465,
+          "murphy_brier_binned": 0.218723
+        }
+      },
+      "substitutable_extremized_2111_03153_brier": 0.220701,
+      "prior_agnostic_minimax_2604_24517_brier": 0.21962,
+      "proper_scoring_suite_2608_28482": {
+        "brier_loss": 0.218236,
+        "log_loss": 0.625629,
+        "spherical_loss": 0.25076,
+        "beta_family_loss": 0.252724,
+        "mean_signed_bias": 0.011183
+      },
+      "tailored_ipw_bregman_loss_2606_03332": 4.148759
+    },
+    "credal_and_bregman_coherence": {
+      "all_games_n": 2751,
+      "all_games_acc": 0.64922,
+      "all_games_brier": 0.218236,
+      "high_certainty_non_straddling_n": 1599,
+      "high_certainty_acc": 0.7192,
+      "high_certainty_brier": 0.198084,
+      "mean_credal_efficiency": 0.81463,
+      "mean_savage_imprecise_score_2503_16395": -0.273402,
+      "mean_bregman_binary_kl_incoherence_2412_02777": 0.0
+    },
+    "locally_weighted_aci_margin_2106_00170": {
+      "n": 2751,
+      "target_coverage": 0.9,
+      "realized_coverage": 0.90041,
+      "min_local_coverage": 0.88293,
+      "max_local_coverage": 0.91749,
+      "mean_interval_width": 44.9268
+    },
+    "live_foundry_credal_gate_check": {
+      "fail_closed_market_blocked": true,
+      "sample_credal_forecast": {
+        "away_team": "TEN",
+        "home_team": "DAL",
+        "predicted_winner": "DAL",
+        "home_win_probability": 0.76232,
+        "away_win_probability": 0.23768,
+        "conviction_score": "74/100",
+        "conviction_int": 74,
+        "expected_home_margin": 8.59,
+        "aci_80_margin_band": [
+          -8.5,
+          25.7
+        ],
+        "aci_90_margin_band": [
+          -13.8,
+          31.0
+        ],
+        "epistemic_quadrature_sd_pts": 0.292,
+        "boole_frechet_coherent": true,
+        "fail_closed_gate_passed": true,
+        "family_probabilities": {
+          "EraAdaptive_L2_StateSpace": 0.774,
+          "EraAdaptive_Sparse_ElasticNet": 0.7707,
+          "Huber_BrowseConf_KeyNumber_PMF": 0.7249,
+          "Depth2_Histogram_GBDT": 0.7751
+        },
+        "credal_lower": 0.64997,
+        "credal_upper": 0.852429,
+        "credal_efficiency": 0.79754,
+        "credal_high_certainty": true,
+        "bregman_incoherence_kl": 0.0,
+        "coherent_nested_win_3_7": [
+          0.76232,
+          0.679443,
+          0.547792
+        ],
+        "imprecise_score_if_home_wins": -0.09733
+      }
+    }
+  },
+  "benchmark_b_2026_pbp": {
+    "pbp_2026_play_call_sticky_hmm": {
+      "train_drives_w1_w5": 1619,
+      "oos_drives_w6_w10": 1493,
+      "oos_plays_w6_w10": 8676,
+      "hmm_oos_brier": 0.207497,
+      "hmm_oos_log_loss": 0.603643,
+      "hmm_oos_accuracy": 0.67831,
+      "static_logistic_oos_brier": 0.209137,
+      "static_logistic_oos_log_loss": 0.607772,
+      "dm_z_hmm_vs_static_ll": {
+        "n": 8676,
+        "mean_diff": -0.004129511091583439,
+        "hac_se": 0.0007318349241153958,
+        "dm_z": -5.642681095842726,
+        "p_value_one_sided": 8.371114200778916e-09,
+        "p_value_two_sided": 1.674222840155783e-08
+      },
+      "stationary_and_sojourn": {
+        "transition_matrix_at_mean": [
+          [
+            0.70129,
+            0.29871
+          ],
+          [
+            0.26951,
+            0.73049
+          ]
+        ],
+        "stationary_distribution": [
+          0.4743,
+          0.5257
+        ],
+        "expected_sojourn_steps": [
+          3.348,
+          3.71
+        ]
+      }
+    },
+    "pbp_2026_catalytic_7class_ep_2409_04889": {
+      "train_plays_w1_w5": 10582,
+      "oos_plays_w6_w10": 9574,
+      "oos_rare_4th_or_backedup_n": 1518,
+      "catalytic_drive_weighted_log_loss": 1.394221,
+      "unsmoothed_equal_weight_log_loss": 1.371463,
+      "catalytic_rare_state_log_loss": 1.019355,
+      "unsmoothed_rare_state_log_loss": 1.010988
+    },
+    "pbp_2026_ridge_bt_pass_block_2604_01491": {
+      "n_pass_plays": 10600,
+      "top_5_pass_rush_fronts": [
+        {
+          "team": "MIN",
+          "rating": 0.64457
+        },
+        {
+          "team": "DEN",
+          "rating": 0.33453
+        },
+        {
+          "team": "SEA",
+          "rating": 0.33415
+        },
+        {
+          "team": "BUF",
+          "rating": 0.27497
+        },
+        {
+          "team": "DET",
+          "rating": 0.17939
+        }
+      ],
+      "top_5_pass_protection_ol": [
+        {
+          "unit": "ATL_OL",
+          "rating": 0.46387
+        },
+        {
+          "unit": "DEN_OL",
+          "rating": 0.43476
+        },
+        {
+          "unit": "SF_OL",
+          "rating": 0.27016
+        },
+        {
+          "unit": "HOU_OL",
+          "rating": 0.24157
+        },
+        {
+          "unit": "CHI_OL",
+          "rating": 0.19554
+        }
+      ],
+      "sack_normalized_disruption_weights": {
+        "sack": 1.0,
+        "hit": 0.37576,
+        "hurry": 0.1697
+      }
+    }
+  },
+  "benchmark_c_spectral_spatial_sim": {
+    "fast_resistance_laplacian_n_lt_p_2609_23668": {
+      "n_weeks": 8,
+      "n_teams": 32,
+      "fiedler_algebraic_connectivity": 0.014643,
+      "mean_effective_resistance": 22.365589
+    },
+    "copula_density_u85_rho65_2002_01193": 2.009108,
+    "defensive_gca_demo_2601_00748": {
+      "separation_distance": 6.0,
+      "closing_velocity_convergence": 11.0,
+      "orthogonal_velocity": 0.0,
+      "gca_advantage": 0.08
+    },
+    "step_and_turn_mean_ll_2603_17866": -0.19573,
+    "fuzzy_spatial_dim_2109_07570": 18,
+    "quantity_quality_sim_2501_05873": {
+      "home_win_prob": 0.9999,
+      "expected_margin": 25.8502,
+      "margin_sd": 6.7551,
+      "total_mean": 42.9505
+    },
+    "adaptive_glicko2_update_2607_01722": {
+      "rd_home_pre_inflated": 71.5891,
+      "p_home": 0.582577,
+      "p_tie": 0.028861,
+      "p_away": 0.388562,
+      "r_home_post": 1607.1885,
+      "rd_home_post": 68.2461
+    },
+    "commensurate_bivariate_poisson_2508_05891": {
+      "p_home": 0.549668,
+      "p_draw": 0.188732,
+      "p_away": 0.2616,
+      "expected_diff": 0.77994,
+      "commensurate_weight": 0.8
+    }
+  }
+}

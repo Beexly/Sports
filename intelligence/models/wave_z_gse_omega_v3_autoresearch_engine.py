@@ -28,6 +28,8 @@ from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import brier_score_loss, log_loss
 from sklearn.preprocessing import StandardScaler
 
+from intelligence.models.wave_ab_credal_aggregation_coherence_and_scoring import run_locally_weighted_aci
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 LINE_FREE_BASELINE_15_FEATURES: tuple[str, ...] = (
@@ -928,6 +930,7 @@ __all__ = [
     "compute_vickers_elkin_dca",
     "fit_predict_weighted_irls_huber",
     "run_adaptive_conformal_intervals",
+    "run_locally_weighted_aci",
     "compute_receiver_spatial_leverage",
     "run_line_free_omega_v3_zero_peek_benchmark",
     "run_ngs_rfid_nonstationary_huber_aci_benchmark",
