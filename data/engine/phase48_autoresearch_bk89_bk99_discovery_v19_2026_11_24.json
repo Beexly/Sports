@@ -1,0 +1,417 @@
+{
+  "schema": "PHASE48_AUTORESEARCH_BK89_BK99_DISCOVERY_V19",
+  "generated_at": "2026-11-24T09:42:03Z",
+  "elapsed_sec": 76.81,
+  "zero_bookmaker_anchoring": true,
+  "espn_w11_finals_applied": 13,
+  "loop_a_nfl_games_1999_2026_spine": {
+    "dev_window": "2016-2021 (strict zero-peek)",
+    "blind_holdout_window": "2022-2026 W11",
+    "baseline_dev_brier": 0.220781,
+    "champion_dev_brier": 0.220282,
+    "dev_gain_bps": -4.99,
+    "selected_v19_spine": {
+      "base_cols": [
+        "elo_diff",
+        "ts_diff",
+        "kalman_margin",
+        "lap_diff",
+        "r_eff",
+        "mackay_mod_ts",
+        "qb_epa_diff",
+        "qb_pass_epa_diff",
+        "qb_rush_epa_diff",
+        "qb_sack_epa_diff",
+        "qb_qbr_diff",
+        "eff_hfa",
+        "pyth_diff",
+        "rest_diff"
+      ],
+      "orth_cols": [
+        "rd_roster_qb_synergy",
+        "rd_short_week_asym",
+        "rd_kalman_snr"
+      ],
+      "l2_base": 220.0,
+      "adapt_sqrt_n": true,
+      "agent_r_error_step_detected": 3,
+      "agent_r_splice_adopted": true
+    },
+    "rspl_mutation_trace": [
+      {
+        "step_id": 0,
+        "commit_hash": "57f68fa",
+        "parent_hash": "root",
+        "val_brier": 0.220781,
+        "delta_brier_bps": 0.0,
+        "status": "COMMITTED",
+        "description": "Baseline 15-feature state-space spine (L2=95, fixed)"
+      },
+      {
+        "step_id": 1,
+        "commit_hash": "07568cd",
+        "parent_hash": "57f68fa",
+        "val_brier": 0.220851,
+        "delta_brier_bps": 0.71,
+        "status": "ROLLED_BACK",
+        "description": "Sample-size adaptive L2 schedule l2*sqrt(1200/N), base=110"
+      },
+      {
+        "step_id": 2,
+        "commit_hash": "7a93ecf",
+        "parent_hash": "57f68fa",
+        "val_brier": 0.220837,
+        "delta_brier_bps": 0.56,
+        "status": "ROLLED_BACK",
+        "description": "Sample-size adaptive L2 schedule l2*sqrt(1200/N), base=130"
+      },
+      {
+        "step_id": 3,
+        "commit_hash": "9b2f707",
+        "parent_hash": "57f68fa",
+        "val_brier": 0.220811,
+        "delta_brier_bps": 0.3,
+        "status": "ROLLED_BACK",
+        "description": "Sample-size adaptive L2 schedule l2*sqrt(1200/N), base=165"
+      },
+      {
+        "step_id": 4,
+        "commit_hash": "3690e47",
+        "parent_hash": "57f68fa",
+        "val_brier": 0.220903,
+        "delta_brier_bps": 1.22,
+        "status": "ROLLED_BACK",
+        "description": "Simplicity prune: drop eff_hfa (absorbed in intercept/Kalman)"
+      },
+      {
+        "step_id": 5,
+        "commit_hash": "d0f0dcf",
+        "parent_hash": "57f68fa",
+        "val_brier": 0.220855,
+        "delta_brier_bps": 0.74,
+        "status": "ROLLED_BACK",
+        "description": "Simplicity prune: drop collinear pyth_diff"
+      },
+      {
+        "step_id": 6,
+        "commit_hash": "2946239",
+        "parent_hash": "57f68fa",
+        "val_brier": 0.220883,
+        "delta_brier_bps": 1.02,
+        "status": "ROLLED_BACK",
+        "description": "Simplicity prune: drop noisy rest_diff"
+      },
+      {
+        "step_id": 7,
+        "commit_hash": "519afe6",
+        "parent_hash": "57f68fa",
+        "val_brier": 0.220739,
+        "delta_brier_bps": -0.42,
+        "status": "COMMITTED",
+        "description": "Simplicity prune: drop mom_diff test"
+      },
+      {
+        "step_id": 8,
+        "commit_hash": "6311cc9",
+        "parent_hash": "519afe6",
+        "val_brier": 0.22035,
+        "delta_brier_bps": -3.9,
+        "status": "COMMITTED",
+        "description": "RD-Agent Orth: Roster x QB Synergy"
+      },
+      {
+        "step_id": 9,
+        "commit_hash": "f9a5459",
+        "parent_hash": "6311cc9",
+        "val_brier": 0.220381,
+        "delta_brier_bps": 0.32,
+        "status": "ROLLED_BACK",
+        "description": "RD-Agent Orth: Elo vs TrueSkill Divergence"
+      },
+      {
+        "step_id": 10,
+        "commit_hash": "9297ede",
+        "parent_hash": "6311cc9",
+        "val_brier": 0.220332,
+        "delta_brier_bps": -0.18,
+        "status": "ROLLED_BACK",
+        "description": "RD-Agent Orth: Heteroskedastic Kalman SNR"
+      },
+      {
+        "step_id": 11,
+        "commit_hash": "fe0bc9e",
+        "parent_hash": "6311cc9",
+        "val_brier": 0.220334,
+        "delta_brier_bps": -0.16,
+        "status": "ROLLED_BACK",
+        "description": "RD-Agent Orth: QB Sack Pressure Resilience"
+      },
+      {
+        "step_id": 12,
+        "commit_hash": "cab75d7",
+        "parent_hash": "6311cc9",
+        "val_brier": 0.220391,
+        "delta_brier_bps": 0.41,
+        "status": "ROLLED_BACK",
+        "description": "RD-Agent Orth: Divisional Familiarity Damping"
+      },
+      {
+        "step_id": 13,
+        "commit_hash": "a0708d0",
+        "parent_hash": "6311cc9",
+        "val_brier": 0.220303,
+        "delta_brier_bps": -0.47,
+        "status": "COMMITTED",
+        "description": "RD-Agent Orth: Short-Week Rest Asymmetry"
+      },
+      {
+        "step_id": 14,
+        "commit_hash": "965468a",
+        "parent_hash": "a0708d0",
+        "val_brier": 0.220282,
+        "delta_brier_bps": -0.21,
+        "status": "SPLICED",
+        "description": "Agent-R sibling splice: +rd_kalman_snr + coupled adaptive L2=220 (pruned err_step=3)"
+      }
+    ],
+    "full_2016_2026_oos": {
+      "n_games": 2913,
+      "baseline_ml_hit_pct": 64.5,
+      "v19_ml_hit_pct": 64.37,
+      "baseline_brier": 0.22106,
+      "v19_brier": 0.22076,
+      "v19_logloss": 0.63182,
+      "v19_ece": 0.018,
+      "v19_probast_slope": 0.9716,
+      "v19_margin_mae_pts": 10.132,
+      "dm_z_v19_vs_baseline": -1.214,
+      "dm_p_one_sided": 0.11232,
+      "boole_frechet_coherence_pct": 100.0,
+      "dca": {
+        "pt_55": {
+          "net_benefit_model": 0.22115,
+          "net_benefit_pick_all_home": -0.00393,
+          "positive_net_benefit": true
+        },
+        "pt_60": {
+          "net_benefit_model": 0.15929,
+          "net_benefit_pick_all_home": -0.12942,
+          "positive_net_benefit": true
+        },
+        "pt_65": {
+          "net_benefit_model": 0.09892,
+          "net_benefit_pick_all_home": -0.29077,
+          "positive_net_benefit": true
+        },
+        "pt_70": {
+          "net_benefit_model": 0.0587,
+          "net_benefit_pick_all_home": -0.50589,
+          "positive_net_benefit": true
+        },
+        "pt_75": {
+          "net_benefit_model": 0.01854,
+          "net_benefit_pick_all_home": -0.80707,
+          "positive_net_benefit": true
+        }
+      }
+    },
+    "blind_2022_2026_unseen_holdout": {
+      "n_games": 1298,
+      "baseline_ml_hit_pct": 64.33,
+      "v19_ml_hit_pct": 63.94,
+      "baseline_brier": 0.22234,
+      "v19_brier": 0.22202,
+      "v19_probast_slope": 1.0071,
+      "dm_z_v19_vs_baseline": -0.92,
+      "dm_p_one_sided": 0.17871
+    },
+    "live_2026_w11_holdout": {
+      "n_games": 13,
+      "correct": 9,
+      "hit_pct": 69.23,
+      "brier": 0.18575
+    },
+    "keynesian_xx100_conviction_ladder": [
+      {
+        "tier": "50-57/100",
+        "n_games": 968,
+        "hit_pct": 54.13,
+        "mean_r_eff": 0.1257
+      },
+      {
+        "tier": "58-64/100",
+        "n_games": 780,
+        "hit_pct": 63.59,
+        "mean_r_eff": 0.1246
+      },
+      {
+        "tier": "65-71/100",
+        "n_games": 544,
+        "hit_pct": 68.75,
+        "mean_r_eff": 0.1243
+      },
+      {
+        "tier": "72-79/100",
+        "n_games": 384,
+        "hit_pct": 74.22,
+        "mean_r_eff": 0.1238
+      },
+      {
+        "tier": "80+/100",
+        "n_games": 237,
+        "hit_pct": 82.7,
+        "mean_r_eff": 0.1216
+      }
+    ],
+    "aci_80_bands": {
+      "valid": true,
+      "n_games": 2913,
+      "target_coverage_pct": 80.0,
+      "realized_aci_coverage_pct": 79.99,
+      "coverage_gap_pp": -0.01,
+      "mean_half_width_pts": 17.26,
+      "latest_half_width_pts": 16.34,
+      "final_alpha_t": 0.184
+    },
+    "aci_90_bands": {
+      "valid": true,
+      "n_games": 2913,
+      "target_coverage_pct": 90.0,
+      "realized_aci_coverage_pct": 89.94,
+      "coverage_gap_pp": -0.06,
+      "mean_half_width_pts": 22.76,
+      "latest_half_width_pts": 23.81,
+      "final_alpha_t": 0.049
+    }
+  },
+  "loop_b_rfid_receivers_2018_2026": {
+    "dev_window": "2018-2023 (strict zero-peek)",
+    "blind_holdout_window": "2024-2026",
+    "selected_v19_rfid_config": {
+      "orth_cols": [
+        "cand_spatial_leverage",
+        "cand_te_air_interaction"
+      ],
+      "meta_are_half_life": 3.0,
+      "huber_epsilon": 1.15,
+      "lgbm_l1_superlearner_blend": true
+    },
+    "mutation_trace": [
+      {
+        "step": 0,
+        "status": "COMMITTED",
+        "dev_mae_yds": 26.6764,
+        "delta_yds": 0.0,
+        "desc": "V18 Baseline: Meta-ARE HL=4.5 + Orth Spatial Leverage + Huber(eps=1.35)"
+      },
+      {
+        "step": 1,
+        "status": "ROLLED_BACK",
+        "dev_mae_yds": 26.6851,
+        "delta_yds": 0.0087,
+        "desc": "RD-Agent Orth: Expected Catch-Adjusted Air Yards"
+      },
+      {
+        "step": 2,
+        "status": "ROLLED_BACK",
+        "dev_mae_yds": 26.6826,
+        "delta_yds": 0.0061,
+        "desc": "RD-Agent Orth: L2-vs-Expanding Target Momentum"
+      },
+      {
+        "step": 3,
+        "status": "ROLLED_BACK",
+        "dev_mae_yds": 26.6788,
+        "delta_yds": 0.0024,
+        "desc": "RD-Agent Orth: YAC-Over-Expected x Separation"
+      },
+      {
+        "step": 4,
+        "status": "ROLLED_BACK",
+        "dev_mae_yds": 26.6738,
+        "delta_yds": -0.0027,
+        "desc": "RD-Agent Orth: Volatility-Normalized Yardage Rate"
+      },
+      {
+        "step": 5,
+        "status": "COMMITTED",
+        "dev_mae_yds": 26.6663,
+        "delta_yds": -0.0102,
+        "desc": "RD-Agent Orth: TE Position x Intended Air Yards"
+      },
+      {
+        "step": 6,
+        "status": "COMMITTED",
+        "dev_mae_yds": 26.6602,
+        "delta_yds": -0.0061,
+        "desc": "Meta-ARE Half-Life = 3.0 seasons"
+      },
+      {
+        "step": 7,
+        "status": "ROLLED_BACK",
+        "dev_mae_yds": 26.6699,
+        "delta_yds": 0.0097,
+        "desc": "Meta-ARE Half-Life = 6.0 seasons"
+      },
+      {
+        "step": 8,
+        "status": "COMMITTED",
+        "dev_mae_yds": 26.5957,
+        "delta_yds": -0.0645,
+        "desc": "Huber L1-tight epsilon = 1.15"
+      },
+      {
+        "step": 9,
+        "status": "ROLLED_BACK",
+        "dev_mae_yds": 26.7485,
+        "delta_yds": 0.1527,
+        "desc": "Huber smoother epsilon = 1.55"
+      },
+      {
+        "step": 10,
+        "status": "COMMITTED",
+        "dev_mae_yds": 26.4821,
+        "delta_yds": -0.1136,
+        "desc": "BK-88 Super-Learner Blend: 55% Meta-ARE Huber + 45% L1-GBDT"
+      }
+    ],
+    "full_2018_2026_oos": {
+      "n_player_weeks": 10577,
+      "v2_ols_mae_yds": 26.974,
+      "v18_huber_mae_yds": 26.401,
+      "v19_champion_mae_yds": 26.216,
+      "v19_champion_rmse_yds": 34.234,
+      "dm_z_v19_vs_v2_ols": -11.679,
+      "dm_z_v19_vs_v18_huber": -6.952
+    },
+    "blind_2024_2026_unseen_holdout": {
+      "n_player_weeks": 3058,
+      "v2_ols_mae_yds": 26.268,
+      "v18_huber_mae_yds": 25.723,
+      "v19_champion_mae_yds": 25.56,
+      "v19_champion_rmse_yds": 33.54,
+      "dm_z_v19_vs_v2_ols": -6.039,
+      "dm_z_v19_vs_v18_huber": -3.445
+    },
+    "aci_80_bands": {
+      "valid": true,
+      "n_games": 10577,
+      "target_coverage_pct": 80.0,
+      "realized_aci_coverage_pct": 79.98,
+      "coverage_gap_pp": -0.02,
+      "mean_half_width_pts": 40.86,
+      "latest_half_width_pts": 37.39,
+      "final_alpha_t": 0.227
+    },
+    "aci_90_bands": {
+      "valid": true,
+      "n_games": 10577,
+      "target_coverage_pct": 90.0,
+      "realized_aci_coverage_pct": 89.92,
+      "coverage_gap_pp": -0.08,
+      "mean_half_width_pts": 54.58,
+      "latest_half_width_pts": 70.73,
+      "final_alpha_t": 0.079
+    }
+  }
+}

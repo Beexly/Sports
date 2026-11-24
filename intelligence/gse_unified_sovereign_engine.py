@@ -156,6 +156,9 @@ PROOF_ARTIFACTS = {
     "phase45_all_leverage_v16_training": REPO_ROOT / "data" / "engine" / "phase45_all_leverage_v16_unified_training_2026_11_23.json",
     "phase46_gse_omega_v2": REPO_ROOT / "data" / "engine" / "phase46_gse_omega_v2_causal_proof_v17_2026_11_23.json",
     "phase47_gse_omega_v3_foundry": REPO_ROOT / "data" / "engine" / "phase47_gse_omega_v3_foundry_causal_proof_v18_2026_11_24.json",
+    "phase48_autoresearch_v19": REPO_ROOT / "data" / "engine" / "phase48_autoresearch_bk89_bk99_discovery_v19_2026_11_24.json",
+    "phase48_live_week12_v19": REPO_ROOT / "data" / "engine" / "phase48_live_2026_week12_cards_v19_2026_11_24.json",
+    "codex_72_signals_registry": REPO_ROOT / "intelligence" / "week10_engines_2026_11_13" / "GSE-Drive-Book-and-Research-Signal-Codex-2026-11-13" / "intelligence_signals_master_registry.json",
 }
 
 
@@ -174,7 +177,7 @@ class GSESovereignMasterEngine:
             kernels = json.loads(KERNEL_REGISTRY_PATH.read_text(encoding="utf-8")).get("kernels", [])
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V18",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V19",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),

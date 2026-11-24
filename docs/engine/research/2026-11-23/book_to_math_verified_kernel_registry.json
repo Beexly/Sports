@@ -1276,6 +1276,32 @@
       ],
       "oos_verdict": "KEPT_CLINICAL_PROBAST_DCA_AND_DM_GATE",
       "oos_evidence": "Audits line-free probability quality via Cox calibration slope/intercept, 10-bin ECE, Vickers-Elkin decision net benefit across 55%-75% action thresholds, and paired Diebold-Mariano significance tests."
+    },
+    {
+      "id": "BK-101",
+      "name": "Zero-Peek V19 Autoresearch 1999-2026 State-Space Spine & Meta-ARE HL=3.0 RFID Huber+L1-GBDT Super-Learner",
+      "source_book": "Phase 48 Autonomous BK-89/BK-99 Discovery Loop on 7,426 NFL Games + 11,010 QBR Rows + 10,577 Stadium RFID Player-Weeks",
+      "function": "build_1999_2026_causal_state_space_panel, run_loop_a_nfl_game_autoresearch, run_loop_b_rfid_receiver_autoresearch",
+      "wired_in": [
+        "intelligence/models/phase48_autoresearch_bk89_bk99_discovery_v19.py",
+        "intelligence/models/phase48_live_2026_week12_cards_v19.py",
+        "intelligence/gse_unified_sovereign_engine.py"
+      ],
+      "oos_verdict": "KEPT_ZERO_PEEK_BLIND_CHAMPION",
+      "oos_evidence": "Slashed full 2018-2026 stadium RFID MAE to 26.216 yds (DM z=-11.679 vs OLS, -6.952 vs V18 Huber) and blind 2024-2026 MAE to 25.560 yds (DM z=-3.445 vs V18); improved 2,913-game OOS Brier to 0.22076 (ECE=0.0180, blind PROBAST slope=1.0071, W11 Brier=0.18575)."
+    },
+    {
+      "id": "BK-102",
+      "name": "GSE Sports Universe Physics Codex (Psychrometrics, Ballistics, Weak-Link Trench Hazard, Scheme Conflict & DataGap/Bitemporal Fail-Closed Guards)",
+      "source_book": "GSE + GSI Complete Drive Book, Physics & Situational Signal Encyclopedia (2026-11-13, 72 Schema-Validated Signals, 34/34 Unit Tests)",
+      "function": "gse_sports_universe_physics_and_situations (DataGapError, BitemporalLeakageError, 68 LIVE + 3 DARK signals)",
+      "wired_in": [
+        "intelligence/week10_engines_2026_11_13/GSE-Drive-Book-and-Research-Signal-Codex-2026-11-13/gse_sports_universe_physics_and_situations.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Drive-Book-and-Research-Signal-Codex-2026-11-13/intelligence_signals_master_registry.json",
+        "intelligence/gse_unified_sovereign_engine.py"
+      ],
+      "oos_verdict": "KEPT_PHYSICS_CODEX_34_TESTS_PASS",
+      "oos_evidence": "Verified 34/34 unit tests (0.075s) covering humid-air density, altitude ballistics, Stull wet-bulb fumble risk, weak-link OL pocket survival, Fangio/Spags scheme counters, Shin devig, and fail-closed DataGap/Bitemporal guards (GSI clinical WHIM ring-fenced)."
     }
   ]
 }

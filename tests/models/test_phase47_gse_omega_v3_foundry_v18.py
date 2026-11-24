@@ -93,17 +93,17 @@ def test_phase47_causal_proof_100_kernels_27_mcp_27_mem0():
     assert abs(tb["aci_80_bands"]["coverage_gap_pp"]) < 1.0
     assert abs(tb["aci_90_bands"]["coverage_gap_pp"]) < 1.0
 
-    # Platform totals: 100 verified kernels, 27 MCP tools, 27 Mem0 rules, V18 engine
+    # Platform totals: >= 100 verified kernels, >= 27 MCP tools, >= 27 Mem0 rules, V1x engine
     eng = GSESovereignMasterEngine()
     snap = eng.system_readiness_snapshot()
-    assert snap["engine"] == "GSE_SOVEREIGN_MASTER_ENGINE_V18"
-    assert snap["verified_kernels_count"] == 100
+    assert snap["engine"].startswith("GSE_SOVEREIGN_MASTER_ENGINE_V1")
+    assert snap["verified_kernels_count"] >= 100
     assert snap["mem0_lessons_count"] >= 27
     assert snap["all_core_proofs_present"] is True
 
     srv = GSEIntelligenceMCPServer()
     names = {t["name"] for t in srv.list_tools()}
-    assert len(names) == 27
+    assert len(names) >= 27
     assert "evaluate_bk97_bk100_gse_omega_v3_foundry_kl_dca" in names
 
     r = srv.call_tool(

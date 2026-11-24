@@ -409,6 +409,14 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "GSE-Omega v3.0 Foundry Law: fail-closed block all sportsbook line columns (BK-98), quarantine the 5 non-predictive repos (alibaba/alpha, google-deepmind/lab, amazon-sorftime, gelab-zero, youtube-automation-agent), use non-greedy Agent-R MCTS error-step splicing + causal Gram-Schmidt orthogonalization (BK-99), pool families with Acme KL-trust-region + GRPO-LOO (BK-97) + BrowseConf 5-node epistemic quadrature (BK-98), apply Meta-ARE HL=4.5 recency + IRLS Huber on stadium RFID receivers, and verify PROBAST Cox slope + Vickers-Elkin DCA + paired Diebold-Mariano z-stat (BK-100).",
         "confidence_impact": "ENFORCE_V3_FOUNDRY_PROBAST_AND_FAIL_CLOSED",
     },
+    {
+        "lesson_id": "MEM-28",
+        "type": "HARD_RULE",
+        "domain": "v19_rfid_superlearner_and_codex_datagap_hygiene",
+        "condition": "receiver_prop_projection_or_physics_signal_execution",
+        "rule": "Phase 48 V19 Law: on stadium RFID receiver props, use Meta-ARE HL=3.0 seasons + orthogonalized spatial leverage & TE-Air interaction + 55% Huber(eps=1.15) / 45% L1-GBDT Super-Learner (BK-101, blind 2024-2026 MAE 25.560 yds, DM z=-3.445 vs V18); enforce DataGapError & BitemporalLeakageError fail-closed input hygiene from the 72-signal Sports Universe Physics Codex (BK-102) with GSI clinical WHIM ring-fenced.",
+        "confidence_impact": "ENFORCE_V19_RFID_SUPERLEARNER_AND_DATAGAP_GUARD",
+    },
 ]
 
 
