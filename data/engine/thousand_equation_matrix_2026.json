@@ -1,7 +1,7 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
   "generated_at_utc": "2026-11-23T23:51:35Z",
-  "total_equations": 10043,
+  "total_equations": 10051,
   "citable_verified_count": 2432,
   "computed_count": 5359,
   "inference_quarantined_count": 2172,
@@ -152391,7 +152391,79 @@
       "formula": "Score = (L + 2*RT + 3*BM + 1.5*QT + 1)*exp(-age_h/6); drop iff simulated or age>TTL",
       "source": "darkzOGx/youtube-automation-agent + rohunvora/x-research-skill + SkyworkAI memory",
       "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-001",
+      "family": "F_WZ_Autoresearch_Adaptive_L2",
+      "family_name": "Karpathy Autoresearch Sample-Adaptive Shrinkage",
+      "name": "Root-Sample-Scaled L2 Regularization Penalty",
+      "formula": "L2_eff(N) = L2_base * sqrt(1200 / max(1, N_train))",
+      "source": "karpathy/autoresearch + GSE-Omega v3.0",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-002",
+      "family": "F_WZ_RDAgent_Gram_Schmidt",
+      "family_name": "RD-Agent Causal Gram-Schmidt Interaction Orthogonalization",
+      "name": "Zero-Leakage Ridge Projection Orthogonal Residual",
+      "formula": "z_orth = z - [1, X]*((B_tr^T B_tr + eps*I)^{-1} B_tr^T z_tr)",
+      "source": "microsoft/RD-Agent + GSE-Omega v3.0",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-003",
+      "family": "F_WZ_AgentR_MCTS_Splice",
+      "family_name": "Agent-R First-Error Step Detection & Sibling Branch Splicing",
+      "name": "Non-Greedy Prefix Retention + Coupled Sibling Transplant",
+      "formula": "t_err = min{t : L_t > L_{t-1}}; L_splice = min_sib L(prefix[:t_err] + sib)",
+      "source": "ByteDance-Seed/Agent-R + GSE-Omega v3.0",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-004",
+      "family": "F_WZ_BrowseConf_Quadrature",
+      "family_name": "Alibaba BrowseConf 5-Node Gauss-Hermite Score-PMF Quadrature",
+      "name": "Key-Number Weighted Discrete Score Margin Quadrature",
+      "formula": "P_win = sum_{k=1}^5 (w_k/sqrt(pi)) * sum_{m>0} PMF_k(m; mu + sqrt(2)*sig_ep*x_k, key_boost)",
+      "source": "Alibaba-NLP/DeepResearch BrowseConf + GSE-Omega v3.0",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-005",
+      "family": "F_WZ_GRPO_LOO_Acme_KL",
+      "family_name": "GRPO-LOO Selective Negative Damping + Acme WPO KL Trust Region",
+      "name": "Leave-One-Out Advantage KL-Bounded Model Weighting",
+      "formula": "A_m = damp_neg(r_m - mean_{j!=m}(r_j)); pi(m) propto pi_0(m)*exp(clip(A_m/tau_KL, -c, c))",
+      "source": "Alibaba-NLP/DeepResearch + google-deepmind/acme",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-006",
+      "family": "F_WZ_PROBAST_Vickers_DCA",
+      "family_name": "PROBAST Cox Logistic Recalibration & Vickers-Elkin Decision Curve",
+      "name": "Cox Slope/CITL/ECE Calibration & Net Benefit at Action Threshold p_t",
+      "formula": "logit(P(Y=1)) = alpha + beta*logit(p); NB(p_t) = TP/N - (FP/N)*(p_t/(1-p_t))",
+      "source": "aipoch/medical-research-skills (PROBAST / TRIPOD / DCA)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-007",
+      "family": "F_WZ_MetaARE_IRLS_Huber_RFID",
+      "family_name": "Meta ARE Exponential Recency Weighting + IRLS Huber Spatial Leverage",
+      "name": "Half-Life Recency Weighted Robust RFID Receiver Predictor",
+      "formula": "w_i = 2^(-(t_eval - s_i)/4.5); spat_lev = (sep / max(1, cushion)) * WOPR",
+      "source": "facebookresearch/meta-agents-research-environments + RD-Agent",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-008",
+      "family": "F_WZ_Online_ACI_Paired_DM",
+      "family_name": "Gibbs-Candes Adaptive Conformal Inference & Paired Diebold-Mariano HAC",
+      "name": "Online Miscoverage Step Tracking & Newey-West DM Test",
+      "formula": "alpha_{t+1} = clip(alpha_t + gamma*(alpha* - err_t)); DM_z = d_bar / sqrt(lrv_HAC / N)",
+      "source": "Gibbs & Candes (2021) + Diebold & Mariano (1995)",
+      "production_allowed": true
     }
   ],
-  "matrix_sha256": "4f7d11ecc5d33bb8998a5e598ecaa3c5b89e2181875fe8ee882ab7449b286fc7"
+  "matrix_sha256": "03c20be67e1993f1a84312f33038a6adb407b894d0e620386b1d346705786ff9"
 }

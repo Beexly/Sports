@@ -52,6 +52,10 @@ from intelligence.models.h2o_superlearner_stacked_ensemble import (
 )
 from intelligence.models.ocr_extracted_physics_and_trench_equations import aerodynamic_drag_and_weather_suppression
 from intelligence.models.unified_multi_season_weighted_engine import _eval_ats_tiers, _eval_binary_probs
+from intelligence.models.wave_z_gse_omega_v3_autoresearch_engine import (
+    compute_probast_cox_calibration,
+    compute_vickers_elkin_dca,
+)
 
 V2_BASE_LEARNERS: tuple[str, ...] = ("glm", "drf", "xrt", "hgb", "xgb", "margin_cdf")
 
@@ -319,6 +323,8 @@ def run_v2_superlearner_walkforward(
         "season_2026_oos": _eval_binary_probs(y_ev[s26_m], p_ev[s26_m]),
         "base_learners_oos": {ln: _eval_binary_probs(y_ev, base_oof[eval_mask, j]) for j, ln in enumerate(V2_BASE_LEARNERS)},
         "metalearner_weights": {k: round(float(w), 5) for k, w in zip(V2_BASE_LEARNERS, last_w)},
+        "probast_calibration": compute_probast_cox_calibration(y_ev, p_ev),
+        "vickers_elkin_dca": compute_vickers_elkin_dca(y_ev, p_ev),
     }
 
 

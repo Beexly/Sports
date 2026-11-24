@@ -16,6 +16,10 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 
 from intelligence.features.multi_season_ngs_ftn_qbr_feature_store import build_causal_player_week_frame
+from intelligence.models.wave_z_gse_omega_v3_autoresearch_engine import (
+    compute_receiver_spatial_leverage,
+    run_ngs_rfid_nonstationary_huber_aci_benchmark,
+)
 
 MARKET_QUANTILE_SPECS: dict[str, tuple[str, tuple[str, ...], list[str]]] = {
     "rec_yds": (
@@ -414,3 +418,14 @@ def train_and_eval_prop_engine_v2(
         "continuous_cqr_7markets": continuous_results,
         "discrete_poisson_4markets": count_results,
     }
+
+
+def evaluate_ngs_rfid_nonstationary_huber_aci(
+    repo_root: Path,
+    half_life_seasons: float = 4.5,
+) -> dict[str, Any]:
+    """Evaluate causal NGS RFID receiving yards under Meta ARE recency weights, GS spatial leverage, IRLS Huber & ACI."""
+    return run_ngs_rfid_nonstationary_huber_aci_benchmark(
+        repo_root=Path(repo_root),
+        half_life_seasons=float(half_life_seasons),
+    )

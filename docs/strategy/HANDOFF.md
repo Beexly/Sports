@@ -3,6 +3,22 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24 (2026-11-24 CT -- Wave Z: GSE-Omega v3.0 Zero-Peek Autoresearch, BrowseConf, GRPO-LOO, PROBAST/DCA, Meta ARE RFID & RSPL/SEPL Governance)
+
+- **What changed**:
+  - Created `intelligence/models/wave_z_gse_omega_v3_autoresearch_engine.py` implementing clean-room, strictly zero-peek algorithms extracted from `https://share.gemini.google/VaXgVZ4qaidI` (`gse-omega-v3-autoresearch-foundry-report.html`): `compute_sample_adaptive_l2`, causal training-only `orthogonalize_feature_gram_schmidt`, `detect_first_error_and_splice_branch`, `browseconf_5node_gh_score_pmf_win_prob`, `compute_grpo_loo_kl_ensemble_weights` (`tau_kl=0.0018`, `neg_damping=0.5`), `compute_paired_diebold_mariano` (Bartlett/Newey-West HAC), `compute_probast_cox_calibration`, `compute_vickers_elkin_dca`, `fit_predict_weighted_irls_huber`, `run_adaptive_conformal_intervals` (online Gibbs & Candes ACI), `compute_receiver_spatial_leverage`, `run_line_free_omega_v3_zero_peek_benchmark`, and `run_ngs_rfid_nonstationary_huber_aci_benchmark`.
+  - Created `intelligence/eval/wave_z_foundry_governance_rspl_ara.py` enforcing the 5-repo non-predictive domain quarantine (`alibaba/alpha`, `google-deepmind/lab`, `liangdabiao/amazon-sorftime-research-MCP-skill`, `stepfun-ai/gelab-zero`, `darkzOGx/youtube-automation-agent` at `prediction_weight=0.0`), Skywork `RsplSeplLineageManager` commit/rollback over immutable `rspl_substrate_sha256`, and 6-dimension ARA Rigor Seal + ResearchClawBench dual-mode scoring.
+  - Wired live into existing production modules: `intelligence/models/continuous_margin_superlearner_v2.py` (additive `probast_calibration` and `vickers_elkin_dca` outputs in `run_v2_superlearner_walkforward`) and `intelligence/models/prop_quantile_matchup_engine.py` (`evaluate_ngs_rfid_nonstationary_huber_aci` + `compute_receiver_spatial_leverage`).
+  - Executed `scripts/ops/run_wave_z_gse_omega_v3_and_rfid_benchmark.py`: ran strict zero-peek line-free benchmark (tuned `2016-2021`, blind OOS `2022-2026`), ran causal NGS RFID benchmark (`2018-2026`), registered `EQ-WZ-001`..`EQ-WZ-008` in `data/engine/thousand_equation_matrix_2026.json` (`total_equations=10,051`, updated `matrix_sha256`), and rebuilt additive LanceDB Mind (`20,252` docs, `wave_s`/`v`/`w`/`x`/`y` eval JSONs synced).
+- **What was proven**:
+  - Strictly causal zero-peek line-free NFL benchmark on local `schedules_master` (`2,375` OOS games `2017-2025`): inner dev Brier improved `0.22195 -> 0.22141 (10-feat prune) -> 0.22050 (Agent-R splice)`; OOS `2017-2025` Brier improved `0.22149 (v2) -> 0.22033 (v3_master)` (`DM z=-1.661`, `p_one=0.0484`, `v3_family3_huber_browseconf=0.21938`); unseen `2022-2025` (`n=1,084`) Brier `0.22094 -> 0.22004`; `2026 W1-W11` (`n=161`) accuracy `0.6398 -> 0.6646`, Brier `0.21775 -> 0.21617`; Vickers-Elkin DCA net benefit strictly positive vs abstain across `0.55..0.75`.
+  - Real local NGS RFID receiving (`n=10,257` OOS player-weeks `2018-2026`, `half_life=4.5`): `MAE=26.5104` yds vs `ols=26.8241` (`DM z=-9.584`) and `naive=27.2257` (`DM z=-9.499`); online ACI realized coverage `0.7999` (80% target) and `0.8999` (90% target).
+  - All Wave K-Z + Stage 5 Gate pytest suites, JS/Python guardrails, `dspy-gse`, `semgrep`, and pure ASCII / zero user-path checks verified green (`0` failures).
+- **What was not**:
+  - `data/nflverse/pbp/`, `lancedb_mind/`, and `brain/mind.jsonl` remain untracked/untouched.
+- **Next role must do**:
+  - Keep the 5 quarantined non-predictive repos at `0.0` prediction weight, preserve `matrix_sha256` synchronization, and treat `EQ-WZ-001`..`EQ-WZ-008` as production-verified kernels. ---
+
 ## 2026-11-24 (2026-11-24 CT -- Wave Y: Deep Source Muon/MPO/CRR/ARS/ICIR/Agent-R/FreshQA/ARE Live Wiring & 10-Season NFL Benchmark)
 
 - **What changed**:
