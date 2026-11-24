@@ -3,6 +3,22 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24 (Wave AE -- qwertygc/SonalPi GPL-3.0 Quarantine Audit & Clean-Room Qualitative Lexicometry / AFC / Coach Discourse Engine)
+
+- **What changed**:
+  - Audited `https://github.com/qwertygc/SonalPi` (`v1.0.80`, Electron/JS QDA, `109` blobs, license **`GPL-3.0`**) across `modules/lexico.js`, `thematisation.js`, `synthese.js`, `segmentation.js`, `locutarisation.js`, `conversions.js`, `refi_qda.js`, `Anonymisation/*`, and `Dico/*`; strictly quarantined `qwertygc/SonalPi` against direct code reuse (`gpl_quarantined=True`, `direct_code_reuse_allowed=False`).
+  - Created `intelligence/features/wave_ae_qualitative_lexicometry_and_coach_discourse_engine.py` implementing clean-room Python/NumPy/SciPy statistical discourse kernels: `compute_lafon_hypergeometric_specificity` (underflow-free log-space Lafon 1980 tail score), `compute_lexical_richness_laws` (Guiraud Root TTR, Herdan C, hapax ratio, Shannon entropy), `rank_subcorpus_lafon_specificities`, `compute_correspondence_analysis_afc` (Benzecri-Greenacre SVD AFC with exact barycentric supplementary projection), `parse_timestamped_transcript_turns` (SRT/WebVTT/bracketed), `compute_speaker_turn_diarization_stats`, `evaluate_interview_lexical_spontaneity` (spontaneous vs reporter-prompted vs `bide` dodge rate), `compute_pivot_word_tree_branching_entropy` (syntagmatic cliche rigidity), and `verify_and_apply_alias_safe_pseudonymization` (bijective alias-collision & leak audit).
+  - Wired `evaluate_coach_press_conference_and_beat_discourse` live into `intelligence/eval/wave_y_freshqa_are_sxs_and_beat_engine.py`.
+  - Executed `scripts/ops/run_wave_ae_sonalpi_lexicometry_and_discourse_benchmark.py`: registered `EQ-WAE-001`..`EQ-WAE-005` (`total_equations=10,088`, exact `matrix_sha256=ffacbce80cdf3d6e...`), staged `data/mind_staging/mind_2026_11_24_wave_ae_sonalpi_lexicometry_and_discourse.jsonl`, rebuilt additive LanceDB Mind (`20,371` docs), synced all 10 prior Wave eval JSONs (Waves S/V/W/X/Y/Z/AA/AB/AC/AD), and wrote catalog, eval JSON, and `docs/engine/research/2026-11-24/wave_ae_sonalpi_lexicometry_and_discourse_synthesis_2026_11_24.md`.
+- **What was proven**:
+  - Lafon (1980) corpus benchmark (`data/corpus/research_records_priority.jsonl`, `2,015` chunks, `551,528` tokens, `33,616` unique terms, read-only): zero floating-point underflow (`signed_specificity=300.0` at extreme tail) and distinct per-category characteristic vocabulary (`chunk` +181.90 in sovereign downloads, `computation` +269.49 in book manifests, `family` +300.0 in equation catalogs).
+  - SVD Correspondence Analysis (`AFC`) across `262` docs in 5 active + 1 passive (`props`) GSE docs buckets: `chi2=18407.432753`, `total_inertia=0.334991`, Dim1+Dim2 explain **`79.0999%`** (`92.4826%` in 3D), and passive out-of-sample `props` projects cleanly onto the modeling cluster (`[-0.482602, 0.12732, -0.072545]`).
+  - `tests/models/test_wave_ae_sonalpi_lexicometry_and_discourse.py` verifies `total_inertia == chi2 / N`, full-rank `row_cos2 == 1.0`, `col_contributions` unit column sums, Tuesday press-conference spontaneity vs `bide` dodge detection, cliche branching entropy (`day` rigidity > diverse `blitz` continuations), and alias-collision blocking + zero residual leaks.
+- **What was not**:
+  - Direct JavaScript code from `qwertygc/SonalPi` remains quarantined (`GPL-3.0`); `grading_feedback_records.jsonl` and `lancedb_mind/`/`brain/mind.jsonl` stay untouched/untracked.
+- **Next role must do**:
+  - Never import or bundle GPL-3.0 assets into commercial runtime; keep `matrix_sha256` and LanceDB `doc_count` synchronized across future additive waves. ---
+
 ## 2026-11-24 (Wave AD -- alphaXiv Streamable HTTP MCP v1 Connector, 6 Private Library Papers, RFCDE/SuperMimic/Hurdle/IZOF Kernels)
 
 - **What changed**:

@@ -1,0 +1,728 @@
+{
+  "wave": "Wave_AE",
+  "date": "2026-11-24",
+  "lancedb_index_summary": {
+    "ok": true,
+    "db_dir": "data/nflverse/pbp/lancedb_mind",
+    "doc_count": 20371,
+    "native_lancedb": true,
+    "embed_dim": 256
+  },
+  "lancedb_optimize_summary": {
+    "ok": true,
+    "table": "mind_corpus",
+    "max_segments_cap": 4
+  },
+  "lancedb_recall_titles": [
+    "Underflow-Free Log-Hypergeometric Over/Under-Representation Score",
+    "GSE Unified Coach Brain, Early-Week Lock Pipeline & Fleet Consolidation Plan",
+    "Coach Tenure Analysis"
+  ],
+  "benchmark_1_priority_corpus_lafon": {
+    "source_file": "data/corpus/research_records_priority.jsonl",
+    "chunks_evaluated": 2015,
+    "total_tokens_gt": 551528,
+    "global_vocab_v": 33616,
+    "candidate_vocab_count": 6240,
+    "extreme_tail_check": {
+      "expected": 4.079575,
+      "enrichment_ratio": 98.049422,
+      "p_value": 1e-300,
+      "log10_p_value": -300.0,
+      "signed_specificity": 300.0,
+      "polarity": "POS"
+    },
+    "groups": {
+      "motif_corpus_inbox": {
+        "tokens_pt": 282421,
+        "richness": {
+          "tokens_n": 282421,
+          "vocab_v": 20804,
+          "hapax_v1": 8789,
+          "ttr": 0.073663,
+          "guiraud_root_ttr": 39.146988,
+          "herdan_c": 0.79219,
+          "hapax_ratio": 0.422467,
+          "shannon_entropy_bits": 11.363394
+        },
+        "top_positive_terms": [
+          {
+            "term": "is",
+            "k": 5576,
+            "f": 7640,
+            "expected": 3912.21559,
+            "signed_specificity": 300.0,
+            "p_value": 1e-300
+          },
+          {
+            "term": "it",
+            "k": 3334,
+            "f": 4206,
+            "expected": 2153.766855,
+            "signed_specificity": 300.0,
+            "p_value": 1e-300
+          },
+          {
+            "term": "reel",
+            "k": 1082,
+            "f": 1089,
+            "expected": 557.644343,
+            "signed_specificity": 299.569447,
+            "p_value": 2.6949635162124133e-300
+          },
+          {
+            "term": "instagram",
+            "k": 1542,
+            "f": 1707,
+            "expected": 874.103667,
+            "signed_specificity": 266.262432,
+            "p_value": 5.464719473701633e-267
+          },
+          {
+            "term": "sweep",
+            "k": 1183,
+            "f": 1250,
+            "expected": 640.087629,
+            "signed_specificity": 253.033088,
+            "p_value": 9.266425078499901e-254
+          }
+        ],
+        "top_negative_terms": [
+          {
+            "term": "quot",
+            "k": 0,
+            "f": 860,
+            "expected": 440.380289,
+            "signed_specificity": -268.318342,
+            "p_value": 4.8046124266817096e-269
+          },
+          {
+            "term": "text",
+            "k": 561,
+            "f": 2286,
+            "expected": 1170.592256,
+            "signed_specificity": -149.570439,
+            "p_value": 2.68881338459256e-150
+          },
+          {
+            "term": "domain",
+            "k": 43,
+            "f": 616,
+            "expected": 315.435184,
+            "signed_specificity": -124.635812,
+            "p_value": 2.3130663064514572e-125
+          }
+        ]
+      },
+      "downloads_sovereign_20_ingest": {
+        "tokens_pt": 110667,
+        "richness": {
+          "tokens_n": 110667,
+          "vocab_v": 13188,
+          "hapax_v1": 4951,
+          "ttr": 0.119168,
+          "guiraud_root_ttr": 39.643306,
+          "herdan_c": 0.816845,
+          "hapax_ratio": 0.375417,
+          "shannon_entropy_bits": 11.552762
+        },
+        "top_positive_terms": [
+          {
+            "term": "chunk",
+            "k": 344,
+            "f": 393,
+            "expected": 78.857521,
+            "signed_specificity": 181.895039,
+            "p_value": 1.2733891609851129e-182
+          },
+          {
+            "term": "md",
+            "k": 503,
+            "f": 810,
+            "expected": 162.530769,
+            "signed_specificity": 149.04732,
+            "p_value": 8.967669896475202e-150
+          },
+          {
+            "term": "wave",
+            "k": 237,
+            "f": 255,
+            "expected": 51.167094,
+            "signed_specificity": 139.901544,
+            "p_value": 1.2544582875836585e-140
+          },
+          {
+            "term": "repos",
+            "k": 321,
+            "f": 437,
+            "expected": 87.686353,
+            "signed_specificity": 126.828019,
+            "p_value": 1.485869578549164e-127
+          },
+          {
+            "term": "gsi",
+            "k": 198,
+            "f": 207,
+            "expected": 41.535641,
+            "signed_specificity": 123.837678,
+            "p_value": 1.4531896477666772e-124
+          }
+        ],
+        "top_negative_terms": [
+          {
+            "term": "reel",
+            "k": 7,
+            "f": 1089,
+            "expected": 218.51359,
+            "signed_specificity": -92.674767,
+            "p_value": 2.1146227708094563e-93
+          },
+          {
+            "term": "quot",
+            "k": 0,
+            "f": 860,
+            "expected": 172.563533,
+            "signed_specificity": -83.721758,
+            "p_value": 1.8977631308363663e-84
+          },
+          {
+            "term": "instagram",
+            "k": 74,
+            "f": 1707,
+            "expected": 342.518547,
+            "signed_specificity": -79.57672,
+            "p_value": 2.6502102727371307e-80
+          }
+        ]
+      },
+      "book_ingest_manifest_record": {
+        "tokens_pt": 48769,
+        "richness": {
+          "tokens_n": 48769,
+          "vocab_v": 4954,
+          "hapax_v1": 1879,
+          "ttr": 0.101581,
+          "guiraud_root_ttr": 22.432831,
+          "herdan_c": 0.788149,
+          "hapax_ratio": 0.379289,
+          "shannon_entropy_bits": 10.254347
+        },
+        "top_positive_terms": [
+          {
+            "term": "computation",
+            "k": 276,
+            "f": 289,
+            "expected": 25.554897,
+            "signed_specificity": 269.493106,
+            "p_value": 3.21287837380342e-270
+          },
+          {
+            "term": "of",
+            "k": 1219,
+            "f": 4716,
+            "expected": 417.013468,
+            "signed_specificity": 259.216299,
+            "p_value": 6.077171425178941e-260
+          },
+          {
+            "term": "each",
+            "k": 414,
+            "f": 731,
+            "expected": 64.638856,
+            "signed_specificity": 233.703306,
+            "p_value": 1.9801318594195867e-234
+          },
+          {
+            "term": "request",
+            "k": 223,
+            "f": 262,
+            "expected": 23.167415,
+            "signed_specificity": 189.957848,
+            "p_value": 1.1019237628278223e-190
+          },
+          {
+            "term": "requests",
+            "k": 198,
+            "f": 220,
+            "expected": 19.453554,
+            "signed_specificity": 179.602046,
+            "p_value": 2.50007932350906e-180
+          }
+        ],
+        "top_negative_terms": [
+          {
+            "term": "2026",
+            "k": 9,
+            "f": 4961,
+            "expected": 438.677654,
+            "signed_specificity": -181.791401,
+            "p_value": 1.616586673164402e-182
+          },
+          {
+            "term": "https",
+            "k": 1,
+            "f": 3001,
+            "expected": 265.364168,
+            "signed_specificity": -118.540368,
+            "p_value": 2.881587929684459e-119
+          },
+          {
+            "term": "com",
+            "k": 3,
+            "f": 3009,
+            "expected": 266.07157,
+            "signed_specificity": -114.702735,
+            "p_value": 1.9827369663011808e-115
+          }
+        ]
+      },
+      "brain_mind_staging_feed": {
+        "tokens_pt": 69916,
+        "richness": {
+          "tokens_n": 69916,
+          "vocab_v": 9076,
+          "hapax_v1": 3943,
+          "ttr": 0.129813,
+          "guiraud_root_ttr": 34.324657,
+          "herdan_c": 0.816974,
+          "hapax_ratio": 0.434442,
+          "shannon_entropy_bits": 10.988175
+        },
+        "top_positive_terms": [
+          {
+            "term": "text",
+            "k": 1214,
+            "f": 2286,
+            "expected": 289.791227,
+            "signed_specificity": 300.0,
+            "p_value": 1e-300
+          },
+          {
+            "term": "quot",
+            "k": 860,
+            "f": 860,
+            "expected": 109.020322,
+            "signed_specificity": 300.0,
+            "p_value": 1e-300
+          },
+          {
+            "term": "mathbf",
+            "k": 343,
+            "f": 376,
+            "expected": 47.664699,
+            "signed_specificity": 262.500168,
+            "p_value": 3.1610514724330047e-263
+          },
+          {
+            "term": "recordtype",
+            "k": 274,
+            "f": 274,
+            "expected": 34.734382,
+            "signed_specificity": 245.978702,
+            "p_value": 1.0502633668384746e-246
+          },
+          {
+            "term": "mind",
+            "k": 286,
+            "f": 369,
+            "expected": 46.777324,
+            "signed_specificity": 177.485412,
+            "p_value": 3.270301618425458e-178
+          }
+        ],
+        "top_negative_terms": [
+          {
+            "term": "is",
+            "k": 281,
+            "f": 7640,
+            "expected": 968.506114,
+            "signed_specificity": -165.637135,
+            "p_value": 2.3060320854997635e-166
+          },
+          {
+            "term": "it",
+            "k": 108,
+            "f": 4206,
+            "expected": 533.185434,
+            "signed_specificity": -122.031525,
+            "p_value": 9.299839048013645e-123
+          },
+          {
+            "term": "only",
+            "k": 57,
+            "f": 2915,
+            "expected": 369.528184,
+            "signed_specificity": -99.027255,
+            "p_value": 9.391717605645646e-100
+          }
+        ]
+      },
+      "equation_catalog": {
+        "tokens_pt": 11793,
+        "richness": {
+          "tokens_n": 11793,
+          "vocab_v": 1330,
+          "hapax_v1": 416,
+          "ttr": 0.112779,
+          "guiraud_root_ttr": 12.247276,
+          "herdan_c": 0.767225,
+          "hapax_ratio": 0.312782,
+          "shannon_entropy_bits": 8.313725
+        },
+        "top_positive_terms": [
+          {
+            "term": "family",
+            "k": 392,
+            "f": 884,
+            "expected": 18.902054,
+            "signed_specificity": 300.0,
+            "p_value": 1e-300
+          },
+          {
+            "term": "bitmask",
+            "k": 388,
+            "f": 391,
+            "expected": 8.360524,
+            "signed_specificity": 300.0,
+            "p_value": 1e-300
+          },
+          {
+            "term": "theorem",
+            "k": 291,
+            "f": 406,
+            "expected": 8.68126,
+            "signed_specificity": 300.0,
+            "p_value": 1e-300
+          },
+          {
+            "term": "fam",
+            "k": 196,
+            "f": 196,
+            "expected": 4.190953,
+            "signed_specificity": 300.0,
+            "p_value": 1e-300
+          },
+          {
+            "term": "offset",
+            "k": 194,
+            "f": 206,
+            "expected": 4.404777,
+            "signed_specificity": 300.0,
+            "p_value": 1e-300
+          }
+        ],
+        "top_negative_terms": [
+          {
+            "term": "is",
+            "k": 0,
+            "f": 7640,
+            "expected": 163.361643,
+            "signed_specificity": -72.223361,
+            "p_value": 5.97914822896e-73
+          },
+          {
+            "term": "it",
+            "k": 0,
+            "f": 4206,
+            "expected": 89.934433,
+            "signed_specificity": -39.634589,
+            "p_value": 2.3195866722197036e-40
+          },
+          {
+            "term": "to",
+            "k": 11,
+            "f": 5740,
+            "expected": 122.735056,
+            "signed_specificity": -38.601911,
+            "p_value": 2.50085703259544e-39
+          }
+        ]
+      },
+      "tail_other": {
+        "tokens_pt": 27962,
+        "richness": {
+          "tokens_n": 27962,
+          "vocab_v": 4778,
+          "hapax_v1": 2339,
+          "ttr": 0.170875,
+          "guiraud_root_ttr": 28.573407,
+          "herdan_c": 0.827435,
+          "hapax_ratio": 0.489535,
+          "shannon_entropy_bits": 10.37541
+        },
+        "top_positive_terms": [
+          {
+            "term": "name",
+            "k": 355,
+            "f": 805,
+            "expected": 40.812815,
+            "signed_specificity": 232.331068,
+            "p_value": 4.66586336926182e-233
+          },
+          {
+            "term": "auto",
+            "k": 188,
+            "f": 222,
+            "expected": 11.255211,
+            "signed_specificity": 204.330177,
+            "p_value": 4.6754450773818415e-205
+          },
+          {
+            "term": "url",
+            "k": 332,
+            "f": 1075,
+            "expected": 54.501585,
+            "signed_specificity": 160.282942,
+            "p_value": 5.212643566831596e-161
+          },
+          {
+            "term": "www",
+            "k": 362,
+            "f": 1336,
+            "expected": 67.734062,
+            "signed_specificity": 154.08326,
+            "p_value": 8.25543403679714e-155
+          },
+          {
+            "term": "https",
+            "k": 538,
+            "f": 3001,
+            "expected": 152.148145,
+            "signed_specificity": 142.254593,
+            "p_value": 5.564258424135831e-143
+          }
+        ],
+        "top_negative_terms": [
+          {
+            "term": "is",
+            "k": 38,
+            "f": 7640,
+            "expected": 387.341495,
+            "signed_specificity": -119.1527,
+            "p_value": 7.035585870660563e-120
+          },
+          {
+            "term": "it",
+            "k": 8,
+            "f": 4206,
+            "expected": 213.240619,
+            "signed_specificity": -81.166715,
+            "p_value": 6.812161623767818e-82
+          },
+          {
+            "term": "only",
+            "k": 8,
+            "f": 2915,
+            "expected": 147.788018,
+            "signed_specificity": -53.077173,
+            "p_value": 8.371960952245831e-54
+          }
+        ]
+      }
+    }
+  },
+  "benchmark_2_docs_buckets_afc": {
+    "files_scanned": 262,
+    "contingency_shape": [
+      6,
+      60
+    ],
+    "grand_total_active_tokens": 54949.0,
+    "chi2_stat": 18407.432753,
+    "total_inertia": 0.334991,
+    "eigenvalues": [
+      0.19145355,
+      0.07352413,
+      0.04483077,
+      0.02518278
+    ],
+    "explained_inertia_pct": [
+      57.1518,
+      21.9481,
+      13.3827,
+      7.5174
+    ],
+    "cumulative_inertia_pct": [
+      57.1518,
+      79.0999,
+      92.4826,
+      100.0
+    ],
+    "active_bucket_coords_3d": {
+      "engine": [
+        -0.371666,
+        -0.148146,
+        -0.030546
+      ],
+      "predictions": [
+        0.491965,
+        -0.040938,
+        -0.005308
+      ],
+      "dfs": [
+        -0.485816,
+        -0.256498,
+        -0.536243
+      ],
+      "data-sources": [
+        -0.312538,
+        0.361677,
+        0.066754
+      ],
+      "arxiv-program": [
+        -0.50591,
+        -0.554731,
+        0.428059
+      ]
+    },
+    "supplementary_props_projected_3d": [
+      -0.482602,
+      0.12732,
+      -0.072545
+    ],
+    "top_dim1_contributing_terms": [
+      {
+        "term": "type",
+        "coord_dim1": 0.90411,
+        "ctr_dim1": 0.14219
+      },
+      {
+        "term": "description",
+        "coord_dim1": 1.07709,
+        "ctr_dim1": 0.1395
+      },
+      {
+        "term": "string",
+        "coord_dim1": 0.97545,
+        "ctr_dim1": 0.08583
+      },
+      {
+        "term": "claude",
+        "coord_dim1": 0.75952,
+        "ctr_dim1": 0.07951
+      },
+      {
+        "term": "user",
+        "coord_dim1": 0.93967,
+        "ctr_dim1": 0.07646
+      },
+      {
+        "term": "text",
+        "coord_dim1": 0.61163,
+        "ctr_dim1": 0.04708
+      },
+      {
+        "term": "instagram",
+        "coord_dim1": 0.61637,
+        "ctr_dim1": 0.03117
+      },
+      {
+        "term": "games",
+        "coord_dim1": -0.62298,
+        "ctr_dim1": 0.02844
+      },
+      {
+        "term": "model",
+        "coord_dim1": -0.4012,
+        "ctr_dim1": 0.02546
+      },
+      {
+        "term": "home",
+        "coord_dim1": -0.60714,
+        "ctr_dim1": 0.02491
+      }
+    ]
+  },
+  "benchmark_3_coach_spontaneity_and_pseudonymization": {
+    "diarization_week9": {
+      "speaker_count": 2,
+      "total_words": 39,
+      "total_duration_sec": 22.0,
+      "question_word_share": 0.25641,
+      "speaker_balance_entropy_bits": 0.821281,
+      "speakers": [
+        {
+          "speaker": "Coach Campbell",
+          "is_question": false,
+          "interventions": 2,
+          "words": 29,
+          "duration_sec": 16.3,
+          "word_share": 0.74359
+        },
+        {
+          "speaker": "Reporter?",
+          "is_question": true,
+          "interventions": 1,
+          "words": 10,
+          "duration_sec": 5.7,
+          "word_share": 0.25641
+        }
+      ]
+    },
+    "wired_spontaneity_terms": {
+      "protection": {
+        "total_occurrences": 2,
+        "question_occurrences_fq": 0,
+        "response_occurrences_fr": 2,
+        "spontaneous_interview_count": 2,
+        "prompted_only_interview_count": 0,
+        "bide_dodge_interview_count": 0,
+        "unmentioned_interview_count": 1,
+        "spontaneity_rate_given_response": 1.0,
+        "dodge_bide_rate_given_asked": 0.0,
+        "mean_first_response_turn_norm": 0.5,
+        "interviews_analyzed": 3,
+        "active_topic_interviews": 2
+      },
+      "hamstring": {
+        "total_occurrences": 2,
+        "question_occurrences_fq": 2,
+        "response_occurrences_fr": 0,
+        "spontaneous_interview_count": 0,
+        "prompted_only_interview_count": 0,
+        "bide_dodge_interview_count": 2,
+        "unmentioned_interview_count": 1,
+        "spontaneity_rate_given_response": 0.0,
+        "dodge_bide_rate_given_asked": 1.0,
+        "mean_first_response_turn_norm": null,
+        "interviews_analyzed": 3,
+        "active_topic_interviews": 2
+      },
+      "concussion": {
+        "total_occurrences": 1,
+        "question_occurrences_fq": 1,
+        "response_occurrences_fr": 0,
+        "spontaneous_interview_count": 0,
+        "prompted_only_interview_count": 0,
+        "bide_dodge_interview_count": 1,
+        "unmentioned_interview_count": 2,
+        "spontaneity_rate_given_response": 0.0,
+        "dodge_bide_rate_given_asked": 1.0,
+        "mean_first_response_turn_norm": null,
+        "interviews_analyzed": 3,
+        "active_topic_interviews": 1
+      },
+      "motion": {
+        "total_occurrences": 1,
+        "question_occurrences_fq": 0,
+        "response_occurrences_fr": 1,
+        "spontaneous_interview_count": 1,
+        "prompted_only_interview_count": 0,
+        "bide_dodge_interview_count": 0,
+        "unmentioned_interview_count": 2,
+        "spontaneity_rate_given_response": 1.0,
+        "dodge_bide_rate_given_asked": 0.0,
+        "mean_first_response_turn_norm": 0.0,
+        "interviews_analyzed": 3,
+        "active_topic_interviews": 1
+      }
+    },
+    "cliche_word_tree_day_rigidity": 0.103759,
+    "cliche_word_tree_day_entropy_bits": 1.792481,
+    "cliche_word_tree_protection_entropy_bits": -0.0,
+    "pseudonymization_clean_integrity_ok": true,
+    "pseudonymization_clean_replacements": 5,
+    "pseudonymization_clean_residual_leaks": 0,
+    "pseudonymization_collision_caught": true
+  }
+}

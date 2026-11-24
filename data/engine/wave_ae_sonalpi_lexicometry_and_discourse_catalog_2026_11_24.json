@@ -1,0 +1,44 @@
+{
+  "wave": "Wave_AE",
+  "date": "2026-11-24",
+  "source_quarantine_manifest": {
+    "repo": "qwertygc/SonalPi",
+    "url": "https://github.com/qwertygc/SonalPi",
+    "version_inspected": "1.0.80",
+    "license": "GPL-3.0",
+    "gpl_quarantined": true,
+    "direct_code_reuse_allowed": false,
+    "clean_room_implementation": true,
+    "production_module": "intelligence/features/wave_ae_qualitative_lexicometry_and_coach_discourse_engine.py",
+    "audited_subsystems": [
+      "modules/lexico.js (Lafon 1980 hypergeometric specificity, AFC contingency/eigen, spontaneity, word-tree)",
+      "modules/thematisation.js (hierarchical qualitative theme taxonomy and span coding)",
+      "modules/synthese.js (theme-by-interview cross-tabulation synthesis and multi-format export)",
+      "modules/segmentation.js (word-rank reindexing, segment bounds validation, speaker compaction)",
+      "modules/locutarisation.js (speaker diarization, duration/word share stats, question flagging)",
+      "modules/conversions.js (SRT, WebVTT, plaintext, and diarized speaker transcript parsers)",
+      "modules/refi_qda.js (REFI-QDA XML code-book and quotation coordinate exchange schema)",
+      "modules/Anonymisation/* (deterministic entity/alias pseudonymization and conflict integrity)",
+      "Dico/* (verb/irregular morphological inflection lookup tables)"
+    ],
+    "clean_room_literature_basis": [
+      "Lafon (1980) Mots 1:127-165 - Exact hypergeometric lexical specificity",
+      "Benzecri (1973) / Greenacre (1984) - SVD Correspondence Analysis & barycentric transition",
+      "Guiraud (1954) / Herdan (1960) - Vocabulary richness laws (Root TTR, Herdan C)",
+      "Shannon (1948) - Syntagmatic word-tree branching entropy and speaker dominance entropy"
+    ]
+  },
+  "wired_production_modules": [
+    "intelligence/features/wave_ae_qualitative_lexicometry_and_coach_discourse_engine.py",
+    "intelligence/eval/wave_y_freshqa_are_sxs_and_beat_engine.py (evaluate_coach_press_conference_and_beat_discourse)"
+  ],
+  "registered_equation_ids": [
+    "EQ-WAE-001",
+    "EQ-WAE-002",
+    "EQ-WAE-003",
+    "EQ-WAE-004",
+    "EQ-WAE-005"
+  ],
+  "total_equations_in_matrix": 10088,
+  "matrix_sha256": "ffacbce80cdf3d6e922fefd944baaffb19effd449840789aa910d7c0f6734654"
+}
