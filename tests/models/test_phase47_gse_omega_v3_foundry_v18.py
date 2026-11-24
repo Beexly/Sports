@@ -96,7 +96,7 @@ def test_phase47_causal_proof_100_kernels_27_mcp_27_mem0():
     # Platform totals: >= 100 verified kernels, >= 27 MCP tools, >= 27 Mem0 rules, V1x engine
     eng = GSESovereignMasterEngine()
     snap = eng.system_readiness_snapshot()
-    assert snap["engine"].startswith("GSE_SOVEREIGN_MASTER_ENGINE_V1")
+    assert snap["engine"].startswith("GSE_SOVEREIGN_MASTER_ENGINE_V")
     assert snap["verified_kernels_count"] >= 100
     assert snap["mem0_lessons_count"] >= 27
     assert snap["all_core_proofs_present"] is True

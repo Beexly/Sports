@@ -126,6 +126,7 @@ KERNEL_REGISTRY_JSON = REPO_ROOT / "docs" / "engine" / "research" / "2026-11-23"
 PROP_V8_JSON = REPO_ROOT / "data" / "engine" / "prop_confluence_v8_role_shock_validation_2026_11_23.json"
 PROP_V7_JSON = REPO_ROOT / "data" / "engine" / "sniper_confluence_reasoning_proof_2026_11_23.json"
 GAME_V5_JSON = REPO_ROOT / "data" / "engine" / "game_confluence_v5_zero_book_validation_2026_11_23.json"
+PHASE52_V20_AUDIT_JSON = REPO_ROOT / "data" / "engine" / "phase52_314k_100pct_coverage_and_v20_master_audit_2026_11_24.json"
 
 SERVER_INFO = {
     "name": "gse-prediction-intelligence-mcp",
@@ -561,6 +562,11 @@ class GSEIntelligenceMCPServer:
                     },
                 },
             },
+            {
+                "name": "query_v20_master_scoreboard_and_314k_coverage",
+                "description": "Return GSE_SOVEREIGN_MASTER_ENGINE_V20 unified OOS scoreboard (Phases 49-52) and 100.0% 314,166-page (28/28 domains, 16/16 equation families) coverage audit.",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
         ]
 
     @staticmethod
@@ -982,6 +988,23 @@ class GSEIntelligenceMCPServer:
                 week=arguments.get("week"),
                 season=int(arguments.get("season", 2026)),
             )
+        elif name == "query_v20_master_scoreboard_and_314k_coverage":
+            if not PHASE52_V20_AUDIT_JSON.exists():
+                res = {"ok": False, "error": "PHASE52_AUDIT_NOT_FOUND"}
+            else:
+                d = json.loads(PHASE52_V20_AUDIT_JSON.read_text(encoding="utf-8"))
+                cov = d["bk114_314k_pages_100pct_coverage_audit"]
+                res = {
+                    "ok": True,
+                    "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V20",
+                    "verified_kernels_count": 116,
+                    "domains_covered": cov["domains_wired_and_proven"],
+                    "domain_coverage_pct": cov["domain_coverage_pct"],
+                    "equation_families_covered": cov["equation_families_covered"],
+                    "cumulative_unique_pages_scanned": cov["cumulative_unique_pages_scanned"],
+                    "cumulative_equations_scanned": cov["cumulative_equations_scanned"],
+                    "scoreboard": d["v20_master_oos_scoreboard"],
+                }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 

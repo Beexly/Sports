@@ -1,0 +1,198 @@
+{
+  "schema": "PHASE49_DEEP_MULTIMODAL_GAME_ENGINE_V20",
+  "generated_at": "2026-11-24T09:57:50Z",
+  "elapsed_sec": 116.9,
+  "zero_bookmaker_anchoring": true,
+  "espn_w11_finals_applied": 13,
+  "final_dynamic_hfa_pts": 2.237,
+  "n_families": 6,
+  "terminal_acme_kl_weights_6fam": [
+    0.2948,
+    0.3082,
+    0.114,
+    0.0719,
+    0.136,
+    0.0751
+  ],
+  "full_2016_2026_oos": {
+    "n_games": 2913,
+    "v19_baseline_ml_hit_pct": 63.75,
+    "v20_ml_hit_pct": 65.43,
+    "v19_baseline_brier": 0.22118,
+    "v20_brier": 0.21734,
+    "v20_logloss": 0.62404,
+    "v20_ece": 0.0255,
+    "v20_probast_slope": 0.9861,
+    "v20_margin_mae_pts": 10.037,
+    "dm_z_v20_vs_v19": -3.69,
+    "dm_p_one_sided": 0.00011,
+    "boole_frechet_coherence_pct": 100.0,
+    "dca": {
+      "pt_55": {
+        "net_benefit_model": 0.24011,
+        "net_benefit_pick_all_home": -0.00393,
+        "positive_net_benefit": true
+      },
+      "pt_60": {
+        "net_benefit_model": 0.1816,
+        "net_benefit_pick_all_home": -0.12942,
+        "positive_net_benefit": true
+      },
+      "pt_65": {
+        "net_benefit_model": 0.12113,
+        "net_benefit_pick_all_home": -0.29077,
+        "positive_net_benefit": true
+      },
+      "pt_70": {
+        "net_benefit_model": 0.06282,
+        "net_benefit_pick_all_home": -0.50589,
+        "positive_net_benefit": true
+      },
+      "pt_75": {
+        "net_benefit_model": 0.03845,
+        "net_benefit_pick_all_home": -0.80707,
+        "positive_net_benefit": true
+      }
+    }
+  },
+  "blind_2022_2026_unseen_era": {
+    "n_games": 1298,
+    "v19_baseline_ml_hit_pct": 63.56,
+    "v20_ml_hit_pct": 65.87,
+    "v19_baseline_brier": 0.22145,
+    "v20_brier": 0.21756,
+    "v20_probast_slope": 1.0098,
+    "dm_z_v20_vs_v19": -2.722,
+    "dm_p_one_sided": 0.00324
+  },
+  "live_2026_w11_holdout": {
+    "n_games": 13,
+    "correct": 9,
+    "hit_pct": 69.23,
+    "brier": 0.19467
+  },
+  "bk106_selective_precision_coverage_frontier": [
+    {
+      "coverage_pct": 5,
+      "n_games": 146,
+      "wins": 129,
+      "losses": 17,
+      "precision_pct": 88.36,
+      "clopper_pearson_95_lower_pct": 82.01,
+      "mean_epistemic_std": 0.0174,
+      "mean_r_eff": 0.1217
+    },
+    {
+      "coverage_pct": 10,
+      "n_games": 291,
+      "wins": 245,
+      "losses": 46,
+      "precision_pct": 84.19,
+      "clopper_pearson_95_lower_pct": 79.48,
+      "mean_epistemic_std": 0.0187,
+      "mean_r_eff": 0.1227
+    },
+    {
+      "coverage_pct": 15,
+      "n_games": 437,
+      "wins": 353,
+      "losses": 84,
+      "precision_pct": 80.78,
+      "clopper_pearson_95_lower_pct": 76.77,
+      "mean_epistemic_std": 0.0189,
+      "mean_r_eff": 0.123
+    },
+    {
+      "coverage_pct": 25,
+      "n_games": 728,
+      "wins": 569,
+      "losses": 159,
+      "precision_pct": 78.16,
+      "clopper_pearson_95_lower_pct": 74.98,
+      "mean_epistemic_std": 0.0193,
+      "mean_r_eff": 0.1232
+    },
+    {
+      "coverage_pct": 40,
+      "n_games": 1165,
+      "wins": 871,
+      "losses": 294,
+      "precision_pct": 74.76,
+      "clopper_pearson_95_lower_pct": 72.17,
+      "mean_epistemic_std": 0.0189,
+      "mean_r_eff": 0.1238
+    },
+    {
+      "coverage_pct": 60,
+      "n_games": 1748,
+      "wins": 1260,
+      "losses": 488,
+      "precision_pct": 72.08,
+      "clopper_pearson_95_lower_pct": 69.91,
+      "mean_epistemic_std": 0.0187,
+      "mean_r_eff": 0.1241
+    },
+    {
+      "coverage_pct": 100,
+      "n_games": 2913,
+      "wins": 1906,
+      "losses": 1007,
+      "precision_pct": 65.43,
+      "clopper_pearson_95_lower_pct": 63.67,
+      "mean_epistemic_std": 0.0192,
+      "mean_r_eff": 0.1245
+    }
+  ],
+  "keynesian_xx100_conviction_ladder": [
+    {
+      "tier": "50-57/100",
+      "n_games": 913,
+      "hit_pct": 55.09,
+      "cp95_lower_pct": 51.8
+    },
+    {
+      "tier": "58-64/100",
+      "n_games": 720,
+      "hit_pct": 62.5,
+      "cp95_lower_pct": 58.85
+    },
+    {
+      "tier": "65-71/100",
+      "n_games": 585,
+      "hit_pct": 69.4,
+      "cp95_lower_pct": 65.49
+    },
+    {
+      "tier": "72-79/100",
+      "n_games": 429,
+      "hit_pct": 75.29,
+      "cp95_lower_pct": 70.93
+    },
+    {
+      "tier": "80+/100",
+      "n_games": 266,
+      "hit_pct": 84.21,
+      "cp95_lower_pct": 79.26
+    }
+  ],
+  "aci_80_bands": {
+    "valid": true,
+    "n_games": 2913,
+    "target_coverage_pct": 80.0,
+    "realized_aci_coverage_pct": 80.02,
+    "coverage_gap_pp": 0.02,
+    "mean_half_width_pts": 17.09,
+    "latest_half_width_pts": 14.4,
+    "final_alpha_t": 0.224
+  },
+  "aci_90_bands": {
+    "valid": true,
+    "n_games": 2913,
+    "target_coverage_pct": 90.0,
+    "realized_aci_coverage_pct": 89.94,
+    "coverage_gap_pp": -0.06,
+    "mean_half_width_pts": 22.23,
+    "latest_half_width_pts": 21.58,
+    "final_alpha_t": 0.074
+  }
+}

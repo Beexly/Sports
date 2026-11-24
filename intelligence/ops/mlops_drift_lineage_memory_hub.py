@@ -417,6 +417,22 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Phase 48 V19 Law: on stadium RFID receiver props, use Meta-ARE HL=3.0 seasons + orthogonalized spatial leverage & TE-Air interaction + 55% Huber(eps=1.15) / 45% L1-GBDT Super-Learner (BK-101, blind 2024-2026 MAE 25.560 yds, DM z=-3.445 vs V18); enforce DataGapError & BitemporalLeakageError fail-closed input hygiene from the 72-signal Sports Universe Physics Codex (BK-102) with GSI clinical WHIM ring-fenced.",
         "confidence_impact": "ENFORCE_V19_RFID_SUPERLEARNER_AND_DATAGAP_GUARD",
     },
+    {
+        "lesson_id": "MEM-29",
+        "type": "HARD_RULE",
+        "domain": "v20_qb_id_state_space_and_selective_frontier",
+        "condition": "nfl_game_ml_or_qb_backup_shock_or_selective_sniper_card",
+        "rule": "Phase 49 V20 Law: track QBs at individual player_id Empirical-Bayes level (instant Snap-1 backup shock repricing) + separate Off/Def opponent-adjusted EPA Kalman + dynamic HFA + 6-family Acme KL-GRPO stack (BK-103..105, Brier 0.21734, DM z=-3.690, p=0.00011); enforce BK-106 epistemic-discounted selective abstention (Top 5% = 88.36%, Top 10% = 84.19%, Top 15% = 80.78% strictly line-free).",
+        "confidence_impact": "ENFORCE_V20_QB_ID_AND_SELECTIVE_FRONTIER",
+    },
+    {
+        "lesson_id": "MEM-30",
+        "type": "HARD_RULE",
+        "domain": "v20_all_position_rfid_and_empirical_copula_dfs",
+        "condition": "qb_rb_wr_te_props_or_200pt_dfs_or_correlated_parlays",
+        "rule": "Phases 50-52 V20 Law: use L1/Huber+GBDT+CatBoost+MLP on fat-tailed WR/RB/Receptions (WR blind 25.532 yds DM z=-6.102, RB 25.855 yds DM z=-4.778, TD Hazard DM z=-8.365) and Gaussian-regularized models on thin-tailed QB passing (56.881 blind); price 200-pt DFS & same-game parlays strictly with real empirical MP-denoised Student-t(df=5) correlations (rho_QB_WR1=+0.5407 -> +10.42 P99 pts, +9.33pp 2-leg copula edge) under BK-70 CVaR-Kelly <= 7.5% drawdown cap.",
+        "confidence_impact": "ENFORCE_V20_ALL_POS_AND_COPULA_CVAR",
+    },
 ]
 
 

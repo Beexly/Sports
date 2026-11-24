@@ -1,0 +1,934 @@
+{
+  "schema": "PHASE52_314K_100PCT_COVERAGE_AND_V20_MASTER_AUDIT",
+  "generated_at": "2026-11-24T10:09:16Z",
+  "elapsed_sec": 6.13,
+  "zero_bookmaker_anchoring": true,
+  "bk114_314k_pages_100pct_coverage_audit": {
+    "unique_docs_scanned": 25082,
+    "cumulative_unique_pages_scanned": 314166,
+    "cumulative_words_scanned": 134270003,
+    "cumulative_equations_scanned": 1116971,
+    "cumulative_all_leverage_pages": 212896,
+    "domains_total": 28,
+    "domains_wired_and_proven": 28,
+    "domain_coverage_pct": 100.0,
+    "equation_families_total": 16,
+    "equation_families_covered": 16,
+    "equation_family_coverage_pct": 100.0,
+    "missing_domains": [],
+    "missing_proofs": [],
+    "all_314k_domains_and_equations_100pct_verified": true,
+    "domain_matrix": [
+      {
+        "domain": "nfl_football_mechanics",
+        "pages_scanned": 52175,
+        "wired_kernels": [
+          "BK-34",
+          "BK-61",
+          "BK-62",
+          "BK-82",
+          "BK-102",
+          "BK-103",
+          "BK-104"
+        ],
+        "oos_proof_artifact": "phase49_deep_multimodal_game_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "spatial_tracking_and_kinematics",
+        "pages_scanned": 26083,
+        "wired_kernels": [
+          "BK-39",
+          "BK-52",
+          "BK-75",
+          "BK-107",
+          "BK-108",
+          "BK-109"
+        ],
+        "oos_proof_artifact": "phase50_all_position_rfid_prop_super_engine_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "survival_and_hazard_injury",
+        "pages_scanned": 21383,
+        "wired_kernels": [
+          "BK-55",
+          "BK-107",
+          "BK-108",
+          "BK-109"
+        ],
+        "oos_proof_artifact": "phase50_all_position_rfid_prop_super_engine_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "sports_betting_microstructure",
+        "pages_scanned": 20279,
+        "wired_kernels": [
+          "BK-51",
+          "BK-57",
+          "BK-73",
+          "BK-83",
+          "BK-102"
+        ],
+        "oos_proof_artifact": "phase45_all_leverage_v16_unified_training_2026_11_23.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "dfs_contest_optimization",
+        "pages_scanned": 15508,
+        "wired_kernels": [
+          "BK-47",
+          "BK-53",
+          "BK-59",
+          "BK-64",
+          "BK-87",
+          "BK-111",
+          "BK-112"
+        ],
+        "oos_proof_artifact": "phase51_200pt_dfs_copula_parlay_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "neural_sequence_and_transformers",
+        "pages_scanned": 14027,
+        "wired_kernels": [
+          "BK-84",
+          "BK-105",
+          "BK-107",
+          "BK-108",
+          "BK-109"
+        ],
+        "oos_proof_artifact": "phase49_deep_multimodal_game_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "hierarchical_shrinkage_and_multilevel",
+        "pages_scanned": 10590,
+        "wired_kernels": [
+          "BK-05",
+          "BK-79",
+          "BK-103",
+          "BK-104"
+        ],
+        "oos_proof_artifact": "phase49_deep_multimodal_game_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "causal_inference_and_confounding",
+        "pages_scanned": 8744,
+        "wired_kernels": [
+          "BK-32",
+          "BK-55",
+          "BK-85",
+          "BK-99"
+        ],
+        "oos_proof_artifact": "phase48_autoresearch_bk89_bk99_discovery_v19_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "calibration_and_conformal",
+        "pages_scanned": 7835,
+        "wired_kernels": [
+          "BK-50",
+          "BK-94",
+          "BK-96",
+          "BK-98",
+          "BK-100",
+          "BK-106"
+        ],
+        "oos_proof_artifact": "phase49_deep_multimodal_game_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "bayesian_and_hierarchical",
+        "pages_scanned": 7687,
+        "wired_kernels": [
+          "BK-05",
+          "BK-36",
+          "BK-65",
+          "BK-95",
+          "BK-103"
+        ],
+        "oos_proof_artifact": "phase49_deep_multimodal_game_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "decision_trees_boosting_and_regularization",
+        "pages_scanned": 6876,
+        "wired_kernels": [
+          "BK-81",
+          "BK-88",
+          "BK-101",
+          "BK-105",
+          "BK-109"
+        ],
+        "oos_proof_artifact": "phase50_all_position_rfid_prop_super_engine_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "state_space_and_time_series",
+        "pages_scanned": 6222,
+        "wired_kernels": [
+          "BK-08",
+          "BK-65",
+          "BK-78",
+          "BK-101",
+          "BK-103"
+        ],
+        "oos_proof_artifact": "phase49_deep_multimodal_game_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "monte_carlo_variance_reduction",
+        "pages_scanned": 5924,
+        "wired_kernels": [
+          "BK-74",
+          "BK-111",
+          "BK-113"
+        ],
+        "oos_proof_artifact": "phase51_200pt_dfs_copula_parlay_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "reliability_stress_and_fatigue_physics",
+        "pages_scanned": 5712,
+        "wired_kernels": [
+          "BK-80",
+          "BK-102"
+        ],
+        "oos_proof_artifact": "phase48_live_2026_week12_cards_v19_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "rl_rollout_and_control",
+        "pages_scanned": 5390,
+        "wired_kernels": [
+          "BK-67",
+          "BK-68",
+          "BK-91",
+          "BK-97",
+          "BK-99"
+        ],
+        "oos_proof_artifact": "phase47_gse_omega_v3_foundry_causal_proof_v18_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "count_and_discrete_distributions",
+        "pages_scanned": 4920,
+        "wired_kernels": [
+          "BK-35",
+          "BK-60",
+          "BK-72",
+          "BK-93",
+          "BK-109"
+        ],
+        "oos_proof_artifact": "phase50_all_position_rfid_prop_super_engine_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "network_graph_and_team_chemistry",
+        "pages_scanned": 4855,
+        "wired_kernels": [
+          "BK-76",
+          "BK-95",
+          "BK-104"
+        ],
+        "oos_proof_artifact": "phase49_deep_multimodal_game_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "information_theory_and_entropy",
+        "pages_scanned": 4729,
+        "wired_kernels": [
+          "BK-66",
+          "BK-76",
+          "BK-97",
+          "BK-106"
+        ],
+        "oos_proof_artifact": "phase49_deep_multimodal_game_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "random_matrix_and_spectral",
+        "pages_scanned": 4344,
+        "wired_kernels": [
+          "BK-69",
+          "BK-76",
+          "BK-111"
+        ],
+        "oos_proof_artifact": "phase51_200pt_dfs_copula_parlay_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "behavioral_bias_and_market_psychology",
+        "pages_scanned": 4090,
+        "wired_kernels": [
+          "BK-71",
+          "BK-77",
+          "BK-103"
+        ],
+        "oos_proof_artifact": "phase49_deep_multimodal_game_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "game_theory_and_equilibrium",
+        "pages_scanned": 3914,
+        "wired_kernels": [
+          "BK-59",
+          "BK-87",
+          "BK-112"
+        ],
+        "oos_proof_artifact": "phase51_200pt_dfs_copula_parlay_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "optimal_transport_and_copulas",
+        "pages_scanned": 3707,
+        "wired_kernels": [
+          "BK-53",
+          "BK-86",
+          "BK-111",
+          "BK-113"
+        ],
+        "oos_proof_artifact": "phase51_200pt_dfs_copula_parlay_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "extreme_value_and_fat_tails",
+        "pages_scanned": 2591,
+        "wired_kernels": [
+          "BK-61",
+          "BK-63",
+          "BK-111",
+          "BK-112"
+        ],
+        "oos_proof_artifact": "phase51_200pt_dfs_copula_parlay_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "signal_processing_and_filtering",
+        "pages_scanned": 2134,
+        "wired_kernels": [
+          "BK-78",
+          "BK-103"
+        ],
+        "oos_proof_artifact": "phase49_deep_multimodal_game_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "online_learning_and_martingales",
+        "pages_scanned": 1984,
+        "wired_kernels": [
+          "BK-44",
+          "BK-68",
+          "BK-96",
+          "BK-97"
+        ],
+        "oos_proof_artifact": "phase47_gse_omega_v3_foundry_causal_proof_v18_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "forecast_combination_and_eval",
+        "pages_scanned": 1838,
+        "wired_kernels": [
+          "BK-58",
+          "BK-88",
+          "BK-97",
+          "BK-100",
+          "BK-105"
+        ],
+        "oos_proof_artifact": "phase49_deep_multimodal_game_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "robust_and_convex_optimization",
+        "pages_scanned": 1631,
+        "wired_kernels": [
+          "BK-70",
+          "BK-81",
+          "BK-105",
+          "BK-113"
+        ],
+        "oos_proof_artifact": "phase51_200pt_dfs_copula_parlay_v20_2026_11_24.json",
+        "proof_verified_on_disk": true
+      },
+      {
+        "domain": "microstructure_orderbook_pricing",
+        "pages_scanned": 1480,
+        "wired_kernels": [
+          "BK-51",
+          "BK-57",
+          "BK-73",
+          "BK-83",
+          "BK-102"
+        ],
+        "oos_proof_artifact": "phase45_all_leverage_v16_unified_training_2026_11_23.json",
+        "proof_verified_on_disk": true
+      }
+    ]
+  },
+  "v20_master_oos_scoreboard": {
+    "games_2913_brier": 0.21734,
+    "games_2913_dm_z_vs_v19": -3.69,
+    "games_top5pct_precision_pct": 88.36,
+    "games_top10pct_precision_pct": 84.19,
+    "wr_te_rfid_blind_2024_2026_mae_yds": 25.532,
+    "rb_rfid_full_mae_yds": 25.855,
+    "qb_rfid_blind_2024_2026_mae_yds": 56.881,
+    "wr_te_receptions_mae": 1.617,
+    "wr_te_anytime_td_dm_z": -8.365,
+    "dfs_10wk_v20_avg_max_pts": 147.33,
+    "dfs_10wk_v20_peak_pts": 187.24,
+    "dfs_10wk_lift_over_naive_pts": 3.21
+  },
+  "week12_v20_qb_board_top15": [
+    {
+      "player": "Joe Burrow",
+      "team": "CIN",
+      "matchup": "NO @ CIN",
+      "weather": "55F Mostly cloudy",
+      "v20_proj_pass_yds": 264.0,
+      "aci_80_band": [
+        188.0,
+        340.0
+      ],
+      "l4_attempts": 37.8,
+      "cpoe": 10.92
+    },
+    {
+      "player": "Dak Prescott",
+      "team": "DAL",
+      "matchup": "PHI @ DAL",
+      "weather": "Indoor Dome",
+      "v20_proj_pass_yds": 258.4,
+      "aci_80_band": [
+        182.0,
+        334.0
+      ],
+      "l4_attempts": 35.2,
+      "cpoe": -0.43
+    },
+    {
+      "player": "Kirk Cousins",
+      "team": "MIN",
+      "matchup": "ATL @ MIN",
+      "weather": "Indoor Dome",
+      "v20_proj_pass_yds": 254.3,
+      "aci_80_band": [
+        178.0,
+        330.0
+      ],
+      "l4_attempts": 33.2,
+      "cpoe": 5.2
+    },
+    {
+      "player": "Jared Goff",
+      "team": "DET",
+      "matchup": "CHI @ DET",
+      "weather": "Indoor Dome",
+      "v20_proj_pass_yds": 254.2,
+      "aci_80_band": [
+        178.0,
+        330.0
+      ],
+      "l4_attempts": 28.2,
+      "cpoe": -1.35
+    },
+    {
+      "player": "Matthew Stafford",
+      "team": "LAR",
+      "matchup": "GB @ LAR",
+      "weather": "72F Mostly clear",
+      "v20_proj_pass_yds": 245.1,
+      "aci_80_band": [
+        169.0,
+        321.0
+      ],
+      "l4_attempts": 30.8,
+      "cpoe": -1.67
+    },
+    {
+      "player": "Jordan Love",
+      "team": "GB",
+      "matchup": "GB @ LAR",
+      "weather": "72F Mostly clear",
+      "v20_proj_pass_yds": 244.8,
+      "aci_80_band": [
+        169.0,
+        321.0
+      ],
+      "l4_attempts": 35.5,
+      "cpoe": 7.62
+    },
+    {
+      "player": "C.J. Stroud",
+      "team": "HOU",
+      "matchup": "BAL @ HOU",
+      "weather": "Indoor Dome",
+      "v20_proj_pass_yds": 243.3,
+      "aci_80_band": [
+        167.0,
+        319.0
+      ],
+      "l4_attempts": 33.8,
+      "cpoe": 3.85
+    },
+    {
+      "player": "Caleb Williams",
+      "team": "CHI",
+      "matchup": "CHI @ DET",
+      "weather": "Indoor Dome",
+      "v20_proj_pass_yds": 243.2,
+      "aci_80_band": [
+        167.0,
+        319.0
+      ],
+      "l4_attempts": 35.0,
+      "cpoe": 2.87
+    },
+    {
+      "player": "Brock Purdy",
+      "team": "SF",
+      "matchup": "SEA @ SF",
+      "weather": "68F Intermittent clouds",
+      "v20_proj_pass_yds": 241.5,
+      "aci_80_band": [
+        166.0,
+        318.0
+      ],
+      "l4_attempts": 30.5,
+      "cpoe": 4.06
+    },
+    {
+      "player": "Trevor Lawrence",
+      "team": "JAX",
+      "matchup": "TEN @ JAX",
+      "weather": "66F Cloudy",
+      "v20_proj_pass_yds": 240.8,
+      "aci_80_band": [
+        165.0,
+        317.0
+      ],
+      "l4_attempts": 35.2,
+      "cpoe": -0.37
+    },
+    {
+      "player": "Drake Maye",
+      "team": "NE",
+      "matchup": "NE @ LAC",
+      "weather": "72F Cloudy",
+      "v20_proj_pass_yds": 239.3,
+      "aci_80_band": [
+        163.0,
+        315.0
+      ],
+      "l4_attempts": 30.2,
+      "cpoe": 3.02
+    },
+    {
+      "player": "Patrick Mahomes",
+      "team": "KC",
+      "matchup": "KC @ BUF",
+      "weather": "43F Showers",
+      "v20_proj_pass_yds": 238.3,
+      "aci_80_band": [
+        162.0,
+        314.0
+      ],
+      "l4_attempts": 35.0,
+      "cpoe": -1.78
+    },
+    {
+      "player": "Jayden Daniels",
+      "team": "WAS",
+      "matchup": "WAS @ ARI",
+      "weather": "Indoor Dome",
+      "v20_proj_pass_yds": 238.0,
+      "aci_80_band": [
+        162.0,
+        314.0
+      ],
+      "l4_attempts": 34.2,
+      "cpoe": 1.68
+    },
+    {
+      "player": "Aaron Rodgers",
+      "team": "PIT",
+      "matchup": "DEN @ PIT",
+      "weather": "43F Cloudy",
+      "v20_proj_pass_yds": 237.9,
+      "aci_80_band": [
+        162.0,
+        314.0
+      ],
+      "l4_attempts": 33.2,
+      "cpoe": -1.88
+    },
+    {
+      "player": "Jacoby Brissett",
+      "team": "BAL",
+      "matchup": "BAL @ HOU",
+      "weather": "Indoor Dome",
+      "v20_proj_pass_yds": 229.3,
+      "aci_80_band": [
+        153.0,
+        305.0
+      ],
+      "l4_attempts": 38.8,
+      "cpoe": 2.02
+    }
+  ],
+  "week12_v20_rb_board_top20": [
+    {
+      "player": "Jahmyr Gibbs",
+      "team": "DET",
+      "matchup": "CHI @ DET",
+      "weather": "Indoor Dome",
+      "v20_proj_rush_yds": 83.8,
+      "aci_80_band": [
+        49.0,
+        119.0
+      ],
+      "l4_carries": 23.5,
+      "ryoe_per_att": 0.82,
+      "speed_score": 110.1
+    },
+    {
+      "player": "James Cook",
+      "team": "BUF",
+      "matchup": "KC @ BUF",
+      "weather": "43F Showers",
+      "v20_proj_rush_yds": 82.9,
+      "aci_80_band": [
+        48.0,
+        118.0
+      ],
+      "l4_carries": 23.0,
+      "ryoe_per_att": 1.12,
+      "speed_score": 104.3
+    },
+    {
+      "player": "Bucky Irving",
+      "team": "TB",
+      "matchup": "CAR @ TB",
+      "weather": "67F Cloudy",
+      "v20_proj_rush_yds": 75.5,
+      "aci_80_band": [
+        40.0,
+        110.0
+      ],
+      "l4_carries": 22.5,
+      "ryoe_per_att": 0.2,
+      "speed_score": 89.6
+    },
+    {
+      "player": "Jonathan Taylor",
+      "team": "IND",
+      "matchup": "NYG @ IND",
+      "weather": "Indoor Dome",
+      "v20_proj_rush_yds": 74.0,
+      "aci_80_band": [
+        39.0,
+        109.0
+      ],
+      "l4_carries": 17.0,
+      "ryoe_per_att": 0.28,
+      "speed_score": 121.7
+    },
+    {
+      "player": "Tony Pollard",
+      "team": "TEN",
+      "matchup": "TEN @ JAX",
+      "weather": "66F Cloudy",
+      "v20_proj_rush_yds": 72.7,
+      "aci_80_band": [
+        38.0,
+        108.0
+      ],
+      "l4_carries": 19.8,
+      "ryoe_per_att": 0.78,
+      "speed_score": 100.6
+    },
+    {
+      "player": "Chuba Hubbard",
+      "team": "CAR",
+      "matchup": "CAR @ TB",
+      "weather": "67F Cloudy",
+      "v20_proj_rush_yds": 72.6,
+      "aci_80_band": [
+        38.0,
+        108.0
+      ],
+      "l4_carries": 23.2,
+      "ryoe_per_att": 0.53,
+      "speed_score": 104.3
+    },
+    {
+      "player": "Braelon Allen",
+      "team": "NYJ",
+      "matchup": "NYJ @ MIA",
+      "weather": "72F Cloudy",
+      "v20_proj_rush_yds": 71.3,
+      "aci_80_band": [
+        36.0,
+        106.0
+      ],
+      "l4_carries": 19.8,
+      "ryoe_per_att": 1.7,
+      "speed_score": 98.0
+    },
+    {
+      "player": "Kenneth Walker III",
+      "team": "KC",
+      "matchup": "KC @ BUF",
+      "weather": "43F Showers",
+      "v20_proj_rush_yds": 69.9,
+      "aci_80_band": [
+        35.0,
+        105.0
+      ],
+      "l4_carries": 18.0,
+      "ryoe_per_att": 0.47,
+      "speed_score": 98.0
+    },
+    {
+      "player": "Bijan Robinson",
+      "team": "ATL",
+      "matchup": "ATL @ MIN",
+      "weather": "Indoor Dome",
+      "v20_proj_rush_yds": 69.6,
+      "aci_80_band": [
+        35.0,
+        105.0
+      ],
+      "l4_carries": 18.5,
+      "ryoe_per_att": 0.68,
+      "speed_score": 108.7
+    },
+    {
+      "player": "Jaylen Warren",
+      "team": "PIT",
+      "matchup": "DEN @ PIT",
+      "weather": "43F Cloudy",
+      "v20_proj_rush_yds": 68.4,
+      "aci_80_band": [
+        33.0,
+        103.0
+      ],
+      "l4_carries": 16.0,
+      "ryoe_per_att": 2.17,
+      "speed_score": 95.2
+    },
+    {
+      "player": "Aaron Jones",
+      "team": "MIN",
+      "matchup": "ATL @ MIN",
+      "weather": "Indoor Dome",
+      "v20_proj_rush_yds": 68.3,
+      "aci_80_band": [
+        33.0,
+        103.0
+      ],
+      "l4_carries": 18.2,
+      "ryoe_per_att": -0.42,
+      "speed_score": 96.2
+    },
+    {
+      "player": "Javonte Williams",
+      "team": "DAL",
+      "matchup": "PHI @ DAL",
+      "weather": "Indoor Dome",
+      "v20_proj_rush_yds": 67.2,
+      "aci_80_band": [
+        32.0,
+        102.0
+      ],
+      "l4_carries": 21.2,
+      "ryoe_per_att": 0.56,
+      "speed_score": 98.9
+    },
+    {
+      "player": "Kenny Gainwell",
+      "team": "TB",
+      "matchup": "CAR @ TB",
+      "weather": "67F Cloudy",
+      "v20_proj_rush_yds": 65.9,
+      "aci_80_band": [
+        31.0,
+        101.0
+      ],
+      "l4_carries": 15.5,
+      "ryoe_per_att": 1.06,
+      "speed_score": 98.0
+    },
+    {
+      "player": "Saquon Barkley",
+      "team": "PHI",
+      "matchup": "PHI @ DAL",
+      "weather": "Indoor Dome",
+      "v20_proj_rush_yds": 64.9,
+      "aci_80_band": [
+        30.0,
+        100.0
+      ],
+      "l4_carries": 14.0,
+      "ryoe_per_att": 0.17,
+      "speed_score": 124.3
+    },
+    {
+      "player": "Derrick Henry",
+      "team": "BAL",
+      "matchup": "BAL @ HOU",
+      "weather": "Indoor Dome",
+      "v20_proj_rush_yds": 64.7,
+      "aci_80_band": [
+        30.0,
+        100.0
+      ],
+      "l4_carries": 13.8,
+      "ryoe_per_att": 0.11,
+      "speed_score": 116.3
+    },
+    {
+      "player": "Christian McCaffrey",
+      "team": "SF",
+      "matchup": "SEA @ SF",
+      "weather": "68F Intermittent clouds",
+      "v20_proj_rush_yds": 64.6,
+      "aci_80_band": [
+        30.0,
+        100.0
+      ],
+      "l4_carries": 14.5,
+      "ryoe_per_att": 0.21,
+      "speed_score": 100.3
+    },
+    {
+      "player": "Blake Corum",
+      "team": "LAR",
+      "matchup": "GB @ LAR",
+      "weather": "72F Mostly clear",
+      "v20_proj_rush_yds": 64.1,
+      "aci_80_band": [
+        29.0,
+        99.0
+      ],
+      "l4_carries": 14.0,
+      "ryoe_per_att": 0.8,
+      "speed_score": 97.4
+    },
+    {
+      "player": "Cam Skattebo",
+      "team": "NYG",
+      "matchup": "NYG @ IND",
+      "weather": "Indoor Dome",
+      "v20_proj_rush_yds": 63.5,
+      "aci_80_band": [
+        28.0,
+        98.0
+      ],
+      "l4_carries": 16.5,
+      "ryoe_per_att": 0.17,
+      "speed_score": 98.0
+    },
+    {
+      "player": "Bhayshul Tuten",
+      "team": "JAX",
+      "matchup": "TEN @ JAX",
+      "weather": "66F Cloudy",
+      "v20_proj_rush_yds": 63.0,
+      "aci_80_band": [
+        28.0,
+        98.0
+      ],
+      "l4_carries": 16.5,
+      "ryoe_per_att": -0.95,
+      "speed_score": 118.3
+    },
+    {
+      "player": "D'Andre Swift",
+      "team": "CHI",
+      "matchup": "CHI @ DET",
+      "weather": "Indoor Dome",
+      "v20_proj_rush_yds": 62.7,
+      "aci_80_band": [
+        28.0,
+        98.0
+      ],
+      "l4_carries": 19.2,
+      "ryoe_per_att": -0.97,
+      "speed_score": 105.3
+    }
+  ],
+  "week12_v20_top5_dfs_stacks": [
+    {
+      "matchup": "NO @ CIN",
+      "weather": "55F Mostly cloudy",
+      "qb": "Joe Burrow (CIN, 264.0 pass yds)",
+      "wr1_stack": "Ja'Marr Chase (CIN, 84.3 rec yds, Taleb 100+: 38.2%)",
+      "opp_bringback": "Chris Olave (NO, 69.1 yds)",
+      "stack_ceiling_index": 50.49
+    },
+    {
+      "matchup": "PHI @ DAL",
+      "weather": "Indoor Dome",
+      "qb": "Dak Prescott (DAL, 258.4 pass yds)",
+      "wr1_stack": "CeeDee Lamb (DAL, 74.5 rec yds, Taleb 100+: 29.0%)",
+      "opp_bringback": "DeVonta Smith (PHI, 68.3 yds)",
+      "stack_ceiling_index": 50.49
+    },
+    {
+      "matchup": "ATL @ MIN",
+      "weather": "Indoor Dome",
+      "qb": "Kirk Cousins (MIN, 254.3 pass yds)",
+      "wr1_stack": "Justin Jefferson (MIN, 71.3 rec yds, Taleb 100+: 29.8%)",
+      "opp_bringback": "Drake London (ATL, 63.3 yds)",
+      "stack_ceiling_index": 48.76
+    },
+    {
+      "matchup": "GB @ LAR",
+      "weather": "72F Mostly clear",
+      "qb": "Matthew Stafford (LAR, 245.1 pass yds)",
+      "wr1_stack": "Puka Nacua (LAR, 81.5 rec yds, Taleb 100+: 34.4%)",
+      "opp_bringback": "Matthew Golden (GB, 68.2 yds)",
+      "stack_ceiling_index": 48.17
+    },
+    {
+      "matchup": "CHI @ DET",
+      "weather": "Indoor Dome",
+      "qb": "Jared Goff (DET, 254.2 pass yds)",
+      "wr1_stack": "Amon-Ra St. Brown (DET, 69.5 rec yds, Taleb 100+: 18.0%)",
+      "opp_bringback": "Rome Odunze (CHI, 58.2 yds)",
+      "stack_ceiling_index": 47.7
+    }
+  ],
+  "week12_v20_ultrasniper_parlays": [
+    {
+      "slip": "CIN ML (81/100) + JAX ML (89/100)",
+      "games": [
+        "NO @ CIN",
+        "TEN @ JAX"
+      ],
+      "joint_v20_prob_pct": 74.7,
+      "fair_decimal_odds": 1.34
+    },
+    {
+      "slip": "CIN ML (81/100) + HOU ML (80/100)",
+      "games": [
+        "NO @ CIN",
+        "BAL @ HOU"
+      ],
+      "joint_v20_prob_pct": 67.4,
+      "fair_decimal_odds": 1.48
+    },
+    {
+      "slip": "JAX ML (89/100) + HOU ML (80/100)",
+      "games": [
+        "TEN @ JAX",
+        "BAL @ HOU"
+      ],
+      "joint_v20_prob_pct": 74.1,
+      "fair_decimal_odds": 1.35
+    }
+  ]
+}

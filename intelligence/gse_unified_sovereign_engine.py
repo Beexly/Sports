@@ -159,6 +159,10 @@ PROOF_ARTIFACTS = {
     "phase48_autoresearch_v19": REPO_ROOT / "data" / "engine" / "phase48_autoresearch_bk89_bk99_discovery_v19_2026_11_24.json",
     "phase48_live_week12_v19": REPO_ROOT / "data" / "engine" / "phase48_live_2026_week12_cards_v19_2026_11_24.json",
     "codex_72_signals_registry": REPO_ROOT / "intelligence" / "week10_engines_2026_11_13" / "GSE-Drive-Book-and-Research-Signal-Codex-2026-11-13" / "intelligence_signals_master_registry.json",
+    "phase49_deep_multimodal_game_v20": REPO_ROOT / "data" / "engine" / "phase49_deep_multimodal_game_v20_2026_11_24.json",
+    "phase50_all_position_rfid_props_v20": REPO_ROOT / "data" / "engine" / "phase50_all_position_rfid_prop_super_engine_v20_2026_11_24.json",
+    "phase51_200pt_dfs_copula_parlay_v20": REPO_ROOT / "data" / "engine" / "phase51_200pt_dfs_copula_parlay_v20_2026_11_24.json",
+    "phase52_314k_100pct_coverage_v20": REPO_ROOT / "data" / "engine" / "phase52_314k_100pct_coverage_and_v20_master_audit_2026_11_24.json",
 }
 
 
@@ -177,7 +181,7 @@ class GSESovereignMasterEngine:
             kernels = json.loads(KERNEL_REGISTRY_PATH.read_text(encoding="utf-8")).get("kernels", [])
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V19",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V20",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),

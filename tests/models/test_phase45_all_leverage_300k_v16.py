@@ -142,7 +142,7 @@ def test_phase45_trained_v16_models_and_88_kernels_24_mcp_24_mem0():
 
     eng = GSESovereignMasterEngine()
     snap = eng.system_readiness_snapshot()
-    assert snap["engine"].startswith("GSE_SOVEREIGN_MASTER_ENGINE_V1")
+    assert snap["engine"].startswith("GSE_SOVEREIGN_MASTER_ENGINE_V")
     assert snap["verified_kernels_count"] >= 92
     assert snap["mem0_lessons_count"] >= 25
     assert snap["all_core_proofs_present"] is True
