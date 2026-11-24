@@ -3,6 +3,16 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24 — Weekly cadence v1.0 Tue 06:35 CT seal (Week 12)
+
+**Changed:** Ran the v1.0 Tuesday seal cadence for NFL Week 12 (ISO 2026-W48). Deliverable: `docs/predictions/research/2026-11-24/cadence_tick_mon_tue_fine_tune_seal_sun_early_w12.json` (191 lines, merkle `f23b73c583928f41...`, phase `MON_TUE_FINE_TUNE_SEAL`, slot `SUN_EARLY`, v1.0).
+
+**Proven:** Seal verification 6/6 `unchanged=true` via `run_cadence_v25_injury_overlay.verify_seal` under ocr-venv python — merkle `23245bcb...` == authoritative, candidate lineage matches, tau rating 4.6607, coach-mind tau 0.42, EPA-dropoff table sha256 `9b8c701c...` unmodified, QB-questionable dropoff 0.0947. Canonical `coachMindsetHash` digest `354b4c132e200657...` and frozen EPA factor `9b8c701c162efa85...` confirmed unchanged. nflverse currency guard ran live: exit 0, all required datasets reach season 2026 (`pbp_participation` is a soft WARN, 404 post-season asset). ISO-week second-seal guard exercised safely on a temp path: the first seal for 2026-W48 succeeds and a second raises `SEAL BROKEN` (only `force=True` escapes) — no second seal written this ISO week.
+
+**Not proven / gaps:** The tick's writeup engine is still the Week-8 slate (`GSE-CoachMind-v5.3.0-W1W7-10kSim`, w1_w7 rows 18,738/18,019/9,981); its `publish_gate.passes=true` with one 6.62% "ticket" (MIN@DET -3) is a stale-engine artifact, NOT a real Week-12 lock — do not publish. `ensure_real_simulation_outputs` again wrote through the stale hardcoded `REPO` path into the main checkout (`data/packages/live-slate-writeups.json`, `docs/predictions/research/2026-10-29/GAME-DAY-CONTENT-PACKET-2026-10-29.md`); both were restored so the main checkout is left clean.
+
+**Next role:** Active seal center stays `2026-W44` (`candidates/sealed-center.json`) — do NOT advance it or the pinned `AUTHORITATIVE_MERKLE` in every cadence script breaks. The writeup engine still needs a real Week-12 slate before the v1.0 lock is more than a flag-only record; fix the hardcoded `REPO` path in the writeup generator so cadence ticks stay inside the worktree.
+
 ## 2026-11-24 (2026-11-24 CT -- Wave AA: GSE-Omega v3.0 Full 1999-2026 State-Space, Graph-Laplacian Resistance, Decomposed QB-EPA, 4-Family Logit GRPO-LOO & Boole-Frechet Foundry)
 
 - **What changed**:
