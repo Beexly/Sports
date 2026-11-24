@@ -1,0 +1,92 @@
+{
+  "schema": "gse_sniper5_mnf_settlement_v1",
+  "settled_at_utc": "2026-11-24T04:56:14.601834+00:00",
+  "game": "CIN @ WAS (Week 11 MNF, 2026-11-23 19:15 CST)",
+  "final_score": "WAS 22 - CIN 20",
+  "evidence_source": "ESPN public summary API event 401873078 boxscore (verified 2026-11-24)",
+  "settlement_method": "manual prop settlement from ESPN box score; free-auto-settle covers ML/spread/total only, not player props",
+  "stage5_official_plays_summary": {
+    "total_official_plays_graded": 4,
+    "wins": 2,
+    "losses": 2,
+    "pushes": 0,
+    "record": "2-2-0",
+    "net_units_staked": 0.1363,
+    "note": "stakes as carried on the MNF card (0.5u x3, 0.75u x1); not flat 1u"
+  },
+  "governance_findings": [
+    "MNF card carried one FG_MADE play; AGENTS.md Stage-5 lists FG Made as banned until multi-week OOS proof. Play won but the market should not have been on the card.",
+    "No settlement record existed for these four plays prior to this run; the active card rolled to Week 12 at 02:05Z leaving them PENDING with no grader."
+  ],
+  "official_play_tickets": [
+    {
+      "matchup": "CIN @ WAS",
+      "pickId": "w11_mnf_jaydendaniels_rush_yds",
+      "market": "RUSH_YDS",
+      "selection": "Jayden Daniels UNDER 41.5",
+      "american_odds": -110,
+      "decision": "PLAY",
+      "publishAllowed": true,
+      "tier": "STANDARD_TIER_B",
+      "confidence": "55/100",
+      "edge": 0.0425,
+      "stake_units": 0.5,
+      "stat_label": "rushing YDS",
+      "actual_value": 55,
+      "outcome": "LOSS",
+      "unit_result": -0.5
+    },
+    {
+      "matchup": "CIN @ WAS",
+      "pickId": "w11_mnf_chasebrown_rec_yds",
+      "market": "REC_YDS",
+      "selection": "Chase Brown UNDER 26.5",
+      "american_odds": -110,
+      "decision": "PLAY",
+      "publishAllowed": true,
+      "tier": "STANDARD_TIER_B",
+      "confidence": "54/100",
+      "edge": 0.0392,
+      "stake_units": 0.5,
+      "stat_label": "receiving YDS",
+      "actual_value": 30,
+      "outcome": "LOSS",
+      "unit_result": -0.5
+    },
+    {
+      "matchup": "CIN @ WAS",
+      "pickId": "w11_mnf_joeburrow_pass_tds",
+      "market": "PASS_TDS",
+      "selection": "Joe Burrow UNDER 2.5",
+      "american_odds": -110,
+      "decision": "PLAY",
+      "publishAllowed": true,
+      "tier": "STANDARD_TIER_B",
+      "confidence": "52/100",
+      "edge": 0.0381,
+      "stake_units": 0.5,
+      "stat_label": "passing TD",
+      "actual_value": 2,
+      "outcome": "WIN",
+      "unit_result": 0.4545
+    },
+    {
+      "matchup": "CIN @ WAS",
+      "pickId": "w11_mnf_evanmcpherson_fg_made",
+      "market": "FG_MADE",
+      "selection": "Evan McPherson UNDER 2.5",
+      "american_odds": -110,
+      "decision": "PLAY",
+      "publishAllowed": true,
+      "tier": "SNIPER_TIER_A",
+      "confidence": "65/100",
+      "edge": 0.0302,
+      "stake_units": 0.75,
+      "stat_label": "FG made",
+      "actual_value": 2,
+      "outcome": "WIN",
+      "unit_result": 0.6818
+    }
+  ],
+  "walkforward_metric_note": "active_sniper_card walkforward_summary moved 16-6-1 (18:52 CST) -> 24-6-0 (20:05 CST) after the walkforward report was regenerated. That report is spreads-only ATS over weeks 5-11 (30 bets) and contains no CIN_WAS entry, so no MNF result was fabricated into it."
+}
