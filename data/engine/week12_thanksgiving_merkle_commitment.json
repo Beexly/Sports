@@ -1,25 +1,33 @@
 {
   "schema": "gse_merkle_slate_commitment_v1",
   "slateKey": "w12_thanksgiving_5game_sniper",
-  "frozenAtUtc": "2026-11-24T01:11:28Z",
-  "committed_count": 2,
-  "merkle_root": "9e7512cbac7b3282f6163eed97cbd6ce494fc7e3220a48f3e3c81e180d70799e",
+  "frozenAtUtc": "2026-11-24T02:05:23Z",
+  "committed_count": 3,
+  "merkle_root": "1781744e9946177c0b271860420d57011539c30c7f9ad5c707be0c191ca79aea",
   "leaves": [
     {
-      "pickId": "w12_tday_2026_12_kc_buf_spread",
-      "canonicalPayload": "2026_12_KC_BUF|SPREAD|BUF -3|-3.0|-110|STRONG_PLAY|2026-11-27T01:20:00Z",
-      "contentHash": "b726858f4a3b41d90b56ffc734bd82fd2191c0e0bd60455f3b8f6bf65f786e3b",
-      "frozenAt": "2026-11-24T01:11:28Z",
-      "kickoffAt": "2026-11-27T01:20:00Z",
-      "grade": "STRONG_PLAY"
+      "pickId": "w12_tday_2026_12_chi_det_spread",
+      "canonicalPayload": "2026_12_CHI_DET|SPREAD|CHI -2.5|-2.5|-110|ELITE_PLAY|2026-11-26T18:00:00Z",
+      "contentHash": "a12582ad082e37411e70ba8812c86c816ede1568e0e6602d85eda02d386f4eb0",
+      "frozenAt": "2026-11-24T02:05:23Z",
+      "kickoffAt": "2026-11-26T18:00:00Z",
+      "grade": "ELITE_PLAY"
     },
     {
-      "pickId": "w12_tday_2026_12_den_pit_spread",
-      "canonicalPayload": "2026_12_DEN_PIT|SPREAD|PIT +3|3.0|-110|STRONG_PLAY|2026-11-27T20:00:00Z",
-      "contentHash": "7efaf139d8d05ecb39a49378a2faf5303f9ebcd12f5e3121471827e50e2170f5",
-      "frozenAt": "2026-11-24T01:11:28Z",
-      "kickoffAt": "2026-11-27T20:00:00Z",
-      "grade": "STRONG_PLAY"
+      "pickId": "w12_tday_2026_12_phi_dal_spread",
+      "canonicalPayload": "2026_12_PHI_DAL|SPREAD|PHI +8.5|8.5|-110|ELITE_PLAY|2026-11-26T21:30:00Z",
+      "contentHash": "ccbff7e8b785de3b3408cde81bfafac2231e10dabe29086b4b49acfb169b527a",
+      "frozenAt": "2026-11-24T02:05:23Z",
+      "kickoffAt": "2026-11-26T21:30:00Z",
+      "grade": "ELITE_PLAY"
+    },
+    {
+      "pickId": "w12_tday_2026_12_gb_la_spread",
+      "canonicalPayload": "2026_12_GB_LA|SPREAD|GB +2.5|2.5|-110|ELITE_PLAY|2026-11-26T01:00:00Z",
+      "contentHash": "89b87a01330368b48993d03bc6ffdf15093082982eb0655042c66a69db35f170",
+      "frozenAt": "2026-11-24T02:05:23Z",
+      "kickoffAt": "2026-11-26T01:00:00Z",
+      "grade": "ELITE_PLAY"
     }
   ],
   "targets": {

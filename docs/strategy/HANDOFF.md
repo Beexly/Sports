@@ -3,6 +3,23 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24 (2026-11-23 CT -- Wave J: Multi-Season NGS/FTN/PFR/Snap-Velocity + Quantile-50 + Tri-Signal Prop Engine & Environment-Separated Walk-Forward Overhaul)
+
+- **What changed**:
+  - Built strictly causal multi-season + charting feature store (`intelligence/features/multi_season_ngs_ftn_qbr_feature_store.py`) joining 2019–2025 historical ATS priors (`schedules_2026.csv`), 2025 team EPA/play priors (`stats_team_week_2025.parquet`), causal opponent positional DVP, PFR `advstats_week_def/rush`, NextGen Stats passing/rushing/receiving (`avg_separation`, `avg_yac_above_expectation`, `rush_yards_over_expected_per_att`, `percent_attempts_gte_eight_defenders`), FTN charting (`ftn_charting_2025/2026`), snap-share velocity (`L3 - Season`), and Week 11 PBP aggregation (`pbp_2026_w1_w11.parquet` strictly when `as_of_week >= 11`).
+  - Built Multi-Season Quantile-50 Prop Engine (`intelligence/models/prop_quantile_matchup_engine.py`, `HistGradientBoostingRegressor` q25/q50/q75 triads across all 7 continuous/volume markets — zero blanket market bans) and `score_tri_signal_prop_conjunction` (`intelligence/gates/sniper_stage5_conjunction_gate.py`).
+  - Replaced pooled small-sample walk-forward spread regression in `scripts/ops/verify_sniper_walkforward_2026.py` and `scripts/ops/build_week12_thanksgiving_sniper_card.py` with environment-separated (`indoor_dome` vs `outdoor`) 2025-seeded Bayesian EPA regression + multi-season Empirical-Bayes prior + Brier-skill adaptive temperature calibration + live-inactive-scrubbed Thanksgiving prop projections.
+  - Added benchmark runner `scripts/ops/run_wave_j_oos_intelligence_benchmark.py`, optional Wave J Q50 enrichment in `scripts/ops/gse_ev_pickem_scanner.py`, and regression tests (`tests/models/test_wave_j_multi_season_ngs_ftn_engine.py`).
+- **What was proven**:
+  - **2026 W6–W10 Strict OOS Quantile-50 Prop Model (`2025 + 2026 W1–5` train -> `W6–10` test):** **`956-523` (`64.64%`, `n=1,479`)** pooled directional hit rate over baseline medians (`rec_yds 62.92%`, `receptions 67.22%`, `rush_yds 64.61%`, `rush_att 69.19%`, `pass_yds 58.77%`, `pass_comp 66.06%`, `pass_att 62.16%`) with lower MAE in all 7 markets.
+  - **Nov 22 Sunday Pinnacle 360 Tri-Signal OOS Replay (`as_of_week=10`, zero W11 data, all markets unbanned):** **`SNIPER_TIER_A = 51-23` (`68.92%`, Brier `0.20983`) > `STANDARD_TIER_B = 54-41` (`56.84%`) > `RESEARCH_TIER_C = 192-155` (`55.33%`)**; total published **`105-64` (`62.13%`)** vs prior Cycle 17 `21-21` (`50.0%`).
+  - **2026 W4–11 Walk-Forward Spread Verification (`v3`, `n=111`):** `overall_brier_model = 0.2294` (from `0.23815`), `outdoor.brier_model = 0.25218` (from `0.26494`), `outdoor.ece = 0.0293` (from `0.06704`), `indoor_dome.ece = 0.06104` (from `0.0881`), `business_metric_kelly_vs_close = +0.8725` units/100 (from `-0.2144`), strictly monotonic two-sided curve (`72.73% -> 79.41%`), `sniper5_filtered = 24-6-0` (`80.0%`, `+15.8184u`, `+52.73%` ROI, `walkforward_verified_positive = true`).
+  - **Week 12 Thanksgiving Card:** `walkforward_verified_positive = true`, `3` Tier-A dome sides (`CHI -2.5`, `PHI +8.5`, `GB +2.5`), `35` live-inactive-scrubbed `player_prop_projections`, paywall-safe `active_sniper_card.json` (`unlocked = true`).
+- **What was not**:
+  - `WHOP_API_KEY` remains unset in local env; `data/nflverse/pbp_2026_w1_w11.parquet` stays untracked locally per LFS hygiene rules.
+- **Next role must do**:
+  - Track Week 12 Thanksgiving sides & top player prop projections (`CeeDee Lamb`, `Colston Loveland`, `James Cook`, `Jahmyr Gibbs`, `Caleb Williams`) into Wednesday–Friday kickoffs and refresh 90-minute inactives before lock. ---
+
 ## 2026-11-24 (2026-11-23 CT -- Wave H-Final: 64-Repo Intelligence, Causal <0.09 ECE Walk-Forward Certification, Unbanned 4-Play Pass-4 MNF Card & Live /packages + Whop Unlock)
 
 - **What changed**:

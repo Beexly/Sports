@@ -558,12 +558,65 @@ def run_live_scan(leagues: Iterable[str] = ("NFL", "NBA", "NHL", "CFB"), write_d
 
     pinnacle = load_latest_pinnacle_consensus()
     board = build_ev_opportunities(pp_all, ud_all, pinnacle_lookup=pinnacle)
+    _enrich_nfl_ev_rows_with_wave_j(board.get("edges") or [])
     board["feed_status"] = feed_status
 
     if write_disk:
         EV_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
         EV_OUT_PATH.write_text(json.dumps(board, indent=2) + "\n", encoding="utf-8")
     return board
+
+
+def _enrich_nfl_ev_rows_with_wave_j(edges: List[Dict[str, Any]], repo_root: Path = REPO_ROOT) -> None:
+    """Optionally attach Wave J Quantile-50 context & snap velocity to live NFL PrizePicks/Underdog edges."""
+    nfl_edges = [e for e in edges if str(e.get("sport") or "").upper() == "NFL"]
+    if not nfl_edges:
+        return
+    if not (repo_root / "data" / "nflverse" / "stats_player_week_2026_w1_w10.parquet").is_file():
+        return
+    try:
+        from intelligence.audit.multi_season_walkforward_harness import norm_player
+        from intelligence.features.multi_season_ngs_ftn_qbr_feature_store import (
+            build_asof_player_and_defense_snapshots,
+            build_causal_player_week_frame,
+        )
+        from intelligence.models.prop_quantile_matchup_engine import (
+            predict_player_prop_quantiles,
+            train_quantile_prop_models,
+        )
+
+        df_tr = build_causal_player_week_frame(repo_root, max_season=2026, max_week=10)
+        q_models = train_quantile_prop_models(df_tr)
+        snaps = build_asof_player_and_defense_snapshots(repo_root, season=2026, as_of_week=11)
+        for e in nfl_edges:
+            mkt = str(e.get("stat_key") or "")
+            if mkt not in q_models:
+                continue
+            nk = norm_player(str(e.get("player_name") or ""))
+            ps = snaps["players"].get(nk)
+            if not ps:
+                continue
+            q_out = predict_player_prop_quantiles(
+                q_models,
+                mkt,
+                ps,
+                {},
+                {},
+                {"implied_pts": 22.5, "team_spread": 0.0, "total_line": 45.0, "is_dome": 0.0, "wind_c": 5.0},
+                line=float(e.get("soft_line") or 0.0),
+            )
+            if not q_out:
+                continue
+            ln = float(e.get("soft_line") or 0.0)
+            side = str(e.get("direction") or "").upper()
+            q50 = float(q_out["q50"])
+            e["wave_j_q25"] = q_out["q25"]
+            e["wave_j_q50"] = q50
+            e["wave_j_q75"] = q_out["q75"]
+            e["snap_velocity"] = q_out["snap_velocity"]
+            e["wave_j_aligned"] = bool((q50 > ln) if side == "OVER" else (q50 < ln))
+    except Exception:
+        return
 
 
 def main() -> None:

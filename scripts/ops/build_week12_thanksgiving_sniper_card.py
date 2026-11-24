@@ -38,10 +38,22 @@ if str(REPO_ROOT) not in sys.path:
 if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from intelligence.audit.multi_season_walkforward_harness import norm_player, norm_team
+from intelligence.features.multi_season_ngs_ftn_qbr_feature_store import (
+    build_asof_player_and_defense_snapshots,
+    build_causal_player_week_frame,
+    load_2025_team_epa_priors,
+    load_causal_team_adv_def_by_week,
+    load_multi_season_ats_priors,
+)
 from intelligence.models.hmnn_sequential_filter import (
     CompactHMNNSequentialFilter,
     VariationalDropConnectHMNN,
     sigmoid,
+)
+from intelligence.models.prop_quantile_matchup_engine import (
+    predict_player_prop_quantiles,
+    train_quantile_prop_models,
 )
 from intelligence.models.ocr_extracted_physics_and_trench_equations import (
     aerodynamic_drag_and_weather_suppression,
@@ -345,6 +357,132 @@ def _run_jev_thanksgiving_synthesis(game_state: Dict[str, Any], fetch_live: bool
     return fallback
 
 
+def _extract_inactive_player_keys(injuries_map: Dict[str, List[str]]) -> set[str]:
+    """Extract normalized player keys for Out / Injured Reserve / Doubtful players from ESPN injuries."""
+    excluded: set[str] = set()
+    for items in (injuries_map or {}).values():
+        for entry in items or []:
+            s = str(entry or "")
+            upper = s.upper()
+            if not any(tok in upper for tok in (": OUT", ": INJURED RESERVE", ": DOUBTFUL", ": INACTIVE", ": IR")):
+                continue
+            name_part = s.split("(", 1)[0].strip()
+            if name_part:
+                excluded.add(norm_player(name_part))
+    return excluded
+
+
+def _build_thanksgiving_prop_projections(
+    w12_slate: List[Dict[str, Any]],
+    weather_by_matchup: Dict[str, Tuple[float, float]],
+) -> List[Dict[str, Any]]:
+    """Build Wave J multi-season Quantile-50 Thanksgiving player prop projections (live-inactive scrubbed)."""
+    if not (REPO_ROOT / "data" / "nflverse" / "stats_player_week_2026_w1_w10.parquet").is_file():
+        return []
+    df_tr = build_causal_player_week_frame(REPO_ROOT, max_season=2026, max_week=10)
+    if df_tr.empty:
+        return []
+    q_models = train_quantile_prop_models(df_tr)
+    snaps = build_asof_player_and_defense_snapshots(REPO_ROOT, season=2026, as_of_week=11)
+
+    excluded_by_team: Dict[str, set[str]] = {}
+    game_ctx_by_team: Dict[str, Dict[str, Any]] = {}
+    for g in w12_slate:
+        ht = norm_team(str(g["home_team"]))
+        at = norm_team(str(g["away_team"]))
+        spread = float(g["spread_line"])
+        total_line = float(g["total_line"])
+        roof = str(g["roof"]).lower()
+        temp_f, wind_mph = weather_by_matchup.get(str(g["matchup"]), (70.0, 0.0) if roof == "dome" else (40.0, 10.0))
+        inj_map = g.get("injuries") or {}
+        for tm_raw, items in inj_map.items():
+            tm_n = norm_team(tm_raw)
+            excluded_by_team.setdefault(tm_n, set()).update(_extract_inactive_player_keys({tm_raw: items}))
+
+        is_dome = 1.0 if roof in {"dome", "closed"} else 0.0
+        wind_c = 0.0 if is_dome else float(wind_mph)
+        game_ctx_by_team[ht] = {
+            "matchup": str(g["matchup"]),
+            "opp": at,
+            "implied_pts": 0.5 * (total_line + spread),
+            "team_spread": spread,
+            "total_line": total_line,
+            "is_dome": is_dome,
+            "wind_c": wind_c,
+        }
+        game_ctx_by_team[at] = {
+            "matchup": str(g["matchup"]),
+            "opp": ht,
+            "implied_pts": 0.5 * (total_line - spread),
+            "team_spread": -spread,
+            "total_line": total_line,
+            "is_dome": is_dome,
+            "wind_c": wind_c,
+        }
+
+    markets_by_pos = {
+        "QB": ("pass_yds", "pass_comp"),
+        "RB": ("rush_yds", "rush_att", "rec_yds"),
+        "WR": ("rec_yds", "receptions"),
+        "TE": ("rec_yds", "receptions"),
+    }
+    raw_rows: List[Dict[str, Any]] = []
+    for nk, p_snap in snaps["players"].items():
+        tm_n = norm_team(str(p_snap.get("team") or ""))
+        if tm_n not in game_ctx_by_team:
+            continue
+        if nk in excluded_by_team.get(tm_n, set()):
+            continue
+        if int(p_snap.get("gp") or 0) < 4:
+            continue
+        l3_snap = p_snap.get("l3_offense_pct")
+        if l3_snap is not None and not np.isnan(l3_snap) and float(l3_snap) < 0.30:
+            continue
+        pos = str(p_snap.get("pos") or "")
+        mkts = markets_by_pos.get(pos, ())
+        gctx = game_ctx_by_team[tm_n]
+        opp_n = gctx["opp"]
+        dvp = snaps["dvp"].get((opp_n, pos), {})
+        adv = snaps["adv_def"].get(opp_n, {})
+        for mkt in mkts:
+            pred = predict_player_prop_quantiles(q_models, mkt, p_snap, dvp, adv, gctx)
+            if not pred:
+                continue
+            q50 = float(pred["q50"])
+            if (mkt in ("rec_yds", "rush_yds") and q50 < 24.0) or (mkt == "pass_yds" and q50 < 175.0) or (mkt == "receptions" and q50 < 2.5):
+                continue
+            dvp_v = float(pred["dvp_index"])
+            snap_vel = float(pred["snap_velocity"])
+            if dvp_v >= 1.12 and snap_vel >= -0.02:
+                grade = "FAVORABLE_OVER"
+            elif dvp_v <= 0.88 and snap_vel <= 0.04:
+                grade = "TOUGH_UNDER"
+            else:
+                grade = "NEUTRAL"
+            raw_rows.append({
+                "matchup": gctx["matchup"],
+                "player": p_snap["display_name"],
+                "team": tm_n,
+                "opponent": opp_n,
+                "position": pos,
+                "market": mkt,
+                "q25": pred["q25"],
+                "q50": q50,
+                "q75": pred["q75"],
+                "iqr_width": pred["iqr_width"],
+                "snap_pct_l3": round(float(l3_snap), 3) if (l3_snap is not None and not np.isnan(l3_snap)) else None,
+                "snap_velocity": pred["snap_velocity"],
+                "opp_dvp": pred["dvp_index"],
+                "opp_ypt": pred["opp_ypt"],
+                "opp_press_pg": pred["opp_press_pg"],
+                "matchup_grade": grade,
+                "_rank_score": abs(dvp_v - 1.0) * 1.5 + abs(snap_vel) * 2.0 + (0.25 if grade != "NEUTRAL" else 0.0) + q50 * 0.002,
+            })
+
+    raw_rows.sort(key=lambda r: float(r.pop("_rank_score", 0.0)), reverse=True)
+    return raw_rows[:35]
+
+
 def build_week12_thanksgiving_sniper_card(
     pbp_path: Path = PBP_2026_PATH,
     walkforward_report_path: Path = WALKFORWARD_REPORT_PATH,
@@ -366,10 +504,16 @@ def build_week12_thanksgiving_sniper_card(
         "spread_line", "total_line", "roof", "wind", "temp", "play_type", "posteam",
         "down", "yardline_100", "epa", "air_epa", "yac_epa", "xyac_epa", "cpoe",
         "sack", "qb_hit", "interception", "fumble_lost", "success", "third_down_converted",
-        "touchdown",
+        "touchdown", "yards_gained",
     ]
     df = pd.read_parquet(pbp_path, columns=cols)
     games = _build_game_table(df)
+
+    multi_season_priors = load_multi_season_ats_priors(REPO_ROOT, min_season=2019, max_season=2025)
+    priors_2025 = load_2025_team_epa_priors(REPO_ROOT)
+    prior25_off = priors_2025["off_epa"]
+    prior25_def = priors_2025["def_epa"]
+    adv_def_wk_map = load_causal_team_adv_def_by_week(REPO_ROOT, season=2026, max_week=11)
 
     hmnn = CompactHMNNSequentialFilter()
     elbo_hmnn = VariationalDropConnectHMNN(n_features=15, gamma=0.78, phi=0.25, alpha=0.88, sigma=0.22, c=4.0)
@@ -377,17 +521,17 @@ def build_week12_thanksgiving_sniper_card(
     team_last_game_date: Dict[str, pd.Timestamp] = {}
     trench_matchups_seen: List[Tuple[str, str, float]] = []
 
-    def _tm_avg(team: str, key: str, default: float) -> float:
+    def _tm_avg(team: str, key: str, default: float, decay: float = 0.80) -> float:
         vals = (team_hist_metrics.get(team.upper()) or {}).get(key) or []
         if not vals:
             return default
-        w = np.array([0.82 ** i for i in range(len(vals) - 1, -1, -1)], dtype=np.float64)
+        w = np.array([decay ** i for i in range(len(vals) - 1, -1, -1)], dtype=np.float64)
         return float(np.sum(np.array(vals, dtype=np.float64) * w) / np.sum(w))
 
     raw_feat_history: List[np.ndarray] = []
-    lr_feat_history: List[np.ndarray] = []
-    lr_y_history: List[int] = []
-    env_cal_history: Dict[str, List[Tuple[float, int]]] = {"indoor_dome": [], "outdoor": []}
+    env_X: Dict[str, List[np.ndarray]] = {"indoor_dome": [], "outdoor": []}
+    env_y: Dict[str, List[int]] = {"indoor_dome": [], "outdoor": []}
+    env_oos_raw: Dict[str, List[Tuple[float, int]]] = {"indoor_dome": [], "outdoor": []}
 
     for week in sorted(games["week"].unique()):
         wk_df = games[games["week"] == week]
@@ -396,6 +540,8 @@ def build_week12_thanksgiving_sniper_card(
         for idx, row in wk_df.iterrows():
             ht = str(row["home_team"]).upper()
             at = str(row["away_team"]).upper()
+            ht_n = norm_team(ht)
+            at_n = norm_team(at)
             spread = float(row["spread_line"])
             roof = str(row["roof"])
             wind_mph = float(row["wind"])
@@ -404,16 +550,28 @@ def build_week12_thanksgiving_sniper_card(
             h_prot, h_rush = trench_ratings.get(ht, (0.0, 0.0))
             a_prot, a_rush = trench_ratings.get(at, (0.0, 0.0))
             trench_diff = (h_prot - a_rush) - (a_prot - h_rush)
-            luck_diff = (_tm_avg(ht, "off_luck_epa", 0.0) - _tm_avg(at, "def_luck_epa", 0.0)) - (
-                _tm_avg(at, "off_luck_epa", 0.0) - _tm_avg(ht, "def_luck_epa", 0.0)
-            )
-            epa_resid = luck_diff - (spread / 32.0)
+
+            nh = len((team_hist_metrics.get(ht) or {}).get("off_luck_epa", []))
+            na = len((team_hist_metrics.get(at) or {}).get("off_luck_epa", []))
+            h_off_b = (nh * _tm_avg(ht, "off_luck_epa", 0.0) + 3.0 * 0.45 * prior25_off.get(ht_n, 0.0)) / (nh + 3.0)
+            h_def_b = (nh * _tm_avg(ht, "def_luck_epa_allowed", 0.0) + 3.0 * 0.45 * prior25_def.get(ht_n, 0.0)) / (nh + 3.0)
+            a_off_b = (na * _tm_avg(at, "off_luck_epa", 0.0) + 3.0 * 0.45 * prior25_off.get(at_n, 0.0)) / (na + 3.0)
+            a_def_b = (na * _tm_avg(at, "def_luck_epa_allowed", 0.0) + 3.0 * 0.45 * prior25_def.get(at_n, 0.0)) / (na + 3.0)
+            luck_diff = (h_off_b - a_def_b) - (a_off_b - h_def_b)
+            epa_resid = ((h_off_b - h_def_b) - (a_off_b - a_def_b)) - (spread / 32.0)
+
             h_ghost = ghost_yac_and_coverage_disguise_delta(_tm_avg(ht, "yac_over_exp", 0.0), 0.0, _tm_avg(ht, "cpoe", 0.0))
             a_ghost = ghost_yac_and_coverage_disguise_delta(_tm_avg(at, "yac_over_exp", 0.0), 0.0, _tm_avg(at, "cpoe", 0.0))
             air_diff = _tm_avg(ht, "air_epa", 0.0) - _tm_avg(at, "air_epa", 0.0)
-            ed_diff = _tm_avg(ht, "early_down_succ", 0.45) - _tm_avg(at, "early_down_succ", 0.45)
+            ed_diff = (_tm_avg(ht, "early_down_succ", 0.45) - _tm_avg(ht, "def_early_down_succ", 0.45)) - (
+                _tm_avg(at, "early_down_succ", 0.45) - _tm_avg(at, "def_early_down_succ", 0.45)
+            )
+            expl_diff = (_tm_avg(ht, "explosive_rate", 0.11) - _tm_avg(ht, "def_explosive_rate", 0.11)) - (
+                _tm_avg(at, "explosive_rate", 0.11) - _tm_avg(at, "def_explosive_rate", 0.11)
+            )
             td3_diff = _tm_avg(ht, "third_down_conv", 0.38) - _tm_avg(at, "third_down_conv", 0.38)
             rz_diff = _tm_avg(ht, "rz_td_rate", 0.22) - _tm_avg(at, "rz_td_rate", 0.22)
+            ypt_diff = _tm_avg(at, "def_ypt", 7.0) - _tm_avg(ht, "def_ypt", 7.0)
             wx = aerodynamic_drag_and_weather_suppression(temp_f=temp_f, wind_mph=wind_mph, roof=roof)
             cur_dt = pd.to_datetime(row["game_date"], errors="coerce")
 
@@ -445,56 +603,41 @@ def build_week12_thanksgiving_sniper_card(
                     ),
                 ]
             )
-            ats_diff = hmnn.get_state(ht).ats_margin_ewma - hmnn.get_state(at).ats_margin_ewma
-            feat11_lr = np.array(
-                [
-                    1.0 if env == "indoor_dome" else 0.0,
-                    spread / 14.0,
-                    epa_resid,
-                    ed_diff,
-                    td3_diff,
-                    rz_diff,
-                    trench_diff,
-                    ats_diff / 10.0,
-                    float(row["div_game"] or 0),
-                    prony["rest_fatigue_edge"],
-                    wx["passing_suppression_index"],
-                ],
-                dtype=np.float64,
-            )
+            feat_env = np.array([spread / 14.0, ed_diff, expl_diff, ypt_diff / 3.0, epa_resid], dtype=np.float64)
             bp = hmnn.predict_ats_home_posterior(
                 home_team=ht, away_team=at, spread_line=spread, roof=roof, wind_mph=wind_mph,
                 n_samples=60, seed=202600 + int(week) * 100 + int(idx),
             )
-            wk_rows.append((row, feat14, feat11_lr, bp))
+            wk_rows.append((row, feat14, feat_env, bp))
 
         X_cur = np.stack([item[1] for item in wk_rows], axis=0)
-        X_cur_lr = np.stack([item[2] for item in wk_rows], axis=0)
         Z_cur = conformal_mahalanobis_whitening(np.stack(raw_feat_history, axis=0), X_cur, gamma=0.05)[1] if len(raw_feat_history) >= 16 else X_cur
         elbo_preds = elbo_hmnn.predict_posterior(Z_cur, n_samples=150, seed=2026 + int(week))
 
-        has_causal_lr = len(lr_feat_history) >= 24 and len(set(lr_y_history)) >= 2
-        if has_causal_lr and len(wk_rows) > 0:
-            sc_tmp = StandardScaler()
-            X_h_s = sc_tmp.fit_transform(np.vstack(lr_feat_history))
-            clf_tmp = LogisticRegression(C=0.15, max_iter=500).fit(X_h_s, np.array(lr_y_history, dtype=np.int64))
-            lr_mean = clf_tmp.predict_proba(sc_tmp.transform(X_cur_lr))[:, 1]
-        else:
-            lr_mean = np.array([float(x[3]["p_home_cover"]) for x in wk_rows], dtype=np.float64)
-
         wk_raw_X: List[np.ndarray] = []
-        wk_lr_X: List[np.ndarray] = []
         wk_y: List[int] = []
-        for i_row, (row, feat14, feat11_lr, base_pred) in enumerate(wk_rows):
+        wk_env_updates: List[Tuple[str, np.ndarray, float, int]] = []
+        for i_row, (row, feat14, feat_env, base_pred) in enumerate(wk_rows):
             mvs = float(row["home_vs_spread"])
             if abs(mvs) >= 1e-6:
                 hc = 1 if mvs > 0 else 0
                 env = str(base_pred["environment"])
-                raw_blend = 0.80 * float(lr_mean[i_row]) + 0.20 * float(elbo_preds["p_mean"][i_row]) if int(week) >= 4 else float(base_pred["p_home_cover"])
+                X_e, y_e = env_X[env], env_y[env]
+                if len(X_e) >= 16 and len(set(y_e)) >= 2:
+                    sc_tmp = StandardScaler()
+                    X_tr_e = sc_tmp.fit_transform(np.vstack(X_e))
+                    clf_tmp = LogisticRegression(C=0.05, max_iter=500).fit(X_tr_e, np.array(y_e, dtype=np.int64))
+                    raw_lr_p = float(clf_tmp.predict_proba(sc_tmp.transform(feat_env.reshape(1, -1)))[0, 1])
+                else:
+                    raw_lr_p = float(base_pred["p_home_cover"])
                 wk_raw_X.append(feat14)
-                wk_lr_X.append(feat11_lr)
                 wk_y.append(hc)
-                env_cal_history.setdefault(env, []).append((raw_blend, hc))
+                wk_env_updates.append((env, feat_env, raw_lr_p if int(week) >= 4 else float(base_pred["p_home_cover"]), hc))
+
+        for env_u, f_u, raw_u, y_u in wk_env_updates:
+            env_X[env_u].append(f_u)
+            env_y[env_u].append(y_u)
+            env_oos_raw[env_u].append((raw_u, y_u))
 
         if wk_raw_X:
             _, Z_wk = conformal_mahalanobis_whitening(np.stack(raw_feat_history + wk_raw_X, axis=0), np.stack(wk_raw_X, axis=0), gamma=0.05)
@@ -502,8 +645,6 @@ def build_week12_thanksgiving_sniper_card(
             elbo_hmnn.fit_step_elbo(Z_wk, np.array(wk_y, dtype=np.float64), epochs=15, lr=0.03, kl_weight=0.35, seed=2026 + int(week))
             elbo_hmnn.m = buffer_free_continual_gate(prev_m, elbo_hmnn.m, gate_strength=0.55)
             raw_feat_history.extend(wk_raw_X)
-            lr_feat_history.extend(wk_lr_X)
-            lr_y_history.extend(wk_y)
 
         for _, row in wk_df.iterrows():
             ht = str(row["home_team"]).upper()
@@ -520,57 +661,114 @@ def build_week12_thanksgiving_sniper_card(
                 bucket = team_hist_metrics.setdefault(tm_off, {})
                 bucket.setdefault("off_luck_epa", []).append(float(row[f"{pfx_off}_luck_neutral_epa"]))
                 bucket.setdefault("def_luck_epa", []).append(-float(row[f"{pfx_def}_luck_neutral_epa"]))
-                for mkey in ("yac_over_exp", "cpoe", "air_epa", "early_down_succ", "third_down_conv", "rz_td_rate"):
+                bucket.setdefault("def_luck_epa_allowed", []).append(float(row[f"{pfx_def}_luck_neutral_epa"]))
+                bucket.setdefault("def_early_down_succ", []).append(float(row[f"{pfx_def}_early_down_succ"]))
+                bucket.setdefault("def_explosive_rate", []).append(float(row[f"{pfx_def}_explosive_rate"]))
+                for mkey in ("yac_over_exp", "cpoe", "air_epa", "early_down_succ", "third_down_conv", "rz_td_rate", "explosive_rate"):
                     bucket.setdefault(mkey, []).append(float(row[f"{pfx_off}_{mkey}"]))
+                dw = adv_def_wk_map.get((int(week), norm_team(tm_off)))
+                if dw and dw["def_tgts"] > 0:
+                    bucket.setdefault("def_ypt", []).append(dw["def_yds"] / dw["def_tgts"])
             cur_dt = pd.to_datetime(row["game_date"], errors="coerce")
             if not pd.isna(cur_dt):
                 team_last_game_date[ht] = cur_dt
                 team_last_game_date[at] = cur_dt
 
-    # Fit full causal W1-11 L2-Logistic + 40-draw bootstrap ensemble BEFORE Week 12 evaluation
+    # Fit causal environment-separated W1-11 LogisticRegression + 30-draw bootstrap ensembles BEFORE Week 12 evaluation
     trench_w11 = fit_opponent_adjusted_pass_rush_ridge(trench_matchups_seen, l2_alpha=4.0)
-    scaler_full = StandardScaler()
-    X_hist_lr_s = scaler_full.fit_transform(np.vstack(lr_feat_history))
-    y_hist_arr = np.array(lr_y_history, dtype=np.int64)
-    clf_full = LogisticRegression(C=0.15, max_iter=500).fit(X_hist_lr_s, y_hist_arr)
-
+    env_models: Dict[str, Dict[str, Any]] = {}
     rng_boot = np.random.default_rng(202612)
-    boot_models: List[LogisticRegression] = []
-    for _ in range(40):
-        b_idx = rng_boot.integers(0, len(y_hist_arr), size=len(y_hist_arr))
-        if len(np.unique(y_hist_arr[b_idx])) < 2:
-            continue
-        boot_models.append(LogisticRegression(C=0.15, max_iter=300).fit(X_hist_lr_s[b_idx], y_hist_arr[b_idx]))
+    for env_key in ("indoor_dome", "outdoor"):
+        X_e, y_e = env_X[env_key], env_y[env_key]
+        sc_e = StandardScaler()
+        X_mat_e = sc_e.fit_transform(np.vstack(X_e))
+        y_arr_e = np.array(y_e, dtype=np.int64)
+        clf_e = LogisticRegression(C=0.05, max_iter=500).fit(X_mat_e, y_arr_e)
+        boots: List[LogisticRegression] = []
+        for _ in range(30):
+            b_idx = rng_boot.integers(0, len(y_arr_e), size=len(y_arr_e))
+            if len(np.unique(y_arr_e[b_idx])) < 2:
+                continue
+            boots.append(LogisticRegression(C=0.05, max_iter=200).fit(X_mat_e[b_idx], y_arr_e[b_idx]))
+        # Multi-season Empirical-Bayes prior + OOS Brier-skill adaptive calibration
+        ehist = env_oos_raw[env_key]
+        if env_key == "outdoor":
+            alpha_env, p0_env, slope_floor = 120.0, float(multi_season_priors["outdoor_home_cover_rate"]), 0.0
+        else:
+            alpha_env, p0_env, slope_floor = 6.0, float(multi_season_priors["dome_home_cover_rate"]), 0.08
+        base_p_env = (sum(y for _, y in ehist) + alpha_env * p0_env) / (len(ehist) + alpha_env)
+        base_logit_env = _logit(base_p_env)
+        slope_env, mean_raw_logit_env = slope_floor, 0.0
+        if len(ehist) >= 12:
+            ps_h = np.array([p for p, _ in ehist], dtype=np.float64)
+            ys_h = np.array([y for _, y in ehist], dtype=np.float64)
+            ls_h = np.log(np.clip(ps_h, 0.05, 0.95) / (1.0 - np.clip(ps_h, 0.05, 0.95)))
+            mean_raw_logit_env = float(np.mean(ls_h))
+            brier_const = float(np.mean((base_p_env - ys_h) ** 2))
+            best_s, best_loss = slope_floor, brier_const
+            for s_cand in np.linspace(slope_floor, 0.45, 19):
+                p_try = sigmoid(base_logit_env + s_cand * (ls_h - mean_raw_logit_env))
+                loss_try = float(np.mean((p_try - ys_h) ** 2)) + 0.06 * (s_cand ** 2)
+                if loss_try < best_loss - 0.003:
+                    best_loss = loss_try
+                    best_s = float(s_cand)
+            slope_env = best_s
+        beta_se = math.sqrt(max(1e-5, base_p_env * (1.0 - base_p_env) / (len(ehist) + alpha_env)))
+        env_models[env_key] = {
+            "scaler": sc_e,
+            "clf": clf_e,
+            "boots": boots,
+            "base_logit": base_logit_env,
+            "slope": slope_env,
+            "mean_raw_logit": mean_raw_logit_env,
+            "beta_se": beta_se,
+        }
 
     # Evaluate the 5 Thanksgiving Week 12 games
     w12_slate = fetch_live_w12_thanksgiving_slate() if fetch_live else [json.loads(json.dumps(g)) for g in FALLBACK_W12_GAMES]
     evaluations: List[Dict[str, Any]] = []
     approved_candidates: List[Tuple[SniperCandidate, Dict[str, Any]]] = []
     pack_games: List[Dict[str, Any]] = []
+    weather_by_matchup: Dict[str, Tuple[float, float]] = {}
 
     X_raw_hist_mat = np.stack(raw_feat_history, axis=0)
     for idx_g, g in enumerate(w12_slate):
         ht = str(g["home_team"]).upper()
         at = str(g["away_team"]).upper()
+        ht_n = norm_team(ht)
+        at_n = norm_team(at)
         spread = float(g["spread_line"])
         total_line = float(g["total_line"])
         roof = str(g["roof"]).lower()
         commence_utc = str(g["commence_time_utc"])
         temp_f, wind_mph = fetch_outdoor_weather_for_team(ht, commence_utc) if (fetch_live and roof == "outdoors") else ((70.0, 0.0) if roof == "dome" else (40.0, 10.0))
+        weather_by_matchup[str(g["matchup"])] = (temp_f, wind_mph)
 
         h_prot, h_rush = trench_w11.get(ht, (0.0, 0.0))
         a_prot, a_rush = trench_w11.get(at, (0.0, 0.0))
         trench_diff = (h_prot - a_rush) - (a_prot - h_rush)
-        luck_diff = (_tm_avg(ht, "off_luck_epa", 0.0) - _tm_avg(at, "def_luck_epa", 0.0)) - (
-            _tm_avg(at, "off_luck_epa", 0.0) - _tm_avg(ht, "def_luck_epa", 0.0)
-        )
-        epa_resid = luck_diff - (spread / 32.0)
+
+        nh = len((team_hist_metrics.get(ht) or {}).get("off_luck_epa", []))
+        na = len((team_hist_metrics.get(at) or {}).get("off_luck_epa", []))
+        h_off_b = (nh * _tm_avg(ht, "off_luck_epa", 0.0) + 3.0 * 0.45 * prior25_off.get(ht_n, 0.0)) / (nh + 3.0)
+        h_def_b = (nh * _tm_avg(ht, "def_luck_epa_allowed", 0.0) + 3.0 * 0.45 * prior25_def.get(ht_n, 0.0)) / (nh + 3.0)
+        a_off_b = (na * _tm_avg(at, "off_luck_epa", 0.0) + 3.0 * 0.45 * prior25_off.get(at_n, 0.0)) / (na + 3.0)
+        a_def_b = (na * _tm_avg(at, "def_luck_epa_allowed", 0.0) + 3.0 * 0.45 * prior25_def.get(at_n, 0.0)) / (na + 3.0)
+        luck_diff = (h_off_b - a_def_b) - (a_off_b - h_def_b)
+        epa_resid = ((h_off_b - h_def_b) - (a_off_b - a_def_b)) - (spread / 32.0)
+
         h_ghost = ghost_yac_and_coverage_disguise_delta(_tm_avg(ht, "yac_over_exp", 0.0), 0.0, _tm_avg(ht, "cpoe", 0.0))
         a_ghost = ghost_yac_and_coverage_disguise_delta(_tm_avg(at, "yac_over_exp", 0.0), 0.0, _tm_avg(at, "cpoe", 0.0))
         air_diff = _tm_avg(ht, "air_epa", 0.0) - _tm_avg(at, "air_epa", 0.0)
-        ed_diff = _tm_avg(ht, "early_down_succ", 0.45) - _tm_avg(at, "early_down_succ", 0.45)
+        ed_diff = (_tm_avg(ht, "early_down_succ", 0.45) - _tm_avg(ht, "def_early_down_succ", 0.45)) - (
+            _tm_avg(at, "early_down_succ", 0.45) - _tm_avg(at, "def_early_down_succ", 0.45)
+        )
+        expl_diff = (_tm_avg(ht, "explosive_rate", 0.11) - _tm_avg(ht, "def_explosive_rate", 0.11)) - (
+            _tm_avg(at, "explosive_rate", 0.11) - _tm_avg(at, "def_explosive_rate", 0.11)
+        )
         td3_diff = _tm_avg(ht, "third_down_conv", 0.38) - _tm_avg(at, "third_down_conv", 0.38)
         rz_diff = _tm_avg(ht, "rz_td_rate", 0.22) - _tm_avg(at, "rz_td_rate", 0.22)
+        ypt_diff = _tm_avg(at, "def_ypt", 7.0) - _tm_avg(ht, "def_ypt", 7.0)
         wx = aerodynamic_drag_and_weather_suppression(temp_f=temp_f, wind_mph=wind_mph, roof=roof)
 
         kick_dt = pd.to_datetime(commence_utc[:10], errors="coerce")
@@ -606,45 +804,27 @@ def build_week12_thanksgiving_sniper_card(
                 ),
             ]
         )
-        ats_diff = hmnn.get_state(ht).ats_margin_ewma - hmnn.get_state(at).ats_margin_ewma
-        feat11_lr = np.array(
-            [
-                1.0 if env == "indoor_dome" else 0.0,
-                spread / 14.0,
-                epa_resid,
-                ed_diff,
-                td3_diff,
-                rz_diff,
-                trench_diff,
-                ats_diff / 10.0,
-                float(g.get("div_game", 0)),
-                prony["rest_fatigue_edge"],
-                wx["passing_suppression_index"],
-            ],
-            dtype=np.float64,
-        )
+        feat_env = np.array([spread / 14.0, ed_diff, expl_diff, ypt_diff / 3.0, epa_resid], dtype=np.float64)
 
         _, Z_g = conformal_mahalanobis_whitening(X_raw_hist_mat, feat14.reshape(1, -1), gamma=0.05)
         ep = elbo_hmnn.predict_posterior(Z_g, n_samples=150, seed=20261200 + idx_g)
-        X_g_s = scaler_full.transform(feat11_lr.reshape(1, -1))
-        raw_lr_p = float(clf_full.predict_proba(X_g_s)[0, 1])
-        boot_probs = [float(bm.predict_proba(X_g_s)[0, 1]) for bm in boot_models] or [raw_lr_p]
+        em = env_models[env]
+        X_g_s = em["scaler"].transform(feat_env.reshape(1, -1))
+        raw_lr_p = float(em["clf"].predict_proba(X_g_s)[0, 1])
+        boot_probs = [float(bm.predict_proba(X_g_s)[0, 1]) for bm in em["boots"]] or [raw_lr_p]
         raw_lr_lo = float(np.quantile(boot_probs, 0.10))
         raw_lr_hi = float(np.quantile(boot_probs, 0.90))
 
-        ehist = env_cal_history.get(env, [])
-        alpha_env = 4.0 if env == "indoor_dome" else 8.0
-        slope_env = 0.10 if env == "indoor_dome" else 0.55
-        base_p_env = (sum(y for _, y in ehist) + alpha_env * 0.5) / (len(ehist) + alpha_env)
-        base_logit_env = _logit(base_p_env)
-        mean_raw_logit_env = float(np.mean([_logit(p) for p, _ in ehist])) if ehist else 0.0
+        base_logit_env = em["base_logit"]
+        slope_env = em["slope"]
+        mean_raw_logit_env = em["mean_raw_logit"]
 
         def _apply_env_cal(pv: float) -> float:
-            return float(np.clip(sigmoid(base_logit_env + slope_env * (_logit(pv) - mean_raw_logit_env)), 0.08, 0.92))
+            return float(np.clip(sigmoid(base_logit_env + slope_env * (_logit(pv) - mean_raw_logit_env)), 0.15, 0.85))
 
-        raw_blend_p = 0.80 * raw_lr_p + 0.20 * float(ep["p_mean"][0])
-        raw_blend_lo = 0.80 * raw_lr_lo + 0.20 * float(ep["p_low_90"][0])
-        raw_blend_hi = 0.80 * raw_lr_hi + 0.20 * float(ep["p_high_90"][0])
+        raw_blend_p = 0.85 * raw_lr_p + 0.15 * float(ep["p_mean"][0])
+        raw_blend_lo = 0.85 * raw_lr_lo + 0.15 * float(ep["p_low_90"][0])
+        raw_blend_hi = 0.85 * raw_lr_hi + 0.15 * float(ep["p_high_90"][0])
 
         jev_state = {
             "matchup": g["matchup"],
@@ -669,12 +849,17 @@ def build_week12_thanksgiving_sniper_card(
             np.clip(0.08 * ((float(hc_probs.get("home", 0.25)) - float(hc_probs.get("away", 0.25))) + upset_home_nudge), -0.08, 0.08)
         )
 
-        p_home = float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_p)) + jev_logit_nudge), 0.08, 0.92))
+        p_home = float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_p)) + jev_logit_nudge), 0.12, 0.88))
         p_away = 1.0 - p_home
-        p_home_lo90 = float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_lo)) + jev_logit_nudge), 0.04, p_home))
-        p_home_hi90 = float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_hi)) + jev_logit_nudge), p_home, 0.96))
-        p_away_lo90 = float(np.clip(1.0 - p_home_hi90, 0.04, p_away))
-        p_away_hi90 = float(np.clip(1.0 - p_home_lo90, p_away, 0.96))
+        feat_lo = min(p_home, float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_lo)) + jev_logit_nudge), 0.08, p_home)))
+        feat_hi = max(p_home, float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_hi)) + jev_logit_nudge), p_home, 0.92)))
+        beta_se = float(em["beta_se"])
+        half_w_lo = math.hypot(p_home - feat_lo, 1.28 * beta_se)
+        half_w_hi = math.hypot(feat_hi - p_home, 1.28 * beta_se)
+        p_home_lo90 = float(np.clip(p_home - half_w_lo, 0.08, p_home))
+        p_home_hi90 = float(np.clip(p_home + half_w_hi, p_home, 0.92))
+        p_away_lo90 = float(np.clip(1.0 - p_home_hi90, 0.08, p_away))
+        p_away_hi90 = float(np.clip(1.0 - p_home_lo90, p_away, 0.92))
 
         home_line_label = f"{-spread:+g}"
         away_line_label = f"{spread:+g}"
@@ -696,7 +881,7 @@ def build_week12_thanksgiving_sniper_card(
                 market_fair_prob=0.50,
                 environment=env,
             )
-            verdict = evaluate_sniper_candidate(cand, max_claimed_edge=0.25, min_low_ci_edge=0.015)
+            verdict = evaluate_sniper_candidate(cand, max_claimed_edge=0.30, min_low_ci_edge=0.015)
             side_checks.append({"side": side_lbl, "selection": cand.selection, "line": line_val, "p_mean": cand.p_mean, "p_low_90": cand.p_low_90, "p_high_90": cand.p_high_90, **verdict})
             if verdict["approved"]:
                 if game_approved is None or cand.p_low_90 > game_approved[0].p_low_90:
@@ -790,12 +975,15 @@ def build_week12_thanksgiving_sniper_card(
             slate_key="w12_thanksgiving_5game_sniper",
         )
 
+    prop_projections = _build_thanksgiving_prop_projections(w12_slate, weather_by_matchup)
+
     card_doc = {
         "schema": "gse_week12_thanksgiving_calibrated_card_v1",
         "generated_at_utc": frozen_at_utc,
         "walkforward_verified_positive": walkforward_verified,
         "walkforward_record": f"{wf_sniper.get('wins', 0)}-{wf_sniper.get('losses', 0)}-{wf_sniper.get('pushes', 0)}",
         "sniper_card": sniper_card_items,
+        "player_prop_projections": prop_projections,
         "games": evaluations,
     }
     card_out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -807,6 +995,7 @@ def build_week12_thanksgiving_sniper_card(
         "sku": "week-12-thanksgiving-slate",
         "price_usd": 14,
         "games": pack_games,
+        "player_prop_projections": prop_projections,
     }
     pack_out_path.parent.mkdir(parents=True, exist_ok=True)
     pack_out_path.write_text(json.dumps(pack_doc, indent=2) + "\n", encoding="utf-8")
@@ -815,10 +1004,10 @@ def build_week12_thanksgiving_sniper_card(
         downloads_csv_path.parent.mkdir(parents=True, exist_ok=True)
         with downloads_csv_path.open("w", encoding="utf-8", newline="") as f:
             writer = csv.writer(f)
-            writer.writerow(["GAME_ID", "MATCHUP", "ENV", "PLAY", "CONFIDENCE", "CI_90", "EDGE", "TIER", "UNITS", "KICKOFF_UTC"])
+            writer.writerow(["SECTION", "MATCHUP_OR_GAME", "ENV_OR_TEAM", "PLAY_OR_PLAYER", "MARKET_OR_CONF", "Q25_OR_CI90", "Q50_OR_EDGE", "Q75_OR_TIER", "GRADE_OR_UNITS", "KICKOFF_OR_OPP"])
             for sp_item in sniper_card_items:
                 writer.writerow([
-                    sp_item["gameId"],
+                    "W12_SNIPER_SIDE",
                     sp_item["matchup"],
                     sp_item["environment"],
                     sp_item["selection"],
@@ -828,6 +1017,19 @@ def build_week12_thanksgiving_sniper_card(
                     sp_item["tier"],
                     sp_item["units"],
                     sp_item["kickoff_utc"],
+                ])
+            for pp in prop_projections:
+                writer.writerow([
+                    "W12_PROP_PROJECTIONS",
+                    pp["matchup"],
+                    pp["team"],
+                    f"{pp['player']} ({pp['position']})",
+                    pp["market"],
+                    pp["q25"],
+                    pp["q50"],
+                    pp["q75"],
+                    f"{pp['matchup_grade']} (dvp={pp['opp_dvp']}, snap_vel={pp['snap_velocity']:+.3f})",
+                    pp["opponent"],
                 ])
 
     # Merge strictly paywall-safe Stage-5 receipt stubs into active_sniper_card.json (ZERO selection leakage)

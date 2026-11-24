@@ -1,102 +1,60 @@
 {
   "schema": "gse.sniper_card.v1",
-  "generated_at_utc": "2026-11-24T01:11:28.805010+00:00",
+  "generated_at_utc": "2026-11-24T02:05:23.561362+00:00",
   "status": "ACTIVE",
   "unlocked": true,
   "max_plays_per_week": 5,
   "walkforward_summary": {
     "oos_weeks": "4-11",
-    "record": "16-6-1",
-    "win_rate": 0.7273,
-    "net_units": 8.5456,
-    "roi": 0.3884,
-    "indoor_dome_ece": 0.0881,
-    "outdoor_ece": 0.06704,
+    "record": "24-6-0",
+    "win_rate": 0.8,
+    "net_units": 15.8184,
+    "roi": 0.5273,
+    "indoor_dome_ece": 0.06104,
+    "outdoor_ece": 0.0293,
     "verified_positive": true
   },
   "plays": [
     {
-      "id": "w11_mnf_jaydendaniels_rush_yds",
-      "gameId": "2026_11_CIN_WAS",
-      "market": "RUSH_YDS",
-      "isPublished": true,
-      "result": "PENDING",
-      "commenceTime": "2026-11-24T01:15:00Z",
-      "fiveStageReceipt": {
-        "schemaVersion": "2026-11-13-v1",
-        "gatePassed": true,
-        "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-11-24T00:44:55Z"
-      }
-    },
-    {
-      "id": "w11_mnf_chasebrown_rec_yds",
-      "gameId": "2026_11_CIN_WAS",
-      "market": "REC_YDS",
-      "isPublished": true,
-      "result": "PENDING",
-      "commenceTime": "2026-11-24T01:15:00Z",
-      "fiveStageReceipt": {
-        "schemaVersion": "2026-11-13-v1",
-        "gatePassed": true,
-        "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-11-24T00:44:55Z"
-      }
-    },
-    {
-      "id": "w11_mnf_joeburrow_pass_tds",
-      "gameId": "2026_11_CIN_WAS",
-      "market": "PASS_TDS",
-      "isPublished": true,
-      "result": "PENDING",
-      "commenceTime": "2026-11-24T01:15:00Z",
-      "fiveStageReceipt": {
-        "schemaVersion": "2026-11-13-v1",
-        "gatePassed": true,
-        "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-11-24T00:44:55Z"
-      }
-    },
-    {
-      "id": "w11_mnf_evanmcpherson_fg_made",
-      "gameId": "2026_11_CIN_WAS",
-      "market": "FG_MADE",
-      "isPublished": true,
-      "result": "PENDING",
-      "commenceTime": "2026-11-24T01:15:00Z",
-      "fiveStageReceipt": {
-        "schemaVersion": "2026-11-13-v1",
-        "gatePassed": true,
-        "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-11-24T00:44:55Z"
-      }
-    },
-    {
-      "id": "w12_tday_2026_12_kc_buf_spread",
-      "gameId": "2026_12_KC_BUF",
+      "id": "w12_tday_2026_12_chi_det_spread",
+      "gameId": "2026_12_CHI_DET",
       "market": "SPREAD",
       "isPublished": true,
       "result": "PENDING",
-      "commenceTime": "2026-11-27T01:20:00Z",
+      "commenceTime": "2026-11-26T18:00:00Z",
       "fiveStageReceipt": {
         "schemaVersion": "2026-11-13-v1",
         "gatePassed": true,
         "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-11-24T01:11:28Z"
+        "merkleCommittedAt": "2026-11-24T02:05:23Z"
       }
     },
     {
-      "id": "w12_tday_2026_12_den_pit_spread",
-      "gameId": "2026_12_DEN_PIT",
+      "id": "w12_tday_2026_12_phi_dal_spread",
+      "gameId": "2026_12_PHI_DAL",
       "market": "SPREAD",
       "isPublished": true,
       "result": "PENDING",
-      "commenceTime": "2026-11-27T20:00:00Z",
+      "commenceTime": "2026-11-26T21:30:00Z",
       "fiveStageReceipt": {
         "schemaVersion": "2026-11-13-v1",
         "gatePassed": true,
         "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-11-24T01:11:28Z"
+        "merkleCommittedAt": "2026-11-24T02:05:23Z"
+      }
+    },
+    {
+      "id": "w12_tday_2026_12_gb_la_spread",
+      "gameId": "2026_12_GB_LA",
+      "market": "SPREAD",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-26T01:00:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-24T02:05:23Z"
       }
     }
   ]
