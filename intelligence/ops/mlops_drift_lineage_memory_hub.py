@@ -273,6 +273,30 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Across 7 NFL seasons (2020-2026, n=1,759), spraying 100% of games bleeds -30u to -129u after vig. With 0% book shrinkage, passing 82-94% of coin-flip games and betting only unanimous 6-7+ catalyst confluences flips ALL THREE markets positive: Totals 75-57 (56.82%, +8.47% ROI), ATS 2024-26 63-49 (56.25%, +7.38% ROI), and clean-odds ML 66-42 (61.11%, +1.81% ROI).",
         "confidence_impact": "ENFORCE_GAME_SNIPER_GATE",
     },
+    {
+        "lesson_id": "MEM-11",
+        "type": "LIVE_IN_GAME_ALPHA",
+        "domain": "live_sticky_prior_lag",
+        "condition": "elapsed_frac >= 0.25 and wr1_obs_pace <= 0.45 * pregame_mu",
+        "rule": "Live sportsbooks anchor remaining player/total projections too heavily to pregame priors (`obs + (1-f)*mu_pre`). When a WR1 (e.g., Ja'Marr Chase vs Douglas/Amos bracket, Stefon Diggs) is shadowed through Q1-Q3, BK-36 conjugate Bayesian updating cuts remaining expectation sharply -> high-EV LIVE UNDERS.",
+        "confidence_impact": "+2_LIVE_CATALYST",
+    },
+    {
+        "lesson_id": "MEM-12",
+        "type": "LIVE_IN_GAME_ALPHA",
+        "domain": "live_coverage_funnel_and_rb2_takeover",
+        "condition": "wr1_bracketed_or_rb1_stuffed_lt_2ypc",
+        "rule": "Offensive volume is conserved in-game: when WR1 is bracketed or RB1 is stuffed (Chase Brown 1.0 YPC), target/carry share immediately reallocates to unbracketed TE/Slot/RB2 (Gesicki, Antonio Williams, Okonkwo, Samaje Perine 4.6 YPC) BEFORE live sportsbooks raise secondary lines (BK-37).",
+        "confidence_impact": "+2_LIVE_CATALYST",
+    },
+    {
+        "lesson_id": "MEM-13",
+        "type": "LIVE_CORRELATION_STACK",
+        "domain": "rz_stall_clock_burn_stack",
+        "condition": "low_q1_and_rz_fgs_and_short_pass_long_drives",
+        "rule": "Books price (Game UNDER) vs (QB Completions OVER + TE/Slot Yards OVER) as negatively correlated, creating massive +EV combos (e.g., 15% implied / +625% MNF CIN@WSH Combo 2). In a 0-0 Q1 / RZ-stall / short-pass clock-burn script, long 10-play drives ending in FGs make UNDER + Kicker 2+ FG + QB Comp + TE Yards STRONGLY POSITIVELY CORRELATED (BK-38).",
+        "confidence_impact": "+3_CORRELATION_STACK",
+    },
 ]
 
 

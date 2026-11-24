@@ -416,6 +416,57 @@
       ],
       "oos_verdict": "KEPT_OVERDISPERSED_COUNTS",
       "oos_evidence": "2025-2026 OOS ablation (n=6,034 receptions, Fano=1.191): beat Poisson by -0.001002 Brier (0.158878 vs 0.159880) and -0.004340 LogLoss (0.485125 vs 0.489465); proved pass_tds/pass_int require predictive Fano>=1.0 due to epistemic Var(mu_hat)."
+    },
+    {
+      "id": "BK-36",
+      "name": "Live In-Game Conjugate Bayesian Regime Posterior vs Sticky-Prior Sportsbook Lag",
+      "source_book": "MNF CIN@WSH (2026-11-23) Forensic Live Audit + 124,509-play 2024-2026 Quarter-by-Quarter PBP",
+      "function": "bk36_live_ingame_sticky_prior_arb",
+      "wired_in": [
+        "intelligence/kernels/live_ingame_and_bdb2027_kernels_v8.py",
+        "intelligence/models/live_ingame_bayesian_sniper_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_LIVE_INGAME_CHAMPION",
+      "oos_evidence": "kappa calibrated strictly on 2024-2025 beat sticky-prior live book MAE on 8/8 (100%) 2026 W1-10 OOS player-prop snapshots (rush_yds Q3 k=0.62: -0.428 yds, 58.23% arb hit rate; HT Totals: -0.086 pts, 57.89% arb hit rate)."
+    },
+    {
+      "id": "BK-37",
+      "name": "Live In-Game Coverage-Funnel Spillover & RB2 Hot-Hand Volume Reallocation",
+      "source_book": "MNF CIN@WSH (2026-11-23) Forensic Live Audit (Gesicki/Antonio Williams/Okonkwo/Perine vs bracketed Chase/Diggs & stuffed Chase Brown 1.0 YPC)",
+      "function": "bk37_live_coverage_funnel_reallocation",
+      "wired_in": [
+        "intelligence/kernels/live_ingame_and_bdb2027_kernels_v8.py",
+        "intelligence/models/live_ingame_bayesian_sniper_engine.py"
+      ],
+      "oos_verdict": "KEPT_LIVE_INGAME_WIRED",
+      "oos_evidence": "Models in-game offensive conservation: WR1 bracket suppression flows to unbracketed TE/Slot and RB1 stuff (<2 YPC) shifts remaining carries to hot-hand RB2 before live lines adjust."
+    },
+    {
+      "id": "BK-38",
+      "name": "Red-Zone Stall + Short-Pass Clock-Burn Positive-Correlation Copula Stack Pricer",
+      "source_book": "MNF CIN@WSH (2026-11-23) +625% Combo 2 ($13.21 -> $95.76) + nflverse/nfl4th + 716-game 2024-2026 PBP Audit",
+      "function": "bk38_rz_stall_clock_burn_correlation",
+      "wired_in": [
+        "intelligence/kernels/live_ingame_and_bdb2027_kernels_v8.py",
+        "intelligence/models/live_ingame_bayesian_sniper_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_LIVE_STACK_BREAKTHROUGH",
+      "oos_evidence": "Across 716 real NFL games (2024-2026), Q1<=7 & HT FG>=2 games (n=211) hit UNDER close 60.66% (+12.62% lift over 48.04% base) and 3-way joint (UNDER + FG 2+ + Comp 20+) hit 45.50% vs 31.62% independent (1.44x lift); priced MNF Combo 2 at +212.84% true EV."
+    },
+    {
+      "id": "BK-39",
+      "name": "BDB 2023-2027 Spatial Physics (STRAIN Pass-Rush + Drive+ DB Suppression + Motion/Man Overlap + Missed-Tackle YAC)",
+      "source_book": "getstrained/bdb-strain + ahanjain97-prog/bdb2027-drive-plus + dgrifka/nfl_motion_coverage_overlap + mpchang/uncovering-missed-tackle-opportunities",
+      "function": "bk39_bdb2027_spatial_trench_coverage_physics",
+      "wired_in": [
+        "intelligence/kernels/live_ingame_and_bdb2027_kernels_v8.py",
+        "intelligence/models/live_ingame_bayesian_sniper_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_BDB2027_PHYSICS_WIRED",
+      "oos_evidence": "Encodes exact STRAIN (v_closing/d_to_qb), empirical BDB 2027 Drive+ (-0.16 yd sep & -8.5% comp% per +10 Drive+), pre-snap motion vs Man separation bonus, and tackle-opportunity broken-tackle YAC."
     }
   ]
 }

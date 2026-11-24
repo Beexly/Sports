@@ -31,6 +31,11 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from intelligence.kernels.live_ingame_and_bdb2027_kernels_v8 import (
+    bk36_live_ingame_sticky_prior_arb,
+    bk38_rz_stall_clock_burn_correlation,
+    bk39_bdb2027_spatial_trench_coverage_physics,
+)
 from intelligence.kernels.role_transition_and_conformal_kernels_v7 import (
     bk32_causal_role_transition_override,
     bk34_score_10_game_catalysts,
@@ -128,6 +133,59 @@ class GSEIntelligenceMCPServer:
                         "fano_ratio": {"type": "number", "default": 1.0},
                     },
                     "required": ["mu", "line"],
+                },
+            },
+            {
+                "name": "evaluate_bk36_live_sticky_prior_arb",
+                "description": "Compute BK-36 live in-game Bayesian regime posterior vs sticky-prior sportsbook lag.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "obs_val": {"type": "number"},
+                        "pregame_mu": {"type": "number"},
+                        "pregame_sigma": {"type": "number"},
+                        "elapsed_frac": {"type": "number"},
+                        "live_line": {"type": "number"},
+                        "prior_strength_kappa": {"type": "number", "default": 0.65},
+                    },
+                    "required": ["obs_val", "pregame_mu", "pregame_sigma", "elapsed_frac", "live_line"],
+                },
+            },
+            {
+                "name": "evaluate_bk38_rz_stall_stack",
+                "description": "Price BK-38 RZ-stall + short-pass clock-burn positive-correlation combo stack via regime copula.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "p_under": {"type": "number"},
+                        "p_kicker_fg": {"type": "number"},
+                        "p_qb_comp": {"type": "number"},
+                        "p_te_slot_yds": {"type": "number"},
+                        "book_combo_implied_prob": {"type": "number"},
+                        "q1_total_pts": {"type": "number"},
+                        "fgs_made_so_far": {"type": "integer"},
+                        "avg_plays_per_drive": {"type": "number", "default": 6.5},
+                        "avg_ypa": {"type": "number", "default": 7.2},
+                        "boost_multiplier": {"type": "number", "default": 1.0},
+                    },
+                    "required": ["p_under", "p_kicker_fg", "p_qb_comp", "p_te_slot_yds", "book_combo_implied_prob", "q1_total_pts", "fgs_made_so_far"],
+                },
+            },
+            {
+                "name": "evaluate_bk39_bdb2027_physics",
+                "description": "Compute BK-39 BDB 2023-2027 STRAIN pass-rush, Drive+ DB suppression, motion/man overlap, and missed-tackle YAC.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "defender_closing_velocities_yps": {"type": "array", "items": {"type": "number"}},
+                        "defender_distances_to_qb_yds": {"type": "array", "items": {"type": "number"}},
+                        "opp_cb_drive_plus": {"type": "number", "default": 100.0},
+                        "off_presnap_motion_rate": {"type": "number", "default": 0.50},
+                        "opp_man_coverage_rate": {"type": "number", "default": 0.28},
+                        "ballcarrier_broken_tackle_rate": {"type": "number", "default": 0.12},
+                        "opp_missed_tackle_rate": {"type": "number", "default": 0.10},
+                    },
+                    "required": ["defender_closing_velocities_yps", "defender_distances_to_qb_yds"],
                 },
             },
             {
@@ -252,6 +310,12 @@ class GSEIntelligenceMCPServer:
                 line=float(arguments["line"]),
                 fano_ratio=float(arguments.get("fano_ratio", 1.0)),
             )
+        elif name == "evaluate_bk36_live_sticky_prior_arb":
+            res = bk36_live_ingame_sticky_prior_arb(**arguments)
+        elif name == "evaluate_bk38_rz_stall_stack":
+            res = bk38_rz_stall_clock_burn_correlation(**arguments)
+        elif name == "evaluate_bk39_bdb2027_physics":
+            res = bk39_bdb2027_spatial_trench_coverage_physics(**arguments)
         elif name == "critique_with_mem0_memory":
             res = self.memory.critique_prop_candidate(dict(arguments.get("candidate", {})))
         elif name == "check_llm_router_health":
