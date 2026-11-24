@@ -326,3 +326,28 @@ def evaluate_context_steward_action(
         action = "continue"
         reason = "within_budget"
     return {"action": action, "reason": reason, "current_tokens": tok, "C": C, "H": H}
+
+
+def query_mind_with_agentfold_context(
+    query: str,
+    prior_steps: list[dict[str, Any]] | None = None,
+    fold_ranges: list[tuple[int, int, str]] | None = None,
+    top_k: int = 6,
+    db_dir: Path = DEFAULT_DB_DIR,
+    context_window: int = 128000,
+    max_output_tokens: int = 8192,
+) -> dict[str, Any]:
+    """Query LanceDB Mind with AgentFold range compression & DS-Bot context steward budget."""
+    from intelligence.features.wave_y_deep_source_rl_muon_and_factor_engine import fold_agent_step_history
+
+    folded = fold_agent_step_history(prior_steps or [], fold_ranges or [])
+    hits = query_mind_hybrid(query, top_k=top_k, db_dir=db_dir)
+    approx_tokens = (len(folded) + sum(len(str(h.get("snippet", ""))) for h in hits) + len(query)) // 4
+    thresholds = compute_context_steward_thresholds(context_window=context_window, max_output_tokens=max_output_tokens)
+    steward = evaluate_context_steward_action(current_tokens=approx_tokens, thresholds=thresholds)
+    return {
+        "query": query,
+        "folded_context": folded,
+        "hits": hits,
+        "steward": steward,
+    }

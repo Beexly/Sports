@@ -1,7 +1,7 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
   "generated_at_utc": "2026-11-23T23:51:35Z",
-  "total_equations": 10035,
+  "total_equations": 10043,
   "citable_verified_count": 2432,
   "computed_count": 5359,
   "inference_quarantined_count": 2172,
@@ -152319,7 +152319,79 @@
       "formula": "Vote(a) = sum_{c: ans(c)==a and not hedged(c)} conf(c)",
       "source": "aipoch/medical-research-skills + Alibaba-NLP/DeepResearch + NVIDIA-AI-Blueprints/deep-researcher-agent",
       "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-001",
+      "family": "F_WY_Karpathy_Muon_NorMuon",
+      "family_name": "Polar Express Orthogonalization, NorMuon Row Scaling & ResFormer VE Gate",
+      "name": "5-Step Odd Polynomial Orthogonalizer + Cautious Weight Decay",
+      "formula": "X_{k+1} = a_k X_k + X_k(b_k X_k^T X_k + c_k (X_k^T X_k)^2); v_out = v + 2*sig(g)*ve",
+      "source": "karpathy/autoresearch (train.py lines 83-87 & 297-354)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-002",
+      "family": "F_WY_Acme_MPO_CRR_ARS",
+      "family_name": "DeepMind Acme MPO Dual KL Policy, CRR Advantage Weights & ARS",
+      "name": "MPO E-Step Dual Minimization + Antithetic Random Search Update",
+      "formula": "min_{eta>0} eta*eps + eta*log(mean(exp(Q/eta))); dtheta = alpha/(k*std_R)*sum(delta*(R+ - R-))",
+      "source": "google-deepmind/acme (mpo/learning.py, crr/losses.py, ars/learning.py)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-003",
+      "family": "F_WY_Skywork_REINFORCE_PlusPlus",
+      "family_name": "Skywork REINFORCE++ Clipped Token-KL Policy Gradient",
+      "name": "Critic-Free Clipped Advantage Surrogate with Reference KL",
+      "formula": "A_i = norm(R_i - beta*(lp_new - lp_ref)); L = -mean(min(r*A, clip(r,1-eps,1+eps)*A))",
+      "source": "SkyworkAI/DeepResearchAgent (src/optimizer/reinforce_plus_plus_optimizer.py)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-004",
+      "family": "F_WY_RDAgent_IC_ICIR",
+      "family_name": "RD-Agent Cross-Sectional Factor IC, Spearman RankIC & ICIR",
+      "name": "Temporal Stability Information Coefficient Ratio",
+      "formula": "ICIR = mean_t(corr(X_t, y_t)) / std_t(corr(X_t, y_t))",
+      "source": "microsoft/RD-Agent (rdagent/app/benchmark/factor/)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-005",
+      "family": "F_WY_ParallelMuse_AgentFold_PPL",
+      "family_name": "Alibaba DeepResearch Entropy-Perplexity Trigger & AgentFold Range Compression",
+      "name": "Shannon Entropy Perplexity Branching & Step Folding",
+      "formula": "PPL_seg = exp(mean_{t in seg}(-sum_k p_{t,k} log p_{t,k})); branch iff PPL > tau",
+      "source": "Alibaba-NLP/DeepResearch (ParallelMuse & AgentFold)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-006",
+      "family": "F_WY_AgentR_Revision_Pair",
+      "family_name": "ByteDance Agent-R Divergence-Masked Contrastive Revision Pairs",
+      "name": "First-Error Prefix Masking + Revision Thought Loss Assignment",
+      "formula": "margin = V(good) - V(bad) > beta; mask(prefix)=False, loss(rev+recovery)=True",
+      "source": "ByteDance-Seed/Agent-R (path_collection.py)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-007",
+      "family": "F_WY_ARE_Causal_DAG_FreshQA",
+      "family_name": "Meta ARE Pre-Kickoff Causal Event DAG & NVIDIA FreshQA Volatility Audit",
+      "name": "Kickoff Frontier Causality & 4-Tier Temporal Volatility Accuracy",
+      "formula": "valid = all(ts(e) < kickoff_ts) AND all(ts(dep) <= ts(e)); Acc(fast|slow|static|false)",
+      "source": "facebookresearch/meta-agents-research-environments + NVIDIA-AI-Blueprints/deep-researcher-agent",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-008",
+      "family": "F_WY_Provenance_X_Beat_Memory",
+      "family_name": "Non-Simulated Learning Deltas, X TTL Engagement Decay & Trading Memory Bank",
+      "name": "Strict Simulation Exclusion & Time-Decayed Beat Signal Score",
+      "formula": "Score = (L + 2*RT + 3*BM + 1.5*QT + 1)*exp(-age_h/6); drop iff simulated or age>TTL",
+      "source": "darkzOGx/youtube-automation-agent + rohunvora/x-research-skill + SkyworkAI memory",
+      "production_allowed": true
     }
   ],
-  "matrix_sha256": "2ad94d4de2a11b8ec0b141721e4b7bda2cffc2efd46ca1fb11cd96e03b1ee729"
+  "matrix_sha256": "4f7d11ecc5d33bb8998a5e598ecaa3c5b89e2181875fe8ee882ab7449b286fc7"
 }

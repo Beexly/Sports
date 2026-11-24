@@ -3,6 +3,21 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24 (2026-11-24 CT -- Wave Y: Deep Source Muon/MPO/CRR/ARS/ICIR/Agent-R/FreshQA/ARE Live Wiring & 10-Season NFL Benchmark)
+
+- **What changed**:
+  - Created `intelligence/features/wave_y_deep_source_rl_muon_and_factor_engine.py` implementing 11 deep-source algorithms: Karpathy `train.py` Polar Express 5-step Newton-Schulz orthogonalizer + NorMuon cautious update + ResFormer VE gate + logit softcap (`15.0`); DeepMind Acme MPO E-step KL dual solver, CRR exponential/indicator advantage weighting, and ARS antithetic policy search; Skywork REINFORCE++ clipped token-KL surrogate; RD-Agent cross-sectional IC/RankIC/ICIR leaderboard; Alibaba ParallelMuse token-entropy PPL branching & AgentFold step-range compression; ByteDance Agent-R divergence-masked contrastive revision pairs; PaSa BFS citation selector.
+  - Created `intelligence/eval/wave_y_freshqa_are_sxs_and_beat_engine.py` implementing 7 modules: NVIDIA FreshQA 4-tier temporal volatility accuracy; Meta ARE causal pre-kickoff event DAG verifier; Paper-Orchestra multi-reviewer SxS aggregator; darkzOGx non-simulated median-baseline deltas; rohunvora TTL-decayed X beat signal ranker; Skywork `TradingDecisionMemoryBank`; Paper2Agent PDF extractability / OCR router.
+  - Wired live into existing GSE production modules: `intelligence/eval/ag_ui_protocol_emitter.py` (`sanitize_public_agui_text` stripping `<think>` blocks and BLOCKER AI meta/placeholder residue inside `sanitize_public_agui_state`) and `intelligence/corpus/lancedb_hybrid_mind_rag.py` (`query_mind_with_agentfold_context` uniting AgentFold step compression, LanceDB hybrid search, and DS-Bot steward thresholds).
+  - Executed `scripts/ops/run_wave_y_25_repos_deep_wiring_and_benchmarks.py`: evaluated live 10-season NFL factor IC/ICIR across 2,801 settled games, ran non-push OOS 2024-2026 ARS+MPO+Autoresearch benchmark, generated 12 Agent-R revision pairs from real graded feedback (`data/corpus/grading_feedback_records.jsonl`), harvested 98 Orchestra-Research `SKILL.md` skills (+5 aipoch categories), registered `EQ-WY-001`..`EQ-WY-008` (`total_equations=10,043`, synchronized `matrix_sha256`), and rebuilt additive LanceDB Mind (`20,241` docs).
+- **What was proven**:
+  - Real 10-season causal NFL ICIR (`n=2,801` settled): top spread factor `f7_short_week_diff` (`IC=-0.02193, ICIR=-2.054`), top total factor `f7_prev_ot_fatigue_diff` (`IC=-0.03949, ICIR=-1.443`). Strictly OOS (`2024-2026`, non-push `n=703` after `2016-2023` `n=2,077` ARS training): O/U Brier improved `0.25172 -> 0.25133` (`hit_rate=0.5192`, Karpathy gate=`keep`).
+  - All Wave K-Y + Stage 5 Gate pytest suites, JS/Python guardrails, `dspy-gse`, `semgrep`, and pure ASCII / zero user-path checks verified green (`0` failures).
+- **What was not**:
+  - `data/nflverse/pbp/repos_wave_x/`, `gdrive_wave_*`, `lancedb_mind/`, and `brain/mind.jsonl` stay untracked/untouched.
+- **Next role must do**:
+  - Keep `google-deepmind/lab` (`GPL-2.0`) strictly quarantined and maintain `matrix_sha256` synchronization across any future equation additions. ---
+
 ## 2026-11-24 (2026-11-24 CT -- Wave X: Deep Source Leverage Across 25 Research/RL/Autoresearch GitHub Repos + Additive 20,121-Doc LanceDB Mind)
 
 - **What changed**:

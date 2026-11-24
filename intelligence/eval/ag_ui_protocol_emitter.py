@@ -8,8 +8,11 @@ delta paths (`selection`, `line`, `pick_side`, etc.).
 from __future__ import annotations
 
 import json
+import re
 import time
 from typing import Any, Iterable, Mapping
+
+from intelligence.eval.wave_x_research_harness_and_preflight import scan_ai_artifact_residue
 
 _PAYWALL_FORBIDDEN_KEYS = {
     "selection",
@@ -53,14 +56,33 @@ AGUI_EVENT_TYPES: tuple[str, ...] = (
 )
 
 
+_PUBLIC_TEXT_FIELDS = {"message", "summary", "analysis", "narrative", "headline", "content", "delta"}
+
+
+def sanitize_public_agui_text(text: str) -> str:
+    """Strip internal <think> reasoning and redact any LLM meta/placeholder blockers."""
+    cleaned = re.sub(r"<think>.*?</think>", " ", str(text), flags=re.S | re.I)
+    if "</think>" in cleaned.lower():
+        cleaned = re.split(r"</think>", cleaned, flags=re.I)[-1]
+    scan = scan_ai_artifact_residue(cleaned)
+    for finding in scan.get("findings", []):
+        if finding.get("severity") == "BLOCKER" and finding.get("match"):
+            cleaned = cleaned.replace(str(finding["match"]), "[REDACTED]")
+    return cleaned.strip()
+
+
 def sanitize_public_agui_state(obj: Any) -> Any:
-    """Recursively remove paywalled pick selection/line fields from public AG-UI state snapshots."""
+    """Recursively remove paywalled pick selection/line fields and AI meta residue from public AG-UI state."""
     if isinstance(obj, dict):
-        return {
-            k: sanitize_public_agui_state(v)
-            for k, v in obj.items()
-            if str(k) not in _PAYWALL_FORBIDDEN_KEYS
-        }
+        out: dict[str, Any] = {}
+        for k, v in obj.items():
+            if str(k) in _PAYWALL_FORBIDDEN_KEYS:
+                continue
+            if str(k) in _PUBLIC_TEXT_FIELDS and isinstance(v, str):
+                out[k] = sanitize_public_agui_text(v)
+            else:
+                out[k] = sanitize_public_agui_state(v)
+        return out
     if isinstance(obj, list):
         return [sanitize_public_agui_state(item) for item in obj]
     return obj
