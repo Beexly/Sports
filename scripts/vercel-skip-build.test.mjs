@@ -39,6 +39,7 @@ test("builds when a deploy-relevant path changed (non-trunk branch)", () => {
   assert.equal(shouldBuild({ branch: "feature/x", changedFiles: ["workers/data-refresh/src/index.ts"] }), true);
   assert.equal(shouldBuild({ branch: "feature/x", changedFiles: ["vercel.json"] }), true);
   assert.equal(shouldBuild({ branch: "feature/x", changedFiles: ["package-lock.json"] }), true);
+  assert.equal(shouldBuild({ branch: "main", changedFiles: ["data/published/active_sniper_card.json"] }), true);
 });
 
 test("skips docs-only / unrelated changes on a non-trunk branch", () => {
