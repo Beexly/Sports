@@ -85,6 +85,22 @@ from intelligence.kernels.drive_150k_vault_alpha_kernels_v15 import (
     bk70_boyd_cvar_kelly_portfolio,
     bk72_zinb_and_skellam_football_pricing,
 )
+from intelligence.kernels.all_leverage_300k_equations_v16 import (
+    bk73_hawkes_steam_and_kyle_lambda,
+    bk74_variance_reduced_mc_prop_sim,
+    bk75_bdb_presnap_kinematics_separation,
+    bk76_passing_graph_entropy_and_fiedler,
+    bk77_behavioral_prospect_and_recency_debias,
+    bk78_hurst_persistence_exponent,
+    bk79_james_stein_empirical_bayes_shrinkage,
+    bk80_circadian_travel_rest_weather_physics,
+    bk81_pinball_quantile_cdf_and_huber,
+    bk82_referee_and_4th_down_aggression,
+    bk87_qre_dfs_opponent_ownership,
+    bk89_rdagent_autoresearch_factor_ratchet,
+    bk91_agentr_mcts_self_reflection_and_acme_replay,
+    bk92_hierarchical_deep_research_and_eval_arena,
+)
 from intelligence.ops.mlops_drift_lineage_memory_hub import EpisodicBettingMemory
 from intelligence.ops.official_llm_channel_router import (
     OfficialFreeLLMChannelRouter,
@@ -424,6 +440,55 @@ class GSEIntelligenceMCPServer:
                 },
             },
             {
+                "name": "evaluate_bk73_bk80_all_leverage_microstructure_physics",
+                "description": "Compute BK-73 Hawkes steam intensity, BK-74 variance-reduced MC prop simulation, BK-76 passing-graph entropy, BK-78 Hurst persistence, and BK-80 weather/circadian fatigue physics.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "mu": {"type": "number", "default": 62.0},
+                        "sigma": {"type": "number", "default": 24.0},
+                        "line": {"type": "number", "default": 54.5},
+                        "receiver_target_counts": {"type": "array", "items": {"type": "number"}},
+                        "wind_mph": {"type": "number", "default": 8.0},
+                        "temp_f": {"type": "number", "default": 58.0},
+                        "is_dome": {"type": "integer", "default": 0},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_bk81_bk88_quantile_qre_superlearner",
+                "description": "Compute BK-81 Pinball non-Gaussian quantile CDF, BK-82 referee/4th-down aggression, and BK-87 Logit QRE DFS opponent ownership leverage.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "quantile_values": {"type": "array", "items": {"type": "number"}},
+                        "prop_line": {"type": "number", "default": 55.5},
+                        "ref_prior_games": {"type": "integer", "default": 60},
+                        "ref_obs_total_residual": {"type": "number", "default": 1.8},
+                        "team_4th_go_rate": {"type": "number", "default": 0.28},
+                        "player_proj_pts": {"type": "array", "items": {"type": "number"}},
+                        "player_salaries": {"type": "array", "items": {"type": "number"}},
+                        "player_ceiling_q90": {"type": "array", "items": {"type": "number"}},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_bk89_bk92_rdagent_agentr_deepresearch",
+                "description": "Compute BK-89 RD-Agent/autoresearch monotonic OOS factor ratchet, BK-91 Agent-R MCTS reflection + Acme prioritized replay, and BK-92 MARE/DeepResearch temporal no-leakage consensus gate.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "baseline_oos_loss": {"type": "number", "default": 20.0},
+                        "candidate_oos_losses": {"type": "array"},
+                        "pick_residuals": {"type": "array", "items": {"type": "number"}},
+                        "pick_labels": {"type": "array", "items": {"type": "string"}},
+                        "signal_timestamps_utc": {"type": "array", "items": {"type": "number"}},
+                        "lock_timestamp_utc": {"type": "number", "default": 1000.0},
+                        "specialist_votes": {"type": "object"},
+                    },
+                },
+            },
+            {
                 "name": "critique_with_mem0_memory",
                 "description": "Audit a prop candidate against Mem0/Letta episodic betting lessons (MEM-01..MEM-09).",
                 "inputSchema": {
@@ -723,6 +788,77 @@ class GSEIntelligenceMCPServer:
                 prop_line=float(arguments.get("prop_line", 3.5)),
             )
             res = {"bk69_mp_denoise": mp, "bk70_cvar_kelly": cvar, "bk72_skellam_zinb": skellam}
+        elif name == "evaluate_bk73_bk80_all_leverage_microstructure_physics":
+            vr = bk74_variance_reduced_mc_prop_sim(
+                mu=float(arguments.get("mu", 62.0)),
+                sigma=float(arguments.get("sigma", 24.0)),
+                line=float(arguments.get("line", 54.5)),
+            )
+            pg = (
+                bk76_passing_graph_entropy_and_fiedler(arguments["receiver_target_counts"])
+                if arguments.get("receiver_target_counts")
+                else None
+            )
+            wx = bk80_circadian_travel_rest_weather_physics(
+                rest_days_diff=float(arguments.get("rest_days_diff", 0.0)),
+                timezones_crossed_east=float(arguments.get("timezones_crossed_east", 0.0)),
+                wind_mph=float(arguments.get("wind_mph", 8.0)),
+                temp_f=float(arguments.get("temp_f", 58.0)),
+                is_dome=int(arguments.get("is_dome", 0)),
+            )
+            res = {"bk74_vr_mc": vr, "bk76_passing_graph": pg, "bk80_weather_fatigue": wx}
+        elif name == "evaluate_bk81_bk88_quantile_qre_superlearner":
+            qcdf = (
+                bk81_pinball_quantile_cdf_and_huber(
+                    quantile_probs=[0.25, 0.50, 0.75] if len(arguments["quantile_values"]) == 3 else [0.10, 0.25, 0.50, 0.75, 0.90],
+                    quantile_values=arguments["quantile_values"],
+                    prop_line=float(arguments.get("prop_line", 55.5)),
+                )
+                if arguments.get("quantile_values")
+                else None
+            )
+            ref4 = bk82_referee_and_4th_down_aggression(
+                ref_prior_games=int(arguments.get("ref_prior_games", 60)),
+                ref_obs_total_residual=float(arguments.get("ref_obs_total_residual", 1.8)),
+                team_4th_go_rate=float(arguments.get("team_4th_go_rate", 0.28)),
+            )
+            qre = (
+                bk87_qre_dfs_opponent_ownership(
+                    player_proj_pts=arguments["player_proj_pts"],
+                    player_salaries=arguments["player_salaries"],
+                    player_ceiling_q90=arguments["player_ceiling_q90"],
+                )
+                if arguments.get("player_proj_pts") and arguments.get("player_salaries") and arguments.get("player_ceiling_q90")
+                else None
+            )
+            res = {"bk81_quantile_cdf": qcdf, "bk82_ref_4th_down": ref4, "bk87_qre_dfs": qre}
+        elif name == "evaluate_bk89_bk92_rdagent_agentr_deepresearch":
+            ratchet = (
+                bk89_rdagent_autoresearch_factor_ratchet(
+                    baseline_oos_loss=float(arguments.get("baseline_oos_loss", 20.0)),
+                    candidate_oos_losses=[(str(x[0]), float(x[1])) for x in arguments["candidate_oos_losses"]],
+                )
+                if arguments.get("candidate_oos_losses")
+                else None
+            )
+            replay = (
+                bk91_agentr_mcts_self_reflection_and_acme_replay(
+                    pick_residuals=arguments["pick_residuals"],
+                    pick_labels=arguments.get("pick_labels", []),
+                )
+                if arguments.get("pick_residuals")
+                else None
+            )
+            arena = (
+                bk92_hierarchical_deep_research_and_eval_arena(
+                    signal_timestamps_utc=arguments["signal_timestamps_utc"],
+                    lock_timestamp_utc=float(arguments.get("lock_timestamp_utc", 1e12)),
+                    specialist_votes=dict(arguments.get("specialist_votes", {})),
+                )
+                if arguments.get("signal_timestamps_utc")
+                else None
+            )
+            res = {"bk89_factor_ratchet": ratchet, "bk91_agentr_replay": replay, "bk92_temporal_arena": arena}
         elif name == "critique_with_mem0_memory":
             res = self.memory.critique_prop_candidate(dict(arguments.get("candidate", {})))
         elif name == "check_llm_router_health":

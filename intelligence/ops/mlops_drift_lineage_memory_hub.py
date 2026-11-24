@@ -369,6 +369,30 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Boyd (2004) + Vershynin (2026) Portfolio Law: cap Sunday multi-bet Kelly sizing with a hard convex 95%-CVaR drawdown constraint (BK-70) and denoise finite-sample DFS/SGP correlation matrices at the Marchenko-Pastur eigenvalue threshold lambda_+ (BK-69).",
         "confidence_impact": "ENFORCE_CVAR_AND_MP_DENOISE",
     },
+    {
+        "lesson_id": "MEM-23",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "all_leverage_quantile_and_referee_4th_down",
+        "condition": "right_skewed_prop_or_extreme_ref_4th_down_regime",
+        "rule": "300k-Page All-Leverage Law: combine non-Gaussian Pinball quantile CDF inversion (BK-81), James-Stein pooled shrinkage (BK-79), passing-graph entropy (BK-76), and causal expanding referee/4th-down aggression priors (BK-82) via strictly causal Super-Learner stacking (BK-88).",
+        "confidence_impact": "+1_ALL_LEVERAGE_CONFLUENCE",
+    },
+    {
+        "lesson_id": "MEM-24",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "qre_dfs_and_variance_reduced_mc",
+        "condition": "gpp_200pt_dfs_portfolio_construction",
+        "rule": "DFS Game-Theory & Variance-Reduction Law: always pair BK-87 Logit QRE opponent ownership crowding with BK-74 antithetic/control-variate Monte Carlo and BK-63 Taleb fat-tail ceilings so 20-max portfolios maximize P(>=200 pts) without myopic chalk traps.",
+        "confidence_impact": "+1_GPP_LEVERAGE",
+    },
+    {
+        "lesson_id": "MEM-25",
+        "type": "HARD_RULE",
+        "domain": "autonomous_factor_ratchet_and_temporal_isolation",
+        "condition": "new_factor_promotion_or_postgame_residual_update",
+        "rule": "RD-Agent + Autoresearch + MARE + Agent-R Law: never promote a candidate factor unless it strictly advances prior-season OOS loss (BK-89), hard-quarantine any signal with timestamp > lock time (BK-92), and replay highest-residual post-game losses first via Acme priority sampling (BK-91).",
+        "confidence_impact": "ENFORCE_MONOTONIC_RATCHET_AND_NO_LEAK",
+    },
 ]
 
 

@@ -92,6 +92,28 @@ from intelligence.kernels.drive_150k_vault_alpha_kernels_v15 import (
     bk71_pairwise_elo_and_overreaction_fade,
     bk72_zinb_and_skellam_football_pricing,
 )
+from intelligence.kernels.all_leverage_300k_equations_v16 import (
+    bk73_hawkes_steam_and_kyle_lambda,
+    bk74_variance_reduced_mc_prop_sim,
+    bk75_bdb_presnap_kinematics_separation,
+    bk76_passing_graph_entropy_and_fiedler,
+    bk77_behavioral_prospect_and_recency_debias,
+    bk78_hurst_persistence_exponent,
+    bk79_james_stein_empirical_bayes_shrinkage,
+    bk80_circadian_travel_rest_weather_physics,
+    bk81_pinball_quantile_cdf_and_huber,
+    bk82_referee_and_4th_down_aggression,
+    bk83_multibook_dispersion_and_sharp_divergence,
+    bk84_temporal_attention_and_dropconnect,
+    bk85_doubly_robust_aipw_effect,
+    bk86_wasserstein_and_sinkhorn_mismatch,
+    bk87_qre_dfs_opponent_ownership,
+    bk88_super_learner_nonneg_weights,
+    bk89_rdagent_autoresearch_factor_ratchet,
+    bk90_paper2agent_equation_to_mcp_compiler,
+    bk91_agentr_mcts_self_reflection_and_acme_replay,
+    bk92_hierarchical_deep_research_and_eval_arena,
+)
 from intelligence.models.four_week_realbook_and_parlay_sniper_v12 import (
     build_and_grade_ultrasniper_parlays,
 )
@@ -111,6 +133,8 @@ PROOF_ARTIFACTS = {
     "phase43_interception_taleb": REPO_ROOT / "data" / "engine" / "phase43_interception_smartfootball_taleb_v14_2026_11_23.json",
     "drive_150k_audit_ledger": REPO_ROOT / "data" / "engine" / "drive_150k_pages_audit_ledger_2026_11_23.json",
     "phase44_drive_150k_vault": REPO_ROOT / "data" / "engine" / "phase44_drive_150k_vault_validation_v15_2026_11_23.json",
+    "drive_300k_word_eq_ledger": REPO_ROOT / "data" / "engine" / "drive_300k_word_equation_audit_ledger_2026_11_23.json",
+    "phase45_all_leverage_v16_training": REPO_ROOT / "data" / "engine" / "phase45_all_leverage_v16_unified_training_2026_11_23.json",
 }
 
 
@@ -127,7 +151,7 @@ class GSESovereignMasterEngine:
             kernels = json.loads(KERNEL_REGISTRY_PATH.read_text(encoding="utf-8")).get("kernels", [])
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V15",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V16",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),
