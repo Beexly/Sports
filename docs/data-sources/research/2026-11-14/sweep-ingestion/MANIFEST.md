@@ -949,3 +949,27 @@ hold no records per contract. Motif spot-verified: 45 lines,
 16 keys in canonical order, 0 em/en dashes, headline items
 present.
 Running corpus total: 14,079 records.
+## 2026-11-23 X For You PM delta
+
+File: delta-2026-11-23-x-pm.jsonl (89,450 bytes, 66 records)
+Source report: 2026-11-23-PM.md (X For You discovery sweep,
+evening run). Feed 103 rows (0 promoted, 0 trading-bot
+skips), watchlist 114 returned (57 NEW + 57 SEEN). 27
+dossiered posts across 20 dossiers (verdicts as printed:
+TEST 15, LEARN-ONLY 11, WATCH 1) plus 39 inventoried-only
+watchlist records, all 66 ID-keyed, 0 slug-keyed, 0
+duplicates against 14,044 existing keys scanned. No count
+discrepancy: seen-append lists exactly 27 dossiered posts
+and 39 INVENTORIED lines. Named loss: 99 feed rows captured
+with author and text only, no status IDs (browser feed view
+does not expose IDs without opening each post); text
+preserved in the run feed-inventory.md. 2 health news items
+(Parsons cleared; Aiyuk release) carry no IDs and were not
+converted. Strongest: FTN Stats iQ free through the season
+(primary source checked live), Evans EPA/target extremum
+cross-validated three ways, Chicago defense convergence.
+Provenance note carried in-record: the F3 item claimed repo
+github.com/yhilpisch/py4f returned HTTP 404, unresolved.
+Motif spot-verified: 66 lines, 16 keys in canonical order,
+0 em/en dashes, headline items present.
+Running corpus total: 14,145 records.
