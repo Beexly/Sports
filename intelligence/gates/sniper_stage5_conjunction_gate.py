@@ -434,3 +434,88 @@ def build_sniper_and_research_cards(
             "max_abs_rho_cap": float(max_abs_rho),
         },
     }
+
+
+def score_tri_signal_prop_conjunction(
+    market: str,
+    pinnacle_fair_over: float,
+    pinnacle_fair_under: float,
+    sim_over_prob: float,
+    q50_over_prob: float | None = None,
+    line: float | None = None,
+    q50: float | None = None,
+    soft_book_breakeven: float = 0.5421,
+    has_verified_catalyst: bool = False,
+    snap_velocity: float | None = None,
+    opp_ypt: float | None = None,
+    opp_dvp: float | None = None,
+) -> dict[str, Any]:
+    """Tri-signal prop conjunction gate: Pinnacle fair consensus + 10K-world sim + Q50 matchup alignment.
+
+    Zero blanket market bans: every prop market competes purely on sharp consensus alignment,
+    causal simulation agreement, and quantile matchup confirmation. Never fades sharp closing
+    steam (`p_sim < 0.52`) without an explicit catalyst.
+    """
+    fo = float(np.clip(pinnacle_fair_over, 0.02, 0.98))
+    fu = float(np.clip(pinnacle_fair_under, 0.02, 0.98))
+    sim_o = float(np.clip(sim_over_prob, 0.02, 0.98))
+
+    fav_over = fo >= fu
+    side = "OVER" if fav_over else "UNDER"
+    p_mkt = fo if fav_over else fu
+    p_sim = sim_o if fav_over else (1.0 - sim_o)
+    p_q50: float | None = None
+    if q50_over_prob is not None:
+        q_o = float(np.clip(q50_over_prob, 0.02, 0.98))
+        p_q50 = q_o if fav_over else (1.0 - q_o)
+
+    role_div_blocked = False
+    if line is not None and q50 is not None and float(line) > 0.0 and p_q50 is not None:
+        rel_gap = abs(float(q50) - float(line)) / max(1.0, float(line))
+        if rel_gap > 0.65 and not has_verified_catalyst and p_q50 < 0.45:
+            role_div_blocked = True
+
+    if p_q50 is not None:
+        p_tri = float(np.clip(0.55 * p_mkt + 0.30 * p_sim + 0.15 * p_q50, 0.05, 0.92))
+    else:
+        p_tri = float(np.clip(0.65 * p_mkt + 0.35 * p_sim, 0.05, 0.92))
+
+    if role_div_blocked:
+        tier = "RESEARCH_TIER_C"
+        units = "0.0u"
+        publish = False
+        decision = "PASS_ROLE_DIVERGENCE_UNVERIFIED"
+    elif p_mkt >= 0.57 and p_sim >= 0.57:
+        tier = "SNIPER_TIER_A"
+        units = "1.0u" if (p_mkt >= 0.59 and p_sim >= 0.59) else "0.75u"
+        publish = True
+        decision = "QUALIFY_SNIPER_TRI_SIGNAL"
+    elif p_mkt >= 0.53 and p_sim >= 0.52:
+        tier = "STANDARD_TIER_B"
+        units = "0.5u"
+        publish = True
+        decision = "QUALIFY_STANDARD_TRI_SIGNAL"
+    else:
+        tier = "RESEARCH_TIER_C"
+        units = "0.0u"
+        publish = False
+        decision = "PASS_ANTI_STEAM_OR_BELOW_THRESHOLD" if p_sim < 0.52 else "PASS_TRI_SIGNAL_BELOW_THRESHOLD"
+
+    conf_int = int(np.clip(round(p_tri * 100.0), 30, 92))
+    return {
+        "market": market,
+        "side": side,
+        "p_mkt": round(p_mkt, 4),
+        "p_sim": round(p_sim, 4),
+        "p_q50": round(p_q50, 4) if p_q50 is not None else None,
+        "p_tri": round(p_tri, 4),
+        "confidence": f"{conf_int}/100",
+        "ev_vs_soft_book": round(p_tri - float(soft_book_breakeven), 4),
+        "tier": tier,
+        "units": units,
+        "publishAllowed": publish,
+        "decision": decision,
+        "snap_velocity": round(float(snap_velocity), 4) if snap_velocity is not None else None,
+        "opp_ypt": round(float(opp_ypt), 3) if opp_ypt is not None else None,
+        "opp_dvp": round(float(opp_dvp), 3) if opp_dvp is not None else None,
+    }

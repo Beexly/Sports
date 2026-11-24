@@ -1,0 +1,255 @@
+{
+  "wave": "Wave_Y",
+  "date": "2026-11-24",
+  "lancedb_index_summary": {
+    "ok": true,
+    "db_dir": "data/nflverse/pbp/lancedb_mind",
+    "doc_count": 20361,
+    "native_lancedb": true,
+    "embed_dim": 256
+  },
+  "lancedb_optimize_summary": {
+    "ok": true,
+    "table": "mind_corpus",
+    "max_segments_cap": 4
+  },
+  "live_10season_icir_and_ars_mpo_benchmark": {
+    "n_settled_total": 2801,
+    "n_train_2016_2023": 2077,
+    "n_oos_2024_2026": 703,
+    "spread_top_5_factors": [
+      {
+        "factor": "f7_short_week_diff",
+        "periods": 2,
+        "mean_ic": -0.02193207244877044,
+        "icir": -2.054128945418775,
+        "mean_rank_ic": -0.015838614402876077,
+        "rank_icir": -1.395138916163994,
+        "abs_icir": 2.054128945418775,
+        "positive_ic_rate": 0.0
+      },
+      {
+        "factor": "f8_avg_box_diff",
+        "periods": 5,
+        "mean_ic": -0.091401701088888,
+        "icir": -1.529949400137189,
+        "mean_rank_ic": -0.0799826983918795,
+        "rank_icir": -1.402311509877905,
+        "abs_icir": 1.529949400137189,
+        "positive_ic_rate": 0.0
+      },
+      {
+        "factor": "f8_play_action_diff",
+        "periods": 5,
+        "mean_ic": 0.0327486727118198,
+        "icir": 1.0840765047838372,
+        "mean_rank_ic": 0.0412483010034508,
+        "rank_icir": 1.8646118977246935,
+        "abs_icir": 1.0840765047838372,
+        "positive_ic_rate": 0.8
+      },
+      {
+        "factor": "f7_fourth_down_aggr_diff",
+        "periods": 11,
+        "mean_ic": 0.046940643530416985,
+        "icir": 0.9833503389774509,
+        "mean_rank_ic": 0.045364270494922636,
+        "rank_icir": 1.1128372314955413,
+        "abs_icir": 0.9833503389774509,
+        "positive_ic_rate": 0.7272727272727273
+      },
+      {
+        "factor": "f8_separation_control_diff",
+        "periods": 11,
+        "mean_ic": 0.05174208560919396,
+        "icir": 0.7539016582117676,
+        "mean_rank_ic": 0.05414319570948251,
+        "rank_icir": 0.8031215350374575,
+        "abs_icir": 0.7539016582117676,
+        "positive_ic_rate": 0.7272727272727273
+      }
+    ],
+    "total_top_5_factors": [
+      {
+        "factor": "f7_prev_ot_fatigue_diff",
+        "periods": 11,
+        "mean_ic": -0.03948867746162588,
+        "icir": -1.4425099004465802,
+        "mean_rank_ic": -0.04231057970988414,
+        "rank_icir": -1.2179844106336237,
+        "abs_icir": 1.4425099004465802,
+        "positive_ic_rate": 0.0
+      },
+      {
+        "factor": "f3_qb_switch_diff",
+        "periods": 11,
+        "mean_ic": 0.0700487238932298,
+        "icir": 1.1642410990148149,
+        "mean_rank_ic": 0.06640499885285658,
+        "rank_icir": 1.24846707589429,
+        "abs_icir": 1.1642410990148149,
+        "positive_ic_rate": 0.8181818181818182
+      },
+      {
+        "factor": "f7_fourth_down_wpa_diff",
+        "periods": 11,
+        "mean_ic": 0.060229894197500015,
+        "icir": 1.1551773607990206,
+        "mean_rank_ic": 0.06618395777618423,
+        "rank_icir": 1.38174486262647,
+        "abs_icir": 1.1551773607990206,
+        "positive_ic_rate": 0.8181818181818182
+      },
+      {
+        "factor": "f6_cold_dome_shock_diff",
+        "periods": 11,
+        "mean_ic": -0.034353919563769535,
+        "icir": -1.0252733611349594,
+        "mean_rank_ic": -0.029047677767701997,
+        "rank_icir": -0.6710737480060562,
+        "abs_icir": 1.0252733611349594,
+        "positive_ic_rate": 0.2727272727272727
+      },
+      {
+        "factor": "f7_stadium_over_te",
+        "periods": 11,
+        "mean_ic": 0.04665274566160973,
+        "icir": 0.9935085080990708,
+        "mean_rank_ic": 0.04374654164314579,
+        "rank_icir": 1.0926290147833502,
+        "abs_icir": 0.9935085080990708,
+        "positive_ic_rate": 0.8181818181818182
+      }
+    ],
+    "ars_selected_train_factors": [
+      "f8_motion_rate_diff",
+      "f8_play_action_diff",
+      "f3_qb_switch_diff",
+      "f7_prev_ot_fatigue_diff"
+    ],
+    "ars_train_brier_init": 0.24956136273916418,
+    "ars_train_brier_best": 0.24785138493175907,
+    "oos_2024_2026_baseline_brier": 0.25171968670092026,
+    "oos_2024_2026_ars_brier": 0.25132560602650844,
+    "oos_2024_2026_ars_hit_rate": 0.519203413940256,
+    "autoresearch_gate": {
+      "status": "keep",
+      "improvement": 0.00039408067441182304,
+      "delta_loc": 4,
+      "tsv_row": "HEAD\t0.251326\t0.0\tkeep\tARS 4-factor Total Over calibration OOS 2024-2026"
+    },
+    "mpo_kl_factor_weights": {
+      "eta_star": 0.5923045755551634,
+      "policy_probs": [
+        0.3155522824516259,
+        0.14557380531944542,
+        0.3778649100527063,
+        0.16100900217622247
+      ],
+      "expected_q": 0.7028399270187007,
+      "kl_to_uniform": 0.08000032721625028,
+      "dual_value": 0.7028397332070183
+    }
+  },
+  "deep_algorithm_verifications": {
+    "polar_express_ortho_std": 0.08348604803200657,
+    "normuon_update": {
+      "update_fro_norm": 0.07092146549634709,
+      "ortho_condition_std": 0.0834851363508314
+    },
+    "resformer_softcap_max": 13.966644130013664,
+    "crr_retained_fraction": 0.5,
+    "reinforce_plus_plus": {
+      "policy_loss": -0.046848476199386035,
+      "mean_kl": 0.006666666666666654,
+      "mean_adjusted_return": 0.6999333333333334,
+      "clip_fraction": 0.0
+    },
+    "parallel_muse_ppl": {
+      "think_ppl": 1.1939596413376428,
+      "tool_call_ppl": 2.9900415052289486,
+      "all_ppl": 2.2018177080618977,
+      "should_branch": true
+    },
+    "pasa_bfs": {
+      "touched_count": 4,
+      "selected_ids": [
+        "root",
+        "p1",
+        "p3"
+      ]
+    },
+    "freshqa_temporal": {
+      "overall_correct": 3,
+      "overall_total": 3,
+      "overall_accuracy": 1.0,
+      "by_volatility": {
+        "fast_changing": {
+          "correct": 1,
+          "total": 1,
+          "accuracy": 1.0
+        },
+        "slow_changing": {
+          "correct": 1,
+          "total": 1,
+          "accuracy": 1.0
+        },
+        "never_changing": {
+          "correct": 0,
+          "total": 0,
+          "accuracy": 0.0
+        },
+        "false_premise": {
+          "correct": 1,
+          "total": 1,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "are_causal_dag": {
+      "valid": true,
+      "violations": [],
+      "events_checked": 3
+    },
+    "paper_orchestra_sxs": {
+      "reviewer_count": 2,
+      "mean_score": 80.0,
+      "min_score": 78.0,
+      "std_score": 2.0,
+      "sxs_wins_a": 2,
+      "sxs_wins_b": 0,
+      "sxs_ties": 1,
+      "sxs_win_rate_a": 1.0
+    },
+    "darkzogx_non_simulated_deltas": {
+      "excluded_from_learning": false,
+      "peer_count": 1,
+      "baseline": {
+        "hit_rate": 0.54,
+        "roi": 0.03
+      },
+      "deltas": {
+        "hit_rate": 5.0,
+        "roi": 166.67
+      }
+    },
+    "x_beat_ranker": {
+      "expired_pruned": 1,
+      "ranked_count": 1
+    },
+    "trading_memory_summary": {
+      "summary_count": 1,
+      "insight_count": 1,
+      "cumulative_pnl_units": 1.0,
+      "win_rate": 1.0
+    },
+    "pdf_extractability": {
+      "mean_chars_per_page": 2116.6666666666665,
+      "image_count": 3,
+      "looks_scanned": false,
+      "recommended_pipeline": "native_pymupdf"
+    },
+    "agui_sanitized_frame_ok": true,
+    "agentfold_wired_mind_probe_hits": 3
+  }
+}

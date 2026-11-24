@@ -1,0 +1,106 @@
+{
+  "schema": "gse.wave_n_7_repo_mlops_agui_catalog.v1",
+  "generated_at_utc": "2026-11-24T03:32:00Z",
+  "unique_repo_count": 7,
+  "challenger_gates": {
+    "spread_superlearner": {
+      "eligible": true,
+      "brier_delta": -0.00103,
+      "accuracy_delta": -0.0121,
+      "legs": {
+        "brier_non_regression": true,
+        "monotonic_tiers": true,
+        "zero_leakage_verified": true
+      }
+    },
+    "totals_superlearner": {
+      "eligible": true,
+      "brier_delta": -0.00034,
+      "accuracy_delta": 0.0,
+      "legs": {
+        "brier_non_regression": true,
+        "monotonic_tiers": true,
+        "zero_leakage_verified": true
+      }
+    }
+  },
+  "mlflow_run_ids": [
+    "81ed0ba1538b0cd9",
+    "47b4d2abae1f0baf",
+    "eb8b91856d3d5b39",
+    "6dad879fda93c1b3"
+  ],
+  "repositories": [
+    {
+      "slug": "mlflow/mlflow",
+      "url": "https://github.com/mlflow/mlflow",
+      "stars": 28946,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "production_allowed": true,
+      "status": "WIRED_EXECUTABLE",
+      "gse_role": "File-backed MLflow Experiment Registry & 3-leg Challenger promotion gate in intelligence/eval/mlflow_experiment_registry.py."
+    },
+    {
+      "slug": "ag-ui-protocol/ag-ui",
+      "url": "https://github.com/ag-ui-protocol/ag-ui",
+      "stars": 21410,
+      "language": "TypeScript",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_EXECUTABLE",
+      "gse_role": "Fail-closed paywall-sanitized AG-UI SSE frame emitter in intelligence/eval/ag_ui_protocol_emitter.py."
+    },
+    {
+      "slug": "MakazhanAlpamys/Soup",
+      "url": "https://github.com/MakazhanAlpamys/Soup",
+      "stars": 10755,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "production_allowed": true,
+      "status": "WIRED_TRAINER_YAML",
+      "gse_role": "4GB VRAM layer-streaming 8B QLoRA recipe in data/mind_staging/soup_gse_mind_8b_layer_stream_recipe.yaml consuming mind_staging shards."
+    },
+    {
+      "slug": "Fei-Craft/DS-Bot",
+      "url": "https://github.com/Fei-Craft/DS-Bot",
+      "stars": 8796,
+      "language": "JavaScript",
+      "license": "Apache-2.0",
+      "production_allowed": true,
+      "status": "INGESTED_MULTIAGENT_HARNESS_REF",
+      "gse_role": "Long-lived DeepSeek bot-to-bot harness pattern cross-referenced for GSE autonomous daemons."
+    },
+    {
+      "slug": "code-yeongyu/oh-my-openagent",
+      "url": "https://github.com/code-yeongyu/oh-my-openagent",
+      "stars": 71088,
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "production_allowed": true,
+      "status": "INGESTED_ORCHESTRATION_REF",
+      "gse_role": "Prompt-triggered multi-agent graph engineering orchestration patterns cataloged for dev reference."
+    },
+    {
+      "slug": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "stars": 4247,
+      "language": "Python",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "CROSSLINKED_WAVE_L",
+      "gse_role": "Fail-closed HAR -> typed JSON schema extractor in intelligence/ingest/har_api_contract_extractor.py."
+    },
+    {
+      "slug": "RockChinQ/free-one-api",
+      "url": "https://github.com/RockChinQ/free-one-api",
+      "stars": 958,
+      "language": "Rust",
+      "license": "AGPL-3.0",
+      "production_allowed": false,
+      "status": "QUARANTINED_POLICY_BLOCKED",
+      "gse_role": "BLOCKED: AGPL-3.0 copyleft AND cracked/reverse-engineered proprietary AI proxy violating security & access-control rules; replaced by authorized free OpenRouter ZDR lane."
+    }
+  ],
+  "catalog_sha256": "109947a6178720e630b73c8ba6f55bee5202e010db43b6898b8c6d873c377db1"
+}

@@ -12,7 +12,12 @@ vi.mock("@/lib/pricing/tier-access", () => ({
   getViewerEntitlements: vi.fn(async () => mockEntitlements.value),
 }));
 
-import { buildCorrelatedSlips, GET, SAME_TEAM_CORRELATIONS } from "@/app/api/ev/route";
+import {
+  buildCorrelatedSlips,
+  GET,
+  isExcludedCrossBookStat,
+  SAME_TEAM_CORRELATIONS,
+} from "@/app/api/ev/route";
 
 function makeEdge(overrides: Partial<EvOpportunityRow>): EvOpportunityRow {
   return {
@@ -95,5 +100,13 @@ describe("Wave G1: buildCorrelatedSlips and /api/ev paywall boundary", () => {
     };
     expect(bodyPro.unlocked).toBe(true);
     expect(bodyPro.correlatedSlips.length).toBe(bodyPro.counts.correlated_slips);
+  });
+
+  it("excludes incompatible Fantasy Score / Fantasy Points PPR formats from cross-book comparisons", () => {
+    expect(isExcludedCrossBookStat("Fantasy Score")).toBe(true);
+    expect(isExcludedCrossBookStat("Fantasy Points")).toBe(true);
+    expect(isExcludedCrossBookStat("fp")).toBe(true);
+    expect(isExcludedCrossBookStat("Passing Yards")).toBe(false);
+    expect(isExcludedCrossBookStat("Receiving Yards")).toBe(false);
   });
 });

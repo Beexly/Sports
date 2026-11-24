@@ -1,0 +1,285 @@
+{
+  "schema": "gse.wave_l_books_pdfs_extraction.v1",
+  "generated_at_utc": "2026-11-24T03:00:26Z",
+  "pdfs_scanned_nonpersonal": 224,
+  "pdfs_extracted": 223,
+  "pdf_errors": 0,
+  "total_parsed_valid_equations": 308,
+  "total_parsed_evaluated_equations": 21,
+  "mind_shard_rel_path": "data/mind_staging/mind_2026_11_23_wave_l_books_pdfs_10yr_corpus.jsonl",
+  "mind_shard_rows": 230,
+  "lancedb_total_docs": 13170,
+  "native_lancedb": true,
+  "smoke_queries": {
+    "outdoor_weather_drag": [
+      {
+        "doc_id": "EQ-OCR2-AERO-DRAG-01",
+        "title": "NFL Football Crosswind Yaw Aerodynamic Drag Amplification C_D(psi) & Air Density Scaling",
+        "rrf": 0.044491
+      },
+      {
+        "doc_id": "EQ-SWEEP-X-37f79351-3568",
+        "title": "Total Passing Production Leaders: Passing Yards + Drop Yards + Passing Penalty Yards (DEF)",
+        "rrf": 0.044067
+      },
+      {
+        "doc_id": "EQ-AERO-001",
+        "title": "Alam Crosswind Aerodynamic Drag & Yaw Deflection",
+        "rrf": 0.043954
+      },
+      {
+        "doc_id": "EQ-ALAM-AERO-DRAG",
+        "title": "Alam (2013) Aerodynamic Drag & Spiral Stability Crosswind Drift",
+        "rrf": 0.043352
+      }
+    ],
+    "ol_continuity_trench": [
+      {
+        "doc_id": "EQ-SWEEP-X-45e2d2a1-1962",
+        "title": "Pressure Rate Allowed by offensive line, PFR",
+        "rrf": 0.046571
+      },
+      {
+        "doc_id": "PDF:Opponent-Adjusted Evaluation of NFL Pass Protection and Pass Rush.pdf#c2",
+        "title": "Opponent-Adjusted Evaluation of NFL Pass Protection and Pass Rush",
+        "rrf": 0.041644
+      },
+      {
+        "doc_id": "EQ-SWEEP-X-eb3164ac-4999",
+        "title": "The Bengals offense file: what changed, plus the league's best pressure-to-sack rate (Cous",
+        "rrf": 0.039221
+      },
+      {
+        "doc_id": "PDF:68d6be744d7efccc22080814_193949 - Using Tracking Data to Build Offensive Line Development Tools.pdf#c1",
+        "title": "Using Tracking Data to Build Offensive Line",
+        "rrf": 0.038918
+      }
+    ],
+    "turnover_luck_regression": [
+      {
+        "doc_id": "EQ-MOD-EQUATIONS-ARXIV-PAPER-2026-1807-09236-EMPIRICAL-BAYES-BTL",
+        "title": "Production Engine Model: 1807-09236-empirical-bayes-btl (PURE_MATH)",
+        "rrf": 0.04322
+      },
+      {
+        "doc_id": "EQ-MOD-1807-09236-EMPIRICAL-BAYES-BTL",
+        "title": "Production Engine Model: 1807-09236-empirical-bayes-btl (PURE_MATH)",
+        "rrf": 0.042776
+      },
+      {
+        "doc_id": "EQ-SWEEP-IG-6deb8fd9-2551",
+        "title": "Andrew Luck stops mid-interview to watch a recovery TD",
+        "rrf": 0.041867
+      },
+      {
+        "doc_id": "EQ-SOV-0f5538f0fa4c-1",
+        "title": "Security Regression Recovery Kernel",
+        "rrf": 0.037319
+      }
+    ],
+    "prop_hierarchical_shrinkage": [
+      {
+        "doc_id": "PDF:prob-weber.pdf#c5",
+        "title": "Probability",
+        "rrf": 0.041886
+      },
+      {
+        "doc_id": "CORPUS:arxiv_master_index#c7",
+        "title": "arxiv_master_index (MASTER-PAPER-INDEX.md) part 7",
+        "rrf": 0.038959
+      },
+      {
+        "doc_id": "EQ-MOD-BAYESIAN-2012-14949-BIVARIATE-POISSON-HOME-ADVANTAGE",
+        "title": "Production Engine Model: 2012-14949-bivariate-poisson-home-advantage (SELF_CONTAINED)",
+        "rrf": 0.03611
+      },
+      {
+        "doc_id": "PDF:_OceanofPDF.com_Hierarchical_modeling_and_analysis_for_spatial_data_-_Banerjee.pdf#c2",
+        "title": "Hierarchical modeling and analysis for spatial data",
+        "rrf": 0.034232
+      }
+    ]
+  },
+  "sample_books_and_papers": [
+    {
+      "filename": "16678907951.pdf",
+      "title": "Advanced Modern Engineering Mathematics, Fourth Edition",
+      "pages_total": 1065,
+      "parsed_valid": 3
+    },
+    {
+      "filename": "2025-NFL-Record-and-Fact-Book.pdf",
+      "title": "2025 NFL Record & Fact Book",
+      "pages_total": 842,
+      "parsed_valid": 0
+    },
+    {
+      "filename": "bws_book.pdf",
+      "title": "Everything You Always Wanted To",
+      "pages_total": 698,
+      "parsed_valid": 4
+    },
+    {
+      "filename": "AI-Infra-Book-EN.pdf",
+      "title": "Understanding AI Infra: Quantitative Analysis and System Design",
+      "pages_total": 646,
+      "parsed_valid": 2
+    },
+    {
+      "filename": "GT_book.pdf",
+      "title": "Title",
+      "pages_total": 634,
+      "parsed_valid": 2
+    },
+    {
+      "filename": "applied-predictive-modeling-max-kuhn-kjell-johnson_1518.pdf",
+      "title": "Max Kuhn Kjell Johnson",
+      "pages_total": 615,
+      "parsed_valid": 3
+    },
+    {
+      "filename": "9e4e58b0721d0a2c2e48c5a72cb206d0.pdf",
+      "title": "Introduction to Scientific Programming and Simulation Using R, Second Edition",
+      "pages_total": 599,
+      "parsed_valid": 4
+    },
+    {
+      "filename": "1512.06808v1.pdf",
+      "title": "GAME THEORY",
+      "pages_total": 585,
+      "parsed_valid": 3
+    },
+    {
+      "filename": "814578.pdf",
+      "title": "FOUNDATIONS OF PROBABILISTIC PROGRAMMING",
+      "pages_total": 584,
+      "parsed_valid": 3
+    },
+    {
+      "filename": "Foundations_of_Probabilistic_Programming.pdf",
+      "title": "FOUNDATIONS OF PROBABILISTIC PROGRAMMING",
+      "pages_total": 584,
+      "parsed_valid": 3
+    },
+    {
+      "filename": "Football Analytics with Python and R_ Learning Data Science.pdf",
+      "title": "Football Analytics with Python & R",
+      "pages_total": 488,
+      "parsed_valid": 0
+    },
+    {
+      "filename": "_OceanofPDF.com_Football_Analytics_with_Python_n_R_-_Eric_Eager.pdf",
+      "title": "Football Analytics with Python & R",
+      "pages_total": 485,
+      "parsed_valid": 1
+    },
+    {
+      "filename": "vmls_boyd_vandenberghe.pdf",
+      "title": "Introduction to",
+      "pages_total": 473,
+      "parsed_valid": 0
+    },
+    {
+      "filename": "2106.10165v2.pdf",
+      "title": "The Principles of Deep Learning Theory",
+      "pages_total": 471,
+      "parsed_valid": 3
+    },
+    {
+      "filename": "_OceanofPDF.com_Hierarchical_modeling_and_analysis_for_spatial_data_-_Banerjee.pdf",
+      "title": "Hierarchical modeling and analysis for spatial data",
+      "pages_total": 451,
+      "parsed_valid": 0
+    },
+    {
+      "filename": "2401.00649v2.pdf",
+      "title": "Linear Model and Extensions",
+      "pages_total": 433,
+      "parsed_valid": 4
+    },
+    {
+      "filename": "AI-Agents-in-Depth-tr.pdf",
+      "title": "AI Agent'lar Derinlemesine Anlamak: Tasarm Ilkeleri ve Muhendislik Pratigi",
+      "pages_total": 390,
+      "parsed_valid": 4
+    },
+    {
+      "filename": "numpybook.pdf",
+      "title": "Guide to NumPy",
+      "pages_total": 371,
+      "parsed_valid": 1
+    },
+    {
+      "filename": "_OceanofPDF.com_The_Billion-Dollar_Bet_-_JF_Sachs.pdf",
+      "title": "The Billion-Dollar Bet: How Shayne Coplan Built Polymarket and Changed Prediction Markets Forever",
+      "pages_total": 356,
+      "parsed_valid": 0
+    },
+    {
+      "filename": "mlgm_epfl_book.pdf",
+      "title": "mlgm_epfl_book.dvi",
+      "pages_total": 343,
+      "parsed_valid": 1
+    },
+    {
+      "filename": "Robert Kissell_2017.pdf",
+      "title": "OPTIMAL SPORTS",
+      "pages_total": 340,
+      "parsed_valid": 2
+    },
+    {
+      "filename": "_OceanofPDF.com_Freezing_Cold_Takes_NFL_-_Fred_Segal.pdf",
+      "title": "Freezing Cold Takes",
+      "pages_total": 310,
+      "parsed_valid": 0
+    },
+    {
+      "filename": "_OceanofPDF.com_The_Recursive_Mind_-_Michael_C_Corballis.pdf",
+      "title": "The Recursive Mind",
+      "pages_total": 308,
+      "parsed_valid": 0
+    },
+    {
+      "filename": "978-3-319-41285-6.pdf",
+      "title": "The Cellular",
+      "pages_total": 296,
+      "parsed_valid": 4
+    },
+    {
+      "filename": "Player_Progression_Guide_Template__331225796__Full_Book-20190725135347.pdf",
+      "title": "FOOTBALL",
+      "pages_total": 282,
+      "parsed_valid": 0
+    },
+    {
+      "filename": "learn-to-code-with-fantasy-football.pdf",
+      "title": "Learn to Code with Fantasy Football",
+      "pages_total": 276,
+      "parsed_valid": 4
+    },
+    {
+      "filename": "_OceanofPDF.com_Predictive_Modelling_for_Football_Analytics_-_Leonardo_Egidi.pdf",
+      "title": "Predictive Modelling for",
+      "pages_total": 262,
+      "parsed_valid": 0
+    },
+    {
+      "filename": "stat928_notes.pdf",
+      "title": "Statistical Learning and Sequential",
+      "pages_total": 261,
+      "parsed_valid": 6
+    },
+    {
+      "filename": "ten-proofs-oai.pdf",
+      "title": "Ten Advances in Mathematics and Theoretical Computer Science",
+      "pages_total": 253,
+      "parsed_valid": 1
+    },
+    {
+      "filename": "978-3-319-32428-9.pdf",
+      "title": "Svein Linge Hans Petter Langtangen",
+      "pages_total": 244,
+      "parsed_valid": 7
+    }
+  ]
+}

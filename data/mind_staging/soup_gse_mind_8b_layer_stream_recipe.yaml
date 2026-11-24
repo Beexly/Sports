@@ -1,0 +1,59 @@
+# Declarative MakazhanAlpamys/Soup Layer-Streaming QLoRA Recipe (4GB VRAM Local Windows Trainer)
+# Exact verified Soup YAML schema keys (`soup_main.yaml`, `qwen3-32b.soup.yaml`, `rlhf_step1_sft.yaml`).
+# Single-Writer Contract: Windows trainer concatenates staged data/mind_staging/*.jsonl shards into
+# data/nflverse/pbp/soup_train_mind_merged.jsonl before training; NEVER writes brain/mind.jsonl directly.
+# Shards included in trainer merge:
+#   - data/mind_staging/mind_2026_11_23_wave_h_64_repos_ocr_uq_sports_stream.jsonl
+#   - data/mind_staging/mind_2026_11_23_wave_k_26_repos_ocr_rag_sports_linkage.jsonl
+#   - data/mind_staging/mind_2026_11_23_wave_l_books_pdfs_10yr_corpus.jsonl
+#   - data/mind_staging/mind_2026_11_23_wave_l_8_repos_vision_agent_browser.jsonl
+#   - data/mind_staging/mind_2026_11_23_wave_m_8_repos_h2o_superlearner.jsonl
+#   - data/mind_staging/mind_2026_11_23_wave_n_7_repos_mlops_agui_soup.jsonl
+#   - data/mind_staging/mind_2026_11_23_wave_o_deep_source_algorithms.jsonl
+#   - data/mind_staging/mind_2026_11_23_wave_p_bdb2027_nflverse_physics.jsonl
+#   - data/mind_staging/mind_2026_11_23_wave_q_kaggle_10_datasets.jsonl
+
+base: Qwen/Qwen2.5-7B-Instruct
+task: sft
+modality: text
+backend: transformers
+
+data:
+  train: data/nflverse/pbp/soup_train_mind_merged.jsonl
+  format: chatml
+  val_split: 0.0
+  max_length: 2048
+  train_on_responses_only: true
+
+training:
+  epochs: 2
+  lr: 1.5e-4
+  batch_size: 1
+  gradient_accumulation_steps: 16
+  optimizer: adamw_torch
+  scheduler: cosine
+  warmup_ratio: 0.05
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  logging_steps: 10
+  save_steps: 50
+  seed: 32017
+  quantization: 4bit
+  stream_layers: true
+  stream_source: auto
+  stream_buffers: 2
+  stream_read_ahead: 1
+  stream_vram_override: 4294967296
+  stream_loss_chunk: 128
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules:
+      - q_proj
+      - k_proj
+      - v_proj
+      - o_proj
+
+output: data/nflverse/pbp/soup_checkpoints
+experiment_name: gse_mind_8b_layer_stream_v1

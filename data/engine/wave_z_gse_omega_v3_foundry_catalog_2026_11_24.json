@@ -1,0 +1,55 @@
+{
+  "wave": "Wave_Z",
+  "date": "2026-11-24",
+  "source_report": "https://gemini.google.com/share/a309ead6a1cd",
+  "non_predictive_quarantined_repos": {
+    "alibaba/alpha": {
+      "prediction_weight": 0.0,
+      "non_predictive_quarantined": true,
+      "gpl_quarantined": false,
+      "reason": "Android app-startup PERT/DAG task scheduler (Java/XML), not quantitative alpha generation.",
+      "permitted_non_predictive_role": "DAG orchestration scheduling topology only."
+    },
+    "google-deepmind/lab": {
+      "prediction_weight": 0.0,
+      "non_predictive_quarantined": true,
+      "gpl_quarantined": true,
+      "reason": "GPL-2.0 Quake III first-person 3D maze navigation environment, non-sports domain.",
+      "permitted_non_predictive_role": "Clean-room concept study only; GPL-2.0 excluded from production runtime."
+    },
+    "liangdabiao/amazon-sorftime-research-MCP-skill": {
+      "prediction_weight": 0.0,
+      "non_predictive_quarantined": true,
+      "gpl_quarantined": false,
+      "reason": "E-commerce ASIN / SellerSprite / 1688 retail margin skill, zero predictive sports signal.",
+      "permitted_non_predictive_role": "SSE/mojibake JSON sanitizer concept only."
+    },
+    "stepfun-ai/gelab-zero": {
+      "prediction_weight": 0.0,
+      "non_predictive_quarantined": true,
+      "gpl_quarantined": false,
+      "reason": "Android ADB smartphone GUI click/slide automation agent.",
+      "permitted_non_predictive_role": "Sliding-window trajectory compression pattern only."
+    },
+    "darkzOGx/youtube-automation-agent": {
+      "prediction_weight": 0.0,
+      "non_predictive_quarantined": true,
+      "gpl_quarantined": false,
+      "reason": "YouTube script/TTS/thumbnail automation pipeline.",
+      "permitted_non_predictive_role": "Non-simulated empirical provenance guard pattern only."
+    }
+  },
+  "rspl_sepl_lineage": {
+    "rspl_substrate_sha256": "4a0391c86f75061f7690324e53f6f7bfa52513edd4b1c7873f49df834c35b1d4",
+    "total_commits": 4,
+    "active_commit_id": "sepl-003-spliced-master",
+    "active_metric_brier": 0.22049646548238652,
+    "rolled_back_count": 1
+  },
+  "wired_existing_modules": [
+    "intelligence/models/continuous_margin_superlearner_v2.py (probast_calibration + vickers_elkin_dca in run_v2_superlearner_walkforward)",
+    "intelligence/models/prop_quantile_matchup_engine.py (evaluate_ngs_rfid_nonstationary_huber_aci + compute_receiver_spatial_leverage)"
+  ],
+  "total_equations_in_matrix": 10051,
+  "matrix_sha256": "03c20be67e1993f1a84312f33038a6adb407b894d0e620386b1d346705786ff9"
+}

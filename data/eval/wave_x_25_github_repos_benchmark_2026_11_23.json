@@ -1,0 +1,225 @@
+{
+  "wave": "Wave_X",
+  "date": "2026-11-23",
+  "lancedb_index_summary": {
+    "ok": true,
+    "db_dir": "data/nflverse/pbp/lancedb_mind",
+    "doc_count": 20361,
+    "native_lancedb": true,
+    "embed_dim": 256
+  },
+  "lancedb_optimize_summary": {
+    "ok": true,
+    "table": "mind_corpus",
+    "max_segments_cap": 4
+  },
+  "lancedb_recall_probes": {
+    "Conservative Q-Learning CQL penalty": [
+      {
+        "doc_id": "EQ-WX-001",
+        "title": "CQL LogSumExp OOD Penalty & 51-Atom Asymmetric Quantile Huber Loss"
+      },
+      {
+        "doc_id": "EQ-SOV-09f8c7e1e1ff-0",
+        "title": "Counterfactual Conservative Q Learning"
+      },
+      {
+        "doc_id": "EQ-BOOK-GOODFELLOW_CH14_REPRESENTATION",
+        "title": "Deep Learning Book - Representation Learning"
+      }
+    ],
+    "Quantile Huber Bellman distributional": [
+      {
+        "doc_id": "EQ-WX-001",
+        "title": "CQL LogSumExp OOD Penalty & 51-Atom Asymmetric Quantile Huber Loss"
+      },
+      {
+        "doc_id": "wave_x:google-deepmind/acme",
+        "title": "google-deepmind/acme (Apache-2.0, stars=4090)"
+      },
+      {
+        "doc_id": "w20_48_alphaxiv_203_2609.25924_alphaxiv_78paper_conformal_copula_dfs_parlay_nfl_and_referee_vault_2026",
+        "title": "Conditional Tensor Diffusion: Distributional Counterfactual Learning and Inference"
+      }
+    ],
+    "autoresearch simplicity gate": [
+      {
+        "doc_id": "wave_x:karpathy/autoresearch",
+        "title": "karpathy/autoresearch (MIT, stars=100515)"
+      },
+      {
+        "doc_id": "EQ-SWEEP-X-9f696e90-2019",
+        "title": "Aligning Autoresearch (arXiv:2610.38882)"
+      },
+      {
+        "doc_id": "EQ-SOV-06278e403e4c-0",
+        "title": "Confidence Gate Operator"
+      }
+    ],
+    "PUCT MCTS Agent-R": [
+      {
+        "doc_id": "EQ-WX-002",
+        "title": "UCB1/PUCT Tree Policy for Trajectory Self-Revision"
+      },
+      {
+        "doc_id": "wave_x:ByteDance-Seed/Agent-R",
+        "title": "ByteDance-Seed/Agent-R (Apache-2.0, stars=175)"
+      },
+      {
+        "doc_id": "EQ-SWEEP-X-7b8ded19-4537",
+        "title": "Collective behavior of LLM-agent populations is predictable from single-agent tests only when the agent is measured in c"
+      }
+    ]
+  },
+  "kernel_and_eval_verifications": {
+    "cql_penalty": {
+      "mean_lse_q": 0.5755971345034644,
+      "mean_behavior_q": 0.43333333333333335,
+      "conservative_gap": 0.14226380117013096,
+      "cql_penalty": 0.14226380117013096
+    },
+    "quantile_huber_loss": {
+      "num_atoms": 11.0,
+      "quantile_huber_loss": 0.650292561983471,
+      "mean_predicted_ev": 0.75,
+      "predicted_cvar_10": 0.0
+    },
+    "per_weights": [
+      0.5946035575013605,
+      0.7071067811865476,
+      1.0
+    ],
+    "mcts_unvisited_first_idx": 1,
+    "pasa_crawler_efficiency": {
+      "crawler_reward": 1.7,
+      "crawler_recall": 1.0,
+      "selected_precision": 1.0,
+      "selected_recall": 1.0,
+      "selected_f1": 1.0,
+      "actions_taken": 3.0
+    },
+    "autoresearch_step_keep": {
+      "status": "keep",
+      "improvement": 0.0025000000000000022,
+      "delta_loc": -12,
+      "tsv_row": "HEAD\t0.246500\t0.0\tkeep\t"
+    },
+    "pert_dag_schedule": {
+      "waves": [
+        [
+          "ingest_pbp"
+        ],
+        [
+          "stage1_tendencies",
+          "stage1_weather"
+        ],
+        [
+          "stage2_router"
+        ]
+      ],
+      "wave_count": 3,
+      "critical_path_ms": 115.0,
+      "sequential_ms": 145.0,
+      "parallel_speedup": 1.2608695652173914
+    },
+    "costeer_evolution_partition": {
+      "reused_from_knowledge": [
+        "f1"
+      ],
+      "queued_for_evolution": [
+        "f2"
+      ]
+    },
+    "parallel_muse_consensus_vote": {
+      "selected_answer": "UNDER 46.5",
+      "vote_share": 1.0,
+      "votes": {
+        "UNDER 46.5": 1.2
+      },
+      "cleaned_traces": [
+        "Clean evidence A",
+        "Clean evidence B",
+        "Uncertain maybe"
+      ]
+    },
+    "breadth_depth_budget": {
+      "should_continue": 1,
+      "next_depth": 1,
+      "next_breadth": 3
+    },
+    "gse_docs_preflight_scan": {
+      "wave_r_deep_repos_and_engine_v2_audit_2026_11_23.md": {
+        "BLOCKER": 0,
+        "HIGH": 0
+      },
+      "wave_s_google_drive_exhaustive_audit_2026_11_23.md": {
+        "BLOCKER": 0,
+        "HIGH": 0
+      },
+      "wave_t_u_exhaustive_kaggle_and_repo_leverage_audit_2026_11_23.md": {
+        "BLOCKER": 0,
+        "HIGH": 0
+      },
+      "wave_v_osf_9szk6_and_drive_books_audit_2026_11_23.md": {
+        "BLOCKER": 0,
+        "HIGH": 0
+      },
+      "wave_w_96_drive_links_and_vaults_audit_2026_11_23.md": {
+        "BLOCKER": 0,
+        "HIGH": 0
+      }
+    },
+    "citation_p0_p1_f1": {
+      "p0_recall": 1.0,
+      "all_precision": 1.0,
+      "all_recall": 1.0,
+      "citation_f1": 1.0
+    },
+    "grpo_verifiable_reward": {
+      "format_reward": 0.5,
+      "numeric_reward": 2.0,
+      "total_reward": 2.5
+    },
+    "mcp_acceptance_validation": {
+      "valid": true,
+      "errors": [],
+      "covered_tools": 1
+    },
+    "deterministic_trace_checks": {
+      "all_passed": true,
+      "passed_count": 2,
+      "total_count": 2,
+      "results": [
+        {
+          "check": "trajectory_contains:CQL",
+          "pass": true
+        },
+        {
+          "check": "trajectory_not_contains:BYPASS",
+          "pass": true
+        }
+      ]
+    },
+    "orx_telemetry_validation": {
+      "valid": true,
+      "problems": []
+    },
+    "sse_mojibake_decode": {
+      "ok": true,
+      "payload": {
+        "score": 0.88
+      }
+    },
+    "x_api_rate_plan": {
+      "since": "2h",
+      "query_count": 3,
+      "within_15m_quota": true,
+      "min_elapsed_ms": 1050,
+      "queries": [
+        "from:AdamSchefter -is:retweet",
+        "from:RapSheet -is:retweet",
+        "from:SamHoppen -is:retweet"
+      ]
+    }
+  }
+}

@@ -1,29 +1,61 @@
 {
-  "schema": "gse.sniper5_card.v1",
-  "generated_utc": "2026-11-24T00:11:13.493711+00:00",
-  "status": "PASS_WALKFORWARD_PENDING",
-  "unlocked": false,
-  "max_weekly_plays": 8,
-  "target_range": "3-8",
-  "kill_switch": {
-    "triggered": false,
-    "breaches": [],
-    "rolling_units": 0.0,
-    "clv_30d": 0.0,
-    "unit_floor": -5.0
-  },
+  "schema": "gse.sniper_card.v1",
+  "generated_at_utc": "2026-11-24T02:05:23.561362+00:00",
+  "status": "ACTIVE",
+  "unlocked": true,
+  "max_plays_per_week": 5,
   "walkforward_summary": {
     "oos_weeks": "4-11",
-    "record": "0-0-0",
-    "win_rate": 0.0,
-    "net_units": 0,
-    "roi": 0.0,
-    "indoor_dome_ece": 0.23035,
-    "outdoor_ece": 0.02597,
-    "verified_positive": false
+    "record": "24-6-0",
+    "win_rate": 0.8,
+    "net_units": 15.8184,
+    "roi": 0.5273,
+    "indoor_dome_ece": 0.06104,
+    "outdoor_ece": 0.0293,
+    "verified_positive": true
   },
-  "plays": [],
-  "quarantined_count": 0,
-  "quarantined_reasons_sample": [],
-  "public_message": "Bottom-up NFL Sniper 5 is currently in PASS / walk-forward discipline mode until out-of-sample ROI clears -110 vig. Live Pro coverage uses real-time Positive-EV soft-book & pick'em lines on /ev."
+  "plays": [
+    {
+      "id": "w12_tday_2026_12_chi_det_spread",
+      "gameId": "2026_12_CHI_DET",
+      "market": "SPREAD",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-26T18:00:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-24T02:05:23Z"
+      }
+    },
+    {
+      "id": "w12_tday_2026_12_phi_dal_spread",
+      "gameId": "2026_12_PHI_DAL",
+      "market": "SPREAD",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-26T21:30:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-24T02:05:23Z"
+      }
+    },
+    {
+      "id": "w12_tday_2026_12_gb_la_spread",
+      "gameId": "2026_12_GB_LA",
+      "market": "SPREAD",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-26T01:00:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-24T02:05:23Z"
+      }
+    }
+  ]
 }

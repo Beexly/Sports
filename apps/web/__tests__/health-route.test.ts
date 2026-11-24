@@ -76,7 +76,11 @@ describe("/api/health", () => {
 
   it("uses the shared stale threshold, not a hard-coded 2h", () => {
     // Guards against re-introducing the old magic number that caused false 503s.
-    expect(probesSrc).toMatch(/REFRESH_STALE_AFTER_MINUTES/);
+    // The threshold is now applied through the quiet-window-aware classifier:
+    // the declared 02:30-06:30 CT window has no refresh cron inside it, so
+    // counting it as staleness produced a 503 every night (2026-11-24 gap).
+    expect(probesSrc).toMatch(/classifyRefreshFreshnessQuietWindowAware/);
+    expect(probesSrc).toMatch(/@\/lib\/data-reliability\/refresh-sla/);
     expect(probesSrc).not.toMatch(/ageHours\s*>\s*2/);
   });
 });
@@ -102,7 +106,13 @@ vi.mock("@sports/db", () => ({
 }));
 
 describe("/api/health — freshness threshold (executed)", () => {
+  // Pinned clock: the freshness verdict now discounts the declared
+  // 02:30-06:30 CT quiet window, so a wall-clock-dependent age would make the
+  // stale/healthy expectation flip depending on the hour the suite runs. 20:00Z
+  // is 14:00 CT — well outside the window, so a 245m-old run is genuinely stale.
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-24T20:00:00.000Z"));
     dbMocks.queryRaw.mockReset();
     dbMocks.ingestionRunFindFirst.mockReset();
     // DB ping always healthy so the ingestion check drives the outcome.
@@ -121,6 +131,7 @@ describe("/api/health — freshness threshold (executed)", () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllEnvs();
     resetNflverseTableCacheForTests();

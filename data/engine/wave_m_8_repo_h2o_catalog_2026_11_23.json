@@ -1,0 +1,94 @@
+{
+  "schema": "gse.wave_m_8_repo_h2o_catalog.v1",
+  "generated_at_utc": "2026-11-24T03:47:35Z",
+  "unique_repo_count": 8,
+  "matrix_registration": {
+    "registered": 0,
+    "added_ids": [],
+    "total_equations": 9976,
+    "matrix_sha256": "59aec2f39cb04dd828fced02c50d3f9c431061b099e6320b7bcb5f390288dce3"
+  },
+  "repositories": [
+    {
+      "slug": "h2oai/h2o-3",
+      "url": "https://github.com/h2oai/h2o-3",
+      "stars": 7528,
+      "language": "Java/Python",
+      "license": "Apache-2.0",
+      "http_verified_2026_11_23": 200,
+      "status": "WIRED_EXECUTABLE",
+      "gse_role": "AutoML SuperLearner StackedEnsemble (GLM+DRF+XRT+GBM -> non-negative convex log-loss metalearner + MOJO spec) wired in intelligence/models/h2o_superlearner_stacked_ensemble.py."
+    },
+    {
+      "slug": "h2oai/h2ogpt",
+      "url": "https://github.com/h2oai/h2ogpt",
+      "stars": 11913,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "http_verified_2026_11_23": 200,
+      "status": "INGESTED_LOCAL_RAG_REF",
+      "gse_role": "Private local document/image/video RAG patterns mapped alongside LanceDB Hybrid Mind RAG."
+    },
+    {
+      "slug": "h2oai/h2o-llmstudio",
+      "url": "https://github.com/h2oai/h2o-llmstudio",
+      "stars": 5199,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "http_verified_2026_11_23": 200,
+      "status": "INGESTED_TRAINER_FINETUNE_REF",
+      "gse_role": "No-code LoRA/QLoRA fine-tuning reference for downstream Windows trainer consumption of data/mind_staging/*.jsonl."
+    },
+    {
+      "slug": "h2oai/enterprise-h2ogpte",
+      "url": "https://github.com/h2oai/enterprise-h2ogpte",
+      "stars": 89,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "http_verified_2026_11_23": 200,
+      "status": "INGESTED_ENTERPRISE_RAG_REF",
+      "gse_role": "Agentic enterprise RAG & chunking evaluation workflow reference."
+    },
+    {
+      "slug": "h2oai/sparkling-water",
+      "url": "https://github.com/h2oai/sparkling-water",
+      "stars": 982,
+      "language": "Scala",
+      "license": "Apache-2.0",
+      "http_verified_2026_11_23": 200,
+      "status": "INGESTED_SPARK_SCALE_REF",
+      "gse_role": "Spark + H2O distributed feature pipeline bridge contract for future multi-decade PBP scaling."
+    },
+    {
+      "slug": "h2oai/h2o-tutorials",
+      "url": "https://github.com/h2oai/h2o-tutorials",
+      "stars": 1496,
+      "language": "Jupyter Notebook",
+      "license": "NONE_STATED",
+      "http_verified_2026_11_23": 200,
+      "status": "INGESTED_AUTOML_RECIPES",
+      "gse_role": "StackedEnsemble cross-validation & regularized GLM reference recipes."
+    },
+    {
+      "slug": "h2oai/h2o-danube3",
+      "url": "https://github.com/h2oai/h2o-danube3",
+      "stars": 0,
+      "language": "N/A",
+      "license": "N/A",
+      "http_verified_2026_11_23": 404,
+      "status": "VERIFIED_GITHUB_HTTP_404",
+      "gse_role": "Honest provenance log: GitHub slug returned HTTP 404 on 2026-11-23 (H2O Danube3 weights reside on HuggingFace h2oai/h2o-danube3-*)."
+    },
+    {
+      "slug": "h2oai/h2o-wizard-lm",
+      "url": "https://github.com/h2oai/h2o-wizard-lm",
+      "stars": 0,
+      "language": "N/A",
+      "license": "N/A",
+      "http_verified_2026_11_23": 404,
+      "status": "VERIFIED_GITHUB_HTTP_404",
+      "gse_role": "Honest provenance log: GitHub slug returned HTTP 404 on 2026-11-23 (never fabricated as HTTP 200)."
+    }
+  ],
+  "catalog_sha256": "1979b0e6aa6fcc59a9631a4ba2c7e021cabd5bec624bf85dbce28e7339ebd426"
+}

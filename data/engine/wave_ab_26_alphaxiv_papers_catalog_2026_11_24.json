@@ -1,0 +1,251 @@
+{
+  "wave": "Wave_AB",
+  "date": "2026-11-24",
+  "alphaxiv_chat_id": "01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+  "chat_id_resolution": "alphaXiv client UI query parameter only (sign-in gated with no public chat payload); all 26 linked arXiv papers constitute the verified corpus.",
+  "paper_count": 26,
+  "arxiv_ids": [
+    "2303.17863",
+    "2308.02414",
+    "2611.08445",
+    "2603.17866",
+    "2003.10791",
+    "2002.01193",
+    "2601.00748",
+    "2607.01722",
+    "2606.24171",
+    "2609.23668",
+    "2606.03332",
+    "2604.24517",
+    "2604.01491",
+    "2607.08744",
+    "2606.31020",
+    "2607.20239",
+    "2111.03153",
+    "2608.28482",
+    "2106.00170",
+    "2412.02777",
+    "2505.22332",
+    "2503.16395",
+    "2501.05873",
+    "2409.04889",
+    "2508.05891",
+    "2109.07570"
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2303.17863",
+      "version": "v2",
+      "title": "Can the hot hand phenomenon be modelled? A Bayesian hidden Markov approach",
+      "authors": "Javier Calvo, Carmen Armero, Luigi Spezia",
+      "kernel_symbol": "CovariateDrivenStickyHMM.stationary_and_sojourn_metrics",
+      "core_equation": "P_i(x) = [[p^{CC}, p^{CH}], [p^{HC}, p^{HH}]]; E[sojourn_H] = 1/(1 - p^{HH}); pi = pi*Gamma"
+    },
+    {
+      "arxiv_id": "2308.02414",
+      "version": "v3",
+      "title": "A State-Space Perspective on Modelling and Inference for Online Skill Rating",
+      "authors": "Samuel Duffield, Samuel Power, Lorenzo Rimella",
+      "kernel_symbol": "CovariateDrivenStickyHMM.forward_filter_and_smooth",
+      "core_equation": "Predict_{k+1|k} = int K(x_{k+1}|x_k) Filter_k dx_k; Smooth_{k|K} backward recursion"
+    },
+    {
+      "arxiv_id": "2611.08445",
+      "version": "v1",
+      "title": "A Hidden Markov Preference Model for Online Prediction of Adversary Actions",
+      "authors": "Angel Daruna, Michael Cogswell, Caixia Shan",
+      "kernel_symbol": "CovariateDrivenStickyHMM.predict_masked_action_probs",
+      "core_equation": "P_eta(z'|z,x) propto exp(kappa*I[z'=z] + eta_{z'}^T x); p_theta(a|x,z) masked over feasible actions"
+    },
+    {
+      "arxiv_id": "2603.17866",
+      "version": "v3",
+      "title": "NFL step-and-turn: A generative framework for evaluating player movement in American football",
+      "authors": "Quang Nguyen, Ronald Yurko",
+      "kernel_symbol": "evaluate_step_and_turn_von_mises",
+      "core_equation": "S ~ N(X*beta_SL, sig^2); Theta ~ vonMises(2*arctan(alpha + X*beta_TA), kappa)"
+    },
+    {
+      "arxiv_id": "2003.10791",
+      "version": "v1",
+      "title": "Predicting play calls in the National Football League using hidden Markov models",
+      "authors": "Marius Otting",
+      "kernel_symbol": "CovariateDrivenStickyHMM",
+      "core_equation": "L(theta) = delta * P(y_1) * Gamma^{(2)} * P(y_2) * ... * P(y_T) * 1"
+    },
+    {
+      "arxiv_id": "2002.01193",
+      "version": "v2",
+      "title": "A copula-based multivariate hidden Markov model for modelling momentum in football",
+      "authors": "Marius Otting, Roland Langrock, Antonello Maruotti",
+      "kernel_symbol": "compute_gaussian_copula_hmm_emission",
+      "core_equation": "c_rho(u_1,u_2) = (1-rho^2)^{-1/2} exp(-(rho^2(z_1^2+z_2^2) - 2*rho*z_1*z_2)/(2*(1-rho^2)))"
+    },
+    {
+      "arxiv_id": "2601.00748",
+      "version": "v1",
+      "title": "A Machine Learning Framework for Off Ball Defensive Role and Performance Evaluation in Football",
+      "authors": "Harry Groom, Tingwei Wang, Francesco Belo",
+      "kernel_symbol": "compute_defensive_convergence_and_gca",
+      "core_equation": "GCA_{tj} = min_{g} sum_k P(a_{tk}|ghost_g) - sum_k P(a_{tk}|actual); v_conv = (v_a-v_d).(p_d-p_a)/||p_d-p_a||"
+    },
+    {
+      "arxiv_id": "2607.01722",
+      "version": "v2",
+      "title": "An Adaptive Glicko-2 Rating Framework for Probabilistic Football Forecasting and Season Simulation",
+      "authors": "Linh Nguyen, Bao Tran",
+      "kernel_symbol": "adaptive_glicko2_shock_update",
+      "core_equation": "RD' = sqrt(RD^2 + sig^2 + gamma_shock*shock); ordered-logit draw probability with tie cutpoint"
+    },
+    {
+      "arxiv_id": "2606.24171",
+      "version": "v1",
+      "title": "Predicting the 2026 FIFA World Cup with Sufficient Dimension Reduction of Elo Rating Histories",
+      "authors": "Mohsen Rezaei, Morteza Samadi",
+      "kernel_symbol": "fit_transform_elo_history_sdr",
+      "core_equation": "SIR: Y _|_ X | B^T X via eigendecomposition of Sigma_Z^{-1} sum_h p_h m_h m_h^T"
+    },
+    {
+      "arxiv_id": "2609.23668",
+      "version": "v2",
+      "title": "Fast Graph Laplacian Estimation using Effective Resistance",
+      "authors": "Oskar Kjellson, Claudio Altafini, Emma Tegling",
+      "kernel_symbol": "estimate_fast_resistance_graph_laplacian",
+      "core_equation": "R_hat_{ij} = (S_{ii} + S_{jj} - 2*S_{ij})^gamma; non-iterative W_{ij} = 1/(R_hat_{ij} + eps) for n < p"
+    },
+    {
+      "arxiv_id": "2606.03332",
+      "version": "v1",
+      "title": "Tailoring Strictly Proper Scoring Rules for Downstream Tasks: An Application to Causal Inference",
+      "authors": "Victor Plaud, Alexandre Perez-Lebel, Marin Saillenfest",
+      "kernel_symbol": "compute_tailored_bregman_scoring_loss",
+      "core_equation": "L_w(p, y) = int_p^y (y - u) * w(u) du with w_{IPW}(u) = 1/(u^2 (1-u)^2)"
+    },
+    {
+      "arxiv_id": "2604.24517",
+      "version": "v2",
+      "title": "Prior-Agnostic Robust Forecast Aggregation",
+      "authors": "Yiling Chen, Binghui Peng, Bo Tang",
+      "kernel_symbol": "aggregate_prior_agnostic_minimax",
+      "core_equation": "p_minimax minimizes worst-case prior regret over calibrated expert hull [min p_i, max p_i]"
+    },
+    {
+      "arxiv_id": "2604.01491",
+      "version": "v2",
+      "title": "Opponent-Adjusted Evaluation of NFL Pass Protection and Pass Rush",
+      "authors": "Fabian Pipping-Gamon, Dominik Gebauer, Hyunwoo Lee",
+      "kernel_symbol": "fit_ridge_bradley_terry_pass_block",
+      "core_equation": "logit(p_k) = alpha + r_{i(k)} - (1/m_k)*sum_{j in J_k} b_j + delta*I[m_k>=2]; w_c = beta_c / beta_sack"
+    },
+    {
+      "arxiv_id": "2607.08744",
+      "version": "v1",
+      "title": "Algorithmic Expert Aggregation",
+      "authors": "Yuhang Tang, Tianyi Zhang",
+      "kernel_symbol": "recalibrate_joint_expert_contingency",
+      "core_equation": "Joint self-calibrated expert aggregation f_hat(p_1,...,p_m) maintaining global ECE calibration"
+    },
+    {
+      "arxiv_id": "2606.31020",
+      "version": "v1",
+      "title": "Robust Aggregation of Calibrated Forecasts",
+      "authors": "Yuxuan Guo, Yingying Li, Xiaowei Mu",
+      "kernel_symbol": "recalibrate_joint_expert_contingency",
+      "core_equation": "Joint disagreement contingency table over expert quantiles & spread outperforming Optimal-in-Hindsight"
+    },
+    {
+      "arxiv_id": "2607.20239",
+      "version": "v1",
+      "title": "Adaptive Bayesian Online Learning via Expert Aggregation",
+      "authors": "Sung Hyun Jun, Ilsang Ohn",
+      "kernel_symbol": "run_adaptive_bayesian_online_expert_grid",
+      "core_equation": "w_{t+1}^{(m)}(eta) propto w_t^{(m)}(eta) exp(-eta * loss_t^{(m)}); meta-pool across learning-rate grid"
+    },
+    {
+      "arxiv_id": "2111.03153",
+      "version": "v2",
+      "title": "Are You Smarter Than a Random Expert? The Robust Aggregation of Substitutable Signals",
+      "authors": "Eric Neyman, Tim Roughgarden",
+      "kernel_symbol": "aggregate_substitutable_extremized",
+      "core_equation": "logit(p_agg) = logit(p_0) + d(m, gamma) * (mean(logit(p_i)) - logit(p_0))"
+    },
+    {
+      "arxiv_id": "2608.28482",
+      "version": "v2",
+      "title": "How Proper Scoring Rules Shape LLM Forecasting",
+      "authors": "Ben Turtel, Mateusz Wilczewski, Johan Skotheim",
+      "kernel_symbol": "evaluate_proper_scoring_rule_family",
+      "core_equation": "Spherical(p,y) = 1 - (y*p+(1-y)*(1-p))/sqrt(p^2+(1-p)^2); Beta w(u) = u^{a-1}(1-u)^{b-1}"
+    },
+    {
+      "arxiv_id": "2106.00170",
+      "version": "v3",
+      "title": "Adaptive Conformal Inference Under Distribution Shift",
+      "authors": "Isaac Gibbs, Emmanuel Candes",
+      "kernel_symbol": "run_locally_weighted_aci",
+      "core_equation": "q_t = WeightedQuantile_{1-alpha_t}(r_{<t}, w_{<t}); alpha_{t+1} = alpha_t + gamma*(alpha - err_t)"
+    },
+    {
+      "arxiv_id": "2412.02777",
+      "version": "v1",
+      "title": "How to quantify the coherence of a set of beliefs",
+      "authors": "Tobias Hess, Seth Levine",
+      "kernel_symbol": "project_beliefs_to_coherent_polytope",
+      "core_equation": "L*(q) = min_{p in C(E)} sum_i D_{Bregman}(p_i, q_i) onto monotone implication polytope"
+    },
+    {
+      "arxiv_id": "2505.22332",
+      "version": "v2",
+      "title": "Credal Prediction based on Relative Likelihood",
+      "authors": "Tobias Lohr, Paul Hofman, Felix Mohr",
+      "kernel_symbol": "compute_relative_likelihood_credal_set",
+      "core_equation": "C(x) = {p : L(p)/L(p_ML) >= alpha_cut}; Credal Efficiency = 1 - (p_upper - p_lower)"
+    },
+    {
+      "arxiv_id": "2503.16395",
+      "version": "v4",
+      "title": "Truthful Elicitation of Imprecise Forecasts",
+      "authors": "Shubham Singh, Siu Lun Chau, Krikamol Muandet",
+      "kernel_symbol": "score_imprecise_credal_forecast",
+      "core_equation": "Savage credal score s([lo, hi], y) = kappa*min_ext S(ext,y) + (1-kappa)*S(mid,y)"
+    },
+    {
+      "arxiv_id": "2501.05873",
+      "version": "v1",
+      "title": "Forecasting Soccer Matches through Distributions",
+      "authors": "Tiago Mendes-Neves, Youssef Baghoussi, Rui Meireles",
+      "kernel_symbol": "simulate_quantity_quality_match_outcomes",
+      "core_equation": "Points = N_opp(Elo) * Q_opp(Elo) simulated jointly via independent opportunity quantity & quality"
+    },
+    {
+      "arxiv_id": "2409.04889",
+      "version": "v1",
+      "title": "Moving from Machine Learning to Statistics: the case of Expected Points in American football",
+      "authors": "Ryan S. Brill, Ryan Yee, Sameer K. Deshpande",
+      "kernel_symbol": "fit_catalytic_prior_multinomial_ep",
+      "core_equation": "Drive weights 1/N_drive + catalytic pseudo-data mass tau weighted multinomial 7-class NFL EP"
+    },
+    {
+      "arxiv_id": "2508.05891",
+      "version": "v1",
+      "title": "Bayesian weighted discrete-time dynamic models for association football prediction",
+      "authors": "Roberto Macri-Demartino, Leonardo Egidi, Nicola Torelli",
+      "kernel_symbol": "dynamic_commensurate_bivariate_poisson_probs",
+      "core_equation": "Bivariate Poisson P(X,Y) with commensurate period-weighted intensity theta_t = (tau/(tau+1))*theta_{t-1} + signal/(tau+1)"
+    },
+    {
+      "arxiv_id": "2109.07570",
+      "version": "v1",
+      "title": "Predicting the outcome of team movements -- Player time series analysis using fuzzy and deep methods for representation learning",
+      "authors": "Mehdi Shokrollahi, Seyed Ali Rohani, Ali Nobakhti",
+      "kernel_symbol": "encode_fuzzy_spatial_formation",
+      "core_equation": "Permutation-invariant normalized Gaussian spatial & velocity fuzzy zone membership matrix"
+    }
+  ],
+  "wired_production_modules": [
+    "intelligence/models/wave_aa_gse_omega_v3_foundry_engine.py (GSEOmegaV3FoundryEngine.predict_matchup_with_credal_and_bregman)",
+    "intelligence/models/wave_z_gse_omega_v3_autoresearch_engine.py (run_locally_weighted_aci export)"
+  ],
+  "total_equations_in_matrix": 10067,
+  "matrix_sha256": "2f942bf439ffdd323ac786049236e1a842786c411fe4216d07decb0e80d7c5fc"
+}

@@ -1,0 +1,282 @@
+{
+  "schema": "gse.wave_o_deep_source_extraction_benchmark.v1",
+  "generated_at_utc": "2026-11-24T03:51:06Z",
+  "matrix_registration": {
+    "registered": 5,
+    "added_ids": [
+      "EQ-WO-H2O-TE-001",
+      "EQ-WO-SPLINK-TF-002",
+      "EQ-WO-UNRAVEL-GNN-003",
+      "EQ-WO-COLPALI-MAXSIM-004",
+      "EQ-WO-DSBOT-STEWARD-005"
+    ],
+    "total_equations": 9976,
+    "matrix_sha256": "59aec2f39cb04dd828fced02c50d3f9c431061b099e6320b7bcb5f390288dce3"
+  },
+  "fixes_and_upgrades": {
+    "f4_trench_mismatch_diff_bug_fixed": true,
+    "h2o_sigmoid_target_encoding_columns": [
+      "f7_coach_ats_te_diff",
+      "f7_coach_over_te_sum",
+      "f7_stadium_over_te",
+      "f7_ref_home_cover_bias",
+      "f7_ref_over_rate"
+    ],
+    "pandas4_inplace_drop_cleaned": true
+  },
+  "spread_superlearner_none_vs_logit": {
+    "none_overall": {
+      "n": 2231,
+      "wins": 1108,
+      "losses": 1123,
+      "accuracy": 0.4966,
+      "brier": 0.25002,
+      "log_loss": 0.69319
+    },
+    "logit_overall": {
+      "n": 2231,
+      "wins": 1107,
+      "losses": 1124,
+      "accuracy": 0.4962,
+      "brier": 0.25002,
+      "log_loss": 0.69318
+    },
+    "none_dome": {
+      "n": 678,
+      "wins": 337,
+      "losses": 341,
+      "accuracy": 0.4971,
+      "brier": 0.25,
+      "log_loss": 0.69314
+    },
+    "logit_dome": {
+      "n": 678,
+      "wins": 336,
+      "losses": 342,
+      "accuracy": 0.4956,
+      "brier": 0.24999,
+      "log_loss": 0.69313
+    },
+    "none_2026": {
+      "n": 156,
+      "wins": 80,
+      "losses": 76,
+      "accuracy": 0.5128,
+      "brier": 0.24714,
+      "log_loss": 0.68741
+    },
+    "logit_2026": {
+      "n": 156,
+      "wins": 80,
+      "losses": 76,
+      "accuracy": 0.5128,
+      "brier": 0.24713,
+      "log_loss": 0.68739
+    }
+  },
+  "totals_superlearner_none_vs_logit": {
+    "none_overall": {
+      "n": 2269,
+      "wins": 1179,
+      "losses": 1090,
+      "accuracy": 0.5196,
+      "brier": 0.24925,
+      "log_loss": 0.69165
+    },
+    "logit_overall": {
+      "n": 2269,
+      "wins": 1179,
+      "losses": 1090,
+      "accuracy": 0.5196,
+      "brier": 0.24925,
+      "log_loss": 0.69165
+    },
+    "none_outdoor": {
+      "n": 1584,
+      "wins": 817,
+      "losses": 767,
+      "accuracy": 0.5158,
+      "brier": 0.24915,
+      "log_loss": 0.69144
+    },
+    "logit_outdoor": {
+      "n": 1584,
+      "wins": 817,
+      "losses": 767,
+      "accuracy": 0.5158,
+      "brier": 0.24915,
+      "log_loss": 0.69144
+    }
+  },
+  "f4_trench_lofo_post_fix": {
+    "brier_without_family": 0.25167,
+    "marginal_brier_contribution": -0.00036
+  },
+  "f7_situational_lofo_with_h2o_te": {
+    "brier_without_family": 0.25219,
+    "marginal_brier_contribution": 0.00016
+  },
+  "splink_em_and_tf_proof": {
+    "ff_playerids_loaded": 12542,
+    "unique_surnames": 5049,
+    "em_convergence": {
+      "converged": true,
+      "iterations": 25,
+      "unique_patterns": 7,
+      "total_pairs": 480,
+      "lambda_prior": 0.625042,
+      "m_probs": [
+        [
+          0.000106,
+          0.499927,
+          0.499966
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "u_probs": [
+        [
+          0.994378,
+          0.005622,
+          0.0
+        ],
+        [
+          0.961219,
+          0.038781
+        ],
+        [
+          0.700078,
+          0.299922
+        ]
+      ]
+    },
+    "williams_surname_tf": 0.017861,
+    "tagovailoa_surname_tf": 0.000159,
+    "williams_tf_log2_adj": -1.844,
+    "tagovailoa_tf_log2_adj": 2.5808,
+    "tf_separation_delta_bits": 4.4248
+  },
+  "unravel_gnn_and_bdb_proof": {
+    "bdb_presnap_priors": {
+      "ok": true,
+      "bdb_plays_rows": 16124,
+      "by_offense_formation": {
+        "EMPTY": {
+          "plays": 1342,
+          "mean_expected_points": 1.8227,
+          "play_action_rate": 0.0075,
+          "unblocked_pressure_rate": 0.0656,
+          "mean_time_to_throw_s": 2.5998
+        },
+        "I_FORM": {
+          "plays": 1035,
+          "mean_expected_points": 2.522,
+          "play_action_rate": 0.2444,
+          "unblocked_pressure_rate": 0.029,
+          "mean_time_to_throw_s": 3.2621
+        },
+        "JUMBO": {
+          "plays": 125,
+          "mean_expected_points": 3.9093,
+          "play_action_rate": 0.16,
+          "unblocked_pressure_rate": 0.032,
+          "mean_time_to_throw_s": 3.1122
+        },
+        "PISTOL": {
+          "plays": 641,
+          "mean_expected_points": 2.5948,
+          "play_action_rate": 0.2808,
+          "unblocked_pressure_rate": 0.039,
+          "mean_time_to_throw_s": 2.7825
+        },
+        "SHOTGUN": {
+          "plays": 8791,
+          "mean_expected_points": 2.1185,
+          "play_action_rate": 0.1293,
+          "unblocked_pressure_rate": 0.0466,
+          "mean_time_to_throw_s": 2.6727
+        },
+        "SINGLEBACK": {
+          "plays": 3915,
+          "mean_expected_points": 2.4947,
+          "play_action_rate": 0.2866,
+          "unblocked_pressure_rate": 0.0373,
+          "mean_time_to_throw_s": 3.1259
+        },
+        "WILDCAT": {
+          "plays": 87,
+          "mean_expected_points": 3.2843,
+          "play_action_rate": 0.2529,
+          "unblocked_pressure_rate": 0.0115,
+          "mean_time_to_throw_s": 2.7131
+        }
+      },
+      "coverage_supplement": {
+        "rows": 173150,
+        "unique_games": 272,
+        "targeted_defender_rate": 0.0751,
+        "top_coverage_responsibilities": {
+          "UNKNOWN": 82132,
+          "MAN": 20364,
+          "CURL FLAT": 14117,
+          "HOOK CURL": 12808,
+          "THIRD": 12536,
+          "QUARTER": 11037,
+          "HOLE": 7208,
+          "HALF": 5211
+        }
+      }
+    },
+    "gnn_node_shape": [
+      23,
+      20
+    ],
+    "gnn_edge_shape": [
+      179,
+      9
+    ],
+    "delaunay_plus_ball_density": 0.3384
+  },
+  "ocr_colpali_lancedb_proof": {
+    "olmocr_anchor_proof": {
+      "pdf_found": true,
+      "pdf_basename": "01-review-and-audit.pdf",
+      "merged_image_count": 0,
+      "anchor_char_len": 317
+    },
+    "ocrflux_cross_page_merge": {
+      "merged": true,
+      "header_deduplicated": true,
+      "row_count": 3,
+      "col_count": 2
+    },
+    "omnidoc_table_structure_roundtrip_fidelity": 1.0,
+    "deepseek_ngram_loop_removed": 2,
+    "colpali_inbatch_maxsim": [
+      2.0,
+      1.0
+    ],
+    "colpali_binary_quantized_maxsim": 2.0,
+    "union_find_merged_boxes": 2,
+    "lancedb_2stage_top_hit": {
+      "doc_id": "EQ-AERO-001",
+      "rrf_score": 0.048223
+    }
+  },
+  "challenger_verdict_vs_naive_43feat": {
+    "eligible": true,
+    "brier_delta": -0.00103,
+    "accuracy_delta": 0.003,
+    "legs": {
+      "brier_non_regression": true,
+      "monotonic_tiers": true,
+      "zero_leakage_verified": true
+    }
+  }
+}

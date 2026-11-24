@@ -1,0 +1,124 @@
+{
+  "wave": "Wave_V",
+  "date": "2026-11-23",
+  "lancedb_index_summary": {
+    "ok": true,
+    "db_dir": "data/nflverse/pbp/lancedb_mind",
+    "doc_count": 20361,
+    "native_lancedb": true,
+    "embed_dim": 256,
+    "additive_wave_w_rebuild": true
+  },
+  "lancedb_optimize_summary": {
+    "ok": true,
+    "table": "mind_corpus",
+    "max_segments_cap": 4
+  },
+  "lancedb_recall_checks": {
+    "Ed Miller synthetic hold": [
+      {
+        "doc_id": "EQ-WV-001",
+        "title": "Cross-Book Synthetic Overround & Joint-Tail SGP Fair Multiplier"
+      },
+      {
+        "doc_id": "wave_v:book_ed_miller_logic#c0",
+        "title": "Ed Miller - The Logic of Sports Betting [part 0]"
+      },
+      {
+        "doc_id": "EQ-CMU-PRWR-HOLD",
+        "title": "CMU Capstone Team 19 Pass Rush Win Rate Decay & Play-Action Protection Hold Time"
+      }
+    ],
+    "2026 NFL Rulebook kickoff": [
+      {
+        "doc_id": "EQ-WV-002",
+        "title": "Dynamic Kickoff Expected Field Position Delta & 10-Second Runoff Erosion"
+      },
+      {
+        "doc_id": "EQ-OCR2-DOC-069-OPS-2026-NFL-RULEBOOK-FI",
+        "title": "OCR Extracted Formula (ops-2026-NFL-Rulebook-FINAL.pdf)"
+      },
+      {
+        "doc_id": "mind_2026_11_23_wave_l_books_pdfs_10yr_corpus:mind_2026_11_23_wave_l_books_pdfs_10yr_corpus#157",
+        "title": "Microsoft Word - 02 - Rulebook Tab.docx"
+      }
+    ],
+    "Goal-line Algorithms": [
+      {
+        "doc_id": "EQ-WV-005",
+        "title": "Poisson Goal/Score Joint PMF One-Score Parity Variance"
+      },
+      {
+        "doc_id": "mind_ws2_thm_01721",
+        "title": "MegaSweepCorpusRow A (GDrive_MegaSweep::MANIFEST.md)"
+      },
+      {
+        "doc_id": "mind_2026_11_06_zero_skip_theorems_and_archeology:mind_ws2_thm_01721",
+        "title": "MegaSweepCorpusRow A (GDrive_MegaSweep::MANIFEST.md)"
+      }
+    ]
+  },
+  "kernel_verifications": {
+    "synthetic_hold": {
+      "best_odds_a": 1.95,
+      "best_odds_b": 1.98,
+      "synthetic_overround": 1.017871017871018,
+      "synthetic_hold": 0.01755725190839704,
+      "fair_prob_a": 0.5038167938931298,
+      "fair_prob_b": 0.4961832061068702,
+      "is_synthetic_arb": 0.0
+    },
+    "sgp_correlation_multiplier": {
+      "independent_prob": 0.13478400000000001,
+      "correlated_prob": 0.19966666666666666,
+      "correlation_multiplier": 1.4813825577714463
+    },
+    "dynamic_kickoff_touchback_35": {
+      "expected_start_own_yd": 35.0,
+      "ep_vs_legacy_25_baseline": 0.56
+    },
+    "dynamic_kickoff_short_40": {
+      "expected_start_own_yd": 40.0,
+      "ep_vs_legacy_25_baseline": 0.84
+    },
+    "ten_second_runoff_end_half": {
+      "runoff_triggered": 1.0,
+      "seconds_lost": 8.0,
+      "post_runoff_seconds": 0.0,
+      "ends_half_immediately": 1.0,
+      "timeout_spared": 0.0,
+      "defense_timeouts_remaining": 1.0
+    },
+    "nash_equilibrium_2x2": {
+      "off_run_prob": 0.56,
+      "off_pass_prob": 0.43999999999999995,
+      "def_box_prob": 0.4000000000000001,
+      "def_pass_shell_prob": 0.5999999999999999,
+      "equilibrium_epa": 0.072
+    },
+    "log_domain_sinkhorn_ot": {
+      "transport_cost": 0.2300000026027557,
+      "marginal_l1_error": 6.106226635438361e-16
+    },
+    "low_score_state_flip_soccer": {
+      "p_home_win": 0.4398224125864923,
+      "p_draw": 0.2603878536052508,
+      "p_away_win": 0.29978973380825696,
+      "p_within_one_score": 0.666018407935861,
+      "state_flip_volatility": 0.41304708229925846
+    },
+    "low_score_state_flip_nfl": {
+      "p_home_win": 0.4604861031806341,
+      "p_draw": 0.18401763992989326,
+      "p_away_win": 0.3554962568894725,
+      "p_within_one_score": 0.5124751505361332,
+      "state_flip_volatility": 0.23151267427597735
+    },
+    "narrative_overreaction_shrinkage": {
+      "model_weight": 0.2272727272727273,
+      "market_anchor_weight": 0.7727272727272727,
+      "shrunk_prob": 0.5952889963426561,
+      "delta_from_market": 0.05528899634265605
+    }
+  }
+}

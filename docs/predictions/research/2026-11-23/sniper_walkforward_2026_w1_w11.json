@@ -1,10 +1,18 @@
 {
-  "schema": "gse.walkforward_2026_w1_w11.v2",
+  "schema": "gse.walkforward_2026_w1_w11.v3",
   "total_games_in_parquet": 162,
   "oos_weeks_evaluated": "4-11",
   "oos_graded_games": 111,
   "short_week_games_evaluated": 8,
-  "features_wired": 15,
+  "features_wired": 20,
+  "multi_season_ats_priors": {
+    "min_season": 2019,
+    "max_season": 2025,
+    "outdoor_home_cover_rate": 0.488446,
+    "outdoor_n": 1255,
+    "dome_home_cover_rate": 0.485166,
+    "dome_n": 573
+  },
   "ess_gate": {
     "state": "ACTIVE",
     "abstain": false,
@@ -13,33 +21,513 @@
     "concentration": 10.978,
     "max_concentration": 12.42
   },
-  "overall_brier_model": 0.24918,
+  "overall_brier_model": 0.2294,
   "overall_brier_close_baseline": 0.25,
-  "hmnn_2004_06963v3_elbo_brier": 0.25891,
-  "hmnn_2004_06963v3_mean_ci95_width": 0.5218,
+  "hmnn_2004_06963v3_elbo_brier": 0.22952,
+  "hmnn_2004_06963v3_mean_ci95_width": 0.4917,
   "environment_metrics": {
     "indoor_dome": {
-      "games": 35,
-      "ece": 0.23035,
-      "brier_model": 0.23131,
+      "games": 34,
+      "ece": 0.06104,
+      "brier_model": 0.1778,
       "brier_close_baseline": 0.25
     },
     "outdoor": {
-      "games": 76,
-      "ece": 0.02597,
-      "brier_model": 0.2574,
+      "games": 77,
+      "ece": 0.0293,
+      "brier_model": 0.25218,
       "brier_close_baseline": 0.25
     }
   },
+  "google_research_uq_audit": {
+    "overall": {
+      "n": 111,
+      "ece": 0.04632,
+      "brier": 0.229399,
+      "nll": 0.651075,
+      "reliability": 0.006686,
+      "resolution": 0.019396,
+      "uncertainty": 0.239266,
+      "murphy_residual": 0.00284263,
+      "threshold_accuracy_curve": {
+        "0.52": {
+          "count": 10,
+          "accuracy": 0.5,
+          "mean_prob": 0.5206
+        },
+        "0.55": {
+          "count": 0,
+          "accuracy": null,
+          "mean_prob": null
+        },
+        "0.58": {
+          "count": 0,
+          "accuracy": null,
+          "mean_prob": null
+        },
+        "0.60": {
+          "count": 0,
+          "accuracy": null,
+          "mean_prob": null
+        },
+        "0.65": {
+          "count": 0,
+          "accuracy": null,
+          "mean_prob": null
+        }
+      }
+    },
+    "two_sided_picked_side": {
+      "n": 111,
+      "ece": 0.092014,
+      "brier": 0.229399,
+      "nll": 0.651075,
+      "reliability": 0.012373,
+      "resolution": 0.033816,
+      "uncertainty": 0.249006,
+      "murphy_residual": 0.00183549,
+      "threshold_accuracy_curve": {
+        "0.52": {
+          "count": 44,
+          "accuracy": 0.727273,
+          "mean_prob": 0.684789
+        },
+        "0.55": {
+          "count": 34,
+          "accuracy": 0.794118,
+          "mean_prob": 0.733079
+        },
+        "0.58": {
+          "count": 34,
+          "accuracy": 0.794118,
+          "mean_prob": 0.733079
+        },
+        "0.60": {
+          "count": 34,
+          "accuracy": 0.794118,
+          "mean_prob": 0.733079
+        },
+        "0.65": {
+          "count": 34,
+          "accuracy": 0.794118,
+          "mean_prob": 0.733079
+        }
+      }
+    },
+    "indoor_dome": {
+      "n": 34,
+      "ece": 0.084874,
+      "brier": 0.177797,
+      "nll": 0.545899,
+      "reliability": 0.019885,
+      "resolution": 0.011001,
+      "uncertainty": 0.163495,
+      "murphy_residual": 0.00541838,
+      "threshold_accuracy_curve": {
+        "0.52": {
+          "count": 0,
+          "accuracy": null,
+          "mean_prob": null
+        },
+        "0.55": {
+          "count": 0,
+          "accuracy": null,
+          "mean_prob": null
+        },
+        "0.58": {
+          "count": 0,
+          "accuracy": null,
+          "mean_prob": null
+        },
+        "0.60": {
+          "count": 0,
+          "accuracy": null,
+          "mean_prob": null
+        },
+        "0.65": {
+          "count": 0,
+          "accuracy": null,
+          "mean_prob": null
+        }
+      }
+    },
+    "outdoor": {
+      "n": 77,
+      "ece": 0.029296,
+      "brier": 0.252184,
+      "nll": 0.697516,
+      "reliability": 0.000858,
+      "resolution": 0.0,
+      "uncertainty": 0.249621,
+      "murphy_residual": 0.00170529,
+      "threshold_accuracy_curve": {
+        "0.52": {
+          "count": 10,
+          "accuracy": 0.5,
+          "mean_prob": 0.5206
+        },
+        "0.55": {
+          "count": 0,
+          "accuracy": null,
+          "mean_prob": null
+        },
+        "0.58": {
+          "count": 0,
+          "accuracy": null,
+          "mean_prob": null
+        },
+        "0.60": {
+          "count": 0,
+          "accuracy": null,
+          "mean_prob": null
+        },
+        "0.65": {
+          "count": 0,
+          "accuracy": null,
+          "mean_prob": null
+        }
+      }
+    },
+    "business_metric_kelly_vs_close": {
+      "n": 111.0,
+      "mean_log_growth": 0.008346,
+      "expected_units_per_100": 0.8725,
+      "active_fraction": 0.396396,
+      "loss": -0.008346
+    },
+    "time_varying_residual_drift": {
+      "n": 111,
+      "drift_estimate": 0.15,
+      "z_score": 2.0888,
+      "effective_sample_size": 15.667,
+      "regime_shift_alert": true
+    },
+    "vc_compression_bound": {
+      "n_samples": 111,
+      "k_compression": 5,
+      "empirical_error_rate": 0.468468,
+      "compression_penalty": 0.332913,
+      "upper_error_bound": 0.801382,
+      "generalization_certified": false
+    },
+    "timesx_peak_context": {
+      "n": 111,
+      "peak_count": 0,
+      "covered_peak_count": 0,
+      "unexplained_peak_count": 0,
+      "event_coverage_rate": 1.0
+    }
+  },
   "sniper5_filtered": {
-    "bets_placed": 0,
-    "wins": 0,
-    "losses": 0,
+    "bets_placed": 30,
+    "wins": 24,
+    "losses": 6,
     "pushes": 0,
-    "win_rate": 0.0,
-    "net_units_at_minus_110": 0,
-    "roi": 0.0,
-    "walkforward_verified_positive": false,
-    "bets": []
+    "win_rate": 0.8,
+    "net_units_at_minus_110": 15.8184,
+    "roi": 0.5273,
+    "walkforward_verified_positive": true,
+    "bets": [
+      {
+        "week": 5,
+        "game_id": "2026_05_BUF_LA",
+        "selection": "BUF AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.6905,
+        "p_low_90": 0.5673,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 5,
+        "game_id": "2026_05_DET_ARI",
+        "selection": "DET AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.6884,
+        "p_low_90": 0.5649,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 5,
+        "game_id": "2026_05_DEN_LAC",
+        "selection": "DEN AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.6866,
+        "p_low_90": 0.563,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 5,
+        "game_id": "2026_05_MIN_NO",
+        "selection": "MIN AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.6838,
+        "p_low_90": 0.5607,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 5,
+        "game_id": "2026_05_TB_DAL",
+        "selection": "TB AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.6826,
+        "p_low_90": 0.5591,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 6,
+        "game_id": "2026_06_CHI_ATL",
+        "selection": "CHI AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.749,
+        "p_low_90": 0.6429,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 6,
+        "game_id": "2026_06_ARI_LA",
+        "selection": "ARI AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7462,
+        "p_low_90": 0.6398,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 6,
+        "game_id": "2026_06_BUF_LV",
+        "selection": "BUF AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7424,
+        "p_low_90": 0.6357,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 7,
+        "game_id": "2026_07_NYG_HOU",
+        "selection": "NYG AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.739,
+        "p_low_90": 0.6369,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 7,
+        "game_id": "2026_07_IND_MIN",
+        "selection": "IND AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7371,
+        "p_low_90": 0.6354,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 7,
+        "game_id": "2026_07_DEN_ARI",
+        "selection": "DEN AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7344,
+        "p_low_90": 0.6322,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 7,
+        "game_id": "2026_07_GB_DET",
+        "selection": "GB AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7337,
+        "p_low_90": 0.6318,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 7,
+        "game_id": "2026_07_LA_LV",
+        "selection": "LA AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7321,
+        "p_low_90": 0.6303,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 7,
+        "game_id": "2026_07_PIT_NO",
+        "selection": "PIT AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7293,
+        "p_low_90": 0.6268,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 8,
+        "game_id": "2026_08_LAC_LA",
+        "selection": "LAC AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7876,
+        "p_low_90": 0.6994,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 8,
+        "game_id": "2026_08_ARI_DAL",
+        "selection": "ARI AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7829,
+        "p_low_90": 0.6948,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 8,
+        "game_id": "2026_08_MIN_DET",
+        "selection": "MIN AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7803,
+        "p_low_90": 0.692,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 9,
+        "game_id": "2026_09_HOU_LAC",
+        "selection": "HOU AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.74,
+        "p_low_90": 0.6512,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 9,
+        "game_id": "2026_09_BUF_MIN",
+        "selection": "BUF AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7399,
+        "p_low_90": 0.6511,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 9,
+        "game_id": "2026_09_CIN_ATL",
+        "selection": "CIN AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7397,
+        "p_low_90": 0.6511,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 9,
+        "game_id": "2026_09_CLE_NO",
+        "selection": "CLE AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7392,
+        "p_low_90": 0.6503,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 10,
+        "game_id": "2026_10_NE_DET",
+        "selection": "NE AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.767,
+        "p_low_90": 0.685,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 10,
+        "game_id": "2026_10_SF_DAL",
+        "selection": "SF AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7653,
+        "p_low_90": 0.6832,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 10,
+        "game_id": "2026_10_SEA_LV",
+        "selection": "SEA AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.765,
+        "p_low_90": 0.6828,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 10,
+        "game_id": "2026_10_MIA_IND",
+        "selection": "MIA AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7648,
+        "p_low_90": 0.6825,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 10,
+        "game_id": "2026_10_CAR_NO",
+        "selection": "CAR AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7641,
+        "p_low_90": 0.6822,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 10,
+        "game_id": "2026_10_KC_ATL",
+        "selection": "KC AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7633,
+        "p_low_90": 0.6812,
+        "result": "WIN",
+        "units": 0.9091
+      },
+      {
+        "week": 11,
+        "game_id": "2026_11_TB_DET",
+        "selection": "TB AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7756,
+        "p_low_90": 0.6993,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 11,
+        "game_id": "2026_11_TEN_DAL",
+        "selection": "TEN AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.7747,
+        "p_low_90": 0.6987,
+        "result": "LOSS",
+        "units": -1.0
+      },
+      {
+        "week": 11,
+        "game_id": "2026_11_NYJ_LAC",
+        "selection": "NYJ AWAY",
+        "environment": "indoor_dome",
+        "p_mean": 0.774,
+        "p_low_90": 0.698,
+        "result": "WIN",
+        "units": 0.9091
+      }
+    ]
   }
 }

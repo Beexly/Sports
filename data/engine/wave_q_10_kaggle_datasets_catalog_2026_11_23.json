@@ -1,0 +1,120 @@
+{
+  "schema": "gse.wave_q_10_kaggle_datasets_catalog.v1",
+  "generated_at_utc": "2026-11-24T04:19:17Z",
+  "unique_dataset_count": 10,
+  "matrix_registration": {
+    "registered": 5,
+    "added_ids": [
+      "EQ-WQ-NOISE-VEN-001",
+      "EQ-WQ-CLOCK-POE-002",
+      "EQ-WQ-SCHEME-TELL-003",
+      "EQ-WQ-BOOK-VIG-004",
+      "EQ-WQ-OT-EARLY-EPA-005"
+    ],
+    "total_equations": 9988,
+    "matrix_sha256": "7da0cff5da8c024528f3c73f5e313d927bab6024c7f0e812cc786ad029540fc0"
+  },
+  "datasets": [
+    {
+      "slug": "nightlydata/nfl-analytics-open-data",
+      "url": "https://www.kaggle.com/datasets/nightlydata/nfl-analytics-open-data",
+      "license": "CC-BY-4.0",
+      "production_allowed": true,
+      "status": "DOWNLOADED_AND_WIRED",
+      "downloaded_files_count": 20,
+      "downloaded_bytes": 434910,
+      "gse_role": "20 CSVs of venue crowd noise, false-start efficacy, 2-min clock POE/IQ, shotgun/under tells, deserved margin gaps, and crew histories."
+    },
+    {
+      "slug": "johncodygersonsespee/nflverse-snapshot-2026-11-20",
+      "url": "https://www.kaggle.com/datasets/johncodygersonsespee/nflverse-snapshot-2026-11-20",
+      "license": "CC-BY-4.0",
+      "production_allowed": true,
+      "status": "DOWNLOADED_2012_2015_GAPFILL",
+      "downloaded_files_count": 4,
+      "downloaded_bytes": 637684,
+      "gse_role": "Pulled 2012-2015 historical snap_counts parquets missing before GSE 2016 warehouse cutoff."
+    },
+    {
+      "slug": "justindemirtas/offensive-tackle-analysis",
+      "url": "https://www.kaggle.com/datasets/justindemirtas/offensive-tackle-analysis",
+      "license": "UNKNOWN_RESEARCH_ONLY",
+      "production_allowed": false,
+      "status": "DOWNLOADED_RESEARCH_LEARN_ONLY",
+      "downloaded_files_count": 11,
+      "downloaded_bytes": 2684782,
+      "gse_role": "BDB27 OL early-pressure <2.5s EPA cliff & nested LOOCV trait audit across 34 charted tackles."
+    },
+    {
+      "slug": "kirkins/nfl-nba-sportsbook-odds",
+      "url": "https://www.kaggle.com/datasets/kirkins/nfl-nba-sportsbook-odds",
+      "license": "OTHER_ATTRIBUTION_ANALYTICS",
+      "production_allowed": true,
+      "status": "DOWNLOADED_AND_WIRED",
+      "downloaded_files_count": 5,
+      "downloaded_bytes": 416387,
+      "gse_role": "Exact comparable pregame snapshot selection (mirror filter + max books) and cross-book vig/dispersion evaluator."
+    },
+    {
+      "slug": "kaitoland/nfl-play-by-play-1999-2026-weekly-ml-ready",
+      "url": "https://www.kaggle.com/datasets/kaitoland/nfl-play-by-play-1999-2026-weekly-ml-ready",
+      "license": "CC-BY-4.0",
+      "production_allowed": true,
+      "status": "DOWNLOADED_26SEASON_BENCHMARK_WIRED",
+      "downloaded_files_count": 5,
+      "downloaded_bytes": 7995349,
+      "gse_role": "1999-2026 weekly games & team_games powering GSE 26-season (2001-2026) causal expanding-window walk-forward."
+    },
+    {
+      "slug": "quasarheart/nflverse-draft-picks",
+      "url": "https://www.kaggle.com/datasets/quasarheart/nflverse-draft-picks",
+      "license": "CC-BY-4.0",
+      "production_allowed": true,
+      "status": "VERIFIED_LOCAL_WAREHOUSE_MATCH",
+      "downloaded_files_count": 0,
+      "downloaded_bytes": 0,
+      "gse_role": "Matches local data/nflverse/draft_picks_1980_2026.parquet (12,927 picks) used for Jopared OL/DL draft-capital mismatch."
+    },
+    {
+      "slug": "ironflow/hyperliquid-outcomes",
+      "url": "https://www.kaggle.com/datasets/ironflow/hyperliquid-outcomes",
+      "license": "CC-BY-4.0",
+      "production_allowed": false,
+      "status": "COMPLIANCE_HOLD_RESEARCH_REF_ONLY",
+      "downloaded_files_count": 0,
+      "downloaded_bytes": 0,
+      "gse_role": "Prediction-market microstructure metadata logged under GSE compliance hold (zero trading/ticket generation; skipped 551MB fills)."
+    },
+    {
+      "slug": "srishanthsriramula/nfl-fold-weights",
+      "url": "https://www.kaggle.com/datasets/srishanthsriramula/nfl-fold-weights",
+      "license": "Apache-2.0",
+      "production_allowed": false,
+      "status": "METADATA_ONLY_NO_UNSAFE_WEIGHT_LOAD",
+      "downloaded_files_count": 0,
+      "downloaded_bytes": 0,
+      "gse_role": "5-fold PyTorch movement checkpoint cataloged without loading untrusted binary .pt files."
+    },
+    {
+      "slug": "antareepghosh/nfl-pretrained-movement-model",
+      "url": "https://www.kaggle.com/datasets/antareepghosh/nfl-pretrained-movement-model",
+      "license": "UNKNOWN_RESEARCH_ONLY",
+      "production_allowed": false,
+      "status": "METADATA_ONLY_NO_UNSAFE_PICKLE_LOAD",
+      "downloaded_files_count": 0,
+      "downloaded_bytes": 0,
+      "gse_role": "Cataloged metadata only; skipped untrusted .pkl/.pth binaries to prevent insecure deserialization."
+    },
+    {
+      "slug": "yaozhiyuan/nfl-v3-optimized-models",
+      "url": "https://www.kaggle.com/datasets/yaozhiyuan/nfl-v3-optimized-models",
+      "license": "Apache-2.0",
+      "production_allowed": false,
+      "status": "JSON_CONFIG_INSPECTED_WEIGHTS_SKIPPED",
+      "downloaded_files_count": 1,
+      "downloaded_bytes": 364,
+      "gse_role": "Inspected pure-JSON model_config.json (Transformer L_IN=10, DMODEL=128, NHEAD=4) safely without unpickling .pkl/.pt weights."
+    }
+  ],
+  "catalog_sha256": "6c0818364b1fb28ecc13300ffb3c9f5948672fbca8b704e2d0288fd7fd02265f"
+}

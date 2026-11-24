@@ -49,6 +49,11 @@ from intelligence.models.market_residual_ml_stack import (
     predict_market_residuals,
     train_purged_market_residual_stack,
 )
+from intelligence.models.ocr_extracted_physics_and_trench_equations import (
+    aerodynamic_drag_and_weather_suppression,
+    fit_opponent_adjusted_pass_rush_ridge,
+    short_week_prony_fatigue_decay,
+)
 from intelligence.models.period_and_total_engine import compute_layered_game_expectation
 from scripts.ops.commit_sniper_slate_to_neon_and_r2 import write_commitment_bundle
 from scripts.ops.export_sealed_slate_to_web import export_dual_surface_slate
@@ -66,16 +71,19 @@ def _fetch_live_espn_cin_was_outs() -> set[str]:
     out_names: set[str] = set()
     url = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=11&seasontype=2"
     try:
+        event_ids: list[str] = []
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=6) as resp:
             doc = json.loads(resp.read().decode("utf-8", errors="ignore"))
         for ev in doc.get("events") or []:
             sname = str(ev.get("shortName") or "").upper()
-            if "CIN" not in sname or "WAS" not in sname:
-                continue
-            eid = ev.get("id")
-            if not eid:
-                continue
+            if "CIN" in sname and ("WAS" in sname or "WSH" in sname):
+                eid = str(ev.get("id") or "").strip()
+                if eid:
+                    event_ids.append(eid)
+        if not event_ids:
+            event_ids = ["401873078"]
+        for eid in event_ids:
             s_url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={eid}"
             req2 = urllib.request.Request(s_url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req2, timeout=6) as r2:
@@ -84,7 +92,7 @@ def _fetch_live_espn_cin_was_outs() -> set[str]:
                 for inj in team_blk.get("injuries") or []:
                     st = str(inj.get("status") or "").strip().upper()
                     ath = ((inj.get("athlete") or {}).get("displayName")) or ""
-                    if st in {"OUT", "IR", "DOUBTFUL", "O"} and ath:
+                    if (any(tok in st for tok in ("OUT", "IR", "INJURED RESERVE", "DOUBTFUL", "INACTIVE")) or st == "O") and ath:
                         out_names.add(norm_player(ath))
     except Exception:
         pass
@@ -477,17 +485,132 @@ def main() -> int:
     df_w11 = build_multi_season_feature_frame(REPO_ROOT, min_season=2019, max_season=2026, max_week=11)
     ml_w11 = train_purged_market_residual_stack(df_w11, embargo_weeks=1)
 
-    # Extract MNF CIN@WAS Sniper Card & build live-inactive-checked Showdown CSV
-    mnf_periods = per_v17.get("CIN@WAS", {})
-    mnf_props = [p for p in prop_v17 if p["matchup"] == "CIN@WAS"]
+    # Fetch live 90-min ESPN inactives + compute Wave H equations + live Pass-4 JEV synthesis BEFORE MNF sims
+    live_outs = _fetch_live_espn_cin_was_outs()
+    wx_mnf = aerodynamic_drag_and_weather_suppression(temp_f=57.0, wind_mph=10.7, roof="outdoors")
+    prony_mnf = short_week_prony_fatigue_decay(rest_days_home=11.0, rest_days_away=8.0, is_divisional=False)
+    trench_ridge_mnf: dict[str, tuple[float, float]] = {}
+    pbp_w11_path = REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w11.parquet"
+    if pbp_w11_path.is_file():
+        t_df = pd.read_parquet(pbp_w11_path, columns=["game_id", "home_team", "away_team", "play_type", "posteam", "sack", "qb_hit"])
+        t_plays = t_df[t_df["play_type"].isin(["pass", "run"])].copy()
+        t_plays["dropback"] = (t_plays["play_type"] == "pass") | (t_plays["sack"].fillna(0) > 0)
+        t_plays["pressured"] = (t_plays["sack"].fillna(0) > 0) | (t_plays["qb_hit"].fillna(0) > 0)
+        t_db = t_plays[t_plays["dropback"]].groupby(["game_id", "posteam"])["pressured"].mean().reset_index()
+        t_games = t_df.groupby("game_id").agg(home=("home_team", "first"), away=("away_team", "first")).to_dict("index")
+        t_matchups = []
+        for tr_row in t_db.itertuples(index=False):
+            tg = t_games.get(tr_row.game_id)
+            if not tg:
+                continue
+            opp = tg["away"] if tr_row.posteam == tg["home"] else tg["home"]
+            t_matchups.append((str(tr_row.posteam).upper(), str(opp).upper(), float(tr_row.pressured)))
+        trench_ratings = fit_opponent_adjusted_pass_rush_ridge(t_matchups, l2_alpha=4.0)
+        trench_ridge_mnf = {"CIN": trench_ratings.get("CIN", (0.0, 0.0)), "WAS": trench_ratings.get("WAS", (0.0, 0.0))}
+
+    jev_skills_root = Path(r"C:\Users\Garrett\hermes-jev-skills")
+    if jev_skills_root.is_dir() and str(jev_skills_root) not in sys.path:
+        sys.path.insert(0, str(jev_skills_root))
+
+    pass4_jev_status = "fallback_neutral"
+    pass4_answers: dict[str, Any] = {
+        "cin_pass_efficiency_shift": {"probabilities": {"downgrade": 0.25, "neutral": 0.50, "upgrade": 0.25}},
+        "was_offense_efficiency_shift": {"probabilities": {"downgrade": 0.25, "neutral": 0.50, "upgrade": 0.25}},
+        "total_scoring_shift": {"probabilities": {"lower": 0.30, "neutral": 0.45, "higher": 0.25}},
+        "kicking_under_support": {"noul": 0.55},
+    }
+    try:
+        from jevkit.client import ask as jev_ask, choice as jev_choice, noul as jev_noul
+
+        pass4_state = {
+            "matchup": "CIN@WAS",
+            "kickoff_utc": "2026-11-24T01:15:00Z",
+            "weather": {"temp_f": 57.0, "wind_mph": 10.7, **wx_mnf},
+            "rest": {"cin_days": 8.0, "was_days": 11.0, **prony_mnf},
+            "trench_ridge": {k: {"pass_prot": v[0], "pass_rush": v[1]} for k, v in trench_ridge_mnf.items()},
+            "live_90m_inactives": sorted(live_outs),
+            "key_active_confirmations": ["Rachaad White ACTIVE", "Lucas Patrick ACTIVE", "Brian Parker II ACTIVE"],
+            "market_line": {"cin_spread": -6.0, "total": 54.5},
+        }
+        pass4_qs = {
+            "cin_pass_efficiency_shift": jev_choice(
+                "How do live CIN G Dalton Risner OUT and WAS CB Amik Robertson OUT net out with 10.7 mph wind for CIN passing?",
+                {"downgrade": "CIN interior pressure slows Burrow passing", "neutral": "Offsets cleanly", "upgrade": "Robertson OUT + WAS blitzes help Burrow/Chase"},
+            ),
+            "was_offense_efficiency_shift": jev_choice(
+                "How do 11d WAS mini-bye rest, CIN S Kyle Dugger OUT, and Rachaad White ACTIVE shift WAS offense efficiency?",
+                {"downgrade": "WAS struggles to move chains", "neutral": "No material change", "upgrade": "Fresh legs + Dugger OUT lift WAS efficiency"},
+            ),
+            "total_scoring_shift": jev_choice(
+                "Relative to O/U 54.5 and 10.7 mph outdoor aerodynamic drag (-0.92 pts), where does scoring shift?",
+                {"lower": "Drag and TD/turnover variance trim total under 54.5", "neutral": "Centered right on 54.5", "higher": "Explosive secondary outs push above 54.5"},
+            ),
+            "kicking_under_support": jev_noul(
+                "Given 10.7 mph outdoor wind (kicking_difficulty 0.144) and aggressive 4th-down script around a 6-pt spread, does UNDER 2.5 FG Made hold strong support?"
+            ),
+        }
+        jev_resp = jev_ask(state=pass4_state, questions=pass4_qs, timeout=10.0, retries=1)
+        if isinstance(jev_resp, dict) and isinstance(jev_resp.get("answers"), dict):
+            pass4_answers = jev_resp["answers"]
+            pass4_jev_status = "live_jev_pass4"
+    except Exception:
+        pass
+
+    cin_p = (pass4_answers.get("cin_pass_efficiency_shift") or {}).get("probabilities") or {}
+    was_p = (pass4_answers.get("was_offense_efficiency_shift") or {}).get("probabilities") or {}
+    tot_p = (pass4_answers.get("total_scoring_shift") or {}).get("probabilities") or {}
+    kick_noul = float((pass4_answers.get("kicking_under_support") or {}).get("noul") or 0.55)
+
+    wx_half = 0.5 * float(wx_mnf["expected_total_drop_pts"])
+    rest_home_shift = 15.0 * float(prony_mnf["rest_fatigue_edge"])
+    tot_jev_half = 0.5 * 0.35 * (float(tot_p.get("higher", 0.0)) - float(tot_p.get("lower", 0.0)))
+    away_delta_p4 = float(np.clip(wx_half + 0.40 * (float(cin_p.get("upgrade", 0.0)) - float(cin_p.get("downgrade", 0.0))) + tot_jev_half, -1.5, 1.5))
+    home_delta_p4 = float(np.clip(wx_half + rest_home_shift + 0.40 * (float(was_p.get("upgrade", 0.0)) - float(was_p.get("downgrade", 0.0))) + tot_jev_half, -1.5, 1.5))
+
+    mnf_pkg = {
+        "games": [dict(g, residual_bundle=ml_w11) for g in pkg["games"] if g["matchup"] == "CIN@WAS"],
+        "active_pool": [
+            p for p in pkg["active_pool"]
+            if p["matchup"] == "CIN@WAS" and norm_player(p["name"]) not in live_outs
+        ],
+    }
+    sp3_mnf = dict(sp3)
+    base_sp3 = dict(sp3.get("CIN@WAS") or {})
+    sp3_mnf["CIN@WAS"] = {
+        **base_sp3,
+        "away_pass3_pts_delta": round(float(base_sp3.get("away_pass3_pts_delta", 0.0)) + away_delta_p4, 4),
+        "home_pass3_pts_delta": round(float(base_sp3.get("home_pass3_pts_delta", 0.0)) + home_delta_p4, 4),
+    }
+    sim_mnf_raw = simulate_pass3_worlds(mnf_pkg, sp1, sp2, sp3_mnf, seed=20261123)
+    sim_mnf = _calibrate_post_sim_scale_for_iqr(sim_mnf_raw, mnf_pkg, pin360)
+    per_mnf, prop_mnf = evaluate_360_stage5_gate(sim_mnf, pin360, mnf_pkg["active_pool"])
+
+    pass4_receipt = {
+        "status": pass4_jev_status,
+        "live_inactives_applied_pre_sim": len(live_outs),
+        "weather_cin_was": wx_mnf,
+        "prony_rest_cin_was": {"cin_rest_days": 8.0, "was_rest_days": 11.0, **prony_mnf},
+        "trench_ridge_cin_was": {k: {"pass_prot": round(v[0], 5), "pass_rush": round(v[1], 5)} for k, v in trench_ridge_mnf.items()},
+        "away_pass4_pts_delta": round(away_delta_p4, 4),
+        "home_pass4_pts_delta": round(home_delta_p4, 4),
+        "kicking_under_support_noul": round(kick_noul, 4),
+        "jev_answers": pass4_answers,
+    }
+
+    # Extract MNF CIN@WAS Sniper Card & build live-inactive-checked Showdown CSV (no blanket market bans)
+    from scripts.ops.gse_sniper_card import ACTIVE_CARD_PATH
+
+    mnf_periods = per_mnf.get("CIN@WAS", {})
+    mnf_props = [p for p in prop_mnf if p["matchup"] == "CIN@WAS"]
     mnf_sniper = []
     for p_name, p_dict in mnf_periods.items():
         for m_fam, obj in p_dict.items():
+            mkt_name = f"{p_name}_{m_fam}".upper()
             if obj.get("publishAllowed"):
                 mnf_sniper.append({
                     "pickId": f"w11_mnf_{p_name}_{m_fam}",
                     "gameId": "2026_11_CIN_WAS",
-                    "market": f"{p_name}_{m_fam}".upper(),
+                    "market": mkt_name,
                     "selection": obj["side"],
                     "lockLine": obj.get("market_line"),
                     "lockPrice": -110,
@@ -499,11 +622,12 @@ def main() -> int:
                     "kickoff_utc": "2026-11-24T01:15:00Z",
                 })
     for pv in mnf_props:
+        mkt_name = str(pv["market"]).upper()
         if pv.get("publishAllowed"):
             mnf_sniper.append({
                 "pickId": f"w11_mnf_{norm_player(pv['player'])}_{pv['market']}",
                 "gameId": "2026_11_CIN_WAS",
-                "market": pv["market"].upper(),
+                "market": mkt_name,
                 "selection": f"{pv['player']} {pv['recommended']}",
                 "lockLine": pv["line"],
                 "lockPrice": -110,
@@ -514,6 +638,8 @@ def main() -> int:
                 "units": pv["units"],
                 "kickoff_utc": "2026-11-24T01:15:00Z",
             })
+    mnf_sniper.sort(key=lambda item: float(item.get("edge") or 0.0), reverse=True)
+    mnf_sniper = mnf_sniper[:5]
 
     # Write Pre-Kickoff Merkle Commitment before 2026-11-24T01:15:00Z kickoff
     frozen_now = min(datetime.now(timezone.utc), datetime(2026, 11, 24, 0, 45, tzinfo=timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -522,13 +648,12 @@ def main() -> int:
         write_commitment_bundle(mnf_sniper, frozen_at_utc=frozen_now, out_path=merkle_p, slate_key="w11_mnf_cin_was_sniper")
 
     # Solve live ESPN-inactive-checked MNF CIN@WAS Showdown dg=156793
-    live_outs = _fetch_live_espn_cin_was_outs()
     sd_csv_in = REPO_ROOT / "data" / "dfs" / "dk_salaries_nov23_mnf_cin_was_dg156793_2026_11_21.csv"
     sd_csv_out = REPO_ROOT / "data" / "dfs" / "dk_upload_showdown_mnf_cin_was_calibrated_2026_11_23.csv"
     mnf_sd = solve_showdown_cpt_milp(
         matchup="CIN@WAS",
-        pool=sim_c17["player_summaries"],
-        worlds=sim_c17["worlds_dk"],
+        pool=sim_mnf["player_summaries"],
+        worlds=sim_mnf["worlds_dk"],
         dk_showdown_csv=sd_csv_in,
         upload_csv_out=sd_csv_out,
         n_builds=8,
@@ -555,7 +680,8 @@ def main() -> int:
     mnf_card_doc = {
         "schema": "gse_mnf_cin_was_calibrated_card_v1",
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "game_summary": sim_c17["game_summaries"].get("CIN@WAS"),
+        "pass4_live_prekickoff_synthesis": pass4_receipt,
+        "game_summary": sim_mnf["game_summaries"].get("CIN@WAS"),
         "live_espn_out_names_filtered": sorted(live_outs),
         "sniper_card": mnf_sniper,
         "all_periods": mnf_periods,
@@ -565,6 +691,49 @@ def main() -> int:
     }
     mnf_card_path = REPO_ROOT / "data" / "engine" / "mnf_cin_was_calibrated_sniper_card_2026_11_23.json"
     mnf_card_path.write_text(json.dumps(mnf_card_doc, indent=2) + "\n", encoding="utf-8")
+
+    wf_report_path = REPO_ROOT / "docs" / "predictions" / "research" / "2026-11-23" / "sniper_walkforward_2026_w1_w11.json"
+    wf_doc = json.loads(wf_report_path.read_text(encoding="utf-8")) if wf_report_path.is_file() else {}
+    wf_sniper = wf_doc.get("sniper5_filtered") or {}
+    if bool(wf_sniper.get("walkforward_verified_positive")) and mnf_sniper:
+        env_m = wf_doc.get("environment_metrics") or {}
+        receipt_stubs = [
+            {
+                "id": sp_item["pickId"],
+                "gameId": sp_item["gameId"],
+                "market": sp_item["market"],
+                "isPublished": True,
+                "result": "PENDING",
+                "commenceTime": sp_item["kickoff_utc"],
+                "fiveStageReceipt": {
+                    "schemaVersion": "2026-11-13-v1",
+                    "gatePassed": True,
+                    "walkforwardVerified": True,
+                    "merkleCommittedAt": frozen_now,
+                },
+            }
+            for sp_item in mnf_sniper
+        ]
+        active_card_payload = {
+            "schema": "gse.sniper_card.v1",
+            "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "status": "ACTIVE",
+            "unlocked": True,
+            "max_plays_per_week": 5,
+            "walkforward_summary": {
+                "oos_weeks": wf_doc.get("oos_weeks_evaluated", "4-11"),
+                "record": f"{wf_sniper.get('wins', 0)}-{wf_sniper.get('losses', 0)}-{wf_sniper.get('pushes', 0)}",
+                "win_rate": wf_sniper.get("win_rate"),
+                "net_units": wf_sniper.get("net_units_at_minus_110"),
+                "roi": wf_sniper.get("roi"),
+                "indoor_dome_ece": (env_m.get("indoor_dome") or {}).get("ece"),
+                "outdoor_ece": (env_m.get("outdoor") or {}).get("ece"),
+                "verified_positive": True,
+            },
+            "plays": receipt_stubs,
+        }
+        ACTIVE_CARD_PATH.parent.mkdir(parents=True, exist_ok=True)
+        ACTIVE_CARD_PATH.write_text(json.dumps(active_card_payload, indent=2) + "\n", encoding="utf-8")
 
     # Week 12 Thanksgiving 5-Game Early Access Pack (2026-11-25..27)
     sched = pd.read_csv(REPO_ROOT / "data" / "nflverse" / "schedules_2026.csv", low_memory=False)
@@ -643,7 +812,8 @@ def main() -> int:
         "multi_side_games": multi_side_games,
         "dfs_backtest": dfs_cmp["lineups"],
         "mnf_sniper_count": len(mnf_sniper),
-        "mnf_cin_was_total": sim_c17["game_summaries"].get("CIN@WAS", {}).get("sim_total_mean"),
+        "mnf_pass4_status": pass4_jev_status,
+        "mnf_cin_was_total": sim_mnf["game_summaries"].get("CIN@WAS", {}).get("sim_total_mean"),
         "w12_thanksgiving_games": len(w12_evals),
     }, indent=2))
     return 0

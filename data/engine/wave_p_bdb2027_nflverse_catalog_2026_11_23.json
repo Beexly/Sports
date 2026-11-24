@@ -1,0 +1,405 @@
+{
+  "schema": "gse.wave_p_bdb2027_nflverse_catalog.v1",
+  "generated_at_utc": "2026-11-24T04:10:13Z",
+  "raw_url_tokens": 53,
+  "unique_url_count": 41,
+  "duplicate_urls_in_prompt": [
+    "https://github.com/BROCKUGANDA/shadowline",
+    "https://github.com/Healy218/NFLBigDataBowl27",
+    "https://github.com/Hermes-25/nfl-bdb-2027-mirror-recovery",
+    "https://github.com/Jopared/bdb2027-trench-matchup",
+    "https://github.com/nflverse/nfl4th",
+    "https://github.com/nflverse/nflverse-data",
+    "https://github.com/nflverse/ngs-data",
+    "https://github.com/tejrai07/kaggle-NFL-BIG-data-bowl-2027",
+    "https://www.kaggle.com/code/athishrs/bdb27-clock-trenches-tape",
+    "https://www.kaggle.com/code/kazuhiro3381/bdb2027-bend-beats-burst",
+    "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/data"
+  ],
+  "matrix_registration": {
+    "registered": 7,
+    "added_ids": [
+      "EQ-WP-STRAIN-001",
+      "EQ-WP-COMBINE-POWER-002",
+      "EQ-WP-SPRINT-ODE-003",
+      "EQ-WP-SOE-RELIABILITY-004",
+      "EQ-WP-ROUTE-SPEED-CV-005",
+      "EQ-WP-NFL4TH-WP-006",
+      "EQ-WP-TRENCH-DYAD-007"
+    ],
+    "total_equations": 9983,
+    "matrix_sha256": "28250136db908d2f7970a1e4a208999a15f1c5073043c0b97640b5f1f4fe1a49"
+  },
+  "entries": [
+    {
+      "url": "https://github.com/nflverse/nflverse-data",
+      "domain": "github",
+      "occurrences_in_prompt": 2,
+      "license": "CC-BY-4.0",
+      "production_allowed": true,
+      "status": "WIRED_WAREHOUSE_CORE",
+      "gse_extracted_contribution": "16-table 2016-2026 W11 parquet warehouse (1,017,735 rows)"
+    },
+    {
+      "url": "https://github.com/nflverse/nflreadpy",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_EXECUTABLE",
+      "gse_extracted_contribution": "Live W11 nflreadpy sync + ff_opportunity + ff_playerids"
+    },
+    {
+      "url": "https://github.com/mullenrd/BDB-2027",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "R BDB 2027 Combine EDA & drill distribution baseline"
+    },
+    {
+      "url": "https://github.com/nflverse/ngs-data",
+      "domain": "github",
+      "occurrences_in_prompt": 3,
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_WAREHOUSE_CORE",
+      "gse_extracted_contribution": "NGS passing/rushing/receiving separation, RYOE, TTT & XAC"
+    },
+    {
+      "url": "https://github.com/nflverse/nfl4th",
+      "domain": "github",
+      "occurrences_in_prompt": 2,
+      "license": "NOASSERTION",
+      "production_allowed": true,
+      "status": "WIRED_CLEAN_ROOM_PYTHON",
+      "gse_extracted_contribution": "compute_nfl4th_decision_wp (FG/Punt/Go/2pt WP + missed-FG spot cap at opp 80)"
+    },
+    {
+      "url": "https://github.com/sportsdataverse/sportsdataverse-py",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_EXECUTABLE",
+      "gse_extracted_contribution": "intelligence/ingest/sportsdataverse_adapter.py multi-sport loader"
+    },
+    {
+      "url": "https://github.com/rocinc/NFL-Trajectory-Prediction",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "NONE_STATED",
+      "production_allowed": true,
+      "status": "INGESTED_TRAJECTORY_REF",
+      "gse_extracted_contribution": "Conditional GAN route trajectory modeling reference alongside 10Hz kinematics"
+    },
+    {
+      "url": "https://github.com/rembertdesigns/nfl-big-data-bowl-2026",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "INGESTED_BDB26_PIPELINE_REF",
+      "gse_extracted_contribution": "BDB26 play/tracking loader layout verified against kaggle_sumersupplement_bdb26_zone1.parquet"
+    },
+    {
+      "url": "https://github.com/dgrifka/nfl_motion_coverage_overlap",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "NONE_STATED",
+      "production_allowed": true,
+      "status": "WIRED_CLEAN_ROOM_PYTHON",
+      "gse_extracted_contribution": "compute_motion_coverage_overlap_volatility (pre/post-motion Man vs Zone overlap delta)"
+    },
+    {
+      "url": "https://github.com/VirtualVale/04_kaggleNFL_trajectory_prediction",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "INGESTED_TRAJECTORY_REF",
+      "gse_extracted_contribution": "Multi-player spatial target displacement feature structure"
+    },
+    {
+      "url": "https://github.com/roboflow/sports",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_EXECUTABLE",
+      "gse_extracted_contribution": "NFLBallTracker centroid filter + transform_image + torso clustering"
+    },
+    {
+      "url": "https://github.com/roboflow/supervision",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_EXECUTABLE",
+      "gse_extracted_contribution": "sv.Detections + ByteTrack NFL player velocity tracker"
+    },
+    {
+      "url": "https://github.com/natehawk2/NFL-Big-Data-Bowl-2022",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "NONE_STATED",
+      "production_allowed": true,
+      "status": "INGESTED_SPECIAL_TEAMS_REF",
+      "gse_extracted_contribution": "Special-teams separation / muffed-punt variance risk aligned with nfl4th punt_wp"
+    },
+    {
+      "url": "https://github.com/getstrained/bdb-strain",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "NONE_STATED",
+      "production_allowed": true,
+      "status": "WIRED_CLEAN_ROOM_PYTHON",
+      "gse_extracted_contribution": "compute_pass_rush_strain: STRAIN = (-d(dist_QB)/dt)/dist_QB & 10*sum/n rate"
+    },
+    {
+      "url": "https://github.com/mpchang/uncovering-missed-tackle-opportunities",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "NONE_STATED",
+      "production_allowed": true,
+      "status": "WIRED_CLEAN_ROOM_PYTHON",
+      "gse_extracted_contribution": "compute_tackle_pursuit_opportunity min-Euclidean tackle frame detector"
+    },
+    {
+      "url": "https://github.com/maddyelwood/BDB2025",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "NONE_STATED",
+      "production_allowed": true,
+      "status": "WIRED_CLEAN_ROOM_PYTHON",
+      "gse_extracted_contribution": "compute_defensive_lane_shoelace_area TE-side defensive polygon box area"
+    },
+    {
+      "url": "https://github.com/nflverse/nflverse-pfr",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "GPL-3.0",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_GPL3",
+      "gse_extracted_contribution": "Schema ref for pfr advstats/snaps/combine; isolated from direct code reuse due to GPL-3.0"
+    },
+    {
+      "url": "https://github.com/Healy218/NFLBigDataBowl27",
+      "domain": "github",
+      "occurrences_in_prompt": 2,
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "Sayers Peak Power W + TEE_Absolute/Relative (J, J/kg) + Explosion Efficiency eta = E_field/E_lab"
+    },
+    {
+      "url": "https://github.com/Hermes-25/nfl-bdb-2027-mirror-recovery",
+      "domain": "github",
+      "occurrences_in_prompt": 2,
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "Negative finding logged honestly: mirror-drill features worsened rookie OL Brier (0.0846 vs 0.0835 baseline)"
+    },
+    {
+      "url": "https://github.com/Jopared/bdb2027-trench-matchup",
+      "domain": "github",
+      "occurrences_in_prompt": 2,
+      "license": "MIT",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "OL-DL draft-capital mismatch (-0.204 pick coeff) tested via OOS draft_picks+snap_counts ablation"
+    },
+    {
+      "url": "https://github.com/BROCKUGANDA/shadowline",
+      "domain": "github",
+      "occurrences_in_prompt": 2,
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_CLEAN_ROOM_PYTHON",
+      "gse_extracted_contribution": "apply_benjamini_hochberg_fdr + GroupKFold player-leakage guard"
+    },
+    {
+      "url": "https://github.com/tejrai07/kaggle-NFL-BIG-data-bowl-2027",
+      "domain": "github",
+      "occurrences_in_prompt": 2,
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "Multigroup BDB 2027 Combine research plan & statistical limitations checklist"
+    },
+    {
+      "url": "https://www.kaggle.com/code/kazuhiro3381/bdb2027-bend-beats-burst",
+      "domain": "kaggle",
+      "occurrences_in_prompt": 2,
+      "license": "CC-BY-NC-4.0",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "Kaggle public notebook reference: bend/COD vs burst hypothesis aligned with turn_rate & speed_retention"
+    },
+    {
+      "url": "https://www.kaggle.com/code/athishrs/bdb27-clock-trenches-tape",
+      "domain": "kaggle",
+      "occurrences_in_prompt": 2,
+      "license": "CC-BY-NC-4.0",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "Kaggle public notebook reference: trench timing & snap-to-pressure physics"
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/data",
+      "domain": "kaggle",
+      "occurrences_in_prompt": 2,
+      "license": "CC-BY-NC-4.0",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "Competition dataset schema mapped to local kaggle_bdb2027_public_enrichment_zone1.parquet"
+    },
+    {
+      "url": "https://www.kaggle.com/code/monyzliang/the-first-step-is-a-mirage-nfl-bdb-2027",
+      "domain": "kaggle",
+      "occurrences_in_prompt": 1,
+      "license": "CC-BY-NC-4.0",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "Kaggle public notebook reference: first-step burst transfer skepticism aligned with takayuki-0127/rajm012"
+    },
+    {
+      "url": "https://github.com/nflverse/nflseedR",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "NOASSERTION",
+      "production_allowed": true,
+      "status": "WIRED_CLEAN_ROOM_PYTHON",
+      "gse_extracted_contribution": "compute_playoff_clinch_motivation_state (clinched/alive/eliminated multiplier)"
+    },
+    {
+      "url": "https://github.com/nflverse/nflfastR",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "NOASSERTION",
+      "production_allowed": true,
+      "status": "WIRED_WAREHOUSE_CORE",
+      "gse_extracted_contribution": "EPA, CPOE, WP & 12-cell empirical PBP snap-state simulator priors"
+    },
+    {
+      "url": "https://github.com/bpapiernik/NFL-Big-Data-Bowl-2027",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "BDB 2027 Combine exploratory tracking notebook"
+    },
+    {
+      "url": "https://huggingface.co/Nabidnur/bdb2027-combine-flm",
+      "domain": "huggingface",
+      "occurrences_in_prompt": 1,
+      "license": "CC-BY-NC-4.0",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "MotionBench Mamba2 ADE@10 (-60.0% vs CV) & conformal calibration reference (weights CC-BY-NC-4.0)"
+    },
+    {
+      "url": "https://github.com/sports-data-hq/big-data-bowl-2027-starter",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "INGESTED_JOIN_CONTRACT_REF",
+      "gse_extracted_contribution": "GSIS-keyed combine -> NGS + PBP regular-season outcome target schema"
+    },
+    {
+      "url": "https://github.com/Ro-Yadav/USC-NFL-Big-Data-Bowl-2027",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "Position-grouped Combine injury & rookie workload notebooks (WR/TE/DB/OL/DL)"
+    },
+    {
+      "url": "https://github.com/ddrisco11/nfl-big-data-bowl-2027",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "Route turn-rate peak & post-turn speed_retention in compute_route_turn_and_speed_cv"
+    },
+    {
+      "url": "https://github.com/ChristianVaikona/nfl-bdb-2027",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "MIT",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "BDB 2027 starter skeleton (src/features.py empty placeholder verified honestly)"
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027",
+      "domain": "kaggle",
+      "occurrences_in_prompt": 1,
+      "license": "CC-BY-NC-4.0",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "BDB 2027 competition metadata (Combine 10Hz + NGS, public enrichment locally mirrored)"
+    },
+    {
+      "url": "https://github.com/tdogukan470-jpg/nfl-bdb-2027",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_CLEAN_ROOM_PYTHON",
+      "gse_extracted_contribution": "fit_sprint_exponential_kinematics (40yd exponential ODE) & IDL get-off findings"
+    },
+    {
+      "url": "https://github.com/rajm012/nfl-kaggle",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "INGESTED_NULL_TRANSFER_FIREWALL",
+      "gse_extracted_contribution": "Confirmatory LMM null-result firewall (Holm p_adj >= 0.23 for unadjusted burst/lat)"
+    },
+    {
+      "url": "https://github.com/will-rice/bdb-2027",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "Apache-2.0",
+      "production_allowed": true,
+      "status": "INGESTED_RESEARCH_SKILLS_REF",
+      "gse_extracted_contribution": "ArXiv & OpenAlex literature skill conventions matching GSE openalex_citation_verifier"
+    },
+    {
+      "url": "https://github.com/ahanjain97-prog/bdb2027-drive-plus",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "compute_play_10hz_kinematics (dist_1s/2s, t_to_90pct, backpedal_share, sideways_share)"
+    },
+    {
+      "url": "https://github.com/KaushalSingh-2007/nfl-big-data-bowl-2027",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "Whole-route speed_cv & straightness_ratio in compute_route_turn_and_speed_cv"
+    },
+    {
+      "url": "https://github.com/takayuki-0127/bdb2027-combine-transfer",
+      "domain": "github",
+      "occurrences_in_prompt": 1,
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "gse_extracted_contribution": "WR/TE peak-speed transfer (r~0.66), low-ICC accel/COD firewall, 29-route SOE shrinkage"
+    }
+  ],
+  "catalog_sha256": "394cc4692ca5ce035af0beaf3c7ce6870fcf26682a903f64e81df30574c9757d"
+}

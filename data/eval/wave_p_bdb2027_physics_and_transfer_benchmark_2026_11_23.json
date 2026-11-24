@@ -1,0 +1,200 @@
+{
+  "schema": "gse.wave_p_bdb2027_physics_benchmark.v1",
+  "generated_at_utc": "2026-11-24T04:10:13Z",
+  "unique_urls_cataloged": 41,
+  "matrix_registration": {
+    "registered": 7,
+    "added_ids": [
+      "EQ-WP-STRAIN-001",
+      "EQ-WP-COMBINE-POWER-002",
+      "EQ-WP-SPRINT-ODE-003",
+      "EQ-WP-SOE-RELIABILITY-004",
+      "EQ-WP-ROUTE-SPEED-CV-005",
+      "EQ-WP-NFL4TH-WP-006",
+      "EQ-WP-TRENCH-DYAD-007"
+    ],
+    "total_equations": 9983,
+    "matrix_sha256": "28250136db908d2f7970a1e4a208999a15f1c5073043c0b97640b5f1f4fe1a49"
+  },
+  "combine_to_nfl_transfer": {
+    "ok": true,
+    "combine_rows": 8968,
+    "bdb2027_enrichment_rows": 4161,
+    "joined_player_season_rows": 1806,
+    "biomechanical_evaluated_rows": 1265,
+    "transfer_correlations_fdr": [
+      {
+        "feature": "speed_score",
+        "target": "fantasy_ppr",
+        "desc": "Weight-adjusted 40yd Speed Score vs NFL Fantasy PPR",
+        "n": 868,
+        "spearman_rho": 0.07554,
+        "p_value": 0.026046010848273175,
+        "bh_q_value": 0.026046,
+        "fdr_significant": true
+      },
+      {
+        "feature": "tee_rel",
+        "target": "fantasy_ppr",
+        "desc": "Mass-normalized Combine TEE (J/kg) vs NFL Fantasy PPR",
+        "n": 868,
+        "spearman_rho": 0.28845,
+        "p_value": 4.283615092387729e-18,
+        "bh_q_value": 0.0,
+        "fdr_significant": true
+      },
+      {
+        "feature": "sayers_w",
+        "target": "off_snap_pct",
+        "desc": "Sayers Peak Power (W) vs Rookie Offensive Snap Share",
+        "n": 946,
+        "spearman_rho": 0.17509,
+        "p_value": 5.952584321421803e-08,
+        "bh_q_value": 0.0,
+        "fdr_significant": true
+      },
+      {
+        "feature": "tee_abs",
+        "target": "targets",
+        "desc": "Absolute Combine TEE (J) vs Regular-Season Targets",
+        "n": 868,
+        "spearman_rho": -0.24837,
+        "p_value": 1.139796391301164e-13,
+        "bh_q_value": 0.0,
+        "fdr_significant": true
+      }
+    ]
+  },
+  "nfl4th_and_trench_9season_ablation": {
+    "ok": true,
+    "hf_4th_downs_total_rows": 113156,
+    "hf_4th_downs_2016_plus_rows": 41779,
+    "nfl4th_agreement_on_1500_plays": 0.766,
+    "spread_glm_base": {
+      "n": 2231,
+      "wins": 1097,
+      "losses": 1134,
+      "accuracy": 0.4917,
+      "brier": 0.25047,
+      "log_loss": 0.6941
+    },
+    "spread_glm_plus_wave_p_4th_and_trench_dc": {
+      "n": 2231,
+      "wins": 1094,
+      "losses": 1137,
+      "accuracy": 0.4904,
+      "brier": 0.25046,
+      "log_loss": 0.69407
+    },
+    "spread_brier_delta": -1e-05,
+    "totals_glm_base": {
+      "n": 2269,
+      "wins": 1183,
+      "losses": 1086,
+      "accuracy": 0.5214,
+      "brier": 0.24892,
+      "log_loss": 0.69099
+    },
+    "totals_glm_plus_wave_p_4th_and_trench_dc": {
+      "n": 2269,
+      "wins": 1228,
+      "losses": 1041,
+      "accuracy": 0.5412,
+      "brier": 0.24836,
+      "log_loss": 0.68988
+    },
+    "totals_brier_delta": -0.00056
+  },
+  "physics_kernel_proofs": {
+    "strain": {
+      "n_frames": 25,
+      "strain_sum": 15.154805,
+      "strain_rate": 6.061922,
+      "peak_strain": 1.37931,
+      "min_qb_distance_yds": 1.16,
+      "initial_qb_distance_yds": 5.0
+    },
+    "sprint_ode_fit": {
+      "v_max_yps": 10.4,
+      "tau_accel_s": 1.25,
+      "t0_s": 0.1,
+      "split_10_30_s": 2.13853,
+      "rmse_yds": 0.0
+    },
+    "combine_wr_power": {
+      "mass_kg": 92.986,
+      "sayers_peak_power_w": 7938.96,
+      "e_sprint_joules": 4066.96,
+      "e_vert_joules": 868.57,
+      "e_broad_joules": 1459.2,
+      "tee_absolute_joules": 6394.73,
+      "tee_relative_j_per_kg": 68.771,
+      "size_adjusted_speed_score": 111.4,
+      "explosion_efficiency_eta": 0.8901,
+      "explosion_efficiency_gap": 0.1099,
+      "bench_reps": null,
+      "shuttle_s": null,
+      "cone_s": null,
+      "reliability_prior_weights": {
+        "forty_peak_speed": 0.81,
+        "size_adjusted_speed_score": 0.78,
+        "sayers_power_w": 0.68,
+        "combine_10yd_stopwatch": 0.45,
+        "first_step_sensor_accel": 0.1,
+        "cod_cone_shuttle": 0.1
+      }
+    },
+    "play_10hz_kinematics": {
+      "s_max": 9.5,
+      "s_mean_0_3s": 3.4,
+      "dist_1s": 1.4,
+      "dist_2s": 4.8,
+      "accel_max": 3.2,
+      "decel_max": -3.2,
+      "alat_max": 0.8,
+      "t_to_90pct_s": 4.1,
+      "backpedal_share": 0.0,
+      "sideways_share": 0.0
+    },
+    "route_turn_and_speed_cv": {
+      "speed95": 8.365,
+      "speed_cv": 0.2459,
+      "path_length_yds": 16.4211,
+      "direct_distance_yds": 9.3005,
+      "straightness_ratio": 0.5664,
+      "speed_at_turn": 8.5,
+      "speed_retention": 0.9257,
+      "turn_rate90_deg_s": 452.5
+    },
+    "defensive_lane_shoelace_area": 28.0,
+    "motion_coverage_overlap": {
+      "pre_mean": 0.303333,
+      "post_mean": 0.583333,
+      "overlap_delta": 0.28,
+      "absolute_overlap_delta": 0.28,
+      "absolute_volatility": 0.4
+    },
+    "tackle_pursuit": {
+      "min_dist_yds": 0.9,
+      "closest_frame_idx": 1,
+      "tackle_opportunity_flag": true
+    },
+    "nfl4th_4th_and_1_opp40": {
+      "go_conv_prob": 0.7068,
+      "fg_make_prob": 0.6288,
+      "go_wp": 0.51244,
+      "fg_wp": 0.63501,
+      "punt_wp": 0.5337,
+      "optimal_decision": "fg",
+      "go_wp_boost": -0.12257,
+      "two_pt_conv_prob": 0.489
+    },
+    "nflseedr_week16_alive": {
+      "status": "alive",
+      "effective_wins": 9.0,
+      "max_possible_wins": 11.0,
+      "motivation_multiplier": 1.08
+    },
+    "soe_29_route_half_life": 0.4
+  }
+}

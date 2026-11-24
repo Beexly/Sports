@@ -1,0 +1,352 @@
+{
+  "wave": "Wave_AC",
+  "date": "2026-11-24",
+  "submitted_url_count": 42,
+  "submitted_urls": [
+    "https://github.com/nflverse/nflverse-pfr",
+    "https://github.com/roboflow/sports",
+    "https://github.com/roboflow/supervision",
+    "https://github.com/natehawk2/NFL-Big-Data-Bowl-2022",
+    "https://github.com/getstrained/bdb-strain",
+    "https://github.com/mpchang/uncovering-missed-tackle-opportunities",
+    "https://github.com/maddyelwood/BDB2025",
+    "https://github.com/dgrifka/nfl_motion_coverage_overlap",
+    "https://github.com/rembertdesigns/nfl-big-data-bowl-2026",
+    "https://github.com/VirtualVale/04_kaggleNFL_trajectory_prediction",
+    "https://github.com/rocinc/NFL-Trajectory-Prediction",
+    "https://github.com/nflverse/ngs-data",
+    "https://github.com/sportsdataverse/sportsdataverse-py",
+    "https://github.com/nflverse/nfl4th",
+    "https://github.com/nflverse/nflseedR",
+    "https://github.com/nflverse/nflfastR",
+    "https://github.com/nflverse/nflv",
+    "https://github.com/nflverse/nflreadpyerse-data",
+    "https://github.com/ChristianVaikona/nfl-bdb-2027",
+    "https://github.com/Hermes-25/nfl-bdb-2027-mirror-recovery",
+    "https://github.com/ahanjain97-prog/bdb2027-drive-plus",
+    "https://github.com/KaushalSingh-2007/nfl-big-data-bowl-2027",
+    "https://github.com/takayuki-0127/bdb2027-combine-transfer",
+    "https://github.com/will-rice/bdb-2027",
+    "https://github.com/tdogukan470-jpg/nfl-bdb-2027",
+    "https://github.com/rajm012/nfl-kaggle",
+    "https://github.com/ddrisco11/nfl-big-data-bowl-2027",
+    "https://github.com/Abdelhaleem1/nfl-big-data-bowl-2027-docs",
+    "https://github.com/Ro-Yadav/USC-NFL-Big-Data-Bowl-2027",
+    "https://github.com/sports-data-hq/big-data-bowl-2027-starter",
+    "https://huggingface.co/Nabidnur/bdb2027-combine-flm",
+    "https://github.com/bpapiernik/NFL-Big-Data-Bowl-2027",
+    "https://github.com/mullenrd/BDB-2027",
+    "https://github.com/nflverse/nflreadpy",
+    "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027",
+    "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/data",
+    "https://www.kaggle.com/code/monyzliang/the-first-step-is-a-mirage-nfl-bdb-2027",
+    "https://www.kaggle.com/code/athishrs/bdb27-clock-trenches-tape",
+    "https://www.kaggle.com/code/kazuhiro3381/bdb2027-bend-beats-burst",
+    "https://github.com/tejrai07/kaggle-NFL-BIG-data-bowl-2027",
+    "https://github.com/BROCKUGANDA/shadowline",
+    "https://github.com/Jopared/bdb2027-trench-matchup"
+  ],
+  "entries": [
+    {
+      "url": "https://github.com/nflverse/nflverse-pfr",
+      "license": "GPL-3.0",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_GPL3",
+      "summary": "Pro-Football-Reference advanced stats/snaps scraper schema; GPL-3.0 strictly isolated from commercial runtime."
+    },
+    {
+      "url": "https://github.com/roboflow/sports",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_CLEAN_ROOM_PYTHON",
+      "summary": "Planar SVD Direct Linear Transform ViewTransformer homography projection to NFL field coordinates."
+    },
+    {
+      "url": "https://github.com/roboflow/supervision",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_EXECUTABLE",
+      "summary": "Roboflow ByteTrack/Detections computer-vision player tracking velocity wrapper."
+    },
+    {
+      "url": "https://github.com/natehawk2/NFL-Big-Data-Bowl-2022",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "Special-teams punt hang time, gunner separation & muffed-punt EPA/WPA risk baseline."
+    },
+    {
+      "url": "https://github.com/getstrained/bdb-strain",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "Pass-rush STRAIN = -d(dist_QB)/dt / dist_QB continuous closing-rate metric."
+    },
+    {
+      "url": "https://github.com/mpchang/uncovering-missed-tackle-opportunities",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "Boundary-reflected bounded Voronoi ball-carrier pitch control & pursuit window detector."
+    },
+    {
+      "url": "https://github.com/maddyelwood/BDB2025",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "Tight-end pre-snap motion box lane Shoelace polygon area metric."
+    },
+    {
+      "url": "https://github.com/dgrifka/nfl_motion_coverage_overlap",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "Pre/post-motion Man vs Zone spatial coverage overlap & volatility."
+    },
+    {
+      "url": "https://github.com/rembertdesigns/nfl-big-data-bowl-2026",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "INGESTED_BDB26_PIPELINE_REF",
+      "summary": "Pre-snap formation & play-outcome pipeline verified on kaggle_sumersupplement_bdb26_zone1.parquet."
+    },
+    {
+      "url": "https://github.com/VirtualVale/04_kaggleNFL_trajectory_prediction",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "INGESTED_TRAJECTORY_REF",
+      "summary": "Multi-player spatial target displacement feature engineering pattern."
+    },
+    {
+      "url": "https://github.com/rocinc/NFL-Trajectory-Prediction",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "30-frame masked seq2seq ADE/FDE & RMSE trajectory forecasting formulation."
+    },
+    {
+      "url": "https://github.com/nflverse/ngs-data",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_WAREHOUSE_CORE",
+      "summary": "Official nflverse Next Gen Stats receiving/rushing/passing parquet warehouse feed."
+    },
+    {
+      "url": "https://github.com/sportsdataverse/sportsdataverse-py",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_EXECUTABLE",
+      "summary": "Multi-sport tidy play-by-play, box score, and roster Python loader."
+    },
+    {
+      "url": "https://github.com/nflverse/nfl4th",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_CLEAN_ROOM_PYTHON",
+      "summary": "4th-down Go/FG/Punt/2pt Win Probability decision model (MIT verified in LICENSE.md)."
+    },
+    {
+      "url": "https://github.com/nflverse/nflseedR",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_CLEAN_ROOM_PYTHON",
+      "summary": "Season playoff clinching, elimination, and Week 16-18 motivation state model."
+    },
+    {
+      "url": "https://github.com/nflverse/nflfastR",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_WAREHOUSE_CORE",
+      "summary": "EPA, CPOE, WP, xYAC, and xPass NFL play-by-play feature core."
+    },
+    {
+      "url": "https://github.com/nflverse/nflv",
+      "license": "UNKNOWN_404_PASTE_ARTIFACT",
+      "production_allowed": false,
+      "status": "HTTP_404_PASTE_SPLIT_MAPPED_TO_NFLVERSE_DATA",
+      "summary": "Prompt paste artifact split from nflverse/nflverse-data + nflverse/nflreadpy; verified HTTP 404 via GitHub API and mapped cleanly to canonical nflverse/nflverse-data."
+    },
+    {
+      "url": "https://github.com/nflverse/nflreadpyerse-data",
+      "license": "UNKNOWN_404_PASTE_ARTIFACT",
+      "production_allowed": false,
+      "status": "HTTP_404_PASTE_INTERLEAVE_MAPPED",
+      "summary": "Prompt paste interleave of nflreadpy + nflverse-data; verified HTTP 404 via GitHub API and mapped cleanly to canonical nflverse/nflreadpy + nflverse/nflverse-data."
+    },
+    {
+      "url": "https://github.com/ChristianVaikona/nfl-bdb-2027",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "INGESTED_BDB27_STARTER_REF",
+      "summary": "OL Combine BDB 2027 repo skeleton (verified src/features.py & src/models.py are empty placeholders)."
+    },
+    {
+      "url": "https://github.com/Hermes-25/nfl-bdb-2027-mirror-recovery",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "Rookie OL mirror-drill reversal-loss kinematics & honest null-result Brier guard (0.0846 vs 0.0837)."
+    },
+    {
+      "url": "https://github.com/ahanjain97-prog/bdb2027-drive-plus",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "Frozen DB Drive+ (100 + 10z) post-turn speed zone-match grade & split-half cosine fingerprint novelty."
+    },
+    {
+      "url": "https://github.com/KaushalSingh-2007/nfl-big-data-bowl-2027",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "Whole-route speed CV & straightness ratio receiving transfer metrics."
+    },
+    {
+      "url": "https://github.com/takayuki-0127/bdb2027-combine-transfer",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "WR peak-speed Combine-to-NFL transfer (r=0.66) vs unreliable 10Hz sensor start; 29-route SOE shrinkage."
+    },
+    {
+      "url": "https://github.com/will-rice/bdb-2027",
+      "license": "Apache-2.0",
+      "production_allowed": true,
+      "status": "WIRED_CLEAN_ROOM_PYTHON",
+      "summary": "Frame First out-of-class WR anthropometric (height/weight/BMI) separation model outperforming stopwatch & 1-rep drills."
+    },
+    {
+      "url": "https://github.com/tdogukan470-jpg/nfl-bdb-2027",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_CLEAN_ROOM_PYTHON",
+      "summary": "Speed Travels 40yd exponential ODE kinematics & IDL top-speed pass-rush win-rate translation."
+    },
+    {
+      "url": "https://github.com/rajm012/nfl-kaggle",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_CLEAN_ROOM_FIREWALL",
+      "summary": "Pre-registered Holm-adjusted LMM null-transfer firewall preventing overfitting to single-rep drill noise."
+    },
+    {
+      "url": "https://github.com/ddrisco11/nfl-big-data-bowl-2027",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "Continuous time-integrated normalized Shannon entropy across 6 route families measuring deception."
+    },
+    {
+      "url": "https://github.com/Abdelhaleem1/nfl-big-data-bowl-2027-docs",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "9-table BDB 2027 relational data contract & REL-02 1:N tracking fan-out multiplication guard."
+    },
+    {
+      "url": "https://github.com/Ro-Yadav/USC-NFL-Big-Data-Bowl-2027",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "Rookie injury projection (~1 in 4 rookies >=4 games) & Spearman-Brown 1-to-2 rep ICC (0.18-0.32) attenuation."
+    },
+    {
+      "url": "https://github.com/sports-data-hq/big-data-bowl-2027-starter",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "INGESTED_JOIN_CONTRACT_REF",
+      "summary": "GSIS-keyed regular-season NGS/PBP target ingestion contract for Combine prospect evaluation."
+    },
+    {
+      "url": "https://huggingface.co/Nabidnur/bdb2027-combine-flm",
+      "license": "CC-BY-NC-4.0",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "MotionBench Residual-on-CV forecasting & T7 conformal calibrated draft-rule net benefit math (weights quarantined)."
+    },
+    {
+      "url": "https://github.com/bpapiernik/NFL-Big-Data-Bowl-2027",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "BDB 2027 Combine exploratory distributions & career success schema reference."
+    },
+    {
+      "url": "https://github.com/mullenrd/BDB-2027",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "R Combine tracking & multi-season 2023-2025 game_tracking exploration baseline."
+    },
+    {
+      "url": "https://github.com/nflverse/nflreadpy",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_EXECUTABLE",
+      "summary": "Official Python nflverse parquet/CSV data loader."
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027",
+      "license": "CC-BY-NC-4.0",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "Kaggle BDB 2027 competition overview (510 Combine prospects paired with 22.65M regular-season tracking frames)."
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/data",
+      "license": "CC-BY-NC-4.0",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "9-file BDB 2027 dataset schema audited against local kaggle_bdb2027_public_enrichment_zone1.parquet."
+    },
+    {
+      "url": "https://www.kaggle.com/code/monyzliang/the-first-step-is-a-mirage-nfl-bdb-2027",
+      "license": "CC-BY-NC-4.0",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "First-step onset tracking mirage due to 10Hz start-detection noise; modeled via Spearman-Brown attenuation."
+    },
+    {
+      "url": "https://www.kaggle.com/code/athishrs/bdb27-clock-trenches-tape",
+      "license": "CC-BY-NC-4.0",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "Internal trench clock & time-to-pressure curve aligned with snap-to-arc-apex timing."
+    },
+    {
+      "url": "https://www.kaggle.com/code/kazuhiro3381/bdb2027-bend-beats-burst",
+      "license": "CC-BY-NC-4.0",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "Edge rusher centripetal bend angle & curvature efficiency outperforming straight-line burst."
+    },
+    {
+      "url": "https://github.com/tejrai07/kaggle-NFL-BIG-data-bowl-2027",
+      "license": "NONE_STATED",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "Pre-registered audit quantifying Combine sprint top-speed ICC=0.96 vs tau=0.36 & 10yd split r=0.45."
+    },
+    {
+      "url": "https://github.com/BROCKUGANDA/shadowline",
+      "license": "MIT",
+      "production_allowed": true,
+      "status": "WIRED_CLEAN_ROOM_PYTHON",
+      "summary": "Shadowline DB DRR change-of-direction efficiency, Benjamini-Hochberg FDR, and GroupKFold isolation."
+    },
+    {
+      "url": "https://github.com/Jopared/bdb2027-trench-matchup",
+      "license": "MIT",
+      "production_allowed": false,
+      "status": "RESEARCH_LEARN_ONLY_NONCOMMERCIAL",
+      "summary": "Pre-registered 46,193-rep OL-DL engaged trench matchup GLM & draft-capital controls."
+    }
+  ],
+  "wired_production_modules": [
+    "intelligence/features/wave_ac_bdb_combine_motion_voronoi_and_flm_kernels.py (14 exported clean-room functions)",
+    "intelligence/features/bdb_trench_combine_physics.py (7 Wave AC symbols re-exported)",
+    "intelligence/models/prop_quantile_matchup_engine.py (compute_rookie_wr_combine_frame_and_soe_prior)"
+  ],
+  "total_equations_in_matrix": 10077,
+  "matrix_sha256": "b6abca6f8dec5ae2739fe692fa843c1d8049218d325e6fec3cb6f51b04fbfafd"
+}

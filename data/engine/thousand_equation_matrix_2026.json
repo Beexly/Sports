@@ -1,11 +1,11 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
-  "generated_at_utc": "2026-11-23T21:21:20Z",
-  "total_equations": 9952,
-  "citable_verified_count": 2428,
-  "computed_count": 5352,
+  "generated_at_utc": "2026-11-23T23:51:35Z",
+  "total_equations": 10083,
+  "citable_verified_count": 2432,
+  "computed_count": 5359,
   "inference_quarantined_count": 2172,
-  "load_bearing_count": 7780,
+  "load_bearing_count": 7791,
   "categories": {
     "A": "Fluid, Environmental & Aerodynamic Dynamics",
     "B": "Biomechanical & Kinetic Fatigue Translation",
@@ -151506,7 +151506,1252 @@
       "jacobianSensitivity": 0.95,
       "cluster": "sequential_bayesian",
       "source": "WHITEPAPER_DITO_Quantum_computing_guide_navigating_future_2024.pdf (p.19, sha=d80c7a67ac36e9f8)"
+    },
+    {
+      "id": "EQ-GR-UQ-ECE-SHIFT-001",
+      "title": "Google-Research UQ Benchmark Center-of-Mass ECE Under Covariate Shift",
+      "category": "F",
+      "signalFamilyIdx": 5,
+      "equationLatex": "ECE = Sum_{b=1}^B (|B_b|/N) |acc(B_b) - conf(B_b)|",
+      "verificationStatus": "COMPUTED",
+      "load_bearing": true,
+      "noyes_z_eff": 3.58,
+      "priorWeight": 0.88,
+      "rawLogOddsDelta": 0.05,
+      "jacobianSensitivity": 1.04,
+      "cluster": "conformal_portfolio",
+      "source": "google-research/uq_benchmark_2019 -> google_research_uq_and_decision_kernels.py"
+    },
+    {
+      "id": "EQ-GR-BRIER-MURPHY-002",
+      "title": "Murphy (1973) Exact Brier Reliability-Resolution-Uncertainty Decomposition",
+      "category": "F",
+      "signalFamilyIdx": 5,
+      "equationLatex": "BS = REL - RES + UNC = Sum w_k (p_k - y_k)^2 - Sum w_k (y_k - y_bar)^2 + y_bar(1 - y_bar)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "noyes_z_eff": 3.8,
+      "priorWeight": 0.9,
+      "rawLogOddsDelta": 0.06,
+      "jacobianSensitivity": 1.08,
+      "cluster": "conformal_portfolio",
+      "source": "Murphy (1973) + uq_benchmark_2019 -> google_research_uq_and_decision_kernels.py"
+    },
+    {
+      "id": "EQ-GR-BMAF-KELLY-LOSS-003",
+      "title": "Business-Metric-Aware Smooth Selective Fractional-Kelly Log-Growth Surrogate",
+      "category": "F",
+      "signalFamilyIdx": 5,
+      "equationLatex": "L = -Mean[y*log(1 + s*b) + (1-y)*log(1 - s)], s = clamp(0.25*e/(1-m))*sigmoid((e-e_min)/tau)",
+      "verificationStatus": "COMPUTED",
+      "load_bearing": true,
+      "noyes_z_eff": 3.66,
+      "priorWeight": 0.87,
+      "rawLogOddsDelta": 0.07,
+      "jacobianSensitivity": 1.1,
+      "cluster": "conformal_portfolio",
+      "source": "google-research/business_metric_aware_forecasting -> google_research_uq_and_decision_kernels.py"
+    },
+    {
+      "id": "EQ-GR-TVOPT-DRIFT-004",
+      "title": "Time-Varying Exponentially Discounted Residual & Regime Shift Alert",
+      "category": "E",
+      "signalFamilyIdx": 4,
+      "equationLatex": "mu_t = Sum_{s<=t} lam^(t-s) r_s / Sum lam^(t-s); shift = |mu_t / SE_eff| >= 2.0",
+      "verificationStatus": "COMPUTED",
+      "load_bearing": true,
+      "noyes_z_eff": 3.45,
+      "priorWeight": 0.85,
+      "rawLogOddsDelta": -0.05,
+      "jacobianSensitivity": 1.02,
+      "cluster": "sequential_bayesian",
+      "source": "google-research/time_varying_optimization -> google_research_uq_and_decision_kernels.py"
+    },
+    {
+      "id": "EQ-GR-BANDIT-ABSTAIN-005",
+      "title": "Offline-Online Inverse-Variance Lower-Confidence-Bound Abstention Gate",
+      "category": "F",
+      "signalFamilyIdx": 5,
+      "equationLatex": "LCB = 0.5*p_model + 0.5*r_blend - z_ucb * sqrt(1/(1/v_off + 1/v_on)); ACT iff LCB > p_mkt",
+      "verificationStatus": "COMPUTED",
+      "load_bearing": true,
+      "noyes_z_eff": 3.62,
+      "priorWeight": 0.89,
+      "rawLogOddsDelta": 0.06,
+      "jacobianSensitivity": 1.07,
+      "cluster": "conformal_portfolio",
+      "source": "google-research/offline_online_bandits -> google_research_uq_and_decision_kernels.py"
+    },
+    {
+      "id": "EQ-STREAM-CDC-STEAM-006",
+      "title": "DynamoDB Single-Table Composite Odds CDC Velocity & Line-Delta Signal",
+      "category": "F",
+      "signalFamilyIdx": 5,
+      "equationLatex": "delta_line = soft_t - soft_{t-1}; emit CDC event iff |delta_line| > 0 or |delta_ev| >= 0.25",
+      "verificationStatus": "COMPUTED",
+      "load_bearing": true,
+      "noyes_z_eff": 3.31,
+      "priorWeight": 0.82,
+      "rawLogOddsDelta": 0.04,
+      "jacobianSensitivity": 0.98,
+      "cluster": "conformal_portfolio",
+      "source": "aws-samples/amazon-dynamodb-store-stream-sports-data -> apps/web/lib/ev/odds-cdc-stream.ts"
+    },
+    {
+      "id": "EQ-GR-VC-COMPRESS-007",
+      "title": "Near-Quadratic VC Sample Compression Generalization Bound",
+      "category": "F",
+      "signalFamilyIdx": 5,
+      "equationLatex": "err_true <= err_hat + sqrt((k * ln(e*n/k) + ln(1/delta)) / (2*(n - k)))",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "noyes_z_eff": 3.52,
+      "priorWeight": 0.86,
+      "rawLogOddsDelta": 0.04,
+      "jacobianSensitivity": 1.01,
+      "cluster": "conformal_portfolio",
+      "source": "google-research commit f4598eb (Cogentic VC Compression) -> google_research_uq_and_decision_kernels.py"
+    },
+    {
+      "id": "EQ-GR-LLP-BAG-008",
+      "title": "Learning Linear Thresholds from Bag Label Proportions (LLP Ridge Link)",
+      "category": "E",
+      "signalFamilyIdx": 4,
+      "equationLatex": "w_hat = (X_bag^T X_bag + l2*I)^(-1) X_bag^T logit(p_bag)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "noyes_z_eff": 3.44,
+      "priorWeight": 0.84,
+      "rawLogOddsDelta": 0.04,
+      "jacobianSensitivity": 0.99,
+      "cluster": "sequential_bayesian",
+      "source": "google-research Algorithms_and_Hardness_LLP (NeurIPS 22) -> google_research_uq_and_decision_kernels.py"
+    },
+    {
+      "id": "EQ-GR-ADAPT-RLS-009",
+      "title": "Online Adaptive Dynamical Systems Causal RLS Filter",
+      "category": "E",
+      "signalFamilyIdx": 4,
+      "equationLatex": "K_t = P_{t-1} x_t / (lam + x_t^T P_{t-1} x_t); w_t = w_{t-1} + K_t(y_t - x_t^T w_{t-1})",
+      "verificationStatus": "COMPUTED",
+      "load_bearing": true,
+      "noyes_z_eff": 3.49,
+      "priorWeight": 0.85,
+      "rawLogOddsDelta": 0.05,
+      "jacobianSensitivity": 1.03,
+      "cluster": "sequential_bayesian",
+      "source": "google-research/adaptive_prediction -> google_research_uq_and_decision_kernels.py"
+    },
+    {
+      "id": "EQ-GR-TIMESX-PEAK-010",
+      "title": "TimesX Event-Centric Peak Coverage vs Grounded Context Shock Rate",
+      "category": "E",
+      "signalFamilyIdx": 4,
+      "equationLatex": "coverage_peaks = |{t : |z_t| >= z_thr and event_t}| / |{t : |z_t| >= z_thr}|",
+      "verificationStatus": "COMPUTED",
+      "load_bearing": true,
+      "noyes_z_eff": 3.37,
+      "priorWeight": 0.83,
+      "rawLogOddsDelta": 0.04,
+      "jacobianSensitivity": 0.97,
+      "cluster": "sequential_bayesian",
+      "source": "google-research/TimesX/dataset_agent (ICML 2026) -> google_research_uq_and_decision_kernels.py"
+    },
+    {
+      "id": "EQ-GR-FOOTBALL-RL-011",
+      "title": "Google-Research Football Multi-Agent Spatial Field-Control Potential Shaping",
+      "category": "D",
+      "signalFamilyIdx": 3,
+      "equationLatex": "R_shaped(s, a, s') = R_score(s, s') + gamma * Phi(field_zone(s')) - Phi(field_zone(s))",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "noyes_z_eff": 3.46,
+      "priorWeight": 0.85,
+      "rawLogOddsDelta": 0.05,
+      "jacobianSensitivity": 1.02,
+      "cluster": "coverage_spatial",
+      "source": "google-research/football -> wave_h_64_repo_intelligence_catalog_2026_11_23.json"
+    },
+    {
+      "id": "EQ-WK-SPLINK-FS-001",
+      "name": "Fellegi-Sunter Probabilistic Entity Linkage Posterior",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "LLR = log2(lambda/(1-lambda)) + sum_k gamma_k * log2(m_k / u_k); P(match|gamma) = 2**LLR / (1 + 2**LLR)",
+      "source": "moj-analytical-services/splink + intelligence/identity/fellegi_sunter_linkage.py",
+      "description": "Resolves noisy sportsbook/DFS player aliases with Bayes-factor match weights while preserving 2026 team contamination checks."
+    },
+    {
+      "id": "EQ-WK-COLPALI-MAXSIM-002",
+      "name": "ColPali Late-Interaction Multimodal MaxSim Retrieval Score",
+      "family": "D",
+      "family_name": "coverage_spatial",
+      "formula": "S(Q, D) = sum_{i=1..Nq} max_{j=1..Nd} <q_hat_i, d_hat_j>",
+      "source": "illuin-tech/colpali + AnswerDotAI/byaldi + intelligence/ingest/multimodal_ocr_visual_router.py",
+      "description": "Patch-level late-interaction visual retrieval score across NFL diagrams, playbooks, and scanned PDF equation pages."
+    },
+    {
+      "id": "EQ-WK-LANCEDB-RRF-003",
+      "name": "Hybrid Dense-BM25 Reciprocal Rank Fusion + MaxSim Score",
+      "family": "E",
+      "family_name": "sequential_bayesian",
+      "formula": "RRF(d) = 1/(k + rank_dense(d)) + 1/(k + rank_bm25(d)) + alpha_ms * MaxSim(Q, d)",
+      "source": "lancedb/lancedb + ggozad/haiku.rag + intelligence/corpus/lancedb_hybrid_mind_rag.py",
+      "description": "Zero-cost hybrid retrieval fusing deterministic vector cosine rank, BM25 lexical rank, and late-interaction MaxSim."
+    },
+    {
+      "id": "EQ-WK-UNRAVEL-PITCH-004",
+      "name": "Velocity-Weighted Time-to-Intercept Spatial Field Control",
+      "family": "D",
+      "family_name": "coverage_spatial",
+      "formula": "t_reach = t_react + ||x_target - (x + v*t_react)|| / v_proj; P_off = sigmoid(kappa * (t_def - t_off))",
+      "source": "UnravelSports/unravelsports + intelligence/features/spatial_tracking_graph_physics.py",
+      "description": "Continuous target-zone spatial control probability and NFL NGS receiver separation control index."
+    },
+    {
+      "id": "EQ-WK-NFLREADPY-XOPP-005",
+      "name": "Causal Expected Opportunity Residual Prior (xYds & xRec)",
+      "family": "E",
+      "family_name": "sequential_bayesian",
+      "formula": "mu_prop(t) = f_q50(lag_exp_vol(<t), lag_diff(<t), ngs_sep(<t), snap_vel(<t), opp_dvp(<t))",
+      "source": "nflverse/nflreadpy ff_opportunity + intelligence/features/multi_season_ngs_ftn_qbr_feature_store.py",
+      "description": "Strictly lagged pre-kickoff expected yards/receptions/TD opportunity baseline predicting mean-reversion and breakout props."
+    },
+    {
+      "id": "EQ-WK-OMNIDOC-NED-006",
+      "name": "OmniDocBench Normalized Edit Fidelity QA Score",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "NED_fidelity(p, r) = max(0, 1 - Levenshtein(p, r) / max(|p|, |r|, 1))",
+      "source": "opendatalab/OmniDocBench + intelligence/ingest/multimodal_ocr_visual_router.py",
+      "description": "Quality-assurance fidelity score validating OCR-to-Markdown equation and table extraction prior to matrix ingestion."
+    },
+    {
+      "id": "EQ-WM-H2O-STACK-001",
+      "name": "H2O-3 SuperLearner Non-Negative Convex Log-Loss Metalearner",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "min_{w>=0, sum(w)=1} -mean(y*log(P_oof*w) + (1-y)*log(1-P_oof*w)) + lambda*||w - 1/K||^2",
+      "source": "h2oai/h2o-3 + intelligence/models/h2o_superlearner_stacked_ensemble.py",
+      "description": "Combines strictly OOF probabilities from GLM, DRF, XRT, and GBM on the simplex without overfitting closing lines."
+    },
+    {
+      "id": "EQ-WM-LOFO-PRUNE-002",
+      "name": "Expanding-Origin LOFO Empirical Feature Pruning Criterion",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "Keep(F_k) iff Brier_OOS(All \\ F_k) - Brier_OOS(All) > 0 across chronological walk-forward folds",
+      "source": "h2oai/h2o-3 + intelligence/models/unified_multi_season_weighted_engine.py",
+      "description": "Eliminates high-variance collinear feature families whose noise degrades OOS closing-spread Brier."
+    },
+    {
+      "id": "EQ-WO-H2O-TE-001",
+      "name": "H2O-3 Sigmoid-Blended Causal Target Encoding",
+      "family": "D",
+      "family_name": "situational_coaching",
+      "formula": "lambda(n) = 1 / (1 + exp(-(n - k) / f)); TE = lambda(n) * (sum_prior_y / n) + (1 - lambda(n)) * prior",
+      "source": "h2oai/h2o-3/targetencoder.py + intelligence/features/unified_10season_game_intelligence_engine.py",
+      "description": "Causal expanding-window referee, head coach ATS/O-U, and stadium target encoding shrunk smoothly via inflection k and smoothing f."
+    },
+    {
+      "id": "EQ-WO-SPLINK-TF-002",
+      "name": "Splink Term-Frequency Bayes-Factor Adjustment & EM Iteration",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "log2_bf_final = log2(m / u) + clip(log2(u_overall / tf_value) * w_tf, -4.5, 4.5)",
+      "source": "moj-analytical-services/splink/term_frequencies.py + expectation_maximisation.py",
+      "description": "Penalizes common surnames (Williams, Smith) and boosts rare surnames (Tagovailoa, Juszczyk) with EM-converged (m, u, lambda)."
+    },
+    {
+      "id": "EQ-WO-UNRAVEL-GNN-003",
+      "name": "UnravelSports 20-Dim Node & 9-Dim Edge NFL GNN Spatial Tensor",
+      "family": "C",
+      "family_name": "coverage_spatial",
+      "formula": "V in R^(N x 20), E in R^(|A| x 9), A = Delaunay(xy) OR BallHub(ball_id)",
+      "source": "UnravelSports/unravelsports + intelligence/features/spatial_tracking_graph_physics.py",
+      "description": "Extracts full player/ball normalized kinematics, orientation cosines, endzone geometry, and Delaunay interaction edges."
+    },
+    {
+      "id": "EQ-WO-COLPALI-MAXSIM-004",
+      "name": "ColPali Batched Einsum & 1-Bit Binary-Quantized Late-Interaction MaxSim",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "S(q, d) = sum_n max_s sum_k q_{b,n,k} * d_{c,s,k}; B(q, d) = sum_n max_s (sgn(q_n) . sgn(d_s)) / D",
+      "source": "illuin-tech/colpali/maxsim.py + ggozad/haiku.rag/client/search.py",
+      "description": "Zero-padded batched MaxSim tensor scoring plus 1-bit sign quantization for 2-stage Dense+BM25 RRF -> MaxSim Mind RAG."
+    },
+    {
+      "id": "EQ-WO-DSBOT-STEWARD-005",
+      "name": "DS-Bot Two-Line Model-Relative Context Budget Steward",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "U = max(W/2, W - max_out); H = 0.95*U; C = min(H, r_check*U); action in {continue, compact, switch}",
+      "source": "Fei-Craft/DS-Bot + intelligence/corpus/lancedb_hybrid_mind_rag.py",
+      "description": "Prevents silent lossy context-summary degradation by gating compaction vs fresh checkpointed segment switch."
+    },
+    {
+      "id": "EQ-WP-STRAIN-001",
+      "name": "Pass-Rush STRAIN Instantaneous Closing Rate",
+      "family": "C",
+      "family_name": "coverage_spatial",
+      "formula": "STRAIN(t) = (-d(dist_QB)/dt) / max(dist_QB(t), 0.25); STRAIN_rate = 10 * sum(STRAIN) / n_frames",
+      "source": "getstrained/bdb-strain + intelligence/features/bdb_trench_combine_physics.py",
+      "description": "Continuously scores defensive pass-rusher closing speed divided by remaining distance to quarterback."
+    },
+    {
+      "id": "EQ-WP-COMBINE-POWER-002",
+      "name": "Combine Sayers Power, Total Explosive Energy & Explosion Efficiency Eta",
+      "family": "D",
+      "family_name": "situational_coaching",
+      "formula": "TEE_abs = 0.5*m*(1.12*v40)^2 + m*g*h_vert + 0.5*m*g*R_broad; eta = E_field / E_lab",
+      "source": "Healy218/NFLBigDataBowl27 + intelligence/features/bdb_trench_combine_physics.py",
+      "description": "Maps Combine drills to Joules & Watts and measures realized on-field kinetic efficiency vs weight-adjusted speed."
+    },
+    {
+      "id": "EQ-WP-SPRINT-ODE-003",
+      "name": "40-Yard Dash Exponential Velocity-Tau Displacement ODE",
+      "family": "C",
+      "family_name": "coverage_spatial",
+      "formula": "x(t) = v_max * ((t - t0)_+ - tau * (1 - exp(-(t - t0)_+ / tau)))",
+      "source": "tdogukan470-jpg/nfl-bdb-2027 + intelligence/features/bdb_trench_combine_physics.py",
+      "description": "Recovers true asymptotic peak sprint velocity v_max and acceleration time constant tau from 10Hz tracking."
+    },
+    {
+      "id": "EQ-WP-SOE-RELIABILITY-004",
+      "name": "29-Route Empirical-Bayes SOE Stabilization & BH-FDR Combine Firewall",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "SOE_shrunk = (n / (n + 29)) * SOE_obs + (29 / (n + 29)) * SOE_prior; q_i = min_{j>=i}(m * p_(j) / j)",
+      "source": "takayuki-0127/bdb2027-combine-transfer + BROCKUGANDA/shadowline + rajm012",
+      "description": "Shrinks noisy rookie separation metrics across 29-route half-life and rejects false-positive combine transfer claims."
+    },
+    {
+      "id": "EQ-WP-ROUTE-SPEED-CV-005",
+      "name": "Whole-Route Speed CV & Break-Point Speed Retention",
+      "family": "C",
+      "family_name": "coverage_spatial",
+      "formula": "speed_retention = mean(s[k+1:k+4]) / mean(s[k-3:k]); speed_cv = std(s) / mean(s)",
+      "source": "ddrisco11/nfl-big-data-bowl-2027 + KaushalSingh-2007 + ahanjain97-prog",
+      "description": "Quantifies route break deceleration control and velocity consistency from 10Hz tracking frames."
+    },
+    {
+      "id": "EQ-WP-NFL4TH-WP-006",
+      "name": "nfl4th Optimal 4th-Down Decision WP & Missed-FG Yardline Rule",
+      "family": "B",
+      "family_name": "decision_execution",
+      "formula": "wp_opt = max(p_go*wp_conv + (1-p_go)*wp_fail, p_fg*wp_make + (1-p_fg)*wp_miss(min(80, 100-yl-8)), wp_punt)",
+      "source": "nflverse/nfl4th/R/decision_functions.R + intelligence/features/bdb_trench_combine_physics.py",
+      "description": "Models exact 4th-down go/FG/punt win probability differential and 2-point conversion expectations."
+    },
+    {
+      "id": "EQ-WP-TRENCH-DYAD-007",
+      "name": "Defensive Box Shoelace Polygon Area & OL-DL Draft Capital Dyad",
+      "family": "D",
+      "family_name": "situational_coaching",
+      "formula": "Area = 0.5*|sum(x_i*y_{i+1} - y_i*x_{i+1})|; Mismatch = OL_snap_draft_cap - OppDL_snap_draft_cap",
+      "source": "maddyelwood/BDB2025 + Jopared/bdb2027-trench-matchup",
+      "description": "Measures physical box width from ordered defender coordinates and snap-weighted trench pedigree mismatch."
+    },
+    {
+      "id": "EQ-WQ-NOISE-VEN-001",
+      "name": "Stadium Crowd-Noise Z-Score & Away False-Start Efficacy",
+      "family": "D",
+      "family_name": "situational_coaching",
+      "formula": "noise_idx = z(loud_snap_rate) + w_fs * fsEff + w_to * toEff",
+      "source": "nightlydata/nfl-analytics-open-data/loud-venues.csv + intelligence/features/wave_q_venue_clock_scheme_odds.py",
+      "description": "Quantifies home crowd disruption on third-down & cadence execution beyond binary dome flags."
+    },
+    {
+      "id": "EQ-WQ-CLOCK-POE-002",
+      "name": "Coach Two-Minute Drill Points Over Expected & Clock IQ",
+      "family": "D",
+      "family_name": "situational_coaching",
+      "formula": "clock_edge = mean(drill_pts - drill_exp) - alpha * burned_timeouts_per_game",
+      "source": "nightlydata/nfl-analytics-open-data/clock-teams.csv + intelligence/features/wave_q_venue_clock_scheme_odds.py",
+      "description": "Measures situational end-of-half / closing drive coaching edge and wasted timeout drag."
+    },
+    {
+      "id": "EQ-WQ-SCHEME-TELL-003",
+      "name": "Shotgun vs Under-Center Formation Predictability Tell Gap",
+      "family": "C",
+      "family_name": "coverage_spatial",
+      "formula": "tell_gap = |pass_rate(shotgun) - pass_rate(under_center)|",
+      "source": "nightlydata/nfl-analytics-open-data/scheme-teams.csv + intelligence/features/wave_q_venue_clock_scheme_odds.py",
+      "description": "Captures offensive tendency leakage exposed when alignments telegraph run vs pass."
+    },
+    {
+      "id": "EQ-WQ-BOOK-VIG-004",
+      "name": "Two-Way Sportsbook Overround & Cross-Book Dispersion Range",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "vig = p(odds_A) + p(odds_B) - 1; disp = max_book(line) - min_book(line)",
+      "source": "kirkins/nfl-nba-sportsbook-odds + intelligence/features/wave_q_venue_clock_scheme_odds.py",
+      "description": "Ranks lowest-hold books on comparable pregame snapshots and identifies line-shopping slack."
+    },
+    {
+      "id": "EQ-WQ-OT-EARLY-EPA-005",
+      "name": "Offensive Tackle Sub-2.5s Early-Pressure EPA Cliff",
+      "family": "C",
+      "family_name": "coverage_spatial",
+      "formula": "Delta_EPA_OT = EPA(pressured) - EPA(clean_pocket); early_share = N(t_press < 2.5s) / N(pressures)",
+      "source": "justindemirtas/offensive-tackle-analysis + intelligence/features/wave_q_venue_clock_scheme_odds.py",
+      "description": "Measures EPA devastation when pass-rush beats the blocker inside 2.5 seconds post-snap."
+    },
+    {
+      "id": "EQ-WR-001",
+      "family": "F_WR_Sharp_Consensus",
+      "family_name": "Wave R Sharp-Anchored Sportsbook De-Vig & Power Normalization",
+      "name": "Power De-Vig Roots p_a^k + p_b^k = 1 and Mirror-Dedup Consensus",
+      "formula": "p_a^k + p_b^k = 1; P_fair = 0.65 * median_sharp(p_a^k) + 0.35 * median_all(p_a^k)",
+      "source": "rbwet/sports-quant pricing.py + picks.py + haris-sujethan/arb.py",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WR-002",
+      "family": "F_WR_Engaged_Trench",
+      "family_name": "Wave R BDB2027 Pre-Registered Trench Engagement Window",
+      "name": "Jopared Blocker-Rusher Euclidean Proximity Threshold",
+      "formula": "engaged(thr,k) := count_{t in [snap+0.2s, min(snap+3s, throw, sack)]}(||x_B(t) - x_R(t)||_2 <= thr) >= k",
+      "source": "Jopared/bdb2027-trench-matchup engaged_reps.py (MIT clean-room Polars)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WR-003",
+      "family": "F_WR_DrivePlus_Kinematics",
+      "family_name": "Wave R Longitudinal-Lateral Acceleration & Orientation Alignment",
+      "name": "Drive+ Heading-Projected Kinematics",
+      "formula": "a_long = a_x*sin(dir) + a_y*cos(dir); a_lat = -a_x*cos(dir) + a_y*sin(dir); align = cos(o - dir)",
+      "source": "ahanjain97-prog/bdb2027-drive-plus 04_physics.py",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WR-004",
+      "family": "F_WR_GATv2_Spatial",
+      "family_name": "Wave R Edge-Conditioned PyTorch Graph Attention Play Encoder",
+      "name": "22-Player + Ball Edge-Conditioned GAT Pooling",
+      "formula": "alpha_ij = softmax_j(a^T LeakyReLU(W_n h_i + W_n h_j + W_e e_ij)); z_play = W_o [mean(h'); max(h')]",
+      "source": "rocinc/NFL-Trajectory-Prediction + UnravelSports + torch-geometric pattern",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WR-005",
+      "family": "F_WR_Glicko2_Dynamic",
+      "family_name": "Wave R Causal Glicko-2 Dynamic Rating & Volatility",
+      "name": "Glickman (2012) Matchup Expectation & Offseason RD Inflation",
+      "formula": "RD'_off = sqrt(RD^2 + sigma_off^2); E = 1/(1 + exp(-g(phi)*(mu_h - mu_a)))",
+      "source": "GSN/Sports Engine and Glicko2 Audit (IEEE-754 exact)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WR-006",
+      "family": "F_WR_Colley_RAPM",
+      "family_name": "Wave R Causal Colley Matrix & Decayed Ridge-APM SOS",
+      "name": "Exponentially-Decayed Colley Linear System & Offensive/Defensive RAPM",
+      "formula": "(2I + N_w - W_w) r = 1 + 0.5(w_w - l_w); min_beta sum w_t (y - X beta)^2 + alpha ||beta||_2^2",
+      "source": "2003 Colley Matrix Method + McDonald/Omidiran RAPM",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WR-007",
+      "family": "F_WR_Continuous_Margin_CDF",
+      "family_name": "Wave R Continuous Residual-Margin Student-t SuperLearner + Conformal Abstention",
+      "name": "Huber-RLM/Ridge/XGB Margin Residual -> RD-Modulated Student-t Cover Probability",
+      "formula": "P(cover) = 0.5 + shrink * (T_14(delta_hat / (sigma_resid * rd_mod)) - 0.5)",
+      "source": "GSE Engine v2 + GSN/CQR Research",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WR-008",
+      "family": "F_WR_DixonColes_CQR",
+      "family_name": "Wave R Dixon-Coles Low-Score Coupling & Romano CQR",
+      "name": "Bivariate Poisson Tau & Split-Conformal Quantile Interval",
+      "formula": "q_lo = q_hat_25 - Q_{1-a}(max(q25-y, y-q75)); tau_DC(0,0) = 1 - lambda*mu*rho",
+      "source": "Dixon & Coles (1997) + Romano et al. (2019) CQR",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WS-001",
+      "family": "F_WS_GDrive_Glicko2_Exact",
+      "family_name": "Wave S GSN Glicko-2 IEEE-754 Specification",
+      "name": "Glicko-2 Variance v & Volatility Illinois Solver",
+      "formula": "v = [sum_j g(phi_j)^2 E_j (1 - E_j)]^(-1); Delta = v sum_j g(phi_j)(s_j - E_j)",
+      "source": "gdrive:GSN/Sports Engine and Glicko2 Audit",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WS-002",
+      "family": "F_WS_GDrive_SkeleTrack",
+      "family_name": "Wave S GSN Monocular Tracking Uncertainty & Homography",
+      "name": "Conformal Homography Field-Space Error Bound",
+      "formula": "||x_field - H_hat x_img||_2 <= q_{1-alpha}(|r_cal|) in [0, 53.3] x [0, 120] yd",
+      "source": "gdrive:GSN/Projective Geometry skeletrack_v2 + 18_Native_GDoc_Equations_Master",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WS-003",
+      "family": "F_WS_GDrive_CQR",
+      "family_name": "Wave S GSN Conformalized Quantile Regression Audit",
+      "name": "Finite-Sample Split-Conformal Coverage Guarantee",
+      "formula": "P(Y_{n+1} in [q_{lo}(X) - q_{1-a}, q_{hi}(X) + q_{1-a}]) >= 1 - alpha",
+      "source": "gdrive:GSN/CQR Research (1).docx",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WS-004",
+      "family": "F_WS_GDrive_Patent_Injury",
+      "family_name": "Wave S gpu-ocr-output Sports Injury & Biophysical Load Patents",
+      "name": "Catapult/Intel Mechanical Stress & Cumulative Acute-Chronic Load Hazard",
+      "formula": "ACWR_t = EMA_fast(Load_t, 7d) / max(eps, EMA_slow(Load_t, 28d)); lambda_inj proportional exp(gamma * ACWR_t)",
+      "source": "gdrive:gpu-ocr-output/text (Catapult-US10372975 + Intel-US11049031)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WS-005",
+      "family": "F_WS_GDrive_CarterMachol",
+      "family_name": "Wave S Sports Research Papers Field Position Value",
+      "name": "Carter & Machol (1971) Linear Expected Points Field-Position Gradient",
+      "formula": "EP(yardline_own) approx -2.0 + 0.060 * yardline_own; delta_ST_EPA approx 0.042 * (net_punt - 39.5)",
+      "source": "gdrive:GSE-Research/sports-research-papers/1971 Operations Research on Football",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WS-006",
+      "family": "F_WS_GDrive_MarketEfficiency",
+      "family_name": "Wave S Paul & Weinbach Market Efficiency vs Public Bias",
+      "name": "Overreaction / Public-Favorite Tax on Spread & Totals Markets",
+      "formula": "E[margin - line | heavy_public_fav] < 0 when line shading > 0.5 pts vs sharp consensus",
+      "source": "gdrive:GSE-Research/sports-research-papers/2005 Overconfidence vs Market Efficiency in the NFL",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WS-007",
+      "family": "F_WS_GDrive_SplitField",
+      "family_name": "Wave S Match-Quarters & Split-Field Defensive Coverage Taxonomy",
+      "name": "MOFO vs MOFC Coverage Read-Key Pass Concept Advantage",
+      "formula": "EPA_pass(play | SplitField_Cov2_Quarters vs Trips) = mu_slot_seam + beta_mo_leverage - gamma_press",
+      "source": "gdrive:Core NFL Schemes & Systems + Split Field Coverages + Match Quarters",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WT-001",
+      "family": "F_WT_OT_Exposure_Ridge",
+      "family_name": "Wave T Exposure-Weighted Nested-LOOCV Ridge (OT Pressure Rate)",
+      "name": "Weighted Ridge Estimator Across Assessed Pass-Block Reps",
+      "formula": "beta_hat = (Z^T W Z + alpha I)^(-1) Z^T W (y - y_bar_W), W = diag(assessed_snaps)",
+      "source": "justindemirtas/offensive-tackle-analysis (research-only clean-room math)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WT-002",
+      "family": "F_WT_Pinnacle_Prop_ECE",
+      "family_name": "Wave T Sharp Prop Calibration & ECE Benchmark",
+      "name": "Weighted 10-Bin Expected Calibration Error & Open-to-Close CLV",
+      "formula": "ECE = sum_b (|B_b|/N) |acc(B_b) - conf(B_b)|; CLV_brier = Brier_open - Brier_close",
+      "source": "minmaxer/pinnacle-player-props-results-nba-nhl",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WT-003",
+      "family": "F_WT_DL_GetOff_Impulse",
+      "family_name": "Wave T BDB27 DL Interpolated Onset & First-Step Get-Off",
+      "name": "0.3->1.0 yd/s Crossing Time t1 and 0.5s Cumulative Displacement",
+      "formula": "getoff_0p5 = cumdis(i_0 + 5) - cumdis(i_0); score = -z(ln(t_1yd))",
+      "source": "vladimirradev07/dl_combine_first_step.py + lifeofmorr/pipeline.py",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WT-004",
+      "family": "F_WT_WR_Braking_Centripetal",
+      "family_name": "Wave T BDB27 WR Route Braking Power & Centripetal Load",
+      "name": "Curvature Normal Acceleration & Deceleration Braking Power",
+      "formula": "a_cent = |v_x a_y - v_y a_x| / ||v||; P_brake = max_t(-a_tan * ||v||)",
+      "source": "vangnguyenvu1503/05_wr_advanced_kinetics.py",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WT-005",
+      "family": "F_WT_DB_Hip_Euler",
+      "family_name": "Wave T DB Hip-Transition Impulse & 3D Camera Euler Rotation",
+      "name": "Peak Hip Angular Turn Rate & SO(3) Camera Stabilization",
+      "formula": "omega_hip = max |d(unwrap(o))/dt|; R = R_z(yaw) R_y(pitch) R_x(roll)",
+      "source": "albhertkatik + coldfir3/nlf-helmet-safety-camera-rotations",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WT-006",
+      "family": "F_WT_PostOp_RTP_Hazard",
+      "family_name": "Wave T Logistic Post-Injury / Frailty Return-to-Play Hazard",
+      "name": "Calibrated Logistic Recovery Risk Modifier",
+      "formula": "P(delayed_rtp) = sigmoid(-2.8 + 0.032(age-24)_+ + 0.06(BMI-27)_+ + 0.25 CFS + 0.35 prior_inj)",
+      "source": "willianoliveiragibin/independent-predictors-postoperative",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WU-001",
+      "family": "F_WU_PageIndex_LightRAG",
+      "family_name": "Wave U Vectorless Hierarchical Tree & Dual-Level Graph RAG",
+      "name": "PageIndex Tree Overlap + RAGFlow DeepDoc Weighted Score",
+      "formula": "S_ragflow = w_text * (bm25 / max(bm25)) + (1 - w_text) * cos_sim(q, d)",
+      "source": "VectifyAI/PageIndex + HKUDS/LightRAG + infiniflow/ragflow",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WU-002",
+      "family": "F_WU_DuckDB_ASOF",
+      "family_name": "Wave U DuckDB Point-in-Time ASOF Causal Join",
+      "name": "Strict Inequality Temporal Join Condition",
+      "formula": "tau^*(g) = argmax_{tau in T_obs} { tau : tau < t_kickoff(g) and team(tau) = team(g) }",
+      "source": "duckdb/duckdb ASOF LEFT JOIN",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WU-003",
+      "family": "F_WU_Evidently_Drift",
+      "family_name": "Wave U Evidently PSI, JSD & Standardized Wasserstein Drift",
+      "name": "Population Stability Index Across Live vs Train Seasons",
+      "formula": "PSI = sum_{b=1}^B (p_cur,b - p_ref,b) * ln(p_cur,b / p_ref,b)",
+      "source": "evidentlyai/evidently",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WU-004",
+      "family": "F_WU_MiniMind_GRPO",
+      "family_name": "Wave U MiniMind RLVR Group Relative Policy Optimization",
+      "name": "GRPO Group Advantage & Clipped Surrogate with Schulman KL",
+      "formula": "A_i = (r_i - mean(r)) / (std(r) + eps); L = -E[min(rho_t A_i, clip(rho_t, 1-e, 1+e) A_i) - beta KL]",
+      "source": "jingyaogong/minimind/trainer/train_grpo.py",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WU-005",
+      "family": "F_WU_OpenVINO_PTQ",
+      "family_name": "Wave U Symmetric INT8 Weight Quantization Error Bound",
+      "name": "Per-Tensor Symmetric Scale & RMSE Reconstruction",
+      "formula": "s = max(|W|) / 127; W_hat = s * clip(round(W / s), -127, 127)",
+      "source": "openvinotoolkit/openvino",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WU-006",
+      "family": "F_WU_Stitch_AGUI_Contract",
+      "family_name": "Wave U AG-UI 24-Event Paywall Scrub & Stitch Token Invariant",
+      "name": "Zero Hex / Zero Public Pick Leak Static & Runtime Guard",
+      "formula": "for e in AGUI_24: keys(payload(e)) intersect PAYWALL_FORBIDDEN == empty",
+      "source": "ag-ui-protocol/ag-ui + google-labs-code/stitch-skills",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WV-001",
+      "family": "F_WV_Market_Hold_Copula",
+      "family_name": "Ed Miller Synthetic Hold & Gaussian-Copula SGP Multiplier",
+      "name": "Cross-Book Synthetic Overround & Joint-Tail SGP Fair Multiplier",
+      "formula": "H_syn = (1/O_a* + 1/O_b* - 1)/(1/O_a* + 1/O_b*); M_sgp = P(all Z_i <= Phi^-1(p_i) | Sigma_PSD) / prod(p_i)",
+      "source": "Ed Miller The Logic of Sports Betting + Thomas Severini Analytic Methods in Sports (Google Drive)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WV-002",
+      "family": "F_WV_2026_NFL_Rulebook",
+      "family_name": "2026 Official NFL Rulebook Kickoff & Two-Minute Runoff Kernels",
+      "name": "Dynamic Kickoff Expected Field Position Delta & 10-Second Runoff Erosion",
+      "formula": "delta_EP = 0.056 * (y_start(outcome, wind) - 25.0); t_post = max(0, t_rem - 10 * I(no_TO_save))",
+      "source": "ops-2026-NFL-Rulebook-FINAL.pdf (Google Drive)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WV-003",
+      "family": "F_WV_Playcalling_Nash",
+      "family_name": "Bob Carroll Hidden Game & 2x2 Mixed-Strategy Playcalling Equilibrium",
+      "name": "Run/Pass vs Box/Shell Minimax Mixed Equilibrium Expected Value",
+      "formula": "p*_run = clip((d - c)/(a - b - c + d), 0, 1); q*_box = clip((d - b)/(a - b - c + d), 0, 1); V* = p^T M q",
+      "source": "Bob Carroll Hidden Game of Football + GT_book.pdf (Google Drive)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WV-004",
+      "family": "F_WV_Log_Sinkhorn_OT",
+      "family_name": "Stabilized Log-Domain Sinkhorn-Knopp Optimal Transport",
+      "name": "Log-Sum-Exp Dual Potential Marginal Scaling for PBP & Distribution Alignment",
+      "formula": "f^(t+1) = log(a) - LSE(-C/eps + g^(t)); g^(t+1) = log(b) - LSE((-C/eps + f^(t+1))^T)",
+      "source": "6085_Accelerating_Sinkhorn_alg.pdf + Sinkhorn_rate.pdf (Google Drive)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WV-005",
+      "family": "F_WV_OSF_9SZK6_StateFlip",
+      "family_name": "OSF 9szk6 Goal-Line Algorithms Low-Event State-Flip Volatility",
+      "name": "Poisson Goal/Score Joint PMF One-Score Parity Variance",
+      "formula": "V_flip = P(|S_H - S_A| <= 1) / sqrt(max(lambda_H + lambda_A, 0.5))",
+      "source": "https://osf.io/9szk6 Goal-line Algorithms (Anderson & Sally 2013; Madsen 2025)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WV-006",
+      "family": "F_WV_OSF_9SZK6_NarrativeShrinkage",
+      "family_name": "OSF 9szk6 Post-Hoc Storytelling Empirical Bayes Shrinkage",
+      "name": "Sample-Size & Hype-Dispersion Logit Shrinkage Toward Market Fair Anchor",
+      "formula": "w = n / (n + 8 + 2*max(0, |z_hype|-1)); logit(p_shrunk) = w*logit(p_mod) + (1-w)*logit(p_mkt)",
+      "source": "https://osf.io/9szk6 Goal-line Algorithms + GSE Doctrine",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WW-001",
+      "family": "F_WW_Alt_Ladder_Kernel",
+      "family_name": "Alternate Ladder Fair Distribution & Key-Number Residual Recovery",
+      "name": "Local CDF Slope Sigma & Global Gaussian vs Student-t Ladder Kernel Fit",
+      "formula": "sigma_local = 1 / (sqrt(2*pi) * |dP/dline|); argmin_{mu,sigma} MSE(F_cdf(line; mu, sigma), p_devig)",
+      "source": "Archive/Downloads/engine_reverse.py (Google Drive ID 1Tz4940jRyTICuHnCSjQ02j63yS-uI3zV)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WW-002",
+      "family": "F_WW_Armstrong_Combination",
+      "family_name": "Armstrong Damped-Trend Forecast Combination & Ambiguity",
+      "name": "Trimmed + Inverse-MSE Ensemble with Gardner-McKenzie Damped Trend",
+      "formula": "F_comb = 0.5*Mean_trim(f) + 0.5*sum(w_inv_mse * f) + sum_{h=1..H} phi^h * slope",
+      "source": "Armstrong (2001) Principles of Forecasting (Google Drive ID 1qOGkIyFiELFdgFS_wQY4I5j_Z9uXIoXJ)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WW-003",
+      "family": "F_WW_Levitin_Bayes_Audit",
+      "family_name": "Levitin Bayes Base-Rate Fallacy Audit",
+      "name": "Exact Conditional Posterior vs Conditioning-Direction Error Gap",
+      "formula": "P(E|S) = P(E)*P(S|E) / (P(E)*P(S|E) + (1-P(E))*P(S|~E)); gap = P(S|E) - P(E|S)",
+      "source": "Levitin A Field Guide to Lies + Foundations of Probabilistic Programming",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WW-004",
+      "family": "F_WW_Hedge_UCB_Ensemble",
+      "family_name": "Hazan Hedge Multiplicative Weights & Lattimore-Szepesvari UCB1",
+      "name": "Log-Sum-Exp Stabilized Exponential Forecaster & Regret Bound",
+      "formula": "w_i = exp(-eta * L_i) / sum_j exp(-eta * L_j); UCB_i = sqrt(2*ln(T)/n_i); R_T <= sqrt(0.5*T*ln(K))",
+      "source": "Hazan (2022) OCO + Lattimore-Szepesvari (2020) Bandit Algorithms",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WW-005",
+      "family": "F_WW_Bonus_Hedge_EV",
+      "family_name": "Free-Bet / Promo Optimal Lay-Hedge Conversion Ratio",
+      "name": "Exact SNR Lay Stake & Locked Profit Conversion",
+      "formula": "H* = P_back_win / (O_lay - comm); conversion = locked_profit / stake",
+      "source": "louaih_bonus-hedge.json + JacobiusMakes_parlay-api-js.json",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WW-006",
+      "family": "F_WW_SLO_Burn_Rate",
+      "family_name": "Observability Engineering Multi-Window SLO Burn Rate",
+      "name": "Dual-Window Error Budget Burn Trigger for Cron & Odds Pipelines",
+      "formula": "page = (err_short / (1 - SLO) >= tau_s) AND (err_long / (1 - SLO) >= tau_l)",
+      "source": "Majors et al. (2026) Observability Engineering 2e + Stopford (2018)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WW-007",
+      "family": "F_WW_4D_Training_Memory",
+      "family_name": "HuggingFace Ultra-Scale 4D Parallelism GPU Memory Budget",
+      "name": "Per-GPU Weights + Grads + ZeRO Optimizer + Activation Memory Model",
+      "formula": "Mem_GPU = (2P/shard_W + 2P/shard_G + 12P/shard_O + B*S*L_pp*2H*c_act/TP) / 1024^3",
+      "source": "HF_ULTRASCALE_PLAYBOOK.pdf + Fleuret Little Book of Deep Learning",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WX-001",
+      "family": "F_WX_Acme_CQL_Distributional_RL",
+      "family_name": "DeepMind Acme Conservative Q-Learning & Quantile-Huber Bellman",
+      "name": "CQL LogSumExp OOD Penalty & 51-Atom Asymmetric Quantile Huber Loss",
+      "formula": "L_CQL = alpha*(T*logsumexp(Q/T) - Q(s,a_beh)); L_QR = sum_ij |tau_i - I(u<0)| * Huber_k(theta_j' - theta_i)",
+      "source": "google-deepmind/acme (cql/learning.py, dqn/losses.py)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WX-002",
+      "family": "F_WX_AgentR_MCTS_PUCT",
+      "family_name": "ByteDance Agent-R Unvisited-First PUCT MCTS Revision",
+      "name": "UCB1/PUCT Tree Policy for Trajectory Self-Revision",
+      "formula": "PUCT(c) = V(c)/N(c) + coef*sqrt(ln(N_parent)/N(c)); expand unvisited non-terminal first",
+      "source": "ByteDance-Seed/Agent-R (mcts_utils/mcts_raw.py)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WX-003",
+      "family": "F_WX_PaSa_Crawler_Reward",
+      "family_name": "ByteDance PaSa Action-Penalized Research Crawler Efficiency",
+      "name": "Margin-Costed Paper/Evidence Retrieval Reward & F1",
+      "formula": "R_crawl = sum_{i in C} (-0.1 + 1.0 * I(select_score(i) > 0.5))",
+      "source": "bytedance/pasa (metrics.py) + dzhng/deep-research",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WX-004",
+      "family": "F_WX_Karpathy_Autoresearch_Gate",
+      "family_name": "Karpathy Autoresearch Simplicity-Gated Fixed-Budget Arbiter",
+      "name": "Delta-Metric vs Delta-LOC Keep/Discard/Crash Decision Law",
+      "formula": "keep = (delta_metric > 0 and (delta_loc <= 0 or delta_metric >= max(5e-5*delta_loc, tau))) or (|delta|<=1e-4 and delta_loc<0)",
+      "source": "karpathy/autoresearch (program.md) + alphaXiv/OpenResearch (orx_run.py)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WX-005",
+      "family": "F_WX_Alibaba_Alpha_PERT_DAG",
+      "family_name": "Alibaba Alpha PERT Critical-Path Parallel Wave Scheduler",
+      "name": "Topological Wave Partition & Parallel Speedup Ratio",
+      "formula": "ES(v) = max_{u in pred(v)} EF(u); Speedup = sum(d_v) / max_v EF(v)",
+      "source": "alibaba/alpha + microsoft/RD-Agent CoSTEER",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WX-006",
+      "family": "F_WX_PaperOrchestra_Citation_GRPO",
+      "family_name": "Paper-Orchestra P0/P1 Citation F1 & Orchestra GRPO Verifiable Reward",
+      "name": "Core P0 Recall, All-Ref F1, and Format+Tolerance RL Reward",
+      "formula": "R_total = 0.5*I(xml_format) + 2.0*I(|y_hat-y|/max(|y|,1e-8) <= tol)",
+      "source": "google-research/paper-orchestra + Orchestra-Research/AI-Research-SKILLs",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WX-007",
+      "family": "F_WX_Preflight_Trace_Eval",
+      "family_name": "AIPoch Artifact Preflight, ParallelMuse Vote & NVIDIA Trace DSL",
+      "name": "LLM Meta-Comment Scan & Anti-Hedging Weighted Trajectory Consensus",
+      "formula": "Vote(a) = sum_{c: ans(c)==a and not hedged(c)} conf(c)",
+      "source": "aipoch/medical-research-skills + Alibaba-NLP/DeepResearch + NVIDIA-AI-Blueprints/deep-researcher-agent",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-001",
+      "family": "F_WY_Karpathy_Muon_NorMuon",
+      "family_name": "Polar Express Orthogonalization, NorMuon Row Scaling & ResFormer VE Gate",
+      "name": "5-Step Odd Polynomial Orthogonalizer + Cautious Weight Decay",
+      "formula": "X_{k+1} = a_k X_k + X_k(b_k X_k^T X_k + c_k (X_k^T X_k)^2); v_out = v + 2*sig(g)*ve",
+      "source": "karpathy/autoresearch (train.py lines 83-87 & 297-354)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-002",
+      "family": "F_WY_Acme_MPO_CRR_ARS",
+      "family_name": "DeepMind Acme MPO Dual KL Policy, CRR Advantage Weights & ARS",
+      "name": "MPO E-Step Dual Minimization + Antithetic Random Search Update",
+      "formula": "min_{eta>0} eta*eps + eta*log(mean(exp(Q/eta))); dtheta = alpha/(k*std_R)*sum(delta*(R+ - R-))",
+      "source": "google-deepmind/acme (mpo/learning.py, crr/losses.py, ars/learning.py)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-003",
+      "family": "F_WY_Skywork_REINFORCE_PlusPlus",
+      "family_name": "Skywork REINFORCE++ Clipped Token-KL Policy Gradient",
+      "name": "Critic-Free Clipped Advantage Surrogate with Reference KL",
+      "formula": "A_i = norm(R_i - beta*(lp_new - lp_ref)); L = -mean(min(r*A, clip(r,1-eps,1+eps)*A))",
+      "source": "SkyworkAI/DeepResearchAgent (src/optimizer/reinforce_plus_plus_optimizer.py)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-004",
+      "family": "F_WY_RDAgent_IC_ICIR",
+      "family_name": "RD-Agent Cross-Sectional Factor IC, Spearman RankIC & ICIR",
+      "name": "Temporal Stability Information Coefficient Ratio",
+      "formula": "ICIR = mean_t(corr(X_t, y_t)) / std_t(corr(X_t, y_t))",
+      "source": "microsoft/RD-Agent (rdagent/app/benchmark/factor/)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-005",
+      "family": "F_WY_ParallelMuse_AgentFold_PPL",
+      "family_name": "Alibaba DeepResearch Entropy-Perplexity Trigger & AgentFold Range Compression",
+      "name": "Shannon Entropy Perplexity Branching & Step Folding",
+      "formula": "PPL_seg = exp(mean_{t in seg}(-sum_k p_{t,k} log p_{t,k})); branch iff PPL > tau",
+      "source": "Alibaba-NLP/DeepResearch (ParallelMuse & AgentFold)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-006",
+      "family": "F_WY_AgentR_Revision_Pair",
+      "family_name": "ByteDance Agent-R Divergence-Masked Contrastive Revision Pairs",
+      "name": "First-Error Prefix Masking + Revision Thought Loss Assignment",
+      "formula": "margin = V(good) - V(bad) > beta; mask(prefix)=False, loss(rev+recovery)=True",
+      "source": "ByteDance-Seed/Agent-R (path_collection.py)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-007",
+      "family": "F_WY_ARE_Causal_DAG_FreshQA",
+      "family_name": "Meta ARE Pre-Kickoff Causal Event DAG & NVIDIA FreshQA Volatility Audit",
+      "name": "Kickoff Frontier Causality & 4-Tier Temporal Volatility Accuracy",
+      "formula": "valid = all(ts(e) < kickoff_ts) AND all(ts(dep) <= ts(e)); Acc(fast|slow|static|false)",
+      "source": "facebookresearch/meta-agents-research-environments + NVIDIA-AI-Blueprints/deep-researcher-agent",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WY-008",
+      "family": "F_WY_Provenance_X_Beat_Memory",
+      "family_name": "Non-Simulated Learning Deltas, X TTL Engagement Decay & Trading Memory Bank",
+      "name": "Strict Simulation Exclusion & Time-Decayed Beat Signal Score",
+      "formula": "Score = (L + 2*RT + 3*BM + 1.5*QT + 1)*exp(-age_h/6); drop iff simulated or age>TTL",
+      "source": "darkzOGx/youtube-automation-agent + rohunvora/x-research-skill + SkyworkAI memory",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-001",
+      "family": "F_WZ_Autoresearch_Adaptive_L2",
+      "family_name": "Karpathy Autoresearch Sample-Adaptive Shrinkage",
+      "name": "Root-Sample-Scaled L2 Regularization Penalty",
+      "formula": "L2_eff(N) = L2_base * sqrt(1200 / max(1, N_train))",
+      "source": "karpathy/autoresearch + GSE-Omega v3.0",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-002",
+      "family": "F_WZ_RDAgent_Gram_Schmidt",
+      "family_name": "RD-Agent Causal Gram-Schmidt Interaction Orthogonalization",
+      "name": "Zero-Leakage Ridge Projection Orthogonal Residual",
+      "formula": "z_orth = z - [1, X]*((B_tr^T B_tr + eps*I)^{-1} B_tr^T z_tr)",
+      "source": "microsoft/RD-Agent + GSE-Omega v3.0",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-003",
+      "family": "F_WZ_AgentR_MCTS_Splice",
+      "family_name": "Agent-R First-Error Step Detection & Sibling Branch Splicing",
+      "name": "Non-Greedy Prefix Retention + Coupled Sibling Transplant",
+      "formula": "t_err = min{t : L_t > L_{t-1}}; L_splice = min_sib L(prefix[:t_err] + sib)",
+      "source": "ByteDance-Seed/Agent-R + GSE-Omega v3.0",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-004",
+      "family": "F_WZ_BrowseConf_Quadrature",
+      "family_name": "Alibaba BrowseConf 5-Node Gauss-Hermite Score-PMF Quadrature",
+      "name": "Key-Number Weighted Discrete Score Margin Quadrature",
+      "formula": "P_win = sum_{k=1}^5 (w_k/sqrt(pi)) * sum_{m>0} PMF_k(m; mu + sqrt(2)*sig_ep*x_k, key_boost)",
+      "source": "Alibaba-NLP/DeepResearch BrowseConf + GSE-Omega v3.0",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-005",
+      "family": "F_WZ_GRPO_LOO_Acme_KL",
+      "family_name": "GRPO-LOO Selective Negative Damping + Acme WPO KL Trust Region",
+      "name": "Leave-One-Out Advantage KL-Bounded Model Weighting",
+      "formula": "A_m = damp_neg(r_m - mean_{j!=m}(r_j)); pi(m) propto pi_0(m)*exp(clip(A_m/tau_KL, -c, c))",
+      "source": "Alibaba-NLP/DeepResearch + google-deepmind/acme",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-006",
+      "family": "F_WZ_PROBAST_Vickers_DCA",
+      "family_name": "PROBAST Cox Logistic Recalibration & Vickers-Elkin Decision Curve",
+      "name": "Cox Slope/CITL/ECE Calibration & Net Benefit at Action Threshold p_t",
+      "formula": "logit(P(Y=1)) = alpha + beta*logit(p); NB(p_t) = TP/N - (FP/N)*(p_t/(1-p_t))",
+      "source": "aipoch/medical-research-skills (PROBAST / TRIPOD / DCA)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-007",
+      "family": "F_WZ_MetaARE_IRLS_Huber_RFID",
+      "family_name": "Meta ARE Exponential Recency Weighting + IRLS Huber Spatial Leverage",
+      "name": "Half-Life Recency Weighted Robust RFID Receiver Predictor",
+      "formula": "w_i = 2^(-(t_eval - s_i)/4.5); spat_lev = (sep / max(1, cushion)) * WOPR",
+      "source": "facebookresearch/meta-agents-research-environments + RD-Agent",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WZ-008",
+      "family": "F_WZ_Online_ACI_Paired_DM",
+      "family_name": "Gibbs-Candes Adaptive Conformal Inference & Paired Diebold-Mariano HAC",
+      "name": "Online Miscoverage Step Tracking & Newey-West DM Test",
+      "formula": "alpha_{t+1} = clip(alpha_t + gamma*(alpha* - err_t)); DM_z = d_bar / sqrt(lrv_HAC / N)",
+      "source": "Gibbs & Candes (2021) + Diebold & Mariano (1995)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAA-001",
+      "family": "F_WAA_Spectral_Graph_Laplacian",
+      "family_name": "Causal Graph Laplacian Rating & Effective Resistance",
+      "name": "Regularized Inverse Laplacian Rating Differential & Edge Resistance",
+      "formula": "L = D - W + reg*I; lap_diff = (L^{-1}b)_h - (L^{-1}b)_a; R_eff = L^{-1}_hh + L^{-1}_aa - 2*L^{-1}_ha",
+      "source": "GSE-Omega v3.0 Spectral Graph Spine",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAA-002",
+      "family": "F_WAA_MacKay_TrueSkill_Kalman",
+      "family_name": "MacKay Evidence-Moderated Bayesian TrueSkill & Kalman Margin",
+      "name": "Uncertainty-Moderated Skill Gap",
+      "formula": "mackay_ts = (mu_h - mu_a + hfa) / sqrt(1 + (pi/8)*(sig_h^2 + sig_a^2)/beta^2)",
+      "source": "GSE-Omega v3.0 Bayesian State-Space",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAA-003",
+      "family": "F_WAA_StudentT_KeyNumber_BrowseConf",
+      "family_name": "Student-t Key-Number Discrete Score-PMF & BrowseConf Quadrature",
+      "name": "Empirical Key-Number Score PMF with 5-Node Epistemic Integration",
+      "formula": "PMF(m) propto t_7((m - mu_k)/sig) * w_key(m); sum_{k=1}^5 w_k * sum_{m>0} PMF_k(m)",
+      "source": "Alibaba-NLP/DeepResearch BrowseConf + GSE-Omega v3.0",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAA-004",
+      "family": "F_WAA_4Family_Logit_GRPO_KL",
+      "family_name": "4-Family Logit-Space GRPO-LOO + Acme KL Pooling",
+      "name": "Log-Odds Trust-Region Ensemble Pooling",
+      "formula": "p_raw = sigmoid(sum_{m=1}^4 w_m^{KL-GRPO} * logit(p_m))",
+      "source": "google-deepmind/acme + Alibaba-NLP/DeepResearch",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAA-005",
+      "family": "F_WAA_BooleFrechet_GraphConviction",
+      "family_name": "Boole-Frechet Sign Coherence & Graph-Precision XX/100 Conviction",
+      "name": "Coherence Clamp & Graph-Modulated Integer Conviction Score",
+      "formula": "p_coh = clip(p_raw, p_pmf - 0.08, p_pmf + 0.08); conv = clip(round(50 + 95*|p-0.5|/sqrt(1 + 1.35*max(0, R_eff - 0.12))), 50, 99)",
+      "source": "GSE-Omega v3.0 Fail-Closed Coherence Gate",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAA-006",
+      "family": "F_WAA_Murphy_Brier_Decomposition",
+      "family_name": "Murphy (1973) Exact Brier Decomposition",
+      "name": "Reliability minus Resolution plus Uncertainty Identity",
+      "formula": "Brier_binned = sum_k (n_k/N)(p_k - y_k)^2 - sum_k (n_k/N)(y_k - y_bar)^2 + y_bar*(1 - y_bar)",
+      "source": "Murphy (1973) + PROBAST Audit",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-001",
+      "family": "F_WAB_Covariate_Sticky_HMM",
+      "family_name": "Covariate-Driven Sticky Hidden Markov State Filter & Sojourn",
+      "name": "Forward Play-Call Transition Likelihood & Geometric State Sojourn",
+      "formula": "Gamma_{ij}(x) propto exp(kappa*I[i=j] + eta_{ij}^T x); Predict_{t|t-1} = alpha_{t-1} Gamma(x_t); E[sojourn_H] = 1/(1 - p^{HH})",
+      "source": "arXiv:2003.10791 + 2303.17863 + 2308.02414 + 2611.08445",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-002",
+      "family": "F_WAB_Copula_HMM_Momentum",
+      "family_name": "Bivariate Gaussian Copula HMM Emission",
+      "name": "Joint Correlated Momentum Density",
+      "formula": "c_rho(u_1,u_2) = (1-rho^2)^{-1/2} exp(-(rho^2(z_1^2+z_2^2) - 2*rho*z_1*z_2)/(2*(1-rho^2)))",
+      "source": "arXiv:2002.01193",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-003",
+      "family": "F_WAB_Tracking_GCA_StepTurn",
+      "family_name": "Tracking Ghosting Counterfactual Advantage & von Mises Step-and-Turn",
+      "name": "Closing Convergence, GCA Threat Saved & Half-Tangent Turn Link",
+      "formula": "GCA = min_g Threat(ghost_g) - Threat(actual); tan(mu_TA/2) = alpha_0 + X*beta_TA",
+      "source": "arXiv:2601.00748 + 2603.17866 + 2109.07570",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-004",
+      "family": "F_WAB_Trench_Ridge_BradleyTerry",
+      "family_name": "Opponent-Adjusted Ridge Bradley-Terry Pass Protection & Disruption",
+      "name": "Double-Team Weighted Rush vs Block Ratings & Sack-Normalized Disruption",
+      "formula": "logit(p_k) = alpha + r_{i(k)} - (1/m_k)*sum_{j in J_k} b_j + delta*I[m_k>=2]; w_c = beta_c / beta_sack",
+      "source": "arXiv:2604.01491",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-005",
+      "family": "F_WAB_Catalytic_Multinomial_EP",
+      "family_name": "Drive-Weighted Catalytic-Prior Multinomial Expected Points",
+      "name": "Synthetic Anchor Regularized 7-Class NFL EP",
+      "formula": "min -sum_obs (1/N_drive) log p(y|x) - (tau/K)*sum_cat pi_0(y|x_cat) log p(y|x_cat)",
+      "source": "arXiv:2409.04889",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-006",
+      "family": "F_WAB_Elo_SDR_Adaptive_Glicko2",
+      "family_name": "Sliced Inverse Regression of Elo Trajectories & Shock Glicko-2",
+      "name": "Sufficient Dimension Reduction & Roster-Shock RD Inflation",
+      "formula": "M_SIR = sum_h p_h m_h m_h^T; RD' = sqrt(RD^2 + sig^2 + gamma_shock*shock)",
+      "source": "arXiv:2606.24171 + 2607.01722 + 2501.05873 + 2508.05891",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-007",
+      "family": "F_WAB_Fast_Resistance_Laplacian",
+      "family_name": "Fast Non-Iterative Effective Resistance Graph Laplacian",
+      "name": "Underdetermined Regime (n < p) Resistance Graph Reconstruction",
+      "formula": "R_hat_{ij} = (S_{ii} + S_{jj} - 2*S_{ij})^gamma; W_{ij} = 1/(R_hat_{ij} + eps)",
+      "source": "arXiv:2609.23668",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-008",
+      "family": "F_WAB_Joint_Bayes_Expert_Agg",
+      "family_name": "Self-Calibrated Joint Disagreement & Multi-Rate Online Bayesian Aggregation",
+      "name": "Disagreement Contingency Pooling & Substitutable Extremization",
+      "formula": "w_{t+1}^{(m)}(eta) propto w_t^{(m)}(eta)*exp(-eta*l_t^{(m)}); f(p_1..p_m, max-min)",
+      "source": "arXiv:2607.20239 + 2607.08744 + 2606.31020 + 2111.03153 + 2604.24517",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-009",
+      "family": "F_WAB_Credal_Coherence_Polytope",
+      "family_name": "Relative-Likelihood Credal Interval & Binary-KL Marginal Polytope Projection",
+      "name": "Epistemic Uncertainty Efficiency & Convex Coherence Metric",
+      "formula": "C(x)={p: L(p)/L(p_ML)>=alpha}; L*(q)=min_{p in C(E)} sum D_{BinKL}(p_i||q_i)",
+      "source": "arXiv:2505.22332 + 2503.16395 + 2412.02777",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAB-010",
+      "family": "F_WAB_Tailored_Bregman_Local_ACI",
+      "family_name": "Downstream-Tailored Bregman Proper Scoring & Locally-Weighted ACI",
+      "name": "IPW Curvature Bregman Loss & Kernel-Weighted Shift Conformal Intervals",
+      "formula": "L_w(p,y)=int_p^y (y-u)w(u)du; alpha_{t+1}=alpha_t+gamma*(alpha-I[|r_t|>Q_{1-alpha_t}(w_{<t})])",
+      "source": "arXiv:2606.03332 + 2608.28482 + 2106.00170",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-001",
+      "family": "F_WAC_FrameFirst_Anthrometrics",
+      "family_name": "Frame-First Anthropometric Separation & 29-Route SOE Blend",
+      "name": "Height/Weight/BMI Prior + Empirical Bayes Rookie SOE",
+      "formula": "bmi = 703*wt/ht^2; sep_blend = prior(ht,wt) + 0.5*(N/(N+29))*SOE_obs",
+      "source": "will-rice/bdb-2027 (Apache-2.0) + takayuki-0127",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-002",
+      "family": "F_WAC_Route_Unpredictability",
+      "family_name": "Integrated Continuous Route Unpredictability",
+      "name": "Time-Integrated Normalized Shannon Entropy Across 6 Route Families",
+      "formula": "IU = (1/T) int_0^T (-sum_k p_k(t) log p_k(t) / log K) dt",
+      "source": "ddrisco11/nfl-big-data-bowl-2027",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-003",
+      "family": "F_WAC_DB_Drive_Plus",
+      "family_name": "DB Drive+ Post-Turn Speed & Split-Half Fingerprint Novelty",
+      "name": "Frozen 100-Scale Post-Turn Grade & Cosine Top-1 Identification",
+      "formula": "DrivePlus = 100 + 10*z(v_post_turn); novelty = 1 - R^2(E_ssl ~ X_phys)",
+      "source": "ahanjain97-prog/bdb2027-drive-plus",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-004",
+      "family": "F_WAC_Bounded_Voronoi",
+      "family_name": "Boundary-Reflected Bounded Voronoi Ball-Carrier Pitch Control",
+      "name": "4-Wall Mirrored Voronoi Cell Area via Shoelace",
+      "formula": "V_closed = Shoelace(Voronoi(P union Reflect_4walls(P)) intersect Field)",
+      "source": "mpchang/uncovering-missed-tackle-opportunities",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-005",
+      "family": "F_WAC_SpearmanBrown_Mirage",
+      "family_name": "Spearman-Brown Combine Reliability & Attenuation Ceiling",
+      "name": "Multi-Rep ICC & Observable Correlation Upper Bound",
+      "formula": "ICC(k) = k*r1/(1+(k-1)*r1); r_max = sqrt(ICC_X(k)*ICC_Y(m))",
+      "source": "Ro-Yadav + tejrai07 + rajm012 + monyzliang",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-006",
+      "family": "F_WAC_Mirror_DRR_COD",
+      "family_name": "Reversal-Loss Profile & DB DRR Change-of-Direction Efficiency",
+      "name": "Deceleration-Reorientation-Reacceleration Index (with OL Null Guard)",
+      "formula": "rev_loss = (v_entry - v_min)/v_entry; DRR = (1 - 0.55*rev_loss)*(0.5 + 0.5*|cos(o-dir)|)",
+      "source": "Hermes-25 + BROCKUGANDA/shadowline (MIT)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-007",
+      "family": "F_WAC_Edge_Bend_Centripetal",
+      "family_name": "Edge-Rusher Centripetal Bend Lean & Arc-Apex Trench Clock",
+      "name": "Implied Lean Angle & Peak Bend Speed Efficiency",
+      "formula": "a_c = s^2*(|dtheta|/dt)/s*0.9144; lean = arctan(a_c/g); bend_eff = s*sin(lean)",
+      "source": "kazuhiro3381 + athishrs + Jopared",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-008",
+      "family": "F_WAC_Residual_CV_FLM_T7",
+      "family_name": "Residual-on-CV Trajectory Forecasting & T7 Conformal Net Benefit",
+      "name": "Masked Seq2Seq ADE/FDE & Vickers-Elkin Draft Rule Lift",
+      "formula": "p_t+h = x_t + h*v_t + delta_res; NB(p_t) = TP/N - (FP/N)*(p_t/(1-p_t))",
+      "source": "Nabidnur/bdb2027-combine-flm (CC-BY-NC-4.0 math) + rocinc",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-009",
+      "family": "F_WAC_DLT_Planar_Homography",
+      "family_name": "Planar 8-DOF Direct Linear Transform Broadcast Homography",
+      "name": "SVD Planar Broadcast-to-Field Projection",
+      "formula": "A*h = 0 solved via SVD; (X,Y) = (H[0].u/H[2].u, H[1].u/H[2].u)",
+      "source": "roboflow/sports ViewTransformer (MIT)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAC-010",
+      "family": "F_WAC_Punt_Risk_REL02_Guard",
+      "family_name": "Special-Teams Punt Fair-Catch/Muff EPA & REL-02 Join Fan-Out Guard",
+      "name": "Gunner Separation Muff Risk + Fail-Closed 1:N Row Expansion Guard",
+      "formula": "p_muff = clip(0.015 + 0.035*max(0,2.5-sep)/2.5, 0.01, 0.12); assert rows_out/rows_in <= cap",
+      "source": "natehawk2/BDB2022 + nfl4th + Abdelhaleem1 REL-02",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAD-001",
+      "family": "F_WAD_NFL_Ghosts_RFCDE",
+      "family_name": "Random-Forest Conditional Density Estimation (RFCDE)",
+      "name": "Leaf-Proximity Weighted Conditional YAC Density & CRPS",
+      "formula": "f_hat(y|x) = sum_i w_RF(x, x_i) * K_h(y - y_i); w_RF(x,x_i) = (1/B) sum_b I[L_b(x)=L_b(x_i)]/|L_b(x)|",
+      "source": "arXiv:2406.17220v2 (NFL Ghosts Private Library)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAD-002",
+      "family": "F_WAD_Ghost_Defender_EPV",
+      "family_name": "2D Counterfactual Ghost Defender Delta-EPV",
+      "name": "Observed Defender Positioning Minus Ghost Expectation",
+      "formula": "DeltaEPV_ghost = EPV_obs(d_tj) - int int g_hat(u,v|z) * EPV(u,v) dudv",
+      "source": "arXiv:2406.17220v2 (NFL Ghosts Private Library)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAD-003",
+      "family": "F_WAD_SuperMimic_SHAC",
+      "family_name": "Differentiable Survival-Weighted SHAC Rollout",
+      "name": "Analytic Backprop Through Soft Termination Survival",
+      "formula": "J = sum_{t=0}^{H-1} gamma^t c_{t+1} r_t + gamma^H c_H V_H; c_{t+1} = c_t (1 - d_t)",
+      "source": "SuperMimic (alphaXiv Private Library)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAD-004",
+      "family": "F_WAD_Szekely_Combine_Hurdle",
+      "family_name": "Two-Stage NFL Scouting Combine Matriculation Hurdle",
+      "name": "Binary NFL Entry Classification Followed by Matriculated Snap Regression",
+      "formula": "Stage1: P(Snaps >= 1 | Combine); Stage2: E[Snaps | Snaps >= 1, Combine]",
+      "source": "arXiv:2303.05774v1 (Combine Career Success Private Library)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAD-005",
+      "family": "F_WAD_Hanin_IZOF_Arousal",
+      "family_name": "Hanin Individual Zones of Optimal Functioning (IZOF)",
+      "name": "Smooth Inverted-U Arousal EPA Efficiency Modifier",
+      "formula": "E(a) = exp(-0.5 * (max(0, |a - a*| - w_z/2) / w_z)^2)",
+      "source": "Master Data Compendium Part III Ch. 5 (Private Library)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAD-006",
+      "family": "F_WAD_AlphaXiv_MCP_Transport",
+      "family_name": "Stateless Streamable HTTP MCP v1 Transport & Write Guard",
+      "name": "Bearer JSON-RPC/SSE 25-Tool Registry with Fail-Closed Mutation Lock",
+      "formula": "call_tool(n, args) -> PermissionError if (n in MUTATING_10 and not allow_writes)",
+      "source": "api.alphaxiv.org/mcp/v1 (MCP 2025-11-25)",
+      "production_allowed": true
     }
   ],
-  "matrix_sha256": "fdab8125bb9a42e6c68371b32da599ad0a80b3186c231656b21e3fe35c45ee5b"
+  "matrix_sha256": "eead541e24d8b2e27e892eb527683fed73c2f805ec77da5daa92aa66830cc62f"
 }
