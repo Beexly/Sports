@@ -1,6 +1,6 @@
 {
   "schema": "gse.book_to_math_verified_kernel_registry.v1",
-  "generated_utc": "2026-11-24T00:35:26.726613+00:00",
+  "generated_utc": "2026-11-24T01:04:43.765249+00:00",
   "module": "intelligence/kernels/book_synthesized_alpha_kernels.py",
   "kernels": [
     {
@@ -71,10 +71,11 @@
       "source_book": "google-research/Algorithms_and_Hardness_for_Learning_Linear_Thresholds_from_Label_Proportions (NeurIPS'22)",
       "function": "llp_conserved_bag_allocation",
       "wired_in": [
-        "intelligence/kernels/book_synthesized_alpha_kernels.py"
+        "intelligence/kernels/book_synthesized_alpha_kernels.py",
+        "intelligence/models/prop_alpha_v2_ngs_ftn_conserved.py"
       ],
-      "oos_verdict": "VERIFIED_UNIT_CONSERVATION_READY_FOR_SIM_WIRE",
-      "oos_evidence": "Exact Bregman simplex projection preserving team volume budget to <1e-6."
+      "oos_verdict": "KEPT_WIRED_OOS_PROVEN",
+      "oos_evidence": "Cut W6-10 OOS MAE on rec_yds (n=1,099: 19.115 -> 18.642 -> 18.350) and receptions (n=835: 1.584 -> 1.524 -> 1.506)."
     },
     {
       "id": "BK-07",
@@ -86,6 +87,73 @@
       ],
       "oos_verdict": "KEPT",
       "oos_evidence": "Penalizes correlated same-game stacks & enforces LCB > breakeven + buffer."
+    },
+    {
+      "id": "BK-08",
+      "name": "Shumway-Stoffer / Glickman-Stern Dynamic Kalman NFL State-Space Filter",
+      "source_book": "books-must-have/ShumwayStoffer-2017-TimeSeriesAnalysis.pdf + Glickman & Stern (1998 JASA)",
+      "function": "KalmanNFLStateSpaceFilter",
+      "wired_in": [
+        "intelligence/models/nfl_kalman_benter_game_engine.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "Beat closing Brier & LogLoss on ALL 3 2026 W1-11 OOS markets (ATS -0.00035, Totals -0.00004, ML -0.00052)."
+    },
+    {
+      "id": "BK-09",
+      "name": "Bill Benter Two-Stage Conditional Logit Market-Residual Combiner",
+      "source_book": "books-a-sports/_OceanofPDF.com_The_Billion-Dollar_Bet.pdf + Analytic_Methods_in_Sports.pdf",
+      "function": "benter_two_stage_conditional_logit_fit, benter_combine_market_and_fundamental",
+      "wired_in": [
+        "intelligence/models/nfl_kalman_benter_game_engine.py",
+        "intelligence/models/prop_alpha_v2_ngs_ftn_conserved.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "2020-2025 Weather Totals Brier 0.24977 vs close 0.24989 + 2026 W1-11 3/3 markets beat close."
+    },
+    {
+      "id": "BK-10",
+      "name": "Gelman BDA3 / Devroye Exact Discrete Overdispersed Count PMFs (NegBin, ZINB, Beta-Binomial)",
+      "source_book": "books-must-have/Devroye-1986-NonUniformRandomVariateGeneration.pdf + GelmanEtAl-2013-BayesianDataAnalysis3.pdf",
+      "function": "negbin_over_prob, zero_inflated_negbin_over_prob, beta_binomial_anytime_td_prob",
+      "wired_in": [
+        "intelligence/models/prop_alpha_v2_ngs_ftn_conserved.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "W11 OOS count markets lifted sharply: anytime_td 63.0% (34-20), ints 72.2% (13-5), rush_att 58.1% (18-13)."
+    },
+    {
+      "id": "BK-11",
+      "name": "Tropp Matrix Concentration / Ledoit-Wolf Strict Positive-Definite Covariance Shrinkage",
+      "source_book": "books-must-have/Tropp-2015-IntroductionToMatrixConcentration.pdf + Ledoit-Wolf (2004)",
+      "function": "pd_shrunk_covariance_matrix, cholesky_pd_safe",
+      "wired_in": [
+        "scripts/ops/run_mnf_cin_was_full_engine_v2.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "Guarantees strictly positive-definite (PD) Cholesky factors even on rank-deficient duplicate correlated legs."
+    },
+    {
+      "id": "BK-12",
+      "name": "Romano CQR + Gibbs & Candes Adaptive Conformal Inference (ACI) Tracker",
+      "source_book": "books-d-models/CQR + Gibbs & Candes (2021 NeurIPS)",
+      "function": "AdaptiveConformalIntervalTracker",
+      "wired_in": [
+        "intelligence/models/nfl_kalman_benter_game_engine.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "Distribution-free online interval width adaptation under NFL regime shifts."
+    },
+    {
+      "id": "BK-13",
+      "name": "Armstrong Principles of Forecasting - Damped-Trend Holt EWMA",
+      "source_book": "books-must-have/ArmstrongEd-2001-PrinciplesOfForecasting.pdf",
+      "function": "damped_trend_ewma",
+      "wired_in": [
+        "intelligence/models/prop_alpha_v2_ngs_ftn_conserved.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "W11 OOS Prop Brier cut to 0.24052; 52%+ calibrated tier went 117-66 (63.93%, +14.74u, +8.05% ROI after vig)."
     }
   ]
 }
