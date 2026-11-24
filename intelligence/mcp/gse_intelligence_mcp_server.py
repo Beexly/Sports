@@ -31,6 +31,10 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from intelligence.kernels.cross_repo_and_gdrive_synthesis_v10 import (
+    bk44_eprocess_martingale_and_brier_skill,
+    bk46_nfl_farm_and_scheme_shift_modifiers,
+)
 from intelligence.kernels.live_ingame_and_bdb2027_kernels_v8 import (
     bk36_live_ingame_sticky_prior_arb,
     bk38_rz_stall_clock_burn_correlation,
@@ -189,6 +193,39 @@ class GSEIntelligenceMCPServer:
                 },
             },
             {
+                "name": "evaluate_bk44_eprocess_martingale",
+                "description": "Compute BK-44 anytime-valid Ville/Shafer E-process martingale vs de-vigged close and Motif proper Brier skill.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "model_probs": {"type": "array", "items": {"type": "number"}},
+                        "market_probs": {"type": "array", "items": {"type": "number"}},
+                        "outcomes": {"type": "array", "items": {"type": "number"}},
+                        "alpha": {"type": "number", "default": 0.05},
+                    },
+                    "required": ["model_probs", "market_probs", "outcomes"],
+                },
+            },
+            {
+                "name": "evaluate_bk46_nfl_farm_scheme_modifiers",
+                "description": "Compute BK-46 nfl-farm C5/C13/C27 empirical survivors (CB1-out, Safety-out deep-shell shift, rookie ramp) and scheme pivots.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "role_bucket": {"type": "string"},
+                        "opp_starting_cb_out": {"type": "boolean", "default": False},
+                        "opp_starting_safety_out": {"type": "boolean", "default": False},
+                        "is_rookie_wr_te": {"type": "boolean", "default": False},
+                        "week": {"type": "integer", "default": 10},
+                        "rb_bellcow_share": {"type": "number", "default": 0.55},
+                        "wr_funnel_share": {"type": "number", "default": 0.22},
+                        "proe_delta_l4_vs_szn": {"type": "number", "default": 0.0},
+                        "pace_delta_l4_vs_szn": {"type": "number", "default": 0.0},
+                    },
+                    "required": ["role_bucket"],
+                },
+            },
+            {
                 "name": "critique_with_mem0_memory",
                 "description": "Audit a prop candidate against Mem0/Letta episodic betting lessons (MEM-01..MEM-09).",
                 "inputSchema": {
@@ -316,6 +353,10 @@ class GSEIntelligenceMCPServer:
             res = bk38_rz_stall_clock_burn_correlation(**arguments)
         elif name == "evaluate_bk39_bdb2027_physics":
             res = bk39_bdb2027_spatial_trench_coverage_physics(**arguments)
+        elif name == "evaluate_bk44_eprocess_martingale":
+            res = bk44_eprocess_martingale_and_brier_skill(**arguments)
+        elif name == "evaluate_bk46_nfl_farm_scheme_modifiers":
+            res = bk46_nfl_farm_and_scheme_shift_modifiers(**arguments)
         elif name == "critique_with_mem0_memory":
             res = self.memory.critique_prop_candidate(dict(arguments.get("candidate", {})))
         elif name == "check_llm_router_health":

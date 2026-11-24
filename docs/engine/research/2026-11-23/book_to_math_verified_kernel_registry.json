@@ -503,6 +503,56 @@
       ],
       "oos_verdict": "KEPT_80PCT_CHAMPION",
       "oos_evidence": "Zero book shrinkage: 2026 W1-10 Pregame OOS 990-212 (82.36%, 87.92% PASS), 2026 W11 Real Pinnacle <=1/game Ultra-Sniper Card 8-0 (100.0%, 98.38% PASS, +4.78u, +59.73% real ROI after vig!), and 2026 W1-10 Live In-Game OOS 92.60% (3,127-250) on sticky lines / 60.63% (288-187) on adjusted linear live lines."
+    },
+    {
+      "id": "BK-43",
+      "name": "Hazan (2022) Online Convex Optimization (Hedge Exponential-Weights Dynamic Ensemble)",
+      "source_book": "Google Drive books-must-have/Hazan-2022-IntroductionToOnlineConvexOptimization.pdf (Ch. 1.3)",
+      "function": "bk43_hazan_hedge_online_ensemble_update",
+      "wired_in": [
+        "intelligence/kernels/cross_repo_and_gdrive_synthesis_v10.py",
+        "intelligence/models/cross_repo_master_validation_v10.py"
+      ],
+      "oos_verdict": "KEPT_ONLINE_ADAPTATION",
+      "oos_evidence": "Dynamic week-by-week multiplicative weights with O(sqrt(T log K)) regret bound and safety floor across diverse architectures on 2026 W1-10 OOS."
+    },
+    {
+      "id": "BK-44",
+      "name": "Anytime-Valid Ville/Shafer E-Process Martingale Gate & Motif Proper Brier Skill Score",
+      "source_book": "Sports-local-backup-20260924/01-eprocess-calibration-shadow-plan.md + Beexly/agent-bus/inbox/from-motif/gse-rl/reward.py",
+      "function": "bk44_eprocess_martingale_and_brier_skill",
+      "wired_in": [
+        "intelligence/kernels/cross_repo_and_gdrive_synthesis_v10.py",
+        "intelligence/models/cross_repo_master_validation_v10.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_ANYTIME_PROMOTION_GATE",
+      "oos_evidence": "Ville inequality anytime-valid martingale vs de-vigged close (rejects zero-edge null whenever E_t >= 20 at alpha=0.05) + proper Brier Skill Score audited on Laya 3,081 and W11 Pinnacle."
+    },
+    {
+      "id": "BK-45",
+      "name": "Clean-Room Spatial Ghost Coverage Density, HMM Pre-Snap Motion Coverage Decoder & Within-Play EV",
+      "source_book": "Beexly/nfl-context-re/out/equations.py (pure spatial & HMM equations, zero scraping/bypass)",
+      "function": "bk45_ghost_density_hmm_coverage_and_ev",
+      "wired_in": [
+        "intelligence/kernels/cross_repo_and_gdrive_synthesis_v10.py",
+        "intelligence/models/cross_repo_master_validation_v10.py"
+      ],
+      "oos_verdict": "KEPT_SPATIAL_PHYSICS",
+      "oos_evidence": "Vectorized anisotropic defender ghost density, spatial INT hazard, fitted completion probability surface, HMM P(Man|motion), and within-play target EV."
+    },
+    {
+      "id": "BK-46",
+      "name": "nfl-farm 36-Cycle Empirical Survivors (C5 CB1-Out, C13 Rookie Ramp, C27 Safety-Out Deep-Shell Shift) + Scheme Pivot Modifiers",
+      "source_book": "Beexly/nfl-farm/ledger.jsonl (36 empirical PBP cycles) + Beexly/gse-competitive-intel/fantasyguru/nfl_scheme_defense.py",
+      "function": "bk46_nfl_farm_and_scheme_shift_modifiers",
+      "wired_in": [
+        "intelligence/kernels/cross_repo_and_gdrive_synthesis_v10.py",
+        "intelligence/models/cross_repo_master_validation_v10.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_EMPIRICAL_SURVIVORS",
+      "oos_evidence": "Encodes ONLY surviving PBP effects (C5 starting CB Out +0.079 yd p=0.0028; C27 Safety Out cuts explosives 18.2%->15.6% p=0.033 & feeds underneath TE/Slot; C13 Rookie W6-14 ramp p=0.0063) + Bellcow/WR1-funnel/L4 PROE-delta pivots."
     }
   ]
 }
