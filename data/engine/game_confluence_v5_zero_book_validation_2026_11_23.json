@@ -1,0 +1,1798 @@
+{
+  "doctrine": "ZERO_BOOK_COPYING_GAME_CONFLUENCE_V5_10CATALYSTS_PASS_FIRST",
+  "elapsed_sec": 163.33,
+  "total_games_2016_2026": 2789,
+  "mlflow_openlineage_run_id": "6188152e5161c63a",
+  "ats_spreads": {
+    "top_selected_features": [
+      {
+        "feature": "sum_ed_pass_epa",
+        "seasons": 6
+      },
+      {
+        "feature": "total_line",
+        "seasons": 5
+      },
+      {
+        "feature": "sum_explosive",
+        "seasons": 5
+      },
+      {
+        "feature": "trench_h_pass_adv",
+        "seasons": 5
+      },
+      {
+        "feature": "sum_proe",
+        "seasons": 4
+      },
+      {
+        "feature": "diff_wheatcroft_cod",
+        "seasons": 4
+      },
+      {
+        "feature": "wind_mph",
+        "seasons": 4
+      },
+      {
+        "feature": "spread_line",
+        "seasons": 3
+      },
+      {
+        "feature": "abs_spread",
+        "seasons": 3
+      },
+      {
+        "feature": "diff_off_ed_sr",
+        "seasons": 3
+      }
+    ],
+    "oos_2020_2025": {
+      "n_games": 1582,
+      "tiers": {
+        "all_games_0pct_pass": {
+          "n": 1582,
+          "wins": 812,
+          "losses": 770,
+          "accuracy_pct": 51.33,
+          "pass_rate_pct": 0.0,
+          "pnl_u_after_vig": -31.81,
+          "roi_pct": -2.01
+        },
+        "unanimous_4cat": {
+          "n": 928,
+          "wins": 489,
+          "losses": 439,
+          "accuracy_pct": 52.69,
+          "pass_rate_pct": 41.34,
+          "pnl_u_after_vig": 5.55,
+          "roi_pct": 0.6
+        },
+        "unanimous_5cat_edge_2pct": {
+          "n": 607,
+          "wins": 319,
+          "losses": 288,
+          "accuracy_pct": 52.55,
+          "pass_rate_pct": 61.63,
+          "pnl_u_after_vig": 2.0,
+          "roi_pct": 0.33
+        },
+        "sniper_6cat_edge_3pct": {
+          "n": 290,
+          "wins": 153,
+          "losses": 137,
+          "accuracy_pct": 52.76,
+          "pass_rate_pct": 81.67,
+          "pnl_u_after_vig": 2.09,
+          "roi_pct": 0.72
+        },
+        "sniper_elite_6cat_edge_5pct": {
+          "n": 165,
+          "wins": 84,
+          "losses": 81,
+          "accuracy_pct": 50.91,
+          "pass_rate_pct": 89.57,
+          "pnl_u_after_vig": -4.64,
+          "roi_pct": -2.81
+        },
+        "sniper_max_7cat_plus": {
+          "n": 134,
+          "wins": 70,
+          "losses": 64,
+          "accuracy_pct": 52.24,
+          "pass_rate_pct": 91.53,
+          "pnl_u_after_vig": -0.36,
+          "roi_pct": -0.27
+        }
+      }
+    },
+    "oos_2026_w1_10": {
+      "n_games": 144,
+      "tiers": {
+        "all_games_0pct_pass": {
+          "n": 144,
+          "wins": 76,
+          "losses": 68,
+          "accuracy_pct": 52.78,
+          "pass_rate_pct": 0.0,
+          "pnl_u_after_vig": 1.09,
+          "roi_pct": 0.76
+        },
+        "unanimous_4cat": {
+          "n": 85,
+          "wins": 44,
+          "losses": 41,
+          "accuracy_pct": 51.76,
+          "pass_rate_pct": 40.97,
+          "pnl_u_after_vig": -1.0,
+          "roi_pct": -1.18
+        },
+        "unanimous_5cat_edge_2pct": {
+          "n": 52,
+          "wins": 27,
+          "losses": 25,
+          "accuracy_pct": 51.92,
+          "pass_rate_pct": 63.89,
+          "pnl_u_after_vig": -0.45,
+          "roi_pct": -0.87
+        },
+        "sniper_6cat_edge_3pct": {
+          "n": 18,
+          "wins": 11,
+          "losses": 7,
+          "accuracy_pct": 61.11,
+          "pass_rate_pct": 87.5,
+          "pnl_u_after_vig": 3.0,
+          "roi_pct": 16.67
+        },
+        "sniper_elite_6cat_edge_5pct": {
+          "n": 10,
+          "wins": 5,
+          "losses": 5,
+          "accuracy_pct": 50.0,
+          "pass_rate_pct": 93.06,
+          "pnl_u_after_vig": -0.45,
+          "roi_pct": -4.54
+        },
+        "sniper_max_7cat_plus": {
+          "n": 10,
+          "wins": 6,
+          "losses": 4,
+          "accuracy_pct": 60.0,
+          "pass_rate_pct": 93.06,
+          "pnl_u_after_vig": 1.45,
+          "roi_pct": 14.55
+        }
+      }
+    },
+    "oos_combined_2020_2026": {
+      "n_games": 1726,
+      "tiers": {
+        "all_games_0pct_pass": {
+          "n": 1726,
+          "wins": 888,
+          "losses": 838,
+          "accuracy_pct": 51.45,
+          "pass_rate_pct": 0.0,
+          "pnl_u_after_vig": -30.72,
+          "roi_pct": -1.78
+        },
+        "unanimous_4cat": {
+          "n": 1013,
+          "wins": 533,
+          "losses": 480,
+          "accuracy_pct": 52.62,
+          "pass_rate_pct": 41.31,
+          "pnl_u_after_vig": 4.55,
+          "roi_pct": 0.45
+        },
+        "unanimous_5cat_edge_2pct": {
+          "n": 659,
+          "wins": 346,
+          "losses": 313,
+          "accuracy_pct": 52.5,
+          "pass_rate_pct": 61.82,
+          "pnl_u_after_vig": 1.55,
+          "roi_pct": 0.23
+        },
+        "sniper_6cat_edge_3pct": {
+          "n": 308,
+          "wins": 164,
+          "losses": 144,
+          "accuracy_pct": 53.25,
+          "pass_rate_pct": 82.16,
+          "pnl_u_after_vig": 5.09,
+          "roi_pct": 1.65
+        },
+        "sniper_elite_6cat_edge_5pct": {
+          "n": 175,
+          "wins": 89,
+          "losses": 86,
+          "accuracy_pct": 50.86,
+          "pass_rate_pct": 89.86,
+          "pnl_u_after_vig": -5.09,
+          "roi_pct": -2.91
+        },
+        "sniper_max_7cat_plus": {
+          "n": 144,
+          "wins": 76,
+          "losses": 68,
+          "accuracy_pct": 52.78,
+          "pass_rate_pct": 91.66,
+          "pnl_u_after_vig": 1.09,
+          "roi_pct": 0.76
+        }
+      }
+    },
+    "sniper_6cat_by_season": {
+      "2020": {
+        "n": 58,
+        "wins": 28,
+        "losses": 30,
+        "accuracy_pct": 48.28,
+        "pnl_u": -4.55
+      },
+      "2021": {
+        "n": 42,
+        "wins": 25,
+        "losses": 17,
+        "accuracy_pct": 59.52,
+        "pnl_u": 5.73
+      },
+      "2022": {
+        "n": 57,
+        "wins": 29,
+        "losses": 28,
+        "accuracy_pct": 50.88,
+        "pnl_u": -1.64
+      },
+      "2023": {
+        "n": 39,
+        "wins": 19,
+        "losses": 20,
+        "accuracy_pct": 48.72,
+        "pnl_u": -2.73
+      },
+      "2024": {
+        "n": 49,
+        "wins": 28,
+        "losses": 21,
+        "accuracy_pct": 57.14,
+        "pnl_u": 4.45
+      },
+      "2025": {
+        "n": 45,
+        "wins": 24,
+        "losses": 21,
+        "accuracy_pct": 53.33,
+        "pnl_u": 0.82
+      },
+      "2026": {
+        "n": 18,
+        "wins": 11,
+        "losses": 7,
+        "accuracy_pct": 61.11,
+        "pnl_u": 3.0
+      }
+    },
+    "sample_2026_sniper_games": [
+      {
+        "season": 2026,
+        "week": 2,
+        "game_id": "2026_02_GB_NYJ",
+        "matchup": "GB @ NYJ",
+        "spread_line": -3.5,
+        "total_line": 44.5,
+        "pick_positive": false,
+        "p_pure_side": 0.5301,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0301,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 8,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_EARLY_DOWN_EPA_SUPERIORITY",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G7_BRADLEY_TERRY_SOS_EDGE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE",
+          "G10_REFEREE_CREW_TENDENCY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.015,
+        "certainty_bits": 0.003,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 7,
+        "game_id": "2026_07_LA_LV",
+        "matchup": "LAR @ LV",
+        "spread_line": -3.5,
+        "total_line": 49.5,
+        "pick_positive": false,
+        "p_pure_side": 0.5712,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0712,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 7,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_EARLY_DOWN_EPA_SUPERIORITY",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G6_WHEATCROFT_COD_CONTRARIAN_VALUE",
+          "G7_BRADLEY_TERRY_SOS_EDGE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0132,
+        "certainty_bits": 0.015,
+        "hit": 1,
+        "pnl_u": 0.9091
+      },
+      {
+        "season": 2026,
+        "week": 3,
+        "game_id": "2026_03_LAC_BUF",
+        "matchup": "LAC @ BUF",
+        "spread_line": 7.0,
+        "total_line": 50.5,
+        "pick_positive": true,
+        "p_pure_side": 0.5586,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0586,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 7,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_EARLY_DOWN_EPA_SUPERIORITY",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G7_BRADLEY_TERRY_SOS_EDGE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE",
+          "G9_SITUATIONAL_REST_SHOCK_CONTINUITY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0142,
+        "certainty_bits": 0.0095,
+        "hit": 1,
+        "pnl_u": 0.9091
+      },
+      {
+        "season": 2026,
+        "week": 1,
+        "game_id": "2026_01_ARI_LAC",
+        "matchup": "ARI @ LAC",
+        "spread_line": 8.5,
+        "total_line": 47.5,
+        "pick_positive": false,
+        "p_pure_side": 0.5548,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0548,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 7,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G6_WHEATCROFT_COD_CONTRARIAN_VALUE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE",
+          "G10_REFEREE_CREW_TENDENCY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0289,
+        "certainty_bits": 0.0067,
+        "hit": 1,
+        "pnl_u": 0.9091
+      },
+      {
+        "season": 2026,
+        "week": 4,
+        "game_id": "2026_04_LA_PHI",
+        "matchup": "LAR @ PHI",
+        "spread_line": -3.5,
+        "total_line": 42.5,
+        "pick_positive": false,
+        "p_pure_side": 0.5479,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0479,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 7,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G7_BRADLEY_TERRY_SOS_EDGE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE",
+          "G10_REFEREE_CREW_TENDENCY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0141,
+        "certainty_bits": 0.006,
+        "hit": 1,
+        "pnl_u": 0.9091
+      },
+      {
+        "season": 2026,
+        "week": 4,
+        "game_id": "2026_04_ATL_NO",
+        "matchup": "ATL @ NO",
+        "spread_line": 1.5,
+        "total_line": 47.5,
+        "pick_positive": false,
+        "p_pure_side": 0.544,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.044,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 7,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G6_WHEATCROFT_COD_CONTRARIAN_VALUE",
+          "G9_SITUATIONAL_REST_SHOCK_CONTINUITY",
+          "G10_REFEREE_CREW_TENDENCY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0057,
+        "certainty_bits": 0.0055,
+        "hit": 1,
+        "pnl_u": 0.9091
+      },
+      {
+        "season": 2026,
+        "week": 2,
+        "game_id": "2026_02_CAR_ATL",
+        "matchup": "CAR @ ATL",
+        "spread_line": -2.5,
+        "total_line": 43.5,
+        "pick_positive": false,
+        "p_pure_side": 0.5418,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0418,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 7,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G6_WHEATCROFT_COD_CONTRARIAN_VALUE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE",
+          "G9_SITUATIONAL_REST_SHOCK_CONTINUITY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0219,
+        "certainty_bits": 0.0039,
+        "hit": 1,
+        "pnl_u": 0.9091
+      },
+      {
+        "season": 2026,
+        "week": 3,
+        "game_id": "2026_03_LA_DEN",
+        "matchup": "LAR @ DEN",
+        "spread_line": 1.5,
+        "total_line": 43.5,
+        "pick_positive": false,
+        "p_pure_side": 0.5713,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0713,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE",
+          "G10_REFEREE_CREW_TENDENCY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0172,
+        "certainty_bits": 0.0139,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 9,
+        "game_id": "2026_09_DEN_CAR",
+        "matchup": "DEN @ CAR",
+        "spread_line": -3.0,
+        "total_line": 44.5,
+        "pick_positive": true,
+        "p_pure_side": 0.5672,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0672,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G6_WHEATCROFT_COD_CONTRARIAN_VALUE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE",
+          "G9_SITUATIONAL_REST_SHOCK_CONTINUITY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0209,
+        "certainty_bits": 0.0136,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 4,
+        "game_id": "2026_04_ARI_NYG",
+        "matchup": "ARI @ NYG",
+        "spread_line": -2.5,
+        "total_line": 44.5,
+        "pick_positive": false,
+        "p_pure_side": 0.5636,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0636,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G6_WHEATCROFT_COD_CONTRARIAN_VALUE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0213,
+        "certainty_bits": 0.011,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 2,
+        "game_id": "2026_02_MIN_CHI",
+        "matchup": "MIN @ CHI",
+        "spread_line": 4.5,
+        "total_line": 46.5,
+        "pick_positive": true,
+        "p_pure_side": 0.5621,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0621,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_EARLY_DOWN_EPA_SUPERIORITY",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G6_WHEATCROFT_COD_CONTRARIAN_VALUE",
+          "G9_SITUATIONAL_REST_SHOCK_CONTINUITY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0278,
+        "certainty_bits": 0.0091,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 3,
+        "game_id": "2026_03_NE_JAX",
+        "matchup": "NE @ JAX",
+        "spread_line": 3.0,
+        "total_line": 46.5,
+        "pick_positive": false,
+        "p_pure_side": 0.5551,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0551,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_EARLY_DOWN_EPA_SUPERIORITY",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G6_WHEATCROFT_COD_CONTRARIAN_VALUE",
+          "G10_REFEREE_CREW_TENDENCY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0237,
+        "certainty_bits": 0.0099,
+        "hit": 0,
+        "pnl_u": -1.0
+      }
+    ]
+  },
+  "totals_ou": {
+    "top_selected_features": [
+      {
+        "feature": "wind_mph",
+        "seasons": 5
+      },
+      {
+        "feature": "temp_f",
+        "seasons": 5
+      },
+      {
+        "feature": "rest_diff",
+        "seasons": 5
+      },
+      {
+        "feature": "qb_chg_diff",
+        "seasons": 5
+      },
+      {
+        "feature": "total_line",
+        "seasons": 4
+      },
+      {
+        "feature": "sum_rz_reg_pts",
+        "seasons": 4
+      },
+      {
+        "feature": "diff_wheatcroft_cod",
+        "seasons": 4
+      },
+      {
+        "feature": "away_dome_cold_shock",
+        "seasons": 4
+      },
+      {
+        "feature": "spread_line",
+        "seasons": 3
+      },
+      {
+        "feature": "diff_off_ed_pass",
+        "seasons": 3
+      }
+    ],
+    "oos_2020_2025": {
+      "n_games": 1599,
+      "tiers": {
+        "all_games_0pct_pass": {
+          "n": 1599,
+          "wins": 812,
+          "losses": 787,
+          "accuracy_pct": 50.78,
+          "pass_rate_pct": 0.0,
+          "pnl_u_after_vig": -48.81,
+          "roi_pct": -3.05
+        },
+        "unanimous_4cat": {
+          "n": 811,
+          "wins": 410,
+          "losses": 401,
+          "accuracy_pct": 50.55,
+          "pass_rate_pct": 49.28,
+          "pnl_u_after_vig": -28.27,
+          "roi_pct": -3.49
+        },
+        "unanimous_5cat_edge_2pct": {
+          "n": 519,
+          "wins": 264,
+          "losses": 255,
+          "accuracy_pct": 50.87,
+          "pass_rate_pct": 67.54,
+          "pnl_u_after_vig": -15.0,
+          "roi_pct": -2.89
+        },
+        "sniper_6cat_edge_3pct": {
+          "n": 275,
+          "wins": 141,
+          "losses": 134,
+          "accuracy_pct": 51.27,
+          "pass_rate_pct": 82.8,
+          "pnl_u_after_vig": -5.82,
+          "roi_pct": -2.12
+        },
+        "sniper_elite_6cat_edge_5pct": {
+          "n": 131,
+          "wins": 74,
+          "losses": 57,
+          "accuracy_pct": 56.49,
+          "pass_rate_pct": 91.81,
+          "pnl_u_after_vig": 10.27,
+          "roi_pct": 7.84
+        },
+        "sniper_max_7cat_plus": {
+          "n": 149,
+          "wins": 84,
+          "losses": 65,
+          "accuracy_pct": 56.38,
+          "pass_rate_pct": 90.68,
+          "pnl_u_after_vig": 11.36,
+          "roi_pct": 7.63
+        }
+      }
+    },
+    "oos_2026_w1_10": {
+      "n_games": 150,
+      "tiers": {
+        "all_games_0pct_pass": {
+          "n": 150,
+          "wins": 67,
+          "losses": 83,
+          "accuracy_pct": 44.67,
+          "pass_rate_pct": 0.0,
+          "pnl_u_after_vig": -22.09,
+          "roi_pct": -14.73
+        },
+        "unanimous_4cat": {
+          "n": 68,
+          "wins": 29,
+          "losses": 39,
+          "accuracy_pct": 42.65,
+          "pass_rate_pct": 54.67,
+          "pnl_u_after_vig": -12.64,
+          "roi_pct": -18.58
+        },
+        "unanimous_5cat_edge_2pct": {
+          "n": 29,
+          "wins": 15,
+          "losses": 14,
+          "accuracy_pct": 51.72,
+          "pass_rate_pct": 80.67,
+          "pnl_u_after_vig": -0.36,
+          "roi_pct": -1.25
+        },
+        "sniper_6cat_edge_3pct": {
+          "n": 11,
+          "wins": 5,
+          "losses": 6,
+          "accuracy_pct": 45.45,
+          "pass_rate_pct": 92.67,
+          "pnl_u_after_vig": -1.45,
+          "roi_pct": -13.22
+        },
+        "sniper_elite_6cat_edge_5pct": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "accuracy_pct": 100.0,
+          "pass_rate_pct": 99.33,
+          "pnl_u_after_vig": 0.91,
+          "roi_pct": 90.91
+        },
+        "sniper_max_7cat_plus": {
+          "n": 4,
+          "wins": 2,
+          "losses": 2,
+          "accuracy_pct": 50.0,
+          "pass_rate_pct": 97.33,
+          "pnl_u_after_vig": -0.18,
+          "roi_pct": -4.54
+        }
+      }
+    },
+    "oos_combined_2020_2026": {
+      "n_games": 1749,
+      "tiers": {
+        "all_games_0pct_pass": {
+          "n": 1749,
+          "wins": 879,
+          "losses": 870,
+          "accuracy_pct": 50.26,
+          "pass_rate_pct": 0.0,
+          "pnl_u_after_vig": -70.9,
+          "roi_pct": -4.05
+        },
+        "unanimous_4cat": {
+          "n": 879,
+          "wins": 439,
+          "losses": 440,
+          "accuracy_pct": 49.94,
+          "pass_rate_pct": 49.74,
+          "pnl_u_after_vig": -40.91,
+          "roi_pct": -4.65
+        },
+        "unanimous_5cat_edge_2pct": {
+          "n": 548,
+          "wins": 279,
+          "losses": 269,
+          "accuracy_pct": 50.91,
+          "pass_rate_pct": 68.67,
+          "pnl_u_after_vig": -15.36,
+          "roi_pct": -2.8
+        },
+        "sniper_6cat_edge_3pct": {
+          "n": 286,
+          "wins": 146,
+          "losses": 140,
+          "accuracy_pct": 51.05,
+          "pass_rate_pct": 83.65,
+          "pnl_u_after_vig": -7.27,
+          "roi_pct": -2.54
+        },
+        "sniper_elite_6cat_edge_5pct": {
+          "n": 132,
+          "wins": 75,
+          "losses": 57,
+          "accuracy_pct": 56.82,
+          "pass_rate_pct": 92.45,
+          "pnl_u_after_vig": 11.18,
+          "roi_pct": 8.47
+        },
+        "sniper_max_7cat_plus": {
+          "n": 153,
+          "wins": 86,
+          "losses": 67,
+          "accuracy_pct": 56.21,
+          "pass_rate_pct": 91.25,
+          "pnl_u_after_vig": 11.18,
+          "roi_pct": 7.31
+        }
+      }
+    },
+    "sniper_6cat_by_season": {
+      "2020": {
+        "n": 28,
+        "wins": 15,
+        "losses": 13,
+        "accuracy_pct": 53.57,
+        "pnl_u": 0.64
+      },
+      "2021": {
+        "n": 64,
+        "wins": 34,
+        "losses": 30,
+        "accuracy_pct": 53.12,
+        "pnl_u": 0.91
+      },
+      "2022": {
+        "n": 46,
+        "wins": 24,
+        "losses": 22,
+        "accuracy_pct": 52.17,
+        "pnl_u": -0.18
+      },
+      "2023": {
+        "n": 55,
+        "wins": 33,
+        "losses": 22,
+        "accuracy_pct": 60.0,
+        "pnl_u": 8.0
+      },
+      "2024": {
+        "n": 59,
+        "wins": 25,
+        "losses": 34,
+        "accuracy_pct": 42.37,
+        "pnl_u": -11.27
+      },
+      "2025": {
+        "n": 23,
+        "wins": 10,
+        "losses": 13,
+        "accuracy_pct": 43.48,
+        "pnl_u": -3.91
+      },
+      "2026": {
+        "n": 11,
+        "wins": 5,
+        "losses": 6,
+        "accuracy_pct": 45.45,
+        "pnl_u": -1.45
+      }
+    },
+    "sample_2026_sniper_games": [
+      {
+        "season": 2026,
+        "week": 2,
+        "game_id": "2026_02_MIA_SF",
+        "matchup": "MIA @ SF",
+        "spread_line": 12.5,
+        "total_line": 44.5,
+        "pick_positive": true,
+        "p_pure_side": 0.5439,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0439,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 7,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_COMBINED_PASS_EXPLOSIVE_EPA",
+          "G4_BK29_COMBINED_RZ_REGRESSION",
+          "G7_CLEAN_NON_DIV_RESTED_SLATE",
+          "G9_STABLE_STARTING_QBS",
+          "G10_REFEREE_CREW_TOTAL_BIAS"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0131,
+        "certainty_bits": 0.0052,
+        "hit": 1,
+        "pnl_u": 0.9091
+      },
+      {
+        "season": 2026,
+        "week": 3,
+        "game_id": "2026_03_NE_JAX",
+        "matchup": "NE @ JAX",
+        "spread_line": 3.0,
+        "total_line": 46.5,
+        "pick_positive": true,
+        "p_pure_side": 0.5331,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0331,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 7,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_COMBINED_PASS_EXPLOSIVE_EPA",
+          "G4_BK29_COMBINED_RZ_REGRESSION",
+          "G5_PACE_AND_NEUTRAL_PROE_TEMPO",
+          "G7_CLEAN_NON_DIV_RESTED_SLATE",
+          "G9_STABLE_STARTING_QBS"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0203,
+        "certainty_bits": 0.0034,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 9,
+        "game_id": "2026_09_NYG_PHI",
+        "matchup": "NYG @ PHI",
+        "spread_line": -3.0,
+        "total_line": 38.5,
+        "pick_positive": false,
+        "p_pure_side": 0.5565,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0565,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G5_PACE_AND_NEUTRAL_PROE_TEMPO",
+          "G7_SHORT_WEEK_DIV_OR_COLD_DRAG",
+          "G8_LOW_PA_MOTION_STATIC_OFFENSES",
+          "G9_BACKUP_QB_SCORING_DRAG"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0217,
+        "certainty_bits": 0.0079,
+        "hit": 1,
+        "pnl_u": 0.9091
+      },
+      {
+        "season": 2026,
+        "week": 2,
+        "game_id": "2026_02_PIT_NE",
+        "matchup": "PIT @ NE",
+        "spread_line": 4.5,
+        "total_line": 41.5,
+        "pick_positive": true,
+        "p_pure_side": 0.5441,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0441,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G4_BK29_COMBINED_RZ_REGRESSION",
+          "G5_PACE_AND_NEUTRAL_PROE_TEMPO",
+          "G7_CLEAN_NON_DIV_RESTED_SLATE",
+          "G9_STABLE_STARTING_QBS"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0144,
+        "certainty_bits": 0.0049,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 2,
+        "game_id": "2026_02_SEA_ARI",
+        "matchup": "SEA @ ARI",
+        "spread_line": -3.5,
+        "total_line": 40.5,
+        "pick_positive": false,
+        "p_pure_side": 0.5428,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0428,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G5_PACE_AND_NEUTRAL_PROE_TEMPO",
+          "G7_SHORT_WEEK_DIV_OR_COLD_DRAG",
+          "G8_LOW_PA_MOTION_STATIC_OFFENSES",
+          "G9_BACKUP_QB_SCORING_DRAG"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0077,
+        "certainty_bits": 0.0049,
+        "hit": 1,
+        "pnl_u": 0.9091
+      },
+      {
+        "season": 2026,
+        "week": 7,
+        "game_id": "2026_07_IND_MIN",
+        "matchup": "IND @ MIN",
+        "spread_line": 6.5,
+        "total_line": 41.5,
+        "pick_positive": true,
+        "p_pure_side": 0.5399,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0399,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G4_BK29_COMBINED_RZ_REGRESSION",
+          "G6_INDOOR_DOME_SCORING_BOOST",
+          "G7_CLEAN_NON_DIV_RESTED_SLATE",
+          "G9_STABLE_STARTING_QBS"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0372,
+        "certainty_bits": 0.0028,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 3,
+        "game_id": "2026_03_HOU_IND",
+        "matchup": "HOU @ IND",
+        "spread_line": -1.5,
+        "total_line": 41.5,
+        "pick_positive": false,
+        "p_pure_side": 0.5353,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0353,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_COMBINED_PASS_EXPLOSIVE_EPA",
+          "G5_PACE_AND_NEUTRAL_PROE_TEMPO",
+          "G7_SHORT_WEEK_DIV_OR_COLD_DRAG",
+          "G8_LOW_PA_MOTION_STATIC_OFFENSES"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0065,
+        "certainty_bits": 0.0036,
+        "hit": 1,
+        "pnl_u": 0.9091
+      },
+      {
+        "season": 2026,
+        "week": 2,
+        "game_id": "2026_02_CIN_HOU",
+        "matchup": "CIN @ HOU",
+        "spread_line": 3.0,
+        "total_line": 45.5,
+        "pick_positive": true,
+        "p_pure_side": 0.5342,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0342,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G5_PACE_AND_NEUTRAL_PROE_TEMPO",
+          "G6_INDOOR_DOME_SCORING_BOOST",
+          "G7_CLEAN_NON_DIV_RESTED_SLATE",
+          "G9_STABLE_STARTING_QBS"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0097,
+        "certainty_bits": 0.0032,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 5,
+        "game_id": "2026_05_PHI_JAX",
+        "matchup": "PHI @ JAX",
+        "spread_line": 7.5,
+        "total_line": 41.5,
+        "pick_positive": true,
+        "p_pure_side": 0.5329,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0329,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_COMBINED_PASS_EXPLOSIVE_EPA",
+          "G5_PACE_AND_NEUTRAL_PROE_TEMPO",
+          "G7_CLEAN_NON_DIV_RESTED_SLATE",
+          "G9_STABLE_STARTING_QBS"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0135,
+        "certainty_bits": 0.0031,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 3,
+        "game_id": "2026_03_SEA_WAS",
+        "matchup": "SEA @ WAS",
+        "spread_line": -8.5,
+        "total_line": 40.5,
+        "pick_positive": false,
+        "p_pure_side": 0.5325,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0325,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_COMBINED_PASS_EXPLOSIVE_EPA",
+          "G5_PACE_AND_NEUTRAL_PROE_TEMPO",
+          "G6_WIND_COLD_SCORING_SUPPRESSION",
+          "G8_LOW_PA_MOTION_STATIC_OFFENSES"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0046,
+        "certainty_bits": 0.0029,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 8,
+        "game_id": "2026_08_MIN_DET",
+        "matchup": "MIN @ DET",
+        "spread_line": 3.0,
+        "total_line": 46.5,
+        "pick_positive": false,
+        "p_pure_side": 0.5301,
+        "p_mkt_side": 0.5,
+        "pure_edge": 0.0301,
+        "ml_odds_pick": -110.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_COMBINED_PASS_EXPLOSIVE_EPA",
+          "G5_PACE_AND_NEUTRAL_PROE_TEMPO",
+          "G7_SHORT_WEEK_DIV_OR_COLD_DRAG",
+          "G8_LOW_PA_MOTION_STATIC_OFFENSES"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0108,
+        "certainty_bits": 0.0029,
+        "hit": 1,
+        "pnl_u": 0.9091
+      }
+    ]
+  },
+  "moneyline_pure_fundamental": {
+    "top_selected_features": [
+      {
+        "feature": "diff_off_ed_pass",
+        "seasons": 7
+      },
+      {
+        "feature": "diff_off_ed_sr",
+        "seasons": 7
+      },
+      {
+        "feature": "diff_def_ed_pass",
+        "seasons": 7
+      },
+      {
+        "feature": "diff_bt_rating",
+        "seasons": 7
+      },
+      {
+        "feature": "diff_wheatcroft_cod",
+        "seasons": 6
+      },
+      {
+        "feature": "qb_chg_diff",
+        "seasons": 6
+      },
+      {
+        "feature": "diff_off_ed_rush",
+        "seasons": 5
+      },
+      {
+        "feature": "trench_h_pass_adv",
+        "seasons": 5
+      },
+      {
+        "feature": "diff_pfr_dpres",
+        "seasons": 5
+      },
+      {
+        "feature": "diff_def_ed_rush",
+        "seasons": 4
+      }
+    ],
+    "oos_2020_2025": {
+      "n_games": 1610,
+      "tiers": {
+        "all_games_0pct_pass": {
+          "n": 1610,
+          "wins": 611,
+          "losses": 999,
+          "accuracy_pct": 37.95,
+          "pass_rate_pct": 0.0,
+          "pnl_u_after_vig": -98.18,
+          "roi_pct": -6.1
+        },
+        "unanimous_4cat_clean_odds": {
+          "n": 951,
+          "wins": 347,
+          "losses": 604,
+          "accuracy_pct": 36.49,
+          "pass_rate_pct": 40.93,
+          "pnl_u_after_vig": -77.31,
+          "roi_pct": -8.13
+        },
+        "unanimous_5cat_edge_3pct": {
+          "n": 564,
+          "wins": 212,
+          "losses": 352,
+          "accuracy_pct": 37.59,
+          "pass_rate_pct": 64.97,
+          "pnl_u_after_vig": -45.97,
+          "roi_pct": -8.15
+        },
+        "sniper_6cat_edge_5pct": {
+          "n": 219,
+          "wins": 92,
+          "losses": 127,
+          "accuracy_pct": 42.01,
+          "pass_rate_pct": 86.4,
+          "pnl_u_after_vig": -2.05,
+          "roi_pct": -0.93
+        },
+        "sniper_high_prob_65pct_5cat": {
+          "n": 96,
+          "wins": 60,
+          "losses": 36,
+          "accuracy_pct": 62.5,
+          "pass_rate_pct": 94.04,
+          "pnl_u_after_vig": 4.52,
+          "roi_pct": 4.71
+        }
+      }
+    },
+    "oos_2026_w1_10": {
+      "n_games": 149,
+      "tiers": {
+        "all_games_0pct_pass": {
+          "n": 149,
+          "wins": 50,
+          "losses": 99,
+          "accuracy_pct": 33.56,
+          "pass_rate_pct": 0.0,
+          "pnl_u_after_vig": -31.32,
+          "roi_pct": -21.02
+        },
+        "unanimous_4cat_clean_odds": {
+          "n": 70,
+          "wins": 20,
+          "losses": 50,
+          "accuracy_pct": 28.57,
+          "pass_rate_pct": 53.02,
+          "pnl_u_after_vig": -12.64,
+          "roi_pct": -18.05
+        },
+        "unanimous_5cat_edge_3pct": {
+          "n": 47,
+          "wins": 16,
+          "losses": 31,
+          "accuracy_pct": 34.04,
+          "pass_rate_pct": 68.46,
+          "pnl_u_after_vig": -4.83,
+          "roi_pct": -10.27
+        },
+        "sniper_6cat_edge_5pct": {
+          "n": 13,
+          "wins": 6,
+          "losses": 7,
+          "accuracy_pct": 46.15,
+          "pass_rate_pct": 91.28,
+          "pnl_u_after_vig": 0.39,
+          "roi_pct": 2.97
+        },
+        "sniper_high_prob_65pct_5cat": {
+          "n": 12,
+          "wins": 6,
+          "losses": 6,
+          "accuracy_pct": 50.0,
+          "pass_rate_pct": 91.95,
+          "pnl_u_after_vig": -2.57,
+          "roi_pct": -21.42
+        }
+      }
+    },
+    "oos_combined_2020_2026": {
+      "n_games": 1759,
+      "tiers": {
+        "all_games_0pct_pass": {
+          "n": 1759,
+          "wins": 661,
+          "losses": 1098,
+          "accuracy_pct": 37.58,
+          "pass_rate_pct": 0.0,
+          "pnl_u_after_vig": -129.5,
+          "roi_pct": -7.36
+        },
+        "unanimous_4cat_clean_odds": {
+          "n": 1021,
+          "wins": 367,
+          "losses": 654,
+          "accuracy_pct": 35.95,
+          "pass_rate_pct": 41.96,
+          "pnl_u_after_vig": -89.95,
+          "roi_pct": -8.81
+        },
+        "unanimous_5cat_edge_3pct": {
+          "n": 611,
+          "wins": 228,
+          "losses": 383,
+          "accuracy_pct": 37.32,
+          "pass_rate_pct": 65.26,
+          "pnl_u_after_vig": -50.79,
+          "roi_pct": -8.31
+        },
+        "sniper_6cat_edge_5pct": {
+          "n": 232,
+          "wins": 98,
+          "losses": 134,
+          "accuracy_pct": 42.24,
+          "pass_rate_pct": 86.81,
+          "pnl_u_after_vig": -1.66,
+          "roi_pct": -0.72
+        },
+        "sniper_high_prob_65pct_5cat": {
+          "n": 108,
+          "wins": 66,
+          "losses": 42,
+          "accuracy_pct": 61.11,
+          "pass_rate_pct": 93.86,
+          "pnl_u_after_vig": 1.95,
+          "roi_pct": 1.81
+        }
+      }
+    },
+    "sniper_6cat_by_season": {
+      "2020": {
+        "n": 34,
+        "wins": 10,
+        "losses": 24,
+        "accuracy_pct": 29.41,
+        "pnl_u": -7.88
+      },
+      "2021": {
+        "n": 33,
+        "wins": 17,
+        "losses": 16,
+        "accuracy_pct": 51.52,
+        "pnl_u": 9.57
+      },
+      "2022": {
+        "n": 42,
+        "wins": 19,
+        "losses": 23,
+        "accuracy_pct": 45.24,
+        "pnl_u": 0.74
+      },
+      "2023": {
+        "n": 58,
+        "wins": 29,
+        "losses": 29,
+        "accuracy_pct": 50.0,
+        "pnl_u": 6.42
+      },
+      "2024": {
+        "n": 53,
+        "wins": 23,
+        "losses": 30,
+        "accuracy_pct": 43.4,
+        "pnl_u": -5.25
+      },
+      "2025": {
+        "n": 30,
+        "wins": 12,
+        "losses": 18,
+        "accuracy_pct": 40.0,
+        "pnl_u": -2.89
+      },
+      "2026": {
+        "n": 16,
+        "wins": 6,
+        "losses": 10,
+        "accuracy_pct": 37.5,
+        "pnl_u": -2.61
+      }
+    },
+    "sample_2026_sniper_games": [
+      {
+        "season": 2026,
+        "week": 4,
+        "game_id": "2026_04_NYJ_CHI",
+        "matchup": "NYJ @ CHI",
+        "spread_line": 3.5,
+        "total_line": 43.5,
+        "pick_positive": true,
+        "p_pure_side": 0.7731,
+        "p_mkt_side": 0.6393,
+        "pure_edge": 0.1339,
+        "ml_odds_pick": -192.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 8,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_EARLY_DOWN_EPA_SUPERIORITY",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G7_BRADLEY_TERRY_SOS_EDGE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE",
+          "G10_REFEREE_CREW_TENDENCY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.043,
+        "certainty_bits": 0.2111,
+        "hit": 1,
+        "pnl_u": 0.5208
+      },
+      {
+        "season": 2026,
+        "week": 2,
+        "game_id": "2026_02_GB_NYJ",
+        "matchup": "GB @ NYJ",
+        "spread_line": -3.5,
+        "total_line": 44.5,
+        "pick_positive": false,
+        "p_pure_side": 0.6839,
+        "p_mkt_side": 0.6304,
+        "pure_edge": 0.0535,
+        "ml_odds_pick": -185.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 8,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_EARLY_DOWN_EPA_SUPERIORITY",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G7_BRADLEY_TERRY_SOS_EDGE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE",
+          "G10_REFEREE_CREW_TENDENCY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0381,
+        "certainty_bits": 0.0907,
+        "hit": 1,
+        "pnl_u": 0.5405
+      },
+      {
+        "season": 2026,
+        "week": 4,
+        "game_id": "2026_04_PIT_CLE",
+        "matchup": "PIT @ CLE",
+        "spread_line": -2.5,
+        "total_line": 38.5,
+        "pick_positive": false,
+        "p_pure_side": 0.6133,
+        "p_mkt_side": 0.5768,
+        "pure_edge": 0.0365,
+        "ml_odds_pick": -148.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 8,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_EARLY_DOWN_EPA_SUPERIORITY",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G6_WHEATCROFT_COD_CONTRARIAN_VALUE",
+          "G7_BRADLEY_TERRY_SOS_EDGE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE",
+          "G10_REFEREE_CREW_TENDENCY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0276,
+        "certainty_bits": 0.0335,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 1,
+        "game_id": "2026_01_ARI_LAC",
+        "matchup": "ARI @ LAC",
+        "spread_line": 8.5,
+        "total_line": 47.5,
+        "pick_positive": false,
+        "p_pure_side": 0.3781,
+        "p_mkt_side": 0.1945,
+        "pure_edge": 0.1836,
+        "ml_odds_pick": 350.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 7,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G6_WHEATCROFT_COD_CONTRARIAN_VALUE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE",
+          "G10_REFEREE_CREW_TENDENCY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0212,
+        "certainty_bits": 0.0462,
+        "hit": 1,
+        "pnl_u": 3.5
+      },
+      {
+        "season": 2026,
+        "week": 7,
+        "game_id": "2026_07_CIN_BAL",
+        "matchup": "CIN @ BAL",
+        "spread_line": -3.0,
+        "total_line": 46.5,
+        "pick_positive": true,
+        "p_pure_side": 0.6264,
+        "p_mkt_side": 0.4007,
+        "pure_edge": 0.2257,
+        "ml_odds_pick": 136.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_EARLY_DOWN_EPA_SUPERIORITY",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G6_WHEATCROFT_COD_CONTRARIAN_VALUE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE"
+        ],
+        "unanimous": true,
+        "arch_std": 0.018,
+        "certainty_bits": 0.0491,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 3,
+        "game_id": "2026_03_CIN_PIT",
+        "matchup": "CIN @ PIT",
+        "spread_line": -3.5,
+        "total_line": 42.5,
+        "pick_positive": true,
+        "p_pure_side": 0.5749,
+        "p_mkt_side": 0.376,
+        "pure_edge": 0.1989,
+        "ml_odds_pick": 150.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G6_WHEATCROFT_COD_CONTRARIAN_VALUE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0146,
+        "certainty_bits": 0.0153,
+        "hit": 1,
+        "pnl_u": 1.5
+      },
+      {
+        "season": 2026,
+        "week": 3,
+        "game_id": "2026_03_NE_JAX",
+        "matchup": "NE @ JAX",
+        "spread_line": 3.0,
+        "total_line": 46.5,
+        "pick_positive": false,
+        "p_pure_side": 0.5459,
+        "p_mkt_side": 0.4007,
+        "pure_edge": 0.1452,
+        "ml_odds_pick": 136.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_EARLY_DOWN_EPA_SUPERIORITY",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G6_WHEATCROFT_COD_CONTRARIAN_VALUE",
+          "G10_REFEREE_CREW_TENDENCY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0361,
+        "certainty_bits": 0.0041,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 3,
+        "game_id": "2026_03_LA_DEN",
+        "matchup": "LAR @ DEN",
+        "spread_line": 1.5,
+        "total_line": 43.5,
+        "pick_positive": false,
+        "p_pure_side": 0.6213,
+        "p_mkt_side": 0.4954,
+        "pure_edge": 0.126,
+        "ml_odds_pick": -108.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE",
+          "G10_REFEREE_CREW_TENDENCY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0165,
+        "certainty_bits": 0.0406,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 8,
+        "game_id": "2026_08_TEN_CIN",
+        "matchup": "TEN @ CIN",
+        "spread_line": 13.5,
+        "total_line": 45.5,
+        "pick_positive": false,
+        "p_pure_side": 0.2368,
+        "p_mkt_side": 0.1118,
+        "pure_edge": 0.1249,
+        "ml_odds_pick": 600.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G6_WHEATCROFT_COD_CONTRARIAN_VALUE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0389,
+        "certainty_bits": 0.1955,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 3,
+        "game_id": "2026_03_TEN_NYG",
+        "matchup": "TEN @ NYG",
+        "spread_line": 2.5,
+        "total_line": 37.5,
+        "pick_positive": true,
+        "p_pure_side": 0.6669,
+        "p_mkt_side": 0.5454,
+        "pure_edge": 0.1215,
+        "ml_odds_pick": -130.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_EARLY_DOWN_EPA_SUPERIORITY",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G7_BRADLEY_TERRY_SOS_EDGE",
+          "G10_REFEREE_CREW_TENDENCY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0222,
+        "certainty_bits": 0.0861,
+        "hit": 1,
+        "pnl_u": 0.7692
+      },
+      {
+        "season": 2026,
+        "week": 7,
+        "game_id": "2026_07_TB_CAR",
+        "matchup": "TB @ CAR",
+        "spread_line": 3.0,
+        "total_line": 44.5,
+        "pick_positive": true,
+        "p_pure_side": 0.7108,
+        "p_mkt_side": 0.6057,
+        "pure_edge": 0.1051,
+        "ml_odds_pick": -166.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_EARLY_DOWN_EPA_SUPERIORITY",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G8_COACH_4TH_DOWN_AGGRESSION_EDGE",
+          "G9_SITUATIONAL_REST_SHOCK_CONTINUITY"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0265,
+        "certainty_bits": 0.1274,
+        "hit": 0,
+        "pnl_u": -1.0
+      },
+      {
+        "season": 2026,
+        "week": 2,
+        "game_id": "2026_02_CIN_HOU",
+        "matchup": "CIN @ HOU",
+        "spread_line": 3.0,
+        "total_line": 45.5,
+        "pick_positive": true,
+        "p_pure_side": 0.6561,
+        "p_mkt_side": 0.5768,
+        "pure_edge": 0.0793,
+        "ml_odds_pick": -148.0,
+        "not_heavy_chalk": true,
+        "catalyst_count": 6,
+        "catalysts": [
+          "G1_UNANIMOUS_4ARCH",
+          "G2_TIGHT_MODEL_CONSENSUS",
+          "G3_EARLY_DOWN_EPA_SUPERIORITY",
+          "G4_BK29_LUCK_REGRESSION_REBOUND",
+          "G5_TRENCH_PRESSURE_AND_TWP_EDGE",
+          "G7_BRADLEY_TERRY_SOS_EDGE"
+        ],
+        "unanimous": true,
+        "arch_std": 0.0183,
+        "certainty_bits": 0.0686,
+        "hit": 0,
+        "pnl_u": -1.0
+      }
+    ]
+  }
+}

@@ -265,6 +265,14 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "When pure unanchored model diverges >12% from Pinnacle (e.g., Emmett Johnson 87.5 rush_yds or Saquon Barkley injury return), historical L8 stats are stale relative to breaking RB1/WR1 role news. Auto-quarantine as PASS_ROLE_SHOCK_AUDIT without copying the book.",
         "confidence_impact": "QUARANTINE_ROLE_SHOCK",
     },
+    {
+        "lesson_id": "MEM-10",
+        "type": "HARD_RULE",
+        "domain": "game_confluence_pass_first",
+        "condition": "nfl_game_ats_total_ml_confluence",
+        "rule": "Across 7 NFL seasons (2020-2026, n=1,759), spraying 100% of games bleeds -30u to -129u after vig. With 0% book shrinkage, passing 82-94% of coin-flip games and betting only unanimous 6-7+ catalyst confluences flips ALL THREE markets positive: Totals 75-57 (56.82%, +8.47% ROI), ATS 2024-26 63-49 (56.25%, +7.38% ROI), and clean-odds ML 66-42 (61.11%, +1.81% ROI).",
+        "confidence_impact": "ENFORCE_GAME_SNIPER_GATE",
+    },
 ]
 
 

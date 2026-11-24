@@ -1,0 +1,413 @@
+"""
+Phase 32: GSE Prediction Intelligence MCP Server (JSON-RPC 2.0 over stdio).
+Clean-Room Architectural Synthesis of Hunter-Thompson/stardew-mcp (Tools + Resources + Prompts).
+
+Allows ANY MCP-compatible client (Claude Code, Codex, Grok, Antigravity, OpenCode, Cline) to
+natively query the entire Galaxy Sports Edge intelligence stack over standard MCP stdio:
+  - Resources (`gse://...`):
+      * gse://engine/status       (live health of kernels, LanceDB corpus, Mem0, OOS proofs)
+      * gse://kernels/registry    (all BK-01..BK-34 verified book-to-math kernels)
+      * gse://memory/episodic     (all active Mem0/Letta causal lessons)
+      * gse://validation/latest   (latest Prop Confluence v8 & Game Confluence v5 OOS results)
+  - Tools:
+      * query_book_corpus             (sub-30ms LanceDB BM25 FTS over 1,658 book/paper/kernel docs)
+      * evaluate_bk32_role_transition (West-Harrison causal role-transition & snap-shock estimator)
+      * evaluate_bk34_game_catalysts  (10-catalyst zero-book-copying NFL game confluence scorer)
+      * critique_with_mem0_memory     (audits candidate against MEM-01..MEM-09 episodic rules)
+      * check_llm_router_health       (OfficialFreeLLMChannelRouter circuit-breaker snapshot)
+      * fetch_official_espn_scoreboard(live official public ESPN NFL scoreboard/weather/venue JSON)
+  - Prompts:
+      * pregame_zero_book_sniper_audit
+      * postgame_causal_residual_autopsy
+
+Run as stdio server:
+    python -m intelligence.mcp.gse_intelligence_mcp_server
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+from intelligence.kernels.role_transition_and_conformal_kernels_v7 import (
+    bk32_causal_role_transition_override,
+    bk34_score_10_game_catalysts,
+    bk35_com_poisson_over_prob,
+)
+from intelligence.ops.mlops_drift_lineage_memory_hub import EpisodicBettingMemory
+from intelligence.ops.official_llm_channel_router import (
+    OfficialFreeLLMChannelRouter,
+    fetch_official_espn_nfl_scoreboard,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+LANCEDB_DIR = REPO_ROOT / "data" / "engine" / "gse_corpus_lancedb"
+KERNEL_REGISTRY_JSON = REPO_ROOT / "docs" / "engine" / "research" / "2026-11-23" / "book_to_math_verified_kernel_registry.json"
+PROP_V8_JSON = REPO_ROOT / "data" / "engine" / "prop_confluence_v8_role_shock_validation_2026_11_23.json"
+PROP_V7_JSON = REPO_ROOT / "data" / "engine" / "sniper_confluence_reasoning_proof_2026_11_23.json"
+GAME_V5_JSON = REPO_ROOT / "data" / "engine" / "game_confluence_v5_zero_book_validation_2026_11_23.json"
+
+SERVER_INFO = {
+    "name": "gse-prediction-intelligence-mcp",
+    "version": "1.0.0",
+}
+PROTOCOL_VERSION = "2024-11-05"
+
+
+class GSEIntelligenceMCPServer:
+    """Pure-Python MCP JSON-RPC 2.0 dispatcher exposing GSE tools, resources, and prompts."""
+
+    def __init__(self) -> None:
+        self.memory = EpisodicBettingMemory()
+        self.llm_router = OfficialFreeLLMChannelRouter(telemetry_path=None)
+
+    # ------------------------------------------------------------------
+    # Capabilities Metadata
+    # ------------------------------------------------------------------
+    @staticmethod
+    def list_tools() -> List[Dict[str, Any]]:
+        return [
+            {
+                "name": "query_book_corpus",
+                "description": "Search the 1,658-record LanceDB GSE book/paper/kernel corpus via native BM25 FTS.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "query": {"type": "string", "description": "Search query across textbooks, papers, and kernels."},
+                        "top_k": {"type": "integer", "default": 5, "minimum": 1, "maximum": 20},
+                    },
+                    "required": ["query"],
+                },
+            },
+            {
+                "name": "evaluate_bk32_role_transition",
+                "description": "Run BK-32 West-Harrison causal role-transition & snap-shock estimator (zero book shrinkage).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "market": {"type": "string"},
+                        "mu_base": {"type": "number"},
+                        "mu_l3": {"type": "number"},
+                        "mu_l8": {"type": "number"},
+                        "emp_std": {"type": "number"},
+                        "snap_pct_l3": {"type": "number"},
+                        "snap_pct_l8": {"type": "number"},
+                        "snap_pct_szn": {"type": "number"},
+                        "depth_rank_curr": {"type": "number"},
+                        "vacated_tgt_share": {"type": "number", "default": 0.0},
+                        "vacated_car_share": {"type": "number", "default": 0.0},
+                        "qb_changed_flag": {"type": "number", "default": 0.0},
+                    },
+                    "required": ["market", "mu_base", "mu_l3", "mu_l8", "emp_std", "snap_pct_l3", "snap_pct_l8", "snap_pct_szn", "depth_rank_curr"],
+                },
+            },
+            {
+                "name": "evaluate_bk34_game_catalysts",
+                "description": "Run BK-34 10-catalyst zero-book-copying NFL game confluence scorer for ATS, Totals, or ML.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "market_type": {"type": "string", "enum": ["ats", "total", "ml"]},
+                        "pick_positive": {"type": "boolean"},
+                        "row": {"type": "object"},
+                        "arch_probs": {"type": "array", "items": {"type": "number"}},
+                    },
+                    "required": ["market_type", "pick_positive", "row", "arch_probs"],
+                },
+            },
+            {
+                "name": "evaluate_bk35_com_poisson_count",
+                "description": "Price discrete NFL count props (pass_tds, pass_int, receptions, carries) with BK-35 COM-Poisson under/over-dispersion.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "mu": {"type": "number"},
+                        "line": {"type": "number"},
+                        "fano_ratio": {"type": "number", "default": 1.0},
+                    },
+                    "required": ["mu", "line"],
+                },
+            },
+            {
+                "name": "critique_with_mem0_memory",
+                "description": "Audit a prop candidate against Mem0/Letta episodic betting lessons (MEM-01..MEM-09).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "candidate": {"type": "object"},
+                    },
+                    "required": ["candidate"],
+                },
+            },
+            {
+                "name": "check_llm_router_health",
+                "description": "Inspect circuit-breaker health & latency of OfficialFreeLLMChannelRouter channels.",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "fetch_official_espn_scoreboard",
+                "description": "Fetch live official public ESPN NFL scoreboard, weather, and indoor venue metadata.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "week": {"type": "integer"},
+                        "season": {"type": "integer", "default": 2026},
+                    },
+                },
+            },
+        ]
+
+    @staticmethod
+    def list_resources() -> List[Dict[str, Any]]:
+        return [
+            {
+                "uri": "gse://engine/status",
+                "name": "GSE Engine Status",
+                "description": "Live inventory of verified kernels, LanceDB corpus, Mem0 lessons, and OOS proofs.",
+                "mimeType": "application/json",
+            },
+            {
+                "uri": "gse://kernels/registry",
+                "name": "Verified Book-to-Math Kernel Registry",
+                "description": "All verified book/paper mathematical kernels (BK-01..BK-34).",
+                "mimeType": "application/json",
+            },
+            {
+                "uri": "gse://memory/episodic",
+                "name": "Mem0 Episodic Betting Memory",
+                "description": "Persistent causal betting lessons and circuit-breaker guardrails.",
+                "mimeType": "application/json",
+            },
+            {
+                "uri": "gse://validation/latest",
+                "name": "Latest Zero-Book-Copying OOS Validation Proofs",
+                "description": "Latest Prop Confluence v8 and Game Confluence v5 walk-forward results.",
+                "mimeType": "application/json",
+            },
+        ]
+
+    @staticmethod
+    def list_prompts() -> List[Dict[str, Any]]:
+        return [
+            {
+                "name": "pregame_zero_book_sniper_audit",
+                "description": "5-stage situational-first, zero-book-copying pregame sniper audit template.",
+                "arguments": [
+                    {"name": "matchup", "description": "Matchup string, e.g. 'GB @ DET'", "required": True},
+                    {"name": "week", "description": "NFL week number", "required": True},
+                ],
+            },
+            {
+                "name": "postgame_causal_residual_autopsy",
+                "description": "Causal postgame residual audit template for promoting new Mem0 episodic lessons.",
+                "arguments": [
+                    {"name": "week", "description": "Completed NFL week number", "required": True},
+                ],
+            },
+        ]
+
+    # ------------------------------------------------------------------
+    # Tool Execution
+    # ------------------------------------------------------------------
+    def _query_lancedb_corpus(self, query: str, top_k: int = 5) -> Dict[str, Any]:
+        if not LANCEDB_DIR.exists():
+            return {"ok": False, "error": "LANCEDB_NOT_BUILT", "hits": []}
+        try:
+            import lancedb
+
+            db = lancedb.connect(str(LANCEDB_DIR))
+            tbl = db.open_table("gse_intelligence_corpus")
+            rows = tbl.search(query, query_type="fts").limit(int(top_k)).to_list()
+            hits = [
+                {
+                    "doc_id": r.get("doc_id"),
+                    "source_type": r.get("source_type"),
+                    "title": r.get("title"),
+                    "meta": r.get("meta"),
+                    "snippet": str(r.get("text", ""))[:320],
+                }
+                for r in rows
+            ]
+            return {"ok": True, "query": query, "count": len(hits), "hits": hits}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)[:200], "hits": []}
+
+    def call_tool(self, name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
+        if name == "query_book_corpus":
+            res = self._query_lancedb_corpus(str(arguments.get("query", "")), int(arguments.get("top_k", 5)))
+        elif name == "evaluate_bk32_role_transition":
+            res = bk32_causal_role_transition_override(**arguments)
+        elif name == "evaluate_bk34_game_catalysts":
+            res = bk34_score_10_game_catalysts(
+                market_type=str(arguments["market_type"]),
+                pick_positive=bool(arguments["pick_positive"]),
+                row=dict(arguments["row"]),
+                arch_probs=list(arguments["arch_probs"]),
+            )
+        elif name == "evaluate_bk35_com_poisson_count":
+            res = bk35_com_poisson_over_prob(
+                mu=float(arguments["mu"]),
+                line=float(arguments["line"]),
+                fano_ratio=float(arguments.get("fano_ratio", 1.0)),
+            )
+        elif name == "critique_with_mem0_memory":
+            res = self.memory.critique_prop_candidate(dict(arguments.get("candidate", {})))
+        elif name == "check_llm_router_health":
+            res = {"channels": self.llm_router.health_snapshot()}
+        elif name == "fetch_official_espn_scoreboard":
+            res = fetch_official_espn_nfl_scoreboard(
+                week=arguments.get("week"),
+                season=int(arguments.get("season", 2026)),
+            )
+        else:
+            raise KeyError(f"Unknown MCP tool: {name}")
+
+        return {
+            "content": [{"type": "text", "text": json.dumps(res, indent=2)}],
+            "isError": False,
+        }
+
+    # ------------------------------------------------------------------
+    # Resource Reading
+    # ------------------------------------------------------------------
+    def read_resource(self, uri: str) -> Dict[str, Any]:
+        if uri == "gse://engine/status":
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {}
+            payload = {
+                "server": SERVER_INFO,
+                "doctrine": "ZERO_BOOK_COPYING_PASS_FIRST_MULTI_CATALYST_CONFLUENCE",
+                "verified_kernels_count": len(reg.get("kernels", [])),
+                "mem0_lessons_count": len(self.memory.lessons),
+                "lancedb_present": LANCEDB_DIR.exists(),
+                "prop_v8_proof_present": PROP_V8_JSON.exists(),
+                "game_v5_proof_present": GAME_V5_JSON.exists(),
+                "sanctioned_llm_channels": len(self.llm_router.channels),
+            }
+        elif uri == "gse://kernels/registry":
+            payload = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+        elif uri == "gse://memory/episodic":
+            payload = {"lessons": self.memory.lessons}
+        elif uri == "gse://validation/latest":
+            prop_p = PROP_V8_JSON if PROP_V8_JSON.exists() else PROP_V7_JSON
+            payload = {
+                "prop_validation": json.loads(prop_p.read_text(encoding="utf-8")) if prop_p.exists() else None,
+                "game_validation": json.loads(GAME_V5_JSON.read_text(encoding="utf-8")) if GAME_V5_JSON.exists() else None,
+            }
+        else:
+            raise KeyError(f"Unknown MCP resource URI: {uri}")
+
+        return {
+            "contents": [
+                {
+                    "uri": uri,
+                    "mimeType": "application/json",
+                    "text": json.dumps(payload, indent=2),
+                }
+            ]
+        }
+
+    # ------------------------------------------------------------------
+    # Prompt Templates
+    # ------------------------------------------------------------------
+    @staticmethod
+    def get_prompt(name: str, arguments: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        args = arguments or {}
+        if name == "pregame_zero_book_sniper_audit":
+            matchup = args.get("matchup", "TBD @ TBD")
+            week = args.get("week", "current")
+            text = (
+                f"Execute the GSE 5-Stage Zero-Book-Copying Sniper Audit for {matchup} (Week {week}):\n"
+                "1. Fetch live official ESPN roster/weather context (never stale CSVs).\n"
+                "2. Run pure unanchored 4-architecture fundamental projections (0.0% sportsbook shrinkage).\n"
+                "3. Evaluate BK-32 causal role-transition shock & BK-33/BK-34 orthogonal football catalysts.\n"
+                "4. Critique every candidate against gse://memory/episodic (MEM-01..MEM-09, >12% role-shock quarantine).\n"
+                "5. PASS 85-95% coin flips; surface ONLY unanimous high-confluence structural mispricings."
+            )
+            return {
+                "description": "Zero-book-copying pregame sniper audit workflow",
+                "messages": [{"role": "user", "content": {"type": "text", "text": text}}],
+            }
+        if name == "postgame_causal_residual_autopsy":
+            week = args.get("week", "last")
+            text = (
+                f"Execute postgame causal residual autopsy for NFL Week {week}:\n"
+                "1. Separate realized errors into role-shock (snap/depth/QB switch) vs variance vs structural bias.\n"
+                "2. Verify zero data leakage and check PSI feature drift.\n"
+                "3. Promote any verified structural failure mode into Mem0 episodic memory and update OOS proof."
+            )
+            return {
+                "description": "Postgame causal residual autopsy workflow",
+                "messages": [{"role": "user", "content": {"type": "text", "text": text}}],
+            }
+        raise KeyError(f"Unknown MCP prompt: {name}")
+
+    # ------------------------------------------------------------------
+    # JSON-RPC 2.0 Dispatcher
+    # ------------------------------------------------------------------
+    def handle_request(self, req: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        method = str(req.get("method", ""))
+        req_id = req.get("id")
+        params = req.get("params") or {}
+
+        # Notifications have no id and expect no response
+        if req_id is None and method.startswith("notifications/"):
+            return None
+
+        try:
+            if method == "initialize":
+                result = {
+                    "protocolVersion": PROTOCOL_VERSION,
+                    "capabilities": {"tools": {}, "resources": {}, "prompts": {}},
+                    "serverInfo": SERVER_INFO,
+                }
+            elif method == "ping":
+                result = {}
+            elif method == "tools/list":
+                result = {"tools": self.list_tools()}
+            elif method == "tools/call":
+                result = self.call_tool(str(params.get("name", "")), dict(params.get("arguments") or {}))
+            elif method == "resources/list":
+                result = {"resources": self.list_resources()}
+            elif method == "resources/read":
+                result = self.read_resource(str(params.get("uri", "")))
+            elif method == "prompts/list":
+                result = {"prompts": self.list_prompts()}
+            elif method == "prompts/get":
+                result = self.get_prompt(str(params.get("name", "")), params.get("arguments"))
+            else:
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": {"code": -32601, "message": f"Method not found: {method}"},
+                }
+            return {"jsonrpc": "2.0", "id": req_id, "result": result}
+        except Exception as exc:
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "error": {"code": -32000, "message": str(exc)},
+            }
+
+    def serve_stdio(self) -> None:
+        """Main JSON-RPC 2.0 newline-delimited stdio loop."""
+        for line in sys.stdin:
+            raw = line.strip()
+            if not raw:
+                continue
+            try:
+                req = json.loads(raw)
+            except json.JSONDecodeError as exc:
+                resp = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": f"Parse error: {exc}"}}
+                sys.stdout.write(json.dumps(resp) + "\n")
+                sys.stdout.flush()
+                continue
+            resp = self.handle_request(req)
+            if resp is not None:
+                sys.stdout.write(json.dumps(resp) + "\n")
+                sys.stdout.flush()
+
+
+if __name__ == "__main__":
+    GSEIntelligenceMCPServer().serve_stdio()

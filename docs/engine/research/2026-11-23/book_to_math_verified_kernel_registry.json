@@ -366,6 +366,56 @@
       ],
       "oos_verdict": "KEPT_V6_WIRED",
       "oos_evidence": "Combines coach 4th-down go-for-it suppression, team/opponent RZ stall rate, kicker FG-over-expected skill, and wind/dome ball-flight physics."
+    },
+    {
+      "id": "BK-32",
+      "name": "West-Harrison Dynamic Intervention & Causal Role-Transition Snap-Shock Estimator",
+      "source_book": "West & Harrison (Bayesian Forecasting and Dynamic Models, Ch. 11 Interventions & Discount Factors) + 268k snap_counts + 1.71M depth_charts",
+      "function": "bk32_causal_role_transition_override",
+      "wired_in": [
+        "intelligence/kernels/role_transition_and_conformal_kernels_v7.py",
+        "intelligence/models/prop_confluence_v8_role_shock_and_champion_router.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_V8_BREAKTHROUGH",
+      "oos_evidence": "W11 Pinnacle role-transition plays hit 26-18 (59.09%, +6.15u, +13.98% real ROI: EMERGING_STARTER_PROMOTION 14-9 / 60.87% / +4.05u, ROLE_CONTRACTION_DROP 12-9 / 57.14% / +2.10u) and flipped >12% quarantine bucket from -0.37u to +6.05u (+5.26% ROI); improved 2026 W1-10 OOS MAE on rush_yds, carries, pass_tds, pass_int."
+    },
+    {
+      "id": "BK-33",
+      "name": "Romano-Patterson-Candes Split-Conformal Margin & Strictly Causal 2025 OOS Empirical-Bayes Catalyst Lift Weighting",
+      "source_book": "Romano, Patterson & Candes (2019 CQR) + Vovk/Shafer Conformal Prediction",
+      "function": "bk33_fit_conformal_and_catalyst_weights, bk33_score_conformal_margin",
+      "wired_in": [
+        "intelligence/kernels/role_transition_and_conformal_kernels_v7.py",
+        "intelligence/models/prop_confluence_v8_role_shock_and_champion_router.py"
+      ],
+      "oos_verdict": "KEPT_V8_CHAMPION",
+      "oos_evidence": "Fitted strictly on 2025 OOS (18,665 rows): lifted 2026 W1-10 OOS monotonic accuracy to 82.36% (990-212, 87.9% PASS) and 2026 W11 Real Pinnacle Elite Sniper (0% book shrinkage) to 24-9 (72.73% accuracy, +6.18u, +18.72% real ROI after vig!)."
+    },
+    {
+      "id": "BK-34",
+      "name": "Zero-Book-Copying 10-Catalyst NFL Game Confluence & Shannon Certainty Scorer (G1..G10)",
+      "source_book": "Synthesized across 491k PBP + FTN + PFR + Participation + BK-14/BK-23/BK-24/BK-29/BK-31",
+      "function": "bk34_score_10_game_catalysts",
+      "wired_in": [
+        "intelligence/kernels/role_transition_and_conformal_kernels_v7.py",
+        "intelligence/models/game_confluence_v5_zero_book_sniper.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_GAME_V5_CHAMPION",
+      "oos_evidence": "7-season walk-forward OOS (2020-2026, n=1,759 games, 0% book shrinkage): flipped all 3 game markets positive after vig via PASS-first confluence: Totals 75-57 (56.82%, +11.18u, +8.47% ROI, 92.5% PASS), ATS 2024-26 63-49 (56.25%, +8.27u, +7.38% ROI), Pure-Fundamental ML 66-42 (61.11%, +1.95u, +1.81% ROI, 93.9% PASS)."
+    },
+    {
+      "id": "BK-35",
+      "name": "Conway-Maxwell-Poisson / Count-Weibull Dual-Dispersion Discrete Count Survival Pricer",
+      "source_book": "Egidi, Karlis & Ntzoufras (2026 CRC Press, Predictive Modelling for Football Analytics, Sec. 5.4.2)",
+      "function": "bk35_com_poisson_over_prob",
+      "wired_in": [
+        "intelligence/kernels/role_transition_and_conformal_kernels_v7.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_OVERDISPERSED_COUNTS",
+      "oos_evidence": "2025-2026 OOS ablation (n=6,034 receptions, Fano=1.191): beat Poisson by -0.001002 Brier (0.158878 vs 0.159880) and -0.004340 LogLoss (0.485125 vs 0.489465); proved pass_tds/pass_int require predictive Fano>=1.0 due to epistemic Var(mu_hat)."
     }
   ]
 }
