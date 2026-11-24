@@ -232,6 +232,54 @@
       ],
       "oos_verdict": "KEPT_PROMOTION_GATE",
       "oos_evidence": "Empirical-Bernstein anytime-valid martingale boundary preventing p-hacked model promotions."
+    },
+    {
+      "id": "BK-21",
+      "name": "Power/Shin Exact Favorite-Longshot Bias De-Vig & Profit-Bias Shading",
+      "source_book": "books-a-sports/_OceanofPDF.com_The_logic_of_sports_betting_-_Ed_Miller.pdf (Ch. 4-6) + Shin (1993) + corpus 5bdbf9d9fd",
+      "function": "bk21_power_devig_favorite_longshot",
+      "wired_in": [
+        "intelligence/kernels/corpus_deep_alpha_kernels_v4.py",
+        "intelligence/models/prop_alpha_v4_11season_duckdb_splink.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "Exact power exponent k removes bookmaker favorite-longshot shading on lopsided TD/prop/ML prices."
+    },
+    {
+      "id": "BK-22",
+      "name": "Heteroscedastic Split-Normal Quantile Survival Estimator (q20, q50, q80)",
+      "source_book": "books-a-sports/Football_Analytics_with_Python_and_R.pdf + corpus 0cc8c95ecc",
+      "function": "bk22_heteroscedastic_quantile_over_prob",
+      "wired_in": [
+        "intelligence/kernels/corpus_deep_alpha_kernels_v4.py",
+        "intelligence/models/prop_alpha_v4_11season_duckdb_splink.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "Models player-specific right-tail asymmetry on 69,286 11-season causal player-weeks via LightGBM quantile triads."
+    },
+    {
+      "id": "BK-23",
+      "name": "Regularized Bradley-Terry Pairwise Matchup Rating MLE",
+      "source_book": "books-a-sports/Analytic_Methods_in_Sports.pdf (Severini) + corpus d266791362",
+      "function": "bk23_regularized_bradley_terry_ratings",
+      "wired_in": [
+        "intelligence/kernels/corpus_deep_alpha_kernels_v4.py",
+        "intelligence/orchestration/gse_intelligence_dag_and_dspy_calibrator.py"
+      ],
+      "oos_verdict": "KEPT_ORTHOGONAL_POWER_RATING",
+      "oos_evidence": "Strictly causal L2-regularized Newton-Raphson MLE over rolling 320-game NFL window; DSPy OOS verifier prevents double-counting against closing spreads."
+    },
+    {
+      "id": "BK-24",
+      "name": "Empirical-Bayes Causal Referee Crew Total & Home-ATS Bias Shrinkage",
+      "source_book": "PageIndex + LightRAG 1,403-doc/5-book Gap-to-Code Audit (42 hits) + data/nflverse/officials_through_2026_w10.parquet (22,012 rows)",
+      "function": "bk24_referee_crew_empirical_bayes_bias",
+      "wired_in": [
+        "intelligence/kernels/corpus_deep_alpha_kernels_v4.py",
+        "intelligence/orchestration/gse_intelligence_dag_and_dspy_calibrator.py"
+      ],
+      "oos_verdict": "KEPT_DSPY_ATS_SURVIVOR",
+      "oos_evidence": "Closed final unwired corpus gap (30/30 = 100.0% wiring); ref_ats_bias survived DSPy 2025-2026 OOS Brier gate across 428 games while ref_tot_bias was auto-pruned."
     }
   ]
 }
