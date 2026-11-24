@@ -31,6 +31,13 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from intelligence.dfs.gse_10gate_dfs_process_engine import (
+    DFSLockContext,
+    DFSPlayerInput,
+    GarrettCallRecord,
+    WeatherReading,
+    evaluate_dfs_10gate_audit,
+)
 from intelligence.kernels.cross_repo_and_gdrive_synthesis_v10 import (
     bk44_eprocess_martingale_and_brier_skill,
     bk46_nfl_farm_and_scheme_shift_modifiers,
@@ -39,6 +46,10 @@ from intelligence.kernels.live_ingame_and_bdb2027_kernels_v8 import (
     bk36_live_ingame_sticky_prior_arb,
     bk38_rz_stall_clock_burn_correlation,
     bk39_bdb2027_spatial_trench_coverage_physics,
+)
+from intelligence.kernels.osf_and_eyi_alpha_kernels_v11 import (
+    osf_qb_volatility_gini_and_voloe,
+    osf_wr1_split_defense_epa,
 )
 from intelligence.kernels.role_transition_and_conformal_kernels_v7 import (
     bk32_causal_role_transition_override,
@@ -226,6 +237,32 @@ class GSEIntelligenceMCPServer:
                 },
             },
             {
+                "name": "evaluate_bk47_dfs_10gate_audit",
+                "description": "Execute fail-closed BK-47 GSE 10-Gate DraftKings NFL DFS audit (Gates 00..09) on a 9-player lineup + lock context.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "lineup": {"type": "array", "items": {"type": "object"}},
+                        "context": {"type": "object"},
+                    },
+                    "required": ["lineup", "context"],
+                },
+            },
+            {
+                "name": "evaluate_bk49_osf_qb_volatility_and_wr1",
+                "description": "Compute BK-49 Open Source Football QB Volatility Gini/VOLoe and WR1-split defensive EPA shadow/funnel classification.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "play_epas": {"type": "array", "items": {"type": "number"}},
+                        "def_wr1_epa_allowed": {"type": "number"},
+                        "def_non_wr1_epa_allowed": {"type": "number"},
+                        "n_wr1_targets": {"type": "integer", "default": 40},
+                    },
+                    "required": ["play_epas"],
+                },
+            },
+            {
                 "name": "critique_with_mem0_memory",
                 "description": "Audit a prop candidate against Mem0/Letta episodic betting lessons (MEM-01..MEM-09).",
                 "inputSchema": {
@@ -357,6 +394,34 @@ class GSEIntelligenceMCPServer:
             res = bk44_eprocess_martingale_and_brier_skill(**arguments)
         elif name == "evaluate_bk46_nfl_farm_scheme_modifiers":
             res = bk46_nfl_farm_and_scheme_shift_modifiers(**arguments)
+        elif name == "evaluate_bk47_dfs_10gate_audit":
+            lineup = [DFSPlayerInput(**p) for p in arguments.get("lineup", [])]
+            ctx_raw = dict(arguments.get("context", {}))
+            ctx = DFSLockContext(
+                slate_id=str(ctx_raw.get("slate_id", "mcp_slate")),
+                locked_sources=tuple(ctx_raw.get("locked_sources", ())),
+                sources_swapped_midweek=bool(ctx_raw.get("sources_swapped_midweek", False)),
+                full_qb_pool=tuple(DFSPlayerInput(**p) for p in ctx_raw.get("full_qb_pool", ())),
+                faded_game_teams=tuple(ctx_raw.get("faded_game_teams", ())),
+                weather_readings=tuple(WeatherReading(**w) for w in ctx_raw.get("weather_readings", ())),
+                written_theses_teams=tuple(ctx_raw.get("written_theses_teams", ())),
+                garrett_calls=tuple(GarrettCallRecord(**c) for c in ctx_raw.get("garrett_calls", ())),
+                sims_run=int(ctx_raw.get("sims_run", 0)),
+                lineup_sim_top_decile_ceiling=float(ctx_raw.get("lineup_sim_top_decile_ceiling", 0.0)),
+                field_top_decile_threshold=float(ctx_raw.get("field_top_decile_threshold", 0.0)),
+                lineup_sim_roi=float(ctx_raw.get("lineup_sim_roi", 0.0)),
+            )
+            res = evaluate_dfs_10gate_audit(lineup, ctx).to_dict()
+        elif name == "evaluate_bk49_osf_qb_volatility_and_wr1":
+            qb_vol = osf_qb_volatility_gini_and_voloe(arguments.get("play_epas", []))
+            wr1_split = None
+            if "def_wr1_epa_allowed" in arguments and "def_non_wr1_epa_allowed" in arguments:
+                wr1_split = osf_wr1_split_defense_epa(
+                    def_wr1_epa_allowed=float(arguments["def_wr1_epa_allowed"]),
+                    def_non_wr1_epa_allowed=float(arguments["def_non_wr1_epa_allowed"]),
+                    n_wr1_targets=int(arguments.get("n_wr1_targets", 40)),
+                )
+            res = {"qb_volatility": qb_vol, "wr1_split_defense": wr1_split}
         elif name == "critique_with_mem0_memory":
             res = self.memory.critique_prop_candidate(dict(arguments.get("candidate", {})))
         elif name == "check_llm_router_health":

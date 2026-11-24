@@ -553,6 +553,43 @@
       ],
       "oos_verdict": "KEPT_EMPIRICAL_SURVIVORS",
       "oos_evidence": "Encodes ONLY surviving PBP effects (C5 starting CB Out +0.079 yd p=0.0028; C27 Safety Out cuts explosives 18.2%->15.6% p=0.033 & feeds underneath TE/Slot; C13 Rookie W6-14 ramp p=0.0063) + Bellcow/WR1-funnel/L4 PROE-delta pivots."
+    },
+    {
+      "id": "BK-47",
+      "name": "GSE 10-Gate DraftKings NFL DFS Operating System & Jeff Mans Core Four Engine",
+      "source_book": "GSE_DFS_Process_System.html + EYI Package/DRAFTKINGS-DFS-COMPLETE-DEEP-DIVE-2026-11-07.md",
+      "function": "evaluate_dfs_10gate_audit, scan_qb_pool_for_rushing_value, compute_garbage_time_discounted_projection, build_core_four_candidates",
+      "wired_in": [
+        "intelligence/dfs/gse_10gate_dfs_process_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_FAIL_CLOSED_DFS_GOVERNANCE",
+      "oos_evidence": "Fail-closed Gate 00..09 enforcement catching all 11 Week-3 failure modes (cheap rushing QB scan, game-pick firewall, <=2 same-team stack, no TE at FLEX, <35% road-fav stack, zero injury flags, verified weather <=4h pre-lock, >=45% Q4 garbage-time discount, thesis-to-roster audit, Garrett pre-lock calls, >=10,000 correlated sims)."
+    },
+    {
+      "id": "BK-48",
+      "name": "Pro-Football-Reference 2026 Statistical Reference PDF PUA Glyph Decoder & Structured Extractor",
+      "source_book": "Google Drive 2026_nfl_statistical_reference.pdf (232 pages, causal as-of 2026 W10)",
+      "function": "decode_pfr_pua_text, decode_pfr_2026_reference_pdf",
+      "wired_in": [
+        "intelligence/corpus/pfr_2026_statistical_reference_decoder.py",
+        "intelligence/models/week6_real_dk_and_pfr_validation_v11.py"
+      ],
+      "oos_verdict": "KEPT_100PCT_TABLE_EXTRACTION",
+      "oos_evidence": "Exact PUA glyph inversion (0xe071..0xe07a -> 0..9, 0xe094 -> '.') decoding 32/32 standings/SRS, 32/32 Defense vs RB/TE/QB/WR, 32/32 Team Advanced Passing (Air Yards/Drops/Pocket/Pressure/RPO/PA), 315/315 RZ Receiving & 174/174 RZ Rushing rows cleanly into data/engine/pfr_2026_w10_decoded_reference.json."
+    },
+    {
+      "id": "BK-49",
+      "name": "Open Source Football (OSF) 5-Method Alpha Suite (Student-t Multilevel EPA, Random-Slope HFA, Selective Penalty-EPA, QB Volatility Gini/VOLoe, WR1-Split Defense EPA)",
+      "source_book": "EYI Package/OPEN-SOURCE-FOOTBALL-DISSECTION-2026-10-24.md + OSF-WIRING-BRIEF-2026-10-24.md (Articles 2, 3, 4, 10, 11; Art 39 filed as MEM-15)",
+      "function": "osf_student_t_multilevel_team_epa, osf_team_specific_random_slope_hfa, osf_selective_penalty_epa_decomposition, osf_qb_volatility_gini_and_voloe, osf_wr1_split_defense_epa",
+      "wired_in": [
+        "intelligence/kernels/osf_and_eyi_alpha_kernels_v11.py",
+        "intelligence/models/week6_real_dk_and_pfr_validation_v11.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_REAL_PBP_VERIFIED",
+      "oos_evidence": "Wired all 5 top-ranked previously unwired OSF methods + filed Article 39 QB-hit-accumulation null result as MEM-15; verified on real 2026 W1-10 nflverse PBP alongside independent Week 6 real DraftKings + Week 11 real Pinnacle sportsbook proof."
     }
   ]
 }

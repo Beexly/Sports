@@ -305,6 +305,22 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Enforcing strict <=1 play per game + unanimous 4-arch agreement + BK-33 weighted catalysts >= 5.75 + zero role-shock warnings (BK-42) eliminates correlated multi-leg same-game losses and lifts real Pinnacle accuracy above 80% (W11 8-0 = 100.0%, +59.73% ROI; 2026 W1-10 OOS 82.36%).",
         "confidence_impact": "ENFORCE_80PCT_ULTRASNIPER_GATE",
     },
+    {
+        "lesson_id": "MEM-15",
+        "type": "FILED_NEGATIVE_RESULT",
+        "domain": "qb_hit_accumulation_null",
+        "condition": "in_game_qb_hits_accumulated",
+        "rule": "OSF Article 39 empirical null result: holding total game hits constant, in-game QB hit accumulation shows ZERO causal passing efficiency decay. Never invent a spurious QB-hit-accumulation penalty in pregame or live passing models.",
+        "confidence_impact": "BLOCK_SPURIOUS_PENALTY",
+    },
+    {
+        "lesson_id": "MEM-16",
+        "type": "HARD_RULE",
+        "domain": "dfs_10gate_process_discipline",
+        "condition": "dk_classic_lineup_release",
+        "rule": "Enforce all 10 fail-closed GSE DFS gates (BK-47): full QB pool scan for cheap rushing floors, game-pick firewall, <=2 same-team pass catchers with QB, no TE at FLEX, <35% road-fav stack, zero injury flags, numerically verified weather <=4h pre-lock, hard discount on >=45% Q4 garbage-time target volume, thesis-to-roster alignment, Garrett's pre-lock calls, and >=10,000 correlated sims.",
+        "confidence_impact": "ENFORCE_DFS_10GATE_LOCK",
+    },
 ]
 
 

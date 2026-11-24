@@ -1,0 +1,524 @@
+{
+  "schema": "gse.phase36_week6_real_dk_and_osf_validation.v1",
+  "elapsed_sec": 125.3,
+  "zero_book_shrinkage": true,
+  "week6_real_draftkings_oos": {
+    "source_snapshot": "workspace/user/files/gse-transfer/snapshots/dk_week6_props_2026-10-09.tsv",
+    "train_causal_cutoff": "season <= 2025 OR (season == 2026 AND week <= 5)",
+    "total_two_sided_dk_props": 519,
+    "matched_and_graded_props": 402,
+    "all_matched_board": {
+      "n": 402,
+      "wins": 226,
+      "losses": 176,
+      "hit_rate": 0.5622,
+      "units": 19.34,
+      "roi_pct": 4.81
+    },
+    "v8_sniper_elite": {
+      "n": 28,
+      "wins": 17,
+      "losses": 11,
+      "hit_rate": 0.6071,
+      "units": 0.41,
+      "roi_pct": 1.47
+    },
+    "bk42_ultra_sniper_1_per_game": {
+      "n": 6,
+      "wins": 5,
+      "losses": 1,
+      "hit_rate": 0.8333,
+      "units": 2.48,
+      "roi_pct": 41.35
+    },
+    "ultra_sniper_picks": [
+      {
+        "player": "Ty Johnson",
+        "team": "BUF",
+        "game": "BUF_LV",
+        "matchup": "BUF_LV",
+        "market": "receptions",
+        "side": "UNDER",
+        "line": 2.5,
+        "odds": -171.0,
+        "actual": 2.0,
+        "mu_adj": 2.09,
+        "p_pick": 0.6495,
+        "p_pure_side": 0.6495,
+        "mkt_p_pick": 0.6048,
+        "pure_edge": 0.0447,
+        "unanimous_4": true,
+        "unanimous": true,
+        "n_catalysts": 7,
+        "weighted_catalyst_score": 7.6291,
+        "weighted_cat_bk33": 7.6291,
+        "conformal_margin_z": 0.1941,
+        "conformal_z_bk33": 0.1941,
+        "role_shock_detected": false,
+        "is_role_shock": false,
+        "role_shock_quarantine": false,
+        "memory_warnings": [],
+        "n_warnings": 0,
+        "won": true,
+        "profit_units": 0.5848
+      },
+      {
+        "player": "Rashid Shaheed",
+        "team": "SEA",
+        "game": "DEN_SEA",
+        "matchup": "DEN_SEA",
+        "market": "receptions",
+        "side": "UNDER",
+        "line": 2.5,
+        "odds": -195.0,
+        "actual": 5.0,
+        "mu_adj": 1.9,
+        "p_pick": 0.6685,
+        "p_pure_side": 0.6685,
+        "mkt_p_pick": 0.636,
+        "pure_edge": 0.0325,
+        "unanimous_4": true,
+        "unanimous": true,
+        "n_catalysts": 6,
+        "weighted_catalyst_score": 6.5557,
+        "weighted_cat_bk33": 6.5557,
+        "conformal_margin_z": 0.322,
+        "conformal_z_bk33": 0.322,
+        "role_shock_detected": false,
+        "is_role_shock": false,
+        "role_shock_quarantine": false,
+        "memory_warnings": [],
+        "n_warnings": 0,
+        "won": false,
+        "profit_units": -1.0
+      },
+      {
+        "player": "Dalton Schultz",
+        "team": "HOU",
+        "game": "HOU_JAX",
+        "matchup": "HOU_JAX",
+        "market": "receptions",
+        "side": "UNDER",
+        "line": 4.5,
+        "odds": -148.0,
+        "actual": 4.0,
+        "mu_adj": 3.72,
+        "p_pick": 0.6758,
+        "p_pure_side": 0.6758,
+        "mkt_p_pick": 0.5689,
+        "pure_edge": 0.1069,
+        "unanimous_4": true,
+        "unanimous": true,
+        "n_catalysts": 6,
+        "weighted_catalyst_score": 6.4751,
+        "weighted_cat_bk33": 6.4751,
+        "conformal_margin_z": 0.2511,
+        "conformal_z_bk33": 0.2511,
+        "role_shock_detected": false,
+        "is_role_shock": false,
+        "role_shock_quarantine": false,
+        "memory_warnings": [],
+        "n_warnings": 0,
+        "won": true,
+        "profit_units": 0.6757
+      },
+      {
+        "player": "MarShawn Lloyd",
+        "team": "GB",
+        "game": "DAL_GB",
+        "matchup": "DAL_GB",
+        "market": "receptions",
+        "side": "UNDER",
+        "line": 2.5,
+        "odds": -166.0,
+        "actual": 0.0,
+        "mu_adj": 1.95,
+        "p_pick": 0.6594,
+        "p_pure_side": 0.6594,
+        "mkt_p_pick": 0.5974,
+        "pure_edge": 0.062,
+        "unanimous_4": true,
+        "unanimous": true,
+        "n_catalysts": 6,
+        "weighted_catalyst_score": 6.3863,
+        "weighted_cat_bk33": 6.3863,
+        "conformal_margin_z": 0.2463,
+        "conformal_z_bk33": 0.2463,
+        "role_shock_detected": false,
+        "is_role_shock": false,
+        "role_shock_quarantine": false,
+        "memory_warnings": [],
+        "n_warnings": 0,
+        "won": true,
+        "profit_units": 0.6024
+      },
+      {
+        "player": "Harold Fannin Jr.",
+        "team": "CLE",
+        "game": "BAL_CLE",
+        "matchup": "BAL_CLE",
+        "market": "receptions",
+        "side": "UNDER",
+        "line": 4.5,
+        "odds": -135.0,
+        "actual": 1.0,
+        "mu_adj": 3.98,
+        "p_pick": 0.6299,
+        "p_pure_side": 0.6299,
+        "mkt_p_pick": 0.5459,
+        "pure_edge": 0.084,
+        "unanimous_4": true,
+        "unanimous": true,
+        "n_catalysts": 6,
+        "weighted_catalyst_score": 6.3206,
+        "weighted_cat_bk33": 6.3206,
+        "conformal_margin_z": 0.172,
+        "conformal_z_bk33": 0.172,
+        "role_shock_detected": false,
+        "is_role_shock": false,
+        "role_shock_quarantine": false,
+        "memory_warnings": [],
+        "n_warnings": 0,
+        "won": true,
+        "profit_units": 0.7407
+      },
+      {
+        "player": "Keenan Allen",
+        "team": "IND",
+        "game": "IND_TEN",
+        "matchup": "IND_TEN",
+        "market": "rec_yds",
+        "side": "OVER",
+        "line": 29.5,
+        "odds": -114.0,
+        "actual": 82.0,
+        "mu_adj": 39.23,
+        "p_pick": 0.6215,
+        "p_pure_side": 0.6215,
+        "mkt_p_pick": 0.5046,
+        "pure_edge": 0.1169,
+        "unanimous_4": true,
+        "unanimous": true,
+        "n_catalysts": 6,
+        "weighted_catalyst_score": 5.9931,
+        "weighted_cat_bk33": 5.9931,
+        "conformal_margin_z": 0.3288,
+        "conformal_z_bk33": 0.3288,
+        "role_shock_detected": false,
+        "is_role_shock": false,
+        "role_shock_quarantine": false,
+        "memory_warnings": [],
+        "n_warnings": 0,
+        "won": true,
+        "profit_units": 0.8772
+      }
+    ]
+  },
+  "two_week_real_sportsbook_combined_w6_dk_plus_w11_pinnacle": {
+    "total_graded_real_book_props": 897,
+    "v8_sniper_elite_combined": {
+      "n": 61,
+      "wins": 41,
+      "losses": 20,
+      "hit_rate": 0.6721,
+      "units": 6.59,
+      "roi_pct": 10.8
+    },
+    "bk42_ultra_sniper_combined": {
+      "n": 14,
+      "wins": 13,
+      "losses": 1,
+      "hit_rate": 0.9286,
+      "units": 7.26,
+      "roi_pct": 51.86
+    }
+  },
+  "bk48_pfr_2026_w10_decoded": {
+    "causal_as_of_cutoff": "2026_W10",
+    "total_pages_decoded": 232,
+    "counts": {
+      "standings_teams": 32,
+      "def_vs_rb_teams": 32,
+      "def_vs_te_teams": 32,
+      "def_vs_qb_teams": 32,
+      "def_vs_wr_teams": 32,
+      "team_adv_pass_teams": 32,
+      "rz_receiving_players": 315,
+      "rz_rushing_players": 174
+    },
+    "sample_verified_standings": {
+      "BUF": {
+        "team": "BUF",
+        "team_name": "Buffalo Bills",
+        "conference": "AFC",
+        "w": 8,
+        "l": 1,
+        "t": 0,
+        "win_pct": 0.889,
+        "pf": 287,
+        "pa": 199,
+        "pd": 88,
+        "mov": 9.8,
+        "sos": -0.4,
+        "srs": 9.4,
+        "osrs": 9.4,
+        "dsrs": -0.1
+      },
+      "SF": {
+        "team": "SF",
+        "team_name": "San Francisco 49ers",
+        "conference": "NFC",
+        "w": 8,
+        "l": 1,
+        "t": 0,
+        "win_pct": 0.889,
+        "pf": 281,
+        "pa": 196,
+        "pd": 85,
+        "mov": 9.4,
+        "sos": -1.8,
+        "srs": 7.7,
+        "osrs": 7.3,
+        "dsrs": 0.4
+      },
+      "DET": {
+        "team": "DET",
+        "team_name": "Detroit Lions",
+        "conference": "NFC",
+        "w": 7,
+        "l": 2,
+        "t": 0,
+        "win_pct": 0.778,
+        "pf": 257,
+        "pa": 199,
+        "pd": 58,
+        "mov": 6.4,
+        "sos": -0.6,
+        "srs": 5.8,
+        "osrs": 5.4,
+        "dsrs": 0.5
+      }
+    },
+    "softest_te_defenses_dk_pg": [
+      [
+        "DET",
+        23.2
+      ],
+      [
+        "WAS",
+        20.5
+      ],
+      [
+        "DEN",
+        19.7
+      ],
+      [
+        "ARI",
+        16.8
+      ],
+      [
+        "MIA",
+        16.5
+      ]
+    ],
+    "toughest_qb_defenses_dk_pg": [
+      [
+        "MIN",
+        10.3
+      ],
+      [
+        "SEA",
+        11.7
+      ],
+      [
+        "KC",
+        13.7
+      ],
+      [
+        "TB",
+        14.0
+      ],
+      [
+        "JAX",
+        15.3
+      ]
+    ]
+  },
+  "bk49_osf_real_2026_pbp": {
+    "pbp_rows_analyzed": 24663,
+    "osf_art4_student_t_epa": {
+      "teams_rated": 32,
+      "downweighted_fluke_team_games": 31,
+      "min_robust_weight": 0.2069,
+      "top5_net_ability": [
+        [
+          "JAX",
+          0.16178
+        ],
+        [
+          "MIN",
+          0.11203
+        ],
+        [
+          "CIN",
+          0.10686
+        ],
+        [
+          "SF",
+          0.08451
+        ],
+        [
+          "CHI",
+          0.08036
+        ]
+      ]
+    },
+    "osf_art11_random_slope_hfa": {
+      "league_hfa_2026_w1_10": -0.527,
+      "n_teams": 32
+    },
+    "osf_art10_penalty_epa": {
+      "n_plays": 24663,
+      "raw_epa_per_play": -0.00884,
+      "clean_signal_epa_per_play": -0.01934,
+      "stable_presnap_epa_total": -202.7368,
+      "noisy_ref_epa_stripped_total": 258.9601,
+      "stable_penalty_count": 859,
+      "noisy_penalty_count": 1312
+    },
+    "osf_art2_qb_volatility": {
+      "qbs_evaluated": 33,
+      "highest_voloe_regression_risk": [
+        {
+          "n_dropbacks": 277,
+          "mean_epa": 0.2737,
+          "modified_gini": 0.1463,
+          "expected_gini": 0.4642,
+          "voloe": -0.3179,
+          "regression_risk_epa": 0.0,
+          "tail_scale_multiplier": 0.88,
+          "volatility_tier": "LOW_VOLATILITY_STABLE_FLOOR",
+          "qb": "B.Purdy"
+        },
+        {
+          "n_dropbacks": 272,
+          "mean_epa": 0.2797,
+          "modified_gini": 0.136,
+          "expected_gini": 0.4621,
+          "voloe": -0.3261,
+          "regression_risk_epa": 0.0,
+          "tail_scale_multiplier": 0.88,
+          "volatility_tier": "LOW_VOLATILITY_STABLE_FLOOR",
+          "qb": "T.Lawrence"
+        },
+        {
+          "n_dropbacks": 279,
+          "mean_epa": 0.1544,
+          "modified_gini": 0.158,
+          "expected_gini": 0.506,
+          "voloe": -0.348,
+          "regression_risk_epa": 0.0,
+          "tail_scale_multiplier": 0.88,
+          "volatility_tier": "LOW_VOLATILITY_STABLE_FLOOR",
+          "qb": "J.Allen"
+        }
+      ],
+      "lowest_voloe_stable_floor": [
+        {
+          "n_dropbacks": 285,
+          "mean_epa": -0.2112,
+          "modified_gini": 0.1209,
+          "expected_gini": 0.6339,
+          "voloe": -0.513,
+          "regression_risk_epa": 0.0,
+          "tail_scale_multiplier": 0.88,
+          "volatility_tier": "LOW_VOLATILITY_STABLE_FLOOR",
+          "qb": "J.Herbert"
+        },
+        {
+          "n_dropbacks": 160,
+          "mean_epa": -0.2293,
+          "modified_gini": 0.09,
+          "expected_gini": 0.6402,
+          "voloe": -0.5503,
+          "regression_risk_epa": 0.0,
+          "tail_scale_multiplier": 0.88,
+          "volatility_tier": "LOW_VOLATILITY_STABLE_FLOOR",
+          "qb": "B.Mayfield"
+        },
+        {
+          "n_dropbacks": 348,
+          "mean_epa": -0.1851,
+          "modified_gini": 0.0667,
+          "expected_gini": 0.6248,
+          "voloe": -0.5581,
+          "regression_risk_epa": 0.0,
+          "tail_scale_multiplier": 0.88,
+          "volatility_tier": "LOW_VOLATILITY_STABLE_FLOOR",
+          "qb": "D.Jones"
+        }
+      ]
+    },
+    "osf_art3_wr1_split_defense": {
+      "defenses_evaluated": 32,
+      "top3_wr1_lockdown": [
+        {
+          "shrunk_wr1_epa_allowed": 0.0782,
+          "non_wr1_epa_allowed": 0.1538,
+          "wr1_minus_other_split": -0.0756,
+          "coverage_archetype": "BALANCED_PERIMETER_COVERAGE",
+          "wr1_proj_mult": 0.9716,
+          "wr2_te_proj_mult": 1.0,
+          "defteam": "BUF"
+        },
+        {
+          "shrunk_wr1_epa_allowed": 0.1303,
+          "non_wr1_epa_allowed": 0.1762,
+          "wr1_minus_other_split": -0.0459,
+          "coverage_archetype": "BALANCED_PERIMETER_COVERAGE",
+          "wr1_proj_mult": 0.9821,
+          "wr2_te_proj_mult": 1.0,
+          "defteam": "PIT"
+        },
+        {
+          "shrunk_wr1_epa_allowed": 0.2794,
+          "non_wr1_epa_allowed": 0.324,
+          "wr1_minus_other_split": -0.0446,
+          "coverage_archetype": "BALANCED_PERIMETER_COVERAGE",
+          "wr1_proj_mult": 1.0119,
+          "wr2_te_proj_mult": 1.0,
+          "defteam": "TEN"
+        }
+      ],
+      "top3_wr1_funnel": [
+        {
+          "shrunk_wr1_epa_allowed": 0.3821,
+          "non_wr1_epa_allowed": 0.0961,
+          "wr1_minus_other_split": 0.286,
+          "coverage_archetype": "WR1_FUNNEL_DEFENSE",
+          "wr1_proj_mult": 1.0567,
+          "wr2_te_proj_mult": 0.9571,
+          "defteam": "BAL"
+        },
+        {
+          "shrunk_wr1_epa_allowed": 0.2524,
+          "non_wr1_epa_allowed": -0.0409,
+          "wr1_minus_other_split": 0.2933,
+          "coverage_archetype": "BALANCED_PERIMETER_COVERAGE",
+          "wr1_proj_mult": 1.0065,
+          "wr2_te_proj_mult": 1.0,
+          "defteam": "MIN"
+        },
+        {
+          "shrunk_wr1_epa_allowed": 0.5011,
+          "non_wr1_epa_allowed": 0.1719,
+          "wr1_minus_other_split": 0.3293,
+          "coverage_archetype": "WR1_FUNNEL_DEFENSE",
+          "wr1_proj_mult": 1.0984,
+          "wr2_te_proj_mult": 0.9506,
+          "defteam": "NE"
+        }
+      ]
+    }
+  }
+}
