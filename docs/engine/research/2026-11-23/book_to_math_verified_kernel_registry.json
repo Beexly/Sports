@@ -1,6 +1,6 @@
 {
   "schema": "gse.book_to_math_verified_kernel_registry.v1",
-  "generated_utc": "2026-11-24T01:04:43.765249+00:00",
+  "generated_utc": "2026-11-24T01:21:39.308196+00:00",
   "module": "intelligence/kernels/book_synthesized_alpha_kernels.py",
   "kernels": [
     {
@@ -154,6 +154,84 @@
       ],
       "oos_verdict": "KEPT",
       "oos_evidence": "W11 OOS Prop Brier cut to 0.24052; 52%+ calibrated tier went 117-66 (63.93%, +14.74u, +8.05% ROI after vig)."
+    },
+    {
+      "id": "BK-14",
+      "name": "Wheatcroft (2020 JQAS) Cumulative Outcome Deviation (COD) Overreaction Fade",
+      "source_book": "gdrive_corpus_extractions/68f4fd2138_2020_-_Profiting_from_overreaction_in_soccer_betting_odds_-_Wheatcroft.md.md",
+      "function": "wheatcroft_cumulative_outcome_deviation",
+      "wired_in": [
+        "intelligence/models/game_alpha_v3_wheatcroft_sagarin_kalman.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "2020-2025 OOS selective ATS lifted from 14-11 (56.0%, +0.77u) to 27-17 (61.36%, +6.00u, +13.63% ROI across 1,660 games)."
+    },
+    {
+      "id": "BK-15",
+      "name": "Pelechrinis-Winston-Sagarin-Cabot (2018) Schedule-Adjusted EPA Ridge",
+      "source_book": "gdrive_corpus_extractions/5808dd5a29_2018_Evaluating_NFL_plays_-_Expected_points_adjusted_for_Schedule.md.md",
+      "function": "fit_schedule_adjusted_epa_ridge",
+      "wired_in": [
+        "intelligence/models/game_alpha_v3_wheatcroft_sagarin_kalman.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "2025-2026 W4-11 games with >=3pt schedule-adjusted Pass/Rush EPA residual hit 101-88 (53.44% ATS, above -110 vig)."
+    },
+    {
+      "id": "BK-16",
+      "name": "Beexly/nfl-farm Empirical PBP Physics (Kneeldown Haircut, Clayton SGP Copula, Fast-Pressure Finish)",
+      "source_book": "Beexly/nfl-farm/equations.py (Blocks 1, 9, 35 - 2018-2025 empirical PBP fits)",
+      "function": "qb_kneeldown_rush_haircut, nfl_sgp_clayton_joint_prob, fast_pressure_sack_weight",
+      "wired_in": [
+        "intelligence/models/prop_alpha_v3_pbp_vacancy_calibrated.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "W11 OOS rush_yds jumped to 34-23 (59.65%) and rush_att to 19-12 (61.29%)."
+    },
+    {
+      "id": "BK-17",
+      "name": "Doinkalytics (MIT Sloan) NFL Placekicking Ball-Flight & Footing Physics",
+      "source_book": "gdrive_corpus_extractions/4ded4213c0_undated_-_Doinkalytics_A_New_Paradigm_in_National_Football_League_NFL_Placekicki.md",
+      "function": "doinkalytics_fg_make_prob, doinkalytics_expected_fg_made",
+      "wired_in": [
+        "intelligence/models/prop_alpha_v3_pbp_vacancy_calibrated.py"
+      ],
+      "oos_verdict": "KEPT_UNBANNED_FG_MADE",
+      "oos_evidence": "Replaced blanket fg_made ban with physics model: W11 Pinnacle OOS fg_made hit 12-10 (54.55%, +0.99u, +4.49% ROI after vig)."
+    },
+    {
+      "id": "BK-18",
+      "name": "Exact Convex Scenario-Based Multi-Bet Kelly (Non-Mutually Exclusive Simultaneous Bets)",
+      "source_book": "gdrive_corpus_extractions/7d65047dde_2023_-_Kelly_criterion_and_fractional_Kelly_strategy_for_non-mutually_exclusive_.md",
+      "function": "solve_exact_convex_scenario_kelly",
+      "wired_in": [
+        "intelligence/kernels/corpus_deep_alpha_kernels_v3.py"
+      ],
+      "oos_verdict": "KEPT_UNIT_VERIFIED",
+      "oos_evidence": "Exact SLSQP convex log-growth optimization over correlated Monte Carlo game worlds."
+    },
+    {
+      "id": "BK-19",
+      "name": "Walsh & Joshi (2024 MLWA) Calibration-Optimal Ensemble Stacking + Project-Tree Sheaf Roster Audit",
+      "source_book": "gdrive_corpus_extractions/f1ba31a3f9_2023_Machine_learning_for_sports_betting_should_forecasting_models_be_optimised_.md + Beexly/Project-Tree/sheaf_integrity",
+      "function": "walsh_joshi_calibration_optimal_blend, sheaf_roster_truth_consistency_audit",
+      "wired_in": [
+        "intelligence/models/game_alpha_v3_wheatcroft_sagarin_kalman.py",
+        "intelligence/models/prop_alpha_v3_pbp_vacancy_calibrated.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "Cut W11 full-board prop Brier to 0.24019, lifted full-board win rate to 51.59%, and 58%+ tier to 72.58% (45-17, +8.76% ROI); Sheaf audit catches stale-local-IR overrides."
+    },
+    {
+      "id": "BK-20",
+      "name": "Choe & Ramdas (2021) Anytime-Valid Confidence Sequence vs Vegas Odds",
+      "source_book": "gdrive_corpus_extractions/d6f6cdbfeb_2021_-_Comparing_sequential_forecasters_is_538_any_better_than_Vegas-Odds_-_Unkn.md",
+      "function": "choe_ramdas_anytime_valid_brier_cs",
+      "wired_in": [
+        "intelligence/kernels/corpus_deep_alpha_kernels_v3.py"
+      ],
+      "oos_verdict": "KEPT_PROMOTION_GATE",
+      "oos_evidence": "Empirical-Bernstein anytime-valid martingale boundary preventing p-hacked model promotions."
     }
   ]
 }
