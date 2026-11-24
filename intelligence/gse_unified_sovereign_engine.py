@@ -82,6 +82,16 @@ from intelligence.kernels.interception_smartfootball_taleb_v14 import (
     bk63_taleb_fat_tail_pareto_ceiling,
     bk64_dfs_positional_vorp_and_leverage,
 )
+from intelligence.kernels.drive_150k_vault_alpha_kernels_v15 import (
+    bk65_murphy_bocpd_regime_changepoint,
+    bk66_polyanskiy_kl_info_gain_gate,
+    bk67_bertsekas_rollout_and_voi_stopping,
+    bk68_lattimore_exp3_klucb_allocator,
+    bk69_vershynin_mp_spectral_cov_denoise,
+    bk70_boyd_cvar_kelly_portfolio,
+    bk71_pairwise_elo_and_overreaction_fade,
+    bk72_zinb_and_skellam_football_pricing,
+)
 from intelligence.models.four_week_realbook_and_parlay_sniper_v12 import (
     build_and_grade_ultrasniper_parlays,
 )
@@ -99,6 +109,8 @@ PROOF_ARTIFACTS = {
     "pfr_2026_w10": REPO_ROOT / "data" / "engine" / "pfr_2026_w10_decoded_reference.json",
     "phase42_osf10_drive_books": REPO_ROOT / "data" / "engine" / "phase42_osf10_and_drive_books_validation_v13_2026_11_23.json",
     "phase43_interception_taleb": REPO_ROOT / "data" / "engine" / "phase43_interception_smartfootball_taleb_v14_2026_11_23.json",
+    "drive_150k_audit_ledger": REPO_ROOT / "data" / "engine" / "drive_150k_pages_audit_ledger_2026_11_23.json",
+    "phase44_drive_150k_vault": REPO_ROOT / "data" / "engine" / "phase44_drive_150k_vault_validation_v15_2026_11_23.json",
 }
 
 
@@ -115,7 +127,7 @@ class GSESovereignMasterEngine:
             kernels = json.loads(KERNEL_REGISTRY_PATH.read_text(encoding="utf-8")).get("kernels", [])
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V14",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V15",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),

@@ -1,0 +1,174 @@
+{
+  "schema": "gse.phase44_drive_150k_vault_validation_v15.v1",
+  "elapsed_sec": 17.5,
+  "zero_book_shrinkage": true,
+  "drive_150k_vault_audit_summary": {
+    "unique_sha256_pdfs_scanned": 2298,
+    "cumulative_unique_pages_scanned": 151633,
+    "cumulative_text_pages_read": 142371,
+    "cumulative_high_leverage_pages": 13479
+  },
+  "bk65_murphy_bocpd_2026_w10_oos": {
+    "n_2026_w10_wrs_tested": 98,
+    "mae_bocpd_posterior": 25.296,
+    "mae_naive_season_mean": 24.523,
+    "mae_improvement_yds": -0.773,
+    "regime_breaks_detected": 30
+  },
+  "bk66_polyanskiy_kl_info_gain": {
+    "ultra_sniper": {
+      "p_model": 0.76,
+      "p_market": 0.54,
+      "kl_info_gain_bits": 0.14945,
+      "kl_info_gain_nats_kelly_growth": 0.10359,
+      "jeffreys_divergence_bits": 0.31496,
+      "total_variation_edge": 0.22,
+      "bretagnolle_huber_bound": 0.3137,
+      "passes_info_gain_gate": true
+    },
+    "coin_flip": {
+      "p_model": 0.55,
+      "p_market": 0.54,
+      "kl_info_gain_bits": 0.00029,
+      "kl_info_gain_nats_kelly_growth": 0.0002,
+      "jeffreys_divergence_bits": 0.00058,
+      "total_variation_edge": 0.01,
+      "bretagnolle_huber_bound": 0.0142,
+      "passes_info_gain_gate": false
+    }
+  },
+  "bk67_bertsekas_voi_stopping": {
+    "strong_pregame_edge": {
+      "ev_execute_now_pct": 8.5,
+      "ev_rollout_wait_with_option_pct": 5.539,
+      "net_value_of_information_pp": -2.961,
+      "optimal_stopping_action": "EXECUTE_NOW"
+    },
+    "uncertain_injury_wait": {
+      "ev_execute_now_pct": 1.8,
+      "ev_rollout_wait_with_option_pct": 3.742,
+      "net_value_of_information_pp": 1.942,
+      "optimal_stopping_action": "WAIT_FOR_INACTIVES_OR_LIVE_SIGNAL"
+    }
+  },
+  "bk68_lattimore_exp3_real_4wk_allocator": {
+    "valid": true,
+    "n_rounds": 4,
+    "n_arms": 3,
+    "next_round_allocations": {
+      "All_Matched": 0.2574,
+      "V8_Sniper_Elite": 0.3166,
+      "BK42_Ultra_Sniper": 0.426
+    },
+    "cumulative_bandit_return": 0.5774,
+    "cumulative_uniform_return": 0.5679,
+    "lift_vs_uniform": 0.0095,
+    "regret_vs_best_arm_in_hindsight": 0.4899
+  },
+  "bk69_vershynin_mp_dfs_cov_denoise": {
+    "valid": true,
+    "dim_p": 6,
+    "n_samples": 5214,
+    "mp_lambda_plus": 1.069,
+    "n_signal_eigenvectors": 1,
+    "n_noise_eigenvalues_shrunk": 5,
+    "condition_number_before": 4.029,
+    "condition_number_after": 1.877,
+    "frobenius_denoising_delta": 0.4842,
+    "denoised_corr_matrix": [
+      [
+        1.0,
+        0.2099,
+        0.1922,
+        0.1605,
+        -0.0094,
+        0.1126
+      ],
+      [
+        0.2099,
+        1.0,
+        0.1398,
+        0.1167,
+        -0.0069,
+        0.0819
+      ],
+      [
+        0.1922,
+        0.1398,
+        1.0,
+        0.1069,
+        -0.0063,
+        0.075
+      ],
+      [
+        0.1605,
+        0.1167,
+        0.1069,
+        1.0,
+        -0.0052,
+        0.0626
+      ],
+      [
+        -0.0094,
+        -0.0069,
+        -0.0063,
+        -0.0052,
+        1.0,
+        -0.0037
+      ],
+      [
+        0.1126,
+        0.0819,
+        0.075,
+        0.0626,
+        -0.0037,
+        1.0
+      ]
+    ]
+  },
+  "bk70_boyd_cvar_kelly_8bet_card": {
+    "valid": true,
+    "n_bets": 8,
+    "raw_full_kelly_stakes": [
+      0.3122,
+      0.2864,
+      0.3386,
+      0.2654,
+      0.2907,
+      0.37,
+      0.2444,
+      0.3337
+    ],
+    "cvar_constrained_stakes": [
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ],
+    "total_bankroll_at_risk_pct": 16.0,
+    "portfolio_cvar95_loss_pct": 6.02,
+    "cvar_cap_pct": 7.5,
+    "expected_log_growth_pct": 4.054,
+    "expected_arithmetic_roi_pct": 4.251
+  },
+  "bk71_pairwise_elo_and_wheatcroft": {
+    "base_elo_diff": 15.0,
+    "intransitive_style_elo_shift": 5.75,
+    "wheatcroft_overreaction_pts_shift": -3.52,
+    "p_team_a_win": 0.4438,
+    "implied_fair_spread_team_a": 1.57
+  },
+  "bk72_skellam_and_zinb_football": {
+    "skellam_p_home_more_tds": 0.541,
+    "skellam_p_td_tie": 0.1755,
+    "skellam_p_away_more_tds": 0.2835,
+    "zinb_prop_line": 3.5,
+    "zinb_p_over": 0.5025,
+    "zinb_p_under": 0.4975,
+    "zinb_zero_prob": 0.1532
+  }
+}

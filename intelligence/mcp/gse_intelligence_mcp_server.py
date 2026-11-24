@@ -77,6 +77,14 @@ from intelligence.kernels.interception_smartfootball_taleb_v14 import (
     bk63_taleb_fat_tail_pareto_ceiling,
     bk64_dfs_positional_vorp_and_leverage,
 )
+from intelligence.kernels.drive_150k_vault_alpha_kernels_v15 import (
+    bk65_murphy_bocpd_regime_changepoint,
+    bk66_polyanskiy_kl_info_gain_gate,
+    bk67_bertsekas_rollout_and_voi_stopping,
+    bk69_vershynin_mp_spectral_cov_denoise,
+    bk70_boyd_cvar_kelly_portfolio,
+    bk72_zinb_and_skellam_football_pricing,
+)
 from intelligence.ops.mlops_drift_lineage_memory_hub import EpisodicBettingMemory
 from intelligence.ops.official_llm_channel_router import (
     OfficialFreeLLMChannelRouter,
@@ -386,6 +394,36 @@ class GSEIntelligenceMCPServer:
                 },
             },
             {
+                "name": "evaluate_bk65_bk67_bocpd_kl_voi",
+                "description": "Compute BK-65 Murphy BOCPD regime-break detection, BK-66 Polyanskiy-Wu KL information gain, and BK-67 Bertsekas/Kochenderfer EVSI rollout stopping.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "series": {"type": "array", "items": {"type": "number"}},
+                        "p_model": {"type": "number", "default": 0.70},
+                        "p_market": {"type": "number", "default": 0.54},
+                        "current_ev_pct": {"type": "number", "default": 6.0},
+                        "info_signal_sigma_pp": {"type": "number", "default": 4.0},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_bk69_bk72_mp_cvar_skellam",
+                "description": "Compute BK-69 Vershynin Marchenko-Pastur correlation denoising, BK-70 Boyd CVaR-Kelly multi-bet sizing, and BK-72 Skellam/ZINB discrete football pricing.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "win_probs": {"type": "array", "items": {"type": "number"}},
+                        "decimal_odds": {"type": "array", "items": {"type": "number"}},
+                        "max_cvar95_drawdown": {"type": "number", "default": 0.08},
+                        "lambda_home_tds": {"type": "number", "default": 2.6},
+                        "lambda_away_tds": {"type": "number", "default": 2.1},
+                        "prop_nb_mu": {"type": "number", "default": 4.2},
+                        "prop_line": {"type": "number", "default": 3.5},
+                    },
+                },
+            },
+            {
                 "name": "critique_with_mem0_memory",
                 "description": "Audit a prop candidate against Mem0/Letta episodic betting lessons (MEM-01..MEM-09).",
                 "inputSchema": {
@@ -640,6 +678,51 @@ class GSEIntelligenceMCPServer:
                 proj_ownership_pct=float(arguments.get("proj_ownership_pct", 12.0)),
             )
             res = {"bk63_taleb_fat_tail": ft, "bk64_vorp_leverage": vorp}
+        elif name == "evaluate_bk65_bk67_bocpd_kl_voi":
+            cp = (
+                bk65_murphy_bocpd_regime_changepoint(
+                    series=arguments["series"],
+                    hazard_rate=float(arguments.get("hazard_rate", 0.08)),
+                )
+                if arguments.get("series")
+                else None
+            )
+            kl = bk66_polyanskiy_kl_info_gain_gate(
+                p_model=float(arguments.get("p_model", 0.70)),
+                p_market=float(arguments.get("p_market", 0.54)),
+                min_kl_bits=float(arguments.get("min_kl_bits", 0.008)),
+            )
+            voi = bk67_bertsekas_rollout_and_voi_stopping(
+                current_ev_pct=float(arguments.get("current_ev_pct", 6.0)),
+                info_signal_sigma_pp=float(arguments.get("info_signal_sigma_pp", 4.0)),
+                line_decay_if_wait_pp=float(arguments.get("line_decay_if_wait_pp", 1.5)),
+            )
+            res = {"bk65_bocpd": cp, "bk66_kl_info_gain": kl, "bk67_voi_stopping": voi}
+        elif name == "evaluate_bk69_bk72_mp_cvar_skellam":
+            mp = (
+                bk69_vershynin_mp_spectral_cov_denoise(
+                    corr_matrix=arguments["corr_matrix"],
+                    n_samples=int(arguments.get("n_samples", 500)),
+                )
+                if arguments.get("corr_matrix")
+                else None
+            )
+            cvar = (
+                bk70_boyd_cvar_kelly_portfolio(
+                    win_probs=arguments["win_probs"],
+                    decimal_odds=arguments["decimal_odds"],
+                    max_cvar95_drawdown=float(arguments.get("max_cvar95_drawdown", 0.08)),
+                )
+                if arguments.get("win_probs") and arguments.get("decimal_odds")
+                else None
+            )
+            skellam = bk72_zinb_and_skellam_football_pricing(
+                lambda_home_tds=float(arguments.get("lambda_home_tds", 2.6)),
+                lambda_away_tds=float(arguments.get("lambda_away_tds", 2.1)),
+                prop_nb_mu=float(arguments.get("prop_nb_mu", 4.2)),
+                prop_line=float(arguments.get("prop_line", 3.5)),
+            )
+            res = {"bk69_mp_denoise": mp, "bk70_cvar_kelly": cvar, "bk72_skellam_zinb": skellam}
         elif name == "critique_with_mem0_memory":
             res = self.memory.critique_prop_candidate(dict(arguments.get("candidate", {})))
         elif name == "check_llm_router_health":

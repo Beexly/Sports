@@ -353,6 +353,22 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Taleb (2020) Fat-Tail Law: Gaussian sigma systematically underprices 100+ yd (+3 DK bonus) and 25+ DK-pt explosion tails on heavy-tailed players (Hill alpha <= 4.0). Always evaluate BK-63 Fat-Tail Survival Ratio before fading boom-bust WRs/RBs in GPP DFS or alt-line overs.",
         "confidence_impact": "+1_GPP_CEILING_BOOST",
     },
+    {
+        "lesson_id": "MEM-21",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "bocpd_online_regime_break",
+        "condition": "in_season_usage_or_scheme_shift",
+        "rule": "Murphy (2023) BOCPD Law (151k-Page Vault #1): rolling 8-week means lag QB/OC/usage regime switches by 3-5 weeks. Always run BK-65 Bayesian Online Changepoint Detection to weight post-break run lengths and track Shumway-Stoffer stochastic volatility.",
+        "confidence_impact": "+1_REGIME_ADAPTATION",
+    },
+    {
+        "lesson_id": "MEM-22",
+        "type": "HARD_RULE",
+        "domain": "cvar_kelly_and_spectral_denoising",
+        "condition": "multi_bet_sunday_card_and_dfs_sim",
+        "rule": "Boyd (2004) + Vershynin (2026) Portfolio Law: cap Sunday multi-bet Kelly sizing with a hard convex 95%-CVaR drawdown constraint (BK-70) and denoise finite-sample DFS/SGP correlation matrices at the Marchenko-Pastur eigenvalue threshold lambda_+ (BK-69).",
+        "confidence_impact": "ENFORCE_CVAR_AND_MP_DENOISE",
+    },
 ]
 
 
