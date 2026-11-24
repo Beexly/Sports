@@ -3,6 +3,21 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24 (2026-11-24 CT -- Wave AA: GSE-Omega v3.0 Full 1999-2026 State-Space, Graph-Laplacian Resistance, Decomposed QB-EPA, 4-Family Logit GRPO-LOO & Boole-Frechet Foundry)
+
+- **What changed**:
+  - Created `intelligence/features/wave_aa_state_space_graph_laplacian_qb_spine.py` building a strictly causal 1999-2026 spine (`7,548` REG+POST rows) combining FiveThirtyEight MOV Elo (`elo_diff`), Bayesian TrueSkill (`ts_diff`) + MacKay evidence-moderated TrueSkill (`mackay_mod_ts`), 1D Team Kalman Filter (`kalman_margin`), momentum (`mom_diff`), dynamic HFA (`eff_hfa`), Pythagorean differential (`pyth_diff`), causal Graph Laplacian `L = D - W` rating & Graph Effective Resistance (`lap_diff`, `r_eff`), and causal `espn_qbr` decomposed QB EPA/play & QBR (`qb_epa_diff`, `qb_pass_epa_diff`, `qb_rush_epa_diff`, `qb_sack_epa_diff`, `qb_qbr_diff`, `qb_backup_shock_diff`) plus raw `rd_roster_qb_synergy_raw`.
+  - Created `intelligence/models/wave_aa_gse_omega_v3_foundry_engine.py` implementing Student-t (`df=7.0`) discrete key-number NFL score-margin PMF (`GRID_M = -65..+65`) + adaptive BrowseConf 5-node GH quadrature (`browseconf_student_t_key_number_pmf`), 4-family logit-space GRPO-LOO + Acme KL trust-region pooling (`EraAdaptive_L2_StateSpace`, `EraAdaptive_Sparse_ElasticNet`, `Huber_BrowseConf_KeyNumber_PMF`, `Depth2_Histogram_GBDT`), `enforce_boole_frechet_coherence`, Graph-Resistance integer `XX/100` conviction scoring (`compute_graph_precision_conviction`), fail-closed market contamination gate (`FORBIDDEN_MARKET_COLS` -> `ValueError`), `GSEOmegaV3FoundryEngine`, and `run_full_10season_omega_v3_state_space_benchmark`.
+  - Wired `compute_murphy_brier_decomposition` live into `intelligence/models/wave_z_gse_omega_v3_autoresearch_engine.py` (`murphy_rel`, `murphy_res`, `murphy_unc`, `murphy_brier_binned` in `compute_probast_cox_calibration`).
+  - Executed `scripts/ops/run_wave_aa_omega_v3_state_space_foundry.py`: registered `EQ-WAA-001`..`EQ-WAA-006` (`total_equations=10,057`, updated `matrix_sha256`), staged `data/mind_staging/mind_2026_11_24_wave_aa_omega_v3_state_space_graph_laplacian.jsonl`, rebuilt additive LanceDB Mind (`20,260` docs), and synced `wave_s`/`v`/`w`/`x`/`y`/`z` eval JSONs.
+- **What was proven**:
+  - Real local REG+POST line-free benchmark (`oos_2016_2025` `n=2,751`, tuned strictly `<= 2021`): `v2_baseline` Brier `0.21851` (`64.70%`) -> `v3_master` **`0.21804`** (`65.18%`, `v3_ridge=65.39%` / `0.21809`, `DM z=-1.493`, `p_one=0.0678`, `cox_slope=1.092`, `murphy_rel=0.001357`, `murphy_res=0.030026`, `boole_frechet_coherence_rate_pct=100.0%`); blind unseen `2022-2025` (`n=1,136`) Brier `0.21941 -> 0.21862` (`v3_ridge=65.67%` / `0.21853`), Vickers-Elkin DCA positive across `0.55..0.75`, online margin ACI `80%/90%` coverage `0.7997 / 0.9000` (`2016-2025`).
+  - Fail-closed gate blocks `spread_line` with `ValueError`; production forecast emits integer `XX/100` conviction; all Wave K-Z + Wave AA + Stage 5 Gate pytest suites, JS/Python guardrails, `dspy-gse`, `semgrep`, and pure ASCII / zero user-path checks verified green (`0` failures).
+- **What was not**:
+  - `data/nflverse/pbp/`, `lancedb_mind/`, and `brain/mind.jsonl` stay untracked/untouched.
+- **Next role must do**:
+  - Preserve `FORBIDDEN_MARKET_COLS` fail-closed isolation and `matrix_sha256` synchronization across any future additive updates. ---
+
 ## 2026-11-24 (2026-11-24 CT -- Wave Z: GSE-Omega v3.0 Zero-Peek Autoresearch, BrowseConf, GRPO-LOO, PROBAST/DCA, Meta ARE RFID & RSPL/SEPL Governance)
 
 - **What changed**:

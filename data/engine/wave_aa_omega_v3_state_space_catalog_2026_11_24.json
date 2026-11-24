@@ -1,0 +1,61 @@
+{
+  "wave": "Wave_AA",
+  "date": "2026-11-24",
+  "rspl_lineage_trace": [
+    {
+      "step_id": 0,
+      "commit_hash": "216408b",
+      "parent_hash": "root",
+      "val_brier": 0.217872,
+      "delta_brier_bps": 0.0,
+      "status": "COMMITTED",
+      "description": "v2.0 15-feature state-space spine"
+    },
+    {
+      "step_id": 1,
+      "commit_hash": "dee25dd",
+      "parent_hash": "216408b",
+      "val_brier": 0.218101,
+      "delta_brier_bps": 2.29,
+      "status": "COMMITTED",
+      "description": "Pruned eff_hfa, qb_backup_shock_diff, pyth_diff -> 12 core features"
+    },
+    {
+      "step_id": 2,
+      "commit_hash": "7f2267b",
+      "parent_hash": "dee25dd",
+      "val_brier": 0.217784,
+      "delta_brier_bps": -0.88,
+      "status": "SPLICED",
+      "description": "Agent-R sibling splice (AgentR_Splice_Synergy_L2_95)"
+    }
+  ],
+  "terminal_rspl_commit": "7f2267b",
+  "selected_base_12_features": [
+    "elo_diff",
+    "ts_diff",
+    "kalman_margin",
+    "mom_diff",
+    "lap_diff",
+    "r_eff",
+    "mackay_mod_ts",
+    "qb_epa_diff",
+    "qb_pass_epa_diff",
+    "qb_rush_epa_diff",
+    "qb_sack_epa_diff",
+    "qb_qbr_diff"
+  ],
+  "use_orthogonal_synergy": true,
+  "frozen_base_l2": 95.0,
+  "terminal_grpo_acme_weights": {
+    "EraAdaptive_L2_StateSpace": 0.36762,
+    "EraAdaptive_Sparse_ElasticNet": 0.38752,
+    "Huber_BrowseConf_KeyNumber_PMF": 0.18534,
+    "Depth2_Histogram_GBDT": 0.05953
+  },
+  "wired_existing_modules": [
+    "intelligence/models/wave_z_gse_omega_v3_autoresearch_engine.py (compute_murphy_brier_decomposition + murphy_rel/res/unc in compute_probast_cox_calibration)"
+  ],
+  "total_equations_in_matrix": 10057,
+  "matrix_sha256": "33cdfeff1e77b033602cd63cff9ca589f47dd3b28328edbd8a8401658e1d0290"
+}

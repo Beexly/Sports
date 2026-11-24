@@ -1,7 +1,7 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
   "generated_at_utc": "2026-11-23T23:51:35Z",
-  "total_equations": 10051,
+  "total_equations": 10057,
   "citable_verified_count": 2432,
   "computed_count": 5359,
   "inference_quarantined_count": 2172,
@@ -152463,7 +152463,61 @@
       "formula": "alpha_{t+1} = clip(alpha_t + gamma*(alpha* - err_t)); DM_z = d_bar / sqrt(lrv_HAC / N)",
       "source": "Gibbs & Candes (2021) + Diebold & Mariano (1995)",
       "production_allowed": true
+    },
+    {
+      "id": "EQ-WAA-001",
+      "family": "F_WAA_Spectral_Graph_Laplacian",
+      "family_name": "Causal Graph Laplacian Rating & Effective Resistance",
+      "name": "Regularized Inverse Laplacian Rating Differential & Edge Resistance",
+      "formula": "L = D - W + reg*I; lap_diff = (L^{-1}b)_h - (L^{-1}b)_a; R_eff = L^{-1}_hh + L^{-1}_aa - 2*L^{-1}_ha",
+      "source": "GSE-Omega v3.0 Spectral Graph Spine",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAA-002",
+      "family": "F_WAA_MacKay_TrueSkill_Kalman",
+      "family_name": "MacKay Evidence-Moderated Bayesian TrueSkill & Kalman Margin",
+      "name": "Uncertainty-Moderated Skill Gap",
+      "formula": "mackay_ts = (mu_h - mu_a + hfa) / sqrt(1 + (pi/8)*(sig_h^2 + sig_a^2)/beta^2)",
+      "source": "GSE-Omega v3.0 Bayesian State-Space",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAA-003",
+      "family": "F_WAA_StudentT_KeyNumber_BrowseConf",
+      "family_name": "Student-t Key-Number Discrete Score-PMF & BrowseConf Quadrature",
+      "name": "Empirical Key-Number Score PMF with 5-Node Epistemic Integration",
+      "formula": "PMF(m) propto t_7((m - mu_k)/sig) * w_key(m); sum_{k=1}^5 w_k * sum_{m>0} PMF_k(m)",
+      "source": "Alibaba-NLP/DeepResearch BrowseConf + GSE-Omega v3.0",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAA-004",
+      "family": "F_WAA_4Family_Logit_GRPO_KL",
+      "family_name": "4-Family Logit-Space GRPO-LOO + Acme KL Pooling",
+      "name": "Log-Odds Trust-Region Ensemble Pooling",
+      "formula": "p_raw = sigmoid(sum_{m=1}^4 w_m^{KL-GRPO} * logit(p_m))",
+      "source": "google-deepmind/acme + Alibaba-NLP/DeepResearch",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAA-005",
+      "family": "F_WAA_BooleFrechet_GraphConviction",
+      "family_name": "Boole-Frechet Sign Coherence & Graph-Precision XX/100 Conviction",
+      "name": "Coherence Clamp & Graph-Modulated Integer Conviction Score",
+      "formula": "p_coh = clip(p_raw, p_pmf - 0.08, p_pmf + 0.08); conv = clip(round(50 + 95*|p-0.5|/sqrt(1 + 1.35*max(0, R_eff - 0.12))), 50, 99)",
+      "source": "GSE-Omega v3.0 Fail-Closed Coherence Gate",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAA-006",
+      "family": "F_WAA_Murphy_Brier_Decomposition",
+      "family_name": "Murphy (1973) Exact Brier Decomposition",
+      "name": "Reliability minus Resolution plus Uncertainty Identity",
+      "formula": "Brier_binned = sum_k (n_k/N)(p_k - y_k)^2 - sum_k (n_k/N)(y_k - y_bar)^2 + y_bar*(1 - y_bar)",
+      "source": "Murphy (1973) + PROBAST Audit",
+      "production_allowed": true
     }
   ],
-  "matrix_sha256": "03c20be67e1993f1a84312f33038a6adb407b894d0e620386b1d346705786ff9"
+  "matrix_sha256": "33cdfeff1e77b033602cd63cff9ca589f47dd3b28328edbd8a8401658e1d0290"
 }

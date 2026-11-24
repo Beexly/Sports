@@ -256,17 +256,59 @@ def compute_paired_diebold_mariano(
     }
 
 
+def compute_murphy_brier_decomposition(
+    y_true: Sequence[float] | np.ndarray,
+    p_pred: Sequence[float] | np.ndarray,
+    n_bins: int = 10,
+) -> dict[str, float]:
+    """Murphy (1973) exact Brier decomposition: Brier_binned = Reliability - Resolution + Uncertainty."""
+    y = np.asarray(y_true, dtype=np.float64).ravel()
+    p = np.clip(np.asarray(p_pred, dtype=np.float64).ravel(), 0.0, 1.0)
+    n = int(y.size)
+    if n == 0:
+        return {"brier": 0.25, "brier_binned": 0.25, "murphy_rel": 0.0, "murphy_res": 0.0, "murphy_unc": 0.25}
+
+    y_bar = float(np.mean(y))
+    unc = y_bar * (1.0 - y_bar)
+    edges = np.linspace(0.0, 1.0, max(2, int(n_bins)) + 1)
+    rel = 0.0
+    res = 0.0
+    for b_idx in range(len(edges) - 1):
+        lo, hi = edges[b_idx], edges[b_idx + 1]
+        mask = (p >= lo) & (p <= hi) if b_idx == len(edges) - 2 else (p >= lo) & (p < hi)
+        cnt = int(np.sum(mask))
+        if cnt > 0:
+            pk = float(np.mean(p[mask]))
+            yk = float(np.mean(y[mask]))
+            wt = cnt / n
+            rel += wt * ((pk - yk) ** 2)
+            res += wt * ((yk - y_bar) ** 2)
+    brier_raw = float(brier_score_loss(y, p))
+    brier_binned = float(rel - res + unc)
+    return {
+        "brier": round(brier_raw, 6),
+        "brier_binned": round(brier_binned, 6),
+        "murphy_rel": round(float(rel), 6),
+        "murphy_res": round(float(res), 6),
+        "murphy_unc": round(float(unc), 6),
+    }
+
+
 def compute_probast_cox_calibration(
     y_true: Sequence[float] | np.ndarray,
     p_pred: Sequence[float] | np.ndarray,
     n_bins: int = 10,
 ) -> dict[str, float]:
-    """PROBAST / TRIPOD Cox logistic recalibration slope, intercept, CITL, ECE, Brier & Log-Loss."""
+    """PROBAST / TRIPOD Cox logistic recalibration slope, intercept, CITL, ECE, Murphy REL/RES/UNC, Brier & Log-Loss."""
     y = np.asarray(y_true, dtype=np.float64).ravel()
     p = np.clip(np.asarray(p_pred, dtype=np.float64).ravel(), 1e-5, 1.0 - 1e-5)
     n = int(y.size)
     if n < 5:
-        return {"n": n, "cox_intercept": 0.0, "cox_slope": 1.0, "citl": 0.0, "ece": 0.0, "brier": 0.25, "log_loss": 0.6931}
+        return {
+            "n": n, "cox_intercept": 0.0, "cox_slope": 1.0, "citl": 0.0,
+            "ece": 0.0, "brier": 0.25, "log_loss": 0.6931,
+            "murphy_rel": 0.0, "murphy_res": 0.0, "murphy_unc": 0.25, "murphy_brier_binned": 0.25,
+        }
 
     logits = np.log(p / (1.0 - p))
 
@@ -308,6 +350,7 @@ def compute_probast_cox_calibration(
 
     brier = float(brier_score_loss(y, p))
     ll = float(log_loss(y, p, labels=[0.0, 1.0]))
+    murphy = compute_murphy_brier_decomposition(y, p, n_bins=n_bins)
     return {
         "n": int(n),
         "cox_intercept": round(cox_a, 5),
@@ -316,6 +359,10 @@ def compute_probast_cox_calibration(
         "ece": round(float(ece), 5),
         "brier": round(brier, 5),
         "log_loss": round(ll, 5),
+        "murphy_rel": murphy["murphy_rel"],
+        "murphy_res": murphy["murphy_res"],
+        "murphy_unc": murphy["murphy_unc"],
+        "murphy_brier_binned": murphy["brier_binned"],
     }
 
 
@@ -876,6 +923,7 @@ __all__ = [
     "browseconf_5node_gh_score_pmf_win_prob",
     "compute_grpo_loo_kl_ensemble_weights",
     "compute_paired_diebold_mariano",
+    "compute_murphy_brier_decomposition",
     "compute_probast_cox_calibration",
     "compute_vickers_elkin_dca",
     "fit_predict_weighted_irls_huber",
