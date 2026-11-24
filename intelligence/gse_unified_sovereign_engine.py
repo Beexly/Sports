@@ -1,21 +1,21 @@
 """
-Galaxy Sports Edge (GSE) Unified Sovereign Master Orchestrator (V25).
+Galaxy Sports Edge (GSE) Unified Sovereign Master Orchestrator (V35).
 
-Single unified production spine wiring ALL 5 intelligence surfaces and ALL 148
-verified book/paper/dataset mathematical kernels (BK-01..BK-148) under Garrett's
+Single unified production spine wiring ALL 5 intelligence surfaces and ALL 210
+verified book/paper/dataset/sweep/alphaXiv mathematical kernels (BK-01..BK-210) under Garrett's
 non-negotiable doctrines:
   - 0.0% sportsbook probability shrinkage on Track 1 (pure fundamentals + orthogonal catalysts)
-  - Strictly causal walk-forward proof only (ZERO future leakage, bitemporal trade/TNF/N-ACI checks)
-  - 80%+ precision standard via ruthless PASS-first discipline & Venn-ABERS / N-ACI lower bounds
+  - Strictly causal walk-forward proof only (ZERO future leakage, bitemporal trade/TNF/N-ACI/SPCI/ABOL-ACI checks)
+  - 80%+ precision standard via ruthless PASS-first discipline & Venn-ABERS / N-ACI / SPCI / Credal lower bounds
   - Zero blanket market bans (every market priced with real physics/models)
   - Fail-closed 10-Gate DraftKings DFS release lock + $50,000-capped HiGHS MILP 200-pt portfolio
 
 Surfaces exposed:
-  1. Pregame Player Props       (`BK-01..35`, `BK-40..52`, `BK-107..110`, `BK-139..143`)
-  2. NFL Game Sides/Totals/ML   (`BK-08..09`, `BK-93..106`, `BK-121..138`, `BK-147..148`)
-  3. Live In-Game Bayesian Arb  (`BK-36..38`, `MEM-11..13`)
-  4. Correlated Parlays & SGPs  (`BK-38`, `BK-54`, `BK-114`, `BK-145` 5-Regime R-Vine Copula)
-  5. 200+ Pt DraftKings DFS     (`BK-47`, `BK-53`, `BK-112..113`, `BK-146` $50,000 MILP + ROV_FLEX)
+  1. Pregame Player Props       (`BK-01..35`, `BK-40..52`, `BK-107..110`, `BK-139..143`, `BK-165..170`)
+  2. NFL Game Sides/Totals/ML   (`BK-08..09`, `BK-93..106`, `BK-121..138`, `BK-147..164`, `BK-179..210`)
+  3. Live In-Game Bayesian Arb  (`BK-36..38`, `BK-189..192`, `MEM-11..13`)
+  4. Correlated Parlays & SGPs  (`BK-38`, `BK-54`, `BK-114`, `BK-145` 5-Regime R-Vine Copula, `BK-205` Polytope)
+  5. 200+ Pt DraftKings DFS     (`BK-47`, `BK-53`, `BK-112..113`, `BK-146`, `BK-171..174` Conditional Late-Swap)
 """
 
 from __future__ import annotations
@@ -170,6 +170,21 @@ PROOF_ARTIFACTS = {
     "phase57_rqmc_naci_props_v24": REPO_ROOT / "data" / "engine" / "phase57_rqmc_tilting_naci_props_v24_2026_11_24.json",
     "phase58_market_rvine_dro_dfs_v24": REPO_ROOT / "data" / "engine" / "phase58_market_rvine_dro_dfs_v24_2026_11_24.json",
     "phase59_v25_pareto_ville_scoreboard": REPO_ROOT / "data" / "engine" / "phase59_v25_pareto_ville_master_scoreboard_2026_11_24.json",
+    "phase61_motif_14286_bundle_v26": REPO_ROOT / "data" / "engine" / "motif_14286_sweep_and_19csv_verified_bundle_2026_11_24.json",
+    "phase62_pressure_nickel_mof_luck_v26": REPO_ROOT / "data" / "engine" / "phase62_pressure_nickel_mof_luck_v26_2026_11_24.json",
+    "phase63_bivariate_poisson_kicker_spci_v27": REPO_ROOT / "data" / "engine" / "phase63_bivariate_poisson_kicker_spci_v27_2026_11_24.json",
+    "phase64_ybc_mtf_dirichlet_props_v28": REPO_ROOT / "data" / "engine" / "phase64_ybc_mtf_noscreen_dirichlet_props_v28_2026_11_24.json",
+    "phase65_ownership_lateswap_evstrike_v29": REPO_ROOT / "data" / "engine" / "phase65_ownership_lateswap_evstrike_v29_2026_11_24.json",
+    "phase66_motif_6item_falsifier_lab": REPO_ROOT / "data" / "engine" / "phase66_motif_6item_falsifier_verdicts_2026_11_24.json",
+    "phase67_v30_pareto_spci_scoreboard": REPO_ROOT / "data" / "engine" / "phase67_v30_pareto_spci_master_scoreboard_2026_11_24.json",
+    "phase69_alphaxiv26_cloudflare_guard": REPO_ROOT / "data" / "engine" / "phase69_alphaxiv26_and_cloudflare_guard_2026_11_24.json",
+    "phase71_trench_bt_hmm_playcall_v32": REPO_ROOT / "data" / "engine" / "phase70_71_trench_bt_hmm_playcall_v32_2026_11_24.json",
+    "phase72_glicko2_commensurate_sdr_v33": REPO_ROOT / "data" / "engine" / "phase72_glicko2_commensurate_sdr_laplacian_v33_2026_11_24.json",
+    "phase73_aggregation_credal_abol_v34": REPO_ROOT / "data" / "engine" / "phase73_aggregation_credal_polytope_abol_v34_2026_11_24.json",
+    "phase75_v35_credal_blackwell_scoreboard": REPO_ROOT / "data" / "engine" / "phase75_v35_credal_blackwell_master_scoreboard_2026_11_24.json",
+    "phase77_alphaxiv_mcp_v1_manifest": REPO_ROOT / "data" / "engine" / "phase77_alphaxiv_mcp_v1_manifest_2026_11_24.json",
+    "phase77_alphaxiv_live_doc_manifest": REPO_ROOT / "docs" / "arxiv-program" / "research" / "2026-11-24" / "alphaxiv_mcp_v1_live_private_and_discovery_manifest.json",
+    "phase78_v36_live_alphaxiv_scoreboard": REPO_ROOT / "data" / "engine" / "phase78_v36_live_alphaxiv_discovery_retraining_2026_11_24.json",
 }
 
 
@@ -188,7 +203,7 @@ class GSESovereignMasterEngine:
             kernels = json.loads(KERNEL_REGISTRY_PATH.read_text(encoding="utf-8")).get("kernels", [])
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V25",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V36",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),

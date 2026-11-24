@@ -28,7 +28,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="GSE Continuous Omni-Intelligence Trainer CLI")
     ap.add_argument(
         "--action",
-        choices=["status", "audit-sheaf", "omega-v4-selftest", "pareto-scoreboard"],
+        choices=["status", "audit-sheaf", "omega-v4-selftest", "pareto-scoreboard", "motif-falsifier-lab"],
         default="status",
     )
     ap.add_argument("--output", type=Path, required=True, help="Destination JSON file path")
@@ -59,9 +59,15 @@ def main() -> None:
 
         bundle = json.loads(STANDALONE_V4_BUNDLE_JSON.read_text(encoding="utf-8"))
         payload = run_self_test(bundle)
+    elif args.action == "motif-falsifier-lab":
+        p66 = REPO_ROOT / "data" / "engine" / "phase66_motif_6item_falsifier_verdicts_2026_11_24.json"
+        payload = json.loads(p66.read_text(encoding="utf-8"))
     else:
+        p75 = REPO_ROOT / "data" / "engine" / "phase75_v35_credal_blackwell_master_scoreboard_2026_11_24.json"
+        p67 = REPO_ROOT / "data" / "engine" / "phase67_v30_pareto_spci_master_scoreboard_2026_11_24.json"
         p59 = REPO_ROOT / "data" / "engine" / "phase59_v25_pareto_ville_master_scoreboard_2026_11_24.json"
-        payload = json.loads(p59.read_text(encoding="utf-8"))
+        target = p75 if p75.exists() else (p67 if p67.exists() else p59)
+        payload = json.loads(target.read_text(encoding="utf-8"))
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, indent=2), encoding="utf-8")

@@ -1,32 +1,44 @@
 ---
 name: gse-continuous-omni-intelligence-trainer
-description: Execute the GSE Sovereign V21-V25 continuous multi-generation intelligence ingestion, Sheaf Cohomology multi-source reconciliation, GSE-Omega v4.0 Switching-LDS + 45-tree JSON GBDT, K01-K25 physical/biomechanical/rulebook/RQMC/N-ACI retraining, and pymoo NSGA-III + Ville martingale promotion loop. Use when adding new datasets or equations, auditing bitemporal leaks, retraining game/prop/DFS models, or generating zero-bookmaker weekly NFL dossiers.
+description: Execute the GSE Sovereign V21-V36 continuous multi-generation intelligence ingestion (Motif 14,286-corpus + 19 analytics CSVs + 33 alphaXiv arXiv/MCP papers + stateless alphaXiv Streamable HTTP MCP v1 client), Sheaf Cohomology multi-source reconciliation, GSE-Omega v4.0 Switching-LDS + 45-tree JSON GBDT, K01-K25 + BK-149..BK-220 physical/trench/kicker/SPCI/Glicko-2/SDR/Credal/ABOL-ACI/Ghosts/TMLE/SnapTiming retraining, and pymoo NSGA-III + Ville martingale promotion loop. Use when adding new datasets or equations, querying https://api.alphaxiv.org/mcp/v1, auditing bitemporal leaks, retraining game/prop/DFS models, or generating zero-bookmaker weekly NFL dossiers.
 ---
 
-# GSE Continuous Omni-Intelligence Trainer (`V21 -> V25`)
+# GSE Continuous Omni-Intelligence Trainer (`V21 -> V36`)
 
-Distilled operational workflow for continuous multi-generation NFL game, player prop, Same-Game Parlay, and DraftKings 200-pt DFS retraining under strict zero-bookmaker Track-1 isolation (`0.0%` market contamination) and `13/13` institutional anti-pattern guards (`AP-01..AP-13`).
+Distilled operational workflow for continuous multi-generation NFL game, player prop, kicker, streaming DST, Same-Game Parlay, and DraftKings 200-pt DFS retraining under strict zero-bookmaker Track-1 isolation (`0.0%` market contamination), stateless `https://api.alphaxiv.org/mcp/v1` (`2025-11-25`) quota/IP governance, and `13/13` institutional anti-pattern guards (`AP-01..AP-13`).
+
+## Headless alphaXiv Streamable HTTP MCP v1 Registration (Zero Secrets in Repo)
+
+```bash
+export ALPHAXIV_API_KEY="<set-in-env-only>"
+codex mcp add alphaxiv --url https://api.alphaxiv.org/mcp/v1 --bearer-token-env-var ALPHAXIV_API_KEY
+claude mcp add --transport http alphaxiv https://api.alphaxiv.org/mcp/v1 --header "Authorization: Bearer $ALPHAXIV_API_KEY"
+```
 
 ## Quick CLI Execution
 
-Run bundled actions via `scripts/omni_trainer_cli.py` using `/home/antigravity/.venvs/gse-intel/bin/python` and write structured JSON outputs directly to a file (`--output`) to preserve context budget:
+Run bundled actions via `scripts/omni_trainer_cli.py` using `python3` and write structured JSON outputs directly to a file (`--output`) to preserve context budget:
 
 ```bash
-# 1. Verify Sovereign V25 readiness, 148 kernels, 32 MCP tools, 35 Mem0 rules & Neon sleep-window safety
-/home/antigravity/.venvs/gse-intel/bin/python .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
-  --action status --output /tmp/gse_v25_status.json
+# 1. Verify Sovereign V35 readiness, 210 kernels, 40 MCP tools, 45 Mem0 rules & Neon sleep-window safety
+python3 .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
+  --action status --output /tmp/gse_v35_status.json
 
 # 2. Run Phase 53 60-table bitemporal leak audit & Sheaf Cohomology consistency check
-/home/antigravity/.venvs/gse-intel/bin/python .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
+python3 .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
   --action audit-sheaf --output /tmp/gse_sheaf_audit.json
 
 # 3. Run standalone GSE-Omega v4.0 45-tree JSON parity (< 1e-12) & Boole-Frechet self-test
-/home/antigravity/.venvs/gse-intel/bin/python .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
+python3 .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
   --action omega-v4-selftest --output /tmp/gse_omega_v4_selftest.json
 
-# 4. Query V25 pymoo NSGA-III Pareto + Holm-Bonferroni + Ville aGRAPA martingale scoreboard
-/home/antigravity/.venvs/gse-intel/bin/python .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
-  --action pareto-scoreboard --output /tmp/gse_v25_scoreboard.json
+# 4. Query V30 6-pillar pymoo NSGA-III + SPCI + Ville aGRAPA martingale scoreboard
+python3 .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
+  --action pareto-scoreboard --output /tmp/gse_v30_scoreboard.json
+
+# 5. Query Motif 6-Item X Synthesis Falsification Lab & Week 12 Streaming DST Rankings
+python3 .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
+  --action motif-falsifier-lab --output /tmp/gse_motif_falsifier.json
 ```
 
 ## Mandatory 6-Stage Workflow

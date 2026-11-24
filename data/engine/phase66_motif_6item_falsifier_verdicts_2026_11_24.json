@@ -1,0 +1,575 @@
+{
+  "schema": "PHASE66_MOTIF_6ITEM_SYNTHESIS_FALSIFIER_VERDICTS",
+  "phase": 66,
+  "kernels": [
+    "BK-175",
+    "BK-176",
+    "BK-177",
+    "BK-178"
+  ],
+  "n_studies": 6,
+  "studies": [
+    {
+      "study_id": "STUDY_1_EVANS_JSN_HIGGINS_RECEIVER_EXTREMUM_3WAY",
+      "kernel_id": "BK-175",
+      "verdict": "SURVIVOR",
+      "sample_size": 103,
+      "top_board_positions": [
+        "RB",
+        "TE",
+        "WR"
+      ],
+      "empirical_findings": {
+        "top5_hapm_2026": [
+          {
+            "player_name": "Jaxon Smith-Njigba",
+            "team": "SEA",
+            "position": "WR",
+            "targets": 109,
+            "raw_epa_per_target": 0.5819142540670301,
+            "hapm_epa_per_target": 0.3224563885223739
+          },
+          {
+            "player_name": "Mike Evans",
+            "team": "SF",
+            "position": "WR",
+            "targets": 39,
+            "raw_epa_per_target": 0.8952415335722026,
+            "hapm_epa_per_target": 0.2989558047498036
+          },
+          {
+            "player_name": "Tee Higgins",
+            "team": "CIN",
+            "position": "WR",
+            "targets": 73,
+            "raw_epa_per_target": 0.7077163445637356,
+            "hapm_epa_per_target": 0.27745284498705935
+          },
+          {
+            "player_name": "Ja'Marr Chase",
+            "team": "CIN",
+            "position": "WR",
+            "targets": 87,
+            "raw_epa_per_target": 0.5502595977880983,
+            "hapm_epa_per_target": 0.18622139893580703
+          },
+          {
+            "player_name": "Christian Watson",
+            "team": "GB",
+            "position": "WR",
+            "targets": 79,
+            "raw_epa_per_target": 0.49703346598510684,
+            "hapm_epa_per_target": 0.17662973276992772
+          }
+        ],
+        "top3_yardage_market_share_2026": [
+          {
+            "player_name": "Jaxon Smith-Njigba",
+            "team": "SEA",
+            "receiving_yards": 1207.0,
+            "team_rec_yds": 2329.0,
+            "yardage_market_share_pct": 51.824817518248175
+          },
+          {
+            "player_name": "Drake London",
+            "team": "ATL",
+            "receiving_yards": 801.0,
+            "team_rec_yds": 2052.0,
+            "yardage_market_share_pct": 39.03508771929825
+          },
+          {
+            "player_name": "CeeDee Lamb",
+            "team": "DAL",
+            "receiving_yards": 976.0,
+            "team_rec_yds": 2724.0,
+            "yardage_market_share_pct": 35.82966226138032
+          }
+        ],
+        "qb_trick_plays_excluded": true
+      }
+    },
+    {
+      "study_id": "STUDY_2_CHICAGO_DEFENSE_WK8_BLITZ_SUBSTITUTION_CONVERGENCE",
+      "kernel_id": "BK-176",
+      "verdict": "SURVIVOR",
+      "sample_size": 9,
+      "empirical_findings": {
+        "chi_wks_1_7_ed_pass_epa_allowed": 0.1708,
+        "chi_wks_8_plus_ed_pass_epa_allowed": -0.2276,
+        "chi_wks_1_7_blitz_rate": 0.2007,
+        "chi_wks_8_plus_blitz_rate": 0.1148,
+        "chi_wks_1_7_sack_rate": 0.0947,
+        "chi_wks_8_plus_sack_rate": 0.095
+      }
+    },
+    {
+      "study_id": "STUDY_3_NFLSIM_NET_LUCKY_WINS_AND_SOS_TURN_CONVERGENCE",
+      "kernel_id": "BK-176",
+      "verdict": "SURVIVOR",
+      "sample_size": 162,
+      "empirical_findings": {
+        "top3_luckiest_teams_2026": [
+          {
+            "team": "DEN",
+            "actual_wins": 8.0,
+            "dtw_wins": 5.45,
+            "net_lucky_wins": 2.55
+          },
+          {
+            "team": "BUF",
+            "actual_wins": 9.0,
+            "dtw_wins": 6.8,
+            "net_lucky_wins": 2.2
+          },
+          {
+            "team": "SF",
+            "actual_wins": 9.0,
+            "dtw_wins": 6.93,
+            "net_lucky_wins": 2.07
+          }
+        ],
+        "top3_unluckiest_teams_2026": [
+          {
+            "team": "TEN",
+            "actual_wins": 1.0,
+            "dtw_wins": 3.12,
+            "net_lucky_wins": -2.12
+          },
+          {
+            "team": "MIA",
+            "actual_wins": 1.0,
+            "dtw_wins": 3.26,
+            "net_lucky_wins": -2.26
+          },
+          {
+            "team": "LAC",
+            "actual_wins": 1.0,
+            "dtw_wins": 3.36,
+            "net_lucky_wins": -2.36
+          }
+        ]
+      }
+    },
+    {
+      "study_id": "STUDY_4_PATTON_COMPLETION_AIR_YAC_AND_QB_PRESSURE_SENSITIVITY",
+      "kernel_id": "BK-177",
+      "verdict": "SURVIVOR",
+      "sample_size": 29,
+      "empirical_findings": {
+        "inhouse_epa_per_completion_top5_2026": [
+          {
+            "player_name": "Trevor Lawrence",
+            "team": "JAX",
+            "completions": 171,
+            "epa_per_completion": 0.46634040857388676,
+            "air_share": 0.6888331242158093
+          },
+          {
+            "player_name": "Brock Purdy",
+            "team": "SF",
+            "completions": 185,
+            "epa_per_completion": 0.45465598955580155,
+            "air_share": 0.6597265382224985
+          },
+          {
+            "player_name": "Joe Burrow",
+            "team": "CIN",
+            "completions": 254,
+            "epa_per_completion": 0.3793483083813367,
+            "air_share": 0.6844273551222192
+          },
+          {
+            "player_name": "Josh Allen",
+            "team": "BUF",
+            "completions": 167,
+            "epa_per_completion": 0.314631364697548,
+            "air_share": 0.6776334776334776
+          },
+          {
+            "player_name": "Jared Goff",
+            "team": "DET",
+            "completions": 205,
+            "epa_per_completion": 0.31370988525551274,
+            "air_share": 0.666373755125952
+          }
+        ],
+        "sumer_blitz_epa_extremes_rows": 10
+      }
+    },
+    {
+      "study_id": "STUDY_5_FANTASYPTS_PRECONTACT_YBC_AND_SEATTLE_2WAY_RUN_DEF",
+      "kernel_id": "BK-177",
+      "verdict": "SURVIVOR",
+      "sample_size": 66,
+      "empirical_findings": {
+        "qualified_2026_rbs_ybc_yac": 34,
+        "top3_yac_per_att_2026": [
+          {
+            "pfr_player_name": "Bucky Irving",
+            "team": "TB",
+            "carries": 167.0,
+            "ybc_per_att": 2.2095808383233533,
+            "yac_per_att": 2.730538922155689
+          },
+          {
+            "pfr_player_name": "Jaylen Warren",
+            "team": "PIT",
+            "carries": 126.0,
+            "ybc_per_att": 3.0476190476190474,
+            "yac_per_att": 2.6587301587301586
+          },
+          {
+            "pfr_player_name": "Kenneth Walker III",
+            "team": "KC",
+            "carries": 159.0,
+            "ybc_per_att": 2.9748427672955975,
+            "yac_per_att": 2.509433962264151
+          }
+        ],
+        "two_way_no_soft_quadrant_defenses_top8": [
+          "KC",
+          "LAR",
+          "MIN",
+          "SEA",
+          "SF"
+        ]
+      }
+    },
+    {
+      "study_id": "STUDY_6_TEJF_WAS_NICKEL_AND_GRIDIRON_26ROW_DRIVE_START_AUDIT",
+      "kernel_id": "BK-178",
+      "verdict": "ADAPTED",
+      "sample_size": 45026,
+      "empirical_findings": {
+        "verified_drive_start_rows": 26,
+        "nyg_top_drive_start": 37.3,
+        "bal_bottom_drive_start": 23.1,
+        "league_subpackage_5plus_db_rate": 0.0,
+        "league_two_high_shell_rate": 0.1858,
+        "single_game_dal_78pct_td_drive_flagged_small_sample": true
+      }
+    }
+  ],
+  "week12_2026_dst_rankings": [
+    {
+      "team": "MIN",
+      "week12_opponent": "ATL",
+      "is_home": true,
+      "opp_proj_pts_track1": 19.76,
+      "proj_sacks": 3.22,
+      "proj_takeaways": 1.75,
+      "proj_dst_fantasy_pts_track1": 9.683,
+      "rank": 1
+    },
+    {
+      "team": "JAX",
+      "week12_opponent": "TEN",
+      "is_home": true,
+      "opp_proj_pts_track1": 17.36,
+      "proj_sacks": 1.84,
+      "proj_takeaways": 1.76,
+      "proj_dst_fantasy_pts_track1": 8.894,
+      "rank": 2
+    },
+    {
+      "team": "TB",
+      "week12_opponent": "CAR",
+      "is_home": true,
+      "opp_proj_pts_track1": 20.78,
+      "proj_sacks": 2.18,
+      "proj_takeaways": 1.84,
+      "proj_dst_fantasy_pts_track1": 8.666,
+      "rank": 3
+    },
+    {
+      "team": "HOU",
+      "week12_opponent": "BAL",
+      "is_home": true,
+      "opp_proj_pts_track1": 18.39,
+      "proj_sacks": 3.02,
+      "proj_takeaways": 1.15,
+      "proj_dst_fantasy_pts_track1": 8.6,
+      "rank": 4
+    },
+    {
+      "team": "CIN",
+      "week12_opponent": "NO",
+      "is_home": true,
+      "opp_proj_pts_track1": 18.68,
+      "proj_sacks": 2.49,
+      "proj_takeaways": 1.43,
+      "proj_dst_fantasy_pts_track1": 8.597,
+      "rank": 5
+    },
+    {
+      "team": "NE",
+      "week12_opponent": "LAC",
+      "is_home": false,
+      "opp_proj_pts_track1": 21.86,
+      "proj_sacks": 3.22,
+      "proj_takeaways": 1.64,
+      "proj_dst_fantasy_pts_track1": 8.416,
+      "rank": 6
+    },
+    {
+      "team": "LAR",
+      "week12_opponent": "GB",
+      "is_home": true,
+      "opp_proj_pts_track1": 20.12,
+      "proj_sacks": 2.35,
+      "proj_takeaways": 1.57,
+      "proj_dst_fantasy_pts_track1": 8.377,
+      "rank": 7
+    },
+    {
+      "team": "DET",
+      "week12_opponent": "CHI",
+      "is_home": true,
+      "opp_proj_pts_track1": 21.78,
+      "proj_sacks": 2.6,
+      "proj_takeaways": 1.61,
+      "proj_dst_fantasy_pts_track1": 8.31,
+      "rank": 8
+    },
+    {
+      "team": "SF",
+      "week12_opponent": "SEA",
+      "is_home": true,
+      "opp_proj_pts_track1": 21.3,
+      "proj_sacks": 2.04,
+      "proj_takeaways": 1.56,
+      "proj_dst_fantasy_pts_track1": 7.797,
+      "rank": 9
+    },
+    {
+      "team": "CLE",
+      "week12_opponent": "LV",
+      "is_home": true,
+      "opp_proj_pts_track1": 18.97,
+      "proj_sacks": 2.12,
+      "proj_takeaways": 1.24,
+      "proj_dst_fantasy_pts_track1": 7.749,
+      "rank": 10
+    },
+    {
+      "team": "LAC",
+      "week12_opponent": "NE",
+      "is_home": true,
+      "opp_proj_pts_track1": 23.67,
+      "proj_sacks": 2.26,
+      "proj_takeaways": 1.75,
+      "proj_dst_fantasy_pts_track1": 7.743,
+      "rank": 11
+    },
+    {
+      "team": "MIA",
+      "week12_opponent": "NYJ",
+      "is_home": true,
+      "opp_proj_pts_track1": 21.36,
+      "proj_sacks": 2.38,
+      "proj_takeaways": 1.31,
+      "proj_dst_fantasy_pts_track1": 7.558,
+      "rank": 12
+    },
+    {
+      "team": "NYG",
+      "week12_opponent": "IND",
+      "is_home": false,
+      "opp_proj_pts_track1": 21.41,
+      "proj_sacks": 2.18,
+      "proj_takeaways": 1.65,
+      "proj_dst_fantasy_pts_track1": 7.522,
+      "rank": 13
+    },
+    {
+      "team": "DAL",
+      "week12_opponent": "PHI",
+      "is_home": true,
+      "opp_proj_pts_track1": 19.49,
+      "proj_sacks": 2.57,
+      "proj_takeaways": 0.99,
+      "proj_dst_fantasy_pts_track1": 7.413,
+      "rank": 14
+    },
+    {
+      "team": "IND",
+      "week12_opponent": "NYG",
+      "is_home": true,
+      "opp_proj_pts_track1": 22.98,
+      "proj_sacks": 2.78,
+      "proj_takeaways": 1.09,
+      "proj_dst_fantasy_pts_track1": 7.086,
+      "rank": 15
+    },
+    {
+      "team": "LV",
+      "week12_opponent": "CLE",
+      "is_home": false,
+      "opp_proj_pts_track1": 25.43,
+      "proj_sacks": 3.19,
+      "proj_takeaways": 1.31,
+      "proj_dst_fantasy_pts_track1": 7.027,
+      "rank": 16
+    },
+    {
+      "team": "CAR",
+      "week12_opponent": "TB",
+      "is_home": false,
+      "opp_proj_pts_track1": 23.61,
+      "proj_sacks": 2.51,
+      "proj_takeaways": 1.4,
+      "proj_dst_fantasy_pts_track1": 6.892,
+      "rank": 17
+    },
+    {
+      "team": "PIT",
+      "week12_opponent": "DEN",
+      "is_home": true,
+      "opp_proj_pts_track1": 21.61,
+      "proj_sacks": 2.14,
+      "proj_takeaways": 1.06,
+      "proj_dst_fantasy_pts_track1": 6.828,
+      "rank": 18
+    },
+    {
+      "team": "CHI",
+      "week12_opponent": "DET",
+      "is_home": false,
+      "opp_proj_pts_track1": 23.78,
+      "proj_sacks": 2.91,
+      "proj_takeaways": 1.1,
+      "proj_dst_fantasy_pts_track1": 6.814,
+      "rank": 19
+    },
+    {
+      "team": "GB",
+      "week12_opponent": "LAR",
+      "is_home": false,
+      "opp_proj_pts_track1": 25.45,
+      "proj_sacks": 2.02,
+      "proj_takeaways": 1.67,
+      "proj_dst_fantasy_pts_track1": 6.757,
+      "rank": 20
+    },
+    {
+      "team": "WAS",
+      "week12_opponent": "ARI",
+      "is_home": false,
+      "opp_proj_pts_track1": 21.22,
+      "proj_sacks": 2.24,
+      "proj_takeaways": 1.11,
+      "proj_dst_fantasy_pts_track1": 6.731,
+      "rank": 21
+    },
+    {
+      "team": "SEA",
+      "week12_opponent": "SF",
+      "is_home": false,
+      "opp_proj_pts_track1": 23.1,
+      "proj_sacks": 2.22,
+      "proj_takeaways": 1.25,
+      "proj_dst_fantasy_pts_track1": 6.698,
+      "rank": 22
+    },
+    {
+      "team": "DEN",
+      "week12_opponent": "PIT",
+      "is_home": false,
+      "opp_proj_pts_track1": 22.78,
+      "proj_sacks": 2.48,
+      "proj_takeaways": 1.17,
+      "proj_dst_fantasy_pts_track1": 6.662,
+      "rank": 23
+    },
+    {
+      "team": "NYJ",
+      "week12_opponent": "MIA",
+      "is_home": false,
+      "opp_proj_pts_track1": 23.05,
+      "proj_sacks": 2.92,
+      "proj_takeaways": 1.0,
+      "proj_dst_fantasy_pts_track1": 6.577,
+      "rank": 24
+    },
+    {
+      "team": "BUF",
+      "week12_opponent": "KC",
+      "is_home": true,
+      "opp_proj_pts_track1": 20.98,
+      "proj_sacks": 1.76,
+      "proj_takeaways": 1.01,
+      "proj_dst_fantasy_pts_track1": 6.536,
+      "rank": 25
+    },
+    {
+      "team": "KC",
+      "week12_opponent": "BUF",
+      "is_home": false,
+      "opp_proj_pts_track1": 23.42,
+      "proj_sacks": 1.98,
+      "proj_takeaways": 1.36,
+      "proj_dst_fantasy_pts_track1": 6.535,
+      "rank": 26
+    },
+    {
+      "team": "ARI",
+      "week12_opponent": "WAS",
+      "is_home": true,
+      "opp_proj_pts_track1": 23.17,
+      "proj_sacks": 2.29,
+      "proj_takeaways": 0.9,
+      "proj_dst_fantasy_pts_track1": 6.175,
+      "rank": 27
+    },
+    {
+      "team": "ATL",
+      "week12_opponent": "MIN",
+      "is_home": false,
+      "opp_proj_pts_track1": 25.78,
+      "proj_sacks": 2.93,
+      "proj_takeaways": 0.88,
+      "proj_dst_fantasy_pts_track1": 5.726,
+      "rank": 28
+    },
+    {
+      "team": "NO",
+      "week12_opponent": "CIN",
+      "is_home": false,
+      "opp_proj_pts_track1": 25.69,
+      "proj_sacks": 2.23,
+      "proj_takeaways": 0.93,
+      "proj_dst_fantasy_pts_track1": 5.33,
+      "rank": 29
+    },
+    {
+      "team": "TEN",
+      "week12_opponent": "JAX",
+      "is_home": false,
+      "opp_proj_pts_track1": 26.89,
+      "proj_sacks": 2.07,
+      "proj_takeaways": 1.09,
+      "proj_dst_fantasy_pts_track1": 5.229,
+      "rank": 30
+    },
+    {
+      "team": "PHI",
+      "week12_opponent": "DAL",
+      "is_home": false,
+      "opp_proj_pts_track1": 24.9,
+      "proj_sacks": 1.64,
+      "proj_takeaways": 0.93,
+      "proj_dst_fantasy_pts_track1": 4.932,
+      "rank": 31
+    },
+    {
+      "team": "BAL",
+      "week12_opponent": "HOU",
+      "is_home": false,
+      "opp_proj_pts_track1": 25.99,
+      "proj_sacks": 1.92,
+      "proj_takeaways": 0.77,
+      "proj_dst_fantasy_pts_track1": 4.669,
+      "rank": 32
+    }
+  ]
+}

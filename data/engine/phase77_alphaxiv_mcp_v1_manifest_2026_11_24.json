@@ -1,0 +1,159 @@
+{
+  "schema": "PHASE77_ALPHAXIV_STREAMABLE_HTTP_MCP_V1_MANIFEST",
+  "endpoint": "https://api.alphaxiv.org/mcp/v1",
+  "transport": "stateless_streamable_http_sse_no_session_id",
+  "protocol_version": "2025-11-25",
+  "supported_revisions": [
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05",
+    "2024-10-07"
+  ],
+  "auth_env_var": "ALPHAXIV_API_KEY",
+  "secrets_stored_in_repo": false,
+  "live_tools_verified_count": 25,
+  "tool_groups": {
+    "research": [
+      "get_for_you_feed",
+      "get_hot_feed",
+      "discover_papers",
+      "get_paper_content",
+      "answer_pdf_queries",
+      "read_files_from_github_repository"
+    ],
+    "researcher": [
+      "find_researchers",
+      "get_researcher",
+      "get_researcher_papers",
+      "resolve_researchers",
+      "list_followed_researchers",
+      "follow_researcher",
+      "unfollow_researcher"
+    ],
+    "library_publishing": [
+      "list_library",
+      "save_papers_to_folder",
+      "remove_papers_from_folder",
+      "move_papers_between_folders",
+      "create_folder",
+      "rename_folder",
+      "delete_folder",
+      "get_paper_notes",
+      "list_annotated_papers",
+      "edit_private_paper_metadata",
+      "get_upload_instructions",
+      "publish_paper"
+    ]
+  },
+  "zero_quota_tools": [
+    "get_for_you_feed",
+    "get_hot_feed",
+    "list_followed_researchers",
+    "follow_researcher",
+    "unfollow_researcher",
+    "list_library",
+    "save_papers_to_folder",
+    "remove_papers_from_folder",
+    "move_papers_between_folders",
+    "create_folder",
+    "rename_folder",
+    "delete_folder",
+    "get_paper_notes",
+    "list_annotated_papers",
+    "edit_private_paper_metadata",
+    "get_upload_instructions",
+    "publish_paper"
+  ],
+  "private_library_summary": {
+    "private_papers_count": 6,
+    "titles": [
+      "Master Data Compendium: 2026 NFL Analytics, Research, Coaching & GCP Architecture",
+      "SuperMimic: Scaling Humanoid Whole-Body Control With One Differentiable World Model",
+      "Opponent-Adjusted Evaluation of NFL Pass Protection and Pass Rush",
+      "NFL Ghosts: A Framework for Evaluating Defender Positioning With Conditional Density Estimation",
+      "NFL Step-and-Turn: A Generative Framework for Evaluating Player Movement in American Football",
+      "NFL Career Success as Predicted by NFL Scouting Combine"
+    ]
+  },
+  "seven_new_live_mcp_papers": [
+    {
+      "paper_id": "2406.17220",
+      "alphaxiv_private_id": "543faa03-a5ed-4463-b625-e503c79ccd43",
+      "published": "2024-06-25",
+      "authors": "Ronald Yurko, Quang Nguyen, Konstantinos Pelechrinis",
+      "title": "NFL Ghosts: A framework for evaluating defender positioning with conditional density estimation",
+      "url": "https://arxiv.org/abs/2406.17220",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2406.17220",
+      "target_kernel": "BK-214",
+      "gse_synthesis": "Factored 5D Ghost Defender RFCDE integral (1D YAC grid [-10, d_EZ+2] + 2D Ghost Location + inverse-distance 3D trajectory weights)"
+    },
+    {
+      "paper_id": "2603.25901",
+      "alphaxiv_private_id": "discovered_via_mcp",
+      "published": "2026-03-27",
+      "authors": "Kevin Song, Evan Diewald, Ornob Siddiquee, Chris Boomhower, Keegan Abdoo, Mike Band, Amy Lee (AWS & NFL)",
+      "title": "Decoding Defensive Coverage Responsibilities in American Football Using Factorized Attention Based Transformer Models",
+      "url": "https://arxiv.org/abs/2603.25901",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2603.25901",
+      "target_kernel": "BK-215",
+      "gse_synthesis": "Factorized Temporal x Agent Coverage Attention (89%+ accuracy) -> Pre-Snap-to-Arrival Disguise Rate & Double-Coverage Rate"
+    },
+    {
+      "paper_id": "2602.10784",
+      "alphaxiv_private_id": "discovered_via_mcp",
+      "published": "2026-02-11",
+      "authors": "Rouven Michels, Robert Bajons, Jan-Ole Fischer",
+      "title": "Integrating Unsupervised and Supervised Learning for the Prediction of Defensive Schemes in American football",
+      "url": "https://arxiv.org/abs/2602.10784",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2602.10784",
+      "target_kernel": "BK-215",
+      "gse_synthesis": "Non-Homogeneous Pre-Snap Motion HMM latent mirroring/zone decoding + Elastic-Net/GBDT Man-vs-Zone scheme classifier"
+    },
+    {
+      "paper_id": "2602.23233",
+      "alphaxiv_private_id": "discovered_via_mcp",
+      "published": "2026-02-26",
+      "authors": "Herbert P. Susmann, Antonio D'Alessandro",
+      "title": "The Counterfactual Combine: A Causal Framework for Player Evaluation",
+      "url": "https://arxiv.org/abs/2602.23233",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2602.23233",
+      "target_kernel": "BK-216",
+      "gse_synthesis": "Stochastic-Intervention Doubly-Robust TMLE Performance Above Random Replacement (PARR) on 4,922 NFL Field Goal Kicker-Weeks"
+    },
+    {
+      "paper_id": "2303.05774",
+      "alphaxiv_private_id": "f0377783-5179-4a4b-818b-9413e295e199",
+      "published": "2023-03-10",
+      "authors": "Brian Szekely, Christian Sinnott, Savannah Halow, Gregory Ryan",
+      "title": "NFL Career Success as Predicted by NFL Scouting Combine",
+      "url": "https://arxiv.org/abs/2303.05774",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2303.05774",
+      "target_kernel": "BK-216",
+      "gse_synthesis": "Two-Stage Combine Hurdle Law: 83% Stage-1 NFL snap matriculation hurdle vs R^2=0.17 Stage-2 career snap decay w(s)=0.17*exp(-s/250)"
+    },
+    {
+      "paper_id": "2502.16313",
+      "alphaxiv_private_id": "discovered_via_mcp",
+      "published": "2025-02-23",
+      "authors": "Quang Nguyen, Ronald Yurko",
+      "title": "A multilevel model with heterogeneous variances for snap timing in the National Football League",
+      "url": "https://arxiv.org/abs/2502.16313",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2502.16313",
+      "target_kernel": "BK-217",
+      "gse_synthesis": "Multilevel Gamma Location-Scale Snap Timing (QB random log-shape u_q -> CV_q = 1/sqrt(alpha_q) suppressing defensive motion havoc)"
+    },
+    {
+      "paper_id": "SuperMimic-2026",
+      "alphaxiv_private_id": "d4920977-ab47-4cd3-a81d-b46de3e51bad",
+      "published": "2026-11-20",
+      "authors": "Qiayuan Liao, Yiyang Shao, Junfeng Long, Kevin Zakka, Roberto Horowitz, Pieter Abbeel, Koushil Sreenath",
+      "title": "SuperMimic: Scaling Humanoid Whole-Body Control With One Differentiable World Model",
+      "url": "https://supermimic.github.io",
+      "alphaxiv_url": "https://www.alphaxiv.org",
+      "target_kernel": "BK-217",
+      "gse_synthesis": "Shared Differentiable Transition World Model w/ Short-Horizon Analytic BPTT Jacobian Gradients (>1000x RL efficiency)"
+    }
+  ],
+  "arxiv_terms_url": "https://info.arxiv.org/help/api/index.html"
+}

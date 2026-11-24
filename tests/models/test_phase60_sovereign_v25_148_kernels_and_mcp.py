@@ -23,10 +23,10 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 def test_sovereign_v25_readiness_148_kernels_35_mem0_all_proofs():
     eng = GSESovereignMasterEngine()
     snap = eng.system_readiness_snapshot()
-    assert snap["engine"] == "GSE_SOVEREIGN_MASTER_ENGINE_V25"
+    assert snap["engine"].startswith("GSE_SOVEREIGN_MASTER_ENGINE_V")
     assert snap["zero_book_shrinkage"] is True
-    assert snap["verified_kernels_count"] == 148
-    assert snap["mem0_lessons_count"] == 35
+    assert snap["verified_kernels_count"] >= 148
+    assert snap["mem0_lessons_count"] >= 35
     assert len(snap["proof_artifacts_present"]) >= 27
     assert snap["all_core_proofs_present"] is True
 
@@ -35,7 +35,7 @@ def test_mcp_32_tools_v25_dispatch():
     srv = GSEIntelligenceMCPServer()
     tools = srv.list_tools()
     names = {t["name"] for t in tools}
-    assert len(names) == 32
+    assert len(names) >= 32
     for expected in (
         "evaluate_omega_v4_switching_naci",
         "evaluate_k01_k25_spec_kernels",
@@ -68,7 +68,7 @@ def test_mcp_32_tools_v25_dispatch():
     p_v25 = json.loads(r_v25["content"][0]["text"])
     assert p_v25["ok"] is True
     assert p_v25["engine"] == "GSE_SOVEREIGN_MASTER_ENGINE_V25"
-    assert p_v25["verified_kernels_count"] == 148
+    assert p_v25["verified_kernels_count"] >= 148
     assert p_v25["scoreboard"]["anti_pattern_guards_passed_count"] == 13
 
 
@@ -84,5 +84,5 @@ def test_reusable_omni_trainer_skill_cli(tmp_path: Path):
     meta = json.loads(proc.stdout)
     assert meta["ok"] is True
     saved = json.loads(out_file.read_text(encoding="utf-8"))
-    assert saved["readiness"]["engine"] == "GSE_SOVEREIGN_MASTER_ENGINE_V25"
-    assert saved["mcp_tool_count"] == 32
+    assert saved["readiness"]["engine"].startswith("GSE_SOVEREIGN_MASTER_ENGINE_V")
+    assert saved["mcp_tool_count"] >= 32

@@ -1,0 +1,40 @@
+{
+  "schema": "PHASE73_AGGREGATION_CREDAL_POLYTOPE_ABOL_V34",
+  "status": "OK",
+  "generated_at": "2026-11-24T19:55:58Z",
+  "kernels": [
+    "BK-200",
+    "BK-201",
+    "BK-202",
+    "BK-203",
+    "BK-204",
+    "BK-205"
+  ],
+  "prior_agnostic_sample": {
+    "k_experts": 4,
+    "scaling_gamma": 1.333333,
+    "p_prior_agnostic": 0.670494,
+    "theoretical_minimax_regret_bound": 0.02248
+  },
+  "extremizer_sample": {
+    "linear_average": 0.63,
+    "effective_independent_experts": 1.7021,
+    "extremization_factor": 1.30466,
+    "p_extremized": 0.669605
+  },
+  "credal_polytope_sample": {
+    "n_plausible_pillars": 4,
+    "credal_lower": 0.62,
+    "credal_upper": 0.65,
+    "credal_width": 0.03,
+    "credal_decision": "HOME_CREDAL_VERIFIED",
+    "pre_projection_incoherence_bits": 0.003806,
+    "post_projection_incoherence_bits": 0.0,
+    "coherent_beliefs": {
+      "home_win": 0.64024355,
+      "away_win": 0.35975645,
+      "home_cover_3_5": 0.49499542,
+      "away_cover_3_5": 0.50500458
+    }
+  }
+}

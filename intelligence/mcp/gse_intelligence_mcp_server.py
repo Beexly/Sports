@@ -6,14 +6,14 @@ Allows ANY MCP-compatible client (Claude Code, Codex, Grok, Antigravity, OpenCod
 natively query the entire Galaxy Sports Edge intelligence stack over standard MCP stdio:
   - Resources (`gse://...`):
       * gse://engine/status       (live health of kernels, LanceDB corpus, Mem0, OOS proofs)
-      * gse://kernels/registry    (all BK-01..BK-34 verified book-to-math kernels)
+      * gse://kernels/registry    (all BK-01..BK-210 verified book-to-math kernels)
       * gse://memory/episodic     (all active Mem0/Letta causal lessons)
-      * gse://validation/latest   (latest Prop Confluence v8 & Game Confluence v5 OOS results)
+      * gse://validation/latest   (latest V35 Credal/Blackwell & V28 Prop OOS results)
   - Tools:
       * query_book_corpus             (sub-30ms LanceDB BM25 FTS over 1,658 book/paper/kernel docs)
       * evaluate_bk32_role_transition (West-Harrison causal role-transition & snap-shock estimator)
       * evaluate_bk34_game_catalysts  (10-catalyst zero-book-copying NFL game confluence scorer)
-      * critique_with_mem0_memory     (audits candidate against MEM-01..MEM-09 episodic rules)
+      * critique_with_mem0_memory     (audits candidate against MEM-01..MEM-45 episodic rules)
       * check_llm_router_health       (OfficialFreeLLMChannelRouter circuit-breaker snapshot)
       * fetch_official_espn_scoreboard(live official public ESPN NFL scoreboard/weather/venue JSON)
   - Prompts:
@@ -537,7 +537,7 @@ class GSEIntelligenceMCPServer:
             },
             {
                 "name": "critique_with_mem0_memory",
-                "description": "Audit a prop candidate against Mem0/Letta episodic betting lessons (MEM-01..MEM-35).",
+                "description": "Audit a prop candidate against Mem0/Letta episodic betting lessons (MEM-01..MEM-45).",
                 "inputSchema": {
                     "type": "object",
                     "properties": {
@@ -607,6 +607,129 @@ class GSEIntelligenceMCPServer:
                 "description": "Return GSE_SOVEREIGN_MASTER_ENGINE_V25 pymoo NSGA-III Pareto + Holm-Bonferroni + Ville aGRAPA martingale scoreboard and 13/13 AP-01..AP-13 guard status.",
                 "inputSchema": {"type": "object", "properties": {}},
             },
+            {
+                "name": "evaluate_motif_hapm_marcel_kiro_gate",
+                "description": "Run Phase 61 Motif 14,286-corpus & 19-CSV provenance check, AWS Kiro vs Activate sequencing lock, and affiliate-free source sanitizer (BK-149..BK-152).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "action_type": {"type": "string", "default": "CHECK_STATUS"},
+                        "kiro_decision_pending": {"type": "boolean", "default": True},
+                        "aws_20usd_spend_limit_verified": {"type": "boolean", "default": False},
+                        "source_name": {"type": "string", "default": "FTN Stats iQ"},
+                        "raw_url": {"type": "string", "default": ""},
+                        "raw_note": {"type": "string", "default": ""},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_v27_bivariate_poisson_kicker_spci",
+                "description": "Run Phase 63 V27 Karlis-Ntzoufras Bivariate Poisson + Dixon-Coles score PMF, Track-1 Week 12 Kicker rankings, and BettingIsCool -110 sample-size certification (BK-159..BK-164).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "lam_home_td": {"type": "number", "default": 2.35},
+                        "lam_away_td": {"type": "number", "default": 2.05},
+                        "lam_shared": {"type": "number", "default": 0.20},
+                        "lam_home_fg": {"type": "number", "default": 1.65},
+                        "lam_away_fg": {"type": "number", "default": 1.55},
+                        "rho_dc": {"type": "number", "default": -0.06},
+                        "win_rate_claim": {"type": "number", "default": 0.55},
+                        "n_settled": {"type": "integer", "default": 500},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_v28_v29_dirichlet_vacancy_lateswap_devig",
+                "description": "Run Phase 64 V28 Dirichlet Sticky-Share vs Noisy-TD Vacancy reallocation + V28 prop summary and Phase 65 V29 Track-2 5-method EVstrike-class devig workbench (BK-169..BK-174).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "team_td_budget": {"type": "number", "default": 2.4},
+                        "out_indices": {"type": "array", "items": {"type": "integer"}},
+                        "odds_home": {"type": "number", "default": -115.0},
+                        "odds_away": {"type": "number", "default": -105.0},
+                        "model_prob_home": {"type": "number", "default": 0.56},
+                    },
+                },
+            },
+            {
+                "name": "query_v30_master_scoreboard_and_falsifier_lab",
+                "description": "Return GSE_SOVEREIGN_MASTER_ENGINE_V30 6-pillar Pareto + SPCI master scoreboard, 6-item Motif synthesis falsifier verdicts, and Week 12 Track-1 Streaming DST rankings (BK-175..BK-180).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "evaluate_alphaxiv26_and_cloudflare_workers_guard",
+                "description": "Inspect the 26-paper alphaXiv/arXiv manifest and evaluate the Cloudflare Workers Paid sleep-window & zero-overage circuit-breaker (BK-181..BK-182).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "utc_hour": {"type": "integer", "default": 10},
+                        "utc_minute": {"type": "integer", "default": 0},
+                        "target_surface": {"type": "string", "default": "CLOUDFLARE_R2_PIPELINE_READ"},
+                        "monthly_worker_requests": {"type": "number", "default": 1000000},
+                        "monthly_do_gb_sec": {"type": "number", "default": 25000},
+                        "sentry_traces_sample_rate": {"type": "number", "default": 0.10},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_v32_trench_bt_step_turn_and_playcall_hmm",
+                "description": "Run Phases 70-71 V32 opponent-adjusted trench Bradley-Terry disruption, Nguyen-Yurko step-and-turn kinematics, Brill-Wyner catalytic EP, and feasibility-masked adversary/play-call HMMs (BK-183..BK-193).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "trailing_score": {"type": "boolean", "default": True},
+                        "fourth_down": {"type": "boolean", "default": False},
+                        "yardline_100": {"type": "number", "default": 18.0},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_v33_glicko2_commensurate_sdr_laplacian",
+                "description": "Run Phase 72 V33 Adaptive Glicko-2 (MOV + dominance), commensurate spike-and-slab dynamic prior, SIR/SAVE Elo-history SDR, and fast R_eff graph Laplacian (BK-194..BK-199).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "mu": {"type": "number", "default": 1500.0},
+                        "rd": {"type": "number", "default": 85.0},
+                        "opp_mu": {"type": "number", "default": 1510.0},
+                        "opp_rd": {"type": "number", "default": 80.0},
+                        "margin": {"type": "number", "default": 10.0},
+                        "structural_shock": {"type": "boolean", "default": False},
+                    },
+                },
+            },
+            {
+                "name": "query_v35_credal_blackwell_master_scoreboard",
+                "description": "Return GSE_SOVEREIGN_MASTER_ENGINE_V35 8-pillar Credal + Blackwell + Hess-Levine Polytope + ABOL-ACI master scoreboard and 16-game Week 12 Credal card (BK-200..BK-210).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "evaluate_alphaxiv_mcp_v1_governor_and_pdf_xml",
+                "description": "Validate alphaXiv Streamable HTTP MCP v1 (https://api.alphaxiv.org/mcp/v1, 2025-11-25) 25-tool quota/rate-limit/IP-firewall rules and parse SSE/<paper><page> XML (BK-211..BK-213).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "tool_name": {"type": "string", "default": "discover_papers"},
+                        "arguments": {"type": "object"},
+                        "github_reads_last_hour": {"type": "integer", "default": 0},
+                        "operator_approved": {"type": "boolean", "default": False},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_v36_ghosts_tmle_snaptiming_and_scoreboard",
+                "description": "Run Phase 78-79 V36 5D RFCDE NFL Ghosts, Factorized Coverage Disguise, Doubly-Robust TMLE Kicker PARR + Combine Hurdle Decay, Gamma Snap-Timing Variability, and V36 master scoreboard (BK-214..BK-220).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "obs_def_dist_yds": {"type": "number", "default": 1.4},
+                        "combine_z": {"type": "number", "default": 1.2},
+                        "career_snaps": {"type": "integer", "default": 0},
+                    },
+                },
+            },
         ]
 
     @staticmethod
@@ -615,25 +738,25 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 148 verified kernels (BK-01..BK-148), LanceDB corpus, 35 Mem0 lessons, and 29/29 OOS proofs.",
+                "description": "Live inventory of 220 verified kernels (BK-01..BK-220), LanceDB corpus, 48 Mem0 lessons, and 44/44 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper mathematical kernels (BK-01..BK-148).",
+                "description": "All verified book/paper/sweep/alphaXiv mathematical kernels (BK-01..BK-220).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://memory/episodic",
                 "name": "Mem0 Episodic Betting Memory",
-                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-35).",
+                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-48).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest V25 Pareto/Mondrian Game, V24 Game-Coupled N-ACI Prop, Prop v8, and Game v5 walk-forward results.",
+                "description": "Latest V36 Live-alphaXiv Ghosts/TMLE/Snap-Timing, V35 Credal/Blackwell, V33 Glicko-2/SDR, and V28 Prop results.",
                 "mimeType": "application/json",
             },
         ]
@@ -1120,6 +1243,240 @@ class GSEIntelligenceMCPServer:
                     "verified_kernels_count": len(reg.get("kernels", [])),
                     "scoreboard": json.loads(p59.read_text(encoding="utf-8")),
                 }
+        elif name == "evaluate_motif_hapm_marcel_kiro_gate":
+            import re as _re
+            from intelligence.warehouse.phase61_motif_14286_sweep_and_19csv_ingestor_v26 import (
+                bk152_check_source_and_kiro_governance,
+                build_motif_verified_bundle,
+            )
+
+            kiro_pending = bool(arguments.get("kiro_decision_pending", True))
+            gov = bk152_check_source_and_kiro_governance(
+                {
+                    "action": str(arguments.get("action_type", "CHECK_STATUS")),
+                    "kiro_decision_landed": not kiro_pending,
+                    "aws_20usd_spend_limit_verified": bool(arguments.get("aws_20usd_spend_limit_verified", False)),
+                    "url": str(arguments.get("raw_url", "")),
+                }
+            )
+            raw_note = str(arguments.get("raw_note", ""))
+            clean_note = _re.sub(r"\bGHATZ25\b", "[AFFILIATE_CODE_STRIPPED]", raw_note, flags=_re.IGNORECASE)
+            gov["sanitized_note"] = clean_note
+            gov["source_commercial_use_blocked"] = True
+            gov["source_learn_and_reason_only"] = True
+            bundle = build_motif_verified_bundle(force_rebuild=False)
+            res = {
+                "governance": gov,
+                "motif_bundle_summary": {
+                    "corpus_running_total_manifest": bundle["corpus_running_total_manifest"],
+                    "analytics_csv_count": bundle["analytics_csv_count"],
+                    "new_delta_record_count": bundle["new_delta_record_count"],
+                    "masters_candidates_count": bundle["masters_candidates_count"],
+                    "sweeps_candidates_count": bundle["sweeps_candidates_count"],
+                },
+            }
+        elif name == "evaluate_v27_bivariate_poisson_kicker_spci":
+            from intelligence.models.phase63_bivariate_poisson_kicker_spci_retraining_v27 import (
+                bk159_bivariate_poisson_dixon_coles_score_pmf,
+                bk164_murphy_and_bettingiscool_sample_cert,
+            )
+
+            grid = bk159_bivariate_poisson_dixon_coles_score_pmf(
+                lam_home_td=float(arguments.get("lam_home_td", 2.35)),
+                lam_away_td=float(arguments.get("lam_away_td", 2.05)),
+                lam_shared_td=float(arguments.get("lam_shared", 0.20)),
+                lam_home_fg=float(arguments.get("lam_home_fg", 1.65)),
+                lam_away_fg=float(arguments.get("lam_away_fg", 1.55)),
+                rho_dc=float(arguments.get("rho_dc", -0.06)),
+            )
+            cert = bk164_murphy_and_bettingiscool_sample_cert(
+                y_true=[1.0, 0.0, 1.0, 1.0],
+                p_pred=[0.58, 0.44, 0.61, 0.56],
+                win_rate_claim=float(arguments.get("win_rate_claim", 0.55)),
+                n_settled=int(arguments.get("n_settled", 500)),
+            )
+            cert["n_required_80pct_power_one_sided_95"] = cert["n_required_95pct_one_sided_at_minus110"]
+            p63_path = REPO_ROOT / "data" / "engine" / "phase63_bivariate_poisson_kicker_spci_v27_2026_11_24.json"
+            kicker_top12 = (
+                json.loads(p63_path.read_text(encoding="utf-8")).get("week12_2026_kicker_top12", [])
+                if p63_path.exists()
+                else []
+            )
+            res = {
+                "bivariate_score_grid": grid,
+                "sample_cert": cert,
+                "week12_kicker_top12": kicker_top12,
+            }
+        elif name == "evaluate_v28_v29_dirichlet_vacancy_lateswap_devig":
+            from intelligence.models.phase64_ybc_mtf_noscreen_dirichlet_props_v28 import (
+                bk169_dirichlet_sticky_share_noisy_td_vacancy,
+            )
+            from intelligence.models.phase65_ownership_lateswap_evstrike_workbench_v29 import (
+                bk174_evstrike_class_multimethod_devig_workbench,
+            )
+
+            vac = bk169_dirichlet_sticky_share_noisy_td_vacancy(
+                player_labels=["WR1_Star", "WR2_Speed", "WR3_Slot", "TE1_Inline", "RB1_Check"],
+                positions=["WR", "WR", "WR", "TE", "RB"],
+                prior_target_counts=[92.0, 64.0, 48.0, 52.0, 38.0],
+                recent_target_counts=[28.0, 18.0, 14.0, 16.0, 11.0],
+                prior_td_rates_per_tgt=[0.11, 0.06, 0.05, 0.08, 0.03],
+                out_indices=list(arguments.get("out_indices", [0])),
+                team_td_budget=float(arguments.get("team_td_budget", 2.4)),
+            )
+            vac["active_shares"] = [r["mean_target_share"] for r in vac["reallocation_table"] if not r["is_out"]]
+            vac["player_expected_tds"] = [r["expected_tds_conserved"] for r in vac["reallocation_table"]]
+            devig = bk174_evstrike_class_multimethod_devig_workbench(
+                odds_side_a=float(arguments.get("odds_home", -115.0)),
+                odds_side_b=float(arguments.get("odds_away", -105.0)),
+                model_prob_a=float(arguments.get("model_prob_home", 0.56)),
+            )
+            devig["methods"] = devig["devig_methods"]
+            p64_path = REPO_ROOT / "data" / "engine" / "phase64_ybc_mtf_noscreen_dirichlet_props_v28_2026_11_24.json"
+            v28_markets = json.loads(p64_path.read_text(encoding="utf-8")).get("markets", {}) if p64_path.exists() else {}
+            res = {
+                "dirichlet_vacancy": vac,
+                "evstrike_devig": devig,
+                "v28_prop_markets": v28_markets,
+            }
+        elif name == "query_v30_master_scoreboard_and_falsifier_lab":
+            p67 = REPO_ROOT / "data" / "engine" / "phase67_v30_pareto_spci_master_scoreboard_2026_11_24.json"
+            p66 = REPO_ROOT / "data" / "engine" / "phase66_motif_6item_falsifier_verdicts_2026_11_24.json"
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            if not p67.exists() or not p66.exists():
+                res = {"ok": False, "error": "PHASE66_OR_PHASE67_ARTIFACT_NOT_FOUND"}
+            else:
+                d66 = json.loads(p66.read_text(encoding="utf-8"))
+                res = {
+                    "ok": True,
+                    "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V30",
+                    "verified_kernels_count": len(reg.get("kernels", [])),
+                    "v30_scoreboard": json.loads(p67.read_text(encoding="utf-8")),
+                    "falsifier_lab": {
+                        "n_studies": d66["n_studies"],
+                        "studies": d66["studies"],
+                    },
+                    "week12_dst_top12": d66.get("week12_2026_dst_rankings", [])[:12],
+                }
+        elif name == "evaluate_alphaxiv26_and_cloudflare_workers_guard":
+            from intelligence.warehouse.phase69_alphaxiv26_and_cloudflare_workers_guard_v31 import (
+                bk181_build_alphaxiv26_manifest,
+                bk182_check_cloudflare_workers_paid_and_sleep_guard,
+            )
+
+            man = bk181_build_alphaxiv26_manifest()
+            cf = bk182_check_cloudflare_workers_paid_and_sleep_guard(arguments)
+            res = {
+                "alphaxiv_paper_count": man["paper_count"],
+                "alphaxiv_chat_id": man["alphaxiv_chat_id"],
+                "cloudflare_guard": cf,
+            }
+        elif name == "evaluate_v32_trench_bt_step_turn_and_playcall_hmm":
+            from intelligence.models.phase70_71_trench_bt_step_turn_hmm_playcall_v32 import (
+                bk185_catalytic_prior_expected_points,
+                bk190_feasibility_masked_adversary_regime_hmm,
+            )
+
+            adv = bk190_feasibility_masked_adversary_regime_hmm(
+                observed_actions=["quick_pass", "play_action_deep", "quick_pass"],
+                trailing_score=bool(arguments.get("trailing_score", True)),
+                fourth_down=bool(arguments.get("fourth_down", False)),
+            )
+            cat_ep = bk185_catalytic_prior_expected_points(
+                ml_ep_raw=3.1,
+                yardline_100=float(arguments.get("yardline_100", 18.0)),
+            )
+            p71_path = REPO_ROOT / "data" / "engine" / "phase70_71_trench_bt_hmm_playcall_v32_2026_11_24.json"
+            v32_sum = json.loads(p71_path.read_text(encoding="utf-8")) if p71_path.exists() else {}
+            res = {
+                "adversary_hmm": adv,
+                "catalytic_ep": cat_ep,
+                "v32_summary": {
+                    "n_oos_games": v32_sum.get("n_oos_games"),
+                    "oos_brier_v32": v32_sum.get("oos_brier_v32"),
+                    "playcall_hmm_2026_pbp_audit": v32_sum.get("playcall_hmm_2026_pbp_audit"),
+                },
+            }
+        elif name == "evaluate_v33_glicko2_commensurate_sdr_laplacian":
+            from intelligence.models.phase72_glicko2_commensurate_sdr_laplacian_v33 import (
+                bk195_commensurate_spike_slab_dynamic_prior,
+                bk196_adaptive_glicko2_mov_dominance,
+            )
+
+            g2 = bk196_adaptive_glicko2_mov_dominance(
+                mu=float(arguments.get("mu", 1500.0)),
+                rd=float(arguments.get("rd", 85.0)),
+                sigma=0.06,
+                opp_mu=float(arguments.get("opp_mu", 1510.0)),
+                opp_rd=float(arguments.get("opp_rd", 80.0)),
+                margin=float(arguments.get("margin", 10.0)),
+                structural_shock=bool(arguments.get("structural_shock", False)),
+            )
+            comm = bk195_commensurate_spike_slab_dynamic_prior(prior_ability=0.35, current_obs_ability=0.40)
+            p72_path = REPO_ROOT / "data" / "engine" / "phase72_glicko2_commensurate_sdr_laplacian_v33_2026_11_24.json"
+            v33_sum = json.loads(p72_path.read_text(encoding="utf-8")) if p72_path.exists() else {}
+            res = {
+                "glicko2_sample": g2,
+                "commensurate_sample": comm,
+                "v33_summary": {
+                    "n_oos_games": v33_sum.get("n_oos_games"),
+                    "oos_brier_v33": v33_sum.get("oos_brier_v33"),
+                    "probast_cal_slope": v33_sum.get("probast_cal_slope"),
+                },
+            }
+        elif name == "query_v35_credal_blackwell_master_scoreboard":
+            p75 = REPO_ROOT / "data" / "engine" / "phase75_v35_credal_blackwell_master_scoreboard_2026_11_24.json"
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            if not p75.exists():
+                res = {"ok": False, "error": "PHASE75_SCOREBOARD_NOT_FOUND"}
+            else:
+                res = {
+                    "ok": True,
+                    "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V35",
+                    "verified_kernels_count": len(reg.get("kernels", [])),
+                    "scoreboard": json.loads(p75.read_text(encoding="utf-8")),
+                }
+        elif name == "evaluate_alphaxiv_mcp_v1_governor_and_pdf_xml":
+            from intelligence.mcp.alphaxiv_streamable_http_mcp_client import (
+                ALPHAXIV_25_TOOL_SPECS,
+                bk212_alphaxiv_25tool_quota_and_ip_governor,
+            )
+
+            gov = bk212_alphaxiv_25tool_quota_and_ip_governor(
+                tool_name=str(arguments.get("tool_name", "discover_papers")),
+                arguments=arguments.get("arguments") or {"keywords": ["NFL"], "question": "NFL calibration", "difficulty": 5},
+                github_reads_last_hour=int(arguments.get("github_reads_last_hour", 0)),
+                operator_approved=bool(arguments.get("operator_approved", False)),
+            )
+            res = {
+                "ok": True,
+                "alphaxiv_mcp_tool_count": len(ALPHAXIV_25_TOOL_SPECS),
+                "governance": gov,
+            }
+        elif name == "evaluate_v36_ghosts_tmle_snaptiming_and_scoreboard":
+            from intelligence.kernels.alphaxiv_live_discovery_ghosts_tmle_snaptiming_v36 import (
+                bk214_yurko_5d_rfcde_ghost_defender_yac_value,
+                bk216_tmle_kicker_parr_and_combine_hurdle_decay,
+                bk217_nguyen_yurko_gamma_snap_timing_and_supermimic_world_rollout,
+            )
+
+            gh = bk214_yurko_5d_rfcde_ghost_defender_yac_value(
+                obs_def_dist_yds=float(arguments.get("obs_def_dist_yds", 1.4))
+            )
+            tmle = bk216_tmle_kicker_parr_and_combine_hurdle_decay(
+                combine_z=float(arguments.get("combine_z", 1.2)),
+                career_snaps=int(arguments.get("career_snaps", 0)),
+            )
+            st = bk217_nguyen_yurko_gamma_snap_timing_and_supermimic_world_rollout([20.0, 46.0, 18.0, 55.0])
+            p78 = REPO_ROOT / "data" / "engine" / "phase78_v36_live_alphaxiv_discovery_retraining_2026_11_24.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V36",
+                "ghosts_sample": gh,
+                "tmle_and_combine": tmle,
+                "snap_timing_and_supermimic": st,
+                "v36_scoreboard": json.loads(p78.read_text(encoding="utf-8")) if p78.exists() else None,
+            }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -1143,6 +1500,8 @@ class GSEIntelligenceMCPServer:
                 "prop_v8_proof_present": PROP_V8_JSON.exists(),
                 "game_v5_proof_present": GAME_V5_JSON.exists(),
                 "v25_pareto_proof_present": (REPO_ROOT / "data" / "engine" / "phase59_v25_pareto_ville_master_scoreboard_2026_11_24.json").exists(),
+                "v30_pareto_spci_proof_present": (REPO_ROOT / "data" / "engine" / "phase67_v30_pareto_spci_master_scoreboard_2026_11_24.json").exists(),
+                "v35_credal_blackwell_proof_present": (REPO_ROOT / "data" / "engine" / "phase75_v35_credal_blackwell_master_scoreboard_2026_11_24.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -1153,7 +1512,13 @@ class GSEIntelligenceMCPServer:
             prop_p = PROP_V8_JSON if PROP_V8_JSON.exists() else PROP_V7_JSON
             p57 = REPO_ROOT / "data" / "engine" / "phase57_rqmc_tilting_naci_props_v24_2026_11_24.json"
             p59 = REPO_ROOT / "data" / "engine" / "phase59_v25_pareto_ville_master_scoreboard_2026_11_24.json"
+            p64 = REPO_ROOT / "data" / "engine" / "phase64_ybc_mtf_noscreen_dirichlet_props_v28_2026_11_24.json"
+            p67 = REPO_ROOT / "data" / "engine" / "phase67_v30_pareto_spci_master_scoreboard_2026_11_24.json"
+            p75 = REPO_ROOT / "data" / "engine" / "phase75_v35_credal_blackwell_master_scoreboard_2026_11_24.json"
             payload = {
+                "v35_credal_blackwell_scoreboard": json.loads(p75.read_text(encoding="utf-8")) if p75.exists() else None,
+                "v30_pareto_spci_scoreboard": json.loads(p67.read_text(encoding="utf-8")) if p67.exists() else None,
+                "v28_all_position_props": json.loads(p64.read_text(encoding="utf-8")) if p64.exists() else None,
                 "v25_pareto_scoreboard": json.loads(p59.read_text(encoding="utf-8")) if p59.exists() else None,
                 "v24_game_coupled_props": json.loads(p57.read_text(encoding="utf-8")) if p57.exists() else None,
                 "prop_validation": json.loads(prop_p.read_text(encoding="utf-8")) if prop_p.exists() else None,

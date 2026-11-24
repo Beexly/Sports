@@ -1,0 +1,68 @@
+{
+  "charter_version": "2026-11-24.v26",
+  "governance_contract": "AGENTS.md Section 2.3 INGEST-AND-LEARN + Section 4 Affiliate-Free",
+  "corpus_manifest_records": 14286,
+  "analytics_commit_ref": "30f93ff89",
+  "sources": [
+    {
+      "source_id": "ftn_stats_iq",
+      "name": "FTN Stats iQ Free Season Window",
+      "canonical_url": "https://stats.ftnfantasy.com",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "track_isolation": "Track 1 verification reference only (zero verbatim redistribution)",
+      "notes": "Free through end of 2026 NFL season per 2026-11-23 X PM sweep; owner sign-up required for interactive queries; used strictly to cross-verify charted blitz/pressure/drop/screen definitions."
+    },
+    {
+      "source_id": "evstrike_free_tier",
+      "name": "EVstrike Free Tier (+EV Screen, Custom Devig & Line History)",
+      "canonical_url": "https://evstrike.com",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "track_isolation": "Track 2 Market-Last comparator only (strictly forbidden in Track 1 state-space/sim)",
+      "notes": "Evaluated as a Market-Last price-check and CLV line-history reference; GSE implements clean-room in-house multi-method devigging in BK-174."
+    },
+    {
+      "source_id": "statyx_io",
+      "name": "Statyx Football Coverage & Pass-Rush Analytics",
+      "canonical_url": "https://statyx.io",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "affiliate_code_stripped": true,
+      "track_isolation": "Learn-only corroboration surface alongside SumerSports/FTN",
+      "notes": "Affiliate code stripped per apps/web/lib/pledge/affiliate-free.ts; evaluate only if FTN Stats iQ free window leaves coverage-split gaps."
+    },
+    {
+      "source_id": "rune_ui",
+      "name": "Rune Native GPU-Rendered Rust UI Framework",
+      "canonical_repo": "https://github.com/anomalyco/rune",
+      "license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "provenance_note": "On-screen rune-runtime path returned HTTP 404; corrected to github.com/anomalyco/rune (pre-release, 226 open issues). Candidate for headless PNG/element-tree agent UI self-verification only."
+    },
+    {
+      "source_id": "openai_openworks_houston",
+      "name": "OpenAI OpenWorks Program (Houston Pilot)",
+      "canonical_url": "https://openai.com",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "notes": "Houston local pilot with open-ended window surfaced in 2026-11-23 IG PM sweep; queued for founder funding board."
+    }
+  ],
+  "aws_kiro_sequencing_guard": {
+    "rule_id": "MEM-36",
+    "account_lane": "Hold My Coffee (Paid upgrade active, $199.94 credits through 2027-05-10)",
+    "kiro_application_status": "SUBMITTED_PENDING_DECISION",
+    "expected_decision_window": "2026-12-03 to 2026-12-04",
+    "block_aws_activate_until_kiro_decision": true,
+    "verify_20usd_monthly_spend_limit_in_console": true,
+    "forbid_aws_advanced_features_toggle": true,
+    "post_kiro_next_step": "Check NVIDIA Inception eligibility for AWS Activate Portfolio tier before filing plain Founders."
+  }
+}

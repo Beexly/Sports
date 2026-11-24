@@ -1,0 +1,163 @@
+{
+  "schema": "PHASE72_GLICKO2_COMMENSURATE_SDR_LAPLACIAN_V33",
+  "generation": "V33",
+  "kernels": [
+    "BK-194",
+    "BK-195",
+    "BK-196",
+    "BK-197",
+    "BK-198",
+    "BK-199"
+  ],
+  "zero_bookmaker_verified": true,
+  "n_oos_games": 2913,
+  "oos_brier_v33": 0.216992,
+  "oos_win_acc_pct_v33": 65.19,
+  "probast_cal_slope": 1.0243,
+  "week12_2026_v33": [
+    {
+      "game_id": "2026_12_ATL_MIN",
+      "away_team": "ATL",
+      "home_team": "MIN",
+      "p_home_v33": 0.67728,
+      "margin_v33": 5.744,
+      "glicko2_diff": 2.741,
+      "sdr_sir1": 2.8149
+    },
+    {
+      "game_id": "2026_12_BAL_HOU",
+      "away_team": "BAL",
+      "home_team": "HOU",
+      "p_home_v33": 0.716212,
+      "margin_v33": 7.302,
+      "glicko2_diff": 2.3459,
+      "sdr_sir1": 1.5856
+    },
+    {
+      "game_id": "2026_12_CAR_TB",
+      "away_team": "CAR",
+      "home_team": "TB",
+      "p_home_v33": 0.589059,
+      "margin_v33": 3.566,
+      "glicko2_diff": 0.4955,
+      "sdr_sir1": 1.1284
+    },
+    {
+      "game_id": "2026_12_CHI_DET",
+      "away_team": "CHI",
+      "home_team": "DET",
+      "p_home_v33": 0.514196,
+      "margin_v33": 1.719,
+      "glicko2_diff": -0.4192,
+      "sdr_sir1": -0.4673
+    },
+    {
+      "game_id": "2026_12_DEN_PIT",
+      "away_team": "DEN",
+      "home_team": "PIT",
+      "p_home_v33": 0.513755,
+      "margin_v33": 1.155,
+      "glicko2_diff": -2.0227,
+      "sdr_sir1": -1.4156
+    },
+    {
+      "game_id": "2026_12_GB_LA",
+      "away_team": "GB",
+      "home_team": "LAR",
+      "p_home_v33": 0.640537,
+      "margin_v33": 4.914,
+      "glicko2_diff": 0.9072,
+      "sdr_sir1": 0.4338
+    },
+    {
+      "game_id": "2026_12_KC_BUF",
+      "away_team": "KC",
+      "home_team": "BUF",
+      "p_home_v33": 0.565469,
+      "margin_v33": 2.925,
+      "glicko2_diff": 1.8888,
+      "sdr_sir1": 1.9837
+    },
+    {
+      "game_id": "2026_12_LV_CLE",
+      "away_team": "LV",
+      "home_team": "CLE",
+      "p_home_v33": 0.650124,
+      "margin_v33": 5.703,
+      "glicko2_diff": 1.377,
+      "sdr_sir1": 0.7538
+    },
+    {
+      "game_id": "2026_12_NE_LAC",
+      "away_team": "NE",
+      "home_team": "LAC",
+      "p_home_v33": 0.431485,
+      "margin_v33": -1.598,
+      "glicko2_diff": -3.5604,
+      "sdr_sir1": -3.1521
+    },
+    {
+      "game_id": "2026_12_NO_CIN",
+      "away_team": "NO",
+      "home_team": "CIN",
+      "p_home_v33": 0.675396,
+      "margin_v33": 6.444,
+      "glicko2_diff": 2.5724,
+      "sdr_sir1": 2.8118
+    },
+    {
+      "game_id": "2026_12_NYG_IND",
+      "away_team": "NYG",
+      "home_team": "IND",
+      "p_home_v33": 0.422543,
+      "margin_v33": -1.374,
+      "glicko2_diff": -2.7937,
+      "sdr_sir1": -1.9935
+    },
+    {
+      "game_id": "2026_12_NYJ_MIA",
+      "away_team": "NYJ",
+      "home_team": "MIA",
+      "p_home_v33": 0.549717,
+      "margin_v33": 2.19,
+      "glicko2_diff": -0.2606,
+      "sdr_sir1": 0.3332
+    },
+    {
+      "game_id": "2026_12_PHI_DAL",
+      "away_team": "PHI",
+      "home_team": "DAL",
+      "p_home_v33": 0.635915,
+      "margin_v33": 4.858,
+      "glicko2_diff": 1.5919,
+      "sdr_sir1": 2.3929
+    },
+    {
+      "game_id": "2026_12_SEA_SF",
+      "away_team": "SEA",
+      "home_team": "SF",
+      "p_home_v33": 0.519683,
+      "margin_v33": 1.138,
+      "glicko2_diff": 0.6975,
+      "sdr_sir1": 0.3537
+    },
+    {
+      "game_id": "2026_12_TEN_JAX",
+      "away_team": "TEN",
+      "home_team": "JAX",
+      "p_home_v33": 0.764951,
+      "margin_v33": 10.266,
+      "glicko2_diff": 5.4657,
+      "sdr_sir1": 5.5084
+    },
+    {
+      "game_id": "2026_12_WAS_ARI",
+      "away_team": "WAS",
+      "home_team": "ARI",
+      "p_home_v33": 0.418892,
+      "margin_v33": -1.697,
+      "glicko2_diff": -1.8264,
+      "sdr_sir1": -1.1554
+    }
+  ]
+}

@@ -1,0 +1,536 @@
+{
+  "schema": "gse.arxiv_program.alphaxiv_26_papers_manifest.v1",
+  "generated_utc": "2026-11-24T18:31:00Z",
+  "alphaxiv_chat_id": "01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+  "arxiv_api_terms_url": "https://info.arxiv.org/help/api/index.html",
+  "rate_limit_honored": "single batched export.arxiv.org/api/query id_list call (<= 1 req / 3s)",
+  "paper_count": 26,
+  "papers": [
+    {
+      "arxiv_id": "2303.17863",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2303.17863?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2303.17863",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2303.17863v2",
+      "title": "Can the hot hand phenomenon be modelled? A Bayesian hidden Markov approach",
+      "authors": [
+        "Gabriel Calvo",
+        "Carmen Armero",
+        "Luigi Spezia"
+      ],
+      "published": "2023-03-31",
+      "primary_category": "stat.AP",
+      "abstract": "Sports data analytics is a relevant topic in applied statistics that has been growing in importance in recent years. In basketball, a player or team has a hot hand when their performance during a match is better than expected or they are on a streak of making consecutive shots. This phenomenon has generated a great deal of controversy with detractors claiming its non-existence while other authors indicate its evidence. In this work, we present a Bayesian longitudinal hidden Markov model that analyses the hot hand phenomenon in consecutive basketball shots, each of which can be either missed or made. Two possible states (cold or hot) are assumed in the hidden Markov chains of events, and the probability of success for each throw is modelled by considering both the corresponding hidden state and the distance to the basket. This model is applied to a real data set, the Miami Heat team in the season 2005-2006 of the USA National Basketball Association. We show that this model is a powerful tool for assessing the overall performance of a team during a match or a season, and, in particular, for quantifying the magnitude of the team streaks in probabilistic terms.",
+      "target_kernel_id": "BK-191",
+      "gse_mathematical_synthesis": "Difficulty-Controlled 2-State {Cold, Hot} Longitudinal Bayesian Hot-Hand HMM",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2308.02414",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2308.02414?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2308.02414",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2308.02414v3",
+      "title": "A State-Space Perspective on Modelling and Inference for Online Skill Rating",
+      "authors": [
+        "Samuel Duffield",
+        "Samuel Power",
+        "Lorenzo Rimella"
+      ],
+      "published": "2023-08-04",
+      "primary_category": "stat.AP",
+      "abstract": "We summarise popular methods used for skill rating in competitive sports, along with their inferential paradigms and introduce new approaches based on sequential Monte Carlo and discrete hidden Markov models. We advocate for a state-space model perspective, wherein players' skills are represented as time-varying, and match results serve as observed quantities. We explore the steps to construct the model and the three stages of inference: filtering, smoothing and parameter estimation. We examine the challenges of scaling up to numerous players and matches, highlighting the main approximations and reductions which facilitate statistical and computational efficiency. We additionally compare approaches in a realistic experimental pipeline that can be easily reproduced and extended with our open-source Python package, https://github.com/SamDuffield/abile.",
+      "target_kernel_id": "BK-194",
+      "gse_mathematical_synthesis": "State-Space Sequential Skill Filtering & Discrete-Grid Non-Gaussian Rating Propagation (abile)",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2611.08445",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2611.08445?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2611.08445",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2611.08445v1",
+      "title": "A Hidden Markov Preference Model for Online Prediction of Adversary Actions",
+      "authors": [
+        "Angel Daruna",
+        "Michael Cogswell",
+        "Tixiao Shan",
+        "Yi Yao",
+        "Han-Pang Chiu",
+        "Ajay Divakaran"
+      ],
+      "published": "2026-11-05",
+      "primary_category": "cs.LG",
+      "abstract": "A defender anticipating an attacker needs a probability distribution over the attacker's next action from information available before that action occurs. Two structures complicate this: the attacker's behavioral regime persists and can switch within an episode, and each action combines an operation with state-dependent arguments whose feasible values change over time. We capture both with a hidden Markov model whose latent state is the active regime and whose regime-conditioned action law is defined on a feasibility-masked tree of executable actions. The same likelihood forms the next-action distribution and updates the regime belief once the action is seen, and a partially observed prefix contributes its resolved local factors. Estimation separates into convex logistic fits that Baum-Welch reuses when regimes are unlabeled. We derive a reach-weighted nodewise KL expression for regime information, a sequence-wise log-loss bound for switching regime paths, and a uniform fallback guarantee. On the CAGE 2 cyber defense benchmark the filtered latent state is worth 0.8 nats per step, and after a controller switch the loss begins to fall in three steps against ten for a recurrent baseline.",
+      "target_kernel_id": "BK-190",
+      "gse_mathematical_synthesis": "Feasibility-Masked Action-Tree Adversary Regime HMM w/ Reach-Weighted Nodewise KL",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2603.17866",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2603.17866?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2603.17866",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2603.17866v3",
+      "title": "NFL step-and-turn: A generative framework for evaluating player movement in American football",
+      "authors": [
+        "Quang Nguyen",
+        "Ronald Yurko"
+      ],
+      "published": "2026-03-18",
+      "primary_category": "stat.AP",
+      "abstract": "In sports analytics, player tracking data have driven significant advancements in the task of player evaluation. We present a novel generative framework for evaluating the observed frame-by-frame player positioning against a distribution of hypothetical alternatives. We illustrate our approach by modeling the within-play movement of an individual ball carrier in the National Football League (NFL). Specifically, we develop Bayesian multilevel models for frame-level player movement based on two components: step length (distance between successive locations) and turn angle (change in direction between successive steps). Using the step-and-turn models, we perform posterior predictive simulation to generate hypothetical ball carrier steps at each frame during a play. This enables comparison of the observed player movement with a distribution of simulated alternatives using common valuation measures in American football. We apply our framework to tracking data from the first nine weeks of the 2022 NFL season and derive novel player performance metrics based on hypothetical evaluation.",
+      "target_kernel_id": "BK-184",
+      "gse_mathematical_synthesis": "Nguyen-Yurko Bayesian Multilevel Step-Length & Turn-Angle Counterfactual Ballcarrier Value",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2003.10791",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2003.10791?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2003.10791",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2003.10791v1",
+      "title": "Predicting play calls in the National Football League using hidden Markov models",
+      "authors": [
+        "Marius Otting"
+      ],
+      "published": "2020-03-24",
+      "primary_category": "stat.AP",
+      "abstract": "In recent years, data-driven approaches have become a popular tool in a variety of sports to gain an advantage by, e.g., analysing potential strategies of opponents. Whereas the availability of play-by-play or player tracking data in sports such as basketball and baseball has led to an increase of sports analytics studies, equivalent datasets for the National Football League (NFL) were not freely available for a long time. In this contribution, we consider a comprehensive play-by-play NFL dataset provided by www.kaggle.com, comprising 289,191 observations in total, to predict play calls in the NFL using hidden Markov models. The resulting out-of-sample prediction accuracy for the 2018 NFL season is 71.5%, which is substantially higher compared to similar studies on play call predictions in the NFL.",
+      "target_kernel_id": "BK-189",
+      "gse_mathematical_synthesis": "Otting Latent Coordinator Play-Call Tendency HMM (Run vs Pass Conditioned on Game State)",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2002.01193",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2002.01193?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2002.01193",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2002.01193v2",
+      "title": "A copula-based multivariate hidden Markov model for modelling momentum in football",
+      "authors": [
+        "Marius Otting",
+        "Roland Langrock",
+        "Antonello Maruotti"
+      ],
+      "published": "2020-02-04",
+      "primary_category": "stat.AP",
+      "abstract": "We investigate the potential occurrence of change points - commonly referred to as \"momentum shifts\" - in the dynamics of football matches. For that purpose, we model minute-by-minute in-game statistics of Bundesliga matches using hidden Markov models (HMMs). To allow for within-state correlation of the variables considered, we formulate multivariate state-dependent distributions using copulas. For the Bundesliga data considered, we find that the fitted HMMs comprise states which can be interpreted as a team showing different levels of control over a match. Our modelling framework enables inference related to causes of momentum shifts and team tactics, which is of much interest to managers, bookmakers, and sports fans.",
+      "target_kernel_id": "BK-192",
+      "gse_mathematical_synthesis": "Multivariate State-Dependent Copula-HMM In-Game Possession & Pressure Momentum",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2601.00748",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2601.00748?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2601.00748",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2601.00748v1",
+      "title": "A Machine Learning Framework for Off Ball Defensive Role and Performance Evaluation in Football",
+      "authors": [
+        "Sean Groom",
+        "Shuo Wang",
+        "Francisco Belo",
+        "Axl Rice",
+        "Liam Anderson"
+      ],
+      "published": "2026-01-02",
+      "primary_category": "cs.LG",
+      "abstract": "Evaluating off-ball defensive performance in football is challenging, as traditional metrics do not capture the nuanced coordinated movements that limit opponent action selection and success probabilities. Although widely used possession value models excel at appraising on-ball actions, their application to defense remains limited. Existing counterfactual methods, such as ghosting models, help extend these analyses but often rely on simulating \"average\" behavior that lacks tactical context. To address this, we introduce a covariate-dependent Hidden Markov Model (CDHMM) tailored to corner kicks, a highly structured aspect of football games. Our label-free model infers time-resolved man-marking and zonal assignments directly from player tracking data. We leverage these assignments to propose a novel framework for defensive credit attribution and a role-conditioned ghosting method for counterfactual analysis of off-ball defensive performance. We show how these contributions provide a interpretable evaluation of defensive contributions against context-aware baselines.",
+      "target_kernel_id": "BK-186",
+      "gse_mathematical_synthesis": "Covariate-Dependent HMM (CDHMM) Man/Zone Assignment & Role-Conditioned Off-Ball Ghosting",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2607.01722",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2607.01722?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2607.01722",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2607.01722v2",
+      "title": "An Adaptive Glicko-2 Rating Framework for Probabilistic Football Forecasting and Season Simulation",
+      "authors": [
+        "Bich Van Nguyen",
+        "Nam Anh Tran"
+      ],
+      "published": "2026-07-02",
+      "primary_category": "stat.AP",
+      "abstract": "Football match outcome prediction is a challenging problem because team strength changes over time, match outcomes contain a high level of randomness, and draws play a central role in the result structure. Classical rating systems such as Elo provide simple and interpretable dynamic summaries of team ability, but they do not explicitly model uncertainty and often ignore football-specific contextual information. This paper proposes an adaptive Glicko-2-based rating framework for probabilistic football forecasting and leaguelevel season simulation. The proposed framework extends the standard Glicko-2 model by incorporating football-specific mechanisms, including margin-of-victory adjustment, dominance weighting, structural shocks, home advantage modelling, and an ordered-logit draw model. The framework estimates latent team strength dynamically, converts rating differences into win-draw-loss probabilities, and uses these probabilities to simulate the remaining part of a league season through Monte Carlo sampling.",
+      "target_kernel_id": "BK-196",
+      "gse_mathematical_synthesis": "Adaptive Glicko-2 (mu, phi, sigma) w/ MOV, Dominance Weighting & Structural Roster Shocks",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2606.24171",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2606.24171?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2606.24171",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2606.24171v1",
+      "title": "Predicting the 2026 FIFA World Cup with Sufficient Dimension Reduction of Elo Rating Histories",
+      "authors": [
+        "Mina Rezaei",
+        "S. Yaser Samadi"
+      ],
+      "published": "2026-06-23",
+      "primary_category": "stat.AP",
+      "abstract": "We study probabilistic forecasting of the 2026 FIFA World Cup, the first edition with 48 teams and an added Round of 32. The main idea is to describe team strength not only by the current Elo rating, but by a short history of recent Elo differences. We then reduce this history to a few informative directions using categorical sufficient dimension reduction (SDR). The reduced scores are used in a Poisson double-regression model for home and away goals, which gives full outcome probabilities. We compare eleven models, including logistic regression, standard Poisson regression, ARIMA, and neural-network forecasts of the Elo series, gradient boosting, an ensemble model, and four categorical SDR variants based on sliced inverse regression (SIR) and sliced average variance estimation (SAVE). The models are evaluated out of sample on the 2018 and 2022 World Cups using the ranked probability score (RPS). The results show that SDR-based poisson models improve the traditional approaches, suggesting that recent Elo history contains useful predictive information that is not captured by the current Elo difference alone.",
+      "target_kernel_id": "BK-197",
+      "gse_mathematical_synthesis": "Sufficient Dimension Reduction (SIR & SAVE) of Multi-Week Elo Rating Histories",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2609.23668",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2609.23668?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2609.23668",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2609.23668v2",
+      "title": "Fast Graph Laplacian Estimation using Effective Resistance",
+      "authors": [
+        "Christoffer Kjellson",
+        "Claudio Altafini",
+        "Emma Tegling"
+      ],
+      "published": "2026-09-20",
+      "primary_category": "eess.SP",
+      "abstract": "Inferring network topology from noisy node observations is a central problem in graph signal processing. In this paper, we consider Laplacian-constrained graph estimation for Gaussian Markov random fields, focusing on the underdetermined regime in which the number of samples is smaller than the number of graph nodes. Existing approaches often formulate the problem as a sparsity-regularized maximum-likelihood estimation problem. While effective, such methods typically require iterative optimization and are often computationally demanding, particularly under Laplacian constraints. Instead, we propose a non-iterative estimator of graph Laplacians that uses effective resistance for regularization, and evaluate the method using a simple sparsification procedure. Experiments show that with some trade-off in edge and weight recovery on the considered dataset, computational cost for moderately sized graphs can be substantially reduced.",
+      "target_kernel_id": "BK-198",
+      "gse_mathematical_synthesis": "Fast Non-Iterative Schedule Graph Laplacian Estimator via Pairwise Effective Resistance",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2606.03332",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2606.03332?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2606.03332",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2606.03332v1",
+      "title": "Tailoring Strictly Proper Scoring Rules for Downstream Tasks: An Application to Causal Inference",
+      "authors": [
+        "Roman Plaud",
+        "Alexandre Perez-Lebel",
+        "Antoine Saillenfest",
+        "Thomas Bonald",
+        "Marine Le Morvan",
+        "Gael Varoquaux"
+      ],
+      "published": "2026-06-02",
+      "primary_category": "cs.LG",
+      "abstract": "Probabilistic models are typically trained using task-agnostic objectives like log-loss, which can lead to significant errors in downstream estimation. This disconnect is especially critical in Inverse Probability Weighting (IPW) for causal inference, where propensity score errors near $0$ and $1$ often lead to high bias and variance. We propose a principled framework for deriving task-specific strictly proper scoring rules by matching the local curvature of the downstream error metric. We apply this to the Average Treatment Effect (ATE) estimation, deriving a closed-form loss and its corresponding canonical probability mapping that can be readily integrated with any model like a neural network or a gradient boosting algorithm. Extensive evaluations on causal inference benchmarks demonstrate that our tailored objective consistently outperforms standard likelihood-based and covariate-balancing approaches.",
+      "target_kernel_id": "BK-203",
+      "gse_mathematical_synthesis": "Local-Curvature-Matched Strictly Proper Scoring Rules for Downstream Decision Boundaries",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2604.24517",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2604.24517?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2604.24517",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2604.24517v2",
+      "title": "Prior-Agnostic Robust Forecast Aggregation",
+      "authors": [
+        "Zhi Chen",
+        "Cheng Peng",
+        "Wei Tang"
+      ],
+      "published": "2026-04-27",
+      "primary_category": "cs.LG",
+      "abstract": "Robust forecast aggregation combines the predictions of multiple information sources to perform well in the worst case across all possible information structures. Previous work largely focuses on settings with a known binary state space, where the state is either 0 or 1. We study prior-agnostic robust forecast aggregation in which the aggregator observes only experts' reports, yet is ignorant of both the underlying joint information structure and the full prior, including the underlying state space. Unlike the standard model that fixes the binary state space {0, 1}, we allow the (binary) unknown state values to be arbitrary numbers in [0, 1], so the same reported probability may correspond to very different realized outcome frequencies across environments. Our main contribution is a simple, explicit, closed-form log-odds aggregator that linearly pools forecasts in logit space, together with (nearly-)tight minimax-regret guarantees across three knowledge regimes. We first show that under conditionally independent (CI) signals, robust aggregation with an unknown state space is strictly harder than in the known-state setting by establishing a larger lower bound, and our aggregation rule can achieve a worst-case regret of 0.0255. Along the way, we also characterize tight regret bounds for Blackwell-ordered structures and for general information structures. In the classical setting with known state space {0,1}, our aggregator achieves regret strictly below 0.0226 for CI structures. To the best of our knowledge, this is the first explicit closed-form aggregator that achieves a regret upper bound strictly less than 0.0226. Finally, we extend the model where the aggregator additionally knows each expert's marginal forecast distribution; in this setting, with the CI structures, we show that a generalized log-odds rule achieves regret of 0.0228, complementing with a lower bound of 0.0225.",
+      "target_kernel_id": "BK-200",
+      "gse_mathematical_synthesis": "Prior-Agnostic Minimax-Regret Closed-Form Log-Odds Forecast Aggregator (<0.0226 Regret)",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2604.01491",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2604.01491?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2604.01491",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2604.01491v2",
+      "title": "Opponent-Adjusted Evaluation of NFL Pass Protection and Pass Rush",
+      "authors": [
+        "Jonathan Pipping-Gamon",
+        "Maximilian Gebauer",
+        "Victoria Lee",
+        "Kenny Watts",
+        "Abraham J. Wyner"
+      ],
+      "published": "2026-04-02",
+      "primary_category": "stat.AP",
+      "abstract": "Evaluating NFL pass protectors and rushers is difficult because observed win rates reflect both player performance and the difficulty of the blocking assignments each player faces. Using Hudl player coordinates and blocking annotations from the 2021 NFL regular season, we estimate blocker and rusher strength jointly from initial blocking matchups. A ridge-regularized Bradley--Terry model uses early pass rush wins and losses within 2.5 seconds of the snap, while a multinomial extension models full-play losses, wins, pressures, and sacks. To summarize full-play performance, we use the outcomes' conditional associations with offensive expected points added (EPA) to weight predicted probabilities, giving ratings of expected disruption produced by rushers or allowed by blockers. In held-out Weeks 16--18, the early and final models reduce log loss by 4.5% and 3.6%, respectively, relative to historical matchup baselines whose smoothing strengths are selected by cross-validation; 95% game-bootstrap intervals for both reductions are above zero. The resulting ratings place observed success in the context of opponents and protection help, with game-bootstrap intervals quantifying sampling uncertainty in early strength and full-play disruption.",
+      "target_kernel_id": "BK-183",
+      "gse_mathematical_synthesis": "Ridge Bradley-Terry Early (<2.5s) Pass-Rush Win + 4-Outcome Multinomial EPA Disruption",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2607.08744",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2607.08744?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2607.08744",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2607.08744v1",
+      "title": "Algorithmic Expert Aggregation",
+      "authors": [
+        "Wei Tang",
+        "Hanrui Zhang"
+      ],
+      "published": "2026-07-09",
+      "primary_category": "cs.GT",
+      "abstract": "Forecast aggregation aims to combine information from multiple Bayesian experts' forecasts into an aggregate forecast. In much of this literature, however, the aggregate forecast is optimized for a particular loss or robustness criterion and need not itself be calibrated with respect to the outcome. We introduce and study expert aggregation, where the goal is instead to aggregate Bayesian experts into a new expert that continues to provide calibrated forecasts. In particular, we consider a setting where each input expert reports calibrated predictions, and the aggregator observes the prior distribution over states, and the input experts, but not the underlying Bayes probabilities of the states. We ask whether one can (i) construct a calibrated output expert that Blackwell refines a target expert and cannot be further Blackwell improved using the available information; and (ii) when a proper loss is specified, compute a nearly loss-optimal expert among all such refinements. We formulate calibrated experts as reduced-form information structures and measure refinement by Blackwell dominance of the induced prediction distributions. We characterize the constructible output experts through observable linear information: the input experts generate a linear system whose row space determines which calibrated output predictions are identifiable, and a new expert is constructible exactly when its predictions lie in the associated observable nonnegative cone. We establish a sharp algorithmic picture. When randomized output experts are allowed, both questions above admit efficient algorithms. In contrast, deterministic output experts are computationally intractable: deciding whether a deterministic calibrated refinement exists is $\\mathsf{NP}$-hard, and deterministic proper-loss optimization admits no multiplicative PTAS unless $\\mathsf{P}=\\mathsf{NP}$.",
+      "target_kernel_id": "BK-202",
+      "gse_mathematical_synthesis": "Algorithmic Expert Aggregation in the Blackwell Nonnegative Identifiable Calibration Cone",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2606.31020",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2606.31020?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2606.31020",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2606.31020v1",
+      "title": "Robust Aggregation of Calibrated Forecasts",
+      "authors": [
+        "Xinxiang Guo",
+        "Yingkai Li",
+        "Yifen Mu"
+      ],
+      "published": "2026-06-30",
+      "primary_category": "econ.TH",
+      "abstract": "Decision-makers often rely on multiple probabilistic forecasts that are individually calibrated but need not be fully informative. We develop a framework for aggregating such forecasts when the decision-maker knows only that experts satisfy calibration. We show that the joint distribution of calibrated forecasts can contain decision-relevant information that is unavailable from any single expert, so the standard optimal-in-hindsight (OIH) benchmark may substantially understate attainable performance. To formalize this idea, we introduce a robust max-min benchmark: the best payoff a decision-maker can guarantee against all profile-wise conditional-mean mappings compatible with calibration. This benchmark is tractable, admits a linear-programming formulation, and dominates the OIH benchmark up to calibration error. It can nevertheless be strictly below the Bayesian benchmark, clarifying the value of knowing experts' information structures. Finally, we provide online algorithms that attain the robust benchmark under forecast-only feedback and stronger contextual benchmarks under state feedback.",
+      "target_kernel_id": "BK-202",
+      "gse_mathematical_synthesis": "Robust Max-Min Linear-Programming Aggregation of Calibrated Forecasts",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2607.20239",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2607.20239?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2607.20239",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2607.20239v1",
+      "title": "Adaptive Bayesian Online Learning via Expert Aggregation",
+      "authors": [
+        "Jungbin Jun",
+        "Ilsang Ohn"
+      ],
+      "published": "2026-07-22",
+      "primary_category": "stat.ML",
+      "abstract": "Bayesian online learning promises uncertainty-aware prediction on data streams, but its performance hinges on inferential choices, including learning rates, prior distributions and variational families, which are usually fixed before seeing the stream. We address this by treating Bayesian update rules as experts and aggregating the Bayesian experts according to sequential predictive losses. We prove that the resulting aggregate competes with the best expert in hindsight at an aggregation cost determined by how each expert's per-round performance is evaluated. We instantiate the framework in online conformal inference and Gaussian process regression. The conformal inference application yields a smoothed Bayesian counterpart of adaptive conformal inference with long-run randomized coverage, while the Gaussian process application gives an oracle inequality in cumulative predictive Kullback-Leibler risk and adaptation to unknown Holder smoothness up to logarithmic factors. Experiments show that the aggregate tracks strong experts without oracle expert selection.",
+      "target_kernel_id": "BK-204",
+      "gse_mathematical_synthesis": "Jun-Ohn Adaptive Bayesian Online Learning (ABOL) Expert Aggregation over ACI Step-Sizes",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2111.03153",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2111.03153?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2111.03153",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2111.03153v2",
+      "title": "Are You Smarter Than a Random Expert? The Robust Aggregation of Substitutable Signals",
+      "authors": [
+        "Eric Neyman",
+        "Tim Roughgarden"
+      ],
+      "published": "2021-11-04",
+      "primary_category": "cs.GT",
+      "abstract": "The problem of aggregating expert forecasts is ubiquitous in fields as wide-ranging as machine learning, economics, climate science, and national security. Despite this, our theoretical understanding of this question is fairly shallow. This paper initiates the study of forecast aggregation in a context where experts' knowledge is chosen adversarially from a broad class of information structures. While in full generality it is impossible to achieve a nontrivial performance guarantee, we show that doing so is possible under a condition on the experts' information structure that we call \\emph{projective substitutes}. The projective substitutes condition is a notion of informational substitutes: that there are diminishing marginal returns to learning the experts' signals. We show that under the projective substitutes condition, taking the average of the experts' forecasts improves substantially upon the strategy of trusting a random expert. We then consider a more permissive setting, in which the aggregator has access to the prior. We show that by averaging the experts' forecasts and then \\emph{extremizing} the average by moving it away from the prior by a constant factor, the aggregator's performance guarantee is substantially better than is possible without knowledge of the prior. Our results give a theoretical grounding to past empirical research on extremization and help give guidance on the appropriate amount to extremize.",
+      "target_kernel_id": "BK-201",
+      "gse_mathematical_synthesis": "Neyman-Roughgarden Projective-Substitutes Signal Averaging & Prior-Relative Extremization",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2608.28482",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2608.28482?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2608.28482",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2608.28482v2",
+      "title": "How Proper Scoring Rules Shape LLM Forecasting",
+      "authors": [
+        "Benjamin Turtel",
+        "Paul Wilczewski",
+        "Kris Skotheim",
+        "Ville A. Satopaa",
+        "Philip E. Tetlock"
+      ],
+      "published": "2026-08-28",
+      "primary_category": "cs.LG",
+      "abstract": "This paper evaluates how reward function choice shapes the performance and behavior of LLM forecasters. We compare five proper scoring rules as training objectives for binary forecasts of resolved real-world events. Although the rules share the same theoretical incentive for truthful probability reporting, the resulting models differ in calibration, probability use, and estimated profiles of bias, information, and noise, with smaller differences in aggregate accuracy and discrimination. The Brier-trained model has the lowest observed Brier score and highest AUC-ROC, while the log-trained model has the highest observed log score and lowest calibration error. Models with similar aggregate performance also reach that performance through different combinations of bias, information, and noise. Proper scoring rules therefore need not behave interchangeably as training objectives. Reward choice may shape not only how well an LLM forecasts, but how its forecasting errors are structured.",
+      "target_kernel_id": "BK-203",
+      "gse_mathematical_synthesis": "Turtel-Satopaa-Tetlock Dual Brier-Discrimination vs Log-Score-Calibration Objective Blending",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2106.00170",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2106.00170?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2106.00170",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2106.00170v3",
+      "title": "Adaptive Conformal Inference Under Distribution Shift",
+      "authors": [
+        "Isaac Gibbs",
+        "Emmanuel Candes"
+      ],
+      "published": "2021-06-01",
+      "primary_category": "stat.ME",
+      "abstract": "We develop methods for forming prediction sets in an online setting where the data generating distribution is allowed to vary over time in an unknown fashion. Our framework builds on ideas from conformal inference to provide a general wrapper that can be combined with any black box method that produces point predictions of the unseen label or estimated quantiles of its distribution. While previous conformal inference methods rely on the assumption that the data points are exchangeable, our adaptive approach provably achieves the desired coverage frequency over long-time intervals irrespective of the true data generating process. We accomplish this by modelling the distribution shift as a learning problem in a single parameter whose optimal value is varying over time and must be continuously re-estimated. We test our method, adaptive conformal inference, on two real world datasets and find that its predictions are robust to visible and significant distribution shifts.",
+      "target_kernel_id": "BK-204",
+      "gse_mathematical_synthesis": "Gibbs-Candes Adaptive Conformal Inference (ACI) Under Arbitrary Distribution Shift",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2412.02777",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2412.02777?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2412.02777",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2412.02777v1",
+      "title": "How to quantify the coherence of a set of beliefs",
+      "authors": [
+        "Rowan Hess",
+        "Lionel Levine"
+      ],
+      "published": "2024-12-03",
+      "primary_category": "math.PR",
+      "abstract": "Given conflicting probability estimates for a set of events, how can we quantify how much they conflict? How can we find a single probability distribution that best encapsulates the given estimates? One approach is to minimize a loss function such as binary KL-divergence that quantifies the dissimilarity between the given estimates and the candidate probability distribution. Given a set of events, we characterize the facets of the polytope of coherent probability estimates about those events. We explore two applications of these ideas: eliciting the beliefs of large language models, and merging expert forecasts into a single coherent forecast.",
+      "target_kernel_id": "BK-205",
+      "gse_mathematical_synthesis": "Hess-Levine Binary-KL Projection onto the Coherent Probability Polytope",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2505.22332",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2505.22332?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2505.22332",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2505.22332v2",
+      "title": "Credal Prediction based on Relative Likelihood",
+      "authors": [
+        "Timo Lohr",
+        "Paul Hofman",
+        "Felix Mohr",
+        "Eyke Hullermeier"
+      ],
+      "published": "2025-05-28",
+      "primary_category": "stat.ML",
+      "abstract": "Predictions in the form of sets of probability distributions, so-called credal sets, provide a suitable means to represent a learner's epistemic uncertainty. In this paper, we propose a theoretically grounded approach to credal prediction based on the statistical notion of relative likelihood: The target of prediction is the set of all (conditional) probability distributions produced by the collection of plausible models, namely those models whose relative likelihood exceeds a specified threshold. This threshold has an intuitive interpretation and allows for controlling the trade-off between correctness and precision of credal predictions. We tackle the problem of approximating credal sets defined in this way by means of suitably modified ensemble learning techniques. To validate our approach, we illustrate its effectiveness by experiments on benchmark datasets demonstrating superior uncertainty representation without compromising predictive performance. We also compare our method against several state-of-the-art baselines in credal prediction.",
+      "target_kernel_id": "BK-205",
+      "gse_mathematical_synthesis": "Lohr-Hullermeier Relative-Likelihood Credal Prediction Set {p : L(p)/L(p_hat) >= alpha}",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2503.16395",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2503.16395?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2503.16395",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2503.16395v4",
+      "title": "Truthful Elicitation of Imprecise Forecasts",
+      "authors": [
+        "Anurag Singh",
+        "Siu Lun Chau",
+        "Krikamol Muandet"
+      ],
+      "published": "2025-03-20",
+      "primary_category": "cs.LG",
+      "abstract": "The quality of probabilistic forecasts is crucial for decision-making under uncertainty. While proper scoring rules incentivize truthful reporting of precise forecasts, they fall short when forecasters face epistemic uncertainty about their beliefs, limiting their use in safety-critical domains where decision-makers (DMs) prioritize proper uncertainty management. To address this, we propose a framework for scoring imprecise forecasts -- forecasts given as a set of beliefs. Despite existing impossibility results for deterministic scoring rules, we enable truthful elicitation by drawing connection to social choice theory and introducing a two-way communication framework where DMs first share their aggregation rules (e.g., averaging or min-max) used in downstream decisions for resolving forecast ambiguity. This, in turn, helps forecasters resolve indecision during elicitation. We further show that truthful elicitation of imprecise forecasts is achievable using proper scoring rules randomized over the aggregation procedure. Our approach allows DM to elicit and integrate the forecaster's epistemic uncertainty into their decision-making process, thus improving credibility.",
+      "target_kernel_id": "BK-205",
+      "gse_mathematical_synthesis": "Singh-Muandet Truthful Imprecise Elicitation & Min-Max Ambiguity-Averse Abstention",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2501.05873",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2501.05873?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2501.05873",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2501.05873v1",
+      "title": "Forecasting Soccer Matches through Distributions",
+      "authors": [
+        "Tiago Mendes-Neves",
+        "Yassine Baghoussi",
+        "Luis Meireles",
+        "Carlos Soares",
+        "Joao Mendes-Moreira"
+      ],
+      "published": "2025-01-10",
+      "primary_category": "stat.AP",
+      "abstract": "Forecasting sporting events encapsulate a compelling intellectual endeavor, underscored by the substantial financial activity of an estimated $80 billion wagered in global sports betting during 2022, a trend that grows yearly. Motivated by the challenges set forth in the Springer Soccer Prediction Challenge, this study presents a method for forecasting soccer match outcomes by forecasting the shot quantity and quality distributions. The methodology integrates established ELO ratings with machine learning models. The empirical findings reveal that, despite the constraints of the challenge, this approach yields positive returns, taking advantage of the established market odds.",
+      "target_kernel_id": "BK-188",
+      "gse_mathematical_synthesis": "Joint Opportunity-Quantity x Per-Play-Quality Distribution Scoring + Elo Coupling",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2409.04889",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2409.04889?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2409.04889",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2409.04889v1",
+      "title": "Moving from Machine Learning to Statistics: the case of Expected Points in American football",
+      "authors": [
+        "Ryan S. Brill",
+        "Ryan Yee",
+        "Sameer K. Deshpande",
+        "Abraham J. Wyner"
+      ],
+      "published": "2024-09-07",
+      "primary_category": "stat.AP",
+      "abstract": "Expected points is a value function fundamental to player evaluation and strategic in-game decision-making across sports analytics, particularly in American football. To estimate expected points, football analysts use machine learning tools, which are not equipped to handle certain challenges. They suffer from selection bias, display counter-intuitive artifacts of overfitting, do not quantify uncertainty in point estimates, and do not account for the strong dependence structure of observational football data. These issues are not unique to American football or even sports analytics; they are general problems analysts encounter across various statistical applications, particularly when using machine learning in lieu of traditional statistical models. We explore these issues in detail and devise expected points models that account for them. We also introduce a widely applicable novel methodological approach to mitigate overfitting, using a catalytic prior to smooth our machine learning models.",
+      "target_kernel_id": "BK-185",
+      "gse_mathematical_synthesis": "Brill-Wyner Selection-Bias-Corrected Expected Points w/ Synthetic Catalytic Prior Smoothing",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2508.05891",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2508.05891?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2508.05891",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2508.05891v1",
+      "title": "Bayesian weighted discrete-time dynamic models for association football prediction",
+      "authors": [
+        "Roberto Macri-Demartino",
+        "Leonardo Egidi",
+        "Nicola Torelli"
+      ],
+      "published": "2025-08-07",
+      "primary_category": "stat.ME",
+      "abstract": "In recent years, great emphasis has been placed on the prediction of association football. Due to this, several studies have proposed different types of statistical models to predict the outcome of a football match. However, most existing approaches usually assume that the offensive and defensive abilities of teams remain static over time. We introduce a Bayesian dynamic approach for football goal based models that uses period-specific commensurate priors to flexibly weight the evolution of attacking and defensive abilities. Our approach assigns separate, time varying precisions for each ability and period, controlled via spike and slab hyperpriors. This adaptive shrinkage borrows information about teams' strength when past and current performance aligns and allows rapid adjustments when teams experience substantial changes (e.g., transfer windows or coaching changes). We integrate this framework into six standard goal based models evaluating predictive performance using data from the last five seasons of the German Bundesliga, English Premier League, and Spanish La Liga. Compared with the other discrete time dynamic models, our adaptive approach yields better predictive performance. The proposed methodology has also been implemented in the free and open source R package footBayes.",
+      "target_kernel_id": "BK-195",
+      "gse_mathematical_synthesis": "Period-Specific Commensurate Dynamic Prior w/ Spike-and-Slab Regime Precision (footBayes)",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "arxiv_id": "2109.07570",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2109.07570?chatId=01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+      "arxiv_url": "https://arxiv.org/abs/2109.07570",
+      "versioned_arxiv_url": "https://arxiv.org/abs/2109.07570v1",
+      "title": "Predicting the outcome of team movements -- Player time series analysis using fuzzy and deep methods for representation learning",
+      "authors": [
+        "Omid Shokrollahi",
+        "Bahman Rohani",
+        "Amin Nobakhti"
+      ],
+      "published": "2021-09-13",
+      "primary_category": "cs.LG",
+      "abstract": "We extract and use player position time-series data, tagged along with the action types, to build a competent model for representing team tactics behavioral patterns and use this representation to predict the outcome of arbitrary movements. We provide a framework for the useful encoding of short tactics and space occupations in a more extended sequence of movements or tactical plans. We investigate game segments during a match in which the team in possession of the ball regularly attempts to reach a position where they can take a shot at goal for a single game. A carefully designed and efficient kernel is employed using a triangular fuzzy membership function to create multiple time series for players' potential of presence at different court regions. Unsupervised learning is then used for time series using triplet loss and deep neural networks with exponentially dilated causal convolutions for the derived multivariate time series. This works key contribution lies in its approach to model how short scenes contribute to other longer ones and how players occupies and creates new spaces in-game court. We discuss the effectiveness of the proposed approach for prediction and recognition tasks on the professional basketball SportVU dataset for the 2015-16 half-season. The proposed system demonstrates descent functionality even with relatively small data.",
+      "target_kernel_id": "BK-187",
+      "gse_mathematical_synthesis": "Triangular Fuzzy Spatial Zone Membership + Exponentially Dilated Causal Convolution Drive Score",
+      "status": "WIRED_AND_VERIFIED_IN_V31_TO_V35",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    }
+  ]
+}

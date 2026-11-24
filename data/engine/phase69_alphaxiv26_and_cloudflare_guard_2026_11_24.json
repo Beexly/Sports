@@ -1,0 +1,26 @@
+{
+  "schema": "PHASE69_ALPHAXIV26_AND_CLOUDFLARE_PAID_GUARD_V31",
+  "generated_at": "2026-11-24T18:31:32Z",
+  "kernels": [
+    "BK-181",
+    "BK-182"
+  ],
+  "paper_count": 26,
+  "chat_id": "01a20c93-ad1d-7c9d-97d6-d2fcc3936cc6",
+  "cloudflare_sleep_routing_sample": {
+    "allowed": false,
+    "neon_sleep_window_active": true,
+    "requested_surface": "NEON_POSTGRES_QUERY",
+    "routed_to": "CLOUDFLARE_R2_PARQUET_JSON_PIPELINE",
+    "observability_sink": "WORKERS_TRACE_EVENTS_LOGPUSH",
+    "capabilities_governed": [
+      "EMAIL_SENDING_SEND_EMAIL_BINDING",
+      "PIPELINES_R2_ICEBERG_PARQUET_JSON",
+      "CONTAINERS_ISOLATED_COMPUTE",
+      "WORKERS_TRACE_EVENTS_LOGPUSH",
+      "DYNAMIC_WORKERS_AGENT_SANDBOX",
+      "DURABLE_OBJECTS_CONSISTENT_KV_STATE"
+    ],
+    "reason": "NEON_SLEEP_WINDOW_BLOCK: 08:30-12:30 UTC active; zero Postgres wakeups permitted. Serve from Cloudflare R2 Parquet/JSON Pipeline snapshot."
+  }
+}
