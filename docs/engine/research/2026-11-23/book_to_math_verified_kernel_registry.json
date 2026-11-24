@@ -318,6 +318,54 @@
       ],
       "oos_verdict": "KEPT_INFRA_VERIFIED",
       "oos_evidence": "Live SportsDataverse NFL/NBA/NHL/CFB modules + 1,658-record LanceDB BM25/Dense RRF hybrid lakehouse (26.5ms avg query) + live pyalex OpenAlex scholarly harvest."
+    },
+    {
+      "id": "BK-28",
+      "name": "Beta Calibration (Kull, Silva Filho & Flach, AISTATS 2017)",
+      "source_book": "Kull et al. (2017) + Walsh & Joshi (2024 MLWA) calibration-first betting stack",
+      "function": "bk28_fit_beta_calibration, bk28_apply_beta_calibration",
+      "wired_in": [
+        "intelligence/kernels/deep_calibration_and_game_kernels_v6.py",
+        "intelligence/models/prop_alpha_v6_master_ensemble.py"
+      ],
+      "oos_verdict": "KEPT_V6_WIRED",
+      "oos_evidence": "3-parameter asymmetric monotone calibration (a*log(p) - b*log(1-p) + c) fitted strictly on 2025 full-season OOS with fail-closed identity shrinkage."
+    },
+    {
+      "id": "BK-29",
+      "name": "Turnover, 3rd-Down & Red-Zone Scoring Luck Decomposition",
+      "source_book": "Football Analytics with Python and R (Eager & Erickson) + Billion-Dollar Bet + 491,019-play PBP",
+      "function": "bk29_turnover_rz_luck_regression",
+      "wired_in": [
+        "intelligence/kernels/deep_calibration_and_game_kernels_v6.py",
+        "intelligence/models/game_alpha_v4_master_pbp_stack.py"
+      ],
+      "oos_verdict": "KEPT_GAME_V4_WIRED",
+      "oos_evidence": "Separates sticky early-down EPA/success from regressible fumble recovery luck (50% mean), RZ TD% (57% mean), and 3rd-down divergence."
+    },
+    {
+      "id": "BK-30",
+      "name": "Non-Gaussian Zero-Inflated Skewed Gamma Yardage Survival Pricer",
+      "source_book": "books-a-sports/PickingWinners.pdf (Liu & Liu, POM 2023) + ssrn-3393127.pdf (Haugh & Singal)",
+      "function": "bk30_skewed_gamma_over_prob",
+      "wired_in": [
+        "intelligence/kernels/deep_calibration_and_game_kernels_v6.py",
+        "intelligence/models/prop_alpha_v6_master_ensemble.py"
+      ],
+      "oos_verdict": "KEPT_V6_WIRED",
+      "oos_evidence": "Models strictly positive right-skewed yardage distributions via Gamma survival stacked with BK-22 quantiles via Walsh-Joshi 3-way OOF blending."
+    },
+    {
+      "id": "BK-31",
+      "name": "Coach 4th-Down Aggressiveness, RZ-Stall & Kicker FG-Over-Expected Physics",
+      "source_book": "Doinkalytics (MIT Sloan) + 11-season PBP kicker distance accuracy & coaching 4th-down go-for-it rates",
+      "function": "bk31_coach_rz_kicker_fg_expected",
+      "wired_in": [
+        "intelligence/kernels/deep_calibration_and_game_kernels_v6.py",
+        "intelligence/models/prop_alpha_v6_master_ensemble.py"
+      ],
+      "oos_verdict": "KEPT_V6_WIRED",
+      "oos_evidence": "Combines coach 4th-down go-for-it suppression, team/opponent RZ stall rate, kicker FG-over-expected skill, and wind/dome ball-flight physics."
     }
   ]
 }
