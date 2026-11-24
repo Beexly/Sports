@@ -27,6 +27,19 @@
  *     REFRESH_STALE_AFTER_MINUTES SLA — i.e. only when the pipeline is already
  *     broken. With a healthy scheduler this code never does any work at all,
  *     so it cannot alter behaviour of a working system.
+ *   - QUIET-WINDOW AWARE. Two rules, both required:
+ *     (a) Nothing runs inside the declared 02:30-06:30 CT Neon quiet window.
+ *         No refresh cron is scheduled there by design, so staleness at 03:00
+ *         is expected, not an outage — and running ingestion then would wake
+ *         Neon inside the window the platform is deliberately keeping asleep.
+ *         The check happens BEFORE the first query, so the failsafe issues no
+ *         queries at all inside the window.
+ *     (b) The stale test uses the quiet-window-aware EFFECTIVE age, not the
+ *         raw age. Every night's last odds insert ages ~4h across the window,
+ *         so on raw age the failsafe would fire at 06:31 CT — 29 minutes
+ *         before the scheduled 07:00 CT refresh — and duplicate it. Effective
+ *         age discounts exactly that window and nothing else, so a genuinely
+ *         dead scheduler still crosses 240m outside the window and still heals.
  *   - DURABLE COOLDOWN. A Neon-backed lease (JarvisMemoryEvent, same pattern as
  *     free-spine-durable.ts — no migration) caps attempts to one per
  *     HEARTBEAT_COOLDOWN_MINUTES across ALL serverless isolates. Public traffic
@@ -48,7 +61,11 @@
 import { db, isStubMode } from "@sports/db";
 import { runBoardFillPipeline } from "@sports/ingestion-pipeline";
 import { recordFreeIngestionRun } from "@/lib/data-sources/free-ingestion-run";
-import { REFRESH_STALE_AFTER_MINUTES } from "@/lib/data-reliability/refresh-sla";
+import {
+  REFRESH_STALE_AFTER_MINUTES,
+  classifyRefreshFreshnessQuietWindowAware,
+  isRefreshQuietWindow,
+} from "@/lib/data-reliability/refresh-sla";
 
 /** Durable lease scope (JarvisMemoryEvent) — no schema migration required. */
 export const TRAFFIC_HEARTBEAT_SCOPE = "ops.traffic-heartbeat.lease";
@@ -64,6 +81,7 @@ export const HEARTBEAT_COOLDOWN_MINUTES = 30;
 export type TrafficHeartbeatOutcome =
   | "disabled"
   | "stub"
+  | "quiet-window"
   | "fresh"
   | "cooling-down"
   | "ran"
@@ -71,8 +89,16 @@ export type TrafficHeartbeatOutcome =
 
 export interface TrafficHeartbeatResult {
   readonly outcome: TrafficHeartbeatOutcome;
-  /** Age of the last ingestion SUCCESS at decision time, when known. */
+  /** Raw age of the last ingestion SUCCESS at decision time, when known. */
   readonly ingestionAgeMinutes: number | null;
+  /**
+   * Age with the declared quiet-window overlap discounted — the number the
+   * SLA is applied to. Shown alongside the raw age so a reader can see why a
+   * raw-stale reading did not trigger (or a raw-fresh one did).
+   */
+  readonly effectiveAgeMinutes: number | null;
+  /** Minutes of the raw interval that fell inside the quiet window. */
+  readonly quietWindowMinutes: number;
   readonly reason: string;
 }
 
@@ -80,23 +106,32 @@ function result(
   outcome: TrafficHeartbeatOutcome,
   ingestionAgeMinutes: number | null,
   reason: string,
+  ages: {
+    readonly effectiveAgeMinutes?: number | null;
+    readonly quietWindowMinutes?: number;
+  } = {},
 ): TrafficHeartbeatResult {
-  return { outcome, ingestionAgeMinutes, reason };
+  return {
+    outcome,
+    ingestionAgeMinutes,
+    effectiveAgeMinutes: ages.effectiveAgeMinutes ?? null,
+    quietWindowMinutes: ages.quietWindowMinutes ?? 0,
+    reason,
+  };
 }
 
 function killSwitchEngaged(): boolean {
   return process.env["TRAFFIC_HEARTBEAT_DISABLED"]?.trim().toLowerCase() === "true";
 }
 
-/** Age in minutes of the newest SUCCESS IngestionRun, or null when none/unreadable. */
-async function lastIngestionAgeMinutes(nowMs: number): Promise<number | null> {
+/** Newest SUCCESS IngestionRun completion time, or null when none/unreadable. */
+async function lastIngestionSuccessAt(): Promise<Date | null> {
   const run = await db.ingestionRun.findFirst({
     where: { status: "SUCCESS" },
     orderBy: { completedAt: "desc" },
     select: { completedAt: true },
   });
-  if (!run?.completedAt) return null;
-  return Math.round((nowMs - run.completedAt.getTime()) / 60000);
+  return run?.completedAt ?? null;
 }
 
 /**
@@ -150,20 +185,51 @@ export async function maybeRunTrafficHeartbeat(
     return result("stub", null, "Stub DB mode — no durable ingestion to heal.");
   }
 
-  let ageMinutes: number | null = null;
+  const now = new Date(nowMs);
+
+  // Inside the declared quiet window nothing is scheduled to refresh by
+  // design, so staleness here is expected rather than an outage. Return
+  // BEFORE the first query: the failsafe must not wake Neon in the window it
+  // is meant to keep asleep. Cold start defers too, for the same reason.
+  if (isRefreshQuietWindow(now)) {
+    return result(
+      "quiet-window",
+      null,
+      "Inside the declared 02:30-06:30 CT Neon quiet window — no scheduled refresh runs now; " +
+        "failsafe idle without querying.",
+    );
+  }
+
+  let freshness: ReturnType<typeof classifyRefreshFreshnessQuietWindowAware>;
   try {
-    ageMinutes = await lastIngestionAgeMinutes(nowMs);
+    const lastSuccessAt = await lastIngestionSuccessAt();
+    freshness = classifyRefreshFreshnessQuietWindowAware(lastSuccessAt, now);
   } catch {
     return result("error", null, "Could not read last IngestionRun.");
   }
 
+  const ageMinutes = freshness.ageMinutes;
+  const ages = {
+    effectiveAgeMinutes: freshness.effectiveAgeMinutes,
+    quietWindowMinutes: freshness.quietWindowMinutes,
+  };
+  const ageDetail =
+    freshness.effectiveAgeMinutes !== null && freshness.quietWindowMinutes > 0
+      ? ` (raw ${ageMinutes}m, ${freshness.quietWindowMinutes}m inside the quiet window, effective ${freshness.effectiveAgeMinutes}m)`
+      : "";
+
   // Healthy (or unknowable) spine: do nothing. A null age means no SUCCESS has
   // EVER been recorded, which is also a legitimate cold-start case to heal.
-  if (ageMinutes !== null && ageMinutes < REFRESH_STALE_AFTER_MINUTES) {
+  if (
+    freshness.effectiveAgeMinutes !== null &&
+    freshness.effectiveAgeMinutes < REFRESH_STALE_AFTER_MINUTES
+  ) {
     return result(
       "fresh",
       ageMinutes,
-      `Ingestion ${ageMinutes}m old — inside ${REFRESH_STALE_AFTER_MINUTES}m SLA; failsafe idle.`,
+      `Ingestion effective age ${freshness.effectiveAgeMinutes}m${ageDetail} — inside ` +
+        `${REFRESH_STALE_AFTER_MINUTES}m SLA; failsafe idle.`,
+      ages,
     );
   }
 
@@ -174,10 +240,11 @@ export async function maybeRunTrafficHeartbeat(
         "cooling-down",
         ageMinutes,
         `Another attempt ran within ${HEARTBEAT_COOLDOWN_MINUTES}m — skipping.`,
+        ages,
       );
     }
   } catch {
-    return result("error", ageMinutes, "Could not acquire heartbeat lease.");
+    return result("error", ageMinutes, "Could not acquire heartbeat lease.", ages);
   }
 
   try {
@@ -211,15 +278,18 @@ export async function maybeRunTrafficHeartbeat(
       didRealWork ? "ran" : "error",
       ageMinutes,
       didRealWork
-        ? `Ingestion was ${ageMinutes ?? "unknown"}m stale — ran board-fill from organic traffic ` +
-          `(games=${gamesUpserted}, odds=${oddsInserted}, signals=${signalsGenerated ? "ok" : "none"}).`
+        ? `Ingestion effective age was ${freshness.effectiveAgeMinutes ?? "unknown"}m${ageDetail} — ` +
+          `ran board-fill from organic traffic (games=${gamesUpserted}, odds=${oddsInserted}, ` +
+          `signals=${signalsGenerated ? "ok" : "none"}).`
         : "Board-fill ran but accomplished nothing — recorded FAILED rather than a misleading SUCCESS.",
+      ages,
     );
   } catch (err) {
     return result(
       "error",
       ageMinutes,
       `Board-fill failed: ${err instanceof Error ? err.message : String(err)}`,
+      ages,
     );
   }
 }

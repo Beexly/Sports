@@ -232,3 +232,74 @@ describe("maybeRunTrafficHeartbeat — never throws", () => {
     expect(res.reason).toContain("ESPN unreachable");
   });
 });
+
+describe("maybeRunTrafficHeartbeat — declared Neon quiet window", () => {
+  // August 2026 is CDT (UTC-5), so 02:30-06:30 CT == 07:30-11:30 UTC.
+  const QUIET_INSIDE = Date.parse("2026-08-10T08:00:00.000Z"); // 03:00 CT
+  const JUST_AFTER_WINDOW = Date.parse("2026-08-10T11:31:00.000Z"); // 06:31 CT
+  const MIDDAY = Date.parse("2026-08-10T17:00:00.000Z"); // 12:00 CT
+
+  it("does nothing and issues no query at all inside the window", async () => {
+    const res = await maybeRunTrafficHeartbeat(QUIET_INSIDE);
+
+    expect(res.outcome).toBe("quiet-window");
+    // Both the ingestion read AND the lease read/write must be skipped: the
+    // failsafe exists to keep Neon asleep in the window, not to wake it.
+    expect(ingestionFindFirst).not.toHaveBeenCalled();
+    expect(memoryFindFirst).not.toHaveBeenCalled();
+    expect(memoryCreate).not.toHaveBeenCalled();
+    expect(runBoardFillPipeline).not.toHaveBeenCalled();
+  });
+
+  it("defers a cold start inside the window instead of healing it there", async () => {
+    ingestionFindFirst.mockResolvedValue(null);
+
+    expect((await maybeRunTrafficHeartbeat(QUIET_INSIDE)).outcome).toBe("quiet-window");
+    expect(ingestionFindFirst).not.toHaveBeenCalled();
+    expect(runBoardFillPipeline).not.toHaveBeenCalled();
+  });
+
+  it("does not fire at 06:31 CT on the nightly raw-age peak", async () => {
+    // Production shape: last odds insert 06:48Z (01:48 CT), next scheduled
+    // refresh 13:00Z (07:00 CT). At 06:31 CT the raw age is 283m — past the
+    // 240m SLA — but 240m of it is the quiet window, leaving 43m effective.
+    ingestionFindFirst.mockResolvedValue({
+      completedAt: new Date("2026-08-10T06:48:00.000Z"),
+    });
+
+    const res = await maybeRunTrafficHeartbeat(JUST_AFTER_WINDOW);
+
+    expect(res.outcome).toBe("fresh");
+    expect(res.ingestionAgeMinutes).toBe(283);
+    expect(res.quietWindowMinutes).toBe(240);
+    expect(res.effectiveAgeMinutes).toBe(43);
+    expect(runBoardFillPipeline).not.toHaveBeenCalled();
+  });
+
+  it("still fires after the window when the spine is genuinely dead", async () => {
+    // Same 06:48Z success, evaluated at noon CT: raw 612m, 240m discounted,
+    // 372m effective — a real outage is not masked by the discount.
+    ingestionFindFirst.mockResolvedValue({
+      completedAt: new Date("2026-08-10T06:48:00.000Z"),
+    });
+
+    const res = await maybeRunTrafficHeartbeat(MIDDAY);
+
+    expect(res.outcome).toBe("ran");
+    expect(res.quietWindowMinutes).toBe(240);
+    expect(res.effectiveAgeMinutes).toBe(372);
+    expect(runBoardFillPipeline).toHaveBeenCalledTimes(1);
+  });
+
+  it("applies the plain SLA when the interval does not touch the window", async () => {
+    ingestionFindFirst.mockResolvedValue({
+      completedAt: new Date(MIDDAY - 250 * 60_000),
+    });
+
+    const res = await maybeRunTrafficHeartbeat(MIDDAY);
+
+    expect(res.quietWindowMinutes).toBe(0);
+    expect(res.effectiveAgeMinutes).toBe(res.ingestionAgeMinutes);
+    expect(res.outcome).toBe("ran");
+  });
+});
