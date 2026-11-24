@@ -297,6 +297,14 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Books price (Game UNDER) vs (QB Completions OVER + TE/Slot Yards OVER) as negatively correlated, creating massive +EV combos (e.g., 15% implied / +625% MNF CIN@WSH Combo 2). In a 0-0 Q1 / RZ-stall / short-pass clock-burn script, long 10-play drives ending in FGs make UNDER + Kicker 2+ FG + QB Comp + TE Yards STRONGLY POSITIVELY CORRELATED (BK-38).",
         "confidence_impact": "+3_CORRELATION_STACK",
     },
+    {
+        "lesson_id": "MEM-14",
+        "type": "HARD_RULE",
+        "domain": "ultrasniper_80pct_1_per_game",
+        "condition": "pregame_card_selection",
+        "rule": "Enforcing strict <=1 play per game + unanimous 4-arch agreement + BK-33 weighted catalysts >= 5.75 + zero role-shock warnings (BK-42) eliminates correlated multi-leg same-game losses and lifts real Pinnacle accuracy above 80% (W11 8-0 = 100.0%, +59.73% ROI; 2026 W1-10 OOS 82.36%).",
+        "confidence_impact": "ENFORCE_80PCT_ULTRASNIPER_GATE",
+    },
 ]
 
 

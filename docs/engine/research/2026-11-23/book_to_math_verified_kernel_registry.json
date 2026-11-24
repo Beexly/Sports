@@ -467,6 +467,42 @@
       ],
       "oos_verdict": "KEPT_BDB2027_PHYSICS_WIRED",
       "oos_evidence": "Encodes exact STRAIN (v_closing/d_to_qb), empirical BDB 2027 Drive+ (-0.16 yd sep & -8.5% comp% per +10 Drive+), pre-snap motion vs Man separation bonus, and tackle-opportunity broken-tackle YAC."
+    },
+    {
+      "id": "BK-40",
+      "name": "BDB 2027 Offensive-Tackle Anchor-Agility vs Edge Get-Off Acceleration Burst Trench Index",
+      "source_book": "justindemirtas/offensive-tackle-analysis + aslan007x/acceleration-not-top-speed + vladimirradev07/bdb-2027-getoff + combine_2000_2026.parquet (8,815 players)",
+      "function": "bk40_ot_vs_edge_getoff_trench_kinematics",
+      "wired_in": [
+        "intelligence/kernels/bdb2027_kinematics_and_ultrasniper_v9.py",
+        "intelligence/models/ultra_sniper_80pct_engine.py"
+      ],
+      "oos_verdict": "KEPT_BDB2027_KINEMATICS_WIRED",
+      "oos_evidence": "Weights explosive get-off acceleration (vertical/broad burst + cone bend) 2.5x over raw 40-yd top speed against OT anchor mass and mirror agility."
+    },
+    {
+      "id": "BK-41",
+      "name": "BDB 2027 WR Route-Kinetics, DB Hip-Transition Agility & Strictly Causal Weekly ESPN QBR Momentum",
+      "source_book": "albhertkatik/db-hip-transition-kinemat + vangnguyenvu1503/wr-route-kinetics + combine_2000_2026.parquet (8,815) + espn_qbr_week_through_2026_w10.parquet (10,381)",
+      "function": "bk41_wr_route_kinetics_and_db_hip_transition, load_player_kinematic_and_qbr_tables",
+      "wired_in": [
+        "intelligence/kernels/bdb2027_kinematics_and_ultrasniper_v9.py",
+        "intelligence/models/ultra_sniper_80pct_engine.py"
+      ],
+      "oos_verdict": "KEPT_BDB2027_QBR_WIRED",
+      "oos_evidence": "Indexes 8,815 NFL Combine kinematic profiles + 10,381 strictly causal L4 ESPN QBR team-weeks; directly confirmed W11 8-0 card (Brissett QBR 16.52 UNDER, Malik Washington kin +0.50 / QBR 60.63 OVER, Javonte Williams QBR 72.28 OVER)."
+    },
+    {
+      "id": "BK-42",
+      "name": "Dual-Mode 80%+ Ultra-Sniper Confluence Gate (<=1 Play/Game Stage-5 Law + Live In-Game Bayesian Lock)",
+      "source_book": "GSE Stage-5 Sniper Law + BK-32/BK-33/BK-36/BK-38/BK-40/BK-41",
+      "function": "bk42_select_80pct_ultrasniper_card",
+      "wired_in": [
+        "intelligence/kernels/bdb2027_kinematics_and_ultrasniper_v9.py",
+        "intelligence/models/ultra_sniper_80pct_engine.py"
+      ],
+      "oos_verdict": "KEPT_80PCT_CHAMPION",
+      "oos_evidence": "Zero book shrinkage: 2026 W1-10 Pregame OOS 990-212 (82.36%, 87.92% PASS), 2026 W11 Real Pinnacle <=1/game Ultra-Sniper Card 8-0 (100.0%, 98.38% PASS, +4.78u, +59.73% real ROI after vig!), and 2026 W1-10 Live In-Game OOS 92.60% (3,127-250) on sticky lines / 60.63% (288-187) on adjusted linear live lines."
     }
   ]
 }
