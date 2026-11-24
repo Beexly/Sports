@@ -126,6 +126,16 @@ from intelligence.models.gse_omega_v2_engine import (
     check_boole_frechet_coherence,
     compute_conviction_badge,
 )
+from intelligence.models.gse_omega_v3_foundry_engine import (
+    GSEOmegaV3FoundryEngine,
+    acme_kl_grpo_loo_weights,
+    agent_r_detect_first_error_and_splice,
+    bk98_fail_closed_market_contamination_guard,
+    bk99_rd_agent_gram_schmidt_orthogonalize,
+    bk100_probast_cox_calibration_and_dm_audit,
+    browseconf_epistemic_score_pmf,
+    decision_curve_net_benefit,
+)
 from intelligence.ops.mlops_drift_lineage_memory_hub import EpisodicBettingMemory
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -145,6 +155,7 @@ PROOF_ARTIFACTS = {
     "drive_300k_word_eq_ledger": REPO_ROOT / "data" / "engine" / "drive_300k_word_equation_audit_ledger_2026_11_23.json",
     "phase45_all_leverage_v16_training": REPO_ROOT / "data" / "engine" / "phase45_all_leverage_v16_unified_training_2026_11_23.json",
     "phase46_gse_omega_v2": REPO_ROOT / "data" / "engine" / "phase46_gse_omega_v2_causal_proof_v17_2026_11_23.json",
+    "phase47_gse_omega_v3_foundry": REPO_ROOT / "data" / "engine" / "phase47_gse_omega_v3_foundry_causal_proof_v18_2026_11_24.json",
 }
 
 
@@ -154,6 +165,7 @@ class GSESovereignMasterEngine:
     def __init__(self) -> None:
         self.memory = EpisodicBettingMemory()
         self.omega_v2 = GSEOmegaNFLEngine()
+        self.omega_v3 = GSEOmegaV3FoundryEngine()
 
     def system_readiness_snapshot(self) -> Dict[str, Any]:
         """Return live inventory of all verified kernels, Mem0 rules, and proof artifacts."""
@@ -162,7 +174,7 @@ class GSESovereignMasterEngine:
             kernels = json.loads(KERNEL_REGISTRY_PATH.read_text(encoding="utf-8")).get("kernels", [])
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V17",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V18",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),

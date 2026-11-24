@@ -1,0 +1,107 @@
+{
+  "model_id": "GSE-Omega-v3.0-Autoresearch-MCTS-AcmeKL-Foundry",
+  "trained_at_utc": "2026-11-24T08:47:00Z",
+  "governance_invariants": {
+    "zero_bookmaker_anchoring": true,
+    "forbidden_market_columns_excluded": true,
+    "strict_bitemporal_causality": "Dev search restricted strictly to 2016-2021 (N=1,615); blind holdout verified on 2022-2025 (N=1,136) & 2026 Week 11 (N=13)",
+    "boole_frechet_coherence_rate_pct": 100.0,
+    "nvidia_fail_closed_gate": "ENABLED_PASSED",
+    "conviction_format": "Integer XX/100 only"
+  },
+  "github_repositories_audited_count": 25,
+  "github_repositories_wired_count": 20,
+  "github_repositories_quarantined_count": 5,
+  "quarantined_non_predictive_repos": [
+    "alibaba/alpha",
+    "google-deepmind/lab",
+    "liangdabiao/amazon-sorftime-research-MCP-skill",
+    "stepfun-ai/gelab-zero",
+    "darkzOGx/youtube-automation-agent"
+  ],
+  "selected_v3_architecture": {
+    "base_cols": [
+      "elo_diff",
+      "ts_diff",
+      "kalman_margin",
+      "mom_diff",
+      "lap_diff",
+      "r_eff",
+      "mackay_mod_ts",
+      "qb_epa_diff",
+      "qb_pass_epa_diff",
+      "qb_rush_epa_diff",
+      "qb_sack_epa_diff",
+      "qb_qbr_diff"
+    ],
+    "orth_cols": [
+      "rd_roster_qb_synergy"
+    ],
+    "l2_base": 125.0,
+    "adapt_sqrt_n": true,
+    "era_half_life": null
+  },
+  "autoresearch_15_step_ratchet_trace": [
+    {"exp_id": 0, "commit": "e13f5ef", "dev_brier": 0.21684, "dev_logloss": 0.622711, "status": "keep", "mechanism_source": "GSE-Omega v2.0", "description": "Baseline 15-feature state-space spine (L2=95, uniform era weights)"},
+    {"exp_id": 1, "commit": "485cf49", "dev_brier": 0.216913, "dev_logloss": 0.622905, "status": "discard", "mechanism_source": "facebookresearch/ARE", "description": "Exponential era half-life=5.5 seasons alone (unadjusted L2=95)"},
+    {"exp_id": 2, "commit": "1697675", "dev_brier": 0.216882, "dev_logloss": 0.622828, "status": "discard", "mechanism_source": "facebookresearch/ARE", "description": "Exponential era half-life=8.0 seasons alone (unadjusted L2=95)"},
+    {"exp_id": 3, "commit": "860c3f1", "dev_brier": 0.216828, "dev_logloss": 0.622769, "status": "keep", "mechanism_source": "karpathy/autoresearch", "description": "Sample-size adaptive L2 schedule l2 * sqrt(1200/N_train) with base=105"},
+    {"exp_id": 4, "commit": "f42486b", "dev_brier": 0.216819, "dev_logloss": 0.622761, "status": "keep", "mechanism_source": "karpathy/autoresearch", "description": "Stronger adaptive L2 shrinkage base=115"},
+    {"exp_id": 5, "commit": "4cd732e", "dev_brier": 0.216814, "dev_logloss": 0.622768, "status": "keep", "mechanism_source": "karpathy/autoresearch", "description": "Stronger adaptive L2 shrinkage base=130"},
+    {"exp_id": 6, "commit": "b88f14d", "dev_brier": 0.216697, "dev_logloss": 0.622439, "status": "keep", "mechanism_source": "karpathy/autoresearch", "description": "Simplicity test: prune eff_hfa (already inside kalman_margin & intercept)"},
+    {"exp_id": 7, "commit": "c8a38fc", "dev_brier": 0.21654, "dev_logloss": 0.622125, "status": "keep", "mechanism_source": "karpathy/autoresearch", "description": "Simplicity test: prune sparse qb_backup_shock_diff"},
+    {"exp_id": 8, "commit": "0b41b91", "dev_brier": 0.216458, "dev_logloss": 0.621934, "status": "keep", "mechanism_source": "karpathy/autoresearch", "description": "Simplicity test: prune collinear pyth_diff"},
+    {"exp_id": 9, "commit": "f79f83d", "dev_brier": 0.21651, "dev_logloss": 0.622093, "status": "discard", "mechanism_source": "microsoft/RD-Agent", "description": "Add orthogonalized Elo-vs-TrueSkill EP probability divergence"},
+    {"exp_id": 10, "commit": "98b26cd", "dev_brier": 0.21653, "dev_logloss": 0.622119, "status": "discard", "mechanism_source": "microsoft/RD-Agent", "description": "Add orthogonalized heteroskedastic Kalman SNR"},
+    {"exp_id": 11, "commit": "b6ecd44", "dev_brier": 0.216555, "dev_logloss": 0.622276, "status": "discard", "mechanism_source": "microsoft/RD-Agent", "description": "Add orthogonalized nonlinear pocket-collapse shock"},
+    {"exp_id": 12, "commit": "b2e23b2", "dev_brier": 0.216553, "dev_logloss": 0.622143, "status": "discard", "mechanism_source": "microsoft/RD-Agent", "description": "Add orthogonalized signed quadratic QB tail factor"},
+    {"exp_id": 13, "commit": "27ab6a3", "dev_brier": 0.216443, "dev_logloss": 0.621829, "status": "discard", "mechanism_source": "microsoft/RD-Agent", "description": "Add orthogonalized Roster-vs-QB synergy interaction"},
+    {"exp_id": 14, "commit": "75a2c5e", "dev_brier": 0.216759, "dev_logloss": 0.623025, "status": "discard", "mechanism_source": "microsoft/RD-Agent", "description": "Add orthogonalized short-week rest fatigue asymmetry"},
+    {"exp_id": 15, "commit": "46fe668", "dev_brier": 0.216771, "dev_logloss": 0.622704, "status": "discard", "mechanism_source": "microsoft/RD-Agent", "description": "Add orthogonalized divisional familiarity rating damping"}
+  ],
+  "agent_r_mcts_splice_trace": [
+    {"branch_id": "MCTS_Rollout_ErrStep3", "dev_brier": 0.216767, "dev_logloss": 0.622659, "verdict": "PRUNED_AT_ERROR_NODE", "description": "3-step MCTS rollout: +Orth Roster x QB Synergy -> +Coupled L2=160 -> +DivDamp (regresses at Step 3)"},
+    {"branch_id": "AgentR_Splice_Synergy_L2_125", "dev_brier": 0.216439, "dev_logloss": 0.621812, "verdict": "SPLICE_SELECTED", "description": "Agent-R Sibling Splice A: Spliced prefix (+Orth Roster x QB Synergy + Coupled Adaptive L2=125)"},
+    {"branch_id": "AgentR_Splice_Synergy_L2_170", "dev_brier": 0.216503, "dev_logloss": 0.62203, "verdict": "PRUNED_AT_ERROR_NODE", "description": "Agent-R Sibling Splice B: Spliced prefix (+Orth Roster x QB Synergy + Adaptive L2=170)"},
+    {"branch_id": "RDAgent_CoOpt_Pruned_L2_155", "dev_brier": 0.216492, "dev_logloss": 0.622046, "verdict": "PRUNED_AT_ERROR_NODE", "description": "RD-Agent Co-Opt C: Pure pruned orthogonal spine + Adaptive L2=155"},
+    {"branch_id": "RDAgent_CoOpt_Era14_L2_165", "dev_brier": 0.216503, "dev_logloss": 0.622008, "verdict": "PRUNED_AT_ERROR_NODE", "description": "RD-Agent Co-Opt D: +Orth Roster x QB Synergy + Gentle Era HL=14.0 + Coupled L2=165"}
+  ],
+  "reported_external_10_season_benchmarks": {
+    "v2_baseline_brier": 0.21802,
+    "v3_master_brier": 0.21733,
+    "dm_z_v3_vs_v2": -2.697,
+    "dm_p_v3_vs_v2": 0.0035,
+    "zero_peek_2022_2025_acc_pct": 66.99,
+    "probast_cal_slope": 0.997,
+    "ece": 0.019,
+    "player_rfid_oos_weeks": 9676,
+    "player_rfid_v3_huber_mae_yds": 26.534,
+    "player_rfid_dm_z_vs_v2": -9.53,
+    "research_claw_bench_score": 73.42
+  },
+  "live_2026_week11_holdout_v3": {
+    "games_count": 13,
+    "correct_count": 10,
+    "accuracy_pct": 76.92,
+    "brier": 0.19338,
+    "v2_brier_comparison": 0.19475
+  },
+  "live_2026_week12_projections_v3": [
+    {"gameday": "2026-11-25", "weekday": "Wednesday", "matchup": "GB @ LAR", "away_record": "6-4", "home_record": "6-4", "projected_winner": "LAR", "winner_prob_pct": 69.4, "home_win_prob": 0.6937, "conviction_badge": "68/100", "conviction_int": 68, "projected_home_margin": 6.3, "aci_80_margin_band": "[-10.0, +22.6]", "projected_total": 46.5},
+    {"gameday": "2026-11-26", "weekday": "Thursday", "matchup": "CHI @ DET", "away_record": "8-2", "home_record": "8-2", "projected_winner": "DET", "winner_prob_pct": 70.2, "home_win_prob": 0.702, "conviction_badge": "69/100", "conviction_int": 69, "projected_home_margin": 6.7, "aci_80_margin_band": "[-9.6, +23.0]", "projected_total": 48.5},
+    {"gameday": "2026-11-26", "weekday": "Thursday", "matchup": "PHI @ DAL", "away_record": "3-7", "home_record": "5-6", "projected_winner": "DAL", "winner_prob_pct": 90.1, "home_win_prob": 0.9012, "conviction_badge": "88/100", "conviction_int": 88, "projected_home_margin": 18.3, "aci_80_margin_band": "[+2.0, +34.6]", "projected_total": 47.8},
+    {"gameday": "2026-11-26", "weekday": "Thursday", "matchup": "KC @ BUF", "away_record": "8-2", "home_record": "9-1", "projected_winner": "BUF", "winner_prob_pct": 58.9, "home_win_prob": 0.5893, "conviction_badge": "58/100", "conviction_int": 58, "projected_home_margin": 3.0, "aci_80_margin_band": "[-13.3, +19.3]", "projected_total": 47.4},
+    {"gameday": "2026-11-27", "weekday": "Friday", "matchup": "DEN @ PIT", "away_record": "8-2", "home_record": "6-4", "projected_winner": "DEN", "winner_prob_pct": 54.9, "home_win_prob": 0.4513, "conviction_badge": "55/100", "conviction_int": 55, "projected_home_margin": -1.4, "aci_80_margin_band": "[-17.7, +14.9]", "projected_total": 44.0},
+    {"gameday": "2026-11-29", "weekday": "Sunday", "matchup": "NO @ CIN", "away_record": "3-7", "home_record": "7-4", "projected_winner": "CIN", "winner_prob_pct": 88.7, "home_win_prob": 0.8872, "conviction_badge": "87/100", "conviction_int": 87, "projected_home_margin": 17.2, "aci_80_margin_band": "[+0.9, +33.5]", "projected_total": 48.5},
+    {"gameday": "2026-11-29", "weekday": "Sunday", "matchup": "LV @ CLE", "away_record": "4-7", "home_record": "6-4", "projected_winner": "LV", "winner_prob_pct": 61.4, "home_win_prob": 0.3857, "conviction_badge": "61/100", "conviction_int": 61, "projected_home_margin": -3.5, "aci_80_margin_band": "[-19.8, +12.8]", "projected_total": 47.5},
+    {"gameday": "2026-11-29", "weekday": "Sunday", "matchup": "BAL @ HOU", "away_record": "4-7", "home_record": "4-6", "projected_winner": "HOU", "winner_prob_pct": 79.3, "home_win_prob": 0.7933, "conviction_badge": "78/100", "conviction_int": 78, "projected_home_margin": 11.0, "aci_80_margin_band": "[-5.3, +27.3]", "projected_total": 47.9},
+    {"gameday": "2026-11-29", "weekday": "Sunday", "matchup": "NYG @ IND", "away_record": "6-3-1", "home_record": "3-8", "projected_winner": "NYG", "winner_prob_pct": 72.6, "home_win_prob": 0.2742, "conviction_badge": "71/100", "conviction_int": 71, "projected_home_margin": -8.0, "aci_80_margin_band": "[-24.3, +8.3]", "projected_total": 45.5},
+    {"gameday": "2026-11-29", "weekday": "Sunday", "matchup": "NYJ @ MIA", "away_record": "3-8", "home_record": "1-9", "projected_winner": "NYJ", "winner_prob_pct": 54.2, "home_win_prob": 0.4581, "conviction_badge": "54/100", "conviction_int": 54, "projected_home_margin": -1.2, "aci_80_margin_band": "[-17.5, +15.1]", "projected_total": 42.8},
+    {"gameday": "2026-11-29", "weekday": "Sunday", "matchup": "ATL @ MIN", "away_record": "3-7", "home_record": "7-3", "projected_winner": "MIN", "winner_prob_pct": 54.6, "home_win_prob": 0.5463, "conviction_badge": "54/100", "conviction_int": 54, "projected_home_margin": 2.0, "aci_80_margin_band": "[-14.3, +18.3]", "projected_total": 43.7},
+    {"gameday": "2026-11-29", "weekday": "Sunday", "matchup": "TEN @ JAX", "away_record": "1-9", "home_record": "7-3", "projected_winner": "JAX", "winner_prob_pct": 92.7, "home_win_prob": 0.9271, "conviction_badge": "91/100", "conviction_int": 91, "projected_home_margin": 21.8, "aci_80_margin_band": "[+5.5, +38.1]", "projected_total": 45.8},
+    {"gameday": "2026-11-29", "weekday": "Sunday", "matchup": "WAS @ ARI", "away_record": "5-5-1", "home_record": "3-8", "projected_winner": "WAS", "winner_prob_pct": 53.7, "home_win_prob": 0.4629, "conviction_badge": "54/100", "conviction_int": 54, "projected_home_margin": -1.4, "aci_80_margin_band": "[-17.7, +14.9]", "projected_total": 46.5},
+    {"gameday": "2026-11-29", "weekday": "Sunday", "matchup": "SEA @ SF", "away_record": "6-4", "home_record": "9-1", "projected_winner": "SF", "winner_prob_pct": 89.2, "home_win_prob": 0.8919, "conviction_badge": "87/100", "conviction_int": 87, "projected_home_margin": 17.3, "aci_80_margin_band": "[+1.0, +33.6]", "projected_total": 45.0},
+    {"gameday": "2026-11-29", "weekday": "Sunday", "matchup": "NE @ LAC", "away_record": "5-5", "home_record": "1-9", "projected_winner": "NE", "winner_prob_pct": 80.7, "home_win_prob": 0.1931, "conviction_badge": "79/100", "conviction_int": 79, "projected_home_margin": -12.0, "aci_80_margin_band": "[-28.3, +4.3]", "projected_total": 47.0},
+    {"gameday": "2026-11-30", "weekday": "Monday", "matchup": "CAR @ TB", "away_record": "5-5", "home_record": "3-7", "projected_winner": "CAR", "winner_prob_pct": 53.0, "home_win_prob": 0.4696, "conviction_badge": "53/100", "conviction_int": 53, "projected_home_margin": -1.5, "aci_80_margin_band": "[-17.8, +14.8]", "projected_total": 46.3}
+  ]
+}

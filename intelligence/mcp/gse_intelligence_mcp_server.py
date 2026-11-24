@@ -108,6 +108,12 @@ from intelligence.models.gse_omega_v2_engine import (
     bk95_schedule_graph_effective_resistance_and_laplacian,
     bk96_adaptive_conformal_inference_bands,
 )
+from intelligence.models.gse_omega_v3_foundry_engine import (
+    GSEOmegaV3FoundryEngine,
+    acme_kl_grpo_loo_weights,
+    agent_r_detect_first_error_and_splice,
+    bk100_probast_cox_calibration_and_dm_audit,
+)
 from intelligence.ops.mlops_drift_lineage_memory_hub import EpisodicBettingMemory
 from intelligence.ops.official_llm_channel_router import (
     OfficialFreeLLMChannelRouter,
@@ -508,6 +514,23 @@ class GSEIntelligenceMCPServer:
                         "expected_total_points": {"type": "number", "default": 46.2},
                         "abs_residuals": {"type": "array", "items": {"type": "number"}},
                         "aci_target_alpha": {"type": "number", "default": 0.20},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_bk97_bk100_gse_omega_v3_foundry_kl_dca",
+                "description": "Run GSE-Omega v3.0 Autoresearch-MCTS-AcmeKL-Foundry matchup forecast with fail-closed market guard, BrowseConf 5-node epistemic quadrature, BK-97 Acme KL+GRPO-LOO weights, BK-99 Agent-R first-error-step detector, and optional BK-100 PROBAST/DCA audit.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "away_team": {"type": "string", "default": "AWAY"},
+                        "home_team": {"type": "string", "default": "HOME"},
+                        "raw_features": {"type": "object"},
+                        "family_losses": {"type": "array", "items": {"type": "number"}},
+                        "trajectory_briers": {"type": "array", "items": {"type": "number"}},
+                        "y_true": {"type": "array", "items": {"type": "number"}},
+                        "p_model": {"type": "array", "items": {"type": "number"}},
+                        "p_baseline": {"type": "array", "items": {"type": "number"}},
                     },
                 },
             },
@@ -916,6 +939,39 @@ class GSEIntelligenceMCPServer:
                 "bk93_key_number_ats": kn,
                 "bk95_schedule_graph": graph_info,
                 "bk96_aci": aci,
+            }
+        elif name == "evaluate_bk97_bk100_gse_omega_v3_foundry_kl_dca":
+            v3_eng = GSEOmegaV3FoundryEngine()
+            raw_feats = {str(k): float(v) for k, v in dict(arguments.get("raw_features") or {}).items()}
+            fc3 = v3_eng.predict_matchup(
+                away_team=str(arguments.get("away_team", "AWAY")),
+                home_team=str(arguments.get("home_team", "HOME")),
+                raw_features=raw_feats,
+            )
+            kl_w = (
+                [round(float(x), 4) for x in acme_kl_grpo_loo_weights([float(v) for v in arguments["family_losses"]])]
+                if arguments.get("family_losses")
+                else None
+            )
+            err_step = (
+                int(agent_r_detect_first_error_and_splice([float(v) for v in arguments["trajectory_briers"]]))
+                if arguments.get("trajectory_briers")
+                else None
+            )
+            probast = (
+                bk100_probast_cox_calibration_and_dm_audit(
+                    y_true=[float(v) for v in arguments["y_true"]],
+                    p_model=[float(v) for v in arguments["p_model"]],
+                    p_baseline=[float(v) for v in arguments["p_baseline"]] if arguments.get("p_baseline") else None,
+                )
+                if arguments.get("y_true") and arguments.get("p_model")
+                else None
+            )
+            res = {
+                "omega_v3_forecast": asdict(fc3),
+                "bk97_acme_kl_grpo_weights": kl_w,
+                "bk99_agent_r_first_error_step": err_step,
+                "bk100_probast_dca_audit": probast,
             }
         elif name == "critique_with_mem0_memory":
             res = self.memory.critique_prop_candidate(dict(arguments.get("candidate", {})))

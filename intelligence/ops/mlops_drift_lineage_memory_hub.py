@@ -401,6 +401,14 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "GSE-Omega v2.0 Law: always price NFL ML/ATS jointly via discrete key-number margin PMF (BK-93), enforce 100% Boole-Frechet probability coherence (BK-94), shrink early-season thin-schedule conviction via graph effective resistance R_eff in XX/100 format (BK-95), and report Adaptive Conformal Inference (ACI) bands (BK-96).",
         "confidence_impact": "ENFORCE_COHERENCE_AND_KEY_NUMBER_PMF",
     },
+    {
+        "lesson_id": "MEM-27",
+        "type": "HARD_RULE",
+        "domain": "gse_omega_v3_foundry_kl_splice_probast_quarantine",
+        "condition": "autonomous_model_discovery_or_line_free_nfl_rfid_eval",
+        "rule": "GSE-Omega v3.0 Foundry Law: fail-closed block all sportsbook line columns (BK-98), quarantine the 5 non-predictive repos (alibaba/alpha, google-deepmind/lab, amazon-sorftime, gelab-zero, youtube-automation-agent), use non-greedy Agent-R MCTS error-step splicing + causal Gram-Schmidt orthogonalization (BK-99), pool families with Acme KL-trust-region + GRPO-LOO (BK-97) + BrowseConf 5-node epistemic quadrature (BK-98), apply Meta-ARE HL=4.5 recency + IRLS Huber on stadium RFID receivers, and verify PROBAST Cox slope + Vickers-Elkin DCA + paired Diebold-Mariano z-stat (BK-100).",
+        "confidence_impact": "ENFORCE_V3_FOUNDRY_PROBAST_AND_FAIL_CLOSED",
+    },
 ]
 
 

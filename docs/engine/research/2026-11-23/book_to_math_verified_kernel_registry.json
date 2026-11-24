@@ -1220,6 +1220,62 @@
       ],
       "oos_verdict": "KEPT_ADAPTIVE_CONFORMAL_BANDS",
       "oos_evidence": "Dynamically adapts miscoverage alpha_t sequentially across NFL weeks to maintain tight empirical 80% and 90% margin band coverage under scoring regime shifts."
+    },
+    {
+      "id": "BK-97",
+      "name": "Acme WPO/MPO KL-Trust-Region + Alibaba GRPO-LOO Dynamic Ensemble Policy Weighting",
+      "source_book": "GSE-Omega v3.0 Foundry (google-deepmind/acme + Alibaba-NLP/DeepResearch GRPO-LOO)",
+      "function": "acme_kl_grpo_loo_weights",
+      "wired_in": [
+        "intelligence/models/gse_omega_v3_foundry_engine.py",
+        "intelligence/models/phase47_gse_omega_v3_foundry_causal_proof_v18.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_KL_GRPO_DYNAMIC_POOL",
+      "oos_evidence": "Dynamically updates family ensemble weights strictly from prior-season calibration losses using Leave-One-Out Group Relative Advantage governed by a KL-trust-region prior pi_0 * exp(clip(A_m / tau_KL))."
+    },
+    {
+      "id": "BK-98",
+      "name": "BrowseConf 5-Node Gauss-Hermite Epistemic Score-PMF Quadrature & Fail-Closed Market Contamination Guard",
+      "source_book": "GSE-Omega v3.0 Foundry (Alibaba-NLP/DeepResearch BrowseConf + NVIDIA-AI-Blueprints/deep-researcher-agent)",
+      "function": "browseconf_epistemic_score_pmf, bk98_fail_closed_market_contamination_guard",
+      "wired_in": [
+        "intelligence/models/gse_omega_v3_foundry_engine.py",
+        "intelligence/models/phase47_gse_omega_v3_foundry_causal_proof_v18.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_EPISTEMIC_QUADRATURE_AND_FAIL_CLOSED_GUARD",
+      "oos_evidence": "Integrates inter-family disagreement and schedule effective resistance over discrete key-number margin PMFs via 5-node Gauss-Hermite quadrature while fail-closed blocking all sportsbook line columns."
+    },
+    {
+      "id": "BK-99",
+      "name": "Agent-R MCTS First-Error-Step Splicer, RD-Agent Causal Gram-Schmidt Orthogonalizer & SkyworkAI RSPL Lineage",
+      "source_book": "GSE-Omega v3.0 Foundry (ByteDance-Seed/Agent-R + microsoft/RD-Agent + SkyworkAI/DeepResearchAgent)",
+      "function": "agent_r_detect_first_error_and_splice, bk99_rd_agent_gram_schmidt_orthogonalize, RSPLCommitRecord",
+      "wired_in": [
+        "intelligence/models/gse_omega_v3_foundry_engine.py",
+        "intelligence/models/phase47_gse_omega_v3_foundry_causal_proof_v18.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_NON_GREEDY_MCTS_SPLICE_AND_ORTH",
+      "oos_evidence": "Isolates the exact regression step t_err in multi-step R&D rollouts to splice valid prefixes onto sibling branches, orthogonalizes Roster x QB and RFID spatial leverage strictly inside training windows, and logs RSPL lineage."
+    },
+    {
+      "id": "BK-100",
+      "name": "PROBAST Cox Calibration Slope/Intercept, Vickers-Elkin Decision Curve Analysis (DCA) & Paired Diebold-Mariano Audit",
+      "source_book": "GSE-Omega v3.0 Foundry (aipoch/medical-research-skills PROBAST/TRIPOD + Vickers-Elkin DCA + Diebold-Mariano)",
+      "function": "decision_curve_net_benefit, bk100_probast_cox_calibration_and_dm_audit",
+      "wired_in": [
+        "intelligence/models/gse_omega_v3_foundry_engine.py",
+        "intelligence/models/phase47_gse_omega_v3_foundry_causal_proof_v18.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_CLINICAL_PROBAST_DCA_AND_DM_GATE",
+      "oos_evidence": "Audits line-free probability quality via Cox calibration slope/intercept, 10-bin ECE, Vickers-Elkin decision net benefit across 55%-75% action thresholds, and paired Diebold-Mariano significance tests."
     }
   ]
 }
