@@ -770,6 +770,25 @@ class GSEIntelligenceMCPServer:
                 "description": "Return GSE_SOVEREIGN_MASTER_ENGINE_V40 12-pillar Google Research (TBR1, Dopamine C51, FedJAX FedProx, Vizier GP, OR-Tools Flow, ModelOpt SmoothQuant) master scoreboard and 39-repo audit status (BK-233..BK-248).",
                 "inputSchema": {"type": "object", "properties": {}},
             },
+            {
+                "name": "evaluate_nfl4th_nflseedr_ngsclean_spearman_qrf_cqr",
+                "description": "Run Phases 87-88 exact nfl4th 4th-down WP tree, nflseedR 3-to-2 restart tiebreaker, LaurieOnTracking Spearman ODE pitch control + Metrica 25 Hz EPV, ByteTrack two-stage association, and StatsBomb 360 xT (BK-249..BK-258).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "yardline_100": {"type": "number", "default": 12.0},
+                        "ydstogo": {"type": "number", "default": 2.0},
+                        "score_diff": {"type": "number", "default": -4.0},
+                        "game_seconds_remaining": {"type": "number", "default": 85.0},
+                        "is_dome": {"type": "boolean", "default": True},
+                    },
+                },
+            },
+            {
+                "name": "query_v42_reference_math_master_scoreboard",
+                "description": "Return GSE_SOVEREIGN_MASTER_ENGINE_V42 13-pillar Reference Math, FTN/PFR AdvStats (2018-2026 W11), Zillow QRF, Angelopoulos CQR & nflseedR master scoreboard and 264-kernel inventory (BK-249..BK-264).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
         ]
 
     @staticmethod
@@ -778,7 +797,7 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 248 verified kernels (BK-01..BK-248), LanceDB corpus, 54 Mem0 lessons, 10,088 equations, and 54/54 OOS proofs.",
+                "description": "Live inventory of 264 verified kernels (BK-01..BK-264), LanceDB corpus, 58 Mem0 lessons, 10,088+ equations, and 58/58 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
@@ -1607,6 +1626,54 @@ class GSEIntelligenceMCPServer:
                     "thousand_equation_matrix_count": eq_cnt,
                     "scoreboard": json.loads(p85.read_text(encoding="utf-8")),
                 }
+        elif name == "evaluate_nfl4th_nflseedr_ngsclean_spearman_qrf_cqr":
+            from intelligence.kernels.nflverse_reference_4th_seed_ngsclean_ftn_pfr_v41 import (
+                bk249_nfl4th_exact_wp_decision_engine,
+                bk250_nflseedr_exact_tiebreaker_and_2026_sim,
+            )
+            from intelligence.kernels.spearman_epv_cqr_qrf_bytetrack_statsbomb_v41 import (
+                bk254_laurie_spearman_ode_pitch_control_and_metrica_epv,
+                bk257_bytetrack_two_stage_high_low_association,
+                bk258_statsbomb_360_freeze_frame_and_markov_xt,
+            )
+
+            d4 = bk249_nfl4th_exact_wp_decision_engine(
+                yardline_100=float(arguments.get("yardline_100", 12.0)),
+                ydstogo=float(arguments.get("ydstogo", 2.0)),
+                score_diff=float(arguments.get("score_diff", -4.0)),
+                game_seconds_remaining=float(arguments.get("game_seconds_remaining", 85.0)),
+                is_dome=bool(arguments.get("is_dome", True)),
+            )
+            tb = bk250_nflseedr_exact_tiebreaker_and_2026_sim(n_sims=80, seed=2026)
+            pc = bk254_laurie_spearman_ode_pitch_control_and_metrica_epv()
+            bt = bk257_bytetrack_two_stage_high_low_association()
+            sb = bk258_statsbomb_360_freeze_frame_and_markov_xt()
+            res = {
+                "ok": True,
+                "nfl4th_decision": d4,
+                "nflseedr_tiebreaker": {k: v for k, v in tb.items() if k != "teams_2026"},
+                "spearman_metrica_epv": pc,
+                "bytetrack_two_stage": bt,
+                "statsbomb_360_xt": sb,
+            }
+        elif name == "query_v42_reference_math_master_scoreboard":
+            p89 = REPO_ROOT / "data" / "engine" / "phase89_v42_reference_math_master_scoreboard_2026_11_24.json"
+            eq_p = REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json"
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            eq_cnt = 0
+            if eq_p.exists():
+                eq_obj = json.loads(eq_p.read_text(encoding="utf-8"))
+                eq_cnt = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
+            if not p89.exists():
+                res = {"ok": False, "error": "PHASE89_V42_SCOREBOARD_NOT_FOUND"}
+            else:
+                res = {
+                    "ok": True,
+                    "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V42",
+                    "verified_kernels_count": len(reg.get("kernels", [])),
+                    "thousand_equation_matrix_count": eq_cnt,
+                    "scoreboard": json.loads(p89.read_text(encoding="utf-8")),
+                }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -1634,6 +1701,7 @@ class GSEIntelligenceMCPServer:
                 "v35_credal_blackwell_proof_present": (REPO_ROOT / "data" / "engine" / "phase75_v35_credal_blackwell_master_scoreboard_2026_11_24.json").exists(),
                 "v38_grand_unification_proof_present": (REPO_ROOT / "data" / "engine" / "phase81_v38_wave_aa_ad_grand_unification_2026_11_24.json").exists(),
                 "v40_google_research_proof_present": (REPO_ROOT / "data" / "engine" / "phase85_v40_google_research_master_scoreboard_2026_11_24.json").exists(),
+                "v42_reference_math_proof_present": (REPO_ROOT / "data" / "engine" / "phase89_v42_reference_math_master_scoreboard_2026_11_24.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -1649,7 +1717,9 @@ class GSEIntelligenceMCPServer:
             p75 = REPO_ROOT / "data" / "engine" / "phase75_v35_credal_blackwell_master_scoreboard_2026_11_24.json"
             p81 = REPO_ROOT / "data" / "engine" / "phase81_v38_wave_aa_ad_grand_unification_2026_11_24.json"
             p85 = REPO_ROOT / "data" / "engine" / "phase85_v40_google_research_master_scoreboard_2026_11_24.json"
+            p89 = REPO_ROOT / "data" / "engine" / "phase89_v42_reference_math_master_scoreboard_2026_11_24.json"
             payload = {
+                "v42_reference_math_scoreboard": json.loads(p89.read_text(encoding="utf-8")) if p89.exists() else None,
                 "v40_google_research_scoreboard": json.loads(p85.read_text(encoding="utf-8")) if p85.exists() else None,
                 "v38_grand_unification_scoreboard": json.loads(p81.read_text(encoding="utf-8")) if p81.exists() else None,
                 "v35_credal_blackwell_scoreboard": json.loads(p75.read_text(encoding="utf-8")) if p75.exists() else None,

@@ -195,6 +195,10 @@ PROOF_ARTIFACTS = {
     "phase83_gh39_charter": REPO_ROOT / "docs" / "data-sources" / "research" / "2026-11-24" / "github_39_repos_license_security_and_kernel_charter.json",
     "phase83_gh39_engine_manifest": REPO_ROOT / "data" / "engine" / "phase83_gh39_provenance_and_quarantine_2026_11_24.json",
     "phase85_v40_google_research_scoreboard": REPO_ROOT / "data" / "engine" / "phase85_v40_google_research_master_scoreboard_2026_11_24.json",
+    "phase87_13repos_charter": REPO_ROOT / "docs" / "data-sources" / "research" / "2026-11-24" / "nflverse_tracking_conformal_13repos_charter.json",
+    "phase87_13repos_engine_json": REPO_ROOT / "data" / "engine" / "phase87_13repos_reference_charter_2026_11_24.json",
+    "phase88_spatial_conformal_qrf_audit": REPO_ROOT / "data" / "engine" / "phase88_spatial_conformal_qrf_audit_2026_11_24.json",
+    "phase89_v42_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase89_v42_reference_math_master_scoreboard_2026_11_24.json",
 }
 
 
@@ -218,7 +222,7 @@ class GSESovereignMasterEngine:
             eq_count = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V40",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V42",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),

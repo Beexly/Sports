@@ -625,6 +625,38 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Phase 84 Vizier, OR-Tools, ModelOpt & Acoustic Law (BK-240..BK-243): redistribute vacated injury targets via exact HiGHS Min-Cost Capacitated Network Flow across (X_WR, Z_WR, Slot, TE, RB) with 0.0 orphan targets; equalize heavy-tailed kinematic/EPA channels via SmoothQuant + Min-KL clipping; tune inner-CV regularization via Matern-5/2 GP EI; and penalize road offenses in >95 dB crowd noise (silent-count false-start boost) and <11:30 West-to-East body-clock kickoffs.",
         "confidence_impact": "ENFORCE_MINCOST_FLOW_SMOOTHQUANT_AND_CROWD_SNR",
     },
+    {
+        "lesson_id": "MEM-55",
+        "type": "HARD_RULE",
+        "domain": "nfl4th_exact_wp_tree_and_nflseedr_3to2_restart_tiebreaker",
+        "condition": "fourth_down_wp_decision_or_late_season_playoff_clinch_leverage",
+        "rule": "Phase 87 Reference Math Law (BK-249..BK-250, nflverse/nfl4th & nflverse/nflseedR): price 4th-down go/FG/punt from exact decision_functions.R WP trees (missed-FG spot min(80, (100-yl)-8), discrete gain distribution, conversion runoff/clock-out, timeout stop, max(1pt, 2pt), 1.1% def-TD return tail, and endgame possession clock-burn); resolve NFL division & wild-card ties via exact nflseedR for min_tied in (3, 2) 3-to-2 H2H restart, best-in-division reduction, 3+-way H2H sweep-only, and >=4 common games.",
+        "confidence_impact": "ENFORCE_NFL4TH_AND_NFLSEEDR_EXACT_REFERENCE_MATH",
+    },
+    {
+        "lesson_id": "MEM-56",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "nflreadr_pfr_advstats_9season_and_ftn_charting_5season_w11_labels",
+        "condition": "trench_pressure_bad_throws_yac_or_play_action_rpo_blitz_tendency",
+        "rule": "Phase 87 Feature-Gap Closure Law (BK-251, nflverse/{nflfastR,nflreadr,nflverse-data}): source weekly PFR AdvStats (pass, rush, rec, def across 2018-2026 W11) and FTN Charting (2022-2026 W11 joined with true posteam/defteam) from official nflverse-data releases with strict <(season, week) causal aggregation and 0.0 future-truncation difference.",
+        "confidence_impact": "+1_PFR_ADVSTATS_AND_FTN_CHARTING_W11",
+    },
+    {
+        "lesson_id": "MEM-57",
+        "type": "HARD_RULE",
+        "domain": "ngscleanr_ltr_o_to_qb_trim_and_laurie_spearman_ode_pitch_control",
+        "condition": "ngs_tracking_kinematics_backpedal_turn_or_voronoi_pitch_control",
+        "rule": "Phases 87-88 Tracking & Spatial Law (BK-252, BK-254; guga31bb/ngscleanR & LaurieOnTracking/metrica-sports): always run ngscleanR left-to-right reflection (120-x, 160/3-y, +180 deg mod 360), compute_o_diff (o_to_qb), and cut_plays before backpedal or route turn-retention kernels; upgrade static Voronoi with Spearman (2018) coupled-ODE Pitch Control (reaction_time=0.7s, tti_sigma=0.45, lambda=4.3) + EPV grid.",
+        "confidence_impact": "ENFORCE_NGSCLEANA_HYGIENE_AND_SPEARMAN_ODE_PPCF",
+    },
+    {
+        "lesson_id": "MEM-58",
+        "type": "HARD_RULE",
+        "domain": "angelopoulos_cqr_zillow_cython_qrf_bytetrack_two_stage_and_statsbomb_nc",
+        "condition": "margin_pmf_conformal_calibration_or_cv_bytetrack_or_statsbomb_360",
+        "rule": "Phases 88-89 Calibration, CV & Open-Data Law (BK-255..BK-258): use exact finite-sample ceil((n+1)*(1-alpha))/n Romano-Candes CQR + online ACI (aangelopoulos/conformal-prediction) atop Cython RandomForestQuantileRegressor 99-quantile key-number PMFs (zillow/quantile-forest); rescue occluded route-runners via two-stage BYTE D_high+D_low association (ifzhang/ByteTrack + supervision); and mark statsbomb/open-data (CC-BY-NC-SA-4.0) COMMERCIAL_REDISTRIBUTION_BLOCKED=True.",
+        "confidence_impact": "ENFORCE_QRF_CQR_BYTETRACK_AND_STATSBOMB_NC_GUARD",
+    },
 ]
 
 

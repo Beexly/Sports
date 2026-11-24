@@ -2791,7 +2791,119 @@
       "source": "Phase 86 GSE Sovereign Architecture V40",
       "implementation": "intelligence/mcp/gse_intelligence_mcp_server.py::GSEIntelligenceMCPServer",
       "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-249",
+      "name": "nflverse/nfl4th Exact R/decision_functions.R 4th-Down WP Tree (Missed-FG Spot, Gain Bins, Runoff, 2pt, Def-TD Tail)",
+      "source": "nflverse/nfl4th (MIT; Ben Baldwin) + 113,156 Real NFL 4th Downs",
+      "implementation": "intelligence/kernels/nflverse_reference_4th_seed_ngsclean_ftn_pfr_v41.py::bk249_nfl4th_exact_wp_decision_engine",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-250",
+      "name": "nflverse/nflseedR Exact 3-to-2 Restart Division & Wild-Card Tiebreaker Engine + 2026 Week 12-18 Monte Carlo",
+      "source": "nflverse/nflseedR (MIT; Lee Sharpe & Sebastian Carl)",
+      "implementation": "intelligence/kernels/nflverse_reference_4th_seed_ngsclean_ftn_pfr_v41.py::bk250_nflseedr_exact_tiebreaker_and_2026_sim",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-251",
+      "name": "nflverse/nflreadr 9-Season Weekly PFR AdvStats (2018-2026 W11) & 5-Season FTN Charting (2022-2026 W11) Causal Compiler",
+      "source": "nflverse/nflfastR, nflverse/nflreadr, nflverse/nflverse-data (MIT / CC-BY-4.0)",
+      "implementation": "intelligence/kernels/nflverse_reference_4th_seed_ngsclean_ftn_pfr_v41.py::bk251_build_causal_ftn_pfr_advstats_team_features",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-252",
+      "name": "guga31bb/ngscleanR Exact LTR Coordinate/Angle Reflection, o_to_qb Orientation & Event-Window Play Trimming",
+      "source": "guga31bb/ngscleanR (MIT; Ben Baldwin)",
+      "implementation": "intelligence/kernels/nflverse_reference_4th_seed_ngsclean_ftn_pfr_v41.py::bk252_ngscleanr_rotate_o_to_qb_and_trim",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-253",
+      "name": "13-Repo Reference Math, Tracking Hygiene, Conformal/QRF, ByteTrack & StatsBomb Provenance Charter",
+      "source": "Phase 87 Audit of 13 Upstream Reference Repositories",
+      "implementation": "intelligence/kernels/nflverse_reference_4th_seed_ngsclean_ftn_pfr_v41.py::write_phase87_13repos_charter",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-254",
+      "name": "LaurieOnTracking Exact Spearman (2018) Coupled-ODE Pitch Control & 32x50 EPV Verified on 25 Hz Metrica Tracking",
+      "source": "Friends-of-Tracking-Data-FoTD/LaurieOnTracking (MIT) & metrica-sports/sample-data",
+      "implementation": "intelligence/kernels/spearman_epv_cqr_qrf_bytetrack_statsbomb_v41.py::bk254_laurie_spearman_ode_pitch_control_and_metrica_epv",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-255",
+      "name": "Angelopoulos Exact Finite-Sample Split Conformal, Romano-Candes CQR & Gibbs-Candes Online ACI Reference Port",
+      "source": "aangelopoulos/conformal-prediction (MIT; Angelopoulos & Bates 2023, Romano et al. 2019)",
+      "implementation": "intelligence/kernels/spearman_epv_cqr_qrf_bytetrack_statsbomb_v41.py::bk255_angelopoulos_split_conformal_cqr_and_aci",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-256",
+      "name": "Zillow Cython RandomForestQuantileRegressor 99-Quantile Key-Number NFL Margin PMF & Conformalized QRF-CQR",
+      "source": "zillow/quantile-forest (Apache-2.0; Meinshausen 2006)",
+      "implementation": "intelligence/kernels/spearman_epv_cqr_qrf_bytetrack_statsbomb_v41.py::bk256_zillow_qrf_nonparametric_margin_pmf_and_cqr",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-257",
+      "name": "ByteTrack Two-Stage High+Low Confidence Hungarian IoU Occlusion Rescue & Supervision v1.0+ NFL Tracker Bridge",
+      "source": "ifzhang/ByteTrack (MIT; Zhang et al. ECCV 2022) & roboflow/supervision (MIT)",
+      "implementation": "intelligence/kernels/spearman_epv_cqr_qrf_bytetrack_statsbomb_v41.py::bk257_bytetrack_two_stage_high_low_association",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-258",
+      "name": "StatsBomb Open-Data Official JSON Events + 360 Freeze-Frame Defender-Cone Pressure & Karun Singh Markov xT",
+      "source": "statsbomb/open-data (CC-BY-NC-SA-4.0; COMMERCIAL_REDISTRIBUTION_BLOCKED=True)",
+      "implementation": "intelligence/kernels/spearman_epv_cqr_qrf_bytetrack_statsbomb_v41.py::bk258_statsbomb_360_freeze_frame_and_markov_xt",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-259",
+      "name": "Phase 88 Portable Tracking Reference Bundle & Spatial/Conformal/QRF/ByteTrack/StatsBomb Audit Emitter",
+      "source": "Phase 88 Sovereign V42",
+      "implementation": "intelligence/kernels/spearman_epv_cqr_qrf_bytetrack_statsbomb_v41.py::write_phase88_spatial_conformal_qrf_audit",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-260",
+      "name": "Causal V42 PFR AdvStats (2018-2026 W11), FTN Charting (2022-2026 W11) & nfl4th Coach WP-Optimality Game State Compiler",
+      "source": "Phase 89 Sovereign V42 (0.0 Future-Truncation Invariance)",
+      "implementation": "intelligence/models/phase89_v42_pfr_ftn_qrf_cqr_nflseedr_master_retraining.py::bk260_attach_v42_ftn_pfr_nfl4th_states",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-261",
+      "name": "Walk-Forward Zillow QRF-CQR 80% Conformal Margin Engine & SmoothQuant FTN/PFR/nfl4th V42 Specialist Pillar",
+      "source": "Phase 89 Sovereign V42",
+      "implementation": "intelligence/models/phase89_v42_pfr_ftn_qrf_cqr_nflseedr_master_retraining.py::run_phase89_v42_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-262",
+      "name": "13-Pillar Zero-Peek Convex Dual-Simplex + Mondrian + Credal Sovereign V42 Master Synthesis",
+      "source": "Phase 89 Sovereign V42",
+      "implementation": "intelligence/models/phase89_v42_pfr_ftn_qrf_cqr_nflseedr_master_retraining.py::run_phase89_v42_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-263",
+      "name": "In-Place bdb_trench_combine_physics & roboflow_sports_supervision_pipeline Reference Math & ByteTrack Upgrade",
+      "source": "Phases 87-88 Sovereign V42",
+      "implementation": "intelligence/features/bdb_trench_combine_physics.py::compute_nfl4th_decision_wp",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-264",
+      "name": "GSE Sovereign V42 48-Tool MCP Bridge, 58-Rule Mem0 Hub & 58-Proof Readiness Orchestrator",
+      "source": "Phase 90 GSE Sovereign Architecture V42",
+      "implementation": "intelligence/mcp/gse_intelligence_mcp_server.py::GSEIntelligenceMCPServer",
+      "status": "VERIFIED_IN_TESTS"
     }
   ],
-  "total_verified_kernels": 248
+  "total_verified_kernels": 264
 }

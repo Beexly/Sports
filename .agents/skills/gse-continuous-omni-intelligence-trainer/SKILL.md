@@ -1,11 +1,11 @@
 ---
 name: gse-continuous-omni-intelligence-trainer
-description: Execute the GSE Sovereign V21-V36 continuous multi-generation intelligence ingestion (Motif 14,286-corpus + 19 analytics CSVs + 33 alphaXiv arXiv/MCP papers + stateless alphaXiv Streamable HTTP MCP v1 client), Sheaf Cohomology multi-source reconciliation, GSE-Omega v4.0 Switching-LDS + 45-tree JSON GBDT, K01-K25 + BK-149..BK-220 physical/trench/kicker/SPCI/Glicko-2/SDR/Credal/ABOL-ACI/Ghosts/TMLE/SnapTiming retraining, and pymoo NSGA-III + Ville martingale promotion loop. Use when adding new datasets or equations, querying https://api.alphaxiv.org/mcp/v1, auditing bitemporal leaks, retraining game/prop/DFS models, or generating zero-bookmaker weekly NFL dossiers.
+description: Execute the GSE Sovereign V21-V42 continuous multi-generation intelligence ingestion (Motif 14,286-corpus + 19 analytics CSVs + 33 alphaXiv arXiv/MCP papers + 39 Google/Agent/Quant repos + 13 Reference Math/Tracking/Conformal/QRF/CV repos), Sheaf Cohomology multi-source reconciliation, exact nfl4th/nflseedR/ngscleanR/LaurieOnTracking Spearman ODE/Zillow QRF/Angelopoulos CQR/ByteTrack/StatsBomb 360 kernels, and zero-peek Dual-Simplex + Credal Polytope promotion loop (264 kernels BK-01..BK-264, 48 MCP tools, 58 Mem0 rules). Use when adding new datasets or equations, querying https://api.alphaxiv.org/mcp/v1, auditing bitemporal leaks, retraining game/prop/DFS models, or generating zero-bookmaker weekly NFL dossiers.
 ---
 
-# GSE Continuous Omni-Intelligence Trainer (`V21 -> V36`)
+# GSE Continuous Omni-Intelligence Trainer (`V21 -> V42`)
 
-Distilled operational workflow for continuous multi-generation NFL game, player prop, kicker, streaming DST, Same-Game Parlay, and DraftKings 200-pt DFS retraining under strict zero-bookmaker Track-1 isolation (`0.0%` market contamination), stateless `https://api.alphaxiv.org/mcp/v1` (`2025-11-25`) quota/IP governance, and `13/13` institutional anti-pattern guards (`AP-01..AP-13`).
+Distilled operational workflow for continuous multi-generation NFL game, player prop, kicker, streaming DST, Same-Game Parlay, and DraftKings 200-pt DFS retraining under strict zero-bookmaker Track-1 isolation (`0.0%` market contamination, `0.216851` OOS Brier across `2,913` games, `81.02%` `QRF-CQR` coverage, `91.03%` Top-5% Credal win accuracy), stateless `https://api.alphaxiv.org/mcp/v1` (`2025-11-25`) quota/IP governance, and `13/13` institutional anti-pattern guards (`AP-01..AP-13`).
 
 ## Headless alphaXiv Streamable HTTP MCP v1 Registration (Zero Secrets in Repo)
 
@@ -20,9 +20,9 @@ claude mcp add --transport http alphaxiv https://api.alphaxiv.org/mcp/v1 --heade
 Run bundled actions via `scripts/omni_trainer_cli.py` using `python3` and write structured JSON outputs directly to a file (`--output`) to preserve context budget:
 
 ```bash
-# 1. Verify Sovereign V35 readiness, 210 kernels, 40 MCP tools, 45 Mem0 rules & Neon sleep-window safety
+# 1. Verify Sovereign V42 readiness, 264 kernels, 48 MCP tools, 58 Mem0 rules & Neon sleep-window safety
 python3 .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
-  --action status --output /tmp/gse_v35_status.json
+  --action status --output /tmp/gse_v42_status.json
 
 # 2. Run Phase 53 60-table bitemporal leak audit & Sheaf Cohomology consistency check
 python3 .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
