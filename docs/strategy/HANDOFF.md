@@ -3,6 +3,16 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24 (Hermes takeover cycle -- traffic heartbeat now honours the Neon quiet window)
+
+- **What changed**:
+  - `apps/web/lib/ops/traffic-heartbeat.ts`: early `isRefreshQuietWindow(now)` guard (after kill switch and stub check, BEFORE any DB access) returns outcome `quiet-window` without querying, and the stale decision now uses `classifyRefreshFreshnessQuietWindowAware(...).effectiveAgeMinutes` instead of raw age. `TrafficHeartbeatResult` gained `effectiveAgeMinutes` and `quietWindowMinutes`; reason strings print raw, overlap and effective whenever the overlap is non-zero.
+  - `apps/web/__tests__/traffic-heartbeat.test.ts`: 5 new tests pinning no-query-in-window, cold-start deferral, the 06:31 CT raw-stale/effective-fresh case, a genuine noon outage still healing, and zero-overlap falling back to the plain SLA.
+  - Doc `docs/engine/research/2026-11-24/traffic-heartbeat-quiet-window.md`.
+- **What was proven**: traffic-heartbeat 18/18, refresh-sla 16, health-alert-decision 25, health-disclosure 17, health-route 18; eslint exit 0; trust-gate OK (4895 files); em-dash-scan OK; guardrails 37/39 with the same two pre-existing failures; `tsc -p apps/web` unchanged at 92 generated-stub errors.
+- **What was not**: no scheduler was added inside the window (Neon cost doctrine unchanged); the heartbeat's actual ingestion behaviour outside the window is untouched; founder decisions on the Week 12 Thanksgiving card (3 over-band plays, still zero public exposure) remain open.
+- **Next role must do**: do not move the quiet-window check after the ingestion read -- the whole point is that the failsafe issues no query inside the window. If a future change makes the window bounds configurable, it must come from `refresh-sla.ts` so the cron skip, the SLA and this guard cannot disagree. ---
+
 ## 2026-11-24 (Wave AE -- qwertygc/SonalPi GPL-3.0 Quarantine Audit & Clean-Room Qualitative Lexicometry / AFC / Coach Discourse Engine)
 
 - **What changed**:
