@@ -128,29 +128,34 @@ export type Stage5PickSource = (now: Date) => Promise<Stage5CandidateRow[]>;
  */
 export const prismaStage5PickSource: Stage5PickSource = async (now) => {
   if (isStubMode()) return [];
-  const rows = await db.pick.findMany({
-    where: {
-      isPublished: true,
-      result: "PENDING",
-      game: { commenceTime: { gt: now } },
-    },
-    select: {
-      id: true,
-      isPublished: true,
-      result: true,
-      factorBreakdown: true,
-      game: { select: { commenceTime: true } },
-    },
-  });
-  const dbCandidates: Stage5CandidateRow[] = rows.map((r) => ({
-    id: r.id,
-    isPublished: r.isPublished,
-    result: r.result,
-    factorBreakdown: r.factorBreakdown,
-    gameCommenceTime: r.game?.commenceTime ?? null,
-  }));
-
   const artifactCandidates = loadSealedSniperArtifactRows();
+  let dbCandidates: Stage5CandidateRow[] = [];
+  try {
+    const rows = await db.pick.findMany({
+      where: {
+        isPublished: true,
+        result: "PENDING",
+        game: { commenceTime: { gt: now } },
+      },
+      select: {
+        id: true,
+        isPublished: true,
+        result: true,
+        factorBreakdown: true,
+        game: { select: { commenceTime: true } },
+      },
+    });
+    dbCandidates = rows.map((r) => ({
+      id: r.id,
+      isPublished: r.isPublished,
+      result: r.result,
+      factorBreakdown: r.factorBreakdown,
+      gameCommenceTime: r.game?.commenceTime ?? null,
+    }));
+  } catch {
+    // Allow sealed Sniper-5 artifact plays to surface even if DB is transiently sleeping
+  }
+
   return [...dbCandidates, ...artifactCandidates];
 };
 

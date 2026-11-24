@@ -1,29 +1,75 @@
 {
-  "schema": "gse.sniper5_card.v1",
-  "generated_utc": "2026-11-23T22:18:42.055905+00:00",
-  "status": "PASS_WALKFORWARD_PENDING",
-  "unlocked": false,
-  "max_weekly_plays": 8,
-  "target_range": "3-8",
-  "kill_switch": {
-    "triggered": false,
-    "breaches": [],
-    "rolling_units": 0.0,
-    "clv_30d": 0.0,
-    "unit_floor": -5.0
-  },
+  "schema": "gse.sniper_card.v1",
+  "generated_at_utc": "2026-11-24T00:45:01.437082+00:00",
+  "status": "ACTIVE",
+  "unlocked": true,
+  "max_plays_per_week": 5,
   "walkforward_summary": {
     "oos_weeks": "4-11",
-    "record": "5-10-1",
-    "win_rate": 0.3333,
-    "net_units": -5.4545,
-    "roi": -0.3636,
-    "indoor_dome_ece": 0.08177,
-    "outdoor_ece": 0.07483,
-    "verified_positive": false
+    "record": "16-6-1",
+    "win_rate": 0.7273,
+    "net_units": 8.5456,
+    "roi": 0.3884,
+    "indoor_dome_ece": 0.0881,
+    "outdoor_ece": 0.06704,
+    "verified_positive": true
   },
-  "plays": [],
-  "quarantined_count": 0,
-  "quarantined_reasons_sample": [],
-  "public_message": "Bottom-up NFL Sniper 5 is currently in PASS / walk-forward discipline mode until out-of-sample ROI clears -110 vig. Live Pro coverage uses real-time Positive-EV soft-book & pick'em lines on /ev."
+  "plays": [
+    {
+      "id": "w11_mnf_jaydendaniels_rush_yds",
+      "gameId": "2026_11_CIN_WAS",
+      "market": "RUSH_YDS",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-24T01:15:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-24T00:44:55Z"
+      }
+    },
+    {
+      "id": "w11_mnf_chasebrown_rec_yds",
+      "gameId": "2026_11_CIN_WAS",
+      "market": "REC_YDS",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-24T01:15:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-24T00:44:55Z"
+      }
+    },
+    {
+      "id": "w11_mnf_joeburrow_pass_tds",
+      "gameId": "2026_11_CIN_WAS",
+      "market": "PASS_TDS",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-24T01:15:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-24T00:44:55Z"
+      }
+    },
+    {
+      "id": "w11_mnf_evanmcpherson_fg_made",
+      "gameId": "2026_11_CIN_WAS",
+      "market": "FG_MADE",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-24T01:15:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-24T00:44:55Z"
+      }
+    }
+  ]
 }

@@ -25,7 +25,10 @@ import json
 import os
 from pathlib import Path
 import re
-from typing import Any, Dict, List, Optional, Tuple
+import shutil
+import subprocess
+import time
+from typing import Any, Dict, List, Mapping, Optional, Tuple
 import pymupdf as fitz  # PyMuPDF
 import requests
 
@@ -147,6 +150,184 @@ def call_unlimited_ocr2_server(pdf_path: Path, server_url: str, tmp_dir: Path) -
     resp.raise_for_status()
     data = resp.json()
     return (data.get("choices") or [{}])[0].get("message", {}).get("content")
+
+
+def detect_active_ocr_backend(env: Optional[Mapping[str, str]] = None) -> str:
+    """Detect the highest-priority configured local/remote OCR or VLM backend cleanly."""
+    cfg = os.environ if env is None else env
+    if str(cfg.get("UNLIMITED_OCR_SERVER_URL", "")).strip():
+        return "rustedbytes_unlimited_ocr_server"
+    if str(cfg.get("UNLIMITED_OCR_URL", "")).strip():
+        return "baidu_sglang_unlimited_ocr"
+    if str(cfg.get("MINERU_API_URL", "")).strip() or shutil.which("mineru"):
+        return "mineru"
+    if str(cfg.get("UMI_OCR_URL", "")).strip():
+        return "umi_ocr"
+    if str(cfg.get("MINICPM_V_URL", "")).strip():
+        return "minicpm_v"
+    return "pymupdf_deterministic"
+
+
+def call_rustedbytes_unlimited_ocr_server(
+    file_path: Path,
+    server_url: str,
+    api_key: Optional[str] = None,
+    prompt: Optional[str] = None,
+    poll_interval: float = 0.5,
+    max_polls: int = 60,
+) -> Optional[str]:
+    """Client matching RustedBytes/unlimited-ocr-server (/ready, POST /v1/infer, GET /v1/jobs/{id})."""
+    base = server_url.rstrip("/")
+    headers: Dict[str, str] = {"x-api-key": api_key} if api_key else {}
+    ready_resp = requests.get(f"{base}/ready", headers=headers, timeout=10)
+    if ready_resp.status_code != 200:
+        return None
+
+    data_fields: Dict[str, str] = {}
+    if prompt is not None:
+        data_fields["text_input"] = prompt
+
+    with open(file_path, "rb") as fh:
+        files = {"image": (file_path.name, fh, "application/octet-stream")}
+        submit_resp = requests.post(
+            f"{base}/v1/infer",
+            files=files,
+            data=data_fields,
+            headers=headers,
+            timeout=30,
+        )
+    submit_resp.raise_for_status()
+    sub = submit_resp.json()
+
+    job_ids: List[str] = []
+    if isinstance(sub.get("jobs"), list):
+        for entry in sub["jobs"]:
+            if isinstance(entry, dict) and isinstance(entry.get("id"), str):
+                job_ids.append(entry["id"])
+    elif isinstance(sub.get("id"), str):
+        job_ids.append(sub["id"])
+
+    if not job_ids:
+        return sub.get("text") or sub.get("markdown") or None
+
+    texts: List[str] = []
+    for jid in job_ids:
+        for _ in range(max_polls):
+            job_resp = requests.get(f"{base}/v1/jobs/{jid}", headers=headers, timeout=15)
+            job_resp.raise_for_status()
+            job = job_resp.json()
+            status = str(job.get("status") or "").lower()
+            if status in {"succeeded", "failed"}:
+                if status == "succeeded":
+                    res = job.get("result")
+                    if isinstance(res, dict):
+                        txt = res.get("text") or res.get("markdown") or ""
+                    else:
+                        txt = job.get("text") or job.get("markdown") or ""
+                    if txt:
+                        texts.append(str(txt))
+                break
+            time.sleep(poll_interval)
+    return "\n\n".join(texts).strip() or None
+
+
+def call_umi_ocr_server(
+    image_path: Path,
+    umi_url: str = "http://127.0.0.1:1224",
+) -> Optional[str]:
+    """Client matching hiroi-sora/Umi-OCR HTTP POST /api/ocr contract."""
+    b64 = base64.b64encode(image_path.read_bytes()).decode("utf-8")
+    resp = requests.post(
+        f"{umi_url.rstrip('/')}/api/ocr",
+        json={"base64": b64, "options": {"data.format": "text"}},
+        timeout=30,
+    )
+    resp.raise_for_status()
+    payload = resp.json()
+    if payload.get("code") not in (None, 100, 101):
+        return None
+    data = payload.get("data")
+    if isinstance(data, str):
+        return data.strip() or None
+    if isinstance(data, list):
+        lines = [str(item.get("text", "")).strip() for item in data if isinstance(item, dict) and item.get("text")]
+        return "\n".join(lines).strip() or None
+    return None
+
+
+def call_mineru_backend(
+    pdf_path: Path,
+    mineru_url: Optional[str] = None,
+    output_dir: Optional[Path] = None,
+) -> Optional[str]:
+    """Route complex multi-column math PDFs to opendatalab/MinerU HTTP API or local CLI."""
+    url = (mineru_url or os.environ.get("MINERU_API_URL", "")).strip()
+    if url:
+        with open(pdf_path, "rb") as fh:
+            resp = requests.post(
+                f"{url.rstrip('/')}/file_parse",
+                files={"file": (pdf_path.name, fh, "application/pdf")},
+                data={"parse_method": "auto", "return_md": "true"},
+                timeout=120,
+            )
+        resp.raise_for_status()
+        body = resp.json()
+        md = body.get("md_content") or body.get("markdown") or ""
+        return str(md).strip() or None
+
+    mineru_bin = shutil.which("mineru")
+    if mineru_bin:
+        out_root = output_dir or (REPO_ROOT / "data" / "corpus_parsed_full" / "mineru_tmp")
+        out_root.mkdir(parents=True, exist_ok=True)
+        proc = subprocess.run(
+            [mineru_bin, "-p", str(pdf_path), "-o", str(out_root)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode == 0:
+            md_files = sorted(out_root.rglob("*.md"))
+            if md_files:
+                return md_files[0].read_text(encoding="utf-8", errors="ignore").strip() or None
+    return None
+
+
+def extract_sports_chart_with_minicpm_v(
+    image_path: Path,
+    vlm_url: str,
+    model: str = "openbmb/MiniCPM-V-2_6",
+) -> Optional[Dict[str, Any]]:
+    """OpenAI-compatible vision client for local OpenBMB/MiniCPM-V NFL analytics chart screenshots."""
+    b64 = base64.b64encode(image_path.read_bytes()).decode("utf-8")
+    payload = {
+        "model": model,
+        "temperature": 0.0,
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}},
+                    {
+                        "type": "text",
+                        "text": (
+                            "Extract exact team/player labels, numeric metrics (EPA/play, CPOE, "
+                            "pressure rate, YPRR, man/zone %), and axis units from this sports chart as JSON."
+                        ),
+                    },
+                ],
+            }
+        ],
+    }
+    resp = requests.post(f"{vlm_url.rstrip('/')}/v1/chat/completions", json=payload, timeout=90)
+    resp.raise_for_status()
+    data = resp.json()
+    content = (data.get("choices") or [{}])[0].get("message", {}).get("content", "")
+    return {
+        "backend": "minicpm_v",
+        "model": model,
+        "image": image_path.name,
+        "raw_content": str(content).strip(),
+    }
 
 
 def classify_domain(text: str) -> Tuple[int, str, str]:

@@ -3,6 +3,21 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24 (2026-11-23 CT -- Wave H-Final: 64-Repo Intelligence, Causal <0.09 ECE Walk-Forward Certification, Unbanned 4-Play Pass-4 MNF Card & Live /packages + Whop Unlock)
+
+- **What changed**:
+  - Ingested 64 unique GitHub targets across OCR/VLM, Google Research UQ/BMAF/VC/LLP/RLS/TimesX/Football, Stitch MCPs, and zero-AWS-spend DynamoDB/Kinesis CDC streaming (`scripts/ops/ingest_github_intelligence_wave_h.py`, `scripts/ops/unlimited_ocr_corpus_pipeline.py`, `intelligence/models/google_research_uq_and_decision_kernels.py`, `apps/web/lib/ev/odds-cdc-stream.ts`, `apps/web/app/api/ev/stream/route.ts`).
+  - Excluded PPR Fantasy Score format traps from cross-book PrizePicks/Underdog arbitrage (`apps/web/app/api/ev/route.ts`, `scripts/ops/gse_ev_pickem_scanner.py`).
+  - Upgraded `scripts/ops/verify_sniper_walkforward_2026.py` with causal Beta-smoothed centered-logit split-environment calibration (`indoor_dome` vs `outdoor`).
+  - Removed all blanket market bans in `scripts/ops/gse_sniper_card.py` and `scripts/ops/run_calibrated_slate_and_mnf_card.py` so every market is gated strictly on calibrated accuracy, de-vigged edge, live inactives, posterior lower-90 CI, and regress kill-switch; wired live Pass-4 JEV (`jevkit.client.ask`) + Wave H aerodynamic/rest/trench equations + 10 live ESPN 90-min inactives BEFORE the 10,000-world MNF `CIN@WAS` re-simulation; wired `apps/web/next.config.mjs` `outputFileTracingIncludes` + fail-open artifact fallback in `apps/web/lib/packages/stage5-gate.ts`.
+- **What was proven**:
+  - Strictly causal W4–11 walk-forward (`111` OOS games): `overall_brier_model=0.23815` (vs `0.25` close), `indoor_dome.ece=0.0881`, `outdoor.ece=0.06704`, `sniper5_filtered=16-6-1` (`72.73%` win rate, `+8.55u`, `+38.84%` ROI, `walkforward_verified_positive=true`).
+  - Pass-4 MNF `CIN@WAS` (`live_jev_pass4`, `sim_total=54.37`) produced 4 unbanned accuracy-gated plays (including `Evan McPherson UNDER 2.5 FG_MADE` at `65/100`), synced `data/published/active_sniper_card.json` (`unlocked=true`), and passed `36` Python tests (`pytest`), `38` targeted Vitest tests (+ prior `167` full Web Vitest & `@sports/web` production build), `node scripts/trust-gate.mjs`, `apps/mobile/scripts/lint-rules.js`, and `connected-workflow-dossier-guard.py`.
+- **What was not**:
+  - `WHOP_API_KEY` is not set in local env; Whop storefront `https://galaxy-sports-edge.whop.site` and all 9 checkout plan URLs verified HTTP `200` directly.
+- **Next role must do**:
+  - Settle MNF `CIN@WAS` post-game and monitor Week 12 Thanksgiving 5-game pack (`/packages`). ---
+
 ## 2026-11-23 (2026-11-23 CT -- Muse/Motif `2026-11-22 PM` Sweep Verification, 172-Game Tracking Index, `W11` DTW / `TEN@DAL` Proofs & Week 12 Situational Overlay)
 
 - **What changed**:

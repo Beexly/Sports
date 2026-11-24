@@ -175,6 +175,8 @@ const nextConfig = {
       // exactly one file, so exactly one file is traced — 85,924 bytes.
       "/api/cron/board-fill": ["../../data/gse-dataset/bridge-premises.jsonl"],
       "/api/cron/generate-signal-slate": ["../../data/gse-dataset/bridge-premises.jsonl"],
+      "/packages": ["../../data/published/active_sniper_card.json"],
+      "/packages/**": ["../../data/published/active_sniper_card.json"],
     },
   },
   webpack: (config, { dev, isServer, nextRuntime }) => {

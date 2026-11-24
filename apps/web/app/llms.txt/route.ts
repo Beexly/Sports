@@ -41,6 +41,7 @@ export async function GET() {
 - [GSE Math Codex 01-06](${siteUrl}/codex): Interactive Guided Learning labs for Brier score, Sobol sequences, key-number lattices, Rule 4 kneeldowns, copula bounds, and SHA-256 commit seals.
 - [Calibration Proof Room](${siteUrl}/calibration): Causal out-of-sample walk-forward calibration diagnostics and indoor/outdoor ECE monitoring.
 - [Live NFL Weather & Injury Context Feed](${siteUrl}/api/context): Read-only JSON endpoint exposing NFL slate status, outdoor passing suppression, and 32-team ESPN injury counts.
+- [Live Odds Change-Data-Capture Stream (JSON/SSE)](${siteUrl}/api/ev/stream): Real-time INSERT/MODIFY soft-book pricing delta stream with sport velocity telemetry and fail-closed Pro redaction.
 - [Extended Football Guide](${siteUrl}/llms-full.txt): Complete overview of our 5-step grading workflow.
 `;
 

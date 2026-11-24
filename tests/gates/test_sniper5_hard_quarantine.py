@@ -9,14 +9,21 @@ from scripts.ops.gse_sniper_card import (
 )
 
 
-def test_sniper5_quarantines_banned_markets_juiced_ml_outlier_edges_and_uncatalyzed_unders(tmp_path: Path):
-    banned_cases = [
-        SniperCandidate("g1", "DAL@KC", "1Q Spread", "KC -1.5", -110, 0.58, 0.54, 0.62, 0.50),
-        SniperCandidate("g2", "DAL@KC", "Same Game Parlay", "KC + Over", +140, 0.55, 0.48, 0.61, 0.42),
-        SniperCandidate("g3", "DAL@KC", "Moneyline", "KC ML", -240, 0.76, 0.72, 0.80, 0.68),
+def test_sniper5_quarantines_stale_rosters_outlier_edges_and_failed_ci_without_banning_markets(tmp_path: Path):
+    # Accuracy/calibration gate allows every market when fresh, edge-positive, and CI-backed
+    accuracy_approved_cases = [
+        SniperCandidate("g1", "DAL@KC", "1Q Spread", "KC -1.5", -110, 0.59, 0.545, 0.635, 0.50),
         SniperCandidate("g4", "DAL@KC", "Passing Yards", "Patrick Mahomes Over 275.5", -110, 0.60, 0.55, 0.65, 0.50),
-        SniperCandidate("g5", "DAL@KC", "FG Made", "Aubrey Over 1.5", +105, 0.57, 0.52, 0.62, 0.48),
+        SniperCandidate("g5", "DAL@KC", "FG Made", "Evan McPherson Under 2.5", +105, 0.57, 0.52, 0.62, 0.48),
         SniperCandidate("g6", "DAL@KC", "Total Points", "UNDER 49.5", -110, 0.59, 0.55, 0.63, 0.50, catalyzed_under=False),
+    ]
+    for cand in accuracy_approved_cases:
+        res = evaluate_sniper_candidate(cand)
+        assert res["approved"] is True, f"Expected accuracy-gated approval for {cand}, got {res}"
+
+    quarantined_cases = [
+        # Juiced -240 ML fails breakeven lower-90 CI buffer (70.59% + 1.5% = 72.09% needed vs 0.69 low_90)
+        SniperCandidate("g3", "DAL@KC", "Moneyline", "KC ML", -240, 0.74, 0.69, 0.79, 0.68),
         # Suspicious >12% claimed edge spike trap
         SniperCandidate("g7", "DAL@KC", "Spread", "KC -3.5", -110, 0.68, 0.61, 0.74, 0.50),
         # Fails DropConnect lower-bound 90% CI gate (mean=0.55 but low_90=0.49 < 0.5388)
@@ -24,7 +31,7 @@ def test_sniper5_quarantines_banned_markets_juiced_ml_outlier_edges_and_uncataly
         # Stale roster feed
         SniperCandidate("g9", "DAL@KC", "Spread", "KC -3.5", -110, 0.59, 0.55, 0.63, 0.50, roster_fresh_verified=False),
     ]
-    for cand in banned_cases:
+    for cand in quarantined_cases:
         res = evaluate_sniper_candidate(cand)
         assert res["approved"] is False, f"Expected quarantine for {cand}"
 

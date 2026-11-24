@@ -3,8 +3,9 @@ Sniper 5 Hard Conjunction Gate, Weekly Regress Kill-Switch & Portfolio Card Buil
 
 Strict rules:
 - Max 3-8 official NFL plays per week, max 1 play per game.
-- Hard structural market bans: 1Q markets, parlays/SGPs, MLs worse than -175,
-  FG Made, Passing Yards, Pass Attempts, and un-catalyzed Totals UNDER.
+- Zero blanket market bans: every market (sides, totals, 1Q, Passing Yards, FG Made, etc.) is judged
+  strictly on calibrated probability, de-vigged fair edge, fresh live roster/inactives, posterior
+  lower-90 CI buffer, divergence-spike check, and weekly regress kill-switch.
 - Quarantines suspicious >12% claimed Pinnacle/sharp edge spikes (stale-prior / missing-injury traps).
 - Enforces DropConnect 90% posterior lower bound `p_low_90 > market_implied_prob + min_ev_buffer`.
 - Weekly Regress Kill-Switch: if rolling Sniper units <= -5.0u OR 30-day CLV < 0,
@@ -25,13 +26,7 @@ from typing import Any, Dict, List, Optional
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ACTIVE_CARD_PATH = REPO_ROOT / "data" / "published" / "active_sniper_card.json"
 
-BANNED_MARKET_PATTERNS = [
-    re.compile(r"\b1q\b|1st\s*quarter|first\s*quarter", re.I),
-    re.compile(r"parlay|\bsgp\b|same[- ]game", re.I),
-    re.compile(r"fg\s*made|field\s*goals?\s*made", re.I),
-    re.compile(r"pass(?:ing)?\s*(?:yards?|yds)", re.I),
-    re.compile(r"pass(?:ing)?\s*att(?:empts?)?", re.I),
-]
+BANNED_MARKET_PATTERNS: List[re.Pattern[str]] = []
 
 
 def american_odds_to_breakeven(american_odds: float) -> float:
@@ -91,23 +86,6 @@ def evaluate_sniper_candidate(
 
     if not cand.roster_fresh_verified:
         reasons.append("QUARANTINE_STALE_ROSTER")
-
-    market_label = f"{cand.market} {cand.selection}".strip()
-    for pat in BANNED_MARKET_PATTERNS:
-        if pat.search(market_label):
-            reasons.append(f"BANNED_MARKET_STRUCTURE:{pat.pattern}")
-            break
-
-    is_ml = "moneyline" in cand.market.lower() or cand.market.lower().strip() == "ml"
-    if is_ml and cand.american_odds < -175:
-        reasons.append("BANNED_JUICED_MONEYLINE_LT_MINUS_175")
-
-    is_total_under = (
-        ("total" in cand.market.lower() or "over/under" in cand.market.lower())
-        and "under" in cand.selection.lower()
-    )
-    if is_total_under and not cand.catalyzed_under:
-        reasons.append("BANNED_UNCATALYZED_TOTAL_UNDER")
 
     claimed_edge = cand.p_mean - cand.market_fair_prob
     if claimed_edge > max_claimed_edge:

@@ -88,18 +88,35 @@ const STAT_ALIASES: Readonly<Record<string, string>> = {
   passing_tds: "pass_tds",
   pass_tds: "pass_tds",
   passing_attempts: "pass_att",
+  pass_attempts: "pass_att",
   pass_att: "pass_att",
   passing_completions: "pass_completions",
   pass_completions: "pass_completions",
+  completions: "pass_completions",
   rushing_yds: "rush_yds",
   rush_yards: "rush_yds",
+  rushing_yards: "rush_yds",
   rush_yds: "rush_yds",
+  rushing_attempts: "rush_att",
+  rush_attempts: "rush_att",
+  rush_att: "rush_att",
   receiving_yds: "rec_yds",
+  receiving_yards: "rec_yds",
   rec_yards: "rec_yds",
   rec_yds: "rec_yds",
   receptions: "receptions",
   rush_plus_rec_yds: "rush_rec_yds",
+  rushing_receiving_yards: "rush_rec_yds",
+  rush_receiving_yds: "rush_rec_yds",
   rush_rec_yds: "rush_rec_yds",
+  pass_rush_yds: "pass_rush_yds",
+  passing_rushing_yards: "pass_rush_yds",
+  longest_reception: "long_rec",
+  longest_rush: "long_rush",
+  longest_completion: "long_comp",
+  fantasy_score: "fantasy_score",
+  fantasy_points: "fantasy_points",
+  fp: "fp",
   points: "pts",
   pts: "pts",
   rebounds: "reb",
@@ -119,6 +136,14 @@ const STAT_ALIASES: Readonly<Record<string, string>> = {
   saves: "saves",
   goalie_saves: "saves",
 };
+
+// PrizePicks (full PPR) and Underdog (half PPR) use incompatible scoring rules,
+// so fantasy-score line gaps across those books are scoring-format differences, not +EV.
+export const EXCLUDED_CROSSBOOK_STATS = new Set(["fantasy_score", "fantasy_points", "fp"]);
+
+export function isExcludedCrossBookStat(rawStat: string): boolean {
+  return EXCLUDED_CROSSBOOK_STATS.has(normStat(rawStat));
+}
 
 export const SAME_TEAM_CORRELATIONS: Readonly<Record<string, number>> = {
   "pass_yds|rec_yds": 0.48,
@@ -263,6 +288,7 @@ async function fetchLiveCrossBookBoard(): Promise<EvBoardPayload> {
           const line = Number(attrs.line_score);
           if (!p || !attrs.stat_type || !Number.isFinite(line)) continue;
           const statKey = normStat(attrs.stat_type);
+          if (EXCLUDED_CROSSBOOK_STATS.has(statKey)) continue;
           ppMap.set(`${normalizeName(p.name)}|${statKey}`, {
             name: p.name,
             team: p.team,
@@ -295,6 +321,7 @@ async function fetchLiveCrossBookBoard(): Promise<EvBoardPayload> {
           const rawStat = stat?.stat || stat?.display_stat || "";
           if (!p || !rawStat || !Number.isFinite(line)) continue;
           const statKey = normStat(rawStat);
+          if (EXCLUDED_CROSSBOOK_STATS.has(statKey)) continue;
           const pp = ppMap.get(`${normalizeName(p.name)}|${statKey}`);
           if (!pp) continue;
 

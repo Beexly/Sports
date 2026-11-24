@@ -409,7 +409,10 @@ def build_ev_opportunities(
                 )
 
     # 2. Cross-Book Soft Line Discrepancies (PrizePicks vs Underdog direct spread)
+    excluded_crossbook = {"fantasy_score", "fantasy_points", "fp"}
     for key, pp in pp_index.items():
+        if pp["stat_key"] in excluded_crossbook:
+            continue
         ud = ud_index.get(key)
         if not ud:
             continue
