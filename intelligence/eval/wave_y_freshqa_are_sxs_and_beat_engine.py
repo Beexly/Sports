@@ -254,6 +254,39 @@ def inspect_pdf_extractability(text_chars_per_page: Sequence[int], image_count: 
     }
 
 
+def evaluate_coach_press_conference_and_beat_discourse(
+    transcripts: Sequence[Sequence[Dict[str, Any]]],
+    target_terms: Sequence[str],
+    cliche_pivots: Sequence[str] = (),
+) -> Dict[str, Any]:
+    """Wave AE clean-room qualitative discourse integration (SonalPi concepts, GPL-3.0 quarantined):
+    Combine speaker-diarized spontaneous vs prompted-only vs bide/dodge rates with
+    syntagmatic pivot word-tree branching entropy across coach interviews and beat transcripts.
+    """
+    from intelligence.features.wave_ae_qualitative_lexicometry_and_coach_discourse_engine import (
+        compute_pivot_word_tree_branching_entropy,
+        evaluate_interview_lexical_spontaneity,
+    )
+
+    spont = evaluate_interview_lexical_spontaneity(transcripts, target_terms)
+    response_texts = [
+        str(turn.get("text") or "")
+        for tr in transcripts
+        for turn in tr
+        if not bool(turn.get("is_question", False) or str(turn.get("speaker", "")).endswith("?"))
+    ]
+    word_trees = {
+        str(piv).strip().lower(): compute_pivot_word_tree_branching_entropy(response_texts, str(piv))
+        for piv in cliche_pivots
+        if str(piv).strip()
+    }
+    return {
+        "spontaneity_audit": spont,
+        "cliche_word_trees": word_trees,
+        "response_turn_count": len(response_texts),
+    }
+
+
 __all__ = [
     "compute_freshqa_temporal_breakdown",
     "verify_causal_event_dag_order",
@@ -262,4 +295,5 @@ __all__ = [
     "rank_x_beat_signals_with_ttl",
     "TradingDecisionMemoryBank",
     "inspect_pdf_extractability",
+    "evaluate_coach_press_conference_and_beat_discourse",
 ]

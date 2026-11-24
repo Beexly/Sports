@@ -1,7 +1,7 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
   "generated_at_utc": "2026-11-23T23:51:35Z",
-  "total_equations": 10083,
+  "total_equations": 10088,
   "citable_verified_count": 2432,
   "computed_count": 5359,
   "inference_quarantined_count": 2172,
@@ -152751,7 +152751,52 @@
       "formula": "call_tool(n, args) -> PermissionError if (n in MUTATING_10 and not allow_writes)",
       "source": "api.alphaxiv.org/mcp/v1 (MCP 2025-11-25)",
       "production_allowed": true
+    },
+    {
+      "id": "EQ-WAE-001",
+      "family": "F_WAE_Lafon_Specificity",
+      "family_name": "Lafon Exact Log-Hypergeometric Lexicometric Specificity",
+      "name": "Underflow-Free Log-Hypergeometric Over/Under-Representation Score",
+      "formula": "S_Lafon = +(-log10 P_hg(X>=k)) if k > f*pt/gt else +log10 P_hg(X<=k)",
+      "source": "Lafon (1980) Mots 1 / SonalPi GPL-3.0 Clean-Room Audit",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAE-002",
+      "family": "F_WAE_Correspondence_Analysis",
+      "family_name": "Benzecri-Greenacre SVD Correspondence Analysis & Barycentric Projection",
+      "name": "Standardized Pearson Residual SVD & Passive Supplementary Row Projection",
+      "formula": "S = D_r^{-1/2}(P - r c^T)D_c^{-1/2} = U Sigma V^T; f_sup = r_sup (D_c^{-1/2} V)",
+      "source": "Benzecri (1973) / Greenacre (1984) / SonalPi AFC Clean-Room Audit",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAE-003",
+      "family": "F_WAE_Spontaneity_Dodge_Rate",
+      "family_name": "Coach Interview Lexical Spontaneity & Reporter-Induced Bide Rate",
+      "name": "Unprompted Disclosure vs Reporter-Prompted Mention & Evasion Index",
+      "formula": "Spont(w) = N(r_first < q_first) / N_resp; Bide(w) = N(q_only) / N(q_asked)",
+      "source": "GSE Coach Discourse Loop / SonalPi Locutarisation Clean-Room Audit",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAE-004",
+      "family": "F_WAE_WordTree_Entropy",
+      "family_name": "Syntagmatic Pivot Word-Tree Branching Entropy & Cliche Rigidity",
+      "name": "Conditional Context Shannon Entropy Around Tactical Coach-Speak Pivots",
+      "formula": "R_cliche(w) = 1 - H_right(w) / log2(max(K_right, 2))",
+      "source": "Shannon (1948) / SonalPi KWIC Word-Tree Clean-Room Audit",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAE-005",
+      "family": "F_WAE_Pseudonymization_Gate",
+      "family_name": "Bijective Alias-Collision-Free Entity Pseudonymization Audit",
+      "name": "Pre-Flight Alias Collision & Zero-Residual Redaction Integrity Contract",
+      "formula": "Integrity = (|AliasCollisions| == 0) & (|PseudoCycles| == 0) & (ResidualLeaks == 0)",
+      "source": "GSE Corpus Hygiene / SonalPi Anonymisation Clean-Room Audit",
+      "production_allowed": true
     }
   ],
-  "matrix_sha256": "eead541e24d8b2e27e892eb527683fed73c2f805ec77da5daa92aa66830cc62f"
+  "matrix_sha256": "ffacbce80cdf3d6e922fefd944baaffb19effd449840789aa910d7c0f6734654"
 }
