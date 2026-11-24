@@ -64,6 +64,17 @@ from intelligence.kernels.venn_abers_goto_and_eyifootball_v12 import (
     bk51_pickem_flex_ev,
     bk52_eyi_football_physics_composite,
 )
+from intelligence.kernels.osf10_and_drive_books_alpha_kernels_v13 import (
+    bk55_availability_confound_diagnostic,
+    bk55_week_ahead_soft_tissue_hazard,
+    bk56_confidence_filtered_ensemble_vote,
+    bk57_ed_miller_synthetic_hold,
+    bk57_reverse_engineer_alt_ladder_kernel,
+    bk58_bates_granger_optimal_weights,
+    bk58_diebold_mariano_test,
+    bk59_severini_dfs_contest_utility,
+    bk60_eager_poisson_td_and_stability,
+)
 from intelligence.models.four_week_realbook_and_parlay_sniper_v12 import (
     build_and_grade_ultrasniper_parlays,
 )
@@ -79,6 +90,7 @@ PROOF_ARTIFACTS = {
     "four_week_realbook_parlays": REPO_ROOT / "data" / "engine" / "phase40_4week_realbook_and_parlay_sniper_v12_2026_11_23.json",
     "dfs_200pt_10wk": REPO_ROOT / "data" / "engine" / "phase39_dfs_200pt_correlated_backtest_2026_11_23.json",
     "pfr_2026_w10": REPO_ROOT / "data" / "engine" / "pfr_2026_w10_decoded_reference.json",
+    "phase42_osf10_drive_books": REPO_ROOT / "data" / "engine" / "phase42_osf10_and_drive_books_validation_v13_2026_11_23.json",
 }
 
 
@@ -95,7 +107,7 @@ class GSESovereignMasterEngine:
             kernels = json.loads(KERNEL_REGISTRY_PATH.read_text(encoding="utf-8")).get("kernels", [])
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V12",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V13",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),

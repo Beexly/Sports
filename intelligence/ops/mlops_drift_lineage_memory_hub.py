@@ -321,6 +321,22 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Enforce all 10 fail-closed GSE DFS gates (BK-47): full QB pool scan for cheap rushing floors, game-pick firewall, <=2 same-team pass catchers with QB, no TE at FLEX, <35% road-fav stack, zero injury flags, numerically verified weather <=4h pre-lock, hard discount on >=45% Q4 garbage-time target volume, thesis-to-roster alignment, Garrett's pre-lock calls, and >=10,000 correlated sims.",
         "confidence_impact": "ENFORCE_DFS_10GATE_LOCK",
     },
+    {
+        "lesson_id": "MEM-17",
+        "type": "METHODOLOGY_LAW",
+        "domain": "injury_availability_confounding",
+        "condition": "nfl_injury_or_snap_risk_model",
+        "rule": "OSF b5d3q + h8r7z Availability Confounding Law: naive box-score injury AUC (~0.73) is largely driven by prior-week availability/practice-status ladder (DNP/LP/snap drop), not raw acute workload alone. Always run BK-55 restricted-cohort confounding audit before penalizing healthy workhorses, and focus UNDER snap-ceiling discounts on players with active availability-ladder flags.",
+        "confidence_impact": "REQUIRE_BK55_RESTRICTED_AUDIT",
+    },
+    {
+        "lesson_id": "MEM-18",
+        "type": "HARD_RULE",
+        "domain": "confidence_filtered_abstention",
+        "condition": "multi_arch_ensemble_voting",
+        "rule": "OSF f6mkr (Fujisaki 2026) NFL Abstention Law: when forced to score every NFL game (half-credit on abstentions), confidence filtering degrades vs ordinary voting; ONLY true PASS abstention (0u wagered when <3 diverse architectures clear confidence margin tau) converts a 50/50 NFL board into 75%+ precision (BK-56).",
+        "confidence_impact": "ENFORCE_BK56_PASS_ABSTENTION",
+    },
 ]
 
 

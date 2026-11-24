@@ -62,6 +62,14 @@ from intelligence.kernels.venn_abers_goto_and_eyifootball_v12 import (
     bk51_pickem_flex_ev,
     bk52_eyi_football_physics_composite,
 )
+from intelligence.kernels.osf10_and_drive_books_alpha_kernels_v13 import (
+    bk55_week_ahead_soft_tissue_hazard,
+    bk56_confidence_filtered_ensemble_vote,
+    bk57_ed_miller_synthetic_hold,
+    bk57_reverse_engineer_alt_ladder_kernel,
+    bk59_severini_dfs_contest_utility,
+    bk60_eager_poisson_td_and_stability,
+)
 from intelligence.ops.mlops_drift_lineage_memory_hub import EpisodicBettingMemory
 from intelligence.ops.official_llm_channel_router import (
     OfficialFreeLLMChannelRouter,
@@ -301,6 +309,43 @@ class GSEIntelligenceMCPServer:
                 },
             },
             {
+                "name": "evaluate_bk55_bk57_confound_and_alt_ladder",
+                "description": "Compute BK-55 OSF h8r7z/b5d3q week-ahead soft-tissue hazard, BK-56 Fujisaki confidence-filtered abstention vote, and BK-57 alt-ladder kernel / Ed Miller synthetic hold.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "model_probs_over": {"type": "array", "items": {"type": "number"}},
+                        "abstain_margin": {"type": "number", "default": 0.08},
+                        "ladder_points": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}},
+                        "model_sigma": {"type": "number"},
+                        "book_quotes": {"type": "array"},
+                        "age": {"type": "number", "default": 26.0},
+                        "prior_injury_weeks_szn": {"type": "number", "default": 0.0},
+                        "snap_pct_l1": {"type": "number", "default": 0.75},
+                        "snap_pct_l4": {"type": "number", "default": 0.75},
+                        "practice_limited_or_dnp": {"type": "integer", "default": 0},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_bk59_bk60_severini_and_poisson",
+                "description": "Compute BK-59 Severini 3e Ch. 10 DFS Mean-Variance-Skewness contest utility and BK-60 Eager & Erickson stability-shrunk Poisson Passing TD probabilities.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "lineup_mean": {"type": "number", "default": 150.0},
+                        "lineup_std": {"type": "number", "default": 30.0},
+                        "contest_threshold": {"type": "number", "default": 200.0},
+                        "n_entries": {"type": "integer", "default": 20},
+                        "qb_td_rate_observed": {"type": "number", "default": 0.05},
+                        "qb_attempts_sample": {"type": "number", "default": 200.0},
+                        "expected_pass_attempts": {"type": "number", "default": 34.0},
+                        "game_total_line": {"type": "number", "default": 46.5},
+                        "prop_line": {"type": "number", "default": 1.5},
+                    },
+                },
+            },
+            {
                 "name": "critique_with_mem0_memory",
                 "description": "Audit a prop candidate against Mem0/Letta episodic betting lessons (MEM-01..MEM-09).",
                 "inputSchema": {
@@ -468,6 +513,56 @@ class GSEIntelligenceMCPServer:
             res = {"goto_devig": devig, "pickem_ev": ev}
         elif name == "evaluate_bk52_eyi_football_physics":
             res = bk52_eyi_football_physics_composite(**arguments)
+        elif name == "evaluate_bk55_bk57_confound_and_alt_ladder":
+            l1 = float(arguments.get("snap_pct_l1", 0.75))
+            l4 = max(0.10, float(arguments.get("snap_pct_l4", 0.75)))
+            hazard = bk55_week_ahead_soft_tissue_hazard(
+                age=float(arguments.get("age", 26.0)),
+                prior_injury_weeks_szn=float(arguments.get("prior_injury_weeks_szn", 0.0)),
+                snap_pct_l1=l1,
+                snap_pct_l4=l4,
+                acute_chronic_snap_ratio=l1 / l4,
+                practice_limited_or_dnp=int(arguments.get("practice_limited_or_dnp", 0)),
+            )
+            vote = (
+                bk56_confidence_filtered_ensemble_vote(
+                    arguments["model_probs_over"],
+                    abstain_margin=float(arguments.get("abstain_margin", 0.08)),
+                )
+                if arguments.get("model_probs_over")
+                else None
+            )
+            ladder = (
+                bk57_reverse_engineer_alt_ladder_kernel(
+                    [(float(x[0]), float(x[1])) for x in arguments["ladder_points"]],
+                    model_sigma=arguments.get("model_sigma"),
+                )
+                if arguments.get("ladder_points")
+                else None
+            )
+            syn = (
+                bk57_ed_miller_synthetic_hold(
+                    [(str(q[0]), float(q[1]), float(q[2])) for q in arguments["book_quotes"]]
+                )
+                if arguments.get("book_quotes")
+                else None
+            )
+            res = {"bk55_hazard": hazard, "bk56_vote": vote, "bk57_ladder": ladder, "bk57_synthetic_hold": syn}
+        elif name == "evaluate_bk59_bk60_severini_and_poisson":
+            dfs_u = bk59_severini_dfs_contest_utility(
+                lineup_mean=float(arguments.get("lineup_mean", 150.0)),
+                lineup_std=float(arguments.get("lineup_std", 30.0)),
+                contest_threshold=float(arguments.get("contest_threshold", 200.0)),
+                n_entries=int(arguments.get("n_entries", 20)),
+            )
+            td_p = bk60_eager_poisson_td_and_stability(
+                qb_td_rate_observed=float(arguments.get("qb_td_rate_observed", 0.05)),
+                qb_attempts_sample=float(arguments.get("qb_attempts_sample", 200.0)),
+                expected_pass_attempts=float(arguments.get("expected_pass_attempts", 34.0)),
+                game_total_line=float(arguments.get("game_total_line", 46.5)),
+                prop_line=float(arguments.get("prop_line", 1.5)),
+            )
+            res = {"bk59_severini_dfs_utility": dfs_u, "bk60_eager_poisson_td": td_p}
         elif name == "critique_with_mem0_memory":
             res = self.memory.critique_prop_candidate(dict(arguments.get("candidate", {})))
         elif name == "check_llm_router_health":

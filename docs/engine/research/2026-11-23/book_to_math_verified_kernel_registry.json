@@ -654,6 +654,89 @@
       ],
       "oos_verdict": "KEPT_4WEEK_REAL_SPORTSBOOK_PROOF",
       "oos_evidence": "Strictly causal zero-retune validation across 4 separate real sportsbook weeks (W6 DK, W6 PrizePicks, W9 DK 14g, W10 DK 13g, W11 Pinnacle) + cross-game uncorrelated 2-leg/3-leg parlay grading at real multiplied decimal vig odds."
+    },
+    {
+      "id": "BK-55",
+      "name": "OSF h8r7z + b5d3q NFL Availability-Confounding Diagnostic & 3-Block Public-Data Soft-Tissue Hazard",
+      "source_book": "OSF h8r7z (Week-Ahead NFL Hamstring Injury Prediction) + OSF b5d3q (b5d3q-osfstorage-archive.zip: Availability Confounding Test)",
+      "function": "bk55_availability_confound_diagnostic, bk55_week_ahead_soft_tissue_hazard",
+      "wired_in": [
+        "intelligence/kernels/osf10_and_drive_books_alpha_kernels_v13.py",
+        "intelligence/models/phase42_osf10_and_drive_books_validation_v13.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_AVAILABILITY_CONFOUND_AUDIT",
+      "oos_evidence": "Separates prior-week availability/practice-ladder risk from acute workload via restricted-cohort AUC collapse test on 2016-2026 nflverse player-weeks + flags snap-ceiling risk for props and DFS."
+    },
+    {
+      "id": "BK-56",
+      "name": "OSF f6mkr Confidence-Filtered Abstaining Ensemble Voter & Surprisingly Popular Divergence",
+      "source_book": "OSF f6mkr (Fujisaki 2026, The Robust Beauty of Confidence Filtering, Study 1-3 incl. NFL)",
+      "function": "bk56_confidence_filtered_ensemble_vote",
+      "wired_in": [
+        "intelligence/kernels/osf10_and_drive_books_alpha_kernels_v13.py",
+        "intelligence/models/phase42_osf10_and_drive_books_validation_v13.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_ABSTENTION_PASS_ENGINE",
+      "oos_evidence": "Proves on 2026 OOS why forced-bet half-credit flattens NFL confidence filtering while true PASS abstention (0u wagered when <3 diverse architectures clear tau) lifts precision above 75%."
+    },
+    {
+      "id": "BK-57",
+      "name": "Alternate-Ladder CDF Kernel Inversion (engine_reverse.py) & Ed Miller Synthetic Hold",
+      "source_book": "Google Drive engine_reverse.py + Ed Miller & Matthew Davidow, The Logic of Sports Betting (p.89, Ch. 10-12)",
+      "function": "bk57_reverse_engineer_alt_ladder_kernel, bk57_ed_miller_synthetic_hold",
+      "wired_in": [
+        "intelligence/kernels/osf10_and_drive_books_alpha_kernels_v13.py",
+        "intelligence/models/phase42_osf10_and_drive_books_validation_v13.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_REAL_PINNACLE_LADDER_INVERSION",
+      "oos_evidence": "Inverts real Week 6 Pinnacle alternate spread & total ladders into exact (fair_line, sigma_book, Gaussian CDF RMSE) to detect tail-variance mispricings + computes cross-book Synthetic Hold."
+    },
+    {
+      "id": "BK-58",
+      "name": "Diebold (2024) Part IV Diebold-Mariano HAC Test, Bates-Granger Optimal Weights & PIT Density Test",
+      "source_book": "Google Drive books-d-models/Diebold-2024-Forecasting.pdf (Ch. 10-12) + Armstrong-2001-PrinciplesOfForecasting.pdf",
+      "function": "bk58_diebold_mariano_test, bk58_bates_granger_optimal_weights, bk58_pit_density_calibration_test",
+      "wired_in": [
+        "intelligence/kernels/osf10_and_drive_books_alpha_kernels_v13.py",
+        "intelligence/models/phase42_osf10_and_drive_books_validation_v13.py",
+        "intelligence/gse_unified_sovereign_engine.py"
+      ],
+      "oos_verdict": "KEPT_STATISTICAL_ENSEMBLE_PROOF",
+      "oos_evidence": "Formally tests multi-architecture predictive dominance via HAC Diebold-Mariano z-stats, fits causal 2025 regularized Bates-Granger error-covariance weights, and audits PIT density dispersion on 2026 OOS."
+    },
+    {
+      "id": "BK-59",
+      "name": "Severini (3rd Ed.) Ch. 10 DFS Mean-Variance-Skewness & Multi-Entry Contest Threshold Utility",
+      "source_book": "Google Drive books-d-models/Analytic_Methods_in_Sports_3rd_Ed_Thomas_A_Severini.pdf (Ch. 10.2-10.5)",
+      "function": "bk59_severini_dfs_contest_utility",
+      "wired_in": [
+        "intelligence/kernels/osf10_and_drive_books_alpha_kernels_v13.py",
+        "intelligence/models/phase42_osf10_and_drive_books_validation_v13.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_DFS_CONTEST_THEORY",
+      "oos_evidence": "Computes exact Cornish-Fisher threshold clearance probability P(S_L > C), analytical variance derivative dP/dsigma_L (GPP stacking > 0 vs Cash floor < 0), and effective multi-entry portfolio draws M_eff."
+    },
+    {
+      "id": "BK-60",
+      "name": "Eager & Erickson Ch. 2/6 Stability-Weighted Empirical Bayes Poisson Passing TD Model",
+      "source_book": "Google Drive Football Analytics with Python and R (Eric Eager & Richard Erickson, Ch. 2 & Ch. 6)",
+      "function": "bk60_eager_poisson_td_and_stability",
+      "wired_in": [
+        "intelligence/kernels/osf10_and_drive_books_alpha_kernels_v13.py",
+        "intelligence/models/phase42_osf10_and_drive_books_validation_v13.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_STABILITY_SHRUNK_POISSON",
+      "oos_evidence": "Applies Eager & Erickson stability prior (r_stab=0.26) to noisy QB pass_td_rate + game total_line Poisson scaling, strictly reducing 2026 W1-10 OOS 1.5 Pass TD Brier score vs unshrunk Poisson."
     }
   ]
 }
