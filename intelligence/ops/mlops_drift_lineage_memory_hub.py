@@ -593,6 +593,38 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Phases 80-82 Sovereign V38 Grand Unification Law (BK-221..BK-232): fuse Wave AA's 28-season (1999-2026, 7,548-game, 11,010-QB-week) pre-2016 burned-in state-space + Student-t(df=7) discrete key-number BrowseConf PMF + Wave AC 1,153-punt field-position/muff value + Wave AD SuperMimic SHAC survival & Hanin IZOF arousal curve directly with Sovereign V33/V36 Adaptive Glicko-2/SDR/Trench-BT/Otting-HMM/TMLE-Kicker/Credal Polytope (achieving 0.216889 zero-bookmaker OOS Brier across 2,913 games).",
         "confidence_impact": "ENFORCE_V38_11PILLAR_GRAND_UNIFICATION",
     },
+    {
+        "lesson_id": "MEM-51",
+        "type": "HARD_RULE",
+        "domain": "gh39_copyleft_offensive_security_lumify_track2_and_dbgpt_sql_firewall",
+        "condition": "external_repo_ingestion_or_lumify_splits_or_sql_agent_query",
+        "rule": "Phase 83 39-Repo Firewall Law (BK-233..BK-236): hard-block offensive PoC/vuln scanners (GhostTroops/scan4all, off-allowlist katana); quarantine LGPL/unlicensed QDA repos (qwertygc/QualCoder, qualcoder-org) to 100% clean-room Krippendorff's alpha (>=0.80 verified, <0.667 PASS); restrict lumifyai/lumify (COMMERCIAL_USE_BLOCKED, UNTESTED - QUEUED FOR EVALUATION) strictly to Track-2 RLM ticket-vs-money diagnostics with zero Track-1 contamination; and block mutating SQL or Neon 08:30-12:30 UTC sleep-window queries.",
+        "confidence_impact": "ENFORCE_GH39_QUARANTINE_AND_KRIPPENDORFF_GATE",
+    },
+    {
+        "lesson_id": "MEM-52",
+        "type": "METHODOLOGY_LAW",
+        "domain": "google_geoexperiments_tbr1_and_trimmed_match_causal_regime_break",
+        "condition": "midseason_qb_switch_coach_firing_or_3game_efficiency_surge",
+        "rule": "Phase 84 Google GeoexperimentsResearch Law (BK-237, dotbranalysis_tbr1 & Chen 2021 Trimmed Match): evaluate mid-season NFL regime shifts via exact correlated cumulative counterfactual variance K^2*(Var(a)+x_bar^2*Var(b)+2*x_bar*Cov(a,b))+K*sigma^2 and Student-t_{df} posterior tail probability Pr(Effect > 0 | D), weighting tau-trimmed post-regime residuals by |2*Pr(Effect > 0 | D) - 1| so weak-opponent mirages shrink to zero.",
+        "confidence_impact": "+1_CAUSAL_TBR1_TRIMMED_MATCH_REGIME",
+    },
+    {
+        "lesson_id": "MEM-53",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "dopamine_c51_cvar_downside_floor_and_fedjax_32team_fedprox_shrinkage",
+        "condition": "team_return_distribution_skew_or_small_sample_franchise_heterogeneity",
+        "rule": "Phase 84 Google Dopamine & FedJAX Law (BK-238..BK-239): propagate 51-atom Cramer Bellman margin distributions (Bellemare 2017) and score downside floor resilience via CVaR_0.25 (Dabney IQN 2018); treat all 32 NFL franchises as non-IID clients solved via FedProx proximal penalty (mu/2)*||w_k - w_g||^2 + SCAFFOLD control variates strictly on < season.",
+        "confidence_impact": "+1_DOPAMINE_CVAR_AND_FEDPROX_SHRINKAGE",
+    },
+    {
+        "lesson_id": "MEM-54",
+        "type": "METHODOLOGY_LAW",
+        "domain": "vizier_matern52_gp_ortools_mincost_flow_smoothquant_and_crowd_snr",
+        "condition": "vacated_injury_targets_or_hostile_crowd_db_or_early_body_clock_kickoff",
+        "rule": "Phase 84 Vizier, OR-Tools, ModelOpt & Acoustic Law (BK-240..BK-243): redistribute vacated injury targets via exact HiGHS Min-Cost Capacitated Network Flow across (X_WR, Z_WR, Slot, TE, RB) with 0.0 orphan targets; equalize heavy-tailed kinematic/EPA channels via SmoothQuant + Min-KL clipping; tune inner-CV regularization via Matern-5/2 GP EI; and penalize road offenses in >95 dB crowd noise (silent-count false-start boost) and <11:30 West-to-East body-clock kickoffs.",
+        "confidence_impact": "ENFORCE_MINCOST_FLOW_SMOOTHQUANT_AND_CROWD_SNR",
+    },
 ]
 
 

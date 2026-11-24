@@ -753,6 +753,23 @@ class GSEIntelligenceMCPServer:
                 "description": "Return GSE_SOVEREIGN_MASTER_ENGINE_V38 11-pillar Grand Hemisphere Unification scoreboard (0.216889 OOS Brier, 91.03% Top-5% Credal acc), 232 verified kernels, and 10,083-equation matrix status (BK-221..BK-232).",
                 "inputSchema": {"type": "object", "properties": {}},
             },
+            {
+                "name": "evaluate_gh39_quarantine_tbr1_dopamine_fedjax_ortools",
+                "description": "Run Phases 83-84 39-repo quarantine firewall, QualCoder clean-room Krippendorff's alpha, Google GeoexperimentsResearch TBR1 + Trimmed Match, Dopamine C51 CVaR, OR-Tools Min-Cost Flow target reallocator, and Acoustic Crowd-Noise SNR (BK-233..BK-243).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "repo_slug": {"type": "string", "default": "google/GeoexperimentsResearch"},
+                        "requested_action": {"type": "string", "default": "CLEAN_ROOM_MATH"},
+                        "stadium_crowd_db": {"type": "number", "default": 109.5},
+                    },
+                },
+            },
+            {
+                "name": "query_v40_google_research_master_scoreboard",
+                "description": "Return GSE_SOVEREIGN_MASTER_ENGINE_V40 12-pillar Google Research (TBR1, Dopamine C51, FedJAX FedProx, Vizier GP, OR-Tools Flow, ModelOpt SmoothQuant) master scoreboard and 39-repo audit status (BK-233..BK-248).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
         ]
 
     @staticmethod
@@ -761,25 +778,25 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 232 verified kernels (BK-01..BK-232), LanceDB corpus, 50 Mem0 lessons, 10,083 equations, and 50/50 OOS proofs.",
+                "description": "Live inventory of 248 verified kernels (BK-01..BK-248), LanceDB corpus, 54 Mem0 lessons, 10,088 equations, and 54/54 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AD mathematical kernels (BK-01..BK-232).",
+                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AE/GH39 mathematical kernels (BK-01..BK-248).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://memory/episodic",
                 "name": "Mem0 Episodic Betting Memory",
-                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-50).",
+                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-54).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest V38 Grand Hemisphere Unification (0.216889 Brier), V36 Live-alphaXiv, V35 Credal/Blackwell, V33 Glicko-2/SDR, and V28 Prop results.",
+                "description": "Latest V40 Google Research 12-Pillar, V38 Grand Hemisphere Unification, V36 Live-alphaXiv, and V35 Credal/Blackwell results.",
                 "mimeType": "application/json",
             },
         ]
@@ -1538,6 +1555,58 @@ class GSEIntelligenceMCPServer:
                     "thousand_equation_matrix_count": eq_cnt,
                     "scoreboard": json.loads(p81.read_text(encoding="utf-8")),
                 }
+        elif name == "evaluate_gh39_quarantine_tbr1_dopamine_fedjax_ortools":
+            from intelligence.kernels.google_research_dopamine_fedjax_vizier_tbr_ortools_v39 import (
+                bk237_google_tbr1_and_trimmed_match_causal_regime,
+                bk238_dopamine_c51_projection_and_iqn_cvar_distortion,
+                bk241_ortools_min_cost_flow_injury_target_reallocator,
+                bk243_fft_periodicity_acoustic_snr_circadian_and_fuzzer,
+            )
+            from intelligence.warehouse.phase83_gh39_provenance_quarantine_and_lumify_guard_v39 import (
+                bk233_enforce_gh39_license_and_offensive_security_quarantine,
+                bk236_qualcoder_cleanroom_krippendorff_alpha_and_kappa,
+            )
+
+            q = bk233_enforce_gh39_license_and_offensive_security_quarantine(
+                repo_slug=str(arguments.get("repo_slug", "google/GeoexperimentsResearch")),
+                requested_action=str(arguments.get("requested_action", "CLEAN_ROOM_MATH")),
+            )
+            qda = bk236_qualcoder_cleanroom_krippendorff_alpha_and_kappa([[2, 2, 0, 1], [2, 2, 0, 1], [2, 2, 0, 1]])
+            tbr = bk237_google_tbr1_and_trimmed_match_causal_regime(
+                [0.04, -0.08, 0.10, -0.02, 0.06], [0.05, -0.07, 0.09, -0.03, 0.05], [0.02, 0.01, 0.03], [0.22, 0.19, 0.25]
+            )
+            dop = bk238_dopamine_c51_projection_and_iqn_cvar_distortion([], immediate_reward=2.0)
+            flow = bk241_ortools_min_cost_flow_injury_target_reallocator(
+                {"X_WR": 6.0},
+                [
+                    {"name": "WR2", "slot": "Z_WR", "base_targets": 5.5, "max_extra_cap": 4.0, "skill_epa": 0.16},
+                    {"name": "TE1", "slot": "INLINE_TE", "base_targets": 4.5, "max_extra_cap": 3.0, "skill_epa": 0.12},
+                ],
+            )
+            ac = bk243_fft_periodicity_acoustic_snr_circadian_and_fuzzer(
+                [0.12, -0.10, 0.14, -0.09],
+                stadium_crowd_db=float(arguments.get("stadium_crowd_db", 109.5)),
+                n_fuzz_trials=8,
+            )
+            res = {"ok": True, "quarantine": q, "krippendorff": qda, "tbr1": tbr, "dopamine_c51": dop, "ortools_flow": flow, "acoustic_fft": ac}
+        elif name == "query_v40_google_research_master_scoreboard":
+            p85 = REPO_ROOT / "data" / "engine" / "phase85_v40_google_research_master_scoreboard_2026_11_24.json"
+            eq_p = REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json"
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            eq_cnt = 0
+            if eq_p.exists():
+                eq_obj = json.loads(eq_p.read_text(encoding="utf-8"))
+                eq_cnt = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
+            if not p85.exists():
+                res = {"ok": False, "error": "PHASE85_V40_SCOREBOARD_NOT_FOUND"}
+            else:
+                res = {
+                    "ok": True,
+                    "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V40",
+                    "verified_kernels_count": len(reg.get("kernels", [])),
+                    "thousand_equation_matrix_count": eq_cnt,
+                    "scoreboard": json.loads(p85.read_text(encoding="utf-8")),
+                }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -1564,6 +1633,7 @@ class GSEIntelligenceMCPServer:
                 "v30_pareto_spci_proof_present": (REPO_ROOT / "data" / "engine" / "phase67_v30_pareto_spci_master_scoreboard_2026_11_24.json").exists(),
                 "v35_credal_blackwell_proof_present": (REPO_ROOT / "data" / "engine" / "phase75_v35_credal_blackwell_master_scoreboard_2026_11_24.json").exists(),
                 "v38_grand_unification_proof_present": (REPO_ROOT / "data" / "engine" / "phase81_v38_wave_aa_ad_grand_unification_2026_11_24.json").exists(),
+                "v40_google_research_proof_present": (REPO_ROOT / "data" / "engine" / "phase85_v40_google_research_master_scoreboard_2026_11_24.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -1578,7 +1648,9 @@ class GSEIntelligenceMCPServer:
             p67 = REPO_ROOT / "data" / "engine" / "phase67_v30_pareto_spci_master_scoreboard_2026_11_24.json"
             p75 = REPO_ROOT / "data" / "engine" / "phase75_v35_credal_blackwell_master_scoreboard_2026_11_24.json"
             p81 = REPO_ROOT / "data" / "engine" / "phase81_v38_wave_aa_ad_grand_unification_2026_11_24.json"
+            p85 = REPO_ROOT / "data" / "engine" / "phase85_v40_google_research_master_scoreboard_2026_11_24.json"
             payload = {
+                "v40_google_research_scoreboard": json.loads(p85.read_text(encoding="utf-8")) if p85.exists() else None,
                 "v38_grand_unification_scoreboard": json.loads(p81.read_text(encoding="utf-8")) if p81.exists() else None,
                 "v35_credal_blackwell_scoreboard": json.loads(p75.read_text(encoding="utf-8")) if p75.exists() else None,
                 "v30_pareto_spci_scoreboard": json.loads(p67.read_text(encoding="utf-8")) if p67.exists() else None,

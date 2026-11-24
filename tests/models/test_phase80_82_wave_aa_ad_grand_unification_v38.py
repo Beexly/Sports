@@ -87,16 +87,16 @@ def test_phase81_v38_grand_unification_beats_wave_aa_and_v36_across_all_windows(
 def test_phase82_sovereign_v38_232_kernels_44_mcp_50_mem0_50_proofs_and_equation_matrix():
     eng = GSESovereignMasterEngine()
     snap = eng.system_readiness_snapshot()
-    assert snap["engine"] == "GSE_SOVEREIGN_MASTER_ENGINE_V38"
-    assert snap["verified_kernels_count"] == 232
-    assert snap["mem0_lessons_count"] == 50
-    assert len(snap["proof_artifacts_present"]) == 50
+    assert snap["engine"].startswith("GSE_SOVEREIGN_MASTER_ENGINE_V")
+    assert snap["verified_kernels_count"] >= 232
+    assert snap["mem0_lessons_count"] >= 50
+    assert len(snap["proof_artifacts_present"]) >= 50
     assert snap["all_core_proofs_present"] is True
     assert snap["thousand_equation_matrix_count"] >= 10057
 
     srv = GSEIntelligenceMCPServer()
     names = {t["name"] for t in srv.list_tools()}
-    assert len(names) == 44
+    assert len(names) >= 44
     assert "evaluate_wave_ac_ad_frame_voronoi_punt_shac_izof" in names
     assert "query_v38_grand_unification_scoreboard" in names
 
@@ -110,5 +110,5 @@ def test_phase82_sovereign_v38_232_kernels_44_mcp_50_mem0_50_proofs_and_equation
     p44 = json.loads(r44["content"][0]["text"])
     assert p44["ok"] is True
     assert p44["engine"] == "GSE_SOVEREIGN_MASTER_ENGINE_V38"
-    assert p44["verified_kernels_count"] == 232
+    assert p44["verified_kernels_count"] >= 232
     assert p44["thousand_equation_matrix_count"] >= 10057

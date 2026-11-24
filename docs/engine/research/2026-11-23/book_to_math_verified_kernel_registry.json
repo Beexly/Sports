@@ -2679,7 +2679,119 @@
       "source": "Phase 82 GSE Sovereign Architecture V38",
       "implementation": "intelligence/mcp/gse_intelligence_mcp_server.py::GSEIntelligenceMCPServer",
       "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-233",
+      "name": "39-GitHub-Repo Fail-Closed Copyleft Clean-Room & Offensive-Security Quarantine Firewall",
+      "source": "Phase 83 Audit of 39 GitHub Repos (QualCoder, scan4all, katana, security-research)",
+      "implementation": "intelligence/warehouse/phase83_gh39_provenance_quarantine_and_lumify_guard_v39.py::bk233_enforce_gh39_license_and_offensive_security_quarantine",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-234",
+      "name": "Lumify Commercial/Track-1 Firewall & Clean-Room Track-2 Ticket-vs-Money RLM Sharp Evaluator",
+      "source": "lumifyai/lumify (MIT SDK / Commercial Hosted API Quarantined to Track 2)",
+      "implementation": "intelligence/warehouse/phase83_gh39_provenance_quarantine_and_lumify_guard_v39.py::bk234_lumify_commercial_firewall_and_track2_rlm_splits",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-235",
+      "name": "DB-GPT Read-Only SQL + Neon Sleep-Window Guard & Google Splitbrain Disjoint Changelist Graph Partitioner",
+      "source": "eosphoros-ai/DB-GPT (MIT) & google/splitbrain (Apache-2.0)",
+      "implementation": "intelligence/warehouse/phase83_gh39_provenance_quarantine_and_lumify_guard_v39.py::bk235_dbgpt_readonly_sql_and_splitbrain_cl_partitioner",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-236",
+      "name": "Clean-Room Krippendorff's Alpha (Nominal/Ordinal/Interval) & Fleiss' Kappa Multi-Agent Qualitative Gate",
+      "source": "Krippendorff (1970, 2011) & Fleiss (1971) Clean-Room QDA Gate (QualCoder LGPL Quarantined)",
+      "implementation": "intelligence/warehouse/phase83_gh39_provenance_quarantine_and_lumify_guard_v39.py::bk236_qualcoder_cleanroom_krippendorff_alpha_and_kappa",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-237",
+      "name": "Google GeoexperimentsResearch Exact TBR1 Correlated Counterfactual Student-t & Trimmed-Match Causal Regime",
+      "source": "google/GeoexperimentsResearch (Apache-2.0; Vaver & Koehler 2011, Chen et al. 2021)",
+      "implementation": "intelligence/kernels/google_research_dopamine_fedjax_vizier_tbr_ortools_v39.py::bk237_google_tbr1_and_trimmed_match_causal_regime",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-238",
+      "name": "Google Dopamine Categorical C51 Bellman Cramer Projection & IQN CVaR/Pow Distortion Risk Value",
+      "source": "google/dopamine (Apache-2.0; Bellemare et al. 2017, Dabney et al. 2018)",
+      "implementation": "intelligence/kernels/google_research_dopamine_fedjax_vizier_tbr_ortools_v39.py::bk238_dopamine_c51_projection_and_iqn_cvar_distortion",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-239",
+      "name": "Google FedJAX 32-Franchise Non-IID FedProx + SCAFFOLD Control-Variate Heterogeneous Shrinkage",
+      "source": "google/fedjax (Apache-2.0; Li et al. 2020, Karimireddy et al. 2020)",
+      "implementation": "intelligence/kernels/google_research_dopamine_fedjax_vizier_tbr_ortools_v39.py::bk239_fedjax_32team_fedprox_scaffold_shrinkage",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-240",
+      "name": "Google Vizier Cholesky Matern-5/2 ARD Gaussian Process Expected Improvement & UCB Black-Box Optimizer",
+      "source": "google/vizier (Apache-2.0; Golovin et al. 2017, Song et al. 2022)",
+      "implementation": "intelligence/kernels/google_research_dopamine_fedjax_vizier_tbr_ortools_v39.py::bk240_vizier_matern52_gp_ei_ucb_ehvi_optimizer",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-241",
+      "name": "Google OR-Tools Exact HiGHS Min-Cost Capacitated Network Flow NFL Injury Vacated-Target Reallocator",
+      "source": "google/or-tools (Apache-2.0)",
+      "implementation": "intelligence/kernels/google_research_dopamine_fedjax_vizier_tbr_ortools_v39.py::bk241_ortools_min_cost_flow_injury_target_reallocator",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-242",
+      "name": "NVIDIA Model-Optimizer SmoothQuant Activation-Weight Equalization & TensorRT Min-KL Clipping Calibrator",
+      "source": "NVIDIA/Model-Optimizer (Apache-2.0; Xiao et al. 2023)",
+      "implementation": "intelligence/kernels/google_research_dopamine_fedjax_vizier_tbr_ortools_v39.py::bk242_modelopt_smoothquant_and_min_kl_calibrator",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-243",
+      "name": "Hann-Windowed rFFT Spectral Periodicity, Crowd-Noise Acoustic SNR, Paco Circadian Lag & 64-Trial Property Fuzzer",
+      "source": "GPU-research-FFT (MIT), google/chrome-media-audio-papers, google/paco, google/fuzzing (Apache-2.0)",
+      "implementation": "intelligence/kernels/google_research_dopamine_fedjax_vizier_tbr_ortools_v39.py::bk243_fft_periodicity_acoustic_snr_circadian_and_fuzzer",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-244",
+      "name": "Causal V40 TBR1 Regime, Dopamine C51 CVaR & Crowd-SNR/Circadian Game State Compiler",
+      "source": "Phase 85 Sovereign V40 (0.0 Future-Truncation Invariance)",
+      "implementation": "intelligence/models/phase85_v40_google_research_tbr_fedjax_dopamine_retraining.py::bk244_attach_tbr_dopamine_acoustic_states",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-245",
+      "name": "Walk-Forward FedJAX 32-Team FedProx + SmoothQuant V40 Specialist Pillar",
+      "source": "Phase 85 Sovereign V40",
+      "implementation": "intelligence/models/phase85_v40_google_research_tbr_fedjax_dopamine_retraining.py::run_phase85_v40_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-246",
+      "name": "12-Pillar Zero-Peek Vizier-Tuned Dual-Simplex + Credal Sovereign V40 Master Synthesis",
+      "source": "Phase 85 Sovereign V40",
+      "implementation": "intelligence/models/phase85_v40_google_research_tbr_fedjax_dopamine_retraining.py::run_phase85_v40_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-247",
+      "name": "39-GitHub-Repo Charter & Crosswalk Generator (100% HTTP 200 & SPDX Verified)",
+      "source": "Phase 83 Sovereign V40",
+      "implementation": "intelligence/warehouse/phase83_gh39_provenance_quarantine_and_lumify_guard_v39.py::write_phase83_gh39_charter_and_manifest",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-248",
+      "name": "GSE Sovereign V40 46-Tool MCP Bridge & 54-Proof Readiness Orchestrator",
+      "source": "Phase 86 GSE Sovereign Architecture V40",
+      "implementation": "intelligence/mcp/gse_intelligence_mcp_server.py::GSEIntelligenceMCPServer",
+      "status": "VERIFIED_IN_TESTS"
     }
   ],
-  "total_verified_kernels": 232
+  "total_verified_kernels": 248
 }
