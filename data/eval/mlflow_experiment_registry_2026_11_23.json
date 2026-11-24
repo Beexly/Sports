@@ -171,8 +171,44 @@
       "artifact_paths": [
         "data/eval/wave_q_26season_and_kaggle_analytics_benchmark_2026_11_23.json"
       ]
+    },
+    {
+      "run_id": "a37d8426b2f4ddea",
+      "run_name": "wave_r_engine_v2_10yr",
+      "experiment_name": "gse_10season_root_cause_and_props",
+      "logged_at_utc": "2026-11-24T05:20:15Z",
+      "params": {
+        "learners": "glm,drf,xrt,hgb,xgb,margin_cdf",
+        "families": "F1..F9"
+      },
+      "metrics": {
+        "brier_spread_10yr": 0.25026,
+        "brier_total_10yr": 0.24894
+      },
+      "tags": {
+        "wave": "wave_r"
+      },
+      "artifact_paths": []
+    },
+    {
+      "run_id": "0aa56a9d47e69671",
+      "run_name": "wave_t_u_exhaustive_leverage",
+      "experiment_name": "gse_10season_root_cause_and_props",
+      "logged_at_utc": "2026-11-24T05:40:36Z",
+      "params": {
+        "repos_cataloged": 106,
+        "ot_csvs": 11
+      },
+      "metrics": {
+        "pinnacle_close_brier": 0.23493,
+        "pinnacle_close_ece": 0.02308
+      },
+      "tags": {
+        "wave": "wave_t_u"
+      },
+      "artifact_paths": []
     }
   ],
-  "run_count": 7,
-  "updated_at_utc": "2026-11-24T04:20:22Z"
+  "run_count": 9,
+  "updated_at_utc": "2026-11-24T05:40:36Z"
 }

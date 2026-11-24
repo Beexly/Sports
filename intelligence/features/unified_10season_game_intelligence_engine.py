@@ -23,6 +23,11 @@ import numpy as np
 import pandas as pd
 
 from intelligence.audit.multi_season_walkforward_harness import norm_player, norm_team
+from intelligence.features.glicko2_colley_rapm_and_st_engine import (
+    compute_causal_colley_and_rapm,
+    compute_causal_glicko2_ratings,
+    compute_causal_state_space_momentum,
+)
 from intelligence.features.spatial_tracking_graph_physics import compute_receiver_separation_graph_features
 from intelligence.models.ocr_extracted_physics_and_trench_equations import aerodynamic_drag_and_weather_suppression
 
@@ -95,6 +100,17 @@ INTELLIGENCE_FAMILIES: dict[str, list[str]] = {
         "f8_avg_box_diff",
         "f8_separation_control_diff",
         "f8_ryoe_diff",
+    ],
+    "F9_ratings_sos_st": [
+        "f9_glicko2_diff",
+        "f9_glicko2_rd_sum",
+        "f9_colley_diff",
+        "f9_rapm_margin_diff",
+        "f9_rapm_total_vs_line",
+        "f9_st_epa_diff",
+        "f9_pen_yds_diff",
+        "f9_ss_margin_trend_diff",
+        "f9_ss_total_trend_sum",
     ],
 }
 
@@ -278,6 +294,17 @@ def build_10season_causal_game_matrix(
             + pd.to_numeric(ts["special_teams_tds"], errors="coerce").fillna(0.0)
             + pd.to_numeric(ts["def_tds"], errors="coerce").fillna(0.0)
         )
+        ts["st_net_epa"] = (
+            0.042 * pd.to_numeric(ts.get("punt_return_yards"), errors="coerce").fillna(0.0)
+            + 0.025 * pd.to_numeric(ts.get("kickoff_return_yards"), errors="coerce").fillna(0.0)
+            + 2.50 * pd.to_numeric(ts.get("special_teams_tds"), errors="coerce").fillna(0.0)
+            + 1.20 * (
+                pd.to_numeric(ts.get("fg_made"), errors="coerce").fillna(0.0)
+                - pd.to_numeric(ts.get("fg_missed"), errors="coerce").fillna(0.0)
+            )
+            - 0.035 * pd.to_numeric(ts.get("penalty_yards"), errors="coerce").fillna(0.0)
+        )
+        ts["pen_yds_clean"] = pd.to_numeric(ts.get("penalty_yards"), errors="coerce").fillna(48.0)
 
         # Self-join opponent defensive EPA allowed per game
         opp_lookup = ts[["season", "week", "team_n", "off_net_epa_play", "off_turnovers"]].rename(
@@ -467,6 +494,8 @@ def build_10season_causal_game_matrix(
         "lag_4th_wpa": tg["fourth_wpa"].transform(lambda s: _causal_ewma_and_prior(s, 0.0, 6.0, 10)),
         "lag_ol_dc": tg["ol_draft_cap"].transform(lambda s: _causal_ewma_and_prior(s, 0.35, 5.0, 6)),
         "lag_dl_dc": tg["dl_draft_cap"].transform(lambda s: _causal_ewma_and_prior(s, 0.35, 5.0, 6)),
+        "lag_st_epa": tg["st_net_epa"].transform(lambda s: _causal_ewma_and_prior(s, 1.5, 5.0, 6)),
+        "lag_pen_yds": tg["pen_yds_clean"].transform(lambda s: _causal_ewma_and_prior(s, 48.0, 5.0, 6)),
     }
     ts = pd.concat([ts, pd.DataFrame(lag_team, index=ts.index)], axis=1)
     ts["lag_ol_cont"] = [ol_cont_map.get((int(r.season), int(r.week), str(r.team_n)), 1.0) for r in ts[["season", "week", "team_n"]].itertuples(index=False)]
@@ -492,6 +521,7 @@ def build_10season_causal_game_matrix(
         "lag_motion": 0.45, "lag_pa": 0.22, "lag_box": 6.4, "lag_blitz": 0.27,
         "lag_sep_ctrl": 1.45, "lag_ryoe": 0.0, "lag_fourth_aggr": 0.22,
         "lag_4th_wpa": 0.0, "lag_ol_dc": 0.35, "lag_dl_dc": 0.35,
+        "lag_st_epa": 1.5, "lag_pen_yds": 48.0,
     }
     for pfx in ("hm_", "aw_"):
         for col, dval in defaults.items():
@@ -720,6 +750,10 @@ def build_10season_causal_game_matrix(
         f5_qb.append(aw_w[3] - hm_w[3])
         f5_net.append((aw_w[0] + aw_w[1]) - (hm_w[0] + hm_w[1]))
 
+    g2_df = compute_causal_glicko2_ratings(sched)
+    cr_df = compute_causal_colley_and_rapm(sched)
+    ss_df = compute_causal_state_space_momentum(sched)
+
     fam_df = pd.DataFrame(
         {
             # F1
@@ -778,6 +812,16 @@ def build_10season_causal_game_matrix(
             "f8_avg_box_diff": sched["aw_lag_box"] - sched["hm_lag_box"],
             "f8_separation_control_diff": sched["hm_lag_sep_ctrl"] - sched["aw_lag_sep_ctrl"],
             "f8_ryoe_diff": sched["hm_lag_ryoe"] - sched["aw_lag_ryoe"],
+            # F9
+            "f9_glicko2_diff": g2_df["g2_diff"].to_numpy(),
+            "f9_glicko2_rd_sum": g2_df["g2_rd_sum"].to_numpy(),
+            "f9_colley_diff": cr_df["colley_diff"].to_numpy(),
+            "f9_rapm_margin_diff": cr_df["rapm_margin_diff"].to_numpy(),
+            "f9_rapm_total_vs_line": cr_df["rapm_total_proj"].to_numpy() - sched["total_line"].to_numpy(),
+            "f9_st_epa_diff": sched["hm_lag_st_epa"] - sched["aw_lag_st_epa"],
+            "f9_pen_yds_diff": sched["aw_lag_pen_yds"] - sched["hm_lag_pen_yds"],
+            "f9_ss_margin_trend_diff": ss_df["ss_margin_trend_diff"].to_numpy(),
+            "f9_ss_total_trend_sum": ss_df["ss_total_trend_sum"].to_numpy(),
         },
         index=sched.index,
     )

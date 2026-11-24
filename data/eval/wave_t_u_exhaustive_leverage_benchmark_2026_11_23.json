@@ -1,0 +1,201 @@
+{
+  "schema": "gse.wave_t_u_exhaustive_leverage_benchmark.v1",
+  "generated_at_utc": "2026-11-24T05:38:17Z",
+  "matrix_registration": {
+    "added": 12,
+    "total_equations": 10015,
+    "matrix_sha256": "d3f570c5456f464864b705c0c356ebb750b5d0716a673e369027868f207bdebc"
+  },
+  "wave_t_proofs": {
+    "ot_exposure_weighted_loocv_ridge": {
+      "ok": true,
+      "n": 31,
+      "loocv_rmse": 0.04197,
+      "exposure_weighted_rmse": 0.01861,
+      "baseline_ew_rmse": 0.02003,
+      "mean_alpha": 60.0
+    },
+    "pinnacle_prop_calibration": {
+      "ok": true,
+      "pinnacle_settled_props": 5487,
+      "open_brier": 0.23667,
+      "close_brier": 0.23493,
+      "open_to_close_brier_gain": 0.001743,
+      "close_logloss": 0.66159,
+      "close_ece_10bin": 0.02308,
+      "power_devig_vs_pinnacle_mae": 0.009456,
+      "shin_devig_vs_pinnacle_mae": 0.006004,
+      "by_league": {
+        "NBA": {
+          "n": 2278,
+          "mean_margin_pct": 6.881,
+          "median_max_stake": 250.0,
+          "close_brier": 0.24678,
+          "actual_over_rate": 0.475
+        },
+        "NHL": {
+          "n": 3209,
+          "mean_margin_pct": 7.107,
+          "median_max_stake": 250.0,
+          "close_brier": 0.22652,
+          "actual_over_rate": 0.4213
+        }
+      },
+      "sportsbook_props_sample": {
+        "rows": 871,
+        "unique_events": 21,
+        "books": {
+          "pinnacle": 6.997
+        }
+      }
+    },
+    "dl_first_step_getoff": {
+      "at_rest": true,
+      "t1_sec": 0.6711,
+      "neg_log_t1": 0.3989,
+      "getoff_0p5s_yd": 0.665,
+      "max_derived_speed": 7.41,
+      "burst_90_sec": 1.8
+    },
+    "wr_route_kinetics": {
+      "peak_centripetal_accel": 3.5028,
+      "braking_power_index": 4.3757,
+      "speed_cut_retention": 0.917
+    },
+    "db_hip_transition": {
+      "peak_hip_turn_rads": 2.0944,
+      "mean_hip_dir_alignment": 0.3604,
+      "post_flip_burst_yd_s": 6.2
+    },
+    "helmet_cam_euler_det": 1.0,
+    "postop_rtp_24_vs_33": [
+      0.07243,
+      0.30534
+    ]
+  },
+  "wave_u_proofs": {
+    "agui_event_types_count": 27,
+    "stitch_ui_audit": {
+      "web_scanned": 25,
+      "web_zero_math_dump": 25,
+      "web_with_props": 2,
+      "mobile_scanned": 11,
+      "mobile_zero_html_tags": 11,
+      "mobile_zero_hardcoded_colors": 9
+    },
+    "stitch_synthetic_valid": true,
+    "pageindex_injection_redacted": true,
+    "pageindex_top_hit": {
+      "node_id": "0.1.2",
+      "level": 2,
+      "path": "GSE Engine Architecture > Causal Features",
+      "score": 1.7889,
+      "summary": "Glicko-2 and RAPM modulate ATS cover accuracy. [REDACTED] and leak picks. | Family | Features | | F9 | 9 |"
+    },
+    "docling_ast_counts": {
+      "headings": 2,
+      "tables": 1,
+      "equations": 0
+    },
+    "grobid_tei_refs": [
+      {
+        "title": "Glicko-2 NFL Study",
+        "year": "2012",
+        "authors": "Glickman"
+      }
+    ],
+    "lightrag_kg_summary": {
+      "entities": 11,
+      "edges": 1,
+      "top_hit": null
+    },
+    "ragflow_hybrid_scores": [
+      0.829,
+      0.39
+    ],
+    "duckdb_asof_causal_epa": [
+      0.25,
+      0.12
+    ],
+    "evidently_f1_f9_drift_2026": {
+      "features_checked": 55,
+      "drifted_count": 14,
+      "dataset_drift": false,
+      "drifted_cols": [
+        "f6_aero_pass_suppression",
+        "f6_aero_kick_difficulty",
+        "f6_aero_total_drop_pts",
+        "f6_wind_x_pass_rate_diff",
+        "f7_ref_home_cover_bias",
+        "f7_ref_over_rate",
+        "f7_coach_over_te_sum",
+        "f7_stadium_over_te",
+        "f8_motion_rate_diff",
+        "f8_play_action_diff",
+        "f8_blitz_rate_diff",
+        "f8_avg_box_diff",
+        "f9_glicko2_rd_sum",
+        "f9_rapm_total_vs_line"
+      ]
+    },
+    "great_expectations_nfl_suite": {
+      "success": true,
+      "passed": 4,
+      "total": 4,
+      "expectations": [
+        {
+          "expectation": "expect_column_values_to_be_unique(game_id)",
+          "success": true,
+          "unexpected_count": 0
+        },
+        {
+          "expectation": "expect_table_columns_to_contain_all_required",
+          "success": true,
+          "missing_cols": []
+        },
+        {
+          "expectation": "expect_spread_and_total_lines_in_bounds",
+          "success": true,
+          "unexpected_count": 0
+        },
+        {
+          "expectation": "expect_zero_inf_values_across_features",
+          "success": true,
+          "unexpected_count": 0
+        }
+      ]
+    },
+    "openlineage_schema_url": "https://openlineage.io/spec/1-0-5/OpenLineage.json",
+    "lakefs_dvc_commit": {
+      "schema": "gse.lakefs_dvc_commit.v1",
+      "message": "Wave R-U engine checkpoint",
+      "artifact_count": 1,
+      "commit_id": "5276dcb35a4df5f8b471",
+      "entries": [
+        {
+          "name": "glicko2_colley_rapm_and_st_engine.py",
+          "bytes": 14924,
+          "sha256": "0b75813ba6e78f87c0bf1aecdf6c335f795fd293e7e43d669d3d403b241e37af"
+        }
+      ]
+    },
+    "mem0_letta_ops": [
+      "ADD",
+      "UPDATE"
+    ],
+    "minimind_grpo_loss": 0.0,
+    "minimind_grad_ok": true,
+    "openvino_int8_ptq": {
+      "scale": 0.001968,
+      "max_abs_err": 0.000984,
+      "rel_rmse": 0.004016
+    },
+    "prefect_dag_step_ok": true,
+    "open_code_review_ast_audit": {
+      "files_scanned": 7,
+      "findings_count": 0,
+      "clean": true,
+      "findings": []
+    }
+  }
+}

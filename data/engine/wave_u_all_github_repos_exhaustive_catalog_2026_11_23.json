@@ -1,0 +1,644 @@
+{
+  "schema": "gse.wave_u_all_github_repos_catalog.v1",
+  "generated_at_utc": "2026-11-24T05:38:17Z",
+  "unique_github_repos_cataloged": 106,
+  "agpl_quarantined_count": 3,
+  "repositories": [
+    {
+      "repo": "deepseek-ai/DeepSeek-OCR-2",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/ingest/multimodal_ocr_visual_router.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "allenai/olmocr",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/ingest/multimodal_ocr_visual_router.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "studio-dots-ai/dots.ocr",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/ingest/multimodal_ocr_visual_router.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "zai-org/GLM-OCR",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/ingest/multimodal_ocr_visual_router.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "illuin-tech/vidore-benchmark",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/ingest/multimodal_ocr_visual_router.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "AnswerDotAI/byaldi",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/ingest/multimodal_ocr_visual_router.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "illuin-tech/colpali",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/ingest/multimodal_ocr_visual_router.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "opendatalab/OmniDocBench",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/ingest/multimodal_ocr_visual_router.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "opendatalab/PDF-Extract-Kit",
+      "license": "AGPL-3.0",
+      "wired_module_or_pattern": "QUARANTINED_LEARN_ONLY",
+      "production_allowed": false
+    },
+    {
+      "repo": "opendatalab/UniMERNet",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/ingest/multimodal_ocr_visual_router.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "datalab-to/surya",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/ingest/multimodal_ocr_visual_router.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "PaddlePaddle/PaddleOCR",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/ingest/multimodal_ocr_visual_router.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "opendatalab/MinerU",
+      "license": "AGPL-3.0",
+      "wired_module_or_pattern": "QUARANTINED_LEARN_ONLY",
+      "production_allowed": false
+    },
+    {
+      "repo": "chatdoc-com/OCRFlux",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/ingest/multimodal_ocr_visual_router.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "datalab-to/chandra",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/ingest/multimodal_ocr_visual_router.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "Yuliang-Liu/MonkeyOCR",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/ingest/multimodal_ocr_visual_router.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "allenai/papermage",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/ingest/multimodal_ocr_visual_router.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "J535D165/pyalex",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/corpus/openalex_citation_verifier.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "federicodeponte/opendraft",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/corpus/openalex_citation_verifier.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "docling-project/docling",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/corpus/wave_u_pageindex_lightrag_docling_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "datalab-to/marker",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/corpus/wave_u_pageindex_lightrag_docling_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "grobidOrg/grobid",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/corpus/wave_u_pageindex_lightrag_docling_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "VectifyAI/PageIndex",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/corpus/wave_u_pageindex_lightrag_docling_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "HKUDS/LightRAG",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/corpus/wave_u_pageindex_lightrag_docling_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "infiniflow/ragflow",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/corpus/wave_u_pageindex_lightrag_docling_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "lancedb/lancedb",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/corpus/lancedb_hybrid_mind_rag.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "ggozad/haiku.rag",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/corpus/lancedb_hybrid_mind_rag.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "moj-analytical-services/splink",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/identity/fellegi_sunter_linkage.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "rclone/rclone",
+      "license": "MIT",
+      "wired_module_or_pattern": "scripts/ops/ingest_wave_s_google_drive_exhaustive.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "duckdb/duckdb",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/corpus/wave_u_pageindex_lightrag_docling_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "stanfordnlp/dspy",
+      "license": "MIT",
+      "wired_module_or_pattern": "scripts/dspy-gse/run.mjs",
+      "production_allowed": true
+    },
+    {
+      "repo": "UnravelSports/unravelsports",
+      "license": "MPL-2.0",
+      "wired_module_or_pattern": "intelligence/features/spatial_tracking_graph_physics.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "sportsdataverse/sportsdataverse-py",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/ingest/sportsdataverse_adapter.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "nflverse/nflreadpy",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/ingest/nflreadpy_adapter.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "roboflow/sports",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/vision/roboflow_sports_supervision_pipeline.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "roboflow/supervision",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/vision/roboflow_sports_supervision_pipeline.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "zhouxiaoka/autoclip",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/vision/roboflow_sports_supervision_pipeline.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "mlflow/mlflow",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/mlflow_experiment_registry.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "evidentlyai/evidently",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/wave_u_drift_lineage_memory_grpo_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "fivetran/great_expectations",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/wave_u_drift_lineage_memory_grpo_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "OpenLineage/OpenLineage",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/wave_u_drift_lineage_memory_grpo_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "treeverse/lakeFS",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/wave_u_drift_lineage_memory_grpo_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "treeverse/dvc",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/wave_u_drift_lineage_memory_grpo_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "PrefectHQ/prefect",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/wave_u_drift_lineage_memory_grpo_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "kestra-io/kestra",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/wave_u_drift_lineage_memory_grpo_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "apache/superset",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "data/eval/wave_r_engine_v2_10yr_26yr_and_props_benchmark_2026_11_23.json",
+      "production_allowed": true
+    },
+    {
+      "repo": "dream-num/univer",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/corpus/affine_knowledge_canvas_exporter.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "nginx/nginx",
+      "license": "BSD-2-Clause",
+      "wired_module_or_pattern": "apps/web/next.config.ts",
+      "production_allowed": true
+    },
+    {
+      "repo": "jingyaogong/minimind",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/wave_u_drift_lineage_memory_grpo_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "openvinotoolkit/openvino",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/wave_u_drift_lineage_memory_grpo_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "MakazhanAlpamys/Soup",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "data/mind_staging/soup_gse_mind_8b_layer_stream_recipe.yaml",
+      "production_allowed": true
+    },
+    {
+      "repo": "mem0ai/mem0",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/wave_u_drift_lineage_memory_grpo_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "letta-ai/letta",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/wave_u_drift_lineage_memory_grpo_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "ag-ui-protocol/ag-ui",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/eval/ag_ui_protocol_emitter.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "google-labs-code/stitch-skills",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/stitch_design_token_validator.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "davideast/stitch-mcp",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/stitch_design_token_validator.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "CopilotKit/OpenDots",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/eval/ag_ui_protocol_emitter.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "Tracer-Cloud/opensre",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/wave_u_drift_lineage_memory_grpo_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "alibaba/open-code-review",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/eval/wave_u_drift_lineage_memory_grpo_stack.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "kalil0321/reverse-api-engineer",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/ingest/har_api_contract_extractor.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "vercel-labs/agent-browser",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/ingest/har_api_contract_extractor.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "browser-use/browser-use",
+      "license": "MIT",
+      "wired_module_or_pattern": "intelligence/ingest/har_api_contract_extractor.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "HoppouAI/OctoBrowser",
+      "license": "RESEARCH_REF",
+      "wired_module_or_pattern": "intelligence/ingest/har_api_contract_extractor.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "Fei-Craft/DS-Bot",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "intelligence/corpus/lancedb_hybrid_mind_rag.py",
+      "production_allowed": true
+    },
+    {
+      "repo": "code-yeongyu/oh-my-openagent",
+      "license": "NOASSERTION",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "All-Hands-AI/OpenHands",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "SWE-agent/SWE-agent",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "SWE-agent/mini-swe-agent",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "langchain-ai/langgraph",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "bytedance/deer-flow",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "huggingface/smolagents",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "crewAIInc/crewAI",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "FoundationAgents/MetaGPT",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "OpenBMB/ChatDev",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "Significant-Gravitas/AutoGPT",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "Aider-AI/aider",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "anomalyco/opencode",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "aaif-goose/goose",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "cline/cline",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "openai/codex",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "Kilo-Org/kilocode",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "mistralai/mistral-vibe",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "RooCodeInc/Roo-Code",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "continuedev/continue",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "gptme/gptme",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "openinterpreter/open-interpreter",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "QwenLM/qwen-code",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "charmbracelet/crush",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "earendil-works/pi",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "appssemble/agenhood",
+      "license": "RESEARCH_REF",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "agent0ai/agent-zero",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "docker/docker-agent",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "agent-infra/sandbox",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "e2b-dev/e2b",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "microsoft/magentic-ui",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "myths-labs/muse",
+      "license": "RESEARCH_REF",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "HKUDS/nanobot",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "openclaw/openclaw",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "HKUDS/CLI-Anything",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "HKUDS/DeepTutor",
+      "license": "MIT",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "he-yufeng/CoreCoder",
+      "license": "RESEARCH_REF",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "tt-a1i/archify",
+      "license": "RESEARCH_REF",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "ccch1mneyyy/dsh-Go",
+      "license": "RESEARCH_REF",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "milind-soni/OpenMausBot",
+      "license": "Apache-2.0",
+      "wired_module_or_pattern": "AGENT_HARNESS_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "Hunter-Thompson/stardew-mcp",
+      "license": "RESEARCH_REF",
+      "wired_module_or_pattern": "MCP_PATTERN_REF",
+      "production_allowed": true
+    },
+    {
+      "repo": "RockChinQ/free-one-api",
+      "license": "AGPL-3.0",
+      "wired_module_or_pattern": "QUARANTINED_POLICY_BLOCKED",
+      "production_allowed": false
+    }
+  ]
+}

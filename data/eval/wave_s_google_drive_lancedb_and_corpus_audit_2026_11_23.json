@@ -1,0 +1,101 @@
+{
+  "schema": "gse.wave_s_google_drive_lancedb_audit.v1",
+  "generated_at_utc": "2026-11-24T05:37:41Z",
+  "elapsed_seconds": 270.86,
+  "matrix_registration": {
+    "added": 7,
+    "total_equations": 10003,
+    "matrix_sha256": "ad19bcf46fab112202ec81eb332efc55e1734cbbfa565eb3b14292c83a56c0d3"
+  },
+  "rclone_gdocs_exported_count": 17,
+  "gpu_ocr_texts_count": 38,
+  "drive_books_audits_count": 6,
+  "sports_research_papers_total_pdfs": 854,
+  "sports_research_papers_extracted_count": 44,
+  "new_chunks_indexed_from_gdrive": 432,
+  "lancedb_index_summary": {
+    "ok": true,
+    "db_dir": "data/nflverse/pbp/lancedb_mind",
+    "doc_count": 20087,
+    "native_lancedb": true,
+    "embed_dim": 256,
+    "additive_wave_v_rebuild": true,
+    "additive_wave_w_rebuild": true
+  },
+  "lancedb_optimize_summary": {
+    "ok": true,
+    "table": "mind_corpus",
+    "max_segments_cap": 4
+  },
+  "live_recall_probes": {
+    "Glicko-2 IEEE-754 rating deviation": [
+      {
+        "doc_id": "EQ-WS-001",
+        "title": "Glicko-2 Variance v & Volatility Illinois Solver",
+        "rrf_score": 0.049956
+      },
+      {
+        "doc_id": "EQ-WR-005",
+        "title": "Glickman (2012) Matchup Expectation & Offseason RD Inflation",
+        "rrf_score": 0.045357
+      },
+      {
+        "doc_id": "gdrive-gdoc-66a071f13522#c0",
+        "title": "GSN/Sports Engine and Glicko2 Audit",
+        "rrf_score": 0.044113
+      }
+    ],
+    "Dixon-Coles low score tau": [
+      {
+        "doc_id": "EQ-WR-008",
+        "title": "Bivariate Poisson Tau & Split-Conformal Quantile Interval",
+        "rrf_score": 0.051885
+      },
+      {
+        "doc_id": "EQ-SOV-11f23e2488aa-0",
+        "title": "Dixon-Coles   and  ",
+        "rrf_score": 0.04536
+      },
+      {
+        "doc_id": "EQ-SWEEP-X-009e4028-534",
+        "title": "Dixon-Coles v2 stays the production baseline (375-fixture test)",
+        "rrf_score": 0.041696
+      }
+    ],
+    "Carter Machol field position expected points": [
+      {
+        "doc_id": "EQ-WS-005",
+        "title": "Carter & Machol (1971) Linear Expected Points Field-Position Gradient",
+        "rrf_score": 0.051885
+      },
+      {
+        "doc_id": "EQ-SOV-06703d7d76c6-2",
+        "title": "Field-Position Battle Metric",
+        "rrf_score": 0.043778
+      },
+      {
+        "doc_id": "EQ-SOV-13d3d6289464-0",
+        "title": "Expected Points Added and Win Probability Model",
+        "rrf_score": 0.041531
+      }
+    ],
+    "Conformalized Quantile Regression Romano": [
+      {
+        "doc_id": "EQ-ROMANO-CQR",
+        "title": "Romano-Cand s Conformalized Quantile Regression with Monotonic Guard",
+        "rrf_score": 0.051885
+      },
+      {
+        "doc_id": "EQ-SOV-14e4572cb3d6-0",
+        "title": "Conformalized Quantile Regression",
+        "rrf_score": 0.048572
+      },
+      {
+        "doc_id": "EQ-GSI-WP05-002-SPLIT-CQR",
+        "title": "GSI-WP-05 Split Conformal Quantile Regression (CQR) Volatility-Scaled Score",
+        "rrf_score": 0.046087
+      }
+    ]
+  },
+  "mind_shard_records": 112
+}

@@ -22,6 +22,36 @@ _PAYWALL_FORBIDDEN_KEYS = {
     "recommended_bet",
 }
 
+AGUI_EVENT_TYPES: tuple[str, ...] = (
+    "RUN_STARTED",
+    "RUN_FINISHED",
+    "RUN_ERROR",
+    "STEP_STARTED",
+    "STEP_FINISHED",
+    "TEXT_MESSAGE_START",
+    "TEXT_MESSAGE_CONTENT",
+    "TEXT_MESSAGE_END",
+    "TEXT_MESSAGE_CHUNK",
+    "TOOL_CALL_START",
+    "TOOL_CALL_ARGS",
+    "TOOL_CALL_END",
+    "TOOL_CALL_CHUNK",
+    "TOOL_CALL_RESULT",
+    "REASONING_START",
+    "REASONING_MESSAGE_START",
+    "REASONING_MESSAGE_CONTENT",
+    "REASONING_MESSAGE_END",
+    "REASONING_MESSAGE_CHUNK",
+    "REASONING_END",
+    "STATE_SNAPSHOT",
+    "STATE_DELTA",
+    "MESSAGES_SNAPSHOT",
+    "ACTIVITY_SNAPSHOT",
+    "ACTIVITY_DELTA",
+    "RAW",
+    "CUSTOM",
+)
+
 
 def sanitize_public_agui_state(obj: Any) -> Any:
     """Recursively remove paywalled pick selection/line fields from public AG-UI state snapshots."""
@@ -106,3 +136,63 @@ def build_five_stage_agui_stream(
     frames.append(format_agui_sse_event("TEXT_MESSAGE_END", {"messageId": t_msg_id}, run_id=run_id))
     frames.append(format_agui_sse_event("RUN_FINISHED", {"threadId": tid, "outcome": "success"}, run_id=run_id))
     return frames
+
+
+def format_agui_tool_call_sequence(
+    tool_call_id: str,
+    tool_name: str,
+    args_dict: Mapping[str, Any],
+    result_dict: Mapping[str, Any],
+    run_id: str,
+    parent_message_id: str | None = None,
+) -> list[str]:
+    """Emit spec-compliant `TOOL_CALL_START -> TOOL_CALL_ARGS -> TOOL_CALL_END -> TOOL_CALL_RESULT` with paywall scrub."""
+    clean_args = json.dumps(sanitize_public_agui_state(dict(args_dict)), ensure_ascii=True)
+    clean_res = json.dumps(sanitize_public_agui_state(dict(result_dict)), ensure_ascii=True)
+    return [
+        format_agui_sse_event(
+            "TOOL_CALL_START",
+            {"toolCallId": tool_call_id, "toolCallName": tool_name, "parentMessageId": parent_message_id or run_id},
+            run_id=run_id,
+        ),
+        format_agui_sse_event("TOOL_CALL_ARGS", {"toolCallId": tool_call_id, "delta": clean_args}, run_id=run_id),
+        format_agui_sse_event("TOOL_CALL_END", {"toolCallId": tool_call_id}, run_id=run_id),
+        format_agui_sse_event("TOOL_CALL_RESULT", {"toolCallId": tool_call_id, "content": clean_res, "role": "tool"}, run_id=run_id),
+    ]
+
+
+def format_agui_activity_event(
+    message_id: str,
+    activity_type: str,
+    content: Mapping[str, Any],
+    run_id: str,
+    is_delta: bool = False,
+) -> str:
+    """Emit AG-UI 1.0 `ACTIVITY_SNAPSHOT` or `ACTIVITY_DELTA` with paywall redaction."""
+    ev_type = "ACTIVITY_DELTA" if is_delta else "ACTIVITY_SNAPSHOT"
+    key = "patch" if is_delta else "content"
+    return format_agui_sse_event(
+        ev_type,
+        {"messageId": message_id, "activityType": activity_type, key: sanitize_public_agui_state(dict(content))},
+        run_id=run_id,
+    )
+
+
+def format_agui_messages_snapshot(messages: Iterable[Mapping[str, Any]], run_id: str) -> str:
+    """Emit `MESSAGES_SNAPSHOT` scrubbing paywalled keys inside every message."""
+    clean_msgs = [sanitize_public_agui_state(dict(m)) for m in messages]
+    return format_agui_sse_event("MESSAGES_SNAPSHOT", {"messages": clean_msgs}, run_id=run_id)
+
+
+def format_agui_run_error(message: str, code: str, run_id: str) -> str:
+    """Emit AG-UI 1.0 `RUN_ERROR` event frame."""
+    return format_agui_sse_event("RUN_ERROR", {"message": str(message), "code": str(code)}, run_id=run_id)
+
+
+def format_agui_token_usage(input_tokens: int, output_tokens: int, run_id: str, model_id: str = "gse-engine-v2") -> str:
+    """Emit AG-UI 1.0 `CUSTOM` token-usage telemetry frame (`ag_ui/core/token_usage.py`)."""
+    return format_agui_sse_event(
+        "CUSTOM",
+        {"name": "token_usage", "value": {"modelId": model_id, "inputTokens": int(input_tokens), "outputTokens": int(output_tokens)}},
+        run_id=run_id,
+    )

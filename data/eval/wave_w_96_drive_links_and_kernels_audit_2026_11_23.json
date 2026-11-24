@@ -1,0 +1,150 @@
+{
+  "wave": "Wave_W",
+  "date": "2026-11-23",
+  "lancedb_index_summary": {
+    "ok": true,
+    "db_dir": "data/nflverse/pbp/lancedb_mind",
+    "doc_count": 20087,
+    "native_lancedb": true,
+    "embed_dim": 256
+  },
+  "lancedb_optimize_summary": {
+    "ok": true,
+    "table": "mind_corpus",
+    "max_segments_cap": 4
+  },
+  "lancedb_recall_checks": {
+    "alternate ladder pricing kernel sigma": [
+      {
+        "doc_id": "EQ-LADDER-001",
+        "title": "Sportsbook Alternate-Ladder Pricing Kernel Identification"
+      },
+      {
+        "doc_id": "EQ-WW-001",
+        "title": "Local CDF Slope Sigma & Global Gaussian vs Student-t Ladder Kernel Fit"
+      },
+      {
+        "doc_id": "gse-mind-dl-2026-11-05-0221",
+        "title": "engine reverse"
+      }
+    ],
+    "Armstrong damped forecast combination": [
+      {
+        "doc_id": "EQ-WW-002",
+        "title": "Trimmed + Inverse-MSE Ensemble with Gardner-McKenzie Damped Trend"
+      },
+      {
+        "doc_id": "mind_ws2_thm_01812",
+        "title": "MegaSweepCorpusRow MUST-HAVE (GDrive_MegaSweep::MANIFEST.md)"
+      },
+      {
+        "doc_id": "EQ-SOV-1529ab00100d-0",
+        "title": "Corrected Forecast Combination"
+      }
+    ],
+    "Levitin base rate Bayes": [
+      {
+        "doc_id": "EQ-SOV-118c462e78e3-1",
+        "title": "Bayes Optimal Classifier and Bayes Error Rate"
+      },
+      {
+        "doc_id": "EQ-SOV-102f952911d3-1",
+        "title": "Bias/variance error decomposition against the optimal (Bayes) error rate"
+      },
+      {
+        "doc_id": "mind_ws2_thm_02925",
+        "title": "Law 2 (ArXivProgram::WIRING-PLAN.md)"
+      }
+    ],
+    "Essential Smart Football": [
+      {
+        "doc_id": "gse-mind-dl-2026-11-05-0467",
+        "title": "The Essential Smart Football"
+      },
+      {
+        "doc_id": "mind_2026_11_23_wave_l_books_pdfs_10yr_corpus#207",
+        "title": "The Essential Smart Football"
+      },
+      {
+        "doc_id": "wave_w:gdrive-w:1S_FW-tooYlr5NS03GcfSm2bvHfJxjeD7#c0",
+        "title": "The Essential Smart Football PDF.pdf [part 0]"
+      }
+    ]
+  },
+  "kernel_verifications": {
+    "alt_ladder_reverse_engineer": {
+      "mu_local": -3.417940923548707,
+      "sigma_local": 9.437509963156261,
+      "mu_gauss": -3.404356020991681,
+      "sigma_gauss": 9.22619665981118,
+      "gauss_rmse": 0.01600967802321288,
+      "student_t5_rmse": 0.015813467462333645,
+      "better_global_kernel": "student_t5",
+      "best_mispriced_rung": {
+        "line": -3.5,
+        "devig_prob": 0.47145769622833844,
+        "cdf_prob": 0.47145769622833844,
+        "gauss_fit_prob": 0.4958644124884489,
+        "residual": -0.024406716260110484,
+        "abs_residual": 0.024406716260110484,
+        "is_nfl_key_number": true
+      }
+    },
+    "armstrong_forecast_combination": {
+      "equal_weight_mean": 0.5526666666666668,
+      "trimmed_mean": 0.5515000000000001,
+      "inverse_mse_mean": 0.5527813808341389,
+      "damped_trend_delta": 0.011520000000000002,
+      "diversity_ambiguity": 0.00023263178456639708,
+      "combined_forecast": 0.5636606904170695
+    },
+    "levitin_bayes_base_rate": {
+      "prior_base_rate": 0.14,
+      "posterior_prob": 0.3228346456692913,
+      "likelihood_ratio": 2.928571428571428,
+      "marginal_signal_rate": 0.3556,
+      "base_rate_fallacy_gap": 0.49716535433070863
+    },
+    "hedge_and_ucb_weights": {
+      "hedge_weights": [
+        0.23516372996402174,
+        0.1537429412089118,
+        0.2024072981459018,
+        0.08437591510277064,
+        0.2075312632934894,
+        0.1167788522849047
+      ],
+      "ucb_exploration_bonus": [
+        0.5155403913549322,
+        0.6775528162740282,
+        0.580221567291297,
+        0.8493574047688336,
+        0.5450232594739602,
+        0.7490628224098531
+      ],
+      "hedge_regret_bound": 11.821896573722352,
+      "best_expert_idx": 0
+    },
+    "bonus_hedge_freebet_ev": {
+      "optimal_hedge_stake": 77.22007722007721,
+      "profit_if_back_wins": 75.67567567567568,
+      "profit_if_lay_wins": 75.67567567567566,
+      "locked_profit": 75.67567567567568,
+      "conversion_ratio": 0.7567567567567568
+    },
+    "slo_multiwindow_burn_rate": {
+      "error_budget": 0.0050000000000000044,
+      "burn_rate_short": 2.399999999999998,
+      "burn_rate_long": 0.7999999999999993,
+      "page_alert": false,
+      "status": "HEALTHY"
+    },
+    "four_d_training_memory_budget": {
+      "weights_gb": 7.450580596923828,
+      "grads_gb": 7.450580596923828,
+      "optimizer_gb": 44.70348358154297,
+      "activations_gb": 3.0,
+      "total_per_gpu_gb": 62.604644775390625
+    }
+  }
+}

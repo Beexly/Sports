@@ -115,7 +115,7 @@ def select_comparable_pregame_quotes(df: pd.DataFrame) -> pd.DataFrame:
         sub = sub[ct.notna() & st.notna() & (ct < st)].copy()
         sub["_ct"] = ct.loc[sub.index]
     else:
-        sub["_ct"] = pd.Timestamp.utcnow()
+        sub["_ct"] = pd.Timestamp.now("UTC")
 
     if sub.empty:
         return sub
@@ -136,15 +136,27 @@ def select_comparable_pregame_quotes(df: pd.DataFrame) -> pd.DataFrame:
 
 def summarize_sportsbook_vig_and_dispersion(df: pd.DataFrame) -> dict[str, Any]:
     """Compute per-league/market overround book rankings and cross-book spread/total range stats."""
-    comp = select_comparable_pregame_quotes(df)
+    from intelligence.features.deep_repo_algorithms_wave_r import deduplicate_mirror_books, devig_power, devig_shin
+
+    comp = select_comparable_pregame_quotes(deduplicate_mirror_books(df))
     if comp.empty:
         return {"comparable_quotes": 0, "overround_by_league_market": {}, "line_dispersion": {}}
 
-    p1_col = next((c for c in ("price_1", "odds_1", "outcome_1_odds", "home_odds", "over_odds") if c in comp.columns), None)
-    p2_col = next((c for c in ("price_2", "odds_2", "outcome_2_odds", "away_odds", "under_odds") if c in comp.columns), None)
+    p1_col = next((c for c in ("selection_a_american", "price_1", "odds_1", "outcome_1_odds", "home_odds", "over_odds") if c in comp.columns), None)
+    p2_col = next((c for c in ("selection_b_american", "price_2", "odds_2", "outcome_2_odds", "away_odds", "under_odds") if c in comp.columns), None)
     book_col = "book_key" if "book_key" in comp.columns else ("bookmaker" if "bookmaker" in comp.columns else "book")
 
-    if p1_col and p2_col:
+    if "selection_a_implied_probability" in comp.columns and "selection_b_implied_probability" in comp.columns:
+        pa_s = pd.to_numeric(comp["selection_a_implied_probability"], errors="coerce")
+        pb_s = pd.to_numeric(comp["selection_b_implied_probability"], errors="coerce")
+        comp = comp[pa_s.notna() & pb_s.notna()].copy()
+        comp["_overround"] = (pa_s.loc[comp.index] + pb_s.loc[comp.index] - 1.0).astype(float)
+        comp["_pow_a"] = [devig_power(float(a), float(b))[0] for a, b in zip(pa_s.loc[comp.index], pb_s.loc[comp.index])]
+        comp["_shin_a"] = [devig_shin(float(a), float(b))[0] for a, b in zip(pa_s.loc[comp.index], pb_s.loc[comp.index])]
+    elif "overround_pct" in comp.columns:
+        comp = comp[comp["overround_pct"].notna()].copy()
+        comp["_overround"] = pd.to_numeric(comp["overround_pct"], errors="coerce") / 100.0
+    elif p1_col and p2_col:
         comp = comp[comp[p1_col].notna() & comp[p2_col].notna()].copy()
         comp["_overround"] = [
             compute_two_way_overround(float(a), float(b)) for a, b in zip(comp[p1_col], comp[p2_col])
@@ -167,7 +179,7 @@ def summarize_sportsbook_vig_and_dispersion(df: pd.DataFrame) -> dict[str, Any]:
                     "median_overround_pct": round(float(ov.median() * 100.0), 3),
                 })
             rows.sort(key=lambda x: x["mean_overround_pct"])
-            vig_summary[f"{lg}::{mkt}"] = rows[:5]
+            vig_summary[f"{lg}::{mkt}"] = rows[:6]
 
     disp_summary: dict[str, dict[str, Any]] = {}
     line_col = next((c for c in ("point_1", "line", "point", "spread_or_total") if c in comp.columns), None)

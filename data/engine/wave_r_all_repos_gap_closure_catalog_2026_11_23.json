@@ -1,0 +1,81 @@
+{
+  "schema": "gse.wave_r_all_repos_gap_closure_catalog.v1",
+  "generated_at_utc": "2026-11-24T05:20:15Z",
+  "matrix_registration": {
+    "added": 8,
+    "total_equations": 9996,
+    "matrix_sha256": "9a281994018ef27d9bb1dc6ba198aece65850a25933cf2ce99aed4226de06fc5"
+  },
+  "closed_repo_extractions": [
+    {
+      "repo": "rbwet/sports-quant",
+      "module": "intelligence/features/deep_repo_algorithms_wave_r.py",
+      "functions": [
+        "devig_power",
+        "devig_shin",
+        "compute_sharp_anchored_consensus"
+      ]
+    },
+    {
+      "repo": "haris-sujethan/live-sportsbook-arbitrage",
+      "module": "intelligence/features/deep_repo_algorithms_wave_r.py",
+      "functions": [
+        "american_to_decimal_odds",
+        "compute_arb_margin"
+      ]
+    },
+    {
+      "repo": "Jopared/bdb2027-trench-matchup",
+      "module": "intelligence/features/deep_repo_algorithms_wave_r.py",
+      "functions": [
+        "detect_engaged_passpro_reps_polars"
+      ],
+      "license_note": "MIT clean-room Polars extraction"
+    },
+    {
+      "repo": "ahanjain97-prog/bdb2027-drive-plus",
+      "module": "intelligence/features/deep_repo_algorithms_wave_r.py",
+      "functions": [
+        "compute_play_kinematics_drive_plus"
+      ]
+    },
+    {
+      "repo": "rocinc/NFL-Trajectory-Prediction + VirtualVale/04_kaggleNFL_trajectory_prediction",
+      "module": "intelligence/features/deep_repo_algorithms_wave_r.py",
+      "functions": [
+        "GraphAttentionPlayEncoder",
+        "encode_nfl_play_graph"
+      ]
+    },
+    {
+      "repo": "natehawk2/NFL-Big-Data-Bowl-2022",
+      "module": "intelligence/features/deep_repo_algorithms_wave_r.py",
+      "functions": [
+        "compute_punt_muff_and_hidden_yardage_score"
+      ]
+    },
+    {
+      "repo": "google-research/activation_clustering + featurestorebook/mlfs-book",
+      "module": "intelligence/features/deep_repo_algorithms_wave_r.py",
+      "functions": [
+        "detect_regime_shift_activation_cluster",
+        "verify_point_in_time_feature_causality"
+      ]
+    },
+    {
+      "repo": "kirkins/nfl-nba-sportsbook-odds",
+      "module": "intelligence/features/wave_q_venue_clock_scheme_odds.py",
+      "functions": [
+        "summarize_sportsbook_vig_and_dispersion"
+      ]
+    },
+    {
+      "repo": "timesfm + statsmodels + xgboost + sympy + pymoo + simpy",
+      "module": "intelligence/models/continuous_margin_superlearner_v2.py",
+      "functions": [
+        "run_v2_superlearner_walkforward",
+        "compute_statistical_power_and_hac_audit"
+      ]
+    }
+  ]
+}
