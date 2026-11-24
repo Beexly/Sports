@@ -1,0 +1,415 @@
+{
+  "schema": "gse.wave_q_26season_and_kaggle_analytics_benchmark.v1",
+  "generated_at_utc": "2026-11-24T04:19:17Z",
+  "unique_dataset_count": 10,
+  "matrix_registration": {
+    "registered": 5,
+    "added_ids": [
+      "EQ-WQ-NOISE-VEN-001",
+      "EQ-WQ-CLOCK-POE-002",
+      "EQ-WQ-SCHEME-TELL-003",
+      "EQ-WQ-BOOK-VIG-004",
+      "EQ-WQ-OT-EARLY-EPA-005"
+    ],
+    "total_equations": 9988,
+    "matrix_sha256": "7da0cff5da8c024528f3c73f5e313d927bab6024c7f0e812cc786ad029540fc0"
+  },
+  "nightlydata_summary": {
+    "loudest_venues_top5": [
+      {
+        "stadium": "Lumen Field",
+        "team.nfl": "SEA",
+        "noise": 0.44,
+        "z": 2.22,
+        "fsEff": 0.22,
+        "cover": 0.43
+      },
+      {
+        "stadium": "Acrisure Stadium",
+        "team.nfl": "PIT",
+        "noise": 0.41,
+        "z": 2.07,
+        "fsEff": 0.33,
+        "cover": 0.57
+      },
+      {
+        "stadium": "Hard Rock Stadium",
+        "team.nfl": "MIA",
+        "noise": 0.32,
+        "z": 1.62,
+        "fsEff": 0.25,
+        "cover": 0.56
+      },
+      {
+        "stadium": "Huntington Bank Field",
+        "team.nfl": "CLE",
+        "noise": 0.3,
+        "z": 1.52,
+        "fsEff": 0.13,
+        "cover": 0.49
+      },
+      {
+        "stadium": "Nissan Stadium",
+        "team.nfl": "TEN",
+        "noise": 0.26,
+        "z": 1.31,
+        "fsEff": 0.23,
+        "cover": 0.47
+      }
+    ],
+    "clock_iq_top5": [
+      {
+        "t.nfl": "LA",
+        "coach": "Sean McVay",
+        "iq": 80,
+        "drill.poe": 16.3,
+        "burnedPg": 1.2
+      },
+      {
+        "t.nfl": "LV",
+        "coach": "Klint Kubiak",
+        "iq": 73,
+        "drill.poe": 9.8,
+        "burnedPg": 0.82
+      },
+      {
+        "t.nfl": "NO",
+        "coach": "Kellen Moore",
+        "iq": 70,
+        "drill.poe": 8.1,
+        "burnedPg": 0.4
+      },
+      {
+        "t.nfl": "CHI",
+        "coach": "Ben Johnson",
+        "iq": 67,
+        "drill.poe": 2.7,
+        "burnedPg": 0.3
+      },
+      {
+        "t.nfl": "DET",
+        "coach": "Dan Campbell",
+        "iq": 67,
+        "drill.poe": 5.0,
+        "burnedPg": 0.2
+      }
+    ],
+    "scheme_tell_gap_top5": [
+      {
+        "t.nfl": "DET",
+        "tell.gun": 0.89,
+        "tell.under": 0.33,
+        "tell.gap": 0.56
+      },
+      {
+        "t.nfl": "JAX",
+        "tell.gun": 0.787,
+        "tell.under": 0.276,
+        "tell.gap": 0.512
+      },
+      {
+        "t.nfl": "PIT",
+        "tell.gun": 0.811,
+        "tell.under": 0.3,
+        "tell.gap": 0.511
+      },
+      {
+        "t.nfl": "CIN",
+        "tell.gun": 0.807,
+        "tell.under": 0.339,
+        "tell.gap": 0.468
+      },
+      {
+        "t.nfl": "IND",
+        "tell.gun": 0.765,
+        "tell.under": 0.302,
+        "tell.gap": 0.463
+      }
+    ],
+    "market_games_2026_rows": 161,
+    "mean_deserved_minus_real_abs_gap": 8.716
+  },
+  "kirkins_sportsbook_summary": {
+    "comparable_quotes": 1550,
+    "comparable_events": 33,
+    "overround_by_league_market": {},
+    "line_dispersion": {
+      "NBA::spreads": {
+        "compared_events": 16,
+        "events_with_diff_lines": 9,
+        "median_range_pts": 0.75,
+        "max_range_pts": 4.0
+      },
+      "NBA::totals": {
+        "compared_events": 16,
+        "events_with_diff_lines": 11,
+        "median_range_pts": 1.0,
+        "max_range_pts": 200.0
+      },
+      "NFL::spreads": {
+        "compared_events": 14,
+        "events_with_diff_lines": 13,
+        "median_range_pts": 1.25,
+        "max_range_pts": 8.5
+      },
+      "NFL::totals": {
+        "compared_events": 14,
+        "events_with_diff_lines": 12,
+        "median_range_pts": 1.0,
+        "max_range_pts": 7.0
+      }
+    }
+  },
+  "ot_early_pressure_summary": {
+    "ok": true,
+    "n_tackles_charted": 34,
+    "total_assessed_snaps": 19881,
+    "mean_pressure_rate": 0.08934,
+    "mean_early_pressure_rate_2p5s": 0.03203,
+    "mean_early_pressure_share_2p5s": 0.35346,
+    "mean_epa_pressure_minus_clean": -0.75044,
+    "loocv_pressure_rate_benchmark": [
+      {
+        "feature_family": "Training mean baseline",
+        "LOOCV_RMSE": 0.04260803538674488,
+        "exposure_weighted_RMSE": 0.021252198468248225
+      },
+      {
+        "feature_family": "Physical",
+        "LOOCV_RMSE": 0.04413229078571705,
+        "exposure_weighted_RMSE": 0.02314229995696228
+      },
+      {
+        "feature_family": "Athletic",
+        "LOOCV_RMSE": 0.04948747619679312,
+        "exposure_weighted_RMSE": 0.027319886533591183
+      },
+      {
+        "feature_family": "Traditional combined",
+        "LOOCV_RMSE": 0.052847707814434326,
+        "exposure_weighted_RMSE": 0.026702379795010927
+      },
+      {
+        "feature_family": "Tracking core",
+        "LOOCV_RMSE": 0.0722015988178538,
+        "exposure_weighted_RMSE": 0.048966544125071475
+      },
+      {
+        "feature_family": "Tracking all",
+        "LOOCV_RMSE": 0.057388871964243145,
+        "exposure_weighted_RMSE": 0.04207737935716697
+      }
+    ]
+  },
+  "yaozhiyuan_model_config_json": {
+    "SEED": 42,
+    "FAST_DEBUG": true,
+    "L_IN": 10,
+    "DMODEL": 128,
+    "NHEAD": 4,
+    "NUM_LAYERS": 2,
+    "DIM_FEEDFORWARD": 256,
+    "DROPOUT": 0.1,
+    "BATCH_SIZE": 256,
+    "EPOCHS": 120,
+    "LR": 0.001,
+    "WEIGHT_DECAY": 1e-05,
+    "GRAD_CLIP": 1.0,
+    "PATIENCE": 30,
+    "N_FOLDS": 4,
+    "MAX_HORIZON": 94,
+    "DATA_DIR": "/kaggle/input/nfl-big-data-bowl-2026-prediction"
+  },
+  "walkforward_26season_2001_2026": {
+    "ok": true,
+    "games_1999_2026": 7116,
+    "spread_ats_26season": {
+      "seasons": "2001-2026",
+      "overall": {
+        "n": 6441,
+        "wins": 3243,
+        "losses": 3198,
+        "accuracy": 0.5035,
+        "brier": 0.24995,
+        "log_loss": 0.69305
+      },
+      "overall_tiers": {
+        "conf_ge_0.500": {
+          "n": 6441,
+          "wins": 3243,
+          "losses": 3198,
+          "win_rate": 0.5035,
+          "net_units": -249.818,
+          "roi_at_110": -0.0388
+        },
+        "conf_ge_0.525": {
+          "n": 138,
+          "wins": 74,
+          "losses": 64,
+          "win_rate": 0.5362,
+          "net_units": 3.273,
+          "roi_at_110": 0.0237
+        },
+        "conf_ge_0.540": {
+          "n": 2,
+          "wins": 1,
+          "losses": 1,
+          "win_rate": 0.5,
+          "net_units": -0.091,
+          "roi_at_110": -0.0455
+        },
+        "conf_ge_0.560": {
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "win_rate": null,
+          "roi_at_110": null
+        }
+      },
+      "outdoor": {
+        "n": 4795,
+        "wins": 2377,
+        "losses": 2418,
+        "accuracy": 0.4957,
+        "brier": 0.25012,
+        "log_loss": 0.69338
+      },
+      "outdoor_tiers": {
+        "conf_ge_0.500": {
+          "n": 4795,
+          "wins": 2377,
+          "losses": 2418,
+          "win_rate": 0.4957,
+          "net_units": -257.091,
+          "roi_at_110": -0.0536
+        },
+        "conf_ge_0.525": {
+          "n": 104,
+          "wins": 55,
+          "losses": 49,
+          "win_rate": 0.5288,
+          "net_units": 1.0,
+          "roi_at_110": 0.0096
+        },
+        "conf_ge_0.540": {
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "win_rate": 1.0,
+          "net_units": 0.909,
+          "roi_at_110": 0.9091
+        },
+        "conf_ge_0.560": {
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "win_rate": null,
+          "roi_at_110": null
+        }
+      },
+      "dome": {
+        "n": 1646,
+        "wins": 866,
+        "losses": 780,
+        "accuracy": 0.5261,
+        "brier": 0.24947,
+        "log_loss": 0.69208
+      }
+    },
+    "totals_ou_26season": {
+      "seasons": "2001-2026",
+      "overall": {
+        "n": 6527,
+        "wins": 3344,
+        "losses": 3183,
+        "accuracy": 0.5123,
+        "brier": 0.24981,
+        "log_loss": 0.69276
+      },
+      "overall_tiers": {
+        "conf_ge_0.500": {
+          "n": 6527,
+          "wins": 3344,
+          "losses": 3183,
+          "win_rate": 0.5123,
+          "net_units": -143.0,
+          "roi_at_110": -0.0219
+        },
+        "conf_ge_0.525": {
+          "n": 483,
+          "wins": 251,
+          "losses": 232,
+          "win_rate": 0.5197,
+          "net_units": -3.818,
+          "roi_at_110": -0.0079
+        },
+        "conf_ge_0.540": {
+          "n": 91,
+          "wins": 52,
+          "losses": 39,
+          "win_rate": 0.5714,
+          "net_units": 8.273,
+          "roi_at_110": 0.0909
+        },
+        "conf_ge_0.560": {
+          "n": 6,
+          "wins": 4,
+          "losses": 2,
+          "win_rate": 0.6667,
+          "net_units": 1.636,
+          "roi_at_110": 0.2727
+        }
+      },
+      "outdoor": {
+        "n": 4871,
+        "wins": 2503,
+        "losses": 2368,
+        "accuracy": 0.5139,
+        "brier": 0.24988,
+        "log_loss": 0.69292
+      },
+      "outdoor_tiers": {
+        "conf_ge_0.500": {
+          "n": 4871,
+          "wins": 2503,
+          "losses": 2368,
+          "win_rate": 0.5139,
+          "net_units": -92.545,
+          "roi_at_110": -0.019
+        },
+        "conf_ge_0.525": {
+          "n": 450,
+          "wins": 228,
+          "losses": 222,
+          "win_rate": 0.5067,
+          "net_units": -14.727,
+          "roi_at_110": -0.0327
+        },
+        "conf_ge_0.540": {
+          "n": 90,
+          "wins": 51,
+          "losses": 39,
+          "win_rate": 0.5667,
+          "net_units": 7.364,
+          "roi_at_110": 0.0818
+        },
+        "conf_ge_0.560": {
+          "n": 6,
+          "wins": 4,
+          "losses": 2,
+          "win_rate": 0.6667,
+          "net_units": 1.636,
+          "roi_at_110": 0.2727
+        }
+      },
+      "dome": {
+        "n": 1656,
+        "wins": 841,
+        "losses": 815,
+        "accuracy": 0.5079,
+        "brier": 0.24958,
+        "log_loss": 0.6923
+      }
+    }
+  }
+}

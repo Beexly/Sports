@@ -24,7 +24,9 @@ MARKET_QUANTILE_SPECS: dict[str, tuple[str, tuple[str, ...], list[str]]] = {
         [
             "med_receiving_yards", "szn_receiving_yards", "l3_receiving_yards", "szn_targets", "l3_targets",
             "szn_offense_pct", "l3_offense_pct", "snap_vel", "szn_target_share", "szn_air_yards_share",
-            "szn_avg_separation", "szn_avg_yac_above_expectation", "dvp_rec", "opp_ypt", "opp_cmp", "opp_press_pg",
+            "szn_avg_separation", "szn_avg_yac_above_expectation", "separation_control_index",
+            "szn_rec_yards_gained_exp", "l3_rec_yards_gained_exp", "szn_rec_yards_gained_diff",
+            "dvp_rec", "opp_ypt", "opp_cmp", "opp_press_pg",
             "implied_pts", "team_spread", "total_line", "is_dome", "wind_c",
         ],
     ),
@@ -34,6 +36,7 @@ MARKET_QUANTILE_SPECS: dict[str, tuple[str, tuple[str, ...], list[str]]] = {
         [
             "med_receptions", "szn_receptions", "l3_receptions", "szn_targets", "l3_targets",
             "szn_offense_pct", "l3_offense_pct", "snap_vel", "szn_target_share", "szn_avg_separation",
+            "separation_control_index", "szn_receptions_exp", "l3_receptions_exp", "szn_receptions_diff",
             "dvp_rec", "opp_ypt", "opp_cmp", "opp_press_pg", "implied_pts", "team_spread", "total_line", "is_dome", "wind_c",
         ],
     ),
@@ -43,7 +46,8 @@ MARKET_QUANTILE_SPECS: dict[str, tuple[str, tuple[str, ...], list[str]]] = {
         [
             "med_rushing_yards", "szn_rushing_yards", "l3_rushing_yards", "szn_carries", "l3_carries",
             "szn_offense_pct", "l3_offense_pct", "snap_vel", "szn_rush_yards_over_expected_per_att",
-            "szn_percent_attempts_gte_eight_defenders", "dvp_rush", "opp_mt", "opp_press_pg",
+            "szn_percent_attempts_gte_eight_defenders", "szn_rush_yards_gained_exp", "l3_rush_yards_gained_exp",
+            "szn_rush_yards_gained_diff", "dvp_rush", "opp_mt", "opp_press_pg",
             "implied_pts", "team_spread", "total_line", "is_dome", "wind_c",
         ],
     ),
@@ -52,7 +56,8 @@ MARKET_QUANTILE_SPECS: dict[str, tuple[str, tuple[str, ...], list[str]]] = {
         ("RB",),
         [
             "med_carries", "szn_carries", "l3_carries", "szn_offense_pct", "l3_offense_pct", "snap_vel",
-            "szn_percent_attempts_gte_eight_defenders", "dvp_rush", "opp_press_pg",
+            "szn_percent_attempts_gte_eight_defenders", "szn_rush_yards_gained_exp", "szn_total_touchdown_exp",
+            "dvp_rush", "opp_press_pg",
             "implied_pts", "team_spread", "total_line", "is_dome", "wind_c",
         ],
     ),
@@ -61,6 +66,7 @@ MARKET_QUANTILE_SPECS: dict[str, tuple[str, tuple[str, ...], list[str]]] = {
         ("QB",),
         [
             "med_passing_yards", "szn_passing_yards", "l3_passing_yards", "szn_attempts", "l3_attempts",
+            "szn_pass_yards_gained_exp", "l3_pass_yards_gained_exp", "szn_pass_yards_gained_diff",
             "dvp_pass", "opp_ypt", "opp_cmp", "opp_press_pg", "implied_pts", "team_spread", "total_line", "is_dome", "wind_c",
         ],
     ),
@@ -69,6 +75,7 @@ MARKET_QUANTILE_SPECS: dict[str, tuple[str, tuple[str, ...], list[str]]] = {
         ("QB",),
         [
             "med_completions", "szn_completions", "l3_completions", "szn_attempts", "l3_attempts",
+            "szn_pass_completions_exp", "szn_pass_yards_gained_exp",
             "dvp_pass", "opp_ypt", "opp_cmp", "opp_press_pg", "implied_pts", "team_spread", "total_line", "is_dome", "wind_c",
         ],
     ),
@@ -77,6 +84,7 @@ MARKET_QUANTILE_SPECS: dict[str, tuple[str, tuple[str, ...], list[str]]] = {
         ("QB",),
         [
             "med_attempts", "szn_attempts", "l3_attempts", "szn_completions", "l3_completions",
+            "szn_pass_yards_gained_exp",
             "dvp_pass", "opp_ypt", "opp_cmp", "opp_press_pg", "implied_pts", "team_spread", "total_line", "is_dome", "wind_c",
         ],
     ),

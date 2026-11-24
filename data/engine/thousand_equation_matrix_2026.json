@@ -1,7 +1,7 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
   "generated_at_utc": "2026-11-23T23:51:35Z",
-  "total_equations": 9963,
+  "total_equations": 9988,
   "citable_verified_count": 2432,
   "computed_count": 5359,
   "inference_quarantined_count": 2172,
@@ -151671,7 +151671,232 @@
       "jacobianSensitivity": 1.02,
       "cluster": "coverage_spatial",
       "source": "google-research/football -> wave_h_64_repo_intelligence_catalog_2026_11_23.json"
+    },
+    {
+      "id": "EQ-WK-SPLINK-FS-001",
+      "name": "Fellegi-Sunter Probabilistic Entity Linkage Posterior",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "LLR = log2(lambda/(1-lambda)) + sum_k gamma_k * log2(m_k / u_k); P(match|gamma) = 2**LLR / (1 + 2**LLR)",
+      "source": "moj-analytical-services/splink + intelligence/identity/fellegi_sunter_linkage.py",
+      "description": "Resolves noisy sportsbook/DFS player aliases with Bayes-factor match weights while preserving 2026 team contamination checks."
+    },
+    {
+      "id": "EQ-WK-COLPALI-MAXSIM-002",
+      "name": "ColPali Late-Interaction Multimodal MaxSim Retrieval Score",
+      "family": "D",
+      "family_name": "coverage_spatial",
+      "formula": "S(Q, D) = sum_{i=1..Nq} max_{j=1..Nd} <q_hat_i, d_hat_j>",
+      "source": "illuin-tech/colpali + AnswerDotAI/byaldi + intelligence/ingest/multimodal_ocr_visual_router.py",
+      "description": "Patch-level late-interaction visual retrieval score across NFL diagrams, playbooks, and scanned PDF equation pages."
+    },
+    {
+      "id": "EQ-WK-LANCEDB-RRF-003",
+      "name": "Hybrid Dense-BM25 Reciprocal Rank Fusion + MaxSim Score",
+      "family": "E",
+      "family_name": "sequential_bayesian",
+      "formula": "RRF(d) = 1/(k + rank_dense(d)) + 1/(k + rank_bm25(d)) + alpha_ms * MaxSim(Q, d)",
+      "source": "lancedb/lancedb + ggozad/haiku.rag + intelligence/corpus/lancedb_hybrid_mind_rag.py",
+      "description": "Zero-cost hybrid retrieval fusing deterministic vector cosine rank, BM25 lexical rank, and late-interaction MaxSim."
+    },
+    {
+      "id": "EQ-WK-UNRAVEL-PITCH-004",
+      "name": "Velocity-Weighted Time-to-Intercept Spatial Field Control",
+      "family": "D",
+      "family_name": "coverage_spatial",
+      "formula": "t_reach = t_react + ||x_target - (x + v*t_react)|| / v_proj; P_off = sigmoid(kappa * (t_def - t_off))",
+      "source": "UnravelSports/unravelsports + intelligence/features/spatial_tracking_graph_physics.py",
+      "description": "Continuous target-zone spatial control probability and NFL NGS receiver separation control index."
+    },
+    {
+      "id": "EQ-WK-NFLREADPY-XOPP-005",
+      "name": "Causal Expected Opportunity Residual Prior (xYds & xRec)",
+      "family": "E",
+      "family_name": "sequential_bayesian",
+      "formula": "mu_prop(t) = f_q50(lag_exp_vol(<t), lag_diff(<t), ngs_sep(<t), snap_vel(<t), opp_dvp(<t))",
+      "source": "nflverse/nflreadpy ff_opportunity + intelligence/features/multi_season_ngs_ftn_qbr_feature_store.py",
+      "description": "Strictly lagged pre-kickoff expected yards/receptions/TD opportunity baseline predicting mean-reversion and breakout props."
+    },
+    {
+      "id": "EQ-WK-OMNIDOC-NED-006",
+      "name": "OmniDocBench Normalized Edit Fidelity QA Score",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "NED_fidelity(p, r) = max(0, 1 - Levenshtein(p, r) / max(|p|, |r|, 1))",
+      "source": "opendatalab/OmniDocBench + intelligence/ingest/multimodal_ocr_visual_router.py",
+      "description": "Quality-assurance fidelity score validating OCR-to-Markdown equation and table extraction prior to matrix ingestion."
+    },
+    {
+      "id": "EQ-WM-H2O-STACK-001",
+      "name": "H2O-3 SuperLearner Non-Negative Convex Log-Loss Metalearner",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "min_{w>=0, sum(w)=1} -mean(y*log(P_oof*w) + (1-y)*log(1-P_oof*w)) + lambda*||w - 1/K||^2",
+      "source": "h2oai/h2o-3 + intelligence/models/h2o_superlearner_stacked_ensemble.py",
+      "description": "Combines strictly OOF probabilities from GLM, DRF, XRT, and GBM on the simplex without overfitting closing lines."
+    },
+    {
+      "id": "EQ-WM-LOFO-PRUNE-002",
+      "name": "Expanding-Origin LOFO Empirical Feature Pruning Criterion",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "Keep(F_k) iff Brier_OOS(All \\ F_k) - Brier_OOS(All) > 0 across chronological walk-forward folds",
+      "source": "h2oai/h2o-3 + intelligence/models/unified_multi_season_weighted_engine.py",
+      "description": "Eliminates high-variance collinear feature families whose noise degrades OOS closing-spread Brier."
+    },
+    {
+      "id": "EQ-WO-H2O-TE-001",
+      "name": "H2O-3 Sigmoid-Blended Causal Target Encoding",
+      "family": "D",
+      "family_name": "situational_coaching",
+      "formula": "lambda(n) = 1 / (1 + exp(-(n - k) / f)); TE = lambda(n) * (sum_prior_y / n) + (1 - lambda(n)) * prior",
+      "source": "h2oai/h2o-3/targetencoder.py + intelligence/features/unified_10season_game_intelligence_engine.py",
+      "description": "Causal expanding-window referee, head coach ATS/O-U, and stadium target encoding shrunk smoothly via inflection k and smoothing f."
+    },
+    {
+      "id": "EQ-WO-SPLINK-TF-002",
+      "name": "Splink Term-Frequency Bayes-Factor Adjustment & EM Iteration",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "log2_bf_final = log2(m / u) + clip(log2(u_overall / tf_value) * w_tf, -4.5, 4.5)",
+      "source": "moj-analytical-services/splink/term_frequencies.py + expectation_maximisation.py",
+      "description": "Penalizes common surnames (Williams, Smith) and boosts rare surnames (Tagovailoa, Juszczyk) with EM-converged (m, u, lambda)."
+    },
+    {
+      "id": "EQ-WO-UNRAVEL-GNN-003",
+      "name": "UnravelSports 20-Dim Node & 9-Dim Edge NFL GNN Spatial Tensor",
+      "family": "C",
+      "family_name": "coverage_spatial",
+      "formula": "V in R^(N x 20), E in R^(|A| x 9), A = Delaunay(xy) OR BallHub(ball_id)",
+      "source": "UnravelSports/unravelsports + intelligence/features/spatial_tracking_graph_physics.py",
+      "description": "Extracts full player/ball normalized kinematics, orientation cosines, endzone geometry, and Delaunay interaction edges."
+    },
+    {
+      "id": "EQ-WO-COLPALI-MAXSIM-004",
+      "name": "ColPali Batched Einsum & 1-Bit Binary-Quantized Late-Interaction MaxSim",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "S(q, d) = sum_n max_s sum_k q_{b,n,k} * d_{c,s,k}; B(q, d) = sum_n max_s (sgn(q_n) . sgn(d_s)) / D",
+      "source": "illuin-tech/colpali/maxsim.py + ggozad/haiku.rag/client/search.py",
+      "description": "Zero-padded batched MaxSim tensor scoring plus 1-bit sign quantization for 2-stage Dense+BM25 RRF -> MaxSim Mind RAG."
+    },
+    {
+      "id": "EQ-WO-DSBOT-STEWARD-005",
+      "name": "DS-Bot Two-Line Model-Relative Context Budget Steward",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "U = max(W/2, W - max_out); H = 0.95*U; C = min(H, r_check*U); action in {continue, compact, switch}",
+      "source": "Fei-Craft/DS-Bot + intelligence/corpus/lancedb_hybrid_mind_rag.py",
+      "description": "Prevents silent lossy context-summary degradation by gating compaction vs fresh checkpointed segment switch."
+    },
+    {
+      "id": "EQ-WP-STRAIN-001",
+      "name": "Pass-Rush STRAIN Instantaneous Closing Rate",
+      "family": "C",
+      "family_name": "coverage_spatial",
+      "formula": "STRAIN(t) = (-d(dist_QB)/dt) / max(dist_QB(t), 0.25); STRAIN_rate = 10 * sum(STRAIN) / n_frames",
+      "source": "getstrained/bdb-strain + intelligence/features/bdb_trench_combine_physics.py",
+      "description": "Continuously scores defensive pass-rusher closing speed divided by remaining distance to quarterback."
+    },
+    {
+      "id": "EQ-WP-COMBINE-POWER-002",
+      "name": "Combine Sayers Power, Total Explosive Energy & Explosion Efficiency Eta",
+      "family": "D",
+      "family_name": "situational_coaching",
+      "formula": "TEE_abs = 0.5*m*(1.12*v40)^2 + m*g*h_vert + 0.5*m*g*R_broad; eta = E_field / E_lab",
+      "source": "Healy218/NFLBigDataBowl27 + intelligence/features/bdb_trench_combine_physics.py",
+      "description": "Maps Combine drills to Joules & Watts and measures realized on-field kinetic efficiency vs weight-adjusted speed."
+    },
+    {
+      "id": "EQ-WP-SPRINT-ODE-003",
+      "name": "40-Yard Dash Exponential Velocity-Tau Displacement ODE",
+      "family": "C",
+      "family_name": "coverage_spatial",
+      "formula": "x(t) = v_max * ((t - t0)_+ - tau * (1 - exp(-(t - t0)_+ / tau)))",
+      "source": "tdogukan470-jpg/nfl-bdb-2027 + intelligence/features/bdb_trench_combine_physics.py",
+      "description": "Recovers true asymptotic peak sprint velocity v_max and acceleration time constant tau from 10Hz tracking."
+    },
+    {
+      "id": "EQ-WP-SOE-RELIABILITY-004",
+      "name": "29-Route Empirical-Bayes SOE Stabilization & BH-FDR Combine Firewall",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "SOE_shrunk = (n / (n + 29)) * SOE_obs + (29 / (n + 29)) * SOE_prior; q_i = min_{j>=i}(m * p_(j) / j)",
+      "source": "takayuki-0127/bdb2027-combine-transfer + BROCKUGANDA/shadowline + rajm012",
+      "description": "Shrinks noisy rookie separation metrics across 29-route half-life and rejects false-positive combine transfer claims."
+    },
+    {
+      "id": "EQ-WP-ROUTE-SPEED-CV-005",
+      "name": "Whole-Route Speed CV & Break-Point Speed Retention",
+      "family": "C",
+      "family_name": "coverage_spatial",
+      "formula": "speed_retention = mean(s[k+1:k+4]) / mean(s[k-3:k]); speed_cv = std(s) / mean(s)",
+      "source": "ddrisco11/nfl-big-data-bowl-2027 + KaushalSingh-2007 + ahanjain97-prog",
+      "description": "Quantifies route break deceleration control and velocity consistency from 10Hz tracking frames."
+    },
+    {
+      "id": "EQ-WP-NFL4TH-WP-006",
+      "name": "nfl4th Optimal 4th-Down Decision WP & Missed-FG Yardline Rule",
+      "family": "B",
+      "family_name": "decision_execution",
+      "formula": "wp_opt = max(p_go*wp_conv + (1-p_go)*wp_fail, p_fg*wp_make + (1-p_fg)*wp_miss(min(80, 100-yl-8)), wp_punt)",
+      "source": "nflverse/nfl4th/R/decision_functions.R + intelligence/features/bdb_trench_combine_physics.py",
+      "description": "Models exact 4th-down go/FG/punt win probability differential and 2-point conversion expectations."
+    },
+    {
+      "id": "EQ-WP-TRENCH-DYAD-007",
+      "name": "Defensive Box Shoelace Polygon Area & OL-DL Draft Capital Dyad",
+      "family": "D",
+      "family_name": "situational_coaching",
+      "formula": "Area = 0.5*|sum(x_i*y_{i+1} - y_i*x_{i+1})|; Mismatch = OL_snap_draft_cap - OppDL_snap_draft_cap",
+      "source": "maddyelwood/BDB2025 + Jopared/bdb2027-trench-matchup",
+      "description": "Measures physical box width from ordered defender coordinates and snap-weighted trench pedigree mismatch."
+    },
+    {
+      "id": "EQ-WQ-NOISE-VEN-001",
+      "name": "Stadium Crowd-Noise Z-Score & Away False-Start Efficacy",
+      "family": "D",
+      "family_name": "situational_coaching",
+      "formula": "noise_idx = z(loud_snap_rate) + w_fs * fsEff + w_to * toEff",
+      "source": "nightlydata/nfl-analytics-open-data/loud-venues.csv + intelligence/features/wave_q_venue_clock_scheme_odds.py",
+      "description": "Quantifies home crowd disruption on third-down & cadence execution beyond binary dome flags."
+    },
+    {
+      "id": "EQ-WQ-CLOCK-POE-002",
+      "name": "Coach Two-Minute Drill Points Over Expected & Clock IQ",
+      "family": "D",
+      "family_name": "situational_coaching",
+      "formula": "clock_edge = mean(drill_pts - drill_exp) - alpha * burned_timeouts_per_game",
+      "source": "nightlydata/nfl-analytics-open-data/clock-teams.csv + intelligence/features/wave_q_venue_clock_scheme_odds.py",
+      "description": "Measures situational end-of-half / closing drive coaching edge and wasted timeout drag."
+    },
+    {
+      "id": "EQ-WQ-SCHEME-TELL-003",
+      "name": "Shotgun vs Under-Center Formation Predictability Tell Gap",
+      "family": "C",
+      "family_name": "coverage_spatial",
+      "formula": "tell_gap = |pass_rate(shotgun) - pass_rate(under_center)|",
+      "source": "nightlydata/nfl-analytics-open-data/scheme-teams.csv + intelligence/features/wave_q_venue_clock_scheme_odds.py",
+      "description": "Captures offensive tendency leakage exposed when alignments telegraph run vs pass."
+    },
+    {
+      "id": "EQ-WQ-BOOK-VIG-004",
+      "name": "Two-Way Sportsbook Overround & Cross-Book Dispersion Range",
+      "family": "F",
+      "family_name": "conformal_portfolio",
+      "formula": "vig = p(odds_A) + p(odds_B) - 1; disp = max_book(line) - min_book(line)",
+      "source": "kirkins/nfl-nba-sportsbook-odds + intelligence/features/wave_q_venue_clock_scheme_odds.py",
+      "description": "Ranks lowest-hold books on comparable pregame snapshots and identifies line-shopping slack."
+    },
+    {
+      "id": "EQ-WQ-OT-EARLY-EPA-005",
+      "name": "Offensive Tackle Sub-2.5s Early-Pressure EPA Cliff",
+      "family": "C",
+      "family_name": "coverage_spatial",
+      "formula": "Delta_EPA_OT = EPA(pressured) - EPA(clean_pocket); early_share = N(t_press < 2.5s) / N(pressures)",
+      "source": "justindemirtas/offensive-tackle-analysis + intelligence/features/wave_q_venue_clock_scheme_odds.py",
+      "description": "Measures EPA devastation when pass-rush beats the blocker inside 2.5 seconds post-snap."
     }
   ],
-  "matrix_sha256": "3cbd00e41411c714e4d785959a85be9c39e5341e571a94f56ee928e772e5dcb7"
+  "matrix_sha256": "7da0cff5da8c024528f3c73f5e313d927bab6024c7f0e812cc786ad029540fc0"
 }

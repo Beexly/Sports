@@ -1,0 +1,232 @@
+{
+  "schema": "gse.nfl_10season_warehouse.v1",
+  "generated_at_utc": "2026-11-24T02:57:39Z",
+  "warehouse_rel_dir": "data/nflverse/pbp/warehouse_2016_2026",
+  "table_count": 16,
+  "tables_ok": 16,
+  "tables": {
+    "team_stats_2016_2026.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 5846,
+      "cols": 138,
+      "season_min": 2016,
+      "season_max": 2026,
+      "max_week_2026": 11
+    },
+    "player_stats_2016_2026.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 193524,
+      "cols": 150,
+      "season_min": 2016,
+      "season_max": 2026,
+      "max_week_2026": 11
+    },
+    "ngs_passing_2016_2026.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 6297,
+      "cols": 29,
+      "season_min": 2016,
+      "season_max": 2026,
+      "max_week_2026": 11
+    },
+    "ngs_receiving_2016_2026.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 15591,
+      "cols": 23,
+      "season_min": 2016,
+      "season_max": 2026,
+      "max_week_2026": 11
+    },
+    "ngs_rushing_2016_2026.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 6430,
+      "cols": 22,
+      "season_min": 2016,
+      "season_max": 2026,
+      "max_week_2026": 11
+    },
+    "pfr_def_2018_2026.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 66695,
+      "cols": 29,
+      "season_min": 2018,
+      "season_max": 2026,
+      "max_week_2026": 11
+    },
+    "pfr_pass_2018_2026.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 5776,
+      "cols": 24,
+      "season_min": 2018,
+      "season_max": 2026,
+      "max_week_2026": 11
+    },
+    "pfr_rush_2018_2026.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 19671,
+      "cols": 16,
+      "season_min": 2018,
+      "season_max": 2026,
+      "max_week_2026": 11
+    },
+    "pfr_rec_2018_2026.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 38139,
+      "cols": 17,
+      "season_min": 2018,
+      "season_max": 2026,
+      "max_week_2026": 11
+    },
+    "snap_counts_2016_2026.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 268235,
+      "cols": 16,
+      "season_min": 2016,
+      "season_max": 2026,
+      "max_week_2026": 11
+    },
+    "ff_opportunity_2016_2026.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 61725,
+      "cols": 159,
+      "season_min": 2016,
+      "season_max": 2026,
+      "max_week_2026": 11
+    },
+    "ftn_charting_2022_2026.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 210838,
+      "cols": 29,
+      "season_min": 2022,
+      "season_max": 2026,
+      "max_week_2026": 11
+    },
+    "injuries_2016_2024.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 49488,
+      "cols": 16,
+      "season_min": 2016,
+      "season_max": 2024,
+      "max_week_2026": null
+    },
+    "contracts_master.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 53905,
+      "cols": 26,
+      "season_min": null,
+      "season_max": null,
+      "max_week_2026": null
+    },
+    "ff_playerids.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 12542,
+      "cols": 35,
+      "season_min": null,
+      "season_max": null,
+      "max_week_2026": null
+    },
+    "schedules_master.parquet": {
+      "ok": true,
+      "cached": false,
+      "rows": 3033,
+      "cols": 46,
+      "season_min": 2016,
+      "season_max": 2026,
+      "max_week_2026": 18
+    }
+  },
+  "local_archives": {
+    "espn_qbr_week_through_2026_w10.parquet": {
+      "ok": true,
+      "rows": 11010,
+      "cols": 30,
+      "season_min": 2006,
+      "season_max": 2026
+    },
+    "officials_through_2026_w10.parquet": {
+      "ok": true,
+      "rows": 22012,
+      "cols": 9,
+      "season_min": 2015,
+      "season_max": 2026
+    },
+    "hf_4th_downs_1999_2025_zone1.parquet": {
+      "ok": true,
+      "rows": 113156,
+      "cols": 79,
+      "season_min": 1999,
+      "season_max": 2025
+    },
+    "hf_karmane_weather_qb_zone1.parquet": {
+      "ok": true,
+      "rows": 696,
+      "cols": 112,
+      "season_min": 1999,
+      "season_max": 2024
+    },
+    "hf_karmane_rest_travel_zone1.parquet": {
+      "ok": true,
+      "rows": 727,
+      "cols": 67,
+      "season_min": 1999,
+      "season_max": 2025
+    },
+    "pbp_participation_2024.parquet": {
+      "ok": true,
+      "rows": 45919,
+      "cols": 26,
+      "season_min": null,
+      "season_max": null
+    },
+    "pbp_participation_2025.parquet": {
+      "ok": true,
+      "rows": 45184,
+      "cols": 26,
+      "season_min": null,
+      "season_max": null
+    },
+    "combine_2000_2026.parquet": {
+      "ok": true,
+      "rows": 8968,
+      "cols": 18,
+      "season_min": 2000,
+      "season_max": 2026
+    },
+    "draft_picks_1980_2026.parquet": {
+      "ok": true,
+      "rows": 12927,
+      "cols": 36,
+      "season_min": 1980,
+      "season_max": 2026
+    },
+    "injuries_2025.csv": {
+      "ok": true,
+      "rows": 6068,
+      "cols": 16,
+      "season_min": 2025,
+      "season_max": 2025
+    },
+    "injuries_2026.csv": {
+      "ok": true,
+      "rows": 3194,
+      "cols": 16,
+      "season_min": 2026,
+      "season_max": 2026
+    }
+  }
+}

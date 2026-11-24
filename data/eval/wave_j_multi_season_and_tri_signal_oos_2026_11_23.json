@@ -1,35 +1,35 @@
 {
   "schema": "gse_wave_j_multi_season_and_tri_signal_oos_v1",
-  "generated_at_utc": "2026-11-24T02:00:07Z",
+  "generated_at_utc": "2026-11-24T02:41:20Z",
   "multi_season_q50_w6_w10": {
     "train_window": "2025 + 2026 W1-W5",
     "oos_eval_window": "2026 W6-W10",
     "by_market": {
       "rec_yds": {
         "n_all": 961,
-        "n_eval": 480,
-        "n_hits": 302,
+        "n_eval": 472,
+        "n_hits": 303,
         "base_mae": 19.698,
-        "q50_mae": 19.003,
-        "oos_dir_hit_rate": 0.6292,
-        "over_frac": 0.4901
+        "q50_mae": 18.994,
+        "oos_dir_hit_rate": 0.6419,
+        "over_frac": 0.488
       },
       "receptions": {
         "n_all": 961,
-        "n_eval": 302,
-        "n_hits": 203,
+        "n_eval": 310,
+        "n_hits": 215,
         "base_mae": 1.441,
-        "q50_mae": 1.368,
-        "oos_dir_hit_rate": 0.6722,
-        "over_frac": 0.4589
+        "q50_mae": 1.365,
+        "oos_dir_hit_rate": 0.6935,
+        "over_frac": 0.4693
       },
       "rush_yds": {
         "n_all": 231,
-        "n_eval": 178,
-        "n_hits": 115,
+        "n_eval": 176,
+        "n_hits": 114,
         "base_mae": 24.985,
-        "q50_mae": 23.372,
-        "oos_dir_hit_rate": 0.6461,
+        "q50_mae": 23.357,
+        "oos_dir_hit_rate": 0.6477,
         "over_frac": 0.4762
       },
       "rush_att": {
@@ -37,7 +37,7 @@
         "n_eval": 185,
         "n_hits": 128,
         "base_mae": 4.426,
-        "q50_mae": 4.158,
+        "q50_mae": 4.151,
         "oos_dir_hit_rate": 0.6919,
         "over_frac": 0.5584
       },
@@ -46,45 +46,45 @@
         "n_eval": 114,
         "n_hits": 67,
         "base_mae": 64.78,
-        "q50_mae": 60.43,
+        "q50_mae": 60.743,
         "oos_dir_hit_rate": 0.5877,
-        "over_frac": 0.5276
+        "over_frac": 0.5354
       },
       "pass_comp": {
         "n_all": 127,
-        "n_eval": 109,
-        "n_hits": 72,
+        "n_eval": 108,
+        "n_hits": 70,
         "base_mae": 5.122,
-        "q50_mae": 4.744,
-        "oos_dir_hit_rate": 0.6606,
+        "q50_mae": 4.76,
+        "oos_dir_hit_rate": 0.6481,
         "over_frac": 0.4646
       },
       "pass_att": {
         "n_all": 127,
-        "n_eval": 111,
-        "n_hits": 69,
+        "n_eval": 112,
+        "n_hits": 71,
         "base_mae": 7.307,
-        "q50_mae": 6.788,
-        "oos_dir_hit_rate": 0.6216,
-        "over_frac": 0.4803
+        "q50_mae": 6.725,
+        "oos_dir_hit_rate": 0.6339,
+        "over_frac": 0.4961
       }
     },
     "pooled": {
-      "n_eval": 1479,
-      "n_hits": 956,
-      "oos_dir_hit_rate": 0.6464
+      "n_eval": 1477,
+      "n_hits": 968,
+      "oos_dir_hit_rate": 0.6554
     }
   },
   "nov22_pinnacle360_tri_signal_oos": {
     "as_of_cutoff": "2026_W10",
     "cycle17_mae_on_matched": 12.853,
-    "wave_j_q50_mae_on_matched": 12.736,
+    "wave_j_q50_mae_on_matched": 12.533,
     "all_board": {
       "n": 516,
       "wins": 297,
       "losses": 219,
       "hit_rate": 0.5756,
-      "brier": 0.24935,
+      "brier": 0.24888,
       "over_record": "152-114",
       "under_record": "145-105"
     },
@@ -93,7 +93,7 @@
       "wins": 105,
       "losses": 64,
       "hit_rate": 0.6213,
-      "brier": 0.23309,
+      "brier": 0.23293,
       "over_record": "21-14",
       "under_record": "84-50"
     },
@@ -102,7 +102,7 @@
       "wins": 51,
       "losses": 23,
       "hit_rate": 0.6892,
-      "brier": 0.20983,
+      "brier": 0.2096,
       "over_record": "3-0",
       "under_record": "48-23"
     },
@@ -111,7 +111,7 @@
       "wins": 54,
       "losses": 41,
       "hit_rate": 0.5684,
-      "brier": 0.25121,
+      "brier": 0.2511,
       "over_record": "18-14",
       "under_record": "36-27"
     },
@@ -120,7 +120,7 @@
       "wins": 192,
       "losses": 155,
       "hit_rate": 0.5533,
-      "brier": 0.25727,
+      "brier": 0.25666,
       "over_record": "131-100",
       "under_record": "61-55"
     },

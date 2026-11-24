@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from intelligence.audit.multi_season_walkforward_harness import norm_player, norm_team
+from intelligence.features.spatial_tracking_graph_physics import compute_receiver_separation_graph_features
 
 _STAT_LAG_COLS: tuple[str, ...] = (
     "receiving_yards",
@@ -37,6 +38,34 @@ _STAT_LAG_COLS: tuple[str, ...] = (
     "avg_time_to_throw",
     "avg_intended_air_yards",
     "completion_percentage_above_expectation",
+    # Causal nflverse ff_opportunity expected volume & regression diffs
+    "rec_yards_gained_exp",
+    "rec_yards_gained_diff",
+    "receptions_exp",
+    "receptions_diff",
+    "rush_yards_gained_exp",
+    "rush_yards_gained_diff",
+    "pass_yards_gained_exp",
+    "pass_yards_gained_diff",
+    "pass_completions_exp",
+    "total_touchdown_exp",
+    "total_fantasy_points_exp",
+    "total_fantasy_points_diff",
+)
+
+_FF_OPP_COLS: tuple[str, ...] = (
+    "rec_yards_gained_exp",
+    "rec_yards_gained_diff",
+    "receptions_exp",
+    "receptions_diff",
+    "rush_yards_gained_exp",
+    "rush_yards_gained_diff",
+    "pass_yards_gained_exp",
+    "pass_yards_gained_diff",
+    "pass_completions_exp",
+    "total_touchdown_exp",
+    "total_fantasy_points_exp",
+    "total_fantasy_points_diff",
 )
 
 
@@ -97,8 +126,11 @@ def load_causal_team_adv_def_by_week(
     max_week: int = 10,
 ) -> dict[tuple[int, str], dict[str, float]]:
     """Load per-(week, team) PFR defensive aggregates strictly through `max_week`."""
-    fname = "advstats_week_def_2025.parquet" if int(season) == 2025 else "advstats_week_def_2026_w1_w10.parquet"
-    ad_p = repo_root / "data" / "nflverse" / fname
+    live_p = repo_root / "data" / "nflverse" / "pbp" / "nflreadpy_live" / "pfr_def_2026_live.parquet"
+    if int(season) == 2025:
+        ad_p = repo_root / "data" / "nflverse" / "advstats_week_def_2025.parquet"
+    else:
+        ad_p = live_p if live_p.is_file() else (repo_root / "data" / "nflverse" / "advstats_week_def_2026_w1_w10.parquet")
     if not ad_p.is_file():
         return {}
     ad = pd.read_parquet(ad_p)
@@ -224,19 +256,26 @@ def _aggregate_pbp_week11_player_rows(repo_root: Path, existing_ps26: pd.DataFra
 
 
 def _load_raw_merged_tables(repo_root: Path, max_season: int = 2026, max_week: int = 10) -> pd.DataFrame:
-    """Load and join 2025-2026 player-week stats, snaps, NGS, AdvStats, FTN, and schedules."""
+    """Load and join 2025-2026 player-week stats, snaps, NGS, AdvStats, FTN, ff_opportunity, and schedules."""
+    live_dir = repo_root / "data" / "nflverse" / "pbp" / "nflreadpy_live"
     parts: list[pd.DataFrame] = []
     p25 = repo_root / "data" / "nflverse" / "stats_player_week_2025.parquet"
     if p25.is_file() and int(max_season) >= 2025:
         parts.append(pd.read_parquet(p25))
-    p26 = repo_root / "data" / "nflverse" / "stats_player_week_2026_w1_w10.parquet"
-    ps26_df = pd.read_parquet(p26) if p26.is_file() else pd.DataFrame()
-    if int(max_season) >= 2026 and not ps26_df.empty:
-        parts.append(ps26_df[ps26_df["week"] <= min(10, int(max_week))])
-        if int(max_week) >= 11:
-            w11_df = _aggregate_pbp_week11_player_rows(repo_root, ps26_df)
-            if not w11_df.empty:
-                parts.append(w11_df)
+    live_ps26 = live_dir / "player_stats_2026_live.parquet"
+    if int(max_season) >= 2026:
+        if live_ps26.is_file():
+            ps26_df = pd.read_parquet(live_ps26)
+            parts.append(ps26_df[ps26_df["week"] <= int(max_week)])
+        else:
+            p26 = repo_root / "data" / "nflverse" / "stats_player_week_2026_w1_w10.parquet"
+            ps26_df = pd.read_parquet(p26) if p26.is_file() else pd.DataFrame()
+            if not ps26_df.empty:
+                parts.append(ps26_df[ps26_df["week"] <= min(10, int(max_week))])
+                if int(max_week) >= 11:
+                    w11_df = _aggregate_pbp_week11_player_rows(repo_root, ps26_df)
+                    if not w11_df.empty:
+                        parts.append(w11_df)
 
     if not parts:
         return pd.DataFrame()
@@ -247,10 +286,50 @@ def _load_raw_merged_tables(repo_root: Path, max_season: int = 2026, max_week: i
     ps["team_n"] = ps["team"].map(norm_team)
     ps["opp_n"] = ps["opponent_team"].map(norm_team)
 
-    # Snap counts
+    # Causal merge with nflverse ff_opportunity expected yards/receptions/TDs (strictly filtered <= max_week)
+    opp_parts: list[pd.DataFrame] = []
+    for fname, szn in (("ff_opportunity_2025.parquet", 2025), ("ff_opportunity_2026.parquet", 2026)):
+        op_p = live_dir / fname
+        if op_p.is_file() and szn <= int(max_season):
+            odf = pd.read_parquet(op_p)
+            odf = odf[odf["season"] == szn].copy()
+            odf["week"] = pd.to_numeric(odf["week"], errors="coerce")
+            if szn == int(max_season):
+                odf = odf[odf["week"] <= int(max_week)]
+            opp_parts.append(odf)
+    if opp_parts:
+        opp_all = pd.concat(opp_parts, ignore_index=True)
+        keep_opp = [c for c in _FF_OPP_COLS if c in opp_all.columns]
+        if keep_opp:
+            opp_all["week"] = pd.to_numeric(opp_all["week"], errors="coerce").astype("Int64")
+            opp_by_id = (
+                opp_all.dropna(subset=["player_id", "week"])
+                .groupby(["season", "week", "player_id"], as_index=False)[keep_opp]
+                .mean(numeric_only=True)
+            )
+            ps = ps.merge(opp_by_id, on=["season", "week", "player_id"], how="left")
+            if "full_name" in opp_all.columns and "posteam" in opp_all.columns:
+                opp_all["nk"] = opp_all["full_name"].map(norm_player)
+                opp_all["team_n"] = opp_all["posteam"].map(norm_team)
+                opp_by_nk = (
+                    opp_all.dropna(subset=["week"])
+                    .groupby(["season", "week", "nk", "team_n"], as_index=False)[keep_opp]
+                    .mean(numeric_only=True)
+                )
+                ps = ps.merge(opp_by_nk, on=["season", "week", "nk", "team_n"], how="left", suffixes=("", "_nk"))
+                for c in keep_opp:
+                    fb = f"{c}_nk"
+                    if fb in ps.columns:
+                        ps[c] = ps[c].combine_first(ps[fb])
+                        ps = ps.drop(columns=[fb])
+    for c in _FF_OPP_COLS:
+        if c not in ps.columns:
+            ps[c] = np.nan
+
+    # Snap counts (prefer live 2026 W1-W11 cache when available)
     sn_parts = []
-    for fname, szn in (("snap_counts_2025.parquet", 2025), ("snap_counts_2026_w1_w10.parquet", 2026)):
-        sp = repo_root / "data" / "nflverse" / fname
+    sn26_p = (live_dir / "snap_counts_2026_live.parquet") if (live_dir / "snap_counts_2026_live.parquet").is_file() else (repo_root / "data" / "nflverse" / "snap_counts_2026_w1_w10.parquet")
+    for sp, szn in ((repo_root / "data" / "nflverse" / "snap_counts_2025.parquet", 2025), (sn26_p, 2026)):
         if sp.is_file() and szn <= int(max_season):
             sdf = pd.read_parquet(sp)
             if szn == int(max_season):
@@ -265,36 +344,50 @@ def _load_raw_merged_tables(repo_root: Path, max_season: int = 2026, max_week: i
     else:
         ps["offense_pct"] = np.nan
 
-    # NGS Receiving, Rushing, Passing
-    for fname, key_cols, val_cols in (
+    # NGS Receiving, Rushing, Passing (2025 from archive + 2026 from live W1-W11 cache when available)
+    for fname, live_fname, key_cols, val_cols in (
         (
             "ngs_receiving_2025_2026_w1_w10.parquet",
+            "ngs_receiving_2026_live.parquet",
             ["season", "week", "nk"],
             ["avg_cushion", "avg_separation", "percent_share_of_intended_air_yards", "avg_yac_above_expectation"],
         ),
         (
             "ngs_rushing_2025_2026_w1_w10.parquet",
+            "ngs_rushing_2026_live.parquet",
             ["season", "week", "nk"],
             ["efficiency", "percent_attempts_gte_eight_defenders", "rush_yards_over_expected_per_att", "avg_time_to_los"],
         ),
         (
             "ngs_passing_2025_2026_w1_w10.parquet",
+            "ngs_passing_2026_live.parquet",
             ["season", "week", "nk"],
             ["avg_time_to_throw", "avg_intended_air_yards", "completion_percentage_above_expectation"],
         ),
     ):
         np_path = repo_root / "data" / "nflverse" / fname
-        if np_path.is_file():
-            ndf = pd.read_parquet(np_path)
+        lp_path = live_dir / live_fname
+        n_frames: list[pd.DataFrame] = []
+        if lp_path.is_file():
+            if np_path.is_file():
+                arch = pd.read_parquet(np_path)
+                n_frames.append(arch[arch["season"] < 2026])
+            if int(max_season) >= 2026:
+                l_df = pd.read_parquet(lp_path)
+                n_frames.append(l_df[l_df["season"] == 2026])
+        elif np_path.is_file():
+            n_frames.append(pd.read_parquet(np_path))
+        if n_frames:
+            ndf = pd.concat(n_frames, ignore_index=True)
             ndf = ndf[(ndf["week"] > 0) & ((ndf["season"] < int(max_season)) | ((ndf["season"] == int(max_season)) & (ndf["week"] <= int(max_week))))].copy()
             ndf["nk"] = ndf["player_display_name"].map(norm_player)
             ndf_wk = ndf.groupby(key_cols, as_index=False)[val_cols].mean()
             ps = ps.merge(ndf_wk, on=key_cols, how="left")
 
-    # PFR AdvStats Rush
+    # PFR AdvStats Rush (prefer live 2026 W1-W11 cache when available)
     ar_parts = []
-    for fname, szn in (("advstats_week_rush_2025.parquet", 2025), ("advstats_week_rush_2026_w1_w10.parquet", 2026)):
-        arp = repo_root / "data" / "nflverse" / fname
+    ar26_p = (live_dir / "pfr_rush_2026_live.parquet") if (live_dir / "pfr_rush_2026_live.parquet").is_file() else (repo_root / "data" / "nflverse" / "advstats_week_rush_2026_w1_w10.parquet")
+    for arp, szn in ((repo_root / "data" / "nflverse" / "advstats_week_rush_2025.parquet", 2025), (ar26_p, 2026)):
         if arp.is_file() and szn <= int(max_season):
             ard = pd.read_parquet(arp)
             if szn == int(max_season):
@@ -326,10 +419,10 @@ def _load_raw_merged_tables(repo_root: Path, max_season: int = 2026, max_week: i
         tm_sched = pd.DataFrame(ts_rows).drop_duplicates(subset=["season", "week", "team_n", "opp_n"])
         ps = ps.merge(tm_sched, on=["season", "week", "team_n", "opp_n"], how="left")
 
-    # Optional lagged FTN charting features (motion_rate, play_action_rate, avg_box, blitz_rate)
+    # Optional lagged FTN charting features (prefer live W1-W11 cache when available)
     ftn_parts = []
-    for fname, szn in (("ftn_charting_2025.parquet", 2025), ("ftn_charting_2026_w1_w10.parquet", 2026)):
-        fp = repo_root / "data" / "nflverse" / fname
+    ftn26_p = (live_dir / "ftn_charting_2026_live.parquet") if (live_dir / "ftn_charting_2026_live.parquet").is_file() else (repo_root / "data" / "nflverse" / "ftn_charting_2026_w1_w10.parquet")
+    for fp, szn in ((repo_root / "data" / "nflverse" / "ftn_charting_2025.parquet", 2025), (ftn26_p, 2026)):
         if fp.is_file() and szn <= int(max_season):
             fdf = pd.read_parquet(
                 fp,
@@ -395,9 +488,10 @@ def build_causal_player_week_frame(
     )
 
     # Causal lagged Opponent PFR Defensive stats strictly from week < W
+    live_dir = repo_root / "data" / "nflverse" / "pbp" / "nflreadpy_live"
+    ad26_p = (live_dir / "pfr_def_2026_live.parquet") if (live_dir / "pfr_def_2026_live.parquet").is_file() else (repo_root / "data" / "nflverse" / "advstats_week_def_2026_w1_w10.parquet")
     ad_parts = []
-    for fname, szn in (("advstats_week_def_2025.parquet", 2025), ("advstats_week_def_2026_w1_w10.parquet", 2026)):
-        adp = repo_root / "data" / "nflverse" / fname
+    for adp, szn in ((repo_root / "data" / "nflverse" / "advstats_week_def_2025.parquet", 2025), (ad26_p, 2026)):
         if adp.is_file() and szn <= int(max_season):
             adf = pd.read_parquet(adp)
             if szn == int(max_season):
@@ -440,12 +534,15 @@ def build_causal_player_week_frame(
     # Strictly shifted per-player expanding/rolling metrics within season (zero week-W leakage)
     df = df.sort_values(["season", "nk", "week"]).reset_index(drop=True)
     grp = df.groupby(["season", "nk"])
+    lag_cols: dict[str, pd.Series] = {}
     for col in _STAT_LAG_COLS:
         if col not in df.columns:
             continue
-        df[f"szn_{col}"] = grp[col].transform(lambda s: s.shift(1).expanding().mean())
-        df[f"l3_{col}"] = grp[col].transform(lambda s: s.shift(1).rolling(3, min_periods=1).mean())
-        df[f"med_{col}"] = grp[col].transform(lambda s: s.shift(1).expanding().median())
+        lag_cols[f"szn_{col}"] = grp[col].transform(lambda s: s.shift(1).expanding().mean())
+        lag_cols[f"l3_{col}"] = grp[col].transform(lambda s: s.shift(1).rolling(3, min_periods=1).mean())
+        lag_cols[f"med_{col}"] = grp[col].transform(lambda s: s.shift(1).expanding().median())
+    lag_cols["lag_gp"] = grp["week"].transform(lambda s: np.arange(len(s)))
+    df = pd.concat([df, pd.DataFrame(lag_cols, index=df.index)], axis=1)
 
     # Causal team-level FTN charting tendencies strictly lagged by 1 week
     if "ftn_game_motion" in df.columns:
@@ -461,8 +558,23 @@ def build_causal_player_week_frame(
             how="left",
         )
 
-    df["lag_gp"] = grp["week"].transform(lambda s: np.arange(len(s)))
-    df["snap_vel"] = (df["l3_offense_pct"] - df["szn_offense_pct"]).fillna(0.0)
+    extra_cols = {
+        "snap_vel": (df["l3_offense_pct"] - df["szn_offense_pct"]).fillna(0.0),
+        "separation_control_index": pd.Series(
+            [
+                compute_receiver_separation_graph_features(s_sep, s_cush, s_ttt, s_box, s_yac)["separation_control_index"]
+                for s_sep, s_cush, s_ttt, s_box, s_yac in zip(
+                    df.get("szn_avg_separation", pd.Series(np.nan, index=df.index)),
+                    df.get("szn_avg_cushion", pd.Series(np.nan, index=df.index)),
+                    df.get("szn_avg_time_to_throw", pd.Series(np.nan, index=df.index)),
+                    df.get("lag_opp_box", pd.Series(np.nan, index=df.index)),
+                    df.get("szn_avg_yac_above_expectation", pd.Series(np.nan, index=df.index)),
+                )
+            ],
+            index=df.index,
+        ),
+    }
+    df = pd.concat([df, pd.DataFrame(extra_cols, index=df.index)], axis=1)
     return df.reset_index(drop=True)
 
 
@@ -544,6 +656,13 @@ def build_asof_player_and_defense_snapshots(
         s_szn = snap.get("szn_offense_pct", np.nan)
         s_l3 = snap.get("l3_offense_pct", np.nan)
         snap["snap_vel"] = float(s_l3 - s_szn) if (pd.notna(s_l3) and pd.notna(s_szn)) else 0.0
+        snap["separation_control_index"] = compute_receiver_separation_graph_features(
+            snap.get("szn_avg_separation"),
+            snap.get("szn_avg_cushion"),
+            snap.get("szn_avg_time_to_throw"),
+            None,
+            snap.get("szn_avg_yac_above_expectation"),
+        )["separation_control_index"]
         players_map[str(nk)] = snap
 
     return {

@@ -1009,6 +1009,14 @@ def build_jev_state_tensor(
     if not snaps:
         return {"by_state": {}, "by_team": {}, "total_snaps_ingested": 0}
 
+    try:
+        from intelligence.models.unified_multi_season_weighted_engine import (
+            load_learned_10season_weights_and_snap_priors,
+        )
+        _learned_snap_cells = (load_learned_10season_weights_and_snap_priors(REPO_ROOT).get("cells") or {})
+    except Exception:
+        _learned_snap_cells = {}
+
     buckets: dict[tuple[str, str, str, str], list[tuple[float, float, float, float, float]]] = {}
     team_buckets: dict[str, list[tuple[float, float, float, float, float]]] = {}
 
@@ -1020,12 +1028,17 @@ def build_jev_state_tensor(
         down = int(s.get("down", 1))
         ydstogo = int(s.get("ydstogo", 10))
         yl100 = int(s.get("yardline_100", 75))
+        qtr = int(s.get("quarter", s.get("qtr", 1)))
         sc_before = s.get("score_before") or {}
         s_diff = float(sc_before.get(off, 0)) - float(sc_before.get(dfn, 0))
 
         db = _classify_down_bucket(down, ydstogo)
         fz = _classify_field_zone(yl100)
         ss = _classify_score_script(s_diff)
+        _half_key = "H1" if qtr <= 2 else "H2"
+        _down_key = "early_down_1_2" if down in (1, 2) else "late_down_3_4"
+        _ss_key = "leading_7plus" if s_diff >= 7.0 else ("trailing_7plus" if s_diff <= -7.0 else "neutral_within_6")
+        _emp_cell = _learned_snap_cells.get(f"{_down_key}|{_half_key}|{_ss_key}") or {}
 
         jev = s.get("jev_decisions") or {}
         off_p = (jev.get("off_play_call") or {}).get("probabilities") or {}
@@ -1037,14 +1050,15 @@ def build_jev_state_tensor(
             + 0.5 * float(off_p.get("screen_or_draw", 0.0))
         )
         # Neutral JEV pass probability stays bounded in [0.45, 0.60] around 0.54 (simulate_matchup_pbp applies score-script shifts per world).
-        # Also record empirical 2026 score-script-conditioned anchor separately (`close`: 0.564, `leading_7+`: 0.484, `trailing_7+`: 0.652).
+        # Empirical PBP down/half/score-script anchor loaded from learned_10season_factor_weights_2026.json when present.
         pass_p = float(np.clip(0.54 + np.clip(raw_pass_p - 0.61, -0.05, 0.05), 0.45, 0.60))
-        _script_pass_anchor = {
+        _default_script_anchor = {
             "leading_7+": 0.484,
             "close": 0.564,
             "trailing_7+": 0.652,
         }.get(ss, 0.564)
-        script_pass_p = float(np.clip(_script_pass_anchor + np.clip(raw_pass_p - 0.61, -0.05, 0.05), 0.42, 0.72))
+        _script_pass_anchor = float(_emp_cell.get("empirical_pass_rate", _default_script_anchor))
+        script_pass_p = float(np.clip(_script_pass_anchor + np.clip(raw_pass_p - 0.61, -0.05, 0.05), 0.38, 0.78))
         press_noul = float(jev.get("pressure_disruption_noul", 0.32))
         tgt_p = (jev.get("target_carrier") or {}).get("probabilities") or {}
         rb1_p = float(tgt_p.get("RB1", 0.50))
@@ -1053,8 +1067,9 @@ def build_jev_state_tensor(
         res_play = s.get("resolved_play") or {}
         cal_out = res_play.get("calibrated_outcome_probs") or (jev.get("snap_outcome") or {}).get("probabilities") or {}
         explosive_p = float(cal_out.get("explosive_12_24", 0.08)) + float(cal_out.get("breakaway_25_plus", 0.02))
-        # Blend JEV explosive tail toward 2026 empirical explosive rate (0.145)
-        calibrated_explosive_p = float(np.clip(0.5 * explosive_p + 0.5 * 0.145, 0.04, 0.24))
+        _emp_explosive = float(_emp_cell.get("empirical_explosive_15plus_rate", 0.145))
+        # Blend JEV explosive tail toward real PBP cell empirical explosive rate
+        calibrated_explosive_p = float(np.clip(0.5 * explosive_p + 0.5 * _emp_explosive, 0.04, 0.24))
         pos_gain_p = (
             float(cal_out.get("short_gain_1_4", 0.25))
             + float(cal_out.get("chain_mover_5_11", 0.22))

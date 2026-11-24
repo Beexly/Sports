@@ -1,0 +1,98 @@
+{
+  "schema": "gse.nflreadpy_live_sync.v1",
+  "generated_at_utc": "2026-11-24T02:35:40Z",
+  "season": 2026,
+  "cache_rel_dir": "data/nflverse/pbp/nflreadpy_live",
+  "tables": {
+    "player_stats_2026_live.parquet": {
+      "ok": true,
+      "rows": 11269,
+      "cols": 150,
+      "max_week": 11
+    },
+    "team_stats_2026_live.parquet": {
+      "ok": true,
+      "rows": 324,
+      "cols": 138,
+      "max_week": 11
+    },
+    "snap_counts_2026_live.parquet": {
+      "ok": true,
+      "rows": 15128,
+      "cols": 16,
+      "max_week": 11
+    },
+    "ngs_passing_2026_live.parquet": {
+      "ok": true,
+      "rows": 364,
+      "cols": 29,
+      "max_week": 11
+    },
+    "ngs_rushing_2026_live.parquet": {
+      "ok": true,
+      "rows": 371,
+      "cols": 22,
+      "max_week": 11
+    },
+    "ngs_receiving_2026_live.parquet": {
+      "ok": true,
+      "rows": 860,
+      "cols": 23,
+      "max_week": 11
+    },
+    "pfr_def_2026_live.parquet": {
+      "ok": true,
+      "rows": 4350,
+      "cols": 29,
+      "max_week": 11
+    },
+    "pfr_pass_2026_live.parquet": {
+      "ok": true,
+      "rows": 352,
+      "cols": 24,
+      "max_week": 11
+    },
+    "pfr_rec_2026_live.parquet": {
+      "ok": true,
+      "rows": 2415,
+      "cols": 17,
+      "max_week": 11
+    },
+    "pfr_rush_2026_live.parquet": {
+      "ok": true,
+      "rows": 1210,
+      "cols": 16,
+      "max_week": 11
+    },
+    "ftn_charting_2026_live.parquet": {
+      "ok": true,
+      "rows": 25623,
+      "cols": 29,
+      "max_week": 11
+    },
+    "ff_opportunity_2025.parquet": {
+      "ok": true,
+      "rows": 6054,
+      "cols": 159,
+      "max_week": 22
+    },
+    "ff_opportunity_2026.parquet": {
+      "ok": true,
+      "rows": 3421,
+      "cols": 159,
+      "max_week": 11
+    },
+    "ff_playerids.parquet": {
+      "ok": true,
+      "rows": 12542,
+      "cols": 35,
+      "max_week": null
+    },
+    "participation_2025.parquet": {
+      "ok": true,
+      "rows": 45184,
+      "cols": 26,
+      "max_week": null
+    }
+  }
+}
