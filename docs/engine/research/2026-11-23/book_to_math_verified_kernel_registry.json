@@ -280,6 +280,44 @@
       ],
       "oos_verdict": "KEPT_DSPY_ATS_SURVIVOR",
       "oos_evidence": "Closed final unwired corpus gap (30/30 = 100.0% wiring); ref_ats_bias survived DSPy 2025-2026 OOS Brier gate across 428 games while ref_tot_bias was auto-pruned."
+    },
+    {
+      "id": "BK-25",
+      "name": "UnravelSports / Spearman (2018) Spatial Separation Field-Control & Box-Adjusted RYOE Physics",
+      "source_book": "UnravelSports/unravelsports + Spearman (2018) Beyond Expected Goals + 11-season NGS tracking (28,226 rows)",
+      "function": "bk25_unravelsports_spatial_separation_control",
+      "wired_in": [
+        "intelligence/kernels/spatial_opportunity_alpha_kernels_v5.py",
+        "intelligence/warehouse/duckdb_snap_opportunity_lakehouse_v2.py",
+        "intelligence/models/prop_alpha_v5_snap_opportunity_spatial.py"
+      ],
+      "oos_verdict": "KEPT_LAKEHOUSE_V2_WIRED",
+      "oos_evidence": "Computes strictly causal spatial catch-control probability and 8-man-box-adjusted RB lane efficiency across 69,286 11-season player-weeks."
+    },
+    {
+      "id": "BK-26",
+      "name": "nflverse ff_opportunity Expected-vs-Actual Regression-to-Mean Alpha",
+      "source_book": "nflverse/nflreadpy ff_opportunity (61,725 rows x 159 cols, 2016-2026) + snap_counts (268,235 rows)",
+      "function": "bk26_ff_opportunity_regression_alpha",
+      "wired_in": [
+        "intelligence/kernels/spatial_opportunity_alpha_kernels_v5.py",
+        "intelligence/warehouse/duckdb_snap_opportunity_lakehouse_v2.py",
+        "intelligence/models/prop_alpha_v5_snap_opportunity_spatial.py"
+      ],
+      "oos_verdict": "KEPT_LAKEHOUSE_V2_WIRED",
+      "oos_evidence": "Fuses strictly lagged expected yards/receptions/TDs and luck residuals (actual - expected) + snap_pct breakout trend across 11 NFL seasons."
+    },
+    {
+      "id": "BK-27",
+      "name": "SportsDataverse Multi-Sport Cross-League Context Adapter + LanceDB/Haiku.RAG Hybrid Retrieval",
+      "source_book": "sportsdataverse/sportsdataverse-py + lancedb/lancedb + ggozad/haiku.rag + J535D165/pyalex",
+      "function": "bk27_sportsdataverse_multisport_context_adapter",
+      "wired_in": [
+        "intelligence/kernels/spatial_opportunity_alpha_kernels_v5.py",
+        "intelligence/corpus/lancedb_haikurag_pyalex_engine.py"
+      ],
+      "oos_verdict": "KEPT_INFRA_VERIFIED",
+      "oos_evidence": "Live SportsDataverse NFL/NBA/NHL/CFB modules + 1,658-record LanceDB BM25/Dense RRF hybrid lakehouse (26.5ms avg query) + live pyalex OpenAlex scholarly harvest."
     }
   ]
 }

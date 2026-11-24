@@ -1,0 +1,360 @@
+{
+  "summary": {
+    "total_indexed_records": 1658,
+    "source_breakdown": {
+      "corpus_extraction": 1403,
+      "raw_textbook_window": 192,
+      "pyalex_live_paper": 39,
+      "gse_verified_kernel": 24
+    },
+    "embedding_dim": 96,
+    "bm25_fts_enabled": true,
+    "pyalex_live_papers_harvested": 39,
+    "avg_hybrid_rrf_query_ms": 26.53,
+    "total_build_elapsed_sec": 82.93,
+    "lancedb_path": "data/engine/gse_corpus_lancedb"
+  },
+  "top_pyalex_papers": [
+    {
+      "openalex_id": "https://openalex.org/W3030163527",
+      "query_topic": "closing_line_value_efficiency",
+      "title": "Language Models are Few-Shot Learners",
+      "year": 2020,
+      "cited_by_count": 63280,
+      "doi": "https://doi.org/10.48550/arxiv.2005.14165",
+      "abstract": "Recent work has demonstrated substantial gains on many NLP tasks and benchmarks by pre-training on a large corpus of text followed by fine-tuning on a specific task. While typically task-agnostic in architecture, this method still requires task-specific fine-tuning datasets of thousands or tens of thousands of examples. By contrast, humans can generally perform a new language task from only a few examples or from simple instructions - something which current NLP systems still largely struggle to do. Here we show that scaling up language models greatly improves task-agnostic, few-shot performance, sometimes even reaching competitiveness with prior state-of-the-art fine-tuning approaches. Specifically, we train GPT-3, an autoregressive language model with 175 billion parameters, 10x more than any previous non-sparse language model, and test its performance in the few-shot setting. For all tasks, GPT-3 is applied without any gradient updates or fine-tuning, with tasks and few-shot demonstrations specified purely via text interaction with the model. GPT-3 achieves strong performance on many NLP datasets, including translation, question-answering, and cloze tasks, as well as several tasks that require on-the-fly reasoning or domain adaptation, such as unscrambling words, using a novel word in a sentence, or performing 3-digit arithmetic. At the same time, we also identify some datasets where GPT-3's few-shot learning still struggles, as well as some datasets where GPT-3 faces methodological issues related to training on large web corpora. Finally, we find that GPT-3 can generate samples of news articles which human evaluators have difficulty distinguishing from articles written by humans. We discuss broader societal impacts of this finding and of GPT-3 in general."
+    },
+    {
+      "openalex_id": "https://openalex.org/W4388718089",
+      "query_topic": "spatial_pitch_control_gnn",
+      "title": "Instruction-Following Evaluation for Large Language Models",
+      "year": 2023,
+      "cited_by_count": 2365,
+      "doi": "https://doi.org/10.48550/arxiv.2311.07911",
+      "abstract": "One core capability of Large Language Models (LLMs) is to follow natural language instructions. However, the evaluation of such abilities is not standardized: Human evaluations are expensive, slow, and not objectively reproducible, while LLM-based auto-evaluation is potentially biased or limited by the ability of the evaluator LLM. To overcome these issues, we introduce Instruction-Following Eval (IFEval) for large language models. IFEval is a straightforward and easy-to-reproduce evaluation benchmark. It focuses on a set of \"verifiable instructions\" such as \"write in more than 400 words\" and \"mention the keyword of AI at least 3 times\". We identified 25 types of those verifiable instructions and constructed around 500 prompts, with each prompt containing one or more verifiable instructions. We show evaluation results of two widely available LLMs on the market. Our code and data can be found at https://github.com/google-research/google-research/tree/master/instruction_following_eval"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4206484811",
+      "query_topic": "spatial_pitch_control_gnn",
+      "title": "A Metaverse: Taxonomy, Components, Applications, and Open Challenges",
+      "year": 2022,
+      "cited_by_count": 2359,
+      "doi": "https://doi.org/10.1109/access.2021.3140175",
+      "abstract": "Unlike previous studies on the Metaverse based on Second Life, the current Metaverse is based on the social value of Generation Z that online and offline selves are not different. With the technological development of deep learning-based high-precision recognition models and natural generation models, Metaverse is being strengthened with various factors, from mobile-based always-on access to connectivity with reality using virtual currency. The integration of enhanced social activities and neural-net methods requires a new definition of Metaverse suitable for the present, different from the previous Metaverse. This paper divides the concepts and essential techniques necessary for realizing the Metaverse into three components (i.e., hardware, software, and contents) and three approaches (i.e., user interaction, implementation, and application) rather than marketing or hardware approach to conduct a comprehensive analysis. Furthermore, we describe essential methods based on three components and techniques to Metaverse\u2019s representative Ready Player One, Roblox, and Facebook research in the domain of films, games, and studies. Finally, we summarize the limitations and directions for implementing the immersive Metaverse as social influences, constraints, and open challenges."
+    },
+    {
+      "openalex_id": "https://openalex.org/W4281483047",
+      "query_topic": "nfl_player_props_forecasting",
+      "title": "Least-to-Most Prompting Enables Complex Reasoning in Large Language Models",
+      "year": 2022,
+      "cited_by_count": 2161,
+      "doi": "https://doi.org/10.48550/arxiv.2205.10625",
+      "abstract": "Chain-of-thought prompting has demonstrated remarkable performance on various natural language reasoning tasks. However, it tends to perform poorly on tasks which requires solving problems harder than the exemplars shown in the prompts. To overcome this challenge of easy-to-hard generalization, we propose a novel prompting strategy, least-to-most prompting. The key idea in this strategy is to break down a complex problem into a series of simpler subproblems and then solve them in sequence. Solving each subproblem is facilitated by the answers to previously solved subproblems. Our experimental results on tasks related to symbolic manipulation, compositional generalization, and math reasoning reveal that least-to-most prompting is capable of generalizing to more difficult problems than those seen in the prompts. A notable finding is that when the GPT-3 code-davinci-002 model is used with least-to-most prompting, it can solve the compositional generalization benchmark SCAN in any split (including length split) with an accuracy of at least 99% using just 14 exemplars, compared to only 16% accuracy with chain-of-thought prompting. This is particularly noteworthy because neural-symbolic models in the literature that specialize in solving SCAN are trained on the entire training set containing over 15,000 examples. We have included prompts for all the tasks in the Appendix."
+    },
+    {
+      "openalex_id": "https://openalex.org/W3211328827",
+      "query_topic": "closing_line_value_efficiency",
+      "title": "The 2021 report of the Lancet Countdown on health and climate change: code red for a healthy future",
+      "year": 2021,
+      "cited_by_count": 1971,
+      "doi": "https://doi.org/10.1016/s0140-6736(21)01787-6",
+      "abstract": ""
+    },
+    {
+      "openalex_id": "https://openalex.org/W2796290181",
+      "query_topic": "spatial_pitch_control_gnn",
+      "title": "DeepMimic: example-guided deep reinforcement learning of physics-based character skills",
+      "year": 2018,
+      "cited_by_count": 1825,
+      "doi": "https://doi.org/10.1145/3197517.3201311",
+      "abstract": "A longstanding goal in character animation is to combine data-driven specification of behavior with a system that can execute a similar behavior in a physical simulation, thus enabling realistic responses to perturbations and environmental variation. We show that well-known reinforcement learning (RL) methods can be adapted to learn robust control policies capable of imitating a broad range of example motion clips, while also learning complex recoveries, adapting to changes in morphology, and accomplishing user-specified goals. Our method handles keyframed motions, highly-dynamic actions such as motion-captured flips and spins, and retargeted motions. By combining a motion-imitation objective with a task objective, we can train characters that react intelligently in interactive settings, e.g., by walking in a desired direction or throwing a ball at a user-specified target. This approach thus combines the convenience and motion quality of using motion clips to define the desired style and appearance, with the flexibility and generality afforded by RL methods and physics-based animation. We further explore a number of methods for integrating multiple clips into the learning process to develop multi-skilled agents capable of performing a rich repertoire of diverse skills. We demonstrate results using multiple characters (human, Atlas robot, bipedal dinosaur, dragon) and a large variety of skills, including locomotion, acrobatics, and martial arts."
+    },
+    {
+      "openalex_id": "https://openalex.org/W3201426826",
+      "query_topic": "closing_line_value_efficiency",
+      "title": "Artificial Intelligence in Architectural Design",
+      "year": 2021,
+      "cited_by_count": 1639,
+      "doi": "https://doi.org/10.34010/injudes",
+      "abstract": "Artificial intelligence is one of the methods in elaborating design, especially on architectural design.This method has been adapted to many designs, such as building complex, massing models.This study aims to determine the influence of artificial intelligence in forming complex conceptual designs in architecture.We used a case study method by examining documents or journals related to research to conduct this research.The results show that more than 50% of artificial intelligence helps architects make conceptual designs.This is due to artificial intelligence's ability to analyze data and turn it into a draft plan.Then, it will be analyzed by the architect will so that they can make the final plan.However, there is still a bad influence that allows an architect to be replaced by automation.Therefore, that means artificial intelligence must be used with great responsibility."
+    },
+    {
+      "openalex_id": "https://openalex.org/W2996264288",
+      "query_topic": "closing_line_value_efficiency",
+      "title": "PEGASUS: Pre-training with Extracted Gap-sentences for Abstractive Summarization",
+      "year": 2019,
+      "cited_by_count": 1505,
+      "doi": "https://doi.org/10.48550/arxiv.1912.08777",
+      "abstract": "Recent work pre-training Transformers with self-supervised objectives on large text corpora has shown great success when fine-tuned on downstream NLP tasks including text summarization. However, pre-training objectives tailored for abstractive text summarization have not been explored. Furthermore there is a lack of systematic evaluation across diverse domains. In this work, we propose pre-training large Transformer-based encoder-decoder models on massive text corpora with a new self-supervised objective. In PEGASUS, important sentences are removed/masked from an input document and are generated together as one output sequence from the remaining sentences, similar to an extractive summary. We evaluated our best PEGASUS model on 12 downstream summarization tasks spanning news, science, stories, instructions, emails, patents, and legislative bills. Experiments demonstrate it achieves state-of-the-art performance on all 12 downstream datasets measured by ROUGE scores. Our model also shows surprising performance on low-resource summarization, surpassing previous state-of-the-art results on 6 datasets with only 1000 examples. Finally we validated our results using human evaluation and show that our model summaries achieve human performance on multiple datasets."
+    },
+    {
+      "openalex_id": "https://openalex.org/W4379470483",
+      "query_topic": "spatial_pitch_control_gnn",
+      "title": "A Review of the Role of Artificial Intelligence in Healthcare",
+      "year": 2023,
+      "cited_by_count": 1316,
+      "doi": "https://doi.org/10.3390/jpm13060951",
+      "abstract": "Artificial intelligence (AI) applications have transformed healthcare. This study is based on a general literature review uncovering the role of AI in healthcare and focuses on the following key aspects: (i) medical imaging and diagnostics, (ii) virtual patient care, (iii) medical research and drug discovery, (iv) patient engagement and compliance, (v) rehabilitation, and (vi) other administrative applications. The impact of AI is observed in detecting clinical conditions in medical imaging and diagnostic services, controlling the outbreak of coronavirus disease 2019 (COVID-19) with early diagnosis, providing virtual patient care using AI-powered tools, managing electronic health records, augmenting patient engagement and compliance with the treatment plan, reducing the administrative workload of healthcare professionals (HCPs), discovering new drugs and vaccines, spotting medical prescription errors, extensive data storage and analysis, and technology-assisted rehabilitation. Nevertheless, this science pitch meets several technical, ethical, and social challenges, including privacy, safety, the right to decide and try, costs, information and consent, access, and efficacy, while integrating AI into healthcare. The governance of AI applications is crucial for patient safety and accountability and for raising HCPs' belief in enhancing acceptance and boosting significant health consequences. Effective governance is a prerequisite to precisely address regulatory, ethical, and trust issues while advancing the acceptance and implementation of AI. Since COVID-19 hit the global health system, the concept of AI has created a revolution in healthcare, and such an uprising could be another step forward to meet future healthcare needs."
+    },
+    {
+      "openalex_id": "https://openalex.org/W4379985979",
+      "query_topic": "spatial_pitch_control_gnn",
+      "title": "Deep Learning-based Human Pose Estimation: A Survey",
+      "year": 2023,
+      "cited_by_count": 1141,
+      "doi": "https://doi.org/10.1145/3603618",
+      "abstract": "Human pose estimation aims to locate the human body parts and build human body representation (e.g., body skeleton) from input data such as images and videos. It has drawn increasing attention during the past decade and has been utilized in a wide range of applications including human-computer interaction, motion analysis, augmented reality, and virtual reality. Although the recently developed deep learning-based solutions have achieved high performance in human pose estimation, there still remain challenges due to insufficient training data, depth ambiguities, and occlusion. The goal of this survey article is to provide a comprehensive review of recent deep learning-based solutions for both 2D and 3D pose estimation via a systematic analysis and comparison of these solutions based on their input data and inference procedures. More than 260 research papers since 2014 are covered in this survey. Furthermore, 2D and 3D human pose estimation datasets and evaluation metrics are included. Quantitative performance comparisons of the reviewed methods on popular datasets are summarized and discussed. Finally, the challenges involved, applications, and future research directions are concluded. A regularly updated project page is provided: https://github.com/zczcwh/DL-HPE ."
+    }
+  ],
+  "hybrid_rrf_benchmark_queries": {
+    "NFL expected receiving yards air yards regression to the mean player props": [
+      {
+        "doc_id": "corpus:532f649015_2017_-_NFLWAR_A_reproducible_method_for_offensive_player_evaluation_in_football_.md",
+        "source_type": "corpus_extraction",
+        "title": "532f649015_2017_-_NFLWAR_A_reproducible_method_for_offensive_player_evaluation_in_football_",
+        "meta": "532f649015_2017_-_NFLWAR_A_reproducible_method_for_offensive_player_evaluation_in_football_.md",
+        "rrf_score": 0.03279
+      },
+      {
+        "doc_id": "book:analytic_methods_in_sports.pdf:p121-130",
+        "source_type": "raw_textbook_window",
+        "title": "analytic_methods_in_sports (pp. 121-130)",
+        "meta": "analytic_methods_in_sports.pdf#pages=121-130",
+        "rrf_score": 0.03083
+      },
+      {
+        "doc_id": "book:football_analytics_python_r.pdf:p331-340",
+        "source_type": "raw_textbook_window",
+        "title": "football_analytics_python_r (pp. 331-340)",
+        "meta": "football_analytics_python_r.pdf#pages=331-340",
+        "rrf_score": 0.03054
+      },
+      {
+        "doc_id": "book:football_analytics_python_r.pdf:p131-140",
+        "source_type": "raw_textbook_window",
+        "title": "football_analytics_python_r (pp. 131-140)",
+        "meta": "football_analytics_python_r.pdf#pages=131-140",
+        "rrf_score": 0.02901
+      }
+    ],
+    "favorite longshot bias power method vig removal Pinnacle closing line value": [
+      {
+        "doc_id": "kernel:BK-21",
+        "source_type": "gse_verified_kernel",
+        "title": "BK-21 Power/Shin Exact Favorite-Longshot Bias De-Vig & Profit-Bias Shading",
+        "meta": "KEPT",
+        "rrf_score": 0.03279
+      },
+      {
+        "doc_id": "corpus:b321e3a2a5_2025_-_A_predictive_metamodel_for_college_football_-_Coleman.md.md",
+        "source_type": "corpus_extraction",
+        "title": "b321e3a2a5_2025_-_A_predictive_metamodel_for_college_football_-_Coleman.md",
+        "meta": "b321e3a2a5_2025_-_A_predictive_metamodel_for_college_football_-_Coleman.md.md",
+        "rrf_score": 0.03126
+      },
+      {
+        "doc_id": "kernel:BK-05",
+        "source_type": "gse_verified_kernel",
+        "title": "BK-05 Taleb Fat-Tails Heavy-Tailed Student-t / Lognormal Prop Tail Pricer",
+        "meta": "KEPT",
+        "rrf_score": 0.01613
+      },
+      {
+        "doc_id": "corpus:41f65800cd_openalex_W7171556166.pdf.md",
+        "source_type": "corpus_extraction",
+        "title": "41f65800cd_openalex_W7171556166.pdf",
+        "meta": "41f65800cd_openalex_W7171556166.pdf.md",
+        "rrf_score": 0.01613
+      }
+    ],
+    "spatial pitch control receiver separation tracking graph neural network": [
+      {
+        "doc_id": "corpus:202b4c0ab7_undated_-_Decomposing_the_Immeasurable_Sport_A_deep_learning_expected_possession.md",
+        "source_type": "corpus_extraction",
+        "title": "202b4c0ab7_undated_-_Decomposing_the_Immeasurable_Sport_A_deep_learning_expected_possession",
+        "meta": "202b4c0ab7_undated_-_Decomposing_the_Immeasurable_Sport_A_deep_learning_expected_possession.md",
+        "rrf_score": 0.03252
+      },
+      {
+        "doc_id": "corpus:693ce31611_undated_-_HoopEval_Individual_Player_Action_Evaluation_via_Deep_Reinforcement_Le.md",
+        "source_type": "corpus_extraction",
+        "title": "693ce31611_undated_-_HoopEval_Individual_Player_Action_Evaluation_via_Deep_Reinforcement_Le",
+        "meta": "693ce31611_undated_-_HoopEval_Individual_Player_Action_Evaluation_via_Deep_Reinforcement_Le.md",
+        "rrf_score": 0.02783
+      },
+      {
+        "doc_id": "corpus:8b616d958b_Goldberg-2017-NeuralNetworkMethodsForNLP-PrimerDraft.pdf.md",
+        "source_type": "corpus_extraction",
+        "title": "8b616d958b_Goldberg-2017-NeuralNetworkMethodsForNLP-PrimerDraft.pdf",
+        "meta": "8b616d958b_Goldberg-2017-NeuralNetworkMethodsForNLP-PrimerDraft.pdf.md",
+        "rrf_score": 0.02762
+      },
+      {
+        "doc_id": "corpus:89b7519a1b_2026_-_Automated_Detection_of_Match_Phases_in_Football_from_Spatio-Temporal_Trac.md",
+        "source_type": "corpus_extraction",
+        "title": "89b7519a1b_2026_-_Automated_Detection_of_Match_Phases_in_Football_from_Spatio-Temporal_Trac",
+        "meta": "89b7519a1b_2026_-_Automated_Detection_of_Match_Phases_in_Football_from_Spatio-Temporal_Trac.md",
+        "rrf_score": 0.01639
+      }
+    ],
+    "calibration optimal ensemble stacking Brier score Kelly criterion sports betting": [
+      {
+        "doc_id": "kernel:BK-19",
+        "source_type": "gse_verified_kernel",
+        "title": "BK-19 Walsh & Joshi (2024 MLWA) Calibration-Optimal Ensemble Stacking + Project-Tree Sheaf Roster Audit",
+        "meta": "KEPT",
+        "rrf_score": 0.03279
+      },
+      {
+        "doc_id": "corpus:caafca9b40_grok-bot-read-manifest-2026-10-02.txt.md",
+        "source_type": "corpus_extraction",
+        "title": "caafca9b40_grok-bot-read-manifest-2026-10-02.txt",
+        "meta": "caafca9b40_grok-bot-read-manifest-2026-10-02.txt.md",
+        "rrf_score": 0.03226
+      },
+      {
+        "doc_id": "kernel:BK-18",
+        "source_type": "gse_verified_kernel",
+        "title": "BK-18 Exact Convex Scenario-Based Multi-Bet Kelly (Non-Mutually Exclusive Simultaneous Bets)",
+        "meta": "KEPT_UNIT_VERIFIED",
+        "rrf_score": 0.03102
+      },
+      {
+        "doc_id": "corpus:f1ba31a3f9_2023_Machine_learning_for_sports_betting_should_forecasting_models_be_optimised_.md",
+        "source_type": "corpus_extraction",
+        "title": "f1ba31a3f9_2023_Machine_learning_for_sports_betting_should_forecasting_models_be_optimised_",
+        "meta": "f1ba31a3f9_2023_Machine_learning_for_sports_betting_should_forecasting_models_be_optimised_.md",
+        "rrf_score": 0.03101
+      }
+    ],
+    "NFL referee officiating penalty bias over under totals spread": [
+      {
+        "doc_id": "corpus:429e602888_1710.06551.pdf.md",
+        "source_type": "corpus_extraction",
+        "title": "429e602888_1710.06551.pdf",
+        "meta": "429e602888_1710.06551.pdf.md",
+        "rrf_score": 0.01639
+      },
+      {
+        "doc_id": "kernel:BK-24",
+        "source_type": "gse_verified_kernel",
+        "title": "BK-24 Empirical-Bayes Causal Referee Crew Total & Home-ATS Bias Shrinkage",
+        "meta": "KEPT_DSPY_ATS_SURVIVOR",
+        "rrf_score": 0.01639
+      },
+      {
+        "doc_id": "corpus:b321e3a2a5_2025_-_A_predictive_metamodel_for_college_football_-_Coleman.md.md",
+        "source_type": "corpus_extraction",
+        "title": "b321e3a2a5_2025_-_A_predictive_metamodel_for_college_football_-_Coleman.md",
+        "meta": "b321e3a2a5_2025_-_A_predictive_metamodel_for_college_football_-_Coleman.md.md",
+        "rrf_score": 0.01613
+      },
+      {
+        "doc_id": "corpus:d807da3437_openalex_W7220887854.pdf.md",
+        "source_type": "corpus_extraction",
+        "title": "d807da3437_openalex_W7220887854.pdf",
+        "meta": "d807da3437_openalex_W7220887854.pdf.md",
+        "rrf_score": 0.01613
+      }
+    ]
+  },
+  "ocr_multimodal_router_catalog": {
+    "tier0_native_fast": {
+      "tools": [
+        "pypdf",
+        "pymupdf"
+      ],
+      "use_when": "Clean born-digital PDFs with >95% extractable text and low equation density.",
+      "cost_tier": "FREE_CPU_LOCAL",
+      "benchmark_target": "OmniDocBench native-text speed"
+    },
+    "tier1_structured_layout": {
+      "tools": [
+        "papermage",
+        "surya",
+        "paddleocr",
+        "pdf-extract-kit"
+      ],
+      "use_when": "Multi-column academic PDFs needing bounding-box layout, section trees, and table spans.",
+      "cost_tier": "FREE_CPU_OR_T4",
+      "benchmark_target": "OmniDocBench layout + reading-order"
+    },
+    "tier2_formula_latex_recovery": {
+      "tools": [
+        "mineru",
+        "unimernet"
+      ],
+      "use_when": "Quantitative textbooks/papers where equations are rasterized or broken into glyphs.",
+      "cost_tier": "CREDITED_GCP_CLOUD_RUN_GPU",
+      "benchmark_target": "UniMERNet / OmniDocBench CDM formula accuracy"
+    },
+    "tier3_vlm_frontier_ocr": {
+      "tools": [
+        "deepseek-ocr-2",
+        "olmocr",
+        "dots.ocr",
+        "glm-ocr",
+        "monkeyocr",
+        "ocrflux",
+        "chandra"
+      ],
+      "use_when": "Degraded scans, handwritten notes, complex merged financial/odds tables, or dense multi-script layouts.",
+      "cost_tier": "CREDITED_GCP_OR_NIM_REMOTE_ENDPOINT",
+      "benchmark_target": "OmniDocBench overall SOTA"
+    },
+    "tier4_visual_page_retrieval": {
+      "tools": [
+        "colpali",
+        "byaldi",
+        "vidore-benchmark"
+      ],
+      "use_when": "Playbook diagrams, spatial tracking heatmaps, and chart-heavy slides where text OCR loses spatial geometry.",
+      "cost_tier": "LANCEDB_MULTIVECTOR_INDEX",
+      "benchmark_target": "ViDoRe NDCG@5 visual document retrieval"
+    }
+  },
+  "ocr_router_smoke_decisions": {
+    "clean_textbook_pdf": {
+      "selected_tier": "tier0_native_fast",
+      "primary_tool": "pypdf",
+      "cost_tier": "FREE_CPU_LOCAL",
+      "available_tools": [
+        "pypdf",
+        "pymupdf"
+      ]
+    },
+    "equation_heavy_math_paper": {
+      "selected_tier": "tier2_formula_latex_recovery",
+      "primary_tool": "mineru + unimernet",
+      "cost_tier": "CREDITED_GCP_CLOUD_RUN_GPU",
+      "available_tools": [
+        "mineru",
+        "unimernet"
+      ]
+    },
+    "playbook_heatmap_slides": {
+      "selected_tier": "tier4_visual_page_retrieval",
+      "primary_tool": "colpali + byaldi",
+      "cost_tier": "LANCEDB_MULTIVECTOR_INDEX",
+      "available_tools": [
+        "colpali",
+        "byaldi",
+        "vidore-benchmark"
+      ]
+    },
+    "scanned_old_football_book": {
+      "selected_tier": "tier3_vlm_frontier_ocr",
+      "primary_tool": "deepseek-ocr-2 / olmocr / glm-ocr",
+      "cost_tier": "CREDITED_GCP_OR_NIM_REMOTE_ENDPOINT",
+      "available_tools": [
+        "deepseek-ocr-2",
+        "olmocr",
+        "dots.ocr",
+        "glm-ocr",
+        "monkeyocr",
+        "ocrflux",
+        "chandra"
+      ]
+    }
+  }
+}
