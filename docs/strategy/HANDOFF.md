@@ -3,6 +3,20 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24 (2026-11-24 CT -- Wave X: Deep Source Leverage Across 25 Research/RL/Autoresearch GitHub Repos + Additive 20,121-Doc LanceDB Mind)
+
+- **What changed**:
+  - Cloned & inspected core source code (never README-only) across all 25 submitted GitHub repositories (`alibaba/alpha`, `google-deepmind/acme`, `aipoch/medical-research-skills`, `facebookresearch/meta-agents-research-environments`, `google-deepmind/lab`, `jmiao24/Paper2Agent`, `qx-labs/agents-deep-research`, `NVIDIA-AI-Blueprints/deep-researcher-agent`, `microsoft/RD-Agent`, `dzhng/deep-research`, `alphaXiv/OpenResearch`, `Alibaba-NLP/DeepResearch`, `karpathy/autoresearch`, `liangdabiao/amazon-sorftime-research-MCP-skill`, `SkyworkAI/DeepResearchAgent`, `Orchestra-Research/AI-Research-SKILLs`, `InternScience/ResearchClawBench`, `NVIDIA-AI-Blueprints/biomedical-aiq-research-agent`, `stepfun-ai/gelab-zero`, `ByteDance-Seed/Agent-R`, `bytedance/pasa`, `rohunvora/x-research-skill`, `google-research/paper-orchestra`, `darkzOGx/youtube-automation-agent`, `langchain-ai/rag-research-agent-template`), strictly quarantining GPL-2.0 `google-deepmind/lab` (`production_allowed=false, learn_and_reason_only=true`).
+  - Built 10 clean-room RL/MCTS/DAG/autoresearch kernels in `intelligence/features/wave_x_deep_research_rl_and_eval_kernels.py` (Acme CQL logsumexp OOD penalty & QR-DQN quantile-Huber loss & PER IS weights, Agent-R unvisited-first PUCT MCTS, PaSa action-penalized crawler efficiency reward, Karpathy autoresearch keep/discard/crash simplicity gate, Alibaba Alpha PERT critical-path DAG scheduler, RD-Agent CoSTEER knowledge partition, ParallelMuse+gelab-zero `<think>` stripping & anti-hedging consensus voter, breadth-depth recursion scheduler).
+  - Built 8 evaluation/preflight/MCP harnesses in `intelligence/eval/wave_x_research_harness_and_preflight.py` (aipoch AI artifact blocker scanner, Paper-Orchestra P0/P1 citation F1, Orchestra-Research GRPO numeric+XML verifiable reward, Paper2Agent MCP acceptance validator, NVIDIA deterministic trace check DSL, alphaXiv `::orx::` identifier validator, Sorftime SSE/mojibake recovery, rohunvora X API v2 rate-limited query planner).
+  - Executed `scripts/ops/run_wave_x_25_repos_deep_leverage.py`: registered `EQ-WX-001`..`EQ-WX-007` (`total_equations=10,035`, synchronized `matrix_sha256`), rebuilt additive LanceDB Mind (`20,121` docs), and logged catalogs/audits under `data/engine/`, `data/eval/`, `data/mind_staging/`, and `docs/engine/research/2026-11-23/`.
+- **What was proven**:
+  - `test_wave_x_25_repos_deep_leverage.py` + Waves R-W + Gates + Guardrails (`trust-gate.mjs`, `lint-rules.js`, `connected-workflow-dossier-guard.py`, `dspy-gse`, `semgrep`) all verified passing cleanly with pure 7-bit ASCII and zero user-path leaks.
+- **What was not**:
+  - Shallow repo clones under `data/nflverse/pbp/repos_wave_x/` remain untracked and gitignored locally.
+- **Next role must do**:
+  - Keep `google-deepmind/lab` (`GPL-2.0`) clean-room concept-only and preserve `matrix_sha256` synchronization across additive matrix edits. ---
+
 ## 2026-11-24 (2026-11-23 CT -- Waves R-W: Deep Repo Kernels, Engine v2, Google Drive Sweep, 26 Kaggle Sets, OSF 9szk6 & 96 Drive Links / 558 Vault Titles)
 
 - **What changed**:

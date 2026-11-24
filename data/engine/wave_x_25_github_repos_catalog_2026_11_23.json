@@ -1,0 +1,414 @@
+{
+  "wave": "Wave_X",
+  "date": "2026-11-23",
+  "repo_count": 25,
+  "cloned_count": 25,
+  "gpl_quarantined_count": 1,
+  "total_equations_in_matrix": 10035,
+  "matrix_sha256": "2ad94d4de2a11b8ec0b141721e4b7bda2cffc2efd46ca1fb11cd96e03b1ee729",
+  "repos": [
+    {
+      "slug": "alibaba/alpha",
+      "url": "https://github.com/alibaba/alpha",
+      "stars": 1947,
+      "file_count": 89,
+      "clone_rc": 0,
+      "license_api": "NOASSERTION",
+      "license_verified": "Apache-2.0",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "README.md",
+        "alpha/proguard-rules.pro"
+      ],
+      "extracted_improvement": "PERT DAG parallel task scheduling with after(deps) critical-path wave decomposition -> schedule_pert_task_dag",
+      "wired_module": "intelligence/features/wave_x_deep_research_rl_and_eval_kernels.py"
+    },
+    {
+      "slug": "google-deepmind/acme",
+      "url": "https://github.com/google-deepmind/acme",
+      "stars": 4090,
+      "file_count": 574,
+      "clone_rc": 0,
+      "license_api": "Apache-2.0",
+      "license_verified": "Apache-2.0",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "acme/agents/jax/cql/learning.py",
+        "acme/agents/jax/dqn/losses.py"
+      ],
+      "extracted_improvement": "CQL logsumexp OOD penalty (grad_clip=40) + QR-DQN 51-atom quantile Huber Bellman loss + PrioritizedDoubleQLearning IS weights",
+      "wired_module": "intelligence/features/wave_x_deep_research_rl_and_eval_kernels.py"
+    },
+    {
+      "slug": "aipoch/medical-research-skills",
+      "url": "https://github.com/aipoch/medical-research-skills",
+      "stars": 2084,
+      "file_count": 19729,
+      "clone_rc": 0,
+      "license_api": "MIT",
+      "license_verified": "MIT",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "awesome-med-research-skills/Academic Writing/arxiv-preflight/scripts/scan_ai_artifacts.py"
+      ],
+      "extracted_improvement": "LLM meta-comment, prompt-residue, and placeholder blocker scanner -> scan_ai_artifact_residue",
+      "wired_module": "intelligence/eval/wave_x_research_harness_and_preflight.py"
+    },
+    {
+      "slug": "facebookresearch/meta-agents-research-environments",
+      "url": "https://github.com/facebookresearch/meta-agents-research-environments",
+      "stars": 582,
+      "file_count": 851,
+      "clone_rc": 0,
+      "license_api": "MIT",
+      "license_verified": "MIT",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "are/simulation/benchmark/scenario_executor.py"
+      ],
+      "extracted_improvement": "N-run scenario multiplication with isolated deep copies and offline oracle event verification pattern",
+      "wired_module": "intelligence/eval/wave_x_research_harness_and_preflight.py"
+    },
+    {
+      "slug": "google-deepmind/lab",
+      "url": "https://github.com/google-deepmind/lab",
+      "stars": 7395,
+      "file_count": 2602,
+      "clone_rc": 0,
+      "license_api": "NOASSERTION",
+      "license_verified": "GPL-2.0",
+      "production_allowed": false,
+      "learn_and_reason_only": true,
+      "core_files_inspected": [
+        "game_scripts/common/game_rewards.lua"
+      ],
+      "extracted_improvement": "Reason-decomposed sparse event reward flags (clean-room concept only, GPL-2.0 strictly quarantined)",
+      "wired_module": "QUARANTINED_GPL2_CONCEPT_ONLY"
+    },
+    {
+      "slug": "jmiao24/Paper2Agent",
+      "url": "https://github.com/jmiao24/Paper2Agent",
+      "stars": 4091,
+      "file_count": 76,
+      "clone_rc": 0,
+      "license_api": "MIT",
+      "license_verified": "MIT",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "skills/paper2agent/paper2mcp/scripts/verify_mcp_server.py"
+      ],
+      "extracted_improvement": "Deterministic MCP tool acceptance validator (unique names, subset matching, disjoint error/success checks, full tool coverage) -> validate_mcp_acceptance_cases",
+      "wired_module": "intelligence/eval/wave_x_research_harness_and_preflight.py"
+    },
+    {
+      "slug": "qx-labs/agents-deep-research",
+      "url": "https://github.com/qx-labs/agents-deep-research",
+      "stars": 799,
+      "file_count": 49,
+      "clone_rc": 0,
+      "license_api": "Apache-2.0",
+      "license_verified": "Apache-2.0",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "deep_researcher/iterative_research.py"
+      ],
+      "extracted_improvement": "KnowledgeGapAgent + IterationData (<thought>/<task>/<action>/<findings>) structured research state loop",
+      "wired_module": "intelligence/features/wave_x_deep_research_rl_and_eval_kernels.py"
+    },
+    {
+      "slug": "NVIDIA-AI-Blueprints/deep-researcher-agent",
+      "url": "https://github.com/NVIDIA-AI-Blueprints/deep-researcher-agent",
+      "stars": 938,
+      "file_count": 1103,
+      "clone_rc": 0,
+      "license_api": "Apache-2.0",
+      "license_verified": "Apache-2.0",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        ".github/skill-eval/verifiers/deep_researcher_checks.py"
+      ],
+      "extracted_improvement": "Deterministic check DSL (trajectory_contains / trajectory_not_contains / json_command) -> evaluate_deterministic_trace_checks",
+      "wired_module": "intelligence/eval/wave_x_research_harness_and_preflight.py"
+    },
+    {
+      "slug": "microsoft/RD-Agent",
+      "url": "https://github.com/microsoft/RD-Agent",
+      "stars": 15473,
+      "file_count": 920,
+      "clone_rc": 0,
+      "license_api": "MIT",
+      "license_verified": "MIT",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "rdagent/app/qlib_rd_loop/factor.py",
+        "rdagent/components/coder/CoSTEER/evolving_strategy.py"
+      ],
+      "extracted_improvement": "CoSTEER multi-trace knowledge reuse + improve_mode failed-task queue scheduler -> schedule_costeer_evolution_tasks",
+      "wired_module": "intelligence/features/wave_x_deep_research_rl_and_eval_kernels.py"
+    },
+    {
+      "slug": "dzhng/deep-research",
+      "url": "https://github.com/dzhng/deep-research",
+      "stars": 19923,
+      "file_count": 21,
+      "clone_rc": 0,
+      "license_api": "MIT",
+      "license_verified": "MIT",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "src/deep-research.ts"
+      ],
+      "extracted_improvement": "Recursive breadth/depth query planner halving breadth per depth hop -> compute_breadth_depth_research_budget",
+      "wired_module": "intelligence/features/wave_x_deep_research_rl_and_eval_kernels.py"
+    },
+    {
+      "slug": "alphaXiv/OpenResearch",
+      "url": "https://github.com/alphaXiv/OpenResearch",
+      "stars": 8498,
+      "file_count": 1272,
+      "clone_rc": 0,
+      "license_api": "MIT",
+      "license_verified": "MIT",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "agent-skills/orx-compute/assets/orx_run.py"
+      ],
+      "extracted_improvement": "::orx:: identifier/stage telemetry contract & boolean-to-0/1 enforcement -> validate_orx_plan_and_metrics",
+      "wired_module": "intelligence/eval/wave_x_research_harness_and_preflight.py"
+    },
+    {
+      "slug": "Alibaba-NLP/DeepResearch",
+      "url": "https://github.com/Alibaba-NLP/DeepResearch",
+      "stars": 20169,
+      "file_count": 346,
+      "clone_rc": 0,
+      "license_api": "Apache-2.0",
+      "license_verified": "Apache-2.0",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "WebAgent/ParallelMuse/compressed_reasoning_aggregation.py"
+      ],
+      "extracted_improvement": "ParallelMuse <think> stripping, 3-part trajectory distillation & anti-hedging consensus voter -> compress_and_vote_reasoning_trajectories",
+      "wired_module": "intelligence/features/wave_x_deep_research_rl_and_eval_kernels.py"
+    },
+    {
+      "slug": "karpathy/autoresearch",
+      "url": "https://github.com/karpathy/autoresearch",
+      "stars": 100515,
+      "file_count": 10,
+      "clone_rc": 0,
+      "license_api": "NOASSERTION",
+      "license_verified": "MIT",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "program.md"
+      ],
+      "extracted_improvement": "Fixed-budget keep/discard/crash simplicity arbiter & results.tsv contract -> evaluate_autoresearch_experiment_step",
+      "wired_module": "intelligence/features/wave_x_deep_research_rl_and_eval_kernels.py"
+    },
+    {
+      "slug": "liangdabiao/amazon-sorftime-research-MCP-skill",
+      "url": "https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill",
+      "stars": 1170,
+      "file_count": 445,
+      "clone_rc": 0,
+      "license_api": "NOASSERTION",
+      "license_verified": "MIT",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "SKILLS/skills/category-selection/scripts/parse_sorftime_sse.py"
+      ],
+      "extracted_improvement": "SSE data: extraction + unicode-escape & Latin-1->UTF-8 mojibake recovery -> decode_sse_or_mojibake_payload",
+      "wired_module": "intelligence/eval/wave_x_research_harness_and_preflight.py"
+    },
+    {
+      "slug": "SkyworkAI/DeepResearchAgent",
+      "url": "https://github.com/SkyworkAI/DeepResearchAgent",
+      "stars": 3573,
+      "file_count": 841,
+      "clone_rc": 0,
+      "license_api": "MIT",
+      "license_verified": "MIT",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "configs/agents/trading_strategy.py"
+      ],
+      "extracted_improvement": "Bounded agentic step/review budgets (max_steps=8, review_steps=5) & debate manager decomposition",
+      "wired_module": "intelligence/features/wave_x_deep_research_rl_and_eval_kernels.py"
+    },
+    {
+      "slug": "Orchestra-Research/AI-Research-SKILLs",
+      "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+      "stars": 14784,
+      "file_count": 529,
+      "clone_rc": 0,
+      "license_api": "MIT",
+      "license_verified": "MIT",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "06-post-training/grpo-rl-training/examples/reward_functions_library.py"
+      ],
+      "extracted_improvement": "Multi-objective GRPO verifiable reward shaping (2.0 numeric tolerance + 0.5 XML reasoning tag) -> score_verifiable_grpo_completion",
+      "wired_module": "intelligence/eval/wave_x_research_harness_and_preflight.py"
+    },
+    {
+      "slug": "InternScience/ResearchClawBench",
+      "url": "https://github.com/InternScience/ResearchClawBench",
+      "stars": 282,
+      "file_count": 8330,
+      "clone_rc": 0,
+      "license_api": "MIT",
+      "license_verified": "MIT",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "evaluation/score.py"
+      ],
+      "extracted_improvement": "Dual-mode Objective/Subjective 0-100 rubric (50 = paper parity) penalizing hallucinated metrics",
+      "wired_module": "intelligence/eval/wave_x_research_harness_and_preflight.py"
+    },
+    {
+      "slug": "NVIDIA-AI-Blueprints/biomedical-aiq-research-agent",
+      "url": "https://github.com/NVIDIA-AI-Blueprints/biomedical-aiq-research-agent",
+      "stars": 146,
+      "file_count": 95,
+      "clone_rc": 0,
+      "license_api": "Apache-2.0",
+      "license_verified": "Apache-2.0",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "aira/src/aiq_aira/report_gen_utils.py"
+      ],
+      "extracted_improvement": "Timeout-safe streaming summarizer with incremental report_extender and <think> stripping",
+      "wired_module": "intelligence/features/wave_x_deep_research_rl_and_eval_kernels.py"
+    },
+    {
+      "slug": "stepfun-ai/gelab-zero",
+      "url": "https://github.com/stepfun-ai/gelab-zero",
+      "stars": 2296,
+      "file_count": 81,
+      "clone_rc": 0,
+      "license_api": "MIT",
+      "license_verified": "MIT",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "copilot_agent_server/local_state_compress_server.py"
+      ],
+      "extracted_improvement": "Periodic interval rolling state compression + order-preserving dedup (_dedup_preserve_order)",
+      "wired_module": "intelligence/features/wave_x_deep_research_rl_and_eval_kernels.py"
+    },
+    {
+      "slug": "ByteDance-Seed/Agent-R",
+      "url": "https://github.com/ByteDance-Seed/Agent-R",
+      "stars": 175,
+      "file_count": 22,
+      "clone_rc": 0,
+      "license_api": "Apache-2.0",
+      "license_verified": "Apache-2.0",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "mcts_utils/mcts_raw.py"
+      ],
+      "extracted_improvement": "PUCT unvisited-first MCTS tree search & terminal propagation -> select_mcts_puct_child",
+      "wired_module": "intelligence/features/wave_x_deep_research_rl_and_eval_kernels.py"
+    },
+    {
+      "slug": "bytedance/pasa",
+      "url": "https://github.com/bytedance/pasa",
+      "stars": 1676,
+      "file_count": 17,
+      "clone_rc": 0,
+      "license_api": "Apache-2.0",
+      "license_verified": "Apache-2.0",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "metrics.py"
+      ],
+      "extracted_improvement": "Action-penalized crawler efficiency reward (+1.0 relevant > 0.5 - 0.1/action) -> compute_crawler_efficiency_reward",
+      "wired_module": "intelligence/features/wave_x_deep_research_rl_and_eval_kernels.py"
+    },
+    {
+      "slug": "rohunvora/x-research-skill",
+      "url": "https://github.com/rohunvora/x-research-skill",
+      "stars": 1250,
+      "file_count": 12,
+      "clone_rc": 0,
+      "license_api": "NOASSERTION",
+      "license_verified": "NOASSERTION",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "lib/api.ts"
+      ],
+      "extracted_improvement": "X API v2 350ms rate-governed beat/injury search query planner (<450 req/15m) -> plan_rate_limited_x_queries",
+      "wired_module": "intelligence/eval/wave_x_research_harness_and_preflight.py"
+    },
+    {
+      "slug": "google-research/paper-orchestra",
+      "url": "https://github.com/google-research/paper-orchestra",
+      "stars": 6199,
+      "file_count": 56,
+      "clone_rc": 0,
+      "license_api": "Apache-2.0",
+      "license_verified": "Apache-2.0",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "autoraters/citation_f1.py"
+      ],
+      "extracted_improvement": "P0 must-have vs P1 supplemental citation F1 evaluator -> compute_p0_p1_citation_f1",
+      "wired_module": "intelligence/eval/wave_x_research_harness_and_preflight.py"
+    },
+    {
+      "slug": "darkzOGx/youtube-automation-agent",
+      "url": "https://github.com/darkzOGx/youtube-automation-agent",
+      "stars": 5350,
+      "file_count": 76,
+      "clone_rc": 0,
+      "license_api": "MIT",
+      "license_verified": "MIT",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "agents/analytics-optimization-agent.js"
+      ],
+      "extracted_improvement": "Strict provenance isolation so missing sub-telemetry never marks real analytics as simulated + Google API failure taxonomy",
+      "wired_module": "intelligence/eval/wave_x_research_harness_and_preflight.py"
+    },
+    {
+      "slug": "langchain-ai/rag-research-agent-template",
+      "url": "https://github.com/langchain-ai/rag-research-agent-template",
+      "stars": 313,
+      "file_count": 34,
+      "clone_rc": 0,
+      "license_api": "MIT",
+      "license_verified": "MIT",
+      "production_allowed": true,
+      "learn_and_reason_only": false,
+      "core_files_inspected": [
+        "src/retrieval_graph/researcher_graph/graph.py"
+      ],
+      "extracted_improvement": "LangGraph parallel map-reduce retrieval via Send fan-out on multi-query states",
+      "wired_module": "intelligence/features/wave_x_deep_research_rl_and_eval_kernels.py"
+    }
+  ]
+}

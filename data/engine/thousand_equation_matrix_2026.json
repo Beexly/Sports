@@ -1,7 +1,7 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
   "generated_at_utc": "2026-11-23T23:51:35Z",
-  "total_equations": 10028,
+  "total_equations": 10035,
   "citable_verified_count": 2432,
   "computed_count": 5359,
   "inference_quarantined_count": 2172,
@@ -152256,7 +152256,70 @@
       "formula": "Mem_GPU = (2P/shard_W + 2P/shard_G + 12P/shard_O + B*S*L_pp*2H*c_act/TP) / 1024^3",
       "source": "HF_ULTRASCALE_PLAYBOOK.pdf + Fleuret Little Book of Deep Learning",
       "production_allowed": true
+    },
+    {
+      "id": "EQ-WX-001",
+      "family": "F_WX_Acme_CQL_Distributional_RL",
+      "family_name": "DeepMind Acme Conservative Q-Learning & Quantile-Huber Bellman",
+      "name": "CQL LogSumExp OOD Penalty & 51-Atom Asymmetric Quantile Huber Loss",
+      "formula": "L_CQL = alpha*(T*logsumexp(Q/T) - Q(s,a_beh)); L_QR = sum_ij |tau_i - I(u<0)| * Huber_k(theta_j' - theta_i)",
+      "source": "google-deepmind/acme (cql/learning.py, dqn/losses.py)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WX-002",
+      "family": "F_WX_AgentR_MCTS_PUCT",
+      "family_name": "ByteDance Agent-R Unvisited-First PUCT MCTS Revision",
+      "name": "UCB1/PUCT Tree Policy for Trajectory Self-Revision",
+      "formula": "PUCT(c) = V(c)/N(c) + coef*sqrt(ln(N_parent)/N(c)); expand unvisited non-terminal first",
+      "source": "ByteDance-Seed/Agent-R (mcts_utils/mcts_raw.py)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WX-003",
+      "family": "F_WX_PaSa_Crawler_Reward",
+      "family_name": "ByteDance PaSa Action-Penalized Research Crawler Efficiency",
+      "name": "Margin-Costed Paper/Evidence Retrieval Reward & F1",
+      "formula": "R_crawl = sum_{i in C} (-0.1 + 1.0 * I(select_score(i) > 0.5))",
+      "source": "bytedance/pasa (metrics.py) + dzhng/deep-research",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WX-004",
+      "family": "F_WX_Karpathy_Autoresearch_Gate",
+      "family_name": "Karpathy Autoresearch Simplicity-Gated Fixed-Budget Arbiter",
+      "name": "Delta-Metric vs Delta-LOC Keep/Discard/Crash Decision Law",
+      "formula": "keep = (delta_metric > 0 and (delta_loc <= 0 or delta_metric >= max(5e-5*delta_loc, tau))) or (|delta|<=1e-4 and delta_loc<0)",
+      "source": "karpathy/autoresearch (program.md) + alphaXiv/OpenResearch (orx_run.py)",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WX-005",
+      "family": "F_WX_Alibaba_Alpha_PERT_DAG",
+      "family_name": "Alibaba Alpha PERT Critical-Path Parallel Wave Scheduler",
+      "name": "Topological Wave Partition & Parallel Speedup Ratio",
+      "formula": "ES(v) = max_{u in pred(v)} EF(u); Speedup = sum(d_v) / max_v EF(v)",
+      "source": "alibaba/alpha + microsoft/RD-Agent CoSTEER",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WX-006",
+      "family": "F_WX_PaperOrchestra_Citation_GRPO",
+      "family_name": "Paper-Orchestra P0/P1 Citation F1 & Orchestra GRPO Verifiable Reward",
+      "name": "Core P0 Recall, All-Ref F1, and Format+Tolerance RL Reward",
+      "formula": "R_total = 0.5*I(xml_format) + 2.0*I(|y_hat-y|/max(|y|,1e-8) <= tol)",
+      "source": "google-research/paper-orchestra + Orchestra-Research/AI-Research-SKILLs",
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WX-007",
+      "family": "F_WX_Preflight_Trace_Eval",
+      "family_name": "AIPoch Artifact Preflight, ParallelMuse Vote & NVIDIA Trace DSL",
+      "name": "LLM Meta-Comment Scan & Anti-Hedging Weighted Trajectory Consensus",
+      "formula": "Vote(a) = sum_{c: ans(c)==a and not hedged(c)} conf(c)",
+      "source": "aipoch/medical-research-skills + Alibaba-NLP/DeepResearch + NVIDIA-AI-Blueprints/deep-researcher-agent",
+      "production_allowed": true
     }
   ],
-  "matrix_sha256": "059da7eba626fdacfe15998d5ea091ed4c2b470eb588c5ccfac939c3783fd159"
+  "matrix_sha256": "2ad94d4de2a11b8ec0b141721e4b7bda2cffc2efd46ca1fb11cd96e03b1ee729"
 }
