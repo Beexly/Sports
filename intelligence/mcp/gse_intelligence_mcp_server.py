@@ -56,6 +56,12 @@ from intelligence.kernels.role_transition_and_conformal_kernels_v7 import (
     bk34_score_10_game_catalysts,
     bk35_com_poisson_over_prob,
 )
+from intelligence.kernels.venn_abers_goto_and_eyifootball_v12 import (
+    bk51_american_to_implied,
+    bk51_goto_conversion_devig,
+    bk51_pickem_flex_ev,
+    bk52_eyi_football_physics_composite,
+)
 from intelligence.ops.mlops_drift_lineage_memory_hub import EpisodicBettingMemory
 from intelligence.ops.official_llm_channel_router import (
     OfficialFreeLLMChannelRouter,
@@ -263,6 +269,38 @@ class GSEIntelligenceMCPServer:
                 },
             },
             {
+                "name": "evaluate_bk51_goto_and_pickem_ev",
+                "description": "Remove favorite-longshot vig via BK-51 goto_conversion and compute exact PrizePicks/Underdog 5-Flex/6-Flex/Power Pick'em EV.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "over_odds": {"type": "number", "default": -115},
+                        "under_odds": {"type": "number", "default": -115},
+                        "true_leg_prob": {"type": "number"},
+                        "payout_mode": {"type": "string", "default": "prizepicks_5flex"},
+                    },
+                    "required": ["true_leg_prob"],
+                },
+            },
+            {
+                "name": "evaluate_bk52_eyi_football_physics",
+                "description": "Compute BK-52 EYI football physics composite (Under-Center vs Shotgun EPA gap, Cardio Index buy-low, 1D/RR, ARBY, CPOE-vs-EPA).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "under_center_epa": {"type": "number", "default": 0.0},
+                        "shotgun_epa": {"type": "number", "default": 0.0},
+                        "route_participation_pct": {"type": "number", "default": 0.70},
+                        "tprr": {"type": "number", "default": 0.20},
+                        "first_downs_per_route_run": {"type": "number", "default": 0.085},
+                        "ol_ybc_per_att": {"type": "number", "default": 2.05},
+                        "rb_yac_per_att": {"type": "number", "default": 2.45},
+                        "qb_cpoe": {"type": "number", "default": 0.0},
+                        "qb_epa_per_db": {"type": "number", "default": 0.0},
+                    },
+                },
+            },
+            {
                 "name": "critique_with_mem0_memory",
                 "description": "Audit a prop candidate against Mem0/Letta episodic betting lessons (MEM-01..MEM-09).",
                 "inputSchema": {
@@ -422,6 +460,14 @@ class GSEIntelligenceMCPServer:
                     n_wr1_targets=int(arguments.get("n_wr1_targets", 40)),
                 )
             res = {"qb_volatility": qb_vol, "wr1_split_defense": wr1_split}
+        elif name == "evaluate_bk51_goto_and_pickem_ev":
+            over_o = float(arguments.get("over_odds", -115.0))
+            under_o = float(arguments.get("under_odds", -115.0))
+            devig = bk51_goto_conversion_devig([bk51_american_to_implied(over_o), bk51_american_to_implied(under_o)])
+            ev = bk51_pickem_flex_ev(float(arguments["true_leg_prob"]), str(arguments.get("payout_mode", "prizepicks_5flex")))
+            res = {"goto_devig": devig, "pickem_ev": ev}
+        elif name == "evaluate_bk52_eyi_football_physics":
+            res = bk52_eyi_football_physics_composite(**arguments)
         elif name == "critique_with_mem0_memory":
             res = self.memory.critique_prop_candidate(dict(arguments.get("candidate", {})))
         elif name == "check_llm_router_health":

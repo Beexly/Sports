@@ -1,0 +1,298 @@
+{
+  "schema": "gse.game_confluence_v6_80pct_sniper.v1",
+  "elapsed_sec": 230.9,
+  "zero_book_shrinkage": true,
+  "new_wired_kernels": [
+    "BK-41_L4_QBR",
+    "BK-49_OSF_StudentT_EPA",
+    "BK-49_OSF_RandomSlope_HFA",
+    "BK-50_VennABERS",
+    "BK-51_goto_conversion"
+  ],
+  "seasons_evaluated": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "total_matrix_games": 2789,
+  "ats": {
+    "market": "ats",
+    "total_oos_games": 1726,
+    "brier_raw_zero_shrink": 0.25202,
+    "brier_venn_abers": 0.26044,
+    "tiers": {
+      "all_games_zero_shrink": {
+        "n": 1726,
+        "wins": 884,
+        "losses": 842,
+        "accuracy_pct": 51.22,
+        "pass_rate_pct": 0.0,
+        "pnl_u": -38.36,
+        "roi_pct": -2.22
+      },
+      "unanimous_cat5": {
+        "n": 710,
+        "wins": 375,
+        "losses": 335,
+        "accuracy_pct": 52.82,
+        "pass_rate_pct": 58.86,
+        "pnl_u": 5.91,
+        "roi_pct": 0.83
+      },
+      "unanimous_cat6": {
+        "n": 377,
+        "wins": 205,
+        "losses": 172,
+        "accuracy_pct": 54.38,
+        "pass_rate_pct": 78.16,
+        "pnl_u": 14.37,
+        "roi_pct": 3.81
+      },
+      "unanimous_cat7_sniper": {
+        "n": 133,
+        "wins": 72,
+        "losses": 61,
+        "accuracy_pct": 54.14,
+        "pass_rate_pct": 92.29,
+        "pnl_u": 4.46,
+        "roi_pct": 3.35
+      },
+      "unanimous_cat8_ultra": {
+        "n": 30,
+        "wins": 14,
+        "losses": 16,
+        "accuracy_pct": 46.67,
+        "pass_rate_pct": 98.26,
+        "pnl_u": -3.27,
+        "roi_pct": -10.91
+      },
+      "recent_2024_2026_cat6": {
+        "n": 145,
+        "wins": 80,
+        "losses": 65,
+        "accuracy_pct": 55.17,
+        "pass_rate_pct": 78.77,
+        "pnl_u": 7.73,
+        "roi_pct": 5.33
+      },
+      "venn_abers_high_conf_sniper": {
+        "n": 135,
+        "wins": 66,
+        "losses": 69,
+        "accuracy_pct": 48.89,
+        "pass_rate_pct": 92.18,
+        "pnl_u": -9.0,
+        "roi_pct": -6.67
+      },
+      "venn_abers_elite_ultra": {
+        "n": 27,
+        "wins": 12,
+        "losses": 15,
+        "accuracy_pct": 44.44,
+        "pass_rate_pct": 98.44,
+        "pnl_u": -4.09,
+        "roi_pct": -15.15
+      }
+    }
+  },
+  "totals": {
+    "market": "total",
+    "total_oos_games": 1749,
+    "brier_raw_zero_shrink": 0.25096,
+    "brier_venn_abers": 0.2571,
+    "tiers": {
+      "all_games_zero_shrink": {
+        "n": 1749,
+        "wins": 884,
+        "losses": 865,
+        "accuracy_pct": 50.54,
+        "pass_rate_pct": 0.0,
+        "pnl_u": -61.36,
+        "roi_pct": -3.51
+      },
+      "unanimous_cat5": {
+        "n": 649,
+        "wins": 330,
+        "losses": 319,
+        "accuracy_pct": 50.85,
+        "pass_rate_pct": 62.89,
+        "pnl_u": -19.0,
+        "roi_pct": -2.93
+      },
+      "unanimous_cat6": {
+        "n": 406,
+        "wins": 205,
+        "losses": 201,
+        "accuracy_pct": 50.49,
+        "pass_rate_pct": 76.79,
+        "pnl_u": -14.63,
+        "roi_pct": -3.6
+      },
+      "unanimous_cat7_sniper": {
+        "n": 171,
+        "wins": 94,
+        "losses": 77,
+        "accuracy_pct": 54.97,
+        "pass_rate_pct": 90.22,
+        "pnl_u": 8.46,
+        "roi_pct": 4.94
+      },
+      "unanimous_cat8_ultra": {
+        "n": 45,
+        "wins": 29,
+        "losses": 16,
+        "accuracy_pct": 64.44,
+        "pass_rate_pct": 97.43,
+        "pnl_u": 10.36,
+        "roi_pct": 23.03
+      },
+      "recent_2024_2026_cat6": {
+        "n": 147,
+        "wins": 67,
+        "losses": 80,
+        "accuracy_pct": 45.58,
+        "pass_rate_pct": 78.73,
+        "pnl_u": -19.09,
+        "roi_pct": -12.99
+      },
+      "venn_abers_high_conf_sniper": {
+        "n": 142,
+        "wins": 74,
+        "losses": 68,
+        "accuracy_pct": 52.11,
+        "pass_rate_pct": 91.88,
+        "pnl_u": -0.73,
+        "roi_pct": -0.51
+      },
+      "venn_abers_elite_ultra": {
+        "n": 22,
+        "wins": 15,
+        "losses": 7,
+        "accuracy_pct": 68.18,
+        "pass_rate_pct": 98.74,
+        "pnl_u": 6.64,
+        "roi_pct": 30.17
+      }
+    }
+  },
+  "moneyline_pure_fundamental": {
+    "market": "ml",
+    "total_oos_games": 1759,
+    "brier_raw_zero_shrink": 0.2224,
+    "brier_venn_abers": 0.22877,
+    "tiers": {
+      "all_games_zero_shrink": {
+        "n": 1759,
+        "wins": 1126,
+        "losses": 633,
+        "accuracy_pct": 64.01,
+        "pass_rate_pct": 0.0,
+        "pnl_u": -55.95,
+        "roi_pct": -3.18
+      },
+      "unanimous_cat5": {
+        "n": 332,
+        "wins": 171,
+        "losses": 161,
+        "accuracy_pct": 51.51,
+        "pass_rate_pct": 81.13,
+        "pnl_u": -9.11,
+        "roi_pct": -2.74
+      },
+      "unanimous_cat6": {
+        "n": 177,
+        "wins": 94,
+        "losses": 83,
+        "accuracy_pct": 53.11,
+        "pass_rate_pct": 89.94,
+        "pnl_u": -6.94,
+        "roi_pct": -3.92
+      },
+      "unanimous_cat7_sniper": {
+        "n": 76,
+        "wins": 40,
+        "losses": 36,
+        "accuracy_pct": 52.63,
+        "pass_rate_pct": 95.68,
+        "pnl_u": -5.86,
+        "roi_pct": -7.71
+      },
+      "unanimous_cat8_ultra": {
+        "n": 20,
+        "wins": 12,
+        "losses": 8,
+        "accuracy_pct": 60.0,
+        "pass_rate_pct": 98.86,
+        "pnl_u": -0.53,
+        "roi_pct": -2.63
+      },
+      "recent_2024_2026_cat6": {
+        "n": 70,
+        "wins": 41,
+        "losses": 29,
+        "accuracy_pct": 58.57,
+        "pass_rate_pct": 89.88,
+        "pnl_u": 0.55,
+        "roi_pct": 0.78
+      },
+      "ml_80pct_ultrasniper_all_odds": {
+        "n": 12,
+        "wins": 9,
+        "losses": 3,
+        "accuracy_pct": 75.0,
+        "pass_rate_pct": 99.32,
+        "pnl_u": 1.54,
+        "roi_pct": 12.86
+      },
+      "ml_85pct_super_lock_all_odds": {
+        "n": 1,
+        "wins": 1,
+        "losses": 0,
+        "accuracy_pct": 100.0,
+        "pass_rate_pct": 99.94,
+        "pnl_u": 0.52,
+        "roi_pct": 52.08
+      },
+      "ml_pure_fundamental_p74_unanimous": {
+        "n": 28,
+        "wins": 18,
+        "losses": 10,
+        "accuracy_pct": 64.29,
+        "pass_rate_pct": 98.41,
+        "pnl_u": -1.68,
+        "roi_pct": -5.99
+      },
+      "ml_pure_fundamental_p78_unanimous": {
+        "n": 3,
+        "wins": 3,
+        "losses": 0,
+        "accuracy_pct": 100.0,
+        "pass_rate_pct": 99.83,
+        "pnl_u": 1.04,
+        "roi_pct": 34.72
+      },
+      "ml_stage5_clean_odds_ge_m175_cat6": {
+        "n": 107,
+        "wins": 52,
+        "losses": 55,
+        "accuracy_pct": 48.6,
+        "pass_rate_pct": 93.92,
+        "pnl_u": -8.74,
+        "roi_pct": -8.17
+      },
+      "ml_stage5_clean_odds_ge_m175_cat7": {
+        "n": 39,
+        "wins": 20,
+        "losses": 19,
+        "accuracy_pct": 51.28,
+        "pass_rate_pct": 97.78,
+        "pnl_u": -3.11,
+        "roi_pct": -7.98
+      }
+    }
+  }
+}

@@ -590,6 +590,70 @@
       ],
       "oos_verdict": "KEPT_REAL_PBP_VERIFIED",
       "oos_evidence": "Wired all 5 top-ranked previously unwired OSF methods + filed Article 39 QB-hit-accumulation null result as MEM-15; verified on real 2026 W1-10 nflverse PBP alongside independent Week 6 real DraftKings + Week 11 real Pinnacle sportsbook proof."
+    },
+    {
+      "id": "BK-50",
+      "name": "Venn-ABERS Inductive Conformal Probability Calibrator (Dual-Isotonic Finite-Sample Bounds)",
+      "source_book": "EYI Package/kaggle-destroyer/lane-06-conformal-uncertainty.md (#8 ADOPT, Vovk & Manokhin)",
+      "function": "VennABERSCalibrator",
+      "wired_in": [
+        "intelligence/kernels/venn_abers_goto_and_eyifootball_v12.py",
+        "intelligence/models/game_confluence_v6_80pct_sniper.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_CONFORMAL_PROBABILITY_BOUNDS",
+      "oos_evidence": "Certifies finite-sample [p_lower, p_upper] probability intervals via dual isotonic fits; lifted 7-season NFL Totals Elite Ultra accuracy to 68.18% (15-7, +30.17% ROI) and certified Game ML ultra-sniper lower bounds."
+    },
+    {
+      "id": "BK-51",
+      "name": "goto_conversion Equal-SE Favorite-Longshot Bias De-Vig & Soft-Book Pick'em Flex EV Engine",
+      "source_book": "EYI Package/kaggle-destroyer/lane-07-calibration.md (#5 ADOPT) & lane-20-market-analysis.md (#7 ADOPT)",
+      "function": "bk51_goto_conversion_devig, bk51_pickem_flex_ev",
+      "wired_in": [
+        "intelligence/kernels/venn_abers_goto_and_eyifootball_v12.py",
+        "intelligence/models/game_confluence_v6_80pct_sniper.py",
+        "intelligence/models/four_week_realbook_and_parlay_sniper_v12.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_FLB_DEVIG_AND_PICKEM_EV",
+      "oos_evidence": "Removes sportsbook vig by equal standard-error units k*sqrt(p*(1-p)) eliminating favorite-longshot distortion + computes exact PrizePicks/Underdog 5-Flex (54.25% BE) and 6-Flex (54.21% BE) Pick'em EV."
+    },
+    {
+      "id": "BK-52",
+      "name": "EYI NFL Analytics Reverse-Engineering Part 2 Football Physics Composite (UC-vs-SG EPA, Cardio Index, 1D/RR, ARBY, CPOE-vs-EPA)",
+      "source_book": "EYI Package/nfl-analytics-reverse-engineering.md (Part 2 Innovation Kernels)",
+      "function": "bk52_eyi_football_physics_composite",
+      "wired_in": [
+        "intelligence/kernels/venn_abers_goto_and_eyifootball_v12.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_FOOTBALL_PHYSICS",
+      "oos_evidence": "Computes Under-Center vs Shotgun EPA gap, Cardio Index buy-low regression (route% >= 75% & TPRR <= 14%), 1D/RR chain-mover z-score, ARBY (65% OL YBC + 35% RB YAC), and CPOE-vs-EPA quarterback diagnostic."
+    },
+    {
+      "id": "BK-53",
+      "name": "200-Point Correlated Student-t Copula DraftKings DFS Simulator & Exact HiGHS MILP 20-Lineup Portfolio Optimizer",
+      "source_book": "dk-200pt-dfs-contest-simulation-loop + EYI Package/kaggle-destroyer/lane-14-dfs-optimization.md + GSE_DFS_Process_System.html",
+      "function": "fit_causal_dfs_correlation_matrix, simulate_10k_correlated_dfs_worlds, solve_single_dk_classic_milp, build_and_rank_200pt_portfolio",
+      "wired_in": [
+        "intelligence/dfs/gse_200pt_correlated_dfs_engine.py",
+        "intelligence/gse_unified_sovereign_engine.py"
+      ],
+      "oos_verdict": "KEPT_10WEEK_REAL_DFS_BACKTEST",
+      "oos_evidence": "Fits 2016-2025 empirical QB/WR/TE/RB/DST correlation matrix, runs 10,000 Student-t (df=5) right-skewed Gamma worlds per slate, solves BK-47 constrained HiGHS MILP 20-lineup portfolios across all 10 2026 W1-10 slates including real W3/W9/W10 DK salary CSVs."
+    },
+    {
+      "id": "BK-54",
+      "name": "Cross-Game 80%+ Ultra-Sniper 2-Leg & 3-Leg Parlay Sniper & Multi-Operator 4-Week Real-Book Engine",
+      "source_book": "GSE Zero-Book-Copying Parlay Architecture + W6 DK/PrizePicks + W9/W10 DK + W11 Pinnacle Real-Book Proof",
+      "function": "build_and_grade_ultrasniper_parlays, run_phase40_4week_realbook_and_parlay_validation",
+      "wired_in": [
+        "intelligence/models/four_week_realbook_and_parlay_sniper_v12.py",
+        "intelligence/gse_unified_sovereign_engine.py"
+      ],
+      "oos_verdict": "KEPT_4WEEK_REAL_SPORTSBOOK_PROOF",
+      "oos_evidence": "Strictly causal zero-retune validation across 4 separate real sportsbook weeks (W6 DK, W6 PrizePicks, W9 DK 14g, W10 DK 13g, W11 Pinnacle) + cross-game uncorrelated 2-leg/3-leg parlay grading at real multiplied decimal vig odds."
     }
   ]
 }

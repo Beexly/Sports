@@ -1,0 +1,328 @@
+{
+  "schema": "gse.phase40_4week_realbook_and_parlay_sniper_v12.v1",
+  "elapsed_sec": 306.29,
+  "zero_book_shrinkage": true,
+  "week6_real_prizepicks_oos": {
+    "week": 6,
+    "graded_props": 532,
+    "all_matched": {
+      "n": 532,
+      "wins": 334,
+      "losses": 198,
+      "hit_rate": 0.6278,
+      "units": 82.66,
+      "roi_pct": 15.54
+    },
+    "v8_sniper_elite": {
+      "n": 129,
+      "wins": 94,
+      "losses": 35,
+      "hit_rate": 0.7287,
+      "units": 43.99,
+      "roi_pct": 34.1
+    },
+    "bk42_ultra_sniper": {
+      "n": 10,
+      "wins": 8,
+      "losses": 2,
+      "hit_rate": 0.8,
+      "units": 4.72,
+      "roi_pct": 47.22
+    },
+    "prizepicks_5flex_qualified_legs": {
+      "n": 184,
+      "wins": 127,
+      "losses": 57,
+      "hit_rate": 0.6902,
+      "units": 49.72,
+      "roi_pct": 27.02,
+      "realized_5flex_implied_roi_pct": 139.56
+    }
+  },
+  "week9_real_draftkings_oos": {
+    "week": 9,
+    "graded_props": 664,
+    "all_matched": {
+      "n": 664,
+      "wins": 415,
+      "losses": 249,
+      "hit_rate": 0.625,
+      "units": 111.88,
+      "roi_pct": 16.85
+    },
+    "v8_sniper_elite": {
+      "n": 162,
+      "wins": 123,
+      "losses": 39,
+      "hit_rate": 0.7593,
+      "units": 67.96,
+      "roi_pct": 41.95
+    },
+    "bk42_ultra_sniper": {
+      "n": 10,
+      "wins": 7,
+      "losses": 3,
+      "hit_rate": 0.7,
+      "units": 3.09,
+      "roi_pct": 30.87
+    }
+  },
+  "week10_real_draftkings_oos": {
+    "week": 10,
+    "graded_props": 532,
+    "all_matched": {
+      "n": 532,
+      "wins": 255,
+      "losses": 277,
+      "hit_rate": 0.4793,
+      "units": -55.25,
+      "roi_pct": -10.39
+    },
+    "v8_sniper_elite": {
+      "n": 63,
+      "wins": 30,
+      "losses": 33,
+      "hit_rate": 0.4762,
+      "units": -6.91,
+      "roi_pct": -10.97
+    },
+    "bk42_ultra_sniper": {
+      "n": 5,
+      "wins": 2,
+      "losses": 3,
+      "hit_rate": 0.4,
+      "units": -1.26,
+      "roi_pct": -25.22
+    }
+  },
+  "four_week_real_sportsbooks_combined_w6_w9_w10_w11": {
+    "total_graded_real_sportsbook_props": 2093,
+    "total_with_w6_prizepicks": 2625,
+    "v8_sniper_elite_4week": {
+      "n": 286,
+      "wins": 194,
+      "losses": 92,
+      "hit_rate": 0.6783,
+      "units": 67.64,
+      "roi_pct": 23.65
+    },
+    "bk42_ultra_sniper_4week": {
+      "n": 29,
+      "wins": 22,
+      "losses": 7,
+      "hit_rate": 0.7586,
+      "units": 9.09,
+      "roi_pct": 31.34
+    }
+  },
+  "bk54_ultrasniper_parlays_4week": {
+    "cross_game_ultrasniper_2leg_parlays": {
+      "n": 24,
+      "wins": 10,
+      "losses": 14,
+      "hit_rate": 0.4167,
+      "units": 3.5,
+      "roi_pct": 14.57
+    },
+    "cross_game_ultrasniper_3leg_parlays": {
+      "n": 16,
+      "wins": 5,
+      "losses": 11,
+      "hit_rate": 0.3125,
+      "units": 5.63,
+      "roi_pct": 35.18
+    },
+    "sample_2leg_slips": [
+      {
+        "week": "2026_W06_DK",
+        "legs": [
+          "Ty Johnson receptions UNDER 2.5",
+          "Rashid Shaheed receptions UNDER 2.5"
+        ],
+        "dec_payout": 2.398,
+        "won": false,
+        "profit_units": -1.0
+      },
+      {
+        "week": "2026_W06_DK",
+        "legs": [
+          "Ty Johnson receptions UNDER 2.5",
+          "Dalton Schultz receptions UNDER 4.5"
+        ],
+        "dec_payout": 2.656,
+        "won": true,
+        "profit_units": 1.6556
+      },
+      {
+        "week": "2026_W06_DK",
+        "legs": [
+          "Ty Johnson receptions UNDER 2.5",
+          "MarShawn Lloyd receptions UNDER 2.5"
+        ],
+        "dec_payout": 2.539,
+        "won": true,
+        "profit_units": 1.5395
+      },
+      {
+        "week": "2026_W06_DK",
+        "legs": [
+          "Rashid Shaheed receptions UNDER 2.5",
+          "Dalton Schultz receptions UNDER 4.5"
+        ],
+        "dec_payout": 2.535,
+        "won": false,
+        "profit_units": -1.0
+      },
+      {
+        "week": "2026_W06_DK",
+        "legs": [
+          "Rashid Shaheed receptions UNDER 2.5",
+          "MarShawn Lloyd receptions UNDER 2.5"
+        ],
+        "dec_payout": 2.424,
+        "won": false,
+        "profit_units": -1.0
+      },
+      {
+        "week": "2026_W06_DK",
+        "legs": [
+          "Dalton Schultz receptions UNDER 4.5",
+          "MarShawn Lloyd receptions UNDER 2.5"
+        ],
+        "dec_payout": 2.685,
+        "won": true,
+        "profit_units": 1.6851
+      },
+      {
+        "week": "2026_W09_DK",
+        "legs": [
+          "Ashton Jeanty carries UNDER 13.5",
+          "Sione Vaki receptions UNDER 1.5"
+        ],
+        "dec_payout": 3.495,
+        "won": false,
+        "profit_units": -1.0
+      },
+      {
+        "week": "2026_W09_DK",
+        "legs": [
+          "Ashton Jeanty carries UNDER 13.5",
+          "Emmett Johnson carries UNDER 4.5"
+        ],
+        "dec_payout": 3.495,
+        "won": false,
+        "profit_units": -1.0
+      },
+      {
+        "week": "2026_W09_DK",
+        "legs": [
+          "Ashton Jeanty carries UNDER 13.5",
+          "Ty Johnson receptions UNDER 2.5"
+        ],
+        "dec_payout": 3.495,
+        "won": true,
+        "profit_units": 2.4954
+      },
+      {
+        "week": "2026_W09_DK",
+        "legs": [
+          "Sione Vaki receptions UNDER 1.5",
+          "Emmett Johnson carries UNDER 4.5"
+        ],
+        "dec_payout": 3.495,
+        "won": false,
+        "profit_units": -1.0
+      }
+    ],
+    "sample_3leg_slips": [
+      {
+        "week": "2026_W06_DK",
+        "legs": [
+          "Ty Johnson receptions UNDER 2.5",
+          "Rashid Shaheed receptions UNDER 2.5",
+          "Dalton Schultz receptions UNDER 4.5"
+        ],
+        "dec_payout": 4.017,
+        "won": false,
+        "profit_units": -1.0
+      },
+      {
+        "week": "2026_W06_DK",
+        "legs": [
+          "Ty Johnson receptions UNDER 2.5",
+          "Rashid Shaheed receptions UNDER 2.5",
+          "MarShawn Lloyd receptions UNDER 2.5"
+        ],
+        "dec_payout": 3.842,
+        "won": false,
+        "profit_units": -1.0
+      },
+      {
+        "week": "2026_W06_DK",
+        "legs": [
+          "Ty Johnson receptions UNDER 2.5",
+          "Dalton Schultz receptions UNDER 4.5",
+          "MarShawn Lloyd receptions UNDER 2.5"
+        ],
+        "dec_payout": 4.255,
+        "won": true,
+        "profit_units": 3.2554
+      },
+      {
+        "week": "2026_W06_DK",
+        "legs": [
+          "Rashid Shaheed receptions UNDER 2.5",
+          "Dalton Schultz receptions UNDER 4.5",
+          "MarShawn Lloyd receptions UNDER 2.5"
+        ],
+        "dec_payout": 4.062,
+        "won": false,
+        "profit_units": -1.0
+      },
+      {
+        "week": "2026_W09_DK",
+        "legs": [
+          "Ashton Jeanty carries UNDER 13.5",
+          "Sione Vaki receptions UNDER 1.5",
+          "Emmett Johnson carries UNDER 4.5"
+        ],
+        "dec_payout": 6.535,
+        "won": false,
+        "profit_units": -1.0
+      },
+      {
+        "week": "2026_W09_DK",
+        "legs": [
+          "Ashton Jeanty carries UNDER 13.5",
+          "Sione Vaki receptions UNDER 1.5",
+          "Ty Johnson receptions UNDER 2.5"
+        ],
+        "dec_payout": 6.535,
+        "won": false,
+        "profit_units": -1.0
+      },
+      {
+        "week": "2026_W09_DK",
+        "legs": [
+          "Ashton Jeanty carries UNDER 13.5",
+          "Emmett Johnson carries UNDER 4.5",
+          "Ty Johnson receptions UNDER 2.5"
+        ],
+        "dec_payout": 6.535,
+        "won": false,
+        "profit_units": -1.0
+      },
+      {
+        "week": "2026_W09_DK",
+        "legs": [
+          "Sione Vaki receptions UNDER 1.5",
+          "Emmett Johnson carries UNDER 4.5",
+          "Ty Johnson receptions UNDER 2.5"
+        ],
+        "dec_payout": 6.535,
+        "won": false,
+        "profit_units": -1.0
+      }
+    ]
+  }
+}

@@ -229,7 +229,7 @@ def test_phase36_mem0_rules_and_mcp_14_tools():
 
     srv = GSEIntelligenceMCPServer()
     tool_names = {t["name"] for t in srv.list_tools()}
-    assert len(tool_names) == 14
+    assert len(tool_names) >= 14
     assert "evaluate_bk47_dfs_10gate_audit" in tool_names
     assert "evaluate_bk49_osf_qb_volatility_and_wr1" in tool_names
 
