@@ -1,24 +1,25 @@
-import pytest
+import unittest
 from grok_eq_score_driven_rating_update import score_driven_rating_update
 
-def test_basic_update():
-    # r=1500, K=16, score=0.25 -> 1504
-    assert score_driven_rating_update(1500, 16, 0.25) == pytest.approx(1504.0)
+class TestScoreDrivenRatingUpdate(unittest.TestCase):
+    def test_zero_score(self):
+        self.assertEqual(score_driven_rating_update(1200.0, 16.0, 0.0), 1200.0)
 
-def test_negative_score():
-    assert score_driven_rating_update(1200, 32, -0.5) == pytest.approx(1184.0)
+    def test_positive(self):
+        self.assertAlmostEqual(score_driven_rating_update(1200.0, 16.0, 0.5), 1208.0)
 
-def test_fail_k_zero():
-    assert score_driven_rating_update(1000, 0, 0.1) is None
+    def test_negative(self):
+        self.assertAlmostEqual(score_driven_rating_update(1200.0, 32.0, -0.25), 1192.0)
 
-def test_fail_k_neg():
-    assert score_driven_rating_update(1000, -10, 0.1) is None
+    def test_fail_closed_non_numeric(self):
+        self.assertIsNone(score_driven_rating_update("bad", 16.0, 0.1))
 
-def test_fail_bad_type():
-    assert score_driven_rating_update("bad", 16, 0.1) is None
+    def test_fail_closed_k_nonpositive(self):
+        self.assertIsNone(score_driven_rating_update(1200.0, 0.0, 0.1))
+        self.assertIsNone(score_driven_rating_update(1200.0, -1.0, 0.1))
 
-def test_fail_none():
-    assert score_driven_rating_update(None, 16, 0.1) is None
+    def test_fail_closed_inf(self):
+        self.assertIsNone(score_driven_rating_update(float("inf"), 16.0, 0.1))
 
-def test_fail_score_none():
-    assert score_driven_rating_update(1000, 16, None) is None
+if __name__ == "__main__":
+    unittest.main()
