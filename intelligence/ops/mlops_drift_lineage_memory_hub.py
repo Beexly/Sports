@@ -393,6 +393,14 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "RD-Agent + Autoresearch + MARE + Agent-R Law: never promote a candidate factor unless it strictly advances prior-season OOS loss (BK-89), hard-quarantine any signal with timestamp > lock time (BK-92), and replay highest-residual post-game losses first via Acme priority sampling (BK-91).",
         "confidence_impact": "ENFORCE_MONOTONIC_RATCHET_AND_NO_LEAK",
     },
+    {
+        "lesson_id": "MEM-26",
+        "type": "HARD_RULE",
+        "domain": "boole_frechet_coherence_and_key_number_pmf",
+        "condition": "nfl_game_margin_ml_ats_joint_projection",
+        "rule": "GSE-Omega v2.0 Law: always price NFL ML/ATS jointly via discrete key-number margin PMF (BK-93), enforce 100% Boole-Frechet probability coherence (BK-94), shrink early-season thin-schedule conviction via graph effective resistance R_eff in XX/100 format (BK-95), and report Adaptive Conformal Inference (ACI) bands (BK-96).",
+        "confidence_impact": "ENFORCE_COHERENCE_AND_KEY_NUMBER_PMF",
+    },
 ]
 
 

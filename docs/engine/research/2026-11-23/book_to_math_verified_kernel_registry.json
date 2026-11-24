@@ -1164,6 +1164,62 @@
       ],
       "oos_verdict": "KEPT_TEMPORAL_NO_LEAKAGE_ARENA",
       "oos_evidence": "Hard-quarantines any post-lock leaked signal (t_signal > t_lock) and synthesizes specialist sub-agent consensus with inter-specialist disagreement bounds."
+    },
+    {
+      "id": "BK-93",
+      "name": "GSE-Omega v2.0 Discrete NFL Key-Number Margin PMF (Student-t df=7 + +-3/6/7/10/14/17 Spikes)",
+      "source_book": "GSE-Omega v2.0 First-Principles Engine (Severini / Stern / NFL Record Book Scoring Physics)",
+      "function": "build_key_number_margin_pmf, bk93_key_number_ats_and_ml_probs",
+      "wired_in": [
+        "intelligence/models/gse_omega_v2_engine.py",
+        "intelligence/models/phase46_gse_omega_v2_causal_integration_v17.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_KEY_NUMBER_SCORE_PMF",
+      "oos_evidence": "Models exact discrete integer margin probability mass across [-65, +65] with empirical NFL key-number spikes (+-3: 1.88x, +-7: 1.66x, +-10: 1.34x, OT tie: 0.08x) for ML, ATS, and push pricing."
+    },
+    {
+      "id": "BK-94",
+      "name": "Boole (1854) / Frechet Joint Probability Coherence Projection",
+      "source_book": "GSE-Omega v2.0 First-Principles Engine (Boole 1854 / Frechet Joint Bounds)",
+      "function": "check_boole_frechet_coherence",
+      "wired_in": [
+        "intelligence/models/gse_omega_v2_engine.py",
+        "intelligence/models/phase46_gse_omega_v2_causal_integration_v17.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_100PCT_COHERENCE_INVARIANT",
+      "oos_evidence": "Projects calibrated binary win probabilities into Frechet coherence bounds against discrete score-PMF integrals and expected margin sign with 100.00% OOS pass rate."
+    },
+    {
+      "id": "BK-95",
+      "name": "Schedule Graph Effective Resistance (R_eff), Laplacian Ratings, Log-Opinion-Pool Guo Scaling & Keynesian XX/100 Conviction",
+      "source_book": "GSE-Omega v2.0 First-Principles Engine (MacKay Evidential Weight + Guo Temperature Scaling)",
+      "function": "bk95_schedule_graph_effective_resistance_and_laplacian, bk95_log_opinion_pool_guo_calibrate, compute_conviction_badge",
+      "wired_in": [
+        "intelligence/models/gse_omega_v2_engine.py",
+        "intelligence/models/phase46_gse_omega_v2_causal_integration_v17.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_GRAPH_PRECISION_LOG_POOL",
+      "oos_evidence": "Computes causal NFL schedule graph electrical effective resistance R_eff to shrink thin-schedule edges toward 50/100, pools diverse families in log-odds space, and applies Guo temperature scaling."
+    },
+    {
+      "id": "BK-96",
+      "name": "Adaptive Conformal Inference (ACI, Gibbs & Candes 2021) Sequential Margin Prediction Bands",
+      "source_book": "GSE-Omega v2.0 First-Principles Engine (Gibbs & Candes 2021 Adaptive Conformal Inference)",
+      "function": "bk96_adaptive_conformal_inference_bands",
+      "wired_in": [
+        "intelligence/models/gse_omega_v2_engine.py",
+        "intelligence/models/phase46_gse_omega_v2_causal_integration_v17.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_ADAPTIVE_CONFORMAL_BANDS",
+      "oos_evidence": "Dynamically adapts miscoverage alpha_t sequentially across NFL weeks to maintain tight empirical 80% and 90% margin band coverage under scoring regime shifts."
     }
   ]
 }

@@ -117,6 +117,15 @@ from intelligence.kernels.all_leverage_300k_equations_v16 import (
 from intelligence.models.four_week_realbook_and_parlay_sniper_v12 import (
     build_and_grade_ultrasniper_parlays,
 )
+from intelligence.models.gse_omega_v2_engine import (
+    GSEOmegaNFLEngine,
+    bk93_key_number_ats_and_ml_probs,
+    bk95_log_opinion_pool_guo_calibrate,
+    bk95_schedule_graph_effective_resistance_and_laplacian,
+    bk96_adaptive_conformal_inference_bands,
+    check_boole_frechet_coherence,
+    compute_conviction_badge,
+)
 from intelligence.ops.mlops_drift_lineage_memory_hub import EpisodicBettingMemory
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -135,6 +144,7 @@ PROOF_ARTIFACTS = {
     "phase44_drive_150k_vault": REPO_ROOT / "data" / "engine" / "phase44_drive_150k_vault_validation_v15_2026_11_23.json",
     "drive_300k_word_eq_ledger": REPO_ROOT / "data" / "engine" / "drive_300k_word_equation_audit_ledger_2026_11_23.json",
     "phase45_all_leverage_v16_training": REPO_ROOT / "data" / "engine" / "phase45_all_leverage_v16_unified_training_2026_11_23.json",
+    "phase46_gse_omega_v2": REPO_ROOT / "data" / "engine" / "phase46_gse_omega_v2_causal_proof_v17_2026_11_23.json",
 }
 
 
@@ -143,6 +153,7 @@ class GSESovereignMasterEngine:
 
     def __init__(self) -> None:
         self.memory = EpisodicBettingMemory()
+        self.omega_v2 = GSEOmegaNFLEngine()
 
     def system_readiness_snapshot(self) -> Dict[str, Any]:
         """Return live inventory of all verified kernels, Mem0 rules, and proof artifacts."""
@@ -151,7 +162,7 @@ class GSESovereignMasterEngine:
             kernels = json.loads(KERNEL_REGISTRY_PATH.read_text(encoding="utf-8")).get("kernels", [])
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V16",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V17",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),

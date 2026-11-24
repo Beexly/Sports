@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import json
 import sys
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -100,6 +101,12 @@ from intelligence.kernels.all_leverage_300k_equations_v16 import (
     bk89_rdagent_autoresearch_factor_ratchet,
     bk91_agentr_mcts_self_reflection_and_acme_replay,
     bk92_hierarchical_deep_research_and_eval_arena,
+)
+from intelligence.models.gse_omega_v2_engine import (
+    GSEOmegaNFLEngine,
+    bk93_key_number_ats_and_ml_probs,
+    bk95_schedule_graph_effective_resistance_and_laplacian,
+    bk96_adaptive_conformal_inference_bands,
 )
 from intelligence.ops.mlops_drift_lineage_memory_hub import EpisodicBettingMemory
 from intelligence.ops.official_llm_channel_router import (
@@ -489,6 +496,22 @@ class GSEIntelligenceMCPServer:
                 },
             },
             {
+                "name": "evaluate_bk93_bk96_gse_omega_v2_pmf_coherence_aci",
+                "description": "Run GSE-Omega v2.0 zero-bookmaker matchup forecast with BK-93 discrete key-number margin PMF ATS/ML pricing, BK-94 Boole-Frechet coherence, BK-95 schedule graph R_eff & Keynesian XX/100 conviction, and optional BK-96 ACI bands.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "away_team": {"type": "string", "default": "AWAY"},
+                        "home_team": {"type": "string", "default": "HOME"},
+                        "feature_dict": {"type": "object"},
+                        "home_spread_line": {"type": "number", "default": -3.0},
+                        "expected_total_points": {"type": "number", "default": 46.2},
+                        "abs_residuals": {"type": "array", "items": {"type": "number"}},
+                        "aci_target_alpha": {"type": "number", "default": 0.20},
+                    },
+                },
+            },
+            {
                 "name": "critique_with_mem0_memory",
                 "description": "Audit a prop candidate against Mem0/Letta episodic betting lessons (MEM-01..MEM-09).",
                 "inputSchema": {
@@ -859,6 +882,41 @@ class GSEIntelligenceMCPServer:
                 else None
             )
             res = {"bk89_factor_ratchet": ratchet, "bk91_agentr_replay": replay, "bk92_temporal_arena": arena}
+        elif name == "evaluate_bk93_bk96_gse_omega_v2_pmf_coherence_aci":
+            omega_engine = GSEOmegaNFLEngine()
+            feat_dict = {str(k): float(v) for k, v in dict(arguments.get("feature_dict") or {}).items()}
+            away_t = str(arguments.get("away_team", "AWAY"))
+            home_t = str(arguments.get("home_team", "HOME"))
+            graph_info = None
+            if arguments.get("prior_games"):
+                prior_tuples = [(str(g[0]), str(g[1]), float(g[2])) for g in arguments["prior_games"]]
+                graph_info = bk95_schedule_graph_effective_resistance_and_laplacian(prior_tuples, home_t, away_t)
+                feat_dict.setdefault("lap_diff", float(graph_info["lap_diff"]))
+                feat_dict.setdefault("r_eff", float(graph_info["r_eff"]))
+            fc = omega_engine.predict_matchup(
+                away_team=away_t,
+                home_team=home_t,
+                feature_dict=feat_dict,
+                expected_total_points=float(arguments.get("expected_total_points", 46.2)),
+            )
+            kn = bk93_key_number_ats_and_ml_probs(
+                mu_home_margin=float(fc.expected_home_margin),
+                home_spread_line=float(arguments.get("home_spread_line", -3.0)),
+            )
+            aci = (
+                bk96_adaptive_conformal_inference_bands(
+                    abs_residuals=[float(x) for x in arguments["abs_residuals"]],
+                    target_alpha=float(arguments.get("aci_target_alpha", 0.20)),
+                )
+                if arguments.get("abs_residuals")
+                else None
+            )
+            res = {
+                "omega_forecast": asdict(fc),
+                "bk93_key_number_ats": kn,
+                "bk95_schedule_graph": graph_info,
+                "bk96_aci": aci,
+            }
         elif name == "critique_with_mem0_memory":
             res = self.memory.critique_prop_candidate(dict(arguments.get("candidate", {})))
         elif name == "check_llm_router_health":
