@@ -1,0 +1,325 @@
+"""
+Phase 28: Industrial MLOps, Data Contracts, Drift Monitoring, Lineage & Episodic Memory Hub.
+
+Implements production-grade patterns from Garrett's MLOps/Agent stack with zero external server overhead
+and zero Neon sleep-window wakeups:
+  1. Great Expectations-style Fail-Closed Data Contracts (`validate_lakehouse_expectations`)
+  2. Evidently-style PSI Feature Drift & Rolling Calibration Decay Monitor (`compute_psi_and_calibration_drift`)
+  3. MLflow + OpenLineage Immutable Experiment & Data-Lineage Ledger (`log_mlflow_openlineage_run`)
+  4. Mem0 / Letta Persistent Episodic Betting Memory (`EpisodicBettingMemory`) — remembers exact
+     causal failure & win archetypes (stale rosters, backup QB shocks, 4th-down coach suppression,
+     wind/dome shock, high-confluence snap+vacancy breakouts) and critiques every live candidate pick!
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Sequence
+
+import numpy as np
+import pandas as pd
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+LINEAGE_LEDGER = REPO_ROOT / "data" / "engine" / "mlflow_openlineage_registry.jsonl"
+EPISODIC_MEMORY_FILE = REPO_ROOT / "data" / "engine" / "mem0_episodic_betting_memory.jsonl"
+
+
+# ============================================================================
+# 1. Great Expectations-Style Fail-Closed Lakehouse Data Contracts
+# ============================================================================
+
+def validate_lakehouse_expectations(
+    panel: pd.DataFrame,
+    max_allowed_season: int = 2026,
+    max_allowed_week_2026: int = 10,
+) -> Dict[str, Any]:
+    """
+    Executes hard fail-closed data expectations before ANY model training or pick generation.
+    Blocks execution automatically if future-week leakage, duplicate keys, or corrupted ranges occur.
+    """
+    checks: List[Dict[str, Any]] = []
+
+    def _add(name: str, passed: bool, detail: str) -> None:
+        checks.append({"expectation": name, "passed": bool(passed), "detail": detail})
+
+    # 1. Row & column scale
+    _add("expect_table_row_count_gt_60000", len(panel) >= 60000, f"rows={len(panel)}")
+    _add("expect_column_count_gte_160", len(panel.columns) >= 160, f"cols={len(panel.columns)}")
+
+    # 2. Zero future-week leakage
+    s_max = int(panel["season"].max()) if len(panel) else 0
+    w26_max = int(panel[panel["season"] == 2026]["week"].max()) if (panel["season"] == 2026).any() else 0
+    _add("expect_zero_future_season_leak", s_max <= max_allowed_season, f"max_season={s_max}")
+    _add("expect_zero_future_week_2026_leak", w26_max <= max_allowed_week_2026, f"max_w26={w26_max}")
+
+    # 3. Causal Week-1 zero prior games in current season
+    wk1 = panel[panel["week"] == 1]
+    wk1_max_prior = int(wk1["szn_gp_prior"].max()) if len(wk1) and "szn_gp_prior" in panel.columns else 0
+    _add("expect_causal_wk1_zero_szn_prior", wk1_max_prior == 0, f"wk1_max_szn_gp_prior={wk1_max_prior}")
+
+    # 4. Primary key uniqueness `(player_id, season, week)`
+    dup_cnt = int(panel.duplicated(subset=["player_id", "season", "week"]).sum())
+    _add("expect_unique_player_season_week_pk", dup_cnt == 0, f"duplicates={dup_cnt}")
+
+    # 5. Range checks on key bounded features
+    for col, lo, hi in (
+        ("snap_pct_l8", 0.0, 1.05),
+        ("rz_tgt_sh_l6", 0.0, 1.05),
+        ("vacated_tgt_share", 0.0, 0.70),
+        ("p_team_win", 0.01, 0.99),
+    ):
+        if col in panel.columns:
+            vals = pd.to_numeric(panel[col], errors="coerce").dropna()
+            in_rng = bool((vals >= lo).all() and (vals <= hi).all()) if len(vals) else False
+            _add(f"expect_{col}_in_bounds", in_rng, f"min={vals.min():.4f}, max={vals.max():.4f}" if len(vals) else "empty")
+
+    # 6. Minimum coverage floors for core alpha pillars
+    for col, floor in (
+        ("snap_pct_l8", 0.95),
+        ("tm_proe_l6", 0.95),
+        ("opp_pass_funnel_l6", 0.95),
+        ("depth_rank_curr", 0.95),
+    ):
+        if col in panel.columns:
+            cov = float(panel[col].notna().mean())
+            _add(f"expect_{col}_coverage_gte_{int(floor*100)}pct", cov >= floor, f"cov={cov*100:.1f}%")
+
+    failed = [c for c in checks if not c["passed"]]
+    return {
+        "suite": "gse_great_expectations_lakehouse_contract_v1",
+        "success": len(failed) == 0,
+        "passed_count": len(checks) - len(failed),
+        "failed_count": len(failed),
+        "checks": checks,
+    }
+
+
+# ============================================================================
+# 2. Evidently-Style PSI Feature Drift & Calibration Decay Monitor
+# ============================================================================
+
+def compute_psi(reference: np.ndarray, current: np.ndarray, n_bins: int = 10) -> float:
+    """Population Stability Index (PSI): <0.10 stable, 0.10-0.25 moderate drift, >0.25 regime shift."""
+    ref = reference[np.isfinite(reference)]
+    cur = current[np.isfinite(current)]
+    if len(ref) < 30 or len(cur) < 30:
+        return 0.0
+    qs = np.unique(np.quantile(ref, np.linspace(0.0, 1.0, n_bins + 1)))
+    if len(qs) < 3:
+        return 0.0
+    qs[0] = -np.inf
+    qs[-1] = np.inf
+    r_cnt, _ = np.histogram(ref, bins=qs)
+    c_cnt, _ = np.histogram(cur, bins=qs)
+    r_pct = np.clip(r_cnt / max(1, len(ref)), 1e-4, 1.0)
+    c_pct = np.clip(c_cnt / max(1, len(cur)), 1e-4, 1.0)
+    return float(np.sum((c_pct - r_pct) * np.log(c_pct / r_pct)))
+
+
+def compute_psi_and_calibration_drift(
+    panel: pd.DataFrame,
+    ref_season: int = 2025,
+    cur_season: int = 2026,
+    monitored_cols: Optional[Sequence[str]] = None,
+) -> Dict[str, Any]:
+    """Computes Evidently-style PSI drift across key NFL scoring/usage/efficiency distributions."""
+    cols = list(monitored_cols or [
+        "snap_pct_l8", "tgt_sh_l10", "car_sh_l10", "tm_proe_l6", "tm_plays_l6",
+        "game_total", "rz_tgt_sh_l6", "opp_pass_funnel_l6", "total_fp_exp_l6",
+    ])
+    ref_df = panel[panel["season"] == ref_season]
+    cur_df = panel[panel["season"] == cur_season]
+    report: Dict[str, Any] = {}
+    alerts: List[str] = []
+    for c in cols:
+        if c not in panel.columns:
+            continue
+        psi = compute_psi(
+            pd.to_numeric(ref_df[c], errors="coerce").to_numpy(dtype=np.float64),
+            pd.to_numeric(cur_df[c], errors="coerce").to_numpy(dtype=np.float64),
+        )
+        status = "STABLE" if psi < 0.10 else ("MODERATE_DRIFT" if psi < 0.25 else "REGIME_SHIFT_ALERT")
+        if status == "REGIME_SHIFT_ALERT":
+            alerts.append(f"{c} (PSI={psi:.3f})")
+        report[c] = {"psi": round(psi, 4), "status": status}
+
+    return {
+        "monitor": "gse_evidently_psi_drift_v1",
+        "reference_season": ref_season,
+        "current_season": cur_season,
+        "n_ref_rows": int(len(ref_df)),
+        "n_cur_rows": int(len(cur_df)),
+        "regime_shift_alerts": alerts,
+        "features": report,
+    }
+
+
+# ============================================================================
+# 3. MLflow + OpenLineage Immutable Experiment & Data-Lineage Ledger
+# ============================================================================
+
+def log_mlflow_openlineage_run(
+    run_name: str,
+    model_family: str,
+    input_datasets: Sequence[str],
+    params: Dict[str, Any],
+    metrics: Dict[str, Any],
+    verdict: str,
+) -> Dict[str, Any]:
+    """Appends an immutable MLflow + OpenLineage JSONL event for full auditability."""
+    ts = datetime.now(timezone.utc).isoformat()
+    payload = {
+        "schema": "openlineage.mlflow.gse.v1",
+        "eventTime": ts,
+        "runId": hashlib.sha256(f"{run_name}|{ts}|{json.dumps(metrics, sort_keys=True)}".encode()).hexdigest()[:16],
+        "job": {"namespace": "galaxysportsedge.intelligence", "name": run_name},
+        "model_family": model_family,
+        "inputs": [{"namespace": "nflverse.duckdb", "name": d} for d in input_datasets],
+        "params": params,
+        "metrics": metrics,
+        "promotion_verdict": verdict,
+    }
+    LINEAGE_LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    with LINEAGE_LEDGER.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(payload) + "\n")
+    return payload
+
+
+# ============================================================================
+# 4. Mem0 / Letta Persistent Episodic Betting Memory (Causal Critique Engine)
+# ============================================================================
+
+DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
+    {
+        "lesson_id": "MEM-01",
+        "type": "HARD_VETO_OR_PENALTY",
+        "domain": "roster_truth",
+        "condition": "stale_local_ir_contradicts_espn_and_pbp",
+        "rule": "Never trust a stale local injury/IR JSON when live ESPN depth chart AND prior-week PBP show active starter usage (Stefon Diggs 2026 W11 lesson).",
+        "confidence_impact": "BLOCK_STALE_BAN",
+    },
+    {
+        "lesson_id": "MEM-02",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "receiving_props",
+        "condition": "snap_breakout_plus_injury_vacancy_plus_unanimous_ensemble",
+        "rule": "When snap_pct_trend >= +0.06 OR vacated_tgt_share >= 0.14 AND all 4 architectures agree on OVER, sportsbooks lag true target redistribution by 1-2 weeks.",
+        "confidence_impact": "+1_CATALYST",
+    },
+    {
+        "lesson_id": "MEM-03",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "opportunity_regression",
+        "condition": "ff_opportunity_luck_divergence",
+        "rule": "Players whose realized yards/TDs significantly lag expected ff_opportunity (luck_z <= -0.5) rebound sharply; players running far above expected (luck_z >= +0.5) regress UNDER.",
+        "confidence_impact": "+1_CATALYST",
+    },
+    {
+        "lesson_id": "MEM-04",
+        "type": "CAUTION_FLAG",
+        "domain": "qb_switch_shock",
+        "condition": "qb_changed_flag == 1",
+        "rule": "Backup/new starting QB invalidates prior WR/TE passing efficiency history; require higher fundamental margin or PASS.",
+        "confidence_impact": "PENALIZE_UNLESS_VACANCY_SUPPORTED",
+    },
+    {
+        "lesson_id": "MEM-05",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "kicking_props",
+        "condition": "coach_4th_down_aggression_and_rz_stall",
+        "rule": "Aggressive 4th-down coaches (go4 >= 0.35) + high RZ TD% suppress FG Made (UNDER bias); conservative coaches + RZ stalls boost FG Made (OVER bias).",
+        "confidence_impact": "+1_CATALYST",
+    },
+    {
+        "lesson_id": "MEM-06",
+        "type": "HARD_RULE",
+        "domain": "pass_discipline",
+        "condition": "coin_flip_low_catalyst_zone",
+        "rule": "90%+ of any sportsbook prop board is a 50/50 coin flip. Never copy the book to spray volume; PASS everything that lacks unanimous multi-architecture agreement + multi-catalyst situational confluence.",
+        "confidence_impact": "FORCE_PASS",
+    },
+    {
+        "lesson_id": "MEM-07",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "passing_interceptions",
+        "condition": "ftn_twp_plus_opp_blitz_pressure",
+        "rule": "FTN Turnover-Worthy Play rate + PFR bad_throw_pct + opponent pressure/blitz rate predicts INTs far better than noisy realized INT totals.",
+        "confidence_impact": "+1_CATALYST",
+    },
+    {
+        "lesson_id": "MEM-08",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "game_sides_totals",
+        "condition": "early_down_epa_plus_luck_rebound_plus_trench_adv",
+        "rule": "True game mispricings occur when early-down EPA/SR, BK-29 fumble/RZ luck regression, OL-vs-DL trench pressure advantage, and weather/dome shock ALL point in the same direction.",
+        "confidence_impact": "+1_CATALYST",
+    },
+    {
+        "lesson_id": "MEM-09",
+        "type": "HARD_QUARANTINE",
+        "domain": "role_shock_divergence",
+        "condition": "pure_edge_vs_book > 0.12",
+        "rule": "When pure unanchored model diverges >12% from Pinnacle (e.g., Emmett Johnson 87.5 rush_yds or Saquon Barkley injury return), historical L8 stats are stale relative to breaking RB1/WR1 role news. Auto-quarantine as PASS_ROLE_SHOCK_AUDIT without copying the book.",
+        "confidence_impact": "QUARANTINE_ROLE_SHOCK",
+    },
+]
+
+
+class EpisodicBettingMemory:
+    """Mem0 / Letta-style persistent episodic memory store for GSE reasoning critiques."""
+
+    def __init__(self, path: Path = EPISODIC_MEMORY_FILE) -> None:
+        self.path = path
+        self.lessons: List[Dict[str, Any]] = []
+        self._load_or_seed()
+
+    def _load_or_seed(self) -> None:
+        if self.path.exists():
+            lines = [ln.strip() for ln in self.path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+            existing = [json.loads(ln) for ln in lines]
+            existing_ids = {x.get("lesson_id") for x in existing}
+            added = [d for d in DEFAULT_EPISODIC_LESSONS if d["lesson_id"] not in existing_ids]
+            if added:
+                with self.path.open("a", encoding="utf-8") as fh:
+                    for item in added:
+                        fh.write(json.dumps(item) + "\n")
+                existing.extend(added)
+            self.lessons = existing
+        else:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with self.path.open("w", encoding="utf-8") as fh:
+                for item in DEFAULT_EPISODIC_LESSONS:
+                    fh.write(json.dumps(item) + "\n")
+            self.lessons = list(DEFAULT_EPISODIC_LESSONS)
+
+    def critique_prop_candidate(self, ctx: Dict[str, Any]) -> Dict[str, Any]:
+        """Applies stored episodic lessons to a candidate prop and returns warnings/boosts."""
+        warnings: List[str] = []
+        boosts: List[str] = []
+        role_shock_quarantine = False
+
+        if float(ctx.get("pure_edge_vs_book", 0.0)) > 0.12:
+            role_shock_quarantine = True
+            warnings.append("MEM-09: >12% divergence from Pinnacle — likely breaking starter/injury role shock (QUARANTINED).")
+        if float(ctx.get("qb_changed_flag", 0.0)) > 0.5:
+            warnings.append("MEM-04: Starting QB changed — prior pass-catcher history has elevated regime risk.")
+        if float(ctx.get("snap_pct_trend", 0.0)) >= 0.06 and ctx.get("side") == "OVER":
+            boosts.append("MEM-02: Ascending snap-share trend (+6%+) supports OVER before book catches up.")
+        if float(ctx.get("vacated_tgt_share", 0.0)) >= 0.14 and ctx.get("side") == "OVER":
+            boosts.append("MEM-02: Significant teammate vacated target share (>=14%) supports OVER.")
+        if float(ctx.get("luck_z", 0.0)) <= -0.45 and ctx.get("side") == "OVER":
+            boosts.append("MEM-03: ff_opportunity buy-low regression (ran cold vs expected) supports OVER.")
+        if float(ctx.get("luck_z", 0.0)) >= 0.45 and ctx.get("side") == "UNDER":
+            boosts.append("MEM-03: ff_opportunity sell-high regression (ran hot vs expected) supports UNDER.")
+        if float(ctx.get("arch_disagreement_cv", 0.0)) > 0.14:
+            warnings.append("MEM-06: High inter-architecture disagreement — coin-flip volatility zone.")
+
+        return {
+            "memory_boosts": boosts,
+            "memory_warnings": warnings,
+            "role_shock_quarantine": role_shock_quarantine,
+            "net_memory_score": len(boosts) - len(warnings),
+        }
