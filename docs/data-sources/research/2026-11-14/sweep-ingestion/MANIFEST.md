@@ -927,3 +927,25 @@ the poster's claimed MIT paper. Motif spot-verified: 58
 lines, 16 keys in canonical order, 0 em/en dashes, headline
 items present.
 Running corpus total: 14,034 records.
+## 2026-11-23 Instagram For You PM delta
+
+File: delta-2026-11-23-ig-pm.jsonl (39,173 bytes, 45 records)
+Source report: 2026-11-23-PM.md (Instagram For You discovery
+sweep, evening run). 60 feed positions (48 organic + 12 ads),
+20 posts fully dossiered, 2 duplicates excluded by the sweep
+itself. All 45 records ID-keyed (shortcode), 0 slug-keyed,
+0 duplicates against 13,999 existing keys scanned. COUNT
+DISCREPANCY IN THE SOURCE REPORT: its header claims 26
+inventoried-only items (26 + 20 + 2 = 48), but the
+INVENTORIED-ONLY section lists only 25 lines; one claimed
+inventoried item has no line or shortcode anywhere in the
+report, so no record could be written for it. All 25 listed
+items were converted. Top find: OpenAI OpenWorks program
+(Houston pilot, no deadline), verdict TEST (owner tap to
+apply) as printed. Huang reinstatement cluster carries
+wire-level VERIFIED verdicts as printed. The 2 relevant ads
+(GoHighLevel Black Friday, ends Nov 29; Base44 free plan)
+hold no records per contract. Motif spot-verified: 45 lines,
+16 keys in canonical order, 0 em/en dashes, headline items
+present.
+Running corpus total: 14,079 records.
