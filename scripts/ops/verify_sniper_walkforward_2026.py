@@ -27,6 +27,10 @@ from typing import Any, Dict, List, Tuple
 import numpy as np
 import pandas as pd
 
+from intelligence.kernels.book_synthesized_alpha_kernels import (
+    AdaptiveHedgeEnsemble,
+    market_anchored_logodds_shrink,
+)
 from intelligence.models.hmnn_sequential_filter import (
     CompactHMNNSequentialFilter,
     VariationalDropConnectHMNN,
@@ -52,6 +56,10 @@ from scripts.ops.gse_sniper_card import (
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PBP_2026_PATH = REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w11.parquet"
+PBP_2026_W10_PATH = REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w10.parquet"
+SCHEDULES_2026_PATH = REPO_ROOT / "data" / "nflverse" / "schedules_2026.csv"
+W11_ACTUALS_PATH = REPO_ROOT / "data" / "nflverse" / "week11_sunday_actuals_2026_11_22.json"
+W11_TNF_PATH = REPO_ROOT / "data" / "engine" / "tnf_ind_hou_week11_live_grade_2026_11_19.json"
 REPORT_OUT_PATH = REPO_ROOT / "docs" / "predictions" / "research" / "2026-11-23" / "sniper_walkforward_2026_w1_w11.json"
 
 
@@ -142,6 +150,65 @@ def _build_game_table(df: pd.DataFrame) -> pd.DataFrame:
     return games.sort_values(["week", "game_id"]).reset_index(drop=True)
 
 
+def _append_week11_from_actuals(games: pd.DataFrame) -> pd.DataFrame:
+    """Appends completed Week 11 games (11 Sun + 1 TNF) when pbp_2026_w1_w11.parquet is absent."""
+    if not (SCHEDULES_2026_PATH.exists() and W11_ACTUALS_PATH.exists()):
+        return games
+    sched = pd.read_csv(SCHEDULES_2026_PATH)
+    w11_sched = sched[(sched["season"] == 2026) & (sched["week"] == 11)].copy()
+    sun_actuals = json.loads(W11_ACTUALS_PATH.read_text(encoding="utf-8")).get("games", {})
+    tnf_scores: Dict[str, Tuple[float, float]] = {}
+    if W11_TNF_PATH.exists():
+        tnf = json.loads(W11_TNF_PATH.read_text(encoding="utf-8")).get("game_state", {})
+        if tnf.get("completed"):
+            tnf_scores["IND@HOU"] = (float(tnf["ind_score"]), float(tnf["hou_score"]))
+
+    extra_rows: List[Dict[str, Any]] = []
+    for _, r in w11_sched.iterrows():
+        at = str(r["away_team"]).upper()
+        ht = str(r["home_team"]).upper()
+        mk = f"{at}@{ht}"
+        if mk in sun_actuals:
+            a_sc = float(sun_actuals[mk]["away_score"])
+            h_sc = float(sun_actuals[mk]["home_score"])
+        elif mk in tnf_scores:
+            a_sc, h_sc = tnf_scores[mk]
+        else:
+            continue
+        sp = float(r["spread_line"])
+        tot = float(r["total_line"])
+        roof = str(r["roof"]) if pd.notna(r["roof"]) else ("dome" if ht in ("HOU", "DAL", "DET", "LAC", "IND", "ATL", "NO", "LV", "MIN", "ARI", "LAR") else "outdoors")
+        row_d: Dict[str, Any] = {
+            "game_id": str(r["game_id"]),
+            "week": 11,
+            "game_date": str(r.get("gameday") or "2026-11-22"),
+            "div_game": float(r.get("div_game") or 0.0),
+            "home_team": ht,
+            "away_team": at,
+            "home_score": h_sc,
+            "away_score": a_sc,
+            "spread_line": sp,
+            "total_line": tot,
+            "roof": roof,
+            "wind": float(r["wind"]) if "wind" in r and pd.notna(r["wind"]) else (0.0 if roof in ("dome", "closed") else 6.0),
+            "temp": float(r["temp"]) if "temp" in r and pd.notna(r["temp"]) else (70.0 if roof in ("dome", "closed") else 52.0),
+            "home_margin": h_sc - a_sc,
+            "home_vs_spread": (h_sc - a_sc) - sp,
+        }
+        for prefix in ("home", "away"):
+            row_d.update({
+                f"{prefix}_mean_epa": 0.0, f"{prefix}_luck_neutral_epa": 0.0, f"{prefix}_n_plays": 62.0,
+                f"{prefix}_pressure_rate": 0.25, f"{prefix}_cpoe": 0.0, f"{prefix}_air_epa": 0.0,
+                f"{prefix}_yac_over_exp": 0.0, f"{prefix}_early_down_succ": 0.45,
+                f"{prefix}_third_down_conv": 0.38, f"{prefix}_rz_td_rate": 0.22,
+            })
+        extra_rows.append(row_d)
+
+    if not extra_rows:
+        return games
+    return pd.concat([games, pd.DataFrame(extra_rows)], ignore_index=True).sort_values(["week", "game_id"]).reset_index(drop=True)
+
+
 def run_walkforward_verification(
     pbp_path: Path = PBP_2026_PATH,
     write_outputs: bool = True,
@@ -153,12 +220,21 @@ def run_walkforward_verification(
         "sack", "qb_hit", "interception", "fumble_lost", "success", "third_down_converted",
         "touchdown",
     ]
-    df = pd.read_parquet(pbp_path, columns=cols)
+    resolved_path = pbp_path if pbp_path.exists() else PBP_2026_W10_PATH
+    df = pd.read_parquet(resolved_path, columns=cols)
     games = _build_game_table(df)
+    if int(games["week"].max()) < 11:
+        games = _append_week11_from_actuals(games)
 
     hmnn = CompactHMNNSequentialFilter()
     # Exact 15-feature Rimella & Whiteley (2025) HMNN (incl. short-week Prony rest/fatigue)
     elbo_hmnn = VariationalDropConnectHMNN(n_features=15, gamma=0.78, phi=0.25, alpha=0.88, sigma=0.22, c=4.0)
+    hedge = AdaptiveHedgeEnsemble(
+        expert_names=["market_50_anchor", "compact_hmnn_cal", "elbo_hmnn_raw"],
+        eta=2.2,
+        alpha_share=0.05,
+        init_weights=[0.50, 0.30, 0.20],
+    )
 
     # Causal rolling team accumulators updated ONLY after each week settles
     team_hist_metrics: Dict[str, Dict[str, List[float]]] = {}
@@ -174,7 +250,8 @@ def run_walkforward_verification(
         return float(np.sum(np.array(vals, dtype=np.float64) * w) / np.sum(w))
 
     oos_records: List[Dict[str, Any]] = []
-    historical_cal_obs: List[tuple[float, int, str]] = []
+    # Strictly RAW uncalibrated probabilities for environment calibrator fitting (fixes RC-3!)
+    historical_raw_cal_obs: List[tuple[float, int, str]] = []
     raw_feat_history: List[np.ndarray] = []
     raw_y_history: List[int] = []
     sniper_bets: List[Dict[str, Any]] = []
@@ -186,9 +263,9 @@ def run_walkforward_verification(
         wk_df = games[games["week"] == week]
         # Causal Opponent-Adjusted Pass Rush vs Pass Protection Ridge fitted strictly on weeks < current week
         trench_ratings = fit_opponent_adjusted_pass_rush_ridge(trench_matchups_seen, l2_alpha=4.0)
-        # Strictly causal environment calibration fitted from settled outcomes in weeks < current week
-        if len(historical_cal_obs) >= 4:
-            hmnn.fit_environment_calibrator(historical_cal_obs)
+        # Strictly causal environment calibration fitted from RAW settled predictions in weeks < current week
+        if len(historical_raw_cal_obs) >= 6:
+            hmnn.fit_environment_calibrator(historical_raw_cal_obs, prior_strength=50.0)
 
         wk_raw_X: List[np.ndarray] = []
         wk_y: List[int] = []
@@ -205,7 +282,6 @@ def run_walkforward_verification(
 
             h_prot, h_rush = trench_ratings.get(ht, (0.0, 0.0))
             a_prot, a_rush = trench_ratings.get(at, (0.0, 0.0))
-            # Matchup trench edge: home protects vs away rush MINUS away protects vs home rush
             trench_diff = (h_prot - a_rush) - (a_prot - h_rush)
 
             luck_diff = (_tm_avg(ht, "off_luck_epa", 0.0) - _tm_avg(at, "def_luck_epa", 0.0)) - (
@@ -274,6 +350,7 @@ def run_walkforward_verification(
             Z_cur = X_cur
         elbo_preds = elbo_hmnn.predict_posterior(Z_cur, n_samples=150, seed=2026 + int(week))
 
+        wk_hedge_updates: List[Tuple[List[float], int]] = []
         if int(week) >= 4 and len(wk_rows) > 0:
             wk_candidates: List[tuple[SniperCandidate, float]] = []
 
@@ -282,34 +359,43 @@ def run_walkforward_verification(
                 home_cover = None if abs(margin_vs_spread) < 1e-6 else (1 if margin_vs_spread > 0 else 0)
                 env = str(base_pred["environment"])
 
-                p_elbo = float(elbo_preds["p_mean"][i_row])
-                lo90_elbo = float(elbo_preds["p_low_90"][i_row])
-                hi90_elbo = float(elbo_preds["p_high_90"][i_row])
+                p_base_cal = float(base_pred["p_home_cover"])
+                p_base_raw = float(sigmoid(float(base_pred.get("raw_logit_mean", 0.0))))
+                p_elbo_raw = float(np.clip(elbo_preds["p_mean"][i_row], 0.15, 0.85))
+                lo90_elbo = float(np.clip(elbo_preds["p_low_90"][i_row], 0.08, p_elbo_raw))
+                hi90_elbo = float(np.clip(elbo_preds["p_high_90"][i_row], p_elbo_raw, 0.92))
                 w95_elbo = float(elbo_preds["ci_width_95"][i_row])
                 elbo_ci95_widths.append(w95_elbo)
 
-                # Blend Split-Environment Calibrated CompactHMNN (75%) + Exact 15-Feature Whitened ELBO-HMNN (25%)
-                head = hmnn.dome_head if env == "indoor_dome" else hmnn.outdoor_head
-                def _apply_head(prob_val: float) -> float:
-                    clipped = float(np.clip(prob_val, 0.05, 0.95))
-                    return float(head.apply(np.array([math.log(clipped / (1.0 - clipped))]))[0])
-
-                p_elbo_cal = _apply_head(p_elbo)
-                lo90_elbo_cal = _apply_head(lo90_elbo)
-                hi90_elbo_cal = _apply_head(hi90_elbo)
-
-                p_home = float(np.clip(0.75 * float(base_pred["p_home_cover"]) + 0.25 * p_elbo_cal, 0.08, 0.92))
+                # Adaptive Hedge online meta-pool + Ed Miller market-anchored shrinkage (zero double calibration!)
+                p_hedge_raw = hedge.predict([0.50, p_base_cal, p_elbo_raw])
+                shrunk = market_anchored_logodds_shrink(
+                    p_model=p_hedge_raw,
+                    p_market_fair=0.50,
+                    trust_weight=0.65,
+                    max_raw_logit_div=0.55,
+                )
+                p_home = float(np.clip(shrunk["p_post"], 0.12, 0.88))
                 p_away = 1.0 - p_home
-                p_home_lo90 = float(np.clip(0.75 * float(base_pred["p_home_low_90"]) + 0.25 * lo90_elbo_cal, 0.04, p_home))
-                p_home_hi90 = float(np.clip(0.75 * float(base_pred["p_home_high_90"]) + 0.25 * hi90_elbo_cal, p_home, 0.96))
-                p_away_lo90 = float(np.clip(1.0 - p_home_hi90, 0.04, p_away))
-                p_away_hi90 = float(np.clip(1.0 - p_home_lo90, p_away, 0.96))
+
+                # Conservative 90% posterior CI width preserving epistemic uncertainty
+                ci_half = max(
+                    0.5 * (float(base_pred["p_home_high_90"]) - float(base_pred["p_home_low_90"])),
+                    0.25 * (hi90_elbo - lo90_elbo),
+                    0.02,
+                )
+                p_home_lo90 = float(np.clip(p_home - ci_half, 0.05, p_home))
+                p_home_hi90 = float(np.clip(p_home + ci_half, p_home, 0.95))
+                p_away_lo90 = float(np.clip(1.0 - p_home_hi90, 0.05, p_away))
+                p_away_hi90 = float(np.clip(1.0 - p_home_lo90, p_away, 0.95))
 
                 if home_cover is not None:
-                    elbo_brier_list.append((p_elbo_cal - home_cover) ** 2)
+                    elbo_brier_list.append((p_elbo_raw - home_cover) ** 2)
                     wk_raw_X.append(feat14)
                     wk_y.append(home_cover)
-                    historical_cal_obs.append((p_home, home_cover, env))
+                    # Record strictly RAW base prob (zero double-calibration recursion!)
+                    historical_raw_cal_obs.append((p_base_raw, home_cover, env))
+                    wk_hedge_updates.append(([0.50, p_base_cal, p_elbo_raw], home_cover))
                     oos_records.append(
                         {
                             "week": int(week),
@@ -374,22 +460,25 @@ def run_walkforward_verification(
                 if wk_count >= 8:
                     break
         else:
-            # Weeks 1-3: log raw features, outcomes & prior predictions AFTER week finishes so W4 starts causally calibrated
+            # Weeks 1-3: log raw features, outcomes & RAW prior predictions AFTER week finishes
             for row_i, feat14, base_pred in wk_rows:
                 margin_vs_spread = float(row_i["home_vs_spread"])
                 if abs(margin_vs_spread) >= 1e-6:
                     home_cover = 1 if margin_vs_spread > 0 else 0
                     wk_raw_X.append(feat14)
                     wk_y.append(home_cover)
-                    historical_cal_obs.append((float(base_pred["p_home_cover"]), home_cover, str(base_pred["environment"])))
+                    p_base_raw = float(sigmoid(float(base_pred.get("raw_logit_mean", 0.0))))
+                    historical_raw_cal_obs.append((p_base_raw, home_cover, str(base_pred["environment"])))
 
-        # Strictly POST-WEEK causal state & ELBO updates (AFTER week predictions recorded)
+        # Strictly POST-WEEK causal Hedge, state & ELBO updates
+        for exp_ps, y_out in wk_hedge_updates:
+            hedge.update(exp_ps, y_out)
+
         if len(wk_raw_X) > 0:
             X_hist_mat = np.stack(raw_feat_history + wk_raw_X, axis=0)
             Z_all, Z_wk = conformal_mahalanobis_whitening(X_hist_mat, np.stack(wk_raw_X, axis=0), gamma=0.05)
             prev_m = elbo_hmnn.m.copy()
             elbo_hmnn.fit_step_elbo(Z_wk, np.array(wk_y, dtype=np.float64), epochs=15, lr=0.03, kl_weight=0.35, seed=2026 + int(week))
-            # Buffer-free continual anti-forgetting gate on variational mean weights
             elbo_hmnn.m = buffer_free_continual_gate(prev_m, elbo_hmnn.m, gate_strength=0.55)
             raw_feat_history.extend(wk_raw_X)
             raw_y_history.extend(wk_y)

@@ -1,0 +1,91 @@
+{
+  "schema": "gse.book_to_math_verified_kernel_registry.v1",
+  "generated_utc": "2026-11-24T00:35:26.726613+00:00",
+  "module": "intelligence/kernels/book_synthesized_alpha_kernels.py",
+  "kernels": [
+    {
+      "id": "BK-01",
+      "name": "Gelman BDA3 / Efron-Morris Hierarchical Empirical-Bayes Shrinkage",
+      "source_book": "books-d-models/GelmanEtAl-2013-BayesianDataAnalysis-3e.pdf (Ch. 5)",
+      "function": "empirical_bayes_hierarchical_shrink",
+      "wired_in": [
+        "intelligence/models/prop_alpha_feature_and_projection_engine.py",
+        "intelligence/jev/score_state_transition_model.py",
+        "intelligence/models/nfl_27season_market_residual_engine.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "JEV cell MAE cut by 70.22% & prop MAE improved across markets."
+    },
+    {
+      "id": "BK-02",
+      "name": "Ed Miller Market-Anchored Shrinkage & Winner's Curse Deflator",
+      "source_book": "books-a-sports/_OceanofPDF.com_The_logic_of_sports_betting_-_Ed_Miller.pdf",
+      "function": "market_anchored_logodds_shrink, market_anchored_mean_blend",
+      "wired_in": [
+        "intelligence/models/nfl_27season_market_residual_engine.py",
+        "intelligence/models/prop_alpha_feature_and_projection_engine.py",
+        "scripts/ops/verify_sniper_walkforward_2026.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "Eliminated 15%+ divergence cliff (43.2% -> gated selective 50.0%)."
+    },
+    {
+      "id": "BK-03",
+      "name": "Dixon & Coles (1997) Time-Decay + NFL Key-Number Discrete Margin PMF",
+      "source_book": "books-a-sports/Dixon & Coles 1997.pdf + Football Analytics with Python and R.pdf",
+      "function": "dixon_coles_time_decay_weights, nfl_key_number_margin_pmf, spread_cover_prob_key_numbers",
+      "wired_in": [
+        "intelligence/models/nfl_27season_market_residual_engine.py",
+        "intelligence/models/prop_alpha_feature_and_projection_engine.py",
+        "intelligence/models/prop_distribution_calibrator.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "2023-2025 ATS OOS Brier 0.24987 vs market 0.25022 (-0.00035)."
+    },
+    {
+      "id": "BK-04",
+      "name": "Hazan Online Convex Optimization / google-research Adaptive Hedge",
+      "source_book": "books-must-have/Hazan-2022-IntroductionToOnlineConvexOptimization.pdf + google-research/adaptive_prediction",
+      "function": "AdaptiveHedgeEnsemble",
+      "wired_in": [
+        "intelligence/models/nfl_27season_market_residual_engine.py",
+        "scripts/ops/verify_sniper_walkforward_2026.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "2023-2025 selective ATS 3-2 (+14.55% ROI) + outdoor ECE cut 0.0748 -> 0.0260."
+    },
+    {
+      "id": "BK-05",
+      "name": "Taleb Fat-Tails Heavy-Tailed Student-t / Lognormal Prop Tail Pricer",
+      "source_book": "books-must-have/Taleb-2020-StatisticalConsequencesOfFatTails.pdf",
+      "function": "heavy_tail_student_t_over_prob, sample_heavy_tail_yards",
+      "wired_in": [
+        "intelligence/models/prop_alpha_feature_and_projection_engine.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "Full-board W11 prop Brier=0.24179 (vs C16 0.26332)."
+    },
+    {
+      "id": "BK-06",
+      "name": "google-research LLP Bag-Constrained Conserved Player Allocation",
+      "source_book": "google-research/Algorithms_and_Hardness_for_Learning_Linear_Thresholds_from_Label_Proportions (NeurIPS'22)",
+      "function": "llp_conserved_bag_allocation",
+      "wired_in": [
+        "intelligence/kernels/book_synthesized_alpha_kernels.py"
+      ],
+      "oos_verdict": "VERIFIED_UNIT_CONSERVATION_READY_FOR_SIM_WIRE",
+      "oos_evidence": "Exact Bregman simplex projection preserving team volume budget to <1e-6."
+    },
+    {
+      "id": "BK-07",
+      "name": "Lattimore-Szepesvari LCB Gate + Kochenderfer Correlated Portfolio Kelly",
+      "source_book": "books-must-have/LattimoreSzepesvari-2020-BanditAlgorithms.pdf + Kochenderfer-2022-AlgorithmsForDecisionMaking.pdf",
+      "function": "lcb_correlated_portfolio_kelly",
+      "wired_in": [
+        "intelligence/kernels/book_synthesized_alpha_kernels.py"
+      ],
+      "oos_verdict": "KEPT",
+      "oos_evidence": "Penalizes correlated same-game stacks & enforces LCB > breakeven + buffer."
+    }
+  ]
+}

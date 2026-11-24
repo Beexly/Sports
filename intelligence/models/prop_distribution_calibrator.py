@@ -36,8 +36,10 @@ def compute_healthy_role_usage(
     dk_salary: float = 0.0,
     max_pos_salary: float = 0.0,
     min_healthy_snap_pct: float = 0.22,
+    recency_decay_xi: float = 0.0,
 ) -> dict[str, Any]:
-    """Compute per-game usage strictly across healthy active weeks (snap_pct >= threshold)."""
+    """Compute per-game usage strictly across healthy active weeks (snap_pct >= threshold),
+    with optional Dixon-Coles exponential recency decay (`recency_decay_xi > 0`)."""
     if not pbp_by_week:
         return {"healthy_gp": 0, "excluded_exit_weeks": [], **{f"{k}_pg": 0.0 for k in STAT_KEYS}}
 
@@ -58,13 +60,25 @@ def compute_healthy_role_usage(
         excluded_wks = []
 
     gp = len(healthy_wks)
+    max_wk = max(healthy_wks)
+    if float(recency_decay_xi) > 0.0:
+        wk_weights = {wk: float(np.exp(-float(recency_decay_xi) * (max_wk - wk))) for wk in healthy_wks}
+        w_sum = max(1e-9, sum(wk_weights.values()))
+    else:
+        wk_weights = {wk: 1.0 for wk in healthy_wks}
+        w_sum = float(max(1, gp))
+
     totals = {k: 0.0 for k in STAT_KEYS}
+    weighted_totals = {k: 0.0 for k in STAT_KEYS}
     for wk in healthy_wks:
         row = pbp_by_week.get(wk) or {}
+        w_i = wk_weights[wk]
         for k in STAT_KEYS:
-            totals[k] += float(row.get(k, 0.0) or 0.0)
+            val = float(row.get(k, 0.0) or 0.0)
+            totals[k] += val
+            weighted_totals[k] += w_i * val
 
-    rates = {f"{k}_pg": round(totals[k] / max(1, gp), 4) for k in STAT_KEYS}
+    rates = {f"{k}_pg": round(weighted_totals[k] / w_sum, 4) for k in STAT_KEYS}
     # Slight market salary signal blend ONLY when healthy sample <= 2 games and salary is bell-cow priced
     salary_ratio = (float(dk_salary) / float(max_pos_salary)) if float(max_pos_salary) > 0.0 else 0.0
     return {

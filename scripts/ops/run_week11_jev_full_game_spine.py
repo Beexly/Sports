@@ -46,6 +46,18 @@ from intelligence.coaching.ftn_and_snap_deep_intelligence_engine import (  # noq
     evaluate_snap_weighted_injury_impact,
     load_ftn_pbp_32team_charting_profiles,
 )
+from intelligence.jev.score_state_transition_model import (  # noqa: E402
+    CausalScoreStateTransitionModel,
+)
+
+_SCORE_STATE_MODEL_CACHE: dict[int, CausalScoreStateTransitionModel] = {}
+
+
+def _get_score_state_model(max_week: int = 10) -> CausalScoreStateTransitionModel:
+    wk = max(1, int(max_week))
+    if wk not in _SCORE_STATE_MODEL_CACHE:
+        _SCORE_STATE_MODEL_CACHE[wk] = CausalScoreStateTransitionModel.fit_from_pbp(max_week=wk)
+    return _SCORE_STATE_MODEL_CACHE[wk]
 
 WEEK11_COACH_SCHEMES: dict[str, dict[str, str]] = {
     "IND": {
@@ -286,6 +298,7 @@ def _resolve_snap(
     off_ctx: dict[str, Any],
     score_diff: float = 0.0,
     qtr: int = 1,
+    transition_model: CausalScoreStateTransitionModel | None = None,
 ) -> dict[str, Any]:
     off_probs: dict[str, float] = answers["off_play_call"]["probabilities"]
     def_probs: dict[str, float] = answers["def_shell_call"]["probabilities"]
@@ -293,12 +306,16 @@ def _resolve_snap(
     out_probs: dict[str, float] = answers["snap_outcome"]["probabilities"]
     pressure_noul = float(answers["pressure_disruption"]["noul"])
     coach_edge_noul = float(answers["aggressive_coaching_edge"]["noul"])
+    ss_model = transition_model if transition_model is not None else _get_score_state_model(max_week=10)
 
     if down == 4:
-        p_punt = float(out_probs.get("punt", off_probs.get("punt", 0.0)))
-        p_fg = float(off_probs.get("field_goal_attempt", 0.0))
-        p_go = float(off_probs.get("go_for_it_pass", 0.0)) + float(off_probs.get("go_for_it_run", 0.0))
-        if yardline_100 > 58 and ydstogo > 2 and p_punt >= 0.20:
+        decision_4th = ss_model.should_go_for_fourth_down(
+            qtr=qtr,
+            ydstogo=ydstogo,
+            yardline_100=yardline_100,
+            score_diff=score_diff,
+        )
+        if decision_4th == "punt":
             net_punt = int(rng.integers(39, 47))
             return {
                 "play_type": "punt",
@@ -314,7 +331,7 @@ def _resolve_snap(
                 "new_yardline_100": int(np.clip(100 - (yardline_100 - net_punt), 20, 90)),
                 "clock_runoff_sec": float(rng.uniform(12.0, 18.0)),
             }
-        if yardline_100 <= 37 and (p_fg >= p_go or ydstogo >= 4):
+        if decision_4th == "field_goal":
             fg_dist = yardline_100 + 17
             p_make = float(np.clip(0.98 - 0.011 * max(0, fg_dist - 32), 0.48, 0.98))
             made = bool(rng.random() < p_make)
@@ -333,6 +350,10 @@ def _resolve_snap(
                 "clock_runoff_sec": float(rng.uniform(10.0, 15.0)),
             }
 
+    team_proe = float(off_ctx.get("proe", 0.0) or 0.0)
+    emp_sack = float(off_ctx.get("sack_rate_allowed_pct", 6.5)) / 100.0
+    opp_pressure_est = float(np.clip(0.25 + 0.35 * (pressure_noul - 0.30), 0.14, 0.42))
+
     if down < 4 and "inside_zone_run" in off_probs:
         pass_keys = {"quick_game_rpo", "play_action_intermediate", "deep_shot_pass"}
         run_keys = {"inside_zone_run", "outside_zone_run"}
@@ -343,14 +364,17 @@ def _resolve_snap(
                 sum(float(off_probs.get(k, 0.0)) for k in pass_keys) + 0.65 * float(off_probs.get("screen_or_draw", 0.0)),
             )
         )
-        cal_pass_p = calibrate_jev_pass_prob(
-            raw_jev_pass_prob=raw_pass_p,
-            team_ed_pass_rate=float(off_ctx.get("early_down_pass_rate", 0.54)),
+        ss_cal = ss_model.calibrated_snap_probabilities(
+            qtr=qtr,
             down=down,
             ydstogo=ydstogo,
+            yardline_100=yardline_100,
             score_diff=score_diff,
-            qtr=qtr,
+            team_proe=team_proe,
+            raw_jev_pass_prob=raw_pass_p,
+            opp_pressure_rate=opp_pressure_est,
         )
+        cal_pass_p = float(ss_cal["pass_prob"])
         p_sum = max(1e-6, sum(max(0.0, float(off_probs.get(k, 0.0))) for k in pass_keys) + 0.65 * max(0.0, float(off_probs.get("screen_or_draw", 0.0))))
         r_sum = max(1e-6, sum(max(0.0, float(off_probs.get(k, 0.0))) for k in run_keys) + 0.35 * max(0.0, float(off_probs.get("screen_or_draw", 0.0))))
         reweighted = {}
@@ -365,8 +389,23 @@ def _resolve_snap(
         off_keys = list(reweighted.keys())
         off_w = np.array([max(0.0, float(reweighted[k])) for k in off_keys], dtype=np.float64)
     else:
-        off_keys = list(off_probs.keys())
-        off_w = np.array([max(0.0, float(off_probs[k])) for k in off_keys], dtype=np.float64)
+        ss_cal = ss_model.calibrated_snap_probabilities(
+            qtr=qtr,
+            down=down,
+            ydstogo=ydstogo,
+            yardline_100=yardline_100,
+            score_diff=score_diff,
+            team_proe=team_proe,
+            raw_jev_pass_prob=float(off_probs.get("go_for_it_pass", 0.50)),
+            opp_pressure_rate=opp_pressure_est,
+        )
+        if down == 4:
+            p_go_pass = float(ss_cal["pass_prob"])
+            off_keys = ["go_for_it_pass", "go_for_it_run"]
+            off_w = np.array([p_go_pass, 1.0 - p_go_pass], dtype=np.float64)
+        else:
+            off_keys = list(off_probs.keys())
+            off_w = np.array([max(0.0, float(off_probs[k])) for k in off_keys], dtype=np.float64)
     off_w /= off_w.sum() if off_w.sum() > 0 else 1.0
     chosen_off = str(rng.choice(off_keys, p=off_w))
 
@@ -397,9 +436,8 @@ def _resolve_snap(
     r_arr /= r_arr.sum()
     chosen_role = str(rng.choice(r_keys, p=r_arr))
 
-    emp_comp = float(off_ctx.get("comp_rate_pct", 61.0)) / 100.0
-    emp_sack = float(off_ctx.get("sack_rate_allowed_pct", 6.2)) / 100.0
-    edge_shift = (coach_edge_noul - 0.50) * 0.12 - (pressure_noul - 0.30) * 0.10
+    emp_comp = float(off_ctx.get("comp_rate_pct", 63.0)) / 100.0
+    edge_shift = (coach_edge_noul - 0.50) * 0.10 - (pressure_noul - 0.30) * 0.08
     raw_out = {
         k: float(out_probs.get(k, 0.0))
         for k in (
@@ -412,41 +450,45 @@ def _resolve_snap(
             "breakaway_25_plus",
         )
     }
-    pos_sum = max(
-        1e-6,
-        raw_out["short_gain_1_4"]
-        + raw_out["chain_mover_5_11"]
-        + raw_out["explosive_12_24"]
-        + raw_out["breakaway_25_plus"],
-    )
+
+    # Anchor total explosive (12+ yds) and sack/TFL mass directly on causal 2026 PBP cell rates (fixes RC-6!)
+    target_explosive = float(ss_cal["explosive_prob"])
+    target_sack_tfl = float(ss_cal["sack_tfl_prob"])
+    target_to = float(ss_cal["turnover_prob"])
 
     if is_pass:
-        p_to = float(np.clip(0.50 * raw_out["turnover"] + 0.50 * 0.019, 0.008, 0.040))
-        p_sack = float(np.clip(0.45 * raw_out["sack_or_tfl"] + 0.55 * emp_sack + 0.04 * (pressure_noul - 0.30), 0.032, 0.140))
-        p_inc = float(np.clip(0.45 * raw_out["no_gain_or_inc"] + 0.55 * (1.0 - emp_comp) - edge_shift * 0.5, 0.24, 0.48))
-        rem = max(0.15, 1.0 - (p_to + p_sack + p_inc))
+        p_to = float(np.clip(0.30 * raw_out["turnover"] + 0.70 * max(target_to, 0.018), 0.009, 0.042))
+        p_sack = float(np.clip(0.20 * raw_out["sack_or_tfl"] + 0.40 * emp_sack + 0.40 * target_sack_tfl, 0.045, 0.150))
+        p_inc = float(np.clip(0.25 * raw_out["no_gain_or_inc"] + 0.75 * (1.0 - emp_comp) - edge_shift * 0.4, 0.24, 0.44))
+        p_exp_total = float(np.clip(target_explosive * 1.18 + edge_shift * 0.25, 0.12, 0.28))
+        p_exp12 = 0.74 * p_exp_total
+        p_brk25 = 0.26 * p_exp_total
+        rem_short_chain = max(0.12, 1.0 - (p_to + p_sack + p_inc + p_exp12 + p_brk25))
         cal = {
             "turnover": p_to,
             "sack_or_tfl": p_sack,
             "no_gain_or_inc": p_inc,
-            "short_gain_1_4": rem * (0.40 * (raw_out["short_gain_1_4"] / pos_sum) + 0.60 * 0.28),
-            "chain_mover_5_11": rem * (0.45 * (raw_out["chain_mover_5_11"] / pos_sum) + 0.55 * 0.44),
-            "explosive_12_24": rem * (0.50 * (raw_out["explosive_12_24"] / pos_sum) + 0.50 * 0.21),
-            "breakaway_25_plus": rem * (0.50 * (raw_out["breakaway_25_plus"] / pos_sum) + 0.50 * 0.07),
+            "short_gain_1_4": rem_short_chain * 0.36,
+            "chain_mover_5_11": rem_short_chain * 0.64,
+            "explosive_12_24": p_exp12,
+            "breakaway_25_plus": p_brk25,
         }
     else:
-        p_to = float(np.clip(0.40 * raw_out["turnover"] + 0.60 * 0.008, 0.004, 0.020))
-        p_sack = float(np.clip(0.45 * raw_out["sack_or_tfl"] + 0.55 * 0.085, 0.045, 0.14))
-        p_inc = float(np.clip(0.35 * raw_out["no_gain_or_inc"] + 0.65 * 0.14, 0.08, 0.22))
-        rem = max(0.20, 1.0 - (p_to + p_sack + p_inc))
+        p_to = float(np.clip(0.25 * raw_out["turnover"] + 0.75 * 0.008, 0.004, 0.020))
+        p_sack = float(np.clip(0.20 * raw_out["sack_or_tfl"] + 0.80 * max(target_sack_tfl, 0.075), 0.055, 0.150))
+        p_inc = float(np.clip(0.25 * raw_out["no_gain_or_inc"] + 0.75 * 0.12, 0.07, 0.18))
+        p_exp_total = float(np.clip(target_explosive * 0.78 + edge_shift * 0.15, 0.07, 0.18))
+        p_exp12 = 0.76 * p_exp_total
+        p_brk25 = 0.24 * p_exp_total
+        rem_short_chain = max(0.20, 1.0 - (p_to + p_sack + p_inc + p_exp12 + p_brk25))
         cal = {
             "turnover": p_to,
             "sack_or_tfl": p_sack,
             "no_gain_or_inc": p_inc,
-            "short_gain_1_4": rem * (0.45 * (raw_out["short_gain_1_4"] / pos_sum) + 0.55 * 0.54),
-            "chain_mover_5_11": rem * (0.45 * (raw_out["chain_mover_5_11"] / pos_sum) + 0.55 * 0.33),
-            "explosive_12_24": rem * (0.50 * (raw_out["explosive_12_24"] / pos_sum) + 0.50 * 0.10),
-            "breakaway_25_plus": rem * (0.50 * (raw_out["breakaway_25_plus"] / pos_sum) + 0.50 * 0.03),
+            "short_gain_1_4": rem_short_chain * 0.62,
+            "chain_mover_5_11": rem_short_chain * 0.38,
+            "explosive_12_24": p_exp12,
+            "breakaway_25_plus": p_brk25,
         }
 
     o_keys = list(cal.keys())
