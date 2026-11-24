@@ -75,6 +75,13 @@ from intelligence.kernels.osf10_and_drive_books_alpha_kernels_v13 import (
     bk59_severini_dfs_contest_utility,
     bk60_eager_poisson_td_and_stability,
 )
+from intelligence.kernels.interception_smartfootball_taleb_v14 import (
+    bk61_interception_coach_deviation_and_kneel_guard,
+    bk61_interception_sgp_extreme_script,
+    bk62_smart_football_scheme_matchup_matrix,
+    bk63_taleb_fat_tail_pareto_ceiling,
+    bk64_dfs_positional_vorp_and_leverage,
+)
 from intelligence.models.four_week_realbook_and_parlay_sniper_v12 import (
     build_and_grade_ultrasniper_parlays,
 )
@@ -91,6 +98,7 @@ PROOF_ARTIFACTS = {
     "dfs_200pt_10wk": REPO_ROOT / "data" / "engine" / "phase39_dfs_200pt_correlated_backtest_2026_11_23.json",
     "pfr_2026_w10": REPO_ROOT / "data" / "engine" / "pfr_2026_w10_decoded_reference.json",
     "phase42_osf10_drive_books": REPO_ROOT / "data" / "engine" / "phase42_osf10_and_drive_books_validation_v13_2026_11_23.json",
+    "phase43_interception_taleb": REPO_ROOT / "data" / "engine" / "phase43_interception_smartfootball_taleb_v14_2026_11_23.json",
 }
 
 
@@ -107,7 +115,7 @@ class GSESovereignMasterEngine:
             kernels = json.loads(KERNEL_REGISTRY_PATH.read_text(encoding="utf-8")).get("kernels", [])
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V13",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V14",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),

@@ -337,6 +337,22 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "OSF f6mkr (Fujisaki 2026) NFL Abstention Law: when forced to score every NFL game (half-credit on abstentions), confidence filtering degrades vs ordinary voting; ONLY true PASS abstention (0u wagered when <3 diverse architectures clear confidence margin tau) converts a 50/50 NFL board into 75%+ precision (BK-56).",
         "confidence_impact": "ENFORCE_BK56_PASS_ABSTENTION",
     },
+    {
+        "lesson_id": "MEM-19",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "sgp_extreme_script_and_non_avg_coach",
+        "condition": "same_script_sgp_or_aggressive_coach_2pt_4th",
+        "rule": "Interception (Miller & Davidow 2023) SGP & Coach Law: sportsbook SGP pricers use average-game Gaussian copulas (zero tail dependence) and league-average coaching priors. Real +EV lives in Student-t extreme-script same-direction SGPs (BK-61), non-average aggressive 2-pt/4th-down coaches, and late-game kneeldown scoring fire-drills.",
+        "confidence_impact": "+2_SGP_TAIL_CATALYST",
+    },
+    {
+        "lesson_id": "MEM-20",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "fat_tail_dfs_and_alt_over_ceiling",
+        "condition": "high_adot_or_boom_bust_player_100yd_bonus",
+        "rule": "Taleb (2020) Fat-Tail Law: Gaussian sigma systematically underprices 100+ yd (+3 DK bonus) and 25+ DK-pt explosion tails on heavy-tailed players (Hill alpha <= 4.0). Always evaluate BK-63 Fat-Tail Survival Ratio before fading boom-bust WRs/RBs in GPP DFS or alt-line overs.",
+        "confidence_impact": "+1_GPP_CEILING_BOOST",
+    },
 ]
 
 

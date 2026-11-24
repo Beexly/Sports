@@ -70,6 +70,13 @@ from intelligence.kernels.osf10_and_drive_books_alpha_kernels_v13 import (
     bk59_severini_dfs_contest_utility,
     bk60_eager_poisson_td_and_stability,
 )
+from intelligence.kernels.interception_smartfootball_taleb_v14 import (
+    bk61_interception_coach_deviation_and_kneel_guard,
+    bk61_interception_sgp_extreme_script,
+    bk62_smart_football_scheme_matchup_matrix,
+    bk63_taleb_fat_tail_pareto_ceiling,
+    bk64_dfs_positional_vorp_and_leverage,
+)
 from intelligence.ops.mlops_drift_lineage_memory_hub import EpisodicBettingMemory
 from intelligence.ops.official_llm_channel_router import (
     OfficialFreeLLMChannelRouter,
@@ -346,6 +353,39 @@ class GSEIntelligenceMCPServer:
                 },
             },
             {
+                "name": "evaluate_bk61_bk62_interception_and_scheme",
+                "description": "Compute BK-61 Interception (2023) Student-t extreme-script SGP tail pricing + coach deviation and BK-62 Essential Smart Football / Congelio tactical scheme matchup matrix.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "leg_probs": {"type": "array", "items": {"type": "number"}},
+                        "script_corr_rho": {"type": "number", "default": 0.50},
+                        "book_sgp_decimal_payout": {"type": "number", "default": 4.0},
+                        "def_cover1_man_rate": {"type": "number", "default": 0.28},
+                        "def_cover2_zone_rate": {"type": "number", "default": 0.16},
+                        "def_cover3_zone_rate": {"type": "number", "default": 0.30},
+                        "def_cover4_quarters_rate": {"type": "number", "default": 0.18},
+                        "def_blitz_rate": {"type": "number", "default": 0.27},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_bk63_bk64_taleb_fat_tail_and_vorp",
+                "description": "Compute BK-63 Taleb (2020) Hill Pareto fat-tail survival ratio for 100+ yd / 25+ DK-pt spikes and BK-64 Nathan Braun positional VORP & GPP ownership leverage.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "historical_scores": {"type": "array", "items": {"type": "number"}},
+                        "boom_threshold": {"type": "number", "default": 100.0},
+                        "position": {"type": "string", "default": "WR"},
+                        "salary": {"type": "number", "default": 6000.0},
+                        "proj_dk_pts": {"type": "number", "default": 15.0},
+                        "replacement_pts_at_pos": {"type": "number", "default": 10.5},
+                        "proj_ownership_pct": {"type": "number", "default": 12.0},
+                    },
+                },
+            },
+            {
                 "name": "critique_with_mem0_memory",
                 "description": "Audit a prop candidate against Mem0/Letta episodic betting lessons (MEM-01..MEM-09).",
                 "inputSchema": {
@@ -563,6 +603,43 @@ class GSEIntelligenceMCPServer:
                 prop_line=float(arguments.get("prop_line", 1.5)),
             )
             res = {"bk59_severini_dfs_utility": dfs_u, "bk60_eager_poisson_td": td_p}
+        elif name == "evaluate_bk61_bk62_interception_and_scheme":
+            sgp = (
+                bk61_interception_sgp_extreme_script(
+                    leg_probs=arguments["leg_probs"],
+                    script_corr_rho=float(arguments.get("script_corr_rho", 0.50)),
+                    book_sgp_decimal_payout=float(arguments.get("book_sgp_decimal_payout", 4.0)),
+                )
+                if arguments.get("leg_probs")
+                else None
+            )
+            scheme = bk62_smart_football_scheme_matchup_matrix(
+                def_cover1_man_rate=float(arguments.get("def_cover1_man_rate", 0.28)),
+                def_cover2_zone_rate=float(arguments.get("def_cover2_zone_rate", 0.16)),
+                def_cover3_zone_rate=float(arguments.get("def_cover3_zone_rate", 0.30)),
+                def_cover4_quarters_rate=float(arguments.get("def_cover4_quarters_rate", 0.18)),
+                def_blitz_rate=float(arguments.get("def_blitz_rate", 0.27)),
+            )
+            res = {"bk61_interception_sgp": sgp, "bk62_scheme_matrix": scheme}
+        elif name == "evaluate_bk63_bk64_taleb_fat_tail_and_vorp":
+            ft = (
+                bk63_taleb_fat_tail_pareto_ceiling(
+                    historical_scores=arguments["historical_scores"],
+                    boom_threshold=float(arguments.get("boom_threshold", 100.0)),
+                )
+                if arguments.get("historical_scores")
+                else None
+            )
+            p_boom = ft["p_pareto_boom"] if (ft and ft.get("valid")) else 0.12
+            vorp = bk64_dfs_positional_vorp_and_leverage(
+                position=str(arguments.get("position", "WR")),
+                salary=float(arguments.get("salary", 6000.0)),
+                proj_dk_pts=float(arguments.get("proj_dk_pts", 15.0)),
+                replacement_pts_at_pos=float(arguments.get("replacement_pts_at_pos", 10.5)),
+                p_boom_fat_tail=p_boom,
+                proj_ownership_pct=float(arguments.get("proj_ownership_pct", 12.0)),
+            )
+            res = {"bk63_taleb_fat_tail": ft, "bk64_vorp_leverage": vorp}
         elif name == "critique_with_mem0_memory":
             res = self.memory.critique_prop_candidate(dict(arguments.get("candidate", {})))
         elif name == "check_llm_router_health":

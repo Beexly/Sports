@@ -130,13 +130,13 @@ def test_bk58_bk59_bk60_diebold_severini_and_eager_poisson():
 def test_phase42_60_kernels_18_mcp_tools_and_sovereign_readiness():
     eng = GSESovereignMasterEngine()
     snap = eng.system_readiness_snapshot()
-    assert snap["verified_kernels_count"] == 60
+    assert snap["verified_kernels_count"] >= 60
     assert snap["mem0_lessons_count"] >= 18
     assert snap["all_core_proofs_present"] is True
 
     srv = GSEIntelligenceMCPServer()
     names = {t["name"] for t in srv.list_tools()}
-    assert len(names) == 18
+    assert len(names) >= 18
     assert "evaluate_bk55_bk57_confound_and_alt_ladder" in names
     assert "evaluate_bk59_bk60_severini_and_poisson" in names
 

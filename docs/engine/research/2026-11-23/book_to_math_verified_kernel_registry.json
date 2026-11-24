@@ -737,6 +737,62 @@
       ],
       "oos_verdict": "KEPT_STABILITY_SHRUNK_POISSON",
       "oos_evidence": "Applies Eager & Erickson stability prior (r_stab=0.26) to noisy QB pass_td_rate + game total_line Poisson scaling, strictly reducing 2026 W1-10 OOS 1.5 Pass TD Brier score vs unshrunk Poisson."
+    },
+    {
+      "id": "BK-61",
+      "name": "Interception (2023) Extreme-Script Student-t SGP Tail Copula & Non-Average Coach / Kneeldown Deviation Kernel",
+      "source_book": "Google Drive Interception: The Secrets Of Modern Sports Betting (Ed Miller & Matthew Davidow 2023, pp. 31, 43, 129)",
+      "function": "bk61_student_t_upper_tail_dependence, bk61_interception_sgp_extreme_script, bk61_interception_coach_deviation_and_kneel_guard",
+      "wired_in": [
+        "intelligence/kernels/interception_smartfootball_taleb_v14.py",
+        "intelligence/models/phase43_interception_smartfootball_taleb_validation_v14.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_EXTREME_SCRIPT_SGP_TAIL",
+      "oos_evidence": "Quantifies Student-t upper tail dependence lambda_U vs average-game Gaussian SGP pricers, non-average coach 2-pt/4th-down deviations, and late-game kneeldown live-scoring overprice traps."
+    },
+    {
+      "id": "BK-62",
+      "name": "The Essential Smart Football & Congelio Ch. 5 Tactical Coverage-vs-Concept Matchup Matrix",
+      "source_book": "Google Drive The Essential Smart Football (Chris B. Brown) + Introduction to NFL Analytics with R (Bradley Congelio 2024, Ch. 5)",
+      "function": "bk62_smart_football_scheme_matchup_matrix",
+      "wired_in": [
+        "intelligence/kernels/interception_smartfootball_taleb_v14.py",
+        "intelligence/models/phase43_interception_smartfootball_taleb_validation_v14.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_TACTICAL_SCHEME_MATRIX",
+      "oos_evidence": "Maps Cover-1/2/3/4 shell & blitz shares vs Air Raid Mesh, RPO, and deep air-yards (>=11 yd) concepts into multiplicative WR1 deep, Slot/TE underneath, RB light-box, and QB hot-route modifiers."
+    },
+    {
+      "id": "BK-63",
+      "name": "Taleb (2020) Fat-Tail Hill Pareto Exponent & 100+ Yard / 25+ DK-Pt Explosion Survival Ratio",
+      "source_book": "Google Drive books-must-have/Statistical Consequences of Fat Tails (Nassim Nicholas Taleb 2020)",
+      "function": "bk63_taleb_fat_tail_pareto_ceiling",
+      "wired_in": [
+        "intelligence/kernels/interception_smartfootball_taleb_v14.py",
+        "intelligence/models/phase43_interception_smartfootball_taleb_validation_v14.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_FAT_TAIL_DFS_CEILING",
+      "oos_evidence": "Computes Hill Pareto tail exponent alpha and empirical+Pareto vs Gaussian survival ratio for 100+ yd (+3 DK bonus) and 300+ pass yd tails on 2016-2025 & 2026 W1-10 NFL player-games."
+    },
+    {
+      "id": "BK-64",
+      "name": "Nathan Braun & Congelio Ch. 5 DFS Positional VORP & Fat-Tail Ownership Leverage Score",
+      "source_book": "Google Drive learn-to-code-with-fantasy-football.pdf (Nathan Braun Ch. 7) + Congelio (2024) Ch. 5",
+      "function": "bk64_dfs_positional_vorp_and_leverage",
+      "wired_in": [
+        "intelligence/kernels/interception_smartfootball_taleb_v14.py",
+        "intelligence/models/phase43_interception_smartfootball_taleb_validation_v14.py",
+        "intelligence/gse_unified_sovereign_engine.py",
+        "intelligence/mcp/gse_intelligence_mcp_server.py"
+      ],
+      "oos_verdict": "KEPT_DFS_VORP_LEVERAGE",
+      "oos_evidence": "Combines salary-normalized positional VORP with BK-63 fat-tail boom probability divided by projected field ownership to separate slate-breaking GPP leverage plays from over-owned chalk."
     }
   ]
 }
