@@ -130,7 +130,7 @@ export async function POST(req: Request) {
         returnToStorefront = rVal === "true" || rVal === "1";
         const eVal = formData.get("email");
         email = typeof eVal === "string" && eVal.trim() ? eVal.trim() : undefined;
-        const pVal = formData.get("plan");
+        const pVal = formData.get("plan") || formData.get("planId");
         plan = typeof pVal === "string" && pVal.trim() ? pVal.trim() : undefined;
       }
     } else {
@@ -139,7 +139,8 @@ export async function POST(req: Request) {
       creditBack = Boolean(body.creditBack);
       returnToStorefront = Boolean(body.returnToStorefront);
       email = typeof body.email === "string" ? body.email : undefined;
-      plan = typeof body.plan === "string" ? body.plan : undefined;
+      const rawPlan = body.plan ?? body.planId;
+      plan = typeof rawPlan === "string" && rawPlan.trim() ? rawPlan.trim() : undefined;
     }
 
     if (!packageSlug || typeof packageSlug !== "string") {

@@ -1,6 +1,6 @@
 {
   "schema": "gse.sniper_card.v1",
-  "generated_at_utc": "2026-11-24T00:45:01.437082+00:00",
+  "generated_at_utc": "2026-11-24T01:11:28.805010+00:00",
   "status": "ACTIVE",
   "unlocked": true,
   "max_plays_per_week": 5,
@@ -69,6 +69,34 @@
         "gatePassed": true,
         "walkforwardVerified": true,
         "merkleCommittedAt": "2026-11-24T00:44:55Z"
+      }
+    },
+    {
+      "id": "w12_tday_2026_12_kc_buf_spread",
+      "gameId": "2026_12_KC_BUF",
+      "market": "SPREAD",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-27T01:20:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-24T01:11:28Z"
+      }
+    },
+    {
+      "id": "w12_tday_2026_12_den_pit_spread",
+      "gameId": "2026_12_DEN_PIT",
+      "market": "SPREAD",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-27T20:00:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-24T01:11:28Z"
       }
     }
   ]

@@ -1,6 +1,6 @@
 {
   "schema": "gse_week12_thanksgiving_pack_v1",
-  "generated_at_utc": "2026-11-24T00:45:01Z",
+  "generated_at_utc": "2026-11-24T01:11:28Z",
   "sku": "week-12-thanksgiving-slate",
   "price_usd": 14,
   "games": [
@@ -10,12 +10,12 @@
       "weekday": "Wednesday",
       "matchup": "GB@LA",
       "indoor": true,
-      "market_total": 45.5,
-      "market_home_spread": -3.5,
-      "projected_total": 46.795,
-      "projected_home_margin": 3.2,
-      "ml_total_residual": 0.705,
-      "ml_margin_residual": -0.2998
+      "market_total": 44.5,
+      "market_home_spread": -2.5,
+      "projected_total": 44.82,
+      "projected_home_margin": -0.9,
+      "p_home_cover": 0.2479,
+      "approved_side": "PASS"
     },
     {
       "game_id": "2026_12_CHI_DET",
@@ -25,23 +25,23 @@
       "indoor": true,
       "market_total": 55.5,
       "market_home_spread": 2.5,
-      "projected_total": 57.129,
-      "projected_home_margin": -3.179,
-      "ml_total_residual": 0.3613,
-      "ml_margin_residual": -0.6792
+      "projected_total": 55.89,
+      "projected_home_margin": -5.98,
+      "p_home_cover": 0.2422,
+      "approved_side": "PASS"
     },
     {
       "game_id": "2026_12_PHI_DAL",
       "gameday": "2026-11-26",
       "weekday": "Thursday",
       "matchup": "PHI@DAL",
-      "indoor": false,
-      "market_total": 47.5,
+      "indoor": true,
+      "market_total": 48.5,
       "market_home_spread": -8.5,
-      "projected_total": 47.643,
-      "projected_home_margin": 8.178,
-      "ml_total_residual": 0.2596,
-      "ml_margin_residual": -0.322
+      "projected_total": 48.93,
+      "projected_home_margin": 5.04,
+      "p_home_cover": 0.2434,
+      "approved_side": "PASS"
     },
     {
       "game_id": "2026_12_KC_BUF",
@@ -49,12 +49,12 @@
       "weekday": "Thursday",
       "matchup": "KC@BUF",
       "indoor": false,
-      "market_total": 50.5,
+      "market_total": 48.5,
       "market_home_spread": -3.0,
-      "projected_total": 50.471,
-      "projected_home_margin": 2.617,
-      "ml_total_residual": -0.0519,
-      "ml_margin_residual": -0.3828
+      "projected_total": 45.21,
+      "projected_home_margin": 6.19,
+      "p_home_cover": 0.7362,
+      "approved_side": "BUF -3"
     },
     {
       "game_id": "2026_12_DEN_PIT",
@@ -62,12 +62,12 @@
       "weekday": "Friday",
       "matchup": "DEN@PIT",
       "indoor": false,
-      "market_total": 40.5,
-      "market_home_spread": 1.5,
-      "projected_total": 40.453,
-      "projected_home_margin": -1.462,
-      "ml_total_residual": -0.0855,
-      "ml_margin_residual": 0.0383
+      "market_total": 38.5,
+      "market_home_spread": 3.0,
+      "projected_total": 34.33,
+      "projected_home_margin": 0.2,
+      "p_home_cover": 0.7371,
+      "approved_side": "PIT +3"
     }
   ]
 }

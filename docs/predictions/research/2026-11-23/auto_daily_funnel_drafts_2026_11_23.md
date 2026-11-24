@@ -7,7 +7,7 @@
 - **Self-Reply Funnel Link:** Live matchups and public ledger: https://www.galaxysportsedge.com/matchups | https://www.galaxysportsedge.com/record
 
 ## Draft 2: `draft_crossbook_pulse` (`soft_book_macro`)
-- **Root Post (zero external links):** Live Cross-Book Soft-Line Pulse: 100 standard line discrepancies and 7 correlated same-team stacks surfaced across PrizePicks vs Underdog (NFL 49, NBA 51, NHL 0). Specific player legs remain gated inside GSE Pro.
+- **Root Post (zero external links):** Live Cross-Book Soft-Line Pulse: 139 standard line discrepancies and 8 correlated same-team stacks surfaced across PrizePicks vs Underdog (NFL 103, NBA 36, NHL 0). Specific player legs remain gated inside GSE Pro.
 - **Self-Reply Funnel Link:** Inspect top public price gaps and GSE Pro Founding access: https://www.galaxysportsedge.com/ev
 
 ## Draft 3: `draft_nova_codex` (`nova_guided_learning`)

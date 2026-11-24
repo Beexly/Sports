@@ -1,0 +1,659 @@
+{
+  "schema": "gse_week12_thanksgiving_calibrated_card_v1",
+  "generated_at_utc": "2026-11-24T01:11:28Z",
+  "walkforward_verified_positive": true,
+  "walkforward_record": "16-6-1",
+  "sniper_card": [
+    {
+      "pickId": "w12_tday_2026_12_kc_buf_spread",
+      "gameId": "2026_12_KC_BUF",
+      "matchup": "KC@BUF",
+      "market": "SPREAD",
+      "selection": "BUF -3",
+      "line": -3.0,
+      "american_odds": -110,
+      "grade": "STRONG_PLAY",
+      "tier": "STANDARD_TIER_B",
+      "confidence": "74/100",
+      "p_mean": 0.7362,
+      "p_low_90": 0.6136,
+      "p_high_90": 0.8157,
+      "edge": 0.2362,
+      "units": "0.5u",
+      "environment": "outdoor",
+      "kickoff_utc": "2026-11-27T01:20:00Z"
+    },
+    {
+      "pickId": "w12_tday_2026_12_den_pit_spread",
+      "gameId": "2026_12_DEN_PIT",
+      "matchup": "DEN@PIT",
+      "market": "SPREAD",
+      "selection": "PIT +3",
+      "line": 3.0,
+      "american_odds": -110,
+      "grade": "STRONG_PLAY",
+      "tier": "STANDARD_TIER_B",
+      "confidence": "74/100",
+      "p_mean": 0.7371,
+      "p_low_90": 0.5909,
+      "p_high_90": 0.8232,
+      "edge": 0.2371,
+      "units": "0.5u",
+      "environment": "outdoor",
+      "kickoff_utc": "2026-11-27T20:00:00Z"
+    }
+  ],
+  "games": [
+    {
+      "game_id": "2026_12_GB_LA",
+      "event_id": "401873079",
+      "matchup": "GB@LA",
+      "commence_time_utc": "2026-11-26T01:00:00Z",
+      "gameday": "2026-11-25",
+      "weekday": "Wednesday",
+      "environment": "indoor_dome",
+      "market_home_spread_fav": 2.5,
+      "market_total": 44.5,
+      "weather": {
+        "temp_f": 70.0,
+        "wind_mph": 0.0,
+        "indoor_neutral": 1.0,
+        "air_density_ratio": 1.0,
+        "drag_coeff": 0.12,
+        "passing_suppression_index": 0.0,
+        "kicking_difficulty_index": 0.0,
+        "expected_total_drop_pts": 0.0
+      },
+      "rest": {
+        "away_days": 11.0,
+        "home_days": 11.0,
+        "home_fatigue": 0.018051,
+        "away_fatigue": 0.018051,
+        "rest_fatigue_edge": 0.0,
+        "short_week_flag": 0.0
+      },
+      "trench_ridge": {
+        "GB": [
+          0.00612,
+          -0.00388
+        ],
+        "LA": [
+          0.01198,
+          -0.02582
+        ]
+      },
+      "injuries": {
+        "GB": [
+          "Skyy Moore (WR): Questionable",
+          "Bo Melton (WR): Questionable",
+          "Travis Glover (OT): Questionable",
+          "Micah Parsons (DE): Out",
+          "Josh Jacobs (RB): Out"
+        ],
+        "LA": [
+          "Kobie Turner (DE): Injured Reserve",
+          "Myles Garrett (DE): Questionable",
+          "Coleman Shelton (C): Out",
+          "Terrance Ferguson (TE): Injured Reserve",
+          "Kam Curl (S): Questionable"
+        ]
+      },
+      "jev_synthesis": {
+        "status": "live_jev_w12",
+        "home_cover_situational_tilt": {
+          "type": "choice",
+          "choice": "home",
+          "probabilities": {
+            "away": 0.27,
+            "neutral": 0.18,
+            "home": 0.55
+          },
+          "confidence": 0.33
+        },
+        "scoring_tempo_tilt": {
+          "type": "choice",
+          "choice": "higher",
+          "probabilities": {
+            "lower": 0.01,
+            "neutral": 0.49,
+            "higher": 0.5
+          },
+          "confidence": 0.25
+        },
+        "short_week_upset_risk": {
+          "type": "noul",
+          "noul": 0.37
+        }
+      },
+      "jev_logit_nudge": 0.02604,
+      "p_home_cover": 0.2479,
+      "p_home_ci90": [
+        0.2332,
+        0.2594
+      ],
+      "projected_total": 44.82,
+      "projected_home_margin": -0.9,
+      "side_evaluations": [
+        {
+          "side": "HOME",
+          "selection": "LA -2.5",
+          "line": -2.5,
+          "p_mean": 0.2479,
+          "p_low_90": 0.2332,
+          "p_high_90": 0.2594,
+          "approved": false,
+          "reasons": [
+            "FAIL_DROPCONNECT_CI_GATE:0.2332<0.5388"
+          ],
+          "claimed_edge": -0.2521,
+          "breakeven_prob": 0.5238,
+          "conservative_edge_vs_vig": -0.2906
+        },
+        {
+          "side": "AWAY",
+          "selection": "GB +2.5",
+          "line": 2.5,
+          "p_mean": 0.7521,
+          "p_low_90": 0.7406,
+          "p_high_90": 0.7668,
+          "approved": false,
+          "reasons": [
+            "QUARANTINE_EXTREME_DIVERGENCE:0.2521>0.2500"
+          ],
+          "claimed_edge": 0.2521,
+          "breakeven_prob": 0.5238,
+          "conservative_edge_vs_vig": 0.2168
+        }
+      ],
+      "approved_selection": "PASS"
+    },
+    {
+      "game_id": "2026_12_CHI_DET",
+      "event_id": "401873081",
+      "matchup": "CHI@DET",
+      "commence_time_utc": "2026-11-26T18:00:00Z",
+      "gameday": "2026-11-26",
+      "weekday": "Thursday",
+      "environment": "indoor_dome",
+      "market_home_spread_fav": -2.5,
+      "market_total": 55.5,
+      "weather": {
+        "temp_f": 70.0,
+        "wind_mph": 0.0,
+        "indoor_neutral": 1.0,
+        "air_density_ratio": 1.0,
+        "drag_coeff": 0.12,
+        "passing_suppression_index": 0.0,
+        "kicking_difficulty_index": 0.0,
+        "expected_total_drop_pts": 0.0
+      },
+      "rest": {
+        "away_days": 4.0,
+        "home_days": 4.0,
+        "home_fatigue": 0.117181,
+        "away_fatigue": 0.117181,
+        "rest_fatigue_edge": 0.0,
+        "short_week_flag": 1.0
+      },
+      "trench_ridge": {
+        "CHI": [
+          0.02105,
+          0.02137
+        ],
+        "DET": [
+          -0.01006,
+          0.01851
+        ]
+      },
+      "injuries": {
+        "CHI": [
+          "Kyler Gordon (CB): Out",
+          "Roschon Johnson (RB): Questionable",
+          "Zavier Scott (RB): Injured Reserve",
+          "Kentavius Street (DT): Injured Reserve",
+          "Braxton Jones (OT): Injured Reserve"
+        ],
+        "DET": [
+          "Chuck Clark (S): Questionable",
+          "Skyler Gill-Howard (DT): Questionable",
+          "DJ Wonnum (LB): Questionable",
+          "Sam LaPorta (TE): Questionable",
+          "Ennis Rakestraw Jr. (CB): Out"
+        ]
+      },
+      "jev_synthesis": {
+        "status": "live_jev_w12",
+        "home_cover_situational_tilt": {
+          "type": "choice",
+          "choice": "home",
+          "probabilities": {
+            "away": 0.29,
+            "neutral": 0.27,
+            "home": 0.44
+          },
+          "confidence": 0.16
+        },
+        "scoring_tempo_tilt": {
+          "type": "choice",
+          "choice": "higher",
+          "probabilities": {
+            "lower": 0.02,
+            "neutral": 0.36,
+            "higher": 0.62
+          },
+          "confidence": 0.43
+        },
+        "short_week_upset_risk": {
+          "type": "noul",
+          "noul": 0.64
+        }
+      },
+      "jev_logit_nudge": 0.01592,
+      "p_home_cover": 0.2422,
+      "p_home_ci90": [
+        0.2282,
+        0.2544
+      ],
+      "projected_total": 55.89,
+      "projected_home_margin": -5.98,
+      "side_evaluations": [
+        {
+          "side": "HOME",
+          "selection": "DET +2.5",
+          "line": 2.5,
+          "p_mean": 0.2422,
+          "p_low_90": 0.2282,
+          "p_high_90": 0.2544,
+          "approved": false,
+          "reasons": [
+            "FAIL_DROPCONNECT_CI_GATE:0.2282<0.5388"
+          ],
+          "claimed_edge": -0.2578,
+          "breakeven_prob": 0.5238,
+          "conservative_edge_vs_vig": -0.2956
+        },
+        {
+          "side": "AWAY",
+          "selection": "CHI -2.5",
+          "line": -2.5,
+          "p_mean": 0.7578,
+          "p_low_90": 0.7456,
+          "p_high_90": 0.7718,
+          "approved": false,
+          "reasons": [
+            "QUARANTINE_EXTREME_DIVERGENCE:0.2578>0.2500"
+          ],
+          "claimed_edge": 0.2578,
+          "breakeven_prob": 0.5238,
+          "conservative_edge_vs_vig": 0.2218
+        }
+      ],
+      "approved_selection": "PASS"
+    },
+    {
+      "game_id": "2026_12_PHI_DAL",
+      "event_id": "401873080",
+      "matchup": "PHI@DAL",
+      "commence_time_utc": "2026-11-26T21:30:00Z",
+      "gameday": "2026-11-26",
+      "weekday": "Thursday",
+      "environment": "indoor_dome",
+      "market_home_spread_fav": 8.5,
+      "market_total": 48.5,
+      "weather": {
+        "temp_f": 70.0,
+        "wind_mph": 0.0,
+        "indoor_neutral": 1.0,
+        "air_density_ratio": 1.0,
+        "drag_coeff": 0.12,
+        "passing_suppression_index": 0.0,
+        "kicking_difficulty_index": 0.0,
+        "expected_total_drop_pts": 0.0
+      },
+      "rest": {
+        "away_days": 4.0,
+        "home_days": 4.0,
+        "home_fatigue": 0.117181,
+        "away_fatigue": 0.117181,
+        "rest_fatigue_edge": 0.0,
+        "short_week_flag": 1.0
+      },
+      "trench_ridge": {
+        "PHI": [
+          -0.01856,
+          -0.02782
+        ],
+        "DAL": [
+          0.01325,
+          -0.01502
+        ]
+      },
+      "injuries": {
+        "PHI": [
+          "Will Shipley (RB): Questionable",
+          "Tanner McKee (QB): Questionable",
+          "Jonathan Jones (CB): Questionable",
+          "Arnold Ebiketie (LB): Questionable",
+          "Dallas Goedert (TE): Questionable"
+        ],
+        "DAL": [
+          "Dee Winters (LB): Questionable",
+          "Jake Ferguson (TE): Out",
+          "DaRon Bland (CB): Injured Reserve",
+          "P.J. Locke (S): Out",
+          "Jonathan Mingo (WR): Out"
+        ]
+      },
+      "jev_synthesis": {
+        "status": "live_jev_w12",
+        "home_cover_situational_tilt": {
+          "type": "choice",
+          "choice": "away",
+          "probabilities": {
+            "away": 0.47,
+            "neutral": 0.23,
+            "home": 0.3
+          },
+          "confidence": 0.2
+        },
+        "scoring_tempo_tilt": {
+          "type": "choice",
+          "choice": "higher",
+          "probabilities": {
+            "lower": 0.03,
+            "neutral": 0.28,
+            "higher": 0.69
+          },
+          "confidence": 0.53
+        },
+        "short_week_upset_risk": {
+          "type": "noul",
+          "noul": 0.71
+        }
+      },
+      "jev_logit_nudge": -0.01948,
+      "p_home_cover": 0.2434,
+      "p_home_ci90": [
+        0.2253,
+        0.2588
+      ],
+      "projected_total": 48.93,
+      "projected_home_margin": 5.04,
+      "side_evaluations": [
+        {
+          "side": "HOME",
+          "selection": "DAL -8.5",
+          "line": -8.5,
+          "p_mean": 0.2434,
+          "p_low_90": 0.2253,
+          "p_high_90": 0.2588,
+          "approved": false,
+          "reasons": [
+            "FAIL_DROPCONNECT_CI_GATE:0.2253<0.5388"
+          ],
+          "claimed_edge": -0.2566,
+          "breakeven_prob": 0.5238,
+          "conservative_edge_vs_vig": -0.2985
+        },
+        {
+          "side": "AWAY",
+          "selection": "PHI +8.5",
+          "line": 8.5,
+          "p_mean": 0.7566,
+          "p_low_90": 0.7412,
+          "p_high_90": 0.7747,
+          "approved": false,
+          "reasons": [
+            "QUARANTINE_EXTREME_DIVERGENCE:0.2566>0.2500"
+          ],
+          "claimed_edge": 0.2566,
+          "breakeven_prob": 0.5238,
+          "conservative_edge_vs_vig": 0.2174
+        }
+      ],
+      "approved_selection": "PASS"
+    },
+    {
+      "game_id": "2026_12_KC_BUF",
+      "event_id": "401873082",
+      "matchup": "KC@BUF",
+      "commence_time_utc": "2026-11-27T01:20:00Z",
+      "gameday": "2026-11-26",
+      "weekday": "Thursday",
+      "environment": "outdoor",
+      "market_home_spread_fav": 3.0,
+      "market_total": 48.5,
+      "weather": {
+        "temp_f": 36.0,
+        "wind_mph": 13.9,
+        "indoor_neutral": 0.0,
+        "air_density_ratio": 1.0586,
+        "drag_coeff": 0.2142,
+        "passing_suppression_index": 0.1503,
+        "kicking_difficulty_index": 0.2683,
+        "expected_total_drop_pts": -2.6509
+      },
+      "rest": {
+        "away_days": 5.0,
+        "home_days": 5.0,
+        "home_fatigue": 0.084548,
+        "away_fatigue": 0.084548,
+        "rest_fatigue_edge": 0.0,
+        "short_week_flag": 1.0
+      },
+      "trench_ridge": {
+        "KC": [
+          -0.00396,
+          -0.01859
+        ],
+        "BUF": [
+          0.0167,
+          0.03856
+        ]
+      },
+      "injuries": {
+        "KC": [
+          "Noah Gray (TE): Questionable",
+          "Kenneth Walker III (RB): Out",
+          "Trey Smith (G): Out",
+          "Jaylon Moore (OT): Out",
+          "Ben VanSumeren (FB): Questionable"
+        ],
+        "BUF": [
+          "Dorian Williams (LB): Out",
+          "Greg Rousseau (LB): Questionable",
+          "Christian Benford (CB): Out",
+          "Damar Hamlin (S): Questionable",
+          "Spencer Brown (OT): Questionable"
+        ]
+      },
+      "jev_synthesis": {
+        "status": "live_jev_w12",
+        "home_cover_situational_tilt": {
+          "type": "choice",
+          "choice": "home",
+          "probabilities": {
+            "away": 0.08,
+            "neutral": 0.13,
+            "home": 0.79
+          },
+          "confidence": 0.68
+        },
+        "scoring_tempo_tilt": {
+          "type": "choice",
+          "choice": "lower",
+          "probabilities": {
+            "lower": 0.99,
+            "neutral": 0.01,
+            "higher": 0.0
+          },
+          "confidence": 0.98
+        },
+        "short_week_upset_risk": {
+          "type": "noul",
+          "noul": 0.68
+        }
+      },
+      "jev_logit_nudge": 0.05176,
+      "p_home_cover": 0.7362,
+      "p_home_ci90": [
+        0.6136,
+        0.8157
+      ],
+      "projected_total": 45.21,
+      "projected_home_margin": 6.19,
+      "side_evaluations": [
+        {
+          "side": "HOME",
+          "selection": "BUF -3",
+          "line": -3.0,
+          "p_mean": 0.7362,
+          "p_low_90": 0.6136,
+          "p_high_90": 0.8157,
+          "approved": true,
+          "reasons": [],
+          "claimed_edge": 0.2362,
+          "breakeven_prob": 0.5238,
+          "conservative_edge_vs_vig": 0.0898
+        },
+        {
+          "side": "AWAY",
+          "selection": "KC +3",
+          "line": 3.0,
+          "p_mean": 0.2638,
+          "p_low_90": 0.1843,
+          "p_high_90": 0.3864,
+          "approved": false,
+          "reasons": [
+            "FAIL_DROPCONNECT_CI_GATE:0.1843<0.5388"
+          ],
+          "claimed_edge": -0.2362,
+          "breakeven_prob": 0.5238,
+          "conservative_edge_vs_vig": -0.3395
+        }
+      ],
+      "approved_selection": "BUF -3"
+    },
+    {
+      "game_id": "2026_12_DEN_PIT",
+      "event_id": "401873083",
+      "matchup": "DEN@PIT",
+      "commence_time_utc": "2026-11-27T20:00:00Z",
+      "gameday": "2026-11-27",
+      "weekday": "Friday",
+      "environment": "outdoor",
+      "market_home_spread_fav": -3.0,
+      "market_total": 38.5,
+      "weather": {
+        "temp_f": 37.5,
+        "wind_mph": 15.5,
+        "indoor_neutral": 0.0,
+        "air_density_ratio": 1.0554,
+        "drag_coeff": 0.2235,
+        "passing_suppression_index": 0.1898,
+        "kicking_difficulty_index": 0.3306,
+        "expected_total_drop_pts": -3.5165
+      },
+      "rest": {
+        "away_days": 5.0,
+        "home_days": 5.0,
+        "home_fatigue": 0.084548,
+        "away_fatigue": 0.084548,
+        "rest_fatigue_edge": 0.0,
+        "short_week_flag": 1.0
+      },
+      "trench_ridge": {
+        "DEN": [
+          0.04238,
+          0.02962
+        ],
+        "PIT": [
+          0.00672,
+          -0.01196
+        ]
+      },
+      "injuries": {
+        "DEN": [
+          "Brandon Jones (S): Out",
+          "Caleb Lohner (TE): Injured Reserve",
+          "Eyioma Uwazurike (DE): Injured Reserve",
+          "RJ Harvey (RB): Injured Reserve",
+          "Tyler Badie (RB): Injured Reserve"
+        ],
+        "PIT": [
+          "Michael Pittman Jr. (WR): Injured Reserve",
+          "Alex Highsmith (LB): Doubtful",
+          "Nick Herbig (LB): Out",
+          "Gennings Dunker (G): Injured Reserve",
+          "Mason McCormick (G): Injured Reserve"
+        ]
+      },
+      "jev_synthesis": {
+        "status": "live_jev_w12",
+        "home_cover_situational_tilt": {
+          "type": "choice",
+          "choice": "home",
+          "probabilities": {
+            "away": 0.31,
+            "neutral": 0.29,
+            "home": 0.4
+          },
+          "confidence": 0.1
+        },
+        "scoring_tempo_tilt": {
+          "type": "choice",
+          "choice": "lower",
+          "probabilities": {
+            "lower": 1.0,
+            "neutral": 0.0,
+            "higher": 0.0
+          },
+          "confidence": 1.0
+        },
+        "short_week_upset_risk": {
+          "type": "noul",
+          "noul": 0.63
+        }
+      },
+      "jev_logit_nudge": 0.01084,
+      "p_home_cover": 0.7371,
+      "p_home_ci90": [
+        0.5909,
+        0.8232
+      ],
+      "projected_total": 34.33,
+      "projected_home_margin": 0.2,
+      "side_evaluations": [
+        {
+          "side": "HOME",
+          "selection": "PIT +3",
+          "line": 3.0,
+          "p_mean": 0.7371,
+          "p_low_90": 0.5909,
+          "p_high_90": 0.8232,
+          "approved": true,
+          "reasons": [],
+          "claimed_edge": 0.2371,
+          "breakeven_prob": 0.5238,
+          "conservative_edge_vs_vig": 0.0671
+        },
+        {
+          "side": "AWAY",
+          "selection": "DEN -3",
+          "line": -3.0,
+          "p_mean": 0.2629,
+          "p_low_90": 0.1768,
+          "p_high_90": 0.4091,
+          "approved": false,
+          "reasons": [
+            "FAIL_DROPCONNECT_CI_GATE:0.1768<0.5388"
+          ],
+          "claimed_edge": -0.2371,
+          "breakeven_prob": 0.5238,
+          "conservative_edge_vs_vig": -0.347
+        }
+      ],
+      "approved_selection": "PIT +3"
+    }
+  ]
+}

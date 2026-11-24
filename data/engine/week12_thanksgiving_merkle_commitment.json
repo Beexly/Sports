@@ -1,0 +1,29 @@
+{
+  "schema": "gse_merkle_slate_commitment_v1",
+  "slateKey": "w12_thanksgiving_5game_sniper",
+  "frozenAtUtc": "2026-11-24T01:11:28Z",
+  "committed_count": 2,
+  "merkle_root": "9e7512cbac7b3282f6163eed97cbd6ce494fc7e3220a48f3e3c81e180d70799e",
+  "leaves": [
+    {
+      "pickId": "w12_tday_2026_12_kc_buf_spread",
+      "canonicalPayload": "2026_12_KC_BUF|SPREAD|BUF -3|-3.0|-110|STRONG_PLAY|2026-11-27T01:20:00Z",
+      "contentHash": "b726858f4a3b41d90b56ffc734bd82fd2191c0e0bd60455f3b8f6bf65f786e3b",
+      "frozenAt": "2026-11-24T01:11:28Z",
+      "kickoffAt": "2026-11-27T01:20:00Z",
+      "grade": "STRONG_PLAY"
+    },
+    {
+      "pickId": "w12_tday_2026_12_den_pit_spread",
+      "canonicalPayload": "2026_12_DEN_PIT|SPREAD|PIT +3|3.0|-110|STRONG_PLAY|2026-11-27T20:00:00Z",
+      "contentHash": "7efaf139d8d05ecb39a49378a2faf5303f9ebcd12f5e3121471827e50e2170f5",
+      "frozenAt": "2026-11-24T01:11:28Z",
+      "kickoffAt": "2026-11-27T20:00:00Z",
+      "grade": "STRONG_PLAY"
+    }
+  ],
+  "targets": {
+    "neon_configured": false,
+    "r2_configured": false
+  }
+}
