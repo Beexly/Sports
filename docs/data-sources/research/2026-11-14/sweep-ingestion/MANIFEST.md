@@ -973,3 +973,23 @@ github.com/yhilpisch/py4f returned HTTP 404, unresolved.
 Motif spot-verified: 66 lines, 16 keys in canonical order,
 0 em/en dashes, headline items present.
 Running corpus total: 14,145 records.
+## 2026-11-24 Instagram For You AM delta
+
+File: delta-2026-11-24-ig-am.jsonl (37,125 bytes, 51 records)
+Source report: 2026-11-24-AM.md (Instagram For You discovery
+sweep, morning run). 71 feed positions (56 organic + 15 ads),
+51 NEW, 5 duplicates skipped by the sweep itself. 20
+dossiered + 31 inventoried-only, all 51 ID-keyed (shortcode),
+0 duplicates against 14,110 existing keys scanned. No count
+discrepancy: the report lists exactly 20 dossiers and 31
+inventoried lines. Strongest: Rune (anomalyco/rune), native
+GPU-rendered Rust UI framework, verdict TEST; provenance
+corrected in-record (the on-screen rune-runtime path 404s).
+One blocked item (@whatsapp post page not found) still
+carried a shortcode and feed-level caption, so it was
+converted with the limitation noted. The 15 ads hold no
+records per contract (one relevant ad, Ramp Stack 45-day
+trial, recorded in the report only, terms UNVERIFIED).
+Motif spot-verified: 51 lines, 16 keys in canonical order,
+0 em/en dashes, headline items present.
+Running corpus total: 14,196 records.
