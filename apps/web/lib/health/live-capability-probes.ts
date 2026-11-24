@@ -12,7 +12,7 @@
  */
 
 import { db } from "@sports/db";
-import { REFRESH_STALE_AFTER_MINUTES } from "@/lib/data-reliability/refresh-sla";
+import { classifyRefreshFreshnessQuietWindowAware } from "@/lib/data-reliability/refresh-sla";
 import {
   loadSettlementHealth,
   type SettlementHealthBand,
@@ -31,6 +31,12 @@ export type HealthCheck = {
   detail?: string;
   lastSuccessAt?: string;
   ageMinutes?: number;
+  /**
+   * Age with the declared Neon quiet window discounted. Present on the
+   * ingestion check only; the SLA verdict is computed from this, while
+   * `ageMinutes` stays the raw age for display.
+   */
+  effectiveAgeMinutes?: number;
 };
 
 export interface LiveCapabilityProbeResult {
@@ -162,16 +168,28 @@ export async function computeLiveCapabilityProbes(): Promise<LiveCapabilityProbe
         detail: "No odds-inserting successful runs recorded",
       };
     } else {
-      const ageMs = Date.now() - lastSuccessRun.completedAt.getTime();
-      const ageMinutes = Math.round(ageMs / (1000 * 60));
       // Use the shared Refresh SLA instead of a hard-coded 2h. The old 2h
       // magic number caused false 503s (the deployed fallback cron is daily,
       // schedulers jitter) and disagreed with Jarvis. See refresh-sla.ts.
+      //
+      // Quiet-window aware: no refresh cron is scheduled inside the declared
+      // 02:30-06:30 CT Neon window, so the last success ALWAYS ages across it.
+      // Counting that idle time produced a 503 for ~75 minutes every night.
+      // `ageMinutes` stays raw for display; the verdict uses the effective age.
+      const freshness = classifyRefreshFreshnessQuietWindowAware(
+        lastSuccessRun.completedAt,
+        new Date(),
+      );
+      const quietNote =
+        freshness.quietWindowMinutes > 0
+          ? `; ${freshness.effectiveAgeMinutes}m effective outside the 02:30-06:30 CT quiet window`
+          : "";
       checks["ingestion"] = {
-        status: ageMinutes > REFRESH_STALE_AFTER_MINUTES ? "error" : "ok",
-        detail: `Last success: ${lastSuccessRun.completedAt.toISOString()} (${ageMinutes}m ago)`,
+        status: freshness.status === "stale" ? "error" : "ok",
+        detail: `Last success: ${lastSuccessRun.completedAt.toISOString()} (${freshness.ageMinutes}m ago${quietNote})`,
         lastSuccessAt: lastSuccessRun.completedAt.toISOString(),
-        ageMinutes,
+        ageMinutes: freshness.ageMinutes ?? undefined,
+        effectiveAgeMinutes: freshness.effectiveAgeMinutes ?? undefined,
       };
     }
   } catch {

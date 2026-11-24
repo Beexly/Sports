@@ -3,6 +3,16 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24 (Hermes takeover cycle - quiet-window aware refresh SLA: the nightly /api/health 503)
+
+**Changed:** `/api/health` no longer counts the declared Neon quiet window as staleness. `refresh-sla.ts` owns the window bounds (`REFRESH_QUIET_START_MINUTES_CT = 150`, `REFRESH_QUIET_END_MINUTES_CT = 390`, 02:30-06:30 CT), `getQuietZoneMinuteOfDay`, `isRefreshQuietWindow`, `quietWindowOverlapMinutes` and `classifyRefreshFreshnessQuietWindowAware`; `lib/cron/neon-sleep-window.ts` imports those bounds instead of duplicating 150/390; `live-capability-probes.ts` keeps the raw `ageMinutes` for display, adds `effectiveAgeMinutes`, and computes the 503 verdict from the effective age; `health-alert-decision.ts` applies its 90m paging threshold to the effective age and prints both numbers when they differ. Doc: `docs/engine/research/2026-11-24/quiet-window-aware-refresh-sla.md`.
+
+**Proven:** Live 2026-11-24 reproduction - last odds-inserting `IngestionRun` 07:48:18Z, next refresh 13:00Z, `/api/health` 503 with `ingestion.ageMinutes` past 240 for ~75 minutes. With the fix the same timestamps give 57m effective at 12:45Z and 72m at 13:00Z (ok), while a run that never lands still reads 222m effective at 15:30Z and pages. Tests: refresh-sla 16 (includes both DST transition days), health-alert-decision 25, health-ingestion-odds-freshness 5 (540m outage still pages at 390m effective), health-route 18 (the executed block now pins its clock to 20:00Z so the stale expectation cannot flip with the hour), traffic-heartbeat 13; all pass. `tsc -p apps/web/tsconfig.json` reports 92 errors, all in files this change does not touch. trust-gate OK (4895 files), em-dash-scan OK.
+
+**Not proven / gaps:** `traffic-heartbeat.ts` still triggers off the raw age, so as written it can attempt ingestion inside the quiet window (it wrote 0 rows during the observed gap, so it is not a working mitigator either way). Its guard belongs in its own change. The nightly gap itself stays, per the Neon cost directive - nothing was scheduled inside the window, and no public pick, board or ledger flag was touched.
+
+**Next role:** If the health endpoint is expected to page on a real outage that begins *before* the quiet window and continues through it, note the effective age cannot see the quiet hours by design - the pre-window portion is still counted, so genuine failures surface after 06:30 CT.
+
 ## 2026-11-24 — Weekly cadence v1.0 Tue 06:35 CT seal (Week 12)
 
 **Changed:** Ran the v1.0 Tuesday seal cadence for NFL Week 12 (ISO 2026-W48). Deliverable: `docs/predictions/research/2026-11-24/cadence_tick_mon_tue_fine_tune_seal_sun_early_w12.json` (191 lines, merkle `f23b73c583928f41...`, phase `MON_TUE_FINE_TUNE_SEAL`, slot `SUN_EARLY`, v1.0).

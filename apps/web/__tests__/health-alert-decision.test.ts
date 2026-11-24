@@ -31,6 +31,44 @@ describe("classifyHealthAlertSnapshot", () => {
     expect(snap.ingestionAgeMinutes).toBe(120);
   });
 
+  it("does NOT page for raw age inside the declared quiet window", () => {
+    // The nightly gap: raw age 297m at 12:45Z, but 240m of it was the
+    // 02:30-06:30 CT window no refresh cron runs inside. Effective age 57m.
+    const snap = classifyHealthAlertSnapshot({
+      checks: {
+        database: { status: "ok" },
+        ingestion: {
+          status: "ok",
+          ageMinutes: 297,
+          effectiveAgeMinutes: 57,
+          detail: "quiet window",
+        },
+      },
+      capabilities: [],
+    });
+    expect(snap.unhealthy).toBe(false);
+    // Raw age is still reported, so nothing is hidden.
+    expect(snap.ingestionAgeMinutes).toBe(297);
+  });
+
+  it("pages when the effective age (not the raw one) is genuinely stale", () => {
+    const snap = classifyHealthAlertSnapshot({
+      checks: {
+        database: { status: "ok" },
+        ingestion: {
+          status: "error",
+          ageMinutes: 462,
+          effectiveAgeMinutes: 222,
+          detail: "stale",
+        },
+      },
+      capabilities: [],
+    });
+    expect(snap.unhealthy).toBe(true);
+    expect(snap.reason).toContain("ingestionAge=462m");
+    expect(snap.reason).toContain("effective 222m");
+  });
+
   it("is unhealthy when settlement critically behind", () => {
     const snap = classifyHealthAlertSnapshot({
       checks: {

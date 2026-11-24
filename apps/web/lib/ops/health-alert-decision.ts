@@ -147,7 +147,18 @@ export function decideHealthAlert(
 }
 
 export function classifyHealthAlertSnapshot(input: {
-  checks: Record<string, { status: string; ageMinutes?: number; detail?: string }>;
+  checks: Record<string, {
+    status: string;
+    ageMinutes?: number;
+    /**
+     * Age with the declared Neon quiet window discounted (see
+     * lib/data-reliability/refresh-sla.ts). When present it is the number the
+     * 90m paging threshold is applied to; `ageMinutes` stays raw for the
+     * reason string. Absent means the producer did not compute it.
+     */
+    effectiveAgeMinutes?: number;
+    detail?: string;
+  }>;
   capabilities: ReadonlyArray<{ capabilityId: string; status: string; reason?: string }>;
   /** Open post-publish calibration drift marker; omit or null when none is open. */
   calibrationDrift?: HealthAlertCalibrationDrift | null;
@@ -162,6 +173,15 @@ export function classifyHealthAlertSnapshot(input: {
     typeof input.checks["ingestion"]?.ageMinutes === "number"
       ? input.checks["ingestion"].ageMinutes!
       : null;
+  // The paging verdict uses the quiet-window-aware age when the producer
+  // supplies one. Without this, the declared 02:30-06:30 CT gap (no refresh
+  // cron runs inside it) tripped the 90m threshold and paged every night for a
+  // pipeline that was on schedule. A real outage outside the window still
+  // trips it, because there the effective age equals the raw age.
+  const ingestionEffectiveAge =
+    typeof input.checks["ingestion"]?.effectiveAgeMinutes === "number"
+      ? input.checks["ingestion"].effectiveAgeMinutes!
+      : ingestionAge;
 
   const settlement = input.capabilities.find((c) => c.capabilityId === "settlement");
   const settlementUnavailable =
@@ -181,7 +201,7 @@ export function classifyHealthAlertSnapshot(input: {
   // Unhealthy if any check fails, ingestion > 90m, settlement critically behind,
   // a published calibration claim has drifted below its floors, or the odds
   // credit ledger could not be read.
-  const ingestionStale = ingestionAge !== null && ingestionAge > 90;
+  const ingestionStale = ingestionEffectiveAge !== null && ingestionEffectiveAge > 90;
   const unhealthy =
     checkErrors.length > 0 ||
     ingestionStale ||
@@ -191,7 +211,13 @@ export function classifyHealthAlertSnapshot(input: {
 
   const parts: string[] = [];
   if (checkErrors.length) parts.push(`checks=[${checkErrors.join("; ")}]`);
-  if (ingestionStale) parts.push(`ingestionAge=${ingestionAge}m`);
+  if (ingestionStale) {
+    parts.push(
+      ingestionEffectiveAge !== ingestionAge
+        ? `ingestionAge=${ingestionAge}m (effective ${ingestionEffectiveAge}m outside the 02:30-06:30 CT quiet window)`
+        : `ingestionAge=${ingestionAge}m`,
+    );
+  }
   if (settlementUnavailable) parts.push(`settlement=${settlement?.reason ?? "unavailable"}`);
   if (drift) {
     parts.push(
