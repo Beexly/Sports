@@ -1,6 +1,6 @@
 {
   "schema": "gse.book_to_math_verified_kernel_registry.v1",
-  "generated_utc": "2026-11-25T05:32:59Z",
+  "generated_utc": "2026-11-25T06:51:36Z",
   "module": "intelligence/kernels/book_synthesized_alpha_kernels.py",
   "kernels": [
     {
@@ -3799,7 +3799,77 @@
       "source": "AGENTS.md Sections 1-4 + Sovereign V51",
       "implementation": "intelligence/models/phase115_v51_section9_11_18pillar_universe_retraining.py::run_phase115_v51_master_retraining",
       "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-393",
+      "name": "60-Day Sweep 6-Spelling Lane Normalizer, 14,438->14,437 Deduplicator & Season-Footer Superseder",
+      "source": "60-Day Master Sweep Audit (audit-recount.md + Gap #6 2025->2026 footer fix)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk393_corpus_lane_normalizer_and_superseding_reconciler",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-394",
+      "name": "nflfastR PR #618 Dynamic-Kickoff Net-of-Next-Possession Scoring Value Kernel (Line-Free)",
+      "source": "nflverse/nflfastR PR #618 (lane-github.md + lane-x.md)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk394_nflfastr_pr618_net_next_possession_ep_kernel",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-395",
+      "name": "553-Repo Deduplicated GitHub Provenance, Broken-404, Gist & Copyleft Quarantine Firewall",
+      "source": "lane-github.md + supplement-github.md + M8 repos-lane (553 unique owner/repo)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk395_github_553_repo_provenance_and_404_gist_firewall",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-396",
+      "name": "Skillware (2611.07652) 0/1 Utility Budget Selector, MCPHallu (2611.07689) & WikiTrace Guard",
+      "source": "arpahls/skillware + J1zz/mcp_hallu + yukyeongleee/wikitrace (lane-github.md)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk396_skillware_capability_selector_and_mcphallu_guard",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-397",
+      "name": "Flow-Matching Uncached 2-Step Heun Trajectory Integrator vs Stale Feature Cache",
+      "source": "gabhinav001/cache-or-denoise-less (arXiv:2611.19709, lane-github.md)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk397_flow_matching_uncached_2step_trajectory_integrator",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-398",
+      "name": "Reliance Mechanistic Representation Drift Monitor (2611.07071) & EvolvingInfra Tier Governor (2611.12304)",
+      "source": "goodfire-ai/reliance + mit-han-lab/EvolvingInfra (lane-github.md)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk398_reliance_representation_drift_and_evolvinginfra_governor",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-399",
+      "name": "Dixon-Coles (1997) Low-Score Tau Dependence & Exponential Time-Decay Weighting",
+      "source": "books-38 Lane C Dixon & Coles (1997) (lane-books-pdfs.md)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk399_dixon_coles_low_score_tau_and_exponential_time_decay",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-400",
+      "name": "Thorp (2006) Track-2 Continuous Simultaneous Kelly & Diffusion Drawdown Scaling",
+      "source": "books-38 Lane C Thorp (2006) Kelly Criterion (Track-2 Only, lane-books-pdfs.md)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk400_thorp_continuous_simultaneous_kelly_and_drawdown_cap",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-401",
+      "name": "Track-1 Brownian Terminal-Boundary WP, Velocity Pitch Ellipse & Wind Gust Exceedance Hazard",
+      "source": "books-38 Lane C Spatial/Weather/Win-Prob clean-room math (lane-books-pdfs.md)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk401_spatial_weather_hazard_and_winprob_patent_cleanroom_kernel",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-402",
+      "name": "60-Day Sweep 72-Gap Partition Triage & Foundry Tier-B 21-Refusal Non-Fabrication Gate",
+      "source": "SWEEP-60DAY-MASTER-2026-11-24.md + lane-books-pdfs.md (21 explicit refusals)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk402_gap72_triage_and_foundry_21refusal_honesty_gate",
+      "status": "VERIFIED_IN_TESTS"
     }
   ],
-  "total_verified_kernels": 392
+  "total_verified_kernels": 402
 }

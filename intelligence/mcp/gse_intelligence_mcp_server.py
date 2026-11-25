@@ -1002,6 +1002,18 @@ class GSEIntelligenceMCPServer:
                     },
                 },
             },
+            {
+                "name": "evaluate_v52_60day_master_sweep_and_reconciliation",
+                "description": "Execute Sovereign V52 60-Day Master Sweep Reconciliation (Phase 116, 14,438->14,437 deduped corpus, 553 GitHub repos, 21 missed collections M1..M21, 72-gap audit) & Wave AG clean-room kernels (BK-393..BK-402).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "touchback_rate": {"type": "number", "default": 0.68},
+                        "lam_home": {"type": "number", "default": 2.45},
+                        "lam_away": {"type": "number", "default": 2.15},
+                    },
+                },
+            },
         ]
 
     @staticmethod
@@ -1010,13 +1022,13 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 392 verified kernels (BK-01..BK-392), 85 deduplicated alphaXiv papers, 133 GitHub repos, 14,438-record Motif corpus, 86 Mem0 lessons, 10,248+ equations, and 86/86 OOS proofs.",
+                "description": "Live inventory of 402 verified kernels (BK-01..BK-402), 85 deduplicated alphaXiv papers, 553 deduplicated GitHub repos, 14,437 deduplicated 60-day Motif corpus (14,438 MANIFEST reconciled), 86 Mem0 lessons, 10,258+ equations, and 87/87 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AF/GH39/nflverse-20/bayesRatings/260-metric/V48/V49/V50/V51 mathematical kernels (BK-01..BK-392).",
+                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AG/GH39/nflverse-20/bayesRatings/260-metric/V48..V52 mathematical kernels (BK-01..BK-402).",
                 "mimeType": "application/json",
             },
             {
@@ -1028,7 +1040,7 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest V51 18-Pillar 85-Paper & Section 9-11 Master Scoreboard, V50 5-Gate 84-Paper Lockstep (Wave AF), V49 Motif-14438/MeMo/GB-LA, V48 Omega-v4/Line-Free-FWL/Closed-Loop-RGI, and V46 Universal 5-Surface results.",
+                "description": "Latest V52 60-Day Sweep Reconciliation (Wave AG, Phase 116), V51 18-Pillar 85-Paper & Section 9-11 Master Scoreboard, V50 5-Gate 84-Paper Lockstep (Wave AF), V49 Motif-14438/MeMo/GB-LA, V48 Omega-v4/Line-Free-FWL/Closed-Loop-RGI, and V46 Universal 5-Surface results.",
                 "mimeType": "application/json",
             },
         ]
@@ -2233,6 +2245,21 @@ class GSEIntelligenceMCPServer:
                 "thousand_equation_matrix_count": eq_cnt,
                 "v51_scoreboard": sb,
             }
+        elif name == "evaluate_v52_60day_master_sweep_and_reconciliation":
+            from intelligence.gse_unified_sovereign_engine import GSESovereignMasterEngine
+
+            surf12 = GSESovereignMasterEngine().evaluate_v52_60day_master_sweep_lockstep(
+                touchback_rate=float(arguments.get("touchback_rate", 0.68)),
+                lam_home=float(arguments.get("lam_home", 2.45)),
+                lam_away=float(arguments.get("lam_away", 2.15)),
+            )
+            p116 = REPO_ROOT / "data" / "engine" / "phase116_v52_60day_master_sweep_lockstep_audit_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V52",
+                "surface_12_wave_ag": surf12,
+                "phase116_audit": json.loads(p116.read_text(encoding="utf-8")) if p116.exists() else None,
+            }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -2267,6 +2294,7 @@ class GSEIntelligenceMCPServer:
                 "v49_motif14438_memo_proof_present": (REPO_ROOT / "data" / "engine" / "phase111_v49_master_scoreboard_2026_11_24.json").exists(),
                 "v50_lockstep_proof_present": (REPO_ROOT / "data" / "engine" / "phase112_v50_84paper_5gate_lockstep_audit_2026_11_24.json").exists(),
                 "v51_18pillar_universe_proof_present": (REPO_ROOT / "data" / "engine" / "phase115_v51_master_scoreboard_2026_11_24.json").exists(),
+                "v52_60day_sweep_proof_present": (REPO_ROOT / "data" / "engine" / "phase116_v52_60day_master_sweep_lockstep_audit_2026_11_25.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -2289,7 +2317,9 @@ class GSEIntelligenceMCPServer:
             p111 = REPO_ROOT / "data" / "engine" / "phase111_v49_master_scoreboard_2026_11_24.json"
             p112 = REPO_ROOT / "data" / "engine" / "phase112_v50_84paper_5gate_lockstep_audit_2026_11_24.json"
             p115 = REPO_ROOT / "data" / "engine" / "phase115_v51_master_scoreboard_2026_11_24.json"
+            p116 = REPO_ROOT / "data" / "engine" / "phase116_v52_60day_master_sweep_lockstep_audit_2026_11_25.json"
             payload = {
+                "v52_60day_sweep_scoreboard": json.loads(p116.read_text(encoding="utf-8")) if p116.exists() else None,
                 "v51_18pillar_universe_scoreboard": json.loads(p115.read_text(encoding="utf-8")) if p115.exists() else None,
                 "v50_84paper_lockstep_audit": json.loads(p112.read_text(encoding="utf-8")) if p112.exists() else None,
                 "v49_motif14438_memo_scoreboard": json.loads(p111.read_text(encoding="utf-8")) if p111.exists() else None,

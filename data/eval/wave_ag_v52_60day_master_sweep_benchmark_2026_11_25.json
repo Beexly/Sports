@@ -1,0 +1,68 @@
+{
+  "wave": "Wave_AG_V52",
+  "phase": "Phase_116",
+  "generated_at_utc": "2026-11-25T06:51:53Z",
+  "engine_readiness": {
+    "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V52",
+    "zero_book_shrinkage": true,
+    "verified_kernels_count": 402,
+    "mem0_lessons_count": 86,
+    "thousand_equation_matrix_count": 10258,
+    "all_core_proofs_present": true
+  },
+  "proof_count": 87,
+  "all_core_proofs_present": true,
+  "five_gate_verifier": {
+    "gate_1_aws_cedar_kiro": "PASS",
+    "gate_2_google_nvidia_numerics": "PASS",
+    "gate_3_claude_alibaba_dag": "PASS",
+    "gate_4_alphaevolve_falsification": "PASS (19/19 invariants verified incl. BK-355..BK-380)",
+    "gate_5_walkforward_mcs_gatekeeper": "PASS",
+    "dag_stages_verified": 9
+  },
+  "surface_12_sample": {
+    "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V52",
+    "manifest_running_total_reconciled_from": 14438,
+    "unique_corpus_records": 14437,
+    "globally_distinct_item_keys": 14403,
+    "deduped_github_repos": 553,
+    "duplicate_keys_resolved_count": 1,
+    "pr618_td_net_ep": 5.804799999999999,
+    "github_firewall_clean_check": true,
+    "skillware_selected_utility": 1.1,
+    "heun_beats_stale_cache": true,
+    "evolving_infra_tier": "LOCAL_FLASH",
+    "dixon_coles_mass_err": 3.064215547965432e-13,
+    "thorp_track1_contamination": 0.0,
+    "terminal_wp_spd": true,
+    "foundry_honesty_gate_pass": true
+  },
+  "wave_ag_benchmarks": {
+    "bk393_duplicate_in_lane_resolved": 1,
+    "bk393_superseded_count": 1,
+    "bk394_pr618_net_next_poss_td_ep": 5.8048,
+    "bk394_dynamic_kickoff_compression": 0.3152,
+    "bk395_clean_mit_allowed": true,
+    "bk395_404_blocked": true,
+    "bk396_skillware_selected_utility": 1.07,
+    "bk397_heun_beats_stale_cache": true,
+    "bk398_evolving_infra_tier": "LOCAL_FLASH",
+    "bk399_dixon_coles_marginal_max_err": 7.599476603559197e-14,
+    "bk400_thorp_drawdown_bound_satisfied": true,
+    "bk400_thorp_track1_contamination": 0.0,
+    "bk401_pitch_control_spd": true,
+    "bk402_gap_total_verified_and_refusal": true
+  },
+  "matrix_sha256": "db19db259b5ee52cf2059ca842ceb5846723ba1ee148d0e7f22bb92f06f9d4c3",
+  "total_equations": 10258,
+  "lancedb_index_summary": {
+    "doc_count": 20829,
+    "db_dir": "data/nflverse/pbp/lancedb_mind",
+    "optimized": true
+  },
+  "recall_top3_titles": [
+    "@nfl_simulator: I built a simulator that re-prices luck in an NFL game. Every loose ball, field ",
+    "@nfl_simulator: I built a simulator that re-prices luck in an NFL game. Every loose ball, field ",
+    "Lemma 1 (ArXivProgram::2153-minimax-decision-rules-planning-under-uncertainty.md)"
+  ]
+}

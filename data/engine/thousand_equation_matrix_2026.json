@@ -1,11 +1,11 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
   "generated_at_utc": "2026-11-25T06:26:25Z",
-  "total_equations": 10248,
-  "citable_verified_count": 2592,
+  "total_equations": 10258,
+  "citable_verified_count": 2602,
   "computed_count": 5359,
   "inference_quarantined_count": 2172,
-  "load_bearing_count": 7951,
+  "load_bearing_count": 7961,
   "categories": {
     "A": "Fluid, Environmental & Aerodynamic Dynamics",
     "B": "Biomechanical & Kinetic Fatigue Translation",
@@ -154556,7 +154556,117 @@
       "verificationStatus": "CITABLE_VERIFIED",
       "load_bearing": true,
       "production_allowed": true
+    },
+    {
+      "id": "EQ-WAG-001",
+      "family": "F_WAG_Corpus_Deduplication",
+      "family_name": "60-Day Sweep Canonical (Lane, ItemKey) Deduplication & Season Superseder",
+      "name": "MANIFEST to Unique (Lane, ItemKey) Reconciliation Identity",
+      "formula": "N_unique = |{(norm_lane(r), r.item_key)}| = 14437 = 14438 - N_dup_NOID; N_global = 14403",
+      "source": "60-Day Master Sweep audit-recount.md (BK-393)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAG-002",
+      "family": "F_WAG_PR618_Net_EP",
+      "family_name": "nflfastR PR #618 Net-of-Next-Possession Scoring Value",
+      "name": "Dynamic Kickoff Adjusted Net Scoring Expected Points",
+      "formula": "EP_score_net = Pts_gross - (p_TB * EP_opp_30 + (1 - p_TB) * EP_opp_ret); Delta_EPA = EP_score_net - EP_pre",
+      "source": "nflverse/nflfastR PR #618 (BK-394)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAG-003",
+      "family": "F_WAG_Repo_Quarantine",
+      "family_name": "553-Repo Deduplicated Provenance & Broken-404 Firewall",
+      "name": "Set Union Census and Clean-Room Gate Over Non-Repo Domains, Gists, 404s & Copyleft",
+      "formula": "|U_553| = 469 (base) + 74 (M3,M7,M15,M17,M18 net) + 10 (M8 repos-lane) = 553",
+      "source": "lane-github.md + supplement-github.md + supplement-x-ig-raw.md (BK-395)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAG-004",
+      "family": "F_WAG_Skillware_MCPHallu",
+      "family_name": "Skillware Budgeted Utility & MCPHallu / WikiTrace Gate",
+      "name": "Token-Budgeted Capability Selection and 3-Axis Hallucination Risk Bound",
+      "formula": "max sum u_i z_i s.t. sum c_i z_i <= B; R_hallu = 1 - r_reason * s_schema * 1_{trace_linked}",
+      "source": "arXiv:2611.07652 + 2611.07689 (BK-396)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAG-005",
+      "family": "F_WAG_Heun_Uncached_ODE",
+      "family_name": "Flow-Matching Uncached 2-Step Trajectory Integrator",
+      "name": "Predictor-Corrector Uncached State Integration vs Frozen-Cache Euler Drift",
+      "formula": "x_{k+1} = x_k + (dt/2) * [f(t_k, x_k) + f(t_{k+1}, x_k + dt * f(t_k, x_k))]",
+      "source": "arXiv:2611.19709 cache-or-denoise-less (BK-397)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAG-006",
+      "family": "F_WAG_Reliance_EvolvingInfra",
+      "family_name": "Mechanistic Representation Drift & Zero-Waste Tier Routing",
+      "name": "Standardized Latent Shift + Symmetric Variance Log-Ratio + Tier Dispatch",
+      "formula": "D_rel = ||mu_live - mu_ref|| / sqrt(d * v_ref) + 0.35|ln(v_live/v_ref)| + 0.5(1 - cos)",
+      "source": "arXiv:2611.07071 + 2611.12304 (BK-398)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAG-007",
+      "family": "F_WAG_Dixon_Coles_Tau",
+      "family_name": "Dixon-Coles (1997) Low-Score Correlation & Marginal Preservation",
+      "name": "Exact Boundary-Clipped Low-Score Tau Multiplier and Exponential Time Decay",
+      "formula": "P(x,y) = tau_{lam,mu}(x,y) * Pois(x;lam) * Pois(y;mu); w(dt) = exp(-xi * dt)",
+      "source": "Dixon & Coles (1997), books-38 Lane C (BK-399)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAG-008",
+      "family": "F_WAG_Thorp_Simultaneous_Kelly",
+      "family_name": "Thorp (2006) Track-2 Continuous Kelly & Diffusion Drawdown Bound",
+      "name": "Regularized Multivariate Kelly Scaled to Continuous Drawdown Probability Ceiling",
+      "formula": "f* = c* (Sigma + ridge I)^{-1} mu_+; c* <= min(c_cap, 2/(1 + ln(beta)/ln(1 - d)))",
+      "source": "Thorp (2006), books-38 Lane C, Track-2 Only (BK-400)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAG-009",
+      "family": "F_WAG_Spatial_Gust_WP",
+      "family_name": "Track-1 Brownian Terminal WP, Anisotropic Pitch Covariance & Gust Hazard",
+      "name": "Exact Terminal Boundary Convergence and Velocity-Elongated SPD Pitch Kernel",
+      "formula": "WP(ds,tau) = Phi(ds / (sigma sqrt(tau))); Sigma_v = R(theta) diag(a(v)^2, b(v)^2) R(theta)^T",
+      "source": "books-38 Lane C Line-Free Spatial/Weather/WP Physics (BK-401)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAG-010",
+      "family": "F_WAG_Honesty_And_Gap72",
+      "family_name": "72-Gap Partition & Foundry Tier-B 21-Refusal Anti-Fabrication Law",
+      "name": "Ingest-and-Learn Non-Fabrication Constraint on Damaged/Locked OCR Sources",
+      "formula": "41 + 7 + 3 + 21 = 72 gaps; (OCR == DAMAGED or locked) => REFUSE_PRIMITIVE_FABRICATION",
+      "source": "SWEEP-60DAY-MASTER-2026-11-24.md + lane-books-pdfs.md (BK-402)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
     }
   ],
-  "matrix_sha256": "562c1771d601344bbaba0310db7689cf6a2ee0de52c3948672c914440529b18e"
+  "matrix_sha256": "db19db259b5ee52cf2059ca842ceb5846723ba1ee148d0e7f22bb92f06f9d4c3"
 }

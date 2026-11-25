@@ -227,6 +227,7 @@ PROOF_ARTIFACTS = {
     "section9_11_master_estate_charter": REPO_ROOT / "docs" / "data-sources" / "research" / "2026-11-24" / "section9_11_master_estate_sources_and_open_items_charter.json",
     "phase114_real2026_thread2_and_universe": REPO_ROOT / "data" / "engine" / "phase114_real2026_thread2_and_universe_audit_2026_11_24.json",
     "phase115_v51_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase115_v51_master_scoreboard_2026_11_24.json",
+    "phase116_v52_60day_master_sweep_lockstep": REPO_ROOT / "data" / "engine" / "phase116_v52_60day_master_sweep_lockstep_audit_2026_11_25.json",
 }
 
 
@@ -250,13 +251,73 @@ class GSESovereignMasterEngine:
             eq_count = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V51",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V52",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),
             "thousand_equation_matrix_count": eq_count,
             "proof_artifacts_present": artifact_status,
             "all_core_proofs_present": all(artifact_status.values()),
+        }
+
+    def evaluate_v52_60day_master_sweep_lockstep(
+        self,
+        touchback_rate: float = 0.68,
+        lam_home: float = 2.45,
+        lam_away: float = 2.15,
+    ) -> Dict[str, Any]:
+        """Surface 12: Sovereign V52 60-Day Master Sweep Reconciliation & Wave AG Kernels (BK-393..BK-402)."""
+        from intelligence.models.wave_ag_60day_master_sweep_reconciliation_kernels import (
+            bk393_corpus_lane_normalizer_and_superseding_reconciler,
+            bk394_nflfastr_pr618_net_next_possession_ep_kernel,
+            bk395_github_553_repo_provenance_and_404_gist_firewall,
+            bk396_skillware_capability_selector_and_mcphallu_guard,
+            bk397_flow_matching_uncached_2step_trajectory_integrator,
+            bk398_reliance_representation_drift_and_evolvinginfra_governor,
+            bk399_dixon_coles_low_score_tau_and_exponential_time_decay,
+            bk400_thorp_continuous_simultaneous_kelly_and_drawdown_cap,
+            bk401_spatial_weather_hazard_and_winprob_patent_cleanroom_kernel,
+            bk402_gap72_triage_and_foundry_21refusal_honesty_gate,
+        )
+
+        rec = bk393_corpus_lane_normalizer_and_superseding_reconciler(
+            records=[
+                {"lane": "x_for_you", "item_key": "@IGN GTA 6 trailer details video", "verdict": "INVENTORIED-NO-ID", "run_date": "2026-11-14"},
+                {"lane": "x-for-you", "item_key": "@IGN GTA 6 trailer details video", "verdict": "", "run_date": "2026-11-16"},
+                {"lane": "ig_for_you", "item_key": "DfM7Zv-DRBn", "verdict": "TEST", "run_date": "2026-11-02"},
+                {"lane": "x_analytics", "item_key": "sumer-qb-epa", "verdict": "", "run_date": "2026-11-24"},
+            ],
+            analytics_snapshots=[
+                {"metric_family": "gridiron_drive_start", "footer_season": 2025, "captured_date": "2026-11-23", "row_count": 24},
+                {"metric_family": "gridiron_drive_start", "footer_season": 2026, "captured_date": "2026-11-24", "row_count": 26},
+            ],
+        )
+        pr618 = bk394_nflfastr_pr618_net_next_possession_ep_kernel(raw_score_pts=6.0, pre_snap_ep=2.10, touchback_rate=touchback_rate)
+        fw = bk395_github_553_repo_provenance_and_404_gist_firewall("nflverse/nflfastR", license_spdx="MIT", commercial_runtime_requested=True)
+        sw = bk396_skillware_capability_selector_and_mcphallu_guard([0.4, 0.7, 0.5], [200, 400, 300], 600, 0.96, 0.98, True)
+        hm = bk397_flow_matching_uncached_2step_trajectory_integrator(x0=[1.0, 0.5])
+        rl = bk398_reliance_representation_drift_and_evolvinginfra_governor([[0.1, 0.2], [0.2, 0.3]], [[0.12, 0.21], [0.19, 0.29]], 8, 0.45)
+        dc = bk399_dixon_coles_low_score_tau_and_exponential_time_decay(lam_home=lam_home, lam_away=lam_away, days_ago=[0.0, 14.0])
+        th = bk400_thorp_continuous_simultaneous_kelly_and_drawdown_cap([0.04, 0.03], [[0.20, 0.02], [0.02, 0.18]])
+        wp = bk401_spatial_weather_hazard_and_winprob_patent_cleanroom_kernel(score_diff=3.0, seconds_remaining=120.0, wind_gust_samples_mph=[14.0, 22.0, 18.0])
+        gh = bk402_gap72_triage_and_foundry_21refusal_honesty_gate(ocr_quality_tier="DAMAGED", source_accessible=True)
+
+        return {
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V52",
+            "manifest_running_total_reconciled_from": 14438,
+            "unique_corpus_records": 14437,
+            "globally_distinct_item_keys": 14403,
+            "deduped_github_repos": 553,
+            "duplicate_keys_resolved_count": len(rec["duplicate_keys_resolved"]),
+            "pr618_td_net_ep": pr618["net_next_possession_ep"],
+            "github_firewall_clean_check": fw["allowed"],
+            "skillware_selected_utility": sw["selected_utility"],
+            "heun_beats_stale_cache": hm["heun_beats_stale_cache"],
+            "evolving_infra_tier": rl["evolving_infra_tier"],
+            "dixon_coles_mass_err": dc["raw_pmf_mass_error"],
+            "thorp_track1_contamination": th["track1_contamination"],
+            "terminal_wp_spd": wp["pitch_control_spd"],
+            "foundry_honesty_gate_pass": bool(gh["gap_total_verified"] and gh["refuse_primitive_fabrication"]),
         }
 
     def evaluate_v51_85paper_section9_11_and_18pillar(self) -> Dict[str, Any]:

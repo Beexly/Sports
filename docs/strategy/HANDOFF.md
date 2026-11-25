@@ -3,6 +3,25 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-25 (Sovereign V52 + Wave AG -- 60-Day Master Sweep Complete Reconciliation, 553-Repo Census, 14,437 Deduplicated Corpus & Clean-Room Kernels BK-393..BK-402)
+
+- **What changed**:
+  - **Landed Triple-Checked 60-Day Master Sweep Archive (`9f578373b`) onto `main` atop `9246ae340` (`V51`, Phases `113-115`)**:
+    - Checked out all 10 post-triple-check 60-Day Master Sweep files (`SWEEP-60DAY-MASTER-2026-11-24.md`, `audit-completeness.md`, `audit-recount.md`, `lane-books-pdfs.md`, `lane-github.md`, `lane-instagram.md`, `lane-x.md`, `supplement-books-pdfs.md`, `supplement-github.md`, `supplement-x-ig-raw.md`) into `docs/data-sources/research/2026-11-14/sweep-ingestion/60-day-sweep-2026-11-24/` and compiled `config/sweep_60day_master_reconciliation_registry.json`.
+    - Reconciled the `14,438` MANIFEST running total to exact `14,437` deduplicated `(lane, item_key)` pairs (`8,059` `x-for-you` + `2,563` `x-analytics` + `3,815` `ig-for-you`; `14,403` globally distinct keys with `34` cross-lane overlaps) after resolving the duplicate `@IGN GTA 6 trailer details video` NO-ID landing (`2026-11-14 PM` + `2026-11-16 AM`).
+    - Reconciled the deduplicated GitHub census from `469` base (`370` corpus + `99` standalone, `21` `Beexly/*`) + `74` `supplement-github.md` (`M3/M7/M15/M17/M18`) + `10` `M8` `repos-lane.md` = **`553` distinct repos** (keeping `scratch-nfl-sweep` `895` keepers separate as raw search pool), alongside all `21` missed collections `M1..M21` (`+891` PDFs + `3,053` `corpus-intelligence` briefed docs) and the `72`-item gap audit partition (`41` authorized closable + `7` founder gated + `3` Hermes lane + `21` closed by design/source loss).
+  - **Wave AG Clean-Room Kernels (`BK-393..BK-402`) & `GSESovereignMasterEngine` V52 Promotion (`Phase 116`)**:
+    - Created `intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py`: `bk393` (6-spelling lane normalizer & `2025->2026` analytics season-footer superseder), `bk394` (`nflfastR` PR #618 net-of-next-possession dynamic-kickoff EP kernel, line-free), `bk395` (553-repo provenance, HTTP-404, gist, GitHub Pages, non-repo domain & copyleft firewall), `bk396` (`Skillware` 0/1 utility selector + `MCPHallu` + `WikiTrace` evidence link gate), `bk397` (flow-matching uncached 2-step Heun ODE vs stale cached Euler drift), `bk398` (`Reliance` representation drift monitor + `EvolvingInfra` tier router), `bk399` (`Dixon-Coles` low-score tau & exponential time decay), `bk400` (`Thorp` Track-2 simultaneous Kelly with continuous diffusion drawdown cap), `bk401` (Track-1 boundary-consistent Brownian WP, anisotropic pitch covariance & gust exceedance hazard), and `bk402` (`72`-gap partition & Foundry `21`-refusal anti-fabrication gate).
+    - Promoted `GSESovereignMasterEngine` (`GSE_SOVEREIGN_MASTER_ENGINE_V52`, `402` verified kernels `BK-01..BK-402`, `10,258` equations with `matrix_sha256=db19db259b5ee52cf2059ca842ceb5846723ba1ee148d0e7f22bb92f06f9d4c3`, `87` core proofs, Surface 12) and `GSEIntelligenceMCPServer` (tool #68 `evaluate_v52_60day_master_sweep_and_reconciliation`).
+    - Executed `scripts/ops/run_wave_ag_v52_60day_master_sweep_benchmark.py`: staged `data/mind_staging/mind_2026_11_25_wave_ag_60day_master_sweep_reconciliation.jsonl`, rebuilt additive LanceDB Mind to `20,829` docs, synchronized all 12 prior Wave S..AF eval JSONs, and wrote `docs/data-sources/research/2026-11-25/wave_ag_v52_60day_master_sweep_reconciliation_2026_11_25.md`.
+- **What was proven**:
+  - Exact byte/SHA-256 verification of all 10 triple-checked 60-Day Master Sweep files, `553` distinct deduped GitHub repos, `21` `M1..M21` collections, and `14,438 -> 14,437` deduplicated corpus reconciliation.
+  - `gse_v50_5gate_continuous_verifier.py` (`5/5` gates `PASS`, `9` DAG stages, `19/19` kernel invariants), `test_sovereign_v52_wave_ag_60day_sweep_lockstep.py`, V51/V50/V49/V48/Wave-AD/Wave-AE `pytest`, Semgrep `p/python`, and full repo security/trust/copy guardrails.
+- **What was not**:
+  - Live `Beexly/*` GitHub verification remains scoped to the 6 core repos (`Beexly/Sports` private); `brain/mind.jsonl`, `gse-gsi`, `gsi-research`, sibling dirty checkout, and `overnight-goal-2026-11-21` buffers remain untouched.
+- **Next role must do**:
+  - Use `config/sweep_60day_master_reconciliation_registry.json` (`14,437` deduped corpus / `553` GitHub repos / `72` gap partition) for any follow-up closeout of the `41` authorized gaps (while leaving `7` founder-gated items and `3` Hermes-lane items behind explicit authorization), and keep `matrix_sha256` and LanceDB `doc_count` synchronized on future waves. ---
+
 ## 2026-11-24/2026-11-25 (Sovereign V50 + Wave AF -- 84-Paper alphaXiv Lockstep, 5-Gate Verifier, Public /stats Default-Open & Week 12 Post-MNF Feed)
 
 - **What changed**:
