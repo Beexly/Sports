@@ -1,6 +1,6 @@
 {
   "schema": "gse.book_to_math_verified_kernel_registry.v1",
-  "generated_utc": "2026-11-25T03:04:31Z",
+  "generated_utc": "2026-11-25T05:32:59Z",
   "module": "intelligence/kernels/book_synthesized_alpha_kernels.py",
   "kernels": [
     {
@@ -3533,7 +3533,189 @@
       "source": "Phase 111 GSE Sovereign Architecture V49",
       "implementation": "intelligence/gse_unified_sovereign_engine.py::GSESovereignMasterEngine",
       "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-355",
+      "name": "Dynamic Switching-LDS QB Filter & Short-Sample Backup Downward Damping",
+      "source": "Sovereign V50 Lockstep / Omega v4.0 (0.64 offseason, 0.972 weekly, +2.8 P_off spike, 0.58 damping)",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk355_switching_lds_qb_filter_and_backup_damping",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-356",
+      "name": "Point-in-Time ASOF Leak Guard & Sharp Football Def_EPA Polarity Normalization",
+      "source": "Sovereign V50 Lockstep / TNF ASOF & Sign Audit",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk356_asof_leak_guard_and_polarity_flip",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-357",
+      "name": "Zero-Bookmaker QR FWL + Marchenko-Pastur Eigen-Clip + Lowdin Orthogonal Whitener",
+      "source": "Sovereign V50 Lockstep / 00-TRUTH-FILE",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk357_zero_bookmaker_fwl_mp_lowdin_whitener",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-358",
+      "name": "Harvey Heteroskedastic N-ACI & Importance-Weight ESS_ABSTAIN Gate (n/ESS <= 12.42)",
+      "source": "Sovereign V50 Lockstep / Harvey Conformal Calibration",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk358_harvey_heteroskedastic_naci_and_ess_abstain",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-359",
+      "name": "Coupled Stratified Revenge RGI + Zero-Sum Target Simplex + IZOF Over-Arousal & Familiarity Decay",
+      "source": "Sovereign V50 Lockstep / ARSB vs Ben Johnson Archetype",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk359_coupled_rgi_ortools_izof_familiarity_equilibrium",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-360",
+      "name": "Discrete Key-Number (+/-3, +/-7) Preserving Minimum-KL Entropic Margin Tilter",
+      "source": "Sovereign V50 Lockstep / RQMC-to-MinKL Stage S7",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk360_rqmc_min_kl_key_number_tilter",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-361",
+      "name": "Universe Physics Covariate Law 1: Dalton-Buck Humid Air Density Reduction",
+      "source": "Buck (1981) / Sovereign V50 Lockstep",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk361_365_universe_physics_circadian_turf_vector",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-362",
+      "name": "Universe Physics Covariate Law 2: USNA Wind-Tunnel Football Yaw Aerodynamic Drag",
+      "source": "Guzman, Brownell & Kommer (2016) / Sovereign V50 Lockstep",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk361_365_universe_physics_circadian_turf_vector",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-363",
+      "name": "Universe Physics Covariate Law 3: Kent 3-Tier Turf Rotational Traction Shear Multiplier",
+      "source": "Kent et al. (2015) / Sovereign V50 Lockstep",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk361_365_universe_physics_circadian_turf_vector",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-364",
+      "name": "Universe Physics Covariate Law 4: Asymmetric Circadian Shift (0.67 East vs 1.00 West) & Bimodal 28h/74h Fatigue",
+      "source": "Smith et al. / Roy & Forest / GSSI Bimodal Recovery",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk361_365_universe_physics_circadian_turf_vector",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-365",
+      "name": "Universe Physics Covariate Law 5: Wehrlin & Hallen Acute Mile-High Altitude VO2max Deficit",
+      "source": "Wehrlin & Hallen (2006) / Sovereign V50 Lockstep",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk361_365_universe_physics_circadian_turf_vector",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-366",
+      "name": "5-Gate Multi-Vendor Continuous Verifier, Masked Log-Sinkhorn, 9-Stage Non-Commutative DAG & HLN Signed MCS",
+      "source": "AWS Cedar / Google AlphaEvolve / NVIDIA / Anthropic / Alibaba OpenCodeReview",
+      "implementation": "scripts/ops/gse_v50_5gate_continuous_verifier.py::run_all_5_gates",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-367",
+      "name": "Hunter-Vielma-Zaman (arXiv:1604.01455) Variance-Overlap MILP Portfolio Selector vs 31st-Pct Chalk Trap (2111.02859/2309.15253/2505.02170)",
+      "source": "alphaXiv Thread-2 Quantitative Optimization",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk367_hunter_vielma_zaman_portfolio_selector",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-368",
+      "name": "Pre-Game Rank-Normal Gaussian Copula Joint Box-Score Exceedance Probability (arXiv:2611.10152)",
+      "source": "alphaXiv 2611.10152",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk368_gaussian_copula_joint_exceedance_prob",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-369",
+      "name": "Precision-Weighted Multi-Granularity Action/Team Total Coherence Projection + nflWAR & Going Deep Attribution (2511.18730/1802.00998/1906.01760)",
+      "source": "alphaXiv 2511.18730 + 1802.00998 + 1906.01760",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk369_multi_granularity_action_total_coherence",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-370",
+      "name": "Rule 8-5 DPI Spot-Foul Proximity (<5.56 yd, 2206.13222), 4th-Down Bootstrap Humility Band (2311.03490), CFB Elo (2403.03862) & Calibration Audit (2410.21484)",
+      "source": "alphaXiv Thread-2 Quantitative Football",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk370_dpi_spot_foul_and_4th_down_humility_gate",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-371",
+      "name": "Blown-Lead Pathwise Martingale Calibration (Doob Peak E[max P_t | Y=0]) & Bayesian Remaining-Drive WP (2601.18774/2207.13747/2102.01846)",
+      "source": "Wave AF / alphaXiv 2601.18774 + 2207.13747 + 2102.01846",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk371_blown_lead_pathwise_martingale_calibration",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-372",
+      "name": "Track-2 Whitrow State-Price Implicit-Cash Parlay Kelly & Prediction-Market FLB Debiasing (2603.26620/2607.14430/2412.14144/1710.02824/2604.17194/2403.16282)",
+      "source": "Wave AF / alphaXiv Track-2 Execution Portfolio",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk372_whitrow_state_price_parlay_kelly_and_pm_debias",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-373",
+      "name": "Continuous Tracking Fractional Tackles & Counterfactual Prevented Expected Points PEP (2403.14769/2407.08508)",
+      "source": "Wave AF / alphaXiv 2403.14769 + 2407.08508",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk373_fractional_tackles_and_prevented_expected_points",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-374",
+      "name": "Expected Hypothetical Completion Probability (xHCP) Decision Regret & Unsupervised DB Coverage Entropy (1910.12337/1906.11373/1906.03339/2503.19809)",
+      "source": "Wave AF / alphaXiv Tracking & Pass Coverage",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk374_xhcp_and_unsupervised_db_coverage_entropy",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-375",
+      "name": "Exact Clark Multivariate Gaussian Max Dual-Stack Ceiling & Budget Herfindahl Diversity (2112.07002/2211.02417/1601.04203/2411.11012/2307.13807)",
+      "source": "Wave AF / alphaXiv Portfolio & GPP Payout Geometry",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk375_clark_gaussian_max_stack_and_payout_diversity",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-376",
+      "name": "Partially Regularized Ordinal SOS Unit Decoupling & Home Venue Scorekeeper Bias Shrinkage (2506.03057/1602.08754/2408.08331)",
+      "source": "Wave AF / alphaXiv 2506.03057 + 1602.08754 + 2408.08331",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk376_partially_regularized_ordinal_sos_and_scorekeeper_debias",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-377",
+      "name": "Line-Free Weibull Accelerated Failure Time (AFT) Drive Scoring-Arrival Hazard (2605.16066/2505.21275)",
+      "source": "Wave AF / alphaXiv 2605.16066 + 2505.21275 (Line-Free Track 1)",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk377_weibull_aft_drive_scoring_hazard",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-378",
+      "name": "Playoff-Biased Multi-Horizon Fantasy Valuation & Skill-vs-Luck Variance Ratio (2511.17535/2412.19215/2508.09992/1909.12938/1505.06918/2009.01206/2307.02188/2409.09884/2501.00933)",
+      "source": "Wave AF / alphaXiv Fantasy & Season-Long RL",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk378_playoff_biased_multi_horizon_fantasy_valuation",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-379",
+      "name": "Urgency-Aware DFS Contest Overlay Fill Projection & Ranking Engine (2604.13796/2508.14065)",
+      "source": "Wave AF / alphaXiv 2604.13796 + 2508.14065",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk379_urgency_aware_contest_overlay_ranker",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-380",
+      "name": "Social & Multimodal NLP Crowd Sentiment Orthogonalization + Positive-Part James-Stein Shrinkage (1310.6998/2111.02874/2406.12252)",
+      "source": "Wave AF / alphaXiv 1310.6998 + 2111.02874 + 2406.12252",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk380_social_nlp_crowd_james_stein_shrinkage",
+      "status": "VERIFIED_IN_TESTS"
     }
   ],
-  "total_verified_kernels": 354
+  "total_verified_kernels": 380
 }

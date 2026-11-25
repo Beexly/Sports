@@ -1,11 +1,11 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
   "generated_at_utc": "2026-11-25T03:04:31.306129+00:00",
-  "total_equations": 10208,
-  "citable_verified_count": 2528,
+  "total_equations": 10224,
+  "citable_verified_count": 2544,
   "computed_count": 5359,
   "inference_quarantined_count": 2172,
-  "load_bearing_count": 7887,
+  "load_bearing_count": 7903,
   "categories": {
     "A": "Fluid, Environmental & Aerodynamic Dynamics",
     "B": "Biomechanical & Kinetic Fatigue Translation",
@@ -154116,7 +154116,183 @@
       "verificationStatus": "CITABLE_VERIFIED",
       "load_bearing": true,
       "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-001",
+      "family": "F_V50_Switching_LDS_Filter",
+      "family_name": "Dynamic Switching-LDS QB State Filter & Backup Damping",
+      "name": "Switching-LDS Variance Spike and Short-Sample Backup Attenuation",
+      "formula": "P_off = P_prior/decay + 2.8*I(switch); mu_t = decay*mu_{t-1} + 0.58^{I(backup_loss)}*K_t*e_t",
+      "source": "Sovereign V50 BK-355 / Omega v4.0",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-002",
+      "family": "F_V50_FWL_MP_Lowdin",
+      "family_name": "Zero-Bookmaker QR FWL + Marchenko-Pastur + Lowdin Whitener",
+      "name": "Orthogonal Spine Projection onto B_v4 and Symmetrically Whitened Covariates",
+      "formula": "X_tilde = X - Q_B (Q_B^T X); Sigma_clip = V diag(max(lambda, lambda_bulk)) V^T; Z = X_std Sigma_clip^{-1/2}",
+      "source": "Sovereign V50 BK-357 / 00-TRUTH-FILE",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-003",
+      "family": "F_V50_Harvey_NACI_ESS",
+      "family_name": "Harvey Heteroskedastic N-ACI & ESS_ABSTAIN Guard",
+      "name": "Scale-Normalized Finite-Sample Conformal Band with ESS Ceiling 12.42",
+      "formula": "PI = y_hat +/- Q_{1-alpha}(|r_i|/sigma_i)*sigma_test if N/ESS(w) <= 12.42 else ESS_ABSTAIN",
+      "source": "Sovereign V50 BK-358 / Harvey N-ACI",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-004",
+      "family": "F_V50_RGI_ZeroSum_IZOF",
+      "family_name": "Coupled RGI Target Simplex, IZOF Drop Hazard & Familiarity Decay",
+      "name": "Active-Receiver Zero-Sum Target Conservation and Hanin IZOF Quadratic Drop Penalty",
+      "formula": "sum_{i in active} s'_i = 1, s'_j = 0 (j not active); dh_drop = 0.0085 * max(0, z - 1.65)^2",
+      "source": "Sovereign V50 BK-359 / Coupled RGI",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-005",
+      "family": "F_V50_MinKL_KeyNumber",
+      "family_name": "Minimum-KL Discrete Key-Number Preserving Margin Tilter",
+      "name": "Exponential Tilting Preserving Discrete +/-3 and +/-7 Push Mass",
+      "formula": "q(m) = p_0(m) exp(theta*m) / Z(theta) s.t. E_q[m] = mu_target",
+      "source": "Sovereign V50 BK-360 / Min-KL Tilter",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-006",
+      "family": "F_V50_Universe_Physics",
+      "family_name": "Humid Air Density, Yaw Aerodynamic Drag, Turf Shear & Bimodal Fatigue",
+      "name": "Dalton-Buck Moist Air Density, USNA C_D(yaw), Kent Turf Tier & 28h/74h Recovery",
+      "formula": "rho_air = p_d/(R_d T) + p_v/(R_v T); F_drag = 0.5*rho*v^2*(0.19 + 0.57 sin^2 yaw)",
+      "source": "Sovereign V50 BK-361..BK-365",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-007",
+      "family": "F_WAF_Coherence_And_HVZ",
+      "family_name": "Precision-Weighted Action-to-Team Coherence & HVZ Portfolio",
+      "name": "Exact Hyperplane Projection Reconciling Player Sum to Team Total",
+      "formula": "y_coh = y_hat + Sigma 1 (1^T Sigma 1)^{-1} (T_team - 1^T y_hat); Var(L)^{1/2} >= s_min",
+      "source": "arXiv:2511.18730 + 1604.01455 (BK-367, BK-369)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-008",
+      "family": "F_WAF_Blown_Lead_Martingale",
+      "family_name": "Blown-Lead Pathwise Martingale Peak WP Benchmark",
+      "name": "Exact Doob Conditional Peak Win Probability on Losing Trajectories",
+      "formula": "E[max_t P_t | Y = 0, P_0 = p0] = (p0 / (1 - p0)) * ln(1 / p0)",
+      "source": "arXiv:2601.18774 (BK-371)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-009",
+      "family": "F_WAF_Whitrow_Parlay_Kelly",
+      "family_name": "Track-2 Whitrow State-Price Parlay Kelly & PM FLB Debiasing",
+      "name": "Implicit-Cash Eventwise Kelly and Prediction-Market Logistic Calibration",
+      "formula": "f_parlay = clip((prod p_k * O_parlay - 1)/(O_parlay - 1), 0) * c; logit(p_pm) = a * logit(q_pm)",
+      "source": "arXiv:2603.26620 + 2607.14430 + 2412.14144 (BK-372)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-010",
+      "family": "F_WAF_Fractional_Tackles_PEP",
+      "family_name": "Fractional Tracking Tackles & Counterfactual Prevented Expected Points",
+      "name": "Simplex-Conserved Defender Credit Weighted by Velocity/Distance and PEP",
+      "formula": "w_i = softmax(beta * (v_i / d_i - d_i)); PEP_i = w_i * max(0, EP_untackled - EP_tackle)",
+      "source": "arXiv:2403.14769 + 2407.08508 (BK-373)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-011",
+      "family": "F_WAF_XHCP_Coverage_Entropy",
+      "family_name": "xHCP Quarterback Read Regret & DB Coverage Shell Entropy",
+      "name": "Counterfactual Best-Target Completion Gap and Shannon Posterior Uncertainty",
+      "formula": "Regret_QB = max_j xHCP_j - xHCP_target; H_DB = -sum_c p_c log2(p_c)",
+      "source": "arXiv:1910.12337 + 1906.11373 (BK-374)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-012",
+      "family": "F_WAF_Clark_Gaussian_Max",
+      "family_name": "Exact Clark Multivariate Gaussian Max Dual-Stack Ceiling",
+      "name": "Closed-Form Expected Maximum of Two Correlated Lineup Scores",
+      "formula": "E[max(L1,L2)] = mu1*Phi(delta) + mu2*Phi(-delta) + a*phi(delta), a=sqrt(s1^2+s2^2-2*rho*s1*s2)",
+      "source": "arXiv:2112.07002 + 2211.02417 (BK-375)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-013",
+      "family": "F_WAF_Ordinal_SOS_Scorekeeper",
+      "family_name": "Partially Regularized Ordinal SOS & Home Scorekeeper Bias Debiasing",
+      "name": "Ridge Complementary-Unit Deconvolution and Venue Assist Shrinkage",
+      "formula": "theta_hat = (X^T X + alpha*I)^{-1} X^T y; delta_debias = (1 - lambda_venue) * delta_raw",
+      "source": "arXiv:2506.03057 + 1602.08754 (BK-376)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-014",
+      "family": "F_WAF_Weibull_AFT_Hazard",
+      "family_name": "Line-Free Weibull Accelerated Failure Time Scoring Hazard",
+      "name": "Drive Survival Probability and Instantaneous Scoring Arrival Rate",
+      "formula": "S(t) = exp(-(t / lambda(x_internal))^k); h(t) = (k/lambda)*(t/lambda)^{k-1}",
+      "source": "arXiv:2605.16066 + 2505.21275 (BK-377)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-015",
+      "family": "F_WAF_Playoff_Fantasy_And_Overlay",
+      "family_name": "Playoff-Biased Fantasy Horizon Utility & Urgency-Aware DFS Overlay EV",
+      "name": "Multi-Horizon Championship Trade Valuation and Pre-Lock Overlay ROI",
+      "formula": "V_po = (reg + w_po*playoff)/(1 + w_po); ROI_overlay = Prize / (N_proj(t) * Fee) - 1",
+      "source": "arXiv:2511.17535 + 2604.13796 + 2508.14065 (BK-378, BK-379)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAF-016",
+      "family": "F_WAF_Social_NLP_James_Stein",
+      "family_name": "Orthogonalized Crowd Sentiment Positive-Part James-Stein Shrinkage",
+      "name": "Hard-News Residualization and SNR Noise-Floor Zeroing for Social Feeds",
+      "formula": "z_orth = z * sqrt(1 - R_injury^2); z_JS = max(0, 1 - sigma_noise^2/(z_orth^2 + tau^2)) * z_orth",
+      "source": "arXiv:1310.6998 + 2111.02874 + 2406.12252 (BK-380)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
     }
   ],
-  "matrix_sha256": "3cf61e4c5ba4ceece63bcb97e95cc4e1134c671d4a8f70805e86dd7c3597182e"
+  "matrix_sha256": "85f7bb89480d3d6173e767aec8a546abc512fcc6c3adc8b1f6670ffbfd7472bf"
 }

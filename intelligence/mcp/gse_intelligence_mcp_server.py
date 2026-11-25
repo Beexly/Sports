@@ -950,6 +950,18 @@ class GSEIntelligenceMCPServer:
                     },
                 },
             },
+            {
+                "name": "evaluate_v50_84paper_lockstep_and_5gate_verifier",
+                "description": "Execute Sovereign V50 5-Gate Multi-Vendor Continuous Verification (AWS Cedar, Google/NVIDIA numerics, 9-Stage DAG, AlphaEvolve 19 invariants, HLN 2011 signed MCS) and 84-paper Thread-1/Thread-2 Wave AF lockstep kernels (BK-355..BK-380).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "away_qb_epa": {"type": "number", "default": 0.14},
+                        "home_qb_epa": {"type": "number", "default": 0.19},
+                        "target_mean_margin": {"type": "number", "default": -2.65},
+                    },
+                },
+            },
         ]
 
     @staticmethod
@@ -958,13 +970,13 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 354 verified kernels (BK-01..BK-354), 14,438-record Motif corpus, 80 Mem0 lessons, 10,208+ equations, and 80/80 OOS proofs.",
+                "description": "Live inventory of 380 verified kernels (BK-01..BK-380), 84 deduplicated alphaXiv papers, 14,438-record Motif corpus, 80 Mem0 lessons, 10,224+ equations, and 81/81 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AE/GH39/nflverse-20/bayesRatings/260-metric/V48/V49 mathematical kernels (BK-01..BK-354).",
+                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AF/GH39/nflverse-20/bayesRatings/260-metric/V48/V49/V50 mathematical kernels (BK-01..BK-380).",
                 "mimeType": "application/json",
             },
             {
@@ -976,7 +988,7 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest V49 Motif-14438/MeMo/GB-LA, V48 Omega-v4/Line-Free-FWL/Closed-Loop-RGI, V46 Universal 5-Surface, V44 Coupled-Equilibrium, and V42 Reference Math results.",
+                "description": "Latest V50 5-Gate 84-Paper Lockstep (Wave AF), V49 Motif-14438/MeMo/GB-LA, V48 Omega-v4/Line-Free-FWL/Closed-Loop-RGI, V46 Universal 5-Surface, V44 Coupled-Equilibrium, and V42 Reference Math results.",
                 "mimeType": "application/json",
             },
         ]
@@ -2108,6 +2120,22 @@ class GSEIntelligenceMCPServer:
                 "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V49",
                 "tale_of_the_tape": bk353_generate_tale_of_the_tape_matchup_card(at_s, ht_s),
                 "v49_scoreboard": run_phase111_v49_master_retraining(force_retrain=False),
+            }
+        elif name == "evaluate_v50_84paper_lockstep_and_5gate_verifier":
+            from intelligence.gse_unified_sovereign_engine import GSESovereignMasterEngine
+            from scripts.ops.gse_v50_5gate_continuous_verifier import run_all_5_gates
+
+            gates = run_all_5_gates()
+            surf10 = GSESovereignMasterEngine().evaluate_v50_84paper_lockstep_and_wave_af(
+                away_qb_epa=float(arguments.get("away_qb_epa", 0.14)),
+                home_qb_epa=float(arguments.get("home_qb_epa", 0.19)),
+                target_mean_margin=float(arguments.get("target_mean_margin", -2.65)),
+            )
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V50",
+                "five_gate_verifier": gates,
+                "surface_10_wave_af": surf10,
             }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")

@@ -1,0 +1,46 @@
+{
+  "schema_version": "phase112_v50_84paper_5gate_lockstep_v1",
+  "generated_at_utc": "2026-11-25T05:33:00Z",
+  "engine_version": "GSE_SOVEREIGN_MASTER_ENGINE_V50",
+  "kernels_range": "BK-355..BK-380",
+  "total_verified_kernels": 380,
+  "total_equations": 10224,
+  "matrix_sha256": "85f7bb89480d3d6173e767aec8a546abc512fcc6c3adc8b1f6670ffbfd7472bf",
+  "alphaxiv_84paper_registry_counts": {
+    "total_unique_papers": 84,
+    "v44_wired_count": 33,
+    "thread2_wired_v50_count": 51,
+    "queued_unwired_count": 0
+  },
+  "five_gate_verifier": {
+    "gate_1_aws_cedar_kiro": "PASS",
+    "gate_2_google_nvidia_numerics": "PASS",
+    "gate_3_claude_alibaba_dag": "PASS",
+    "gate_4_alphaevolve_falsification": "PASS (19/19 invariants verified incl. BK-355..BK-380)",
+    "gate_5_walkforward_mcs_gatekeeper": "PASS",
+    "dag_stages_verified": 9
+  },
+  "canonical_9_stage_dag": [
+    "S1_ASOF_LEAK_GUARD_AND_POLARITY",
+    "S2_SWITCHING_LDS_QB_AND_GRAPH_LAPLACIAN",
+    "S3_MASKED_SINKHORN_AND_COUPLED_RGI_SIMPLEX",
+    "S4_UNIVERSE_PHYSICS_CIRCADIAN_BIOMECHANICS",
+    "S5_ZERO_BOOKMAKER_FWL_MP_LOWDIN_WHITENING",
+    "S6_GBDT45_AND_COUPLED_EQUILIBRIUM_FUSION",
+    "S7_RQMC_TO_MIN_KL_KEY_NUMBER_TILTING",
+    "S8_HARVEY_HETEROSKEDASTIC_NACI_AND_ESS_ABSTAIN",
+    "S9_POSTGAME_MURPHY_HLN_MCS_SUPERMARTINGALE"
+  ],
+  "wave_af_benchmarks": {
+    "bk371_theoretical_martingale_peak": 0.693147,
+    "bk372_parlay_recommended_stake": 0.032721,
+    "bk373_pep_credit_conservation_err": 2.220446049250313e-16,
+    "bk374_qb_read_regret_xhcp": 0.37,
+    "bk375_clark_expected_max": 155.538641,
+    "bk376_debiased_home_stat_delta": 0.63,
+    "bk377_weibull_survival_line_free": true,
+    "bk378_playoff_biased_val": 19.530612,
+    "bk379_overlay_roi": 0.265823,
+    "bk380_noise_floored_signal": 0.0
+  }
+}

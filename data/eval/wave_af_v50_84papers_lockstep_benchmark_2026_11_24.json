@@ -1,0 +1,55 @@
+{
+  "wave": "Wave_AF_V50",
+  "generated_at_utc": "2026-11-25T05:33:22Z",
+  "engine_readiness": {
+    "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V50",
+    "zero_book_shrinkage": true,
+    "verified_kernels_count": 380,
+    "mem0_lessons_count": 80,
+    "thousand_equation_matrix_count": 10224,
+    "all_core_proofs_present": true
+  },
+  "proof_count": 81,
+  "all_core_proofs_present": true,
+  "five_gate_verifier": {
+    "gate_1_aws_cedar_kiro": "PASS",
+    "gate_2_google_nvidia_numerics": "PASS",
+    "gate_3_claude_alibaba_dag": "PASS",
+    "gate_4_alphaevolve_falsification": "PASS (19/19 invariants verified incl. BK-355..BK-380)",
+    "gate_5_walkforward_mcs_gatekeeper": "PASS",
+    "dag_stages_verified": 9
+  },
+  "surface_10_sample": {
+    "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V50",
+    "min_kl_achieved_mean": -2.6499999999999995,
+    "push_plus3_mass": 0.061514309180518784,
+    "coherence_residual": 0.0,
+    "blown_lead_martingale_peak": 0.7084203396905527,
+    "weibull_aft_survival": 0.5901985145423152,
+    "social_js_shrunk_z": 0.0
+  },
+  "wave_af_benchmarks": {
+    "bk371_theoretical_martingale_peak": 0.693147,
+    "bk372_parlay_recommended_stake": 0.032721,
+    "bk373_pep_credit_conservation_err": 2.220446049250313e-16,
+    "bk374_qb_read_regret_xhcp": 0.37,
+    "bk375_clark_expected_max": 155.538641,
+    "bk376_debiased_home_stat_delta": 0.63,
+    "bk377_weibull_survival_line_free": true,
+    "bk378_playoff_biased_val": 19.530612,
+    "bk379_overlay_roi": 0.265823,
+    "bk380_noise_floored_signal": 0.0
+  },
+  "matrix_sha256": "85f7bb89480d3d6173e767aec8a546abc512fcc6c3adc8b1f6670ffbfd7472bf",
+  "total_equations": 10224,
+  "lancedb_index_summary": {
+    "doc_count": 20685,
+    "db_dir": "data/nflverse/pbp/lancedb_mind",
+    "optimized": true
+  },
+  "recall_top3_titles": [
+    "Wave AF 84-Paper Deduplicated alphaXiv Corpus Complete Reconciliation (BK-367..BK-380)",
+    "Implicit-Cash Eventwise Kelly and Prediction-Market Logistic Calibration",
+    "Theorem 3.1 (ArXivProgram::1230-learning-to-bet-for-horizon-aware-anytime-valid-testing.md)"
+  ]
+}

@@ -221,6 +221,7 @@ PROOF_ARTIFACTS = {
     "phase109_motif_14438_charter": REPO_ROOT / "docs" / "data-sources" / "research" / "2026-11-24" / "motif_14438_ig_x_pm_sweeps_and_memo_charter.json",
     "phase110_pm_sweep_falsification": REPO_ROOT / "data" / "engine" / "phase110_pm_sweep_falsification_and_matchup_audit_2026_11_24.json",
     "phase111_v49_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase111_v49_master_scoreboard_2026_11_24.json",
+    "phase112_v50_84paper_5gate_lockstep": REPO_ROOT / "data" / "engine" / "phase112_v50_84paper_5gate_lockstep_audit_2026_11_24.json",
 }
 
 
@@ -244,13 +245,58 @@ class GSESovereignMasterEngine:
             eq_count = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V49",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V50",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),
             "thousand_equation_matrix_count": eq_count,
             "proof_artifacts_present": artifact_status,
             "all_core_proofs_present": all(artifact_status.values()),
+        }
+
+    def evaluate_v50_84paper_lockstep_and_wave_af(
+        self,
+        away_qb_epa: float = 0.14,
+        home_qb_epa: float = 0.19,
+        target_mean_margin: float = -2.65,
+    ) -> Dict[str, Any]:
+        """Surface 10: Sovereign V50 5-Gate Lockstep + 84-Paper Wave AF Quantitative Kernels (BK-355..BK-380)."""
+        from intelligence.models.bk355_370_v50_lockstep_universe_reconciliation import (
+            bk360_rqmc_min_kl_key_number_tilter,
+            bk369_multi_granularity_action_total_coherence,
+        )
+        from intelligence.models.wave_af_thread2_39papers_sports_optimization_kernels import (
+            bk371_blown_lead_pathwise_martingale_calibration,
+            bk377_weibull_aft_drive_scoring_hazard,
+            bk380_social_nlp_crowd_james_stein_shrinkage,
+        )
+
+        grid = np.arange(-45, 46, dtype=np.float64)
+        base_pmf = np.exp(-0.5 * (grid / 13.0) ** 2)
+        base_pmf[grid == 3] *= 2.4
+        base_pmf[grid == -3] *= 2.4
+        base_pmf /= np.sum(base_pmf)
+        tilt = bk360_rqmc_min_kl_key_number_tilter(grid, base_pmf, target_mean_margin=target_mean_margin)
+        coh = bk369_multi_granularity_action_total_coherence(
+            np.array([11.0 + 4.0 * away_qb_epa, 11.5 + 4.0 * home_qb_epa]),
+            np.diag([4.0, 4.0]),
+            team_total_mean=23.5 + 4.0 * (away_qb_epa + home_qb_epa),
+        )
+        blp = bk371_blown_lead_pathwise_martingale_calibration(
+            np.array([0.52, 0.48]),
+            np.array([0.0, 1.0]),
+            np.array([[0.52, 0.74, 0.0], [0.48, 0.82, 1.0]]),
+        )
+        aft = bk377_weibull_aft_drive_scoring_hazard(95.0, internal_pace_cov=0.25, redzone_cov=0.15)
+        nlp = bk380_social_nlp_crowd_james_stein_shrinkage(1.2, 0.82, 45)
+        return {
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V50",
+            "min_kl_achieved_mean": tilt["achieved_mean"],
+            "push_plus3_mass": tilt["push_plus3_mass"],
+            "coherence_residual": coh["post_projection_residual"],
+            "blown_lead_martingale_peak": blp["theoretical_martingale_peak_wp_on_losses"],
+            "weibull_aft_survival": aft["survival_prob"],
+            "social_js_shrunk_z": nlp["shrunk_nlp_signal_z"],
         }
 
     def evaluate_v49_motif14438_memo_and_tale_of_tape(

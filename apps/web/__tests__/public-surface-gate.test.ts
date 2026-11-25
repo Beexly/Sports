@@ -8,16 +8,18 @@ afterEach(() => {
 });
 
 describe("isStatsPublic", () => {
-  it("defaults dark", () => {
+  it("defaults open", () => {
     delete process.env.STATS_PUBLIC;
-    expect(isStatsPublic()).toBe(false);
+    expect(isStatsPublic()).toBe(true);
   });
-  it("opt-in true", () => {
+  it("explicit opt-in true stays open", () => {
     process.env.STATS_PUBLIC = "true";
     expect(isStatsPublic()).toBe(true);
   });
-  it("rejects falsey", () => {
+  it("honors falsey kill-switch", () => {
     process.env.STATS_PUBLIC = "false";
+    expect(isStatsPublic()).toBe(false);
+    process.env.STATS_PUBLIC = "0";
     expect(isStatsPublic()).toBe(false);
   });
 });

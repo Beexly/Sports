@@ -3,6 +3,27 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24/2026-11-25 (Sovereign V50 + Wave AF -- 84-Paper alphaXiv Lockstep, 5-Gate Verifier, Public /stats Default-Open & Week 12 Post-MNF Feed)
+
+- **What changed**:
+  - **Sovereign V50 Master Reconciliation (`GSE_SOVEREIGN_MASTER_ENGINE_V50`, `BK-355..BK-380`, promoted atop `22fe77fad` V49 & `998c14089` main):**
+    - Created `intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py` (with compatibility shim `intelligence/models/bk291_306_v45_omega_v4_universe_reconciliation.py`) implementing `BK-355`..`BK-370` (`bk355` switching-LDS QB filter & backup damping, `bk356` ASOF leak guard & Sharp polarity flip, `bk357` zero-bookmaker QR FWL+MP+Lowdin whitener, `bk358` Harvey N-ACI & `ESS_ABSTAIN`, `bk359` coupled RGI zero-sum simplex & IZOF drop/familiarity, `bk360` discrete key-number Min-KL tilter, `bk361..bk365` universe physics/circadian/bimodal recovery, `bk367` HVZ variance-overlap portfolio selector, `bk368` Gaussian copula box-score exceedance, `bk369` precision-weighted action/total coherence projection, and `bk370` DPI `<5.56 yd` spot-foul + 4th-down bootstrap humility gate).
+    - Created `scripts/ops/gse_v50_5gate_continuous_verifier.py` (`BK-366`, plus compatibility wrapper `scripts/ops/gse_v45_5gate_continuous_verifier.py`), `scripts/ops/patch_connectors_hermes_and_cleanroom.py`, `.opencodereview/rule.json`, and `config/opencodereview_rule.json`.
+  - **Wave AF -- All 39 Thread-2 (`01a21022`) alphaXiv Papers Resolved & Wired (`BK-371..BK-380`, `84/84` Total):**
+    - Created `intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py` (`bk371` blown-lead Doob martingale benchmark `E[max P_t | Y=0] = (p0/(1-p0))*ln(1/p0)`, `bk372` Track-2 Whitrow state-price parlay Kelly & PM FLB debiasing, `bk373` fractional tackles + PEP, `bk374` xHCP regret & DB coverage entropy, `bk375` exact Clark Gaussian max dual-stack, `bk376` partially regularized ordinal SOS + scorekeeper debiasing, `bk377` line-free Weibull AFT drive hazard, `bk378` playoff-biased fantasy RL/GA valuation, `bk379` urgency-aware DFS overlay ranker, `bk380` social/NLP James-Stein shrinkage).
+    - Populated `config/alphaxiv_master_deduplicated_corpus_registry.json` (`84/84` papers wired, `0` remaining `QUEUED`), registered `BK-355..BK-380` (`380` verified kernels) and `EQ-WAF-001`..`EQ-WAF-016` (`10,224` equations, `matrix_sha256=85f7bb89480d3d6173e767aec8a546abc512fcc6c3adc8b1f6670ffbfd7472bf`), promoted `GSESovereignMasterEngine` (`V50` + Surface 10 + `81` proofs) & `GSEIntelligenceMCPServer` (tool #63 `evaluate_v50_84paper_lockstep_and_5gate_verifier`), and ran `scripts/ops/run_wave_af_v50_84papers_lockstep_benchmark.py` (staging `data/mind_staging/mind_2026_11_24_wave_af_v50_84papers_lockstep.jsonl`, rebuilding additive LanceDB Mind to `20,685` docs, and syncing all 11 prior Wave S..AE eval JSONs).
+  - **Credential Air-Gap & Public Surface Rollout:**
+    - Migrated `ALPHAXIV_API_KEY` out of `overnight-goal-2026-11-21/.env.local` into user-ACL-locked `~/.config/gse/alphaxiv.env` and updated `intelligence/ingest/alphaxiv_mcp_client.py` to read `~/.config/gse/alphaxiv.env` before `.env.local`.
+    - Flipped `isStatsPublic()` in `apps/web/lib/launch/public-surface-gate.ts` to default-open (preserving `STATS_PUBLIC=false` kill-switch and `app/stats/layout.tsx` + `internal-surface-fence.ts` guards) and added `/stats`, `/standings`, `/matchups`, `/calibration`, `/accountability` to `PUBLIC_AGENT_ALLOW_PATHS` and `trainingRules` in `apps/web/lib/seo/ai-crawler-robots.ts`.
+    - Updated `Beexly/gse-public-nfl-feed` (`b4630a1`) with official Week 11 MNF final (`WAS 22, CIN 20`) and advanced `active_nfl_week` to `12` (`60` tables, `3,705` rows).
+- **What was proven**:
+  - `gse_v50_5gate_continuous_verifier.py` / `gse_v45_5gate_continuous_verifier.py`: `5/5` gates `PASS`, `9` DAG stages verified, `19/19` kernel invariants verified.
+  - `pytest` (`18/18` passed across `test_sovereign_v50_wave_af_84papers_lockstep.py`, `v49`, `v48`, `wave_ad`, `wave_ae`), `apps/web` Vitest (`48/48` passed across 6 files), `Beexly/gse-public-nfl-feed` `pytest` (`10/10` passed), and Semgrep `p/python` (`151` rules, `0` findings).
+- **What was not**:
+  - `brain/mind.jsonl`, `gse-gsi`, `gsi-research`, sibling dirty `Sports` checkout, and existing dirty buffers in `overnight-goal-2026-11-21` were untouched; `Beexly/Sports` remains private; Track-2 Whitrow parlay/PM debiasing (`BK-372`) remains strictly isolated from Track-1 `p_model`.
+- **Next role must do**:
+  - Keep `STATS_PUBLIC=false` available as an emergency toggle in Vercel env if needed; never commit `~/.config/gse/alphaxiv.env` or reintroduce `ALPHAXIV_API_KEY` inside any repo `.env.local`; keep `matrix_sha256` and LanceDB `doc_count` synced on future waves. ---
+
 ## 2026-11-24/2026-11-25 (Hermes takeover cycle -- cockpit Jarvis ingestion health now honours the Neon quiet window)
 
 - **What changed**:

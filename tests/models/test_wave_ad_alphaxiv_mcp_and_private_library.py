@@ -161,3 +161,22 @@ def test_wave_ad_artifacts_security_matrix_and_lancedb() -> None:
 
     hits = query_mind_hybrid("NFL Ghosts RFCDE SuperMimic alphaXiv MCP Private Papers", top_k=3)
     assert len(hits) == 3
+
+
+def test_alphaxiv_mcp_client_airgapped_env_override_resolution(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.delenv("ALPHAXIV_API_KEY", raising=False)
+    airgap_env = tmp_path / "alphaxiv.env"
+    airgap_env.write_text("# comment\nALPHAXIV_API_KEY=dummy_airgap_token_for_unit_test\n", encoding="utf-8")
+    dotenv_dir = tmp_path / "repo"
+    dotenv_dir.mkdir(parents=True, exist_ok=True)
+    (dotenv_dir / ".env.local").write_text("ALPHAXIV_API_KEY=dummy_dotenv_fallback\n", encoding="utf-8")
+
+    client = AlphaXivMCPClient(repo_root=dotenv_dir, env_file_override=airgap_env)
+    assert client._api_key == "dummy_airgap_token_for_unit_test"
+    assert "dummy_airgap_token_for_unit_test" not in repr(client)
+    assert "has_api_key=True" in repr(client)
+
+    placeholder_env = tmp_path / "placeholder.env"
+    placeholder_env.write_text("ALPHAXIV_API_KEY=<ROTATE_ME>\n", encoding="utf-8")
+    fallback_client = AlphaXivMCPClient(repo_root=dotenv_dir, env_file_override=placeholder_env)
+    assert fallback_client._api_key == "dummy_dotenv_fallback"

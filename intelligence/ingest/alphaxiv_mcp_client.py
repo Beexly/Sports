@@ -6,8 +6,9 @@ compatible with 2025-06-18 / 2025-03-26 / 2024-11-05 / 2024-10-07):
 - Server-Sent Events (text/event-stream) + direct application/json response parsing
 - Complete 25-tool registry (15 non-mutating read tools, 10 write/destructive tools)
 - Fail-closed read-only guard (`allow_writes=False` by default raises PermissionError)
-- Credential loading strictly from explicit argument, ALPHAXIV_API_KEY env var, or
-  gitignored local .env.local (never hardcoded, logged, or echoed in __repr__).
+- Credential loading strictly from explicit argument, ALPHAXIV_API_KEY env var,
+  user-private ~/.config/gse/alphaxiv.env, or gitignored local .env.local
+  (never hardcoded, logged, or echoed in __repr__).
 
 Strict 7-bit ASCII.
 """
@@ -71,6 +72,26 @@ MUTATING_OR_DESTRUCTIVE_TOOLS: frozenset[str] = frozenset(
 )
 
 ALPHAXIV_25_TOOLS: frozenset[str] = READ_ONLY_TOOLS | MUTATING_OR_DESTRUCTIVE_TOOLS
+
+
+def _read_key_from_airgapped_env(env_file_override: Path | None = None) -> str | None:
+    priv = Path(env_file_override) if env_file_override is not None else (Path.home() / ".config" / "gse" / "alphaxiv.env")
+    if not priv.is_file():
+        return None
+    if os.name == "posix" and (priv.stat().st_mode & 0o077) != 0:
+        raise PermissionError(
+            "Refusing to read alphaXiv keyfile with group/world permissions; run chmod 600 ~/.config/gse/alphaxiv.env"
+        )
+    for raw_line in priv.read_text(encoding="utf-8", errors="ignore").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        if k.strip() == "ALPHAXIV_API_KEY":
+            val = v.strip().strip('"').strip("'")
+            if val and not val.startswith("<"):
+                return val
+    return None
 
 
 def _read_key_from_dotenv_local(repo_root: Path) -> str | None:
@@ -142,6 +163,7 @@ class AlphaXivMCPClient:
         protocol_version: str = "2025-11-25",
         allow_writes: bool = False,
         timeout_s: float = 45.0,
+        env_file_override: Path | None = None,
     ) -> None:
         parsed = urllib.parse.urlparse(str(mcp_url).strip())
         if parsed.scheme != "https" or not parsed.netloc:
@@ -154,6 +176,8 @@ class AlphaXivMCPClient:
         self.timeout_s: float = max(5.0, float(timeout_s))
         root = Path(repo_root) if repo_root is not None else Path(__file__).resolve().parents[2]
         resolved_key = (api_key or "").strip() or os.environ.get("ALPHAXIV_API_KEY", "").strip()
+        if not resolved_key:
+            resolved_key = (_read_key_from_airgapped_env(env_file_override) or "").strip()
         if not resolved_key:
             resolved_key = (_read_key_from_dotenv_local(root) or "").strip()
         self._api_key: str = resolved_key
@@ -169,7 +193,7 @@ class AlphaXivMCPClient:
 
     def _build_headers(self) -> dict[str, str]:
         if not self._api_key:
-            raise RuntimeError("Missing alphaXiv API key in argument, ALPHAXIV_API_KEY, or .env.local")
+            raise RuntimeError("Missing alphaXiv API key in argument, ALPHAXIV_API_KEY, ~/.config/gse/alphaxiv.env, or .env.local")
         return {
             "Authorization": f"Bearer {self._api_key}",
             "Content-Type": "application/json",
