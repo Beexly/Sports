@@ -109,7 +109,7 @@ def norm_name(s: str) -> str:
     return " ".join(parts)
 
 
-def stage0_excluded_names(config_path: Path) -> tuple[set[str], dict]:
+def stage0_excluded_names(config_path: Path, week: int | None = None) -> tuple[set[str], dict]:
     """Return names the sealed baseline already treats as unavailable (OUT / IR / traded)."""
     if not config_path.is_file():
         return set(), {"available": False}
@@ -133,7 +133,9 @@ def stage0_excluded_names(config_path: Path) -> tuple[set[str], dict]:
         "config_week": cfg.get("week"),
         "as_of": as_of,
         "age_days": age,
-        "publishable": bool(cfg.get("week") == 11),
+        "publishable": bool(
+            cfg.get("week") is not None and week is not None and int(cfg.get("week")) == int(week)
+        ),
         "names": len(names),
     }
 
@@ -284,7 +286,9 @@ def window_slot(kickoff_utc: str) -> str:
     dt = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
     ct = dt.astimezone(UTC).replace(tzinfo=None) - timedelta(hours=6)
     weekday = ct.weekday()
-    if weekday == 3:
+    if weekday in (2, 3):
+        # Wed 19:00 CT is the Thanksgiving-eve TNF kickoff (e.g. 2026 W12 GB@LAR);
+        # Thu is the regular TNF slot. Both are short-week windows.
         return "TNF"
     if weekday == 6:
         if ct.hour >= 19:
@@ -329,6 +333,22 @@ def _count_week_rows(csv_path: Path, week: int) -> int:
         return sum(1 for r in csv.DictReader(handle) if r.get("week") == str(week))
 
 
+def _report_status_populated(csv_path: Path, week: int) -> bool:
+    """True only if this week's rows actually carry a game designation.
+
+    Measured, never asserted: nflverse publishes practice participation before
+    the Wednesday game-status column fills in, so this must be read from the file.
+    """
+    if not csv_path.is_file():
+        return False
+    with csv_path.open("r", encoding="utf-8", newline="") as handle:
+        return any(
+            (r.get("report_status") or "").strip()
+            for r in csv.DictReader(handle)
+            if r.get("week") == str(week)
+        )
+
+
 def run_wednesday_advance_report(
     *,
     week: int = 11,
@@ -361,7 +381,7 @@ def run_wednesday_advance_report(
     seal_before = v25.verify_seal()
 
     slate, id_to_abbr = load_slate(slate_path)
-    exclude, stage0_meta = stage0_excluded_names(stage0_path)
+    exclude, stage0_meta = stage0_excluded_names(stage0_path, week)
     current, detail, unmapped, off_card, blocked = espn_designations(
         espn_path, id_to_abbr, exclude
     )
@@ -526,8 +546,8 @@ def run_wednesday_advance_report(
                 "path": injuries,
                 "sha256": sha256_file(injuries_path) if injuries_path.is_file() else None,
                 "week_rows": _count_week_rows(injuries_path, week),
-                "report_status_populated": False,
-                "note": "nflverse week-11 slice carries practice participation at Wed 17:00 CT",
+                "report_status_populated": _report_status_populated(injuries_path, week),
+                "note": f"nflverse week-{week} slice carries practice participation at Wed 17:00 CT",
             },
             "role_mapping_extensions": ROLE_MAPPING_EXTENSIONS,
             "unmapped": unmapped,

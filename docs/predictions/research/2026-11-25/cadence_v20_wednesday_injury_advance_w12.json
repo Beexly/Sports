@@ -1,0 +1,6534 @@
+{
+  "report_type": "CADENCE_V2_0_WEDNESDAY_INJURY_ADVANCE",
+  "version": "v2.0",
+  "phase": "INJURY_WEATHER_OVERLAY",
+  "cadence_window": {
+    "day": "Wed",
+    "ct_time": "17:00"
+  },
+  "season": 2026,
+  "week": 12,
+  "generated_at_utc": "2026-11-25T23:13:36.520791+00:00",
+  "flag_only": true,
+  "publishable": true,
+  "baseline_lock": {
+    "path": "data/nflverse/stage0_truth_s2026_w12.json",
+    "version": "v1.0",
+    "phase": "MON_TUE_FINE_TUNE_SEAL",
+    "sha256_merkle": "f23b73c583928f41abef198d3b5f36c9ba4f07fb056ae55f3bd71cd4fd2a12dd",
+    "sealed_at": "2026-11-24T12:59:30.045285+00:00"
+  },
+  "baseline_overlap_count": 16,
+  "seal_identity": {
+    "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+    "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+    "coach_tau": 0.42,
+    "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+    "sealed_checks": {
+      "sealed_center_merkle_matches_recorded": true,
+      "candidate_parent_seal_hash_matches_center": true,
+      "candidate_tau_rating_recorded": true,
+      "coach_mind_tau_is_0_42": true,
+      "epa_dropoff_table_unmodified": true,
+      "qb_questionable_ev_dropoff_is_0_0947": true
+    },
+    "provenance_caveat": "candidates/ is quarantined per artifacts/CANONICAL-ENVIRONMENT-2026-10-27.md D1: the parent seal hash is documented as sequential hex. 'unchanged' asserts byte-identity with the active seal center, not that the seal is independently reproducible."
+  },
+  "designations": {
+    "source": "data/engine/espn_nfl_injuries_2026-11-25.json",
+    "sha256": "cc1972e493dcd87613d7cfca274021561a00df9c11917c5eaec2cf9d3bb3f9bb",
+    "captured_at_utc": "2026-11-25T23:09:04Z",
+    "designating_statuses": [
+      "Out",
+      "Doubtful",
+      "Questionable"
+    ],
+    "corroboration": {
+      "path": "data/nflverse/injuries_2026.csv",
+      "sha256": "d23fab63001bce1a2c0832465ffd6de5fa68baa93080c7043241afe69be35c6b",
+      "week_rows": 104,
+      "report_status_populated": true,
+      "note": "nflverse week-12 slice carries practice participation at Wed 17:00 CT"
+    },
+    "role_mapping_extensions": {
+      "DT": "EDGE1 (interior DL)",
+      "NT": "EDGE1 (interior DL)",
+      "S": "CB1 (secondary bucket)",
+      "FS": "CB1 (secondary bucket)",
+      "SS": "CB1 (secondary bucket)"
+    },
+    "unmapped": {
+      "ARI": [
+        {
+          "player": "Jeremiyah Love",
+          "position": "RB",
+          "status": "Injured Reserve",
+          "injury": "Ankle",
+          "detail": "Sprain",
+          "return_date": "2026-12-06",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "CAR": [
+        {
+          "player": "Jonathon Brooks",
+          "position": "RB",
+          "status": "Injured Reserve",
+          "injury": "Groin",
+          "detail": "Surgery",
+          "return_date": "2026-11-30",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Brady Christensen",
+          "position": "G",
+          "status": "Injured Reserve",
+          "injury": "Hamstring",
+          "detail": "Not Specified",
+          "return_date": "2027-02-15",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Jaycee Horn",
+          "position": "CB",
+          "status": "Injured Reserve",
+          "injury": "Quadriceps",
+          "detail": "Strain",
+          "return_date": "2026-12-06",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "CHI": [
+        {
+          "player": "Kyler Gordon",
+          "position": "CB",
+          "status": "Out",
+          "injury": "Shoulder",
+          "detail": "Not Specified",
+          "return_date": "2026-12-06",
+          "reason": "position has no sealed role slot"
+        }
+      ],
+      "CIN": [
+        {
+          "player": "Jalen Davis",
+          "position": "CB",
+          "status": "Injured Reserve",
+          "injury": "Hamstring",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Andrei Iosivas",
+          "position": "WR",
+          "status": "Injured Reserve",
+          "injury": "Thumb",
+          "detail": "Surgery",
+          "return_date": "2026-11-29",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Oren Burks",
+          "position": "LB",
+          "status": "Injured Reserve",
+          "injury": "Groin",
+          "detail": "Not Specified",
+          "return_date": "2026-12-20",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "CLE": [
+        {
+          "player": "Derek Barnett",
+          "position": "DE",
+          "status": "Questionable",
+          "injury": "Hamstring",
+          "detail": null,
+          "return_date": "2026-11-29",
+          "reason": "position has no sealed role slot"
+        },
+        {
+          "player": "Harold Fannin Jr.",
+          "position": "TE",
+          "status": "Questionable",
+          "injury": "Groin",
+          "detail": null,
+          "return_date": "2026-11-29",
+          "reason": "position has no sealed role slot"
+        },
+        {
+          "player": "Raheim Sanders",
+          "position": "RB",
+          "status": "Injured Reserve",
+          "injury": "Hip",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "DAL": [
+        {
+          "player": "P.J. Locke",
+          "position": "S",
+          "status": "Out",
+          "injury": "Concussion",
+          "detail": "Concussion",
+          "return_date": "2026-12-07",
+          "reason": "position has no sealed role slot"
+        },
+        {
+          "player": "Devin Moore",
+          "position": "CB",
+          "status": "Injured Reserve",
+          "injury": "Hip",
+          "detail": "Not Specified",
+          "return_date": "2026-11-26",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "DaRon Bland",
+          "position": "CB",
+          "status": "Injured Reserve",
+          "injury": "Ankle",
+          "detail": "Sprain",
+          "return_date": "2026-12-27",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "DEN": [
+        {
+          "player": "J.K. Dobbins",
+          "position": "RB",
+          "status": "Suspension",
+          "injury": "Suspension",
+          "detail": "Not Specified",
+          "return_date": "2026-12-06",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Jonah Elliss",
+          "position": "LB",
+          "status": "Injured Reserve",
+          "injury": "Ankle",
+          "detail": "Not Specified",
+          "return_date": "2026-12-06",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Tyler Badie",
+          "position": "RB",
+          "status": "Injured Reserve",
+          "injury": "Thumb",
+          "detail": "Fracture",
+          "return_date": "2026-11-27",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "DET": [
+        {
+          "player": "Skyler Gill-Howard",
+          "position": "DT",
+          "status": "Injured Reserve",
+          "injury": "Knee",
+          "detail": "Surgery",
+          "return_date": "2027-02-15",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Cade Mays",
+          "position": "C",
+          "status": "Injured Reserve",
+          "injury": "Ankle",
+          "detail": "Sprain",
+          "return_date": "2026-12-20",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "GB": [
+        {
+          "player": "Sean Rhyan",
+          "position": "G",
+          "status": "Questionable",
+          "injury": "Ankle",
+          "detail": "Sprain",
+          "return_date": "2026-11-25",
+          "reason": "position has no sealed role slot"
+        }
+      ],
+      "HOU": [
+        {
+          "player": "Keylan Rutledge",
+          "position": "G",
+          "status": "Questionable",
+          "injury": "Undisclosed",
+          "detail": "Stinger",
+          "return_date": "2026-11-29",
+          "reason": "position has no sealed role slot"
+        }
+      ],
+      "IND": [
+        {
+          "player": "Alec Pierce",
+          "position": "WR",
+          "status": "Injured Reserve",
+          "injury": "Heel",
+          "detail": "Not Specified",
+          "return_date": "2027-01-10",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Caden Curry",
+          "position": "LB",
+          "status": "Injured Reserve",
+          "injury": "Wrist",
+          "detail": "Surgery",
+          "return_date": "2027-02-15",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "JAX": [
+        {
+          "player": "Matt Dickerson",
+          "position": "DE",
+          "status": "Questionable",
+          "injury": "Neck",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "position has no sealed role slot"
+        },
+        {
+          "player": "Robert Hainsey",
+          "position": "C",
+          "status": "Questionable",
+          "injury": "Knee",
+          "detail": "Sprain",
+          "return_date": "2026-11-29",
+          "reason": "position has no sealed role slot"
+        }
+      ],
+      "KC": [
+        {
+          "player": "Omarr Norman-Lott",
+          "position": "DT",
+          "status": "Out",
+          "injury": "Knee",
+          "detail": "Not Specified",
+          "return_date": "2026-12-03",
+          "reason": "position has no sealed role slot"
+        },
+        {
+          "player": "Ben VanSumeren",
+          "position": "FB",
+          "status": "Injured Reserve",
+          "injury": "Knee",
+          "detail": "Sprain",
+          "return_date": "2026-12-27",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Jared Wiley",
+          "position": "TE",
+          "status": "Injured Reserve",
+          "injury": "Ankle",
+          "detail": "Fracture",
+          "return_date": "2026-12-21",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "LV": [
+        {
+          "player": "Tim Keenan III",
+          "position": "DT",
+          "status": "Questionable",
+          "injury": "Knee",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "position has no sealed role slot"
+        },
+        {
+          "player": "Adam Butler",
+          "position": "DT",
+          "status": "Questionable",
+          "injury": "Concussion",
+          "detail": "Concussion",
+          "return_date": "2026-11-29",
+          "reason": "position has no sealed role slot"
+        }
+      ],
+      "LAC": [
+        {
+          "player": "Akheem Mesidor",
+          "position": "LB",
+          "status": "Questionable",
+          "injury": "Ankle",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "position has no sealed role slot"
+        },
+        {
+          "player": "Rodney Shelley",
+          "position": "CB",
+          "status": "Injured Reserve",
+          "injury": "Ankle",
+          "detail": "Not Specified",
+          "return_date": "2026-12-17",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "LAR": [
+        {
+          "player": "Terrance Ferguson",
+          "position": "TE",
+          "status": "Injured Reserve",
+          "injury": "Ankle",
+          "detail": "Surgery",
+          "return_date": "2027-02-15",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Davante Adams",
+          "position": "WR",
+          "status": "Injured Reserve",
+          "injury": "Hamstring",
+          "detail": "Surgery",
+          "return_date": "2026-12-13",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Puka Nacua",
+          "position": "WR",
+          "status": "Injured Reserve",
+          "injury": "Knee - MCL",
+          "detail": "Surgery",
+          "return_date": "2027-02-15",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Dylan McMahon",
+          "position": "C",
+          "status": "Injured Reserve",
+          "injury": "Knee",
+          "detail": "Not Specified",
+          "return_date": "2026-12-25",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "MIA": [
+        {
+          "player": "Bradley Pinion",
+          "position": "P",
+          "status": "Questionable",
+          "injury": "Groin",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "position has no sealed role slot"
+        },
+        {
+          "player": "Ronnie Harrison Jr.",
+          "position": "LB",
+          "status": "Injured Reserve",
+          "injury": "Hamstring",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Malik Willis",
+          "position": "QB",
+          "status": "Injured Reserve",
+          "injury": "Abdomen",
+          "detail": "Not Specified",
+          "return_date": "2026-12-13",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "MIN": [
+        {
+          "player": "Bo Richter",
+          "position": "LB",
+          "status": "Injured Reserve",
+          "injury": "Foot",
+          "detail": "Not Specified",
+          "return_date": "2026-12-20",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "NE": [
+        {
+          "player": "Romeo Doubs",
+          "position": "WR",
+          "status": "Injured Reserve",
+          "injury": "Shoulder",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Alijah Vera-Tucker",
+          "position": "G",
+          "status": "Injured Reserve",
+          "injury": "Hamstring",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "NO": [
+        {
+          "player": "Taliese Fuaga",
+          "position": "OT",
+          "status": "Questionable",
+          "injury": "Knee",
+          "detail": "Sprain",
+          "return_date": "2026-11-29",
+          "reason": "position has no sealed role slot"
+        }
+      ],
+      "NYG": [
+        {
+          "player": "Abdul Carter",
+          "position": "LB",
+          "status": "Questionable",
+          "injury": "Ankle",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "position has no sealed role slot"
+        },
+        {
+          "player": "Greg Newsome II",
+          "position": "CB",
+          "status": "Injured Reserve",
+          "injury": "Ankle",
+          "detail": "Surgery",
+          "return_date": "2026-12-28",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "NYJ": [
+        {
+          "player": "T'Vondre Sweat",
+          "position": "DT",
+          "status": "Injured Reserve",
+          "injury": "Knee",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "PHI": [
+        {
+          "player": "Zack Baun",
+          "position": "LB",
+          "status": "Injured Reserve",
+          "injury": "Back",
+          "detail": "Not Specified",
+          "return_date": "2026-12-19",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Dontayvion Wicks",
+          "position": "WR",
+          "status": "Injured Reserve",
+          "injury": "Ankle",
+          "detail": "Not Specified",
+          "return_date": "2026-12-19",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "PIT": [
+        {
+          "player": "Michael Pittman Jr.",
+          "position": "WR",
+          "status": "Injured Reserve",
+          "injury": "Foot",
+          "detail": "Plantar Fasciitis",
+          "return_date": "2026-11-27",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Gennings Dunker",
+          "position": "G",
+          "status": "Injured Reserve",
+          "injury": "Knee",
+          "detail": "Not Specified",
+          "return_date": "2026-11-27",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Nick Herbig",
+          "position": "LB",
+          "status": "Questionable",
+          "injury": "Hip",
+          "detail": "Not Specified",
+          "return_date": "2026-11-27",
+          "reason": "position has no sealed role slot"
+        },
+        {
+          "player": "Alex Highsmith",
+          "position": "LB",
+          "status": "Doubtful",
+          "injury": "Ankle",
+          "detail": "Not Specified",
+          "return_date": "2026-11-27",
+          "reason": "position has no sealed role slot"
+        }
+      ],
+      "SF": [
+        {
+          "player": "De'Zhaun Stribling",
+          "position": "WR",
+          "status": "Injured Reserve",
+          "injury": "Ankle",
+          "detail": "Surgery",
+          "return_date": "2026-12-13",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Colton McKivitz",
+          "position": "OT",
+          "status": "Injured Reserve",
+          "injury": "Ankle",
+          "detail": "Surgery",
+          "return_date": "2027-02-15",
+          "reason": "non-designating roster status"
+        }
+      ],
+      "SEA": [
+        {
+          "player": "Charles Cross",
+          "position": "OT",
+          "status": "Questionable",
+          "injury": "Ankle",
+          "detail": "Sprain",
+          "return_date": "2026-11-29",
+          "reason": "position has no sealed role slot"
+        },
+        {
+          "player": "George Holani",
+          "position": "RB",
+          "status": "Injured Reserve",
+          "injury": "Knee - MCL",
+          "detail": "Sprain",
+          "return_date": "2026-12-25",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Jarran Reed",
+          "position": "DT",
+          "status": "Questionable",
+          "injury": "Toe",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "position has no sealed role slot"
+        }
+      ],
+      "TB": [
+        {
+          "player": "Jalen McMillan",
+          "position": "WR",
+          "status": "Injured Reserve",
+          "injury": "Knee - PCL",
+          "detail": "Sprain",
+          "return_date": "2026-11-30",
+          "reason": "non-designating roster status"
+        },
+        {
+          "player": "Jacob Parrish",
+          "position": "CB",
+          "status": "Questionable",
+          "injury": "Back",
+          "detail": "Not Specified",
+          "return_date": "2026-11-30",
+          "reason": "position has no sealed role slot"
+        }
+      ],
+      "WSH": [
+        {
+          "player": "Laremy Tunsil",
+          "position": "OT",
+          "status": "Injured Reserve",
+          "injury": "Triceps",
+          "detail": "Surgery",
+          "return_date": "2026-12-20",
+          "reason": "non-designating roster status"
+        }
+      ]
+    },
+    "teams_off_card": [],
+    "stage0_exclusion": {
+      "available": true,
+      "path": "data/nflverse/stage0_truth_s2026_w12.json",
+      "config_week": 12,
+      "as_of": "2026-11-25",
+      "age_days": 0,
+      "publishable": true,
+      "names": 85
+    },
+    "blocked_by_stage0": {
+      "GB": [
+        {
+          "player": "Josh Jacobs",
+          "position": "RB",
+          "status": "Questionable",
+          "injury": "Finger",
+          "detail": "Surgery",
+          "return_date": "2026-11-25",
+          "reason": "already excluded by the sealed baseline (OUT/IR/traded)"
+        }
+      ],
+      "HOU": [
+        {
+          "player": "Marvin Harrison Jr.",
+          "position": "WR",
+          "status": "Questionable",
+          "injury": "Hamstring",
+          "detail": "Strain",
+          "return_date": "2026-11-29",
+          "reason": "already excluded by the sealed baseline (OUT/IR/traded)"
+        },
+        {
+          "player": "Woody Marks",
+          "position": "RB",
+          "status": "Questionable",
+          "injury": "Concussion",
+          "detail": "Concussion",
+          "return_date": "2026-11-29",
+          "reason": "already excluded by the sealed baseline (OUT/IR/traded)"
+        },
+        {
+          "player": "Brevin Jordan",
+          "position": "TE",
+          "status": "Questionable",
+          "injury": "Foot",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "already excluded by the sealed baseline (OUT/IR/traded)"
+        },
+        {
+          "player": "Danielle Hunter",
+          "position": "DE",
+          "status": "Questionable",
+          "injury": "Hamstring",
+          "detail": "Strain",
+          "return_date": "2026-11-29",
+          "reason": "already excluded by the sealed baseline (OUT/IR/traded)"
+        }
+      ],
+      "IND": [
+        {
+          "player": "Jerry Tillery",
+          "position": "DT",
+          "status": "Questionable",
+          "injury": "Calf",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "already excluded by the sealed baseline (OUT/IR/traded)"
+        },
+        {
+          "player": "Jalen Travis",
+          "position": "OT",
+          "status": "Questionable",
+          "injury": "Knee",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "already excluded by the sealed baseline (OUT/IR/traded)"
+        },
+        {
+          "player": "Charvarius Ward",
+          "position": "CB",
+          "status": "Questionable",
+          "injury": "Knee",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "already excluded by the sealed baseline (OUT/IR/traded)"
+        },
+        {
+          "player": "Will Mallory",
+          "position": "TE",
+          "status": "Questionable",
+          "injury": "Hamstring",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "already excluded by the sealed baseline (OUT/IR/traded)"
+        }
+      ],
+      "KC": [
+        {
+          "player": "Kenneth Walker III",
+          "position": "RB",
+          "status": "Out",
+          "injury": "Groin",
+          "detail": "Soreness",
+          "return_date": "2026-12-03",
+          "reason": "already excluded by the sealed baseline (OUT/IR/traded)"
+        }
+      ],
+      "MIN": [
+        {
+          "player": "Kyler Murray",
+          "position": "QB",
+          "status": "Questionable",
+          "injury": "Hamstring",
+          "detail": "Strain",
+          "return_date": "2026-11-29",
+          "reason": "already excluded by the sealed baseline (OUT/IR/traded)"
+        }
+      ],
+      "WSH": [
+        {
+          "player": "Stefon Diggs",
+          "position": "WR",
+          "status": "Questionable",
+          "injury": "Personal",
+          "detail": "Not Specified",
+          "return_date": "2026-11-29",
+          "reason": "already excluded by the sealed baseline (OUT/IR/traded)"
+        }
+      ]
+    }
+  },
+  "cost_matrix": {
+    "sealed_cost_matrix_C": [
+      [
+        0.05,
+        0.35,
+        0.55,
+        0.75,
+        0.9
+      ],
+      [
+        0.35,
+        0.05,
+        0.28,
+        0.5,
+        0.75
+      ],
+      [
+        0.55,
+        0.28,
+        0.05,
+        0.42,
+        0.65
+      ],
+      [
+        0.75,
+        0.5,
+        0.42,
+        0.05,
+        0.48
+      ],
+      [
+        0.9,
+        0.75,
+        0.65,
+        0.48,
+        0.05
+      ]
+    ],
+    "refit": false,
+    "base_shares": {
+      "WR1": 0.26,
+      "WR2": 0.21,
+      "WR3": 0.17,
+      "TE1": 0.2,
+      "RB1": 0.16
+    },
+    "execution_multipliers": {
+      "QB1": 0.78,
+      "QB2_BACKUP": 0.72,
+      "EMERGENCY_QB3_UDFA": 0.62,
+      "RB1": 0.85,
+      "WR1": 0.82,
+      "WR2": 0.88,
+      "TE1": 0.84,
+      "OL": 0.91
+    },
+    "epa_points_multiplier": 18.0
+  },
+  "slate": {
+    "source": "data/engine/week12_slate_espn_2026-11-25.json",
+    "sha256": "06ed38544015c38eb733b96ae431cfc24779d3e77e88726bad1daa7672dfbd1b",
+    "games": 16
+  },
+  "convention": "points_equivalent_delta = points the team LOSES to its designations (role EPA dropoff x 18, offensive buckets only). net_margin_shift_points = away loss - home loss; positive means the projection moves toward the HOME team. total_shift_points = away loss + home loss.",
+  "summary": {
+    "games_on_card": 16,
+    "games_advanced": 16,
+    "games_carried_unchanged": 0,
+    "total_points_equivalent_moved": 33.6384,
+    "largest_net_margin_shift_points": 1.62
+  },
+  "games": [
+    {
+      "game_id": "401873079",
+      "matchup": "Green Bay Packers at Los Angeles Rams",
+      "window_slot": "TNF",
+      "kickoff_utc": "2026-11-26T01:00Z",
+      "venue_indoor": false,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "LT",
+          "WR1",
+          "WR2",
+          "EDGE1",
+          "TE1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "LT",
+            "WR1",
+            "WR2",
+            "EDGE1",
+            "TE1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0277777778,
+            "WR2": 0.0277777778,
+            "WR3": 0.4722222222,
+            "TE1": 0.0277777778,
+            "RB1": 0.4444444444
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.0227777778,
+            "WR2": 0.0244444444,
+            "WR3": 0.4722222222,
+            "TE1": 0.0233333333,
+            "RB1": 0.4444444444
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9872222222,
+          "mass_moved": 0.5866666667,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0277777778,
+            "WR2": 0.0277777778,
+            "WR3": 0.4722222222,
+            "TE1": 0.0277777778,
+            "RB1": 0.4444444444
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0227777778,
+            "WR2": 0.0244444444,
+            "WR3": 0.4722222222,
+            "TE1": 0.0233333333,
+            "RB1": 0.3777777778
+          },
+          "mass_loss": 0.0794444444,
+          "sinkhorn": {
+            "iterations": 76,
+            "row_residual": 2.8800628548708573e-11,
+            "col_residual": 3.469446951953614e-18,
+            "converged": true,
+            "objective": 0.323566871793
+          }
+        },
+        "epa_drop_sum_offense": 0.11,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 1.98,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "home": {
+        "qualifying_roles": [
+          "LT"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "LT"
+          ],
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 1.0,
+          "mass_moved": 0.0,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2132,
+            "WR2": 0.1848,
+            "WR3": 0.17,
+            "TE1": 0.168,
+            "RB1": 0.136
+          },
+          "mass_loss": 0.128,
+          "sinkhorn": {
+            "iterations": 200,
+            "row_residual": 4.4392012333915876e-05,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.051353823658
+          }
+        },
+        "epa_drop_sum_offense": 0.02,
+        "epa_drop_sum_defense_sealed_sign": 0,
+        "points_equivalent_delta": 0.36,
+        "defense_bucket_points_equivalent_not_applied": 0.0
+      },
+      "projection_delta": {
+        "net_margin_shift_points": 1.62,
+        "total_shift_points": 2.34
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "Kevin Zeitler",
+            "position": "G",
+            "status": "Questionable",
+            "injury": "Triceps",
+            "detail": "Not Specified",
+            "return_date": "2026-11-25",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Sean Rhyan",
+            "position": "G",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Sprain",
+            "return_date": "2026-11-25",
+            "sealed_role": null
+          },
+          {
+            "player": "Travis Glover",
+            "position": "OT",
+            "status": "Questionable",
+            "injury": "Shoulder",
+            "detail": "Not Specified",
+            "return_date": "2026-11-25",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Skyy Moore",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-25",
+            "sealed_role": "WR1"
+          },
+          {
+            "player": "Bo Melton",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Thigh",
+            "detail": "Not Specified",
+            "return_date": "2026-11-25",
+            "sealed_role": "WR2"
+          },
+          {
+            "player": "Zaire Franklin",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Shin",
+            "detail": "Fracture",
+            "return_date": "2026-11-25",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Micah Parsons",
+            "position": "DE",
+            "status": "Questionable",
+            "injury": "Knee - ACL",
+            "detail": "Surgery",
+            "return_date": "2026-11-25",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Luke Musgrave",
+            "position": "TE",
+            "status": "Out",
+            "injury": "Neck",
+            "detail": "Not Specified",
+            "return_date": "2027-02-15",
+            "sealed_role": "TE1"
+          }
+        ],
+        "home": [
+          {
+            "player": "Coleman Shelton",
+            "position": "C",
+            "status": "Out",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-12-03",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Steve Avila",
+            "position": "G",
+            "status": "Out",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-12-03",
+            "sealed_role": "LT"
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [
+          {
+            "player": "Kevin Zeitler",
+            "position": "G",
+            "sealed_role": "LT",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Triceps",
+            "report_status": "Questionable",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Zaire Franklin",
+            "position": "LB",
+            "sealed_role": "EDGE1",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Shin",
+            "report_status": "Questionable",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Josh Jacobs",
+            "position": "RB",
+            "sealed_role": "RB1",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Finger",
+            "report_status": "Questionable",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Sean Rhyan",
+            "position": "C",
+            "sealed_role": "LT",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Ankle",
+            "report_status": "Questionable",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Bo Melton",
+            "position": "WR",
+            "sealed_role": "WR1",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Thigh",
+            "report_status": "Questionable",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Skyy Moore",
+            "position": "WR",
+            "sealed_role": "WR2",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Ankle",
+            "report_status": "Questionable",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Brandon Cisse",
+            "position": "CB",
+            "sealed_role": "CB1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Rib",
+            "report_status": "",
+            "promoted_to_designation": false
+          }
+        ],
+        "home": [
+          {
+            "player": "Matthew Stafford",
+            "position": "QB",
+            "sealed_role": "QB1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Elbow",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Aaron Donald",
+            "position": "DT",
+            "sealed_role": "EDGE1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Not injury related - resting player",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Tyler Higbee",
+            "position": "TE",
+            "sealed_role": "TE1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Not injury related - resting player",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Myles Garrett",
+            "position": "LB",
+            "sealed_role": "EDGE1",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Knee",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Coleman Shelton",
+            "position": "C",
+            "sealed_role": "LT",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Hamstring",
+            "report_status": "Out",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Kam Curl",
+            "position": "S",
+            "sealed_role": "CB1",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Toe",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Trent McDuffie",
+            "position": "CB",
+            "sealed_role": "CB1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Back",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Kyren Williams",
+            "position": "RB",
+            "sealed_role": "RB1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Toe",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Steve Avila",
+            "position": "G",
+            "sealed_role": "LT",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Hamstring",
+            "report_status": "Out",
+            "promoted_to_designation": false
+          }
+        ]
+      }
+    },
+    {
+      "game_id": "401873081",
+      "matchup": "Chicago Bears at Detroit Lions",
+      "window_slot": "TNF",
+      "kickoff_utc": "2026-11-26T18:00Z",
+      "venue_indoor": true,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "EDGE1",
+          "CB1",
+          "RB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "EDGE1",
+            "CB1",
+            "RB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.3058823529,
+            "WR2": 0.2470588235,
+            "WR3": 0.2,
+            "TE1": 0.2352941176,
+            "RB1": 0.0117647059
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.3058823529,
+            "WR2": 0.2470588235,
+            "WR3": 0.2,
+            "TE1": 0.2352941176,
+            "RB1": 0.01
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9982352941,
+          "mass_moved": 0.1482352941,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.3058823529,
+            "WR2": 0.2470588235,
+            "WR3": 0.2,
+            "TE1": 0.2352941176,
+            "RB1": 0.0117647059
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2508235294,
+            "WR2": 0.2174117647,
+            "WR3": 0.2,
+            "TE1": 0.1976470588,
+            "RB1": 0.01
+          },
+          "mass_loss": 0.1241176471,
+          "sinkhorn": {
+            "iterations": 143,
+            "row_residual": 1.2907230839687145e-11,
+            "col_residual": 2.7755575615628914e-17,
+            "converged": true,
+            "objective": 0.152861075717
+          }
+        },
+        "epa_drop_sum_offense": 0.03,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 0.54,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "home": {
+        "qualifying_roles": [
+          "CB1",
+          "EDGE1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "CB1",
+            "EDGE1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 1.0,
+          "mass_moved": 0.0,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2132,
+            "WR2": 0.1848,
+            "WR3": 0.17,
+            "TE1": 0.168,
+            "RB1": 0.136
+          },
+          "mass_loss": 0.128,
+          "sinkhorn": {
+            "iterations": 200,
+            "row_residual": 4.4392012333915876e-05,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.051353823658
+          }
+        },
+        "epa_drop_sum_offense": 0,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 0.0,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "projection_delta": {
+        "net_margin_shift_points": 0.54,
+        "total_shift_points": 0.54
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "D'Marco Jackson",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Elbow",
+            "detail": "Not Specified",
+            "return_date": "2026-11-26",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Tyrique Stevenson Sr.",
+            "position": "CB",
+            "status": "Questionable",
+            "injury": "Groin",
+            "detail": "Not Specified",
+            "return_date": "2026-11-26",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Kyler Gordon",
+            "position": "CB",
+            "status": "Out",
+            "injury": "Shoulder",
+            "detail": "Not Specified",
+            "return_date": "2026-12-06",
+            "sealed_role": null
+          },
+          {
+            "player": "Roschon Johnson",
+            "position": "RB",
+            "status": "Out",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-12-06",
+            "sealed_role": "RB1"
+          },
+          {
+            "player": "Elijah Hicks",
+            "position": "S",
+            "status": "Out",
+            "injury": "Concussion",
+            "detail": "Concussion",
+            "return_date": "2026-12-06",
+            "sealed_role": "CB1"
+          }
+        ],
+        "home": [
+          {
+            "player": "Ennis Rakestraw Jr.",
+            "position": "CB",
+            "status": "Out",
+            "injury": "Shoulder",
+            "detail": "Not Specified",
+            "return_date": "2026-12-06",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Chuck Clark",
+            "position": "S",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-11-26",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "DJ Wonnum",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Back",
+            "detail": "Not Specified",
+            "return_date": "2026-11-26",
+            "sealed_role": "EDGE1"
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [
+          {
+            "player": "Elijah Hicks",
+            "position": "S",
+            "sealed_role": "CB1",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Concussion",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "D'Marco Jackson",
+            "position": "LB",
+            "sealed_role": "EDGE1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Elbow",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Kyler Gordon",
+            "position": "CB",
+            "sealed_role": "CB1",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Shoulder",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Roschon Johnson",
+            "position": "RB",
+            "sealed_role": "RB1",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Ankle",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Theo Benedet",
+            "position": "T",
+            "sealed_role": "LT",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Quadricep",
+            "report_status": "",
+            "promoted_to_designation": false
+          }
+        ],
+        "home": [
+          {
+            "player": "Chuck Clark",
+            "position": "S",
+            "sealed_role": "CB1",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Hamstring",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "D.J. Reed",
+            "position": "CB",
+            "sealed_role": "CB1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Hip",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "DJ Wonnum",
+            "position": "DE",
+            "sealed_role": "EDGE1",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Back",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Sam LaPorta",
+            "position": "TE",
+            "sealed_role": "TE1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Ankle",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Skyler Gill-Howard",
+            "position": "DT",
+            "sealed_role": "EDGE1",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Knee",
+            "report_status": "",
+            "promoted_to_designation": false
+          }
+        ]
+      }
+    },
+    {
+      "game_id": "401873080",
+      "matchup": "Philadelphia Eagles at Dallas Cowboys",
+      "window_slot": "TNF",
+      "kickoff_utc": "2026-11-26T21:30Z",
+      "venue_indoor": true,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "EDGE1",
+          "CB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "EDGE1",
+            "CB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 1.0,
+          "mass_moved": 0.0,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2132,
+            "WR2": 0.1848,
+            "WR3": 0.17,
+            "TE1": 0.168,
+            "RB1": 0.136
+          },
+          "mass_loss": 0.128,
+          "sinkhorn": {
+            "iterations": 200,
+            "row_residual": 4.4392012333915876e-05,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.051353823658
+          }
+        },
+        "epa_drop_sum_offense": 0,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 0.0,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "home": {
+        "qualifying_roles": [
+          "CB1",
+          "TE1",
+          "WR1",
+          "LT"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "CB1",
+            "TE1",
+            "WR1",
+            "LT"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0178571429,
+            "WR2": 0.375,
+            "WR3": 0.3035714286,
+            "TE1": 0.0178571429,
+            "RB1": 0.2857142857
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.0146428571,
+            "WR2": 0.375,
+            "WR3": 0.3035714286,
+            "TE1": 0.015,
+            "RB1": 0.2857142857
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9939285714,
+          "mass_moved": 0.4242857143,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0178571429,
+            "WR2": 0.375,
+            "WR3": 0.3035714286,
+            "TE1": 0.0178571429,
+            "RB1": 0.2857142857
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0146428571,
+            "WR2": 0.33,
+            "WR3": 0.3035714286,
+            "TE1": 0.015,
+            "RB1": 0.2428571429
+          },
+          "mass_loss": 0.0939285714,
+          "sinkhorn": {
+            "iterations": 131,
+            "row_residual": 1.0027376151633405e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.214190771013
+          }
+        },
+        "epa_drop_sum_offense": 0.08,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 1.44,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "projection_delta": {
+        "net_margin_shift_points": -1.44,
+        "total_shift_points": 1.44
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "Arnold Ebiketie",
+            "position": "LB",
+            "status": "Out",
+            "injury": "Oblique",
+            "detail": "Not Specified",
+            "return_date": "2026-12-06",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Jonathan Jones",
+            "position": "CB",
+            "status": "Out",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-12-06",
+            "sealed_role": "CB1"
+          }
+        ],
+        "home": [
+          {
+            "player": "Jalen Thompson",
+            "position": "S",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-11-26",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "P.J. Locke",
+            "position": "S",
+            "status": "Out",
+            "injury": "Concussion",
+            "detail": "Concussion",
+            "return_date": "2026-12-07",
+            "sealed_role": null
+          },
+          {
+            "player": "Jake Ferguson",
+            "position": "TE",
+            "status": "Out",
+            "injury": "Knee",
+            "detail": "Not Specified",
+            "return_date": "2026-12-07",
+            "sealed_role": "TE1"
+          },
+          {
+            "player": "Jonathan Mingo",
+            "position": "WR",
+            "status": "Out",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-12-07",
+            "sealed_role": "WR1"
+          },
+          {
+            "player": "Tyler Booker",
+            "position": "G",
+            "status": "Out",
+            "injury": "Ankle",
+            "detail": "Sprain",
+            "return_date": "2026-12-07",
+            "sealed_role": "LT"
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [
+          {
+            "player": "Jonathan Jones",
+            "position": "CB",
+            "sealed_role": "CB1",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Ankle",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Dallas Goedert",
+            "position": "TE",
+            "sealed_role": "TE1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Shin",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Saquon Barkley",
+            "position": "RB",
+            "sealed_role": "RB1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Neck",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Jonathan Greenard",
+            "position": "LB",
+            "sealed_role": "EDGE1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Ankle",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "DeVonta Smith",
+            "position": "WR",
+            "sealed_role": "WR1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Hamstring",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Britain Covey",
+            "position": "WR",
+            "sealed_role": "WR2",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Knee",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Jalen Carter",
+            "position": "DT",
+            "sealed_role": "EDGE1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Quadricep",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Tanner McKee",
+            "position": "QB",
+            "sealed_role": "QB1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Rib",
+            "report_status": "",
+            "promoted_to_designation": false
+          }
+        ],
+        "home": [
+          {
+            "player": "Dak Prescott",
+            "position": "QB",
+            "sealed_role": "QB1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Hand",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "P.J. Locke",
+            "position": "S",
+            "sealed_role": "CB1",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Concussion",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Otito Ogbonnia",
+            "position": "DE",
+            "sealed_role": "EDGE1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Knee",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Cobie Durant",
+            "position": "CB",
+            "sealed_role": "CB1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Neck",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Jake Ferguson",
+            "position": "TE",
+            "sealed_role": "TE1",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Knee",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Dee Winters",
+            "position": "LB",
+            "sealed_role": "EDGE1",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Knee",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Jonathan Mingo",
+            "position": "WR",
+            "sealed_role": "WR1",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Ankle",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Tyler Booker",
+            "position": "G",
+            "sealed_role": "LT",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Ankle",
+            "report_status": "",
+            "promoted_to_designation": false
+          }
+        ]
+      }
+    },
+    {
+      "game_id": "401873082",
+      "matchup": "Kansas City Chiefs at Buffalo Bills",
+      "window_slot": "TNF",
+      "kickoff_utc": "2026-11-27T01:20Z",
+      "venue_indoor": false,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "TE1",
+          "EDGE1",
+          "LT"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "TE1",
+            "EDGE1",
+            "LT"
+          ],
+          "feasible_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.012345679,
+            "RB1": 0.1975308642
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.0103703704,
+            "RB1": 0.1975308642
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9980246914,
+          "mass_moved": 0.187654321,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.012345679,
+            "RB1": 0.1975308642
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2632098765,
+            "WR2": 0.2281481481,
+            "WR3": 0.2098765432,
+            "TE1": 0.0103703704,
+            "RB1": 0.1679012346
+          },
+          "mass_loss": 0.1204938272,
+          "sinkhorn": {
+            "iterations": 117,
+            "row_residual": 1.767696544696662e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.149296036877
+          }
+        },
+        "epa_drop_sum_offense": 0.05,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 0.9,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "home": {
+        "qualifying_roles": [
+          "EDGE1",
+          "CB1",
+          "TE1",
+          "LT"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "EDGE1",
+            "CB1",
+            "TE1",
+            "LT"
+          ],
+          "feasible_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.012345679,
+            "RB1": 0.1975308642
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.0103703704,
+            "RB1": 0.1975308642
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9980246914,
+          "mass_moved": 0.187654321,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.012345679,
+            "RB1": 0.1975308642
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2632098765,
+            "WR2": 0.2281481481,
+            "WR3": 0.2098765432,
+            "TE1": 0.0103703704,
+            "RB1": 0.1679012346
+          },
+          "mass_loss": 0.1204938272,
+          "sinkhorn": {
+            "iterations": 117,
+            "row_residual": 1.767696544696662e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.149296036877
+          }
+        },
+        "epa_drop_sum_offense": 0.05,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 0.9,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "projection_delta": {
+        "net_margin_shift_points": 0.0,
+        "total_shift_points": 1.8
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "Noah Gray",
+            "position": "TE",
+            "status": "Questionable",
+            "injury": "Ribs",
+            "detail": "Not Specified",
+            "return_date": "2026-11-26",
+            "sealed_role": "TE1"
+          },
+          {
+            "player": "Peter Woods",
+            "position": "DT",
+            "status": "Questionable",
+            "injury": "Neck",
+            "detail": "Not Specified",
+            "return_date": "2026-11-26",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Omarr Norman-Lott",
+            "position": "DT",
+            "status": "Out",
+            "injury": "Knee",
+            "detail": "Not Specified",
+            "return_date": "2026-12-03",
+            "sealed_role": null
+          },
+          {
+            "player": "Jaylon Moore",
+            "position": "OT",
+            "status": "Out",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-12-03",
+            "sealed_role": "LT"
+          }
+        ],
+        "home": [
+          {
+            "player": "Dorian Williams",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Calf",
+            "detail": "Not Specified",
+            "return_date": "2026-11-26",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Christian Benford",
+            "position": "CB",
+            "status": "Questionable",
+            "injury": "Groin",
+            "detail": "Not Specified",
+            "return_date": "2026-11-26",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Dalton Kincaid",
+            "position": "TE",
+            "status": "Questionable",
+            "injury": "Thumb",
+            "detail": "Not Specified",
+            "return_date": "2026-11-26",
+            "sealed_role": "TE1"
+          },
+          {
+            "player": "T.J. Sanders",
+            "position": "DT",
+            "status": "Questionable",
+            "injury": "Shoulder",
+            "detail": "Not Specified",
+            "return_date": "2026-11-26",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "O'Cyrus Torrence",
+            "position": "G",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-26",
+            "sealed_role": "LT"
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [
+          {
+            "player": "Patrick Mahomes",
+            "position": "QB",
+            "sealed_role": "QB1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Knee",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Jaylon Moore",
+            "position": "T",
+            "sealed_role": "LT",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Ankle",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Noah Gray",
+            "position": "TE",
+            "sealed_role": "TE1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Rib",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Trey Smith",
+            "position": "G",
+            "sealed_role": "LT",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Concussion",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Kenneth Walker III",
+            "position": "RB",
+            "sealed_role": "RB1",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Groin",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Rashee Rice",
+            "position": "WR",
+            "sealed_role": "WR1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Knee",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Omarr Norman-Lott",
+            "position": "DT",
+            "sealed_role": "EDGE1",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Knee",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Mansoor Delane",
+            "position": "CB",
+            "sealed_role": "CB1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Shoulder",
+            "report_status": "",
+            "promoted_to_designation": false
+          }
+        ],
+        "home": [
+          {
+            "player": "Ed Oliver",
+            "position": "DE",
+            "sealed_role": "EDGE1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Oblique",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Ty Johnson",
+            "position": "RB",
+            "sealed_role": "RB1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Knee",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Amani Hooker",
+            "position": "S",
+            "sealed_role": "CB1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Knee",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Connor McGovern",
+            "position": "C",
+            "sealed_role": "LT",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Neck",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Greg Rousseau",
+            "position": "LB",
+            "sealed_role": "EDGE1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Back",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Spencer Brown",
+            "position": "T",
+            "sealed_role": "LT",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Back",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Christian Benford",
+            "position": "CB",
+            "sealed_role": "CB1",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Groin",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "O'Cyrus Torrence",
+            "position": "G",
+            "sealed_role": "LT",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Ankle",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Dalton Kincaid",
+            "position": "TE",
+            "sealed_role": "TE1",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Thumb",
+            "report_status": "",
+            "promoted_to_designation": false
+          }
+        ]
+      }
+    },
+    {
+      "game_id": "401873083",
+      "matchup": "Denver Broncos at Pittsburgh Steelers",
+      "window_slot": "SUN_LATE",
+      "kickoff_utc": "2026-11-27T20:00Z",
+      "venue_indoor": false,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "CB1",
+          "EDGE1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "CB1",
+            "EDGE1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 1.0,
+          "mass_moved": 0.0,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2132,
+            "WR2": 0.1848,
+            "WR3": 0.17,
+            "TE1": 0.168,
+            "RB1": 0.136
+          },
+          "mass_loss": 0.128,
+          "sinkhorn": {
+            "iterations": 200,
+            "row_residual": 4.4392012333915876e-05,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.051353823658
+          }
+        },
+        "epa_drop_sum_offense": 0,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 0.0,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "home": {
+        "qualifying_roles": [
+          "CB1",
+          "EDGE1",
+          "WR1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "CB1",
+            "EDGE1",
+            "WR1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0133333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.0109333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9976,
+          "mass_moved": 0.2466666667,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0133333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0109333333,
+            "WR2": 0.2464,
+            "WR3": 0.2266666667,
+            "TE1": 0.224,
+            "RB1": 0.1813333333
+          },
+          "mass_loss": 0.1106666667,
+          "sinkhorn": {
+            "iterations": 91,
+            "row_residual": 1.4125686731425446e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.195288850767
+          }
+        },
+        "epa_drop_sum_offense": 0.03,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 0.54,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "projection_delta": {
+        "net_margin_shift_points": -0.54,
+        "total_shift_points": 0.54
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "Taylor Rapp",
+            "position": "S",
+            "status": "Out",
+            "injury": "Quadriceps",
+            "detail": "Not Specified",
+            "return_date": "2026-12-06",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Sai'vion Jones",
+            "position": "DE",
+            "status": "Out",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-12-06",
+            "sealed_role": "EDGE1"
+          }
+        ],
+        "home": [
+          {
+            "player": "DeShon Elliott",
+            "position": "S",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": null,
+            "return_date": "2026-11-27",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Cole Holcomb",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Heel",
+            "detail": null,
+            "return_date": "2026-11-27",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Nick Herbig",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Hip",
+            "detail": "Not Specified",
+            "return_date": "2026-11-27",
+            "sealed_role": null
+          },
+          {
+            "player": "Ben Skowronek",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Calf",
+            "detail": "Not Specified",
+            "return_date": "2026-11-27",
+            "sealed_role": "WR1"
+          },
+          {
+            "player": "Alex Highsmith",
+            "position": "LB",
+            "status": "Doubtful",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-27",
+            "sealed_role": null
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [
+          {
+            "player": "Taylor Rapp",
+            "position": "S",
+            "sealed_role": "CB1",
+            "practice_level": "LIMITED",
+            "practice_status": "Limited Participation in Practice",
+            "injury": "Quadricep",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "J.K. Dobbins",
+            "position": "RB",
+            "sealed_role": "RB1",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Not injury related - personal matter",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Pat Bryant",
+            "position": "WR",
+            "sealed_role": "WR1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Ankle",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Sai'vion Jones",
+            "position": "DE",
+            "sealed_role": "EDGE1",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Hamstring",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Caleb Lohner",
+            "position": "TE",
+            "sealed_role": "TE1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Foot",
+            "report_status": "",
+            "promoted_to_designation": false
+          }
+        ],
+        "home": [
+          {
+            "player": "Michael Pittman",
+            "position": "WR",
+            "sealed_role": "WR1",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Foot",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Alex Highsmith",
+            "position": "LB",
+            "sealed_role": "EDGE1",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Ankle",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Ben Skowronek",
+            "position": "WR",
+            "sealed_role": "WR2",
+            "practice_level": "DNP",
+            "practice_status": "Did Not Participate In Practice",
+            "injury": "Calf",
+            "report_status": "",
+            "promoted_to_designation": false
+          },
+          {
+            "player": "Gennings Dunker",
+            "position": "G",
+            "sealed_role": "LT",
+            "practice_level": "FULL",
+            "practice_status": "Full Participation in Practice",
+            "injury": "Knee",
+            "report_status": "",
+            "promoted_to_designation": false
+          }
+        ]
+      }
+    },
+    {
+      "game_id": "401873087",
+      "matchup": "New Orleans Saints at Cincinnati Bengals",
+      "window_slot": "SUN_EARLY",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue_indoor": false,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "LT",
+          "TE1",
+          "EDGE1",
+          "CB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "LT",
+            "TE1",
+            "EDGE1",
+            "CB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.012345679,
+            "RB1": 0.1975308642
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.0103703704,
+            "RB1": 0.1975308642
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9980246914,
+          "mass_moved": 0.187654321,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.012345679,
+            "RB1": 0.1975308642
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2632098765,
+            "WR2": 0.2281481481,
+            "WR3": 0.2098765432,
+            "TE1": 0.0103703704,
+            "RB1": 0.1679012346
+          },
+          "mass_loss": 0.1204938272,
+          "sinkhorn": {
+            "iterations": 117,
+            "row_residual": 1.767696544696662e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.149296036877
+          }
+        },
+        "epa_drop_sum_offense": 0.05,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 0.9,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "home": {
+        "qualifying_roles": [
+          "LT",
+          "CB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "LT",
+            "CB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 1.0,
+          "mass_moved": 0.0,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2132,
+            "WR2": 0.1848,
+            "WR3": 0.17,
+            "TE1": 0.168,
+            "RB1": 0.136
+          },
+          "mass_loss": 0.128,
+          "sinkhorn": {
+            "iterations": 200,
+            "row_residual": 4.4392012333915876e-05,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.051353823658
+          }
+        },
+        "epa_drop_sum_offense": 0.02,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 0.36,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "projection_delta": {
+        "net_margin_shift_points": 0.54,
+        "total_shift_points": 1.26
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "Asim Richards",
+            "position": "OT",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "David Edwards",
+            "position": "G",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Juwan Johnson",
+            "position": "TE",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "TE1"
+          },
+          {
+            "player": "Pete Werner",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Erik McCoy",
+            "position": "C",
+            "status": "Questionable",
+            "injury": "Biceps",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Martin Emerson Jr.",
+            "position": "CB",
+            "status": "Questionable",
+            "injury": "Concussion",
+            "detail": "Concussion",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Taliese Fuaga",
+            "position": "OT",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Sprain",
+            "return_date": "2026-11-29",
+            "sealed_role": null
+          }
+        ],
+        "home": [
+          {
+            "player": "Dalton Risner",
+            "position": "G",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Kyle Dugger",
+            "position": "S",
+            "status": "Questionable",
+            "injury": "Quadriceps",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "game_id": "401873088",
+      "matchup": "New York Giants at Indianapolis Colts",
+      "window_slot": "SUN_EARLY",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue_indoor": true,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "CB1",
+          "EDGE1",
+          "TE1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "CB1",
+            "EDGE1",
+            "TE1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.012345679,
+            "RB1": 0.1975308642
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.0103703704,
+            "RB1": 0.1975308642
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9980246914,
+          "mass_moved": 0.187654321,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.012345679,
+            "RB1": 0.1975308642
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2632098765,
+            "WR2": 0.2281481481,
+            "WR3": 0.2098765432,
+            "TE1": 0.0103703704,
+            "RB1": 0.1679012346
+          },
+          "mass_loss": 0.1204938272,
+          "sinkhorn": {
+            "iterations": 117,
+            "row_residual": 1.767696544696662e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.149296036877
+          }
+        },
+        "epa_drop_sum_offense": 0.03,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 0.54,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "home": {
+        "qualifying_roles": [
+          "TE1",
+          "LT",
+          "CB1",
+          "RB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "TE1",
+            "LT",
+            "CB1",
+            "RB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.3939393939,
+            "WR2": 0.3181818182,
+            "WR3": 0.2575757576,
+            "TE1": 0.0151515152,
+            "RB1": 0.0151515152
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.3939393939,
+            "WR2": 0.3181818182,
+            "WR3": 0.2575757576,
+            "TE1": 0.0127272727,
+            "RB1": 0.0128787879
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9953030303,
+          "mass_moved": 0.3296969697,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.3939393939,
+            "WR2": 0.3181818182,
+            "WR3": 0.2575757576,
+            "TE1": 0.0151515152,
+            "RB1": 0.0151515152
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.323030303,
+            "WR2": 0.28,
+            "WR3": 0.2575757576,
+            "TE1": 0.0127272727,
+            "RB1": 0.0128787879
+          },
+          "mass_loss": 0.1137878788,
+          "sinkhorn": {
+            "iterations": 68,
+            "row_residual": 2.2261081866759014e-12,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.255790506136
+          }
+        },
+        "epa_drop_sum_offense": 0.08,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 1.44,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "projection_delta": {
+        "net_margin_shift_points": -0.9,
+        "total_shift_points": 1.98
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "Dru Phillips",
+            "position": "CB",
+            "status": "Questionable",
+            "injury": "Illness",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Arvell Reese",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Back",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Isaiah Likely",
+            "position": "TE",
+            "status": "Questionable",
+            "injury": "Groin",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "TE1"
+          },
+          {
+            "player": "Shelby Harris",
+            "position": "DT",
+            "status": "Questionable",
+            "injury": "Illness",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Abdul Carter",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": null
+          }
+        ],
+        "home": [
+          {
+            "player": "Drew Ogletree",
+            "position": "TE",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": null,
+            "return_date": "2026-11-29",
+            "sealed_role": "TE1"
+          },
+          {
+            "player": "Bernhard Raimann",
+            "position": "OT",
+            "status": "Questionable",
+            "injury": "Concussion",
+            "detail": "Concussion",
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Sauce Gardner",
+            "position": "CB",
+            "status": "Questionable",
+            "injury": "Calf",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Seth McGowan",
+            "position": "RB",
+            "status": "Out",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-12-13",
+            "sealed_role": "RB1"
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "game_id": "401873089",
+      "matchup": "New York Jets at Miami Dolphins",
+      "window_slot": "SUN_EARLY",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue_indoor": false,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "WR1",
+          "EDGE1",
+          "LT",
+          "WR2"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "WR1",
+            "EDGE1",
+            "LT",
+            "WR2"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0181818182,
+            "WR2": 0.0181818182,
+            "WR3": 0.3090909091,
+            "TE1": 0.3636363636,
+            "RB1": 0.2909090909
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.0149090909,
+            "WR2": 0.016,
+            "WR3": 0.3090909091,
+            "TE1": 0.3636363636,
+            "RB1": 0.2909090909
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9945454545,
+          "mass_moved": 0.4336363636,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0181818182,
+            "WR2": 0.0181818182,
+            "WR3": 0.3090909091,
+            "TE1": 0.3636363636,
+            "RB1": 0.2909090909
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0149090909,
+            "WR2": 0.016,
+            "WR3": 0.3090909091,
+            "TE1": 0.3054545455,
+            "RB1": 0.2472727273
+          },
+          "mass_loss": 0.1072727273,
+          "sinkhorn": {
+            "iterations": 59,
+            "row_residual": 3.482242272312419e-12,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.299564615661
+          }
+        },
+        "epa_drop_sum_offense": 0.08,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 1.44,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "home": {
+        "qualifying_roles": [
+          "EDGE1",
+          "LT",
+          "CB1",
+          "WR1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "EDGE1",
+            "LT",
+            "CB1",
+            "WR1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0133333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.0109333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9976,
+          "mass_moved": 0.2466666667,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0133333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0109333333,
+            "WR2": 0.2464,
+            "WR3": 0.2266666667,
+            "TE1": 0.224,
+            "RB1": 0.1813333333
+          },
+          "mass_loss": 0.1106666667,
+          "sinkhorn": {
+            "iterations": 91,
+            "row_residual": 1.4125686731425446e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.195288850767
+          }
+        },
+        "epa_drop_sum_offense": 0.05,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 0.9,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "projection_delta": {
+        "net_margin_shift_points": 0.54,
+        "total_shift_points": 2.34
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "Isaiah Williams",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Ribs",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "WR1"
+          },
+          {
+            "player": "Joseph Ossai",
+            "position": "DE",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Dylan Parham",
+            "position": "G",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Harrison Phillips",
+            "position": "DT",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Omar Cooper Jr.",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "WR2"
+          }
+        ],
+        "home": [
+          {
+            "player": "Jackson Woodard",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Hand",
+            "detail": null,
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Rodney McGraw",
+            "position": "DE",
+            "status": "Questionable",
+            "injury": "Shoulder",
+            "detail": null,
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Austin Jackson",
+            "position": "OT",
+            "status": "Questionable",
+            "injury": "Elbow",
+            "detail": null,
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Dante Trader Jr.",
+            "position": "S",
+            "status": "Questionable",
+            "injury": "Shoulder",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Jared Wayne",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Quadriceps",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "WR1"
+          },
+          {
+            "player": "Bradley Pinion",
+            "position": "P",
+            "status": "Questionable",
+            "injury": "Groin",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": null
+          },
+          {
+            "player": "JuJu Brents",
+            "position": "CB",
+            "status": "Questionable",
+            "injury": "Shoulder",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "game_id": "401873084",
+      "matchup": "Atlanta Falcons at Minnesota Vikings",
+      "window_slot": "SUN_EARLY",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue_indoor": true,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "WR1",
+          "WR2",
+          "EDGE1",
+          "CB1",
+          "LT"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "WR1",
+            "WR2",
+            "EDGE1",
+            "CB1",
+            "LT"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0181818182,
+            "WR2": 0.0181818182,
+            "WR3": 0.3090909091,
+            "TE1": 0.3636363636,
+            "RB1": 0.2909090909
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.0149090909,
+            "WR2": 0.016,
+            "WR3": 0.3090909091,
+            "TE1": 0.3636363636,
+            "RB1": 0.2909090909
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9945454545,
+          "mass_moved": 0.4336363636,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0181818182,
+            "WR2": 0.0181818182,
+            "WR3": 0.3090909091,
+            "TE1": 0.3636363636,
+            "RB1": 0.2909090909
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0149090909,
+            "WR2": 0.016,
+            "WR3": 0.3090909091,
+            "TE1": 0.3054545455,
+            "RB1": 0.2472727273
+          },
+          "mass_loss": 0.1072727273,
+          "sinkhorn": {
+            "iterations": 59,
+            "row_residual": 3.482242272312419e-12,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.299564615661
+          }
+        },
+        "epa_drop_sum_offense": 0.08,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 1.44,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "home": {
+        "qualifying_roles": [
+          "WR1",
+          "WR2",
+          "WR3",
+          "CB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "WR1",
+            "WR2",
+            "WR3",
+            "CB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0256410256,
+            "WR2": 0.0256410256,
+            "WR3": 0.0256410256,
+            "TE1": 0.5128205128,
+            "RB1": 0.4102564103
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 0.9,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.021025641,
+            "WR2": 0.0225641026,
+            "WR3": 0.0230769231,
+            "TE1": 0.5128205128,
+            "RB1": 0.4102564103
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9897435897,
+          "mass_moved": 0.5630769231,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0256410256,
+            "WR2": 0.0256410256,
+            "WR3": 0.0256410256,
+            "TE1": 0.5128205128,
+            "RB1": 0.4102564103
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.021025641,
+            "WR2": 0.0225641026,
+            "WR3": 0.0256410256,
+            "TE1": 0.4307692308,
+            "RB1": 0.3487179487
+          },
+          "mass_loss": 0.1512820513,
+          "sinkhorn": {
+            "iterations": 43,
+            "row_residual": 8.492095915357822e-13,
+            "col_residual": 3.469446951953614e-18,
+            "converged": true,
+            "objective": 0.397001095431
+          }
+        },
+        "epa_drop_sum_offense": 0.09,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 1.62,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "projection_delta": {
+        "net_margin_shift_points": -0.18,
+        "total_shift_points": 3.06
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "Zachariah Branch",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "WR1"
+          },
+          {
+            "player": "Jahan Dotson",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "WR2"
+          },
+          {
+            "player": "James Pearce Jr.",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Back",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "DeMarcco Hellams",
+            "position": "S",
+            "status": "Questionable",
+            "injury": "Foot",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Matthew Bergeron",
+            "position": "G",
+            "status": "Questionable",
+            "injury": "Back",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Billy Bowman Jr.",
+            "position": "CB",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          }
+        ],
+        "home": [
+          {
+            "player": "Tai Felton",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Hip",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "WR1"
+          },
+          {
+            "player": "Myles Price",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "WR2"
+          },
+          {
+            "player": "Jordan Addison",
+            "position": "WR",
+            "status": "Doubtful",
+            "injury": "Thumb",
+            "detail": "Surgery",
+            "return_date": "2026-11-29",
+            "sealed_role": "WR3"
+          },
+          {
+            "player": "Isaiah Rodgers",
+            "position": "CB",
+            "status": "Questionable",
+            "injury": "Quadriceps",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Jay Ward",
+            "position": "S",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "game_id": "401873090",
+      "matchup": "Tennessee Titans at Jacksonville Jaguars",
+      "window_slot": "SUN_EARLY",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue_indoor": false,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "EDGE1",
+          "LT",
+          "CB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "EDGE1",
+            "LT",
+            "CB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 1.0,
+          "mass_moved": 0.0,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2132,
+            "WR2": 0.1848,
+            "WR3": 0.17,
+            "TE1": 0.168,
+            "RB1": 0.136
+          },
+          "mass_loss": 0.128,
+          "sinkhorn": {
+            "iterations": 200,
+            "row_residual": 4.4392012333915876e-05,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.051353823658
+          }
+        },
+        "epa_drop_sum_offense": 0.02,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 0.36,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "home": {
+        "qualifying_roles": [
+          "RB1",
+          "WR1",
+          "LT",
+          "EDGE1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "RB1",
+            "WR1",
+            "LT",
+            "EDGE1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0166666667,
+            "WR2": 0.35,
+            "WR3": 0.2833333333,
+            "TE1": 0.3333333333,
+            "RB1": 0.0166666667
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0136666667,
+            "WR2": 0.35,
+            "WR3": 0.2833333333,
+            "TE1": 0.3333333333,
+            "RB1": 0.0141666667
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9945,
+          "mass_moved": 0.3866666667,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0166666667,
+            "WR2": 0.35,
+            "WR3": 0.2833333333,
+            "TE1": 0.3333333333,
+            "RB1": 0.0166666667
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0136666667,
+            "WR2": 0.308,
+            "WR3": 0.2833333333,
+            "TE1": 0.28,
+            "RB1": 0.0141666667
+          },
+          "mass_loss": 0.1008333333,
+          "sinkhorn": {
+            "iterations": 200,
+            "row_residual": 3.059468095256701e-07,
+            "col_residual": 1.1102230246251565e-16,
+            "converged": true,
+            "objective": 0.208493471091
+          }
+        },
+        "epa_drop_sum_offense": 0.08,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 1.44,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "projection_delta": {
+        "net_margin_shift_points": -1.08,
+        "total_shift_points": 1.8
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "John Franklin-Myers",
+            "position": "DE",
+            "status": "Questionable",
+            "injury": "Back",
+            "detail": null,
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Dan Moore Jr.",
+            "position": "OT",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Terrell Burgess",
+            "position": "S",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          }
+        ],
+        "home": [
+          {
+            "player": "Bhayshul Tuten",
+            "position": "RB",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "RB1"
+          },
+          {
+            "player": "Jakobi Meyers",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "WR1"
+          },
+          {
+            "player": "Cole Van Lanen",
+            "position": "OT",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": null,
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Jonah Monheim",
+            "position": "C",
+            "status": "Questionable",
+            "injury": null,
+            "detail": null,
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Dennis Gardeck",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Neck",
+            "detail": null,
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Danny Striggow",
+            "position": "DE",
+            "status": "Questionable",
+            "injury": "Concussion",
+            "detail": "Concussion",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Matt Dickerson",
+            "position": "DE",
+            "status": "Questionable",
+            "injury": "Neck",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": null
+          },
+          {
+            "player": "Robert Hainsey",
+            "position": "C",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Sprain",
+            "return_date": "2026-11-29",
+            "sealed_role": null
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "game_id": "401873085",
+      "matchup": "Baltimore Ravens at Houston Texans",
+      "window_slot": "SUN_EARLY",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue_indoor": true,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "RB1",
+          "EDGE1",
+          "CB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "RB1",
+            "EDGE1",
+            "CB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.3058823529,
+            "WR2": 0.2470588235,
+            "WR3": 0.2,
+            "TE1": 0.2352941176,
+            "RB1": 0.0117647059
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.3058823529,
+            "WR2": 0.2470588235,
+            "WR3": 0.2,
+            "TE1": 0.2352941176,
+            "RB1": 0.01
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9982352941,
+          "mass_moved": 0.1482352941,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.3058823529,
+            "WR2": 0.2470588235,
+            "WR3": 0.2,
+            "TE1": 0.2352941176,
+            "RB1": 0.0117647059
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2508235294,
+            "WR2": 0.2174117647,
+            "WR3": 0.2,
+            "TE1": 0.1976470588,
+            "RB1": 0.01
+          },
+          "mass_loss": 0.1241176471,
+          "sinkhorn": {
+            "iterations": 143,
+            "row_residual": 1.2907230839687145e-11,
+            "col_residual": 2.7755575615628914e-17,
+            "converged": true,
+            "objective": 0.152861075717
+          }
+        },
+        "epa_drop_sum_offense": 0.03,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 0.54,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "home": {
+        "qualifying_roles": [
+          "LT",
+          "WR1",
+          "EDGE1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "LT",
+            "WR1",
+            "EDGE1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0133333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.0109333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9976,
+          "mass_moved": 0.2466666667,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0133333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0109333333,
+            "WR2": 0.2464,
+            "WR3": 0.2266666667,
+            "TE1": 0.224,
+            "RB1": 0.1813333333
+          },
+          "mass_loss": 0.1106666667,
+          "sinkhorn": {
+            "iterations": 91,
+            "row_residual": 1.4125686731425446e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.195288850767
+          }
+        },
+        "epa_drop_sum_offense": 0.05,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 0.9,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "projection_delta": {
+        "net_margin_shift_points": -0.36,
+        "total_shift_points": 1.44
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "Derrick Henry",
+            "position": "RB",
+            "status": "Questionable",
+            "injury": "Concussion",
+            "detail": "Concussion",
+            "return_date": "2026-11-29",
+            "sealed_role": "RB1"
+          },
+          {
+            "player": "Nnamdi Madubuike",
+            "position": "DT",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Jaylinn Hawkins",
+            "position": "S",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Marlon Humphrey",
+            "position": "CB",
+            "status": "Questionable",
+            "injury": "Coach's Decision",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          }
+        ],
+        "home": [
+          {
+            "player": "Wyatt Teller",
+            "position": "G",
+            "status": "Questionable",
+            "injury": "Back",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Kayshon Boutte",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Hip",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "WR1"
+          },
+          {
+            "player": "Keylan Rutledge",
+            "position": "G",
+            "status": "Questionable",
+            "injury": "Undisclosed",
+            "detail": "Stinger",
+            "return_date": "2026-11-29",
+            "sealed_role": null
+          },
+          {
+            "player": "Sheldon Rankins",
+            "position": "DT",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "game_id": "401873093",
+      "matchup": "New England Patriots at Los Angeles Chargers",
+      "window_slot": "SUN_EARLY",
+      "kickoff_utc": "2026-11-29T21:05Z",
+      "venue_indoor": false,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "WR1",
+          "LT",
+          "CB1",
+          "QB1",
+          "EDGE1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "WR1",
+            "LT",
+            "CB1",
+            "QB1",
+            "EDGE1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0133333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.0109333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9976,
+          "mass_moved": 0.2466666667,
+          "epa_drop_sum": 0.11
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0133333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0109333333,
+            "WR2": 0.2464,
+            "WR3": 0.2266666667,
+            "TE1": 0.224,
+            "RB1": 0.1813333333
+          },
+          "mass_loss": 0.1106666667,
+          "sinkhorn": {
+            "iterations": 91,
+            "row_residual": 1.4125686731425446e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.195288850767
+          }
+        },
+        "epa_drop_sum_offense": 0.16,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 2.88,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "home": {
+        "qualifying_roles": [
+          "QB_QUESTIONABLE",
+          "CB1",
+          "WR1",
+          "EDGE1",
+          "RB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "QB_QUESTIONABLE",
+            "CB1",
+            "WR1",
+            "EDGE1",
+            "RB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0166666667,
+            "WR2": 0.35,
+            "WR3": 0.2833333333,
+            "TE1": 0.3333333333,
+            "RB1": 0.0166666667
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0136666667,
+            "WR2": 0.35,
+            "WR3": 0.2833333333,
+            "TE1": 0.3333333333,
+            "RB1": 0.0141666667
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9945,
+          "mass_moved": 0.3866666667,
+          "epa_drop_sum": 0.0947
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0166666667,
+            "WR2": 0.35,
+            "WR3": 0.2833333333,
+            "TE1": 0.3333333333,
+            "RB1": 0.0166666667
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0136666667,
+            "WR2": 0.308,
+            "WR3": 0.2833333333,
+            "TE1": 0.28,
+            "RB1": 0.0141666667
+          },
+          "mass_loss": 0.1008333333,
+          "sinkhorn": {
+            "iterations": 200,
+            "row_residual": 3.059468095256701e-07,
+            "col_residual": 1.1102230246251565e-16,
+            "converged": true,
+            "objective": 0.208493471091
+          }
+        },
+        "epa_drop_sum_offense": 0.1547,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 2.7846,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "projection_delta": {
+        "net_margin_shift_points": 0.0954,
+        "total_shift_points": 5.6646
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "A.J. Brown",
+            "position": "WR",
+            "status": "Doubtful",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "WR1"
+          },
+          {
+            "player": "Walter Rouse",
+            "position": "OL",
+            "status": "Questionable",
+            "injury": "Concussion",
+            "detail": "Concussion",
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Brenden Schooler",
+            "position": "S",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Carlton Davis III",
+            "position": "CB",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Ben Brown",
+            "position": "C",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Drake Maye",
+            "position": "QB",
+            "status": "Out",
+            "injury": "Lower Leg",
+            "detail": "Fracture",
+            "return_date": "2026-12-27",
+            "sealed_role": "QB1"
+          },
+          {
+            "player": "Dre'Mont Jones",
+            "position": "DE",
+            "status": "Questionable",
+            "injury": "Undisclosed",
+            "detail": "Cramps",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Robert Spillane",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Illness",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          }
+        ],
+        "home": [
+          {
+            "player": "Justin Herbert",
+            "position": "QB",
+            "status": "Questionable",
+            "injury": "Concussion",
+            "detail": "Concussion",
+            "return_date": "2026-11-29",
+            "sealed_role": "QB_QUESTIONABLE"
+          },
+          {
+            "player": "Kendall Williamson",
+            "position": "S",
+            "status": "Questionable",
+            "injury": "Calf",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Tarheeb Still",
+            "position": "CB",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Brenen Thompson",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "WR1"
+          },
+          {
+            "player": "Daiyan Henley",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Soreness",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Akheem Mesidor",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": null
+          },
+          {
+            "player": "Keaton Mitchell",
+            "position": "RB",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "RB1"
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "game_id": "401873092",
+      "matchup": "Washington Commanders at Arizona Cardinals",
+      "window_slot": "SUN_EARLY",
+      "kickoff_utc": "2026-11-29T21:25Z",
+      "venue_indoor": true,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "WR1",
+          "CB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "WR1",
+            "CB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0133333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.0109333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9976,
+          "mass_moved": 0.2466666667,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0133333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0109333333,
+            "WR2": 0.2464,
+            "WR3": 0.2266666667,
+            "TE1": 0.224,
+            "RB1": 0.1813333333
+          },
+          "mass_loss": 0.1106666667,
+          "sinkhorn": {
+            "iterations": 91,
+            "row_residual": 1.4125686731425446e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.195288850767
+          }
+        },
+        "epa_drop_sum_offense": 0.03,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 0.54,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "home": {
+        "qualifying_roles": [
+          "QB_QUESTIONABLE",
+          "LT",
+          "EDGE1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "QB_QUESTIONABLE",
+            "LT",
+            "EDGE1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 1.0,
+          "mass_moved": 0.0,
+          "epa_drop_sum": 0.0947
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2132,
+            "WR2": 0.1848,
+            "WR3": 0.17,
+            "TE1": 0.168,
+            "RB1": 0.136
+          },
+          "mass_loss": 0.128,
+          "sinkhorn": {
+            "iterations": 200,
+            "row_residual": 4.4392012333915876e-05,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.051353823658
+          }
+        },
+        "epa_drop_sum_offense": 0.1147,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 2.0646,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "projection_delta": {
+        "net_margin_shift_points": -1.5246,
+        "total_shift_points": 2.6046
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "Treylon Burks",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Foot",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "WR1"
+          },
+          {
+            "player": "Amik Robertson",
+            "position": "CB",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          }
+        ],
+        "home": [
+          {
+            "player": "Carson Beck",
+            "position": "QB",
+            "status": "Questionable",
+            "injury": "Back",
+            "detail": "Spasms",
+            "return_date": "2026-11-29",
+            "sealed_role": "QB_QUESTIONABLE"
+          },
+          {
+            "player": "Jon Gaines II",
+            "position": "G",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Cody Simon",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Calf",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "game_id": "401873091",
+      "matchup": "Seattle Seahawks at San Francisco 49ers",
+      "window_slot": "SUN_EARLY",
+      "kickoff_utc": "2026-11-29T21:25Z",
+      "venue_indoor": false,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "LT",
+          "QB_QUESTIONABLE",
+          "EDGE1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "LT",
+            "QB_QUESTIONABLE",
+            "EDGE1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 1.0,
+          "mass_moved": 0.0,
+          "epa_drop_sum": 0.0947
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2132,
+            "WR2": 0.1848,
+            "WR3": 0.17,
+            "TE1": 0.168,
+            "RB1": 0.136
+          },
+          "mass_loss": 0.128,
+          "sinkhorn": {
+            "iterations": 200,
+            "row_residual": 4.4392012333915876e-05,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.051353823658
+          }
+        },
+        "epa_drop_sum_offense": 0.1147,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 2.0646,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "home": {
+        "qualifying_roles": [
+          "WR1",
+          "QB_QUESTIONABLE",
+          "EDGE1",
+          "CB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "WR1",
+            "QB_QUESTIONABLE",
+            "EDGE1",
+            "CB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0133333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.0109333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9976,
+          "mass_moved": 0.2466666667,
+          "epa_drop_sum": 0.0947
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0133333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0109333333,
+            "WR2": 0.2464,
+            "WR3": 0.2266666667,
+            "TE1": 0.224,
+            "RB1": 0.1813333333
+          },
+          "mass_loss": 0.1106666667,
+          "sinkhorn": {
+            "iterations": 91,
+            "row_residual": 1.4125686731425446e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.195288850767
+          }
+        },
+        "epa_drop_sum_offense": 0.1247,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 2.2446,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "projection_delta": {
+        "net_margin_shift_points": -0.18,
+        "total_shift_points": 4.3092
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "Abraham Lucas",
+            "position": "OT",
+            "status": "Out",
+            "injury": "Ankle",
+            "detail": "Sprain",
+            "return_date": "2026-12-07",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Quenton Nelson",
+            "position": "G",
+            "status": "Out",
+            "injury": "Knee",
+            "detail": "Surgery",
+            "return_date": "2026-12-07",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Sam Darnold",
+            "position": "QB",
+            "status": "Questionable",
+            "injury": "Quadriceps",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "QB_QUESTIONABLE"
+          },
+          {
+            "player": "Leonard Williams",
+            "position": "DT",
+            "status": "Questionable",
+            "injury": "Shoulder",
+            "detail": "Stinger",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Charles Cross",
+            "position": "OT",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Sprain",
+            "return_date": "2026-11-29",
+            "sealed_role": null
+          },
+          {
+            "player": "Jarran Reed",
+            "position": "DT",
+            "status": "Questionable",
+            "injury": "Toe",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": null
+          }
+        ],
+        "home": [
+          {
+            "player": "Mike Evans",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Achilles",
+            "detail": "Tendinitis",
+            "return_date": "2026-11-29",
+            "sealed_role": "WR1"
+          },
+          {
+            "player": "Brock Purdy",
+            "position": "QB",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "QB_QUESTIONABLE"
+          },
+          {
+            "player": "Khalid Kareem",
+            "position": "DE",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Dre Greenlaw",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Neck",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Deommodore Lenoir",
+            "position": "CB",
+            "status": "Questionable",
+            "injury": "Foot",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "game_id": "401873086",
+      "matchup": "Las Vegas Raiders at Cleveland Browns",
+      "window_slot": "SNF",
+      "kickoff_utc": "2026-11-30T01:20Z",
+      "venue_indoor": false,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "TE1",
+          "EDGE1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "TE1",
+            "EDGE1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.012345679,
+            "RB1": 0.1975308642
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.0103703704,
+            "RB1": 0.1975308642
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9980246914,
+          "mass_moved": 0.187654321,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.012345679,
+            "RB1": 0.1975308642
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2632098765,
+            "WR2": 0.2281481481,
+            "WR3": 0.2098765432,
+            "TE1": 0.0103703704,
+            "RB1": 0.1679012346
+          },
+          "mass_loss": 0.1204938272,
+          "sinkhorn": {
+            "iterations": 117,
+            "row_residual": 1.767696544696662e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.149296036877
+          }
+        },
+        "epa_drop_sum_offense": 0.03,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 0.54,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "home": {
+        "qualifying_roles": [
+          "EDGE1",
+          "TE1",
+          "LT",
+          "WR1",
+          "CB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "EDGE1",
+            "TE1",
+            "LT",
+            "WR1",
+            "CB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0178571429,
+            "WR2": 0.375,
+            "WR3": 0.3035714286,
+            "TE1": 0.0178571429,
+            "RB1": 0.2857142857
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.0146428571,
+            "WR2": 0.375,
+            "WR3": 0.3035714286,
+            "TE1": 0.015,
+            "RB1": 0.2857142857
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9939285714,
+          "mass_moved": 0.4242857143,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0178571429,
+            "WR2": 0.375,
+            "WR3": 0.3035714286,
+            "TE1": 0.0178571429,
+            "RB1": 0.2857142857
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0146428571,
+            "WR2": 0.33,
+            "WR3": 0.3035714286,
+            "TE1": 0.015,
+            "RB1": 0.2428571429
+          },
+          "mass_loss": 0.0939285714,
+          "sinkhorn": {
+            "iterations": 131,
+            "row_residual": 1.0027376151633405e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.214190771013
+          }
+        },
+        "epa_drop_sum_offense": 0.08,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 1.44,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "projection_delta": {
+        "net_margin_shift_points": -0.9,
+        "total_shift_points": 1.98
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "Brock Bowers",
+            "position": "TE",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "TE1"
+          },
+          {
+            "player": "Tonka Hemingway",
+            "position": "DT",
+            "status": "Questionable",
+            "injury": "Upper Body",
+            "detail": "Stinger",
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Tim Keenan III",
+            "position": "DT",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": null
+          },
+          {
+            "player": "Adam Butler",
+            "position": "DT",
+            "status": "Questionable",
+            "injury": "Concussion",
+            "detail": "Concussion",
+            "return_date": "2026-11-29",
+            "sealed_role": null
+          }
+        ],
+        "home": [
+          {
+            "player": "Quincy Williams",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": null,
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Blake Whiteheart",
+            "position": "TE",
+            "status": "Questionable",
+            "injury": "Hip",
+            "detail": null,
+            "return_date": "2026-11-29",
+            "sealed_role": "TE1"
+          },
+          {
+            "player": "Elgton Jenkins",
+            "position": "C",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": null,
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Isaiah McGuire",
+            "position": "DE",
+            "status": "Questionable",
+            "injury": "Calf",
+            "detail": null,
+            "return_date": "2026-11-29",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Austin Barber",
+            "position": "OT",
+            "status": "Questionable",
+            "injury": "Knee",
+            "detail": null,
+            "return_date": "2026-11-29",
+            "sealed_role": "LT"
+          },
+          {
+            "player": "Derek Barnett",
+            "position": "DE",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "detail": null,
+            "return_date": "2026-11-29",
+            "sealed_role": null
+          },
+          {
+            "player": "Harold Fannin Jr.",
+            "position": "TE",
+            "status": "Questionable",
+            "injury": "Groin",
+            "detail": null,
+            "return_date": "2026-11-29",
+            "sealed_role": null
+          },
+          {
+            "player": "Denzel Boston",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Quadriceps",
+            "detail": "Not Specified",
+            "return_date": "2026-11-29",
+            "sealed_role": "WR1"
+          },
+          {
+            "player": "Ronnie Hickman",
+            "position": "S",
+            "status": "Questionable",
+            "injury": "Concussion",
+            "detail": "Concussion",
+            "return_date": "2026-11-29",
+            "sealed_role": "CB1"
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "game_id": "401873094",
+      "matchup": "Carolina Panthers at Tampa Bay Buccaneers",
+      "window_slot": "MNF",
+      "kickoff_utc": "2026-12-01T01:15Z",
+      "venue_indoor": false,
+      "state": "ADVANCED",
+      "away": {
+        "qualifying_roles": [
+          "WR1",
+          "EDGE1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "WR1",
+            "EDGE1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0133333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.0109333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9976,
+          "mass_moved": 0.2466666667,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0133333333,
+            "WR2": 0.28,
+            "WR3": 0.2266666667,
+            "TE1": 0.2666666667,
+            "RB1": 0.2133333333
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0109333333,
+            "WR2": 0.2464,
+            "WR3": 0.2266666667,
+            "TE1": 0.224,
+            "RB1": 0.1813333333
+          },
+          "mass_loss": 0.1106666667,
+          "sinkhorn": {
+            "iterations": 91,
+            "row_residual": 1.4125686731425446e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.195288850767
+          }
+        },
+        "epa_drop_sum_offense": 0.03,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 0.54,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "home": {
+        "qualifying_roles": [
+          "CB1",
+          "EDGE1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "CB1",
+            "EDGE1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 1.0,
+          "mass_moved": 0.0,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2132,
+            "WR2": 0.1848,
+            "WR3": 0.17,
+            "TE1": 0.168,
+            "RB1": 0.136
+          },
+          "mass_loss": 0.128,
+          "sinkhorn": {
+            "iterations": 200,
+            "row_residual": 4.4392012333915876e-05,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.051353823658
+          }
+        },
+        "epa_drop_sum_offense": 0,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 0.0,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "projection_delta": {
+        "net_margin_shift_points": 0.54,
+        "total_shift_points": 0.54
+      },
+      "designations": {
+        "away": [
+          {
+            "player": "Tetairoa McMillan",
+            "position": "WR",
+            "status": "Questionable",
+            "injury": "Foot",
+            "detail": "Soreness",
+            "return_date": "2026-11-30",
+            "sealed_role": "WR1"
+          },
+          {
+            "player": "Bobby Okereke",
+            "position": "LB",
+            "status": "Questionable",
+            "injury": "Foot",
+            "detail": "Not Specified",
+            "return_date": "2026-11-30",
+            "sealed_role": "EDGE1"
+          }
+        ],
+        "home": [
+          {
+            "player": "Antoine Winfield Jr.",
+            "position": "S",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "detail": "Not Specified",
+            "return_date": "2026-11-30",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Elijah Simmons",
+            "position": "DT",
+            "status": "Questionable",
+            "injury": "Concussion",
+            "detail": "Concussion",
+            "return_date": "2026-11-30",
+            "sealed_role": "EDGE1"
+          },
+          {
+            "player": "Benjamin Morrison",
+            "position": "CB",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "detail": "Not Specified",
+            "return_date": "2026-11-30",
+            "sealed_role": "CB1"
+          },
+          {
+            "player": "Jacob Parrish",
+            "position": "CB",
+            "status": "Questionable",
+            "injury": "Back",
+            "detail": "Not Specified",
+            "return_date": "2026-11-30",
+            "sealed_role": null
+          }
+        ]
+      },
+      "practice_signals_only": {
+        "away": [],
+        "home": []
+      }
+    }
+  ],
+  "baseline_defects": [],
+  "scenario_only": {
+    "label": "SCENARIO_ONLY",
+    "do_not_publish": true,
+    "hypothesis": "every DNP/Limited practice signal hardens into an Out designation",
+    "teams": {
+      "BUF": {
+        "qualifying_roles": [
+          "CB1",
+          "LT",
+          "TE1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "CB1",
+            "LT",
+            "TE1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.012345679,
+            "RB1": 0.1975308642
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.0103703704,
+            "RB1": 0.1975308642
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9980246914,
+          "mass_moved": 0.187654321,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.3209876543,
+            "WR2": 0.2592592593,
+            "WR3": 0.2098765432,
+            "TE1": 0.012345679,
+            "RB1": 0.1975308642
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2632098765,
+            "WR2": 0.2281481481,
+            "WR3": 0.2098765432,
+            "TE1": 0.0103703704,
+            "RB1": 0.1679012346
+          },
+          "mass_loss": 0.1204938272,
+          "sinkhorn": {
+            "iterations": 117,
+            "row_residual": 1.767696544696662e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.149296036877
+          }
+        },
+        "epa_drop_sum_offense": 0.05,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 0.9,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "CHI": {
+        "qualifying_roles": [
+          "CB1",
+          "RB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "CB1",
+            "RB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.3058823529,
+            "WR2": 0.2470588235,
+            "WR3": 0.2,
+            "TE1": 0.2352941176,
+            "RB1": 0.0117647059
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.3058823529,
+            "WR2": 0.2470588235,
+            "WR3": 0.2,
+            "TE1": 0.2352941176,
+            "RB1": 0.01
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9982352941,
+          "mass_moved": 0.1482352941,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.3058823529,
+            "WR2": 0.2470588235,
+            "WR3": 0.2,
+            "TE1": 0.2352941176,
+            "RB1": 0.0117647059
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2508235294,
+            "WR2": 0.2174117647,
+            "WR3": 0.2,
+            "TE1": 0.1976470588,
+            "RB1": 0.01
+          },
+          "mass_loss": 0.1241176471,
+          "sinkhorn": {
+            "iterations": 143,
+            "row_residual": 1.2907230839687145e-11,
+            "col_residual": 2.7755575615628914e-17,
+            "converged": true,
+            "objective": 0.152861075717
+          }
+        },
+        "epa_drop_sum_offense": 0.03,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 0.54,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "DAL": {
+        "qualifying_roles": [
+          "CB1",
+          "EDGE1",
+          "LT",
+          "TE1",
+          "WR1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "CB1",
+            "EDGE1",
+            "LT",
+            "TE1",
+            "WR1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.0178571429,
+            "WR2": 0.375,
+            "WR3": 0.3035714286,
+            "TE1": 0.0178571429,
+            "RB1": 0.2857142857
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.0146428571,
+            "WR2": 0.375,
+            "WR3": 0.3035714286,
+            "TE1": 0.015,
+            "RB1": 0.2857142857
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9939285714,
+          "mass_moved": 0.4242857143,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.0178571429,
+            "WR2": 0.375,
+            "WR3": 0.3035714286,
+            "TE1": 0.0178571429,
+            "RB1": 0.2857142857
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0146428571,
+            "WR2": 0.33,
+            "WR3": 0.3035714286,
+            "TE1": 0.015,
+            "RB1": 0.2428571429
+          },
+          "mass_loss": 0.0939285714,
+          "sinkhorn": {
+            "iterations": 131,
+            "row_residual": 1.0027376151633405e-10,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.214190771013
+          }
+        },
+        "epa_drop_sum_offense": 0.08,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 1.44,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "DEN": {
+        "qualifying_roles": [
+          "CB1",
+          "EDGE1",
+          "RB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "CB1",
+            "EDGE1",
+            "RB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.3058823529,
+            "WR2": 0.2470588235,
+            "WR3": 0.2,
+            "TE1": 0.2352941176,
+            "RB1": 0.0117647059
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.3058823529,
+            "WR2": 0.2470588235,
+            "WR3": 0.2,
+            "TE1": 0.2352941176,
+            "RB1": 0.01
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9982352941,
+          "mass_moved": 0.1482352941,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.3058823529,
+            "WR2": 0.2470588235,
+            "WR3": 0.2,
+            "TE1": 0.2352941176,
+            "RB1": 0.0117647059
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2508235294,
+            "WR2": 0.2174117647,
+            "WR3": 0.2,
+            "TE1": 0.1976470588,
+            "RB1": 0.01
+          },
+          "mass_loss": 0.1241176471,
+          "sinkhorn": {
+            "iterations": 143,
+            "row_residual": 1.2907230839687145e-11,
+            "col_residual": 2.7755575615628914e-17,
+            "converged": true,
+            "objective": 0.152861075717
+          }
+        },
+        "epa_drop_sum_offense": 0.03,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 0.54,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "DET": {
+        "qualifying_roles": [
+          "CB1",
+          "EDGE1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "CB1",
+            "EDGE1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 1.0,
+          "mass_moved": 0.0,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2132,
+            "WR2": 0.1848,
+            "WR3": 0.17,
+            "TE1": 0.168,
+            "RB1": 0.136
+          },
+          "mass_loss": 0.128,
+          "sinkhorn": {
+            "iterations": 200,
+            "row_residual": 4.4392012333915876e-05,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.051353823658
+          }
+        },
+        "epa_drop_sum_offense": 0,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 0.0,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "GB": {
+        "qualifying_roles": [
+          "EDGE1",
+          "LT",
+          "RB1",
+          "WR1",
+          "WR2"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "EDGE1",
+            "LT",
+            "RB1",
+            "WR1",
+            "WR2"
+          ],
+          "feasible_shares": {
+            "WR1": 0.025,
+            "WR2": 0.025,
+            "WR3": 0.425,
+            "TE1": 0.5,
+            "RB1": 0.025
+          },
+          "execution_multipliers": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0205,
+            "WR2": 0.022,
+            "WR3": 0.425,
+            "TE1": 0.5,
+            "RB1": 0.02125
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.98875,
+          "mass_moved": 0.555,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.025,
+            "WR2": 0.025,
+            "WR3": 0.425,
+            "TE1": 0.5,
+            "RB1": 0.025
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.0205,
+            "WR2": 0.022,
+            "WR3": 0.425,
+            "TE1": 0.42,
+            "RB1": 0.02125
+          },
+          "mass_loss": 0.09125,
+          "sinkhorn": {
+            "iterations": 47,
+            "row_residual": 1.9875961987381174e-11,
+            "col_residual": 1.1102230246251565e-16,
+            "converged": true,
+            "objective": 0.303400749435
+          }
+        },
+        "epa_drop_sum_offense": 0.11,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 1.98,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "KC": {
+        "qualifying_roles": [
+          "EDGE1",
+          "LT",
+          "RB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "EDGE1",
+            "LT",
+            "RB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.3058823529,
+            "WR2": 0.2470588235,
+            "WR3": 0.2,
+            "TE1": 0.2352941176,
+            "RB1": 0.0117647059
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.3058823529,
+            "WR2": 0.2470588235,
+            "WR3": 0.2,
+            "TE1": 0.2352941176,
+            "RB1": 0.01
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9982352941,
+          "mass_moved": 0.1482352941,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.3058823529,
+            "WR2": 0.2470588235,
+            "WR3": 0.2,
+            "TE1": 0.2352941176,
+            "RB1": 0.0117647059
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2508235294,
+            "WR2": 0.2174117647,
+            "WR3": 0.2,
+            "TE1": 0.1976470588,
+            "RB1": 0.01
+          },
+          "mass_loss": 0.1241176471,
+          "sinkhorn": {
+            "iterations": 143,
+            "row_residual": 1.2907230839687145e-11,
+            "col_residual": 2.7755575615628914e-17,
+            "converged": true,
+            "objective": 0.152861075717
+          }
+        },
+        "epa_drop_sum_offense": 0.05,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 0.9,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "LAR": {
+        "qualifying_roles": [
+          "CB1",
+          "EDGE1",
+          "LT"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "CB1",
+            "EDGE1",
+            "LT"
+          ],
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 1.0,
+          "mass_moved": 0.0,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2132,
+            "WR2": 0.1848,
+            "WR3": 0.17,
+            "TE1": 0.168,
+            "RB1": 0.136
+          },
+          "mass_loss": 0.128,
+          "sinkhorn": {
+            "iterations": 200,
+            "row_residual": 4.4392012333915876e-05,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.051353823658
+          }
+        },
+        "epa_drop_sum_offense": 0.02,
+        "epa_drop_sum_defense_sealed_sign": -0.03,
+        "points_equivalent_delta": 0.36,
+        "defense_bucket_points_equivalent_not_applied": -0.54
+      },
+      "PHI": {
+        "qualifying_roles": [
+          "CB1"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "CB1"
+          ],
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 1.0,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 1.0,
+          "mass_moved": 0.0,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.26,
+            "WR2": 0.21,
+            "WR3": 0.17,
+            "TE1": 0.2,
+            "RB1": 0.16
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2132,
+            "WR2": 0.1848,
+            "WR3": 0.17,
+            "TE1": 0.168,
+            "RB1": 0.136
+          },
+          "mass_loss": 0.128,
+          "sinkhorn": {
+            "iterations": 200,
+            "row_residual": 4.4392012333915876e-05,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.051353823658
+          }
+        },
+        "epa_drop_sum_offense": 0,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 0.0,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      },
+      "PIT": {
+        "qualifying_roles": [
+          "EDGE1",
+          "WR2"
+        ],
+        "prior_qualifying_roles": [],
+        "advanced": true,
+        "sinkhorn_current": {
+          "injured_roles": [
+            "EDGE1",
+            "WR2"
+          ],
+          "feasible_shares": {
+            "WR1": 0.325,
+            "WR2": 0.0125,
+            "WR3": 0.2125,
+            "TE1": 0.25,
+            "RB1": 0.2
+          },
+          "execution_multipliers": {
+            "WR1": 1.0,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 1.0,
+            "RB1": 1.0
+          },
+          "effective_shares": {
+            "WR1": 0.325,
+            "WR2": 0.011,
+            "WR3": 0.2125,
+            "TE1": 0.25,
+            "RB1": 0.2
+          },
+          "total_mass_before": 1.0,
+          "total_mass_after": 0.9985,
+          "mass_moved": 0.1975,
+          "epa_drop_sum": 0
+        },
+        "sinkhorn_prior": null,
+        "independent_cross_check": {
+          "feasible_shares": {
+            "WR1": 0.325,
+            "WR2": 0.0125,
+            "WR3": 0.2125,
+            "TE1": 0.25,
+            "RB1": 0.2
+          },
+          "retention_factors": {
+            "WR1": 0.82,
+            "WR2": 0.88,
+            "WR3": 1.0,
+            "TE1": 0.84,
+            "RB1": 0.85
+          },
+          "effective_shares": {
+            "WR1": 0.2665,
+            "WR2": 0.011,
+            "WR3": 0.2125,
+            "TE1": 0.21,
+            "RB1": 0.17
+          },
+          "mass_loss": 0.13,
+          "sinkhorn": {
+            "iterations": 102,
+            "row_residual": 2.614429395197959e-09,
+            "col_residual": 5.551115123125783e-17,
+            "converged": true,
+            "objective": 0.132240229057
+          }
+        },
+        "epa_drop_sum_offense": 0.03,
+        "epa_drop_sum_defense_sealed_sign": -0.015,
+        "points_equivalent_delta": 0.54,
+        "defense_bucket_points_equivalent_not_applied": -0.27
+      }
+    }
+  },
+  "invariants": {
+    "sealed_center_merkle_unchanged": true,
+    "coach_mind_canonical_digest_unchanged": true,
+    "coach_tau_byte_identical": true,
+    "epa_dropoff_table_sha256_unchanged": true,
+    "seal_checks_6_of_6": true,
+    "cost_matrix_not_refit": true,
+    "no_practice_status_promoted": true
+  },
+  "invariants_hold": true,
+  "note": "Practice participation is not a game designation and is not promoted here. The sealed cost matrix and EPA dropoff table were read, never refit. coachMindsetHash identity (tau + canonical digest) is asserted byte-identical before and after the advance."
+}
