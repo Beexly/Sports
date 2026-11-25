@@ -3449,7 +3449,91 @@
       "source": "Phase 108 GSE Sovereign Architecture V48",
       "implementation": "intelligence/gse_unified_sovereign_engine.py::GSESovereignMasterEngine",
       "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-343",
+      "name": "Motif 14,438-Record Full-Day Sweep Delta Warehouse (IG PM d6979f2 + X PM f51744c, 0 Duplicates & Comment-Gate Quarantine)",
+      "source": "Motif 2026-11-24 IG/X PM Sweeps",
+      "implementation": "intelligence/warehouse/phase109_motif_14438_pm_sweeps_and_memo_warehouse_v49.py::bk343_ingest_and_verify_motif_14438_pm_deltas",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-344",
+      "name": "MeMo (arXiv:2605.15156) 5-Step Document-ID-Free Reflection Synthesis, TIES Task-Vector Merging & 3-Stage Frozen-Executive Interview",
+      "source": "Quek, Leong, Low et al. 2026 (NUS / UTokyo / MIT CSAIL)",
+      "implementation": "intelligence/warehouse/phase109_motif_14438_pm_sweeps_and_memo_warehouse_v49.py::bk344_memo_reflection_ties_and_interview_engine",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-345",
+      "name": "PocketPal AI (a-ghorbani/pocketpal-ai, MIT) Mobile GGUF RAM-Floor Falsifier & Abliterated-Weight Safety Gate",
+      "source": "PocketPal AI MIT Repo + IG PM Dossier 02",
+      "implementation": "intelligence/warehouse/phase109_motif_14438_pm_sweeps_and_memo_warehouse_v49.py::bk345_pocketpal_offline_gguf_capacity_and_safety_gate",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-346",
+      "name": "Draft-Capital x Internal-Grade Multiplicative Mismatch Interaction & 10-Year Relative School/Conference Pedigree Prior",
+      "source": "@NoFilm_Analysis X PM F1 Methodology",
+      "implementation": "intelligence/warehouse/phase109_motif_14438_pm_sweeps_and_memo_warehouse_v49.py::bk346_draft_capital_interaction_and_10yr_relative_pedigree",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-347",
+      "name": "LA Rams 6+ DB Dime Identity (5.238 DBs/Snap #1 NFL) & Spagnuolo/Shula Max-Protect Robber vs 5-Out Blitz Counter",
+      "source": "@benlinsey_ F7 + @The_Coach_A W6/W7 + @run_the_sims W8",
+      "implementation": "intelligence/kernels/rams_dime_blitz_counter_sumer_matchup_v49.py::bk347_rams_dime_and_protection_robber_counter_kernel",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-348",
+      "name": "Coupled SumerSports Edge Time-to-Pressure (2.31s) x QB Throws Past-the-Sticks (#1 Stroud / #32 Nix) x 3-Level Missed-Tackle Finish",
+      "source": "@SumerSports X PM W2 + W3 + W4 + nflverse PBP/PFR",
+      "implementation": "intelligence/kernels/rams_dime_blitz_counter_sumer_matchup_v49.py::bk348_sumersports_clock_sticks_tackling_coupled_audit",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-349",
+      "name": "Strictly Causal 1999-2026 Sub-Package Dime, Two-Sided Net Sack Ledger, Past-Sticks YAC & Schedule Rest Panel (0.0 2022 Truncation Diff)",
+      "source": "@sfdata9ers W1a/W1b + nflverse Schedules/Snaps/PFR",
+      "implementation": "intelligence/kernels/rams_dime_blitz_counter_sumer_matchup_v49.py::build_causal_phase110_game_panel",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-350",
+      "name": "WR Red-Zone Target Share x Conversion EPA Separator (Matthew Golden 33.3% / 4 TD vs Denzel Boston 41.4% / 0 TD)",
+      "source": "@DynatyzeFF X PM F9 + nflverse 2026 PBP",
+      "implementation": "intelligence/kernels/rams_dime_blitz_counter_sumer_matchup_v49.py::bk350_wr_redzone_target_share_and_conversion_separator",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-351",
+      "name": "Exact Conditional Week 12 Playoff-Leverage Simulator (#1 GB@LAR 65.1%, #2 CAR@TB 45.3%) & Track-2 Kalshi Disagreement Audit",
+      "source": "@Timo_NFL W9 + @GridironInfo_ F8",
+      "implementation": "intelligence/kernels/rams_dime_blitz_counter_sumer_matchup_v49.py::bk351_week12_conditional_playoff_leverage_and_kalshi_audit",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-352",
+      "name": "Paired-Event Empirical-Bernstein & Ville E-Value Falsifier Promotion Gate + 17-Pillar Credal Polytope (0.216715 Champion / 0.216662 Shadow Rest)",
+      "source": "Phase 111 Sovereign V49 + Anti-DEC-062 Contract",
+      "implementation": "intelligence/models/phase111_v49_motif14438_gbla_memo_master_retraining.py::run_phase111_v49_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-353",
+      "name": "Clean-Room Dual-Window Single-Game Tale-of-the-Tape Matchup Card Generator (Wednesday Nov 25 GB @ LAR Showcase)",
+      "source": "@Glick_FFB F2 Structural Card Format + nflverse 2026",
+      "implementation": "intelligence/models/phase111_v49_motif14438_gbla_memo_master_retraining.py::bk353_generate_tale_of_the_tape_matchup_card",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-354",
+      "name": "Sovereign V49 62-Tool MCP Bridge, 80-Rule Mem0 Hub, 80-Proof Readiness Orchestrator & 10,208-Equation SHA-256 Matrix",
+      "source": "Phase 111 GSE Sovereign Architecture V49",
+      "implementation": "intelligence/gse_unified_sovereign_engine.py::GSESovereignMasterEngine",
+      "status": "VERIFIED_IN_TESTS"
     }
   ],
-  "total_verified_kernels": 342
+  "total_verified_kernels": 354
 }

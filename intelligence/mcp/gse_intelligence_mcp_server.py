@@ -928,6 +928,28 @@ class GSEIntelligenceMCPServer:
                     },
                 },
             },
+            {
+                "name": "evaluate_motif_14438_pm_falsifier_and_memo_memory",
+                "description": "Evaluate Phase 109-110 Motif 14,438-record IG/X PM sweep warehouse, MeMo (arXiv:2605.15156) 5-step reflection + TIES memory interview, PocketPal AI GGUF offline fallback gate, LA Rams 6+ DB Dime + Spagnuolo/Shula robber counter, and SumerSports sticks x tackling audit (BK-343..BK-351).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "device_ram_gb": {"type": "number", "default": 8.0},
+                        "off_keeps_rb_te_max_protect": {"type": "boolean", "default": False},
+                    },
+                },
+            },
+            {
+                "name": "generate_tale_of_the_tape_matchup_card",
+                "description": "Generate a clean-room dual-window (Season + Last-5) single-game Tale-of-the-Tape NFL matchup card (offense vs defense EPA pairs, Dime/DB coverage way-in, RB last-5 usage-flip alert, RZ alpha targets, and V49 17-pillar scoreboard) for any matchup such as GB @ LA (BK-352..BK-354).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "away_team": {"type": "string", "default": "GB"},
+                        "home_team": {"type": "string", "default": "LA"},
+                    },
+                },
+            },
         ]
 
     @staticmethod
@@ -936,25 +958,25 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 342 verified kernels (BK-01..BK-342), LanceDB corpus, 76 Mem0 lessons, 10,184+ equations, and 76/76 OOS proofs.",
+                "description": "Live inventory of 354 verified kernels (BK-01..BK-354), 14,438-record Motif corpus, 80 Mem0 lessons, 10,208+ equations, and 80/80 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AE/GH39/nflverse-20/bayesRatings/260-metric/V48 mathematical kernels (BK-01..BK-342).",
+                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AE/GH39/nflverse-20/bayesRatings/260-metric/V48/V49 mathematical kernels (BK-01..BK-354).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://memory/episodic",
                 "name": "Mem0 Episodic Betting Memory",
-                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-76).",
+                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-80).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest V48 Omega-v4/Line-Free-FWL/Closed-Loop-RGI, V46 Universal 5-Surface, V44 Coupled-Equilibrium, V42 Reference Math, V40 Google Research, and V38 Grand Unification results.",
+                "description": "Latest V49 Motif-14438/MeMo/GB-LA, V48 Omega-v4/Line-Free-FWL/Closed-Loop-RGI, V46 Universal 5-Surface, V44 Coupled-Equilibrium, and V42 Reference Math results.",
                 "mimeType": "application/json",
             },
         ]
@@ -2052,6 +2074,41 @@ class GSEIntelligenceMCPServer:
                 "phase106_governance": run_phase106_governance_and_openalex_suite(force_rebuild=False),
                 "v48_scoreboard": json.loads(p107.read_text(encoding="utf-8")) if p107.exists() else None,
             }
+        elif name == "evaluate_motif_14438_pm_falsifier_and_memo_memory":
+            from intelligence.kernels.rams_dime_blitz_counter_sumer_matchup_v49 import (
+                bk347_rams_dime_and_protection_robber_counter_kernel,
+                run_phase110_pm_sweep_falsification_suite,
+            )
+            from intelligence.warehouse.phase109_motif_14438_pm_sweeps_and_memo_warehouse_v49 import (
+                bk345_pocketpal_offline_gguf_capacity_and_safety_gate,
+                run_phase109_motif_14438_and_memo_suite,
+            )
+
+            ram_gb = float(arguments.get("device_ram_gb", 8.0))
+            mp_flag = bool(arguments.get("off_keeps_rb_te_max_protect", False))
+            res = {
+                "ok": True,
+                "phase109_motif_14438_and_memo": run_phase109_motif_14438_and_memo_suite(force_rebuild=False),
+                "pocketpal_gguf_live_check": bk345_pocketpal_offline_gguf_capacity_and_safety_gate(device_ram_gb=ram_gb),
+                "rams_dime_robber_live_check": bk347_rams_dime_and_protection_robber_counter_kernel(
+                    off_keeps_rb_te_max_protect=mp_flag
+                ),
+                "phase110_falsification_summary": run_phase110_pm_sweep_falsification_suite(force_rebuild=False),
+            }
+        elif name == "generate_tale_of_the_tape_matchup_card":
+            from intelligence.models.phase111_v49_motif14438_gbla_memo_master_retraining import (
+                bk353_generate_tale_of_the_tape_matchup_card,
+                run_phase111_v49_master_retraining,
+            )
+
+            at_s = str(arguments.get("away_team", "GB"))
+            ht_s = str(arguments.get("home_team", "LA"))
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V49",
+                "tale_of_the_tape": bk353_generate_tale_of_the_tape_matchup_card(at_s, ht_s),
+                "v49_scoreboard": run_phase111_v49_master_retraining(force_retrain=False),
+            }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -2083,6 +2140,7 @@ class GSEIntelligenceMCPServer:
                 "v44_coupled_equilibrium_proof_present": (REPO_ROOT / "data" / "engine" / "phase96_v44_coupled_equilibrium_master_scoreboard_2026_11_24.json").exists(),
                 "v46_universal_coupled_proof_present": (REPO_ROOT / "data" / "engine" / "phase101_v46_universal_coupled_master_scoreboard_2026_11_24.json").exists(),
                 "v48_closedloop_fwl_proof_present": (REPO_ROOT / "data" / "engine" / "phase107_v48_master_scoreboard_2026_11_24.json").exists(),
+                "v49_motif14438_memo_proof_present": (REPO_ROOT / "data" / "engine" / "phase111_v49_master_scoreboard_2026_11_24.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -2102,7 +2160,9 @@ class GSEIntelligenceMCPServer:
             p96 = REPO_ROOT / "data" / "engine" / "phase96_v44_coupled_equilibrium_master_scoreboard_2026_11_24.json"
             p101 = REPO_ROOT / "data" / "engine" / "phase101_v46_universal_coupled_master_scoreboard_2026_11_24.json"
             p107 = REPO_ROOT / "data" / "engine" / "phase107_v48_master_scoreboard_2026_11_24.json"
+            p111 = REPO_ROOT / "data" / "engine" / "phase111_v49_master_scoreboard_2026_11_24.json"
             payload = {
+                "v49_motif14438_memo_scoreboard": json.loads(p111.read_text(encoding="utf-8")) if p111.exists() else None,
                 "v48_closedloop_fwl_scoreboard": json.loads(p107.read_text(encoding="utf-8")) if p107.exists() else None,
                 "v46_universal_coupled_scoreboard": json.loads(p101.read_text(encoding="utf-8")) if p101.exists() else None,
                 "v44_coupled_equilibrium_scoreboard": json.loads(p96.read_text(encoding="utf-8")) if p96.exists() else None,

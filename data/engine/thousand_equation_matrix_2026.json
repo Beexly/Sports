@@ -1,7 +1,7 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
   "generated_at_utc": "2026-11-25T03:04:31.306129+00:00",
-  "total_equations": 10184,
+  "total_equations": 10208,
   "citable_verified_count": 2528,
   "computed_count": 5359,
   "inference_quarantined_count": 2172,
@@ -153852,7 +153852,271 @@
       "verificationStatus": "CITABLE_VERIFIED",
       "load_bearing": true,
       "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-001",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "MotifCorpus14438",
+      "formula": "N_corpus = 14286 + 70_ig_pm + 82_x_pm = 14438",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-002",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "MeMoReflectionSet",
+      "formula": "Q_final = Q_ver U Q_ent U Q_cross (doc_id_free == True)",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-003",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "MeMoTaskVector",
+      "formula": "tau_i = phi_i - phi_0",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-004",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "MeMoTIESTrim",
+      "formula": "tau_trim_i = TopK_rho(|tau_i|, rho=0.30)",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-005",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "MeMoTIESSignElect",
+      "formula": "gamma_m = sgn(sum_i tau_trim_{i,m})",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-006",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "MeMoTIESMerge",
+      "formula": "phi_merged_m = mean_{i: sgn(tau_trim_{i,m})==gamma_m}(tau_trim_{i,m})",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-007",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "PocketPalGGUFRAM",
+      "formula": "RAM_req_GB = 1.18 * Params_B * (bits / 8) + 0.00011 * N_ctx + 2.20",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-008",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "DraftCapExpectedGrade",
+      "formula": "E_grade(pick) = 9.60 - 1.15 * ln(max(1, pick))",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-009",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "DraftCapInteraction",
+      "formula": "G_adj = G_int - 0.28*max(0, E_grade - G_int) + 0.18*max(0, G_int - E_grade) + 2.5*Delta_ped + B_yoe",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-010",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "SchoolPedigree10Yr",
+      "formula": "Delta_ped = EPA_rush_school_10yr_hl5 - EPA_rush_fbs_10yr",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-011",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "Dime6DBCount",
+      "formula": "N_DB = sum(regex_findall(r'(\\d+)\\s*(?:DB|CB|FS|SS|NB|S)\\b', pers))",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-012",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "RobberDefendersPerRoute",
+      "formula": "DPR = (N_cov_base + 1.5 * I_max_prot * I_robber_scheme) / (3 + 2*(1 - I_max_prot))",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-013",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "Blitz5OutCounterEPA",
+      "formula": "Delta_EPA_5out = 0.22*(PBWR_1v1 - 0.85) + 1.35*CPOE_hot_blitz",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-014",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "ThrowsPastSticks",
+      "formula": "YPS = air_yards - ydstogo",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-015",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "MissedTackleRate",
+      "formula": "MT_rate = def_missed_tackles / max(1, def_tackles_combined + def_missed_tackles)",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-016",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "ClockCompression",
+      "formula": "Delta_t_clock = max(0, TTT_qb_pressured - TTP_edge_rusher)",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-017",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "ShortSticksTackling3D",
+      "formula": "Delta_P_3d = k_yac * |min(0, YPS)| * (MT_rate - 0.08) / 0.08",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-018",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "TwoSidedNetSackLedger",
+      "formula": "NetSackRate = def_sack_rate - off_sack_rate_allowed",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-019",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "WRRedZoneAlphaQuality",
+      "formula": "Q_rz = RZ_share * (0.45 + 1.40 * RZ_td_conv + 0.25 * tanh(RZ_epa_per_tgt))",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-020",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "ConditionalPlayoffSwing",
+      "formula": "Swing_team(g) = P(Playoff | Win_g) - P(Playoff | Loss_g)",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-021",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "CombinedGameLeverage",
+      "formula": "Leverage(g) = Swing_home(g) + Swing_away(g)",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-022",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "EmpiricalBernsteinLCB",
+      "formula": "LCB_90(d) = mean(d) - sd(d)*sqrt(2*ln(10)/n) - 7*ln(10)/(3*(n-1))",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-023",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "VilleBoundedEValue",
+      "formula": "E_n = exp(sum_{i=1}^n ln(1 + clip(0.5 * d_i, -0.45, 0.45)))",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V49-024",
+      "family": "F_SOVEREIGN_V48",
+      "family_name": "Sovereign V48 16-Pillar Unshrunk FWL-Newton Ensemble",
+      "name": "BackfieldUsageFlipAlert",
+      "formula": "I_flip = I(Share_RB2_L5 >= 0.35) * I(YPC_RB2_L5 - YPC_RB1_L5 >= 1.0)",
+      "source": "Sovereign V48 BK-317..BK-342",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
     }
   ],
-  "matrix_sha256": "780c8ae62f68f3d5ab74868d563ce244859bb0fc0c261450ed4e0e37fb23714c"
+  "matrix_sha256": "3cf61e4c5ba4ceece63bcb97e95cc4e1134c671d4a8f70805e86dd7c3597182e"
 }

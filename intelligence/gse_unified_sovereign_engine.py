@@ -217,6 +217,10 @@ PROOF_ARTIFACTS = {
     "phase106_ocr_cedar_tricorder_modelopt_openalex": REPO_ROOT / "data" / "engine" / "phase106_ocr_cedar_tricorder_modelopt_openalex_audit_2026_11_24.json",
     "phase106_openalex_canonical_works_cache": REPO_ROOT / "data" / "engine" / "phase106_openalex_canonical_works_cache_2026_11_24.json",
     "phase107_v48_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase107_v48_master_scoreboard_2026_11_24.json",
+    "phase109_motif_14438_pm_sweeps_memo": REPO_ROOT / "data" / "engine" / "phase109_motif_14438_pm_sweeps_and_memo_v49_2026_11_24.json",
+    "phase109_motif_14438_charter": REPO_ROOT / "docs" / "data-sources" / "research" / "2026-11-24" / "motif_14438_ig_x_pm_sweeps_and_memo_charter.json",
+    "phase110_pm_sweep_falsification": REPO_ROOT / "data" / "engine" / "phase110_pm_sweep_falsification_and_matchup_audit_2026_11_24.json",
+    "phase111_v49_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase111_v49_master_scoreboard_2026_11_24.json",
 }
 
 
@@ -240,13 +244,35 @@ class GSESovereignMasterEngine:
             eq_count = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V48",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V49",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),
             "thousand_equation_matrix_count": eq_count,
             "proof_artifacts_present": artifact_status,
             "all_core_proofs_present": all(artifact_status.values()),
+        }
+
+    def evaluate_v49_motif14438_memo_and_tale_of_tape(
+        self,
+        away_team: str = "GB",
+        home_team: str = "LA",
+    ) -> Dict[str, Any]:
+        """Surface 9: V49 Motif 14,438-Corpus + MeMo (arXiv:2605.15156) + Rams Dime & Tale-of-the-Tape Card."""
+        from intelligence.kernels.rams_dime_blitz_counter_sumer_matchup_v49 import (
+            bk347_rams_dime_and_protection_robber_counter_kernel,
+        )
+        from intelligence.models.phase111_v49_motif14438_gbla_memo_master_retraining import (
+            bk353_generate_tale_of_the_tape_matchup_card,
+        )
+        from intelligence.warehouse.phase109_motif_14438_pm_sweeps_and_memo_warehouse_v49 import (
+            run_phase109_motif_14438_and_memo_suite,
+        )
+
+        return {
+            "phase109_motif_14438_and_memo": run_phase109_motif_14438_and_memo_suite(force_rebuild=False),
+            "rams_dime_and_robber_counter": bk347_rams_dime_and_protection_robber_counter_kernel(),
+            "tale_of_the_tape_card": bk353_generate_tale_of_the_tape_matchup_card(away_team, home_team),
         }
 
     def evaluate_v48_closedloop_rgi_and_linefree_k07(

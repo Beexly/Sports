@@ -801,6 +801,38 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Phases 107-108 FWL-Newton & Sovereign V48 Law (BK-335..BK-342): apply K07 FWL-orthogonalized signals via penalized IRLS/Newton logit addition l_base + w * delta_l_orth (never shrinking calibrated l_base slope via marginal unweighted blending), advancing GSE_SOVEREIGN_MASTER_ENGINE_V48 across 16 Credal pillars, 342 kernels, 60 MCP tools, 76 Mem0 rules, 76 proofs, and 10,184 SHA-256 equations.",
         "confidence_impact": "PRESERVE_BASE_LOGIT_SLOPE_VIA_FWL_NEWTON_STEP",
     },
+    {
+        "lesson_id": "MEM-77",
+        "type": "HARD_RULE",
+        "domain": "memo_arxiv_2605_15156_reflection_synthesis_and_pocketpal_airgap",
+        "condition": "motif_14438_corpus_memory_query_or_comment_gated_social_tool_post",
+        "rule": "Phase 109 MeMo & Offline GGUF Law (BK-343..BK-346; arXiv:2605.15156 NUS/UTokyo/MIT CSAIL, a-ghorbani/pocketpal-ai MIT): convert sweep dossiers into document-ID-free 5-step reflections (facts, entity surfacing, converging cross-dossier syntheses) merged via TIES (rho=0.30) and queried by a frozen Executive LLM; quarantine comment-gated social funnels (@ariacodez) as UNRESOLVED while restricting PocketPal GGUF inference strictly to personal/Family-Shield offline devices (never abliterated weights on GSE surfaces).",
+        "confidence_impact": "ENFORCE_MEMO_REFLECTIONS_AND_COMMENT_GATE_QUARANTINE",
+    },
+    {
+        "lesson_id": "MEM-78",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "rams_6db_dime_identity_spagnuolo_shula_robber_vs_5out_blitz_counter",
+        "condition": "dime_6db_matchup_or_max_protect_vs_sim_creeper_robber_blitz",
+        "rule": "Phase 110 Dime & Blitz-Counter Law (BK-347..BK-348; @benlinsey_, @The_Coach_A, @run_the_sims, @SumerSports): LA Rams lead the NFL in 6+ DB Dime/DB snap density (5.238 DBs/snap in 2026 vs 4.717 rest of NFL); keeping RB+TE in to max-protect against robber-converting sim/creeper schemes (KC Spagnuolo, LA Shula, DEN Leonhard) turns unassigned Will/Mike blitzers into intermediate robbers (2.33 defenders/route, -0.095 EPA/play), whereas 5-out hot release with >=92% OL 1-on-1 pass-block win punishes non-robber blitzes (SF 8/8, 110 yds vs MIN).",
+        "confidence_impact": "PENALIZE_MAX_PROTECT_INTO_ROBBERS_AND_PRICE_STICKS_X_TACKLING",
+    },
+    {
+        "lesson_id": "MEM-79",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "last5_backfield_efficiency_flip_and_wr_rz_share_conversion_separation",
+        "condition": "rb_committee_efficiency_inversion_or_empty_wr_redzone_share",
+        "rule": "Phase 110-111 Usage-Flip & RZ Conversion Law (BK-350, BK-353; @Glick_FFB, @DynatyzeFF): when an RB2 reaches >=35% trailing-5-game rush share with >=+1.0 YPC advantage over RB1 (e.g., Blake Corum 5.63 YPC / +0.220 EPA vs Kyren Williams 3.96 YPC / -0.081 EPA), downgrade season-long RB1 bellcow assumptions; separate high-share + high-conversion RZ alphas (Matthew Golden 33.3% RZ TS / 4 TD / +0.43 EPA) from zero-TD high-share regression watches (Denzel Boston 41.4% / 0 TD).",
+        "confidence_impact": "+1_LAST5_USAGE_FLIP_AND_RZ_CONVERSION_QUALITY",
+    },
+    {
+        "lesson_id": "MEM-80",
+        "type": "HARD_RULE",
+        "domain": "paired_empirical_bernstein_falsifier_gate_and_anti_dec062_invariants",
+        "condition": "model_challenger_promotion_or_pm_sweep_feature_routing",
+        "rule": "Phase 111 Sovereign V49 Promotion-Gate Law (BK-351..BK-354): evaluate every new feature bind on identical paired events with Empirical-Bernstein 90% LCB > delta_prac (0.000050) + Anti-DEC-062 identity/oracle checks; record verbatim KILLED (net_sack_ledger_diff), PARKED (dime/sticks/q4 routed strictly to Prop/YAC/Tale-of-the-Tape surfaces), and SHADOW (schedule_rest_days_diff 0.216662 Brier held as Credal Pillar #17) verdicts without corrupting the 0.216715 Game-ML champion.",
+        "confidence_impact": "HOLD_CHAMPION_UNTIL_EB_LCB_CLEARS_DELTA_PRAC",
+    },
 ]
 
 
@@ -868,6 +900,10 @@ class EpisodicBettingMemory:
             warnings.append("MEM-74: Hanin IZOF over-arousal (a > 0.80) taxes catchable drop and pre-snap false-start hazards.")
         if bool(ctx.get("ex_oc_rematch_familiarity", False)) and str(ctx.get("prop_stat", "")).lower() == "receiving_yards" and ctx.get("side") == "OVER":
             warnings.append("MEM-74: Ex-coordinator familiarity trims YPT/EPA per target (-65.8% in 2025 W2->W18); prefer Receptions over extreme Yardage tails.")
+        if bool(ctx.get("max_protect_into_sim_robber_defense", False)) and ctx.get("side") == "OVER":
+            warnings.append("MEM-78: Max-protecting (<=3 routes out) into a Spagnuolo/Shula robber-converting blitz adds intermediate robbers (2.33 def/route).")
+        if bool(ctx.get("rb_committee_last5_ypc_flip_against", False)) and ctx.get("side") == "OVER":
+            warnings.append("MEM-79: Last-5 backfield efficiency flip alert (RB2 >=35% share and >=+1.0 YPC edge) - season-long RB1 volume prior is stale.")
 
         return {
             "memory_boosts": boosts,
