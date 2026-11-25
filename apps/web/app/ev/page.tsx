@@ -138,12 +138,26 @@ export default async function EvScannerPage({
                   Included with GSE Pro Founding Membership ($39/mo) alongside Sniper 5 NFL plays and DraftKings DFS cores.
                 </p>
               </div>
-              <Link
-                href="/pricing#season-membership"
-                className="inline-flex min-h-[46px] items-center justify-center rounded bg-[#FF4D2E] px-6 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
-              >
-                Unlock All {matching.length} Live Edges →
-              </Link>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href="/api/packages/checkout?packageSlug=primetime-showdown-pack"
+                  className="inline-flex min-h-[46px] items-center justify-center rounded border border-[#FF4D2E] px-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#FF4D2E]/20"
+                >
+                  Tonight GB @ LAR · $9
+                </a>
+                <a
+                  href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+                  className="inline-flex min-h-[46px] items-center justify-center rounded border border-[#EDE8E0]/40 px-4 text-xs font-bold uppercase tracking-wider text-[#EDE8E0] hover:border-[#FF4D2E]"
+                >
+                  Thanksgiving 5-Game · $14
+                </a>
+                <a
+                  href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                  className="inline-flex min-h-[46px] items-center justify-center rounded bg-[#FF4D2E] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
+                >
+                  Unlock All {matching.length} Live Edges · $39/mo →
+                </a>
+              </div>
             </div>
           )}
         </section>
@@ -152,7 +166,7 @@ export default async function EvScannerPage({
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FF4D2E]">
-                Gaussian Copula Pairing · Same-Book Positive Stacks
+                Same-Game Stack Pairings · Positive Line Synergy
               </p>
               <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-white">
                 Same-Team Correlated Pick&apos;em Stacks
@@ -162,7 +176,7 @@ export default async function EvScannerPage({
               href="/codex/05"
               className="font-mono text-xs uppercase tracking-wider text-[#C4BFB6] hover:text-white"
             >
-              Inspect Copula Correlation Math →
+              How Stack Pairing Works →
             </Link>
           </div>
 
@@ -183,7 +197,7 @@ export default async function EvScannerPage({
                         {slip.sport} · {slip.team} · {slip.book}
                       </span>
                       <span className="text-emerald-400">
-                        rho +{slip.correlation_rho.toFixed(2)} · Score {slip.combined_ev_score.toFixed(2)}
+                        Synergy +{slip.correlation_rho.toFixed(2)} · Score {slip.combined_ev_score.toFixed(2)}
                       </span>
                     </div>
                     <ul className="mt-3 space-y-1.5 font-mono text-xs text-white">
@@ -212,14 +226,14 @@ export default async function EvScannerPage({
                   href="/codex/05"
                   className="inline-flex min-h-[42px] items-center justify-center rounded border border-[#252833] px-4 text-xs font-semibold uppercase tracking-wider text-[#EDE8E0] hover:border-[#FF4D2E]"
                 >
-                  Inspect Copula Correlation Math
+                  How Stack Pairing Works
                 </Link>
-                <Link
-                  href="/pricing#season-membership"
+                <a
+                  href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
                   className="inline-flex min-h-[42px] items-center justify-center rounded bg-[#FF4D2E] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
                 >
-                  Unlock Pro Correlated Slips →
-                </Link>
+                  Unlock Pro Stacks · $39/mo →
+                </a>
               </div>
             </div>
           )}

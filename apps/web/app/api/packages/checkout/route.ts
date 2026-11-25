@@ -88,12 +88,14 @@ export async function GET(req: Request) {
   const creditBack = searchParams.get("creditBack") === "true" || searchParams.get("creditBack") === "1";
   const returnToStorefront = searchParams.get("returnToStorefront") === "true" || searchParams.get("returnToStorefront") === "1";
   const email = searchParams.get("email") || undefined;
+  const plan = searchParams.get("plan") || searchParams.get("planId") || undefined;
 
   const form = new URLSearchParams();
   form.set("packageSlug", packageSlug);
   form.set("creditBack", String(creditBack));
   form.set("returnToStorefront", String(returnToStorefront));
   if (email) form.set("email", email);
+  if (plan) form.set("plan", plan);
 
   const safeOrigin = resolveSafeOrigin(req);
   const postReq = new Request(req.url, {
@@ -155,8 +157,24 @@ export async function POST(req: Request) {
 
     // ── New two-door offers: Stage-5 gate + Whop only. Never Stripe, never a
     //    mock success. Legacy slugs below keep the existing Stripe path. ──
-    if (packageSlug === SEASON_MEMBERSHIP_SLUG) {
-      return handleMembershipCheckout({ plan, isFormSubmit, origin });
+    const normalizedSlug = packageSlug.trim().toLowerCase();
+    const MEMBERSHIP_SLUG_ALIAS_PLAN: Record<string, MembershipPlanId> = {
+      "gse-pro-founding": "founding-monthly",
+      "pro": "founding-monthly",
+      "pro-monthly": "founding-monthly",
+      "gse-elite": "standard-monthly",
+      "elite": "standard-monthly",
+      "elite-monthly": "standard-monthly",
+      "gse-pro-rest-of-season": "rest-of-season",
+      "rest-of-season": "rest-of-season",
+      "ros": "rest-of-season",
+    };
+    if (packageSlug === SEASON_MEMBERSHIP_SLUG || normalizedSlug in MEMBERSHIP_SLUG_ALIAS_PLAN) {
+      return handleMembershipCheckout({
+        plan: plan ?? MEMBERSHIP_SLUG_ALIAS_PLAN[normalizedSlug],
+        isFormSubmit,
+        origin,
+      });
     }
     if (isSingleSlateOfferSlug(packageSlug)) {
       return handleSingleSlateCheckout({ packageSlug, creditBack, isFormSubmit, origin });

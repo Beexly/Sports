@@ -275,39 +275,38 @@ async function fetchPrizePicksWithRetry(ppId: number): Promise<Response> {
   const url = `https://partner-api.prizepicks.com/projections?league_id=${ppId}&per_page=500&single_stat=true`;
   const first = await fetch(url, {
     headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-    signal: AbortSignal.timeout(7000),
+    signal: AbortSignal.timeout(3000),
   });
   if (first.status !== 429) return first;
-  await sleepMs(450);
+  await sleepMs(200);
   return fetch(url, {
     headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-    signal: AbortSignal.timeout(7000),
+    signal: AbortSignal.timeout(3000),
   });
 }
 
 async function fetchLiveCrossBookBoard(): Promise<EvBoardPayload> {
-  const sports: Array<{ sport: string; ppId: number; udId: string }> = [
-    { sport: "NFL", ppId: 9, udId: "NFL" },
-    { sport: "NBA", ppId: 7, udId: "NBA" },
-    { sport: "NHL", ppId: 8, udId: "NHL" },
+  const sports: Array<{ sport: string; ppId: number; udId: string; delayMs: number }> = [
+    { sport: "NFL", ppId: 9, udId: "NFL", delayMs: 0 },
+    { sport: "NBA", ppId: 7, udId: "NBA", delayMs: 120 },
+    { sport: "NHL", ppId: 8, udId: "NHL", delayMs: 240 },
   ];
   const edges: EvOpportunityRow[] = [];
   const bySport: Record<string, number> = { NFL: 0, NBA: 0, NHL: 0, CFB: 0 };
 
-  // Stagger PrizePicks calls by 260ms so partner-api.prizepicks.com never 429-throttles NHL
-  for (let idx = 0; idx < sports.length; idx += 1) {
-    const entry = sports[idx]!;
-    const { sport, ppId, udId } = entry;
-    if (idx > 0) await sleepMs(260);
-    try {
+  // Fetch all 3 leagues concurrently with a 120ms stagger to avoid 429 throttling
+  // while keeping /ev cold load under 2 seconds.
+  await Promise.allSettled(
+    sports.map(async ({ sport, ppId, udId, delayMs }) => {
+      if (delayMs > 0) await sleepMs(delayMs);
       const [ppRes, udRes] = await Promise.all([
         fetchPrizePicksWithRetry(ppId),
         fetch(`https://api.underdogfantasy.com/v2/over_under_lines?product=fantasy&sport_id=${udId}`, {
           headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-          signal: AbortSignal.timeout(7000),
+          signal: AbortSignal.timeout(3000),
         }),
       ]);
-      if (!ppRes.ok || !udRes.ok) continue;
+      if (!ppRes.ok || !udRes.ok) return;
       const [ppJson, udJson] = (await Promise.all([ppRes.json(), udRes.json()])) as [
         {
           data?: Array<{
@@ -452,10 +451,8 @@ async function fetchLiveCrossBookBoard(): Promise<EvBoardPayload> {
         });
         bySport[sport] = (bySport[sport] ?? 0) + 1;
       }
-    } catch {
-      // Skip single-league fetch failure gracefully
-    }
-  }
+    }),
+  );
 
   edges.sort((a, b) => b.ev_5flex_pct - a.ev_5flex_pct);
   const correlatedSlips = buildCorrelatedSlips(edges, 8);
@@ -501,8 +498,18 @@ export async function loadEvBoard(): Promise<EvBoardPayload> {
       return enriched;
     }
   }
-  const live = await fetchLiveCrossBookBoard();
-  const payload = live.edges.length > 0 ? live : (disk ? enrichBoardWithCorrelatedSlips(disk) : live);
+  const livePromise = fetchLiveCrossBookBoard();
+  const payload = await Promise.race([
+    livePromise.then((live) => (live.edges.length > 0 ? live : disk ? enrichBoardWithCorrelatedSlips(disk) : live)),
+    new Promise<EvBoardPayload | null>((resolve) =>
+      setTimeout(() => resolve(disk ? enrichBoardWithCorrelatedSlips(disk) : null), 3600),
+    ),
+  ]).then((fast) => fast ?? livePromise);
+  void livePromise.then((live) => {
+    if (live.edges.length > 0) {
+      cachedBoard = { expiresAt: Date.now() + MEMORY_CACHE_TTL_MS, payload: live };
+    }
+  });
   cachedBoard = { expiresAt: now + MEMORY_CACHE_TTL_MS, payload };
   return payload;
 }

@@ -134,7 +134,11 @@ export function SingleSlateCard({
   const tierConfigured = tier === "credit-back" ? creditBackConfigured : standardConfigured;
   const checkoutOpen = gate.checkoutEnabled && tierConfigured;
   const slateLabel =
-    offer.slateKey === "primetime-showdown" ? "this primetime slate" : "this Sunday slate";
+    offer.slateKey === "primetime-showdown"
+      ? "tonight's GB @ LAR primetime slate"
+      : offer.slateKey === "thanksgiving-slate"
+        ? "this Thanksgiving 5-game slate"
+        : "this Sunday slate";
 
   return (
     <article

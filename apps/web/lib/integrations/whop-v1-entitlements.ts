@@ -49,6 +49,32 @@ export const WHOP_SLUG_ALLOWLIST = new Set<string>([
   "season-membership",
 ]);
 
+export const WHOP_PLAN_ID_TO_PACK_SLUG: Readonly<Record<string, string>> = {
+  plan_vrJX4trKVp9Qs: "free-proof-room",
+  plan_0hpAyNY6P0kCg: "primetime-showdown-pack",
+  plan_YSP45q7ambsFX: "primetime-showdown-pack",
+  plan_7PAdKsKwd0I4e: "thanksgiving-5game-pack",
+  plan_5xNuUDR90Q8u3: "thanksgiving-5game-pack",
+  plan_LPIZ56mbxu2sX: "sunday-full-slate-pack",
+  plan_IyQZXkw65pgAz: "sunday-nfl-5pct-slate",
+  plan_bETkfuLzudWoh: "redzone-dfs-pro-pack",
+  plan_eTtNKm8CMa5tp: "week8-all-access",
+  plan_38ybjdK4BU88I: "global-multisport-pro",
+  plan_RfS7KJHdLIbA3: "global-multisport-pro",
+  plan_lyi84loo2aMJ0: "global-multisport-pro",
+};
+
+export const WHOP_PRODUCT_ID_TO_PACK_SLUG: Readonly<Record<string, string>> = {
+  prod_62WWBPsQBESk7: "free-proof-room",
+  prod_gaOKwBQQcPLi2: "primetime-showdown-pack",
+  prod_Al5hkLeaotlra: "thanksgiving-5game-pack",
+  prod_kmm8wSrtDyoaZ: "sunday-full-slate-pack",
+  prod_KrOhmnzYaBFBX: "sunday-nfl-5pct-slate",
+  prod_56tNywfOXu9D0: "redzone-dfs-pro-pack",
+  prod_zaZTH81ry62xM: "week8-all-access",
+  prod_nZCodleRfIA18: "global-multisport-pro",
+};
+
 export function verifyWhopStandardWebhook(params: {
   rawBody: string;
   headers: Record<string, string | undefined>;
@@ -131,12 +157,30 @@ export function verifyWhopStandardWebhook(params: {
 
 export function mapWhopEventToGseEntitlement(envelope: WhopWebhookEnvelope): GseWhopEntitlementGrant {
   const data = (envelope.data ?? {}) as Record<string, unknown>;
+  const planObj = (data.plan ?? {}) as Record<string, unknown>;
+  const productObj = (data.product ?? {}) as Record<string, unknown>;
   const metadata = ((data.metadata ??
-    (data.product as Record<string, unknown> | undefined)?.metadata ??
-    (data.plan as Record<string, unknown> | undefined)?.metadata) ??
+    productObj.metadata ??
+    planObj.metadata) ??
     {}) as Record<string, unknown>;
 
-  const rawSlug = typeof metadata.gse_pack_slug === "string" ? metadata.gse_pack_slug : null;
+  const rawPlanId =
+    typeof data.plan_id === "string"
+      ? data.plan_id
+      : typeof planObj.id === "string"
+        ? planObj.id
+        : null;
+  const rawProductId =
+    typeof data.product_id === "string"
+      ? data.product_id
+      : typeof productObj.id === "string"
+        ? productObj.id
+        : null;
+
+  const rawSlug =
+    (typeof metadata.gse_pack_slug === "string" ? metadata.gse_pack_slug : null) ??
+    (rawPlanId ? WHOP_PLAN_ID_TO_PACK_SLUG[rawPlanId] ?? null : null) ??
+    (rawProductId ? WHOP_PRODUCT_ID_TO_PACK_SLUG[rawProductId] ?? null : null);
   const gsePackSlug = rawSlug && WHOP_SLUG_ALLOWLIST.has(rawSlug) ? rawSlug : null;
 
   const rawTier = typeof metadata.gse_entitlement_type === "string" ? metadata.gse_entitlement_type : null;

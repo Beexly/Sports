@@ -412,14 +412,15 @@ export function RedlineWorld({
           </div>
 
           <div className="plate-copy plate-a" data-active={stage === 0} data-no-camera>
-            <p className="plate-kicker">REDZONE · WEEK 11 NFL DESK (TNF, SUNDAY MAIN SLATE &amp; MNF)</p>
+            <p className="plate-kicker">REDZONE · {ACTIVE_SLATE_META.slateLabel.toUpperCase()} · GB @ LAR TONIGHT (8 PM ET NETFLIX)</p>
             <h1>Leave the noise.<br /><em>Enter the field.</em></h1>
             <p>
-              Plain-English NFL picks, player props, Same-Game Parlays, and Daily Fantasy lineups, all on one unified board.
+              Plain-English NFL picks, player props, Same-Game Parlays, and Thanksgiving DFS cores — all in one unified board.
             </p>
             <div className="plate-actions">
               <button type="button" className="plate-go" onClick={() => goProgress(0.5)}>Enter the field →</button>
-              <button type="button" className="plate-ghost" onClick={() => goProgress(1)}>View packs</button>
+              <a href="/api/packages/checkout?packageSlug=primetime-showdown-pack" className="plate-ghost">Tonight GB @ LAR · $9</a>
+              <a href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack" className="plate-ghost">5-Game Holiday · $14</a>
             </div>
           </div>
 
@@ -464,13 +465,79 @@ export function RedlineWorld({
               <div>
                 <p className="plate-kicker">REDZONE STOREFRONT · PUBLIC LEDGER {LEDGER_LINE} · {ACTIVE_SLATE_META.slateLabel.toUpperCase()}</p>
                 <h1>Pick your gate.</h1>
-                <p className="plate-deck">Select any Sunday &amp; MNF pack below to review what’s inside and unlock instant access.</p>
+                <p className="plate-deck">Tonight GB @ LAR (8 PM ET Netflix) &amp; Thanksgiving 5-Game Slate — unlock in one click via Whop or pick a full-slate bundle below.</p>
               </div>
               <div className="overhead-quick-links">
                 <button type="button" className="plate-ghost" onClick={() => setPanel("dfs")}>Preview DFS Lineups &amp; Pool</button>
                 <button type="button" className="plate-ghost" onClick={() => setPanel("slate")}>Preview Sealed Calls &amp; Props</button>
                 <Link href="/packages" className="plate-ghost">Full Pack Catalog →</Link>
               </div>
+            </div>
+            <div
+              data-testid="tonight-whop-fast-doors"
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 10,
+                marginBottom: 14,
+              }}
+            >
+              <a
+                href="/api/packages/checkout?packageSlug=primetime-showdown-pack"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  padding: "10px 16px",
+                  borderRadius: 6,
+                  background: "#FF4D2E",
+                  color: "#FFFFFF",
+                  fontSize: 12,
+                  fontWeight: 700,
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  textDecoration: "none",
+                }}
+              >
+                Tonight GB @ LAR Pack · $9 ($9 Pro Credit) →
+              </a>
+              <a
+                href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  padding: "10px 16px",
+                  borderRadius: 6,
+                  border: "1px solid rgba(255,77,46,0.7)",
+                  background: "rgba(18,20,28,0.92)",
+                  color: "#EDE8E0",
+                  fontSize: 12,
+                  fontWeight: 700,
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  textDecoration: "none",
+                }}
+              >
+                Thanksgiving 5-Game Pack · $14 →
+              </a>
+              <a
+                href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  padding: "10px 16px",
+                  borderRadius: 6,
+                  border: "1px solid rgba(237,232,224,0.3)",
+                  background: "rgba(12,14,18,0.88)",
+                  color: "#EDE8E0",
+                  fontSize: 12,
+                  fontWeight: 700,
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  textDecoration: "none",
+                }}
+              >
+                GSE Pro Founding · $39/mo (NFL + Live /ev) →
+              </a>
             </div>
             <div className="gate-row">
               {activePacks.map((pack) => (
@@ -581,7 +648,7 @@ export function RedlineWorld({
 
         {panel === "packs" && (
           <PanelFrame eyebrow="RedZone Storefront · One-time purchase" title="Choose your pack" close={closePanel} className="pack-panel">
-            <p className="panel-intro">Unified {ACTIVE_SLATE_META.slateLabel} Sunday Main Slate, SNF &amp; MNF packs, including our standalone $39.99 RedZone DFS Pro Pack. Select any pack to review and unlock.</p>
+            <p className="panel-intro">Unified {ACTIVE_SLATE_META.slateLabel} Thanksgiving &amp; Sunday packs, including tonight&apos;s $9 GB @ LAR pack, $14 5-game holiday pass, and $39.99 RedZone DFS Pro Pack.</p>
             <div className="edition-list">
               {activePacks.map((pack, index) => (
                 <div className={`edition-row${selectedSlug === pack.slug ? " selected" : ""}`} key={pack.slug}>
@@ -600,16 +667,16 @@ export function RedlineWorld({
         )}
 
         {panel === "dfs" && (
-          <PanelFrame eyebrow="RedZone Standalone DFS Pro Pack · $39.99" title={`${ACTIVE_SLATE_META.slateLabel} Sunday Main Slate & MNF DFS Lineups`} close={closePanel} className="dfs-panel">
+          <PanelFrame eyebrow="RedZone Standalone DFS Pro Pack · $39.99" title={`${ACTIVE_SLATE_META.slateLabel} DFS Lineups`} close={closePanel} className="dfs-panel">
             <p className="panel-intro">
-              Integrated directly into the unified RedZone site. Includes Sunday Main Slate Optimal Lineups (Cash High-Floor &amp; GPP Tournament Stack), SNF ({ACTIVE_SLATE_META.slateLabel} Primetime) and MNF ({ACTIVE_SLATE_META.mnfMatchup}) Showdown builds, and our active player pool with coaching and injury replacement notes.
+              Integrated directly into the unified RedZone site. Includes tonight&apos;s GB @ LAR Showdown builds, Thanksgiving Classic optimal lineups (Cash High-Floor &amp; GPP Stack), Sunday Main builds, and our active player pool with coaching and injury replacement notes.
             </p>
 
-            <h3 className="sub-heading">Free {ACTIVE_SLATE_META.slateLabel} Sunday &amp; MNF Matchup Environment Setup</h3>
+            <h3 className="sub-heading">Free {ACTIVE_SLATE_META.slateLabel} Matchup Environment Setup</h3>
             <div className="fixture-list">
               <div className="fixture-row">
-                <span className="fixture-week">SUN-MON</span>
-                <div className="fixture-match">{ACTIVE_SLATE_META.matchupsSummary} <small>{ACTIVE_SLATE_META.slateLabel} Sunday Main Slate &amp; Primetime</small></div>
+                <span className="fixture-week">WK 12</span>
+                <div className="fixture-match">{ACTIVE_SLATE_META.matchupsSummary} <small>{ACTIVE_SLATE_META.slateLabel} Slate &amp; Primetime</small></div>
                 <span className="fixture-angle">Indoor pace splits, early-down pass rates, trench pressure differentials, and active inactive pivots shape our {ACTIVE_SLATE_META.slateLabel} optimal lineups. Official cash and GPP builds unlock below.</span>
               </div>
             </div>
@@ -698,10 +765,10 @@ export function RedlineWorld({
 
         {panel === "slate" && (
           <PanelFrame eyebrow={`RedZone Board · ${LEDGER_LINE}`} title={`${ACTIVE_SLATE_META.slateLabel} Sealed Board & Trench Matchup Breakdown`} close={closePanel} className="slate-panel">
-            <h3 className="sub-heading">Free Matchup &amp; Game-Environment Analytics · {ACTIVE_SLATE_META.slateLabel} Sunday Main Slate &amp; MNF</h3>
+            <h3 className="sub-heading">Free Matchup &amp; Game-Environment Analytics · {ACTIVE_SLATE_META.slateLabel}</h3>
             <div className="table-scroll" data-testid="slate-free-game-environment-analytics" style={{ marginBottom: 20 }}>
               <table className="world-table">
-                <caption>{ACTIVE_SLATE_META.slateLabel} Sunday Main Slate and Monday Night Football game-environment and trench tendencies.</caption>
+                <caption>{ACTIVE_SLATE_META.slateLabel} game-environment and trench tendencies.</caption>
                 <thead>
                   <tr>
                     <th scope="col">{ACTIVE_SLATE_META.slateLabel.toUpperCase()} MATCHUP</th>
@@ -745,7 +812,7 @@ export function RedlineWorld({
 
             <div className="locked-card-wrapper">
               <div className="locked-blur-item">
-                <h3 className="sub-heading">Sealed {ACTIVE_SLATE_META.slateLabel} Sunday Main Slate &amp; MNF Main-Line Calls</h3>
+                <h3 className="sub-heading">Sealed {ACTIVE_SLATE_META.slateLabel} Main-Line Calls</h3>
                 <div className="fixture-list">
                   {SEALED_MAIN_CALLS.map((c) => (
                     <div className="fixture-row" key={`${c.matchup}-${c.selection}`}>
@@ -756,7 +823,7 @@ export function RedlineWorld({
                   ))}
                 </div>
 
-                <h3 className="sub-heading" style={{ marginTop: 24 }}>Sealed {ACTIVE_SLATE_META.slateLabel} Sunday Main Slate &amp; MNF Player Props</h3>
+                <h3 className="sub-heading" style={{ marginTop: 24 }}>Sealed {ACTIVE_SLATE_META.slateLabel} Player Props</h3>
                 <div className="fixture-list">
                   {SEALED_PROPS.map((p) => (
                     <div className="fixture-row" key={`${p.matchup}-${p.player}`}>
@@ -767,7 +834,7 @@ export function RedlineWorld({
                   ))}
                 </div>
 
-                <h3 className="sub-heading" style={{ marginTop: 24 }}>Sealed {ACTIVE_SLATE_META.slateLabel} Sunday &amp; MNF Correlated Same-Game Parlays</h3>
+                <h3 className="sub-heading" style={{ marginTop: 24 }}>Sealed {ACTIVE_SLATE_META.slateLabel} Correlated Same-Game Parlays</h3>
                 <div className="fixture-list">
                   {SEALED_SGPS.slice(0, 3).map((s) => (
                     <div className="fixture-row" key={s.matchup}>
@@ -782,15 +849,15 @@ export function RedlineWorld({
               <div className="locked-paywall-modal">
                 <h4>🔒 Official Sealed Board</h4>
                 <p>
-                  Every graded play and pass is sealed in the public ledger at <Link href="/record">/record</Link> - unlock all official {ACTIVE_SLATE_META.slateLabel} Sunday Main Slate ({ACTIVE_SLATE_META.matchupsSummary}) sides, totals, player props, and correlated Same-Game Parlays.
+                  Every graded play and pass is sealed in the public ledger at <Link href="/record">/record</Link> - unlock {ACTIVE_SLATE_META.slateLabel} ({ACTIVE_SLATE_META.matchupsSummary}) sides, totals, player props, and correlated 2-leg parlays starting at $9.
                 </p>
-                <button
-                  type="button"
+                <a
+                  href="/api/packages/checkout?packageSlug=primetime-showdown-pack"
                   className="unlock-action-btn"
-                  onClick={() => openPurchase(activePacks.find((p) => p.slug === "week8-all-access") ?? activePacks[0])}
+                  style={{ display: "inline-block", textDecoration: "none" }}
                 >
-                  Unlock Full Card · From $29 →
-                </button>
+                  Unlock Tonight GB @ LAR · From $9 →
+                </a>
               </div>
             </div>
           </PanelFrame>

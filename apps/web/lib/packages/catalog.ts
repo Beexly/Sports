@@ -76,11 +76,11 @@ export interface SpecialtyPackTier extends PickPackageOffering {
 }
 
 const WEEK11_SLATE_WINDOW_LABEL =
-  "Week 11 - TNF IND @ HOU (Thu) - Sunday Main Slate (Miami at Buffalo, NO @ CHI, TEN @ DAL, TB @ DET, ARI @ KC, PIT @ PHI, BAL @ CAR) - Late (NYJ @ LAC, LV @ DEN, JAX @ NYG) - SNF MIN @ SF - MNF CIN @ WSH";
+  "Week 12 Thanksgiving & Sunday Slate - Tonight GB @ LAR (8 PM ET Netflix) - Thu CHI @ DET, PHI @ DAL, KC @ BUF - DEN @ PIT & Sunday Main";
 
 export const WEEK8_GAME_DAY_CATALOG_METADATA = {
-  asOfCt: "2026-11-19T16:15:00-06:00",
-  kickoffCountdownMinutes: 180,
+  asOfCt: "2026-11-25T16:30:00-06:00",
+  kickoffCountdownMinutes: 90,
   slateWindowLabel: WEEK11_SLATE_WINDOW_LABEL,
   verifiedRecordBanner: `${formatWlp(verifiedLedger.official.wlp)} - ${formatUnits(verifiedLedger.official.units.total)} - recomputed from the settlement database (see /record)`,
   seasonLedgerOfRecord: {
@@ -150,12 +150,12 @@ export const WEEK11_WHOP_SKU_LADDER: readonly WhopLadderSku[] = [
   },
   {
     slug: "primetime-showdown-pack",
-    name: "Week 11 TNF IND @ HOU + Primetime Impulse Door",
+    name: "Week 12 Wed Primetime GB @ LAR Impulse Door",
     priceLabel: "$9",
     cadence: "one-time",
     badge: "72h $9 Pro Credit",
     summary:
-      "Week 11 TNF IND @ HOU full board plus SNF MIN @ SF and MNF CIN @ WSH, including a 72-hour $9 upgrade credit toward $39/mo Pro.",
+      "Tonight GB @ LAR (8 PM ET Netflix) full board, props & correlated parlays, including a 72-hour $9 upgrade credit toward $39/mo Pro.",
   },
   {
     slug: "thanksgiving-5game-pack",
@@ -168,12 +168,12 @@ export const WEEK11_WHOP_SKU_LADDER: readonly WhopLadderSku[] = [
   },
   {
     slug: "sunday-full-slate-pack",
-    name: "Week 11 Sunday Full-Slate Pack",
+    name: "Week 12 Sunday Full-Slate Pack",
     priceLabel: "$29",
     cadence: "one-time",
-    badge: "11 Sunday Games",
+    badge: "Week 12 Sunday",
     summary:
-      "Full 11-game Week 11 Sunday card covering game lines, 360-degree props, correlated parlays, and DraftKings/FanDuel DFS cores.",
+      "Full Week 12 Sunday card covering game lines, 360-degree props, correlated parlays, and DraftKings DFS cores.",
   },
   {
     slug: "pro-monthly",
@@ -234,11 +234,11 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     id: "sunday-nfl-5pct-slate",
     slug: "sunday-nfl-5pct-slate",
     title:
-      "Week 11 Sunday Main Slate (Miami at Buffalo, TEN @ DAL, TB @ DET, PIT @ PHI) & MNF (CIN @ WSH) Best Bets Pack",
+      "Week 12 Thanksgiving & Sunday Slate (GB @ LAR, CHI @ DET, PHI @ DAL, KC @ BUF) Best Bets Pack",
     subtitle:
-      "Week 11 Sunday Main Slate & Monday Night Football (CIN @ WSH) Spread, Moneyline, 1Q/1H Script & Kicking FGM Calls",
+      "Week 12 Thanksgiving 5-Game & Sunday Slate Spread, Moneyline, 1Q/1H Script & Kicking FGM Calls",
     description:
-      "Our complete Week 11 Sunday slate (Miami at Buffalo, NO @ CHI, TEN @ DAL, TB @ DET, ARI @ KC, PIT @ PHI, BAL @ CAR, plus the late window NYJ @ LAC, LV @ DEN, JAX @ NYG), SNF MIN @ SF, and MNF CIN @ WSH game-line and derivative card. Also integrates Week 12 Thanksgiving 5-Game prep and the 30-Day Positive-CLV Pledge. The verified record is recomputed from the settlement database and lives at /record.",
+      "Complete Week 12 Thanksgiving and Sunday NFL card starting tonight with GB @ LAR (8 PM ET Netflix) through CHI @ DET, PHI @ DAL, KC @ BUF, DEN @ PIT, and the Sunday slate, aligned with the 30-Day Positive-CLV Pledge. The verified record is recomputed from the settlement database and lives at /record.",
     windowSlot: "SUN_MAIN",
     standardPriceCents: 3900,
     creditBackPriceCents: null,
@@ -247,11 +247,11 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     stripeLookupKey: "gse-pack-sunday-nfl-5pct-slate",
     gamesCount: 13,
     highlights: [
-      "Week 11 Sunday Main Slate & MNF (CIN @ WSH): Sealed Spread, Moneyline & Total Calls (Up to 85/100)",
+      "Tonight GB @ LAR + Thanksgiving Tripleheader & Week 12 Sunday Game Calls",
       "1Q / 1H / 2Q Opening Script Derivatives + Team Total Over/Under Calls",
-      "Kicking & Special Teams Suite: Red-Zone Stall Field Goals Made Over 1.5 Reads",
+      "Kicking & Special Teams Suite: Red-Zone Stall Field Goals Made Reads",
     ],
-    badge: "WEEK 11 SUN-MON - BEST BETS, 1Q/1H & KICKING",
+    badge: "WEEK 12 THANKSGIVING & SUNDAY - $39",
     includesProps: true,
     includesSgp: false,
     includesDfs: false,
@@ -261,11 +261,11 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     id: "sgp-correlation-basket",
     slug: "sgp-correlation-basket",
     title:
-      "Week 11 Sunday & MNF Player Props, Anytime TD, Defense/IDP & Correlated Parlay/SGP Pack",
+      "Week 12 Player Props, Anytime TD, Defense/IDP & Correlated Parlay/SGP Pack",
     subtitle:
-      "Week 11 Sunday Main Slate (Miami at Buffalo, TEN @ DAL, TB @ DET, PIT @ PHI) & MNF (CIN @ WSH) Skill/QB Props, Anytime TDs, IDP & SGPs",
+      "Tonight GB @ LAR & Week 12 Thanksgiving Skill/QB Props, Anytime TDs, IDP & 2-Leg Parlays",
     description:
-      "Built across the Week 11 Sunday Main Slate (Miami at Buffalo, NO @ CHI, TEN @ DAL, TB @ DET, ARI @ KC, PIT @ PHI, BAL @ CAR) & MNF CIN @ WSH. Unlocks our top-rated Skill and Quarterback Player Props (up to 86/100), Inside-the-5 Goal-Line Anytime Touchdown plays, Linebacker Tackle-Funnel and Edge Sack props, and correlated Same-Game Parlay tickets built around real offensive and defensive scripts.",
+      "Built for tonight's GB @ LAR Netflix primetime opener and the full Week 12 Thanksgiving & Sunday slate. Unlocks our top-rated Skill and QB Player Props, Giveaway-Anchor + High-Confidence 2-Leg Plus-Money Parlays, Goal-Line Anytime Touchdowns, and Linebacker/Edge IDP reads.",
     windowSlot: "SUN_MAIN",
     standardPriceCents: 2900,
     creditBackPriceCents: null,
@@ -274,12 +274,12 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     stripeLookupKey: "gse-pack-sgp-correlation-basket",
     gamesCount: 13,
     highlights: [
-      "Sealed Skill & QB Player Props Across Week 11 Sunday Main Slate & MNF (CIN @ WSH)",
-      "Anytime Touchdown Pack: Inside-the-5 Goal-Line Bellcow TD Reads",
+      "Tonight GB @ LAR + Thanksgiving Skill, QB & Role Replacement Player Props",
+      "Giveaway-Anchor x High-Confidence Plus-Money 2-Leg Parlay Baskets",
       "Defense & IDP Pack: Linebacker Tackle-Funnel & Edge Rush Sack Props",
-      "Correlated Parlay & SGP Pack: 2-Leg & 3-Leg Game-Script Tickets with Zero Conflicting Legs",
+      "Pre-Kickoff Inactive Pivots + Killed-Trap Exclusions Listed Clearly",
     ],
-    badge: "PROPS - ANYTIME TD - DEFENSE - PARLAYS",
+    badge: "PROPS - ANYTIME TD - PARLAYS - $29",
     includesProps: true,
     includesSgp: true,
     includesDfs: false,
@@ -288,11 +288,11 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
   {
     id: "redzone-dfs-pro-pack",
     slug: "redzone-dfs-pro-pack",
-    title: "RedZone Standalone Week 11 Sunday & MNF DFS Pro Pack (Optimal Lineups & Core Pool)",
+    title: "RedZone Standalone Week 12 Thanksgiving & Sunday DFS Pro Pack",
     subtitle:
-      "Week 11 Sunday Main Slate (IND @ HOU follow-on, TEN @ DAL, TB @ DET) & MNF (CIN @ WSH): 2 Optimal Lineups (Cash & GPP) + 14-Player Core Pool",
+      "Week 12 Thanksgiving Classic, GB @ LAR Showdown & Sunday Optimal Lineups + Core Pool",
     description:
-      "Our complete standalone Week 11 Daily Fantasy (DFS) package on the unified RedZone site for the Week 11 Sunday Main Slate & MNF (CIN @ WSH). Includes Optimal Lineup #1 (High-Floor Cash/Double-Up), Optimal Lineup #2 (GPP Tournament Leverage Stack), our 14-Player Position Core (2 QB, 4 RB, 4 WR, 2 TE, 2 DST with full coaching and matchup writeups), and our injury-adjusted active player pool.",
+      "Complete Week 12 Daily Fantasy (DFS) package for tonight's GB @ LAR Showdown, the Thanksgiving 3-Game Classic slate, and Sunday Main builds. Includes Optimal Cash and GPP lineups plus our injury-audited active player pool.",
     windowSlot: "SUN_MAIN",
     standardPriceCents: 3999,
     creditBackPriceCents: null,
@@ -301,9 +301,9 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     stripeLookupKey: "gse-pack-redzone-dfs-pro-pack",
     gamesCount: 13,
     highlights: [
-      "2 Week 11 Sunday Main Slate Optimal Lineups (Cash High-Floor + GPP Correlated Stack) + SNF/MNF Primetime Builds",
-      "14-Player Position Core Pool (2 QBs, 4 RBs, 4 WRs, 2 TEs, 2 DSTs + Coaching Writeups)",
-      "Complete Active-Player Pool with Injury Replacements & Role Shifts Audited",
+      "GB @ LAR Showdown + Thanksgiving Classic Optimal Lineups (Cash + GPP)",
+      "14-Player Position Core Pool with Active Snap-Share & Role Audits",
+      "Complete Active-Player Pool with Inactive Replacements Verified Pre-Kickoff",
     ],
     badge: "REDZONE STANDALONE DFS - $39.99",
     includesProps: false,
@@ -315,11 +315,11 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     id: "week8-all-access",
     slug: "week8-all-access",
     title:
-      "Week 11 All-Access Bundle (Sunday Main Slate TEN @ DAL, TB @ DET, PIT @ PHI + MNF CIN @ WSH + Full DFS)",
+      "Week 12 Thanksgiving & Sunday All-Access Bundle (GB @ LAR + Full Holiday Card + DFS)",
     subtitle:
-      "Every Week 11 Sunday & MNF Pack Included + 30-Day Positive-CLV Pledge Alignment",
+      "Every Week 12 Pack Included + 30-Day Positive-CLV Pledge Alignment",
     description:
-      "Unlock every single Week 11 pack across the Week 11 Sunday Main Slate & Monday Night Football (CIN @ WSH) in one click: Sunday/MNF Main Game Lines, Skill/QB Props, Defense & IDP Pack, Anytime Touchdown Pack, Correlated Parlay & SGP Pack, Kicking & 1Q/1H Derivative Pack, AND the complete RedZone DFS Portfolio (plus upcoming Pro and Elite membership tiers on Whop). The verified record is recomputed from the settlement database and lives at /record.",
+      "Unlock every Week 12 pack in one click starting with tonight's GB @ LAR (8 PM ET Netflix), all Thanksgiving games (CHI @ DET, PHI @ DAL, KC @ BUF, DEN @ PIT), and the Sunday slate: Props, Plus-Money Parlays, Defense/IDP, Anytime TDs, Kicking/1Q/1H, and full RedZone DFS. Verified record lives at /record.",
     windowSlot: "WEEKLY_PASS",
     standardPriceCents: 4900,
     creditBackPriceCents: null,
@@ -328,11 +328,11 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     stripeLookupKey: "gse-pack-week8-all-access",
     gamesCount: 13,
     highlights: [
-      "All Week 11 Games Included: TNF (IND @ HOU) + Sunday Main Slate + Late Window (NYJ @ LAC, LV @ DEN, JAX @ NYG) + SNF (MIN @ SF) + MNF (CIN @ WSH)",
-      "Every Pack Included: Main Lines, Skill/QB Props, Defense/IDP, Anytime TD, SGPs & Kicking/1Q/1H Derivatives",
-      "Full RedZone DFS Included: 2 Sunday Optimal Lineups + 14-Player Core + SNF/MNF Primetime Builds",
+      "All Week 12 Games: GB @ LAR Tonight + Thanksgiving Tripleheader + DEN @ PIT + Sunday Main",
+      "Every Pack Included: Main Lines, Skill/QB Props, 2-Leg Parlays, IDP, Anytime TD & 1Q/1H",
+      "Full RedZone DFS Included: Thanksgiving Classic + Showdown + Sunday Optimal Lineups",
     ],
-    badge: "WEEK 11 ALL-ACCESS VIP - SUN-MON + DFS",
+    badge: "WEEK 12 ALL-ACCESS VIP - FULL SLATE + DFS",
     includesProps: true,
     includesSgp: true,
     includesDfs: true,

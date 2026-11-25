@@ -77,6 +77,39 @@ export default async function PackagesPage(): Promise<JSX.Element> {
           </p>
 
           <div
+            data-testid="tonight-kickoff-urgent-bar"
+            className="mt-7 flex flex-wrap items-center gap-3 border border-plasma/50 bg-eclipse p-4"
+          >
+            <span className={`${eyebrow} text-plasma`}>Tonight 8 PM ET (Netflix) · Live 1-Click Checkout</span>
+            <div className="flex flex-wrap gap-2.5 sm:ml-auto">
+              <a
+                href="/api/packages/checkout?packageSlug=primetime-showdown-pack"
+                className="bg-plasma px-4 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-plasma-ink hover:bg-plasma-glow"
+              >
+                GB @ LAR Pack · $9
+              </a>
+              <a
+                href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+                className="border border-plasma px-4 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-ion-white hover:bg-plasma/20"
+              >
+                Thanksgiving 5-Game · $14
+              </a>
+              <a
+                href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                className="border border-mineral-hi px-4 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-ion-white hover:border-plasma"
+              >
+                Pro Founding · $39/mo
+              </a>
+              <Link
+                href="/ev"
+                className="border border-mineral px-4 py-2.5 font-numerals text-xs uppercase tracking-[0.14em] text-ion-2 hover:border-plasma hover:text-ion-white"
+              >
+                Free Live /ev
+              </Link>
+            </div>
+          </div>
+
+          <div
             data-testid="stage5-gate-band"
             role="status"
             aria-live="polite"
