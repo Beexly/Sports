@@ -14,6 +14,18 @@ export const metadata: Metadata = {
   description:
     "Every settled play, recomputed straight from the settlement database. Wins, losses, pushes, units, closing-line value and pre-kickoff commitment hashes. No hardcoded numbers.",
   alternates: { canonical: "/record" },
+  openGraph: {
+    title: "The Sealed Record — Publicly Audited Pick & Pass Ledger | Galaxy Sports Edge",
+    description:
+      "Every official play, pass, push, and settlement hash recomputed openly from the database on /record.",
+    url: "/record",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Sealed Record | Galaxy Sports Edge",
+    description: "Every settled play and documented pass audited openly from the database.",
+  },
 };
 
 function ResultBadge({ result }: { result: string }): JSX.Element {

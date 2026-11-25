@@ -12,8 +12,22 @@ import { DoctrineBoardView } from "@/components/board/doctrine-board";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: { absolute: "Galaxy Sports Edge | NFL Picks, Player Props & Parlays" },
-  description: "Plain-English NFL picks, player props and parlays. See the field, choose your pack, and unlock the official slate.",
+  title: { absolute: "Galaxy Sports Edge | Live NFL Slate, Player Props & +EV Scanner" },
+  description:
+    "Week 12 NFL Primetime (GB @ LAR) & Thanksgiving 5-Game slate, live multi-sport +EV discrepancy scanner, and plain-English pass discipline.",
+  openGraph: {
+    title: "Galaxy Sports Edge | Week 12 NFL Primetime & +EV Scanner",
+    description:
+      "Tonight GB @ LAR ($9 with 72h Pro credit), 5-Game Thanksgiving ($14), Pro Founding ($39/mo), and free top-3 live Pick'em discrepancies on /ev.",
+    url: "/",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Galaxy Sports Edge | Week 12 NFL Primetime & +EV Scanner",
+    description:
+      "Tonight GB @ LAR ($9), Thanksgiving 5-Game ($14), Pro Founding ($39/mo), and free live +EV discrepancies on /ev.",
+  },
 };
 
 /**

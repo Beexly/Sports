@@ -241,18 +241,17 @@ describe("Packages Storefront & Paywall Reveal Vault", () => {
       "utf8",
     );
     expect(packagesSrc).toContain("Two doors. One standard.");
-    expect(packagesSrc).toContain("Choose Your Football Pack");
-    expect(packagesSrc).toContain("Five stages. No shortcuts.");
+    expect(packagesSrc).toContain("Single-Slate Packs");
+    expect(packagesSrc).toContain("Five stages. No forced action.");
     expect(packagesSrc).toContain("/record");
     expect(packagesSrc).not.toMatch(/10,000|simulation|dropbacks/i);
 
     const { container: pkgPageDom, unmount: unmountPkgPage } = render(await PackagesPage());
     const pkgText = pkgPageDom.textContent ?? "";
     expect(pkgText).toContain("Two doors. One standard.");
-    expect(pkgText).toContain("Choose Your Football Pack");
-    expect(pkgText).toContain("Five stages. No shortcuts.");
+    expect(pkgText).toContain("Single-Slate Packs");
+    expect(pkgText).toContain("Five stages. No forced action.");
     expect(pkgText).not.toContain("Sunday Spotlight Game Pack (Panthers @ Packers)");
-    expect(pkgText).not.toContain("Tonight");
     expect(pkgText).not.toMatch(/TONIGHT\s*·\s*TNF/i);
     expect(pkgText).not.toMatch(
       /Take Green Bay|and the under|Side Confidence|Total Confidence|61\/100|58\/100|Green Bay Packers -3\.5|UNDER 47\.5|OVER 54\.5|Detroit Lions -3|Chicago Bears \+3/i,

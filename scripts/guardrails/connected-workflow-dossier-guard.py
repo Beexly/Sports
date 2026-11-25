@@ -235,6 +235,9 @@ def verify_connected_workflow_json(json_path: Path) -> dict[str, Any]:
     if ("15947" not in dual_str and "15,947" not in dual_str) or ("16-5" not in dual_str and "0.7619" not in dual_str):
         raise RuntimeError("GUARD_FAIL: Dual-Panel Official Ledger (15,947 replay + 16-5 Wilson CI) missing in Stage 5")
 
+    if int(data.get("week") or 0) >= 12 or "execution_receipt" in data:
+        verify_execution_receipt(data.get("execution_receipt"), json_path.name, require_zero_book=True)
+
     assert_zero_roster_contamination(data, s0, f"json:{json_path.name}")
     return s0
 
@@ -351,6 +354,63 @@ def verify_dossier_markdown(md_path: Path, allowlist: dict[str, Any]) -> None:
         )
 
 
+CONFIDENCE_SLASH_RE = re.compile(r"^(\d{1,3})/100$")
+CARD_BANNED_WORD_RE = re.compile(r"\b(lock|guaranteed|risk-free|can't lose|sure thing)\b", re.IGNORECASE)
+EXECUTION_RECEIPT_SCHEMA = "gse_sovereign_execution_receipt_v1"
+
+
+def verify_execution_receipt(receipt: Any, label: str, *, require_zero_book: bool = True) -> None:
+    """Fail-closed validation of Sovereign V61 + 5-Gate Verifier execution_receipt."""
+    if not isinstance(receipt, dict):
+        raise RuntimeError(f"GUARD_FAIL: Missing or non-dict execution_receipt in {label}")
+    if receipt.get("schema") != EXECUTION_RECEIPT_SCHEMA:
+        raise RuntimeError(f"GUARD_FAIL: Invalid execution_receipt.schema '{receipt.get('schema')}' in {label}")
+    if receipt.get("gates_1_to_5_pass") is not True:
+        raise RuntimeError(f"GUARD_FAIL: execution_receipt.gates_1_to_5_pass is not True in {label}")
+    if int(receipt.get("dag_stages_count") or 0) < 9:
+        raise RuntimeError(f"GUARD_FAIL: execution_receipt.dag_stages_count < 9 in {label}")
+    if int(receipt.get("kernels_invoked_count") or 0) < 1:
+        raise RuntimeError(f"GUARD_FAIL: execution_receipt.kernels_invoked_count < 1 in {label}")
+    if require_zero_book and receipt.get("zero_bookmaker_pre_stage5_verified") is not True:
+        raise RuntimeError(f"GUARD_FAIL: execution_receipt.zero_bookmaker_pre_stage5_verified is not True in {label}")
+    sha = str(receipt.get("execution_receipt_sha256") or "")
+    if not re.fullmatch(r"[0-9a-f]{64}", sha):
+        raise RuntimeError(f"GUARD_FAIL: Invalid execution_receipt_sha256 in {label}")
+
+
+def verify_official_confidence_cards(cards: list[Path] | None = None) -> None:
+    """
+    Validate official tracked confidence cards under data/engine/:
+      - Every pick confidence must match XX/100 and stay calibrated <= 78/100 (blocks raw 88/100 unshrunk leaks).
+      - Top-level master_bundle_sha256 must be a valid 64-char SHA-256 hex digest.
+      - Week 12+ cards must carry a valid fail-closed execution_receipt with gates_1_to_5_pass=True.
+      - Zero banned hype words allowed anywhere in the card.
+    """
+    target_cards = cards if cards is not None else sorted((REPO_ROOT / "data" / "engine").glob("week*_official_confidence_card_*.json"))
+    for card_path in target_cards:
+        if not card_path.is_file():
+            continue
+        raw_text = card_path.read_text(encoding="utf-8")
+        banned_hit = CARD_BANNED_WORD_RE.search(raw_text)
+        if banned_hit:
+            raise RuntimeError(f"GUARD_FAIL: Banned hype term '{banned_hit.group(0)}' in {card_path.name}")
+        data = json.loads(raw_text)
+        sha = str(data.get("master_bundle_sha256") or "")
+        if not re.fullmatch(r"[0-9a-f]{64}", sha):
+            raise RuntimeError(f"GUARD_FAIL: Missing valid 64-char master_bundle_sha256 in {card_path.name}")
+        if int(data.get("week") or 0) >= 12 or "execution_receipt" in data:
+            verify_execution_receipt(data.get("execution_receipt"), card_path.name, require_zero_book=True)
+        for pick in data.get("official_tracked_single_confidence_picks") or []:
+            conf = str(pick.get("confidence") or "").strip()
+            m_conf = CONFIDENCE_SLASH_RE.fullmatch(conf)
+            if not m_conf:
+                raise RuntimeError(f"GUARD_FAIL: Pick {pick.get('pick_id')} confidence '{conf}' must be XX/100 in {card_path.name}")
+            if int(m_conf.group(1)) > 78:
+                raise RuntimeError(
+                    f"GUARD_FAIL: Pick {pick.get('pick_id')} confidence '{conf}' exceeds calibrated 78/100 ceiling in {card_path.name}"
+                )
+
+
 def main() -> int:
     staged = _get_staged_files()
     staged_json = [
@@ -381,10 +441,14 @@ def main() -> int:
         allowlist = None
         for jp in jsons_to_check:
             allowlist = verify_connected_workflow_json(jp)
+        w12_json = REPO_ROOT / "data" / "engine" / "connected_workflow_dossier_gb_lar_week12.json"
+        if w12_json.is_file() and w12_json not in jsons_to_check:
+            verify_connected_workflow_json(w12_json)
         if allowlist is None:
             allowlist = load_stage0_game_roster_allowlist("JAX", "BAL", 9)
         for mp in mds_to_check:
             verify_dossier_markdown(mp, allowlist)
+        verify_official_confidence_cards()
         verify_web_storefront_human_copy()
     except Exception as exc:
         print(f"  FAIL  connected-workflow-dossier-guard — {exc}", file=sys.stderr)

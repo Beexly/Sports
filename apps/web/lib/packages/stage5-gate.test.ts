@@ -13,7 +13,10 @@ vi.hoisted(() => {
 });
 import {
   FIVE_STAGE_RECEIPT_SCHEMA_VERSION,
+  EXECUTION_RECEIPT_SCHEMA_VERSION,
   isOfficialStage5Play,
+  isValidExecutionReceipt,
+  extractExecutionReceipt,
   countOfficialStage5Plays,
   countOfficialStage5PlaysBySource,
   parseSealedSniperCard,
@@ -249,3 +252,76 @@ function playDoc(overrides: Record<string, unknown> = {}): Record<string, unknow
     ...overrides,
   };
 }
+
+function validExecReceipt(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    schema: EXECUTION_RECEIPT_SCHEMA_VERSION,
+    engine_commit: "e9fff8a1f",
+    engine_version: "GSE_SOVEREIGN_MASTER_ENGINE_V61",
+    dag_stages_count: 9,
+    kernels_invoked_count: 556,
+    gates_1_to_5_pass: true,
+    execution_receipt_sha256: "a".repeat(64),
+    ...overrides,
+  };
+}
+
+describe("executionReceipt fail-closed verification", () => {
+  it("accepts a valid Sovereign V61 + 5-gate execution receipt and rejects failed or malformed ones", () => {
+    expect(isValidExecutionReceipt(validExecReceipt())).toBe(true);
+    expect(isValidExecutionReceipt(null)).toBe(false);
+    expect(isValidExecutionReceipt(validExecReceipt({ gates_1_to_5_pass: false }))).toBe(false);
+    expect(isValidExecutionReceipt(validExecReceipt({ gates_1_to_5_pass: "true" }))).toBe(false);
+    expect(isValidExecutionReceipt(validExecReceipt({ schema: "old-schema" }))).toBe(false);
+    expect(isValidExecutionReceipt(validExecReceipt({ dag_stages_count: 8 }))).toBe(false);
+    expect(isValidExecutionReceipt(validExecReceipt({ kernels_invoked_count: 0 }))).toBe(false);
+    expect(isValidExecutionReceipt(validExecReceipt({ engine_commit: "abc" }))).toBe(false);
+    expect(isValidExecutionReceipt(validExecReceipt({ execution_receipt_sha256: "not-hex" }))).toBe(
+      false,
+    );
+  });
+
+  it("enforces executionReceipt on Stage-5 plays when present or when requireExecutionReceipt=true", () => {
+    const withGoodExec = row({
+      factorBreakdown: {
+        fiveStageReceipt: validReceipt(),
+        execution_receipt: validExecReceipt(),
+      },
+      requireExecutionReceipt: true,
+    });
+    expect(isOfficialStage5Play(withGoodExec, NOW)).toBe(true);
+    expect(extractExecutionReceipt(withGoodExec.factorBreakdown).present).toBe(true);
+
+    const withFailedExec = row({
+      factorBreakdown: {
+        fiveStageReceipt: validReceipt(),
+        execution_receipt: validExecReceipt({ gates_1_to_5_pass: false }),
+      },
+    });
+    expect(isOfficialStage5Play(withFailedExec, NOW)).toBe(false);
+
+    const requiredButMissing = row({
+      factorBreakdown: { fiveStageReceipt: validReceipt() },
+      requireExecutionReceipt: true,
+    });
+    expect(isOfficialStage5Play(requiredButMissing, NOW)).toBe(false);
+
+    const sealedFailed = parseSealedSniperCard({
+      status: "ACTIVE",
+      unlocked: true,
+      execution_receipt: validExecReceipt({ gates_1_to_5_pass: false }),
+      plays: [playDoc()],
+    });
+    expect(sealedFailed).toHaveLength(1);
+    expect(isOfficialStage5Play(sealedFailed[0]!, NOW)).toBe(false);
+
+    const sealedPassed = parseSealedSniperCard({
+      status: "ACTIVE",
+      unlocked: true,
+      execution_receipt: validExecReceipt(),
+      plays: [playDoc()],
+    });
+    expect(sealedPassed).toHaveLength(1);
+    expect(isOfficialStage5Play(sealedPassed[0]!, NOW)).toBe(true);
+  });
+});

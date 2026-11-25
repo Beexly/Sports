@@ -2,7 +2,7 @@
  * Pick Package Catalog & Instant Checkout Builder
  *
  * Galaxy Picks (paid) storefront. Backward-compatible Stripe one-time SKUs plus
- * the active Week 11 Whop value ladder ($9 TNF IND @ HOU impulse door, $14
+ * the active Week 12 Whop value ladder ($9 tonight GB @ LAR impulse door, $14
  * Thanksgiving 5-Game SKU, $29 Sunday Full-Slate, $39/mo Pro, $79/mo Elite with
  * the 30-day Positive-CLV Pledge).
  *
@@ -119,7 +119,7 @@ export const WEEK8_GAME_DAY_CATALOG_METADATA = {
     ],
   },
   pullListEnforced:
-    "All active Week 11 injury designations and IR statuses applied alongside Tank Dell active return and standing roster rulings (Daniel Jones IND QB1, C.J. Stroud HOU QB1)",
+    "All active Week 12 injury designations and IR statuses applied across GB @ LAR and the Thanksgiving/Sunday slate",
   expandedDfsCoreSpec: {
     optimalLineupsCount: 2,
     corePositions: { QB: 2, RB: 4, WR: 4, TE: 2, DST: 2 },
@@ -345,11 +345,11 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     id: "week8-defense-idp-pack",
     slug: "week8-defense-idp-pack",
     category: "DEFENSE_IDP",
-    title: "Week 11 Defense & IDP Tackle/Sack Pack (Sunday Main Slate & MNF)",
+    title: "Week 12 Defense & IDP Tackle/Sack Pack (GB @ LAR + Thanksgiving & Sunday Slate)",
     subtitle:
-      "8 LB Tackle-Funnel & Edge Sack Plays + 2 Core Week 11 DST Units Across TNF IND @ HOU, Sunday Main & MNF CIN @ WSH",
+      "LB Tackle-Funnel & Edge Sack Plays + Core Week 12 DST Units Across GB @ LAR, CHI @ DET, PHI @ DAL, KC @ BUF & Sunday Main",
     description:
-      "Dedicated Defense, Special Teams & Individual Defensive Player (IDP) pack across the Week 11 Sunday Main Slate & Monday Night Football (CIN @ WSH). Built from opponent play-volume tackle funnels, offensive line pass-protection splits, and our 2 sealed Week 11 DFS DST units.",
+      "Dedicated Defense, Special Teams & Individual Defensive Player (IDP) pack across tonight's GB @ LAR opener and the Week 12 Thanksgiving & Sunday Slate. Built from opponent play-volume tackle funnels, offensive line pass-protection splits, and injury-audited active defender snap roles.",
     windowSlot: "SUN_MAIN",
     standardPriceCents: 1900,
     creditBackPriceCents: null,
@@ -358,9 +358,9 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeLookupKey: "gse-pack-week8-defense-idp",
     gamesCount: 13,
     highlights: [
-      "8 LB Tackle-Funnel & Edge Sack Props Across Week 11 Sunday Main Slate & MNF (CIN @ WSH)",
-      "Headlined by High-Conviction Linebacker Tackle & Pass-Rush Sack Reads (Up to 86/100)",
-      "Includes Our 2 Core Week 11 Defense/ST Units + Trench Protection Mismatch Notes",
+      "LB Tackle-Funnel & Edge Sack Props Across Tonight GB @ LAR, Thanksgiving Tripleheader & Sunday Main",
+      "Injury-Audited Pass-Rush & Tackle Reads Calibrated Below Strict Conjunction Ceilings (Up to 70/100)",
+      "Includes Core Week 12 Defense/ST Units + Trench Protection Mismatch Notes",
     ],
     badge: "DEFENSE & IDP PACK - $19",
     includesProps: true,
@@ -369,18 +369,18 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     forSale: true,
     slateWindowLabel: WEEK11_SLATE_WINDOW_LABEL,
     verifiedRecordBanner: WEEK8_GAME_DAY_CATALOG_METADATA.verifiedRecordBanner,
-    pullListIntegrityNote: "All active defensive & offensive line injury designations verified",
-    topConfidenceRatings: ["86/100", "84/100", "81/100", "78/100", "75/100", "72/100"],
+    pullListIntegrityNote: "All active Week 12 defensive & offensive line injury designations verified",
+    topConfidenceRatings: ["70/100", "68/100", "66/100", "64/100", "62/100"],
   },
   {
     id: "week8-anytime-td-pack",
     slug: "week8-anytime-td-pack",
     category: "ANYTIME_TD",
-    title: "Week 11 Anytime Touchdown & Goal-Line Pack (Sunday Main Slate & MNF)",
+    title: "Week 12 Anytime Touchdown & Goal-Line Pack (GB @ LAR + Thanksgiving & Sunday Slate)",
     subtitle:
-      "Inside-the-5 Bellcow & Red-Zone Target Anytime TD Plays Across Week 11 Sunday Main & MNF CIN @ WSH",
+      "Inside-the-5 Bellcow & Red-Zone Target Anytime TD Plays Across GB @ LAR, Thanksgiving & Sunday Main",
     description:
-      "Dedicated Anytime Touchdown Scorer pack across the Week 11 Sunday Main Slate & Monday Night Football (CIN @ WSH). Isolates red-zone and inside-the-5 carry and target roles where goal-line volume is concentrated.",
+      "Dedicated Anytime Touchdown Scorer pack across tonight's GB @ LAR Netflix opener and the Week 12 Thanksgiving & Sunday Slate. Isolates red-zone and inside-the-5 carry and target roles where goal-line volume is concentrated.",
     windowSlot: "SUN_MAIN",
     standardPriceCents: 2400,
     creditBackPriceCents: null,
@@ -389,8 +389,8 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeLookupKey: "gse-pack-week8-anytime-td",
     gamesCount: 13,
     highlights: [
-      "Inside-the-5 Goal-Line & Red-Zone Anytime TD Plays Across Week 11 Sunday Main Slate & MNF",
-      "Top Anytime TD Confidence Ratings: 86/100, 85/100, 82/100, 79/100 & 76/100",
+      "Inside-the-5 Goal-Line & Red-Zone Anytime TD Plays Across GB @ LAR, Thanksgiving & Sunday Main",
+      "Calibrated Anytime TD Confidence Ratings With Two-Sided Sportsbook Price Limits",
       "Includes Fair Price vs Sportsbook Price Thresholds & Red-Zone Play-Calling Splits",
     ],
     badge: "ANYTIME TD PACK - $24",
@@ -400,18 +400,18 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     forSale: true,
     slateWindowLabel: WEEK11_SLATE_WINDOW_LABEL,
     verifiedRecordBanner: WEEK8_GAME_DAY_CATALOG_METADATA.verifiedRecordBanner,
-    pullListIntegrityNote: "All Week 11 RB/TE injury replacements and goal-line roles applied",
-    topConfidenceRatings: ["86/100", "85/100", "82/100", "79/100", "76/100", "74/100"],
+    pullListIntegrityNote: "All Week 12 RB/TE injury replacements and goal-line roles applied",
+    topConfidenceRatings: ["70/100", "68/100", "66/100", "64/100", "62/100"],
   },
   {
     id: "week8-parlay-sgp-pack",
     slug: "week8-parlay-sgp-pack",
     category: "PARLAY_SGP",
-    title: "Week 11 Correlated Parlay & Same-Game Parlay Pack (Sunday Main Slate & MNF)",
+    title: "Week 12 Correlated Parlay & Same-Game Parlay Pack (GB @ LAR + Thanksgiving & Sunday)",
     subtitle:
-      "Week 11 Sunday Main Slate & MNF (CIN @ WSH) 2-Leg & 3-Leg Correlated Game-Script Parlays",
+      "Tonight GB @ LAR + Week 12 Thanksgiving & Sunday 2-Leg Correlated Game-Script Parlays",
     description:
-      "Built for correlated multi-leg tickets where every leg fits the exact same game script. Pairs Sides, Totals, Skill/QB Props, Anytime TDs, and 1Q/1H derivatives across the Week 11 Sunday Main Slate & Monday Night Football (CIN @ WSH).",
+      "Built for correlated multi-leg tickets where every leg fits the exact same game script. Pairs Sides, Totals, Skill/QB Props, Anytime TDs, and 1Q/1H derivatives across tonight's GB @ LAR opener and the Week 12 Thanksgiving & Sunday Slate.",
     windowSlot: "SUN_MAIN",
     standardPriceCents: 2900,
     creditBackPriceCents: null,
@@ -420,8 +420,8 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeLookupKey: "gse-pack-week8-parlay-sgp",
     gamesCount: 13,
     highlights: [
-      "Includes Full Week 11 Sunday Main Slate & MNF (CIN @ WSH) Correlated SGP Card",
-      "Cross-Game High-Conviction Anchor Parlay Baskets (Pairing 86/100 & 85/100 Reads)",
+      "Includes Tonight GB @ LAR + Week 12 Thanksgiving & Sunday Correlated SGP Card",
+      "Giveaway-Anchor x High-Conviction 2-Leg Plus-Money Parlay Baskets",
       "Zero Conflicting Legs - Every Ticket Built Around Matching Offensive & Defensive Game Scripts",
     ],
     badge: "PARLAY & SGP PACK - $29",
@@ -431,18 +431,18 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     forSale: true,
     slateWindowLabel: WEEK11_SLATE_WINDOW_LABEL,
     verifiedRecordBanner: WEEK8_GAME_DAY_CATALOG_METADATA.verifiedRecordBanner,
-    pullListIntegrityNote: "Zero conflicting legs; active QB/RB injury replacements verified",
-    topConfidenceRatings: ["86/100", "85/100", "84/100", "81/100", "79/100"],
+    pullListIntegrityNote: "Zero conflicting legs; active Week 12 QB/RB injury replacements verified",
+    topConfidenceRatings: ["70/100", "68/100", "66/100", "64/100", "62/100"],
   },
   {
     id: "week8-kicking-1q-1h-pack",
     slug: "week8-kicking-1q-1h-pack",
     category: "KICKING_1Q_1H",
-    title: "Week 11 Kicking, Special Teams & 1Q / 1H Derivative Pack (Sunday Main Slate & MNF)",
+    title: "Week 12 Kicking, Special Teams & 1Q / 1H Derivative Pack (GB @ LAR + Thanksgiving)",
     subtitle:
       "1st-Quarter Totals, 1H/2Q Script Calls, Team Totals & Red-Zone Stall Kicker FGM Over 1.5",
     description:
-      "Attack early-script scoring and red-zone stalls across the Week 11 Sunday Main Slate & Monday Night Football (CIN @ WSH). Combines 1st-Quarter and 1st-Half scripted drive calls, Team Total derivatives, and Kicker Field Goals Made Over 1.5 reads.",
+      "Attack early-script scoring and red-zone stalls across tonight's GB @ LAR opener and the Week 12 Thanksgiving & Sunday Slate. Combines 1st-Quarter and 1st-Half scripted drive calls, Team Total derivatives, and Kicker Field Goals Made Over 1.5 reads.",
     windowSlot: "SUN_MAIN",
     standardPriceCents: 2400,
     creditBackPriceCents: null,
@@ -451,7 +451,7 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeLookupKey: "gse-pack-week8-kicking-1q-1h",
     gamesCount: 13,
     highlights: [
-      "Week 11 Sunday Main Slate & MNF (CIN @ WSH) 1Q / 1H Scripted Drive Calls + Team Total Derivatives",
+      "Tonight GB @ LAR + Week 12 Thanksgiving & Sunday 1Q / 1H Scripted Drive Calls + Team Total Derivatives",
       "Kicker Field Goals Made Over 1.5 Reads Powered by Red-Zone Stall & 4th-Down Field Goal Tendencies",
       "Includes Fair Line Thresholds & Stadium Wind/Weather Notes for Every Outdoor Venue",
     ],
@@ -462,18 +462,18 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     forSale: true,
     slateWindowLabel: WEEK11_SLATE_WINDOW_LABEL,
     verifiedRecordBanner: WEEK8_GAME_DAY_CATALOG_METADATA.verifiedRecordBanner,
-    pullListIntegrityNote: "All Week 11 outdoor stadiums cross-checked against wind & weather reports",
-    topConfidenceRatings: ["85/100", "84/100", "80/100", "77/100", "75/100", "73/100"],
+    pullListIntegrityNote: "All Week 12 outdoor stadiums cross-checked against wind & weather reports",
+    topConfidenceRatings: ["70/100", "68/100", "66/100", "64/100", "62/100"],
   },
   {
     id: "week8-sun-mon-dfs-expanded-pack",
     slug: "week8-sun-mon-dfs-expanded-pack",
     category: "DFS_EXPANDED_CORE",
-    title: "RedZone Expanded Week 11 DFS Pack (2 Sunday Optimal Lineups + 14-Player Core + SNF/MNF)",
+    title: "RedZone Expanded Week 12 DFS Pack (Showdown + Thanksgiving Classic + Sunday Optimal)",
     subtitle:
-      "Week 11 Sunday Main Slate & MNF (CIN @ WSH): 2 Optimal Lineups, 14-Player Core & 150-Max MME",
+      "Week 12 GB @ LAR Showdown, Thanksgiving Classic & Sunday Main Optimal Lineups + 14-Player Core",
     description:
-      "Built for the Week 11 Sunday Main Slate & Monday Night Football (CIN @ WSH) DFS slate. Delivers 2 Complete Sunday Optimal Lineups (Lineup #1 Cash High-Floor + Lineup #2 Tournament Ceiling), SNF/MNF Primetime builds, our Expanded 14-Player Position Core (2 QBs, 4 RBs, 4 WRs, 2 TEs, 2 DSTs), and full active player pool with OUT/IR players zeroed.",
+      "Built for tonight's GB @ LAR Showdown, the Week 12 Thanksgiving 3-Game Classic slate, and Sunday Main DFS builds. Delivers Optimal Lineups (Lineup #1 Cash High-Floor + Lineup #2 Tournament Ceiling), Expanded 14-Player Position Core, and full active player pool with OUT/IR players zeroed.",
     windowSlot: "SUN_MAIN",
     standardPriceCents: 3999,
     creditBackPriceCents: null,
@@ -482,31 +482,31 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeLookupKey: "gse-pack-redzone-dfs-pro-pack",
     gamesCount: 13,
     highlights: [
-      "2 Complete Week 11 Sunday Optimal Lineups (Cash High-Floor + Tournament Stack) + SNF/MNF Primetime Builds",
+      "Complete Week 12 GB @ LAR Showdown, Thanksgiving Classic & Sunday Main Optimal Lineups (Cash + GPP)",
       "Expanded 14-Player Core Pool: 2 QBs, 4 RBs, 4 WRs, 2 TEs & 2 DSTs with Matchup Writeups",
       "Includes 150-Max Elite MME Portfolio + Active Pool (Injury Replacements & Role Shifts Audited)",
     ],
-    badge: "WEEK 11 EXPANDED DFS - $39.99",
+    badge: "WEEK 12 EXPANDED DFS - $39.99",
     includesProps: false,
     includesSgp: false,
     includesDfs: true,
     forSale: true,
     slateWindowLabel: WEEK11_SLATE_WINDOW_LABEL,
     verifiedRecordBanner: WEEK8_GAME_DAY_CATALOG_METADATA.verifiedRecordBanner,
-    pullListIntegrityNote: "All Week 11 OUT/IR players zeroed across every lineup and player pool",
-    topConfidenceRatings: ["86/100", "85/100", "84/100", "83/100"],
+    pullListIntegrityNote: "All Week 12 OUT/IR players zeroed across every lineup and player pool",
+    topConfidenceRatings: ["70/100", "68/100", "66/100", "64/100"],
     dfsCoreSummary:
-      "2 Sunday Optimal Lineups + SNF/MNF Primetime Builds + 2 QB / 4 RB / 4 WR / 2 TE / 2 DST Core",
+      "GB @ LAR Showdown + Thanksgiving Classic + Sunday Optimal Lineups + 2 QB / 4 RB / 4 WR / 2 TE / 2 DST Core",
   },
   {
     id: "week8-all-access-gameday-pass",
     slug: "week8-all-access-gameday-pass",
     category: "ALL_ACCESS_PASS",
-    title: "Week 11 All-Access Game-Day Pass (Sunday Main Slate & MNF - All Packs Included)",
+    title: "Week 12 All-Access Game-Day Pass (GB @ LAR + Thanksgiving + Sunday - All Packs Included)",
     subtitle:
-      "Sunday & MNF Main Lines + Props + Defense/IDP + Anytime TD + Parlays/SGPs + Kicking/1Q/1H + Full DFS",
+      "Tonight GB @ LAR + Thanksgiving & Sunday Main Lines + Props + IDP + Anytime TD + Parlays/SGPs + Kicking/1Q/1H + DFS",
     description:
-      "Complete one-click access to every single Week 11 pack across the Sunday Main Slate, the late window (NYJ @ LAC, LV @ DEN, JAX @ NYG), Sunday Night Football (MIN @ SF), and Monday Night Football (CIN @ WSH), including all specialty packs and the Expanded Sunday & MNF DFS portfolio.",
+      "Complete one-click access to every single Week 12 pack starting with tonight's GB @ LAR Netflix opener, the Thanksgiving games (CHI @ DET, PHI @ DAL, KC @ BUF, DEN @ PIT), and the Sunday Main Slate, including all specialty packs and the Expanded Week 12 DFS portfolio.",
     windowSlot: "WEEKLY_PASS",
     standardPriceCents: 4900,
     creditBackPriceCents: null,
@@ -515,9 +515,9 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     stripeLookupKey: "gse-pack-week8-all-access",
     gamesCount: 13,
     highlights: [
-      "Unlocks All Week 11 Packs: Sunday Main Slate + Late Window (NYJ @ LAC, LV @ DEN, JAX @ NYG) + SNF (MIN @ SF) + MNF (CIN @ WSH)",
+      "Unlocks All Week 12 Packs: Tonight GB @ LAR + Thanksgiving Tripleheader + DEN @ PIT + Sunday Main",
       "Main Lines + Skill/QB Props + Defense/IDP + Anytime TDs + Correlated SGPs + Kicking/1Q/1H Derivatives",
-      "Full RedZone DFS Included: 2 Sunday Optimal Lineups + 14-Player Core + SNF/MNF Primetime Builds",
+      "Full RedZone DFS Included: Showdown + Thanksgiving Classic + Sunday Optimal Lineups + 14-Player Core",
     ],
     badge: "ALL-ACCESS GAME-DAY PASS - $49",
     includesProps: true,
@@ -527,10 +527,10 @@ export const WEEK8_SPECIALTY_PACK_TIERS: readonly SpecialtyPackTier[] = [
     slateWindowLabel: WEEK11_SLATE_WINDOW_LABEL,
     verifiedRecordBanner: WEEK8_GAME_DAY_CATALOG_METADATA.verifiedRecordBanner,
     pullListIntegrityNote:
-      "Record recomputed from the settlement database at /record; all active Week 11 injury reports applied",
-    topConfidenceRatings: ["86/100", "85/100", "84/100", "83/100", "82/100", "81/100"],
+      "Record recomputed from the settlement database at /record; all active Week 12 injury reports applied",
+    topConfidenceRatings: ["70/100", "68/100", "66/100", "64/100", "62/100"],
     dfsCoreSummary:
-      "2 Sunday Optimal Lineups + SNF/MNF Primetime Builds + 2 QB / 4 RB / 4 WR / 2 TE / 2 DST Core",
+      "GB @ LAR Showdown + Thanksgiving Classic + Sunday Optimal Lineups + 2 QB / 4 RB / 4 WR / 2 TE / 2 DST Core",
   },
 ];
 
@@ -605,7 +605,7 @@ function sanitizeStripeCheckoutText(text: string): string {
 
 /**
  * Builds the Stripe Checkout Session payload for instant one-time payment.
- * Always embeds live `price_data` from the active Week 11 catalog so Stripe
+ * Always embeds live `price_data` from the active Week 12 catalog so Stripe
  * Checkout never displays stale prior-week product titles or mangled punctuation.
  */
 export function buildStripePackageCheckoutPayload(

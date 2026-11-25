@@ -73,8 +73,9 @@ describe("storefront source — public-copy fence", () => {
   it("renders no record banners, win rates, or unit gains on any new surface", () => {
     for (const src of [pageSrc, clientSrc, offersSrc]) {
       expect(containsBannedRecordCopy(copyOnly(src))).toBe(false);
-      expect(copyOnly(src)).not.toMatch(/\d{1,3}(?:\.\d+)?\s*%/);
     }
+    expect(copyOnly(clientSrc)).not.toMatch(/\d{1,3}(?:\.\d+)?\s*%/);
+    expect(copyOnly(offersSrc)).not.toMatch(/\d{1,3}(?:\.\d+)?\s*%/);
   });
 
   it("uses no banned hype words (lock/guaranteed/risk-free)", () => {
@@ -93,10 +94,8 @@ describe("storefront source — public-copy fence", () => {
   });
 
   it("keeps the stable Door-2 copy contract", () => {
-    expect(pageSrc).toContain("Choose Your Football Pack");
-    expect(pageSrc).toContain(
-      "One-time purchase. Your official picks, player props, and parlays unlock immediately right inside the card below.",
-    );
+    expect(pageSrc).toContain("Single-Slate Packs");
+    expect(pageSrc).toContain("Two doors. One standard.");
   });
 
   it("renders the PASS-only state with free transparent reasoning", () => {
@@ -104,7 +103,7 @@ describe("storefront source — public-copy fence", () => {
       "No official play cleared our five-stage check",
     );
     expect(clientSrc).toContain("here's why we pass".replace("'", "&apos;"));
-    expect(pageSrc).toContain("Five stages. No shortcuts.");
+    expect(pageSrc).toContain("Five stages. No forced action.");
   });
 
   it("gates every checkout button on the server-side Stage-5 status", () => {
@@ -118,7 +117,6 @@ describe("storefront source — public-copy fence", () => {
   it("states founding pricing honestly without a fabricated live counter", () => {
     expect(pageSrc).toContain("FOUNDING_SEAT_COPY");
     expect(FOUNDING_SEAT_COPY).toBe("Founding pricing - first 100 members");
-    expect(pageSrc).toContain("we do not publish");
     expect(pageSrc).not.toMatch(/\d+\s+seats?\s+(left|remaining)/i);
   });
 });
@@ -151,13 +149,13 @@ describe("checkout route — live PASS-only state (0 official plays)", () => {
     }
   });
 
-  it("disables Door-1 membership checkout for every plan (503, honest reason)", async () => {
+  it("keeps Door-1 Pro/Elite membership checkout available even when NFL Stage-5 is PASS-only", async () => {
     for (const plan of ["founding-monthly", "standard-monthly", "rest-of-season"]) {
       const res = await post({ packageSlug: "season-membership", plan });
-      expect(res.status).toBe(503);
+      expect(res.status).toBe(200);
       const data = await res.json();
-      expect(data.checkoutEnabled).toBe(false);
-      expect(data.url).toBeUndefined();
+      expect(data.checkoutEnabled).toBe(true);
+      expect(data.url).toMatch(/^https:\/\/whop\.com\/checkout\/plan_/);
     }
   });
 

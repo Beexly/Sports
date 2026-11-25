@@ -12,6 +12,19 @@ export const metadata: Metadata = {
   description:
     "Compare live PrizePicks and Underdog lines across NFL, NBA, NHL, and CFB against de-vigged consensus pricing to spot immediate line discrepancies.",
   alternates: { canonical: "/ev" },
+  openGraph: {
+    title: "Live Multi-Sport +EV & Pick'em Line-Gap Scanner | Galaxy Sports Edge",
+    description:
+      "Top 3 live PrizePicks vs Underdog line discrepancies always open free across NFL, NBA, NHL, and CFB.",
+    url: "/ev",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Live Multi-Sport +EV & Pick'em Line-Gap Scanner",
+    description:
+      "Spot live PrizePicks vs Underdog half-point gaps free in the top 3 preview on /ev.",
+  },
 };
 
 export default async function EvScannerPage({
@@ -155,7 +168,15 @@ export default async function EvScannerPage({
                   href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
                   className="inline-flex min-h-[46px] items-center justify-center rounded bg-[#FF4D2E] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
                 >
-                  Unlock All {matching.length} Live Edges · $39/mo →
+                  Open All {matching.length} Live Edges · $39/mo →
+                </a>
+                <a
+                  href="https://whop.com/checkout/plan_vrJX4trKVp9Qs"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[46px] items-center justify-center rounded border border-[#252833] px-4 text-xs font-semibold uppercase tracking-wider text-[#C4BFB6] hover:border-[#FF4D2E] hover:text-white"
+                >
+                  $0 Proof Room
                 </a>
               </div>
             </div>

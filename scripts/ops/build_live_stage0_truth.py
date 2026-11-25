@@ -509,12 +509,9 @@ def compute_effective_role_snap_shares(
 ) -> dict[str, float]:
     """Compute promoted role snap share for depth chart beneficiaries when higher-depth teammates are Out/IR."""
     excluded_norm_names = {_normalize_name(p["name"]) for p in excluded_players}
-    promotions: dict[str, float] = {
-        "Darren Waller": 0.76,     # CAR TE beneficiary
-        "Colby Parkinson": 0.74,   # LAR TE beneficiary
-        "Emmett Johnson": 0.65,    # KC RB beneficiary
-        "Ollie Gordon II": 0.58,   # MIA RB beneficiary
-    }
+    # Never hardcode inline-blocking TEs (e.g. Colby Parkinson in 13-personnel) as high-volume
+    # receiving beneficiaries without snap-count/route verification.
+    promotions: dict[str, float] = {}
 
     # Dynamically discover other beneficiaries
     for tm, pos_map in depth_charts.items():
@@ -534,7 +531,92 @@ def compute_effective_role_snap_shares(
                     elif pos == "WR":
                         promotions.setdefault(r2_name, 0.82)
 
+    # Dynamic depth-chart star pulled from sportsbook prop boards? Flag before sim runs!
     return promotions
+
+
+def detect_book_pulled_stars(
+    depth_charts: dict[str, dict[str, list[dict[str, Any]]]],
+    board_props: list[dict[str, Any]],
+    excluded_players: list[dict[str, Any]],
+    min_team_props: int = 5,
+) -> list[dict[str, Any]]:
+    """
+    Josh Jacobs Rule (2026-11-25):
+    When an active sportsbook board lists >= `min_team_props` props for a team, any
+    pos_rank=1 offensive skill starter (QB, RB, WR, TE) NOT already in `excluded_players`
+    who has 0 props on the live board is flagged `BOOK_PULLED_LIKELY_OUT`.
+    """
+    excluded_norm = {_normalize_name(p.get("name", "")) for p in excluded_players}
+    team_prop_counts: dict[str, int] = {}
+    board_athletes: set[str] = set()
+    for p in board_props:
+        tm = _normalize_team(str(p.get("team") or ""))
+        ath = _normalize_name(str(p.get("athlete") or p.get("player_name") or ""))
+        if tm:
+            team_prop_counts[tm] = team_prop_counts.get(tm, 0) + 1
+        if ath:
+            board_athletes.add(ath)
+
+    flagged: list[dict[str, Any]] = []
+    for tm, pos_map in depth_charts.items():
+        tm_u = _normalize_team(tm)
+        if team_prop_counts.get(tm_u, 0) < min_team_props:
+            continue
+        for pos in ("QB", "RB", "WR", "TE"):
+            rows = pos_map.get(pos) or []
+            if not rows:
+                continue
+            starter = rows[0]
+            rank_raw = starter.get("pos_rank")
+            if rank_raw is not None and str(rank_raw).strip() not in ("", "1", "1.0"):
+                continue
+            name = str(starter.get("player_name") or starter.get("athlete") or "").strip()
+            norm_n = _normalize_name(name)
+            if not norm_n or norm_n in excluded_norm or norm_n in board_athletes:
+                continue
+            flagged.append(
+                {
+                    "name": name,
+                    "team": tm_u,
+                    "position": pos,
+                    "status": "BOOK_PULLED_LIKELY_OUT",
+                    "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)",
+                }
+            )
+    return flagged
+
+
+def guard_questionable_active_returners(
+    excluded_players: list[dict[str, Any]],
+    live_injuries: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """
+    Micah Parsons / Zaire Franklin Rule (2026-11-25):
+    A player whose latest live injury/roster status is Questionable/Active (not in
+    BLOCKED_STATUS_TERMS) must never be auto-excluded purely for 0 recent snaps.
+    Returns `(cleaned_excluded_players, restored_questionable_active)`.
+    """
+    inj_by_name: dict[str, str] = {}
+    for r in live_injuries:
+        nm = _normalize_name(str(r.get("full_name") or r.get("name") or ""))
+        st = str(r.get("report_status") or r.get("status") or "").strip().upper()
+        if nm:
+            inj_by_name[nm] = st
+
+    kept: list[dict[str, Any]] = []
+    restored: list[dict[str, Any]] = []
+    for ep in excluded_players:
+        nm = _normalize_name(str(ep.get("name") or ""))
+        reason = str(ep.get("reason") or ep.get("injury") or "").lower()
+        live_st = inj_by_name.get(nm, "")
+        is_zero_snap_only = "0 snaps" in reason
+        is_not_blocked = bool(live_st) and (live_st not in BLOCKED_STATUS_TERMS) and ("IR" not in live_st)
+        if is_zero_snap_only and is_not_blocked:
+            restored.append({**ep, "restored_live_status": live_st})
+        else:
+            kept.append(ep)
+    return kept, restored
 
 
 def build_live_stage0_truth(

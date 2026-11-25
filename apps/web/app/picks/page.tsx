@@ -7,6 +7,7 @@ import { getUserEntitlements } from "@/lib/entitlements";
 import { loadDoctrineBoard } from "@/lib/board/doctrine-loader";
 import { DoctrineBoardView } from "@/components/board/doctrine-board";
 import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
+import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 import { loadActiveSealedSlate } from "@/lib/slate/sealed-slate-store";
 import {
   formatUnits,
@@ -48,6 +49,13 @@ export default async function PicksPage(): Promise<JSX.Element> {
     (sealedSlate.board.watch?.kicking?.length ?? 0) +
     (sealedSlate.board.watch?.idp?.length ?? 0) +
     (sealedSlate.board.watch?.atd?.length ?? 0);
+
+  const activeSlate = getActiveSlateMeta();
+  const sealedWeek = sealedSlate.board.week ?? 0;
+  const displaySlateTitle =
+    sealedWeek < activeSlate.week
+      ? `${activeSlate.season} ${activeSlate.slateLabel}`
+      : `${sealedSlate.board.season ?? activeSlate.season} Week ${sealedWeek}`;
 
   return (
     <div className="min-h-screen bg-obsidian text-ion-white">
@@ -113,7 +121,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
           </div>
           <div className="surface-card p-5">
             <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-plasma">
-              Sealed Member Slate ({sealedSlate.board.season} Week {sealedSlate.board.week})
+              Sealed Member Slate ({displaySlateTitle})
             </div>
             <div className="mt-1 font-display text-2xl text-ion-white">
               {sealedSlatePlaysCount} member markets sealed ({sealedSlate.board.counts.evaluated} evaluated)

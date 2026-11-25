@@ -4,8 +4,10 @@ Fetches 100% REAL LIVE DraftKings (Provider 100) Game Lines (Spread, Total, ML)
 and Player Prop Lines across ALL 14 NFL Games on the current slate from ESPN Core API,
 and saves the canonical snapshot to `data/engine/live_dk_odds_and_props_2026_10_29.json`.
 """
+import argparse
 import concurrent.futures
 import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -13,8 +15,8 @@ from pathlib import Path
 
 MAX_PAGES = 25
 
-REPO = Path(r"C:\Users\Garrett\Sports")
-OUT_JSON = REPO / "data" / "engine" / "live_dk_odds_and_props_2026_10_29.json"
+REPO = Path(__file__).resolve().parents[2]
+OUT_JSON = REPO / "data" / "engine" / "live_dk_odds_and_props_latest.json"
 
 athlete_cache = {}
 
@@ -123,6 +125,21 @@ def fetch_event_props(ev_id: str) -> list[dict]:
         "Total Assists (incl. overtime)",
     )
 
+    period_team_markets = {
+        "1st Quarter Spread",
+        "1st Quarter Total",
+        "2nd Quarter Spread",
+        "2nd Quarter Total",
+        "3rd Quarter Spread",
+        "3rd Quarter Total",
+        "4th Quarter Spread",
+        "4th Quarter Total",
+        "1st Half Spread",
+        "1st Half Total",
+        "Team 1st Half Total Points",
+        "Team Total Touchdowns",
+    }
+
     by_key = {}
     athlete_refs = set()
     for item in raw_items:
@@ -130,12 +147,17 @@ def fetch_event_props(ev_id: str) -> list[dict]:
         if t_name not in wanted_markets:
             continue
         ath_ref = (item.get("athlete") or {}).get("$ref", "")
+        team_ref = (item.get("team") or {}).get("$ref", "")
         cur = item.get("current") or {}
         target = (cur.get("target") or {}).get("value")
-        if not ath_ref or target is None:
+        if target is None:
             continue
-        athlete_refs.add(ath_ref)
-        key = (ath_ref, t_name)
+        if not ath_ref and t_name not in period_team_markets:
+            continue
+        if ath_ref:
+            athlete_refs.add(ath_ref)
+        entity_key = ath_ref or team_ref or "GAME"
+        key = (entity_key, t_name)
         entry = by_key.setdefault(
             key,
             {
@@ -193,6 +215,11 @@ def fetch_event_props(ev_id: str) -> list[dict]:
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Refresh live DraftKings odds & props via ESPN Core API")
+    parser.add_argument("--out", default=str(OUT_JSON), help="Output JSON path (default: live_dk_odds_and_props_latest.json)")
+    args = parser.parse_args()
+    out_path = Path(args.out)
+
     sb = fetch_json("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard")
     events_out = []
     for ev in sb.get("events", []):
@@ -239,9 +266,9 @@ def main():
             f"ML {ev_record['away_ml']}/{ev_record['home_ml']} | Props: {len(props)}"
         )
 
-    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(json.dumps({"fetched_at_utc": sb.get("day", {}), "events": events_out}, indent=2), encoding="utf-8")
-    print(f"\nSaved {len(events_out)} live events + props to {OUT_JSON}")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps({"fetched_at_utc": sb.get("day", {}), "events": events_out}, indent=2), encoding="utf-8")
+    print(f"\nSaved {len(events_out)} live events + props to {out_path}")
 
 
 if __name__ == "__main__":

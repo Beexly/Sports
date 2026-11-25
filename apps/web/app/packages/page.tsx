@@ -23,6 +23,19 @@ export const metadata: Metadata = {
   title: { absolute: "Pro Membership & Auto-Rotating Slate Packs | Galaxy Sports Edge" },
   description:
     "Unified Whop checkout for Galaxy Sports Edge: continuous multi-sport +EV Scanner & Sniper 5 Pro Membership, or Stage-5 gated single-slate NFL packs with free pass reasoning.",
+  openGraph: {
+    title: "Tonight GB @ LAR ($9) & Thanksgiving 5-Game ($14) | Galaxy Sports Edge",
+    description:
+      "1-click Whop checkout with 72-hour $9 upgrade credit toward $39/mo Pro Founding. Public graded ledger on /record.",
+    url: "/packages",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tonight GB @ LAR ($9) & Thanksgiving 5-Game ($14) | Galaxy Sports Edge",
+    description:
+      "1-click Whop checkout with 72-hour $9 upgrade credit toward $39/mo Pro Founding. Public graded ledger on /record.",
+  },
 };
 
 const eyebrow = "font-numerals text-[11px] uppercase tracking-[0.22em]";
@@ -38,7 +51,7 @@ const FIVE_STAGES: readonly { readonly title: string; readonly body: string }[] 
   },
   {
     title: "Divergence audit",
-    body: "Projected edges outside the +3.5% to +12.0% band trigger an automatic divergence check so hidden injuries never slip through.",
+    body: "Projected edges outside the narrow verified fair-probability band trigger an automatic divergence check so hidden injuries never slip through.",
   },
   {
     title: "Uncertainty interval",
@@ -106,6 +119,14 @@ export default async function PackagesPage(): Promise<JSX.Element> {
               >
                 Free Live /ev
               </Link>
+              <a
+                href="https://whop.com/checkout/plan_vrJX4trKVp9Qs"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-mineral px-4 py-2.5 font-numerals text-xs uppercase tracking-[0.14em] text-ion-2 hover:border-plasma hover:text-ion-white"
+              >
+                $0 Proof Room
+              </a>
             </div>
           </div>
 

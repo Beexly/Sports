@@ -36,12 +36,17 @@ checkNoForbiddenStrings("apps/web/lib/packages/stage5-gate.ts", [
 for (const relPath of [
   "apps/web/app/pricing/page.tsx",
   "apps/web/app/packages/page.tsx",
+  "apps/web/app/packages/_components/two-door-checkout.tsx",
+  "apps/web/app/ev/page.tsx",
+  "apps/web/components/redline/redline-world.tsx",
   "apps/web/app/fantasy/dfs/page.tsx",
   "apps/web/lib/seo/ai-agent-and-search-seo.ts",
 ]) {
   checkNoForbiddenStrings(relPath, [
     { label: "unbacked FanDuel claim", regex: /\bFanDuel\b/ },
     { label: "stale Week 10 desk banner", regex: /WEEK\s+10\s+NFL\s+DESK/i },
+    { label: "stale Week 11 desk banner", regex: /WEEK\s+11\s+NFL\s+DESK/i },
+    { label: "math jargon Copula on customer UI", regex: /Gaussian\s+Copula|Inspect\s+Copula/i },
     { label: "stale no-monthly-subscription banner", regex: /No Monthly Subscription Needed Right Now/i },
   ]);
 }

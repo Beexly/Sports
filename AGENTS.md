@@ -67,3 +67,19 @@ Full historical session logs (pre-2026-11-23) are archived in `docs/archive/AGEN
   3. `python scripts/guardrails/connected-workflow-dossier-guard.py`
   4. `npm run guardrails` and relevant Vitest / pytest suites
   5. Live verification on `https://www.galaxysportsedge.com/api/health` after Vercel build completes.
+
+---
+
+## 5. Cross-Agent Truth, Social Safety & Game-Day Lessons (2026-11-25 - HARD)
+
+1. **Social & X Spam-Label Protection (Cancelled DM / Reply Rules):**
+   - Affiliate / micro-creator cold DM waves were explicitly cancelled by Garrett on Nov 20 and remain banned unless directly re-authorized.
+   - NEVER recommend or execute promo links, `$0` Proof Room pitches, or sales funnels inside X replies or slip-audit replies to strangers (keeps clean account reputation ahead of spam-label retests). Keep conversion CTAs strictly on own timeline posts or owned channels.
+   - NEVER hardcode volatile live counts (e.g. `/ev` edge count or live player totals) in social prompts or web banners; fetch live at render or phrase evergreen (`open preview edges`).
+2. **External State vs Repo Config Law:**
+   - Static repo files (`apps/web/lib/integrations/whop-live-catalog.json`, offline fallback JSONs) NEVER prove live third-party SaaS state (promo codes, affiliate `%`, Whop storefront titles/prices). Always tag repo-only values as unverified unless confirmed against the live platform/API, and include the exact `file://` or URL provenance whenever reconciling across agents (e.g. nflverse `snap_counts_2026.parquet` for snap %, `stats_player_week_2026.parquet` for game logs, ESPN odds endpoint for live open/current line moves).
+3. **Stage-0 & 360-Board Integrity (Jacobs / Parsons / `1Q-4Q` / Kicker / IDP Rules):**
+   - **Book-Pulled Star Gate (`detect_book_pulled_stars`):** Any #1 depth-chart offensive skill starter missing from an active team prop board (`0` DK/PrizePicks props) is flagged `BOOK_PULLED_LIKELY_OUT` and never simulated as a healthy bellcow.
+   - **Active/Questionable Returner Guard (`guard_questionable_active_returners`):** Never exclude a live `Questionable` / `Active` player purely for `0` prior-week snaps (`Micah Parsons`, `Zaire Franklin` rule).
+   - **Recent-Snap & Role-Log Firewall (`audit_prop_candidate_traps`):** Audit actual W6-W10 game logs and `snap_counts` before carding any prop (`<35%` WR/TE snaps, high-snap 13-personnel blocking TE `<18y` L2 avg, co-starter `>=45%` RB hitting OVER in `>=3/4` L4, or `>=1.0` adverse line movement).
+   - **Real 360-Degree Capture & Calibrated Ceiling:** Never synthesize fake `0.55x`/`0.50x` halves (`build_game_boards_360.py` + `refresh_live_dk_odds_and_props.py` capture real `1Q-4Q`, `1H`, Kicker, and IDP markets with `open_line` / `line_move`), and NEVER publish unshrunk raw `>78/100` simulation confidence onto tracked cards (`verify_official_confidence_cards`).

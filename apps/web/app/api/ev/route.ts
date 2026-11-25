@@ -38,6 +38,7 @@ export interface CorrelatedSlipRow {
 
 export interface EvBoardPayload {
   readonly generated_at: string;
+  readonly source?: "live" | "live_cached" | "disk_fallback";
   readonly counts: {
     readonly total_edges: number;
     readonly sharp_vs_soft?: number;
@@ -50,7 +51,9 @@ export interface EvBoardPayload {
 }
 
 const MEMORY_CACHE_TTL_MS = 5 * 60 * 1000;
+const LAST_GOOD_LIVE_TTL_MS = 15 * 60 * 1000;
 let cachedBoard: { expiresAt: number; payload: EvBoardPayload } | null = null;
+let lastGoodLiveBoard: { capturedAt: number; payload: EvBoardPayload } | null = null;
 
 function readDiskEvBoard(): EvBoardPayload | null {
   const candidates = [
@@ -490,24 +493,38 @@ export async function loadEvBoard(): Promise<EvBoardPayload> {
     return cachedBoard.payload;
   }
   const disk = readDiskEvBoard();
-  if (disk && disk.edges.length > 0) {
+  const recentGoodLive =
+    lastGoodLiveBoard && now - lastGoodLiveBoard.capturedAt < LAST_GOOD_LIVE_TTL_MS
+      ? ({ ...lastGoodLiveBoard.payload, source: "live_cached" as const })
+      : null;
+  if (disk && disk.edges.length > 0 && !recentGoodLive) {
     const ageMs = now - Date.parse(disk.generated_at);
     if (Number.isFinite(ageMs) && ageMs < 30 * 60 * 1000) {
-      const enriched = enrichBoardWithCorrelatedSlips(disk);
+      const enriched = { ...enrichBoardWithCorrelatedSlips(disk), source: "disk_fallback" as const };
       cachedBoard = { expiresAt: now + MEMORY_CACHE_TTL_MS, payload: enriched };
       return enriched;
     }
   }
+  const fallbackPayload = recentGoodLive ?? (disk ? { ...enrichBoardWithCorrelatedSlips(disk), source: "disk_fallback" as const } : null);
   const livePromise = fetchLiveCrossBookBoard();
   const payload = await Promise.race([
-    livePromise.then((live) => (live.edges.length > 0 ? live : disk ? enrichBoardWithCorrelatedSlips(disk) : live)),
+    livePromise.then((live) => {
+      if (live.edges.length > 0) {
+        const tagged = { ...live, source: "live" as const };
+        lastGoodLiveBoard = { capturedAt: Date.now(), payload: tagged };
+        return tagged;
+      }
+      return fallbackPayload ?? { ...live, source: "live" as const };
+    }),
     new Promise<EvBoardPayload | null>((resolve) =>
-      setTimeout(() => resolve(disk ? enrichBoardWithCorrelatedSlips(disk) : null), 3600),
+      setTimeout(() => resolve(fallbackPayload), 3600),
     ),
   ]).then((fast) => fast ?? livePromise);
   void livePromise.then((live) => {
     if (live.edges.length > 0) {
-      cachedBoard = { expiresAt: Date.now() + MEMORY_CACHE_TTL_MS, payload: live };
+      const tagged = { ...live, source: "live" as const };
+      lastGoodLiveBoard = { capturedAt: Date.now(), payload: tagged };
+      cachedBoard = { expiresAt: Date.now() + MEMORY_CACHE_TTL_MS, payload: tagged };
     }
   });
   cachedBoard = { expiresAt: now + MEMORY_CACHE_TTL_MS, payload };
@@ -523,6 +540,7 @@ export async function GET(): Promise<NextResponse> {
   return NextResponse.json(
     {
       unlocked: isPro,
+      source: board.source ?? "live",
       generatedAt: board.generated_at,
       counts: board.counts,
       edges,

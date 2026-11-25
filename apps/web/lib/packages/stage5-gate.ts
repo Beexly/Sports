@@ -24,6 +24,9 @@ import { db, isStubMode } from "@sports/db";
 /** Must stay in sync with publication-gate.ts in packages/ingestion-pipeline. */
 export const FIVE_STAGE_RECEIPT_SCHEMA_VERSION = "2026-11-13-v1";
 
+/** Cryptographic Sovereign V61 + 5-Gate continuous verifier receipt schema. */
+export const EXECUTION_RECEIPT_SCHEMA_VERSION = "gse_sovereign_execution_receipt_v1";
+
 /** Provenance of a candidate row, so the count can be described honestly. */
 export type Stage5PlaySource = "database" | "sealed_member_card";
 
@@ -36,6 +39,8 @@ export interface Stage5CandidateRow {
   readonly gameCommenceTime: Date | string | null;
   /** Where the row came from. Rows without a tag are treated as database rows. */
   readonly source?: Stage5PlaySource;
+  /** When true, fails closed unless a valid Sovereign executionReceipt is present. */
+  readonly requireExecutionReceipt?: boolean;
 }
 
 export interface Stage5GateStatus {
@@ -69,6 +74,66 @@ export function extractFiveStageReceipt(
   return receipt as Record<string, unknown>;
 }
 
+/** Extract optional Sovereign execution_receipt presence and value without guessing. */
+export function extractExecutionReceipt(
+  factorBreakdown: unknown,
+): { present: boolean; value: unknown } {
+  if (factorBreakdown === null || typeof factorBreakdown !== "object" || Array.isArray(factorBreakdown)) {
+    return { present: false, value: undefined };
+  }
+  const fb = factorBreakdown as Record<string, unknown>;
+  if (Object.prototype.hasOwnProperty.call(fb, "executionReceipt")) {
+    return { present: true, value: fb.executionReceipt };
+  }
+  if (Object.prototype.hasOwnProperty.call(fb, "execution_receipt")) {
+    return { present: true, value: fb.execution_receipt };
+  }
+  const fsr = extractFiveStageReceipt(fb);
+  if (fsr !== null) {
+    if (Object.prototype.hasOwnProperty.call(fsr, "executionReceipt")) {
+      return { present: true, value: fsr.executionReceipt };
+    }
+    if (Object.prototype.hasOwnProperty.call(fsr, "execution_receipt")) {
+      return { present: true, value: fsr.execution_receipt };
+    }
+  }
+  return { present: false, value: undefined };
+}
+
+/** Fail-closed validation of a Sovereign V61 + 5-Gate execution receipt. */
+export function isValidExecutionReceipt(receipt: unknown): boolean {
+  if (receipt === null || typeof receipt !== "object" || Array.isArray(receipt)) {
+    return false;
+  }
+  const r = receipt as Record<string, unknown>;
+  if (r.schema !== EXECUTION_RECEIPT_SCHEMA_VERSION) return false;
+  if (r.gates_1_to_5_pass !== true) return false;
+  if (
+    typeof r.dag_stages_count !== "number" ||
+    !Number.isInteger(r.dag_stages_count) ||
+    r.dag_stages_count < 9
+  ) {
+    return false;
+  }
+  if (
+    typeof r.kernels_invoked_count !== "number" ||
+    !Number.isInteger(r.kernels_invoked_count) ||
+    r.kernels_invoked_count < 1
+  ) {
+    return false;
+  }
+  if (typeof r.engine_commit !== "string" || r.engine_commit.trim().length < 7) {
+    return false;
+  }
+  if (
+    typeof r.execution_receipt_sha256 !== "string" ||
+    !/^[0-9a-f]{64}$/.test(r.execution_receipt_sha256)
+  ) {
+    return false;
+  }
+  return true;
+}
+
 /**
  * Pure predicate: does this row count as an official Stage-5 play right now?
  * Every axis fails closed -- a malformed or missing receipt is never a pass.
@@ -84,6 +149,11 @@ export function isOfficialStage5Play(row: Stage5CandidateRow, now: Date = new Da
   if (receipt === null) return false;
   if (receipt.schemaVersion !== FIVE_STAGE_RECEIPT_SCHEMA_VERSION) return false;
   if (receipt.gatePassed !== true) return false;
+
+  const execInfo = extractExecutionReceipt(row.factorBreakdown);
+  if (row.requireExecutionReceipt === true || execInfo.present) {
+    if (!isValidExecutionReceipt(execInfo.value)) return false;
+  }
 
   return true;
 }
@@ -124,10 +194,20 @@ export function countOfficialStage5PlaysBySource(
  */
 export function parseSealedSniperCard(doc: unknown): Stage5CandidateRow[] {
   if (doc === null || typeof doc !== "object" || Array.isArray(doc)) return [];
-  const card = doc as { status?: unknown; unlocked?: unknown; plays?: unknown };
+  const card = doc as {
+    status?: unknown;
+    unlocked?: unknown;
+    plays?: unknown;
+    executionReceipt?: unknown;
+    execution_receipt?: unknown;
+  };
   if (card.status !== "ACTIVE") return [];
   if (card.unlocked !== true) return [];
   if (!Array.isArray(card.plays)) return [];
+
+  const cardHasExec = Object.prototype.hasOwnProperty.call(card, "executionReceipt");
+  const cardHasSnakeExec = Object.prototype.hasOwnProperty.call(card, "execution_receipt");
+  const cardExecVal = cardHasExec ? card.executionReceipt : card.execution_receipt;
 
   const rows: Stage5CandidateRow[] = [];
   for (const play of card.plays) {
@@ -139,14 +219,31 @@ export function parseSealedSniperCard(doc: unknown): Stage5CandidateRow[] {
       result?: unknown;
       commenceTime?: unknown;
       fiveStageReceipt?: unknown;
+      executionReceipt?: unknown;
+      execution_receipt?: unknown;
     };
     if (typeof p.id !== "string" || p.id.length === 0) continue;
     if (typeof p.commenceTime !== "string" || p.commenceTime.length === 0) continue;
+
+    const playHasExec = Object.prototype.hasOwnProperty.call(p, "executionReceipt");
+    const playHasSnakeExec = Object.prototype.hasOwnProperty.call(p, "execution_receipt");
+    let factorBreakdown: Record<string, unknown> | null = p.fiveStageReceipt
+      ? { fiveStageReceipt: p.fiveStageReceipt }
+      : null;
+    if (playHasExec || playHasSnakeExec || cardHasExec || cardHasSnakeExec) {
+      const resolvedExec = playHasExec
+        ? p.executionReceipt
+        : playHasSnakeExec
+          ? p.execution_receipt
+          : cardExecVal;
+      factorBreakdown = { ...(factorBreakdown ?? {}), execution_receipt: resolvedExec };
+    }
+
     rows.push({
       id: p.id,
       isPublished: p.isPublished === true,
       result: typeof p.result === "string" ? p.result : "PENDING",
-      factorBreakdown: p.fiveStageReceipt ? { fiveStageReceipt: p.fiveStageReceipt } : null,
+      factorBreakdown,
       gameCommenceTime: p.commenceTime,
       source: "sealed_member_card",
     });
