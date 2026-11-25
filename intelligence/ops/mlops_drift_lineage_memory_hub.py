@@ -929,6 +929,54 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Phase 116 Governance & WikiTrace Law (BK-393..BK-396, BK-405; yukyeongleee/wikitrace + SWEEP-60DAY-MASTER): enforce hard quarantine on 7 offensive/ban-evasion repos (incl. undetectable-fingerprint-browser), isolate 8 AGPL/GPL and 5 NC repos to clean-room math, respect 7 Garrett-gated and 3 Hermes-assigned gap boundaries, and block any memory claim lacking WikiTrace {source_id, artifact_or_commit, empirical_metric}.",
         "confidence_impact": "QUARANTINE_UNGROUNDED_CLAIMS_AND_OFFENSIVE_REPOS",
     },
+    {
+        "lesson_id": "MEM-93",
+        "type": "CALIBRATION_LAW",
+        "domain": "bdb2020_zoo_199bin_crps_and_permutation_invariant_yardage_pmf",
+        "condition": "rushing_or_receiving_yardage_prop_tail_pricing",
+        "rule": "Phase 122 BDB 2020 Zoo CRPS Law (BK-433; Singer & Gordeev 2020): price NFL rushing and receiving yardage distributions via 199-bin [-99..+99] skewed discrete PMFs rather than symmetric Gaussian approximations (+5.901% OOS CRPS gain on 3,841 2026 W6-W10 rushes and +4.155% on 2,954 receptions, S_11xS_10 permutation error 7.1e-15).",
+        "confidence_impact": "USE_199BIN_SKEWED_CRPS_PMF_OVER_SYMMETRIC_GAUSSIAN",
+    },
+    {
+        "lesson_id": "MEM-94",
+        "type": "HARD_RULE",
+        "domain": "bdb2025_dome_silent_count_cadence_and_low_playclock_unblocked_pressure",
+        "condition": "road_offense_in_closed_dome_or_slow_huddle_low_playclock_qb",
+        "rule": "Phase 122 Cadence & Unblocked-Pressure Law (BK-434; Bajaj & Sandwar BDB25 + Nguyen & Yurko arXiv:2502.16313 + Brahme et al. arXiv:2609.33664): across 75,738 real 2024+2026 plays, road offenses in domes suffer +22.03% more False Start/Delay penalties (2.088% vs 1.711%, p=0.0365, -0.4671/100 plays net DiD wedge), and across 9,736 BDB25 dropbacks, playClock<=3s spikes unblocked pressure +34.88% (9.389% vs 6.961%, p=0.0086, -0.6015 EPA/dropback).",
+        "confidence_impact": "PENALIZE_ROAD_DOME_SLOW_CLOCK_QB_BOOST_OPP_DST",
+    },
+    {
+        "lesson_id": "MEM-95",
+        "type": "METHODOLOGY_LAW",
+        "domain": "bdb2026_ball_node_entmax15_d2_equivariance_and_ghostbusters_redepe",
+        "condition": "ball_in_air_coverage_evaluation_or_wr_vs_man_post_matchup",
+        "rule": "Phase 122 Ball-Node Entmax15 & Ghostbusters Law (BK-435, BK-436; Ferraz BDB26 Winner + Takoi/Mifune Gold + Yurko AoAS 2026 + SumerSupplement 173,150 rows): isolate ball_land as a 23rd graph node under alpha=1.5 Entmax sparse attention (exact 0.0 ball noise on backside man CBs, D_2 error 7.1e-15) and combine Ghost Defender closing EPA with redEPA deterrence (MAN targeted 20.15% vs POST safety 0.36%, 55.79x ratio).",
+        "confidence_impact": "COUPLE_GHOST_CLOSING_EPA_WITH_REDEPE_TARGET_DETERRENCE",
+    },
+    {
+        "lesson_id": "MEM-96",
+        "type": "FALSIFICATION_LAW",
+        "domain": "agarwal_2026_tda_persistent_homology_sparse_defender_boundary",
+        "condition": "spatial_formation_feature_extraction_on_11_or_fewer_defenders",
+        "rule": "Phase 121-122 Sparse Point-Cloud TDA Boundary Law (BK-431, BK-435; Agarwal 2026 doi:10.20944/preprints202607.1646.v1): on sparse 7-11 coverage-defender point clouds (1,360 BDB21 plays), Vietoris-Rips persistent homology degrades OOS AUC (0.6742 vs 0.6811 baseline) -- enforce continuous Convex Hull Area + Nearest-Defender Distance + Centroid Spread over TDA when N_def <= 11.",
+        "confidence_impact": "PREFER_CONTINUOUS_CONVEX_HULL_GEOMETRY_OVER_SPARSE_TDA",
+    },
+    {
+        "lesson_id": "MEM-97",
+        "type": "CALIBRATION_LAW",
+        "domain": "bdb2022_coffin_corner_punt_ep_and_clutch_kicker_icing_confounding",
+        "condition": "punt_field_position_or_end_of_half_iced_field_goal_pricing",
+        "rule": "Phase 122 Special-Teams & Icing Law (BK-438; Ritchie et al. BDB22 + Gonzalez Sanchez & Yurko CHANCE 2024): on 1,153 real 2026 punts, coffin-corner OOB inside-20 punts gain +0.5841 EPA over touchbacks (+0.2132 vs -0.3709), while across 304 clutch 2024+2026 FGs, iced kicks average 5.01 yds shorter (37.90 vs 42.91 yds) -- apply EB-shrunk distance-controlled FGOE (-1.43%) rather than unadjusted make rates.",
+        "confidence_impact": "DECONFOUND_KICKER_ICING_DISTANCE_AND_PRICE_COFFIN_CORNER_EP",
+    },
+    {
+        "lesson_id": "MEM-98",
+        "type": "CALIBRATION_LAW",
+        "domain": "bdb2027_10hz_cut_force_brk_plus_vs_stopwatch_and_shadowline_db_shrinkage",
+        "condition": "rookie_or_breakout_wr_db_combine_translation_to_nfl_props",
+        "rule": "Phase 122 BDB 2027 Combine Sensor Law (BK-439; Kelley Cut Force + egorfm BRK+ + usufalbaz KTD + BROCKUGANDA SHADOWLINE): across 98 qualified 2025-2026 NFL WRs, 40-yd dash tracks aDOT (r=-0.2824, p=0.0111) rather than separation (p=0.080) and 3-cone fails raw separation (p=0.753); weight 10Hz Cut Force (v*|omega|/g, r_disatt=0.4514) and BRK+ for breaking-route WR sleepers, while shrinking small-n DB drill metrics (n=23, p=0.322) via w=n/(n+60).",
+        "confidence_impact": "WEIGHT_10HZ_CUTFORCE_BRK_FOR_WRS_SHRINK_SMALL_N_DB_DRILLS",
+    },
 ]
 
 
@@ -1011,6 +1059,14 @@ class EpisodicBettingMemory:
         if bool(ctx.get("wikitrace_ungrounded", False)):
             role_shock_quarantine = True
             warnings.append("MEM-92: Claim lacks WikiTrace {source_id, artifact_or_commit, empirical_metric} provenance (QUARANTINED).")
+        if bool(ctx.get("road_offense_in_dome", False)) and float(ctx.get("playclock_le_3s_rate", 0.0)) >= 0.12 and ctx.get("side") == "OVER":
+            warnings.append("MEM-94: Road offense in closed dome with slow play-clock cadence faces +22% pre-snap penalty & +34.9% unblocked-pressure hazard.")
+        if bool(ctx.get("uses_sparse_defender_tda", False)):
+            warnings.append("MEM-96: Vietoris-Rips persistent homology underperforms continuous Convex Hull geometry on N<=11 defenders (Agarwal 2026 boundary).")
+        if bool(ctx.get("unadjusted_iced_kicker_penalty", False)):
+            warnings.append("MEM-97: Raw clutch kicker-icing rates carry a 5.01-yd distance bias - use EB-shrunk distance-adjusted FGOE (-1.43%).")
+        if float(ctx.get("wr_cut_force_g", 0.0)) >= 0.68 and ctx.get("side") == "OVER":
+            boosts.append("MEM-98: Elite 10Hz Combine Cut Force (>=0.68g, r_disatt=0.451) supports breaking-route target/separation OVER.")
 
         return {
             "memory_boosts": boosts,

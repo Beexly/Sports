@@ -234,6 +234,11 @@ PROOF_ARTIFACTS = {
     "phase118_real2026_sweep60day_kernels_v53": REPO_ROOT / "data" / "engine" / "phase117_real2026_sweep60day_kernels_audit_2026_11_24.json",
     "phase119_v53_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase118_v52_master_scoreboard_2026_11_24.json",
     "phase120_v54_wave_ah_deep_leverage_audit": REPO_ROOT / "data" / "engine" / "phase120_v54_wave_ah_deep_leverage_master_audit_2026_11_25.json",
+    "bdb_2019_2027_502repos_atlas_v55": REPO_ROOT / "data" / "engine" / "bdb_2019_2027_502repos_and_multiplatform_atlas_v55.json",
+    "phase121_bdb_multiplatform_warehouse_v55": REPO_ROOT / "data" / "engine" / "phase121_bdb_2019_2027_warehouse_v55_2026_11_25.json",
+    "phase122_bdb_real_theory_lab_v55": REPO_ROOT / "data" / "engine" / "phase122_bdb_2019_2027_real_theory_lab_v55_2026_11_25.json",
+    "phase123_1350trial_stress_audit_v55": REPO_ROOT / "data" / "engine" / "phase123_v55_1350trial_stress_audit_2026_11_25.json",
+    "phase123_v55_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase123_v55_master_scoreboard_2026_11_25.json",
 }
 
 
@@ -257,13 +262,36 @@ class GSESovereignMasterEngine:
             eq_count = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V54",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V55",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),
             "thousand_equation_matrix_count": eq_count,
             "proof_artifacts_present": artifact_status,
             "all_core_proofs_present": all(artifact_status.values()),
+        }
+
+    def evaluate_v55_bdb_2019_2027_stress_and_20pillar(self) -> Dict[str, Any]:
+        """Surface 15: Sovereign V55 Complete 9-Year Big Data Bowl (2019-2027), 502-Repo
+        Atlas, Real-Data Empirical Theory Lab, 1,350-Trial Randomized Stress Harness &
+        20-Pillar Credal Polytope (BK-429..BK-444).
+        """
+        from intelligence.models.phase123_v55_bdb_all_years_stress_and_20pillar_retraining import (
+            run_phase123_v55_master_retraining,
+        )
+
+        sb = run_phase123_v55_master_retraining(force_retrain=False)
+        return {
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V55",
+            "bdb_editions_covered": sb["phase121_bdb_multiplatform_summary"]["bdb_editions_count"],
+            "distinct_github_bdb_repos": sb["phase121_bdb_multiplatform_summary"]["distinct_github_bdb_repos_count"],
+            "scholarly_works_ingested": sb["phase121_bdb_multiplatform_summary"]["scholarly_works_count"],
+            "credal_pillars_k": sb["credal_pillar_count"],
+            "v55_champion_brier": sb["champion_v55_oos_brier"],
+            "v55_shadow_bdb_qb_ordinal_cadence_brier": sb["shadow_v55_bdb_qb_ordinal_cadence_brier"],
+            "raw_2022_truncation_max_abs_diff": sb["raw_2022_truncation_max_abs_diff"],
+            "stress_1350_trials_passed": sb["bk442_stress_harness"]["all_invariants_and_traps_passed"],
+            "hand_in_hand_wikitrace_verified": sb["bk443_hand_in_hand_coupling"]["all_wikitrace_grounded"],
         }
 
     def evaluate_v54_wave_ah_empirical_and_connector_lockstep(

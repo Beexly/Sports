@@ -41,6 +41,7 @@ def main() -> None:
             "v50-lockstep-audit",
             "v51-master-scoreboard",
             "v52-master-scoreboard",
+            "v55-master-scoreboard",
         ],
         default="status",
     )
@@ -96,6 +97,9 @@ def main() -> None:
     elif args.action == "v52-master-scoreboard":
         p118 = REPO_ROOT / "data" / "engine" / "phase118_v52_master_scoreboard_2026_11_24.json"
         payload = json.loads(p118.read_text(encoding="utf-8"))
+    elif args.action == "v55-master-scoreboard":
+        p123 = REPO_ROOT / "data" / "engine" / "phase123_v55_master_scoreboard_2026_11_25.json"
+        payload = json.loads(p123.read_text(encoding="utf-8"))
     else:
         p75 = REPO_ROOT / "data" / "engine" / "phase75_v35_credal_blackwell_master_scoreboard_2026_11_24.json"
         p67 = REPO_ROOT / "data" / "engine" / "phase67_v30_pareto_spci_master_scoreboard_2026_11_24.json"

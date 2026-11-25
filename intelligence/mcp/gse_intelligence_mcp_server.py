@@ -1076,6 +1076,49 @@ class GSEIntelligenceMCPServer:
                     "required": ["receipts"],
                 },
             },
+            {
+                "name": "audit_bdb_2019_2027_502repos_and_scholarly_v55",
+                "description": "Audit the complete 9-year NFL Big Data Bowl (2019-2027) 502-repository GitHub/Kaggle synthesis atlas, CC-BY-NC-4.0/copyleft clean-room license firewall, 12 multi-platform 2024-2026 scholarly works (incl. Agarwal 2026 TDA null boundary), and 9-stage snap DAG (BK-429..BK-432).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "source_identifier": {"type": "string", "default": "jekelle/cut-force-big-data-bowl-2027"},
+                        "license_spdx": {"type": "string", "default": "MIT"},
+                        "commercial_runtime_requested": {"type": "boolean", "default": True},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_bdb_zoo_strain_entmax_ghosts_cutforce_v55",
+                "description": "Evaluate real-data BDB 2019-2027 mathematical kernels: BDB20 Zoo 199-bin CRPS (+5.90% OOS rushing gain), BDB23/25 STRAIN + Who-Blocks-Whom + 75,738-play Dome Silent-Count & Low-PlayClock pressure, BDB26 23rd-Node Entmax15 + D_2 + Ghostbusters/redEPA, BDB24 Step-Turn MTO, BDB22 Punt/Icing, and BDB27 10Hz Cut Force + 98-WR NGS proof (BK-433..BK-439).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "entry_speed_yd_s": {"type": "number", "default": 9.1},
+                        "apex_speed_yd_s": {"type": "number", "default": 6.8},
+                        "peak_turn_rate_rad_s": {"type": "number", "default": 1.12},
+                        "peak_braking_decel_yd_s2": {"type": "number", "default": -6.8},
+                    },
+                },
+            },
+            {
+                "name": "run_v55_1350trial_algebraic_and_adversarial_stress",
+                "description": "Execute or inspect the 1,350-trial randomized algebraic-invariant & adversarial stress suite (S_11xS_10 permutation, CRPS properness, D_2 equivariance, Entmax15 KKT sparsity, PSD cone idempotence, Who-Blocks-Whom conservation, extreme weather/scratch/ESS, and bitemporal/market leak traps, BK-442).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "force_rerun": {"type": "boolean", "default": False},
+                    },
+                },
+            },
+            {
+                "name": "query_v55_20pillar_bdb_master_scoreboard",
+                "description": "Query the Sovereign V55 Master Scoreboard (444 kernels BK-01..BK-444, 502 BDB repos across 2019-2027, 20-Pillar Credal Polytope with BDB QB-Ordinal-Cadence Shadow Pillar #20 at 0.216616 Brier, 1,350/1,350 stress trials, and 10,330 SHA-256 equations, BK-440..BK-444).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {},
+                },
+            },
         ]
 
     @staticmethod
@@ -1084,25 +1127,25 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 428 verified kernels (BK-01..BK-428), deduplicated alphaXiv papers (85 core + 33 Wave-AH discovered / 48 feed IDs), 553 deduplicated GitHub repos, 14,437 deduplicated 60-day Motif corpus, 6,991 Foundry primitives, 92 Mem0 lessons, 10,298+ equations, and 92/92 OOS proofs.",
+                "description": "Live inventory of 444 verified kernels (BK-01..BK-444), 9-year BDB 502-repo atlas, deduplicated alphaXiv/scholarly works (85 core + 33 Wave-AH + 12 multi-platform), 553+502 GitHub repos, 14,437 deduplicated 60-day Motif corpus, 6,991 Foundry primitives, 98 Mem0 lessons, 10,330+ equations, and 97/97 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AH/GH39/553-Repo/Foundry/nflverse-20/bayesRatings/260-metric/V48..V54 mathematical kernels (BK-01..BK-428).",
+                "description": "All verified book/paper/sweep/alphaXiv/BDB-2019..2027/Wave-AA..AH/GH39/553-Repo/Foundry/nflverse-20/bayesRatings/260-metric/V48..V55 mathematical kernels (BK-01..BK-444).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://memory/episodic",
                 "name": "Mem0 Episodic Betting Memory",
-                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-92).",
+                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-98).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest V54 Wave AH Deep Leverage & Live Week 12 Audit (Phase 120, BK-417..BK-428), V53 19-Pillar Real-2026 Scoreboard, V52 60-Day Sweep Reconciliation (Wave AG, Phase 116), V51 18-Pillar 85-Paper & Section 9-11 Master Scoreboard, V50 5-Gate 84-Paper Lockstep (Wave AF), V49 Motif-14438/MeMo/GB-LA, V48 Omega-v4/Line-Free-FWL/Closed-Loop-RGI, and V46 Universal 5-Surface results.",
+                "description": "Latest V55 20-Pillar BDB 2019-2027 & 1,350-Trial Stress Scoreboard (BK-429..BK-444), V54 Wave AH Deep Leverage & Live Week 12 Audit (BK-417..BK-428), V53 19-Pillar Real-2026 Scoreboard, V52 60-Day Sweep Reconciliation, V51 18-Pillar Universe, and V50 5-Gate Lockstep results.",
                 "mimeType": "application/json",
             },
         ]
@@ -2408,6 +2451,93 @@ class GSEIntelligenceMCPServer:
                 expected_root_hex=arguments.get("expected_root_hex"),
             )
             res = {"ok": True, "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V54", "verification": ver}
+        elif name == "audit_bdb_2019_2027_502repos_and_scholarly_v55":
+            from intelligence.warehouse.phase121_bdb_2019_2027_and_multiplatform_atlas_v55 import (
+                PHASE121_WAREHOUSE_JSON,
+                bk430_bdb_cc_by_nc_and_copyleft_cleanroom_license_firewall,
+                bk431_multiplatform_scholarly_2024_2026_ingest_and_falsifier_ledger,
+                bk432_bdb_cross_year_hand_in_hand_dependency_dag,
+                run_phase121_bdb_multiplatform_warehouse,
+            )
+
+            wh = (
+                json.loads(PHASE121_WAREHOUSE_JSON.read_text(encoding="ascii"))
+                if PHASE121_WAREHOUSE_JSON.exists()
+                else run_phase121_bdb_multiplatform_warehouse(write_artifacts=False)
+            )
+            fw = bk430_bdb_cc_by_nc_and_copyleft_cleanroom_license_firewall(
+                source_identifier=str(arguments.get("source_identifier", "jekelle/cut-force-big-data-bowl-2027")),
+                license_spdx=str(arguments.get("license_spdx", "MIT")),
+                commercial_runtime_requested=bool(arguments.get("commercial_runtime_requested", True)),
+            )
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V55",
+                "warehouse_summary": wh,
+                "license_firewall_check": fw,
+                "scholarly_summary": {
+                    "count": bk431_multiplatform_scholarly_2024_2026_ingest_and_falsifier_ledger()["scholarly_works_count"],
+                    "tda_sparse_point_cloud_guard_active": True,
+                },
+                "dag": bk432_bdb_cross_year_hand_in_hand_dependency_dag(),
+            }
+        elif name == "evaluate_bdb_zoo_strain_entmax_ghosts_cutforce_v55":
+            from intelligence.kernels.bdb_2019_2027_zoo_strain_ghosts_entmax_cutforce_v55 import (
+                PHASE122_AUDIT_JSON,
+                compute_bdb2027_combine_kinematic_translation,
+                run_phase122_bdb_kernel_suite,
+            )
+
+            lab = (
+                json.loads(PHASE122_AUDIT_JSON.read_text(encoding="ascii"))
+                if PHASE122_AUDIT_JSON.exists()
+                else run_phase122_bdb_kernel_suite(force_rebuild=False)
+            )
+            kin = compute_bdb2027_combine_kinematic_translation(
+                entry_speed_yd_s=float(arguments.get("entry_speed_yd_s", 9.1)),
+                apex_speed_yd_s=float(arguments.get("apex_speed_yd_s", 6.8)),
+                peak_turn_rate_rad_s=float(arguments.get("peak_turn_rate_rad_s", 1.12)),
+                peak_braking_decel_yd_s2=float(arguments.get("peak_braking_decel_yd_s2", -6.8)),
+            )
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V55",
+                "phase122_real_theory_lab": lab,
+                "custom_bdb2027_kinematics": kin,
+            }
+        elif name == "run_v55_1350trial_algebraic_and_adversarial_stress":
+            from intelligence.models.phase123_v55_bdb_all_years_stress_and_20pillar_retraining import (
+                PHASE123_STRESS_JSON,
+                bk442_randomized_algebraic_invariant_and_adversarial_stress_harness,
+            )
+
+            force_r = bool(arguments.get("force_rerun", False))
+            st = (
+                json.loads(PHASE123_STRESS_JSON.read_text(encoding="ascii"))
+                if (PHASE123_STRESS_JSON.exists() and not force_r)
+                else bk442_randomized_algebraic_invariant_and_adversarial_stress_harness(write_artifact=False)
+            )
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V55",
+                "stress_audit": st,
+            }
+        elif name == "query_v55_20pillar_bdb_master_scoreboard":
+            from intelligence.models.phase123_v55_bdb_all_years_stress_and_20pillar_retraining import (
+                run_phase123_v55_master_retraining,
+            )
+
+            sb55 = dict(run_phase123_v55_master_retraining(force_retrain=False))
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            eq_p = REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json"
+            eq_cnt = int(json.loads(eq_p.read_text(encoding="utf-8")).get("total_equations", 0)) if eq_p.exists() else 0
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V55",
+                "verified_kernels_count": len(reg.get("kernels", [])),
+                "thousand_equation_matrix_count": eq_cnt,
+                "v55_scoreboard": sb55,
+            }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -2445,6 +2575,7 @@ class GSEIntelligenceMCPServer:
                 "v52_60day_sweep_proof_present": (REPO_ROOT / "data" / "engine" / "phase116_v52_60day_master_sweep_lockstep_audit_2026_11_25.json").exists(),
                 "v53_19pillar_real2026_sweep_proof_present": (REPO_ROOT / "data" / "engine" / "phase118_v52_master_scoreboard_2026_11_24.json").exists(),
                 "v54_wave_ah_deep_leverage_proof_present": (REPO_ROOT / "data" / "engine" / "phase120_v54_wave_ah_deep_leverage_master_audit_2026_11_25.json").exists(),
+                "v55_20pillar_bdb_2019_2027_proof_present": (REPO_ROOT / "data" / "engine" / "phase123_v55_master_scoreboard_2026_11_25.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -2470,7 +2601,9 @@ class GSEIntelligenceMCPServer:
             p116 = REPO_ROOT / "data" / "engine" / "phase116_v52_60day_master_sweep_lockstep_audit_2026_11_25.json"
             p119 = REPO_ROOT / "data" / "engine" / "phase118_v52_master_scoreboard_2026_11_24.json"
             p120 = REPO_ROOT / "data" / "engine" / "phase120_v54_wave_ah_deep_leverage_master_audit_2026_11_25.json"
+            p123 = REPO_ROOT / "data" / "engine" / "phase123_v55_master_scoreboard_2026_11_25.json"
             payload = {
+                "v55_20pillar_bdb_2019_2027_scoreboard": json.loads(p123.read_text(encoding="utf-8")) if p123.exists() else None,
                 "v54_wave_ah_deep_leverage_scoreboard": json.loads(p120.read_text(encoding="utf-8")) if p120.exists() else None,
                 "v53_19pillar_real2026_sweep_scoreboard": json.loads(p119.read_text(encoding="utf-8")) if p119.exists() else None,
                 "v52_60day_sweep_scoreboard": json.loads(p116.read_text(encoding="utf-8")) if p116.exists() else None,

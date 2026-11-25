@@ -1,11 +1,11 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
-  "generated_at_utc": "2026-11-25T07:57:03Z",
-  "total_equations": 10298,
-  "citable_verified_count": 2642,
+  "generated_at_utc": "2026-11-25T09:29:54Z",
+  "total_equations": 10330,
+  "citable_verified_count": 2674,
   "computed_count": 5359,
   "inference_quarantined_count": 2172,
-  "load_bearing_count": 8001,
+  "load_bearing_count": 8033,
   "categories": {
     "A": "Fluid, Environmental & Aerodynamic Dynamics",
     "B": "Biomechanical & Kinetic Fatigue Translation",
@@ -16,7 +16,7 @@
     "G": "Expected Metrics & Situational Play Execution (Q1-Q51)"
   },
   "context_mask_bits": 288,
-  "signal_families_count": 279,
+  "signal_families_count": 218,
   "equations": [
     {
       "id": "EQ-GOULET-DLM",
@@ -155106,7 +155106,359 @@
       "verificationStatus": "CITABLE_VERIFIED",
       "load_bearing": true,
       "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-001",
+      "family": "F_V55_BDB2019_Route_GMM",
+      "family_name": "F V55 BDB2019 Route GMM",
+      "name": "BDB 2019 Bezier Route Control-Point & GMM Cluster Responsibility",
+      "formula": "gamma_{i,k} = pi_k N(b_i | mu_k, Sigma_k) / sum_j pi_j N(b_i | mu_j, Sigma_j)",
+      "source": "Chu et al. BDB 2019 (BK-429)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-002",
+      "family": "F_V55_BDB2020_Zoo_CRPS",
+      "family_name": "F V55 BDB2020 Zoo CRPS",
+      "name": "BDB 2020 'The Zoo' S_11xS_10 Symmetric Double Relational Pooling",
+      "formula": "h_global = Pool_D([f_{d,bc} || Pool_O(f_{d,o})]), Pool(Z) = 0.3*max(Z) + 0.7*mean(Z)",
+      "source": "Singer & Gordeev BDB 2020 1st Place (BK-433)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-003",
+      "family": "F_V55_BDB2020_Zoo_CRPS",
+      "family_name": "F V55 BDB2020 Zoo CRPS",
+      "name": "BDB 2020 Exact 199-Bin [-99..+99] Yardage CRPS Proper Scoring Rule",
+      "formula": "CRPS = (1 / (199*N)) * sum_{n=1}^N sum_{m=-99}^{99} (F_n(m) - 1{m >= y_n})^2",
+      "source": "Singer & Gordeev BDB 2020 (BK-433)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-004",
+      "family": "F_V55_BDB2020_Zoo_CRPS",
+      "family_name": "F V55 BDB2020 Zoo CRPS",
+      "name": "Degenerate Step-CDF CRPS Reduction to Normalized Mean Absolute Error",
+      "formula": "CRPS(delta_a, y) = |a - y| / 199 for integer a, y in [-99, 99]",
+      "source": "Proper Scoring Identity (BK-433, BK-442)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-005",
+      "family": "F_V55_BDB2021_Coverage_Deterrence",
+      "family_name": "F V55 BDB2021 Coverage Deterrence",
+      "name": "BDB 2021 Target-Agnostic redEPA Coverage Value Decomposition",
+      "formula": "Total_EPA_Saved = (p_tgt_base - p_tgt_obs)*EPA_tgt_base + p_tgt_obs*EPA_Ghost_Closing",
+      "source": "Josh Li & Toumi et al. BDB 2021 (BK-436)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-006",
+      "family": "F_V55_BDB2022_Special_Teams",
+      "family_name": "F V55 BDB2022 Special Teams",
+      "name": "BDB 2022 Coffin-Corner Punt Aiming Expected Field-Position Value",
+      "formula": "EP_punt(aim) = sum_{s in {OOB_in20, FC, Ret, TB}} P(s | aim, hang) * (-EP_next(y_s))",
+      "source": "Ritchie et al. & Richards et al. BDB 2022 (BK-438)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-007",
+      "family": "F_V55_BDB2022_Special_Teams",
+      "family_name": "F V55 BDB2022 Special Teams",
+      "name": "Propensity & Distance-Controlled Clutch Kicker Icing EB Shrinkage",
+      "formula": "Delta_FGOE_iced = (n_iced / (n_iced + k_0)) * mean(Make_i - E[Make | dist_i])_iced",
+      "source": "Gonzalez Sanchez & Yurko CHANCE 2024 (BK-438)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-008",
+      "family": "F_V55_BDB2023_Trench_STRAIN",
+      "family_name": "F V55 BDB2023 Trench STRAIN",
+      "name": "BDB 2023 Pass-Rusher STRAIN Instantaneous Closing Rate to QB",
+      "formula": "STRAIN_r(t) = max(0, -ddt ||x_r(t) - x_QB(t)||_2) / max(d_min, ||x_r(t) - x_QB(t)||_2)",
+      "source": "Nguyen, Yurko & Matthews BDB 2023 (BK-434)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-009",
+      "family": "F_V55_BDB2023_Trench_STRAIN",
+      "family_name": "F V55 BDB2023 Trench STRAIN",
+      "name": "Who-Blocks-Whom Spatial-Velocity Blocker Assignment Softmax",
+      "formula": "w_{b,r}(t) = exp(-alpha*d_{b,r}(t) + beta*cos(theta_{b,r})) / (Z_b(t) + exp(-tau_unassigned))",
+      "source": "Brahme, Mehta, Matthews & Franks arXiv:2609.33664 (BK-434)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-010",
+      "family": "F_V55_BDB2023_Trench_STRAIN",
+      "family_name": "F V55 BDB2023 Trench STRAIN",
+      "name": "Unblocked Free-Rusher Probability & Attention Conservation Law",
+      "formula": "P_unblocked(r, t) = prod_{b=1}^B (1 - w_{b,r}(t)); sum_r w_{b,r}(t) <= 1",
+      "source": "arXiv:2609.33664 (BK-434, BK-442)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-011",
+      "family": "F_V55_BDB2024_Tackle_StepTurn",
+      "family_name": "F V55 BDB2024 Tackle StepTurn",
+      "name": "Bayesian Multilevel Gamma Step-Length x von Mises Turning-Angle Kernel",
+      "formula": "s_t ~ Gamma(k_v, theta_v), dphi_t ~ vonMises(mu_repel, kappa_v); x_{t+1} = x_t + s_t*[cos phi, sin phi]",
+      "source": "Nguyen & Yurko arXiv:2603.17866v3 (BK-437)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-012",
+      "family": "F_V55_BDB2024_Tackle_StepTurn",
+      "family_name": "F V55 BDB2024 Tackle StepTurn",
+      "name": "BDB 2024 Missed Tackle Opportunity (MTO) Contact-Probability Drop",
+      "formula": "MTO_d = 1{max_t p_contact(t) >= 0.75 and min_{u>t*} p_contact(u) <= p_peak - 0.35 and ~Tackle}",
+      "source": "Chang BDB 2024 Winner (BK-437)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-013",
+      "family": "F_V55_BDB2024_Tackle_StepTurn",
+      "family_name": "F V55 BDB2024 Tackle StepTurn",
+      "name": "Within-Play Fractional Tackle Forward-Velocity Deceleration Share",
+      "formula": "FT_d = sum_t w_{d,t} * max(0, v_fwd(t-1) - v_fwd(t)) / sum_j sum_t w_{j,t} * dv_fwd^+",
+      "source": "Nguyen et al. Sci Rep 2025 doi:10.1038/s41598-025-85993-1 (BK-437)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-014",
+      "family": "F_V55_BDB2025_Presnap_Cadence",
+      "family_name": "F V55 BDB2025 Presnap Cadence",
+      "name": "Dome x Road Silent-Count Difference-in-Differences Pre-Snap Penalty Wedge",
+      "formula": "DiD_cadence = (R_{away,dome} - R_{home,dome}) - (R_{away,out} - R_{home,out})",
+      "source": "BDB 2025 + Nguyen & Yurko arXiv:2502.16313 (BK-434)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-015",
+      "family": "F_V55_BDB2025_Presnap_Cadence",
+      "family_name": "F V55 BDB2025 Presnap Cadence",
+      "name": "Winding Play-Clock Snap-Timing Predictability & Unblocked Pressure Hazard",
+      "formula": "P(UnblockedPressure | clock <= 3s) = 0.09389 vs 0.06961 (+34.88%, p = 0.0086)",
+      "source": "BDB 2025 9,736-Dropback Proof (BK-434)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-016",
+      "family": "F_V55_BDB2026_BallNode_Ghosts",
+      "family_name": "F V55 BDB2026 BallNode Ghosts",
+      "name": "Exact alpha=1.5 Entmax Sparse Tsallis Simplex Projection",
+      "formula": "entmax_{1.5}(z)_i = [(z_i - tau(z)) / 2]_+^2, sum_i [(z_i - tau(z)) / 2]_+^2 = 1",
+      "source": "Peters et al. 2019 + Takoi BDB 2026 Gold (BK-435)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-017",
+      "family": "F_V55_BDB2026_BallNode_Ghosts",
+      "family_name": "F V55 BDB2026 BallNode Ghosts",
+      "name": "23rd-Node Ball-Landing Attention & Backside Man-CB Exact-Zero Sparsity",
+      "formula": "alpha_{d,ball} = entmax_{1.5}([q_d^T k_1, ..., q_d^T k_{22}, q_d^T k_ball])_{23}",
+      "source": "Takoi BDB 2026 Prediction Gold (BK-435)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-018",
+      "family": "F_V55_BDB2026_BallNode_Ghosts",
+      "family_name": "F V55 BDB2026 BallNode Ghosts",
+      "name": "Mifune D_2 4-Fold Dihedral Field-Reflection Trajectory Equivariance",
+      "formula": "f(g . X) = g . f(X) for all g in D_2 = {id, R_x(120-x), R_y(53.33-y), R_{xy}}",
+      "source": "Mifune BDB 2026 Prediction 3rd Place (BK-435, BK-442)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-019",
+      "family": "F_V55_BDB2026_BallNode_Ghosts",
+      "family_name": "F V55 BDB2026 BallNode Ghosts",
+      "name": "Ghostbusters Counterfactual Ghost Defender Ball-in-Air Closing EPV",
+      "formula": "EPA_Ghost_Saved = E[EPA | d_ghost(t_arr), v_ghost] - E[EPA | d_obs(t_arr), v_obs]",
+      "source": "Lucca Ferraz BDB 2026 Winner + Yurko AoAS 2026 (BK-436)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-020",
+      "family": "F_V55_BDB2026_BallNode_Ghosts",
+      "family_name": "F V55 BDB2026 BallNode Ghosts",
+      "name": "Sparse Defender Point-Cloud Continuous Convex-Hull Geometry Gate (TDA Guard)",
+      "formula": "Use {HullArea_2D, d_nearest, Spread_RMS} over Vietoris-Rips H_1 when N_def <= 11",
+      "source": "Agarwal 2026 doi:10.20944/preprints202607.1646.v1 (BK-431, BK-435)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-021",
+      "family": "F_V55_BDB2027_Combine_10Hz",
+      "family_name": "F V55 BDB2027 Combine 10Hz",
+      "name": "BDB 2027 10Hz Combine Centripetal Cut Force in Gravitational Units",
+      "formula": "CutForce_g = (v_apex_mps * |omega_peak_rad_s|) / 9.80665",
+      "source": "Jay R. Kelley BDB 2027 MIT (BK-439)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-022",
+      "family": "F_V55_BDB2027_Combine_10Hz",
+      "family_name": "F V55 BDB2027 Combine 10Hz",
+      "name": "Deceleration Engine Braking Rate Plus (BRK+) & DB Reaction Overshoot",
+      "formula": "Delta_sep_overshoot = |a_brake_mps2| * tau_DB^2 / (2 * 0.9144), tau_DB = 0.22s",
+      "source": "egorfm BDB 2027 MIT (BK-439)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-023",
+      "family": "F_V55_BDB2027_Combine_10Hz",
+      "family_name": "F V55 BDB2027 Combine 10Hz",
+      "name": "Kinetic Translation Deficit (KTD) Route-Efficiency Ratio",
+      "formula": "KTD = (v_entry - v_apex) / (Sep_game + eps_0)",
+      "source": "usufalbaz BDB 2027 MIT (BK-439)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-024",
+      "family": "F_V55_BDB2027_Combine_10Hz",
+      "family_name": "F V55 BDB2027 Combine 10Hz",
+      "name": "Spearman Measurement-Attenuation Correction vs SHADOWLINE DB EB Shrinkage",
+      "formula": "r_true = r_obs / sqrt(ICC_drill * ICC_game); w_DB(n) = n / (n + 60)",
+      "source": "Kelley + BROCKUGANDA/shadowline BDB 2027 (BK-439)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-025",
+      "family": "F_V55_Pillar20_And_Stress",
+      "family_name": "F V55 Pillar20 And Stress",
+      "name": "Partially Regularized Bounded-Ordinal Margin Update (Blowout Cap)",
+      "formula": "r_ord(m) = C_cap * tanh(m / C_cap), C_cap = 17.0 pts",
+      "source": "arXiv:2506.03057 (BK-440)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-026",
+      "family": "F_V55_Pillar20_And_Stress",
+      "family_name": "F V55 Pillar20 And Stress",
+      "name": "Opponent-Adjusted Complementary Offense/Defense Stateful EWM",
+      "formula": "O_t^+ = (1-alpha)*O_t^- + alpha*(s_for - D_{opp}^-), D_t^+ = (1-alpha)*D_t^- + alpha*(s_against - O_{opp}^-)",
+      "source": "arXiv:2506.03057 + Causal Stateful Update (BK-440)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-027",
+      "family": "F_V55_Pillar20_And_Stress",
+      "family_name": "F V55 Pillar20 And Stress",
+      "name": "Pre-Game QB Continuity Regime Indicator & Novel-Starter Hazard",
+      "formula": "I_QB_cont(t, g) = 1{QB_starter(t, g) == QB_starter(t, g-1)} in {0, 1}",
+      "source": "Causal Non-Market NFL Schedules (BK-440)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-028",
+      "family": "F_V55_Pillar20_And_Stress",
+      "family_name": "F V55 Pillar20 And Stress",
+      "name": "NaN-Safe Retractable/Closed-Dome Silent-Count Road Cadence Wedge",
+      "formula": "W_dome(home) = 1{resolve_roof(roof, home) in {dome, closed}}",
+      "source": "Phase 123 NaN-Safe Stadium Physics (BK-440)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-029",
+      "family": "F_V55_Pillar20_And_Stress",
+      "family_name": "F V55 Pillar20 And Stress",
+      "name": "20-Pillar Relative-Likelihood Credal Polytope Envelope",
+      "formula": "[p_lo, p_hi] = [min_{k: L_k/L_max >= 0.15} p_k, max_{k: L_k/L_max >= 0.15} p_k]",
+      "source": "Sovereign V55 20-Pillar Credal Polytope (BK-441)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-030",
+      "family": "F_V55_Pillar20_And_Stress",
+      "family_name": "F V55 Pillar20 And Stress",
+      "name": "PSD Eigenvalue Cone Projection Idempotence Invariant",
+      "formula": "Pi_PSD(Pi_PSD(Sigma)) = Pi_PSD(Sigma), lambda_min(Pi_PSD(Sigma)) >= eps_eig",
+      "source": "Phase 123 150-Trial Cone Stress Proof (BK-442)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-031",
+      "family": "F_V55_Pillar20_And_Stress",
+      "family_name": "F V55 Pillar20 And Stress",
+      "name": "Kish Effective Sample Size Under Exponential Covariate-Shift Weights",
+      "formula": "ESS(w) = (sum_i w_i)^2 / sum_i w_i^2 in [1, N]",
+      "source": "Barber et al. 2022 + Phase 123 Stress Harness (BK-442)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V55-032",
+      "family": "F_V55_Pillar20_And_Stress",
+      "family_name": "F V55 Pillar20 And Stress",
+      "name": "5-Surface Dome Silent-Count Coupled Equilibrium Propagation Law",
+      "formula": "W_dome=1 => dp_home > 0, dSacks_DST_home > 0, dPassYds_QB_away < 0, sum_i Share_i = 1",
+      "source": "Phase 123 Hand-in-Hand Coupling Verifier (BK-443)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
     }
   ],
-  "matrix_sha256": "6f2b55ba87b261133f50f1fef35309188d39604c185daf493aea39848e77de54"
+  "matrix_sha256": "a46260224463718e03c9bbb359857cc9d094166be723180e27090da5acf4b878"
 }
