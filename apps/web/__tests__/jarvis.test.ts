@@ -342,12 +342,15 @@ describe("synthesizeJarvis", () => {
   });
 
   it("classifies ingestion AMBER between the shared warn (120m) and stale (240m) thresholds", () => {
-    // Ingestion now uses the shared Refresh SLA (refresh-sla.ts): warn at
-    // 120m, stale at 240m — replacing the prior 6h/24h. 3h (180m) is in the
-    // warn band → AMBER (would have been GREEN under the old 6h warn).
-    const stale = new Date(NOW.getTime() - 3 * 60 * 60 * 1000);
+    // Ingestion uses the shared Refresh SLA (refresh-sla.ts): warn at 120m,
+    // stale at 240m, classified quiet-window aware. Evaluate at 15:00 CT
+    // (20:00Z), clear of the 02:30-06:30 CT sleep window, so the full 3h
+    // (180m) counts and lands in the warn band -> AMBER.
+    const now = new Date("2026-05-18T20:00:00Z"); // 15:00 CDT
+    const stale = new Date(now.getTime() - 3 * 60 * 60 * 1000);
     const a = synthesizeJarvis(
       baseInput({
+        now,
         ingestion: {
           lastAttemptAt: stale,
           lastSuccessAt: stale,
@@ -357,6 +360,47 @@ describe("synthesizeJarvis", () => {
       })
     );
     expect(a.ingestionStatus).toBe("AMBER");
+  });
+
+  it("does not flag ingestion RED across the declared Neon quiet window when the pipeline is on schedule", () => {
+    // Production shape: last odds-inserting success 01:48 CT (06:48Z),
+    // evaluated 06:45 CT (11:45Z) after the 02:30-06:30 CT sleep window during
+    // which no refresh cron runs by design. Raw age 297m > 240m SLA, but 240m
+    // of it is the quiet window, so the effective age is 57m and the pipeline
+    // is exactly on schedule -> GREEN, not RED.
+    const now = new Date("2026-05-18T11:45:00Z"); // 06:45 CDT
+    const lastSuccess = new Date("2026-05-18T06:48:00Z"); // 01:48 CDT
+    const a = synthesizeJarvis(
+      baseInput({
+        now,
+        ingestion: {
+          lastAttemptAt: lastSuccess,
+          lastSuccessAt: lastSuccess,
+          lastWasSuccess: true,
+          recentFailureCount: 0,
+        },
+      })
+    );
+    expect(a.ingestionStatus).toBe("GREEN");
+  });
+
+  it("still flags ingestion RED for a genuine daytime outage with no quiet-window overlap", () => {
+    // 07:00 CT -> 15:00 CT (480m) is entirely outside the quiet window, so the
+    // SLA applies unchanged and the outage is caught -> RED.
+    const now = new Date("2026-05-18T20:00:00Z"); // 15:00 CDT
+    const lastSuccess = new Date("2026-05-18T12:00:00Z"); // 07:00 CDT
+    const a = synthesizeJarvis(
+      baseInput({
+        now,
+        ingestion: {
+          lastAttemptAt: lastSuccess,
+          lastSuccessAt: lastSuccess,
+          lastWasSuccess: true,
+          recentFailureCount: 0,
+        },
+      })
+    );
+    expect(a.ingestionStatus).toBe("RED");
   });
 
   it("classifies ingestion AMBER when there are >=3 recent failures even with a fresh success", () => {

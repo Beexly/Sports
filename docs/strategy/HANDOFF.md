@@ -3,6 +3,16 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24/2026-11-25 (Hermes takeover cycle -- cockpit Jarvis ingestion health now honours the Neon quiet window)
+
+- **What changed**:
+  - `apps/web/lib/cockpit/jarvis.ts`: `classifyIngestion` now classifies with `classifyRefreshFreshnessQuietWindowAware(...).status` (`stale` -> `RED`, `warn` -> `AMBER`, else `GREEN`) instead of comparing raw age against `REFRESH_STALE_AFTER_MINUTES` / `REFRESH_WARN_AFTER_MINUTES`. This is the fourth raw-age consumer of the shared 240m Refresh SLA (after `/api/health`, traffic-heartbeat and the public picks-surface stale gate). Never-succeeded still returns `UNKNOWN`, `recentFailureCount >= 3` still forces `AMBER`, and a genuine daytime outage with no quiet-window overlap still crosses the same thresholds unchanged.
+  - `apps/web/__tests__/jarvis.test.ts`: re-anchored the warn-band test to evaluate at 15:00 CT (clear of the 02:30-06:30 CT window) so it still exercises the 120m..240m -> AMBER band, and added two tests: the production quiet-window tail (last success 01:48 CT, evaluated 06:45 CT, raw 297m, effective 57m) -> GREEN, and a genuine daytime outage (07:00 CT -> 15:00 CT, 480m, zero overlap) -> RED.
+  - Doc `docs/engine/research/2026-11-24/jarvis-ingestion-quiet-window.md`.
+- **What was proven**: without this, `ingestionStatus` read `RED` for ~72 minutes every night (raw age crosses 240m at ~05:48 CT until the 07:00 CT refresh), which raises a spurious HIGH-urgency `ingestion-red` attention item in `lib/command-center/attention.ts` and shows across the `/cockpit` panels. Now clean. 261/261 consumer tests pass (jarvis 35 + command-center 20 + 18 related jarvis/ask-jarvis/cockpit suites); eslint --max-warnings=0 exit 0; trust-gate OK (4,895 files); em-dash-scan OK; mobile lint-rules 0; dossier-guard PASS; `tsc -p apps/web` unchanged at 92, none in the changed file.
+- **What was NOT done**: this surface is operator-only (behind the `/cockpit` auth wall), so no public number moved and no owner decision is implied. The `statking/king-standard.ts` `computeLiveFeeds` public `/stats` raw-age score remains the one named owner-gated consumer, left as-is.
+- **Next role must**: keep `classifyRefreshFreshnessQuietWindowAware` as the single freshness verdict for every cockpit/ops reads path; do not reintroduce a raw-age fairness verdict there. Named remaining raw-age consumer: `statking` `computeLiveFeeds` (public number, owner decision).
+
 ## 2026-11-24/2026-11-25 (Hermes takeover cycle -- public picks-surface stale gate now honours the Neon quiet window)
 
 - **What changed**:

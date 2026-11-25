@@ -19,10 +19,7 @@
  */
 
 import type { PublicPerformancePolicy } from "@/lib/performance/public-performance-policy";
-import {
-  REFRESH_WARN_AFTER_MINUTES,
-  REFRESH_STALE_AFTER_MINUTES,
-} from "@/lib/data-reliability/refresh-sla";
+import { classifyRefreshFreshnessQuietWindowAware } from "@/lib/data-reliability/refresh-sla";
 
 // ─── Status enums ────────────────────────────────────────────────────────
 
@@ -223,9 +220,16 @@ function classifyIngestion(
 ): JarvisHealth {
   const last = toDate(ingestion.lastSuccessAt);
   if (!last) return "UNKNOWN";
-  const ageMinutes = (now.getTime() - last.getTime()) / (60 * 1000);
-  if (ageMinutes > REFRESH_STALE_AFTER_MINUTES) return "RED";
-  if (ageMinutes > REFRESH_WARN_AFTER_MINUTES) return "AMBER";
+  // Shared Refresh SLA (lib/data-reliability/refresh-sla.ts), classified
+  // quiet-window aware: the declared Neon 02:30-06:30 CT sleep window is not
+  // counted as staleness (no refresh cron runs inside it by design), so a
+  // healthy pipeline does not read RED for ~72 minutes every night
+  // (raw age crosses 240m at ~05:48 CT until the 07:00 CT refresh lands).
+  // Never-succeeded is still UNKNOWN above; a genuine daytime outage — no
+  // quiet-window overlap — still crosses the same thresholds unchanged.
+  const { status } = classifyRefreshFreshnessQuietWindowAware(last, now);
+  if (status === "stale") return "RED";
+  if (status === "warn") return "AMBER";
   if (ingestion.recentFailureCount >= 3) return "AMBER";
   return "GREEN";
 }
