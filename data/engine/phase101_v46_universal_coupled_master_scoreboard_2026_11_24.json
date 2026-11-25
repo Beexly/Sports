@@ -1,0 +1,1306 @@
+{
+  "schema_version": "46.0.0",
+  "generated_at_utc": "2026-11-25T01:32:48.084362+00:00",
+  "engine_version": "GSE_SOVEREIGN_MASTER_ENGINE_V46",
+  "runtime_seconds": 67.87,
+  "oos_games_n": 2913,
+  "oos_seasons_range": "2016-2026_W11",
+  "track1_bookmaker_contamination_pct": 0.0,
+  "bitemporal_raw_truncation_2022_max_diff": 0.0,
+  "oos_brier_progression": {
+    "v38_brier": 0.216889,
+    "v40_brier": 0.216887,
+    "v42_brier": 0.216851,
+    "v44_brier": 0.216847,
+    "v46_brier": 0.216812,
+    "v46_log_loss": 0.6226,
+    "v46_beats_or_ties_v44": true
+  },
+  "credal_15pillar_and_conformal_audit": {
+    "credal_pillars_k": 15,
+    "credal_containment_rate": 1.0,
+    "qrf_cqr_80_empirical_coverage": 0.8102,
+    "abol_aci_80_coverage": 0.8006,
+    "top_5pct_credal_win_accuracy_pct": 91.03,
+    "top_10pct_credal_win_accuracy_pct": 86.25,
+    "cox_calibration_slope": 1.0257,
+    "cox_calibration_intercept": -0.0269
+  },
+  "honest_7layer_validator_v46": {
+    "schema_version": "1.0.0",
+    "generated_utc": "2026-11-25T01:32:44Z",
+    "kernel_id": "BK-273",
+    "layer_1_nflfastr_2024_epa": {
+      "source": "play_by_play_2024.parquet",
+      "n_2024_plays": 49492,
+      "n_completed_passes_checked": 12136,
+      "max_abs_epa_decomp_error": 0.0,
+      "p99_abs_epa_decomp_error": 0.0,
+      "four_decimal_exact_share": 1.0,
+      "ep_bounded_valid": true,
+      "wp_bounded_valid": true
+    },
+    "layer_2_tracking_10hz_hygiene": {
+      "hz": 10,
+      "n_frames_tested": 25,
+      "mean_step_dis_yds": 0.6519,
+      "max_step_dis_yds": 0.6519,
+      "dist_from_los_strictly_monotone": true,
+      "cumulative_dis_corruption_caught": true
+    },
+    "layer_3_ftn_motion_bdb25_overlap": {
+      "ftn_2024_plays": 48031,
+      "bdb_2025_plays": 16124,
+      "ftn_motion_rate": 0.3778,
+      "mean_defenders_in_box_motion": 6.1671,
+      "mean_defenders_in_box_static": 3.6887,
+      "motion_overlap_delta": 0.273333,
+      "static_overlap_delta": 0.01,
+      "motion_exceeds_static_overlap_shift": true
+    },
+    "layer_4_contracts_oos_epa_per_dollar": {
+      "n_oos_signings": 4744,
+      "oos_pearson_r": 0.4209,
+      "oos_p_value": 4.962773048414598e-203,
+      "oos_spearman_rho": 0.3846,
+      "empirical_combine_weights_oos": {
+        "forty": 0.2119,
+        "wt": 0.0882,
+        "vertical": 0.1493,
+        "broad_jump": 0.1825,
+        "cone": 0.1693,
+        "shuttle": 0.0487,
+        "bench": 0.1501
+      }
+    },
+    "layer_5_hansen_mcs": {
+      "kernel_id": "BK-270",
+      "alpha": 0.1,
+      "n_bootstrap": 1000,
+      "block_length": 16.0,
+      "wave_aa_mcs": {
+        "n_games": 2900,
+        "included_models_90pct": [
+          "v2_baseline",
+          "v3_pruned_12",
+          "v3_ridge",
+          "v3_enet",
+          "v3_pmf_browseconf",
+          "v3_master"
+        ],
+        "eliminated_models": [
+          "v3_gbdt"
+        ],
+        "v2_baseline_in_same_mcs_as_v3_master": true,
+        "p_values": {
+          "v3_gbdt": 0.0579,
+          "v2_baseline": 0.2358,
+          "v3_pruned_12": 0.2358,
+          "v3_ridge": 0.2358,
+          "v3_enet": 0.2358,
+          "v3_pmf_browseconf": 0.2358,
+          "v3_master": 0.2358
+        },
+        "mean_loss": {
+          "v2_baseline": 0.218529,
+          "v3_pruned_12": 0.21858,
+          "v3_ridge": 0.218186,
+          "v3_enet": 0.218135,
+          "v3_pmf_browseconf": 0.218612,
+          "v3_gbdt": 0.219696,
+          "v3_master": 0.21813
+        }
+      },
+      "sovereign_ladder_mcs": {
+        "n_games": 2913,
+        "included_models_90pct": [
+          "V21_Base",
+          "V25_Parsim",
+          "V27_Total",
+          "V30_Tracking",
+          "V33_AlphaXiv",
+          "V35_Credal",
+          "V36_MCP",
+          "Wave_AA_OOS",
+          "V38_GrandUnif",
+          "V40_GoogleRes",
+          "V42_RefMath_QRF",
+          "p_v46"
+        ],
+        "eliminated_models": [],
+        "wave_aa_eliminated_against_sovereign_v38_plus": false,
+        "p_values": {
+          "V21_Base": 0.3906,
+          "V25_Parsim": 0.3906,
+          "V27_Total": 0.3906,
+          "V30_Tracking": 0.3906,
+          "V33_AlphaXiv": 0.3906,
+          "V35_Credal": 0.3906,
+          "V36_MCP": 0.3906,
+          "Wave_AA_OOS": 0.3906,
+          "V38_GrandUnif": 0.3906,
+          "V40_GoogleRes": 0.3906,
+          "V42_RefMath_QRF": 0.3906,
+          "p_v46": 0.3906
+        },
+        "mean_loss": {
+          "V21_Base": 0.217503,
+          "V25_Parsim": 0.217299,
+          "V27_Total": 0.21758,
+          "V30_Tracking": 0.217306,
+          "V33_AlphaXiv": 0.216992,
+          "V35_Credal": 0.217231,
+          "V36_MCP": 0.217216,
+          "Wave_AA_OOS": 0.218029,
+          "V38_GrandUnif": 0.216889,
+          "V40_GoogleRes": 0.216887,
+          "V42_RefMath_QRF": 0.216851,
+          "p_v46": 0.216812
+        }
+      }
+    },
+    "layer_6_calibration_and_discrete_pit": {
+      "n_oos_games": 2913,
+      "brier_score": 0.216812,
+      "ece_10bin": 0.02852,
+      "probast_calibration_slope": 1.0257,
+      "probast_calibration_in_the_large": -0.02206,
+      "reliability_bins": [
+        {
+          "bin": 0,
+          "count": 1,
+          "mean_pred": 0.0974,
+          "empirical_win_rate": 1.0
+        },
+        {
+          "bin": 1,
+          "count": 51,
+          "mean_pred": 0.1687,
+          "empirical_win_rate": 0.2549
+        },
+        {
+          "bin": 2,
+          "count": 181,
+          "mean_pred": 0.256,
+          "empirical_win_rate": 0.2983
+        },
+        {
+          "bin": 3,
+          "count": 358,
+          "mean_pred": 0.3552,
+          "empirical_win_rate": 0.338
+        },
+        {
+          "bin": 4,
+          "count": 522,
+          "mean_pred": 0.4511,
+          "empirical_win_rate": 0.4042
+        },
+        {
+          "bin": 5,
+          "count": 606,
+          "mean_pred": 0.549,
+          "empirical_win_rate": 0.5396
+        },
+        {
+          "bin": 6,
+          "count": 551,
+          "mean_pred": 0.6495,
+          "empirical_win_rate": 0.6715
+        },
+        {
+          "bin": 7,
+          "count": 424,
+          "mean_pred": 0.7457,
+          "empirical_win_rate": 0.717
+        },
+        {
+          "bin": 8,
+          "count": 195,
+          "mean_pred": 0.8431,
+          "empirical_win_rate": 0.8821
+        },
+        {
+          "bin": 9,
+          "count": 24,
+          "mean_pred": 0.923,
+          "empirical_win_rate": 1.0
+        }
+      ],
+      "pit_unweighted_student_t": {
+        "use_key_number_weights": false,
+        "n_games": 2913,
+        "bin_counts_10": [
+          213,
+          299,
+          295,
+          339,
+          339,
+          347,
+          316,
+          273,
+          246,
+          246
+        ],
+        "bin_proportions_10": [
+          0.0731,
+          0.1026,
+          0.1013,
+          0.1164,
+          0.1164,
+          0.1191,
+          0.1085,
+          0.0937,
+          0.0844,
+          0.0844
+        ],
+        "pit_mean": 0.4969,
+        "pit_std": 0.2686,
+        "uniform_chi2_stat": 64.9025,
+        "uniform_chi2_p_value": 0.0,
+        "ks_stat": 0.0375,
+        "ks_p_value": 0.0005
+      },
+      "pit_key_number_weighted_student_t": {
+        "use_key_number_weights": true,
+        "n_games": 2913,
+        "bin_counts_10": [
+          242,
+          284,
+          287,
+          333,
+          321,
+          337,
+          315,
+          270,
+          250,
+          274
+        ],
+        "bin_proportions_10": [
+          0.0831,
+          0.0975,
+          0.0985,
+          0.1143,
+          0.1102,
+          0.1157,
+          0.1081,
+          0.0927,
+          0.0858,
+          0.0941
+        ],
+        "pit_mean": 0.4994,
+        "pit_std": 0.2749,
+        "uniform_chi2_stat": 35.1256,
+        "uniform_chi2_p_value": 0.0001,
+        "ks_stat": 0.0292,
+        "ks_p_value": 0.0137
+      },
+      "key_weights_improve_pit_chi2": true
+    },
+    "layer_7_conformal_per_season_and_32teams": {
+      "nominal_coverage": 0.8,
+      "overall_coverage_80": 0.8102,
+      "n_seasons_audited": 11,
+      "n_teams_audited": 32,
+      "min_season_coverage": 0.7535,
+      "max_season_coverage": 0.8694,
+      "min_team_coverage": 0.7363,
+      "max_team_coverage": 0.8967,
+      "std_team_coverage": 0.0331,
+      "per_season_coverage": {
+        "2016": {
+          "n_games": 265,
+          "empirical_coverage_80": 0.8189,
+          "mean_width_pts": 32.69
+        },
+        "2017": {
+          "n_games": 267,
+          "empirical_coverage_80": 0.8052,
+          "mean_width_pts": 35.23
+        },
+        "2018": {
+          "n_games": 265,
+          "empirical_coverage_80": 0.8377,
+          "mean_width_pts": 35.84
+        },
+        "2019": {
+          "n_games": 266,
+          "empirical_coverage_80": 0.7707,
+          "mean_width_pts": 32.84
+        },
+        "2020": {
+          "n_games": 268,
+          "empirical_coverage_80": 0.8694,
+          "mean_width_pts": 39.04
+        },
+        "2021": {
+          "n_games": 284,
+          "empirical_coverage_80": 0.7535,
+          "mean_width_pts": 33.03
+        },
+        "2022": {
+          "n_games": 282,
+          "empirical_coverage_80": 0.8511,
+          "mean_width_pts": 36.08
+        },
+        "2023": {
+          "n_games": 285,
+          "empirical_coverage_80": 0.7789,
+          "mean_width_pts": 33.39
+        },
+        "2024": {
+          "n_games": 285,
+          "empirical_coverage_80": 0.8105,
+          "mean_width_pts": 32.67
+        },
+        "2025": {
+          "n_games": 284,
+          "empirical_coverage_80": 0.831,
+          "mean_width_pts": 35.04
+        },
+        "2026": {
+          "n_games": 162,
+          "empirical_coverage_80": 0.7716,
+          "mean_width_pts": 33.33
+        }
+      },
+      "per_team_coverage": {
+        "ARI": {
+          "n_appearances": 175,
+          "empirical_coverage_80": 0.7657,
+          "mean_width_pts": 34.73
+        },
+        "ATL": {
+          "n_appearances": 180,
+          "empirical_coverage_80": 0.8167,
+          "mean_width_pts": 34.75
+        },
+        "BAL": {
+          "n_appearances": 185,
+          "empirical_coverage_80": 0.7946,
+          "mean_width_pts": 34.6
+        },
+        "BUF": {
+          "n_appearances": 190,
+          "empirical_coverage_80": 0.7632,
+          "mean_width_pts": 34.4
+        },
+        "CAR": {
+          "n_appearances": 177,
+          "empirical_coverage_80": 0.7853,
+          "mean_width_pts": 34.03
+        },
+        "CHI": {
+          "n_appearances": 179,
+          "empirical_coverage_80": 0.8212,
+          "mean_width_pts": 34.11
+        },
+        "CIN": {
+          "n_appearances": 179,
+          "empirical_coverage_80": 0.7877,
+          "mean_width_pts": 33.92
+        },
+        "CLE": {
+          "n_appearances": 177,
+          "empirical_coverage_80": 0.8192,
+          "mean_width_pts": 34.55
+        },
+        "DAL": {
+          "n_appearances": 182,
+          "empirical_coverage_80": 0.7363,
+          "mean_width_pts": 34.77
+        },
+        "DEN": {
+          "n_appearances": 178,
+          "empirical_coverage_80": 0.8034,
+          "mean_width_pts": 34.5
+        },
+        "DET": {
+          "n_appearances": 178,
+          "empirical_coverage_80": 0.8315,
+          "mean_width_pts": 34.67
+        },
+        "GB": {
+          "n_appearances": 185,
+          "empirical_coverage_80": 0.827,
+          "mean_width_pts": 34.34
+        },
+        "HOU": {
+          "n_appearances": 185,
+          "empirical_coverage_80": 0.8054,
+          "mean_width_pts": 34.66
+        },
+        "IND": {
+          "n_appearances": 178,
+          "empirical_coverage_80": 0.809,
+          "mean_width_pts": 34.24
+        },
+        "JAX": {
+          "n_appearances": 181,
+          "empirical_coverage_80": 0.779,
+          "mean_width_pts": 34.73
+        },
+        "KC": {
+          "n_appearances": 198,
+          "empirical_coverage_80": 0.8788,
+          "mean_width_pts": 34.31
+        },
+        "LAC": {
+          "n_appearances": 180,
+          "empirical_coverage_80": 0.8278,
+          "mean_width_pts": 34.23
+        },
+        "LAR": {
+          "n_appearances": 191,
+          "empirical_coverage_80": 0.7958,
+          "mean_width_pts": 34.71
+        },
+        "LV": {
+          "n_appearances": 178,
+          "empirical_coverage_80": 0.8202,
+          "mean_width_pts": 34.67
+        },
+        "MIA": {
+          "n_appearances": 178,
+          "empirical_coverage_80": 0.8146,
+          "mean_width_pts": 34.74
+        },
+        "MIN": {
+          "n_appearances": 180,
+          "empirical_coverage_80": 0.8222,
+          "mean_width_pts": 34.21
+        },
+        "NE": {
+          "n_appearances": 190,
+          "empirical_coverage_80": 0.7684,
+          "mean_width_pts": 34.14
+        },
+        "NO": {
+          "n_appearances": 182,
+          "empirical_coverage_80": 0.8132,
+          "mean_width_pts": 34.42
+        },
+        "NYG": {
+          "n_appearances": 176,
+          "empirical_coverage_80": 0.8636,
+          "mean_width_pts": 34.52
+        },
+        "NYJ": {
+          "n_appearances": 176,
+          "empirical_coverage_80": 0.7898,
+          "mean_width_pts": 34.8
+        },
+        "PHI": {
+          "n_appearances": 190,
+          "empirical_coverage_80": 0.8158,
+          "mean_width_pts": 34.68
+        },
+        "PIT": {
+          "n_appearances": 182,
+          "empirical_coverage_80": 0.8571,
+          "mean_width_pts": 33.74
+        },
+        "SEA": {
+          "n_appearances": 184,
+          "empirical_coverage_80": 0.8967,
+          "mean_width_pts": 34.95
+        },
+        "SF": {
+          "n_appearances": 189,
+          "empirical_coverage_80": 0.8095,
+          "mean_width_pts": 34.91
+        },
+        "TB": {
+          "n_appearances": 185,
+          "empirical_coverage_80": 0.8216,
+          "mean_width_pts": 34.42
+        },
+        "TEN": {
+          "n_appearances": 182,
+          "empirical_coverage_80": 0.7692,
+          "mean_width_pts": 34.98
+        },
+        "WAS": {
+          "n_appearances": 176,
+          "empirical_coverage_80": 0.8125,
+          "mean_width_pts": 34.59
+        }
+      }
+    },
+    "section_8_2_giacomini_white_cpa": {
+      "kernel_id": "BK-271",
+      "n_obs": 2913,
+      "n_instruments_q": 3,
+      "hac_lags": 16,
+      "gw_wald_chi2_stat": 4.8402,
+      "p_value": 0.183877,
+      "unconditional_brier_gain": 0.000691,
+      "high_conviction_state_brier_gain": 0.000271,
+      "low_conviction_state_brier_gain": 0.00148,
+      "rejects_equal_conditional_ability_at_0_05": false
+    },
+    "section_8_3_white_rc_and_hansen_spa": {
+      "kernel_id": "BK-272",
+      "n_obs": 2913,
+      "n_searched_candidates_K": 12,
+      "best_candidate": "p_v46",
+      "best_candidate_brier_gain": 0.000691,
+      "white_rc_stat": 0.0373,
+      "white_reality_check_p_value": 0.29371,
+      "hansen_spa_stat": 1.9243,
+      "hansen_spa_p_value": 0.14885,
+      "survives_data_snooping_at_0_05": false
+    }
+  },
+  "phase97_deep_nflverse_summary": {
+    "generated_at_utc": "2026-11-25T01:31:04.670400+00:00",
+    "phase": "Phase 97 (BK-291..BK-295)",
+    "games_covered": 7548,
+    "feature_columns": [
+      "tsik_diff",
+      "cref4_total_eb",
+      "cref4_margin_eb",
+      "ssfi_diff",
+      "rookie_cfb_draft_diff"
+    ],
+    "bitemporal_raw_truncation_2022_max_diff": 0.0,
+    "feature_stds_2016_2026": {
+      "tsik_diff": 4.66129,
+      "cref4_total_eb": 1.184608,
+      "cref4_margin_eb": 1.189066,
+      "ssfi_diff": 2.93548,
+      "rookie_cfb_draft_diff": 0.645548
+    },
+    "bk292_cref4_audit": {
+      "kernel_id": "BK-292",
+      "cycle30_sunday_join_bug_fixed": true,
+      "phantom_empty_crew_excluded": true,
+      "officials_old_game_id_join_rate": 0.998728,
+      "pbp_plays_audited": 53173,
+      "qualifying_crews_900plus_plays": 17,
+      "league_rates_per_100_plays": {
+        "offensive_holding": 1.5553,
+        "dpi_and_def_holding": 1.3052,
+        "roughing_the_passer": 0.2407,
+        "presnap_procedural": 2.8003
+      },
+      "chi2_homogeneity_p_values": {
+        "offensive_holding_p": 0.018007,
+        "presnap_procedural_p": 0.238094
+      },
+      "top_dpi_crews_eb": [
+        {
+          "crew": "carl cheffers",
+          "plays": 2964,
+          "dpi_per100_eb": 1.678761000848025
+        },
+        {
+          "crew": "brad rogers",
+          "plays": 3035,
+          "dpi_per100_eb": 1.6184605796485174
+        },
+        {
+          "crew": "clete blakeman",
+          "plays": 3268,
+          "dpi_per100_eb": 1.5985274578651398
+        }
+      ],
+      "top_off_hold_crews_eb": [
+        {
+          "crew": "clay martin",
+          "plays": 3208,
+          "oh_per100_eb": 2.1095536695109844
+        },
+        {
+          "crew": "alex kemp",
+          "plays": 3000,
+          "oh_per100_eb": 1.92588343708273
+        },
+        {
+          "crew": "scott novak",
+          "plays": 3010,
+          "oh_per100_eb": 1.782044424791642
+        }
+      ]
+    },
+    "bk295_coaching_ftn_ngs_enrichment": {
+      "kernel_id": "BK-295",
+      "team_week_rows": 2586,
+      "ftn_nonnull_rows": 2578,
+      "ngs_ttt_nonnull_rows": 2547,
+      "mean_motion_rate": 0.3927,
+      "mean_play_action_rate": 0.1096,
+      "mean_rpo_rate": 0.0401,
+      "mean_ttt_seconds": 2.8221
+    }
+  },
+  "phase98_5surface_and_nflfarm36_summary": {
+    "nflfarm_cycles_audited": 36,
+    "cleanroom_equations": 21,
+    "all_5surface_laws_verified": true,
+    "chi_det_w12_showcase": {
+      "kernel_id": "BK-299",
+      "matchup": "CHI @ DET (2026 Week 12, Ford Field Dome)",
+      "headline_catalyst": "Amon-Ra St. Brown (00-0036963) vs Departed OC Ben Johnson (Tier 4 RGI + Cycle 12 Nickel Slot Match)",
+      "surface_1_props": {
+        "arsb_baseline_yards": 83.89,
+        "arsb_v43_rgi_yards": 112.44,
+        "arsb_v46_5surface_coupled_yards": 118.63,
+        "arsb_posterior_target_share": 0.3513,
+        "jamo_wr2_cannibalized_share": 0.1769,
+        "goff_coupled_target_hhi": 0.229,
+        "goff_rush_kneeldown_deduction_yds": -1.46,
+        "arsb_cqr_80_interval_yds": [
+          77.0,
+          147.9
+        ]
+      },
+      "surface_2_game": {
+        "det_win_prob": 0.6814,
+        "expected_margin_det": 7.39,
+        "expected_total": 48.46,
+        "dan_campbell_4th_go_boost": 0.0275,
+        "explosive_pass_rate": 0.1785
+      },
+      "surface_3_live_in_game": {
+        "q1_sticky_arsb_first_read_prior": 0.3927
+      },
+      "surface_4_sgp_copula": {
+        "corr_goff_pass_yds_x_arsb_rec_yds": 0.3927,
+        "corr_arsb_over_x_jamo_over_cannibalized": -0.2582,
+        "sgp_structural_rule": "PAIR Goff Pass Over + ARSB Rec Over (complementary) OR ARSB Over + Secondary WR Under; NEVER pair ARSB Over + WR2 Over when RGI concentrates target HHI."
+      },
+      "surface_5_dk_200pt_dfs": {
+        "arsb_dk_p90_ceiling_pts": 36.92,
+        "arsb_gpp_leverage_vs_public_qre_chalk": 0.048,
+        "dfs_note": "Public vocal narrative raises ARSB chalk ownership; pair Goff+ARSB with contrarian CHI bring-back rather than double-tapping DET WR2."
+      }
+    }
+  },
+  "phase99_closing_line_and_track2_summary": {
+    "brier_closing_goto_devig": 0.210454,
+    "brier_track2_closing_plus_orth_layer2": 0.210486,
+    "mcs_90_superior_set": [
+      "Track2_Closing_Plus_Orth_Layer2",
+      "Closing_Goto_Devig",
+      "Closing_Shin_Devig",
+      "Closing_Power_Devig"
+    ],
+    "cycle15_spearman_prob_vs_div": [
+      0.1983,
+      -0.0364
+    ]
+  },
+  "phase100_universal_260_metrics_summary": {
+    "phase": "Phase 100 (BK-305..BK-308)",
+    "total_metrics_registered_and_verified": 260,
+    "counts_by_sport": {
+      "NFL": 75,
+      "NBA": 42,
+      "MLB": 42,
+      "NHL": 32,
+      "SOCCER": 30,
+      "CFB": 12,
+      "CBB": 12,
+      "GSE_PROPRIETARY": 15
+    },
+    "zero_unverified_or_nan_metrics": true,
+    "scale_and_sign_invariants_verified": true,
+    "sample_evaluations": {
+      "NFL_WOPR": 0.745,
+      "NFL_CPOE": 7.0,
+      "NFL_TOTAL_QBR": 58.661758,
+      "NFL_PASSER_RTG": 98.583333,
+      "NFL_KNEEL_DEDUCT": -1.333,
+      "NBA_TS": 0.637755,
+      "NBA_USG_PCT": 30.374332,
+      "NBA_B2B_ALTITUDE_TAX": -2.15,
+      "MLB_WOBA": 0.378814,
+      "MLB_WRC_PLUS": 112.0,
+      "MLB_ERA_MINUS": 84.590983,
+      "NHL_PDO": 1.003,
+      "SOC_DIXON_COLES_RHO": 0.074629,
+      "SOC_SKELLAM_DIFF": 0.230102,
+      "SOC_CONGESTION_TAX": -0.18,
+      "CBB_BARTHAG_TRANK": 0.910681
+    }
+  },
+  "week12_2026_v46_official_card": [
+    {
+      "game_id": "2026_12_ATL_MIN",
+      "matchup": "ATL @ MIN",
+      "is_dome": 1,
+      "lean_winner": "MIN",
+      "v46_home_win_prob": 0.661,
+      "credal_lower": 0.603,
+      "credal_upper": 0.7182,
+      "credal_decision": "HOME_CREDAL_VERIFIED",
+      "v46_fair_home_margin": 5.64,
+      "qrf_cqr_80_interval": [
+        -14.5,
+        21.5
+      ],
+      "v46_total_proj": 44.97,
+      "conviction_xx_100": 65,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": -0.949,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": 4.9433,
+      "rookie_cfb_draft_diff": 0.5889,
+      "coupled_5surface": {
+        "wr1_target_share": 0.2924,
+        "qb_target_hhi": 0.2111,
+        "qb_rush_kneel_deduction_yds": -1.35,
+        "sgp_corr_qb_wr1": 0.3829,
+        "sgp_corr_wr1_wr2": -0.104,
+        "dfs_gpp_leverage_edge": 0.0714,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.03
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 0.9475,
+        "away_playoff_prob": 0.035
+      }
+    },
+    {
+      "game_id": "2026_12_BAL_HOU",
+      "matchup": "BAL @ HOU",
+      "is_dome": 0,
+      "lean_winner": "HOU",
+      "v46_home_win_prob": 0.6919,
+      "credal_lower": 0.6555,
+      "credal_upper": 0.7248,
+      "credal_decision": "HOME_CREDAL_VERIFIED",
+      "v46_fair_home_margin": 6.63,
+      "qrf_cqr_80_interval": [
+        -14.5,
+        20.0
+      ],
+      "v46_total_proj": 43.89,
+      "conviction_xx_100": 68,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": 6.8566,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": 3.9992,
+      "rookie_cfb_draft_diff": -0.0379,
+      "coupled_5surface": {
+        "wr1_target_share": 0.2924,
+        "qb_target_hhi": 0.2111,
+        "qb_rush_kneel_deduction_yds": -1.65,
+        "sgp_corr_qb_wr1": 0.3829,
+        "sgp_corr_wr1_wr2": -0.104,
+        "dfs_gpp_leverage_edge": 0.0733,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.0257
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 0.1475,
+        "away_playoff_prob": 0.0325
+      }
+    },
+    {
+      "game_id": "2026_12_CAR_TB",
+      "matchup": "CAR @ TB",
+      "is_dome": 0,
+      "lean_winner": "TB",
+      "v46_home_win_prob": 0.6159,
+      "credal_lower": 0.5652,
+      "credal_upper": 0.6601,
+      "credal_decision": "HOME_CREDAL_VERIFIED",
+      "v46_fair_home_margin": 3.96,
+      "qrf_cqr_80_interval": [
+        -15.0,
+        22.0
+      ],
+      "v46_total_proj": 43.98,
+      "conviction_xx_100": 61,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": -5.2344,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": -5.0,
+      "rookie_cfb_draft_diff": 0.018,
+      "coupled_5surface": {
+        "wr1_target_share": 0.2924,
+        "qb_target_hhi": 0.2111,
+        "qb_rush_kneel_deduction_yds": -1.09,
+        "sgp_corr_qb_wr1": 0.3829,
+        "sgp_corr_wr1_wr2": -0.104,
+        "dfs_gpp_leverage_edge": 0.0737,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.0308
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 0.505,
+        "away_playoff_prob": 0.3775
+      }
+    },
+    {
+      "game_id": "2026_12_CHI_DET",
+      "matchup": "CHI @ DET",
+      "is_dome": 1,
+      "lean_winner": "DET",
+      "v46_home_win_prob": 0.5374,
+      "credal_lower": 0.5174,
+      "credal_upper": 0.5563,
+      "credal_decision": "PASS_CREDAL_AMBIGUITY",
+      "v46_fair_home_margin": 1.5,
+      "qrf_cqr_80_interval": [
+        -8.5,
+        19.5
+      ],
+      "v46_total_proj": 45.08,
+      "conviction_xx_100": 54,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": 1.5618,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": -5.0,
+      "rookie_cfb_draft_diff": -0.5127,
+      "coupled_5surface": {
+        "wr1_target_share": 0.3513,
+        "qb_target_hhi": 0.229,
+        "qb_rush_kneel_deduction_yds": -1.24,
+        "sgp_corr_qb_wr1": 0.3927,
+        "sgp_corr_wr1_wr2": -0.2582,
+        "dfs_gpp_leverage_edge": 0.0477,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.0378
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 0.9,
+        "away_playoff_prob": 0.89
+      }
+    },
+    {
+      "game_id": "2026_12_DEN_PIT",
+      "matchup": "DEN @ PIT",
+      "is_dome": 0,
+      "lean_winner": "DEN",
+      "v46_home_win_prob": 0.4979,
+      "credal_lower": 0.4228,
+      "credal_upper": 0.5328,
+      "credal_decision": "PASS_CREDAL_AMBIGUITY",
+      "v46_fair_home_margin": -0.07,
+      "qrf_cqr_80_interval": [
+        -14.5,
+        15.0
+      ],
+      "v46_total_proj": 44.02,
+      "conviction_xx_100": 50,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": -1.5772,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": -4.5608,
+      "rookie_cfb_draft_diff": 0.7338,
+      "coupled_5surface": {
+        "wr1_target_share": 0.2924,
+        "qb_target_hhi": 0.2111,
+        "qb_rush_kneel_deduction_yds": -1.01,
+        "sgp_corr_qb_wr1": 0.3829,
+        "sgp_corr_wr1_wr2": -0.104,
+        "dfs_gpp_leverage_edge": 0.0737,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.0381
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 0.85,
+        "away_playoff_prob": 0.98
+      }
+    },
+    {
+      "game_id": "2026_12_GB_LA",
+      "matchup": "GB @ LAR",
+      "is_dome": 1,
+      "lean_winner": "LAR",
+      "v46_home_win_prob": 0.636,
+      "credal_lower": 0.606,
+      "credal_upper": 0.6561,
+      "credal_decision": "HOME_CREDAL_VERIFIED",
+      "v46_fair_home_margin": 4.8,
+      "qrf_cqr_80_interval": [
+        -15.5,
+        19.0
+      ],
+      "v46_total_proj": 45.02,
+      "conviction_xx_100": 63,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": -1.1785,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": 0.0,
+      "rookie_cfb_draft_diff": -0.7294,
+      "coupled_5surface": {
+        "wr1_target_share": 0.2924,
+        "qb_target_hhi": 0.2111,
+        "qb_rush_kneel_deduction_yds": -1.29,
+        "sgp_corr_qb_wr1": 0.3829,
+        "sgp_corr_wr1_wr2": -0.104,
+        "dfs_gpp_leverage_edge": 0.0714,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.0301
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 0.4525,
+        "away_playoff_prob": 0.3125
+      }
+    },
+    {
+      "game_id": "2026_12_KC_BUF",
+      "matchup": "KC @ BUF",
+      "is_dome": 0,
+      "lean_winner": "BUF",
+      "v46_home_win_prob": 0.5737,
+      "credal_lower": 0.547,
+      "credal_upper": 0.6174,
+      "credal_decision": "HOME_CREDAL_VERIFIED",
+      "v46_fair_home_margin": 2.66,
+      "qrf_cqr_80_interval": [
+        -7.0,
+        28.5
+      ],
+      "v46_total_proj": 44.01,
+      "conviction_xx_100": 57,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": -5.7877,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": -5.0,
+      "rookie_cfb_draft_diff": -0.1341,
+      "coupled_5surface": {
+        "wr1_target_share": 0.2924,
+        "qb_target_hhi": 0.2111,
+        "qb_rush_kneel_deduction_yds": -1.0,
+        "sgp_corr_qb_wr1": 0.3829,
+        "sgp_corr_wr1_wr2": -0.104,
+        "dfs_gpp_leverage_edge": 0.0737,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.0361
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 1.0,
+        "away_playoff_prob": 0.99
+      }
+    },
+    {
+      "game_id": "2026_12_LV_CLE",
+      "matchup": "LV @ CLE",
+      "is_dome": 0,
+      "lean_winner": "CLE",
+      "v46_home_win_prob": 0.6108,
+      "credal_lower": 0.5512,
+      "credal_upper": 0.657,
+      "credal_decision": "HOME_CREDAL_VERIFIED",
+      "v46_fair_home_margin": 3.83,
+      "qrf_cqr_80_interval": [
+        -15.5,
+        22.5
+      ],
+      "v46_total_proj": 43.98,
+      "conviction_xx_100": 60,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": 7.9705,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": 3.1271,
+      "rookie_cfb_draft_diff": 1.1541,
+      "coupled_5surface": {
+        "wr1_target_share": 0.2924,
+        "qb_target_hhi": 0.2111,
+        "qb_rush_kneel_deduction_yds": -1.57,
+        "sgp_corr_qb_wr1": 0.3829,
+        "sgp_corr_wr1_wr2": -0.104,
+        "dfs_gpp_leverage_edge": 0.0737,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.0294
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 0.54,
+        "away_playoff_prob": 0.0925
+      }
+    },
+    {
+      "game_id": "2026_12_NE_LAC",
+      "matchup": "NE @ LAC",
+      "is_dome": 1,
+      "lean_winner": "NE",
+      "v46_home_win_prob": 0.4202,
+      "credal_lower": 0.3354,
+      "credal_upper": 0.4632,
+      "credal_decision": "PASS_CREDAL_AMBIGUITY",
+      "v46_fair_home_margin": -2.4,
+      "qrf_cqr_80_interval": [
+        -24.5,
+        9.0
+      ],
+      "v46_total_proj": 45.04,
+      "conviction_xx_100": 58,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": 7.5263,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": -0.2564,
+      "rookie_cfb_draft_diff": -0.1289,
+      "coupled_5surface": {
+        "wr1_target_share": 0.2924,
+        "qb_target_hhi": 0.2111,
+        "qb_rush_kneel_deduction_yds": -1.24,
+        "sgp_corr_qb_wr1": 0.3829,
+        "sgp_corr_wr1_wr2": -0.104,
+        "dfs_gpp_leverage_edge": 0.0714,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.0379
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 0.0,
+        "away_playoff_prob": 0.3625
+      }
+    },
+    {
+      "game_id": "2026_12_NO_CIN",
+      "matchup": "NO @ CIN",
+      "is_dome": 0,
+      "lean_winner": "CIN",
+      "v46_home_win_prob": 0.6869,
+      "credal_lower": 0.6544,
+      "credal_upper": 0.7476,
+      "credal_decision": "HOME_CREDAL_VERIFIED",
+      "v46_fair_home_margin": 6.6,
+      "qrf_cqr_80_interval": [
+        -14.0,
+        23.5
+      ],
+      "v46_total_proj": 43.88,
+      "conviction_xx_100": 68,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": 6.9306,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": 2.6384,
+      "rookie_cfb_draft_diff": -0.6066,
+      "coupled_5surface": {
+        "wr1_target_share": 0.2924,
+        "qb_target_hhi": 0.2111,
+        "qb_rush_kneel_deduction_yds": -1.65,
+        "sgp_corr_qb_wr1": 0.3829,
+        "sgp_corr_wr1_wr2": -0.104,
+        "dfs_gpp_leverage_edge": 0.0737,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.0258
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 0.995,
+        "away_playoff_prob": 0.09
+      }
+    },
+    {
+      "game_id": "2026_12_NYG_IND",
+      "matchup": "NYG @ IND",
+      "is_dome": 0,
+      "lean_winner": "NYG",
+      "v46_home_win_prob": 0.4315,
+      "credal_lower": 0.3895,
+      "credal_upper": 0.4706,
+      "credal_decision": "PASS_CREDAL_AMBIGUITY",
+      "v46_fair_home_margin": -2.09,
+      "qrf_cqr_80_interval": [
+        -18.0,
+        11.0
+      ],
+      "v46_total_proj": 44.01,
+      "conviction_xx_100": 56,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": -3.599,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": -0.2279,
+      "rookie_cfb_draft_diff": -1.1557,
+      "coupled_5surface": {
+        "wr1_target_share": 0.2924,
+        "qb_target_hhi": 0.2111,
+        "qb_rush_kneel_deduction_yds": -0.82,
+        "sgp_corr_qb_wr1": 0.3829,
+        "sgp_corr_wr1_wr2": -0.104,
+        "dfs_gpp_leverage_edge": 0.0733,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.0375
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 0.0075,
+        "away_playoff_prob": 0.73
+      }
+    },
+    {
+      "game_id": "2026_12_NYJ_MIA",
+      "matchup": "NYJ @ MIA",
+      "is_dome": 0,
+      "lean_winner": "MIA",
+      "v46_home_win_prob": 0.5696,
+      "credal_lower": 0.534,
+      "credal_upper": 0.5964,
+      "credal_decision": "PASS_CREDAL_AMBIGUITY",
+      "v46_fair_home_margin": 2.42,
+      "qrf_cqr_80_interval": [
+        -15.5,
+        21.0
+      ],
+      "v46_total_proj": 44.03,
+      "conviction_xx_100": 57,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": 1.1263,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": 0.0,
+      "rookie_cfb_draft_diff": 0.1133,
+      "coupled_5surface": {
+        "wr1_target_share": 0.2924,
+        "qb_target_hhi": 0.2111,
+        "qb_rush_kneel_deduction_yds": -1.26,
+        "sgp_corr_qb_wr1": 0.3829,
+        "sgp_corr_wr1_wr2": -0.104,
+        "dfs_gpp_leverage_edge": 0.0737,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.0363
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 0.0,
+        "away_playoff_prob": 0.0025
+      }
+    },
+    {
+      "game_id": "2026_12_PHI_DAL",
+      "matchup": "PHI @ DAL",
+      "is_dome": 0,
+      "lean_winner": "DAL",
+      "v46_home_win_prob": 0.6193,
+      "credal_lower": 0.5646,
+      "credal_upper": 0.677,
+      "credal_decision": "HOME_CREDAL_VERIFIED",
+      "v46_fair_home_margin": 4.18,
+      "qrf_cqr_80_interval": [
+        -12.0,
+        24.0
+      ],
+      "v46_total_proj": 43.97,
+      "conviction_xx_100": 61,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": 7.8988,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": -2.0046,
+      "rookie_cfb_draft_diff": 0.596,
+      "coupled_5surface": {
+        "wr1_target_share": 0.2924,
+        "qb_target_hhi": 0.2111,
+        "qb_rush_kneel_deduction_yds": -1.58,
+        "sgp_corr_qb_wr1": 0.3829,
+        "sgp_corr_wr1_wr2": -0.104,
+        "dfs_gpp_leverage_edge": 0.0733,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.0314
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 0.1725,
+        "away_playoff_prob": 0.005
+      }
+    },
+    {
+      "game_id": "2026_12_SEA_SF",
+      "matchup": "SEA @ SF",
+      "is_dome": 0,
+      "lean_winner": "SF",
+      "v46_home_win_prob": 0.5362,
+      "credal_lower": 0.5133,
+      "credal_upper": 0.5701,
+      "credal_decision": "PASS_CREDAL_AMBIGUITY",
+      "v46_fair_home_margin": 1.41,
+      "qrf_cqr_80_interval": [
+        -17.0,
+        18.0
+      ],
+      "v46_total_proj": 44.03,
+      "conviction_xx_100": 53,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": 0.8313,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": 5.0,
+      "rookie_cfb_draft_diff": 0.0926,
+      "coupled_5surface": {
+        "wr1_target_share": 0.2924,
+        "qb_target_hhi": 0.2111,
+        "qb_rush_kneel_deduction_yds": -1.19,
+        "sgp_corr_qb_wr1": 0.3829,
+        "sgp_corr_wr1_wr2": -0.104,
+        "dfs_gpp_leverage_edge": 0.0737,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.037
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 0.995,
+        "away_playoff_prob": 0.485
+      }
+    },
+    {
+      "game_id": "2026_12_TEN_JAX",
+      "matchup": "TEN @ JAX",
+      "is_dome": 0,
+      "lean_winner": "JAX",
+      "v46_home_win_prob": 0.7908,
+      "credal_lower": 0.7219,
+      "credal_upper": 0.8319,
+      "credal_decision": "HOME_CREDAL_VERIFIED",
+      "v46_fair_home_margin": 11.11,
+      "qrf_cqr_80_interval": [
+        -14.5,
+        23.5
+      ],
+      "v46_total_proj": 43.53,
+      "conviction_xx_100": 78,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": -3.971,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": 0.0,
+      "rookie_cfb_draft_diff": -0.4284,
+      "coupled_5surface": {
+        "wr1_target_share": 0.2924,
+        "qb_target_hhi": 0.2111,
+        "qb_rush_kneel_deduction_yds": -1.51,
+        "sgp_corr_qb_wr1": 0.3829,
+        "sgp_corr_wr1_wr2": -0.104,
+        "dfs_gpp_leverage_edge": 0.0737,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.0204
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 1.0,
+        "away_playoff_prob": 0.0
+      }
+    },
+    {
+      "game_id": "2026_12_WAS_ARI",
+      "matchup": "WAS @ ARI",
+      "is_dome": 0,
+      "lean_winner": "WAS",
+      "v46_home_win_prob": 0.4246,
+      "credal_lower": 0.3903,
+      "credal_upper": 0.4726,
+      "credal_decision": "PASS_CREDAL_AMBIGUITY",
+      "v46_fair_home_margin": -2.32,
+      "qrf_cqr_80_interval": [
+        -16.0,
+        13.0
+      ],
+      "v46_total_proj": 44.01,
+      "conviction_xx_100": 57,
+      "boole_frechet_coherent": true,
+      "tsik_lineup_diff": -2.6119,
+      "cref4_margin_eb": 0.0,
+      "ssfi_funnel_diff": -2.7945,
+      "rookie_cfb_draft_diff": 0.8859,
+      "coupled_5surface": {
+        "wr1_target_share": 0.2924,
+        "qb_target_hhi": 0.2111,
+        "qb_rush_kneel_deduction_yds": -0.85,
+        "sgp_corr_qb_wr1": 0.3829,
+        "sgp_corr_wr1_wr2": -0.104,
+        "dfs_gpp_leverage_edge": 0.0733,
+        "midfield_4th_and_2_rec": "go",
+        "midfield_4th_and_2_go_wp_boost": 0.0371
+      },
+      "playoff_leverage_w12": {
+        "home_playoff_prob": 0.0,
+        "away_playoff_prob": 0.1025
+      }
+    }
+  ]
+}

@@ -705,6 +705,54 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Phase 95 Multi-Sport Bayesian & Zero-Orphan Law (BK-280..BK-281, bayesratings.com): apply sport-specific hierarchical Bayesian priors across all 7 leagues -- NFL (Student-t7 + key numbers, m=10.5, 4-1 -> 0.5968), NBA (heteroskedastic Student-t8 pace possessions, m=26.0, 4-1 -> 0.5484), MLB (Run-Event NegBin + park/platoon, m=95.0, 4-1 -> 0.5150), NHL/Soccer (Karlis-Ntzoufras Bivariate Poisson + Dixon-Coles low-score rho), and CFB/CBB (365-team sparse Ridge-Laplacian + garbage-time downweighting); keep 0 orphaned or un-wired specialists across QBSpecialist/BehaviorSpecialist/providers/nfl-farm.",
         "confidence_impact": "ENFORCE_MULTISPORT_BAYES_PRIORS_AND_ZERO_ORPHANS",
     },
+    {
+        "lesson_id": "MEM-65",
+        "type": "HARD_RULE",
+        "domain": "tsik_prekickoff_snap_kdali_and_cref4_old_game_id_officials_bridge",
+        "condition": "active_skill_lineup_injury_shock_or_referee_crew_penalty_tendency",
+        "rule": "Phase 97 Deep nflverse Spine Law (BK-291..BK-292): compute True Snap-Integrated K-DALI (TSI-K) strictly from settled <(season, week) snap-weighted skill EPA minus Friday Out/Doubtful injury deductions against a slow 24-game Kalman baseline (0.0 week-t in-game snap peek); bridge officials.game_id to schedules.old_game_id (99.87% match across 53,173 refereed plays and 17 full-slate crews, resolving nfl-farm Cycle 30's Sunday date-join bug, excluding unassigned empty crews, and confirming p=0.0180 Offensive Holding crew heterogeneity).",
+        "confidence_impact": "ENFORCE_PREKICKOFF_TSIK_AND_99_87PCT_CREW_BRIDGE",
+    },
+    {
+        "lesson_id": "MEM-66",
+        "type": "METHODOLOGY_LAW",
+        "domain": "ssfi_participation_shell_funnel_purged_cfb_draft_and_ftn_ngs_coaching",
+        "condition": "scheme_shell_matchup_rookie_draft_prior_or_enriched_coaching_fingerprint",
+        "rule": "Phase 97 Participation, Rookie & Coaching Law (BK-293..BK-295): match offensive PROE/shotgun tendencies against opposing defensive pass-funnel, man-coverage, and box counts via SSFI strictly <(season, week); fit CFB conference x draft-slot rookie EPA VORP translation multipliers strictly on drafts <= eval_season - 2 joined to game_season < eval_season (0 career w_av columns loaded); and serve causal FTN motion/PA/RPO + NGS time-to-throw via CoachingEngineProvider(include_ftn_ngs=True) including WAS/WSH canonicalization without zero-filling missing rows.",
+        "confidence_impact": "ENFORCE_PURGED_CFB_DRAFT_AND_CAUSAL_FTN_NGS",
+    },
+    {
+        "lesson_id": "MEM-67",
+        "type": "HARD_RULE",
+        "domain": "nflfarm_36cycle_narrow_and_sign_inverted_survivor_laws",
+        "condition": "cb1_vs_safety_out_nickel_slot_rz_td_or_fast_pressure_sacks",
+        "rule": "Phase 98 36-Cycle Empirical Polarity Law (BK-296, BK-300): zero killed heuristics (generic DB-out=0.0, linear OL-out count=0.0, post-steam chase=0.0, RZ TD YoY shrunk 92% toward team EPA) while enforcing verified narrow & sign-inverted survivors: Cycle 1 (-2.15 * P_win QB kneeldown rush deduction), Cycle 5 (+0.079 yd WR1 separation on Starting CB1 Out), Cycle 12 (+6.18 pp slot target share boost vs high Nickel rate), Cycle 27 (-2.58 pp 15+ yd explosive pass REDUCTION when Starting Safety Out due to deeper 2-high shells), and Cycle 35 (1.57x sack conversion on <2.0s fast pressure).",
+        "confidence_impact": "ENFORCE_SIGN_INVERTED_SAFETY_NICKEL_AND_FAST_PRESSURE",
+    },
+    {
+        "lesson_id": "MEM-68",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "ccia_departed_oc_vs_dc_asymmetry_and_5surface_coupled_equilibrium",
+        "condition": "coordinator_to_hc_matchup_or_cross_surface_prop_game_live_sgp_dfs_update",
+        "rule": "Phase 98 Coordinator Asymmetry & 5-Surface Coupling Law (BK-297..BK-299): separate Departed OC -> Opponent HC (+alpha target concentration, +4th-down aggression, +total, e.g. ARSB vs Ben Johnson) from Departed DC -> Opponent HC (insider cadence/protection tax suppressing former-QB clean EPA & total); propagate every structural shock through the 12x9 MCEI Jacobian across Props, Game, Live Q1 sticky prior, Signed SGP Copulas (negative WR1xWR2 cannibalization under RGI!), and DK 200-pt GPP Leverage with 0.0 simplex/PMF conservation error.",
+        "confidence_impact": "COUPLE_ALL_5_SURFACES_AND_BLOCK_RGI_WR1_WR2_OVER_SGP",
+    },
+    {
+        "lesson_id": "MEM-69",
+        "type": "HARD_RULE",
+        "domain": "closing_line_goto_devig_fwl_track2_and_stage5_conjunction_gate",
+        "condition": "closing_line_benchmark_or_track2_live_market_bet_selection",
+        "rule": "Phase 99 Honest Closing-Line & Track-2 Law (BK-301..BK-304, AGENTS.md Doctrine #4): keep Track 1 100% line-free (0.0% bookmaker inputs) while pricing Track-2 bets on Goto-Conversion de-vigged market consensus (0.210454 Brier across 2,913 games) + FWL-orthogonalized Layer-2 structural residuals (90% HLN MCS superior set p=0.9775); rank strictly by calibrated probability (Cycle 15 Spearman rho=+0.1983 vs -0.0364 raw divergence) and enforce >12.0% divergence quarantine (PASS_MODEL_DIVERGENCE_AUDIT), -175 ML cap, <=1 play/game, and <=8 plays/week.",
+        "confidence_impact": "ENFORCE_GOTO_DEVIG_FWL_ORTHOGONALITY_AND_STAGE5_GATE",
+    },
+    {
+        "lesson_id": "MEM-70",
+        "type": "METHODOLOGY_LAW",
+        "domain": "universal_260_metric_7league_encyclopedia_and_sovereign_v46_governance",
+        "condition": "cross_sport_metric_evaluation_or_sovereign_v46_release",
+        "rule": "Phases 100-102 Universal 260-Metric & V46 Governance Law (BK-305..BK-316): evaluate all 260 registered metrics across NFL (75), NBA (42), MLB (42), NHL (32), SOCCER (30), CFB (12), CBB (12), and GSE_PROPRIETARY (15) with explicit split-half stabilization sample n and polarity under 15-Pillar Relative-Likelihood Credal Polytope governance.",
+        "confidence_impact": "ENFORCE_260_METRIC_STABILIZATION_PRIORS_AND_V46_POLYTOPE",
+    },
 ]
 
 
@@ -764,6 +812,10 @@ class EpisodicBettingMemory:
                 boosts.append("MEM-62: Shared-tenure Alpha vs Departed OC (Tier 3/4 RGI) supports zero-sum target-share OVER.")
         if float(ctx.get("kdali_returning_star_lift", 0.0)) >= 1.0 and ctx.get("side") == "OVER":
             boosts.append("MEM-63: K-DALI deconfounded active-lineup recovery detects returning starter without injury-drag lag.")
+        if bool(ctx.get("opp_safety_out", False)) and float(ctx.get("adot", 0.0)) >= 14.0 and ctx.get("side") == "OVER":
+            warnings.append("MEM-67: Cycle 27 sign-inverted law - opposing Starting Safety Out cuts 15+ yd explosive passes by -2.58 pp via deeper 2-high shells.")
+        if bool(ctx.get("sgp_double_wr_over_under_rgi", False)):
+            warnings.append("MEM-68: RGI concentrates QB target HHI on WR1 Alpha and negatively cannibalizes WR2 Over in SGPs.")
 
         return {
             "memory_boosts": boosts,

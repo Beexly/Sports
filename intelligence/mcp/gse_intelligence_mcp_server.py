@@ -835,6 +835,53 @@ class GSEIntelligenceMCPServer:
                     },
                 },
             },
+            {
+                "name": "evaluate_deep_nflverse_tsik_cref4_ssfi_draft",
+                "description": "Run Phase 97 True Snap-Integrated K-DALI (TSI-K), 99.87%-bridged 4-Channel Referee Crew Penalty Physics (CREF-4 resolving Cycle 30 Sunday join bug), Shell-Specific Funnel Index (SSFI), purged CFB-Draft rookie bridge, and causal FTN/NGS coaching fingerprint enrichment (BK-291..BK-295).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "team": {"type": "string", "default": "DET"},
+                        "season": {"type": "integer", "default": 2026},
+                        "week": {"type": "integer", "default": 11},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_5surface_coupled_equilibrium_and_ccia",
+                "description": "Run Phase 98 36-cycle nfl-farm polarity ledger, 21 clean-room contextual equations, Coordinator Counter-Insider Asymmetry (CCIA: Departed OC vs Departed DC), 12x9 5-Surface Coupled Equilibrium Jacobian (MCEI), and CHI @ DET Week 12 5-surface showcase (BK-296..BK-300).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "rgi_oc_vocal_score": {"type": "number", "default": 0.92},
+                        "ccia_dc_insider_flag": {"type": "number", "default": 0.0},
+                        "safety_out_flag": {"type": "number", "default": 0.0},
+                        "nickel_rate_opp": {"type": "number", "default": 0.68},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_closing_line_devig_and_track2_stage5_gate",
+                "description": "Run Phase 99 5-method closing-line de-vig benchmark (Multiplicative/Additive/Power/Shin/Goto across 2,913 NFL games), HLN MCS & Giacomini-White CPA vs Track-1, Cycle 15 ranker proof, and Track-2 Stage-5 Hard Conjunction Gate audit (BK-301..BK-304).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "home_moneyline": {"type": "number", "default": -148.0},
+                        "away_moneyline": {"type": "number", "default": 124.0},
+                    },
+                },
+            },
+            {
+                "name": "query_universal_260_metrics_and_v46_scoreboard",
+                "description": "Evaluate any of the 260 registered 7-league sports metrics (NFL/NBA/MLB/NHL/SOCCER/CFB/CBB/GSE_PROPRIETARY) and return GSE_SOVEREIGN_MASTER_ENGINE_V46 15-pillar master scoreboard & 316-kernel readiness (BK-305..BK-316).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "metric_code": {"type": "string", "default": "NFL_WOPR"},
+                        "metric_inputs": {"type": "object", "default": {}},
+                    },
+                },
+            },
         ]
 
     @staticmethod
@@ -843,25 +890,25 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 290 verified kernels (BK-01..BK-290), LanceDB corpus, 64 Mem0 lessons, 10,120+ equations, and 64/64 OOS proofs.",
+                "description": "Live inventory of 316 verified kernels (BK-01..BK-316), LanceDB corpus, 70 Mem0 lessons, 10,152+ equations, and 70/70 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AE/GH39/nflverse-20/bayesRatings mathematical kernels (BK-01..BK-290).",
+                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AE/GH39/nflverse-20/bayesRatings/260-metric mathematical kernels (BK-01..BK-316).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://memory/episodic",
                 "name": "Mem0 Episodic Betting Memory",
-                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-64).",
+                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-70).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest V44 Coupled-Equilibrium & MCS/PIT/Revenge-RGI, V42 Reference Math, V40 Google Research, and V38 Grand Unification results.",
+                "description": "Latest V46 Universal 5-Surface Coupled & 260-Metric, V44 Coupled-Equilibrium, V42 Reference Math, V40 Google Research, and V38 Grand Unification results.",
                 "mimeType": "application/json",
             },
         ]
@@ -1816,6 +1863,79 @@ class GSEIntelligenceMCPServer:
                 "orphan_remediation": bk281_complete_orphan_parked_deferred_remediation_matrix(),
                 "v44_scoreboard": json.loads(p96.read_text(encoding="utf-8")) if p96.exists() else None,
             }
+        elif name == "evaluate_deep_nflverse_tsik_cref4_ssfi_draft":
+            from intelligence.coaching.provider import CoachingEngineProvider
+            from intelligence.kernels.deep_nflverse_snaps_penalties_participation_draft_v45 import (
+                run_phase97_deep_nflverse_spine_suite,
+            )
+
+            tm = str(arguments.get("team", "DET"))
+            szn = int(arguments.get("season", 2026))
+            wk = int(arguments.get("week", 11))
+            fp_enr = CoachingEngineProvider(include_ftn_ngs=True).get_scheme_fingerprint(tm, wk, szn)
+            res = {
+                "ok": True,
+                "phase97_audit": run_phase97_deep_nflverse_spine_suite(force_rebuild=False),
+                "enriched_scheme_fingerprint": {
+                    "team": fp_enr.team,
+                    "season": fp_enr.season,
+                    "week": fp_enr.week,
+                    "motion_rate": fp_enr.motion_rate,
+                    "play_action_rate": fp_enr.play_action_rate,
+                    "rpo_rate": fp_enr.rpo_rate,
+                    "ttt_seconds": fp_enr.ttt_seconds,
+                    "shotgun_rate": fp_enr.shotgun_rate,
+                },
+            }
+        elif name == "evaluate_5surface_coupled_equilibrium_and_ccia":
+            from intelligence.kernels.coordinator_asymmetry_nflfarm35_multisurface_coupling_v45 import (
+                evaluate_five_surface_coupled_equilibrium,
+                run_phase98_ccia_nflfarm_5surface_suite,
+            )
+
+            p98 = REPO_ROOT / "data" / "engine" / "phase98_ccia_5surface_coupled_audit_2026_11_24.json"
+            suite = json.loads(p98.read_text(encoding="utf-8")) if p98.exists() else run_phase98_ccia_nflfarm_5surface_suite()
+            custom_eq = evaluate_five_surface_coupled_equilibrium(arguments)
+            res = {"ok": True, "phase98_suite": suite, "custom_5surface_equilibrium": custom_eq}
+        elif name == "evaluate_closing_line_devig_and_track2_stage5_gate":
+            from intelligence.models.closing_line_devig_benchmark_and_track2_gate_v45 import (
+                american_to_implied_prob,
+                devig_two_way_all_five_methods,
+                run_phase99_closing_line_benchmark_and_track2_gate,
+            )
+
+            h_ml = float(arguments.get("home_moneyline", -148.0))
+            a_ml = float(arguments.get("away_moneyline", 124.0))
+            live_dv = devig_two_way_all_five_methods(american_to_implied_prob(h_ml), american_to_implied_prob(a_ml))
+            res = {
+                "ok": True,
+                "live_two_way_devig": live_dv,
+                "phase99_benchmark": run_phase99_closing_line_benchmark_and_track2_gate(force_rebuild=False),
+            }
+        elif name == "query_universal_260_metrics_and_v46_scoreboard":
+            from intelligence.kernels.universal_260_sports_metrics_encyclopedia_v46 import (
+                evaluate_universal_sport_metric,
+                run_phase100_universal_260_metrics_encyclopedia,
+            )
+
+            mcode = str(arguments.get("metric_code", "NFL_WOPR"))
+            minp = dict(arguments.get("metric_inputs") or {})
+            p101 = REPO_ROOT / "data" / "engine" / "phase101_v46_universal_coupled_master_scoreboard_2026_11_24.json"
+            eq_p = REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json"
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            eq_cnt = 0
+            if eq_p.exists():
+                eq_obj = json.loads(eq_p.read_text(encoding="utf-8"))
+                eq_cnt = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V46",
+                "verified_kernels_count": len(reg.get("kernels", [])),
+                "thousand_equation_matrix_count": eq_cnt,
+                "metric_result": evaluate_universal_sport_metric(mcode, minp),
+                "encyclopedia_summary": run_phase100_universal_260_metrics_encyclopedia(force_rebuild=False),
+                "v46_scoreboard": json.loads(p101.read_text(encoding="utf-8")) if p101.exists() else None,
+            }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -1845,6 +1965,7 @@ class GSEIntelligenceMCPServer:
                 "v40_google_research_proof_present": (REPO_ROOT / "data" / "engine" / "phase85_v40_google_research_master_scoreboard_2026_11_24.json").exists(),
                 "v42_reference_math_proof_present": (REPO_ROOT / "data" / "engine" / "phase89_v42_reference_math_master_scoreboard_2026_11_24.json").exists(),
                 "v44_coupled_equilibrium_proof_present": (REPO_ROOT / "data" / "engine" / "phase96_v44_coupled_equilibrium_master_scoreboard_2026_11_24.json").exists(),
+                "v46_universal_coupled_proof_present": (REPO_ROOT / "data" / "engine" / "phase101_v46_universal_coupled_master_scoreboard_2026_11_24.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -1862,7 +1983,9 @@ class GSEIntelligenceMCPServer:
             p85 = REPO_ROOT / "data" / "engine" / "phase85_v40_google_research_master_scoreboard_2026_11_24.json"
             p89 = REPO_ROOT / "data" / "engine" / "phase89_v42_reference_math_master_scoreboard_2026_11_24.json"
             p96 = REPO_ROOT / "data" / "engine" / "phase96_v44_coupled_equilibrium_master_scoreboard_2026_11_24.json"
+            p101 = REPO_ROOT / "data" / "engine" / "phase101_v46_universal_coupled_master_scoreboard_2026_11_24.json"
             payload = {
+                "v46_universal_coupled_scoreboard": json.loads(p101.read_text(encoding="utf-8")) if p101.exists() else None,
                 "v44_coupled_equilibrium_scoreboard": json.loads(p96.read_text(encoding="utf-8")) if p96.exists() else None,
                 "v42_reference_math_scoreboard": json.loads(p89.read_text(encoding="utf-8")) if p89.exists() else None,
                 "v40_google_research_scoreboard": json.loads(p85.read_text(encoding="utf-8")) if p85.exists() else None,

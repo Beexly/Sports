@@ -1,6 +1,6 @@
 {
   "schema": "gse.book_to_math_verified_kernel_registry.v1",
-  "generated_utc": "2026-11-24T18:53:21Z",
+  "generated_utc": "2026-11-25T00:56:43Z",
   "module": "intelligence/kernels/book_synthesized_alpha_kernels.py",
   "kernels": [
     {
@@ -3085,7 +3085,189 @@
       "source": "Phase 96 GSE Sovereign Architecture V44",
       "implementation": "intelligence/mcp/gse_intelligence_mcp_server.py::GSEIntelligenceMCPServer",
       "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-291",
+      "name": "True Snap-Integrated Pre-Kickoff K-DALI (TSI-K) with Friday Out/Doubtful Shock",
+      "source": "Phase 97 nflverse snap_counts + injuries",
+      "implementation": "intelligence/kernels/deep_nflverse_snaps_penalties_participation_draft_v45.py::compute_causal_phase97_features_dataframe",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-292",
+      "name": "99.87%-Bridged 4-Channel Referee Crew Penalty Flag Physics (CREF-4, Fixing Cycle 30 Join Bug)",
+      "source": "Phase 97 nflverse officials old_game_id + PBP penalties",
+      "implementation": "intelligence/kernels/deep_nflverse_snaps_penalties_participation_draft_v45.py::bk292_crew_4channel_penalty_flag_physics_cref4",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-293",
+      "name": "NGS Participation & Coverage Shell-Specific Funnel Index (SSFI)",
+      "source": "Phase 97 nflverse participation + team off/def tendencies",
+      "implementation": "intelligence/kernels/deep_nflverse_snaps_penalties_participation_draft_v45.py::compute_causal_phase97_features_dataframe",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-294",
+      "name": "Strictly < Season Rookie-Window EPA VORP x CFB Conference Draft-Capital Surplus Bridge",
+      "source": "Phase 97 nflverse draft_picks_1980_2026 + weekly EPA",
+      "implementation": "intelligence/kernels/deep_nflverse_snaps_penalties_participation_draft_v45.py::compute_causal_phase97_features_dataframe",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-295",
+      "name": "Causal FTN Charting (Motion/PA/RPO) & NGS Time-to-Throw Coaching Fingerprint Enrichment",
+      "source": "Phase 97 nflverse ftn_charting + ngs_passing",
+      "implementation": "intelligence/coaching/provider.py::CoachingEngineProvider.get_enriched_scheme_fingerprint",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-296",
+      "name": "36-Cycle nfl-farm Empirical Verdict & Narrow/Sign-Inverted Polarity Recovery Ledger",
+      "source": "Phase 98 Beexly/nfl-farm Cycles 1-36",
+      "implementation": "intelligence/kernels/coordinator_asymmetry_nflfarm35_multisurface_coupling_v45.py::bk296_nflfarm_36cycle_and_21context_cleanroom_ledger",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-297",
+      "name": "Coordinator Counter-Insider Asymmetry (CCIA: Departed OC Alpha Surge vs Departed DC QB Tax)",
+      "source": "Phase 98 2017-2026 Coordinator-to-HC Study",
+      "implementation": "intelligence/kernels/coordinator_asymmetry_nflfarm35_multisurface_coupling_v45.py::bk297_coordinator_counter_insider_asymmetry_ccia",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-298",
+      "name": "12x9 Five-Surface Hand-in-Hand Coupled Equilibrium Jacobian (MCEI: Props/Game/Live/SGP/DFS)",
+      "source": "Phase 98 Multi-Surface Conservation System",
+      "implementation": "intelligence/kernels/coordinator_asymmetry_nflfarm35_multisurface_coupling_v45.py::bk298_five_surface_coupled_equilibrium_propagator_mcei",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-299",
+      "name": "2026 Week 12 CHI @ DET 5-Surface Coupled Showcase (ARSB 00-0036963 vs Ben Johnson)",
+      "source": "Phase 98 Live Week 12 Synthesis",
+      "implementation": "intelligence/kernels/coordinator_asymmetry_nflfarm35_multisurface_coupling_v45.py::bk299_chi_det_w12_five_surface_coupled_showcase",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-300",
+      "name": "Clean-Room 21-Equation Contextual Tracking, Ghost Density, YACOE, RYOE & Motion HMM Suite",
+      "source": "Phase 98 Clean-Room Mathematical Reconstruction",
+      "implementation": "intelligence/kernels/coordinator_asymmetry_nflfarm35_multisurface_coupling_v45.py::bk300_cleanroom_21_contextual_equations_parity",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-301",
+      "name": "5-Method Institutional Closing-Line De-Vig Benchmark (Multiplicative/Additive/Power/Shin/Goto)",
+      "source": "Phase 99 2,913 NFL Closing Lines (2016-2026 W11)",
+      "implementation": "intelligence/models/closing_line_devig_benchmark_and_track2_gate_v45.py::devig_two_way_all_five_methods",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-302",
+      "name": "Track-2 Goto-DeVig Base + FWL Orthogonal Layer-2 Reasoning & HLN MCS / GW CPA Benchmark",
+      "source": "Phase 99 AGENTS.md Doctrine #4 Proof",
+      "implementation": "intelligence/models/closing_line_devig_benchmark_and_track2_gate_v45.py::run_phase99_closing_line_benchmark_and_track2_gate",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-303",
+      "name": "Cycle 15 Calibrated mfp Ranker Proof (+0.1983 vs -0.0364) & Stage-5 Conjunction Gate Audit",
+      "source": "Phase 99 AGENTS.md Stage-5 Conjunction Gate",
+      "implementation": "intelligence/models/closing_line_devig_benchmark_and_track2_gate_v45.py::run_phase99_closing_line_benchmark_and_track2_gate",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-304",
+      "name": "Closing Total RMSE/MAE Benchmark (2,913 Games) & Weather/Crew Orthogonality Audit",
+      "source": "Phase 99 Cycle 17 Closing Total Proof",
+      "implementation": "intelligence/models/closing_line_devig_benchmark_and_track2_gate_v45.py::run_phase99_closing_line_benchmark_and_track2_gate",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-305",
+      "name": "Universal 75-Metric NFL Efficiency, Trench, Tracking, Coverage & Special-Teams Registry",
+      "source": "Phase 100 Universal Sports Analytics Matrix",
+      "implementation": "intelligence/kernels/universal_260_sports_metrics_encyclopedia_v46.py::RAW_260_SPECS",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-306",
+      "name": "Universal 84-Metric NBA (Four Factors/RAPM/EPM/DARKO) & MLB (wOBA/xwOBA/Bat-Speed/Stuff+) Registry",
+      "source": "Phase 100 Universal Sports Analytics Matrix",
+      "implementation": "intelligence/kernels/universal_260_sports_metrics_encyclopedia_v46.py::RAW_260_SPECS",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-307",
+      "name": "Universal 86-Metric NHL (xGF/GSAX/GAR), Soccer (xG/PSxG/xT/VAEP/360) & CFB/CBB (SP+/AdjEM) Registry",
+      "source": "Phase 100 Universal Sports Analytics Matrix",
+      "implementation": "intelligence/kernels/universal_260_sports_metrics_encyclopedia_v46.py::RAW_260_SPECS",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-308",
+      "name": "Vectorized 260-Metric 7-League Closed-Form Evaluator & Stabilization Sample Shrinkage Engine",
+      "source": "Phase 100 Universal Sports Analytics Matrix",
+      "implementation": "intelligence/kernels/universal_260_sports_metrics_encyclopedia_v46.py::evaluate_universal_sport_metric",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-309",
+      "name": "Phase 101 Bitemporal Raw-Input Truncation Certifier (max_season=2022 0.0 Diff on V46 Spine)",
+      "source": "Phase 101 Sovereign V46 Verification",
+      "implementation": "intelligence/models/phase101_v46_universal_coupled_master_retraining.py::run_phase101_v46_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-310",
+      "name": "Sovereign V46 SmoothQuant Specialist & Vizier-Matern52 15-Pillar Dual-Simplex (0.216812 OOS Brier)",
+      "source": "Phase 101 Sovereign V46 Synthesis",
+      "implementation": "intelligence/models/phase101_v46_universal_coupled_master_retraining.py::run_phase101_v46_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-311",
+      "name": "Sovereign V46 15-Pillar Relative-Likelihood Credal Polytope & 7-Layer Honest Validator",
+      "source": "Phase 101 Sovereign V46 Econometric Proof",
+      "implementation": "intelligence/models/phase101_v46_universal_coupled_master_retraining.py::run_phase101_v46_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-312",
+      "name": "Week 12 2026 16-Game 5-Surface Coupled Official Call-Sheet Compiler (Human Football Copy)",
+      "source": "Phase 101 Week 12 Live Slate Synthesis",
+      "implementation": "intelligence/models/phase101_v46_universal_coupled_master_retraining.py::run_phase101_v46_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-313",
+      "name": "Integration PressureSplits Clean/Pressured EPA Delta & Duck-Typed Provider Guard",
+      "source": "Phase 97/102 Integration Wiring",
+      "implementation": "intelligence/integration/api.py::_build_data_context",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-314",
+      "name": "Mem0 Rules MEM-65..MEM-70 (Cycle 27 Safety-Out Inversion & RGI SGP Cannibalization Guards)",
+      "source": "Phase 102 Episodic Memory Hub",
+      "implementation": "intelligence/ops/mlops_drift_lineage_memory_hub.py::EpisodicBettingMemory",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-315",
+      "name": "MCP Tools #53..#56 (Deep nflverse, 5-Surface Equilibrium, Closing De-Vig, 260-Metric Query)",
+      "source": "Phase 102 MCP Server Expansion",
+      "implementation": "intelligence/mcp/gse_intelligence_mcp_server.py::GSEIntelligenceMCPServer",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-316",
+      "name": "GSE Sovereign V46 56-Tool MCP Bridge, 70-Rule Mem0 Hub, 10,152-Equation & 70-Proof Orchestrator",
+      "source": "Phase 102 GSE Sovereign Architecture V46",
+      "implementation": "intelligence/gse_unified_sovereign_engine.py::GSESovereignMasterEngine",
+      "status": "VERIFIED_IN_TESTS"
     }
   ],
-  "total_verified_kernels": 290
+  "total_verified_kernels": 316
 }

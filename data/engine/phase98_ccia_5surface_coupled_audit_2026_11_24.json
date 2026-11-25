@@ -1,0 +1,356 @@
+{
+  "generated_at_utc": "2026-11-25T01:42:14.822355+00:00",
+  "phase": "Phase 98 (BK-296..BK-300)",
+  "bk296_nflfarm_36cycles_summary": {
+    "total_cycles": 36,
+    "cleanroom_equations": 21,
+    "verdict_breakdown": {
+      "SURVIVOR": 11,
+      "PARTIAL": 3,
+      "NARROW_SURVIVOR": 6,
+      "KILLED_ZEROED": 11,
+      "PARKED_SPARSE": 1,
+      "INVERTED_SURVIVOR": 3,
+      "UNPARKED_BY_JOIN_FIX": 1
+    }
+  },
+  "bk297_ccia_asymmetry": {
+    "kernel_id": "BK-297",
+    "departed_oc_matchups_n": 18,
+    "departed_dc_matchups_n": 18,
+    "departed_oc_former_team_mean_pts": 27.722,
+    "departed_dc_former_team_mean_pts": 24.444,
+    "former_offense_pts_asymmetry_oc_minus_dc": 3.278,
+    "departed_oc_total_vs_close_pts": 0.583,
+    "departed_dc_total_vs_close_pts": 0.306,
+    "departed_oc_former_team_win_rate": 0.8333,
+    "departed_dc_former_team_win_rate": 0.5,
+    "sample_oc_games": [
+      {
+        "game_id": "2025_02_CHI_DET",
+        "season": 2025,
+        "coach": "Ben Johnson",
+        "former_team": "DET",
+        "new_team": "CHI",
+        "former_team_pts": 52.0,
+        "total_pts": 73.0,
+        "total_over_line": 26.5,
+        "former_team_won": 1
+      },
+      {
+        "game_id": "2025_18_DET_CHI",
+        "season": 2025,
+        "coach": "Ben Johnson",
+        "former_team": "DET",
+        "new_team": "CHI",
+        "former_team_pts": 19.0,
+        "total_pts": 35.0,
+        "total_over_line": -16.5,
+        "former_team_won": 1
+      },
+      {
+        "game_id": "2024_13_TB_CAR",
+        "season": 2024,
+        "coach": "Dave Canales",
+        "former_team": "TB",
+        "new_team": "CAR",
+        "former_team_pts": 26.0,
+        "total_pts": 49.0,
+        "total_over_line": 3.0,
+        "former_team_won": 1
+      },
+      {
+        "game_id": "2024_17_CAR_TB",
+        "season": 2024,
+        "coach": "Dave Canales",
+        "former_team": "TB",
+        "new_team": "CAR",
+        "former_team_pts": 48.0,
+        "total_pts": 62.0,
+        "total_over_line": 14.5,
+        "former_team_won": 1
+      },
+      {
+        "game_id": "2025_16_TB_CAR",
+        "season": 2025,
+        "coach": "Dave Canales",
+        "former_team": "TB",
+        "new_team": "CAR",
+        "former_team_pts": 20.0,
+        "total_pts": 43.0,
+        "total_over_line": -1.5,
+        "former_team_won": 0
+      },
+      {
+        "game_id": "2025_18_CAR_TB",
+        "season": 2025,
+        "coach": "Dave Canales",
+        "former_team": "TB",
+        "new_team": "CAR",
+        "former_team_pts": 16.0,
+        "total_pts": 30.0,
+        "total_over_line": -13.5,
+        "former_team_won": 1
+      }
+    ],
+    "sample_dc_games": [
+      {
+        "game_id": "2026_03_NYJ_DET",
+        "season": 2026,
+        "coach": "Aaron Glenn",
+        "former_team": "DET",
+        "new_team": "NYJ",
+        "former_team_pts": 31.0,
+        "total_pts": 55.0,
+        "total_over_line": 5.5,
+        "former_team_won": 1
+      },
+      {
+        "game_id": "2024_12_DAL_WAS",
+        "season": 2024,
+        "coach": "Dan Quinn",
+        "former_team": "DAL",
+        "new_team": "WAS",
+        "former_team_pts": 34.0,
+        "total_pts": 60.0,
+        "total_over_line": 15.0,
+        "former_team_won": 1
+      },
+      {
+        "game_id": "2024_18_WAS_DAL",
+        "season": 2024,
+        "coach": "Dan Quinn",
+        "former_team": "DAL",
+        "new_team": "WAS",
+        "former_team_pts": 19.0,
+        "total_pts": 42.0,
+        "total_over_line": -1.5,
+        "former_team_won": 0
+      },
+      {
+        "game_id": "2025_07_WAS_DAL",
+        "season": 2025,
+        "coach": "Dan Quinn",
+        "former_team": "DAL",
+        "new_team": "WAS",
+        "former_team_pts": 44.0,
+        "total_pts": 66.0,
+        "total_over_line": 11.5,
+        "former_team_won": 1
+      },
+      {
+        "game_id": "2025_17_DAL_WAS",
+        "season": 2025,
+        "coach": "Dan Quinn",
+        "former_team": "DAL",
+        "new_team": "WAS",
+        "former_team_pts": 30.0,
+        "total_pts": 53.0,
+        "total_over_line": 2.5,
+        "former_team_won": 1
+      },
+      {
+        "game_id": "2026_02_WAS_DAL",
+        "season": 2026,
+        "coach": "Dan Quinn",
+        "former_team": "DAL",
+        "new_team": "WAS",
+        "former_team_pts": 37.0,
+        "total_pts": 57.0,
+        "total_over_line": 5.5,
+        "former_team_won": 1
+      }
+    ]
+  },
+  "bk298_5surface_jacobian": {
+    "kernel_id": "BK-298",
+    "jacobian_shape": [
+      12,
+      9
+    ],
+    "surfaces_coupled": 5,
+    "max_simplex_or_pmf_conservation_error": 3.3306690738754696e-16,
+    "jacobian_matrix": {
+      "wr1_target_share": {
+        "wind_along_mph": 0.0,
+        "kdali_tsik_diff": 0.0,
+        "cref4_dpi_hold_shift": 0.0,
+        "rgi_oc_vocal_score": 0.068,
+        "ccia_dc_insider_flag": 0.0,
+        "cb1_out_flag": 0.011,
+        "safety_out_flag": 0.014,
+        "nickel_rate_opp": 0.0618,
+        "air_density_idx": 0.0
+      },
+      "qb_target_hhi": {
+        "wind_along_mph": 0.0,
+        "kdali_tsik_diff": 0.0,
+        "cref4_dpi_hold_shift": 0.0,
+        "rgi_oc_vocal_score": 0.021206,
+        "ccia_dc_insider_flag": 0.0,
+        "cb1_out_flag": 0.00343,
+        "safety_out_flag": 0.004366,
+        "nickel_rate_opp": 0.019272,
+        "air_density_idx": 0.0
+      },
+      "wr1_rec_yards": {
+        "wind_along_mph": 0.0,
+        "kdali_tsik_diff": 0.0,
+        "cref4_dpi_hold_shift": 4.564832,
+        "rgi_oc_vocal_score": 25.961316,
+        "ccia_dc_insider_flag": -6.74174,
+        "cb1_out_flag": 4.392315,
+        "safety_out_flag": 4.618407,
+        "nickel_rate_opp": 20.386968,
+        "air_density_idx": 0.0
+      },
+      "qb_rush_kneel_deduction_yds": {
+        "wind_along_mph": -0.000194,
+        "kdali_tsik_diff": -0.035612,
+        "cref4_dpi_hold_shift": -0.002162,
+        "rgi_oc_vocal_score": -0.024157,
+        "ccia_dc_insider_flag": 0.066773,
+        "cb1_out_flag": -0.017312,
+        "safety_out_flag": 0.012366,
+        "nickel_rate_opp": 0.0,
+        "air_density_idx": -0.003077
+      },
+      "nfl4th_go_boost": {
+        "wind_along_mph": 0.001194,
+        "kdali_tsik_diff": 0.0,
+        "cref4_dpi_hold_shift": 0.0013,
+        "rgi_oc_vocal_score": 0.018,
+        "ccia_dc_insider_flag": 0.0,
+        "cb1_out_flag": 0.0,
+        "safety_out_flag": 0.0,
+        "nickel_rate_opp": 0.0,
+        "air_density_idx": 0.018968
+      },
+      "explosive_pass_rate": {
+        "wind_along_mph": -0.0009,
+        "kdali_tsik_diff": 0.0,
+        "cref4_dpi_hold_shift": 0.004,
+        "rgi_oc_vocal_score": 0.0,
+        "ccia_dc_insider_flag": -0.014,
+        "cb1_out_flag": 0.0065,
+        "safety_out_flag": -0.0258,
+        "nickel_rate_opp": 0.0,
+        "air_density_idx": 0.0
+      },
+      "expected_margin": {
+        "wind_along_mph": 0.004538,
+        "kdali_tsik_diff": 0.72,
+        "cref4_dpi_hold_shift": 0.22,
+        "rgi_oc_vocal_score": 0.4884,
+        "ccia_dc_insider_flag": -1.35,
+        "cb1_out_flag": 0.35,
+        "safety_out_flag": -0.25,
+        "nickel_rate_opp": 0.0,
+        "air_density_idx": 0.07208
+      },
+      "expected_total": {
+        "wind_along_mph": -0.2562,
+        "kdali_tsik_diff": 0.0,
+        "cref4_dpi_hold_shift": 1.722,
+        "rgi_oc_vocal_score": 1.15,
+        "ccia_dc_insider_flag": -1.852,
+        "cb1_out_flag": 0.117,
+        "safety_out_flag": -0.4644,
+        "nickel_rate_opp": 0.0,
+        "air_density_idx": -2.85
+      },
+      "win_prob_home": {
+        "wind_along_mph": 9e-05,
+        "kdali_tsik_diff": 0.016564,
+        "cref4_dpi_hold_shift": 0.001006,
+        "rgi_oc_vocal_score": 0.011236,
+        "ccia_dc_insider_flag": -0.031057,
+        "cb1_out_flag": 0.008052,
+        "safety_out_flag": -0.005751,
+        "nickel_rate_opp": 0.0,
+        "air_density_idx": 0.001431
+      },
+      "live_q1_sticky_alpha_prior": {
+        "wind_along_mph": 0.0,
+        "kdali_tsik_diff": 0.0,
+        "cref4_dpi_hold_shift": 0.0,
+        "rgi_oc_vocal_score": 0.113,
+        "ccia_dc_insider_flag": -0.025,
+        "cb1_out_flag": 0.011,
+        "safety_out_flag": 0.014,
+        "nickel_rate_opp": 0.0618,
+        "air_density_idx": 0.0
+      },
+      "sgp_corr_wr1_wr2": {
+        "wind_along_mph": 0.0,
+        "kdali_tsik_diff": 0.0,
+        "cref4_dpi_hold_shift": 0.0,
+        "rgi_oc_vocal_score": -0.1858,
+        "ccia_dc_insider_flag": 0.0,
+        "cb1_out_flag": -0.0066,
+        "safety_out_flag": -0.0084,
+        "nickel_rate_opp": -0.03708,
+        "air_density_idx": 0.0
+      },
+      "dfs_gpp_leverage_edge": {
+        "wind_along_mph": 0.001281,
+        "kdali_tsik_diff": 0.0,
+        "cref4_dpi_hold_shift": 0.001456,
+        "rgi_oc_vocal_score": -0.027012,
+        "ccia_dc_insider_flag": -0.041594,
+        "cb1_out_flag": 0.012245,
+        "safety_out_flag": 0.01691,
+        "nickel_rate_opp": 0.064395,
+        "air_density_idx": 0.01425
+      }
+    },
+    "cross_surface_directional_laws": {
+      "rgi_raises_wr1_share_and_qb_hhi": true,
+      "rgi_cannibalizes_sgp_wr1_wr2_negatively": true,
+      "safety_out_inverts_explosive_pass_rate_downward_cycle27": true,
+      "nickel_raises_slot_alpha_target_share_cycle12": true,
+      "tsik_win_prob_deepens_qb_kneel_deduction_cycle1": true,
+      "dc_insider_suppresses_margin_and_total_ccia": true,
+      "conservation_error_zero": true
+    },
+    "all_laws_verified": true
+  },
+  "bk299_chi_det_5surface_showcase": {
+    "kernel_id": "BK-299",
+    "matchup": "CHI @ DET (2026 Week 12, Ford Field Dome)",
+    "headline_catalyst": "Amon-Ra St. Brown (00-0036963) vs Departed OC Ben Johnson (Tier 4 RGI + Cycle 12 Nickel Slot Match)",
+    "surface_1_props": {
+      "arsb_baseline_yards": 83.89,
+      "arsb_v43_rgi_yards": 112.44,
+      "arsb_v46_5surface_coupled_yards": 118.63,
+      "arsb_posterior_target_share": 0.3513,
+      "jamo_wr2_cannibalized_share": 0.1769,
+      "goff_coupled_target_hhi": 0.229,
+      "goff_rush_kneeldown_deduction_yds": -1.46,
+      "arsb_cqr_80_interval_yds": [
+        77.0,
+        147.9
+      ]
+    },
+    "surface_2_game": {
+      "det_win_prob": 0.6814,
+      "expected_margin_det": 7.39,
+      "expected_total": 48.46,
+      "dan_campbell_4th_go_boost": 0.0275,
+      "explosive_pass_rate": 0.1785
+    },
+    "surface_3_live_in_game": {
+      "q1_sticky_arsb_first_read_prior": 0.3927
+    },
+    "surface_4_sgp_copula": {
+      "corr_goff_pass_yds_x_arsb_rec_yds": 0.3927,
+      "corr_arsb_over_x_jamo_over_cannibalized": -0.2582,
+      "sgp_structural_rule": "PAIR Goff Pass Over + ARSB Rec Over (complementary) OR ARSB Over + Secondary WR Under; NEVER pair ARSB Over + WR2 Over when RGI concentrates target HHI."
+    },
+    "surface_5_dk_200pt_dfs": {
+      "arsb_dk_p90_ceiling_pts": 36.92,
+      "arsb_gpp_leverage_vs_public_qre_chalk": 0.048,
+      "dfs_note": "Public vocal narrative raises ARSB chalk ownership; pair Goff+ARSB with contrarian CHI bring-back rather than double-tapping DET WR2."
+    }
+  }
+}

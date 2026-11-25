@@ -196,6 +196,9 @@ def _fnum(v) -> Optional[float]:
 class CoachingEngineProvider(CoachingProvider):
     """Real CoachingProvider over the coaching tendency engine tables."""
 
+    def __init__(self, include_ftn_ngs: bool = False) -> None:
+        self.include_ftn_ngs = bool(include_ftn_ngs)
+
     # -- CoachProfile ------------------------------------------------------
     def get_coach_profile(self, coach_id: str, season: int) -> CoachProfile:
         name = coach_id.replace("-", " ")
@@ -228,7 +231,7 @@ class CoachingEngineProvider(CoachingProvider):
             team=rec["team"],
             season=season,
             early_down_pass_rate=early,
-            fourth_down_go_rate=None,  # c04 owns τ / 4th-down risk preference
+            fourth_down_go_rate=None,  # c04 owns tau / 4th-down risk preference
             blitz_rate=None,           # charting-gapped
             man_coverage_rate=None,    # charting-gapped
             yoy_delta_note=yoy_note,
@@ -241,6 +244,8 @@ class CoachingEngineProvider(CoachingProvider):
 
     # -- SchemeFingerprint -------------------------------------------------
     def get_scheme_fingerprint(self, team: str, week: int, season: int) -> SchemeFingerprint:
+        if self.include_ftn_ngs:
+            return self.get_enriched_scheme_fingerprint(team=team, week=week, season=season)
         row = FP.weekly_fingerprint(season, team, week)
         if row is None:
             raise DataGapError(
@@ -268,6 +273,94 @@ class CoachingEngineProvider(CoachingProvider):
             early_down_pass_rate=_fnum(row.get("early_down_pass_rate")),
             verification=Verification.COMPUTED,
             data_gap="; ".join(gaps),
+        )
+
+    def get_enriched_scheme_fingerprint(
+        self,
+        team: str,
+        week: int,
+        season: int,
+        causal_pregame: bool = True,
+    ) -> SchemeFingerprint:
+        """
+        Causal `< (season, week)` FTN charting (`motion_rate`, `play_action_rate`, `rpo_rate`)
+        + Next Gen Stats (`ttt_seconds`) scheme fingerprint enrichment (`BK-295`).
+        Never zero-fills missing charting fields; raises `DataGapError` when no base or
+        causal FTN/NGS history exists ahead of `(season, week)`.
+        """
+        from pathlib import Path as _Path
+        import pandas as _pd
+
+        row = FP.weekly_fingerprint(season, team, week)
+        repo_root = _Path(__file__).resolve().parents[2]
+        enr_pq = repo_root / "data" / "engine" / "coaching_ftn_ngs_team_week_2022_2026.parquet"
+        ftn_motion: Optional[float] = None
+        ftn_pa: Optional[float] = None
+        ftn_rpo: Optional[float] = None
+        ngs_ttt: Optional[float] = None
+        shotgun = _fnum(row.get("shotgun_rate")) if row else None
+        quick = _fnum(row.get("quick_game_rate")) if row else None
+        air_yds = _fnum(row.get("avg_air_yards")) if row else None
+        ed_pass = _fnum(row.get("early_down_pass_rate")) if row else None
+
+        norm_t = {"LA": "LAR", "STL": "LAR", "SD": "LAC", "OAK": "LV", "WSH": "WAS"}.get(
+            str(team).upper().strip(), str(team).upper().strip()
+        )
+        if enr_pq.is_file():
+            edf = _pd.read_parquet(enr_pq)
+            sub = edf[edf["team"] == norm_t].copy()
+            if causal_pregame:
+                sub = sub[
+                    (sub["season"] < int(season))
+                    | ((sub["season"] == int(season)) & (sub["week"] < int(week)))
+                ]
+            else:
+                sub = sub[(sub["season"] == int(season)) & (sub["week"] == int(week))]
+            sub = sub.sort_values(["season", "week"]).tail(8)
+            if len(sub) > 0:
+                if sub["motion_rate"].notna().any():
+                    ftn_motion = float(sub["motion_rate"].dropna().mean())
+                if sub["play_action_rate"].notna().any():
+                    ftn_pa = float(sub["play_action_rate"].dropna().mean())
+                if sub["rpo_rate"].notna().any():
+                    ftn_rpo = float(sub["rpo_rate"].dropna().mean())
+                if sub["ttt_seconds"].notna().any():
+                    ngs_ttt = float(sub["ttt_seconds"].dropna().mean())
+                if shotgun is None and "shotgun_rate" in sub.columns and sub["shotgun_rate"].notna().any():
+                    shotgun = float(sub["shotgun_rate"].dropna().mean())
+                if ed_pass is None and "early_down_pass_rate" in sub.columns and sub["early_down_pass_rate"].notna().any():
+                    ed_pass = float(sub["early_down_pass_rate"].dropna().mean())
+
+        if row is None and ftn_motion is None and ngs_ttt is None and shotgun is None:
+            raise DataGapError(
+                "coaching",
+                f"no weekly or causal FTN/NGS tendency history for {team} season={season} week={week}",
+            )
+
+        rem_gaps = []
+        if ftn_motion is None:
+            rem_gaps.append("motion_rate: no prior FTN charting rows")
+        if ftn_pa is None:
+            rem_gaps.append("play_action_rate: no prior FTN charting rows")
+        if ftn_rpo is None:
+            rem_gaps.append("rpo_rate: no prior FTN charting rows")
+        if ngs_ttt is None:
+            rem_gaps.append("ttt_seconds: no prior NGS passing rows")
+
+        return SchemeFingerprint(
+            team=team,
+            week=int(week),
+            season=int(season),
+            motion_rate=round(ftn_motion, 4) if ftn_motion is not None else None,
+            play_action_rate=round(ftn_pa, 4) if ftn_pa is not None else None,
+            shotgun_rate=round(shotgun, 4) if shotgun is not None else None,
+            rpo_rate=round(ftn_rpo, 4) if ftn_rpo is not None else None,
+            quickgame_rate=round(quick, 4) if quick is not None else None,
+            ttt_seconds=round(ngs_ttt, 4) if ngs_ttt is not None else None,
+            avg_air_yards=round(air_yds, 4) if air_yds is not None else None,
+            early_down_pass_rate=round(ed_pass, 4) if ed_pass is not None else None,
+            verification=Verification.COMPUTED,
+            data_gap="; ".join(rem_gaps) if rem_gaps else None,
         )
 
     # -- Pressure-answer adaptation (buildable-systems.md #24, additive) -----

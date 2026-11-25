@@ -205,6 +205,12 @@ PROOF_ARTIFACTS = {
     "phase94_revenge_rgi_arsb": REPO_ROOT / "data" / "engine" / "phase94_revenge_coordinator_animus_empirical_study_2026_11_24.json",
     "phase95_coupled_jacobian_orphan_unpark": REPO_ROOT / "data" / "engine" / "phase95_orphan_parked_remediation_and_jacobian_2026_11_24.json",
     "phase96_v44_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase96_v44_coupled_equilibrium_master_scoreboard_2026_11_24.json",
+    "phase97_deep_nflverse_spine": REPO_ROOT / "data" / "engine" / "phase97_deep_nflverse_spine_audit_2026_11_24.json",
+    "phase98_ccia_5surface_coupled": REPO_ROOT / "data" / "engine" / "phase98_ccia_5surface_coupled_audit_2026_11_24.json",
+    "phase98_nflfarm_36cycles_matrix": REPO_ROOT / "docs" / "engine" / "research" / "2026-11-24" / "nfl_farm_35cycles_and_orphan_recovery_matrix.json",
+    "phase99_closing_line_and_track2_gate": REPO_ROOT / "data" / "engine" / "phase99_closing_line_devig_and_track2_conjunction_audit_2026_11_24.json",
+    "phase100_universal_260_metrics": REPO_ROOT / "data" / "engine" / "universal_sports_metrics_encyclopedia_2026.json",
+    "phase101_v46_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase101_v46_universal_coupled_master_scoreboard_2026_11_24.json",
 }
 
 
@@ -228,13 +234,34 @@ class GSESovereignMasterEngine:
             eq_count = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V44",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V46",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),
             "thousand_equation_matrix_count": eq_count,
             "proof_artifacts_present": artifact_status,
             "all_core_proofs_present": all(artifact_status.values()),
+        }
+
+    def evaluate_universal_5surface_and_260_metrics(
+        self,
+        metric_code: str = "NFL_WOPR",
+        metric_inputs: Optional[Dict[str, float]] = None,
+        coupled_inputs: Optional[Dict[str, float]] = None,
+    ) -> Dict[str, Any]:
+        """Surface 7: 5-Surface Hand-in-Hand Coupled Equilibrium (`MCEI`) + 260-Metric 7-League Evaluator."""
+        from intelligence.kernels.coordinator_asymmetry_nflfarm35_multisurface_coupling_v45 import (
+            bk298_five_surface_coupled_equilibrium_propagator_mcei,
+            evaluate_five_surface_coupled_equilibrium,
+        )
+        from intelligence.kernels.universal_260_sports_metrics_encyclopedia_v46 import (
+            evaluate_universal_sport_metric,
+        )
+
+        return {
+            "five_surface_equilibrium": evaluate_five_surface_coupled_equilibrium(coupled_inputs or {}),
+            "five_surface_jacobian_laws": bk298_five_surface_coupled_equilibrium_propagator_mcei()["cross_surface_directional_laws"],
+            "metric_evaluation": evaluate_universal_sport_metric(metric_code, metric_inputs or {}),
         }
 
     def evaluate_coupled_equilibrium_and_multisport(
