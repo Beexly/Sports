@@ -136,14 +136,21 @@ class BehaviorSpecialist(Specialist):
                 try:
                     ps = providers.qb.get_pressure_splits(qb_id, req.game.get("week", 0),
                                                           req.game.get("season", 0))
-                    if ps.int_rate_clean is not None and ps.int_rate_pressure is not None:
+                    if getattr(ps, "int_rate_clean", None) is not None and getattr(ps, "int_rate_pressure", None) is not None:
                         claims.append(Claim(
                             text=f"{p.name} INT rate: clean {ps.int_rate_clean:.3f} vs "
                                  f"pressure {ps.int_rate_pressure:.3f}",
                             source="qb_provider/get_pressure_splits",
                             verification=ps.verification))
+                    if getattr(ps, "epa_per_dropback_clean", None) is not None and getattr(ps, "epa_per_dropback_pressure", None) is not None:
+                        claims.append(Claim(
+                            text=f"{p.name} EPA/dropback: clean {ps.epa_per_dropback_clean:+.3f} vs "
+                                 f"pressure {ps.epa_per_dropback_pressure:+.3f}",
+                            source="qb_provider/get_pressure_splits",
+                            verification=ps.verification,
+                            value=float(ps.epa_per_dropback_pressure - ps.epa_per_dropback_clean)))
                 except DataGapError:
-                    pass  # pressure splits PARKED (map #8); profile claims still stand
+                    pass  # Map #8 UNPARKED when sourced; omit silently if week lacks splits (P1 honesty)
             except DataGapError as e:
                 claims.append(Claim(text=f"QB {qb_id} data unavailable: {e.reason}",
                                     source="qb_provider", verification=Verification.INFERENCE,
@@ -199,6 +206,9 @@ class AdversarySpecialist(Specialist):
             breaking_condition="adversary must cite observed values, not vibes")]
         return SpecialistOutput(agent=self.name, claims=tuple(claims))
 
+
+# Canonical alias referenced by BK-288 / Map #8 QB Pressure Sensitivity registry
+QBSpecialist = BehaviorSpecialist
 
 DEFAULT_SPECIALISTS: tuple[Specialist, ...] = (
     StatSpecialist(), SchemeSpecialist(), BehaviorSpecialist(), SignalSpecialist(),

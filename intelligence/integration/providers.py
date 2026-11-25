@@ -54,7 +54,7 @@ class QBBehaviorProfile:
 
 @dataclass(frozen=True)
 class PressureSplits:
-    """Clean-vs-pressured efficiency splits. c09-map.md #8: PARKED until sourced."""
+    """Clean-vs-pressured efficiency splits (c09-map.md #8: UNPARKED via c02 + PFR AdvStats)."""
     qb_id: str
     int_rate_clean: Optional[float] = None
     int_rate_pressure: Optional[float] = None

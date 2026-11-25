@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Iterable, Optional
 
 import numpy as np
 import pandas as pd
@@ -413,6 +413,10 @@ def compute_nfl4th_decision_wp(
     posteam_spread: float = 0.0,
     total_line: float = 44.5,
     is_dome: bool = False,
+    posteam_timeouts: int = 3,
+    defteam_timeouts: int = 3,
+    is_home: Optional[bool] = None,
+    receive_2h_ko: Optional[bool] = None,
 ) -> dict[str, Any]:
     """Delegate directly to `bk249_nfl4th_exact_wp_decision_engine` (`nflverse/nfl4th` `R/decision_functions.R`)."""
     from intelligence.kernels.nflverse_reference_4th_seed_ngsclean_ftn_pfr_v41 import (
@@ -427,9 +431,13 @@ def compute_nfl4th_decision_wp(
         score_diff=score_diff,
         game_seconds_remaining=sec,
         qtr=qtr_est,
+        posteam_timeouts=posteam_timeouts,
+        defteam_timeouts=defteam_timeouts,
         posteam_spread=posteam_spread,
         total_line=total_line,
         is_dome=is_dome,
+        home=is_home,
+        receive_2h_ko=receive_2h_ko,
     )
 
 

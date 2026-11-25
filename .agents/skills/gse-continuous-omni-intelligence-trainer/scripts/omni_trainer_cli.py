@@ -28,7 +28,14 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="GSE Continuous Omni-Intelligence Trainer CLI")
     ap.add_argument(
         "--action",
-        choices=["status", "audit-sheaf", "omega-v4-selftest", "pareto-scoreboard", "motif-falsifier-lab"],
+        choices=[
+            "status",
+            "audit-sheaf",
+            "omega-v4-selftest",
+            "pareto-scoreboard",
+            "motif-falsifier-lab",
+            "v44-coupled-scoreboard",
+        ],
         default="status",
     )
     ap.add_argument("--output", type=Path, required=True, help="Destination JSON file path")
@@ -62,6 +69,9 @@ def main() -> None:
     elif args.action == "motif-falsifier-lab":
         p66 = REPO_ROOT / "data" / "engine" / "phase66_motif_6item_falsifier_verdicts_2026_11_24.json"
         payload = json.loads(p66.read_text(encoding="utf-8"))
+    elif args.action == "v44-coupled-scoreboard":
+        p96 = REPO_ROOT / "data" / "engine" / "phase96_v44_coupled_equilibrium_master_scoreboard_2026_11_24.json"
+        payload = json.loads(p96.read_text(encoding="utf-8"))
     else:
         p75 = REPO_ROOT / "data" / "engine" / "phase75_v35_credal_blackwell_master_scoreboard_2026_11_24.json"
         p67 = REPO_ROOT / "data" / "engine" / "phase67_v30_pareto_spci_master_scoreboard_2026_11_24.json"

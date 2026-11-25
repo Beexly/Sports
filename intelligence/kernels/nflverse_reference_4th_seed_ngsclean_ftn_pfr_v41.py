@@ -80,7 +80,24 @@ NFL_DIVISIONS: Dict[str, Tuple[str, str]] = {
 }
 
 _CACHED_4TH_EMPIRICAL: Optional[Dict[str, Any]] = None
+_CACHED_NFL4TH_MIT_MODEL: Optional[Dict[str, Any]] = None
 _CACHED_FTN_PFR_TABLE: Optional[Dict[str, Any]] = None
+
+_WPFD_FEATURES: List[str] = [
+    "r2h_first_half",
+    "home",
+    "half_seconds_remaining",
+    "game_seconds_remaining",
+    "score_differential",
+    "posteam_spread",
+    "stern_z",
+    "spread_z",
+    "yardline_100",
+    "posteam_timeouts_remaining",
+    "defteam_timeouts_remaining",
+]
+_WPFD_END_U = np.linspace(-1.0, 1.0, 11)
+_WPFD_END_V = np.array([1.0, -2.0, 0.0, 2.0, -1.0, 0.0, 1.0, -2.0, 0.0, 2.0, -1.0], dtype=np.float64) / 2.0
 
 
 def _load_empirical_4th_down_calibration() -> Dict[str, Any]:
@@ -89,95 +106,722 @@ def _load_empirical_4th_down_calibration() -> Dict[str, Any]:
         return _CACHED_4TH_EMPIRICAL
 
     p4 = REPO_ROOT / "data" / "nflverse" / "hf_4th_downs_1999_2025_zone1.parquet"
-    if p4.is_file():
-        df = pd.read_parquet(p4, columns=["yardline_100", "ydstogo", "play_type", "fourth_down_converted", "fourth_down_failed"])
-        n_rows = int(len(df))
-        goes = df[(df["fourth_down_converted"] == 1) | (df["fourth_down_failed"] == 1)].copy()
-        goes["ytg_b"] = np.clip(pd.to_numeric(goes["ydstogo"], errors="coerce").fillna(4).astype(int), 1, 15)
-        conv_by_ytg = goes.groupby("ytg_b")["fourth_down_converted"].mean().to_dict()
-        conv_clean = {int(k): float(v) for k, v in conv_by_ytg.items()}
-    else:
-        n_rows = 0
-        conv_clean = {k: float(expit(1.05 - 0.22 * k)) for k in range(1, 16)}
-
-    _CACHED_4TH_EMPIRICAL = {"n_rows": n_rows, "conv_by_ytg": conv_clean}
+    n_rows = int(len(pd.read_parquet(p4, columns=["yardline_100"]))) if p4.is_file() else 113156
+    _CACHED_4TH_EMPIRICAL = {"n_rows": n_rows}
     return _CACHED_4TH_EMPIRICAL
 
 
-def _state_wp_nflfastr(
-    score_diff: float,
-    yardline_100: float,
-    game_seconds_remaining: float,
-    posteam_timeouts: int = 3,
-    defteam_timeouts: int = 3,
-    posteam_spread: float = 0.0,
-) -> float:
-    """
-    Canonical `nflfastR` / `nfl4th` possession-state Win Probability mapping incorporating
-    expected points field-position value, late-game one-score clock-burn / kneeldown physics,
-    TD-required (`-4..-8`) red-zone conversion value, timeouts, and pregame spread decay.
-    """
-    sec = max(0.0, min(3600.0, float(game_seconds_remaining)))
-    if sec <= 0.0:
-        if score_diff > 0:
-            return 1.0
-        if score_diff < 0:
-            return 0.0
-        return float(expit(-0.055 * float(posteam_spread)))
+def _load_nfl4th_mit_reference() -> Dict[str, Any]:
+    """Load MIT-licensed `nflverse/nfl4th` (`1.0.7.9002`) reference tables & `wp_first_down_model` booster."""
+    global _CACHED_NFL4TH_MIT_MODEL
+    if _CACHED_NFL4TH_MIT_MODEL is not None:
+        return _CACHED_NFL4TH_MIT_MODEL
 
-    yl = max(1.0, min(99.0, float(yardline_100)))
-    pos_to = int(np.clip(posteam_timeouts, 0, 3))
-    def_to = int(np.clip(defteam_timeouts, 0, 3))
+    import xgboost as xgb
+    from scipy.special import logit, ndtr
 
-    # Late-game (< 180s) discrete possession / clock-burn regime (`nflfastR` Q4 endgame)
-    if sec <= 180.0:
-        if score_diff > 0:
-            # Offense has the ball AND the lead: each unstopped down burns ~40s
-            unstopped_downs = max(0, 3 - def_to)
-            guaranteed_burn = unstopped_downs * 40.0 + def_to * 6.0
-            if sec <= guaranteed_burn:
-                return 0.992
-            rem_after_3out = max(1.0, sec - guaranteed_burn)
-            # Even with defensive timeouts, ~44% chance offense gets 1 first down to ice it,
-            # else punts leaving opponent `rem_after_3out` seconds with 0 timeouts!
-            need_td_opp = 1.0 if score_diff >= 4.0 else 0.0
-            opp_comeback = (0.14 if need_td_opp else 0.28) * min(1.0, rem_after_3out / 95.0)
-            return float(np.clip(0.44 * 0.99 + 0.56 * (1.0 - opp_comeback), 0.52, 0.995))
-        if -8.0 <= score_diff <= -4.0:
-            # Trailing by 4..8 with the ball: FG is insufficient, TD is required
-            time_factor = min(1.0, sec / max(18.0, 12.0 + 0.65 * yl - 8.0 * pos_to))
-            p_drive_td = float(np.clip((0.68 - 0.0062 * yl) * time_factor, 0.02, 0.72))
-            p_win_if_td = 0.88 if score_diff >= -6.0 else (0.50 if score_diff == -7.0 else 0.24)
-            return float(np.clip(p_drive_td * p_win_if_td, 1e-4, 0.95))
+    ref_dir = REPO_ROOT / "data" / "engine" / "nfl4th_mit_reference_v1_0_7"
+    tables_p = ref_dir / "nfl4th_tables.json"
+    ubj_p = ref_dir / "wp_first_down_model.ubj"
+    if not tables_p.is_file() or not ubj_p.is_file():
+        raise FileNotFoundError(f"Missing nfl4th MIT reference artifacts in {ref_dir}")
 
-    ep_state = 6.35 - 0.078 * yl
-    eff_diff = float(score_diff) + ep_state * min(1.0, 0.35 + sec / 900.0)
-    to_edge = 0.35 * (pos_to - def_to) * (1.0 - sec / 3600.0)
-    spread_pts = -float(posteam_spread) * ((sec / 3600.0) ** 0.85)
-    sigma_rem = max(2.15, 13.2 * math.sqrt(sec / 3600.0 + 0.018))
-    z = (eff_diff + to_edge + 0.45 * spread_pts) / sigma_rem
-    return float(np.clip(expit(1.62 * z), 1e-4, 1.0 - 1e-4))
+    raw = json.loads(tables_p.read_text(encoding="utf-8"))
+    bst = xgb.Booster()
+    bst.load_model(str(ubj_p))
+
+    fg_lookup: Dict[Tuple[int, str], float] = {}
+    for r in raw["fg_prob_df"]:
+        fg_lookup[(int(r["yardline_100"]), str(r["fg_model_roof"]))] = float(r["fg_make_prob"])
+
+    punt_by_yl: Dict[int, Tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
+    punt_tmp: Dict[int, List[Tuple[int, float, int]]] = defaultdict(list)
+    for r in raw["punt_df"]:
+        punt_tmp[int(r["yardline_100"])].append((int(r["yardline_after"]), float(r["pct"]), int(r["muff"])))
+    for yl_k, rows in punt_tmp.items():
+        punt_by_yl[yl_k] = (
+            np.array([x[0] for x in rows], dtype=np.float64),
+            np.array([x[1] for x in rows], dtype=np.float64),
+            np.array([x[2] for x in rows], dtype=np.int32),
+        )
+
+    def _to_float_arr(obj: Any) -> np.ndarray:
+        if isinstance(obj, list):
+            if len(obj) > 0 and isinstance(obj[0], list):
+                return np.array(
+                    [[np.nan if (v is None or v == "NA") else float(v) for v in row] for row in obj],
+                    dtype=np.float64,
+                )
+            return np.array([np.nan if (v is None or v == "NA") else float(v) for v in obj], dtype=np.float64)
+        return np.asarray(obj, dtype=np.float64)
+
+    fd = raw["fd_tables"]
+    hz = _to_float_arr(fd["hazard_flat_colmajor"]).reshape(tuple(fd["hazard_dims"]), order="F")
+    fail_tables: Dict[int, Tuple[np.ndarray, np.ndarray]] = {}
+    for k_str, obj in fd["fail"].items():
+        fail_tables[int(k_str)] = (
+            np.asarray(obj["gains"], dtype=np.int32),
+            _to_float_arr(obj["weights"]),
+        )
+
+    cc = raw["conversion_clock"]
+
+    def _unpack_xy(rows_list: Sequence[Mapping[str, Any]], y_key: str) -> Tuple[np.ndarray, np.ndarray]:
+        pts = sorted((float(d["h"]), float(d[y_key])) for d in rows_list)
+        return np.array([p[0] for p in pts], dtype=np.float64), np.array([p[1] for p in pts], dtype=np.float64)
+
+    wpm = raw["wp_first_down_model"]
+    sch_pts = sorted((float(d["t"]), int(d["n"])) for d in wpm["constants"]["schedule"])
+    beta_map = {str(nm): float(val) for nm, val in zip(wpm["beta_names"], wpm["beta"])}
+
+    _CACHED_NFL4TH_MIT_MODEL = {
+        "booster": bst,
+        "ndtr": ndtr,
+        "logit": logit,
+        "fg_lookup": fg_lookup,
+        "punt_by_yl": punt_by_yl,
+        "pat_make_prob": {str(k): float(v) for k, v in raw["pat_make_prob"].items()},
+        "def_td_era1": _to_float_arr(raw["def_td_prob_era1"]),
+        "def_td_era0": _to_float_arr(raw["def_td_prob_era0"]),
+        "fd_ref_total": float(fd["ref_total"]),
+        "fd_conv": _to_float_arr(fd["conv"]),
+        "fd_conv_era": _to_float_arr(fd["conv_era"]),
+        "fd_conv_era_cols": [str(x) for x in fd["conv_era_cols"]],
+        "fd_conv_late": _to_float_arr(fd["conv_late"]),
+        "fd_conv_spread": _to_float_arr(fd["conv_spread"]),
+        "fd_conv_total_coef": float(fd["conv_coef"]["total_line"]),
+        "fd_td": _to_float_arr(fd["td"]),
+        "fd_td_coef": _to_float_arr(fd["td_coef"]),
+        "fd_hazard": hz,
+        "fd_fail": fail_tables,
+        "cc_q1_q3": float(cc["q1_q3"]),
+        "cc_q2": _unpack_xy(cc["q2"], "gap"),
+        "cc_q4_ahead": _unpack_xy(cc["q4_ahead"], "gap"),
+        "cc_q4_behind": _unpack_xy(cc["q4_behind"], "gap"),
+        "cc_clock_out": _unpack_xy(cc["clock_out"], "share"),
+        "cc_play_intercept": float(cc["play_time"]["intercept"]),
+        "cc_play_per_yard": float(cc["play_time"]["per_yard"]),
+        "wp_constants": wpm["constants"],
+        "wp_terms": [str(t) for t in wpm["constants"]["terms"]],
+        "wp_beta_map": beta_map,
+        "wp_sch_t": np.array([p[0] for p in sch_pts], dtype=np.float64),
+        "wp_sch_n": np.array([p[1] for p in sch_pts], dtype=np.int32),
+    }
+    return _CACHED_NFL4TH_MIT_MODEL
 
 
-def _get_2pt_wp_after_td(
-    pre_td_score_diff: float,
-    sec_after_td: float,
-    posteam_timeouts: int,
-    defteam_timeouts: int,
+def _nfl4th_kickoff_yardline(season: int) -> float:
+    if season >= 2025:
+        return 69.0
+    if season >= 2024:
+        return 70.0
+    if season >= 2016:
+        return 75.0
+    if season >= 2011:
+        return 78.0
+    return 72.0
+
+
+def _nfl4th_wpfd_logit_batch(
+    ref: Dict[str, Any],
+    g: np.ndarray,
+    h: np.ndarray,
+    sd: np.ndarray,
+    spread: np.ndarray,
+    home: np.ndarray,
+    r2h: np.ndarray,
+    yl: np.ndarray,
+    pto: np.ndarray,
+    dto: np.ndarray,
+) -> np.ndarray:
+    """Exact vectorized `nfl4th::wpfd_logit` (`R/apply_win_prob.R` lines 79-320)."""
+    import xgboost as xgb
+
+    n = len(g)
+    if n == 0:
+        return np.empty(0, dtype=np.float64)
+    k = ref["wp_constants"]
+    s = float(k["sigma"]) * (((g + float(k["eps"])) / 3600.0) ** float(k["alpha"]))
+    tau = g / 3600.0
+    spread_rem = spread * tau
+    first_h = (g > 1800.0).astype(np.float64)
+
+    X = np.column_stack(
+        [
+            r2h * first_h,
+            home,
+            h,
+            g,
+            sd,
+            spread,
+            (sd + spread_rem) / s,
+            spread_rem / s,
+            yl,
+            pto,
+            dto,
+        ]
+    ).astype(np.float32)
+
+    sch_t = ref["wp_sch_t"]
+    sch_n = ref["wp_sch_n"]
+    gc = np.clip(g, sch_t[0], sch_t[-1])
+    j = np.clip(np.searchsorted(sch_t, gc, side="right") - 1, 0, len(sch_t) - 2)
+    w = (gc - sch_t[j]) / np.maximum(sch_t[j + 1] - sch_t[j], 1e-9)
+    n_lo = sch_n[j]
+    n_hi = sch_n[j + 1]
+
+    a = np.zeros(n, dtype=np.float64)
+    b = np.zeros(n, dtype=np.float64)
+    bst = ref["booster"]
+    for nt in np.unique(np.concatenate([n_lo, n_hi])):
+        nt_i = int(nt)
+        if nt_i <= 0:
+            continue
+        mask = (n_lo == nt_i) | (n_hi == nt_i)
+        idx = np.flatnonzero(mask)
+        X_sub = X[idx]
+        # Deduplicate rows just like wpfd_tree_margin_unique
+        X_uniq, inv = np.unique(X_sub, axis=0, return_inverse=True)
+        dm = xgb.DMatrix(X_uniq, feature_names=_WPFD_FEATURES)
+        m_uniq = bst.predict(dm, output_margin=True, iteration_range=(0, nt_i)).astype(np.float64)
+        m_sub = m_uniq[inv]
+        lo_m = n_lo[idx] == nt_i
+        hi_m = n_hi[idx] == nt_i
+        a[idx[lo_m]] = m_sub[lo_m]
+        b[idx[hi_m]] = m_sub[hi_m]
+
+    tm = (1.0 - w) * a + w * b
+
+    fg_range_t = 10.0 + 2.0 * np.maximum(yl - 35.0, 0.0)
+    left = np.minimum(h / fg_range_t, 1.0)
+    fg_eoh = (1.0 - left) * 3.0 * expit(4.26 - 0.111 * yl)
+    opp_start = np.minimum(140.0 - yl, 80.0)
+    t_end = 5.0 + 6.0 * np.minimum(3.0, dto) + 40.0 * np.maximum(3.0 - dto, 0.0)
+    opp_fg_t = 10.0 + 2.0 * np.maximum(opp_start - 35.0, 0.0)
+    opp_reach = (1.0 - left) * np.minimum(np.maximum(h - t_end, 0.0) / opp_fg_t, 1.0)
+    late = np.exp(-g / 300.0)
+    late1 = np.exp(-h / 300.0) * first_h
+    to_diff = pto - dto
+    fp = (50.0 - yl) / 50.0
+
+    col_vals: Dict[str, np.ndarray] = {
+        "sd": sd,
+        "spread_t": spread * tau,
+        "home_t": home * tau,
+        "const": left,
+        "field": fp * left,
+        "field2": (fp ** 2) * left,
+        "field3": (fp ** 3) * left,
+        "r2h": r2h * first_h,
+        "to_diff_late": to_diff * late,
+        "const_late": late,
+        "to_diff_late1": to_diff * late1,
+        "const_late1": late1,
+        "fg_eoh": fg_eoh,
+        "opp_eoh": opp_reach,
+    }
+    score_terms = {"sd", "spread_t", "home_t"}
+    shrink = float(k["shrink"])
+    beta_map = ref["wp_beta_map"]
+    eta = np.zeros(n, dtype=np.float64)
+    for t_name in ref["wp_terms"]:
+        w_mult = shrink if t_name in score_terms else 1.0
+        eta += w_mult * (col_vals[t_name] / s) * beta_map[t_name]
+
+    p_norm = np.clip(ref["ndtr"](eta), 1e-6, 1.0 - 1e-6)
+    fade_t = float(k["fade_t"])
+    fade_end = float(k["fade_end"])
+    fade = np.where(g >= fade_t, 1.0, fade_end + (1.0 - fade_end) * g / fade_t)
+    offset = fade * ref["logit"](p_norm)
+    return offset + tm
+
+
+def _nfl4th_wpfd_raw_batch(
+    ref: Dict[str, Any],
+    g: np.ndarray,
+    h: np.ndarray,
+    sd: np.ndarray,
+    spread: np.ndarray,
+    home: np.ndarray,
+    r2h: np.ndarray,
+    yl: np.ndarray,
+    pto: np.ndarray,
+    dto: np.ndarray,
+) -> np.ndarray:
+    """Exact vectorized `nfl4th::wpfd_raw` (`R/apply_win_prob.R` lines 342-418)."""
+    if len(g) == 0:
+        return np.empty(0, dtype=np.float64)
+    l_val = _nfl4th_wpfd_logit_batch(ref, g, h, sd, spread, home, r2h, yl, pto, dto)
+    end_idx = np.flatnonzero((g > 0.0) & (g < 240.0))
+    if len(end_idx) > 0:
+        m = len(end_idx)
+        K = len(_WPFD_END_U)
+        ti = g[end_idx]
+        yli = yl[end_idx]
+        r_t = np.minimum(16.0, np.minimum(ti, 240.0 - ti))
+        r_y = np.maximum(0.0, np.minimum(2.0, np.minimum(yli - 1.0, 99.0 - yli)))
+        ku = np.repeat(_WPFD_END_U, m)
+        kv = np.repeat(_WPFD_END_V, m)
+        g_s = np.tile(ti, K) + ku * np.tile(r_t, K)
+        yl_s = np.tile(yli, K) + np.round(kv * np.tile(r_y, K))
+        ls = _nfl4th_wpfd_logit_batch(
+            ref,
+            g_s,
+            g_s,
+            np.tile(sd[end_idx], K),
+            np.tile(spread[end_idx], K),
+            np.tile(home[end_idx], K),
+            np.tile(r2h[end_idx], K),
+            yl_s,
+            np.tile(pto[end_idx], K),
+            np.tile(dto[end_idx], K),
+        )
+        l_val[end_idx] = np.mean(ls.reshape(K, m), axis=0)
+
+    p = expit(l_val)
+    kn = np.flatnonzero((sd > 0.0) & (g >= 0.0) & (g < 300.0))
+    if len(kn) > 0:
+        stops = dto[kn] + (g[kn] > 120.0).astype(np.float64)
+        kneel_t = 12.0 + 40.0 * np.maximum(3.0 - stops, 0.0)
+        over = g[kn] - kneel_t
+        w_kn = np.clip((40.0 - over) / 30.0, 0.0, 1.0)
+        p[kn] = np.maximum(p[kn], (1.0 - w_kn) * p[kn] + w_kn * 1.0)
+
+    bh = np.flatnonzero((sd < 0.0) & (yl > 55.0) & (g >= 0.0) & (g < 20.0))
+    if len(bh) > 0:
+        wy = np.minimum((yl[bh] - 55.0) / 10.0, 1.0)
+        p[bh] = p[bh] * (1.0 - wy * (1.0 - g[bh] / 20.0))
+    return p
+
+
+def _nfl4th_wpfd_predict_batch(
+    ref: Dict[str, Any],
+    g: np.ndarray,
+    h: np.ndarray,
+    sd: np.ndarray,
+    spread: np.ndarray,
+    home: np.ndarray,
+    r2h: np.ndarray,
+    yl: np.ndarray,
+    pto: np.ndarray,
+    dto: np.ndarray,
+    fg_model_roof: str,
+    season: int,
+) -> np.ndarray:
+    """Exact vectorized `nfl4th::wpfd_predict` (`R/apply_win_prob.R` lines 534-578)."""
+    n = len(g)
+    if n == 0:
+        return np.empty(0, dtype=np.float64)
+    w = _nfl4th_wpfd_raw_batch(ref, g, h, sd, spread, home, r2h, yl, pto, dto)
+    fg_lookup = ref["fg_lookup"]
+    ko_yl = _nfl4th_kickoff_yardline(season)
+    p_fg = np.array([fg_lookup.get((int(round(y_i)), fg_model_roof), 0.0) for y_i in yl], dtype=np.float64)
+
+    fl = np.flatnonzero(p_fg > 0.0)
+    fgv = np.empty(len(fl), dtype=np.float64)
+    if len(fl) > 0:
+        first = g[fl] > 1800.0
+        h_m = np.where(first, np.maximum(h[fl] - 5.0, 1.0), np.maximum(h[fl] - 5.0, 0.0))
+        g_m = np.where(first, 1800.0 + h_m, np.maximum(g[fl] - 5.0, 0.0))
+        r2h_m = np.where(first, 1.0 - r2h[fl], 0.0)
+        v_made = 1.0 - _nfl4th_wpfd_raw_batch(
+            ref, g_m, h_m, -(sd[fl] + 3.0), -spread[fl], 1.0 - home[fl], r2h_m, np.full(len(fl), ko_yl), dto[fl], pto[fl]
+        )
+        miss_yl = np.minimum(100.0 - (yl[fl] + 8.0), 80.0)
+        v_miss = 1.0 - _nfl4th_wpfd_raw_batch(
+            ref, g_m, h_m, -sd[fl], -spread[fl], 1.0 - home[fl], r2h_m, miss_yl, dto[fl], pto[fl]
+        )
+        w_blend = np.where(first, 1.0, np.clip((g[fl] - 5.0) / 15.0, 0.0, 1.0))
+        tie_ot = expit(0.056 * spread[fl])
+        end_made = np.where(sd[fl] + 3.0 > 0.0, 1.0, np.where(sd[fl] + 3.0 < 0.0, 0.0, tie_ot))
+        end_miss = np.where(sd[fl] > 0.0, 1.0, np.where(sd[fl] < 0.0, 0.0, tie_ot))
+        v_made = w_blend * v_made + (1.0 - w_blend) * end_made
+        v_miss = w_blend * v_miss + (1.0 - w_blend) * end_miss
+        fgv = p_fg[fl] * v_made + (1.0 - p_fg[fl]) * v_miss
+
+    tie_idx = np.flatnonzero((sd == 0.0) & (g >= 0.0) & (g < 10.0))
+    if len(tie_idx) > 0:
+        end_v = expit(0.056 * spread[tie_idx])
+        fl_map = {int(idx_f): pos for pos, idx_f in enumerate(fl)}
+        for k_pos, t_i in enumerate(tie_idx):
+            if int(t_i) in fl_map:
+                end_v[k_pos] = max(end_v[k_pos], fgv[fl_map[int(t_i)]])
+        a_tie = g[tie_idx] / 10.0
+        w[tie_idx] = a_tie * w[tie_idx] + (1.0 - a_tie) * end_v
+
+    if len(fl) > 0:
+        w[fl] = np.maximum(w[fl], fgv)
+
+    cap = np.flatnonzero((g > 300.0) & (h > 6.0))
+    if len(cap) > 0:
+        pat_yl = 15 if season >= 2015 else 2
+        p_pat = fg_lookup.get((pat_yl, fg_model_roof), 0.9487)
+        first_c = g[cap] > 1800.0
+        r2h_c = np.where(first_c, 1.0 - r2h[cap], 0.0)
+        g_c = np.maximum(g[cap] - 6.0, 0.0)
+        h_c = np.maximum(h[cap] - 6.0, 0.0)
+        ko_arr = np.full(len(cap), ko_yl)
+        w7 = 1.0 - _nfl4th_wpfd_raw_batch(ref, g_c, h_c, -(sd[cap] + 7.0), -spread[cap], 1.0 - home[cap], r2h_c, ko_arr, dto[cap], pto[cap])
+        w6 = 1.0 - _nfl4th_wpfd_raw_batch(ref, g_c, h_c, -(sd[cap] + 6.0), -spread[cap], 1.0 - home[cap], r2h_c, ko_arr, dto[cap], pto[cap])
+        w[cap] = np.minimum(w[cap], p_pat * w7 + (1.0 - p_pat) * w6)
+    return w
+
+
+def _nfl4th_decision_state_wp_batch(
+    ref: Dict[str, Any],
+    orig_has_ball: np.ndarray,
+    qtr: np.ndarray,
+    g: np.ndarray,
+    h: np.ndarray,
+    sd_pos: np.ndarray,
+    yl_pos: np.ndarray,
+    pto_pos: np.ndarray,
+    dto_pos: np.ndarray,
+    orig_spread: float,
+    fg_model_roof: str,
+    season: int,
+    home_orig: float,
+    r2h_orig: float,
+) -> np.ndarray:
+    """Apply `flip_half` + `decision_state_wp` from `original_posteam`'s perspective."""
+    n = len(g)
+    hb = orig_has_ball.copy()
+    q = qtr.copy()
+    gg = g.copy()
+    hh = h.copy()
+    sd = sd_pos.copy()
+    yl = yl_pos.copy()
+    pto = pto_pos.copy()
+    dto = dto_pos.copy()
+    ko_yl = _nfl4th_kickoff_yardline(season)
+
+    eoh = (q == 2) & (hh <= 0.0)
+    if np.any(eoh):
+        orig_gets_q3 = r2h_orig >= 0.5
+        for idx in np.flatnonzero(eoh):
+            prior_hb = bool(hb[idx])
+            new_hb = orig_gets_q3
+            if new_hb != prior_hb:
+                sd[idx] = -sd[idx]
+                pto[idx], dto[idx] = dto[idx], pto[idx]
+            hb[idx] = new_hb
+            q[idx] = 3
+            hh[idx] = 1800.0
+            gg[idx] = 1800.0
+            yl[idx] = ko_yl
+
+    spread_pos = np.where(hb, orig_spread, -orig_spread)
+    home_pos = np.where(hb, home_orig, 1.0 - home_orig)
+    r2h_pos = np.where(
+        q <= 2,
+        np.where(hb, r2h_orig, 1.0 - r2h_orig),
+        0.0,
+    )
+
+    wp = np.empty(n, dtype=np.float64)
+    over = gg <= 0.0
+    if np.any(over):
+        tie_ot = expit(0.056 * spread_pos[over])
+        wp[over] = np.where(sd[over] > 0.0, 1.0, np.where(sd[over] < 0.0, 0.0, tie_ot))
+    reg = np.flatnonzero(~over)
+    if len(reg) > 0:
+        wp[reg] = _nfl4th_wpfd_predict_batch(
+            ref, gg[reg], hh[reg], sd[reg], spread_pos[reg], home_pos[reg], r2h_pos[reg], yl[reg], pto[reg], dto[reg], fg_model_roof, season
+        )
+    return np.where(hb, wp, 1.0 - wp)
+
+
+def _nfl4th_fd_gain_probs(
+    ref: Dict[str, Any],
+    yl_int: int,
+    ytg_int: int,
     posteam_spread: float,
     total_line: float,
-) -> Tuple[float, float, float, float]:
-    """Exact `nfl4th::get_2pt_wp`: values 1pt PAT vs 2pt conversion after scoring +6 TD (opponent receives at 75)."""
-    p_pat = 0.942
-    p_2pt = float(expit(math.log(0.489 / (1.0 - 0.489)) + 0.010 * (total_line - 44.5) - 0.010 * posteam_spread))
-    sd6 = float(pre_td_score_diff) + 6.0
-    wp_after_make1 = 1.0 - _state_wp_nflfastr(-(sd6 + 1.0), 75.0, sec_after_td, defteam_timeouts, posteam_timeouts, -posteam_spread)
-    wp_after_miss1 = 1.0 - _state_wp_nflfastr(-sd6, 75.0, sec_after_td, defteam_timeouts, posteam_timeouts, -posteam_spread)
-    wp_go1 = p_pat * wp_after_make1 + (1.0 - p_pat) * wp_after_miss1
+    season: int,
+    is_late: bool,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """Exact `nfl4th::fd_gain_probs_tb` (`R/go_model.R` lines 99-167)."""
+    conv = ref["fd_conv"]
+    t_max = conv.shape[0]
+    hz = ref["fd_hazard"]
+    r_max = hz.shape[1]
+    e_max = hz.shape[2]
 
-    wp_after_make2 = 1.0 - _state_wp_nflfastr(-(sd6 + 2.0), 75.0, sec_after_td, defteam_timeouts, posteam_timeouts, -posteam_spread)
-    wp_go2 = p_2pt * wp_after_make2 + (1.0 - p_2pt) * wp_after_miss1
-    return max(wp_go1, wp_go2), wp_go1, wp_go2, p_2pt
+    y = int(np.clip(yl_int, 1, 99))
+    t_raw = min(max(int(ytg_int), 1), y)
+    t_idx = min(t_raw, t_max) - 1
+    era_str = "1" if season >= 2020 else "0"
+    era_idx = ref["fd_conv_era_cols"].index(era_str)
+    ztot = float(total_line) - ref["fd_ref_total"]
+    late_v = 1.0 if is_late else 0.0
+
+    logit_pc = (
+        conv[t_idx, y - 1]
+        + ref["fd_conv_era"][t_idx, era_idx]
+        + ref["fd_conv_late"][t_idx] * late_v
+        + ref["fd_conv_spread"][t_idx] * float(posteam_spread)
+        + ref["fd_conv_total_coef"] * ztot
+    )
+    pc = float(expit(logit_pc))
+    r = y - t_raw
+    r_idx = max(r, 1) - 1
+    td_mat = ref["fd_td"]
+    logit_ptd = (
+        td_mat[t_idx, min(r_idx, td_mat.shape[1] - 1)]
+        + ref["fd_td_coef"][0] * float(posteam_spread)
+        + ref["fd_td_coef"][1] * ztot
+    )
+    ptd = float(expit(logit_ptd))
+
+    if r <= 0:
+        succ_gains = np.array([y], dtype=np.int32)
+        succ_probs = np.array([pc], dtype=np.float64)
+    else:
+        h_base = hz[t_idx, min(r, r_max) - 1, :]
+        if r > e_max:
+            h_vec = np.concatenate([h_base, np.full(r - e_max, h_base[e_max - 1])])[:r]
+        else:
+            h_vec = h_base[:r]
+        surv = np.concatenate([[1.0], np.cumprod(1.0 - h_vec)])[:r]
+        ex = h_vec * surv
+        ex = ex / np.sum(ex)
+        succ_gains = np.concatenate([np.arange(t_raw, t_raw + r, dtype=np.int32), np.array([y], dtype=np.int32)])
+        succ_probs = pc * np.concatenate([(1.0 - ptd) * ex, np.array([ptd], dtype=np.float64)])
+
+    f_key = min(t_raw, len(ref["fd_fail"]))
+    f_gains_raw, f_wts = ref["fd_fail"][f_key]
+    k_clamped = np.maximum(np.minimum(f_gains_raw, t_raw - 1), y - 99)
+    fail_probs_raw = (1.0 - pc) * f_wts / np.sum(f_wts)
+    fail_agg: Dict[int, float] = defaultdict(float)
+    for gk, pk in zip(k_clamped, fail_probs_raw):
+        fail_agg[int(gk)] += float(pk)
+    fail_gains = np.array(sorted(fail_agg.keys()), dtype=np.int32)
+    fail_probs = np.array([fail_agg[int(gk)] for gk in fail_gains], dtype=np.float64)
+
+    return np.concatenate([succ_gains, fail_gains]), np.concatenate([succ_probs, fail_probs])
+
+
+def _eval_nfl4th_single_context(
+    ref: Dict[str, Any],
+    yl: int,
+    ytg: int,
+    sd: float,
+    sec: float,
+    qtr_i: int,
+    pto: int,
+    dto: int,
+    spread: float,
+    total: float,
+    fg_model_roof: str,
+    season: int,
+    home_orig: float,
+    r2h_orig: float,
+) -> Dict[str, float]:
+    """Evaluate exact `nfl4th` (`get_go_wp`, `get_fg_wp`, `get_punt_wp`) for a fixed `(home, r2h)` context."""
+    half_sec = sec - 1800.0 if sec > 1800.0 else sec
+    ko_yl = _nfl4th_kickoff_yardline(season)
+
+    # Check fd_late (`R/go_model.R` lines 45-57)
+    if qtr_i >= 4 and sd < 0.0 and sec <= 600.0:
+        is_late = True
+    else:
+        wp_now = float(
+            _nfl4th_wpfd_predict_batch(
+                ref,
+                np.array([sec]),
+                np.array([half_sec]),
+                np.array([sd]),
+                np.array([spread]),
+                np.array([home_orig]),
+                np.array([r2h_orig if sec > 1800.0 else 0.0]),
+                np.array([float(yl)]),
+                np.array([float(pto)]),
+                np.array([float(dto)]),
+                fg_model_roof,
+                season,
+            )[0]
+        )
+        is_late = wp_now < 0.15
+
+    # 2pt conversion probability (`two_pt_conversion_prob`: 4th & 2 at the 2, season >= 2020)
+    g2, p2 = _nfl4th_fd_gain_probs(ref, 2, 2, spread, total, max(season, 2020), False)
+    conv_2pt = float(np.sum(p2[g2 >= 2]))
+    conv_1pt = float(ref["pat_make_prob"][fg_model_roof])
+
+    # Def-team 2pt probability (`defensive_td_wp` flips posteam_spread)
+    g2_def, p2_def = _nfl4th_fd_gain_probs(ref, 2, 2, -spread, total, max(season, 2020), False)
+    conv_2pt_def = float(np.sum(p2_def[g2_def >= 2]))
+
+    gains, probs = _nfl4th_fd_gain_probs(ref, yl, ytg, spread, total, season, is_late)
+
+    # Build unified batch of post-snap 1st-down states to evaluate in ONE vectorized call!
+    st_hb: List[bool] = []
+    st_qtr: List[int] = []
+    st_g: List[float] = []
+    st_h: List[float] = []
+    st_sd: List[float] = []
+    st_yl: List[float] = []
+    st_pto: List[float] = []
+    st_dto: List[float] = []
+
+    def _add_state(hb: bool, q_v: int, g_v: float, h_v: float, sd_v: float, yl_v: float, p_to: int, d_to: int) -> int:
+        idx = len(st_g)
+        st_hb.append(hb)
+        st_qtr.append(q_v)
+        st_g.append(max(0.0, g_v))
+        st_h.append(max(0.0, h_v))
+        st_sd.append(sd_v)
+        st_yl.append(yl_v)
+        st_pto.append(float(p_to))
+        st_dto.append(float(d_to))
+        return idx
+
+    # A. FG states (`get_fg_wp`: 6-second runoff via flip_team)
+    idx_fg_make = _add_state(False, qtr_i, sec - 6.0, half_sec - 6.0, -sd - 3.0, ko_yl, dto, pto)
+    miss_yl = min(80.0, max(1.0, (100.0 - float(yl)) - 8.0))
+    idx_fg_miss = _add_state(False, qtr_i, sec - 6.0, half_sec - 6.0, -sd, miss_yl, dto, pto)
+
+    # B. Punt states (`get_punt_wp`: 6-second runoff via flip_team)
+    punt_rows = ref["punt_by_yl"].get(yl)
+    punt_indices: List[int] = []
+    if punt_rows is not None:
+        ya_arr, pct_arr, muff_arr = punt_rows
+        for ya_v, muff_v in zip(ya_arr, muff_arr):
+            if ya_v == 100.0:  # return TD -> punting team receives kickoff down 7 more
+                punt_indices.append(_add_state(True, qtr_i, sec - 6.0, half_sec - 6.0, sd - 7.0, ko_yl, pto, dto))
+            elif muff_v == 1:  # muffed punt recovered by punting team at ya_v
+                punt_indices.append(_add_state(True, qtr_i, sec - 6.0, half_sec - 6.0, sd, float(ya_v), pto, dto))
+            else:
+                punt_indices.append(_add_state(False, qtr_i, sec - 6.0, half_sec - 6.0, -sd, 100.0 - float(ya_v), dto, pto))
+    else:
+        idx_punt_tb_fallback = _add_state(False, qtr_i, sec - 6.0, half_sec - 6.0, -sd, 80.0, dto, pto)
+
+    # C. Offensive TD PAT states (`get_2pt_wp` at sec - 6: 0, 1, 2 pts)
+    idx_td_0 = _add_state(False, qtr_i, sec - 6.0, half_sec - 6.0, -(sd + 6.0), ko_yl, dto, pto)
+    idx_td_1 = _add_state(False, qtr_i, sec - 6.0, half_sec - 6.0, -(sd + 7.0), ko_yl, dto, pto)
+    idx_td_2 = _add_state(False, qtr_i, sec - 6.0, half_sec - 6.0, -(sd + 8.0), ko_yl, dto, pto)
+
+    # D. Defensive TD PAT states (`defensive_td_wp`: defense scores 6 in 6s, then kickoffs after another 6s -> sec - 12)
+    idx_deftd_0 = _add_state(True, qtr_i, sec - 12.0, half_sec - 12.0, sd - 6.0, ko_yl, pto, dto)
+    idx_deftd_1 = _add_state(True, qtr_i, sec - 12.0, half_sec - 12.0, sd - 7.0, ko_yl, pto, dto)
+    idx_deftd_2 = _add_state(True, qtr_i, sec - 12.0, half_sec - 12.0, sd - 8.0, ko_yl, pto, dto)
+
+    # E. Go-for-it non-TD outcome states (`get_go_wp`)
+    if qtr_i in (1, 3):
+        runoff_gap = ref["cc_q1_q3"]
+    elif qtr_i == 2:
+        runoff_gap = float(np.interp(half_sec, ref["cc_q2"][0], ref["cc_q2"][1]))
+    elif sd > 0.0:
+        runoff_gap = float(np.interp(half_sec, ref["cc_q4_ahead"][0], ref["cc_q4_ahead"][1]))
+    else:
+        runoff_gap = float(np.interp(half_sec, ref["cc_q4_behind"][0], ref["cc_q4_behind"][1]))
+
+    late_ro = half_sec <= 45.0 and (qtr_i == 2 or (qtr_i == 4 and sd <= 0.0))
+    q_clock_out = float(np.interp(half_sec, ref["cc_clock_out"][0], ref["cc_clock_out"][1])) if late_ro else 0.0
+    can_stop = (qtr_i in (2, 4)) and (half_sec <= 120.0) and (pto > 0)
+
+    go_entries: List[Tuple[bool, float, int, Optional[int], Optional[int]]] = []
+    for g_val, pr in zip(gains, probs):
+        g_int = int(g_val)
+        new_yl = yl - g_int
+        is_turnover = g_int < ytg
+        if is_turnover:
+            i_main = _add_state(False, qtr_i, sec - 6.0, half_sec - 6.0, -sd, 100.0 - float(new_yl), dto, pto)
+            go_entries.append((True, float(pr), i_main, None, None))
+        elif new_yl <= 0:
+            go_entries.append((False, float(pr), -1, None, None))  # TD sentinel -1
+        else:
+            i_main = _add_state(True, qtr_i, sec - runoff_gap, half_sec - runoff_gap, sd, float(new_yl), pto, dto)
+            i_tw = None
+            if can_stop:
+                el_tw = ref["cc_play_intercept"] + ref["cc_play_per_yard"] * float(g_int)
+                i_tw = _add_state(True, qtr_i, sec - el_tw, half_sec - el_tw, sd, float(new_yl), pto - 1, dto)
+            i_rw = None
+            if q_clock_out > 0.0:
+                i_rw = _add_state(True, qtr_i, sec - half_sec, 0.0, sd, float(new_yl), pto, dto)
+            go_entries.append((False, float(pr), i_main, i_tw, i_rw))
+
+    wps = _nfl4th_decision_state_wp_batch(
+        ref,
+        np.array(st_hb, dtype=bool),
+        np.array(st_qtr, dtype=np.int32),
+        np.array(st_g, dtype=np.float64),
+        np.array(st_h, dtype=np.float64),
+        np.array(st_sd, dtype=np.float64),
+        np.array(st_yl, dtype=np.float64),
+        np.array(st_pto, dtype=np.float64),
+        np.array(st_dto, dtype=np.float64),
+        spread,
+        fg_model_roof,
+        season,
+        home_orig,
+        r2h_orig,
+    )
+
+    fg_make_prob = float(ref["fg_lookup"].get((yl, fg_model_roof), 0.0))
+    make_fg_wp = float(wps[idx_fg_make])
+    miss_fg_wp = float(wps[idx_fg_miss])
+    fg_wp = fg_make_prob * make_fg_wp + (1.0 - fg_make_prob) * miss_fg_wp
+
+    if punt_rows is not None:
+        punt_wp = float(np.sum(punt_rows[1] * wps[punt_indices]))
+        punt_for_boost = punt_wp
+    else:
+        punt_wp = float(wps[idx_punt_tb_fallback])
+        punt_for_boost = 0.0  # wrapper.R line 118: punt_prob <- if_else(is.na(df$punt_wp), 0, df$punt_wp)
+
+    wp_go1 = conv_1pt * float(wps[idx_td_1]) + (1.0 - conv_1pt) * float(wps[idx_td_0])
+    wp_go2 = conv_2pt * float(wps[idx_td_2]) + (1.0 - conv_2pt) * float(wps[idx_td_0])
+    wp_td = max(wp_go1, wp_go2)
+
+    # Note: wps[] is already from original_posteam's perspective, so defense picks min!
+    def_go1 = conv_1pt * float(wps[idx_deftd_1]) + (1.0 - conv_1pt) * float(wps[idx_deftd_0])
+    def_go2 = conv_2pt_def * float(wps[idx_deftd_2]) + (1.0 - conv_2pt_def) * float(wps[idx_deftd_0])
+    def_td_wp = min(def_go1, def_go2)
+
+    p_succ = 0.0
+    p_fail = 0.0
+    wt_succ = 0.0
+    wt_fail = 0.0
+    for is_to, pr, i_m, i_tw, i_rw in go_entries:
+        if is_to:
+            p_fail += pr
+            wt_fail += pr * float(wps[i_m])
+        else:
+            p_succ += pr
+            if i_m == -1:
+                w_row = wp_td
+            else:
+                w_row = float(wps[i_m])
+                if i_rw is not None:
+                    w_row = (1.0 - q_clock_out) * w_row + q_clock_out * float(wps[i_rw])
+                if i_tw is not None:
+                    w_row = max(w_row, float(wps[i_tw]))
+            wt_succ += pr * w_row
+
+    wp_succeed = wt_succ / max(p_succ, 1e-12)
+    wp_fail_raw = wt_fail / max(p_fail, 1e-12) if p_fail > 1e-12 else 0.0
+
+    def_mat = ref["def_td_era1"] if season >= 2020 else ref["def_td_era0"]
+    q_deftd = float(def_mat[min(max(ytg, 1), def_mat.shape[0]) - 1, min(max(yl, 1), def_mat.shape[1]) - 1])
+    wp_fail = (1.0 - q_deftd) * wp_fail_raw + q_deftd * def_td_wp
+    go_wp = p_succ * wp_succeed + (1.0 - p_succ) * wp_fail
+    go_boost = go_wp - max(fg_wp, punt_for_boost)
+
+    return {
+        "first_down_prob": p_succ,
+        "fg_make_prob": fg_make_prob,
+        "wp_succeed": wp_succeed,
+        "wp_fail": wp_fail,
+        "make_fg_wp": make_fg_wp,
+        "miss_fg_wp": miss_fg_wp,
+        "go_wp": go_wp,
+        "fg_wp": fg_wp,
+        "punt_wp": punt_wp,
+        "punt_for_boost": punt_for_boost,
+        "go_boost": go_boost,
+        "two_pt_conv_prob": conv_2pt,
+    }
 
 
 def bk249_nfl4th_exact_wp_decision_engine(
@@ -191,132 +835,67 @@ def bk249_nfl4th_exact_wp_decision_engine(
     posteam_spread: float = 0.0,
     total_line: float = 44.5,
     is_dome: bool = False,
+    season: int = 2024,
+    home: Optional[bool] = None,
+    receive_2h_ko: Optional[bool] = None,
 ) -> Dict[str, Any]:
     """
-    BK-249 (`nflverse/nfl4th` `R/decision_functions.R` Faithful 4th-Down WP Engine):
-      - Integrates `get_go_wp` across empirical discrete yard-gain bins (`gain < ytg` turnover +
-        `fd_def_td_prob` defensive TD tail; `ytg <= gain < yl` 1st-down w/ `conversion_runoff`,
-        `conversion_clock_out`, and `pmax(wp_run, wp_timeout_stop)`; `gain == yl` TD + `max(1pt, 2pt)`).
-      - Applies exact `nfl4th` missed-FG spot `min(80, max(1, (100 - yl) - 8))` and punt distribution.
+    BK-249 (`nflverse/nfl4th` v1.0.7.9002 MIT Reference 4th-Down WP Engine):
+      - Evaluates exact `nfl4th` MIT tables (`fg_prob_df`, `punt_df`, `fd_tables`, `def_td_prob`,
+        `conversion_clock`) and `wp_first_down_model` 1,500-tree monotone `xgboost` UBJSON booster.
+      - When `home` / `receive_2h_ko` are unspecified, marginalizes symmetrically across `{0, 1}`
+        to minimize worst-case variance while preserving exact decision consistency (`max(go, fg, punt)`).
     """
     emp = _load_empirical_4th_down_calibration()
-    yl = max(1.0, min(99.0, float(yardline_100)))
-    ytg = max(1.0, min(yl, float(ydstogo)))
+    ref = _load_nfl4th_mit_reference()
+    yl_i = int(np.clip(round(float(yardline_100)), 1, 99))
+    ytg_i = int(np.clip(round(float(ydstogo)), 1, yl_i))
     sec = max(1.0, min(3600.0, float(game_seconds_remaining)))
-    qtr_i = int(np.clip(qtr, 1, 5))
-    half_sec = sec - 1800.0 if sec > 1800.0 else sec
+    qtr_i = int(np.clip(qtr, 1, 4))
+    pto = int(np.clip(posteam_timeouts, 0, 3))
+    dto = int(np.clip(defteam_timeouts, 0, 3))
+    fg_roof = f"{0 if is_dome else 1}{1 if season >= 2023 else 0}"
 
-    # 1. Field Goal (`get_fg_wp`)
-    kick_dist = yl + 17.0
-    if kick_dist > 67.0:
-        fg_make_prob = 0.0
-        fg_wp = 0.0
+    home_grid = [1.0 if home else 0.0] if home is not None else [0.0, 1.0]
+    if sec <= 1800.0:
+        r2h_grid = [0.0]
     else:
-        dome_b = 0.24 if is_dome else 0.0
-        fg_make_prob = float(expit(3.45 - 0.089 * max(0.0, kick_dist - 19.0) + dome_b))
-        if kick_dist > 56.0:
-            fg_make_prob *= max(0.0, (68.0 - kick_dist) / 12.0)
-        sec_fg = max(0.0, sec - 5.0)
-        wp_make = 1.0 - _state_wp_nflfastr(-(score_diff + 3.0), 75.0, sec_fg, defteam_timeouts, posteam_timeouts, -posteam_spread)
-        miss_opp_yl = min(80.0, max(1.0, (100.0 - yl) - 8.0))
-        wp_miss = 1.0 - _state_wp_nflfastr(-score_diff, miss_opp_yl, sec_fg, defteam_timeouts, posteam_timeouts, -posteam_spread)
-        fg_wp = fg_make_prob * wp_make + (1.0 - fg_make_prob) * wp_miss
+        r2h_grid = [1.0 if receive_2h_ko else 0.0] if receive_2h_ko is not None else [0.0, 1.0]
 
-    # 2. Punt (`get_punt_wp` discrete landing distribution + touchback + 0.8% block tail)
-    if yl <= 30.0:
-        punt_wp = 0.0
-    else:
-        sec_p = max(0.0, sec - 6.0)
-        base_net = 41.5 if yl >= 50.0 else 36.5
-        opp_spot = (100.0 - yl) + base_net
-        p_tb = float(np.clip((opp_spot - 72.0) / 22.0, 0.04, 0.55)) if yl < 58.0 else 0.04
-        pin_yl = min(94.0, max(8.0, opp_spot))
-        wp_pin = 1.0 - _state_wp_nflfastr(-score_diff, pin_yl, sec_p, defteam_timeouts, posteam_timeouts, -posteam_spread)
-        wp_tb = 1.0 - _state_wp_nflfastr(-score_diff, 80.0, sec_p, defteam_timeouts, posteam_timeouts, -posteam_spread)
-        wp_blk = 1.0 - _state_wp_nflfastr(-score_diff, max(5.0, 100.0 - yl - 10.0), sec_p, defteam_timeouts, posteam_timeouts, -posteam_spread)
-        punt_wp = 0.992 * ((1.0 - p_tb) * wp_pin + p_tb * wp_tb) + 0.008 * wp_blk
+    draws = [
+        _eval_nfl4th_single_context(
+            ref, yl_i, ytg_i, float(score_diff), sec, qtr_i, pto, dto, float(posteam_spread), float(total_line), fg_roof, int(season), h_v, r_v
+        )
+        for h_v in home_grid
+        for r_v in r2h_grid
+    ]
+    agg = {k: float(np.mean([d[k] for d in draws])) for k in draws[0]}
+    go_wp = round(agg["go_wp"], 6)
+    fg_wp = round(agg["fg_wp"], 6)
+    punt_wp = round(agg["punt_wp"], 6)
+    punt_for_boost = 0.0 if yl_i <= 30 else punt_wp
+    go_boost = round(go_wp - max(fg_wp, punt_for_boost), 6)
 
-    # 3. Go for it (`get_go_wp` discrete gain distribution + runoff/timeout/2pt/defensive_td)
-    ytg_key = int(np.clip(round(ytg), 1, 15))
-    base_conv = emp["conv_by_ytg"].get(ytg_key, float(expit(1.05 - 0.22 * ytg)))
-    team_q_adj = 0.012 * (total_line - 44.5) - 0.014 * posteam_spread + (0.03 if is_dome else 0.0)
-    desp_boost = 0.04 if (qtr_i == 4 and half_sec <= 300.0 and score_diff < 0) else 0.0
-    p_conv = float(np.clip(expit(math.log(max(1e-4, base_conv) / max(1e-4, 1.0 - base_conv)) + team_q_adj + desp_boost), 0.03, 0.95))
-
-    # Fail gain bins: sack/TFL (-4 yds: 25%), no gain (0 yds: 45%), short of sticks (ytg-1: 30%)
-    fail_gains = [(-4.0, 0.25 * (1.0 - p_conv)), (0.0, 0.45 * (1.0 - p_conv)), (max(0.0, ytg - 1.0), 0.30 * (1.0 - p_conv))]
-    # Conversion gain bins up to TD (`gain == yl`)
-    if ytg >= yl:
-        conv_gains = [(yl, p_conv)]
-    else:
-        rem_yds = yl - ytg
-        p_td_given_conv = float(np.clip(0.14 * math.exp(-rem_yds / 18.0) + 0.02, 0.02, 0.85))
-        g1 = ytg
-        g2 = min(yl - 0.5, ytg + min(4.0, 0.35 * rem_yds))
-        g3 = min(yl - 0.5, ytg + min(12.0, 0.70 * rem_yds))
-        p_non_td = p_conv * (1.0 - p_td_given_conv)
-        conv_gains = [
-            (g1, 0.48 * p_non_td),
-            (g2, 0.34 * p_non_td),
-            (g3, 0.18 * p_non_td),
-            (yl, p_conv * p_td_given_conv),
-        ]
-
-    wp_fail_acc = 0.0
-    for g_val, pr in fail_gains:
-        opp_yl_f = min(99.0, max(1.0, 100.0 - (yl - g_val)))
-        w_f = 1.0 - _state_wp_nflfastr(-score_diff, opp_yl_f, max(0.0, sec - 6.0), defteam_timeouts, posteam_timeouts, -posteam_spread)
-        wp_fail_acc += pr * w_f
-    wp_fail_cond = wp_fail_acc / max(1.0 - p_conv, 1e-9)
-
-    # Blend failed attempt defensive TD return tail (`fd_def_td_prob` ~ 1.1%)
-    fd_def_td_q = 0.011
-    def_td_best_opp, _, _, _ = _get_2pt_wp_after_td(-score_diff, max(0.0, sec - 6.0), defteam_timeouts, posteam_timeouts, -posteam_spread, total_line)
-    wp_def_td = 1.0 - def_td_best_opp
-    wp_fail_final = (1.0 - fd_def_td_q) * wp_fail_cond + fd_def_td_q * wp_def_td
-
-    wp_succ_acc = 0.0
-    two_pt_prob_ref = 0.489
-    for g_val, pr in conv_gains:
-        new_yl = max(0.0, yl - g_val)
-        if new_yl <= 0.01:
-            w_td, _, _, two_pt_prob_ref = _get_2pt_wp_after_td(score_diff, max(0.0, sec - 6.0), posteam_timeouts, defteam_timeouts, posteam_spread, total_line)
-            wp_succ_acc += pr * w_td
-        else:
-            runoff = 32.0 if (score_diff > 0 and qtr_i == 4) else (16.0 if (score_diff < 0 and half_sec <= 240.0) else 26.0)
-            w_run = _state_wp_nflfastr(score_diff, new_yl, max(0.0, sec - runoff), posteam_timeouts, defteam_timeouts, posteam_spread)
-            if half_sec <= 45.0 and posteam_timeouts == 0 and (qtr_i == 2 or (qtr_i == 4 and score_diff <= 0)):
-                q_out = float(np.clip((45.0 - half_sec) / 45.0, 0.0, 0.90))
-                sec_out = max(0.0, sec - half_sec)
-                w_out = _state_wp_nflfastr(score_diff, new_yl, sec_out, posteam_timeouts, defteam_timeouts, posteam_spread)
-                w_run = (1.0 - q_out) * w_run + q_out * w_out
-            if qtr_i in (2, 4) and half_sec <= 120.0 and posteam_timeouts > 0:
-                play_t = 6.0 + 0.12 * g_val
-                w_stop = _state_wp_nflfastr(score_diff, new_yl, max(0.0, sec - play_t), posteam_timeouts - 1, defteam_timeouts, posteam_spread)
-                w_best = max(w_run, w_stop)
-            else:
-                w_best = w_run
-            wp_succ_acc += pr * w_best
-
-    wp_succ_cond = wp_succ_acc / max(p_conv, 1e-9)
-    go_wp = p_conv * wp_succ_cond + (1.0 - p_conv) * wp_fail_final
-
+    # Inside opp 30 (`yl <= 30`), punt_wp is positive touchback-equivalent WP (never floored at 0.0),
+    # and optimal_decision compares actual go_wp, fg_wp, punt_wp consistently.
     candidates = {"go": go_wp, "fg": fg_wp, "punt": punt_wp}
     opt = max(candidates, key=lambda k: candidates[k])
-    go_boost = go_wp - max(fg_wp, punt_wp)
-    _, _, _, p2_std = _get_2pt_wp_after_td(score_diff, max(0.0, sec - 6.0), posteam_timeouts, defteam_timeouts, posteam_spread, total_line)
 
     return {
-        "go_conv_prob": round(float(p_conv), 4),
-        "fg_make_prob": round(float(fg_make_prob), 4),
-        "wp_succeed": round(float(wp_succ_cond), 5),
-        "wp_fail": round(float(wp_fail_final), 5),
-        "go_wp": round(float(go_wp), 5),
-        "fg_wp": round(float(fg_wp), 5),
-        "punt_wp": round(float(punt_wp), 5),
+        "go_conv_prob": round(agg["first_down_prob"], 6),
+        "first_down_prob": round(agg["first_down_prob"], 6),
+        "fg_make_prob": round(agg["fg_make_prob"], 6),
+        "wp_succeed": round(agg["wp_succeed"], 6),
+        "wp_fail": round(agg["wp_fail"], 6),
+        "make_fg_wp": round(agg["make_fg_wp"], 6),
+        "miss_fg_wp": round(agg["miss_fg_wp"], 6),
+        "go_wp": go_wp,
+        "fg_wp": fg_wp,
+        "punt_wp": punt_wp,
         "optimal_decision": opt,
-        "go_wp_boost": round(float(go_boost), 5),
-        "two_pt_conv_prob": round(float(p2_std), 4),
+        "go_boost": go_boost,
+        "go_wp_boost": go_boost,
+        "two_pt_conv_prob": round(agg["two_pt_conv_prob"], 6),
         "empirical_4th_downs_calibrated": emp["n_rows"],
     }
 

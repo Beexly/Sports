@@ -789,6 +789,52 @@ class GSEIntelligenceMCPServer:
                 "description": "Return GSE_SOVEREIGN_MASTER_ENGINE_V42 13-pillar Reference Math, FTN/PFR AdvStats (2018-2026 W11), Zillow QRF, Angelopoulos CQR & nflseedR master scoreboard and 264-kernel inventory (BK-249..BK-264).",
                 "inputSchema": {"type": "object", "properties": {}},
             },
+            {
+                "name": "audit_nflverse_20table_crosswalk_and_open_meteo",
+                "description": "Run Phases 91-92 real R nfl4th 500-play golden parity (3,375 checks), 20-table nflverse + 67-source HEAD charter, gsis_id crosswalk (Josh Allen disambiguation), OOS contracts EPA/$, and Open-Meteo kickoff-hour azimuth weather + 130 Referee crews (BK-265..BK-269).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "player_name_query": {"type": "string", "default": "Josh Allen"},
+                    },
+                },
+            },
+            {
+                "name": "run_econometric_mcs_gw_rc_pit_7layer_suite",
+                "description": "Run Phase 93 Hansen (2005) Stationary-Bootstrap Model Confidence Set (MCS), Giacomini-White (2006) CPA test, White (2000) Reality Check & Hansen SPA, Czado (2009) Discrete PIT, and 7-Layer Honest Validator including 11-season & 32-team conformal coverage (BK-270..BK-273).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "alpha": {"type": "number", "default": 0.10},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_revenge_rgi_and_arsb_ben_johnson_card",
+                "description": "Run Phase 94 21-season stratified Revenge & Departed-Coordinator Grudge (Tier 1..4 RGI + Hanin IZOF x aDOT + Dirichlet zero-sum target simplex) and the 2026 Week 12 CHI @ DET Amon-Ra St. Brown (00-0036963) vs Ben Johnson coupled showcase (BK-274..BK-277).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "include_custom_rgi": {"type": "boolean", "default": False},
+                        "baseline_target_share": {"type": "number", "default": 0.3023},
+                        "shared_tenure_seasons_with_departed_oc": {"type": "integer", "default": 3},
+                        "public_vocal_animus_score": {"type": "number", "default": 0.90},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_coupled_equilibrium_and_bayesratings_6sport",
+                "description": "Run Phases 95-96 K-DALI active-lineup deconfounding, 8x7 Closed-Loop Coupled Equilibrium Jacobian, bayesRatings 131-item 6-sport (NFL/NBA/MLB/NHL/CFB/CBB/SOCCER) engine, 9/9 orphan unpark matrix, CSLI/DRME, and V44 14-pillar master scoreboard (BK-278..BK-290).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "wind_along_mph": {"type": "number", "default": 18.0},
+                        "wind_cross_mph": {"type": "number", "default": 14.0},
+                        "temp_f": {"type": "number", "default": 28.0},
+                        "is_dome": {"type": "boolean", "default": False},
+                    },
+                },
+            },
         ]
 
     @staticmethod
@@ -797,25 +843,25 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 264 verified kernels (BK-01..BK-264), LanceDB corpus, 58 Mem0 lessons, 10,088+ equations, and 58/58 OOS proofs.",
+                "description": "Live inventory of 290 verified kernels (BK-01..BK-290), LanceDB corpus, 64 Mem0 lessons, 10,120+ equations, and 64/64 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AE/GH39 mathematical kernels (BK-01..BK-248).",
+                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AE/GH39/nflverse-20/bayesRatings mathematical kernels (BK-01..BK-290).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://memory/episodic",
                 "name": "Mem0 Episodic Betting Memory",
-                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-54).",
+                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-64).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest V40 Google Research 12-Pillar, V38 Grand Hemisphere Unification, V36 Live-alphaXiv, and V35 Credal/Blackwell results.",
+                "description": "Latest V44 Coupled-Equilibrium & MCS/PIT/Revenge-RGI, V42 Reference Math, V40 Google Research, and V38 Grand Unification results.",
                 "mimeType": "application/json",
             },
         ]
@@ -1674,6 +1720,102 @@ class GSEIntelligenceMCPServer:
                     "thousand_equation_matrix_count": eq_cnt,
                     "scoreboard": json.loads(p89.read_text(encoding="utf-8")),
                 }
+        elif name == "audit_nflverse_20table_crosswalk_and_open_meteo":
+            from intelligence.kernels.nflverse_20table_crosswalk_contracts_openmeteo_v43 import (
+                bk265_nfl4th_500play_2024_golden_parity_audit,
+                bk266_inventory_20_nflverse_tables_and_67_sources_head_audit,
+                bk267_gsis_id_canonical_entity_crosswalk,
+                bk268_contracts_oos_epa_per_dollar_combine_reliability,
+                bk269_open_meteo_stadium_weather_officials_and_trades_audit,
+            )
+
+            res = {
+                "ok": True,
+                "nfl4th_500play_golden": bk265_nfl4th_500play_2024_golden_parity_audit(),
+                "nflverse_20_and_67_sources": {
+                    k: v
+                    for k, v in bk266_inventory_20_nflverse_tables_and_67_sources_head_audit(refresh_network=False).items()
+                    if k not in ("canonical_sources", "nflverse_20_tables")
+                },
+                "gsis_id_crosswalk": bk267_gsis_id_canonical_entity_crosswalk(),
+                "contracts_oos_and_combine": bk268_contracts_oos_epa_per_dollar_combine_reliability(),
+                "open_meteo_officials_trades": bk269_open_meteo_stadium_weather_officials_and_trades_audit(force_rebuild=False),
+            }
+        elif name == "run_econometric_mcs_gw_rc_pit_7layer_suite":
+            p93 = REPO_ROOT / "data" / "engine" / "phase93_7layer_and_econometric_audit_2026_11_24.json"
+            if p93.exists():
+                audit93 = json.loads(p93.read_text(encoding="utf-8"))
+            else:
+                from intelligence.models.econometric_mcs_gw_rc_pit_and_7layer_validator_v43 import (
+                    bk273_czado_discrete_pit_histogram_and_7layer_honest_validator,
+                )
+
+                audit93 = bk273_czado_discrete_pit_histogram_and_7layer_honest_validator()
+            res = {"ok": True, "audit": audit93}
+        elif name == "evaluate_revenge_rgi_and_arsb_ben_johnson_card":
+            from intelligence.kernels.revenge_narrative_coordinator_animus_v43 import (
+                bk274_21season_stratified_revenge_empirical_study,
+                bk275_vocal_public_animus_commitment_and_izof_arousal_kernel,
+                bk276_dirichlet_zero_sum_revenge_target_allocator,
+                bk277_amon_ra_st_brown_vs_ben_johnson_chi_det_w12_showcase,
+            )
+
+            p94 = REPO_ROOT / "data" / "engine" / "phase94_revenge_coordinator_animus_empirical_study_2026_11_24.json"
+            if p94.exists():
+                p94_obj = json.loads(p94.read_text(encoding="utf-8"))
+                study = p94_obj.get("empirical_study_2006_2026") or bk274_21season_stratified_revenge_empirical_study()
+                arsb = p94_obj.get("arsb_ben_johnson_w12_showcase") or bk277_amon_ra_st_brown_vs_ben_johnson_chi_det_w12_showcase()
+            else:
+                study = bk274_21season_stratified_revenge_empirical_study()
+                arsb = bk277_amon_ra_st_brown_vs_ben_johnson_chi_det_w12_showcase()
+            custom = None
+            if bool(arguments.get("include_custom_rgi", False)):
+                base_ts = float(arguments.get("baseline_target_share", 0.3023))
+                shared = int(arguments.get("shared_tenure_seasons_with_departed_oc", 3))
+                animus = float(arguments.get("public_vocal_animus_score", 0.90))
+                tier = 4 if (shared >= 1 and animus >= 0.6) else (3 if shared >= 1 else 2)
+                rgi = bk275_vocal_public_animus_commitment_and_izof_arousal_kernel(
+                    tier=tier,
+                    baseline_usage_share=base_ts,
+                    route_depth_or_risk_metric=8.2,
+                    direct_public_quote=animus >= 0.5,
+                    named_opponent_person_or_unit=animus >= 0.6,
+                    competitive_commitment_statement=animus >= 0.7,
+                    divisional_or_elimination_stakes=True,
+                )
+                alloc = bk276_dirichlet_zero_sum_revenge_target_allocator(
+                    {"alpha": base_ts, "wr2": 0.20, "te1": 0.18, "rb1": 0.14, "depth": max(0.05, 1.0 - base_ts - 0.52)},
+                    featured_player="alpha",
+                    usage_share_delta=float(rgi["shrunk_usage_share_delta"]),
+                )
+                custom = {"rgi": rgi, "dirichlet_simplex": alloc}
+            res = {"ok": True, "empirical_study": study, "arsb_ben_johnson_w12": arsb, "custom_evaluation": custom}
+        elif name == "evaluate_coupled_equilibrium_and_bayesratings_6sport":
+            from intelligence.kernels.coupled_equilibrium_multisport_bayes_and_orphan_unpark_v44 import (
+                bk278_kalman_deconfounded_active_lineup_innovation_kdali,
+                bk279_closed_loop_coupled_equation_equilibrium_jacobian,
+                bk280_bayesratings_131_multisport_catalog_and_6sport_engine,
+                bk281_complete_orphan_parked_deferred_remediation_matrix,
+            )
+
+            p96 = REPO_ROOT / "data" / "engine" / "phase96_v44_coupled_equilibrium_master_scoreboard_2026_11_24.json"
+            eq_p = REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json"
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            eq_cnt = 0
+            if eq_p.exists():
+                eq_obj = json.loads(eq_p.read_text(encoding="utf-8"))
+                eq_cnt = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V44",
+                "verified_kernels_count": len(reg.get("kernels", [])),
+                "thousand_equation_matrix_count": eq_cnt,
+                "kdali": bk278_kalman_deconfounded_active_lineup_innovation_kdali([-2.5, -2.5, -2.5, 0.0]),
+                "coupled_jacobian": bk279_closed_loop_coupled_equation_equilibrium_jacobian(),
+                "bayesratings_6sport": bk280_bayesratings_131_multisport_catalog_and_6sport_engine(),
+                "orphan_remediation": bk281_complete_orphan_parked_deferred_remediation_matrix(),
+                "v44_scoreboard": json.loads(p96.read_text(encoding="utf-8")) if p96.exists() else None,
+            }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -1702,6 +1844,7 @@ class GSEIntelligenceMCPServer:
                 "v38_grand_unification_proof_present": (REPO_ROOT / "data" / "engine" / "phase81_v38_wave_aa_ad_grand_unification_2026_11_24.json").exists(),
                 "v40_google_research_proof_present": (REPO_ROOT / "data" / "engine" / "phase85_v40_google_research_master_scoreboard_2026_11_24.json").exists(),
                 "v42_reference_math_proof_present": (REPO_ROOT / "data" / "engine" / "phase89_v42_reference_math_master_scoreboard_2026_11_24.json").exists(),
+                "v44_coupled_equilibrium_proof_present": (REPO_ROOT / "data" / "engine" / "phase96_v44_coupled_equilibrium_master_scoreboard_2026_11_24.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -1718,7 +1861,9 @@ class GSEIntelligenceMCPServer:
             p81 = REPO_ROOT / "data" / "engine" / "phase81_v38_wave_aa_ad_grand_unification_2026_11_24.json"
             p85 = REPO_ROOT / "data" / "engine" / "phase85_v40_google_research_master_scoreboard_2026_11_24.json"
             p89 = REPO_ROOT / "data" / "engine" / "phase89_v42_reference_math_master_scoreboard_2026_11_24.json"
+            p96 = REPO_ROOT / "data" / "engine" / "phase96_v44_coupled_equilibrium_master_scoreboard_2026_11_24.json"
             payload = {
+                "v44_coupled_equilibrium_scoreboard": json.loads(p96.read_text(encoding="utf-8")) if p96.exists() else None,
                 "v42_reference_math_scoreboard": json.loads(p89.read_text(encoding="utf-8")) if p89.exists() else None,
                 "v40_google_research_scoreboard": json.loads(p85.read_text(encoding="utf-8")) if p85.exists() else None,
                 "v38_grand_unification_scoreboard": json.loads(p81.read_text(encoding="utf-8")) if p81.exists() else None,

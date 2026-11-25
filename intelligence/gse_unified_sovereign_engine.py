@@ -199,6 +199,12 @@ PROOF_ARTIFACTS = {
     "phase87_13repos_engine_json": REPO_ROOT / "data" / "engine" / "phase87_13repos_reference_charter_2026_11_24.json",
     "phase88_spatial_conformal_qrf_audit": REPO_ROOT / "data" / "engine" / "phase88_spatial_conformal_qrf_audit_2026_11_24.json",
     "phase89_v42_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase89_v42_reference_math_master_scoreboard_2026_11_24.json",
+    "phase91_nfl4th_golden_2024": REPO_ROOT / "data" / "eval" / "nfl4th_golden_2024.json",
+    "phase92_nflverse20_67sources": REPO_ROOT / "data" / "engine" / "phase92_nflverse20_and_67sources_charter_2026_11_24.json",
+    "phase93_7layer_econometric_mcs_pit": REPO_ROOT / "data" / "engine" / "phase93_7layer_and_econometric_audit_2026_11_24.json",
+    "phase94_revenge_rgi_arsb": REPO_ROOT / "data" / "engine" / "phase94_revenge_coordinator_animus_empirical_study_2026_11_24.json",
+    "phase95_coupled_jacobian_orphan_unpark": REPO_ROOT / "data" / "engine" / "phase95_orphan_parked_remediation_and_jacobian_2026_11_24.json",
+    "phase96_v44_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase96_v44_coupled_equilibrium_master_scoreboard_2026_11_24.json",
 }
 
 
@@ -222,13 +228,40 @@ class GSESovereignMasterEngine:
             eq_count = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V42",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V44",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),
             "thousand_equation_matrix_count": eq_count,
             "proof_artifacts_present": artifact_status,
             "all_core_proofs_present": all(artifact_status.values()),
+        }
+
+    def evaluate_coupled_equilibrium_and_multisport(
+        self,
+        sport: str = "NFL",
+        wins: int = 4,
+        losses: int = 1,
+        wind_along_mph: float = 14.0,
+    ) -> Dict[str, Any]:
+        """Surface 6: Closed-Loop 8x7 Coupled Equilibrium Jacobian + K-DALI + bayesRatings 6-Sport Engine."""
+        from intelligence.kernels.coupled_equilibrium_multisport_bayes_and_orphan_unpark_v44 import (
+            SPORT_BAYES_PRIORS,
+            bk278_kalman_deconfounded_active_lineup_innovation_kdali,
+            bk279_closed_loop_coupled_equation_equilibrium_jacobian,
+            bk280_bayesratings_131_multisport_catalog_and_6sport_engine,
+            evaluate_coupled_game_player_system,
+        )
+
+        sp_key = sport.upper()
+        m_prior = float(SPORT_BAYES_PRIORS.get(sp_key, SPORT_BAYES_PRIORS["NFL"])["prior_games_m"])
+        post_win = (float(wins) + m_prior * 0.50) / (float(wins + losses) + m_prior)
+        return {
+            "kdali": bk278_kalman_deconfounded_active_lineup_innovation_kdali([-2.5, -2.5, -2.5, 0.0]),
+            "coupled_state": evaluate_coupled_game_player_system({"wind_along_mph": wind_along_mph}),
+            "coupled_jacobian": bk279_closed_loop_coupled_equation_equilibrium_jacobian(),
+            "bayesratings_6sport": bk280_bayesratings_131_multisport_catalog_and_6sport_engine(),
+            "sport_record_shrinkage": {"sport": sp_key, "posterior_win_prob": round(post_win, 4)},
         }
 
     def evaluate_prop_card_and_parlays(
