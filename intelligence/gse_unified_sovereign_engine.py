@@ -296,6 +296,108 @@ class GSESovereignMasterEngine:
             "all_core_proofs_present": all(artifact_status.values()),
         }
 
+    def system_readiness_snapshot_v61(self) -> Dict[str, Any]:
+        """Return extended Sovereign V61 Coach-First Zero-Bookmaker inventory (BK-01..BK-556, Surfaces 1..21) while keeping V59 lockstep snapshot backwards-compatible."""
+        base = self.system_readiness_snapshot()
+        return {
+            **base,
+            "engine_v61": "GSE_SOVEREIGN_MASTER_ENGINE_V61",
+            "active_kernels_through_v61": 556,
+            "surfaces_exposed_count": 21,
+            "zero_bookmaker_pre_stage5_enforced": True,
+            "books_entered_strictly_last_stage5": True,
+            "v60_kernel_module_present": (REPO_ROOT / "intelligence" / "kernels" / "x_sweep_nov25_am_bayesian_qb_wowy_pgwe_fg55_v60.py").is_file(),
+            "v61_kernel_module_present": (REPO_ROOT / "intelligence" / "kernels" / "sovereign_v61_true_coach_first_zero_book_sim_engine.py").is_file(),
+        }
+
+    def evaluate_v60_xsweep_bayesian_wowy_pgwe_fg55(self) -> Dict[str, Any]:
+        """Surface 20: Sovereign V60 X-Sweep Bayesian Student-t QB Posteriors & Starter Mixture,
+        aWOWY/HAPM Role-Stability Shrinkage, PGWE Play-Grade Win-Expectancy Fraud Filter,
+        2025-2026 K-Ball 55+ Yd FG Era Regime Shift, and 8-Point Anti-Grift Gate (BK-541..BK-546).
+        """
+        from intelligence.kernels.x_sweep_nov25_am_bayesian_qb_wowy_pgwe_fg55_v60 import (
+            compute_bayesian_qb_posterior,
+            compute_bayesian_qb_starter_mixture,
+            compute_fg55_era_regime_shift_prior,
+            compute_pgwe_single_game_prob,
+            compute_wowy_hapm_stability_blend,
+            run_8point_antigrift_prop_self_audit,
+        )
+
+        qb1 = compute_bayesian_qb_posterior(0.165, 1.28, 310)
+        qb2 = compute_bayesian_qb_posterior(-0.085, 1.38, 45)
+        mix = compute_bayesian_qb_starter_mixture(qb1, qb2, prob_qb1_starts=0.88)
+        hapm = compute_wowy_hapm_stability_blend(68.0, 79.5, 9, without_teammate_delta=6.0, without_teammate_snaps=160)
+        pgwe = compute_pgwe_single_game_prob(0.04, 0.01, 0.20)
+        fg57 = compute_fg55_era_regime_shift_prior(57.0, season=2026, is_indoor=True, wind_mph=0.0)
+        ag = run_8point_antigrift_prop_self_audit(
+            has_two_sided_price=True,
+            american_odds_on_lean=-110,
+            opposite_american_odds=-110,
+            post_sim_mean=73.3,
+            post_sim_p50=71.0,
+            line=64.5,
+            lean_side="OVER",
+            model_win_prob=0.585,
+            devig_market_prob=0.500,
+        )
+        return {
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V60",
+            "kernels_range": "BK-541..BK-546",
+            "qb_starter_mixture": mix,
+            "wowy_hapm_blend": hapm,
+            "pgwe_single_game_prob": pgwe,
+            "fg57_modern_era": fg57,
+            "antigrift_8gate_sample": ag,
+        }
+
+    def evaluate_v61_true_coach_first_zero_book_and_anchor_parlays(
+        self,
+        away_team: str = "GB",
+        home_team: str = "LAR",
+        week: int = 12,
+        n_sims: int = 4000,
+        seed: int = 20261125,
+    ) -> Dict[str, Any]:
+        """Surface 21: Sovereign V61 True Coach-First Zero-Bookmaker Holistic Engine (BK-547..BK-556):
+        0.0000% sportsbook contamination through Stages 0..4, causal Weeks 1-11 PBP/FTN/Snap-Counts,
+        38 Coaching Modules + Psychology + Nutrition/Glycogen/Circadian/WBGT + V22/V49/V54/V55/V57/V58/V59/V60,
+        NFL Rule 4-3-2 Full-Clock Snap Simulation, 2-Band Concept-Conditioned Player Allocation,
+        and Stage-5 Books-Last + Empirical-World Coach-Script Anchor (-310) x Mispriced Edge (-110) Parlays.
+        """
+        from intelligence.kernels.sovereign_v61_true_coach_first_zero_book_sim_engine import (
+            allocate_pure_coach_first_players,
+            compile_holistic_coach_psych_nutrition_and_sovereign_tensor,
+            evaluate_books_last_and_anchor_parlays,
+            simulate_pure_coach_first_matchup,
+        )
+
+        tensor = compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
+            away_team=away_team,
+            home_team=home_team,
+            week=week,
+            auto_hydrate_week12_weather=True,
+        )
+        sim = simulate_pure_coach_first_matchup(tensor, n_sims=n_sims, seed=seed)
+        alloc = allocate_pure_coach_first_players(tensor, sim, seed=seed)
+        stage5_demo = evaluate_books_last_and_anchor_parlays(
+            sim,
+            alloc,
+            book_game_lines={"posted_home_spread": -3.0, "posted_total": 48.5},
+            book_anchor_candidates=[
+                {"label": f"{away_team} +8.5 Alt Spread", "kind": "alt_away_spread", "team": away_team, "line": -8.5, "american_odds": -310},
+                {"label": "Alt Total Under 52.5", "kind": "alt_total_under", "line": 52.5, "american_odds": -295},
+            ],
+        )
+        return {
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V61",
+            "kernels_range": "BK-547..BK-556",
+            "zero_bookmaker_pre_stage5_seal_sha256": tensor["zero_bookmaker_pre_stage5_seal_sha256"],
+            "coach_first_sim_summary": sim["summary"],
+            "players_projected_count": len(alloc["player_summaries"]),
+            "stage5_books_last_comparison": stage5_demo["game_line_comparison"],
+        }
+
     def evaluate_v59_out_of_box_multisport_and_22x8(self) -> Dict[str, Any]:
         """Surface 19: Sovereign V59 Out-of-the-Box NFL Mechanisms (Split-EPA Kill-Line -186.4 bps,
         Spot-Foul DPI Yardage Cannibalization Paradox, Mid-Season Trade Playbook Acclimation,

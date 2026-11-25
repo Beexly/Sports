@@ -875,6 +875,10 @@ def evaluate_wave32_unified_sports_situational_live_fusion(
     home_two_high_rate: float = 0.48,
     away_motion_rate: float = 0.45,
     home_motion_rate: float = 0.45,
+    temp_f: float = 65.0,
+    humidity_pct: float = 50.0,
+    away_rest_days: float | None = None,
+    home_rest_days: float = 7.0,
     enforce_sim_hold: bool = True,
     repo_root: Path | None = None,
 ) -> dict[str, Any]:
@@ -889,6 +893,7 @@ def evaluate_wave32_unified_sports_situational_live_fusion(
     away_u = _norm_team(away_team)
     home_u = _norm_team(home_team)
     root = _resolve_root(repo_root)
+    eff_away_rest = float(away_rest_days) if away_rest_days is not None else (4.0 if is_short_week else 7.0)
 
     cache_key = (
         str(root),
@@ -905,6 +910,10 @@ def evaluate_wave32_unified_sports_situational_live_fusion(
         int(lower_extremity_q_count),
         round(float(away_proe), 3),
         round(float(home_proe), 3),
+        round(float(temp_f), 1),
+        round(float(humidity_pct), 1),
+        round(eff_away_rest, 1),
+        round(float(home_rest_days), 1),
     )
     cached = _WAVE32_FUSION_CACHE.get(cache_key)
     if cached is not None:
@@ -1055,9 +1064,12 @@ def evaluate_wave32_unified_sports_situational_live_fusion(
         away_team=away_u,
         home_team=home_u,
         as_of_week=int(as_of_week),
-        away_rest_days=4.0 if is_short_week else 7.0,
+        away_rest_days=eff_away_rest,
+        home_rest_days=float(home_rest_days),
         circadian_hours=float(circadian_hours),
+        temp_f=float(temp_f),
         wind_mph=float(effective_wind_mph),
+        humidity_pct=float(humidity_pct),
         is_indoor=bool(is_indoor),
         repo_root=root,
     )
@@ -1386,18 +1398,23 @@ def evaluate_wave32_unified_sports_situational_live_fusion(
         ),
         4,
     )
+    w34_q4_mult = 1.0 if int(as_of_week) >= 12 else 0.25
     away_q4_fatigue_delta = round(
         live_mult
         * _clip(
-            circ_drag * 0.5 + short_wk_drag * 0.4 + 0.25 * float(w34_d["away_q4_fatigue_delta"]),
-            -0.010,
+            circ_drag * 0.5 + short_wk_drag * 0.4 + w34_q4_mult * float(w34_d["away_q4_fatigue_delta"]),
+            -0.024 if int(as_of_week) >= 12 else -0.010,
             0.0,
         ),
         6,
     )
     home_q4_fatigue_delta = round(
         live_mult
-        * _clip(short_wk_drag * 0.4 + 0.25 * float(w34_d["home_q4_fatigue_delta"]), -0.008, 0.0),
+        * _clip(
+            short_wk_drag * 0.4 + w34_q4_mult * float(w34_d["home_q4_fatigue_delta"]),
+            -0.020 if int(as_of_week) >= 12 else -0.008,
+            0.0,
+        ),
         6,
     )
 

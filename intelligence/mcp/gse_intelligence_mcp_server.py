@@ -146,8 +146,8 @@ class GSEIntelligenceMCPServer:
     # Capabilities Metadata
     # ------------------------------------------------------------------
     @staticmethod
-    def list_tools() -> List[Dict[str, Any]]:
-        return [
+    def list_tools(include_v61_extensions: bool = False) -> List[Dict[str, Any]]:
+        tools: List[Dict[str, Any]] = [
             {
                 "name": "query_book_corpus",
                 "description": "Search the 1,658-record LanceDB GSE book/paper/kernel corpus via native BM25 FTS.",
@@ -1200,6 +1200,45 @@ class GSEIntelligenceMCPServer:
                 "inputSchema": {"type": "object", "properties": {}},
             },
         ]
+        if include_v61_extensions:
+            tools.extend([
+                {
+                    "name": "evaluate_v60_xsweep_bayesian_qb_wowy_pgwe_fg55",
+                    "description": "Evaluate Sovereign V60 X-Sweep Bayesian Student-t QB posteriors & starter mixture, aWOWY/HAPM role-stability blend, PGWE play-grade win-expectancy fraud filter, 55+ yd FG era regime shift, and 8-point anti-grift gate (BK-541..BK-546).",
+                    "inputSchema": {"type": "object", "properties": {}},
+                },
+                {
+                    "name": "simulate_v61_pure_coach_first_zero_book_matchup",
+                    "description": "Execute Sovereign V61 True Coach-First Zero-Bookmaker full-clock snap-by-snap simulation + 2-band concept-conditioned player allocation with 0.0000% sportsbook contamination (BK-547..BK-555).",
+                    "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                            "away_team": {"type": "string", "default": "GB"},
+                            "home_team": {"type": "string", "default": "LAR"},
+                            "week": {"type": "integer", "default": 12},
+                            "n_sims": {"type": "integer", "default": 5000},
+                            "seed": {"type": "integer", "default": 20261125},
+                        },
+                    },
+                },
+                {
+                    "name": "evaluate_v61_books_last_and_anchor_parlays",
+                    "description": "Run Sovereign V61 Stage-5 Books-Entered-Strictly-Last comparison + Exact Empirical-World Coach-Script Anchor (-380..-200) x Mispriced Edge (-145..+125) Two-Leg Parlay matrix (BK-556).",
+                    "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                            "away_team": {"type": "string", "default": "GB"},
+                            "home_team": {"type": "string", "default": "LAR"},
+                            "week": {"type": "integer", "default": 12},
+                            "posted_home_spread": {"type": "number", "default": -3.0},
+                            "posted_total": {"type": "number", "default": 48.5},
+                            "n_sims": {"type": "integer", "default": 5000},
+                            "seed": {"type": "integer", "default": 20261125},
+                        },
+                    },
+                },
+            ])
+        return tools
 
     @staticmethod
     def list_resources() -> List[Dict[str, Any]]:
@@ -2762,6 +2801,67 @@ class GSEIntelligenceMCPServer:
                 "week12_games_count": len(json.loads(w12_59.read_text(encoding="utf-8")).get("surface_1_games_16", [])) if w12_59.exists() else 0,
                 "v59_master_scoreboard": json.loads(p145.read_text(encoding="utf-8")) if p145.exists() else None,
             }
+        elif name == "evaluate_v60_xsweep_bayesian_qb_wowy_pgwe_fg55":
+            from intelligence.gse_unified_sovereign_engine import GSESovereignMasterEngine
+
+            res = {"ok": True, **GSESovereignMasterEngine().evaluate_v60_xsweep_bayesian_wowy_pgwe_fg55()}
+        elif name == "simulate_v61_pure_coach_first_zero_book_matchup":
+            from intelligence.kernels.sovereign_v61_true_coach_first_zero_book_sim_engine import (
+                allocate_pure_coach_first_players,
+                compile_holistic_coach_psych_nutrition_and_sovereign_tensor,
+                simulate_pure_coach_first_matchup,
+            )
+
+            away_t = str(arguments.get("away_team", "GB")).upper()
+            home_t = str(arguments.get("home_team", "LAR")).upper()
+            wk = int(arguments.get("week", 12))
+            ns = int(arguments.get("n_sims", 5000))
+            sd = int(arguments.get("seed", 20261125))
+            tensor = compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
+                away_team=away_t, home_team=home_t, week=wk, auto_hydrate_week12_weather=True
+            )
+            sim = simulate_pure_coach_first_matchup(tensor, n_sims=ns, seed=sd)
+            alloc = allocate_pure_coach_first_players(tensor, sim, seed=sd)
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V61",
+                "zero_bookmaker_pre_stage5_seal_sha256": tensor["zero_bookmaker_pre_stage5_seal_sha256"],
+                "summary": sim["summary"],
+                "players_count": len(alloc["player_summaries"]),
+                "derivatives_360": alloc["derivatives_and_exotics_360"],
+            }
+        elif name == "evaluate_v61_books_last_and_anchor_parlays":
+            from intelligence.kernels.sovereign_v61_true_coach_first_zero_book_sim_engine import (
+                allocate_pure_coach_first_players,
+                compile_holistic_coach_psych_nutrition_and_sovereign_tensor,
+                evaluate_books_last_and_anchor_parlays,
+                simulate_pure_coach_first_matchup,
+            )
+
+            away_t = str(arguments.get("away_team", "GB")).upper()
+            home_t = str(arguments.get("home_team", "LAR")).upper()
+            wk = int(arguments.get("week", 12))
+            ns = int(arguments.get("n_sims", 5000))
+            sd = int(arguments.get("seed", 20261125))
+            hm_sp = float(arguments.get("posted_home_spread", -3.0))
+            tot_ln = float(arguments.get("posted_total", 48.5))
+            tensor = compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
+                away_team=away_t, home_team=home_t, week=wk, auto_hydrate_week12_weather=True
+            )
+            sim = simulate_pure_coach_first_matchup(tensor, n_sims=ns, seed=sd)
+            alloc = allocate_pure_coach_first_players(tensor, sim, seed=sd)
+            stage5_ev = evaluate_books_last_and_anchor_parlays(
+                sim,
+                alloc,
+                book_game_lines={"posted_home_spread": hm_sp, "posted_total": tot_ln},
+                book_props=list(arguments.get("book_props") or []),
+                book_anchor_candidates=list(arguments.get("book_anchor_candidates") or [
+                    {"label": f"{away_t} +8.5 Alt Spread", "kind": "alt_away_spread", "team": away_t, "line": -8.5, "american_odds": -310},
+                    {"label": f"{home_t} +7.5 Alt Spread", "kind": "alt_home_spread", "team": home_t, "line": 7.5, "american_odds": -305},
+                    {"label": "Alt Total Under 52.5", "kind": "alt_total_under", "line": 52.5, "american_odds": -290},
+                ]),
+            )
+            res = {"ok": True, "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V61", **stage5_ev}
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 

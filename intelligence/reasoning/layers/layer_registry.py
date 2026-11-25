@@ -189,6 +189,7 @@ def execute_single_layer(
     resolver: CanonicalEntityResolver,
     prior_layers: Dict[str, Dict[str, Any]],
     _pre_resolved_entities: Optional[tuple] = None,
+    pure_coach_first: Optional[bool] = None,
 ) -> Dict[str, Any]:
     l_num = int(layer_meta["num"])
     l_id = str(layer_meta["id"])
@@ -197,6 +198,7 @@ def execute_single_layer(
     away = str(game_ctx.get("away_team", "JAX"))
     as_of = str(game_ctx.get("as_of", "2026-11-05T18:00:00Z"))
     as_of_date = as_of[:10]
+    is_coach_first = bool(game_ctx.get("pure_coach_first", False)) if pure_coach_first is None else bool(pure_coach_first)
 
     if _pre_resolved_entities is not None:
         home_ent, away_ent, venue_ent, base_resolved_ids = _pre_resolved_entities
@@ -228,7 +230,7 @@ def execute_single_layer(
     wh_summary = _get_warehouse_summary()
 
     # Execute ALL Wave 5 equations registered to this layer (max_equations=0 => 100% unthrottled execution)
-    eq_inputs = {
+    eq_inputs: Dict[str, float] = {
         "home_epa_prior": float(game_ctx.get("home_epa_prior", 0.14)) + base_val,
         "away_epa_prior": float(game_ctx.get("away_epa_prior", 0.04)),
         "epa_per_play": float(game_ctx.get("home_epa_prior", 0.14)) - float(game_ctx.get("away_epa_prior", 0.04)) + base_val,
@@ -247,12 +249,16 @@ def execute_single_layer(
         "rest_differential_days": float(game_ctx.get("rest_differential_days", 0.0)) + base_val,
         "timezone_delta_hours": float(game_ctx.get("timezone_delta_hours", 0.0)),
         "neutral_pace_sec_per_snap": float(game_ctx.get("neutral_pace_sec_per_snap", 26.8)),
-        "spread_line": float(game_ctx.get("market_spread", -3.5)),
-        "total_line": float(game_ctx.get("total_line", 45.5)),
-        "market_anchor_prob": float(game_ctx.get("market_anchor_prob", 0.58)),
         "altitude_ft": 5280.0 if home_ent["current_team_id"] == "DEN" else 150.0,
         "vorticity_omega": 1.42 + abs(base_val) * 0.5,
     }
+    if not (is_coach_first and l_num <= 25):
+        eq_inputs["spread_line"] = float(game_ctx.get("market_spread", -3.5))
+        eq_inputs["total_line"] = float(game_ctx.get("total_line", 45.5))
+        eq_inputs["market_anchor_prob"] = float(game_ctx.get("market_anchor_prob", 0.58))
+    elif is_coach_first and l_num == 26:
+        eq_inputs["market_anchor_prob"] = 0.50
+
     eq_batch = execute_layer_equation_family_batch(target_layer=l_num, feature_vector=eq_inputs, max_equations=0)
     eq_delta = float(eq_batch["aggregate_log_odds_delta"])
 
@@ -271,7 +277,13 @@ def execute_single_layer(
     if l_num == 1:
         signals.update({"window_slot": game_ctx.get("window_slot", "TNF"), "week": int(game_ctx.get("week", 9))})
     elif l_num == 2:
-        signals.update({"implied_total_prior": round(45.5 + eq_delta * 10.0 + base_val, 2), "neutral_pace_sec_per_snap": 26.8})
+        pace_s = float(eq_inputs["neutral_pace_sec_per_snap"])
+        coach_tot_prior = (
+            round(45.2 + (28.0 - pace_s) * 1.15 + (eq_inputs["home_epa_prior"] + eq_inputs["away_epa_prior"]) * 8.0 + eq_delta * 10.0 + base_val, 2)
+            if is_coach_first
+            else round(45.5 + eq_delta * 10.0 + base_val, 2)
+        )
+        signals.update({"implied_total_prior": coach_tot_prior, "neutral_pace_sec_per_snap": pace_s})
     elif l_num == 3:
         net_eff = round((eq_inputs["home_epa_prior"] - eq_inputs["away_epa_prior"]) * 0.85 + eq_delta + base_val, 6)
         signals.update({"opponent_adjusted_net_epa_baseline": net_eff, "dvoa_weighted_prior": round(net_eff * 1.12, 6), "layer_domain_signal": net_eff})
@@ -501,17 +513,18 @@ def execute_single_layer(
             "cross_layer_interaction_term": round(l21_qb * (1.0 - 0.01 * l06_w) + eq_delta + base_val, 6),
         })
     elif l_num == 26:
-        # Market enters LAST and is weighted SMALLEST (<= 0.08)
+        # Market enters LAST and is weighted SMALLEST (0.00 in pure_coach_first mode, else <= 0.08)
         prior_25_sum = sum(
             float(prior_layers[k]["signals"].get("equation_batch_log_odds_delta", 0.0))
             for k in prior_layers
         )
-        market_spread = float(game_ctx.get("market_spread", -3.5))
-        market_weight = 0.05
+        market_spread = 0.0 if is_coach_first else float(game_ctx.get("market_spread", -3.5))
+        market_weight = 0.0 if is_coach_first else 0.05
         signals.update({
             "entered_last_after_25_layers": len(prior_layers) == 25,
+            "pure_coach_first_zero_market_weight": is_coach_first,
             "market_spread": market_spread,
-            "market_weight_cap": 0.08,
+            "market_weight_cap": 0.0 if is_coach_first else 0.08,
             "applied_market_weight": market_weight,
             "pre_market_reasoning_sum": round(prior_25_sum, 6),
             "post_price_check_signal": round(prior_25_sum * (1.0 - market_weight) + (market_spread * -0.01) * market_weight + base_val, 6),
@@ -594,10 +607,10 @@ def evaluate_single_layer(
     )
 
 
-
 def execute_all_26_layers(
     game_ctx: Dict[str, Any],
     resolver: Optional[CanonicalEntityResolver] = None,
+    pure_coach_first: Optional[bool] = None,
 ) -> Dict[str, Dict[str, Any]]:
     ent_resolver = resolver or _get_shared_entity_resolver()
     home = str(game_ctx.get("home_team", "BAL"))
@@ -618,7 +631,51 @@ def execute_all_26_layers(
     pre_resolved = (home_ent, away_ent, venue_ent, base_resolved_ids)
     results: Dict[str, Dict[str, Any]] = {}
     for meta in ALL_26_LAYERS_META:
-        out = execute_single_layer(meta, game_ctx, ent_resolver, results, _pre_resolved_entities=pre_resolved)
+        out = execute_single_layer(
+            meta,
+            game_ctx,
+            ent_resolver,
+            results,
+            _pre_resolved_entities=pre_resolved,
+            pure_coach_first=pure_coach_first,
+        )
+        results[meta["id"]] = out
+    return results
+
+
+def execute_layers_l01_to_l25_coach_first(
+    game_ctx: Dict[str, Any],
+    resolver: Optional[CanonicalEntityResolver] = None,
+) -> Dict[str, Dict[str, Any]]:
+    """
+    Executes strictly Layers L01..L25 (pure football, scheme, coaching, psychology,
+    nutrition, circadian, officiating, biomechanics, and usage) with 0% bookmaker inputs.
+    """
+    ent_resolver = resolver or _get_shared_entity_resolver()
+    home = str(game_ctx.get("home_team", "BAL"))
+    away = str(game_ctx.get("away_team", "JAX"))
+    as_of_date = str(game_ctx.get("as_of", "2026-11-05T18:00:00Z"))[:10]
+    home_ent = ent_resolver.resolve_entity(home, entity_type="team", as_of_date=as_of_date)
+    away_ent = ent_resolver.resolve_entity(away, entity_type="team", as_of_date=as_of_date)
+    venue_ent = ent_resolver.resolve_entity(f"VENUE-NFL-{home_ent['current_team_id']}", entity_type="venue", as_of_date=as_of_date)
+    base_resolved_ids = [home_ent["canonical_id"], away_ent["canonical_id"], venue_ent["canonical_id"]]
+    pre_resolved = (home_ent, away_ent, venue_ent, base_resolved_ids)
+    clean_ctx = {
+        k: v
+        for k, v in game_ctx.items()
+        if k not in {"market_spread", "total_line", "market_anchor_prob", "posted_home_spread", "posted_total"}
+    }
+    clean_ctx["pure_coach_first"] = True
+    results: Dict[str, Dict[str, Any]] = {}
+    for meta in ALL_26_LAYERS_META[:25]:
+        out = execute_single_layer(
+            meta,
+            clean_ctx,
+            ent_resolver,
+            results,
+            _pre_resolved_entities=pre_resolved,
+            pure_coach_first=True,
+        )
         results[meta["id"]] = out
     return results
 

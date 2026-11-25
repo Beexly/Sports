@@ -2172,8 +2172,12 @@ def simulate_matchup_pbp(
     posted_home_spread: float | None = None,
     posted_total: float | None = None,
     corpus_conditioner: dict | None = None,
+    pure_coach_first: bool = False,
 ) -> dict:
     assert sealed_state["tau"] == 0.42 and canonical_hash(sealed_state) == expected_hash
+    if pure_coach_first:
+        posted_home_spread = None
+        posted_total = None
     rng = np.random.default_rng(seed)
     tr_away = dict(sealed_state["teamRatings"].get(away) or ALL_32_TEAM_RATINGS[away])
     tr_home = dict(sealed_state["teamRatings"].get(home) or ALL_32_TEAM_RATINGS[home])
@@ -2210,9 +2214,9 @@ def simulate_matchup_pbp(
     if w1_w7_override is not None:
         if jev_state_tensor is None:
             jev_state_tensor = w1_w7_override.get("jev_state_tensor")
-        if posted_home_spread is None and w1_w7_override.get("posted_home_spread") is not None:
+        if not pure_coach_first and posted_home_spread is None and w1_w7_override.get("posted_home_spread") is not None:
             posted_home_spread = float(w1_w7_override["posted_home_spread"])
-        if posted_total is None and w1_w7_override.get("posted_total") is not None:
+        if not pure_coach_first and posted_total is None and w1_w7_override.get("posted_total") is not None:
             posted_total = float(w1_w7_override["posted_total"])
         qb_t_map = w1_w7_override.get("qb_tier") or {}
         if isinstance(qb_t_map, dict):
@@ -3159,45 +3163,51 @@ def simulate_matchup_pbp(
     raw_total = float(np.mean(raw_total_vec))
 
     has_emergency_qb3 = "EMERGENCY_QB3_UDFA" in (away_qb_tier, home_qb_tier)
-    if posted_home_spread is not None and posted_total is not None:
-        market_margin = -float(posted_home_spread)
-        market_total = float(posted_total)
-        # Preserve Week 9 JAX@BAL emergency-QB3 calibration untouched; tighten normal/QB2 Layer-1 market
-        # anchoring (THE STACK) so unanchored simulation drift never emits +10..19% phantom game-line edges.
-        lambda_margin = 0.25 if has_emergency_qb3 else 0.88
-        lambda_total = 0.45 if has_emergency_qb3 else 0.86
-        margin_bound = 10.5 if has_emergency_qb3 else 2.00
-        total_bound = 5.5 if has_emergency_qb3 else 2.40
-        shrunk_margin = float(
-            np.clip(
-                market_margin + (1.0 - lambda_margin) * (raw_margin - market_margin),
-                market_margin - margin_bound,
-                market_margin + margin_bound,
-            )
-        )
-        shrunk_total = float(
-            np.clip(
-                market_total + (1.0 - lambda_total) * (raw_total - market_total),
-                market_total - total_bound,
-                market_total + total_bound,
-            )
-        )
+    if pure_coach_first:
+        home_margin_out = raw_margin_vec.copy()
+        total_pts_out = np.maximum(0.0, raw_total_vec.copy())
+        home_score = np.maximum(0.0, 0.5 * (total_pts_out + home_margin_out))
+        away_score = np.maximum(0.0, 0.5 * (total_pts_out - home_margin_out))
     else:
-        shrunk_margin = float(np.clip(0.35 * raw_margin, -11.5, 11.5))
-        shrunk_total = float(np.clip(45.5 + 0.35 * (raw_total - 45.5), 37.5, 53.5))
+        if posted_home_spread is not None and posted_total is not None:
+            market_margin = -float(posted_home_spread)
+            market_total = float(posted_total)
+            # Preserve Week 9 JAX@BAL emergency-QB3 calibration untouched; tighten normal/QB2 Layer-1 market
+            # anchoring (THE STACK) so unanchored simulation drift never emits +10..19% phantom game-line edges.
+            lambda_margin = 0.25 if has_emergency_qb3 else 0.88
+            lambda_total = 0.45 if has_emergency_qb3 else 0.86
+            margin_bound = 10.5 if has_emergency_qb3 else 2.00
+            total_bound = 5.5 if has_emergency_qb3 else 2.40
+            shrunk_margin = float(
+                np.clip(
+                    market_margin + (1.0 - lambda_margin) * (raw_margin - market_margin),
+                    market_margin - margin_bound,
+                    market_margin + margin_bound,
+                )
+            )
+            shrunk_total = float(
+                np.clip(
+                    market_total + (1.0 - lambda_total) * (raw_total - market_total),
+                    market_total - total_bound,
+                    market_total + total_bound,
+                )
+            )
+        else:
+            shrunk_margin = float(np.clip(0.35 * raw_margin, -11.5, 11.5))
+            shrunk_total = float(np.clip(45.5 + 0.35 * (raw_total - 45.5), 37.5, 53.5))
 
-    sigma_margin = 13.5
-    sigma_total = 13.0
-    std_m = max(1e-6, float(np.std(raw_margin_vec)))
-    std_t = max(1e-6, float(np.std(raw_total_vec)))
-    scale_m = sigma_margin / std_m
-    scale_t = sigma_total / std_t
+        sigma_margin = 13.5
+        sigma_total = 13.0
+        std_m = max(1e-6, float(np.std(raw_margin_vec)))
+        std_t = max(1e-6, float(np.std(raw_total_vec)))
+        scale_m = sigma_margin / std_m
+        scale_t = sigma_total / std_t
 
-    home_margin_out = shrunk_margin + (raw_margin_vec - raw_margin) * scale_m
-    total_pts_out = np.maximum(10.0, shrunk_total + (raw_total_vec - raw_total) * scale_t)
-    total_pts_out = np.maximum(total_pts_out, np.abs(home_margin_out))
-    home_score = 0.5 * (total_pts_out + home_margin_out)
-    away_score = 0.5 * (total_pts_out - home_margin_out)
+        home_margin_out = shrunk_margin + (raw_margin_vec - raw_margin) * scale_m
+        total_pts_out = np.maximum(10.0, shrunk_total + (raw_total_vec - raw_total) * scale_t)
+        total_pts_out = np.maximum(total_pts_out, np.abs(home_margin_out))
+        home_score = 0.5 * (total_pts_out + home_margin_out)
+        away_score = 0.5 * (total_pts_out - home_margin_out)
 
     tot = total_pts_out
     sprd = home_margin_out

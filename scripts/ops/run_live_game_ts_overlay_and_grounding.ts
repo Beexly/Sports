@@ -62,6 +62,7 @@ export interface GameOverlayCliArgs {
   season: number;
   week: number;
   game: string; // "AWAY@HOME" | "ALL_REMAINING"
+  coachFirst?: boolean;
 }
 
 export interface ChartingHooks360 {
@@ -319,24 +320,45 @@ interface TeamProfile {
 }
 
 const TEAM_PROFILES: Record<string, TeamProfile> = {
-  SEA: { name: "Seahawks", qb1: "Drew Lock", passEpa: 0.04, rushEpa: -0.02, defPassEpa: 0.01, defRushEpa: -0.05, pressureRate: 0.33, blitzRate: 0.22, proe: -0.012, neutralPace: 27.2, manCoverageRate: 0.28, zoneCoverageRate: 0.72 },
-  LV: { name: "Raiders", qb1: "Fernando Mendoza", passEpa: -0.14, rushEpa: -0.08, defPassEpa: 0.08, defRushEpa: 0.02, pressureRate: 0.36, blitzRate: 0.26, proe: -0.035, neutralPace: 29.8, manCoverageRate: 0.32, zoneCoverageRate: 0.68 },
-  LAR: { name: "Rams", qb1: "Matthew Stafford", passEpa: 0.16, rushEpa: 0.03, defPassEpa: 0.02, defRushEpa: -0.04, pressureRate: 0.35, blitzRate: 0.24, proe: 0.042, neutralPace: 26.5, manCoverageRate: 0.25, zoneCoverageRate: 0.75 },
   ARI: { name: "Cardinals", qb1: "Carson Beck", passEpa: -0.06, rushEpa: 0.05, defPassEpa: 0.11, defRushEpa: 0.04, pressureRate: 0.28, blitzRate: 0.31, proe: -0.021, neutralPace: 28.1, manCoverageRate: 0.30, zoneCoverageRate: 0.70 },
-  SF: { name: "49ers", qb1: "Brock Purdy", passEpa: 0.18, rushEpa: 0.08, defPassEpa: -0.03, defRushEpa: -0.06, pressureRate: 0.38, blitzRate: 0.18, proe: 0.018, neutralPace: 28.9, manCoverageRate: 0.22, zoneCoverageRate: 0.78 },
-  DAL: { name: "Cowboys", qb1: "Dak Prescott", passEpa: 0.12, rushEpa: -0.06, defPassEpa: 0.05, defRushEpa: 0.01, pressureRate: 0.34, blitzRate: 0.38, proe: 0.051, neutralPace: 25.8, manCoverageRate: 0.38, zoneCoverageRate: 0.62 },
-  PIT: { name: "Steelers", qb1: "Aaron Rodgers", passEpa: 0.02, rushEpa: 0.04, defPassEpa: -0.08, defRushEpa: -0.09, pressureRate: 0.42, blitzRate: 0.29, proe: -0.045, neutralPace: 30.1, manCoverageRate: 0.34, zoneCoverageRate: 0.66 },
-  CIN: { name: "Bengals", qb1: "Joe Burrow", passEpa: 0.19, rushEpa: -0.02, defPassEpa: 0.09, defRushEpa: 0.06, pressureRate: 0.31, blitzRate: 0.23, proe: 0.062, neutralPace: 26.2, manCoverageRate: 0.29, zoneCoverageRate: 0.71 },
-  LAC: { name: "Chargers", qb1: "Justin Herbert", passEpa: 0.10, rushEpa: 0.06, defPassEpa: -0.05, defRushEpa: -0.07, pressureRate: 0.37, blitzRate: 0.25, proe: -0.024, neutralPace: 29.4, manCoverageRate: 0.31, zoneCoverageRate: 0.69 },
-  BAL: { name: "Ravens", qb1: "Jacoby Brissett", passEpa: 0.03, rushEpa: 0.12, defPassEpa: 0.02, defRushEpa: -0.08, pressureRate: 0.35, blitzRate: 0.30, proe: 0.011, neutralPace: 27.9, manCoverageRate: 0.33, zoneCoverageRate: 0.67 },
-  NE: { name: "Patriots", qb1: "Drake Maye", passEpa: 0.05, rushEpa: -0.04, defPassEpa: 0.03, defRushEpa: -0.01, pressureRate: 0.32, blitzRate: 0.28, proe: 0.005, neutralPace: 28.0, manCoverageRate: 0.30, zoneCoverageRate: 0.70 },
-  DET: { name: "Lions", qb1: "Jared Goff", passEpa: 0.21, rushEpa: 0.11, defPassEpa: 0.01, defRushEpa: -0.05, pressureRate: 0.36, blitzRate: 0.27, proe: 0.025, neutralPace: 26.9, manCoverageRate: 0.27, zoneCoverageRate: 0.73 },
-  KC: { name: "Chiefs", qb1: "Patrick Mahomes", passEpa: 0.15, rushEpa: 0.01, defPassEpa: -0.06, defRushEpa: -0.04, pressureRate: 0.39, blitzRate: 0.33, proe: 0.038, neutralPace: 27.1, manCoverageRate: 0.35, zoneCoverageRate: 0.65 },
   ATL: { name: "Falcons", qb1: "Michael Penix Jr.", passEpa: 0.02, rushEpa: 0.09, defPassEpa: 0.04, defRushEpa: -0.02, pressureRate: 0.29, blitzRate: 0.21, proe: -0.015, neutralPace: 27.8, manCoverageRate: 0.26, zoneCoverageRate: 0.74 },
+  BAL: { name: "Ravens", qb1: "Jacoby Brissett", passEpa: 0.03, rushEpa: 0.12, defPassEpa: 0.02, defRushEpa: -0.08, pressureRate: 0.35, blitzRate: 0.30, proe: 0.011, neutralPace: 27.9, manCoverageRate: 0.33, zoneCoverageRate: 0.67 },
+  BUF: { name: "Bills", qb1: "Josh Allen", passEpa: 0.21, rushEpa: 0.05, defPassEpa: 0.01, defRushEpa: -0.06, pressureRate: 0.36, blitzRate: 0.24, proe: 0.034, neutralPace: 27.3, manCoverageRate: 0.24, zoneCoverageRate: 0.76 },
+  CAR: { name: "Panthers", qb1: "Bryce Young", passEpa: -0.08, rushEpa: -0.04, defPassEpa: 0.09, defRushEpa: 0.05, pressureRate: 0.27, blitzRate: 0.28, proe: -0.018, neutralPace: 28.4, manCoverageRate: 0.29, zoneCoverageRate: 0.71 },
+  CHI: { name: "Bears", qb1: "Caleb Williams", passEpa: 0.06, rushEpa: -0.03, defPassEpa: -0.03, defRushEpa: -0.05, pressureRate: 0.34, blitzRate: 0.25, proe: 0.008, neutralPace: 27.6, manCoverageRate: 0.27, zoneCoverageRate: 0.73 },
+  CIN: { name: "Bengals", qb1: "Joe Burrow", passEpa: 0.19, rushEpa: -0.02, defPassEpa: 0.09, defRushEpa: 0.06, pressureRate: 0.31, blitzRate: 0.23, proe: 0.062, neutralPace: 26.2, manCoverageRate: 0.29, zoneCoverageRate: 0.71 },
+  CLE: { name: "Browns", qb1: "Deshaun Watson", passEpa: -0.11, rushEpa: -0.06, defPassEpa: -0.04, defRushEpa: -0.05, pressureRate: 0.40, blitzRate: 0.31, proe: -0.022, neutralPace: 28.5, manCoverageRate: 0.39, zoneCoverageRate: 0.61 },
+  DAL: { name: "Cowboys", qb1: "Dak Prescott", passEpa: 0.12, rushEpa: -0.06, defPassEpa: 0.05, defRushEpa: 0.01, pressureRate: 0.34, blitzRate: 0.38, proe: 0.051, neutralPace: 25.8, manCoverageRate: 0.38, zoneCoverageRate: 0.62 },
+  DEN: { name: "Broncos", qb1: "Bo Nix", passEpa: 0.04, rushEpa: -0.03, defPassEpa: -0.07, defRushEpa: -0.06, pressureRate: 0.39, blitzRate: 0.35, proe: 0.006, neutralPace: 27.4, manCoverageRate: 0.37, zoneCoverageRate: 0.63 },
+  DET: { name: "Lions", qb1: "Jared Goff", passEpa: 0.21, rushEpa: 0.11, defPassEpa: 0.01, defRushEpa: -0.05, pressureRate: 0.36, blitzRate: 0.27, proe: 0.025, neutralPace: 26.9, manCoverageRate: 0.27, zoneCoverageRate: 0.73 },
+  GB: { name: "Packers", qb1: "Jordan Love", passEpa: 0.14, rushEpa: -0.22, defPassEpa: 0.01, defRushEpa: -0.06, pressureRate: 0.34, blitzRate: 0.24, proe: 0.019, neutralPace: 27.5, manCoverageRate: 0.26, zoneCoverageRate: 0.74 },
+  HOU: { name: "Texans", qb1: "C.J. Stroud", passEpa: 0.08, rushEpa: -0.05, defPassEpa: -0.06, defRushEpa: -0.07, pressureRate: 0.38, blitzRate: 0.26, proe: 0.015, neutralPace: 28.2, manCoverageRate: 0.31, zoneCoverageRate: 0.69 },
+  IND: { name: "Colts", qb1: "Anthony Richardson Sr.", passEpa: 0.01, rushEpa: 0.04, defPassEpa: 0.05, defRushEpa: 0.02, pressureRate: 0.31, blitzRate: 0.22, proe: -0.028, neutralPace: 26.8, manCoverageRate: 0.24, zoneCoverageRate: 0.76 },
+  JAX: { name: "Jaguars", qb1: "Trevor Lawrence", passEpa: 0.05, rushEpa: -0.02, defPassEpa: 0.07, defRushEpa: 0.01, pressureRate: 0.32, blitzRate: 0.27, proe: 0.012, neutralPace: 27.7, manCoverageRate: 0.33, zoneCoverageRate: 0.67 },
+  KC: { name: "Chiefs", qb1: "Patrick Mahomes", passEpa: 0.15, rushEpa: 0.01, defPassEpa: -0.06, defRushEpa: -0.04, pressureRate: 0.39, blitzRate: 0.33, proe: 0.038, neutralPace: 27.1, manCoverageRate: 0.35, zoneCoverageRate: 0.65 },
+  LAC: { name: "Chargers", qb1: "Justin Herbert", passEpa: -0.14, rushEpa: -0.19, defPassEpa: -0.05, defRushEpa: -0.06, pressureRate: 0.37, blitzRate: 0.25, proe: -0.024, neutralPace: 29.4, manCoverageRate: 0.31, zoneCoverageRate: 0.69 },
+  LAR: { name: "Rams", qb1: "Matthew Stafford", passEpa: 0.16, rushEpa: 0.03, defPassEpa: 0.02, defRushEpa: -0.09, pressureRate: 0.35, blitzRate: 0.26, proe: 0.042, neutralPace: 26.8, manCoverageRate: 0.24, zoneCoverageRate: 0.76 },
+  LA: { name: "Rams", qb1: "Matthew Stafford", passEpa: 0.16, rushEpa: 0.03, defPassEpa: 0.02, defRushEpa: -0.09, pressureRate: 0.35, blitzRate: 0.26, proe: 0.042, neutralPace: 26.8, manCoverageRate: 0.24, zoneCoverageRate: 0.76 },
+  LV: { name: "Raiders", qb1: "Fernando Mendoza", passEpa: -0.14, rushEpa: -0.19, defPassEpa: 0.08, defRushEpa: 0.02, pressureRate: 0.36, blitzRate: 0.26, proe: -0.035, neutralPace: 29.8, manCoverageRate: 0.32, zoneCoverageRate: 0.68 },
+  MIA: { name: "Dolphins", qb1: "Kyle McCord", passEpa: -0.04, rushEpa: -0.02, defPassEpa: 0.02, defRushEpa: -0.01, pressureRate: 0.33, blitzRate: 0.28, proe: -0.010, neutralPace: 28.0, manCoverageRate: 0.28, zoneCoverageRate: 0.72 },
+  MIN: { name: "Vikings", qb1: "Kirk Cousins", passEpa: 0.06, rushEpa: -0.04, defPassEpa: -0.08, defRushEpa: -0.06, pressureRate: 0.41, blitzRate: 0.42, proe: 0.022, neutralPace: 27.9, manCoverageRate: 0.22, zoneCoverageRate: 0.78 },
+  NE: { name: "Patriots", qb1: "Tommy DeVito", passEpa: -0.07, rushEpa: -0.04, defPassEpa: 0.03, defRushEpa: -0.01, pressureRate: 0.32, blitzRate: 0.28, proe: -0.015, neutralPace: 28.4, manCoverageRate: 0.30, zoneCoverageRate: 0.70 },
+  NO: { name: "Saints", qb1: "Tyler Shough", passEpa: 0.04, rushEpa: -0.16, defPassEpa: 0.04, defRushEpa: -0.01, pressureRate: 0.30, blitzRate: 0.24, proe: -0.008, neutralPace: 27.6, manCoverageRate: 0.32, zoneCoverageRate: 0.68 },
+  NYG: { name: "Giants", qb1: "J.J. McCarthy", passEpa: -0.05, rushEpa: -0.03, defPassEpa: 0.04, defRushEpa: 0.02, pressureRate: 0.36, blitzRate: 0.29, proe: -0.012, neutralPace: 28.1, manCoverageRate: 0.31, zoneCoverageRate: 0.69 },
+  NYJ: { name: "Jets", qb1: "Geno Smith", passEpa: -0.03, rushEpa: -0.04, defPassEpa: -0.03, defRushEpa: -0.04, pressureRate: 0.35, blitzRate: 0.25, proe: -0.005, neutralPace: 28.6, manCoverageRate: 0.30, zoneCoverageRate: 0.70 },
+  PHI: { name: "Eagles", qb1: "Joe Milton", passEpa: 0.01, rushEpa: 0.06, defPassEpa: -0.03, defRushEpa: -0.04, pressureRate: 0.36, blitzRate: 0.23, proe: -0.032, neutralPace: 27.5, manCoverageRate: 0.27, zoneCoverageRate: 0.73 },
+  PIT: { name: "Steelers", qb1: "Mason Rudolph", passEpa: -0.04, rushEpa: 0.09, defPassEpa: -0.08, defRushEpa: -0.12, pressureRate: 0.42, blitzRate: 0.29, proe: -0.045, neutralPace: 30.1, manCoverageRate: 0.34, zoneCoverageRate: 0.66 },
+  SEA: { name: "Seahawks", qb1: "Sam Darnold", passEpa: 0.11, rushEpa: -0.17, defPassEpa: -0.02, defRushEpa: -0.10, pressureRate: 0.35, blitzRate: 0.24, proe: 0.014, neutralPace: 27.2, manCoverageRate: 0.26, zoneCoverageRate: 0.74 },
+  SF: { name: "49ers", qb1: "Brock Purdy", passEpa: 0.18, rushEpa: 0.08, defPassEpa: -0.03, defRushEpa: -0.06, pressureRate: 0.38, blitzRate: 0.18, proe: 0.018, neutralPace: 28.9, manCoverageRate: 0.22, zoneCoverageRate: 0.78 },
+  TB: { name: "Buccaneers", qb1: "Baker Mayfield", passEpa: 0.10, rushEpa: 0.02, defPassEpa: 0.05, defRushEpa: -0.03, pressureRate: 0.33, blitzRate: 0.34, proe: 0.024, neutralPace: 27.1, manCoverageRate: 0.28, zoneCoverageRate: 0.72 },
+  TEN: { name: "Titans", qb1: "Cam Ward", passEpa: -0.07, rushEpa: -0.06, defPassEpa: 0.03, defRushEpa: -0.02, pressureRate: 0.31, blitzRate: 0.25, proe: -0.014, neutralPace: 28.5, manCoverageRate: 0.29, zoneCoverageRate: 0.71 },
+  WAS: { name: "Commanders", qb1: "Jayden Daniels", passEpa: 0.13, rushEpa: 0.07, defPassEpa: 0.04, defRushEpa: 0.02, pressureRate: 0.32, blitzRate: 0.28, proe: 0.009, neutralPace: 26.7, manCoverageRate: 0.30, zoneCoverageRate: 0.70 },
+  WSH: { name: "Commanders", qb1: "Jayden Daniels", passEpa: 0.13, rushEpa: 0.07, defPassEpa: 0.04, defRushEpa: 0.02, pressureRate: 0.32, blitzRate: 0.28, proe: 0.009, neutralPace: 26.7, manCoverageRate: 0.30, zoneCoverageRate: 0.70 },
 };
 
-function getTeamProfile(abbrev: string): TeamProfile {
-  return TEAM_PROFILES[abbrev] ?? {
+function getTeamProfile(abbrev: string, week = 12): TeamProfile {
+  const norm = abbrev === "LA" ? "LAR" : abbrev === "WSH" ? "WAS" : abbrev === "JAC" ? "JAX" : abbrev;
+  const base = TEAM_PROFILES[norm] ?? TEAM_PROFILES[abbrev] ?? {
     name: abbrev,
     qb1: "Starter",
     passEpa: 0.0,
@@ -350,6 +372,19 @@ function getTeamProfile(abbrev: string): TeamProfile {
     manCoverageRate: 0.30,
     zoneCoverageRate: 0.70,
   };
+  try {
+    const s0Path = path.resolve(process.cwd(), `data/nflverse/stage0_truth_s2026_w${week}.json`);
+    if (fs.existsSync(s0Path)) {
+      const s0 = JSON.parse(fs.readFileSync(s0Path, "utf-8"));
+      const liveQb = s0?.confirmed_qb1?.[norm] || s0?.confirmed_qb1?.[abbrev];
+      if (typeof liveQb === "string" && liveQb.length > 0) {
+        return { ...base, qb1: liveQb };
+      }
+    }
+  } catch {
+    // Keep base profile if stage0 file unavailable
+  }
+  return base;
 }
 
 function resolveGameSlot(kickoffUtc: string, isThu: boolean, isMon: boolean): GameSlotWindow {
@@ -373,9 +408,10 @@ export async function processGameOverlay(
   season: number,
   week: number,
   outputDir: string,
+  coachFirst = week >= 12,
 ): Promise<GameTsOverlayReceipt> {
-  const awayProf = getTeamProfile(away);
-  const homeProf = getTeamProfile(home);
+  const awayProf = getTeamProfile(away, week);
+  const homeProf = getTeamProfile(home, week);
   const matchup = `${away}@${home}`;
   const dateStr = event.date || event.kickoff_utc || "2026-11-15T18:00:00Z";
   const isThu = dateStr.includes("-11-12") || dateStr.includes("-11-13") || dateStr.includes("THU");
@@ -478,10 +514,14 @@ export async function processGameOverlay(
       defenderMassProxy: 0.70,
       surfaceGripProxy: indoor ? 0.95 : 0.82,
     },
-    clobBook: {
-      bids: [{ price: 0.52, size: 5000 }],
-      asks: [{ price: 0.53, size: 5200 }],
-    },
+    ...(coachFirst
+      ? {}
+      : {
+          clobBook: {
+            bids: [{ price: 0.52, size: 5000 }],
+            asks: [{ price: 0.53, size: 5200 }],
+          },
+        }),
     asOf: new Date().toISOString(),
     qbEpa: {
       epa: [homeProf.passEpa, awayProf.passEpa],
@@ -535,7 +575,7 @@ export async function processGameOverlay(
       },
     },
     conformalAbstentionInput: {
-      calibratedProb: 0.525,
+      calibratedProb: coachFirst ? 0.50 : 0.525,
       nonconformityQuantileQHat: 0.045,
       groupType: "UNDERDOG",
       groupEmpiricalCoverage: 0.902,
@@ -557,14 +597,17 @@ export async function processGameOverlay(
       restFatigue: isThu ? [-0.015] : [0.0],
       coveragePersonnel: [homeProf.zoneCoverageRate * 0.02],
       qbSkillScript: [qbEpaDiff * 0.05],
-      marketMicrostructure: [0.005],
+      ...(coachFirst ? {} : { marketMicrostructure: [0.005] }),
     },
-    marketAnchorProb: 0.52,
+    marketAnchorProb: coachFirst ? 0.50 : 0.52,
     independentEdgeDecision: "PASS",
   };
 
   const overlayResult = runMasterSituationalReasoningOverlay(overlayInput);
-  const all80Evaluations = X_SITUATIONAL_80_RECORD_CATALOG.map((rec) =>
+  const active80Catalog = coachFirst
+    ? X_SITUATIONAL_80_RECORD_CATALOG.filter((rec) => !String(rec.id).startsWith("7."))
+    : X_SITUATIONAL_80_RECORD_CATALOG;
+  const all80Evaluations = active80Catalog.map((rec) =>
     evaluateXSituationalRecordById(rec.id),
   );
 
@@ -794,9 +837,10 @@ export async function runLiveGameTsOverlayAndGrounding(options?: Partial<GameOve
     console.log(`[WARN] No events matched target=${targetGame} for season ${season} week ${week}. Falling back to all unstarted.`);
   }
 
+  const coachFirst = options?.coachFirst ?? week >= 12;
   const receipts: GameTsOverlayReceipt[] = [];
   for (const { away, home, event } of targetEvents) {
-    const receipt = await processGameOverlay(away, home, event, season, week, outDir);
+    const receipt = await processGameOverlay(away, home, event, season, week, outDir, coachFirst);
     receipts.push(receipt);
     console.log(
       `✓ [TS-OVERLAY] ${away}@${home} (Event ${receipt.espnEventId}) -> Merkle ${receipt.merkleHash.slice(0, 16)}... Prior: ${receipt.tacticalPrior.logOddsPrior} (bounded: ${receipt.tacticalPrior.boundedByPriorBound})`,
@@ -813,6 +857,7 @@ export async function runLiveGameTsOverlayAndGrounding(options?: Partial<GameOve
     season,
     week,
     targetGame,
+    coachFirst,
     gamesProcessedCount: receipts.length,
     generatedUtc: new Date().toISOString(),
     receipts: receipts.map((r) => ({
@@ -842,6 +887,7 @@ function parseCliArgs(): GameOverlayCliArgs {
   let season = 2026;
   let week = 10;
   let game = "ALL_REMAINING";
+  let coachFirst: boolean | undefined = undefined;
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--season" && args[i + 1]) {
@@ -853,10 +899,12 @@ function parseCliArgs(): GameOverlayCliArgs {
     } else if (args[i] === "--game" && args[i + 1]) {
       game = args[i + 1]!;
       i++;
+    } else if (args[i] === "--coach-first") {
+      coachFirst = true;
     }
   }
 
-  return { season, week, game };
+  return { season, week, game, ...(coachFirst !== undefined ? { coachFirst } : {}) };
 }
 
 if (process.argv[1] && process.argv[1].endsWith("run_live_game_ts_overlay_and_grounding.ts")) {

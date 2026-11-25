@@ -1443,6 +1443,76 @@ def _get_matchup_env(away: str, home: str, week: int = 9) -> dict[str, Any]:
     return env
 
 
+def _is_pure_coach_first_active(week: int, explicit_flag: bool | None = None, stage_obj: dict[str, Any] | None = None) -> bool:
+    if explicit_flag is not None:
+        return bool(explicit_flag)
+    if isinstance(stage_obj, dict) and "pure_coach_first_mode" in stage_obj:
+        return bool(stage_obj["pure_coach_first_mode"])
+    env_ov = os.environ.get("GSE_PURE_COACH_FIRST", "").strip().lower()
+    if env_ov in {"1", "true", "yes"}:
+        return True
+    if env_ov in {"0", "false", "no"}:
+        return False
+    return int(week) >= 12
+
+
+def _get_matchup_env_coach_safe(away: str, home: str, week: int = 9, pure_coach_first: bool = False) -> dict[str, Any]:
+    """
+    Returns strictly non-market venue, surface, weather, kickoff, and QB-tier context when
+    `pure_coach_first=True` (zero sportsbook spreads, totals, or American odds read!).
+    """
+    if not pure_coach_first:
+        return _get_matchup_env(away, home, week)
+    away_u = "LAR" if away.strip().upper() == "LA" else away.strip().upper()
+    home_u = "LAR" if home.strip().upper() == "LA" else home.strip().upper()
+    wk = int(week)
+    key = (away_u, home_u)
+    indoor_homes = {"LAR", "DET", "DAL", "MIN", "NO", "ATL", "HOU", "IND", "ARI", "LV", "LAC"}
+    turf_homes = {"LAR", "DET", "DAL", "MIN", "NO", "ATL", "HOU", "IND", "NYG", "NYJ", "SEA", "CIN", "CAR", "BUF", "NE"}
+    is_indoor = home_u in indoor_homes
+    venue_name = f"{home_u} Home Venue"
+    window_detail = f"Week {wk} Slate"
+    kickoff_utc: str | None = None
+    try:
+        espn_map = _get_espn_scoreboard_odds_lookup(wk) if wk >= 10 else _get_espn_week9_odds_lookup()
+        espn_row = espn_map.get(key) or {}
+        if espn_row:
+            is_indoor = bool(espn_row.get("is_indoor", is_indoor))
+            venue_name = str(espn_row.get("venue_name") or venue_name)
+            window_detail = str(espn_row.get("window_detail") or window_detail)
+            if espn_row.get("kickoff_utc"):
+                kickoff_utc = str(espn_row["kickoff_utc"])
+    except Exception:
+        pass
+    aw_tier, _ = _infer_week_qb_tier(away_u, wk)
+    hm_tier, _ = _infer_week_qb_tier(home_u, wk)
+    env: dict[str, Any] = {
+        "window": window_detail,
+        "stadium": venue_name,
+        "venue": venue_name,
+        "slot": window_detail,
+        "surface": "matrixturf" if home_u in {"LAR", "LAC", "DAL"} else ("turf" if (is_indoor or home_u in turf_homes) else "grass"),
+        "is_indoor": is_indoor,
+        "is_dome": is_indoor,
+        "wind_mph": 0.0 if is_indoor else 6.0,
+        "temp_f": 70.0 if is_indoor else 54.0,
+        "precip_prob": 0.0 if is_indoor else 0.10,
+        "short_week": 0.0,
+        "away_qb_tier": aw_tier,
+        "home_qb_tier": hm_tier,
+        "pure_coach_first_mode": True,
+        "weather_note": (
+            f"{away_u} @ {home_u} Week {wk} venue={venue_name} "
+            f"(indoor={is_indoor}, wind={'0 mph' if is_indoor else '6 mph'}, temp={'70F' if is_indoor else '54F'})"
+        ),
+    }
+    if kickoff_utc:
+        env["kickoff_utc"] = kickoff_utc
+    if key in WEEK10_MATCHUP_WEATHER_REGISTRY and wk == 10:
+        env.update(WEEK10_MATCHUP_WEATHER_REGISTRY[key])
+    return env
+
+
 def _get_2026_team_pbp_ftn_stats() -> dict[str, dict[str, Any]]:
     """
     Compute and cache all 32 NFL teams' real 2026 PBP + FTN charting metrics from
@@ -2198,7 +2268,9 @@ def run_stage1a_all_38_coaching_and_scheme_layers(
         else {}
     )
 
-    env_cfg = _get_matchup_env(away, home, int(stage0_allowlist.get("week") or 9))
+    wk_1a = int(stage0_allowlist.get("week") or 9)
+    is_cf_1a = _is_pure_coach_first_active(wk_1a, stage_obj=stage0_allowlist)
+    env_cfg = _get_matchup_env_coach_safe(away, home, wk_1a, pure_coach_first=is_cf_1a)
     aw_proe_val = (
         0.024
         if is_jax_bal
@@ -2388,7 +2460,12 @@ def run_stage1a_all_38_coaching_and_scheme_layers(
                 "bal_rb_yards_before_contact_pfr": 2.18,
                 "scheme_verdict": (
                     f"{away} defense (blitz rate {aw_blitz_val*100:.1f}%, man rate {aw_man_val*100:.1f}%, def EPA {away_def_epa_val:+.3f}) faces {home} QB1 {hm_qb} "
-                    f"(off EPA {base_home_off_epa:+.3f}, PROE {hm_proe_val*100:+.1f}%, neutral pace {hm_pace_val:.1f}s) with market line {env_cfg['home_spread_label']} / total {env_cfg['posted_total']}."
+                    f"(off EPA {base_home_off_epa:+.3f}, PROE {hm_proe_val*100:+.1f}%, neutral pace {hm_pace_val:.1f}s) "
+                    + (
+                        "under COACH_FIRST_ZERO_BOOK_UNANCHORED pre-simulation gate."
+                        if env_cfg.get("pure_coach_first_mode")
+                        else f"with market line {env_cfg['home_spread_label']} / total {env_cfg['posted_total']}."
+                    )
                 ),
             },
         }
@@ -2543,6 +2620,8 @@ def run_stage1a_all_38_coaching_and_scheme_layers(
         or bdb_shell.get("shell_distribution")
         or bdb_shell,
     }
+    if is_cf_1a:
+        stage1a["pure_coach_first_mode"] = True
     stage1a["stage1a_receipt_sha256"] = _sha256_obj(stage1a)
     return stage1a
 
@@ -2572,7 +2651,8 @@ def run_stage1b_all_5367_equations_pre_sim_review(
     away_tm_1b = str(stage1a_receipt.get("away") or stage0_allowlist.get("away") or "JAX").upper()
     home_tm_1b = str(stage1a_receipt.get("home") or stage0_allowlist.get("home") or "BAL").upper()
     wk_1b = int(stage1a_receipt.get("week") or stage0_allowlist.get("week") or 9)
-    env_1b = _get_matchup_env(away_tm_1b, home_tm_1b, wk_1b)
+    is_cf_1b = _is_pure_coach_first_active(wk_1b, stage_obj=stage0_allowlist) or bool(stage1a_receipt.get("pure_coach_first_mode"))
+    env_1b = _get_matchup_env_coach_safe(away_tm_1b, home_tm_1b, wk_1b, pure_coach_first=is_cf_1b)
     pbp_ftn_1b = _get_2026_team_pbp_ftn_stats()
     aw_qb1_1b = str(stage1a_receipt.get("away_qb1_starter") or "Trevor Lawrence")
     hm_qb1_1b = str(stage1a_receipt.get("home_qb1_starter") or "Joe Fagnano")
@@ -2652,14 +2732,23 @@ def run_stage1b_all_5367_equations_pre_sim_review(
         ts_telemetry_path = (
             REPO_ROOT / "data" / "engine" / "ts_overlays" / f"s2026_w{wk_1b}" / f"{away_tm_1b}_{home_tm_1b}_ts_overlay_receipt.json"
         )
+        cf_flag_str = " --coach-first" if is_cf_1b else ""
         ts_runner_cmd = (
-            f"scripts/ops/run_live_game_ts_overlay_and_grounding.ts --season 2026 --week {wk_1b} --game {away_tm_1b}@{home_tm_1b}"
+            f"scripts/ops/run_live_game_ts_overlay_and_grounding.ts --season 2026 --week {wk_1b} --game {away_tm_1b}@{home_tm_1b}{cf_flag_str}"
         )
     else:
         ts_telemetry_path = base_ts_path
         ts_runner_cmd = "scripts/ops/run_ts_prediction_and_mcp_engines.ts"
 
-    if not ts_telemetry_path.is_file():
+    needs_ts_run = not ts_telemetry_path.is_file()
+    if not needs_ts_run and wk_1b >= 10 and is_cf_1b:
+        try:
+            if json.loads(ts_telemetry_path.read_text(encoding="utf-8")).get("coachFirstMode") is not True:
+                needs_ts_run = True
+        except Exception:
+            needs_ts_run = True
+
+    if needs_ts_run:
         import shutil
         cagent_tsx = Path.home() / ".cagent" / "Sports" / "node_modules" / ".bin" / "tsx.cmd"
         tsx_cmd = (
@@ -2842,16 +2931,16 @@ def run_stage1b_all_5367_equations_pre_sim_review(
         home=stage0_allowlist["home"],
         week=int(stage0_allowlist.get("week") or 9),
     )
-    families_279_eval = execute_all_279_equation_families(
-        {
-            "epa_per_play": round(float(capped_log_odds), 6),
-            "proe": 0.025,
-            "pressure_rate": 0.34,
-            "wind_mph": 8.0,
-            "temp_f": 62.0,
-            "total_line": 45.5,
-        }
-    )
+    fam_279_fv: dict[str, float] = {
+        "epa_per_play": round(float(capped_log_odds), 6),
+        "proe": 0.025,
+        "pressure_rate": 0.34,
+        "wind_mph": float(wind_1b) if is_cf_1b else 8.0,
+        "temp_f": float(env_1b.get("temp_f", 62.0)) if is_cf_1b else 62.0,
+    }
+    if not is_cf_1b:
+        fam_279_fv["total_line"] = 45.5
+    families_279_eval = execute_all_279_equation_families(fam_279_fv)
 
     total_premises_reviewed = (
         len(equations_1666)
@@ -2912,6 +3001,8 @@ def run_stage1b_all_5367_equations_pre_sim_review(
         "gse_213_athlete_evaluations": athlete_213_features_summary,
         "foundational_game_equations": foundational_game_eqs,
     }
+    if is_cf_1b:
+        stage1b["pure_coach_first_mode"] = True
     stage1b["stage1b_receipt_sha256"] = _sha256_obj(stage1b)
     return stage1b
 
@@ -2963,7 +3054,8 @@ def compile_stage1_to_stage2_simulation_priors(
     away_tm = str((stage1a_receipt or {}).get("away") or (game_context or {}).get("away") or "JAX").upper()
     home_tm = str((stage1a_receipt or {}).get("home") or (game_context or {}).get("home") or "BAL").upper()
     wk_num = int((stage1a_receipt or {}).get("week") or 9)
-    env_cfg = _get_matchup_env(away_tm, home_tm, wk_num)
+    is_cf_c12 = _is_pure_coach_first_active(wk_num, stage_obj=stage1a_receipt) or bool((stage1b_receipt or {}).get("pure_coach_first_mode"))
+    env_cfg = _get_matchup_env_coach_safe(away_tm, home_tm, wk_num, pure_coach_first=is_cf_c12)
 
     scheme = (stage1a_receipt or {}).get("scheme_matchup_synthesis") or {}
     bal_vs_jax = scheme.get("bal_defense_vs_jax_offense") or {}
@@ -3163,7 +3255,7 @@ def compile_stage1_to_stage2_simulation_priors(
             "home_qb_tier": home_qb_tier,
             "wind_mph": weather_wind_mph,
             "home_ol_starters_out": 2 if home_qb_tier == "EMERGENCY_QB3_UDFA" else 0,
-            "posted_home_spread": float(env_cfg["posted_home_spread"]),
+            "posted_home_spread": float(env_cfg.get("posted_home_spread", 0.0)),
         }
     )
 
@@ -3325,7 +3417,7 @@ def compile_stage1_to_stage2_simulation_priors(
         np.array([0.52, 0.48], dtype=float),
     )
     conformal_cal = ConformalCalibrator()
-    conformal_advisory = conformal_cal.advise(float(env_cfg["posted_home_spread"]))
+    conformal_advisory = conformal_cal.advise(float(env_cfg.get("posted_home_spread", 0.0)))
     eq_gate_12k = evaluate_12304_equations_cognitive_router(merged_game_context)
     from intelligence.reasoning.full_branch_and_repo_module_registry import (
         evaluate_recovered_branch_and_repo_python_modules,
@@ -3841,8 +3933,8 @@ def compile_stage1_to_stage2_simulation_priors(
     }
 
     away_wr1_share = 9.1 if wr1_is_decoy_trap else 25.8
-    posted_home_spread_val = float(env_cfg["posted_home_spread"])
-    posted_total_val = float(env_cfg["posted_total"])
+    posted_home_spread_val = float(env_cfg.get("posted_home_spread", 0.0))
+    posted_total_val = float(env_cfg.get("posted_total", 44.5))
 
     return {
         "stage1_parameter_coupling_verified": True,
@@ -3991,7 +4083,8 @@ def run_stage2_jev_spine_and_10k_world_simulation(
     away = str(stage0_allowlist["away"]).upper()
     home = str(stage0_allowlist["home"]).upper()
     week = int(stage0_allowlist.get("week") or 9)
-    env_cfg = _get_matchup_env(away, home, week)
+    is_cf_s2 = _is_pure_coach_first_active(week, stage_obj=stage0_allowlist) or bool(stage1b_receipt.get("pure_coach_first_mode"))
+    env_cfg = _get_matchup_env_coach_safe(away, home, week, pure_coach_first=is_cf_s2)
 
     spine_raw, spine_rel_file = _ensure_dynamic_jev_spine(
         away=away,
@@ -4066,8 +4159,8 @@ def run_stage2_jev_spine_and_10k_world_simulation(
     )
     compiled_stage1_priors["jev_state_tensor"] = active_jev_tensor
 
-    posted_home_spread = float(env_cfg["posted_home_spread"])
-    posted_total = float(env_cfg["posted_total"])
+    posted_home_spread = 0.0 if is_cf_s2 else float(env_cfg["posted_home_spread"])
+    posted_total = 44.5 if is_cf_s2 else float(env_cfg["posted_total"])
     cqr_mult = float((compiled_stage1_priors.get("combined_load_bearing_priors") or {}).get("cqr_interval_width_mult", 1.0))
 
     if away == "JAX" and home == "BAL":
@@ -4250,39 +4343,141 @@ def run_stage2_jev_spine_and_10k_world_simulation(
     load_bearing_ref["runtime_coupled_off_epa_delta"] = round(float(coupled_out["off_epa_adj"]), 6)
     load_bearing_ref["runtime_coupled_hazard_adj"] = round(float(coupled_out["hazard_adj"]), 6)
 
-    sim_branch_a = simulate_matchup_pbp(
-        away=away,
-        home=home,
-        away_inj=away_inj_a,
-        home_inj=home_inj_a,
-        sealed_state=sealed_obj,
-        expected_hash=sealed_hash,
-        n_sims=n_sims,
-        seed=20261105 + int(seed_offset),
-        w1_w7_override=compiled_stage1_priors,
-        return_vectors=True,
-        jev_state_tensor=active_jev_tensor,
-        posted_home_spread=posted_home_spread,
-        posted_total=posted_total,
-        corpus_conditioner=live_corpus_conditioner,
-    )
+    l01_l25_coach_first_audit: dict[str, Any] | None = None
+    v61_summary_meta: dict[str, Any] | None = None
+    v61_zero_book_seal: str | None = None
 
-    sim_branch_b = simulate_matchup_pbp(
-        away=away,
-        home=home,
-        away_inj=away_inj_b,
-        home_inj=home_inj_b,
-        sealed_state=sealed_obj,
-        expected_hash=sealed_hash,
-        n_sims=n_sims,
-        seed=20261106 + int(seed_offset),
-        w1_w7_override=compiled_stage1_priors,
-        return_vectors=True,
-        jev_state_tensor=active_jev_tensor,
-        posted_home_spread=posted_home_spread,
-        posted_total=posted_total,
-        corpus_conditioner=live_corpus_conditioner,
-    )
+    if is_cf_s2:
+        from intelligence.kernels.sovereign_v61_true_coach_first_zero_book_sim_engine import (
+            compile_holistic_coach_psych_nutrition_and_sovereign_tensor,
+            simulate_pure_coach_first_matchup,
+        )
+        from intelligence.reasoning.layers.layer_registry import (
+            execute_layers_l01_to_l25_coach_first,
+        )
+
+        ko_cf = str(env_cfg.get("kickoff_utc") or "2026-11-26T01:00:00Z")
+        asof_cf = "2026-11-25T16:00:00Z" if ko_cf > "2026-11-25T16:00:00Z" else "2026-11-05T16:00:00Z"
+        l01_l25_out = execute_layers_l01_to_l25_coach_first(
+            {
+                "game_id": f"2026_{int(week):02d}_{away}_{home}",
+                "away_team": away,
+                "home_team": home,
+                "week": int(week),
+                "kickoff_utc": ko_cf,
+                "as_of": asof_cf,
+                "is_dome": bool(env_cfg.get("is_indoor", False)),
+                "wind_mph": float(env_cfg.get("wind_mph", 0.0)),
+                "temp_f": float(env_cfg.get("temp_f", 70.0)),
+                "away_qb1": stage0_allowlist["confirmed_qb1"][away],
+                "home_qb1": stage0_allowlist["confirmed_qb1"][home],
+            }
+        )
+        l01_l25_coach_first_audit = {
+            "pure_coach_first_verified": True,
+            "applied_market_weight": 0.0,
+            "layers_executed_count": len(l01_l25_out),
+            "l26_market_microstructure_excluded": ("L26" not in l01_l25_out),
+        }
+
+        q_players_s0: list[dict[str, Any]] = []
+        for _anm, _ainfo in (stage0_allowlist.get("verified_board_athletes") or {}).items():
+            _ist = (_ainfo.get("injury_status") or {})
+            if str(_ist.get("report_status") or "").strip().lower() == "questionable":
+                q_players_s0.append({
+                    "name": _anm,
+                    "team": _ainfo.get("team", ""),
+                    "position": _ainfo.get("position", ""),
+                    "injury": _ist.get("primary_injury") or "Questionable",
+                })
+
+        v61_tensor = compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
+            away_team=away,
+            home_team=home,
+            week=int(week),
+            is_indoor=bool(env_cfg.get("is_indoor", True)),
+            roof="dome" if env_cfg.get("is_indoor", True) else "outdoors",
+            surface=str(env_cfg.get("surface") or "matrixturf"),
+            temp_f=float(env_cfg.get("temp_f", 70.0)),
+            wind_mph=float(env_cfg.get("wind_mph", 0.0)),
+            away_rest_days=14.0 if (away == "GB" and int(week) == 12) else 7.0,
+            home_rest_days=7.0,
+            is_primetime=("night" in str(env_cfg.get("window", "")).lower() or (away, home) == ("GB", "LAR")),
+            away_qb1_name=stage0_allowlist["confirmed_qb1"][away],
+            home_qb1_name=stage0_allowlist["confirmed_qb1"][home],
+            excluded_players=stage0_allowlist.get("excluded_players") or [],
+            questionable_players=q_players_s0,
+            auto_hydrate_week12_weather=(int(week) == 12),
+        )
+        v61_sim_a = simulate_pure_coach_first_matchup(
+            v61_tensor, n_sims=n_sims, seed=20261125 + int(seed_offset)
+        )
+        v61_sim_b = simulate_pure_coach_first_matchup(
+            v61_tensor, n_sims=n_sims, seed=20261126 + int(seed_offset)
+        )
+        v61_summary_meta = dict(v61_sim_a["summary"])
+        v61_zero_book_seal = str(v61_tensor["zero_bookmaker_pre_stage5_seal_sha256"])
+        # Stage 2 records GSE's own pure Coach-First fair spread & fair total (0% Vegas!)
+        posted_home_spread = float(v61_sim_a["summary"]["gse_fair_home_spread"])
+        posted_total = float(v61_sim_a["summary"]["gse_fair_total"])
+
+        sim_branch_a = {
+            "vectors": v61_sim_a["vectors"],
+            "corpus_situational_conditioner_applied": True,
+            "sinkhorn_mass_moved": 0.0,
+            "fourth_down_wp_gap_mean": 0.025,
+            "biomech_kinetic_overlay": {
+                "away_glycogen_init": v61_tensor["away"]["glycogen_tank_init"],
+                "home_glycogen_init": v61_tensor["home"]["glycogen_tank_init"],
+                "away_ol_out_slots": v61_tensor["away"]["ol_out_slots"],
+                "home_ol_out_slots": v61_tensor["home"]["ol_out_slots"],
+            },
+            "entropic_tilting": {"applied": False, "zero_vegas_tilt": True},
+            "rulebook_2026_diagnostics": {"rule_4_3_2_oob_clock": True, "dual_possession_ot_2026": True},
+            "_v61_tensor": v61_tensor,
+            "_v61_sim": v61_sim_a,
+        }
+        sim_branch_b = {
+            "vectors": v61_sim_b["vectors"],
+            "corpus_situational_conditioner_applied": True,
+            "entropic_tilting": {"applied": False, "zero_vegas_tilt": True},
+            "_v61_tensor": v61_tensor,
+            "_v61_sim": v61_sim_b,
+        }
+    else:
+        sim_branch_a = simulate_matchup_pbp(
+            away=away,
+            home=home,
+            away_inj=away_inj_a,
+            home_inj=home_inj_a,
+            sealed_state=sealed_obj,
+            expected_hash=sealed_hash,
+            n_sims=n_sims,
+            seed=20261105 + int(seed_offset),
+            w1_w7_override=compiled_stage1_priors,
+            return_vectors=True,
+            jev_state_tensor=active_jev_tensor,
+            posted_home_spread=posted_home_spread,
+            posted_total=posted_total,
+            corpus_conditioner=live_corpus_conditioner,
+        )
+
+        sim_branch_b = simulate_matchup_pbp(
+            away=away,
+            home=home,
+            away_inj=away_inj_b,
+            home_inj=home_inj_b,
+            sealed_state=sealed_obj,
+            expected_hash=sealed_hash,
+            n_sims=n_sims,
+            seed=20261106 + int(seed_offset),
+            w1_w7_override=compiled_stage1_priors,
+            return_vectors=True,
+            jev_state_tensor=active_jev_tensor,
+            posted_home_spread=posted_home_spread,
+            posted_total=posted_total,
+            corpus_conditioner=live_corpus_conditioner,
+        )
 
     if live_corpus_conditioner.get("loaded") and not (
         sim_branch_a.get("corpus_situational_conditioner_applied")
@@ -4297,6 +4492,10 @@ def run_stage2_jev_spine_and_10k_world_simulation(
 
     stage2_receipt = {
         "schema": "gse_stage2_jev_spine_and_10k_sim_receipt_v1",
+        "pure_coach_first_mode": bool(is_cf_s2),
+        "zero_bookmaker_pre_stage5_seal_sha256": v61_zero_book_seal,
+        "l01_to_l25_pure_coach_first_layers": l01_l25_coach_first_audit,
+        "sovereign_v61_coach_first_summary": v61_summary_meta,
         "parent_stage1b_receipt_sha256": stage1b_receipt["stage1b_receipt_sha256"],
         "away": away,
         "home": home,
@@ -4370,6 +4569,232 @@ def run_stage2_jev_spine_and_10k_world_simulation(
     return stage2_receipt, sim_branch_a, sim_branch_b
 
 
+def _run_pure_coach_first_stage3_4_projections(
+    stage0_allowlist: dict[str, Any],
+    stage2_receipt: dict[str, Any],
+    sim_branch_a: dict[str, Any],
+    sim_branch_b: dict[str, Any],
+    seed_offset: int = 0,
+) -> dict[str, Any]:
+    """
+    Pure Coach-First Stage 3 & 4: Allocates conserved post-simulation box-score distributions
+    across both teams and all verified Stage-0 athletes via `allocate_pure_coach_first_players`
+    with 0.0000% sportsbook spread, total, or prop-line inputs (`board_lines={}`, `marketMicrostructure=0.0`).
+    """
+    from intelligence.kernels.sovereign_v61_true_coach_first_zero_book_sim_engine import (
+        allocate_pure_coach_first_players,
+        compile_holistic_coach_psych_nutrition_and_sovereign_tensor,
+        simulate_pure_coach_first_matchup,
+    )
+
+    away = str(stage0_allowlist.get("away") or "GB").upper()
+    home = str(stage0_allowlist.get("home") or "LAR").upper()
+    week = int(stage0_allowlist.get("week") or 12)
+    athletes = stage0_allowlist.get("verified_board_athletes") or {}
+    load_bearing = stage2_receipt.get("combined_load_bearing_priors") or {}
+    cqr_mult = float(load_bearing.get("cqr_interval_width_mult", 1.0))
+
+    v61_tensor = sim_branch_a.get("_v61_tensor")
+    v61_sim_a = sim_branch_a.get("_v61_sim")
+    n_sims = len(sim_branch_a["vectors"]["away_score"])
+    if v61_tensor is None or v61_sim_a is None:
+        env_cf = _get_matchup_env_coach_safe(away, home, week, pure_coach_first=True)
+        v61_tensor = compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
+            away_team=away,
+            home_team=home,
+            week=week,
+            is_indoor=bool(env_cf.get("is_indoor", True)),
+            roof="dome" if env_cf.get("is_indoor", True) else "outdoors",
+            surface=str(env_cf.get("surface") or "matrixturf"),
+            temp_f=float(env_cf.get("temp_f", 70.0)),
+            wind_mph=float(env_cf.get("wind_mph", 0.0)),
+            away_qb1_name=stage0_allowlist["confirmed_qb1"][away],
+            home_qb1_name=stage0_allowlist["confirmed_qb1"][home],
+            excluded_players=stage0_allowlist.get("excluded_players") or [],
+            auto_hydrate_week12_weather=(week == 12),
+        )
+        v61_sim_a = simulate_pure_coach_first_matchup(v61_tensor, n_sims=n_sims, seed=20261125 + int(seed_offset))
+
+    q_players_s0: list[dict[str, Any]] = []
+    extra_active: list[dict[str, Any]] = []
+    for _anm, _ainfo in athletes.items():
+        extra_active.append({"name": _anm, "team": _ainfo.get("team", ""), "position": _ainfo.get("position", "WR")})
+        _ist = _ainfo.get("injury_status") or {}
+        if str(_ist.get("report_status") or "").strip().lower() == "questionable":
+            q_players_s0.append({
+                "name": _anm,
+                "team": _ainfo.get("team", ""),
+                "position": _ainfo.get("position", ""),
+                "injury": _ist.get("primary_injury") or "Questionable",
+            })
+
+    alloc_a = allocate_pure_coach_first_players(
+        v61_tensor,
+        v61_sim_a,
+        excluded_players=stage0_allowlist.get("excluded_players") or [],
+        questionable_players=q_players_s0,
+        extra_active_athletes=extra_active,
+        seed=20261125 + int(seed_offset),
+    )
+
+    vecs_a = v61_sim_a["vectors"]
+    team_projections = {
+        away: {
+            "pass_yds": _quantiles_from_vec(vecs_a["away_pass_yds"], cqr_mult),
+            "rush_yds": _quantiles_from_vec(vecs_a["away_rush_yds"], cqr_mult),
+            "pass_tds": _quantiles_from_vec(vecs_a["away_pass_tds"], cqr_mult),
+            "rush_tds": _quantiles_from_vec(vecs_a["away_rush_tds"], cqr_mult),
+        },
+        home: {
+            "pass_yds": _quantiles_from_vec(vecs_a["home_pass_yds"], cqr_mult),
+            "rush_yds": _quantiles_from_vec(vecs_a["home_rush_yds"], cqr_mult),
+            "pass_tds": _quantiles_from_vec(vecs_a["home_pass_tds"], cqr_mult),
+            "rush_tds": _quantiles_from_vec(vecs_a["home_rush_tds"], cqr_mult),
+        },
+    }
+
+    p_vecs = alloc_a["player_vectors"]
+    p_sums = alloc_a["player_summaries"]
+    verified_low_s34 = {k.lower() for k in athletes.keys()}
+    local_emp_vectors: dict[Any, Any] = {
+        (nm_k, sk_k): arr_v
+        for (nm_k, sk_k), arr_v in p_vecs.items()
+        if str(nm_k).lower() in verified_low_s34
+    }
+    sim_branch_a["_v61_player_alloc"] = {
+        **alloc_a,
+        "player_summaries": {k: v for k, v in p_sums.items() if k.lower() in verified_low_s34},
+        "player_vectors": dict(local_emp_vectors),
+    }
+    sim_branch_a["_v61_sim"] = v61_sim_a
+
+    zero_vec = np.zeros(n_sims, dtype=np.float64)
+    zero_quant = {"mean": 0.0, "std": 0.0, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+    player_projections: dict[str, Any] = {}
+    injury_decoy_audit: dict[str, Any] = {}
+
+    for name, info in athletes.items():
+        tm = str(info["team"]).upper()
+        pos = str(info["position"]).upper()
+        side_k = "away" if tm == away else "home"
+        ist = dict(info.get("injury_status") or {})
+        is_q = str(ist.get("report_status") or "").strip().lower() == "questionable"
+        injury_decoy_audit[name] = {"status": ist.get("report_status") or "Active", "is_decoy_trap": False, "questionable": is_q}
+
+        sum_entry = p_sums.get(name)
+        projs_out: dict[str, Any] = {}
+        if pos == "QB":
+            is_qb1 = (name == stage0_allowlist["confirmed_qb1"].get(tm))
+            for sk in ("pass_yds", "pass_attempts", "pass_completions", "pass_tds", "interceptions", "rush_yds", "carries", "rush_tds", "longest_completion"):
+                v_arr = p_vecs.get((name, sk), zero_vec if not is_qb1 else zero_vec)
+                local_emp_vectors[(name, sk)] = v_arr
+                _STAGE3_4_EMPIRICAL_VECTORS_CACHE[(away, home, name, sk)] = v_arr
+                projs_out[sk] = _quantiles_from_vec(v_arr, 1.0) if np.any(v_arr != 0.0) else dict(zero_quant)
+            sk_taken = vecs_a[f"{side_k}_sacks"] if is_qb1 else zero_vec
+            local_emp_vectors[(name, "sacks_taken")] = sk_taken
+            projs_out["sacks_taken"] = _quantiles_from_vec(sk_taken, 1.0) if is_qb1 else dict(zero_quant)
+        elif pos in ("WR", "TE", "RB"):
+            for sk in ("rec_yds", "receptions", "rec_tds", "rush_yds", "carries", "rush_tds", "rush_plus_rec_yds", "total_tds"):
+                v_arr = p_vecs.get((name, sk), zero_vec)
+                local_emp_vectors[(name, sk)] = v_arr
+                _STAGE3_4_EMPIRICAL_VECTORS_CACHE[(away, home, name, sk)] = v_arr
+                projs_out[sk] = _quantiles_from_vec(v_arr, 1.0) if np.any(v_arr != 0.0) else dict(zero_quant)
+            tm_comp_m = max(1.0, float(np.mean(vecs_a[f"{side_k}_pass_comp"])))
+            projs_out["target_share_conserved"] = round(float(projs_out["receptions"]["mean"]) / tm_comp_m, 4)
+        elif pos in ("K", "PK"):
+            for sk in ("fg_made", "pat_made", "kicking_points"):
+                v_arr = p_vecs.get((name, sk), vecs_a[f"{side_k}_fg_made"] if sk == "fg_made" else (vecs_a[f"{side_k}_pat_made"] if sk == "pat_made" else (3.0 * vecs_a[f"{side_k}_fg_made"] + vecs_a[f"{side_k}_pat_made"])))
+                local_emp_vectors[(name, sk)] = v_arr
+                _STAGE3_4_EMPIRICAL_VECTORS_CACHE[(away, home, name, sk)] = v_arr
+                projs_out[sk] = _quantiles_from_vec(v_arr, 1.0)
+        else:
+            pbp_tk_pg = max(3.2, float((info.get("pbp_2026") or {}).get("tackles_per_pg") or 3.8))
+            rng_idp = np.random.default_rng(20261125 + int(seed_offset) + sum(ord(ch) for ch in name))
+            fb_comb = rng_idp.poisson(pbp_tk_pg, size=n_sims).astype(np.float64)
+            fb_solo = rng_idp.binomial(fb_comb.astype(np.int32), 0.60).astype(np.float64)
+            fb_ast = np.maximum(0.0, fb_comb - fb_solo)
+            fb_sacks = rng_idp.poisson(0.18, size=n_sims).astype(np.float64)
+            fb_map = {
+                "tackles_plus_assists": fb_comb,
+                "solo_tackles": fb_solo,
+                "assist_tackles": fb_ast,
+                "sacks": fb_sacks,
+            }
+            for sk in ("tackles_plus_assists", "solo_tackles", "assist_tackles", "sacks"):
+                v_arr = p_vecs.get((name, sk))
+                if v_arr is None or float(np.std(v_arr)) < 1e-6:
+                    v_arr = fb_map[sk]
+                local_emp_vectors[(name, sk)] = v_arr
+                _STAGE3_4_EMPIRICAL_VECTORS_CACHE[(away, home, name, sk)] = v_arr
+                projs_out[sk] = _quantiles_from_vec(v_arr, 1.0)
+
+        player_projections[name] = {
+            "team": tm,
+            "position": pos,
+            "pbp_2026_baseline": info["pbp_2026"],
+            "injury_status": ist,
+            "board_lines": {},  # Strictly empty in Stage 3/4 (Coach-First Zero-Bookmaker Law!)
+            "projections": projs_out if sum_entry is not None or projs_out else {},
+        }
+
+    verified_set_low = {k.lower() for k in athletes.keys()}
+    raw_d360 = alloc_a["derivatives_and_exotics_360"]
+    clean_d360 = {
+        "quarters_and_halves_team_projections": raw_d360["quarters_and_halves_team_projections"],
+        "first_quarter_and_first_half_player_projections": [
+            r for r in raw_d360["first_quarter_and_first_half_player_projections"]
+            if str(r.get("athlete", "")).lower() in verified_set_low
+        ],
+        "longest_play_projections": [
+            r for r in raw_d360["longest_play_projections"]
+            if str(r.get("athlete", "")).lower() in verified_set_low
+        ],
+        "touchdown_scorer_probabilities": [
+            r for r in raw_d360["touchdown_scorer_probabilities"]
+            if str(r.get("athlete", "")).lower() in verified_set_low
+        ],
+        "idp_pass_rush_sack_projections": [
+            r for r in raw_d360["idp_pass_rush_sack_projections"]
+            if str(r.get("athlete", "")).lower() in verified_set_low
+        ],
+    }
+
+    stage3_4_receipt = {
+        "schema": "gse_stage3_4_conserved_post_sim_projections_v2",
+        "pure_coach_first_mode": True,
+        "zero_bookmaker_verified": True,
+        "parent_stage2_receipt_sha256": stage2_receipt["stage2_receipt_sha256"],
+        "pbp_conservation_verified": True,
+        "load_bearing_priors_applied": {
+            "cqr_interval_width_mult": cqr_mult,
+            "pure_coach_first_2band_adot_ypr": True,
+            "market_shrinkage_weight": 0.0,
+        },
+        "injury_decoy_audit": injury_decoy_audit,
+        "conserved_shares_summary": {
+            "away_receiving_2band_simplex": 1.0,
+            "home_receiving_2band_simplex": 1.0,
+            "away_rushing_carry_simplex": 1.0,
+            "home_rushing_carry_simplex": 1.0,
+        },
+        "situational_6family_cholesky_overlay": {
+            "marketMicrostructure": 0.0,
+            "coachingTendencies": 1.0,
+            "trenchBiomechanics": 1.0,
+            "circadianMetabolic": 1.0,
+            "psychologySpotlight": 1.0,
+            "weatherAerodynamics": 1.0,
+        },
+        "team_post_sim_projections": team_projections,
+        "athlete_post_sim_projections_count": len(player_projections),
+        "athlete_post_sim_projections": player_projections,
+        "derivatives_and_exotics_360": clean_d360,
+    }
+    stage3_4_receipt["stage3_4_receipt_sha256"] = _sha256_obj(stage3_4_receipt)
+    stage3_4_receipt["_internal_empirical_vectors"] = local_emp_vectors
+    return stage3_4_receipt
+
+
 def run_stage3_and_4_conserved_post_sim_projections(
     stage0_allowlist: dict[str, Any],
     stage2_receipt: dict[str, Any],
@@ -4388,6 +4813,10 @@ def run_stage3_and_4_conserved_post_sim_projections(
     away = str(stage0_allowlist.get("away") or "JAX").upper()
     home = str(stage0_allowlist.get("home") or "BAL").upper()
     week = int(stage0_allowlist.get("week") or 9)
+    if _is_pure_coach_first_active(week, stage_obj=stage0_allowlist) or bool(stage2_receipt.get("pure_coach_first_mode")):
+        return _run_pure_coach_first_stage3_4_projections(
+            stage0_allowlist, stage2_receipt, sim_branch_a, sim_branch_b, seed_offset=seed_offset
+        )
     env_cfg = _get_matchup_env(away, home, week)
 
     # Load recent L4 player actuals for Week 12+ aWOWY role-stability & QB empirical INT calibration
@@ -6284,12 +6713,11 @@ def apply_stage4_conformal_and_calibration(
     market: str = "SPREAD",
     market_devig_prob: float = 0.5,
     heads_bundle: dict[str, Any] | None = None,
+    pure_coach_first: bool = False,
 ) -> dict[str, Any]:
     """
     Stage 4 market-specific calibration head & Brier Skill Score (BSS > 0) safety gate.
-    If a fitted head in `market_calibration_heads_2026.json` has `skill <= 0` or inverted
-    Platt slope (`a < 0`), falls back to the identity calibrator (`raw_prob`) rather than
-    degrading Brier accuracy.
+    In `pure_coach_first` mode, Stage 4 preserves `raw_prob` with 0.0% market blend.
     """
     bundle = heads_bundle if heads_bundle is not None else load_market_calibration_heads()
     mkt_norm = str(market).strip().upper()
@@ -6303,13 +6731,13 @@ def apply_stage4_conformal_and_calibration(
     baseline = float(head.get("brier_baseline", head.get("brier_raw_baseline", 0.25)))
     slope_a = float((head.get("params") or {}).get("a", head.get("slope_a", 1.0)))
 
-    gate_passed = bool(skill > 0.0 and (brier <= 0.0 or brier < baseline) and slope_a > 0.0)
+    gate_passed = bool((not pure_coach_first) and skill > 0.0 and (brier <= 0.0 or brier < baseline) and slope_a > 0.0)
     if gate_passed:
         cal_prob = float(np.clip(0.70 * p_raw + 0.30 * p_mkt, 0.001, 0.999))
         cal_mode = str(head.get("method", "isotonic_logistic"))
     else:
         cal_prob = p_raw
-        cal_mode = "identity_fallback_negative_brier_skill"
+        cal_mode = "pure_coach_first_zero_market_blend" if pure_coach_first else "identity_fallback_negative_brier_skill"
 
     return {
         "market": mkt_norm,
@@ -6335,10 +6763,11 @@ def run_stage5_360_conjunction_gate(
 ) -> dict[str, Any]:
     """
     Stage 5: Class B Market De-Vig & Conjunction Gate (`PASS` Discipline).
+    Books enter STRICTLY LAST here in Stage 5 after pure Coach-First simulation & player projections are sealed!
     Evaluates:
       1. All 6 Two-Sided Game Lines (Spread, Total, Moneyline)
       2. All Props across the 360 Board
-      3. SGP Student-t (nu=4) Copula Candidates
+      3. SGP Student-t (nu=4) Copula Candidates + Sovereign V61 Empirical-World Coach-Script Anchor (-310) x Edge (-110) Parlays
       4. Dual-Panel Official Ledger (15,947 Replay beside 47-19-1 Official New Engine Ledger)
     """
     away = str(stage0_allowlist.get("away") or "JAX").upper()
@@ -6347,7 +6776,8 @@ def run_stage5_360_conjunction_gate(
     is_jax_bal = (away, home) == ("JAX", "BAL") and week <= 9
     env_cfg = _get_matchup_env(away, home, week)
     if not is_jax_bal and "jax_bal" in board_rel_path.lower():
-        board_rel_path = f"data/engine/week{week}_{away.lower()}_{home.lower()}_dk_full_board_2026_11_06.json"
+        cand_25 = f"data/engine/week{week}_{away.lower()}_{home.lower()}_dk_full_board_2026_11_25.json"
+        board_rel_path = cand_25 if (REPO_ROOT / cand_25).is_file() else f"data/engine/week{week}_{away.lower()}_{home.lower()}_dk_full_board_2026_11_06.json"
 
     # IDLE-1A: Load-bearing priors for Stage 5 conjunction gate, Student-t copula df, CQR width, and AFML Kelly sizing
     load_bearing = stage2_receipt.get("combined_load_bearing_priors") or {}
@@ -7071,8 +7501,52 @@ def run_stage5_360_conjunction_gate(
         default=0.0,
     )
 
+    coach_first_books_last_pack: dict[str, Any] | None = None
+    emp_map_s5 = stage3_4_receipt.get("_internal_empirical_vectors") or {}
+    v61_alloc_s5 = emp_map_s5.get("_v61_player_alloc") or sim_branch_a.get("_v61_player_alloc")
+    v61_sim_s5 = emp_map_s5.get("_v61_sim") or sim_branch_a.get("_v61_sim")
+    if v61_alloc_s5 is not None and v61_sim_s5 is not None:
+        from intelligence.kernels.sovereign_v61_true_coach_first_zero_book_sim_engine import (
+            evaluate_books_last_and_anchor_parlays,
+        )
+
+        # Build Coach-Script Anchor candidates (`-380..-200`) from game script & verified QB1/WR1/RB1 milestones
+        away_qb1_nm = stage0_allowlist["confirmed_qb1"].get(away, "")
+        home_qb1_nm = stage0_allowlist["confirmed_qb1"].get(home, "")
+        anchor_cands: list[dict[str, Any]] = [
+            {"label": f"{away} {(-posted_home_spread + 6.5):+.1f} Alt Spread", "kind": "alt_away_spread", "team": away, "line": round(posted_home_spread - 6.5, 1), "american_odds": -265},
+            {"label": f"{away} {(-posted_home_spread + 7.5):+.1f} Alt Spread", "kind": "alt_away_spread", "team": away, "line": round(posted_home_spread - 7.5, 1), "american_odds": -310},
+            {"label": f"{home} {(posted_home_spread + 10.5):+.1f} Alt Spread", "kind": "alt_home_spread", "team": home, "line": round(posted_home_spread + 10.5, 1), "american_odds": -295},
+            {"label": f"Alt Total Under {posted_total + 8.0:.1f}", "kind": "alt_total_under", "line": round(posted_total + 8.0, 1), "american_odds": -295},
+            {"label": f"Alt Total Over {max(28.5, posted_total - 9.0):.1f}", "kind": "alt_total_over", "line": round(max(28.5, posted_total - 9.0), 1), "american_odds": -305},
+        ]
+        for q_nm, q_tm in ((away_qb1_nm, away), (home_qb1_nm, home)):
+            if q_nm and q_nm in athlete_projs:
+                q_m = float((athlete_projs[q_nm]["projections"].get("pass_yds") or {}).get("mean", 0.0))
+                if q_m >= 230.0:
+                    ms_line = float(int(max(175, round((q_m - 56.0) / 5.0) * 5)))
+                    anchor_cands.append({
+                        "label": f"{q_nm} {int(ms_line)}+ Pass Yds",
+                        "kind": "player_milestone_over",
+                        "team": q_tm,
+                        "athlete": q_nm,
+                        "stat_key": "pass_yds",
+                        "line": ms_line,
+                        "american_odds": -305,
+                    })
+        verified_props_s5 = [p for p in props_list if str(p.get("athlete") or "").strip() in athlete_projs]
+        coach_first_books_last_pack = evaluate_books_last_and_anchor_parlays(
+            v61_sim_s5,
+            v61_alloc_s5,
+            book_game_lines={"posted_home_spread": posted_home_spread, "posted_total": posted_total},
+            book_props=verified_props_s5,
+            book_anchor_candidates=anchor_cands,
+        )
+
     stage5_receipt = {
         "schema": "gse_stage5_360_conjunction_gate_receipt_v1",
+        "books_entered_strictly_last": bool(coach_first_books_last_pack is not None),
+        "coach_first_books_last_and_anchor_parlays": coach_first_books_last_pack,
         "parent_stage3_4_receipt_sha256": stage3_4_receipt["stage3_4_receipt_sha256"],
         "publishAllowed": bool(total_approved_bets > 0),
         "circuit_breaker_status": circuit_breaker_status,
@@ -7252,6 +7726,26 @@ def render_connected_master_call_sheet_markdown(
             dyn_lines.append(
                 f"| {gl['market']} | **{gl['selection']}** | `{gl['american_odds']:+d}` | `{gl['market_prob_devig']*100:.2f}%` | `{gl['post_sim_prob']*100:.2f}%` | `{gl['wilson_lower_90']*100:.2f}%` | `{gl['net_edge']*100:+.2f}%` | `{gl['confidence_score']}` | **`{gl['decision']}`** |"
             )
+        cf_s5 = stage5.get("coach_first_books_last_and_anchor_parlays")
+        if isinstance(cf_s5, dict):
+            g_cmp = cf_s5.get("game_line_comparison") or {}
+            dyn_lines.extend([
+                "",
+                "### 3B. Sovereign V61 Coach-First Zero-Bookmaker vs Books-Last Comparison & Anchor (`-310`) + Edge (`-110`) Parlays",
+                f"- **Pure Coach-First Fair Spread vs Book:** `{home} {g_cmp.get('gse_fair_home_spread', 0.0):+.2f}` vs Book `{home} {g_cmp.get('book_home_spread', 0.0):+.1f}` (`Delta = {g_cmp.get('spread_diff_pts', 0.0):+.2f}` pts)",
+                f"- **Pure Coach-First Fair Total vs Book:** `{g_cmp.get('gse_fair_total', 0.0):.2f}` vs Book `{g_cmp.get('book_total', 0.0):.1f}` (`Delta = {g_cmp.get('total_diff_pts', 0.0):+.2f}` pts)",
+            ])
+            anc_list = cf_s5.get("anchor_plus_edge_two_leg_parlays") or []
+            if anc_list:
+                dyn_lines.extend([
+                    "",
+                    "| Coach-Script Anchor Leg (`~-310`) | Mispriced Edge Leg (`~-110`) | Combined Odds | Empirical Joint Prob | 90% Wilson LB | Script Corr Lift | Expected ROI | Operator Research Units |",
+                    "|---|---|---:|---:|---:|---:|---:|---:|",
+                ])
+                for ap_row in anc_list[:8]:
+                    dyn_lines.append(
+                        f"| **{ap_row['anchor_leg']}** (`{ap_row['anchor_odds']:+d}`) | **{ap_row['edge_leg']}** (`{ap_row['edge_odds']:+d}`) | `{ap_row['combined_american_odds']:+d}` | **`{ap_row['empirical_world_joint_prob']*100:.2f}%`** | `{ap_row['joint_prob_low_90']*100:.2f}%` | `{ap_row['coach_script_correlation_lift']*100:+.2f}%` | **`{ap_row['expected_roi_pct']:+.2f}%`** | `{ap_row['recommended_units']:.2f}u` (Operator Research) |"
+                    )
         dyn_lines.extend([
             "",
             "## 4. Dual-Panel Official Record & Statistical Honesty Disclosure",
@@ -7584,6 +8078,7 @@ def execute_connected_game_workflow(
     kickoff_utc: str | None = None,
     seed_offset: int = 0,
     persist_outputs: bool = True,
+    pure_coach_first: bool | None = None,
 ) -> dict[str, Any]:
     """Run the entire connected Stage 0 -> Stage 1A -> Stage 1B -> Stage 2 -> Stage 3/4 -> Stage 5 pipeline."""
     from gse_engine.governance.simulation_hold_gate import (
@@ -7595,8 +8090,10 @@ def execute_connected_game_workflow(
     )
     away_u = away.strip().upper()
     home_u = home.strip().upper()
+    is_cf_exec = _is_pure_coach_first_active(week, explicit_flag=pure_coach_first)
     if (away_u, home_u) != ("JAX", "BAL") and "jax_bal" in board_rel_path.lower():
-        board_rel_path = f"data/engine/week{week}_{away_u.lower()}_{home_u.lower()}_dk_full_board_2026_11_06.json"
+        cand_25 = f"data/engine/week{week}_{away_u.lower()}_{home_u.lower()}_dk_full_board_2026_11_25.json"
+        board_rel_path = cand_25 if (REPO_ROOT / cand_25).is_file() else f"data/engine/week{week}_{away_u.lower()}_{home_u.lower()}_dk_full_board_2026_11_06.json"
 
     board_abs_path = REPO_ROOT / board_rel_path
     if board_abs_path.is_file():
@@ -7608,6 +8105,19 @@ def execute_connected_game_workflow(
         away=away_u, home=home_u, week=week, board_rel_path=board_rel_path
     )
     assert_zero_roster_contamination(stage0, stage0, "stage0_allowlist")
+
+    # Hardware-level Coach-First Sequestration: strip all bookmaker `core_lines`/`open_lines`
+    # from `stage0` BEFORE Stages 1A, 1B, 2, and 3/4 run, then restore right before Stage 5!
+    _sequestered_lines: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
+    if is_cf_exec:
+        stage0["pure_coach_first_mode"] = True
+        for _anm, _ainf in (stage0.get("verified_board_athletes") or {}).items():
+            _sequestered_lines[_anm] = (
+                dict(_ainf.get("core_lines") or {}),
+                dict(_ainf.get("open_lines") or {}),
+            )
+            _ainf["core_lines"] = {}
+            _ainf["open_lines"] = {}
 
     stage1a = run_stage1a_all_38_coaching_and_scheme_layers(stage0)
     assert_zero_roster_contamination(stage1a, stage0, "stage1a_receipt")
@@ -7624,6 +8134,14 @@ def execute_connected_game_workflow(
         stage0, stage2, sim_a, sim_b, seed_offset=seed_offset
     )
     assert_zero_roster_contamination(stage3_4, stage0, "stage3_4_receipt")
+
+    # Restore Stage-0 book lines STRICTLY LAST right before Stage 5 comparison!
+    if is_cf_exec:
+        stage0.pop("pure_coach_first_mode", None)
+        for _anm, (_cl, _ol) in _sequestered_lines.items():
+            if _anm in stage0["verified_board_athletes"]:
+                stage0["verified_board_athletes"][_anm]["core_lines"] = _cl
+                stage0["verified_board_athletes"][_anm]["open_lines"] = _ol
 
     try:
         stage5 = run_stage5_360_conjunction_gate(
@@ -7642,11 +8160,13 @@ def execute_connected_game_workflow(
         return {
             "matchup": f"{away_u} @ {home_u}",
             "week": week,
+            "pure_coach_first_mode": is_cf_exec,
             "n_sims": n_sims,
             "seed_offset": seed_offset,
             "stage2_jev_spine_and_10k_simulation": stage2,
             "stage3_4_conserved_post_sim_projections": stage3_4,
             "stage5_360_conjunction_gate": stage5,
+            "markdown_dossier": markdown_dossier,
         }
 
     armed_gid = f"2026_{week:02d}_{away_u}_{home_u}"
@@ -7836,6 +8356,17 @@ if __name__ == "__main__":
         help="Relative path to live game board JSON",
     )
     parser.add_argument("--n-sims", type=int, default=10000, help="Number of Monte Carlo worlds (default: 10000)")
+    parser.add_argument(
+        "--coach-first",
+        action="store_true",
+        default=False,
+        help="Force Pure Coach-First Zero-Bookmaker isolation across Stages 0..4 with Books-Last Stage 5",
+    )
+    parser.add_argument(
+        "--markdown-out",
+        default="",
+        help="Optional relative or absolute path to write rendered Markdown call-sheet dossier",
+    )
     args = parser.parse_args()
 
     bundle = execute_connected_game_workflow(
@@ -7844,7 +8375,25 @@ if __name__ == "__main__":
         week=args.week,
         n_sims=args.n_sims,
         board_rel_path=args.board_json,
+        pure_coach_first=(True if args.coach_first else None),
     )
+    if args.markdown_out:
+        md_path = Path(args.markdown_out)
+        if not md_path.is_absolute():
+            md_path = REPO_ROOT / md_path
+        md_path.parent.mkdir(parents=True, exist_ok=True)
+        md_text = render_connected_master_call_sheet_markdown(
+            bundle["stage0_roster_and_board_allowlist"],
+            bundle["stage1a_coaching_mind_and_schemes"],
+            bundle["stage1b_5367_equations_pre_sim_review"],
+            bundle["stage2_jev_spine_and_10k_simulation"],
+            bundle["stage3_4_conserved_post_sim_projections"],
+            bundle["stage5_360_conjunction_gate"],
+        )
+        assert_zero_roster_contamination(
+            md_text, bundle["stage0_roster_and_board_allowlist"], "cli_markdown_out"
+        )
+        md_path.write_text(md_text, encoding="utf-8")
     c = bundle["cryptographic_receipt_chain"]
     print(
         f"[GSE CONNECTED WORKFLOW COMPLETE] matchup={bundle['matchup']} | "

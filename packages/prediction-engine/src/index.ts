@@ -6357,3 +6357,5 @@ export {
   type NhlGoalieSogEmptyNetResult,
   type CfbSackAdjustedQbRushResult,
 } from "./sovereign-v59-out-of-box-multisport.js";
+export * from "./sovereign-v60-xsweep-bayesian-wowy-pgwe.js";
+export * from "./sovereign-v61-coach-first-zero-book.js";
