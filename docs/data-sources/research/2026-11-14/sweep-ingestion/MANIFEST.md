@@ -1053,3 +1053,39 @@ SumerSports QB pressure sensitivity, TejF Washington nickel
 defense. Motif spot-verified: 68 lines, 16 keys in canonical
 order, 0 em/en dashes, headline items present.
 Running corpus total: 14,286 records.
+## 2026-11-24 IG For You PM delta
+
+File: delta-2026-11-24-ig-pm.jsonl (49,640 bytes, 70 records)
+Source report: 2026-11-24-PM.md (Instagram For You discovery
+sweep, evening run). 86 feed positions: 70 NEW organic (all
+with shortcodes) + 16 ads excluded (all NOCODE; 3 relevant
+recorded in the report only: YouTube TV Sunday Ticket $48
+ends Nov 30, Base44 repeat, HeyGen). 20 dossier records + 50
+inventoried-only, all 70 ID-keyed by shortcode, 0 slug-keyed,
+0 duplicates skipped (verified by exact shortcode match
+against the full local corpus, all lanes, before writing).
+Verdicts as printed: TEST 1, CONTEXT-ONLY 69 (dossier 06
+carries its printed parenthetical: Kit pattern reference,
+deadline Dec 13, 2026 noted). 15 of the 50 inventoried also
+received browser deep reads (first-35-organic window).
+Headline: @ariacodez DgF2VgTKl3- "Uncensored AI On Your
+Phone" - the run's only tool post is a nameless comment-gate
+funnel; PocketPal AI (a-ghorbani/pocketpal-ai, MIT, about
+9.8K stars, v1.23.0) recorded as a CANDIDATE match from one
+commenter's comparison, verified only via secondary README
+snapshots dated 2026-11-24, not a direct repo read; the
+creator's actual gated setup stays UNRESOLVED by design (the
+gate requires commenting, which the sweep's read-only rules
+forbid). No count discrepancies: the report's count proof
+(70 NEW, 0 duplicates, 50/50 inventoried with codes) matches
+the records written exactly. Gaps carried from the report:
+spoken payload unrecovered across the run (reels muted, no
+subtitles); two inventoried frames never loaded
+(DgI9Umnsbil, DgI-otIpYA_; captions recovered for both);
+per-slide gaps on DgIcRy3mqcu, DgGPo6TGGSo, DgDsSNYkwrZ;
+roster and news claims left UNVERIFIED as printed (Marte,
+Buechele, Sato, Mustapha fine, Morejon, Skubal terms,
+Dobbins suspension, Panettiere estate figures, Huang
+"record" claim). Motif spot-verified: 70 lines, 16 keys in
+canonical order, 0 em/en dashes, headline item present.
+Running corpus total: 14,356 records.
