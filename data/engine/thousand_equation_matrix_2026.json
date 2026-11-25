@@ -1,11 +1,11 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
-  "generated_at_utc": "2026-11-25T03:04:31.306129+00:00",
-  "total_equations": 10224,
-  "citable_verified_count": 2544,
+  "generated_at_utc": "2026-11-25T06:26:25Z",
+  "total_equations": 10248,
+  "citable_verified_count": 2592,
   "computed_count": 5359,
   "inference_quarantined_count": 2172,
-  "load_bearing_count": 7903,
+  "load_bearing_count": 7951,
   "categories": {
     "A": "Fluid, Environmental & Aerodynamic Dynamics",
     "B": "Biomechanical & Kinetic Fatigue Translation",
@@ -154292,7 +154292,271 @@
       "verificationStatus": "CITABLE_VERIFIED",
       "load_bearing": true,
       "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-001",
+      "family": "F_V51_AlphaXiv85_And_Estate",
+      "family_name": "F V51 AlphaXiv85 And Estate",
+      "name": "85-Paper Deduplicated Superset Exact Partition",
+      "formula": "|T1 cup T2 cup {MeMo}| = 84 + 1 = 85; |Placeholders| = 0",
+      "source": "Sovereign V51 (BK-381)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-002",
+      "family": "F_V51_AlphaXiv85_And_Estate",
+      "family_name": "F V51 AlphaXiv85 And Estate",
+      "name": "NGS 2016-2026 Local Row Supersession Delta",
+      "formula": "Delta_NGS = N_local(2016..2026) - N_legacy = 15544 - 15348 = +196 > 0",
+      "source": "Sovereign V51 (BK-382)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-003",
+      "family": "F_V51_AlphaXiv85_And_Estate",
+      "family_name": "F V51 AlphaXiv85 And Estate",
+      "name": "Wave Y Prior-OT Fatigue ICIR",
+      "formula": "ICIR(f7_prev_ot_fatigue_diff, Total) = mean(IC_s)/sd(IC_s) = -1.44251",
+      "source": "Sovereign V51 (BK-384)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-004",
+      "family": "F_V51_AlphaXiv85_And_Estate",
+      "family_name": "F V51 AlphaXiv85 And Estate",
+      "name": "Wave Y MPO KL Dual Temperature Weighting",
+      "formula": "pi_k propto exp(ICIR_k / eta_star), D_KL(pi || u) <= eps",
+      "source": "Sovereign V51 (BK-384)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-005",
+      "family": "F_V51_Universe_Circadian",
+      "family_name": "F V51 Universe Circadian",
+      "name": "Bimodal Glycogen and Sarcomere Turnaround Recovery",
+      "formula": "R_bi(t) = 0.45*(1 - exp(-t/28)) + 0.55*(1 - exp(-t/74)) * (60 / max(45, S_contact))^0.15",
+      "source": "Sovereign V51 (BK-385)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-006",
+      "family": "F_V51_Universe_Circadian",
+      "family_name": "F V51 Universe Circadian",
+      "name": "Roy-Forest Asymmetric Eastbound vs Westbound Circadian Lag",
+      "formula": "L_circ = max(0, |Delta_tz| - r_dir * d_tz), r_east = 0.67 h/d < r_west = 1.00 h/d",
+      "source": "Sovereign V51 (BK-385)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-007",
+      "family": "F_V51_Universe_Circadian",
+      "family_name": "F V51 Universe Circadian",
+      "name": "Wehrlin-Hallen Acute Altitude VO2max Deficit",
+      "formula": "Delta_VO2_pct = 0.063 * max(0, (h_m - 1000)/1000) for unacclimatized visitors",
+      "source": "Sovereign V51 (BK-385)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-008",
+      "family": "F_V51_Universe_Circadian",
+      "family_name": "F V51 Universe Circadian",
+      "name": "Kent 3-Tier Lower-Extremity Turf Rotational Hazard",
+      "formula": "M_turf in {1.00 grass, 1.12 monofilament, 1.24 slit_film}",
+      "source": "Sovereign V51 (BK-385)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-009",
+      "family": "F_V51_Universe_Circadian",
+      "family_name": "F V51 Universe Circadian",
+      "name": "NaN-Safe Retractable Roof Deterministic Mapping",
+      "formula": "roof(NaN, home) = closed if home in {ARI,ATL,DAL,HOU,IND} else (dome if home in DOME else outdoors)",
+      "source": "Sovereign V51 (BK-385)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-010",
+      "family": "F_V51_HVZ_Clark_Copula",
+      "family_name": "F V51 HVZ Clark Copula",
+      "name": "Exact Closed-Form Clark Bivariate Gaussian Max Expectation",
+      "formula": "E[max(L1,L2)] = mu1*Phi(d) + mu2*Phi(-d) + a*phi(d), a = sqrt(v1 + v2 - 2*cov12)",
+      "source": "Sovereign V51 (BK-386)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-011",
+      "family": "F_V51_HVZ_Clark_Copula",
+      "family_name": "F V51 HVZ Clark Copula",
+      "name": "Support-Masked Log-Domain Sinkhorn Scratched Slot Conservation",
+      "formula": "P_{i,j} = 0 exact forall j: b_j = 0, ||P 1 - a||_1 + ||P^T 1 - b||_1 <= 1e-13",
+      "source": "Sovereign V51 (BK-386)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-012",
+      "family": "F_V51_HVZ_Clark_Copula",
+      "family_name": "F V51 HVZ Clark Copula",
+      "name": "Blom Rank-Normal Shrinkage Gaussian Copula Tail Ratio",
+      "formula": "R_tail(0.75) = P_GaussCop(U_QB > 0.75, U_WR1 > 0.75) / (P(U_QB > 0.75)*P(U_WR1 > 0.75)) = 2.345",
+      "source": "Sovereign V51 (BK-387)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-013",
+      "family": "F_V51_HVZ_Clark_Copula",
+      "family_name": "F V51 HVZ Clark Copula",
+      "name": "Compounding m-Leg Same-Game Parlay Overround Firewall",
+      "formula": "Vig_m = (1 + v_1)^m - 1 = 19.464% at m=4, v_1=4.545% -> QUARANTINE",
+      "source": "Sovereign V51 (BK-387)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-014",
+      "family": "F_V51_PEP_WAR_BlownLead",
+      "family_name": "F V51 PEP WAR BlownLead",
+      "name": "Spatial Exponential-Decay Unit-Simplex Fractional Tackles",
+      "formula": "w_i = exp(-d_i / 1.5) / sum_j exp(-d_j / 1.5), sum_i w_i = 1.0",
+      "source": "Sovereign V51 (BK-388)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-015",
+      "family": "F_V51_PEP_WAR_BlownLead",
+      "family_name": "F V51 PEP WAR BlownLead",
+      "name": "Defender Solo Prevention of Expected Points (PEP)",
+      "formula": "PEP_d = sum_{k in Stops(d)} (-EPA_k)",
+      "source": "Sovereign V51 (BK-388)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-016",
+      "family": "F_V51_PEP_WAR_BlownLead",
+      "family_name": "F V51 PEP WAR BlownLead",
+      "name": "Positional 25th-Percentile Replacement QB nflWAR",
+      "formula": "WAR_q = (EPA_db(q) - Q_0.25(EPA_db)) * Dropbacks_q / 28.5",
+      "source": "Sovereign V51 (BK-388)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-017",
+      "family": "F_V51_PEP_WAR_BlownLead",
+      "family_name": "F V51 PEP WAR BlownLead",
+      "name": "Deshpande-Evans Hypothetical Open-Read Completion Delta",
+      "formula": "Delta_EHCP = sigma(beta_0 - beta_air*y_open + beta_sep*s_open) - sigma(beta_0 - beta_air*y_tgt + beta_sep*s_tgt)",
+      "source": "Sovereign V51 (BK-388)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-018",
+      "family": "F_V51_PEP_WAR_BlownLead",
+      "family_name": "F V51 PEP WAR BlownLead",
+      "name": "Doob First-Passage Stopping-Time Overshoot Identity",
+      "formula": "P(Loss | tau_q < inf) = E[1 - WP_{tau_q} | tau_q < inf] <= 1 - q",
+      "source": "Sovereign V51 (BK-389)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-019",
+      "family": "F_V51_PEP_WAR_BlownLead",
+      "family_name": "F V51 PEP WAR BlownLead",
+      "name": "Dual-Crossing Seesaw Per-Game Blown-Lead Incidence",
+      "formula": "N_crossings(q) = sum_g (I(max WP_h >= q) + I(max WP_a >= q)) >= N_games_blown(q)",
+      "source": "Sovereign V51 (BK-389)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-020",
+      "family": "F_V51_PEP_WAR_BlownLead",
+      "family_name": "F V51 PEP WAR BlownLead",
+      "name": "Empirical-Bayes NBA Home Scorekeeper Generosity Deflator",
+      "formula": "Stat_road = Stat_home / (1 + (n/(n+12))*(g_arena - 1))",
+      "source": "Sovereign V51 (BK-389)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-021",
+      "family": "F_V51_PEP_WAR_BlownLead",
+      "family_name": "F V51 PEP WAR BlownLead",
+      "name": "NCAA CFP Poisson-Binomial Strength of Record (SOR)",
+      "formula": "SOR(W) = 1 - sum_{k=W}^{G} P_PoisBin(Wins_ref = k | Schedule)",
+      "source": "Sovereign V51 (BK-389)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-022",
+      "family": "F_V51_18Pillar_Credal",
+      "family_name": "F V51 18Pillar Credal",
+      "name": "FWL-Newton Orthogonal Universe Residual Logit Step",
+      "formula": "l_cand = l_v49 + clip(beta_IRLS * z_orth, -0.18, 0.18)",
+      "source": "Sovereign V51 (BK-390)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-023",
+      "family": "F_V51_18Pillar_Credal",
+      "family_name": "F V51 18Pillar Credal",
+      "name": "Paired Empirical-Bernstein 90% Lower Confidence Bound",
+      "formula": "LCB_90(d) = mean(d) - sd(d)*sqrt(2*ln(10)/n) - 7*ln(10)/(3*(n-1))",
+      "source": "Sovereign V51 (BK-390)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-V51-024",
+      "family": "F_V51_18Pillar_Credal",
+      "family_name": "F V51 18Pillar Credal",
+      "name": "18-Pillar Relative-Likelihood Credal Polytope Envelope",
+      "formula": "[p_lo_v51, p_hi_v51] = [min_{k: L_k/L_* >= 0.15} p_k, max_{k: L_k/L_* >= 0.15} p_k], K = 18",
+      "source": "Sovereign V51 (BK-390)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
     }
   ],
-  "matrix_sha256": "85f7bb89480d3d6173e767aec8a546abc512fcc6c3adc8b1f6670ffbfd7472bf"
+  "matrix_sha256": "562c1771d601344bbaba0310db7689cf6a2ee0de52c3948672c914440529b18e"
 }

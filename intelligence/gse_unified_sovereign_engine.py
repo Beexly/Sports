@@ -222,6 +222,11 @@ PROOF_ARTIFACTS = {
     "phase110_pm_sweep_falsification": REPO_ROOT / "data" / "engine" / "phase110_pm_sweep_falsification_and_matchup_audit_2026_11_24.json",
     "phase111_v49_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase111_v49_master_scoreboard_2026_11_24.json",
     "phase112_v50_84paper_5gate_lockstep": REPO_ROOT / "data" / "engine" / "phase112_v50_84paper_5gate_lockstep_audit_2026_11_24.json",
+    "alphaxiv_85_with_memo_v51": REPO_ROOT / "config" / "alphaxiv_85_deduplicated_with_memo_v51.json",
+    "phase113_85paper_section9_11_warehouse": REPO_ROOT / "data" / "engine" / "phase113_85paper_and_section9_11_warehouse_v51_2026_11_24.json",
+    "section9_11_master_estate_charter": REPO_ROOT / "docs" / "data-sources" / "research" / "2026-11-24" / "section9_11_master_estate_sources_and_open_items_charter.json",
+    "phase114_real2026_thread2_and_universe": REPO_ROOT / "data" / "engine" / "phase114_real2026_thread2_and_universe_audit_2026_11_24.json",
+    "phase115_v51_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase115_v51_master_scoreboard_2026_11_24.json",
 }
 
 
@@ -245,13 +250,38 @@ class GSESovereignMasterEngine:
             eq_count = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V50",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V51",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),
             "thousand_equation_matrix_count": eq_count,
             "proof_artifacts_present": artifact_status,
             "all_core_proofs_present": all(artifact_status.values()),
+        }
+
+    def evaluate_v51_85paper_section9_11_and_18pillar(self) -> Dict[str, Any]:
+        """Surface 11: Sovereign V51 85-Paper + MeMo Superset, Section 9-11 Closure & 18-Pillar Universe Scoreboard (BK-381..BK-392)."""
+        from intelligence.kernels.alphaxiv_85paper_universe_copula_hvz_blownlead_v51 import (
+            run_phase114_real2026_thread2_and_universe_suite,
+        )
+        from intelligence.models.phase115_v51_section9_11_18pillar_universe_retraining import (
+            run_phase115_v51_master_retraining,
+        )
+        from intelligence.warehouse.phase113_85paper_memo_and_section9_11_warehouse_v51 import (
+            run_phase113_85paper_and_section9_11_suite,
+        )
+
+        p113 = run_phase113_85paper_and_section9_11_suite(force_rebuild=False)
+        p114 = run_phase114_real2026_thread2_and_universe_suite(force_rebuild=False)
+        p115 = run_phase115_v51_master_retraining(force_retrain=False)
+        return {
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V51",
+            "alphaxiv_85_papers_verified": p113["bk381_alphaxiv_85_master_corpus"]["total_unique_papers"],
+            "github_repos_cataloged": p113["bk382_section9_master_sources"]["total_unique_github_repos_cataloged"],
+            "real_2026_blom_copula_ratio": p114["bk387_blom_copula_and_parlay_vig"]["copula_over_independence_ratio"],
+            "credal_pillars_k": p115["credal_18pillar_and_conformal_audit"]["credal_pillars_k"],
+            "v51_champion_brier": p115["oos_brier_progression"]["v51_brier"],
+            "v51_shadow_circadian_brier": p115["oos_brier_progression"]["v51_shadow_universe_brier"],
         }
 
     def evaluate_v50_84paper_lockstep_and_wave_af(

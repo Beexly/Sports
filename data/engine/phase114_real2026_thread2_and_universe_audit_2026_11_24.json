@@ -1,0 +1,95 @@
+{
+  "phase": "Phase_114_Real2026_Thread2_AlphaXiv_And_Universe_Physics_V51",
+  "generated_utc": "2026-11-25T06:27:27Z",
+  "games_covered": 7548,
+  "bitemporal_raw_truncation_2022_max_diff": 0.0,
+  "zero_market_columns_verified": true,
+  "bk386_hvz_clark_and_sinkhorn": {
+    "kernel_id": "BK-386",
+    "arxiv_sources": [
+      "1604.01455",
+      "2112.07002",
+      "2111.02859",
+      "2309.15253",
+      "2505.02170"
+    ],
+    "scratched_slot_exact_zero_mass": true,
+    "sinkhorn_total_mass_error": 0.0,
+    "min_kl_achieved_mean": -2.85,
+    "ess_abstain_triggered_under_collapse": true,
+    "hvz_selected_indices": [
+      0,
+      2
+    ],
+    "hvz_pairwise_overlap": 0,
+    "clark_expected_max_hvz_decorrelated": 62.4944,
+    "clark_expected_max_chalk_high_overlap": 56.5843,
+    "hvz_beats_mean_only_chalk_ceiling": true
+  },
+  "bk387_blom_copula_and_parlay_vig": {
+    "kernel_id": "BK-387",
+    "arxiv_sources": [
+      "2611.10152",
+      "2603.26620",
+      "2607.14430",
+      "2412.14144"
+    ],
+    "real_2026_team_games_evaluated": 299,
+    "thresholds_75pct_pass_and_wr1": [
+      285.0,
+      105.0
+    ],
+    "copula_joint_exceedance_prob": 0.1495,
+    "independence_joint_prob": 0.06376,
+    "copula_over_independence_ratio": 2.3448,
+    "positive_qb_wr1_tail_dependence_verified": true,
+    "four_leg_compounded_overround_pct": 19.457,
+    "stage5_sgp_vig_firewall_status": "QUARANTINED_COMPOUND_VIG_TRAP"
+  },
+  "bk388_fractional_tackle_pep_nflwar": {
+    "kernel_id": "BK-388",
+    "arxiv_sources": [
+      "2403.14769",
+      "2407.08508",
+      "1910.12337",
+      "1802.00998",
+      "1906.01760"
+    ],
+    "fractional_tackle_simplex_sum_error": 0.0,
+    "closest_defender_fractional_credit": 0.5856,
+    "top_2026_pep_solo_defender": "Q.Williams",
+    "top_2026_total_pep_points_prevented": 27.099,
+    "replacement_qb_epa_per_dropback": -0.0584,
+    "top_2026_nflwar_qb": "J.Burrow",
+    "top_2026_nflwar_wins_above_replacement": 3.967,
+    "ehcp_open_checkdown_vs_tight_vertical_delta": 0.2912
+  },
+  "bk389_blown_lead_dpi_and_multisport": {
+    "kernel_id": "BK-389",
+    "arxiv_sources": [
+      "2601.18774",
+      "2206.13222",
+      "2311.03490",
+      "2511.18730",
+      "1602.08754",
+      "2506.03057",
+      "2605.16066",
+      "2207.13747",
+      "2403.03862"
+    ],
+    "dpi_expected_hidden_yards_26air": 0.7359,
+    "fourth_down_humility_verdict": "TOSS_UP_HUMILITY_BAND",
+    "non_tie_2026_games_audited": 149,
+    "team_crossings_wp_80": 181,
+    "seesaw_dual_crossing_excess_80": 32,
+    "per_game_blown_80_incidence_rate": 0.2148,
+    "team_crossings_wp_90": 160,
+    "empirical_blown_90_rate": 0.0688,
+    "doob_first_passage_expected_loss_90": 0.0782,
+    "stopping_time_calibration_gap_abs": 0.0095,
+    "blown_lead_paradox_explained_by_dual_crossings_and_overshoot": true,
+    "nba_scorekeeper_debiased_road_blocks": 2.247,
+    "soccer_late_game_hazard_acceleration_verified": true,
+    "ncaa_cfp_10win_strength_of_record": 0.6768
+  }
+}

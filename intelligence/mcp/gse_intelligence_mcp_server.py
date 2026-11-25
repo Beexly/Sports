@@ -962,6 +962,46 @@ class GSEIntelligenceMCPServer:
                     },
                 },
             },
+            {
+                "name": "audit_85paper_memo_and_section9_11_estate",
+                "description": "Audit the 85-paper deduplicated alphaXiv + MeMo Atom metadata superset (BK-381), 133 GitHub repos + 26 Kaggle Wave Q assets + 96 Drive IDs (BK-382), Section 10 modules (BK-383), and Section 11 open-item closures (BK-384).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "force_rebuild": {"type": "boolean", "default": False},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_real2026_hvz_copula_pep_and_blown_lead",
+                "description": "Evaluate real-data 2026 nflverse Thread-2 empirical proofs: HVZ + Clark E[max] GPP ceiling (BK-386), 299-team-game Blom Gaussian copula + 4-leg SGP vig firewall (BK-387), defender PEP & QB nflWAR (BK-388), and Blown Lead Paradox Doob stopping-time audit (BK-389).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "force_rebuild": {"type": "boolean", "default": False},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_week12_shortweek_circadian_and_weather_board",
+                "description": "Evaluate all 16 real 2026 NFL Week 12 games on bimodal 88h Thanksgiving/TNF short-week recovery, Eastbound/Westbound circadian lag, Mile-High VO2max, outdoor aerodynamic drag, and NaN-safe stadium roofs (BK-385, BK-391).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "only_short_week": {"type": "boolean", "default": False},
+                    },
+                },
+            },
+            {
+                "name": "query_v51_18pillar_universe_master_scoreboard",
+                "description": "Query the Sovereign V51 Master Scoreboard (392 kernels BK-01..BK-392, 85 deduplicated alphaXiv papers, 18-Pillar Credal Polytope with asymmetric_circadian_adv Shadow Pillar #18 at 0.216385 Brier, and 10,248 SHA-256 equations).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "include_week12_board": {"type": "boolean", "default": True},
+                    },
+                },
+            },
         ]
 
     @staticmethod
@@ -970,25 +1010,25 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 380 verified kernels (BK-01..BK-380), 84 deduplicated alphaXiv papers, 14,438-record Motif corpus, 80 Mem0 lessons, 10,224+ equations, and 81/81 OOS proofs.",
+                "description": "Live inventory of 392 verified kernels (BK-01..BK-392), 85 deduplicated alphaXiv papers, 133 GitHub repos, 14,438-record Motif corpus, 86 Mem0 lessons, 10,248+ equations, and 86/86 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AF/GH39/nflverse-20/bayesRatings/260-metric/V48/V49/V50 mathematical kernels (BK-01..BK-380).",
+                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AF/GH39/nflverse-20/bayesRatings/260-metric/V48/V49/V50/V51 mathematical kernels (BK-01..BK-392).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://memory/episodic",
                 "name": "Mem0 Episodic Betting Memory",
-                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-80).",
+                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-86).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest V50 5-Gate 84-Paper Lockstep (Wave AF), V49 Motif-14438/MeMo/GB-LA, V48 Omega-v4/Line-Free-FWL/Closed-Loop-RGI, V46 Universal 5-Surface, V44 Coupled-Equilibrium, and V42 Reference Math results.",
+                "description": "Latest V51 18-Pillar 85-Paper & Section 9-11 Master Scoreboard, V50 5-Gate 84-Paper Lockstep (Wave AF), V49 Motif-14438/MeMo/GB-LA, V48 Omega-v4/Line-Free-FWL/Closed-Loop-RGI, and V46 Universal 5-Surface results.",
                 "mimeType": "application/json",
             },
         ]
@@ -2137,6 +2177,62 @@ class GSEIntelligenceMCPServer:
                 "five_gate_verifier": gates,
                 "surface_10_wave_af": surf10,
             }
+        elif name == "audit_85paper_memo_and_section9_11_estate":
+            from intelligence.warehouse.phase113_85paper_memo_and_section9_11_warehouse_v51 import (
+                run_phase113_85paper_and_section9_11_suite,
+            )
+
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V51",
+                "phase113_warehouse": run_phase113_85paper_and_section9_11_suite(
+                    force_rebuild=bool(arguments.get("force_rebuild", False))
+                ),
+            }
+        elif name == "evaluate_real2026_hvz_copula_pep_and_blown_lead":
+            from intelligence.kernels.alphaxiv_85paper_universe_copula_hvz_blownlead_v51 import (
+                run_phase114_real2026_thread2_and_universe_suite,
+            )
+
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V51",
+                "phase114_real2026_thread2": run_phase114_real2026_thread2_and_universe_suite(
+                    force_rebuild=bool(arguments.get("force_rebuild", False))
+                ),
+            }
+        elif name == "evaluate_week12_shortweek_circadian_and_weather_board":
+            from intelligence.models.phase115_v51_section9_11_18pillar_universe_retraining import (
+                bk391_build_week12_thanksgiving_shortweek_and_weather_board,
+            )
+
+            board = bk391_build_week12_thanksgiving_shortweek_and_weather_board()
+            if bool(arguments.get("only_short_week", False)):
+                board = [g for g in board if g["short_week_flag"]]
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V51",
+                "games_count": len(board),
+                "week12_board": board,
+            }
+        elif name == "query_v51_18pillar_universe_master_scoreboard":
+            from intelligence.models.phase115_v51_section9_11_18pillar_universe_retraining import (
+                run_phase115_v51_master_retraining,
+            )
+
+            sb = dict(run_phase115_v51_master_retraining(force_retrain=False))
+            if not bool(arguments.get("include_week12_board", True)):
+                sb.pop("week12_thanksgiving_shortweek_and_weather_board", None)
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            eq_p = REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json"
+            eq_cnt = int(json.loads(eq_p.read_text(encoding="utf-8")).get("total_equations", 0)) if eq_p.exists() else 0
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V51",
+                "verified_kernels_count": len(reg.get("kernels", [])),
+                "thousand_equation_matrix_count": eq_cnt,
+                "v51_scoreboard": sb,
+            }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -2169,6 +2265,8 @@ class GSEIntelligenceMCPServer:
                 "v46_universal_coupled_proof_present": (REPO_ROOT / "data" / "engine" / "phase101_v46_universal_coupled_master_scoreboard_2026_11_24.json").exists(),
                 "v48_closedloop_fwl_proof_present": (REPO_ROOT / "data" / "engine" / "phase107_v48_master_scoreboard_2026_11_24.json").exists(),
                 "v49_motif14438_memo_proof_present": (REPO_ROOT / "data" / "engine" / "phase111_v49_master_scoreboard_2026_11_24.json").exists(),
+                "v50_lockstep_proof_present": (REPO_ROOT / "data" / "engine" / "phase112_v50_84paper_5gate_lockstep_audit_2026_11_24.json").exists(),
+                "v51_18pillar_universe_proof_present": (REPO_ROOT / "data" / "engine" / "phase115_v51_master_scoreboard_2026_11_24.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -2189,7 +2287,11 @@ class GSEIntelligenceMCPServer:
             p101 = REPO_ROOT / "data" / "engine" / "phase101_v46_universal_coupled_master_scoreboard_2026_11_24.json"
             p107 = REPO_ROOT / "data" / "engine" / "phase107_v48_master_scoreboard_2026_11_24.json"
             p111 = REPO_ROOT / "data" / "engine" / "phase111_v49_master_scoreboard_2026_11_24.json"
+            p112 = REPO_ROOT / "data" / "engine" / "phase112_v50_84paper_5gate_lockstep_audit_2026_11_24.json"
+            p115 = REPO_ROOT / "data" / "engine" / "phase115_v51_master_scoreboard_2026_11_24.json"
             payload = {
+                "v51_18pillar_universe_scoreboard": json.loads(p115.read_text(encoding="utf-8")) if p115.exists() else None,
+                "v50_84paper_lockstep_audit": json.loads(p112.read_text(encoding="utf-8")) if p112.exists() else None,
                 "v49_motif14438_memo_scoreboard": json.loads(p111.read_text(encoding="utf-8")) if p111.exists() else None,
                 "v48_closedloop_fwl_scoreboard": json.loads(p107.read_text(encoding="utf-8")) if p107.exists() else None,
                 "v46_universal_coupled_scoreboard": json.loads(p101.read_text(encoding="utf-8")) if p101.exists() else None,

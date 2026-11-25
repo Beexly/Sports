@@ -6,7 +6,7 @@ and zero Neon sleep-window wakeups:
   1. Great Expectations-style Fail-Closed Data Contracts (`validate_lakehouse_expectations`)
   2. Evidently-style PSI Feature Drift & Rolling Calibration Decay Monitor (`compute_psi_and_calibration_drift`)
   3. MLflow + OpenLineage Immutable Experiment & Data-Lineage Ledger (`log_mlflow_openlineage_run`)
-  4. Mem0 / Letta Persistent Episodic Betting Memory (`EpisodicBettingMemory`) — remembers exact
+  4. Mem0 / Letta Persistent Episodic Betting Memory (`EpisodicBettingMemory`) -- remembers exact
      causal failure & win archetypes (stale rosters, backup QB shocks, 4th-down coach suppression,
      wind/dome shock, high-confluence snap+vacancy breakouts) and critiques every live candidate pick!
 """
@@ -833,6 +833,54 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Phase 111 Sovereign V49 Promotion-Gate Law (BK-351..BK-354): evaluate every new feature bind on identical paired events with Empirical-Bernstein 90% LCB > delta_prac (0.000050) + Anti-DEC-062 identity/oracle checks; record verbatim KILLED (net_sack_ledger_diff), PARKED (dime/sticks/q4 routed strictly to Prop/YAC/Tale-of-the-Tape surfaces), and SHADOW (schedule_rest_days_diff 0.216662 Brier held as Credal Pillar #17) verdicts without corrupting the 0.216715 Game-ML champion.",
         "confidence_impact": "HOLD_CHAMPION_UNTIL_EB_LCB_CLEARS_DELTA_PRAC",
     },
+    {
+        "lesson_id": "MEM-81",
+        "type": "HARD_RULE",
+        "domain": "alphaxiv_85paper_memo_superset_and_zero_placeholder_hygiene",
+        "condition": "arxiv_paper_corpus_ingestion_or_registry_update",
+        "rule": "Phase 113 alphaXiv 85-Paper Superset Law (BK-381): maintain exact superset parity between Wave AF's 84-paper lockstep registry and V51's 85-paper metadata registry (33 Thread-1 + 51 Thread-2 + MeMo 2605.15156) with full arXiv Atom API metadata, 0 placeholder titles, 0 duplicates, and repaired paste-concatenation/swap IDs.",
+        "confidence_impact": "ENFORCE_85PAPER_ATOM_METADATA_AND_ZERO_PLACEHOLDERS",
+    },
+    {
+        "lesson_id": "MEM-82",
+        "type": "HARD_RULE",
+        "domain": "section9_11_133repos_kaggle_bdb2027_and_open_items_governance",
+        "condition": "external_repo_kaggle_ingest_or_crawler_firecrawl_secret_check",
+        "rule": "Phase 113 Section 9-11 Estate Law (BK-382..BK-384): enforce GPL/non-predictive 0.0-weight quarantine across all 133 cataloged GitHub repos, CC BY-NC 4.0 clean-room isolation on Kaggle BDB 2027, local ngs_receiving_2016_2026.csv.gz (+196 rows) supersession, 0 public crawler middleware blocks, 0 live Firecrawl /v1 endpoints, sacred pbp_2026_w1_w10/w11 ring-fence, and zero invented OAuth secrets.",
+        "confidence_impact": "ENFORCE_133REPO_QUARANTINE_AND_ZERO_FAKE_SECRETS",
+    },
+    {
+        "lesson_id": "MEM-83",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "hvz_variance_overlap_milp_and_clark_emax_gpp_ceiling",
+        "condition": "dk_gpp_multi_entry_lineup_portfolio_selection",
+        "rule": "Phase 114 HVZ & Clark Ceiling Law (BK-386; arXiv:1604.01455, 2112.07002, 2111.02859): in multi-entry GPP tournaments, decorrelated high-variance game stacks under Hunter-Vielma-Zaman overlap caps achieve +5.91 DK pts higher exact Clark E[max(L1, L2)] ceiling (62.49 vs 56.58) than high-overlap mean-only chalk traps, while masked log-Sinkhorn guarantees exact 0.0 mass on Out/IR slots.",
+        "confidence_impact": "+1_HVZ_CLARK_DECORRELATED_GPP_STACK",
+    },
+    {
+        "lesson_id": "MEM-84",
+        "type": "HARD_RULE",
+        "domain": "blom_copula_2026_qb_wr1_tail_vs_compounding_4leg_sgp_vig_trap",
+        "condition": "same_game_parlay_or_qb_wr1_correlated_prop_combo",
+        "rule": "Phase 114 Copula vs Parlay-Vig Law (BK-387; arXiv:2611.10152, 2603.26620, 2607.14430): across 299 real 2026 NFL team-games, QB pass yds + WR1 rec yds 75th-pct joint exceedance is 14.95% vs 6.38% independence (2.345x), yet 4-leg SGP compounding overround reaches 19.46% -- route positive QB+WR1 correlation to DFS GPP stacks while quarantining multi-leg SGPs under Stage-5.",
+        "confidence_impact": "QUARANTINE_4LEG_SGP_VIG_TRAP_ROUTE_TO_DFS_STACK",
+    },
+    {
+        "lesson_id": "MEM-85",
+        "type": "METHODOLOGY_LAW",
+        "domain": "blown_lead_paradox_doob_stopping_time_and_2026_pep_nflwar",
+        "condition": "live_ingame_wp_interpretation_or_defender_qb_attribution",
+        "rule": "Phase 114 Blown-Lead & Attribution Law (BK-388..BK-389; arXiv:2601.18774, 2407.08508, 1802.00998): across 149 non-tie 2026 NFL games, 21.48% feature a >=80% WP blown lead because both teams can cross 80% in seesaw games (181 crossings), while Doob first-passage overshoot at WP>=90% (7.82%) aligns within 0.95 pp of empirical 6.88%; credit interior stops via PEP (Q.Williams +27.10 EP) and QBs via replacement-level nflWAR (J.Burrow +3.97 WAR).",
+        "confidence_impact": "ACCOUNT_FOR_SEESAW_DUAL_CROSSINGS_AND_PEP_NFLWAR",
+    },
+    {
+        "lesson_id": "MEM-86",
+        "type": "HARD_RULE",
+        "domain": "bimodal_88h_shortweek_asymmetric_circadian_and_18pillar_credal_v51",
+        "condition": "thanksgiving_tnf_short_week_or_eastbound_body_clock_or_v51_credal_gate",
+        "rule": "Phase 115 Sovereign V51 Universe & 18-Pillar Law (BK-390..BK-392): resolve NaN stadium roofs safely for retractable-roof venues (ARI/ATL/DAL/HOU/IND -> closed); model 88h Thanksgiving/TNF turnarounds with bimodal tau_glycogen=28h vs tau_sarcomere=74h recovery and 0.67 vs 1.00 h/d Eastbound circadian lag, holding asymmetric_circadian_adv (0.216385 OOS Brier, -33.0 bps raw gain, Ville E=1.5464) as Shadow Pillar #18 inside the 18-Pillar Credal Polytope (100.0% containment, 91.03% Top-5% accuracy).",
+        "confidence_impact": "ENFORCE_NAN_SAFE_ROOF_AND_18PILLAR_CIRCADIAN_SHADOW",
+    },
 ]
 
 
@@ -904,6 +952,10 @@ class EpisodicBettingMemory:
             warnings.append("MEM-78: Max-protecting (<=3 routes out) into a Spagnuolo/Shula robber-converting blitz adds intermediate robbers (2.33 def/route).")
         if bool(ctx.get("rb_committee_last5_ypc_flip_against", False)) and ctx.get("side") == "OVER":
             warnings.append("MEM-79: Last-5 backfield efficiency flip alert (RB2 >=35% share and >=+1.0 YPC edge) - season-long RB1 volume prior is stale.")
+        if int(ctx.get("parlay_legs", 1)) >= 4:
+            warnings.append("MEM-84: 4+ leg parlay compounds bookmaker overround (~19.5%) - quarantined under Stage-5 single-play discipline.")
+        if float(ctx.get("eastbound_unadjusted_circadian_hours", 0.0)) >= 1.5 and ctx.get("side") == "OVER":
+            warnings.append("MEM-86: Road team carries >=1.5h unadjusted Eastbound circadian lag (0.67 h/d resync rate).")
 
         return {
             "memory_boosts": boosts,
