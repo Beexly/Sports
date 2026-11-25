@@ -1,7 +1,7 @@
 {
   "schema": "gse.book_to_math_verified_kernel_registry.v1",
-  "generated_utc": "2026-11-25T12:05:00Z",
-  "module": "GSE_SOVEREIGN_MASTER_ENGINE_V57",
+  "generated_utc": "2026-11-25T13:20:00Z",
+  "module": "GSE_SOVEREIGN_MASTER_ENGINE_V58",
   "kernels": [
     {
       "id": "BK-01",
@@ -4499,8 +4499,176 @@
       "source": "GSE_SOVEREIGN_MASTER_ENGINE_V57",
       "implementation": "intelligence/models/phase135_v57_master_promotion_and_feed_emitter.py::run_phase135_v57_master_promotion",
       "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-493",
+      "name": "52-Item CMSAC Lab, CMU Stat & DS, CMSACamp, NLP-LLMs & StatThink Clean-Room Atlas + 250-Trial FWL/James-Stein Proof",
+      "source": "Phase 136 CMSAC/CMU/StatThink Clean-Room Synthesis",
+      "implementation": "intelligence/warehouse/phase136_cmsac_cmu_statthink_cleanroom_atlas_v58.py::run_phase136_cmsac_cmu_statthink_atlas",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-494",
+      "name": "CMSACamp 2024 Hierarchical Binomial-Logit NFL Batted-Pass Deconfounder (+17.04% YoY OOS RMSE Gain Across 298 QB Seasons)",
+      "source": "CMSACamp 2024 Batted Passes + Real PFR AdvStats",
+      "implementation": "intelligence/kernels/cmsac_cmu_statthink_nlp_conformal_v58.py::bk494_fit_real_nfl_hierarchical_batted_passes",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-495",
+      "name": "CMSACamp 2025 x Commanders Shannon Surprisal-Weighted Pass-Rush Disruption (SWDR Across 7,913 2026 Dropbacks, Excl. QB-Fault Sacks)",
+      "source": "CMSACamp 2025 Commanders SWDR + Real 2026 FTN Charting",
+      "implementation": "intelligence/kernels/cmsac_cmu_statthink_nlp_conformal_v58.py::bk495_fit_real_2026_swdr_surprisal_pass_rush",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-496",
+      "name": "CMSACamp 2025 Teamworks PassPredictR QB Progression & Target Entropy (+0.1299 vs +0.0438 Blitz EPA Across 28 2026 QBs)",
+      "source": "CMSACamp 2025 PassPredictR + Real 2026 NFL PBP",
+      "implementation": "intelligence/kernels/cmsac_cmu_statthink_nlp_conformal_v58.py::bk496_fit_real_2026_passpredictr_progression_entropy",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-497",
+      "name": "Nguyen & Yurko (JRSS-A 2025, arXiv:2502.16313) Location-Scale Gamma Snap-Timing & 2026 41-Sec Elapsed Clock Recovery",
+      "source": "arXiv:2502.16313 + Real 2026 FTN Motion Dropbacks",
+      "implementation": "intelligence/kernels/cmsac_cmu_statthink_nlp_conformal_v58.py::bk497_evaluate_real_2026_motion_snap_clock_variability",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-498",
+      "name": "Circular von Mises Concentration (arXiv:2507.06122), Scaled-Arcsin Step-Turn (arXiv:2603.17866), Morin-Samozino RB Effort & Fractional Tackles",
+      "source": "CMSAC Lab Movement/Effort/Tackle Suite",
+      "implementation": "intelligence/kernels/cmsac_cmu_statthink_nlp_conformal_v58.py::bk498_verify_movement_effort_and_fractional_tackles_2026",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-499",
+      "name": "Brill-Yurko-Wyner (arXiv:2406.16171v5) 134.14x Intra-Game WP Cluster DEFF (N_eff=182.4) & Rao-Blackwellized RZ TD (+12.22% OOS MSE Cut)",
+      "source": "StatThink Substack + arXiv:2406.16171v5 + Daly-Grafstein & Bornn",
+      "implementation": "intelligence/kernels/cmsac_cmu_statthink_nlp_conformal_v58.py::bk499_verify_wp_cluster_neff_and_rao_blackwell_2026",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-500",
+      "name": "CMU Stat & DS NLP-LLMs Biber Stylometric Slop Firewall (+0.9776 Scout-vs-LLM Separation) & 6-Clade Evolutionary Phenotypic Distance",
+      "source": "Reinhart & Yurko PNAS Nexus 2025 / arXiv:2412.06769 / arXiv:2605.02930",
+      "implementation": "intelligence/kernels/cmsac_cmu_statthink_nlp_conformal_v58.py::bk500_verify_biber_stylometry_and_evolutionary_clades",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-501",
+      "name": "Angelopoulos-Candes-Tibshirani Conformal PID Online Quantile Controller (90.48% Post-Burn-In Coverage Across 163 2026 Games)",
+      "source": "CMU Stat Dept Conformal PID Control",
+      "implementation": "intelligence/kernels/cmsac_cmu_statthink_nlp_conformal_v58.py::step_conformal_pid_quantile",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-502",
+      "name": "Wasserman, Ramdas & Balakrishnan (PNAS 2020) Universal Inference Split-LRT Rejecting Unimodal Questionable Snap Null (log U_n=+37.71)",
+      "source": "Wasserman, Ramdas & Balakrishnan (PNAS 2020)",
+      "implementation": "intelligence/kernels/cmsac_cmu_statthink_nlp_conformal_v58.py::compute_wasserman_ramdas_universal_split_lrt",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-503",
+      "name": "CMU DELPHI Practice-Revision Injury Availability Nowcaster (99.39% Vet-Rest vs 15.05% Soft-Tissue DNP, 0.2098 OOS Brier on 3,194 2026 Rows)",
+      "source": "CMU DELPHI / Tibshirani Revision Nowcasting",
+      "implementation": "intelligence/kernels/cmsac_cmu_statthink_nlp_conformal_v58.py::bk501_to_504_verify_cmu_stat_dept_frontier_on_real_nfl",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-504",
+      "name": "Lei, G'Sell, Rinaldo, Tibshirani & Wasserman (JASA 2018) Distribution-Free LOCO Covariate Attribution Exposing Static Post-2020 HFA Drag",
+      "source": "Lei et al. (JASA 2018) + Ben-Michael Synthetic Control",
+      "implementation": "intelligence/kernels/cmsac_cmu_statthink_nlp_conformal_v58.py::run_phase137_all_cmsac_cmu_verifications",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-505",
+      "name": "TypeScript Hierarchical Batted-Pass & Commanders SWDR Surprisal Pass-Rush Clean-Room Port (< 1e-9 Python Parity)",
+      "source": "Phase 138 Prediction-Engine CMSACamp Bridge",
+      "implementation": "packages/prediction-engine/src/sovereign-v58-cmsac-cmu-statthink.ts::computeShannonSurprisalDisruptionWeight",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-506",
+      "name": "TypeScript PassPredictR QB Progression Entropy & Location-Scale Gamma Snap-Timing Port (< 1e-9 Python Parity)",
+      "source": "Phase 138 Prediction-Engine QB/Cadence Bridge",
+      "implementation": "packages/prediction-engine/src/sovereign-v58-cmsac-cmu-statthink.ts::computeLocationScaleMultilevelSnapTiming",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-507",
+      "name": "TypeScript Circular von Mises Concentration, Scaled-Arcsin Step-Turn, RB Effort & Fractional Tackles Port (< 1e-9 Parity)",
+      "source": "Phase 138 Prediction-Engine Tracking Bridge",
+      "implementation": "packages/prediction-engine/src/sovereign-v58-cmsac-cmu-statthink.ts::computeCircularStepTurnAndRbEffort",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-508",
+      "name": "TypeScript Brill-Yurko Cluster N_eff WP Humility Gate & Rao-Blackwellized Efficiency Shrinkage Port (< 1e-9 Parity)",
+      "source": "Phase 138 Prediction-Engine StatThink Bridge",
+      "implementation": "packages/prediction-engine/src/sovereign-v58-cmsac-cmu-statthink.ts::computeClusterEffectiveSampleSizeAndWpHumility",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-509",
+      "name": "TypeScript CMU NLP-LLMs Biber Stylometry & 4-State Sentence-Transition Authenticity Gate (< 1e-9 Parity)",
+      "source": "Phase 138 Prediction-Engine NLP-LLMs Bridge",
+      "implementation": "packages/prediction-engine/src/sovereign-v58-cmsac-cmu-statthink.ts::computeBiberStylometricAndSentenceTransitionScore",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-510",
+      "name": "TypeScript Conformal PID Controller & Lanczos Universal Split-LRT Bimodal Detector (< 1e-9 Parity)",
+      "source": "Phase 138 Prediction-Engine CMU Stat Dept Bridge",
+      "implementation": "packages/prediction-engine/src/sovereign-v58-cmsac-cmu-statthink.ts::computeWassermanRamdasUniversalSplitLrt",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-511",
+      "name": "Full-System 18x8 Hand-in-Hand Coupled Perturbation & Simplex Conservation Jacobian Verifier (18/18 Laws Passed, 0.0 Simplex Error)",
+      "source": "Phase 139 Cross-Equation Coupling Proof",
+      "implementation": "intelligence/models/phase139_v58_18x8_jacobian_and_23pillar_retraining.py::bk511_verify_18x8_hand_in_hand_jacobian",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-512",
+      "name": "Pillar #23 Causal Rao-Blackwell + LOCO Dynamic Era-Damped HFA Model (0.221832 OOS Brier Across 2,913 Games, Beating V57 by -0.001153)",
+      "source": "Phase 139 23-Pillar Causal Non-Market Retraining",
+      "implementation": "intelligence/models/phase139_v58_18x8_jacobian_and_23pillar_retraining.py::bk512_to_514_retrain_23pillar_and_emit_week12_v58_pack",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-513",
+      "name": "Coupled V58 8-Surface Master Equilibrium Evaluator (SWDR, PassPredictR, Snap-CV, DELPHI, Rao-Blackwell RZ & WP Humility)",
+      "source": "Phase 139 Coupled 8-Surface State",
+      "implementation": "intelligence/models/phase139_v58_18x8_jacobian_and_23pillar_retraining.py::evaluate_coupled_v58_8surface_master_state",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-514",
+      "name": "Week 12 2026 V58 CMSAC-Coupled 16-Game 5-Surface Master Pack (0 >12% Leaks, Enriched With SWDR/Rao-Blackwell/WP Humility/Biber)",
+      "source": "Phase 139 Week 12 V58 Coupled Board",
+      "implementation": "packages/prediction-engine/src/sovereign-v58-cmsac-cmu-statthink.ts::SOVEREIGN_V58_CMSAC_CMU_POLICY",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-515",
+      "name": "Mem0 Episodic Lessons MEM-111..MEM-116 (Batted-Pass IAY, Commanders SWDR, PassPredictR, WP Cluster DEFF, Biber Slop Gate & DELPHI)",
+      "source": "Phase 140 Episodic Betting Memory",
+      "implementation": "intelligence/ops/mlops_drift_lineage_memory_hub.py::DEFAULT_EPISODIC_LESSONS",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-516",
+      "name": "Sovereign V58 Master Scoreboard, 516-Kernel Registry, 90-Tool MCP Surface, 116-Proof Spine & Same-Day Trainer Feed Emitter",
+      "source": "GSE_SOVEREIGN_MASTER_ENGINE_V58",
+      "implementation": "intelligence/models/phase140_v58_master_promotion_and_feed_emitter.py::run_phase140_v58_master_promotion",
+      "status": "VERIFIED_IN_TESTS"
     }
   ],
-  "total_verified_kernels": 492,
+  "total_verified_kernels": 516,
   "terms_and_clean_room_notices": "Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false)."
 }

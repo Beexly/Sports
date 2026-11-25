@@ -6298,4 +6298,28 @@ export {
   type SmcrInjuryDecoyResult,
   type BccrLfdrResult,
 } from "./sovereign-v57-universal-solutions.js";
+export {
+  SOVEREIGN_V58_CMSAC_CMU_POLICY,
+  computeHierarchicalBattedPassRate,
+  computeShannonSurprisalDisruptionWeight,
+  computeQbProgressionTargetEntropy,
+  computeLocationScaleMultilevelSnapTiming,
+  computeCircularStepTurnAndRbEffort,
+  computeFractionalTacklesCredit,
+  computeClusterEffectiveSampleSizeAndWpHumility,
+  computeRaoBlackwellShrunkEfficiency,
+  computeBiberStylometricAndSentenceTransitionScore,
+  stepConformalPidQuantile,
+  computeWassermanRamdasUniversalSplitLrt,
+  type BattedPassHierarchyResult,
+  type SwdrSurprisalDisruptionResult,
+  type ProgressionEntropyResult,
+  type LocationScaleSnapTimingResult,
+  type CircularStepTurnEffortResult,
+  type WpClusterHumilityResult,
+  type RaoBlackwellEfficiencyResult,
+  type BiberStylometryResult,
+  type ConformalPidStepResult,
+  type UniversalSplitLrtResult,
+} from "./sovereign-v58-cmsac-cmu-statthink.js";
 

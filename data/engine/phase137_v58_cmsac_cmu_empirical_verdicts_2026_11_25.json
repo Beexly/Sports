@@ -1,0 +1,132 @@
+{
+  "schema": "PHASE137_V58_CMSAC_CMU_STATTHINK_EMPIRICAL_VERDICTS",
+  "generated_utc": "2026-11-25T13:45:25Z",
+  "terms_and_clean_room_notices": "Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false).",
+  "bk494_batted_passes_hierarchical": {
+    "kernel_id": "BK-494",
+    "source_inspiration": "CMSACamp 2024 NFL Batted Passes Hierarchical Mixed-Effects (Ferraz, Byers, Yuan)",
+    "qb_seasons_evaluated": 298,
+    "consecutive_qb_season_pairs_oos": 179,
+    "league_mean_batted_pass_rate": 0.02095,
+    "iay_vs_batted_rate_corr": -0.07402,
+    "height_vs_batted_rate_corr": -0.02956,
+    "naive_raw_year_to_year_rmse": 0.010646,
+    "eb_geometry_hierarchical_oos_rmse": 0.008833,
+    "oos_rmse_reduction_pct": 17.0367,
+    "eb_beats_raw_year_to_year": true
+  },
+  "bk495_swdr_surprisal_pass_rush": {
+    "kernel_id": "BK-495",
+    "source_inspiration": "CMSACamp 2025 x Washington Commanders Surprisal Pass-Rush (Latimer & Nwabuisi) + STRAIN",
+    "charted_scrimmage_plays_2026": 13672,
+    "charted_dropbacks_2026": 7913,
+    "mean_disrupted_epa_high_surprisal_ge_1bit": -0.5053,
+    "mean_disrupted_epa_low_surprisal_lt_0_6bit": -0.67892,
+    "teams_scored": 32,
+    "top_3_swdr_defenses_2026": [
+      "MIN",
+      "DEN",
+      "LV"
+    ],
+    "mean_league_swdr_bits_per_dropback": 0.08425,
+    "both_disruption_regimes_strongly_negative_epa": true
+  },
+  "bk496_passpredictr_progression_entropy": {
+    "kernel_id": "BK-496",
+    "source_inspiration": "CMSACamp 2025 x Teamworks PassPredictR (Zhou & Pipping)",
+    "qualifying_qbs_2026": 28,
+    "median_read_progression_entropy_bits": 0.68337,
+    "high_progression_entropy_blitz_epa": 0.12985,
+    "low_progression_entropy_blitz_epa": 0.04383,
+    "mean_first_read_share": 0.81095
+  },
+  "bk497_location_scale_snap_timing": {
+    "kernel_id": "BK-497",
+    "source_inspiration": "Nguyen & Yurko (JRSS-A 2025, arXiv:2502.16313) + Down, set, hut! + 2026 Clock Recovery",
+    "motion_dropbacks_evaluated_2026": 1436,
+    "qualifying_qbs_2026": 25,
+    "top_3_variable_motion_cadence_qbs": [
+      "K.Cousins",
+      "B.Purdy",
+      "J.Brissett"
+    ],
+    "high_cadence_variability_havoc_rate": 0.13778,
+    "low_cadence_variability_havoc_rate": 0.13253,
+    "high_cadence_variability_motion_epa": 0.02309,
+    "low_cadence_variability_motion_epa": 0.0495
+  },
+  "bk498_circular_vonmises_effort_fractackles": {
+    "kernel_id": "BK-498",
+    "source_inspiration": "Nguyen & Yurko (arXiv:2507.06122, arXiv:2603.17866v3, Sci. Rep. 2025) + CMSACamp 2025 RB Effort",
+    "rusher_weeks_2026_evaluated": 353,
+    "qualifying_2026_rbs_50plus_carries": 34,
+    "mean_2026_rb_yaco_per_carry": 1.9134,
+    "mean_2026_rb_broken_tackle_rate": 0.05996,
+    "low_speed_cut_shiftiness": 0.010341,
+    "top_speed_sprint_shiftiness": 0.000309,
+    "shiftiness_monotone_with_speed_verified": true,
+    "fractional_tackles_sum_check": 1.0
+  },
+  "bk499_cluster_neff_and_rao_blackwell": {
+    "kernel_id": "BK-499",
+    "source_inspiration": "Brill, Yurko & Wyner (arXiv:2406.16171v5, TAS 2025) + Daly-Grafstein & Bornn Rao-Blackwell",
+    "settled_2026_games": 149,
+    "total_2026_plays_scored": 24469,
+    "intra_game_wp_residual_icc_rho": 0.8157,
+    "kish_design_effect_deff": 134.1397,
+    "effective_sample_size_n_eff": 182.41,
+    "neff_compression_ratio": 134.14,
+    "rz_oos_teams_evaluated_w7_w11": 32,
+    "raw_w1_6_rz_td_oos_mse": 0.006087,
+    "rao_blackwell_w1_6_rz_td_oos_mse": 0.005343,
+    "rao_blackwell_mse_reduction_pct": 12.2204,
+    "rao_blackwell_strictly_beats_raw_oos": true
+  },
+  "bk500_biber_stylometry_and_phylo_clades": {
+    "kernel_id": "BK-500",
+    "source_inspiration": "Reinhart & Yurko (PNAS 2025) + Rallapalli & Yurko (2604.14111) + Gallagher & Yurko (2605.02930) + Ellingwood & Reinhart (2026)",
+    "human_scout_authenticity": 0.977904,
+    "llm_slop_authenticity": 0.000335,
+    "authenticity_separation_gap": 0.977569,
+    "separates_human_scout_from_llm_slop": true,
+    "evolutionary_pillar_phenotypes_compared": 6,
+    "max_phenotypic_clade_distance": 1.483096,
+    "min_phenotypic_clade_distance": 0.729103
+  },
+  "bk501_conformal_pid": {
+    "kernel_id": "BK-501",
+    "settled_2026_games_tracked": 163,
+    "nominal_target_coverage": 0.9,
+    "realized_post_burnin_coverage": 0.90476,
+    "mean_adaptive_half_width_pts": 23.2418,
+    "within_nominal_band": true
+  },
+  "bk502_wasserman_ramdas_split_lrt": {
+    "n_total": 146,
+    "n_eval_d0": 73,
+    "log_u_stat": 37.71239,
+    "u_stat_capped": 1000000000.0,
+    "anytime_valid_p_value": 0.0,
+    "threshold_1_over_alpha": 20.0,
+    "reject_unimodal_null": true
+  },
+  "bk503_cmu_delphi_practice_nowcaster": {
+    "kernel_id": "BK-503",
+    "train_injury_rows_2024_2025": 12283,
+    "oos_injury_rows_2026_w1_w11": 3194,
+    "vet_rest_active_rate": 0.9939,
+    "dnp_soft_tissue_active_rate": 0.1505,
+    "naive_practice_status_oos_brier": 0.230272,
+    "delphi_tissue_rest_revision_oos_brier": 0.209818,
+    "delphi_strictly_beats_naive_oos": true
+  },
+  "bk504_benmichael_loco_attribution": {
+    "games_evaluated_non_tie": 162,
+    "causal_pregame_w6_truncation_max_abs_diff": 0.0,
+    "full_model_brier": 0.218719,
+    "coinflip_brier": 0.25,
+    "loco_team_strength_delta_brier": 0.033789,
+    "loco_home_field_delta_brier": -0.006181,
+    "full_beats_coinflip": true
+  }
+}

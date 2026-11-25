@@ -1,0 +1,26 @@
+{
+  "schema": "PHASE136_CMSAC_CMU_STATTHINK_INTAKE_LEDGER_V58",
+  "generated_utc": "2026-11-25T12:58:01Z",
+  "terms_and_clean_room_notices": "Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false).",
+  "registry_path": "config/cmsac_cmu_statthink_master_registry_v58.json",
+  "registry_sha256": "61b1d65a7be178ef8b3fef930d8f5ba9513763b193c0df17f17ddf737171839a",
+  "source_domains_ingested": 6,
+  "total_items_transformed": 52,
+  "unlearned_items_remaining": 0,
+  "bucket_counts": {
+    "CMSAC_LAB": 22,
+    "CMSACAMP": 10,
+    "CMU_NLP_LLMS": 5,
+    "STATTHINK_SUBSTACK": 9,
+    "CMU_STAT_DEPT": 6
+  },
+  "fwl_james_stein_cleanroom_proof": {
+    "monte_carlo_trials": 250,
+    "candidate_channels": 5,
+    "max_core_orthogonality_error": 1e-14,
+    "positive_part_js_shrinkage_factor": 0.421607,
+    "unshrunk_ols_param_mse": 1.414926,
+    "fwl_james_stein_param_mse": 0.692761,
+    "strictly_reduces_estimation_mse": true
+  }
+}

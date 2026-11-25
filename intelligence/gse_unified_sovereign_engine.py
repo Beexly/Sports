@@ -252,6 +252,12 @@ PROOF_ARTIFACTS = {
     "phase134_hand_in_hand_jacobian_22pillar_v57": REPO_ROOT / "data" / "engine" / "phase134_v57_14x8_hand_in_hand_jacobian_and_22pillar_oos_2026_11_25.json",
     "week12_2026_v57_coupled_16game_5surface_pack": REPO_ROOT / "data" / "engine" / "week12_2026_v57_coupled_16games_5surface_master_pack.json",
     "phase135_v57_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase135_v57_master_scoreboard_2026_11_25.json",
+    "cmsac_cmu_statthink_registry_v58": REPO_ROOT / "config" / "cmsac_cmu_statthink_master_registry_v58.json",
+    "phase136_cmsac_cmu_intake_ledger_v58": REPO_ROOT / "data" / "engine" / "phase136_cmsac_cmu_statthink_intake_ledger_v58.json",
+    "phase137_cmsac_cmu_empirical_verdicts_v58": REPO_ROOT / "data" / "engine" / "phase137_v58_cmsac_cmu_empirical_verdicts_2026_11_25.json",
+    "phase139_hand_in_hand_jacobian_23pillar_v58": REPO_ROOT / "data" / "engine" / "phase139_v58_18x8_hand_in_hand_jacobian_and_23pillar_oos_2026_11_25.json",
+    "week12_2026_v58_coupled_16game_5surface_pack": REPO_ROOT / "data" / "engine" / "week12_2026_v58_cmsac_coupled_16games_5surface_master_pack.json",
+    "phase140_v58_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase140_v58_master_scoreboard_2026_11_25.json",
 }
 
 
@@ -275,13 +281,41 @@ class GSESovereignMasterEngine:
             eq_count = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V57",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V58",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),
             "thousand_equation_matrix_count": eq_count,
             "proof_artifacts_present": artifact_status,
             "all_core_proofs_present": all(artifact_status.values()),
+        }
+
+    def audit_cmsac_cmu_statthink_v58(self) -> Dict[str, Any]:
+        """Surface 18: Sovereign V58 52-Item CMSAC Lab, CMU Stat & DS, CMSACamp, NLP-LLMs & StatThink
+        Clean-Room Synthesis, 11 Real-NFL Empirical Kernels (Batted-Pass +17.04%, Commanders SWDR,
+        PassPredictR 3x Blitz EPA, Motion Clock Recovery, 134.14x WP Cluster DEFF, Rao-Blackwell RZ +12.22%,
+        Biber Stylometry, Conformal PID 90.48%, Split-LRT +37.71, DELPHI 0.2098 Brier, LOCO HFA),
+        18x8 Hand-in-Hand Jacobian, and 23-Pillar OOS Scoreboard (BK-493..BK-516).
+        """
+        p136 = json.loads(PROOF_ARTIFACTS["phase136_cmsac_cmu_intake_ledger_v58"].read_text(encoding="utf-8"))
+        p137 = json.loads(PROOF_ARTIFACTS["phase137_cmsac_cmu_empirical_verdicts_v58"].read_text(encoding="utf-8"))
+        p139 = json.loads(PROOF_ARTIFACTS["phase139_hand_in_hand_jacobian_23pillar_v58"].read_text(encoding="utf-8"))
+        return {
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V58",
+            "terms_and_clean_room_notices": p136["terms_and_clean_room_notices"],
+            "catalogued_items_transformed": p136["total_items_transformed"],
+            "unlearned_items_remaining": p136["unlearned_items_remaining"],
+            "batted_pass_oos_rmse_gain_pct": p137["bk494_batted_passes_hierarchical"]["oos_rmse_reduction_pct"],
+            "top_3_swdr_defenses_2026": p137["bk495_swdr_surprisal_pass_rush"]["top_3_swdr_defenses_2026"],
+            "wp_kish_deff_2026": p137["bk499_cluster_neff_and_rao_blackwell"]["kish_design_effect_deff"],
+            "rao_blackwell_rz_mse_gain_pct": p137["bk499_cluster_neff_and_rao_blackwell"]["rao_blackwell_mse_reduction_pct"],
+            "biber_authenticity_gap": p137["bk500_biber_stylometry_and_phylo_clades"]["authenticity_separation_gap"],
+            "conformal_pid_coverage": p137["bk501_conformal_pid"]["realized_post_burnin_coverage"],
+            "split_lrt_log_u": p137["bk502_wasserman_ramdas_split_lrt"]["log_u_stat"],
+            "delphi_oos_brier": p137["bk503_cmu_delphi_practice_nowcaster"]["delphi_tissue_rest_revision_oos_brier"],
+            "all_18_hand_in_hand_laws_passed": p139["bk511_hand_in_hand_18x8_jacobian"]["all_18_coupled_directional_laws_passed"],
+            "credal_pillars_k": p139["bk512_513_23pillar_causal_oos"]["pillars_count"],
+            "pillar23_oos_brier": p139["bk512_513_23pillar_causal_oos"]["pillar23_oos_brier_2913"],
         }
 
     def evaluate_v57_universal_solutions_and_14x8_hand_in_hand(self) -> Dict[str, Any]:
