@@ -1,7 +1,22 @@
 # HANDOFF
 
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
-next role must do. ---
+next role must do.
+
+---
+
+## 2026-11-25 (Hermes takeover cycle -- Stage-5 gate count provenance on /picks and /packages)
+
+- **What changed**:
+  - `apps/web/lib/packages/stage5-gate.ts`: `Stage5CandidateRow` carries `source` (`database` | `sealed_member_card`); `Stage5GateStatus` exposes `databaseOfficialPlayCount`, `sealedMemberCardOfficialPlayCount` and `source`; the reason string prints the split. `officialPlayCount` / `checkoutEnabled` semantics unchanged.
+  - Sealed-card parsing moved into the pure `parseSealedSniperCard(doc)`, which FAILS CLOSED unless the card declares `status === "ACTIVE"` and `unlocked === true`, so a locked/kill-switched card cannot open checkout.
+  - `apps/web/app/picks/page.tsx`: `Live database Stage-5 gate reports N pending published play(s)` replaced with `Stage-5 gate: N official play(s) cleared for the member slate (D live-database, S sealed-card)`.
+  - `apps/web/app/packages/page.tsx`: gate badge + aria-label say `cleared`, never `published`.
+  - Tests: `lib/packages/stage5-gate.test.ts` 20 (7 new); new `__tests__/picks-gate-source-honesty.test.ts` (5). Doc `docs/engine/research/2026-11-25/stage5-gate-source-provenance.md`; ledger row `HERMES-GATE-PROVENANCE-01`.
+  - `docs/ops/AGENT_LEDGER.md`: the five HERMES-*-QUIET rows lacked a resolvable SHA in their evidence, so `scripts/ops/check-agent-ledger.mjs` exited 1 (5 violations) on `origin/main`; each now cites its code commit (66046f623, 0463368fe, fddf85333, e13bfb687, ecfe67464) and the guard exits 0.
+- **What was proven**: on 2026-11-25T16:41Z the live DB held 0 rows matching the gate predicate while the sealed card held all 3 plays (CHI@DET, GB@LAR, PHI@DAL, edges 6.51-6.66% inside the +3.5/+12 band); the public copy said "Live database ... 3 pending published" and "3 official plays published". Neither was true. Gate logic itself unchanged and still correct to clear the 3.
+- **What was NOT done**: no threshold, flag, pick, board, price, SKU, ledger-settlement or selection surface moved; no public pick leak; the deployed V54 build still shows the old copy until the next successful Vercel build of `main`.
+- **Next role must do**: keep provenance explicit whenever a gate total is printed; never let a locked/`unlocked:false` sealed card contribute plays; and before adding any DONE ledger row, cite a resolvable commit SHA in the evidence column.
 
 ## 2026-11-25 (Hermes takeover cycle -- /stats King Standard "Live Feeds" now honours the Neon quiet window)
 
