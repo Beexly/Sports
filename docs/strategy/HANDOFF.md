@@ -5,6 +5,18 @@ next role must do.
 
 ---
 
+## 2026-11-25 (Hermes takeover cycle -- Vercel build unblocked: no more `Can't resolve 'fs'`)
+
+- **What changed**: the zero-orphan bridge no longer imports Node-only modules.
+  - `packages/prediction-engine/src/nfl/zero-orphan-expected-metrics-bridge.ts`: dropped ten static `import * as` lines that pulled `fs`/`path`/`crypto` into the client graph.
+  - New `packages/prediction-engine/src/bridge/zero-orphan-node-only-module-registry.ts` holds those ten namespaces (defensive-target-share, gse_belichick_omni_causal_world_model, master-situational-reasoning-aggregator, preflight-roster-gate, public-boards, route-shell, site-rebuild, situational-reality, snap-state, week7-live). `REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES` is unchanged at 145 ids; `zero-orphan-engine-audit.test.ts` merges both maps.
+  - `engine/universal-adapter.ts`, `public-baseline/conformal-diagnostic.ts`: `crypto` -> `node:crypto` (the client shim in `apps/web/next.config.mjs` covers `node:*`, not bare specifiers).
+  - New guard `packages/prediction-engine/src/__tests__/client-safe-barrel-imports.test.ts` fails if any static bridge import reaches a bare Node builtin.
+  - Doc `docs/engine/research/2026-11-25/vercel-build-fs-module-resolution.md`; ledger row `HERMES-BUILD-FS-UNBLOCK-01`; code commit `1e0dd53b8`.
+- **What was proven**: eight consecutive production deployments (03:00Z-18:00Z) failed in the webpack compile step while live traffic sat on `4a945274cf` (V54); V54's bridge listed module paths as strings only, V56 turned them into imports. Clean local `apps/web` build exit 0 with 290/290 static pages after the split. Live after deploy: `/api/health` `deployment.sha = 1e0dd53b8a`, status healthy, ingestion 3m; `/picks`, `/packages`, `/fantasy/props` 200; the gate copy that had been stuck on V54 now reads `Stage-5 gate: 3 official plays cleared for the member slate (0 live-database, 3 sealed-card)` and `/packages` says `cleared`.
+- **What was NOT done**: no threshold, flag, pick, board, price, SKU, gate, settlement or selection surface moved; `apps/web/next.config.mjs` untouched (bare-`fs` remains a loud build failure on purpose, so a server module leaking into a client bundle is still visible instead of silently stubbed).
+- **Next role must do**: when a module is added to the zero-orphan registry, check whether it imports a Node builtin at module scope; if it does, register it in `bridge/zero-orphan-node-only-module-registry.ts`, never in the bridge. When a deploy sits on an old SHA, run `vercel inspect <dpl> --logs` before assuming credentials or attribution.
+
 ## 2026-11-25 (Hermes takeover cycle -- Stage-5 gate count provenance on /picks and /packages)
 
 - **What changed**:
