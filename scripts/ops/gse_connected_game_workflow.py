@@ -1308,7 +1308,9 @@ def _infer_week_qb_tier(team: str, week: int) -> tuple[str, str]:
     if "fagnano" in qb_name.lower():
         return ("EMERGENCY_QB3_UDFA", qb_name)
 
-    stats = _get_2026_pbp_team_rates_and_qb_attempts(max_week=8 if int(week) >= 10 else max(1, int(week) - 1))
+    stats = _get_2026_pbp_team_rates_and_qb_attempts(
+        max_week=8 if int(week) == 10 else max(1, min(11, int(week) - 1))
+    )
     qb_norm = _norm_qb_pbp_abbr(qb_name)
     league_att = int((stats.get("qb_league_att") or {}).get(qb_norm, 0))
     tm_top = int((stats.get("team_top_att") or {}).get(tm_u, 0))
@@ -2727,6 +2729,7 @@ def run_stage1b_all_5367_equations_pre_sim_review(
     )
 
     # Run all 213 Equations of `gse_213_equation_engine.py` across all 37 verified board athletes
+    is_post_bye_w12 = bool(wk_1b == 12 and away_tm_1b == "GB" and home_tm_1b == "LAR")
     context_jax_off = {
         "two_high_rate": 0.595,
         "man_coverage_rate": 0.245,
@@ -2734,7 +2737,7 @@ def run_stage1b_all_5367_equations_pre_sim_review(
         "wr1_out": 0.0,
         "def_out": 0.0,
         "trailing_prob": 0.24,
-        "short_week": 1.0,
+        "short_week": 0.0 if is_post_bye_w12 else 1.0,
         "is_home": 0.0,
     }
     context_bal_off = {
@@ -2744,7 +2747,7 @@ def run_stage1b_all_5367_equations_pre_sim_review(
         "wr1_out": 0.0,
         "def_out": 0.0,
         "trailing_prob": 0.76,
-        "short_week": 1.0,
+        "short_week": 0.0 if is_post_bye_w12 else 1.0,
         "is_home": 1.0,
     }
 
@@ -3954,6 +3957,7 @@ def run_stage2_jev_spine_and_10k_world_simulation(
     stage1a_receipt: dict[str, Any],
     stage1b_receipt: dict[str, Any],
     n_sims: int = 10000,
+    seed_offset: int = 0,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     """
     Stage 2: Execute the 10,000-world Coach-Mind Sinkhorn Simulator
@@ -4254,7 +4258,7 @@ def run_stage2_jev_spine_and_10k_world_simulation(
         sealed_state=sealed_obj,
         expected_hash=sealed_hash,
         n_sims=n_sims,
-        seed=20261105,
+        seed=20261105 + int(seed_offset),
         w1_w7_override=compiled_stage1_priors,
         return_vectors=True,
         jev_state_tensor=active_jev_tensor,
@@ -4271,7 +4275,7 @@ def run_stage2_jev_spine_and_10k_world_simulation(
         sealed_state=sealed_obj,
         expected_hash=sealed_hash,
         n_sims=n_sims,
-        seed=20261106,
+        seed=20261106 + int(seed_offset),
         w1_w7_override=compiled_stage1_priors,
         return_vectors=True,
         jev_state_tensor=active_jev_tensor,
@@ -4371,6 +4375,7 @@ def run_stage3_and_4_conserved_post_sim_projections(
     stage2_receipt: dict[str, Any],
     sim_branch_a: dict[str, Any],
     sim_branch_b: dict[str, Any],
+    seed_offset: int = 0,
 ) -> dict[str, Any]:
     """
     Stage 3 & 4: Allocate conserved post-simulation box-score distributions across both teams
@@ -4384,6 +4389,47 @@ def run_stage3_and_4_conserved_post_sim_projections(
     home = str(stage0_allowlist.get("home") or "BAL").upper()
     week = int(stage0_allowlist.get("week") or 9)
     env_cfg = _get_matchup_env(away, home, week)
+
+    # Load recent L4 player actuals for Week 12+ aWOWY role-stability & QB empirical INT calibration
+    recent_l4_player_map: dict[str, dict[str, float]] = {}
+    if int(week) >= 12:
+        try:
+            import duckdb as _ddb
+            _spw_path = REPO_ROOT / "data" / "nflverse" / "stats_player_week_2026.parquet"
+            if _spw_path.is_file():
+                _con_l4 = _ddb.connect()
+                _tm_list = [away, home, "LA" if away == "LAR" else away, "LA" if home == "LAR" else home]
+                _tm_in = ",".join(f"'{t}'" for t in sorted(set(_tm_list)))
+                _r_l4 = _con_l4.execute(
+                    f"""
+                    SELECT player_display_name, week,
+                           carries, rushing_yards, receptions, receiving_yards,
+                           attempts, passing_interceptions
+                    FROM read_parquet('{_spw_path.as_posix()}')
+                    WHERE team IN ({_tm_in}) AND week < {int(week)}
+                    ORDER BY player_display_name, week
+                    """
+                ).fetchall()
+                from collections import defaultdict as _dd
+                _by_p: dict[str, list[tuple[Any, ...]]] = _dd(list)
+                for _rw in _r_l4:
+                    _by_p[str(_rw[0])].append(_rw[1:])
+                for _pnm, _gl in _by_p.items():
+                    _l4 = _gl[-4:]
+                    _n_all = max(1, len(_gl))
+                    _n_l4 = max(1, len(_l4))
+                    recent_l4_player_map[_pnm] = {
+                        "gp": float(_n_all),
+                        "l4_gp": float(_n_l4),
+                        "l4_rec_yds_pg": sum(float(x[4] or 0.0) for x in _l4) / float(_n_l4),
+                        "l4_rec_pg": sum(float(x[3] or 0.0) for x in _l4) / float(_n_l4),
+                        "l4_rush_yds_pg": sum(float(x[2] or 0.0) for x in _l4) / float(_n_l4),
+                        "l4_carries_pg": sum(float(x[1] or 0.0) for x in _l4) / float(_n_l4),
+                        "tot_ints": sum(float(x[6] or 0.0) for x in _gl),
+                        "tot_att": sum(float(x[5] or 0.0) for x in _gl),
+                    }
+        except Exception:
+            recent_l4_player_map = {}
 
     # IDLE-1A: Extract load-bearing priors from Stage 2 receipt
     load_bearing = stage2_receipt.get("combined_load_bearing_priors") or {}
@@ -4414,7 +4460,7 @@ def run_stage3_and_4_conserved_post_sim_projections(
         posted_tot_val = float(env_cfg.get("posted_total", 44.5))
         posted_hm_sp_val = float(env_cfg.get("posted_home_spread", 0.0))
         pbp_pack = _get_2026_pbp_team_rates_and_qb_attempts(
-            max_week=8 if int(week) >= 10 else max(1, int(week) - 1)
+            max_week=8 if int(week) == 10 else max(1, min(11, int(week) - 1))
         )
         tm_pbp_rates = pbp_pack.get("team_rates") or {}
         def_pbp_rates = pbp_pack.get("def_rates") or {}
@@ -4801,6 +4847,9 @@ def run_stage3_and_4_conserved_post_sim_projections(
                         pbp_rec_yd_pg = (raw_rec_y + 3.0 * 12.0) / (float(active_gp) + 3.0)
                     else:
                         pbp_rec_yd_pg = raw_rec_y / float(active_gp) if raw_rec_y > 0.0 else float(pbp_st.get("rec_yds_per_pg") or 0.0)
+                    if int(week) >= 12 and name in recent_l4_player_map and active_gp >= 5:
+                        _l4_rcy = float(recent_l4_player_map[name]["l4_rec_yds_pg"])
+                        pbp_rec_yd_pg = 0.47 * pbp_rec_yd_pg + 0.53 * _l4_rcy
                     mkt_rec_yds = core_l.get("Total Receiving Yards (incl. overtime)")
                     if mkt_rec_yds is not None and float(mkt_rec_yds) > 0.0:
                         mkt_rec_f = float(mkt_rec_yds)
@@ -4859,6 +4908,9 @@ def run_stage3_and_4_conserved_post_sim_projections(
                     else:
                         pbp_rush_yd_pg = rrush_y / float(active_gp) if rrush_y > 0.0 else float(pbp_st.get("rush_yds_per_pg") or 0.0)
                         cpg_eff = rcar / float(active_gp) if rcar > 0.0 else float(pbp_st.get("carries_per_pg") or 0.0)
+                    if int(week) >= 12 and name in recent_l4_player_map and active_gp >= 5:
+                        _l4_ry = float(recent_l4_player_map[name]["l4_rush_yds_pg"])
+                        pbp_rush_yd_pg = 0.47 * pbp_rush_yd_pg + 0.53 * _l4_ry
                     mkt_rush_yds = core_l.get("Total Rushing Yards (incl. overtime)")
                     if mkt_rush_yds is not None and float(mkt_rush_yds) > 0.0:
                         mkt_rush_f = float(mkt_rush_yds)
@@ -5124,9 +5176,9 @@ def run_stage3_and_4_conserved_post_sim_projections(
         aw_rec_conc = 20.0
         hm_rec_conc = 20.0
 
-    rng_alloc = np.random.default_rng(20261105)
+    rng_alloc = np.random.default_rng(20261105 + int(seed_offset))
     jax_rec_yds_alloc = allocate_stochastic_conserved_box_score(
-        vecs_a["away_pass_yds"], jax_rec_sh_a, stat_family="receiving_yds", n_worlds=n_sims, concentration=aw_rec_conc, seed=42
+        vecs_a["away_pass_yds"], jax_rec_sh_a, stat_family="receiving_yds", n_worlds=n_sims, concentration=aw_rec_conc, seed=42 + int(seed_offset)
     )
     jax_rec_tds_alloc = allocate_stochastic_conserved_box_score(
         vecs_a["away_pass_tds"], jax_rec_sh_a, stat_family="rec_tds", n_worlds=n_sims, concentration=aw_rec_conc, rng=rng_alloc
@@ -5140,7 +5192,7 @@ def run_stage3_and_4_conserved_post_sim_projections(
     )
 
     bal_rec_yds_alloc = allocate_stochastic_conserved_box_score(
-        vecs_a["home_pass_yds"], bal_rec_sh_a, stat_family="receiving_yds", n_worlds=n_sims, concentration=hm_rec_conc, seed=43
+        vecs_a["home_pass_yds"], bal_rec_sh_a, stat_family="receiving_yds", n_worlds=n_sims, concentration=hm_rec_conc, seed=43 + int(seed_offset)
     )
     bal_rec_tds_alloc = allocate_stochastic_conserved_box_score(
         vecs_a["home_pass_tds"], bal_rec_sh_a, stat_family="rec_tds", n_worlds=n_sims, concentration=hm_rec_conc, rng=rng_alloc
@@ -5168,7 +5220,7 @@ def run_stage3_and_4_conserved_post_sim_projections(
         hm_non_qb_rush_target = np.asarray(vecs_a["home_rush_yds"], dtype=np.float64)
 
     jax_rush_yds_alloc = allocate_stochastic_conserved_box_score(
-        aw_non_qb_rush_target, jax_rush_sh_a, stat_family="rushing_yds", n_worlds=n_sims, concentration=20.0, seed=44
+        aw_non_qb_rush_target, jax_rush_sh_a, stat_family="rushing_yds", n_worlds=n_sims, concentration=20.0, seed=44 + int(seed_offset)
     )
     assert_pbp_conservation(
         [jax_rush_yds_alloc[k].tolist() for k in jax_rush_sh_a],
@@ -5179,7 +5231,7 @@ def run_stage3_and_4_conserved_post_sim_projections(
     )
 
     bal_rush_yds_alloc = allocate_stochastic_conserved_box_score(
-        hm_non_qb_rush_target, bal_rush_sh_a, stat_family="rushing_yds", n_worlds=n_sims, concentration=20.0, seed=45
+        hm_non_qb_rush_target, bal_rush_sh_a, stat_family="rushing_yds", n_worlds=n_sims, concentration=20.0, seed=45 + int(seed_offset)
     )
     assert_pbp_conservation(
         [bal_rush_yds_alloc[k].tolist() for k in bal_rush_sh_a],
@@ -5205,18 +5257,18 @@ def run_stage3_and_4_conserved_post_sim_projections(
         jax_team_tk_vec = np.asarray(vecs_a["total_plays"], dtype=np.float64) * 0.52 * 0.94
         bal_team_tk_vec = np.asarray(vecs_a["total_plays"], dtype=np.float64) * 0.48 * 0.94
     jax_tk_alloc = allocate_stochastic_conserved_box_score(
-        jax_team_tk_vec, jax_tk_sh_a, stat_family="tackles", n_worlds=n_sims, concentration=20.0, seed=46
+        jax_team_tk_vec, jax_tk_sh_a, stat_family="tackles", n_worlds=n_sims, concentration=20.0, seed=46 + int(seed_offset)
     )
     bal_tk_alloc = allocate_stochastic_conserved_box_score(
-        bal_team_tk_vec, bal_tk_sh_a, stat_family="tackles", n_worlds=n_sims, concentration=20.0, seed=47
+        bal_team_tk_vec, bal_tk_sh_a, stat_family="tackles", n_worlds=n_sims, concentration=20.0, seed=47 + int(seed_offset)
     )
 
     # Branch B Away RB/WR allocations for Active Limited contingency
     jax_rec_yds_alloc_b = allocate_stochastic_conserved_box_score(
-        vecs_b["away_pass_yds"], jax_rec_sh_b, stat_family="receiving_yds", n_worlds=n_sims, concentration=20.0, seed=48
+        vecs_b["away_pass_yds"], jax_rec_sh_b, stat_family="receiving_yds", n_worlds=n_sims, concentration=20.0, seed=48 + int(seed_offset)
     )
     jax_rush_yds_alloc_b = allocate_stochastic_conserved_box_score(
-        vecs_b["away_rush_yds"], jax_rush_sh_b, stat_family="rushing_yds", n_worlds=n_sims, concentration=20.0, seed=49
+        vecs_b["away_rush_yds"], jax_rush_sh_b, stat_family="rushing_yds", n_worlds=n_sims, concentration=20.0, seed=49 + int(seed_offset)
     )
 
     # Team-level post-simulation projections (scaled by load-bearing CQR interval multiplier)
@@ -5248,7 +5300,7 @@ def run_stage3_and_4_conserved_post_sim_projections(
     # Build complete verified-athlete post-simulation projections + store empirical vectors for Stage 5
     player_projections: dict[str, dict[str, Any]] = {}
     local_emp_vectors: dict[tuple[str, str], np.ndarray] = {}
-    rng_disp = np.random.default_rng(20261105)
+    rng_disp = np.random.default_rng(20261105 + int(seed_offset))
     away_conserved_rec_map: dict[str, np.ndarray] = {}
     home_conserved_rec_map: dict[str, np.ndarray] = {}
     if not is_jax_bal_s34 and int(week) >= 10:
@@ -5327,7 +5379,13 @@ def run_stage3_and_4_conserved_post_sim_projections(
 
                 att_vec = np.asarray(vecs_a[att_key], dtype=np.float64) if att_key in vecs_a else np.clip(p_yds_vec / (7.45 if tm == away else 5.65), 14.0, 52.0)
                 comp_vec = np.asarray(vecs_a[comp_key], dtype=np.float64) if comp_key in vecs_a else att_vec * (0.658 if tm == away else 0.542)
-                int_vec = np.asarray(vecs_a[int_key], dtype=np.float64) if int_key in vecs_a else rng_disp.poisson(np.maximum(0.45, att_vec * (0.022 if tm == away else 0.038))).astype(np.float64)
+                if int(week) >= 12 and name in recent_l4_player_map and float(recent_l4_player_map[name]["tot_att"]) >= 80.0:
+                    _qb_i = float(recent_l4_player_map[name]["tot_ints"])
+                    _qb_a = float(recent_l4_player_map[name]["tot_att"])
+                    _eb_int_rate = (_qb_i + 150.0 * 0.0205) / (_qb_a + 150.0)
+                    int_vec = rng_disp.poisson(np.maximum(0.25, att_vec * _eb_int_rate)).astype(np.float64)
+                else:
+                    int_vec = np.asarray(vecs_a[int_key], dtype=np.float64) if int_key in vecs_a else rng_disp.poisson(np.maximum(0.45, att_vec * (0.022 if tm == away else 0.038))).astype(np.float64)
                 if is_jax_bal_s34 and float(np.std(int_vec)) < 0.90:
                     int_vec = np.maximum(0.0, int_vec + (rng_disp.gamma(4.0, 0.46, size=n_sims) - 1.84))
                 if is_jax_bal_s34 and float(np.std(p_tds_vec)) < 0.90:
@@ -6273,6 +6331,7 @@ def run_stage5_360_conjunction_gate(
     stage3_4_receipt: dict[str, Any],
     sim_branch_a: dict[str, Any],
     board_rel_path: str = "data/engine/tnf_jax_bal_dk_full_board_2026_11_05.json",
+    seed_offset: int = 0,
 ) -> dict[str, Any]:
     """
     Stage 5: Class B Market De-Vig & Conjunction Gate (`PASS` Discipline).
@@ -6486,7 +6545,7 @@ def run_stage5_360_conjunction_gate(
         "Total Assists (incl. overtime)": "assist_tackles",
     }
 
-    rng_prop = np.random.default_rng(20261105)
+    rng_prop = np.random.default_rng(20261105 + int(seed_offset))
     prop_evaluations: list[dict[str, Any]] = []
     eligible_sgp_legs: list[dict[str, Any]] = []
     seen_athlete_market: set[tuple[str, str]] = set()
@@ -6505,10 +6564,18 @@ def run_stage5_360_conjunction_gate(
             continue
         mean_v = float(st_quant["mean"])
         p50_v = float(st_quant["p50"])
-        is_tk_rec = stat_key in ("receptions", "tackles_plus_assists", "solo_tackles", "assist_tackles")
-        min_std_req = 1.25 if is_tk_rec else (12.5 if "yds" in stat_key else 1.15)
-        std_v = max(min_std_req, float(st_quant["std"]))
         line_f = float(line)
+        _ath_pos_u = str(athlete_projs[ath]["position"]).upper()
+        is_tk_rec = stat_key in ("receptions", "tackles_plus_assists", "solo_tackles", "assist_tackles")
+        if is_tk_rec:
+            min_std_req = 1.25
+        elif _ath_pos_u == "QB" and stat_key == "rush_yds" and int(week) >= 12:
+            min_std_req = 5.65
+        elif "yds" in stat_key:
+            min_std_req = 12.5 if int(week) < 12 else max(6.5, min(12.5, line_f * 0.58))
+        else:
+            min_std_req = 1.15
+        std_v = max(min_std_req, float(st_quant["std"]))
 
         # --- Prop Sniper Gate (Week 8 forensic doctrine; wired 2026-11-13) ---
         # The exact Week 8 failure was backup micro-lines (7-8, -1.64u).
@@ -6924,7 +6991,7 @@ def run_stage5_360_conjunction_gate(
             "excluded_decoys": milp_cash["excluded_decoys"],
             "roster": [
                 {
-                    "slot": "CPT (1.5x)" if r["slot"] == "CPT" else "FLEX",
+                    "slot": "CPT (1.5x)" if str(r["slot"]).startswith("CPT") else "FLEX",
                     "player": r["name"],
                     "team": r["team"],
                     "pos": r["position"],
@@ -6943,7 +7010,7 @@ def run_stage5_360_conjunction_gate(
             "kissell_omega_ratio": gpp_omega,
             "roster": [
                 {
-                    "slot": "CPT (1.5x)" if r["slot"] == "CPT" else "FLEX",
+                    "slot": "CPT (1.5x)" if str(r["slot"]).startswith("CPT") else "FLEX",
                     "player": r["name"],
                     "team": r["team"],
                     "pos": r["position"],
@@ -7515,6 +7582,8 @@ def execute_connected_game_workflow(
     n_sims: int = 10000,
     board_rel_path: str = "data/engine/tnf_jax_bal_dk_full_board_2026_11_05.json",
     kickoff_utc: str | None = None,
+    seed_offset: int = 0,
+    persist_outputs: bool = True,
 ) -> dict[str, Any]:
     """Run the entire connected Stage 0 -> Stage 1A -> Stage 1B -> Stage 2 -> Stage 3/4 -> Stage 5 pipeline."""
     from gse_engine.governance.simulation_hold_gate import (
@@ -7547,18 +7616,18 @@ def execute_connected_game_workflow(
     assert_zero_roster_contamination(stage1b, stage0, "stage1b_receipt")
 
     stage2, sim_a, sim_b = run_stage2_jev_spine_and_10k_world_simulation(
-        stage0, stage1a, stage1b, n_sims=n_sims
+        stage0, stage1a, stage1b, n_sims=n_sims, seed_offset=seed_offset
     )
     assert_zero_roster_contamination(stage2, stage0, "stage2_receipt")
 
     stage3_4 = run_stage3_and_4_conserved_post_sim_projections(
-        stage0, stage2, sim_a, sim_b
+        stage0, stage2, sim_a, sim_b, seed_offset=seed_offset
     )
     assert_zero_roster_contamination(stage3_4, stage0, "stage3_4_receipt")
 
     try:
         stage5 = run_stage5_360_conjunction_gate(
-            stage0, stage1a, stage1b, stage2, stage3_4, sim_a, board_rel_path=board_rel_path
+            stage0, stage1a, stage1b, stage2, stage3_4, sim_a, board_rel_path=board_rel_path, seed_offset=seed_offset
         )
     finally:
         stage3_4.pop("_internal_empirical_vectors", None)
@@ -7568,6 +7637,17 @@ def execute_connected_game_workflow(
         stage0, stage1a, stage1b, stage2, stage3_4, stage5
     )
     assert_zero_roster_contamination(markdown_dossier, stage0, "markdown_dossier")
+
+    if not persist_outputs:
+        return {
+            "matchup": f"{away_u} @ {home_u}",
+            "week": week,
+            "n_sims": n_sims,
+            "seed_offset": seed_offset,
+            "stage2_jev_spine_and_10k_simulation": stage2,
+            "stage3_4_conserved_post_sim_projections": stage3_4,
+            "stage5_360_conjunction_gate": stage5,
+        }
 
     armed_gid = f"2026_{week:02d}_{away_u}_{home_u}"
     if kickoff_utc is None and week >= 10:
