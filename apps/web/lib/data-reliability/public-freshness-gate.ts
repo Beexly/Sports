@@ -8,8 +8,16 @@
  * `PUBLIC_PICKS_ENABLED` cannot expose a stale slate.
  *
  * Single source of truth for "is the public picks surface stale right now?":
- *   - Freshness threshold is `classifyRefreshFreshness` (the shared 240m SLA) —
+ *   - Freshness threshold is the shared 240m Refresh SLA (`refresh-sla.ts`) —
  *     this module adds NO new threshold and duplicates none of it.
+ *   - The verdict uses `classifyRefreshFreshnessQuietWindowAware`, so the
+ *     declared 02:30-06:30 CT Neon quiet window (when no refresh cron runs by
+ *     design) is not counted as staleness. Raw age is still what /api/health
+ *     displays; only the stale VERDICT is quiet-window aware, exactly as in
+ *     /api/health and traffic-heartbeat. Without this, a pipeline behaving as
+ *     designed would darken the public picks surface for ~72 minutes every
+ *     night once raw age crosses 240m around 05:48 CT, until the 07:00 CT
+ *     refresh lands.
  *   - "Latest successful ingestion" requires a run that actually inserted odds
  *     (status:"SUCCESS" AND oddsInserted > 0), ordered by completedAt desc.
  *     This is intentionally STRICTER than /api/health: an empty-but-200 Odds API
@@ -24,7 +32,7 @@
  */
 
 import { db } from "@sports/db";
-import { classifyRefreshFreshness } from "./refresh-sla";
+import { classifyRefreshFreshnessQuietWindowAware } from "./refresh-sla";
 import { resolveBoardSurface } from "@/lib/board/board-surface-policy";
 
 /**
@@ -94,7 +102,7 @@ export async function isMarketBoardOddsStale(now: Date = new Date()): Promise<bo
     select: { completedAt: true },
   });
   const lastSuccessAt = lastSuccessRun?.completedAt ?? null;
-  return classifyRefreshFreshness(lastSuccessAt, now).status === "stale";
+  return classifyRefreshFreshnessQuietWindowAware(lastSuccessAt, now).status === "stale";
 }
 
 /**
@@ -116,7 +124,7 @@ export async function isSignalBoardSlateStale(now: Date = new Date()): Promise<b
     select: { generatedAt: true },
   });
   const lastAt = lastPick?.generatedAt ?? null;
-  if (classifyRefreshFreshness(lastAt, now).status !== "stale") {
+  if (classifyRefreshFreshnessQuietWindowAware(lastAt, now).status !== "stale") {
     return false;
   }
 

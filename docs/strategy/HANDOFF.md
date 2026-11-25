@@ -3,6 +3,16 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-24/2026-11-25 (Hermes takeover cycle -- public picks-surface stale gate now honours the Neon quiet window)
+
+- **What changed**:
+  - `apps/web/lib/data-reliability/public-freshness-gate.ts`: `isMarketBoardOddsStale` and `isSignalBoardSlateStale` now classify with `classifyRefreshFreshnessQuietWindowAware(...).status` instead of raw `classifyRefreshFreshness(...).status`. This is the third and last raw-age consumer of the shared 240m Refresh SLA (after `/api/health` and traffic-heartbeat). Raw age is unchanged.
+  - `apps/web/__tests__/public-freshness-gate-quiet-window.test.ts`: 8 new tests pinning the designed nightly gap (raw 282m / 240m quiet overlap / effective 42m -> not stale), a genuine daytime outage from the same origin (effective 312m -> stale), a zero-overlap fresh run, never-succeeded -> stale, and the signal-board recent/upcoming/absent paths.
+  - Doc `docs/engine/research/2026-11-24/public-freshness-gate-quiet-window.md`.
+- **What was proven**: the gate no longer reads a designed quiet-window gap as staleness, while a real outage outside the window is still caught and never-succeeded is still stale. 53/53 consumer tests pass; eslint 0; trust-gate OK (4,895 files); em-dash-scan OK; mobile lint-rules 0; dossier-guard PASS; `tsc -p apps/web` unchanged at 92.
+- **What was NOT done**: the flag gating, the "latest odds-inserting SUCCESS" selection, every threshold and the fail-open contract are untouched; no gate, pick, board or ledger surface changed. `statking/king-standard.ts` `computeLiveFeeds` (public `/stats` number) still scores on raw age and is left for an owner decision.
+- **Next role must**: keep the quiet-window-aware classifier as the single freshness verdict everywhere; do not reintroduce a raw-age fairness verdict. The `statking` `computeLiveFeeds` raw-age score on `/stats` is the one remaining consumer.
+
 ## 2026-11-24 (Hermes takeover cycle -- traffic heartbeat now honours the Neon quiet window)
 
 - **What changed**:
