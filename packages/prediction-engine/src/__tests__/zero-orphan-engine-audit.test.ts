@@ -20,6 +20,7 @@ import {
   REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES,
   evaluateZeroOrphanExpectedMetricsOverlay,
 } from "../nfl/zero-orphan-expected-metrics-bridge.js";
+import { NODE_ONLY_MODULE_NAMESPACE_REGISTRY } from "../bridge/zero-orphan-node-only-module-registry.js";
 import { runMasterSituationalReasoningOverlay } from "../nfl/master-situational-reasoning-aggregator.js";
 import { validateFeatureAgainstMisleadingStats } from "../nfl/x-situational-80-rules.js";
 import {
@@ -52,15 +53,24 @@ describe("Zero-Orphan GSE Engine Audit & W1-W14 / F2-F3 Dossier Calculators", ()
       (f) => f.endsWith(".ts") && !f.endsWith(".test.ts")
     );
 
+    // The bridge registry is client-safe (pure modules only); the modules that
+    // import fs/path/crypto at module scope are registered separately in
+    // ../bridge/zero-orphan-node-only-module-registry.ts. Together they must
+    // still cover every recovered module.
+    const fullRegistry: Record<string, Record<string, unknown>> = {
+      ...MODULE_NAMESPACE_REGISTRY,
+      ...NODE_ONLY_MODULE_NAMESPACE_REGISTRY,
+    };
+
     for (const file of emFiles) {
       const id = `expected-metrics/${file}`;
       expect(REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES).toContain(id);
-      expect(MODULE_NAMESPACE_REGISTRY[id]).toBeDefined();
+      expect(fullRegistry[id]).toBeDefined();
     }
     for (const file of nflFiles) {
       const id = `nfl/${file}`;
       expect(REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES).toContain(id);
-      expect(MODULE_NAMESPACE_REGISTRY[id]).toBeDefined();
+      expect(fullRegistry[id]).toBeDefined();
     }
   });
 

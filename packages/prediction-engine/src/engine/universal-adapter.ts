@@ -9,7 +9,7 @@
  * No `any`. Strict TS. No fake data. No silent imputation.
  */
 
-import { createHash } from "crypto";
+import { createHash } from "node:crypto";
 
 // ── Observation shape (the engine contract) ─────────────────────────────────
 

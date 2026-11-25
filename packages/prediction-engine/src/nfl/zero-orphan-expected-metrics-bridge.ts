@@ -79,7 +79,6 @@ import * as ns_em_cpae_surface from "../expected-metrics/cpae-surface.js";
 import * as ns_em_defensive_fantasy_points_allowed from "../expected-metrics/defensive-fantasy-points-allowed.js";
 import * as ns_em_defensive_field_zone_split from "../expected-metrics/defensive-field-zone-split.js";
 import * as ns_em_defensive_success_allowed from "../expected-metrics/defensive-success-allowed.js";
-import * as ns_em_defensive_target_share from "../expected-metrics/defensive-target-share.js";
 import * as ns_em_directional_qb_epa from "../expected-metrics/directional-qb-epa.js";
 import * as ns_em_down_conversion from "../expected-metrics/down-conversion.js";
 import * as ns_em_drive_failure_rate from "../expected-metrics/drive-failure-rate.js";
@@ -154,7 +153,6 @@ import * as ns_nfl_foundry_corpus_situational_priors from "./foundry-corpus-situ
 import * as ns_nfl_fourth_down_aggression from "./fourth-down-aggression.js";
 import * as ns_nfl_fourth_down_grader from "./fourth-down-grader.js";
 import * as ns_nfl_generalized_poisson from "./generalized-poisson.js";
-import * as ns_nfl_gse_belichick_omni_causal_world_model from "./gse_belichick_omni_causal_world_model.js";
 import * as ns_nfl_ig_consolidated_conformal_and_kats_signals from "./ig-consolidated-conformal-and-kats-signals.js";
 import * as ns_nfl_key_number_mass from "./key-number-mass.js";
 import * as ns_nfl_killed_claims from "./killed-claims.js";
@@ -163,7 +161,6 @@ import * as ns_nfl_leverage_surplus from "./leverage-surplus.js";
 import * as ns_nfl_live_corpus_playbook_and_4book_intelligence from "./live-corpus-playbook-and-4book-intelligence.js";
 import * as ns_nfl_luck_neutralized_epa from "./luck-neutralized-epa.js";
 import * as ns_nfl_margin_mixture_model from "./margin-mixture-model.js";
-import * as ns_nfl_master_situational_reasoning_aggregator from "./master-situational-reasoning-aggregator.js";
 import * as ns_nfl_mega_sweep_2026_11_06_reasoning_engine from "./mega-sweep-2026-11-06-reasoning-engine.js";
 import * as ns_nfl_metric_birth_certificate from "./metric-birth-certificate.js";
 import * as ns_nfl_metric_core from "./metric-core.js";
@@ -181,25 +178,19 @@ import * as ns_nfl_osf_receiving_xfp_and_spatial_surfaces from "./osf-receiving-
 import * as ns_nfl_osf_special_teams_ep_wp_and_cv from "./osf-special-teams-ep-wp-and-cv.js";
 import * as ns_nfl_osf_team_ability_hfa_and_ewma from "./osf-team-ability-hfa-and-ewma.js";
 import * as ns_nfl_parsimonious_season from "./parsimonious-season.js";
-import * as ns_nfl_preflight_roster_gate from "./preflight-roster-gate.js";
 import * as ns_nfl_pressure_timing from "./pressure-timing.js";
 import * as ns_nfl_progress_target from "./progress-target.js";
-import * as ns_nfl_public_boards from "./public-boards.js";
 import * as ns_nfl_published_cells_shrinkage from "./published-cells-shrinkage.js";
 import * as ns_nfl_qb_burden from "./qb-burden.js";
 import * as ns_nfl_receiver_difficulty from "./receiver-difficulty.js";
 import * as ns_nfl_role_isomorphism_realloc from "./role-isomorphism-realloc.js";
 import * as ns_nfl_role_volatility from "./role-volatility.js";
-import * as ns_nfl_route_shell from "./route-shell.js";
 import * as ns_nfl_rush_environment from "./rush-environment.js";
 import * as ns_nfl_safety_explosive from "./safety-explosive.js";
 import * as ns_nfl_sgp_copula from "./sgp-copula.js";
-import * as ns_nfl_site_rebuild from "./site-rebuild.js";
 import * as ns_nfl_situational_adjustments from "./situational-adjustments.js";
 import * as ns_nfl_situational_constants from "./situational-constants.js";
-import * as ns_nfl_situational_reality from "./situational-reality.js";
 import * as ns_nfl_skellam_margin from "./skellam-margin.js";
-import * as ns_nfl_snap_state from "./snap-state.js";
 import * as ns_nfl_stadium_coordinates_c33 from "./stadium-coordinates-c33.js";
 import * as ns_nfl_tackle_probability from "./tackle-probability.js";
 import * as ns_nfl_teb_avalanche_braid_overlay from "./teb-avalanche-braid-overlay.js";
@@ -210,7 +201,6 @@ import * as ns_nfl_universal_handoff_warehouse_priors from "./universal-handoff-
 import * as ns_nfl_verify_nfl_injury_evidence from "./verify-nfl-injury-evidence.js";
 import * as ns_nfl_wave13_sheaf_navier_stokes_phase_transition from "./wave13-sheaf-navier-stokes-phase-transition.js";
 import * as ns_nfl_weather_edge from "./weather-edge.js";
-import * as ns_nfl_week7_live from "./week7-live.js";
 import * as ns_nfl_whitefield_and_trench_isolation_metrics from "./whitefield-and-trench-isolation-metrics.js";
 import * as ns_nfl_x_consolidated_sweep_signals from "./x-consolidated-sweep-signals.js";
 import * as ns_nfl_x_situational_80_rules from "./x-situational-80-rules.js";
@@ -366,6 +356,17 @@ export const REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES: readonly string[] = [
   "nfl/zero-orphan-expected-metrics-bridge.ts",
 ] as const;
 
+/**
+ * Namespace-holding map, pure modules only.
+ *
+ * The ten modules that read `fs`/`path`/`crypto` at import time live in
+ * ../bridge/zero-orphan-node-only-module-registry.ts instead. Importing them
+ * here put `fs` into every client bundle that reaches the
+ * `@sports/prediction-engine` barrel, and webpack failed the production build
+ * with `Module not found: Can't resolve 'fs'` -- which is exactly how every
+ * Vercel production build on 2026-11-25 failed. Server callers and the
+ * zero-orphan audit test merge both maps with `fullModuleNamespaceRegistry()`.
+ */
 export const MODULE_NAMESPACE_REGISTRY: Readonly<Record<string, Record<string, unknown>>> = {
   "expected-metrics/adjusted-scramble-epa.ts": ns_em_adjusted_scramble_epa,
   "expected-metrics/any-a.ts": ns_em_any_a,
@@ -377,7 +378,6 @@ export const MODULE_NAMESPACE_REGISTRY: Readonly<Record<string, Record<string, u
   "expected-metrics/defensive-fantasy-points-allowed.ts": ns_em_defensive_fantasy_points_allowed,
   "expected-metrics/defensive-field-zone-split.ts": ns_em_defensive_field_zone_split,
   "expected-metrics/defensive-success-allowed.ts": ns_em_defensive_success_allowed,
-  "expected-metrics/defensive-target-share.ts": ns_em_defensive_target_share,
   "expected-metrics/directional-qb-epa.ts": ns_em_directional_qb_epa,
   "expected-metrics/down-conversion.ts": ns_em_down_conversion,
   "expected-metrics/drive-failure-rate.ts": ns_em_drive_failure_rate,
@@ -452,7 +452,6 @@ export const MODULE_NAMESPACE_REGISTRY: Readonly<Record<string, Record<string, u
   "nfl/fourth-down-aggression.ts": ns_nfl_fourth_down_aggression,
   "nfl/fourth-down-grader.ts": ns_nfl_fourth_down_grader,
   "nfl/generalized-poisson.ts": ns_nfl_generalized_poisson,
-  "nfl/gse_belichick_omni_causal_world_model.ts": ns_nfl_gse_belichick_omni_causal_world_model,
   "nfl/ig-consolidated-conformal-and-kats-signals.ts": ns_nfl_ig_consolidated_conformal_and_kats_signals,
   "nfl/key-number-mass.ts": ns_nfl_key_number_mass,
   "nfl/killed-claims.ts": ns_nfl_killed_claims,
@@ -461,7 +460,6 @@ export const MODULE_NAMESPACE_REGISTRY: Readonly<Record<string, Record<string, u
   "nfl/live-corpus-playbook-and-4book-intelligence.ts": ns_nfl_live_corpus_playbook_and_4book_intelligence,
   "nfl/luck-neutralized-epa.ts": ns_nfl_luck_neutralized_epa,
   "nfl/margin-mixture-model.ts": ns_nfl_margin_mixture_model,
-  "nfl/master-situational-reasoning-aggregator.ts": ns_nfl_master_situational_reasoning_aggregator,
   "nfl/mega-sweep-2026-11-06-reasoning-engine.ts": ns_nfl_mega_sweep_2026_11_06_reasoning_engine,
   "nfl/metric-birth-certificate.ts": ns_nfl_metric_birth_certificate,
   "nfl/metric-core.ts": ns_nfl_metric_core,
@@ -479,25 +477,19 @@ export const MODULE_NAMESPACE_REGISTRY: Readonly<Record<string, Record<string, u
   "nfl/osf-special-teams-ep-wp-and-cv.ts": ns_nfl_osf_special_teams_ep_wp_and_cv,
   "nfl/osf-team-ability-hfa-and-ewma.ts": ns_nfl_osf_team_ability_hfa_and_ewma,
   "nfl/parsimonious-season.ts": ns_nfl_parsimonious_season,
-  "nfl/preflight-roster-gate.ts": ns_nfl_preflight_roster_gate,
   "nfl/pressure-timing.ts": ns_nfl_pressure_timing,
   "nfl/progress-target.ts": ns_nfl_progress_target,
-  "nfl/public-boards.ts": ns_nfl_public_boards,
   "nfl/published-cells-shrinkage.ts": ns_nfl_published_cells_shrinkage,
   "nfl/qb-burden.ts": ns_nfl_qb_burden,
   "nfl/receiver-difficulty.ts": ns_nfl_receiver_difficulty,
   "nfl/role-isomorphism-realloc.ts": ns_nfl_role_isomorphism_realloc,
   "nfl/role-volatility.ts": ns_nfl_role_volatility,
-  "nfl/route-shell.ts": ns_nfl_route_shell,
   "nfl/rush-environment.ts": ns_nfl_rush_environment,
   "nfl/safety-explosive.ts": ns_nfl_safety_explosive,
   "nfl/sgp-copula.ts": ns_nfl_sgp_copula,
-  "nfl/site-rebuild.ts": ns_nfl_site_rebuild,
   "nfl/situational-adjustments.ts": ns_nfl_situational_adjustments,
   "nfl/situational-constants.ts": ns_nfl_situational_constants,
-  "nfl/situational-reality.ts": ns_nfl_situational_reality,
   "nfl/skellam-margin.ts": ns_nfl_skellam_margin,
-  "nfl/snap-state.ts": ns_nfl_snap_state,
   "nfl/stadium-coordinates-c33.ts": ns_nfl_stadium_coordinates_c33,
   "nfl/tackle-probability.ts": ns_nfl_tackle_probability,
   "nfl/teb-avalanche-braid-overlay.ts": ns_nfl_teb_avalanche_braid_overlay,
@@ -508,7 +500,6 @@ export const MODULE_NAMESPACE_REGISTRY: Readonly<Record<string, Record<string, u
   "nfl/verify-nfl-injury-evidence.ts": ns_nfl_verify_nfl_injury_evidence,
   "nfl/wave13-sheaf-navier-stokes-phase-transition.ts": ns_nfl_wave13_sheaf_navier_stokes_phase_transition,
   "nfl/weather-edge.ts": ns_nfl_weather_edge,
-  "nfl/week7-live.ts": ns_nfl_week7_live,
   "nfl/whitefield-and-trench-isolation-metrics.ts": ns_nfl_whitefield_and_trench_isolation_metrics,
   "nfl/x-consolidated-sweep-signals.ts": ns_nfl_x_consolidated_sweep_signals,
   "nfl/x-situational-80-rules.ts": ns_nfl_x_situational_80_rules,

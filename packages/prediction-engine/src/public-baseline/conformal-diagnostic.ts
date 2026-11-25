@@ -14,7 +14,7 @@
  *   Injury adjustments redistribute strictly under sealed numbers with zero mid-week re-estimation.
  */
 
-import { createHash } from 'crypto';
+import { createHash } from 'node:crypto';
 
 export type SealedEpaDropoffTable = Readonly<Record<string, number>>;
 
