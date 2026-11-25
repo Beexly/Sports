@@ -1127,3 +1127,29 @@ boards (W2, W4), Timo Week 12 playoff leverage (W9),
 MeMo (F10). Motif spot-verified: 82 lines, 16 keys in
 canonical order, 0 em/en dashes, headline items present.
 Running corpus total: 14,438 records.
+
+## Delta: 2026-11-25 IG AM (Instagram For You sweep, morning run)
+File: delta-2026-11-25-ig-am.jsonl (39,114 bytes, 43 records).
+127 feed positions (99 organic + 28 ads), 45 distinct codes,
+43 NEW after dedupe; 0 duplicates skipped at conversion (all
+43 shortcodes checked against 14,403 existing item keys).
+20 dossiered + 23 inventoried-only, all ID-keyed. Thin run:
+2 TEST, 41 CONTEXT-ONLY. Strongest: Higgsfield MCP +
+Claude /short-drama (@marc.kaz, TEST; Higgsfield's own MCP
+launch, poster is a campaign recreator; 3-day trial terms
+and MCP limits clarified at source) and OmniGet open-source
+downloader with local MCP server (@gittrend.io, TEST;
+canonical upstream tonhowtf/omniget identified via mirrors,
+direct repo fetch failed in the source run so figures are
+mirror-verified). Named loss in the report: 52 pass-1
+organic positions scrolled without shortcodes captured
+(NOCODE, unrecoverable); the selected 43 were recovered on
+the second pass with codes. Ad recorded not claimed:
+ManyChat 30-day free trial. Corpus true-unique note: the
+running total below follows the MANIFEST convention; the
+Nov 24 reconciliation fixed true unique at 14,437 against
+the 14,438 MANIFEST figure (one @IGN double-landing), so
+true unique after this delta is 14,480. Motif
+spot-verified: 43 lines, 16 keys in canonical order, 0
+em/en dashes, headline items present. Running corpus
+total: 14,481 records.
