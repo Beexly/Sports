@@ -1089,3 +1089,41 @@ Dobbins suspension, Panettiere estate figures, Huang
 "record" claim). Motif spot-verified: 70 lines, 16 keys in
 canonical order, 0 em/en dashes, headline item present.
 Running corpus total: 14,356 records.
+## 2026-11-24 X For You PM delta
+
+File: delta-2026-11-24-x-pm.jsonl (109,004 bytes, 82 records)
+Source report: 2026-11-24-PM.md (X For You discovery sweep,
+evening run). Feed 102 rows (0 Promoted in timeline; 4
+trading-bot posts skipped unopened plus 5 trading-related
+posts not opened, per the standing exclusion), watchlist
+116 posts (71 NEW + 45 SEEN). 28 dossier records + 54
+inventoried-only, all 82 ID-keyed, 0 slug-keyed, 0
+duplicates skipped (verified by exact status-ID match
+against the full local corpus, all lanes, before writing).
+Verdicts as printed: TEST 15, LEARN-ONLY 7, WATCH 4,
+ADOPT 1, CONTEXT-ONLY 1, INVENTORIED 54. MeMo note: this
+run's MeMo post (@simplifyinAI, 2125167807792918651)
+carries a different status ID from the 2026-11-23 X AM
+record (@thesupermannx, 2124755826967740620), so it is a
+new record, not a duplicate; its record carries the
+NUS-led provenance correction. No count discrepancies:
+the report's count proof (21 dossiers covering 28 posts,
+54 inventoried-only with IDs) matches the records written
+exactly. Named losses carried from the report: about 90
+feed rows inventoried by author and paraphrased payload
+but without status IDs (browser route limitation;
+payloads preserved in the run's feed-inventory.md); chart
+values unreadable via x_search in W1 (QB EPA by quarter,
+sacks ledger), W5 (Statyx corner/safety/TE boards), and
+W9 (Timo Week 12 leverage boards), dossiered at method
+level with no values claimed. Health items stayed
+news-only in the report and were not recorded (Josh
+Jacobs questionable, finger; Kenneth Walker return
+timeline UNVERIFIED; Week 12 storm flags). Strongest:
+Rams dime dossier completed from two sides (F7
+@benlinsey_ dime share 43.5% plus W7 @The_Coach_A Shula
+mechanism), SumerSports time-to-pressure and tackler
+boards (W2, W4), Timo Week 12 playoff leverage (W9),
+MeMo (F10). Motif spot-verified: 82 lines, 16 keys in
+canonical order, 0 em/en dashes, headline items present.
+Running corpus total: 14,438 records.
