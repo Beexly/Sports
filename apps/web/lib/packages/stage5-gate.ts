@@ -11,7 +11,10 @@
  *
  * FAIL CLOSED: zero synthetic placeholder plays are ever injected here.
  * Reads real Neon DB rows plus an optional sealed Sniper-5 disk artifact
- * (data/published/active_sniper_card.json) when non-stale and verified.
+ * (data/published/active_sniper_card.json) when that card declares
+ * status === "ACTIVE" and unlocked === true. Every counted row carries its
+ * provenance (`database` or `sealed_member_card`) so no public surface has to
+ * guess where the count came from.
  */
 
 import fs from "node:fs";
@@ -21,6 +24,9 @@ import { db, isStubMode } from "@sports/db";
 /** Must stay in sync with publication-gate.ts in packages/ingestion-pipeline. */
 export const FIVE_STAGE_RECEIPT_SCHEMA_VERSION = "2026-11-13-v1";
 
+/** Provenance of a candidate row, so the count can be described honestly. */
+export type Stage5PlaySource = "database" | "sealed_member_card";
+
 /** Minimal pick shape the predicate needs (injectable for tests). */
 export interface Stage5CandidateRow {
   readonly id?: string;
@@ -28,10 +34,18 @@ export interface Stage5CandidateRow {
   readonly result: string;
   readonly factorBreakdown: unknown;
   readonly gameCommenceTime: Date | string | null;
+  /** Where the row came from. Rows without a tag are treated as database rows. */
+  readonly source?: Stage5PlaySource;
 }
 
 export interface Stage5GateStatus {
   readonly officialPlayCount: number;
+  /** How many counted plays came from the live database. */
+  readonly databaseOfficialPlayCount: number;
+  /** How many counted plays came from the sealed member card on disk. */
+  readonly sealedMemberCardOfficialPlayCount: number;
+  /** "none" when nothing cleared; otherwise the single origin or "mixed". */
+  readonly source: Stage5PlaySource | "mixed" | "none";
   readonly checkoutEnabled: boolean;
   readonly reason: string;
   readonly evaluatedAt: string;
@@ -86,7 +100,61 @@ export function countOfficialStage5Plays(
   return count;
 }
 
-/** Read sealed Sniper-5 published card on disk if present and un-expired. */
+/** Pure count split by provenance; untagged rows count as database rows. */
+export function countOfficialStage5PlaysBySource(
+  rows: readonly Stage5CandidateRow[],
+  now: Date = new Date(),
+): { database: number; sealedMemberCard: number } {
+  let database = 0;
+  let sealedMemberCard = 0;
+  for (const row of rows) {
+    if (!isOfficialStage5Play(row, now)) continue;
+    if (row.source === "sealed_member_card") sealedMemberCard += 1;
+    else database += 1;
+  }
+  return { database, sealedMemberCard };
+}
+
+/**
+ * Parse a sealed Sniper-5 card document into gate rows.
+ *
+ * FAIL CLOSED: a card that does not declare `status: "ACTIVE"` AND
+ * `unlocked: true` yields zero rows, so a kill-switched or locked card can
+ * never open checkout. Malformed plays are skipped, never guessed.
+ */
+export function parseSealedSniperCard(doc: unknown): Stage5CandidateRow[] {
+  if (doc === null || typeof doc !== "object" || Array.isArray(doc)) return [];
+  const card = doc as { status?: unknown; unlocked?: unknown; plays?: unknown };
+  if (card.status !== "ACTIVE") return [];
+  if (card.unlocked !== true) return [];
+  if (!Array.isArray(card.plays)) return [];
+
+  const rows: Stage5CandidateRow[] = [];
+  for (const play of card.plays) {
+    if (play === null || typeof play !== "object" || Array.isArray(play)) continue;
+    const p = play as {
+      id?: unknown;
+      market?: unknown;
+      isPublished?: unknown;
+      result?: unknown;
+      commenceTime?: unknown;
+      fiveStageReceipt?: unknown;
+    };
+    if (typeof p.id !== "string" || p.id.length === 0) continue;
+    if (typeof p.commenceTime !== "string" || p.commenceTime.length === 0) continue;
+    rows.push({
+      id: p.id,
+      isPublished: p.isPublished === true,
+      result: typeof p.result === "string" ? p.result : "PENDING",
+      factorBreakdown: p.fiveStageReceipt ? { fiveStageReceipt: p.fiveStageReceipt } : null,
+      gameCommenceTime: p.commenceTime,
+      source: "sealed_member_card",
+    });
+  }
+  return rows;
+}
+
+/** Read sealed Sniper-5 published card on disk if present and active. */
 function loadSealedSniperArtifactRows(): Stage5CandidateRow[] {
   const candidates = [
     path.resolve(process.cwd(), "data", "published", "active_sniper_card.json"),
@@ -95,23 +163,8 @@ function loadSealedSniperArtifactRows(): Stage5CandidateRow[] {
   for (const filePath of candidates) {
     try {
       if (!fs.existsSync(filePath)) continue;
-      const parsed = JSON.parse(fs.readFileSync(filePath, "utf-8")) as {
-        plays?: Array<{
-          id?: string;
-          isPublished?: boolean;
-          result?: string;
-          commenceTime?: string | null;
-          fiveStageReceipt?: Record<string, unknown> | null;
-        }>;
-      };
-      if (!Array.isArray(parsed.plays)) return [];
-      return parsed.plays.map((p) => ({
-        id: p.id,
-        isPublished: p.isPublished === true,
-        result: typeof p.result === "string" ? p.result : "PENDING",
-        factorBreakdown: p.fiveStageReceipt ? { fiveStageReceipt: p.fiveStageReceipt } : null,
-        gameCommenceTime: p.commenceTime ?? null,
-      }));
+      const parsed: unknown = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+      return parseSealedSniperCard(parsed);
     } catch {
       return [];
     }
@@ -151,6 +204,7 @@ export const prismaStage5PickSource: Stage5PickSource = async (now) => {
       result: r.result,
       factorBreakdown: r.factorBreakdown,
       gameCommenceTime: r.game?.commenceTime ?? null,
+      source: "database" as const,
     }));
   } catch {
     // Allow sealed Sniper-5 artifact plays to surface even if DB is transiently sleeping
@@ -170,17 +224,32 @@ export async function getStage5GateStatus(
   const evaluatedAt = now.toISOString();
   try {
     const rows = await source(now);
-    const officialPlayCount = countOfficialStage5Plays(rows, now);
+    const counts = countOfficialStage5PlaysBySource(rows, now);
+    const officialPlayCount = counts.database + counts.sealedMemberCard;
     if (officialPlayCount >= 1) {
+      const sourceLabel: Stage5GateStatus["source"] =
+        counts.database > 0 && counts.sealedMemberCard > 0
+          ? "mixed"
+          : counts.sealedMemberCard > 0
+            ? "sealed_member_card"
+            : "database";
       return {
         officialPlayCount,
+        databaseOfficialPlayCount: counts.database,
+        sealedMemberCardOfficialPlayCount: counts.sealedMemberCard,
+        source: sourceLabel,
         checkoutEnabled: true,
-        reason: `${officialPlayCount} official ${officialPlayCount === 1 ? "play has" : "plays have"} cleared the five-stage check for an upcoming slate.`,
+        reason: `${officialPlayCount} official ${
+          officialPlayCount === 1 ? "play has" : "plays have"
+        } cleared the five-stage check for an upcoming slate (${counts.database} from the live database, ${counts.sealedMemberCard} from the sealed member card).`,
         evaluatedAt,
       };
     }
     return {
       officialPlayCount: 0,
+      databaseOfficialPlayCount: 0,
+      sealedMemberCardOfficialPlayCount: 0,
+      source: "none",
       checkoutEnabled: false,
       reason:
         "No official single-slate play cleared the five-stage Sniper gate yet. Passing preserves bankroll; live multi-sport +EV Scanner & Pro Membership remain active.",
@@ -189,6 +258,9 @@ export async function getStage5GateStatus(
   } catch {
     return {
       officialPlayCount: 0,
+      databaseOfficialPlayCount: 0,
+      sealedMemberCardOfficialPlayCount: 0,
+      source: "none",
       checkoutEnabled: false,
       reason:
         "We could not verify the five-stage check right now, so single-slate pack checkout is closed as a precaution.",

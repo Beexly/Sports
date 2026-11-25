@@ -105,7 +105,9 @@ export default async function PicksPage(): Promise<JSX.Element> {
             </div>
             <p className="mt-2 text-xs leading-relaxed text-ion-2">
               {gateStatus.checkoutEnabled
-                ? `Live database Stage-5 gate reports ${gateStatus.officialPlayCount} pending published play(s).`
+                ? `Stage-5 gate: ${gateStatus.officialPlayCount} official ${
+                    gateStatus.officialPlayCount === 1 ? "play" : "plays"
+                  } cleared for the member slate (${gateStatus.databaseOfficialPlayCount} live-database, ${gateStatus.sealedMemberCardOfficialPlayCount} sealed-card).`
                 : gateStatus.reason}
             </p>
           </div>

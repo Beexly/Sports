@@ -15,6 +15,8 @@ import {
   FIVE_STAGE_RECEIPT_SCHEMA_VERSION,
   isOfficialStage5Play,
   countOfficialStage5Plays,
+  countOfficialStage5PlaysBySource,
+  parseSealedSniperCard,
   getStage5GateStatus,
   extractFiveStageReceipt,
   type Stage5CandidateRow,
@@ -160,4 +162,90 @@ describe("getStage5GateStatus — fail-closed orchestration", () => {
     expect(status.officialPlayCount).toBe(0);
     expect(status.checkoutEnabled).toBe(false);
   });
+
+  it("labels a sealed-card-only count as sealed provenance, never as live database", async () => {
+    const status = await getStage5GateStatus(
+      async () => [row({ id: "sealed-1", source: "sealed_member_card" })],
+      NOW,
+    );
+    expect(status.officialPlayCount).toBe(1);
+    expect(status.databaseOfficialPlayCount).toBe(0);
+    expect(status.sealedMemberCardOfficialPlayCount).toBe(1);
+    expect(status.source).toBe("sealed_member_card");
+    expect(status.reason).toContain("0 from the live database");
+    expect(status.reason).toContain("1 from the sealed member card");
+  });
+
+  it("reports a mixed count as mixed with both parts", async () => {
+    const status = await getStage5GateStatus(
+      async () => [row({ id: "db-1" }), row({ id: "sealed-1", source: "sealed_member_card" })],
+      NOW,
+    );
+    expect(status.officialPlayCount).toBe(2);
+    expect(status.databaseOfficialPlayCount).toBe(1);
+    expect(status.sealedMemberCardOfficialPlayCount).toBe(1);
+    expect(status.source).toBe("mixed");
+  });
+
+  it("keeps the database label for untagged injected rows", async () => {
+    const status = await getStage5GateStatus(async () => [row()], NOW);
+    expect(status.databaseOfficialPlayCount).toBe(1);
+    expect(status.sealedMemberCardOfficialPlayCount).toBe(0);
+    expect(status.source).toBe("database");
+  });
 });
+
+describe("countOfficialStage5PlaysBySource", () => {
+  it("splits passing rows by provenance and ignores failing rows", () => {
+    const counts = countOfficialStage5PlaysBySource(
+      [
+        row({ id: "db-1" }),
+        row({ id: "sealed-1", source: "sealed_member_card" }),
+        row({ id: "sealed-settled", source: "sealed_member_card", result: "WIN" }),
+        row({ id: "db-past", gameCommenceTime: PAST }),
+      ],
+      NOW,
+    );
+    expect(counts).toEqual({ database: 1, sealedMemberCard: 1 });
+  });
+});
+
+describe("parseSealedSniperCard - sealed artifact fail-closed parse", () => {
+  const activeCard = (plays: unknown) => ({ status: "ACTIVE", unlocked: true, plays });
+
+  it("refuses a locked card, a non-ACTIVE card, and malformed documents", () => {
+    expect(parseSealedSniperCard({ status: "ACTIVE", unlocked: false, plays: [playDoc()] })).toEqual([]);
+    expect(parseSealedSniperCard({ status: "LOCKED", unlocked: true, plays: [playDoc()] })).toEqual([]);
+    expect(parseSealedSniperCard(null)).toEqual([]);
+    expect(parseSealedSniperCard("not-a-card")).toEqual([]);
+    expect(parseSealedSniperCard({ status: "ACTIVE", unlocked: true, plays: "nope" })).toEqual([]);
+  });
+
+  it("tags accepted plays as sealed_member_card and drops malformed plays", () => {
+    const rows = parseSealedSniperCard(
+      activeCard([playDoc(), { id: "" }, { id: "no-kickoff" }, null, "junk"]),
+    );
+    expect(rows).toHaveLength(1);
+    expect(rows[0]?.source).toBe("sealed_member_card");
+    expect(rows[0]?.id).toBe("sealed_ok");
+    expect(isOfficialStage5Play(rows[0]!, NOW)).toBe(true);
+  });
+
+  it("still enforces the receipt contract on sealed plays", () => {
+    const rows = parseSealedSniperCard(activeCard([playDoc({ fiveStageReceipt: null })]));
+    expect(rows).toHaveLength(1);
+    expect(isOfficialStage5Play(rows[0]!, NOW)).toBe(false);
+  });
+});
+
+function playDoc(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    id: "sealed_ok",
+    market: "SPREAD",
+    isPublished: true,
+    result: "PENDING",
+    commenceTime: FUTURE.toISOString(),
+    fiveStageReceipt: validReceipt(),
+    ...overrides,
+  };
+}

@@ -80,7 +80,7 @@ export default async function PackagesPage(): Promise<JSX.Element> {
             data-testid="stage5-gate-band"
             role="status"
             aria-live="polite"
-            aria-label={`Stage-5 publication gate status: ${gate.checkoutEnabled ? "open" : "closed"}. ${gate.officialPlayCount} official ${gate.officialPlayCount === 1 ? "play" : "plays"} published.`}
+            aria-label={`Stage-5 publication gate status: ${gate.checkoutEnabled ? "open" : "closed"}. ${gate.officialPlayCount} official ${gate.officialPlayCount === 1 ? "play" : "plays"} cleared the five-stage check.`}
             className={`mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border px-4 py-3.5 ${
               gate.checkoutEnabled ? "border-mineral-hi bg-eclipse" : "border-plasma/60 bg-eclipse"
             }`}
@@ -95,7 +95,7 @@ export default async function PackagesPage(): Promise<JSX.Element> {
               </span>
             </span>
             <span className="font-numerals text-[11px] uppercase tracking-[0.18em] tabular-nums text-ion-2">
-              {gate.officialPlayCount} official {gate.officialPlayCount === 1 ? "play" : "plays"} published
+              {gate.officialPlayCount} official {gate.officialPlayCount === 1 ? "play" : "plays"} cleared
             </span>
             <span className="w-full text-sm leading-6 text-ion-1 sm:w-auto sm:flex-1">
               {gate.reason}{" "}
