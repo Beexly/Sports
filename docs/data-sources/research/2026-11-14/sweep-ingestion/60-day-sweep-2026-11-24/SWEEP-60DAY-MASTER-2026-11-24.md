@@ -20,7 +20,9 @@ The four lane files carry the full enumeration (every corpus record, every repor
 | Books and PDFs: library | 218 library PDF files, 204 unique by sha256, 190 in scope to deep-read. 68 library books deep-read and verified at 1,042,957 lines. 122 in-scope books not yet deep-read. Books-38 set: 38 of 38 read complete, 89,610 lines. |
 | Books and PDFs: arXiv program | 1,511 deep dossier files (count verified by find). Ledger tracker (750 set): 1,251 records = 1,203 ADAPT + 48 ADOPT + 0 REJECT. Full ledger tracker: 607 records = 342 ADAPT + 23 ADOPT + 145 REJECT + 97 with no verdict field. |
 | Books and PDFs: foundry and OCR | Foundry Tier-B: 222 artifact files = 201 content artifacts + 21 refusal artifacts; 6,991 primitives total. 603 OCR papers: 494 clean, 99 mixed, 10 damaged; 11,781 pages. |
-| GitHub | 469 distinct repos (owner/repo, strictly deduped): 370 corpus-surfaced, 99 standalone dossiers, clones, or installed tools, 21 Garrett's own Beexly repos. Overlaps: 4 repos are both corpus-surfaced and standalone-dossiered; 17 own repos also carry a standalone per-repo dossier. The 6 named Beexly repos (Sports, agent-bus, gse-gsi, galaxy-math-core, gsi-research, espn-groupme-bot) were verified private via the GitHub API at lane build time. |
+| GitHub | 553 distinct repos (owner/repo, strictly deduped). Corrected total: see the Completeness Addendum at the end of this document. The count as originally compiled was 469, broken down as follows: 370 corpus-surfaced, 99 standalone dossiers, clones, or installed tools, 21 Garrett's own Beexly repos. Overlaps: 4 repos are both corpus-surfaced and standalone-dossiered; 17 own repos also carry a standalone per-repo dossier. The 6 named Beexly repos (Sports, agent-bus, gse-gsi, galaxy-math-core, gsi-research, espn-groupme-bot) were verified private via the GitHub API at lane build time. |
+| Books and PDFs: post-audit supplement collections | 891 additional PDF files inventoried across the collections the completeness hunt found (see the Completeness Addendum): research-library 420 (whole tree), eng-mine 361, research-pdfs-2026-10-30 50, research-deep-wave2-2026-10-30 31, dfs-training-data-hunt 16, dk-dfs-library 9, user/files 4. |
+| Books and papers: corpus-intelligence briefing program (post-audit) | 3,053 unique briefed documents (briefing program of 2026-10-02), inventoried in supplement-books-pdfs.md (see the Completeness Addendum). |
 
 ### Reconciliation note (the one-record difference)
 
@@ -68,6 +70,13 @@ The four lane files below carry the full enumeration behind this master document
 | ~/workspace/sweep-60day-2026-11-24/lane-instagram.md | 354,313 | Headline counts and per-file corpus line counts; the full enumerated index of all 3,815 unique IG corpus records grouped by run_date; the 68 sweep reports with per-report positions, new, dossiered, inventoried, and ads figures; the seen index breakdown (3,292 URL entries by date); the other IG-derived collections; the lane's NOT COVERED audit (15 items). |
 | ~/workspace/sweep-60day-2026-11-24/lane-books-pdfs.md | 30,956 | Verified headline counts; the 68 deep-read library books with lines covered, named; the books-38 set, all 38 items named; the extraction masters with per-lane input row counts; the arXiv program counts and tracker breakdowns; the foundry artifact census and all 21 refusal records named; the 603 closeout census, damaged papers, and correctness sample; the 5 stray PDFs; the lane's NOT COVERED audit. |
 | ~/workspace/sweep-60day-2026-11-24/lane-github.md | 74,397 | Header counts; the full enumerated list of all 469 distinct repos (owner/repo, source, first date surfaced, verdict or status, one-line description from the record); the lane's NOT COVERED audit; the verification detail for Garrett's own Beexly repos. |
+| ~/workspace/sweep-60day-2026-11-24/supplement-books-pdfs.md | 63,389 | Supplement A: the books and papers collections the lanes missed (M1, M3, M4, M5, M6, M13, M14, the M15 library, M16, M20) with full enumerations, the supplement PDF total, and corrections to the completeness audit's own figures. |
+| ~/workspace/sweep-60day-2026-11-24/supplement-github.md | 18,826 | GitHub lane supplement: the missed repo sources (M7 batch review, M18 launches batches, M17 and M15 clones, the M3 repo catalog) with each repo's status against the 469, and the union count behind the corrected total. |
+| ~/workspace/sweep-60day-2026-11-24/supplement-x-ig-raw.md | 24,887 | Supplement C: the missed raw X and Instagram collections (M2, M8, M9, M10, M11, M12, M19, M21) with verified counts and each collection's relationship to the covered corpus. |
+| ~/workspace/sweep-60day-2026-11-24/audit-recount.md | 8,787 | The independent recount: 25 headline claims re-derived from the source files, 24 confirmed exactly, 1 mismatch (a line count stated in the audit brief itself, present in no deliverable). |
+| ~/workspace/sweep-60day-2026-11-24/audit-completeness.md | 24,557 | The completeness audit: the 21 missed collections (M1 to M21) with per-item coverage checks, and the CHECKED-CLEAN list of sources searched and found covered or out of scope. |
+
+The three supplement files and the two audit files above also live on the Sports sweep branch folder (Beexly/Sports, branch motif/sweep-ingestion-2026-11-14, folder docs/data-sources/research/2026-11-14/sweep-ingestion/60-day-sweep-2026-11-24/), with the rest of the sweep.
 
 ## 5. Combined gap audit
 
@@ -179,3 +188,56 @@ Foundry gaps:
 - Closed by design, exclusion, or source loss (21 items): items 2, 4, 9, 10, 11, 12, 13, 14, 17, 18, 21, 22, 24, 32, 35, 47, 58, 64, 65, 69, 72. Nothing on disk closes these: the source material is gone (the Nov 4 AM backlog, the Oct 31 PM feed, the vanished Nov 11 post, the Round 2 media-only saves, the lost Sep 10 write-up), the provider never returned it (the 4,220 likes, the 5 deleted or private shares), or the item is an exclusion or a state note rather than missing work (trading-bot skips by design, the gist and fragment exclusions, the pre-window repo-dig, the Wiener and Hull stub note where full texts exist elsewhere, the download-failure accounting, and the 0-byte foundry.db placeholder note).
 
 Total: 72 gap items = 41 closable with work already authorized + 7 needing Garrett + 3 assigned to Hermes' lane + 21 closed by design, exclusion, or source loss.
+
+## Completeness Addendum (2026-11-24, post-audit)
+
+The original delivery above was audited two ways after it was compiled. First, an independent recount re-derived the document's headline claims from the source files: 24 of 25 claims were confirmed exactly. The single mismatch was a line count for lane-x.md stated in the audit brief itself (10,975 lines against an actual 10,972); that figure appears in no deliverable, and the file's byte size and its 10,622 enumerated records both check out. Second, a completeness hunt searched the workspace for in-scope collections the four lane inventories had not inventoried. It found 21, numbered M1 to M21 in audit-completeness.md. Three supplement files now inventory all 21: supplement-books-pdfs.md, supplement-github.md, and supplement-x-ig-raw.md, all in ~/workspace/sweep-60day-2026-11-24/ and listed in the file map (section 4). The gap audit in section 5 is unchanged; this addendum corrects coverage and totals only.
+
+### The 21 missed collections
+
+| Item | Collection | Path | Verified size or count | Now inventoried in |
+|---|---|---|---|---|
+| M1 | corpus-intelligence (GSE Intelligence Program briefing set, 2026-10-02) | ~/workspace/corpus-intelligence/ | 3,736 files, 16,472,730 bytes; 3,053 unique briefed documents | supplement-books-pdfs.md |
+| M2 | intel-profile-watch (Instagram profile-watch pull, 2026-10-14) | ~/workspace/intel-profile-watch/2026-10-14/ | 22 files, 38,882 bytes; 6 post pulls and 5 media-understanding files | supplement-x-ig-raw.md |
+| M3 | research-library (book and PDF hunt work product, 2026-11-04 to 2026-11-07) | ~/workspace/research-library/ | 1,118 files, 7,785,071,553 bytes; 420 PDFs tree-wide; its REPO-CATALOG names 21 repos | supplement-books-pdfs.md and supplement-github.md |
+| M4 | research-pdfs-2026-10-30 (50 doctoral-grade papers) | ~/workspace/research-pdfs-2026-10-30/ | 106 files, 117,172,491 bytes; 50 PDFs and 50 extracted text files | supplement-books-pdfs.md |
+| M5 | research-deep-wave2-2026-10-30 | ~/workspace/research-deep-wave2-2026-10-30/ | 119 files, 275,318,496 bytes; 31 PDFs and 50 dossier files | supplement-books-pdfs.md |
+| M6 | eng-mine (October mining operation, 2026-10-03 to 2026-10-05) | ~/workspace/eng-mine/ | 12,439 files, about 5.96 GB; 361 PDF files | supplement-books-pdfs.md |
+| M7 | repo-batch-2026-11-07 (S150 repo batch review) | ~/workspace/repo-batch-2026-11-07/ | 7 files, 91,316 bytes; 34 repo dossiers, 32 of them new to the lane count | supplement-github.md |
+| M8 | skeleton-pull-2026-11-06 (stealth-skeleton research pull) | ~/workspace/skeleton-pull-2026-11-06/ | 55 files, 524,730 bytes; 4 lane documents, raw-ig 35 files, x-raw 16 files; the repos-lane holds 9 dossiers covering 10 repos | supplement-x-ig-raw.md |
+| M9 | big-pull-2026-11-02 raw pool | ~/workspace/big-pull-2026-11-02/ | 101 files, 1,741,559 bytes; IG pool of 152 codes, X index of 101 entries, 8 X dossier part files | supplement-x-ig-raw.md |
+| M10 | Workspace-root Instagram raw pull scatter | ~/workspace/ root level (ig-*.json files) | 190 JSON files, 764,148 bytes, dated 2026-09-28 to 2026-11-12 | supplement-x-ig-raw.md |
+| M11 | Root intel follow-up files | ~/workspace/ (intel-watch-2026-10-11.json, intel-aria-2026-10-18.json, intel-wassim-2026-10-18.json) | 3 files, 20,531 bytes combined | supplement-x-ig-raw.md |
+| M12 | scratch-nfl-sweep (GitHub repo search sweep, 2026-09-28) | ~/workspace/scratch-nfl-sweep/ | 23 files, 6,896,232 bytes; 1,000 GitHub search entries and 895 keeper repo records | supplement-x-ig-raw.md |
+| M13 | arxiv-ledgers-2026-09-25 | ~/workspace/arxiv-ledgers-2026-09-25/ | 8 files, 174,306 bytes; 7 arXiv paper dossier MDs plus a tracker fragment | supplement-books-pdfs.md |
+| M14 | stealth-intel-upgrade-2026-11-06 | ~/workspace/stealth-intel-upgrade-2026-11-06/ | 3 files, 77,098 bytes; research MDs naming papers, books and PDFs, and datasets | supplement-books-pdfs.md |
+| M15 | dfs-training-data-hunt (2026-11-08) | ~/workspace/dfs-training-data-hunt/ | 4,750 files, 326,008,651 bytes; 16 research PDFs in library/ and 3 repos in the repos/ subtree | supplement-books-pdfs.md and supplement-github.md |
+| M16 | user/files research PDFs (Garrett handovers) | ~/workspace/user/files/ | 4 PDF files | supplement-books-pdfs.md |
+| M17 | Third-party clones absent from the GitHub lane | Clone directories across ~/workspace/ (origins read from each .git) | 12 repos verified on disk, all new to the lane count | supplement-github.md |
+| M18 | launches-2026-11-10 repo batches 2 and 3 | ~/workspace/launches-2026-11-10/ | 11 repos dossiered or cloned; 10 distinct beyond M7 | supplement-github.md |
+| M19 | Two small research sets: x-voice-study-2026-11-01 and nfl-deep-dive | ~/workspace/x-voice-study-2026-11-01/ and ~/workspace/nfl-deep-dive/ | 2 files, 38,960 bytes; and 8 files, 77,160 bytes | supplement-x-ig-raw.md |
+| M20 | dk-dfs-library | ~/workspace/dk-dfs-library/ | 315 files on disk, 19,210,158 bytes; 9 PDF papers | supplement-books-pdfs.md |
+| M21 | creator-intel work product (single-creator Instagram pull, 2026-09-25) | ~/workspace/creator-intel/work/ | 21 files, 2,504,609 bytes; 7 reels indexed | supplement-x-ig-raw.md |
+
+### Corrected totals
+
+GitHub: the distinct-repo total rises from 469 to 553. The GitHub supplement verified 74 new repos across its four sources (the M7 batch review, the M18 launches batches, the M17 and M15 clones, and the M3 repo catalog: 79 mentions, 78 distinct, 4 already in the 469). The skeleton-pull repos-lane (M8) adds 10 more, 9 dossiers covering 10 repos, each verified against both earlier files. The scratch-nfl-sweep pools (M12) hold 895 keeper repo records and 1,000 GitHub search entries; those are raw search pools, inventoried as collections and deliberately not merged into the dossier count.
+
+Books and PDFs: the supplements inventory 891 additional PDF files across the missed collections: research-library 420 (whole-tree count), eng-mine 361, research-pdfs-2026-10-30 50, research-deep-wave2-2026-10-30 31, dfs-training-data-hunt 16, dk-dfs-library 9, and user/files 4. Separately, corpus-intelligence (M1) adds 3,053 unique briefed documents from 2026-10-02; that is an analysis layer over papers the sweep already counts elsewhere, not new source PDFs.
+
+X and Instagram: the corpus record counts are unchanged, 14,437 unique records in total (10,622 X and 3,815 Instagram). The missed X and IG material is raw collections and unconverted document sets, itemized in supplement-x-ig-raw.md with the per-collection relationship to the corpus stated for each: which items already exist as corpus records or inventory stubs, and which were inventoried nowhere until now.
+
+### Corrections to the completeness audit's own figures
+
+The supplements re-counted every collection from disk, and six of the audit's figures did not survive the recount:
+
+- M3: the audit's 420 PDFs is the whole-tree count, at 6,679,661,440 bytes; pdfs/ alone holds 209 PDFs at 2,179,099,337 bytes. The audit's placement of all 420 under pdfs/ and its byte figure for pdfs/ were both wrong.
+- M4: 50 extracted text files under text/, not 53.
+- M9: the X dossier parts are 8 files (x-b1 to x-b8), not 4.
+- M12: the repos-p files hold 1,000 GitHub search entries and keepers-all.json holds 895 keeper records, not 30 repo entries.
+- M19: the x-voice-study samples came from Garrett's Facebook timeline, per its own files, not from X.
+- M20: 315 files on disk; the audit's 228 was a content-only count excluding clone .git internals.
+
+### Closing
+
+With the three supplement files, the sweep now covers every source the completeness hunt could find; the hunt's CHECKED-CLEAN list is in audit-completeness.md.
