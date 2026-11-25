@@ -27,7 +27,7 @@
  */
 
 import { auditStatCoverage } from "@/lib/statking/stat-coverage-auditor";
-import { classifyRefreshFreshness, REFRESH_STALE_AFTER_MINUTES } from "@/lib/data-reliability/refresh-sla";
+import { classifyRefreshFreshnessQuietWindowAware, REFRESH_STALE_AFTER_MINUTES } from "@/lib/data-reliability/refresh-sla";
 
 // ---------------------------------------------------------------------------
 // Shared dimension types
@@ -196,9 +196,16 @@ export function computeProofArchive(signal: ProofArchiveSignal): KingDimension {
 // ---------------------------------------------------------------------------
 // Live Feeds — real ingestion freshness against the shared Refresh SLA
 // (lib/data-reliability/refresh-sla.ts), the same clock /api/health and the
-// stale-data kill switch use. notMeasured whenever the DB was not reachable
-// at render time; a real "never succeeded" ingestion history scores 0 (a
-// genuine measurement), not notMeasured.
+// stale-data kill switch use. The score is applied to the QUIET-WINDOW-AWARE
+// effective age, not the raw age: no refresh cron runs inside the declared
+// 02:30-06:30 CT Neon quiet window, so the last odds-inserting success ages
+// across it every night and a pipeline behaving exactly as designed would
+// otherwise read 0 during the 05:48-07:00 CT tail. Raw age is still what the
+// basis string prints (the truth stays visible); only the verdict moves.
+// notMeasured whenever the DB was not reachable at render time; a real "never
+// succeeded" ingestion history scores 0 (a genuine measurement), not
+// notMeasured; a genuine daytime outage with no quiet-window overlap falls
+// back to the plain 120m/240m SLA.
 // ---------------------------------------------------------------------------
 
 export interface LiveFeedsSignal {
@@ -216,23 +223,31 @@ export function computeLiveFeeds(signal: LiveFeedsSignal, now: Date = new Date()
     };
   }
 
-  const freshness = classifyRefreshFreshness(signal.lastSuccessAt ?? null, now);
+  const freshness = classifyRefreshFreshnessQuietWindowAware(signal.lastSuccessAt ?? null, now);
 
-  if (freshness.ageMinutes === null) {
+  if (freshness.effectiveAgeMinutes === null || freshness.ageMinutes === null) {
     return {
       score: 0,
       basis: "computed from ingestion history: no successful odds-inserting ingestion run has ever completed",
     };
   }
 
-  const score = clampScore(round(100 - (freshness.ageMinutes / REFRESH_STALE_AFTER_MINUTES) * 100));
+  const score = clampScore(
+    round(100 - (freshness.effectiveAgeMinutes / REFRESH_STALE_AFTER_MINUTES) * 100),
+  );
+
+  const quietNote =
+    freshness.quietWindowMinutes > 0
+      ? ` (raw ${freshness.ageMinutes}m, ${freshness.quietWindowMinutes}m inside the overnight quiet window, ` +
+        `effective ${freshness.effectiveAgeMinutes}m)`
+      : "";
 
   return {
     score,
     basis:
       `computed from the last successful odds ingestion ${freshness.ageMinutes} minute` +
       `${freshness.ageMinutes === 1 ? "" : "s"} ago vs the ${REFRESH_STALE_AFTER_MINUTES}-minute stale ` +
-      `threshold (status: ${freshness.status})`,
+      `threshold (status: ${freshness.status})${quietNote}`,
   };
 }
 

@@ -15,9 +15,14 @@ import { REFRESH_STALE_AFTER_MINUTES } from "../lib/data-reliability/refresh-sla
  * King Standard pure core. Pins the exact computation for each dimension so
  * a future edit can't silently reintroduce a hardcoded literal (see
  * reports/audits/public-number-audit-2026-07-16.md, findings #1-2).
+ *
+ * NOW is anchored at 2026-07-16T20:00Z (15:00 CT) — deliberately clear of the
+ * 02:30-06:30 CT Neon quiet window, so the linear freshness tests below
+ * exercise the plain SLA. The quiet-window-tail behavior is pinned separately
+ * with its own explicit timestamps.
  */
 
-const NOW = new Date("2026-07-16T12:00:00.000Z");
+const NOW = new Date("2026-07-16T20:00:00.000Z");
 
 function minutesAgo(m: number): Date {
   return new Date(NOW.getTime() - m * 60 * 1000);
@@ -169,6 +174,44 @@ describe("computeLiveFeeds", () => {
     );
     expect(isMeasured(dimension)).toBe(true);
     if (isMeasured(dimension)) expect(dimension.score).toBe(0);
+  });
+
+  it("does not punish a healthy pipeline during the overnight quiet-window tail", () => {
+    // Production shape (CST, UTC-6): last odds-inserting success 01:48 CT,
+    // evaluated 06:45 CT. Raw age 297m crosses the 240m SLA, but 08:30-12:30Z
+    // was the declared quiet window with no scheduled refresh — the pipeline is
+    // exactly on schedule. Effective age 57m => a genuine, non-zero score.
+    const dimension = computeLiveFeeds(
+      {
+        reachable: true,
+        lastSuccessAt: new Date("2026-11-25T07:48:00.000Z"),
+      },
+      new Date("2026-11-25T12:45:00.000Z"),
+    );
+    expect(isMeasured(dimension)).toBe(true);
+    if (isMeasured(dimension)) {
+      expect(dimension.score).toBeGreaterThan(0);
+      expect(dimension.score).toBe(76); // 100 - round(57/240*100)
+      expect(dimension.basis).toContain("297 minute");
+      expect(dimension.basis).toContain("effective 57m");
+    }
+  });
+
+  it("still flags a genuine daytime outage with no quiet-window overlap", () => {
+    // Same origin but a real outage: last success 07:00 CT (post-window), checked
+    // 15:00 CT. Zero quiet-window overlap, so the raw age applies unchanged.
+    const dimension = computeLiveFeeds(
+      {
+        reachable: true,
+        lastSuccessAt: new Date("2026-11-25T13:00:00.000Z"),
+      },
+      new Date("2026-11-25T21:00:00.000Z"),
+    );
+    expect(isMeasured(dimension)).toBe(true);
+    if (isMeasured(dimension)) {
+      expect(dimension.score).toBe(0); // clamp(100 - 480/240*100) => 0
+      expect(dimension.basis).not.toContain("quiet window");
+    }
   });
 });
 

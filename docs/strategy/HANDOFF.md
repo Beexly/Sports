@@ -3,6 +3,16 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-25 (Hermes takeover cycle -- /stats King Standard "Live Feeds" now honours the Neon quiet window)
+
+- **What changed**:
+  - `apps/web/lib/statking/king-standard.ts`: `computeLiveFeeds` now classifies with `classifyRefreshFreshnessQuietWindowAware(...)` and scores on `effectiveAgeMinutes`, instead of scoring raw age against `REFRESH_STALE_AFTER_MINUTES`. This is the fifth and final raw-age consumer of the shared 240m Refresh SLA (after `/api/health`, traffic-heartbeat, the public picks-surface stale gate and cockpit Jarvis). Raw age is still what the basis string prints; a non-zero quiet-window discount appends `(raw Nm, Mm inside the overnight quiet window, effective Pm)`. `reachable === false` still returns `notMeasured`, never-succeeded still scores 0, and a genuine daytime outage with no quiet-window overlap falls back to the plain 120m/240m SLA.
+  - `apps/web/__tests__/king-standard.test.ts`: re-anchored `NOW` to `2026-07-16T20:00Z` (15:00 CT), clear of the sleep window, so the linear freshness tests still exercise the plain SLA; added two tests -- the production quiet-window tail (last success 01:48 CT, evaluated 06:45 CT, raw 297m, 240m quiet overlap, effective 57m) -> score 76, and a genuine daytime outage (07:00 CT -> 15:00 CT, 480m, zero overlap) -> score 0.
+  - Doc `docs/engine/research/2026-11-25/statking-live-feeds-quiet-window.md`; ledger row `HERMES-STATKING-QUIET-01`.
+- **What was proven**: without this, the public `liveFeeds` dimension on `/stats` and `/stats/proof` scored 0 for ~72 minutes every night (raw age crosses 240m at ~05:48 CT until the 07:00 CT refresh; no refresh cron runs in the declared 02:30-06:30 CT Neon quiet window by design), which also depressed the equal-weighted public King Standard overall. Now clean. king-standard 20/20 + statking consumer suites 43/43; eslint --max-warnings=0 exit 0; trust-gate OK (4,895 files); em-dash-scan OK; mobile lint-rules 0; dossier-guard PASS; `tsc -p apps/web` unchanged at 92, none in the changed file.
+- **What was NOT done / owner visibility**: unlike the four prior consumers, this ONE moves a PUBLIC number -- and only during the quiet-window tail, correcting a false 0 to the true value. It is flagged explicitly and is a strict, reversible two-file change; the owner may veto. No threshold, flag, pick, board or ledger surface changed. The shared classifier and its quiet-window bounds are untouched.
+- **Next role must**: keep `classifyRefreshFreshnessQuietWindowAware` as the single freshness verdict for every reads path; do not reintroduce a raw-age fairness verdict anywhere. The vein is now exhausted -- no raw-age consumer of the shared Refresh SLA remains, so the next cycle should pick a different vein.
+
 ## 2026-11-24/2026-11-25 (Hermes takeover cycle -- cockpit Jarvis ingestion health now honours the Neon quiet window)
 
 - **What changed**:
