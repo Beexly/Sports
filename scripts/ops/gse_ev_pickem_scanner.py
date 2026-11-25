@@ -81,8 +81,12 @@ STAT_ALIAS_MAP: Dict[str, str] = {
     "three_pointers_made": "threes",
     "3_pt_made": "threes",
     "shots_on_goal": "sog",
+    "shots": "sog",
+    "sog": "sog",
     "saves": "saves",
     "goalie_saves": "saves",
+    "goals_against": "goals_allowed",
+    "goals_allowed": "goals_allowed",
 }
 
 SAME_TEAM_CORRELATIONS: Dict[Tuple[str, str], float] = {
@@ -155,20 +159,25 @@ def is_snapshot_fresh(updated_at_iso: Optional[str], now: datetime, max_age_minu
 
 
 def fetch_json(url: str, timeout: int = 12) -> Optional[Dict[str, Any]]:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-            "Accept": "application/json",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            if resp.status != 200:
-                return None
-            return json.loads(resp.read().decode("utf-8"))
-    except Exception:
-        return None
+    for attempt in range(3):
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                "Accept": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                if resp.status != 200:
+                    return None
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:
+            if getattr(exc, "code", None) == 429 and attempt < 2:
+                time.sleep(3.2 * (attempt + 1))
+                continue
+            return None
+    return None
 
 
 def parse_prizepicks_payload(payload: Dict[str, Any], sport: str) -> List[Dict[str, Any]]:
@@ -192,9 +201,16 @@ def parse_prizepicks_payload(payload: Dict[str, Any], sport: str) -> List[Dict[s
         if attrs.get("odds_type") not in (None, "standard"):
             # Skip goblin/demon alt-multiplier boosts unless standard 1:1 line comparison
             continue
+        if attrs.get("is_promo") is True or attrs.get("flash_sale_line_score") is not None:
+            continue
+        status_val = str(attrs.get("status") or "pre_game").lower()
+        if status_val not in ("pre_game", ""):
+            continue
         pid = str((((item.get("relationships") or {}).get("new_player") or {}).get("data") or {}).get("id") or "")
         pinfo = players.get(pid, {})
         pname = pinfo.get("name") or ""
+        if "+" in pname:
+            continue
         stat_raw = str(attrs.get("stat_type") or "")
         try:
             line = float(attrs.get("line_score"))
@@ -260,22 +276,31 @@ def parse_underdog_payload(payload: Dict[str, Any], sport: str) -> List[Dict[str
         if not pname or not stat_raw:
             continue
 
-        higher_dec = None
-        lower_dec = None
+        higher_mult = None
+        lower_mult = None
         for opt in line_obj.get("options") or []:
+            raw_mult = opt.get("payout_multiplier")
+            raw_dec = opt.get("decimal_price")
+            mult = None
             try:
-                dec = float(opt.get("decimal_price")) if opt.get("decimal_price") is not None else None
+                if raw_mult is not None:
+                    mult = float(raw_mult)
+                elif raw_dec is not None and float(raw_dec) <= 1.35:
+                    mult = float(raw_dec)
+                elif raw_dec is not None and 1.75 <= float(raw_dec) <= 2.08:
+                    mult = 1.0
             except (TypeError, ValueError):
-                dec = None
+                mult = None
             if opt.get("choice") == "higher":
-                higher_dec = dec
+                higher_mult = mult
             elif opt.get("choice") == "lower":
-                lower_dec = dec
+                lower_mult = mult
 
-        # Skip boosted alt multipliers (> 1.07x shift away from standard 1.0x)
-        if higher_dec is not None and lower_dec is not None:
-            if abs(higher_dec - 1.0) > 0.12 or abs(lower_dec - 1.0) > 0.12:
-                continue
+        # Skip boosted/scorcher alt multipliers (> 0.12x shift away from standard 1.0x)
+        if higher_mult is not None and abs(higher_mult - 1.0) > 0.12:
+            continue
+        if lower_mult is not None and abs(lower_mult - 1.0) > 0.12:
+            continue
 
         rows.append(
             {
@@ -291,8 +316,8 @@ def parse_underdog_payload(payload: Dict[str, Any], sport: str) -> List[Dict[str
                 "start_time": line_obj.get("expires_at") or "",
                 "updated_at": line_obj.get("updated_at"),
                 "matchup": str(ou.get("title") or ""),
-                "higher_decimal_mult": higher_dec,
-                "lower_decimal_mult": lower_dec,
+                "higher_decimal_mult": higher_mult,
+                "lower_decimal_mult": lower_mult,
             }
         )
     return rows
@@ -357,12 +382,29 @@ def build_ev_opportunities(
     pinnacle_lookup = pinnacle_lookup or {}
     v59_pk = _load_v59_pickem_kernels()
 
+    def _parse_ts(raw_iso: Any) -> Optional[float]:
+        if not raw_iso:
+            return None
+        try:
+            dt = datetime.fromisoformat(str(raw_iso).replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt.timestamp()
+        except Exception:
+            return None
+
     pp_index: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
     ud_index: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
     for r in prizepicks_rows:
-        pp_index[(r["sport"], r["player_key"], r["stat_key"])] = r
+        k = (r["sport"], r["player_key"], r["stat_key"])
+        prev = pp_index.get(k)
+        if prev is None or ((_parse_ts(r.get("start_time")) or 9e12) < (_parse_ts(prev.get("start_time")) or 9e12)):
+            pp_index[k] = r
     for r in underdog_rows:
-        ud_index[(r["sport"], r["player_key"], r["stat_key"])] = r
+        k = (r["sport"], r["player_key"], r["stat_key"])
+        prev = ud_index.get(k)
+        if prev is None or ((_parse_ts(r.get("start_time")) or 9e12) < (_parse_ts(prev.get("start_time")) or 9e12)):
+            ud_index[k] = r
 
     edges: List[Dict[str, Any]] = []
 
@@ -432,6 +474,10 @@ def build_ev_opportunities(
         ud = ud_index.get(key)
         if not ud:
             continue
+        ts_pp = _parse_ts(pp.get("start_time"))
+        ts_ud = _parse_ts(ud.get("start_time"))
+        if ts_pp is not None and ts_ud is not None and abs(ts_pp - ts_ud) > 14 * 3600:
+            continue
         if require_fresh_minutes is not None:
             fresh_pp, age_pp = is_snapshot_fresh(pp.get("updated_at"), now, require_fresh_minutes)
             fresh_ud, age_ud = is_snapshot_fresh(ud.get("updated_at"), now, require_fresh_minutes)
@@ -477,6 +523,9 @@ def build_ev_opportunities(
         exact_6flex = v59_pk.compute_exact_pickem_multinomial_slip_ev(
             [(float(scale_xbook["p_win_unconditional"]), p_push_int, 0.01)] * 6, "6_flex"
         )
+        ev6_pct = pickem_ev_pct(est_fair_prob, BREAKEVEN_6_FLEX)
+        if ev6_pct < 2.0 and exact_6flex["slip_roi_pct"] < 3.0:
+            continue
         edges.append(
             {
                 "id": f"xbook_{pp['sport']}_{pp['player_key']}_{pp['stat_key']}",
@@ -576,7 +625,7 @@ def run_live_scan(leagues: Iterable[str] = ("NFL", "NBA", "NHL", "CFB"), write_d
         if not cfg:
             continue
         if idx > 0:
-            time.sleep(1.0)
+            time.sleep(2.2)
         pp_url = f"{PRIZEPICKS_BASE}?league_id={cfg['prizepicks_id']}"
         ud_url = f"{UNDERDOG_BASE}?product=fantasy&sport_id={cfg['underdog_id']}"
         pp_json = fetch_json(pp_url)

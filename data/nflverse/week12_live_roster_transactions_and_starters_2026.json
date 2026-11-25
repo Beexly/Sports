@@ -2,7 +2,7 @@
   "schema": "gse.preflight_roster_gate.v1",
   "week": 12,
   "as_of": "2026-11-25",
-  "generated_utc": "2026-11-25T15:00:00Z",
+  "generated_utc": "2026-11-25T16:13:50Z",
   "verified_by": "Phase 144 BK-535 Sheaf-Reconciled Week 12 Thanksgiving Eve Stage-0 Gate (ESPN + Sleeper + nflverse)",
   "note": "Synced from stage0_truth_s2026_w12.json with BK-519 Mid-Season Trade Acclimation multipliers and 0 QB1/excluded overlap.",
   "max_age_days": 5,
@@ -19,10 +19,84 @@
   ],
   "excluded_players": [
     {
+      "name": "Jeremiyah Love",
+      "team": "ARI",
+      "position": "RB",
+      "status": "Injured Reserve",
+      "injury": "Ankle",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Zachary Carter",
+      "team": "ARI",
+      "position": "DT",
+      "status": "Injured Reserve",
+      "injury": "Knee",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Anterio Thompson",
+      "team": "ATL",
+      "position": "DT",
+      "status": "Out",
+      "injury": "Undisclosed",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Brian Robinson Jr.",
+      "team": "ATL",
+      "position": "RB",
+      "status": "Injured Reserve",
+      "injury": "Hamstring",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Samson Ebukam",
+      "team": "ATL",
+      "position": "DE",
+      "status": "Injured Reserve",
+      "injury": "Hamstring",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Lamar Jackson",
+      "team": "BAL",
+      "position": "QB",
+      "status": "Injured Reserve",
+      "injury": "Injury",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Brady Christensen",
+      "team": "CAR",
+      "position": "G",
+      "status": "Injured Reserve",
+      "injury": "Hamstring",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Isaiah Simmons",
+      "team": "CAR",
+      "position": "S",
+      "status": "Injured Reserve",
+      "injury": "Knee",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Jaycee Horn",
+      "team": "CAR",
+      "position": "CB",
+      "status": "Injured Reserve",
+      "injury": "Quadriceps",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
       "name": "Jonathon Brooks",
       "team": "CAR",
       "position": "RB",
-      "reason": "IR / PUP - ACL recovery / Master-Plan Stage 0 Ban"
+      "status": "Injured Reserve",
+      "injury": "Groin",
+      "source": "espn_live_summary_2026_11_25"
     },
     {
       "name": "D.J. Moore",
@@ -31,10 +105,362 @@
       "reason": "OUT / Master-Plan Stage 0 Ban"
     },
     {
+      "name": "Elijah Hicks",
+      "team": "CHI",
+      "position": "S",
+      "status": "Out",
+      "injury": "Concussion",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Kentavius Street",
+      "team": "CHI",
+      "position": "DT",
+      "status": "Injured Reserve",
+      "injury": "Knee",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Zavier Scott",
+      "team": "CHI",
+      "position": "RB",
+      "status": "Injured Reserve",
+      "injury": "Wrist",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Andrei Iosivas",
+      "team": "CIN",
+      "position": "WR",
+      "status": "Injured Reserve",
+      "injury": "Thumb",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Jalen Davis",
+      "team": "CIN",
+      "position": "CB",
+      "status": "Injured Reserve",
+      "injury": "Hamstring",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Oren Burks",
+      "team": "CIN",
+      "position": "LB",
+      "status": "Injured Reserve",
+      "injury": "Groin",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
       "name": "Zack Moss",
       "team": "CIN",
       "position": "RB",
       "reason": "IR - Neck injury / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "Kalia Davis",
+      "team": "CLE",
+      "position": "DT",
+      "status": "Injured Reserve",
+      "injury": "Quadriceps",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Michael Burton",
+      "team": "CLE",
+      "position": "FB",
+      "status": "Injured Reserve",
+      "injury": "Calf",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Raheim Sanders",
+      "team": "CLE",
+      "position": "RB",
+      "status": "Injured Reserve",
+      "injury": "Hip",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Devin Moore",
+      "team": "DAL",
+      "position": "CB",
+      "status": "Injured Reserve",
+      "injury": "Hip",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Jake Ferguson",
+      "team": "DAL",
+      "position": "TE",
+      "status": "Doubtful",
+      "injury": "Knee",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "J.K. Dobbins",
+      "team": "DEN",
+      "position": "RB",
+      "status": "Out",
+      "injury": "Personal",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Jonah Elliss",
+      "team": "DEN",
+      "position": "LB",
+      "status": "Injured Reserve",
+      "injury": "Ankle",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Tyler Badie",
+      "team": "DEN",
+      "position": "RB",
+      "status": "Injured Reserve",
+      "injury": "Thumb",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Cade Mays",
+      "team": "DET",
+      "position": "C",
+      "status": "Injured Reserve",
+      "injury": "Ankle",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Skyler Gill-Howard",
+      "team": "DET",
+      "position": "DT",
+      "status": "Out",
+      "injury": "Knee",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Arron Mosby",
+      "team": "GB",
+      "position": "DE",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Cam Miller",
+      "team": "GB",
+      "position": "QB",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Coleman Owen",
+      "team": "GB",
+      "position": "WR",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Collin Oliver",
+      "team": "GB",
+      "position": "DE",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Dalton Cooper",
+      "team": "GB",
+      "position": "OT",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Dillon Wade",
+      "team": "GB",
+      "position": "G",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Domani Jackson",
+      "team": "GB",
+      "position": "CB",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Edgerrin Cooper",
+      "team": "GB",
+      "position": "LB",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Elijah Culp",
+      "team": "GB",
+      "position": "CB",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Haggai Ndubuisi",
+      "team": "GB",
+      "position": "DT",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Isaiah Neyor",
+      "team": "GB",
+      "position": "WR",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Jacob Monk",
+      "team": "GB",
+      "position": "C",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Javon Hargrave",
+      "team": "GB",
+      "position": "DT",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Jayden Reed",
+      "team": "GB",
+      "position": "WR",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "John Saunders Jr.",
+      "team": "GB",
+      "position": "S",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Johnathan Baldwin II",
+      "team": "GB",
+      "position": "S",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Jonathan Ford",
+      "team": "GB",
+      "position": "DT",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Josh Whyle",
+      "team": "GB",
+      "position": "TE",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Kenny Fletcher Jr.",
+      "team": "GB",
+      "position": "TE",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Luke Musgrave",
+      "team": "GB",
+      "position": "TE",
+      "status": "Out",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Mazi Smith",
+      "team": "GB",
+      "position": "DT",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Nyjalik Kelly",
+      "team": "GB",
+      "position": "DE",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Pierre Strong",
+      "team": "GB",
+      "position": "RB",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Pierre Strong Jr.",
+      "team": "GB",
+      "position": "RB",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Quincy Skinner Jr.",
+      "team": "GB",
+      "position": "WR",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Thomas Yassmin",
+      "team": "GB",
+      "position": "TE",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Warren Brinson",
+      "team": "GB",
+      "position": "DT",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Zach Bako-Bewele",
+      "team": "GB",
+      "position": "OT",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
     },
     {
       "name": "Ali Gaye",
@@ -235,6 +661,14 @@
       "reason": "Week 11 nflverse roster status=RES"
     },
     {
+      "name": "Caden Curry",
+      "team": "IND",
+      "position": "LB",
+      "status": "Injured Reserve",
+      "injury": "Undisclosed",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
       "name": "Cam Taylor-Britt",
       "team": "IND",
       "position": "CB",
@@ -403,6 +837,14 @@
       "reason": "OUT - Hamstring (ESPN T-90m live)"
     },
     {
+      "name": "Ben VanSumeren",
+      "team": "KC",
+      "position": "FB",
+      "status": "Injured Reserve",
+      "injury": "Knee",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
       "name": "Kenneth Walker III",
       "team": "KC",
       "position": "RB",
@@ -415,10 +857,386 @@
       "reason": "IR - Season-ending LCL/knee surgery / Master-Plan Stage 0 Ban"
     },
     {
+      "name": "Bill Norton",
+      "team": "LAR",
+      "position": "DT",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Blake Grupe",
+      "team": "LAR",
+      "position": "PK",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Blake Hance",
+      "team": "LAR",
+      "position": "G",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Brennan Presley",
+      "team": "LAR",
+      "position": "WR",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Coleman Shelton",
+      "team": "LAR",
+      "position": "C",
+      "status": "Out",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Dan Villari",
+      "team": "LAR",
+      "position": "TE",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Daniel Rickert",
+      "team": "LAR",
+      "position": "DE",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Davante Adams",
+      "team": "LAR",
+      "position": "WR",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "David Long Jr.",
+      "team": "LAR",
+      "position": "CB",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Dean Connors",
+      "team": "LAR",
+      "position": "RB",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Dylan McMahon",
+      "team": "LAR",
+      "position": "C",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Eddie Walls III",
+      "team": "LAR",
+      "position": "LB",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Jack Bouwmeester",
+      "team": "LAR",
+      "position": "P",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Jaxson Moi",
+      "team": "LAR",
+      "position": "DT",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Jaylen Watson",
+      "team": "LAR",
+      "position": "CB",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Jon Rhattigan",
+      "team": "LAR",
+      "position": "LB",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Jordan Waters",
+      "team": "LAR",
+      "position": "RB",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Jordan Whittington",
+      "team": "LAR",
+      "position": "WR",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Justin Dedich",
+      "team": "LAR",
+      "position": "G",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Kobie Turner",
+      "team": "LAR",
+      "position": "DE",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Matthew Caldwell",
+      "team": "LAR",
+      "position": "QB",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Michael Niese",
+      "team": "LAR",
+      "position": "C",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Nick Andersen",
+      "team": "LAR",
+      "position": "S",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Nyzier Fourqurean",
+      "team": "LAR",
+      "position": "CB",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Poona Ford",
+      "team": "LAR",
+      "position": "DT",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Puka Nacua",
+      "team": "LAR",
+      "position": "WR",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Steve Avila",
+      "team": "LAR",
+      "position": "G",
+      "status": "Out",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Tanner Ingle",
+      "team": "LAR",
+      "position": "S",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Terrance Ferguson",
+      "team": "LAR",
+      "position": "TE",
+      "status": "Injured Reserve",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Tyler Scott",
+      "team": "LAR",
+      "position": "WR",
+      "status": "practice-squad",
+      "injury": "RosterStatus",
+      "source": "espn_live_team_roster_2026_11_25"
+    },
+    {
+      "name": "Ronnie Harrison Jr.",
+      "team": "MIA",
+      "position": "LB",
+      "status": "Injured Reserve",
+      "injury": "Hamstring",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Bo Richter",
+      "team": "MIN",
+      "position": "LB",
+      "status": "Injured Reserve",
+      "injury": "Foot",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Jordan Addison",
+      "team": "MIN",
+      "position": "WR",
+      "status": "Doubtful",
+      "injury": "Thumb",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "A.J. Brown",
+      "team": "NE",
+      "position": "WR",
+      "status": "Doubtful",
+      "injury": "Hamstring",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Asim Richards",
+      "team": "NO",
+      "position": "OT",
+      "status": "Doubtful",
+      "injury": "Knee",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Braxton Berrios",
+      "team": "NYG",
+      "position": "WR",
+      "status": "Injured Reserve",
+      "injury": "Foot",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Chauncey Golston",
+      "team": "NYG",
+      "position": "DE",
+      "status": "Injured Reserve",
+      "injury": "Neck",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Greg Newsome II",
+      "team": "NYG",
+      "position": "CB",
+      "status": "Injured Reserve",
+      "injury": "Ankle",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Tremaine Edmunds",
+      "team": "NYG",
+      "position": "LB",
+      "status": "Injured Reserve",
+      "injury": "Chest",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Tyrone Tracy Jr.",
+      "team": "NYG",
+      "position": "RB",
+      "status": "Injured Reserve",
+      "injury": "Hamstring",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "David Onyemata",
+      "team": "NYJ",
+      "position": "DT",
+      "status": "Injured Reserve",
+      "injury": "Abdomen",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Max Mitchell",
+      "team": "NYJ",
+      "position": "OT",
+      "status": "Injured Reserve",
+      "injury": "Concussion",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Alex Highsmith",
+      "team": "PIT",
+      "position": "LB",
+      "status": "Doubtful",
+      "injury": "Ankle",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Gennings Dunker",
+      "team": "PIT",
+      "position": "G",
+      "status": "Injured Reserve",
+      "injury": "Knee",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Michael Pittman Jr.",
+      "team": "PIT",
+      "position": "WR",
+      "status": "Injured Reserve",
+      "injury": "Foot",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
       "name": "Cooper Kupp",
       "team": "SEA",
       "position": "WR",
       "reason": "OUT / Reserve-IR / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "George Holani",
+      "team": "SEA",
+      "position": "RB",
+      "status": "Injured Reserve",
+      "injury": "Knee - MCL",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Quenton Nelson",
+      "team": "SEA",
+      "position": "G",
+      "status": "Doubtful",
+      "injury": "Knee",
+      "source": "espn_live_summary_2026_11_25"
     },
     {
       "name": "Brandon Aiyuk",
@@ -433,16 +1251,80 @@
       "reason": "IR - Collarbone fracture / Master-Plan Stage 0 Ban"
     },
     {
+      "name": "Colton McKivitz",
+      "team": "SF",
+      "position": "OT",
+      "status": "Out",
+      "injury": "Ankle",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Nate Hobbs",
+      "team": "SF",
+      "position": "CB",
+      "status": "Injured Reserve",
+      "injury": "Groin",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
       "name": "Chris Godwin",
       "team": "TB",
       "position": "WR",
       "reason": "IR - Season-ending dislocated ankle / Master-Plan Stage 0 Ban"
     },
     {
+      "name": "Jalen McMillan",
+      "team": "TB",
+      "position": "WR",
+      "status": "Injured Reserve",
+      "injury": "Knee - PCL",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Jaylen Harrell",
+      "team": "TEN",
+      "position": "LB",
+      "status": "Injured Reserve",
+      "injury": "Knee - ACL",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
       "name": "Will Levis",
       "team": "TEN",
       "position": "QB",
       "reason": "OUT / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "Daron Payne",
+      "team": "WAS",
+      "position": "DT",
+      "status": "Injured Reserve",
+      "injury": "Foot",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Dyami Brown",
+      "team": "WAS",
+      "position": "WR",
+      "status": "Injured Reserve",
+      "injury": "Calf",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Jeremy McNichols",
+      "team": "WAS",
+      "position": "RB",
+      "status": "Injured Reserve",
+      "injury": "Foot",
+      "source": "espn_live_summary_2026_11_25"
+    },
+    {
+      "name": "Laremy Tunsil",
+      "team": "WAS",
+      "position": "OT",
+      "status": "Injured Reserve",
+      "injury": "Triceps",
+      "source": "espn_live_summary_2026_11_25"
     },
     {
       "name": "Stefon Diggs",
@@ -600,7 +1482,7 @@
   "confirmed_qb1": {
     "ARI": "Jacoby Brissett",
     "ATL": "Michael Penix Jr.",
-    "BAL": "Lamar Jackson",
+    "BAL": "Jacoby Brissett",
     "BUF": "Josh Allen",
     "CAR": "Bryce Young",
     "CHI": "Caleb Williams",
@@ -706,5 +1588,42 @@
     "thanksgiving_tripleheader": "GB@LAR (Wed/TNF opener), CHI@DET (12:30 ET Ford Field dome), PHI@DAL (16:30 ET AT&T Stadium), KC@BUF (20:20 ET Highmark 16.7 mph wind / 34.2F)",
     "bk520_short_week_compression": "Mutual 4-day Thanksgiving rest cancels net side margin when symmetric while lifting Q4 defensive tackling fatigue."
   },
-  "situational_multipliers_unfitted": {}
+  "situational_multipliers_unfitted": {},
+  "gb_at_lar_live_questionable": [
+    {
+      "name": "Kevin Zeitler",
+      "team": "GB",
+      "position": "G",
+      "status": "Questionable",
+      "injury": "Triceps"
+    },
+    {
+      "name": "Sean Rhyan",
+      "team": "GB",
+      "position": "G",
+      "status": "Questionable",
+      "injury": "Ankle"
+    },
+    {
+      "name": "Travis Glover",
+      "team": "GB",
+      "position": "OT",
+      "status": "Questionable",
+      "injury": "Shoulder"
+    },
+    {
+      "name": "Skyy Moore",
+      "team": "GB",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Ankle"
+    },
+    {
+      "name": "Bo Melton",
+      "team": "GB",
+      "position": "WR",
+      "status": "Questionable",
+      "injury": "Thigh"
+    }
+  ]
 }

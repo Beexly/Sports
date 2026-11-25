@@ -2,10 +2,10 @@
 """
 scripts/ops/build_game_boards_360.py
 
-360° Two-Sided Market Board Builder & Fail-Closed Class B Gate Enforcer.
+360-deg Two-Sided Market Board Builder & Fail-Closed Class B Gate Enforcer.
 Part of GSE Connected Game Workflow (ADR-0010).
 
-Hydrates all 7 mandatory 360° market suites:
+Hydrates all 7 mandatory 360-deg market suites:
   1. quarters_halves (1Q-4Q, 1H/2H spreads, totals, moneylines, team totals)
   2. qb_full_game (pass yards, pass TDs, INTs, pass attempts, completions, rush+pass yds, QB rush yds)
   3. skill_full_game (rush yards, carries, receiving yards, receptions, rush+rec yds, longest rush/rec)
@@ -138,7 +138,7 @@ def hydrate_game_360_board(
     bovada_coupons: list[dict],
 ) -> dict:
     matchup = f"{away}@{home}"
-    print(f"  [360-HYDRATE] Building 360° board for {matchup} (Event {ev_id})...", flush=True)
+    print(f"  [360-HYDRATE] Building 360-deg board for {matchup} (Event {ev_id})...", flush=True)
 
     # 1. Match Bovada event link
     bovada_link = ""
@@ -362,7 +362,7 @@ def Number(val: float) -> float:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="360° Two-Sided Market Board Builder & Class B Gate")
+    parser = argparse.ArgumentParser(description="360-deg Two-Sided Market Board Builder & Class B Gate")
     parser.add_argument("--season", type=int, default=2026, help="Season year (default 2026)")
     parser.add_argument("--week", type=int, default=10, help="NFL week (default 10)")
     parser.add_argument("--games", type=str, default="", help="Comma-separated matchups e.g. SEA@LV,LAR@ARI")
@@ -382,7 +382,7 @@ def main():
     print(f"[360-BOARD] Targeting {len(target_matchups)} games for Season {season} Week {week}: {target_matchups}")
 
     tid_map = team_id_map()
-    excluded = stage0_excluded()
+    excluded = stage0_excluded(week=week)
     bovada_coupons = fetch_bovada_coupon_index()
 
     game_boards_360: dict[str, dict] = {}
@@ -434,7 +434,7 @@ def main():
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print(f"[360-BOARD] ✓ Successfully emitted 360° boards to {output_path}")
+    print(f"[360-BOARD] OK Successfully emitted 360-deg boards to {output_path}")
 
 
 if __name__ == "__main__":

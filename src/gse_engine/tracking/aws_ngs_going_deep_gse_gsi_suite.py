@@ -93,7 +93,8 @@ def assert_week11_simulation_hold(
     approved_weeks: Sequence[int] = (),
 ) -> None:
     """Hard guardrail preserving simulation_hold_gate behavior for week >= 11."""
-    if season == 2026 and week >= 11 and week not in approved_weeks:
+    from gse_engine.governance.simulation_hold_gate import is_simulation_week_approved
+    if season == 2026 and week >= 11 and week not in approved_weeks and not is_simulation_week_approved(week):
         raise OperatorSimulationHoldError(
             f"OPERATOR_SIM_HOLD: NFL {season} week={week} >= 11 halted pending approval."
         )
