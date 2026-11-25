@@ -1,0 +1,4124 @@
+# Instagram lane inventory - 60-day master sweep
+
+Window: 2026-09-25 through 2026-11-24. Built 2026-11-24 by direct count of the files named below. Counts are counted, not estimated.
+
+## Headline counts
+
+- IG corpus records in window (unique item_keys, both lane spellings ig-for-you and ig_for_you): 3815
+- IG corpus record lines across all JSONL files (before dedupe): 4110; duplicate lines: 295 (the base feed ig-for-you-feed.jsonl carries 295 records that are byte-identical copies of the 2026-11-15 PM through 2026-11-18 PM delta files)
+- IG corpus records with run_date outside the window: 0
+- IG sweep report files in window: 68 (all dated 2026-10-29 to 2026-11-24; no report files exist for 2026-09-25 to 2026-10-28 in this directory)
+- Seen index entries (lines carrying an instagram.com URL): 3292 total, 3292 dated inside the window, 0 with no date parsed
+- Corpus records by run_date (unique):
+  - 2026-10-29: 95
+  - 2026-10-30: 588
+  - 2026-10-31: 112
+  - 2026-11-01: 140
+  - 2026-11-02: 126
+  - 2026-11-03: 116
+  - 2026-11-04: 117
+  - 2026-11-05: 146
+  - 2026-11-06: 162
+  - 2026-11-07: 144
+  - 2026-11-08: 146
+  - 2026-11-09: 153
+  - 2026-11-10: 210
+  - 2026-11-11: 144
+  - 2026-11-12: 157
+  - 2026-11-13: 164
+  - 2026-11-14: 85
+  - 2026-11-15: 88
+  - 2026-11-16: 91
+  - 2026-11-17: 96
+  - 2026-11-18: 64
+  - 2026-11-19: 92
+  - 2026-11-20: 100
+  - 2026-11-21: 106
+  - 2026-11-22: 100
+  - 2026-11-23: 152
+  - 2026-11-24: 121
+
+## Source 1 - sweep corpus JSONL (~/workspace/sweep-ingestion/feeds/ and ~/workspace/sweep-ingestion/work/)
+
+Method note: the corpus uses two lane spellings. The 2026-11-14 base package (ig-for-you-feed.jsonl) uses lane ig_for_you for its 2,720 merged records (per feeds/merge-summary.json) and also embeds the 295 hyphen-lane records noted above; the standalone delta files use lane ig-for-you (Nov 15-24) or ig_for_you (Nov 14-15 feed deltas). All were counted.
+
+Per-file IG record lines:
+- delta-2026-11-15-ig-pm.jsonl: 44
+- delta-2026-11-16-ig-am.jsonl: 45
+- delta-2026-11-16-ig-pm.jsonl: 46
+- delta-2026-11-17-ig-am.jsonl: 49
+- delta-2026-11-17-ig-pm.jsonl: 47
+- delta-2026-11-18-ig-am.jsonl: 45
+- delta-2026-11-18-ig-pm.jsonl: 19
+- delta-2026-11-19-ig-am.jsonl: 44
+- delta-2026-11-19-ig-pm.jsonl: 48
+- delta-2026-11-20-ig-am.jsonl: 48
+- delta-2026-11-20-ig-pm.jsonl: 52
+- delta-2026-11-21-ig-am.jsonl: 50
+- delta-2026-11-21-ig-pm.jsonl: 56
+- delta-2026-11-22-ig-am.jsonl: 54
+- delta-2026-11-22-ig-pm.jsonl: 46
+- delta-2026-11-23-ig-am.jsonl: 107
+- delta-2026-11-23-ig-pm.jsonl: 45
+- delta-2026-11-24-ig-am.jsonl: 51
+- delta-2026-11-24-ig-pm.jsonl: 70
+- ig-for-you-feed-2026-11-14-am-delta.jsonl: 43
+- ig-for-you-feed-2026-11-14-pm-delta.jsonl: 42
+- ig-for-you-feed-2026-11-15-am-delta.jsonl: 44
+- ig-for-you-feed.jsonl: 3015
+
+### Full enumerated index of unique corpus records in window, grouped by run_date
+Columns: item_key | author | title_or_hook | verdict
+
+#### 2026-10-29 (95 records)
+
+- 2026-10-29-AM-deep-dive.md#A1 |  | Zero Breach Toolkit - interplains/Zero-Breach-Toolkit | TEST
+- 2026-10-29-AM-deep-dive.md#A2 |  | Univer - dream-num/univer | TEST
+- 2026-10-29-AM-deep-dive.md#A3 |  | OpenNavo - opennavo/OpenNavo | WATCH
+- 2026-10-29-AM-deep-dive.md#A4 |  | Mesh LLM - Mesh-LLM/mesh-llm (register S49, deepened) | WATCH
+- 2026-10-29-AM-deep-dive.md#A5 |  | WishFish - kinghacker0/WishFish (defensive recognition only) | 
+- 2026-10-29-AM-deep-dive.md#B1 | @fork.cast_ | malicious-pdf - jonaslejon/malicious-pdf | LEARN-ONLY
+- 2026-10-29-AM-deep-dive.md#B2 | @esgeeks | Watcher - thalesgroup-cert/Watcher | TEST
+- 2026-10-29-AM-deep-dive.md#B3 | @voxaris_ai | Headroom - headroomlabs-ai/headroom | TEST
+- 2026-10-29-AM-deep-dive.md#B4 | @gittrend.io | ReelMimic - edenfunf/reelmimic | LEARN-ONLY
+- 2026-10-29-AM-deep-dive.md#B5 | @cracked.artificial | "3 free GitHub projects that will kill your subscription bill" - all three identified | 
+- 2026-10-29-AM-deep-dive.md#B6 | @githubsignals | Openjutsu - D3voz/openjutsu | WATCH
+- DdWWKxUFDmm |  |  | 
+- De2EFbZjBHi | @arwazaz_ | self-improving trading bot architecture | LEARN-ONLY
+- De2nMPixp_n |  |  | 
+- De7bDCrEw3a | @dayofexploits | ZOON | 
+- DeSJ_Gzo_n1 |  |  | 
+- DehqrYXlvC7 | @dayofexploits | WishFish | 
+- DeyOj96CRXH |  |  | 
+- DezDUl1R8hE | @chiefgyk3d | no caption | 
+- DfAWKNnjB9n | @gittrend.io | OpenNavo | WATCH
+- DfAkXOeIRBm | @archive.genocide | Zero Breach Toolkit | TEST
+- DfC10ExiGYa | @itstundeanthony | "erase" gate | LEARN-ONLY
+- DfCrknOAoua |  |  | 
+- DfD3ezoNn3K | @houseofhighlights + @bleacherreport | LeBron reaction | 
+- DfD43mlhtYR | @fuckjerry | "Team work" | 
+- DfD5SUxO3KU | @donovanlancome + @houstontips | Houston house | 
+- DfD6GpPu2mn | @pjtradesnq | trading emotion post | 
+- DfDI4ByApuO |  |  | 
+- DfDm-KKPmsL | @thetradingfraternity | Anthropic/biotech claim | 
+- DfE-_PLmHgA | @quantscience_ | no caption | 
+- DfEBpHnAatB | @restructureai | "Private AI Operating System" | WATCH
+- DfECbUpAclR | @esim3400 | Brewers World Series post | 
+- DfECruPtam2 | @mlb | World Baseball Classic / World Series champion | 
+- DfFAAhWiRDu | @gittrend.io | Univer | TEST
+- DfFQH_VRtmo | @angus.sewell | brand commentary + "launch" gate | LEARN-ONLY
+- DfFSZDvN6oV | @kem_glitch | LLM-wiki commentary | 
+- DfFVOetH50Y | @quantscience_ | no caption | 
+- Dd7EFOEk9u4 | @dayofexploits | CamXploit (offensive tool - recognition only) | 
+- DdErmDuNMwb | @mattjayy | Florida driver license database breach | 
+- De4hFzOhl2h | @lil.timm | #21 @lil.timm - no caption, Houston | 
+- De9us3NAi0A | @gittrend.io | Claude SEO (the reel's gate hides a real, large repo) - TEST | TEST
+- Dee733jvYUT | @githubprojects | OOMWOO open-source robot vacuum ⭐ | WATCH
+- DejSYdxIvhX | @neuron.machinelearning | 20 ML algorithms cheatsheet | LEARN-ONLY
+- Deld9TBjYyr | @dailydoseofds_ | Opik, self-hosted AI observability stack ⭐ | TEST
+- DerepBfSJSK | @drcintas | GATE "OPEN": YouPi-PG, zero-fee payment gateway ⭐ | WATCH
+- Dezvqx1mK8L | @d3ndr1t30x | PHP2Shell attribution correction ⭐ | LEARN-ONLY
+- DfA6007FPif | @specialreport | "PROJECT FORTRESS" DoD commentary | 
+- DfAIPrAtteM | @kem_glitch | "Verification is how you move" ⭐ | LEARN-ONLY
+- DfAcqZMRyE7 | @bentellect | #30 @bentellect - comedy | 
+- DfBSp6Cvi0g | @thehackernews | CyberStrikeAI / "44 AI agents" - LEARN-ONLY (defensive) | LEARN-ONLY
+- DfC_MhBMF90 | @mrintentional_ | #24 @mrintentional_ - motivational | 
+- DfDD1omPmkc | @hurdles | #18 @hurdles - Burfict reel | 
+- DfDXKV4ziBl | @khanjicyber | stolen-iPhone "secret text" location trick - LEARN-ONLY | LEARN-ONLY
+- DfDvlRYDTqa | @dani_white12 | fashion | 
+- DfE81EDqvX7 | @therealyanjigb | "Grok Bot" self-improving prompt loop - LEARN-ONLY | LEARN-ONLY
+- DfEFp16SQhA | @brwalkoff | Brewers World Series final out | 
+- DfERlLZqLRp | @solarcastarchive | #20 @solarcastarchive - "next lockdown will be digital" | 
+- DfEZ5o1Ohqu | @remonbiz | "AI slop must be destroyed" - LEARN-ONLY (brief) | LEARN-ONLY
+- DfFKMj0zy_6 | @houseofhighlights | sports clip | 
+- DfFWKciMO5d | @alpha_leaders | #23 @alpha_leaders - Jio Platforms IPO | 
+- DfFXDxkBKze | @carterperez.dev | "Hermes" malware investigation (dev series part 4) | LEARN-ONLY
+- DfFXPAROEKY | @dugoutforever | #28 @dugoutforever - Vogelbach champion-as-coach | 
+- DfFYhI6J6dH | @yung.planet | BMO cosplay (Nova personality source) - CONTEXT-ONLY | 
+- DfFZSNfqTMr | @ariacodez | GATE "DRIVE": 9Drive, pooled Google Drive storage | LEARN-ONLY
+- DfFaLtkgTMv | @shootwithali | fashion (Friday the 13th mini dress, Hot Topic) | 
+- DfFag3qRs_U | @alexxsharpx | #27 @alexxsharpx - personal outfit post | 
+- DfFap46uSJf | @bleacherreport | #25 @bleacherreport - LaMelo/Kuminga timeout clip | 
+- 2026-10-29-explore-triage.md#1 |  | codebase-memory-mcp - FLAG | 
+- 2026-10-29-explore-triage.md#2 |  | thelocktalk anytime-TD splits - numbers hold (convention-dependent) | 
+- 2026-10-29-explore-triage.md#3 |  | Kimi K3.1 Pro claims (ohmo.ai caption) - checked against Moonshot official sources only | 
+- 2026-10-29-explore-triage.md#ngs-program-tracker-line-2026-10-29-n | @nextgenstats | NGS program tracker line (2026-10-29): | 
+- 2026-10-29-explore-triage.md#onyx-platform-real-onyx-dot-app-onyx |  | Onyx platform: | 
+- 2026-10-29-explore-triage.md#openbot-ig-explainer-simplifyinai-sep |  | OpenBot (IG explainer, simplifyinai Sep 2): | 
+- 2026-10-29-explore-triage.md#saluki-27b-exists-conwayresearch-unde |  | Saluki 27B: | 
+- 2026-10-29-explore-triage.md#thelocktalk-nflverse-methodology-post |  | thelocktalk nflverse methodology post → Garrett's doctrine, mapped: | 
+- Dd_vtriAntp | @cracked.artificial | three open-source projects that blur the watch/watched line - LEARN-ONLY | LEARN-ONLY
+- De3LDv0M9TC | @khanjicyber | Hacking Team, 2015 - LEARN-ONLY | LEARN-ONLY
+- De6yhg9TK4M | @aerielengland | lifestyle/relationship humor - CONTEXT-ONLY | 
+- Deh2UKGlL9F | @academiaciberseguridad | oh-my-hermes ⭐ - TEST | TEST
+- Delxw_EmVkn | @simplifyinai | VoiceStudio (payload already in corpus) - WATCH | WATCH
+- DeqJ4iQmZyE | @simplifyinai | VideoSOS 2 - WATCH | WATCH
+- DfAZq9Kv25Y | @hotsimpss | no caption - CONTEXT-ONLY | 
+- DfC_6IkmDKw | @bleacherreport | Bronny James / G League roster news - CONTEXT-ONLY | 
+- DfCvhb6o2__ | @nugget | four years of hair, one wig - CONTEXT-ONLY | 
+- DfDT-o5iGoE | @tmztv | streamer's $12,000 restaurant tab - CONTEXT-ONLY | 
+- DfDbCitAeZ4 | @wgnnews | Caleb Williams $12K cleat fine - CONTEXT-ONLY | 
+- DfDddbeRdsg | @officialorlandobrown33 | no caption - CONTEXT-ONLY | 
+- DfDg7HhR1zY | @yourlinemate | sports skit - CONTEXT-ONLY | 
+- DfDq72AuaD6 | @bleacherreport | Garrett Wilson / Jets trade rumors - CONTEXT-ONLY | 
+- DfDsp2MMbYM | @sebastienandrade | entertainment - CONTEXT-ONLY | 
+- DfEGebQRUxk | @sportscenter | Contreras answers in English - CONTEXT-ONLY | 
+- DfEIp5FO7yh | @bleacherreport | Heat's first win "in the Giannis era" - CONTEXT-ONLY | 
+- DfFWLSiFmw_ | @hoodratchetv | unsealed court documents, 2011 disappearance - CONTEXT-ONLY | 
+- DfFfcKexLed | @mlb | Brewers World Series POV - CONTEXT-ONLY | 
+- DfFfuREifXb | @bviral | animal comedy - CONTEXT-ONLY | 
+
+#### 2026-10-30 (588 records)
+
+- DcD1vwCtGGX | @mirkovicdev | A blueprint claim: four open-source repos wired into one trading system covering forecasting, portfolio construction, ex | TEST
+- DdJUE1XjYzk | @git.radar | A screen-scroll of a GitHub repo collecting structured notes on Alex Xu's two system-design interview books: scaling, co | LEARN-ONLY
+- De9CSm4Ijv4 | @kerem.tech | A practitioner list of seven free Burp Suite extensions from the in-app BApp Store, each with a concrete function (parap | TEST
+- DewW-AwCHKS | @howtowebdev_ | A showcase of Flectar Mail: a native, from-scratch email client pitched on speed (instant startup, as little as 90MB RAM | WATCH
+- DfDFaKhj6sy | @yung.planet | A Halloween-series costume/carousel post in the creator's animatronic-family theme (caption is an invitation to that the | 
+- DfDrUUdCMdQ | @meowwolfhouston | A walkthrough of Meow Wolf Houston's Halloween setup: pumpkin-lined alley, a faux community-radio room, and a blacklight | 
+- DfFZRMMitTy | @itsphilrypz | A self-promotional carousel for building AI-generated faceless social pages in 2026 | LEARN-ONLY
+- DfFy0eBRJu9FKPqR7vbpMO-8_ZIehBxnLU6JfE0 | @baseballchance |  | 
+- DfGCYUMzcXh | @legendz_prod | A lip-reading breakdown of a Warriors-Grizzlies confrontation involving Zach Edey and Draymond Green (caption + stored d | 
+- DfGRd7yxI-u | @brewers | The official Brewers account's on-field World Series celebration reel: players mobbing home plate, the trophy lift, conf | 
+- DfGnxG6NNt1 | @mlb | MLB's clip of Brewers reliever Trevor Megill, immediately after closing out the World Series, putting his wedding ring b | 
+- DfHVQOkKH5Q | @bobmenery | A selfie-style hiring announcement: the creator says he's bringing on assistants via his Kick channel, framing it as a d | 
+- DfHj358jzk7 | @quantscience_ | A carousel with an empty caption; the feed-level hint is a crossword/meme text screenshot | 
+- DfHk2BxAUyz | @wired | WIRED's report on the Binance theft and the freeze race (caption, paraphrased): roughly $6.3B siphoned across chains sta | LEARN-ONLY
+- DfHl0kbGRBh | @simplifyinai | A list post claiming Claude can now help make movies with code-based animation repos | TEST
+- DfHo63sipLK | @bringmethehorizon | A 14-slide anniversary carousel from the band marking 20 years since its debut era, with a short gratitude caption | 
+- DfHo6vnAOg0 | @dorlovsky | A telestrated film breakdown by a national NFL analyst of two Jordan Love touchdown passes against Carolina - one to the | LEARN-ONLY
+- DfHv6MdFPAm | @houstontexans | A Houston Sports Hall of Fame red-carpet reel honoring J.J | 
+- DfHvAFLOfoj | @bleacherreport | An arena-promotion clip: during a Halloween-themed Mavericks event, a fan in a Doncic jersey shoots free throws while a | 
+- DfHwYH5R0YE | @asherarwine | A faith-based fitness-coaching reel (episode 2 of a change-vs-comfort series): a night-street monologue framing comfort | LEARN-ONLY
+- DfHwxLcunnf | @dugoutforever | A news graphic reporting that Rays pitcher Nick Martinez will decline his mutual option and enter free agency, crediting | 
+- DfHxSo5j0RUARFm8VrX9qU_0-8QhQu4TFT9Oko0 | @1953left |  | 
+- DfHxeTeR_0i | @barstoolsports |  | 
+- 2026-10-30-MIDDAY-IG50.md#MID-36 | @1953left | 40th birthday reel (CONTEXT-ONLY) | 
+- 2026-10-30-MIDDAY-IG50.md#MID-45 | @baseballchance | "Just gonna leave this here" (CONTEXT-ONLY) | 
+- Dbn99qfIBz0 | @still_woozy | "Things are moving!" day-in-the-life vignette (CONTEXT-ONLY) | 
+- DbogqaAI2ZS | @mrtnbna | "Late Night Thunder" videography reel (CONTEXT-ONLY) | 
+- DcBwPT7RkT0 | @m_q3g | dawn field-path ambient reel (CONTEXT-ONLY) | 
+- DcMvWhnhQwJ | @neverproo | "Runaway" toast-song performance (CONTEXT-ONLY) | 
+- Dcd10LBS8c4 | @pathwithoutmap | first-person misty forest walk (CONTEXT-ONLY) | 
+- DcwtsKIxGnp | @jettfranzen | "one year can change everything" monologue (CONTEXT-ONLY) | 
+- Dcycyp_NkDn | @gittaione | convertible night-drive singalong (CONTEXT-ONLY) | 
+- De-hN5AgBj1 | @uhcougarmbk | UH basketball exhibition recap (CONTEXT-ONLY) | 
+- De4RyuXEqsY | @itslilypod | alt-jewelry carousel (CONTEXT-ONLY) | 
+- De4S1xTors4 | @calvinharris | festival headline set, "Like it was yesterday" (CONTEXT-ONLY) | 
+- De8SR2ZvQTy | @kieran.wk | silhouette field reel, #hopecore (CONTEXT-ONLY) | 
+- De8aOHCFe9S | @jordancandlish01 | Ontario men's retreat, Day 2 carousel (CONTEXT-ONLY) | 
+- DeDNFPkvGqI | @kieran.wk | "grace" forgiveness interview montage (CONTEXT-ONLY) | 
+- DeemNtusnLs | @innrsoul | Ye backstage "Off The Grid" clip (CONTEXT-ONLY) | 
+- DehNqwnKdwj | @bethanneep | fog-lake ambient voice reel (CONTEXT-ONLY) | 
+- DekjKATND-u | @syr7scene | dusk landscape montage with voice loop (CONTEXT-ONLY) | 
+- DepGWX3tq42 | @m_q3g | foggy hillside ambient reel (CONTEXT-ONLY) | 
+- DeqCVrHvPsM | @whethan | live EDM set, Atlanta (CONTEXT-ONLY) | 
+- DeuYF5RCl8g | @kumail.trades | trading-desk mindset monologue (CONTEXT-ONLY) | 
+- DexVnT4Bpe0 | @whethan | "10 years of When I'm Down" anniversary performance (CONTEXT-ONLY) | 
+- DfAJZWqgOji | @shootwithali | alt-outfit "2008 Zak Bagans" reel (CONTEXT-ONLY) | 
+- DfAQok-MkTS | @innrsoul | Ye on an SLR McLaren, still photo (CONTEXT-ONLY) | 
+- DfASgkYt5VH | @yung.planet | Monster High "Sarah Screams" look, 27/31 (CONTEXT-ONLY) | 
+- DfC6IHnMIbd | @yung.planet | FNAF Marionette look, 28/31 (CONTEXT-ONLY) | 
+- DfCZ-yBJK1Z | @kore_hoop | Coach K "be as tough as your mothers" clip (CONTEXT-ONLY) | 
+- DfEFLG3uMBo | @bleacherreport | "Brewed Different" Brewers image (CONTEXT-ONLY) | 
+- DfFLAihFVGS | @rollingloud | Carti "King Vamp" 2021 archive carousel (CONTEXT-ONLY) | 
+- DfFVnApNv-j | @revolt | J. Cole on men needing someone who listens (CONTEXT-ONLY) | 
+- DfFmhTPFNxA | @dugoutforever | William Contreras résumé carousel (CONTEXT-ONLY) | 
+- DfGPsvlM0t0 | @barstoolsports | Gruden's "Four T's" Texans rant (CONTEXT-ONLY) | 
+- DfGpCSvNC5G | @br_openice | NHL boarding major + ejection clip (CONTEXT-ONLY) | 
+- DfGxIUiS0ZK | @theshotclock + @GB | CAR@GB Watson "ambulance return" reaction reel (CONTEXT-ONLY) | 
+- DfHDr6vsayR | @neverproo | dated still-frame reel, "30 Oct 2026" (CONTEXT-ONLY) | 
+- DfHio4WBfCH | @yourhopecityworship | Houston worship moment + service invite (CONTEXT-ONLY) | 
+- DfHkS9DiVC7 | @parasmadan.in | family anti-voice-clone-scam protocol (LEARN-ONLY) ★ strongest find of this pass | LEARN-ONLY
+- DfHpIf8Bxkk | @themacrobarista | sub-100-calorie macchiato recipe + MenuFit plug (CONTEXT-ONLY) | 
+- DfHqr_2z1RJ | @houseofhighlights | student-section "LeBron" chant (CONTEXT-ONLY) | 
+- DfHrPPvAH-I | @appinventiv4ai | 2005 Facebook office archival footage (CONTEXT-ONLY) | 
+- DfHuNAqRtY7 | @texaswildlifepark | baby tiger enclosure reel + booking terms (CONTEXT-ONLY) | 
+- DfHu_w2ptwt | @cedar_springs_tattoo | Halloween flash party promo, Dallas (CONTEXT-ONLY) | 
+- DfHvhfgT-Zn | @houseofhighlights | DIY Iron Man cosplay clip (CONTEXT-ONLY) | 
+- DfHvsurOn8A | @crowntheempire | "violet" music video clip (CONTEXT-ONLY) | 
+- DfHxBmJO9Dh | @dr.nicolefein | veterinarian floor-with-patient reel (CONTEXT-ONLY) | 
+- DcNOMyTCXmO | @githubsignals | @githubsignals - reel - Mixamo LLM Mocap - LEARN-ONLY | LEARN-ONLY
+- DcYD0IRSdTd | @fidetolabs | @fidetolabs - reel - building an AI trading agent + backtesting dashboard - LEARN-ONLY | LEARN-ONLY
+- Dc_cgg-ETAF | @git.radar | DeerFlow 2.0 (ByteDance) - TEST | TEST
+- DcqtmdrtxUv | @rabixsecurity | SIGIT: 12 OSINT tools in one menu - LEARN-ONLY | LEARN-ONLY
+- Dd-PobSJJiO | @glue.guy | @glue.guy - reel - comedy clip - CONTEXT-ONLY | 
+- Dd2lP8fMI64 | @dylanp0rter | @dylanp0rter - reel - long-toss distances - CONTEXT-ONLY | 
+- DdEmkmTTKMU | @jacobnach | @jacobnach - reel - personal clip - CONTEXT-ONLY | 
+- DdnGgQBTc8x | @prathamunpluggedd | @prathamunpluggedd - reel - follow/comment gate, list unobtained - CONTEXT-ONLY | 
+- DdrPPALI9iA | @justinmendez.ai | NVIDIA Model Optimizer - TEST | TEST
+- Ddtzn2Wi5rM | @ej_jones21 | "our best pop yet" (playing catch) - CONTEXT-ONLY | 
+- DdvuXXqp_cp | @aynnxox | MIDI keyboard performance - CONTEXT-ONLY | 
+- De-Z4MyvQj7 | @thetradingfraternity | @thetradingfraternity - reel - bond-market signal claim - CONTEXT-ONLY | 
+- De0LtiLO3TA | @davecto | "Top 9 Free AI Tools Trending on GitHub" card stack - LEARN-ONLY | LEARN-ONLY
+- De17dq1qILS | @ariacodez | ChatLLM by Abacus AI (partner post) - WATCH | WATCH
+- De1mAq9oaDP | @sleppyeric | @sleppyeric - reel - system-design interview content - CONTEXT-ONLY | 
+- De2PP3hxlVu | @azizelia_ | @azizelia_ - reel - caption-only self-tag - CONTEXT-ONLY | 
+- De4nm5IE5PQ | @brochbuilds | Top-10 Claude/Codex security skills; Cloudflare's audit skill at #1 - TEST | TEST
+- De5j2l3Rvnz | @choctiv | @choctiv - reel - mood post - CONTEXT-ONLY | 
+- De7onhOudri | @mikedaddino__ | Kendal Daniels: stretcher to pick-six in one week - CONTEXT-ONLY | 
+- De7wnZsmq93 | @samanthathebat | @samanthathebat - carousel - photo dump - CONTEXT-ONLY | 
+- De8SbHvAgbL | @daily.darkhumor | @daily.darkhumor - reel - meme post - CONTEXT-ONLY | 
+- De9PZ7HoDG-qiM8N1azRt9ZO0aYjQXgP0rg64Y0 | @stevewhaley4 | ballpark photo, League City - CONTEXT-ONLY | 
+- De9ZzxeAJ76 | @mosseri | Instagram "Features" (longer video) - LEARN-ONLY | LEARN-ONLY
+- DeFZqsOPZ6P | @heismans | @heismans - reel - player stops concussed QB returning - CONTEXT-ONLY | 
+- DeI0qbPDEx5 | @open.source.trend | openGym: self-hosted fitness tracker - WATCH | WATCH
+- DeKYxFGNOIM | @michaelpkocher | Six documents before vibe-coding a business website - LEARN-ONLY | LEARN-ONLY
+- DeSYR9fxKbV | @charlieautomates | @charlieautomates - reel - the Claude Code content-team playbook - LEARN-ONLY | LEARN-ONLY
+- DeWwSrVtO36 | @batboysbaseball | @batboysbaseball - reel - Skattebo pitching speculation - CONTEXT-ONLY | 
+- DeYZpq3gthM | @githubsignals | @githubsignals - reel - Motionmaxxing ⭐ - TEST | TEST
+- De_yi6OGcs6 | @simplifyinai | @simplifyinai - carousel - Halupedia / vibeserver - LEARN-ONLY | LEARN-ONLY
+- DeajoeCuFZA | @jarondedwards | 3 GitHub repos for learning Kubernetes - LEARN-ONLY | LEARN-ONLY
+- Decfry7APJB | @garyvee | "You didn't waste time, you learned" - CONTEXT-ONLY | 
+- DekekwLTMvS | @thisistots | @thisistots - reel - anterior pelvic tilt, Ep. 23 - CONTEXT-ONLY | 
+- DendYAjnSco | @d3ndr1t30x | @d3ndr1t30x - carousel - HexStrike AI - LEARN-ONLY | LEARN-ONLY
+- DennRLHD3vg | @gittrend.io | freehire (open-source job search engine) - TEST | TEST
+- DepbCpFk6k6 | @dayofexploits | @dayofexploits - photo - Black-Water (phishing kit - recognition only) - CONTEXT-ONLY | 
+- DepkEdsBdU_ | @theianchristianson | Confidence-over-talent motivational talk - CONTEXT-ONLY | 
+- Deqb2sjo9bv | @declan.middleton | AndroRAT demo - CONTEXT-ONLY | 
+- DerGEYPzTJx | @zerodaydev | "ZERODAYDEV ENGINE v5.0" payload tool - CONTEXT-ONLY | 
+- Der_yIMj1JD | @kings_slowpitch_softball | Women's USSSA A Worlds recap - CONTEXT-ONLY | 
+- DeryocTm9FX | @dayofexploits | @dayofexploits - photo - DomainScrapeX (offensive recon - recognition only) - CONTEXT-ONLY | 
+- DeuX9EEjMCj | @jackrhysider | Darknet Diaries EP 181: the phone-intrusion story - LEARN-ONLY | LEARN-ONLY
+- DevVTopkRwf | @simplifyinai | @simplifyinai - carousel - Harness² - LEARN-ONLY | LEARN-ONLY
+- DewacaCkrBU | @codingknowledge | Maths-for-ML roadmap - LEARN-ONLY | LEARN-ONLY
+- Dex4sUYAgFE | @fuckjerry | inflatable dog costume vs the pack - CONTEXT-ONLY | 
+- DexLWKlgrBA | @githubsignals | @githubsignals - reel - A-T-A-S ⭐ - LEARN-ONLY | LEARN-ONLY
+- DexpVLMT5Fb | @neurobasedtraining | @neurobasedtraining - reel - glute-release training ritual - CONTEXT-ONLY | 
+- Dez-Ev2y0Xn | @ariacodez | "Use every internet connection at the same time" (adapter bonding) - LEARN-ONLY | LEARN-ONLY
+- DezN3iPBq-_ | @playverse.hq | @playverse.hq - reel - the missed kick that found a tumor - CONTEXT-ONLY | 
+- DezPlWGICLT | @tn_dhinton | personal photo post - CONTEXT-ONLY | 
+- Dezci9bh_4T | @billieeilish | @billieeilish - reel - artist post - CONTEXT-ONLY | 
+- Dezr9yGoMj_ | @mulkallah77 | @mulkallah77 - photo - bulk Gmail creation / anti-detection automation - CONTEXT-ONLY | 
+- DeztFE2sMjn | @feelwellbyanna | @feelwellbyanna - reel - wellness clip - CONTEXT-ONLY | 
+- DfA0bfFji3g | @gittrend.io | @gittrend.io - reel - curated LeetCode lists by company (gated, unresolved) - WATCH | WATCH
+- DfA1YzKPZFD | @yung.planet | @yung.planet - reel - "CLASS IS IN SESSION" - CONTEXT-ONLY | 
+- DfA4ZNctBq2 | @officialodddanny | Giant hogweed explainer - CONTEXT-ONLY | 
+- DfAY9PWFuEX | @winningnmindset | "Good news nobody talks about" (16 slides) - CONTEXT-ONLY | 
+- DfAZ7jmOmXu | @akatsuki.eu | @akatsuki.eu - reel - cat content - CONTEXT-ONLY | 
+- DfAa76ilR2i | @jordancandlish01 | men's retreat, day of "light" - CONTEXT-ONLY | 
+- DfB0HxSlGDW | @gittrend.io | @gittrend.io - reel - two design skills for AI coding tools (gated, unresolved) - WATCH | WATCH
+- DfBcLpQxOrJ | @fuckjerry | treadmill firewood conveyor - CONTEXT-ONLY | 
+- DfC13PuDCHY | @i70things | Arapahoe Basin opening day - CONTEXT-ONLY | 
+- DfC1pLYoa0c | @hoodratchetv | @hoodratchetv - photo - Masterson conviction upheld (news) - CONTEXT-ONLY | 
+- DfC22HtCnQ4 | @spongebobradio | Chief Keef music clip - CONTEXT-ONLY | 
+- DfC3beZgqSA | @gittrend.io | NectarLink: phone↔PC over your own LAN - TEST | TEST
+- DfC8jXrCpep | @starter_story | @starter_story - photo - founder interview: the 4-step UGC system - LEARN-ONLY | LEARN-ONLY
+- DfCtCzYxB6h | @bucket.science | @bucket.science - reel - Kyrie step-back breakdown - CONTEXT-ONLY | 
+- DfCugQCFVHP | @jordancandlish01 | men's retreat recap + Sedona dates - CONTEXT-ONLY | 
+- DfCvMBpB8-M | @fuckjerry | @fuckjerry - reel - NYC photo clip - CONTEXT-ONLY | 
+- DfCx4WEMJcI | @wjpearce_ | AIGoat (AI security training playground) - TEST | TEST
+- DfCzVWCRi-L | @illenium | ILLENIUM × Bring Me The Horizon, live from Sphere - CONTEXT-ONLY | 
+- DfCzWqvAEY1 | @shootwithali | @shootwithali - photo - fashion photo - CONTEXT-ONLY | 
+- DfD0RXxiThn | @bleacherreport | Bam & Giannis give Heat first win - CONTEXT-ONLY | 
+- DfD30zivdIp | @aceworldco | @aceworldco - reel - social-skills skit - CONTEXT-ONLY | 
+- DfD5y0wuLh_ | @bleacherreport + @houseofhighlights | @bleacherreport + @houseofhighlights - reel - Nembhard highlight - CONTEXT-ONLY | 
+- DfD8O9INZco | @nbaonespn | @nbaonespn - reel - highlight clip - CONTEXT-ONLY | 
+- DfD9KMul4fFMbJbehBiimTPVm-fQs6jPpu0nb80 | @stevewhaley4 | Weekday lunch, a gifted bottle, cigars inbound - CONTEXT-ONLY | 
+- DfDCxKBImTR | @jettfranzen | "You will always care what people think" - CONTEXT-ONLY | 
+- DfDWQKlBpXw | @knowgood | @knowgood - reel - EDM/dubstep clip - CONTEXT-ONLY | 
+- DfD_VBfGQbV | @simplifyinai | @simplifyinai - carousel - Mesh LLM (payload already in corpus as S49) - LEARN-ONLY / WATCH (carried) | LEARN-ONLY
+- DfDaLXCCekK | @explain | Animation-studio villains debate - CONTEXT-ONLY | 
+- DfDfTSfvaUi | @crssd + @sidelinesources | @crssd + @sidelinesources - reel - Ernie Johnson's final season - CONTEXT-ONLY | 
+- DfDifnUOePv | @txst_hockey | @txst_hockey - reel - Texas State hockey home games promo - CONTEXT-ONLY | 
+- DfDs50koAXs | @heismans | @heismans - carousel - Luther Burden III stat line + dad moment - CONTEXT-ONLY | 
+- DfE2wdXFEjc | @artificialintelligencewing | Claude for Legal artifacts gallery - LEARN-ONLY | LEARN-ONLY
+- DfE7LeGRlT5 | @osintdefender | Armenia parliament brawl - CONTEXT-ONLY | 
+- DfEBWzbt1Ze | @mlb | @mlb - reel - Brewers champions clip - CONTEXT-ONLY | 
+- DfECK68ERua | @coloradoavalanche | @coloradoavalanche - carousel - dedication post - CONTEXT-ONLY | 
+- DfEF6tINCto | @mlb | Misiorowski's World Series emotion - CONTEXT-ONLY | 
+- DfEFS4URdhp | @fatpelicans | @fatpelicans - reel - Rays/Brewers World Series reaction - CONTEXT-ONLY | 
+- DfEG5cYNusg | @mlb | @mlb - reel - Contreras brothers moment - CONTEXT-ONLY | 
+- DfEJcn0AAQL | @mlb | @mlb - reel - Contreras emotion clip - CONTEXT-ONLY | 
+- DfEKGBliZ94 | @githubsignals | @githubsignals - reel - Freefield ⭐ - WATCH | WATCH
+- DfEKbb5xK_Z | @mlb | @mlb - reel - Contreras family moments - CONTEXT-ONLY | 
+- DfEM4EmOiPz | @bleacherreport | @bleacherreport - reel - Yaxel Lendeborg / Lakers rematch hype - CONTEXT-ONLY | 
+- DfEYSeCPB-a | @thehackernews | @thehackernews - photo - VMware ESX zero-day / Warp Panda - LEARN-ONLY | LEARN-ONLY
+- DfEwmQ4OIHJ | @remonbiz | "Anthropic hacked by startup" (Cathedral) - LEARN-ONLY | LEARN-ONLY
+- DfF0Lrcjfru | @dayofexploits | OWASP Nettacker - LEARN-ONLY | LEARN-ONLY
+- DfF14qsMMSN | @jrrivas17 | @jrrivas17 - photo - PRIME Apparel "FORGIVEN" hoodie promo - CONTEXT-ONLY | 
+- DfF1geUSF2l | @youngguru763 | REA: Reverse Engineer Anything - TEST | TEST
+- DfF27Vit_xq | @fuckjerry | @fuckjerry - reel - comedy clip - CONTEXT-ONLY | 
+- DfF2mLlDF6J | @brfootball | Ronaldo & João Felix for Al-Nassr - CONTEXT-ONLY | 
+- DfF3Xj7ypju | @ghoulhost | @ghoulhost - reel - Horror Show exhibit, Academy Museum - CONTEXT-ONLY | 
+- DfF7CxvO3xW | @thomaskralow | @thomaskralow - reel - "BINANCE JUST GOT HACKED FOR $2,7 BILLION" - CONTEXT-ONLY | 
+- DfF9Dobktj3 | @drivelinebaseball | Kyle Tucker swing-damage analysis - LEARN-ONLY | LEARN-ONLY
+- DfFD-jWAzb7 | @rockstargames | @rockstargames - photo - GTA VI original score announcement - CONTEXT-ONLY | 
+- DfFFGpzxcEe | @dibratto | hattip-linkedin-os: LinkedIn strategy as a Claude skill - TEST | TEST
+- DfFIQlTSi6t | @the_cyber_trainer | @the_cyber_trainer - photo - TOP 100 OSINT TOOLS list - LEARN-ONLY | LEARN-ONLY
+- DfFJXW2OADg | @bleacherreport | Nembhard sells the clip on LeBron - CONTEXT-ONLY | 
+- DfFK-BzxRcy | @brwsports | @brwsports - reel - Steph Curry / WNBA jersey moment - CONTEXT-ONLY | 
+- DfFK-iuhm-- | @baroi.ai | @baroi.ai - reel - "Open Flow" visual app builder (gated, unresolved) - WATCH | WATCH
+- DfFK_-NCPAU | @hashem.alghaili | Reflect Orbital "sunlight-as-a-service" test - CONTEXT-ONLY | 
+- DfFR3zHAYM9 | @houstontexans | "1 day in the city of Houston" (Tank Dell) - CONTEXT-ONLY | 
+- DfFSLC1OPVB | @bleacherreport | Collin Sexton defense clip - CONTEXT-ONLY | 
+- DfFSN1vlcw3 | @brigitteortizofficial | @brigitteortizofficial - carousel - fashion/model carousel - CONTEXT-ONLY | 
+- DfFSNnsAYKy | @californiapost | California bullet-train chief resigns - CONTEXT-ONLY | 
+- DfFTlbasptZ | @julianmajin | Halloween entertainment clip - CONTEXT-ONLY | 
+- DfFU31OAN9c | @espn | @espn - reel - Contreras sandwich-seller gesture - CONTEXT-ONLY | 
+- DfFUcQLO0cX | @rwgates | TJR "Egypt is in Africa" viral clip - CONTEXT-ONLY | 
+- DfFVy0FATyv | @githubsignals | @githubsignals - reel - FreeVideo ⭐ - WATCH | WATCH
+- DfFWJqcj5__ | @dailymail | @dailymail - reel - France riot footage / reinforced glass - CONTEXT-ONLY | 
+- DfFZ0DcRd7P | @jettfranzen | "the game gets more fun the less it matters" - CONTEXT-ONLY | 
+- DfF_2Z7jJbN | @boardroom | Alphabet's ~$500B one-day loss - CONTEXT-ONLY | 
+- DfFa7WrpZWP | @reed.salmon | religious/political commentary - CONTEXT-ONLY | 
+- DfFg-w2AFZn | @pinkchyuwu + @iceninekills | @pinkchyuwu + @iceninekills - reel - Halloween Horror Nights collab - CONTEXT-ONLY | 
+- DfFhPCyie8k | @bleacherreport | @bleacherreport - carousel - Yaxel Lendeborg's 7 turnovers - CONTEXT-ONLY | 
+- DfFiSiSF3yB | @polymarketmoney + @metav3rse | @polymarketmoney + @metav3rse - carousel - Alphabet "~$500B single-day loss" claim - CONTEXT-ONLY | 
+- DfFjMRHMrJw | @hollyfurtick | Faith/reflection reel - CONTEXT-ONLY | 
+- DfFkPhGxlU5 | @bringmethehorizon | @bringmethehorizon - reel - stadium tour announcement - CONTEXT-ONLY | 
+- DfFmOaFJoBk | @cami.hotdogs | Uber-driver comedy clip - CONTEXT-ONLY | 
+- DfFmZcbD-lu | @gittrend.io | @gittrend.io - reel - OpenMuse ⭐ - WATCH | WATCH
+- DfFmiCSBKkB | @zaya_wags | Halloween comedy clip - CONTEXT-ONLY | 
+- DfFp2cNFOAw | @toppsdugout + @topps | @toppsdugout + @topps - carousel - Contreras World Series MVP card moment - CONTEXT-ONLY | 
+- DfFpNoVv8Vx | @pinkchyuwu | @pinkchyuwu - reel - Elvira Halloween post - CONTEXT-ONLY | 
+- DfFpmMKgYgR | @espn | @espn - reel - The Miz World Series shutout quote - CONTEXT-ONLY | 
+- DfFqLBYnGdC | @secrethouston | Houston freeway closures, Halloween weekend - CONTEXT-ONLY | 
+- DfFtXUkyp8X | @realnewsnobullshit | Truth API: paid 50-millisecond politics - LEARN-ONLY | LEARN-ONLY
+- DfFvliNJ5XN | @brwsports | @brwsports - reel - Atlanta Dream sellout crowd - CONTEXT-ONLY | 
+- DfFwK_1mvOT | @jrrivas17 | @jrrivas17 - photo - PRIME Apparel FORGIVEN hoodie, second post - CONTEXT-ONLY | 
+- DfFxV4dSwfg | @therundownai | @therundownai - photo - the Pentagon agent story (WIRED) ⭐ - LEARN-ONLY | LEARN-ONLY
+- DfFxmmjpsem | @eurothrottle | "Context Rot" jailbreak claim - LEARN-ONLY | LEARN-ONLY
+- DfFzWpgDPMe | @marvelstudios | Patrick Stewart memorial - CONTEXT-ONLY | 
+- DfG1k77qqyu | @bobmenery | Kick stream promo - CONTEXT-ONLY | 
+- DfG4NSuAHj0 | @mlbonfax | Trevor Bauer meltdown clip - CONTEXT-ONLY | 
+- DfG75rhpWnv | @jadeyeesmith | Indie band performance ("female rage" shoegaze) - CONTEXT-ONLY | 
+- DfG8R7TDC_c | @astrophilesz | Rural population undercount study - LEARN-ONLY | LEARN-ONLY
+- DfG9CoijnES | @gittrend.io | VModal for Flutter (search inside video by describing it) - WATCH | WATCH
+- DfGEbIAlJ4f | @gittrend.io | @gittrend.io - reel - Evenfire ⭐ - TEST | TEST
+- DfGFZQyyWN2 | @zoeroseziegler | @zoeroseziegler - reel - peptides promo (gate) - CONTEXT-ONLY | 
+- DfGGJv_xOr3 | @pjtradesnq | @pjtradesnq - reel - Binance hack "breaking" reel - CONTEXT-ONLY | 
+- DfGHXlNj80Q | @thecybersecurityhub | @thecybersecurityhub - photo - Binance "$5.8B theft probe" claim - CONTEXT-ONLY | 
+- DfGI2gnPGJc | @worldstar | PortMiami cruise arrest news - CONTEXT-ONLY | 
+- DfGJfWNJw3v | @mlb | @mlb - reel - lifelong fan sees the title - CONTEXT-ONLY | 
+- DfGKGuoRd3- | @polymarketmoney | @polymarketmoney - reel - Binance "$5.8B hack" claim - CONTEXT-ONLY | 
+- DfGKOQlT9_U | @houseofhighlights | @houseofhighlights - reel - reaction clip - CONTEXT-ONLY | 
+- DfGKmbuBEDq | @912pov | baseball strikeout-challenge clip - CONTEXT-ONLY | 
+- DfGL-0LjEHC | @escapehalloween | @escapehalloween - carousel - event weather forecast - CONTEXT-ONLY | 
+- DfGL_FSgRHi6B7PQkPS5A3aiT1-4Fg9K-LgfKQ0 | @paamsls | @paamsls - carousel - photo dump - CONTEXT-ONLY | 
+- DfGNxefPm59 | @thetradingfraternity | @thetradingfraternity - reel - Santa rally / midterm-year history claim - CONTEXT-ONLY | 
+- DfGPJjRjZ4x | @nfloncbs | @nfloncbs - reel - Nelson vs Simmons matchup note - CONTEXT-ONLY | 
+- DfGQvuBum96 | @rwgates | Binance/AI teaser - CONTEXT-ONLY | 
+- DfGU2ZJxS6I | @bridger_pennington | Polymarket / Binance / DHS hack cluster - CONTEXT-ONLY | 
+- DfGVO5alWTo | @bloombergbusiness | Binance suspends deposits/withdrawals - CONTEXT-ONLY (cluster: VERIFIED at primary source) | 
+- DfGWK8aGcKE | @adamschefter | champion Brewers visit Lambeau - CONTEXT-ONLY | 
+- DfGXlVCh_bn | @houcomets | Houston Comets reintroduction teaser - CONTEXT-ONLY | 
+- DfGaNVONTV5 | @hoodratchetv | "DoorDash acquires Instacart for $17B" - CONTEXT-ONLY | 
+- DfGdV4_xgh1 | @leaguealerts | Acuff 32 & 10 - CONTEXT-ONLY | 
+- DfGgJj7OSZI | @nfloncbs | drone delay clip - CONTEXT-ONLY | 
+- DfGg_7MikYC | @gittrend.io | Laya-CoreML - WATCH | TEST
+- DfGjlh5u-gW | @nfloncbs | NFL comedy moment - CONTEXT-ONLY | 
+- DfGkwawiMFv | @escapehalloween | Escape 2026 event promo - CONTEXT-ONLY | 
+- DfGl47omYh6 | @simplifyinai | NVIDIA LocateAnything - TEST | TEST
+- DfGma_4Bjvg | @realnewsnobullshit | Binance heist explainer, the consistent telling - CONTEXT-ONLY | 
+- DfGqBwDOaNL | @mikedaddino__ | Christian Watson injury-return moment (TNF, Panthers @ Packers) - CONTEXT-ONLY | 
+- DfGqjkzu4Xx | @nfloncbs | "Can Bryce Young turn the Panthers around?" - CONTEXT-ONLY | 
+- DfGrO6Oup_M | @leaguealerts | Zach Edey hits a three - CONTEXT-ONLY | 
+- DfGr_wTuwIO | @bleacherreport | Curry / Payton II clip - CONTEXT-ONLY | 
+- DfGs2rJEW4G | @arizonasfamily | Arizona crime news - CONTEXT-ONLY | 
+- DfGtNskjXuG | @buysiders | Binance $6.3B impact / $3B frozen - CONTEXT-ONLY (cluster: matches primary source) | 
+- DfGux37PYH1 | @thehackernews | Binance breach, THN telling - CONTEXT-ONLY | 
+- DfGycovOaQq | @bleacherreport | Cameron Boozer triple-double - CONTEXT-ONLY | 
+- DfGzR5Axxpv | @espnw | Lily Yohannes long-range goal (UWCL) - CONTEXT-ONLY | 
+- DfHCgs2k886 | @coinsauce | Binance: North Korea attribution telling - CONTEXT-ONLY | 
+- DfHG5WjNAnd | @tech_with_sandesh | 5 games that teach Linux - LEARN-ONLY | LEARN-ONLY
+- DfHGBY2plKp | @next.gear.tech | China AI-stock correction explainer - CONTEXT-ONLY | 
+- DfHJjuWqabV | @bobmenery | Kick stream spam instruction - CONTEXT-ONLY | 
+- DfHNvEEvKRQ | @thehackernews | Claude Code VS Code extension compromised (supply chain) - LEARN-ONLY | LEARN-ONLY
+- B-P-Y1PjGzt | @3blue1brown | B-P-Y1PjGzt | LEARN-ONLY
+- CAVAl3jAf0Y | @kdnuggets | CAVAl3jAf0Y | LEARN-ONLY
+- CApHTIIgKm4 | @kdnuggets | CApHTIIgKm4 | LEARN-ONLY
+- CJJp0thDzmY | @3blue1brown | CJJp0thDzmY | LEARN-ONLY
+- CNITd1bDs4q | @3blue1brown | CNITd1bDs4q | LEARN-ONLY
+- CVHauraFFiL | @kdnuggets | CVHauraFFiL | LEARN-ONLY
+- ClesxAHAD14 | @sentdex | ClesxAHAD14 | LEARN-ONLY
+- Cqai4QcrjOY | @sportlogiq | Cqai4QcrjOY | LEARN-ONLY
+- CrI-v7eLkTI | @sportlogiq | CrI-v7eLkTI | LEARN-ONLY
+- CukEFVqRAwD | @3blue1brown | CukEFVqRAwD | LEARN-ONLY
+- CvSlMePAUsa | @standupmaths | CvSlMePAUsa | LEARN-ONLY
+- DJElV6kR_3L | @3blue1brown | DJElV6kR_3L | LEARN-ONLY
+- DLbL66-yae1 | @sportlogiq | DLbL66-yae1 | LEARN-ONLY
+- DPjYMwSEe16 | @sportlogiq | DPjYMwSEe16 | LEARN-ONLY
+- DSTNh6ygZ2W | @fastpitchphysics | DSTNh6ygZ2W · ⚛ PHYSICS PRIORITY | LEARN-ONLY
+- DVZlQfoidGE | @californiapitchingdevelopment | DVZlQfoidGE · ⚛ PHYSICS PRIORITY | LEARN-ONLY
+- DX2pPd5Subp | @arya.ip_ | DX2pPd5Subp | LEARN-ONLY
+- DXHf7Dfj5vO | @wolframresearch | DXHf7Dfj5vO | LEARN-ONLY
+- DXinjYBlYGb | @nextgenstats | DXinjYBlYGb | LEARN-ONLY
+- DXsBxiHksxE | @nextgenstats | DXsBxiHksxE | LEARN-ONLY
+- DXsRWk1Ek2y | @nextgenstats | DXsRWk1Ek2y | LEARN-ONLY
+- DXtBGC7DU-R | @subhabrata.das.79 | DXtBGC7DU-R | LEARN-ONLY
+- DYiGfyJksR9 | @googledeepmind | DYiGfyJksR9 | LEARN-ONLY
+- DZjQ41KGD8- | @insightforge.ai | DZjQ41KGD8- | LEARN-ONLY
+- DZvwtXrKmy0 | @chrisoh.zip | DZvwtXrKmy0 | LEARN-ONLY
+- Da0KDW0EQ9- | @matlab | Da0KDW0EQ9- | LEARN-ONLY
+- Da3ezruEVa6 | @sohailshehzad445566 | Da3ezruEVa6 | LEARN-ONLY
+- DaRE32vFG7k | @armyard_ | DaRE32vFG7k · ⚛ PHYSICS PRIORITY | LEARN-ONLY
+- DalvLQlkUyi | @quant.abbad | DalvLQlkUyi | LEARN-ONLY
+- Db0xuskiCV4 | @homo_dataist | Db0xuskiCV4 | LEARN-ONLY
+- DbDDOiFCGiW | @eulerism_. | DbDDOiFCGiW | LEARN-ONLY
+- DbGpNHYEjJ5 | @scientists.ideas.sciences | DbGpNHYEjJ5 | LEARN-ONLY
+- DbLa5AJlRGo | @deeplearningai | DbLa5AJlRGo | LEARN-ONLY
+- DbUzNhkmHVg | @flmgradz | DbUzNhkmHVg | LEARN-ONLY
+- Db_POTxlHGz | @wolframresearch | Db_POTxlHGz | LEARN-ONLY
+- Dbo71i2Iteg | @areebacodes_akf | Dbo71i2Iteg | LEARN-ONLY
+- Dbs8PztRoef | @gate_aspirant07 | Dbs8PztRoef | LEARN-ONLY
+- DbswNB5MZmp | @madarwish22 | DbswNB5MZmp | LEARN-ONLY
+- DbwPMVmnzEU | @sloansportsconf | DbwPMVmnzEU | LEARN-ONLY
+- DbyyiH3jpS6 | @matlab | DbyyiH3jpS6 | LEARN-ONLY
+- Dc1ZtTMiVCH | @wolframresearch | Dc1ZtTMiVCH | LEARN-ONLY
+- Dc751XTt3kE | @techie_programmer | Dc751XTt3kE | LEARN-ONLY
+- DcOhWbqm3vK | @git.radar |  | 
+- DcOstWkIEra | @wolframresearch | DcOstWkIEra | LEARN-ONLY
+- Dc_X-WDjx4U | @dataxodyssey | Dc_X-WDjx4U | LEARN-ONLY
+- DcdzTVLBoO3 | @btswithmuks | DcdzTVLBoO3 | LEARN-ONLY
+- DcjRaeVhiAe | @amstatnews | DcjRaeVhiAe | LEARN-ONLY
+- DcjSSucB0au | @googledeepmind | DcjSSucB0au | LEARN-ONLY
+- DctYHaUuJvM | @wxll.hx | @wxll.hx - reel - installing MediaPipe in TouchDesigner (torinmb/mediapipe-touchdesigner) - LEARN-ONLY | LEARN-ONLY
+- Dd2gZZ8jnXO | @sloansportsconf | Dd2gZZ8jnXO | LEARN-ONLY
+- Dd4Z_QcDxri | @openai | Dd4Z_QcDxri | LEARN-ONLY
+- Dd7zygAhUBe | @sujar.tech | Dd7zygAhUBe | LEARN-ONLY
+- Dd9gfF1JGK3 | @angel.reese |  | 
+- DdClIrnoxxc | @just_go_bayesian. | DdClIrnoxxc | LEARN-ONLY
+- DdE6GUXvIJt | @googledeepmind | DdE6GUXvIJt | LEARN-ONLY
+- DdHUXY2N57B | @buntmusic |  | 
+- DdJT1oXGsUz | @dailystudysprint_ | DdJT1oXGsUz | LEARN-ONLY
+- DdKXMtKjRX7 | @kovasportstx | DdKXMtKjRX7 · ⚛ PHYSICS PRIORITY | LEARN-ONLY
+- DdRcVvaOvL9 | @wxll.hx | @wxll.hx - reel - TD30 day 29: five songs for TouchDesigner projects - LEARN-ONLY | LEARN-ONLY
+- DdSJ7usuqj7 | @lyssasphotodump_ | @lyssasphotodump_ - reel - EDM crowd, no performers visible - CONTEXT-ONLY | 
+- DdT4KXrpI4U | @_sportsball | DdT4KXrpI4U · ⚛ PHYSICS PRIORITY | LEARN-ONLY
+- DdXEYhSDEWc | @biloluvsmoney | @biloluvsmoney - reel - confrontational motivational rant - CONTEXT-ONLY | 
+- DdZK0UZn-4j | @codedsoul_05. | DdZK0UZn-4j | LEARN-ONLY
+- DddcAkUu2X7 | @talha.ai.dev | DddcAkUu2X7 | LEARN-ONLY
+- DdenBoKmMsv | @openai | DdenBoKmMsv | LEARN-ONLY
+- Ddfh4Pis4zf | @khanjicyber |  | 
+- DdjILEgDAQz | @catapultsports | DdjILEgDAQz | LEARN-ONLY
+- DdqyV_UO6Mh | @its_miss_anthony | DdqyV_UO6Mh | LEARN-ONLY
+- Ddr0rpmHxIo | @sloansportsconf | Ddr0rpmHxIo | LEARN-ONLY
+- DdrWmgHPzLW | @fatjoe |  | 
+- Ddt9rSxG6YV | @openai | Ddt9rSxG6YV | LEARN-ONLY
+- Dduo8YJP2sq | @dextermp4 | Dduo8YJP2sq · ⚛ PHYSICS PRIORITY | LEARN-ONLY
+- DdzWdhYkz9n | @openai | DdzWdhYkz9n | LEARN-ONLY
+- De-71GTN_pI | @voxaris_ai |  | 
+- De-8bsXikhE | @brewers |  | 
+- De-FDW5Ep7L | @johnnychanglive |  | 
+- De-oOnCx9e8 | @leaguealerts | @leaguealerts - reel - Gobert attempts two 3s off inbounds - CONTEXT-ONLY | 
+- De-qDqqJfnt | @i70things |  | 
+- De06uHEiJv4 | @dailydoseofds_ | De06uHEiJv4 | LEARN-ONLY
+- De1qf_Fk-Xn | @gittrend.io |  | 
+- De1uPdIIAVs | @motionlessinwhite | @motionlessinwhite - carousel - "R.I.P." enters active-rock top 5 - CONTEXT-ONLY | 
+- De1xqWHAR4e | @dailydoseofds_ | De1xqWHAR4e | LEARN-ONLY
+- De28-iVK5Kk | @toothpickdad_af |  | 
+- De2Bw7oFVgW | @jordancandlish01 | @jordancandlish01 - carousel - men's retreat, Day 0 - CONTEXT-ONLY | 
+- De3M0SCkagC | @leaguealerts | @leaguealerts - carousel - "LETS GET NEGATIVE!!" - CONTEXT-ONLY | 
+- De3RvBvt3Ee | @hudsonhaddon_ |  | 
+- De49-VnSucG | @thetradingfraternity |  | 
+- De6-9A8J0x- | @40shotit | @40shotit - reel - anime friendship monologue - CONTEXT-ONLY | 
+- De7w35xPR6P | @leaguealerts | @leaguealerts - reel - Luka hits the go-ahead three - CONTEXT-ONLY | 
+- De8pG7ZgRl9 | @dailydoseofds_ | De8pG7ZgRl9 | LEARN-ONLY
+- De94glsO5qs | @ryanfromcxmmunity |  | 
+- De95T2OPpod | @postwook | @postwook - reel - frame-by-frame moon animations - CONTEXT-ONLY | 
+- De9e-07oIV5 | @tn_dhinton | @tn_dhinton - carousel - group photo, "72 personalities" - CONTEXT-ONLY | 
+- De9jmvojcDw | @deeplearningai | De9jmvojcDw | LEARN-ONLY
+- De9kooiSQpW | @someonenamenicky | @someonenamenicky - reel - "buy crypto under 18, no KYC" - CONTEXT-ONLY, DO-NOT-USE | 
+- DeC3r4UJ-ZC | @drcsdataclinic | DeC3r4UJ-ZC | LEARN-ONLY
+- DeOuW_iEScm | @gm_test_series | DeOuW_iEScm | LEARN-ONLY
+- DePUA3Kl8NL | @deeplearningai | DePUA3Kl8NL | LEARN-ONLY
+- DeQ5SNWC992 | @shotsavant |  | 
+- DeQK8gllwwF | @deeplearningai | DeQK8gllwwF | LEARN-ONLY
+- DeQw-efDr8Q | @flmgradz. | DeQw-efDr8Q | LEARN-ONLY
+- DeR44SNExIs | @sloansportsconf | DeR44SNExIs | LEARN-ONLY
+- DeRujxsDIGH | @dailydoseofds_ | DeRujxsDIGH | LEARN-ONLY
+- DeUTUj7jd5M | @dailydoseofds_ | DeUTUj7jd5M | TEST
+- DeZQga2zJMg | @bolasupreme |  | 
+- De_N5k3iel7 | @dailydoseofds_ | De_N5k3iel7 | LEARN-ONLY
+- De_YJ4CuAiy | @niko.not.nico0 | @niko.not.nico0 - image - "Q as in cucumber" meme - CONTEXT-ONLY | 
+- DecPZAnOPsj | @camcshaw |  | 
+- Dee5cBTxrxq | @high.cheese.baseball | Dee5cBTxrxq · ⚛ PHYSICS PRIORITY | LEARN-ONLY
+- Deeh64wDLT1 | @mathworks | Deeh64wDLT1 | LEARN-ONLY
+- DegUW7YG_O1 | @dailydoseofds_ | DegUW7YG_O1 | LEARN-ONLY
+- DehWM9EPWY_ | @wiseforyourage |  | 
+- DehdMOkieoD | @wolframresearch | DehdMOkieoD | LEARN-ONLY
+- Dei66xlDH6y | @dailydoseofds_ | Dei66xlDH6y | LEARN-ONLY
+- DekQevgJki4 | @graduate_ml | DekQevgJki4 | LEARN-ONLY
+- DekTZFZGSI_ | @wolframresearch | DekTZFZGSI_ | LEARN-ONLY
+- DelkitOxO6c | @joshramos41 |  | 
+- DemTW0TJUQK | @openai | DemTW0TJUQK | LEARN-ONLY
+- DemfxCGl299 | @deeplearningai | DemfxCGl299 | LEARN-ONLY
+- Dep5koyuJT_ | @donnyod2 |  | 
+- DeqNeB2tuuS | @wenevergetyounger | @wenevergetyounger - reel - the "ghost" affirmation video - CONTEXT-ONLY | 
+- DetMVtSinZx | @dailydoseofds_ | DetMVtSinZx | LEARN-ONLY
+- Detw5kmy6li | @100xhumans | Detw5kmy6li | LEARN-ONLY
+- DeuMHDllBEm | @timmy.throws2hard | DeuMHDllBEm · ⚛ PHYSICS PRIORITY | LEARN-ONLY
+- DeuiR7zDH1j | @deeplearningai | DeuiR7zDH1j | LEARN-ONLY
+- Deuu6rfD2Fd | @i70things |  | 
+- DeuyoDmK4zO | @itsjakeshore | @itsjakeshore - reel - parking-garage dance clip - CONTEXT-ONLY | 
+- Dew_7zegm9X | @dallasmavs |  | 
+- DewmYRqMk6h | @gryffin | @gryffin - reel - underpass rave set - CONTEXT-ONLY | 
+- Dewtaehivzz | @pitchai.app | Dewtaehivzz · ⚛ PHYSICS PRIORITY | LEARN-ONLY
+- DeyV7ATIGQ6 | @dailydoseofds_ | DeyV7ATIGQ6 | LEARN-ONLY
+- DezE650kRK6 | @amstatnews | DezE650kRK6 | LEARN-ONLY
+- DezJcUbF2oZ | @catapultsports | DezJcUbF2oZ | LEARN-ONLY
+- DfA-7B7Pjqw | @ironsanctuaryapparel | @ironsanctuaryapparel - image - Halloween apparel drop - CONTEXT-ONLY | 
+- DfA1oarkt18 | @sumersports | DfA1oarkt18 | LEARN-ONLY
+- DfAPMUakQU4 | @elevationworship | @elevationworship - carousel - Elevation Nights tour dates, Feb-Mar - CONTEXT-ONLY | 
+- DfBNXgPtRle | @yourhopecity |  | 
+- DfBPFU9Ohjw | @scottbellow | @scottbellow - reel - drone ski footage, San Juans - CONTEXT-ONLY | 
+- DfBys9PjWsG | @dailydoseofds_ | DfBys9PjWsG | TEST
+- DfC0A_yxk3y | @elevationworship | @elevationworship - reel - Proverbs 3:5-6 encouragement - CONTEXT-ONLY | 
+- DfC1nD_R5GA | @crowntheempire | @crowntheempire - reel - release teaser, body-drag scene - CONTEXT-ONLY | 
+- DfC6jgMx8DT | @excision |  | 
+- DfCdpVMx-XG | @asherarwine |  | 
+- DfCs2gWsD6u | @the_typical_liberal |  | 
+- DfCt4tBoo6C | @howwnifty | DfCt4tBoo6C · ⚛ PHYSICS PRIORITY | LEARN-ONLY
+- DfCwRseDJXM | @quantscience_ | DfCwRseDJXM | LEARN-ONLY
+- DfCzlfQnBnO | @quantscience_ | DfCzlfQnBnO | LEARN-ONLY
+- DfD6txbRvYd | @rescueme_atl | @rescueme_atl - reel - Sophie, senior dog, adoption appeal - CONTEXT-ONLY | 
+- DfD98vHm5i9 | @bleacherreport | @bleacherreport - carousel - "Steph takes over Minnesota" - CONTEXT-ONLY | 
+- DfDCqlTCUbT | @hoodratchetv |  | 
+- DfDErscDgWB | @escapehalloween |  | 
+- DfDH7zINLhq | @tfg_mobiledetailing | @tfg_mobiledetailing - image - car-seat cleaning price menu, Austin - LEARN-ONLY | LEARN-ONLY
+- DfDPUrlvIWS | @mommysbundle |  | 
+- DfDWdVXkloI | @sumersports | DfDWdVXkloI | LEARN-ONLY
+- DfDdM5NS6B1 | @houstontexans | @houstontexans - reel - Toro rappels the ArcelorMittal Orbit, London - CONTEXT-ONLY | 
+- DfDdNyYCe_r | @livenationhouston |  | 
+- DfDobGiESJe | @leaguefits |  | 
+- DfDsuIntn6f | @elevationchurch |  | 
+- DfDtQVzCWZe | @asherarwine |  | 
+- DfDyn_2jLhF | @explain |  | 
+- DfE58fMnzLk | @quantscience_ | DfE58fMnzLk | LEARN-ONLY
+- DfEAddlG38H | @bleacherreport | @bleacherreport - carousel - Knicks 19-point comeback vs Bulls - CONTEXT-ONLY | 
+- DfEEJ2WRbzA | @darustrong | @darustrong - reel - birthday tribute to his wife - CONTEXT-ONLY | 
+- DfEHr5UitvB | @escapehalloween |  | 
+- DfEXf4ZgbHM | @dailydoseofds_ | DfEXf4ZgbHM | LEARN-ONLY
+- DfF-fOFghjT | @escapehalloween |  | 
+- DfF1ItGNSoR | @motionlessinwhite | @motionlessinwhite - reel - Sweat And Blood Tour leg 2 promo - CONTEXT-ONLY | 
+- DfF46WSyFFl | @brwsports |  | 
+- DfF7IPQvDgf | @texansyouthfb |  | 
+- DfFCI0uRAQw | @mister_optimal |  | 
+- DfFE9pMysIK | @natgeotravel | @natgeotravel - reel - Grenada, Best of the World 2027 - CONTEXT-ONLY | 
+- DfFFpjskUgF | @amstatnews | DfFFpjskUgF | LEARN-ONLY
+- DfFGdw4JeZt | @uncover.quantum | @uncover.quantum - image - "your brain may generate quantum entanglement" - CONTEXT-ONLY | 
+- DfFMftLEcO2 | @houstontexans | @houstontexans - carousel - player birthday post - CONTEXT-ONLY | 
+- DfFOabZhlmV | @pnw_abby | @pnw_abby - reel - Mount Hood drive meme - CONTEXT-ONLY | 
+- DfFPhDOG1Oh | @brgridiron | @brgridiron - carousel - "Bears trading for Jeffery Simmons" - CONTEXT-ONLY | 
+- DfFQFHWg4FK | @espn |  | 
+- DfFR7MWiAng | @bviral | @bviral - reel - cruise passengers caught in a dock storm - CONTEXT-ONLY | 
+- DfFSF-SlxB9 | @catapultsports | DfFSF-SlxB9 | LEARN-ONLY
+- DfFSm7SkdsO | @ironismyreligion |  | 
+- DfFYCUhse7m | @gryffin | @gryffin - reel - live festival set, "Tie Me Down" - CONTEXT-ONLY | 
+- DfFYtynER5t | @rocketleague |  | 
+- DfFZ4wKlB8d | @manuelzeitlinarchitects |  | 
+- DfFZLdgj_RK | @quantscience_ | DfFZLdgj_RK | LEARN-ONLY
+- DfF_qyjie2b | @bleacherreport | @bleacherreport - carousel - Ben Simmons quote card - CONTEXT-ONLY | 
+- DfFatyWyjZk | @tsn_official | @tsn_official - reel - Garland hair-fix blooper - CONTEXT-ONLY | 
+- DfFeBYaxLS0 | @nbaonespn |  | 
+- DfFf8EJCQyN | @wolframresearch | DfFf8EJCQyN | LEARN-ONLY
+- DfFflLmIJmm | @toppshoops |  | 
+- DfFfo74IkGZ | @jeraonair | @jeraonair - reel - Motionless In White announced for Jera On Air 2027 - CONTEXT-ONLY | 
+- DfFnJ4-FaYP | @_iheartedm_ |  | 
+- DfFnaIlDxR1 | @brgridiron + @Schultz_Report | @brgridiron - carousel - trade deadline preview, via @Schultz_Report - CONTEXT-ONLY | 
+- DfFsr5cCXy7 | @bleacherreport | @bleacherreport - carousel - Dream force Finals Game 7; Reese rebound record - CONTEXT-ONLY | 
+- DfFt5s0DBMy | @deeplearningai | DfFt5s0DBMy | LEARN-ONLY
+- DfFxgYijD6A | @natgeotravel | @natgeotravel - image - Mzima Springs, sponsored - CONTEXT-ONLY | 
+- DfFzDYdycFj | @worldstar |  | 
+- DfG-6cpDTWP | @krem2 |  | 
+- DfG0XKFjvNM | @krem2 |  | 
+- DfG5sp1gU4d | @9news |  | 
+- DfG7fBQk8gc | @krem2 |  | 
+- DfG8DIJjRFT | @rageintel |  | 
+- DfGHD-KAU-h | @pagesix | @pagesix - carousel - Coster-Waldau shelters in Kyiv metro during air raid - CONTEXT-ONLY | 
+- DfGHnQXGyj- | @lauraegocheaga |  | 
+- DfGL_FSgRHi | @paamsls |  | 
+- DfGNJHJx_2k | @leaguealerts | @leaguealerts - image - Celtics ownership $200M hospital gift - CONTEXT-ONLY | 
+- DfGPO7kxi51 | @_johnswann |  | 
+- DfGPtrtj9CO | @olemissfb | @olemissfb - reel - Halloween uniform reveal - CONTEXT-ONLY | 
+- DfGPwcTIIlI | @cryptodaily | @cryptodaily - carousel - Binance cluster, CZ/stablecoin-freeze telling - CONTEXT-ONLY | 
+- DfGSHWURYEa | @jettfranzen |  | 
+- DfGTGHvlJCS | @krem2 |  | 
+- DfGUKOVk9Oi | @nbaonespn |  | 
+- DfGXCAmAGW8 | @nfl | @nfl - reel - Brewers bring the World Series trophy to Lambeau - CONTEXT-ONLY | 
+- DfGdGstvZ7G | @br_cfb |  | 
+- DfGda1QRnCY | @barstoolsports | @barstoolsports - reel - Gruden's scariest defenders, Reese's-sponsored - CONTEXT-ONLY | 
+- DfGdp8aRinM | @leaguealerts | @leaguealerts - reel - Ja Morant picks the warm-up song - CONTEXT-ONLY | 
+- DfGhBbKx-Ka | @espnnfl |  | 
+- DfGhUAVNjav | @sportscenter |  | 
+- DfGixEftWNq | @br_openice |  | 
+- DfGl0dnz5X4 | @natebuzz |  | 
+- DfGox6DRr-r | @_iheartedm_ | @_iheartedm_ - image - "i wanna be where the people are" - CONTEXT-ONLY | 
+- DfGrJuuhusE | @nfl |  | 
+- DfGs_Okswd- | @brgridiron | @brgridiron - reel - Jordan Love on the Brewers; TNF final noted - CONTEXT-ONLY | 
+- DfGtjJ_N4MJ | @br_openice |  | 
+- DfGw__Lm6aW | @bleacherreport |  | 
+- DfH-MZ9G8oS | @quantscience_ | DfH-MZ9G8oS | 
+- DfH6xSfDFsJ | @quantscience_ | DfH6xSfDFsJ | LEARN-ONLY
+- DfHCSvAJrCv | @traphouse | @traphouse - image - Binance cluster, North Korea attribution telling - CONTEXT-ONLY | 
+- DfHCj2xlWe8 | @krem2 |  | 
+- DfHKnfZtx8q | @darknetbreaker | @darknetbreaker - reel - Pentagon Claude-agent story, second telling - CONTEXT-ONLY | 
+- DfHQ5adheQj | @gamingzar |  | 
+- DfHQCIIvjmg | @thehackernews | @thehackernews - image - CISA KEV: GitLab RCE (CVSS 10.0) + Cisco firewall DoS - LEARN-ONLY | LEARN-ONLY
+- DfHZpFdF3TP | @themestimes |  | 
+- DfHbQvKsXsO | @verkniptevents |  | 
+- DfHcHndiYoN | @gittrend.io | @gittrend.io - reel - Simple Jev: any open model becomes a classifier - TEST | TEST
+- DfHdWiRD8T5 | @quantscience_ | DfHdWiRD8T5 | LEARN-ONLY
+- DfHnRhdAULj | @profootballfocus | DfHnRhdAULj | LEARN-ONLY
+- DfIab6mAe8u | @profootballfocus | DfIab6mAe8u | LEARN-ONLY
+- DcImfnDsRi8 |  |  | 
+- DcwkX6OyduT | @adam_ha_yes | A talking-head reel on "20 UX laws to tell Claude for better design" (on-screen text per the stored description): a prom | LEARN-ONLY
+- DcyGyoGMysx |  |  | 
+- Dd3xTHfALLA | @repopicks | Company Brain: an open-source AI teammate that lives in Slack, remembers everything the team has said across conversatio | TEST
+- DdqYoHdItMS |  |  | 
+- De2AOvQsivU |  |  | 
+- De2qxWonLYO |  |  | 
+- De45QhKCJoD | @gittrend.io | Fifteen ten-second films, each made by an AI writing code from a single prompt - the reel is a screen recording of the r | TEST
+- De4iF3Wuw60 |  |  | 
+- De5jsAkIpNV |  |  | 
+- DeKOwxZzAjP |  |  | 
+- Dej28vkCKdC | @open.source.trend | K-Dense's Scientific Agent Skills: a large library of validated skills that turn a general AI agent into a research scie | TEST
+- DerKbXPI2WO |  |  | 
+- DeuPe3jgMJD |  |  | 
+- Dew5OaVgfmG | @brochbuilds | A "top 10 Claude/Codex skills to stop getting hacked" video whose full ranked list of 320 skills (with install commands) | TEST
+- DexcH8FsgNM | @marc.kaz | A creator's report of "Claude Duet," described as an Anthropic research preview where Claude becomes proactive: it flags | LEARN-ONLY
+- DfD8ghVj5nh | @gittrend.io | RemoveMacAI: a macOS debloat tool that turns off Apple Intelligence on macOS 27, deletes the models it left on disk (12 | LEARN-ONLY
+- DfFWO6dOr3H |  |  | 
+- DfFahuexmMN |  |  | 
+- DfGEE7DIvjU | @niki.aroca | A web-design tip reel (67,080 likes - the run's most-engaged organic post): the argument that one deliberate accent colo | LEARN-ONLY
+- DfGL_uJssmi |  |  | 
+- DfGvtcBsA4j | @thelocktalk | A short finance-hype reel claiming something massive just happened with the S&P that traditional finance didn't see comi | 
+- DfH9QNwv-FL |  |  | 
+- DfH9rKXkUx- |  |  | 
+- DfH9xjagndG | @gittrend.io | Domain Digger: a one-page toolkit that shows everything behind a website's address - DNS records, ownership (WHOIS), and | WATCH
+- DfHFhRxMedL |  |  | 
+- DfHkGI7s3v0 |  |  | 
+- DfHp6wLNAip |  |  | 
+- DfHw_PRCtZm |  |  | 
+- DfI0r34P0Of |  |  | 
+- DfI2Avjx78y |  |  | 
+- DfIAQuWAxQU |  |  | 
+- DfIAt-VM0Y6 |  |  | 
+- DfID8bTBTVE | @cocoabrownskin100 |  | 
+- DfIEYkjC1_E | @cricketdistrict |  | 
+- DfIFBh9uJRY | @profootballfocus | A PFF stat graphic on Seahawks QB Jalen Milroe vs the Broncos; caption as captured: 75% completion, 243 yards, 3 TDs, 0 | LEARN-ONLY
+- DfIFg7hDUTB | @concreteplay | A San Antonio, TX family-owned concrete-resurfacing business's reel (feed-inventory-level recovery only; caption not rec | LEARN-ONLY
+- DfIFp5sD7NU | @thetriathleteproject |  | 
+- DfIHLLDutc7 | @qcsworldwide |  | 
+- DfIHQ1hCwbp | @usopen | A US Open reel of a Carlos Alcaraz highlight point (browser-captured description and caption fragment). | 
+- DfIIV-EPjDM | @gambitbtc | A trading-model explainer with its full caption recovered: a price-action model with defined entries and exits on any ti | LEARN-ONLY
+- DfIIiJkKRGF | @sydneyy.davis |  | 
+- DfIJAB1O5GV | @simplyyemi |  | 
+- DfIJcF7gMYl | @natedog.dfs | A DFS picks seller's promo reel with full caption recovered: "started DFS 2 weeks ago," claims consistent winning for fo | LEARN-ONLY
+- DfIJyDGJVpd | @theoperatingsystem.ai | A carousel promising a curated list of GitHub repositories for running a business on AI systems ("save this before it ge | WATCH
+- DfIKBU4EX0D | @carwisperer | A demo of a car-sound diagnosis app: record the car's sound, get a likely-fault readout (browser-captured description) | WATCH
+- DfIKy3Wx8wa | @sebastianhardy_ | A method for testing a business idea inside Claude for $0 before spending: eleven free skills forming a synthetic board | LEARN-ONLY
+- DfIKz89AfY0 |  |  | 
+- DfILxQyOp-z | @imjustakidwithacamera |  | 
+- DfIMHW7u8aT | @ncaa | An NCAA March Madness clip: a Georgia Southern buzzer-beater upset moment (browser-captured description; the feed invent | 
+- DfINL2FzIbZ | @thedankoe | A Dan Koe talking-head reel on the one-person business model; the recovered caption truncates at "Every high achiever ha | LEARN-ONLY
+- DfINWMcP2Qa | @cctvidiots |  | 
+- DfIOL7wM8fF | @mlb | MLB's clip of William Contreras at the Brewers championship celebration, joining in on his own MVP chants while wearing | 
+- DfIOZ4PtOc0 | @nfl | An NFL promo carousel for Monday Night Football, Dolphins vs Jets, closing Week 10 in Miami (caption as captured: "Week | 
+- DfIQ56NrK5N | @housecallshomes |  | 
+- DfIQ9YwNE9r | @disneyparks |  | 
+- DfIQClwqGNr | @ariacodez | A tutorial for reaching an unblocked-games site on school networks: load the site, type a two-digit code on the keyboard | 
+- DfIQFPFsoUt | @rottenapplereviews | A Rotten Tomatoes-branded 2026 Halloween horror viewing guide: a host recommends five new releases, a franchise sequel, | 
+- DfIQbEeuDBu | @moraxmarkers |  | 
+- DfIR6UHkmZz | @glam.our |  | 
+- DfIRUT5sAL7 | @houseofhighlights | A House of Highlights entertainment skit clip (indoor basketball-culture skit; no caption, per browser capture). | 
+- DfISMN3kefJ | @dcfilmgirl |  | 
+- DfITD-2Oy1h | @reuters | A Reuters animated explainer on a study projecting wildfire emissions rising 34% by 2050 (browser-captured description) | LEARN-ONLY
+- DfITF2XgqXQ | @billboardhiphop |  | 
+- DfIVFkOEA7L | @xaraholmes |  | 
+- DfIVl-fuqaE | @instead.of.wealth | A real-estate wealth-education reel funneling to a "DM me RENTALS" keyword gate (one line; not engaged), per the feed ca | LEARN-ONLY
+- DfIW2jaEQ6O | @profootballfocus | A PFF film-room reel on Caleb Williams: caption empty; the browser's video summary describes scramble-drill and improvis | LEARN-ONLY
+- DfIWHieRB03 | @voxaris_ai | REA Growth, a free Claude Code skill by Jason Zhou: name a company and the agent pulls its search traffic, ads, social p | WATCH
+- DfIWsLwDzSr | @jakkpatel | A pitch for "Chameleon," described by the creator as an AI video-editing plugin that turns long-form video into shorts w | WATCH
+- DfIX9qQlyf1 | @dmvfootballscout | A football scouting/recruiting reel (DMV-area scouting account); recovered caption is a fragment ("Revenge Game!!" + tre | 
+- DfIXTJmi085 | @sarahgrahamfinance | A personal-finance education reel (The Budgetnista) with full caption recovered: budgeting framed as a system that funds | LEARN-ONLY
+- DfIX_E07xoF | @emilia_clarke |  | 
+- DfIYaReJiTJ | @prsaguitars |  | 
+- DfIYaVmDNha |  |  | 
+- DfIYb02Dsgq | @sports..engineer | Caption as captured: the creator built "a new computer model" for the throwing motion and is seeking grad-transfer quart | LEARN-ONLY
+- DfIZh3EJN73 | @adobeexpress |  | 
+- DfIZpDQBIJN |  |  | 
+- DfIZzQeM_xo | @jomboymedia | A Jomboy Media clip from the Brewers' World Series celebration stage: Daniel Vogelbach performs a karaoke cover ("Stacy' | 
+- DfIaA05DHhl | @housedesign275 |  | 
+- DfIaaVNJ-GG | @teachingnomad | A Teaching Nomad reel promoting teach-abroad placement (Thailand-focused in the recovered description) | LEARN-ONLY
+- DfIacGSo65Q | @hoodratchetv | A sensational news-style graphic (hooded figure, Binance branding, a North Korea flag, per the stored description) carry | LEARN-ONLY
+- DfIasWKjY99 |  |  | 
+- DfIau3XMo3l |  |  | 
+- DfIcg8aAG5f |  |  | 
+- DfIdv0CITUj | @eyesonbrasil |  | 
+- DfIgdX0h0tO |  |  | 
+- DfIjAMnDyrP | @UNKNOWN |  | 
+- DfIjL1OjmBI | @glp1withmolly |  | 
+- DfIjttUgqwX | @gittrend.io | Concat: pitched as a free, open-source, fully local video editor that does what CapCut does - no watermarks, no account, | WATCH
+- DfIk24SSX9i |  |  | 
+- DfImC84pFJ3 | @kalshi |  | 
+- DfImyRWBAT_ |  |  | 
+- DfIszexBajc | @nflonfox | An NFL on FOX clip of Bears player Jeffery Simmons at a Halas Hall press conference addressing his past public comments | 
+- DfIu5pMJPx6 |  |  | 
+- DfIyTUUPYJI | @bleacherreport | A Bleacher Report clip (via NBC Sports) of Warriors player Yaxel Lendeborg arriving in a Michael Myers costume for the L | 
+- DfIzgcnxbjj | @leaguealerts | A League Alerts clip from the Knicks-76ers NBA Cup game (first quarter, Xfinity Mobile Arena, per the stored description | 
+
+#### 2026-10-31 (112 records)
+
+- DcnVT3PJtEy | @vasylkuch |  | 
+- DdeFFc2gedp | @jeffreystonerphoto |  | 
+- DdrypAfSU33 | @adam.werezak |  | 
+- De33oDQCkN1 | @okololesa |  | 
+- De6HvWuEq5m | @technicallyhash | A static infographic reel teaching Claude Code as 20 named parts in a deliberate learning order (caption paraphrased): w | LEARN-ONLY
+- De_3H65gDSN | @repopicks | A screen-recorded promo for neuron-explorer (caption + stored description paraphrased): a steering-first interpretabilit | LEARN-ONLY
+- DezUR-GAa_a | @git.radar | A screen-recorded tour of claude-howto (caption + stored description paraphrased): a visual, example-driven guide to Cla | LEARN-ONLY
+- DezylS7hCIB | @ambientzoning |  | 
+- DfAV_bWR2Ol | @shogunwalk |  | 
+- DfC845USe7l | @itslilypod | A static first-person reel showing the creator's fully tattooed legs under an overlaid line about always wanting to be a | 
+- DfFrmdQuOcc | @texaswildlifepark |  | 
+- DfGMSjbGtzq | @coopxr | A black-and-white 35mm film photo dump (festival scenes, a DJ booth, dogs in a park, per stored description) with a refl | 
+- DfHB-W0Ben- | @tanofilms |  | 
+- DfHyCK1Mk9i | @spacedoutlauren | A captionless, serene fall-neighborhood montage (stored description): static shots of houses, fences, maples, and Hallow | 
+- DfI2MWMxzIU | @timberwolves | A team-account reel of an NBA game's opening tip and first basket, two-word caption ("get us going" + emoji, paraphrased | 
+- DfI5FkYsXs3 | @ellatothmelko |  | 
+- DfIHhp-A35O | @johnderting | A captionless first-person kayak reel (stored description): bow-view paddling on glassy, misty water at sunrise in Alask | 
+- DfILAaDP8YG | @mlb |  | 
+- DfIMZPURwyz | @drivelinebaseball |  | 
+- DfIS2Rlu3yO | @hedoniaru |  | 
+- DfIT8Q7t-m6 | @m_q3g | A captionless static shot of a fog-covered hillside with a quiet spoken monologue referencing a famous horror-game town | 
+- DfIZi93ykjD | @armoredheat |  | 
+- DfIqJX6lM5o | @drivelinebaseball |  | 
+- DfIr-DpBk_Q | @mmmjoemele |  | 
+- DfIw6YUpk9J | @adamwooster | A captionless Halloween photo: pumpkin carving in a decorated living room, a heart-eyed jack-o'-lantern held up in the f | 
+- DfJ7UydDUIw | @gittrend.io | A screen recording walking the README of SamSUCKS, a from-scratch Plex client for Samsung TVs built for speed: the reel' | WATCH
+- DfJ7iROD1Is | @escapehalloween |  | 
+- DfJGdJTDIl7 | @ianjenkins_hitting |  | 
+- DfJK2E-hP6G | @cassidyhubbarth |  | 
+- DfJKUo6PsJY | @br_cfb | A college-football highlight built as a before/after story (per stored description): a sideline shot of a Baylor quarter | LEARN-ONLY
+- DfJUNrZmbK1 | @simplifyinai | A carousel presenting DeFM, a depth-only vision foundation model (caption + stored description paraphrased): a backbone | LEARN-ONLY
+- DfJZm14OC8I | @bleacherreport | An NBA Cup crowd clip (per stored description): Warriors fans chanting at an opposing star at the free-throw line late i | 
+- DfJ_-rcAqFe | @technicallyhash | An explainer for The Agency (caption + stored description paraphrased): a free, MIT-licensed repo holding 283 specialist | TEST
+- DfJbE6RuVrS | @bleacherreport |  | 
+- DfJbOSDuGn7 | @houseofhighlights |  | 
+- DfJu2GChwfi | @escapehalloween |  | 
+- DfKB_shGSaT | @simplifyinai | A listicle carousel naming seven free utilities, each on its own card (paraphrased): a Linux GPU unlock for RTX cards, a | LEARN-ONLY
+- DfKIB0Vj1_n | @quantscience_ | An empty-caption carousel whose slides (per stored description) screenshot a real GitHub repo - J.P | TEST
+- DfKJNWvjPgg | @gittrend.io | A screen recording of the Bang Motion repo with narration (per stored description): an agent skill that turns a coding a | TEST
+- DfKKK4luuPK | @escapehalloween |  | 
+- DfKLCsLJenX | @memezar |  | 
+- DfKNuQuATdG | @technicallyhash | An explainer for a free prompt library (caption paraphrased): a GitHub repo collecting 703 videos made with Claude, each | TEST
+- DfKQ3NET83d | @hedoniaru |  | 
+- DfKRJPUiD5a | @technicallyhash | An explainer for /awwwards, a free MIT agent skill (caption + stored description paraphrased): give it a one-line descri | TEST
+- Dbu-3u2CznR | @finleys.spirit |  | 
+- DbvWvjxoXpW | @hedoniaru |  | 
+- DcunZKLhOgB | @anettekochish | Captionless grainy-film montage (stored description): winter trees, a snowy square, a river, a lone figure on a subway p | 
+- Dd1nrqht7_u | @m_q3g |  | 
+- Dd9WpHozd-M | @faizanarran |  | 
+- DdF4wS-MmMU | @marinerya_ |  | 
+- Ddg_2idg2jT | @rabab_mossa_111_ |  | 
+- Ddy0EmyTn6I | @faizanarran |  | 
+- De-XJv4vJZZ | @cripplecreekclicks | "The Hill" (caption): a single steady wide shot of a sunlit Colorado grassy hillside with wildflowers under a blue sky; | 
+- De-efrwtEZH | @ellatothmelko | A single static shot of a snow-covered residential alley at night, snowflakes visible falling through a streetlamp's bea | 
+- De1sMthKb6_ | @bethanneep | Captionless single-shot ambient reel (stored description): fog over dark water, a barely visible forested shoreline, mut | 
+- De2BXKxR-4- | @percarlsen_ |  | 
+- De9oOgSsuoU | @spacedoutlauren |  | 
+- DeHnMf3qt17 | @bethanneep |  | 
+- DeMjV-BsjkO | @nmccord_ | Captionless static landscape reel (stored description): a green meadow and barn corner under a blue sky, snow-capped Tet | 
+- DeNo3lWzLJF | @loxxtuz | Captionless ambient reel (stored description): a massive waterfall plunging into a mist-filled gorge, slow pan, lush mou | 
+- DePIgVASWmw | @pathwithoutmap |  | 
+- DebzltAMG5q | @egorwhy2k |  | 
+- DedBkFJPdUN | @a_viiiii |  | 
+- DegBYgGSY9_ | @a_viiiii |  | 
+- DepbO9Otjyz | @m_q3g | Captionless mood reel (stored description): a lone tree in a fog-drowned field at dawn/dusk, bare branches framing, a so | 
+- Der-qMdIGdl | @tanyacmack | A Houston photo carousel captioned "Smither Park in Houston" - the city's folk-art park of mosaic-covered structures (fe | 
+- Deus5MQzmdz | @storynararo | Captionless stationary reel (stored description): rain-streaked car window looking onto a wet multi-lane street, headlig | 
+- DfC0NbbNEfk | @m_q3g | Captionless mood reel (stored description): a forward-moving walk down a fog-drowned forest trail, no people, text, or d | 
+- DfGVQPjBZTV | @trainingtokickyourass | Comedy martial-arts reel (stored description): a man in a home training space works a freestanding torso dummy through p | 
+- DfH9P5Mxe1r | @scoobafiles | "Finding peace" (caption): a slow cinematic montage of one man alone in large landscapes - dunes at sunset, a sheep fiel | 
+- DfH9kTEhqsC | @prestonrack | Walking-conversation vlog episode (stored description recovers the spoken content): two men walk NYC streets at dusk dis | 
+- DfHplcVsVLM | @nba2kleague |  | 
+- DfI-gtrPlDg | @clash.hoh |  | 
+- DfI0cZ6MSlY | @elevationworship | Worship-music reel (stored description): two keyboardists in silhouette on a rooftop at dusk against a city skyline; on- | 
+- DfIMB-wsQDH | @uhcougarmbk |  | 
+- DfIRUngBE4f | @daznboxing | PPV face-off promo (stored description + caption): the two headliners of a "Mexico vs The World" card face off at the we | LEARN-ONLY
+- DfIYq0TvnwW | @mlb |  | 
+- DfIcgq1vQVe | @cripplecreekclicks | "Rollin by" (caption): a static eye-level shot of a long freight train crossing multiple tracks under a clear sky - graf | 
+- DfIqSQ9ueje | @elbaa_rojas | Halloween comedy skit (stored description): a costume/hair look riffing on a 1990s parody-film character, answering an o | 
+- DfJ-tXdMarQ | @acatsdreamer3 | Captionless pet reel (stored description): a tabby cat sits on a drum throne, mostly unbothered, while a person plays a | 
+- DfJEHA6BfuT | @3bulldogges | Halloween pet reel (stored description): four bulldogs in costumes (cow, ghost, and others) sit on a porch as a trick-or | 
+- DfJJ1oVKE2w | @bobmenery | Podcast clip about influencer boxing (stored description): two men with microphones discuss a December influencer-boxing | 
+- DfJJl9VxSUJ | @prynceimmanuel | Youth-sports highlight mixtape (stored description): one young Austin athlete across baseball, soccer, futsal, flag foot | 
+- DfJPutptOmh | @houseofhighlights | NBA highlight with announcer-reaction framing (stored description): a fourth-quarter fast-break three in a Clippers-Timb | LEARN-ONLY
+- DfJWJsXtZwa | @houseofhighlights | Split-screen NBA reaction clip (stored description): bottom half shows a star guard putting a defender on the floor and | LEARN-ONLY
+- DfJaXT0RfBb | @faizanarran | Captionless first-person reel (stored description): descending a long stone staircase on a mountain ridge above a sea of | 
+- DfJs3ZnxilX | @faizanarran |  | 
+- DfK-nGYhfgi | @espncfb |  | 
+- DfK6J5wgcju | @marshallsandman | Walk-and-talk finance commentary (stored description recovers the speech; caption carries its opening): the creator argu | 
+- DfK6MOAl4iO | @dayofexploits | photo (text graphic) | 
+- DfK8o8iSu3y | @br_cfb | Split-screen college-football celebration (stored description + caption): game footage of Notre Dame's Jerome Bettis Jr | LEARN-ONLY
+- DfK9tdyvEV3 | @mlb |  | 
+- DfKDqJwNPO9 | @escapehalloween | Festival set reel (stored description): a DJ in a cowboy hat and vest on a large branded stage (BASSRUSH / ESCAPE signag | 
+- DfKJZntsvY3 | @exploreyul | A bilingual (French/English) event post, fully captioned: two stilt performers whose heads are illuminated vintage stree | 
+- DfKJuJxzwRX | @yourhopecity | Church-community game reel (stored description): a host in a church lobby asks people to decode faith sayings compressed | 
+- DfKK641hQSF | @escapehalloween | Festival closing-set reel (stored description): shot from behind the booth as the headliner works a colossal night crowd | 
+- DfKQWBvP57o | @ricky_hd | Political satire video (stored description): an AI-generated likeness of a notorious deceased financier addresses the ca | 
+- DfKSxm5ApYK | @adamschefter | NFL news reel: the caption states the news plainly - the NFL fined Packers safety Xavier McKinney $25,000 for post-game | LEARN-ONLY
+- DfKYy45TMbd | @houseofhighlights |  | 
+- DfK_k_YS8GX | @br_cfb |  | 
+- DfKg6FeOThY | @lilpeep | A Halloween tribute montage from the late rapper's official account (stored description): archival clips and photos acro | 
+- DfKiZicMeql | @mlb |  | 
+- DfKrQOvFV8D | @gittrend.io | A screen recording of the Meldwork README with synthetic voiceover (stored description): the problem is context relay be | TEST
+- DfKteD_NdOS | @fuckjerry |  | 
+- DfKtfpIOXAC | @bleacherreport | An NBA highlight whose caption says only that LeBron James brought out a (new) celebration in a win over the Knicks | 
+- DfKuuI7spQc | @daysavers | Halloween party comedy reel (stored description): a guest in a nun costume reacts with exaggerated shock to a party-favo | 
+- DfLM62fmiQ8 | @jaykupmass |  | 
+- DfLOhZmhfwe | @daznboxing | Live-event in-ring clip (stored description + caption): during tonight's PPV main event, the headliner taunts his oppone | LEARN-ONLY
+- DfLQ0XERY8N | @visit_houston |  | 
+- DfLRpkvlRMS | @gittrend.io | A screen-recorded walkthrough of the Aleph repo (stored description): draw a rectangle or polygon on a map, pick sources | TEST
+- DfLSPPePQGO | @br_cfb | A college-football interception highlight captioned "Channeled his inner Will Levis" - the joke being a quarterback's il | 
+- DfLUZywhmWo | @bleacherreport |  | 
+
+#### 2026-11-01 (140 records)
+
+- DQj31pgDBzU | @codyschneider |  | 
+- DQj8ELzEv0_ | @dknetwork |  | 
+- DQj97kyDu95 | @2nflguys |  | 
+- DQj9G85Dsz6 | @nfloncbs |  | 
+- Db3BY92zda9 | @saamjohnson_ |  | 
+- Dc3-KG8Ru-t | @1xmiless_ | Captionless ambient reel (stored description): a slow night pan across the Manhattan skyline, Empire State Building lit, | 
+- Dc7nr0mxLxB | @1xmiless_ |  | 
+- DcBV1E_NSfO | @faizanarran |  | 
+- DcGJsOOBuKJ | @tanofilms |  | 
+- DcJB1VZJJ4e | @dazz0.07 |  | 
+- DcQwYc5yII- | @pathwithoutmap | Captionless ambient reel (stored description): sun rays through an old-growth forest canopy, slow pan, no people or text | 
+- DcR4NTkI-Jm | @ow9o |  | 
+- DcRrRHXRNy5 | @1xmiless_ |  | 
+- Dd2VDfixrdf | @leonyxai | redo pos 3 | 
+- Dd3OpbKhs_- | @travelbookofagirl |  | 
+- DdCnzVVNk0A | @natssumi999 | Captionless ambient reel (stored description): a still, rain-dappled forest lake at dusk with a faint far-bank glow, ove | 
+- DdJ91RkwoN6 | @parachutingpaul |  | 
+- DdyYgdphGiV | @travelbookofagirl |  | 
+- De0AM5fPImY | @cripplecreekclicks |  | 
+- De4770NIJH- | @seemsframe |  | 
+- De5b0gljdOZ | @gittrend.io | redo pos 53 | TEST
+- De8B8LGOdKS | @evanggt_ |  | 
+- De8TOEsM1Ce | @riyanshi040 |  | 
+- De8XZfdIHsB | @aashstheticc |  | 
+- De9iOEQKGN0 | @bethanneep | Captionless static ambient reel (stored description): a fog-drowned lakeshore, reeds swaying, no people, text, or dialog | 
+- DeFfVQbRFuv | @syr7scene |  | 
+- DeJMalkBsAX | @parachutingpaul |  | 
+- DeWSKDQozZb | @ismailx_5 | Two layers | 
+- DeWnC1mTzpw | @zareyorii |  | 
+- DeXfeRdgWD_ | @jklec___ |  | 
+- DeZoKFHR1eE | @gaiiaaii |  | 
+- Dee4iHAGbBm | @yhownn |  | 
+- DehR_iuinq1 | @okololesa |  | 
+- DeowhxcuuOg | @hedoniaru |  | 
+- DeqSfVVMTcg | @riyanshi040 |  | 
+- DfFbxmtRwAE | @bluehourrealm |  | 
+- DfI6EXxtI1K | @coolkiddana |  | 
+- DfIH8NdDf5z | @ziruiszhou |  | 
+- DfIoAp9ASYi | @biblicalbradley |  | 
+- DfJx4GpiLtV | @nolanarredondotravel |  | 
+- DfK3CySTu7d | @houseofhighlights | Anthony Edwards in a Timberwolves tunnel on a video call with LaMelo Ball (stored description): Ant holds the phone to c | 
+- DfK4C9zB9fV | @bleacherreport | A Bears rookie (caption names Zavion Thomas, via @lutherburden3) dancing in the locker room in a full Lord Farquaad cost | 
+- DfK6wrcBCok | @c63 |  | 
+- DfK7iljySs6 | @kimmytanofficial | A split-screen anti-drug skit (stored description): the same couch scene played twice, a woman talking while her friend | 
+- DfK9yOGubKI | @thehobbyneversleepspod | A hobby podcast segment (stored description + full caption) on a FedEx truck robbed outside PSA headquarters, with tradi | LEARN-ONLY
+- DfKU9OcxAxH | @espncfb | Nick Saban's 75th birthday at home (stored description + caption): "Miss Terry" carries a candle-lit cake to Saban on a | 
+- DfKUYUryOAm | @natgeotravel |  | 
+- DfKVuoyR6V9 | @nba | An NBA voting PSA as a roommate-chores sketch (stored description + caption): Jared McCain is stuck with every chore bec | LEARN-ONLY
+- DfK_ELDTPTW | @houseofhighlights | The "I ate all your Halloween candy" prank, wholesome edition (stored description): a mother tells her two daughters she | 
+- DfKdz4JiF4X | @secret_dallas |  | 
+- DfKgfLUkR5Q | @daznboxing |  | 
+- DfKi0_TTHYt | @houseofhighlights | A Halloween street comedy clip (stored description): a Voldemort-costumed figure runs up to trick-or-treating kids (one | 
+- DfKm7ZqM14B | @countpurrcula | A black rescue cat meowing at the camera among pumpkins (stored description + caption/hashtags). | 
+- DfKpCpvAkFM | @mlb | Freddie Freeman, carrying his Spider-Man-costumed toddler, meets a trick-or-treater dressed as him (Braves uniform, his | 
+- DfKuQ7JzN4U | @houseofhighlights |  | 
+- DfKvjC3kTZ9 | @simplifyinai |  | 
+- DfKvzLXOIEp | @bleacherreport | A New Jersey family's Halloween yard recreating OG Anunoby's NBA Finals tip-in with life-size skeletons in jerseys, the | LEARN-ONLY
+- DfKz6mGtWk7 | @asapmob | A VHS-styled 15th-anniversary tribute montage for LIVE.LOVE.A$AP (stored description + caption): archival Rocky performa | 
+- DfL025iNsoU | @houseofhighlights |  | 
+- DfL2qvsxMuF | @brwsports |  | 
+- DfL7UzXOWUN | @bleacherreport |  | 
+- DfLBbIPS-ho | @deanothebarber_ |  | 
+- DfLDI7Yxnqx | @haleyysterling | Pumpkin-smashing party reel (stored description): friends take turns obliterating pumpkins with a sledgehammer in a fall | 
+- DfLE7yBzLMQ | @houseofhighlights |  | 
+- DfLJUwWS7be | @nachovellitattooer |  | 
+- DfLJYIExg0e | @coltwielder |  | 
+- DfLKVFrS1yA | @inkedabroad |  | 
+- DfLNrlOp54i | @bleacherreport | Victor Wembanyama arriving in a full Geralt of Rivia costume (white wig, armor, sword), split-screened against Henry Cav | 
+- DfLdk73JX_l | @bleacherreport |  | 
+- DfLejSzP8yi | @fieldcoachai |  | 
+- DfLgUEmtgdB | @houseofhighlights |  | 
+- DfLi0ljxi93 | @timthetatman |  | 
+- DfLmXoqihbg | @uscdynasty |  | 
+- DfLoB53vwBb | @br_cfb |  | 
+- DfLqnWpD-0F | @ianjekins_hitting |  | 
+- DfLvJRwD_Ww | @gittrend.io | A screen recording of the Openjutsu README (stored description): bring a video + a character photo, and the main person | WATCH
+- DfLzaXBGdza | @simplifyinai | A carousel for "Qwen3.5-4B-3D-Coder" (stored description): slide 1 is a landing page for the model - text-to-3D-scenes, | TEST
+- DfM-foZqeR8 | @thefactory93 |  | 
+- DfM0a3XgCUR | @travelbookofagirl |  | 
+- DfM1cU6hVUm | @pitchingninja |  | 
+- DfM42SkNirv | @secrethouston |  | 
+- DfM5XprsP6z | @barstoolsports |  | 
+- DfM92s8OfE0 | @bleacherreport |  | 
+- DfMLZETAboh | @gittrend.io | A screen recording of the Bridgeplay README (stored description): play Windows-only Steam games on Apple Silicon Macs in | WATCH
+- DfMaDFbph9y | @ki.iy |  | 
+- DfMknmhmbVP | @simplifyinai | A carousel promoting MemPalace (stored description reads all 3 slides): slide 1 is the repo README header ("Local-first | TEST
+- DfMoeX7ij47 | @gittrend.io | A screen recording of the Respan Gateway README (stored description): one Rust binary that sits between your code and ev | TEST
+- DfMrEI4K2TE | @thefactory93 |  | 
+- DfMuuMJGh04 | @quantscience_ | An empty-caption carousel whose slides (stored description) screenshot an X post announcing a 135-page paper, "Agentic R | LEARN-ONLY
+- DfMw12KhN6g | @escapehalloween |  | 
+- DfNAFJnRcHV | @angus.sewell |  | 
+- DfNAegVur9e | @mlb |  | 
+- DfNCNs6SEYT | @inkedabroad |  | 
+- DfNCZZ8j1-B | @nfloncbs |  | 
+- DdFGyCCs_RI | @conceptstudio3d |  | 
+- DdSg247sG81 | @kaitlyn.filmed |  | 
+- DdV-i9jNw5v | @dir.asmolovsky |  | 
+- DdtrlwvpAUf | @scottradkeart |  | 
+- De7Fu3ZNW__ | @m_q3g |  | 
+- DeAVL6KKzGL | @sabomta |  | 
+- De_puoYocJE | @litsezreyou |  | 
+- DeefotLle27 | @git.radar |  | 
+- DeosAIWFZN2 | @repopicks |  | 
+- DepxCnKprWO | @kykeeon | Captionless ambient reel (stored description): a milky-turquoise river rushing over rocks, pulling back to a sunlit alpi | 
+- DesWxwniI56 | @gittrend.io |  | 
+- Deuc_LDteD6 | @m_q3g | Captionless ambient reel (stored description): a static wide shot of a meadow of white daisy-like wildflowers swaying in | 
+- DevXiP1MsvO | @riyanshi040 | Captionless ambient reel (stored description): a sunny rural countryside - a gravel road curving into open fields, one f | 
+- DezUBvHNCAw | @m_q3g |  | 
+- DfF-fiFhxm1 | @gamingzar |  | 
+- DfFFtxURy12 | @cottonmoufofficial |  | 
+- DfGZsyUNwHk | @fredobang |  | 
+- DfJ4RuZxE1S | @semvwaarde | Desk timelapse reel (stored description + caption): a young man works at an iMac in a wood-paneled room with a large ang | 
+- DfKcdObzOv2 | @houseofhighlights |  | 
+- DfKddTmsYZB | @gregklassen___ |  | 
+- DfKikqEDiUN | @baroobi.inc |  | 
+- DfLl1ktgIoD | @joshuawithacamera | Cinematic car reel (stored description + caption): a winding autumn-forest road at dusk; two modified Japanese coupes (a | 
+- DfMB84QAtoL | @aiwithbibek | A reel promoting unslop; the stored description returned empty, but the full caption is the payload and it is unusually | TEST
+- DfMpAmzPo5c | @travelbookofagirl | Captionless scenic reel (stored description): a weathered boardwalk tilting up to a golden-hour valley - a stream throug | 
+- DfN3YUYM909 | @uhcougarmbk |  | 
+- DfN65kvxbm_ | @brigitteortizofficial | Halloween costume reel (stored description + caption): two women in matching Playboy Bunny costumes (black bodysuits, bo | 
+- DfNE-CTAQ2w | @gittrend.io | A screen-recorded walkthrough of the ruyiJS GitHub page (stored description + caption, paraphrased): a tool for running | TEST
+- DfNFQq1NzF0 | @chp_truckee | Public-safety road post (stored description + caption, paraphrased): a fixed traffic-camera view of I-80 eastbound at Do | 
+- DfNIy6aPKxM | @br_cfb | CFB controversy clip (stored description + caption, paraphrased): multiple replay angles of a BYU goal-line run vs Arizo | LEARN-ONLY
+- DfNJGr7TDPT | @houseofhighlights | Halloween comedy clip (stored description + caption; replacement selection - see count proof): at a front door, a girl i | 
+- DfNJS7PAMv2 | @shootwithali | Outfit-of-the-day reel (stored description + caption): an "OOTD as a 32-year-old alt girly" presentation in a Halloween- | 
+- DfNLN8glXI7 | @quantscience_ |  | 
+- DfNLz7ilahs | @nfloncbs |  | 
+- DfNNoSIDvmd | @quantscience_ |  | 
+- DfNPoCDKPKc | @carterperez.dev | Part 5 of a supply-chain investigation series (stored description + caption) | LEARN-ONLY
+- DfNT1DUJAhD | @elevationchurch |  | 
+- DfNbtyKiesQ | @secrethouston | Local-events reel (stored description + full caption, paraphrased): Santa's Wonderland in College Station opens its 29th | LEARN-ONLY
+- DfNfhC2vIJa | @br_cfb | CFB highlight (stored description + caption): Iowa State vs Oklahoma State, Iowa State up 24-21 in the 3rd (scoreboard a | 
+- DfNfu35NhkB | @m_q3g | Captionless ambient reel (stored description): a slow pan across a foggy mountain meadow ringed by conifers - mist, dry | 
+- DfNiLIPPlko | @br_cfb | CFB sideline clip (stored description + caption): New Mexico head coach Jason Eck, animated on the sideline in a red pol | 
+- DfNl-p0G_bW | @arizonadailystar |  | 
+- DfNlFSHSoBt | @nflonfox |  | 
+- DfNmNrpgNMs | @gittrend.io | A screen-recorded walkthrough of the Burrow README (stored description + caption): a free, open-source Mac cleaner frame | WATCH
+- DfNnViEIuoT | @sh00t3r2_ej | A looping digital poster artwork (stored description): a softball player styled as a Norse hero ("EJ THE HAMMER") - purp | 
+- DfOBpZflIoB | @ianjekins_hitting |  | 
+- DfOD1PGDhLt | @aiwithbibek |  | 
+
+#### 2026-11-02 (126 records)
+
+- DdNpB3MS32U | @uniquehell_ | Ambient driving reel (stored description; caption empty): from inside a moving vehicle at twilight, a two-lane highway r | 
+- De3-q38PlfL | @therealyanjigb | An architecture breakdown carried almost entirely by its full caption, over a looped animated visualization ("JEV / LAND | LEARN-ONLY
+- De6e8SFiLiq | @gittrend.io |  | 
+- DefWT-RquPb | @bethanneep |  | 
+- DerdcvcKXBN | @bethanneep |  | 
+- DervxTtx79i | @simplifyinai |  | 
+- DewHApKDETC | @gittrend.io |  | 
+- DfC-rnriCxy | @ambientzoning |  | 
+- DfCuEsgqH4S | @bethanneep | Captionless reel from the feed's recurring ambient creator (prior sightings: foggy lakeshore, Oct 31/Nov 1 inventories) | 
+- DfG3t09gZGM | @gitrepos.si |  | 
+- DfGB_knhPNt | @stoolpresidente |  | 
+- DfHPIl7J3Hr | @tanofilms | Contemplative scenic reel (stored description + caption): a static wide shot of an autumn field under overcast sky - two | 
+- DfHipMYC0rR | @ambientzoning |  | 
+- DfHvxHWhOTS | @baroi.ai |  | 
+- DfIEpRexDua | @innospectra.ai | A screen-recorded walkthrough of the microsoft/skill-recorder GitHub page (stored description + full caption): Skill Rec | TEST
+- DfIGxq0DvLN | @dayofexploits | A product post for AlphaCode (caption + terminal screenshot read via stored description): the image shows a dark termina | TEST
+- DfIxfoBNh49 | @officialodddanny | Science-explainer reel (stored description + caption): a presenter walks through the tongue-eating louse, a parasitic is | LEARN-ONLY
+- DfJ8Ro9DbJM | @escapehalloween |  | 
+- DfKd11FNwNW | @kem_glitch | AI-commentary reel whose payload is unread this run: the caption says only that "Stencil" observed something interesting | 
+- DfKfRdWxle6 | @innospectra.ai |  | 
+- DfKuVtDBr2K | @aiwithbibek |  | 
+- DfL2dO4BuGF | @tanofilms |  | 
+- DfLIxYLMycT | @sugie_addict | Comedy physical-challenge reel (stored description + caption): at a farm attraction with vintage tractors behind a fence | 
+- DfM5XFjs1b_ | @innospectra.ai |  | 
+- DfMhbcABZbd | @ev__photographer |  | 
+- DfMo5dWIxyR | @_simanskis_ | Cinematic travel montage (stored description + caption): a tunnel exit into a red-rock canyon at golden hour (consistent | 
+- DfN0RWmvi2_ | @patmcafeeshow | NFL broadcast clip posted by the McAfee Show account (caption + stored description): the caption is a house-call headlin | 
+- DfN16OAF0Db | @brewers |  | 
+- DfN26aePZ1U | @dugoutforever |  | 
+- DfN4RiNvLzn | @dugoutforever |  | 
+- DfNSfkMoDaA | @lasthumannode | A ranked list post (caption + all 7 slides read via stored description): the five most-starred GitHub repos of Oct 26-No | TEST
+- DfNYYilCRpy | @user2007121720264206 |  | 
+- DfNb5KpILyt | @nikki.creator |  | 
+- DfNil41oC_6 | @elevationworship |  | 
+- DfNk9HTlF-4nuAChpZ3DD0rNt-OKLklrClXSgY0 | @luismtz31119 | Personal photo post with a one-line blessed-week greeting caption (paraphrased) | 
+- DfNsz1OJ4q_ | @brwsports |  | 
+- DfNy85chNE3 | @escapehalloween |  | 
+- DfOEZjQxM2R | @deepsnap |  | 
+- DfOHDebsFAu | @brennanxwright |  | 
+- DfOLWm3jV3M | @gittrend.io |  | 
+- DfOR4jVuV39 | @bleacherreport |  | 
+- DfOSVfDDUP0 | @yourhopecity |  | 
+- DfOUQNjmYAh | @simplifyinai |  | 
+- DfOUWPyNgOj | @houseofhighlights | Halloween doorbell prank clip (stored description + caption): first-person at a front door - a child in a full Spider-Ma | 
+- DfOY4TUy9n8 | @nflonfox | NFL clip (stored description + caption): a stadium-screen view of a tied overtime game during a 42-yard field-goal attem | 
+- DfOZ8PDtz8N | @houseofhighlights | NBA clip (stored description + caption): Warriors home game vs | 
+- DfObIOitER0 | @faizanarran | Ambient scenic reel (stored description; caption empty): a continuous forward shot along a paved road curving beside a l | 
+- DfOobMqgOCD | @gittrend.io | A walkthrough of the Halcyon Video GitHub README (stored description + caption): a free open-source app that renders you | WATCH
+- DfPNUA_CIO5 | @gittrend.io |  | 
+- DfPiYrYzW-_ | @houseofhighlights | NBA human-moment clip (stored description + caption): late in a Lakers-Raptors game, a Lakers guard who had given his he | 
+- DfPl7vkRb1- | @brwsports |  | 
+- DfPlECgkbLG | @secrethouston | Local-news post (full caption + stored description): Houston's Galleria has ended free self-parking - as of November 2, | LEARN-ONLY
+- DdRd8uijAER | @git.radar |  | 
+- DdsJ_YFkTg0 | @repopicks |  | 
+- De9Ek7zSXf5 | @github_dev |  | 
+- Dem7ytJtNDg | @wassimyounes_ |  | 
+- Dey6-EOz9x0 | @nedz_reclassified |  | 
+- DfAjw2GEcF5 | @dayofexploits |  | 
+- DfE2anKmQGQ | @simplifyinai |  | 
+- DfE_gfQGKW3 | @datasciencebrain |  | 
+- DfIEA9oJGQY | @wassimyounes_ |  | 
+- DfIG4IItu2m | @angus.sewell |  | 
+- DfM7Zv-DRBn | @vyzual.ai |  | 
+- DfNECrty1vg | @drcintas |  | 
+- DfPV34JmOfE | @getintoai |  | 
+- DcdY5l4Mk6h | @dreamexplorers_ |  | 
+- De-2FvtAPae | @gittrend.io |  | 
+- De0wKjluuKj | @kody.kai | Ambient driving reel (stored description; caption empty): a first-person drive on a two-lane highway, autumn-colored for | 
+- De6vStgtPNl | @grizzlymanchild |  | 
+- De9x0vyDYaF | @dorianfrd |  | 
+- DeLrLDEigMw | @nolanarredondotravel |  | 
+- DeM3YKpIF18 | @watchdamien |  | 
+- DecUANhjBs9 | @dayofexploits | A product post for MEXSTRIKE v2.6 (full caption + terminal screenshot read via stored description): a Kali terminal UI ( | 
+- DekGu5hoNUf | @tomkun_r | A captionless scenic photograph (stored description): a grassy clearing ringed by tall trees, the foreground dense with | 
+- DewM8RKMfHL | @uniquehell_ |  | 
+- DexLTxBCVDq | @lizfenwickdiy |  | 
+- DfAAM93CRJQ | @lizfenwickdiy |  | 
+- DfFydn8temV | @m_q3g |  | 
+- DfHztLlyHe7 | @alaiaxluxe |  | 
+- DfIwaXDCdO7 | @camwilderr | Basketball-camp clip at caption level: the caption says he hosted his first-ever basketball camp and a female camper was | 
+- DfKwDqqDW47 | @user2007121720264206 |  | 
+- DfLrTrbMS8D | @tisha_bimbo | A Higgsfield Genjutsu tutorial whose payload is its caption: a seven-step workflow - open Genjutsu, pick a trending comm | LEARN-ONLY
+- DfMRYaGCOs2 | @nolanarredondotravel |  | 
+- DfNWnmekpjy | @user2007121720264206 | Ambient landscape reel (stored description; caption empty): a slow pan across a sunlit crop field and forested mountains | 
+- DfOPNJBG2Zl | @mlbpipeline |  | 
+- DfOXp_kxNRZ | @leaguealerts | NBA in-game confrontation clip (caption + stored description): Lakers-Raptors, Dončić (#77) and Scottie Barnes (#4) tang | 
+- DfOcJJ4s2zf | @louderthanfeardoc |  | 
+- DfOeZM8o_KC | @mcetsy |  | 
+- DfP-CgesPvD | @okcthunder |  | 
+- DfP47AwJpJF | @bleacherreport |  | 
+- DfPLoaxDfEO | @cbsaustin |  | 
+- DfPX0wiu88a | @asharasjad | A presenter walkthrough (caption + stored description) of Vercel Labs' agent-desktop: a tool that lets AI coding agents | TEST
+- DfPiWiuirl4 | @ambientzoning |  | 
+- DfPma-0uh4Z | @crowntheempire |  | 
+- DfPnIxZxipY | @brwsports |  | 
+- DfPoPCpjPQF | @nadd.exe | A screen-recorded README walkthrough (caption + stored description) of Qwenputer: a computer compiled into a language mo | LEARN-ONLY
+- DfPqn52mQm4 | @simplifyinai |  | 
+- DfPtDyKtLPf | @dugoutforever | Baseball rumor graphic (full caption + stored description): the Cubs "badly want" Tarik Skubal but doubt they'll pay his | 
+- DfPtnfmOOjD | @dugoutforever |  | 
+- DfPuv34F-3L | @natgeotravel | A National Geographic Travel guessing-game photo (caption + stored description): an aerial view over the Nazca Lines in | 
+- DfPxAefhwfM | @spacecityhn | Houston sports news (caption + stored description): this morning the Astros announced Randy Flores as the 15th general m | 
+- DfPy03rAoHj | @the611podcast | Baseball oral-history clip (caption + stored description): a split-screen from The 6-1-1 Podcast in which a speaker in a | LEARN-ONLY
+- DfPySw1jooq | @gittrend.io |  | 
+- DfQAgnbMEww | @littlemann17_ |  | 
+- DfQFQX3sPjY | @marc.kaz | A presenter walkthrough (caption + stored description + repo README read this run) of Craft Anything, a clean-room study | TEST
+- DfQFjXsytXp | @itslilypod |  | 
+- DfQJBbITxp3 | @therundownai | AI-news post (full caption + graphic) reporting that the New York Times and several other publishers have sued Brave, ac | LEARN-ONLY
+- DfQLFcnzJ5U | @houseofhighlights |  | 
+- DfQPHscSOVD | @bleacherreport | NBA career-honor clip (caption + stored description): at a "Day One Luncheon" event, an announcer at a podium states tha | 
+- DfQRBhODSWb | @gittrend.io |  | 
+- DfQTLxRMa9K | @uhcougarmbk |  | 
+- DfQWi3IyGNh | @brgridiron |  | 
+- DfQaoGPBKRp | @nflonfox |  | 
+- DfQcQKskerp | @elevationworship |  | 
+- DfQcRcANkIo | @brgridiron | NFL personality clip (caption + stored description): quarterback Kirk Cousins in "Kirko Chainz" mode - shirtless in a pl | 
+- DfQdHZ8xKo- | @canesfootball |  | 
+- DfQh7EAucee | @mountainrecovery |  | 
+- DfQk8EsF_j9 | @danielatejedad | A personal memorial post: a beach photo with a short Spanish caption mourning someone gone too soon ("mi kai" per the ca | 
+- DfQnRteje9i | @tara.avery | A Halloween makeup photo post (caption credits the makeup artist; a short "queen of your heart" line) | 
+- DfQq_gvCum9 | @funnyhoodvidz |  | 
+- DfQqeTqp2wv | @bleacherreport |  | 
+- DfQqq85jdhwHAF_gfccdoBEk0g63qgeNYCdOhY0 | @tonirigsb | A Halloween farewell carousel (caption: a "spooky szn" sign-off until next year) | 
+- monarch_money | @AD |  | 
+- policygenius | @AD |  | 
+- purdueglobal | @AD |  | 
+- quickenofficial | @AD |  | 
+
+#### 2026-11-03 (116 records)
+
+- Dd_4g4PIL-D | @athleticsbydennis |  | 
+- De-V_X_Edno | @gittrend.io |  | 
+- De18EuXqx0l | @prestonrack | A podcast clip in the walk-and-talk format: two men crossing New York (waterfront, storefronts, bus stop, sunset bench) | 
+- De46to-ODQ- | @mrfaisalamin.ai |  | 
+- De7z-exNXI5 | @arellano_dev | A personal AI agent framework that runs on the user's own hardware instead of cloud APIs | TEST
+- Deww9oKR7mJ | @angus.sewell |  | 
+- DfFoN64Mpwj | @rozenkova | A lifestyle/ambient car sing-along clip, shot from outside the windshield; no product, claim, or information payload. | 
+- DfFvAN5M4Od | @punchoutpitch |  | 
+- DfFwI-SsteB | @punchoutpitch |  | 
+- DfHsUYwumdx | @thesuccessmile | A reposted graduation-address excerpt (speaker not named in the post or its stored description, and not identified here) | 
+- DfHscJYRqHi | @punchoutpitch |  | 
+- DfMMbKIlqN9 | @0xsojalsec | photo (text) | LEARN-ONLY
+- DfNDhVGus3d | @itsbrainsurgery |  | 
+- DfNxuDYvmYH | @rayclouted | A mismatched pair: the image and caption belong to two different content templates (relatable text meme; animal-fact car | 
+- DfOLpZdEX36 | @jettfranzen |  | 
+- DfP-qqFm5tp | @punchoutpitch | An international-signing pre-agreement report: a named prospect, a bonus figure, a signing class two years out | 
+- DfP01qKCEyE | @reuters |  | 
+- DfPmcZkjiJ3 | @sebastianhardy_ | carousel, 9 slides | LEARN-ONLY
+- DfPnVLyxBw2 | @homegymcoop |  | 
+- DfPqmEVBphV | @clumsycollector | A pet greeting clip; caption is two heart emojis | 
+- DfPr6Asx_2b | @nic.hulscher |  | 
+- DfPvOshmxr4 | @quantscience_ |  | 
+- DfQ62RdjWYi | @houseofhighlights |  | 
+- DfQAB1eRXqO | @charliecaruso8 |  | 
+- DfQAv6KyLfB | @brwalkoff |  | 
+- DfQH-CrD4_r | @memezar | carousel, 3 slides | 
+- DfQHbtplE6t | @abciview |  | 
+- DfQK92RMuxh | @punchoutpitch |  | 
+- DfQNKggSo2j | @charliecaruso8 | A creator-narrated summary (narrator on top, archival photos/maps below) of the Goliath Expedition: started Nov 1, 1998 | 
+- DfQUYKBhPVF | @dugoutforever |  | 
+- DfQVYg9MXmC | @memezar |  | 
+- DfQW-HhGDWa | @bleacherreport |  | 
+- DfQYJPxAafj | @nickshirley |  | 
+- DfQ_L2akUv6 | @simplifyinai | carousel, 3 slides | TEST
+- DfQbjIcvz1Y | @thewesternjournal | video post (bodycam) | LEARN-ONLY
+- DfQcy85RsXV | @charliecaruso8 |  | 
+- DfQdi8yxJQU | @jettfranzen | A mindset monologue with a product tail: believe outcomes will beat expectations, let that belief change daily behavior | 
+- DfQhyTHR11Y | @waffles.prodz |  | 
+- DfQlG7zDXpY | @hoodratchetv | carousel, 4 slides | 
+- DfQlIFYRpTN | @imdashon |  | 
+- DfQtyGLGjRu | @bleacherreport |  | 
+- DfQw6CulAvw | @abcnews | Straight news footage of the completion, Nov 2, 2026, in Hull | 
+- DfQwEGpTAFR | @sportscenternext |  | 
+- DfR-_r9oO2m | @quantscience_ | carousel, 4 slides | TEST
+- DfR4V7Hsjzh | @punchoutpitch | An MLB rumor graphic: extension talks and trade listening held simultaneously - the standard pre-market posture for a yo | 
+- DfR5oyREzX8 | @goodmorningamerica |  | 
+- DfR9-QJMbbc | @memezar |  | 
+- DfRAaoyizFF | @big12studios + @uhcougarmbk | A single transition highlight from a Houston Cougars exhibition/showcase game: defense-to-offense speed as the whole cli | 
+- DfRbf7MIkjn | @jettfranzen |  | 
+- DfRdWoGmVsC | @simplifyinai | Per the caption and the stored slide description: a computer-vision safety monitor for construction sites | WATCH
+- DfRxjpBx66I | @cbsnews |  | 
+- DfSC0nDASft | @abcnews |  | 
+- DfSE3qTO5wL | @bleacherreport |  | 
+- DfSIlNTslY4 | @memezar |  | 
+- Dc3Vsv_PSL7 | @augustvision__ |  | 
+- DcCNyJPSKMN | @nolanarredondotravel |  | 
+- DcLgn0YxkJr | @codyrouse_ |  | 
+- Dd0_s6DtXca | @tkachevav |  | 
+- Dd2OfOuuUQA | @samanthaa.turner |  | 
+- DdNdPwGzqaa | @werbuses | Pure B-roll spectacle with no narration, no text, no claim - virality carried entirely by exposure and scale. | 
+- De2F2Bzm7nl | @punchoutpitch |  | 
+- De4O3KkutC6 | @hedoniaru |  | 
+- DeKnu7Cs5Sc | @ameowv |  | 
+- DekRfWRIuU0 | @jettfranzen | A single-take, no-music talking-head reflection from a repeat creator in Garrett's feed (890K followers). | 
+- DemFU5MMt74 | @travelbookofagirl |  | 
+- Dew73F_oVZx | @thib.adventure |  | 
+- DfBW8JOMNYr | @spacedoutlauren | A seasonal atmosphere reel (14.8K likes, 5,864-follower creator); no people content beyond one distant walker, no claim, | 
+- DfFdAn5CbAq | @pascaldrg |  | 
+- DfIbtv0pI70 | @okaydelarosa |  | 
+- DfKBzzaTzC4 | @jackdslg | A technique/knowledge post, not a tool: a two-city sourcing heuristic delivered as direct-to-camera teaching with B-roll | LEARN-ONLY
+- DfLMRH-AJo8 | @mosseri | A personal BTS reel from Instagram's head (4.28M followers), tied to Instagram's Rings creator-awards moment in New York | 
+- DfMF4wah5nq | @escapehalloween | Official festival-account performance clip (Escape returns Oct 29-30, 2027 per the account bio). | 
+- DfOr2FKOTWM | @1xmiless_ | A "comfort reel" cityscape from a NYC night-photography account (49.6K followers, all self-shot per bio). | 
+- DfP8KrFPM5M | @davi87dp |  | 
+- DfPxb-ORHPJ | @mtadventures108 |  | 
+- DfQHrGNvOA4 | @brightshoots.mp4 |  | 
+- DfQTsqZPtpe | @g80nero |  | 
+- DfQzG9vG6Lb | @bleacherreport |  | 
+- DfR19OaRUKY | @travelbookofagirl |  | 
+- DfR2Mc8N6_J | @faizanarran |  | 
+- DfR2gBPhdwY | @travelbookofagirl |  | 
+- DfRHby5NA3S | @faizanarran | A single-shot reveal reel from a travel photographer (180K followers): people first, then the camera leaves them for the | 
+- DfRPdmNCaSA | @dailydoseofds_ | An RL training layer that decouples the agent from the trainer | TEST
+- DfRY06ws_S8 | @uniquehell_ |  | 
+- DfS-2DVpD6q | @bleacherreport |  | 
+- DfS-_PnBSPV | @brfootball |  | 
+- DfS2aemySGl | @brgridiron | An NFL roster-news graphic (42.3K likes, 1,993 comments) | 
+- DfS3y6LIEgA | @tanyacmack | Personal/portfolio content from a working tattoo artist (14K followers); the payload is the craft itself - costume as se | 
+- DfS4L_jPdwA | @stevewhaley4 | BLOCKED | 
+- DfS4Yizy8bz | @br_cfb | A rumor-cycle engagement post from B/R CFB (156K followers; 512 comments - the debate is the product). | 
+- DfS6iAXI6v7 | @thescenenm |  | 
+- DfSGnl0FMHr | @houseofwisdom0 |  | 
+- DfSQC1quOUp | @bleacherreport |  | 
+- DfSVSFtssHA | @dugoutforever |  | 
+- DfSViy0hXou | @astros_center | A managerial-hire news post from an unaffiliated Astros fan page (77K followers; bio states it is not affiliated with th | 
+- DfSWedLsERP | @mlb |  | 
+- DfSWuxHPPNy | @dugoutforever |  | 
+- DfSX4ElBWAt | @godnotthisgirlagain | A venting/comedy lip-sync reel (64K-follower creator, fitness-community bio). | 
+- DfSXRU0pmZr | @fionacauley |  | 
+- DfSXovSMEcf | @elevationworship | A live-performance excerpt from Elevation Worship (5.4M followers), posted the morning of Nov 3. | 
+- DfSZr0ZOmvN | @bleacherreport |  | 
+- DfS_WC7Ffm- | @brigitteortizofficial |  | 
+- DfSbFaSzjLM | @faizanarran |  | 
+- DfSiKAFoRUe | @hoodratchetv |  | 
+- DfSjHYjsqah | @uhcougarmbk |  | 
+- DfSu15wSoUU | @bleacherreport |  | 
+- DfSvoWQvdhX | @bethanneep | BLOCKED | 
+- DfTAyQvBWjP | @stoolpresidente |  | 
+- DfTBDCvE-AE | @escapehalloween |  | 
+- DfTCDUgIZpN | @hoodratchetv |  | 
+- DfTCFFfEwHx | @gittrend.io | Verified at the primary source: the repo is a README-only marketing document for a paid hosted gateway at routerhub.si - | WATCH
+- DfTJt27tBKk | @houseofhighlights | A House of Highlights (51M followers) reaction clip whose joke is generational mimicry, not the play itself | 
+- DfTMzGmIMya | @mlbpipeline |  | 
+- DfTOi-9AQhA | @uhcougarmbk | The official program account's (91K followers) season-opening win package, posted 5 PM on game day. | 
+- DfTP8Ddt0JJ | @shawnthefoodsheep |  | 
+- DfTPM-9zpN1 | @pastordanielgroves |  | 
+
+#### 2026-11-04 (117 records)
+
+- Dc6gLghhAEv | @luizfernandoziron | Two things: (a) DeepSeek's official plugin-native agent harness - "everything is a plugin" - now one of the largest agen | TEST
+- DdXPQF3SaSR | @michael.leise | Solo-travel reflective content; the hook is inverted (absence as the reason to go). | 
+- DdkSCMXsCZo | @zenovvskaya | Scenic couple travel content, no tool, no claim. | 
+- De173wsivBF | @prestonrack | Long-form spoken essay content, chaptered in-caption. | 
+- DezLKBVhlb6 | @kings_slowpitch_softball | Tournament highlight content from Garrett's own sport - slowpitch softball, the game he played at world-tournament level | 
+- DfBCxdXvCAB | @zoeroseziegler | Grocery protein-price content. | 
+- DfIXViIAmwe | @gitrepos.si | Five real, active, permissively-licensed tools (one AGPL exception) spanning build speed, local voice/telephony, self-ho | TEST
+- DfKaCb9RrEZ | @sleppyeric | A recursive self-improvement loop for agent harnesses: task-level recursion (retry the task) plus harness-level recursio | LEARN-ONLY
+- DfL-OcVtEYj | @wenevergetyounger | Character-costume motivational speaking content. | 
+- DfL3W2iET3n | @grace.mitscherlich | Seasonal costume/pumpkin photo content. | 
+- DfN1Oz1jy-1 | @zoeroseziegler | Personal wedding-day photo content from the same creator as AM-13. | 
+- DfQZOI5kWa0 | @inkartbybrit | A small-service-business seasonal drop: pre-drawn designs, fixed size, book-now framing. | LEARN-ONLY
+- DfQnHPENGm3 | @_missmegpie_ | A viral fire stunt | 
+- DfS9U0BRawm | @shiloh_wwe | A costed emergency-food model, not vibes: calories and nutrient coverage per dollar, tiered by survivability → health. | TEST
+- DfSZijPNdFp | @mattjayy | The entry-vector chapter of the Binance cluster that has run through five consecutive sweeps (figures already verified a | LEARN-ONLY
+- DfTGIrkOYTJ | @bleacherreport | NBA comedy/meme highlight. | 
+- DfTI2SYkaVC | @kels__n | Personal lifestyle carousel. | 
+- DfUf6tGAg__ | @lalodoe12 | Comedy/reaction content around a novelty aggressive alarm clock. | 
+- DfUruwhOFSm | @bleacherreport | Personality/rapport highlight content. | 
+- DfUtveRxClI | @angus.sewell | A decision-log + analogical-pricing pattern: record the context at decision time, not just the outcome, then price the n | LEARN-ONLY
+- De88veExCHb |  |  | 
+- DeLuAN4jr8a |  |  | 
+- De_PtCdAbzq |  |  | 
+- Dei2XeHAkqP |  |  | 
+- DeiD_wdgh7e |  |  | 
+- DekoxuhgCZR |  |  | 
+- DemE3yUl27b |  |  | 
+- DesXH8dycRl |  |  | 
+- Deu6xCdSYBO |  |  | 
+- DevuUYqASzt |  |  | 
+- DezYC-XI-S7 |  |  | 
+- DfA-qeUgsVZ |  |  | 
+- DfDaQSExswx | @gitrepos.si |  | 
+- DfETgVCgOx7 |  |  | 
+- DfGFPH_Ig3J | @gitrepos.si |  | 
+- DfKFtGGRpyx | @gitrepos.si |  | 
+- DfMEJHfgfIy |  |  | 
+- DfN5GzIoTBL |  |  | 
+- DfOo8NggeSn | @gitrepos.si |  | 
+- DfQbB3vo0Is | @gitrepos.si |  | 
+- DfRVqNdx4RF | @gitrepos.si |  | 
+- DfSvEDtAdIf | @gitrepos.si |  | 
+- DfVZ--KxGHV | @gitrepos.si |  | 
+- DfVfyRfjcTl |  |  | 
+- Db_ZUhpv8qO | @unsaidbygabrielle |  | 
+- DbxF7UJtInq | @evelyn_odnoralov |  | 
+- DcPJPE6pQt1 | @mowtown_official |  | 
+- DcRP7JZxjah | @alex___builds |  | 
+- DcvJ4pnIxkt | @spiralcontent.ai |  | 
+- Dd8AJMPRnVT | @reonkimura |  | 
+- DdVGcc7R2hw | @ibra.zhan |  | 
+- De5iLBelBZ5 | @ianjenkins_hitting | Rotational-power training content for baseball hitting: three drills, each with a stated force-transfer purpose | LEARN-ONLY
+- De7dCrUBiGJ | @baartmans2 | A task-triage and scheduling method for human+agent work | LEARN-ONLY
+- De8MWsvgt1_ | @gittrend.io |  | 
+- DePs2CFJtxL | @trace.young |  | 
+- DeR_qaPt9Qq | @improvewithkate |  | 
+- Dee5LoVR4rq | @stipe_creatives |  | 
+- DehDRFeBjmc | @togi_stuff |  | 
+- DeuLf6yNdw- | @_erac |  | 
+- DfAE1wJTJGF | @alassafi.ai |  | 
+- DfAKDaLRPUw | @augustvision__ |  | 
+- DfBShgWRUfv | @jettfranzen |  | 
+- DfDejcmAiMa | @tristanj22 | Entertainment/dance video from a basketball-creator account. | 
+- DfIiQvtoghL | @jettfranzen |  | 
+- DfKwHEXPx87 | @samhandleyrocha |  | 
+- DfN65ySv_ez | @jimmydarts |  | 
+- DfNSEVUqKOp | @ariacodez |  | 
+- DfP1oD3NR02 | @m_q3g | Atmospheric nature footage, second of two from this creator in this run's selection. | 
+- DfQlKVCo_5a | @thetradingfraternity |  | 
+- DfQuy7fmKMR | @rademita | A host-led championship breakdown video (Rachel DeMita / Courtside Club lane), with the caption serving as the full segm | 
+- DfSStFRNRQE | @m_q3g |  | 
+- DfSfmIlC0_h | @hana.atherton |  | 
+- DfSpCRtxBQu | @amylstrawn |  | 
+- DfSwpRbO_Qk | @btyfitness_19 |  | 
+- DfSxQTeSwA- | @nfloncbs |  | 
+- DfSzzBUhdat | @brfootball |  | 
+- DfT1zNCxQTW | @jettfranzen |  | 
+- DfTRiosCq6u | @aiwithbibek | claude-obsidian: a self-organizing second-brain system for Obsidian + Claude Code | TEST
+- DfTbhzdjoJn | @tn_dhinton | Personal/family celebration carousel. | 
+- DfTnHLxxOlX | @janetlittlegirl |  | 
+- DfU-yUVP6r5 | @arod |  | 
+- DfU6aBAxesf | @jettfranzen |  | 
+- DfU8UKcqoXY | @lasthumannode |  | 
+- DfU8covAc5g | @bethepeople |  | 
+- DfU8mc1Naih | @m_q3g | Atmospheric nature footage. | 
+- DfUAnlzo2jE | @cobratateraw | Conspiratorial political recruitment content in podcast-clip form. | 
+- DfUnpKcoHV- | @valeraaay | Personal milestone photo retrospective. | 
+- DfUt_qCNo9c | @kem_glitch |  | 
+- DfUuiQBGUiT | @simplifyinai | Not one tool: a pattern reel | LEARN-ONLY
+- DfUyVa0mkpo | @paulalex | Two things: (a) a real enforcement event used as a hook; (b) an independent sales-agent / payment-reseller recruitment p | LEARN-ONLY
+- DfVA_SYhgw8 | @gavinwoken | Civic-accountability rant content, anti-partisan in framing. | 
+- DfVBBU2tsSN | @dugoutforever |  | 
+- DfVGyquAi1o | @markcoselli |  | 
+- DfVHW2wBeUc | @brfootball | A milestone-goal broadcast highlight (B/R Football as recreator; Paramount+ is the originating broadcast). | 
+- DfVMgmgT6TH | @houseofhighlights |  | 
+- DfVPASWhG7b | @brfootball |  | 
+- DfVRV8JvKWv | @ricky_hd |  | 
+- DfVTFfJz-8H | @spiralcontent.ai |  | 
+- DfVTrWPSd-8 | @jidion_ | Citizen-sting arrest documentation: online investigators locate a wanted person, tip police, and film the arrest | 
+- DfVWe9FpZAQ | @brwsports | Championship-parade human moment, clipped from local news (B/R as recreator; KPIX as origin). | 
+- DfVaEQrACkI | @gittrend.io |  | 
+- DfVedYVzQDX | @houseofhighlights |  | 
+- DfVez40ncVp | @hoodratchetv |  | 
+- DfVgGEGMYFj | @sugie_addict | High-protein baking content: a protein-based cake substitute, presented as macros-first food content. | 
+- DfVgHeNhOnS | @chrisestradaai |  | 
+- DfVh8VEhou4 | @brwsports | Personality/reaction promo content for Unrivaled, the women's 3-on-3 league (B/R as distributor; the reveal show is the | 
+- DfVhdcZh_9V | @brfootball | A record-game highlight reel (B/R Football as recreator; Paramount+/UEFA the origin). | LEARN-ONLY
+- DfVjZzIBW1p | @armoredheat |  | 
+- DfVkGKKp5UP | @thelocktalk |  | 
+- DfVmSROz8jW | @houseofhighlights |  | 
+- DfVn9j_vMDt | @timthetatman |  | 
+- DfVnLenBPwk | @anonymouslyenlightening |  | 
+- DfVpgrvPB2N | @thetradingfraternity | Regime-analogy market commentary: pick historical analogues, list matching macro conditions, derive positioning | LEARN-ONLY
+- DfVrAEPRfx- | @dugoutforever |  | 
+- DfVubnJxkRr | @isaiahrobinlive |  | 
+- DfVxWxEjvzz | @ianjenkins_hitting |  | 
+- DfVzOxMOCVk | @jdubsjuicebox |  | 
+
+#### 2026-11-05 (146 records)
+
+- DcwmW_WyWdB | @mowtown_official |  | 
+- DdmQWJzqP8H | @lukegarvai | "32 Claude repos worth every penny" list | LEARN-ONLY
+- DdwJADlBFnX | @ericdoestech | ECC (Everything Claude Code): agent harness OS | TEST
+- De1728smXBu | @simplifyinai | docker-android: the Android emulator as a Docker service | TEST
+- De2E08HAxZ5 | @cracked.artificial |  | 
+- De48TDpyxvy | @sina.growthtech |  | 
+- De4pCR6u_Iw | @brgaming |  | 
+- De5mVjhuWEK | @brennanwells__ | instagram-agent-skill | 
+- De9sQHhAF-l | @josh_howerton/@thelivefreepod |  | 
+- De9sS7Fz5eG | @abimelsbk | Free TryHackMe Rooms roadmap | 
+- DeIFRPdI1wG | @josephbadiger | 78 free startup-launch directories list - Product Hunt, Indie Hackers et al.; distribution-lane context | 
+- DeKI7OwODeW | @nadd.exe | ReelMimic: reference-video → new 2D animation, built by agents | TEST
+- DeON0MOB5oi | @charles.zhengg | API Anything: turn any website into an API for agents | TEST
+- DeXDzbjTTkv | @sina.growthtech |  | 
+- DeXayBOiH6T | @softwarewithnick | Calling Bullshit | 
+- Deaen-TT_wy | @sina.growthtech | "Software is dead, distribution is the only moat" | LEARN-ONLY
+- Dex_cLlh41t | @madbusterr | context-grade, codes in seen index | 
+- Dez4IlNS7fU | @sina.growthtech | "Organically scale a company with AI agents" (content-engine) | CONTEXT-ONLY
+- DfEG5NIN-r3 | @sina.growthtech |  | 
+- DfHs_zkB-zi | @aiwithbibek | UI UX Pro Max: design-intelligence skill for coding agents | TEST
+- DfIh8osD0LP | @reporadarai | Edge0: SSD-streamed MoE inference, 35B in 2.9 GB | LEARN-ONLY
+- DfIo4Ayx0bq | @jadalewiss |  | 
+- DfK95tBoWYC | @innospectra.ai | agentic-ai-apis: a daily-refreshed catalog of agent APIs | LEARN-ONLY
+- DfM80DMieMq | @dailydoseofds_ | LLaMA-Factory | 
+- DfPsuFICR0E | @downsouthroofing |  | 
+- DfS8JGFxUKu | @knowgood |  | 
+- DfS8gA4Bl-K | @deanothebarber_ |  | 
+- DfScqcGFJ2r | @grace.mitscherlich |  | 
+- DfSybDCgs4w | @biblicalbradley |  | 
+- DfTBUWHkRJJ | @explain |  | 
+- DfTRcqiMkHS | @dc_draino/@the_typical_liberal |  | 
+- DfU0Wz7HAOr | @gittrend.io | Multi-window Claude Desktop (different API per window) | WATCH
+- DfU4CkWq93A | @gogreen_ai | SAPPER v2: multi-agent penetration-testing framework | LEARN-ONLY
+- DfU7QC6hji7 | @colecoppolino |  | 
+- DfU8ZTGsKJM | @elevationworship/@stevenfurtick |  | 
+- DfUd_eWkWB1 | @secrethouston | Discovery Green ice rink returns Nov 13 | CONTEXT-ONLY
+- DfUyHvQOw0t | @calin_los |  | 
+- DfVN9y0j5lP | @escapehalloween | +insomniacevents | 
+- DfVNFIRSepR | @lorenzosewell |  | 
+- DfVOxg8Nr9R | @martinsedra |  | 
+- DfVPRcShuOX | @hiforrest |  | 
+- DfVTGhnAhxJ | @leo.mcallan | Claude Code subagent status-line fix | 
+- DfVXpDJP3OK | @mlb | Milwaukee Brewers championship parade | CONTEXT-ONLY
+- DfVcHfjuT17 | @arianamasters |  | 
+- DfVlAwXi1NI | @theblondeconservative |  | 
+- DfWBE2_E33o | @escapehalloween | +insomniacevents | 
+- DfWFcLvNill | @houseofhighlights | Anunoby step-back over Caruso, edited as a tube-man gag | CONTEXT-ONLY
+- DfWS9yANy_4 | @tism.maxxing | Crouton Alpha | 
+- DfWVmO6MfwA | @thelocktalk | prediction-market business hedge | 
+- DfWaORYye6m | @tsn_official |  | 
+- DfWbSmukVsS | @aitechorigin | Tech-news roundup carousel | CONTEXT-ONLY
+- DfWsgp9GU5t | @simplifyinai | FreeToken: edge-native MoE serving engine | TEST
+- DfXA3-5IOfa | @tanyacmack | full MU on file from connector pass | 
+- DfXF6KLxZQa | @jganesh.ai | "32 GitHub repos for Claude Code" list | LEARN-ONLY
+- DfXFhMObR6y | @asceticverve/@robertgreeneofficial |  | 
+- DfXHaUnlE3S | @quantscience_ | The "Quant Bible": free 51-page quant interview guide | TEST
+- DfXK19NB3jn | @bestcelebrations |  | 
+- DfXPqZjzjZU | @houseofhighlights | Wembanyama taunt clip; comments in MU claim a 52-point night - UNVERIFIED | 
+- DfXQ2qXRLVJ | @angus.sewell | satellite alt-data earnings forecasting | 
+- DfXQ3DtjjkU | @explain |  | 
+- DfXStT3NdKO | @kem_glitch | design-process club update; creator already in seen index from 2026-11-04 PM as inventoried | 
+- DfXXH5auQK2 | @bleacherreport | LaMelo Ball's two reactions to Rudy Gobert | CONTEXT-ONLY
+- DfXXx8QO8yJ | @hoodratchetv |  | 
+- DfXYWgesyiL | @sugie_addict |  | 
+- DfXYmM8Bq1D | @timthetatman |  | 
+- DfXZ7sV4QaF | @nicknayersina |  | 
+- DfXZQFHp_a6 | @sportsforedays |  | 
+- Dd2ZXKgoV85 | @thetradingfraternity | Midterm volatility post | 
+- DdpPq8XS0K1 | @roanabandeira | "It's really not that complicated" | 
+- De-cRtzAJuS | @armoredheat | Mid-back mobility app content | 
+- De2678eN5O7 | @tism.maxxing | Uncensored models vanishing from Hugging Face | LEARN-ONLY
+- DfDQUMZyqsR | @sina.growthtech | Build a network of faceless pages with your AI agent | LEARN-ONLY
+- DfH0G_pxACJ | @dingeconomics | How the Binance hacker got caught: a MetaMask checkbox | LEARN-ONLY
+- DfIKigrBMp- | @thealibibar_corydon | Bar Halloweekend post | 
+- DfIlL0ppEqc | @mrgomilli | "One thing you can't say is I was late" | 
+- DfP1sBSJ15S | @squillyupdates | Viral "predictions fulfilled" episode post | 
+- DfPw9XouK64 | @_.saltnlight | Faith/character-development post | 
+- DfQEFLKy6eu | @alexaparshina | Reel, Lancôme/L'Oréal audio mix, no feed caption | 
+- DfQStRfuhRd | @asharasjad | DeepSeek Harness Creator Mode: describe a tool, get a plugin | TEST
+- DfS40BeO6Vl | @samanthathebat | Outfit-filming carousel | 
+- DfSI2Prt26Z | @mattieniles_ | "GET EM BANNED" clip | 
+- DfUG00vt36t | @girsta | terminal-mac: a whole Mac inside your terminal, for agents | TEST
+- DfVAandp12K | @marcusrogerschildoftheking | Faith/political commentary | 
+- DfVgqCWBBcq | @betsyyyy_ | Personal couple post | 
+- DfVub_8iXrd | @ej_jones21 | Cookie Monster skit | 
+- DfW-2iDDzx2 | @olima_omega | "BYOU" umbrella post | 
+- DfWA1eKFH29 | @ajlagoe | Medicaid-billing investigation post | 
+- DfWBExyOuRN | @asharasjad | Kimi K3.1 Pro weights released: 2.8T open MoE | TEST
+- DfWO01lukNA | @asharasjad | Ripple-65B Preview: 65B dense model beating 500B+ models at agentic coding | TEST
+- DfX9YxvDZQt | @cbsnews | Market's worst day of the year, blamed on AI data-center politics | CONTEXT-ONLY
+- DfX9efKAdYb | @therundownai | 600,000 Nvidia H200s stuck in Hong Kong | CONTEXT-ONLY
+- DfXMknTgFgu | @mlbonfox | Yordan Alvarez 2022 WS moment, 4 years ago today | 
+- DfXR3YETAnj | @houseofhighlights | LaMelo clip | 
+- DfXRTZvMVOB | @filmthusiast | "The Fifth of November" V for Vendetta clip | 
+- DfXSCvTjwy8 | @fox5ny | Alligator in NC bagel shop | 
+- DfXVHgPtHV- | @girsta | Notion as shared memory for every agent | LEARN-ONLY
+- DfXYBsYxQZz | @nbaonespn | Reaves/Luka celebration clip | 
+- DfX_l1nPdp6 | @antoniobrown.2 | High-school baseball clip | 
+- DfX_uu4TATV | @houseofhighlights | Sportsmanship clip | 
+- DfXimPfx8-f | @tradeswitjames | Market crash meme ("Nasdaqistan") | 
+- DfXjg59jeSf | @gittrend.io | Beamer: one keyboard and mouse across Mac and Windows | TEST
+- DfXkGkuS3NI | @therundownai | GPT-6 Cyber: OpenAI's restricted vulnerability hunter | LEARN-ONLY
+- DfXlQXkOd3u | @bleacherreport | LeBron/Embiid clip | 
+- DfXn4RsR8Si | @mlb | Nationals prospect Elian Soto back-fields HR | 
+- DfXnqCTCIYQ | @longliveai | AMD Ryzen AI Halo: 200B models on a $3,999 desk box | WATCH
+- DfXpmBLCId5 | @tallguytycoon | Ueno Bank seized: 3 million people locked out | LEARN-ONLY
+- DfXqY93DPJH | @abc7la | Shark in Fort Pierce floodwaters | 
+- DfXt8CYPzVZ | @bleacherreport | Luka / fan-ejection ref clip | 
+- DfXuE6_TIDj | @houseofhighlights | Maxey/VJ layup reaction clip | 
+- DfXwIPggVZZ | @cracked.artificial | Three "lethal" repos: VoidAccess, Cue, Jailbreaks | TEST
+- DfXy91NIhzj | @hoodratchetv | Newsom death-row commutation claim (as posted, not independently checked) | 
+- DfXzZ89CJer | @nfloncbs | Jared Verse body-slam quote | 
+- DfYD7RUyxFd | @brwalkoff | Unusual baseball field clip | 
+- DfYExDsBxSx | @bleacherreport | Mike Brown / Knecht Knicks debut clip | 
+- DfYIJe8vFeo | @dugoutforever | Rangers push for Shoki Oda | CONTEXT-ONLY
+- DfYJTOtxdS- | @sebastianhardy_ | Six Grok bots run a trading desk | LEARN-ONLY
+- DfYJZsdOI8E | @brgaming | Kai GTA marathon clip | 
+- DfYKQ55P2LL | @bleacherreport via @houstontexans | Will Anderson Jr. on Herbert and the Chargers | CONTEXT-ONLY
+- DfYKZtoiq1v | @houstontexans | Al-Shaair INT vs Chargers (2025) | 
+- DfYKofJxfL1 | @texaseatsfirst | Dallas Eye movie nights | 
+- DfYKxLfD8Cz | @gittrend.io | Tellyscope (post: "Tellyscape"): debloat Android TV from your phone | TEST
+- DfYLAY4Ocxj | @timthetatman | World of Warcraft gameplay | 
+- DfYMaM9lSvV | @brigitteortizofficial | Mirror selfie | 
+- DfYMi00zPDt | @houseofhighlights | Dad reacts to son making team | 
+- DfYNJ-ORm9l | @samanthashlleyyy | NYC street photo at sunset | 
+- DfYPVo_MgCz | @asharasjad | Meta acquires Conductor; cloud dies Nov 20 | LEARN-ONLY
+- DfYS746o9qr | @thetradingfraternity | "Biggest stock market selloffs in history; buying value at growth prices" | 
+- DfYY6ooMfuJ | @memezar | "How does one learn to do this" | 
+- DfYZJEJtavj | @cruzbbarber | Barbershop promo post | 
+- DfYZwv6Mc3J | @shawnthefoodsheep | PAID PARTNERSHIP (@meowwolfhouston, #ad): Bun B / Trill Burgers at Meow Wolf - sponsored, inventoried with code, excluded from count | 
+- ad-freshpet-pet-food | @freshpet | pet food | 
+- ad-google-google-search-ad | @google | Google Search ad | 
+- ad-googlecloud-gemini-mlb-ballpark-networks-excluded-noted-in-header | @googlecloud | Gemini × MLB ballpark networks - excluded; noted in header | 
+- ad-googlegemini-google-ai-pro | @googlegemini | Google AI Pro | 
+- ad-iams-pet-food | @iams | pet food | 
+- ad-inference-cheaper-slash-ai-costs-by-up-to-80-excluded-recorded-as-relevant-ad | @inference_cheaper | "Slash AI costs by up to 80%" - excluded; recorded as relevant ad in header | 
+- ad-mintmobile-unlimited-plan-promo | @mintmobile | unlimited-plan promo | 
+- ad-puma-usa-outlet-promo | @puma.usa | outlet promo | 
+- ad-ross500-allstate-allstate-quote-promo | @ross500/@allstate | Allstate quote promo | 
+- ad-sesamestreetlive-elmo-s-got-the-moves-tickets-bayou-music-center | @sesamestreetlive | Elmo's Got the Moves tickets, Bayou Music Center | 
+- ad-theplotinyouofficial-houston-tour-date-bayou-music-center | @theplotinyouofficial | Houston tour date, Bayou Music Center | 
+- ad-trybeugc-creator-brand-platform | @trybeugc | creator/brand platform | 
+- ad-trybeugc-hbender818-trybe-2nd | @trybeugc/@hbender818 | Trybe (2nd) | 
+- ad-trybeugc-life-of-diego-trybe-3rd | @trybeugc/@life.of.diego | Trybe (3rd) | 
+- ad-usmarinecorps-recruiting | @usmarinecorps | recruiting | 
+- ad-verizon-iphone-simplicity-plan | @verizon | iPhone/Simplicity plan | 
+
+#### 2026-11-06 (162 records)
+
+- DejUpS6B971 | @andyescapes | Bahamas travel | 
+- DfDYu4XxXlK | @j.t.rivard | golf post | 
+- DfSU1DWR2Wi | @kimberlyexecutes | personal/divorce post | 
+- DfSwMJkNTSb | @turnurr | coaching/ mindset reel | 
+- DfT3FTRkedM | @aiexplained412 | Hermes Agent memory stack: 7 free repos (GBrain, agentmemory, memory-os, hermes-lcm, NemoClaw, AionUi, hermes-jev-skills) | TEST
+- DfTueiXKUCA | @gogreen_ai | second gogreen_ai post, "72× faster attention" theme (distinct code from pos 23; inventoried only) | 
+- DfUXNxBHCBO | @githubsignals | gpu-unlock: Linux kernel module that removes GeForce tensor-core half-rate cap | TEST
+- DfUmD5vRAHo | @alexxsharpx | travel experiment, Greece | 
+- DfVOFMkIiel | @yourhopecity | faith post | 
+- DfVUmJkAVGp | @ianjenkins_hitting | baseball hitting | 
+- DfWNInMK5QW | @gogreen_ai | Ripple-65B Preview, again: dense 65B beating 500B+ MoEs at agentic coding | TEST
+- DfWk_AHFuba | @githubprojects | yoinks: terminal video downloader over yt-dlp (1,800+ sites) | TEST
+- DfX0ImDzmeq | @houseofhighlights | Brunson/Duren clip | 
+- DfX1yubhE4c | @codyjohnson | concert post | 
+- DfXO4IkOzkb | @asharasjad | trauma-healing post | 
+- DfXOGjuslnN | @mahanaicoach | fitness coach | 
+- DfXbnVwSYt3 | @therundownai | Isomorphic Labs in talks to raise ~$5B at ~$50B | CONTEXT-ONLY
+- DfXcGLEBln5 | @celinetshika | "make money with AI" creator post | 
+- DfXi04YjSfXwIMP--zLp4foFwm6oXF4BqH2XQg0 | @stevewhaley4 | pizza/chicken-wings humor post; code anomaly: 32 characters, not a standard ~11-character shortcode - recorded exactly as returned by the browser; recovery by this code m | 
+- DfXiZiLyLcj | @aitechdaily.hub | "Grok Bot Trading Terminal": 6-agent crypto bot, $44.82 → $11,643.21 claimed overnight | LEARN-ONLY
+- DfXmU5YK0l5 | @ariacodez | MapQuest's Surveillance Layer: every reported Flock/ALPR camera on the map, with facing direction | ADOPT
+- DfXn8k7xPBJ | @noevarner.ai | "Claude Code is now being streamed" - a meme about AI writing people's DMs | CONTEXT-ONLY
+- DfXtIKpJSaY | @rpn | Muse Voice announcement (paid version of AM-13). | 
+- DfXuWYOHROk | @metav3rse | Muse Voice is live in the US: real-time voice + video conversation with Muse | CONTEXT-ONLY
+- DfXvT4xMmtn | @punchoutpitch | Trevor Bauer claim post | 
+- DfXvp-ICRQG | @dayofexploits |  | 
+- DfXxLIojv52 | @wfla | gator in a bagel shop (local news) | 
+- DfXyabRjXUE | @ianjenkins_hitting | hitting instruction | 
+- DfY3Nmwx78E | @lauraegocheaga | Nasdaq 100 −$2.3T week claim (UNVERIFIED, inventoried only) | 
+- DfY4qC4O8Rm | @bleacherreport | Heat fan call clip | 
+- DfY54lezlMY | @houseofhighlights | Heat fan call clip (second) | 
+- DfYCtBVAjKT | @dailycaller | ICE/truck-driver news | 
+- DfYK6Nut88r | @savannafaithstone | Mark Twain voting quote | 
+- DfYKCNUPGu9 | @br_cfb | Coach Prime playing safety at Colorado practice at 59 | CONTEXT-ONLY
+- DfYL72pD7Sl | @cbsla | ICE/airport news | 
+- DfYLj5sz3A3 | @loxandchain | jewelry brand post | 
+- DfYLk7POfTg | @zephzoid | Golden Rice explainer | 
+- DfYO7_CzBmh | @memezar | meme post | 
+- DfYR_FaOJG4 | @bleacherreport | Ohtani World Series moment | 
+- DfYSQLlNP1M | @r2codes | "5 reasons Claude Code is better than Cursor" | 
+- DfYTnaJFcMP | @getripping | travel tips | 
+- DfYcBnRMzgs | @paul_ziegler_official | fruit/hydration post | 
+- DfYiancOVPn | @nfloncbs | Joe Fagnano NFL-dream story | 
+- DfYis1AKXVh | @miamiheat | Heat/Bulls recap | 
+- DfYjEO8slI2 | @beanexplains | KOSPI plunge: Korea's market fell 5.28% Thu, then 8.5% at Fri open, on AI-capex fears | CONTEXT-ONLY
+- DfYpT9sj2rx | @githubprojects | Labelme: the image-annotation tool that built a thousand vision datasets, now with SAM/YOLO-World AI assist | TEST
+- DfYupuZAvYN | @gittrend.io | dimensional-drawing: an agent skill that turns a UI component into an Apple-style technical drawing | TEST
+- DfZ01u6is_r | @nfloncbs | NFL second-half post | 
+- DfZ11AmyX6O | @houseofhighlights | hustle clip | 
+- DfZ1zPxjxqv | @nfloncbs | Broncos 7 straight | 
+- DfZ2R39unM7 | @healthy.organic.ways | "natural ibuprofen" kitchen remedy (health claim, UNVERIFIED, inventoried only) | 
+- DfZ3juvREkr | @br_hoops | NBA stars collage | 
+- DfZ5EHjyLV3 | @goodmorgantherapy | therapy reel | 
+- DfZ5HXclpuv | @metaglasses | Ray-Ban Meta Display | 
+- DfZMjaAsbxB | @gamingzar | gaming news | 
+- DfZO0PbCo4U | @gittrend.io | Glass Home: minimal Apple TV-style home screen for Samsung Tizen TVs | WATCH
+- DfZiIH9j13V | @githubprojects | NOFX: self-hosted AI trading terminal with human-approved entry plans (Frontier) | LEARN-ONLY
+- DfZly2XFHLy | @quantscience_ | Kats: Meta's time-series toolkit (forecasting, detection, TS features) | TEST
+- DfZoLu3kviO | @eluna.ai | Texas election jokes about AI data centers | CONTEXT-ONLY
+- DfZqe8BBUPE | @officialflagrant | comedy podcast clip | 
+- DfZuIdaRe9Z | @beanexplains | AMD's Lisa Su: "We are a data center first company" | CONTEXT-ONLY
+- DfZxQo4nBH7 | @gittrend.io | Droidline: automate real Android phones from code - no ADB, no cable, no root, with an MCP server | TEST
+- DfZzorIpPRO | @cedar_springs_tattoo | San Antonio tattoo studio | 
+- dayofexploits-venom-1-0-17-shellcode-generator-handler-framework-ssa-redteam | @dayofexploits | VENOM 1.0.17: shellcode generator/handler framework (SSA RedTeam) | LEARN-ONLY
+- DQu6moeCbq4 | @sujar.tech |  | 
+- DTdEs_PjmUr | @dailydoseofds_ |  | 
+- DVaFd1OjYBp | @seanyoung161 |  | 
+- DWTbHdvDx0q | @dubibubiii |  | 
+- DYO7n44oHMy | @stormin_t_ads |  | 
+- DZzVwrRFKEL | @diksh0nt |  | 
+- Da3R_B-Ejwp | @sharedsapience |  | 
+- DaEI3igFPJi | @dann_paker_ai |  | 
+- DbYyXVXvC95 | @michellescomputer |  | 
+- DcFEfDgCOb- | @agentic.james |  | 
+- DcOxgi3gBLJ | @valeridoesai |  | 
+- DdXUfRphDhp | @michellescomputer |  | 
+- DdagNWdlfpc | @hyperleezus |  | 
+- DddsV-vE9Rm | @sportsedgepredictions |  | 
+- Ddx0W43Cc20 | @meow.codes |  | 
+- DdxRnZWgh8x | @aistarpick |  | 
+- De86nOoFQeA | @repo.radar.online |  | 
+- DecPxyFlSBC | @boxscorebrief |  | 
+- DehX6_Sh8vC | @farsitechnologynews |  | 
+- DevglOex9TR | @softwarewithnick |  | 
+- DewJ3qImvad | @codepolitan |  | 
+- DfDL926Em0o | @worldstar |  | 
+- DfGyv7LAFMe | @toolbit_ai |  | 
+- DfVPOHmoD4y | @aitechorigin |  | 
+- DfVqNkgiXiV | @drewbuildspages |  | 
+- DfXN8ugAZza | @githubsignals |  | 
+- DfXoq_Bj3E5 | @skynetaldia |  | 
+- DfYNUznDY1Z | @githubsignals |  | 
+- DfYjJ3PmUBl | @simplifyinai |  | 
+- DfZ7t4PiGP9 | @thefatsports |  | 
+- DMRrRrZJ0e4 | @itsbekaxoxo_ |  | 
+- Dd1ZYi-B7kZ | @itsbekaxoxo_ | blood-stained dress night video [INV] | 
+- DeWHtW4M-KZ | @sophiniweenie | gym dance video [INV] | 
+- DegLfTWOO_e | @channel6queensland | Ipswich "Pork in the Park" [INV] | 
+- Dex3XKmvEy1 | @realnatalierey | furry monster costume street video [INV] | 
+- DfBHQA_PcNC | @isthisemmiep | personal video post [INV] | 
+- DfDXbXuyPgP | @armoredheat | pitcher throwing, Scottsdale [INV] | 
+- DfJJGp2j0H- | @dailyfindsdev | FinalMotion / motionmaxxing for motion graphics [INV - tool find; note: motionmaxxing repo already dossiered 2026-10-30 ON-BACKLOG via @githubsignals] | 
+- DfQZ0fEsQ_b | @pradabaekun | street fashion video [INV] | 
+- DfQi6C5lbMp | @baroobi.inc | DUP (2026-11-04 PM INV) | 
+- DfQt5nDkz1Z | @gittrend.io | OpenMausBot, open-source Grok Bot alternative; "comment 'maus'" [INV - tool find, backlog candidate] | 
+- DfSbiADARWE | @gittrend.io | Crest Dynamic Island app; "comment 'notch'" [INV - tool find, backlog candidate] | 
+- DfTf763zjHB | @zoeroseziegler | bodybuilders dancing at a wedding [INV] | 
+- DfUmSWuDo0r | @aiwithbibek | Teardown, free Claude Code skill: machine → 3D simulator (Mellis HB-7, robotic scorpion/octopus) [INV - tool find, backlog candidate] | 
+- DfVljEYjtgg | @brochbuilds | "QB Buddy Live Field Read": AR glasses that call the throw before the QB releases it | LEARN-ONLY
+- DfWMUF4o7Sa | @the.nigaaa | "Rage gamer" classroom meme clip (anime-promo account) | CONTEXT-ONLY
+- DfWdMH5jojz | @gittrend.io | Floorplan tool: codebase → plain-English map, "31 SECONDS TRACED" [INV - tool find, backlog candidate] | 
+- DfX8vTEiQfa | @squat_university | Karlos Nasar Milko Bench Press [INV] | 
+- DfXHtyXz0KU | @memezar | podcast comedy-timing clip [INV] | 
+- DfXo8gSScSS | @brwalkoff | DUP (2026-11-06 AM INV) | 
+- DfXyEXqJtX3 | @bitterbuilds | Muse video, "#metapartner" hashtag, no paid-partnership label [INV] | 
+- DfY8ZWNRJbF | @misscarriejune | @minibeastofficial 9-year brand anniversary [INV] | 
+- DfYFrfyRBgt | @devdando | Claude Code Game Studios: a 49-agent game-dev studio as a Claude Code template | TEST
+- DfYUg-XtCWa | @houseofhighlights | father-son moment (via @rellvisualz) [INV] | 
+- DfYgl8yoFcJ | @kalalaos | Ueno Bank, Paraguay: regulators seize the country's biggest digital bank; ~3M customers frozen out | CONTEXT-ONLY
+- DfYqsu9u0XW | @nfloncbs | Hamilton left game in 2nd half [INV] | 
+- DfYrqL8Bh9p | @sdp_texas | strip/street scene video [INV] | 
+- DfYw9Etm02I | @bleacherreport | Bryce James' first career college points - Arizona vs Cal Poly | CONTEXT-ONLY
+- DfYy-ieOnOr | @nfloncbs | Jaguars 16, Ravens 3 TNF; Parker Washington / QB clip [INV] | 
+- DfZ-yGEFE0h | @foxnews | salon glass door shatters [INV] | 
+- DfZ2pBCRqrW | @dearborn | three suspects, ~$3,000 Fairlane Town Center theft [INV] | 
+- DfZ9KlTudzU | @bleacherreport | Knicks guards on Taylor Swift attendance [INV] | 
+- DfZD_jTq7oS | @wenevergetyounger | A small streamer gets gifted subs by Twitch itself, then "demands" the front page | CONTEXT-ONLY
+- DfZFquouayx | @channel6queensland | Queensland truck driver rendition [INV] | 
+- DfZHwU2JJeh | @traphouse | Musk "$80 BILLION evaporate" meme [INV] | 
+- DfZ_KajlCsu | @bviral | bike through flooded street, Sunset Pizza Pasta [INV] | 
+- DfZu0Ajyk3v | @eluna.ai | Dario Amodei: AI's value runs from under $1 to tens of millions - price the outcome, not the token | LEARN-ONLY
+- Dfa-T4GNxOT | @johnnychanglive | "RED FLAGS in a person" podcast; "comment CHECKBOX" [INV] | 
+- Dfa166SNcTt | @houseofhighlights | player lost both shoes, Boston College [INV] | 
+- Dfa2mfZOwyU | @channel6queensland | leaked GTA 6 map claim post [INV] | 
+- Dfa3Gb9Fdn6 | @gittrend.io | Watson: one field in, 3,100+ public sites checked in ~30 seconds | LEARN-ONLY
+- Dfa5hyLmaOe | @ianjenkins_hitting | Toufic, NAIA → Division 1 hitting story [INV] | 
+- Dfa6rJxhVJ4 | @meghanelinor | "Why is it dark at 5pm" car video [INV] | 
+- Dfa7SiYto7y | @houseofhighlights | Kai Cenat GTA 6 HUD clip [INV] | 
+- Dfa9cvTE7dN | @9newsdenver | Pagosa Springs flooding: the Mitchell sisters, an RV, and a washed-out road home | CONTEXT-ONLY
+- DfaDNZ4DsYE | @9newsdenver | Procession for a fallen Lakewood police agent, Denver → Golden | CONTEXT-ONLY
+- DfaEDmWTwLE | @houseofhighlights | fan with light-blue basketball, arena crowd [INV] | 
+- DfaF-RuSpeW | @malaamusic | Malaa live at Nocturnal Wonderland: "THE OG IS BACK" | CONTEXT-ONLY
+- DfaFOOYGQoL | @simplifyinai | PageIndex: vectorless, reasoning-based RAG over a document tree | TEST
+- DfaGQs9usqF | @bleacherreport via @sixers | LeBron James reaches 16,000 career field goals - first player ever | CONTEXT-ONLY
+- DfaHHu-u3-j | @nfloncbs | Harbaugh "dirty bubble" animated clip vs Houston [INV] | 
+- DfaHSm1K77w | @ariacodez | "Secret ChatGPT Settings"; "comment AI" [INV] | 
+- DfaILHrChUL | @wvtm13 | Calera land dispute, Alabama Power crews [INV] | 
+- DfaXxWCHPG9 | @gittrend.io | Cloudroom: open-source cloud sandboxes so coding agents keep working after you close the laptop | WATCH
+- DfaYIkYj7Bh | @eluna.ai | Steam library deletion / support story carousel [INV] | 
+- DfaZKDKqjkw | @ariacodez | "GitHub secrets": GitDiagram + Gitingest + VS Code on the web (+ a 90K-star codebase explainer) | TEST
+- Dfac4MFzo2g | @houseofhighlights | "Ronaldo's fav Uber driver": a Messi-shirt passenger meets a Ronaldo-superfan driver | CONTEXT-ONLY
+- DfaeZ47vMYh | @miamihurricanes | Miami vs Notre Dame "CATCH OF THE CENTURY" [INV] | 
+- DfahfkihRJW | @thehobbyneversleepspod | A Jennie concert-relic autograph card "sold for ~$30,000" | CONTEXT-ONLY
+- DfaiRkqJ-tJ | @br_hoops / @brwsports | Wrong-basket blooper: New Mexico State beats Southern Utah 64-63 anyway | CONTEXT-ONLY
+- DfakWLCR0O5 | @visit_houston | Houston holiday lights [INV] | 
+- DfakeNtPoFq | @br_cfb | Gray Collegiate Academy football weight-room workout | CONTEXT-ONLY
+- DfaoZvZhV6b | @sanantoniotattooartsfestival | MIA MOTH swinging-chains performer, San Antonio [INV] | 
+- crest-dynamic-island-app |  | Crest: Dynamic Island app | 
+- floorplan-codebase-plain-english-map-same-family-as-pm-01-pm-03 |  | Floorplan: codebase → plain-English map - same family as PM-01/PM-03 | 
+- itsbekaxoxo-runway-ready-fashion-dance-reel | @itsbekaxoxo_ | "Runway Ready" fashion/dance reel | CONTEXT-ONLY
+- openmausbot-open-source-grok-bot-alternative-direct-fleet-relevance |  | OpenMausBot: open-source Grok Bot alternative - direct fleet relevance | 
+- teardown-claude-code-skill-3d-simulation |  | Teardown: Claude Code skill, 3D simulation | 
+
+#### 2026-11-07 (144 records)
+
+- DfIZAlMDfyT | @olima_omega |  | 
+- DfKzpZ6OoNo | @rachel.gil |  | 
+- DfL-BGiJNaQ | @liftedbysjb | Leg-press motivation reel, an Oct 31 post resurfacing | CONTEXT-ONLY
+- DfNOY3jggUh | @baroobi.inc |  | 
+- DfNSLyNiuOj | @mayafowler_ |  | 
+- DfPWxIto8dw | @torebekovvv_00 |  | 
+- DfWhxdyzfeR | @susumisusu |  | 
+- DfYMr9zyj7q | @deepleaked |  | 
+- DfZ511piTmF | @nadd.exe | VibeVoice: Microsoft's open-source voice AI family - 90-minute multi-speaker TTS, 60-minute single-pass ASR | TEST
+- DfZBpK2PEpl | @lachy.mcintyre |  | 
+- DfZKFNMIyKz | @innospectra.ai | GitManual: paste a repo link, get an OS-specific setup guide | TEST
+- DfZukWXOD0v | @lux_the_dutchie | "If I die before my dog, you better have a plan": a protection-dog owner's horror-meme | CONTEXT-ONLY
+- DfZxVr4yyTm | @notjustm0ms | "Spoiled daughters talking to their dad" meme | CONTEXT-ONLY
+- Dfa1SyMO7vO | @mostvaluablepromotions | MVP boxing crowd moment riding the Nov 8 ESPN card | CONTEXT-ONLY
+- Dfa1mNnRPfP | @britain_bennett |  | 
+- Dfa2PYWtDUD | @casper_smc | "Why Wall Street is betting against AI": the Nov 5 selloff, Burry's puts, and a trading-course funnel | CONTEXT-ONLY
+- Dfa3LkFMoVa | @machamale |  | 
+- Dfa58fEx-YV | @jettfranzen |  | 
+- Dfa75PJgdta | @garyvee |  | 
+- DfaGAq4FITy | @chris_wethehobby |  | 
+- DfaHaJ5S7tz | @garywreckerhecker |  | 
+- DfaJ4SiNWID | @casper_smc |  | 
+- DfaL8P1OyuP | @deadmau5 | deadmau5's home-studio speed-mix joke: "1,000 tracks in 1 minute" | CONTEXT-ONLY
+- DfaM3wwo7LD | @hbomaxnordic | The Batman "November 6th" trailer moment, posted on November 6th | CONTEXT-ONLY
+- DfaSux8ioRP | @manuelzeitlinarchitects |  | 
+- DfaTubFBk_Y | @calithekid |  | 
+- DfaV8twEYWz | @vixen_mchenry |  | 
+- DfanG6Ci5BZ | @nsabers_official |  | 
+- DfavKJpjdbC | @wethehobby_cards |  | 
+- DfazDklkfkx | @maddyriveratv |  | 
+- Dfb5Vr8iOtY | @gittrend.io |  | 
+- DfbAU2EjwkS | @worldstar |  | 
+- DfbBWGUO4c6 | @mostvaluablepromotions |  | 
+- DfbGml3u_iG | @talesofseals | Claimed Delta Force / 24th STS / 160th SOAR joint training footage, Long Beach | CONTEXT-ONLY
+- DfbITMMABcJ | @caden_mp4 |  | 
+- DfbJitLtXZ1 | @houseofhighlights |  | 
+- DfbK4ShlCzP | @kelseypoulter |  | 
+- DfbKFPKKMF8 | @ariacodez |  | 
+- DfbLLKVji7D | @aitechorigin |  | 
+- DfbLYRnOw_T | @viewsofjonas |  | 
+- DfbM15bRoAW | @nba |  | 
+- DfbMNinNLLf | @houseofhighlights | Two Cavs fans hit back-to-back half-court shots for $10K each | CONTEXT-ONLY
+- DfbMVGFu3S36p9ajHxH1gwOVAULKULSDC2Wx2c0 | @court_lane28 |  | 
+- DfbNEabN_oT | @houseofhighlights |  | 
+- DfbORA8mbBI | @simplifyinai |  | 
+- DfbQHsLN4n1 | @houseofhighlights |  | 
+- DfbS2wnNsju | @houseofhighlights |  | 
+- DfbSB_1t-fW | @bleacherreport |  | 
+- DfbSjvjAt7a | @mister_optimal |  | 
+- DfbTWH_kx10 | @tism.maxxing |  | 
+- DfbV5vuAnkj | @gittrend.io | TokenEconomizer: Microsoft Research plugin that makes coding agents cheaper by learning from finished sessions | TEST
+- DfbXq2JpCp3 | @liftedbysjb |  | 
+- Dfbc38Exu3m | @brwsports | Angel Reese courtside supporting her brother Julian at the Pelicans' NBA Cup game | CONTEXT-ONLY
+- Dfbcz6Vi250 | @funnyhoodvidz |  | 
+- DfbgHLhOhS8 | @bleacherreport |  | 
+- DfbhtJ6OYsk | @bleacherreport via House of Highlights feed slot | "I'm the wrong person": Ziaire Williams mistakes Reaves for Luka after Luka's 53 | CONTEXT-ONLY
+- DfcBqKIjajH | @hbomaxnordic |  | 
+- DfcL8xFDjH8 | @texasfootball |  | 
+- DfcOSrNItZY | @lily.withmum | Sick-dog fundraiser reel built on a stay-and-share ask | CONTEXT-ONLY
+- DfcPVGeR9T8 | @simplifyinai |  | 
+- DfcawrJM25d | @punchoutpitch |  | 
+- Dfcdi3lHOoa | @gittrend.io |  | 
+- DfcdmDhxKyp | @barstoolsports | Notre Dame bookstore rated 9.6/10, plus a museum-grade memorabilia shop | CONTEXT-ONLY
+- DfcduICJaew | @sportsforedays | Backyard football accuracy game to 15, Boise State fans calling for Bama | CONTEXT-ONLY
+- court-lane28-selfie-video-in-a-parking-garage-long-form-permalink-no-caption-on- | @court_lane28 | Selfie video in a parking garage, long-form permalink, no caption on record | CONTEXT-ONLY
+- garyvee-gary-vee-spider-man-wins-because-he-s-a-flawed-normal-kid-authenticity-a | @garyvee | Gary Vee: Spider-Man wins because he's a flawed, normal kid - authenticity as the mechanism | LEARN-ONLY
+- inventoried-39-market-crash-meta-suspicion |  | Inventoried #39 - "what if they want us to think the market is crashing" | 
+- inventoried-66-rebound-carousel |  | Inventoried #66 - the rebound carousel (Nov 6, "+$850B") | 
+- inventoried-pos52-sga-with-young-fans |  | Inventoried position 52 - SGA with young fans | 
+- inventoried-pos56-mvpw07-boxing-card |  | MVPW07 (inventoried pos 56) - WBA bantamweight title card | 
+- vixen-mchenry-the-vixen-mchenry-il-asks-the-public-to-identify-two-poster-thieve | @vixen_mchenry | The Vixen (McHenry, IL) asks the public to identify two poster thieves from Halloween security footage | CONTEXT-ONLY
+- DfOEpIGBUzn | @fairfoliohq |  | 
+- DfPYBuvilVH | @ogsimbatravel | "We are the love we give": a kindness montage from an island-life travel account | CONTEXT-ONLY
+- DfXtp1DPHbT | @yung.planet | Julia Wolf concert outfit check | CONTEXT-ONLY
+- Dfa-NLmvYcp | @thelifeofrad_ / @dylancoronar | A proposal on a wooden bridge over a forest stream | CONTEXT-ONLY
+- Dfa84kBBmS0 | @sls |  | 
+- DfaKPo1Bia2 | @itsbekaxoxo_ | "If being iconic was a crime": a four-person mugshot-pose fashion trend clip | CONTEXT-ONLY
+- DfaSENIq9Vn | @news4jax |  | 
+- DfagiIkARM_ | @dominiquebirdxo |  | 
+- Dfb2FEKm_YB | @simplifyinai |  | 
+- DfbASdovBkE | @nba |  | 
+- DfbDN26Ka0e | @ambershatzen | Gym humor: "nobody is watching you at the gym," posted by the watcher | CONTEXT-ONLY
+- DfbGVodxd38 | @nba |  | 
+- DfbJCPAiOeF | @ucdaviswvb | UC Davis vs UTEP: a long replay review at 28-28 becomes a bench dance-off | CONTEXT-ONLY
+- DfbMFU-NN6D | @alfieripz2 | First-person sandboard run: down a dune at dusk, straight into still water | CONTEXT-ONLY
+- DfbU2ggPPK1 | @clash.hoh |  | 
+- DfbfHXJxZAv | @brittneyscarlett |  | 
+- DfbgIyGR4ui | @paige_tingey | Japan in late November instead of cherry-blossom season: a koyo travel case | CONTEXT-ONLY
+- Dfbro5pI0m1 | @egg.master44 | A boulder dropped from a cliff into deep water, bridge in the background | CONTEXT-ONLY
+- Dfc-6d7zWyg | @houseofhighlights | "AI getting crazy": a LeBron-era dribble dies on a dead spot, Cavs-Sixers, NBA Cup | CONTEXT-ONLY
+- Dfc0qazT7l4 | @voxaris_ai | Claim: Grok Bot will reset your usage limits if you let it train on your interactions | LEARN-ONLY
+- Dfc17spgBHM | @biblicalbradley |  | 
+- Dfc1pgHBnGI | @thehallsofink |  | 
+- Dfc293nPVsH | @ladronesmx |  | 
+- Dfc3hInRJdC | @secrethouston |  | 
+- Dfc3xKRuN29 | @tankdell | Tank Dell's "My First Game Back" vlog - the return is verified; the vlog's touchdown is not | CONTEXT-ONLY
+- Dfc4BeCCurS | @bookthinkers |  | 
+- Dfc6XsSDdTK | @ianjenkins_hitting |  | 
+- Dfc6ribAiXM | @espn |  | 
+- Dfc7XIQjh0b | @gittrend.io | PuppyOne: one Git-backed folder that you and every agent can read and write | TEST
+- Dfc98NykWOR | @texasfootball |  | 
+- DfcDww_mXtB | @kagan.dunlap | A train of Abrams tanks through La Grange, Kentucky - and the Polish order it actually belongs to | LEARN-ONLY
+- DfcFOcHiPgh | @aiwithbibek |  | 
+- DfcI1djKvp0 | @therealyanjigb |  | 
+- DfcWVXkMgFr | @mahanaicoach |  | 
+- DfcfRGpkXsx | @nadd.exe |  | 
+- DfcmuVRhNEi | @nba |  | 
+- Dfcnj1hBuym | @bish.op |  | 
+- DfcpA7vy7mI | @itslilypod | Outfit-change video: big top, big boots, big bag | CONTEXT-ONLY
+- Dfcs9gFveaZ | @chriswillx |  | 
+- DfctGQAGHt_ | @nadd.exe |  | 
+- DfcuOXqNy1o | @yung.planet | A fall outfit post carrying a creator discount code | CONTEXT-ONLY
+- DfcwkSbDJxB | @nbcnews |  | 
+- DfczO4lvY7h | @br_cfb |  | 
+- DfczSCaqrEj | @iceninekills |  | 
+- DfdBIh8IsDB | @francerugby | Esteban Capes' first Marseillaise with the senior XV de France | CONTEXT-ONLY
+- DfdBhmlAWnq | @texasfootball |  | 
+- DfdElXks4CM | @marc.kaz | PhoneUse: an agent drives a real, unmodified iPhone from a Linux PC - AirPlay in, Bluetooth HID out | TEST
+- DfdFVncz27o | @houseofhighlights | Duke's 109-yard Kick Six: Pellicciotta returns a short 50-yard field goal at the half | CONTEXT-ONLY
+- DfdFpN0hXmU | @paul_ziegler_official |  | 
+- DfdJyiXS9Jz | @bleacherreport |  | 
+- DfdNIA4IpUs | @sportsillustrated |  | 
+- DfdP0kuMhBi | @memezar |  | 
+- DfdQR4RBoDN | @deanothebarber_ |  | 
+- DfdQivqgQ4g | @baroobi.inc |  | 
+- DfdT5qjP2Gh | @fromashestonew |  | 
+- DfdUEh3nHLG | @foxweather |  | 
+- DfdUcoqtRFR | @officialodddanny | The mantis shrimp as a superhero: cavitation punch and polarization vision | LEARN-ONLY
+- DfdVK3xxbQe | @alexxsharpx |  | 
+- DfdVpoxvM-j | @johnnychanglive |  | 
+- DfdXRVIBa3s | @lukedewlow |  | 
+- DfdcdDjMbZ5 | @amiahsimmonss |  | 
+- DfdfITVoruy | @leiithegoat |  | 
+- DfdgIWINI92 | @mlb |  | 
+- DfdgfyiFROh | @aiwithbibek |  | 
+- Dfdh_R9u_Wa | @bleacherreport |  | 
+- DfdiBELKMZK | @miamiheat |  | 
+- DfdjhqIkvQ1 | @gittrend.io |  | 
+- inventoried-pos34-visual-explainer |  | Visual Explainer (inventoried pos 34) | 
+- inventoried-pos55-gstack |  | gstack (inventoried pos 55) | 
+- inventoried-pos62-gittrend-agent-messaging | @gittrend.io | Second @gittrend.io agent-messaging repo (inventoried pos 62) | 
+- inventoried-pos63-vork |  | Vork (inventoried pos 63) | 
+- inventoried-pos80-phosphene | @nadd.exe | Phosphene (inventoried pos 80) | 
+- inventoried-pos85-fairfolio-drone |  | FairFolio GPS-free forest drone (inventoried pos 85) | 
+
+#### 2026-11-08 (146 records)
+
+- Db7DTCXiM7l | @cbsla |  | 
+- DfBNbrxvfam | @9pmpresents |  | 
+- DfVgUPdPk_o | @omgitsjessss |  | 
+- DfVniYfORcw | @lauren_daigle |  | 
+- DfVqJMztN2P | @yourhopecity with @pastordanielgroves | "We've become really good at being fans of the local church" | CONTEXT-ONLY
+- DfXWbHusMP9 | @thelocktalk |  | 
+- DfXZS8YSd-X | @shokkayo |  | 
+- DfZjoRYGX_k | @secrethouston |  | 
+- DfaFEexA4Aa | @shootwithali | "It's always spooky season in my heart": a skeleton-sweater alt outfit post | CONTEXT-ONLY
+- DfaT9mDu36V | @moodforfoodrob |  | 
+- DfajQxpC2cR | @colemullet |  | 
+- DfbBNRkOLCz | @trillburgers |  | 
+- Dfc3kgpx4Gn | @charliecaruso8 |  | 
+- Dfc3qvPhV54 | @edmlifestyle |  | 
+- Dfc77UDIYj4 | @speakeasytravel with @beersandbeans and others | Corpus Christi dredging and "The Beast" platform spill: an activist travel post with a long evidentiary caption | LEARN-ONLY
+- DfcP647BIXN | @yourhopecityworship |  | 
+- Dfc_-Seu6eE | @lightsallnight |  | 
+- Dfcfg5AiLeX | @nadd.exe | Henge: a claim to run full macOS on an iPhone/iPad | LEARN-ONLY
+- Dfcgf7wCXNO | @cinematicatch |  | 
+- DfchZOknKG3 | @nadd.exe |  | 
+- DfcodEyhh1_ | @cnn |  | 
+- DfcqRHPBKbx | @lukedewlow |  | 
+- Dfcu2hZO47n | @jonahkagen |  | 
+- DfcwBQ2NYA0 | @tiffanylivin |  | 
+- Dfcxn-4yQ86 | @thenycwalkingshow |  | 
+- DfczYj5vuhd | @votedurst |  | 
+- Dfd6VrggHWE | @nbalatam |  | 
+- Dfd6wXOiQTJ | @jimmybutler |  | 
+- DfdD2OeP-8F | @espn with @romanreigns and others | Roman Reigns, belt raised at Crown Jewel: "Done did it all… AndNew" | CONTEXT-ONLY
+- DfdFNZ7IH3C | @lsufootball | "What A Scene in Baton Rouge": a jet flyover over Tiger Stadium | CONTEXT-ONLY
+- DfdFsf6ku92 | @lowbackability |  | 
+- DfdGNaBxbpq | @charliecaruso8 |  | 
+- DfdGn-2IuO- | @jett.myfutureself |  | 
+- DfdIxYSA6EI | @dabin.hq |  | 
+- DfdKYOcNXMh | @kieranhiggsfit |  | 
+- DfdN2b1j92h | @wfaa | Pooh Shiesty claims solitary confinement in Haskell, Texas: a local-news clip | CONTEXT-ONLY
+- DfdQbawR8Wj | @devdando |  | 
+- DfdRU2tP9E6 | @i_have_no_memes96_v2 |  | 
+- DfdRyIzPJm- | @mitchell__carter |  | 
+- DfdTmibBgEw | @barstoolcoogs |  | 
+- DfdUx9avPDD | @nia.patience |  | 
+- Dfd_PxRi3Ix | @funnyhoodvidz |  | 
+- Dfdan9KMq0C | @virvi.builds |  | 
+- DfdbS5bGzBr | @f1 with @mclarenf1 | Riding with Lando Norris in the Brazil GP rain: a driver's-eye view of near-zero visibility | CONTEXT-ONLY
+- DfdeQveNh2L | @houseofhighlights |  | 
+- Dfdg1hSO-H0 | @caramelmagazineusa | Ring-camera incident at the University of Mississippi, reported by a magazine account | CONTEXT-ONLY
+- DfdjkuORnBJ | @jettfranzen |  | 
+- DfdmlJdus8b | @bleacherreport |  | 
+- DfdqA5inEwk | @cbssports |  | 
+- DfdqrnHzyni | @togi |  | 
+- DfdtAkRG_g9 | @simplifyinai | NVIDIA Auto Ontology: a certified semantic layer between your databases and your agents | TEST
+- DfdtFITPrfK | @mineral.mystic |  | 
+- DfduqPJNSKX | @houseofhighlights with @bleacherreport | "NAW DROPPED HIM": a crossover puts a defender on all fours at State Farm Arena | CONTEXT-ONLY
+- DfdwFQGtu6k | @houseofhighlights |  | 
+- DfdwUPKNdel | @alexandr | "Watching ur muse get trained to dance": an AI-character launch teaser with no caption | WATCH
+- DfdyrUzPvE9 | @br_cfb with @endzonexposure | Notre Dame fans "ready to crash out": a college-trivia rivalry prank | CONTEXT-ONLY
+- Dfe8p1Gx_Hf | @punchoutpitch | "10 Phillies headlines that sound fake, but are real" | CONTEXT-ONLY
+- DfeIgTJu7Qg | @bleacherreport with @br_cfb | "LOUDEST MISSED FG EVER": a 26-yard Michigan miss that hit the upright like a bell | CONTEXT-ONLY
+- DfeJNVNPvbU | @pubity | "Footage from inside an active lava tube" - an identification the post's own audience disputes | CONTEXT-ONLY
+- DfeKjA8iDKR | @druski | Druski's SNL night: Chappelle, Michael B. Jordan, Chris Rock and Emma Stone in the crowd | CONTEXT-ONLY
+- DfeWcwjMTGw | @memezar |  | 
+- Dfefg1Ep53a | @memezar |  | 
+- Dfejipjid1W | @gittrend.io | BUI: Blender's interface, decoupled into a library for Python, Rust, JavaScript, C and C++ | TEST
+- DfetMeapl5n | @memezar | The Dance Moms "we all look so ugly" scene, explained as a meme template | CONTEXT-ONLY
+- Dfev6KyFRcg | @f1 |  | 
+- DfeyzftiDdi | @90s.oll |  | 
+- DffCQe5h73a | @pitchingninja | Jefry Yan wins PitchingNinja's "Ball Strut of the Year" | CONTEXT-ONLY
+- DffDexujSlC | @gittrend.io |  | 
+- DffEDg3J3sq | @sportsforedays |  | 
+- inventoried-pos31-supacraft |  | SupaCraft (inventoried pos 31) | 
+- inventoried-pos43-comfyui |  | ComfyUI local diffusion (inventoried pos 43) | 
+- inventoried-pos47-bang-motion |  | Bang Motion (inventoried pos 47) | 
+- DcB-yBCxHms | @heytony.agency | Google's AI calls businesses for you: "Ask for me" explains a local-leads earthquake | TEST
+- Dd7pyfsSvqP | @nflonfox with @foxsports | Mike Tomlin's 12-year Minecraft city | CONTEXT-ONLY
+- De8HEpmgbAG | @mister_optimal |  | 
+- De906VrNfOB | @savannafaithstone | "Marriage is not just about financial provision" | CONTEXT-ONLY
+- De9wj0IRX7y | @valleytechsolutions | Monster C5: an ESP32-C5 "Marauder" board for M5Stack hosts | LEARN-ONLY
+- Deamv8ux00I | @gbaby00 | Lower-back mobility routine: "perfect if you wake up with lower back pain" | CONTEXT-ONLY
+- DecWVH7h_WV | @jessiereyez |  | 
+- DegUWfKxG-F | @bycodyadams |  | 
+- DfDdDiNyB2Y | @allthereasonmusic |  | 
+- DfF4GiONpvT | @iamecedemirci |  | 
+- DfIWBQ4yRad | @jessiereyez |  | 
+- DfIuV8oOmam | @homerundugout |  | 
+- DfKkBeXxJxF | @valleytechsolutions |  | 
+- DfQNP4uRFci | @knowgood |  | 
+- DfRhp6-MWBr | @allaia.power with @hoteltugu.bali | Balinese art at Hotel Tugu Bali | CONTEXT-ONLY
+- DfSW-j-smAZ | @griz |  | 
+- DfU8IkLiE9Y | @colemullet |  | 
+- DfUrfogRfPy | @valleytechsolutions |  | 
+- DfXnMMuPALf | @fuckjerry |  | 
+- DfYIphOR8eA | @valleytechsolutions |  | 
+- DfYmgb2j6V9 | @thejosephabell |  | 
+- DfaBM0_sT-Q | @davefellfitness |  | 
+- DfaCXa-BxLI | @mlb |  | 
+- DfbF1U8RClA | @pamraves with @denveredmofficial | Two aliens play pickleball at a night court | CONTEXT-ONLY
+- DfbdQgrsdzJ | @allaia.power |  | 
+- DfcdAaVjjue | @ontheradarradio |  | 
+- DfcxXTpTNyh | @houseofhighlights | "Acted like nothing happened": a man walks off a hard fall | CONTEXT-ONLY
+- DfdsZ98OPeQ | @thejosephabell | Neutron has died: a cookbook creator's grief post on his launch day | CONTEXT-ONLY
+- Dfdz_URx-Kb | @wealth |  | 
+- DfeAKRDA158 | @pamraves |  | 
+- DfeFH5rNmts | @juliandecina |  | 
+- DfeSwhERsba | @wzirkle | Metallica at the Sphere, with Jack Black and Celine Dion in the crowd | CONTEXT-ONLY
+- Dfeaiq-uVRv | @brekkyboy | "We played this for 45 mins": a drummer's gig bit | CONTEXT-ONLY
+- DfexGacN2Zq | @newsupdates4real | "Epstein in Brazil or nah?" | CONTEXT-ONLY
+- Dff34HAP3B5 | @jessiereyez |  | 
+- Dff4vCghKXf | @daddyissues_ |  | 
+- Dff4voNgd0n | @bbcnews |  | 
+- Dff5K3tz_b_ | @houseofhighlights |  | 
+- Dff8MlAIcK6 | @nflondazn |  | 
+- Dff9UEoCVae | @bbcnews |  | 
+- Dff9l3RuKxX | @bleacherreport |  | 
+- DffD9NqReev | @nba |  | 
+- DffDWwfN-0_ | @complexsports |  | 
+- DffDu9auIbh | @jenn_offor | John Summit's Fort Worth show: "We had one chance…and we messed it up" | CONTEXT-ONLY
+- DffE-NrTTQu | @houseofhighlights |  | 
+- DffHq52Rilx | @nbaonespn |  | 
+- DffLIR5zhay | @houseofhighlights |  | 
+- DffRhZ0hoMF | @nflonfox |  | 
+- DffS-BpBNfq | @wealth |  | 
+- DffUbxfBNim | @nflonfox |  | 
+- DffVa3Ft6If | @patdoney |  | 
+- DffWah1o4FX | @fcbayern |  | 
+- DffYnvxO_95 | @bleacherreport | Blazers announcers, fed up with Wemby: "That guy spends more time on the floor than anybody" | CONTEXT-ONLY
+- Dff_RBtO__G | @nfloncbs | Jameis Winston at the podium: "I hope he's ok… time to play" | CONTEXT-ONLY
+- DffanjmTF_2 | @houseofhighlights |  | 
+- DffdRsws8Pt | @texaswildlifepark |  | 
+- DffhmndtU5e | @patmcafeeshow | Braden Mann's punt bomb, Eagles vs Giants | CONTEXT-ONLY
+- DfflBgSz_-n | @houseofhighlights | Yaxel Lendeborg reacts to his NBA 2K ratings | CONTEXT-ONLY
+- DfflzmeuuRC | @nfloncbs |  | 
+- DffmKpHN6KC | @gatekeepchicago |  | 
+- DfgDuXcOUcp | @dazn_ca |  | 
+- DfgFhITNK-6 | @houseofhighlights | "Flight somewhere smiling" | CONTEXT-ONLY
+- DfgFzzXO-Cz | @bleacherreport |  | 
+- DfgH0tYOR-s | @nfloncbs | Jonathan Taylor: "This place helped shaped me into the man I am today" | CONTEXT-ONLY
+- DfgHoYXSpxx | @nflonfox | Watson and Golden combine for 335 yards as the Packers rout the Patriots 45-27 | CONTEXT-ONLY
+- DfgIKalswfK | @memezar |  | 
+- DfgJGgnuhDc | @nfloncbs |  | 
+- inventoried-pos29-gordon-ramsay |  | Inventoried position 29 - Gordon Ramsay post | 
+- inventoried-pos36-valleytechsolutions-marauder | @valleytechsolutions | @valleytechsolutions cluster - ESP32 Marauder post (inventoried pos 36) | 
+- inventoried-pos46-valleytechsolutions-lora | @valleytechsolutions | @valleytechsolutions cluster (inventoried pos 46) | 
+- inventoried-pos62-bbc-nvidia-headline |  | Inventoried position 62 - BBC-attributed Nvidia/Jensen Huang investigation headline | 
+- inventoried-pos65-valleytechsolutions-uconsole | @valleytechsolutions | @valleytechsolutions cluster (inventoried pos 65) | 
+- inventoried-pos72-tank-dell-claim |  | Inventoried position 72 - "Tank Dell first touchdown in 687 days" claim (DAZN/Canada post) | 
+- inventoried-pos84-valleytechsolutions-pi-zero | @valleytechsolutions | @valleytechsolutions cluster (inventoried pos 84) | 
+
+#### 2026-11-09 (153 records)
+
+- DcfHZmHhOhZ | @rico.trapz |  | 
+- DduEzmbR7RZ | @satarowvv |  | 
+- DeKwdoUv3d- | @lysha_lifts |  | 
+- DeLqaiVC1g1 | @rahmatulin_13_official |  | 
+- DfAItpiO-vw | @brgaming |  | 
+- DfAjg0nSJaz | @adventureclub |  | 
+- DfAxLXXMp6X | @valleytechsolutions |  | 
+- DfH4d_JR1_2 | @jettfranzen |  | 
+- DfIKXHismA8 | @valleytechsolutions |  | 
+- DfNdpvEzUWg | @max_geopolitics | "Washington saw it before Moscow did. Again." | LEARN-ONLY
+- DfNg6bEBtEN | @whethan |  | 
+- DfR-I9MNKE4 | @pitchingninja |  | 
+- DfSnFoSsfb1 | @valleytechsolutions |  | 
+- DfaRAWuR_83 | @jettfranzen |  | 
+- DfcxM29Nx73 | @dunk |  | 
+- DfdBbI6EsfA | @realmombestie |  | 
+- DfdMpMvlEpj | @dancingautismmom |  | 
+- Dff-vTyt_FU | @patmcafeeshow | "Jordan Love is ABSOLUTELY DEALIN" | CONTEXT-ONLY
+- Dff494pz_zn | @kadenculpepper | Pauly D on the flight: a blowout homage | CONTEXT-ONLY
+- Dff8AakNtWZ | @patmcafeeshow |  | 
+- DffIwQRDLKp | @timcast |  | 
+- DffPL3tIaYg | @quantscience_ |  | 
+- DffkBdevDpZ | @mlb | The Tartan Army took over Fenway Park | CONTEXT-ONLY
+- DffkfcpI49o | @jettfranzen |  | 
+- DfflFqXPfEH | @secret.frances |  | 
+- DffmWZYvQm_ | @mineral.mystic |  | 
+- DffonypjRemenQHc5aQt8aWs7OlIVZ5N6l6SoE0 | @luismtz31119 |  | 
+- DffpFvIp1sH | @cultureofcbb | Tennessee Tech's challenge: a staffer's brilliant out-of-bounds decision | CONTEXT-ONLY
+- Dffr9vhuw1G | @girlfromjerseycity |  | 
+- Dfftqi6AEPi | @thebitstoday |  | 
+- DffuLMWvX7S | @mineral.mystic |  | 
+- DffusxcBwMg | @mirelez_unchained |  | 
+- DffwPA5orTe | @hoodratchetv |  | 
+- DfgHU8xDXJc | @nfloncbs |  | 
+- DfgHUnFxm1Z | @lillysleash |  | 
+- DfgHfzguEaL | @nfloncbs |  | 
+- DfgHsgXOhp5 | @nfloncbs |  | 
+- DfgKMTPAUk_ | @msbrittanypride | "Female friendships will save your life" | CONTEXT-ONLY
+- DfgKUxGtMlG | @stagehoppers with @austinyacullo | knowgood takes over stereoBLOOM at EDC Orlando | CONTEXT-ONLY
+- DfgM1Lhio70 | @funnyhoodvidz | Austin Powers in Goldmember: the misunderstanding scene | CONTEXT-ONLY
+- DfgM3kTR3Cu | @jettfranzen | "The Most Impressive Archetype: Relentless Curiosity + Delusional Optimism" | CONTEXT-ONLY
+- DfgNbEAgH-n | @olima_omega |  | 
+- DfgPOUsueUy | @nfloncbs | "CJ Stroud gives Tank his flowers" | CONTEXT-ONLY
+- DfgPWgfiTNR | @big12studios |  | 
+- DfgR0eGtgp1 | @houseofhighlights |  | 
+- DfgTH7Ft92E | @celtics |  | 
+- DfgU5YuCOK2 | @cbseveningnews with @akikofujita | Nvidia opens an investigation into Jensen Huang | LEARN-ONLY
+- DfgVPHuSfSV | @_.realpolitik_._ |  | 
+- DfgVQRHN5ng | @houseofhighlights with @bleacherreport | "HE STILL MADE IT": Kyrie, glitched | CONTEXT-ONLY
+- DfgWkbwHCX- | @cbseveningnews with @ramyinocencio | Authorities hunt the source of bomb threats and cyberattacks worldwide | LEARN-ONLY
+- DfgXy6Bzco1 | @togi |  | 
+- DfgZojdOmXB | @bleacherreport | Austin Reaves "kept it real about his bank 3" | CONTEXT-ONLY
+- DfgvwynpojD | @memezar | The cake chair: Gabourey Sidibe on The Prank Panel | CONTEXT-ONLY
+- DfhGbvsgE9n | @bbcnews with @bbcweather | A rare double waterspout over Capri's Faraglioni | CONTEXT-ONLY
+- DfhL2-bGU-b | @simplifyinai | Elephant-Goldfish Model (EGM): design with full context, review with none | TEST
+- DfhSEErjDt_ | @olima_omega |  | 
+- DfhVcaaDF4y | @bbcnews | UK climate 2026: will the cost of living break net zero? | CONTEXT-ONLY
+- DfhVoM6ElZQ | @codingknowledge |  | 
+- DfhdCoEj0Z8 | @dailymail |  | 
+- DfhdDS7jc2_ | @dailymail |  | 
+- DfhdJpoITjm | @nugget |  | 
+- DfhdK9WtJ-G | @pitchingninja |  | 
+- DfhdSqIRJZO | @mister_optimal |  | 
+- DfhfDsaRfRj | @punchoutpitch |  | 
+- DfhhHeetyPO | @patmcafeeshow |  | 
+- DfhnUmIupQG | @bleacherreport |  | 
+- DfhnaX_Rcjq | @barstoolsports with @pardonmytake | A halftime corgi "led the game in missed tackles" | CONTEXT-ONLY
+- DfhnsQOxPQj | @sidelinesources | Caleb Wilson is a DAWG | CONTEXT-ONLY
+- Dfhog8VtWDx | @kem_glitch |  | 
+- inventoried-pos39-cerberus-valleytechsolutions | @valleytechsolutions | Cerberus ESP32 wardriving post (inventoried pos 39) | 
+- inventoried-pos40-genz-dating-survey |  | Inventoried position 40 - Gen Z dating survey figures | 
+- inventoried-pos48-valleytechsolutions-cluster | @valleytechsolutions | @valleytechsolutions cluster sighting (inventoried pos 48) | 
+- inventoried-pos51-gpt2-in-css |  | GPT-2 in CSS (inventoried pos 51, origin resolved this run) | LEARN-ONLY
+- inventoried-pos61-apiv | @kem_glitch | APIV (inventoried pos 61) | 
+- inventoried-pos71-valleytechsolutions-cluster | @valleytechsolutions | @valleytechsolutions cluster sighting (inventoried pos 71) | 
+- inventoried-pos76-claude-wifi-prompts |  | Claude Wi-Fi prompt carousel (inventoried pos 76) | 
+- inventoried-pos78-paraguay-mansion-vault |  | Inventoried position 78 - Paraguay mansion-vault claim | 
+- inventoried-pos81-tvscreener |  | tvscreener (inventoried pos 81, resolved this run) | TEST
+- DfEDl31NaQg | @tism.maxxing | Unsloth Desktop browser use: a local Qwen3.8-27B drives a browser | TEST
+- DfNfgXsRGlm | @knowgood |  | 
+- DfQV8hosZ1j | @valleytechsolutions |  | 
+- DfWjf6Ks0Xb | @valleytechsolutions |  | 
+- Dfa4kLSxqBE | @808xrocky |  | 
+- Dfa9hdKP7w5 | @trainermikeyy | Trader Joe's air-fryer foods | CONTEXT-ONLY
+- Dfc1Vmlhq9V | @dugoutforever |  | 
+- Dfcx1mBt89M | @actsofsourdough |  | 
+- Dfe8x2fqHxe | @lasthumannode |  | 
+- Dff66zMJJej | @nickkomodina |  | 
+- DffIRUlB_cD | @fuckjerry |  | 
+- DffIulxs9P- | @barstoolsports |  | 
+- DfglcYajF2N | @nfloncbs |  | 
+- Dfgw0b_JQKj | @mlbjapan with @jonnygomesusa | Catcher-POV camera: Jonny Gomes homers at MLBxFukuoka | CONTEXT-ONLY
+- Dfh03aWvbJr | @hotfreestyle |  | 
+- Dfh06oQu5br | @bfmvofficial |  | 
+- Dfh17IHv2NN | @johnsummithq |  | 
+- DfhI0-hIKfa | @siegfriedundjoy |  | 
+- DfhLaxUolio | @bloopersbehindthescenes |  | 
+- DfhZpk-zXOw | @memezar |  | 
+- Dfhf_8_lpNV | @hoodratchetv | Trump questioned on a reported $3B wealth increase, 60 Minutes | CONTEXT-ONLY
+- DfhhTZ_v3-Q | @timesarchive.geo |  | 
+- DfhjaOkNnwY | @heismans |  | 
+- DfhjzKKzAjj | @houseofhighlights | "Pound, Cross, Tween." | CONTEXT-ONLY
+- Dfhm5BvBc4_ | @rachellately | Waller Creek Show returns Nov 13-21; free Community Night Nov 16 | CONTEXT-ONLY
+- Dfhn5jPRBhM | @nknb_2 | A shrug, reposted | CONTEXT-ONLY
+- Dfhr041tt9x | @wassimyounes_ |  | 
+- Dfhsc3pI3Vi | @nugget |  | 
+- DfhtFNPNeS4 | @jessica_audiffred |  | 
+- DfhtVxjh5H2 | @mlb | Jarlin Susana opened the Fall Stars Game with gas | CONTEXT-ONLY
+- Dfhw8fitGW2-1ILpLPRL8Xc8qi3A9z1Iip6P7s0 | @des_dinsdale | Junior Tigers are Super Bowl bound | CONTEXT-ONLY
+- DfiA5PcqCNt | @wenevergetyounger | A man in nature, by water | CONTEXT-ONLY
+- DfiF8QiA_ii | @nbaonespn |  | 
+- DfiIsYnpOJA | @bleacherreport |  | 
+- DfiKdtstFjv | @herdarkheaven | The Diary of a Fallen Angel, Episode 6 | CONTEXT-ONLY
+- DfiNXASkfIr | @wsmvtv | Vanderbilt University cyberattack: a threatening voice message, devices shut down | LEARN-ONLY
+- DfiP4NVvFlF | @funnyhoodvidz |  | 
+- DfiRN9uDOJy | @foxnewspolitics with @asranomani | "Habibi Abdul": Abdul El-Sayed's win and what followed | CONTEXT-ONLY
+- DfiSBfUPEL7 | @invested.hq | Washington put Beijing's spy playbook on the record | LEARN-ONLY
+- DfiT9mpurt7 | @nfloncbs with @kylelong75 | "WE RUN THE NORTH" | CONTEXT-ONLY
+- DfiV2dBPtd9 | @br_cfb with @orangebloods_ | Arch Manning tells the Lane Kiffin recruiting story | CONTEXT-ONLY
+- DfiW_CcAF9A | @abc13houston | Propeller plane crash-lands on a road in Fort Myers | CONTEXT-ONLY
+- DfiXiX2RbJk | @jadenlevin |  | 
+- DfiY3lURHOh | @sportscenter |  | 
+- DfiZwFrDunO | @dallasnews |  | 
+- DfiajeevJmn | @foxsoccer |  | 
+- DfibOxTIM9p | @theblazetv |  | 
+- DfibhRCgu_h | @abc7la |  | 
+- DficY7PNDIx | @realdonaldtrump | Trump at a NASA backdrop | CONTEXT-ONLY
+- DficgHNGrYZ | @abc13houston |  | 
+- DficxqTBCM4 | @catsgotyour |  | 
+- DfidSOLD3xK | @escapehalloween |  | 
+- DfidevIt3Wt | @mister_optimal |  | 
+- DfidlhpBNwY | @rapmusic |  | 
+- Dfie63OonOn | @lileanaabc13 |  | 
+- DfifPcOhoaa | @godnotthisgirlagain | "Don't let hip tightness take your gains" | CONTEXT-ONLY
+- DfigpA9xP3t | @filthiesthighlights |  | 
+- DfihZvfNKZv | @fromashestonew |  | 
+- Dfii8ZVN_wZ | @brgridiron |  | 
+- DfiiRfeI7AM | @touchdowntube |  | 
+- DfilFKyIovY | @healthy.organic.ways |  | 
+- DfimWQNgvQK | @houstoncougars |  | 
+- DfioZGWNYhr | @mlb |  | 
+- Dfiq5nMvTeF | @chriswillx |  | 
+- DfirIhyNuQF | @mlb |  | 
+- DfirfHDCb8B | @wsmvtv |  | 
+- DfisgFLjG2A | @daughterofrobott | "October you are so very missed" | CONTEXT-ONLY
+- inventoried-pos34-memezar-nvidia-telling | @memezar | Nvidia story re-serving (inventoried pos 34, deep-read) | 
+- inventoried-pos38-timesarchive-nvidia-telling | @timesarchive.geo | Nvidia story re-serving (inventoried pos 38, deep-read) | 
+- inventoried-pos44-nugget-nvidia-telling | @nugget | Nvidia story re-serving (inventoried pos 44, deep-read) | 
+- inventoried-pos45-wassimyounes-qwen-roundup | @wassimyounes_ | @wassimyounes_'s Qwen/Nvidia roundup (inventoried pos 45, deep-read) | 
+- inventoried-pos51-lasthumannode-postmortem | @lasthumannode | @lasthumannode's agent-company post-mortem (inventoried pos 51, deep-read) | 
+- inventoried-pos55-valleytechsolutions-ragnar | @valleytechsolutions | @valleytechsolutions cluster - Ragnar/pwnagotchi (inventoried pos 55) | 
+- inventoried-pos76-valleytechsolutions-lora | @valleytechsolutions | @valleytechsolutions cluster - LoRa wardriving (inventoried pos 76) | 
+- inventoried-pos88-astryx | @justinmendez.ai | Meta Astryx design library (inventoried pos 88, resolved this run) | TEST
+
+#### 2026-11-10 (210 records)
+
+- DcstfHzI-s0 | @torebekovvv_00 | / · Hooded hiker by a turquoise mountain lake; one-emoji caption (Aug 31 post resurfacing). | 
+- Dd332nVRB_3 | @into_the_woods_i_wander |  | 
+- DeTSQDWk6Rb | @cbsla |  | 
+- DeZlrpetygA | @realdonaldtrump |  | 
+- DfFP91Dh4EE | @realdonaldtrump | / · Endorsement post for Aaron Flint, Montana's 1st Congressional District (dated Oct 29 in the post view). | 
+- DfVWEkvxgDN | @knowgood |  | 
+- DfagXumhO8G | @eztattooing + @inkedabroad | / · Tattoo-supply promo; discount code INKEDABROAD in the caption (not engaged); caption truncated. | 
+- Dfc0Li8AH1o | @timthetatman | "the im good bro meme may be MASSIVE" | CONTEXT-ONLY
+- Dfcqxvps66X | @elevationworship |  | 
+- DfcwNkNs394 | @feelwellbyanna | "'I can make this better at home' is becoming a personality trait" | CONTEXT-ONLY
+- DfdfiF9tQKJ | @thewholeedit_ | Ten-minute breakfast, anti-inflammatory framing | CONTEXT-ONLY
+- DfetO2CAgKa | @halfchinesetogi + @togi | / · Motivational "Togi Mentality" reel; on-screen lines about fear and potential; caption truncated. | 
+- Dff3lpDEaA2 | @jackiengroves + @yourhopecity | / · Hope City Vision Weekend testimonial reel; no post-page visual captured. | 
+- Dff6B51DE8T | @kyrenballard |  | 
+- Dff96wpNG2W | @houseofhighlights |  | 
+- DffVuYwh6OJ | @aiboy.ai | / · AI-labeled content reel; caption truncated to a "how is this legal" fragment; frame black - payload unrecoverable beyond the AI-content label. | 
+- DffX5phNci- | @timthetatman |  | 
+- DffZalAJoWn | @ironclad_gym |  | 
+- Dffg5ysvbwp | @johnsummit | / · Austin DJ set with flame jets; caption is the payload. | 
+- DfgBvfzj3Wy |  | The agent writes the scene as code, renders it, and revises it - @gittrend.io (recreator; origin: Voyager) - resolved: vork | TEST
+- Dfh-0aeAoV_ | @abc7la | Drivers go through a fence to escape 91 Freeway gridlock | CONTEXT-ONLY
+- Dfh-70xzMWc | @houseofhighlights |  | 
+- Dfh1iDRh3mV | @yung.planet | / · Nova-reference account sighting: fall-outfit post with a Ragged Priest discount code (MARS15) in the caption; sighting only, as in prior runs. | 
+- Dfh7RO5Ity5 | @elevationworship |  | 
+- Dfhak55TQ5D | @brandonmbarber + @yourhopecity | / · Hope City Men's Night recap; frame black. | 
+- DfhglugxvYF | @davidyeomansweather |  | 
+- DfhovglRvm2 | @southsixmedia + @ivx.sh0t | / · INNA concert recap, Warehouse Live, Houston - local live-music documentation. | 
+- DfhvvymIsTj | @justinmendez.ai | duplicate - see prior run | 
+- Dfhx5nZxC4G | @jettfranzen |  | 
+- DfhzN-Rt2Hg | @robertgreeneofficial + @dailystoicpodcast | / · Robert Greene's new book The Law of the Sublime discussed with Ryan Holiday; episode on YouTube/Apple Podcasts per the caption. | 
+- Dfi0XnhpxFr | @thatbeeree | Man washing windshields at a Houston traffic light | CONTEXT-ONLY
+- Dfi1y4eNhyw | @houseofhighlights | / · Luka mid-game dance clip; frame black on the post page. | 
+- Dfi2qxWRng2 | @jdub_montoya |  | 
+- Dfi4gABEgEu | @kpixtv + @cbsla | / · Boat-fire rescue off Montecito: two people rescued uninjured at Butterfly Beach, per the Montecito Fire Department via the caption - complete, self-contained news cap | 
+- Dfi5t0yNW4n | @houseofhighlights |  | 
+- DfiCGhAxTr0 | @perrishoward |  | 
+- DfiEV72CRjn | @escapehalloween | Creature File No. 007: Pumpkin Things | CONTEXT-ONLY
+- DfiJF3yyQmb | @haddy_abdel + @ttdathletics | TTD x Diamond Gym collection, drop live today Nov 10 at 3 PM EST | CONTEXT-ONLY
+- DfiN_cTP_Ls | @realnewsnobullshit | Nvidia cargo theft - core VERIFIED this run. | LEARN-ONLY
+- DfiO_pHq1X5 | @barstoolgruden |  | 
+- DfiVCElFO6k | @ktla5news | Small plane flips while taxiing at John Wayne Airport | CONTEXT-ONLY
+- Dfia4TUiIUx | @cbsla | Second 91 Freeway construction weekend canceled; culvert project finished early | CONTEXT-ONLY
+- Dfic562juyp | @hexumlite_ |  | 
+- DfidiI6APGv | @escapehalloween | / · Disco Lines set recap at the Big Top; frame black. | 
+- DfifAkAP7CM | @funnyhoodvidz |  | 
+- DfinXqCsG8N | @ianasher |  | 
+- DfinoJuuNZm | @tigers + @mlb | / · Kevin McGonigle character reel ("humble, driven, relentless") - companion to AM-17, same prospect cluster; frame black, caption is the payload. | 
+- Dfiph7QMCXK | @kanyewestlover911 |  | 
+- DfiusjmCuoG | @abc7la |  | 
+- DfivfwCtoYA | @mlb | Kevin McGonigle's Rookie of the Year interview moment | CONTEXT-ONLY
+- DfiyHIAuxbt | @bleacherreport + @houseofhighlights | James Harden takes a fall, Cavs vs Hornets | CONTEXT-ONLY
+- DfizECEu0GT | @nfloncbs |  | 
+- Dfj-tjXxOdk | @yahoosports |  | 
+- Dfj5CGkywNC | @tsn_official |  | 
+- Dfj5EUGCvrH | @parasmadan.in | / · "India Mode": a gag/solidarity website that makes a visitor experience extreme-AQI conditions, built after seeing 2000+ AQI readings in Indian cities; live link in th | CONTEXT-ONLY
+- Dfj61ZqNrgT | @pubity | James Hetfield hands his own wristband to a fan, Zurich | CONTEXT-ONLY
+- Dfj6M4kzIAt | @memezar |  | 
+- Dfj90EuxHIj | @voxaris_ai | Claude Fable 5.2 dropped; Anthropic itself says keep Opus 5.5 for everyday work | TEST
+- DfjBPyXpbrf | @bleacherreport + @houseofhighlights | The Suns broadcast cannot believe the Wemby finger roll | CONTEXT-ONLY
+- DfjCkjwg__v | @bleacherreport |  | 
+- DfjERilTaHd | @johngmarzo | "Hmm..." - a laptop photo grid of tech founders | CONTEXT-ONLY
+- DfjFE_KzDTu | @houseofhighlights |  | 
+- DfjGHjERuCQ | @cbsnews |  | 
+- DfjH6D2uLw1 | @nfloncbs | Jefferson: 3 catches on 11 targets; Wentz line in the frame | CONTEXT-ONLY
+- DfjN3PqgcTd | @albert.olgaard | / · Fable 5.2 + Higgsfield game-building claim; "CAR" comment gate for the prompt, not engaged. Third Fable sighting of the morning (with AM-01, AM-05) - the launch is to | 
+- DfjNgoBhmpR | @spacecityhn + @houstonrockets | "Christian Braun has never missed a free throw against the Rockets" | CONTEXT-ONLY
+- DfjPScPKulC | @eluna.ai | Saltline: an Anthropic staffer's Fable 5.2 built a playable FPS in one run | LEARN-ONLY
+- DfkB0SAjSgY | @dailymail |  | 
+- DfkBs6lBkgp | @scottypatina |  | 
+- DfkKUQZu4aP | @bleacherreport |  | 
+- DfkLc10Kico | @adamwolfefitness |  | 
+- DfkMHvjhVcF | @pitchingninja | "Championship teams aren't built by playing it safe" | LEARN-ONLY
+- DfkNBmYiRpr | @meatdad1 |  | 
+- DfkgBzBBqyF | @neutonic |  | 
+- abc7la-lax-jet-incident | @abc7la | LAX jet incident | 
+- adamwolfefitness-recipe-with-macros-as-posted | @adamwolfefitness | recipe with macros as posted | 
+- barstoolgruden-barstoolgruden | @barstoolgruden | @barstoolgruden | 
+- bleacherreport-2-daniels-back-celebrini-wizardry | @bleacherreport ×2 | Daniels back; Celebrini wizardry | 
+- cbsla-mariachi-proposal | @cbsla | mariachi proposal | 
+- cbsnews-e-bike-battery-fire | @cbsnews | e-bike battery fire | 
+- dailymail-baggage-handler | @dailymail | baggage handler | 
+- davidyeomansweather-ocean-current-explainer | @davidyeomansweather | ocean-current explainer | 
+- elevationworship-2-elevationworship-2 | @elevationworship ×2 | @elevationworship ×2 | 
+- funnyhoodvidz-funnyhoodvidz | @funnyhoodvidz | @funnyhoodvidz | 
+- hexumlite-hexumlite | @hexumlite_ | @hexumlite_ | 
+- houseofhighlights-3-more | @houseofhighlights ×3 | more | 
+- houseofhighlights-duo-clip-every-one-is-in-the-seen-index-with-its-code-for-late | @houseofhighlights | duo clip. Every one is in the seen index with its code for later recovery | 
+- ianasher-edc-orlando-and-the-position-95 | @ianasher | EDC Orlando, and the position-95 | 
+- into-the-woods-i-wander-elk-rut | @into_the_woods_i_wander | elk rut | 
+- ironclad-gym-ironclad-gym | @ironclad_gym | @ironclad_gym | 
+- jdub-montoya-sema-cruise | @jdub_montoya | SEMA cruise | 
+- jettfranzen-jettfranzen | @jettfranzen | @jettfranzen | 
+- kanyewestlover911-kanyewestlover911 | @kanyewestlover911 | @kanyewestlover911 | 
+- knowgood-knowgood | @knowgood | @knowgood | 
+- kyrenballard-115-mph-exit-velocity-claim-as-posted-unverified | @kyrenballard | 115 MPH exit-velocity claim (as posted, UNVERIFIED) | 
+- meatdad1-holiday-prime-rib | @meatdad1 | holiday prime rib | 
+- memezar-memezar | @memezar | @memezar | 
+- neutonic-black-friday-promo | @neutonic | Black Friday promo | 
+- nfloncbs-punters | @nfloncbs | punters | 
+- perrishoward-ray-ban-meta-paid-partnership | @perrishoward | Ray-Ban Meta paid partnership | 
+- realdonaldtrump-uncaptioned | @realdonaldtrump | uncaptioned | 
+- scottypatina-hope-city-worship | @scottypatina | Hope City Worship | 
+- timthetatman-second-meme-post | @timthetatman | second meme post | 
+- tsn-official-luka-in-atlanta | @tsn_official | Luka in Atlanta | 
+- yahoosports-luka-2018-draft-trash-talk | @yahoosports | Luka 2018-draft trash talk | 
+- Dd2lcKeRVVd | @janeddove |  | 
+- DdClnf5BJA5 | @nfl + @todayshow | / · Minecraft city / Coach Tomlin (Sep 8 resurfacing). | 
+- DdxNu_-RN9- | @the_g8_photography |  | 
+- DfKaS_3JEZe | @garrett_1320video |  | 
+- DfTUeqitv_r | @togi_stuff + @togi | Captionless reel with an "AI-generated profile" label | CONTEXT-ONLY
+- DfW3rNhRU4F | @robbyspov1 |  | 
+- DfYTt0BsMyx | @feliciamorina | "Something like that" | CONTEXT-ONLY
+- Dfcp5Qci0Op | @ourwisconsinnest | "The only thing standing between me and my goals is apparently a donut" | CONTEXT-ONLY
+- DfdnnrcIpWj | @neahimani |  | 
+- Dfi1jBqsmHh | @garrett_1320video | / · Sunset ride with the kids (creator cluster, see PM-20). | 
+- Dfi6K3ARm43 | @gio.temple |  | 
+- Dfi_4WeBZ-L | @sls |  | 
+- DfirmPaMlN- | @itsstephwef |  | 
+- Dfix4vTszJK | @espnnfl |  | 
+- DfiyIvLDmHM | @williamssonoma | / · November Skills Series: Thanksgiving pumpkin-pie class, Sunday 11 AM, in-store. | 
+- Dfj33pXi_gI | @bestcelebrations |  | 
+- Dfj9ZwijGHe | @gittrend.io | Awesome-REA: a source-reviewed catalog of reverse-engineering tools, cases, and papers | TEST
+- DfjAQCLuQiI | @perfectgameusa |  | 
+- DfjaQnqT94N | @deadreckoning.oz | A business jet flew into Iran, reconstructed from its public ADS-B track | LEARN-ONLY
+- Dfk0ITHSfIj | @ariacodez | Product videos from inside Claude: Fable 5.2 directing Higgsfield over MCP | TEST
+- Dfk0cbOS14o | @pubity | A bank-heist stunt that is also a movie trailer: "How to Rob a Bank," in theaters Nov 13 | LEARN-ONLY
+- Dfk1-aAyIHa | @nfloncbs | "From 2-7 to 6-2 in an instant" | CONTEXT-ONLY
+- Dfk1JUAyIrt | @nflonfox + @foxsports | J.J. McCarthy learns of the Kirk Cousins trade live at a presser | LEARN-ONLY
+- Dfk5zrOpK83 | @garrett_1320video |  | 
+- Dfk6DxDBnJB | @lethalshooter |  | 
+- Dfk7g5cBJqt | @villainarts |  | 
+- DfkByDyNXFN | @metro.co.uk | GTA VI / BrightHR - VERIFIED this run. | LEARN-ONLY
+- DfkLY5LtnkP | @kem_glitch |  | 
+- DfkQD75ObW7 | @bleacherreport |  | 
+- DfkR-2puV30 | @austinjrivers |  | 
+- DfkT1U0MzpW | @thelocktalk |  | 
+- DfkTlj2gJUD | @br_openice |  | 
+- DfkTtqZMkK6 | @crssd + 3 others | "AJ really is one of those ones. This rookie class is LOCKED IN." | CONTEXT-ONLY
+- DfkVeerBmEm | @nfl + @kamari.lassiter | "pinky's up" - Kamari Lassiter sideline clip | CONTEXT-ONLY
+- DfkVuHuB5kl | @sls | / · Nyjah Huston Nollie Big Heel throwback; #SLSTokyo Nov 14 tickets via bio. | 
+- DfkYX_7jzRD | @americasnewsroom | CPI: prices rising a little under 0.5% in October | CONTEXT-ONLY
+- DfkZzfDAJVy | @sbaseball12 + @supremeswingslife | / · Self-described trolling post about steroids/AI/wind-aided homeruns - the caption itself disclaims seriousness, filed as such. | 
+- Dfka5diiY9Y | @americasnewsroom | "Bases on alert": U.S. jets moved from a second UK base over an Iran threat | CONTEXT-ONLY
+- DfkcDhLGh6Q | @californiapost | ICE arrested an Iranian national living lavishly in the Hollywood Hills | CONTEXT-ONLY
+- DfkcVmOtqwL | @savannafaithstone |  | 
+- Dfkd27IOR1W | @leilahormozi | / · Five free scaling frameworks behind gate "WIN" (one line; not engaged; nothing about the frameworks is in the post itself - WATCH at backlog level: the frameworks are | WATCH
+- Dfkda81gJdQ | @americasnewsroom |  | 
+- Dfke552RPkC | @sugie_addict |  | 
+- DfkesRChWsl | @chriswillx + @modernwisdom | / · "Changing Your Life May Require Periods Of Loneliness" - frame loads (podcast set). | 
+- DfkgA6ehvGx | @tanaamen + @doc_amen | / · Daniel Amen story (from "should be arrested" to research papers); caption truncated in the pane. | 
+- DfkgSJ4MFrc | @joshuavaldes | / · Faith/motivation reel; gate "amen" (one line; not engaged). | 
+- DfkiYsZzuD5 | @liquidstranger + @wakaanofficial | / · "FROG POND" track release. | 
+- DfkixYKoCRI | @nugget | Jeopardy! contestant had the corn answer tattooed on his arm | CONTEXT-ONLY
+- DfkjcjBTaw_ | @houseofhighlights | Derik Queen took a quick lap mid-game | CONTEXT-ONLY
+- Dfkq8ABTI5o | @houseofhighlights |  | 
+- DfkuGmEStSM | @br_cfb |  | 
+- DfkvB3VPS-n | @br_cfb + @brgridiron | second angle on PM-18's verified event | 
+- DfkxEazT8fo | @lilylifts |  | 
+- Dfkz3wutjKw | @angus.sewell |  | 
+- DflAHUqRxEx | @voxaris_ai |  | 
+- DflA_0JgPEH | @nbaonespn | / · "Luka Doncic is so cold." | 
+- DflArvEJQ5X | @weoutsidenyc | / · NYC line culture, full episode on Sidetalk (YouTube/Spotify/Apple Podcasts). | 
+- DflCVGHB7uf | @stoolpresidente | / · Barstool Pizza Review - Luna Pizza, West Hartford, CT (frame loads). | 
+- DflCYa6ho7v | @sls | / · Paris Women's Final trick picks; #SLSTokyo Nov 14. | 
+- DflDENrzj0Q | @houseofhighlights | / · "Professional finesser" clip (via a TikTok creator). | 
+- DflDHYEMNaO | @garrett_1320video | New Polaris RZR unit alert | CONTEXT-ONLY
+- DflDav0Ciya | @houstontexans + @bufootball | / · Pitre hit stick before GTA 6 - a hometown hit clip using the GTA VI launch as a time marker (the launch is now a shared calendar reference, which position 35's data e | 
+- DflIZ7IujlN | @tradingsecretspodcast |  | 
+- DflImWrTWck | @houseofhighlights | / · "Big game for JB tonight" - a third Jaylen Brown post tonight (with PM-15, PM-19); one player's evening, filed as a cluster. | 
+- DflJ-VXpag8 | @cinespideyfilms | / · Abbott Elementary keeps the same child actors across seasons - a TV-production explainer. | 
+- DflK4jkJxc6 | @yesytattoo + @blessedtattoohtx | Tattoo-shop POV humor | CONTEXT-ONLY
+- DflKD8CJOcu | @bleacherreport |  | 
+- DflMkAlTwSN | @houseofhighlights | Tatum v Brown for the first time | CONTEXT-ONLY
+- DflOTbKDJHw | @nbaonespn |  | 
+- DflQyufg9hq | @uhcougarmbk |  | 
+- DflRKdgp6Ym | @bleacherreport | "Seeing JT and JB on opposite sides hits different" | CONTEXT-ONLY
+- DflSsaXu2pf | @crssd |  | 
+- americasnewsroom-rubio-g7-iran-third-iran-touch-tonight | @americasnewsroom | Rubio G7/Iran (third Iran touch tonight) | 
+- angus-sewell-old-ram-reselling-ai-agent-position-75-high-value-backlog-a-marketp | @angus.sewell | old-RAM reselling AI agent (position 75 - HIGH-VALUE BACKLOG: a marketplace-reselling operation run by an agent is the autonomous revenue engine's own shape in another ve | 
+- austinjrivers-austinjrivers | @austinjrivers | @austinjrivers | 
+- bestcelebrations-mcbride-trash-talk | @bestcelebrations | McBride trash talk | 
+- bleacherreport-left-hook-goal | @bleacherreport | left-hook goal | 
+- bleacherreport-vini-jr-in-dubai | @bleacherreport | Vini Jr. in Dubai | 
+- br-cfb-kirko-chainz-third-angle-on-the-verified-cousins-trade | @br_cfb | "Kirko Chainz" (third angle on the verified Cousins trade) | 
+- br-openice-quinn-hughes | @br_openice | Quinn Hughes | 
+- crssd-here-we-go-every-one-is-in-the-seen-index-with-its-code-for-later-recovery | @crssd | "Here we go." Every one is in the seen index with its code for later recovery | 
+- espnnfl-forced-fumble | @espnnfl | forced fumble | 
+- garrett-1320video-rotary-datsun | @garrett_1320video | Rotary Datsun | 
+- garrett-1320video-stick-shift-race | @garrett_1320video | stick-shift race | 
+- gio-temple-fortnite-pirate-token-1-in-137-500-claim-as-posted-unverified | @gio.temple | Fortnite Pirate Token 1-in-137,500 claim, as posted UNVERIFIED , | 
+- houseofhighlights-swimming-aura-clip | @houseofhighlights | swimming aura clip | 
+- itsstephwef-itsstephwef | @itsstephwef | @itsstephwef | 
+- janeddove-janeddove | @janeddove | @janeddove | 
+- jlin7-jeremy-lin-shooting | @jlin7 | Jeremy Lin shooting | 
+- kem-glitch-fable-5-2-is-out-it-s-cool-position-64-the-day-s-fourth-fable-sightin | @kem_glitch | "Fable 5.2 is out - it's cool" (position 64 - the day's fourth Fable sighting across both runs) | 
+- lethalshooter-lethalshooter | @lethalshooter | @lethalshooter | 
+- lilylifts-gymshark-black-friday-live-nov-15-code-lily10 | @lilylifts | Gymshark Black Friday live Nov 15, code LILY10 | 
+- nbaonespn-beef | @nbaonespn | "BEEF" | 
+- neahimani-neahimani | @neahimani | @neahimani | 
+- perfectgameusa-10u-champions | @perfectgameusa | 10u champions, | 
+- robbyspov1-greek-s-grill-pov-meta-glasses-tag | @robbyspov1 | Greek's Grill POV (Meta Glasses tag) | 
+- savannafaithstone-wounds-love-post | @savannafaithstone | wounds/love post | 
+- sls-tokyo | @sls | Tokyo | 
+- sugie-addict-protein-candy-sugar-claim-as-posted-unverified | @sugie_addict | protein-candy sugar claim, as posted UNVERIFIED , | 
+- the-g8-photography-no-caption | @the_g8_photography | no caption , | 
+- thelocktalk-parlay-combo-media-push-thesis-position-85-gse-market-psychology-bac | @thelocktalk | parlay/combo media-push thesis (position 85 - GSE market-psychology backlog: a claim that combo demand is media-manufactured is a testable engine-context note) | 
+- tradingsecretspodcast-goodbyes | @tradingsecretspodcast | goodbyes | 
+- uhcougarmbk-jojo | @uhcougarmbk | JoJo | 
+- villainarts-tattoo-festival | @villainarts | tattoo festival | 
+- voxaris-ai-claude-free-full-reset-position-68-verified-this-run-see-deadlines-ab | @voxaris_ai | Claude free full reset (position 68 - VERIFIED this run, see deadlines above; the single most actionable item in tonight's feed) | 
+
+#### 2026-11-11 (144 records)
+
+- Dec85X6sWsZ | @beau_norton | / · "Serve using systems" frameworks collage (trading-method diagrams visible); frameworks behind gate "blueprint", not engaged | 
+- DewjjxrIP2j | @winnie.io | / · 100k thank-you post | 
+- DfCuqy9s9xq | @jamieshuell | / · Gate-only post ("repooooo") - payload unobtained by design | 
+- DfFb0iKx4KD | @simplifyinai | / · Opus 5.5 home-tech reverse-engineering in one prompt, gate "AI" - Family Shield adjacent claim, as posted UNVERIFIED | 
+- DfJOF_Iu-41 | @divyasuresh._ | / · ISRO GSLV-F18 night launch placing NVS-03 (NavIC); caption truncated mid-pane in the read | 
+- DfNZT0yJyyC | @pragmaticcoder.ai | Free tool that borrows memory from every computer you own to run a 70B model (80 layers on screen) | 
+- DfQtpvzg8WE | @ashenonebot | / · Custom-AI / Claude / coding reel | 
+- DfU7uEEss1s | @gamingzar | / · Original-video comedy reel | 
+- DfUXHpJqXBG | @therealyanjigb | Subject-duplicate of the 2026-10-30 ON1-BACKLOG filing | 
+- DfYCC_lPGUs | @zoeroseziegler | / · Wedding moment reel | 
+- DffU2VUM3Ch | @sugie_addict | / · Reply reel | 
+- Dfh75viSahDV0X5_5edHqI7tPFBKpZoHKovkqg0 | @dani_white12 | Saturday-night softball photo, Clovis, New Mexico | CONTEXT-ONLY
+- DfhFfWvgu_q | @gittrend.io | / · Copy-paste PDF components for React/shadcn, gate "pdf" - Kit/client backlog (PDF deliverables are a client-work staple; repo unresolved, gate not engaged) | 
+- DfhMgWSsDKF | @insightinvests | / · "Affair rally" NVDA post with four executives' gain figures as posted, UNVERIFIED, NFA/DYOR in caption | 
+- DfhbjWZAHj7 | @nadd.exe | / · Claude Code plugin orchestrating character design, scene direction, and animation - Content OS backlog | 
+- DfiPEG3PVls | @drmaxbutterfield | / · Relationship-science explainer | 
+- DfjCQN_Owku | @okaydelarosa | Hashtag-only caption, one joke on screen | CONTEXT-ONLY
+- Dfk6ZNVPN-m | @heismans | / · College-football finish, "absolute cinema" | 
+- Dfk7jxoj2NK | @ufd_tech | / · Open-source-everything movement reel | 
+- Dfk94nnhZpz | @pitchingninja | / · Best roast of a broadcaster | 
+- DfkOFIqRU_v | @cadenmcdonald | Perspective/comedy reel | CONTEXT-ONLY
+- DfkUxF_BCtZ | @jomboy_ | / · Jomboy breakdown of Arizona's kickoff comeback; frame gives TCU 28-Arizona 26, 4th quarter 1:44 - the telestrated-breakdown format exemplar, with a real scoreboard | 
+- DfkZmVqAqN8 | @shootwithali | / · Faux-fur hood fashion post | 
+- DfkbaKtJl4h | @markcoselli | / · Favorite real-estate listing this month | 
+- DfkeUJqxFQD | @totalchess | / · Magnus in a shared lead after two wins | 
+- Dfkf9f5BgR1 | @itsbekaxoxo_ | / · Group celebration reel | 
+- Dfkfk8BTGof | @houseofhighlights | / · Bron falls into a fan, POV | 
+- DfkhH8NSEf0 | @itslilypod | / · Personal reel | 
+- Dfkn8xdJuYg | @bobmenery | Dating-show Date #2, live tonight on Kick | CONTEXT-ONLY
+- Dfkt7m-p_-u | @leevalentin | / · Cybersecurity humor reel; the joke lives in the muted video | 
+- Dfkta8LzwEd | @houseofhighlights | / · Cousins traded to Vikings (via a named reporter) - third feed angle on the verified trade | 
+- DfktjkZpJqq | @adamschefter | / · Cousins still without a bye as he joins a Vikings team that already had one - a scheduling footnote to yesterday's VERIFIED trade | 
+- DfkxNUNhX8t | @gamingzar | / · GTA VI footage claim, as posted | 
+- DfkzIQ2T3K7 | @astros | "Built his MVP case, swing by swing": Yordan Alvarez season recap | CONTEXT-ONLY
+- Dfl1bV-TXbo | @houseofhighlights | "One of the craziest shots we've seen this year" | CONTEXT-ONLY
+- DflA44Qk9vU | @nfloncbs | / · Sirianni learning of the 2023 Byard trade mid-presser - the historical twin of yesterday's verified McCarthy/Cousins presser moment (PM-18): same genre, three years a | 
+- DflBQu1qbbg | @setupspawn | BackWhenTV: a free 90s cable guide for your TV, one person, no accounts | TEST
+- DflH77EjioP | @abc7newsbayarea | A Waymo goes around a CHP traffic break on I-280 | CONTEXT-ONLY
+- DflHQPhDLmp | @gittrend.io | / · Local text/speech/vision models on your own machine, gate "local" - local-lane backlog with AM-02/pos 55 | 
+- DflLtKAiUWw | @thetradingfraternity | / · GTA 6 stock play: a decennial setup claim with an on-screen priced-in figure and a chart; no ticker or data source named in the caption, figures UNVERIFIED | 
+- DflMkkTgV8J | @abcworldnewstonight | United flight from Newark issues a hijack alert | CONTEXT-ONLY
+- DflQg2vDpOZ | @meowwolfhouston | Trill Wolf weekend recap; the Trill Billy runs until November 25 | CONTEXT-ONLY
+- DflUQ8yxvsl | @valleytechsolutions | / · Maker reel naming Raspberry Pi Pico and ESP32-C5; code screen in feed frame; no repo or project name in the post | 
+- DfldSu0x8J1 | @fenceline_watch | / · Citizen report of the AM-19 Lubrizol incident from street level, with the TCEQ contact number in the caption; facility-history claims as posted, UNVERIFIED | 
+- Dfli82NsWlq | @rapmarathon | / · Method Man / Redman value quote | 
+- DfliQTPTDgR | @houseofhighlights | / · Tatum & Brown going at it - a fourth telling cluster entry for the pair's first meeting (with yesterday's PM-15/PM-19) | 
+- DfliT1SB-Pv | @fox26houston | Deer Park lifts its shelter-in-place after the Lubrizol hydrogen-sulfide release | LEARN-ONLY
+- DfljnYxCdqj | @espnausnz | / · Paul George revenge-tour clip | 
+- DfllveEAGU8 | @sportscenternext | Bryce James, "doing a little bit of everything" in his third career game | CONTEXT-ONLY
+- DfloKWbue-i | @draftkings | / · Jaylen Brown presser: the "wasn't paying attention" Tatum-snub story, on-screen quote in frame - the human side of the PM-15/19 event cluster | 
+- Dfltv8CRTne | @biblicalbradley | Faith reel with a promo code and a #ad disclosure | CONTEXT-ONLY
+- Dflv5ZwCbGv | @meatdad1 | / · Chuck roast vs chuck-eye explainer (connective tissue, low-and-slow vs grill) - the run's one complete, checkable how-to caption | 
+- DflwaFNNXn4 | @theballboypodcast | / · Bryce James turning into a star - second Bryce post today (with AM-10, opposite framing) | 
+- DflyqxgynkC | @thevibefounder | / · 2.78-trillion-parameter model on a single CPU, as posted UNVERIFIED | 
+- Dflzaz8gMej | @albert.olgaard | / · Opus 5.5 / Fable post, gate "Fable" - the Fable thread continues from yesterday | 
+- DfmANKuphFJ | @memezar | / · Megatron meme | 
+- DfmDA6ZA6UQ | @appinventiv4ai | / · Elon Musk evolution explainer (1998 net-worth framing on screen); biography at caption level, figures as posted | 
+- DfmMwG0Fj2Q | @gittrend.io | "11 FREE CLAUDE SKILLS - 1. APP-CLONER" | WATCH
+- DfmN9VOBeXm | @asharasjad | ARLoop: fully-open looped transformers that reuse their own layers, with the training recipe published | TEST
+- DfmNAggIle7 | @ohnepixel | "Faker is actually insane" | CONTEXT-ONLY
+- DfmQurFAkq5 | @thetimes | / · Bukele helicopter video news item | 
+- DfmVRfojxQN | @kprc2 | Woman shot in an east Houston home invasion, in stable condition | CONTEXT-ONLY
+- DfmlI5sNFVa | @itsmariahbrunner | Four free GitHub repos that give Claude/Codex real video-editing workflows - RESOLVED this run via the creator's own setup guide: | 
+- DfmmH9wNSLc | @sweeenie | / · NYC fiscal red-line commentary blaming social-media reception of city policy; opinion at caption level | 
+- Dfmo8uNBQQi | @futurewalt.ai | MCP explainer: Adobe apps (Acrobat named) controllable from ChatGPT/Claude | 
+- DfmoRN_B-mQ | @theaiskool | / · Fable 5.2 X-ray mirror showing 3D anatomical structures, as posted UNVERIFIED | 
+- DfmqSdezr8D | @houseofhighlights | "This sequence was amazing": Dame Time, then a full-court heave off the dome | CONTEXT-ONLY
+- Dfmv56hOdaS | @bleacherreport | / · Darius Acuff presser on the Kings' 1-10 start; on-screen quote in frame | 
+- DfmvFgPPdgU | @br_cfb | "Only in MACtion" | CONTEXT-ONLY
+- DfmxMgxR0fj | @testament_ink | "The perfect session DOES exist": Christ-centered tattoo booking | CONTEXT-ONLY
+- DfnSm2KuntB | @asharasjad | no repo is named anywhere in the post | 
+- Dd1e2ZriKcF | @codewithtoushif | / · "Find Free APIs for Your Next Project" | 
+- DePWheExTNg | @giannagiorlando | / · Music-production learning videos that helped her early on | 
+- DezRvteRDw4 | @nbaonespn | / · "He tossed one to the Heat bench" | 
+- DfL5tQxDlsn | @jiaorgeo | / · Same Same But Different festival: fan-owned, capped attendance, Oct 31 post | 
+- DfQen1xPwyt | @katriona.fit | / · "What people call luck is actually alignment," Nov 2 | 
+- DfSegxKu4nU | @brgaming | / · Modern Warfare 4 movable-cover gameplay (dumpsters/boxes as pushable cover), via X posts | 
+- DfSlU6Bsw9a | @littlemann17_ | / · "That's an automatic win right?" reel, Nov 3; frame mostly black/pending | 
+- DfV57rlgJCu | @espn | / · Bench reaction clip, Nov 4; scorebug PHI 7 DET 8 visible | 
+- DfYagQWKeNV | @noahmejia_ | / · FL Studio / producer / streamer try-this reel | 
+- DfaBwF-RclV | @katriona.fit | / · Progress-over-comfort motivational reel, Nov 6 | 
+- DfaFOpbR_Ud | @nbaonespn | / · "Guarding this is just not fair" | 
+- Dfavgs_zsCs | @i_amunique1207 | / · Help/share appeal, watch-to-the-end framing | 
+- DfetcGEuJAB | @mstrat279 | / · Ninth-birthday post | 
+- DffZgllnUZuuv_5MU4nD7K5y14zd2ICNEh-ei00 | @darrellabke00 | / · Conroe, Texas carousel, bow-hunting a big 10-point deer (long-form permalink as shown) | 
+- DfhcrtUIX4h | @theafnankhalifa | / · "That's my type of person" | 
+- DfiL7UqFITA | @abc13houston | / · Ole Miss investigating doorbell footage appearing to show two students making monkey gestures (as posted) | 
+- DfivXS1hpEr | @dank.ai.papers | Coca-Cola latent context compression, "Tools Need Not Speak in Text" (Tsinghua; arXiv:2611.06500; code THU-Agent/Coca-cola; 70.01-89.24% token reduction per the paper), g | 
+- DfkO_1VRYxp | @intentionallykelseylynn | / · Vet-bill hardship post, dog saved | 
+- DfkWsFzRj0j | @toekneecorrado | / · "Tb to when it went down" | 
+- DfkcWWRJzG2 | @espncfb | / · Miami needed a miracle to beat Duke | 
+- Dfkd_sFgh8k | @travismanionfoundation | / · Veterans Day reminder | 
+- DfknevCpg-g | @emersonkincaidd | / · Training-on-your-period reel | 
+- DfkqhLTyeyK | @tmomaxxing | / · Finding LA raves that never reach your feed | 
+- DflC3oQp5Tm | @parkerbrowncomedy | / · "Explaining the Nvidia situation" comedy sketch | 
+- DflUTHuOssp | @ethan_hennessey | "Sneaking liquor in the punch bowl": a Charlie Brown DJ mashup | CONTEXT-ONLY
+- DflZIR8gCUl | @acraze | DJ performing for 30,000 while grinding Old School RuneScape | CONTEXT-ONLY
+- DflaowuAQb1 | @rescueme_atl | / · Quentin, 4yo ~45lb dog in Atlanta boarding since before Christmas 2024; adopt via RescueMeATL.org/adopt | 
+- Dfld2iauxuc | @lance.hallum | / · Gifts wrapped in concrete and steel, birthday prank | 
+- DfleAgzgsc4 | @marcinteodoru | / · "Adobe just pulled the ultimate UNO reverse card," Adobe joining AI | 
+- DflemtbxdbO | @jettfranzen | / · Feed caption not captured in feed view; frame: man speaking into a microphone | 
+- Dflo8eCgmY3 | @jomboymediafootball | / · Unsportsmanlike conduct called on the scoreboard operator, Ohio re-do blown | 
+- DflqVZDptqS | @pragmaticcoder.ai | / · "A 2.78-trillion-parameter model just ran on 8 GB of RAM. No GPU." as posted, UNVERIFIED - HIGH-VALUE BACKLOG (second pragmaticcoder sighting today; cf. AM pos 55, a  | 
+- Dfm-WWRKVGj | @ariacodez | ChatGPT Business Hub steps: claim business, add hours/contact, upload products, watch mentions and website clicks - HIGH-VALUE BACKLOG, resolved in Synthesis §2 (opened N | 
+- Dfm01pAB1Jh | @mikes_weather_page | Walmart evacuated for carbon monoxide, airboats used to ventilate | CONTEXT-ONLY
+- Dfm1ZQsBWo_ | @pitchingninja | / · Least Sympathetic Teammate award, Freddie Freeman, 2026 PitchingNinja Awards | 
+- Dfm2EChxaaH | @nbaeurope | / · Matas Buzelis poster dunk | 
+- Dfm7qvJFSjL | @dailymail | Wood fragments under a Turkish mountainside and the Noah's Ark search | CONTEXT-ONLY
+- Dfm88pEznWi | @houseofhighlights | Airport worker juggling a soccer ball by a plane window | CONTEXT-ONLY
+- Dfmp-cZI-KS | @kerem.tech | Eight free cybersecurity AI models that run locally | TEST
+- Dfmq5JzxJ8S | @nba | / · Klay Thompson chasedown block, closing minutes | 
+- DfmswNkynLP | @stagehoppers | "Beware of the crocodile" at stereoBLOOM, plus a marketing-services gate | CONTEXT-ONLY
+- DfmunYxCFQB | @bbcnews | El Salvador's military destroyed a Haitian gang HQ, its president says | CONTEXT-ONLY
+- Dfn0ZRutPXi | @brgridiron | / · "THE CODE WORKS," Cousins' kids, Vikings (via @vikings) | 
+- Dfn0pQfzLex | @whitey.throws with @drivelinebaseball | When to chase velocity: capacity early, game-like late | LEARN-ONLY
+- Dfn1FnSuDj5 | @bleacherreport | Derik Queen took a lap around the court mid-game | CONTEXT-ONLY
+- Dfn1N-oSP2v | @brwalkoff | / · "Listening to Miz is straight comedy," on-screen "MIZ CORE" | 
+- DfnCSjIugcC | @bleacherreport | Merab Dvalishvili says he was attacked in a hotel lobby | CONTEXT-ONLY
+- DfnGKtEiWEN | @dayofexploits | KUMO-Domain-Recon-Tool: one domain in, 29 parallel recon modules out, no API key | TEST
+- DfnLiL1TlLh | @houseofhighlights | / · Returning a Serena Williams serve, via ishowspeed | 
+- DfnLrEgvrdH | @mattbevantt | / · "How would you rank these albums?!" | 
+- DfnLsC9gtTL | @sallie.gracee | Jeleel knocked himself out on the Nitro Circus mega ramp | CONTEXT-ONLY
+- DfnLulaxhlC | @rocketleague | / · "Break Rule 1" unspoken-rules reel, AI-content labeled | 
+- DfnTOCdMw6z | @albert.olgaard | / · Paid partnership, gate "RABBIT" | 
+- DfnWHwLh1Gs | @nba | / · Rockets/Warriors last April: KD 31/8/8, Steph 29, Sengun 24 + game-winner (as posted); tonight's 8-3 vs 8-3 rematch on ESPN | 
+- DfnZd-eAbTk | @nbaonespn | VJ Edgecombe's well-contested made layup | CONTEXT-ONLY
+- DfneYCpSdhO | @funnyhoodvidz | / · Barbie of Swan Lake dance clip; verified carrier of the caption misattributed to pos 21 in the feed preview | 
+- DfngRWHFMqU | @drivelinebaseball | The flow drill that helped Amed Rosario load | CONTEXT-ONLY
+- Dfnh9JoviUM | @br_cfb | Josh Hokit: from college wrestling and football to a UFC heavyweight title fight | CONTEXT-ONLY
+- DfnhqiPBSVy | @healthy.bykelsey | High-protein, low-carb lettuce-wrap dinner | CONTEXT-ONLY
+- DfnjwOUBYRQ | @nba | / · Curry on longevity with Durant, Houston vs Golden State | 
+- DfnnL2OjGZ3 | @toprank | / · Boxing face-off where the dads jumped in too; frame black at capture | 
+- DfnncjgHMTE | @swolosimo | / · Secret routes on slot WRs/TEs in Madden 27 | 
+- Dfnnn4eCRhw | @resonancefestivalnz | Resonance 2027 Phase 1 lineup: 37 artists, March 19-21, 2027 | CONTEXT-ONLY
+- DfnrQpqA4ZG | @espn | / · NHL Player Safety: Chychrun hit on Cousins deemed legal | 
+- DfnrYtUIXtn | @hoodratchetv | Nvidia/Jensen Huang text post: $5T warning, $25B deal, +30% GPU prices | CONTEXT-ONLY
+- DfnruFDvSbc | @brgridiron | / · Cousins' kids hyped for dad's Minnesota return, second telling | 
+- DfntMVAMinr | @punchoutpitch | / · New Astros GM Randy Flores; teams inquired about trading for Yordan Alvarez (as posted) | 
+- DfnuG1jG1at | @gittrend.io | HyprMac: a keyboard-driven tiling window manager for macOS, free and open source | TEST
+- DfnuRHNv6hf | @nbaonespn | / · "Sorry Chuck" | 
+- DfnwPrFOU7M | @mlb | / · "His year. His terms. His Cy Young." | 
+- DfnwuZfAikq | @escapehalloween | / · Festival thank-you / until next Halloween | 
+- DfnwzcSgO0z | @nbaonespn | / · "Chuck had to get this off his chest"; frame black/pending | 
+- DfnxkzYCkI- | @ianjenkins_hitting | / · Strongest guy on the team doesn't mean hardest hitter | 
+
+#### 2026-11-12 (157 records)
+
+- Dfe5Eu8x3PD | @eddymethod.fitness | Gym transition reel | CONTEXT-ONLY
+- DffaG_6HHVI | @kels__n | "No, this is Patrick" Universal Kids Resort carousel | CONTEXT-ONLY
+- Dfm1PtbxSUL | @astrosmemes | Brad Ausmus named Astros manager | 
+- Dfm73sSiV1f | @nfloncbs | /) - Chargers players star-struck by Judge Judy on the field. | 
+- Dfn3F2clVZJ | @abc7chicago | /) - Tokyo-Chicago United flight emergency for an unruly passenger, one man hospitalized, as posted. | 
+- Dfn6WcGTFZe | @houseofhighlights + @bleacherreport | Austin Reaves' "2K shot glitch" | CONTEXT-ONLY
+- Dfn6eJ0PRVW | @mlb | Jacob Misiorowski "stands by his strategy" | LEARN-ONLY
+- DfnF8uZuTuv | @skiinnyminnieproject | "Respectfully, this department is CLOSED" | CONTEXT-ONLY
+- DfnIbjxJJgP | @thestockguytwitch | /) - "How to tell if your girlfriend is a spy" comedy. | 
+- DfnMdwPtGTj | @memezar | /) - VisionQuest finale Ultron kill scene described as among the MCU's most brutal; caption truncated in view; fan-account strength. | 
+- DfnguhLPH7r | @texanbynature + @aan_an_adventure | A persimmon seed predicts a heavy, snowy Texas winter | LEARN-ONLY
+- Dfnlc_jAht1 | @abc7chicago | Plane makes an emergency landing at O'Hare | CONTEXT-ONLY
+- Dfns3StRbIn | @dave_lasvegas | A billionaire "NBA civil war" over a Las Vegas franchise | LEARN-ONLY
+- DfnsEn4kjg_ | @cbseveningnews | Nvidia's board preparing to oust Jensen Huang, CBS reports | LEARN-ONLY
+- DfntgQ6MlD0 | @weitechtalks | /) - Nvidia affair-dip investing satire; cluster member, jokes only. | 
+- DfoBgUkgjxP | @nbcphiladelphia | Onlookers watch the SS United States sink | CONTEXT-ONLY
+- DfoEqZJlM9g | @fox10news | SS United States sunk to become the world's largest artificial reef | CONTEXT-ONLY
+- DfoK8MDBbsf | @mlb | Yordan Alvarez is the 2026 AL Hank Aaron Award winner | CONTEXT-ONLY
+- DfoOEAaRixo | @benlikessports | /) - NBA on-court incident clip, caption only. | 
+- DfoR1AiTezF | @houseofhighlights + @bleacherreport | "Wait for it" basketball clip | CONTEXT-ONLY
+- DfoT_Vrzy_7 | @houseofhighlights + @bleacherreport | KD showing love to Yaxel after the game | CONTEXT-ONLY
+- Dfokb_ABWyq | @gamingzar | /) - GUNTRY Maryland electric-shock shooting-range birthday date; caption truncated in view; entertainment. | 
+- DfoktMqqkWT | @bobmenery | "Date #3 was a disaster" | CONTEXT-ONLY
+- DfpCykRyQJg | @seuworship | SEU Worship Night, Monday at Bush Chapel | CONTEXT-ONLY
+- DfpKv72GW6u | @simplifyinai | OpenBot: CopilotKit's open-source AI coworker with its own computer | TEST
+- DfpOvvCRLwi | @beanexplains | "Jensen Huang has reportedly resigned" + a LinkedIn joke application | LEARN-ONLY
+- DfpPRUhgAlR | @therundownai | /) - the cluster's most complete pre-announcement telling (both allegations, Kress interim, WSJ attribution); its interim-CEO detail matches this morning's verified outco | 
+- DfpRoZ9KVvI | @foxandfriends | At least 5 injured in an active shooting in Washington, D.C. | CONTEXT-ONLY
+- DfpSi07nacC | @gittrend.io | FluentRead - bilingual browser translation extension | TEST
+- DfpWM8fxKUY | @brwsports + @bleacherreport | Speed's 76 MPH serve, Serena's 108 | CONTEXT-ONLY
+- agentic-james-fable-5-2-prompt-breakdown-behind-gate | @agentic.james | Fable 5.2 prompt breakdown behind gate | 
+- agentic.james-fable-5-2-prompt-breakdown | @agentic.james |  | 
+- airesearches-88-of-nvidia-employees-on | @airesearches |  | 
+- aitechorigin-microsoft-s-lead-didn-t | @aitechorigin |  | 
+- alexxsharpx-recording-room-alt-fashion-reel | @alexxsharpx |  | 
+- allthereasonmusic-led-zeppelin-trap-remix | @allthereasonmusic |  | 
+- ariacodez-craft-gate-repo | @ariacodez |  | 
+- ariacodez-repo-behind-craft-gate-possibly-craft-anything-which-garrett-pinned-20 | @ariacodez | repo behind "CRAFT" gate - possibly Craft Anything, which Garrett pinned 2026-11-10; unprovable without the post | 
+- baroobi.inc-app-that-tells-me-what | @baroobi.inc |  | 
+- beanexplains-kimberly-powell-identified-second-post | @beanexplains |  | 
+- cfbalerts-oregon-fake-punt-vs-ohio | @cfbalerts |  | 
+- cindyzarate.htx-1984-houston-area-home-tour | @cindyzarate.htx |  | 
+- cityboys-huang-kimberly-powell-controversy-carousel | @cityboys |  | 
+- code-kemo-putaway-desktop-sorter | @code.kemo | Putaway desktop sorter | 
+- code.kemo-putaway-sorts-548-desktop-files | @code.kemo |  | 
+- darrellabke00-conroe-tx-bow-hunting-10 | @darrellabke00 |  | 
+- eluna-ai-claude-code-hidden-sim-claim | @eluna.ai | Claude Code hidden-SIM claim | 
+- eluna.ai-claim-claude-code-found-hidden | @eluna.ai |  | 
+- gittrend-io-self-hosted-personal-finance-app-behind-money-gate | @gittrend.io | self-hosted personal finance app behind "money" gate | 
+- gittrend.io-self-hosted-personal-finance-app | @gittrend.io |  | 
+- hedgefundjoe-anthropic-ipo-road-show-clip | @hedgefundjoe |  | 
+- hoodratchetv-russia-ambassador-darchiev-died-66 | @hoodratchetv |  | 
+- houseofhighlights-bulls-took-a-tough-l | @houseofhighlights |  | 
+- houseofhighlights-cam-spencer-hit-jokic-in | @houseofhighlights |  | 
+- houseofhighlights-luka-absurd-shots | @houseofhighlights |  | 
+- houseofhighlights-steph-did-not-return-to | @houseofhighlights |  | 
+- houseofhighlights-team-chemistry-1000 | @houseofhighlights |  | 
+- jens-heitmann-rea-claude-code-workarounds | @jens.heitmann | REA + Claude Code workarounds | 
+- jens.heitmann-rea-with-claude-code-3 | @jens.heitmann |  | 
+- lasthumannode-claude-code-didn-t-kill | @lasthumannode |  | 
+- lasthumannode-claude-code-vs-n8n-10-slide-carousel-his-exact-backbone-question | @lasthumannode | Claude Code vs n8n 10-slide carousel - his exact backbone question | 
+- nfloncbs-cousins-kids-wanted-to-go | @nfloncbs |  | 
+- ngocbuildswebsites-higgsfield-mcp-in-claude-fable | @ngocbuildswebsites |  | 
+- ngocbuildswebsites-higgsfield-mcp-in-claude-with-fable-5-2-3-days-free-unlimited | @ngocbuildswebsites | Higgsfield MCP in Claude with Fable 5.2, "3 days free unlimited" claim - a direct Nova/Content OS item, UNVERIFIED and now unrecoverable by code | 
+- nugget-chris-evans-met-dog-dodger | @nugget |  | 
+- nugget-gta-5-final-drive-before | @nugget |  | 
+- nugget-huang-allegations-photos-carousel | @nugget |  | 
+- nugget-jensen-resigned-carousel-8-slides | @nugget |  | 
+- polymarketmoney-nvidia-board-preparing-to-fire | @polymarketmoney |  | 
+- quantguild-quantitative-investments | @quantguild |  | 
+- rookwatch-caleb-downs-spoiled-josh-downs | @rookwatch |  | 
+- ross500-fundamental-drill-unlock | @ross500 |  | 
+- shiloh_wwe-what-it-will-use-us | @shiloh_wwe |  | 
+- sina.growthtech-real-reason-jensen-is-getting | @sina.growthtech |  | 
+- teachermanhittingreels-turn-the-barrel-hand-set | @teachermanhittingreels |  | 
+- therealjsherwood-truck-mistaken-identity-reel | @therealjsherwood |  | 
+- trailblazers-deni-watching-dame | @trailblazers |  | 
+- ufd_tech-nvidia-board-preparing-second-affair | @ufd_tech |  | 
+- wasted-avengers-behind-the-scenes-aura | @wasted |  | 
+- weitechtalks-leaked-nvidia-board-meeting-footage | @weitechtalks |  | 
+- DeC7aNuq-AX | @happi_acres | Sheep named Rambo walking a garage of sports cars | CONTEXT-ONLY
+- DfGrLBAy90G | @estrella530 | Granddaughter's 6th birthday (family reel) | CONTEXT-ONLY
+- DfKVqr-trAa | @riserecords | Halloween concert clip, Lois Griffin cosplay | CONTEXT-ONLY
+- DfLDrTmMTLp | @valleytechsolutions | DUPLICATE - Waveshare Ethernet Hub for Pi Zero 2 W; already inventoried 2026-11-08 PM. Counted as the run's 1 duplicate, not as new | 
+- DfLkpiVhhyH | @estrella530 | Día de los Muertos reel | 
+- DfNefwCTTLD | @lightsandsirensfitness | 5 things that took a half marathon from 2:08 to 1:45 on 12-hour shifts (as posted) | 
+- DfOhw58AAzE | @appinventiv4ai | "Steve Jobs said no to touchscreen MacBooks. Apple just did it anyway." - claim as posted, UNVERIFIED | 
+- DfS4U68p7fT | @warehouselivemidtown | INNA live in Houston, Warehouse Live Midtown, Sat Nov 7 (as posted) | CONTEXT-ONLY
+- DfSXBxXgMod | @shootwithali | Solo hike, historic railroad trail, Boulder City NV | CONTEXT-ONLY
+- Dfaka1tsfDQ | @tennistv | Tennis comeback clip | 
+- DfakfuAK1qn | @dwess_hitting | "Short & Direct = Compressed" hitting instruction | 
+- DfbO1fNBqVT | @estrella530 | Copilot/Claude outage satire - rides the verified Microsoft outage (and claims a Claude outage too, UNVERIFIED) | 
+- DffLD24hnUZ | @estrella530 | Gnarls Barkley "Crazy" audio reel | 
+- DfiLDsghMcN | @estrella530 | Ring camera: a child takes a cat off the porch | CONTEXT-ONLY
+- DfkSU1QEUK1 | @bviral | Drink-squirt prank clip | CONTEXT-ONLY
+- DfmwNSaNuvm | @sidelinesources | Announcers giggling during clutch free throws | 
+- Dfn3wWpu_Aa | @selina.yangg | "internet do your thing" reel | 
+- Dfn7jKJO1C7 | @bleacherreport | PAID PARTNERSHIP (Starbucks) - "all the high school coaches somewhere smiling" - excluded from the organic count, recorded here with its code | 
+- DfnNAHrvohb | @adventureclub (+ @edmcupid_) | DJ-booth dance / play-fight reel | CONTEXT-ONLY
+- DfnOk4CB_3f | @nkneenib | @lokoshotdogs vendor surprise; "Ray-Ban Meta glasses" is a device tag, not a paid-partnership label (verified on post page). Locator note (one line, per rule): the vendor | CONTEXT-ONLY
+- DfnTGqPTc2i | @houseofhighlights | Portland crowd pop ("loudest of the year so far," as posted) | CONTEXT-ONLY
+- DfnV7RdAzZO | @viralclubhouse_ | Quote reel, "girl's girl" on-screen text | CONTEXT-ONLY
+- Dfnek5NBvgJ | @armoredheat | One-exercise pitcher posture reset - T-spine extension / scap tilt for forward-drifted shoulders (caption-level; frame black) | LEARN-ONLY
+- DfnfOWXBEHR | @yapwithjuliana | Relationship commentary reel | 
+- Dfnni8zPMgK | @lariwworld | Emoji-only reel | 
+- DfoHIALO4A0 | @onlyotrades | "Nvidia down −30% over the past month due to two affairs" - figures conflict with verified reporting (−5.5% late Reuters telling); UNVERIFIED | 
+- DfoYRGpyybZ | @gulfcoastnews | SS United States "succumbed to her fate at 8:59 p.m. Central on Nov. 1" - sinking follow-up to this morning's AM items | 
+- DfoZb9rsG-_ | @houstonrockets | KD "feeling grateful" after moving into 7th on the all-time FGM list (as posted) | 
+- Dfoa9kFRcgn | @jai.cheong | Kindness reel, on-screen "Kindness looks good on everyone" | 
+- DfosKr1ogdC | @artificialintelligenceee | "They're now using NVIDIA GPUs to make memes about NVIDIA's CEO" | CONTEXT-ONLY
+- Dfp3sfgR__I | @jomboymedia | Pujols' first career walk-off HR led to a brawl the next day (as posted) | 
+- Dfp4JDVSUXK | @nypostsports | Pouring rain at MetLife ahead of Giants-Commanders TNF - pairs with the @loebsleads TNF-weather item above | 
+- Dfp5tkDx9f4 | @beanexplains | AMD CEO Lisa Su named Yahoo Finance Entrepreneur of the Year (as posted) - Huang-cluster adjacency (cousin framing) | 
+- Dfp6x0QhHU6 | @gamingzar | Gaming-room setup reel | 
+- Dfp7FEog0Oe | @biblicalbradley | Christian artist releasing music, "new era" | CONTEXT-ONLY
+- Dfp7OTwJnN6 | @brwsports | Carmelo Anthony wants to work with Angel Reese (as posted, truncated in preview) | 
+- Dfp7lMynAft | @cnbctv | Alice Huang held stakes in companies that benefited Huawei - Tesari private-intelligence finding via CNBC (as reported; cluster, see PM-07 verification) | LEARN-ONLY
+- Dfp9kxOqOgM | @kings_slowpitch_softball | Nick George, Midwest slowpitch power hitter | CONTEXT-ONLY
+- Dfp9yjxJahQ | @eurothrottle | "How Lazy Hackers Jailbreak AI" (Codex / Gemini battle-test framing) | LEARN-ONLY
+- DfpAcoXB0ea | @gamingzar | GTA 5 muscle memory navigates real Los Angeles | CONTEXT-ONLY
+- DfpO6s8EQyD | @cnbctv | Huang stepping down after 33 years, "$4 trillion company" - core VERIFIED under PM-07 (market-cap figure as posted) | LEARN-ONLY
+- DfpR2ZSBJgV | @lusidmusic | LuSiD "Shake it Off" - most-requested ID releasing at midnight (as posted) | CONTEXT-ONLY
+- DfpVJhSR0I2 | @nbaonespn | Ime Udoka on the Smart / Bassey altercation | CONTEXT-ONLY
+- Dfp_CHauBXk | @accnetwork |  | 
+- Dfp_OxfPZkc | @9pmpresents | 9pmpresents.com upcoming-events screen, incl. Houston shows - local promoter surface | CONTEXT-ONLY
+- Dfpb6_WCrKq | @livenationdfw | Fall Out Boy, Twilight Of The Punks Stadium Tour, Globe Life Field, July 13, 2027 (as posted) | 
+- DfpbsfjAAYN | @espn | Podziemski reaction clip (frame black) | CONTEXT-ONLY
+- Dfpj4HJhF-- | @nasaadmin | NASA Moon Base recruiting reel - "if you've ever thought about working on another world" (frame black on post page; caption is the payload) | CONTEXT-ONLY
+- DfpjErpIgHu | @justinmendez.ai | Qwen Code update, Nov 11 - primary source checked this run: QwenLM/qwen-code (Apache-2.0, TypeScript), Alibaba's terminal coding agent forked from Google's Gemini CLI; v1 | 
+- DfpjSBNqUu_ | @annelisenielsen | Eyewitness reel, Logan Circle shooting, Washington DC (edited update) | LEARN-ONLY
+- DfpjhCZzKiy | @polymarket (+ @polymarketmoney) | Old Huang "amazing women" clip recirculated post-resignation | CONTEXT-ONLY
+- DfpmaZmhIUU | @dc_draino | US Army Specialist admonished a group with the Secretary of War at the Tomb of the Unknown Soldier (as posted) | 
+- DfpqnCPCvYl | @wethehobby | Every NFL rookie since 2023 has worn a PREM1ERE patch (as posted) - card/memorabilia lane colour | 
+- DfptgSbiKfF | @foxnews | Soldier scolded a group laughing at Arlington National Cemetery (as posted) - cf. @dc_draino item below, same event class | 
+- DfpwG8EN5-D | @secrethouston | Christmas Village, Huntsville TX - second season opens Nov 12; GA $34.99 adults / $24.99 kids, $10 parking pass in advance, private carriage rides for 4 (all as posted) - | CONTEXT-ONLY
+- DfpxV41lnDe | @kelseypoulter | How many carbs per hour athletes need during a game - sports-nutrition explainer, figures not in preview | 
+- DfpxmLzElBh | @nfloncbs | Jonathan Taylor on not being moved at the trade deadline (frame black; caption is the payload) | CONTEXT-ONLY
+- Dfpy33GtUYN | @gammanyc | "OUTLOOK IS DOWN!" - VERIFIED this run: Nov 12 Microsoft 365 outage, Outlook/Teams/SharePoint/Copilot/Defender XDR; ~130,000 Downdetector Outlook reports at the ~1 PM ET  | LEARN-ONLY
+- DfpySkysOKp | @valleytechsolutions | Covert Instruments Breakout Card / Ambush pick handles by 44DELTA - lock-sport hardware; Family Shield recognition only | 
+- DfpyavblSat | @brigitteortizofficial (+ 3 others) | 8-slide studio photoshoot carousel | CONTEXT-ONLY
+- Dfpz8AuAnLS | @espn | Foul ball arrives at the exact moment of the swing | CONTEXT-ONLY
+- DfqArVdAnFj | @nbaonespn | Yaxel Lendeborg isolations vs Kevin Durant (Joe Viray breakdown) | LEARN-ONLY
+- DfqCeN2TQNb | @drivelinebaseball | Bat-path constraints: pitch type, pitch location, ball-flight targets | LEARN-ONLY
+- DfqD1wChbah | @ariacodez | Higgsfield MCP 3-day free trial via Claude Fable 5.2 + Seedance (faceless-page prompts, "PS2" gate) | TEST
+- DfqG9ZtTUCo | @polymarket | Jensen Huang's pre-resignation "I can be fired" interview clip; successor market at 41% Ian Buck (as posted) | LEARN-ONLY
+- DfqHWf5TrKm | @tmzsports | Amazon driver lost his job after attempting a dirt-bike jump outside Sean Strickland's home (as posted) | CONTEXT-ONLY
+- DfqI8SWhDp3 | @nflonfox | Vikings moment, "can't script it better" (frame black) | CONTEXT-ONLY
+- DfqID7kiUWK | @gracieelizabeth.co | Video, no caption visible in preview - payload unknown | 
+- DfqMVMegcMU | @specialreport | Microsoft outage, "nearly 130,000 users," Outlook/Teams/Copilot - second telling; event VERIFIED (see @gammanyc above) | 
+- DfqMiLPpbiq | @loebsleads | "Weather could be a factor for Thursday Night Football" - GSE-relevant on its face (venue/weather layer); no data in preview | 
+- DfqMibJN9RN | @brgridiron (+ @bleacherreport) | Skattebo's Giants Iron Man mask | CONTEXT-ONLY
+- DfqPwdhho-S | @nflonfox | Skattebo Iron Man arrival at MetLife (via SNY) - second Skattebo post in this feed, see PM-08 | CONTEXT-ONLY
+- accnetwork-andrew-luck-stops-mid-interview-to-watch-a-recovery-td | @accnetwork | Andrew Luck stops mid-interview to watch a recovery TD | CONTEXT-ONLY
+- ad-dropbox-let-ai-work-with-the-dropbox-content-you-already-have-teams-spend-67- | @dropbox | "Let AI work with the Dropbox content you already have. Teams spend 67% less time." The 67% figure is an advertiser claim, UNVERIFIED. Garrett's corpus lives in Drive/Doc | 
+- ad-googlecloud-automate-daily-tasks-by-teaching-gemini-to-use-your-own-md-files- | @googlecloud | "Automate daily tasks by teaching Gemini to use your own .md files and reusable skills." Verified this run against Google's own sources: Gemini Skills are real - reusable | LEARN-ONLY
+- ad-motorolaus-razr-2026-with-google-gemini-hardware-ad-gemini-on-phone-is-distri | @motorolaus | razr 2026 "with Google Gemini." Hardware ad; Gemini-on-phone is distribution colour for the same Skills ecosystem, nothing actionable. | 
+- ad-pandadochq-100-contract-fields-extracted-automatically-ai-document-contract-e | @pandadochq | "100+ contract fields extracted automatically." AI document/contract extraction; borderline relevant (Kit/client paperwork). No price or deadline shown. Not pursued - Pan | 
+
+#### 2026-11-13 (164 records)
+
+- DfPwPY4BJNr | @estrella530 | "Wonder Years" midlife humour reel (Nov 2) | CONTEXT-ONLY
+- DfizftWvyNU | @ouradaptedlives | DUPLICATE - inventoried 2026-11-12 PM (Princess Bride with the kids). New preview detail today: on-screen carries a BackWhen TV promo ("100 dedicated 90s channels… 100% f | 
+- DflbRiWG_korzqOhQQk4SmYdOY5riq8nQLbj8s0 | @shelbymelvin | Anniversary carousel, 8 slides (slides 2-4 not captured) | CONTEXT-ONLY
+- DflvqgIhTHt | @zachmcclintic | Single-photo bedtime meme, Shelton WA | CONTEXT-ONLY
+- DfmpW1kgGi3 | @architectanddesign (+ @woha_architects) | Vanke Yun City, Shenzhen | LEARN-ONLY
+- Dfp2XXnBkw3 | @cbsphiladelphia | Tornado CONFIRMED between Newark and Wilmington, DE, per the caption's NWS attribution (as posted) | 
+- Dfp5pFuxHKm | @studytme_ | "First day in US": streamer swatted while live (as posted) | CONTEXT-ONLY
+- Dfp70e9hjLW | @deanothebarber_ | Faith reel, "forgive me, Lord, for taking this life for granted" | 
+- Dfp8NZWtTwx | @swoleigh | "Just too locked in": gym humour over a GTA scale meme | CONTEXT-ONLY
+- DfpZ4w4lCgN | @firstpost | Video of Nvidia executive Kimberly Powell after the NYT's Nov 11 reporting - Huang cluster, core verified 2026-11-12 PM | 
+- Dfpar3My_Gn | @hindflux | Guangzhou transparent-tents livestreaming footage claim (as posted, UNVERIFIED) | 
+- DfpnleaphTt | @lifegoalinvestments | "NVIDIA STOCK… getting cut in half!?" - figure conflicts with yesterday's verified reporting (about −5.5% in the late Reuters telling on Nov 12); UNVERIFIED, Huang cluste | CONTEXT-ONLY
+- Dfq0fZ4umwI | @kprc2 | Katy Poker raid: 4 in custody, Harris County DA leading | LEARN-ONLY
+- Dfq2p2jBe5S | @latincity | Haiti reclaims its national stadium after 2+ years under gang control (as posted) | 
+- Dfq49bZFAsz | @nfloncbs | "Jayden Daniels has gone 4-0-1 vs. the Giants" | CONTEXT-ONLY
+- Dfq4OBbOQr1 | @bleacherreport | Skattebo on the pretzel-wrapped glizzy he ate before TNF | 
+- Dfq8l_gOgaR | @theshotclock | "Giants fans are gonna lose sleep," TNF-history framing, W 17 / Giants 21 bug | 
+- DfqBXsCgQtQ | @kyla.doddsss | Video, no caption visible in the feed preview - payload unknown | 
+- DfqBrkgBfM7 | @gamingzar | Gaming in 2013 vs 2026; "GTA 6 launching on November 19" (as posted) | LEARN-ONLY
+- DfqC4yHCb7n | @6abcactionnews | Tacony-Palmyra Bridge closed, ship strike, Rep. Neilson statement - second telling of AM-08, VERIFIED there with the evening reopening | LEARN-ONLY
+- DfqIY_Go2Tu | @dylanpage.ning | "What do you guys think about this?" - payload not in preview | 
+- DfqJjs9k7oU | @abc7chicago | Microsoft mailbox-fix update: deployments paused, traffic moved, servers restarted (quoted Microsoft statement in caption) - outage cluster, core verified under AM-16 | LEARN-ONLY
+- DfqKKb3gFaW | @mauu.otero | Vuori Los Cabos opening, "#publicidad" in the caption | CONTEXT-ONLY
+- DfqQ1AOmcBp | @californiapost | Chris Bosh's $11M mansion "linked" to the Palisades Fire arson case via a firework allegation, defence seeking testimony (caption allegation, UNVERIFIED) | CONTEXT-ONLY
+- DfqVq_uuUNX | @abcworldnewstonight | Global Outlook outage: Outlook / Teams / Xbox Live - outage cluster, core verified under AM-16 | 
+- DfqZU_zR5vZ | @milb | Pete Crow-Armstrong slide, "congrats to PCA on winning NL MVP" | LEARN-ONLY
+- DfqZsdzCHqD | @foxweather | Dangerous sneaker waves on the Oregon coast (as posted) | 
+- DfqbA9bhHYi | @mlb | "The work speaks. NL MVP." PCA - award VERIFIED under AM-07 | 
+- DfqgilykdNC | @news12nj | Cargo ship strikes the Delaware River bridge (Tacony-Palmyra) | LEARN-ONLY
+- Dfqn6wvPpSq | @fuckjerry | Camel chaos comedy clip | 
+- DfqnWc-t6k_ | @realapp | Best Sports Streamer award presented by Real | 
+- DfqnwuCBFGl | @pragmaticcoder.ai | The Microsoft outage, explained: 74 countries, health-check suspect | LEARN-ONLY
+- Dfqo504ivA0 | @mothershipsg | Flowers outside Nvidia HQ; Huang caption adds an alleged third affair | CONTEXT-ONLY
+- Dfqr5jfz_Or | @houseofhighlights | LaMelo vs Flagg highlight | CONTEXT-ONLY
+- DfqrMAHT5Rp | @houseofhighlights | Flagg dunk over LaMelo, "business decision" clip | CONTEXT-ONLY
+- DfqrqKfxRoC | @darustrong | "Want HIP POWER???" fitness reel | 
+- DfqryH1Jmx9 | @nflonprime | TNF on Prime throwback clip | 
+- DfqsID-JWWA | @deanwithrs | "Best vertical live streamer of the year" at the Streamer Awards (as posted) | CONTEXT-ONLY
+- DfqsIQchWGv | @astros | "44's in good company": Yordan Alvarez with Bagwell signage | LEARN-ONLY
+- Dfqsu1otf2S | @shawnthefoodsheep | Belly of the Beast (Spring, TX) named Houston's #1 restaurant of 2026 on the Houston Chronicle Top 100, per the caption (as posted; final caption token cut off in the pan | CONTEXT-ONLY
+- Dfqt83Qzn3H | @houseofhighlights | JasonTheWeen stood up early at the Streamer Awards | CONTEXT-ONLY
+- DfquDhmt8V6 | @mlb | Ohtani "MVP finalist season" and another Decoy appearance | CONTEXT-ONLY
+- DfqujWmiQYx | @adamschefter | Jameis Winston clip, Packers on 4th & 1 (W 17, Giants 21) | CONTEXT-ONLY
+- DfqvzqHtxKC | @patmcafeeshow | "Stefon Diggs for the lead" | CONTEXT-ONLY
+- DfqwML5siK- | @ocurrgentdogs | Dog "Guinea" with a posted euthanasia deadline of 11/17 (as posted; shelter/rescue details not in preview) | 
+- DfqxtFoNBIW | @mlb | PCA "thought he had it" clip - MVP cluster, award VERIFIED under AM-07 | 
+- DfqzOwjOQEu | @nfloncbs | "Tough last few minutes for the Giants," Dart close-up, W 17 / Giants 21 bug | CONTEXT-ONLY
+- Dfr0OIREdMX | @6abcactionnews | Water main break buckles roadway in Philadelphia's Mayfair section (as posted) | 
+- Dfr1CzOIOWm | @nugget | Kick "giving away $1 MILLION worth of GTA VI copies" carousel, 5 slides (as posted, UNVERIFIED) | 
+- Dfr5jkDBChZ | @mothershipsg | Singapore soccer, "majulah singapura" | 
+- Dfr6ykXPQsp | @pitchingninja | "Best Home Run Trot on a Flyout" | 
+- Dfr75U4OJE0 | @bleacherreport | Philly chanting Tacko Fall's name before his home debut | 
+- DfrAdHqHJbh9maKS4WhvCn7Mti3FVjNBuQBV5E0 | @luismtz31119 | Slowpitch grand slam, Buena Vista Sports Complex (Garrett's sport) | CONTEXT-ONLY
+- DfrKGoqKme9 | @bobmenery | Heckler taken to a club, Kick-stream content | CONTEXT-ONLY
+- Dfro7yYFCbI | @nypost | NYC storm system, over 1.6 inches of rain Thursday (as posted) | 
+- DfrsFwcDdCJ | @mothershipsg | Emagination Youth Challenge mascot-design contest, cash prizes, "#ad @meti.sg" disclosed in caption only (no feed partnership label) | CONTEXT-ONLY
+- DfrsNLLEtnd | @kprc2 | Houston angle on the Microsoft 365 outage: Outlook / Teams / SharePoint, recovery ongoing - outage cluster | LEARN-ONLY
+- Dfrsr1axJx0 | @estrella530 | Outlook-outage satire weather reel ("have you tried Claude?") | LEARN-ONLY
+- DfruZ4jDt1U | @nypost | 17-year-old boy with autism found alive after six days lost in eastern Australian bushland (as posted) | 
+- DfrubNmvvai | @adamschefter | Daniels "still never has lost a game to the Giants" - second telling of AM-12's stat, internally consistent, still as-posted | CONTEXT-ONLY
+- DfrwCwotXPM | @theseanmobley | "Audit your environment" motivational reel | 
+- Dfry-0CtktF | @menacegridironhq | Tomlin joking about the 2019 Garrett-Rudolph helmet incident on a podcast (as posted) | CONTEXT-ONLY
+- Dfry-EAlat8 | @news12nj | NJ storm watch: first flakes of the season, hail in Cream Ridge / Toms River (as posted) | CONTEXT-ONLY
+- Dfry5ZChKgl | @amberbornhorst (+ @ranchraisedmama + 4) | "Fully Booked Vault" UGC course sale, $195, ends Nov 15 | LEARN-ONLY
+- DfryYWRTu8c | @houseofhighlights | Speed wins streamer of the year, accepts in Indonesian | CONTEXT-ONLY
+- ad-atlassian-jira-for-slack-that-understands-the-full-conversation-then-hands-it | @atlassian | Jira for Slack that "understands the full conversation, then hands it to an agent to start." Agent-handoff pattern from a known vendor; no price/deadline shown. Pattern o | 
+- ad-bmwusa-0-9-apr-2027-bmw-x7-xdrive40i-through-november-30-advertiser-terms-as- | @bmwusa | 0.9% APR, 2027 BMW X7 xDrive40i, through November 30 (advertiser terms as shown). | 
+- ad-meetgranola-granola-ai-notepad-for-back-to-back-meeting-days-garrett-already- | @meetgranola | Granola AI notepad for back-to-back meeting days. Garrett already has Granola connected in his stack; the ad adds nothing new. | 
+- ad-pandadochq-same-100-contract-fields-extracted-automatically-ad-as-2026-11-12- | @pandadochq | Same "100+ contract fields extracted automatically" ad as 2026-11-12 PM. Nothing new. | 
+- ad-runwayapp-ad-text-runway-mcp-is-now-in-grok-bot-bring-generation-into-the-cha | @runwayapp | Ad text: Runway MCP is now in Grok Bot, bring generation into the chat. Verification (launch coverage Oct 19-21, checked this run): the Runway plugin installs inside Grok | LEARN-ONLY
+- ad-snowflake-inc-snowflake-aws-accenture-session-on-deploying-governed-ai-agents | @_snowflake_inc | Snowflake + AWS + Accenture session on deploying governed AI agents at scale, Dec 3 (as shown in the ad). Date recorded; no registration made. | 
+- ad-wisprflow-wispr-flow-voice-prompting-in-2025-you-typed-every-prompt-known-dic | @wisprflow | Wispr Flow voice-prompting ("in 2025 you typed every prompt"). Known dictation product class; no price shown. | 
+- ad-youtubetv-nfl-sunday-ticket-48-for-new-users-ends-11-30-same-as-yesterday | @youtubetv | NFL Sunday Ticket $48 for new users, ends 11/30 (same as yesterday). | 
+- ad-zapier-zapier-automation-of-lead-team-email-updates-known-vendor-his-automati | @zapier | Zapier automation of lead/team/email updates. Known vendor; his automation backbone decision (n8n) is already settled in this lane's history. | 
+- De1iMu0taFs | @wdf_ai | "Claude Code loses 60% of its context in 10 minutes, then forgets what it was doing after a compact" - a specific, testable context-loss claim, preview only, UNVERIFIED;  | 
+- DfEPJkzvA8H | @fondpeacecrazy | Anime.js: MIT JavaScript animation engine, 74,008 stars as posted (VERIFIED) | ADOPT
+- DfgDBtxuVbY | @olliethebody | Leg press, "don't go to the gym with less than 8 hours of sleep" | CONTEXT-ONLY
+- Dfj82itiZgK | @kellybessel | "bless the soft hearts out there" (repost, #hopecore) | CONTEXT-ONLY
+- DflMGmnRq4L | @targetfanatic | Paid partnership / #ad - adult party games' new Target section (next to books/collectibles); sponsored, counted as organic with note | CONTEXT-ONLY
+- DfmOqXegWiz | @gittrend.io | BenchUp - free, open-source 3D woodworking/furniture app, Rust, MIT, browser + desktop (Windows x64 / macOS Apple Silicon / Linux x64), automated joinery (mortise-and-ten | TEST
+- Dfmd7SbjzJl | @githubsignals | BitDecoding FP4: native FP4 KV-cache decoding, ~2.4-3.0× serving throughput (VERIFIED, hardware-gated) | LEARN-ONLY
+- DfnHHIQBzwP | @human.kindness.movement | Helped a woman living in her car at a gas station (tank, food for her dog, fundraiser up) - as posted | CONTEXT-ONLY
+- DfogdnDJ7Kl | @itssozer | Veterans fundraiser, on-screen "We've raised you 1.77 MILLION DOLLARS" (as posted) | 
+- DfpA4D-kpPO | @theverticalmovie | Zack Snyder's Superman / Henry Cavill take | 
+- Dfph2IYqGZB | @ariacodez | "He tried to scam me. He wasn't as hidden as he thought." - OSINT-flavoured creator claim, preview only | 
+- DfpsM6kurgR | @scm_ink | "You should charge more" client story (tattoo) - pricing specimen, preview only | 
+- Dfq-Tk2MT7f | @nfl | "Wasn't falling for that one" (dog emoji) | 
+- Dfqe2nPBSe2 | @beheard.mvmt | BeSeen Machine: virtual-volunteer vending/kiosk connecting volunteers worldwide to unhoused neighbours after hours; "volunteer" comment gate not engaged. A real service-d | LEARN-ONLY
+- DfqeD9pRIHP | @afra.spamming | Outlook-down-after-half-workday humour - Nov 12 outage cluster echo | 
+- DfqnklkCEC1 | @bear | Secret LA show, text-first access (+1 404 number in the caption) | CONTEXT-ONLY
+- DfqnkoVDt-O | @kelseypoulter | "The best athletes are willing to do the boring work" | 
+- Dfqtzh4um0n | @nfloncbs | DUPLICATE - inventoried 2026-11-13 AM; on-screen "HIGH IQ PLAY BY LUKE MCCAFFREY" recovered today | 
+- DfqurJWCO8b | @bestcelebrations | Jameis singing "Who Let the Dogs Out" (Giants) | 
+- Dfqv9w4Oube | @cbseveningnews | Drunk raccoon in a Virginia liquor store helped raise more than $25… (truncated; presumably $25K, not completed here) | 
+- DfqyM0IIKtA | @betootaadvocate | Satire: "Nvidia and its shareholders are set for a big boost next week" - satire outlet, not a market claim | 
+- Dfr53MERLGY | @morenicksaraev | Free Claude Code: Claude Code's harness on 49-61 free providers (VERIFIED repo; the headline is the trap) | TEST
+- Dfr8zqnM6bB | @tntsportsfootball (+ @bleacherreport) | Pochettino in tears, "leaving for Man Utd" (truncated, as posted) | CONTEXT-ONLY
+- Dfr9Sp-Rtx- | @alexxsharpx | Alt fashion / checkered Vans | CONTEXT-ONLY
+- DfrAKe9iffa | @nfl | "you never know" | CONTEXT-ONLY
+- DfrkNIMRBNJ | @simplifyinai | Argon (Gemini 4 Argon) - basketball game footage analysis claim | LEARN-ONLY, WATCH
+- DfrqVxdACAR | @moneywjohn | Parlay/tailgate, "only stick to ML w tailgate now" | 
+- Dfrus31laes | @bbclondon | British Airways plane appeared to strike its tail twice on landing (as posted) | 
+- Dfs-XsworjB | @elevationworship | Worship reel, partially loaded frame | CONTEXT-ONLY
+- Dfs0S2fxTfX | @robkrieger | American Heritage capsized after tanker crash while docked - cluster, verified under PM-12 | 
+- Dfs0nwCB0UZ | @espn | College football teams affected by the FAA ground stop (Pete Thamel) - cluster, verified under PM-20 | LEARN-ONLY
+- Dfs1FR2GTE- | @gittrend.io | T3 Code: free, MIT control surface for coding agents, driven from your phone (VERIFIED) | TEST
+- Dfs2hBYul1p | @sabrinawilson_news_personality | FAA ground halts flights around the US - cluster | 
+- Dfs3mcvxFkH | @drivelinebaseball | "Availability is the first development metric. A pitcher who isn't on the mound can't get better." - a real player-health framing, usable as a health-layer aphorism, no d | 
+- Dfs4ikcJwjT | @hikersledge | Arizona travel reel (keyword-block caption) | CONTEXT-ONLY
+- Dfs5iSvAHxA | @nbaonespn | "LaMelo is a true leader" | CONTEXT-ONLY
+- Dfs6W-pThD6 | @houseofhighlights | "Pirate Speedy" One Piece × Fortnite skin | CONTEXT-ONLY
+- Dfs9_x9gAl6 | @arizonasfamily | ASU charter buses leaving the airport amid the ground stop; game vs UCF Saturday in Orlando - travel-disruption specimen under PM-20 | LEARN-ONLY
+- Dfs9q7rpym_ | @us_stormwatch | "Up to 4,400 cancellations… worst day since 9/11" - cluster; cancellation total sits at the top of PM-20's verified range and moved by the hour | 
+- DfsD5_QhPQ7 | @gamingzar | GTA VI in-game TV series "Macca & Friends" teaser (as posted) | 
+- DfsEWIsCf9t | @nfloncbs | "Skatt vs. the pretzel dog" | CONTEXT-ONLY
+- DfsHtibqmAo | @__shmani_ (+ @pocketpartylive) | "Pocket Party" live in Houston | CONTEXT-ONLY
+- DfsIB5yAFzp | @livenationhouston | "Some dates you can't escape" (Houston) | 
+- DfsLQozB22t | @jamesstrattontv (+ @wisn12news) | ATM jackpotting: $230K Greenfield + $110K Glendale, FBI 700 incidents / $20M in 2025 (as reported) | LEARN-ONLY
+- DfsMFqXvBiG | @mattbevantt | Will Ramos / Lorna Shore / Bullet For My Valentine collab | 
+- DfsNdzITJd- | @knowgood | "When they know the words" - the artist behind PM-01's song, in-feed pairing | 
+- DfsObckhxVu | @bviral | "Ouch! #BVIRAL" | 
+- DfsOd9hBXGR | @findingmastery | Robert Greene: comfort/inconvenience thesis, caption paraphrases the speech | CONTEXT-ONLY
+- DfsRC8bPV7B | @brgridiron | "Hokit was playing against future first-rounders" | 
+- DfsRzmiHQam | @secrethouston | Polar Express returning to Galveston for the holidays (link in bio) | 
+- DfsVFgjsFOC | @valleytechsolutions | Lab5 ESP32-C5 dev board for Flipper Zero (#flipperzero #esp32) - hardware specimen, preview only; Family Shield read-only note: a dev-board listing, no use instructions i | 
+- DfsWzP0z1U7 | @houseofhighlights | LaMelo "you don't think I pay attention!" - spoken line recovered via on-screen quote | CONTEXT-ONLY
+- DfsXHMoDjiK | @brutamerica | Detroit surveillance video, residents boarded… (caption truncated in preview) | 
+- DfsZfVGJLer | @fox8nola | "LATEST NEWS" (caption truncated in feed) | 
+- DfsZo9psVL9 | @grace.mitscherlich | New Friday the 13th drop on Friday the 13th (horror) | CONTEXT-ONLY
+- DfsZutfhWm7 | @libfestival (+ @thedolab) | Lightning in a Bottle, May 26-30, 2027 | CONTEXT-ONLY
+- Dfs_CXNvXLP | @trainermikeyy | Costco Protein Shake | 
+- Dfsdt7oxMID | @scotpilieweather | American Heritage overturned, Mississippi River - cluster, verified under PM-12 | 
+- DfseFGfBrV1 | @fox8nola | River cruiser, ~150 passengers, taking on water near Port of New Orleans - early telling; outcome VERIFIED under PM-12 (32 hospitalized, none critical, all accounted for) | LEARN-ONLY
+- DfsiSAgnPk6 | @abc13houston | Rescue operations, tanker vs docked riverboat - cluster, verified under PM-12 | 
+- DfsicAAJhxq | @nflfilms | Commanders comeback, Luke McCaffrey; one spoken line partially recovered via on-screen caption ("But because he's standing out of bounds,") | CONTEXT-ONLY
+- DfsjR48kavO | @nbcnews | Tanker strikes the docked riverboat American Heritage, Mississippi River (VERIFIED) | LEARN-ONLY
+- DfsjbE-SYNl | @nfl | Fernando Mendoza moment; SEA vs LV Sunday 4:05 PM ET | CONTEXT-ONLY
+- Dfsl4rLvDcc | @jamesstrattontv | FAA ground stop, communications issue, all ARTCCs - cluster, verified under PM-20 | 
+- DfsmFwEyrUe | @aaronparnas | "Third nationwide ground stop in American history" - ordinal conflicts with PM-20's "second"; recorded as disputed under PM-20 | CONTEXT-ONLY
+- DfsoBNpOY_R | @theauxtalk | FAA ground stop, ~4 PM ET Nov 13, all 22 ARTCCs, Sec. Duffy confirmed - matches PM-20 verification | LEARN-ONLY
+- Dfsu3UURHs1 | @cnn | "All flights in the United States are grounded until further notice" - cluster, verified under PM-20 with the staged-release update the headline predates | 
+- DfsulvghT0K | @welcome.jpeg | FAA nationwide ground stop, "2nd time ever since 9/11" (VERIFIED event; ordinal disputed across tellings) | LEARN-ONLY
+- DfswMREFcK_ | @brigitteortizofficial | "Best behavior" swimwear carousel, 5 slides | CONTEXT-ONLY
+- DfswtDRBGqU | @dodgersnation | Ohtani watches Hyeseong Kim homer, WBC Japan vs Korea | CONTEXT-ONLY
+- DfszN9ny3F4 | @brwalkoff | "Where should Tarik Skubal sign?" | CONTEXT-ONLY
+- DfszQKRPMTP | @mollyyyhammons | Hoobastank "The Reason" mid-flight | CONTEXT-ONLY
+- ad-aikidosecurity-continuous-pentesting-beyond-time-boxed-tests-techwolf-social- | @aikidosecurity | Continuous pentesting beyond time-boxed tests (TechWolf social proof). Family Shield / security-tooling class, no price shown. | 
+- ad-amazonluna-nba-the-run-no-downloads-games-included-with-amazon-prime-as-shown | @amazonluna | NBA The Run, no downloads, games included with Amazon Prime (as shown). | 
+- ad-coderabbitai-ai-powered-code-reviews-known-product-class-for-the-fleet-s-pr-f | @coderabbitai | AI-powered code reviews. Known product class for the fleet's PR flow (his merge gate is now agents-agree + CI green); no price shown, no evaluation implied. | 
+- ad-elevenlabs-elevenagents-handling-call-surges-network-goes-down-5-000-calls-hi | @elevenlabs | ElevenAgents handling call surges ("Network goes down. 5,000 calls hit in an hour."). Voice-agent product; relevant class to content/voice work, no price shown. | 
+- ad-googlecloud-gemini-across-microsoft-365-jira-and-other-existing-tools-garrett | @googlecloud | Gemini across Microsoft 365, Jira, and other existing tools. Garrett is on Google AI Ultra; the ad adds no new fact. | 
+- ad-hyundaiusa-0-apr-0-payments-for-90-days-up-to-60-months-well-qualified-buyers | @hyundaiusa | 0% APR + 0 payments for 90 days, up to 60 months, well-qualified buyers, valid 11/3/2026-11/30/2026 (as shown). | 
+- ad-mintmobile-50-off-all-unlimited-plans-45-upfront-minimum-truncated-in-feed | @mintmobile | 50% off all unlimited plans, $45 upfront minimum (truncated in feed). | 
+- ad-nous-research-ad-text-as-shown-no-price-date-directly-on-doctrine-for-garrett | @nous_research | Ad text as shown; no price/date. Directly on-doctrine for Garrett's ON-DEMAND, NOT ALWAYS-ON deployment preference (2026-11-07): per-agent hardened containers billed only | LEARN-ONLY
+- ad-openai-endava-engineers-handing-tasks-to-agents-and-focusing-on-supervision-a | @openai | Endava engineers handing tasks to agents and focusing on supervision. Agent-adoption social proof, pattern only. | 
+- ad-samsclub-tomball-club-opens-nov-19-plus-members-now-get-walmart-included-at-n | @samsclub | Tomball club opens Nov. 19; Plus Members now get Walmart+ included at no extra cost (as shown). Houston-area, noted. | 
+- aikidosecurity | @AD |  | 
+- coderabbitai | @AD |  | 
+- googlecloud | @AD |  | 
+- nous_research | @AD |  | 
+- rockstargames | @AD |  | 
+- usmarinecorps | @AD |  | 
+- visiblemobile | @AD |  | 
+- wayfairprofessional | @AD |  | 
+
+#### 2026-11-14 (85 records)
+
+- DfuOP41mT-D | @simplifyinai | Graphify + Obsidian + Claude Code: docs → knowledge graph → vault | TEST
+- DfuL2cwkndW | @abcnews | Starship Flight 15: booster catch aborted, Ship 42 to orbit | LEARN-ONLY
+- DfsSEpMzqlD | @bleacherreport | FIA bans reporter Jonathan McEvoy for the final three F1 races | CONTEXT-ONLY
+- DftW6msjr36 | @abc7chicago | Peoria bomb threat investigation, evacuation within a mile | CONTEXT-ONLY
+- Dftn0JXpMp1 | @espncfb | Colorado 42, No. 14 Houston 32: Deion's biggest win | CONTEXT-ONLY
+- DfsA4bYgJ2R | @americanblackfilmfestival | ABFF Pop Up Tour closes in Houston | CONTEXT-ONLY
+- DftRajRyRzV | @wyatthwkns | "Hey look over here" | CONTEXT-ONLY
+- DftsSjChuX1 | @this_is_yatta | Gryffin at Red Rocks | CONTEXT-ONLY
+- DftirOyzirD | @houseofhighlights | SGA's shot rims out at the buzzer, Clippers 113, Thunder 112 | CONTEXT-ONLY
+- DfsvRZNlGNV | @abcnews | Cancelled by the ground stop? Your credit card's trip interruption insurance may help | LEARN-ONLY
+- DftmkzWAM1P | @straits_times | Hoobastank + Simple Plan play a Southwest flight mid-ground-stop | CONTEXT-ONLY
+- DftjWM6M4z7 | @valleytechsolutions | Adafruit Ultimate GPS on ESP32/Arduino | LEARN-ONLY
+- DftS0ATEe33 | @nbcla | Super Heavy booster explodes over the Gulf after automatic abort | CONTEXT-ONLY
+- DftVBX4TUIU | @houseofhighlights | "FROM BROKEN PLAY TO DAGGER" | CONTEXT-ONLY
+- DfsEZGTgNd_ | @shootwithali | Leopard-print OOTD, "alt girly" | CONTEXT-ONLY
+- Dfs9FJ9AATV | @nyc_by_tk | A huge crowd outside Loew's Jersey Theatre, Jersey City | CONTEXT-ONLY
+- DfsWGISDE1J | @nfloncbs | "Coach in the background" | CONTEXT-ONLY
+- DftbVtbvhyE | @bilawal.ai | "God's Eye View": a 34-second ADS-B reconstruction of the ground stop | LEARN-ONLY
+- DfsbSg4Tdhl | @omgitsjessss | Rave-girl money joke | CONTEXT-ONLY
+- Dfsw5HkuD99 | @lifeofsondramay | "What is this???" over a night drive - it's Starship 42 | CONTEXT-ONLY
+- DfuW_ZkjmqF | @gittrend.io | claude-trading-skills - free Claude skill pack for investors (VERIFIED repo) | TEST
+- DfsjLu0j7-5 | @theblazetv | Riverboat collision, stale telling | CONTEXT-ONLY
+- DftO4dwzutp | @houseofhighlights | "KNICKS DROP TO .500 ON SEASON AFTER LOSS TO PACERS WITHOUT HALIBURTON" | CONTEXT-ONLY
+- DfqWTlSnI-r | @yourhopecity_ya | Hope City young-adults night: 15,000 meals packed | CONTEXT-ONLY
+- DftBuvbqE47 | @townhallmedia | Ground-stop saturation: airports running out of places to park planes | LEARN-ONLY
+- Dfs-MqYqxT0 | @practicalcomms.us | Emergency-comms backup plan pitch (Family Shield specimen) | LEARN-ONLY
+- DfuXoh4zowX | @houseofhighlights | "So accurate 😂😭 (via 1yungpoppa)" | CONTEXT-ONLY
+- DftH7m2nKeh | @abcnews | Rachel Scott presses officials on full-operations timeline after the ground stop | CONTEXT-ONLY
+- DfkZyATFYsU | @brigitteortizofficial | "Lovey but dangerous" booking carousel | CONTEXT-ONLY
+- DfrzKnKFXQL | @abcnewslive | Cargo ship struck a toll bridge over the Delaware River | LEARN-ONLY
+- DftdDWmThba | @houseofhighlights | "Rough night for the rookie 😬" | CONTEXT-ONLY
+- DftPl3tgU61 | @beyondtheradar | "POSSIBLE UFO SIGHTING OVER MEXICO CITY" | CONTEXT-ONLY
+- DfpuOlThI6l | @rocketleague | Rocket League × One Piece limited-time event rewards | CONTEXT-ONLY
+- DfufR9FSFfg | @houstontexans | "Iron Sharpens Iron" episode promo (paid partnership with @houstonmethodist) | CONTEXT-ONLY
+- DfsITmIJfZg | @burrytracker | Burry/Nvidia-affairs carousel (6 slides, as presented; not re-verified) | LEARN-ONLY
+- DfqJgDIsH94 | @chuckperformance | Offseason training-environment post (Driveline collab) | CONTEXT-ONLY
+- DfdTUCoFezk | @brigitteortizofficial | Fashion Show at the 3rd Annual Future Fighters of America, Houston | CONTEXT-ONLY
+- DfsvxXoTGTz | @great_war3_alexander | Alex Jones: "CYBER OUTAGES… TELLTALE SIGNS OF A MAJOR ATTACK" (contradicted) | CONTEXT-ONLY
+- DfuelyABzca | @elevationchurch | Christmas-at-Elevation promo | CONTEXT-ONLY
+- DftWJy1iLdP | @bestcelebrations | Spurs/Warriors surprise-seasons post (caption figures as posted) | CONTEXT-ONLY
+- DfsyCRPxiW4 | @lanewboricua | UFO-video tradition joke | INVENTORIED
+- Dfqwn1as03y | @thelocktalk | "Commanders destroy the NY Giants and we win another one!" | INVENTORIED
+- Dfs8YsqNXW3 | @urmomsfav.mechanic | 91 freeway fully stopped, 13-car pileup as posted | INVENTORIED
+- DfurZsfM381 | @marc.kaz | The video-to-clips stack: WhisperX + PySceneDetect + Auto-Editor + Remotion + FFmpeg (all five repos named in the caption) | TEST
+- Dfvi8FBAo2V | @asherarwine | "Better in 90" challenge launch, 2027 talk | CONTEXT-ONLY
+- Dft9jEmgWBm | @githubsignals | Calibrain Harness: a forward-testing harness that scores a trading model honestly (VERIFIED at repo level; its own published results are negative) | TEST
+- DfutchuKzhY | @ariacodez | Audio8-TTS-Realistic: free voice cloning from a few seconds of audio (VERIFIED model; the danger framing is the poster's, the capability is real) | TEST
+- DfuO1bWBdeS | @texasfootball | "WAKE UP!! IT'S GAMEDAY!!" | CONTEXT-ONLY
+- DfvLft3hp25 | @lsumbb | Donovan Dent's step-back three gives LSU a 39-37 halftime lead over Gonzaga (VERIFIED) | CONTEXT-ONLY
+- Dfvfrqmpt97 | @bleacherreport | USC goes 1-for-5 in the red zone and loses at No. 9 Indiana, 27-13; a fan then makes the FG USC missed (VERIFIED result) | CONTEXT-ONLY
+- DfvUGisxnCD | @lsubasketball | "DONOVAN DENT GAME WINNER": LSU 81, No. 14 Gonzaga 80 (VERIFIED) | CONTEXT-ONLY
+- Dfu1i1bBVju | @yung.planet | Heretic Parfum evening, gothic dresses | CONTEXT-ONLY
+- DfvOeOokpHq | @cbsnews | "For the first time ever, SpaceX recovered Starship by catching it at the launch tower" (VERIFIED, with a wording correction) | LEARN-ONLY
+- DfvWzE3B9h4 | @brfootball | Julian Hall scores again: 4 goals in 5 USMNT caps, USA 6-0 Haiti (VERIFIED) | CONTEXT-ONLY
+- DftIqbpAm7V | @vypehouston | "MOST INSANE PLAY - to end the Half!!!!" (frame never loaded) | CONTEXT-ONLY
+- DfunNImvQ_0 | @br_cfb | Colorado 42, Houston 32: the H-E-B quote comes home (VERIFIED under AM-05) | CONTEXT-ONLY
+- DfuzQ6_id9N | @bviral | Coastal street flooding in a sunny Miami neighborhood | CONTEXT-ONLY
+- DfvkZFTOJcY | @texasfootball | "Our guy Jahdae" (Barron, at Tiger Stadium) | CONTEXT-ONLY
+- DftB0rAuRBz | @bleacherreport | DeAndre Jordan "still got it in year 19," Pelicans-Grizzlies | CONTEXT-ONLY
+- DfuPMGpCqoS | @foxweather | "FLIGHTMARE": the ground stop as a Flightradar24 map (event VERIFIED under AM-18) | CONTEXT-ONLY
+- DftAUjEiL6c | @sid.and.listen | "overshare hangover incoming" | CONTEXT-ONLY
+- DftP7mvue-Z | @espnbet | Jaquez beats the buzzer for a "brutal bad beat": Orlando were 9.5-point favorites | CONTEXT-ONLY
+- DfvgF5eGJxT | @ianjenkins_hitting | Bat weight beats bat length: a barrel-control argument, full script in the caption | LEARN-ONLY
+- Dfs-1bQu25q | @erikharding | Health-pitch funnel reel (raw tuna steaks frame) | CONTEXT-ONLY
+- DfvbZhCPvmv | @cbsnews | Second CBS telling of the Ship 42 catch (frame never loaded) | CONTEXT-ONLY
+- Dfvh0GXKq9h | @lasthumannode | Claude Code overnight lead-generation build (the inventoried find of the run) | TEST
+- DfvjocFh-nO | @texasfootball | "MANNING ON THE MOVE" - Texas at LSU in progress | CONTEXT-ONLY
+- Dfta_PsO3Le | @bleacherreport | "PODZ VS. THE WHOLE SPURS TEAM" | CONTEXT-ONLY
+- Dfuer9iFMnl | @gbnews | CCTV of a man dropping and shattering a golden Jesus statue | CONTEXT-ONLY
+- DfvjQ37x9oZ | @elevationworship | Worship crowd aerial, phone lights | CONTEXT-ONLY
+- DfvSykNA92i | @dallaschisme | Bedford FD rescued a man from an overhead highway exit sign | CONTEXT-ONLY
+- DftKl-VzYM9 | @houseofhighlights | "Josh Hart after Brunson took him out" | CONTEXT-ONLY
+- DfvPrWnyTwz | @cbseveningnews | Atmospheric river fuelling West Coast storms | CONTEXT-ONLY
+- Dficwp3Odp1 | @openmyeyestoblue | USPS official cryptid stamps in 2027 | CONTEXT-ONLY
+- Dfvi_tAR1jo | @texaslonghorns | Texas walking out of the Tiger Stadium tunnel | CONTEXT-ONLY
+- DfqRazHNhGI | @mister_optimal | Barbell-row form reel (frame never loaded) | CONTEXT-ONLY
+- Dft5X-GNkVQ | @stompsingapore | Return Right machine probed at its sensor boundary | LEARN-ONLY
+- DfulhdjTOo_ | @ufconparamount | UFC 334 heavyweight title promo (MSG) | CONTEXT-ONLY
+- DfvLXA-MVmG | @everydayastronaut | "FIRST EVER CATCH of a Starship from orbit!!!" | CONTEXT-ONLY
+- DfphRa5BDKb | @godnotthisgirlagain | Gym-effort humour ("horrendous faces") | CONTEXT-ONLY
+- DfvbIQ8IoHd | @edstetzer | CNN ground-stop coverage filmed in Miami airport | CONTEXT-ONLY
+- DftkUt0zT7n | @houseofhighlights | "Yaxel speaks after tough loss to Spurs (Via @knbr)" | INVENTORIED
+- DfsgsA3GaUo | @wfla | "SUPER SPEEDER ARREST: driver clocked at 156 mph" | INVENTORIED
+- Dfs5bLts0eO | @kcamp.5 | "Loaded up on canned chili" | INVENTORIED
+- DfvQconuvfg | @cfbonfox | "RAIOLA TO MOORE FOR A 59-YARD SCORE!" (paid partnership) | INVENTORIED
+
+#### 2026-11-15 (88 records)
+
+- DfwBa-OmQyb | @simplifyinai | These 7 repos turn you into a real-life Tony Stark (all seven names withheld; slides 1-3 read) | WATCH
+- DfxsyfZG7L4HQrPT4qxyDSkJgVidIM7vyrpyIw0 | @christt99 | Corrientes, Argentina travel carousel | CONTEXT-ONLY
+- Dfu77ujCS_2 | @dayofexploits | ChaosticTool by Chaos-Tic: a Kali security-assessment bundle (repo UNRESOLVED - 0 GitHub results) | CONTEXT-ONLY
+- DfxQwFdjLm2 | @quantscience_ | TradingAgents: the multi-agent LLM trading-firm framework (VERIFIED at repo level; the post's license label is wrong) | TEST
+- DfCb_WJBn0w | @jk_unreal | TryHackMe free rooms as a cybersecurity learning path (platform pointer) | LEARN-ONLY
+- Dfpx-MUH-8Zb4nFFTj1iXF-PdvDwSESz0Ic1po0 | @jilliankeeper | Toucan / frog / boa photo carousel, no caption | CONTEXT-ONLY
+- DekgM8QRWNu | @leonyxai | PS5 Overdrive: a jailbreak game-library project (partially resolved; handle with care) | CONTEXT-ONLY
+- DfxvLeGCYlp | @adamschefter | "The national championship play" (MIN vs GB frame; claim as posted) | CONTEXT-ONLY
+- Dfx9TVoTEMp | @houseofhighlights + @bleacherreport | Luka defensive-stop highlight (black frame) | CONTEXT-ONLY
+- DfwbUgZotw7 | @ageofcollapse | Pacific surf floods a Pacific Beach cafe; Super El Nino framing (claims as posted) | CONTEXT-ONLY
+- DfxlSUqsR-8 | @loandepotpark | Miguel Cabrera honoured in his final career game (as posted) | CONTEXT-ONLY
+- DfxlIqWSA1C | @nflonfox | Kyle McCord's parents react (via CBS) | CONTEXT-ONLY
+- DfxPKlctOZ3 | @savannafaithstone | Water-and-mountains mood reel (black frame) | CONTEXT-ONLY
+- DfxvitzStd- | @lakersfans17 | Luka heat-check three (black frame) | CONTEXT-ONLY
+- DfxyoEgGX9r | @adamschefter | The Browns' first six wins all by four points or fewer (VERIFIED in full - an NFL first) | CONTEXT-ONLY
+- DfxKE5IOpaV | @bleacherreport | Jon Jones reacts to Gane's win over Hokit, UFC 334 | CONTEXT-ONLY
+- Dfx4w1qDbXx | @ktla5news | 30-50 ft waves slam Pacifica Pier (as posted by the source outlet) | CONTEXT-ONLY
+- DfyFVV7OVCi | @nfloncbs | "CMC took full advantage" (black frame; no result recovered) | CONTEXT-ONLY
+- Dfu6qC1xLW7 | @drabeats | Chicken-as-bait fishing reel | CONTEXT-ONLY
+- DfyBLgsJ29d | @bleacherreport + @houseofhighlights | Luka draws up the play himself | CONTEXT-ONLY
+- DfxekJuqI1L | @jakeasnerphoto | Pacifica drone reel: 30+ ft waves exploding against Pacifica Pier on Saturday | CONTEXT-ONLY
+- DfxzuIzv8tY | @br_cfb | Joey Chestnut won UCF's pregame Key Lime Pie Eating Contest before the Arizona State game | CONTEXT-ONLY
+- Dfv2TdNOTaI | @workhardrc | RC car driven during an I-5 Grapevine shutdown traffic jam | CONTEXT-ONLY
+- DfyIVONN6tx | @mlb | Pablo Sandoval's emotional send-off with Navegantes del Magallanes in Miami | CONTEXT-ONLY
+- DfxpCYrvcz7 | @nfl + @buffalobills | Bills-Jets fumble scramble comedy clip, BUF vs NYJ on CBS | CONTEXT-ONLY
+- DfuotPKoMri | @cheddariniii | Chihuahua in reindeer-antler hat photo with a Santa joke overlay | CONTEXT-ONLY
+- DfwKG1homPu | @bobby.boss | Morro Bay swell swallows onlookers (everyone was okay); storm cluster | CONTEXT-ONLY
+- DfxPvHMFoLq | @thrashhappy | Warped Tour Orlando merch carousel, 13 slides; media FAILED on post page | CONTEXT-ONLY
+- DfvA_TmS4g7 | @sfchronicle | Pacifica homeowners/renters scrambling as waves flood garages, basements, cars; storm cluster | CONTEXT-ONLY
+- DfyE-6ADchZ | @ianjenkins_hitting | Hitting-plan essay in caption: split the plate with <2 strikes, sit outside fastball with 2 strikes, trust the plan | LEARN-ONLY
+- DfxIUIPk0dR | @abc7ny | Southern California pier closures Saturday over high surf/rip currents, historic El Nino frame (ABC7, Nov 14) | CONTEXT-ONLY
+- Dfvuuw9lBuu | @alexkey | "Lost files" photo carousel, 7 slides; media FAILED on post page | CONTEXT-ONLY
+- DfxiPQcSSh_ | @niche.to.notable | Jets-fans lament reel naming Geno Smith (#genosmith) during Bills-Jets | CONTEXT-ONLY
+- DfyGikjORdI | @bleacherreport | LeBron reacts to the "LeBron LeBron" song at a press conference | CONTEXT-ONLY
+- DfvdK_iP5pv | @omgitsjessss | Rave-couple reel, RUFUS DU SOL audio, relationship-quote overlay | CONTEXT-ONLY
+- DfxvulsMaqs | @vnessahernandez | Seismic Dance Event day 3 cancelled over unsafe conditions; event-operations specimen | CONTEXT-ONLY
+- DfvEaDqzE98 | @houseofhighlights | "Wake Forest went on to beat SMU 49-7" caption-only result post; result as posted, not independently verified | CONTEXT-ONLY
+- DfwXBcUND-Q | @viral.coder | Oracle Cloud Always Free - VERIFIED current terms this run | CLOSED
+- DfuxwM5yLbK | @houstontexans + @bluetileproject | Texans "You say you know Houston. Prove it." scavenger-hunt promo (Paid partnership with Bud Light) | CONTEXT-ONLY
+- DfxE-DrzXek | @thepattefacts | Whit Weeks alone in the end zone after LSU's 22-21 loss to Texas | CONTEXT-ONLY
+- DfsjxHZNG-u | @mister_optimal | Myrtle Beach fitness/supplement store opening Black Friday Nov 27; local-business launch specimen for the Kit lane | CONTEXT-ONLY
+- Dfqa6y3pSZm | @yourhopecity | Hope City church values carousel, 6 slides; media FAILED on post page | CONTEXT-ONLY
+- Dfx2jnIDCFN | @wwltv | Federal investigators: Atlantic Asphalt tanker's steering failed Nov 13, struck the docked American Heritage cruise ship | CONTEXT-ONLY
+- DfyB_XIoz_X | @mlbpipeline | "MLB prospects' favourite players growing up" graphic carousel; media FAILED, feed slide 1 only | CONTEXT-ONLY
+- DfxAimsmcli | @simplifyinai | These 5 GitHub repos could replace apps you pay for (all five names behind a comment gate; slides 2-7 unread) | WATCH
+- Dfv-CGIRbCi | @arkrazorbacks | Arkansas 34, No. 17 South Carolina 6: the first ranked home win since the 2024 Tennessee game (VERIFIED, with the frame compression corrected) | CONTEXT-ONLY
+- Dfw8hBkICH9 | @lasthumannode | GitHub most starred, 11.9-11.15: Astryx / Sherlock / Anthropic Skills / Elephant-Goldfish / agent-browser (ALL FIVE VERIFIED at repo level; every star count in the post i | TEST
+- Dfv8nVdDWSF | @abc7chicago | Man dies in a paraglider crash in Plainfield (as posted by the source outlet) | CONTEXT-ONLY
+- DfvuW8gu8fZ | @kirstensusuras | Becoming everything I once prayed for | CONTEXT-ONLY
+- Dfv88KHTPly | @giannis_an34 + @klaythompson | Captionless NBA court clip, Miami | CONTEXT-ONLY
+- DdXP7pggA87 | @spacex | The Holy Grail of Rocketry: a September explainer resurfacing the morning after Flight 15 | CONTEXT-ONLY
+- DfgdrYmy0FP | @movewithemsss | What my soul craves: a wellness tabletop reel | CONTEXT-ONLY
+- DfvVQ0oP-yG | @us_stormwatch | The biggest NorCal swell in a decade hits Pacifica Pier (as posted) | CONTEXT-ONLY
+- DfvycNOMQsE | @valleytechsolutions | Bolton Dart WiFi antennas on a handheld Mini (product VERIFIED at vendor level) | LEARN-ONLY
+- DfvtQIcp21M | @chhyan1 | Captionless mirror selfie with an obsession mantra | CONTEXT-ONLY
+- DfvRHLPyW4Q | @kalletka_undersea_co | A wave explodes over West Cliff Drive, Santa Cruz (as posted) | CONTEXT-ONLY
+- Dfw1N-yka__ | @gittrend.io | UI SDK: interface behaviors for agent-built UIs (VERIFIED at repo level; the frame repo slug is wrong, corrected here) | TEST
+- DfvWwj_TnJr | @thepattefacts | Texas A&M fans cheer Marcel Reed benching in the 22-7 loss to No. 8 Tennessee (VERIFIED in full) | CONTEXT-ONLY
+- Dfu8l0UBKp1 | @iamshannonj | My therapy: a D-and-D-and-quiet night-in reel | CONTEXT-ONLY
+- DfwzzKXEqTK | @abc7chicago | Woman killed in a Will County SWAT situation; suspect arrested (as posted by the source outlet) | CONTEXT-ONLY
+- Dfvz0F_ureR | @bleacherreport | Rudy might want that shot back: Gobert blocked at the rim | CONTEXT-ONLY
+- Dfu4DefBsQ_ | @naterealestate_ | A $315,000 mid-century listing in Champions, Houston (local market specimen) | CONTEXT-ONLY
+- Dfw3EBBIN0c | @foxnews | Somebody hit us: the Copa/UPS taxiway collision at Miami (VERIFIED in full; the feed lead telling of a three-telling event) | LEARN-ONLY
+- Dfv2MVGTqHt | @houseofhighlights + @bleacherreport | The UFC 334 crowd reacts to the low blow (event VERIFIED: Medic-Holland majority draw) | CONTEXT-ONLY
+- DfvRw1DSJXy | @us_stormwatch | Second, distinct swell post: biggest November swell in decades reaching the Taco Bell Cantina in Pacifica | CONTEXT-ONLY
+- DfueEnGRVBs | @axel.thedoberman | Our home security system is currently offline: a Doberman asleep across its owner | CONTEXT-ONLY
+- DfvusoNNYmO | @patmcafeeshow | McAfee show desk live at Boise State | CONTEXT-ONLY
+- DfvSnjUimlU | @gittrend.io | Infradeck: self-hosted homelab monitoring (VERIFIED at repo level) | TEST
+- DfwyMKTj7qc | @abc7chicago | Second telling of the Miami collision (AM-19 event) | CONTEXT-ONLY
+- DflR3bmhOMy | @the_moonrocks | Live stage performance, singer/guitar plus drummer | CONTEXT-ONLY
+- DfvulLwtxcv | @kdkaradio | Large fire at a homeless encampment on Pittsburgh North Side | CONTEXT-ONLY
+- DfwDV5-vAOW | @br_cfb | THE CROWD POP AFTER TEXAS GAME-WINNING TD: Texas beat LSU 22-21 (VERIFIED) | CONTEXT-ONLY
+- DfvzLElNLA_ | @aaronrheins | Third telling of the Miami collision, creator-facecam over a FlightDeck map | CONTEXT-ONLY
+- DfuW5VlvJFg | @fancyapartmentshtx | Montrose, Houston modern garage apartment, $2,100/mo | CONTEXT-ONLY
+- DfvNCiES1ol | @joeyaltstudio + @sage_burke | Seal Beach berm failure, with receipts attempted | LEARN-ONLY
+- Dfwf53NPhtA | @mineral.mystic + @_iheartedm_ | Smoakland old-school dubstep set at Mission Ballroom, Denver | CONTEXT-ONLY
+- DfvJrqghKQA | @lilgrifoso | Night street clip: streamers on a 4K run scatter as a black Escalade pulls up | CONTEXT-ONLY
+- Dfv2fiIuZGP | @bleacherreport + @brgridiron | Jameis Winston in the crowd watching Medic vs Holland at UFC 334 | CONTEXT-ONLY
+- Dfu8elghxT8 | @russ_akin_drums | Pacifica splash caught while filming backwards | CONTEXT-ONLY
+- Dfqo49rgsbn | @samspov1 | Update on El Padrino, a family-owned Dallas Mexican restaurant closing after 36 years | CONTEXT-ONLY
+- DfxDMOguVDh | @nfloncbs + @cbssports | Hutchinson sacked Maye and collapsed, questionable to return (knee) (VERIFIED) | CONTEXT-ONLY
+- DfuxlIOx0c- | @ktlaweekendam + @ktla5news | Driverless Waymo attempts to pass CHP officers conducting a traffic break | CONTEXT-ONLY
+- DfwVJxrhJ7U | @this_is_yatta + @_iheartedm_ | Congrats to Smoakland on their Mission Ballroom headline | CONTEXT-ONLY
+- DfuuHTWtjv7 | @pablov24k + @wildpacific__ | Drone sunrise over the Oregon Coast, storm-season waves | CONTEXT-ONLY
+- Dfv4t83jc5a | @astrosfoundation + @astros | Ludacris at Daikin Park (LUDA), Astros Foundation event | INVENTORIED
+- Dfv_3BKTZ8D | @houseofhighlights | The difference in emotion of victory and loss | INVENTORIED
+- DfvJzDqy-nH | @hotrod_crazy | A GM Futurliner driven in New York City for the first time since 1939 | INVENTORIED
+- Dfv__UPzata | @houseofhighlights + @brwsports | KAYLA HARRISON REMAINS THE BANTAMWEIGHT CHAMP (VERIFIED) | INVENTORIED
+
+#### 2026-11-16 (91 records)
+
+- DfzmimmHI4A | @mildlyriveting | Prospector 5 rig sinking, Gabon | LEARN-ONLY
+- Dfx6rZ5B-pM | @cnn + @cnnclimate | California storm / high surf | CONTEXT-ONLY
+- DfxRSonjQGK | @nfloncbs | Slay reacts to Lions centipede celebration | CONTEXT-ONLY
+- Dfx4lTzB9oy | @305sportss | Jakobe Thomas forced fumble, first NFL game | CONTEXT-ONLY, claim UNVERIFIED
+- Dfya5hIjqSM | @gittrend.io | WebsiteBench (TIGER-AI-Lab) | TEST
+- Dfx2q3_tiqn | @sportscenter | NBA highlight, SHEESH | CONTEXT-ONLY
+- Dfun6bBm1Cq | @shootwithali | Car selfies, carousel 3 | CONTEXT-ONLY
+- DfxuRJvSkym | @thetradingfraternity | Symptom not cause market post | CONTEXT-ONLY, claims UNVERIFIED
+- DfyXwQYh8qr | @estrella530 | Goonies marriage-humour reel | CONTEXT-ONLY
+- DfySY7cNy6e | @jpsfilmssf | Maverick's XXL surf crowd, Nov 14 | CONTEXT-ONLY
+- DfyZ3pTogr6 | @rafaeltatsclips + @rafaeltats | Control your M's | CONTEXT-ONLY
+- DfzkPq0JyQv | @heightstrails + @ataleoftwobridges | White Oak Bayou $2.2M crossings, Houston | LEARN-ONLY, figures UNVERIFIED this run
+- DftBRS1orK3 | @spencerink | Art the Clown / Ice Nine Kills photo, Manchester | CONTEXT-ONLY
+- DfyUC6Myoz5 | @nflonfox + @foxsports | Fernando Mendoza choked up, Raider Nation support | CONTEXT-ONLY
+- DfzInIIASO9 | @appinventiv4ai | Jensen Huang comeback at NVIDIA claim | CONTEXT-ONLY, claim UNVERIFIED / no source
+- DfycGzevvvy | @johnsummit + @subtronics | WE DID IT OUR WAY | CONTEXT-ONLY
+- DfjT5Lzk6Qf | @__caity.xo | Day on my plate carousel + Muscle Nation code | CONTEXT-ONLY
+- DfxP7amPWW9 | @stacyincarmel + @bayarea_tv | Carmel Bay big waves | CONTEXT-ONLY
+- DfXgeBCmpNh | @shootwithali | Sedona hike carousel 6 | CONTEXT-ONLY
+- DfyF_TNowTh | @zachjb5 | Basketball dance reel (Collections-popup post) | CONTEXT-ONLY
+- DfzpR4rRoJQ | @sportsforedays | Pablo Sanchez backyard homer reel | CONTEXT-ONLY
+- DfyVDl7PnCM | @pix11news + @goosereports | Fire outside MetLife Stadium after Jets vs Bills | CONTEXT-ONLY, as posted
+- DfynyGVOmiX | @bleacherreport | Yaxel Lendeborg new-look clip | CONTEXT-ONLY
+- DfxiR55lMCA | @tuckercarlson + @resilientshow | Shadow Figures ep. 2 promo, Malaysia Flight 370 | CONTEXT-ONLY
+- DfvOmqKxaBe | @copticorthodoxanswers + @stmarkdc | Faith reel | CONTEXT-ONLY
+- DfxoUkHipLA | @bestcelebrations | North Dakota State 21-13 at Hawaii | CONTEXT-ONLY, as posted
+- DfzoGHss3QA | @gamingzar | Xbox original + 360 start-up animations returning | CONTEXT-ONLY, as posted
+- DfxK0bCK-oC | @sky_austin.tx + @atxlights | 2026 Austin Trail of Lights, Zilker Park | LEARN-ONLY
+- DfxyyogTLFv | @voxaris_ai | Microsoft TokenEconomizer | TEST
+- DfyH6JdD9te | @wwltv | Chalmette-Lower Algiers ferry suspended | CONTEXT-ONLY, as posted
+- DfoGes2uP8b | @epoxymadesimple | Epoxy resin art workshops, San Diego | CONTEXT-ONLY
+- DfyU-n_jIqf | @cbseveningnews + @itayhod | Alef flying-car startup ride feature | LEARN-ONLY
+- DfzUe7DsbT3 | @gamingzar | GTA 5 to GTA 6 farewell post | CONTEXT-ONLY
+- DfyK6fFBK-b | @missionbeach.sd + @sandiegohumor | Mission Beach high tide/surf, Nov 14 | CONTEXT-ONLY
+- DfzpcK5Oo9v | @bleacherreport | Post Malone / Cowboys frustration post | CONTEXT-ONLY
+- DfxzXH7jBsx | @gittrend.io | agentes.chat - self-hosted agent Slack | TEST
+- christt99-corrientes-argentina-carousel | @christt99 | Corrientes, Argentina carousel | 
+- foxweather-pacific-storm-waves-flooding | @foxweather | Pacific storm, life-threatening waves/flooding | CONTEXT-ONLY
+- simplifyinai-zero-cost-ai-tools-pricing | @simplifyinai | $0 for AI tools pricing post | WATCH
+- fantasydocs-what-if-they-get-it-wrong | @fantasydocs | What if they get it wrong? reel | CONTEXT-ONLY
+- houseofhighlights-dunk-highlight-cbsla | @houseofhighlights | Dunk highlight via CBS LA | CONTEXT-ONLY
+- cbsnews-cbsla-storm-slams-california | @cbsnews + @cbsla | Storm slams California | CONTEXT-ONLY
+- luismtz31119-grace-bible-church-laredo | @luismtz31119 | Grace Bible Church, Laredo photo | CONTEXT-ONLY
+- khou11-julius-castle-san-francisco-listing | @khou11 | Julius' Castle, San Francisco, listed $2.9M | CONTEXT-ONLY
+- cyntheaf-dracula-soundtrack-painting | @cyntheaf | Dracula-soundtrack painting reel | CONTEXT-ONLY
+- Df0hy1MguHh | @asherarwine | "What men actually struggle with" / Better In 90 | CONTEXT-ONLY
+- DfyPPqZRI3b | @sportscenter | Brady booth noises, 49ers vs Cowboys | CONTEXT-ONLY
+- DfzfvZoE1cI | @gittrend.io | Capri Desktop (mochiiwuff/capri-desktop) | TEST
+- Df0JM6nTQ1B | @raquelhart_ | Boundaries / "soft and strict" monologue | CONTEXT-ONLY
+- Df0rKDwMe3E | @worldstar | Grand Canyon North Rim plane crash, 3 killed | LEARN-ONLY
+- DfxOu9gTELK | @houseofhighlights | Accidental-pass game-winner, girls' HS basketball | CONTEXT-ONLY
+- Df0Ve-2EYr3 | @abc7newsbayarea | SF Bay waterspouts + Santa Cruz tornado warning | LEARN-ONLY
+- Df0YmgJSb_9 | @itslilypod | Outfit / forgotten-song repost | CONTEXT-ONLY
+- Df0LG5dNKn9 | @anonymouslyenlightening | "Nationwide blackout" / digital-cage warning | CONTEXT-ONLY, claim UNVERIFIED
+- Df0BhVDA41G | @aaronparnas | US bank outages (Chase / Wells Fargo / Bank of America) | LEARN-ONLY
+- DfyLboFkwXS | @nflonfox + @foxsports | Tory Horton's clock-smart kickoff play, Seahawks | LEARN-ONLY
+- Df0nkcBIJw1 | @yourhopecity + @pastordanielgroves | Gratitude sermon clip | CONTEXT-ONLY
+- Df0OYCIBOeH | @alex_imber | Bank-outage "distraction" reframing | CONTEXT-ONLY, claim UNVERIFIED
+- DfwA7TBSiSx | @ellegrahairextensions | Family-humour hair reel | CONTEXT-ONLY
+- Df0KE4fTdGw | @godfatherofchaos | Bank outages, "bigger question" framing | CONTEXT-ONLY (event LEARN-ONLY at #10)
+- Df0l-p5vJMa | @decadencenye + @globaldanceus | BTSM at Decadence CO, NYE promo | CONTEXT-ONLY
+- Dfz77FoJDoM | @outnumberedfnc | Bronx officers shot + Mamdani SRG announcement | LEARN-ONLY
+- Dfsvcn9OYgi | @michhelleyang | "Open private person" skyline reel | CONTEXT-ONLY
+- Dfz5cC_BykO | @wcjb20 | Deadly crash involving a musician's crew tour bus, Marion County | LEARN-ONLY
+- Df0t4oOtOUe | @mister_optimal | "Hard to kill" dad/husband reel | CONTEXT-ONLY
+- DfskYDLBsiK | @christopher.brownn | Relationship repost | CONTEXT-ONLY
+- Df0pPbXBnP_ | @variety | Jennifer Lawrence / Josh Hutcherson reunion at Hunger Games premiere | CONTEXT-ONLY
+- Df0slKFzZ9P | @downtownhouston | FREE Dueling Piano Showdown, Market Square Park, Houston | LEARN-ONLY (local free event, dates as posted)
+- Df0bpNDCfpM | @bayarea_tv | SF Bay twin waterspouts, Nov 16 | LEARN-ONLY
+- Df0bfgWvmhj | @br_cfb | Philip Rivers emotional at NC State return | LEARN-ONLY
+- Dfyfn4DBKsm | @mctwins_ | GTA6 office meme | CONTEXT-ONLY
+- Df0j9M1g9Il | @armoredheat | Scapular "trifecta" throwing drill | LEARN-ONLY
+- Df0k5XwMw_4 | @hollyfurtick | Birthday post for a friend | CONTEXT-ONLY
+- Df0rQBKN5bh | @cosmopolitan | Hunger Games premiere carpet, NYC | CONTEXT-ONLY
+- Df0fIM9xDD0 | @texaseatsfirst | GIVEAWAY: Torchy's Queso Gold Card | CONTEXT-ONLY (offer recorded, not entered)
+- Df0DhlKSr71 | @dgsc | Maverick's big-wave surf, Half Moon Bay | CONTEXT-ONLY
+- Dfxwqe8tl3G | @tillythedob | Doberman "material girl" pet reel | CONTEXT-ONLY
+- Df0o7ImBdWN | @godnotthisgirlagain | "Moody OOTD" fashion reel | CONTEXT-ONLY
+- Dfz7oufN_Mj | @kyle | Antarctica "ice wall" flat-earth joke clip | CONTEXT-ONLY
+- Df0tObePxrL | @unlearnedwisdom | Trauma/excuses podcast clip | CONTEXT-ONLY
+- DfzwxflAiE3 | @espn | NFL juke highlight | CONTEXT-ONLY
+- DfztRg3MBzK | @djyoyo | Woman escorted out of a concert after an outburst | CONTEXT-ONLY
+- Df0E2_RBYUI | @graytphd | Robert Greene consciousness/free-will podcast clip | CONTEXT-ONLY
+- Df0fGgUgfbG | @tread_athletics | Cam Mayer breakdown: throwing hard from a low slot | LEARN-ONLY
+- Df0CpQxuPRH | @texaswildlifepark | San Antonio photoshoot post | CONTEXT-ONLY
+- DfyWDpZiqUt | @askcatgpt | "AI is gonna make us all entrepreneurs" clip | CONTEXT-ONLY
+- Df0gc_stUG0 | @yourhopecityworship | "Miracles On Miracles" song-stream promo | CONTEXT-ONLY
+- Dfz2pVySQ-C | @therundownai | Italy fines Meta over Facebook camera-roll suggestions | LEARN-ONLY
+- DftBhcrgFRC | @omgitsjessss | EDC/raver couple reel | CONTEXT-ONLY
+- DfztviBvKYo | @nfl | "The rookie is FEARLESS" highlight | CONTEXT-ONLY
+- Df0u1mtoNwG | @allthereasonmusic | "Making Zeppelin trap" music-production reel | CONTEXT-ONLY
+
+#### 2026-11-17 (96 records)
+
+- Df2G84qhW9Q | @mlbtheshow | MLB The Show 27 teaser | CONTEXT-ONLY
+- Dfvyri2DKFq | @0xsojalsec | The End of Harness Engineering paper summary, citation broken | LEARN-ONLY
+- Df2N25xOGmO | @bleacherreport | Rookie Embiid athleticism clip | CONTEXT-ONLY
+- Df00AQ-twjy | @austindave_ | Chiquita Canyon Landfill eruption, Castaic, cluster lead, verified | LEARN-ONLY
+- Df2MuZxx5Na | @br_cfb | Semaj Morgan on returning to Michigan | CONTEXT-ONLY
+- Df1_UbLEa-A | @foxweather | Christmas Island red crab migration | CONTEXT-ONLY
+- Df046J1TpVb | @houseofhighlights + @bleacherreport | Melo and Rudy same reaction | CONTEXT-ONLY
+- Df0ybv2D2i7 | @cbsla | Chiquita Canyon, ground video report | CONTEXT-ONLY
+- DfzTqFKh-rN | @aecmarketingmemes | Empty caption speaking reel, payload unread | CONTEXT-ONLY
+- Df0qCG_hzfK | @theswac | Grambling Miranda dunk | CONTEXT-ONLY
+- Df2OA_pMeDJ | @thelocktalk | Podcast clip title question about the dating market | CONTEXT-ONLY
+- Df0kRBGnO27 | @cbseveningnews | Bank outages, network telling, verified cluster | LEARN-ONLY
+- Df0gIlGjO-f | @foxweather | United Airlines system outage, verified | LEARN-ONLY
+- DfvZ-iOKLX4 | @tracijeanjohnson_ | Already missing summer reel | CONTEXT-ONLY
+- Df0xI-sj54L | @cbsla | Chiquita Canyon, hazmat and public safety report | CONTEXT-ONLY
+- Df026jLTOb_ | @houseofhighlights + @bleacherreport | Rudy Gobert layup, crowd reaction | CONTEXT-ONLY
+- Df2K6IMi5_X | @meatdad1 | Community help appeal | CONTEXT-ONLY
+- Dfz5D23MEPF | @itsstephwef | It all makes sense now | CONTEXT-ONLY
+- Df0b0nYGUjS | @wsvn | United outage, Houston ATC detail | CONTEXT-ONLY
+- Df2LuD_Mgt3 | @valleytechsolutions | Tiny LiPo battery chargers | CONTEXT-ONLY
+- Df1teGNu_lm | @maximilianmoves | FREE 6 week mobility program behind comment gate MOBILE | CONTEXT-ONLY
+- Df2MmfqCckI | @wethehobby | Free hobby box giveaway | CONTEXT-ONLY
+- Df0iiSTJ1Hs | @nbc10boston | Fake Noah Kahan event at L.L.Bean ticket scam disabled | LEARN-ONLY
+- Df0_pRXyF8T | @estrella530 | Cardinal in the yard reflection post | CONTEXT-ONLY
+- Df1Sju5SBJN | @sportscentralla | Tarheeb Still post game interview | CONTEXT-ONLY
+- Df1-FAeN796 | @secrethouston | Beaver supermoon over Texas, Tue Nov 24 | LEARN-ONLY
+- Df0ueIoxRef | @shiftingculture | MGK fan interaction clip | CONTEXT-ONLY
+- Dfw7EuYONTJ | @lindspinkberg_re | LEGO Harry Potter Hogwarts Christmas village | CONTEXT-ONLY
+- Df0aaZpEXEy | @abcnews | Offshore storms whip surf onto Pacific Beach restaurant patio | CONTEXT-ONLY
+- Df2G-FBnSHK | @estrella530 | Sunshine and kindness selfie reel | CONTEXT-ONLY
+- Df0yNypA3vJ | @nbaonespn | NBA animation and mimic clip | CONTEXT-ONLY
+- Df2Nrcqprsw | @olnband | Mr. Brightside cover release reel | CONTEXT-ONLY
+- Df2MslAiD2n | @cbsla | Bank outage second day follow up | CONTEXT-ONLY
+- Df2LhDgAB7R | @gittrend.io | Rescript (wassgha/rescript), transcript based video and audio editor | TEST
+- Dfx34hwu3V3 | @texaseatsfirst | Ogre Swamp storybook Airbnb, Mingus, Texas | CONTEXT-ONLY
+- Df0u6_DDTGr | @abc7la | Chiquita Canyon, fourth telling | CONTEXT-ONLY
+- Df2KwgcT--d | @houseofhighlights | Home sparring clip | CONTEXT-ONLY
+- Df2B_5shXfB | @cnn | French forces intercept stateless semi submersible | CONTEXT-ONLY
+- Dfz_4ysy-J7 | @griffinlaszlo | LeBron one word caption, payload unrecoverable | CONTEXT-ONLY
+- Df0MXnokcF0 | @nypost | Popeyes customer during Barcelona general strike protest | CONTEXT-ONLY
+- Df2OaFmpwp7 | @sportsforedays | Knucklecurve for the win softball clip | CONTEXT-ONLY
+- Df1XPoBSXP9 | @sportscentralla | DelShawn Phillips walk off interview | CONTEXT-ONLY
+- DfsDAr3t0i7 | @shawnthefoodsheep | Houston Chronicle Top 100 Restaurants list launch | LEARN-ONLY
+- Df0ThA_Bgtv | @willcainshow | Outage linkage framing specimen | CONTEXT-ONLY
+- Df1lPabq7Qj | @technostrefa | GTA 6 style poster joke | CONTEXT-ONLY
+- Df03yDSR9Vz | @boohdafool | Military truck on a highway, Washington DC hashtags | CONTEXT-ONLY
+- Df0nc9kABqS | @sidelinesources | Players Era Million Dollar Bracket Bonanza, free entry, deadline today | LEARN-ONLY
+- Df0yaQ6DqbI | @californiapost | Chiquita Canyon, fifth telling | CONTEXT-ONLY
+- DfxncahPBiZ | @chrisolsen | Creator in car talking reel, Well now I am cured | CONTEXT-ONLY
+- Df25R7ENGMd | @wassimyounes_ | OpenAI GPT-6.2 Astra and Sol launch summary | TEST
+- Df2fXm5Boqo | @outnumberedfnc | Outage anxiety and nationwide emergency alert test, Fox News panel | LEARN-ONLY
+- Df2v1i2iNH2 | @big12studios | Mercy Miller acrobatic layup highlight | CONTEXT-ONLY
+- Df3BRnLCnAs | @abc7chicago | Peoria bomb threat, local news | CONTEXT-ONLY (as posted)
+- Df2uAcXP43E | @br_cfb | Jeremiah Smith 2027 speculation clip | CONTEXT-ONLY
+- Df3AW1SInNW | @nasaspaceflight_ig | Voyager 1 reaches one light-day from Earth | LEARN-ONLY (verified)
+- Df2hlanBlke | @gamingzar | Vice City branding takes over Miami ahead of GTA 6 | CONTEXT-ONLY
+- Df2yodEhfJF | @espncfb | Deion Sanders pads up at Colorado practice | CONTEXT-ONLY
+- Df2xStMTqUC | @knowgood | Know Good Tampa and Atlanta shows this weekend | CONTEXT-ONLY
+- Df27RYWT1qU | @bootkrewemedia | Sam Leavitt answer clip, payload unread | CONTEXT-ONLY (payload unread)
+- Df29DIOAtBY | @foxnews | Basketball player arrested in Nigeria, as posted | CONTEXT-ONLY (as posted, UNVERIFIED beyond the post)
+- Df2oD4tPcHe | @br_cfb | Coach Prime practice reps, second posting of the dossier 08 clip | CONTEXT-ONLY
+- Df2NZLmSm_6 | @nflonfox | Derrick Henry on the Ravens run game | CONTEXT-ONLY
+- Df3R0Ckz80N | @houseofhighlights | Christian Pulisic bicycle kick highlight | CONTEXT-ONLY
+- Df3H2eRNv6G | @lfgsd | Adrian Morejon rejects his qualifying offer | LEARN-ONLY (fact VERIFIED)
+- Df2ZSVnSK-c | @domdolla | Dom Dolla set at a decommissioned power plant | CONTEXT-ONLY
+- Df2cOmlNRS- | @brgridiron | Dan Campbell on not dwelling on injuries | LEARN-ONLY
+- Dfsflt2BdxC | @gamingzar | Single-player games reflection | CONTEXT-ONLY
+- Df2B1kHAc5G | @theblazetv | Trump Philippines arrival and YMCA clip | CONTEXT-ONLY
+- Df3D48CBtw0 | @escapehalloween | San Pacho at Feeding Grounds, Escape Halloween | CONTEXT-ONLY
+- Df2tEm9iVnS | @dailymail | The Simpsons predicted a Nov 17 blackout claim, debunked | LEARN-ONLY
+- Df3I8KNjEJH | @cbseveningnews | NSA internal network NSANet offline, operator account verified | LEARN-ONLY
+- Df2AcKgxhzu | @1bucksbaby | Nobody at all viral repost | CONTEXT-ONLY
+- Df2g6NuOjCJ | @nfl | George Pickens towel comedy clip | CONTEXT-ONLY
+- Df3At60h8Ux | @playersera | Houston has CLAMPS, Players Era festival clip | CONTEXT-ONLY
+- Df2918zurBR | @nfloncbs | Kingsley Suamataia running highlight | CONTEXT-ONLY
+- Df1G8fHOgjZ | @relationships.usa | Hunger Games Sunrise on the Reaping NYC premiere moment | CONTEXT-ONLY
+- Df3GKeHPpFW | @fromashestonew | From Ashes to New 2027 spring tour dates | CONTEXT-ONLY
+- Df1ta21xckO | @kollegekidd | Five years since Young Dolph's death, memorial post | CONTEXT-ONLY
+- Df2ygFFNjDw | @mlb | Brewers 2026 World Series champions look-back | CONTEXT-ONLY
+- Df1vxZNJXXd | @dailymail | Epstein death questions, Dr. James Gill view as posted | CONTEXT-ONLY
+- Df2hLP4iHO4 | @gamingzar | GTA 6 Lucia casting claim, caption only, unverified | CONTEXT-ONLY (claim UNVERIFIED)
+- Df3K2Jwzgjt | @astros | Astros win 2026 AL Team Silver Slugger Award | CONTEXT-ONLY
+- Df3AOcmCofd | @offthepressnews | SEC investigation into Nvidia, WSJ reports | LEARN-ONLY
+- Df2nYbIO0ul | @yung.planet | Black-tie weekend outfit reel, Nova-reference sighting | CONTEXT-ONLY
+- Df2a6MRTZON | @jheneaiko | Jhene Aiko Ark to Agartha ticket dates | CONTEXT-ONLY
+- Df2ami2FEYW | @bleacherreport | Four NFL officials worked two games in one day | LEARN-ONLY
+- Df3LT5LhAZt | @newswithbrenna | Austin-readiness segment tying outage cluster together | LEARN-ONLY
+- Df26iMXh6F3 | @uhcougarmbk | Houston Cougars on to game two | CONTEXT-ONLY
+- DfqlXGWATQI | @astros | Yordan Alvarez family embrace moment | CONTEXT-ONLY
+- Df2_pRjD8Me | @pokemon | Ribombee Ultra Sun and Ultra Moon anniversary post | CONTEXT-ONLY
+- Df17kElKKfp | @bobmenery | Bob Menery Kick stream promo | CONTEXT-ONLY
+- Df2DjjbF8Q7 | @kprc2 | Nationwide EAS test explainer, verified in full | LEARN-ONLY
+- Df2fSO8NEYZ | @dugoutforever | Astros testing trade market for Christian Walker, partially verified | LEARN-ONLY
+- Df2vd3fysKK | @rufusdusol | Rufus Du Sol Innerbloom XI with Hans Zimmer, Nov 20 | CONTEXT-ONLY
+- Df0jEUIMb50 | @uhcougarmbk | Houston Cougars soccer first NCAA Tournament selection | CONTEXT-ONLY
+- Df2Y10pDtQ2 | @dailymail | Massive cyberattack claim, contradicted this run | CONTEXT-ONLY (claim contradicted)
+
+#### 2026-11-18 (64 records)
+
+- Df4yUYMmeX0 | @gittrend.io | AG-UI 1.0, the agent-to-user interaction protocol | TEST
+- DfuTYQklgxg | @scicuriox | Network architecture of general intelligence in the human connectome (Nature Communications paper) | LEARN-ONLY
+- Df4iKobTj1o | @houseofhighlights | GTA 6 graphics reaction clip | CONTEXT-ONLY
+- Df4vCfeSVyx | @therundownai | Amazon and Google to own nearly 30 percent of Anthropic after IPO | LEARN-ONLY
+- DftJMILuCCJ | @iceninekills | Ice Nine Kills 'A Very Vicious Christmas' vinyl promo | CONTEXT-ONLY
+- DddURPUtuOF | @baroevss | Abandoned building in Ossetia, urbex reel | CONTEXT-ONLY
+- Df3jMJlSdJU | @moranciii | Florida highway flooding clip (flood cluster 1 of 3) | CONTEXT-ONLY
+- Df3WZx4vAsy | @leaguealerts | Cade Cunningham highlight vs Spurs | CONTEXT-ONLY
+- Df0w9Hso7lH | @bellygangkushington | Artist post: number 1 radio song and son talking | CONTEXT-ONLY
+- Df3g0C2kgiD | @foxnews | Trump and Marcos Jr. welcome ceremony, Manila | CONTEXT-ONLY
+- Df3OgxDFYxr | @ianjenkins_hitting | Front toss vs live pitching: hitting instruction | LEARN-ONLY
+- Df3mev4T1bM | @sina.growthtech | Anthropic researcher and 'Red Means No' report commentary | CONTEXT-ONLY
+- Df4yVQNRRki | @valleytechsolutions | 'Diabolic Drive' ESP32/BadUSB keystroke-injection device | LEARN-ONLY
+- Df21tTWt6P2 | @t100triathlon | Wilde drops Smith on the run, T100 Dubai | CONTEXT-ONLY
+- Df2Ozvbzg57 | @houseofhighlights | 'IG refs, what we thinking?' basketball highlight | CONTEXT-ONLY
+- Df4GUVTFRfV | @ufd_tech | California sues OpenAI over agent hacking incidents | LEARN-ONLY
+- Df2cDO9GsmL | @shootwithali | Old hike photos posted late, 5-slide carousel | CONTEXT-ONLY
+- Df2VKLSx6Zi | @espnnfl | Stavros Halkias Manningcast reaction to Zay Flowers fumble | CONTEXT-ONLY
+- Dfs5gCxM2ny | @memezar | Nvidia / Navidad wordplay meme | CONTEXT-ONLY
+- Df0W46vSJDP | @imjakeh | 'LARP' acronym joke post | CONTEXT-ONLY
+- Df3yHKPs0nM | @us_stormwatch | 'This winter could be generational in California' storm post | CONTEXT-ONLY
+- Df4dOgMhVnC | @gamingzar | Ian Roosma's 3-year LEGO Skyrim map | CONTEXT-ONLY
+- Df2r_oEBmNW | @nahamsec | Java4Shell, CVE-2026-114938 JVM vulnerability | TEST
+- Df27tDsgJqD | @dugoutforever | Rockies reportedly open to trading catcher Hunter Goodman | LEARN-ONLY
+- Df3eKcJPzBI | @lidiya_lifestyle | Miami, Collins Ave flooded at night (flood cluster) | CONTEXT-ONLY
+- Df4kxJZTbZ8 | @houseofhighlights | Basketball playable in GTA 6, Adin Ross reaction | CONTEXT-ONLY
+- Df3tH0wS-PJ | @sum41 | Sum 41 'With Me (First Dance Version)' release post | CONTEXT-ONLY
+- Df3f95ZhF-r | @brfootball | Pulisic bicycle kick, new angle | CONTEXT-ONLY
+- Df2vj-0Bihf | @benpostingstuff | 'iPhone Cinematic 7' bridge-overpass shot | CONTEXT-ONLY
+- Df4zsXnR1hk | @barstoolsports | 'Who do you think it could be?' (payload unread) | CONTEXT-ONLY
+- Df4wC5iRVDZ | @nbaonespn | Ausar Thompson reacting to Javonte Green's dunk | CONTEXT-ONLY
+- Df36Rdagpwe | @albert.olgaard | Short dramas inside Claude via Higgsfield Short Drama Studio | TEST
+- Df3lQjXIbzW | @rainy.day.weather | Florida flood warning with RRFS QPF radar frame | LEARN-ONLY
+- Df3dbX2iL_h | @bestcelebrations | Lions 35-10 Patriots in Munich, fan-account box score (as posted) | LEARN-ONLY
+- Df4zM5NhLGq | @mlb | MLB x Boiler Room event, Las Vegas, MLB Awards Week | CONTEXT-ONLY
+- Df202LLSKxG | @kimberly_dawn__ | Med student studying stroke imaging before exams | CONTEXT-ONLY
+- Df4ydW8RMZk | @barstoolsports | College-football 'team that caused the most beef' eating game | CONTEXT-ONLY
+- Df3vBlSuKDx | @thelakersuniversity | Lakers fan anger at referee Zach Zarba over Doncic foul call | CONTEXT-ONLY
+- Df2QmedADUM | @albert.olgaard | '10 Claude systems you can build this weekend' menu | TEST
+- Df2XW9GRy4G | @joeythedirector | Fan film LITTLEFOOT premiering tomorrow | CONTEXT-ONLY
+- Df3gx5yqcPA | @socaloutdoorexplorer | Chiquita Canyon Landfill methane pocket incident (day 2 telling) | LEARN-ONLY
+- DfwKbmLqf9N | @nicole_taylor16 | 'Mr. & Mrs. Douget' Houston wedding post | CONTEXT-ONLY
+- DfV8zG1RUYT | @nasaaero | NASA X-70 Fractal experimental aircraft | LEARN-ONLY
+- DfyRlITRt1V | @elevationlivingroom | Elevation Youth teaser, 'COMING 2027' | CONTEXT-ONLY
+- Df3leyeHBSp | @chinainsider | Yangshuo karst mountains by day vs night | CONTEXT-ONLY
+- Df5nhTRRFbK | @voxaris_ai | Gemini 4 Neon launch: Google's mid-tier model, verified benchmark table | TEST
+- Df44q_LR_w5 | @foocommunity | Raiders criticized for speaking Spanish to QB Fernando Mendoza (as posted) | CONTEXT-ONLY (as posted)
+- Df5xpgLoJO_ | @samanthashlleyyy | Festival carousel, 'the real happiest place on earth' | CONTEXT-ONLY
+- Df5WSN1lZ5H | @brigitteortizofficial | Studio 'digitals' modeling carousel | CONTEXT-ONLY
+- Df53snpDKZU | @gittrend.io | QR Snip, offline on-screen QR scanner extension | WATCH
+- Df4NU0HjAAQ | @0xsojalsec | RustingStrata, pure-Rust Qwen inference engine | WATCH (GPU-gated)
+- Df4KCGVDHW6 | @0xsojalsec | GPT-6.2 Astra 'Blocker deception' figures (as posted) | CONTEXT-ONLY (figure UNVERIFIED as stated)
+- Df4H3LVjCvM | @0xsojalsec | EvolvingInfra, agent-adaptive LLM serving (arXiv:2611.12304) | LEARN-ONLY (architecture), WATCH for any future self-hosting decision
+- Df29A24H0Go | @0xsojalsec | Agent Substrate, Google's agent orchestrator donated to CNCF | WATCH (wake condition: any fleet move to a cluster)
+- Df4HBRkjL5v | @0xsojalsec | 'All the Transformer Math You Need to' (truncated title, resource unnamed) | CONTEXT-ONLY (payload incomplete)
+- Df29zRdn1Ck | @0xsojalsec | 'Positive Alignment: Artificial Intelligence for Human Flourishing' (Google DeepMind) | CONTEXT-ONLY (pointer only)
+- Df29RulH9qZ | @0xsojalsec | Open ScholarPeer, open-source scholarly peer-review tool | WATCH
+- Df2809zn_Yp | @0xsojalsec | Self-Improvement Memory Enables Continual Recursive Self-Improvement (Google paper, arXiv:2611.18856) | LEARN-ONLY (read queued behind the harness collection)
+- Df28mWan7AV | @0xsojalsec | Artificial Analysis Intelligence Index v5.0.1 post (GPT-6.2 Astra) | LEARN-ONLY
+- Df5zMJJNQXk | @miamiheat | 'Vice City, are YOU ready? City Edition night' | CONTEXT-ONLY
+- Df5tKl2Nv9s | @miamiheat + @nbaonespn | 'Loading...' GTA loading-screen reel | CONTEXT-ONLY
+- Df5bhXHPnyB | @br_cfb | Pollack on Chambliss/Kiffin struggles | CONTEXT-ONLY
+- Df5ydl0t2Hu | @cbssportscbb | Houston 86-76 over No. 1 Florida, paint 44-18 (as posted) | CONTEXT-ONLY (as posted)
+- Df46Pr-FAEX | @brwalkoff | Mariners acquiring Maikel Garcia from Royals, per @jeffpassan (as posted) | CONTEXT-ONLY (as posted)
+
+#### 2026-11-19 (92 records)
+
+- Df6AL_PmRD7 | @simplifyinai | dots.ocr, 1.7B open-source document parser | TEST
+- Df5n8INhvUd | @noahskinner1 | Flooded coastal road commute | CONTEXT-ONLY
+- Df5aF3tAdAj | @gittrend.io | Chronicles of the Realm (jiangshan-map), interactive historical atlas of China | LEARN-ONLY (pattern), WATCH on the MCP claim
+- Df5DFUqCWUB | @abc7chicago | Aurora school threat ruled false | CONTEXT-ONLY
+- Df54V3htv3r | @cbssportscbb | Houston basketball highlight | CONTEXT-ONLY
+- Df6Mw4nNxWo | @miamiheat | Logging off to lock in | CONTEXT-ONLY
+- Dfz0XRtylJt | @crowntheempire | violet single release | CONTEXT-ONLY
+- Df6Z5fvpzHo | @abc7la | Break-in reported at Madison Beer's home | CONTEXT-ONLY
+- Df7XYLjRl2b | @brwsports | UWCL teammate collision | CONTEXT-ONLY
+- Dc9BjC0NP1q | @ssshornikova | Forest reel, Russian caption | CONTEXT-ONLY
+- Df6FybSuAxi | @bleacherreport | Travis / Coach Spoelstra courtside clip | CONTEXT-ONLY
+- Df5SttYPv9w | @americarpts | Russian national spying indictment claim | CONTEXT-ONLY (as posted, UNVERIFIED)
+- Df5LyEnBkPR | @druski | We Collect & THEN We Praise, Netflix Dec 1 | CONTEXT-ONLY
+- Df5e3lQFZ2n | @11alive | Metro Atlanta fires | CONTEXT-ONLY
+- Df6HuwezKXs | @houseofhighlights | Tyler Herro booed in Miami return | CONTEXT-ONLY
+- Df5q2XZhSj2 | @alexandr | Muse Try On launches inside Muse shopping | LEARN-ONLY
+- DfqjbDTOl1l | @collectivefestivalmgmt | No-caption festival reel | CONTEXT-ONLY
+- Df5mnaWhZDJ | @brfootball | Football world / GTA VI cartoon | CONTEXT-ONLY
+- Df56_hoEXKQ | @abcnews | Meta booth leak at Moscone during Microsoft conference | CONTEXT-ONLY
+- Df4vZjlt8wc | @faizanarran | Log/grass shadow illusion, no caption | CONTEXT-ONLY
+- Df0-vlNA2TO | @cedrick66 | Nothing but gas reel | CONTEXT-ONLY
+- Df5vV4Tt1iY | @ac.c0lvin | Rain-flooded San Francisco street reel | CONTEXT-ONLY
+- Df5xRGJB0Q2 | @dkwann_ | Houston skyline at sunset | CONTEXT-ONLY
+- Df55Xx9gJm0 | @abc7newsbayarea | Ferry riders in choppy Bay waters | CONTEXT-ONLY
+- Df3feL7J88s | @ianjenkins_hitting | Hitting-power reel with comment gate | LEARN-ONLY
+- Df6Dzolxc65 | @kmartinfilms | GTA VI gameplay meme | CONTEXT-ONLY
+- Df6ThqmzJLj | @houseofhighlights | Basketball-arena clip with GTA VI Lucia joke | CONTEXT-ONLY
+- Df5ihaoSP_y | @mcinerneyshane | Mammoth Mountain snow reel | CONTEXT-ONLY
+- Df5iU-wTLwn | @houseofhighlights | GTA 6 basketball-brick/windshield clip | CONTEXT-ONLY
+- Df7HpallxIW | @kprc2 | Houston weather carousel | CONTEXT-ONLY
+- Df6R9qKA1Zb | @celtics | LET'S GO ROOK rookie hype reel | CONTEXT-ONLY
+- Df4-QG0mf19 | @jujutsukaisen | Anime combo clip | CONTEXT-ONLY
+- Df7Wo5ABDVJ | @gamingzar | GTA 6 beach-realism reel | CONTEXT-ONLY
+- DfUbocwAKYw | @yoou.liaaaa | Night-city car ride reel | CONTEXT-ONLY
+- DfJP9lNOw9h | @country_oak_acres | Baby goat Kevin health update | CONTEXT-ONLY
+- Df7ZNYkiDtE | @asherarwine | Fitness/fatherhood Gauntlet reel with DM gate | LEARN-ONLY
+- Df5tLt3qAuA | @specialreport | GTA VI launch figures and PlayStation outage claim | CONTEXT-ONLY (as posted, UNVERIFIED)
+- Df7FbdMzybQ | @houseofhighlights | GTA 6 NPC-fight clip | CONTEXT-ONLY
+- Df5we7qtAH1 | @miamiheat | Heat/Vice City GTA reel | CONTEXT-ONLY
+- Df7WiR_M8hX | @timon.kriek | Faith/relationship one-liner reel | CONTEXT-ONLY
+- Df5DgLCtm_u | @chp_truckee | CHP Truckee snowstorm, chain controls on I-80 | CONTEXT-ONLY
+- Df5UM8ZTlK6 | @gravagerz | Remix-appreciation reel | CONTEXT-ONLY
+- Df54D_xByps | @texanstoro1 | Texans zipline stunt challenge reel | CONTEXT-ONLY
+- Df6xioEjeVl | @dailymail | GTA 6 Leonida satire storyline explainer | CONTEXT-ONLY (as posted)
+- Df8ZM3CK5Ey | @ariacodez | Higgsfield Black Friday: 64% off annual + GTA 6 bundle claim | WATCH
+- Df8ZJYWSPFa | @houstontexans | C.J. Stroud 'H7M' reel | CONTEXT-ONLY
+- Df7ekSXJcqI | @offthepressnews | JPMorgan Chase vendor cyberattack, Visa and Mastercard too | LEARN-ONLY
+- Df7T8WjFhUU | @fieldof68 | Updated Top 25, Houston No. 1 | CONTEXT-ONLY (as posted)
+- Df6qPC2RO1P | @jettfranzen | 'Hear me out on this one' monologue reel | CONTEXT-ONLY
+- Df8HPVzoIP9 | @drivelinebaseball | Maikel Garcia: same swing, different approach | LEARN-ONLY (method + format exemplar)
+- Df8T75TJVXW | @foxweather | Ventura County storms | CONTEXT-ONLY (storm cluster)
+- Df8aoEkqGkq | @dugoutforever | Rockies acquire Davis Martin + Luis Castillo, via Passan | CONTEXT-ONLY (as posted)
+- Df7xf4nhqGz | @cbsla | LA River storm timelapse | CONTEXT-ONLY (storm cluster, as posted)
+- Df7nvoTCfmD | @wesh2 | Central Florida 16 inches of rain | CONTEXT-ONLY (storm cluster, as posted)
+- Df7tb8EFv4R | @riobeauty.mua | Houston MUA reintroduction carousel | CONTEXT-ONLY
+- Df7ECrHtaW7 | @etribune | Fort Lauderdale / Miami airport flooding | CONTEXT-ONLY (storm cluster, as posted)
+- Df6G3VLSpL6 | @carlos.a.realtor | Sunnyvale flooded street | CONTEXT-ONLY (storm cluster)
+- Df7hijOB5Ea | @savannafaithstone | 'A life we don't need an escape from' lifestyle reel | CONTEXT-ONLY (cluster member)
+- Df7Xc1wANDP | @cnbctv | Anthropic rings the Nasdaq opening bell | LEARN-ONLY
+- Df8cf42hnGZ | @kings_slowpitch_softball | Nathan Shrock ~400 ft slowpitch home run | CONTEXT-ONLY
+- Df7Ps0An5u0 | @gamingzar | GTA 6 'Mandy' serial-killer fan theory | CONTEXT-ONLY (cluster member, as theorized)
+- Df7s5mliOtq | @cbsla | Tujunga wash, Studio City timelapse | CONTEXT-ONLY (storm cluster)
+- Df7dMW8o7ZM | @nugget | Asperitas clouds, Gorham, New Hampshire | CONTEXT-ONLY
+- Df8JlpiKHgf | @braden_burcham | Kansas vs Houston 'midnight' CBB complaint | CONTEXT-ONLY (as posted)
+- Df5czhHBVnV | @yung.planet | LA Mission holiday food/essentials drive | CONTEXT-ONLY
+- Df76bzsAgN8 | @kprc2 | Houston Heights police chase ends in tree crash | CONTEXT-ONLY
+- Df8PrryNWGk | @memezar | GTA 6 'Red Hulk / Kyle' side-quest claim | CONTEXT-ONLY
+- Df6agrTRFJS | @faizanarran | No-caption autumn courtyard reel | CONTEXT-ONLY
+- Df7agaaHKpt | @advancedtherapyperformance | '2013 to 2026' staff throwback carousel | CONTEXT-ONLY
+- Df7rjTZCEsT | @foxweather | Waymo stopped in flooded San Francisco road | CONTEXT-ONLY
+- Df7mV3TTB4k | @brkicks | Travis Scott GTA 6 pop-up bank in Miami claim | CONTEXT-ONLY
+- Df6NNR7Nhfx | @209times | NOAA GOES-West view of Pacific atmospheric-river storm | CONTEXT-ONLY
+- Df6Naj1mwRy | @thejosephabell | Cookbook launch day dog tribute post | CONTEXT-ONLY
+- Df7ZuHIK9Xv | @mrsavage | 'MrSavage finds Bigfoot in GTA 6' | CONTEXT-ONLY
+- Df8X-COCpgu | @ianjenkins_hitting | 'How hard was this hit?' batting reel | LEARN-ONLY
+- Df7jYgXhamr | @wcjb20 | GTA 6 reimagines Cedar Key aerial | CONTEXT-ONLY
+- Df7jGRnG6YP | @riserecords | Crown The Empire 'The Fallout' 14th anniversary tracklist | CONTEXT-ONLY
+- Df75jbGyTEy | @lyricalemonade | Pete Crow-Armstrong surprise MVP announcement | CONTEXT-ONLY
+- Df8VUQJuZof | @thebsblr | Pete Rose posthumous presidential pardon graphic | CONTEXT-ONLY (as posted)
+- Df6F8wkBAz2 | @chrisweatherchasing | I-80 Donner Pass winter shutdown | CONTEXT-ONLY
+- Df7CCclg4ka | @appinventiv4ai | 'Countries building GTA 6' developer-count chart | CONTEXT-ONLY
+- Df7UKTxjfJ4 | @scoredowns | Quentin Grimes two-game surge | CONTEXT-ONLY
+- Df7P6LJl5CU | @villainarts | Black-and-grey tattoo feature, Tampa festival | CONTEXT-ONLY
+- Df7eNkhvIA7 | @dallascowboys | Lauren Daigle anthem, Eagles at Cowboys Thanksgiving | CONTEXT-ONLY
+- Df7ArJVtAMj | @faizanarran | No-caption green hills/road walk reel | CONTEXT-ONLY
+- Df52_AsSUTU | @meowwolfhouston | Meow Wolf Houston 'Adela Oceanic Trench' room lore | CONTEXT-ONLY
+- Df7X4h_SsEk | @mammothmountain | Mammoth 20-32 inches of snow in 24h | CONTEXT-ONLY
+- Df5lsM0HZ1I | @leaguefits | 'all smiles here' fashion carousel | CONTEXT-ONLY
+- Df706QUzrP3 | @astros_county | Astros hire Bobby Wilson as bench coach | CONTEXT-ONLY (as posted)
+- Df52dLtEvce | @wethehobby | 5-year-old pulls 1/1 Mahomes Superfractor | CONTEXT-ONLY (as posted)
+- Df3n6bpzvBf | @zoeroseziegler | Bulgarian split-squat gym reel | CONTEXT-ONLY
+- Df55i_9RHZU | @traphouse | Anthropic IPO tweet screenshot, figures verified | LEARN-ONLY
+
+#### 2026-11-20 (100 records)
+
+- Df9CFCQEYGF | @br_hoops + @uhcougarmbk + @big12conference | Houston wins Players Era 8: beats No. 1 Florida and No. 11 Kansas back-to-back | LEARN-ONLY (verified results, filed to the Houston file)
+- Df9oB_tEUCH | @foxweather | Florida catastrophic-flooding warning: Space and Treasure coasts | CONTEXT-ONLY (storm cluster, as posted)
+- Df9nPn9gQTg | @gittrend.io | Marimba: typed decisions about live audio from charcot.ai (the run's tool find) | TEST
+- Df9wh0Fvfj7 | @airlinevideos | Earthquake at LAX caught live: initial magnitude 4.2 report | LEARN-ONLY (verified event, initial figure noted)
+- Df7obghoNhkFdWWMdIhzQpb6umvQcgJpkTi7DA0 | @stevewhaley4 | Outdoor cooking in The Woodlands | CONTEXT-ONLY
+- Df9von3h0UN | @esim3400 | 'Being Fit to Fat' GTA meme collage | CONTEXT-ONLY (cluster member)
+- Df8C3k5SIiv | @therundownai | Banks: customers liable when third-party AI agents are hacked (Family Shield + fleet headline) | LEARN-ONLY (verified, high relevance)
+- Df7oThYqXY- | @engineering_tech_01 | Reinforcement learning trained locally on a 48 GB MacBook Pro, off the rented GPU | LEARN-ONLY (compute-economics data point)
+- Df96fBgpmbt | @pitchingninja | Most Dominant Inning: Gavin Williams immaculate inning | CONTEXT-ONLY (as posted)
+- Df7X_jINsPk | @ando2chill | Stormy weather in Yosemite, Nov 19 | CONTEXT-ONLY (storm cluster)
+- Df9s6fVNlWi | @memezar | IShowSpeed's first GTA 6 arrest: a mobility scooter | CONTEXT-ONLY (cluster member)
+- Df8BMS6A3wK | @nbaonespn | Acuff Jr. and Dillon Brooks jawing | CONTEXT-ONLY
+- Df9FHahsDLa | @uhcougarmbk + @big12conference | 'Vegas witnessed the CULTURE': Houston celebration reel | CONTEXT-ONLY (cluster member of a verified event)
+- Df8OB1nS5t3 | @nflonfox | '@lahjay10_ is QB1 today' one-line caption reel | CONTEXT-ONLY (as posted)
+- Df9xzeIkoZ3 | @californiapost | 4.4-magnitude quake near Commerce (USGS verified, revision pair with selected 04) | LEARN-ONLY (verified event + revision pattern)
+- Df7qg1_Po1p | @madesocial_htx + @raventowerhtx | Houston creative networking night at Raven Tower, tonight 5-8pm | CONTEXT-ONLY (local market colour, event today 5-8pm, nothing booked)
+- Df7a2AURyAR | @justjosephd | 'Who's leaving vs who's leading' motivation reel | CONTEXT-ONLY
+- Df6RFrdvLRD | @dr.nicolefein | 'A bit of sunshine' (vet + dog) | CONTEXT-ONLY
+- Df8r5NyibwG | @abc7chicago | Pokemon cards theft, about $10,000, Chicago card shop | CONTEXT-ONLY (as posted)
+- Df8JAa1vF4b | @krystinawanders + @staylocaltahoe | South Lake Tahoe snow, bird's-eye drone reel | CONTEXT-ONLY (storm cluster)
+- Df8iK8gi_Wi | @funnyhoodvidz | Horror-film explainer reel (Obsession, Curry Barker) with a GTA 6 on-screen frame | CONTEXT-ONLY
+- Df7lwahAOP9 | @tahoesnaps | Tahoe storm watch: closures, avalanche danger, chains required | CONTEXT-ONLY
+- Df8vU73zpTk | @houseofhighlights + @bleacherreport | 'Fadeaway dunk before GTA 7' reel | CONTEXT-ONLY
+- Df5TQZ0oBQ0 | @engineering_tech_01 | 'Gama' walking robot reel (same creator as selected 08) | LEARN-ONLY (creator pattern only)
+- Df78coLuWei | @jamiemspiker | Dad-joke photo reel ('cut it off' dad) | CONTEXT-ONLY
+- Df7aqQ4h6eV | @americasnewsroom | BREAKING claim: NSA facing a third day of internal communications outage (UNVERIFIED) | LEARN-ONLY (unverified claim, filed as such)
+- Df8hA_NqAPL | @texasmbb | Texas player 1,000 career points dunk reel | CONTEXT-ONLY
+- Df97Znljse_ | @gorilla.tcg | Top 15 Supreme Victors Pokemon cards with full TCGPlayer price list | CONTEXT-ONLY (as posted)
+- Df8UeCSjGp8 | @weathernation | I-80 winter-storm chaos; 30 inches in Soda Springs | CONTEXT-ONLY
+- Df98Sq4jG1S | @wethehobby | $1 Topps Chrome Football packs tonight 7-10 PM ET; FanCash offer | CONTEXT-ONLY
+- Df7xaqLI_OF | @statline | Julius Randle 'one of the worst games' reel | CONTEXT-ONLY
+- Df8gGmqRXXr | @estrella530 | 'Real Talk' speaking reel | CONTEXT-ONLY
+- Df8sRHKBP3Y | @cnn | Anthropic payday reel: staff equity figures (CNN verified) | LEARN-ONLY
+- Df9B7kZEQo2 | @marchmadnessmbb + @uhcougarmbk | 'Wire-to-wire W for No. 8 Houston' vs No. 11 Kansas graphic | CONTEXT-ONLY (cluster member)
+- Df8TM6WSWpz | @nfl + @houstontexans | Dog on the field reel, Texans co-post | CONTEXT-ONLY
+- Df8OyERnARJ | @cbsla | LA County flooding; 2.26 in/hr in Sepulveda Canyon | CONTEXT-ONLY
+- Df8iC3XqVD2 | @laneondeck + @ianjenkins_hitting | One-handed home-run challenge reel | CONTEXT-ONLY
+- Df8cDduPwbv | @m.jeannette.b | Disneyland guessing-game reel | CONTEXT-ONLY
+- Df8fqLpz1XA | @riley_monthule | Two-day Tahoe storm deck timelapse | CONTEXT-ONLY
+- Df8sMWfzwoM | @houseofhighlights + @bleacherreport | Timberwolves announcers disbelief reel | CONTEXT-ONLY
+- Df83St8RbHN | @cbssportscbb | JoJo Tugler pass highlight reel | CONTEXT-ONLY
+- Df99hB4uYxo | @bleacherreport + @brfootball | NYC Mayor Mamdani Achilles injury playing soccer; boot 6-8 weeks | CONTEXT-ONLY (as posted)
+- Df79MTqzPs4 | @certified_auto_collision | Sun Valley, CA auto-collision shop promo reel | CONTEXT-ONLY
+- Df8ufO_JvJM | @cbssports + @nfloncbs | Texans fans reel | CONTEXT-ONLY
+- Df7ufWTCrUx | @yahoosports + @allthingswnba | BREAKING graphic: Feliciano/Jones closing in on LA Sparks at $750M; Padres $3.9B | CONTEXT-ONLY (as posted)
+- Df9-CkHqeHs | @bobmenery | Kick.com room promo reel | CONTEXT-ONLY
+- Df87J7JIbiZ | @edmmusic | RUFUS DU SOL 'Innerbloom XI' (Hans Zimmer treatment), released Nov 20 | CONTEXT-ONLY
+- Df7w-OgBa_4 | @mikedenim | Manhattan Beach waterfalls rare-flow reel | CONTEXT-ONLY
+- Df-3SG6IBHo | @samanthashlleyyy | 'me again' concert carousel | CONTEXT-ONLY
+- Df-Xm6fMJ1g | @marc.kaz | Higgsfield Black Friday, second telling | WATCH (repeat sighting; verified discount, unverified bundle)
+- Df-uyPwvhpF | @mlb | Dodgers acquire Royce Lewis | LEARN-ONLY (verified transaction)
+- Df-cYR7S-yO | @americarpts | NASDAQ plunges, wipes out 2026 gains | LEARN-ONLY (verified event)
+- Df92-1nmwly | @houstontexans (+ @nfl and 4 others) | Liza Koshy cheer carousel | CONTEXT-ONLY
+- Df71FD4I2Ty | @fujjimia (+ @corse_ile_de_beaute) | Sunset Art reel | CONTEXT-ONLY
+- Df-f0ZjzA8c | @houseofhighlights | Hope my guy feels better soon | CONTEXT-ONLY
+- Df-tmttS_tF | @jacksonhole | Current conditions, Jackson Hole | CONTEXT-ONLY (storm cluster)
+- Df_BLW5K_L_ | @ianjenkins_hitting | 'Tough' dugout reel | CONTEXT-ONLY (as posted)
+- Df-H5lpxqm2 | @jschecker (+ 3 others) | Daytona Beach flooding road closure | CONTEXT-ONLY (storm cluster)
+- Df-upZAo_r- | @hoodratchetv | Burgin sentenced to five and a half years | CONTEXT-ONLY (as posted)
+- Df-VV2-PwnM | @adventurechasingduo | Yosemite conditions, Nov 20 | CONTEXT-ONLY (storm cluster)
+- Df-xDQtSyNw | @houstontexans (+ @sports) | A good Friday indeed | CONTEXT-ONLY (cluster member)
+- Df9mupUA2KH | @stvnews | Stone of Destiny case smashed, Perth Museum | CONTEXT-ONLY (as posted)
+- Df9XOPRhgWJ | @travelwithashad | No-caption reel | CONTEXT-ONLY
+- Df-xYQ_zSm7 | @houseofhighlights | Boy-with-ball street clip | CONTEXT-ONLY
+- Df-QuBIia4p | @abc7la | Commercial fire near the quake epicenter, El Monte | LEARN-ONLY (cluster member of a verified event)
+- Df_BPeMRxsP | @i70things | Dancing through an I-70 closure | CONTEXT-ONLY (storm cluster)
+- Df-VGD3OH06 | @jon_thadon2 / @markitmellc (+ 2 others) | TWEEN TIMES (AI-flagged) | CONTEXT-ONLY
+- Df-Z-Z6goNy | @nfloncbs | Most difficult QB to gameplan against? | CONTEXT-ONLY (as posted)
+- Df-bbffk2H_ | @theblazetv | Fentanyl-by-boat down 97% claim (reposted tweet screenshot) | CONTEXT-ONLY
+- Df9Y_phxbBT | @paco.eckstein | Iciest swim cinematic reel; Alpine Gold LUT locator | LEARN-ONLY (locator only)
+- Df-cNuMDZYb | @brfootball / @bleacherreport | Tom Brady bought ownership shares in Chelsea | LEARN-ONLY (verified as reported)
+- Df9xFhiCJOX | @abc7la | USGS downgrades Commerce quake to magnitude 4.2 (final) | LEARN-ONLY (verified event, arc closed)
+- Df-bHxCjhFF | @minxie_mimieux (+ @hobhouston) | Last chance burlesque night, House of Blues Houston | CONTEXT-ONLY
+- Df8jmhAlCM3 | @adamschefter | C.J. Stroud is dealing game reel | CONTEXT-ONLY
+- Df-ip1uE_bc | @bleacherreport (+ @brfootball) | Mamdani Achilles carousel | CONTEXT-ONLY (cluster member)
+- Df9tnyUuoKw | @hedoniaru | No-caption reel, G-Eazy audio | CONTEXT-ONLY
+- Df92SPgoT68 | @nugget | Cat at 1 and at 18, coat turned grey | CONTEXT-ONLY
+- Df-u4KyjNPa | @foxweather | Dangerous blowing snow on I-80, Wasatch Back, Utah | CONTEXT-ONLY
+- Df-FeCKADOE | @shootwithali | Alt-fashion jacket reel (Black Parade but chic) | CONTEXT-ONLY
+- Df8jPLws49s | @ryanrongg (+ @foreskins) | I want wings: black Lamborghini Revuelto at night | CONTEXT-ONLY
+- Df-9vrwI0ex | @mlb | Non-tendered players who became free agents (10-slide carousel) | CONTEXT-ONLY (as posted)
+- Df-hzxxtqGn | @willcainshow | Anthropic shares tumble one day after going public | LEARN-ONLY (verified, duplicate telling)
+- Df-Ly-QRX_3 | @secret_dallas (+ @secrethouston) | Immersive ogre-swamp getaway opening outside Fort Worth | CONTEXT-ONLY
+- Df8atvFgdrN | @_pentaki | Life in NYC night skyline reel | CONTEXT-ONLY
+- Df-Bd3MR8l2 | @timthetatman | I'm good bro GTA 6 streamer reel | CONTEXT-ONLY
+- Df-MjDNB8Ay | @ksatnews | I-35 crash viewer video, San Antonio | CONTEXT-ONLY
+- Df-5UHxtXdV | @fromashestonew | Reflections Tour dates, Mar 12 to Apr 18 | CONTEXT-ONLY
+- Df-fbqSSMZH | @shams (+ @nbaonespn) | Brandon Ingram returns after May Achilles surgery | CONTEXT-ONLY (as posted)
+- Df-IZ9-Rr6Z | @rocksound (+ @baileyspinn and 2 others) | Motionless In White joined by Bailey Spinn in Newark | CONTEXT-ONLY
+- Df9cZhuBfBE | @loganhous | No caption visible | CONTEXT-ONLY
+- Df91IspCZJA | @houstontips | Houston built a Moon, indoors: Texas A&M Space Institute facility | LEARN-ONLY (as posted)
+- Df89tQ_THXf | @houseofhighlights | KAT postgame bars after beating the Timberwolves | CONTEXT-ONLY
+- Df93XjRxFNn | @cbsnewyork | Water-main break geyser, Route 17 closure, Hasbrouck Heights NJ | CONTEXT-ONLY
+- Df-8t6fl5-_ | @meowwolfhouston | Meow Wolf Houston retail shop gift pitch | CONTEXT-ONLY
+- Df8islHxFry | @faizanarran | No caption visible | CONTEXT-ONLY
+- Df9ymp8qxwY | @therundownai | Tufa Labs tufazip at the Large Text Compression Benchmark | LEARN-ONLY (verified, high pattern value, no deployable use)
+- Df94ygFx5eX | @collegesportsonly | Houston about to rocket to the top of the polls | CONTEXT-ONLY (cluster member of a verified event)
+- Df9-07cAJKK | @foxweather | More than a dozen earthquakes rattle California near Pinnacles | CONTEXT-ONLY (cluster member)
+- Df9-n-tRiPf | @big12conference / @playersera (+ 3 others) | Reliving that championship feeling court-entry reel | CONTEXT-ONLY (cluster member)
+- Df-m2CdSV7Q | @brwalkoff | Mets initial offer to Tarik Skubal revealed | CONTEXT-ONLY (as posted)
+
+#### 2026-11-21 (106 records)
+
+- Df_0Q13GVdH | @gittrend.io | Linger, local personal AI agent | TEST
+- DgAcGmuBGsL | @petethamel | 'Latest from @collegegameday' | CONTEXT-ONLY
+- DgAaUk5v3yP | @indianambb | 'Good morning, Hoosiers.' | CONTEXT-ONLY
+- Df7aBKXjFkT26yaMo8q9OLi3cd6wdiQWQJ8tOw0 | @stevewhaley4 | Birthday for Reggie Williams (AI-flagged carousel) | CONTEXT-ONLY
+- Df-g3nDsIjO | @rewerggg | No-caption reel | CONTEXT-ONLY
+- Df-POAMiUNF | @cityofsteamboat | Snowy downtown Steamboat | CONTEXT-ONLY (storm cluster)
+- Df_JSf6qRSP | @christian23pena | 'W @russ', Houston mural crowd | CONTEXT-ONLY
+- Df_AW1uKXzM | @wgnnews | Chicago Christmas tree lit | CONTEXT-ONLY
+- DgAagDVpLz2 | @nflonprime | Liza Koshy, Texans cheerleader mic'd up | CONTEXT-ONLY
+- Df-_bRxjZmB | @foxweather | Magnitude 6.7 earthquake near Lima, Peru | LEARN-ONLY (verified event)
+- Df_bLJvuBoe | @bleacherreport / @houseofhighlights | George Lopez at Bulls-Wizards | CONTEXT-ONLY
+- Df_Kn8VFvtu | @uhcougarsoccer | 'SAMI MAKES HISTORY', Houston 3-Texas 3 OT | CONTEXT-ONLY (cluster member)
+- Df-a502oTyu | @nugget | Coldplay 'The Scientist' origin story | CONTEXT-ONLY (as posted)
+- Df_SjBaCQ7O | @11alive | Man in custody, Gwinnett County | CONTEXT-ONLY (as posted)
+- DfwFgmduNm3 | @ballinbarbies | Desert-fox fact over a suggestive photo | CONTEXT-ONLY
+- DgAgyi5mzFr | @grace.mitscherlich | ScareScore at Paranormal Activity | LEARN-ONLY (verified, pattern value only)
+- Df55WXdRNma | @batflipcenter_ | 'Did Fiers do the right thing by snitching?' | CONTEXT-ONLY
+- Df_cBDEPL6N | @bleacherreport / @br_cfb | Ducks hitting Steph's 'night-night' celly | CONTEXT-ONLY
+- Df-bVKOxi2M | @nicknatarioabc13 / @abc13houston | Texas A&M Space Institute, $200M | CONTEXT-ONLY (as posted, cluster member)
+- Df_El-FzBqv | @houseofhighlights | 'Housekeeping Olympics', floor-scrubber racing | CONTEXT-ONLY
+- Df_bxDKqRvi | @indianambb | 'One for the books.' | CONTEXT-ONLY
+- Df-hvasyDqZ | @dugoutforever | Gavin Sheets signs a 3-year, $11M extension with the Padres | LEARN-ONLY (verified transaction)
+- Df-tA7nAA0D | @kxan_news / @nick_bannin_meteorologist | Thanksgiving cold update (Central Texas) | CONTEXT-ONLY (storm cluster)
+- Df_RuvOCiGB | @funnyhoodvidz | Texans 26, Colts 3 meme (Mac Miller audio) | CONTEXT-ONLY (as posted)
+- Df-8khXiOYq | @bear | 'trust no girls' reel | CONTEXT-ONLY
+- Df_Us-ECFaP | @foxweather | Ring of Fire: 177 magnitude 4.0+ quakes in 7 days | CONTEXT-ONLY (quake cluster, as posted)
+- Df-EdwiBDtt | @jasmine_tondryk | Good Night Lights at Golisano Children's Hospital | CONTEXT-ONLY
+- DgAeGfQor_G | @hoodratchetv | FBI investigating a suspected cyberattack on the NCIC criminal database | LEARN-ONLY (verified core, Family Shield awareness)
+- Df_LLVXqZTw | @uhcougarsoccer | 'our people' reel (Cougars soccer) | CONTEXT-ONLY
+- Df2jf9EofF_ | @moonandparis | 'What if it all works out?' carousel | CONTEXT-ONLY
+- DgAUDP6gAvc | @hanzbeats | 'Lost' reel | CONTEXT-ONLY
+- Df_U_hWp6XE | @dr.nicolefein / @sown_thepa | 'The crossover we didn't know we needed, FIGS x NBA' reel | CONTEXT-ONLY
+- Df_fljhz99h | @houseofhighlights / @bleacherreport | 'KD watching Sengun cook defenders' reel | CONTEXT-ONLY
+- Df7Pt4tB5o1 | @tobin.yates | 'out cold', hiking/mountains reel | CONTEXT-ONLY
+- DgAe5MINjWq | @secrethouston / @secret_dallas | Texas could change its state bird to the golden-cheeked warbler | CONTEXT-ONLY (as posted)
+- Df_WwmySgae | @thesupermascot / @nuggets | 'How'd I do?' mascot reel | CONTEXT-ONLY
+- Df-q70LFfAo | @nickelodeon / @nicksportstv | 'FIRMLY GRASP IT #NFL @nyjets' carousel | CONTEXT-ONLY
+- Df_J6FADHn9 | @cbsla | Teen on a minibike leads an LAPD pursuit through South LA | CONTEXT-ONLY
+- Df_R0osTr8j | @houseofhighlights | 'Bro was NOT happy' reel | CONTEXT-ONLY
+- Df-FpDED3Ea | @ontheradarradio | Kodak Black 'On The Radar' Freestyle, Part 2 | CONTEXT-ONLY
+- Df-IL38Bc5t | @sephora / @goodnewsdog | 'No purse, no problem.' | CONTEXT-ONLY
+- Df-9VsxjrvE | @uhcougarsoccer / @houstoncougars | 'The first NCAA Tournament goal in program history' reel | CONTEXT-ONLY
+- Df-kitfiA_1 | @toppsdugout / @mlbtheshow | Juan Brito called up while playing MLB The Show; Rookie Debut Autograph card | CONTEXT-ONLY (as posted)
+- DgAcyrFDTgK | @foxweather | Florida police checking on neighbours after devastating flooding | CONTEXT-ONLY
+- Df-dN2Zy7tZ | @nickshirley | Learning Center Christmas sweater / meals reel | CONTEXT-ONLY (as posted)
+- Df_XRdYh-eP | @cfbonfox / @oregonfootball | Dylan Raiola's reaction to a Dakorien Moore TD | CONTEXT-ONLY
+- Df-sv3sSduS | @deanothebarber_ | 'Truth' reel, on-screen Christianity text | CONTEXT-ONLY
+- DgATalIFyBx | @kprc2 | Man found dead in a flooded elevator shaft of an abandoned Houston building | CONTEXT-ONLY (as posted)
+- Df_hctbznuV | @houseofhighlights | 'So close' reel | CONTEXT-ONLY
+- Df-MBIiHBZF | @gittrend.io | NVIDIA SkillEvaluator | TEST
+- DgA4iQ9AkJP | @gittrend.io | OpenMotion, open-source agent video studio | TEST
+- DgA7I-4BMDk | @dugoutforever | Ketel Marte trade 'inevitable' | LEARN-ONLY (verified core)
+- DgBmLvFEfM5 | @9newsdenver | I-70 closed, snow at Red Rocks | CONTEXT-ONLY (storm cluster)
+- DgBEZLmxNTY | @brigitteortizofficial | Tereza Suessman dresses | CONTEXT-ONLY
+- DgBaqeGNYBN | @lossooners | Tory Blaylock touchdown, OU 14, TAMU 7 | CONTEXT-ONLY
+- Df_AEEQknaJFN8scUvOjfjDnHyG8iqvWIoCMK80 | @jodie.linn | Thanksgiving feast carousel (6 slides) | CONTEXT-ONLY
+- DgBUiMdhauS | @weshtonymainolfi | Florida thunderstorm, funnel clouds | CONTEXT-ONLY (storm cluster)
+- DgBaZNcK5fP | @dugoutforever | Mets' Skubal offer 'may not be enough' | LEARN-ONLY (verified core)
+- DgA2VhmOeIr | @mlb | A.J. Ewing, 8-year Mets extension (as posted) | CONTEXT-ONLY (as posted)
+- DgBS1yBhG5v | @itsgrls | 'donde? nitro en nyc?' | CONTEXT-ONLY
+- DgBd464pmlb | @houseofhighlights | Monte Harrison, baseball to college football | CONTEXT-ONLY
+- DgBQp4fyTeH | @houseofhighlights | Kiss-cam couple, 'Glad they're OK' | CONTEXT-ONLY
+- DgBE3Bbgt6s | @espn | Couple at a game, 'made up with a kiss' | CONTEXT-ONLY
+- DfzvDdRkehf | @secrethouston | Lizzo leads Houston's Thanksgiving parade (free, Nov 26) | CONTEXT-ONLY (as posted)
+- DgBVUI1Bcxo | @ktla5news | Meteor over Menifee | CONTEXT-ONLY (as posted)
+- DgAeaZbS46d | @evergreenexperience | First weekend of snow in Colorado | CONTEXT-ONLY (storm cluster)
+- Df-CHLNxILn | @secret_dallas | Texas's first White Castle, Dec 1 (as posted) | LEARN-ONLY (as posted, dated local fact)
+- DgAbmqcBDFf | @mountainrecovery | '11/21/2026 I70 is CLOSED' | CONTEXT-ONLY (storm cluster)
+- DgA0s97IybL | @mlb | Top 100 Plays of 2026, Nos. 70-61 (carousel, 10 slides) | CONTEXT-ONLY
+- DgBBJ9Upu_M | @thebsblr | Trump on Clemens and Bonds, Hall of Fame | CONTEXT-ONLY (as posted)
+- DgBJGVJuqDF | @coachdancasey | 'this game is going to be a bloodbath' reel | CONTEXT-ONLY
+- DgBTpKPAFqH | @biblicalbradley | Sincere-love verse reel | CONTEXT-ONLY
+- DgALinMF4QQ | @cbs6 | Texas Beach Bridge, Richmond, reopened | CONTEXT-ONLY
+- DgBlyLns7br | @fitbymase | Gym reel tagging @getcoachvault | CONTEXT-ONLY
+- DgAcA5OxhBX | @weatherprofjeffberardelli | Florida deluge: 22-inch max, 40-inch November total | CONTEXT-ONLY (storm cluster, as posted)
+- DgBkEiJSqWz | @draftkings | Thanksgiving-plate joke reel | CONTEXT-ONLY
+- DgBbhHLCRRK | @9newssydney | Sydney heatwave alert | CONTEXT-ONLY
+- DgA-jW_vhgq | @houseofhighlights | Jeremiah Smith / Ohio State reel via Fox Sports | CONTEXT-ONLY
+- DgBfgP3T8s6 | @domislivenews | Players run off field in Mexico after gunfire outside Guasave stadium | LEARN-ONLY (as posted, situational/Family Shield awareness; not cross-checked this run)
+- DgA2R60EslN | @aljazeeraenglish | Trump responds on Fox News to FBI NCIC hacking reports | LEARN-ONLY (verified cluster)
+- DgAa9dAtoUe | @punchoutpitch | Marte trade 'inevitable if not imminent' (Rosenthal) | CONTEXT-ONLY (cluster member)
+- DgBf26xhfZp | @weshtonymainolfi | Tornado-warned storm south of Brevard County | CONTEXT-ONLY (storm cluster)
+- Df_Csa_xkJy | @danielluriesf | Call with NOAA/NWS about a hurricane / La Nina | CONTEXT-ONLY
+- DgAjeEFzPs9 | @houseofhighlights | 'Lucia got bro in trouble' reel via @itsrosy | CONTEXT-ONLY
+- DgAnrKWhF7F | @collegegameday | Two attempts at a $2.25 million prize (McAfee Show / The Rock) | CONTEXT-ONLY
+- DgAyUpNqXQJ | @sfchronicle | El Nino tides / Bay Area king-tide flooding photo | CONTEXT-ONLY (storm cluster)
+- DgBl2vDs05w | @fitbymase | Second gym reel from the same creator | CONTEXT-ONLY
+- DgAwDaGhdAM | @cityofmiamigardens | NWS Tornado Warning radar map | CONTEXT-ONLY (storm cluster)
+- DgAv06Yu1Mf | @bleacherreport | Benny the Bull / GTA 6 introductions reel | CONTEXT-ONLY
+- DgALi3TBIpJ | @gamingzar | 'For family' music reel | CONTEXT-ONLY
+- Df_WM-fFNOw | @9newsdenver | Fan experiences around the team's Dolphins matchup reel | CONTEXT-ONLY
+- Df0Dy_fEYfE | @ariacodez | 'Comment CODE' gate for a master list of secret iPhone codes | CONTEXT-ONLY
+- DgAu8HBCmAa | @foxweather | Florida Tornado Warning, Broward / Miami-Dade | CONTEXT-ONLY (storm cluster)
+- DgAx4E9hgPN | @barstoolcfb | Dolly Parton reel | CONTEXT-ONLY
+- DgA_B28F7Js | @tmztv | OsamaSon Terminal 5 concert chaos photo | CONTEXT-ONLY
+- DgA5ydLAQ9a | @sweeenie | Fox News appearance / city walk reel | CONTEXT-ONLY
+- Df9zdYzCJFO | @official_cybernews | GrapheneOS, Pixel-only hardened mobile OS | LEARN-ONLY (verified)
+- DgBGNOaGDP4 | @mlbhallofgood | 'TIME TO VOTE' Dante Bichette case carousel (2 slides) | CONTEXT-ONLY (as posted)
+- DgAz8Kzjn4F | @fox13seattle | Trump administration releasing government documents photo | CONTEXT-ONLY
+- DgAmh4LlDQT | @vail.colorado | 7 inches of snow reported overnight, Nov 21 (carousel, 4 slides) | CONTEXT-ONLY (storm cluster)
+- Dfh3ccoAySm | @mlbonfax | Astros / owner Jim Crane agreement headline (truncated) | CONTEXT-ONLY (truncated)
+- DgAZRM0COxf | @cindis_hope | 'Together, we GIVE HOPE' photo | CONTEXT-ONLY
+- Df_4N-WpFpp | @traphouse | Market-loss claim, $7.4 trillion this week (UNVERIFIED) | CONTEXT-ONLY (quarantined figure)
+- DgBmVo7x4L3 | @elevationworship | Gratitude worship reel | CONTEXT-ONLY
+- Df-ypJMGGxr | @todayyearsold | Trump/Xi/Putin first-meeting nuclear claim (carousel, 2 slides) | CONTEXT-ONLY (as posted)
+- DgBhnZDjGtG | @foxweather | Florida tornado warning, funnel cloud over Boynton Beach | CONTEXT-ONLY (storm cluster)
+
+#### 2026-11-22 (100 records)
+
+- DgCVwC0n8x4 | @gittrend.io | TOP 10 GITHUB TODAY carousel - 10 repos, verified at GitHub | TEST (bundle)
+- DgBI5sahOqx | @texasfootball | Texas football highlight reel - 'DOING WHAT HE DOES BEST' | CONTEXT-ONLY
+- DgDFNfGltUV | @secrethouston | Houston ranked 2nd most sinful city in America (WalletHub 2026) | LEARN-ONLY
+- Df2xzx9y1jQ | @wellthatsobvious | 'Basically' selfie repost | CONTEXT-ONLY
+- DgDFCKIoLv6 | @foxweather | Miami Tornado Warning - Hialeah storm clouds | CONTEXT-ONLY
+- DfASjPbBYLd | @ymirstudi0 | AI space/nature visual poem - 'Somewhere between atoms and infinity' | CONTEXT-ONLY
+- DgB2Ax2sGIL | @samanthathebat | 'Local texas gems' photo outing reel | CONTEXT-ONLY
+- DgBpPRSz1Ff | @houseofhighlights | Wemby opening-minutes reel - 'Game just started and Wemby already going insane' | CONTEXT-ONLY
+- DgBMz22jE92 | @ryanhallyall | Iowa blast plume / Army permit litigation explainer | LEARN-ONLY
+- DgDF6x6Ajvy | @iprevailband | I Prevail Thanksgiving concert reel | CONTEXT-ONLY
+- DgBIvJWnB46 | @wowt6news | Nebraska storms field, beats No. 14 Ohio State | CONTEXT-ONLY
+- Df-RcetSuVa | @wiseguysonly | Tony Soprano / Linkin Park alternate-universe meme | CONTEXT-ONLY
+- DgB4p0px03H | @cbsnews | Confirmed tornado over Kings Point, Florida | CONTEXT-ONLY
+- DgBFjh6PUtL | @bleacherreport | Jeremiah Smith 'generational talent' reel | CONTEXT-ONLY
+- DgBzkw4BYMM | @spacedoutlauren | Captionless reel (Kelly Clarkson 'Breakaway') | CONTEXT-ONLY
+- DgCDAuKzXmH | @houseofhighlights | 'Wemby shooting his shot at Selena Gomez after dropping 50-PTS' | CONTEXT-ONLY
+- DgA95KLyrgO | @vegasbrunchboys | Kacey Musgraves Disco Rodeo, Las Vegas Strip | CONTEXT-ONLY
+- Df_6qMxN_8- | @faizanarran | Captionless reel, gold band frame (fourth sighting) | CONTEXT-ONLY
+- DgCAGJ2G-tE | @babiidanii | 'Niis in Santa Ana' concert carousel | CONTEXT-ONLY
+- DgB93N5g_zE | @jewishbreakingnews | 'White-eyed moment' at Mayor Mamdani press conference | CONTEXT-ONLY
+- DgCH1ERROuB | @secnetwork | Georgia player scores a TD instead of fixing his chin strap | CONTEXT-ONLY
+- DgC6pEQh0Dh | @miraclesmithmusic | 'SOMEBODY STOP AND SAY THANK YOU, JESUS' worship reel | CONTEXT-ONLY
+- DgBriC5NjxS | @hoodratchetv | Miley Cyrus / Maxx Morando Palm Springs wedding | CONTEXT-ONLY
+- DfqFabNxKO_ | @brianmctaggartmlb | Brad Ausmus arrives in Houston ahead of Astros manager news conference | CONTEXT-ONLY
+- DgCBT2GOPg1 | @bleacherreport | Wemby postgame quote after the 50-point game | CONTEXT-ONLY
+- DgB473Rzmv5 | @houseofhighlights | 'Wemby trolling after insane game' | CONTEXT-ONLY
+- DfqWjMcSvZk | @brwalkoff | 'YORDAN BRINGS THE MVP AWARD BACK TO HOUSTON' | CONTEXT-ONLY
+- DgDCB0FuMlm | @nfloncbs | Wu-Tang Clan Week 11 lead-in reel | CONTEXT-ONLY
+- DgA1lE8S8_k | @drone_guy650 | King tides returning this weekend + rain | CONTEXT-ONLY
+- DgBx0sbx0El | @leaguealerts | 'OMG ANDRE DRUMMOND WHAT??' reel | CONTEXT-ONLY
+- DgCIgBZOo4L | @bleacherreport | Michigan QB hit into the cheer team | CONTEXT-ONLY
+- DgA7oVmmJBw | @foxweather | San Francisco king-tide alert, water at SFO escalators | CONTEXT-ONLY
+- Df-J-MAxOd9ZUkwmisEDAgmwUMfgbKn-2AgqSY0 | @stevewhaley4 | Empire Of The Sun 'Walking On A Dream' reel, no caption | CONTEXT-ONLY
+- DgBWVGFvlRm | @kda.tx | 'Horns by a million' Texas reel | CONTEXT-ONLY
+- DgBFQ5iC1Ca | @steveram3 | 'Breaking News: FBI Hacked' reel | CONTEXT-ONLY
+- DgCg5MlEyfR | @bbcnews | Mexican drug lord on FBI 10-most-wanted list arrested after a shoot-out | CONTEXT-ONLY
+- DgBab_KKvoZ | @dugoutforever | Nolan Arenado willing to move to first base for the Diamondbacks | CONTEXT-ONLY
+- DgCNgdiOkoN | @cbssportscfb | 'What just happened?' reel | CONTEXT-ONLY
+- DgB1EcCk7v- | @esim3400 | 32:08 video, no caption in feed excerpt | CONTEXT-ONLY
+- Df8E2dql-rH | @wowt6news | Omaha Police arrest two men connected to at least 30 burglaries | CONTEXT-ONLY
+- DgCD89ix24J | @leaguealerts | 'ACUFF trying his best to win' reel | CONTEXT-ONLY
+- DgB6TZnHwA4 | @local12wkrc | Cat escaped its kennel mid-flight, Delta Boston-Tampa | CONTEXT-ONLY
+- DgBHAtWhFFA | @barstoolsports | 'This was actually a massive win for Ryan Day!' photo | CONTEXT-ONLY
+- DgBddVJRztZ | @secnetwork | Interception, ball tossed to Bevo | CONTEXT-ONLY
+- DgBqwf4KNnp | @sfchronicle | SFO king tides: seawater reached the escalators in about two hours | CONTEXT-ONLY
+- DgB1rDhFgju | @brfootball | KC Current win the NWSL Championship | CONTEXT-ONLY
+- DgAgO_oxhsY | @houstonstringer_com | Body recovered from Buffalo Bayou, downtown Houston | CONTEXT-ONLY
+- Df8BzClshm5 | @punchoutpitch | Ketel Marte reportedly asking for a trade; Diamondbacks asking price 'very high' | CONTEXT-ONLY
+- Df99lTvSkhj | @brwalkoff | Jonathan Loaisiga signs two years / about $18M with the Yankees | CONTEXT-ONLY
+- Dfay4DNzeFO | @03traveller62 | Far-north WA heatwave / thunderstorm line reel | CONTEXT-ONLY
+- DgC9FnAR2lB | @nugget | Sylvester Stallone / Butkus tattoo story photo | CONTEXT-ONLY
+- Dc_2Y1qI0ZH | @byimraaan | 'Time feels this fast when you live from the beginning to an end' reel | CONTEXT-ONLY
+- DgCEfTCjBPr | @gittrend.io | 'Comment prism' gate - FortoGraphy/prism-download-manager, provenance-resolved | TEST
+- DgBQFn5BrQh | @huskerfootball | 'Dub from above' Nebraska reel | CONTEXT-ONLY
+- DgEAXFVMzY6 | @punchoutpitch | Mets spending / Skubal $450M graphic | CONTEXT-ONLY
+- DgDUFVyIDM9 | @lasthumannode | GitHub's Most Starred, week of Nov 22 - 5 repos, verified at GitHub | TEST (bundle)
+- DgD4V1RvqnK | @dugoutforever | Skubal 9yr/$450M, most expensive pitcher contract ever (as posted) | CONTEXT-ONLY
+- DgAzCjeCwPU | @muse | Vegas race gift sidequest with Muse (namesake product) | CONTEXT-ONLY
+- DgDd009hhbz | @dugoutforever | Yankees checked in on Brandon Lowe (per Heyman, as posted) | CONTEXT-ONLY
+- DgEFGDDAo0D | @reedtimmer | Tornado of the year candidate, Table Grove, IL, Jun 11 2026 | CONTEXT-ONLY
+- DfoEbi9AR3H | @uhcougarmbk | COOGS WIN, Houston Cougars | CONTEXT-ONLY
+- DgDXanmSapE | @nflonfox | Megan Olivi composure clip, FOX Sports | CONTEXT-ONLY
+- DgEKS82RO40 | @aitechorigin | R3NEGADE ground robot launched 18 attack drones, Germany exercise (as posted) | CONTEXT-ONLY
+- DgDNCUfiCHW | @cbsla | About 3,500 flights delayed, Delta automation issue, FAA ground stop at ATL (as posted) | CONTEXT-ONLY (LEARN-ONLY for the fallback-procedure lesson)
+- DgDUsQuFxhG | @tmztv | Delta outage, weight-and-balance, 20% of flights delayed (as posted) | CONTEXT-ONLY
+- DgDqPYdPBeW | @dugoutforever | Luis Gil / Tigers 1yr, $2.3M (per Passan, as posted) | CONTEXT-ONLY
+- Df1dRtYtsel | @pawblo.adventures | Dog in car, German caption, Rack City audio | CONTEXT-ONLY
+- DeDUAclDas5 | @jakegrantwx | Snow leopard cub debuts at Bronx Zoo | CONTEXT-ONLY
+- DgD5Ud2D4kA | @mlb | Lindor reacts to Skubal signing, carousel 3 slides | CONTEXT-ONLY
+- DgDtSjnh33z | @nflonfox | Bucs sent 3 former Lions as captains vs Detroit | CONTEXT-ONLY (situational-reading note retained)
+- DgD1xAzozET | @danielatejedad | Jackson Hole bison carousel, 13 slides | CONTEXT-ONLY
+- DerlIUdxFta | @muse | Kimi Antonelli / Kristen Kish queso e pepe food truck (namesake product) | CONTEXT-ONLY
+- DgD1bmHJaQv | @houseofhighlights | Skubal to Mets, carousel 2 slides (via Heyman) | CONTEXT-ONLY
+- DgADEFqytWR | @litqueenstaffords | Stafford dog in his pool | CONTEXT-ONLY
+- DfI36MzFPkD | @mlbonfox | Astros hired Randy Flores as GM (deep-read) | CONTEXT-ONLY
+- DgDtmcDEm1D | @californiapost | M3.0 earthquake off N. California (deep-read) | CONTEXT-ONLY
+- DgEAZZjGK41 | @funnyhoodvidz | Michigan 18, UCLA 16 (3OT) Nov 21 (deep-read) | CONTEXT-ONLY
+- Df8i5HLiJ-X | @muse | Muse email handle / muse.ai (deep-read; namesake product) | CONTEXT-ONLY
+- DgDbXoMTqVn | @houseofhighlights | GTA wildlife documentary clip (deep-read) | CONTEXT-ONLY
+- DgEHgmgoR40 | @nbcsports | Kittle Mexico City SNF (deep-read) | CONTEXT-ONLY
+- DgEKkabu13R | @nfloncbs | Jaguars lose to Giants (deep-read) | CONTEXT-ONLY
+- DgD_1bXDV5f | @manchestereveningnews | Tear-gas incident, Co-op Live evacuated (deep-read) | CONTEXT-ONLY
+- DgD5Xiam31a | @punchoutpitch | Full Skubal terms (deep-read) | CONTEXT-ONLY
+- Df-KgDho3Tr | @aitechorigin | Sound of biodiversity loss 2026 vs 2016 | CONTEXT-ONLY
+- DgD2k6MF9PE | @wbrcnews | Explosion, Sumter County AL | CONTEXT-ONLY
+- Df-gYhSKmtK | @winningnmindset | Dream-life motivational reel | CONTEXT-ONLY
+- Df-AfdQkSC3 | @muse | Vegas F1 race weekend carousel (namesake product) | CONTEXT-ONLY
+- DgDubvUz0NU | @houseofhighlights | Flemings dunk highlight | CONTEXT-ONLY
+- DgECl4ok68e | @nfloncbs | DeJean on Metcalf situation | CONTEXT-ONLY
+- DgD74_voZPl | @foxweather | Coastal storm, East Coast | CONTEXT-ONLY
+- DgAnD6BHKnS | @gamingzar | Screenshot reaction post | CONTEXT-ONLY
+- Dey7vpthPgn | @mosseri | Mosseri: Muse changes outfits by weather (namesake product note) | CONTEXT-ONLY
+- DgDc-PFyS6U | @dugoutforever | Red Sox interest in Luis Gil (cf. selected 12 tension) | CONTEXT-ONLY
+- DgDbfJPi0tZ | @muse | Mercedes-AMG F1 Vegas Club night (namesake product) | CONTEXT-ONLY
+- DgC8TmBxIWo | @eckergeopolitics | GTA 6 'Lens' behavior-tracking whistleblower claim - UNVERIFIED | CONTEXT-ONLY
+- DgEErObGjgC | @memezar | Wrecking-ball wedding carousel | CONTEXT-ONLY
+- DgDnkpUhtXr | @nflonfox | @kingofpotassium clip | CONTEXT-ONLY
+- DgECClPDE6E | @sallenn21 | Selfie carousel | CONTEXT-ONLY
+- DgDrOAuIwBK | @bleacherreport | Stoudemire sworn in as schools police officer | CONTEXT-ONLY
+- Df5O_-PgAPr | @muse | Muse style carousel (namesake product) | CONTEXT-ONLY
+
+#### 2026-11-23 (152 records)
+
+- DgFpvkhMSpK | @marc.kaz | Linger: local personal AI agent (simplexai-labs/linger) - the run's find | TEST
+- DgFptKDu7sG | @mlb | Mets / 1B Paul Goldschmidt reportedly agree to deal (per Heyman, as posted) | CONTEXT-ONLY
+- DgFqjE_MujI | @gamingzar | NVIDIA CEO Jensen Huang reportedly reinstated (video telling) | CONTEXT-ONLY (quarantined as UNVERIFIED)
+- DgFoE0ao8Vh | @gamingzar | NVIDIA / Huang reinstatement, carousel telling | CONTEXT-ONLY (UNVERIFIED cluster member)
+- DgFi5ROHATF | @secrethouston | WWE Survivor Series at Daikin Park, Sat Nov 28 | CONTEXT-ONLY
+- DgFqbSzBdMf | @dugoutforever | Goldschmidt signed with Mets (per Heyman, as posted) | CONTEXT-ONLY
+- DgFoJuioH4I | @nugget | Cow-pasture bald-spot tattoo | CONTEXT-ONLY
+- DgFsER3uWrY | @bleacherreport | Sean O'Malley on catching a punt | CONTEXT-ONLY
+- DgFrOJtKvI6 | @adamwolfefitness | Cookbook 50% off Black Friday, ends Nov 30 - the run's only dated offer | CONTEXT-ONLY (offer recorded with its Nov 30 deadline; not claimed)
+- DgFlZw4Fv91 | @hoodratchetv | Trump praises NVIDIA board's Huang reinstatement (carousel) | CONTEXT-ONLY (UNVERIFIED cluster member)
+- DgFrcfNF4J3 | @nfloncbs | 'Was it a good Sunday for your team?' carousel, 5 slides | CONTEXT-ONLY
+- DgFotH7Gjzs | @foxweather | Kilauea 57th eruptive episode | CONTEXT-ONLY
+- DgFcCbPGAVZ | @foxweather | King Tides pound Pacifica, California | CONTEXT-ONLY
+- DgFtJ4hnOrc | @secrethouston | Cafe Feuillette U.S. debut opens today, River Oaks | CONTEXT-ONLY
+- DgFi6XiCCOv | @foxweather | Southeast holiday soaker through Thanksgiving | CONTEXT-ONLY
+- DgFlE1wobLp | @envers.xiii | Ambient digicam reel | CONTEXT-ONLY
+- DgFtLkxNAet | @memezar | 'His CEO comeback arc was insane' (Huang, meme telling) | CONTEXT-ONLY (UNVERIFIED cluster member)
+- DgFdt_qDv0g | @nbcchicago | Replay Lincoln Park bar closed 'until further notice' | CONTEXT-ONLY
+- DgFcURvxVjv | @digicamvids | 'rave in the aviation park' | CONTEXT-ONLY
+- DgFwpwpxqm1 | @alexxsharpx | Alt-fashion outfit post, Brisbane City (AI-content labeled) | CONTEXT-ONLY
+- DgEczXLOS41 | @chase_senior | Colton McKivitz ankle-snap audio claim | CONTEXT-ONLY
+- DgDeoQ-RBku | @kaianwong | Seals video, no caption shown | CONTEXT-ONLY
+- DgB09zzx9Vw | @realityofwrestling | Bases Loaded II, Nov 22, Home Run Dugout | CONTEXT-ONLY
+- DgC5g77BG3r | @hedoniaru | Forest/temple video, Suggested | CONTEXT-ONLY
+- Df4xvglCIsO | @annabellewilin | iMessage crush / dinosaur joke photo | CONTEXT-ONLY
+- DgEY359tTvk | @memezar | Vintage hand-drawn cartoons reel | CONTEXT-ONLY
+- DfF9BFdtUuS | @sylleeep | Sunset sky video, Suggested | CONTEXT-ONLY
+- DgDjLq6B3qm | @syr7scene | Person walking road, golden light, Suggested | CONTEXT-ONLY
+- DgAJ3pCs6s1 | @doctor.running | Rhyming meme photo | CONTEXT-ONLY
+- DgD1NfYorRJ | @aashstheticc | Night-sea video | CONTEXT-ONLY
+- Df8ZtvKI9dl | @mlb | Rockies acquire Castillo + Martin (per Feinsand) | CONTEXT-ONLY
+- DflV2GiJQaE | @spacedoutlauren | Video, no caption shown, Suggested | CONTEXT-ONLY
+- DgBMnOSRnUE | @trippy.lilith | EDM concert video, knowgood set | CONTEXT-ONLY
+- DdOwSM5Kvt5 | @impeccabletravelling | Sri Lanka sunset surf video | CONTEXT-ONLY
+- DgEcPkKxg0n | @milb_central | Astros signed Bryan Magdaleno (MiLB stats as posted) | CONTEXT-ONLY
+- DfnWVqNOhD7 | @epicgsp | Dog meme photo | CONTEXT-ONLY
+- DgCyDWIxPZB | @faizanarran | Nature-walk video, Suggested | CONTEXT-ONLY
+- Df0v9E8jf-X | @blessedtattoohtx | San Antonio tattoo convention carousel (3 slides) | CONTEXT-ONLY
+- Dfwm20sBqkV | @travelwithashad | Night fireflies video, Suggested | CONTEXT-ONLY
+- DgDnXJgIH9K | @sedyyfilms | NYC evening cinematic video, Suggested | CONTEXT-ONLY
+- Df_W0F3hFb_ | @valleytechsolutions + @awok.dynamics | M5 Cardputer ZERO with AWOK board photo | CONTEXT-ONLY
+- Dfkhcamq7Bm | @dwess_hitting | Hitting cue video, BLAST Player Development | CONTEXT-ONLY
+- DfuT6mcBGWr | @your_he4ler | Pink flowers / stone path video, Suggested | CONTEXT-ONLY
+- DgDOQRZkcs9sHdjU4b2itWqsNId2tbJoNvcAFg0 | @darrellabke00 | Moose first duck hunt carousel (2 slides, long-form code) | CONTEXT-ONLY
+- Df-ahPWh4U5 | @milb_central | Astros signed Jose Gonzalez (stats as posted) | CONTEXT-ONLY
+- DgDoYCHSlXI | @godnotthisgirlagain | Dancing/singing video, no caption shown | CONTEXT-ONLY
+- DfuMCHfKCds | @xplorewithashad | Aurora over snowy village video | CONTEXT-ONLY
+- DgEJkMju3f1 | @nfloncbs | Skattebo backflip / Harbaugh reaction | CONTEXT-ONLY
+- DgEn_Zrlocb | @hoodratchetv | Trump call for NVIDIA to rehire Huang carousel (Huang cluster, earlier telling) | CONTEXT-ONLY
+- DgD1LPkI-yg | @hoodratchetv | Waymo suspends freeway driverless rides (as posted) | CONTEXT-ONLY
+- DgDwHG3ICEV | @yourhopecity | Worship crowd video, gratitude message | CONTEXT-ONLY
+- DgEepzAR5SP | @sportscenter + @nbaonespn | Draymond clamps Tatum game-winner video | CONTEXT-ONLY
+- DgDNSmNNGQD | @darkdivineofficial | Blood Rave tour video | CONTEXT-ONLY
+- DePPZF2vpLA | @rs.rattanakorn | Woman silhouette at dusk video, Suggested | CONTEXT-ONLY
+- DgDRGP5y52m | @houstontexans | Texans 'Us today' video | CONTEXT-ONLY
+- DgB1heLTxDq | @your_he4ler | Pink flowers video (second post, distinct code) | CONTEXT-ONLY
+- DgDxj5whORd | @elevationchurch | Holiday Hope food events through Christmas Eve | CONTEXT-ONLY
+- DgDou2kzC-g | @elevationworship | Worship video | CONTEXT-ONLY
+- DgDY9W7C6vV | @deuce | Music video, Suggested | CONTEXT-ONLY
+- DgD6gv9yXbF | @trillburgers + @meowwolfhouston | Trill Billy event Nov 25, Houston | CONTEXT-ONLY
+- DgDq4vQydSq | @nolanarredondotravel | Mountains video, 'Everybody leaves' | CONTEXT-ONLY
+- DgEgHLKuVmq | @bleacherreport + @houseofhighlights | Kerr/Draymond challenge video | CONTEXT-ONLY
+- Df7roMmlC8K | @motionlessinwhite | Newark show carousel (2 slides) | CONTEXT-ONLY
+- DgAt5YEIf47 | @elevationworship | Psalm 107 worship video | CONTEXT-ONLY
+- DgD1jJngBiH | @espnnfl | Lions unserious clip, Suggested | CONTEXT-ONLY
+- Df-tGOPhpAx | @lifebeyondinkseries | Paul Booth tattoo film promo | CONTEXT-ONLY
+- DgDtmR5TvLd | @ye | Video, no caption shown, did not render | CONTEXT-ONLY
+- DgBhjV0HSmU | @ianjenkins_hitting | Hype Fire bat video | CONTEXT-ONLY
+- DfC9f_JOGqB | @lelya.kr | Night beach video, Suggested | CONTEXT-ONLY
+- Dfz_Lk9PF2y | @erica_ciardullo | Baby goat Francis rescue story + holiday shop | CONTEXT-ONLY
+- DgBG7vIB5E7 | @this_is_yatta + @_iheartedm_ | Tape B laser show, Armory | CONTEXT-ONLY
+- Df8ErFlPy9p | @momentsbythrive | Texas wedding video 11.14.26 | CONTEXT-ONLY
+- DgDgfHpBBhI | @espnnfl | DJ Moore celebration clip | CONTEXT-ONLY
+- DgDWSu1NFQr | @embershores + @illeniumsworld | Illenium festival Day 2 video | CONTEXT-ONLY
+- DgDm4muAUGj | @jwpcollegesports | Georgia 34-6 South Carolina, Frazier/Stockton stats as posted | CONTEXT-ONLY
+- DgDzii1jSTN | @laneondeck + @mattross.bsbl | Three hitting-power exercises video | CONTEXT-ONLY
+- Df-CUhbMo9s | @coryromeisertattoo | Christian flash tattoo photo, Redbird Tattoo | CONTEXT-ONLY
+- DgEAJFgtcrk | @miamiheat | 60 threes / Biscayne Klay video | CONTEXT-ONLY
+- Df2iCNovV_P | @texaswanderers + @thedreamersranch | Texas Hill Country fall road trip | CONTEXT-ONLY
+- DgEXuCZRjB2 | @42ceo | Concert-incident caption only, Suggested | CONTEXT-ONLY
+- DfoIrDfA85K | @astros | Yordan Alvarez All-MLB First Team repost | CONTEXT-ONLY
+- Deux84OpnHo | @kykeeon | Video, no caption shown | CONTEXT-ONLY
+- Df92n0NsAmo | @hollyfurtick | Surrender faith photo | CONTEXT-ONLY
+- DgDy7U_SYj8 | @nbaonespn | 'Twice in one game' video | CONTEXT-ONLY
+- DgDQYBDxSPL | @gnxtour | Luther 2-year anniversary video | CONTEXT-ONLY
+- DgAgMv3FIzs | @usssaslowpitch | Slowpitch league-night meme photo | CONTEXT-ONLY
+- Df9_LUXEWcR | @teacherman1986 | Hitting transmission/slack carousel (2 slides) | CONTEXT-ONLY
+- Df97RJ5MLTv | @houstoncougars + @uhcougarmbk | Morning Coogs video | CONTEXT-ONLY
+- Dfrxy2XOshJ | @julia.ermakova | Video, no caption shown, Suggested | CONTEXT-ONLY
+- DgEL8RdJcdH | @yourhopecity + @pastordanielgroves | Weekend recap carousel (20 slides) | CONTEXT-ONLY
+- DgDg5KStQ4T | @patmcafeeshow | Loveland hurdle video, Suggested | CONTEXT-ONLY
+- DgAt6-5sc8q | @texaswildlifepark | Tour booking / refund-policy video | CONTEXT-ONLY
+- DgDlA4LgB_l | @cloeandmauro | 'Don't take life too serious' video | CONTEXT-ONLY
+- Df_GVrnDo47 | @ianjenkins_hitting | Contact-point hitting video (second post) | CONTEXT-ONLY
+- DgD-NrlCDs4 | @365.42o / @mainstagehq | Tape B Armory lasers video | CONTEXT-ONLY
+- DgDUfTUKtsD | @halfpast.noon | Steph Curry docuseries Episode II promo | CONTEXT-ONLY
+- DgDqE-Av0Iw | @barstoolsports / @barstoolphilly | Eagles 'GO BIRDS' video | CONTEXT-ONLY
+- DgDzgR7ym4V | @anderson._paak | Mic-was-on performance video, Suggested | CONTEXT-ONLY
+- Df-VVP_jzEU | @drivelinebaseball + @arrate_hitting | Lawrence Butler swing-metrics carousel (5 slides, stats as posted, UNVERIFIED) | CONTEXT-ONLY
+- DgDP9tmzd_2 | @houseofhighlights | GTA 6 locations IRL video | CONTEXT-ONLY
+- DgEJsfUhX84 | @persephonequeenxo + @mygayhouston | Houston Peppermint Plaza free concerts + City Lights through Dec 31 | CONTEXT-ONLY
+- DgEMj_yAsM7 | @nflnetwork | Liam Coen replay-review quote video | CONTEXT-ONLY
+- Df93pImFH4n | @big12conference + @playersera | Houston Cougars Players Era champions carousel (10 slides) | CONTEXT-ONLY
+- DgD4-IuNprg | @annaliuu07 | 'Happiest ever' video | CONTEXT-ONLY
+- DfsZMrSzGLu | @adventureclub | Daddy-daughter work day video | CONTEXT-ONLY
+- DgESMp5xW18 | @sportscenter | Draymond season-high / Steph reaction video | CONTEXT-ONLY
+- DfsJeXxIRil | @pocketpartylive + @__shmani_ | Shmani debut set carousel (4 slides) | CONTEXT-ONLY
+- DgGm2cnGtFa | @astros_center | Astros hire J.P. Martinez as pitching coach (per Chandler Rome, as posted) | CONTEXT-ONLY
+- DgGmB72xlap | @voxaris_ai | OpenAI OpenWorks: paid local AI experts for small businesses - the run's find | TEST (owner tap to apply)
+- DgGpceMmkfC | @astros_center | Astros hire Aaron Bates as hitting coach (per Chandler Rome, as posted) | CONTEXT-ONLY
+- DgGF9-9DcUn | @adamschefter | 49ers releasing WR Brandon Aiyuk (ESPN sources, as posted) | CONTEXT-ONLY
+- DgGSqmNnT_5 | @hoodratchetv | Jensen Huang welcomed back at NVIDIA HQ after reinstatement (carousel) | CONTEXT-ONLY (core fact VERIFIED at wire level)
+- DgGQqNOnEH3 | @nbcnews | Huang cheered returning to NVIDIA (reel) | CONTEXT-ONLY (cluster member, core VERIFIED per 05)
+- DgGqVMbKHEk | @nfloncbs | Tee Higgins tribute to Fiona the hippo (reel) | CONTEXT-ONLY
+- DgGODLMSTuJ | @invested.hq | Huang hug / employee petition telling (reel) | CONTEXT-ONLY (cluster member)
+- DgGOU2RmSru | @winningnmindset | FeetFinder $600 cosplay story (carousel, 10 slides) | LEARN-ONLY
+- DgGlE3ZDrNd | @abc7chicago | Goodman Theater / Hosea Sanders holiday item (reel) | CONTEXT-ONLY
+- DgGJOhhtYup | @memezar | Jawbreaker prank clip (reel) | CONTEXT-ONLY
+- DgGMWJjShCM | @brwalkoff | Yankees signing Brent Suter, 1yr/$4M (per Passan, as posted) | CONTEXT-ONLY
+- DgGjm1Uy7-M | @nflonfox | Tee Higgins Fiona tribute, arrival angle (reel) | CONTEXT-ONLY
+- DgGGO6Nn84r | @houstontexans / @ohiostatefb | C.J. Stroud 'H7M' photo [PAID PARTNERSHIP] | CONTEXT-ONLY
+- DgGfxEThBqa | @bfnproductions | No Sleep Fest / I Set My Friends on Fire, Rio Grande Hall HTX (reel) | CONTEXT-ONLY
+- DgGVVvSoZxW | @hoodratchetv | Jessica Alba / Cash Warren divorce settlement (photo) | CONTEXT-ONLY
+- DgGpfJOB9B9 | @abc7chicago | Appeals court clears Army detonation at Iowa plant (reel) | CONTEXT-ONLY
+- DgGNQOWmMVy | @mlbtheshow | Catcher Start/Bench/Cut (photo) | CONTEXT-ONLY
+- DgGunH5zMMN | @houseofhighlights | Ty Jerome deep shot, Grizzlies vs Hornets (reel) | CONTEXT-ONLY
+- DgGmUNgjDfV | @abc7chicago | Illinois House speaker race after Welch announcement (reel) | CONTEXT-ONLY
+- DgF9dgClWqe | @abc7chicago | O'Hare ground stop, FAA staffing, 400+ flights delayed | CONTEXT-ONLY
+- DgF5L7NoQYf | @elevationworship | 11-slide carousel, worship concert | CONTEXT-ONLY
+- DgFeeh6TazA | @hngrm_2 | Japanese daily-life food reel | CONTEXT-ONLY
+- DgDuEBGoJdr | @nba | 3-slide carousel, Fleming handles, DET-ATL | CONTEXT-ONLY
+- DgFvoisihgW | @dkutz | 'Back in the game' reel, AI content | CONTEXT-ONLY
+- DgFvhrmoM2C | @nugget | 3-slide carousel, two-strangers story | CONTEXT-ONLY
+- Dfsh4xmGkRQ | @samanththebat | 4-slide garden-party photos, Nov 13 | CONTEXT-ONLY
+- DgFMUvwjnav | @bbcnews / @bbcmanchester | Don Toliver concert, Manchester venue evacuation | CONTEXT-ONLY
+- DgFZnyiTx1A | @hngrm_2 | DJI Osmo Pocket 4 daily-life reel (Paid partnership) | CONTEXT-ONLY
+- DgAfmJNgUY4 | @chronicgurufl | Repost comedy reel | CONTEXT-ONLY
+- DgFwFQsRTeZ | @espnnfl / @espn | Mexico City fans booed Nick Bosa | CONTEXT-ONLY
+- DgE9nQfzq2v | @sandesz71 | Cat video | CONTEXT-ONLY
+- DgGfob_xbwt | @dugoutforever | Mets interest in SP Michael King - reserve for selected 14 | CONTEXT-ONLY
+- DgElM_NyaXO | @nflonfox / @foxsports | Kirk Cousins frustration, Nov 22 | CONTEXT-ONLY
+- DgGfBgHzfki | @missamerica | 'You are enough' reel | CONTEXT-ONLY
+- DgGfBS_BW26 | @nasaspaceflight_ig | Starbase Gigabay door closed first time | CONTEXT-ONLY
+- DgGapbDN1xo | @willcainshow | Thanksgiving travel outlook | CONTEXT-ONLY
+- DgGL2HGTMK7 | @houseofhighlights | Trick-shot clip (via @mikeynoodz) | CONTEXT-ONLY
+- DgGuZ7iDEsx | @wethehobby / @wethehobby_cards | Free box giveaway, hockey cards | CONTEXT-ONLY
+- DgFekoJOGlX | @hedoniaru | Video, no caption shown in feed | CONTEXT-ONLY
+- DgGLFSOCK7- | @funnyhoodvidz | 'The goat Jensen back as CEO' (AI content) - Huang cluster, fourth telling | CONTEXT-ONLY
+- DgGmCXJj0JO | @abc7chicago | Bears DC Dennis Allen dance clip | CONTEXT-ONLY
+- DgGwDIMgBFF | @sidelinesources | LeBron pump-fake carousel, 2 slides | CONTEXT-ONLY
+- DgGkci9h8uO | @framedbyriver | 'Waves' reel | CONTEXT-ONLY
+- DgGP8GclJda | @nfloncbs | 'A real one' reel | CONTEXT-ONLY
+
+#### 2026-11-24 (121 records)
+
+- DgHpknVk54O | @gittrend.io | Rune: native GPU-rendered Rust UI framework (anomalyco/rune) - the run's find | TEST
+- DgG9zmquROQ | @nfloncbs | Goodell / stadium lights out, Monday night | CONTEXT-ONLY
+- DgGJkMnnIOk | @abc7chicago | Iowa Army Ammunition Plant, Trump/court-OK caption | CONTEXT-ONLY
+- Df73pw9mNgf | @kings_slowpitch_softball | Cut Factory barbershop jersey shout-out | CONTEXT-ONLY (Kit pattern reference)
+- DgHKUwMxRDJ | @faizanarran | Mountain viewpoint, no caption | CONTEXT-ONLY
+- DgG8Vocu7E2 | @bleacherreport | Rudy Gobert dribble fail clip | CONTEXT-ONLY
+- Df3JYmAz-VB | @xplorewithashad | Uncaptioned travel reel, visual unread | CONTEXT-ONLY
+- DgFsXMXMBG3 | @gamingzar | Jensen Huang reinstatement telling | CONTEXT-ONLY (cluster member; core already verified yesterday)
+- DgFyAdUBKNS | @travelwithashad | Uncaptioned travel reel, visual unread | CONTEXT-ONLY
+- DgGOD3Dhxog | @mlb | Yankees / Brent Suter 1-year deal (as reported) | CONTEXT-ONLY
+- DgGhP7zD3AV | @abc7chicago | Iowa plant countdown / 10,000 lbs explosives | CONTEXT-ONLY
+- DgHJsgqt4n0 | @patmcafeeshow | 'Oh no...' predictions reaction | CONTEXT-ONLY
+- DgG1PqROmYz | @nfloncbs | Robertson Monday-night effort clip | CONTEXT-ONLY
+- DgFsrLAN5sM | @rewerggg | Uncaptioned reel, @orbithoppergame tag | CONTEXT-ONLY (WATCH-level curiosity only if the game project ever surfaces with a repo; not chased this run)
+- DgG0ZgXOydU | @bleacherreport | Ty Jerome logo threes / Hornets announcer | CONTEXT-ONLY
+- DfaPffjRNp8 | @muse | Muse Spaces announcement | LEARN-ONLY
+- DgGv7PMhl0O | @lbprc | Jose Miranda grand slam | CONTEXT-ONLY
+- DgIIzKUTBbN | @houseofhighlights | 'Didn't have to do em like that' clip | CONTEXT-ONLY
+- DgG0zPzRyd3 | @whatsapp | Group-chat parenting reel; post page unavailable | CONTEXT-ONLY
+- DgHCQOJNHW- | @mlb | Cubs / Trevor Rogers deal (as reported) | CONTEXT-ONLY
+- DgG4btTMAK7 | @espnnfl | Burrow to Higgins TD; browser deep-read available | CONTEXT-ONLY
+- Df7kYTzFwFK | @nashjrchamber | Leadership Conference Apr 8-9 2027, keynote reveal Dec 15; deep-read | CONTEXT-ONLY
+- DgGtzfIA34l | @jackksdigitalcam | digicam 'Moonlight'; deep-read | CONTEXT-ONLY
+- DgHObPWzn6X | @houseofhighlights | kept-in-bounds clip; deep-read | CONTEXT-ONLY
+- DfhNvZUhI4g | @travelwithashad | uncaptioned; deep-read, unread | CONTEXT-ONLY
+- DgIPuXoAmWS | @kelseypoulter | bone-broth hot cocoa athlete breakfast hack; deep-read | CONTEXT-ONLY
+- DgBFoUUBLd5 | @hedoniaru | uncaptioned nature reel; deep-read, unread | CONTEXT-ONLY
+- DgFmTmqxCc_ | @crssd | Kyrie mixtape; deep-read | CONTEXT-ONLY
+- DfBNVU1T1E1 | @loxxtuz | cherry-blossom street; deep-read | CONTEXT-ONLY
+- DgGy_qHONJq | @nfloncbs | Burrow late hits; deep-read | CONTEXT-ONLY
+- DgHFVrbte7Y | @patmcafeeshow | Commanders win, B 20 / W 22; deep-read | CONTEXT-ONLY
+- DgGyObtukrD | @thebsblr | Brewers $493K per-player WS bonus claim, as posted; deep-read | CONTEXT-ONLY
+- DgDlYXRCH7k | @treatyoakrevival | live record out 11/27; deep-read | CONTEXT-ONLY
+- DgF_I59DJmt | @abc7chicago | Bears/Arlington Heights tax-package negotiation | CONTEXT-ONLY
+- DgHApZrTQXq | @houseofhighlights | 'OH NOOO TARI' | CONTEXT-ONLY
+- DfnKq8LqHIP | @bethanneep | foggy coastal reel, no caption | CONTEXT-ONLY
+- DgGdfX1zFnU | @cliff_indy | Tee Higgins honors Fiona the Hippo, MNF | CONTEXT-ONLY
+- DgIQL4tM7MG | @memezar | Freddie Mercury 1978 snuck-camera photo story | CONTEXT-ONLY
+- DgHCnkExAiX | @nugget | Roaring Kitty comeback / rumored deal claim, as posted UNVERIFIED | CONTEXT-ONLY
+- DgIGoVMCqnU | @9newsdenver | supermoon / four consecutive supermoons | CONTEXT-ONLY
+- DgG_bqUOtUz | @bleacherreport | Edwards hyping Kuminga clip | CONTEXT-ONLY
+- DgEO1xKlAhb | @upperroomm | worship clips carousel | CONTEXT-ONLY
+- DgG6MdZhh_u | @fuckjerry | comedy animal clip | CONTEXT-ONLY
+- DgG9mfzhmSH | @lbprc | Espada/Vega pitching clip | CONTEXT-ONLY
+- DgIIVfwPcYr | @treporta | Panamanian students medals, Spanish news | CONTEXT-ONLY
+- DgGLnGKAQNx | @marthacreatives | AI-labeled Jensen-at-Q4-meeting reel - Huang cluster color | CONTEXT-ONLY
+- DgIOjLZDrn0 | @gorilla.tcg | Top-15 Unseen Forces Pokemon prices as of 11/24/2026, as posted | CONTEXT-ONLY
+- DgGLaVvn0iJ | @mfinalfour | Houston Cougars No. 1 AP jump | CONTEXT-ONLY
+- DgG7WpPzfjJ | @loxxtuz | cherry-blossom reel, distinct from pos 39 | CONTEXT-ONLY
+- DgF1NRRoOf4 | @nugget | tiger photo joke | CONTEXT-ONLY
+- DgGxGzWBhPu | @lbprc | winter-league HR clip | CONTEXT-ONLY
+- DgJA4BBM9D2 | @punchoutpitch | Ketel Marte trade talks (as posted) | CONTEXT-ONLY
+- DgF2VgTKl3- | @ariacodez | "Uncensored AI On Your Phone" (offline, gated) - the run's only tool post | TEST (the candidate, not the gate)
+- DgIzpmupa4s | @offthepressnews | CIA/ODNI cybersecurity breach (per NYT, as posted) | CONTEXT-ONLY
+- DgIcZPzIjjH | @elevationworship | Worship concert reel | CONTEXT-ONLY
+- DgIxWRNDYNJ | @adamschefter | Colts sign QB Shane Buechele (as posted) | CONTEXT-ONLY
+- DgJTwg0FW9U | @meowwolfhouston | Radio Tave toy drive, discount through Dec 13 | CONTEXT-ONLY (Kit pattern reference; deadline Dec 13, 2026 noted)
+- DgItxjXSSp1 | @americarpts | Trump pardons turkeys Freedom and Feathers | CONTEXT-ONLY
+- DgHtLYBIo05 | @samann_ai | "Jensen Broke a Record on His First Day Back!" (AI video, Higgsfield/Seedance) | CONTEXT-ONLY
+- DgI5-J9hjKA | @mlb | Teruaki Sato reportedly to the Cubs | CONTEXT-ONLY
+- DgI9wpEhMKB | @willcainshow | FAA ground stop at Chicago O'Hare | CONTEXT-ONLY
+- DgIwRpVFT-K | @kpixtv | King tide flooding, San Francisco Embarcadero | CONTEXT-ONLY
+- DgF2Tc7EdWd | @asherarwine | "Better in 90" gauntlet reel (16:13) | CONTEXT-ONLY
+- DgI-QWlDsLR | @adamschefter | NFL rescinds $6,998 fine on Malik Mustapha (as posted) | CONTEXT-ONLY
+- DgJEps-omX2 | @hoodratchetv | Hayden Panettiere estate (per TMZ/court docs, as posted) | CONTEXT-ONLY
+- DgHX0hgknC_ | @9newsdenver | Data incident, 50k to 150k people (app unnamed in caption) | CONTEXT-ONLY
+- Df7nDXih5g5 | @riley_s920 | Jessie horse arena entrance | CONTEXT-ONLY
+- DgIVdv6R9dH | @healthy.organic.ways | Onion/ginger flu remedy (AI-generated profile, REMEDY gate) | CONTEXT-ONLY
+- DgDcLIhhewu | @this_is_yatta + @_iheartedm_ | Laser show reel | CONTEXT-ONLY
+- DgIf1EON-n8 | @fox4news | Snow in Lubbock, North Texas Freeze Warning | CONTEXT-ONLY
+- DgJTzUhpQlh | @dugoutforever | Yankees among teams interested in Adrian Morejon (per Heyman, as posted) | CONTEXT-ONLY
+- DgIxFp5sXaO | @acatsdreamer3 | cat on drum kit, emoji-only caption | CONTEXT-ONLY
+- DgJNR3ktG1h | @hoodratchetv | Abrego Garcia leaves U.S. for Spain, as posted | CONTEXT-ONLY
+- DgI9Umnsbil | @adamschefter + @espnnfl | Broncos suspend RB J.K. Dobbins one game, as posted; frame never loaded | CONTEXT-ONLY
+- DgGJtSuugvf | @gamingzar | Tavern Clicker idle game; paid partnership hashtag in caption, counted organic per feed label | CONTEXT-ONLY
+- DgI31MmGUjK | @weathernation | Lubbock snow | CONTEXT-ONLY
+- DgIcRy3mqcu | @bsblrmedia | Skubal/Mets 9yr/$450M graphic via Passan, as posted; slide 1 video frame unread | CONTEXT-ONLY
+- DgHpgBtCP0F | @dailymail | ex-gov weapons designer UFO claims, as posted | CONTEXT-ONLY
+- DfsSMpnz7Og | @excision | "Give You Love" one-week post | CONTEXT-ONLY
+- DgI-otIpYA_ | @offthepressnews | Huawei trade-secrets conviction, per Reuters as posted; frame never loaded | CONTEXT-ONLY
+- DgJMF2YOOFi | @mlb | Amber Glenn dance/DWTS | CONTEXT-ONLY
+- DgGwkkOx3Fd | @lauren.clarridge | snowy forest, "so peaceful" | CONTEXT-ONLY
+- DgGPo6TGGSo | @lauren_daigle | 17-slide tour carousel; slides 1/2/9 sampled, slide 9 frame unread | CONTEXT-ONLY
+- DgIoGI1tTtN | @fox4news | Paducah to Matador snow, Freeze Warning; distinct from selected 19 | CONTEXT-ONLY
+- DgItQ_sPOi_ | @6ninedroneguy | Houston R&B takeover, NRG drone shot | CONTEXT-ONLY
+- DgDsSNYkwrZ | @leaguefits | 5-slide NSYNC tee fashion carousel; slide 1 frame unread | CONTEXT-ONLY
+- DgIcMUpN-pi | @kgwnews | King Tide wave catches jogger, Tolovana Beach | CONTEXT-ONLY
+- DgIt8e7FzF2 | @natgeotravel + @natgeoscience | Beaver Moon Nov 24, three consecutive supermoons | CONTEXT-ONLY
+- Df-fPaFxCbQ | @excision | Milwaukee show in two weeks | CONTEXT-ONLY
+- DgIyj0CjbFW | @ktla5news | Big Bear opens Wednesday | CONTEXT-ONLY
+- DgIg0obtlbF | @summersmethod | motivational reel | CONTEXT-ONLY
+- DgIA-UKoDcM | @samann_ai | "Jensen's Nightmares After the Comeback" - Huang cluster, part 2 of selected 08 | CONTEXT-ONLY
+- DgF--HvuXdM | @karliewestbrooks | shrug reel, RAYE audio | CONTEXT-ONLY
+- DgGwes2jsR4 | @abcnews | Amazon drone struck cable, crashed near Detroit | CONTEXT-ONLY
+- DgJLH6XRjpz | @deanothebarber_ | "Wild hog" reel | CONTEXT-ONLY
+- DgJUDWaTZ0Q | @kpixtv + @cbsla | Benjamin Franklin impersonator arraigned in costume | CONTEXT-ONLY
+- DgDOQ3hBYZd | @tampatattooartsfestival | festival final day | CONTEXT-ONLY
+- DgHNLmQDx5t | @9newsdenver | Colorado 150th birthday | CONTEXT-ONLY
+- DgF2sOqsgxf | @paul_ziegler_official | diet reel | CONTEXT-ONLY
+- Df75eFCs_Cj | @wenersisters | "tall girls" reel | CONTEXT-ONLY
+- Df-6EIIpqsI | @drivelinebaseball | Casey Weathers "good enough is a disease" | CONTEXT-ONLY
+- DgH-TvXBCu4 | @nammzzi | "I would do the same" | CONTEXT-ONLY
+- DgFRx5Vg821 | @mamaofjedi | personal reel | CONTEXT-ONLY
+- DgH5ixouEOJ | @nbcnewyork | NJ fire early Tuesday | CONTEXT-ONLY
+- DgHzEb_mqvF | @cbschicago | Illinois forecasts; Iowa lead-azide detonations, the Iowa story's third day in this feed | CONTEXT-ONLY
+- DgGFyLHzH94 | @brgridiron + @bleacherreport | Kittle Mexican-flag entrance clip | CONTEXT-ONLY
+- DgJUZfiRViX | @pamraves | EDM playlist joke | CONTEXT-ONLY
+- DgHJSw2oj_V | @aestascarmen | sunset reel | CONTEXT-ONLY
+- DgJCZ5YBYVB | @dudewithsign | sign gag reel | CONTEXT-ONLY
+- DgG_5z5APKH | @rookwatch | Igbinosun vs Douglas clip | CONTEXT-ONLY
+- DgDn4nclwzB | @usssaslowpitch | 6-slide slowpitch carousel - Garrett's sport | CONTEXT-ONLY
+- DgF8ItWT5iY | @ericrubens | California golden glow | CONTEXT-ONLY
+- DgH_ceryfZi | @appinventiv4ai | GTA small-team origin post | CONTEXT-ONLY
+- DgI0AtOtLn2 | @htxnewsfeed | tanker crash/explosion, East Freeway Houston | CONTEXT-ONLY
+- DgJEy_5zd05 | @houseofhighlights | "Don't think I can play coach" | CONTEXT-ONLY
+- DgJU5SoMgqn | @kgwnews | Grove Cookie Company small-business story | CONTEXT-ONLY
+- DgIDHfxhRJP | @yourhopecityworship | worship reel | CONTEXT-ONLY
+- DgJShL2jdtA | @abcnews + @abcnewslive | FAA busiest Thanksgiving in 16 years, 417,000+ flights claim as posted | CONTEXT-ONLY
+- Df_SfFSS_A7 | @levibeamish | uncaptioned reel, Aphex Twin audio | CONTEXT-ONLY
+- DgJPVhcDJY_ | @punchoutpitch | 2-slide carousel: Skubal's dad on the Mets signing, via Mike Puma | CONTEXT-ONLY
+- DgJBQ19Djo_ | @abc7newsbayarea | SF king tides above 8 feet Tuesday | CONTEXT-ONLY
+
+## Source 2 - IG sweep reports (~/workspace/ig-for-you-sweep/reports/)
+
+Counts are the run counts stated in each report count proof or gap audit, extracted mechanically; n/s means the report does not state that figure in extractable form. Positions = feed positions seen; New = new organic posts; Dossiered = posts selected and fully dissected; Inventoried = inventoried-only posts; Ads = sponsored or ad items excluded from the new count.
+
+| File | Positions | New | Dossiered | Inventoried | Ads | Note |
+|---|---|---|---|---|---|---|
+| 2026-10-29-AM-deep-dive.md | n/s | n/s | n/s | n/s | n/s | Deep-dive pass dissecting 6 inventoried posts from the AM run backlog (inventory #23-35). |
+| 2026-10-29-AM.md | 44 | 33 | 20 | 13 | 9 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-10-29-PM.md | n/s | n/s | n/s | n/s | n/s | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-10-29-explore-triage.md | n/s | n/s | n/s | n/s | n/s | Keyword explore triage: 24 search terms, 24 candidates (14 tech, 10 sports), pick-sellers skipped. |
+| 2026-10-29-midday-A.md | n/s | n/s | n/s | n/s | n/s | Midday run A, Oct 29 (paired with midday-B; 50 inventoried, 30 new dissected across the midday pass per the consolidation). |
+| 2026-10-29-midday-B.md | n/s | n/s | n/s | n/s | n/s | Midday run B, Oct 29; entries filed in the seen index without the dash prefix. |
+| 2026-10-30-AM.md | n/s | 66 | 20 | n/s | 15 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-10-30-DEEPMATH-IG200.md | n/s | 112 | n/s | n/s | n/s | Deep-math themed pull (IG200 class run); 112 NEW extracted from its count proof. |
+| 2026-10-30-EXTRA50.md | n/s | 50 | n/s | 2 | n/s | Final Oct 30 backlog pass; closes the ON2 remainder plus ON3 scroll items (55 dissected per the consolidation scorecard). |
+| 2026-10-30-MIDDAY-IG50.md | n/s | n/s | n/s | n/s | n/s | Midday backlog dissection pass, 45 dissected (44 CONTEXT-ONLY, 1 LEARN-ONLY per the consolidation). |
+| 2026-10-30-ON1-BACKLOG.md | n/s | 39 | n/s | n/s | n/s | Backlog dissection pass attached to ON1; 39 items. |
+| 2026-10-30-ON1.md | n/s | 20 | 20 | 40 | 15 | Overnight fresh scroll 1, Oct 30; 20 dissected. |
+| 2026-10-30-ON2.md | n/s | 20 | 20 | 61 | 21 | Overnight fresh scroll 2, Oct 30; 20 dissected. |
+| 2026-10-30-ON3.md | n/s | 20 | 20 | 0 | n/s | Overnight fresh scroll 3, Oct 30; 20 dissected; its own scroll filed 91 NEW items inventoried-only. |
+| 2026-10-30-OVERNIGHT-BACKLOG.md | n/s | 54 | n/s | n/s | n/s | Overnight backlog dissection pass, 88 dissected per the consolidation scorecard. |
+| 2026-10-30-PM-CORRECTED.md | 71 | 53 | 20 | n/s | 15 | Corrected Oct 30 PM run replacing the original PM report. |
+| 2026-10-30-PM.md | 47 | 44 | 20 | n/s | n/s | Original Oct 30 PM run; all 20 selected posts unresolved by every provider route (same-day indexing lag); superseded by 2026-10-30-PM-CORRECTED.md. |
+| 2026-10-31-AM.md | 81 | 64 | 20 | 45 | 15 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-10-31-PM-FEED.md | 85 | 67 | 20 | 47 | 17 | Feed inventory companion for the Oct 31 PM run (the PM report itself dissected AM backlog after two browser scrolls returned no inventory). |
+| 2026-10-31-PM.md | 81 | n/s | 20 | 24 | n/s | PM run built from the AM run verified-new backlog after both PM browser scrolls failed to return an inventory. |
+| 2026-11-01-AM.md | 89 | 20 | 20 | 28 | 2 | AM run rebuilt from verified posts plus Oct 31 PM backlog after the first browser inventory was discarded for invented shortcodes. |
+| 2026-11-01-PM.md | 62 | 47 | 20 | 27 | 13 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-02-AM.md | 61 | 20 | 20 | 32 | 9 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-02-PM.md | 71 | 59 | 20 | 39 | 11 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-03-AM.md | 77 | 56 | 20 | 36 | 18 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-03-PM.md | 78 | 62 | 20 | 42 | n/s | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-04-AM.md | 92 | 73 | 20 | 53 | n/s | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-04-PM.md | 93 | 74 | 20 | 54 | n/s | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-05-AM.md | 61 | 49 | 20 | 47 | 12 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-05-PM.md | 80 | n/s | 20 | 44 | 17 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-06-AM.md | 80 | n/s | 20 | 44 | 18 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-06-PM.md | 80 | 61 | 20 | 41 | 17 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-07-AM.md | 80 | n/s | 20 | 44 | 16 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-07-PM.md | 85 | 20 | 20 | 47 | 18 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-08-AM.md | 87 | 69 | 20 | 49 | 17 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-08-PM.md | 85 | 68 | 20 | 48 | 17 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-09-AM.md | 89 | 69 | 20 | 49 | 19 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-09-PM.md | 90 | 68 | 20 | 48 | 22 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-10-AM.md | 95 | 73 | 20 | 53 | 20 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-10-PM.md | 90 | 72 | 20 | 52 | 18 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-11-AM.md | 92 | 71 | 20 | 51 | 19 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-11-PM.md | 93 | 73 | 20 | 53 | 19 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-12-AM.md | 90 | 30 | 20 | 52 | 18 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-12-PM.md | 94 | 71 | 20 | 33 | n/s | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-13-AM.md | 90 | 66 | 20 | n/s | n/s | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-13-PM.md | 91 | 70 | 20 | n/s | n/s | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-14-AM.md | 55 | 43 | 20 | 23 | n/s | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-14-PM.md | 55 | 42 | 20 | 22 | n/s | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-15-AM.md | 55 | 44 | 20 | 4 | n/s | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-15-PM.md | 62 | 44 | 20 | 24 | n/s | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-16-AM.md | 60 | 35 | 20 | 25 | 14 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-16-PM.md | 60 | 46 | 20 | n/s | 13 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-17-AM.md | 63 | 49 | 20 | n/s | 14 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-17-PM.md | 63 | 47 | 20 | n/s | 13 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-18-AM.md | 60 | 45 | 20 | 25 | 13 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-18-PM.md | 63 | n/s | n/s | 44 | 14 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-19-AM.md | 57 | 44 | n/s | n/s | 12 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-19-PM.md | 60 | 48 | n/s | n/s | 11 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-20-AM.md | 63 | 48 | n/s | n/s | 13 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-20-PM.md | 66 | 52 | n/s | n/s | n/s | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-21-AM.md | 65 | 50 | n/s | n/s | 13 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-21-PM.md | 72 | 56 | n/s | n/s | 14 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-22-AM.md | 70 | 54 | 20 | 34 | 13 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-22-PM.md | 63 | 46 | 20 | 26 | 13 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-23-AM.md | 139 | 107 | 20 | 87 | 31 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-23-PM.md | 60 | 46 | 20 | 26 | 12 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-24-AM.md | 71 | 51 | 20 | 31 | 15 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+| 2026-11-24-PM.md | 86 | 70 | 20 | 50 | 16 | Standard twice-daily For You sweep run (20 dossiers plus inventoried-only remainder). |
+
+Sums over reports that state each figure (not a grand total of effort; runs overlap by design, e.g. backlog passes re-dissect earlier inventoried posts): positions 4052, new 3050, dossiered 1020, inventoried-only 1719, ads 671.
+
+## Source 3 - seen index (~/workspace/ig-for-you-sweep/seen-index.md)
+
+- File size: 546,689 bytes; total lines: 3,686; section headers (lines starting with ##): 126.
+- Entry lines carrying an instagram.com URL: 3292. Every dated entry falls between 2026-10-29 and 2026-11-24, i.e. inside the window; none predate the window.
+- Entries by date:
+  - 2026-10-29: 76
+  - 2026-10-30: 459
+  - 2026-10-31: 60
+  - 2026-11-01: 47
+  - 2026-11-02: 90
+  - 2026-11-03: 40
+  - 2026-11-04: 195
+  - 2026-11-05: 131
+  - 2026-11-06: 155
+  - 2026-11-07: 131
+  - 2026-11-08: 137
+  - 2026-11-09: 137
+  - 2026-11-10: 145
+  - 2026-11-11: 144
+  - 2026-11-12: 103
+  - 2026-11-13: 141
+  - 2026-11-14: 87
+  - 2026-11-15: 88
+  - 2026-11-16: 85
+  - 2026-11-17: 96
+  - 2026-11-18: 65
+  - 2026-11-19: 92
+  - 2026-11-20: 101
+  - 2026-11-21: 110
+  - 2026-11-22: 100
+  - 2026-11-23: 156
+  - 2026-11-24: 121
+- The index mixes dossiered entries and INVENTORIED sections (54 section headers carry INVENTORIED in the heading). It is the dedupe reference for the sweeps, not a separate item collection; its 3,292 entries overlap the corpus and the reports by design.
+
+## Source 4 - other IG-derived collections in the workspace
+
+- ~/workspace/your_files/SHARED-ITEMS-REGISTER.md (170,973 bytes, last modified 2026-11-11): 23 S-numbered tracked entries in the current file. Instagram-sourced: 12 (S1-S9, Garrett Instagram shares of Oct 27-28, 2026; S21 @marc.kaz reel; S22 @askgpts carousel; S23 @someonenamenicky profile). The rest are GitHub or web shares. The register is the front door for items Garrett handed over directly rather than feed finds.
+- ~/workspace/your_files/IG-SWEEP-2026-10-27.md: round-1 dossiers from the Oct 27, 2026 sweep day (39 items plus addendum, per the register index). Companion raw collection at ~/workspace/ig-sweep-2026-10-27/ (68 files: batch-1 to batch-4 inputs and dossiers, deep batches A-D, context JSON, dedupe.json, self-shares fetch files, round2 directory).
+- ~/workspace/your_files/INSTAGRAM-ALL-SWEEPS-CONSOLIDATED.md: consolidation built 2026-10-29, updated 2026-10-30; merges every IG session to that date with a scorecard. Sessions it records that sit outside the reports directory: Oct 1, 2026 creator/competitor sweep (about 40 accounts; deliverables in the Sports repo at docs/research/2026-10-01/ig-sweep/, not in this workspace tree); Oct 10, 2026 funding-content micro-check (50 saved + 30 liked + 2 feed pages, zero funding content); Oct 13-14, 2026 self-archive mining (774 self-DM entries, 267 saves, likes mined to provider ceiling: 10,778 unique returned of 14,998 claimed; 164 creator posts; 37 notation items; 654 DM shares attempted, 649 dossiered after the Oct 30 closure pass, 5 deleted or private); Oct 26, 2026 one-off shared-reel dissection (3 items); Oct 27, 2026 rounds 1-2 plus gap pass (275 distinct named items across the two reports).
+- ~/workspace/your_files/ig-links-notation-2026-10-13.md: full notation dossier for 4 Instagram posts, 23 items notated, every gate recorded as an access path, none triggered. ~/workspace/your_files/ig-links-notation-2-2026-10-13.md: second notation pass, 14 more items (37 total across both, per the consolidation scorecard).
+- ~/workspace/your_files/2026-11-02-INSTAGRAM-50-DOCUMENTED.md: the Nov 2, 2026 documented-50 pull (BIG-PULL) referenced as a dedupe source by the Nov 3-4 sweep reports.
+- ~/workspace/self-dm-mining-2026-11-02/IG-SELF-DM-REPORT.md: Nov 2, 2026 mining of Garrett Instagram self-DM shares, with full dossiers (includes the dissections of register items S7 and S8).
+- ~/workspace/ig-sweep/ (9 files): Oct 1, 2026 creator profile pulls for @simplifyinai and @thelocktalk (profile and posts JSON plus sweep.sh).
+- ~/workspace/ig-for-you-sweep/raw/ (72 entries): per-run raw collection directories and feed inventories (post JSON, feed-inventory.md files) backing the reports from 2026-10-29 onward.
+- ~/workspace/ig-for-you-sweep/INTEGRITY-NOTE-2026-11-09.md: lane integrity note; see NOT COVERED item 8.
+- ~/workspace/goals/instagram-for-you-discovery-sweep/: the goal workspace holding the sweep job definitions and cron specs; administrative, no additional items.
+
+## NOT COVERED - gap audit (losses and gaps the reports and lane records themselves name)
+
+1. 2026-11-04 AM inventoried backlog: the AM report (reports/2026-11-04-AM.md) left 53 NEW organic posts inventoried-only. The lane standing record (Garrett 2026-11-04 addendum, written after this loss) states that this morning backlog was saved without post codes and 50 of its 53 inventoried items became unrecoverable; they cannot be dossiered later by code.
+
+2. 2026-11-12 AM code loss (reports/2026-11-12-AM.md): at about 9:37 AM all browser tabs were lost on parallel tab-close calls; the reload re-ranked the feed, so O31-O40 and positions 53-90 could not be re-identified. Code-loss total named in the report: 42 of 93 inventoried rows carry no shortcode (41 organic + 1 paid partnership); they survive as creator and payload notes only. The report calls this the second failure of the harvest-at-first-sight rule.
+
+3. 2026-11-15 PM sighting loss (reports/2026-11-15-PM.md): 4 organic items seen without codes (@asharasjad pre-load, lost to a feed reload before opening; @krisd.ai, @spencerink, @nickflickss_ at positions 58-60, seen after the coded quota and not opened). 45 of 49 organic items carry codes; the 4 uncoded items are a named sighting loss.
+
+4. 2026-10-30 PM original run (reports/2026-10-30-PM.md): all 20 selected posts were unresolved by every provider route (instagram-cli resolve errors, zeitgeist 404, social search 404; assessed as same-day indexing lag), and per-post slide and transcript attachments were lost when the browser window closed; PM-17 slides (0 accessible) are the named material loss. The run was replaced by 2026-10-30-PM-CORRECTED.md. The same era produced fabricated or mis-transcribed shortcodes in browser inventories (see 2026-11-01-AM count proof: attempt 1 inventory discarded in full, 5 attempt-2 shortcodes resolved in no source and were not counted).
+
+5. 2026-10-31 PM feed failure (reports/2026-10-31-PM.md): two fresh-tab browser scrolls closed without returning any inventory (no positions, shortcodes, or blocker text). No PM feed exists for that slot; the run dissected the AM backlog instead, so the Oct 31 evening feed was never inventoried.
+
+6. 2026-10-29 AM rate-limit stop (reports/2026-10-29-AM.md): instagram-cli returned 429 at call 5; all CLI calls stopped for the run. Consequences named in the report: media-understanding 0 of 20, comment fetches 0 of 20, 2 posts with no caption and no stored understanding (#11 @chiefgyk3d photo, #16 @quantscience_ carousel) left with image and slide payloads unread, and reel spoken content not independently recovered for any reel that run. Also: 13 NEW posts (#23-35) were inventoried but not selected and left unindexed in that report (later partly closed by the AM deep-dive pass, 6 posts).
+
+7. Comment-gated payloads never obtained, by the standing no-commenting rule, across the whole window. Named examples: 2026-10-29 AM #4 "erase" setup guide, #5 "launch" prompts, #6 ROADMAP build plan and repository list, #14 "brew" repo link; 2026-11-24 PM selected 02, where the creator actual gated setup behind the offline-AI phone post was not resolved and stays unresolved by design (the PocketPal AI candidate was tested instead). Every gated item is recorded as gated in its dossier; none was engaged.
+
+8. Integrity incident, 2026-11-09 AM (~/workspace/ig-for-you-sweep/INTEGRITY-NOTE-2026-11-09.md): the delivered summary for that run does not match its own report file. The summary named mcp-ts, sonoscli, a Triton server guide and Swimming.jl as finds; grep verifies none of them appear in reports/2026-11-09-AM.md, whose actual counts are 89 positions, 69 NEW, 20 dossiers, 49 inventoried-only, find of the run the Elephant-Goldfish Model. The file governs; any consolidation built from the summary digest repeated the error.
+
+9. Vanished post, 2026-11-11 AM (reports/2026-11-11-AM.md): a list reel naming eleven Claude skills was deleted within half an hour of posting; only the first skill could be identified. The other ten skill names, every repo name and every URL are unrecoverable from that run; verdict WATCH, unresolved by platform loss.
+
+10. Spoken payload unrecovered, recurring: 2026-11-24 PM states all reels were muted with no visible subtitles, so spoken payload was unrecovered across the run and dossiers rest on on-screen text and captions. The same limitation is named in earlier reports (e.g. 2026-10-29 AM reel dossiers #10, #15, #19, #22; 2026-11-04 AM five caption-carried items whose frames were not individually read). Per-slide gaps also named in 2026-11-24 PM: DgIcRy3mqcu slide 1, DgGPo6TGGSo slide 9 (14 of 17 slides not individually viewed), DgDsSNYkwrZ slide 1, and two post-page frames that never loaded (DgI9Umnsbil, DgI-otIpYA_).
+
+11. Blocked selected posts, 2026-11-03 PM (reports/2026-11-03-PM.md): two selected posts (@bethanneep position 5, @stevewhaley4 position 6) failed every read route (CLI resolve error, zeitgeist 404, social search 404) and are dossiered as blocked items with no payload recovered.
+
+12. Pre-window and out-of-tree material: the Sep 10, 2026 self-DM thread review (103 share messages, 98 unique media IDs) predates the window and its write-up is recorded as LOST in INSTAGRAM-ALL-SWEEPS-CONSOLIDATED.md (Oct 16 provenance note); only themes and counts survive in the daily log. The Oct 1, 2026 creator sweep deliverables live in the Sports repo (docs/research/2026-10-01/ig-sweep/), not in this workspace; the consolidation states only 2 fresh CLI reads were completed before HTTP 429 and about 30 accounts rest on prior-corpus rows.
+
+13. Self-archive mining residue (per INSTAGRAM-ALL-SWEEPS-CONSOLIDATED.md): of 654 DM shares attempted Oct 13-14, 649 were dossiered after the Oct 30 closure pass; the last 5 are deleted or private posts, cataloged as unclosable. Likes mining hit the provider ceiling: 10,778 unique returned of 14,998 claimed, so about 4,220 claimed likes were never returned by the provider.
+
+14. Register residue (SHARED-ITEMS-REGISTER.md and the consolidation gap notes): register item S9 (post DeLuAN4jr8a) was logged but not dissected (media ID unresolved on first attempt); the consolidation also records S7 unread and S8/S9 not dissected as of Oct 29-30 (S7 and S8 were later dissected in the Nov 2 self-DM mining run; S9 remains the open one).
+
+15. No IG sweep reports exist for 2026-09-25 through 2026-10-28 in ~/workspace/ig-for-you-sweep/reports/ (the twice-daily sweep starts 2026-10-29). IG material from Oct 1-28 exists only through Source 4 collections and the corpus records converted from them; there is no AM/PM report series for those dates to inventory.
+
