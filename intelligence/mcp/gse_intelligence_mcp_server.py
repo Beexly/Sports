@@ -882,6 +882,52 @@ class GSEIntelligenceMCPServer:
                     },
                 },
             },
+            {
+                "name": "evaluate_omega_v4_slds_ftn_deconv_and_harvey_naci",
+                "description": "Evaluate Phase 103 Omega v4.0 Switching-LDS (0.64/0.972 QB decay, 0.58x backup loss damping), Nov 19 TNF standings leak subtraction, FTN Two-Team Ridge Deconvolution, Harvey (1976) Multiplicative-Heteroskedastic N-ACI RFID prop intervals, and Schervish/Distributional Soccer scoring (BK-317..BK-321).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "p_pred": {"type": "number", "default": 0.585},
+                        "lambda_home": {"type": "number", "default": 1.58},
+                        "lambda_away": {"type": "number", "default": 1.16},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_linefree_k01_k07_fwl_mp_lowdin_pid",
+                "description": "Evaluate Phase 104 Line-Free Spec K01 Monotone SCOP survival density and K07 FWL internal-spine orthogonalization + drive-clustered Marchenko-Pastur denoising + symmetric Lowdin whitening + nonnegative Williams-Beer PID synergy (BK-322..BK-325).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "mu_internal_margin": {"type": "number", "default": 2.65},
+                        "sigma_internal": {"type": "number", "default": 13.10},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_closedloop_rgi_16x12_jacobian_and_mincost_flow",
+                "description": "Evaluate Phase 105 Closed-Loop 16x12 Revenge RGI Equilibrium coupling Min-Cost Flow target conservation, Hanin IZOF over-arousal drop/false-start damping, and asymmetric ex-coordinator familiarity decay for Amon-Ra St. Brown vs Ben Johnson (BK-326..BK-329).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "arsb_target_share_boost": {"type": "number", "default": 0.0378},
+                        "arousal_a": {"type": "number", "default": 0.72},
+                        "team_pass_attempts": {"type": "number", "default": 34.0},
+                    },
+                },
+            },
+            {
+                "name": "audit_ocr_cedar_modelopt_openalex_and_v48_scoreboard",
+                "description": "Run Phase 106-108 deterministic governance check (alibaba/open-code-review delegate, AWS Cedar + SymPy symbolic proofs, NVIDIA ModelOpt INT8 PTQ drift, OpenAlex canonical works, BDB 2027 clean-room isolation) and return GSE_SOVEREIGN_MASTER_ENGINE_V48 16-pillar scoreboard (BK-330..BK-342).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "action": {"type": "string", "default": "train_track1"},
+                        "has_market_col": {"type": "boolean", "default": False},
+                    },
+                },
+            },
         ]
 
     @staticmethod
@@ -890,25 +936,25 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 316 verified kernels (BK-01..BK-316), LanceDB corpus, 70 Mem0 lessons, 10,152+ equations, and 70/70 OOS proofs.",
+                "description": "Live inventory of 342 verified kernels (BK-01..BK-342), LanceDB corpus, 76 Mem0 lessons, 10,184+ equations, and 76/76 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AE/GH39/nflverse-20/bayesRatings/260-metric mathematical kernels (BK-01..BK-316).",
+                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AE/GH39/nflverse-20/bayesRatings/260-metric/V48 mathematical kernels (BK-01..BK-342).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://memory/episodic",
                 "name": "Mem0 Episodic Betting Memory",
-                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-70).",
+                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-76).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest V46 Universal 5-Surface Coupled & 260-Metric, V44 Coupled-Equilibrium, V42 Reference Math, V40 Google Research, and V38 Grand Unification results.",
+                "description": "Latest V48 Omega-v4/Line-Free-FWL/Closed-Loop-RGI, V46 Universal 5-Surface, V44 Coupled-Equilibrium, V42 Reference Math, V40 Google Research, and V38 Grand Unification results.",
                 "mimeType": "application/json",
             },
         ]
@@ -1936,6 +1982,76 @@ class GSEIntelligenceMCPServer:
                 "encyclopedia_summary": run_phase100_universal_260_metrics_encyclopedia(force_rebuild=False),
                 "v46_scoreboard": json.loads(p101.read_text(encoding="utf-8")) if p101.exists() else None,
             }
+        elif name == "evaluate_omega_v4_slds_ftn_deconv_and_harvey_naci":
+            from intelligence.kernels.omega_v4_reconciliation_and_harvey_naci_v47 import (
+                bk321_alphaxiv_distributional_soccer_and_schervish_proper_scoring,
+                run_phase103_omega_v4_and_harvey_naci_suite,
+            )
+
+            live_321 = bk321_alphaxiv_distributional_soccer_and_schervish_proper_scoring(
+                p_pred=float(arguments.get("p_pred", 0.585)),
+                lambda_home=float(arguments.get("lambda_home", 1.58)),
+                lambda_away=float(arguments.get("lambda_away", 1.16)),
+            )
+            res = {
+                "ok": True,
+                "live_distributional_and_schervish": live_321,
+                "phase103_summary": run_phase103_omega_v4_and_harvey_naci_suite(force_rebuild=False),
+            }
+        elif name == "evaluate_linefree_k01_k07_fwl_mp_lowdin_pid":
+            from intelligence.kernels.linefree_k01_k07_fwl_mp_lowdin_pid_v47 import (
+                bk322_k01_linefree_scop_survival_density,
+                run_phase104_linefree_k01_k07_suite,
+            )
+
+            live_k01 = bk322_k01_linefree_scop_survival_density(
+                mu_internal_margin=float(arguments.get("mu_internal_margin", 2.65)),
+                sigma_internal=float(arguments.get("sigma_internal", 13.10)),
+            )
+            res = {
+                "ok": True,
+                "live_k01_scop": live_k01,
+                "phase104_summary": run_phase104_linefree_k01_k07_suite(force_rebuild=False),
+            }
+        elif name == "evaluate_closedloop_rgi_16x12_jacobian_and_mincost_flow":
+            from intelligence.kernels.closed_loop_rgi_ortools_izof_familiarity_jacobian_v47 import (
+                bk326_min_cost_flow_target_conservation,
+                bk327_hanin_izof_over_arousal_damping,
+                run_phase105_closedloop_rgi_suite,
+            )
+
+            boost = float(arguments.get("arsb_target_share_boost", 0.0378))
+            ar_a = float(arguments.get("arousal_a", 0.72))
+            n_pa = float(arguments.get("team_pass_attempts", 34.0))
+            mcf = bk326_min_cost_flow_target_conservation(arsb_target_share_boost=boost, team_pass_attempts=n_pa)
+            izof = bk327_hanin_izof_over_arousal_damping(arousal_a=ar_a, base_targets=float(mcf["allocations"][0]["post_rgi_targets"]))
+            res = {
+                "ok": True,
+                "live_mincost_flow": mcf,
+                "live_izof_arousal": izof,
+                "phase105_summary": run_phase105_closedloop_rgi_suite(force_rebuild=False),
+            }
+        elif name == "audit_ocr_cedar_modelopt_openalex_and_v48_scoreboard":
+            from intelligence.ops.deterministic_ocr_cedar_tricorder_modelopt_openalex_v47 import (
+                evaluate_cedar_policy_decision,
+                run_phase106_governance_and_openalex_suite,
+            )
+
+            act = str(arguments.get("action", "train_track1"))
+            dec, reasons = evaluate_cedar_policy_decision(act, {"has_market_col": bool(arguments.get("has_market_col", False))})
+            p107 = REPO_ROOT / "data" / "engine" / "phase107_v48_master_scoreboard_2026_11_24.json"
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            eq_p = REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json"
+            eq_cnt = int(json.loads(eq_p.read_text(encoding="utf-8")).get("total_equations", 0)) if eq_p.exists() else 0
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V48",
+                "verified_kernels_count": len(reg.get("kernels", [])),
+                "thousand_equation_matrix_count": eq_cnt,
+                "cedar_decision": {"decision": dec, "reasons": reasons},
+                "phase106_governance": run_phase106_governance_and_openalex_suite(force_rebuild=False),
+                "v48_scoreboard": json.loads(p107.read_text(encoding="utf-8")) if p107.exists() else None,
+            }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -1966,6 +2082,7 @@ class GSEIntelligenceMCPServer:
                 "v42_reference_math_proof_present": (REPO_ROOT / "data" / "engine" / "phase89_v42_reference_math_master_scoreboard_2026_11_24.json").exists(),
                 "v44_coupled_equilibrium_proof_present": (REPO_ROOT / "data" / "engine" / "phase96_v44_coupled_equilibrium_master_scoreboard_2026_11_24.json").exists(),
                 "v46_universal_coupled_proof_present": (REPO_ROOT / "data" / "engine" / "phase101_v46_universal_coupled_master_scoreboard_2026_11_24.json").exists(),
+                "v48_closedloop_fwl_proof_present": (REPO_ROOT / "data" / "engine" / "phase107_v48_master_scoreboard_2026_11_24.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -1984,7 +2101,9 @@ class GSEIntelligenceMCPServer:
             p89 = REPO_ROOT / "data" / "engine" / "phase89_v42_reference_math_master_scoreboard_2026_11_24.json"
             p96 = REPO_ROOT / "data" / "engine" / "phase96_v44_coupled_equilibrium_master_scoreboard_2026_11_24.json"
             p101 = REPO_ROOT / "data" / "engine" / "phase101_v46_universal_coupled_master_scoreboard_2026_11_24.json"
+            p107 = REPO_ROOT / "data" / "engine" / "phase107_v48_master_scoreboard_2026_11_24.json"
             payload = {
+                "v48_closedloop_fwl_scoreboard": json.loads(p107.read_text(encoding="utf-8")) if p107.exists() else None,
                 "v46_universal_coupled_scoreboard": json.loads(p101.read_text(encoding="utf-8")) if p101.exists() else None,
                 "v44_coupled_equilibrium_scoreboard": json.loads(p96.read_text(encoding="utf-8")) if p96.exists() else None,
                 "v42_reference_math_scoreboard": json.loads(p89.read_text(encoding="utf-8")) if p89.exists() else None,

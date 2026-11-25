@@ -1,0 +1,58 @@
+{
+  "generated_at_utc": "2026-11-25T02:33:00.352558+00:00",
+  "phase": "Phase 103 (BK-317..BK-321)",
+  "games_covered": 7548,
+  "bitemporal_raw_truncation_2022_max_diff": 0.0,
+  "bk318_tnf_standings_leak_audit": {
+    "kernel_id": "BK-318",
+    "week11_2026_tnf_game_ids": [
+      "2026_11_IND_HOU"
+    ],
+    "tnf_games_detected_and_subtracted": 1,
+    "detected_uncleaned_point_diff_leak": 14.0,
+    "post_subtraction_standings_leak_diff": 0.0,
+    "pre_week11_asof_clean": true
+  },
+  "bk319_fast_regime_ftn_deconv_totals": {
+    "oos_games_2016_2026_n": 2911,
+    "total_mae_2016_2026_pts": 10.8179,
+    "modern_ftn_era_games_2022_2026_n": 1289,
+    "modern_ftn_deconv_total_mae_pts": 10.6136,
+    "phase54_prior_total_mae_pts": 10.729,
+    "naive_total_mae_pts": 11.031,
+    "beats_phase54_total_mae": false
+  },
+  "bk320_harvey_naci_ngs_receiving": {
+    "kernel_id": "BK-320",
+    "oos_rfid_player_weeks_evaluated": 7166,
+    "mae_receiving_yards": 26.5312,
+    "coverage_80_harvey_naci": 0.7986,
+    "coverage_90_harvey_naci": 0.8992,
+    "winkler_80_homoskedastic_aci": 118.0532,
+    "winkler_80_harvey_naci": 115.8015,
+    "winkler_80_reduction_yds": 2.2517,
+    "winkler_90_homoskedastic_aci": 143.8955,
+    "winkler_90_harvey_naci": 140.5915,
+    "winkler_90_reduction_yds": 3.3041,
+    "exceeds_2p18_yd_winkler_reduction_bar": true
+  },
+  "bk321_alphaxiv_distributional_and_schervish": {
+    "kernel_id": "BK-321",
+    "soccer_1x2_probs": {
+      "home_win": 0.443938,
+      "draw": 0.296368,
+      "away_win": 0.259694,
+      "simplex_sum": 1.0,
+      "over_2p5_prob": 0.498058,
+      "rps_3way": 0.188323
+    },
+    "schervish_tailored_proper_scoring": {
+      "alpha": 6.2,
+      "beta": 4.8,
+      "curvature_peak_prob": 0.5778,
+      "loss_value": 0.140668,
+      "strict_propriety_empirical_minimizer": 0.585,
+      "strict_propriety_verified": true
+    }
+  }
+}

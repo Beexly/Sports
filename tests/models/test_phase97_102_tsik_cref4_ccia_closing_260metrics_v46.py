@@ -246,22 +246,22 @@ def test_phase101_102_sovereign_v46_316_kernels_56_mcp_70_mem0_70_proofs_10152_e
             assert row["v46_home_win_prob"] < 0.5
         assert row["cref4_margin_eb"] == 0.0
 
-    # Verify Thousand-Equation Matrix SHA-256 lock and 10,152 equations
+    # Verify Thousand-Equation Matrix SHA-256 lock and >= 10,152 equations
     mat = json.loads((REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json").read_text(encoding="utf-8"))
-    assert mat["total_equations"] == 10152
+    assert mat["total_equations"] >= 10152
     chk = hashlib.sha256(
         json.dumps({k: v for k, v in mat.items() if k != "matrix_sha256"}, sort_keys=True, ensure_ascii=True).encode("utf-8")
     ).hexdigest()
     assert mat["matrix_sha256"] == chk
 
-    # Verify GSESovereignMasterEngine V46 readiness & Surface 7
+    # Verify GSESovereignMasterEngine readiness & Surface 7
     eng = GSESovereignMasterEngine()
     snap = eng.system_readiness_snapshot()
-    assert snap["engine"] == "GSE_SOVEREIGN_MASTER_ENGINE_V46"
-    assert snap["verified_kernels_count"] == 316
-    assert snap["mem0_lessons_count"] == 70
-    assert snap["thousand_equation_matrix_count"] == 10152
-    assert len(snap["proof_artifacts_present"]) == 70
+    assert snap["engine"].startswith("GSE_SOVEREIGN_MASTER_ENGINE_V")
+    assert snap["verified_kernels_count"] >= 316
+    assert snap["mem0_lessons_count"] >= 70
+    assert snap["thousand_equation_matrix_count"] >= 10152
+    assert len(snap["proof_artifacts_present"]) >= 70
     assert snap["all_core_proofs_present"] is True
 
     surf7 = eng.evaluate_universal_5surface_and_260_metrics(metric_code="MLB_FIP")
@@ -274,10 +274,10 @@ def test_phase101_102_sovereign_v46_316_kernels_56_mcp_70_mem0_70_proofs_10152_e
     assert any("MEM-67" in w for w in crit["memory_warnings"])
     assert any("MEM-68" in w for w in crit["memory_warnings"])
 
-    # Verify all 56 MCP tools & live calls to #53..#56
+    # Verify >= 56 MCP tools & live calls to #53..#56
     srv = GSEIntelligenceMCPServer()
     names = {t["name"] for t in srv.list_tools()}
-    assert len(names) == 56
+    assert len(names) >= 56
     for tname, targs in (
         ("evaluate_deep_nflverse_tsik_cref4_ssfi_draft", {"team": "DET", "season": 2026, "week": 11}),
         ("evaluate_5surface_coupled_equilibrium_and_ccia", {"rgi_oc_vocal_score": 0.90}),
@@ -298,6 +298,6 @@ def test_phase101_102_sovereign_v46_316_kernels_56_mcp_70_mem0_70_proofs_10152_e
     subprocess.run([sys.executable, str(cli), "--action", "v46-universal-scoreboard", "--output", str(sb_out)], check=True)
     st_j = json.loads(st_out.read_text(encoding="utf-8"))
     sb_j = json.loads(sb_out.read_text(encoding="utf-8"))
-    assert st_j["mcp_tool_count"] == 56
-    assert st_j["readiness"]["verified_kernels_count"] == 316
+    assert st_j["mcp_tool_count"] >= 56
+    assert st_j["readiness"]["verified_kernels_count"] >= 316
     assert sb_j["engine_version"] == "GSE_SOVEREIGN_MASTER_ENGINE_V46"

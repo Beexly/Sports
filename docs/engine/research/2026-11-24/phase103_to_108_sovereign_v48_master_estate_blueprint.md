@@ -1,0 +1,25 @@
+# Sovereign V48 Master Estate Blueprint: Omega v4.0 Reconciliation, Line-Free K01/K07 FWL, Closed-Loop 16x12 RGI & Formal Governance (`Phases 103-108`)
+
+- **Engine Version:** `GSE_SOVEREIGN_MASTER_ENGINE_V48` (`16`-Pillar Credal Polytope, `342` Verified Kernels `BK-01..BK-342`, `60` MCP Tools, `76` Mem0 Rules, `76/76` Core Proofs, `10,184` SHA-256 Locked Equations)
+- **Track-1 Zero-Bookmaker OOS Brier (`2,913` games, `2016-2026 W11`):** **`0.216715`** (`V38 = 0.216889` -> `V40 = 0.216887` -> `V42 = 0.216851` -> `V44 = 0.216847` -> `V46 = 0.216812` -> `V48 = 0.216715`, `0.0%` market contamination, `0.0` `max_season=2022` raw-input truncation diff)
+- **Phase 103 (`BK-317..BK-321`):** Switching-LDS (`0.64/0.972` QB decay, `+2.8/+3.2` variance spikes, `0.58x` `<130`-play backup loss damping), `Nov 19 TNF` (`2026_11_IND_HOU`) `14.0`-pt pre-slate standings leak subtracted (`0.0` residual), Online Two-Team FTN Ridge Deconvolution (`10.6136` pts modern FTN MAE & `10.8179` pts `2016-2026` MAE vs `10.729` Phase 54 & `11.031` naive), and Harvey (1976) Multiplicative-Heteroskedastic `N-ACI` (`-2.2517` yd `80%` & `-3.3041` yd `90%` Winkler improvement across `7,166` OOS RFID player-weeks).
+- **Phase 104 (`BK-322..BK-325`):** Re-targeted `K01` (`SCOP` monotone survival density) & `K07` (`FWL` + drive-clustered Marchenko-Pastur + symmetric Lowdin whitening + nonnegative Williams-Beer `PID`) strictly onto the 6-col internal state-space spine (`max_internal_spine_dot_whitened = 3.48e-07`, `orthonormality_err = 4.88e-15`).
+- **Phase 105 (`BK-326..BK-329`):** Closed-Loop `16x12` Jacobian (full column rank `12`) coupling Min-Cost Flow target conservation (`0.0` share/integer error), Hanin `IZOF` over-arousal drop/false-start damping, and empirical `2025 W2/W18` ex-coordinator familiarity resistance (`+2.38 pp` TS vs `-65.8%` EPA/tgt).
+- **Phase 106 (`BK-330..BK-334`):** `alibaba/open-code-review v1.14.3` `ocr delegate` JSON profiling, `AWS Cedar` + `SymPy` symbolic proofs, `Critique/Tricorder` split-CL check (`0` storefront/sacred edits), `NVIDIA ModelOpt` `INT8` PTQ calibration audit, `OpenAlex` canonical DOI resolution, and `NFL Big Data Bowl 2027` non-commercial isolation.
+
+## Coupled Equation-DAG Registry (`12` Hand-in-Hand Hubs)
+
+| Hub ID | Upstream Perturbation | Coupled Downstream Equations Automatically Updated |
+|---|---|---|
+| `DAG-01` | QB / Head-Coach Identity Change (`Switching-LDS`, BK-317) | Kalman P_off (+2.8) & TrueSkill var (+3.2) -> 0.58x <130-play backup loss damping -> K07 internal spine `qb_epa_exp_diff` -> Fast-Regime Total `qb_sum` |
+| `DAG-02` | Mid-Week TNF Settled Score (`ASOF` Standings Guard, BK-318) | Subtract TNF (`2026_11_IND_HOU`) points/record -> Pre-slate Sunday Elo/Kalman/Pythagorean baseline (`0.0` intra-week peek) -> `nflseedR` tiebreakers |
+| `DAG-03` | FTN Play-Action & Pre-Snap Motion Charting (`BK-319`) | Two-Team Ridge Deconvolution `(A^T W A + 1.75 I)` -> K07 spine `ftn_deconv_diff` -> Fast-Regime Total `ftn_deconv_sum` -> Live Q1 scripted pass rate |
+| `DAG-04` | NGS/RFID Intended Air Yards, Cushion & Separation (`BK-320`) | Harvey (1976) multiplicative log-variance `log(sigma^2)` -> Online Gibbs-Candes `N-ACI` prop intervals (`>2.18 yd` Winkler gain) -> Stage-5 CI gate |
+| `DAG-05` | K01 Shape-Constrained Survival & Key-Number Density (`BK-322`) | 12-knot monotone P-spline on internal Student-t7 + `{3,7,6,10,14}` strikes -> Boole-Frechet ATS/ML coherence -> Credal polytope bounds |
+| `DAG-06` | K07 Line-Free FWL + Marchenko-Pastur + Lowdin + PID (`BK-323..BK-325`) | Residualize 12 physical/tracking signals vs 6-col internal spine `B_int` -> Drive-clustered MP denoising -> Lowdin `Z_orth` -> Williams-Beer PID synergy |
+| `DAG-07` | WR1 Revenge Animus `RGI` Target Boost (`BK-326`) | Min-Cost Network Flow (`scipy.optimize.milp`) -> Exact `-sum_i u_i` sibling displacement (`TE1/WR3` slot/seam first) -> Negative WR1xWR2 SGP copula |
+| `DAG-08` | Emotional Arousal `a > a_opt` (`Hanin IZOF`, `BK-327`) | Quadratic excess `(a - 0.62)^2` -> `+delta_drop` catchable drop hazard + `+delta_presnap` false-start stall rate -> Non-monotone yardage rollover & `nfl4th` WP |
+| `DAG-09` | Ex-Coordinator Rematch (`ARSB` vs `Ben Johnson`, `BK-328`) | Persistent `+delta_TS` offensive target volume + Decaying `-eta_0 exp(-lambda dt)` per-target EPA/YPT resistance -> Receptions > Yards prop preference |
+| `DAG-10` | Public DFS Narrative Ownership Surge (`16x12` Jacobian, `BK-329`) | Trim chalk WR1 GPP exposure under YPT/IZOF ceiling drag -> Boost displaced vertical WR2 (`Jameson Williams`) contrarian GPP leverage |
+| `DAG-11` | Schervish Beta Scoring Weight (`arXiv:2606.03332` / `2608.28482`, `BK-321`) | Focus Bregman curvature `Beta(6.2, 4.8)` around `[0.524, 0.650]` Sniper breakeven -> Walk-forward Dual-Simplex combiner -> Selective top-decile precision |
+| `DAG-12` | Code, Dataset & Secret Governance (`OCR` + `Cedar` + `ModelOpt`, `BK-330..BK-334`) | `axv2_` `0600` air-gap + `ocr delegate` diff profile + `Cedar`/`SymPy` formal proofs + `INT8` PTQ drift check + `BDB 2027` commercial block |

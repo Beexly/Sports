@@ -1,6 +1,6 @@
 {
   "schema": "gse.book_to_math_verified_kernel_registry.v1",
-  "generated_utc": "2026-11-25T00:56:43Z",
+  "generated_utc": "2026-11-25T03:04:31Z",
   "module": "intelligence/kernels/book_synthesized_alpha_kernels.py",
   "kernels": [
     {
@@ -3267,7 +3267,189 @@
       "source": "Phase 102 GSE Sovereign Architecture V46",
       "implementation": "intelligence/gse_unified_sovereign_engine.py::GSESovereignMasterEngine",
       "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-317",
+      "name": "GSE-Omega v4.0 Causal Switching-LDS State Propagator (0.64/0.972 QB Decay, +2.8/+3.2 Spikes, 0.58x Backup Loss Damping)",
+      "source": "Phase 103 Omega v4.0 Reconciliation",
+      "implementation": "intelligence/kernels/omega_v4_reconciliation_and_harvey_naci_v47.py::compute_causal_phase103_omega_v4_dataframe",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-318",
+      "name": "Pre-Slate ASOF Standings & Nov 19 TNF (2026_11_IND_HOU) Leak-Subtraction Verifier",
+      "source": "Phase 103 Bitemporal Hygiene",
+      "implementation": "intelligence/kernels/omega_v4_reconciliation_and_harvey_naci_v47.py::bk318_verify_pre_slate_tnf_standings_leak_subtraction",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-319",
+      "name": "Online Causal Two-Team FTN Ridge Deconvolution & Fast-Regime Game Total Estimator (10.6136 Modern FTN MAE)",
+      "source": "Phase 103 FTN Deconvolution & Huber Totals",
+      "implementation": "intelligence/kernels/omega_v4_reconciliation_and_harvey_naci_v47.py::compute_causal_phase103_omega_v4_dataframe",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-320",
+      "name": "Andrew C. Harvey (1976) Multiplicative-Heteroskedastic Log-Variance N-ACI on Real NGS/RFID Receiving Props (-2.25 yd / -3.30 yd Winkler)",
+      "source": "Harvey 1976 Econometrica + Gibbs-Candes arXiv:2106.00170",
+      "implementation": "intelligence/kernels/omega_v4_reconciliation_and_harvey_naci_v47.py::bk320_harvey_multiplicative_heteroskedastic_naci_ngs_receiving",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-321",
+      "name": "Zero-Inflated Dixon-Coles Distributional Soccer Score Matrix & Beta(6.2,4.8) Schervish Tailored Proper Scoring Rule",
+      "source": "arXiv:2501.05873 + arXiv:2606.03332 + arXiv:2608.28482",
+      "implementation": "intelligence/kernels/omega_v4_reconciliation_and_harvey_naci_v47.py::bk321_alphaxiv_distributional_soccer_and_schervish_proper_scoring",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-322",
+      "name": "Line-Free Spec K01 Shape-Constrained 12-Knot Monotone P-Spline (SCOP) Key-Number Survival & Density Surface",
+      "source": "Phase 104 Spec K01 Re-Targeted Off Sportsbook Lines",
+      "implementation": "intelligence/kernels/linefree_k01_k07_fwl_mp_lowdin_pid_v47.py::bk322_k01_linefree_scop_survival_density",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-323",
+      "name": "Line-Free Spec K07 Frisch-Waugh-Lovell Orthogonalizer Against 6-Column Internal State-Space Spine",
+      "source": "Phase 104 Spec K07 Re-Targeted Off Sportsbook Lines",
+      "implementation": "intelligence/kernels/linefree_k01_k07_fwl_mp_lowdin_pid_v47.py::fit_k07_linefree_fwl_mp_lowdin_transform",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-324",
+      "name": "Drive-Clustered Marchenko-Pastur Bulk Eigenvalue Denoising & Symmetric Lowdin Whitening",
+      "source": "Laloux et al. 1999 PRL + Lowdin 1950 JCP",
+      "implementation": "intelligence/kernels/linefree_k01_k07_fwl_mp_lowdin_pid_v47.py::fit_k07_linefree_fwl_mp_lowdin_transform",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-325",
+      "name": "Williams-Beer Nonnegative Partial Information Decomposition (PID) Synergy Lattice",
+      "source": "Williams & Beer 2010 arXiv:1004.2515 + arXiv:2604.24517",
+      "implementation": "intelligence/kernels/linefree_k01_k07_fwl_mp_lowdin_pid_v47.py::bk325_williams_beer_nonnegative_pid",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-326",
+      "name": "Exact Min-Cost Network Flow Target-Share & Integer Target Conservation (scipy.optimize.milp)",
+      "source": "Phase 105 Closed-Loop RGI Equation #1",
+      "implementation": "intelligence/kernels/closed_loop_rgi_ortools_izof_familiarity_jacobian_v47.py::bk326_min_cost_flow_target_conservation",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-327",
+      "name": "Hanin IZOF Inverted-U Quadratic Over-Arousal Drop & Pre-Snap False-Start Hazard Kernel",
+      "source": "Phase 105 Closed-Loop RGI Equation #2",
+      "implementation": "intelligence/kernels/closed_loop_rgi_ortools_izof_familiarity_jacobian_v47.py::bk327_hanin_izof_over_arousal_damping",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-328",
+      "name": "Asymmetric Ex-Coordinator Scheme-Familiarity Decay (Anchored on 2025 W2 & W18 DET vs CHI Box Scores)",
+      "source": "Phase 105 Closed-Loop RGI Equation #3",
+      "implementation": "intelligence/kernels/closed_loop_rgi_ortools_izof_familiarity_jacobian_v47.py::bk328_asymmetric_ex_coordinator_familiarity_decay",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-329",
+      "name": "16x12 Full-Rank Closed-Loop 5-Surface Equilibrium Sensitivity Jacobian (Props, Game, Live, SGP, DFS)",
+      "source": "Phase 105 Coupled Equilibrium System",
+      "implementation": "intelligence/kernels/closed_loop_rgi_ortools_izof_familiarity_jacobian_v47.py::bk329_closed_loop_16x12_equilibrium_jacobian",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-330",
+      "name": "alibaba/open-code-review v1.14.3 Deterministic ocr delegate Diff Profiler & chmod 0600 alphaXiv Air-Gap Seal",
+      "source": "Phase 106 Multi-Vendor Code Review Governance",
+      "implementation": "intelligence/ops/deterministic_ocr_cedar_tricorder_modelopt_openalex_v47.py::bk330_ocr_delegate_and_alphaxiv_airgap_audit",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-331",
+      "name": "AWS Cedar Formal Default-Deny Policy Evaluator, SymPy Symbolic Proofs & Critique/Tricorder Split-CL Gate",
+      "source": "Phase 106 Automated Symbolic Reasoning",
+      "implementation": "intelligence/ops/deterministic_ocr_cedar_tricorder_modelopt_openalex_v47.py::bk331_cedar_symbolic_proofs_and_tricorder_split_cl",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-332",
+      "name": "NVIDIA Model-Optimizer (ModelOpt) FP64/FP16/INT8 Symmetric PTQ & Calibration Drift Auditor",
+      "source": "Phase 106 Quantization Calibration Gate",
+      "implementation": "intelligence/ops/deterministic_ocr_cedar_tricorder_modelopt_openalex_v47.py::bk332_nvidia_modelopt_ptq_calibration_drift_audit",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-333",
+      "name": "OpenAlex Canonical Scholarly DOI Resolver & 26-Paper alphaXiv Proper-Scoring Synthesis",
+      "source": "Phase 106 OpenAlex + alphaXiv Queue",
+      "implementation": "intelligence/ops/deterministic_ocr_cedar_tricorder_modelopt_openalex_v47.py::bk333_openalex_canonical_resolution_and_alphaxiv_synthesis",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-334",
+      "name": "NFL Big Data Bowl 2027 & StatsBomb Non-Commercial Clean-Room Isolation Verifier",
+      "source": "Phase 106 Dataset License Ring-Fence",
+      "implementation": "intelligence/ops/deterministic_ocr_cedar_tricorder_modelopt_openalex_v47.py::bk334_verify_bdb2027_and_statsbomb_clean_room_isolation",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-335",
+      "name": "Zero-Peek Causal V48 Feature Spine Attachment & 2022 Raw-Truncation Verifier",
+      "source": "Phase 107 Sovereign V48 Retraining",
+      "implementation": "intelligence/models/phase107_v48_omega_fwl_closedloop_master_retraining.py::run_phase107_v48_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-336",
+      "name": "Zero-Peek Inner-LOSO (<s) Feature Screener & Unshrunk FWL-Newton Logit Residual Step (0.216715 Brier)",
+      "source": "Phase 107 Sovereign V48 Retraining",
+      "implementation": "intelligence/models/phase107_v48_omega_fwl_closedloop_master_retraining.py::run_phase107_v48_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-337",
+      "name": "Sovereign V48 16-Pillar Credal Polytope & 7-Layer Honest Econometric Validator",
+      "source": "Phase 107 Sovereign V48 Validation",
+      "implementation": "intelligence/models/phase107_v48_omega_fwl_closedloop_master_retraining.py::run_phase107_v48_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-338",
+      "name": "16-Game 2026 Week 12 Thanksgiving Closed-Loop 5-Surface Call-Sheet Card (16/16 Sign Coherence)",
+      "source": "Phase 107 Week 12 Prospective Card",
+      "implementation": "intelligence/models/phase107_v48_omega_fwl_closedloop_master_retraining.py::run_phase107_v48_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-339",
+      "name": "12-Hub Hand-in-Hand Coupled Equation-DAG Propagation Registry",
+      "source": "Phase 108 Universal Equation Coupling",
+      "implementation": "intelligence/models/phase107_v48_omega_fwl_closedloop_master_retraining.py::COUPLED_EQUATION_DAG_12_HUBS",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-340",
+      "name": "GSE Omega v4.0 Standalone Zero-Dependency 45-Tree JSON GBDT & Pre-Kickoff Injury Re-Scorer Parity Gate",
+      "source": "Phase 108 Standalone CLI Verification",
+      "implementation": "intelligence/models/gse_omega_v4_dynamic_engine.py::run_self_test",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-341",
+      "name": "alphaXiv Bearer Token (axv2_) Pre-Commit Secret Scanner & Owner-Only Keyfile Guardrail",
+      "source": "Phase 108 Security Hardening",
+      "implementation": "scripts/guardrails/secret-scan.mjs",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-342",
+      "name": "GSE Sovereign V48 60-Tool MCP Bridge, 76-Rule Mem0 Hub, 10,184-Equation & 76-Proof Master Orchestrator",
+      "source": "Phase 108 GSE Sovereign Architecture V48",
+      "implementation": "intelligence/gse_unified_sovereign_engine.py::GSESovereignMasterEngine",
+      "status": "VERIFIED_IN_TESTS"
     }
   ],
-  "total_verified_kernels": 316
+  "total_verified_kernels": 342
 }

@@ -211,6 +211,12 @@ PROOF_ARTIFACTS = {
     "phase99_closing_line_and_track2_gate": REPO_ROOT / "data" / "engine" / "phase99_closing_line_devig_and_track2_conjunction_audit_2026_11_24.json",
     "phase100_universal_260_metrics": REPO_ROOT / "data" / "engine" / "universal_sports_metrics_encyclopedia_2026.json",
     "phase101_v46_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase101_v46_universal_coupled_master_scoreboard_2026_11_24.json",
+    "phase103_omega_v4_harvey_naci": REPO_ROOT / "data" / "engine" / "phase103_omega_v4_harvey_naci_audit_2026_11_24.json",
+    "phase104_linefree_k01_k07_fwl_mp_lowdin_pid": REPO_ROOT / "data" / "engine" / "phase104_k01_k07_linefree_fwl_mp_lowdin_pid_2026_11_24.json",
+    "phase105_closedloop_rgi_16x12_jacobian": REPO_ROOT / "data" / "engine" / "phase105_closedloop_rgi_16x12_jacobian_audit_2026_11_24.json",
+    "phase106_ocr_cedar_tricorder_modelopt_openalex": REPO_ROOT / "data" / "engine" / "phase106_ocr_cedar_tricorder_modelopt_openalex_audit_2026_11_24.json",
+    "phase106_openalex_canonical_works_cache": REPO_ROOT / "data" / "engine" / "phase106_openalex_canonical_works_cache_2026_11_24.json",
+    "phase107_v48_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase107_v48_master_scoreboard_2026_11_24.json",
 }
 
 
@@ -234,13 +240,36 @@ class GSESovereignMasterEngine:
             eq_count = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V46",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V48",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),
             "thousand_equation_matrix_count": eq_count,
             "proof_artifacts_present": artifact_status,
             "all_core_proofs_present": all(artifact_status.values()),
+        }
+
+    def evaluate_v48_closedloop_rgi_and_linefree_k07(
+        self,
+        arsb_target_share_boost: float = 0.0378,
+        arousal_a: float = 0.72,
+        mu_internal_margin: float = 2.65,
+    ) -> Dict[str, Any]:
+        """Surface 8: V48 Closed-Loop 16x12 RGI Equilibrium + Line-Free K01 SCOP & Cedar Policy Audit."""
+        from intelligence.kernels.closed_loop_rgi_ortools_izof_familiarity_jacobian_v47 import (
+            bk326_min_cost_flow_target_conservation,
+            bk327_hanin_izof_over_arousal_damping,
+            bk329_closed_loop_16x12_equilibrium_jacobian,
+        )
+        from intelligence.kernels.linefree_k01_k07_fwl_mp_lowdin_pid_v47 import (
+            bk322_k01_linefree_scop_survival_density,
+        )
+
+        return {
+            "mincost_target_conservation": bk326_min_cost_flow_target_conservation(arsb_target_share_boost=arsb_target_share_boost),
+            "izof_arousal_damping": bk327_hanin_izof_over_arousal_damping(arousal_a=arousal_a),
+            "closed_loop_16x12_jacobian": bk329_closed_loop_16x12_equilibrium_jacobian()["coupled_invariants"],
+            "linefree_k01_scop": bk322_k01_linefree_scop_survival_density(mu_internal_margin=mu_internal_margin),
         }
 
     def evaluate_universal_5surface_and_260_metrics(

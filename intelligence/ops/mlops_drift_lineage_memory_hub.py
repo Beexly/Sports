@@ -753,6 +753,54 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Phases 100-102 Universal 260-Metric & V46 Governance Law (BK-305..BK-316): evaluate all 260 registered metrics across NFL (75), NBA (42), MLB (42), NHL (32), SOCCER (30), CFB (12), CBB (12), and GSE_PROPRIETARY (15) with explicit split-half stabilization sample n and polarity under 15-Pillar Relative-Likelihood Credal Polytope governance.",
         "confidence_impact": "ENFORCE_260_METRIC_STABILIZATION_PRIORS_AND_V46_POLYTOPE",
     },
+    {
+        "lesson_id": "MEM-71",
+        "type": "HARD_RULE",
+        "domain": "omega_v4_switching_lds_backup_loss_damping_and_tnf_asof_standings",
+        "condition": "qb_or_coach_transition_or_short_sample_backup_loss_or_post_tnf_slate",
+        "rule": "Phase 103 Switching-LDS & ASOF Standings Law (BK-317..BK-318): enforce 0.64 offseason / 0.972 weekly QB play decay, inject +2.8 Kalman P_off and +3.2 TrueSkill variance spikes on QB/HC switches, damp downward team rating updates by 0.58x when a <130-play backup QB loses, and subtract intra-week TNF settled outcomes (e.g., 2026_11_IND_HOU 14-pt diff) from pre-slate Sunday baselines.",
+        "confidence_impact": "ENFORCE_SLDS_BACKUP_DAMPING_AND_SUBTRACT_TNF_LEAK",
+    },
+    {
+        "lesson_id": "MEM-72",
+        "type": "METHODOLOGY_LAW",
+        "domain": "ftn_two_team_ridge_deconv_harvey_naci_and_schervish_proper_scoring",
+        "condition": "ftn_playaction_motion_totals_or_ngs_rfid_prop_intervals_or_sniper_scoring",
+        "rule": "Phase 103 FTN Deconv, Harvey N-ACI & Proper Scoring Law (BK-319..BK-321; Harvey 1976, arXiv:2106.00170, 2501.05873, 2606.03332, 2608.28482): deconvolve FTN play-action & motion rates across offense x defense via (A^T W A + 1.75 I) strictly <(season, week) (10.6136 modern FTN Total MAE); scale NGS/RFID receiving prop conformal bands via Harvey log-variance regression (-2.25 yd 80% & -3.30 yd 90% Winkler reduction); and tailor Beta(6.2, 4.8) Schervish curvature around the [0.524, 0.650] Sniper decision band.",
+        "confidence_impact": "+1_HARVEY_NACI_AND_SCHERVISH_SNIPER_CURVATURE",
+    },
+    {
+        "lesson_id": "MEM-73",
+        "type": "HARD_RULE",
+        "domain": "track1_linefree_k01_scop_and_k07_fwl_mp_lowdin_pid_orthogonalization",
+        "condition": "k01_margin_density_or_k07_signal_orthogonalization_in_track1",
+        "rule": "Phase 104 Line-Free K01/K07 Law (BK-322..BK-325): FORBID any sportsbook basis M_mkt in Track-1 K01 or K07; fit K01 12-knot monotone SCOP survival density strictly to internal Student-t7 + {3,7,6,10,14} strikes, and residualize K07 physical/tracking signals strictly against the 6-column internal state-space spine [1, qb_epa_exp_diff, slds_kal_off_diff, slds_kal_def_diff, r_eff, ftn_deconv_diff] followed by drive-clustered Marchenko-Pastur denoising, symmetric Lowdin whitening, and nonnegative Williams-Beer PID.",
+        "confidence_impact": "BLOCK_MARKET_BASIS_IN_TRACK1_K01_K07",
+    },
+    {
+        "lesson_id": "MEM-74",
+        "type": "HARD_RULE",
+        "domain": "closedloop_16x12_rgi_mincost_conservation_izof_and_ex_oc_familiarity",
+        "condition": "wr1_revenge_rgi_or_extreme_arousal_or_ex_coordinator_rematch",
+        "rule": "Phase 105 Closed-Loop 16x12 RGI Law (BK-326..BK-329): couple every WR1 RGI boost simultaneously to (1) Min-Cost Flow sibling target conservation (sum_i delta_T_i == 0 at fixed pass attempts), (2) Hanin IZOF quadratic excess arousal (a - 0.62)^2 taxing drop & pre-snap false-start hazards, and (3) asymmetric ex-OC scheme familiarity (+TS volume vs -65.8% empirical 2025 W2->W18 EPA/tgt drag for ARSB vs Ben Johnson) -- favoring Receptions over extreme Yardage tails and boosting displaced vertical WR2 GPP leverage.",
+        "confidence_impact": "COUPLE_MINCOST_IZOF_AND_EX_OC_FAMILIARITY_DRAG",
+    },
+    {
+        "lesson_id": "MEM-75",
+        "type": "HARD_RULE",
+        "domain": "ocr_delegate_cedar_sympy_modelopt_ptq_openalex_and_bdb2027_ringfence",
+        "condition": "code_review_secret_scan_ptq_quantization_or_bdb2027_kaggle_data",
+        "rule": "Phase 106 Multi-Vendor Governance & Clean-Room Law (BK-330..BK-334): block axv2_ bearer tokens in git and enforce chmod 0600 on ~/.config/gse/alphaxiv.env; run alibaba/open-code-review (ocr delegate) + AWS Cedar/SymPy symbolic proofs + Critique/Tricorder split-CL checks + NVIDIA ModelOpt INT8 PTQ drift (<2.5e-4 Brier); resolve canonical DOIs via OpenAlex; and isolate Kaggle NFL Big Data Bowl 2027 as COMMERCIAL_USE_BLOCKED / RINGFENCED_GSI_RESEARCH_ONLY alongside StatsBomb Open Data.",
+        "confidence_impact": "ENFORCE_OCR_CEDAR_0600_AIRGAP_AND_BDB2027_BLOCK",
+    },
+    {
+        "lesson_id": "MEM-76",
+        "type": "METHODOLOGY_LAW",
+        "domain": "fwl_newton_unshrunk_logit_residual_and_sovereign_v48_16pillar_polytope",
+        "condition": "orthogonal_feature_ensemble_update_or_sovereign_v48_promotion",
+        "rule": "Phases 107-108 FWL-Newton & Sovereign V48 Law (BK-335..BK-342): apply K07 FWL-orthogonalized signals via penalized IRLS/Newton logit addition l_base + w * delta_l_orth (never shrinking calibrated l_base slope via marginal unweighted blending), advancing GSE_SOVEREIGN_MASTER_ENGINE_V48 across 16 Credal pillars, 342 kernels, 60 MCP tools, 76 Mem0 rules, 76 proofs, and 10,184 SHA-256 equations.",
+        "confidence_impact": "PRESERVE_BASE_LOGIT_SLOPE_VIA_FWL_NEWTON_STEP",
+    },
 ]
 
 
@@ -816,6 +864,10 @@ class EpisodicBettingMemory:
             warnings.append("MEM-67: Cycle 27 sign-inverted law - opposing Starting Safety Out cuts 15+ yd explosive passes by -2.58 pp via deeper 2-high shells.")
         if bool(ctx.get("sgp_double_wr_over_under_rgi", False)):
             warnings.append("MEM-68: RGI concentrates QB target HHI on WR1 Alpha and negatively cannibalizes WR2 Over in SGPs.")
+        if float(ctx.get("arousal_a", 0.0)) > 0.80 and ctx.get("side") == "OVER":
+            warnings.append("MEM-74: Hanin IZOF over-arousal (a > 0.80) taxes catchable drop and pre-snap false-start hazards.")
+        if bool(ctx.get("ex_oc_rematch_familiarity", False)) and str(ctx.get("prop_stat", "")).lower() == "receiving_yards" and ctx.get("side") == "OVER":
+            warnings.append("MEM-74: Ex-coordinator familiarity trims YPT/EPA per target (-65.8% in 2025 W2->W18); prefer Receptions over extreme Yardage tails.")
 
         return {
             "memory_boosts": boosts,

@@ -1,11 +1,11 @@
 ---
 name: gse-continuous-omni-intelligence-trainer
-description: Execute the GSE Sovereign V21-V46 continuous multi-generation intelligence ingestion (Motif 14,286-corpus + 20 nflverse tables + 67 NFL sources + 131 bayesRatings multi-sport resources + 260 universal 7-league sports metrics + 36 nfl-farm cycles + 21 clean-room contextual equations + 33 alphaXiv arXiv/MCP papers + 39 Google/Agent/Quant repos + 13 Reference Math/Tracking/Conformal/QRF/CV repos), real R nfl4th 500-play golden parity, Hansen MCS / Giacomini-White CPA / White Reality Check / Czado Discrete PIT, 5-method closing-line de-vig & Track-2 Stage-5 Gate, stratified Revenge RGI + CCIA + 12x9 5-Surface Coupled Equilibrium, TSI-K/CREF-4/SSFI/CFB-Draft spine, and zero-peek 15-Pillar Credal Polytope promotion loop (316 kernels BK-01..BK-316, 56 MCP tools, 70 Mem0 rules, 10,152 equations). Use when adding new datasets or equations, querying https://api.alphaxiv.org/mcp/v1, auditing bitemporal leaks, retraining multi-sport/game/prop/DFS models, or generating zero-bookmaker weekly NFL dossiers.
+description: Execute the GSE Sovereign V21-V48 continuous multi-generation intelligence ingestion (Motif 14,286-corpus + 20 nflverse tables + 67 NFL sources + 131 bayesRatings multi-sport resources + 260 universal 7-league sports metrics + 36 nfl-farm cycles + 21 clean-room contextual equations + 59 alphaXiv/OpenAlex arXiv/DOI papers + 39 Google/Agent/Quant repos + 13 Reference Math/Tracking/Conformal/QRF/CV repos), real R nfl4th 500-play golden parity, Hansen MCS / Giacomini-White CPA / White Reality Check / Czado Discrete PIT, Omega v4.0 Switching-LDS + FTN Ridge Deconv + Harvey N-ACI, Line-Free K01/K07 FWL + Marchenko-Pastur + Lowdin + PID, Closed-Loop 16x12 Revenge RGI (Min-Cost Flow + Hanin IZOF + Ex-OC Familiarity), OCR/Cedar/SymPy/ModelOpt governance, and zero-peek 16-Pillar Credal Polytope promotion loop (342 kernels BK-01..BK-342, 60 MCP tools, 76 Mem0 rules, 10,184 equations). Use when adding new datasets or equations, querying https://api.alphaxiv.org/mcp/v1, auditing bitemporal leaks, retraining multi-sport/game/prop/DFS models, or generating zero-bookmaker weekly NFL dossiers.
 ---
 
-# GSE Continuous Omni-Intelligence Trainer (`V21 -> V46`)
+# GSE Continuous Omni-Intelligence Trainer (`V21 -> V48`)
 
-Distilled operational workflow for continuous multi-generation NFL & 7-league (`NFL, NBA, MLB, NHL, CFB, CBB, SOCCER`) game, player prop, kicker, streaming DST, Same-Game Parlay, and DraftKings 200-pt DFS retraining under strict zero-bookmaker Track-1 isolation (`0.0%` market contamination, `0.216812` OOS Brier across `2,913` games, `81.02%` `QRF-CQR` coverage across `11` seasons & `32` franchises, `91.03%` Top-5% Credal win accuracy), Track-2 `Goto-Conversion` closing-line benchmark (`0.210454` Brier, `MCS 90%` superior set `p = 0.9775`), stateless `https://api.alphaxiv.org/mcp/v1` (`2025-11-25`) quota/IP governance, and `13/13` institutional anti-pattern guards (`AP-01..AP-13`).
+Distilled operational workflow for continuous multi-generation NFL & 7-league (`NFL, NBA, MLB, NHL, CFB, CBB, SOCCER`) game, player prop, kicker, streaming DST, Same-Game Parlay, and DraftKings 200-pt DFS retraining under strict zero-bookmaker Track-1 isolation (`0.0%` market contamination, `0.216715` OOS Brier across `2,913` games, `81.02%` `QRF-CQR` coverage across `11` seasons & `32` franchises, `91.03%` Top-5% Credal win accuracy), Track-2 `Goto-Conversion` closing-line benchmark (`0.210454` Brier, `MCS 90%` superior set `p = 0.9775`), `chmod 0600` air-gapped `https://api.alphaxiv.org/mcp/v1` (`2025-11-25`) quota/IP governance, and `13/13` institutional anti-pattern guards (`AP-01..AP-13`).
 
 ## Headless alphaXiv Streamable HTTP MCP v1 Registration (Zero Secrets in Repo)
 
@@ -20,13 +20,13 @@ claude mcp add --transport http alphaxiv https://api.alphaxiv.org/mcp/v1 --heade
 Run bundled actions via `scripts/omni_trainer_cli.py` using `python3` and write structured JSON outputs directly to a file (`--output`) to preserve context budget:
 
 ```bash
-# 1. Verify Sovereign V46 readiness, 316 kernels, 56 MCP tools, 70 Mem0 rules, 10,152 equations & Neon sleep-window safety
+# 1. Verify Sovereign V48 readiness, 342 kernels, 60 MCP tools, 76 Mem0 rules, 10,184 equations & Neon sleep-window safety
 python3 .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
-  --action status --output /tmp/gse_v46_status.json
+  --action status --output /tmp/gse_v48_status.json
 
-# 2. Query V46 15-Pillar Universal 5-Surface Coupled & 260-Metric Master Scoreboard
+# 2. Query V48 16-Pillar Omega v4.0 + Line-Free K01/K07 FWL + Closed-Loop 16x12 RGI Master Scoreboard
 python3 .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
-  --action v46-universal-scoreboard --output /tmp/gse_v46_scoreboard.json
+  --action v48-master-scoreboard --output /tmp/gse_v48_scoreboard.json
 
 # 3. Run Phase 53 60-table bitemporal leak audit & Sheaf Cohomology consistency check
 python3 .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \

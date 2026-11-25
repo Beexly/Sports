@@ -195,21 +195,54 @@ def redact_alphaxiv_secrets(text: str) -> str:
     return _SECRET_RE.sub("[REDACTED_ALPHAXIV_KEY]", str(text))
 
 
-def resolve_alphaxiv_api_key(explicit_env: Optional[Mapping[str, str]] = None) -> Optional[str]:
+def seal_alphaxiv_env_file(env_path: Optional[Path] = None) -> Dict[str, Any]:
+    """
+    Ensure `~/.config/gse` (`0700`) and `~/.config/gse/alphaxiv.env` (`0600`) exist outside
+    all git repositories with owner-only permissions and zero token echo.
+    """
+    target = Path(env_path) if env_path is not None else (Path.home() / ".config" / "gse" / "alphaxiv.env")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if os.name == "posix":
+        os.chmod(target.parent, 0o700)
+    if not target.exists():
+        target.write_text("# Air-gapped alphaXiv MCP keyfile (chmod 0600). Set ALPHAXIV_API_KEY=<rotated_key>\n", encoding="utf-8")
+    if os.name == "posix":
+        os.chmod(target, 0o600)
+    mode_oct = oct(target.stat().st_mode & 0o777)
+    return {
+        "sealed": True,
+        "outside_git_repo": not str(target.resolve()).startswith(str(REPO_ROOT.resolve())),
+        "permissions_octal": mode_oct,
+        "group_or_world_accessible": bool((target.stat().st_mode & 0o077) != 0) if os.name == "posix" else False,
+    }
+
+
+def resolve_alphaxiv_api_key(
+    explicit_env: Optional[Mapping[str, str]] = None,
+    env_file_override: Optional[Path] = None,
+) -> Optional[str]:
     """
     Resolve `ALPHAXIV_API_KEY` strictly from environment variables or user-private
-    `~/.config/gse/alphaxiv.env` (outside all git repositories). Never hardcode keys.
+    `~/.config/gse/alphaxiv.env` (outside all git repositories, enforcing `0600` on POSIX).
+    Never hardcode or echo keys.
     """
     env_src = explicit_env if explicit_env is not None else os.environ
     val = env_src.get("ALPHAXIV_API_KEY", "").strip()
     if val:
         return val
-    priv = Path.home() / ".config" / "gse" / "alphaxiv.env"
+    priv = Path(env_file_override) if env_file_override is not None else (Path.home() / ".config" / "gse" / "alphaxiv.env")
     if priv.exists():
+        if os.name == "posix" and (priv.stat().st_mode & 0o077) != 0:
+            raise PermissionError(
+                "Refusing to read alphaXiv keyfile with group/world permissions; run chmod 600 ~/.config/gse/alphaxiv.env"
+            )
         for line in priv.read_text(encoding="utf-8").splitlines():
-            if line.strip().startswith("ALPHAXIV_API_KEY="):
-                cand = line.strip().split("=", 1)[1].strip()
-                if cand:
+            s = line.strip()
+            if not s or s.startswith("#"):
+                continue
+            if s.startswith("ALPHAXIV_API_KEY="):
+                cand = s.split("=", 1)[1].strip().strip('"').strip("'")
+                if cand and not cand.startswith("<"):
                     return cand
     return None
 

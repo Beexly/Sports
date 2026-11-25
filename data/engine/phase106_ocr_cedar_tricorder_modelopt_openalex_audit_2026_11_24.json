@@ -1,0 +1,112 @@
+{
+  "generated_at_utc": "2026-11-25T03:27:12.762573+00:00",
+  "phase": "Phase 106 (BK-330..BK-334)",
+  "bk330_ocr_delegate_and_alphaxiv_airgap": {
+    "kernel_id": "BK-330",
+    "ocr_execution_mode": "alibaba_open_code_review_delegate_json",
+    "ocr_version": "open-code-review v1.14.3 (f6379f71) linux/amd64",
+    "ocr_binary_outside_git_repo": true,
+    "total_changed_files_vs_origin_main": 395,
+    "reviewable_code_files_count": 219,
+    "alphaxiv_env_sealed_mode_octal": "0o600",
+    "alphaxiv_permissive_0644_rejected": true
+  },
+  "bk331_cedar_symbolic_and_tricorder": {
+    "kernel_id": "BK-331",
+    "sympy_conservation_diff_exact": "0",
+    "sympy_schervish_grad_at_truth_exact": "0",
+    "sympy_izof_second_derivative_exact": "-2*k_drop",
+    "sympy_all_3_identities_proved": true,
+    "cedar_8_policy_vectors_verified": true,
+    "tricorder_working_tree_split_cl": {
+      "kernels": 3,
+      "models": 2,
+      "mcp_ops": 7,
+      "docs_research": 4,
+      "tests_guardrails": 3,
+      "data_artifacts": 16,
+      "sacred_or_storefront_violations": 0
+    },
+    "zero_sacred_or_storefront_mutations": true
+  },
+  "bk332_nvidia_modelopt_ptq_drift": {
+    "kernel_id": "BK-332",
+    "oos_games_n": 2913,
+    "brier_fp64": 0.216812,
+    "brier_fp16": 0.216812,
+    "brier_int8_ptq": 0.216815,
+    "abs_brier_drift_fp16": 3.046871537015772e-07,
+    "abs_brier_drift_int8": 2.99927705799119e-06,
+    "ece10_fp64": 0.028518,
+    "ece10_int8_ptq": 0.029826,
+    "abs_ece10_drift_int8": 0.0013083377926986876,
+    "ptq_calibration_gate_pass": true
+  },
+  "bk333_openalex_and_alphaxiv_26_papers": {
+    "kernel_id": "BK-333",
+    "openalex_license_notice_present": true,
+    "canonical_dois_queried": 8,
+    "openalex_works_resolved_count": 8,
+    "openalex_work_urls": [
+      "https://openalex.org/W2058404065",
+      "https://openalex.org/W2025720061",
+      "https://openalex.org/W1975926620",
+      "https://openalex.org/W2147675445",
+      "https://openalex.org/W2105564187",
+      "https://openalex.org/W1932088538",
+      "https://openalex.org/W2946063682",
+      "https://openalex.org/W3172668605"
+    ],
+    "doi_urls": [
+      "https://doi.org/10.2307/1913974",
+      "https://doi.org/10.1198/016214506000001437",
+      "https://doi.org/10.1111/1467-9876.00065",
+      "https://doi.org/10.1103/physrevlett.83.1467",
+      "https://doi.org/10.1063/1.1747632",
+      "https://doi.org/10.48550/arxiv.1004.2515",
+      "https://doi.org/10.48550/arxiv.1905.03222",
+      "https://doi.org/10.48550/arxiv.2106.00170"
+    ],
+    "alphaxiv_26_papers_wired_count": 26,
+    "alphaxiv_manifest_source_path": "docs/arxiv-program/research/2026-11-24/alphaxiv_26_papers_ingestion_and_equation_manifest.json",
+    "alphaxiv_manifest_titles_verified": true,
+    "synthesis_markdown_path": "docs/arxiv-program/research/2026-11-24/openalex_and_alphaxiv_proper_scoring_synthesis.md"
+  },
+  "bk334_bdb2027_clean_room_isolation": {
+    "kernel_id": "BK-334",
+    "bdb2027_kaggle_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/data",
+    "bdb2027_commercial_cleared": false,
+    "cedar_commercial_gate_decision": "DENY",
+    "cedar_commercial_gate_reasons": [
+      "CEDAR_FORBID_NONCOMMERCIAL_DATASET_IN_PROD"
+    ],
+    "production_leaked_noncommercial_files": [],
+    "clean_room_isolation_verified": true,
+    "dataset_rights_matrix": [
+      {
+        "dataset_id": "nfl_big_data_bowl_2027_kaggle",
+        "source_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/data",
+        "license_regime": "Kaggle Competition Non-Commercial Academic/Research Rules",
+        "gse_commercial_cleared": false,
+        "status": "COMMERCIAL_USE_BLOCKED__RINGFENCED_GSI_RESEARCH_ONLY",
+        "production_substitute": "nflverse_ngs_rfid_aggregates_and_ftn_cc_by_4"
+      },
+      {
+        "dataset_id": "statsbomb_open_data",
+        "source_url": "https://github.com/statsbomb/open-data",
+        "license_regime": "CC BY-NC-SA 4.0 (Non-Commercial)",
+        "gse_commercial_cleared": false,
+        "status": "COMMERCIAL_USE_BLOCKED__CLEAN_ROOM_EQUATION_ONLY_BK258",
+        "production_substitute": "clean_room_pitch_control_geometry_kernel_bk258"
+      },
+      {
+        "dataset_id": "nflverse_ngs_and_ftn_charting",
+        "source_url": "https://github.com/nflverse/nflverse-data",
+        "license_regime": "CC-BY-4.0",
+        "gse_commercial_cleared": true,
+        "status": "CLEARED_PRODUCTION_SPINE",
+        "production_substitute": "self"
+      }
+    ]
+  }
+}
