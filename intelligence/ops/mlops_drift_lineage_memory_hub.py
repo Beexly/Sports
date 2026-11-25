@@ -1121,6 +1121,54 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Phase 137 CMU Stat Dept Frontier Law (BK-501..BK-504; Tibshirani DELPHI + Angelopoulos Conformal PID + Wasserman-Ramdas PNAS 2020 Split-LRT + Lei-Wasserman LOCO): across 3,194 OOS 2026 injury rows, separate Veteran Rest DNPs (99.39% active) from Soft-Tissue DNPs (15.05% active) cutting OOS Brier 0.2303 -> 0.2098; reject unimodal Questionable snap nulls via Split-LRT (log U_n=+37.71); maintain 90.48% post-burn-in Conformal PID coverage; and damp over-credited static pre-2020 HFA (-0.006181 causal LOCO Brier delta vs +0.033789 pre-game team strength).",
         "confidence_impact": "SEPARATE_VET_REST_FROM_SOFT_TISSUE_DNP_AND_DAMP_STATIC_HFA",
     },
+    {
+        "lesson_id": "MEM-117",
+        "type": "CALIBRATION_LAW",
+        "domain": "preregistered_split_epa_kill_line_survival_and_zero_unwired_signals",
+        "condition": "nfl_team_strength_dropback_vs_rush_epa_opponent_netting",
+        "rule": "Phase 141 & 143 Pre-Registered Split-EPA Law (BK-517, BK-529): across 419 settled 2025-2026 NFL games (163 OOS 2026 W1-W11), opponent-adjusted shrunk Dropback EPA correlates with next-game margin at r=+0.34954 vs Rush EPA r=+0.08075 (4.33x), cutting 2026 OOS MAE (9.77686 -> 9.75820) and OOS Brier (0.218495 -> 0.216631, -186.4 bps); wired behind OPP_ADJ_EPA_ENABLED (default false, NULL-NOT-NEUTRAL, 0 IMPLEMENTED_NOT_WIRED gaps).",
+        "confidence_impact": "WEIGHT_SPLIT_DROPBACK_EPA_OVER_NOISY_RUSH_EPA",
+    },
+    {
+        "lesson_id": "MEM-118",
+        "type": "HARD_RULE",
+        "domain": "nfl_dpi_spot_foul_yardage_cannibalization_paradox",
+        "condition": "high_dpi_referee_crew_with_deep_ball_wr_over_vs_man_coverage",
+        "rule": "Phase 141 Spot-Foul DPI Paradox Law (BK-518): across 26,246 real 2026 NFL plays, 173 accepted DPI flags generated 2,752 phantom spot-foul yards (15.91 yds/flag, +1.416 EPA/flag) with 0.0 official QB pass or WR rec yards, lifting drive TD rate 21.18% -> 60.24% (2.84x) and drive Rush TD rate 7.90% -> 22.89% (2.90x); trim deep WR/QB yardage tails while boosting team points and RB 1-yd goal-line TD equity.",
+        "confidence_impact": "TRIM_DEEP_WR_YARDS_BOOST_RB_GL_TD_ON_HIGH_DPI_CREWS",
+    },
+    {
+        "lesson_id": "MEM-119",
+        "type": "HARD_RULE",
+        "domain": "midseason_trade_playbook_acclimation_bottleneck",
+        "condition": "inseason_traded_skill_player_weeks_1_to_2_with_new_team",
+        "rule": "Phase 141 In-Season Trade Acclimation Law (BK-519): across 45 real NFL in-season traded skill stints (>=4 games), Game 1 with the new team averages 5.47 touches/targets (38.24 yds) vs 7.23 (43.25 yds) in Games 4+ (75.61% Game-1 playbook bottleneck); apply position-specific exponential acclimation and reallocate vacated snaps to incumbent teammates.",
+        "confidence_impact": "HAIRCUT_GAME1_INSEASON_TRADE_VOLUME_BOOST_INCUMBENTS",
+    },
+    {
+        "lesson_id": "MEM-120",
+        "type": "CALIBRATION_LAW",
+        "domain": "deconfounded_asymmetric_rest_ot_fatigue_and_2026_dynamic_kickoff_wind",
+        "condition": "short_week_post_ot_road_spot_or_windy_2026_dynamic_kickoff",
+        "rule": "Phase 141 Asymmetric Rest & Dynamic Kickoff Law (BK-520..BK-522): across 5,578 team-games, >=3d road rest disadvantage averages -3.255 pts vs -0.377 road rest advantage (+2.878 pt swing) while mutual 4-day Thursday rest cancels on side margin; across 1,555 real 2026 Dynamic Kickoffs, >=13 mph windy outdoor drives start at Own 31.41 vs Own 30.48 calm (+0.93 yd short-field subsidy); in W13-W18 (1,214 team-weeks), eliminated teams (<=0.275 win-pct) elevate Day-1/Day-2 rookies.",
+        "confidence_impact": "DECONFOUND_MUTUAL_TNF_REST_AND_PRICE_2026_KICKOFF_WIND",
+    },
+    {
+        "lesson_id": "MEM-121",
+        "type": "HARD_RULE",
+        "domain": "pickem_multinomial_flex_dp_shin_devig_negbin_push_and_pair_firewall",
+        "condition": "ev_scanner_prizepicks_underdog_flex_slip_construction",
+        "rule": "Phase 142 Engine A Pick'em Law (BK-523..BK-525): price Pick'em edges via Shin (1993) heavy-juice devigging, 40-step bisection NegBin discrete 1-unit gap pricing (63.98% Receptions 4.5->3.5 vs 50.66% Pass Yds 1-yd gap), exact integer .0 push mass (16.89% on 3.0 NHL SOG), exact (Win, Push, DNP-Reboot) Multinomial 6-Flex active-leg downgrade DP, and signed anti-cannibalization pair firewall (rho <= -0.15 blocked).",
+        "confidence_impact": "ENFORCE_EXACT_MULTINOMIAL_PICKEM_DP_AND_PAIR_FIREWALL",
+    },
+    {
+        "lesson_id": "MEM-122",
+        "type": "HARD_RULE",
+        "domain": "multisport_nba_blowout_nhl_score_effects_and_cfb_ncaa_sack_rushing",
+        "condition": "cfb_qb_rushing_prop_or_nba_blowout_star_pra_or_nhl_goalie_saves",
+        "rule": "Phase 142 Multi-Sport Box-Score Law (BK-526..BK-528): in NCAA CFB (PrizePicks/Underdog league_id=15), QB sack yardage is subtracted directly from official Player Rushing Yards (59.05 gross -> 35.79 net at 9% sack rate); in NBA, >=12.5-pt blowout spreads + altitude B2B truncate primary star Q4 minutes (-8.61 PRA); in NHL, heavy favorites face more trailing-opponent SOG (+0.44 opposing SOG + Goalie Saves synergy) and 13.68% 6v5 empty-net goal hazard.",
+        "confidence_impact": "DEDUCT_NCAA_SACKS_FROM_CFB_QB_RUSH_AND_TRUNCATE_NBA_BLOWOUTS",
+    },
 ]
 
 
@@ -1231,6 +1279,16 @@ class EpisodicBettingMemory:
             warnings.append("MEM-116: CMU DELPHI practice nowcaster - Veteran Rest DNPs play at 99.39% rate (do not fade as soft-tissue injury).")
         if bool(ctx.get("dnp_soft_tissue_friday", False)) and ctx.get("side") == "OVER":
             warnings.append("MEM-116: CMU DELPHI practice nowcaster - Soft-Tissue DNP carries only 15.05% active rate with bimodal Split-LRT snap-cap hazard.")
+        if float(ctx.get("crew_dpi_per_game", 0.0)) >= 1.65 and float(ctx.get("adot", 0.0)) >= 12.0 and str(ctx.get("prop_stat", "")).lower() in ("receiving_yards", "rec_yds") and ctx.get("side") == "OVER":
+            warnings.append("MEM-118: Spot-foul DPI cannibalization alert - high-DPI referee crew (>=1.65/gm) robs deep WR official air yards while boosting RB goal-line TDs.")
+        if int(ctx.get("inseason_trade_weeks_with_team", 99)) <= 1 and ctx.get("side") == "OVER":
+            warnings.append("MEM-119: Game-1 in-season trade playbook bottleneck (75.6% of acclimated Game 4+ volume across 45 NFL stints) - trim initial snap/target projection.")
+        if str(ctx.get("sport", "NFL")).upper() == "CFB" and str(ctx.get("position", "")).upper() == "QB" and str(ctx.get("prop_stat", "")).lower() in ("rush_yds", "rushing_yards") and not bool(ctx.get("ncaa_sack_deducted", True)):
+            warnings.append("MEM-122: NCAA CFB box-score trap - QB sack yardage is subtracted directly from official CFB rushing yards!")
+        if str(ctx.get("sport", "")).upper() == "NBA" and float(ctx.get("spread_abs", 0.0)) >= 13.5 and bool(ctx.get("is_primary_star", False)) and ctx.get("side") == "OVER":
+            warnings.append("MEM-122: NBA blowout Q4 starter-minute truncation alert (spread >= 13.5 pts) - apply logistic minute & PRA haircut.")
+        if bool(ctx.get("pickem_cannibalized_pair", False)):
+            warnings.append("MEM-121: Negative-correlation cannibalized Pick'em pair (rho <= -0.15) blocked from joint Flex slip.")
 
         return {
             "memory_boosts": boosts,
@@ -1238,3 +1296,4 @@ class EpisodicBettingMemory:
             "role_shock_quarantine": role_shock_quarantine,
             "net_memory_score": len(boosts) - len(warnings),
         }
+

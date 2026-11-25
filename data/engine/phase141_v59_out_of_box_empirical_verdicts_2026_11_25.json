@@ -1,0 +1,84 @@
+{
+  "schema": "PHASE141_V59_OUT_OF_BOX_EMPIRICAL_VERDICTS",
+  "generated_utc": "2026-11-25T14:13:44Z",
+  "terms_and_clean_room_notices": "Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false).",
+  "bk517_preregistered_split_epa_kill_line": {
+    "kernel_id": "BK-517",
+    "games_evaluated_total": 419,
+    "oos_2026_games_evaluated": 163,
+    "dropback_split_next_game_margin_corr": 0.34954,
+    "rush_split_next_game_margin_corr": 0.08075,
+    "dropback_to_rush_corr_gap": 0.26879,
+    "fitted_2025_weights_elo_dropback_rush": [
+      1.148,
+      1.855,
+      -1.1063
+    ],
+    "oos_2026_elo_baseline_mae": 9.77686,
+    "oos_2026_split_opp_adj_epa_mae": 9.7582,
+    "oos_2026_elo_baseline_brier": 0.218495,
+    "oos_2026_split_opp_adj_epa_brier": 0.216631,
+    "passes_kill_line_a_dropback_dominates_rush": true,
+    "passes_kill_line_b_beats_elo_oos": true,
+    "verdict": "SURVIVES_PREREGISTERED_KILL_LINE_ADOPTED_FLAGGED"
+  },
+  "bk518_dpi_spot_foul_cannibalization_paradox": {
+    "kernel_id": "BK-518",
+    "accepted_dpi_plays_2026_w1_w10": 173,
+    "total_phantom_spot_foul_yards_2026": 2752.0,
+    "mean_dpi_spot_foul_yards": 15.9075,
+    "mean_dpi_epa_per_flag": 1.41556,
+    "official_qb_pass_yards_credited_on_dpi": 0.0,
+    "official_wr_rec_yards_credited_on_dpi": 0.0,
+    "drive_td_rate_with_dpi": 0.60241,
+    "drive_td_rate_without_dpi": 0.21178,
+    "drive_rush_td_rate_with_dpi": 0.22892,
+    "drive_rush_td_rate_without_dpi": 0.07898,
+    "dpi_doubles_drive_td_rate": true,
+    "sample_high_dpi_deep_wr_adjustment": {
+      "expected_team_dpi_drawn": 1.036835,
+      "phantom_spot_foul_yards": 16.496049,
+      "team_points_boost": 0.704517,
+      "rb_goalline_td_prob_boost": 0.024884,
+      "wr_robbed_rec_yards": -2.632769,
+      "qb_robbed_pass_yards": -6.268499
+    }
+  },
+  "bk519_midseason_trade_playbook_acclimation": {
+    "kernel_id": "BK-519",
+    "qualifying_inseason_traded_skill_stints": 45,
+    "game_1_new_team_mean_touches_targets": 5.4667,
+    "game_2_new_team_mean_touches_targets": 6.9778,
+    "game_4plus_acclimated_mean_touches_targets": 7.2301,
+    "game_1_to_acclimated_usage_ratio": 0.7561,
+    "game_1_mean_scrimmage_yards": 38.244,
+    "game_4plus_mean_scrimmage_yards": 43.247,
+    "playbook_bottleneck_verified": true
+  },
+  "bk520_contact_load_and_ot_fatigue": {
+    "kernel_id": "BK-520",
+    "team_games_evaluated": 5578,
+    "away_rest_disadvantage_ge_3d_margin": -3.2551,
+    "away_neutral_rest_margin": -1.3337,
+    "away_rest_advantage_ge_3d_margin": -0.3769,
+    "asymmetric_rest_swing_pts": 2.8782,
+    "monotone_asymmetric_rest_law_verified": true,
+    "post_ot_road_win_rate": 0.4522,
+    "normal_road_win_rate": 0.4554
+  },
+  "bk521_dynamic_kickoff_wind_field_position": {
+    "kernel_id": "BK-521",
+    "kickoffs_2026_evaluated": 1555,
+    "dome_2026_touchback_rate": 0.1511,
+    "outdoor_2026_touchback_rate": 0.1642,
+    "windy_ge_13mph_start_own_yardline": 31.408,
+    "calm_outdoor_start_own_yardline": 30.477
+  },
+  "bk522_december_elimination_rookie_pivot": {
+    "kernel_id": "BK-522",
+    "late_season_team_weeks_evaluated": 1214,
+    "eliminated_teams_day12_rookie_touch_share": 0.07395,
+    "contending_teams_day12_rookie_touch_share": 0.07035,
+    "eliminated_teams_elevate_rookies": true
+  }
+}

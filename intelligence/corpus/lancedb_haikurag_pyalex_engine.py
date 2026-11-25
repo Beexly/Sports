@@ -219,7 +219,27 @@ def _collect_corpus_records(pyalex_papers: List[Dict[str, Any]]) -> List[Dict[st
             })
 
     # B. All 5 raw Google Drive textbooks chunked in 10-page structural blocks (PageIndex windows)
-    if BOOKS_DIR.exists():
+    reused_books = False
+    if LANCEDB_DIR.exists():
+        try:
+            _db_prev = lancedb.connect(str(LANCEDB_DIR))
+            if "gse_intelligence_corpus" in _db_prev.table_names():
+                _prev_df = _db_prev.open_table("gse_intelligence_corpus").to_pandas()
+                _book_rows = _prev_df[_prev_df["source_type"] == "raw_textbook_window"]
+                if len(_book_rows) > 0:
+                    for br in _book_rows.itertuples(index=False):
+                        records.append({
+                            "doc_id": str(br.doc_id),
+                            "source_type": "raw_textbook_window",
+                            "title": str(br.title),
+                            "text": str(br.text),
+                            "meta": str(br.meta),
+                        })
+                    reused_books = True
+        except Exception:
+            reused_books = False
+
+    if not reused_books and BOOKS_DIR.exists():
         try:
             from pypdf import PdfReader
 
@@ -263,31 +283,156 @@ def _collect_corpus_records(pyalex_papers: List[Dict[str, Any]]) -> List[Dict[st
                 "meta": f"year={p['year']}|cited={p['cited_by_count']}|topic={p['query_topic']}",
             })
 
-    # D. All GSE verified kernels registry
+    # D. All GSE verified kernels registry + latest Sovereign scoreboard kernels
+    seen_kernel_ids: set[str] = set()
     reg_p = REPO_ROOT / "docs" / "engine" / "research" / "2026-11-23" / "book_to_math_verified_kernel_registry.json"
     if reg_p.exists():
         reg = json.loads(reg_p.read_text(encoding="utf-8"))
         for k in reg.get("kernels", []):
+            kid = str(k["id"])
+            seen_kernel_ids.add(kid)
+            fn_str = str(k.get("function") or k.get("implementation") or "")
+            src_str = str(k.get("source_type") or k.get("source_book") or k.get("source") or "")
+            ev_str = str(k.get("oos_evidence") or k.get("evidence") or k.get("status") or "")
+            verd_str = str(k.get("oos_verdict") or k.get("status") or "VERIFIED_IN_TESTS")
             records.append({
-                "doc_id": f"kernel:{k['id']}",
+                "doc_id": f"kernel:{kid}",
                 "source_type": "gse_verified_kernel",
-                "title": f"{k['id']} {k['name']}",
-                "text": f"{k['name']} | {k['source_type'] if 'source_type' in k else k.get('source_book', '')} | fn={k['function']} | {k['oos_evidence']}",
-                "meta": k["oos_verdict"],
+                "title": f"{kid} {k.get('name', kid)}"[:160],
+                "text": f"{k.get('name', kid)} | {src_str} | fn={fn_str} | {ev_str}"[:3500],
+                "meta": verd_str,
             })
+
+    for sb_name in (
+        "phase145_v59_master_scoreboard_2026_11_25.json",
+        "phase140_v58_master_scoreboard_2026_11_25.json",
+    ):
+        sb_p = REPO_ROOT / "data" / "engine" / sb_name
+        if sb_p.exists():
+            sb = json.loads(sb_p.read_text(encoding="utf-8"))
+            for k in sb.get("all_kernels_ledger", sb.get("new_kernels", [])):
+                kid = str(k.get("id") or k.get("kernel_id") or "")
+                if not kid or kid in seen_kernel_ids:
+                    continue
+                seen_kernel_ids.add(kid)
+                records.append({
+                    "doc_id": f"kernel:{kid}",
+                    "source_type": "gse_verified_kernel",
+                    "title": f"{kid} {k.get('name', kid)}"[:160],
+                    "text": f"{kid} {k.get('name', '')} | module={k.get('module', k.get('implementation', ''))} | {k.get('evidence', k.get('oos_evidence', ''))}"[:3500],
+                    "meta": str(k.get("verdict", k.get("status", "ADOPTED"))),
+                })
+
+    # E. All Mem0 persistent operational rules
+    try:
+        from intelligence.ops.mlops_drift_lineage_memory_hub import DEFAULT_EPISODIC_LESSONS
+
+        for m in DEFAULT_EPISODIC_LESSONS:
+            mid = str(m.get("lesson_id") or m.get("id") or "")
+            if not mid:
+                continue
+            records.append({
+                "doc_id": f"mem0:{mid}",
+                "source_type": "gse_mem0_rule",
+                "title": f"{mid} [{m.get('domain', 'general')}]"[:160],
+                "text": f"{mid} ({m.get('domain', '')}): {m.get('rule', '')} | impact={m.get('confidence_impact', '')}"[:3500],
+                "meta": str(m.get("type", "RULE")),
+            })
+    except Exception:
+        pass
+
+    # F. All 260 Universal Sport Metrics (NFL, NBA, MLB, NHL, Soccer, CFB, CBB)
+    try:
+        from intelligence.kernels.universal_260_sports_metrics_encyclopedia_v46 import RAW_260_SPECS
+
+        for idx_m, spec in enumerate(RAW_260_SPECS, start=1):
+            sp, m_name, formula_txt, sig_use = spec[0], spec[1], spec[2], spec[3]
+            records.append({
+                "doc_id": f"metric260:UM-{idx_m:03d}",
+                "source_type": "universal_sport_metric",
+                "title": f"[{sp}] {m_name}"[:160],
+                "text": f"Sport={sp} | Metric={m_name} | Formula={formula_txt} | Betting/DFS Signal={sig_use}"[:3500],
+                "meta": str(sp),
+            })
+    except Exception:
+        pass
+
+    # G. All 93 alphaXiv Wave-AH triaged papers
+    ah_p = REPO_ROOT / "config" / "alphaxiv_wave_ah_live_discovery_and_library_registry.json"
+    if ah_p.exists():
+        ah = json.loads(ah_p.read_text(encoding="utf-8"))
+        triage_raw = ah.get("triage_ledger_93_v56", {})
+        triage_rows = (
+            [{"arxiv_id": k, **(v if isinstance(v, dict) else {"verdict": str(v)})} for k, v in triage_raw.items()]
+            if isinstance(triage_raw, dict)
+            else list(triage_raw)
+        )
+        for row in triage_rows:
+            if not isinstance(row, dict):
+                continue
+            aid = str(row.get("arxiv_id") or row.get("id") or "")
+            if not aid:
+                continue
+            records.append({
+                "doc_id": f"alphaxiv:{aid}",
+                "source_type": "alphaxiv_triage_paper",
+                "title": f"arXiv:{aid} {row.get('title', '')}"[:160],
+                "text": f"arXiv:{aid} {row.get('title', '')} | domain={row.get('domain', '')} | verdict={row.get('verdict', row.get('status', ''))} | integration={row.get('gse_integration', row.get('note', ''))}"[:3500],
+                "meta": str(row.get("verdict", row.get("status", "EVALUATED"))),
+            })
+
+    # H. All 52 CMSAC / CMU / StatThink items (V58) + V59 Out-of-Box & Multi-Sport Kernels
+    cmsac_p = REPO_ROOT / "config" / "cmsac_cmu_statthink_master_registry_v58.json"
+    if cmsac_p.exists():
+        cm = json.loads(cmsac_p.read_text(encoding="utf-8"))
+        cm_items = cm.get("items") or []
+        for item in cm_items:
+            if not isinstance(item, dict):
+                continue
+            iid = str(item.get("item_id") or item.get("id") or "")
+            bucket = str(item.get("bucket") or "")
+            ident = str(item.get("identifier") or "")
+            yr = str(item.get("year") or "")
+            kern = str(item.get("gse_kernel") or "")
+            cdim = str(item.get("cdim") or "")
+            records.append({
+                "doc_id": f"cmsac:{iid}",
+                "source_type": "cmsac_cmu_statthink",
+                "title": f"{iid} {item.get('title', '')}"[:160],
+                "text": f"{item.get('title', '')} | bucket={bucket} | id={ident} | year={yr} | gse_kernel={kern} | cdim={cdim}"[:3500],
+                "meta": f"{bucket}:{kern}",
+            })
+
+    for v59_doc in (
+        ("v59:dpi_spot_foul", "BK-518 NFL Spot-Foul DPI Yardage Cannibalization Paradox", "High-DPI referee crews + deep aDOT QBs vs Man coverage boost Team Expected Points and RB goal-line TD rate 2.90x while robbing 100% of official QB passing and WR receiving air yards."),
+        ("v59:trade_acclimation", "BK-519 Mid-Season Trade Playbook Acclimation Bottleneck", "In-season NFL traded skill players average 75.6% of acclimated Game 4+ volume in Game 1 due to sight-adjustment and pass-protection syntax."),
+        ("v59:pickem_multinomial_dp", "BK-523 BK-524 Exact Pick'em Multinomial Flex DP & Scale-Aware NegBin Push Mass", "Shin (1993) heavy-juice devigging, 6-Flex/5-Flex (Win, Push, DNP-Reboot) active-leg downgrade DP, 40-step bisection discrete NegBin 1-unit gap pricing, and NCAA CFB sack-deducted QB rushing yards."),
+    ):
+        records.append({
+            "doc_id": v59_doc[0],
+            "source_type": "sovereign_v59_out_of_box",
+            "title": v59_doc[1],
+            "text": f"{v59_doc[1]} | {v59_doc[2]}",
+            "meta": "SOVEREIGN_V59",
+        })
 
     return records
 
 
 def build_and_query_lancedb_haikurag_lakehouse(
     save_report: bool = True,
+    use_cached_pyalex: bool = False,
 ) -> Dict[str, Any]:
     """
     Builds the persistent LanceDB hybrid vector + BM25 lakehouse (`Haiku.RAG` RRF pattern)
-    over ALL 1,403 corpus docs + 5 raw textbooks + live `pyalex` OpenAlex papers + GSE kernels.
+    over ALL corpus docs + textbooks + `pyalex` OpenAlex papers + Sovereign V1-V59 kernels,
+    Mem0 rules, 260 universal sport metrics, 93 alphaXiv papers, and 52 CMSAC/CMU items.
     """
     t0 = time.perf_counter()
-    pyalex_papers = harvest_pyalex_live_sports_papers(max_per_query=8, save_json=True)
+    if use_cached_pyalex and PYALEX_OUT_JSON.exists():
+        pyalex_papers = json.loads(PYALEX_OUT_JSON.read_text(encoding="utf-8"))
+    else:
+        pyalex_papers = harvest_pyalex_live_sports_papers(max_per_query=8, save_json=True)
     records = _collect_corpus_records(pyalex_papers)
 
     texts = [r["text"] for r in records]

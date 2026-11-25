@@ -20,11 +20,11 @@ export const FRONTIER_SIGNAL_CATALOG: readonly FrontierSignalSpec[] = [
   {
     id: "strength.opp_adj_epa",
     domain: "team_strength",
-    modulePath: "packages/prediction-engine/src/signals/opponent-adjusted-epa.ts",
-    testPath: "packages/prediction-engine/src/signals/__tests__/opponent-adjusted-epa.test.ts",
-    flagName: null,
+    modulePath: "packages/prediction-engine/src/signals/opponent-adjusted-epa-diff.ts",
+    testPath: "packages/prediction-engine/src/signals/__tests__/opponent-adjusted-epa-diff.test.ts",
+    flagName: "OPP_ADJ_EPA_ENABLED",
     lineFreeTrack1: true,
-    shrinkageMethod: "Iterative opponent schedule netting + DAVE preseason prior decay",
+    shrinkageMethod: "Iterative opponent schedule netting + DAVE preseason prior decay (BK-517 OOS verified)",
   },
   {
     id: "trench.pressure_matchup",

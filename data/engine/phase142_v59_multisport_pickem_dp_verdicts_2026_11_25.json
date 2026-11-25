@@ -1,0 +1,54 @@
+{
+  "schema": "PHASE142_V59_MULTISPORT_PICKEM_DP_VERDICTS",
+  "generated_utc": "2026-11-25T14:15:56Z",
+  "terms_and_clean_room_notices": "Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false).",
+  "bk523_shin_and_multinomial_flex_dp": {
+    "shin_heavy_fav_prob_minus185_plus145": 0.62048,
+    "multiplicative_fav_prob_minus185_plus145": 0.613952,
+    "shin_sum_check": 1.0,
+    "clean_6flex_at_58pct_roi_pct": 40.2295,
+    "heterogeneous_push_reboot_6flex": {
+      "expected_payout_multiplier": 1.397263,
+      "slip_roi_pct": 39.7263,
+      "profit_probability": 0.227234,
+      "push_or_reboot_downgrade_prob": 0.201168
+    }
+  },
+  "bk524_scale_aware_negbin_and_integer_push": {
+    "nfl_receptions_1unit_gap_over_prob": 0.639808,
+    "nfl_pass_yds_1yd_gap_over_prob": 0.506648,
+    "nhl_sog_3_0_exact_integer_push_prob": 0.168942
+  },
+  "bk525_anti_cannibalization_firewall": {
+    "nfl_same_team_pass_att_plus_rush_yds_over": {
+      "base_stat_rho": -0.34,
+      "effective_directional_rho": -0.34,
+      "is_cannibalized_negative_pair": true,
+      "is_synergistic_positive_pair": false
+    },
+    "nhl_goalie_saves_plus_opposing_sog_over": {
+      "base_stat_rho": 0.44,
+      "effective_directional_rho": 0.44,
+      "is_cannibalized_negative_pair": false,
+      "is_synergistic_positive_pair": true
+    }
+  },
+  "bk526_nba_blowout_altitude_engine": {
+    "blowout_q4_truncation_prob": 0.806679,
+    "projected_minutes": 30.0279,
+    "projected_pra": 37.0905,
+    "net_pra_delta_vs_naive": -8.3495
+  },
+  "bk527_nhl_score_effects_empty_net_engine": {
+    "projected_shots_against": 32.6088,
+    "effective_save_pct": 0.912,
+    "projected_goalie_saves": 29.7392,
+    "empty_net_goal_prob": 0.1368
+  },
+  "bk528_cfb_ncaa_sack_deducted_qb_rush_engine": {
+    "nfl_rules_gross_rush_yards": 59.0,
+    "expected_sacks_taken": 3.42,
+    "ncaa_sack_yardage_deduction": -23.256,
+    "ncaa_official_net_rush_yards": 35.744
+  }
+}

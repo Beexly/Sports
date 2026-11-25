@@ -57,8 +57,8 @@ describe("signal gap map - zero missing modules", () => {
     expect(s.implementedNotWired).toBe(count((e) => e.status === "IMPLEMENTED_NOT_WIRED"));
     expect(s.catalogOnly).toBe(count((e) => e.status === "CATALOG_ONLY"));
     expect(s.clearDataPath).toBe(count((e) => e.dataPath === "CLEAR"));
-    expect(s.wiredFlagged).toBe(4);
-    expect(s.implementedNotWired).toBe(2);
+    expect(s.wiredFlagged).toBe(6);
+    expect(s.implementedNotWired).toBe(0);
     expect(s.catalogOnly).toBe(0);
     expect(s.wiredFlagged + s.implementedNotWired + s.catalogOnly + s.wiredLive).toBe(
       SIGNAL_GAP_MAP.length,

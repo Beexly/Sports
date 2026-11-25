@@ -1,7 +1,7 @@
 {
   "schema": "gse.book_to_math_verified_kernel_registry.v1",
-  "generated_utc": "2026-11-25T13:20:00Z",
-  "module": "GSE_SOVEREIGN_MASTER_ENGINE_V58",
+  "generated_utc": "2026-11-25T15:25:00Z",
+  "module": "GSE_SOVEREIGN_MASTER_ENGINE_V59",
   "kernels": [
     {
       "id": "BK-01",
@@ -4667,8 +4667,176 @@
       "source": "GSE_SOVEREIGN_MASTER_ENGINE_V58",
       "implementation": "intelligence/models/phase140_v58_master_promotion_and_feed_emitter.py::run_phase140_v58_master_promotion",
       "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-517",
+      "name": "Pre-Registered Split Dropback vs Rush Opponent-Adjusted EPA Kill-Line Closure (4.33x Corr Gap & -186.4 bps 2026 OOS Brier Gain)",
+      "source": "opponent-adjusted-epa.ts Kill Lines (a)+(b) on 419 Real 2025-2026 NFL Games",
+      "implementation": "intelligence/kernels/out_of_box_dpi_kickoff_fatigue_trade_killline_v59.py::bk517_execute_preregistered_split_epa_kill_line",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-518",
+      "name": "NFL Spot-Foul DPI Yardage Cannibalization Paradox (+60.24% Drive TD & 2.90x Rush TD Rate vs 0.0 Official QB/WR Air Yards Across 173 2026 DPIs)",
+      "source": "Phase 141 Real 2026 NFL PBP Officiating Spot-Foul Audit",
+      "implementation": "intelligence/kernels/out_of_box_dpi_kickoff_fatigue_trade_killline_v59.py::compute_dpi_spot_foul_cannibalization",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-519",
+      "name": "Mid-Season Trade Playbook Acclimation Curve (75.61% Game-1 Usage Bottleneck vs Games 4+ Across 45 Real NFL In-Season Stints)",
+      "source": "trades_through_2026_w10.parquet x player_stats_weekly_archive.parquet",
+      "implementation": "intelligence/kernels/out_of_box_dpi_kickoff_fatigue_trade_killline_v59.py::compute_midseason_trade_acclimation",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-520",
+      "name": "Deconfounded Asymmetric Contact-Load Debt, 3-in-11-Days Compression & Post-OT Hangover (+2.878 pt Swing Across 5,578 Team-Games)",
+      "source": "2016-2026 NFL Schedule Rest & Overtime Audit",
+      "implementation": "intelligence/kernels/out_of_box_dpi_kickoff_fatigue_trade_killline_v59.py::compute_cumulative_contact_load_and_ot_fatigue",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-521",
+      "name": "2026 Dynamic Kickoff (35-yd Touchback / 40-yd Landing-Zone Penalty) Wind x Field-Position Subsidy (Own 31.41 Windy vs 30.48 Calm Across 1,555 Kickoffs)",
+      "source": "Real 2026 NFL Dynamic Kickoff PBP Audit",
+      "implementation": "intelligence/kernels/out_of_box_dpi_kickoff_fatigue_trade_killline_v59.py::compute_dynamic_kickoff_wind_field_position",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-522",
+      "name": "December/January (Weeks 12-18) Elimination Day-1/Day-2 Rookie Pivot, Questionable Veteran Shutdown & Contract Incentive Escalator",
+      "source": "1,214 Late-Season NFL Team-Weeks (2016-2025 W13-W18)",
+      "implementation": "intelligence/kernels/out_of_box_dpi_kickoff_fatigue_trade_killline_v59.py::compute_late_season_elimination_and_clinch_adjustment",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-523",
+      "name": "Shin (1993) Insider-Trading Heavy-Juice Prop Devigger & Exact (Win, Push, DNP-Reboot) Multinomial 6-Flex/5-Flex Downgrade DP",
+      "source": "Shin (1993 Economic Journal) + PrizePicks/Underdog Flex Payout Schedules",
+      "implementation": "intelligence/kernels/multisport_pickem_dp_nba_nhl_cfb_v59.py::compute_exact_pickem_multinomial_slip_ev",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-524",
+      "name": "40-Step Bisection Discrete NegBin 1-Unit Line-Gap Pricing & Exact Integer .0 Push Mass Estimator (Fixing 10x Flat-Gap Underpricing)",
+      "source": "Phase 142 Engine A Scale-Aware Prop Distribution Pricing",
+      "implementation": "intelligence/kernels/multisport_pickem_dp_nba_nhl_cfb_v59.py::compute_scale_aware_prop_prob_and_push",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-525",
+      "name": "Signed Multi-Sport Correlation & Anti-Cannibalization Slip Firewall (Blocking Same-Team Pass-Att/Rush-Yds & USG Shot Cannibalization)",
+      "source": "Phase 142 Multi-Sport Correlation Matrix (NFL/NBA/NHL/CFB)",
+      "implementation": "intelligence/kernels/multisport_pickem_dp_nba_nhl_cfb_v59.py::evaluate_pair_correlation_and_cannibalization",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-526",
+      "name": "NBA Blowout Q4 Starter-Minute Logistic Truncation, Altitude B2B Tax & Non-Linear Usage-Efficiency Drag Engine",
+      "source": "Phase 142 NBA Structural Prop Adjustment",
+      "implementation": "intelligence/kernels/multisport_pickem_dp_nba_nhl_cfb_v59.py::compute_nba_situational_prop_adjustment",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-527",
+      "name": "NHL Score-Effects Trailing-Opponent SOG Funnel, Backup B2B Goalie Save-Pct Penalty & Final-3-Minute 6v5 Empty-Net Goal Hazard",
+      "source": "Phase 142 NHL Goalie Saves & Totals Engine",
+      "implementation": "intelligence/kernels/multisport_pickem_dp_nba_nhl_cfb_v59.py::compute_nhl_goalie_sog_and_empty_net_hazard",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-528",
+      "name": "CFB NCAA Official Box-Score Sack-Deducted QB Rushing Yards Accounting & 21-Point Halftime Blowout Throttle Engine",
+      "source": "NCAA Football Statistical Rules + PrizePicks/Underdog CFB Props",
+      "implementation": "intelligence/kernels/multisport_pickem_dp_nba_nhl_cfb_v59.py::compute_cfb_sack_adjusted_qb_rushing_projection",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-529",
+      "name": "TypeScript Flag-Gated Matchup Differential Adapter `computeOpponentAdjustedEpaDiff` (`OPP_ADJ_EPA_ENABLED`, `implementedNotWired: 2 -> 0`)",
+      "source": "Phase 143 Zero Unwired Signal-Gap Closure",
+      "implementation": "packages/prediction-engine/src/signals/opponent-adjusted-epa-diff.ts::computeOpponentAdjustedEpaDiff",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-530",
+      "name": "TypeScript Spot-Foul DPI Cannibalization & Mid-Season Trade Playbook Acclimation Port (< 1e-9 Python Parity)",
+      "source": "Phase 143 Prediction-Engine V59 NFL Bridge",
+      "implementation": "packages/prediction-engine/src/sovereign-v59-out-of-box-multisport.ts::computeDpiSpotFoulCannibalization",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-531",
+      "name": "TypeScript Deconfounded Contact-Load Fatigue, 2026 Dynamic Kickoff Wind & Late-Season Rookie Pivot Port (< 1e-9 Parity)",
+      "source": "Phase 143 Prediction-Engine V59 Situational Bridge",
+      "implementation": "packages/prediction-engine/src/sovereign-v59-out-of-box-multisport.ts::computeCumulativeContactLoadAndOtFatigue",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-532",
+      "name": "TypeScript Shin (1993) Devigger & Exact Multinomial Pick'em Flex Downgrade DP Port (< 1e-9 Python Parity)",
+      "source": "Phase 143 Prediction-Engine V59 Pick'em Bridge",
+      "implementation": "packages/prediction-engine/src/sovereign-v59-out-of-box-multisport.ts::computeExactPickemMultinomialSlipEv",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-533",
+      "name": "TypeScript Lanczos-LogGamma NegBin 40-Step Bisection Prop Pricing & Signed Pair Cannibalization Firewall (< 1e-9 Parity)",
+      "source": "Phase 143 Prediction-Engine V59 Prop Scale Bridge",
+      "implementation": "packages/prediction-engine/src/sovereign-v59-out-of-box-multisport.ts::computeScaleAwarePropProbAndPush",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-534",
+      "name": "TypeScript NBA Blowout Star Truncation, NHL Score-Effects/Empty-Net & CFB NCAA Sack-Deducted QB Rushing Port (< 1e-9 Parity)",
+      "source": "Phase 143 Prediction-Engine V59 Multi-Sport Bridge",
+      "implementation": "packages/prediction-engine/src/sovereign-v59-out-of-box-multisport.ts::computeCfbSackAdjustedQbRushingProjection",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-535",
+      "name": "Week 12 Thanksgiving Eve Stage-0 Sheaf-Reconciled Roster & Starter Truth (`stage0_truth_s2026_w12.json`, 32 Teams, 0 QB1/Excluded Overlap)",
+      "source": "Phase 144 ESPN + Sleeper + nflverse BK-117 Sheaf Reconciliation",
+      "implementation": "intelligence/models/phase144_v59_stage0_w12_lancedb_22x8_jacobian_and_24pillar.py::bk535_build_week12_stage0_sheaf_truth",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-536",
+      "name": "LanceDB + Haiku.RAG V1-V59 Full-Corpus Hybrid Lakehouse Sync (Kernels, Mem0, 260 Sport Metrics, 93 alphaXiv & 52 CMSAC Items)",
+      "source": "Phase 144 Embedded Columnar Vector + BM25 RRF Sync",
+      "implementation": "intelligence/models/phase144_v59_stage0_w12_lancedb_22x8_jacobian_and_24pillar.py::bk536_sync_lancedb_v59_corpus",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-537",
+      "name": "Full-System 22x8 Hand-in-Hand Coupled Perturbation & Simplex Conservation Jacobian Verifier (22/22 Laws Incl. DPI Paradox, 0.0 Simplex Error)",
+      "source": "Phase 144 Cross-Equation Hand-in-Hand Proof",
+      "implementation": "intelligence/models/phase144_v59_stage0_w12_lancedb_22x8_jacobian_and_24pillar.py::bk537_verify_22x8_hand_in_hand_jacobian",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-538",
+      "name": "Pillar #24 Causal Split Opponent-Adjusted EPA + Asymmetric Rest Model (Beating V58 Pillar #23 OOS Brier Across 2,791 Settled REG Games, 0.0 Truncation Diff)",
+      "source": "Phase 144 24-Pillar Causal Non-Market Walk-Forward Retraining",
+      "implementation": "intelligence/models/phase144_v59_stage0_w12_lancedb_22x8_jacobian_and_24pillar.py::bk538_retrain_24pillar_and_emit_week12_v59_pack",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-539",
+      "name": "Mem0 Episodic Lessons MEM-117..MEM-122 (Split-EPA Kill-Line, DPI Spot-Foul Paradox, Trade Acclimation, Pick'em DP & NCAA Sack Rushing)",
+      "source": "Phase 145 Episodic Betting Memory (122 Rules)",
+      "implementation": "intelligence/ops/mlops_drift_lineage_memory_hub.py::DEFAULT_EPISODIC_LESSONS",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-540",
+      "name": "Sovereign V59 Master Scoreboard, 540-Kernel Registry, 94-Tool MCP Surface, 122-Proof Spine & Same-Day Trainer Feed Emitter",
+      "source": "GSE_SOVEREIGN_MASTER_ENGINE_V59",
+      "implementation": "intelligence/models/phase145_v59_master_promotion_and_feed_emitter.py::run_phase145_v59_master_promotion",
+      "status": "VERIFIED_IN_TESTS"
     }
   ],
-  "total_verified_kernels": 516,
+  "total_verified_kernels": 540,
   "terms_and_clean_room_notices": "Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false)."
 }

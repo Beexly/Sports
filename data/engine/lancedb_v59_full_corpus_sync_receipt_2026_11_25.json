@@ -1,0 +1,26 @@
+{
+  "schema": "LANCEDB_V59_FULL_CORPUS_SYNC_RECEIPT",
+  "generated_utc": "2026-11-25T15:44:57Z",
+  "terms_and_clean_room_notices": "Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false).",
+  "kernel_id": "BK-536",
+  "summary": {
+    "total_indexed_records": 2673,
+    "source_breakdown": {
+      "corpus_extraction": 1403,
+      "gse_verified_kernel": 540,
+      "universal_sport_metric": 260,
+      "raw_textbook_window": 192,
+      "gse_mem0_rule": 122,
+      "alphaxiv_triage_paper": 93,
+      "cmsac_cmu_statthink": 52,
+      "pyalex_live_paper": 8,
+      "sovereign_v59_out_of_box": 3
+    },
+    "embedding_dim": 96,
+    "bm25_fts_enabled": true,
+    "pyalex_live_papers_harvested": 8,
+    "avg_hybrid_rrf_query_ms": 24.28,
+    "total_build_elapsed_sec": 7.03,
+    "lancedb_path": "data/engine/gse_corpus_lancedb"
+  }
+}

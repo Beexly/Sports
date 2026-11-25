@@ -1,0 +1,710 @@
+{
+  "schema": "gse.preflight_roster_gate.v1",
+  "week": 12,
+  "as_of": "2026-11-25",
+  "generated_utc": "2026-11-25T15:00:00Z",
+  "verified_by": "Phase 144 BK-535 Sheaf-Reconciled Week 12 Thanksgiving Eve Stage-0 Gate (ESPN + Sleeper + nflverse)",
+  "note": "Synced from stage0_truth_s2026_w12.json with BK-519 Mid-Season Trade Acclimation multipliers and 0 QB1/excluded overlap.",
+  "max_age_days": 5,
+  "blocked_statuses": [
+    "IR",
+    "PUP",
+    "O",
+    "OUT",
+    "SUSP",
+    "OUT_FOR_SEASON",
+    "D",
+    "NFI",
+    "DOUBTFUL"
+  ],
+  "excluded_players": [
+    {
+      "name": "Jonathon Brooks",
+      "team": "CAR",
+      "position": "RB",
+      "reason": "IR / PUP - ACL recovery / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "D.J. Moore",
+      "team": "CHI",
+      "position": "WR",
+      "reason": "OUT / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "Zack Moss",
+      "team": "CIN",
+      "position": "RB",
+      "reason": "IR - Neck injury / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "Ali Gaye",
+      "team": "HOU",
+      "position": "DE",
+      "reason": "INJURED RESERVE - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Azeez Al-Shaair",
+      "team": "HOU",
+      "position": "LB",
+      "reason": "Week 11 nflverse roster status=RES"
+    },
+    {
+      "name": "Brevin Jordan",
+      "team": "HOU",
+      "position": "TE",
+      "reason": "ESPN W11 live injury report Out (Foot)"
+    },
+    {
+      "name": "British Brooks",
+      "team": "HOU",
+      "position": "RB",
+      "reason": "INJURED RESERVE - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Bryce Oliver",
+      "team": "HOU",
+      "position": "WR",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Caleb Johnson",
+      "team": "HOU",
+      "position": "LB",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Chris Braswell",
+      "team": "HOU",
+      "position": "DE",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Collin Wright",
+      "team": "HOU",
+      "position": "CB",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Danielle Hunter",
+      "team": "HOU",
+      "position": "DE",
+      "reason": "ESPN W11 live injury report Out (Hamstring)"
+    },
+    {
+      "name": "Dylan Horton",
+      "team": "HOU",
+      "position": "DE",
+      "reason": "INJURED RESERVE - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "E.J. Speed",
+      "team": "HOU",
+      "position": "LB",
+      "reason": "Week 11 nflverse roster status=RES"
+    },
+    {
+      "name": "Graham Mertz",
+      "team": "HOU",
+      "position": "QB",
+      "reason": "Week 11 nflverse roster status=RES"
+    },
+    {
+      "name": "Jaden Crumedy",
+      "team": "HOU",
+      "position": "DT",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Jaden Davis",
+      "team": "HOU",
+      "position": "CB",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "James Neal III",
+      "team": "HOU",
+      "position": "OT",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Jawhar Jordan",
+      "team": "HOU",
+      "position": "RB",
+      "reason": "OUT - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Jayden Higgins",
+      "team": "HOU",
+      "position": "WR",
+      "reason": "Week 11 nflverse roster status=RES"
+    },
+    {
+      "name": "Jaylin Noel",
+      "team": "HOU",
+      "position": "WR",
+      "reason": "Week 11 nflverse roster status=RES"
+    },
+    {
+      "name": "Josh Kelly",
+      "team": "HOU",
+      "position": "WR",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Josh Pitsenberger",
+      "team": "HOU",
+      "position": "RB",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Junior Tafuna",
+      "team": "HOU",
+      "position": "DT",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "K.C. Ossai",
+      "team": "HOU",
+      "position": "LB",
+      "reason": "INJURED RESERVE - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Mario Edwards",
+      "team": "HOU",
+      "position": "DL",
+      "reason": "Week 11 nflverse roster status=RES"
+    },
+    {
+      "name": "Mario Edwards Jr.",
+      "team": "HOU",
+      "position": "DT",
+      "reason": "INJURED RESERVE - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Marvin Harrison Jr.",
+      "team": "HOU",
+      "position": "WR",
+      "reason": "OUT - Hamstring (ESPN T-90m live)"
+    },
+    {
+      "name": "Max Pircher",
+      "team": "HOU",
+      "position": "OT",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Noah Whittington",
+      "team": "HOU",
+      "position": "RB",
+      "reason": "OUT - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Sam Hagen",
+      "team": "HOU",
+      "position": "G",
+      "reason": "INJURED RESERVE - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Solomon Byrd",
+      "team": "HOU",
+      "position": "DE",
+      "reason": "INJURED RESERVE - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Treyvhon Saunders",
+      "team": "HOU",
+      "position": "WR",
+      "reason": "OUT - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Woody Marks",
+      "team": "HOU",
+      "position": "RB",
+      "reason": "DOUBTFUL - Concussion (ESPN T-90m live)"
+    },
+    {
+      "name": "Akeem Davis-Gaither",
+      "team": "IND",
+      "position": "LB",
+      "reason": "INJURED RESERVE - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Alec Pierce",
+      "team": "IND",
+      "position": "WR",
+      "reason": "Week 11 nflverse roster status=RES"
+    },
+    {
+      "name": "Cam Taylor-Britt",
+      "team": "IND",
+      "position": "CB",
+      "reason": "INJURED RESERVE - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Cameron Ball",
+      "team": "IND",
+      "position": "DT",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Cameron Mitchell",
+      "team": "IND",
+      "position": "CB",
+      "reason": "INJURED RESERVE - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Carl Lawson",
+      "team": "IND",
+      "position": "DE",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Carson Towt",
+      "team": "IND",
+      "position": "TE",
+      "reason": "INJURED RESERVE - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Charvarius Ward",
+      "team": "IND",
+      "position": "CB",
+      "reason": "ESPN W11 live injury report Out (Knee)"
+    },
+    {
+      "name": "D.J. Montgomery",
+      "team": "IND",
+      "position": "WR",
+      "reason": "INJURED RESERVE - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Daniel Scott",
+      "team": "IND",
+      "position": "S",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Davon Booth",
+      "team": "IND",
+      "position": "RB",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Harrison Bryant",
+      "team": "IND",
+      "position": "TE",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Jalen Travis",
+      "team": "IND",
+      "position": "OT",
+      "reason": "ESPN W11 live injury report Out (Knee)"
+    },
+    {
+      "name": "Jaylon Carlies",
+      "team": "IND",
+      "position": "LB",
+      "reason": "OUT - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Jerry Tillery",
+      "team": "IND",
+      "position": "DT",
+      "reason": "ESPN W11 live injury report Out (Calf)"
+    },
+    {
+      "name": "Josh Downs",
+      "team": "IND",
+      "position": "WR",
+      "reason": "Not on IND active Week 11 roster / 0 DraftKings props"
+    },
+    {
+      "name": "Joshua Gray",
+      "team": "IND",
+      "position": "G",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Keenan Allen",
+      "team": "IND",
+      "position": "WR",
+      "reason": "Not on IND active Week 11 roster / 0 DraftKings props"
+    },
+    {
+      "name": "Luke Rhodes",
+      "team": "IND",
+      "position": "LS",
+      "reason": "OUT - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Mecole Hardman Jr.",
+      "team": "IND",
+      "position": "WR",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Michael Pittman Jr.",
+      "team": "IND",
+      "position": "WR",
+      "reason": "Not on IND active Week 11 roster / 0 DraftKings props"
+    },
+    {
+      "name": "Micheal Clemons",
+      "team": "IND",
+      "position": "DE",
+      "reason": "INJURED RESERVE - ESPN roster injury (ESPN T-90m live)"
+    },
+    {
+      "name": "Mitchell Melton",
+      "team": "IND",
+      "position": "DE",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Mo Alie-Cox",
+      "team": "IND",
+      "position": "TE",
+      "reason": "Week 11 nflverse roster status=RES"
+    },
+    {
+      "name": "Natrone Brooks",
+      "team": "IND",
+      "position": "CB",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Nolan Rucci",
+      "team": "IND",
+      "position": "OT",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Reid Holskey",
+      "team": "IND",
+      "position": "OT",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Roy Mbaeteka",
+      "team": "IND",
+      "position": "OT",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Shemar Bartholomew",
+      "team": "IND",
+      "position": "CB",
+      "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
+    },
+    {
+      "name": "Will Mallory",
+      "team": "IND",
+      "position": "TE",
+      "reason": "OUT - Hamstring (ESPN T-90m live)"
+    },
+    {
+      "name": "Kenneth Walker III",
+      "team": "KC",
+      "position": "RB",
+      "reason": "OUT - Hamstring (Neon injuries wk10 + Master-Plan Stage 0 Ban)"
+    },
+    {
+      "name": "Rashee Rice",
+      "team": "KC",
+      "position": "WR",
+      "reason": "IR - Season-ending LCL/knee surgery / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "Cooper Kupp",
+      "team": "SEA",
+      "position": "WR",
+      "reason": "OUT / Reserve-IR / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "Brandon Aiyuk",
+      "team": "SF",
+      "position": "WR",
+      "reason": "IR - Season-ending ACL/MCL tear / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "Christian Kirk",
+      "team": "SF",
+      "position": "WR",
+      "reason": "IR - Collarbone fracture / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "Chris Godwin",
+      "team": "TB",
+      "position": "WR",
+      "reason": "IR - Season-ending dislocated ankle / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "Will Levis",
+      "team": "TEN",
+      "position": "QB",
+      "reason": "OUT / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "Stefon Diggs",
+      "team": "WAS",
+      "position": "WR",
+      "reason": "IR - Season-ending ACL tear / Master-Plan Stage 0 Ban"
+    }
+  ],
+  "traded_players": [
+    {
+      "name": "Greg Dortch",
+      "from": "ARI",
+      "to": "BUF",
+      "position": "WR",
+      "date": "2026-11-10",
+      "weeks_with_new_team_w12": 3,
+      "bk519_acclimation_multiplier": 0.846879
+    },
+    {
+      "name": "Kendrick Bourne",
+      "from": "SF",
+      "to": "ARI",
+      "position": "WR",
+      "date": "2026-11-10",
+      "weeks_with_new_team_w12": 3,
+      "bk519_acclimation_multiplier": 0.846879
+    },
+    {
+      "name": "Josh Downs",
+      "from": "IND",
+      "to": "KC",
+      "position": "WR",
+      "date": "2026-11-10",
+      "weeks_with_new_team_w12": 3,
+      "bk519_acclimation_multiplier": 0.846879
+    },
+    {
+      "name": "Keenan Allen",
+      "from": "IND",
+      "to": "SF",
+      "position": "WR",
+      "date": "2026-11-10",
+      "weeks_with_new_team_w12": 3,
+      "bk519_acclimation_multiplier": 0.846879
+    },
+    {
+      "name": "Kenneth Walker III",
+      "from": "SEA",
+      "to": "KC",
+      "position": "RB",
+      "date": "2026-11-10",
+      "weeks_with_new_team_w12": 3,
+      "bk519_acclimation_multiplier": 0.907602
+    },
+    {
+      "name": "Tyler Allgeier",
+      "from": "ATL",
+      "to": "ARI",
+      "position": "RB",
+      "date": "2026-11-10",
+      "weeks_with_new_team_w12": 3,
+      "bk519_acclimation_multiplier": 0.907602
+    },
+    {
+      "name": "Myles Garrett",
+      "from": "CLE",
+      "to": "LAR",
+      "position": "LB",
+      "date": "2026-06-01",
+      "weeks_with_new_team_w12": 26,
+      "bk519_acclimation_multiplier": 1.0
+    },
+    {
+      "name": "Jared Verse",
+      "from": "LAR",
+      "to": "CLE",
+      "position": "DE",
+      "date": "2026-06-01",
+      "weeks_with_new_team_w12": 26,
+      "bk519_acclimation_multiplier": 1.0
+    },
+    {
+      "name": "Jeffery Simmons",
+      "from": "TEN",
+      "to": "CHI",
+      "position": "DT",
+      "date": "2026-11-10",
+      "weeks_with_new_team_w12": 3,
+      "bk519_acclimation_multiplier": 0.879522
+    },
+    {
+      "name": "Trent McDuffie",
+      "from": "KC",
+      "to": "LAR",
+      "position": "CB",
+      "date": "2026-11-10",
+      "weeks_with_new_team_w12": 3,
+      "bk519_acclimation_multiplier": 0.923691
+    },
+    {
+      "name": "Amani Hooker",
+      "from": "TEN",
+      "to": "BUF",
+      "position": "S",
+      "date": "2026-11-10",
+      "weeks_with_new_team_w12": 3,
+      "bk519_acclimation_multiplier": 0.933268
+    },
+    {
+      "name": "Jessie Bates",
+      "from": "ATL",
+      "to": "JAX",
+      "position": "S",
+      "date": "2026-11-10",
+      "weeks_with_new_team_w12": 3,
+      "bk519_acclimation_multiplier": 0.933268
+    },
+    {
+      "name": "Kyler Murray",
+      "from": "ARI",
+      "to": "MIN",
+      "position": "QB",
+      "date": "2026-11-10",
+      "weeks_with_new_team_w12": 3,
+      "bk519_acclimation_multiplier": 0.749608
+    },
+    {
+      "name": "Kirk Cousins",
+      "from": "ATL",
+      "to": "MIN",
+      "position": "QB",
+      "date": "2026-11-10",
+      "weeks_with_new_team_w12": 3,
+      "bk519_acclimation_multiplier": 0.749608
+    },
+    {
+      "name": "Jacoby Brissett",
+      "from": "ARI",
+      "to": "BAL",
+      "position": "QB",
+      "date": "2026-11-04",
+      "weeks_with_new_team_w12": 4,
+      "bk519_acclimation_multiplier": 0.835481
+    },
+    {
+      "name": "J.J. McCarthy",
+      "from": "MIN",
+      "to": "NYG",
+      "position": "QB",
+      "date": "2026-11-10",
+      "weeks_with_new_team_w12": 3,
+      "bk519_acclimation_multiplier": 0.749608
+    }
+  ],
+  "confirmed_qb1": {
+    "ARI": "Jacoby Brissett",
+    "ATL": "Michael Penix Jr.",
+    "BAL": "Lamar Jackson",
+    "BUF": "Josh Allen",
+    "CAR": "Bryce Young",
+    "CHI": "Caleb Williams",
+    "CIN": "Joe Burrow",
+    "CLE": "Deshaun Watson",
+    "DAL": "Dak Prescott",
+    "DEN": "Bo Nix",
+    "DET": "Jared Goff",
+    "GB": "Jordan Love",
+    "HOU": "C.J. Stroud",
+    "IND": "Daniel Jones",
+    "JAX": "Trevor Lawrence",
+    "KC": "Patrick Mahomes",
+    "LAC": "Justin Herbert",
+    "LAR": "Matthew Stafford",
+    "LV": "Kirk Cousins",
+    "MIA": "Malik Willis",
+    "MIN": "Kyler Murray",
+    "NE": "Drake Maye",
+    "NO": "Tyler Shough",
+    "NYG": "J.J. McCarthy",
+    "NYJ": "Geno Smith",
+    "PHI": "Tanner McKee",
+    "PIT": "Aaron Rodgers",
+    "SEA": "Sam Darnold",
+    "SF": "Brock Purdy",
+    "TB": "Baker Mayfield",
+    "TEN": "Cam Ward",
+    "WAS": "Jayden Daniels"
+  },
+  "return_from_ir": {
+    "Tank Dell": {
+      "name": "Tank Dell",
+      "team": "HOU",
+      "position": "WR",
+      "ramp_factor": 0.78,
+      "consensus_sources": [
+        "nflverse_injuries_not_out",
+        "dk_draftables_active"
+      ],
+      "status": "RETURN_FROM_IR_CONFIRMED"
+    }
+  },
+  "effective_role_snap_share": {
+    "Darren Waller": 0.76,
+    "Colby Parkinson": 0.74,
+    "Emmett Johnson": 0.65,
+    "Ollie Gordon II": 0.58,
+    "Khalil Shakir": 0.82,
+    "Xavier Worthy": 0.82,
+    "Antonio Williams": 0.82,
+    "Greg Dortch": 0.609753,
+    "Kendrick Bourne": 0.609753,
+    "Josh Downs": 0.609753,
+    "Keenan Allen": 0.609753,
+    "Kenneth Walker III": 0.653474,
+    "Tyler Allgeier": 0.653474,
+    "Jeffery Simmons": 0.633256,
+    "Trent McDuffie": 0.665058,
+    "Amani Hooker": 0.671953,
+    "Jessie Bates": 0.671953,
+    "Kyler Murray": 0.539718,
+    "Kirk Cousins": 0.539718,
+    "Jacoby Brissett": 0.601546,
+    "J.J. McCarthy": 0.539718
+  },
+  "sealed_started_teams": [],
+  "unstarted_pre_teams": [
+    "ARI",
+    "ATL",
+    "BAL",
+    "BUF",
+    "CAR",
+    "CHI",
+    "CIN",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "GB",
+    "HOU",
+    "IND",
+    "JAX",
+    "KC",
+    "LAC",
+    "LAR",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PHI",
+    "PIT",
+    "SEA",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
+  ],
+  "situational_flags": {
+    "thanksgiving_tripleheader": "GB@LAR (Wed/TNF opener), CHI@DET (12:30 ET Ford Field dome), PHI@DAL (16:30 ET AT&T Stadium), KC@BUF (20:20 ET Highmark 16.7 mph wind / 34.2F)",
+    "bk520_short_week_compression": "Mutual 4-day Thanksgiving rest cancels net side margin when symmetric while lifting Q4 defensive tackling fatigue."
+  },
+  "situational_multipliers_unfitted": {}
+}

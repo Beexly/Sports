@@ -25,8 +25,8 @@ export const GSE_METRIC_SOURCE_RIGHTS_REGISTRY_FIXTURES = [
     evidence_urls: ["https://www.sports-reference.com/termsofuse.html"],
     model_training_allowed: false,
     notes:
-      "Permission required (2026-07-16 verdict: YELLOW internal / RED public — HOLD). " +
-      "Sportradar-licensed PFR content scraped by nflverse; SRL ToU §5(i)/§5(j) bar substitute " +
+      "Permission required (2026-07-16 verdict: YELLOW internal / RED public \u2014 HOLD). " +
+      "Sportradar-licensed PFR content scraped by nflverse; SRL ToU \u00a75(i)/\u00a75(j) bar substitute " +
       "stores and ML training. FTN charting is the approved trench/coverage alternative.",
     source_id: "pfr-advstats-via-nflverse",
     source_name: "PFR advanced stats (pfr_advstats release via nflverse)",
@@ -127,7 +127,7 @@ export const GSE_METRIC_SOURCE_RIGHTS_REGISTRY_FIXTURES = [
     notes:
       "Developer Agreement v1.1 (verified 2026-08-21): API use is limited to facilitating a member's " +
       "own trading; collecting, caching, aggregating, or storing API data, and sharing it with third " +
-      "parties, requires prior written authorization (§3, §3.1; §3.5 also bans benchmarking use). " +
+      "parties, requires prior written authorization (\u00a73, \u00a73.1; \u00a73.5 also bans benchmarking use). " +
       "GSE pick-confidence use is commercial derived analytics, not own-account trading - fail closed.",
     source_id: "kalshi",
     source_name: "Kalshi Exchange API (KalshiEx LLC)",
@@ -264,6 +264,32 @@ export const GSE_METRIC_SOURCE_RIGHTS_REGISTRY_FIXTURES = [
   },
   {
     attribution_required: true,
+    attribution_text: "Index by Neil Johnson (neilball.org); raw Archive.org collection",
+    commercial_display_allowed: false,
+    derived_analytics_allowed: false,
+    evidence_urls: ["https://archive.org/details/american-football-player-tracking-data"],
+    model_training_allowed: false,
+    notes: "Permission required (licenseurl=NONE_STATED); fail-closed research/learn-only index metadata.",
+    source_id: "neilball-archive-nfl-tracking-172",
+    source_name: "Internet Archive 172-Game NFL Player Tracking Collection (indexed by @neilmjohnson)",
+    status: "permission_required",
+    storage_allowed: false,
+  },
+  {
+    attribution_required: false,
+    attribution_text: null,
+    commercial_display_allowed: false,
+    derived_analytics_allowed: false,
+    evidence_urls: ["https://jsonify.com"],
+    model_training_allowed: false,
+    notes: "Permission required until full endpoint URL and commercial terms are verified.",
+    source_id: "jsonify-nfl-2026",
+    source_name: "Jsonify 2026 NFL Weekly EPA / CPOE / Target-Share Feed (@Jsonify)",
+    status: "permission_required",
+    storage_allowed: false,
+  },
+  {
+    attribution_required: true,
     attribution_text: "Claim heard on Jeff Mans' show (manual listener log)",
     commercial_display_allowed: false,
     derived_analytics_allowed: false,
@@ -272,6 +298,19 @@ export const GSE_METRIC_SOURCE_RIGHTS_REGISTRY_FIXTURES = [
     notes: "Manual research only; no automated extraction, storage, display, modeling, or derived analytics.",
     source_id: "jeff-mans-weekly-show",
     source_name: "Jeff Mans weekly show",
+    status: "manual_research_only",
+    storage_allowed: false,
+  },
+  {
+    attribution_required: true,
+    attribution_text: "Game on Paper (gameonpaper.com/nfl)",
+    commercial_display_allowed: false,
+    derived_analytics_allowed: false,
+    evidence_urls: ["https://gameonpaper.com/nfl", "https://github.com/saiemgilani/game-on-paper-app"],
+    model_training_allowed: false,
+    notes: "Manual research and independent EPA/success/PGWE cross-check mirror only.",
+    source_id: "gameonpaper-nfl",
+    source_name: "Game on Paper NFL (EPA / Success / PGWE Dashboard)",
     status: "manual_research_only",
     storage_allowed: false,
   },
