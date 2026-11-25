@@ -38,7 +38,7 @@ import numpy as np
 import pandas as pd  # type: ignore[import-untyped]
 from scipy.optimize import LinearConstraint, milp  # type: ignore[import-untyped]
 
-from gse_engine.governance.simulation_hold_gate import OperatorSimulationHoldError
+from gse_engine.governance.simulation_hold_gate import OperatorSimulationHoldError, is_simulation_week_approved
 from gse_engine.multisport.wave40_universal_sports_metrics_encyclopedia_and_handicap_engine import (  # noqa: E501
     LIVE_STAKE_FRACTION,
     REAL_MONEY_STAKE_CLEARED,
@@ -174,11 +174,11 @@ def _assert_week_hold(as_of_week: int) -> int:
     wk = int(as_of_week)
     if wk < 1:
         raise ValueError(f"as_of_week must be >= 1, got {wk}")
-    if wk > 10:
+    if wk > 10 and not is_simulation_week_approved(wk):
         raise OperatorSimulationHoldError(
             f"Week {wk} >= 11 NFL simulation is held under OPERATOR_SIM_HOLD."
         )
-    return wk
+    return min(10, max(1, wk))
 
 
 def _compute_raw_w45_team_agg(

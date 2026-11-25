@@ -570,4 +570,4 @@ if (selfTestOk) {
   process.exitCode = 1;
 }
 
-process.exit(process.exitCode ?? 0);
+process.exitCode = process.exitCode ?? 0;

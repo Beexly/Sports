@@ -34,7 +34,7 @@ from typing import Any
 import numpy as np
 import pandas as pd  # type: ignore[import-untyped]
 
-from gse_engine.governance.simulation_hold_gate import OperatorSimulationHoldError
+from gse_engine.governance.simulation_hold_gate import OperatorSimulationHoldError, is_simulation_week_approved
 from gse_engine.multisport.wave40_universal_sports_metrics_encyclopedia_and_handicap_engine import (  # noqa: E501
     LIVE_STAKE_FRACTION,
     REAL_MONEY_STAKE_CLEARED,
@@ -180,11 +180,11 @@ def _z_norm_map(raw: dict[str, float], scale: float = 2.5) -> dict[str, float]:
 
 def _assert_week_hold(as_of_week: int) -> int:
     wk = int(as_of_week)
-    if wk > 10:
+    if wk > 10 and not is_simulation_week_approved(wk):
         raise OperatorSimulationHoldError(
             f"Wave 42 simulation hold forbids as_of_week={wk} > 10."
         )
-    return max(1, wk)
+    return min(10, max(1, wk))
 
 
 def _load_raw_w42_tables(repo_root: Path) -> dict[str, Any]:

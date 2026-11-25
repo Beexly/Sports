@@ -81,7 +81,7 @@ describe("GSE/GSI Sovereign v4.0 TEB, Failed-Avalanche & D(S3) Braiding Overlay"
     // Non-abelian play-sequence commutator norm ||[O_A, O_B]||_F > 0
     expect(res.ds3PlaySequenceCommutatorNorm).toBeGreaterThan(0.0);
 
-    // Stabilizer Rényi magic monotone M2 >= log(16/13) - 1e-5
+    // Stabilizer Renyi magic monotone M2 >= log(16/13) - 1e-5
     expect(res.ds3StabilizerMagicM2).toBeGreaterThanOrEqual(
       DS3_THEORETICAL_MAGIC_M2_BASELINE - 1e-5,
     );
@@ -127,10 +127,10 @@ describe("GSE/GSI Sovereign v4.0 TEB, Failed-Avalanche & D(S3) Braiding Overlay"
   });
 
   it("hard-blocks OUT/IR players (Lamar Jackson, Tyler Huntley, Travis Etienne Jr.) via Stage 0 assertion", () => {
-    const configPath = resolve(
-      process.cwd(),
-      "../../data/nflverse/week9_live_roster_transactions_and_starters_2026.json",
-    );
+    const configPath = [
+      resolve(process.cwd(), "data/nflverse/week9_live_roster_transactions_and_starters_2026.json"),
+      resolve(process.cwd(), "../../data/nflverse/week9_live_roster_transactions_and_starters_2026.json"),
+    ].find((p) => existsSync(p)) ?? resolve(process.cwd(), "data/nflverse/week9_live_roster_transactions_and_starters_2026.json");
 
     expect(() => {
       runMasterSituationalReasoningOverlay({

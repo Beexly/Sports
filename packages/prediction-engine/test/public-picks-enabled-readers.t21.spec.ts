@@ -3,43 +3,43 @@
  *
  * THE DEFECT. `PUBLIC_PICKS_ENABLED` is read in eight places across
  * `packages/` and `apps/`. Seven of them treat an UNSET variable as OFF
- * (`=== "true"`, or `truthy(...)`). ONE — `platform-config.ts:166` — treats it as
+ * (`=== "true"`, or `truthy(...)`). ONE -- `platform-config.ts:166` -- treats it as
  * ON:
  *
  *     publicPicksEnabled: parseBool(process.env["PUBLIC_PICKS_ENABLED"], true)
  *
  * ...and that one is the one `/api/picks` gates on, because
  * `readiness.ts:134` maps `canExposePublicPicks` straight from
- * `config.publicPicksEnabled`. So the two subsystems that matter most —
+ * `config.publicPicksEnabled`. So the two subsystems that matter most --
  * the route that serves the board, and `commit-reveal.ts`, which decides
- * whether a public commitment is recorded — DISAGREE about the same variable
+ * whether a public commitment is recorded -- DISAGREE about the same variable
  * in the same process.
  *
  * EVERYTHING ELSE IN THE REPO AGREES WITH THE MINORITY... AND WITH ITSELF:
  *
  *   - `platform-config.ts`'s OWN header: "Every gate defaults to the SAFEST
- *     option — explicit opt-in required for each. Phase 0 (default): ingest +
+ *     option -- explicit opt-in required for each. Phase 0 (default): ingest +
  *     score + internal admin only, no public surface."
  *   - `.env.example`: `PUBLIC_PICKS_ENABLED="false"`, under a heading that
  *     reads "Set PUBLIC_PICKS_ENABLED=true ONLY when:".
  *   - `docs/calibration-proposals/2026-08-25-edge-index-full-scale-v5.3.0.md`:
  *     "the public board is behind `PUBLIC_PICKS_ENABLED` (default `false`,
- *     `packages/prediction-engine/src/platform-config.ts`)" — it cites the very
+ *     `packages/prediction-engine/src/platform-config.ts`)" -- it cites the very
  *     file that says `true`.
  *   - `apps/web/__tests__/public-picks-gate-parity.test.ts`: DELETES the
- *     variable and asserts 503 — i.e. unset must be dark. That test is RED.
+ *     variable and asserts 503 -- i.e. unset must be dark. That test is RED.
  *
  * WHAT THIS TEST DOES, AND WHY IT IS NOT A TAUTOLOGY.
  *
  * It does NOT assert the default is right. It asserts the SHAPE of the
  * divergence: that the set of readers is EXACTLY these eight, that each one's
- * default is EXACTLY what is recorded here, and — the point — that the
+ * default is EXACTLY what is recorded here, and -- the point -- that the
  * outlier is the outlier. A ninth reader added tomorrow, or any one of these
  * eight changing its default, FAILS HERE. The divergence stops being
  * folklore and becomes something CI can see.
  *
- * The actual reconciliation — flipping `platform-config.ts` to match the
- * other seven — is an OWNER DECISION, not an audit decision: it changes
+ * The actual reconciliation -- flipping `platform-config.ts` to match the
+ * other seven -- is an OWNER DECISION, not an audit decision: it changes
  * whether an unconfigured deployment serves a public board. That decision
  * packet is `handoff/GAP21_PUBLIC_PICKS_ENABLED_READERS.md`. This test exists
  * so the decision is made against a pinned, measured table rather than
@@ -58,7 +58,7 @@ const ROOT = resolve(import.meta.dirname, "..", "..", "..");
 
 /**
  * The measured table. `defaultWhenUnset` is what the reader returns when the
- * environment variable is ABSENT — the only state in which the two defaults
+ * environment variable is ABSENT -- the only state in which the two defaults
  * differ. Every entry was read out of the file at the line given.
  */
 const READERS = [
@@ -92,21 +92,21 @@ const READERS = [
   },
   {
     file: "apps/web/lib/data-sources/free-settlement-runner.ts",
-    line: 1011,
+    line: 1012,
     defaultWhenUnset: "off",
     expression: 'process.env["PUBLIC_PICKS_ENABLED"]?.trim().toLowerCase() === "true"',
     gates: "the free settlement runner's view of the gate",
   },
   {
     file: "apps/web/app/api/cron/autonomy-cycle/route.ts",
-    line: 124,
+    line: 143,
     defaultWhenUnset: "off",
     expression: 'envFlag("PUBLIC_PICKS_ENABLED")',
     gates: "the autonomy cycle cron",
   },
   {
     file: "apps/web/app/api/cron/health-alert/route.ts",
-    line: 209,
+    line: 231,
     defaultWhenUnset: "off",
     expression: 'envFlag("PUBLIC_PICKS_ENABLED")',
     gates: "the health-alert cron",
@@ -232,7 +232,7 @@ describe("GAP-21: the PUBLIC_PICKS_ENABLED reader table", () => {
     // the disagreement; this test keeps it from being forgotten.
     const ledger = readFileSync(join(ROOT, "docs", "ops", "OPEN_LEDGER.md"), "utf8");
     expect(ledger).toContain("Explicit YES only");
-    expect(ledger).toContain("PUBLIC_PICKS_ENABLED` true → false");
+    expect(ledger).toContain("PUBLIC_PICKS_ENABLED` true \u2192 false");
   });
 
   it("the docs the divergence contradicts are still in place -- so the conflict stays visible", () => {

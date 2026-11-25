@@ -252,6 +252,18 @@ PROOF_ARTIFACTS = {
     "phase134_hand_in_hand_jacobian_22pillar_v57": REPO_ROOT / "data" / "engine" / "phase134_v57_14x8_hand_in_hand_jacobian_and_22pillar_oos_2026_11_25.json",
     "week12_2026_v57_coupled_16game_5surface_pack": REPO_ROOT / "data" / "engine" / "week12_2026_v57_coupled_16games_5surface_master_pack.json",
     "phase135_v57_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase135_v57_master_scoreboard_2026_11_25.json",
+    "cmsac_cmu_statthink_registry_v58": REPO_ROOT / "config" / "cmsac_cmu_statthink_master_registry_v58.json",
+    "phase136_cmsac_cmu_intake_ledger_v58": REPO_ROOT / "data" / "engine" / "phase136_cmsac_cmu_statthink_intake_ledger_v58.json",
+    "phase137_cmsac_cmu_empirical_verdicts_v58": REPO_ROOT / "data" / "engine" / "phase137_v58_cmsac_cmu_empirical_verdicts_2026_11_25.json",
+    "phase139_hand_in_hand_jacobian_23pillar_v58": REPO_ROOT / "data" / "engine" / "phase139_v58_18x8_hand_in_hand_jacobian_and_23pillar_oos_2026_11_25.json",
+    "week12_2026_v58_coupled_16game_5surface_pack": REPO_ROOT / "data" / "engine" / "week12_2026_v58_cmsac_coupled_16games_5surface_master_pack.json",
+    "phase140_v58_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase140_v58_master_scoreboard_2026_11_25.json",
+    "phase141_out_of_box_verdicts_v59": REPO_ROOT / "data" / "engine" / "phase141_v59_out_of_box_empirical_verdicts_2026_11_25.json",
+    "phase142_multisport_pickem_dp_v59": REPO_ROOT / "data" / "engine" / "phase142_v59_multisport_pickem_dp_verdicts_2026_11_25.json",
+    "stage0_truth_s2026_w12_v59": REPO_ROOT / "data" / "nflverse" / "stage0_truth_s2026_w12.json",
+    "lancedb_v59_corpus_sync_receipt": REPO_ROOT / "data" / "engine" / "lancedb_v59_full_corpus_sync_receipt_2026_11_25.json",
+    "phase144_stage0_lancedb_22x8_24pillar_v59": REPO_ROOT / "data" / "engine" / "phase144_v59_stage0_lancedb_22x8_jacobian_24pillar_2026_11_25.json",
+    "phase145_v59_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase145_v59_master_scoreboard_2026_11_25.json",
 }
 
 
@@ -275,13 +287,67 @@ class GSESovereignMasterEngine:
             eq_count = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V57",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V59",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),
             "thousand_equation_matrix_count": eq_count,
             "proof_artifacts_present": artifact_status,
             "all_core_proofs_present": all(artifact_status.values()),
+        }
+
+    def evaluate_v59_out_of_box_multisport_and_22x8(self) -> Dict[str, Any]:
+        """Surface 19: Sovereign V59 Out-of-the-Box NFL Mechanisms (Split-EPA Kill-Line -186.4 bps,
+        Spot-Foul DPI Yardage Cannibalization Paradox, Mid-Season Trade Playbook Acclimation,
+        Asymmetric Contact-Load Fatigue, 2026 Dynamic Kickoff Wind), Exact Pick'em Multinomial DP +
+        Scale-Aware NegBin Push Mass, NBA/NHL/CFB Structural Engines, Week 12 Stage-0 Sheaf Truth,
+        LanceDB V1-V59 Sync, 22x8 Coupled Jacobian, and 24-Pillar OOS Scoreboard (BK-517..BK-540).
+        """
+        p141 = json.loads(PROOF_ARTIFACTS["phase141_out_of_box_verdicts_v59"].read_text(encoding="utf-8"))
+        p142 = json.loads(PROOF_ARTIFACTS["phase142_multisport_pickem_dp_v59"].read_text(encoding="utf-8"))
+        p144 = json.loads(PROOF_ARTIFACTS["phase144_stage0_lancedb_22x8_24pillar_v59"].read_text(encoding="utf-8"))
+        return {
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V59",
+            "terms_and_clean_room_notices": p141["terms_and_clean_room_notices"],
+            "split_epa_kill_line_verdict": p141["bk517_preregistered_split_epa_kill_line"]["verdict"],
+            "dpi_doubles_drive_td_rate": p141["bk518_dpi_spot_foul_cannibalization_paradox"]["dpi_doubles_drive_td_rate"],
+            "trade_game1_usage_ratio": p141["bk519_midseason_trade_playbook_acclimation"]["game_1_to_acclimated_usage_ratio"],
+            "pickem_6flex_58pct_roi": p142["bk523_shin_and_multinomial_flex_dp"]["clean_6flex_at_58pct_roi_pct"],
+            "cfb_ncaa_sack_deduction_yds": p142["bk528_cfb_ncaa_sack_deducted_qb_rush_engine"]["ncaa_sack_yardage_deduction"],
+            "stage0_w12_qb1_excluded_overlap": p144["bk535_week12_stage0_sheaf_truth"]["qb1_excluded_overlap_count"],
+            "lancedb_v59_records": p144["bk536_lancedb_v59_sync"]["total_indexed_records"],
+            "all_22_hand_in_hand_laws_passed": p144["bk537_hand_in_hand_22x8_jacobian"]["all_22_coupled_directional_laws_passed"],
+            "credal_pillars_k": p144["bk538_24pillar_causal_oos_and_week12"]["pillars_count"],
+            "pillar24_oos_brier": p144["bk538_24pillar_causal_oos_and_week12"]["pillar24_v59_oos_brier_2913"],
+            "beats_v58_pillar23_oos_brier": p144["bk538_24pillar_causal_oos_and_week12"]["beats_v58_pillar23_oos_brier"],
+        }
+
+    def audit_cmsac_cmu_statthink_v58(self) -> Dict[str, Any]:
+        """Surface 18: Sovereign V58 52-Item CMSAC Lab, CMU Stat & DS, CMSACamp, NLP-LLMs & StatThink
+        Clean-Room Synthesis, 11 Real-NFL Empirical Kernels (Batted-Pass +17.04%, Commanders SWDR,
+        PassPredictR 3x Blitz EPA, Motion Clock Recovery, 134.14x WP Cluster DEFF, Rao-Blackwell RZ +12.22%,
+        Biber Stylometry, Conformal PID 90.48%, Split-LRT +37.71, DELPHI 0.2098 Brier, LOCO HFA),
+        18x8 Hand-in-Hand Jacobian, and 23-Pillar OOS Scoreboard (BK-493..BK-516).
+        """
+        p136 = json.loads(PROOF_ARTIFACTS["phase136_cmsac_cmu_intake_ledger_v58"].read_text(encoding="utf-8"))
+        p137 = json.loads(PROOF_ARTIFACTS["phase137_cmsac_cmu_empirical_verdicts_v58"].read_text(encoding="utf-8"))
+        p139 = json.loads(PROOF_ARTIFACTS["phase139_hand_in_hand_jacobian_23pillar_v58"].read_text(encoding="utf-8"))
+        return {
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V58",
+            "terms_and_clean_room_notices": p136["terms_and_clean_room_notices"],
+            "catalogued_items_transformed": p136["total_items_transformed"],
+            "unlearned_items_remaining": p136["unlearned_items_remaining"],
+            "batted_pass_oos_rmse_gain_pct": p137["bk494_batted_passes_hierarchical"]["oos_rmse_reduction_pct"],
+            "top_3_swdr_defenses_2026": p137["bk495_swdr_surprisal_pass_rush"]["top_3_swdr_defenses_2026"],
+            "wp_kish_deff_2026": p137["bk499_cluster_neff_and_rao_blackwell"]["kish_design_effect_deff"],
+            "rao_blackwell_rz_mse_gain_pct": p137["bk499_cluster_neff_and_rao_blackwell"]["rao_blackwell_mse_reduction_pct"],
+            "biber_authenticity_gap": p137["bk500_biber_stylometry_and_phylo_clades"]["authenticity_separation_gap"],
+            "conformal_pid_coverage": p137["bk501_conformal_pid"]["realized_post_burnin_coverage"],
+            "split_lrt_log_u": p137["bk502_wasserman_ramdas_split_lrt"]["log_u_stat"],
+            "delphi_oos_brier": p137["bk503_cmu_delphi_practice_nowcaster"]["delphi_tissue_rest_revision_oos_brier"],
+            "all_18_hand_in_hand_laws_passed": p139["bk511_hand_in_hand_18x8_jacobian"]["all_18_coupled_directional_laws_passed"],
+            "credal_pillars_k": p139["bk512_513_23pillar_causal_oos"]["pillars_count"],
+            "pillar23_oos_brier": p139["bk512_513_23pillar_causal_oos"]["pillar23_oos_brier_2913"],
         }
 
     def evaluate_v57_universal_solutions_and_14x8_hand_in_hand(self) -> Dict[str, Any]:

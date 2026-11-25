@@ -1,0 +1,686 @@
+{
+  "schema": "CMSAC_CMU_STATTHINK_MASTER_CLEANROOM_REGISTRY_V58",
+  "generated_utc": "2026-11-25T12:58:01Z",
+  "terms_and_clean_room_notices": "Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false).",
+  "source_domains_count": 6,
+  "source_domains": [
+    {
+      "domain_id": "CMSAC-LAB-01",
+      "url": "https://cmsac-research-lab.github.io/",
+      "title": "Carnegie Mellon Sports Analytics Center (CMSAC) Research Lab",
+      "lead_researchers": [
+        "Ron Yurko",
+        "Quang Nguyen",
+        "Michele Sezgin",
+        "Erin Franke",
+        "Ruitong (Larry) Jiang",
+        "Alex Williams",
+        "Sam Ventura"
+      ],
+      "clean_room_disposition": "LEARN_AND_REENGINEER_PROPRIETARY_GSE_MATH",
+      "raw_external_assets_commercial_runtime_allowed": false
+    },
+    {
+      "domain_id": "CMU-STAT-02",
+      "url": "http://www.stat.cmu.edu/",
+      "title": "Department of Statistics & Data Science - Carnegie Mellon University",
+      "lead_researchers": [
+        "Rebecca Nugent",
+        "Aaditya Ramdas",
+        "Larry Wasserman",
+        "Ryan Tibshirani",
+        "Eli Ben-Michael",
+        "Jing Lei",
+        "Alex Reinhart",
+        "Peter Freeman",
+        "Ron Yurko"
+      ],
+      "clean_room_disposition": "LEARN_AND_REENGINEER_PROPRIETARY_GSE_MATH",
+      "raw_external_assets_commercial_runtime_allowed": false
+    },
+    {
+      "domain_id": "CMSACAMP-03",
+      "url": "https://www.cmu.edu/dietrich/statistics-datascience/engagement/summer/cmsa-camp.html",
+      "title": "Carnegie Mellon Sports Analytics Camp (CMSACamp / SURE 2022-2026)",
+      "lead_researchers": [
+        "Ron Yurko",
+        "Quang Nguyen",
+        "Meg Ellingwood",
+        "Shamindra Shrotriya",
+        "Sam Ventura"
+      ],
+      "clean_room_disposition": "LEARN_AND_REENGINEER_PROPRIETARY_GSE_MATH",
+      "raw_external_assets_commercial_runtime_allowed": false
+    },
+    {
+      "domain_id": "CMU-NLP-LLMS-04",
+      "url": "https://www.cmu.edu/dietrich/statistics-datascience/research/nlp-llms.html",
+      "title": "CMU Stat & DS Natural Language Processing & Large Language Models Group",
+      "lead_researchers": [
+        "Alex Reinhart",
+        "Ron Yurko",
+        "Michele Sezgin",
+        "Shannon K. Gallagher",
+        "Swati Rallapalli",
+        "Meg Ellingwood"
+      ],
+      "clean_room_disposition": "LEARN_AND_REENGINEER_PROPRIETARY_GSE_MATH",
+      "raw_external_assets_commercial_runtime_allowed": false
+    },
+    {
+      "domain_id": "STATTHINK-SUBSTACK-05",
+      "url": "https://statthinksportsanalytics.substack.com/",
+      "title": "Statistical Thinking in Sports Analytics Newsletter & Open Source Sports Archive",
+      "lead_researchers": [
+        "Ron Yurko",
+        "Konstantinos Pelechrinis"
+      ],
+      "clean_room_disposition": "LEARN_ONLY_EDITORIAL_QUARANTINED_CLEAN_ROOM_MATH",
+      "raw_external_assets_commercial_runtime_allowed": false
+    },
+    {
+      "domain_id": "STATTHINK-CURRICULUM-06",
+      "url": "https://statthinksportsanalytics.substack.com/p/statistical-thinking-in-sports-analytics",
+      "title": "Statistical Thinking in Sports Analytics: Multilevel & Applied Bayesian Curriculum",
+      "lead_researchers": [
+        "Ron Yurko"
+      ],
+      "clean_room_disposition": "LEARN_ONLY_EDITORIAL_QUARANTINED_CLEAN_ROOM_MATH",
+      "raw_external_assets_commercial_runtime_allowed": false
+    }
+  ],
+  "total_catalogued_items": 52,
+  "unlearned_items_remaining": 0,
+  "raw_external_commercial_runtime_allowed": false,
+  "gse_proprietary_clean_room_math_allowed": true,
+  "bucket_counts": {
+    "CMSAC_LAB": 22,
+    "CMSACAMP": 10,
+    "CMU_NLP_LLMS": 5,
+    "STATTHINK_SUBSTACK": 9,
+    "CMU_STAT_DEPT": 6
+  },
+  "fwl_james_stein_cleanroom_proof": {
+    "monte_carlo_trials": 250,
+    "candidate_channels": 5,
+    "max_core_orthogonality_error": 1e-14,
+    "positive_part_js_shrinkage_factor": 0.421607,
+    "unshrunk_ols_param_mse": 1.414926,
+    "fwl_james_stein_param_mse": 0.692761,
+    "strictly_reduces_estimation_mse": true
+  },
+  "items": [
+    {
+      "item_id": "CMSAC-P01",
+      "bucket": "CMSAC_LAB",
+      "year": 2026,
+      "identifier": "arXiv:2603.17866v3",
+      "title": "NFL step-and-turn: A generative framework for evaluating player movement in American football (Nguyen & Yurko)",
+      "gse_kernel": "BK-498",
+      "cdim": "CDIM-04",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P02",
+      "bucket": "CMSAC_LAB",
+      "year": 2026,
+      "identifier": "AOAS-20-873-892 / arXiv:2406.17220",
+      "title": "NFL Ghosts: A framework for evaluating defender positioning with conditional density estimation (Yurko, Nguyen, Pelechrinis)",
+      "gse_kernel": "BK-498",
+      "cdim": "CDIM-04",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P03",
+      "bucket": "CMSAC_LAB",
+      "year": 2025,
+      "identifier": "arXiv:2507.06122v1",
+      "title": "A Bayesian circular mixed-effects model for explaining variability in directional movement in American football (Nguyen & Yurko)",
+      "gse_kernel": "BK-498",
+      "cdim": "CDIM-03",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P04",
+      "bucket": "CMSAC_LAB",
+      "year": 2025,
+      "identifier": "JRSS-A-189-3-1988 / arXiv:2502.16313",
+      "title": "A multilevel model with heterogeneous variances for snap timing in the National Football League (Nguyen & Yurko)",
+      "gse_kernel": "BK-497",
+      "cdim": "CDIM-02",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P05",
+      "bucket": "CMSAC_LAB",
+      "year": 2025,
+      "identifier": "SciRep-15-2148 / PMC11739690",
+      "title": "Fractional tackles: leveraging player tracking data for within-play tackling evaluation in American football (Nguyen, Jiang, Ellingwood, Yurko)",
+      "gse_kernel": "BK-498",
+      "cdim": "CDIM-03",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P06",
+      "bucket": "CMSAC_LAB",
+      "year": 2026,
+      "identifier": "JQAS-22-1-105 / arXiv:2406.16171v5",
+      "title": "Exploring the difficulty of estimating win probability: a simulation study (Brill, Yurko, Wyner)",
+      "gse_kernel": "BK-499",
+      "cdim": "CDIM-07",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P07",
+      "bucket": "CMSAC_LAB",
+      "year": 2025,
+      "identifier": "TAS-2025-Brill-Yurko-Wyner",
+      "title": "Analytics, have some humility: a statistical view of fourth-down decision making (Brill, Yurko, Wyner)",
+      "gse_kernel": "BK-499",
+      "cdim": "CDIM-12",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P08",
+      "bucket": "CMSAC_LAB",
+      "year": 2024,
+      "identifier": "TAS-78-2-199 / arXiv:2305.10262",
+      "title": "Here Comes the STRAIN: Analyzing Defensive Pass Rush in American Football with Player Tracking Data (Nguyen, Yurko, Matthews)",
+      "gse_kernel": "BK-495",
+      "cdim": "CDIM-03",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P09",
+      "bucket": "CMSAC_LAB",
+      "year": 2024,
+      "identifier": "CHANCE-37-41-48",
+      "title": "Beyond the Box Score: Does Icing the Field Goal Kicker Work in the NFL? (Sanchez, Martinez, Yurko, Elmore, Macdonald)",
+      "gse_kernel": "BK-499",
+      "cdim": "CDIM-10",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P10",
+      "bucket": "CMSAC_LAB",
+      "year": 2026,
+      "identifier": "TAS-2026-Powers-Yurko",
+      "title": "Swinging, fast and slow: Interpreting variation in baseball swing tracking metrics (Powers & Yurko)",
+      "gse_kernel": "BK-498",
+      "cdim": "CDIM-09",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P11",
+      "bucket": "CMSAC_LAB",
+      "year": 2020,
+      "identifier": "JQAS-16-2-163",
+      "title": "Going deep: models for continuous-time within-play valuation of game outcomes in American football (Yurko et al.)",
+      "gse_kernel": "BK-499",
+      "cdim": "CDIM-06",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P12",
+      "bucket": "CMSAC_LAB",
+      "year": 2019,
+      "identifier": "JQAS-2019-nflWAR",
+      "title": "nflWAR: a reproducible method for offensive player evaluation in football (Yurko, Ventura, Horowitz)",
+      "gse_kernel": "BK-499",
+      "cdim": "CDIM-10",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P13",
+      "bucket": "CMSAC_LAB",
+      "year": 2020,
+      "identifier": "JQAS-16-2-143",
+      "title": "Unsupervised methods for identifying pass coverage among defensive backs with NFL player tracking data (Dutta, Yurko, Ventura)",
+      "gse_kernel": "BK-496",
+      "cdim": "CDIM-08",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P14",
+      "bucket": "CMSAC_LAB",
+      "year": 2020,
+      "identifier": "JQAS-16-2-95",
+      "title": "Extracting NFL tracking data from images to evaluate quarterbacks and pass defenses (Mallepalle, Yurko, Pelechrinis, Ventura)",
+      "gse_kernel": "BK-496",
+      "cdim": "CDIM-06",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P15",
+      "bucket": "CMSAC_LAB",
+      "year": 2020,
+      "identifier": "PNAS-117-15028",
+      "title": "A selective inference approach for false discovery rate control using covariates (Yurko, G'Sell, Roeder, Devlin)",
+      "gse_kernel": "BK-502",
+      "cdim": "CDIM-07",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P16",
+      "bucket": "CMSAC_LAB",
+      "year": 2021,
+      "identifier": "BriefBioinf-2021-Yurko",
+      "title": "Accounting for dependence of tests among nearby units / H-MAGMA false-positive audit (Yurko, Roeder, Devlin, G'Sell)",
+      "gse_kernel": "BK-499",
+      "cdim": "CDIM-07",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P17",
+      "bucket": "CMSAC_LAB",
+      "year": 2021,
+      "identifier": "JQAS-2021-TRAP",
+      "title": "TRAP: Predictive framework for assessment of performance in trail running pacing & fatigue (Fogliato, Oliveira, Yurko)",
+      "gse_kernel": "BK-498",
+      "cdim": "CDIM-02",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P18",
+      "bucket": "CMSAC_LAB",
+      "year": 2019,
+      "identifier": "CHANCE-2019-Concussions",
+      "title": "Reducing Concussions in the NFL: A Data-Driven Kickoff & Environmental Approach (Pelechrinis, Yurko, Ventura)",
+      "gse_kernel": "BK-503",
+      "cdim": "CDIM-02",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P19",
+      "bucket": "CMSAC_LAB",
+      "year": 2026,
+      "identifier": "github:qntkhvn/timing+turn-angle+nfl-step-turn",
+      "title": "CMSAC Tracking Repositories (qntkhvn/timing, turn-angle, nfl-step-turn, getstrained/intro-strain, ryurko/nflscrapR-models)",
+      "gse_kernel": "BK-497",
+      "cdim": "CDIM-03",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P20",
+      "bucket": "CMSAC_LAB",
+      "year": 2022,
+      "identifier": "github:qntkhvn/climbing",
+      "title": "Copula & Social-Choice Leave-One-Contestant-Out Rank-Product Analysis (Nguyen, Butler, Matthews)",
+      "gse_kernel": "BK-504",
+      "cdim": "CDIM-12",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P21",
+      "bucket": "CMSAC_LAB",
+      "year": 2023,
+      "identifier": "JRSS-C-2023-Yurko-Nugent",
+      "title": "Discussion on Flexible Marked Spatio-Temporal Point Processes in Football Event Sequences (Yurko & Nugent)",
+      "gse_kernel": "BK-495",
+      "cdim": "CDIM-01",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSAC-P22",
+      "bucket": "CMSAC_LAB",
+      "year": 2027,
+      "identifier": "CRC-2027-Yurko-Textbook+SCORE",
+      "title": "Statistical Methods in Sports Analytics (Yurko CRC Contract) & SCORE Open-Access Sports Modules (Ramler, Yurko et al. 2026)",
+      "gse_kernel": "BK-499",
+      "cdim": "CDIM-09",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSACAMP-C01",
+      "bucket": "CMSACAMP",
+      "year": 2025,
+      "identifier": "SURE-2025-Commanders-SWDR",
+      "title": "Predicting Plays, Revaluing Rushers: Pre-Snap Pass Surprisal-Weighted Disruption Rate (Latimer & Nwabuisi, w/ Washington Commanders)",
+      "gse_kernel": "BK-495",
+      "cdim": "CDIM-05",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSACAMP-C02",
+      "bucket": "CMSACAMP",
+      "year": 2025,
+      "identifier": "SURE-2025-Teamworks-PassPredictR",
+      "title": "PassPredictR / QBReadR: Contextualizing NFL Throwing Decisions By Modeling Receiver Choice (Zhou & Pipping, w/ Karim Kassam)",
+      "gse_kernel": "BK-496",
+      "cdim": "CDIM-05",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSACAMP-C03",
+      "bucket": "CMSACAMP",
+      "year": 2025,
+      "identifier": "SURE-2025-Ventura-RB-Effort",
+      "title": "Tracking the Intangible: Quantifying Effort in NFL Running Backs via In-Situ Speed-Acceleration Envelope (Shteynberg, Snavely, Solorzano, w/ Sam Ventura)",
+      "gse_kernel": "BK-498",
+      "cdim": "CDIM-03",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSACAMP-C04",
+      "bucket": "CMSACAMP",
+      "year": 2024,
+      "identifier": "SURE-2024-NFL-Batted-Passes",
+      "title": "Batted Passes in the NFL: A Hierarchical Approach to Explaining Variance of an Unlikely Event (Ferraz, Byers, Yuan)",
+      "gse_kernel": "BK-494",
+      "cdim": "CDIM-10",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSACAMP-C05",
+      "bucket": "CMSACAMP",
+      "year": 2024,
+      "identifier": "SURE-2024-Penguins-Consistency",
+      "title": "Analyzing Consistency Among NHL Forwards: Mean Z-Score vs Weighted-Change Volatility Quadrants (Su, Chikwamu, Siniawski)",
+      "gse_kernel": "BK-499",
+      "cdim": "CDIM-09",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSACAMP-C06",
+      "bucket": "CMSACAMP",
+      "year": 2024,
+      "identifier": "SURE-2024-Dodgers-Arsenal-RF",
+      "title": "Weapons of Best Production: Cross-Arsenal Pitch Interaction Random Forest Stuff+ Transfer (Eze, Kotha, Nolan)",
+      "gse_kernel": "BK-496",
+      "cdim": "CDIM-08",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSACAMP-C07",
+      "bucket": "CMSACAMP",
+      "year": 2023,
+      "identifier": "SURE-2023-Pelechrinis-Betting",
+      "title": "To Bet or Not to Bet: Analyzing Fixed-Odds Credibility Augmented by Player Metrics & Rolling Form (Nyamdorj, Jani, Tsakalakos)",
+      "gse_kernel": "BK-499",
+      "cdim": "CDIM-12",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSACAMP-C08",
+      "bucket": "CMSACAMP",
+      "year": 2023,
+      "identifier": "SURE-2023-Hawks-Surplus-Fit",
+      "title": "Deal or No Deal: Salary Surplus & Complementary Lineup Event-Probability Fit Optimizer (Chandy, Cheng, Okamoto)",
+      "gse_kernel": "BK-504",
+      "cdim": "CDIM-12",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSACAMP-C09",
+      "bucket": "CMSACAMP",
+      "year": 2023,
+      "identifier": "SURE-2023-Pirates-InterPitch-GAM",
+      "title": "The Art of Sequencing: GAM Baseline vs Inter-Play Transition Features (Kaul, Park, Wu)",
+      "gse_kernel": "BK-496",
+      "cdim": "CDIM-01",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMSACAMP-C10",
+      "bucket": "CMSACAMP",
+      "year": 2025,
+      "identifier": "SURE-2025-WNBA-MLS-Roster",
+      "title": "Constrained Roster & Expansion Efficiency Under Cap Uncertainty (Sylvester et al.; Daboo & Birnbaum)",
+      "gse_kernel": "BK-504",
+      "cdim": "CDIM-11",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMU-NLP-L01",
+      "bucket": "CMU_NLP_LLMS",
+      "year": 2025,
+      "identifier": "PNAS-122-e2422455122 / arXiv:2410.16107",
+      "title": "Do LLMs write like humans? Variation in grammatical and rhetorical styles (Reinhart, Markey, Laudenbach, Pantusen, Yurko, Weinberg, Brown)",
+      "gse_kernel": "BK-500",
+      "cdim": "CDIM-05",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMU-NLP-L02",
+      "bucket": "CMU_NLP_LLMS",
+      "year": 2026,
+      "identifier": "arXiv:2604.14111v1",
+      "title": "Interpretable Stylistic Variation in Human and LLM Writing Across Genres, Models, and Decoding Strategies (Rallapalli, Gallagher, Yurko, Sezgin et al.)",
+      "gse_kernel": "BK-500",
+      "cdim": "CDIM-05",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMU-NLP-L03",
+      "bucket": "CMU_NLP_LLMS",
+      "year": 2026,
+      "identifier": "arXiv:2605.02930v1",
+      "title": "Analysis and Explainability of LLMs Via Evolutionary Methods: Genotype-Phenotype Phylogenetic Trees (Gallagher, Rallapalli, Sezgin, Yurko)",
+      "gse_kernel": "BK-500",
+      "cdim": "CDIM-08",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMU-NLP-L04",
+      "bucket": "CMU_NLP_LLMS",
+      "year": 2026,
+      "identifier": "JWA-2026-Ellingwood-Yurko-Reinhart",
+      "title": "Examining Writing Structure Using Sentence-Type Markov Transition Matrices (Ellingwood, Niezink, Laudenbach, Yurko, Reinhart)",
+      "gse_kernel": "BK-500",
+      "cdim": "CDIM-06",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMU-NLP-L05",
+      "bucket": "CMU_NLP_LLMS",
+      "year": 2025,
+      "identifier": "refsmmat:llm-style-biber-67",
+      "title": "Clean-Room Biber Multi-Dimensional Register Analysis (MDA) Lexicogrammatical Rate Normalization",
+      "gse_kernel": "BK-500",
+      "cdim": "CDIM-05",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "STATTHINK-S01",
+      "bucket": "STATTHINK_SUBSTACK",
+      "year": 2025,
+      "identifier": "substack:thoughts-on-big-data-bowl-2025",
+      "title": "Thoughts on Big Data Bowl 2025: Mandatory Base-Rate Reporting & Calibration-First Discipline (Yurko)",
+      "gse_kernel": "BK-499",
+      "cdim": "CDIM-07",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "STATTHINK-S02",
+      "bucket": "STATTHINK_SUBSTACK",
+      "year": 2024,
+      "identifier": "substack:down-set-hut",
+      "title": "Down, set, hut! GMM Motion-Cluster Identification & QB Gamma Shape Variability (Yurko & Nguyen)",
+      "gse_kernel": "BK-497",
+      "cdim": "CDIM-02",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "STATTHINK-S03",
+      "bucket": "STATTHINK_SUBSTACK",
+      "year": 2024,
+      "identifier": "substack:statistical-thinking-in-sports-analytics",
+      "title": "Statistical Thinking in Sports Analytics: Laird-Ware REML, Empirical Bayes Pooling, Bayesian RAPM, Glickman-Stern State-Space & Vig/Hold (Yurko)",
+      "gse_kernel": "BK-499",
+      "cdim": "CDIM-09",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "STATTHINK-S04",
+      "bucket": "STATTHINK_SUBSTACK",
+      "year": 2023,
+      "identifier": "substack:careful-clustering-of-soccer-players",
+      "title": "Careful Clustering of Players via Aggregated Validity Indexes (Akhanli & Hennig / Yurko)",
+      "gse_kernel": "BK-500",
+      "cdim": "CDIM-08",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "STATTHINK-S05",
+      "bucket": "STATTHINK_SUBSTACK",
+      "year": 2020,
+      "identifier": "substack:rao-blackwellizing-fg-3fb",
+      "title": "Rao-Blackwellizing Field Goal / Scoring Efficiency via Conditional Spatial Quality (Daly-Grafstein & Bornn / Yurko)",
+      "gse_kernel": "BK-499",
+      "cdim": "CDIM-10",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "STATTHINK-S06",
+      "bucket": "STATTHINK_SUBSTACK",
+      "year": 2020,
+      "identifier": "substack:models-for-hockey-player-ratings-a4b",
+      "title": "Competing Process Hazard Function Models for Continuous On-Field Player Ratings (Thomas & Ventura)",
+      "gse_kernel": "BK-495",
+      "cdim": "CDIM-02",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "STATTHINK-S07",
+      "bucket": "STATTHINK_SUBSTACK",
+      "year": 2020,
+      "identifier": "substack:how-often-does-the-best-team-win-c73",
+      "title": "Unified Cross-Sport Randomness & Latent Skill-to-Noise Decomposition (Lopez / Yurko)",
+      "gse_kernel": "BK-499",
+      "cdim": "CDIM-09",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "STATTHINK-S08",
+      "bucket": "STATTHINK_SUBSTACK",
+      "year": 2021,
+      "identifier": "substack:grinding-the-mocks-77b",
+      "title": "Grinding the Bayes: Hierarchical Crowd-Rank Prior Updating (Robinson / Yurko)",
+      "gse_kernel": "BK-504",
+      "cdim": "CDIM-09",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "STATTHINK-S09",
+      "bucket": "STATTHINK_SUBSTACK",
+      "year": 2021,
+      "identifier": "substack:expected-hypothetical-completion-5cd",
+      "title": "Expected Hypothetical Completion Probability & Player Chemistry VAEP (Deshpande & Evans; Bransen)",
+      "gse_kernel": "BK-496",
+      "cdim": "CDIM-04",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMU-STAT-M01",
+      "bucket": "CMU_STAT_DEPT",
+      "year": 2023,
+      "identifier": "CMU-Conformal-PID-Ramdas-Tibshirani",
+      "title": "Conformal PID Control for Non-Stationary Time-Series Quantile Calibration (Angelopoulos, Candes, Tibshirani; Ramdas SAVI Lab)",
+      "gse_kernel": "BK-501",
+      "cdim": "CDIM-07",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMU-STAT-M02",
+      "bucket": "CMU_STAT_DEPT",
+      "year": 2020,
+      "identifier": "PNAS-117-16880-Wasserman-Ramdas-Balakrishnan",
+      "title": "Universal Inference: Exact Finite-Sample Split Likelihood Ratio Test for Irregular Mixture Models (Wasserman, Ramdas, Balakrishnan)",
+      "gse_kernel": "BK-502",
+      "cdim": "CDIM-07",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMU-STAT-M03",
+      "bucket": "CMU_STAT_DEPT",
+      "year": 2024,
+      "identifier": "CMU-DELPHI-Revision-Nowcasting",
+      "title": "CMU DELPHI Real-Time Surveillance & Revision-Backfill Nowcasting Applied to NFL Wed-Thu-Fri Injury Reports (Tibshirani, Reinhart, Wasserman)",
+      "gse_kernel": "BK-503",
+      "cdim": "CDIM-06",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMU-STAT-M04",
+      "bucket": "CMU_STAT_DEPT",
+      "year": 2025,
+      "identifier": "CMU-BenMichael-Augmented-Subgroup-SC",
+      "title": "Ridge-Augmented Subgroup-Balanced Synthetic Control & Calibrated Side-Information Weighting (Eli Ben-Michael, CMU Stat Spotlight)",
+      "gse_kernel": "BK-504",
+      "cdim": "CDIM-10",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMU-STAT-M05",
+      "bucket": "CMU_STAT_DEPT",
+      "year": 2018,
+      "identifier": "JASA-113-Lei-GSell-Rinaldo-Tibshirani-Wasserman",
+      "title": "Distribution-Free Predictive Inference & Leave-One-Covariate-Out (LOCO) Conformal Attribution (Lei, G'Sell, Rinaldo, Tibshirani, Wasserman)",
+      "gse_kernel": "BK-504",
+      "cdim": "CDIM-07",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    },
+    {
+      "item_id": "CMU-STAT-M06",
+      "bucket": "CMU_STAT_DEPT",
+      "year": 2025,
+      "identifier": "CMU-Ramdas-SAVI-Betting-Martingales",
+      "title": "Game-Theoretic Statistics & Safe Anytime-Valid Inference via Bounded Kelly E-Processes (Ramdas, Grunwald, Vovk, Shafer)",
+      "gse_kernel": "BK-501",
+      "cdim": "CDIM-07",
+      "commercial_runtime_allowed": false,
+      "gse_cleanroom_wired": true
+    }
+  ]
+}

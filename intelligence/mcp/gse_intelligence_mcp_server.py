@@ -1159,6 +1159,46 @@ class GSEIntelligenceMCPServer:
                 "description": "Query Sovereign V57 Master Scoreboard (492 kernels BK-01..BK-492, 10,366 equations, 22-Pillar OOS Brier 0.222985, and V57 coupled 16-game Week 12 5-Surface pack with BCCR/LFDR, BK-489..BK-492).",
                 "inputSchema": {"type": "object", "properties": {}},
             },
+            {
+                "name": "audit_v58_cmsac_cmu_statthink_52item_atlas",
+                "description": "Audit Phase 136 52-Item CMSAC Lab, CMU Stat & DS, CMSACamp, NLP-LLMs & StatThink Clean-Room Atlas (0 unlearned items, 250-trial FWL + Positive-Part James-Stein expected-risk proof, verbatim OpenAlex/arXiv/CC-BY-NC-4.0 quarantine notices, BK-493).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "evaluate_v58_swdr_raoblackwell_biber_pid_slrt",
+                "description": "Evaluate Phase 137 11 Real-NFL Empirical Kernels: Hierarchical Batted-Pass (+17.04% RMSE), Commanders SWDR Surprisal Pass-Rush, PassPredictR Progression Entropy, JRSS-A Snap-Timing, Circular von Mises/RB Effort/Fractional Tackles, 134.14x WP Cluster DEFF & Rao-Blackwell RZ (+12.22% MSE), Biber Stylometry, Conformal PID (90.48%), Split-LRT (+37.71), DELPHI Practice Nowcaster (0.2098 Brier), and LOCO HFA (BK-494..BK-504).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "verify_v58_18x8_hand_in_hand_coupled_jacobian",
+                "description": "Inspect Phase 139 18x8 Hand-in-Hand Perturbation & Simplex Conservation Jacobian across all 8 coupled surfaces (18/18 directional laws passed, 0.0 target & drive simplex conservation error, BK-511).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "query_v58_23pillar_master_scoreboard_and_week12_coupled",
+                "description": "Query Sovereign V58 Master Scoreboard (516 kernels BK-01..BK-516, 10,390 equations, 23-Pillar OOS Brier 0.221832 beating V57 by -0.001153, and V58 CMSAC-coupled 16-game Week 12 5-Surface pack, BK-512..BK-516).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "evaluate_v59_dpi_trade_fatigue_kickoff_mechanisms",
+                "description": "Evaluate Phase 141 Out-of-the-Box NFL Mechanisms: Split-EPA Pre-Registered Kill-Line Survival (-186.4 bps OOS Brier), Spot-Foul DPI Yardage Cannibalization Paradox, Mid-Season Trade Playbook Acclimation, Asymmetric Contact-Load Fatigue, 2026 Dynamic Kickoff Wind, and W12-W18 Rookie Pivot (BK-517..BK-522).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "evaluate_v59_pickem_multinomial_dp_and_multisport",
+                "description": "Evaluate Phase 142 Engine A Exact Pick'em (Win, Push, DNP-Reboot) Multinomial Flex DP, Shin (1993) Heavy-Juice Devigger, 40-Step Bisection NegBin Push Mass, Pair Cannibalization Firewall, NBA Blowout Truncation, NHL Score-Effects/Empty-Net, and CFB NCAA Sack-Deducted QB Rushing (BK-523..BK-528).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "verify_v59_22x8_hand_in_hand_jacobian_and_stage0_w12",
+                "description": "Inspect Phase 144 Week 12 Sheaf-Reconciled Stage-0 Roster Truth (32 teams, 0 QB1/excluded overlap) and 22x8 Hand-in-Hand Coupled Jacobian (22/22 directional laws incl. DPI non-monotone triad, 0.0 simplex error, BK-535 & BK-537).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "query_v59_24pillar_master_scoreboard_and_lancedb_sync",
+                "description": "Query Sovereign V59 Master Scoreboard (540 kernels BK-01..BK-540, 10,414 equations, 122 Mem0 rules, 24-Pillar OOS Brier 0.221767 beating V58 Pillar #23, LanceDB V1-V59 sync, and Week 12 Thanksgiving 16-game 5-Surface pack, BK-536 & BK-538..BK-540).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
         ]
 
     @staticmethod
@@ -1167,25 +1207,25 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 492 verified kernels (BK-01..BK-492), 100% clean-room CDIM domain-transfer ledger (0 unlearned items), 110 Mem0 lessons, 10,366 equations (0 None), and 110/110 OOS proofs.",
+                "description": "Live inventory of 540 verified kernels (BK-01..BK-540), 122 Mem0 lessons, 10,414 equations (0 None), LanceDB V1-V59 lakehouse, and 122/122 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper/sweep/alphaXiv/BDB-2019..2027/Wave-AA..AH/GH39/553-Repo/Foundry/nflverse-20/bayesRatings/260-metric/V48..V57 mathematical kernels (BK-01..BK-492).",
+                "description": "All verified book/paper/sweep/alphaXiv/BDB-2019..2027/Wave-AA..AH/GH39/553-Repo/Foundry/nflverse-20/bayesRatings/260-metric/CMSAC-CMU-StatThink/OutOfBox-MultiSport/V48..V59 mathematical kernels (BK-01..BK-540).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://memory/episodic",
                 "name": "Mem0 Episodic Betting Memory",
-                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-110).",
+                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-122).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest V57 22-Pillar Universal Clean-Room & 14x8 Coupled Jacobian Scoreboard (BK-469..BK-492), V56 Zero-Gap & W11 MNF Settlement, V55 20-Pillar BDB 2019-2027, V54 Wave AH, V53 19-Pillar Sweep, V52, V51, and V50 results.",
+                "description": "Latest V59 24-Pillar Out-of-the-Box & Multi-Sport 22x8 Coupled Jacobian Scoreboard (BK-517..BK-540), V58 23-Pillar CMSAC/CMU/StatThink, V57 22-Pillar Universal Solutions, V56 Zero-Gap, and V55 20-Pillar BDB 2019-2027 results.",
                 "mimeType": "application/json",
             },
         ]
@@ -2649,6 +2689,79 @@ class GSEIntelligenceMCPServer:
                 "week12_v57_bccr_lfdr": json.loads(w12_57.read_text(encoding="utf-8")).get("v57_bccr_lfdr_summary") if w12_57.exists() else None,
                 "v57_master_scoreboard": json.loads(p135.read_text(encoding="utf-8")) if p135.exists() else None,
             }
+        elif name == "audit_v58_cmsac_cmu_statthink_52item_atlas":
+            p136 = REPO_ROOT / "data" / "engine" / "phase136_cmsac_cmu_statthink_intake_ledger_v58.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V58",
+                "phase136_cmsac_cmu_atlas": json.loads(p136.read_text(encoding="utf-8")),
+            }
+        elif name == "evaluate_v58_swdr_raoblackwell_biber_pid_slrt":
+            p137 = REPO_ROOT / "data" / "engine" / "phase137_v58_cmsac_cmu_empirical_verdicts_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V58",
+                "phase137_empirical_verdicts": json.loads(p137.read_text(encoding="utf-8")),
+            }
+        elif name == "verify_v58_18x8_hand_in_hand_coupled_jacobian":
+            p139 = REPO_ROOT / "data" / "engine" / "phase139_v58_18x8_hand_in_hand_jacobian_and_23pillar_oos_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V58",
+                "hand_in_hand_jacobian": json.loads(p139.read_text(encoding="utf-8"))["bk511_hand_in_hand_18x8_jacobian"],
+            }
+        elif name == "query_v58_23pillar_master_scoreboard_and_week12_coupled":
+            p139 = REPO_ROOT / "data" / "engine" / "phase139_v58_18x8_hand_in_hand_jacobian_and_23pillar_oos_2026_11_25.json"
+            p140 = REPO_ROOT / "data" / "engine" / "phase140_v58_master_scoreboard_2026_11_25.json"
+            w12_58 = REPO_ROOT / "data" / "engine" / "week12_2026_v58_cmsac_coupled_16games_5surface_master_pack.json"
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V58",
+                "verified_kernels_count": len(reg.get("kernels", [])),
+                "oos_23pillar_w11": json.loads(p139.read_text(encoding="utf-8"))["bk512_513_23pillar_causal_oos"] if p139.exists() else None,
+                "week12_v58_summary": json.loads(p139.read_text(encoding="utf-8"))["bk514_week12_v58_coupled_5surface"] if p139.exists() else None,
+                "week12_games_count": len(json.loads(w12_58.read_text(encoding="utf-8")).get("games", [])) if w12_58.exists() else 0,
+                "v58_master_scoreboard": json.loads(p140.read_text(encoding="utf-8")) if p140.exists() else None,
+            }
+        elif name == "evaluate_v59_dpi_trade_fatigue_kickoff_mechanisms":
+            p141 = REPO_ROOT / "data" / "engine" / "phase141_v59_out_of_box_empirical_verdicts_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V59",
+                "phase141_out_of_box_verdicts": json.loads(p141.read_text(encoding="utf-8")),
+            }
+        elif name == "evaluate_v59_pickem_multinomial_dp_and_multisport":
+            p142 = REPO_ROOT / "data" / "engine" / "phase142_v59_multisport_pickem_dp_verdicts_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V59",
+                "phase142_multisport_pickem_dp": json.loads(p142.read_text(encoding="utf-8")),
+            }
+        elif name == "verify_v59_22x8_hand_in_hand_jacobian_and_stage0_w12":
+            p144 = REPO_ROOT / "data" / "engine" / "phase144_v59_stage0_lancedb_22x8_jacobian_24pillar_2026_11_25.json"
+            d144 = json.loads(p144.read_text(encoding="utf-8"))
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V59",
+                "stage0_w12_sheaf_truth": d144["bk535_week12_stage0_sheaf_truth"],
+                "hand_in_hand_22x8_jacobian": d144["bk537_hand_in_hand_22x8_jacobian"],
+            }
+        elif name == "query_v59_24pillar_master_scoreboard_and_lancedb_sync":
+            p144 = REPO_ROOT / "data" / "engine" / "phase144_v59_stage0_lancedb_22x8_jacobian_24pillar_2026_11_25.json"
+            p145 = REPO_ROOT / "data" / "engine" / "phase145_v59_master_scoreboard_2026_11_25.json"
+            w12_59 = REPO_ROOT / "data" / "engine" / "week12_2026_v59_thanksgiving_16games_5surface_master_pack.json"
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            d144 = json.loads(p144.read_text(encoding="utf-8")) if p144.exists() else {}
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V59",
+                "verified_kernels_count": len(reg.get("kernels", [])),
+                "lancedb_v59_sync": d144.get("bk536_lancedb_v59_sync"),
+                "oos_24pillar_w11": d144.get("bk538_24pillar_causal_oos_and_week12"),
+                "week12_games_count": len(json.loads(w12_59.read_text(encoding="utf-8")).get("surface_1_games_16", [])) if w12_59.exists() else 0,
+                "v59_master_scoreboard": json.loads(p145.read_text(encoding="utf-8")) if p145.exists() else None,
+            }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -2689,6 +2802,8 @@ class GSEIntelligenceMCPServer:
                 "v55_20pillar_bdb_2019_2027_proof_present": (REPO_ROOT / "data" / "engine" / "phase123_v55_master_scoreboard_2026_11_25.json").exists(),
                 "v56_21pillar_zero_gap_proof_present": (REPO_ROOT / "data" / "engine" / "phase130_v56_master_scoreboard_2026_11_25.json").exists(),
                 "v57_22pillar_universal_solutions_proof_present": (REPO_ROOT / "data" / "engine" / "phase135_v57_master_scoreboard_2026_11_25.json").exists(),
+                "v58_23pillar_cmsac_cmu_statthink_proof_present": (REPO_ROOT / "data" / "engine" / "phase140_v58_master_scoreboard_2026_11_25.json").exists(),
+                "v59_24pillar_out_of_box_multisport_proof_present": (REPO_ROOT / "data" / "engine" / "phase145_v59_master_scoreboard_2026_11_25.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -2717,7 +2832,11 @@ class GSEIntelligenceMCPServer:
             p123 = REPO_ROOT / "data" / "engine" / "phase123_v55_master_scoreboard_2026_11_25.json"
             p130 = REPO_ROOT / "data" / "engine" / "phase130_v56_master_scoreboard_2026_11_25.json"
             p135 = REPO_ROOT / "data" / "engine" / "phase135_v57_master_scoreboard_2026_11_25.json"
+            p140 = REPO_ROOT / "data" / "engine" / "phase140_v58_master_scoreboard_2026_11_25.json"
+            p145 = REPO_ROOT / "data" / "engine" / "phase145_v59_master_scoreboard_2026_11_25.json"
             payload = {
+                "v59_24pillar_out_of_box_multisport_scoreboard": json.loads(p145.read_text(encoding="utf-8")) if p145.exists() else None,
+                "v58_23pillar_cmsac_cmu_statthink_scoreboard": json.loads(p140.read_text(encoding="utf-8")) if p140.exists() else None,
                 "v57_22pillar_universal_solutions_scoreboard": json.loads(p135.read_text(encoding="utf-8")) if p135.exists() else None,
                 "v56_21pillar_zero_gap_scoreboard": json.loads(p130.read_text(encoding="utf-8")) if p130.exists() else None,
                 "v55_20pillar_bdb_2019_2027_scoreboard": json.loads(p123.read_text(encoding="utf-8")) if p123.exists() else None,

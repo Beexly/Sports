@@ -28,12 +28,12 @@ export interface SignalGapEntry {
 export const SIGNAL_GAP_MAP: readonly SignalGapEntry[] = [
   {
     key: "opp_adj_epa_team",
-    status: "IMPLEMENTED_NOT_WIRED",
-    module: "packages/prediction-engine/src/signals/opponent-adjusted-epa.ts",
-    test: "packages/prediction-engine/src/signals/__tests__/opponent-adjusted-epa.test.ts",
-    flag: null,
+    status: "WIRED_FLAGGED",
+    module: "packages/prediction-engine/src/signals/opponent-adjusted-epa-diff.ts",
+    test: "packages/prediction-engine/src/signals/__tests__/opponent-adjusted-epa-diff.test.ts",
+    flag: "OPP_ADJ_EPA_ENABLED (default false)",
     reason:
-      "computeOpponentAdjustedEpa is complete (iterative opponent netting + DAVE shrinkage + kill line) and awaits an explicit MODEL_VERSION bump for its Elo combining weight.",
+      "Matchup diff adapter over computeOpponentAdjustedEpa (opponent-adjusted-epa.ts). Survived BK-517 pre-registered kill lines (a) dropback r=+0.34954 vs rush r=+0.08075 and (b) 2026 OOS MAE/Brier improvement (-186.4 bps); default false so MODEL_VERSION stays frozen.",
     dataPath: "CLEAR",
   },
   {
@@ -78,12 +78,12 @@ export const SIGNAL_GAP_MAP: readonly SignalGapEntry[] = [
   },
   {
     key: "strength.opp_adj_epa (frontier catalog)",
-    status: "IMPLEMENTED_NOT_WIRED",
+    status: "WIRED_FLAGGED",
     module: "packages/prediction-engine/src/frontier-signal-catalog.ts",
     test: "packages/prediction-engine/src/__tests__/frontier-signal-catalog.test.ts",
-    flag: null,
+    flag: "OPP_ADJ_EPA_ENABLED (default false)",
     reason:
-      "FRONTIER_SIGNAL_CATALOG now lives directly on main (frontier-signal-catalog.ts) linking strength.opp_adj_epa and its four sibling frontier signals to verified on-disk modules.",
+      "FRONTIER_SIGNAL_CATALOG links strength.opp_adj_epa to opponent-adjusted-epa-diff.ts behind OPP_ADJ_EPA_ENABLED (default false) with all 5 core frontier signals flag-wired on main.",
     dataPath: "CLEAR",
   },
 ];

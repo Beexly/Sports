@@ -81,8 +81,12 @@ STAT_ALIAS_MAP: Dict[str, str] = {
     "three_pointers_made": "threes",
     "3_pt_made": "threes",
     "shots_on_goal": "sog",
+    "shots": "sog",
+    "sog": "sog",
     "saves": "saves",
     "goalie_saves": "saves",
+    "goals_against": "goals_allowed",
+    "goals_allowed": "goals_allowed",
 }
 
 SAME_TEAM_CORRELATIONS: Dict[Tuple[str, str], float] = {
@@ -155,20 +159,25 @@ def is_snapshot_fresh(updated_at_iso: Optional[str], now: datetime, max_age_minu
 
 
 def fetch_json(url: str, timeout: int = 12) -> Optional[Dict[str, Any]]:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-            "Accept": "application/json",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            if resp.status != 200:
-                return None
-            return json.loads(resp.read().decode("utf-8"))
-    except Exception:
-        return None
+    for attempt in range(3):
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                "Accept": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                if resp.status != 200:
+                    return None
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:
+            if getattr(exc, "code", None) == 429 and attempt < 2:
+                time.sleep(3.2 * (attempt + 1))
+                continue
+            return None
+    return None
 
 
 def parse_prizepicks_payload(payload: Dict[str, Any], sport: str) -> List[Dict[str, Any]]:
@@ -192,9 +201,16 @@ def parse_prizepicks_payload(payload: Dict[str, Any], sport: str) -> List[Dict[s
         if attrs.get("odds_type") not in (None, "standard"):
             # Skip goblin/demon alt-multiplier boosts unless standard 1:1 line comparison
             continue
+        if attrs.get("is_promo") is True or attrs.get("flash_sale_line_score") is not None:
+            continue
+        status_val = str(attrs.get("status") or "pre_game").lower()
+        if status_val not in ("pre_game", ""):
+            continue
         pid = str((((item.get("relationships") or {}).get("new_player") or {}).get("data") or {}).get("id") or "")
         pinfo = players.get(pid, {})
         pname = pinfo.get("name") or ""
+        if "+" in pname:
+            continue
         stat_raw = str(attrs.get("stat_type") or "")
         try:
             line = float(attrs.get("line_score"))
@@ -260,22 +276,31 @@ def parse_underdog_payload(payload: Dict[str, Any], sport: str) -> List[Dict[str
         if not pname or not stat_raw:
             continue
 
-        higher_dec = None
-        lower_dec = None
+        higher_mult = None
+        lower_mult = None
         for opt in line_obj.get("options") or []:
+            raw_mult = opt.get("payout_multiplier")
+            raw_dec = opt.get("decimal_price")
+            mult = None
             try:
-                dec = float(opt.get("decimal_price")) if opt.get("decimal_price") is not None else None
+                if raw_mult is not None:
+                    mult = float(raw_mult)
+                elif raw_dec is not None and float(raw_dec) <= 1.35:
+                    mult = float(raw_dec)
+                elif raw_dec is not None and 1.75 <= float(raw_dec) <= 2.08:
+                    mult = 1.0
             except (TypeError, ValueError):
-                dec = None
+                mult = None
             if opt.get("choice") == "higher":
-                higher_dec = dec
+                higher_mult = mult
             elif opt.get("choice") == "lower":
-                lower_dec = dec
+                lower_mult = mult
 
-        # Skip boosted alt multipliers (> 1.07x shift away from standard 1.0x)
-        if higher_dec is not None and lower_dec is not None:
-            if abs(higher_dec - 1.0) > 0.12 or abs(lower_dec - 1.0) > 0.12:
-                continue
+        # Skip boosted/scorcher alt multipliers (> 0.12x shift away from standard 1.0x)
+        if higher_mult is not None and abs(higher_mult - 1.0) > 0.12:
+            continue
+        if lower_mult is not None and abs(lower_mult - 1.0) > 0.12:
+            continue
 
         rows.append(
             {
@@ -291,8 +316,8 @@ def parse_underdog_payload(payload: Dict[str, Any], sport: str) -> List[Dict[str
                 "start_time": line_obj.get("expires_at") or "",
                 "updated_at": line_obj.get("updated_at"),
                 "matchup": str(ou.get("title") or ""),
-                "higher_decimal_mult": higher_dec,
-                "lower_decimal_mult": lower_dec,
+                "higher_decimal_mult": higher_mult,
+                "lower_decimal_mult": lower_mult,
             }
         )
     return rows
@@ -319,7 +344,7 @@ def load_latest_pinnacle_consensus(repo_root: Path = REPO_ROOT) -> Dict[Tuple[st
             line_val = item.get("line")
             if not pname or not skey or over_am is None or under_am is None or line_val is None:
                 continue
-            p_over, p_under = devig_multiplicative(float(over_am), float(under_am))
+            p_over, p_under = devig_shin_two_way(float(over_am), float(under_am))
             lookup[(pname, skey)] = {
                 "line": float(line_val),
                 "fair_over_prob": p_over,
@@ -333,6 +358,19 @@ def load_latest_pinnacle_consensus(repo_root: Path = REPO_ROOT) -> Dict[Tuple[st
     return lookup
 
 
+def _load_v59_pickem_kernels() -> Any:
+    import sys as _sys
+    if str(REPO_ROOT) not in _sys.path:
+        _sys.path.insert(0, str(REPO_ROOT))
+    from intelligence.kernels import multisport_pickem_dp_nba_nhl_cfb_v59 as _v59_pk
+    return _v59_pk
+
+
+def devig_shin_two_way(over_american: float, under_american: float) -> Tuple[float, float]:
+    """Shin (1993) insider-trading devigger correcting heavy-juice FLB on player props."""
+    return _load_v59_pickem_kernels().devig_shin_two_way(over_american, under_american)
+
+
 def build_ev_opportunities(
     prizepicks_rows: Iterable[Dict[str, Any]],
     underdog_rows: Iterable[Dict[str, Any]],
@@ -342,17 +380,35 @@ def build_ev_opportunities(
 ) -> Dict[str, Any]:
     now = now or datetime.now(timezone.utc)
     pinnacle_lookup = pinnacle_lookup or {}
+    v59_pk = _load_v59_pickem_kernels()
+
+    def _parse_ts(raw_iso: Any) -> Optional[float]:
+        if not raw_iso:
+            return None
+        try:
+            dt = datetime.fromisoformat(str(raw_iso).replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt.timestamp()
+        except Exception:
+            return None
 
     pp_index: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
     ud_index: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
     for r in prizepicks_rows:
-        pp_index[(r["sport"], r["player_key"], r["stat_key"])] = r
+        k = (r["sport"], r["player_key"], r["stat_key"])
+        prev = pp_index.get(k)
+        if prev is None or ((_parse_ts(r.get("start_time")) or 9e12) < (_parse_ts(prev.get("start_time")) or 9e12)):
+            pp_index[k] = r
     for r in underdog_rows:
-        ud_index[(r["sport"], r["player_key"], r["stat_key"])] = r
+        k = (r["sport"], r["player_key"], r["stat_key"])
+        prev = ud_index.get(k)
+        if prev is None or ((_parse_ts(r.get("start_time")) or 9e12) < (_parse_ts(prev.get("start_time")) or 9e12)):
+            ud_index[k] = r
 
     edges: List[Dict[str, Any]] = []
 
-    # 1. Sharp Pinnacle vs Soft Pick'em Board (+EV exact probability)
+    # 1. Sharp Pinnacle vs Soft Pick'em Board (+EV scale-aware probability & integer push mass)
     all_soft = list(pp_index.values()) + list(ud_index.values())
     for row in all_soft:
         if require_fresh_minutes is not None:
@@ -364,27 +420,27 @@ def build_ev_opportunities(
 
         sharp = pinnacle_lookup.get((row["player_key"], row["stat_key"]))
         if sharp:
-            if abs(float(sharp["line"]) - float(row["line"])) <= 0.5:
+            if abs(float(sharp["line"]) - float(row["line"])) < 1e-6:
                 over_ev = pickem_ev_pct(sharp["fair_over_prob"], BREAKEVEN_5_FLEX)
                 under_ev = pickem_ev_pct(sharp["fair_under_prob"], BREAKEVEN_5_FLEX)
-                direction, fair_prob, ev_pct = (
-                    ("OVER", sharp["fair_over_prob"], over_ev)
-                    if over_ev >= under_ev
-                    else ("UNDER", sharp["fair_under_prob"], under_ev)
-                )
+                direction = "OVER" if over_ev >= under_ev else "UNDER"
             elif row["line"] < sharp["line"]:
-                # Softer Over number than Pinnacle line
                 direction = "OVER"
-                line_gap_bonus = min(0.08, (sharp["line"] - row["line"]) * 0.015)
-                fair_prob = min(0.72, sharp["fair_over_prob"] + line_gap_bonus)
-                ev_pct = pickem_ev_pct(fair_prob, BREAKEVEN_5_FLEX)
             else:
                 direction = "UNDER"
-                line_gap_bonus = min(0.08, (row["line"] - sharp["line"]) * 0.015)
-                fair_prob = min(0.72, sharp["fair_under_prob"] + line_gap_bonus)
-                ev_pct = pickem_ev_pct(fair_prob, BREAKEVEN_5_FLEX)
 
-            if ev_pct >= 2.5:
+            base_sharp_over = float(sharp["fair_over_prob"])
+            scale_est = v59_pk.compute_scale_aware_prop_prob_and_push(
+                row["stat_key"], float(row["line"]), float(sharp["line"]), direction, base_sharp_over
+            )
+            fair_prob = min(0.74, float(scale_est["p_win_given_action"]))
+            p_push_int = float(scale_est["p_push_integer"])
+            ev_pct = pickem_ev_pct(fair_prob, BREAKEVEN_5_FLEX)
+            exact_6flex = v59_pk.compute_exact_pickem_multinomial_slip_ev(
+                [( float(scale_est["p_win_unconditional"]), p_push_int, 0.01 )] * 6, "6_flex"
+            )
+
+            if ev_pct >= 2.5 or exact_6flex["slip_roi_pct"] >= 5.0:
                 edges.append(
                     {
                         "id": f"sharp_{row['sport']}_{row['book']}_{row['player_key']}_{row['stat_key']}",
@@ -399,10 +455,12 @@ def build_ev_opportunities(
                         "soft_line": row["line"],
                         "sharp_line": sharp["line"],
                         "fair_prob": round(fair_prob, 4),
+                        "p_push_integer": round(p_push_int, 4),
                         "conviction_score": min(99, max(50, round(fair_prob * 100))),
                         "breakeven_5flex": BREAKEVEN_5_FLEX,
                         "ev_5flex_pct": round(ev_pct, 2),
                         "ev_6flex_pct": round(pickem_ev_pct(fair_prob, BREAKEVEN_6_FLEX), 2),
+                        "exact_6flex_slip_roi_pct": exact_6flex["slip_roi_pct"],
                         "kelly_units": quarter_kelly_stake(fair_prob),
                         "snapshot_age_minutes": age,
                     }
@@ -415,6 +473,10 @@ def build_ev_opportunities(
             continue
         ud = ud_index.get(key)
         if not ud:
+            continue
+        ts_pp = _parse_ts(pp.get("start_time"))
+        ts_ud = _parse_ts(ud.get("start_time"))
+        if ts_pp is not None and ts_ud is not None and abs(ts_pp - ts_ud) > 14 * 3600:
             continue
         if require_fresh_minutes is not None:
             fresh_pp, age_pp = is_snapshot_fresh(pp.get("updated_at"), now, require_fresh_minutes)
@@ -434,7 +496,7 @@ def build_ev_opportunities(
         if abs_diff < 1.0 and rel_gap < 0.04:
             continue
 
-        # Recommend OVER on the lower line, UNDER on the higher line
+        midpoint_line = 0.5 * (float(pp["line"]) + float(ud["line"]))
         if pp["line"] < ud["line"]:
             target_book, direction, soft_line, compare_book, compare_line = (
                 "PrizePicks",
@@ -452,8 +514,18 @@ def build_ev_opportunities(
                 pp["line"],
             )
 
-        est_fair_prob = min(0.64, 0.525 + min(0.09, rel_gap * 0.45))
+        scale_xbook = v59_pk.compute_scale_aware_prop_prob_and_push(
+            pp["stat_key"], float(soft_line), midpoint_line, direction, 0.50
+        )
+        est_fair_prob = min(0.68, max(0.525, float(scale_xbook["p_win_given_action"])))
+        p_push_int = float(scale_xbook["p_push_integer"])
         ev_pct = pickem_ev_pct(est_fair_prob, BREAKEVEN_5_FLEX)
+        exact_6flex = v59_pk.compute_exact_pickem_multinomial_slip_ev(
+            [(float(scale_xbook["p_win_unconditional"]), p_push_int, 0.01)] * 6, "6_flex"
+        )
+        ev6_pct = pickem_ev_pct(est_fair_prob, BREAKEVEN_6_FLEX)
+        if ev6_pct < 2.0 and exact_6flex["slip_roi_pct"] < 3.0:
+            continue
         edges.append(
             {
                 "id": f"xbook_{pp['sport']}_{pp['player_key']}_{pp['stat_key']}",
@@ -471,10 +543,12 @@ def build_ev_opportunities(
                 "line_gap": round(abs_diff, 2),
                 "line_gap_pct": round(rel_gap * 100.0, 1),
                 "fair_prob": round(est_fair_prob, 4),
+                "p_push_integer": round(p_push_int, 4),
                 "conviction_score": min(92, max(55, round(est_fair_prob * 100))),
                 "breakeven_5flex": BREAKEVEN_5_FLEX,
                 "ev_5flex_pct": round(ev_pct, 2),
                 "ev_6flex_pct": round(pickem_ev_pct(est_fair_prob, BREAKEVEN_6_FLEX), 2),
+                "exact_6flex_slip_roi_pct": exact_6flex["slip_roi_pct"],
                 "kelly_units": quarter_kelly_stake(est_fair_prob),
                 "snapshot_age_minutes": age_pp,
             }
@@ -497,7 +571,8 @@ def build_ev_opportunities(
 
 
 def build_correlated_slips(edges: List[Dict[str, Any]], max_slips: int = 8) -> List[Dict[str, Any]]:
-    """Pairs same-team positively correlated legs from top +EV picks."""
+    """Pairs same-team positively correlated legs from top +EV picks while blocking cannibalized pairs."""
+    v59_pk = _load_v59_pickem_kernels()
     by_team: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
     for e in edges:
         team = (e.get("team") or "").strip().upper()
@@ -513,18 +588,23 @@ def build_correlated_slips(edges: List[Dict[str, Any]], max_slips: int = 8) -> L
                 a, b = team_edges[i], team_edges[j]
                 if a["player_name"] == b["player_name"] or a["book"] != b["book"]:
                     continue
+                corr_chk = v59_pk.evaluate_pair_correlation_and_cannibalization(
+                    sport, a["stat_key"], a["direction"], b["stat_key"], b["direction"], same_team=True
+                )
+                if corr_chk["is_cannibalized_negative_pair"]:
+                    continue
                 pair = (a["stat_key"], b["stat_key"])
                 rev_pair = (b["stat_key"], a["stat_key"])
-                rho = SAME_TEAM_CORRELATIONS.get(pair) or SAME_TEAM_CORRELATIONS.get(rev_pair)
-                if rho and a["direction"] == b["direction"]:
+                rho = SAME_TEAM_CORRELATIONS.get(pair) or SAME_TEAM_CORRELATIONS.get(rev_pair) or corr_chk["effective_directional_rho"]
+                if rho and rho > 0.15 and a["direction"] == b["direction"]:
                     avg_ev = (a["ev_5flex_pct"] + b["ev_5flex_pct"]) / 2.0
                     slips.append(
                         {
                             "sport": sport,
                             "team": team,
                             "book": a["book"],
-                            "correlation_rho": rho,
-                            "combined_ev_score": round(avg_ev + rho * 8.0, 2),
+                            "correlation_rho": round(float(rho), 4),
+                            "combined_ev_score": round(avg_ev + float(rho) * 8.0, 2),
                             "legs": [
                                 f"{a['player_name']} {a['direction']} {a['soft_line']} {a['stat_display']}",
                                 f"{b['player_name']} {b['direction']} {b['soft_line']} {b['stat_display']}",
@@ -545,7 +625,7 @@ def run_live_scan(leagues: Iterable[str] = ("NFL", "NBA", "NHL", "CFB"), write_d
         if not cfg:
             continue
         if idx > 0:
-            time.sleep(1.0)
+            time.sleep(2.2)
         pp_url = f"{PRIZEPICKS_BASE}?league_id={cfg['prizepicks_id']}"
         ud_url = f"{UNDERDOG_BASE}?product=fantasy&sport_id={cfg['underdog_id']}"
         pp_json = fetch_json(pp_url)
@@ -575,6 +655,7 @@ def _enrich_nfl_ev_rows_with_wave_j(edges: List[Dict[str, Any]], repo_root: Path
     if not (repo_root / "data" / "nflverse" / "stats_player_week_2026_w1_w10.parquet").is_file():
         return
     try:
+        import pandas as _pd
         from intelligence.audit.multi_season_walkforward_harness import norm_player
         from intelligence.features.multi_season_ngs_ftn_qbr_feature_store import (
             build_asof_player_and_defense_snapshots,
@@ -585,9 +666,30 @@ def _enrich_nfl_ev_rows_with_wave_j(edges: List[Dict[str, Any]], repo_root: Path
             train_quantile_prop_models,
         )
 
-        df_tr = build_causal_player_week_frame(repo_root, max_season=2026, max_week=10)
+        # Dynamically resolve latest settled NFL week rather than hardcoding Week 10/11
+        max_settled_wk = 10
+        g_w11 = repo_root / "data" / "nflverse" / "games_2026_w11_settled_nonmarket.parquet"
+        if g_w11.is_file():
+            gdf = _pd.read_parquet(g_w11)
+            settled_wks = gdf[gdf["home_score"].notna()]["week"]
+            if len(settled_wks) > 0:
+                max_settled_wk = int(settled_wks.max())
+
+        team_env: Dict[str, Dict[str, float]] = {}
+        w12_ctx_p = repo_root / "data" / "engine" / "week12_live_multifeed_context_2026_11_25.json"
+        if w12_ctx_p.is_file():
+            ctx_obj = json.loads(w12_ctx_p.read_text(encoding="utf-8"))
+            for gm in ctx_obj.get("games") or []:
+                wx = gm.get("weather") or {}
+                is_dome = 1.0 if bool(gm.get("is_indoor") or wx.get("is_dome")) else 0.0
+                wind_mph = 0.0 if is_dome > 0.5 else float(wx.get("wind_mph") or 5.0)
+                for t_abbr in (gm.get("home_team"), gm.get("away_team")):
+                    if t_abbr:
+                        team_env[str(t_abbr).upper()] = {"is_dome": is_dome, "wind_c": wind_mph}
+
+        df_tr = build_causal_player_week_frame(repo_root, max_season=2026, max_week=max_settled_wk)
         q_models = train_quantile_prop_models(df_tr)
-        snaps = build_asof_player_and_defense_snapshots(repo_root, season=2026, as_of_week=11)
+        snaps = build_asof_player_and_defense_snapshots(repo_root, season=2026, as_of_week=max_settled_wk + 1)
         for e in nfl_edges:
             mkt = str(e.get("stat_key") or "")
             if mkt not in q_models:
@@ -596,13 +698,15 @@ def _enrich_nfl_ev_rows_with_wave_j(edges: List[Dict[str, Any]], repo_root: Path
             ps = snaps["players"].get(nk)
             if not ps:
                 continue
+            tm_u = str(e.get("team") or "").upper()
+            env = team_env.get(tm_u, {"is_dome": 0.0, "wind_c": 5.0})
             q_out = predict_player_prop_quantiles(
                 q_models,
                 mkt,
                 ps,
                 {},
                 {},
-                {"implied_pts": 22.5, "team_spread": 0.0, "total_line": 45.0, "is_dome": 0.0, "wind_c": 5.0},
+                {"implied_pts": 22.5, "team_spread": 0.0, "total_line": 45.0, **env},
                 line=float(e.get("soft_line") or 0.0),
             )
             if not q_out:

@@ -1,16 +1,18 @@
 {
-  "schema": "PREDICTION_ENGINE_SIGNAL_GAP_SNAPSHOT_V56",
+  "schema": "PREDICTION_ENGINE_SIGNAL_GAP_SNAPSHOT_V59",
   "total": 6,
   "wiredLive": 0,
-  "wiredFlagged": 4,
-  "implementedNotWired": 2,
+  "wiredFlagged": 6,
+  "implementedNotWired": 0,
   "catalogOnly": 0,
   "clearDataPath": 6,
-  "entries": [
+  "entries": [],
+  "signalGapEntries": [
     {
       "key": "opp_adj_epa_team",
-      "status": "IMPLEMENTED_NOT_WIRED",
-      "module": "packages/prediction-engine/src/signals/opponent-adjusted-epa.ts"
+      "status": "WIRED_FLAGGED",
+      "module": "packages/prediction-engine/src/signals/opponent-adjusted-epa-diff.ts",
+      "flag": "OPP_ADJ_EPA_ENABLED"
     },
     {
       "key": "expected_turnover_diff",
@@ -38,8 +40,9 @@
     },
     {
       "key": "strength.opp_adj_epa (frontier catalog)",
-      "status": "IMPLEMENTED_NOT_WIRED",
-      "module": "packages/prediction-engine/src/frontier-signal-catalog.ts"
+      "status": "WIRED_FLAGGED",
+      "module": "packages/prediction-engine/src/frontier-signal-catalog.ts",
+      "flag": "OPP_ADJ_EPA_ENABLED"
     }
   ]
 }

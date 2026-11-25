@@ -35,10 +35,10 @@ describe("realized settlement", () => {
 })
 
 describe("cadence locks", () => {
-  it("hits Tue 04:00, Wed 17:00, and Fri 16:30 Chicago", () => {
+  it("hits Tue 04:00, Wed 12:00, and Fri 12:00 Chicago (ADR-0010 Three-Noon Master Locks)", () => {
     const tue = chicagoParts(new Date("2026-10-27T09:00:00Z"))
-    const wed = chicagoParts(new Date("2026-10-28T22:00:00Z"))
-    const fri = chicagoParts(new Date("2026-10-30T21:30:00Z"))
+    const wed = chicagoParts(new Date("2026-10-28T17:00:00Z"))
+    const fri = chicagoParts(new Date("2026-10-30T17:00:00Z"))
     expect(dueVersion(tue)).toBe("v1.0")
     expect(dueVersion(wed)).toBe("v2.0")
     expect(dueVersion(fri)).toBe("v3.0")

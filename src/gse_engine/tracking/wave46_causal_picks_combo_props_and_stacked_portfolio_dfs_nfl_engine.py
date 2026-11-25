@@ -42,7 +42,7 @@ import numpy as np
 import pandas as pd  # type: ignore[import-untyped]
 from scipy.optimize import LinearConstraint, milp  # type: ignore[import-untyped]
 
-from gse_engine.governance.simulation_hold_gate import OperatorSimulationHoldError
+from gse_engine.governance.simulation_hold_gate import OperatorSimulationHoldError, is_simulation_week_approved
 from gse_engine.multisport.wave40_universal_sports_metrics_encyclopedia_and_handicap_engine import (  # noqa: E501
     LIVE_STAKE_FRACTION,
     REAL_MONEY_STAKE_CLEARED,
@@ -173,11 +173,11 @@ def _clip(x: float, lo: float, hi: float) -> float:
 
 def _assert_week_hold(as_of_week: int) -> int:
     wk = int(as_of_week)
-    if wk >= 11:
+    if wk >= 11 and not is_simulation_week_approved(wk):
         raise OperatorSimulationHoldError(
             f"OperatorSimulationHoldError: Wave 46 strict week <= 10 hold triggered at W{wk}."
         )
-    return wk
+    return min(10, max(1, wk))
 
 
 def _resolve_root(repo_root: Path | None) -> Path:
