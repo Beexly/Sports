@@ -1,0 +1,165 @@
+{
+  "generation": "V26",
+  "phase": 62,
+  "kernels": [
+    "BK-153",
+    "BK-154",
+    "BK-155",
+    "BK-156",
+    "BK-157",
+    "BK-158"
+  ],
+  "n_oos_games": 2913,
+  "oos_brier_v26": 0.217576,
+  "oos_win_acc_v26": 0.651219,
+  "probast_cal_slope": 0.9753,
+  "ece_10bin": 0.0306,
+  "murphy_reliability": 0.001077,
+  "boole_frechet_pass_rate": 1.0,
+  "week12_2026_v26": [
+    {
+      "game_id": "2026_12_GB_LA",
+      "away_team": "GB",
+      "home_team": "LAR",
+      "p_home_v26": 0.643779,
+      "margin_v26": 5.633,
+      "dtw_luck_fade_diff": 0.2654,
+      "pressure_sens_matchup_diff": 0.0463
+    },
+    {
+      "game_id": "2026_12_CHI_DET",
+      "away_team": "CHI",
+      "home_team": "DET",
+      "p_home_v26": 0.519061,
+      "margin_v26": 2.765,
+      "dtw_luck_fade_diff": 0.14,
+      "pressure_sens_matchup_diff": 0.0177
+    },
+    {
+      "game_id": "2026_12_KC_BUF",
+      "away_team": "KC",
+      "home_team": "BUF",
+      "p_home_v26": 0.550442,
+      "margin_v26": 2.811,
+      "dtw_luck_fade_diff": 0.1708,
+      "pressure_sens_matchup_diff": 0.0051
+    },
+    {
+      "game_id": "2026_12_PHI_DAL",
+      "away_team": "PHI",
+      "home_team": "DAL",
+      "p_home_v26": 0.634984,
+      "margin_v26": 5.447,
+      "dtw_luck_fade_diff": 0.2725,
+      "pressure_sens_matchup_diff": 0.1272
+    },
+    {
+      "game_id": "2026_12_DEN_PIT",
+      "away_team": "DEN",
+      "home_team": "PIT",
+      "p_home_v26": 0.509854,
+      "margin_v26": 1.006,
+      "dtw_luck_fade_diff": -0.0692,
+      "pressure_sens_matchup_diff": -0.0911
+    },
+    {
+      "game_id": "2026_12_ATL_MIN",
+      "away_team": "ATL",
+      "home_team": "MIN",
+      "p_home_v26": 0.67073,
+      "margin_v26": 5.955,
+      "dtw_luck_fade_diff": 0.0192,
+      "pressure_sens_matchup_diff": 0.0107
+    },
+    {
+      "game_id": "2026_12_BAL_HOU",
+      "away_team": "BAL",
+      "home_team": "HOU",
+      "p_home_v26": 0.71201,
+      "margin_v26": 7.916,
+      "dtw_luck_fade_diff": 0.7783,
+      "pressure_sens_matchup_diff": 0.1394
+    },
+    {
+      "game_id": "2026_12_LV_CLE",
+      "away_team": "LV",
+      "home_team": "CLE",
+      "p_home_v26": 0.648602,
+      "margin_v26": 6.439,
+      "dtw_luck_fade_diff": -0.0178,
+      "pressure_sens_matchup_diff": -0.0095
+    },
+    {
+      "game_id": "2026_12_NE_LAC",
+      "away_team": "NE",
+      "home_team": "LAC",
+      "p_home_v26": 0.422698,
+      "margin_v26": -2.293,
+      "dtw_luck_fade_diff": -0.1746,
+      "pressure_sens_matchup_diff": -0.1072
+    },
+    {
+      "game_id": "2026_12_NO_CIN",
+      "away_team": "NO",
+      "home_team": "CIN",
+      "p_home_v26": 0.667473,
+      "margin_v26": 6.52,
+      "dtw_luck_fade_diff": 0.479,
+      "pressure_sens_matchup_diff": 0.1094
+    },
+    {
+      "game_id": "2026_12_NYG_IND",
+      "away_team": "NYG",
+      "home_team": "IND",
+      "p_home_v26": 0.419987,
+      "margin_v26": -1.31,
+      "dtw_luck_fade_diff": -0.3648,
+      "pressure_sens_matchup_diff": -0.0563
+    },
+    {
+      "game_id": "2026_12_NYJ_MIA",
+      "away_team": "NYJ",
+      "home_team": "MIA",
+      "p_home_v26": 0.544193,
+      "margin_v26": 2.0,
+      "dtw_luck_fade_diff": 0.1986,
+      "pressure_sens_matchup_diff": -0.0158
+    },
+    {
+      "game_id": "2026_12_SEA_SF",
+      "away_team": "SEA",
+      "home_team": "SF",
+      "p_home_v26": 0.532606,
+      "margin_v26": 1.803,
+      "dtw_luck_fade_diff": 0.2084,
+      "pressure_sens_matchup_diff": 0.065
+    },
+    {
+      "game_id": "2026_12_TEN_JAX",
+      "away_team": "TEN",
+      "home_team": "JAX",
+      "p_home_v26": 0.742265,
+      "margin_v26": 10.193,
+      "dtw_luck_fade_diff": 0.8392,
+      "pressure_sens_matchup_diff": 0.1122
+    },
+    {
+      "game_id": "2026_12_WAS_ARI",
+      "away_team": "WAS",
+      "home_team": "ARI",
+      "p_home_v26": 0.403213,
+      "margin_v26": -1.685,
+      "dtw_luck_fade_diff": -0.6988,
+      "pressure_sens_matchup_diff": -0.0424
+    },
+    {
+      "game_id": "2026_12_CAR_TB",
+      "away_team": "CAR",
+      "home_team": "TB",
+      "p_home_v26": 0.568327,
+      "margin_v26": 2.709,
+      "dtw_luck_fade_diff": 0.4111,
+      "pressure_sens_matchup_diff": -0.0585
+    }
+  ]
+}

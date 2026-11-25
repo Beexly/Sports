@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "gse-prediction-intelligence": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "intelligence.mcp.gse_intelligence_mcp_server"],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}

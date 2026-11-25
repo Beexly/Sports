@@ -1,0 +1,458 @@
+"""
+Galaxy Sports Edge (GSE) Unified Sovereign Master Orchestrator (V35).
+
+Single unified production spine wiring ALL 5 intelligence surfaces and ALL 210
+verified book/paper/dataset/sweep/alphaXiv mathematical kernels (BK-01..BK-210) under Garrett's
+non-negotiable doctrines:
+  - 0.0% sportsbook probability shrinkage on Track 1 (pure fundamentals + orthogonal catalysts)
+  - Strictly causal walk-forward proof only (ZERO future leakage, bitemporal trade/TNF/N-ACI/SPCI/ABOL-ACI checks)
+  - 80%+ precision standard via ruthless PASS-first discipline & Venn-ABERS / N-ACI / SPCI / Credal lower bounds
+  - Zero blanket market bans (every market priced with real physics/models)
+  - Fail-closed 10-Gate DraftKings DFS release lock + $50,000-capped HiGHS MILP 200-pt portfolio
+
+Surfaces exposed:
+  1. Pregame Player Props       (`BK-01..35`, `BK-40..52`, `BK-107..110`, `BK-139..143`, `BK-165..170`)
+  2. NFL Game Sides/Totals/ML   (`BK-08..09`, `BK-93..106`, `BK-121..138`, `BK-147..164`, `BK-179..210`)
+  3. Live In-Game Bayesian Arb  (`BK-36..38`, `BK-189..192`, `MEM-11..13`)
+  4. Correlated Parlays & SGPs  (`BK-38`, `BK-54`, `BK-114`, `BK-145` 5-Regime R-Vine Copula, `BK-205` Polytope)
+  5. 200+ Pt DraftKings DFS     (`BK-47`, `BK-53`, `BK-112..113`, `BK-146`, `BK-171..174` Conditional Late-Swap)
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Sequence
+
+import numpy as np
+import pandas as pd
+
+from intelligence.dfs.gse_10gate_dfs_process_engine import (
+    DFSLockContext,
+    DFSPlayerInput,
+    audit_85pct_ownership_and_stack_correlation,
+    evaluate_dfs_10gate_audit,
+)
+from intelligence.dfs.gse_200pt_correlated_dfs_engine import (
+    build_and_rank_200pt_portfolio,
+    simulate_10k_correlated_dfs_worlds,
+)
+from intelligence.kernels.bdb2027_kinematics_and_ultrasniper_v9 import (
+    bk42_select_80pct_ultrasniper_card,
+)
+from intelligence.kernels.cross_repo_and_gdrive_synthesis_v10 import (
+    bk44_eprocess_martingale_and_brier_skill,
+    bk46_nfl_farm_and_scheme_shift_modifiers,
+)
+from intelligence.kernels.live_ingame_and_bdb2027_kernels_v8 import (
+    bk36_live_ingame_sticky_prior_arb,
+    bk38_rz_stall_clock_burn_correlation,
+)
+from intelligence.kernels.osf_and_eyi_alpha_kernels_v11 import (
+    osf_qb_volatility_gini_and_voloe,
+    osf_wr1_split_defense_epa,
+)
+from intelligence.kernels.role_transition_and_conformal_kernels_v7 import (
+    bk32_causal_role_transition_override,
+    bk34_score_10_game_catalysts,
+)
+from intelligence.kernels.venn_abers_goto_and_eyifootball_v12 import (
+    VennABERSCalibrator,
+    bk51_american_to_implied,
+    bk51_goto_conversion_devig,
+    bk51_pickem_flex_ev,
+    bk52_eyi_football_physics_composite,
+)
+from intelligence.kernels.osf10_and_drive_books_alpha_kernels_v13 import (
+    bk55_availability_confound_diagnostic,
+    bk55_week_ahead_soft_tissue_hazard,
+    bk56_confidence_filtered_ensemble_vote,
+    bk57_ed_miller_synthetic_hold,
+    bk57_reverse_engineer_alt_ladder_kernel,
+    bk58_bates_granger_optimal_weights,
+    bk58_diebold_mariano_test,
+    bk59_severini_dfs_contest_utility,
+    bk60_eager_poisson_td_and_stability,
+)
+from intelligence.kernels.interception_smartfootball_taleb_v14 import (
+    bk61_interception_coach_deviation_and_kneel_guard,
+    bk61_interception_sgp_extreme_script,
+    bk62_smart_football_scheme_matchup_matrix,
+    bk63_taleb_fat_tail_pareto_ceiling,
+    bk64_dfs_positional_vorp_and_leverage,
+)
+from intelligence.kernels.drive_150k_vault_alpha_kernels_v15 import (
+    bk65_murphy_bocpd_regime_changepoint,
+    bk66_polyanskiy_kl_info_gain_gate,
+    bk67_bertsekas_rollout_and_voi_stopping,
+    bk68_lattimore_exp3_klucb_allocator,
+    bk69_vershynin_mp_spectral_cov_denoise,
+    bk70_boyd_cvar_kelly_portfolio,
+    bk71_pairwise_elo_and_overreaction_fade,
+    bk72_zinb_and_skellam_football_pricing,
+)
+from intelligence.kernels.all_leverage_300k_equations_v16 import (
+    bk73_hawkes_steam_and_kyle_lambda,
+    bk74_variance_reduced_mc_prop_sim,
+    bk75_bdb_presnap_kinematics_separation,
+    bk76_passing_graph_entropy_and_fiedler,
+    bk77_behavioral_prospect_and_recency_debias,
+    bk78_hurst_persistence_exponent,
+    bk79_james_stein_empirical_bayes_shrinkage,
+    bk80_circadian_travel_rest_weather_physics,
+    bk81_pinball_quantile_cdf_and_huber,
+    bk82_referee_and_4th_down_aggression,
+    bk83_multibook_dispersion_and_sharp_divergence,
+    bk84_temporal_attention_and_dropconnect,
+    bk85_doubly_robust_aipw_effect,
+    bk86_wasserstein_and_sinkhorn_mismatch,
+    bk87_qre_dfs_opponent_ownership,
+    bk88_super_learner_nonneg_weights,
+    bk89_rdagent_autoresearch_factor_ratchet,
+    bk90_paper2agent_equation_to_mcp_compiler,
+    bk91_agentr_mcts_self_reflection_and_acme_replay,
+    bk92_hierarchical_deep_research_and_eval_arena,
+)
+from intelligence.models.four_week_realbook_and_parlay_sniper_v12 import (
+    build_and_grade_ultrasniper_parlays,
+)
+from intelligence.models.gse_omega_v2_engine import (
+    GSEOmegaNFLEngine,
+    bk93_key_number_ats_and_ml_probs,
+    bk95_log_opinion_pool_guo_calibrate,
+    bk95_schedule_graph_effective_resistance_and_laplacian,
+    bk96_adaptive_conformal_inference_bands,
+    check_boole_frechet_coherence,
+    compute_conviction_badge,
+)
+from intelligence.models.gse_omega_v3_foundry_engine import (
+    GSEOmegaV3FoundryEngine,
+    acme_kl_grpo_loo_weights,
+    agent_r_detect_first_error_and_splice,
+    bk98_fail_closed_market_contamination_guard,
+    bk99_rd_agent_gram_schmidt_orthogonalize,
+    bk100_probast_cox_calibration_and_dm_audit,
+    browseconf_epistemic_score_pmf,
+    decision_curve_net_benefit,
+)
+from intelligence.ops.mlops_drift_lineage_memory_hub import EpisodicBettingMemory
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+KERNEL_REGISTRY_PATH = REPO_ROOT / "docs" / "engine" / "research" / "2026-11-23" / "book_to_math_verified_kernel_registry.json"
+PROOF_ARTIFACTS = {
+    "prop_v8": REPO_ROOT / "data" / "engine" / "prop_confluence_v8_role_shock_validation_2026_11_23.json",
+    "game_v6": REPO_ROOT / "data" / "engine" / "game_confluence_v6_80pct_sniper_2026_11_23.json",
+    "live_ingame": REPO_ROOT / "data" / "engine" / "live_ingame_bayesian_sniper_validation_2026_11_23.json",
+    "ultrasniper_p34": REPO_ROOT / "data" / "engine" / "ultra_sniper_80pct_verification_2026_11_23.json",
+    "four_week_realbook_parlays": REPO_ROOT / "data" / "engine" / "phase40_4week_realbook_and_parlay_sniper_v12_2026_11_23.json",
+    "dfs_200pt_10wk": REPO_ROOT / "data" / "engine" / "phase39_dfs_200pt_correlated_backtest_2026_11_23.json",
+    "pfr_2026_w10": REPO_ROOT / "data" / "engine" / "pfr_2026_w10_decoded_reference.json",
+    "phase42_osf10_drive_books": REPO_ROOT / "data" / "engine" / "phase42_osf10_and_drive_books_validation_v13_2026_11_23.json",
+    "phase43_interception_taleb": REPO_ROOT / "data" / "engine" / "phase43_interception_smartfootball_taleb_v14_2026_11_23.json",
+    "drive_150k_audit_ledger": REPO_ROOT / "data" / "engine" / "drive_150k_pages_audit_ledger_2026_11_23.json",
+    "phase44_drive_150k_vault": REPO_ROOT / "data" / "engine" / "phase44_drive_150k_vault_validation_v15_2026_11_23.json",
+    "drive_300k_word_eq_ledger": REPO_ROOT / "data" / "engine" / "drive_300k_word_equation_audit_ledger_2026_11_23.json",
+    "phase45_all_leverage_v16_training": REPO_ROOT / "data" / "engine" / "phase45_all_leverage_v16_unified_training_2026_11_23.json",
+    "phase46_gse_omega_v2": REPO_ROOT / "data" / "engine" / "phase46_gse_omega_v2_causal_proof_v17_2026_11_23.json",
+    "phase47_gse_omega_v3_foundry": REPO_ROOT / "data" / "engine" / "phase47_gse_omega_v3_foundry_causal_proof_v18_2026_11_24.json",
+    "phase48_autoresearch_v19": REPO_ROOT / "data" / "engine" / "phase48_autoresearch_bk89_bk99_discovery_v19_2026_11_24.json",
+    "phase48_live_week12_v19": REPO_ROOT / "data" / "engine" / "phase48_live_2026_week12_cards_v19_2026_11_24.json",
+    "codex_72_signals_registry": REPO_ROOT / "intelligence" / "week10_engines_2026_11_13" / "GSE-Drive-Book-and-Research-Signal-Codex-2026-11-13" / "intelligence_signals_master_registry.json",
+    "phase49_deep_multimodal_game_v20": REPO_ROOT / "data" / "engine" / "phase49_deep_multimodal_game_v20_2026_11_24.json",
+    "phase50_all_position_rfid_props_v20": REPO_ROOT / "data" / "engine" / "phase50_all_position_rfid_prop_super_engine_v20_2026_11_24.json",
+    "phase51_200pt_dfs_copula_parlay_v20": REPO_ROOT / "data" / "engine" / "phase51_200pt_dfs_copula_parlay_v20_2026_11_24.json",
+    "phase52_314k_100pct_coverage_v20": REPO_ROOT / "data" / "engine" / "phase52_314k_100pct_coverage_and_v20_master_audit_2026_11_24.json",
+    "phase53_60table_sheaf_v21": REPO_ROOT / "data" / "engine" / "phase53_multimodal_60table_sheaf_audit_v21_2026_11_24.json",
+    "phase54_gse_omega_v4_v21": REPO_ROOT / "data" / "engine" / "phase54_gse_omega_v4_trained_bundle_v21_2026_11_24.json",
+    "phase55_physics_biomech_v22": REPO_ROOT / "data" / "engine" / "phase55_physics_biomech_spatial_v22_2026_11_24.json",
+    "phase56_rulebook_26layers_v23": REPO_ROOT / "data" / "engine" / "phase56_rulebook_referee_26layers_v23_2026_11_24.json",
+    "phase57_rqmc_naci_props_v24": REPO_ROOT / "data" / "engine" / "phase57_rqmc_tilting_naci_props_v24_2026_11_24.json",
+    "phase58_market_rvine_dro_dfs_v24": REPO_ROOT / "data" / "engine" / "phase58_market_rvine_dro_dfs_v24_2026_11_24.json",
+    "phase59_v25_pareto_ville_scoreboard": REPO_ROOT / "data" / "engine" / "phase59_v25_pareto_ville_master_scoreboard_2026_11_24.json",
+    "phase61_motif_14286_bundle_v26": REPO_ROOT / "data" / "engine" / "motif_14286_sweep_and_19csv_verified_bundle_2026_11_24.json",
+    "phase62_pressure_nickel_mof_luck_v26": REPO_ROOT / "data" / "engine" / "phase62_pressure_nickel_mof_luck_v26_2026_11_24.json",
+    "phase63_bivariate_poisson_kicker_spci_v27": REPO_ROOT / "data" / "engine" / "phase63_bivariate_poisson_kicker_spci_v27_2026_11_24.json",
+    "phase64_ybc_mtf_dirichlet_props_v28": REPO_ROOT / "data" / "engine" / "phase64_ybc_mtf_noscreen_dirichlet_props_v28_2026_11_24.json",
+    "phase65_ownership_lateswap_evstrike_v29": REPO_ROOT / "data" / "engine" / "phase65_ownership_lateswap_evstrike_v29_2026_11_24.json",
+    "phase66_motif_6item_falsifier_lab": REPO_ROOT / "data" / "engine" / "phase66_motif_6item_falsifier_verdicts_2026_11_24.json",
+    "phase67_v30_pareto_spci_scoreboard": REPO_ROOT / "data" / "engine" / "phase67_v30_pareto_spci_master_scoreboard_2026_11_24.json",
+    "phase69_alphaxiv26_cloudflare_guard": REPO_ROOT / "data" / "engine" / "phase69_alphaxiv26_and_cloudflare_guard_2026_11_24.json",
+    "phase71_trench_bt_hmm_playcall_v32": REPO_ROOT / "data" / "engine" / "phase70_71_trench_bt_hmm_playcall_v32_2026_11_24.json",
+    "phase72_glicko2_commensurate_sdr_v33": REPO_ROOT / "data" / "engine" / "phase72_glicko2_commensurate_sdr_laplacian_v33_2026_11_24.json",
+    "phase73_aggregation_credal_abol_v34": REPO_ROOT / "data" / "engine" / "phase73_aggregation_credal_polytope_abol_v34_2026_11_24.json",
+    "phase75_v35_credal_blackwell_scoreboard": REPO_ROOT / "data" / "engine" / "phase75_v35_credal_blackwell_master_scoreboard_2026_11_24.json",
+    "phase77_alphaxiv_mcp_v1_manifest": REPO_ROOT / "data" / "engine" / "phase77_alphaxiv_mcp_v1_manifest_2026_11_24.json",
+    "phase77_alphaxiv_live_doc_manifest": REPO_ROOT / "docs" / "arxiv-program" / "research" / "2026-11-24" / "alphaxiv_mcp_v1_live_private_and_discovery_manifest.json",
+    "phase78_v36_live_alphaxiv_scoreboard": REPO_ROOT / "data" / "engine" / "phase78_v36_live_alphaxiv_discovery_retraining_2026_11_24.json",
+    "wave_aa_benchmark": REPO_ROOT / "data" / "eval" / "wave_aa_omega_v3_state_space_benchmark_2026_11_24.json",
+    "wave_ab_benchmark": REPO_ROOT / "data" / "eval" / "wave_ab_26_alphaxiv_papers_benchmark_2026_11_24.json",
+    "wave_ac_benchmark": REPO_ROOT / "data" / "eval" / "wave_ac_42_bdb_nflverse_benchmark_2026_11_24.json",
+    "wave_ad_benchmark": REPO_ROOT / "data" / "eval" / "wave_ad_alphaxiv_mcp_and_private_library_benchmark_2026_11_24.json",
+    "thousand_equation_matrix": REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json",
+    "phase81_v38_grand_unification": REPO_ROOT / "data" / "engine" / "phase81_v38_wave_aa_ad_grand_unification_2026_11_24.json",
+    "wave_ae_benchmark": REPO_ROOT / "data" / "eval" / "wave_ae_sonalpi_lexicometry_and_discourse_benchmark_2026_11_24.json",
+    "phase83_gh39_charter": REPO_ROOT / "docs" / "data-sources" / "research" / "2026-11-24" / "github_39_repos_license_security_and_kernel_charter.json",
+    "phase83_gh39_engine_manifest": REPO_ROOT / "data" / "engine" / "phase83_gh39_provenance_and_quarantine_2026_11_24.json",
+    "phase85_v40_google_research_scoreboard": REPO_ROOT / "data" / "engine" / "phase85_v40_google_research_master_scoreboard_2026_11_24.json",
+    "phase87_13repos_charter": REPO_ROOT / "docs" / "data-sources" / "research" / "2026-11-24" / "nflverse_tracking_conformal_13repos_charter.json",
+    "phase87_13repos_engine_json": REPO_ROOT / "data" / "engine" / "phase87_13repos_reference_charter_2026_11_24.json",
+    "phase88_spatial_conformal_qrf_audit": REPO_ROOT / "data" / "engine" / "phase88_spatial_conformal_qrf_audit_2026_11_24.json",
+    "phase89_v42_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase89_v42_reference_math_master_scoreboard_2026_11_24.json",
+    "phase91_nfl4th_golden_2024": REPO_ROOT / "data" / "eval" / "nfl4th_golden_2024.json",
+    "phase92_nflverse20_67sources": REPO_ROOT / "data" / "engine" / "phase92_nflverse20_and_67sources_charter_2026_11_24.json",
+    "phase93_7layer_econometric_mcs_pit": REPO_ROOT / "data" / "engine" / "phase93_7layer_and_econometric_audit_2026_11_24.json",
+    "phase94_revenge_rgi_arsb": REPO_ROOT / "data" / "engine" / "phase94_revenge_coordinator_animus_empirical_study_2026_11_24.json",
+    "phase95_coupled_jacobian_orphan_unpark": REPO_ROOT / "data" / "engine" / "phase95_orphan_parked_remediation_and_jacobian_2026_11_24.json",
+    "phase96_v44_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase96_v44_coupled_equilibrium_master_scoreboard_2026_11_24.json",
+    "phase97_deep_nflverse_spine": REPO_ROOT / "data" / "engine" / "phase97_deep_nflverse_spine_audit_2026_11_24.json",
+    "phase98_ccia_5surface_coupled": REPO_ROOT / "data" / "engine" / "phase98_ccia_5surface_coupled_audit_2026_11_24.json",
+    "phase98_nflfarm_36cycles_matrix": REPO_ROOT / "docs" / "engine" / "research" / "2026-11-24" / "nfl_farm_35cycles_and_orphan_recovery_matrix.json",
+    "phase99_closing_line_and_track2_gate": REPO_ROOT / "data" / "engine" / "phase99_closing_line_devig_and_track2_conjunction_audit_2026_11_24.json",
+    "phase100_universal_260_metrics": REPO_ROOT / "data" / "engine" / "universal_sports_metrics_encyclopedia_2026.json",
+    "phase101_v46_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase101_v46_universal_coupled_master_scoreboard_2026_11_24.json",
+    "phase103_omega_v4_harvey_naci": REPO_ROOT / "data" / "engine" / "phase103_omega_v4_harvey_naci_audit_2026_11_24.json",
+    "phase104_linefree_k01_k07_fwl_mp_lowdin_pid": REPO_ROOT / "data" / "engine" / "phase104_k01_k07_linefree_fwl_mp_lowdin_pid_2026_11_24.json",
+    "phase105_closedloop_rgi_16x12_jacobian": REPO_ROOT / "data" / "engine" / "phase105_closedloop_rgi_16x12_jacobian_audit_2026_11_24.json",
+    "phase106_ocr_cedar_tricorder_modelopt_openalex": REPO_ROOT / "data" / "engine" / "phase106_ocr_cedar_tricorder_modelopt_openalex_audit_2026_11_24.json",
+    "phase106_openalex_canonical_works_cache": REPO_ROOT / "data" / "engine" / "phase106_openalex_canonical_works_cache_2026_11_24.json",
+    "phase107_v48_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase107_v48_master_scoreboard_2026_11_24.json",
+    "phase109_motif_14438_pm_sweeps_memo": REPO_ROOT / "data" / "engine" / "phase109_motif_14438_pm_sweeps_and_memo_v49_2026_11_24.json",
+    "phase109_motif_14438_charter": REPO_ROOT / "docs" / "data-sources" / "research" / "2026-11-24" / "motif_14438_ig_x_pm_sweeps_and_memo_charter.json",
+    "phase110_pm_sweep_falsification": REPO_ROOT / "data" / "engine" / "phase110_pm_sweep_falsification_and_matchup_audit_2026_11_24.json",
+    "phase111_v49_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase111_v49_master_scoreboard_2026_11_24.json",
+}
+
+
+class GSESovereignMasterEngine:
+    """Unified multi-surface GSE Prediction & DFS Intelligence Orchestrator."""
+
+    def __init__(self) -> None:
+        self.memory = EpisodicBettingMemory()
+        self.omega_v2 = GSEOmegaNFLEngine()
+        self.omega_v3 = GSEOmegaV3FoundryEngine()
+
+    def system_readiness_snapshot(self) -> Dict[str, Any]:
+        """Return live inventory of all verified kernels, Mem0 rules, equation matrix, and proof artifacts."""
+        kernels = []
+        if KERNEL_REGISTRY_PATH.exists():
+            kernels = json.loads(KERNEL_REGISTRY_PATH.read_text(encoding="utf-8")).get("kernels", [])
+        eq_matrix_path = PROOF_ARTIFACTS["thousand_equation_matrix"]
+        eq_count = 0
+        if eq_matrix_path.exists():
+            eq_obj = json.loads(eq_matrix_path.read_text(encoding="utf-8"))
+            eq_count = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
+        artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
+        return {
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V49",
+            "zero_book_shrinkage": True,
+            "verified_kernels_count": len(kernels),
+            "mem0_lessons_count": len(self.memory.lessons),
+            "thousand_equation_matrix_count": eq_count,
+            "proof_artifacts_present": artifact_status,
+            "all_core_proofs_present": all(artifact_status.values()),
+        }
+
+    def evaluate_v49_motif14438_memo_and_tale_of_tape(
+        self,
+        away_team: str = "GB",
+        home_team: str = "LA",
+    ) -> Dict[str, Any]:
+        """Surface 9: V49 Motif 14,438-Corpus + MeMo (arXiv:2605.15156) + Rams Dime & Tale-of-the-Tape Card."""
+        from intelligence.kernels.rams_dime_blitz_counter_sumer_matchup_v49 import (
+            bk347_rams_dime_and_protection_robber_counter_kernel,
+        )
+        from intelligence.models.phase111_v49_motif14438_gbla_memo_master_retraining import (
+            bk353_generate_tale_of_the_tape_matchup_card,
+        )
+        from intelligence.warehouse.phase109_motif_14438_pm_sweeps_and_memo_warehouse_v49 import (
+            run_phase109_motif_14438_and_memo_suite,
+        )
+
+        return {
+            "phase109_motif_14438_and_memo": run_phase109_motif_14438_and_memo_suite(force_rebuild=False),
+            "rams_dime_and_robber_counter": bk347_rams_dime_and_protection_robber_counter_kernel(),
+            "tale_of_the_tape_card": bk353_generate_tale_of_the_tape_matchup_card(away_team, home_team),
+        }
+
+    def evaluate_v48_closedloop_rgi_and_linefree_k07(
+        self,
+        arsb_target_share_boost: float = 0.0378,
+        arousal_a: float = 0.72,
+        mu_internal_margin: float = 2.65,
+    ) -> Dict[str, Any]:
+        """Surface 8: V48 Closed-Loop 16x12 RGI Equilibrium + Line-Free K01 SCOP & Cedar Policy Audit."""
+        from intelligence.kernels.closed_loop_rgi_ortools_izof_familiarity_jacobian_v47 import (
+            bk326_min_cost_flow_target_conservation,
+            bk327_hanin_izof_over_arousal_damping,
+            bk329_closed_loop_16x12_equilibrium_jacobian,
+        )
+        from intelligence.kernels.linefree_k01_k07_fwl_mp_lowdin_pid_v47 import (
+            bk322_k01_linefree_scop_survival_density,
+        )
+
+        return {
+            "mincost_target_conservation": bk326_min_cost_flow_target_conservation(arsb_target_share_boost=arsb_target_share_boost),
+            "izof_arousal_damping": bk327_hanin_izof_over_arousal_damping(arousal_a=arousal_a),
+            "closed_loop_16x12_jacobian": bk329_closed_loop_16x12_equilibrium_jacobian()["coupled_invariants"],
+            "linefree_k01_scop": bk322_k01_linefree_scop_survival_density(mu_internal_margin=mu_internal_margin),
+        }
+
+    def evaluate_universal_5surface_and_260_metrics(
+        self,
+        metric_code: str = "NFL_WOPR",
+        metric_inputs: Optional[Dict[str, float]] = None,
+        coupled_inputs: Optional[Dict[str, float]] = None,
+    ) -> Dict[str, Any]:
+        """Surface 7: 5-Surface Hand-in-Hand Coupled Equilibrium (`MCEI`) + 260-Metric 7-League Evaluator."""
+        from intelligence.kernels.coordinator_asymmetry_nflfarm35_multisurface_coupling_v45 import (
+            bk298_five_surface_coupled_equilibrium_propagator_mcei,
+            evaluate_five_surface_coupled_equilibrium,
+        )
+        from intelligence.kernels.universal_260_sports_metrics_encyclopedia_v46 import (
+            evaluate_universal_sport_metric,
+        )
+
+        return {
+            "five_surface_equilibrium": evaluate_five_surface_coupled_equilibrium(coupled_inputs or {}),
+            "five_surface_jacobian_laws": bk298_five_surface_coupled_equilibrium_propagator_mcei()["cross_surface_directional_laws"],
+            "metric_evaluation": evaluate_universal_sport_metric(metric_code, metric_inputs or {}),
+        }
+
+    def evaluate_coupled_equilibrium_and_multisport(
+        self,
+        sport: str = "NFL",
+        wins: int = 4,
+        losses: int = 1,
+        wind_along_mph: float = 14.0,
+    ) -> Dict[str, Any]:
+        """Surface 6: Closed-Loop 8x7 Coupled Equilibrium Jacobian + K-DALI + bayesRatings 6-Sport Engine."""
+        from intelligence.kernels.coupled_equilibrium_multisport_bayes_and_orphan_unpark_v44 import (
+            SPORT_BAYES_PRIORS,
+            bk278_kalman_deconfounded_active_lineup_innovation_kdali,
+            bk279_closed_loop_coupled_equation_equilibrium_jacobian,
+            bk280_bayesratings_131_multisport_catalog_and_6sport_engine,
+            evaluate_coupled_game_player_system,
+        )
+
+        sp_key = sport.upper()
+        m_prior = float(SPORT_BAYES_PRIORS.get(sp_key, SPORT_BAYES_PRIORS["NFL"])["prior_games_m"])
+        post_win = (float(wins) + m_prior * 0.50) / (float(wins + losses) + m_prior)
+        return {
+            "kdali": bk278_kalman_deconfounded_active_lineup_innovation_kdali([-2.5, -2.5, -2.5, 0.0]),
+            "coupled_state": evaluate_coupled_game_player_system({"wind_along_mph": wind_along_mph}),
+            "coupled_jacobian": bk279_closed_loop_coupled_equation_equilibrium_jacobian(),
+            "bayesratings_6sport": bk280_bayesratings_131_multisport_catalog_and_6sport_engine(),
+            "sport_record_shrinkage": {"sport": sp_key, "posterior_win_prob": round(post_win, 4)},
+        }
+
+    def evaluate_prop_card_and_parlays(
+        self,
+        candidates: Sequence[Dict[str, Any]],
+        max_per_game: int = 1,
+        max_card_size: int = 8,
+    ) -> Dict[str, Any]:
+        """
+        Surface 1 + Surface 4: Apply Mem0 critique + BK-42 Ultra-Sniper <=1/game selection
+        + BK-51 PrizePicks 5-Flex EV + BK-54 cross-game 2-leg/3-leg parlay synthesis.
+        """
+        enriched: List[Dict[str, Any]] = []
+        for c in candidates:
+            item = dict(c)
+            mem = self.memory.critique_prop_candidate(item)
+            item["memory_warnings"] = list(item.get("memory_warnings") or []) + mem["memory_warnings"]
+            item["is_role_shock"] = bool(item.get("is_role_shock", False) or mem["role_shock_quarantine"])
+            p_side = float(item.get("p_pure_side", 0.5))
+            item["prizepicks_5flex_ev"] = bk51_pickem_flex_ev(p_side, "prizepicks_5flex")
+            enriched.append(item)
+
+        card = bk42_select_80pct_ultrasniper_card(
+            enriched,
+            min_pure_prob=0.62,
+            min_weighted_catalysts=5.65,
+            max_per_game=max_per_game,
+            max_card_size=max_card_size,
+            allow_role_shock=False,
+        )
+        # Build parlay candidates (for live pre-game slips, won defaults to False until settled)
+        parlay_input = [{**x, "won": bool(x.get("won", False))} for x in card]
+        parlays = build_and_grade_ultrasniper_parlays({"active_slate": parlay_input}, max_legs_to_pair=4)
+        return {
+            "total_evaluated": len(candidates),
+            "pass_count": len(candidates) - len(card),
+            "pass_rate_pct": round(100.0 * (1.0 - len(card) / max(1, len(candidates))), 2),
+            "ultrasniper_card": card,
+            "recommended_2leg_parlays": parlays["sample_2leg_slips"],
+            "recommended_3leg_parlays": parlays["sample_3leg_slips"],
+        }
+
+    def evaluate_live_ingame_opportunity(
+        self,
+        obs_val: float,
+        elapsed_frac: float,
+        pregame_mu: float,
+        pregame_sigma: float,
+        live_line: float,
+        q1_total_pts: Optional[float] = None,
+        fgs_made_so_far: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Surface 3: Live In-Game Bayesian Sticky-Prior Arb (BK-36) + RZ-Stall Stack (BK-38)."""
+        arb = bk36_live_ingame_sticky_prior_arb(
+            obs_val=obs_val,
+            pregame_mu=pregame_mu,
+            pregame_sigma=pregame_sigma,
+            elapsed_frac=elapsed_frac,
+            live_line=live_line,
+        )
+        rz_stack = None
+        if q1_total_pts is not None and fgs_made_so_far is not None:
+            rz_stack = bk38_rz_stall_clock_burn_correlation(
+                p_under=0.62,
+                p_kicker_fg=0.68,
+                p_qb_comp=0.64,
+                p_te_slot_yds=0.60,
+                book_combo_implied_prob=0.16,
+                q1_total_pts=float(q1_total_pts),
+                fgs_made_so_far=int(fgs_made_so_far),
+            )
+        return {"live_bayesian_arb": arb, "rz_stall_stack": rz_stack}
+
+    def build_and_audit_dfs_portfolio(
+        self,
+        slate_df: pd.DataFrame,
+        lock_ctx: Optional[DFSLockContext] = None,
+        n_worlds: int = 10_000,
+        n_lineups: int = 20,
+        seed: int = 2026,
+    ) -> Dict[str, Any]:
+        """Surface 5: 10,000-World Correlated Student-t Copula + BK-53 HiGHS MILP + BK-47 10-Gate Audit."""
+        default_corr = {
+            "qb_wr1": 0.42, "qb_wr2": 0.30, "qb_te1": 0.34, "qb_rb1": 0.06,
+            "wr1_wr2": 0.02, "wr1_te1": 0.01, "qb_opp_wr1": 0.16, "rb1_dst": 0.22,
+            "off_opp_dst": -0.45,
+        }
+        worlds = simulate_10k_correlated_dfs_worlds(slate_df, default_corr, n_worlds=n_worlds, df_t=5.0, seed=seed)
+        res = build_and_rank_200pt_portfolio(
+            slate_df, worlds, n_lineups=n_lineups, n_candidates=max(24, n_lineups * 2), min_unique=2, seed=seed
+        )
+        gate_audit = None
+        if lock_ctx is not None and res["portfolio"]:
+            top_idxs = res["portfolio"][0]["player_indices"]
+            top_players = [
+                DFSPlayerInput(
+                    player_id=str(i),
+                    name=str(slate_df.iloc[i]["name"]),
+                    team=str(slate_df.iloc[i]["team"]),
+                    opponent=str(slate_df.iloc[i]["opponent"]),
+                    position=str(slate_df.iloc[i]["position"]),
+                    salary=int(slate_df.iloc[i]["salary"]),
+                    roster_slot=str(slate_df.iloc[i]["position"]),
+                    proj_dk_pts=float(slate_df.iloc[i]["proj_mean"]),
+                )
+                for i in top_idxs
+            ]
+            gate_audit = {
+                "bk47_10gate": evaluate_dfs_10gate_audit(top_players, lock_ctx).to_dict(),
+                "ownership_and_stack": audit_85pct_ownership_and_stack_correlation(top_players),
+            }
+        return {**res, "top_lineup_gate_audit": gate_audit}

@@ -1,0 +1,455 @@
+{
+  "generated_at_utc": "2026-11-25T04:09:02Z",
+  "phase": "Phase 110 (BK-347..BK-351)",
+  "games_covered": 7548,
+  "bitemporal_raw_truncation_2022_max_diff": 0.0,
+  "bk347_rams_dime_and_robber_counter": {
+    "kernel_id": "BK-347",
+    "participation_2023_2025_dime_audit": {
+      "2023": {
+        "la_dime_6db_pct": 14.28,
+        "bal_dime_6db_pct": 1.13,
+        "rest_of_nfl_dime_6db_pct": 10.66
+      },
+      "2024": {
+        "la_dime_6db_pct": 23.94,
+        "bal_dime_6db_pct": 15.63,
+        "rest_of_nfl_dime_6db_pct": 8.95
+      },
+      "2025": {
+        "la_dime_6db_pct": 26.2,
+        "bal_dime_6db_pct": 21.03,
+        "rest_of_nfl_dime_6db_pct": 7.96
+      }
+    },
+    "snap_counts_2026_la_avg_dbs_on_field": 5.238,
+    "snap_counts_2026_rest_of_nfl_avg_dbs": 4.7172,
+    "la_2026_nfl_db_snap_rank": 1,
+    "la_monotonic_dime_climb_verified": true,
+    "rest_of_nfl_monotonic_dime_drop_verified": true,
+    "defenders_per_route": 1.2,
+    "dime_pass_epa_suppression": -0.02753,
+    "protection_counter_epa_delta": 0.10755,
+    "net_dropback_epa_adjustment": 0.08002,
+    "verdict": "SURVIVOR_VERIFIED_ON_PARTICIPATION_AND_SNAPS"
+  },
+  "bk348_sumersports_clock_sticks_tackling": {
+    "kernel_id": "BK-348",
+    "fastest_edge_time_to_pressure_sec": {
+      "Abdul Carter": {
+        "team": "NYG",
+        "ttp_sec": 2.31
+      },
+      "Que Robinson": {
+        "team": "DEN",
+        "ttp_sec": 2.31
+      },
+      "Sam Williams": {
+        "team": "CLE",
+        "ttp_sec": 2.35
+      },
+      "Dallas Turner": {
+        "team": "MIN",
+        "ttp_sec": 2.36
+      },
+      "T.J. Watt": {
+        "team": "PIT",
+        "ttp_sec": 2.41
+      },
+      "Patrick Jones": {
+        "team": "CAR",
+        "ttp_sec": 2.41
+      }
+    },
+    "pbp_2026_past_sticks_top_qb": "C.Stroud",
+    "pbp_2026_past_sticks_bottom_qb": "B.Nix",
+    "stroud_mean_yards_past_sticks": 0.5253,
+    "nix_mean_yards_past_sticks": -3.2404,
+    "love_mean_yards_past_sticks": 0.2011,
+    "stroud_3rd_down_past_sticks": 0.7436,
+    "nix_3rd_down_past_sticks": -1.2317,
+    "stroud_no1_and_nix_no32_replicated": true,
+    "pfr_2026_tackling_verification": {
+      "minkah_fitzpatrick": {
+        "found": true,
+        "player": "Minkah Fitzpatrick",
+        "team": "NYJ",
+        "missed_tackles": 1.0,
+        "tackle_attempts": 56.0,
+        "missed_tackle_rate": 0.01786
+      },
+      "andrew_van_ginkel": {
+        "found": true,
+        "player": "Andrew Van Ginkel",
+        "team": "MIN",
+        "missed_tackles": 5.0,
+        "tackle_attempts": 33.0,
+        "missed_tackle_rate": 0.15152
+      },
+      "dallas_turner_speed_without_finish": {
+        "found": true,
+        "player": "Dallas Turner",
+        "team": "MIN",
+        "missed_tackles": 4.0,
+        "tackle_attempts": 31.0,
+        "missed_tackle_rate": 0.12903
+      }
+    },
+    "coupled_3d_short_of_sticks_vs_elite_tackling_delta": -0.1636,
+    "coupled_3d_short_of_sticks_vs_missed_tackle_front_delta": 0.12167,
+    "verdict": "SURVIVOR_REPLICATED_EXACT_RANKINGS_ON_PBP_AND_PFR"
+  },
+  "bk349_causal_panel_diagnostics": {
+    "kernel_id": "BK-349",
+    "feature_columns": [
+      "dime_6db_rate_diff",
+      "net_sack_ledger_diff",
+      "past_sticks_3d_yac_synergy_diff",
+      "q4_deconfounded_qb_epa_diff",
+      "schedule_rest_days_diff"
+    ],
+    "bitemporal_2022_max_diff": 0.0,
+    "track1_market_columns_count": 0
+  },
+  "bk350_wr_rz_share_vs_conversion": {
+    "kernel_id": "BK-350",
+    "top_10_rz_target_share_leaders": [
+      {
+        "team": "CLE",
+        "receiver": "D.Boston",
+        "rz_targets": 12,
+        "team_rz_targets": 29,
+        "rz_target_share": 0.4138,
+        "rz_tds": 0,
+        "rz_epa_per_tgt": -0.6485,
+        "rz_alpha_quality_score": 0.1272,
+        "profile_class": "HIGH_SHARE_LOW_CONVERSION_REGRESSION_WATCH"
+      },
+      {
+        "team": "NYG",
+        "receiver": "I.Likely",
+        "rz_targets": 12,
+        "team_rz_targets": 33,
+        "rz_target_share": 0.3636,
+        "rz_tds": 5,
+        "rz_epa_per_tgt": 0.9761,
+        "rz_alpha_quality_score": 0.4441,
+        "profile_class": "HIGH_SHARE_ELITE_CONVERTER"
+      },
+      {
+        "team": "MIA",
+        "receiver": "G.Dulcich",
+        "rz_targets": 7,
+        "team_rz_targets": 20,
+        "rz_target_share": 0.35,
+        "rz_tds": 0,
+        "rz_epa_per_tgt": -0.3612,
+        "rz_alpha_quality_score": 0.1272,
+        "profile_class": "HIGH_SHARE_LOW_CONVERSION_REGRESSION_WATCH"
+      },
+      {
+        "team": "NYG",
+        "receiver": "M.Nabers",
+        "rz_targets": 11,
+        "team_rz_targets": 33,
+        "rz_target_share": 0.3333,
+        "rz_tds": 1,
+        "rz_epa_per_tgt": -0.6439,
+        "rz_alpha_quality_score": 0.1451,
+        "profile_class": "HIGH_SHARE_LOW_CONVERSION_REGRESSION_WATCH"
+      },
+      {
+        "team": "GB",
+        "receiver": "M.Golden",
+        "rz_targets": 17,
+        "team_rz_targets": 51,
+        "rz_target_share": 0.3333,
+        "rz_tds": 4,
+        "rz_epa_per_tgt": 0.4275,
+        "rz_alpha_quality_score": 0.2934,
+        "profile_class": "HIGH_SHARE_ELITE_CONVERTER"
+      },
+      {
+        "team": "DAL",
+        "receiver": "C.Lamb",
+        "rz_targets": 21,
+        "team_rz_targets": 64,
+        "rz_target_share": 0.3281,
+        "rz_tds": 6,
+        "rz_epa_per_tgt": 0.1862,
+        "rz_alpha_quality_score": 0.294,
+        "profile_class": "HIGH_SHARE_ELITE_CONVERTER"
+      },
+      {
+        "team": "SEA",
+        "receiver": "J.Smith-Njigba",
+        "rz_targets": 13,
+        "team_rz_targets": 41,
+        "rz_target_share": 0.3171,
+        "rz_tds": 5,
+        "rz_epa_per_tgt": 0.224,
+        "rz_alpha_quality_score": 0.3309,
+        "profile_class": "HIGH_SHARE_ELITE_CONVERTER"
+      },
+      {
+        "team": "DET",
+        "receiver": "A.St. Brown",
+        "rz_targets": 18,
+        "team_rz_targets": 59,
+        "rz_target_share": 0.3051,
+        "rz_tds": 4,
+        "rz_epa_per_tgt": 0.1732,
+        "rz_alpha_quality_score": 0.2453,
+        "profile_class": "HIGH_SHARE_ELITE_CONVERTER"
+      },
+      {
+        "team": "MIN",
+        "receiver": "J.Jefferson",
+        "rz_targets": 10,
+        "team_rz_targets": 33,
+        "rz_target_share": 0.303,
+        "rz_tds": 3,
+        "rz_epa_per_tgt": 0.3747,
+        "rz_alpha_quality_score": 0.2908,
+        "profile_class": "HIGH_SHARE_ELITE_CONVERTER"
+      },
+      {
+        "team": "TEN",
+        "receiver": "W.Robinson",
+        "rz_targets": 10,
+        "team_rz_targets": 34,
+        "rz_target_share": 0.2941,
+        "rz_tds": 3,
+        "rz_epa_per_tgt": 0.173,
+        "rz_alpha_quality_score": 0.2685,
+        "profile_class": "HIGH_SHARE_ELITE_CONVERTER"
+      }
+    ],
+    "boston_vs_golden_conversion_separation_verified": true
+  },
+  "bk351_week12_playoff_leverage_and_kalshi": {
+    "kernel_id": "BK-351",
+    "mc_simulations": 2500,
+    "week12_leverage_board": [
+      {
+        "game_id": "2026_12_GB_LA",
+        "matchup": "GB @ LAR",
+        "home_playoff_swing": 0.3301,
+        "away_playoff_swing": 0.3212,
+        "combined_game_leverage": 0.6513,
+        "leverage_asymmetry_abs": 0.0089,
+        "week12_leverage_rank": 1
+      },
+      {
+        "game_id": "2026_12_CAR_TB",
+        "matchup": "CAR @ TB",
+        "home_playoff_swing": 0.1849,
+        "away_playoff_swing": 0.2677,
+        "combined_game_leverage": 0.4526,
+        "leverage_asymmetry_abs": 0.0829,
+        "week12_leverage_rank": 2
+      },
+      {
+        "game_id": "2026_12_LV_CLE",
+        "matchup": "LV @ CLE",
+        "home_playoff_swing": 0.2289,
+        "away_playoff_swing": 0.1086,
+        "combined_game_leverage": 0.3375,
+        "leverage_asymmetry_abs": 0.1202,
+        "week12_leverage_rank": 3
+      },
+      {
+        "game_id": "2026_12_SEA_SF",
+        "matchup": "SEA @ SF",
+        "home_playoff_swing": 0.0106,
+        "away_playoff_swing": 0.2963,
+        "combined_game_leverage": 0.3069,
+        "leverage_asymmetry_abs": 0.2858,
+        "week12_leverage_rank": 4
+      },
+      {
+        "game_id": "2026_12_ATL_MIN",
+        "matchup": "ATL @ MIN",
+        "home_playoff_swing": 0.2129,
+        "away_playoff_swing": 0.0577,
+        "combined_game_leverage": 0.2705,
+        "leverage_asymmetry_abs": 0.1552,
+        "week12_leverage_rank": 5
+      },
+      {
+        "game_id": "2026_12_NE_LAC",
+        "matchup": "NE @ LAC",
+        "home_playoff_swing": 0.0,
+        "away_playoff_swing": 0.2233,
+        "combined_game_leverage": 0.2233,
+        "leverage_asymmetry_abs": 0.2233,
+        "week12_leverage_rank": 6
+      },
+      {
+        "game_id": "2026_12_NYG_IND",
+        "matchup": "NYG @ IND",
+        "home_playoff_swing": 0.0078,
+        "away_playoff_swing": 0.2098,
+        "combined_game_leverage": 0.2176,
+        "leverage_asymmetry_abs": 0.202,
+        "week12_leverage_rank": 7
+      },
+      {
+        "game_id": "2026_12_DEN_PIT",
+        "matchup": "DEN @ PIT",
+        "home_playoff_swing": 0.1674,
+        "away_playoff_swing": 0.0058,
+        "combined_game_leverage": 0.1733,
+        "leverage_asymmetry_abs": 0.1616,
+        "week12_leverage_rank": 8
+      },
+      {
+        "game_id": "2026_12_BAL_HOU",
+        "matchup": "BAL @ HOU",
+        "home_playoff_swing": 0.1053,
+        "away_playoff_swing": 0.0547,
+        "combined_game_leverage": 0.16,
+        "leverage_asymmetry_abs": 0.0506,
+        "week12_leverage_rank": 9
+      },
+      {
+        "game_id": "2026_12_NO_CIN",
+        "matchup": "NO @ CIN",
+        "home_playoff_swing": 0.0598,
+        "away_playoff_swing": 0.0924,
+        "combined_game_leverage": 0.1522,
+        "leverage_asymmetry_abs": 0.0326,
+        "week12_leverage_rank": 10
+      },
+      {
+        "game_id": "2026_12_CHI_DET",
+        "matchup": "CHI @ DET",
+        "home_playoff_swing": 0.0569,
+        "away_playoff_swing": 0.0822,
+        "combined_game_leverage": 0.1391,
+        "leverage_asymmetry_abs": 0.0253,
+        "week12_leverage_rank": 11
+      },
+      {
+        "game_id": "2026_12_WAS_ARI",
+        "matchup": "WAS @ ARI",
+        "home_playoff_swing": 0.0008,
+        "away_playoff_swing": 0.1338,
+        "combined_game_leverage": 0.1346,
+        "leverage_asymmetry_abs": 0.1329,
+        "week12_leverage_rank": 12
+      },
+      {
+        "game_id": "2026_12_PHI_DAL",
+        "matchup": "PHI @ DAL",
+        "home_playoff_swing": 0.1205,
+        "away_playoff_swing": 0.0076,
+        "combined_game_leverage": 0.1281,
+        "leverage_asymmetry_abs": 0.1129,
+        "week12_leverage_rank": 13
+      },
+      {
+        "game_id": "2026_12_TEN_JAX",
+        "matchup": "TEN @ JAX",
+        "home_playoff_swing": 0.0293,
+        "away_playoff_swing": 0.0,
+        "combined_game_leverage": 0.0293,
+        "leverage_asymmetry_abs": 0.0293,
+        "week12_leverage_rank": 14
+      },
+      {
+        "game_id": "2026_12_KC_BUF",
+        "matchup": "KC @ BUF",
+        "home_playoff_swing": 0.0,
+        "away_playoff_swing": 0.0168,
+        "combined_game_leverage": 0.0168,
+        "leverage_asymmetry_abs": 0.0168,
+        "week12_leverage_rank": 15
+      },
+      {
+        "game_id": "2026_12_NYJ_MIA",
+        "matchup": "NYJ @ MIA",
+        "home_playoff_swing": 0.0,
+        "away_playoff_swing": 0.0068,
+        "combined_game_leverage": 0.0068,
+        "leverage_asymmetry_abs": 0.0068,
+        "week12_leverage_rank": 16
+      }
+    ],
+    "top_3_leverage_games_w12": [
+      "GB @ LAR",
+      "CAR @ TB",
+      "LV @ CLE"
+    ],
+    "car_at_tb_and_gb_at_la_in_top_tier": true,
+    "track1_simulated_playoff_probs": {
+      "ARI": 0.0004,
+      "ATL": 0.0492,
+      "BAL": 0.0396,
+      "BUF": 1.0,
+      "CAR": 0.7572,
+      "CHI": 0.9252,
+      "CIN": 0.9464,
+      "CLE": 0.77,
+      "DAL": 0.1224,
+      "DEN": 0.9956,
+      "DET": 0.9572,
+      "GB": 0.4208,
+      "HOU": 0.1012,
+      "IND": 0.0044,
+      "JAX": 0.9832,
+      "KC": 0.988,
+      "LAC": 0.0,
+      "LAR": 0.3968,
+      "LV": 0.0468,
+      "MIA": 0.0,
+      "MIN": 0.8432,
+      "NE": 0.3212,
+      "NO": 0.0792,
+      "NYG": 0.8076,
+      "NYJ": 0.0044,
+      "PHI": 0.004,
+      "PIT": 0.7992,
+      "SEA": 0.3792,
+      "SF": 0.996,
+      "TB": 0.1156,
+      "TEN": 0.0,
+      "WAS": 0.146
+    },
+    "track2_sim_minus_kalshi_disagreements": {
+      "ARI": 0.0004,
+      "ATL": -0.0608,
+      "BAL": -0.0404,
+      "BUF": 0.02,
+      "CAR": 0.1972,
+      "CHI": 0.0252,
+      "CIN": -0.0236,
+      "CLE": 0.16,
+      "DAL": -0.0876,
+      "DEN": 0.0056,
+      "DET": 0.0672,
+      "GB": 0.0008,
+      "HOU": -0.3188,
+      "IND": 0.0044,
+      "JAX": -0.0068,
+      "KC": 0.008,
+      "LAC": 0.0,
+      "LAR": 0.0068,
+      "LV": -0.0132,
+      "MIA": 0.0,
+      "MIN": -0.0168,
+      "NE": 0.0712,
+      "NO": -0.0008,
+      "NYG": 0.1176,
+      "NYJ": -0.0156,
+      "PHI": -0.016,
+      "PIT": 0.2092,
+      "SEA": -0.1508,
+      "SF": 0.006,
+      "TB": -0.2144,
+      "TEN": 0.0,
+      "WAS": -0.054
+    },
+    "track1_contamination_from_kalshi": 0.0
+  }
+}

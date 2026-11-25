@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-11-25T00:04:56Z",
+  "kdali_theorem_audit": {
+    "kernel_id": "BK-278",
+    "kalman_gain": 0.22,
+    "historical_on_field_baseline": [
+      -2.5,
+      -2.5,
+      -2.5,
+      -2.5,
+      -1.95
+    ],
+    "deconfounded_innovations": [
+      0.0,
+      0.0,
+      0.0,
+      2.5,
+      2.45
+    ],
+    "constant_lineup_terminal_innovation": 0.0,
+    "returning_star_6wk_ir_lift_pts": 2.5,
+    "zero_double_counting_verified": true
+  },
+  "coupled_jacobian_audit": {
+    "kernel_id": "BK-279",
+    "baseline_equilibrium": {
+      "fg_prob_52yd": 0.632706,
+      "fourth_down_go_boost": 0.028114,
+      "expected_margin": 4.302196,
+      "expected_total": 46.437475,
+      "key_3_6_pmf_mass": 0.132622,
+      "home_win_prob": 0.618832,
+      "wr1_alpha_target_share": 0.337749,
+      "conformal_width_80_pts": 35.804646,
+      "pmf_sum": 1.0,
+      "target_simplex_sum": 1.0,
+      "boole_frechet_coherent": true
+    },
+    "jacobian_8x7": {
+      "fg_prob_52yd": {
+        "wind_along_mph": -0.0085,
+        "air_density_idx": -0.18,
+        "coach_4th_agg_diff": 0.0,
+        "kdali_lineup_diff": 0.0,
+        "ref_total_eb": 0.0,
+        "rgi_vocal_score": 0.0,
+        "fast_pressure_diff": 0.0
+      },
+      "fourth_down_go_boost": {
+        "wind_along_mph": 0.00138,
+        "air_density_idx": 0.029221,
+        "coach_4th_agg_diff": 0.0,
+        "kdali_lineup_diff": 0.0,
+        "ref_total_eb": 0.001059,
+        "rgi_vocal_score": 0.0,
+        "fast_pressure_diff": 0.0
+      },
+      "expected_margin": {
+        "wind_along_mph": 0.002169,
+        "air_density_idx": 0.045935,
+        "coach_4th_agg_diff": 2.058047,
+        "kdali_lineup_diff": 0.85,
+        "ref_total_eb": 0.001666,
+        "rgi_vocal_score": 0.38936,
+        "fast_pressure_diff": 11.5
+      },
+      "expected_total": {
+        "wind_along_mph": -0.256688,
+        "air_density_idx": -3.30487,
+        "coach_4th_agg_diff": 0.0,
+        "kdali_lineup_diff": 0.25,
+        "ref_total_eb": 1.002543,
+        "rgi_vocal_score": 0.65,
+        "fast_pressure_diff": 0.0
+      },
+      "key_3_6_pmf_mass": {
+        "wind_along_mph": -0.002196,
+        "air_density_idx": -0.001839,
+        "coach_4th_agg_diff": -0.005787,
+        "kdali_lineup_diff": -0.002651,
+        "ref_total_eb": -0.001244,
+        "rgi_vocal_score": -0.004637,
+        "fast_pressure_diff": -0.032332
+      },
+      "home_win_prob": {
+        "wind_along_mph": 0.000527,
+        "air_density_idx": 0.005856,
+        "coach_4th_agg_diff": 0.054674,
+        "kdali_lineup_diff": 0.022249,
+        "ref_total_eb": -0.001268,
+        "rgi_vocal_score": 0.00589,
+        "fast_pressure_diff": 0.305497
+      },
+      "wr1_alpha_target_share": {
+        "wind_along_mph": 0.00011,
+        "air_density_idx": 0.00235,
+        "coach_4th_agg_diff": 0.0,
+        "kdali_lineup_diff": 0.0,
+        "ref_total_eb": 8.5e-05,
+        "rgi_vocal_score": 0.065,
+        "fast_pressure_diff": 0.0
+      },
+      "conformal_width_80_pts": {
+        "wind_along_mph": -0.098957,
+        "air_density_idx": -1.274385,
+        "coach_4th_agg_diff": 0.0,
+        "kdali_lineup_diff": 0.096379,
+        "ref_total_eb": 0.386517,
+        "rgi_vocal_score": 1.302631,
+        "fast_pressure_diff": 0.0
+      }
+    },
+    "wind_to_fg_to_4thdown_to_pmf_coupled": true,
+    "rgi_to_dirichlet_to_conformal_coupled": true,
+    "kdali_and_pressure_to_winprob_coupled": true,
+    "conservation_exact": true
+  },
+  "bayesratings_6sport_audit": {
+    "kernel_id": "BK-280",
+    "ingested_bayesratings_total": 131,
+    "curated_resources": 112,
+    "methodology_specs": 19,
+    "sports_covered": [
+      "NFL",
+      "NBA",
+      "MLB",
+      "NHL",
+      "CFB",
+      "CBB",
+      "SOCCER"
+    ],
+    "four_one_hot_start_shrinkage": {
+      "NFL": {
+        "posterior_win_prob": 0.5968,
+        "credible_80_band": [
+          0.442,
+          0.7515
+        ]
+      },
+      "NBA": {
+        "posterior_win_prob": 0.5484,
+        "credible_80_band": [
+          0.4356,
+          0.6611
+        ]
+      },
+      "NHL": {
+        "posterior_win_prob": 0.5283,
+        "credible_80_band": [
+          0.4412,
+          0.6154
+        ]
+      },
+      "MLB": {
+        "posterior_win_prob": 0.515,
+        "credible_80_band": [
+          0.4513,
+          0.5787
+        ]
+      },
+      "CFB": {
+        "posterior_win_prob": 0.62,
+        "credible_80_band": [
+          0.4507,
+          0.7893
+        ]
+      },
+      "CBB": {
+        "posterior_win_prob": 0.5909,
+        "credible_80_band": [
+          0.4403,
+          0.7415
+        ]
+      },
+      "SOCCER": {
+        "posterior_win_prob": 0.5625,
+        "credible_80_band": [
+          0.4353,
+          0.6897
+        ]
+      }
+    },
+    "nhl_3way_dixon_coles": {
+      "p_reg_home": 0.46349,
+      "p_reg_draw_ot": 0.16842,
+      "p_reg_away": 0.36809,
+      "p_2way_home_incl_ot": 0.55107
+    },
+    "soccer_3way_dixon_coles": {
+      "p_reg_home": 0.46499,
+      "p_reg_draw_ot": 0.26802,
+      "p_reg_away": 0.26699,
+      "p_2way_home_incl_ot": 0.60436
+    },
+    "mlb_negbin_win_prob": 0.54725,
+    "mlb_variance_to_mean_fano_factor": 2.1071,
+    "devig_comparison_fav_longshot": {
+      "multiplicative": [
+        0.714286,
+        0.285714
+      ],
+      "additive": [
+        0.725,
+        0.275
+      ],
+      "power_longshot_corrected": [
+        0.730822,
+        0.269178
+      ]
+    },
+    "sample_size_80pct_power_at_4pct_edge_minus110": 4452
+  },
+  "orphan_remediation_matrix": {
+    "kernel_id": "BK-281",
+    "total_historical_gaps_audited": 9,
+    "all_remediated_count": 9,
+    "items": [
+      {
+        "item_id": "MAP-08",
+        "legacy_status": "PARKED (intelligence/integration/providers.py & specialists.py)",
+        "new_status": "UNPARKED_AND_WIRED",
+        "resolution": "QBSpecialist now emits clean-vs-pressured EPA/dropback & INT-rate claims backed by c02 + 9-season PFR AdvStats.",
+        "coupled_kernel": "BK-251 / BK-281"
+      },
+      {
+        "item_id": "FARM-C07",
+        "legacy_status": "PARKED (PRE-MUTATTR-1 binary 2-ILB-out fired 1x/season)",
+        "new_status": "UNPARKED_CONTINUOUS",
+        "resolution": "Replaced binary 2-ILB gate with continuous multi-season injury/snap-weighted defensive attrition in DRME.",
+        "coupled_kernel": "BK-283"
+      },
+      {
+        "item_id": "FARM-C11",
+        "legacy_status": "OPEN (PRE-PITFAM-1 Copula PIT & script-conditional RB substitution)",
+        "new_status": "RESOLVED_AND_VERIFIED",
+        "resolution": "Wired Czado discrete PIT validator (BK-273) + score-script conditioned RB usage & Dirichlet zero-sum simplex (BK-276).",
+        "coupled_kernel": "BK-273 / BK-276"
+      },
+      {
+        "item_id": "FARM-C13",
+        "legacy_status": "PARTIAL (PRE-ROOKRAMP-1 noisy per-player BOCPD step)",
+        "new_status": "RESOLVED_POOLED_RAMP",
+        "resolution": "Replaced noisy per-player step breakpoint with pooled positional exponential snap-learning curve 1 - exp(-lambda * week).",
+        "coupled_kernel": "BK-283"
+      },
+      {
+        "item_id": "FARM-C20",
+        "legacy_status": "PARTIAL (OL injury single-season n too small on score margin)",
+        "new_status": "RESOLVED_9YR_PRESSURE",
+        "resolution": "Switched intermediate outcome to 2018-2026 PFR pressure_pct & pocket_time coupled into CSLI.",
+        "coupled_kernel": "BK-251 / BK-282"
+      },
+      {
+        "item_id": "FARM-C29",
+        "legacy_status": "ORPHANED_SE_NULL (fourth_down_aggression normalized_weight=0.0)",
+        "new_status": "WIRED_COUPLED_NFL4TH",
+        "resolution": "Coupled causal coaching 4th-and-short go-rate over league expectation directly to upstream nfl4th v1.0.7.9002 go_boost.",
+        "coupled_kernel": "BK-265 / BK-279 / BK-282"
+      },
+      {
+        "item_id": "FARM-C30",
+        "legacy_status": "PARKED (PRE-CREW-1 date-bridge lost 90% of games)",
+        "new_status": "UNPARKED_EXACT_OLD_GAME_ID",
+        "resolution": "Joined officials.game_id == schedules.old_game_id across 130 Referee crews (1999-2026) with Empirical-Bayes m=25 shrinkage.",
+        "coupled_kernel": "BK-269"
+      },
+      {
+        "item_id": "FARM-C33",
+        "legacy_status": "PARTIAL (wind_axis_term lacked stadium station wind direction)",
+        "new_status": "UNPARKED_OPEN_METEO_AZIMUTH",
+        "resolution": "Wired Open-Meteo kickoff-hour wind_direction_10m x stadium compass azimuth -> (W_parallel, W_cross) coupled to FG & PMF.",
+        "coupled_kernel": "BK-269 / BK-279"
+      },
+      {
+        "item_id": "FARM-C35",
+        "legacy_status": "ORPHANED_SE_NULL (pressure_timing_weight normalized_weight=0.0)",
+        "new_status": "WIRED_COUPLED_CSLI",
+        "resolution": "Weighted PFR pressure rates by inverse pocket_time (<2.5s fast pressure +57% sack conversion) inside CSLI.",
+        "coupled_kernel": "BK-282"
+      }
+    ]
+  },
+  "csli_drme_summary": {
+    "n_games": 3300,
+    "csli_std": 0.19597,
+    "drme_std": 0.48904
+  }
+}

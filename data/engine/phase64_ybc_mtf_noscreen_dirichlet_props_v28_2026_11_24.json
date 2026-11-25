@@ -1,0 +1,125 @@
+{
+  "schema": "PHASE64_YBC_MTF_NOSCREEN_DIRICHLET_PROPS_V28",
+  "generation": "V28",
+  "phase": 64,
+  "kernels": [
+    "BK-165",
+    "BK-166",
+    "BK-167",
+    "BK-168",
+    "BK-169",
+    "BK-170"
+  ],
+  "generated_at": "2026-11-24T17:58:17Z",
+  "elapsed_sec": 92.86,
+  "zero_bookmaker_verified": true,
+  "markets": {
+    "qb_passing_yards": {
+      "n_oos_player_weeks": 4560,
+      "v24_ref_mae": 57.719,
+      "v28_mae": 57.697,
+      "blind_2024_2026_mae": 56.028,
+      "n_aci_80_coverage": 0.8046,
+      "n_aci_80_winkler": 253.084,
+      "n_aci_90_coverage": 0.9128,
+      "n_aci_90_winkler": 297.172
+    },
+    "rb_rushing_yards": {
+      "n_oos_player_weeks": 4426,
+      "v24_ref_mae": 25.798,
+      "v28_mae": 25.798,
+      "blind_2024_2026_mae": 26.39,
+      "n_aci_80_coverage": 0.7999,
+      "n_aci_80_winkler": 119.094,
+      "n_aci_90_coverage": 0.8994,
+      "n_aci_90_winkler": 147.783
+    },
+    "wr_te_receiving_yards": {
+      "n_oos_player_weeks": 10577,
+      "v24_ref_mae": 26.121,
+      "v28_mae": 26.074,
+      "blind_2024_2026_mae": 25.474,
+      "n_aci_80_coverage": 0.8058,
+      "n_aci_80_winkler": 115.878,
+      "n_aci_90_coverage": 0.9115,
+      "n_aci_90_winkler": 140.758
+    },
+    "wr_te_receptions": {
+      "n_oos_player_weeks": 10577,
+      "v24_ref_mae": 1.615,
+      "v28_mae": 1.615,
+      "blind_2024_2026_mae": 1.604,
+      "n_aci_80_coverage": 0.7988,
+      "n_aci_80_winkler": 7.318,
+      "n_aci_90_coverage": 0.9028,
+      "n_aci_90_winkler": 8.763
+    }
+  },
+  "dirichlet_vacancy_sample": {
+    "n_sims": 8000,
+    "team_td_budget": 1.82,
+    "wr_vacancy_te_boost_applied": true,
+    "reallocation_table": [
+      {
+        "player": "WR1_ALPHA_OUT",
+        "position": "WR",
+        "is_out": true,
+        "baseline_target_share": 0.347174,
+        "mean_target_share": 0.0,
+        "share_delta_from_vacancy": -0.347174,
+        "sim_lead_team_rec_yds_prob": 0.0,
+        "p50_rec_yds": 0.0,
+        "p90_rec_yds": 0.0,
+        "expected_tds_conserved": 0.0
+      },
+      {
+        "player": "WR2",
+        "position": "WR",
+        "is_out": false,
+        "baseline_target_share": 0.21511,
+        "mean_target_share": 0.294196,
+        "share_delta_from_vacancy": 0.079087,
+        "sim_lead_team_rec_yds_prob": 0.37925,
+        "p50_rec_yds": 80.73,
+        "p90_rec_yds": 145.43,
+        "expected_tds_conserved": 0.533068
+      },
+      {
+        "player": "WR3",
+        "position": "WR",
+        "is_out": false,
+        "baseline_target_share": 0.132065,
+        "mean_target_share": 0.179423,
+        "share_delta_from_vacancy": 0.047358,
+        "sim_lead_team_rec_yds_prob": 0.117,
+        "p50_rec_yds": 46.93,
+        "p90_rec_yds": 99.88,
+        "expected_tds_conserved": 0.319903
+      },
+      {
+        "player": "TE1_RAMS_FUNNEL",
+        "position": "TE",
+        "is_out": false,
+        "baseline_target_share": 0.197232,
+        "mean_target_share": 0.377496,
+        "share_delta_from_vacancy": 0.180264,
+        "sim_lead_team_rec_yds_prob": 0.4885,
+        "p50_rec_yds": 89.72,
+        "p90_rec_yds": 153.37,
+        "expected_tds_conserved": 0.70589
+      },
+      {
+        "player": "RB1",
+        "position": "RB",
+        "is_out": false,
+        "baseline_target_share": 0.10842,
+        "mean_target_share": 0.148885,
+        "share_delta_from_vacancy": 0.040465,
+        "sim_lead_team_rec_yds_prob": 0.01525,
+        "p50_rec_yds": 24.75,
+        "p90_rec_yds": 56.84,
+        "expected_tds_conserved": 0.261139
+      }
+    ]
+  }
+}

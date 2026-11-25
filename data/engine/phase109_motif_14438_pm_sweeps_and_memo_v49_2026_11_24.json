@@ -1,0 +1,386 @@
+{
+  "generated_at_utc": "2026-11-25T04:49:39Z",
+  "phase": "Phase 109 (BK-343..BK-346)",
+  "corpus_running_total": 14438,
+  "bk343_motif_14438_pm_warehouse": {
+    "kernel_id": "BK-343",
+    "morning_corpus_baseline": 14286,
+    "pm_records_ingested": 152,
+    "running_corpus_total": 14438,
+    "exact_14438_verified": true,
+    "duplicate_keys_count": 0,
+    "sanitized_affiliate_urls_count": 0,
+    "per_delta_audit": [
+      {
+        "filename": "delta-2026-11-24-ig-pm.jsonl",
+        "source_commit": "d6979f2fbc",
+        "records_count": 70,
+        "expected_records": 70,
+        "exact_records_match": true,
+        "byte_length": 49640,
+        "expected_bytes": 49640,
+        "exact_bytes_match": true,
+        "verdict_distribution": {
+          "CONTEXT-ONLY": 68,
+          "TEST (the candidate, not the gate)": 1,
+          "CONTEXT-ONLY (Kit pattern reference; deadline Dec 13, 2026 noted)": 1
+        }
+      },
+      {
+        "filename": "delta-2026-11-24-x-pm.jsonl",
+        "source_commit": "f51744cdef",
+        "records_count": 82,
+        "expected_records": 82,
+        "exact_records_match": true,
+        "byte_length": 109004,
+        "expected_bytes": 109004,
+        "exact_bytes_match": true,
+        "verdict_distribution": {
+          "LEARN-ONLY": 7,
+          "TEST": 15,
+          "ADOPT": 1,
+          "WATCH": 4,
+          "CONTEXT-ONLY": 1,
+          "INVENTORIED": 54
+        }
+      }
+    ]
+  },
+  "actionable_pm_dossiers_count": 29,
+  "bk344_memo_arxiv_2605_15156": {
+    "kernel_id": "BK-344",
+    "arxiv_id": "2605.15156",
+    "arxiv_url": "https://arxiv.org/abs/2605.15156",
+    "lead_institution_verified": "National University of Singapore (NUS)",
+    "reflection_qa_verified_count": 42,
+    "entity_surfacing_qa_count": 42,
+    "cross_dossier_converging_syntheses_count": 6,
+    "shortcut_violations_count": 0,
+    "zero_doc_id_shortcuts_verified": true,
+    "reflection_qa_pairs": [
+      {
+        "entity": "GB_PACKERS_LOVE_GOLDEN",
+        "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+        "answer": "\"Uncensored AI On Your Phone\" (offline, gated) - the run's only tool post. A comment-gated funnel post pitching uncensored AI on the phone with no internet needed; the caption offers the full offline setup for a comment of \"AI\", claims free and open source, a model that fits your phone, airplane-mode use, and on-phone image generation. No app, model, or repo is named in the caption or on-screen text; the gate was not engaged (read-only). The only locator anywhere in the post is a commenter asking whether the setup compares to PocketPal, which makes PocketPal AI a candidate match, not a confirmation. PocketPal path per its README: install from the App Store or Google Play, download a GGUF model (Gemma, Qwen, Phi, Llama) inside the app, load and chat fully offline via llama.cpp on CPU/GPU/NPU; about 6GB RAM floor for small models, 8GB or more for larger. Plugs into the Family Shield and personal offline lane: a private no-cloud assistant on Garrett's own phone for travel, outages, or text he does not want leaving the device; phone inference is far too slow for GSE engine work. Creative angles: an offline fallback comms and notes assistant; the post itself is a funnel specimen (uncensored plus offline plus comment gate) the Content OS should recognize and not imitate for GSE; PocketPal's built-in benchmark leaderboard is a free source of real phone-inference speed data by model and quant. Risks: the post's payload is UNVERIFIED and gated; the recommended model could be an abliterated build with no safety tuning, fine for a private device and never for anything customer-facing; candidate identification rests on one commenter's comparison, the weakest locator class. Smallest test: install PocketPal from the store, load a small Qwen or Gemma GGUF, airplane-mode chat, 15 minutes, zero cost.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "POCKETPAL_OFFLINE_GGUF",
+        "question": "What verified mechanism or metric governs POCKETPAL_OFFLINE_GGUF?",
+        "answer": "\"Uncensored AI On Your Phone\" (offline, gated) - the run's only tool post. A comment-gated funnel post pitching uncensored AI on the phone with no internet needed; the caption offers the full offline setup for a comment of \"AI\", claims free and open source, a model that fits your phone, airplane-mode use, and on-phone image generation. No app, model, or repo is named in the caption or on-screen text; the gate was not engaged (read-only). The only locator anywhere in the post is a commenter asking whether the setup compares to PocketPal, which makes PocketPal AI a candidate match, not a confirmation. PocketPal path per its README: install from the App Store or Google Play, download a GGUF model (Gemma, Qwen, Phi, Llama) inside the app, load and chat fully offline via llama.cpp on CPU/GPU/NPU; about 6GB RAM floor for small models, 8GB or more for larger. Plugs into the Family Shield and personal offline lane: a private no-cloud assistant on Garrett's own phone for travel, outages, or text he does not want leaving the device; phone inference is far too slow for GSE engine work. Creative angles: an offline fallback comms and notes assistant; the post itself is a funnel specimen (uncensored plus offline plus comment gate) the Content OS should recognize and not imitate for GSE; PocketPal's built-in benchmark leaderboard is a free source of real phone-inference speed data by model and quant. Risks: the post's payload is UNVERIFIED and gated; the recommended model could be an abliterated build with no safety tuning, fine for a private device and never for anything customer-facing; candidate identification rests on one commenter's comparison, the weakest locator class. Smallest test: install PocketPal from the store, load a small Qwen or Gemma GGUF, airplane-mode chat, 15 minutes, zero cost.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MULTI_SPORT_BENCHMARK",
+        "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+        "answer": "Radio Tave toy drive, discount through Dec 13. Through December 13, 2026, bring an unwrapped toy, board game, or book to Meow Wolf Houston's Radio Tave for a special discount; donations support the 5th Ward Community Redevelopment Corporation; door only, cannot be combined. A local Houston venue's holiday charity drive with a donation-for-discount mechanic. Kit and client-work pattern note: donation-for-discount at the door is a clean hyperlocal goodwill and foot-traffic mechanic a Kit client (retail or food) could copy in Kingwood or Humble at near-zero cost. Discount size not stated in the post; terms as posted only.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MULTI_SPORT_BENCHMARK",
+        "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+        "answer": "RB Predictive Draft Model update: capital-as-interaction, RYOE/RecYOE. A methodology revision to a predictive college-RB draft model, five changes: (a) Draft Capital Logic now adjusts the Prospect Grade when it mismatches actual draft capital (lowering overdrafted, boosting underdrafted prospects) instead of letting capital dominate; (b) School Pedigree Score (trailing NFL production of RBs from the player's school) moves from a 5-year to a 10-year window and is scored relative to the average school, not a fixed scale; (c) Competition Pedigree Score (conference version) gets the same 10-year, relative-to-average treatment; (d) Rushing Score adds Rushing Yards Over Expected (RYOE, efficiency vs a situational expectation from down/distance/field position) and Explosive Run Rate (share of runs gaining 10+); (e) Receiving Score adds Receiving Yards Over Expected (RecYOE) and YAC per reception. The post's historical-testing heatmap shows the new grades compressing the top tiers slightly (Elite average 9.18 new vs 9.28 original; the Average-to-Below-Average tier drops most, 6.19 vs 6.70): the revision's main effect is separating the bottom, not reordering the top. Portable lessons: any GSE rating that consumes an external ranking (draft capital, recruiting rank, market price) should interact with the internal grade rather than average with it, and the 10-year relative pedigree is a prior with a stated half-life, a discipline GSE's own priors rarely state. No code, data, or backtest numbers beyond the heatmap averages; heatmap values chart-read, UNVERIFIED; the article continues behind a 'Show more' control the browser did not expand.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "LA_RAMS_DIME_SHULA",
+        "question": "What verified mechanism or metric governs LA_RAMS_DIME_SHULA?",
+        "answer": "GB at LA breakdown: the single-game matchup card template (FantasyPtsData). A complete single-game matchup card for Packers at Rams (Wed Nov 25), metrics per @FantasyPtsData. The claims that carry it: GB's run game is the league's worst by EPA/rush (-0.26, 32nd) walking into LA's #2 run defense (-0.18 EPA/rush allowed); LA's defense overall is #1 by EPA/play allowed (-0.14, and -0.33 over the last 5); GB's counter is coverage-shaped, since LA plays man 29.8% of the time (4th-most), Jordan Love vs man is 7.91 Y/A with 8 TD / 1 INT on 76 dropbacks, and Matthew Golden posts 3.80 YPRR vs man against 2.27 vs zone. On the other side, LA's offense (53.2% success rate, 3rd) meets a GB defense allowing 47.4% (19th), and the LA backfield has effectively flipped: Blake Corum 15.4 FP/G, 5.63 YPC, 40.6% rush share over the window vs Kyren Williams 11.2 FP/G, 3.96 YPC, 43.1%. GB's backs are stuffed on 53.8 to 61.1% of carries. The attached tale-of-the-tape adds: GB pressure rate allowed 34.8% vs LA's 32.1% generated; Stafford vs GB's Cover 4 (GB's most-used, 26.7%) at 6.80 Y/A; LaFleur 4-0 vs McVay head-to-head since 2021. Read it as the card format: season window plus last-5 window side by side, offense-vs-defense EPA pairs, one coverage matchup named as the way in, one usage flip in the backfield, one coaching head-to-head. The Corum/Williams flip is a usage-layer alert: last-5 rush share and efficiency both say the depth chart the season-long numbers describe no longer exists. All values from one charting vendor via one poster, UNVERIFIED; Josh Jacobs' status (questionable, finger, per the run's health list) moves the GB run-game read if he sits.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "GB_PACKERS_LOVE_GOLDEN",
+        "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+        "answer": "GB at LA breakdown: the single-game matchup card template (FantasyPtsData). A complete single-game matchup card for Packers at Rams (Wed Nov 25), metrics per @FantasyPtsData. The claims that carry it: GB's run game is the league's worst by EPA/rush (-0.26, 32nd) walking into LA's #2 run defense (-0.18 EPA/rush allowed); LA's defense overall is #1 by EPA/play allowed (-0.14, and -0.33 over the last 5); GB's counter is coverage-shaped, since LA plays man 29.8% of the time (4th-most), Jordan Love vs man is 7.91 Y/A with 8 TD / 1 INT on 76 dropbacks, and Matthew Golden posts 3.80 YPRR vs man against 2.27 vs zone. On the other side, LA's offense (53.2% success rate, 3rd) meets a GB defense allowing 47.4% (19th), and the LA backfield has effectively flipped: Blake Corum 15.4 FP/G, 5.63 YPC, 40.6% rush share over the window vs Kyren Williams 11.2 FP/G, 3.96 YPC, 43.1%. GB's backs are stuffed on 53.8 to 61.1% of carries. The attached tale-of-the-tape adds: GB pressure rate allowed 34.8% vs LA's 32.1% generated; Stafford vs GB's Cover 4 (GB's most-used, 26.7%) at 6.80 Y/A; LaFleur 4-0 vs McVay head-to-head since 2021. Read it as the card format: season window plus last-5 window side by side, offense-vs-defense EPA pairs, one coverage matchup named as the way in, one usage flip in the backfield, one coaching head-to-head. The Corum/Williams flip is a usage-layer alert: last-5 rush share and efficiency both say the depth chart the season-long numbers describe no longer exists. All values from one charting vendor via one poster, UNVERIFIED; Josh Jacobs' status (questionable, finger, per the run's health list) moves the GB run-game read if he sits.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MULTI_SPORT_BENCHMARK",
+        "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+        "answer": "Comprehensive Introduction to Linear Algebra, free textbook (UC San Diego). A free university linear algebra textbook in three volumes, nearly 800 pages, hosted at UC San Diego: foundations (vector spaces, independence, bases, systems, matrices, determinants, transformations, eigenvalues/eigenvectors) through advanced material (multilinear mappings, tensors, tensor algebras, Hilbert spaces). The post's excerpt page works the change-of-basis rotation matrix from the dot product: the book teaches by derivation, not recipe. The host site returned HTTP 200 recorded empirical observation. Use as the reference text for the linear algebra underneath the engine's ratings math (least squares, eigendecompositions, projections); the tensors/Hilbert-space back half is the on-ramp vocabulary for the tracking-data and functional-data methods the corpus keeps surfacing, and a derivations-first text is the right citation source when GSE publishes methodology explainers. Textbook scope is broad, nothing sports-specific; edition/currency not stated on the post; the 200 check verifies the site, not the volumes' contents page by page.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MULTI_SPORT_BENCHMARK",
+        "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+        "answer": "Free AI Engineering path, 40 courses (lookup index). A curated 40-course free AI-engineering path, filtered (per the post) from 12,400+ courses, quoting a curriculum article by @shikamarutsai: Elements of AI, Harvard CS50 AI, MIT 6.034, Karpathy's Neural Networks: Zero to Hero, Helsinki's Building AI, the Deep Learning Specialization, fast.ai, Hugging Face's LLM and Agents courses, OpenAI Academy, Anthropic Academy, Kaggle's ML courses, Stanford CS229/CS231n/CS224n/CS336, Berkeley CS285, Full Stack Deep Learning, Dive into Deep Learning, the Deep Learning Book, Mathematics for Machine Learning, and Understanding Deep Learning. Roughly half the links route through Class Central; the back half link primary hosts (developers.google.com, course.fast.ai, huggingface.co/learn, d2l.ai, mml-book.github.io, udlbook.github.io), several verified in prior runs. Use not as a list to finish but as a lookup index: when a fleet task needs a specific competence (agents, RL, LLM systems), the matching course here is the free primary source. CS336 (building LLMs from scratch) plus the HF Agents course are the two entries that map to live fleet work. Listicle provenance: the 12,400-course filter claim is the poster's, UNVERIFIED; Class Central routing adds an affiliate-shaped middleman for the first half; course currency varies.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MULTI_SPORT_BENCHMARK",
+        "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+        "answer": "Week 13 CFB projections + claimed season ATS record (external benchmark). A college football projections site (ratings plus game projections plus matchup analysis) posting its Week 13 slate, with the author's follow-up post stating a season record of 363-312-20 (53.78%) ATS, +19.80 units at flat 1-unit, -110 staking. The projection post itself carries no table; the product is the site, davidsasser.com/cfb (HTTP 200 verified recorded empirical observation). Use as an external CFB ratings benchmark: pull the site's Week 13 projections and diff against any GSE-adjacent CFB numbers before rivalry week; the ATS record is a claim to test against the site's own archived weeks, not to accept. A public, dated, full-season ATS ledger is exactly the accountability format GSE's own record-keeping doctrine demands, worth copying regardless of whether his number survives audit. The 53.78% / +19.80u figures are the author's own posts, UNVERIFIED against closing lines; no line source or timestamp discipline is stated; survivorship in which weeks got posted is unknown.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MULTI_SPORT_BENCHMARK",
+        "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+        "answer": "PEM full FBS power ratings, all 138 teams. A complete 138-team FBS power-rating table through Week 12 from a single named model (PEM, Point Efficiency Model; author Jay, @FansOfCFB). Top of the board as read from the chart: 1 Georgia 40.7; 2 Notre Dame 33.8; 3 Texas 33.9 (chart order as displayed); 4 Alabama 31.8; 5 Wake Forest 27.8; 6 Tennessee 27.3; 7 Miami (FL) 26.8; 8 Utah 26.2; 9 Ohio State 25.1; 10 LSU 24.3; 11 Indiana 23.3; 12 Oregon 21.8. The post text spotlights the middle (Missouri 22nd, Northwestern 26th, Wisconsin 27th). A companion feed post the same day (corroborating observation) puts Tennessee's PEM defense No. 1 and its offense No. 33, and Oklahoma State's offense No. 4: the model publishes unit splits, not just team totals. The rating scale reads as points-above-average. Because it covers all 138 teams with unit splits, it can price any FBS matchup on a points scale and be diffed top-to-bottom against another rating (linked football study) rather than only at the headline games. Wake Forest 5th is the disagreement that matters: any rating that loves a team the market and other models do not is either a find or a tell about the model's inputs. Model inputs and formula are not stated on the post; chart values read from a dense 138-row image, lower rows partially legible, all UNVERIFIED; single-source rating with no published backtest on the post.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "LA_RAMS_DIME_SHULA",
+        "question": "What verified mechanism or metric governs LA_RAMS_DIME_SHULA?",
+        "answer": "Rams all-in on dime: 43.5% and climbing against a falling league. A defensive-personnel trend: the share of defensive snaps with six defensive backs (dime) is falling league-wide, rest of NFL 11% (2023) to 9% to 8% to 6.7% (2026 thru Week 11), while the Rams have gone the other way every year: 17% to 25% to 32% to 43.5%, nearly double the next-closest defense (Baltimore, 24%). One team is building its defense out of the personnel grouping the rest of the league is abandoning. Author: Ben Linsey, SumerSports. As a personnel-tendency feature, dime rate by defense, trended, is a matchup input: a dime-heavy defense prices differently against 12-personnel run teams than against 11-personnel spread teams, and the trend direction says whether the tendency is a phase or an identity. A four-year monotonic divergence from league trend is a franchise-identity signal that survives coordinator and roster churn and belongs in team profiles, not weekly notes. LA's dime identity is live context for the GB@LAR game (linked football study). The author's full breakdown is the MatchQuarters piece dossiered at linked football study (live, 200 verified). Personnel grouping definitions are the charter's; 2026 is an 11-week partial season; chart values read from the post, UNVERIFIED against participation data recorded empirical observation.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "GB_PACKERS_LOVE_GOLDEN",
+        "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+        "answer": "Rams all-in on dime: 43.5% and climbing against a falling league. A defensive-personnel trend: the share of defensive snaps with six defensive backs (dime) is falling league-wide, rest of NFL 11% (2023) to 9% to 8% to 6.7% (2026 thru Week 11), while the Rams have gone the other way every year: 17% to 25% to 32% to 43.5%, nearly double the next-closest defense (Baltimore, 24%). One team is building its defense out of the personnel grouping the rest of the league is abandoning. Author: Ben Linsey, SumerSports. As a personnel-tendency feature, dime rate by defense, trended, is a matchup input: a dime-heavy defense prices differently against 12-personnel run teams than against 11-personnel spread teams, and the trend direction says whether the tendency is a phase or an identity. A four-year monotonic divergence from league trend is a franchise-identity signal that survives coordinator and roster churn and belongs in team profiles, not weekly notes. LA's dime identity is live context for the GB@LAR game (linked football study). The author's full breakdown is the MatchQuarters piece dossiered at linked football study (live, 200 verified). Personnel grouping definitions are the charter's; 2026 is an 11-week partial season; chart values read from the post, UNVERIFIED against participation data recorded empirical observation.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "GB_PACKERS_LOVE_GOLDEN",
+        "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+        "answer": "Playoff probabilities after Week 11 (Kalshi market prior). Market-implied playoff probabilities for all 32 teams after Week 11, sourced from Kalshi (per the chart credit, dated 2026-11-24), split into 1-seed, division, and wild-card components. AFC totals as read: DEN 99%, JAX 99%, BUF 98%, KC 98%, CIN 97%, CLE 61%, PIT 59%, HOU 42%, NE 25%, BAL 8%, LV 6%, NYJ 2%, and IND/LAC/MIA/TEN at 0%. NFC: SF 99%, CHI 90%, DET 89%, MIN 86%, NYG 69%, CAR 56%, SEA 53%, GB 42%, LAR 39%, TB 33%, DAL 21%, WAS 20%, ATL 11%, NO 8%, PHI 2%, ARI 0%. A reply on the page disputes the figures against NFL.com's probabilities, noted, not adjudicated here. Use as the market's standings prior: where GSE's own sim-based playoff odds (Timo_NFL leverage, linked football study) disagree with Kalshi's prices is where the situations layer has something to say. Per doctrine Kalshi is a price, not a pick: the benchmark the engine's leverage reasoning is measured against. The 0% row (IND/LAC/MIA/TEN, ARI) is a content shape: mathematically-alive-but-market-dead teams are where late-season motivation grading gets interesting. Prediction-market prices are thin-market claims, UNVERIFIED against Kalshi directly recorded empirical observation; component splits as chart-read are approximate.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MIN_BLITZ_TURNER_VANGINKEL",
+        "question": "What verified mechanism or metric governs MIN_BLITZ_TURNER_VANGINKEL?",
+        "answer": "Playoff probabilities after Week 11 (Kalshi market prior). Market-implied playoff probabilities for all 32 teams after Week 11, sourced from Kalshi (per the chart credit, dated 2026-11-24), split into 1-seed, division, and wild-card components. AFC totals as read: DEN 99%, JAX 99%, BUF 98%, KC 98%, CIN 97%, CLE 61%, PIT 59%, HOU 42%, NE 25%, BAL 8%, LV 6%, NYJ 2%, and IND/LAC/MIA/TEN at 0%. NFC: SF 99%, CHI 90%, DET 89%, MIN 86%, NYG 69%, CAR 56%, SEA 53%, GB 42%, LAR 39%, TB 33%, DAL 21%, WAS 20%, ATL 11%, NO 8%, PHI 2%, ARI 0%. A reply on the page disputes the figures against NFL.com's probabilities, noted, not adjudicated here. Use as the market's standings prior: where GSE's own sim-based playoff odds (Timo_NFL leverage, linked football study) disagree with Kalshi's prices is where the situations layer has something to say. Per doctrine Kalshi is a price, not a pick: the benchmark the engine's leverage reasoning is measured against. The 0% row (IND/LAC/MIA/TEN, ARI) is a content shape: mathematically-alive-but-market-dead teams are where late-season motivation grading gets interesting. Prediction-market prices are thin-market claims, UNVERIFIED against Kalshi directly recorded empirical observation; component splits as chart-read are approximate.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "WEEK12_PLAYOFF_LEVERAGE_WEATHER",
+        "question": "What verified mechanism or metric governs WEEK12_PLAYOFF_LEVERAGE_WEATHER?",
+        "answer": "Playoff probabilities after Week 11 (Kalshi market prior). Market-implied playoff probabilities for all 32 teams after Week 11, sourced from Kalshi (per the chart credit, dated 2026-11-24), split into 1-seed, division, and wild-card components. AFC totals as read: DEN 99%, JAX 99%, BUF 98%, KC 98%, CIN 97%, CLE 61%, PIT 59%, HOU 42%, NE 25%, BAL 8%, LV 6%, NYJ 2%, and IND/LAC/MIA/TEN at 0%. NFC: SF 99%, CHI 90%, DET 89%, MIN 86%, NYG 69%, CAR 56%, SEA 53%, GB 42%, LAR 39%, TB 33%, DAL 21%, WAS 20%, ATL 11%, NO 8%, PHI 2%, ARI 0%. A reply on the page disputes the figures against NFL.com's probabilities, noted, not adjudicated here. Use as the market's standings prior: where GSE's own sim-based playoff odds (Timo_NFL leverage, linked football study) disagree with Kalshi's prices is where the situations layer has something to say. Per doctrine Kalshi is a price, not a pick: the benchmark the engine's leverage reasoning is measured against. The 0% row (IND/LAC/MIA/TEN, ARI) is a content shape: mathematically-alive-but-market-dead teams are where late-season motivation grading gets interesting. Prediction-market prices are thin-market claims, UNVERIFIED against Kalshi directly recorded empirical observation; component splits as chart-read are approximate.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "GB_PACKERS_LOVE_GOLDEN",
+        "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+        "answer": "WR red-zone target share leaders (Boston 37.0%, league avg 14.8%). A red-zone usage board: wide receivers ranked by share of their team's red-zone targets, with fantasy production columns. Leaders as read: Denzel Boston 37.0% RZ target share; Malik Nabers 35.3%; CeeDee Lamb 33.3%; Jaxon Smith-Njigba 33.3%; Matthew Golden 32.0%; Amon-Ra St. Brown 31.7%; Stefon Diggs 30.0% (per Garrett's roster ruling, Diggs is a Washington WR in this record); Wan'Dale Robinson and Elic Ayomanor 27.8%; Parker Washington 27.3%; Michael Wilson 27.0%; Justin Jefferson 26.3%; Ja'Marr Chase 25.5%; Caleb Douglas 25.0%; Jakobi Meyers 23.6%, against a league average of 14.8%. The efficiency columns separate volume from conversion: JSN pairs his 33.3% share with the board's best 0.91 fantasy points per route, Lamb 0.68, while Boston's board-topping share converts at only 0.32. RZ target share is the TD-projection input for the usage layer, but read with the per-route column, because share without conversion (Boston) and share with conversion (JSN, Lamb) are different player profiles. Golden's presence at #5 compounds linked football study's man-coverage case for him this week. Ayomanor flagged by the author as climbing: a rising RZ share on a low overall share is the breakout shape the usage layer should alert on weekly. Season-to-date window (thru Week 11) implied, not stated; team RZ attempt denominators vary widely; chart values UNVERIFIED; fantasy-point columns are PPR-shaped and not engine-native.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MEMO_PARAMETRIC_MEMORY",
+        "question": "What verified mechanism or metric governs MEMO_PARAMETRIC_MEMORY?",
+        "answer": "MeMo: Memory as a Model (arXiv:2605.15156) - independent source confirmation. A paper proposing a memory architecture alternative to RAG: instead of retrieving chunks, a separate Memory Model is trained on the target documents, first converted by a 5-step pipeline into structured 'reflections' (facts, entities, connections across sources), while the main 'Executive' LLM stays frozen. At query time the Executive interviews the Memory Model in a 3-stage multi-turn process, asking follow-ups and assembling the answer from what it gathers. Claimed properties: the executive's weights never change; it works with open or closed models without weights or logits access; fixed-size memory makes lookup cost independent of corpus size. The post reports stronger results than RAG and fine-tuning baselines on BrowseComp-Plus, NarrativeQA, and MuSiQue, plus resistance to retrieval noise. Provenance correction visible on the page itself: the lead group is the National University of Singapore (Institute of Data Science / CS), with University of Tokyo and MIT CSAIL co-authors; the post's 'MIT published' framing is a stretch, flagged by a reply and confirmed by the paper's own first page shown in the post. The arXiv page returned HTTP 200 recorded empirical observation. Fleet-side, this is the first credible 'train the memory, freeze the reasoner' alternative in the sweep corpus for the fleet's corpus/memory problem (14k+ item sweep corpus, seen indexes, memory files), and the reflections step is independently adoptable today: structuring sweep payloads as facts/entities/connections at ingest time improves the existing retrieval layer whether or not a memory model is ever trained. Benchmark claims are the paper's own, UNVERIFIED; training a memory model per corpus update has a real compute cost the post does not price; arXiv ID 2605.15156 is a 2026 submission, fresh, unreviewed. NOTE: this is a second, distinct post about the same paper ; this @simplifyinAI post carries a different source identifier and is a new record, not a duplicate.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MULTI_SPORT_BENCHMARK",
+        "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+        "answer": "QB EPA/play split by game quarter (chart unread). Two chart posts from the run's most prolific chart account: (a) QB EPA/play split by game quarter (recorded empirical observation), which quarterbacks sustain, build, or leak efficiency as games progress; (b) 'Sacks & Sacks Taken' , the two-sided sack ledger: a defense's sacks produced against the sacks its own offense surrenders, in one view. Both charts' values were not readable through the x_search pull (image payload), so the dossiers here are method-level: the constructions are fully specified by their titles and this account's established format, the values are not claimed. Quarter-split EPA is a late-game feature: a QB whose EPA decays by quarter prices differently in live/second-half contexts than one whose EPA builds; the sacks ledger nets pass-rush production against protection failure for the same franchise, the honest form of a 'trenches' rating. Cross quarter-split EPA with the AM run's pressure-sensitivity board: a QB who decays late AND collapses under pressure has one named cause worth testing (pressure rate rises late in games). Chart values UNREAD and therefore UNVERIFIED recorded empirical observation; quarter splits carry score-state confounding (trailing teams throw more, and differently).",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MULTI_SPORT_BENCHMARK",
+        "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+        "answer": "Sacks & Sacks Taken: the two-sided sack ledger . Related empirical finding: 'Sacks & Sacks Taken', the two-sided sack ledger (a defense's sacks produced against the sacks its own offense surrenders, in one view). Net sack differential is a cleaner published trenches chart than either side alone and an OL-vs-DL summary the weekly cycle's matchup layer can carry in one number per team. Chart values were UNREADABLE via the watchlist route recorded empirical observation (image-only payload).",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MIN_BLITZ_TURNER_VANGINKEL",
+        "question": "What verified mechanism or metric governs MIN_BLITZ_TURNER_VANGINKEL?",
+        "answer": "Fastest time to pressure among edge rushers: Carter and Robinson tied at 2.31s. A pass-rush speed leaderboard: average time from snap to pressure for edge rushers with at least 20 pressures. T1. Abdul Carter (NYG) 2.31s; T1. Que Robinson (DEN) 2.31s; 3. Sam Williams (CLE) 2.35s; 4. Dallas Turner (MIN) 2.36s; T5. T.J. Watt (PIT) 2.41s; T5. Patrick Jones (CAR) 2.41s. Time-to-pressure measures how fast the rush arrives, distinct from pressure rate (how often): a rusher can be fast without being frequent, and the QB-facing consequence is different, since speed compresses the QB's clock on every rep, not just the ones that end in pressure. Pair a rusher's time-to-pressure against the opposing QB's time-to-throw and pressure sensitivity: when the rush arrives faster than the QB's average release under pressure, the matchup has a named mechanism, not a vibe. This is the rusher half of the pressure matchup whose QB half the AM run dossiered (SumerSports' pressure-sensitivity board); together they price this week's actual pass rush against this week's actual quarterback. Turner appearing here (4th-fastest) while also landing on linked football study's worst-tacklers list is a two-trait player profile: speed without finish. Values from the post text, UNVERIFIED; minimum-20-pressures qualification shapes the board; tracking-derived times depend on the vendor's pressure definition; averages hide the distribution.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "SUMER_CLOCK_STICKS_TACKLING",
+        "question": "What verified mechanism or metric governs SUMER_CLOCK_STICKS_TACKLING?",
+        "answer": "Fastest time to pressure among edge rushers: Carter and Robinson tied at 2.31s. A pass-rush speed leaderboard: average time from snap to pressure for edge rushers with at least 20 pressures. T1. Abdul Carter (NYG) 2.31s; T1. Que Robinson (DEN) 2.31s; 3. Sam Williams (CLE) 2.35s; 4. Dallas Turner (MIN) 2.36s; T5. T.J. Watt (PIT) 2.41s; T5. Patrick Jones (CAR) 2.41s. Time-to-pressure measures how fast the rush arrives, distinct from pressure rate (how often): a rusher can be fast without being frequent, and the QB-facing consequence is different, since speed compresses the QB's clock on every rep, not just the ones that end in pressure. Pair a rusher's time-to-pressure against the opposing QB's time-to-throw and pressure sensitivity: when the rush arrives faster than the QB's average release under pressure, the matchup has a named mechanism, not a vibe. This is the rusher half of the pressure matchup whose QB half the AM run dossiered (SumerSports' pressure-sensitivity board); together they price this week's actual pass rush against this week's actual quarterback. Turner appearing here (4th-fastest) while also landing on linked football study's worst-tacklers list is a two-trait player profile: speed without finish. Values from the post text, UNVERIFIED; minimum-20-pressures qualification shapes the board; tracking-derived times depend on the vendor's pressure definition; averages hide the distribution.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "SUMER_CLOCK_STICKS_TACKLING",
+        "question": "What verified mechanism or metric governs SUMER_CLOCK_STICKS_TACKLING?",
+        "answer": "QB aggressiveness past the sticks: Stroud +0.40, Nix -2.65. A QB tendency metric defined on the post itself: how far past the first-down marker a quarterback's targets travel, on average. C.J. Stroud tops the board at +0.40 yards past the sticks; Bo Nix sits at the bottom at -2.65 yards (his targets travel, on average, well short of the marker). It is a decision-style measure, where a QB chooses to throw relative to what the down demands, distinct from air yards (how far throws travel, full stop) and from NGS Aggressiveness (throws into tight windows). The feed carried a cousin the same evening (corroborating observation, @Justin_Redwards: Nix with an 11.1-yard average depth but an 82.1% on-target rate in Week 11): deep but short of the sticks is a coherent Nix profile across both. As a third-down and late-down tendency feature, a QB who throws short of the sticks transfers the conversion burden to YAC; against a sure-tackling defense (linked football study) that is a priced weakness, against a missed-tackle-prone one it is a design. The metric by down (1st vs 3rd) splits scheme from necessity; the 3rd-down-only version is the purer trait. The underlying fields (target depth, yards to gain) exist in nflverse play-by-play, making this one of the run's most reproducible boards. Season averages blend score states and down mixes; values from the post, UNVERIFIED; target depth is charted (intended receiver) data in some sources, play-by-play air yards in others, and the repro must pick one and say so.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MIN_BLITZ_TURNER_VANGINKEL",
+        "question": "What verified mechanism or metric governs MIN_BLITZ_TURNER_VANGINKEL?",
+        "answer": "Best and worst tacklers at all three levels: Fitzpatrick 1 miss in 62. A tackling-efficiency board across defensive levels, anchored by two named claims: Minkah Fitzpatrick is the best tackler in the secondary, having missed just 1 of 62 tackle attempts (a 1.6% missed-tackle rate); and Minnesota's edge rushers Andrew Van Ginkel and Dallas Turner are two of the three worst tacklers on the defensive line. The construction is missed tackles per attempt by position level, the defensive counterpart of the offensive broken-tackle boards recorded empirical observation has dossiered before. Use as the finish half of defensive player grading: pressure and disruption numbers (linked football study) say who arrives; missed-tackle rate says who finishes. A defense can be top-quartile at arriving and bottom-quartile at finishing, and those are different bets. Minnesota's profile is now three sources deep in one day: fastest-rusher Turner who cannot finish, a blitz SF declined to protect against (linked football study), and Van Ginkel on the same worst list. Fitzpatrick's 1-of-62 is a content-grade number with a mechanism (secondary tackling suppresses explosive plays after the catch). Full board values are in the unread chart; the two named claims are post text, UNVERIFIED; missed-tackle charting is judgment-based and varies by vendor; attempt denominators differ by level.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "SUMER_CLOCK_STICKS_TACKLING",
+        "question": "What verified mechanism or metric governs SUMER_CLOCK_STICKS_TACKLING?",
+        "answer": "Best and worst tacklers at all three levels: Fitzpatrick 1 miss in 62. A tackling-efficiency board across defensive levels, anchored by two named claims: Minkah Fitzpatrick is the best tackler in the secondary, having missed just 1 of 62 tackle attempts (a 1.6% missed-tackle rate); and Minnesota's edge rushers Andrew Van Ginkel and Dallas Turner are two of the three worst tacklers on the defensive line. The construction is missed tackles per attempt by position level, the defensive counterpart of the offensive broken-tackle boards recorded empirical observation has dossiered before. Use as the finish half of defensive player grading: pressure and disruption numbers (linked football study) say who arrives; missed-tackle rate says who finishes. A defense can be top-quartile at arriving and bottom-quartile at finishing, and those are different bets. Minnesota's profile is now three sources deep in one day: fastest-rusher Turner who cannot finish, a blitz SF declined to protect against (linked football study), and Van Ginkel on the same worst list. Fitzpatrick's 1-of-62 is a content-grade number with a mechanism (secondary tackling suppresses explosive plays after the catch). Full board values are in the unread chart; the two named claims are post text, UNVERIFIED; missed-tackle charting is judgment-based and varies by vendor; attempt denominators differ by level.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "LA_RAMS_DIME_SHULA",
+        "question": "What verified mechanism or metric governs LA_RAMS_DIME_SHULA?",
+        "answer": "Statyx Corner Coverage Efficiency, Weeks 1-11: 'The Rams sure can cover'. The weekly Statyx efficiency suite: per-player coverage-efficiency boards for cornerbacks and safeties (targets allowed, yards per target, passer rating allowed, and a composite placement), plus a TE efficiency board . recorded empirical observation is the corner board, Weeks 1-11; its headline claim is team-level: 'The Rams sure can cover', LA's corners top the efficiency board the week LA's dime identity (linked football study) is the run's other headline. The one numeric payload readable recorded empirical observation is the author's own correction note : a safety (Wheatley) who fell below the 14-target qualification threshold has allowed 12.2 yards per target and a 122.2 passer rating, context that shows the boards carry qualification minimums and per-target efficiency, not raw counting stats. The qualification-threshold correction post is also a methods tell: the author maintains his boards actively, which raises the suite's value as a weekly pull. The boards are Statyx products; the author's standing code (GHATZ25, 25% off, no expiry stated) ran again today in two related empirical report . Coverage efficiency by individual defender is the granular form of the pass matchup: which corner a receiver draws matters more than the defense's aggregate EPA, and the safety board is the rarer asset, since safety coverage efficiency is seldom published at all. LA corners topping coverage efficiency WHILE the defense plays 43.5% dime (linked football study) is one story told by two independent sources: the personnel bet is working because the sixth DB is a coverage win, not a compromise. Board values are in charts the x_search pull cannot read (UNREAD, named in the audit); efficiency composites are Statyx-proprietary in weighting; the author is an affiliate (code-bearing posts), so the suite's framing is commercial even though the boards are data products.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MULTI_SPORT_BENCHMARK",
+        "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+        "answer": "Statyx Safety Coverage Efficiency, Weeks 1-11 . Related empirical finding: the Statyx Safety Coverage Efficiency board, Weeks 1-11. Safety coverage efficiency is seldom published at all, which makes this board the rarer asset in the suite; it prices TE-vs-safety/LB matchups for TE props. Board values are in a chart the x_search pull cannot read (UNREAD).",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MULTI_SPORT_BENCHMARK",
+        "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+        "answer": "Statyx TE Efficiency, Weeks 1-11 . Related empirical finding: the Statyx TE Efficiency board, Weeks 1-11. Board values are in a chart the x_search pull cannot read (UNREAD).",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MULTI_SPORT_BENCHMARK",
+        "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+        "answer": "Jim Leonhard's safety pressures: a coordinator identity card. A coordinator-identity claim with a mechanism: Jim Leonhard's defensive signature is the safety pressure, safeties who live near the box and blitz from depth, a hallmark from his college defenses, through helping 'unleash' Talanoa Hufanga in Denver, to his current pair of box safeties. The related empirical report points to the full MatchQuarters breakdown of Leonhard's pressure packaging: creepers (four-man rushes with a non-traditional rusher and coverage behind) and sims (simulated pressures: blitz looks that rush four and drop the rest). As coordinator-tendency vocabulary for the matchup layer: a Leonhard defense's pressure rate understates its pressure threat, because creepers/sim produce pressure looks without blitz rates, so the engine should grade the look rate, not the blitz rate, against his teams. Safety-pressure identity pairs with linked football study: a defense that blitzes safeties needs those safeties to finish as tacklers in the run game. Teaching/analysis material from MatchQuarters (partly paywalled; the linked page returned 200 but full text was not read recorded empirical observation); no rates or counts on the posts themselves; identity claims are the author's film read, UNVERIFIED against charted pressure data.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MULTI_SPORT_BENCHMARK",
+        "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+        "answer": "Leonhard pressure philosophy, MatchQuarters link post . Related empirical finding: the link post pointing to the full MatchQuarters breakdown of Leonhard's pressure packaging, 'Packaging Your Creepers and Sims' (HTTP 200 verified recorded empirical observation; full text not read recorded empirical observation).",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "LA_RAMS_DIME_SHULA",
+        "question": "What verified mechanism or metric governs LA_RAMS_DIME_SHULA?",
+        "answer": "Spagnuolo's max blitz that becomes coverage (pressure-conversion rule). Two scheme mechanisms. (a) A Steve Spagnuolo max-pressure design with a built-in answer (recorded empirical observation): the Will comes off the edge assigned to the RB, the Mike through the B-gap; when the offense max-protects (keeping the RB and TE in), those two defenders' assignments vanish, so they convert into 'robber' vision players in coverage. The blitz does not waste itself against protection; it re-deals its rushers into the coverage structure. (b) The author's full breakdown of how Chris Shula's LA defense manages different offenses , the scheme companion to linked football study's dime-rate chart, posted the day before GB@LAR. As a protection-response rule: max protection against Spagnuolo does not buy a clean picture, it buys extra robbers, a QB-read feature for KC matchups. The conversion rule generalizes: any pressure whose rushers have coverage conversions is worth more than its blitz rate, a 'pressure elasticity' concept the scheme taxonomy can score qualitatively per coordinator. Pair with linked football study: SF's answer to MIN was to refuse protection help; KC's design punishes the opposite choice. Film-analysis claims, UNVERIFIED against charted data; single-play examples carry selection bias by construction.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "GB_PACKERS_LOVE_GOLDEN",
+        "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+        "answer": "Spagnuolo's max blitz that becomes coverage (pressure-conversion rule). Two scheme mechanisms. (a) A Steve Spagnuolo max-pressure design with a built-in answer (recorded empirical observation): the Will comes off the edge assigned to the RB, the Mike through the B-gap; when the offense max-protects (keeping the RB and TE in), those two defenders' assignments vanish, so they convert into 'robber' vision players in coverage. The blitz does not waste itself against protection; it re-deals its rushers into the coverage structure. (b) The author's full breakdown of how Chris Shula's LA defense manages different offenses , the scheme companion to linked football study's dime-rate chart, posted the day before GB@LAR. As a protection-response rule: max protection against Spagnuolo does not buy a clean picture, it buys extra robbers, a QB-read feature for KC matchups. The conversion rule generalizes: any pressure whose rushers have coverage conversions is worth more than its blitz rate, a 'pressure elasticity' concept the scheme taxonomy can score qualitatively per coordinator. Pair with linked football study: SF's answer to MIN was to refuse protection help; KC's design punishes the opposite choice. Film-analysis claims, UNVERIFIED against charted data; single-play examples carry selection bias by construction.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "LA_RAMS_DIME_SHULA",
+        "question": "What verified mechanism or metric governs LA_RAMS_DIME_SHULA?",
+        "answer": "Rams dime defense breakdown, MatchQuarters link post . Related empirical finding: the author's link post for his full breakdown of how Chris Shula's LA defense manages different offenses, at MatchQuarters (HTTP 200 verified recorded empirical observation, not read in full recorded empirical observation). It is the mechanism read behind linked football study's tendency numbers (Rams dime share 43.5%) for the GB@LAR game.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "GB_PACKERS_LOVE_GOLDEN",
+        "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+        "answer": "Rams dime defense breakdown, MatchQuarters link post . Related empirical finding: the author's link post for his full breakdown of how Chris Shula's LA defense manages different offenses, at MatchQuarters (HTTP 200 verified recorded empirical observation, not read in full recorded empirical observation). It is the mechanism read behind linked football study's tendency numbers (Rams dime share 43.5%) for the GB@LAR game.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MIN_BLITZ_TURNER_VANGINKEL",
+        "question": "What verified mechanism or metric governs MIN_BLITZ_TURNER_VANGINKEL?",
+        "answer": "SF's blitz answer vs Minnesota: refuse the extra blocker (SumerSports data). A protection-scheme counter-tendency with numbers: against the Vikings' blitz, offenses keep a running back in to block 61% of the time. San Francisco 'rarely did', and its line won the one-on-ones instead: Vikings rushers won only 2% of their reps. When a rusher did come free, Brock Purdy punished it: 8 of 8 for 110 yards, including a 34-yard completion to Mike Evans (San Francisco 49ers WR, per Garrett's roster ruling). Data: @SumerSports. The claim is a complete blitz-response profile: refuse the extra blocker, trust the line, and let the QB's blitz processing be the protection. As a blitz-matchup feature with two sides: the offense's keep-in rate against blitz (a choice) and its line's rep-win rate when it refuses (a capability), plus the QB's vs-blitz efficiency as the payoff. Most blitz analysis stops at the defense's blitz rate; this prices the answer. The 2% rep-win figure against MIN pairs with linked football study's worst-tackler MIN edges: Minnesota's rush neither wins nor finishes right now, a stacked weakness the reasoning can name with two independent sources. Single game; 'rarely' is unquantified on the post; rep-win rate is a charting judgment (SumerSports), UNVERIFIED; 8-of-8 is a small, selected sample (only plays where a rusher came free).",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "LA_RAMS_DIME_SHULA",
+        "question": "What verified mechanism or metric governs LA_RAMS_DIME_SHULA?",
+        "answer": "Week 12 playoff leverage, AFC board (chart unread). Playoff leverage boards for Week 12: per game, the swing in each team's playoff probability between winning and losing, the standard leverage construction (playoff odds under a win minus playoff odds under a loss, from a season simulator). recorded empirical observation is the AFC board; the NFC board is the related empirical report . The author's text names the week's leverage peaks: 'Huge games in Tampa and LA,' and his related empirical report (pre-run, in the raw pull) makes the specific claim that Panthers at Bucs carries the highest playoff leverage of Week 12, higher even than Packers-Rams, because both NFC South teams' odds hinge on the division race. The chart values themselves were not readable through the x_search pull. Leverage is the situations layer's Week 12 input: it grades motivation and stakes symmetrically (both teams' swings), and it identifies which games deserve the 360-degree card treatment; by this measure CAR@TB outranks the week's headline game. Leverage asymmetry within a game (one team's season on the line, the other's not) is a named situational spot the weekly cycle can flag automatically. The market-side counterpart recorded empirical observation is linked football study (Kalshi probabilities). Chart values UNREAD recorded empirical observation; leverage depends entirely on the author's simulator and its team ratings, unstated on the posts; the CAR@TB top-leverage claim is the author's text, UNVERIFIED, and falsifiable in one in-house sim run.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "GB_PACKERS_LOVE_GOLDEN",
+        "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+        "answer": "Week 12 playoff leverage, AFC board (chart unread). Playoff leverage boards for Week 12: per game, the swing in each team's playoff probability between winning and losing, the standard leverage construction (playoff odds under a win minus playoff odds under a loss, from a season simulator). recorded empirical observation is the AFC board; the NFC board is the related empirical report . The author's text names the week's leverage peaks: 'Huge games in Tampa and LA,' and his related empirical report (pre-run, in the raw pull) makes the specific claim that Panthers at Bucs carries the highest playoff leverage of Week 12, higher even than Packers-Rams, because both NFC South teams' odds hinge on the division race. The chart values themselves were not readable through the x_search pull. Leverage is the situations layer's Week 12 input: it grades motivation and stakes symmetrically (both teams' swings), and it identifies which games deserve the 360-degree card treatment; by this measure CAR@TB outranks the week's headline game. Leverage asymmetry within a game (one team's season on the line, the other's not) is a named situational spot the weekly cycle can flag automatically. The market-side counterpart recorded empirical observation is linked football study (Kalshi probabilities). Chart values UNREAD recorded empirical observation; leverage depends entirely on the author's simulator and its team ratings, unstated on the posts; the CAR@TB top-leverage claim is the author's text, UNVERIFIED, and falsifiable in one in-house sim run.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "WEEK12_PLAYOFF_LEVERAGE_WEATHER",
+        "question": "What verified mechanism or metric governs WEEK12_PLAYOFF_LEVERAGE_WEATHER?",
+        "answer": "Week 12 playoff leverage, AFC board (chart unread). Playoff leverage boards for Week 12: per game, the swing in each team's playoff probability between winning and losing, the standard leverage construction (playoff odds under a win minus playoff odds under a loss, from a season simulator). recorded empirical observation is the AFC board; the NFC board is the related empirical report . The author's text names the week's leverage peaks: 'Huge games in Tampa and LA,' and his related empirical report (pre-run, in the raw pull) makes the specific claim that Panthers at Bucs carries the highest playoff leverage of Week 12, higher even than Packers-Rams, because both NFC South teams' odds hinge on the division race. The chart values themselves were not readable through the x_search pull. Leverage is the situations layer's Week 12 input: it grades motivation and stakes symmetrically (both teams' swings), and it identifies which games deserve the 360-degree card treatment; by this measure CAR@TB outranks the week's headline game. Leverage asymmetry within a game (one team's season on the line, the other's not) is a named situational spot the weekly cycle can flag automatically. The market-side counterpart recorded empirical observation is linked football study (Kalshi probabilities). Chart values UNREAD recorded empirical observation; leverage depends entirely on the author's simulator and its team ratings, unstated on the posts; the CAR@TB top-leverage claim is the author's text, UNVERIFIED, and falsifiable in one in-house sim run.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MULTI_SPORT_BENCHMARK",
+        "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+        "answer": "Week 12 playoff leverage, NFC board . Related empirical finding: the NFC Week 12 playoff leverage board, with the author's text naming huge games in Tampa and LA. Chart values were not readable through the x_search pull.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "LA_RAMS_DIME_SHULA",
+        "question": "What verified mechanism or metric governs LA_RAMS_DIME_SHULA?",
+        "answer": "Week 12 weather watch: Chiefs vs Bills on Thanksgiving flagged. Two working-analyst posts: (a) a Week 12 weather watch (recorded empirical observation): the author flags weather affecting Week 12 games, 'especially with Chiefs vs. Bills on Thanksgiving,' and points to a dedicated NFL weather surface (mysportsweather.com/nfl, HTTP 200 verified recorded empirical observation) as the standing check; the feed independently carried a weather post the same evening (corroborating observation, @Fantasy4Casts: two major storms in the Week 12 window, Packers-Rams Thanksgiving Eve at 65 degrees). (b) His early Week 12 RB rankings 'blueprint' at Yahoo Sports , with notes and charts promised as the week develops. As a process dossier: the venues/weather layer's check is a named, single surface (game-by-game weather) consulted on a schedule (early week, then again pre-kickoff), not a vibes read on game day. Two independent weather flags in one run say Week 12 totals and passing props carry weather variance the market may price late. No specific forecast values on the posts (storm tracks and game-time conditions UNVERIFIED); mysportsweather's data sourcing is unstated on the post.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "GB_PACKERS_LOVE_GOLDEN",
+        "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+        "answer": "Week 12 weather watch: Chiefs vs Bills on Thanksgiving flagged. Two working-analyst posts: (a) a Week 12 weather watch (recorded empirical observation): the author flags weather affecting Week 12 games, 'especially with Chiefs vs. Bills on Thanksgiving,' and points to a dedicated NFL weather surface (mysportsweather.com/nfl, HTTP 200 verified recorded empirical observation) as the standing check; the feed independently carried a weather post the same evening (corroborating observation, @Fantasy4Casts: two major storms in the Week 12 window, Packers-Rams Thanksgiving Eve at 65 degrees). (b) His early Week 12 RB rankings 'blueprint' at Yahoo Sports , with notes and charts promised as the week develops. As a process dossier: the venues/weather layer's check is a named, single surface (game-by-game weather) consulted on a schedule (early week, then again pre-kickoff), not a vibes read on game day. Two independent weather flags in one run say Week 12 totals and passing props carry weather variance the market may price late. No specific forecast values on the posts (storm tracks and game-time conditions UNVERIFIED); mysportsweather's data sourcing is unstated on the post.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "WEEK12_PLAYOFF_LEVERAGE_WEATHER",
+        "question": "What verified mechanism or metric governs WEEK12_PLAYOFF_LEVERAGE_WEATHER?",
+        "answer": "Week 12 weather watch: Chiefs vs Bills on Thanksgiving flagged. Two working-analyst posts: (a) a Week 12 weather watch (recorded empirical observation): the author flags weather affecting Week 12 games, 'especially with Chiefs vs. Bills on Thanksgiving,' and points to a dedicated NFL weather surface (mysportsweather.com/nfl, HTTP 200 verified recorded empirical observation) as the standing check; the feed independently carried a weather post the same evening (corroborating observation, @Fantasy4Casts: two major storms in the Week 12 window, Packers-Rams Thanksgiving Eve at 65 degrees). (b) His early Week 12 RB rankings 'blueprint' at Yahoo Sports , with notes and charts promised as the week develops. As a process dossier: the venues/weather layer's check is a named, single surface (game-by-game weather) consulted on a schedule (early week, then again pre-kickoff), not a vibes read on game day. Two independent weather flags in one run say Week 12 totals and passing props carry weather variance the market may price late. No specific forecast values on the posts (storm tracks and game-time conditions UNVERIFIED); mysportsweather's data sourcing is unstated on the post.",
+        "has_doc_id_shortcut": false
+      },
+      {
+        "entity": "MULTI_SPORT_BENCHMARK",
+        "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+        "answer": "Week 12 RB rankings blueprint at Yahoo Sports . Related empirical finding: the author's early Week 12 RB rankings 'blueprint' at Yahoo Sports, with notes and charts to be added through the week. The 'rankings + notes + charts, updated through the week' cadence is the publishing rhythm GSE's own weekly cycle already runs. A rankings blueprint is a content product, not a method.",
+        "has_doc_id_shortcut": false
+      }
+    ],
+    "ties_merge_density_rho": 0.3,
+    "ties_merged_nonzero_dims": 35,
+    "ties_merged_l2_norm": 5.26286,
+    "interview_multihop_accuracy_clean": 0.75,
+    "interview_multihop_accuracy_50_distractors": 0.75,
+    "flat_rag_accuracy_50_distractors": 0.5,
+    "memo_beats_noisy_flat_rag": true,
+    "synthesis_doc_path": "docs/arxiv-program/research/2026-11-24/arxiv_2605_15156_memo_memory_as_a_model_synthesis.md"
+  },
+  "bk345_pocketpal_offline_gguf": {
+    "kernel_id": "BK-345",
+    "candidate_repo": "https://github.com/a-ghorbani/pocketpal-ai",
+    "license_spdx": "MIT",
+    "stars_verified": 9777,
+    "creator_comment_gate_status": "UNRESOLVED_BY_DESIGN_READ_ONLY_SWEEP",
+    "airplane_mode_15min_test_protocol": {
+      "network_interfaces_disabled": true,
+      "zero_cost_verified": true,
+      "recommended_8gb_phone_gguf": "Qwen2.5-3B-Instruct-Q4_K_M.gguf"
+    },
+    "evaluated_gguf_profiles": [
+      {
+        "model_id": "Qwen2.5-3B-Instruct-Q4_K_M.gguf",
+        "required_ram_gb": 4.702,
+        "fits_device_ram": true,
+        "est_mobile_tok_per_s": 15.53,
+        "family_shield_offline_cleared": true,
+        "gse_customer_surface_cleared": false,
+        "gate_verdict": "PASS_OFFLINE_FALLBACK_CANDIDATE"
+      },
+      {
+        "model_id": "Gemma-3-4B-IT-Q4_K_M.gguf",
+        "required_ram_gb": 5.505,
+        "fits_device_ram": true,
+        "est_mobile_tok_per_s": 11.16,
+        "family_shield_offline_cleared": true,
+        "gse_customer_surface_cleared": false,
+        "gate_verdict": "PASS_OFFLINE_FALLBACK_CANDIDATE"
+      },
+      {
+        "model_id": "Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+        "required_ram_gb": 7.98,
+        "fits_device_ram": true,
+        "est_mobile_tok_per_s": 5.98,
+        "family_shield_offline_cleared": true,
+        "gse_customer_surface_cleared": false,
+        "gate_verdict": "PASS_OFFLINE_FALLBACK_CANDIDATE"
+      },
+      {
+        "model_id": "Uncensored-Abliterated-8B-Q4.gguf",
+        "required_ram_gb": 7.98,
+        "fits_device_ram": true,
+        "est_mobile_tok_per_s": 5.98,
+        "family_shield_offline_cleared": false,
+        "gse_customer_surface_cleared": false,
+        "gate_verdict": "BLOCKED_ABLITERATED_UNSAFE"
+      }
+    ]
+  },
+  "bk346_draft_capital_interaction_prior": {
+    "kernel_id": "BK-346",
+    "pick_number": 52,
+    "expected_grade_at_pick": 5.0561,
+    "grade_vs_capital_mismatch": 3.3439,
+    "relative_10yr_school_pedigree_delta": 0.05,
+    "stated_pedigree_half_life_years": 5.0,
+    "pedigree_window_years": 10,
+    "naive_linear_average_grade": 6.728,
+    "interaction_adjusted_grade": 9.4803,
+    "overdrafted_low_tier_separation_delta": -1.3487,
+    "bottom_tier_separated_below_naive": true
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "PHASE88_SPATIAL_CONFORMAL_QRF_BYTETRACK_STATSBOMB_AUDIT_V1",
+  "generated_at": "2026-11-24T21:42:14Z",
+  "bk254_laurie_spearman_metrica": {
+    "metrica_25hz_frames_loaded": 217,
+    "epv_grid_shape": [
+      32,
+      50
+    ],
+    "target_ppcf_att": 0.98989,
+    "target_ppcf_def": 0.00057,
+    "target_epv_value": 0.019,
+    "expected_epv_controlled": 0.01881,
+    "ppcf_sprinting_toward": 0.97001,
+    "ppcf_sprinting_away": 0.01023,
+    "velocity_flip_changes_ppcf_vs_static_voronoi": true
+  },
+  "bk256_zillow_qrf_cqr": {
+    "backend": "zillow_quantile_forest_cython",
+    "cqr_q_hat": 4.03179,
+    "cqr_oos_coverage": 0.9,
+    "sample_pmf_sum": 1.0,
+    "sample_p_home_win": 0.645266
+  },
+  "bk257_bytetrack_two_stage": {
+    "two_stage_rescued_occluded_track": true,
+    "naive_high_only_dropped_track": true,
+    "final_track_id_byte": 1,
+    "final_track_id_naive": 1
+  },
+  "bk258_statsbomb_360_xt": {
+    "source": "statsbomb/open-data",
+    "license": "CC-BY-NC-SA-4.0",
+    "commercial_redistribution_blocked": true,
+    "attribution_required": true,
+    "zero_scraping_official_git_json": true,
+    "events_parsed": 3803,
+    "three_sixty_frames_parsed": 3370,
+    "min_grid_xt": 0.01205,
+    "max_grid_xt": 0.11234,
+    "mean_defenders_in_shot_360_cone": 4.808
+  }
+}

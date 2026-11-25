@@ -1,0 +1,111 @@
+{
+  "schema": "gse.phase43_interception_smartfootball_taleb_v14.v1",
+  "elapsed_sec": 21.38,
+  "zero_book_shrinkage": true,
+  "bk61_interception_sgp_and_coach": {
+    "extreme_script_3leg_sgp": {
+      "valid": true,
+      "n_legs": 3,
+      "p_independent": 0.08316,
+      "p_gaussian_copula": 0.21533,
+      "p_student_t_extreme_script": 0.21433,
+      "p_true_sgp_adjusted": 0.22033,
+      "upper_tail_dependence_lambda_u": 0.3011,
+      "tail_lift_vs_gaussian_pct": -0.46,
+      "book_implied_prob": 0.18182,
+      "expected_roi_pct": 21.18,
+      "beats_sgp_hold": true
+    },
+    "non_avg_coach_and_kneel_guard": {
+      "coach_non_avg_z": 2.474,
+      "is_non_average_aggressive_coach": true,
+      "implied_total_pts_edge": 0.878,
+      "late_kneeldown_regime": true,
+      "live_book_scoring_overprice_alert": true
+    }
+  },
+  "bk62_smart_football_scheme_matrix": {
+    "two_high_shell_vs_deep_offense": {
+      "two_high_shell_rate": 0.48,
+      "wr1_outside_deep_mult": 0.9507,
+      "slot_te_mesh_underneath_mult": 1.0247,
+      "rb_light_box_rpo_mult": 1.0542,
+      "qb_hot_completion_prob_shift": 0.001,
+      "primary_tactical_script": "TWO_HIGH_LIGHT_BOX_MESH_AND_RUN"
+    },
+    "cover1_man_blitz_vs_rpo": {
+      "two_high_shell_rate": 0.22,
+      "wr1_outside_deep_mult": 1.0404,
+      "slot_te_mesh_underneath_mult": 1.0069,
+      "rb_light_box_rpo_mult": 0.9794,
+      "qb_hot_completion_prob_shift": 0.0008,
+      "primary_tactical_script": "MAN_BLITZ_HOT_ROUTE_AND_WR1_ISO"
+    }
+  },
+  "bk63_taleb_fat_tail_2016_2025_and_2026_oos": {
+    "wr_te_100yd_bonus_tail": {
+      "valid": true,
+      "n": 25961,
+      "mean": 40.07,
+      "std": 33.83,
+      "hill_pareto_alpha": 2.802,
+      "excess_kurtosis": 2.695,
+      "boom_threshold": 100.0,
+      "p_gaussian_boom": 0.0383,
+      "p_empirical_boom": 0.0665,
+      "p_pareto_boom": 0.0573,
+      "fat_tail_to_gaussian_ratio": 1.617,
+      "is_fat_tail_slate_breaker": true
+    },
+    "rb_100yd_bonus_tail": {
+      "valid": true,
+      "n": 11337,
+      "mean": 41.67,
+      "std": 36.32,
+      "hill_pareto_alpha": 2.823,
+      "excess_kurtosis": 2.02,
+      "boom_threshold": 100.0,
+      "p_gaussian_boom": 0.0541,
+      "p_empirical_boom": 0.0829,
+      "p_pareto_boom": 0.0673,
+      "fat_tail_to_gaussian_ratio": 1.388,
+      "is_fat_tail_slate_breaker": true
+    },
+    "qb_300yd_bonus_tail": {
+      "valid": true,
+      "n": 5583,
+      "mean": 219.77,
+      "std": 92.88,
+      "hill_pareto_alpha": 6.919,
+      "excess_kurtosis": 0.011,
+      "boom_threshold": 300.0,
+      "p_gaussian_boom": 0.1938,
+      "p_empirical_boom": 0.1857,
+      "p_pareto_boom": 0.1781,
+      "fat_tail_to_gaussian_ratio": 0.939,
+      "is_fat_tail_slate_breaker": false
+    },
+    "realized_2026_w1_w10_wr_100yd_rate": 0.0586,
+    "realized_2026_w1_w10_rb_100yd_rate": 0.0658
+  },
+  "bk64_braun_vorp_and_leverage_demo": {
+    "low_owned_fat_tail_wr": {
+      "position": "WR",
+      "salary": 5600,
+      "vorp_pts": 5.3,
+      "pts_per_1k": 2.821,
+      "vorp_per_1k": 0.946,
+      "fat_tail_boom_leverage": 2.118,
+      "gpp_composite_leverage_score": 2.024
+    },
+    "high_owned_chalk_wr": {
+      "position": "WR",
+      "salary": 8200,
+      "vorp_pts": 7.7,
+      "pts_per_1k": 2.22,
+      "vorp_per_1k": 0.939,
+      "fat_tail_boom_leverage": 0.571,
+      "gpp_composite_leverage_score": 1.442
+    }
+  }
+}

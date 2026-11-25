@@ -1,0 +1,294 @@
+{
+  "target_slate": "2026 Week 12",
+  "total_dag_elapsed_sec": 22.646,
+  "steps": [
+    {
+      "step": "1_nflreadpy_live_check",
+      "elapsed_sec": 1.798,
+      "status": "OK"
+    },
+    {
+      "step": "2_duckdb_11season_lakehouse",
+      "elapsed_sec": 10.492,
+      "status": "OK"
+    },
+    {
+      "step": "3_sheaf_roster_consistency_audit",
+      "elapsed_sec": 0.0,
+      "status": "OK"
+    },
+    {
+      "step": "4_bradley_terry_and_referee_priors",
+      "elapsed_sec": 10.267,
+      "status": "OK"
+    },
+    {
+      "step": "5_dspy_situational_prior_optimizer",
+      "elapsed_sec": 0.089,
+      "status": "OK"
+    }
+  ],
+  "nflreadpy_live": {
+    "status": "live_nflreadpy_ok",
+    "season": 2026,
+    "player_stats_rows": 11269,
+    "max_week_available": 11,
+    "schedules_rows": 272
+  },
+  "duckdb_lakehouse_rows": 69286,
+  "canonical_players_dim": 2490,
+  "sheaf_roster_audit_smoke": [
+    {
+      "player": "Stefon Diggs",
+      "repair_class": "stale_local_override",
+      "resolved_active": true,
+      "contradictions": [
+        "local_json"
+      ]
+    },
+    {
+      "player": "Terry McLaurin",
+      "repair_class": "consistent",
+      "resolved_active": false,
+      "contradictions": []
+    }
+  ],
+  "dspy_situational_optimizer": {
+    "train_games_2016_2024": 2389,
+    "oos_games_2025_2026": 428,
+    "totals_program": {
+      "oos_brier_baseline_50": 0.25,
+      "oos_brier_unpruned": 0.250079,
+      "oos_brier_pruned": 0.24977,
+      "oos_brier_gain": 0.00023,
+      "rules": {
+        "wind_mph": {
+          "learned_weight": -0.05141,
+          "oos_brier_delta": -0.00023,
+          "kept_after_oos_gate": true
+        },
+        "is_dome": {
+          "learned_weight": 0.015,
+          "oos_brier_delta": 0.000123,
+          "kept_after_oos_gate": false
+        },
+        "cold_flag": {
+          "learned_weight": -0.00064,
+          "oos_brier_delta": -1e-06,
+          "kept_after_oos_gate": true
+        },
+        "div_game": {
+          "learned_weight": 0.00417,
+          "oos_brier_delta": 2e-05,
+          "kept_after_oos_gate": false
+        },
+        "ref_tot_bias": {
+          "learned_weight": 0.00876,
+          "oos_brier_delta": 0.000101,
+          "kept_after_oos_gate": false
+        }
+      }
+    },
+    "ats_program": {
+      "oos_brier_baseline_50": 0.25,
+      "oos_brier_pruned": 0.249993,
+      "oos_brier_gain": 7e-06,
+      "rules": {
+        "bt_diff": {
+          "learned_weight": 0.00126,
+          "oos_brier_delta": 1.1e-05,
+          "kept_after_oos_gate": false
+        },
+        "rest_diff": {
+          "learned_weight": -0.00592,
+          "oos_brier_delta": 0.000124,
+          "kept_after_oos_gate": false
+        },
+        "div_game": {
+          "learned_weight": -0.00821,
+          "oos_brier_delta": 2.3e-05,
+          "kept_after_oos_gate": false
+        },
+        "ref_ats_bias": {
+          "learned_weight": 0.03517,
+          "oos_brier_delta": -7e-06,
+          "kept_after_oos_gate": true
+        }
+      }
+    }
+  },
+  "bk23_bradley_terry_top8": [
+    {
+      "team": "SEA",
+      "theta": 0.6714
+    },
+    {
+      "team": "JAX",
+      "theta": 0.6495
+    },
+    {
+      "team": "BUF",
+      "theta": 0.5062
+    },
+    {
+      "team": "LAR",
+      "theta": 0.4782
+    },
+    {
+      "team": "SF",
+      "theta": 0.4222
+    },
+    {
+      "team": "CHI",
+      "theta": 0.3923
+    },
+    {
+      "team": "NE",
+      "theta": 0.3218
+    },
+    {
+      "team": "MIN",
+      "theta": 0.2997
+    }
+  ],
+  "bk23_bradley_terry_bottom8": [
+    {
+      "team": "LAC",
+      "theta": -0.2723
+    },
+    {
+      "team": "IND",
+      "theta": -0.2867
+    },
+    {
+      "team": "MIA",
+      "theta": -0.3942
+    },
+    {
+      "team": "WAS",
+      "theta": -0.3959
+    },
+    {
+      "team": "LV",
+      "theta": -0.4069
+    },
+    {
+      "team": "TEN",
+      "theta": -0.542
+    },
+    {
+      "team": "ARI",
+      "theta": -0.5615
+    },
+    {
+      "team": "NYJ",
+      "theta": -0.5888
+    }
+  ],
+  "bk24_referee_highest_over_crews": [
+    {
+      "referee": "Jeff Triplette",
+      "n_prior_games": 31,
+      "eb_weight": 0.4697,
+      "shrunk_total_bias_pts": 1.5,
+      "shrunk_home_ats_bias_pts": 0.7424,
+      "raw_total_bias_pts": 5.9516,
+      "raw_home_ats_bias_pts": 1.5806
+    },
+    {
+      "referee": "Shawn Smith",
+      "n_prior_games": 137,
+      "eb_weight": 0.7965,
+      "shrunk_total_bias_pts": 1.5,
+      "shrunk_home_ats_bias_pts": 0.407,
+      "raw_total_bias_pts": 2.7409,
+      "raw_home_ats_bias_pts": 0.5109
+    },
+    {
+      "referee": "Alex Moore",
+      "n_prior_games": 21,
+      "eb_weight": 0.375,
+      "shrunk_total_bias_pts": 1.4732,
+      "shrunk_home_ats_bias_pts": -0.1429,
+      "raw_total_bias_pts": 3.9286,
+      "raw_home_ats_bias_pts": -0.381
+    },
+    {
+      "referee": "Ed Hochuli",
+      "n_prior_games": 33,
+      "eb_weight": 0.4853,
+      "shrunk_total_bias_pts": 1.4191,
+      "shrunk_home_ats_bias_pts": -0.4265,
+      "raw_total_bias_pts": 2.9242,
+      "raw_home_ats_bias_pts": -0.8788
+    },
+    {
+      "referee": "Bradley Rogers",
+      "n_prior_games": 15,
+      "eb_weight": 0.3,
+      "shrunk_total_bias_pts": 1.09,
+      "shrunk_home_ats_bias_pts": -1.2,
+      "raw_total_bias_pts": 3.6333,
+      "raw_home_ats_bias_pts": -4.2333
+    }
+  ],
+  "bk24_referee_highest_under_crews": [
+    {
+      "referee": "Tony Corrente",
+      "n_prior_games": 97,
+      "eb_weight": 0.7348,
+      "shrunk_total_bias_pts": -0.6705,
+      "shrunk_home_ats_bias_pts": -0.2197,
+      "raw_total_bias_pts": -0.9124,
+      "raw_home_ats_bias_pts": -0.299
+    },
+    {
+      "referee": "Adrian Hill",
+      "n_prior_games": 116,
+      "eb_weight": 0.7682,
+      "shrunk_total_bias_pts": -0.702,
+      "shrunk_home_ats_bias_pts": -0.3642,
+      "raw_total_bias_pts": -0.9138,
+      "raw_home_ats_bias_pts": -0.4741
+    },
+    {
+      "referee": "Gene Steratore",
+      "n_prior_games": 33,
+      "eb_weight": 0.4853,
+      "shrunk_total_bias_pts": -0.7721,
+      "shrunk_home_ats_bias_pts": 1.2,
+      "raw_total_bias_pts": -1.5909,
+      "raw_home_ats_bias_pts": 2.8333
+    },
+    {
+      "referee": "Peter Morelli",
+      "n_prior_games": 46,
+      "eb_weight": 0.5679,
+      "shrunk_total_bias_pts": -0.8333,
+      "shrunk_home_ats_bias_pts": 1.1173,
+      "raw_total_bias_pts": -1.4674,
+      "raw_home_ats_bias_pts": 1.9674
+    },
+    {
+      "referee": "Terry McAulay",
+      "n_prior_games": 29,
+      "eb_weight": 0.4531,
+      "shrunk_total_bias_pts": -1.2812,
+      "shrunk_home_ats_bias_pts": -0.7812,
+      "raw_total_bias_pts": -2.8276,
+      "raw_home_ats_bias_pts": -1.7241
+    }
+  ],
+  "pageindex_lightrag_summary": {
+    "corpus_docs_indexed": 1403,
+    "sports_betting_relevant_docs": 1397,
+    "raw_pdf_textbooks_indexed": 5,
+    "raw_pdf_pages_indexed": 1885,
+    "lightrag_graph_nodes": 318,
+    "lightrag_graph_edges": 590,
+    "canonical_mechanisms_tracked": 30,
+    "mechanisms_wired_verified": 29,
+    "mechanisms_unwired_gap": 1,
+    "wiring_coverage_pct": 96.7
+  }
+}

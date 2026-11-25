@@ -1,0 +1,401 @@
+{
+  "schema": "GITHUB_39_REPOS_PROVENANCE_AND_QUARANTINE_CHARTER_V1",
+  "generated_at": "2026-11-24T21:12:14Z",
+  "total_repos_audited": 39,
+  "permissive_wired_count": 19,
+  "copyleft_clean_room_quarantined_count": 4,
+  "offensive_security_quarantined_count": 4,
+  "commercial_api_track2_only_count": 1,
+  "repositories": [
+    {
+      "index": 1,
+      "slug": "qwertygc/qualcoder-org",
+      "url": "https://github.com/qwertygc/qualcoder-org",
+      "http_status": 200,
+      "spdx_license": "NOASSERTION",
+      "governance_mode": "COPYLEFT_CLEAN_ROOM_QUARANTINE",
+      "wired_kernel": "BK-236",
+      "domain": "qualitative_qda_docs"
+    },
+    {
+      "index": 2,
+      "slug": "qwertygc/QualCoder",
+      "url": "https://github.com/qwertygc/QualCoder",
+      "http_status": 200,
+      "spdx_license": "LGPL-3.0",
+      "governance_mode": "COPYLEFT_CLEAN_ROOM_QUARANTINE",
+      "wired_kernel": "BK-236",
+      "domain": "qualitative_intercoder_reliability"
+    },
+    {
+      "index": 3,
+      "slug": "eosphoros-ai/DB-GPT",
+      "url": "https://github.com/eosphoros-ai/DB-GPT",
+      "http_status": 200,
+      "spdx_license": "MIT",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-235",
+      "domain": "controlled_readonly_sql_agent_guard"
+    },
+    {
+      "index": 4,
+      "slug": "projectdiscovery/katana",
+      "url": "https://github.com/projectdiscovery/katana",
+      "http_status": 200,
+      "spdx_license": "MIT",
+      "governance_mode": "OFFENSIVE_SECURITY_QUARANTINE",
+      "wired_kernel": "BK-233",
+      "domain": "defensive_allowlist_url_scope_only"
+    },
+    {
+      "index": 5,
+      "slug": "google/skills",
+      "url": "https://github.com/google/skills",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-235",
+      "domain": "agent_skill_registry_governance"
+    },
+    {
+      "index": 6,
+      "slug": "gemini-cli-extensions/stitch",
+      "url": "https://github.com/gemini-cli-extensions/stitch",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_LEARN_ONLY",
+      "wired_kernel": "BK-235",
+      "domain": "mcp_cli_extension_bridge"
+    },
+    {
+      "index": 7,
+      "slug": "dsx-ai-factory/nvke",
+      "url": "https://github.com/dsx-ai-factory/nvke",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_LEARN_ONLY",
+      "wired_kernel": "BK-235",
+      "domain": "gpu_cluster_compute_governance"
+    },
+    {
+      "index": 8,
+      "slug": "K-Dense-AI/scientific-agent-skills",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "http_status": 200,
+      "spdx_license": "MIT",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-235",
+      "domain": "scientific_skill_validation_taxonomy"
+    },
+    {
+      "index": 9,
+      "slug": "GhostTroops/scan4all",
+      "url": "https://github.com/GhostTroops/scan4all",
+      "http_status": 200,
+      "spdx_license": "BSD-3-Clause",
+      "governance_mode": "OFFENSIVE_SECURITY_QUARANTINE",
+      "wired_kernel": "BK-233",
+      "domain": "blocked_vuln_poc_scanner"
+    },
+    {
+      "index": 10,
+      "slug": "mlightcad/cad-viewer",
+      "url": "https://github.com/mlightcad/cad-viewer",
+      "http_status": 200,
+      "spdx_license": "MIT",
+      "governance_mode": "OUT_OF_DOMAIN_LEARN_ONLY",
+      "wired_kernel": "BK-233",
+      "domain": "browser_2d_3d_geometry_reference"
+    },
+    {
+      "index": 11,
+      "slug": "tranhieutt/software_development_department",
+      "url": "https://github.com/tranhieutt/software_development_department",
+      "http_status": 200,
+      "spdx_license": "MIT",
+      "governance_mode": "PERMISSIVE_LEARN_ONLY",
+      "wired_kernel": "BK-235",
+      "domain": "multi_role_sdlc_workflow"
+    },
+    {
+      "index": 12,
+      "slug": "wcgomes/agents-workspace",
+      "url": "https://github.com/wcgomes/agents-workspace",
+      "http_status": 200,
+      "spdx_license": "NOASSERTION",
+      "governance_mode": "COPYLEFT_CLEAN_ROOM_QUARANTINE",
+      "wired_kernel": "BK-235",
+      "domain": "specialist_orchestration_pattern"
+    },
+    {
+      "index": 13,
+      "slug": "RectangleStory/Superpowers_Multi_AI",
+      "url": "https://github.com/RectangleStory/Superpowers_Multi_AI",
+      "http_status": 200,
+      "spdx_license": "BSD-3-Clause",
+      "governance_mode": "PERMISSIVE_LEARN_ONLY",
+      "wired_kernel": "BK-235",
+      "domain": "linear_sdlc_context_isolation"
+    },
+    {
+      "index": 14,
+      "slug": "longbridge/gpui-kit",
+      "url": "https://github.com/longbridge/gpui-kit",
+      "http_status": 200,
+      "spdx_license": "NOASSERTION",
+      "governance_mode": "COPYLEFT_CLEAN_ROOM_QUARANTINE",
+      "wired_kernel": "BK-233",
+      "domain": "desktop_ui_quarantined"
+    },
+    {
+      "index": 15,
+      "slug": "ShadyBoukhary/GPU-research-FFT-OpenACC-CUDA",
+      "url": "https://github.com/ShadyBoukhary/GPU-research-FFT-OpenACC-CUDA",
+      "http_status": 200,
+      "spdx_license": "MIT",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-243",
+      "domain": "spectral_fft_periodicity_kernel"
+    },
+    {
+      "index": 16,
+      "slug": "lumifyai/lumify",
+      "url": "https://github.com/lumifyai/lumify",
+      "http_status": 200,
+      "spdx_license": "MIT",
+      "governance_mode": "COMMERCIAL_API_TRACK2_ONLY",
+      "wired_kernel": "BK-234",
+      "domain": "sports_api_track2_rlm_splits"
+    },
+    {
+      "index": 17,
+      "slug": "strands-agents/harness-sdk",
+      "url": "https://github.com/strands-agents/harness-sdk",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-235",
+      "domain": "agent_harness_execution_guard"
+    },
+    {
+      "index": 18,
+      "slug": "NVIDIA/Model-Optimizer",
+      "url": "https://github.com/NVIDIA/Model-Optimizer",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-242",
+      "domain": "smoothquant_and_min_kl_calibration"
+    },
+    {
+      "index": 19,
+      "slug": "paperclipai/paperclip",
+      "url": "https://github.com/paperclipai/paperclip",
+      "http_status": 200,
+      "spdx_license": "MIT",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-235",
+      "domain": "agent_budget_and_lease_governance"
+    },
+    {
+      "index": 20,
+      "slug": "rohitg00/ai-engineering-from-scratch",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "http_status": 200,
+      "spdx_license": "MIT",
+      "governance_mode": "PERMISSIVE_LEARN_ONLY",
+      "wired_kernel": "BK-235",
+      "domain": "rag_eval_reference"
+    },
+    {
+      "index": 21,
+      "slug": "google/or-tools",
+      "url": "https://github.com/google/or-tools",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-241",
+      "domain": "min_cost_network_flow_target_reallocator"
+    },
+    {
+      "index": 22,
+      "slug": "google/security-research",
+      "url": "https://github.com/google/security-research",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "OFFENSIVE_SECURITY_QUARANTINE",
+      "wired_kernel": "BK-233",
+      "domain": "defensive_cve_advisory_only"
+    },
+    {
+      "index": 23,
+      "slug": "google/dopamine",
+      "url": "https://github.com/google/dopamine",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-238",
+      "domain": "distributional_rl_c51_and_iqn_cvar"
+    },
+    {
+      "index": 24,
+      "slug": "google/vizier",
+      "url": "https://github.com/google/vizier",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-240",
+      "domain": "matern52_gp_ei_ucb_ehvi_hpo"
+    },
+    {
+      "index": 25,
+      "slug": "google/kernel-research",
+      "url": "https://github.com/google/kernel-research",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "OFFENSIVE_SECURITY_QUARANTINE",
+      "wired_kernel": "BK-233",
+      "domain": "defensive_os_surface_only"
+    },
+    {
+      "index": 26,
+      "slug": "google/fedjax",
+      "url": "https://github.com/google/fedjax",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-239",
+      "domain": "federated_32team_fedprox_scaffold"
+    },
+    {
+      "index": 27,
+      "slug": "google/briolette",
+      "url": "https://github.com/google/briolette",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "OUT_OF_DOMAIN_LEARN_ONLY",
+      "wired_kernel": "BK-233",
+      "domain": "offline_token_integrity_reference"
+    },
+    {
+      "index": 28,
+      "slug": "google/across",
+      "url": "https://github.com/google/across",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "OUT_OF_DOMAIN_LEARN_ONLY",
+      "wired_kernel": "BK-233",
+      "domain": "contributor_attribution_taxonomy"
+    },
+    {
+      "index": 29,
+      "slug": "google/taqo-paco",
+      "url": "https://github.com/google/taqo-paco",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-243",
+      "domain": "circadian_sampling_latency"
+    },
+    {
+      "index": 30,
+      "slug": "google/project-OCEAN",
+      "url": "https://github.com/google/project-OCEAN",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_LEARN_ONLY",
+      "wired_kernel": "BK-233",
+      "domain": "open_dataset_provenance_lineage"
+    },
+    {
+      "index": 31,
+      "slug": "google/fuzzing",
+      "url": "https://github.com/google/fuzzing",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-243",
+      "domain": "mutational_property_invariant_fuzzer"
+    },
+    {
+      "index": 32,
+      "slug": "google/caliban",
+      "url": "https://github.com/google/caliban",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-235",
+      "domain": "reproducible_experiment_grid_spec"
+    },
+    {
+      "index": 33,
+      "slug": "google/vpn-libraries",
+      "url": "https://github.com/google/vpn-libraries",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "OUT_OF_DOMAIN_LEARN_ONLY",
+      "wired_kernel": "BK-233",
+      "domain": "network_tunnel_reference_unused"
+    },
+    {
+      "index": 34,
+      "slug": "google/valid-avatar-library",
+      "url": "https://github.com/google/valid-avatar-library",
+      "http_status": 200,
+      "spdx_license": "MIT",
+      "governance_mode": "OUT_OF_DOMAIN_LEARN_ONLY",
+      "wired_kernel": "BK-233",
+      "domain": "3d_avatar_rig_unused"
+    },
+    {
+      "index": 35,
+      "slug": "google/paco",
+      "url": "https://github.com/google/paco",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-243",
+      "domain": "circadian_body_clock_phase_lag"
+    },
+    {
+      "index": 36,
+      "slug": "google/splitbrain",
+      "url": "https://github.com/google/splitbrain",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-235",
+      "domain": "disjoint_changelist_graph_partition"
+    },
+    {
+      "index": 37,
+      "slug": "google/chrome-media-audio-papers",
+      "url": "https://github.com/google/chrome-media-audio-papers",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-243",
+      "domain": "acoustic_crowd_snr_silent_count"
+    },
+    {
+      "index": 38,
+      "slug": "google/GeoexperimentsResearch",
+      "url": "https://github.com/google/GeoexperimentsResearch",
+      "http_status": 200,
+      "spdx_license": "Apache-2.0",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-237",
+      "domain": "tbr1_and_trimmed_match_causal_regime"
+    },
+    {
+      "index": 39,
+      "slug": "toddrjones/datasets",
+      "url": "https://github.com/toddrjones/datasets",
+      "http_status": 200,
+      "spdx_license": "CC0-1.0",
+      "governance_mode": "PERMISSIVE_WIRED",
+      "wired_kernel": "BK-235",
+      "domain": "public_weather_nflverse_econ_catalog"
+    }
+  ]
+}

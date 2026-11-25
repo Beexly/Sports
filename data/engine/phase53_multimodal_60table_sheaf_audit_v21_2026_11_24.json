@@ -1,0 +1,83 @@
+{
+  "schema": "PHASE53_MULTIMODAL_60TABLE_SHEAF_AUDIT_V21",
+  "generated_at": "2026-11-24T14:26:54Z",
+  "table_count": 60,
+  "pre_wk11_strict_tables_count": 22,
+  "pre_wk11_strict_tables": [
+    "pfr_2026_afc_standings_pre_wk11_sun",
+    "pfr_2026_player_adv_receiving",
+    "pfr_2026_player_adv_rushing",
+    "pfr_2026_team_adv_pass_accuracy",
+    "pfr_2026_team_adv_pass_air_yards",
+    "pfr_2026_team_adv_pass_play_type",
+    "pfr_2026_team_adv_pass_pressure",
+    "pfr_2026_team_adv_receiving",
+    "pfr_2026_team_adv_rushing",
+    "sharp_2026_coverage_schemes",
+    "sharp_2026_defensive_efficiency",
+    "sharp_2026_defensive_line",
+    "sharp_2026_defensive_tendencies",
+    "sharp_2026_offensive_efficiency",
+    "sharp_2026_offensive_line",
+    "sharp_2026_offensive_personnel",
+    "sharp_2026_offensive_tendencies",
+    "sharp_2026_pass_rate_over_expected",
+    "sharp_2026_positional_coverage",
+    "sharp_2026_red_zone_defense",
+    "sharp_2026_red_zone_offense",
+    "sharp_2026_team_pace"
+  ],
+  "forensic_leak_audit": {
+    "tnf_game_removed": "2026_11_IND_HOU (IND 3 @ HOU 26, 2026-11-19)",
+    "teams_adjusted": {
+      "HOU": {
+        "before": {
+          "W": 4,
+          "L": 6,
+          "PF": 259,
+          "PA": 222
+        },
+        "after": {
+          "W": 3,
+          "L": 6,
+          "PF": 233,
+          "PA": 219
+        }
+      },
+      "IND": {
+        "before": {
+          "W": 3,
+          "L": 8,
+          "PF": 211,
+          "PA": 297
+        },
+        "after": {
+          "W": 3,
+          "L": 7,
+          "PF": 208,
+          "PA": 271
+        }
+      }
+    }
+  },
+  "osf_quarantine": {
+    "e7dyx": {
+      "slug": "e7dyx",
+      "title": "UK Energy Systems Catapult consumer confidence in gas-boiler alternatives",
+      "domain_match": false,
+      "quarantined": true,
+      "weight": 0.0,
+      "reason": "OUT_OF_DOMAIN_NON_SPORTS_HEATING_DATASET"
+    },
+    "orkg_673822077_goal_line": {
+      "slug": "orkg:673822077",
+      "title": "OSF / ORKG Goal-line Algorithms",
+      "domain_match": true,
+      "quarantined": false,
+      "logged": true,
+      "status": "LOGGED_GOAL_LINE_ALGORITHMS_REFERENCE"
+    }
+  },
+  "week11_completed_games_count": 13,
+  "sheaf_wk11_reconciliation_class": "consistent"
+}

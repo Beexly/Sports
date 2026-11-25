@@ -1,0 +1,345 @@
+{
+  "schema": "gse.phase39_dfs_200pt_correlated_backtest.v1",
+  "elapsed_sec": 276.75,
+  "causal_2016_2025_correlation_matrix": {
+    "qb_wr1": 0.3888,
+    "qb_wr2": 0.3374,
+    "qb_te1": 0.2921,
+    "qb_rb1": 0.0571,
+    "wr1_wr2": 0.0228,
+    "wr1_te1": -0.0123,
+    "qb_opp_wr1": 0.0995,
+    "rb1_dst": 0.22,
+    "off_opp_dst": -0.45,
+    "n_team_games_fitted": 5214
+  },
+  "summary_2026_w1_w10": {
+    "weeks_backtested": 10,
+    "real_dk_csv_weeks": [
+      3,
+      9,
+      10
+    ],
+    "avg_naive_single_pts": 100.87,
+    "avg_gse_portfolio_mean_pts": 103.74,
+    "avg_gse_best_of_20_pts": 148.79,
+    "max_realized_gse_pts": 207.46,
+    "weeks_ge_170_pts": 3,
+    "weeks_ge_185_pts": 1,
+    "weeks_ge_200_pts": 1,
+    "real_dk_csv_avg_best_of_20_pts": 179.4,
+    "real_dk_csv_max_pts": 207.46
+  },
+  "weekly_slates": [
+    {
+      "week": 1,
+      "salary_source": "CAUSAL_L8_PRICING_CURVE",
+      "slate_players": 179,
+      "naive_mean_actual_pts": 89.2,
+      "gse_20lineup_mean_actual_pts": 79.65,
+      "gse_20lineup_best_actual_pts": 124.32,
+      "lift_best_vs_naive": 35.12,
+      "smashed_170": false,
+      "smashed_185": false,
+      "smashed_200": false,
+      "sim_summary": {
+        "n_worlds": 10000,
+        "candidates_solved": 83,
+        "portfolio_size": 20,
+        "portfolio_prob_any_ge_200": 0.0249,
+        "portfolio_prob_any_ge_180": 0.0551,
+        "portfolio_expected_best_score": 131.53
+      },
+      "best_lineup_players": [
+        "Cooper Rush (QB-ATL $5200)",
+        "Stefon Diggs (WR-WAS $6800)",
+        "Alec Pierce (WR-IND $6500)",
+        "D'Andre Swift (RB-CHI $6300)",
+        "Kyle Pitts (TE-ATL $5500)",
+        "Kyle Monangai (RB-CHI $5600)",
+        "DJ Moore (WR-BUF $5400)",
+        "Rome Odunze (WR-CHI $5300)",
+        "LAC DST (DST-LAC $3400)"
+      ]
+    },
+    {
+      "week": 2,
+      "salary_source": "CAUSAL_L8_PRICING_CURVE",
+      "slate_players": 179,
+      "naive_mean_actual_pts": 108.72,
+      "gse_20lineup_mean_actual_pts": 91.06,
+      "gse_20lineup_best_actual_pts": 136.04,
+      "lift_best_vs_naive": 27.32,
+      "smashed_170": false,
+      "smashed_185": false,
+      "smashed_200": false,
+      "sim_summary": {
+        "n_worlds": 10000,
+        "candidates_solved": 82,
+        "portfolio_size": 20,
+        "portfolio_prob_any_ge_200": 0.032,
+        "portfolio_prob_any_ge_180": 0.0679,
+        "portfolio_expected_best_score": 133.16
+      },
+      "best_lineup_players": [
+        "Cooper Rush (QB-ATL $5500)",
+        "Amon-Ra St. Brown (WR-DET $9600)",
+        "Drake London (WR-ATL $6100)",
+        "Jacory Croskey-Merritt (RB-WAS $5900)",
+        "TreVeyon Henderson (RB-NE $5800)",
+        "Travis Kelce (TE-KC $4700)",
+        "Alvin Kamara (RB-NO $5200)",
+        "Jaylen Waddle (WR-DEN $5000)",
+        "HOU DST (DST-HOU $2200)"
+      ]
+    },
+    {
+      "week": 3,
+      "salary_source": "REAL_DK_CSV",
+      "slate_players": 174,
+      "naive_mean_actual_pts": 116.8,
+      "gse_20lineup_mean_actual_pts": 128.65,
+      "gse_20lineup_best_actual_pts": 173.6,
+      "lift_best_vs_naive": 56.8,
+      "smashed_170": true,
+      "smashed_185": false,
+      "smashed_200": false,
+      "sim_summary": {
+        "n_worlds": 10000,
+        "candidates_solved": 83,
+        "portfolio_size": 20,
+        "portfolio_prob_any_ge_200": 0.3732,
+        "portfolio_prob_any_ge_180": 0.6298,
+        "portfolio_expected_best_score": 196.84
+      },
+      "best_lineup_players": [
+        "Tyler Shough (QB-NO $5400)",
+        "Jahmyr Gibbs (RB-DET $8800)",
+        "Chris Olave (WR-NO $7200)",
+        "Derrick Henry (RB-BAL $7700)",
+        "Garrett Wilson (WR-NYJ $6300)",
+        "Rhamondre Stevenson (RB-NE $5400)",
+        "Tyler Higbee (TE-LAR $2900)",
+        "Isaiah Williams (WR-NYJ $3300)",
+        "NE DST (DST-NE $2700)"
+      ]
+    },
+    {
+      "week": 4,
+      "salary_source": "CAUSAL_L8_PRICING_CURVE",
+      "slate_players": 178,
+      "naive_mean_actual_pts": 108.62,
+      "gse_20lineup_mean_actual_pts": 100.66,
+      "gse_20lineup_best_actual_pts": 149.72,
+      "lift_best_vs_naive": 41.1,
+      "smashed_170": false,
+      "smashed_185": false,
+      "smashed_200": false,
+      "sim_summary": {
+        "n_worlds": 10000,
+        "candidates_solved": 84,
+        "portfolio_size": 18,
+        "portfolio_prob_any_ge_200": 0.111,
+        "portfolio_prob_any_ge_180": 0.1892,
+        "portfolio_expected_best_score": 152.81
+      },
+      "best_lineup_players": [
+        "Tyson Bagent (QB-CHI $4500)",
+        "Amon-Ra St. Brown (WR-DET $9600)",
+        "James Cook (RB-BUF $7900)",
+        "Malik Nabers (WR-NYG $5700)",
+        "Kyle Monangai (RB-CHI $5300)",
+        "Colston Loveland (TE-CHI $4500)",
+        "Tory Horton (WR-SEA $5000)",
+        "Keon Coleman (WR-BUF $5000)",
+        "MIA DST (DST-MIA $2500)"
+      ]
+    },
+    {
+      "week": 5,
+      "salary_source": "CAUSAL_L8_PRICING_CURVE",
+      "slate_players": 175,
+      "naive_mean_actual_pts": 94.3,
+      "gse_20lineup_mean_actual_pts": 99.65,
+      "gse_20lineup_best_actual_pts": 137.04,
+      "lift_best_vs_naive": 42.74,
+      "smashed_170": false,
+      "smashed_185": false,
+      "smashed_200": false,
+      "sim_summary": {
+        "n_worlds": 10000,
+        "candidates_solved": 84,
+        "portfolio_size": 20,
+        "portfolio_prob_any_ge_200": 0.0365,
+        "portfolio_prob_any_ge_180": 0.0752,
+        "portfolio_expected_best_score": 133.79
+      },
+      "best_lineup_players": [
+        "Tyler Huntley (QB-BAL $6000)",
+        "Puka Nacua (WR-LAR $9600)",
+        "Kenny Gainwell (RB-TB $5800)",
+        "Isaiah Likely (TE-NYG $4800)",
+        "Dontayvion Wicks (WR-PHI $5300)",
+        "Rachaad White (RB-WAS $5300)",
+        "Tre Harris (WR-LAC $5200)",
+        "Rashod Bateman (WR-BAL $5000)",
+        "BAL DST (DST-BAL $3000)"
+      ]
+    },
+    {
+      "week": 6,
+      "salary_source": "CAUSAL_L8_PRICING_CURVE",
+      "slate_players": 171,
+      "naive_mean_actual_pts": 74.08,
+      "gse_20lineup_mean_actual_pts": 81.13,
+      "gse_20lineup_best_actual_pts": 100.4,
+      "lift_best_vs_naive": 26.32,
+      "smashed_170": false,
+      "smashed_185": false,
+      "smashed_200": false,
+      "sim_summary": {
+        "n_worlds": 10000,
+        "candidates_solved": 83,
+        "portfolio_size": 20,
+        "portfolio_prob_any_ge_200": 0.0516,
+        "portfolio_prob_any_ge_180": 0.1001,
+        "portfolio_expected_best_score": 138.64
+      },
+      "best_lineup_players": [
+        "Jayden Daniels (QB-WAS $8100)",
+        "George Kittle (TE-SF $7200)",
+        "Keon Coleman (WR-BUF $6100)",
+        "Tony Pollard (RB-TEN $5800)",
+        "Jaylen Waddle (WR-DEN $5200)",
+        "Antonio Williams (WR-WAS $5100)",
+        "TreVeyon Henderson (RB-NE $4900)",
+        "Treylon Burks (WR-WAS $4900)",
+        "DAL DST (DST-DAL $2600)"
+      ]
+    },
+    {
+      "week": 7,
+      "salary_source": "CAUSAL_L8_PRICING_CURVE",
+      "slate_players": 171,
+      "naive_mean_actual_pts": 74.12,
+      "gse_20lineup_mean_actual_pts": 88.99,
+      "gse_20lineup_best_actual_pts": 120.92,
+      "lift_best_vs_naive": 46.8,
+      "smashed_170": false,
+      "smashed_185": false,
+      "smashed_200": false,
+      "sim_summary": {
+        "n_worlds": 10000,
+        "candidates_solved": 83,
+        "portfolio_size": 20,
+        "portfolio_prob_any_ge_200": 0.0434,
+        "portfolio_prob_any_ge_180": 0.0868,
+        "portfolio_expected_best_score": 137.12
+      },
+      "best_lineup_players": [
+        "Malik Willis (QB-MIA $6800)",
+        "Puka Nacua (WR-LAR $9600)",
+        "Josh Jacobs (RB-GB $6500)",
+        "Caleb Douglas (WR-MIA $5100)",
+        "Rico Dowdle (RB-PIT $5100)",
+        "Roschon Johnson (RB-CHI $5000)",
+        "Efton Chism III (WR-NE $5000)",
+        "Dalton Schultz (TE-HOU $4300)",
+        "MIA DST (DST-MIA $2600)"
+      ]
+    },
+    {
+      "week": 8,
+      "salary_source": "CAUSAL_L8_PRICING_CURVE",
+      "slate_players": 171,
+      "naive_mean_actual_pts": 95.26,
+      "gse_20lineup_mean_actual_pts": 93.9,
+      "gse_20lineup_best_actual_pts": 181.28,
+      "lift_best_vs_naive": 86.02,
+      "smashed_170": true,
+      "smashed_185": false,
+      "smashed_200": false,
+      "sim_summary": {
+        "n_worlds": 10000,
+        "candidates_solved": 84,
+        "portfolio_size": 20,
+        "portfolio_prob_any_ge_200": 0.0382,
+        "portfolio_prob_any_ge_180": 0.0842,
+        "portfolio_expected_best_score": 137.47
+      },
+      "best_lineup_players": [
+        "Joe Burrow (QB-CIN $9000)",
+        "Tee Higgins (WR-CIN $8100)",
+        "Jakobi Meyers (WR-JAX $5600)",
+        "Josh Downs (WR-IND $5300)",
+        "Tyler Allgeier (RB-ARI $5100)",
+        "Samaje Perine (RB-CIN $5000)",
+        "Harold Fannin Jr. (TE-CLE $4300)",
+        "Rashod Bateman (WR-BAL $4900)",
+        "MIA DST (DST-MIA $2700)"
+      ]
+    },
+    {
+      "week": 9,
+      "salary_source": "REAL_DK_CSV",
+      "slate_players": 157,
+      "naive_mean_actual_pts": 115.84,
+      "gse_20lineup_mean_actual_pts": 120.94,
+      "gse_20lineup_best_actual_pts": 157.14,
+      "lift_best_vs_naive": 41.3,
+      "smashed_170": false,
+      "smashed_185": false,
+      "smashed_200": false,
+      "sim_summary": {
+        "n_worlds": 10000,
+        "candidates_solved": 82,
+        "portfolio_size": 20,
+        "portfolio_prob_any_ge_200": 0.3214,
+        "portfolio_prob_any_ge_180": 0.55,
+        "portfolio_expected_best_score": 191.56
+      },
+      "best_lineup_players": [
+        "Kirk Cousins (QB-LV $5300)",
+        "CeeDee Lamb (WR-DAL $8300)",
+        "Brock Bowers (TE-LV $7900)",
+        "Jonathan Taylor (RB-IND $7500)",
+        "Ashton Jeanty (RB-LV $5900)",
+        "Jameson Williams (WR-DET $6100)",
+        "Tank Dell (WR-HOU $3500)",
+        "Van Jefferson (WR-WAS $3000)",
+        "GB DST (DST-GB $2400)"
+      ]
+    },
+    {
+      "week": 10,
+      "salary_source": "REAL_DK_CSV",
+      "slate_players": 160,
+      "naive_mean_actual_pts": 131.76,
+      "gse_20lineup_mean_actual_pts": 152.8,
+      "gse_20lineup_best_actual_pts": 207.46,
+      "lift_best_vs_naive": 75.7,
+      "smashed_170": true,
+      "smashed_185": true,
+      "smashed_200": true,
+      "sim_summary": {
+        "n_worlds": 10000,
+        "candidates_solved": 83,
+        "portfolio_size": 20,
+        "portfolio_prob_any_ge_200": 0.4184,
+        "portfolio_prob_any_ge_180": 0.6427,
+        "portfolio_expected_best_score": 201.11
+      },
+      "best_lineup_players": [
+        "Brock Purdy (QB-SF $7000)",
+        "James Cook (RB-BUF $7400)",
+        "Chuba Hubbard (RB-CAR $7200)",
+        "George Kittle (TE-SF $6500)",
+        "George Pickens (WR-DAL $6300)",
+        "Ryan Flournoy (WR-DAL $5300)",
+        "Jordan Watkins (WR-SF $3800)",
+        "Dohnte Meyers (WR-CIN $3400)",
+        "MIN DST (DST-MIN $2800)"
+      ]
+    }
+  ]
+}

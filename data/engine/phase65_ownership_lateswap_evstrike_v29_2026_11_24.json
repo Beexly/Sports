@@ -1,0 +1,93 @@
+{
+  "schema": "PHASE65_OWNERSHIP_LATESWAP_EVSTRIKE_WORKBENCH_V29",
+  "generation": "V29",
+  "phase": 65,
+  "kernels": [
+    "BK-171",
+    "BK-172",
+    "BK-173",
+    "BK-174"
+  ],
+  "track1_contamination_pct": 0.0,
+  "evstrike_5method_closing_benchmark": {
+    "n_closing_games": 120,
+    "shin_brier": 0.227204,
+    "goto_flb_brier": 0.227252
+  },
+  "dfs_10week_backtest": {
+    "n_weeks": 10,
+    "cash_mean_dk_pts": 116.38,
+    "gpp_top1_mean_dk_pts": 176.6,
+    "max_observed_lineup_salary": 50000
+  },
+  "real_week9_tiered_gpp_audit": {
+    "slate_regime": "NO_MASSIVE_CHALK_PAYUP_QB",
+    "n_lineups_generated": 20,
+    "max_observed_lineup_salary": 50000,
+    "top5_exposure_gaps": [
+      {
+        "player_id": "44758915",
+        "name": "Davante Adams",
+        "pos": "WR",
+        "pool_exposure": 0.4,
+        "field_cal_own": 0.1425,
+        "exposure_gap": 0.2575,
+        "deliberate_leverage_stand": true
+      },
+      {
+        "player_id": "44758297",
+        "name": "Drake Maye",
+        "pos": "QB",
+        "pool_exposure": 0.05,
+        "field_cal_own": 0.1942,
+        "exposure_gap": -0.1442,
+        "deliberate_leverage_stand": true
+      },
+      {
+        "player_id": "44758298",
+        "name": "Brock Purdy",
+        "pos": "QB",
+        "pool_exposure": 0.05,
+        "field_cal_own": 0.1881,
+        "exposure_gap": -0.1381,
+        "deliberate_leverage_stand": true
+      },
+      {
+        "player_id": "44758300",
+        "name": "Dak Prescott",
+        "pos": "QB",
+        "pool_exposure": 0.0,
+        "field_cal_own": 0.137,
+        "exposure_gap": -0.137,
+        "deliberate_leverage_stand": true
+      },
+      {
+        "player_id": "44758303",
+        "name": "Patrick Mahomes",
+        "pos": "QB",
+        "pool_exposure": 0.0,
+        "field_cal_own": 0.1327,
+        "exposure_gap": -0.1327,
+        "deliberate_leverage_stand": true
+      }
+    ]
+  },
+  "real_week9_conditional_lateswap_audit": {
+    "questionable_player_id": "44758381",
+    "questionable_kickoff_hhmm": 1625,
+    "early_locked_ownership_delta_l1": 0.0,
+    "omega_out_beneficiary_own_boost": 0.027647,
+    "pivot_lineup_salary": 49600,
+    "omega_out_late_pivot_players": [
+      "44758635",
+      "44758369",
+      "44758383",
+      "44758319",
+      "44758915",
+      "44758393",
+      "44759071",
+      "44759001",
+      "44759335"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "gse.data_sources.motif_14438_pm_sweeps_charter.v49",
+  "generated_utc": "2026-11-25T04:51:46Z",
+  "governance_contract": "AGENTS.md Section 2.3 INGEST-AND-LEARN + Section 4 Affiliate-Free",
+  "morning_corpus_baseline": 14286,
+  "ig_pm_delta_records": 70,
+  "x_pm_delta_records": 82,
+  "running_corpus_total": 14438,
+  "duplicate_item_keys_count": 0,
+  "named_observability_gaps": {
+    "x_feed_rows_without_status_ids_approx": 90,
+    "unread_chart_method_only_dossiers": [
+      "W1_sfdata9ers_qb_qtr_sacks",
+      "W5_ghatz28_statyx_cb_s_te",
+      "W9_timo_nfl_w12_leverage"
+    ],
+    "zero_unread_chart_values_fabricated": true
+  },
+  "source_classifications": [
+    {
+      "source_id": "ariacodez_comment_gate_funnel_DgF2VgTKl3-",
+      "status": "UNRESOLVED_COMMENT_GATE_QUARANTINED",
+      "commercial_use_blocked": true,
+      "notes": "Read-only sweep never comments on gates; creator stack stays unresolved."
+    },
+    {
+      "source_id": "pocketpal_ai_a_ghorbani",
+      "repo_url": "https://github.com/a-ghorbani/pocketpal-ai",
+      "license": "MIT",
+      "stars_verified": 9777,
+      "status": "CANDIDATE_OFFLINE_GGUF_FALLBACK_TEST",
+      "commercial_use_blocked": false,
+      "gse_surface_policy": "FAMILY_SHIELD_PERSONAL_OFFLINE_ONLY__NEVER_ABLITERATED_CUSTOMER_COPY"
+    },
+    {
+      "source_id": "ucsd_cila_linear_algebra_gill",
+      "url": "https://cseweb.ucsd.edu/~gill/CILASite/",
+      "status": "ADOPT_MATHEMATICAL_REFERENCE_TEXT",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "source_id": "memo_memory_as_a_model_arxiv_2605_15156",
+      "url": "https://arxiv.org/abs/2605.15156",
+      "lead_institution": "National University of Singapore (with UTokyo & MIT CSAIL co-authors)",
+      "status": "TEST_AND_CLEAN_ROOM_REFLECTION_SYNTHESIS_WIRED_BK344",
+      "commercial_use_blocked": false,
+      "learn_and_reason_only": true
+    },
+    {
+      "source_id": "fantasy_points_data_via_glick_ffb_and_sumersports_x_pm",
+      "status": "LEARN_AND_FALSIFY_AGAINST_NFLVERSE_SPINE",
+      "commercial_use_blocked": true,
+      "learn_and_reason_only": true
+    },
+    {
+      "source_id": "kalshi_week11_playoff_market_priors_gridironinfo",
+      "status": "TRACK2_BENCHMARK_PRIOR_ONLY__ZERO_TRACK1_CONTAMINATION",
+      "commercial_use_blocked": true,
+      "learn_and_reason_only": true
+    },
+    {
+      "source_id": "non_claimed_sweep_ads_and_kit_patterns",
+      "recorded_items": [
+        "YouTube TV Sunday Ticket $48 offer through 2026-11-30 (recorded, not claimed)",
+        "Meow Wolf Houston Radio Tave toy-drive discount through 2026-12-13 (Kit hyperlocal donation-for-discount pattern reference)"
+      ],
+      "status": "CONTEXT_REFERENCE_ONLY"
+    }
+  ]
+}

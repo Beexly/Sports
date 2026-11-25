@@ -1,0 +1,1508 @@
+{
+  "schema_version": "49.0.0",
+  "generated_at_utc": "2026-11-25T04:50:21Z",
+  "engine_version": "GSE_SOVEREIGN_MASTER_ENGINE_V49",
+  "runtime_seconds": 37.253,
+  "corpus_running_total": 14438,
+  "oos_games_n": 2913,
+  "track1_bookmaker_contamination_pct": 0.0,
+  "bitemporal_raw_truncation_2022_max_diff": 0.0,
+  "oos_brier_progression": {
+    "v46_brier": 0.216812,
+    "v48_brier": 0.216715,
+    "v49_brier": 0.216715,
+    "v49_shadow_rest_brier": 0.216662,
+    "v48_schervish_beta_loss": 0.153857,
+    "v49_schervish_beta_loss": 0.153857,
+    "v49_shadow_rest_schervish_beta_loss": 0.153864,
+    "v49_log_loss": 0.62246,
+    "v49_beats_or_ties_v48": true
+  },
+  "promotion_gate_anti_dec062_invariants": {
+    "delta_prac_threshold": 5e-05,
+    "identity_fixed_point_not_eligible": true,
+    "oracle_promotes_leg1_eligible": true
+  },
+  "bind_falsifier_verdicts": [
+    {
+      "feature_bind": "dime_6db_rate_diff",
+      "challenger_oos_brier": 0.21673,
+      "paired_brier_gain_vs_v48": -1.5e-05,
+      "empirical_bernstein_lcb_90": -0.001978,
+      "ville_e_value": 0.975877,
+      "verdict": "PARKED",
+      "surface_routing": "ROUTED_TO_PROP_COVERAGE_YAC_AND_TALE_OF_TAPE_SURFACES_ONLY"
+    },
+    {
+      "feature_bind": "net_sack_ledger_diff",
+      "challenger_oos_brier": 0.216901,
+      "paired_brier_gain_vs_v48": -0.000186,
+      "empirical_bernstein_lcb_90": -0.002366,
+      "ville_e_value": 0.743335,
+      "verdict": "KILLED",
+      "surface_routing": "REDUNDANT_WITH_V48_K07_TRENCH_SPINE"
+    },
+    {
+      "feature_bind": "past_sticks_3d_yac_synergy_diff",
+      "challenger_oos_brier": 0.216843,
+      "paired_brier_gain_vs_v48": -0.000128,
+      "empirical_bernstein_lcb_90": -0.00219,
+      "ville_e_value": 0.821308,
+      "verdict": "PARKED",
+      "surface_routing": "ROUTED_TO_PROP_COVERAGE_YAC_AND_TALE_OF_TAPE_SURFACES_ONLY"
+    },
+    {
+      "feature_bind": "q4_deconfounded_qb_epa_diff",
+      "challenger_oos_brier": 0.216845,
+      "paired_brier_gain_vs_v48": -0.00013,
+      "empirical_bernstein_lcb_90": -0.002193,
+      "ville_e_value": 0.81865,
+      "verdict": "PARKED",
+      "surface_routing": "ROUTED_TO_PROP_COVERAGE_YAC_AND_TALE_OF_TAPE_SURFACES_ONLY"
+    },
+    {
+      "feature_bind": "schedule_rest_days_diff",
+      "challenger_oos_brier": 0.216662,
+      "paired_brier_gain_vs_v48": 5.3e-05,
+      "empirical_bernstein_lcb_90": -0.00197,
+      "ville_e_value": 1.072953,
+      "verdict": "SHADOW",
+      "surface_routing": "POSITIVE_OOS_GAIN_HELD_IN_17PILLAR_SHADOW_PENDING_EB_LCB"
+    }
+  ],
+  "credal_17pillar_and_conformal_audit": {
+    "credal_pillars_k": 17,
+    "credal_containment_rate": 1.0,
+    "qrf_cqr_80_empirical_coverage": 0.8102,
+    "abol_aci_80_coverage": 0.8021,
+    "top_5pct_credal_win_accuracy_pct": 91.03,
+    "cox_calibration_slope": 1.0086,
+    "cox_calibration_intercept": -0.0142
+  },
+  "honest_7layer_validator_v49": {
+    "schema_version": "1.0.0",
+    "generated_utc": "2026-11-25T04:50:21Z",
+    "kernel_id": "BK-273",
+    "layer_1_nflfastr_2024_epa": {
+      "source": "play_by_play_2024.parquet",
+      "n_2024_plays": 49492,
+      "n_completed_passes_checked": 12136,
+      "max_abs_epa_decomp_error": 0.0,
+      "p99_abs_epa_decomp_error": 0.0,
+      "four_decimal_exact_share": 1.0,
+      "ep_bounded_valid": true,
+      "wp_bounded_valid": true
+    },
+    "layer_2_tracking_10hz_hygiene": {
+      "hz": 10,
+      "n_frames_tested": 25,
+      "mean_step_dis_yds": 0.6519,
+      "max_step_dis_yds": 0.6519,
+      "dist_from_los_strictly_monotone": true,
+      "cumulative_dis_corruption_caught": true
+    },
+    "layer_3_ftn_motion_bdb25_overlap": {
+      "ftn_2024_plays": 48031,
+      "bdb_2025_plays": 16124,
+      "ftn_motion_rate": 0.3778,
+      "mean_defenders_in_box_motion": 6.1671,
+      "mean_defenders_in_box_static": 3.6887,
+      "motion_overlap_delta": 0.273333,
+      "static_overlap_delta": 0.01,
+      "motion_exceeds_static_overlap_shift": true
+    },
+    "layer_4_contracts_oos_epa_per_dollar": {
+      "n_oos_signings": 4744,
+      "oos_pearson_r": 0.4209,
+      "oos_p_value": 4.962773048414598e-203,
+      "oos_spearman_rho": 0.3846,
+      "empirical_combine_weights_oos": {
+        "forty": 0.2119,
+        "wt": 0.0882,
+        "vertical": 0.1493,
+        "broad_jump": 0.1825,
+        "cone": 0.1693,
+        "shuttle": 0.0487,
+        "bench": 0.1501
+      }
+    },
+    "layer_5_hansen_mcs": {
+      "kernel_id": "BK-270",
+      "alpha": 0.1,
+      "n_bootstrap": 1000,
+      "block_length": 16.0,
+      "wave_aa_mcs": {
+        "n_games": 2900,
+        "included_models_90pct": [
+          "v2_baseline",
+          "v3_pruned_12",
+          "v3_ridge",
+          "v3_enet",
+          "v3_pmf_browseconf",
+          "v3_master"
+        ],
+        "eliminated_models": [
+          "v3_gbdt"
+        ],
+        "v2_baseline_in_same_mcs_as_v3_master": true,
+        "p_values": {
+          "v3_gbdt": 0.0579,
+          "v2_baseline": 0.2358,
+          "v3_pruned_12": 0.2358,
+          "v3_ridge": 0.2358,
+          "v3_enet": 0.2358,
+          "v3_pmf_browseconf": 0.2358,
+          "v3_master": 0.2358
+        },
+        "mean_loss": {
+          "v2_baseline": 0.218529,
+          "v3_pruned_12": 0.21858,
+          "v3_ridge": 0.218186,
+          "v3_enet": 0.218135,
+          "v3_pmf_browseconf": 0.218612,
+          "v3_gbdt": 0.219696,
+          "v3_master": 0.21813
+        }
+      },
+      "sovereign_ladder_mcs": {
+        "n_games": 2913,
+        "included_models_90pct": [
+          "V21_Base",
+          "V25_Parsim",
+          "V27_Total",
+          "V30_Tracking",
+          "V33_AlphaXiv",
+          "V35_Credal",
+          "V36_MCP",
+          "Wave_AA_OOS",
+          "V38_GrandUnif",
+          "V40_GoogleRes",
+          "V42_RefMath_QRF",
+          "p_v49"
+        ],
+        "eliminated_models": [],
+        "wave_aa_eliminated_against_sovereign_v38_plus": false,
+        "p_values": {
+          "V21_Base": 0.3856,
+          "V25_Parsim": 0.3856,
+          "V27_Total": 0.3856,
+          "V30_Tracking": 0.3856,
+          "V33_AlphaXiv": 0.3856,
+          "V35_Credal": 0.3856,
+          "V36_MCP": 0.3856,
+          "Wave_AA_OOS": 0.3856,
+          "V38_GrandUnif": 0.3856,
+          "V40_GoogleRes": 0.3856,
+          "V42_RefMath_QRF": 0.3856,
+          "p_v49": 0.3856
+        },
+        "mean_loss": {
+          "V21_Base": 0.217503,
+          "V25_Parsim": 0.217299,
+          "V27_Total": 0.21758,
+          "V30_Tracking": 0.217306,
+          "V33_AlphaXiv": 0.216992,
+          "V35_Credal": 0.217231,
+          "V36_MCP": 0.217216,
+          "Wave_AA_OOS": 0.218029,
+          "V38_GrandUnif": 0.216889,
+          "V40_GoogleRes": 0.216887,
+          "V42_RefMath_QRF": 0.216851,
+          "p_v49": 0.216715
+        }
+      }
+    },
+    "layer_6_calibration_and_discrete_pit": {
+      "n_oos_games": 2913,
+      "brier_score": 0.216715,
+      "ece_10bin": 0.0271,
+      "probast_calibration_slope": 1.0086,
+      "probast_calibration_in_the_large": -0.01261,
+      "reliability_bins": [
+        {
+          "bin": 0,
+          "count": 1,
+          "mean_pred": 0.0922,
+          "empirical_win_rate": 1.0
+        },
+        {
+          "bin": 1,
+          "count": 62,
+          "mean_pred": 0.1684,
+          "empirical_win_rate": 0.2742
+        },
+        {
+          "bin": 2,
+          "count": 188,
+          "mean_pred": 0.2575,
+          "empirical_win_rate": 0.2819
+        },
+        {
+          "bin": 3,
+          "count": 365,
+          "mean_pred": 0.3554,
+          "empirical_win_rate": 0.3425
+        },
+        {
+          "bin": 4,
+          "count": 519,
+          "mean_pred": 0.4519,
+          "empirical_win_rate": 0.42
+        },
+        {
+          "bin": 5,
+          "count": 589,
+          "mean_pred": 0.5491,
+          "empirical_win_rate": 0.5365
+        },
+        {
+          "bin": 6,
+          "count": 543,
+          "mean_pred": 0.6495,
+          "empirical_win_rate": 0.674
+        },
+        {
+          "bin": 7,
+          "count": 417,
+          "mean_pred": 0.7453,
+          "empirical_win_rate": 0.7098
+        },
+        {
+          "bin": 8,
+          "count": 203,
+          "mean_pred": 0.8418,
+          "empirical_win_rate": 0.8867
+        },
+        {
+          "bin": 9,
+          "count": 26,
+          "mean_pred": 0.9226,
+          "empirical_win_rate": 0.9615
+        }
+      ],
+      "pit_unweighted_student_t": {
+        "use_key_number_weights": false,
+        "n_games": 2913,
+        "bin_counts_10": [
+          202,
+          287,
+          299,
+          333,
+          341,
+          342,
+          315,
+          286,
+          253,
+          255
+        ],
+        "bin_proportions_10": [
+          0.0693,
+          0.0985,
+          0.1026,
+          0.1143,
+          0.1171,
+          0.1174,
+          0.1081,
+          0.0982,
+          0.0869,
+          0.0875
+        ],
+        "pit_mean": 0.502,
+        "pit_std": 0.2686,
+        "uniform_chi2_stat": 62.4995,
+        "uniform_chi2_p_value": 0.0,
+        "ks_stat": 0.0398,
+        "ks_p_value": 0.0002
+      },
+      "pit_key_number_weighted_student_t": {
+        "use_key_number_weights": true,
+        "n_games": 2913,
+        "bin_counts_10": [
+          231,
+          284,
+          281,
+          326,
+          333,
+          333,
+          304,
+          281,
+          262,
+          278
+        ],
+        "bin_proportions_10": [
+          0.0793,
+          0.0975,
+          0.0965,
+          0.1119,
+          0.1143,
+          0.1143,
+          0.1044,
+          0.0965,
+          0.0899,
+          0.0954
+        ],
+        "pit_mean": 0.5043,
+        "pit_std": 0.2748,
+        "uniform_chi2_stat": 33.574,
+        "uniform_chi2_p_value": 0.0001,
+        "ks_stat": 0.0326,
+        "ks_p_value": 0.0039
+      },
+      "key_weights_improve_pit_chi2": true
+    },
+    "layer_7_conformal_per_season_and_32teams": {
+      "nominal_coverage": 0.8,
+      "overall_coverage_80": 0.8102,
+      "n_seasons_audited": 11,
+      "n_teams_audited": 32,
+      "min_season_coverage": 0.7535,
+      "max_season_coverage": 0.8694,
+      "min_team_coverage": 0.7363,
+      "max_team_coverage": 0.8967,
+      "std_team_coverage": 0.0331,
+      "per_season_coverage": {
+        "2016": {
+          "n_games": 265,
+          "empirical_coverage_80": 0.8189,
+          "mean_width_pts": 32.69
+        },
+        "2017": {
+          "n_games": 267,
+          "empirical_coverage_80": 0.8052,
+          "mean_width_pts": 35.23
+        },
+        "2018": {
+          "n_games": 265,
+          "empirical_coverage_80": 0.8377,
+          "mean_width_pts": 35.84
+        },
+        "2019": {
+          "n_games": 266,
+          "empirical_coverage_80": 0.7707,
+          "mean_width_pts": 32.84
+        },
+        "2020": {
+          "n_games": 268,
+          "empirical_coverage_80": 0.8694,
+          "mean_width_pts": 39.04
+        },
+        "2021": {
+          "n_games": 284,
+          "empirical_coverage_80": 0.7535,
+          "mean_width_pts": 33.03
+        },
+        "2022": {
+          "n_games": 282,
+          "empirical_coverage_80": 0.8511,
+          "mean_width_pts": 36.08
+        },
+        "2023": {
+          "n_games": 285,
+          "empirical_coverage_80": 0.7789,
+          "mean_width_pts": 33.39
+        },
+        "2024": {
+          "n_games": 285,
+          "empirical_coverage_80": 0.8105,
+          "mean_width_pts": 32.67
+        },
+        "2025": {
+          "n_games": 284,
+          "empirical_coverage_80": 0.831,
+          "mean_width_pts": 35.04
+        },
+        "2026": {
+          "n_games": 162,
+          "empirical_coverage_80": 0.7716,
+          "mean_width_pts": 33.33
+        }
+      },
+      "per_team_coverage": {
+        "ARI": {
+          "n_appearances": 175,
+          "empirical_coverage_80": 0.7657,
+          "mean_width_pts": 34.73
+        },
+        "ATL": {
+          "n_appearances": 180,
+          "empirical_coverage_80": 0.8167,
+          "mean_width_pts": 34.75
+        },
+        "BAL": {
+          "n_appearances": 185,
+          "empirical_coverage_80": 0.7946,
+          "mean_width_pts": 34.6
+        },
+        "BUF": {
+          "n_appearances": 190,
+          "empirical_coverage_80": 0.7632,
+          "mean_width_pts": 34.4
+        },
+        "CAR": {
+          "n_appearances": 177,
+          "empirical_coverage_80": 0.7853,
+          "mean_width_pts": 34.03
+        },
+        "CHI": {
+          "n_appearances": 179,
+          "empirical_coverage_80": 0.8212,
+          "mean_width_pts": 34.11
+        },
+        "CIN": {
+          "n_appearances": 179,
+          "empirical_coverage_80": 0.7877,
+          "mean_width_pts": 33.92
+        },
+        "CLE": {
+          "n_appearances": 177,
+          "empirical_coverage_80": 0.8192,
+          "mean_width_pts": 34.55
+        },
+        "DAL": {
+          "n_appearances": 182,
+          "empirical_coverage_80": 0.7363,
+          "mean_width_pts": 34.77
+        },
+        "DEN": {
+          "n_appearances": 178,
+          "empirical_coverage_80": 0.8034,
+          "mean_width_pts": 34.5
+        },
+        "DET": {
+          "n_appearances": 178,
+          "empirical_coverage_80": 0.8315,
+          "mean_width_pts": 34.67
+        },
+        "GB": {
+          "n_appearances": 185,
+          "empirical_coverage_80": 0.827,
+          "mean_width_pts": 34.34
+        },
+        "HOU": {
+          "n_appearances": 185,
+          "empirical_coverage_80": 0.8054,
+          "mean_width_pts": 34.66
+        },
+        "IND": {
+          "n_appearances": 178,
+          "empirical_coverage_80": 0.809,
+          "mean_width_pts": 34.24
+        },
+        "JAX": {
+          "n_appearances": 181,
+          "empirical_coverage_80": 0.779,
+          "mean_width_pts": 34.73
+        },
+        "KC": {
+          "n_appearances": 198,
+          "empirical_coverage_80": 0.8788,
+          "mean_width_pts": 34.31
+        },
+        "LAC": {
+          "n_appearances": 180,
+          "empirical_coverage_80": 0.8278,
+          "mean_width_pts": 34.23
+        },
+        "LAR": {
+          "n_appearances": 191,
+          "empirical_coverage_80": 0.7958,
+          "mean_width_pts": 34.71
+        },
+        "LV": {
+          "n_appearances": 178,
+          "empirical_coverage_80": 0.8202,
+          "mean_width_pts": 34.67
+        },
+        "MIA": {
+          "n_appearances": 178,
+          "empirical_coverage_80": 0.8146,
+          "mean_width_pts": 34.74
+        },
+        "MIN": {
+          "n_appearances": 180,
+          "empirical_coverage_80": 0.8222,
+          "mean_width_pts": 34.21
+        },
+        "NE": {
+          "n_appearances": 190,
+          "empirical_coverage_80": 0.7684,
+          "mean_width_pts": 34.14
+        },
+        "NO": {
+          "n_appearances": 182,
+          "empirical_coverage_80": 0.8132,
+          "mean_width_pts": 34.42
+        },
+        "NYG": {
+          "n_appearances": 176,
+          "empirical_coverage_80": 0.8636,
+          "mean_width_pts": 34.52
+        },
+        "NYJ": {
+          "n_appearances": 176,
+          "empirical_coverage_80": 0.7898,
+          "mean_width_pts": 34.8
+        },
+        "PHI": {
+          "n_appearances": 190,
+          "empirical_coverage_80": 0.8158,
+          "mean_width_pts": 34.68
+        },
+        "PIT": {
+          "n_appearances": 182,
+          "empirical_coverage_80": 0.8571,
+          "mean_width_pts": 33.74
+        },
+        "SEA": {
+          "n_appearances": 184,
+          "empirical_coverage_80": 0.8967,
+          "mean_width_pts": 34.95
+        },
+        "SF": {
+          "n_appearances": 189,
+          "empirical_coverage_80": 0.8095,
+          "mean_width_pts": 34.91
+        },
+        "TB": {
+          "n_appearances": 185,
+          "empirical_coverage_80": 0.8216,
+          "mean_width_pts": 34.42
+        },
+        "TEN": {
+          "n_appearances": 182,
+          "empirical_coverage_80": 0.7692,
+          "mean_width_pts": 34.98
+        },
+        "WAS": {
+          "n_appearances": 176,
+          "empirical_coverage_80": 0.8125,
+          "mean_width_pts": 34.59
+        }
+      }
+    },
+    "section_8_2_giacomini_white_cpa": {
+      "kernel_id": "BK-271",
+      "n_obs": 2913,
+      "n_instruments_q": 3,
+      "hac_lags": 16,
+      "gw_wald_chi2_stat": 5.7212,
+      "p_value": 0.125992,
+      "unconditional_brier_gain": 0.000787,
+      "high_conviction_state_brier_gain": 0.000313,
+      "low_conviction_state_brier_gain": 0.001676,
+      "rejects_equal_conditional_ability_at_0_05": false
+    },
+    "section_8_3_white_rc_and_hansen_spa": {
+      "kernel_id": "BK-272",
+      "n_obs": 2913,
+      "n_searched_candidates_K": 12,
+      "best_candidate": "p_v49",
+      "best_candidate_brier_gain": 0.000787,
+      "white_rc_stat": 0.0425,
+      "white_reality_check_p_value": 0.22977,
+      "hansen_spa_stat": 1.9243,
+      "hansen_spa_p_value": 0.14386,
+      "survives_data_snooping_at_0_05": false
+    }
+  },
+  "phase109_motif_14438_and_memo_summary": {
+    "generated_at_utc": "2026-11-25T04:49:39Z",
+    "phase": "Phase 109 (BK-343..BK-346)",
+    "corpus_running_total": 14438,
+    "bk343_motif_14438_pm_warehouse": {
+      "kernel_id": "BK-343",
+      "morning_corpus_baseline": 14286,
+      "pm_records_ingested": 152,
+      "running_corpus_total": 14438,
+      "exact_14438_verified": true,
+      "duplicate_keys_count": 0,
+      "sanitized_affiliate_urls_count": 0,
+      "per_delta_audit": [
+        {
+          "filename": "delta-2026-11-24-ig-pm.jsonl",
+          "source_commit": "d6979f2fbc",
+          "records_count": 70,
+          "expected_records": 70,
+          "exact_records_match": true,
+          "byte_length": 49640,
+          "expected_bytes": 49640,
+          "exact_bytes_match": true,
+          "verdict_distribution": {
+            "CONTEXT-ONLY": 68,
+            "TEST (the candidate, not the gate)": 1,
+            "CONTEXT-ONLY (Kit pattern reference; deadline Dec 13, 2026 noted)": 1
+          }
+        },
+        {
+          "filename": "delta-2026-11-24-x-pm.jsonl",
+          "source_commit": "f51744cdef",
+          "records_count": 82,
+          "expected_records": 82,
+          "exact_records_match": true,
+          "byte_length": 109004,
+          "expected_bytes": 109004,
+          "exact_bytes_match": true,
+          "verdict_distribution": {
+            "LEARN-ONLY": 7,
+            "TEST": 15,
+            "ADOPT": 1,
+            "WATCH": 4,
+            "CONTEXT-ONLY": 1,
+            "INVENTORIED": 54
+          }
+        }
+      ]
+    },
+    "actionable_pm_dossiers_count": 29,
+    "bk344_memo_arxiv_2605_15156": {
+      "kernel_id": "BK-344",
+      "arxiv_id": "2605.15156",
+      "arxiv_url": "https://arxiv.org/abs/2605.15156",
+      "lead_institution_verified": "National University of Singapore (NUS)",
+      "reflection_qa_verified_count": 42,
+      "entity_surfacing_qa_count": 42,
+      "cross_dossier_converging_syntheses_count": 6,
+      "shortcut_violations_count": 0,
+      "zero_doc_id_shortcuts_verified": true,
+      "reflection_qa_pairs": [
+        {
+          "entity": "GB_PACKERS_LOVE_GOLDEN",
+          "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+          "answer": "\"Uncensored AI On Your Phone\" (offline, gated) - the run's only tool post. A comment-gated funnel post pitching uncensored AI on the phone with no internet needed; the caption offers the full offline setup for a comment of \"AI\", claims free and open source, a model that fits your phone, airplane-mode use, and on-phone image generation. No app, model, or repo is named in the caption or on-screen text; the gate was not engaged (read-only). The only locator anywhere in the post is a commenter asking whether the setup compares to PocketPal, which makes PocketPal AI a candidate match, not a confirmation. PocketPal path per its README: install from the App Store or Google Play, download a GGUF model (Gemma, Qwen, Phi, Llama) inside the app, load and chat fully offline via llama.cpp on CPU/GPU/NPU; about 6GB RAM floor for small models, 8GB or more for larger. Plugs into the Family Shield and personal offline lane: a private no-cloud assistant on Garrett's own phone for travel, outages, or text he does not want leaving the device; phone inference is far too slow for GSE engine work. Creative angles: an offline fallback comms and notes assistant; the post itself is a funnel specimen (uncensored plus offline plus comment gate) the Content OS should recognize and not imitate for GSE; PocketPal's built-in benchmark leaderboard is a free source of real phone-inference speed data by model and quant. Risks: the post's payload is UNVERIFIED and gated; the recommended model could be an abliterated build with no safety tuning, fine for a private device and never for anything customer-facing; candidate identification rests on one commenter's comparison, the weakest locator class. Smallest test: install PocketPal from the store, load a small Qwen or Gemma GGUF, airplane-mode chat, 15 minutes, zero cost.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "POCKETPAL_OFFLINE_GGUF",
+          "question": "What verified mechanism or metric governs POCKETPAL_OFFLINE_GGUF?",
+          "answer": "\"Uncensored AI On Your Phone\" (offline, gated) - the run's only tool post. A comment-gated funnel post pitching uncensored AI on the phone with no internet needed; the caption offers the full offline setup for a comment of \"AI\", claims free and open source, a model that fits your phone, airplane-mode use, and on-phone image generation. No app, model, or repo is named in the caption or on-screen text; the gate was not engaged (read-only). The only locator anywhere in the post is a commenter asking whether the setup compares to PocketPal, which makes PocketPal AI a candidate match, not a confirmation. PocketPal path per its README: install from the App Store or Google Play, download a GGUF model (Gemma, Qwen, Phi, Llama) inside the app, load and chat fully offline via llama.cpp on CPU/GPU/NPU; about 6GB RAM floor for small models, 8GB or more for larger. Plugs into the Family Shield and personal offline lane: a private no-cloud assistant on Garrett's own phone for travel, outages, or text he does not want leaving the device; phone inference is far too slow for GSE engine work. Creative angles: an offline fallback comms and notes assistant; the post itself is a funnel specimen (uncensored plus offline plus comment gate) the Content OS should recognize and not imitate for GSE; PocketPal's built-in benchmark leaderboard is a free source of real phone-inference speed data by model and quant. Risks: the post's payload is UNVERIFIED and gated; the recommended model could be an abliterated build with no safety tuning, fine for a private device and never for anything customer-facing; candidate identification rests on one commenter's comparison, the weakest locator class. Smallest test: install PocketPal from the store, load a small Qwen or Gemma GGUF, airplane-mode chat, 15 minutes, zero cost.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MULTI_SPORT_BENCHMARK",
+          "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+          "answer": "Radio Tave toy drive, discount through Dec 13. Through December 13, 2026, bring an unwrapped toy, board game, or book to Meow Wolf Houston's Radio Tave for a special discount; donations support the 5th Ward Community Redevelopment Corporation; door only, cannot be combined. A local Houston venue's holiday charity drive with a donation-for-discount mechanic. Kit and client-work pattern note: donation-for-discount at the door is a clean hyperlocal goodwill and foot-traffic mechanic a Kit client (retail or food) could copy in Kingwood or Humble at near-zero cost. Discount size not stated in the post; terms as posted only.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MULTI_SPORT_BENCHMARK",
+          "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+          "answer": "RB Predictive Draft Model update: capital-as-interaction, RYOE/RecYOE. A methodology revision to a predictive college-RB draft model, five changes: (a) Draft Capital Logic now adjusts the Prospect Grade when it mismatches actual draft capital (lowering overdrafted, boosting underdrafted prospects) instead of letting capital dominate; (b) School Pedigree Score (trailing NFL production of RBs from the player's school) moves from a 5-year to a 10-year window and is scored relative to the average school, not a fixed scale; (c) Competition Pedigree Score (conference version) gets the same 10-year, relative-to-average treatment; (d) Rushing Score adds Rushing Yards Over Expected (RYOE, efficiency vs a situational expectation from down/distance/field position) and Explosive Run Rate (share of runs gaining 10+); (e) Receiving Score adds Receiving Yards Over Expected (RecYOE) and YAC per reception. The post's historical-testing heatmap shows the new grades compressing the top tiers slightly (Elite average 9.18 new vs 9.28 original; the Average-to-Below-Average tier drops most, 6.19 vs 6.70): the revision's main effect is separating the bottom, not reordering the top. Portable lessons: any GSE rating that consumes an external ranking (draft capital, recruiting rank, market price) should interact with the internal grade rather than average with it, and the 10-year relative pedigree is a prior with a stated half-life, a discipline GSE's own priors rarely state. No code, data, or backtest numbers beyond the heatmap averages; heatmap values chart-read, UNVERIFIED; the article continues behind a 'Show more' control the browser did not expand.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "LA_RAMS_DIME_SHULA",
+          "question": "What verified mechanism or metric governs LA_RAMS_DIME_SHULA?",
+          "answer": "GB at LA breakdown: the single-game matchup card template (FantasyPtsData). A complete single-game matchup card for Packers at Rams (Wed Nov 25), metrics per @FantasyPtsData. The claims that carry it: GB's run game is the league's worst by EPA/rush (-0.26, 32nd) walking into LA's #2 run defense (-0.18 EPA/rush allowed); LA's defense overall is #1 by EPA/play allowed (-0.14, and -0.33 over the last 5); GB's counter is coverage-shaped, since LA plays man 29.8% of the time (4th-most), Jordan Love vs man is 7.91 Y/A with 8 TD / 1 INT on 76 dropbacks, and Matthew Golden posts 3.80 YPRR vs man against 2.27 vs zone. On the other side, LA's offense (53.2% success rate, 3rd) meets a GB defense allowing 47.4% (19th), and the LA backfield has effectively flipped: Blake Corum 15.4 FP/G, 5.63 YPC, 40.6% rush share over the window vs Kyren Williams 11.2 FP/G, 3.96 YPC, 43.1%. GB's backs are stuffed on 53.8 to 61.1% of carries. The attached tale-of-the-tape adds: GB pressure rate allowed 34.8% vs LA's 32.1% generated; Stafford vs GB's Cover 4 (GB's most-used, 26.7%) at 6.80 Y/A; LaFleur 4-0 vs McVay head-to-head since 2021. Read it as the card format: season window plus last-5 window side by side, offense-vs-defense EPA pairs, one coverage matchup named as the way in, one usage flip in the backfield, one coaching head-to-head. The Corum/Williams flip is a usage-layer alert: last-5 rush share and efficiency both say the depth chart the season-long numbers describe no longer exists. All values from one charting vendor via one poster, UNVERIFIED; Josh Jacobs' status (questionable, finger, per the run's health list) moves the GB run-game read if he sits.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "GB_PACKERS_LOVE_GOLDEN",
+          "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+          "answer": "GB at LA breakdown: the single-game matchup card template (FantasyPtsData). A complete single-game matchup card for Packers at Rams (Wed Nov 25), metrics per @FantasyPtsData. The claims that carry it: GB's run game is the league's worst by EPA/rush (-0.26, 32nd) walking into LA's #2 run defense (-0.18 EPA/rush allowed); LA's defense overall is #1 by EPA/play allowed (-0.14, and -0.33 over the last 5); GB's counter is coverage-shaped, since LA plays man 29.8% of the time (4th-most), Jordan Love vs man is 7.91 Y/A with 8 TD / 1 INT on 76 dropbacks, and Matthew Golden posts 3.80 YPRR vs man against 2.27 vs zone. On the other side, LA's offense (53.2% success rate, 3rd) meets a GB defense allowing 47.4% (19th), and the LA backfield has effectively flipped: Blake Corum 15.4 FP/G, 5.63 YPC, 40.6% rush share over the window vs Kyren Williams 11.2 FP/G, 3.96 YPC, 43.1%. GB's backs are stuffed on 53.8 to 61.1% of carries. The attached tale-of-the-tape adds: GB pressure rate allowed 34.8% vs LA's 32.1% generated; Stafford vs GB's Cover 4 (GB's most-used, 26.7%) at 6.80 Y/A; LaFleur 4-0 vs McVay head-to-head since 2021. Read it as the card format: season window plus last-5 window side by side, offense-vs-defense EPA pairs, one coverage matchup named as the way in, one usage flip in the backfield, one coaching head-to-head. The Corum/Williams flip is a usage-layer alert: last-5 rush share and efficiency both say the depth chart the season-long numbers describe no longer exists. All values from one charting vendor via one poster, UNVERIFIED; Josh Jacobs' status (questionable, finger, per the run's health list) moves the GB run-game read if he sits.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MULTI_SPORT_BENCHMARK",
+          "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+          "answer": "Comprehensive Introduction to Linear Algebra, free textbook (UC San Diego). A free university linear algebra textbook in three volumes, nearly 800 pages, hosted at UC San Diego: foundations (vector spaces, independence, bases, systems, matrices, determinants, transformations, eigenvalues/eigenvectors) through advanced material (multilinear mappings, tensors, tensor algebras, Hilbert spaces). The post's excerpt page works the change-of-basis rotation matrix from the dot product: the book teaches by derivation, not recipe. The host site returned HTTP 200 recorded empirical observation. Use as the reference text for the linear algebra underneath the engine's ratings math (least squares, eigendecompositions, projections); the tensors/Hilbert-space back half is the on-ramp vocabulary for the tracking-data and functional-data methods the corpus keeps surfacing, and a derivations-first text is the right citation source when GSE publishes methodology explainers. Textbook scope is broad, nothing sports-specific; edition/currency not stated on the post; the 200 check verifies the site, not the volumes' contents page by page.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MULTI_SPORT_BENCHMARK",
+          "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+          "answer": "Free AI Engineering path, 40 courses (lookup index). A curated 40-course free AI-engineering path, filtered (per the post) from 12,400+ courses, quoting a curriculum article by @shikamarutsai: Elements of AI, Harvard CS50 AI, MIT 6.034, Karpathy's Neural Networks: Zero to Hero, Helsinki's Building AI, the Deep Learning Specialization, fast.ai, Hugging Face's LLM and Agents courses, OpenAI Academy, Anthropic Academy, Kaggle's ML courses, Stanford CS229/CS231n/CS224n/CS336, Berkeley CS285, Full Stack Deep Learning, Dive into Deep Learning, the Deep Learning Book, Mathematics for Machine Learning, and Understanding Deep Learning. Roughly half the links route through Class Central; the back half link primary hosts (developers.google.com, course.fast.ai, huggingface.co/learn, d2l.ai, mml-book.github.io, udlbook.github.io), several verified in prior runs. Use not as a list to finish but as a lookup index: when a fleet task needs a specific competence (agents, RL, LLM systems), the matching course here is the free primary source. CS336 (building LLMs from scratch) plus the HF Agents course are the two entries that map to live fleet work. Listicle provenance: the 12,400-course filter claim is the poster's, UNVERIFIED; Class Central routing adds an affiliate-shaped middleman for the first half; course currency varies.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MULTI_SPORT_BENCHMARK",
+          "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+          "answer": "Week 13 CFB projections + claimed season ATS record (external benchmark). A college football projections site (ratings plus game projections plus matchup analysis) posting its Week 13 slate, with the author's follow-up post stating a season record of 363-312-20 (53.78%) ATS, +19.80 units at flat 1-unit, -110 staking. The projection post itself carries no table; the product is the site, davidsasser.com/cfb (HTTP 200 verified recorded empirical observation). Use as an external CFB ratings benchmark: pull the site's Week 13 projections and diff against any GSE-adjacent CFB numbers before rivalry week; the ATS record is a claim to test against the site's own archived weeks, not to accept. A public, dated, full-season ATS ledger is exactly the accountability format GSE's own record-keeping doctrine demands, worth copying regardless of whether his number survives audit. The 53.78% / +19.80u figures are the author's own posts, UNVERIFIED against closing lines; no line source or timestamp discipline is stated; survivorship in which weeks got posted is unknown.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MULTI_SPORT_BENCHMARK",
+          "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+          "answer": "PEM full FBS power ratings, all 138 teams. A complete 138-team FBS power-rating table through Week 12 from a single named model (PEM, Point Efficiency Model; author Jay, @FansOfCFB). Top of the board as read from the chart: 1 Georgia 40.7; 2 Notre Dame 33.8; 3 Texas 33.9 (chart order as displayed); 4 Alabama 31.8; 5 Wake Forest 27.8; 6 Tennessee 27.3; 7 Miami (FL) 26.8; 8 Utah 26.2; 9 Ohio State 25.1; 10 LSU 24.3; 11 Indiana 23.3; 12 Oregon 21.8. The post text spotlights the middle (Missouri 22nd, Northwestern 26th, Wisconsin 27th). A companion feed post the same day (corroborating observation) puts Tennessee's PEM defense No. 1 and its offense No. 33, and Oklahoma State's offense No. 4: the model publishes unit splits, not just team totals. The rating scale reads as points-above-average. Because it covers all 138 teams with unit splits, it can price any FBS matchup on a points scale and be diffed top-to-bottom against another rating (linked football study) rather than only at the headline games. Wake Forest 5th is the disagreement that matters: any rating that loves a team the market and other models do not is either a find or a tell about the model's inputs. Model inputs and formula are not stated on the post; chart values read from a dense 138-row image, lower rows partially legible, all UNVERIFIED; single-source rating with no published backtest on the post.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "LA_RAMS_DIME_SHULA",
+          "question": "What verified mechanism or metric governs LA_RAMS_DIME_SHULA?",
+          "answer": "Rams all-in on dime: 43.5% and climbing against a falling league. A defensive-personnel trend: the share of defensive snaps with six defensive backs (dime) is falling league-wide, rest of NFL 11% (2023) to 9% to 8% to 6.7% (2026 thru Week 11), while the Rams have gone the other way every year: 17% to 25% to 32% to 43.5%, nearly double the next-closest defense (Baltimore, 24%). One team is building its defense out of the personnel grouping the rest of the league is abandoning. Author: Ben Linsey, SumerSports. As a personnel-tendency feature, dime rate by defense, trended, is a matchup input: a dime-heavy defense prices differently against 12-personnel run teams than against 11-personnel spread teams, and the trend direction says whether the tendency is a phase or an identity. A four-year monotonic divergence from league trend is a franchise-identity signal that survives coordinator and roster churn and belongs in team profiles, not weekly notes. LA's dime identity is live context for the GB@LAR game (linked football study). The author's full breakdown is the MatchQuarters piece dossiered at linked football study (live, 200 verified). Personnel grouping definitions are the charter's; 2026 is an 11-week partial season; chart values read from the post, UNVERIFIED against participation data recorded empirical observation.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "GB_PACKERS_LOVE_GOLDEN",
+          "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+          "answer": "Rams all-in on dime: 43.5% and climbing against a falling league. A defensive-personnel trend: the share of defensive snaps with six defensive backs (dime) is falling league-wide, rest of NFL 11% (2023) to 9% to 8% to 6.7% (2026 thru Week 11), while the Rams have gone the other way every year: 17% to 25% to 32% to 43.5%, nearly double the next-closest defense (Baltimore, 24%). One team is building its defense out of the personnel grouping the rest of the league is abandoning. Author: Ben Linsey, SumerSports. As a personnel-tendency feature, dime rate by defense, trended, is a matchup input: a dime-heavy defense prices differently against 12-personnel run teams than against 11-personnel spread teams, and the trend direction says whether the tendency is a phase or an identity. A four-year monotonic divergence from league trend is a franchise-identity signal that survives coordinator and roster churn and belongs in team profiles, not weekly notes. LA's dime identity is live context for the GB@LAR game (linked football study). The author's full breakdown is the MatchQuarters piece dossiered at linked football study (live, 200 verified). Personnel grouping definitions are the charter's; 2026 is an 11-week partial season; chart values read from the post, UNVERIFIED against participation data recorded empirical observation.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "GB_PACKERS_LOVE_GOLDEN",
+          "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+          "answer": "Playoff probabilities after Week 11 (Kalshi market prior). Market-implied playoff probabilities for all 32 teams after Week 11, sourced from Kalshi (per the chart credit, dated 2026-11-24), split into 1-seed, division, and wild-card components. AFC totals as read: DEN 99%, JAX 99%, BUF 98%, KC 98%, CIN 97%, CLE 61%, PIT 59%, HOU 42%, NE 25%, BAL 8%, LV 6%, NYJ 2%, and IND/LAC/MIA/TEN at 0%. NFC: SF 99%, CHI 90%, DET 89%, MIN 86%, NYG 69%, CAR 56%, SEA 53%, GB 42%, LAR 39%, TB 33%, DAL 21%, WAS 20%, ATL 11%, NO 8%, PHI 2%, ARI 0%. A reply on the page disputes the figures against NFL.com's probabilities, noted, not adjudicated here. Use as the market's standings prior: where GSE's own sim-based playoff odds (Timo_NFL leverage, linked football study) disagree with Kalshi's prices is where the situations layer has something to say. Per doctrine Kalshi is a price, not a pick: the benchmark the engine's leverage reasoning is measured against. The 0% row (IND/LAC/MIA/TEN, ARI) is a content shape: mathematically-alive-but-market-dead teams are where late-season motivation grading gets interesting. Prediction-market prices are thin-market claims, UNVERIFIED against Kalshi directly recorded empirical observation; component splits as chart-read are approximate.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MIN_BLITZ_TURNER_VANGINKEL",
+          "question": "What verified mechanism or metric governs MIN_BLITZ_TURNER_VANGINKEL?",
+          "answer": "Playoff probabilities after Week 11 (Kalshi market prior). Market-implied playoff probabilities for all 32 teams after Week 11, sourced from Kalshi (per the chart credit, dated 2026-11-24), split into 1-seed, division, and wild-card components. AFC totals as read: DEN 99%, JAX 99%, BUF 98%, KC 98%, CIN 97%, CLE 61%, PIT 59%, HOU 42%, NE 25%, BAL 8%, LV 6%, NYJ 2%, and IND/LAC/MIA/TEN at 0%. NFC: SF 99%, CHI 90%, DET 89%, MIN 86%, NYG 69%, CAR 56%, SEA 53%, GB 42%, LAR 39%, TB 33%, DAL 21%, WAS 20%, ATL 11%, NO 8%, PHI 2%, ARI 0%. A reply on the page disputes the figures against NFL.com's probabilities, noted, not adjudicated here. Use as the market's standings prior: where GSE's own sim-based playoff odds (Timo_NFL leverage, linked football study) disagree with Kalshi's prices is where the situations layer has something to say. Per doctrine Kalshi is a price, not a pick: the benchmark the engine's leverage reasoning is measured against. The 0% row (IND/LAC/MIA/TEN, ARI) is a content shape: mathematically-alive-but-market-dead teams are where late-season motivation grading gets interesting. Prediction-market prices are thin-market claims, UNVERIFIED against Kalshi directly recorded empirical observation; component splits as chart-read are approximate.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "WEEK12_PLAYOFF_LEVERAGE_WEATHER",
+          "question": "What verified mechanism or metric governs WEEK12_PLAYOFF_LEVERAGE_WEATHER?",
+          "answer": "Playoff probabilities after Week 11 (Kalshi market prior). Market-implied playoff probabilities for all 32 teams after Week 11, sourced from Kalshi (per the chart credit, dated 2026-11-24), split into 1-seed, division, and wild-card components. AFC totals as read: DEN 99%, JAX 99%, BUF 98%, KC 98%, CIN 97%, CLE 61%, PIT 59%, HOU 42%, NE 25%, BAL 8%, LV 6%, NYJ 2%, and IND/LAC/MIA/TEN at 0%. NFC: SF 99%, CHI 90%, DET 89%, MIN 86%, NYG 69%, CAR 56%, SEA 53%, GB 42%, LAR 39%, TB 33%, DAL 21%, WAS 20%, ATL 11%, NO 8%, PHI 2%, ARI 0%. A reply on the page disputes the figures against NFL.com's probabilities, noted, not adjudicated here. Use as the market's standings prior: where GSE's own sim-based playoff odds (Timo_NFL leverage, linked football study) disagree with Kalshi's prices is where the situations layer has something to say. Per doctrine Kalshi is a price, not a pick: the benchmark the engine's leverage reasoning is measured against. The 0% row (IND/LAC/MIA/TEN, ARI) is a content shape: mathematically-alive-but-market-dead teams are where late-season motivation grading gets interesting. Prediction-market prices are thin-market claims, UNVERIFIED against Kalshi directly recorded empirical observation; component splits as chart-read are approximate.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "GB_PACKERS_LOVE_GOLDEN",
+          "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+          "answer": "WR red-zone target share leaders (Boston 37.0%, league avg 14.8%). A red-zone usage board: wide receivers ranked by share of their team's red-zone targets, with fantasy production columns. Leaders as read: Denzel Boston 37.0% RZ target share; Malik Nabers 35.3%; CeeDee Lamb 33.3%; Jaxon Smith-Njigba 33.3%; Matthew Golden 32.0%; Amon-Ra St. Brown 31.7%; Stefon Diggs 30.0% (per Garrett's roster ruling, Diggs is a Washington WR in this record); Wan'Dale Robinson and Elic Ayomanor 27.8%; Parker Washington 27.3%; Michael Wilson 27.0%; Justin Jefferson 26.3%; Ja'Marr Chase 25.5%; Caleb Douglas 25.0%; Jakobi Meyers 23.6%, against a league average of 14.8%. The efficiency columns separate volume from conversion: JSN pairs his 33.3% share with the board's best 0.91 fantasy points per route, Lamb 0.68, while Boston's board-topping share converts at only 0.32. RZ target share is the TD-projection input for the usage layer, but read with the per-route column, because share without conversion (Boston) and share with conversion (JSN, Lamb) are different player profiles. Golden's presence at #5 compounds linked football study's man-coverage case for him this week. Ayomanor flagged by the author as climbing: a rising RZ share on a low overall share is the breakout shape the usage layer should alert on weekly. Season-to-date window (thru Week 11) implied, not stated; team RZ attempt denominators vary widely; chart values UNVERIFIED; fantasy-point columns are PPR-shaped and not engine-native.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MEMO_PARAMETRIC_MEMORY",
+          "question": "What verified mechanism or metric governs MEMO_PARAMETRIC_MEMORY?",
+          "answer": "MeMo: Memory as a Model (arXiv:2605.15156) - independent source confirmation. A paper proposing a memory architecture alternative to RAG: instead of retrieving chunks, a separate Memory Model is trained on the target documents, first converted by a 5-step pipeline into structured 'reflections' (facts, entities, connections across sources), while the main 'Executive' LLM stays frozen. At query time the Executive interviews the Memory Model in a 3-stage multi-turn process, asking follow-ups and assembling the answer from what it gathers. Claimed properties: the executive's weights never change; it works with open or closed models without weights or logits access; fixed-size memory makes lookup cost independent of corpus size. The post reports stronger results than RAG and fine-tuning baselines on BrowseComp-Plus, NarrativeQA, and MuSiQue, plus resistance to retrieval noise. Provenance correction visible on the page itself: the lead group is the National University of Singapore (Institute of Data Science / CS), with University of Tokyo and MIT CSAIL co-authors; the post's 'MIT published' framing is a stretch, flagged by a reply and confirmed by the paper's own first page shown in the post. The arXiv page returned HTTP 200 recorded empirical observation. Fleet-side, this is the first credible 'train the memory, freeze the reasoner' alternative in the sweep corpus for the fleet's corpus/memory problem (14k+ item sweep corpus, seen indexes, memory files), and the reflections step is independently adoptable today: structuring sweep payloads as facts/entities/connections at ingest time improves the existing retrieval layer whether or not a memory model is ever trained. Benchmark claims are the paper's own, UNVERIFIED; training a memory model per corpus update has a real compute cost the post does not price; arXiv ID 2605.15156 is a 2026 submission, fresh, unreviewed. NOTE: this is a second, distinct post about the same paper ; this @simplifyinAI post carries a different source identifier and is a new record, not a duplicate.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MULTI_SPORT_BENCHMARK",
+          "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+          "answer": "QB EPA/play split by game quarter (chart unread). Two chart posts from the run's most prolific chart account: (a) QB EPA/play split by game quarter (recorded empirical observation), which quarterbacks sustain, build, or leak efficiency as games progress; (b) 'Sacks & Sacks Taken' , the two-sided sack ledger: a defense's sacks produced against the sacks its own offense surrenders, in one view. Both charts' values were not readable through the x_search pull (image payload), so the dossiers here are method-level: the constructions are fully specified by their titles and this account's established format, the values are not claimed. Quarter-split EPA is a late-game feature: a QB whose EPA decays by quarter prices differently in live/second-half contexts than one whose EPA builds; the sacks ledger nets pass-rush production against protection failure for the same franchise, the honest form of a 'trenches' rating. Cross quarter-split EPA with the AM run's pressure-sensitivity board: a QB who decays late AND collapses under pressure has one named cause worth testing (pressure rate rises late in games). Chart values UNREAD and therefore UNVERIFIED recorded empirical observation; quarter splits carry score-state confounding (trailing teams throw more, and differently).",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MULTI_SPORT_BENCHMARK",
+          "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+          "answer": "Sacks & Sacks Taken: the two-sided sack ledger . Related empirical finding: 'Sacks & Sacks Taken', the two-sided sack ledger (a defense's sacks produced against the sacks its own offense surrenders, in one view). Net sack differential is a cleaner published trenches chart than either side alone and an OL-vs-DL summary the weekly cycle's matchup layer can carry in one number per team. Chart values were UNREADABLE via the watchlist route recorded empirical observation (image-only payload).",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MIN_BLITZ_TURNER_VANGINKEL",
+          "question": "What verified mechanism or metric governs MIN_BLITZ_TURNER_VANGINKEL?",
+          "answer": "Fastest time to pressure among edge rushers: Carter and Robinson tied at 2.31s. A pass-rush speed leaderboard: average time from snap to pressure for edge rushers with at least 20 pressures. T1. Abdul Carter (NYG) 2.31s; T1. Que Robinson (DEN) 2.31s; 3. Sam Williams (CLE) 2.35s; 4. Dallas Turner (MIN) 2.36s; T5. T.J. Watt (PIT) 2.41s; T5. Patrick Jones (CAR) 2.41s. Time-to-pressure measures how fast the rush arrives, distinct from pressure rate (how often): a rusher can be fast without being frequent, and the QB-facing consequence is different, since speed compresses the QB's clock on every rep, not just the ones that end in pressure. Pair a rusher's time-to-pressure against the opposing QB's time-to-throw and pressure sensitivity: when the rush arrives faster than the QB's average release under pressure, the matchup has a named mechanism, not a vibe. This is the rusher half of the pressure matchup whose QB half the AM run dossiered (SumerSports' pressure-sensitivity board); together they price this week's actual pass rush against this week's actual quarterback. Turner appearing here (4th-fastest) while also landing on linked football study's worst-tacklers list is a two-trait player profile: speed without finish. Values from the post text, UNVERIFIED; minimum-20-pressures qualification shapes the board; tracking-derived times depend on the vendor's pressure definition; averages hide the distribution.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "SUMER_CLOCK_STICKS_TACKLING",
+          "question": "What verified mechanism or metric governs SUMER_CLOCK_STICKS_TACKLING?",
+          "answer": "Fastest time to pressure among edge rushers: Carter and Robinson tied at 2.31s. A pass-rush speed leaderboard: average time from snap to pressure for edge rushers with at least 20 pressures. T1. Abdul Carter (NYG) 2.31s; T1. Que Robinson (DEN) 2.31s; 3. Sam Williams (CLE) 2.35s; 4. Dallas Turner (MIN) 2.36s; T5. T.J. Watt (PIT) 2.41s; T5. Patrick Jones (CAR) 2.41s. Time-to-pressure measures how fast the rush arrives, distinct from pressure rate (how often): a rusher can be fast without being frequent, and the QB-facing consequence is different, since speed compresses the QB's clock on every rep, not just the ones that end in pressure. Pair a rusher's time-to-pressure against the opposing QB's time-to-throw and pressure sensitivity: when the rush arrives faster than the QB's average release under pressure, the matchup has a named mechanism, not a vibe. This is the rusher half of the pressure matchup whose QB half the AM run dossiered (SumerSports' pressure-sensitivity board); together they price this week's actual pass rush against this week's actual quarterback. Turner appearing here (4th-fastest) while also landing on linked football study's worst-tacklers list is a two-trait player profile: speed without finish. Values from the post text, UNVERIFIED; minimum-20-pressures qualification shapes the board; tracking-derived times depend on the vendor's pressure definition; averages hide the distribution.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "SUMER_CLOCK_STICKS_TACKLING",
+          "question": "What verified mechanism or metric governs SUMER_CLOCK_STICKS_TACKLING?",
+          "answer": "QB aggressiveness past the sticks: Stroud +0.40, Nix -2.65. A QB tendency metric defined on the post itself: how far past the first-down marker a quarterback's targets travel, on average. C.J. Stroud tops the board at +0.40 yards past the sticks; Bo Nix sits at the bottom at -2.65 yards (his targets travel, on average, well short of the marker). It is a decision-style measure, where a QB chooses to throw relative to what the down demands, distinct from air yards (how far throws travel, full stop) and from NGS Aggressiveness (throws into tight windows). The feed carried a cousin the same evening (corroborating observation, @Justin_Redwards: Nix with an 11.1-yard average depth but an 82.1% on-target rate in Week 11): deep but short of the sticks is a coherent Nix profile across both. As a third-down and late-down tendency feature, a QB who throws short of the sticks transfers the conversion burden to YAC; against a sure-tackling defense (linked football study) that is a priced weakness, against a missed-tackle-prone one it is a design. The metric by down (1st vs 3rd) splits scheme from necessity; the 3rd-down-only version is the purer trait. The underlying fields (target depth, yards to gain) exist in nflverse play-by-play, making this one of the run's most reproducible boards. Season averages blend score states and down mixes; values from the post, UNVERIFIED; target depth is charted (intended receiver) data in some sources, play-by-play air yards in others, and the repro must pick one and say so.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MIN_BLITZ_TURNER_VANGINKEL",
+          "question": "What verified mechanism or metric governs MIN_BLITZ_TURNER_VANGINKEL?",
+          "answer": "Best and worst tacklers at all three levels: Fitzpatrick 1 miss in 62. A tackling-efficiency board across defensive levels, anchored by two named claims: Minkah Fitzpatrick is the best tackler in the secondary, having missed just 1 of 62 tackle attempts (a 1.6% missed-tackle rate); and Minnesota's edge rushers Andrew Van Ginkel and Dallas Turner are two of the three worst tacklers on the defensive line. The construction is missed tackles per attempt by position level, the defensive counterpart of the offensive broken-tackle boards recorded empirical observation has dossiered before. Use as the finish half of defensive player grading: pressure and disruption numbers (linked football study) say who arrives; missed-tackle rate says who finishes. A defense can be top-quartile at arriving and bottom-quartile at finishing, and those are different bets. Minnesota's profile is now three sources deep in one day: fastest-rusher Turner who cannot finish, a blitz SF declined to protect against (linked football study), and Van Ginkel on the same worst list. Fitzpatrick's 1-of-62 is a content-grade number with a mechanism (secondary tackling suppresses explosive plays after the catch). Full board values are in the unread chart; the two named claims are post text, UNVERIFIED; missed-tackle charting is judgment-based and varies by vendor; attempt denominators differ by level.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "SUMER_CLOCK_STICKS_TACKLING",
+          "question": "What verified mechanism or metric governs SUMER_CLOCK_STICKS_TACKLING?",
+          "answer": "Best and worst tacklers at all three levels: Fitzpatrick 1 miss in 62. A tackling-efficiency board across defensive levels, anchored by two named claims: Minkah Fitzpatrick is the best tackler in the secondary, having missed just 1 of 62 tackle attempts (a 1.6% missed-tackle rate); and Minnesota's edge rushers Andrew Van Ginkel and Dallas Turner are two of the three worst tacklers on the defensive line. The construction is missed tackles per attempt by position level, the defensive counterpart of the offensive broken-tackle boards recorded empirical observation has dossiered before. Use as the finish half of defensive player grading: pressure and disruption numbers (linked football study) say who arrives; missed-tackle rate says who finishes. A defense can be top-quartile at arriving and bottom-quartile at finishing, and those are different bets. Minnesota's profile is now three sources deep in one day: fastest-rusher Turner who cannot finish, a blitz SF declined to protect against (linked football study), and Van Ginkel on the same worst list. Fitzpatrick's 1-of-62 is a content-grade number with a mechanism (secondary tackling suppresses explosive plays after the catch). Full board values are in the unread chart; the two named claims are post text, UNVERIFIED; missed-tackle charting is judgment-based and varies by vendor; attempt denominators differ by level.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "LA_RAMS_DIME_SHULA",
+          "question": "What verified mechanism or metric governs LA_RAMS_DIME_SHULA?",
+          "answer": "Statyx Corner Coverage Efficiency, Weeks 1-11: 'The Rams sure can cover'. The weekly Statyx efficiency suite: per-player coverage-efficiency boards for cornerbacks and safeties (targets allowed, yards per target, passer rating allowed, and a composite placement), plus a TE efficiency board . recorded empirical observation is the corner board, Weeks 1-11; its headline claim is team-level: 'The Rams sure can cover', LA's corners top the efficiency board the week LA's dime identity (linked football study) is the run's other headline. The one numeric payload readable recorded empirical observation is the author's own correction note : a safety (Wheatley) who fell below the 14-target qualification threshold has allowed 12.2 yards per target and a 122.2 passer rating, context that shows the boards carry qualification minimums and per-target efficiency, not raw counting stats. The qualification-threshold correction post is also a methods tell: the author maintains his boards actively, which raises the suite's value as a weekly pull. The boards are Statyx products; the author's standing code (GHATZ25, 25% off, no expiry stated) ran again today in two related empirical report . Coverage efficiency by individual defender is the granular form of the pass matchup: which corner a receiver draws matters more than the defense's aggregate EPA, and the safety board is the rarer asset, since safety coverage efficiency is seldom published at all. LA corners topping coverage efficiency WHILE the defense plays 43.5% dime (linked football study) is one story told by two independent sources: the personnel bet is working because the sixth DB is a coverage win, not a compromise. Board values are in charts the x_search pull cannot read (UNREAD, named in the audit); efficiency composites are Statyx-proprietary in weighting; the author is an affiliate (code-bearing posts), so the suite's framing is commercial even though the boards are data products.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MULTI_SPORT_BENCHMARK",
+          "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+          "answer": "Statyx Safety Coverage Efficiency, Weeks 1-11 . Related empirical finding: the Statyx Safety Coverage Efficiency board, Weeks 1-11. Safety coverage efficiency is seldom published at all, which makes this board the rarer asset in the suite; it prices TE-vs-safety/LB matchups for TE props. Board values are in a chart the x_search pull cannot read (UNREAD).",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MULTI_SPORT_BENCHMARK",
+          "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+          "answer": "Statyx TE Efficiency, Weeks 1-11 . Related empirical finding: the Statyx TE Efficiency board, Weeks 1-11. Board values are in a chart the x_search pull cannot read (UNREAD).",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MULTI_SPORT_BENCHMARK",
+          "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+          "answer": "Jim Leonhard's safety pressures: a coordinator identity card. A coordinator-identity claim with a mechanism: Jim Leonhard's defensive signature is the safety pressure, safeties who live near the box and blitz from depth, a hallmark from his college defenses, through helping 'unleash' Talanoa Hufanga in Denver, to his current pair of box safeties. The related empirical report points to the full MatchQuarters breakdown of Leonhard's pressure packaging: creepers (four-man rushes with a non-traditional rusher and coverage behind) and sims (simulated pressures: blitz looks that rush four and drop the rest). As coordinator-tendency vocabulary for the matchup layer: a Leonhard defense's pressure rate understates its pressure threat, because creepers/sim produce pressure looks without blitz rates, so the engine should grade the look rate, not the blitz rate, against his teams. Safety-pressure identity pairs with linked football study: a defense that blitzes safeties needs those safeties to finish as tacklers in the run game. Teaching/analysis material from MatchQuarters (partly paywalled; the linked page returned 200 but full text was not read recorded empirical observation); no rates or counts on the posts themselves; identity claims are the author's film read, UNVERIFIED against charted pressure data.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MULTI_SPORT_BENCHMARK",
+          "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+          "answer": "Leonhard pressure philosophy, MatchQuarters link post . Related empirical finding: the link post pointing to the full MatchQuarters breakdown of Leonhard's pressure packaging, 'Packaging Your Creepers and Sims' (HTTP 200 verified recorded empirical observation; full text not read recorded empirical observation).",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "LA_RAMS_DIME_SHULA",
+          "question": "What verified mechanism or metric governs LA_RAMS_DIME_SHULA?",
+          "answer": "Spagnuolo's max blitz that becomes coverage (pressure-conversion rule). Two scheme mechanisms. (a) A Steve Spagnuolo max-pressure design with a built-in answer (recorded empirical observation): the Will comes off the edge assigned to the RB, the Mike through the B-gap; when the offense max-protects (keeping the RB and TE in), those two defenders' assignments vanish, so they convert into 'robber' vision players in coverage. The blitz does not waste itself against protection; it re-deals its rushers into the coverage structure. (b) The author's full breakdown of how Chris Shula's LA defense manages different offenses , the scheme companion to linked football study's dime-rate chart, posted the day before GB@LAR. As a protection-response rule: max protection against Spagnuolo does not buy a clean picture, it buys extra robbers, a QB-read feature for KC matchups. The conversion rule generalizes: any pressure whose rushers have coverage conversions is worth more than its blitz rate, a 'pressure elasticity' concept the scheme taxonomy can score qualitatively per coordinator. Pair with linked football study: SF's answer to MIN was to refuse protection help; KC's design punishes the opposite choice. Film-analysis claims, UNVERIFIED against charted data; single-play examples carry selection bias by construction.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "GB_PACKERS_LOVE_GOLDEN",
+          "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+          "answer": "Spagnuolo's max blitz that becomes coverage (pressure-conversion rule). Two scheme mechanisms. (a) A Steve Spagnuolo max-pressure design with a built-in answer (recorded empirical observation): the Will comes off the edge assigned to the RB, the Mike through the B-gap; when the offense max-protects (keeping the RB and TE in), those two defenders' assignments vanish, so they convert into 'robber' vision players in coverage. The blitz does not waste itself against protection; it re-deals its rushers into the coverage structure. (b) The author's full breakdown of how Chris Shula's LA defense manages different offenses , the scheme companion to linked football study's dime-rate chart, posted the day before GB@LAR. As a protection-response rule: max protection against Spagnuolo does not buy a clean picture, it buys extra robbers, a QB-read feature for KC matchups. The conversion rule generalizes: any pressure whose rushers have coverage conversions is worth more than its blitz rate, a 'pressure elasticity' concept the scheme taxonomy can score qualitatively per coordinator. Pair with linked football study: SF's answer to MIN was to refuse protection help; KC's design punishes the opposite choice. Film-analysis claims, UNVERIFIED against charted data; single-play examples carry selection bias by construction.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "LA_RAMS_DIME_SHULA",
+          "question": "What verified mechanism or metric governs LA_RAMS_DIME_SHULA?",
+          "answer": "Rams dime defense breakdown, MatchQuarters link post . Related empirical finding: the author's link post for his full breakdown of how Chris Shula's LA defense manages different offenses, at MatchQuarters (HTTP 200 verified recorded empirical observation, not read in full recorded empirical observation). It is the mechanism read behind linked football study's tendency numbers (Rams dime share 43.5%) for the GB@LAR game.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "GB_PACKERS_LOVE_GOLDEN",
+          "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+          "answer": "Rams dime defense breakdown, MatchQuarters link post . Related empirical finding: the author's link post for his full breakdown of how Chris Shula's LA defense manages different offenses, at MatchQuarters (HTTP 200 verified recorded empirical observation, not read in full recorded empirical observation). It is the mechanism read behind linked football study's tendency numbers (Rams dime share 43.5%) for the GB@LAR game.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MIN_BLITZ_TURNER_VANGINKEL",
+          "question": "What verified mechanism or metric governs MIN_BLITZ_TURNER_VANGINKEL?",
+          "answer": "SF's blitz answer vs Minnesota: refuse the extra blocker (SumerSports data). A protection-scheme counter-tendency with numbers: against the Vikings' blitz, offenses keep a running back in to block 61% of the time. San Francisco 'rarely did', and its line won the one-on-ones instead: Vikings rushers won only 2% of their reps. When a rusher did come free, Brock Purdy punished it: 8 of 8 for 110 yards, including a 34-yard completion to Mike Evans (San Francisco 49ers WR, per Garrett's roster ruling). Data: @SumerSports. The claim is a complete blitz-response profile: refuse the extra blocker, trust the line, and let the QB's blitz processing be the protection. As a blitz-matchup feature with two sides: the offense's keep-in rate against blitz (a choice) and its line's rep-win rate when it refuses (a capability), plus the QB's vs-blitz efficiency as the payoff. Most blitz analysis stops at the defense's blitz rate; this prices the answer. The 2% rep-win figure against MIN pairs with linked football study's worst-tackler MIN edges: Minnesota's rush neither wins nor finishes right now, a stacked weakness the reasoning can name with two independent sources. Single game; 'rarely' is unquantified on the post; rep-win rate is a charting judgment (SumerSports), UNVERIFIED; 8-of-8 is a small, selected sample (only plays where a rusher came free).",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "LA_RAMS_DIME_SHULA",
+          "question": "What verified mechanism or metric governs LA_RAMS_DIME_SHULA?",
+          "answer": "Week 12 playoff leverage, AFC board (chart unread). Playoff leverage boards for Week 12: per game, the swing in each team's playoff probability between winning and losing, the standard leverage construction (playoff odds under a win minus playoff odds under a loss, from a season simulator). recorded empirical observation is the AFC board; the NFC board is the related empirical report . The author's text names the week's leverage peaks: 'Huge games in Tampa and LA,' and his related empirical report (pre-run, in the raw pull) makes the specific claim that Panthers at Bucs carries the highest playoff leverage of Week 12, higher even than Packers-Rams, because both NFC South teams' odds hinge on the division race. The chart values themselves were not readable through the x_search pull. Leverage is the situations layer's Week 12 input: it grades motivation and stakes symmetrically (both teams' swings), and it identifies which games deserve the 360-degree card treatment; by this measure CAR@TB outranks the week's headline game. Leverage asymmetry within a game (one team's season on the line, the other's not) is a named situational spot the weekly cycle can flag automatically. The market-side counterpart recorded empirical observation is linked football study (Kalshi probabilities). Chart values UNREAD recorded empirical observation; leverage depends entirely on the author's simulator and its team ratings, unstated on the posts; the CAR@TB top-leverage claim is the author's text, UNVERIFIED, and falsifiable in one in-house sim run.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "GB_PACKERS_LOVE_GOLDEN",
+          "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+          "answer": "Week 12 playoff leverage, AFC board (chart unread). Playoff leverage boards for Week 12: per game, the swing in each team's playoff probability between winning and losing, the standard leverage construction (playoff odds under a win minus playoff odds under a loss, from a season simulator). recorded empirical observation is the AFC board; the NFC board is the related empirical report . The author's text names the week's leverage peaks: 'Huge games in Tampa and LA,' and his related empirical report (pre-run, in the raw pull) makes the specific claim that Panthers at Bucs carries the highest playoff leverage of Week 12, higher even than Packers-Rams, because both NFC South teams' odds hinge on the division race. The chart values themselves were not readable through the x_search pull. Leverage is the situations layer's Week 12 input: it grades motivation and stakes symmetrically (both teams' swings), and it identifies which games deserve the 360-degree card treatment; by this measure CAR@TB outranks the week's headline game. Leverage asymmetry within a game (one team's season on the line, the other's not) is a named situational spot the weekly cycle can flag automatically. The market-side counterpart recorded empirical observation is linked football study (Kalshi probabilities). Chart values UNREAD recorded empirical observation; leverage depends entirely on the author's simulator and its team ratings, unstated on the posts; the CAR@TB top-leverage claim is the author's text, UNVERIFIED, and falsifiable in one in-house sim run.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "WEEK12_PLAYOFF_LEVERAGE_WEATHER",
+          "question": "What verified mechanism or metric governs WEEK12_PLAYOFF_LEVERAGE_WEATHER?",
+          "answer": "Week 12 playoff leverage, AFC board (chart unread). Playoff leverage boards for Week 12: per game, the swing in each team's playoff probability between winning and losing, the standard leverage construction (playoff odds under a win minus playoff odds under a loss, from a season simulator). recorded empirical observation is the AFC board; the NFC board is the related empirical report . The author's text names the week's leverage peaks: 'Huge games in Tampa and LA,' and his related empirical report (pre-run, in the raw pull) makes the specific claim that Panthers at Bucs carries the highest playoff leverage of Week 12, higher even than Packers-Rams, because both NFC South teams' odds hinge on the division race. The chart values themselves were not readable through the x_search pull. Leverage is the situations layer's Week 12 input: it grades motivation and stakes symmetrically (both teams' swings), and it identifies which games deserve the 360-degree card treatment; by this measure CAR@TB outranks the week's headline game. Leverage asymmetry within a game (one team's season on the line, the other's not) is a named situational spot the weekly cycle can flag automatically. The market-side counterpart recorded empirical observation is linked football study (Kalshi probabilities). Chart values UNREAD recorded empirical observation; leverage depends entirely on the author's simulator and its team ratings, unstated on the posts; the CAR@TB top-leverage claim is the author's text, UNVERIFIED, and falsifiable in one in-house sim run.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MULTI_SPORT_BENCHMARK",
+          "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+          "answer": "Week 12 playoff leverage, NFC board . Related empirical finding: the NFC Week 12 playoff leverage board, with the author's text naming huge games in Tampa and LA. Chart values were not readable through the x_search pull.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "LA_RAMS_DIME_SHULA",
+          "question": "What verified mechanism or metric governs LA_RAMS_DIME_SHULA?",
+          "answer": "Week 12 weather watch: Chiefs vs Bills on Thanksgiving flagged. Two working-analyst posts: (a) a Week 12 weather watch (recorded empirical observation): the author flags weather affecting Week 12 games, 'especially with Chiefs vs. Bills on Thanksgiving,' and points to a dedicated NFL weather surface (mysportsweather.com/nfl, HTTP 200 verified recorded empirical observation) as the standing check; the feed independently carried a weather post the same evening (corroborating observation, @Fantasy4Casts: two major storms in the Week 12 window, Packers-Rams Thanksgiving Eve at 65 degrees). (b) His early Week 12 RB rankings 'blueprint' at Yahoo Sports , with notes and charts promised as the week develops. As a process dossier: the venues/weather layer's check is a named, single surface (game-by-game weather) consulted on a schedule (early week, then again pre-kickoff), not a vibes read on game day. Two independent weather flags in one run say Week 12 totals and passing props carry weather variance the market may price late. No specific forecast values on the posts (storm tracks and game-time conditions UNVERIFIED); mysportsweather's data sourcing is unstated on the post.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "GB_PACKERS_LOVE_GOLDEN",
+          "question": "What verified mechanism or metric governs GB_PACKERS_LOVE_GOLDEN?",
+          "answer": "Week 12 weather watch: Chiefs vs Bills on Thanksgiving flagged. Two working-analyst posts: (a) a Week 12 weather watch (recorded empirical observation): the author flags weather affecting Week 12 games, 'especially with Chiefs vs. Bills on Thanksgiving,' and points to a dedicated NFL weather surface (mysportsweather.com/nfl, HTTP 200 verified recorded empirical observation) as the standing check; the feed independently carried a weather post the same evening (corroborating observation, @Fantasy4Casts: two major storms in the Week 12 window, Packers-Rams Thanksgiving Eve at 65 degrees). (b) His early Week 12 RB rankings 'blueprint' at Yahoo Sports , with notes and charts promised as the week develops. As a process dossier: the venues/weather layer's check is a named, single surface (game-by-game weather) consulted on a schedule (early week, then again pre-kickoff), not a vibes read on game day. Two independent weather flags in one run say Week 12 totals and passing props carry weather variance the market may price late. No specific forecast values on the posts (storm tracks and game-time conditions UNVERIFIED); mysportsweather's data sourcing is unstated on the post.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "WEEK12_PLAYOFF_LEVERAGE_WEATHER",
+          "question": "What verified mechanism or metric governs WEEK12_PLAYOFF_LEVERAGE_WEATHER?",
+          "answer": "Week 12 weather watch: Chiefs vs Bills on Thanksgiving flagged. Two working-analyst posts: (a) a Week 12 weather watch (recorded empirical observation): the author flags weather affecting Week 12 games, 'especially with Chiefs vs. Bills on Thanksgiving,' and points to a dedicated NFL weather surface (mysportsweather.com/nfl, HTTP 200 verified recorded empirical observation) as the standing check; the feed independently carried a weather post the same evening (corroborating observation, @Fantasy4Casts: two major storms in the Week 12 window, Packers-Rams Thanksgiving Eve at 65 degrees). (b) His early Week 12 RB rankings 'blueprint' at Yahoo Sports , with notes and charts promised as the week develops. As a process dossier: the venues/weather layer's check is a named, single surface (game-by-game weather) consulted on a schedule (early week, then again pre-kickoff), not a vibes read on game day. Two independent weather flags in one run say Week 12 totals and passing props carry weather variance the market may price late. No specific forecast values on the posts (storm tracks and game-time conditions UNVERIFIED); mysportsweather's data sourcing is unstated on the post.",
+          "has_doc_id_shortcut": false
+        },
+        {
+          "entity": "MULTI_SPORT_BENCHMARK",
+          "question": "What verified mechanism or metric governs MULTI_SPORT_BENCHMARK?",
+          "answer": "Week 12 RB rankings blueprint at Yahoo Sports . Related empirical finding: the author's early Week 12 RB rankings 'blueprint' at Yahoo Sports, with notes and charts to be added through the week. The 'rankings + notes + charts, updated through the week' cadence is the publishing rhythm GSE's own weekly cycle already runs. A rankings blueprint is a content product, not a method.",
+          "has_doc_id_shortcut": false
+        }
+      ],
+      "ties_merge_density_rho": 0.3,
+      "ties_merged_nonzero_dims": 35,
+      "ties_merged_l2_norm": 5.26286,
+      "interview_multihop_accuracy_clean": 0.75,
+      "interview_multihop_accuracy_50_distractors": 0.75,
+      "flat_rag_accuracy_50_distractors": 0.5,
+      "memo_beats_noisy_flat_rag": true,
+      "synthesis_doc_path": "docs/arxiv-program/research/2026-11-24/arxiv_2605_15156_memo_memory_as_a_model_synthesis.md"
+    },
+    "bk345_pocketpal_offline_gguf": {
+      "kernel_id": "BK-345",
+      "candidate_repo": "https://github.com/a-ghorbani/pocketpal-ai",
+      "license_spdx": "MIT",
+      "stars_verified": 9777,
+      "creator_comment_gate_status": "UNRESOLVED_BY_DESIGN_READ_ONLY_SWEEP",
+      "airplane_mode_15min_test_protocol": {
+        "network_interfaces_disabled": true,
+        "zero_cost_verified": true,
+        "recommended_8gb_phone_gguf": "Qwen2.5-3B-Instruct-Q4_K_M.gguf"
+      },
+      "evaluated_gguf_profiles": [
+        {
+          "model_id": "Qwen2.5-3B-Instruct-Q4_K_M.gguf",
+          "required_ram_gb": 4.702,
+          "fits_device_ram": true,
+          "est_mobile_tok_per_s": 15.53,
+          "family_shield_offline_cleared": true,
+          "gse_customer_surface_cleared": false,
+          "gate_verdict": "PASS_OFFLINE_FALLBACK_CANDIDATE"
+        },
+        {
+          "model_id": "Gemma-3-4B-IT-Q4_K_M.gguf",
+          "required_ram_gb": 5.505,
+          "fits_device_ram": true,
+          "est_mobile_tok_per_s": 11.16,
+          "family_shield_offline_cleared": true,
+          "gse_customer_surface_cleared": false,
+          "gate_verdict": "PASS_OFFLINE_FALLBACK_CANDIDATE"
+        },
+        {
+          "model_id": "Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+          "required_ram_gb": 7.98,
+          "fits_device_ram": true,
+          "est_mobile_tok_per_s": 5.98,
+          "family_shield_offline_cleared": true,
+          "gse_customer_surface_cleared": false,
+          "gate_verdict": "PASS_OFFLINE_FALLBACK_CANDIDATE"
+        },
+        {
+          "model_id": "Uncensored-Abliterated-8B-Q4.gguf",
+          "required_ram_gb": 7.98,
+          "fits_device_ram": true,
+          "est_mobile_tok_per_s": 5.98,
+          "family_shield_offline_cleared": false,
+          "gse_customer_surface_cleared": false,
+          "gate_verdict": "BLOCKED_ABLITERATED_UNSAFE"
+        }
+      ]
+    },
+    "bk346_draft_capital_interaction_prior": {
+      "kernel_id": "BK-346",
+      "pick_number": 52,
+      "expected_grade_at_pick": 5.0561,
+      "grade_vs_capital_mismatch": 3.3439,
+      "relative_10yr_school_pedigree_delta": 0.05,
+      "stated_pedigree_half_life_years": 5.0,
+      "pedigree_window_years": 10,
+      "naive_linear_average_grade": 6.728,
+      "interaction_adjusted_grade": 9.4803,
+      "overdrafted_low_tier_separation_delta": -1.3487,
+      "bottom_tier_separated_below_naive": true
+    }
+  },
+  "phase110_pm_sweep_falsification_summary": {
+    "generated_at_utc": "2026-11-25T04:09:02Z",
+    "phase": "Phase 110 (BK-347..BK-351)",
+    "games_covered": 7548,
+    "bitemporal_raw_truncation_2022_max_diff": 0.0,
+    "bk347_rams_dime_and_robber_counter": {
+      "kernel_id": "BK-347",
+      "participation_2023_2025_dime_audit": {
+        "2023": {
+          "la_dime_6db_pct": 14.28,
+          "bal_dime_6db_pct": 1.13,
+          "rest_of_nfl_dime_6db_pct": 10.66
+        },
+        "2024": {
+          "la_dime_6db_pct": 23.94,
+          "bal_dime_6db_pct": 15.63,
+          "rest_of_nfl_dime_6db_pct": 8.95
+        },
+        "2025": {
+          "la_dime_6db_pct": 26.2,
+          "bal_dime_6db_pct": 21.03,
+          "rest_of_nfl_dime_6db_pct": 7.96
+        }
+      },
+      "snap_counts_2026_la_avg_dbs_on_field": 5.238,
+      "snap_counts_2026_rest_of_nfl_avg_dbs": 4.7172,
+      "la_2026_nfl_db_snap_rank": 1,
+      "la_monotonic_dime_climb_verified": true,
+      "rest_of_nfl_monotonic_dime_drop_verified": true,
+      "defenders_per_route": 1.2,
+      "dime_pass_epa_suppression": -0.02753,
+      "protection_counter_epa_delta": 0.10755,
+      "net_dropback_epa_adjustment": 0.08002,
+      "verdict": "SURVIVOR_VERIFIED_ON_PARTICIPATION_AND_SNAPS"
+    },
+    "bk348_sumersports_clock_sticks_tackling": {
+      "kernel_id": "BK-348",
+      "fastest_edge_time_to_pressure_sec": {
+        "Abdul Carter": {
+          "team": "NYG",
+          "ttp_sec": 2.31
+        },
+        "Que Robinson": {
+          "team": "DEN",
+          "ttp_sec": 2.31
+        },
+        "Sam Williams": {
+          "team": "CLE",
+          "ttp_sec": 2.35
+        },
+        "Dallas Turner": {
+          "team": "MIN",
+          "ttp_sec": 2.36
+        },
+        "T.J. Watt": {
+          "team": "PIT",
+          "ttp_sec": 2.41
+        },
+        "Patrick Jones": {
+          "team": "CAR",
+          "ttp_sec": 2.41
+        }
+      },
+      "pbp_2026_past_sticks_top_qb": "C.Stroud",
+      "pbp_2026_past_sticks_bottom_qb": "B.Nix",
+      "stroud_mean_yards_past_sticks": 0.5253,
+      "nix_mean_yards_past_sticks": -3.2404,
+      "love_mean_yards_past_sticks": 0.2011,
+      "stroud_3rd_down_past_sticks": 0.7436,
+      "nix_3rd_down_past_sticks": -1.2317,
+      "stroud_no1_and_nix_no32_replicated": true,
+      "pfr_2026_tackling_verification": {
+        "minkah_fitzpatrick": {
+          "found": true,
+          "player": "Minkah Fitzpatrick",
+          "team": "NYJ",
+          "missed_tackles": 1.0,
+          "tackle_attempts": 56.0,
+          "missed_tackle_rate": 0.01786
+        },
+        "andrew_van_ginkel": {
+          "found": true,
+          "player": "Andrew Van Ginkel",
+          "team": "MIN",
+          "missed_tackles": 5.0,
+          "tackle_attempts": 33.0,
+          "missed_tackle_rate": 0.15152
+        },
+        "dallas_turner_speed_without_finish": {
+          "found": true,
+          "player": "Dallas Turner",
+          "team": "MIN",
+          "missed_tackles": 4.0,
+          "tackle_attempts": 31.0,
+          "missed_tackle_rate": 0.12903
+        }
+      },
+      "coupled_3d_short_of_sticks_vs_elite_tackling_delta": -0.1636,
+      "coupled_3d_short_of_sticks_vs_missed_tackle_front_delta": 0.12167,
+      "verdict": "SURVIVOR_REPLICATED_EXACT_RANKINGS_ON_PBP_AND_PFR"
+    },
+    "bk349_causal_panel_diagnostics": {
+      "kernel_id": "BK-349",
+      "feature_columns": [
+        "dime_6db_rate_diff",
+        "net_sack_ledger_diff",
+        "past_sticks_3d_yac_synergy_diff",
+        "q4_deconfounded_qb_epa_diff",
+        "schedule_rest_days_diff"
+      ],
+      "bitemporal_2022_max_diff": 0.0,
+      "track1_market_columns_count": 0
+    },
+    "bk350_wr_rz_share_vs_conversion": {
+      "kernel_id": "BK-350",
+      "top_10_rz_target_share_leaders": [
+        {
+          "team": "CLE",
+          "receiver": "D.Boston",
+          "rz_targets": 12,
+          "team_rz_targets": 29,
+          "rz_target_share": 0.4138,
+          "rz_tds": 0,
+          "rz_epa_per_tgt": -0.6485,
+          "rz_alpha_quality_score": 0.1272,
+          "profile_class": "HIGH_SHARE_LOW_CONVERSION_REGRESSION_WATCH"
+        },
+        {
+          "team": "NYG",
+          "receiver": "I.Likely",
+          "rz_targets": 12,
+          "team_rz_targets": 33,
+          "rz_target_share": 0.3636,
+          "rz_tds": 5,
+          "rz_epa_per_tgt": 0.9761,
+          "rz_alpha_quality_score": 0.4441,
+          "profile_class": "HIGH_SHARE_ELITE_CONVERTER"
+        },
+        {
+          "team": "MIA",
+          "receiver": "G.Dulcich",
+          "rz_targets": 7,
+          "team_rz_targets": 20,
+          "rz_target_share": 0.35,
+          "rz_tds": 0,
+          "rz_epa_per_tgt": -0.3612,
+          "rz_alpha_quality_score": 0.1272,
+          "profile_class": "HIGH_SHARE_LOW_CONVERSION_REGRESSION_WATCH"
+        },
+        {
+          "team": "NYG",
+          "receiver": "M.Nabers",
+          "rz_targets": 11,
+          "team_rz_targets": 33,
+          "rz_target_share": 0.3333,
+          "rz_tds": 1,
+          "rz_epa_per_tgt": -0.6439,
+          "rz_alpha_quality_score": 0.1451,
+          "profile_class": "HIGH_SHARE_LOW_CONVERSION_REGRESSION_WATCH"
+        },
+        {
+          "team": "GB",
+          "receiver": "M.Golden",
+          "rz_targets": 17,
+          "team_rz_targets": 51,
+          "rz_target_share": 0.3333,
+          "rz_tds": 4,
+          "rz_epa_per_tgt": 0.4275,
+          "rz_alpha_quality_score": 0.2934,
+          "profile_class": "HIGH_SHARE_ELITE_CONVERTER"
+        },
+        {
+          "team": "DAL",
+          "receiver": "C.Lamb",
+          "rz_targets": 21,
+          "team_rz_targets": 64,
+          "rz_target_share": 0.3281,
+          "rz_tds": 6,
+          "rz_epa_per_tgt": 0.1862,
+          "rz_alpha_quality_score": 0.294,
+          "profile_class": "HIGH_SHARE_ELITE_CONVERTER"
+        },
+        {
+          "team": "SEA",
+          "receiver": "J.Smith-Njigba",
+          "rz_targets": 13,
+          "team_rz_targets": 41,
+          "rz_target_share": 0.3171,
+          "rz_tds": 5,
+          "rz_epa_per_tgt": 0.224,
+          "rz_alpha_quality_score": 0.3309,
+          "profile_class": "HIGH_SHARE_ELITE_CONVERTER"
+        },
+        {
+          "team": "DET",
+          "receiver": "A.St. Brown",
+          "rz_targets": 18,
+          "team_rz_targets": 59,
+          "rz_target_share": 0.3051,
+          "rz_tds": 4,
+          "rz_epa_per_tgt": 0.1732,
+          "rz_alpha_quality_score": 0.2453,
+          "profile_class": "HIGH_SHARE_ELITE_CONVERTER"
+        },
+        {
+          "team": "MIN",
+          "receiver": "J.Jefferson",
+          "rz_targets": 10,
+          "team_rz_targets": 33,
+          "rz_target_share": 0.303,
+          "rz_tds": 3,
+          "rz_epa_per_tgt": 0.3747,
+          "rz_alpha_quality_score": 0.2908,
+          "profile_class": "HIGH_SHARE_ELITE_CONVERTER"
+        },
+        {
+          "team": "TEN",
+          "receiver": "W.Robinson",
+          "rz_targets": 10,
+          "team_rz_targets": 34,
+          "rz_target_share": 0.2941,
+          "rz_tds": 3,
+          "rz_epa_per_tgt": 0.173,
+          "rz_alpha_quality_score": 0.2685,
+          "profile_class": "HIGH_SHARE_ELITE_CONVERTER"
+        }
+      ],
+      "boston_vs_golden_conversion_separation_verified": true
+    },
+    "bk351_week12_playoff_leverage_and_kalshi": {
+      "kernel_id": "BK-351",
+      "mc_simulations": 2500,
+      "week12_leverage_board": [
+        {
+          "game_id": "2026_12_GB_LA",
+          "matchup": "GB @ LAR",
+          "home_playoff_swing": 0.3301,
+          "away_playoff_swing": 0.3212,
+          "combined_game_leverage": 0.6513,
+          "leverage_asymmetry_abs": 0.0089,
+          "week12_leverage_rank": 1
+        },
+        {
+          "game_id": "2026_12_CAR_TB",
+          "matchup": "CAR @ TB",
+          "home_playoff_swing": 0.1849,
+          "away_playoff_swing": 0.2677,
+          "combined_game_leverage": 0.4526,
+          "leverage_asymmetry_abs": 0.0829,
+          "week12_leverage_rank": 2
+        },
+        {
+          "game_id": "2026_12_LV_CLE",
+          "matchup": "LV @ CLE",
+          "home_playoff_swing": 0.2289,
+          "away_playoff_swing": 0.1086,
+          "combined_game_leverage": 0.3375,
+          "leverage_asymmetry_abs": 0.1202,
+          "week12_leverage_rank": 3
+        },
+        {
+          "game_id": "2026_12_SEA_SF",
+          "matchup": "SEA @ SF",
+          "home_playoff_swing": 0.0106,
+          "away_playoff_swing": 0.2963,
+          "combined_game_leverage": 0.3069,
+          "leverage_asymmetry_abs": 0.2858,
+          "week12_leverage_rank": 4
+        },
+        {
+          "game_id": "2026_12_ATL_MIN",
+          "matchup": "ATL @ MIN",
+          "home_playoff_swing": 0.2129,
+          "away_playoff_swing": 0.0577,
+          "combined_game_leverage": 0.2705,
+          "leverage_asymmetry_abs": 0.1552,
+          "week12_leverage_rank": 5
+        },
+        {
+          "game_id": "2026_12_NE_LAC",
+          "matchup": "NE @ LAC",
+          "home_playoff_swing": 0.0,
+          "away_playoff_swing": 0.2233,
+          "combined_game_leverage": 0.2233,
+          "leverage_asymmetry_abs": 0.2233,
+          "week12_leverage_rank": 6
+        },
+        {
+          "game_id": "2026_12_NYG_IND",
+          "matchup": "NYG @ IND",
+          "home_playoff_swing": 0.0078,
+          "away_playoff_swing": 0.2098,
+          "combined_game_leverage": 0.2176,
+          "leverage_asymmetry_abs": 0.202,
+          "week12_leverage_rank": 7
+        },
+        {
+          "game_id": "2026_12_DEN_PIT",
+          "matchup": "DEN @ PIT",
+          "home_playoff_swing": 0.1674,
+          "away_playoff_swing": 0.0058,
+          "combined_game_leverage": 0.1733,
+          "leverage_asymmetry_abs": 0.1616,
+          "week12_leverage_rank": 8
+        },
+        {
+          "game_id": "2026_12_BAL_HOU",
+          "matchup": "BAL @ HOU",
+          "home_playoff_swing": 0.1053,
+          "away_playoff_swing": 0.0547,
+          "combined_game_leverage": 0.16,
+          "leverage_asymmetry_abs": 0.0506,
+          "week12_leverage_rank": 9
+        },
+        {
+          "game_id": "2026_12_NO_CIN",
+          "matchup": "NO @ CIN",
+          "home_playoff_swing": 0.0598,
+          "away_playoff_swing": 0.0924,
+          "combined_game_leverage": 0.1522,
+          "leverage_asymmetry_abs": 0.0326,
+          "week12_leverage_rank": 10
+        },
+        {
+          "game_id": "2026_12_CHI_DET",
+          "matchup": "CHI @ DET",
+          "home_playoff_swing": 0.0569,
+          "away_playoff_swing": 0.0822,
+          "combined_game_leverage": 0.1391,
+          "leverage_asymmetry_abs": 0.0253,
+          "week12_leverage_rank": 11
+        },
+        {
+          "game_id": "2026_12_WAS_ARI",
+          "matchup": "WAS @ ARI",
+          "home_playoff_swing": 0.0008,
+          "away_playoff_swing": 0.1338,
+          "combined_game_leverage": 0.1346,
+          "leverage_asymmetry_abs": 0.1329,
+          "week12_leverage_rank": 12
+        },
+        {
+          "game_id": "2026_12_PHI_DAL",
+          "matchup": "PHI @ DAL",
+          "home_playoff_swing": 0.1205,
+          "away_playoff_swing": 0.0076,
+          "combined_game_leverage": 0.1281,
+          "leverage_asymmetry_abs": 0.1129,
+          "week12_leverage_rank": 13
+        },
+        {
+          "game_id": "2026_12_TEN_JAX",
+          "matchup": "TEN @ JAX",
+          "home_playoff_swing": 0.0293,
+          "away_playoff_swing": 0.0,
+          "combined_game_leverage": 0.0293,
+          "leverage_asymmetry_abs": 0.0293,
+          "week12_leverage_rank": 14
+        },
+        {
+          "game_id": "2026_12_KC_BUF",
+          "matchup": "KC @ BUF",
+          "home_playoff_swing": 0.0,
+          "away_playoff_swing": 0.0168,
+          "combined_game_leverage": 0.0168,
+          "leverage_asymmetry_abs": 0.0168,
+          "week12_leverage_rank": 15
+        },
+        {
+          "game_id": "2026_12_NYJ_MIA",
+          "matchup": "NYJ @ MIA",
+          "home_playoff_swing": 0.0,
+          "away_playoff_swing": 0.0068,
+          "combined_game_leverage": 0.0068,
+          "leverage_asymmetry_abs": 0.0068,
+          "week12_leverage_rank": 16
+        }
+      ],
+      "top_3_leverage_games_w12": [
+        "GB @ LAR",
+        "CAR @ TB",
+        "LV @ CLE"
+      ],
+      "car_at_tb_and_gb_at_la_in_top_tier": true,
+      "track1_simulated_playoff_probs": {
+        "ARI": 0.0004,
+        "ATL": 0.0492,
+        "BAL": 0.0396,
+        "BUF": 1.0,
+        "CAR": 0.7572,
+        "CHI": 0.9252,
+        "CIN": 0.9464,
+        "CLE": 0.77,
+        "DAL": 0.1224,
+        "DEN": 0.9956,
+        "DET": 0.9572,
+        "GB": 0.4208,
+        "HOU": 0.1012,
+        "IND": 0.0044,
+        "JAX": 0.9832,
+        "KC": 0.988,
+        "LAC": 0.0,
+        "LAR": 0.3968,
+        "LV": 0.0468,
+        "MIA": 0.0,
+        "MIN": 0.8432,
+        "NE": 0.3212,
+        "NO": 0.0792,
+        "NYG": 0.8076,
+        "NYJ": 0.0044,
+        "PHI": 0.004,
+        "PIT": 0.7992,
+        "SEA": 0.3792,
+        "SF": 0.996,
+        "TB": 0.1156,
+        "TEN": 0.0,
+        "WAS": 0.146
+      },
+      "track2_sim_minus_kalshi_disagreements": {
+        "ARI": 0.0004,
+        "ATL": -0.0608,
+        "BAL": -0.0404,
+        "BUF": 0.02,
+        "CAR": 0.1972,
+        "CHI": 0.0252,
+        "CIN": -0.0236,
+        "CLE": 0.16,
+        "DAL": -0.0876,
+        "DEN": 0.0056,
+        "DET": 0.0672,
+        "GB": 0.0008,
+        "HOU": -0.3188,
+        "IND": 0.0044,
+        "JAX": -0.0068,
+        "KC": 0.008,
+        "LAC": 0.0,
+        "LAR": 0.0068,
+        "LV": -0.0132,
+        "MIA": 0.0,
+        "MIN": -0.0168,
+        "NE": 0.0712,
+        "NO": -0.0008,
+        "NYG": 0.1176,
+        "NYJ": -0.0156,
+        "PHI": -0.016,
+        "PIT": 0.2092,
+        "SEA": -0.1508,
+        "SF": 0.006,
+        "TB": -0.2144,
+        "TEN": 0.0,
+        "WAS": -0.054
+      },
+      "track1_contamination_from_kalshi": 0.0
+    }
+  },
+  "gb_at_lar_tale_of_the_tape_card": {
+    "kernel_id": "BK-353",
+    "matchup": "GB @ LAR",
+    "away_rush_epa_szn": -0.1919,
+    "away_rush_epa_nfl_rank": 32,
+    "away_rush_lte2yd_stuff_rate": 0.5258,
+    "away_rush_zero_neg_stuff_rate": 0.2207,
+    "home_def_rush_epa_szn": -0.0963,
+    "home_def_rush_epa_nfl_rank": 2,
+    "away_pass_epa_szn": 0.1214,
+    "away_pass_epa_nfl_rank": 9,
+    "home_def_pass_epa_szn": -0.1233,
+    "home_def_pass_epa_nfl_rank": 3,
+    "away_pass_epa_last5": 0.1478,
+    "home_def_epa_per_play_last5": -0.2045,
+    "home_backfield_last5_split": [
+      {
+        "rusher": "K.Williams",
+        "carries": 69,
+        "rush_share": 0.4452,
+        "yards": 273.0,
+        "ypc": 3.96,
+        "epa_per_rush": -0.0812
+      },
+      {
+        "rusher": "B.Corum",
+        "carries": 65,
+        "rush_share": 0.4194,
+        "yards": 366.0,
+        "ypc": 5.63,
+        "epa_per_rush": 0.2204
+      },
+      {
+        "rusher": "R.Rivers",
+        "carries": 15,
+        "rush_share": 0.0968,
+        "yards": 81.0,
+        "ypc": 5.4,
+        "epa_per_rush": 0.2776
+      }
+    ],
+    "home_backfield_efficiency_flip_alert": true,
+    "away_redzone_alpha_weapons": [
+      {
+        "receiver": "M.Golden",
+        "rz_targets": 17,
+        "rz_target_share": 0.3333,
+        "rz_tds": 4,
+        "rz_epa_per_tgt": 0.4275
+      },
+      {
+        "receiver": "T.Kraft",
+        "rz_targets": 10,
+        "rz_target_share": 0.1961,
+        "rz_tds": 3,
+        "rz_epa_per_tgt": -0.1537
+      }
+    ]
+  }
+}

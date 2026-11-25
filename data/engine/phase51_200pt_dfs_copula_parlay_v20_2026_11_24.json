@@ -1,0 +1,238 @@
+{
+  "schema": "PHASE51_200PT_DFS_COPULA_AND_PARLAY_PORTFOLIO_V20",
+  "generated_at": "2026-11-24T10:07:46Z",
+  "elapsed_sec": 45.15,
+  "zero_bookmaker_anchoring": true,
+  "bk111_empirical_mp_denoised_correlations": {
+    "n_team_games_2016_2025": 5475,
+    "labels": [
+      "QB1",
+      "WR1",
+      "WR2",
+      "TE1",
+      "RB1",
+      "Opp_WR1",
+      "Opp_QB1"
+    ],
+    "raw_corr_qb_wr1": 0.5407,
+    "raw_corr_qb_wr2": 0.5121,
+    "raw_corr_qb_te1": 0.3445,
+    "raw_corr_qb_rb1": 0.0914,
+    "raw_corr_qb_opp_wr1": 0.1584,
+    "raw_corr_qb_opp_qb": 0.2359,
+    "raw_condition_number": 7.555,
+    "denoised_condition_number": 4.076,
+    "n_signal_eigenvalues": 3,
+    "denoised_corr_matrix": [
+      [
+        1.0,
+        0.4226,
+        0.4085,
+        0.2494,
+        0.027,
+        0.1559,
+        0.2064
+      ],
+      [
+        0.4226,
+        1.0,
+        0.4732,
+        0.0067,
+        -0.0251,
+        0.1216,
+        0.1563
+      ],
+      [
+        0.4085,
+        0.4732,
+        1.0,
+        -0.0164,
+        -0.0296,
+        0.1166,
+        0.1494
+      ],
+      [
+        0.2494,
+        0.0067,
+        -0.0164,
+        1.0,
+        0.0835,
+        0.0514,
+        0.0898
+      ],
+      [
+        0.027,
+        -0.0251,
+        -0.0296,
+        0.0835,
+        1.0,
+        0.0913,
+        0.0934
+      ],
+      [
+        0.1559,
+        0.1216,
+        0.1166,
+        0.0514,
+        0.0913,
+        1.0,
+        0.4609
+      ],
+      [
+        0.2064,
+        0.1563,
+        0.1494,
+        0.0898,
+        0.0934,
+        0.4609,
+        1.0
+      ]
+    ]
+  },
+  "bk112_10week_real_2026_dfs_backtest": {
+    "weeks_evaluated": 10,
+    "avg_weekly_max_naive_pts": 144.13,
+    "avg_weekly_max_v20_corr_pts": 147.33,
+    "avg_weekly_max_lift_pts": 3.21,
+    "avg_lineup_mean_naive_pts": 103.6,
+    "avg_lineup_mean_v20_corr_pts": 101.81,
+    "peak_10wk_v20_score_pts": 187.24,
+    "weeks_v20_beat_naive_max": 6,
+    "weeks_v20_175plus": 2,
+    "weeks_v20_200plus": 0,
+    "sim_25k_correlated_student_t": {
+      "mean_pts": 138.92,
+      "p90_ceiling_pts": 169.13,
+      "p99_gpp_ceiling_pts": 224.38,
+      "prob_200plus_pct": 2.4
+    },
+    "sim_25k_uncorrelated_student_t": {
+      "mean_pts": 138.94,
+      "p90_ceiling_pts": 165.24,
+      "p99_gpp_ceiling_pts": 213.96,
+      "prob_200plus_pct": 1.65
+    },
+    "weekly_breakdown": [
+      {
+        "week": 1,
+        "naive_max_pts": 131.06,
+        "v20_corr_max_pts": 132.16,
+        "naive_mean_pts": 100.17,
+        "v20_corr_mean_pts": 92.43,
+        "v20_hit_175plus": false,
+        "v20_hit_200plus": false
+      },
+      {
+        "week": 2,
+        "naive_max_pts": 128.22,
+        "v20_corr_max_pts": 124.04,
+        "naive_mean_pts": 99.32,
+        "v20_corr_mean_pts": 92.46,
+        "v20_hit_175plus": false,
+        "v20_hit_200plus": false
+      },
+      {
+        "week": 3,
+        "naive_max_pts": 149.64,
+        "v20_corr_max_pts": 126.38,
+        "naive_mean_pts": 97.58,
+        "v20_corr_mean_pts": 93.53,
+        "v20_hit_175plus": false,
+        "v20_hit_200plus": false
+      },
+      {
+        "week": 4,
+        "naive_max_pts": 176.46,
+        "v20_corr_max_pts": 146.78,
+        "naive_mean_pts": 106.83,
+        "v20_corr_mean_pts": 109.11,
+        "v20_hit_175plus": false,
+        "v20_hit_200plus": false
+      },
+      {
+        "week": 5,
+        "naive_max_pts": 149.64,
+        "v20_corr_max_pts": 187.24,
+        "naive_mean_pts": 116.58,
+        "v20_corr_mean_pts": 104.57,
+        "v20_hit_175plus": true,
+        "v20_hit_200plus": false
+      },
+      {
+        "week": 6,
+        "naive_max_pts": 121.5,
+        "v20_corr_max_pts": 123.16,
+        "naive_mean_pts": 94.83,
+        "v20_corr_mean_pts": 95.47,
+        "v20_hit_175plus": false,
+        "v20_hit_200plus": false
+      },
+      {
+        "week": 7,
+        "naive_max_pts": 153.38,
+        "v20_corr_max_pts": 146.48,
+        "naive_mean_pts": 108.85,
+        "v20_corr_mean_pts": 107.4,
+        "v20_hit_175plus": false,
+        "v20_hit_200plus": false
+      },
+      {
+        "week": 8,
+        "naive_max_pts": 139.28,
+        "v20_corr_max_pts": 183.38,
+        "naive_mean_pts": 107.43,
+        "v20_corr_mean_pts": 115.43,
+        "v20_hit_175plus": true,
+        "v20_hit_200plus": false
+      },
+      {
+        "week": 9,
+        "naive_max_pts": 135.06,
+        "v20_corr_max_pts": 142.36,
+        "naive_mean_pts": 93.64,
+        "v20_corr_mean_pts": 93.6,
+        "v20_hit_175plus": false,
+        "v20_hit_200plus": false
+      },
+      {
+        "week": 10,
+        "naive_max_pts": 157.02,
+        "v20_corr_max_pts": 161.36,
+        "naive_mean_pts": 110.8,
+        "v20_corr_mean_pts": 114.13,
+        "v20_hit_175plus": false,
+        "v20_hit_200plus": false
+      }
+    ]
+  },
+  "bk113_parlay_copula_and_cvar_kelly": {
+    "empirical_rho_qb_wr1": 0.5407,
+    "marginal_leg_prob": 0.56,
+    "naive_independence_2leg_prob": 0.3136,
+    "student_t_copula_2leg_prob": 0.4069,
+    "copula_joint_edge_pp": 9.33,
+    "bk70_cvar_kelly_ultrasniper_parlay_card": {
+      "valid": true,
+      "n_bets": 5,
+      "raw_full_kelly_stakes": [
+        0.3332,
+        0.3134,
+        0.3497,
+        0.2975,
+        0.3332
+      ],
+      "cvar_constrained_stakes": [
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "total_bankroll_at_risk_pct": 10.0,
+      "portfolio_cvar95_loss_pct": 6.2,
+      "cvar_cap_pct": 7.5,
+      "expected_log_growth_pct": 8.12,
+      "expected_arithmetic_roi_pct": 8.756
+    }
+  }
+}

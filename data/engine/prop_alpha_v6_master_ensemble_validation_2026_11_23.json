@@ -1,0 +1,498 @@
+{
+  "lakehouse_v3_stats": {
+    "total_rows": 69286,
+    "total_cols": 235,
+    "architectures_per_market": [
+      "LightGBM",
+      "XGBoost_3.4",
+      "CatBoost_1.2",
+      "Residual_Over_Prior",
+      "Quantile_Triad_BK22",
+      "Skewed_Gamma_BK30",
+      "Beta_Cal_BK28"
+    ],
+    "splink_match_rate_pct": 100.0
+  },
+  "stage_a_2025_full_season_oos": {
+    "markets_beating_naive_mae": "8/10",
+    "by_market": {
+      "rec_yds": {
+        "n_rows": 4287,
+        "mae_model": 18.0394,
+        "mae_lgb_only": 18.0681,
+        "mae_xgb_only": 18.0579,
+        "mae_cat_only": 18.0193,
+        "mae_naive_l8": 18.778,
+        "mae_improvement_pct": 3.93,
+        "walsh_joshi_3way_weights": [
+          0.4025,
+          0.2254,
+          0.372
+        ],
+        "beta_cal_2025": {
+          "a": 1.1027,
+          "b": 0.93577,
+          "c": -0.11221,
+          "oof_brier_before": 0.22523,
+          "oof_brier_after": 0.22047
+        }
+      },
+      "receptions": {
+        "n_rows": 4055,
+        "mae_model": 1.3853,
+        "mae_lgb_only": 1.389,
+        "mae_xgb_only": 1.3867,
+        "mae_cat_only": 1.3886,
+        "mae_naive_l8": 1.4489,
+        "mae_improvement_pct": 4.39,
+        "walsh_joshi_3way_weights": [
+          0.3215,
+          0.357,
+          0.3215
+        ],
+        "beta_cal_2025": {
+          "a": 1.05243,
+          "b": 0.96987,
+          "c": -0.05283,
+          "oof_brier_before": 0.22365,
+          "oof_brier_after": 0.22253
+        }
+      },
+      "rush_yds": {
+        "n_rows": 1813,
+        "mae_model": 18.7789,
+        "mae_lgb_only": 18.8761,
+        "mae_xgb_only": 18.9033,
+        "mae_cat_only": 18.8375,
+        "mae_naive_l8": 19.9632,
+        "mae_improvement_pct": 5.93,
+        "walsh_joshi_3way_weights": [
+          0.3703,
+          0.2759,
+          0.3539
+        ],
+        "beta_cal_2025": {
+          "a": 1.01706,
+          "b": 0.94685,
+          "c": -0.04853,
+          "oof_brier_before": 0.22543,
+          "oof_brier_after": 0.22462
+        }
+      },
+      "carries": {
+        "n_rows": 1821,
+        "mae_model": 3.08,
+        "mae_lgb_only": 3.089,
+        "mae_xgb_only": 3.1029,
+        "mae_cat_only": 3.0946,
+        "mae_naive_l8": 3.3037,
+        "mae_improvement_pct": 6.77,
+        "walsh_joshi_3way_weights": [
+          0.3386,
+          0.3228,
+          0.3386
+        ],
+        "beta_cal_2025": {
+          "a": 1.00723,
+          "b": 0.97707,
+          "c": -0.01971,
+          "oof_brier_before": 0.22738,
+          "oof_brier_after": 0.22724
+        }
+      },
+      "pass_yds": {
+        "n_rows": 591,
+        "mae_model": 68.1291,
+        "mae_lgb_only": 69.5369,
+        "mae_xgb_only": 67.6444,
+        "mae_cat_only": 69.8301,
+        "mae_naive_l8": 70.7608,
+        "mae_improvement_pct": 3.72,
+        "walsh_joshi_3way_weights": [
+          0.392,
+          0.3138,
+          0.2941
+        ],
+        "beta_cal_2025": {
+          "a": 0.85162,
+          "b": 1.07023,
+          "c": 0.16168,
+          "oof_brier_before": 0.24027,
+          "oof_brier_after": 0.23057
+        }
+      },
+      "pass_att": {
+        "n_rows": 591,
+        "mae_model": 8.9823,
+        "mae_lgb_only": 9.0386,
+        "mae_xgb_only": 8.7014,
+        "mae_cat_only": 9.4609,
+        "mae_naive_l8": 8.7732,
+        "mae_improvement_pct": -2.38,
+        "walsh_joshi_3way_weights": [
+          0.3791,
+          0.2419,
+          0.3791
+        ],
+        "beta_cal_2025": {
+          "a": 0.81688,
+          "b": 1.03174,
+          "c": 0.1399,
+          "oof_brier_before": 0.2337,
+          "oof_brier_after": 0.22472
+        }
+      },
+      "pass_comp": {
+        "n_rows": 586,
+        "mae_model": 6.0101,
+        "mae_lgb_only": 6.1344,
+        "mae_xgb_only": 5.9403,
+        "mae_cat_only": 6.2477,
+        "mae_naive_l8": 5.9628,
+        "mae_improvement_pct": -0.79,
+        "walsh_joshi_3way_weights": [
+          0.3769,
+          0.2462,
+          0.3769
+        ],
+        "beta_cal_2025": {
+          "a": 0.87083,
+          "b": 1.09286,
+          "c": 0.15739,
+          "oof_brier_before": 0.23208,
+          "oof_brier_after": 0.2233
+        }
+      },
+      "pass_tds": {
+        "n_rows": 579,
+        "mae_model": 0.8904,
+        "mae_lgb_only": 0.893,
+        "mae_xgb_only": 0.8914,
+        "mae_cat_only": 0.8949,
+        "mae_naive_l8": 0.9656,
+        "mae_improvement_pct": 7.79,
+        "walsh_joshi_3way_weights": [
+          0.3333,
+          0.3333,
+          0.3333
+        ],
+        "beta_cal_2025": {
+          "a": 0.95115,
+          "b": 1.09682,
+          "c": 0.12041,
+          "oof_brier_before": 0.21851,
+          "oof_brier_after": 0.21437
+        }
+      },
+      "pass_int": {
+        "n_rows": 554,
+        "mae_model": 0.6361,
+        "mae_lgb_only": 0.6344,
+        "mae_xgb_only": 0.6376,
+        "mae_cat_only": 0.6416,
+        "mae_naive_l8": 0.6891,
+        "mae_improvement_pct": 7.69,
+        "walsh_joshi_3way_weights": [
+          0.3333,
+          0.3333,
+          0.3333
+        ],
+        "beta_cal_2025": {
+          "a": 0.97493,
+          "b": 0.99342,
+          "c": 0.01233,
+          "oof_brier_before": 0.21521,
+          "oof_brier_after": 0.21511
+        }
+      },
+      "anytime_td": {
+        "n_rows": 3788,
+        "mae_model": 0.3345,
+        "mae_lgb_only": 0.3357,
+        "mae_xgb_only": 0.3348,
+        "mae_cat_only": 0.333,
+        "mae_naive_l8": 0.3633,
+        "mae_improvement_pct": 7.93,
+        "walsh_joshi_3way_weights": [
+          0.3333,
+          0.3333,
+          0.3333
+        ],
+        "beta_cal_2025": {
+          "a": 1.00737,
+          "b": 1.0009,
+          "c": 0.00692,
+          "oof_brier_before": 0.16637,
+          "oof_brier_after": 0.16637
+        }
+      }
+    }
+  },
+  "stage_b_2026_w1_10_oos": {
+    "markets_beating_naive_mae": "10/10",
+    "by_market": {
+      "rec_yds": {
+        "n_rows": 2238,
+        "mae_model": 19.096,
+        "mae_lgb_only": 19.0723,
+        "mae_xgb_only": 19.1471,
+        "mae_cat_only": 19.1601,
+        "mae_naive_l8": 19.8469,
+        "mae_improvement_pct": 3.78
+      },
+      "receptions": {
+        "n_rows": 2077,
+        "mae_model": 1.4396,
+        "mae_lgb_only": 1.4355,
+        "mae_xgb_only": 1.4438,
+        "mae_cat_only": 1.4509,
+        "mae_naive_l8": 1.4897,
+        "mae_improvement_pct": 3.37
+      },
+      "rush_yds": {
+        "n_rows": 948,
+        "mae_model": 19.0717,
+        "mae_lgb_only": 19.1042,
+        "mae_xgb_only": 19.1396,
+        "mae_cat_only": 19.2964,
+        "mae_naive_l8": 20.3741,
+        "mae_improvement_pct": 6.39
+      },
+      "carries": {
+        "n_rows": 995,
+        "mae_model": 3.1419,
+        "mae_lgb_only": 3.1393,
+        "mae_xgb_only": 3.1481,
+        "mae_cat_only": 3.1748,
+        "mae_naive_l8": 3.4419,
+        "mae_improvement_pct": 8.72
+      },
+      "pass_yds": {
+        "n_rows": 324,
+        "mae_model": 65.2549,
+        "mae_lgb_only": 65.5886,
+        "mae_xgb_only": 65.0283,
+        "mae_cat_only": 67.0108,
+        "mae_naive_l8": 69.1458,
+        "mae_improvement_pct": 5.63
+      },
+      "pass_att": {
+        "n_rows": 322,
+        "mae_model": 8.105,
+        "mae_lgb_only": 8.2929,
+        "mae_xgb_only": 7.9309,
+        "mae_cat_only": 8.2129,
+        "mae_naive_l8": 8.4045,
+        "mae_improvement_pct": 3.56
+      },
+      "pass_comp": {
+        "n_rows": 323,
+        "mae_model": 5.6085,
+        "mae_lgb_only": 5.8305,
+        "mae_xgb_only": 5.4554,
+        "mae_cat_only": 5.6651,
+        "mae_naive_l8": 5.74,
+        "mae_improvement_pct": 2.29
+      },
+      "pass_tds": {
+        "n_rows": 322,
+        "mae_model": 0.8998,
+        "mae_lgb_only": 0.9076,
+        "mae_xgb_only": 0.902,
+        "mae_cat_only": 0.8929,
+        "mae_naive_l8": 0.9155,
+        "mae_improvement_pct": 1.72
+      },
+      "pass_int": {
+        "n_rows": 309,
+        "mae_model": 0.6233,
+        "mae_lgb_only": 0.6233,
+        "mae_xgb_only": 0.6263,
+        "mae_cat_only": 0.6198,
+        "mae_naive_l8": 0.6335,
+        "mae_improvement_pct": 1.62
+      },
+      "anytime_td": {
+        "n_rows": 2090,
+        "mae_model": 0.3269,
+        "mae_lgb_only": 0.3268,
+        "mae_xgb_only": 0.3268,
+        "mae_cat_only": 0.3271,
+        "mae_naive_l8": 0.3582,
+        "mae_improvement_pct": 8.75
+      }
+    }
+  },
+  "stage_c_2026_w11_pinnacle_real_props": {
+    "n_scored_props": 517,
+    "brier_v6": 0.24146,
+    "brier_c17": 0.24549,
+    "brier_delta_vs_c17": -0.00402,
+    "ece_v6": 0.02938,
+    "choe_ramdas_vs_c17": {
+      "n": 517,
+      "mean_brier_gain": 0.00402,
+      "cs_lower": -0.00481,
+      "cs_upper": 0.01286,
+      "z_stat": 2.865,
+      "beats_market_anytime_valid": false
+    },
+    "tiers": {
+      "full_board": {
+        "n": 517,
+        "wins": 288,
+        "losses": 229,
+        "win_rate_pct": 55.71,
+        "pnl_units_after_vig": -1.31,
+        "roi_pct": -0.25
+      },
+      "conf_52plus": {
+        "n": 357,
+        "wins": 209,
+        "losses": 148,
+        "win_rate_pct": 58.54,
+        "pnl_units_after_vig": 5.75,
+        "roi_pct": 1.61
+      },
+      "conf_55plus": {
+        "n": 191,
+        "wins": 123,
+        "losses": 68,
+        "win_rate_pct": 64.4,
+        "pnl_units_after_vig": 9.13,
+        "roi_pct": 4.78
+      },
+      "conf_58plus": {
+        "n": 118,
+        "wins": 79,
+        "losses": 39,
+        "win_rate_pct": 66.95,
+        "pnl_units_after_vig": 4.14,
+        "roi_pct": 3.51
+      }
+    },
+    "by_market": {
+      "anytime_td": {
+        "n": 55,
+        "wins": 38,
+        "losses": 17,
+        "win_rate_pct": 69.09,
+        "pnl_units": 1.42,
+        "brier_v6": 0.20147
+      },
+      "carries": {
+        "n": 33,
+        "wins": 19,
+        "losses": 14,
+        "win_rate_pct": 57.58,
+        "pnl_units": 2.48,
+        "brier_v6": 0.24629
+      },
+      "fg_made": {
+        "n": 22,
+        "wins": 9,
+        "losses": 13,
+        "win_rate_pct": 40.91,
+        "pnl_units": -6.85,
+        "brier_v6": 0.26147
+      },
+      "pass_att": {
+        "n": 21,
+        "wins": 10,
+        "losses": 11,
+        "win_rate_pct": 47.62,
+        "pnl_units": -2.37,
+        "brier_v6": 0.24997
+      },
+      "pass_comp": {
+        "n": 21,
+        "wins": 13,
+        "losses": 8,
+        "win_rate_pct": 61.9,
+        "pnl_units": 3.42,
+        "brier_v6": 0.24308
+      },
+      "pass_int": {
+        "n": 21,
+        "wins": 12,
+        "losses": 9,
+        "win_rate_pct": 57.14,
+        "pnl_units": -0.1,
+        "brier_v6": 0.24168
+      },
+      "pass_tds": {
+        "n": 21,
+        "wins": 10,
+        "losses": 11,
+        "win_rate_pct": 47.62,
+        "pnl_units": -4.6,
+        "brier_v6": 0.24347
+      },
+      "pass_yds": {
+        "n": 21,
+        "wins": 16,
+        "losses": 5,
+        "win_rate_pct": 76.19,
+        "pnl_units": 9.86,
+        "brier_v6": 0.23785
+      },
+      "rec_yds": {
+        "n": 121,
+        "wins": 66,
+        "losses": 55,
+        "win_rate_pct": 54.55,
+        "pnl_units": 6.0,
+        "brier_v6": 0.24663
+      },
+      "receptions": {
+        "n": 120,
+        "wins": 69,
+        "losses": 51,
+        "win_rate_pct": 57.5,
+        "pnl_units": 0.73,
+        "brier_v6": 0.24419
+      },
+      "rush_yds": {
+        "n": 61,
+        "wins": 26,
+        "losses": 35,
+        "win_rate_pct": 42.62,
+        "pnl_units": -11.31,
+        "brier_v6": 0.24908
+      }
+    }
+  },
+  "ablation_v6_vs_v5": {
+    "stage_a_2025_full_season_oos": {
+      "markets_beating_v5_mae": "6/10",
+      "mae_delta_v6_minus_v5": {
+        "rec_yds": -0.3015,
+        "receptions": -0.0175,
+        "rush_yds": -0.3379,
+        "carries": 0.0054,
+        "pass_yds": 4.8411,
+        "pass_att": 1.4027,
+        "pass_comp": 0.8223,
+        "pass_tds": -0.0002,
+        "pass_int": -0.006,
+        "anytime_td": -0.0023
+      }
+    },
+    "stage_b_2026_w1_10_oos": {
+      "markets_beating_v5_mae": "4/10",
+      "mae_delta_v6_minus_v5": {
+        "rec_yds": -0.308,
+        "receptions": -0.0095,
+        "rush_yds": 0.0245,
+        "carries": 0.0278,
+        "pass_yds": 2.0111,
+        "pass_att": 0.5419,
+        "pass_comp": 0.3094,
+        "pass_tds": -0.0038,
+        "pass_int": 0.0004,
+        "anytime_td": -0.0018
+      }
+    },
+    "w11_brier_delta_v6_minus_v5": 0.00024
+  }
+}

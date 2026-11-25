@@ -1,0 +1,337 @@
+{
+  "doctrine": "LIVE_INGAME_BAYESIAN_REGIME_ARBITRAGE_ZERO_BOOK_COPYING",
+  "elapsed_sec": 11.3,
+  "pbp_rows_analyzed": 124509,
+  "mlflow_openlineage_run_id": "640d0fdcb7b36cca",
+  "totals_live_validation": {
+    "q1_end_f25": {
+      "n_2024_2025_train": 570,
+      "n_2026_oos": 150,
+      "causal_kappa_2024_2025": 4.5,
+      "oos_2026_mae_sticky_book": 9.2717,
+      "oos_2026_mae_bk36_bayes": 9.3046,
+      "mae_improvement": -0.0329,
+      "arb_signals_ge_1_25pt": {
+        "n": 25,
+        "wins": 14,
+        "losses": 11,
+        "hit_rate_pct": 56.0
+      }
+    },
+    "halftime_f50": {
+      "n_2024_2025_train": 570,
+      "n_2026_oos": 150,
+      "causal_kappa_2024_2025": 4.5,
+      "oos_2026_mae_sticky_book": 6.88,
+      "oos_2026_mae_bk36_bayes": 6.7943,
+      "mae_improvement": 0.0857,
+      "arb_signals_ge_1_25pt": {
+        "n": 19,
+        "wins": 11,
+        "losses": 8,
+        "hit_rate_pct": 57.89
+      }
+    },
+    "q3_end_f75": {
+      "n_2024_2025_train": 570,
+      "n_2026_oos": 150,
+      "causal_kappa_2024_2025": 4.5,
+      "oos_2026_mae_sticky_book": 5.955,
+      "oos_2026_mae_bk36_bayes": 5.9621,
+      "mae_improvement": -0.0071,
+      "arb_signals_ge_1_25pt": {
+        "n": 2,
+        "wins": 1,
+        "losses": 1,
+        "hit_rate_pct": 50.0
+      }
+    }
+  },
+  "bk38_empirical_rz_stall_correlation": {
+    "total_games_audited": 716,
+    "baseline_under_rate_pct": 48.04,
+    "rz_stall_regime_games_q1_le7_and_ht_fg2plus": 211,
+    "rz_stall_regime_under_rate_pct": 60.66,
+    "rz_stall_under_lift_pct": 12.62,
+    "all_games_indep_joint_u_fg2_comp20_pct": 31.62,
+    "all_games_actual_joint_u_fg2_comp20_pct": 30.73,
+    "rz_stall_actual_joint_u_fg2_comp20_pct": 45.5,
+    "rz_stall_vs_baseline_indep_lift_x": 1.44
+  },
+  "player_props_live_validation": {
+    "rec_yds": {
+      "halftime_f50": {
+        "n_2024_2025_train": 3755,
+        "n_2026_oos": 1090,
+        "causal_kappa_2024_2025": 6.0,
+        "oos_2026_mae_sticky_book": 17.624,
+        "oos_2026_mae_bk36_bayes": 17.5674,
+        "mae_improvement": 0.0566,
+        "beats_sticky_book": true,
+        "arb_direction_vs_sticky_line": {
+          "threshold": 6.0,
+          "n": 12,
+          "wins": 3,
+          "losses": 9,
+          "hit_rate_pct": 25.0
+        }
+      },
+      "q3_end_f75": {
+        "n_2024_2025_train": 3755,
+        "n_2026_oos": 1090,
+        "causal_kappa_2024_2025": 2.697,
+        "oos_2026_mae_sticky_book": 12.6668,
+        "oos_2026_mae_bk36_bayes": 12.6133,
+        "mae_improvement": 0.0535,
+        "beats_sticky_book": true,
+        "arb_direction_vs_sticky_line": {
+          "threshold": 6.0,
+          "n": 15,
+          "wins": 3,
+          "losses": 12,
+          "hit_rate_pct": 20.0
+        }
+      }
+    },
+    "receptions": {
+      "halftime_f50": {
+        "n_2024_2025_train": 4751,
+        "n_2026_oos": 1323,
+        "causal_kappa_2024_2025": 5.266,
+        "oos_2026_mae_sticky_book": 1.1589,
+        "oos_2026_mae_bk36_bayes": 1.1552,
+        "mae_improvement": 0.0037,
+        "beats_sticky_book": true,
+        "arb_direction_vs_sticky_line": {
+          "threshold": 0.45,
+          "n": 3,
+          "wins": 1,
+          "losses": 2,
+          "hit_rate_pct": 33.33
+        }
+      },
+      "q3_end_f75": {
+        "n_2024_2025_train": 4751,
+        "n_2026_oos": 1323,
+        "causal_kappa_2024_2025": 3.431,
+        "oos_2026_mae_sticky_book": 0.8781,
+        "oos_2026_mae_bk36_bayes": 0.8735,
+        "mae_improvement": 0.0046,
+        "beats_sticky_book": true,
+        "arb_direction_vs_sticky_line": {
+          "threshold": 0.45,
+          "n": 1,
+          "wins": 1,
+          "losses": 0,
+          "hit_rate_pct": 100.0
+        }
+      }
+    },
+    "rush_yds": {
+      "halftime_f50": {
+        "n_2024_2025_train": 1817,
+        "n_2026_oos": 508,
+        "causal_kappa_2024_2025": 1.351,
+        "oos_2026_mae_sticky_book": 17.557,
+        "oos_2026_mae_bk36_bayes": 17.1769,
+        "mae_improvement": 0.3801,
+        "beats_sticky_book": true,
+        "arb_direction_vs_sticky_line": {
+          "threshold": 6.0,
+          "n": 90,
+          "wins": 48,
+          "losses": 42,
+          "hit_rate_pct": 53.33
+        }
+      },
+      "q3_end_f75": {
+        "n_2024_2025_train": 1817,
+        "n_2026_oos": 508,
+        "causal_kappa_2024_2025": 0.617,
+        "oos_2026_mae_sticky_book": 11.0711,
+        "oos_2026_mae_bk36_bayes": 10.6429,
+        "mae_improvement": 0.4282,
+        "beats_sticky_book": true,
+        "arb_direction_vs_sticky_line": {
+          "threshold": 6.0,
+          "n": 79,
+          "wins": 46,
+          "losses": 33,
+          "hit_rate_pct": 58.23
+        }
+      }
+    },
+    "pass_comp": {
+      "halftime_f50": {
+        "n_2024_2025_train": 936,
+        "n_2026_oos": 288,
+        "causal_kappa_2024_2025": 3.553,
+        "oos_2026_mae_sticky_book": 3.8211,
+        "oos_2026_mae_bk36_bayes": 3.8022,
+        "mae_improvement": 0.0189,
+        "beats_sticky_book": true,
+        "arb_direction_vs_sticky_line": {
+          "threshold": 1.25,
+          "n": 1,
+          "wins": 0,
+          "losses": 1,
+          "hit_rate_pct": 0.0
+        }
+      },
+      "q3_end_f75": {
+        "n_2024_2025_train": 936,
+        "n_2026_oos": 288,
+        "causal_kappa_2024_2025": 2.452,
+        "oos_2026_mae_sticky_book": 3.0248,
+        "oos_2026_mae_bk36_bayes": 2.9983,
+        "mae_improvement": 0.0264,
+        "beats_sticky_book": true,
+        "arb_direction_vs_sticky_line": {
+          "threshold": 1.25,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "hit_rate_pct": 0.0
+        }
+      }
+    }
+  },
+  "mnf_cin_was_forensic_replay": {
+    "game": "2026-11-23 MNF CIN @ WSH (ESPN 401873078)",
+    "combo_1_funnel_and_rb2_hot_hand": {
+      "stake_usd": 19.61,
+      "to_pay_usd": 37.0,
+      "net_profit_if_win_usd": 17.39,
+      "legs": [
+        "Gesicki O 2.5 Rec",
+        "Antonio Williams O 3.5 Rec",
+        "Samaje Perine O 20.5 Rush Yds"
+      ],
+      "bk37_models": {
+        "perine": {
+          "role_type": "rush_rb2",
+          "primary_suppression_idx": 0.8182,
+          "efficiency_advantage_ratio": 2.5,
+          "remaining_volume_multiplier": 1.364,
+          "e_final_static_book": 23.0,
+          "e_final_reallocated": 29.52,
+          "reallocation_lift": 6.52,
+          "catalyst": "LIVE_RB2_HOT_HAND_TAKEOVER"
+        },
+        "gesicki": {
+          "role_type": "pass_secondary",
+          "primary_suppression_idx": 0.6304,
+          "efficiency_advantage_ratio": 2.077,
+          "remaining_volume_multiplier": 1.3354,
+          "e_final_static_book": 3.5,
+          "e_final_reallocated": 4.32,
+          "reallocation_lift": 0.82,
+          "catalyst": "LIVE_WR1_BRACKET_FUNNEL_SPILLOVER"
+        },
+        "antonio_williams": {
+          "role_type": "pass_secondary",
+          "primary_suppression_idx": 0.6923,
+          "efficiency_advantage_ratio": 1.857,
+          "remaining_volume_multiplier": 1.3683,
+          "e_final_static_book": 4.57,
+          "e_final_reallocated": 5.76,
+          "reallocation_lift": 1.18,
+          "catalyst": "LIVE_WR1_BRACKET_FUNNEL_SPILLOVER"
+        }
+      }
+    },
+    "combo_2_rz_stall_clock_burn_stack": {
+      "stake_usd": 13.21,
+      "to_pay_usd": 95.76,
+      "net_profit_if_win_usd": 82.55,
+      "legs": [
+        "Total U 54.5",
+        "Jayden Daniels 17+ Comp",
+        "Chig Okonkwo 30+ Rec Yds",
+        "Drew Stevens 2+ FG"
+      ],
+      "bk38_copula_audit": {
+        "rz_stall_regime_score": 0.925,
+        "p_independent": 0.2984,
+        "p_joint_copula": 0.4011,
+        "correlation_lift_ratio": 1.344,
+        "book_combo_implied_prob": 0.15,
+        "boosted_payout_mult": 7.8,
+        "expected_roi_pct": 212.84,
+        "is_positive_ev_stack": true
+      }
+    },
+    "combo_3_sticky_prior_bracket_unders": {
+      "stake_usd": 9.8,
+      "to_pay_usd": 20.0,
+      "net_profit_if_win_usd": 10.2,
+      "legs": [
+        "Ja'Marr Chase U 92.5 Rec Yds",
+        "Ja'Marr Chase U 7.5 Rec",
+        "Stefon Diggs U 4.5 Rec",
+        "Treylon Burks O 30.5 Rec Yds"
+      ],
+      "bk36_models": {
+        "chase_yds": {
+          "elapsed_frac": 0.55,
+          "obs_val": 17.0,
+          "e_naive_sticky_book": 57.5,
+          "e_bayes_posterior": 45.31,
+          "lambda_post_fullgame": 62.92,
+          "sigma_rem": 23.85,
+          "sticky_lag_delta": -12.19,
+          "p_over_bayes": 0.0239,
+          "p_over_naive": 0.0624,
+          "recommended_side": "UNDER",
+          "p_side_bayes": 0.9761,
+          "sticky_prior_edge": 0.0385,
+          "obs_pace_ratio": 0.343,
+          "regime": "LIVE_BRACKET_OR_PACE_SUPPRESSION"
+        },
+        "chase_rec": {
+          "elapsed_frac": 0.55,
+          "obs_val": 2.0,
+          "e_naive_sticky_book": 5.06,
+          "e_bayes_posterior": 4.41,
+          "lambda_post_fullgame": 5.35,
+          "sigma_rem": 1.68,
+          "sticky_lag_delta": -0.65,
+          "p_over_bayes": 0.0331,
+          "p_over_naive": 0.0648,
+          "recommended_side": "UNDER",
+          "p_side_bayes": 0.9669,
+          "sticky_prior_edge": 0.0317,
+          "obs_pace_ratio": 0.535,
+          "regime": "LIVE_NORMAL_VARIANCE"
+        },
+        "diggs_rec": {
+          "elapsed_frac": 0.55,
+          "obs_val": 1.0,
+          "e_naive_sticky_book": 3.07,
+          "e_bayes_posterior": 2.5,
+          "lambda_post_fullgame": 3.32,
+          "sigma_rem": 1.4,
+          "sticky_lag_delta": -0.57,
+          "p_over_bayes": 0.0766,
+          "p_over_naive": 0.1432,
+          "recommended_side": "UNDER",
+          "p_side_bayes": 0.9234,
+          "sticky_prior_edge": 0.0666,
+          "obs_pace_ratio": 0.395,
+          "regime": "LIVE_BRACKET_OR_PACE_SUPPRESSION"
+        }
+      }
+    },
+    "bk39_bdb2027_physics_example": {
+      "strain_mean_per_sec": 1.8401,
+      "strain_peak_per_sec": 2.6,
+      "rz_stall_pressure_index": 1.814,
+      "drive_plus_sep_delta_yds": -0.192,
+      "drive_plus_open_rate_delta": -0.0552,
+      "drive_plus_comp_pct_delta": -0.102,
+      "motion_man_sep_bonus_yds": 0.2387,
+      "net_receiver_sep_delta_yds": 0.0467,
+      "mto_yac_bonus_yds": 1.1475
+    }
+  }
+}

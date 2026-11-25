@@ -1,0 +1,644 @@
+{
+  "schema": "gse.intelligence_overhaul_ablation.v1",
+  "generated_utc": "2026-11-24T00:34:22.716598+00:00",
+  "enforce_zero_leakage": true,
+  "stage0_season_w1_w11_autopsy": {
+    "official_staked_overall": {
+      "wins": 192,
+      "losses": 184,
+      "pushes": 4,
+      "graded": 376,
+      "win_pct": 51.06,
+      "units_staked": 240.5,
+      "net_units": -3.46,
+      "roi_pct": -1.44
+    },
+    "murphy_brier_decomposition": {
+      "n": 298,
+      "base_rate": 0.5168,
+      "brier": 0.26387,
+      "reliability": 0.01893,
+      "resolution": 0.00609,
+      "uncertainty": 0.24972,
+      "bss_vs_50": -0.05548
+    },
+    "edge_15pct_plus": {
+      "wins": 60,
+      "losses": 79,
+      "pushes": 1,
+      "graded": 139,
+      "win_pct": 43.17,
+      "units_staked": 91.0,
+      "net_units": -17.76,
+      "roi_pct": -19.52,
+      "avg_model_prob": 0.6981,
+      "calibration_gap": -0.2664
+    },
+    "conf_80_84": {
+      "wins": 35,
+      "losses": 50,
+      "pushes": 1,
+      "graded": 85,
+      "win_pct": 41.18,
+      "units_staked": 46.5,
+      "net_units": -10.18,
+      "roi_pct": -21.9,
+      "avg_model_prob": 0.7125,
+      "calibration_gap": -0.3007
+    },
+    "top_3_loss_taxonomy": [
+      {
+        "taxonomy": "OPTIMIZERS_CURSE_EXTREME_DIVERGENCE",
+        "losses": 43,
+        "share_of_losses_pct": 23.37,
+        "net_units_lost": -28.5
+      },
+      {
+        "taxonomy": "UNCONDITIONED_SCORE_STATE_SCRIPT",
+        "losses": 28,
+        "share_of_losses_pct": 15.22,
+        "net_units_lost": -18.5
+      },
+      {
+        "taxonomy": "SKEW_MEDIAN_MEAN_CONFLICT",
+        "losses": 20,
+        "share_of_losses_pct": 10.87,
+        "net_units_lost": -10.0
+      }
+    ]
+  },
+  "stage1_27season_engine": {
+    "total_harness_games": 6967,
+    "seasons": {},
+    "ats_spread": {
+      "oos_seasons": [
+        2023,
+        2024,
+        2025
+      ],
+      "oos_games": 797,
+      "brier_model": 0.24987,
+      "brier_market_fair": 0.25022,
+      "brier_50_baseline": 0.25,
+      "brier_delta_vs_market": -0.00035,
+      "brier_delta_vs_50": -0.00013,
+      "final_hedge_weights": {
+        "market_anchor": 0.4092,
+        "l2_logistic": 0.302,
+        "key_number_residual": 0.2888
+      },
+      "selective_bets_n": 5,
+      "selective_wins": 3,
+      "selective_losses": 2,
+      "selective_win_rate": 0.6,
+      "selective_net_units_minus110": 0.7273,
+      "selective_roi": 0.1455
+    },
+    "game_total": {
+      "oos_seasons": [
+        2023,
+        2024,
+        2025
+      ],
+      "oos_games": 811,
+      "brier_model": 0.25016,
+      "brier_market_fair": 0.25009,
+      "brier_50_baseline": 0.25,
+      "brier_delta_vs_market": 7e-05,
+      "brier_delta_vs_50": 0.00016,
+      "final_hedge_weights": {
+        "market_anchor": 0.3372,
+        "l2_logistic": 0.2993,
+        "key_number_residual": 0.3635
+      },
+      "selective_bets_n": 4,
+      "selective_wins": 1,
+      "selective_losses": 3,
+      "selective_win_rate": 0.25,
+      "selective_net_units_minus110": -2.0909,
+      "selective_roi": -0.5227
+    },
+    "pretrained_2006_2025_ready": true,
+    "n_train_2006_2025": 5199
+  },
+  "stage2_sniper_2026_w4_w11": {
+    "overall_brier_model": 0.24918,
+    "environment_metrics": {
+      "indoor_dome": {
+        "games": 35,
+        "ece": 0.23035,
+        "brier_model": 0.23131,
+        "brier_close_baseline": 0.25
+      },
+      "outdoor": {
+        "games": 76,
+        "ece": 0.02597,
+        "brier_model": 0.2574,
+        "brier_close_baseline": 0.25
+      }
+    },
+    "sniper5_filtered": {
+      "bets_placed": 0,
+      "wins": 0,
+      "losses": 0,
+      "pushes": 0,
+      "win_rate": 0.0,
+      "net_units_at_minus_110": 0,
+      "roi": 0.0,
+      "walkforward_verified_positive": false
+    }
+  },
+  "stage3_jev_score_state_oos": {
+    "max_week_fitted": 10,
+    "snaps_fitted": 18376,
+    "old_spine_mean_abs_cell_error": 0.06784,
+    "new_spine_mean_abs_cell_error": 0.0202,
+    "error_reduction_pct": 70.22,
+    "cells": [
+      {
+        "cell": "H1|early_down_1_2",
+        "actual_pass": 0.5449,
+        "old_pass": 0.6181,
+        "new_pass": 0.52747,
+        "actual_explosive": 0.1461,
+        "old_explosive": 0.0727,
+        "new_explosive": 0.14115,
+        "actual_sack_tfl": 0.0655,
+        "old_sack_tfl": 0.0339,
+        "new_sack_tfl": 0.06782
+      },
+      {
+        "cell": "H2|early_down_1_2",
+        "actual_pass": 0.5176,
+        "old_pass": 0.6239,
+        "new_pass": 0.52324,
+        "actual_explosive": 0.1172,
+        "old_explosive": 0.0929,
+        "new_explosive": 0.15181,
+        "actual_sack_tfl": 0.0684,
+        "old_sack_tfl": 0.0394,
+        "new_sack_tfl": 0.07541
+      },
+      {
+        "cell": "H1|third_down",
+        "actual_pass": 0.8015,
+        "old_pass": 0.6836,
+        "new_pass": 0.75005,
+        "actual_explosive": 0.1838,
+        "old_explosive": 0.0643,
+        "new_explosive": 0.15679,
+        "actual_sack_tfl": 0.1029,
+        "old_sack_tfl": 0.0434,
+        "new_sack_tfl": 0.08196
+      },
+      {
+        "cell": "H2|third_down",
+        "actual_pass": 0.7755,
+        "old_pass": 0.7078,
+        "new_pass": 0.74092,
+        "actual_explosive": 0.1905,
+        "old_explosive": 0.0874,
+        "new_explosive": 0.18403,
+        "actual_sack_tfl": 0.0612,
+        "old_sack_tfl": 0.0526,
+        "new_sack_tfl": 0.09123
+      }
+    ],
+    "score_state_h2_early_down": {
+      "leading_7plus": {
+        "pass_prob": 0.38084,
+        "explosive_prob": 0.13809,
+        "sack_tfl_prob": 0.06731,
+        "turnover_prob": 0.01239,
+        "score_state": "leading_7plus",
+        "down_bucket": "early_down_1_2",
+        "half": "H2"
+      },
+      "neutral_within_6": {
+        "pass_prob": 0.55862,
+        "explosive_prob": 0.15725,
+        "sack_tfl_prob": 0.07828,
+        "turnover_prob": 0.01698,
+        "score_state": "neutral_within_6",
+        "down_bucket": "early_down_1_2",
+        "half": "H2"
+      },
+      "trailing_7plus": {
+        "pass_prob": 0.67495,
+        "explosive_prob": 0.15502,
+        "sack_tfl_prob": 0.0777,
+        "turnover_prob": 0.02059,
+        "score_state": "trailing_7plus",
+        "down_bucket": "early_down_1_2",
+        "half": "H2"
+      }
+    }
+  },
+  "stage4_prop_alpha_w11_oos": {
+    "schema": "gse.prop_alpha_w11_oos_evaluation.v1",
+    "matched_w11_props": 495,
+    "full_board_alpha_overall": {
+      "n": 495,
+      "wins": 245,
+      "losses": 250,
+      "win_pct": 49.49,
+      "net_units_minus110": -18.12,
+      "roi_pct": -3.66
+    },
+    "selective_approved_all": {
+      "n": 86,
+      "wins": 50,
+      "losses": 36,
+      "win_pct": 58.14,
+      "net_units_minus110": 3.01,
+      "roi_pct": 3.5
+    },
+    "selective_top24_uncorrelated_card": {
+      "n": 24,
+      "wins": 12,
+      "losses": 12,
+      "win_pct": 50.0,
+      "net_units_minus110": -1.99,
+      "roi_pct": -8.29
+    },
+    "confidence_monotonicity_bins": {
+      "<45%": {
+        "n": 74,
+        "wins": 27,
+        "losses": 47,
+        "win_pct": 36.49,
+        "net_units_minus110": -4.39,
+        "roi_pct": -5.93
+      },
+      "45_52%": {
+        "n": 193,
+        "wins": 88,
+        "losses": 105,
+        "win_pct": 45.6,
+        "net_units_minus110": -18.23,
+        "roi_pct": -9.45
+      },
+      "52_58%": {
+        "n": 171,
+        "wins": 92,
+        "losses": 79,
+        "win_pct": 53.8,
+        "net_units_minus110": 0.55,
+        "roi_pct": 0.32
+      },
+      "58%+": {
+        "n": 57,
+        "wins": 38,
+        "losses": 19,
+        "win_pct": 66.67,
+        "net_units_minus110": 3.95,
+        "roi_pct": 6.94
+      }
+    },
+    "by_market": {
+      "rec_yds": {
+        "n_matched": 121,
+        "mae_c17_baseline": 19.468,
+        "mae_ml_raw": 19.952,
+        "mae_market_anchored": 18.482,
+        "c17_full_board_wl": "65-56",
+        "c17_full_board_pct": 53.72,
+        "alpha_full_board_wl": "61-60",
+        "alpha_full_board_pct": 50.41
+      },
+      "receptions": {
+        "n_matched": 120,
+        "mae_c17_baseline": 1.558,
+        "mae_ml_raw": 1.6,
+        "mae_market_anchored": 1.51,
+        "c17_full_board_wl": "55-65",
+        "c17_full_board_pct": 45.83,
+        "alpha_full_board_wl": "60-60",
+        "alpha_full_board_pct": 50.0
+      },
+      "rush_yds": {
+        "n_matched": 61,
+        "mae_c17_baseline": 18.367,
+        "mae_ml_raw": 20.355,
+        "mae_market_anchored": 18.421,
+        "c17_full_board_wl": "30-31",
+        "c17_full_board_pct": 49.18,
+        "alpha_full_board_wl": "36-25",
+        "alpha_full_board_pct": 59.02
+      },
+      "rush_att": {
+        "n_matched": 33,
+        "mae_c17_baseline": 3.58,
+        "mae_ml_raw": 3.896,
+        "mae_market_anchored": 3.473,
+        "c17_full_board_wl": "17-16",
+        "c17_full_board_pct": 51.52,
+        "alpha_full_board_wl": "13-20",
+        "alpha_full_board_pct": 39.39
+      },
+      "pass_yds": {
+        "n_matched": 21,
+        "mae_c17_baseline": 53.104,
+        "mae_ml_raw": 39.151,
+        "mae_market_anchored": 41.736,
+        "c17_full_board_wl": "6-15",
+        "c17_full_board_pct": 28.57,
+        "alpha_full_board_wl": "7-14",
+        "alpha_full_board_pct": 33.33
+      },
+      "pass_att": {
+        "n_matched": 21,
+        "mae_c17_baseline": 7.856,
+        "mae_ml_raw": 6.833,
+        "mae_market_anchored": 6.833,
+        "c17_full_board_wl": "7-14",
+        "c17_full_board_pct": 33.33,
+        "alpha_full_board_wl": "13-8",
+        "alpha_full_board_pct": 61.9
+      },
+      "pass_comp": {
+        "n_matched": 21,
+        "mae_c17_baseline": 4.784,
+        "mae_ml_raw": 3.607,
+        "mae_market_anchored": 3.695,
+        "c17_full_board_wl": "11-10",
+        "c17_full_board_pct": 52.38,
+        "alpha_full_board_wl": "9-12",
+        "alpha_full_board_pct": 42.86
+      },
+      "pass_tds": {
+        "n_matched": 21,
+        "mae_c17_baseline": 0.817,
+        "mae_ml_raw": 0.793,
+        "mae_market_anchored": 0.824,
+        "c17_full_board_wl": "9-12",
+        "c17_full_board_pct": 42.86,
+        "alpha_full_board_wl": "9-12",
+        "alpha_full_board_pct": 42.86
+      },
+      "ints": {
+        "n_matched": 21,
+        "mae_c17_baseline": 0.573,
+        "mae_ml_raw": 0.585,
+        "mae_market_anchored": 0.593,
+        "c17_full_board_wl": "12-9",
+        "c17_full_board_pct": 57.14,
+        "alpha_full_board_wl": "11-10",
+        "alpha_full_board_pct": 52.38
+      },
+      "anytime_td": {
+        "n_matched": 55,
+        "mae_c17_baseline": 0.499,
+        "mae_ml_raw": 0.552,
+        "mae_market_anchored": 0.551,
+        "c17_full_board_wl": "25-30",
+        "c17_full_board_pct": 45.45,
+        "alpha_full_board_wl": "26-29",
+        "alpha_full_board_pct": 47.27
+      }
+    },
+    "brier_alpha_full_board": 0.24179,
+    "top_card_sample": [
+      {
+        "player": "Braelon Allen",
+        "team": "NYJ",
+        "opp": "LAC",
+        "market": "rush_att",
+        "line": 8.5,
+        "actual": 16.0,
+        "mu_ml": 15.549,
+        "mu_anchored": 9.69,
+        "mu_c17": 12.12,
+        "side": "OVER",
+        "p_side": 0.5493,
+        "p_low_90": 0.5266,
+        "fair_side": 0.5021,
+        "edge": 0.0472,
+        "healthy_gp": 10,
+        "selective_approved": true,
+        "outcome": "WON",
+        "lcb_ev": 0.003631637076432215
+      },
+      {
+        "player": "Chuba Hubbard",
+        "team": "CAR",
+        "opp": "BAL",
+        "market": "rush_att",
+        "line": 18.5,
+        "actual": 27.0,
+        "mu_ml": 18.976,
+        "mu_anchored": 18.7,
+        "mu_c17": 23.52,
+        "side": "OVER",
+        "p_side": 0.5511,
+        "p_low_90": 0.5272,
+        "fair_side": 0.5042,
+        "edge": 0.0469,
+        "healthy_gp": 9,
+        "selective_approved": true,
+        "outcome": "WON",
+        "lcb_ev": 0.0005902571509370791
+      },
+      {
+        "player": "Keaton Mitchell",
+        "team": "LAC",
+        "opp": "NYJ",
+        "market": "rush_yds",
+        "line": 11.5,
+        "actual": 0.0,
+        "mu_ml": 25.459,
+        "mu_anchored": 13.064,
+        "mu_c17": 16.25,
+        "side": "OVER",
+        "p_side": 0.5438,
+        "p_low_90": 0.52,
+        "fair_side": 0.4979,
+        "edge": 0.0459,
+        "healthy_gp": 9,
+        "selective_approved": true,
+        "outcome": "LOST",
+        "lcb_ev": -0.0005871550464101594
+      },
+      {
+        "player": "Josh Allen",
+        "team": "BUF",
+        "opp": "MIA",
+        "market": "rush_att",
+        "line": 5.5,
+        "actual": 0.0,
+        "mu_ml": 7.629,
+        "mu_anchored": 6.27,
+        "mu_c17": 6.66,
+        "side": "OVER",
+        "p_side": 0.5699,
+        "p_low_90": 0.546,
+        "fair_side": 0.5242,
+        "edge": 0.0457,
+        "healthy_gp": 9,
+        "selective_approved": true,
+        "outcome": "LOST",
+        "lcb_ev": -0.003265856013903057
+      },
+      {
+        "player": "James Cook",
+        "team": "BUF",
+        "opp": "MIA",
+        "market": "rush_att",
+        "line": 18.5,
+        "actual": 22.0,
+        "mu_ml": 19.75,
+        "mu_anchored": 19.025,
+        "mu_c17": 22.25,
+        "side": "OVER",
+        "p_side": 0.584,
+        "p_low_90": 0.5602,
+        "fair_side": 0.5384,
+        "edge": 0.0456,
+        "healthy_gp": 9,
+        "selective_approved": true,
+        "outcome": "WON",
+        "lcb_ev": -0.004315462436991879
+      },
+      {
+        "player": "Christian McCaffrey",
+        "team": "SF",
+        "opp": "MIN",
+        "market": "rush_att",
+        "line": 12.5,
+        "actual": 12.0,
+        "mu_ml": 13.892,
+        "mu_anchored": 13.085,
+        "mu_c17": 15.16,
+        "side": "OVER",
+        "p_side": 0.5818,
+        "p_low_90": 0.558,
+        "fair_side": 0.5364,
+        "edge": 0.0454,
+        "healthy_gp": 9,
+        "selective_approved": true,
+        "outcome": "LOST",
+        "lcb_ev": -0.0045277929417808505
+      },
+      {
+        "player": "Bucky Irving",
+        "team": "TB",
+        "opp": "DET",
+        "market": "rush_yds",
+        "line": 65.5,
+        "actual": 68.0,
+        "mu_ml": 76.165,
+        "mu_anchored": 69.766,
+        "mu_c17": 76.11,
+        "side": "UNDER",
+        "p_side": 0.5594,
+        "p_low_90": 0.5355,
+        "fair_side": 0.5148,
+        "edge": 0.0446,
+        "healthy_gp": 9,
+        "selective_approved": true,
+        "outcome": "LOST",
+        "lcb_ev": -0.004583932813598035
+      },
+      {
+        "player": "Kimani Vidal",
+        "team": "LAC",
+        "opp": "NYJ",
+        "market": "rush_yds",
+        "line": 13.5,
+        "actual": 36.0,
+        "mu_ml": 30.11,
+        "mu_anchored": 15.318,
+        "mu_c17": 24.08,
+        "side": "OVER",
+        "p_side": 0.5471,
+        "p_low_90": 0.52,
+        "fair_side": 0.5,
+        "edge": 0.0471,
+        "healthy_gp": 7,
+        "selective_approved": true,
+        "outcome": "WON",
+        "lcb_ev": -0.004784688995215225
+      },
+      {
+        "player": "Javonte Williams",
+        "team": "DAL",
+        "opp": "TEN",
+        "market": "rush_att",
+        "line": 18.5,
+        "actual": 18.0,
+        "mu_ml": 17.707,
+        "mu_anchored": 18.167,
+        "mu_c17": 19.54,
+        "side": "OVER",
+        "p_side": 0.5967,
+        "p_low_90": 0.5741,
+        "fair_side": 0.5536,
+        "edge": 0.0431,
+        "healthy_gp": 10,
+        "selective_approved": true,
+        "outcome": "LOST",
+        "lcb_ev": -0.007626462372431142
+      },
+      {
+        "player": "Braelon Allen",
+        "team": "NYJ",
+        "opp": "LAC",
+        "market": "rec_yds",
+        "line": 6.5,
+        "actual": 9.0,
+        "mu_ml": 23.026,
+        "mu_anchored": 6.882,
+        "mu_c17": 11.94,
+        "side": "OVER",
+        "p_side": 0.5432,
+        "p_low_90": 0.5206,
+        "fair_side": 0.5021,
+        "edge": 0.0411,
+        "healthy_gp": 10,
+        "selective_approved": true,
+        "outcome": "WON",
+        "lcb_ev": -0.007803588564393227
+      },
+      {
+        "player": "Emmett Johnson",
+        "team": "KC",
+        "opp": "ARI",
+        "market": "rush_att",
+        "line": 19.5,
+        "actual": 23.0,
+        "mu_ml": 10.119,
+        "mu_anchored": 16.77,
+        "mu_c17": 27.25,
+        "side": "OVER",
+        "p_side": 0.5758,
+        "p_low_90": 0.5488,
+        "fair_side": 0.5293,
+        "edge": 0.0465,
+        "healthy_gp": 7,
+        "selective_approved": true,
+        "outcome": "WON",
+        "lcb_ev": -0.007807549376851464
+      },
+      {
+        "player": "Tyler Allgeier",
+        "team": "ARI",
+        "opp": "KC",
+        "market": "rec_yds",
+        "line": 7.5,
+        "actual": 0.0,
+        "mu_ml": 22.083,
+        "mu_anchored": 8.076,
+        "mu_c17": 18.07,
+        "side": "OVER",
+        "p_side": 0.5426,
+        "p_low_90": 0.52,
+        "fair_side": 0.5021,
+        "edge": 0.0405,
+        "healthy_gp": 10,
+        "selective_approved": true,
+        "outcome": "LOST",
+        "lcb_ev": -0.008947111128475571
+      }
+    ]
+  }
+}

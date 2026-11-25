@@ -1,0 +1,330 @@
+{
+  "generation": "V27",
+  "phase": 63,
+  "kernels": [
+    "BK-159",
+    "BK-160",
+    "BK-161",
+    "BK-162",
+    "BK-163",
+    "BK-164"
+  ],
+  "n_oos_games": 2913,
+  "oos_brier_v27": 0.21758,
+  "oos_win_acc_v27": 0.651562,
+  "total_mae_v27": 10.7284,
+  "probast_cal_slope": 0.9782,
+  "ece_10bin": 0.0265,
+  "boole_frechet_pass_rate": 1.0,
+  "spci_80pct_conformal_margin": {
+    "n_oos_evaluated": 2663,
+    "target_coverage": 0.8,
+    "oos_realized_coverage": 0.800601,
+    "mean_interval_width": 33.8419
+  },
+  "murphy_and_sample_cert": {
+    "murphy_reliability": 0.000454,
+    "murphy_resolution": 0.030548,
+    "murphy_uncertainty": 0.247674,
+    "breakeven_minus110": 0.52381,
+    "n_required_95pct_one_sided_at_minus110": 38,
+    "n_required_95pct_two_sided_at_minus110": 54,
+    "n_settled": 2913,
+    "sample_certified_95pct": true
+  },
+  "kicker_engine_summary": {
+    "n_kicker_weeks": 4922,
+    "track1_zero_market_verified": true,
+    "oos_fg_made_mae_naive_league": 0.443174,
+    "oos_fg_made_mae_hierarchical": 0.392952,
+    "dome_vs_windy_outdoor_make_lift": 0.018859
+  },
+  "week12_2026_kicker_top12": [
+    {
+      "team": "DAL",
+      "kicker_name": "B.Aubrey",
+      "week12_matchup": "PHI",
+      "is_dome": false,
+      "is_altitude": false,
+      "eb_fgoe_per_att": 0.113,
+      "track1_team_pts": 27.65,
+      "proj_pat_track1": 2.835,
+      "proj_fg_made_track1": 2.601,
+      "proj_kicker_fantasy_pts_track1": 11.548,
+      "rank": 1
+    },
+    {
+      "team": "JAX",
+      "kicker_name": "C.Little",
+      "week12_matchup": "TEN",
+      "is_dome": false,
+      "is_altitude": false,
+      "eb_fgoe_per_att": 0.1092,
+      "track1_team_pts": 30.27,
+      "proj_pat_track1": 3.298,
+      "proj_fg_made_track1": 2.393,
+      "proj_kicker_fantasy_pts_track1": 11.316,
+      "rank": 2
+    },
+    {
+      "team": "MIN",
+      "kicker_name": "W.Reichard",
+      "week12_matchup": "ATL",
+      "is_dome": true,
+      "is_altitude": false,
+      "eb_fgoe_per_att": 0.1126,
+      "track1_team_pts": 23.82,
+      "proj_pat_track1": 2.386,
+      "proj_fg_made_track1": 2.371,
+      "proj_kicker_fantasy_pts_track1": 10.33,
+      "rank": 3
+    },
+    {
+      "team": "TB",
+      "kicker_name": "C.McLaughlin",
+      "week12_matchup": "CAR",
+      "is_dome": false,
+      "is_altitude": false,
+      "eb_fgoe_per_att": 0.0773,
+      "track1_team_pts": 24.67,
+      "proj_pat_track1": 2.551,
+      "proj_fg_made_track1": 2.27,
+      "proj_kicker_fantasy_pts_track1": 10.157,
+      "rank": 4
+    },
+    {
+      "team": "HOU",
+      "kicker_name": "K.Fairbairn",
+      "week12_matchup": "BAL",
+      "is_dome": false,
+      "is_altitude": false,
+      "eb_fgoe_per_att": 0.0825,
+      "track1_team_pts": 27.72,
+      "proj_pat_track1": 3.064,
+      "proj_fg_made_track1": 2.091,
+      "proj_kicker_fantasy_pts_track1": 10.068,
+      "rank": 5
+    },
+    {
+      "team": "CLE",
+      "kicker_name": "A.Szmyt",
+      "week12_matchup": "LV",
+      "is_dome": false,
+      "is_altitude": false,
+      "eb_fgoe_per_att": 0.0546,
+      "track1_team_pts": 26.74,
+      "proj_pat_track1": 2.923,
+      "proj_fg_made_track1": 2.091,
+      "proj_kicker_fantasy_pts_track1": 9.93,
+      "rank": 6
+    },
+    {
+      "team": "LAC",
+      "kicker_name": "C.Dicker",
+      "week12_matchup": "NE",
+      "is_dome": true,
+      "is_altitude": false,
+      "eb_fgoe_per_att": 0.1024,
+      "track1_team_pts": 23.34,
+      "proj_pat_track1": 2.394,
+      "proj_fg_made_track1": 2.196,
+      "proj_kicker_fantasy_pts_track1": 9.749,
+      "rank": 7
+    },
+    {
+      "team": "IND",
+      "kicker_name": "S.Shrader",
+      "week12_matchup": "NYG",
+      "is_dome": false,
+      "is_altitude": false,
+      "eb_fgoe_per_att": 0.101,
+      "track1_team_pts": 21.34,
+      "proj_pat_track1": 2.091,
+      "proj_fg_made_track1": 2.236,
+      "proj_kicker_fantasy_pts_track1": 9.581,
+      "rank": 8
+    },
+    {
+      "team": "PIT",
+      "kicker_name": "C.Boswell",
+      "week12_matchup": "DEN",
+      "is_dome": false,
+      "is_altitude": false,
+      "eb_fgoe_per_att": 0.0723,
+      "track1_team_pts": 22.72,
+      "proj_pat_track1": 2.325,
+      "proj_fg_made_track1": 2.151,
+      "proj_kicker_fantasy_pts_track1": 9.53,
+      "rank": 9
+    },
+    {
+      "team": "CIN",
+      "kicker_name": "E.McPherson",
+      "week12_matchup": "NO",
+      "is_dome": false,
+      "is_altitude": false,
+      "eb_fgoe_per_att": 0.0738,
+      "track1_team_pts": 26.89,
+      "proj_pat_track1": 3.017,
+      "proj_fg_made_track1": 1.923,
+      "proj_kicker_fantasy_pts_track1": 9.458,
+      "rank": 10
+    },
+    {
+      "team": "NYG",
+      "kicker_name": "D.Zvada",
+      "week12_matchup": "@IND",
+      "is_dome": false,
+      "is_altitude": false,
+      "eb_fgoe_per_att": 0.0063,
+      "track1_team_pts": 22.59,
+      "proj_pat_track1": 2.329,
+      "proj_fg_made_track1": 2.096,
+      "proj_kicker_fantasy_pts_track1": 9.352,
+      "rank": 11
+    },
+    {
+      "team": "BUF",
+      "kicker_name": "T.Bass",
+      "week12_matchup": "KC",
+      "is_dome": false,
+      "is_altitude": false,
+      "eb_fgoe_per_att": 0.0397,
+      "track1_team_pts": 23.8,
+      "proj_pat_track1": 2.535,
+      "proj_fg_made_track1": 2.019,
+      "proj_kicker_fantasy_pts_track1": 9.299,
+      "rank": 12
+    }
+  ],
+  "week12_2026_v27": [
+    {
+      "game_id": "2026_12_ATL_MIN",
+      "away_team": "ATL",
+      "home_team": "MIN",
+      "p_home_v27": 0.663567,
+      "margin_v27": 6.028,
+      "total_v27": 45.54
+    },
+    {
+      "game_id": "2026_12_BAL_HOU",
+      "away_team": "BAL",
+      "home_team": "HOU",
+      "p_home_v27": 0.711882,
+      "margin_v27": 7.606,
+      "total_v27": 44.38
+    },
+    {
+      "game_id": "2026_12_CAR_TB",
+      "away_team": "CAR",
+      "home_team": "TB",
+      "p_home_v27": 0.565808,
+      "margin_v27": 2.825,
+      "total_v27": 44.39
+    },
+    {
+      "game_id": "2026_12_CHI_DET",
+      "away_team": "CHI",
+      "home_team": "DET",
+      "p_home_v27": 0.50659,
+      "margin_v27": 1.998,
+      "total_v27": 45.56
+    },
+    {
+      "game_id": "2026_12_DEN_PIT",
+      "away_team": "DEN",
+      "home_team": "PIT",
+      "p_home_v27": 0.511821,
+      "margin_v27": 1.165,
+      "total_v27": 44.39
+    },
+    {
+      "game_id": "2026_12_GB_LA",
+      "away_team": "GB",
+      "home_team": "LAR",
+      "p_home_v27": 0.632408,
+      "margin_v27": 5.327,
+      "total_v27": 45.57
+    },
+    {
+      "game_id": "2026_12_KC_BUF",
+      "away_team": "KC",
+      "home_team": "BUF",
+      "p_home_v27": 0.547517,
+      "margin_v27": 2.443,
+      "total_v27": 44.4
+    },
+    {
+      "game_id": "2026_12_LV_CLE",
+      "away_team": "LV",
+      "home_team": "CLE",
+      "p_home_v27": 0.657747,
+      "margin_v27": 6.455,
+      "total_v27": 44.4
+    },
+    {
+      "game_id": "2026_12_NE_LAC",
+      "away_team": "NE",
+      "home_team": "LAC",
+      "p_home_v27": 0.428817,
+      "margin_v27": -1.812,
+      "total_v27": 45.53
+    },
+    {
+      "game_id": "2026_12_NO_CIN",
+      "away_team": "NO",
+      "home_team": "CIN",
+      "p_home_v27": 0.669228,
+      "margin_v27": 7.011,
+      "total_v27": 44.37
+    },
+    {
+      "game_id": "2026_12_NYG_IND",
+      "away_team": "NYG",
+      "home_team": "IND",
+      "p_home_v27": 0.423587,
+      "margin_v27": -1.563,
+      "total_v27": 44.39
+    },
+    {
+      "game_id": "2026_12_NYJ_MIA",
+      "away_team": "NYJ",
+      "home_team": "MIA",
+      "p_home_v27": 0.538708,
+      "margin_v27": 1.691,
+      "total_v27": 44.41
+    },
+    {
+      "game_id": "2026_12_PHI_DAL",
+      "away_team": "PHI",
+      "home_team": "DAL",
+      "p_home_v27": 0.631578,
+      "margin_v27": 5.402,
+      "total_v27": 44.39
+    },
+    {
+      "game_id": "2026_12_SEA_SF",
+      "away_team": "SEA",
+      "home_team": "SF",
+      "p_home_v27": 0.523962,
+      "margin_v27": 1.791,
+      "total_v27": 44.4
+    },
+    {
+      "game_id": "2026_12_TEN_JAX",
+      "away_team": "TEN",
+      "home_team": "JAX",
+      "p_home_v27": 0.722642,
+      "margin_v27": 9.534,
+      "total_v27": 44.25
+    },
+    {
+      "game_id": "2026_12_WAS_ARI",
+      "away_team": "WAS",
+      "home_team": "ARI",
+      "p_home_v27": 0.404295,
+      "margin_v27": -1.958,
+      "total_v27": 44.39
+    }
+  ]
+}

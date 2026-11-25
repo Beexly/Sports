@@ -1,0 +1,202 @@
+{
+  "schema": "PHASE45_ALL_LEVERAGE_V16_UNIFIED_NFL_TRAINING_V1",
+  "generated_at": "2026-11-24T07:57:13Z",
+  "elapsed_sec": 215.22,
+  "doctrine": "ZERO_BOOK_COPYING_ALL_LEVERAGE_88_KERNELS_STRICTLY_CAUSAL",
+  "extra_datasets_wired": {
+    "officials_through_2026_w10_games": 3041,
+    "hf_4th_downs_team_seasons": 352,
+    "hf_bdb2025_presnap_teams": 32,
+    "firstandthirty_fanduel_real_props": 6046
+  },
+  "prop_v16_all_leverage_super_learner": {
+    "rec_yds": {
+      "n_train": 34790,
+      "n_2025_cal": 4287,
+      "n_2026_oos": 2238,
+      "n_features": 150,
+      "mae_l8_baseline": 19.847,
+      "mae_v16_super_learner": 18.591,
+      "mae_improvement_vs_l8_pct": 6.33,
+      "super_learner_weights": {
+        "lgb_l1": 0.3677,
+        "xgb_l1": 0.0,
+        "cat_mae": 0.5393,
+        "huber_linear": 0.0929,
+        "quantile_q50": 0.0
+      },
+      "all_board_hit_pct": 62.1,
+      "elite_kl_sniper_n": 1347,
+      "elite_kl_sniper_hit_pct": 66.59,
+      "ultra_kl_sniper_n": 812,
+      "ultra_kl_sniper_hit_pct": 71.55
+    },
+    "rush_yds": {
+      "n_train": 14966,
+      "n_2025_cal": 1813,
+      "n_2026_oos": 948,
+      "n_features": 150,
+      "mae_l8_baseline": 20.374,
+      "mae_v16_super_learner": 18.437,
+      "mae_improvement_vs_l8_pct": 9.51,
+      "super_learner_weights": {
+        "lgb_l1": 0.1441,
+        "xgb_l1": 0.0,
+        "cat_mae": 0.6488,
+        "huber_linear": 0.2071,
+        "quantile_q50": 0.0
+      },
+      "all_board_hit_pct": 64.1,
+      "elite_kl_sniper_n": 551,
+      "elite_kl_sniper_hit_pct": 68.6,
+      "ultra_kl_sniper_n": 372,
+      "ultra_kl_sniper_hit_pct": 72.85
+    },
+    "receptions": {
+      "n_train": 33804,
+      "n_2025_cal": 4055,
+      "n_2026_oos": 2077,
+      "n_features": 150,
+      "mae_l8_baseline": 1.49,
+      "mae_v16_super_learner": 1.424,
+      "mae_improvement_vs_l8_pct": 4.41,
+      "super_learner_weights": {
+        "lgb_l1": 0.2256,
+        "xgb_l1": 0.0,
+        "cat_mae": 0.0,
+        "huber_linear": 0.661,
+        "quantile_q50": 0.1134
+      },
+      "all_board_hit_pct": 58.63,
+      "elite_kl_sniper_n": 878,
+      "elite_kl_sniper_hit_pct": 65.15,
+      "ultra_kl_sniper_n": 448,
+      "ultra_kl_sniper_hit_pct": 72.32
+    },
+    "pass_yds": {
+      "n_train": 4836,
+      "n_2025_cal": 591,
+      "n_2026_oos": 324,
+      "n_features": 81,
+      "mae_l8_baseline": 69.146,
+      "mae_v16_super_learner": 63.0,
+      "mae_improvement_vs_l8_pct": 8.89,
+      "super_learner_weights": {
+        "lgb_l1": 0.3963,
+        "xgb_l1": 0.3153,
+        "cat_mae": 0.0,
+        "huber_linear": 0.0,
+        "quantile_q50": 0.2884
+      },
+      "all_board_hit_pct": 61.11,
+      "elite_kl_sniper_n": 182,
+      "elite_kl_sniper_hit_pct": 64.84,
+      "ultra_kl_sniper_n": 130,
+      "ultra_kl_sniper_hit_pct": 66.15
+    },
+    "pass_tds": {
+      "n_train": 4733,
+      "n_2025_cal": 579,
+      "n_2026_oos": 322,
+      "n_features": 80,
+      "mae_l8_baseline": 0.916,
+      "mae_v16_super_learner": 0.897,
+      "mae_improvement_vs_l8_pct": 2.06,
+      "super_learner_weights": {
+        "lgb_l1": 1.0,
+        "xgb_l1": 0.0,
+        "cat_mae": 0.0,
+        "huber_linear": 0.0,
+        "quantile_q50": 0.0
+      },
+      "all_board_hit_pct": 61.22,
+      "elite_kl_sniper_n": 130,
+      "elite_kl_sniper_hit_pct": 64.62,
+      "ultra_kl_sniper_n": 60,
+      "ultra_kl_sniper_hit_pct": 70.0
+    }
+  },
+  "real_fanduel_6224_oos_backtest": {
+    "valid": true,
+    "total_real_fanduel_rows": 6046,
+    "oos_test_rows": 2390,
+    "kl_gated_sniper_plays": 1338,
+    "kl_gated_wins": 684,
+    "kl_gated_hit_pct": 51.12,
+    "kl_gated_real_odds_roi_pct": -2.61
+  },
+  "game_v16_all_leverage_walkforward_2020_2026": {
+    "ML_PURE_FUNDAMENTAL": {
+      "n_oos_games": 1759,
+      "all_games_hit_pct": 62.71,
+      "brier_score": 0.2282,
+      "sniper_60_n": 1003,
+      "sniper_60_hit_pct": 68.39,
+      "ultra_68_n": 697,
+      "ultra_68_hit_pct": 70.73
+    },
+    "ATS_HOME_COVER": {
+      "n_oos_games": 1726,
+      "all_games_hit_pct": 50.64,
+      "brier_score": 0.2547,
+      "sniper_60_n": 162,
+      "sniper_60_hit_pct": 48.77,
+      "ultra_68_n": 66,
+      "ultra_68_hit_pct": 53.03
+    },
+    "TOTAL_OVER": {
+      "n_oos_games": 1749,
+      "all_games_hit_pct": 51.23,
+      "brier_score": 0.2541,
+      "sniper_60_n": 135,
+      "sniper_60_hit_pct": 51.11,
+      "ultra_68_n": 23,
+      "ultra_68_hit_pct": 52.17
+    }
+  },
+  "dfs_v16_all_leverage_qre_vr_mc": {
+    "valid": true,
+    "slate_players_scored": 161,
+    "bk74_single_lineup_p_ge_200": 0.10294,
+    "bk74_variance_reduction_factor": 18.23,
+    "bk74_20max_portfolio_p_ge_200": 0.7284,
+    "bk87_top_contrarian_leverage_plays": [
+      {
+        "name": "Jahmyr Gibbs",
+        "pos": "RB",
+        "salary": 10000,
+        "qre_own_pct": 0.8,
+        "gpp_leverage": 3.177
+      },
+      {
+        "name": "Jaxon Smith-Njigba",
+        "pos": "WR",
+        "salary": 9300,
+        "qre_own_pct": 0.97,
+        "gpp_leverage": 3.05
+      },
+      {
+        "name": "Kenneth Walker III",
+        "pos": "RB",
+        "salary": 9000,
+        "qre_own_pct": 0.65,
+        "gpp_leverage": 2.294
+      },
+      {
+        "name": "Puka Nacua",
+        "pos": "WR",
+        "salary": 8800,
+        "qre_own_pct": 0.65,
+        "gpp_leverage": 2.197
+      },
+      {
+        "name": "CeeDee Lamb",
+        "pos": "WR",
+        "salary": 8300,
+        "qre_own_pct": 0.62,
+        "gpp_leverage": 1.867
+      }
+    ]
+  },
+  "game_v16_elapsed_sec": 162.97
+}

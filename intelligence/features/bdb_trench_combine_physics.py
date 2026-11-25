@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Iterable, Optional
 
 import numpy as np
 import pandas as pd
@@ -211,23 +211,48 @@ def compute_play_10hz_kinematics(
     x: Iterable[float],
     y: Iterable[float],
     s: Iterable[float],
-    a_long: Iterable[float],
-    a_lat: Iterable[float],
-    o_rad: Iterable[float],
-    dir_rad: Iterable[float],
+    a_long: Iterable[float] | None = None,
+    a_lat: Iterable[float] | None = None,
+    o_rad: Iterable[float] | None = None,
+    dir_rad: Iterable[float] | None = None,
     snap_idx: int = 0,
     dt_s: float = 0.1,
+    *,
+    o_deg: Iterable[float] | None = None,
+    dir_deg: Iterable[float] | None = None,
+    play_direction: str = "right",
+    qb_xy: Iterable[tuple[float, float]] | None = None,
 ) -> dict[str, float]:
-    """Compute Drive+ 10 Hz per-play kinematics (`ahanjain97-prog/bdb2027-drive-plus/code/04_physics.py`)."""
+    """Compute Drive+ 10 Hz per-play kinematics pre-cleaned via `guga31bb/ngscleanR` LTR rotation & `o_to_qb`."""
     xa = np.asarray(list(x), dtype=np.float64)
     ya = np.asarray(list(y), dtype=np.float64)
     sa = np.asarray(list(s), dtype=np.float64)
-    ala = np.asarray(list(a_long), dtype=np.float64)
-    alata = np.asarray(list(a_lat), dtype=np.float64)
-    oa = np.asarray(list(o_rad), dtype=np.float64)
-    da = np.asarray(list(dir_rad), dtype=np.float64)
-    idx0 = max(0, min(len(xa) - 1, int(snap_idx)))
+    to_left = str(play_direction).lower() == "left"
+    if to_left:
+        xa = 120.0 - xa
+        ya = (160.0 / 3.0) - ya
+
+    if o_deg is not None:
+        od = (np.asarray(list(o_deg), dtype=np.float64) + (180.0 if to_left else 0.0)) % 360.0
+        oa = np.deg2rad(od)
+    else:
+        oa = np.asarray(list(o_rad), dtype=np.float64) if o_rad is not None else np.zeros_like(xa)
+        if to_left and o_rad is not None:
+            oa = (oa + math.pi) % (2.0 * math.pi)
+        od = np.rad2deg(oa) % 360.0
+
+    if dir_deg is not None:
+        dd = (np.asarray(list(dir_deg), dtype=np.float64) + (180.0 if to_left else 0.0)) % 360.0
+        da = np.deg2rad(dd)
+    else:
+        da = np.asarray(list(dir_rad), dtype=np.float64) if dir_rad is not None else np.zeros_like(xa)
+        if to_left and dir_rad is not None:
+            da = (da + math.pi) % (2.0 * math.pi)
+
     dt = max(1e-3, float(dt_s))
+    ala = np.asarray(list(a_long), dtype=np.float64) if a_long is not None else np.gradient(sa, dt)
+    alata = np.asarray(list(a_lat), dtype=np.float64) if a_lat is not None else np.zeros_like(sa)
+    idx0 = max(0, min(len(xa) - 1, int(snap_idx)))
     n_1s = max(1, int(round(1.0 / dt)))
     n_2s = max(1, int(round(2.0 / dt)))
     n_3s = max(1, int(round(3.0 / dt)))
@@ -247,10 +272,18 @@ def compute_play_10hz_kinematics(
     sod = np.sin(oa[idx0:] - da[idx0:])
     moving = post_s > 1.0
     denom = float(max(1, int(np.sum(moving))))
-    backpedal = float(np.sum(moving & (cod < -0.5)) / denom)
+    bp_mask = moving & (cod < -0.5)
+    if qb_xy is not None:
+        q_arr = np.asarray(list(qb_xy), dtype=np.float64)
+        if to_left:
+            q_arr = np.column_stack([120.0 - q_arr[:, 0], (160.0 / 3.0) - q_arr[:, 1]])
+        tmp = ((360.0 - np.rad2deg(np.arctan2(q_arr[idx0:, 1] - ya[idx0:], q_arr[idx0:, 0] - xa[idx0:]))) + 90.0) % 360.0
+        diff_q = np.abs(od[idx0:] - tmp)
+        o_to_qb = np.minimum(360.0 - diff_q, diff_q)
+        bp_mask = bp_mask & (o_to_qb <= 65.0)
+    backpedal = float(np.sum(bp_mask) / denom)
     sideways = float(np.sum(moving & (np.abs(sod) > 0.7)) / denom)
 
-    _ = (xa, ya)
     return {
         "s_max": round(s_max, 4),
         "s_mean_0_3s": round(s_mean_0_3, 4),
@@ -372,16 +405,6 @@ def compute_tackle_pursuit_opportunity(
     }
 
 
-def _approx_state_wp(score_diff: float, yardline_100: float, seconds_remaining: float, spread: float = 0.0) -> float:
-    sec = max(1.0, min(3600.0, float(seconds_remaining)))
-    # Field-position value ~0.045 WP/10 yds; spread fades linearly as seconds tick down
-    fp_term = 0.0045 * (50.0 - float(yardline_100))
-    spread_term = -0.028 * float(spread) * (sec / 3600.0)
-    score_scale = 0.24 / math.sqrt(sec / 900.0 + 0.15)
-    z = score_scale * float(score_diff) + fp_term + spread_term
-    return float(_sigmoid(z))
-
-
 def compute_nfl4th_decision_wp(
     yardline_100: float,
     ydstogo: float,
@@ -390,62 +413,32 @@ def compute_nfl4th_decision_wp(
     posteam_spread: float = 0.0,
     total_line: float = 44.5,
     is_dome: bool = False,
+    posteam_timeouts: int = 3,
+    defteam_timeouts: int = 3,
+    is_home: Optional[bool] = None,
+    receive_2h_ko: Optional[bool] = None,
 ) -> dict[str, Any]:
-    """Compute exact `nflverse/nfl4th` 4th-down (`go`, `fg`, `punt`) & 2-pt WP (`R/decision_functions.R`)."""
-    yl = max(1.0, min(99.0, float(yardline_100)))
-    ytg = max(1.0, min(yl, float(ydstogo)))
+    """Delegate directly to `bk249_nfl4th_exact_wp_decision_engine` (`nflverse/nfl4th` `R/decision_functions.R`)."""
+    from intelligence.kernels.nflverse_reference_4th_seed_ngsclean_ftn_pfr_v41 import (
+        bk249_nfl4th_exact_wp_decision_engine,
+    )
+
     sec = max(1.0, min(3600.0, float(seconds_remaining)))
-    kick_dist = yl + 17.0
-
-    # Calibrated FG make curve peaking ~98% chip-shot, ~78% at 45yd, ~50% at 57yd, fading to 0 at 68yd
-    if kick_dist > 68.0:
-        fg_make_prob = 0.0
-    else:
-        dome_boost = 0.22 if is_dome else 0.0
-        fg_make_prob = _sigmoid(3.35 - 0.088 * max(0.0, kick_dist - 18.0) + dome_boost)
-        if kick_dist > 55.0:
-            fg_make_prob *= max(0.0, (68.0 - kick_dist) / 13.0)
-
-    # Missed FG rule in `nfl4th`: opp takes over at max(20, 100 - opp_spot) -> yardline_100 capped at 80
-    wp_fg_make = 1.0 - _approx_state_wp(-(float(score_diff) + 3.0), 75.0, max(1.0, sec - 5.0), -posteam_spread)
-    miss_opp_yl = min(80.0, max(1.0, (100.0 - yl) - 8.0))
-    wp_fg_miss = 1.0 - _approx_state_wp(-float(score_diff), miss_opp_yl, max(1.0, sec - 5.0), -posteam_spread)
-    fg_wp = fg_make_prob * wp_fg_make + (1.0 - fg_make_prob) * wp_fg_miss if kick_dist <= 67.0 else 0.0
-
-    # Punt expected net ~40.5 yds outside opp 35; low value inside opp 32
-    if yl <= 32.0:
-        punt_wp = 0.0
-    else:
-        opp_yl_punt = min(85.0, max(12.0, (100.0 - yl) + 41.0))
-        if opp_yl_punt >= 80.0 and yl < 55.0:
-            opp_yl_punt = 80.0
-        punt_wp = 1.0 - _approx_state_wp(-float(score_diff), opp_yl_punt, max(1.0, sec - 6.0), -posteam_spread)
-
-    # 4th-down conversion probability (decreases sharply with ydstogo, slight boost from high total / dome)
-    tot_adj = 0.015 * (float(total_line) - 44.5) + (0.04 if is_dome else 0.0)
-    go_conv_prob = _sigmoid(1.08 - 0.24 * ytg + tot_adj)
-    gain_yl = max(1.0, yl - max(ytg, 1.5))
-    # Retaining possession with 1st-and-10 at opp gain_yl adds expected points ~ 3.5 -> score-equiv boost vs opp turnover
-    score_eq_conv = float(score_diff) + (6.8 if gain_yl <= 1.0 else max(1.2, 3.6 - 0.035 * gain_yl))
-    wp_conv = _approx_state_wp(score_eq_conv, 75.0 if gain_yl <= 1.0 else gain_yl, max(1.0, sec - 6.0), posteam_spread)
-    wp_fail = 1.0 - _approx_state_wp(-float(score_diff), 100.0 - yl, max(1.0, sec - 6.0), -posteam_spread)
-    go_wp = go_conv_prob * wp_conv + (1.0 - go_conv_prob) * wp_fail
-
-    candidates = {"go": go_wp, "fg": fg_wp, "punt": punt_wp}
-    opt = max(candidates, key=lambda k: candidates[k])
-    go_boost = go_wp - max(fg_wp, punt_wp)
-    # 2-point conversion modeled as 4th-and-2 from the 2-yard line (anchored at 0.489 matching nfl4th)
-    two_pt_prob = _sigmoid(math.log(0.489 / (1.0 - 0.489)) + 0.012 * (float(total_line) - 44.5) - 0.01 * float(posteam_spread))
-    return {
-        "go_conv_prob": round(float(go_conv_prob), 4),
-        "fg_make_prob": round(float(fg_make_prob), 4),
-        "go_wp": round(float(go_wp), 5),
-        "fg_wp": round(float(fg_wp), 5),
-        "punt_wp": round(float(punt_wp), 5),
-        "optimal_decision": opt,
-        "go_wp_boost": round(float(go_boost), 5),
-        "two_pt_conv_prob": round(float(two_pt_prob), 4),
-    }
+    qtr_est = 4 if sec <= 900.0 else (3 if sec <= 1800.0 else (2 if sec <= 2700.0 else 1))
+    return bk249_nfl4th_exact_wp_decision_engine(
+        yardline_100=yardline_100,
+        ydstogo=ydstogo,
+        score_diff=score_diff,
+        game_seconds_remaining=sec,
+        qtr=qtr_est,
+        posteam_timeouts=posteam_timeouts,
+        defteam_timeouts=defteam_timeouts,
+        posteam_spread=posteam_spread,
+        total_line=total_line,
+        is_dome=is_dome,
+        home=is_home,
+        receive_2h_ko=receive_2h_ko,
+    )
 
 
 def compute_playoff_clinch_motivation_state(

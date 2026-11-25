@@ -1,0 +1,75 @@
+{
+  "version": "GSE_PROP_V16_ALL_LEVERAGE_SUPER_LEARNER",
+  "markets": {
+    "rec_yds": {
+      "n_train_rows": 34790,
+      "n_val_2025_rows": 4287,
+      "n_test_2026_rows": 2238,
+      "n_features": 150,
+      "super_learner_weights": {
+        "lgb_l1": 0.3677,
+        "xgb_l1": 0.0,
+        "cat_mae": 0.5393,
+        "huber_linear": 0.0929,
+        "quantile_q50": 0.0
+      },
+      "lgb_model_path": "data/engine/trained_models_v16/lgb_v16_rec_yds.txt"
+    },
+    "rush_yds": {
+      "n_train_rows": 14966,
+      "n_val_2025_rows": 1813,
+      "n_test_2026_rows": 948,
+      "n_features": 150,
+      "super_learner_weights": {
+        "lgb_l1": 0.1441,
+        "xgb_l1": 0.0,
+        "cat_mae": 0.6488,
+        "huber_linear": 0.2071,
+        "quantile_q50": 0.0
+      },
+      "lgb_model_path": "data/engine/trained_models_v16/lgb_v16_rush_yds.txt"
+    },
+    "receptions": {
+      "n_train_rows": 33804,
+      "n_val_2025_rows": 4055,
+      "n_test_2026_rows": 2077,
+      "n_features": 150,
+      "super_learner_weights": {
+        "lgb_l1": 0.2256,
+        "xgb_l1": 0.0,
+        "cat_mae": 0.0,
+        "huber_linear": 0.661,
+        "quantile_q50": 0.1134
+      },
+      "lgb_model_path": "data/engine/trained_models_v16/lgb_v16_receptions.txt"
+    },
+    "pass_yds": {
+      "n_train_rows": 4836,
+      "n_val_2025_rows": 591,
+      "n_test_2026_rows": 324,
+      "n_features": 81,
+      "super_learner_weights": {
+        "lgb_l1": 0.3963,
+        "xgb_l1": 0.3153,
+        "cat_mae": 0.0,
+        "huber_linear": 0.0,
+        "quantile_q50": 0.2884
+      },
+      "lgb_model_path": "data/engine/trained_models_v16/lgb_v16_pass_yds.txt"
+    },
+    "pass_tds": {
+      "n_train_rows": 4733,
+      "n_val_2025_rows": 579,
+      "n_test_2026_rows": 322,
+      "n_features": 80,
+      "super_learner_weights": {
+        "lgb_l1": 1.0,
+        "xgb_l1": 0.0,
+        "cat_mae": 0.0,
+        "huber_linear": 0.0,
+        "quantile_q50": 0.0
+      },
+      "lgb_model_path": "data/engine/trained_models_v16/lgb_v16_pass_tds.txt"
+    }
+  }
+}

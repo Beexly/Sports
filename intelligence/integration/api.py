@@ -147,9 +147,22 @@ def _build_data_context(game: dict[str, Any], providers: ProviderRegistry,
                    R.Verification(p.verification.value))
                 try:
                     s = providers.qb.get_pressure_splits(qb_id, week, season)
+                    epa_cl = getattr(s, "epa_per_dropback_clean", None)
+                    epa_pr = getattr(s, "epa_per_dropback_pressure", None)
+                    epa_tail = ""
+                    if epa_cl is not None or epa_pr is not None:
+                        epa_tail = f"; EPA/db clean {epa_cl} / pressured {epa_pr}"
                     ev("qb_behavior",
-                       f"{p.name} INT clean {s.int_rate_clean} / pressured {s.int_rate_pressure}",
+                       f"{p.name} INT clean {s.int_rate_clean} / pressured {s.int_rate_pressure}{epa_tail}",
                        R.Verification(s.verification.value))
+                    if epa_cl is not None:
+                        ctx.observations[f"qb.{qb_id}.epa_clean"] = float(epa_cl)
+                    if epa_pr is not None:
+                        ctx.observations[f"qb.{qb_id}.epa_pressure"] = float(epa_pr)
+                    if epa_cl is not None and epa_pr is not None:
+                        ctx.observations[f"qb.{qb_id}.epa_pressure_delta"] = (
+                            float(epa_pr) - float(epa_cl)
+                        )
                 except DataGapError as e:
                     _note_gap("qb_behavior", qb_id, e.reason,
                               f"{p.name} pressure splits")

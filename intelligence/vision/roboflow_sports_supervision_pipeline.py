@@ -144,13 +144,16 @@ class JerseyTeamClusterer:
 
 
 class SupervisionByteTrackNFLTracker:
-    """Persistent multi-object tracker using `supervision.ByteTrack` + yardage kinematics."""
+    """Persistent multi-object tracker using `supervision` + `ifzhang/ByteTrack` two-stage association."""
 
     def __init__(self, fps: float = 30.0) -> None:
         self.fps = max(1.0, float(fps))
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", FutureWarning)
-            self.tracker = sv.ByteTrack(frame_rate=int(round(self.fps)))
+        self._native_sv_tracker: Any = None
+        if hasattr(sv, "ByteTrack"):
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", FutureWarning)
+                self._native_sv_tracker = sv.ByteTrack(frame_rate=int(round(self.fps)))
+        self._active_byte_tracks: list[dict[str, Any]] = []
         self._last_pos_by_id: dict[int, tuple[int, float, float]] = {}
 
     def update(
@@ -168,9 +171,34 @@ class SupervisionByteTrackNFLTracker:
         if boxes.size == 0:
             return []
 
-        dets = sv.Detections(xyxy=boxes, confidence=confs, class_id=cids)
-        tracked = self.tracker.update_with_detections(dets)
-        anchors_px = tracked.get_anchors_coordinates(sv.Position.BOTTOM_CENTER)
+        if self._native_sv_tracker is not None:
+            dets = sv.Detections(xyxy=boxes, confidence=confs, class_id=cids)
+            tracked = self._native_sv_tracker.update_with_detections(dets)
+            anchors_px = tracked.get_anchors_coordinates(sv.Position.BOTTOM_CENTER)
+            tids = tracked.tracker_id if tracked.tracker_id is not None else np.arange(len(tracked))
+            out_cids = tracked.class_id if tracked.class_id is not None else np.zeros(len(tracked), dtype=int)
+        else:
+            from intelligence.kernels.spearman_epv_cqr_qrf_bytetrack_statsbomb_v41 import (
+                bytetrack_two_stage_step,
+            )
+
+            self._active_byte_tracks = bytetrack_two_stage_step(
+                self._active_byte_tracks,
+                boxes.astype(np.float64),
+                confs.astype(np.float64),
+                tau_high=0.55,
+                tau_low=0.12,
+                iou_thresh=0.25,
+                det_classes=cids,
+            )
+            if not self._active_byte_tracks:
+                return []
+            tr_boxes = np.asarray([t["xyxy"] for t in self._active_byte_tracks], dtype=np.float32)
+            tids = np.asarray([int(t["track_id"]) for t in self._active_byte_tracks], dtype=int)
+            out_cids = np.asarray([int(t.get("class_id", 0)) for t in self._active_byte_tracks], dtype=int)
+            dets_tr = sv.Detections(xyxy=tr_boxes, class_id=out_cids, tracker_id=tids)
+            anchors_px = dets_tr.get_anchors_coordinates(sv.Position.BOTTOM_CENTER)
+
         field_pts = (
             view_transformer.transform_points(anchors_px)
             if view_transformer is not None
@@ -178,7 +206,6 @@ class SupervisionByteTrackNFLTracker:
         )
 
         tracks: list[dict[str, Any]] = []
-        tids = tracked.tracker_id if tracked.tracker_id is not None else np.arange(len(tracked))
         for idx, tid_raw in enumerate(tids):
             tid = int(tid_raw)
             fx, fy = float(field_pts[idx, 0]), float(field_pts[idx, 1])
@@ -191,7 +218,7 @@ class SupervisionByteTrackNFLTracker:
             self._last_pos_by_id[tid] = (int(frame_idx), fx, fy)
             tracks.append({
                 "tracker_id": tid,
-                "class_id": int(tracked.class_id[idx]) if tracked.class_id is not None else 0,
+                "class_id": int(out_cids[idx]),
                 "field_x": round(fx, 4),
                 "field_y": round(fy, 4),
                 "vx_yps": round(vx, 4),
@@ -207,7 +234,11 @@ def compute_nfl_voronoi_field_control(
     grid_nx: int = 24,
     grid_ny: int = 12,
 ) -> dict[str, float]:
-    """Compute exact 2D Voronoi territory share + velocity-weighted target control."""
+    """Compute exact 2D Voronoi territory share + velocity-weighted + Spearman ODE target control."""
+    from intelligence.kernels.spearman_epv_cqr_qrf_bytetrack_statsbomb_v41 import (
+        calculate_spearman_pitch_control_at_target,
+    )
+
     off_arr = np.asarray([(x, y) for x, y, _, _ in offense_xyv], dtype=np.float64)
     def_arr = np.asarray([(x, y) for x, y, _, _ in defense_xyv], dtype=np.float64)
     if off_arr.size == 0 or def_arr.size == 0:
@@ -223,10 +254,13 @@ def compute_nfl_voronoi_field_control(
     vor_off_share = float(np.mean(off_d < def_d))
 
     target_ctrl = compute_velocity_weighted_field_control(offense_xyv, defense_xyv, target_xy)
+    sp_att, sp_def = calculate_spearman_pitch_control_at_target(target_xy, offense_xyv, defense_xyv)
     return {
         "voronoi_offense_share": round(vor_off_share, 6),
         "voronoi_defense_share": round(1.0 - vor_off_share, 6),
         "target_offense_control_prob": target_ctrl["offense_control_prob"],
         "target_defense_control_prob": target_ctrl["defense_control_prob"],
         "time_to_intercept_diff_s": target_ctrl["time_to_intercept_diff_s"],
+        "spearman_ppcf_offense": round(float(sp_att), 6),
+        "spearman_ppcf_defense": round(float(sp_def), 6),
     }

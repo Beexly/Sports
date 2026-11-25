@@ -1,0 +1,1998 @@
+{
+  "summary": {
+    "corpus_docs_indexed": 1403,
+    "sports_betting_relevant_docs": 1397,
+    "raw_pdf_textbooks_indexed": 5,
+    "raw_pdf_pages_indexed": 1885,
+    "lightrag_graph_nodes": 319,
+    "lightrag_graph_edges": 595,
+    "canonical_mechanisms_tracked": 30,
+    "mechanisms_wired_verified": 30,
+    "mechanisms_unwired_gap": 0,
+    "wiring_coverage_pct": 100.0
+  },
+  "textbook_pageindex_trees": [
+    {
+      "source_type": "raw_pdf_textbook",
+      "book_name": "analytic_methods_in_sports.pdf",
+      "total_pages": 674,
+      "readable_text_pages": 665,
+      "mechanism_page_index": {
+        "anytime_valid_evalue_cs": {
+          "page_count": 253,
+          "sample_pages": [
+            18,
+            28,
+            36,
+            37,
+            38,
+            40,
+            42,
+            45,
+            51,
+            53
+          ]
+        },
+        "heteroscedastic_quantile_regression": {
+          "page_count": 18,
+          "sample_pages": [
+            3,
+            15,
+            18,
+            378,
+            428,
+            432,
+            433,
+            434,
+            435,
+            436
+          ]
+        },
+        "bradley_terry_elo_pairwise": {
+          "page_count": 11,
+          "sample_pages": [
+            18,
+            503,
+            505,
+            506,
+            510,
+            511,
+            513,
+            519,
+            613,
+            651
+          ]
+        },
+        "empirical_bayes_hierarchical": {
+          "page_count": 3,
+          "sample_pages": [
+            470,
+            615,
+            655
+          ]
+        },
+        "key_numbers_integer_push": {
+          "page_count": 1,
+          "sample_pages": [
+            321
+          ]
+        },
+        "kicking_field_goal_physics": {
+          "page_count": 1,
+          "sample_pages": [
+            399
+          ]
+        }
+      },
+      "high_density_pages": [
+        {
+          "page": 18,
+          "heading_or_snippet": "The third edition includes additional statistical methods that are useful in",
+          "mechanisms": [
+            "heteroscedastic_quantile_regression",
+            "bradley_terry_elo_pairwise",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 321,
+          "heading_or_snippet": "7.2 Multiple Regression Analysis",
+          "mechanisms": [
+            "anytime_valid_evalue_cs",
+            "key_numbers_integer_push"
+          ]
+        },
+        {
+          "page": 432,
+          "heading_or_snippet": "The \u03b1-quantile can be defined for any \u03b1 in the interval (0, 1). Thus, the median",
+          "mechanisms": [
+            "heteroscedastic_quantile_regression",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 435,
+          "heading_or_snippet": "used to determine which players or teams are likely to have values of the",
+          "mechanisms": [
+            "heteroscedastic_quantile_regression",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 436,
+          "heading_or_snippet": "Thus, a player weighing 250 pounds is in the top 5% in terms of forty-yard",
+          "mechanisms": [
+            "heteroscedastic_quantile_regression",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 437,
+          "heading_or_snippet": "Because quantile regression can be used to construct and estimate models",
+          "mechanisms": [
+            "heteroscedastic_quantile_regression",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 441,
+          "heading_or_snippet": "variables from noisy data. James et al. (2013, Chapter 13) contains a good",
+          "mechanisms": [
+            "heteroscedastic_quantile_regression",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 470,
+          "heading_or_snippet": "\u02c6\u03c32 \u03b1 + \u02c6\u03c32 \u03f5/nj",
+          "mechanisms": [
+            "empirical_bayes_hierarchical",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 503,
+          "heading_or_snippet": "exp(\u03b8i +c) + exp(\u03b8j +c) = exp(\u03b8i) exp(\u03b8i) + exp(\u03b8j) .",
+          "mechanisms": [
+            "bradley_terry_elo_pairwise",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 513,
+          "heading_or_snippet": "This data frame contains 10 variables: Wk, the week of the season; H and V, two- or",
+          "mechanisms": [
+            "bradley_terry_elo_pairwise",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 613,
+          "heading_or_snippet": "[10] Cox, D. R., and Solomon, P. J. (2003). Components of Variance. Boca Raton, FL: CRC",
+          "mechanisms": [
+            "heteroscedastic_quantile_regression",
+            "bradley_terry_elo_pairwise"
+          ]
+        },
+        {
+          "page": 655,
+          "heading_or_snippet": "Direct adjustment, 67, 109",
+          "mechanisms": [
+            "bradley_terry_elo_pairwise",
+            "empirical_bayes_hierarchical"
+          ]
+        }
+      ]
+    },
+    {
+      "source_type": "raw_pdf_textbook",
+      "book_name": "billion_dollar_bet.pdf",
+      "total_pages": 356,
+      "readable_text_pages": 342,
+      "mechanism_page_index": {
+        "closing_line_value_clv": {
+          "page_count": 11,
+          "sample_pages": [
+            60,
+            88,
+            141,
+            144,
+            152,
+            156,
+            171,
+            200,
+            237,
+            272
+          ]
+        },
+        "anytime_valid_evalue_cs": {
+          "page_count": 8,
+          "sample_pages": [
+            25,
+            36,
+            64,
+            209,
+            237,
+            329,
+            337,
+            345
+          ]
+        },
+        "player_tracking_route_coverage": {
+          "page_count": 1,
+          "sample_pages": [
+            33
+          ]
+        },
+        "market_overreaction_fade_cod": {
+          "page_count": 1,
+          "sample_pages": [
+            156
+          ]
+        },
+        "damped_trend_armstrong": {
+          "page_count": 1,
+          "sample_pages": [
+            255
+          ]
+        }
+      },
+      "high_density_pages": [
+        {
+          "page": 156,
+          "heading_or_snippet": "A subset of users embraced the \"degen\" (degenerate gambler) label with",
+          "mechanisms": [
+            "market_overreaction_fade_cod",
+            "closing_line_value_clv"
+          ]
+        },
+        {
+          "page": 237,
+          "heading_or_snippet": "instruments and, critically, \"event contracts\", derivatives whose value",
+          "mechanisms": [
+            "closing_line_value_clv",
+            "anytime_valid_evalue_cs"
+          ]
+        }
+      ]
+    },
+    {
+      "source_type": "raw_pdf_textbook",
+      "book_name": "ed_miller_logic_of_sports_betting.pdf",
+      "total_pages": 241,
+      "readable_text_pages": 230,
+      "mechanism_page_index": {
+        "favorite_longshot_power_devig": {
+          "page_count": 8,
+          "sample_pages": [
+            28,
+            31,
+            35,
+            57,
+            58,
+            77,
+            175,
+            182
+          ]
+        },
+        "anytime_valid_evalue_cs": {
+          "page_count": 8,
+          "sample_pages": [
+            113,
+            117,
+            118,
+            134,
+            158,
+            181,
+            193,
+            196
+          ]
+        },
+        "key_numbers_integer_push": {
+          "page_count": 3,
+          "sample_pages": [
+            20,
+            132,
+            146
+          ]
+        },
+        "closing_line_value_clv": {
+          "page_count": 2,
+          "sample_pages": [
+            117,
+            118
+          ]
+        },
+        "player_tracking_route_coverage": {
+          "page_count": 2,
+          "sample_pages": [
+            136,
+            179
+          ]
+        },
+        "qb_kneeldown_garbage_time": {
+          "page_count": 1,
+          "sample_pages": [
+            187
+          ]
+        }
+      },
+      "high_density_pages": [
+        {
+          "page": 117,
+          "heading_or_snippet": "ED MILLER AND MATTHEW DAVIDOW 113",
+          "mechanisms": [
+            "closing_line_value_clv",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 118,
+          "heading_or_snippet": "114 THE LOGIC OF SPORTS BETTING",
+          "mechanisms": [
+            "closing_line_value_clv",
+            "anytime_valid_evalue_cs"
+          ]
+        }
+      ]
+    },
+    {
+      "source_type": "raw_pdf_textbook",
+      "book_name": "football_analytics_python_r.pdf",
+      "total_pages": 352,
+      "readable_text_pages": 345,
+      "mechanism_page_index": {
+        "anytime_valid_evalue_cs": {
+          "page_count": 51,
+          "sample_pages": [
+            24,
+            35,
+            45,
+            47,
+            48,
+            53,
+            60,
+            63,
+            116,
+            134
+          ]
+        },
+        "discrete_count_negbin_zinb": {
+          "page_count": 35,
+          "sample_pages": [
+            8,
+            9,
+            12,
+            13,
+            139,
+            159,
+            160,
+            162,
+            164,
+            166
+          ]
+        },
+        "player_tracking_route_coverage": {
+          "page_count": 8,
+          "sample_pages": [
+            28,
+            78,
+            79,
+            127,
+            138,
+            225,
+            280,
+            292
+          ]
+        },
+        "schedule_adjusted_epa_ridge": {
+          "page_count": 6,
+          "sample_pages": [
+            24,
+            49,
+            128,
+            293,
+            332,
+            341
+          ]
+        },
+        "qb_kneeldown_garbage_time": {
+          "page_count": 6,
+          "sample_pages": [
+            24,
+            98,
+            102,
+            103,
+            117,
+            120
+          ]
+        },
+        "cox_survival_injury_hazard": {
+          "page_count": 5,
+          "sample_pages": [
+            9,
+            99,
+            267,
+            268,
+            348
+          ]
+        },
+        "heteroscedastic_quantile_regression": {
+          "page_count": 4,
+          "sample_pages": [
+            9,
+            208,
+            264,
+            346
+          ]
+        },
+        "closing_line_value_clv": {
+          "page_count": 2,
+          "sample_pages": [
+            159,
+            205
+          ]
+        },
+        "bradley_terry_elo_pairwise": {
+          "page_count": 2,
+          "sample_pages": [
+            205,
+            343
+          ]
+        },
+        "optimal_transport_sinkhorn": {
+          "page_count": 1,
+          "sample_pages": [
+            300
+          ]
+        },
+        "empirical_bayes_hierarchical": {
+          "page_count": 1,
+          "sample_pages": [
+            350
+          ]
+        }
+      },
+      "high_density_pages": [
+        {
+          "page": 9,
+          "heading_or_snippet": "The Poisson Distribution                                                                                      ",
+          "mechanisms": [
+            "heteroscedastic_quantile_regression",
+            "discrete_count_negbin_zinb",
+            "cox_survival_injury_hazard"
+          ]
+        },
+        {
+          "page": 24,
+          "heading_or_snippet": "the second gaining the final 5, why should the second player get all the credit for the",
+          "mechanisms": [
+            "schedule_adjusted_epa_ridge",
+            "anytime_valid_evalue_cs",
+            "qb_kneeldown_garbage_time"
+          ]
+        },
+        {
+          "page": 139,
+          "heading_or_snippet": "Generalized Linear Models",
+          "mechanisms": [
+            "discrete_count_negbin_zinb",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 159,
+          "heading_or_snippet": "Using Data Science for",
+          "mechanisms": [
+            "discrete_count_negbin_zinb",
+            "closing_line_value_clv"
+          ]
+        },
+        {
+          "page": 162,
+          "heading_or_snippet": "for a favorite, and through the computation of 100 \u00d7 0.6 1 \u2212 0.6 = 150. The decimal odds",
+          "mechanisms": [
+            "discrete_count_negbin_zinb",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 164,
+          "heading_or_snippet": "Or load the data in R:",
+          "mechanisms": [
+            "discrete_count_negbin_zinb",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 176,
+          "heading_or_snippet": "Figure 6-3. Weekly passing touchdowns throughout the 2017 to 2022 seasons. Each line",
+          "mechanisms": [
+            "discrete_count_negbin_zinb",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 184,
+          "heading_or_snippet": "1 All betting odds in this chapter came from Betstamp.",
+          "mechanisms": [
+            "discrete_count_negbin_zinb",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 191,
+          "heading_or_snippet": "Now, let\u2019s look the meaning of the coefficients. First, examining the link-scale value of",
+          "mechanisms": [
+            "discrete_count_negbin_zinb",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 192,
+          "heading_or_snippet": "similar. The lognormal might be better for some data that is positive but has a right",
+          "mechanisms": [
+            "discrete_count_negbin_zinb",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 205,
+          "heading_or_snippet": "shoulder injury. In other words the third-overall pick had less utility to the Colts than",
+          "mechanisms": [
+            "bradley_terry_elo_pairwise",
+            "closing_line_value_clv",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 208,
+          "heading_or_snippet": "50% of picks had 0 value. But the mean can be affected by some really good players",
+          "mechanisms": [
+            "heteroscedastic_quantile_regression",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 280,
+          "heading_or_snippet": "American football is the most popular sport in the US and one of the most popular",
+          "mechanisms": [
+            "anytime_valid_evalue_cs",
+            "player_tracking_route_coverage"
+          ]
+        },
+        {
+          "page": 300,
+          "heading_or_snippet": "Continuing with the previous example, calculate the standard error:",
+          "mechanisms": [
+            "optimal_transport_sinkhorn",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 332,
+          "heading_or_snippet": "coefficient. For example, a 95% CI around",
+          "mechanisms": [
+            "schedule_adjusted_epa_ridge",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 335,
+          "heading_or_snippet": "To pass the outputs from one function",
+          "mechanisms": [
+            "discrete_count_negbin_zinb",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 341,
+          "heading_or_snippet": "data cleaning (see cleaning data; data wran\u2010",
+          "mechanisms": [
+            "schedule_adjusted_epa_ridge",
+            "anytime_valid_evalue_cs"
+          ]
+        }
+      ]
+    },
+    {
+      "source_type": "raw_pdf_textbook",
+      "book_name": "predictive_modelling_in_sports.pdf",
+      "total_pages": 262,
+      "readable_text_pages": 259,
+      "mechanism_page_index": {
+        "anytime_valid_evalue_cs": {
+          "page_count": 36,
+          "sample_pages": [
+            14,
+            23,
+            24,
+            43,
+            44,
+            45,
+            49,
+            51,
+            52,
+            53
+          ]
+        },
+        "discrete_count_negbin_zinb": {
+          "page_count": 18,
+          "sample_pages": [
+            10,
+            21,
+            27,
+            37,
+            74,
+            75,
+            77,
+            133,
+            175,
+            178
+          ]
+        },
+        "markov_snap_simulation": {
+          "page_count": 14,
+          "sample_pages": [
+            9,
+            15,
+            55,
+            60,
+            61,
+            95,
+            102,
+            134,
+            139,
+            151
+          ]
+        },
+        "copula_sgp_correlation": {
+          "page_count": 13,
+          "sample_pages": [
+            11,
+            28,
+            29,
+            32,
+            37,
+            77,
+            142,
+            201,
+            202,
+            203
+          ]
+        },
+        "calibration_brier_ece": {
+          "page_count": 12,
+          "sample_pages": [
+            10,
+            39,
+            119,
+            120,
+            121,
+            123,
+            128,
+            228,
+            237,
+            240
+          ]
+        },
+        "bradley_terry_elo_pairwise": {
+          "page_count": 10,
+          "sample_pages": [
+            23,
+            24,
+            25,
+            26,
+            135,
+            247,
+            249,
+            253,
+            254,
+            257
+          ]
+        },
+        "kelly_criterion_convex": {
+          "page_count": 9,
+          "sample_pages": [
+            11,
+            41,
+            237,
+            238,
+            242,
+            243,
+            244,
+            245,
+            254
+          ]
+        },
+        "player_tracking_route_coverage": {
+          "page_count": 6,
+          "sample_pages": [
+            8,
+            20,
+            35,
+            38,
+            193,
+            256
+          ]
+        },
+        "cox_survival_injury_hazard": {
+          "page_count": 4,
+          "sample_pages": [
+            8,
+            34,
+            36,
+            256
+          ]
+        },
+        "referee_penalty_bias": {
+          "page_count": 3,
+          "sample_pages": [
+            35,
+            37,
+            259
+          ]
+        },
+        "empirical_bayes_hierarchical": {
+          "page_count": 1,
+          "sample_pages": [
+            15
+          ]
+        },
+        "key_numbers_integer_push": {
+          "page_count": 1,
+          "sample_pages": [
+            39
+          ]
+        }
+      },
+      "high_density_pages": [
+        {
+          "page": 8,
+          "heading_or_snippet": "About the Authors xiii",
+          "mechanisms": [
+            "cox_survival_injury_hazard",
+            "player_tracking_route_coverage"
+          ]
+        },
+        {
+          "page": 10,
+          "heading_or_snippet": "3.2 Game outcome prediction from outcome-based models . . . . 86",
+          "mechanisms": [
+            "discrete_count_negbin_zinb",
+            "calibration_brier_ece"
+          ]
+        },
+        {
+          "page": 11,
+          "heading_or_snippet": "5.4 Additional models . . . . . . . . . . . . . . . . . . . . . . . . 180",
+          "mechanisms": [
+            "kelly_criterion_convex",
+            "copula_sgp_correlation"
+          ]
+        },
+        {
+          "page": 15,
+          "heading_or_snippet": "xiv About the Authors",
+          "mechanisms": [
+            "empirical_bayes_hierarchical",
+            "markov_snap_simulation"
+          ]
+        },
+        {
+          "page": 23,
+          "heading_or_snippet": "6 Predictive modelling for football analytics",
+          "mechanisms": [
+            "bradley_terry_elo_pairwise",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 24,
+          "heading_or_snippet": "A short introduction to football analytics 7",
+          "mechanisms": [
+            "bradley_terry_elo_pairwise",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 35,
+          "heading_or_snippet": "18 Predictive modelling for football analytics",
+          "mechanisms": [
+            "referee_penalty_bias",
+            "player_tracking_route_coverage"
+          ]
+        },
+        {
+          "page": 37,
+          "heading_or_snippet": "20 Predictive modelling for football analytics",
+          "mechanisms": [
+            "discrete_count_negbin_zinb",
+            "copula_sgp_correlation",
+            "referee_penalty_bias"
+          ]
+        },
+        {
+          "page": 39,
+          "heading_or_snippet": "22 Predictive modelling for football analytics",
+          "mechanisms": [
+            "calibration_brier_ece",
+            "key_numbers_integer_push"
+          ]
+        },
+        {
+          "page": 61,
+          "heading_or_snippet": "44 Predictive modelling for football analytics",
+          "mechanisms": [
+            "markov_snap_simulation",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 77,
+          "heading_or_snippet": "60 Predictive modelling for football analytics",
+          "mechanisms": [
+            "discrete_count_negbin_zinb",
+            "copula_sgp_correlation"
+          ]
+        },
+        {
+          "page": 175,
+          "heading_or_snippet": "158 Predictive modelling for football analytics",
+          "mechanisms": [
+            "discrete_count_negbin_zinb",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 203,
+          "heading_or_snippet": "186 Predictive modelling for football analytics",
+          "mechanisms": [
+            "discrete_count_negbin_zinb",
+            "copula_sgp_correlation",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 204,
+          "heading_or_snippet": "Additional statistical models for the scores 187",
+          "mechanisms": [
+            "discrete_count_negbin_zinb",
+            "copula_sgp_correlation"
+          ]
+        },
+        {
+          "page": 237,
+          "heading_or_snippet": "220 Predictive modelling for football analytics",
+          "mechanisms": [
+            "kelly_criterion_convex",
+            "calibration_brier_ece"
+          ]
+        },
+        {
+          "page": 242,
+          "heading_or_snippet": "Compare statistical models\u2019 performance with the bookmakers 225",
+          "mechanisms": [
+            "kelly_criterion_convex",
+            "calibration_brier_ece",
+            "anytime_valid_evalue_cs"
+          ]
+        },
+        {
+          "page": 243,
+          "heading_or_snippet": "226 Predictive modelling for football analytics",
+          "mechanisms": [
+            "kelly_criterion_convex",
+            "calibration_brier_ece"
+          ]
+        },
+        {
+          "page": 247,
+          "heading_or_snippet": "230 Bibliography",
+          "mechanisms": [
+            "bradley_terry_elo_pairwise",
+            "discrete_count_negbin_zinb"
+          ]
+        },
+        {
+          "page": 249,
+          "heading_or_snippet": "232 Bibliography",
+          "mechanisms": [
+            "bradley_terry_elo_pairwise",
+            "markov_snap_simulation"
+          ]
+        },
+        {
+          "page": 253,
+          "heading_or_snippet": "236 Bibliography",
+          "mechanisms": [
+            "bradley_terry_elo_pairwise",
+            "markov_snap_simulation"
+          ]
+        },
+        {
+          "page": 254,
+          "heading_or_snippet": "Bibliography 237",
+          "mechanisms": [
+            "kelly_criterion_convex",
+            "bradley_terry_elo_pairwise",
+            "discrete_count_negbin_zinb"
+          ]
+        },
+        {
+          "page": 256,
+          "heading_or_snippet": "Bibliography 239",
+          "mechanisms": [
+            "copula_sgp_correlation",
+            "cox_survival_injury_hazard",
+            "player_tracking_route_coverage"
+          ]
+        }
+      ]
+    }
+  ],
+  "mechanism_gap_to_code_audit": [
+    {
+      "mechanism": "anytime_valid_evalue_cs",
+      "corpus_docs_count": 691,
+      "textbook_pages_count": 356,
+      "total_evidence_hits": 1047,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/kernels/corpus_deep_alpha_kernels_v3.py",
+        "intelligence/models/prop_alpha_v4_11season_duckdb_splink.py",
+        "intelligence/orchestration/gse_intelligence_dag_and_dspy_calibrator.py"
+      ],
+      "pagerank_centrality": 0.00455,
+      "target_markets": [
+        "BANKROLL_EXECUTION",
+        "MARKET_MICROSTRUCTURE"
+      ]
+    },
+    {
+      "mechanism": "kalman_state_space",
+      "corpus_docs_count": 255,
+      "textbook_pages_count": 0,
+      "total_evidence_hits": 255,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/kernels/book_synthesized_alpha_kernels_v2.py",
+        "intelligence/models/game_alpha_v3_wheatcroft_sagarin_kalman.py",
+        "intelligence/models/nfl_kalman_benter_game_engine.py"
+      ],
+      "pagerank_centrality": 0.00284,
+      "target_markets": [
+        "NFL_SPREADS",
+        "NFL_TOTALS",
+        "NFL_ML"
+      ]
+    },
+    {
+      "mechanism": "player_tracking_route_coverage",
+      "corpus_docs_count": 207,
+      "textbook_pages_count": 17,
+      "total_evidence_hits": 224,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/models/prop_alpha_v4_11season_duckdb_splink.py",
+        "intelligence/warehouse/duckdb_splink_nfl_lakehouse.py"
+      ],
+      "pagerank_centrality": 0.00414,
+      "target_markets": [
+        "PLAYER_PROPS_RECEIVING",
+        "PLAYER_PROPS_PASSING"
+      ]
+    },
+    {
+      "mechanism": "cox_survival_injury_hazard",
+      "corpus_docs_count": 174,
+      "textbook_pages_count": 9,
+      "total_evidence_hits": 183,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/models/prop_alpha_v4_11season_duckdb_splink.py",
+        "intelligence/warehouse/duckdb_splink_nfl_lakehouse.py"
+      ],
+      "pagerank_centrality": 0.00326,
+      "target_markets": [
+        "PLAYER_PROPS_RUSHING",
+        "PLAYER_PROPS_RECEIVING",
+        "DATA_PIPELINE_INTEGRITY"
+      ]
+    },
+    {
+      "mechanism": "markov_snap_simulation",
+      "corpus_docs_count": 132,
+      "textbook_pages_count": 14,
+      "total_evidence_hits": 146,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/coaching/trench_pocket_physics.py",
+        "intelligence/coaching/uncompressed_25k_repo_books_papers_routes_bridge.py",
+        "intelligence/coaching/x_situational_layer2_compiler.py",
+        "intelligence/conformal_and_arrow_memory/packt_17repo_conformal_sports_arrow_and_agent_harness_engine.py",
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/decisions/multimodal_decisions_router.py",
+        "intelligence/dfs/full_stack_post_sim_projection_and_200pt_dfs_orchestrator.py",
+        "intelligence/ecosystem/scientific_and_agentic_15_repo_engine.py",
+        "intelligence/ecosystem/thirty_three_repo_frontier_integration_engine.py",
+        "intelligence/ecosystem/twelve_repo_frontier_integration_engine.py",
+        "intelligence/foundry_bridge/decisions_api_dual_oracle.py",
+        "intelligence/jev/jev_fetch.py",
+        "intelligence/jev/jev_fuse.py",
+        "intelligence/jev/jev_score.py",
+        "intelligence/jev/jev_signal_ranker.py",
+        "intelligence/jev/jev_write_outputs.py",
+        "intelligence/jev/score_state_transition_model.py",
+        "intelligence/math/effective_theory_and_large_deviations.py",
+        "intelligence/ops/__init__.py",
+        "intelligence/ops/gse_143_skills_orchestrator_and_router.py",
+        "intelligence/ops/inbox_zero_grant_and_ops_triage.py",
+        "intelligence/ops/openai_ecosystem_jules_and_opendots_engine.py",
+        "intelligence/pipeline/sovereign_command_runner.py",
+        "intelligence/props/projection_bus.py",
+        "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
+        "intelligence/retrieval/pinecone_hybrid_corpus_index.py",
+        "intelligence/routing/stealth_skeleton_external_eval_and_distillation.py",
+        "intelligence/routing/zero_waste_model_router.py",
+        "intelligence/telemetry/posthog_cloud_context_layer.py",
+        "intelligence/tests/test_master_plan_gates.py",
+        "intelligence/week10_engines_2026_11_13/GSE-30TB-Vault-FilmRoom-Bitemporal-and-Revenue-Engine-2026-11-13/test_gse_30tb_bitemporal.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Week10-Verified-Engine-Gate-Pack-2026-11-13/multimodal_decisions_router.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Week10-Verified-Engine-Gate-Pack-2026-11-13/test_master_plan_gates.py"
+      ],
+      "pagerank_centrality": 0.00304,
+      "target_markets": [
+        "NFL_SPREADS",
+        "NFL_TOTALS",
+        "PLAYER_PROPS_PASSING"
+      ]
+    },
+    {
+      "mechanism": "calibration_brier_ece",
+      "corpus_docs_count": 133,
+      "textbook_pages_count": 12,
+      "total_evidence_hits": 145,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py"
+      ],
+      "pagerank_centrality": 0.00304,
+      "target_markets": [
+        "MARKET_MICROSTRUCTURE",
+        "BANKROLL_EXECUTION"
+      ]
+    },
+    {
+      "mechanism": "weather_wind_drag_physics",
+      "corpus_docs_count": 132,
+      "textbook_pages_count": 0,
+      "total_evidence_hits": 132,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/adjustment-layer/grammar.py",
+        "intelligence/audit/comprehensive_full_stack_and_engine_review.py",
+        "intelligence/coaching/causal_positional_vulnerability_engine.py",
+        "intelligence/coaching/downloads_architecture_and_whitening_kernels.py",
+        "intelligence/coaching/footballxos_16_category_playbook_engine.py",
+        "intelligence/coaching/ftn_role_zone_pressure_hazard_engine.py",
+        "intelligence/coaching/full_repo_279_family_situational_reasoning_matrix.py",
+        "intelligence/coaching/google_drive_and_onedrive_omni_situational_engine.py",
+        "intelligence/coaching/kicker_air_density_weather_hazard_engine.py",
+        "intelligence/coaching/mega_sweep_2026_11_06_wiring_engine.py",
+        "intelligence/coaching/ngs_causal_separation_cpoe_ryoe_engine.py",
+        "intelligence/coaching/openai_math_721_manuscript_and_lean_engine.py",
+        "intelligence/coaching/penalty_discipline_and_defender_coverage_16d.py",
+        "intelligence/coaching/pfr_learned_trench_scheme_contact_engine.py",
+        "intelligence/coaching/pm_sweep_convergence_kernels.py",
+        "intelligence/coaching/sovereign_openai_eyi_execution_engine.py",
+        "intelligence/coaching/uncompressed_25k_repo_books_papers_routes_bridge.py",
+        "intelligence/coaching/universal_nfl_metric_and_situational_engine.py",
+        "intelligence/conformal_and_arrow_memory/packt_17repo_conformal_sports_arrow_and_agent_harness_engine.py",
+        "intelligence/context/context_packet_builder.py",
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/dfs/dk_200pt_situational_dfs_and_projection_engine.py",
+        "intelligence/dfs/full_stack_post_sim_projection_and_200pt_dfs_orchestrator.py",
+        "intelligence/dfs/gpp_architecture.py",
+        "intelligence/dfs/two_wave_200pt_full_information_iterative_perfection_engine.py",
+        "intelligence/ecosystem/scientific_and_agentic_15_repo_engine.py",
+        "intelligence/ecosystem/thirty_three_repo_frontier_integration_engine.py",
+        "intelligence/equations/equation_executor.py",
+        "intelligence/funnel/gse_causal_looped_funnel_engine.py",
+        "intelligence/gates/pe_modules/pe_modules_13_16.py",
+        "intelligence/genkit_flows/gse_genkit_multi_sdk_executor.py",
+        "intelligence/ingestion/sunday_0320am_x_api_1000_posts_week9_engine.py",
+        "intelligence/kernels/corpus_deep_alpha_kernels_v3.py",
+        "intelligence/metrics/book_equations_to_stats_compiler.py",
+        "intelligence/models/game_alpha_v3_wheatcroft_sagarin_kalman.py",
+        "intelligence/models/hmnn_sequential_filter.py",
+        "intelligence/models/market_residual_ml_stack.py",
+        "intelligence/models/nfl_kalman_benter_game_engine.py",
+        "intelligence/models/ocr_extracted_physics_and_trench_equations.py",
+        "intelligence/models/period_and_total_engine.py",
+        "intelligence/models/prop_alpha_feature_and_projection_engine.py",
+        "intelligence/models/prop_alpha_v2_ngs_ftn_conserved.py",
+        "intelligence/models/prop_alpha_v3_pbp_vacancy_calibrated.py",
+        "intelligence/models/prop_alpha_v4_11season_duckdb_splink.py",
+        "intelligence/multi_agent_and_hybrid_memory/bojieli_ai_agent_book_and_multi_agent_patterns_engine.py",
+        "intelligence/nfl_analytics_and_injury_biomechanics/nfl_wp_ep_fantasy_textbook_and_injury_rtp_engine.py",
+        "intelligence/optimizer/gpp_game_stack_optimizer.py",
+        "intelligence/optimizer/shootout_velocity_engine.py",
+        "intelligence/orchestration/gse_intelligence_dag_and_dspy_calibrator.py",
+        "intelligence/ratings/engine_math.py",
+        "intelligence/ratings/tests/test_engine_math.py",
+        "intelligence/rea/rea_tool_design_and_analysis_optimizer.py",
+        "intelligence/reasoning/engine_plan_recovered_equations.py",
+        "intelligence/reasoning/equation_gate.py",
+        "intelligence/reasoning/full_branch_and_repo_module_registry.py",
+        "intelligence/reasoning/layers/layer_registry.py",
+        "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
+        "intelligence/reasoning/reasoning_workflow_assembler.py",
+        "intelligence/reasoning_engine/slate.py",
+        "intelligence/research_gated/weather_load_circadian_overlay.py",
+        "intelligence/situational-graph/builder.py",
+        "intelligence/situational-graph/produce_sea_den_edges.py",
+        "intelligence/trends/nfl_multi_horizon_trends_and_pre_game_vision_engine.py",
+        "intelligence/trends/scores24_pfr_pff_ngs_unified_trend_engine.py",
+        "intelligence/warehouse/duckdb_splink_nfl_lakehouse.py",
+        "intelligence/week10_engines_2026_11_13/GSE-30TB-Vault-FilmRoom-Bitemporal-and-Revenue-Engine-2026-11-13/gse_30tb_film_room_and_bitemporal_pipeline.py",
+        "intelligence/week10_engines_2026_11_13/GSE-30TB-Vault-FilmRoom-Bitemporal-and-Revenue-Engine-2026-11-13/test_gse_30tb_bitemporal.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Belichick-Omni-Causal-World-Model-2026-11-13/gse_belichick_omni_causal_world_model.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Belichick-Omni-Causal-World-Model-2026-11-13/test_gse_belichick_omni_causal_world_model.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Week10-Line-Free-Coach-Mind-Simulator-2026-11-13/gse_line_free_coach_mind_week10_simulator.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Week10-Line-Free-Coach-Mind-Simulator-2026-11-13/test_gse_line_free_coach_mind.py"
+      ],
+      "pagerank_centrality": 0.00284,
+      "target_markets": [
+        "NFL_TOTALS",
+        "PLAYER_PROPS_PASSING",
+        "PLAYER_PROPS_KICKING"
+      ]
+    },
+    {
+      "mechanism": "discrete_count_negbin_zinb",
+      "corpus_docs_count": 62,
+      "textbook_pages_count": 53,
+      "total_evidence_hits": 115,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py"
+      ],
+      "pagerank_centrality": 0.00326,
+      "target_markets": [
+        "PLAYER_PROPS_TD_SCORING",
+        "PLAYER_PROPS_PASSING",
+        "PLAYER_PROPS_RECEIVING"
+      ]
+    },
+    {
+      "mechanism": "market_overreaction_fade_cod",
+      "corpus_docs_count": 113,
+      "textbook_pages_count": 1,
+      "total_evidence_hits": 114,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py"
+      ],
+      "pagerank_centrality": 0.00332,
+      "target_markets": [
+        "NFL_SPREADS",
+        "MARKET_MICROSTRUCTURE"
+      ]
+    },
+    {
+      "mechanism": "bradley_terry_elo_pairwise",
+      "corpus_docs_count": 86,
+      "textbook_pages_count": 23,
+      "total_evidence_hits": 109,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/kernels/corpus_deep_alpha_kernels_v4.py",
+        "intelligence/orchestration/gse_intelligence_dag_and_dspy_calibrator.py"
+      ],
+      "pagerank_centrality": 0.00366,
+      "target_markets": [
+        "NFL_SPREADS",
+        "NFL_ML"
+      ]
+    },
+    {
+      "mechanism": "empirical_bayes_hierarchical",
+      "corpus_docs_count": 90,
+      "textbook_pages_count": 5,
+      "total_evidence_hits": 95,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/jev/score_state_transition_model.py",
+        "intelligence/kernels/book_synthesized_alpha_kernels.py",
+        "intelligence/models/nfl_27season_market_residual_engine.py",
+        "intelligence/models/nfl_kalman_benter_game_engine.py",
+        "intelligence/models/prop_alpha_feature_and_projection_engine.py",
+        "intelligence/models/prop_alpha_v2_ngs_ftn_conserved.py",
+        "intelligence/models/prop_alpha_v3_pbp_vacancy_calibrated.py"
+      ],
+      "pagerank_centrality": 0.00366,
+      "target_markets": [
+        "PLAYER_PROPS_RECEIVING",
+        "PLAYER_PROPS_RUSHING",
+        "PLAYER_PROPS_PASSING"
+      ]
+    },
+    {
+      "mechanism": "heteroscedastic_quantile_regression",
+      "corpus_docs_count": 72,
+      "textbook_pages_count": 22,
+      "total_evidence_hits": 94,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/kernels/corpus_deep_alpha_kernels_v4.py",
+        "intelligence/models/prop_alpha_v4_11season_duckdb_splink.py"
+      ],
+      "pagerank_centrality": 0.00346,
+      "target_markets": [
+        "PLAYER_PROPS_RECEIVING",
+        "PLAYER_PROPS_RUSHING",
+        "PLAYER_PROPS_PASSING"
+      ]
+    },
+    {
+      "mechanism": "qb_kneeldown_garbage_time",
+      "corpus_docs_count": 81,
+      "textbook_pages_count": 7,
+      "total_evidence_hits": 88,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py"
+      ],
+      "pagerank_centrality": 0.00346,
+      "target_markets": [
+        "PLAYER_PROPS_RUSHING",
+        "NFL_SPREADS",
+        "NFL_TOTALS"
+      ]
+    },
+    {
+      "mechanism": "schedule_adjusted_epa_ridge",
+      "corpus_docs_count": 61,
+      "textbook_pages_count": 6,
+      "total_evidence_hits": 67,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py"
+      ],
+      "pagerank_centrality": 0.00306,
+      "target_markets": [
+        "NFL_SPREADS",
+        "NFL_TOTALS"
+      ]
+    },
+    {
+      "mechanism": "closing_line_value_clv",
+      "corpus_docs_count": 45,
+      "textbook_pages_count": 15,
+      "total_evidence_hits": 60,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/kernels/book_synthesized_alpha_kernels.py",
+        "intelligence/models/nfl_27season_market_residual_engine.py",
+        "intelligence/models/prop_alpha_feature_and_projection_engine.py",
+        "intelligence/models/prop_alpha_v2_ngs_ftn_conserved.py",
+        "intelligence/models/prop_alpha_v3_pbp_vacancy_calibrated.py",
+        "intelligence/models/prop_alpha_v4_11season_duckdb_splink.py"
+      ],
+      "pagerank_centrality": 0.00394,
+      "target_markets": [
+        "MARKET_MICROSTRUCTURE",
+        "BANKROLL_EXECUTION"
+      ]
+    },
+    {
+      "mechanism": "kicking_field_goal_physics",
+      "corpus_docs_count": 43,
+      "textbook_pages_count": 1,
+      "total_evidence_hits": 44,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/kernels/corpus_deep_alpha_kernels_v3.py"
+      ],
+      "pagerank_centrality": 0.00324,
+      "target_markets": [
+        "PLAYER_PROPS_KICKING"
+      ]
+    },
+    {
+      "mechanism": "referee_penalty_bias",
+      "corpus_docs_count": 39,
+      "textbook_pages_count": 3,
+      "total_evidence_hits": 42,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/kernels/corpus_deep_alpha_kernels_v4.py",
+        "intelligence/orchestration/gse_intelligence_dag_and_dspy_calibrator.py"
+      ],
+      "pagerank_centrality": 0.00304,
+      "target_markets": [
+        "NFL_TOTALS",
+        "NFL_SPREADS",
+        "PLAYER_PROPS_PASSING"
+      ]
+    },
+    {
+      "mechanism": "optimal_transport_sinkhorn",
+      "corpus_docs_count": 38,
+      "textbook_pages_count": 1,
+      "total_evidence_hits": 39,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/architecture/unified_quantitative_nfl_architecture.py",
+        "intelligence/coaching/downloads_architecture_and_whitening_kernels.py",
+        "intelligence/coaching/live_books_and_pdfs_executable_engine.py",
+        "intelligence/coaching/pm_sweep_convergence_kernels.py",
+        "intelligence/coaching/uncompressed_25k_repo_books_papers_routes_bridge.py",
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/dfs/dk_200pt_situational_dfs_and_projection_engine.py",
+        "intelligence/dfs/two_wave_200pt_full_information_iterative_perfection_engine.py",
+        "intelligence/foundry_bridge/shard_b_and_drive_master_compiler.py",
+        "intelligence/funnel/gse_27_skill_unified_execution_and_verification_engine.py",
+        "intelligence/funnel/gse_causal_looped_funnel_engine.py",
+        "intelligence/gates/sniper_stage5_conjunction_gate.py",
+        "intelligence/ingestion/masters_loader.py",
+        "intelligence/math/effective_theory_and_large_deviations.py",
+        "intelligence/math_core_bridge.py",
+        "intelligence/metrics/book_equations_to_stats_compiler.py",
+        "intelligence/native_kernels/__init__.py",
+        "intelligence/native_kernels/native_bridge.py",
+        "intelligence/ops/run_week10_quant_kernels.py",
+        "intelligence/providers/parallel_ai_client.py",
+        "intelligence/reasoning/understand_anything_and_session_librarian_engine.py",
+        "intelligence/routing/stealth_skeleton_external_eval_and_distillation.py",
+        "intelligence/routing/zero_waste_model_router.py",
+        "intelligence/telemetry/posthog_cloud_context_layer.py",
+        "intelligence/tests/test_downloads_architecture_and_whitening_kernels.py",
+        "intelligence/week10_engines_2026_11_13/GSE-30TB-Vault-FilmRoom-Bitemporal-and-Revenue-Engine-2026-11-13/gse_30tb_film_room_and_bitemporal_pipeline.py",
+        "intelligence/week10_engines_2026_11_13/GSE-30TB-Vault-FilmRoom-Bitemporal-and-Revenue-Engine-2026-11-13/test_gse_30tb_bitemporal.py",
+        "intelligence/week10_engines_2026_11_13/GSE-GSI-Dual-Use-TBI-and-Phase-Transition-Engine-2026-11-13/gsi_gse_dual_use_phase_transition_and_tbi_kernel.py",
+        "intelligence/week10_engines_2026_11_13/GSE-GSI-Dual-Use-TBI-and-Phase-Transition-Engine-2026-11-13/test_gsi_gse_dual_use_kernel.py",
+        "intelligence/week10_engines_2026_11_13/GSE-One-Mind-Autonomous-Business-OS-2026-11-13/gse_one_mind_autonomous_os.py",
+        "intelligence/week10_engines_2026_11_13/GSE-One-Mind-Autonomous-Business-OS-2026-11-13/test_gse_one_mind_os.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Week10-Line-Free-Coach-Mind-Simulator-2026-11-13/gse_line_free_coach_mind_week10_simulator.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Week10-Line-Free-Coach-Mind-Simulator-2026-11-13/test_gse_line_free_coach_mind.py",
+        "intelligence/week10_engines_2026_11_13/gse_18_master_equations_and_homography.py",
+        "intelligence/week10_engines_2026_11_13/gse_situational_coach_and_injury_engine.py",
+        "intelligence/week10_engines_2026_11_13/test_gse_18_master_equations.py",
+        "intelligence/week10_engines_2026_11_13/test_gse_situational_coach_engine.py"
+      ],
+      "pagerank_centrality": 0.00306,
+      "target_markets": [
+        "PLAYER_PROPS_RECEIVING",
+        "NFL_SPREADS"
+      ]
+    },
+    {
+      "mechanism": "kelly_criterion_convex",
+      "corpus_docs_count": 29,
+      "textbook_pages_count": 9,
+      "total_evidence_hits": 38,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/kernels/book_synthesized_alpha_kernels.py",
+        "intelligence/kernels/corpus_deep_alpha_kernels_v3.py"
+      ],
+      "pagerank_centrality": 0.00304,
+      "target_markets": [
+        "BANKROLL_EXECUTION"
+      ]
+    },
+    {
+      "mechanism": "copula_sgp_correlation",
+      "corpus_docs_count": 21,
+      "textbook_pages_count": 13,
+      "total_evidence_hits": 34,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py"
+      ],
+      "pagerank_centrality": 0.00304,
+      "target_markets": [
+        "PARLAY_SGP_CORRELATION"
+      ]
+    },
+    {
+      "mechanism": "conformal_prediction_aci",
+      "corpus_docs_count": 32,
+      "textbook_pages_count": 0,
+      "total_evidence_hits": 32,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/architecture/unified_quantitative_nfl_architecture.py",
+        "intelligence/calibration/correlated_prop_abstention_and_bayesian_kelly.py",
+        "intelligence/calibration/oof_logit_temp_calibration.py",
+        "intelligence/coaching/downloads_architecture_and_whitening_kernels.py",
+        "intelligence/coaching/google_drive_and_onedrive_omni_situational_engine.py",
+        "intelligence/coaching/mega_sweep_2026_11_06_wiring_engine.py",
+        "intelligence/coaching/sovereign_openai_eyi_execution_engine.py",
+        "intelligence/coaching/uncompressed_25k_repo_books_papers_routes_bridge.py",
+        "intelligence/coaching/universal_phase_transition_navier_stokes_sheaf_engine.py",
+        "intelligence/coaching/x_situational_layer2_compiler.py",
+        "intelligence/conformal_and_arrow_memory/__init__.py",
+        "intelligence/conformal_and_arrow_memory/packt_17repo_conformal_sports_arrow_and_agent_harness_engine.py",
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/dfs/dk_200pt_situational_dfs_and_projection_engine.py",
+        "intelligence/dfs/full_stack_post_sim_projection_and_200pt_dfs_orchestrator.py",
+        "intelligence/dfs/overnight_9model_fleet_projection_and_200pt_dfs_stress_tester.py",
+        "intelligence/dfs/two_wave_200pt_full_information_iterative_perfection_engine.py",
+        "intelligence/engine/motif_21papers_13datasets_cqr_and_pik_engine.py",
+        "intelligence/equations/equation_executor.py",
+        "intelligence/foundry_bridge/multi_lane_sovereign_extractor.py",
+        "intelligence/foundry_bridge/shard_b_and_drive_master_compiler.py",
+        "intelligence/foundry_bridge/sovereign_to_cognitive_router_wiring.py",
+        "intelligence/funnel/gse_causal_looped_funnel_engine.py",
+        "intelligence/gates/conformal_pass_discipline.py",
+        "intelligence/gates/gauntlet.py",
+        "intelligence/gates/sniper_stage5_conjunction_gate.py",
+        "intelligence/jev/jev_curate.py",
+        "intelligence/jev/jev_fetch.py",
+        "intelligence/jev/jev_fuse.py",
+        "intelligence/jev/jev_score.py",
+        "intelligence/jev/jev_write_outputs.py",
+        "intelligence/math_core_bridge.py",
+        "intelligence/metrics/book_equations_to_stats_compiler.py",
+        "intelligence/models/ocr_extracted_physics_and_trench_equations.py",
+        "intelligence/multi_agent_and_hybrid_memory/bojieli_ai_agent_book_and_multi_agent_patterns_engine.py",
+        "intelligence/ops/gse_143_skills_orchestrator_and_router.py",
+        "intelligence/ops/gse_gsi_qwencloud_free_router.py",
+        "intelligence/ops/openai_ecosystem_jules_and_opendots_engine.py",
+        "intelligence/reasoning/equation_gate.py",
+        "intelligence/reasoning/layers/L25_cross_layer_interaction_terms.py",
+        "intelligence/reasoning/layers/layer_registry.py",
+        "intelligence/research/corpus.py",
+        "intelligence/retrieval/pinecone_hybrid_corpus_index.py",
+        "intelligence/simulation/release_0740_cst_live_week9_simulations.py",
+        "intelligence/telemetry/posthog_cloud_context_layer.py",
+        "intelligence/tests/e2e/test_research_gates_e2e.py",
+        "intelligence/tests/test_downloads_architecture_and_whitening_kernels.py",
+        "intelligence/tests/test_master_plan_gates.py",
+        "intelligence/trust/__init__.py",
+        "intelligence/trust/enbpi.py",
+        "intelligence/trust/evidence_guard.py",
+        "intelligence/trust/tests/test_trust.py",
+        "intelligence/vision/research_mindset_features.py",
+        "intelligence/week10_engines_2026_11_13/GSE-30TB-Vault-FilmRoom-Bitemporal-and-Revenue-Engine-2026-11-13/gse_30tb_film_room_and_bitemporal_pipeline.py",
+        "intelligence/week10_engines_2026_11_13/GSE-30TB-Vault-FilmRoom-Bitemporal-and-Revenue-Engine-2026-11-13/test_gse_30tb_bitemporal.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Drive-Book-and-Research-Signal-Codex-2026-11-13/test_gse_sports_universe_physics.py",
+        "intelligence/week10_engines_2026_11_13/GSE-GSI-Dual-Use-TBI-and-Phase-Transition-Engine-2026-11-13/gsi_gse_dual_use_phase_transition_and_tbi_kernel.py",
+        "intelligence/week10_engines_2026_11_13/GSE-GSI-Dual-Use-TBI-and-Phase-Transition-Engine-2026-11-13/test_gsi_gse_dual_use_kernel.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Mind-Thermodynamics-and-T1-T8-Mutation-Harness-2026-11-13/gse_mind_thermodynamics_and_t1_t8_mutations.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Mind-Thermodynamics-and-T1-T8-Mutation-Harness-2026-11-13/test_gse_mind_and_t1_t8_mutations.py",
+        "intelligence/week10_engines_2026_11_13/GSE-One-Mind-Autonomous-Business-OS-2026-11-13/gse_one_mind_autonomous_os.py",
+        "intelligence/week10_engines_2026_11_13/GSE-One-Mind-Autonomous-Business-OS-2026-11-13/test_gse_one_mind_os.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Week10-Verified-Engine-Gate-Pack-2026-11-13/oof_logit_temp_calibration.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Week10-Verified-Engine-Gate-Pack-2026-11-13/test_master_plan_gates.py",
+        "intelligence/week10_engines_2026_11_13/gse_18_master_equations_and_homography.py",
+        "intelligence/week10_engines_2026_11_13/gse_situational_coach_and_injury_engine.py",
+        "intelligence/week10_engines_2026_11_13/test_gse_18_master_equations.py",
+        "intelligence/week10_engines_2026_11_13/test_gse_situational_coach_engine.py"
+      ],
+      "pagerank_centrality": 0.00284,
+      "target_markets": [
+        "BANKROLL_EXECUTION",
+        "NFL_SPREADS"
+      ]
+    },
+    {
+      "mechanism": "sheaf_multi_source_consistency",
+      "corpus_docs_count": 26,
+      "textbook_pages_count": 0,
+      "total_evidence_hits": 26,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/kernels/corpus_deep_alpha_kernels_v3.py",
+        "intelligence/models/prop_alpha_v4_11season_duckdb_splink.py",
+        "intelligence/orchestration/gse_intelligence_dag_and_dspy_calibrator.py",
+        "intelligence/warehouse/duckdb_splink_nfl_lakehouse.py"
+      ],
+      "pagerank_centrality": 0.00284,
+      "target_markets": [
+        "DATA_PIPELINE_INTEGRITY"
+      ]
+    },
+    {
+      "mechanism": "key_numbers_integer_push",
+      "corpus_docs_count": 18,
+      "textbook_pages_count": 5,
+      "total_evidence_hits": 23,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/kernels/book_synthesized_alpha_kernels.py",
+        "intelligence/models/nfl_27season_market_residual_engine.py",
+        "intelligence/models/nfl_kalman_benter_game_engine.py"
+      ],
+      "pagerank_centrality": 0.00384,
+      "target_markets": [
+        "NFL_SPREADS",
+        "NFL_TOTALS"
+      ]
+    },
+    {
+      "mechanism": "favorite_longshot_power_devig",
+      "corpus_docs_count": 14,
+      "textbook_pages_count": 8,
+      "total_evidence_hits": 22,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/kernels/corpus_deep_alpha_kernels_v4.py",
+        "intelligence/models/prop_alpha_v4_11season_duckdb_splink.py"
+      ],
+      "pagerank_centrality": 0.00324,
+      "target_markets": [
+        "MARKET_MICROSTRUCTURE",
+        "PLAYER_PROPS_TD_SCORING",
+        "NFL_ML"
+      ]
+    },
+    {
+      "mechanism": "target_share_conservation_llp",
+      "corpus_docs_count": 21,
+      "textbook_pages_count": 0,
+      "total_evidence_hits": 21,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/kernels/book_synthesized_alpha_kernels.py",
+        "intelligence/models/prop_alpha_v2_ngs_ftn_conserved.py",
+        "intelligence/models/prop_alpha_v4_11season_duckdb_splink.py"
+      ],
+      "pagerank_centrality": 0.00284,
+      "target_markets": [
+        "PLAYER_PROPS_RECEIVING",
+        "PLAYER_PROPS_RUSHING"
+      ]
+    },
+    {
+      "mechanism": "conditional_logit_benter",
+      "corpus_docs_count": 14,
+      "textbook_pages_count": 0,
+      "total_evidence_hits": 14,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/kernels/book_synthesized_alpha_kernels_v2.py",
+        "intelligence/models/game_alpha_v3_wheatcroft_sagarin_kalman.py",
+        "intelligence/models/nfl_kalman_benter_game_engine.py"
+      ],
+      "pagerank_centrality": 0.00284,
+      "target_markets": [
+        "NFL_SPREADS",
+        "NFL_ML",
+        "MARKET_MICROSTRUCTURE"
+      ]
+    },
+    {
+      "mechanism": "drive_pace_neutral_pass_rate",
+      "corpus_docs_count": 12,
+      "textbook_pages_count": 0,
+      "total_evidence_hits": 12,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/architecture/unified_quantitative_nfl_architecture.py",
+        "intelligence/audit/comprehensive_full_stack_and_engine_review.py",
+        "intelligence/calibration/correlated_prop_abstention_and_bayesian_kelly.py",
+        "intelligence/coaching/__init__.py",
+        "intelligence/coaching/base_data.py",
+        "intelligence/coaching/behavior.py",
+        "intelligence/coaching/build/build_pressure_answer.py",
+        "intelligence/coaching/build/build_tables.py",
+        "intelligence/coaching/causal_pace_and_penalty_discipline_engine.py",
+        "intelligence/coaching/coach_audit.py",
+        "intelligence/coaching/coach_risk.py",
+        "intelligence/coaching/compute_tendencies.py",
+        "intelligence/coaching/core_nfl_schemes_and_systems.py",
+        "intelligence/coaching/downloads_architecture_and_whitening_kernels.py",
+        "intelligence/coaching/downloads_social_radio_and_dfs_signals.py",
+        "intelligence/coaching/fingerprint.py",
+        "intelligence/coaching/gcp_ml_design_patterns_and_agent_workbench_engine.py",
+        "intelligence/coaching/google_drive_and_onedrive_omni_situational_engine.py",
+        "intelligence/coaching/gse_proprietary_metrics_benchmark_and_optimizer.py",
+        "intelligence/coaching/mega_sweep_2026_11_06_wiring_engine.py",
+        "intelligence/coaching/openai_math_721_manuscript_and_lean_engine.py",
+        "intelligence/coaching/pm_sweep_convergence_kernels.py",
+        "intelligence/coaching/proe.py",
+        "intelligence/coaching/qb_visual_cognitive_load.py",
+        "intelligence/coaching/refit_tau.py",
+        "intelligence/coaching/situational_layer2_compiler_51q.py",
+        "intelligence/coaching/situational_wp.py",
+        "intelligence/coaching/tempo.py",
+        "intelligence/coaching/tests/test_base_data.py",
+        "intelligence/coaching/tests/test_coaching.py",
+        "intelligence/coaching/trench_pocket_physics.py",
+        "intelligence/coaching/uncompressed_25k_repo_books_papers_routes_bridge.py",
+        "intelligence/coaching/universal_nfl_metric_and_situational_engine.py",
+        "intelligence/coaching/universal_phase_transition_navier_stokes_sheaf_engine.py",
+        "intelligence/coaching/wave8_hidden_game_eager_and_sports_quant_engine.py",
+        "intelligence/coaching/x_situational_layer2_compiler.py",
+        "intelligence/combining/__init__.py",
+        "intelligence/combining/afcrps.py",
+        "intelligence/combining/angular.py",
+        "intelligence/combining/audit.py",
+        "intelligence/combining/synthetic.py",
+        "intelligence/combining/tests/test_combining.py",
+        "intelligence/conformal_and_arrow_memory/packt_17repo_conformal_sports_arrow_and_agent_harness_engine.py",
+        "intelligence/context/context_packet_builder.py",
+        "intelligence/context/signal_pack_wire.py",
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/corpus_registry/open_access_cs_math_ml_and_agent_library_engine.py",
+        "intelligence/dfs/dk_200pt_situational_dfs_and_projection_engine.py",
+        "intelligence/dfs/full_stack_post_sim_projection_and_200pt_dfs_orchestrator.py",
+        "intelligence/dfs/two_wave_200pt_full_information_iterative_perfection_engine.py",
+        "intelligence/ecosystem/probabilistic_and_control_19_repo_engine.py",
+        "intelligence/ecosystem/scientific_and_agentic_15_repo_engine.py",
+        "intelligence/ecosystem/thirty_three_repo_frontier_integration_engine.py",
+        "intelligence/ecosystem/twelve_repo_frontier_integration_engine.py",
+        "intelligence/engine/__init__.py",
+        "intelligence/engine/motif_21papers_13datasets_cqr_and_pik_engine.py",
+        "intelligence/engines/__init__.py",
+        "intelligence/engines/backends.py",
+        "intelligence/engines/drift_monitor.py",
+        "intelligence/engines/ml_service_models/etkf.py",
+        "intelligence/engines/ml_service_models/irl.py",
+        "intelligence/engines/ml_service_models/tda.py",
+        "intelligence/engines/ml_service_tests/test_etkf.py",
+        "intelligence/engines/ml_service_tests/test_main.py",
+        "intelligence/engines/ml_service_tests/test_tda.py",
+        "intelligence/engines/space/app.py",
+        "intelligence/equations/equation_executor.py",
+        "intelligence/equations/honest_equation_executor.py",
+        "intelligence/equations/test_honest_equation_executor.py",
+        "intelligence/foundry_bridge/gcp_vision_ocr_rescue.py",
+        "intelligence/foundry_bridge/multi_lane_sovereign_extractor.py",
+        "intelligence/foundry_bridge/priority_downloads_deep_harvester.py",
+        "intelligence/foundry_bridge/sovereign_to_cognitive_router_wiring.py",
+        "intelligence/funnel/gse_27_skill_unified_execution_and_verification_engine.py",
+        "intelligence/gates/gauntlet.py",
+        "intelligence/ingestion/extraction_masters_and_sweeps_2026_11_10.py",
+        "intelligence/ingestion/linestar/pull_linestar_usage.py",
+        "intelligence/ingestion/masters_loader.py",
+        "intelligence/ingestion/motif_sweep_corpus_ingestor.py",
+        "intelligence/ingestion/nov7_9_sweep_and_112_csv_ingestor.py",
+        "intelligence/ingestion/rea_week6_funnel.py",
+        "intelligence/jev/move37_wfamily.py",
+        "intelligence/jev/score_state_transition_model.py",
+        "intelligence/kernels/book_synthesized_alpha_kernels_v2.py",
+        "intelligence/math/vmls_and_numpy_kernels.py",
+        "intelligence/memory/agentdb_memory_and_vector_engine.py",
+        "intelligence/metrics/book_equations_to_stats_compiler.py",
+        "intelligence/metrics/competitor_floor_and_front_office_micro_metrics_engine.py",
+        "intelligence/metrics/intel_loop_q52_q54_and_research_consolidation_2026_11_09.py",
+        "intelligence/models/game_alpha_v3_wheatcroft_sagarin_kalman.py",
+        "intelligence/models/hmnn_sequential_filter.py",
+        "intelligence/models/nfl_kalman_benter_game_engine.py",
+        "intelligence/models/period_and_total_engine.py",
+        "intelligence/models/prop_alpha_v2_ngs_ftn_conserved.py",
+        "intelligence/models/prop_alpha_v4_11season_duckdb_splink.py",
+        "intelligence/multi_agent_and_hybrid_memory/bojieli_ai_agent_book_and_multi_agent_patterns_engine.py",
+        "intelligence/newregime/__init__.py",
+        "intelligence/newregime/dgp.py",
+        "intelligence/newregime/drift.py",
+        "intelligence/newregime/feature_store.py",
+        "intelligence/newregime/maml.py",
+        "intelligence/newregime/nggp.py",
+        "intelligence/newregime/research_lanes.py",
+        "intelligence/newregime/rusty_backup.py",
+        "intelligence/newregime/tests/test_newregime.py",
+        "intelligence/nfl_analytics_and_injury_biomechanics/nfl_wp_ep_fantasy_textbook_and_injury_rtp_engine.py",
+        "intelligence/nfl_re/nfl_context_engine.py",
+        "intelligence/ops/antigravity_portal_and_google_workspace_bridge.py",
+        "intelligence/ops/gse_143_skills_orchestrator_and_router.py",
+        "intelligence/ops/gse_autonomous_platform_fabric.py",
+        "intelligence/ops/gse_gsi_qwencloud_free_router.py",
+        "intelligence/ops/gse_video_social_and_revenue_growth_engine.py",
+        "intelligence/ops/openai_ecosystem_jules_and_opendots_engine.py",
+        "intelligence/ops/wire_nov13_super_engines.py",
+        "intelligence/optimizer/alpha_target_ceiling_engine.py",
+        "intelligence/optimizer/shootout_velocity_engine.py",
+        "intelligence/physics/cylindrical_solver.py",
+        "intelligence/props/spatial_micro_metrics_prop_and_matchup_evaluator.py",
+        "intelligence/qb-behavior/build/build_protection_stress.py",
+        "intelligence/qb-behavior/build/build_starts.py",
+        "intelligence/qb-behavior/build/build_tables.py",
+        "intelligence/qb-behavior/build/build_trust_targets.py",
+        "intelligence/qb-behavior/src/qb_behavior/identity.py",
+        "intelligence/qb-behavior/src/qb_behavior/loader.py",
+        "intelligence/qb-behavior/tests/test_engine.py",
+        "intelligence/qb/__init__.py",
+        "intelligence/qb/common.py",
+        "intelligence/qb/luck.py",
+        "intelligence/qb/props.py",
+        "intelligence/qb/rgax.py",
+        "intelligence/ratings/__init__.py",
+        "intelligence/ratings/gelo.py",
+        "intelligence/ratings/relativize.py",
+        "intelligence/rea/rea_tool_design_and_analysis_optimizer.py",
+        "intelligence/reasoning/engine_plan_recovered_equations.py",
+        "intelligence/reasoning/equation_gate.py",
+        "intelligence/reasoning/layers/L02_totals_and_pace_prior.py",
+        "intelligence/reasoning/layers/L17_player_vs_scheme.py",
+        "intelligence/reasoning/layers/L19_pace_and_game_state_clock.py",
+        "intelligence/reasoning/layers/layer_registry.py",
+        "intelligence/reasoning/live_cognitive_self_improvement_engine.py",
+        "intelligence/reasoning/primitives/scheme.py",
+        "intelligence/reasoning/reasoning_workflow_assembler.py",
+        "intelligence/reasoning/signals.py",
+        "intelligence/retrieval/pinecone_hybrid_corpus_index.py",
+        "intelligence/routing/runpod_gpu_orchestrator.py",
+        "intelligence/routing/stealth_skeleton_external_eval_and_distillation.py",
+        "intelligence/sheaf_integrity/core/cycle_space.py",
+        "intelligence/sheaf_integrity/solutions/engineering_locks.py",
+        "intelligence/situational-graph/produce_sea_den_edges.py",
+        "intelligence/situational/x_and_ig_360_charting_32teams.py",
+        "intelligence/staking/alpha_governor.py",
+        "intelligence/staking/cvar.py",
+        "intelligence/staking/dgp.py",
+        "intelligence/staking/kelly.py",
+        "intelligence/staking/market.py",
+        "intelligence/staking/screening.py",
+        "intelligence/staking/variants.py",
+        "intelligence/telemetry/posthog_cloud_context_layer.py",
+        "intelligence/tests/_harness.py",
+        "intelligence/tests/e2e/test_pipeline_integration_e2e.py",
+        "intelligence/tests/e2e/test_research_gates_e2e.py",
+        "intelligence/tests/test_coaching_gates.py",
+        "intelligence/tests/test_master_plan_gates.py",
+        "intelligence/tests/test_multi_lane_sovereign_extractor.py",
+        "intelligence/tests/test_reasoning_engine.py",
+        "intelligence/tests/test_trust_signals.py",
+        "intelligence/tests/test_trust_signals_c06.py",
+        "intelligence/trends/nfl_multi_horizon_trends_and_pre_game_vision_engine.py",
+        "intelligence/trends/scores24_pfr_pff_ngs_unified_trend_engine.py",
+        "intelligence/trust-signals/clustering.py",
+        "intelligence/trust-signals/store.py",
+        "intelligence/trust/__init__.py",
+        "intelligence/trust/abstention.py",
+        "intelligence/trust/calibration.py",
+        "intelligence/trust/enbpi.py",
+        "intelligence/trust/tests/test_trust.py",
+        "intelligence/vision/field_homography_engine.py",
+        "intelligence/vision/hf_watch_pipeline_app.py",
+        "intelligence/vision/kalman_track.py",
+        "intelligence/vision/player_tracking_projection.py",
+        "intelligence/vision/route_geometry.py",
+        "intelligence/vision/skeletrack_bdb_validation.py",
+        "intelligence/vision/skeletrack_v2.py",
+        "intelligence/vision/tracklet_adapter.py",
+        "intelligence/voice_brain/voice_interface.py",
+        "intelligence/voice_brain/watchdog_daemon.py",
+        "intelligence/week10_engines_2026_11_13/GSE-30TB-Vault-FilmRoom-Bitemporal-and-Revenue-Engine-2026-11-13/gse_30tb_film_room_and_bitemporal_pipeline.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Belichick-Omni-Causal-World-Model-2026-11-13/gse_belichick_omni_causal_world_model.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Belichick-Omni-Causal-World-Model-2026-11-13/test_gse_belichick_omni_causal_world_model.py",
+        "intelligence/week10_engines_2026_11_13/GSE-GSI-Dual-Use-TBI-and-Phase-Transition-Engine-2026-11-13/test_gsi_gse_dual_use_kernel.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Mind-Thermodynamics-and-T1-T8-Mutation-Harness-2026-11-13/gse_mind_thermodynamics_and_t1_t8_mutations.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Mind-Thermodynamics-and-T1-T8-Mutation-Harness-2026-11-13/test_gse_mind_and_t1_t8_mutations.py",
+        "intelligence/week10_engines_2026_11_13/GSE-One-Mind-Autonomous-Business-OS-2026-11-13/gse_one_mind_autonomous_os.py",
+        "intelligence/week10_engines_2026_11_13/GSE-One-Mind-Autonomous-Business-OS-2026-11-13/test_gse_one_mind_os.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Week10-Line-Free-Coach-Mind-Simulator-2026-11-13/gse_line_free_coach_mind_week10_simulator.py",
+        "intelligence/week10_engines_2026_11_13/GSE-Week10-Verified-Engine-Gate-Pack-2026-11-13/test_master_plan_gates.py",
+        "intelligence/week10_engines_2026_11_13/gse_18_master_equations_and_homography.py",
+        "intelligence/week10_engines_2026_11_13/gse_situational_coach_and_injury_engine.py",
+        "intelligence/week10_engines_2026_11_13/test_gse_18_master_equations.py"
+      ],
+      "pagerank_centrality": 0.00284,
+      "target_markets": [
+        "NFL_TOTALS",
+        "PLAYER_PROPS_PASSING",
+        "PLAYER_PROPS_RECEIVING"
+      ]
+    },
+    {
+      "mechanism": "damped_trend_armstrong",
+      "corpus_docs_count": 9,
+      "textbook_pages_count": 1,
+      "total_evidence_hits": 10,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py"
+      ],
+      "pagerank_centrality": 0.00332,
+      "target_markets": [
+        "PLAYER_PROPS_PASSING",
+        "PLAYER_PROPS_RECEIVING",
+        "NFL_SPREADS"
+      ]
+    },
+    {
+      "mechanism": "online_hedge_expert_aggregation",
+      "corpus_docs_count": 10,
+      "textbook_pages_count": 0,
+      "total_evidence_hits": 10,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/kernels/book_synthesized_alpha_kernels.py",
+        "intelligence/models/game_alpha_v3_wheatcroft_sagarin_kalman.py",
+        "intelligence/models/nfl_27season_market_residual_engine.py",
+        "intelligence/models/nfl_kalman_benter_game_engine.py"
+      ],
+      "pagerank_centrality": 0.00284,
+      "target_markets": [
+        "NFL_SPREADS",
+        "MARKET_MICROSTRUCTURE"
+      ]
+    },
+    {
+      "mechanism": "dspy_metric_rule_optimization",
+      "corpus_docs_count": 0,
+      "textbook_pages_count": 0,
+      "total_evidence_hits": 0,
+      "status": "WIRED_VERIFIED",
+      "wired_modules": [
+        "intelligence/corpus/pageindex_lightrag_knowledge_graph.py",
+        "intelligence/orchestration/gse_intelligence_dag_and_dspy_calibrator.py"
+      ],
+      "pagerank_centrality": 0.00284,
+      "target_markets": [
+        "DATA_PIPELINE_INTEGRITY",
+        "MARKET_MICROSTRUCTURE"
+      ]
+    }
+  ],
+  "corpus_sample_formulas": {
+    "kalman_state_space": [
+      "P(Y=win|x)=p]=p? The paper defines calibration via bins. Could mention.",
+      "J(x0; u0,...)=g_N(x_N)+sum g_k [PAGE 23]. system x_{k+1}=f_k(x_k,u_k).",
+      "c(t)= (1-\u03bb)c_a + \u03bb c_b where \u03bb=(t-t_a)/(t_b-t_a). Units pixels; breakdown gap large -> straight"
+    ],
+    "bradley_terry_elo_pairwise": [
+      "P(Y=win|x)=p]=p? The paper defines calibration via bins. Could mention.",
+      "tr(L)=2\" etc.",
+      "P(i beats j)=1/(1+e^{-(\u03b8_i^*\u2212\u03b8_j^*)}), [PAGE 2]"
+    ],
+    "discrete_count_negbin_zinb": [
+      "P(Y=win|x)=p]=p? The paper defines calibration via bins. Could mention.",
+      "P(W)=R_s^2/(R_s^2+R_a^2), exponent derived 1.77 for MLB 2015-19. \u0394OPS = OPS_s - OPS_a? Need fro",
+      "dG(u,v)=\u221e convention, 1/\u221e=0; zero betweenness for ~70% users (page 28)"
+    ],
+    "markov_snap_simulation": [
+      "P(Y=win|x)=p]=p? The paper defines calibration via bins. Could mention.",
+      "p(S_i=1|L_o,L_d,\u03b3,\u03b2)=\u03c3( e\u03b3_i + ((e\u03b3_i -1)/4) \u03a3_{k\u2208L_o,k\u2260i} e\u03b3_k )",
+      "p_r(v,t) = \u03c3(f_\u03b8(v,t)) for xReceiver; p_p(v,t) = \u03c3(g_\u03b8(v,t)) xPass; p_t(v,t) = \u03c3(h_\u03b8(v,t)) xThreat. N"
+    ],
+    "calibration_brier_ece": [
+      "P(Y=win|x)=p]=p? The paper defines calibration via bins. Could mention.",
+      "omega(t) = [T, T_d, u, \\theta, h, V]$ at intervals $t \\in \\{1,\\dots,N\\}$.",
+      "C_D(i)=deg(i)/(N-1) dimensionless; betweenness C_B(i)=sum sigma_st(i)/sigma_st; eigenvector centr"
+    ],
+    "cox_survival_injury_hazard": [
+      "\\mathcal{C} = \\frac{|\\mathcal{P}_{\\text{transmitted}}|}{|\\mathcal{P}_{\\text{declared}}|} = \\frac{1}{320} = 3.125\\times10^{-3}\\ \\text{(dimensionless)}",
+      "p(S_i=1|L_o,L_d,\u03b3,\u03b2)=\u03c3( e\u03b3_i + ((e\u03b3_i -1)/4) \u03a3_{k\u2208L_o,k\u2260i} e\u03b3_k )",
+      "S_AWPTAS(t)=GCS(t)+M(t), GCS\u2208[3,15], M\u2208[0,3], S\u2208[3,18]; out of PTA iff S=18/18. At 4 hours if <18/18 c"
+    ],
+    "anytime_valid_evalue_cs": [
+      "J(x0; u0,...)=g_N(x_N)+sum g_k [PAGE 23]. system x_{k+1}=f_k(x_k,u_k).",
+      "P(i beats j)=1/(1+e^{-(\u03b8_i^*\u2212\u03b8_j^*)}), [PAGE 2]",
+      "H(\\text{key} \\mid \\text{git history}) = 0\\)."
+    ],
+    "player_tracking_route_coverage": [
+      "C_D(i)=deg(i)/(N-1) dimensionless; betweenness C_B(i)=sum sigma_st(i)/sigma_st; eigenvector centr",
+      "c(t)= (1-\u03bb)c_a + \u03bb c_b where \u03bb=(t-t_a)/(t_b-t_a). Units pixels; breakdown gap large -> straight",
+      "N(D_k;0,\u03c3^2) = 1/(sqrt(2\u03c0)\u03c3) exp{ -D_k^2/(2\u03c3^2) }. Need be precise."
+    ],
+    "market_overreaction_fade_cod": [
+      "V(t) = \\int_0^\\infty e^{-rt} \\pi(t) dt \\) or something. But I must not make it a toy equation; I",
+      "P(p|context) = \\sum_{k} w_k P_k(p|context_k) \\).",
+      "Pr(y=1|x) = \u03a6(xb). Coefficients negative and significant for rounds 1-3 when variables used alone. Whe"
+    ],
+    "key_numbers_integer_push": [
+      "pest(x,y) = p(x,y) + k * vt(x,y)",
+      "pi(\\mathbf{X}; K, [R|t]) = K [R|t] \\tilde{\\mathbf{X}}, pixel coordinates; reprojection error \\epsilon = ||\\mathbf{p}_",
+      "sqrt(.5*.5/100)=0.05. Who 16/100=.32, SE=sqrt(.32*.68/100)=0.0466. All plausible = correct+plausible: What"
+    ],
+    "closing_line_value_clv": [
+      "E(\u03a0) = p_real \u00d7 payoff(outcome materializes) + (1\u2212p_real) \u00d7 payoff(outcome does not materialize).",
+      "P(k;n,p) = C(n,k) p^k (1-p)^(n-k)",
+      "Pr(H=1|x)=exp(w^T x)/(1+exp(w^T x)); units: probability dimensionless; features normalized; breakdow"
+    ],
+    "optimal_transport_sinkhorn": [
+      "P(p|context) = \\sum_{k} w_k P_k(p|context_k) \\).",
+      "g(x; \u03bc,\u03a3) = (2\u03c0)^{-d} [\u220f det \u03a3_k]^{-1/2} exp(-1/2 \u2211 (\u03bc_k-x_k)^T \u03a3_k^{-1}(\u03bc_k-x_k)),",
+      "u(l+1)=a/Kv(l), etc."
+    ],
+    "qb_kneeldown_garbage_time": [
+      "P(p|context) = \\sum_{k} w_k P_k(p|context_k) \\).",
+      "Ceil(1.5)=2 not 1. k = floor(d)+1? floor(1.5)+1=2 not 1. k = floor(d) for d\u22651? floor(1.5)=1; floor(2",
+      "P(S_i = 1 | touch, L_o, L_d) = \u03c3(\u03b3_i + offset_teammate - \u03a3_{j\u2208L_d} w_{ij} \u03b2_j)"
+    ],
+    "weather_wind_drag_physics": [
+      "P(p|context) = \\sum_{k} w_k P_k(p|context_k) \\).",
+      "sqrt(\u03bb_k) = Corr(x_j, F_k), dimensionless [-1,1]. Need use exact loadings. For speed and type: type lo",
+      "logit(p_t)=\u03b20+\u03b21 C_t. Singularity: if D_t=0 undefined. For adjusted sack rate: league-wide sack rate"
+    ],
+    "sheaf_multi_source_consistency": [
+      "J(A,B) = |A \u2229 B| / |A \u222a B| (dimensionless, information-theoretic overlap). Use Shannon entropy H(S)",
+      "H(X) = -\u03a3 p log p. Units: bits. Breakdown regimes: when p(missing) > threshold, graph disconnecte",
+      "H(X) = -\u03a3 p log p. Duplicates reduce cardinality. I can formalize OCR error channel: observed tex"
+    ],
+    "damped_trend_armstrong": [
+      "J(A,B) = |A \u2229 B| / |A \u222a B| (dimensionless, information-theoretic overlap). Use Shannon entropy H(S)",
+      "p(y|x,z)=p(y|x) if z ignored conditional; if z affects y beyond x, then omitted variable bias. But",
+      "logit(\u03c0_tk) = \u03b2_{0,p} + \u03b2_1 home + ... + S_tk."
+    ],
+    "referee_penalty_bias": [
+      "J(A,B) = |A \u2229 B| / |A \u222a B| (dimensionless, information-theoretic overlap). Use Shannon entropy H(S)",
+      "S(t) = f(d(t), \\dot{d}(t))$ where $d(t)$ is distance in meters, $\\dot{d}(t)$ in m/s.",
+      "P(A3) = 0.917 (Turning Head Kick, 91.7%)."
+    ],
+    "heteroscedastic_quantile_regression": [
+      "R(\u2206t) = {x : \u03c4(x) \u2264 \u2206t}. This connects time output to reachable area metric.",
+      "N(0,I) => probit \u03c0_i = \u03a6(X_i \u03b2 + Z_i \u03b7). \u03b5 logistic => logit \u03c0_i = X_i \u03b2 + Z_i \u03b7. Z_i has +1 for h",
+      "Var(Si|yi) = k(yi)\u00b7\u03b8\u00b2(yi) = \u03b22 (constant variance? Wait, they say \u03c3\u00b2(yi) = \u03b22, but then \u03b8\u00b2 would need t"
+    ],
+    "conditional_logit_benter": [
+      "P(pass i\u2192j | pass between i,j) = exp(V^j)/(exp(V^i)+exp(V^j)) = logistic(V^j - V^i). Likelihood sum log P. They wrote V^j -",
+      "max(5,16-20)=5? Wait equation says x is distance from opposition try line? In Section 3.1: x distance f",
+      "L(z)=1/(1+e^{-z}), probability dimensionless in [0,1]."
+    ],
+    "empirical_bayes_hierarchical": [
+      "logit(p_i)=... with variables. Units: probability dimensionless, OR dimensionless. Mention assumption",
+      "P(Y(s) = 1 | X^Atk, X^Def, s) = \u03c3(\u03b1 + X^Atk_i \u03b2^Atk + X^Def_i \u03b2^Def + Z(s))",
+      "f(\u03b4;\u00b5,\u03b1)=1/\u0393(\u03b1)(\u03b1/\u00b5)^\u03b1 \u03b4^{\u03b1-1} exp(-\u03b1\u03b4/\u00b5), \u03b4>0."
+    ],
+    "kelly_criterion_convex": [
+      "P(W)=R_s^2/(R_s^2+R_a^2), exponent derived 1.77 for MLB 2015-19. \u0394OPS = OPS_s - OPS_a? Need fro",
+      "H(C) = - sum p(c) log p(c) over dossiers, raw files, codes.",
+      "P(Yhat=Y | Phat=p)=p. classwise-ECE formula. Kelly formula k = (pb - q)/b, but \"b\" potential winnings on wage"
+    ],
+    "favorite_longshot_power_devig": [
+      "R(s_i) = N - rank(s_i) + 1 or similar (score 97 for rank 3 of 100 means score = N - rank = 97? Actu",
+      "BS_i(p\u0304)= average member BS - average squared distance from mean? Actually decomposition: E[(p_m-y)^",
+      "P(Y=1)=P_ij, sum P=1."
+    ],
+    "drive_pace_neutral_pass_rate": [
+      "V(s) = max_a E[r + \u03b3 V(s')]. Units: points, seconds, yards. But avoid ratios? Gamma dimensionless",
+      "P(A Wins | A Pos) = 0.599, P(B Wins | A Pos) = 0.389, P(EOG Tie | A Pos) = 0.017.",
+      "P_adopt(i,t) = \u03c3(\u03b2 \u0394U_i(t) + \u03b3 M_i(t) - \u03ba C_i(t) + \u03b5), \u03c3 logistic. Units: \u0394U points per possession? M med"
+    ],
+    "kicking_field_goal_physics": [
+      "g(\\mathbb{E}[Y_{ij} \\mid \\mathbf{X}_{ij}]) = \\beta_0 + \\sum_{k=1}^{p} \\beta_k X_{k,ij}$",
+      "P(Home Win | State) = (Number of simulations where Home wins) / N [PAGE 5]",
+      "max(5,16-20)=5? Wait equation says x is distance from opposition try line? In Section 3.1: x distance f"
+    ],
+    "copula_sgp_correlation": [
+      "ri(t) = vi(t); v = dj - ri(t); beta = arccos(u\u00b7v/(||u||||v||)+eps). But source says \u03c4\u03b2(t) = ||u||\u22c5",
+      "S(t) = f(d(t), \\dot{d}(t))$ where $d(t)$ is distance in meters, $\\dot{d}(t)$ in m/s.",
+      "i(en+1) = maxk e(k) i /b(k) n+1 \u2264 maxk e(k) i /Lk = \u03c3ub i.\""
+    ],
+    "schedule_adjusted_epa_ridge": [
+      "s_h(d)=0.7\\,s_{\\cos}(q,d)+0.3\\,\\tilde{s}_{BM25}(d)",
+      "S(t) = f(d(t), \\dot{d}(t))$ where $d(t)$ is distance in meters, $\\dot{d}(t)$ in m/s.",
+      "H(p) = -\\sum p \\log p \\) bits."
+    ],
+    "conformal_prediction_aci": [
+      "Pr(H=1|x)=exp(w^T x)/(1+exp(w^T x)); units: probability dimensionless; features normalized; breakdow",
+      "L_D(C)=P(y notin C(x)) [dimensionless probability]. PAC: P_{Z~D^n}[L_D(C)<=\u03b5]>=1-\u03b4. Threshold: \\h",
+      "H(p) = -\\sum p \\log p \\) bits."
+    ],
+    "online_hedge_expert_aggregation": [
+      "Pr(H=1|x)=exp(w^T x)/(1+exp(w^T x)); units: probability dimensionless; features normalized; breakdow",
+      "Regret_T(A)=sup_{f_1,...,f_T subset F}(sum ft(x_t^A)-min_{x in K} sum ft(x)) [PAGE 25]. Units: loss di",
+      "T(s,a,s')=1 [PAGE 51, Eq 2.1]"
+    ],
+    "target_share_conservation_llp": [
+      "R(x) = ...\" but formatting not exact. We can cite equations with page. Need exact [PAGE N] marker",
+      "\\Psi(X,S,I) = \\frac{1}{Z}\\Psi_I(X^1,S^1,I^1)\\prod_{t=2}^{N}\\left[\\Psi_X(X^{t-1},S^{t-1},X^t)\\Psi_S(S^{t-1},S^t)\\Psi_I(X^t,S^t,I^t)\\right]",
+      "C(p,pos) = sum over s of I. Unanimity threshold. Use LaTeX. Units: dimensionless counts, selectors as"
+    ]
+  }
+}

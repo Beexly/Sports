@@ -1,0 +1,1532 @@
+{
+  "doctrine": "ZERO_BOOK_COPYING_PROP_CONFLUENCE_V8_CHAMPION_ROUTER_BK32_BK33",
+  "elapsed_sec": 542.55,
+  "mlflow_openlineage_run_id": "627c45558f841fed",
+  "causal_2025_oos_champion_routing": {
+    "rec_yds": {
+      "winner_subset": "v6_master_235",
+      "metric": "mae_2025_oos",
+      "v5_compact_166": 18.21542,
+      "v6_master_235": 18.0213,
+      "delta_v6_minus_v5": -0.19412,
+      "n_2025_oos": 4287
+    },
+    "receptions": {
+      "winner_subset": "v6_master_235",
+      "metric": "mae_2025_oos",
+      "v5_compact_166": 1.40212,
+      "v6_master_235": 1.38652,
+      "delta_v6_minus_v5": -0.0156,
+      "n_2025_oos": 4055
+    },
+    "rush_yds": {
+      "winner_subset": "v6_master_235",
+      "metric": "mae_2025_oos",
+      "v5_compact_166": 18.99656,
+      "v6_master_235": 18.78677,
+      "delta_v6_minus_v5": -0.20979,
+      "n_2025_oos": 1813
+    },
+    "carries": {
+      "winner_subset": "v5_compact_166",
+      "metric": "mae_2025_oos",
+      "v5_compact_166": 3.07657,
+      "v6_master_235": 3.08428,
+      "delta_v6_minus_v5": 0.00771,
+      "n_2025_oos": 1821
+    },
+    "pass_yds": {
+      "winner_subset": "v5_compact_166",
+      "metric": "mae_2025_oos",
+      "v5_compact_166": 62.21101,
+      "v6_master_235": 68.14294,
+      "delta_v6_minus_v5": 5.93193,
+      "n_2025_oos": 591
+    },
+    "pass_att": {
+      "winner_subset": "v5_compact_166",
+      "metric": "mae_2025_oos",
+      "v5_compact_166": 7.49588,
+      "v6_master_235": 9.06677,
+      "delta_v6_minus_v5": 1.57089,
+      "n_2025_oos": 591
+    },
+    "pass_comp": {
+      "winner_subset": "v5_compact_166",
+      "metric": "mae_2025_oos",
+      "v5_compact_166": 5.12558,
+      "v6_master_235": 6.02711,
+      "delta_v6_minus_v5": 0.90152,
+      "n_2025_oos": 586
+    },
+    "pass_tds": {
+      "winner_subset": "v5_compact_166",
+      "metric": "mae_2025_oos",
+      "v5_compact_166": 0.8873,
+      "v6_master_235": 0.8877,
+      "delta_v6_minus_v5": 0.0004,
+      "n_2025_oos": 579
+    },
+    "pass_int": {
+      "winner_subset": "v6_master_235",
+      "metric": "mae_2025_oos",
+      "v5_compact_166": 0.64037,
+      "v6_master_235": 0.63627,
+      "delta_v6_minus_v5": -0.0041,
+      "n_2025_oos": 554
+    },
+    "anytime_td": {
+      "winner_subset": "v5_compact_166",
+      "metric": "brier_2025_oos",
+      "v5_compact_166": 0.1663,
+      "v6_master_235": 0.16652,
+      "delta_v6_minus_v5": 0.00022,
+      "n_2025_oos": 3788
+    }
+  },
+  "oos_2026_w1_10_mae_and_bk32_ablation": {
+    "rec_yds": {
+      "winner_subset": "v6_master_235",
+      "naive_l8": 19.84686,
+      "champion_raw": 19.10986,
+      "champion_plus_bk32": 19.11913,
+      "beats_naive": true,
+      "bk32_delta": 0.00927
+    },
+    "receptions": {
+      "winner_subset": "v6_master_235",
+      "naive_l8": 1.48975,
+      "champion_raw": 1.44157,
+      "champion_plus_bk32": 1.44219,
+      "beats_naive": true,
+      "bk32_delta": 0.00062
+    },
+    "rush_yds": {
+      "winner_subset": "v6_master_235",
+      "naive_l8": 20.37414,
+      "champion_raw": 19.09943,
+      "champion_plus_bk32": 19.07424,
+      "beats_naive": true,
+      "bk32_delta": -0.02519
+    },
+    "carries": {
+      "winner_subset": "v5_compact_166",
+      "naive_l8": 3.44188,
+      "champion_raw": 3.13111,
+      "champion_plus_bk32": 3.12884,
+      "beats_naive": true,
+      "bk32_delta": -0.00227
+    },
+    "pass_yds": {
+      "winner_subset": "v5_compact_166",
+      "naive_l8": 69.14581,
+      "champion_raw": 63.45602,
+      "champion_plus_bk32": 63.66577,
+      "beats_naive": true,
+      "bk32_delta": 0.20976
+    },
+    "pass_att": {
+      "winner_subset": "v5_compact_166",
+      "naive_l8": 8.4045,
+      "champion_raw": 7.53948,
+      "champion_plus_bk32": 7.58334,
+      "beats_naive": true,
+      "bk32_delta": 0.04386
+    },
+    "pass_comp": {
+      "winner_subset": "v5_compact_166",
+      "naive_l8": 5.74003,
+      "champion_raw": 5.27451,
+      "champion_plus_bk32": 5.29835,
+      "beats_naive": true,
+      "bk32_delta": 0.02383
+    },
+    "pass_tds": {
+      "winner_subset": "v5_compact_166",
+      "naive_l8": 0.91551,
+      "champion_raw": 0.89951,
+      "champion_plus_bk32": 0.89864,
+      "beats_naive": true,
+      "bk32_delta": -0.00088
+    },
+    "pass_int": {
+      "winner_subset": "v6_master_235",
+      "naive_l8": 0.63354,
+      "champion_raw": 0.6228,
+      "champion_plus_bk32": 0.62202,
+      "beats_naive": true,
+      "bk32_delta": -0.00078
+    },
+    "anytime_td": {
+      "winner_subset": "v5_compact_166",
+      "naive_l8": 0.18328,
+      "champion_raw": 0.16387,
+      "champion_plus_bk32": 0.1644,
+      "beats_naive": true,
+      "bk32_delta": 0.00052
+    }
+  },
+  "bk33_2025_oos_conformal_and_catalyst_calibrators": {
+    "rec_yds": {
+      "conformal_q_hat": 1.4156,
+      "alpha": 0.2,
+      "base_hit_rate": 0.6363,
+      "catalyst_weights": {
+        "C1": 0.967,
+        "C2": 0.9686,
+        "C3": 1.2617,
+        "C4": 1.2179,
+        "C5": 1.0605,
+        "C6": 1.2134,
+        "C7": 0.8407,
+        "C8": 0.9384
+      },
+      "catalyst_diagnostics": {
+        "C1": {
+          "n": 2925,
+          "raw_hit_rate": 0.6308,
+          "shrunk_hit_rate": 0.6308,
+          "lift_vs_base": -0.0055,
+          "weight": 0.967
+        },
+        "C2": {
+          "n": 3865,
+          "raw_hit_rate": 0.631,
+          "shrunk_hit_rate": 0.6311,
+          "lift_vs_base": -0.0052,
+          "weight": 0.9686
+        },
+        "C3": {
+          "n": 2327,
+          "raw_hit_rate": 0.6807,
+          "shrunk_hit_rate": 0.68,
+          "lift_vs_base": 0.0436,
+          "weight": 1.2617
+        },
+        "C4": {
+          "n": 2207,
+          "raw_hit_rate": 0.6733,
+          "shrunk_hit_rate": 0.6727,
+          "lift_vs_base": 0.0363,
+          "weight": 1.2179
+        },
+        "C5": {
+          "n": 1732,
+          "raw_hit_rate": 0.6467,
+          "shrunk_hit_rate": 0.6464,
+          "lift_vs_base": 0.0101,
+          "weight": 1.0605
+        },
+        "C6": {
+          "n": 2976,
+          "raw_hit_rate": 0.6724,
+          "shrunk_hit_rate": 0.6719,
+          "lift_vs_base": 0.0356,
+          "weight": 1.2134
+        },
+        "C7": {
+          "n": 2273,
+          "raw_hit_rate": 0.6093,
+          "shrunk_hit_rate": 0.6098,
+          "lift_vs_base": -0.0265,
+          "weight": 0.8407
+        },
+        "C8": {
+          "n": 3160,
+          "raw_hit_rate": 0.6259,
+          "shrunk_hit_rate": 0.6261,
+          "lift_vs_base": -0.0103,
+          "weight": 0.9384
+        }
+      }
+    },
+    "receptions": {
+      "conformal_q_hat": 1.5867,
+      "alpha": 0.2,
+      "base_hit_rate": 0.6345,
+      "catalyst_weights": {
+        "C1": 1.1725,
+        "C2": 0.983,
+        "C3": 1.1921,
+        "C4": 1.154,
+        "C5": 1.0734,
+        "C6": 1.101,
+        "C7": 0.9846,
+        "C8": 0.9531
+      },
+      "catalyst_diagnostics": {
+        "C1": {
+          "n": 2988,
+          "raw_hit_rate": 0.6637,
+          "shrunk_hit_rate": 0.6633,
+          "lift_vs_base": 0.0287,
+          "weight": 1.1725
+        },
+        "C2": {
+          "n": 3790,
+          "raw_hit_rate": 0.6317,
+          "shrunk_hit_rate": 0.6317,
+          "lift_vs_base": -0.0028,
+          "weight": 0.983
+        },
+        "C3": {
+          "n": 2223,
+          "raw_hit_rate": 0.6671,
+          "shrunk_hit_rate": 0.6665,
+          "lift_vs_base": 0.032,
+          "weight": 1.1921
+        },
+        "C4": {
+          "n": 2219,
+          "raw_hit_rate": 0.6607,
+          "shrunk_hit_rate": 0.6602,
+          "lift_vs_base": 0.0257,
+          "weight": 1.154
+        },
+        "C5": {
+          "n": 1448,
+          "raw_hit_rate": 0.6471,
+          "shrunk_hit_rate": 0.6468,
+          "lift_vs_base": 0.0122,
+          "weight": 1.0734
+        },
+        "C6": {
+          "n": 3094,
+          "raw_hit_rate": 0.6516,
+          "shrunk_hit_rate": 0.6514,
+          "lift_vs_base": 0.0168,
+          "weight": 1.101
+        },
+        "C7": {
+          "n": 1975,
+          "raw_hit_rate": 0.6319,
+          "shrunk_hit_rate": 0.632,
+          "lift_vs_base": -0.0026,
+          "weight": 0.9846
+        },
+        "C8": {
+          "n": 2887,
+          "raw_hit_rate": 0.6266,
+          "shrunk_hit_rate": 0.6267,
+          "lift_vs_base": -0.0078,
+          "weight": 0.9531
+        }
+      }
+    },
+    "rush_yds": {
+      "conformal_q_hat": 1.493,
+      "alpha": 0.2,
+      "base_hit_rate": 0.6238,
+      "catalyst_weights": {
+        "C1": 1.1263,
+        "C2": 0.8863,
+        "C3": 1.2194,
+        "C4": 1.1445,
+        "C5": 0.9106,
+        "C6": 0.8463,
+        "C7": 1.0765,
+        "C8": 0.9209
+      },
+      "catalyst_diagnostics": {
+        "C1": {
+          "n": 1278,
+          "raw_hit_rate": 0.6455,
+          "shrunk_hit_rate": 0.6449,
+          "lift_vs_base": 0.0211,
+          "weight": 1.1263
+        },
+        "C2": {
+          "n": 1385,
+          "raw_hit_rate": 0.6043,
+          "shrunk_hit_rate": 0.6049,
+          "lift_vs_base": -0.0189,
+          "weight": 0.8863
+        },
+        "C3": {
+          "n": 976,
+          "raw_hit_rate": 0.6619,
+          "shrunk_hit_rate": 0.6604,
+          "lift_vs_base": 0.0366,
+          "weight": 1.2194
+        },
+        "C4": {
+          "n": 940,
+          "raw_hit_rate": 0.6489,
+          "shrunk_hit_rate": 0.6479,
+          "lift_vs_base": 0.0241,
+          "weight": 1.1445
+        },
+        "C5": {
+          "n": 671,
+          "raw_hit_rate": 0.608,
+          "shrunk_hit_rate": 0.6089,
+          "lift_vs_base": -0.0149,
+          "weight": 0.9106
+        },
+        "C6": {
+          "n": 545,
+          "raw_hit_rate": 0.5963,
+          "shrunk_hit_rate": 0.5982,
+          "lift_vs_base": -0.0256,
+          "weight": 0.8463
+        },
+        "C7": {
+          "n": 981,
+          "raw_hit_rate": 0.6371,
+          "shrunk_hit_rate": 0.6366,
+          "lift_vs_base": 0.0128,
+          "weight": 1.0765
+        },
+        "C8": {
+          "n": 1121,
+          "raw_hit_rate": 0.6102,
+          "shrunk_hit_rate": 0.6106,
+          "lift_vs_base": -0.0132,
+          "weight": 0.9209
+        }
+      }
+    },
+    "carries": {
+      "conformal_q_hat": 1.5215,
+      "alpha": 0.2,
+      "base_hit_rate": 0.6266,
+      "catalyst_weights": {
+        "C1": 1.0808,
+        "C2": 0.9809,
+        "C3": 1.3166,
+        "C4": 1.2573,
+        "C5": 0.8012,
+        "C6": 1.0486,
+        "C7": 1.1229,
+        "C8": 0.9805
+      },
+      "catalyst_diagnostics": {
+        "C1": {
+          "n": 1335,
+          "raw_hit_rate": 0.6404,
+          "shrunk_hit_rate": 0.64,
+          "lift_vs_base": 0.0135,
+          "weight": 1.0808
+        },
+        "C2": {
+          "n": 1638,
+          "raw_hit_rate": 0.6233,
+          "shrunk_hit_rate": 0.6234,
+          "lift_vs_base": -0.0032,
+          "weight": 0.9809
+        },
+        "C3": {
+          "n": 964,
+          "raw_hit_rate": 0.6815,
+          "shrunk_hit_rate": 0.6793,
+          "lift_vs_base": 0.0528,
+          "weight": 1.3166
+        },
+        "C4": {
+          "n": 819,
+          "raw_hit_rate": 0.6716,
+          "shrunk_hit_rate": 0.6695,
+          "lift_vs_base": 0.0429,
+          "weight": 1.2573
+        },
+        "C5": {
+          "n": 469,
+          "raw_hit_rate": 0.5906,
+          "shrunk_hit_rate": 0.5934,
+          "lift_vs_base": -0.0331,
+          "weight": 0.8012
+        },
+        "C6": {
+          "n": 844,
+          "raw_hit_rate": 0.6351,
+          "shrunk_hit_rate": 0.6347,
+          "lift_vs_base": 0.0081,
+          "weight": 1.0486
+        },
+        "C7": {
+          "n": 943,
+          "raw_hit_rate": 0.6479,
+          "shrunk_hit_rate": 0.6471,
+          "lift_vs_base": 0.0205,
+          "weight": 1.1229
+        },
+        "C8": {
+          "n": 1197,
+          "raw_hit_rate": 0.6232,
+          "shrunk_hit_rate": 0.6233,
+          "lift_vs_base": -0.0032,
+          "weight": 0.9805
+        }
+      }
+    },
+    "pass_yds": {
+      "conformal_q_hat": 1.6066,
+      "alpha": 0.2,
+      "base_hit_rate": 0.6379,
+      "catalyst_weights": {
+        "C1": 1.1132,
+        "C2": 0.8671,
+        "C3": 1.4649,
+        "C4": 1.3281,
+        "C5": 0.8848,
+        "C6": 1.1301,
+        "C7": 1.022,
+        "C8": 0.976
+      },
+      "catalyst_diagnostics": {
+        "C1": {
+          "n": 480,
+          "raw_hit_rate": 0.6583,
+          "shrunk_hit_rate": 0.6568,
+          "lift_vs_base": 0.0189,
+          "weight": 1.1132
+        },
+        "C2": {
+          "n": 539,
+          "raw_hit_rate": 0.6141,
+          "shrunk_hit_rate": 0.6157,
+          "lift_vs_base": -0.0222,
+          "weight": 0.8671
+        },
+        "C3": {
+          "n": 169,
+          "raw_hit_rate": 0.7337,
+          "shrunk_hit_rate": 0.7154,
+          "lift_vs_base": 0.0775,
+          "weight": 1.4649
+        },
+        "C4": {
+          "n": 160,
+          "raw_hit_rate": 0.7063,
+          "shrunk_hit_rate": 0.6926,
+          "lift_vs_base": 0.0547,
+          "weight": 1.3281
+        },
+        "C5": {
+          "n": 255,
+          "raw_hit_rate": 0.6157,
+          "shrunk_hit_rate": 0.6187,
+          "lift_vs_base": -0.0192,
+          "weight": 0.8848
+        },
+        "C6": {
+          "n": 264,
+          "raw_hit_rate": 0.6629,
+          "shrunk_hit_rate": 0.6596,
+          "lift_vs_base": 0.0217,
+          "weight": 1.1301
+        },
+        "C7": {
+          "n": 391,
+          "raw_hit_rate": 0.6419,
+          "shrunk_hit_rate": 0.6416,
+          "lift_vs_base": 0.0037,
+          "weight": 1.022
+        },
+        "C8": {
+          "n": 453,
+          "raw_hit_rate": 0.6336,
+          "shrunk_hit_rate": 0.6339,
+          "lift_vs_base": -0.004,
+          "weight": 0.976
+        }
+      }
+    },
+    "pass_att": {
+      "conformal_q_hat": 1.7209,
+      "alpha": 0.2,
+      "base_hit_rate": 0.6464,
+      "catalyst_weights": {
+        "C1": 1.294,
+        "C2": 0.8818,
+        "C3": 1.3003,
+        "C4": 1.253,
+        "C5": 0.8346,
+        "C6": 1.0416,
+        "C7": 1.0263,
+        "C8": 0.9533
+      },
+      "catalyst_diagnostics": {
+        "C1": {
+          "n": 466,
+          "raw_hit_rate": 0.6996,
+          "shrunk_hit_rate": 0.6954,
+          "lift_vs_base": 0.049,
+          "weight": 1.294
+        },
+        "C2": {
+          "n": 547,
+          "raw_hit_rate": 0.6252,
+          "shrunk_hit_rate": 0.6267,
+          "lift_vs_base": -0.0197,
+          "weight": 0.8818
+        },
+        "C3": {
+          "n": 168,
+          "raw_hit_rate": 0.7083,
+          "shrunk_hit_rate": 0.6964,
+          "lift_vs_base": 0.0501,
+          "weight": 1.3003
+        },
+        "C4": {
+          "n": 182,
+          "raw_hit_rate": 0.6978,
+          "shrunk_hit_rate": 0.6885,
+          "lift_vs_base": 0.0422,
+          "weight": 1.253
+        },
+        "C5": {
+          "n": 165,
+          "raw_hit_rate": 0.6121,
+          "shrunk_hit_rate": 0.6188,
+          "lift_vs_base": -0.0276,
+          "weight": 0.8346
+        },
+        "C6": {
+          "n": 295,
+          "raw_hit_rate": 0.6542,
+          "shrunk_hit_rate": 0.6533,
+          "lift_vs_base": 0.0069,
+          "weight": 1.0416
+        },
+        "C7": {
+          "n": 367,
+          "raw_hit_rate": 0.6512,
+          "shrunk_hit_rate": 0.6507,
+          "lift_vs_base": 0.0044,
+          "weight": 1.0263
+        },
+        "C8": {
+          "n": 428,
+          "raw_hit_rate": 0.6379,
+          "shrunk_hit_rate": 0.6386,
+          "lift_vs_base": -0.0078,
+          "weight": 0.9533
+        }
+      }
+    },
+    "pass_comp": {
+      "conformal_q_hat": 1.699,
+      "alpha": 0.2,
+      "base_hit_rate": 0.657,
+      "catalyst_weights": {
+        "C1": 1.2924,
+        "C2": 0.9144,
+        "C3": 1.3649,
+        "C4": 1.2047,
+        "C5": 0.9804,
+        "C6": 1.0839,
+        "C7": 1.0813,
+        "C8": 1.0358
+      },
+      "catalyst_diagnostics": {
+        "C1": {
+          "n": 462,
+          "raw_hit_rate": 0.71,
+          "shrunk_hit_rate": 0.7057,
+          "lift_vs_base": 0.0487,
+          "weight": 1.2924
+        },
+        "C2": {
+          "n": 533,
+          "raw_hit_rate": 0.6417,
+          "shrunk_hit_rate": 0.6427,
+          "lift_vs_base": -0.0143,
+          "weight": 0.9144
+        },
+        "C3": {
+          "n": 161,
+          "raw_hit_rate": 0.7329,
+          "shrunk_hit_rate": 0.7178,
+          "lift_vs_base": 0.0608,
+          "weight": 1.3649
+        },
+        "C4": {
+          "n": 176,
+          "raw_hit_rate": 0.6989,
+          "shrunk_hit_rate": 0.6911,
+          "lift_vs_base": 0.0341,
+          "weight": 1.2047
+        },
+        "C5": {
+          "n": 196,
+          "raw_hit_rate": 0.6531,
+          "shrunk_hit_rate": 0.6537,
+          "lift_vs_base": -0.0033,
+          "weight": 0.9804
+        },
+        "C6": {
+          "n": 257,
+          "raw_hit_rate": 0.6732,
+          "shrunk_hit_rate": 0.671,
+          "lift_vs_base": 0.014,
+          "weight": 1.0839
+        },
+        "C7": {
+          "n": 375,
+          "raw_hit_rate": 0.672,
+          "shrunk_hit_rate": 0.6706,
+          "lift_vs_base": 0.0136,
+          "weight": 1.0813
+        },
+        "C8": {
+          "n": 425,
+          "raw_hit_rate": 0.6635,
+          "shrunk_hit_rate": 0.663,
+          "lift_vs_base": 0.006,
+          "weight": 1.0358
+        }
+      }
+    },
+    "pass_tds": {
+      "conformal_q_hat": 2.0,
+      "alpha": 0.2,
+      "base_hit_rate": 0.6563,
+      "catalyst_weights": {
+        "C1": 1.2028,
+        "C2": 0.8642,
+        "C3": 1.3839,
+        "C4": 1.0088,
+        "C5": 1.1328,
+        "C6": 1.1802,
+        "C7": 0.92,
+        "C8": 1.0034
+      },
+      "catalyst_diagnostics": {
+        "C1": {
+          "n": 440,
+          "raw_hit_rate": 0.6932,
+          "shrunk_hit_rate": 0.6901,
+          "lift_vs_base": 0.0338,
+          "weight": 1.2028
+        },
+        "C2": {
+          "n": 407,
+          "raw_hit_rate": 0.6314,
+          "shrunk_hit_rate": 0.6337,
+          "lift_vs_base": -0.0226,
+          "weight": 0.8642
+        },
+        "C3": {
+          "n": 145,
+          "raw_hit_rate": 0.7379,
+          "shrunk_hit_rate": 0.7203,
+          "lift_vs_base": 0.064,
+          "weight": 1.3839
+        },
+        "C4": {
+          "n": 269,
+          "raw_hit_rate": 0.658,
+          "shrunk_hit_rate": 0.6578,
+          "lift_vs_base": 0.0015,
+          "weight": 1.0088
+        },
+        "C5": {
+          "n": 208,
+          "raw_hit_rate": 0.6827,
+          "shrunk_hit_rate": 0.6784,
+          "lift_vs_base": 0.0221,
+          "weight": 1.1328
+        },
+        "C6": {
+          "n": 227,
+          "raw_hit_rate": 0.6916,
+          "shrunk_hit_rate": 0.6863,
+          "lift_vs_base": 0.03,
+          "weight": 1.1802
+        },
+        "C7": {
+          "n": 287,
+          "raw_hit_rate": 0.6411,
+          "shrunk_hit_rate": 0.643,
+          "lift_vs_base": -0.0133,
+          "weight": 0.92
+        },
+        "C8": {
+          "n": 411,
+          "raw_hit_rate": 0.6569,
+          "shrunk_hit_rate": 0.6569,
+          "lift_vs_base": 0.0006,
+          "weight": 1.0034
+        }
+      }
+    },
+    "pass_int": {
+      "conformal_q_hat": 2.0321,
+      "alpha": 0.2,
+      "base_hit_rate": 0.6227,
+      "catalyst_weights": {
+        "C1": 1.5169,
+        "C2": 0.9799,
+        "C3": 1.2367,
+        "C4": 1.1999,
+        "C5": 0.6892,
+        "C6": 0.8823,
+        "C7": 1.1119
+      },
+      "catalyst_diagnostics": {
+        "C1": {
+          "n": 242,
+          "raw_hit_rate": 0.7231,
+          "shrunk_hit_rate": 0.7089,
+          "lift_vs_base": 0.0862,
+          "weight": 1.5169
+        },
+        "C2": {
+          "n": 244,
+          "raw_hit_rate": 0.6189,
+          "shrunk_hit_rate": 0.6194,
+          "lift_vs_base": -0.0033,
+          "weight": 0.9799
+        },
+        "C3": {
+          "n": 129,
+          "raw_hit_rate": 0.6744,
+          "shrunk_hit_rate": 0.6622,
+          "lift_vs_base": 0.0394,
+          "weight": 1.2367
+        },
+        "C4": {
+          "n": 283,
+          "raw_hit_rate": 0.6608,
+          "shrunk_hit_rate": 0.6561,
+          "lift_vs_base": 0.0333,
+          "weight": 1.1999
+        },
+        "C5": {
+          "n": 149,
+          "raw_hit_rate": 0.557,
+          "shrunk_hit_rate": 0.571,
+          "lift_vs_base": -0.0518,
+          "weight": 0.6892
+        },
+        "C6": {
+          "n": 187,
+          "raw_hit_rate": 0.5989,
+          "shrunk_hit_rate": 0.6031,
+          "lift_vs_base": -0.0196,
+          "weight": 0.8823
+        },
+        "C7": {
+          "n": 267,
+          "raw_hit_rate": 0.6442,
+          "shrunk_hit_rate": 0.6414,
+          "lift_vs_base": 0.0187,
+          "weight": 1.1119
+        }
+      }
+    },
+    "anytime_td": {
+      "conformal_q_hat": 2.3102,
+      "alpha": 0.2,
+      "base_hit_rate": 0.7635,
+      "catalyst_weights": {
+        "C1": 1.4551,
+        "C2": 1.0272,
+        "C3": 1.2604,
+        "C4": 1.0277,
+        "C5": 1.0442,
+        "C6": 1.3233,
+        "C7": 1.0794,
+        "C8": 1.026
+      },
+      "catalyst_diagnostics": {
+        "C1": {
+          "n": 2110,
+          "raw_hit_rate": 0.8408,
+          "shrunk_hit_rate": 0.8393,
+          "lift_vs_base": 0.0759,
+          "weight": 1.4551
+        },
+        "C2": {
+          "n": 3699,
+          "raw_hit_rate": 0.768,
+          "shrunk_hit_rate": 0.768,
+          "lift_vs_base": 0.0045,
+          "weight": 1.0272
+        },
+        "C3": {
+          "n": 2018,
+          "raw_hit_rate": 0.8077,
+          "shrunk_hit_rate": 0.8069,
+          "lift_vs_base": 0.0434,
+          "weight": 1.2604
+        },
+        "C4": {
+          "n": 2161,
+          "raw_hit_rate": 0.7682,
+          "shrunk_hit_rate": 0.7681,
+          "lift_vs_base": 0.0046,
+          "weight": 1.0277
+        },
+        "C5": {
+          "n": 1498,
+          "raw_hit_rate": 0.771,
+          "shrunk_hit_rate": 0.7708,
+          "lift_vs_base": 0.0074,
+          "weight": 1.0442
+        },
+        "C6": {
+          "n": 1397,
+          "raw_hit_rate": 0.8189,
+          "shrunk_hit_rate": 0.8174,
+          "lift_vs_base": 0.0539,
+          "weight": 1.3233
+        },
+        "C7": {
+          "n": 2228,
+          "raw_hit_rate": 0.7769,
+          "shrunk_hit_rate": 0.7767,
+          "lift_vs_base": 0.0132,
+          "weight": 1.0794
+        },
+        "C8": {
+          "n": 931,
+          "raw_hit_rate": 0.768,
+          "shrunk_hit_rate": 0.7678,
+          "lift_vs_base": 0.0043,
+          "weight": 1.026
+        }
+      }
+    }
+  },
+  "oos_2026_w1_10_curve": {
+    "all_2026_w1_10_board": {
+      "n": 9948,
+      "wins": 6489,
+      "losses": 3459,
+      "accuracy_pct": 65.23,
+      "pass_rate_pct": 0.0
+    },
+    "pure_p_60plus": {
+      "n": 5957,
+      "wins": 4259,
+      "losses": 1698,
+      "accuracy_pct": 71.5,
+      "pass_rate_pct": 40.12
+    },
+    "pure_p_65plus_wcat3_2": {
+      "n": 3486,
+      "wins": 2662,
+      "losses": 824,
+      "accuracy_pct": 76.36,
+      "pass_rate_pct": 64.96
+    },
+    "pure_p_70plus_wcat4_2": {
+      "n": 2172,
+      "wins": 1729,
+      "losses": 443,
+      "accuracy_pct": 79.6,
+      "pass_rate_pct": 78.17
+    },
+    "pure_p_75plus_wcat5_2_conf": {
+      "n": 1202,
+      "wins": 990,
+      "losses": 212,
+      "accuracy_pct": 82.36,
+      "pass_rate_pct": 87.92
+    }
+  },
+  "oos_2026_w11_pinnacle_curve": {
+    "all_w11_pure_unanchored_v8": {
+      "n": 495,
+      "wins": 265,
+      "losses": 230,
+      "accuracy_pct": 53.54,
+      "pass_rate_pct": 0.0,
+      "pnl_u_after_vig": -3.43,
+      "roi_pct": -0.69
+    },
+    "QUARANTINED_role_shock_gt12pct": {
+      "n": 115,
+      "wins": 59,
+      "losses": 56,
+      "accuracy_pct": 51.3,
+      "pass_rate_pct": 76.77,
+      "pnl_u_after_vig": 6.05,
+      "roi_pct": 5.26
+    },
+    "CLEAN_le12pct": {
+      "n": 380,
+      "wins": 206,
+      "losses": 174,
+      "accuracy_pct": 54.21,
+      "pass_rate_pct": 23.23,
+      "pnl_u_after_vig": -9.48,
+      "roi_pct": -2.49
+    },
+    "CLEAN_unanimous_3cat": {
+      "n": 203,
+      "wins": 114,
+      "losses": 89,
+      "accuracy_pct": 56.16,
+      "pass_rate_pct": 58.99,
+      "pnl_u_after_vig": 4.6,
+      "roi_pct": 2.26
+    },
+    "CLEAN_unanimous_wcat3_3_bk33": {
+      "n": 188,
+      "wins": 103,
+      "losses": 85,
+      "accuracy_pct": 54.79,
+      "pass_rate_pct": 62.02,
+      "pnl_u_after_vig": -1.32,
+      "roi_pct": -0.7
+    },
+    "V8_HIGH_CONF_p60_clean_3cat": {
+      "n": 54,
+      "wins": 36,
+      "losses": 18,
+      "accuracy_pct": 66.67,
+      "pass_rate_pct": 89.09,
+      "pnl_u_after_vig": 6.84,
+      "roi_pct": 12.67
+    },
+    "V8_SNIPER_CONFORMAL_p60_wcat3_3": {
+      "n": 34,
+      "wins": 22,
+      "losses": 12,
+      "accuracy_pct": 64.71,
+      "pass_rate_pct": 93.13,
+      "pnl_u_after_vig": 1.63,
+      "roi_pct": 4.81
+    },
+    "V8_SNIPER_ELITE_p62_wcat3_8": {
+      "n": 33,
+      "wins": 24,
+      "losses": 9,
+      "accuracy_pct": 72.73,
+      "pass_rate_pct": 93.33,
+      "pnl_u_after_vig": 6.18,
+      "roi_pct": 18.72
+    }
+  },
+  "bk32_w11_role_transition_audit": {
+    "role_transitions_detected": 44,
+    "role_transitions_win_rate_pct": 59.09,
+    "stable_roles_count": 451,
+    "stable_roles_win_rate_pct": 52.99,
+    "regime_breakdown": {
+      "EMERGING_STARTER_PROMOTION": {
+        "n": 23,
+        "wins": 14,
+        "win_rate_pct": 60.87,
+        "pnl_u": 4.05
+      },
+      "ROLE_CONTRACTION_DROP": {
+        "n": 21,
+        "wins": 12,
+        "win_rate_pct": 57.14,
+        "pnl_u": 2.1
+      },
+      "STABLE_ROLE": {
+        "n": 451,
+        "wins": 239,
+        "win_rate_pct": 52.99,
+        "pnl_u": -9.58
+      }
+    }
+  },
+  "w11_top_v8_conformal_locks": [
+    {
+      "market": "rec_yds",
+      "subset": "v6_master_235",
+      "player": "Breece Hall",
+      "team": "NYJ",
+      "matchup": "NYJ@LAC",
+      "line": 20.5,
+      "side": "UNDER",
+      "mu_raw": 18.46,
+      "mu_adj_bk32": 18.46,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.6058,
+      "p_mkt_side": 0.5,
+      "pure_edge_vs_book": 0.1058,
+      "catalyst_count": 7,
+      "weighted_cat_bk33": 7.6275,
+      "conformal_z_bk33": 0.1105,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 1,
+      "pnl_u": 0.956
+    },
+    {
+      "market": "anytime_td",
+      "subset": "v5_compact_166",
+      "player": "Joe Milton III",
+      "team": "PHI",
+      "matchup": "PIT@PHI",
+      "line": 0.5,
+      "side": "UNDER",
+      "mu_raw": 0.13,
+      "mu_adj_bk32": 0.13,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.8665,
+      "p_mkt_side": 0.7812,
+      "pure_edge_vs_book": 0.0853,
+      "catalyst_count": 6,
+      "weighted_cat_bk33": 6.8758,
+      "conformal_z_bk33": 0.6346,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 1,
+      "pnl_u": 0.2518
+    },
+    {
+      "market": "pass_tds",
+      "subset": "v5_compact_166",
+      "player": "Jacoby Brissett",
+      "team": "BAL",
+      "matchup": "BAL@CAR",
+      "line": 1.5,
+      "side": "UNDER",
+      "mu_raw": 1.29,
+      "mu_adj_bk32": 1.29,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.6354,
+      "p_mkt_side": 0.6221,
+      "pure_edge_vs_book": 0.0133,
+      "catalyst_count": 6,
+      "weighted_cat_bk33": 6.6433,
+      "conformal_z_bk33": 0.166,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 1,
+      "pnl_u": 0.572
+    },
+    {
+      "market": "pass_yds",
+      "subset": "v5_compact_166",
+      "player": "Jared Goff",
+      "team": "DET",
+      "matchup": "TB@DET",
+      "line": 249.5,
+      "side": "OVER",
+      "mu_raw": 270.09,
+      "mu_adj_bk32": 270.09,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.6287,
+      "p_mkt_side": 0.5417,
+      "pure_edge_vs_book": 0.0869,
+      "catalyst_count": 6,
+      "weighted_cat_bk33": 6.5733,
+      "conformal_z_bk33": 0.2954,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 1,
+      "pnl_u": 0.8053
+    },
+    {
+      "market": "receptions",
+      "subset": "v6_master_235",
+      "player": "Travis Hunter",
+      "team": "JAX",
+      "matchup": "JAX@NYG",
+      "line": 1.5,
+      "side": "UNDER",
+      "mu_raw": 1.06,
+      "mu_adj_bk32": 1.06,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.7055,
+      "p_mkt_side": 0.6464,
+      "pure_edge_vs_book": 0.0591,
+      "catalyst_count": 6,
+      "weighted_cat_bk33": 6.5281,
+      "conformal_z_bk33": 0.3485,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 1,
+      "pnl_u": 0.5129
+    },
+    {
+      "market": "receptions",
+      "subset": "v6_master_235",
+      "player": "Elijah Higgins",
+      "team": "ARI",
+      "matchup": "ARI@KC",
+      "line": 2.5,
+      "side": "UNDER",
+      "mu_raw": 2.0,
+      "mu_adj_bk32": 2.0,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.6593,
+      "p_mkt_side": 0.696,
+      "pure_edge_vs_book": -0.0366,
+      "catalyst_count": 6,
+      "weighted_cat_bk33": 6.5281,
+      "conformal_z_bk33": 0.2818,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 1,
+      "pnl_u": 0.4053
+    },
+    {
+      "market": "receptions",
+      "subset": "v6_master_235",
+      "player": "Isaiah Likely",
+      "team": "NYG",
+      "matchup": "JAX@NYG",
+      "line": 5.5,
+      "side": "UNDER",
+      "mu_raw": 4.76,
+      "mu_adj_bk32": 4.76,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.6421,
+      "p_mkt_side": 0.5821,
+      "pure_edge_vs_book": 0.0599,
+      "catalyst_count": 6,
+      "weighted_cat_bk33": 6.3206,
+      "conformal_z_bk33": 0.2319,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 1,
+      "pnl_u": 0.68
+    },
+    {
+      "market": "receptions",
+      "subset": "v6_master_235",
+      "player": "Cam Skattebo",
+      "team": "NYG",
+      "matchup": "JAX@NYG",
+      "line": 2.5,
+      "side": "UNDER",
+      "mu_raw": 2.14,
+      "mu_adj_bk32": 2.14,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.6093,
+      "p_mkt_side": 0.5507,
+      "pure_edge_vs_book": 0.0585,
+      "catalyst_count": 6,
+      "weighted_cat_bk33": 6.3206,
+      "conformal_z_bk33": 0.1698,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 0,
+      "pnl_u": -1.0
+    },
+    {
+      "market": "rec_yds",
+      "subset": "v6_master_235",
+      "player": "Sam LaPorta",
+      "team": "DET",
+      "matchup": "TB@DET",
+      "line": 33.5,
+      "side": "OVER",
+      "mu_raw": 48.67,
+      "mu_adj_bk32": 48.67,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.6472,
+      "p_mkt_side": 0.5376,
+      "pure_edge_vs_book": 0.1096,
+      "catalyst_count": 6,
+      "weighted_cat_bk33": 6.1898,
+      "conformal_z_bk33": 0.4,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 1,
+      "pnl_u": 0.8192
+    },
+    {
+      "market": "rec_yds",
+      "subset": "v6_master_235",
+      "player": "Malik Washington",
+      "team": "MIA",
+      "matchup": "MIA@BUF",
+      "line": 26.5,
+      "side": "OVER",
+      "mu_raw": 38.25,
+      "mu_adj_bk32": 38.25,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.63,
+      "p_mkt_side": 0.5446,
+      "pure_edge_vs_book": 0.0853,
+      "catalyst_count": 6,
+      "weighted_cat_bk33": 6.1898,
+      "conformal_z_bk33": 0.3662,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 1,
+      "pnl_u": 0.7957
+    },
+    {
+      "market": "pass_tds",
+      "subset": "v5_compact_166",
+      "player": "Justin Herbert",
+      "team": "LAC",
+      "matchup": "NYJ@LAC",
+      "line": 1.5,
+      "side": "UNDER",
+      "mu_raw": 1.12,
+      "mu_adj_bk32": 1.12,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.6904,
+      "p_mkt_side": 0.6158,
+      "pure_edge_vs_book": 0.0746,
+      "catalyst_count": 6,
+      "weighted_cat_bk33": 6.1794,
+      "conformal_z_bk33": 0.3336,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 0,
+      "pnl_u": -1.0
+    },
+    {
+      "market": "anytime_td",
+      "subset": "v5_compact_166",
+      "player": "Javonte Williams",
+      "team": "DAL",
+      "matchup": "TEN@DAL",
+      "line": 0.5,
+      "side": "OVER",
+      "mu_raw": 0.62,
+      "mu_adj_bk32": 0.62,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.6185,
+      "p_mkt_side": 0.6611,
+      "pure_edge_vs_book": -0.0426,
+      "catalyst_count": 5,
+      "weighted_cat_bk33": 6.092,
+      "conformal_z_bk33": 0.2052,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 1,
+      "pnl_u": 0.4793
+    },
+    {
+      "market": "pass_comp",
+      "subset": "v5_compact_166",
+      "player": "Joe Milton III",
+      "team": "PHI",
+      "matchup": "PIT@PHI",
+      "line": 18.5,
+      "side": "UNDER",
+      "mu_raw": 16.02,
+      "mu_adj_bk32": 16.02,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.6201,
+      "p_mkt_side": 0.5153,
+      "pure_edge_vs_book": 0.1048,
+      "catalyst_count": 5,
+      "weighted_cat_bk33": 5.8122,
+      "conformal_z_bk33": 0.2584,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 1,
+      "pnl_u": 0.8979
+    },
+    {
+      "market": "pass_yds",
+      "subset": "v5_compact_166",
+      "player": "Joe Milton III",
+      "team": "PHI",
+      "matchup": "PIT@PHI",
+      "line": 186.5,
+      "side": "UNDER",
+      "mu_raw": 171.82,
+      "mu_adj_bk32": 171.82,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.6024,
+      "p_mkt_side": 0.5,
+      "pure_edge_vs_book": 0.1024,
+      "catalyst_count": 5,
+      "weighted_cat_bk33": 5.7493,
+      "conformal_z_bk33": 0.1922,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 1,
+      "pnl_u": 0.956
+    },
+    {
+      "market": "pass_comp",
+      "subset": "v5_compact_166",
+      "player": "Fernando Mendoza",
+      "team": "LV",
+      "matchup": "LV@DEN",
+      "line": 17.5,
+      "side": "UNDER",
+      "mu_raw": 15.31,
+      "mu_adj_bk32": 15.31,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.6023,
+      "p_mkt_side": 0.4978,
+      "pure_edge_vs_book": 0.1044,
+      "catalyst_count": 5,
+      "weighted_cat_bk33": 5.5312,
+      "conformal_z_bk33": 0.2203,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 0,
+      "pnl_u": -1.0
+    },
+    {
+      "market": "receptions",
+      "subset": "v6_master_235",
+      "player": "Cyrus Allen",
+      "team": "KC",
+      "matchup": "ARI@KC",
+      "line": 1.5,
+      "side": "UNDER",
+      "mu_raw": 1.42,
+      "mu_adj_bk32": 1.42,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.061,
+      "bk32_var_inflation": 1.0256,
+      "p_pure_side": 0.6423,
+      "p_mkt_side": 0.6348,
+      "pure_edge_vs_book": 0.0074,
+      "catalyst_count": 5,
+      "weighted_cat_bk33": 5.4862,
+      "conformal_z_bk33": 0.0615,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 0,
+      "pnl_u": -1.0
+    },
+    {
+      "market": "receptions",
+      "subset": "v6_master_235",
+      "player": "Evan Engram",
+      "team": "DEN",
+      "matchup": "LV@DEN",
+      "line": 2.5,
+      "side": "UNDER",
+      "mu_raw": 1.97,
+      "mu_adj_bk32": 1.97,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.633,
+      "p_mkt_side": 0.5619,
+      "pure_edge_vs_book": 0.0711,
+      "catalyst_count": 5,
+      "weighted_cat_bk33": 5.4862,
+      "conformal_z_bk33": 0.2218,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 0,
+      "pnl_u": -1.0
+    },
+    {
+      "market": "pass_tds",
+      "subset": "v5_compact_166",
+      "player": "Geno Smith",
+      "team": "NYJ",
+      "matchup": "NYJ@LAC",
+      "line": 1.5,
+      "side": "UNDER",
+      "mu_raw": 1.2,
+      "mu_adj_bk32": 1.2,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0167,
+      "bk32_var_inflation": 1.0071,
+      "p_pure_side": 0.6633,
+      "p_mkt_side": 0.6143,
+      "pure_edge_vs_book": 0.049,
+      "catalyst_count": 5,
+      "weighted_cat_bk33": 5.4631,
+      "conformal_z_bk33": 0.2463,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 0,
+      "pnl_u": -1.0
+    },
+    {
+      "market": "receptions",
+      "subset": "v6_master_235",
+      "player": "Brevyn Spann-Ford",
+      "team": "DAL",
+      "matchup": "TEN@DAL",
+      "line": 2.5,
+      "side": "UNDER",
+      "mu_raw": 2.0,
+      "mu_adj_bk32": 2.04,
+      "bk32_regime": "EMERGING_STARTER_PROMOTION",
+      "bk32_lambda": 0.2083,
+      "bk32_var_inflation": 1.0849,
+      "p_pure_side": 0.6539,
+      "p_mkt_side": 0.5346,
+      "pure_edge_vs_book": 0.1193,
+      "catalyst_count": 5,
+      "weighted_cat_bk33": 5.4547,
+      "conformal_z_bk33": 0.2603,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 1,
+      "pnl_u": 0.8294
+    },
+    {
+      "market": "receptions",
+      "subset": "v6_master_235",
+      "player": "Kenyon Sadiq",
+      "team": "NYJ",
+      "matchup": "NYJ@LAC",
+      "line": 2.5,
+      "side": "UNDER",
+      "mu_raw": 2.09,
+      "mu_adj_bk32": 2.09,
+      "bk32_regime": "STABLE_ROLE",
+      "bk32_lambda": 0.0,
+      "bk32_var_inflation": 1.0,
+      "p_pure_side": 0.637,
+      "p_mkt_side": 0.5761,
+      "pure_edge_vs_book": 0.0608,
+      "catalyst_count": 5,
+      "weighted_cat_bk33": 5.4547,
+      "conformal_z_bk33": 0.2169,
+      "unanimous": true,
+      "is_role_shock": false,
+      "memory_warnings": [],
+      "hit": 0,
+      "pnl_u": -1.0
+    }
+  ]
+}

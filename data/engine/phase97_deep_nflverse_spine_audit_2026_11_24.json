@@ -1,0 +1,82 @@
+{
+  "generated_at_utc": "2026-11-25T01:31:04.670400+00:00",
+  "phase": "Phase 97 (BK-291..BK-295)",
+  "games_covered": 7548,
+  "feature_columns": [
+    "tsik_diff",
+    "cref4_total_eb",
+    "cref4_margin_eb",
+    "ssfi_diff",
+    "rookie_cfb_draft_diff"
+  ],
+  "bitemporal_raw_truncation_2022_max_diff": 0.0,
+  "feature_stds_2016_2026": {
+    "tsik_diff": 4.66129,
+    "cref4_total_eb": 1.184608,
+    "cref4_margin_eb": 1.189066,
+    "ssfi_diff": 2.93548,
+    "rookie_cfb_draft_diff": 0.645548
+  },
+  "bk292_cref4_audit": {
+    "kernel_id": "BK-292",
+    "cycle30_sunday_join_bug_fixed": true,
+    "phantom_empty_crew_excluded": true,
+    "officials_old_game_id_join_rate": 0.998728,
+    "pbp_plays_audited": 53173,
+    "qualifying_crews_900plus_plays": 17,
+    "league_rates_per_100_plays": {
+      "offensive_holding": 1.5553,
+      "dpi_and_def_holding": 1.3052,
+      "roughing_the_passer": 0.2407,
+      "presnap_procedural": 2.8003
+    },
+    "chi2_homogeneity_p_values": {
+      "offensive_holding_p": 0.018007,
+      "presnap_procedural_p": 0.238094
+    },
+    "top_dpi_crews_eb": [
+      {
+        "crew": "carl cheffers",
+        "plays": 2964,
+        "dpi_per100_eb": 1.678761000848025
+      },
+      {
+        "crew": "brad rogers",
+        "plays": 3035,
+        "dpi_per100_eb": 1.6184605796485174
+      },
+      {
+        "crew": "clete blakeman",
+        "plays": 3268,
+        "dpi_per100_eb": 1.5985274578651398
+      }
+    ],
+    "top_off_hold_crews_eb": [
+      {
+        "crew": "clay martin",
+        "plays": 3208,
+        "oh_per100_eb": 2.1095536695109844
+      },
+      {
+        "crew": "alex kemp",
+        "plays": 3000,
+        "oh_per100_eb": 1.92588343708273
+      },
+      {
+        "crew": "scott novak",
+        "plays": 3010,
+        "oh_per100_eb": 1.782044424791642
+      }
+    ]
+  },
+  "bk295_coaching_ftn_ngs_enrichment": {
+    "kernel_id": "BK-295",
+    "team_week_rows": 2586,
+    "ftn_nonnull_rows": 2578,
+    "ngs_ttt_nonnull_rows": 2547,
+    "mean_motion_rate": 0.3927,
+    "mean_play_action_rate": 0.1096,
+    "mean_rpo_rate": 0.0401,
+    "mean_ttt_seconds": 2.8221
+  }
+}

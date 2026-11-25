@@ -1,0 +1,304 @@
+{
+  "generated_at_utc": "2026-11-25T01:42:00.172265+00:00",
+  "kernel_id": "BK-296",
+  "total_nfl_farm_cycles_audited": 36,
+  "cleanroom_contextual_equations_verified": 21,
+  "verdict_breakdown": {
+    "SURVIVOR": 11,
+    "PARTIAL": 3,
+    "NARROW_SURVIVOR": 6,
+    "KILLED_ZEROED": 11,
+    "PARKED_SPARSE": 1,
+    "INVERTED_SURVIVOR": 3,
+    "UNPARKED_BY_JOIN_FIX": 1
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "code": "KNEELDOWN",
+      "verdict": "SURVIVOR",
+      "finding": "Victory-formation kneeldown point mass is -1.06 yds (sd 0.50), 2.03 kneels/win (-2.15 yds rush), 8.2% kneel-after-icing.",
+      "gse_wiring": "Active in QB rush props & BK-298 Surface 1 (`-2.15 * P_win`)."
+    },
+    {
+      "cycle": 2,
+      "code": "EXPLOIT_ENTROPY",
+      "verdict": "PARTIAL",
+      "finding": "495 cells, mean play-call entropy 0.850 bits; contingent personnel/tempo tells require FTN charting.",
+      "gse_wiring": "Wired via FTN motion/PA/RPO enrichment (`BK-295`)."
+    },
+    {
+      "cycle": 3,
+      "code": "PRE-CCRS-1",
+      "verdict": "NARROW_SURVIVOR",
+      "finding": "Cell map survives; scalar coaching fingerprint killed.",
+      "gse_wiring": "Cell-conditioned `nfl4th` + PROE (`BK-249`, `BK-293`)."
+    },
+    {
+      "cycle": 4,
+      "code": "PRE-RZPI-1",
+      "verdict": "KILLED_ZEROED",
+      "finding": "Team red-zone TD% YoY correlation r = 0.081 (p = 0.83).",
+      "gse_wiring": "Shrink prior RZ TD% 92% toward team EPA (`lambda = 0.08`)."
+    },
+    {
+      "cycle": 5,
+      "code": "PRE-DBOUT-1",
+      "verdict": "NARROW_SURVIVOR",
+      "finding": "Generic any-DB-out is noise (p = 0.097), but Starting CB1 Out adds +0.079 yd WR1 separation (p = 0.0028).",
+      "gse_wiring": "Wired in `BK-298` (`cb1_out_flag -> +0.079 yd sep`, generic DB = 0.0)."
+    },
+    {
+      "cycle": 6,
+      "code": "PRE-DBLADDER-1",
+      "verdict": "KILLED_ZEROED",
+      "finding": "Single-season 2025 safety->slot signal failed multi-year replication in Cycles 8 & 14.",
+      "gse_wiring": "Zeroed (`0.0`) on slot separation; replaced by Cycle 27 explosive cap."
+    },
+    {
+      "cycle": 7,
+      "code": "PRE-MUTATTR-1",
+      "verdict": "PARKED_SPARSE",
+      "finding": "Simultaneous mutual spine attrition fires in <1.5% of games.",
+      "gse_wiring": "Gated strictly as rare conditional override (`AP-08`), never unconditional linear weight."
+    },
+    {
+      "cycle": 8,
+      "code": "PRE-SAFSLOT-1",
+      "verdict": "KILLED_ZEROED",
+      "finding": "Safety->slot yards does not replicate out-of-sample.",
+      "gse_wiring": "Zeroed (`0.0`)."
+    },
+    {
+      "cycle": 9,
+      "code": "PRE-COPSGP-1",
+      "verdict": "NARROW_SURVIVOR",
+      "finding": "SGP dependence is pairing-signed, not uniform positive; Boole-Frechet bounds hold.",
+      "gse_wiring": "Wired in `BK-298` Surface 4 signed SGP copula matrix."
+    },
+    {
+      "cycle": 10,
+      "code": "PRE-COPTHETA-1",
+      "verdict": "SURVIVOR",
+      "finding": "QB x WR1 Kendall tau = +0.385 (theta = +0.788); QB x TE1 tau = +0.307 (theta = +0.570); QB x RB1 tau = -0.020.",
+      "gse_wiring": "Active in `BK-298` Surface 4 SGP joint pricing."
+    },
+    {
+      "cycle": 11,
+      "code": "PRE-PITFAM-1",
+      "verdict": "SURVIVOR",
+      "finding": "Clayton vs Gaussian copula PIT tie within 0.002; pairing sign dominates parametric family.",
+      "gse_wiring": "Gaussian/Student-t signed pairing matrix with RGI WR1xWR2 cannibalization."
+    },
+    {
+      "cycle": 12,
+      "code": "PRE-FUNNEL-1",
+      "verdict": "INVERTED_SURVIVOR",
+      "finding": "Defense Nickel (5 DB) rate RAISES opposing slot target share +6.18 pp (p = 1.8e-10) via personnel matching; ILB loss barely moves TE.",
+      "gse_wiring": "Wired with positive `+0.0618` Nickel->Slot elasticity in `BK-298`."
+    },
+    {
+      "cycle": 13,
+      "code": "PRE-ROOKRAMP-1",
+      "verdict": "PARTIAL",
+      "finding": "Smooth rookie snap/usage ramp exists across Weeks 1-10; discrete step-change fails.",
+      "gse_wiring": "Smooth exponential ramp + `BK-294` CFB x Draft prior."
+    },
+    {
+      "cycle": 14,
+      "code": "PRE-SAF23-1",
+      "verdict": "KILLED_ZEROED",
+      "finding": "2023-2024 holdout confirms safety->slot separation is 0.0.",
+      "gse_wiring": "Zeroed (`0.0`)."
+    },
+    {
+      "cycle": 15,
+      "code": "PRE-MFPRANK-1",
+      "verdict": "SURVIVOR",
+      "finding": "Calibrated marketFairProb ranker (rho = +0.185, ECE = 0.020, -13.8% Brier) crushes raw confidence sorting (rho = -0.017).",
+      "gse_wiring": "Active in Phase 99 Track-2 Stage-5 Conjunction Gate."
+    },
+    {
+      "cycle": 16,
+      "code": "PRE-OLPEN-1",
+      "verdict": "KILLED_ZEROED",
+      "finding": "Flat -3.15 pt interior OL Out penalty absent across 272 games.",
+      "gse_wiring": "Flat -3.15 scalar banned; replaced by `TSI-K` deconfounded innovation & Cox weak-link."
+    },
+    {
+      "cycle": 17,
+      "code": "PRE-CLOSE-1",
+      "verdict": "SURVIVOR",
+      "finding": "Closing total SD is 12.98 pts; unconditioned team totals cannot beat closing total without weather/ref physics.",
+      "gse_wiring": "Closing-line benchmark in Phase 99 (`BK-301`)."
+    },
+    {
+      "cycle": 18,
+      "code": "PRE-OWNPTS-1",
+      "verdict": "KILLED_ZEROED",
+      "finding": "Unconditioned own-points mean reversion has zero ATS/total edge.",
+      "gse_wiring": "Zeroed (`0.0`)."
+    },
+    {
+      "cycle": 19,
+      "code": "FEED_RECON",
+      "verdict": "SURVIVOR",
+      "finding": "Multi-book consensus & public feed schema reconciliation.",
+      "gse_wiring": "Wired in Phase 99 5-method de-vig benchmark."
+    },
+    {
+      "cycle": 20,
+      "code": "MULTI_BOOK_ODDS",
+      "verdict": "SURVIVOR",
+      "finding": "Multi-book odds & Wayback PFR AdvStats acquisition verified.",
+      "gse_wiring": "PFR AdvStats `2018-2026` wired (`BK-253`)."
+    },
+    {
+      "cycle": 21,
+      "code": "PRE-OLPRESS-1",
+      "verdict": "KILLED_ZEROED",
+      "finding": "Naive count of interior OL Out does not linearly raise pressure allowed after offense FE.",
+      "gse_wiring": "Zeroed naive OL count; use realized pressure-to-sack & `<2.0s` fast pressure."
+    },
+    {
+      "cycle": 22,
+      "code": "PRE-OLLOAD-1",
+      "verdict": "KILLED_ZEROED",
+      "finding": "Both linear OL-out count treatments dead on team pressure rate.",
+      "gse_wiring": "Zeroed (`0.0`)."
+    },
+    {
+      "cycle": 23,
+      "code": "PRE-CLV-1",
+      "verdict": "NARROW_SURVIVOR",
+      "finding": "Model conviction predicts positive price/CLV capture when paired with calibrated probability.",
+      "gse_wiring": "Combined in Phase 99 Stage-5 Conjunction Gate."
+    },
+    {
+      "cycle": 24,
+      "code": "PRE-TWOSIG-1",
+      "verdict": "NARROW_SURVIVOR",
+      "finding": "Market base probability and orthogonal reasoning residual are additive in log-odds, not multiplicative cell rules.",
+      "gse_wiring": "Additive logit `logit(p_close_devig) + beta * z_orth` in Phase 99 (`AGENTS.md` Doctrine #4)."
+    },
+    {
+      "cycle": 25,
+      "code": "PRE-WEIGHTS-1",
+      "verdict": "KILLED_ZEROED",
+      "finding": "Redundant collinear signals do not add CLV.",
+      "gse_wiring": "FWL orthogonalization (`z_orth`) enforced in Phase 99."
+    },
+    {
+      "cycle": 26,
+      "code": "PRE-STEAM-1",
+      "verdict": "KILLED_ZEROED",
+      "finding": "Chasing raw open->close steam after move has zero remaining edge.",
+      "gse_wiring": "Never chase post-steam movement (`0.0` weight)."
+    },
+    {
+      "cycle": 27,
+      "code": "PRE-EXPLOSIVE-1",
+      "verdict": "INVERTED_SURVIVOR",
+      "finding": "Starting Safety Out REDUCES opposing 15+ yd explosive pass rate by -2.58 pp (18.2% -> 15.6%, p = 0.033) due to deeper conservative 2-high shells!",
+      "gse_wiring": "Wired with negative `-0.0258` explosive shift + underneath checkdown funnel in `BK-298`."
+    },
+    {
+      "cycle": 28,
+      "code": "PRE-DISP-1",
+      "verdict": "KILLED_ZEROED",
+      "finding": "Mainline spread dispersion across sharp books is too tight (<0.5 pt) to act as standalone filter.",
+      "gse_wiring": "Mainline dispersion filter zeroed; soft-book prop scanner uses >= +3.0% EV."
+    },
+    {
+      "cycle": 29,
+      "code": "PRE-GOFORIT-1",
+      "verdict": "SURVIVOR",
+      "finding": "1,018 4th-down decisions: go-for-it edge survives strongly; punt branch nearly extinct in plus territory.",
+      "gse_wiring": "Exact `nfl4th` 500-play golden parity (`BK-265`)."
+    },
+    {
+      "cycle": 30,
+      "code": "PRE-CREW-1",
+      "verdict": "UNPARKED_BY_JOIN_FIX",
+      "finding": "Previously parked due to Sunday date-join fan-out losing 90% of games; fixed via `officials.game_id == schedules.old_game_id` (`99.87%` match).",
+      "gse_wiring": "Wired in `BK-292` (`CREF-4`) across 70k+ plays & 88 canonical crews."
+    },
+    {
+      "cycle": 31,
+      "code": "PRE-WINDX-1",
+      "verdict": "NARROW_SURVIVOR",
+      "finding": "Outdoor wind penalty concentrates almost entirely on 50+ yd FGs and high-air-yard throws.",
+      "gse_wiring": "50+ yd nonlinear wind-FG coupling in `BK-279` & `BK-298`."
+    },
+    {
+      "cycle": 32,
+      "code": "PRE-WINDAXIS-1",
+      "verdict": "SURVIVOR",
+      "finding": "Along-axis stadium wind (`cos(wind_from - bearing)`), not crosswind, drives kicking/passing drag.",
+      "gse_wiring": "Circular `atan2` compass azimuth + stadium bearing projection (`BK-269`)."
+    },
+    {
+      "cycle": 33,
+      "code": "STADIUM_BEARINGS",
+      "verdict": "SURVIVOR",
+      "finding": "32/32 real OSM stadium field-axis bearings verified.",
+      "gse_wiring": "Active in `Open-Meteo` stadium weather physics (`BK-269`)."
+    },
+    {
+      "cycle": 34,
+      "code": "ASOS_VS_GRID",
+      "verdict": "SURVIVOR",
+      "finding": "Daily airport medians wash out kickoff-hour conditions; exact kickoff-hour stadium coordinates required.",
+      "gse_wiring": "Exact kickoff-hour `Open-Meteo` stadium lat/lon archive (`r = 0.8123`, `BK-269`)."
+    },
+    {
+      "cycle": 35,
+      "code": "PRE-SACKCONV-1",
+      "verdict": "INVERTED_SURVIVOR",
+      "finding": "3,644 pressured plays: <2.0s fast pressure converts to sacks at 15.8% vs 10.1% at 2.5-2.9s (1.57x lift, p = 0.043, split-half r = 0.236).",
+      "gse_wiring": "Wired with positive `1.57x` fast-pressure sack multiplier in `CSLI` & `BK-298`."
+    },
+    {
+      "cycle": 36,
+      "code": "PRE-LEVSURP-1",
+      "verdict": "PARTIAL",
+      "finding": "Leverage surplus has high player split-half stability (r = 0.589) as a route-difficulty descriptor, not raw catch-rate booster.",
+      "gse_wiring": "Used strictly as route-difficulty role descriptor (`BK-300`), zero raw catch boost."
+    }
+  ],
+  "bk300_cleanroom_equations": {
+    "kernel_id": "BK-300",
+    "equations_verified": 21,
+    "sample_outputs": {
+      "catch_point_xy": [
+        62.0,
+        31.15
+      ],
+      "separation_at_release_yds": 4.65,
+      "ghost_density_def_per_sqyd": 0.00174,
+      "interception_prob": 0.11945,
+      "cp_sep_3p5_vs_1p0": [
+        0.723,
+        0.3565
+      ],
+      "cpoe_pp_sample": 8.125,
+      "yacoe_sample": 2.9216,
+      "ryoe_sample": 2.005,
+      "decision_efficiency": 0.4931,
+      "optimal_target_rate": 0.6562,
+      "epa_residual": 0.3671,
+      "hmm_man_follow_vs_zone": [
+        0.9684,
+        0.083
+      ],
+      "coverage_labels": [
+        "MAN_FOLLOW",
+        "ZONE_PASS_OFF"
+      ],
+      "proe_3rd_and_8_pass": 0.3498,
+      "within_play_ev_yds": 12.0916,
+      "positioning_residual": 0.875
+    },
+    "monotonicity_invariants_passed": true
+  }
+}

@@ -1,0 +1,1834 @@
+{
+  "schema_version": "phase61.motif.v26",
+  "corpus_running_total_manifest": 14286,
+  "analytics_commit": "30f93ff89",
+  "motif_sweep_commit": "93e59da57c",
+  "analytics_csv_count": 19,
+  "new_delta_record_count": 252,
+  "masters_candidates_count": 12,
+  "sweeps_candidates_count": 10,
+  "masters_candidates": [
+    "1. Marcel style empirical Bayes shrinkage on rushing rates",
+    "2. Negative binomial rushing counts from a Poisson Gamma mixture",
+    "3. Dirichlet multinomial posterior for carry and target shares, with vacancy renormalization",
+    "4. Split the vacancy answer: shares are sticky, touchdown rate is noise",
+    "5. Drive outcome multinomial as the touchdown conservation anchor",
+    "6. Dixon Coles tau correction on team touchdown counts",
+    "7. Bivariate Poisson with a shared component for the two teams' scoring",
+    "8. Report the Murphy decomposition of Brier every cycle, not just the headline",
+    "9. Weekly drifting team strength, copula coupling, and a logit blend with the market",
+    "10. Condition play calling on an explicit win probability state vector",
+    "11. Coach decision value layer for fourth downs inside sim worlds",
+    "12. Conformal residual layer on margins and totals, gated before adoption"
+  ],
+  "sweeps_candidates": [
+    "1. Ownership projection calibration audit, band by band",
+    "2. Pool-vs-field exposure gap as a standing optimizer diagnostic",
+    "3. Vacancy reallocation reported as sim distributions, not a next-man-up line",
+    "4. Condition pass rate and QB efficiency on expected-pass bucket and win-probability band",
+    "5. Hierarchical field-goal model as the sim's kicking component",
+    "6. Per-team on/off target redistribution as a trainable vacancy feature family",
+    "7. Conformal prediction intervals on projection distributions",
+    "8. GPP construction grammar: tiered QB exposure budgets, ceiling columns, salary multiples",
+    "9. Conditional ownership and late swap as named build steps",
+    "10. Sample-size certification before any edge claim is believed"
+  ],
+  "delta_summaries": {
+    "delta-2026-11-23-ig-pm.jsonl": {
+      "row_count": 45,
+      "verdict_histogram": {
+        "CONTEXT-ONLY": 40,
+        "TEST (owner tap to apply)": 1,
+        "CONTEXT-ONLY (core fact VERIFIED at wire level)": 1,
+        "CONTEXT-ONLY (cluster member, core VERIFIED per 05)": 1,
+        "CONTEXT-ONLY (cluster member)": 1,
+        "LEARN-ONLY": 1
+      }
+    },
+    "delta-2026-11-23-x-pm.jsonl": {
+      "row_count": 66,
+      "verdict_histogram": {
+        "TEST": 15,
+        "LEARN-ONLY": 11,
+        "WATCH": 1,
+        "INVENTORIED": 39
+      }
+    },
+    "delta-2026-11-24-ig-am.jsonl": {
+      "row_count": 51,
+      "verdict_histogram": {
+        "TEST": 1,
+        "CONTEXT-ONLY": 46,
+        "CONTEXT-ONLY (Kit pattern reference)": 1,
+        "CONTEXT-ONLY (cluster member; core already verified yesterday)": 1,
+        "CONTEXT-ONLY (WATCH-level curiosity only if the game project ever surfaces with a repo; not chased this run)": 1,
+        "LEARN-ONLY": 1
+      }
+    },
+    "delta-2026-11-24-x-analytics-am.jsonl": {
+      "row_count": 22,
+      "verdict_histogram": {
+        "INVENTORIED": 22
+      }
+    },
+    "delta-2026-11-24-x-am.jsonl": {
+      "row_count": 68,
+      "verdict_histogram": {
+        "TEST": 25,
+        "LEARN-ONLY": 10,
+        "INVENTORIED": 33
+      }
+    }
+  },
+  "high_value_dossier_count": 83,
+  "high_value_dossiers": [
+    {
+      "delta_file": "delta-2026-11-23-ig-pm.jsonl",
+      "item_key": "DgGmB72xlap",
+      "author": "@voxaris_ai",
+      "verdict": "TEST (owner tap to apply)",
+      "title_or_hook": "OpenAI OpenWorks: paid local AI experts for small businesses - the run's find",
+      "engine_training_value": "None - context only (revenue lane, not a dataset)."
+    },
+    {
+      "delta_file": "delta-2026-11-23-ig-pm.jsonl",
+      "item_key": "DgGSqmNnT_5",
+      "author": "@hoodratchetv",
+      "verdict": "CONTEXT-ONLY (core fact VERIFIED at wire level)",
+      "title_or_hook": "Jensen Huang welcomed back at NVIDIA HQ after reinstatement (carousel)",
+      "engine_training_value": "Yes, as a labeled pair with the AM cluster: same claim, UNVERIFIED at 10 AM, wire-corroborated by 7 PM - a timestamped credibility-transition example for the engine's news screen."
+    },
+    {
+      "delta_file": "delta-2026-11-23-ig-pm.jsonl",
+      "item_key": "DgGODLMSTuJ",
+      "author": "@invested.hq",
+      "verdict": "CONTEXT-ONLY (cluster member)",
+      "title_or_hook": "Huang hug / employee petition telling (reel)",
+      "engine_training_value": "Yes, small: a labeled numeric-conflict example (9,755 vs 177,000 for ostensibly the same mobilization) for the credibility screen."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2124970605577748546",
+      "author": "@Starro____",
+      "verdict": "TEST",
+      "title_or_hook": "WOWY stability audit: aWOWY, Par +/-, HAPM",
+      "engine_training_value": "Explicit: the split-half reliability curve per metric is a metadata asset - a stability label attached to every player feature the engine trains on; labels derive from settled play-by-play itself."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2124929755434614885",
+      "author": "@FTNFantasy",
+      "verdict": "TEST",
+      "title_or_hook": "FTN Stats iQ out of beta: all charted stats FREE for the rest of the season",
+      "engine_training_value": "Explicit: charted pressure/drop/catchable-throw labels per play - the scarcest label class in the engine's training data; availability and export terms to be confirmed in the test."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2124614076714328071",
+      "author": "@SumerSports",
+      "verdict": "TEST",
+      "title_or_hook": "Jeffery Simmons transformed Chicago's defense since Week 8 (blitz substitution)",
+      "engine_training_value": "Explicit: a labeled intervention (player arrival, Week 8) with before/after defensive features - training rows for the health layer's personnel-change adjustment."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2124978204926738711",
+      "author": "@DynatyzeFF",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "YPRR leaders since Week 10 (JSN 8.55, Evans 7.79)",
+      "engine_training_value": "Explicit: WR routes-run and yards per route by week - a usage-layer feature; labels exist in charted data (F4 window) and approximately via target/air-yards proxies in nflverse."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2124954386736554203",
+      "author": "@sfdata9ers",
+      "verdict": "TEST",
+      "title_or_hook": "Mike Evans +0.921 EPA/target, highest since 2010",
+      "engine_training_value": "Explicit: EPA/target per receiver-week at a stated minimum - a labeled usage/matchup feature; labels fully exist in settled nflverse data, including the historical seasons needed to verify the extremum."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2124951584303948203",
+      "author": "@bballquant",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "BQR archetype-overlap: Top-25 'family tree' team similarity",
+      "engine_training_value": "Explicit (method): archetype-distribution vectors per team-game as similarity features; in football, labels (personnel/formation per play) exist in nflverse participation data."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2124999182025179181",
+      "author": "@sfdata9ers",
+      "verdict": "TEST",
+      "title_or_hook": "Air yards lost to drops, Week 11 (Miami 79)",
+      "engine_training_value": "Explicit: charted drop events with air yards per play - a receiver/QB label set; exists in FTN/FantasyPtsData charting, not in raw play-by-play."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2124961125448253798",
+      "author": "@MagicSportsGuy",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "ARBY: Adjusted Run Blocking Yards - room vs starter YPC split, Week 11",
+      "engine_training_value": "Explicit: room-vs-starter YPC split per team-game as a game-script contamination control; computable from nflverse rushing lines alone."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2124993899613573210",
+      "author": "@sfdata9ers",
+      "verdict": "TEST",
+      "title_or_hook": "Week 11 blitz rate vs pressure generated (charted, FantasyPtsData)",
+      "engine_training_value": "Explicit: team blitz rate, pressure rate, rusher hit-behind-line rate, and YAC per game - charted labels; exist in FantasyPtsData/FTN charting."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2125007486801285122",
+      "author": "@sfdata9ers",
+      "verdict": "TEST",
+      "title_or_hook": "Rusher hit-behind-line rate vs yards after contact, Week 11 (companion post, W1)",
+      "engine_training_value": "Explicit: team blitz rate, pressure rate, rusher hit-behind-line rate, and YAC per game - charted labels; exist in FantasyPtsData/FTN charting."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2124947270474854415",
+      "author": "@ghatz_28",
+      "verdict": "TEST",
+      "title_or_hook": "QB efficiency: early downs vs third down, Weeks 1-11",
+      "engine_training_value": "Explicit: early-down EPA, third-down EPA, stuff rate, explosive rate per player-season - all derivable from settled play-by-play; labels exist in-house."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2124918590243745865",
+      "author": "@ghatz_28",
+      "verdict": "TEST",
+      "title_or_hook": "RB stuff rate vs explosive rate, Weeks 1-11 (companion post, W2)",
+      "engine_training_value": "Explicit: early-down EPA, third-down EPA, stuff rate, explosive rate per player-season - all derivable from settled play-by-play; labels exist in-house."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2125010669624016988",
+      "author": "@HaydenWinks",
+      "verdict": "TEST",
+      "title_or_hook": "Evans WR1 in no-screen YPRR, ahead of JSN",
+      "engine_training_value": "Explicit: YPRR with and without screens per receiver - a usage-layer feature pair; labels in charted data, proxy computable in-house."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2125000777819398341",
+      "author": "@HaydenWinks",
+      "verdict": "TEST",
+      "title_or_hook": "Lamb/JSN historic WR season pace through Week 11 (companion post, W3)",
+      "engine_training_value": "Explicit: YPRR with and without screens per receiver - a usage-layer feature pair; labels in charted data, proxy computable in-house."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2124963014776631415",
+      "author": "@SumerSports",
+      "verdict": "TEST",
+      "title_or_hook": "Middle-of-the-field access x efficiency: Maye/Geno elite but low-access",
+      "engine_training_value": "Explicit: MOF attempt rate and MOF EPA per QB (and per receiver) - matchup-layer features; labels partially in nflverse, fully in charted/NGS data."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2124987499084939345",
+      "author": "@SumerSports",
+      "verdict": "TEST",
+      "title_or_hook": "Late-down defense leaderboard: Chicago 27.6% conversion allowed, #1",
+      "engine_training_value": "Explicit: late-down conversion allowed (overall + by distance band) per defense-week - a situations-layer feature; labels fully in-house."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2125034220393263164",
+      "author": "@The_Coach_A",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "Shula's Base-to-Dime blueprint (MatchQuarters)",
+      "engine_training_value": "Explicit (candidate): defensive personnel grouping by offensive personnel per play - labels exist in nflverse participation data; the feature is grouping-matchup EPA."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2125016546711855106",
+      "author": "@The_Coach_A",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "Cross simulated pressure explainer (companion post, W6)",
+      "engine_training_value": "Explicit (candidate): defensive personnel grouping by offensive personnel per play - labels exist in nflverse participation data; the feature is grouping-matchup EPA."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2125024440429769109",
+      "author": "@GridironInfo_",
+      "verdict": "TEST",
+      "title_or_hook": "4-man rush rate vs pressure rate, through Week 11",
+      "engine_training_value": "Explicit: 4-man rush rate and 4-man pressure rate per defense; pass/rush EPA split per offense - labels charted (a) and in-house (b)."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2125008054315843678",
+      "author": "@GridironInfo_",
+      "verdict": "TEST",
+      "title_or_hook": "Pass EPA/play vs Rush EPA/play (offense), Week 11 (companion post, W7)",
+      "engine_training_value": "Explicit: 4-man rush rate and 4-man pressure rate per defense; pass/rush EPA split per offense - labels charted (a) and in-house (b)."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2124964956697133341",
+      "author": "@ihartitz",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "Best WRs after the catch this season",
+      "engine_training_value": "Explicit: YAC per reception and missed tackles forced per reception per receiver; YAC labels in-house, missed-tackle labels charted."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2124972770031292869",
+      "author": "@ihartitz",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "Missed tackles per reception (companion post, W8)",
+      "engine_training_value": "Explicit: YAC per reception and missed tackles forced per reception per receiver; YAC labels in-house, missed-tackle labels charted."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2125016553078898761",
+      "author": "@sfdata9ers",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "SF rookie snaps through Week 11",
+      "engine_training_value": "Explicit: rookie snap counts by week (role-ramp features) and remaining-SOS per team-week - labels in-house (snaps dataset, schedule)."
+    },
+    {
+      "delta_file": "delta-2026-11-23-x-pm.jsonl",
+      "item_key": "2125006661018698067",
+      "author": "@sfdata9ers",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "Records vs teams above .500 - SF 4-0 (companion post, W9)",
+      "engine_training_value": "Explicit: rookie snap counts by week (role-ramp features) and remaining-SOS per team-week - labels in-house (snaps dataset, schedule)."
+    },
+    {
+      "delta_file": "delta-2026-11-24-ig-am.jsonl",
+      "item_key": "DgHpknVk54O",
+      "author": "@gittrend.io",
+      "verdict": "TEST",
+      "title_or_hook": "Rune: native GPU-rendered Rust UI framework (anomalyco/rune) - the run's find",
+      "engine_training_value": "None directly - context only for the engine; the value is fleet UI-verification tooling."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "2124887005670826439",
+      "author": "@CollinsworthPFF",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "Highest Passer Rating vs Vikings Blitz this season, 9 QBs",
+      "engine_training_value": "QB passer-rating-vs-Vikings-blitz leaderboard; a blitz-specific QB performance label cut for the MIN defense matchup profile."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "2124887852454473769",
+      "author": "@SamHoppen",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "Offensive Tackle Efficiency scatter, pass block win rate vs positive run block rate",
+      "engine_training_value": "Two-axis OT efficiency framing (pass block win rate vs positive run block rate) with printed definitions and snap minimums; a tackle-quality feature template for offensive-line matchup modeling, with per-player values not yet extractable from the scatter."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "pattonanalytics-epa-per-completion-yac-air-split",
+      "author": "@PattonAnalytics",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "EPA per Completion leaders with YAC vs air yards EPA split",
+      "engine_training_value": "Per-completion EPA split into YAC and air-yards components with league-average reference lines; a QB efficiency decomposition feature separating receiver-created from QB-created value at completion level."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "fantasyptsdata-explosive-run-rate",
+      "author": "@FantasyPtsData",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "Explosive Run Rate, defined on plays with >2.0 yards before contact",
+      "engine_training_value": "Explosive run rate conditioned on pre-contact space; a rushing explosiveness feature that separates blocking-created opportunity from runner conversion."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "fantasyptsdata-rb-epa-per-run-leaders-by-season",
+      "author": "@FantasyPtsData",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "RB Leaders in EPA per Run by season, 2021-2026",
+      "engine_training_value": "Six-season RB EPA-per-run leader series at a 100-carry minimum; a cross-season rushing efficiency benchmark for RB efficiency features."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "sumersports-week11-missed-tackle-rate-partial",
+      "author": "@SumerSports",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "Week 11 Missed Tackle Rate by team (PARTIAL, ranks 1-T25)",
+      "engine_training_value": "Single-week team missed-tackle counts, attempts and rate (27 of 32 teams); a defensive tackling-quality label for matchup and yards-after-contact features."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "sumersports-epa-per-dropback-when-blitzed",
+      "author": "@SumerSports",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "EPA per Dropback When Blitzed, top 5 and bottom 5 of 32 QBs",
+      "engine_training_value": "Season-level QB EPA per dropback when blitzed at a 50+ blitzed-dropback minimum (extremes of the 32-QB frame); a blitz-response label for QB-vs-pressure matchup features."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "2125250590704034223",
+      "author": "@SumerSports",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "Pressure Rate Generated vs Allowed scatter (this run's watermark post)",
+      "engine_training_value": "Two-sided pressure-rate pairing (generated vs allowed) with league line 38.2%; a trenches matchup feature template pairing each defense's pressure rate with the opposing offense's pressure allowed."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "pff-most-pressures-week11",
+      "author": "@PFF",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "Most Pressures in Week 11, 5 players",
+      "engine_training_value": "Single-week player pressure counts from a second provider; a cross-provider pressure label for validating SumerSports pressure figures (Carter 9 here vs 10 there)."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "sumersports-sumerstar-patrick-mahomes-partial",
+      "author": "@SumerSports",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "SumerStar percentile card, Patrick Mahomes (PARTIAL)",
+      "engine_training_value": "Single-game QB percentile profile; a QB form label set (volume, scoring, EPA per dropback, success rate) for the Mahomes player profile."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "sumersports-sumerstar-ashton-jeanty-partial",
+      "author": "@SumerSports",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "SumerStar percentile card, Ashton Jeanty (PARTIAL)",
+      "engine_training_value": "Single-game dual-threat RB percentile profile; a scrimmage-yards form label set for the Jeanty player profile."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "nflresearcher-burrow-pass-td-splits-ngs",
+      "author": "@NFLResearcher",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "Burrow pass-TD splits by Next Gen Stats category, with past-the-sticks companion list",
+      "engine_training_value": "QB pass-TD production split by NGS situational categories with printed category definitions; a situational scoring label set for QB coverage-matchup features."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "pff-recurring-list-cuts-2026-11-24",
+      "author": "@PFF",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "PFF text lists, Nov 23 daytime (values as printed, several PARTIAL)",
+      "engine_training_value": "Bundle of PFF leader cuts (route efficiency, missed tackles forced, middle-of-field passing, coverage grades); recurring label sets for receiver, RB elusiveness and DB coverage features, several at PARTIAL depth."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "scottbarrettdfb-ypt-leaders-fantasyptsdata-tables",
+      "author": "@ScottBarrettDFB",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "YPT leaders and quoted FantasyPtsData RB tables (PARTIAL)",
+      "engine_training_value": "Yards-per-target and RB receiving-efficiency cuts (YPRR, MTF/A, YACO/A ranks) plus a 50-year yardage market share extreme; receiving-usage efficiency labels for RB/WR usage features."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "fantasyptsdata-ravens-target-share-brissett-starts",
+      "author": "@FantasyPtsData",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "Ravens Target Share in two Jacoby Brissett starts (filed as printed) plus Richardson RB target rate note",
+      "engine_training_value": "Two-start target-share distribution and a career QB RB-target-rate extreme; QB target-allocation tendency labels for usage projections, with the team/QB pairing unverified as printed."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "nflresearcher-short-lists-2026-11-24",
+      "author": "@NFLResearcher",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "NFLResearcher short lists: scramble yards, sacks, rookie 4Q receiving, game-winning drives",
+      "engine_training_value": "Small leader cuts (QB scramble efficiency, sack race, rookie late-game receiving, early-career game-winning drives); situational label points for QB rushing and late-game features."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "sumersports-other-in-window-items-2026-11-24",
+      "author": "@SumerSports",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "SumerSports other in-window items: pressures race, run stops, Bengals designed-run success, EPA scatter (PARTIAL)",
+      "engine_training_value": "Season pressure-race tie at 58, a run-stop leader, and a two-sided team EPA scatter framing; defense-form and team-quality label points for matchup features."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "magicsportsguy-chiefs-cardinals-team-stats",
+      "author": "@MagicSportsGuy",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "Chiefs-Cardinals one-line team stats, Week 11 (no definitions or sources stated)",
+      "engine_training_value": "Single-game team stat lines for KC-ARI; unsourced as printed, usable only as unverified color for the KC pass-protection narrative, not as labels."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "devyeusuf-egbuka-yprr-splits-nfl-stats-quote",
+      "author": "@DevyEusuf",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "Egbuka YPRR splits, quoted NFL_Stats post (figure labels not asserted)",
+      "engine_training_value": "Within-season YPRR split decline for one WR; a receiver efficiency-decay example, limited by unlabelled companion figures."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "sfdata9ers-in-window-partial-items-2026-11-24",
+      "author": "@sfdata9ers",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "sfdata9ers in-window items (all PARTIAL)",
+      "engine_training_value": "Partial rookie snap counts and a hit-behind-the-line / yards-after-contact chart reference; usage and rushing-context feature pointers pending full reads."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "term-searches-cpoe-prwr-2026-11-24",
+      "author": "@Robby_NFL, @LarsRiedenklau, @the_real_reason, @FinsXtra, @PewterReport",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "Term searches: CPOE and pass rush win rate hits; EPA, aggressiveness and TPRR gaps",
+      "engine_training_value": "CPOE data points for Nix (-9.4% on short attempts) and Purdy (3rd, behind Burrow), plus PRWR leader claims; sparse, mostly unsourced search-surface values, usable as leads for the next full read rather than labels."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-analytics-am.jsonl",
+      "item_key": "gridironinfo-week11-charts-not-transcribed-2026-11-24",
+      "author": "@GridironInfo_",
+      "verdict": "INVENTORIED",
+      "title_or_hook": "GridironInfo Week 11 charts inventoried but not transcribed (PARTIAL)",
+      "engine_training_value": "Title-level inventory of untranscribed Week 11 charts and recaps; recovery targets for the next run's full-size re-check, no label values yet."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125233624882528655",
+      "author": "@SumerSports",
+      "verdict": "TEST",
+      "title_or_hook": "Run stops by defensive linemen, through Week 11",
+      "engine_training_value": "Explicit: run stops and run-defense snaps per defender-week - a labeled defensive-line feature; labels exist in charted data (FTN/PFF family), approximable from tackle + success-rate data in nflverse."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125220111019860119",
+      "author": "@csv_enjoyer",
+      "verdict": "TEST",
+      "title_or_hook": "Who owned the zone? Run-gap EPA/rush leaders, through Week 11",
+      "engine_training_value": "Explicit: EPA per rush by run gap per back-week - a directional rushing feature; run-direction labels exist in nflverse play-by-play."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125084398269972960",
+      "author": "@SumerSports",
+      "verdict": "TEST",
+      "title_or_hook": "Jayden Daniels middle vs outside field-third split, vs Cincinnati",
+      "engine_training_value": "Explicit: EPA/pass and YPA by field third per QB-game - a spatial passing feature; labels exist in nflverse (pass location) data."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2124929024019538393",
+      "author": "@ev_strike",
+      "verdict": "TEST",
+      "title_or_hook": "EVstrike free tier: +EV odds screen and Game EV",
+      "engine_training_value": "Explicit: line-history and closing-price series per market - CLV labels for the market layer; the data lives at evstrike.com (graphs) and in book odds feeds."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125261927270015189",
+      "author": "@sfdata9ers",
+      "verdict": "TEST",
+      "title_or_hook": "Win % vs winning and non-winning teams quadrant, through Week 11",
+      "engine_training_value": "Explicit: wins/losses split by opponent class (record at game time) per team-week - a situations feature; labels fully exist in settled schedule data."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125231030227358154",
+      "author": "@Coach_ChadJohn",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "Zone Insert: inside zone with a man backside (scheme teaching card)",
+      "engine_training_value": "Explicit (taxonomy): a labeled run concept (zone insert) with blocking-rule attributes - a scheme label for charted run plays; labels would come from film charting, not play-by-play."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125096672309223699",
+      "author": "@ToddFuhrman",
+      "verdict": "TEST",
+      "title_or_hook": "NFL remaining strength of schedule, Weeks 12-18",
+      "engine_training_value": "Explicit: remaining-opponent rating sums and faced/ahead deltas per team-week - a situations feature; labels derive from GSE's own ratings plus the settled schedule."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125235492765696197",
+      "author": "@The_Coach_A",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "Spagnuolo SAW pressure: exotic rotations, sound front (MatchQuarters)",
+      "engine_training_value": "Explicit (taxonomy): a labeled pressure concept (SAW, Sam+Will) with protection-stress attributes - a scheme label for charted pressures; labels come from film charting."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125235493520728524",
+      "author": "@The_Coach_A",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "MatchQuarters Spagnuolo Chiefs resource page (companion post, F10)",
+      "engine_training_value": "Explicit (taxonomy): a labeled pressure concept (SAW, Sam+Will) with protection-stress attributes - a scheme label for charted pressures; labels come from film charting."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125226510600573023",
+      "author": "@tejfbanalytics",
+      "verdict": "TEST",
+      "title_or_hook": "Washington's nickel run defense beats Cincinnati, Week 11 (game scheme report)",
+      "engine_training_value": "Explicit: per-game defensive structure features (nickel rate, yards before contact allowed, shell shares, blitz EPA allowed) - matchup-layer training rows; labels exist in SumerSports/FTN charting."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125254364365565983",
+      "author": "@PattonAnalytics",
+      "verdict": "TEST",
+      "title_or_hook": "Sack quality: how many of a rookie's 9.5 sacks are actually impressive (W1)",
+      "engine_training_value": "Explicit: time-to-pressure per rusher and EPA per completion per QB - two labeled features; the first lives in FTN charting, the second is fully computable in-house."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125254365195964622",
+      "author": "@PattonAnalytics",
+      "verdict": "TEST",
+      "title_or_hook": "Bailey wide-9 reliance; time to pressure 2.95s, 180th of 195 (FTN) (W1)",
+      "engine_training_value": "Explicit: time-to-pressure per rusher and EPA per completion per QB - two labeled features; the first lives in FTN charting, the second is fully computable in-house."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125242787431948627",
+      "author": "@PattonAnalytics",
+      "verdict": "TEST",
+      "title_or_hook": "EPA per completion leaders: Lawrence +0.94, Purdy +0.88 (W1)",
+      "engine_training_value": "Explicit: time-to-pressure per rusher and EPA per completion per QB - two labeled features; the first lives in FTN charting, the second is fully computable in-house."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125228293301354772",
+      "author": "@nfl_simulator",
+      "verdict": "TEST",
+      "title_or_hook": "Net lucky wins through Week 11: DEN +3.6, NYJ -2.9 (W2)",
+      "engine_training_value": "Explicit: per-game modeled win likelihood and its season sum per team - a situations feature and a calibration target; labels exist in GSE's own settled model output and in nflverse results."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125104267774300349",
+      "author": "@nfl_simulator",
+      "verdict": "TEST",
+      "title_or_hook": "Deserve-to-Win Week 11: Cincinnati 26% / Washington 74% (W2)",
+      "engine_training_value": "Explicit: per-game modeled win likelihood and its season sum per team - a situations feature and a calibration target; labels exist in GSE's own settled model output and in nflverse results."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125248072058081533",
+      "author": "@SumerSports",
+      "verdict": "TEST",
+      "title_or_hook": "QB pressure sensitivity: Darnold most affected, Caleb Williams least (W3)",
+      "engine_training_value": "Explicit: EPA split by pressured/clean per QB and pressure rates generated/allowed per team - matchup-layer features; labels in FTN/SumerSports charting."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125258138408616042",
+      "author": "@SumerSports",
+      "verdict": "TEST",
+      "title_or_hook": "Each team's run concept mix through Week 11 (W4)",
+      "engine_training_value": "Explicit: run-concept shares per team, rush success/explosive rates allowed per defense, YPRR by coverage type per receiver - three labeled feature families; labels in SumerSports/FTN charting."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125255622379610328",
+      "author": "@SumerSports",
+      "verdict": "TEST",
+      "title_or_hook": "Seattle only top-5 in both rush success rate and explosive run rate allowed (W4)",
+      "engine_training_value": "Explicit: run-concept shares per team, rush success/explosive rates allowed per defense, YPRR by coverage type per receiver - three labeled feature families; labels in SumerSports/FTN charting."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125260654923710847",
+      "author": "@SumerSports",
+      "verdict": "TEST",
+      "title_or_hook": "YPRR vs man and zone: five WRs top-10 in both (W4)",
+      "engine_training_value": "Explicit: run-concept shares per team, rush success/explosive rates allowed per defense, YPRR by coverage type per receiver - three labeled feature families; labels in SumerSports/FTN charting."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125256832386212007",
+      "author": "@ghatz_28",
+      "verdict": "TEST",
+      "title_or_hook": "WR efficiency man vs zone coverage, Statyx (W5)",
+      "engine_training_value": "Explicit: WR efficiency by coverage type and rusher efficiency per week - matchup features; labels live in Statyx/SumerSports charting."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125244411571237160",
+      "author": "@ghatz_28",
+      "verdict": "TEST",
+      "title_or_hook": "Pass rusher efficiency Weeks 1-11: Rousseau headline (W5)",
+      "engine_training_value": "Explicit: WR efficiency by coverage type and rusher efficiency per week - matchup features; labels live in Statyx/SumerSports charting."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125256836345729316",
+      "author": "@ghatz_28",
+      "verdict": "TEST",
+      "title_or_hook": "Statyx platform + GHATZ25 25% off code (W5)",
+      "engine_training_value": "Explicit: WR efficiency by coverage type and rusher efficiency per week - matchup features; labels live in Statyx/SumerSports charting."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125256413991624879",
+      "author": "@GridironInfo_",
+      "verdict": "TEST",
+      "title_or_hook": "Week 11 drive ends: Dallas TD on 78% of drives (W6)",
+      "engine_training_value": "Explicit: drive outcomes, drive-start field position, and first-down-by-down distributions per team-week - labeled features fully derivable from settled play-by-play."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125248725073240401",
+      "author": "@GridironInfo_",
+      "verdict": "TEST",
+      "title_or_hook": "Week 11 average drive start position (W6)",
+      "engine_training_value": "Explicit: drive outcomes, drive-start field position, and first-down-by-down distributions per team-week - labeled features fully derivable from settled play-by-play."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125243824339317243",
+      "author": "@GridironInfo_",
+      "verdict": "TEST",
+      "title_or_hook": "Week 11 series results (W6)",
+      "engine_training_value": "Explicit: drive outcomes, drive-start field position, and first-down-by-down distributions per team-week - labeled features fully derivable from settled play-by-play."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125234785425453110",
+      "author": "@GridironInfo_",
+      "verdict": "TEST",
+      "title_or_hook": "Week 11: when did they move the chains (W6)",
+      "engine_training_value": "Explicit: drive outcomes, drive-start field position, and first-down-by-down distributions per team-week - labeled features fully derivable from settled play-by-play."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125218131719471387",
+      "author": "@Timo_NFL",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "Playoff leverage: Panthers at Bucs is Week 12's highest-leverage game (W7)",
+      "engine_training_value": "Explicit: per-game playoff-leverage values (odds swing) - a situations feature; labels derive from GSE's own simulation output."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125246143772659957",
+      "author": "@Timo_NFL",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "Team tiers going into Week 12 (W7)",
+      "engine_training_value": "Explicit: per-game playoff-leverage values (odds swing) - a situations feature; labels derive from GSE's own simulation output."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125254097771368692",
+      "author": "@HaydenWinks",
+      "verdict": "TEST",
+      "title_or_hook": "Week 12 kickers chart ('super rare') (W8)",
+      "engine_training_value": "Explicit: kicker fantasy points per game with venue/weather/implied-total covariates - a small labeled dataset; labels exist in standard scoring data."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125253947653017632",
+      "author": "@HaydenWinks",
+      "verdict": "TEST",
+      "title_or_hook": "Week 12 defenses for the waiver wire (W8)",
+      "engine_training_value": "Explicit: kicker fantasy points per game with venue/weather/implied-total covariates - a small labeled dataset; labels exist in standard scoring data."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125234387994259605",
+      "author": "@ihartitz",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "Week 12 QB notes file, 15 items (W9)",
+      "engine_training_value": "Explicit: QB game-log micro-features (rush attempts, EPA splits by week range, opponent-specific TD/INT) and RB explosive-play rate by touch window - labels fully exist in settled play-by-play."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125257611130143075",
+      "author": "@ihartitz",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "Jeanty explosive-play split: 1 in first 168 touches, 3 in last 17 (W9)",
+      "engine_training_value": "Explicit: QB game-log micro-features (rush attempts, EPA splits by week range, opponent-specific TD/INT) and RB explosive-play rate by touch window - labels fully exist in settled play-by-play."
+    },
+    {
+      "delta_file": "delta-2026-11-24-x-am.jsonl",
+      "item_key": "2125068481280221694",
+      "author": "@The_Coach_A",
+      "verdict": "LEARN-ONLY",
+      "title_or_hook": "Oklahoma interior twist stunts (Venables), MatchQuarters pointer (W10)",
+      "engine_training_value": "Explicit (taxonomy): a labeled stunt concept (interior twist) with target attributes - a scheme label for charted pressures; labels from film charting."
+    }
+  ],
+  "analytics_19_csvs": {
+    "collinsworthpff-highest-passer-rating-vs-vikings-blitz-2124887005670826439.csv": [
+      {
+        "rank": "1",
+        "qb": "Brock Purdy",
+        "passer_rating_vs_vikings_blitz": "137.5"
+      },
+      {
+        "rank": "2",
+        "qb": "Jordan Love",
+        "passer_rating_vs_vikings_blitz": "91.1"
+      },
+      {
+        "rank": "3",
+        "qb": "Jared Goff",
+        "passer_rating_vs_vikings_blitz": "89.6"
+      },
+      {
+        "rank": "4",
+        "qb": "Malik Willis",
+        "passer_rating_vs_vikings_blitz": "75.0"
+      },
+      {
+        "rank": "5",
+        "qb": "Baker Mayfield",
+        "passer_rating_vs_vikings_blitz": "74.5"
+      },
+      {
+        "rank": "6",
+        "qb": "Caleb Williams",
+        "passer_rating_vs_vikings_blitz": "56.4"
+      },
+      {
+        "rank": "7",
+        "qb": "Josh Allen",
+        "passer_rating_vs_vikings_blitz": "54.7"
+      },
+      {
+        "rank": "8",
+        "qb": "Daniel Jones",
+        "passer_rating_vs_vikings_blitz": "50.7"
+      },
+      {
+        "rank": "9",
+        "qb": "Tyler Shough",
+        "passer_rating_vs_vikings_blitz": "33.1"
+      }
+    ],
+    "fantasyptsdata-explosive-run-rate-noid.csv": [
+      {
+        "rank": "1",
+        "player": "Jahmyr Gibbs",
+        "explosive_run_rate_pct_when_seeing_over_2_yards_before_contact": "32.0"
+      },
+      {
+        "rank": "2",
+        "player": "Kenneth Walker",
+        "explosive_run_rate_pct_when_seeing_over_2_yards_before_contact": "28.0"
+      },
+      {
+        "rank": "3",
+        "player": "Braelon Allen",
+        "explosive_run_rate_pct_when_seeing_over_2_yards_before_contact": "27.9"
+      },
+      {
+        "rank": "4",
+        "player": "Christian McCaffrey",
+        "explosive_run_rate_pct_when_seeing_over_2_yards_before_contact": "27.6"
+      },
+      {
+        "rank": "5",
+        "player": "James Cook",
+        "explosive_run_rate_pct_when_seeing_over_2_yards_before_contact": "27.1"
+      },
+      {
+        "rank": "6",
+        "player": "Chuba Hubbard",
+        "explosive_run_rate_pct_when_seeing_over_2_yards_before_contact": "26.7"
+      },
+      {
+        "rank": "7",
+        "player": "Ollie Gordon",
+        "explosive_run_rate_pct_when_seeing_over_2_yards_before_contact": "26.6"
+      },
+      {
+        "rank": "8",
+        "player": "Bijan Robinson",
+        "explosive_run_rate_pct_when_seeing_over_2_yards_before_contact": "26.0"
+      },
+      {
+        "rank": "9",
+        "player": "Jonathan Taylor",
+        "explosive_run_rate_pct_when_seeing_over_2_yards_before_contact": "25.6"
+      },
+      {
+        "rank": "10",
+        "player": "Derrick Henry",
+        "explosive_run_rate_pct_when_seeing_over_2_yards_before_contact": "25.0"
+      }
+    ],
+    "fantasyptsdata-ravens-target-share-brissett-starts-noid.csv": [
+      {
+        "rank": "1",
+        "player": "Zay Flowers",
+        "target_share": "18.6%",
+        "change_as_printed": "9.6% decrease",
+        "note": "Team label 'Ravens' and QB 'Jacoby Brissett' as printed - filed as printed, not reconciled"
+      },
+      {
+        "rank": "2",
+        "player": "Justice Hill",
+        "target_share": "14.0%",
+        "change_as_printed": "",
+        "note": "Team label 'Ravens' and QB 'Jacoby Brissett' as printed - filed as printed, not reconciled"
+      },
+      {
+        "rank": "T3",
+        "player": "Rashod Bateman",
+        "target_share": "12.8%",
+        "change_as_printed": "",
+        "note": "Team label 'Ravens' and QB 'Jacoby Brissett' as printed - filed as printed, not reconciled"
+      },
+      {
+        "rank": "T3",
+        "player": "Mark Andrews",
+        "target_share": "12.8%",
+        "change_as_printed": "",
+        "note": "Team label 'Ravens' and QB 'Jacoby Brissett' as printed - filed as printed, not reconciled"
+      },
+      {
+        "rank": "T3",
+        "player": "Ja'Kobi Lane",
+        "target_share": "12.8%",
+        "change_as_printed": "",
+        "note": "Team label 'Ravens' and QB 'Jacoby Brissett' as printed - filed as printed, not reconciled"
+      }
+    ],
+    "fantasyptsdata-rb-epa-per-run-leaders-by-season-noid.csv": [
+      {
+        "season": "2026",
+        "player": "Blake Corum",
+        "epa_per_run": "0.161",
+        "minimum": "100 carries"
+      },
+      {
+        "season": "2025",
+        "player": "Blake Corum",
+        "epa_per_run": "0.11",
+        "minimum": "100 carries"
+      },
+      {
+        "season": "2024",
+        "player": "Jahmyr Gibbs",
+        "epa_per_run": "0.14",
+        "minimum": "100 carries"
+      },
+      {
+        "season": "2023",
+        "player": "De'Von Achane",
+        "epa_per_run": "0.323",
+        "minimum": "100 carries"
+      },
+      {
+        "season": "2022",
+        "player": "Aaron Jones",
+        "epa_per_run": "0.057",
+        "minimum": "100 carries"
+      },
+      {
+        "season": "2021",
+        "player": "Jonathan Taylor",
+        "epa_per_run": "0.104",
+        "minimum": "100 carries"
+      }
+    ],
+    "gridironinfo-week11-average-drive-start-position-2124884982480965781.csv": [
+      {
+        "rank": "1",
+        "team": "NYG",
+        "average_drive_start_own_yard_line": "37.3"
+      },
+      {
+        "rank": "2",
+        "team": "CAR",
+        "average_drive_start_own_yard_line": "36.8"
+      },
+      {
+        "rank": "3",
+        "team": "MIA",
+        "average_drive_start_own_yard_line": "36.7"
+      },
+      {
+        "rank": "4",
+        "team": "BUF",
+        "average_drive_start_own_yard_line": "35.2"
+      },
+      {
+        "rank": "5",
+        "team": "DAL",
+        "average_drive_start_own_yard_line": "34.4"
+      },
+      {
+        "rank": "6",
+        "team": "CHI",
+        "average_drive_start_own_yard_line": "34.2"
+      },
+      {
+        "rank": "7",
+        "team": "PHI",
+        "average_drive_start_own_yard_line": "34.1"
+      },
+      {
+        "rank": "8",
+        "team": "HOU",
+        "average_drive_start_own_yard_line": "32.4"
+      },
+      {
+        "rank": "9",
+        "team": "ARI",
+        "average_drive_start_own_yard_line": "32.2"
+      },
+      {
+        "rank": "10",
+        "team": "JAX",
+        "average_drive_start_own_yard_line": "32.0"
+      },
+      {
+        "rank": "11",
+        "team": "DEN",
+        "average_drive_start_own_yard_line": "31.9"
+      },
+      {
+        "rank": "12",
+        "team": "LAC",
+        "average_drive_start_own_yard_line": "30.8"
+      },
+      {
+        "rank": "13",
+        "team": "TEN",
+        "average_drive_start_own_yard_line": "30.4"
+      },
+      {
+        "rank": "14",
+        "team": "NYJ",
+        "average_drive_start_own_yard_line": "30.2"
+      },
+      {
+        "rank": "15",
+        "team": "TB",
+        "average_drive_start_own_yard_line": "29.2"
+      },
+      {
+        "rank": "16",
+        "team": "PIT",
+        "average_drive_start_own_yard_line": "28.9"
+      },
+      {
+        "rank": "17",
+        "team": "NO",
+        "average_drive_start_own_yard_line": "28.4"
+      },
+      {
+        "rank": "18",
+        "team": "LV",
+        "average_drive_start_own_yard_line": "27.5"
+      },
+      {
+        "rank": "19",
+        "team": "IND",
+        "average_drive_start_own_yard_line": "27.4"
+      },
+      {
+        "rank": "20",
+        "team": "WAS",
+        "average_drive_start_own_yard_line": "26.1"
+      },
+      {
+        "rank": "21",
+        "team": "DET",
+        "average_drive_start_own_yard_line": "25.6"
+      },
+      {
+        "rank": "22",
+        "team": "SF",
+        "average_drive_start_own_yard_line": "25.3"
+      },
+      {
+        "rank": "23",
+        "team": "MIN",
+        "average_drive_start_own_yard_line": "24.4"
+      },
+      {
+        "rank": "24",
+        "team": "CIN",
+        "average_drive_start_own_yard_line": "23.8"
+      },
+      {
+        "rank": "25",
+        "team": "KC",
+        "average_drive_start_own_yard_line": "23.2"
+      },
+      {
+        "rank": "26",
+        "team": "BAL",
+        "average_drive_start_own_yard_line": "23.1"
+      }
+    ],
+    "nflresearcher-burrow-pass-td-splits-ngs-noid.csv": [
+      {
+        "category": "Total",
+        "joe_burrow_pass_tds": "27",
+        "rank": "1st"
+      },
+      {
+        "category": "Past Sticks",
+        "joe_burrow_pass_tds": "24",
+        "rank": "1st"
+      },
+      {
+        "category": "Downfield",
+        "joe_burrow_pass_tds": "16",
+        "rank": "T-1st"
+      },
+      {
+        "category": "Without Play Action",
+        "joe_burrow_pass_tds": "23",
+        "rank": "1st"
+      },
+      {
+        "category": "Inside Pocket",
+        "joe_burrow_pass_tds": "23",
+        "rank": "1st"
+      },
+      {
+        "category": "vs Zone",
+        "joe_burrow_pass_tds": "14",
+        "rank": "1st"
+      },
+      {
+        "category": "vs Man",
+        "joe_burrow_pass_tds": "13",
+        "rank": "T-2nd"
+      },
+      {
+        "category": "In Tight Windows",
+        "joe_burrow_pass_tds": "8",
+        "rank": "2nd"
+      }
+    ],
+    "nflresearcher-most-pass-td-past-the-sticks-noid.csv": [
+      {
+        "rank": "1",
+        "qb": "Joe Burrow",
+        "pass_td_past_the_sticks": "24"
+      },
+      {
+        "rank": "2",
+        "qb": "Dak Prescott",
+        "pass_td_past_the_sticks": "20"
+      },
+      {
+        "rank": "3",
+        "qb": "CJ Stroud",
+        "pass_td_past_the_sticks": "20"
+      },
+      {
+        "rank": "4",
+        "qb": "Jordan Love",
+        "pass_td_past_the_sticks": "18"
+      },
+      {
+        "rank": "5",
+        "qb": "Kirk Cousins",
+        "pass_td_past_the_sticks": "17"
+      }
+    ],
+    "pattonanalytics-epa-per-completion-leaders-noid.csv": [
+      {
+        "rank": "1",
+        "qb": "Trevor Lawrence",
+        "epa_per_completion": "0.94"
+      },
+      {
+        "rank": "2",
+        "qb": "Brock Purdy",
+        "epa_per_completion": "0.88"
+      },
+      {
+        "rank": "3",
+        "qb": "Drake Maye",
+        "epa_per_completion": "0.83"
+      },
+      {
+        "rank": "4",
+        "qb": "Josh Allen",
+        "epa_per_completion": "0.81"
+      },
+      {
+        "rank": "5",
+        "qb": "Jordan Love",
+        "epa_per_completion": "0.8"
+      },
+      {
+        "rank": "6",
+        "qb": "Jared Goff",
+        "epa_per_completion": "0.8"
+      },
+      {
+        "rank": "7",
+        "qb": "Bryce Young",
+        "epa_per_completion": "0.79"
+      },
+      {
+        "rank": "8",
+        "qb": "Patrick Mahomes",
+        "epa_per_completion": "0.76"
+      },
+      {
+        "rank": "9",
+        "qb": "CJ Stroud",
+        "epa_per_completion": "0.74"
+      },
+      {
+        "rank": "10",
+        "qb": "Dak Prescott",
+        "epa_per_completion": "0.73"
+      }
+    ],
+    "pff-missed-tackles-forced-leaders-noid.csv": [
+      {
+        "rank": "1",
+        "player": "Jahmyr Gibbs",
+        "missed_tackles_forced": "75"
+      },
+      {
+        "rank": "2",
+        "player": "Kenneth Walker III",
+        "missed_tackles_forced": "59"
+      },
+      {
+        "rank": "3",
+        "player": "Chuba Hubbard",
+        "missed_tackles_forced": "53"
+      },
+      {
+        "rank": "4",
+        "player": "Bucky Irving",
+        "missed_tackles_forced": "49"
+      },
+      {
+        "rank": "5",
+        "player": "Bijan Robinson",
+        "missed_tackles_forced": "47"
+      }
+    ],
+    "pff-most-pressures-week11-noid.csv": [
+      {
+        "rank": "1",
+        "player": "Abdul Carter",
+        "team_as_printed": "Giants",
+        "pressures_week11": "9"
+      },
+      {
+        "rank": "2",
+        "player": "Jeffery Simmons",
+        "team_as_printed": "Bears (as printed on image - graphic-label anomaly)",
+        "pressures_week11": "7"
+      },
+      {
+        "rank": "2",
+        "player": "Will Anderson Jr",
+        "team_as_printed": "Texans",
+        "pressures_week11": "7"
+      },
+      {
+        "rank": "2",
+        "player": "Adetimiwa Adebawore",
+        "team_as_printed": "Colts",
+        "pressures_week11": "7"
+      },
+      {
+        "rank": "2",
+        "player": "Jonathon Cooper",
+        "team_as_printed": "Broncos",
+        "pressures_week11": "7"
+      }
+    ],
+    "pff-yards-per-route-run-leaders-noid.csv": [
+      {
+        "rank": "1",
+        "player": "Mike Evans",
+        "yards_per_route_run": "3.81",
+        "minimum": "40 targets"
+      },
+      {
+        "rank": "2",
+        "player": "Jaxon Smith-Njigba",
+        "yards_per_route_run": "3.81",
+        "minimum": "40 targets"
+      },
+      {
+        "rank": "3",
+        "player": "Puka Nacua",
+        "yards_per_route_run": "2.86",
+        "minimum": "40 targets"
+      },
+      {
+        "rank": "4",
+        "player": "CeeDee Lamb",
+        "yards_per_route_run": "2.82",
+        "minimum": "40 targets"
+      },
+      {
+        "rank": "5",
+        "player": "Christian Watson",
+        "yards_per_route_run": "2.8",
+        "minimum": "40 targets"
+      }
+    ],
+    "scottbarrettdfb-ypt-leaders-noid.csv": [
+      {
+        "rank": "1",
+        "player": "Emmett Johnson",
+        "yards_per_target": "12.8",
+        "minimum": "27 targets",
+        "source": "FantasyPtsData"
+      },
+      {
+        "rank": "2",
+        "player": "Christian Watson",
+        "yards_per_target": "12.2",
+        "minimum": "27 targets",
+        "source": "FantasyPtsData"
+      },
+      {
+        "rank": "3",
+        "player": "Dalton Kincaid",
+        "yards_per_target": "11.9",
+        "minimum": "27 targets",
+        "source": "FantasyPtsData"
+      },
+      {
+        "rank": "4",
+        "player": "Jaxon Smith-Njigba",
+        "yards_per_target": "11.6",
+        "minimum": "27 targets",
+        "source": "FantasyPtsData"
+      },
+      {
+        "rank": "5",
+        "player": "Mike Evans",
+        "yards_per_target": "11.5",
+        "minimum": "27 targets",
+        "source": "FantasyPtsData"
+      }
+    ],
+    "sumersports-epa-per-dropback-when-blitzed-top5-bottom5-noid.csv": [
+      {
+        "rank": "1",
+        "qb": "Brock Purdy",
+        "epa_per_dropback_when_blitzed": "0.42",
+        "blitzed_dropbacks": "106",
+        "note": "Top 5 and bottom 5 only - ranks 6-27 not shown"
+      },
+      {
+        "rank": "2",
+        "qb": "Jared Goff",
+        "epa_per_dropback_when_blitzed": "0.23",
+        "blitzed_dropbacks": "117",
+        "note": "Top 5 and bottom 5 only - ranks 6-27 not shown"
+      },
+      {
+        "rank": "3",
+        "qb": "CJ Stroud",
+        "epa_per_dropback_when_blitzed": "0.22",
+        "blitzed_dropbacks": "99",
+        "note": "Top 5 and bottom 5 only - ranks 6-27 not shown"
+      },
+      {
+        "rank": "4",
+        "qb": "Patrick Mahomes",
+        "epa_per_dropback_when_blitzed": "0.18",
+        "blitzed_dropbacks": "104",
+        "note": "Top 5 and bottom 5 only - ranks 6-27 not shown"
+      },
+      {
+        "rank": "5",
+        "qb": "Jayden Daniels",
+        "epa_per_dropback_when_blitzed": "0.15",
+        "blitzed_dropbacks": "98",
+        "note": "Top 5 and bottom 5 only - ranks 6-27 not shown"
+      },
+      {
+        "rank": "28",
+        "qb": "Bo Nix",
+        "epa_per_dropback_when_blitzed": "-0.18",
+        "blitzed_dropbacks": "102",
+        "note": "Top 5 and bottom 5 only - ranks 6-27 not shown"
+      },
+      {
+        "rank": "29",
+        "qb": "Kyler Murray",
+        "epa_per_dropback_when_blitzed": "-0.28",
+        "blitzed_dropbacks": "56",
+        "note": "Top 5 and bottom 5 only - ranks 6-27 not shown"
+      },
+      {
+        "rank": "T30",
+        "qb": "Justin Herbert",
+        "epa_per_dropback_when_blitzed": "-0.29",
+        "blitzed_dropbacks": "87",
+        "note": "Top 5 and bottom 5 only - ranks 6-27 not shown"
+      },
+      {
+        "rank": "T30",
+        "qb": "Jalen Hurts",
+        "epa_per_dropback_when_blitzed": "-0.29",
+        "blitzed_dropbacks": "66",
+        "note": "Top 5 and bottom 5 only - ranks 6-27 not shown"
+      },
+      {
+        "rank": "32",
+        "qb": "Aaron Rodgers",
+        "epa_per_dropback_when_blitzed": "-0.39",
+        "blitzed_dropbacks": "102",
+        "note": "Top 5 and bottom 5 only - ranks 6-27 not shown"
+      }
+    ],
+    "sumersports-sumerstar-abdul-carter-2124882954975371422.csv": [
+      {
+        "player": "Abdul Carter",
+        "team": "New York Giants",
+        "position": "EDGE",
+        "game": "Week 11 vs Jacksonville",
+        "metric": "Sacks",
+        "value": "2",
+        "percentile": "95th"
+      },
+      {
+        "player": "Abdul Carter",
+        "team": "New York Giants",
+        "position": "EDGE",
+        "game": "Week 11 vs Jacksonville",
+        "metric": "Pressures",
+        "value": "10",
+        "percentile": "99th"
+      },
+      {
+        "player": "Abdul Carter",
+        "team": "New York Giants",
+        "position": "EDGE",
+        "game": "Week 11 vs Jacksonville",
+        "metric": "Pass Rush Win Rate",
+        "value": "32.5%",
+        "percentile": "98th"
+      },
+      {
+        "player": "Abdul Carter",
+        "team": "New York Giants",
+        "position": "EDGE",
+        "game": "Week 11 vs Jacksonville",
+        "metric": "Impact Plays",
+        "value": "9",
+        "percentile": "99th"
+      }
+    ],
+    "sumersports-sumerstar-ashton-jeanty-partial-noid.csv": [
+      {
+        "player": "Ashton Jeanty",
+        "metric": "Total Yards",
+        "value": "169",
+        "percentile": "96th",
+        "note": "PARTIAL - ID/time not retrieved"
+      },
+      {
+        "player": "Ashton Jeanty",
+        "metric": "Receiving Yards",
+        "value": "90",
+        "percentile": "99th",
+        "note": "PARTIAL"
+      },
+      {
+        "player": "Ashton Jeanty",
+        "metric": "Yards Per Carry",
+        "value": "7.18",
+        "percentile": "94th",
+        "note": "PARTIAL"
+      },
+      {
+        "player": "Ashton Jeanty",
+        "metric": "Yards Per Reception",
+        "value": "18.0",
+        "percentile": "96th",
+        "note": "PARTIAL"
+      }
+    ],
+    "sumersports-sumerstar-ceedee-lamb-2124891416421613988.csv": [
+      {
+        "player": "CeeDee Lamb",
+        "team": "Dallas Cowboys",
+        "position": "WR",
+        "game": "Week 11 vs Tennessee",
+        "metric": "Receptions",
+        "value": "11",
+        "percentile": "99th"
+      },
+      {
+        "player": "CeeDee Lamb",
+        "team": "Dallas Cowboys",
+        "position": "WR",
+        "game": "Week 11 vs Tennessee",
+        "metric": "Receiving Yards",
+        "value": "132",
+        "percentile": "97th"
+      },
+      {
+        "player": "CeeDee Lamb",
+        "team": "Dallas Cowboys",
+        "position": "WR",
+        "game": "Week 11 vs Tennessee",
+        "metric": "Yards Per Route Run",
+        "value": "4.0",
+        "percentile": "96th"
+      },
+      {
+        "player": "CeeDee Lamb",
+        "team": "Dallas Cowboys",
+        "position": "WR",
+        "game": "Week 11 vs Tennessee",
+        "metric": "Contested Catches",
+        "value": "3",
+        "percentile": "99th"
+      }
+    ],
+    "sumersports-sumerstar-george-karlaftis-2124886162984567097.csv": [
+      {
+        "player": "George Karlaftis",
+        "team": "Kansas City Chiefs",
+        "position": "EDGE",
+        "game": "Week 11 vs Arizona",
+        "metric": "Sacks",
+        "value": "2.5",
+        "percentile": "98th"
+      },
+      {
+        "player": "George Karlaftis",
+        "team": "Kansas City Chiefs",
+        "position": "EDGE",
+        "game": "Week 11 vs Arizona",
+        "metric": "Pressure Rate",
+        "value": "25.0%",
+        "percentile": "94th"
+      },
+      {
+        "player": "George Karlaftis",
+        "team": "Kansas City Chiefs",
+        "position": "EDGE",
+        "game": "Week 11 vs Arizona",
+        "metric": "Pass Rush Win Rate",
+        "value": "15.0%",
+        "percentile": "66th"
+      },
+      {
+        "player": "George Karlaftis",
+        "team": "Kansas City Chiefs",
+        "position": "EDGE",
+        "game": "Week 11 vs Arizona",
+        "metric": "Forced Fumbles",
+        "value": "1",
+        "percentile": "95th"
+      }
+    ],
+    "sumersports-sumerstar-patrick-mahomes-partial-noid.csv": [
+      {
+        "player": "Patrick Mahomes",
+        "metric": "Passing Yards",
+        "value": "324",
+        "percentile": "87th",
+        "note": "PARTIAL - top of card partly cut in search view"
+      },
+      {
+        "player": "Patrick Mahomes",
+        "metric": "Passing TDs",
+        "value": "3",
+        "percentile": "88th",
+        "note": "PARTIAL"
+      },
+      {
+        "player": "Patrick Mahomes",
+        "metric": "EPA per Dropback",
+        "value": "0.56",
+        "percentile": "96th",
+        "note": "PARTIAL"
+      },
+      {
+        "player": "Patrick Mahomes",
+        "metric": "Success Rate",
+        "value": "62.5%",
+        "percentile": "96th",
+        "note": "PARTIAL"
+      }
+    ],
+    "sumersports-week11-missed-tackle-rate-partial-noid.csv": [
+      {
+        "rank": "1",
+        "team": "NYJ",
+        "missed_tackles": "66",
+        "tackle_attempts": "766",
+        "missed_tackle_rate_pct": "8.7",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "2",
+        "team": "WAS",
+        "missed_tackles": "81",
+        "tackle_attempts": "882",
+        "missed_tackle_rate_pct": "9.1",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T3",
+        "team": "DET",
+        "missed_tackles": "82",
+        "tackle_attempts": "892",
+        "missed_tackle_rate_pct": "9.2",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T3",
+        "team": "KC",
+        "missed_tackles": "67",
+        "tackle_attempts": "704",
+        "missed_tackle_rate_pct": "9.2",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "5",
+        "team": "IND",
+        "missed_tackles": "77",
+        "tackle_attempts": "793",
+        "missed_tackle_rate_pct": "9.6",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "6",
+        "team": "PIT",
+        "missed_tackles": "78",
+        "tackle_attempts": "765",
+        "missed_tackle_rate_pct": "10.1",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "7",
+        "team": "ATL",
+        "missed_tackles": "79",
+        "tackle_attempts": "768",
+        "missed_tackle_rate_pct": "10.2",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "8",
+        "team": "LV",
+        "missed_tackles": "81",
+        "tackle_attempts": "772",
+        "missed_tackle_rate_pct": "10.4",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T9",
+        "team": "LAC",
+        "missed_tackles": "85",
+        "tackle_attempts": "799",
+        "missed_tackle_rate_pct": "10.8",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T9",
+        "team": "SEA",
+        "missed_tackles": "89",
+        "tackle_attempts": "846",
+        "missed_tackle_rate_pct": "10.8",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "11",
+        "team": "TEN",
+        "missed_tackles": "88",
+        "tackle_attempts": "794",
+        "missed_tackle_rate_pct": "11.1",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "12",
+        "team": "LAR",
+        "missed_tackles": "74",
+        "tackle_attempts": "660",
+        "missed_tackle_rate_pct": "11.2",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "13",
+        "team": "CIN",
+        "missed_tackles": "79",
+        "tackle_attempts": "694",
+        "missed_tackle_rate_pct": "11.4",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "14",
+        "team": "BUF",
+        "missed_tackles": "77",
+        "tackle_attempts": "684",
+        "missed_tackle_rate_pct": "11.6",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T15",
+        "team": "DAL",
+        "missed_tackles": "82",
+        "tackle_attempts": "686",
+        "missed_tackle_rate_pct": "11.9",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T15",
+        "team": "SF",
+        "missed_tackles": "83",
+        "tackle_attempts": "686",
+        "missed_tackle_rate_pct": "11.9",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T17",
+        "team": "BAL",
+        "missed_tackles": "84",
+        "tackle_attempts": "703",
+        "missed_tackle_rate_pct": "12.0",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T17",
+        "team": "CHI",
+        "missed_tackles": "85",
+        "tackle_attempts": "695",
+        "missed_tackle_rate_pct": "12.0",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "19",
+        "team": "GB",
+        "missed_tackles": "85",
+        "tackle_attempts": "680",
+        "missed_tackle_rate_pct": "12.1",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T20",
+        "team": "ARI",
+        "missed_tackles": "76",
+        "tackle_attempts": "610",
+        "missed_tackle_rate_pct": "12.4",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T20",
+        "team": "CAR",
+        "missed_tackles": "80",
+        "tackle_attempts": "650",
+        "missed_tackle_rate_pct": "12.4",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T22",
+        "team": "HOU",
+        "missed_tackles": "84",
+        "tackle_attempts": "674",
+        "missed_tackle_rate_pct": "12.5",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T22",
+        "team": "NE",
+        "missed_tackles": "83",
+        "tackle_attempts": "673",
+        "missed_tackle_rate_pct": "12.5",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T22",
+        "team": "NO",
+        "missed_tackles": "84",
+        "tackle_attempts": "673",
+        "missed_tackle_rate_pct": "12.5",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T25",
+        "team": "JAX",
+        "missed_tackles": "83",
+        "tackle_attempts": "650",
+        "missed_tackle_rate_pct": "12.6",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T25",
+        "team": "MIA",
+        "missed_tackles": "81",
+        "tackle_attempts": "638",
+        "missed_tackle_rate_pct": "12.6",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      },
+      {
+        "rank": "T25",
+        "team": "PHI",
+        "missed_tackles": "83",
+        "tackle_attempts": "650",
+        "missed_tackle_rate_pct": "12.6",
+        "note": "PARTIAL - chart rows 26-32 not retrieved"
+      }
+    ]
+  },
+  "stale_data_quarantine": {
+    "nov23_24row_2025footer_drive_start_blocked": true,
+    "verified_2026_week11_drive_start_rows": 26,
+    "verified_drive_start_top": {
+      "team": "NYG",
+      "own_yard_line": 37.3
+    },
+    "verified_drive_start_bottom": {
+      "team": "BAL",
+      "own_yard_line": 23.1
+    },
+    "pff_simmons_bears_graphic_label_flagged": true,
+    "py4f_dead_repo_404_quarantined": "github.com/yhilpisch/py4f",
+    "rune_404_path_corrected_to": "github.com/anomalyco/rune"
+  },
+  "sheaf_provider_discrepancies": [
+    {
+      "discrepancy_id": "CARTER_WK11_PRESSURES_SUMER_10_VS_PFF_9",
+      "entity": "Abdul Carter (NYG EDGE, Week 11 vs JAX)",
+      "source_a": {
+        "provider": "SumerSports SumerStar",
+        "pressures": 10,
+        "prwr_pct": 32.5
+      },
+      "source_b": {
+        "provider": "PFF Week 11 Leaderboard",
+        "pressures": 9
+      },
+      "coboundary_norm": 1.0,
+      "resolution": "Charter definition variance (hurry/cleanup threshold); model uses provider-standardized z-score, never raw cross-provider mixing."
+    },
+    {
+      "discrepancy_id": "PFF_SIMMONS_BEARS_GRAPHIC_LABEL_ANOMALY",
+      "entity": "Jeffery Simmons",
+      "source_a": {
+        "provider": "PFF Week 11 Pressures Graphic",
+        "team_printed": "Bears",
+        "pressures": 7
+      },
+      "source_b": {
+        "provider": "2026-11-23 X PM SumerSports Bears Split",
+        "context": "Simmons arrival since Week 8"
+      },
+      "coboundary_norm": 1.0,
+      "resolution": "Flagged graphic/roster-context label in PFF table; join strictly via canonical gsis_id/pfr_player_id + roster_weekly."
+    },
+    {
+      "discrepancy_id": "FANTASYPTS_RAVENS_BRISSETT_PAIRING_FLAG",
+      "entity": "Zay Flowers / Ravens Target Share Table",
+      "source_a": {
+        "provider": "FantasyPtsData repost",
+        "label_as_printed": "Ravens Target Share in two Jacoby Brissett starts"
+      },
+      "coboundary_norm": 1.0,
+      "resolution": "Filed as printed, quarantined from direct label ingestion; engine derives QB-switch target shares directly from settled nflverse play-by-play."
+    },
+    {
+      "discrepancy_id": "NGS_DESIGNED_ROLLOUT_EXTRACT_DRIFT",
+      "entity": "NextGenStats Designed Rollouts (@hawkblogger vs @BenjaminSolak)",
+      "coboundary_norm": 1.0,
+      "resolution": "Definitional/extract-date drift across NGS pulls; require explicit pull date, season scope, and query filter on all tracking features."
+    }
+  ]
+}

@@ -295,15 +295,17 @@ class CompactHMNNSequentialFilter:
     decay: float = 0.78
     obs_noise_var: float = 0.035
     home_field_ats_prior: float = 0.0
+    # Market-orthogonalized residual weights (fixed RC-1: no defense double-count,
+    # explicit spread subtraction, conservative shrinkage so EPA never dominates closing line)
     weights: np.ndarray = field(
-        default_factory=lambda: np.array([0.55, -0.55, 0.40, 0.12, 0.06, -0.04], dtype=np.float64)
+        default_factory=lambda: np.array([0.32, 0.08, 0.14, 0.0, 0.0, -0.10], dtype=np.float64)
     )
     bias: float = 0.0
     dome_head: EnvironmentCalibrationHead = field(
-        default_factory=lambda: EnvironmentCalibrationHead(slope=0.92, intercept=0.0, temperature=1.08)
+        default_factory=lambda: EnvironmentCalibrationHead(slope=0.65, intercept=0.0, temperature=1.15)
     )
     outdoor_head: EnvironmentCalibrationHead = field(
-        default_factory=lambda: EnvironmentCalibrationHead(slope=0.82, intercept=-0.02, temperature=1.18)
+        default_factory=lambda: EnvironmentCalibrationHead(slope=0.55, intercept=0.0, temperature=1.25)
     )
     team_states: Dict[str, TeamLatentState] = field(default_factory=dict)
 
@@ -322,28 +324,35 @@ class CompactHMNNSequentialFilter:
         wind_mph: float = 0.0,
     ) -> Tuple[np.ndarray, str]:
         """
-        Builds strictly pre-game matchup state vector using ONLY states updated
-        from prior weeks.
+        Builds strictly pre-game market-orthogonalized matchup residual vector using
+        ONLY states updated from prior weeks (RC-1 fix: subtracts market-implied EPA
+        differential `spread_line / 32.0` and eliminates defense double-counting).
 
         Features:
-        [off_diff, def_diff, net_ats_momentum, experience_conf, dome_flag, spread_contrarian_pressure]
+        [epa_residual_vs_spread, def_mismatch_balance, net_ats_momentum, experience_conf, dome_flag, wind_spread_contrarian]
         """
         h = self.get_state(home_team)
         a = self.get_state(away_team)
         env = "indoor_dome" if is_indoor_dome(roof) else "outdoor"
 
-        home_net = (h.off_epa_mean - a.def_epa_mean) - (a.off_epa_mean - h.def_epa_mean)
-        def_diff = a.def_epa_mean - h.def_epa_mean
-        ats_momentum_diff = h.ats_margin_ewma - a.ats_margin_ewma
+        # Expected plays/game ~ 64 -> 1 pt of spread ~ 1/64 EPA/play per team (~1/32 net EPA diff)
+        home_net_epa = (h.off_epa_mean + h.def_epa_mean) - (a.off_epa_mean + a.def_epa_mean)
+        market_implied_net_epa = float(spread_line) / 32.0
         exp_weight = min(1.0, min(h.games_seen, a.games_seen) / 6.0)
+        # Shrink early-season EPA residual toward 0 (market anchor) when games_seen < 6
+        epa_residual_vs_spread = exp_weight * (home_net_epa - market_implied_net_epa)
+        # Defensive style tilt (zero double-counting of home_net_epa)
+        def_mismatch_balance = exp_weight * ((h.def_epa_mean + a.def_epa_mean) * 0.5)
+        ats_momentum_diff = exp_weight * (h.ats_margin_ewma - a.ats_margin_ewma)
         dome_flag = 1.0 if env == "indoor_dome" else 0.0
         wind_penalty = 0.0 if dome_flag > 0.5 else min(1.5, max(0.0, (wind_mph - 10.0) / 10.0))
-        spread_pressure = float(spread_line) / 14.0 + (0.10 * wind_penalty)
+        # High-wind big favorites struggle to cover; moderate contrarian pull toward underdog
+        spread_pressure = (float(spread_line) / 14.0) * (1.0 + 0.25 * wind_penalty)
 
         feats = np.array(
             [
-                float(np.clip(home_net, -0.35, 0.35)),
-                float(np.clip(def_diff, -0.35, 0.35)),
+                float(np.clip(epa_residual_vs_spread, -0.35, 0.35)),
+                float(np.clip(def_mismatch_balance, -0.35, 0.35)),
                 float(np.clip(ats_momentum_diff / 10.0, -1.0, 1.0)),
                 float(exp_weight),
                 float(dome_flag),
@@ -367,6 +376,7 @@ class CompactHMNNSequentialFilter:
         """
         Predicts P(home covers ATS) using DropConnect stochastic weight masking
         scaled by latent team posterior variance (higher uncertainty early season).
+        Also exposes `raw_logit_mean` so downstream calibrators never double-calibrate.
         """
         h = self.get_state(home_team)
         a = self.get_state(away_team)
@@ -385,10 +395,11 @@ class CompactHMNNSequentialFilter:
 
         keep_mask = rng.binomial(1, 1.0 - eff_drop, size=(n_samples, len(self.weights))).astype(np.float64)
         scaled_mask = keep_mask / max(1e-6, (1.0 - eff_drop))
-        weight_noise = rng.normal(0.0, 0.15 * combined_epistemic_std, size=(n_samples, len(self.weights)))
+        weight_noise = rng.normal(0.0, 0.12 * combined_epistemic_std, size=(n_samples, len(self.weights)))
         effective_weights = (self.weights[None, :] + weight_noise) * scaled_mask
 
-        raw_logits = effective_weights @ feats + self.bias + rng.normal(0.0, 0.65 * combined_epistemic_std, size=n_samples)
+        raw_logits = effective_weights @ feats + self.bias + rng.normal(0.0, 0.45 * combined_epistemic_std, size=n_samples)
+        raw_logit_mean = float(np.mean(raw_logits))
         head = self.dome_head if env == "indoor_dome" else self.outdoor_head
         probs = head.apply(raw_logits)
 
@@ -398,6 +409,7 @@ class CompactHMNNSequentialFilter:
 
         return {
             "environment": env,
+            "raw_logit_mean": round(raw_logit_mean, 5),
             "p_home_cover": round(p_mean, 4),
             "p_away_cover": round(1.0 - p_mean, 4),
             "p_home_low_90": round(p_low_90, 4),
@@ -451,11 +463,16 @@ class CompactHMNNSequentialFilter:
     def fit_environment_calibrator(
         self,
         observations: Iterable[Tuple[float, int, str]],
+        prior_strength: float = 50.0,
     ) -> None:
         """
-        Fits Bayesian/Laplace-regularized logistic temperature & intercept recalibration
-        from strictly historical OOS predictions: `(predicted_prob, y_binary_outcome, env)`.
-        Eliminates small-sample dome over-confidence (`indoor_dome` ECE 0.297 -> <0.09).
+        Fits symmetric zero-centered Brier-optimal logistic slope & heavily regularized
+        intercept from strictly historical RAW uncalibrated OOS probabilities:
+        `(raw_prob, y_binary_outcome, env)`.
+
+        Fixes RC-2: replaces runaway Beta(4, 4) intercept drift (which fired 16 straight
+        outdoor HOME losers in Weeks 5-6) with strong Beta(50, 50) symmetry around 0.50
+        and direct Brier-minimizing slope search on raw logits.
         """
         by_env: Dict[str, List[Tuple[float, int]]] = {"indoor_dome": [], "outdoor": []}
         for p, y, env in observations:
@@ -463,25 +480,32 @@ class CompactHMNNSequentialFilter:
                 by_env[env].append((float(np.clip(p, 0.05, 0.95)), int(y)))
 
         for env, rows in by_env.items():
-            if len(rows) < 4:
+            if len(rows) < 6:
                 continue
             ps = np.array([r[0] for r in rows], dtype=np.float64)
             ys = np.array([r[1] for r in rows], dtype=np.float64)
-            # Invert raw logit of prior mean and apply symmetric Beta(4, 4) shrinkage
             logits = np.log(ps / np.maximum(1e-6, 1.0 - ps))
             n = float(len(rows))
-            # Conjugate Beta(4, 4) Empirical-Bayes shrinkage around 0.50 baseline
-            shrunk_emp_rate = (float(np.sum(ys)) + 4.0) / (n + 8.0)
-            target_intercept = math.log(shrunk_emp_rate / (1.0 - shrunk_emp_rate))
-            # Covariate-variance alignment: scale slope so E[(p - 0.5)^2] respects OOS signal-to-noise
-            logit_var = float(np.var(logits))
-            cov_y_logit = float(np.cov(logits, ys)[0, 1]) if len(rows) > 2 else 0.0
-            raw_slope = cov_y_logit / max(0.02, logit_var)
 
-            # Natural logit scale calibration with regularized slope and natural intercept bounds
+            # Strong symmetric Beta(prior_strength, prior_strength) around 0.50 for ATS:
+            # prevents small-sample home/away streaks from turning every home game into a bet.
+            shrunk_emp_rate = (float(np.sum(ys)) + prior_strength) / (n + 2.0 * prior_strength)
+            target_intercept = float(np.clip(math.log(shrunk_emp_rate / (1.0 - shrunk_emp_rate)), -0.18, 0.18))
+
+            # Direct regularized Brier grid-search for optimal slope s in [0.05, 0.85]
+            best_slope = 0.35
+            best_loss = 1e9
+            for cand_s in np.linspace(0.05, 0.85, 33):
+                p_hat = sigmoid(cand_s * logits + target_intercept)
+                # Regularize slightly toward conservative shrinkage slope 0.35
+                loss = float(np.mean((p_hat - ys) ** 2)) + 0.002 * ((cand_s - 0.35) ** 2)
+                if loss < best_loss:
+                    best_loss = loss
+                    best_slope = float(cand_s)
+
             head = self.dome_head if env == "indoor_dome" else self.outdoor_head
-            head.slope = float(np.clip(0.25 + 0.45 * raw_slope, 0.15, 0.95))
-            head.intercept = float(np.clip(target_intercept, -1.65, 1.65))
+            head.slope = round(best_slope, 4)
+            head.intercept = round(target_intercept, 5)
             head.temperature = 1.0
 
 

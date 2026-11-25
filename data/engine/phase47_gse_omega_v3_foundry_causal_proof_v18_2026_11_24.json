@@ -1,0 +1,286 @@
+{
+  "schema": "PHASE47_GSE_OMEGA_V3_FOUNDRY_CAUSAL_PROOF_V18",
+  "model_id": "GSE-Omega-v3.0-Autoresearch-MCTS-AcmeKL-Foundry",
+  "generated_at": "2026-11-24T09:30:06Z",
+  "elapsed_sec": 30.57,
+  "zero_bookmaker_anchoring": true,
+  "self_test_passed": true,
+  "github_25_repos_audit": {
+    "total_audited": 25,
+    "active_dual_use_gse_gsi": 20,
+    "quarantined_non_predictive": [
+      "alibaba/alpha",
+      "google-deepmind/lab",
+      "liangdabiao/amazon-sorftime-research-MCP-skill",
+      "stepfun-ai/gelab-zero",
+      "darkzOGx/youtube-automation-agent"
+    ]
+  },
+  "bk99_agent_r_splice_verification": {
+    "first_error_step_detected": 3,
+    "rspl_selected_commit": {
+      "step_id": 16,
+      "commit_hash": "v3-mcts-splice-l2-125",
+      "parent_hash": "0b41b91",
+      "val_brier": 0.216439,
+      "delta_brier_bps": -4.01,
+      "status": "SPLICED",
+      "description": "Agent-R sibling splice (+Orth Roster x QB Synergy + Coupled Adaptive L2=125)"
+    }
+  },
+  "track_a_nfl_games_2020_2026": {
+    "n_oos_games": 1759,
+    "v2_baseline": {
+      "ml_hit_pct": 64.75,
+      "margin_mae_pts": 10.216,
+      "n": 1759,
+      "brier": 0.22245,
+      "logloss": 0.63596,
+      "ece": 0.0244,
+      "probast_cal_intercept": -0.03973,
+      "probast_cal_slope": 0.9691,
+      "dca": {
+        "pt_55": {
+          "net_benefit_model": 0.22229,
+          "net_benefit_pick_all_home": -0.04605,
+          "positive_net_benefit": true
+        },
+        "pt_60": {
+          "net_benefit_model": 0.15463,
+          "net_benefit_pick_all_home": -0.17681,
+          "positive_net_benefit": true
+        },
+        "pt_65": {
+          "net_benefit_model": 0.07634,
+          "net_benefit_pick_all_home": -0.34492,
+          "positive_net_benefit": true
+        },
+        "pt_70": {
+          "net_benefit_model": 0.04036,
+          "net_benefit_pick_all_home": -0.56907,
+          "positive_net_benefit": true
+        },
+        "pt_75": {
+          "net_benefit_model": 0.01762,
+          "net_benefit_pick_all_home": -0.88289,
+          "positive_net_benefit": true
+        }
+      }
+    },
+    "v3_foundry": {
+      "ml_hit_pct": 64.3,
+      "margin_mae_pts": 10.201,
+      "boole_frechet_coherence_pass_pct": 100.0,
+      "n": 1759,
+      "brier": 0.22253,
+      "logloss": 0.63564,
+      "ece": 0.0306,
+      "probast_cal_intercept": -0.07406,
+      "probast_cal_slope": 1.0463,
+      "dca": {
+        "pt_55": {
+          "net_benefit_model": 0.21976,
+          "net_benefit_pick_all_home": -0.04605,
+          "positive_net_benefit": true
+        },
+        "pt_60": {
+          "net_benefit_model": 0.15634,
+          "net_benefit_pick_all_home": -0.17681,
+          "positive_net_benefit": true
+        },
+        "pt_65": {
+          "net_benefit_model": 0.06855,
+          "net_benefit_pick_all_home": -0.34492,
+          "positive_net_benefit": true
+        },
+        "pt_70": {
+          "net_benefit_model": 0.03108,
+          "net_benefit_pick_all_home": -0.56907,
+          "positive_net_benefit": true
+        },
+        "pt_75": {
+          "net_benefit_model": 0.0199,
+          "net_benefit_pick_all_home": -0.88289,
+          "positive_net_benefit": true
+        }
+      },
+      "dm_z_vs_baseline": 0.116,
+      "dm_p_one_sided": 0.54605
+    },
+    "unseen_era_2022_2026_holdout": {
+      "n_games": 1233,
+      "v2_ml_hit_pct": 65.13,
+      "v3_ml_hit_pct": 64.23,
+      "v2_brier": 0.22216,
+      "v3_brier": 0.2222,
+      "dm_z_v3_vs_v2": 0.075,
+      "dm_p_one_sided": 0.53009
+    },
+    "keynesian_xx100_conviction_ladder": [
+      {
+        "tier": "50-57/100",
+        "n_games": 570,
+        "hit_pct": 53.33,
+        "mean_r_eff": 0.1244
+      },
+      {
+        "tier": "58-64/100",
+        "n_games": 509,
+        "hit_pct": 67.39,
+        "mean_r_eff": 0.1243
+      },
+      {
+        "tier": "65-71/100",
+        "n_games": 362,
+        "hit_pct": 66.57,
+        "mean_r_eff": 0.1238
+      },
+      {
+        "tier": "72-79/100",
+        "n_games": 235,
+        "hit_pct": 74.47,
+        "mean_r_eff": 0.1242
+      },
+      {
+        "tier": "80+/100",
+        "n_games": 83,
+        "hit_pct": 81.93,
+        "mean_r_eff": 0.1231
+      }
+    ],
+    "aci_80_bands": {
+      "valid": true,
+      "n_games": 1759,
+      "target_coverage_pct": 80.0,
+      "realized_aci_coverage_pct": 79.87,
+      "coverage_gap_pp": -0.13,
+      "mean_half_width_pts": 17.59,
+      "latest_half_width_pts": 20.89,
+      "final_alpha_t": 0.112
+    },
+    "aci_90_bands": {
+      "valid": true,
+      "n_games": 1759,
+      "target_coverage_pct": 90.0,
+      "realized_aci_coverage_pct": 89.88,
+      "coverage_gap_pp": -0.12,
+      "mean_half_width_pts": 23.25,
+      "latest_half_width_pts": 24.77,
+      "final_alpha_t": 0.044
+    },
+    "acme_grpo_loo_season_weights": [
+      {
+        "season": 2020,
+        "weights_ridge_enet_pmf_gbdt": [
+          0.304,
+          0.4208,
+          0.2645,
+          0.0107
+        ],
+        "guo_t": 0.9813,
+        "guo_b": -0.2313
+      },
+      {
+        "season": 2021,
+        "weights_ridge_enet_pmf_gbdt": [
+          0.2078,
+          0.5242,
+          0.2547,
+          0.0133
+        ],
+        "guo_t": 0.8815,
+        "guo_b": -0.2484
+      },
+      {
+        "season": 2022,
+        "weights_ridge_enet_pmf_gbdt": [
+          0.3339,
+          0.5183,
+          0.1347,
+          0.0131
+        ],
+        "guo_t": 1.0181,
+        "guo_b": -0.0977
+      },
+      {
+        "season": 2023,
+        "weights_ridge_enet_pmf_gbdt": [
+          0.3448,
+          0.5183,
+          0.1237,
+          0.0131
+        ],
+        "guo_t": 0.9647,
+        "guo_b": 0.0934
+      },
+      {
+        "season": 2024,
+        "weights_ridge_enet_pmf_gbdt": [
+          0.3029,
+          0.5397,
+          0.1438,
+          0.0137
+        ],
+        "guo_t": 1.1466,
+        "guo_b": 0.0448
+      },
+      {
+        "season": 2025,
+        "weights_ridge_enet_pmf_gbdt": [
+          0.3248,
+          0.5546,
+          0.1066,
+          0.014
+        ],
+        "guo_t": 0.8165,
+        "guo_b": -0.0882
+      },
+      {
+        "season": 2026,
+        "weights_ridge_enet_pmf_gbdt": [
+          0.32,
+          0.5568,
+          0.1091,
+          0.0141
+        ],
+        "guo_t": 1.082,
+        "guo_b": -0.0251
+      }
+    ]
+  },
+  "track_b_rfid_receiver_props_2018_2026": {
+    "oos_player_weeks": 10577,
+    "seasons": "2018-2026",
+    "meta_are_half_life_seasons": 4.5,
+    "naive_mae_yds": 27.183,
+    "naive_rmse_yds": 34.623,
+    "v2_uniform_ols_mae_yds": 26.974,
+    "v2_uniform_ols_rmse_yds": 34.161,
+    "v3_are_huber_mae_yds": 26.401,
+    "v3_are_l2_rmse_yds": 34.118,
+    "dm_z_mae_v3_huber_vs_v2_ols": -12.245,
+    "dm_p_mae_one_sided": 0.0,
+    "dm_z_rmse_v3_l2_vs_v2_ols": -4.521,
+    "v3_beats_v2_on_rfid_mae": true,
+    "aci_80_bands": {
+      "valid": true,
+      "n_games": 10577,
+      "target_coverage_pct": 80.0,
+      "realized_aci_coverage_pct": 79.98,
+      "coverage_gap_pp": -0.02,
+      "mean_half_width_pts": 41.04,
+      "latest_half_width_pts": 37.06,
+      "final_alpha_t": 0.227
+    },
+    "aci_90_bands": {
+      "valid": true,
+      "n_games": 10577,
+      "target_coverage_pct": 90.0,
+      "realized_aci_coverage_pct": 89.92,
+      "coverage_gap_pp": -0.08,
+      "mean_half_width_pts": 54.16,
+      "latest_half_width_pts": 67.79,
+      "final_alpha_t": 0.079
+    }
+  }
+}

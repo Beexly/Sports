@@ -1,0 +1,911 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-11-24T22:59:06Z",
+  "kernel_id": "BK-266",
+  "nflverse_20_table_count": 20,
+  "nflverse_20_all_present_locally": true,
+  "canonical_source_count": 67,
+  "untested_queued_count": 6,
+  "commercial_blocked_count": 37,
+  "nflverse_20_tables": [
+    {
+      "loader": "load_pbp",
+      "local_artifact": "data/nflverse/pbp_2026_w1_w10.parquet",
+      "coverage": "1999-present",
+      "present_in_repo": true,
+      "size_bytes": 11867367,
+      "description": "EPA, WPA, CPOE, air yards, YAC, roof, temp, wind, spread_line, total_line"
+    },
+    {
+      "loader": "load_player_stats",
+      "local_artifact": "data/nflverse/player_stats_weekly_archive.parquet",
+      "coverage": "1999-present",
+      "present_in_repo": true,
+      "size_bytes": 5621855,
+      "description": "Weekly/season skill stats, passing/rushing/receiving EPA, target_share, WOPR"
+    },
+    {
+      "loader": "load_team_stats",
+      "local_artifact": "data/nflverse/stats_team_week_2025.parquet",
+      "coverage": "1999-present",
+      "present_in_repo": true,
+      "size_bytes": 128766,
+      "description": "Weekly/season team offensive, defensive, and special-teams aggregates"
+    },
+    {
+      "loader": "load_schedules",
+      "local_artifact": "data/nflverse/schedules_2026.csv",
+      "coverage": "1999-present",
+      "present_in_repo": true,
+      "size_bytes": 2190568,
+      "description": "Game results, spreads, totals, roof, surface, temp, wind, coaching & referee names"
+    },
+    {
+      "loader": "load_rosters",
+      "local_artifact": "data/nflverse/roster_2026.parquet",
+      "coverage": "1920-present",
+      "present_in_repo": true,
+      "size_bytes": 566971,
+      "description": "Season-level 53-man/practice-squad roster snapshots, positions, college, status"
+    },
+    {
+      "loader": "load_rosters_weekly",
+      "local_artifact": "data/nflverse/roster_weekly_2026_w1_w10.parquet",
+      "coverage": "2002-present",
+      "present_in_repo": true,
+      "size_bytes": 824410,
+      "description": "Week-by-week active/inactive/IR roster state snapshots"
+    },
+    {
+      "loader": "load_players",
+      "local_artifact": "data/nflverse/players_master.parquet",
+      "coverage": "current",
+      "present_in_repo": true,
+      "size_bytes": 3396361,
+      "description": "Canonical ID crosswalk: gsis_id <-> pfr_id <-> espn_id <-> pff_id <-> otc_id <-> nfl_id"
+    },
+    {
+      "loader": "load_nextgen_stats",
+      "local_artifact": "data/nflverse/ngs_receiving_2016_2026.csv.gz",
+      "coverage": "2016-present",
+      "present_in_repo": true,
+      "size_bytes": 1036636,
+      "description": "NGS separation, cushion, time_to_throw, CPOE, RYOE"
+    },
+    {
+      "loader": "load_pfr_advstats",
+      "local_artifact": "data/nflverse/advstats_week_pass_2025.parquet",
+      "coverage": "2018-present",
+      "present_in_repo": true,
+      "size_bytes": 28520,
+      "description": "Pressures, hurries, knockdowns, drops, broken/missed tackles, pocket time"
+    },
+    {
+      "loader": "load_ftn_charting",
+      "local_artifact": "data/nflverse/ftn_charting_2024.parquet",
+      "coverage": "2022-present",
+      "present_in_repo": true,
+      "size_bytes": 563180,
+      "description": "is_motion, is_play_action, is_screen_pass, is_rpo, is_no_huddle, is_qb_out_of_pocket"
+    },
+    {
+      "loader": "load_participation",
+      "local_artifact": "data/nflverse/pbp_participation_2024.parquet",
+      "coverage": "2016-present",
+      "present_in_repo": true,
+      "size_bytes": 4644767,
+      "description": "22-player on-field GSIS IDs, offense_personnel, defense_personnel, defenders_in_box"
+    },
+    {
+      "loader": "load_snap_counts",
+      "local_artifact": "data/nflverse/snap_counts_2025.parquet",
+      "coverage": "2012-present",
+      "present_in_repo": true,
+      "size_bytes": 242046,
+      "description": "Offensive, defensive, and special-teams snap counts and snap shares"
+    },
+    {
+      "loader": "load_combine",
+      "local_artifact": "data/nflverse/combine_2000_2026.parquet",
+      "coverage": "2000-present",
+      "present_in_repo": true,
+      "size_bytes": 376941,
+      "description": "40-yd dash, bench, vertical, broad_jump, 3-cone, 20-yd shuttle, height, weight"
+    },
+    {
+      "loader": "load_draft_picks",
+      "local_artifact": "data/nflverse/draft_picks_1980_2026.parquet",
+      "coverage": "1980-present",
+      "present_in_repo": true,
+      "size_bytes": 708730,
+      "description": "Draft round, pick, CarAV, DrAV, Pro Bowls, All-Pro honors"
+    },
+    {
+      "loader": "load_contracts",
+      "local_artifact": "data/nflverse/historical_contracts.csv.gz",
+      "coverage": "historical-present",
+      "present_in_repo": true,
+      "size_bytes": 1186370,
+      "description": "OverTheCap contract value, APY, guaranteed, apy_cap_pct, inflated_apy, otc_id"
+    },
+    {
+      "loader": "load_injuries",
+      "local_artifact": "data/nflverse/injuries_2025.csv",
+      "coverage": "2009-present",
+      "present_in_repo": true,
+      "size_bytes": 696006,
+      "description": "Official Wednesday-Friday practice participation & game injury designations"
+    },
+    {
+      "loader": "load_depth_charts",
+      "local_artifact": "data/nflverse/depth_charts_2026_w1_w10.parquet",
+      "coverage": "2001-present",
+      "present_in_repo": true,
+      "size_bytes": 3045464,
+      "description": "Weekly positional depth-chart rank (WR1/WR2/WR3, RB1/RB2, LT/LG/C/RG/RT)"
+    },
+    {
+      "loader": "load_officials",
+      "local_artifact": "data/nflverse/officials_through_2026_w10.parquet",
+      "coverage": "2015-present",
+      "present_in_repo": true,
+      "size_bytes": 151074,
+      "description": "7-official game assignments (Referee R, U, DJ, LJ, FJ, SJ, BJ) with official_id"
+    },
+    {
+      "loader": "load_trades",
+      "local_artifact": "data/nflverse/trades_through_2026_w10.parquet",
+      "coverage": "1999-present",
+      "present_in_repo": true,
+      "size_bytes": 109167,
+      "description": "Player & draft-pick trade ledger with trade_date, gave, received, pfr_id"
+    },
+    {
+      "loader": "load_espn_qbr",
+      "local_artifact": "data/nflverse/espn_qbr_week_through_2026_w10.parquet",
+      "coverage": "2006-present",
+      "present_in_repo": true,
+      "size_bytes": 309983,
+      "description": "Weekly & seasonal ESPN Total QBR, EPA splits (pts_added, qb_plays, pass, run, sack)"
+    }
+  ],
+  "sources_67": [
+    {
+      "source_id": "S01",
+      "category": "nflverse_core",
+      "url": "https://github.com/nflverse/nflverse-data",
+      "license": "CC-BY-4.0 / MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S02",
+      "category": "nflverse_core",
+      "url": "https://github.com/nflverse/nflreadr",
+      "license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S03",
+      "category": "nflverse_core",
+      "url": "https://github.com/nflverse/nflfastR",
+      "license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S04",
+      "category": "nflverse_core",
+      "url": "https://github.com/nflverse/nfl4th",
+      "license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S05",
+      "category": "nflverse_core",
+      "url": "https://github.com/nflverse/nflseedR",
+      "license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S06",
+      "category": "nflverse_core",
+      "url": "https://github.com/nflverse/nflplotR",
+      "license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "EVALUATED_REFERENCE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S07",
+      "category": "nflverse_core",
+      "url": "https://github.com/nflverse/gsisdecoder",
+      "license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "EVALUATED_REFERENCE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S08",
+      "category": "nflverse_core",
+      "url": "https://github.com/nflverse/nfl_data_py",
+      "license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "EVALUATED_REFERENCE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S09",
+      "category": "nflverse_core",
+      "url": "https://github.com/nflverse/nfldata",
+      "license": "CC0-1.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S10",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/pbp",
+      "license": "CC-BY-4.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S11",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/player_stats",
+      "license": "CC-BY-4.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S12",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/stats_team",
+      "license": "CC-BY-4.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S13",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/schedules",
+      "license": "CC0-1.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S14",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/rosters",
+      "license": "CC-BY-4.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S15",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/weekly_rosters",
+      "license": "CC-BY-4.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S16",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/players",
+      "license": "CC-BY-4.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S17",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/nextgen_stats",
+      "license": "LEARN_ONLY_NGS",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S18",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/pfr_advstats",
+      "license": "LEARN_ONLY_SR",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S19",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting",
+      "license": "CC-BY-SA-4.0",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S20",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/pbp_participation",
+      "license": "CC-BY-4.0",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S21",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/snap_counts",
+      "license": "LEARN_ONLY_SR",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S22",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/combine",
+      "license": "LEARN_ONLY_SR",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S23",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/draft_picks",
+      "license": "LEARN_ONLY_SR",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S24",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/contracts",
+      "license": "LEARN_ONLY_OTC",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S25",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/injuries",
+      "license": "CC-BY-4.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S26",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/depth_charts",
+      "license": "CC-BY-4.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S27",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/officials",
+      "license": "CC-BY-4.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S28",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/trades",
+      "license": "CC0-1.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S29",
+      "category": "nflverse_release",
+      "url": "https://github.com/nflverse/nflverse-data/releases/tag/espn_data",
+      "license": "LEARN_ONLY_ESPN",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S30",
+      "category": "tracking_spatial",
+      "url": "https://github.com/guga31bb/ngscleanR",
+      "license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S31",
+      "category": "tracking_spatial",
+      "url": "https://github.com/Friends-of-Tracking-Data-FoTD/LaurieOnTracking",
+      "license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S32",
+      "category": "tracking_spatial",
+      "url": "https://github.com/metrica-sports/sample-data",
+      "license": "OPEN_SAMPLE",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S33",
+      "category": "tracking_spatial",
+      "url": "https://github.com/statsbomb/open-data",
+      "license": "NON_COMMERCIAL_OPEN_DATA",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S34",
+      "category": "tracking_spatial",
+      "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2025",
+      "license": "KAGGLE_COMPETITION_RULES",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 404,
+      "reachability": "HTTP_404"
+    },
+    {
+      "source_id": "S35",
+      "category": "tracking_spatial",
+      "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2024",
+      "license": "KAGGLE_COMPETITION_RULES",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 404,
+      "reachability": "HTTP_404"
+    },
+    {
+      "source_id": "S36",
+      "category": "tracking_spatial",
+      "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2023",
+      "license": "KAGGLE_COMPETITION_RULES",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 404,
+      "reachability": "HTTP_404"
+    },
+    {
+      "source_id": "S37",
+      "category": "tracking_spatial",
+      "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2022",
+      "license": "KAGGLE_COMPETITION_RULES",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "EVALUATED_REFERENCE",
+      "http_status": 404,
+      "reachability": "HTTP_404"
+    },
+    {
+      "source_id": "S38",
+      "category": "tracking_spatial",
+      "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2021",
+      "license": "KAGGLE_COMPETITION_RULES",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "EVALUATED_REFERENCE",
+      "http_status": 404,
+      "reachability": "HTTP_404"
+    },
+    {
+      "source_id": "S39",
+      "category": "tracking_spatial",
+      "url": "https://nextgenstats.nfl.com",
+      "license": "PROPRIETARY_NFL",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_LEARN_ONLY",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S40",
+      "category": "tracking_spatial",
+      "url": "https://github.com/SkillCorner/opendata",
+      "license": "NON_COMMERCIAL_RESEARCH",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S41",
+      "category": "charting_grades",
+      "url": "https://ftnfantasy.com/nfl/stats",
+      "license": "COMMERCIAL_FTN",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "http_status": 403,
+      "reachability": "ENDPOINT_LIVE_GATED_HTTP_403"
+    },
+    {
+      "source_id": "S42",
+      "category": "charting_grades",
+      "url": "https://www.pro-football-reference.com",
+      "license": "PROPRIETARY_SR",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_LEARN_ONLY",
+      "http_status": 403,
+      "reachability": "ENDPOINT_LIVE_GATED_HTTP_403"
+    },
+    {
+      "source_id": "S43",
+      "category": "charting_grades",
+      "url": "https://www.pff.com",
+      "license": "COMMERCIAL_PFF",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S44",
+      "category": "charting_grades",
+      "url": "https://www.sportsinfosolutions.com",
+      "license": "COMMERCIAL_SIS",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S45",
+      "category": "charting_grades",
+      "url": "https://rbsdm.com/stats/stats/",
+      "license": "PUBLIC_ANALYTICS",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "EVALUATED_REFERENCE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S46",
+      "category": "charting_grades",
+      "url": "https://sumersports.com",
+      "license": "PUBLIC_ANALYTICS",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_LEARN_ONLY",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S47",
+      "category": "charting_grades",
+      "url": "https://www.espn.com/nfl/qbr",
+      "license": "PROPRIETARY_ESPN",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_LEARN_ONLY",
+      "http_status": 202,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S48",
+      "category": "contracts_rosters",
+      "url": "https://overthecap.com",
+      "license": "PROPRIETARY_OTC",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_LEARN_ONLY",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S49",
+      "category": "contracts_rosters",
+      "url": "https://www.spotrac.com/nfl",
+      "license": "COMMERCIAL_SPOTRAC",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "http_status": 403,
+      "reachability": "ENDPOINT_LIVE_GATED_HTTP_403"
+    },
+    {
+      "source_id": "S50",
+      "category": "contracts_rosters",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+      "license": "UNAUTH_PUBLIC_FEED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S51",
+      "category": "contracts_rosters",
+      "url": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl",
+      "license": "UNAUTH_PUBLIC_FEED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S52",
+      "category": "contracts_rosters",
+      "url": "https://operations.nfl.com",
+      "license": "PUBLIC_NFL_OPS",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "EVALUATED_REFERENCE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S53",
+      "category": "weather_officiating",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "license": "CC-BY-4.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S54",
+      "category": "weather_officiating",
+      "url": "https://api.open-meteo.com/v1/forecast",
+      "license": "CC-BY-4.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S55",
+      "category": "weather_officiating",
+      "url": "https://github.com/meteostat/meteostat-python",
+      "license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "EVALUATED_REFERENCE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S56",
+      "category": "weather_officiating",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+      "license": "US_PUBLIC_DOMAIN",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "EVALUATED_REFERENCE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S57",
+      "category": "weather_officiating",
+      "url": "https://www.footballzebras.com",
+      "license": "PROPRIETARY_EDITORIAL",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S58",
+      "category": "markets_odds",
+      "url": "https://the-odds-api.com",
+      "license": "COMMERCIAL_API",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S59",
+      "category": "markets_odds",
+      "url": "https://partner-api.prizepicks.com/projections",
+      "license": "UNAUTH_PARTNER_FEED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S60",
+      "category": "markets_odds",
+      "url": "https://api.underdogfantasy.com/v2/over_under_lines",
+      "license": "UNAUTH_PUBLIC_FEED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 400,
+      "reachability": "HTTP_400"
+    },
+    {
+      "source_id": "S61",
+      "category": "markets_odds",
+      "url": "https://sportsbook.draftkings.com",
+      "license": "OPERATOR_PUBLIC_BOARD",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_LEARN_ONLY",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S62",
+      "category": "markets_odds",
+      "url": "https://www.pinnacle.com/en/football/nfl/matchups",
+      "license": "SHARP_BENCHMARK",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_LEARN_ONLY",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S63",
+      "category": "conformal_ml_vision",
+      "url": "https://github.com/aangelopoulos/conformal-prediction",
+      "license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S64",
+      "category": "conformal_ml_vision",
+      "url": "https://github.com/zillow/quantile-forest",
+      "license": "Apache-2.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S65",
+      "category": "conformal_ml_vision",
+      "url": "https://github.com/roboflow/supervision",
+      "license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S66",
+      "category": "conformal_ml_vision",
+      "url": "https://github.com/ifzhang/ByteTrack",
+      "license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 200,
+      "reachability": "REACHABLE_HEAD_2XX"
+    },
+    {
+      "source_id": "S67",
+      "category": "conformal_ml_vision",
+      "url": "https://api.alphaxiv.org/mcp/v1",
+      "license": "STREAMABLE_HTTP_MCP",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "evaluation_status": "WIRED_ACTIVE",
+      "http_status": 401,
+      "reachability": "ENDPOINT_LIVE_GATED_HTTP_401"
+    }
+  ]
+}
