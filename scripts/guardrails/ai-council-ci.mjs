@@ -37,9 +37,26 @@ function buildChildEnv() {
   };
 }
 
+function resolveVitestEntry() {
+  const direct = path.join(root, "node_modules", "vitest", "vitest.mjs");
+  if (existsSync(direct)) return direct;
+  const npxRoot = path.join(homedir(), ".npm", "_npx");
+  try {
+    for (const entry of readdirSync(npxRoot, { withFileTypes: true })) {
+      if (entry.isDirectory()) {
+        const cand = path.join(npxRoot, entry.name, "node_modules", "vitest", "vitest.mjs");
+        if (existsSync(cand)) return cand;
+      }
+    }
+  } catch {
+    // Ignore missing ~/.npm/_npx directory.
+  }
+  return null;
+}
+
 const childEnv = buildChildEnv();
-const vitestEntry = path.join(root, "node_modules", "vitest", "vitest.mjs");
-const useNodeDirect = existsSync(vitestEntry);
+const vitestEntry = resolveVitestEntry();
+const useNodeDirect = Boolean(vitestEntry);
 
 const r = useNodeDirect
   ? spawnSync(
@@ -49,7 +66,7 @@ const r = useNodeDirect
     )
   : spawnSync(
       "npx",
-      ["vitest", "run", "--config", "packages/ai-council/vitest.config.ts"],
+      ["--yes", "vitest@2.1.9", "run", "--config", "packages/ai-council/vitest.config.ts"],
       { cwd: root, env: childEnv, stdio: "inherit", shell: process.platform === "win32" },
     );
 // Fallback without config only when config invocation errors or fails under npx
@@ -62,7 +79,7 @@ if (r.error || (!useNodeDirect && r.status === 1)) {
       )
     : spawnSync(
         "npx",
-        ["vitest", "run", "packages/ai-council"],
+        ["--yes", "vitest@2.1.9", "run", "packages/ai-council"],
         { cwd: path.join(root, "packages/ai-council"), env: childEnv, stdio: "inherit", shell: process.platform === "win32" },
       );
   process.exit(r2.status ?? 1);

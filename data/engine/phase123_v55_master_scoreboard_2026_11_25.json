@@ -1,0 +1,192 @@
+{
+  "schema": "PHASE123_SOVEREIGN_V55_BDB_ALL_YEARS_STRESS_20PILLAR_SCOREBOARD",
+  "generated_utc": "2026-11-25T09:31:38Z",
+  "engine_version": "GSE_SOVEREIGN_MASTER_ENGINE_V55",
+  "track1_market_contamination": 0.0,
+  "raw_2022_truncation_max_abs_diff": 0.0,
+  "causal_games_scored": 7548,
+  "oos_games_evaluated": 2913,
+  "credal_pillar_count": 20,
+  "credal_pillars_20": [
+    "p_v23",
+    "p_parsim",
+    "p_v25",
+    "p_v26",
+    "p_v27",
+    "p_v30",
+    "p_v33",
+    "p_v35",
+    "p_v36",
+    "p_wave_aa",
+    "p_v38",
+    "p_v40",
+    "p_v42",
+    "p_v44",
+    "p_v46",
+    "p_v48",
+    "p_v49_shadow_rest",
+    "p_v51_shadow_universe",
+    "p_v52_shadow_dynamic_bt",
+    "p_v55_shadow_bdb_cadence_qb_ordinal"
+  ],
+  "best_v55_shadow_pillar20_name": "dome_silent_count_wedge",
+  "champion_v55_oos_brier": 0.216715,
+  "shadow_v53_dynamic_bt_brier": 0.216468,
+  "shadow_v55_bdb_qb_ordinal_cadence_brier": 0.216616,
+  "schervish_beta_loss_v55": 0.153857,
+  "murphy_brier_champion": {
+    "brier_exact": 0.216715,
+    "reliability_calibration_loss": 0.001239,
+    "resolution_sharpness_gain": 0.030703,
+    "uncertainty_base": 0.247674,
+    "binned_murphy_reconstructed": 0.21821
+  },
+  "murphy_brier_shadow_v55": {
+    "brier_exact": 0.216616,
+    "reliability_calibration_loss": 0.001079,
+    "resolution_sharpness_gain": 0.030769,
+    "uncertainty_base": 0.247674,
+    "binned_murphy_reconstructed": 0.217984
+  },
+  "hln_2011_mcs_90pct_survivors": [
+    "GSE_V53_Shadow_DynamicBT",
+    "GSE_V55_Shadow_BDB_QB_Ordinal_Cadence",
+    "GSE_V55_Champion"
+  ],
+  "credal_containment_rate": 1.0,
+  "mean_credal_width": 0.071225,
+  "top5pct_credal_conviction_win_accuracy_pct": 91.03,
+  "qrf_cqr_80pct_coverage": 0.8102,
+  "abol_80pct_coverage": 0.8021,
+  "probast_cox_intercept": -0.01418,
+  "probast_cox_slope": 1.0086,
+  "czado_pit_7layer_summary": {
+    "overall_ece": null,
+    "pit_chisq_p": null
+  },
+  "bind_falsifier_verdicts": [
+    {
+      "bind_name": "qb_continuity_diff",
+      "verdict": "PARKED",
+      "oos_brier": 0.216652,
+      "mean_brier_gain": 6.4e-05,
+      "eb_lcb_90": -0.002024,
+      "eb_ucb_90": 0.002152,
+      "paired_t_stat": 0.5645,
+      "ville_martingale_e_wealth": 1.0441
+    },
+    {
+      "bind_name": "ordinal_unit_matchup",
+      "verdict": "STARVED",
+      "oos_brier": 0.216757,
+      "mean_brier_gain": -4.1e-05,
+      "eb_lcb_90": -0.001982,
+      "eb_ucb_90": 0.001899,
+      "paired_t_stat": -0.9313,
+      "ville_martingale_e_wealth": 0.9698
+    },
+    {
+      "bind_name": "dome_silent_count_wedge",
+      "verdict": "PARKED",
+      "oos_brier": 0.216616,
+      "mean_brier_gain": 0.0001,
+      "eb_lcb_90": -0.001957,
+      "eb_ucb_90": 0.002156,
+      "paired_t_stat": 1.0127,
+      "ville_martingale_e_wealth": 1.0726
+    },
+    {
+      "bind_name": "bdb_qb_ordinal_cadence_composite",
+      "verdict": "STARVED",
+      "oos_brier": 0.216737,
+      "mean_brier_gain": -2.2e-05,
+      "eb_lcb_90": -0.002054,
+      "eb_ucb_90": 0.002011,
+      "paired_t_stat": -0.2486,
+      "ville_martingale_e_wealth": 0.9823
+    }
+  ],
+  "phase121_bdb_multiplatform_summary": {
+    "schema": "PHASE121_BDB_2019_2027_WAREHOUSE_V55",
+    "atlas_path": "data/engine/bdb_2019_2027_502repos_and_multiplatform_atlas_v55.json",
+    "atlas_sha256": "6244bf95b628e4cae70fd20919f04a3b7db636fb9adccd8fa447b91e0063d9b3",
+    "bdb_editions_count": 9,
+    "distinct_github_bdb_repos_count": 502,
+    "year_repo_counts": {
+      "2019": 11,
+      "2020": 231,
+      "2021": 55,
+      "2022": 54,
+      "2023": 52,
+      "2024": 55,
+      "2025": 54,
+      "2026": 65,
+      "2027": 79,
+      "general": 67
+    },
+    "governance_tier_counts": {
+      "UNLICENSED_NOASSERTION_CLEAN_ROOM_ONLY": 444,
+      "PERMISSIVE_CLEARED_WITH_ATTRIBUTION": 53,
+      "COPYLEFT_QUARANTINED_CLEAN_ROOM_ONLY": 5
+    },
+    "scholarly_works_count": 12,
+    "dag_strictly_acyclic": true,
+    "firewall_verified": true
+  },
+  "phase122_real_theory_lab_summary": {
+    "zoo_rush_oos_crps_gain_pct": 5.901,
+    "zoo_rec_oos_crps_gain_pct": 4.155,
+    "dome_road_presnap_spike_pct": 22.03,
+    "dome_road_presnap_p": 0.036495,
+    "low_playclock_unblocked_pressure_p": 0.008603,
+    "man_to_post_target_ratio": 55.79,
+    "punt_coffin_corner_epa": 0.2132,
+    "matched_2025_2026_combine_ngs_wrs": 99
+  },
+  "bk442_stress_harness": {
+    "kernel_id": "BK-442",
+    "total_randomized_stress_trials": 1350,
+    "elapsed_sec": 3.6012,
+    "all_invariants_and_traps_passed": true,
+    "zoo_permutation_invariance_200_trials_max_err": 2.842170943040401e-14,
+    "crps_step_mae_identity_100_trials_max_err": 0.0,
+    "crps_strict_properness_100_trials_win_rate": 1.0,
+    "d2_dihedral_equivariance_200_trials_max_err": 2.842170943040401e-14,
+    "entmax15_250_trials": {
+      "max_simplex_sum_err": 1.1102230246251565e-16,
+      "max_shift_invariance_err": 3.3306690738754696e-15,
+      "order_monotonic_and_nonnegative": true,
+      "sparse_exact_zero_trials": 248
+    },
+    "psd_cone_idempotence_150_trials": {
+      "max_idempotence_err": 6.217248937900877e-15,
+      "min_eigenvalue": 9.999999985259396e-07
+    },
+    "who_blocks_whom_150_trials_conservation_and_monotonicity": true,
+    "extreme_weather_scratch_ess_100_trials_passed": 100,
+    "bitemporal_and_market_leak_100_traps_caught": 100,
+    "status": "VERIFIED"
+  },
+  "bk443_hand_in_hand_coupling": {
+    "kernel_id": "BK-443",
+    "coupled_surface_adjustments": {
+      "road_qb_epa_cadence_drag": -0.10461,
+      "opposing_dst_streaming_lift_pts": 0.25235,
+      "naci_prop_interval_width_multiplier": 1.07,
+      "wr1_breaking_route_targets_per_100_lift": 3.363
+    },
+    "directional_coupling_consistent": true,
+    "wikitrace_claims_verified": 6,
+    "all_wikitrace_grounded": true,
+    "status": "VERIFIED"
+  },
+  "five_gate_multivendor_audit": {
+    "gate_1_aws_cedar_kiro": "PASS",
+    "gate_2_google_nvidia_numerics": "PASS",
+    "gate_3_claude_alibaba_dag": "PASS",
+    "gate_4_alphaevolve_falsification": "PASS (19/19 invariants verified incl. BK-355..BK-380)",
+    "gate_5_walkforward_mcs_gatekeeper": "PASS",
+    "dag_stages_verified": 9
+  },
+  "elapsed_sec": 44.797
+}

@@ -950,6 +950,215 @@ class GSEIntelligenceMCPServer:
                     },
                 },
             },
+            {
+                "name": "evaluate_v50_84paper_lockstep_and_5gate_verifier",
+                "description": "Execute Sovereign V50 5-Gate Multi-Vendor Continuous Verification (AWS Cedar, Google/NVIDIA numerics, 9-Stage DAG, AlphaEvolve 19 invariants, HLN 2011 signed MCS) and 84-paper Thread-1/Thread-2 Wave AF lockstep kernels (BK-355..BK-380).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "away_qb_epa": {"type": "number", "default": 0.14},
+                        "home_qb_epa": {"type": "number", "default": 0.19},
+                        "target_mean_margin": {"type": "number", "default": -2.65},
+                    },
+                },
+            },
+            {
+                "name": "audit_85paper_memo_and_section9_11_estate",
+                "description": "Audit the 85-paper deduplicated alphaXiv + MeMo Atom metadata superset (BK-381), 133 GitHub repos + 26 Kaggle Wave Q assets + 96 Drive IDs (BK-382), Section 10 modules (BK-383), and Section 11 open-item closures (BK-384).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "force_rebuild": {"type": "boolean", "default": False},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_real2026_hvz_copula_pep_and_blown_lead",
+                "description": "Evaluate real-data 2026 nflverse Thread-2 empirical proofs: HVZ + Clark E[max] GPP ceiling (BK-386), 299-team-game Blom Gaussian copula + 4-leg SGP vig firewall (BK-387), defender PEP & QB nflWAR (BK-388), and Blown Lead Paradox Doob stopping-time audit (BK-389).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "force_rebuild": {"type": "boolean", "default": False},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_week12_shortweek_circadian_and_weather_board",
+                "description": "Evaluate all 16 real 2026 NFL Week 12 games on bimodal 88h Thanksgiving/TNF short-week recovery, Eastbound/Westbound circadian lag, Mile-High VO2max, outdoor aerodynamic drag, and NaN-safe stadium roofs (BK-385, BK-391).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "only_short_week": {"type": "boolean", "default": False},
+                    },
+                },
+            },
+            {
+                "name": "query_v51_18pillar_universe_master_scoreboard",
+                "description": "Query the Sovereign V51 Master Scoreboard (392 kernels BK-01..BK-392, 85 deduplicated alphaXiv papers, 18-Pillar Credal Polytope with asymmetric_circadian_adv Shadow Pillar #18 at 0.216385 Brier, and 10,248 SHA-256 equations).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "include_week12_board": {"type": "boolean", "default": True},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_v52_60day_master_sweep_and_reconciliation",
+                "description": "Execute Sovereign V52 60-Day Master Sweep Reconciliation (Phase 116, 14,438->14,437 deduped corpus, 553 GitHub repos, 21 missed collections M1..M21, 72-gap audit) & Wave AG clean-room kernels (BK-393..BK-402).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "touchback_rate": {"type": "number", "default": 0.68},
+                        "lam_home": {"type": "number", "default": 2.45},
+                        "lam_away": {"type": "number", "default": 2.15},
+                    },
+                },
+            },
+            {
+                "name": "audit_60day_sweep_553repos_and_foundry_v53",
+                "description": "Audit the cryptographic SHA-256 60-Day Sweep Ledger (14,437 unique pairs, 553 deduped GitHub repos with offensive/AGPL/NC/404 firewall, 6,991 Foundry Tier-B primitives, 72-gap governance & WikiTrace gate, BK-403..BK-406).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "proposed_gap_item": {"type": "integer", "minimum": 1, "maximum": 72},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_net_kickoff_ep_marcel_icc_and_vacancy_v53",
+                "description": "Evaluate real 2026 NFL 1,531-drive nflfastR PR #618 net-kickoff scoring EP (V_TD_net=5.888, V_FG_net=1.928), 627-kick hierarchical FG curve, Marcel rushing shrinkage, NegBin carries, and sticky-share vs noisy-TD ICC vacancy reallocation (BK-407..BK-408).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {},
+                },
+            },
+            {
+                "name": "evaluate_robust_dfs_conformal_leap_and_4view_v53",
+                "description": "Evaluate RobustDFS PSD-projected ellipsoidal portfolio + @cmain7 ownership calibration, Barber (2022) non-exchangeable 80.75% conformal + @BettingIsCool sample-size certifier, and LEAP likelihood aggregation + 150-game 2026 Deserve-to-Win + 4-view conservation (BK-410..BK-412).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "p_true": {"type": "number", "default": 0.55},
+                        "american_odds": {"type": "number", "default": -110.0},
+                    },
+                },
+            },
+            {
+                "name": "query_v53_19pillar_sweep60day_master_scoreboard",
+                "description": "Query the Sovereign V53 Master Scoreboard (416 kernels BK-01..BK-416, 7,548-game Dynamic Kernel BT, Murphy Brier decomposition, 19-Pillar Credal Polytope with Dynamic-BT Shadow Pillar #19 at 0.216468 Brier, and 10,286 SHA-256 equations, BK-413..BK-416).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {},
+                },
+            },
+            {
+                "name": "evaluate_v54_wave_ah_empirical_backtests_and_week12_live",
+                "description": "Evaluate Sovereign V54 Wave AH real-data empirical backtests (BK-417..BK-428): 2026 W1-W11 35-yd dynamic kickoff EP, Deserve-to-Win luck filter, State-Matched CopulaCPTS, 12,128-dropback OL/DL Ridge trench, 19,924-play FTN matrix, 2.75x Key-3 Dixon-Coles tail, live Week 12 AS-OF Open-Meteo aerodynamics & injuries, PageIndex tree vs flat RAG A/B, and rescued Foundry/Motif integrity.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "raw_score_pts": {"type": "number", "default": 6.0},
+                        "pre_snap_ep": {"type": "number", "default": 2.0},
+                    },
+                },
+            },
+            {
+                "name": "verify_trustless_receipt_chain_and_ots_commitment",
+                "description": "Locally verify SHA-256 receipt hash chain, pre-kickoff SEALED privacy (fail closed on pre-kickoff selection leaks), and binary OpenTimestamps (.ots) header & SHA-256 commitment (BK-427).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "receipts": {"type": "array"},
+                        "verify_utc": {"type": "string"},
+                        "ots_hex": {"type": "string"},
+                        "expected_root_hex": {"type": "string"},
+                    },
+                    "required": ["receipts"],
+                },
+            },
+            {
+                "name": "audit_bdb_2019_2027_502repos_and_scholarly_v55",
+                "description": "Audit the complete 9-year NFL Big Data Bowl (2019-2027) 502-repository GitHub/Kaggle synthesis atlas, CC-BY-NC-4.0/copyleft clean-room license firewall, 12 multi-platform 2024-2026 scholarly works (incl. Agarwal 2026 TDA null boundary), and 9-stage snap DAG (BK-429..BK-432).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "source_identifier": {"type": "string", "default": "jekelle/cut-force-big-data-bowl-2027"},
+                        "license_spdx": {"type": "string", "default": "MIT"},
+                        "commercial_runtime_requested": {"type": "boolean", "default": True},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_bdb_zoo_strain_entmax_ghosts_cutforce_v55",
+                "description": "Evaluate real-data BDB 2019-2027 mathematical kernels: BDB20 Zoo 199-bin CRPS (+5.90% OOS rushing gain), BDB23/25 STRAIN + Who-Blocks-Whom + 75,738-play Dome Silent-Count & Low-PlayClock pressure, BDB26 23rd-Node Entmax15 + D_2 + Ghostbusters/redEPA, BDB24 Step-Turn MTO, BDB22 Punt/Icing, and BDB27 10Hz Cut Force + 98-WR NGS proof (BK-433..BK-439).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "entry_speed_yd_s": {"type": "number", "default": 9.1},
+                        "apex_speed_yd_s": {"type": "number", "default": 6.8},
+                        "peak_turn_rate_rad_s": {"type": "number", "default": 1.12},
+                        "peak_braking_decel_yd_s2": {"type": "number", "default": -6.8},
+                    },
+                },
+            },
+            {
+                "name": "run_v55_1350trial_algebraic_and_adversarial_stress",
+                "description": "Execute or inspect the 1,350-trial randomized algebraic-invariant & adversarial stress suite (S_11xS_10 permutation, CRPS properness, D_2 equivariance, Entmax15 KKT sparsity, PSD cone idempotence, Who-Blocks-Whom conservation, extreme weather/scratch/ESS, and bitemporal/market leak traps, BK-442).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "force_rerun": {"type": "boolean", "default": False},
+                    },
+                },
+            },
+            {
+                "name": "query_v55_20pillar_bdb_master_scoreboard",
+                "description": "Query the Sovereign V55 Master Scoreboard (444 kernels BK-01..BK-444, 502 BDB repos across 2019-2027, 20-Pillar Credal Polytope with BDB QB-Ordinal-Cadence Shadow Pillar #20 at 0.216616 Brier, 1,350/1,350 stress trials, and 10,330 SHA-256 equations, BK-440..BK-444).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {},
+                },
+            },
+            {
+                "name": "audit_v56_w11_mnf_settlement_and_master_pack",
+                "description": "Inspect Phase 124 Week 11 complete settlement (163 settled 2026 games incl. MNF WAS 22 CIN 20, 0 pending rows, unit-interval probability normalization, and 32-team postgame master pack, BK-445..BK-448).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "evaluate_v56_maxent_irl_sys13_17_and_real_combining",
+                "description": "Evaluate Phase 125 Ziebart MaxEnt IRL across 21,889 real 2026 plays, SYS-13/14/15/17 real NFL gate verdicts, 20-pillar AFCRPS/angular combining, and W1-5->W6-11 rGAX shrinkage (BK-449..BK-452).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "verify_v56_zero_gap_matrix_repos_arxiv_foundry",
+                "description": "Verify Phase 126 zero-gap closure across 10,342 equations (0 None statuses), 553 GitHub repos (0 UNTESTED), 607 arXiv tracker rows (0 UNVERDICTED), 93 Wave AH records, and 51,159/6,991 typed Foundry primitives (BK-453..BK-456).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "query_v56_21pillar_w11_and_week12_16game_5surface",
+                "description": "Query Sovereign V56 21-Pillar W11 OOS report, complete 16-game Week 12 5-Surface Master Pack, and V56 Master Scoreboard (468 kernels BK-01..BK-468, BK-463..BK-468).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "audit_v57_universal_cleanroom_cdim_and_terms",
+                "description": "Audit Phase 131 Universal Clean-Room Domain-Transfer Synthesis (607 arXiv incl. 197 reclaimed via CDIM-01..12, 2,172 sweep items, 553+502 repos, FWL+James-Stein orthogonality) and verbatim OpenAlex/arXiv/CC-BY-NC-4.0 quarantine notices (BK-469..BK-474).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "evaluate_v57_dave_sdid_ioshmm_smcr_kintda_solutions",
+                "description": "Evaluate Phase 132 sovereign mathematical solutions: GSE-DAVE-OD-SDiD (+11.34% RMSE), GSE-IO-SHMM (+0.0233 nats/drive), GSE-SMCR-Decoy (+27.50% workload gap), Kinematic Ellipsoid Saddle (0.9080 AUC), 6-Rung Stadium Ladder, GERV/OLCC/DSOH/BCCR, NFL abstention k=0.25, and 14,267-record corpus classifier (BK-475..BK-482).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "verify_v57_14x8_hand_in_hand_coupled_jacobian",
+                "description": "Execute or inspect Phase 134 14x8 Hand-in-Hand Perturbation & Conservation Jacobian across all 8 coupled surfaces (WinProb, Margin, Total, WR/RB Props, Kicker, DST, 200pt DFS) with 0.0 simplex error (BK-488).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "query_v57_22pillar_master_scoreboard_and_week12_coupled",
+                "description": "Query Sovereign V57 Master Scoreboard (492 kernels BK-01..BK-492, 10,366 equations, 22-Pillar OOS Brier 0.222985, and V57 coupled 16-game Week 12 5-Surface pack with BCCR/LFDR, BK-489..BK-492).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
         ]
 
     @staticmethod
@@ -958,25 +1167,25 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 354 verified kernels (BK-01..BK-354), 14,438-record Motif corpus, 80 Mem0 lessons, 10,208+ equations, and 80/80 OOS proofs.",
+                "description": "Live inventory of 492 verified kernels (BK-01..BK-492), 100% clean-room CDIM domain-transfer ledger (0 unlearned items), 110 Mem0 lessons, 10,366 equations (0 None), and 110/110 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AE/GH39/nflverse-20/bayesRatings/260-metric/V48/V49 mathematical kernels (BK-01..BK-354).",
+                "description": "All verified book/paper/sweep/alphaXiv/BDB-2019..2027/Wave-AA..AH/GH39/553-Repo/Foundry/nflverse-20/bayesRatings/260-metric/V48..V57 mathematical kernels (BK-01..BK-492).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://memory/episodic",
                 "name": "Mem0 Episodic Betting Memory",
-                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-80).",
+                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-110).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest V49 Motif-14438/MeMo/GB-LA, V48 Omega-v4/Line-Free-FWL/Closed-Loop-RGI, V46 Universal 5-Surface, V44 Coupled-Equilibrium, and V42 Reference Math results.",
+                "description": "Latest V57 22-Pillar Universal Clean-Room & 14x8 Coupled Jacobian Scoreboard (BK-469..BK-492), V56 Zero-Gap & W11 MNF Settlement, V55 20-Pillar BDB 2019-2027, V54 Wave AH, V53 19-Pillar Sweep, V52, V51, and V50 results.",
                 "mimeType": "application/json",
             },
         ]
@@ -2109,6 +2318,337 @@ class GSEIntelligenceMCPServer:
                 "tale_of_the_tape": bk353_generate_tale_of_the_tape_matchup_card(at_s, ht_s),
                 "v49_scoreboard": run_phase111_v49_master_retraining(force_retrain=False),
             }
+        elif name == "evaluate_v50_84paper_lockstep_and_5gate_verifier":
+            from intelligence.gse_unified_sovereign_engine import GSESovereignMasterEngine
+            from scripts.ops.gse_v50_5gate_continuous_verifier import run_all_5_gates
+
+            gates = run_all_5_gates()
+            surf10 = GSESovereignMasterEngine().evaluate_v50_84paper_lockstep_and_wave_af(
+                away_qb_epa=float(arguments.get("away_qb_epa", 0.14)),
+                home_qb_epa=float(arguments.get("home_qb_epa", 0.19)),
+                target_mean_margin=float(arguments.get("target_mean_margin", -2.65)),
+            )
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V50",
+                "five_gate_verifier": gates,
+                "surface_10_wave_af": surf10,
+            }
+        elif name == "audit_85paper_memo_and_section9_11_estate":
+            from intelligence.warehouse.phase113_85paper_memo_and_section9_11_warehouse_v51 import (
+                run_phase113_85paper_and_section9_11_suite,
+            )
+
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V51",
+                "phase113_warehouse": run_phase113_85paper_and_section9_11_suite(
+                    force_rebuild=bool(arguments.get("force_rebuild", False))
+                ),
+            }
+        elif name == "evaluate_real2026_hvz_copula_pep_and_blown_lead":
+            from intelligence.kernels.alphaxiv_85paper_universe_copula_hvz_blownlead_v51 import (
+                run_phase114_real2026_thread2_and_universe_suite,
+            )
+
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V51",
+                "phase114_real2026_thread2": run_phase114_real2026_thread2_and_universe_suite(
+                    force_rebuild=bool(arguments.get("force_rebuild", False))
+                ),
+            }
+        elif name == "evaluate_week12_shortweek_circadian_and_weather_board":
+            from intelligence.models.phase115_v51_section9_11_18pillar_universe_retraining import (
+                bk391_build_week12_thanksgiving_shortweek_and_weather_board,
+            )
+
+            board = bk391_build_week12_thanksgiving_shortweek_and_weather_board()
+            if bool(arguments.get("only_short_week", False)):
+                board = [g for g in board if g["short_week_flag"]]
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V51",
+                "games_count": len(board),
+                "week12_board": board,
+            }
+        elif name == "query_v51_18pillar_universe_master_scoreboard":
+            from intelligence.models.phase115_v51_section9_11_18pillar_universe_retraining import (
+                run_phase115_v51_master_retraining,
+            )
+
+            sb = dict(run_phase115_v51_master_retraining(force_retrain=False))
+            if not bool(arguments.get("include_week12_board", True)):
+                sb.pop("week12_thanksgiving_shortweek_and_weather_board", None)
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            eq_p = REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json"
+            eq_cnt = int(json.loads(eq_p.read_text(encoding="utf-8")).get("total_equations", 0)) if eq_p.exists() else 0
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V51",
+                "verified_kernels_count": len(reg.get("kernels", [])),
+                "thousand_equation_matrix_count": eq_cnt,
+                "v51_scoreboard": sb,
+            }
+        elif name == "evaluate_v52_60day_master_sweep_and_reconciliation":
+            from intelligence.gse_unified_sovereign_engine import GSESovereignMasterEngine
+
+            surf12 = GSESovereignMasterEngine().evaluate_v52_60day_master_sweep_lockstep(
+                touchback_rate=float(arguments.get("touchback_rate", 0.68)),
+                lam_home=float(arguments.get("lam_home", 2.45)),
+                lam_away=float(arguments.get("lam_away", 2.15)),
+            )
+            p116 = REPO_ROOT / "data" / "engine" / "phase116_v52_60day_master_sweep_lockstep_audit_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V52",
+                "surface_12_wave_ag": surf12,
+                "phase116_audit": json.loads(p116.read_text(encoding="utf-8")) if p116.exists() else None,
+            }
+        elif name == "audit_60day_sweep_553repos_and_foundry_v53":
+            from intelligence.warehouse.phase116_sweep60day_553repos_foundry_and_gap_reconciler_v52 import (
+                bk396_enforce_72gap_governance_and_wikitrace_provenance_gate,
+                run_phase116_sweep60day_warehouse,
+            )
+
+            w_res = dict(run_phase116_sweep60day_warehouse(write_artifact=False))
+            prop_gap = arguments.get("proposed_gap_item")
+            if prop_gap is not None:
+                w_res["bk396_gap72_and_wikitrace_gate"] = bk396_enforce_72gap_governance_and_wikitrace_provenance_gate(
+                    int(prop_gap)
+                )
+            res = {"ok": True, "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V53", "phase116_warehouse": w_res}
+        elif name == "evaluate_net_kickoff_ep_marcel_icc_and_vacancy_v53":
+            from intelligence.kernels.sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52 import (
+                run_phase117_sweep60day_kernel_suite,
+            )
+
+            k_res = run_phase117_sweep60day_kernel_suite(force_rebuild=False)
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V53",
+                "bk397_net_kickoff_ep_and_fg": k_res["bk397_net_kickoff_ep_and_hierarchical_fg"],
+                "bk398_marcel_negbin_icc_vacancy": k_res["bk398_marcel_negbin_icc_vacancy_xpass"],
+            }
+        elif name == "evaluate_robust_dfs_conformal_leap_and_4view_v53":
+            from intelligence.kernels.sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52 import (
+                run_phase117_sweep60day_kernel_suite,
+                sample_size_edge_certification,
+            )
+
+            k_res = run_phase117_sweep60day_kernel_suite(force_rebuild=False)
+            p_tr = float(arguments.get("p_true", 0.55))
+            am_odds = float(arguments.get("american_odds", -110.0))
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V53",
+                "bk400_robust_dfs": k_res["bk400_robust_dfs_psd_and_gpp_grammar"],
+                "bk401_conformal_and_sample_cert": k_res["bk401_covshift_barber_spci_and_sample_cert"],
+                "bk402_leap_dtw_4view": k_res["bk402_leap_crowds_dtw_and_4view_sim"],
+                "custom_sample_size_check": sample_size_edge_certification(p_tr, am_odds),
+            }
+        elif name == "query_v53_19pillar_sweep60day_master_scoreboard":
+            from intelligence.models.phase118_v52_sweep60day_master_retraining import (
+                run_phase118_v52_master_retraining,
+            )
+
+            sb = dict(run_phase118_v52_master_retraining(force_retrain=False))
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            eq_p = REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json"
+            eq_cnt = int(json.loads(eq_p.read_text(encoding="utf-8")).get("total_equations", 0)) if eq_p.exists() else 0
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V53",
+                "verified_kernels_count": len(reg.get("kernels", [])),
+                "thousand_equation_matrix_count": eq_cnt,
+                "v53_scoreboard": sb,
+            }
+        elif name == "evaluate_v54_wave_ah_empirical_backtests_and_week12_live":
+            from intelligence.gse_unified_sovereign_engine import GSESovereignMasterEngine
+
+            surf14 = GSESovereignMasterEngine().evaluate_v54_wave_ah_empirical_and_connector_lockstep(
+                raw_score_pts=float(arguments.get("raw_score_pts", 6.0)),
+                pre_snap_ep=float(arguments.get("pre_snap_ep", 2.0)),
+            )
+            p120 = REPO_ROOT / "data" / "engine" / "phase120_v54_wave_ah_deep_leverage_master_audit_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V54",
+                "surface_14_wave_ah": surf14,
+                "phase120_audit": json.loads(p120.read_text(encoding="utf-8")) if p120.exists() else None,
+            }
+        elif name == "verify_trustless_receipt_chain_and_ots_commitment":
+            from intelligence.models.wave_ah_empirical_backtests_and_live_connectors_v54 import (
+                bk427_galaxy_proof_mcp_local_receipt_and_ots_verifier,
+            )
+
+            ots_hex = arguments.get("ots_hex")
+            ots_bytes = bytes.fromhex(str(ots_hex)) if ots_hex else None
+            ver = bk427_galaxy_proof_mcp_local_receipt_and_ots_verifier(
+                receipts=list(arguments.get("receipts") or []),
+                verify_utc=arguments.get("verify_utc"),
+                ots_bytes=ots_bytes,
+                expected_root_hex=arguments.get("expected_root_hex"),
+            )
+            res = {"ok": True, "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V54", "verification": ver}
+        elif name == "audit_bdb_2019_2027_502repos_and_scholarly_v55":
+            from intelligence.warehouse.phase121_bdb_2019_2027_and_multiplatform_atlas_v55 import (
+                PHASE121_WAREHOUSE_JSON,
+                bk430_bdb_cc_by_nc_and_copyleft_cleanroom_license_firewall,
+                bk431_multiplatform_scholarly_2024_2026_ingest_and_falsifier_ledger,
+                bk432_bdb_cross_year_hand_in_hand_dependency_dag,
+                run_phase121_bdb_multiplatform_warehouse,
+            )
+
+            wh = (
+                json.loads(PHASE121_WAREHOUSE_JSON.read_text(encoding="ascii"))
+                if PHASE121_WAREHOUSE_JSON.exists()
+                else run_phase121_bdb_multiplatform_warehouse(write_artifacts=False)
+            )
+            fw = bk430_bdb_cc_by_nc_and_copyleft_cleanroom_license_firewall(
+                source_identifier=str(arguments.get("source_identifier", "jekelle/cut-force-big-data-bowl-2027")),
+                license_spdx=str(arguments.get("license_spdx", "MIT")),
+                commercial_runtime_requested=bool(arguments.get("commercial_runtime_requested", True)),
+            )
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V55",
+                "warehouse_summary": wh,
+                "license_firewall_check": fw,
+                "scholarly_summary": {
+                    "count": bk431_multiplatform_scholarly_2024_2026_ingest_and_falsifier_ledger()["scholarly_works_count"],
+                    "tda_sparse_point_cloud_guard_active": True,
+                },
+                "dag": bk432_bdb_cross_year_hand_in_hand_dependency_dag(),
+            }
+        elif name == "evaluate_bdb_zoo_strain_entmax_ghosts_cutforce_v55":
+            from intelligence.kernels.bdb_2019_2027_zoo_strain_ghosts_entmax_cutforce_v55 import (
+                PHASE122_AUDIT_JSON,
+                compute_bdb2027_combine_kinematic_translation,
+                run_phase122_bdb_kernel_suite,
+            )
+
+            lab = (
+                json.loads(PHASE122_AUDIT_JSON.read_text(encoding="ascii"))
+                if PHASE122_AUDIT_JSON.exists()
+                else run_phase122_bdb_kernel_suite(force_rebuild=False)
+            )
+            kin = compute_bdb2027_combine_kinematic_translation(
+                entry_speed_yd_s=float(arguments.get("entry_speed_yd_s", 9.1)),
+                apex_speed_yd_s=float(arguments.get("apex_speed_yd_s", 6.8)),
+                peak_turn_rate_rad_s=float(arguments.get("peak_turn_rate_rad_s", 1.12)),
+                peak_braking_decel_yd_s2=float(arguments.get("peak_braking_decel_yd_s2", -6.8)),
+            )
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V55",
+                "phase122_real_theory_lab": lab,
+                "custom_bdb2027_kinematics": kin,
+            }
+        elif name == "run_v55_1350trial_algebraic_and_adversarial_stress":
+            from intelligence.models.phase123_v55_bdb_all_years_stress_and_20pillar_retraining import (
+                PHASE123_STRESS_JSON,
+                bk442_randomized_algebraic_invariant_and_adversarial_stress_harness,
+            )
+
+            force_r = bool(arguments.get("force_rerun", False))
+            st = (
+                json.loads(PHASE123_STRESS_JSON.read_text(encoding="ascii"))
+                if (PHASE123_STRESS_JSON.exists() and not force_r)
+                else bk442_randomized_algebraic_invariant_and_adversarial_stress_harness(write_artifact=False)
+            )
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V55",
+                "stress_audit": st,
+            }
+        elif name == "query_v55_20pillar_bdb_master_scoreboard":
+            from intelligence.models.phase123_v55_bdb_all_years_stress_and_20pillar_retraining import (
+                run_phase123_v55_master_retraining,
+            )
+
+            sb55 = dict(run_phase123_v55_master_retraining(force_retrain=False))
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            eq_p = REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json"
+            eq_cnt = int(json.loads(eq_p.read_text(encoding="utf-8")).get("total_equations", 0)) if eq_p.exists() else 0
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V55",
+                "verified_kernels_count": len(reg.get("kernels", [])),
+                "thousand_equation_matrix_count": eq_cnt,
+                "v55_scoreboard": sb55,
+            }
+        elif name == "audit_v56_w11_mnf_settlement_and_master_pack":
+            p124 = REPO_ROOT / "data" / "engine" / "phase124_w11_settlement_and_master_pack_v56_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V56",
+                "phase124_settlement": json.loads(p124.read_text(encoding="utf-8")),
+            }
+        elif name == "evaluate_v56_maxent_irl_sys13_17_and_real_combining":
+            p125 = REPO_ROOT / "data" / "engine" / "phase125_maxent_irl_sys13_17_real_combining_v56_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V56",
+                "phase125_maxent_sys": json.loads(p125.read_text(encoding="utf-8")),
+            }
+        elif name == "verify_v56_zero_gap_matrix_repos_arxiv_foundry":
+            p126 = REPO_ROOT / "data" / "engine" / "phase126_zero_gap_closure_v56_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V56",
+                "phase126_zero_gaps": json.loads(p126.read_text(encoding="utf-8")),
+            }
+        elif name == "query_v56_21pillar_w11_and_week12_16game_5surface":
+            p128 = REPO_ROOT / "data" / "engine" / "phase128_v56_2927game_21pillar_w11_oos_report.json"
+            w12 = REPO_ROOT / "data" / "engine" / "week12_2026_v56_full_board_16games_5surface_master_pack.json"
+            p130 = REPO_ROOT / "data" / "engine" / "phase130_v56_master_scoreboard_2026_11_25.json"
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V56",
+                "verified_kernels_count": len(reg.get("kernels", [])),
+                "oos_21pillar_w11": json.loads(p128.read_text(encoding="utf-8")) if p128.exists() else None,
+                "week12_16game_summary": {
+                    "games_evaluated_count": json.loads(w12.read_text(encoding="utf-8"))["games_evaluated_count"],
+                    "official_sniper_card_count": json.loads(w12.read_text(encoding="utf-8"))["official_sniper_card_count"],
+                } if w12.exists() else None,
+                "v56_master_scoreboard": json.loads(p130.read_text(encoding="utf-8")) if p130.exists() else None,
+            }
+        elif name == "audit_v57_universal_cleanroom_cdim_and_terms":
+            p131 = REPO_ROOT / "data" / "engine" / "universal_cleanroom_intake_transformation_ledger_v57.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V57",
+                "phase131_cleanroom_ledger": json.loads(p131.read_text(encoding="utf-8")),
+            }
+        elif name == "evaluate_v57_dave_sdid_ioshmm_smcr_kintda_solutions":
+            p132 = REPO_ROOT / "data" / "engine" / "phase132_v57_sovereign_solutions_mrsc_ioshmm_smcr_kintda_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V57",
+                "phase132_solutions": json.loads(p132.read_text(encoding="utf-8")),
+            }
+        elif name == "verify_v57_14x8_hand_in_hand_coupled_jacobian":
+            p134 = REPO_ROOT / "data" / "engine" / "phase134_v57_14x8_hand_in_hand_jacobian_and_22pillar_oos_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V57",
+                "hand_in_hand_jacobian": json.loads(p134.read_text(encoding="utf-8"))["bk488_hand_in_hand_14x8_jacobian"],
+            }
+        elif name == "query_v57_22pillar_master_scoreboard_and_week12_coupled":
+            p134 = REPO_ROOT / "data" / "engine" / "phase134_v57_14x8_hand_in_hand_jacobian_and_22pillar_oos_2026_11_25.json"
+            p135 = REPO_ROOT / "data" / "engine" / "phase135_v57_master_scoreboard_2026_11_25.json"
+            w12_57 = REPO_ROOT / "data" / "engine" / "week12_2026_v57_coupled_16games_5surface_master_pack.json"
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V57",
+                "verified_kernels_count": len(reg.get("kernels", [])),
+                "oos_22pillar_w11": json.loads(p134.read_text(encoding="utf-8"))["bk489_22pillar_causal_oos"] if p134.exists() else None,
+                "week12_v57_bccr_lfdr": json.loads(w12_57.read_text(encoding="utf-8")).get("v57_bccr_lfdr_summary") if w12_57.exists() else None,
+                "v57_master_scoreboard": json.loads(p135.read_text(encoding="utf-8")) if p135.exists() else None,
+            }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -2141,6 +2681,14 @@ class GSEIntelligenceMCPServer:
                 "v46_universal_coupled_proof_present": (REPO_ROOT / "data" / "engine" / "phase101_v46_universal_coupled_master_scoreboard_2026_11_24.json").exists(),
                 "v48_closedloop_fwl_proof_present": (REPO_ROOT / "data" / "engine" / "phase107_v48_master_scoreboard_2026_11_24.json").exists(),
                 "v49_motif14438_memo_proof_present": (REPO_ROOT / "data" / "engine" / "phase111_v49_master_scoreboard_2026_11_24.json").exists(),
+                "v50_lockstep_proof_present": (REPO_ROOT / "data" / "engine" / "phase112_v50_84paper_5gate_lockstep_audit_2026_11_24.json").exists(),
+                "v51_18pillar_universe_proof_present": (REPO_ROOT / "data" / "engine" / "phase115_v51_master_scoreboard_2026_11_24.json").exists(),
+                "v52_60day_sweep_proof_present": (REPO_ROOT / "data" / "engine" / "phase116_v52_60day_master_sweep_lockstep_audit_2026_11_25.json").exists(),
+                "v53_19pillar_real2026_sweep_proof_present": (REPO_ROOT / "data" / "engine" / "phase118_v52_master_scoreboard_2026_11_24.json").exists(),
+                "v54_wave_ah_deep_leverage_proof_present": (REPO_ROOT / "data" / "engine" / "phase120_v54_wave_ah_deep_leverage_master_audit_2026_11_25.json").exists(),
+                "v55_20pillar_bdb_2019_2027_proof_present": (REPO_ROOT / "data" / "engine" / "phase123_v55_master_scoreboard_2026_11_25.json").exists(),
+                "v56_21pillar_zero_gap_proof_present": (REPO_ROOT / "data" / "engine" / "phase130_v56_master_scoreboard_2026_11_25.json").exists(),
+                "v57_22pillar_universal_solutions_proof_present": (REPO_ROOT / "data" / "engine" / "phase135_v57_master_scoreboard_2026_11_25.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -2161,7 +2709,23 @@ class GSEIntelligenceMCPServer:
             p101 = REPO_ROOT / "data" / "engine" / "phase101_v46_universal_coupled_master_scoreboard_2026_11_24.json"
             p107 = REPO_ROOT / "data" / "engine" / "phase107_v48_master_scoreboard_2026_11_24.json"
             p111 = REPO_ROOT / "data" / "engine" / "phase111_v49_master_scoreboard_2026_11_24.json"
+            p112 = REPO_ROOT / "data" / "engine" / "phase112_v50_84paper_5gate_lockstep_audit_2026_11_24.json"
+            p115 = REPO_ROOT / "data" / "engine" / "phase115_v51_master_scoreboard_2026_11_24.json"
+            p116 = REPO_ROOT / "data" / "engine" / "phase116_v52_60day_master_sweep_lockstep_audit_2026_11_25.json"
+            p119 = REPO_ROOT / "data" / "engine" / "phase118_v52_master_scoreboard_2026_11_24.json"
+            p120 = REPO_ROOT / "data" / "engine" / "phase120_v54_wave_ah_deep_leverage_master_audit_2026_11_25.json"
+            p123 = REPO_ROOT / "data" / "engine" / "phase123_v55_master_scoreboard_2026_11_25.json"
+            p130 = REPO_ROOT / "data" / "engine" / "phase130_v56_master_scoreboard_2026_11_25.json"
+            p135 = REPO_ROOT / "data" / "engine" / "phase135_v57_master_scoreboard_2026_11_25.json"
             payload = {
+                "v57_22pillar_universal_solutions_scoreboard": json.loads(p135.read_text(encoding="utf-8")) if p135.exists() else None,
+                "v56_21pillar_zero_gap_scoreboard": json.loads(p130.read_text(encoding="utf-8")) if p130.exists() else None,
+                "v55_20pillar_bdb_2019_2027_scoreboard": json.loads(p123.read_text(encoding="utf-8")) if p123.exists() else None,
+                "v54_wave_ah_deep_leverage_scoreboard": json.loads(p120.read_text(encoding="utf-8")) if p120.exists() else None,
+                "v53_19pillar_real2026_sweep_scoreboard": json.loads(p119.read_text(encoding="utf-8")) if p119.exists() else None,
+                "v52_60day_sweep_scoreboard": json.loads(p116.read_text(encoding="utf-8")) if p116.exists() else None,
+                "v51_18pillar_universe_scoreboard": json.loads(p115.read_text(encoding="utf-8")) if p115.exists() else None,
+                "v50_84paper_lockstep_audit": json.loads(p112.read_text(encoding="utf-8")) if p112.exists() else None,
                 "v49_motif14438_memo_scoreboard": json.loads(p111.read_text(encoding="utf-8")) if p111.exists() else None,
                 "v48_closedloop_fwl_scoreboard": json.loads(p107.read_text(encoding="utf-8")) if p107.exists() else None,
                 "v46_universal_coupled_scoreboard": json.loads(p101.read_text(encoding="utf-8")) if p101.exists() else None,

@@ -1,0 +1,143 @@
+{
+  "schema": "PHASE134_V57_HAND_IN_HAND_JACOBIAN_AND_22PILLAR_OOS",
+  "generated_utc": "2026-11-25T12:03:57Z",
+  "terms_and_clean_room_notices": "Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false).",
+  "bk488_hand_in_hand_14x8_jacobian": {
+    "kernel_id": "BK-488",
+    "shocks_tested": 14,
+    "surfaces_coupled": 8,
+    "surface_names": [
+      "s1_home_win_prob",
+      "s2_home_margin",
+      "s3_game_total",
+      "s4_wr1_rec_yds",
+      "s5_rb1_rush_yds",
+      "s6_home_kicker_pts",
+      "s7_opp_dst_pts",
+      "s8_dfs_stack_ceiling"
+    ],
+    "jacobian_shape": [
+      14,
+      8
+    ],
+    "all_14_coupled_directional_laws_passed": true,
+    "max_simplex_conservation_error": 0.0,
+    "verified_laws": [
+      {
+        "shock": "01_adjacent_ol_out_lt_lg",
+        "primary_check": "s2_home_margin < base (0.34874 vs 2.91194)",
+        "coupled_check": "s7_opp_dst_pts > base (11.6407 vs 9.7863)",
+        "target_simplex_sum": 1.0,
+        "passed": true
+      },
+      {
+        "shock": "02_high_outdoor_wind_22mph",
+        "primary_check": "s3_game_total < base (44.3367 vs 45.1287)",
+        "coupled_check": "s6_home_kicker_pts < base (7.1552 vs 7.4508)",
+        "target_simplex_sum": 1.0,
+        "passed": true
+      },
+      {
+        "shock": "03_closed_dome_fast_turf",
+        "primary_check": "s3_game_total > base (47.2566 vs 45.1287)",
+        "coupled_check": "s8_dfs_stack_ceiling > base (37.9018 vs 36.6547)",
+        "target_simplex_sum": 1.0,
+        "passed": true
+      },
+      {
+        "shock": "04_denver_altitude_carry",
+        "primary_check": "s3_game_total > base (46.2545 vs 45.1287)",
+        "coupled_check": "s6_home_kicker_pts > base (7.6341 vs 7.4508)",
+        "target_simplex_sum": 1.0,
+        "passed": true
+      },
+      {
+        "shock": "05_opp_def_oxygen_debt_28snaps",
+        "primary_check": "s2_home_margin > base (3.18059 vs 2.91194)",
+        "coupled_check": "s5_rb1_rush_yds > base (75.2901 vs 72.5314)",
+        "target_simplex_sum": 1.0,
+        "passed": true
+      },
+      {
+        "shock": "06_wr1_smcr_soft_tissue_decoy",
+        "primary_check": "s4_wr1_rec_yds < base (59.2705 vs 81.7524)",
+        "coupled_check": "s2_home_margin < base (2.06194 vs 2.91194)",
+        "target_simplex_sum": 1.0,
+        "passed": true
+      },
+      {
+        "shock": "07_wr1_kinematic_separation_burst",
+        "primary_check": "s4_wr1_rec_yds > base (83.1539 vs 81.7524)",
+        "coupled_check": "s1_home_win_prob > base (0.611466 vs 0.607755)",
+        "target_simplex_sum": 1.0,
+        "passed": true
+      },
+      {
+        "shock": "08_coaching_irl_aggressive_proe",
+        "primary_check": "s4_wr1_rec_yds > base (89.1088 vs 81.7524)",
+        "coupled_check": "s3_game_total > base (45.8487 vs 45.1287)",
+        "target_simplex_sum": 1.0,
+        "passed": true
+      },
+      {
+        "shock": "09_zero_timeouts_endgame_gerv",
+        "primary_check": "s1_home_win_prob < base (0.600759 vs 0.607755)",
+        "coupled_check": "s2_home_margin < base (2.71739 vs 2.91194)",
+        "target_simplex_sum": 1.0,
+        "passed": true
+      },
+      {
+        "shock": "10_thursday_rest_advantage",
+        "primary_check": "s1_home_win_prob > base (0.647098 vs 0.607755)",
+        "coupled_check": "s2_home_margin > base (4.03194 vs 2.91194)",
+        "target_simplex_sum": 1.0,
+        "passed": true
+      },
+      {
+        "shock": "11_dave_sdid_positive_epa_shock",
+        "primary_check": "s1_home_win_prob > base (0.670748 vs 0.607755)",
+        "coupled_check": "s8_dfs_stack_ceiling > base (36.7323 vs 36.6547)",
+        "target_simplex_sum": 1.0,
+        "passed": true
+      },
+      {
+        "shock": "12_solar_azimuth_glare_dal_16et",
+        "primary_check": "s3_game_total < base (44.6794 vs 45.1287)",
+        "coupled_check": "s8_dfs_stack_ceiling < base (36.3792 vs 36.6547)",
+        "target_simplex_sum": 1.0,
+        "passed": true
+      },
+      {
+        "shock": "13_elite_opp_pass_rush_with_ol_out",
+        "primary_check": "s7_opp_dst_pts > base (11.8838 vs 9.7863)",
+        "coupled_check": "s4_wr1_rec_yds < base (73.2783 vs 81.7524)",
+        "target_simplex_sum": 1.0,
+        "passed": true
+      },
+      {
+        "shock": "14_frigid_dense_air_15f",
+        "primary_check": "s6_home_kicker_pts < base (7.2595 vs 7.4508)",
+        "coupled_check": "s3_game_total < base (44.4357 vs 45.1287)",
+        "target_simplex_sum": 1.0,
+        "passed": true
+      }
+    ]
+  },
+  "bk489_22pillar_causal_oos": {
+    "kernel_id": "BK-489",
+    "pillars_count": 22,
+    "pillar22_name": "gse_v57_sdid_stadium6_acoustic_pillar22",
+    "settled_games_evaluated": 2791,
+    "track1_market_columns_used": 0,
+    "raw_2022_truncation_max_abs_diff": 0.0,
+    "pillar22_oos_brier_2913": 0.222985,
+    "week11_2026_settled_games": 13,
+    "week11_2026_winner_accuracy": 0.6923
+  },
+  "bk490_week12_v57_coupled_5surface": {
+    "kernel_id": "BK-490",
+    "games_evaluated_count": 16,
+    "all_5_surfaces_populated": true,
+    "over_12pct_divergence_leaks": 0
+  }
+}

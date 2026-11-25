@@ -1,0 +1,1137 @@
+{
+  "schema_version": "51.0.0",
+  "generated_at_utc": "2026-11-25T06:28:05Z",
+  "engine_version": "GSE_SOVEREIGN_MASTER_ENGINE_V51",
+  "runtime_seconds": 40.23,
+  "alphaxiv_deduplicated_papers_total": 85,
+  "github_repos_cataloged_total": 133,
+  "oos_games_n": 2913,
+  "track1_bookmaker_contamination_pct": 0.0,
+  "bitemporal_raw_truncation_2022_max_diff": 0.0,
+  "oos_brier_progression": {
+    "v48_brier": 0.216715,
+    "v49_brier": 0.216715,
+    "v51_brier": 0.216715,
+    "v49_shadow_rest_brier": 0.216662,
+    "v51_shadow_universe_brier": 0.216385,
+    "v51_schervish_beta_loss": 0.153857,
+    "v51_shadow_universe_schervish_beta_loss": 0.153597,
+    "v51_log_loss": 0.62246,
+    "v51_beats_or_ties_v49": true
+  },
+  "real_2913_game_hln_mcs_survivors": [
+    "GSE_V51_Shadow_Circadian",
+    "GSE_V51_Champion"
+  ],
+  "promotion_gate_anti_dec062_invariants": {
+    "delta_prac_threshold": 5e-05,
+    "identity_fixed_point_not_eligible": true,
+    "oracle_promotes_leg1_eligible": true
+  },
+  "bind_falsifier_verdicts": [
+    {
+      "feature_bind": "bimodal_shortweek_fatigue_diff",
+      "challenger_oos_brier": 0.216716,
+      "paired_brier_gain_vs_v49": -1e-06,
+      "empirical_bernstein_lcb_90": -0.001946,
+      "ville_e_value": 0.996819,
+      "verdict": "PARKED",
+      "surface_routing": "ROUTED_TO_TOTALS_PROPS_AND_SHORTWEEK_RECOVERY_AUDIT"
+    },
+    {
+      "feature_bind": "asymmetric_circadian_adv",
+      "challenger_oos_brier": 0.216385,
+      "paired_brier_gain_vs_v49": 0.00033,
+      "empirical_bernstein_lcb_90": -0.001957,
+      "ville_e_value": 1.546438,
+      "verdict": "SHADOW",
+      "surface_routing": "POSITIVE_OOS_GAIN_HELD_IN_18PILLAR_CREDAL_POLYTOPE_PENDING_EB_LCB"
+    },
+    {
+      "feature_bind": "milehigh_vo2_home_adv",
+      "challenger_oos_brier": 0.21673,
+      "paired_brier_gain_vs_v49": -1.4e-05,
+      "empirical_bernstein_lcb_90": -0.00191,
+      "ville_e_value": 0.9787,
+      "verdict": "PARKED",
+      "surface_routing": "ROUTED_TO_TOTALS_PROPS_AND_SHORTWEEK_RECOVERY_AUDIT"
+    },
+    {
+      "feature_bind": "universe_aero_drag_index",
+      "challenger_oos_brier": 0.216681,
+      "paired_brier_gain_vs_v49": 3.4e-05,
+      "empirical_bernstein_lcb_90": -0.001929,
+      "ville_e_value": 1.047574,
+      "verdict": "SHADOW",
+      "surface_routing": "POSITIVE_OOS_GAIN_HELD_IN_18PILLAR_CREDAL_POLYTOPE_PENDING_EB_LCB"
+    },
+    {
+      "feature_bind": "universe_physio_recovery_composite",
+      "challenger_oos_brier": 0.216642,
+      "paired_brier_gain_vs_v49": 7.3e-05,
+      "empirical_bernstein_lcb_90": -0.002137,
+      "ville_e_value": 1.079114,
+      "verdict": "SHADOW",
+      "surface_routing": "POSITIVE_OOS_GAIN_HELD_IN_18PILLAR_CREDAL_POLYTOPE_PENDING_EB_LCB"
+    }
+  ],
+  "credal_18pillar_and_conformal_audit": {
+    "credal_pillars_k": 18,
+    "credal_pillar_names": [
+      "p_v23",
+      "p_parsim",
+      "p_v25",
+      "p_v26",
+      "p_v27",
+      "p_v30",
+      "p_v33",
+      "p_v35",
+      "p_v36",
+      "p_wave_aa",
+      "p_v38",
+      "p_v40",
+      "p_v42",
+      "p_v44",
+      "p_v46",
+      "p_v48",
+      "p_v49_shadow_rest",
+      "p_v51_shadow_universe"
+    ],
+    "credal_containment_rate": 1.0,
+    "qrf_cqr_80_empirical_coverage": 0.8102,
+    "abol_aci_80_coverage": 0.8021,
+    "top_5pct_credal_win_accuracy_pct": 91.03,
+    "cox_calibration_slope": 1.0086,
+    "cox_calibration_intercept": -0.0142
+  },
+  "five_gate_multivendor_audit": {
+    "gate_1_aws_cedar_kiro": "PASS",
+    "gate_2_google_nvidia_numerics": "PASS",
+    "gate_3_claude_alibaba_dag": "PASS",
+    "gate_4_alphaevolve_falsification": "PASS (19/19 invariants verified incl. BK-355..BK-380)",
+    "gate_5_walkforward_mcs_gatekeeper": "PASS",
+    "dag_stages_verified": 9
+  },
+  "honest_7layer_validator_v51": {
+    "schema_version": "1.0.0",
+    "generated_utc": "2026-11-25T06:28:05Z",
+    "kernel_id": "BK-273",
+    "layer_1_nflfastr_2024_epa": {
+      "source": "play_by_play_2024.parquet",
+      "n_2024_plays": 49492,
+      "n_completed_passes_checked": 12136,
+      "max_abs_epa_decomp_error": 0.0,
+      "p99_abs_epa_decomp_error": 0.0,
+      "four_decimal_exact_share": 1.0,
+      "ep_bounded_valid": true,
+      "wp_bounded_valid": true
+    },
+    "layer_2_tracking_10hz_hygiene": {
+      "hz": 10,
+      "n_frames_tested": 25,
+      "mean_step_dis_yds": 0.6519,
+      "max_step_dis_yds": 0.6519,
+      "dist_from_los_strictly_monotone": true,
+      "cumulative_dis_corruption_caught": true
+    },
+    "layer_3_ftn_motion_bdb25_overlap": {
+      "ftn_2024_plays": 48031,
+      "bdb_2025_plays": 16124,
+      "ftn_motion_rate": 0.3778,
+      "mean_defenders_in_box_motion": 6.1671,
+      "mean_defenders_in_box_static": 3.6887,
+      "motion_overlap_delta": 0.273333,
+      "static_overlap_delta": 0.01,
+      "motion_exceeds_static_overlap_shift": true
+    },
+    "layer_4_contracts_oos_epa_per_dollar": {
+      "n_oos_signings": 4744,
+      "oos_pearson_r": 0.4209,
+      "oos_p_value": 4.962773048414598e-203,
+      "oos_spearman_rho": 0.3846,
+      "empirical_combine_weights_oos": {
+        "forty": 0.2119,
+        "wt": 0.0882,
+        "vertical": 0.1493,
+        "broad_jump": 0.1825,
+        "cone": 0.1693,
+        "shuttle": 0.0487,
+        "bench": 0.1501
+      }
+    },
+    "layer_5_hansen_mcs": {
+      "kernel_id": "BK-270",
+      "alpha": 0.1,
+      "n_bootstrap": 1000,
+      "block_length": 16.0,
+      "wave_aa_mcs": {
+        "n_games": 2900,
+        "included_models_90pct": [
+          "v2_baseline",
+          "v3_pruned_12",
+          "v3_ridge",
+          "v3_enet",
+          "v3_pmf_browseconf",
+          "v3_master"
+        ],
+        "eliminated_models": [
+          "v3_gbdt"
+        ],
+        "v2_baseline_in_same_mcs_as_v3_master": true,
+        "p_values": {
+          "v3_gbdt": 0.0579,
+          "v2_baseline": 0.2358,
+          "v3_pruned_12": 0.2358,
+          "v3_ridge": 0.2358,
+          "v3_enet": 0.2358,
+          "v3_pmf_browseconf": 0.2358,
+          "v3_master": 0.2358
+        },
+        "mean_loss": {
+          "v2_baseline": 0.218529,
+          "v3_pruned_12": 0.21858,
+          "v3_ridge": 0.218186,
+          "v3_enet": 0.218135,
+          "v3_pmf_browseconf": 0.218612,
+          "v3_gbdt": 0.219696,
+          "v3_master": 0.21813
+        }
+      },
+      "sovereign_ladder_mcs": {
+        "n_games": 2913,
+        "included_models_90pct": [
+          "V21_Base",
+          "V25_Parsim",
+          "V27_Total",
+          "V30_Tracking",
+          "V33_AlphaXiv",
+          "V35_Credal",
+          "V36_MCP",
+          "Wave_AA_OOS",
+          "V38_GrandUnif",
+          "V40_GoogleRes",
+          "V42_RefMath_QRF",
+          "p_v51"
+        ],
+        "eliminated_models": [],
+        "wave_aa_eliminated_against_sovereign_v38_plus": false,
+        "p_values": {
+          "V21_Base": 0.3856,
+          "V25_Parsim": 0.3856,
+          "V27_Total": 0.3856,
+          "V30_Tracking": 0.3856,
+          "V33_AlphaXiv": 0.3856,
+          "V35_Credal": 0.3856,
+          "V36_MCP": 0.3856,
+          "Wave_AA_OOS": 0.3856,
+          "V38_GrandUnif": 0.3856,
+          "V40_GoogleRes": 0.3856,
+          "V42_RefMath_QRF": 0.3856,
+          "p_v51": 0.3856
+        },
+        "mean_loss": {
+          "V21_Base": 0.217503,
+          "V25_Parsim": 0.217299,
+          "V27_Total": 0.21758,
+          "V30_Tracking": 0.217306,
+          "V33_AlphaXiv": 0.216992,
+          "V35_Credal": 0.217231,
+          "V36_MCP": 0.217216,
+          "Wave_AA_OOS": 0.218029,
+          "V38_GrandUnif": 0.216889,
+          "V40_GoogleRes": 0.216887,
+          "V42_RefMath_QRF": 0.216851,
+          "p_v51": 0.216715
+        }
+      }
+    },
+    "layer_6_calibration_and_discrete_pit": {
+      "n_oos_games": 2913,
+      "brier_score": 0.216715,
+      "ece_10bin": 0.0271,
+      "probast_calibration_slope": 1.0086,
+      "probast_calibration_in_the_large": -0.01261,
+      "reliability_bins": [
+        {
+          "bin": 0,
+          "count": 1,
+          "mean_pred": 0.0922,
+          "empirical_win_rate": 1.0
+        },
+        {
+          "bin": 1,
+          "count": 62,
+          "mean_pred": 0.1684,
+          "empirical_win_rate": 0.2742
+        },
+        {
+          "bin": 2,
+          "count": 188,
+          "mean_pred": 0.2575,
+          "empirical_win_rate": 0.2819
+        },
+        {
+          "bin": 3,
+          "count": 365,
+          "mean_pred": 0.3554,
+          "empirical_win_rate": 0.3425
+        },
+        {
+          "bin": 4,
+          "count": 519,
+          "mean_pred": 0.4519,
+          "empirical_win_rate": 0.42
+        },
+        {
+          "bin": 5,
+          "count": 589,
+          "mean_pred": 0.5491,
+          "empirical_win_rate": 0.5365
+        },
+        {
+          "bin": 6,
+          "count": 543,
+          "mean_pred": 0.6495,
+          "empirical_win_rate": 0.674
+        },
+        {
+          "bin": 7,
+          "count": 417,
+          "mean_pred": 0.7453,
+          "empirical_win_rate": 0.7098
+        },
+        {
+          "bin": 8,
+          "count": 203,
+          "mean_pred": 0.8418,
+          "empirical_win_rate": 0.8867
+        },
+        {
+          "bin": 9,
+          "count": 26,
+          "mean_pred": 0.9226,
+          "empirical_win_rate": 0.9615
+        }
+      ],
+      "pit_unweighted_student_t": {
+        "use_key_number_weights": false,
+        "n_games": 2913,
+        "bin_counts_10": [
+          202,
+          287,
+          299,
+          333,
+          341,
+          342,
+          315,
+          286,
+          253,
+          255
+        ],
+        "bin_proportions_10": [
+          0.0693,
+          0.0985,
+          0.1026,
+          0.1143,
+          0.1171,
+          0.1174,
+          0.1081,
+          0.0982,
+          0.0869,
+          0.0875
+        ],
+        "pit_mean": 0.502,
+        "pit_std": 0.2686,
+        "uniform_chi2_stat": 62.4995,
+        "uniform_chi2_p_value": 0.0,
+        "ks_stat": 0.0398,
+        "ks_p_value": 0.0002
+      },
+      "pit_key_number_weighted_student_t": {
+        "use_key_number_weights": true,
+        "n_games": 2913,
+        "bin_counts_10": [
+          231,
+          284,
+          281,
+          326,
+          333,
+          333,
+          304,
+          281,
+          262,
+          278
+        ],
+        "bin_proportions_10": [
+          0.0793,
+          0.0975,
+          0.0965,
+          0.1119,
+          0.1143,
+          0.1143,
+          0.1044,
+          0.0965,
+          0.0899,
+          0.0954
+        ],
+        "pit_mean": 0.5043,
+        "pit_std": 0.2748,
+        "uniform_chi2_stat": 33.574,
+        "uniform_chi2_p_value": 0.0001,
+        "ks_stat": 0.0326,
+        "ks_p_value": 0.0039
+      },
+      "key_weights_improve_pit_chi2": true
+    },
+    "layer_7_conformal_per_season_and_32teams": {
+      "nominal_coverage": 0.8,
+      "overall_coverage_80": 0.8102,
+      "n_seasons_audited": 11,
+      "n_teams_audited": 32,
+      "min_season_coverage": 0.7535,
+      "max_season_coverage": 0.8694,
+      "min_team_coverage": 0.7363,
+      "max_team_coverage": 0.8967,
+      "std_team_coverage": 0.0331,
+      "per_season_coverage": {
+        "2016": {
+          "n_games": 265,
+          "empirical_coverage_80": 0.8189,
+          "mean_width_pts": 32.69
+        },
+        "2017": {
+          "n_games": 267,
+          "empirical_coverage_80": 0.8052,
+          "mean_width_pts": 35.23
+        },
+        "2018": {
+          "n_games": 265,
+          "empirical_coverage_80": 0.8377,
+          "mean_width_pts": 35.84
+        },
+        "2019": {
+          "n_games": 266,
+          "empirical_coverage_80": 0.7707,
+          "mean_width_pts": 32.84
+        },
+        "2020": {
+          "n_games": 268,
+          "empirical_coverage_80": 0.8694,
+          "mean_width_pts": 39.04
+        },
+        "2021": {
+          "n_games": 284,
+          "empirical_coverage_80": 0.7535,
+          "mean_width_pts": 33.03
+        },
+        "2022": {
+          "n_games": 282,
+          "empirical_coverage_80": 0.8511,
+          "mean_width_pts": 36.08
+        },
+        "2023": {
+          "n_games": 285,
+          "empirical_coverage_80": 0.7789,
+          "mean_width_pts": 33.39
+        },
+        "2024": {
+          "n_games": 285,
+          "empirical_coverage_80": 0.8105,
+          "mean_width_pts": 32.67
+        },
+        "2025": {
+          "n_games": 284,
+          "empirical_coverage_80": 0.831,
+          "mean_width_pts": 35.04
+        },
+        "2026": {
+          "n_games": 162,
+          "empirical_coverage_80": 0.7716,
+          "mean_width_pts": 33.33
+        }
+      },
+      "per_team_coverage": {
+        "ARI": {
+          "n_appearances": 175,
+          "empirical_coverage_80": 0.7657,
+          "mean_width_pts": 34.73
+        },
+        "ATL": {
+          "n_appearances": 180,
+          "empirical_coverage_80": 0.8167,
+          "mean_width_pts": 34.75
+        },
+        "BAL": {
+          "n_appearances": 185,
+          "empirical_coverage_80": 0.7946,
+          "mean_width_pts": 34.6
+        },
+        "BUF": {
+          "n_appearances": 190,
+          "empirical_coverage_80": 0.7632,
+          "mean_width_pts": 34.4
+        },
+        "CAR": {
+          "n_appearances": 177,
+          "empirical_coverage_80": 0.7853,
+          "mean_width_pts": 34.03
+        },
+        "CHI": {
+          "n_appearances": 179,
+          "empirical_coverage_80": 0.8212,
+          "mean_width_pts": 34.11
+        },
+        "CIN": {
+          "n_appearances": 179,
+          "empirical_coverage_80": 0.7877,
+          "mean_width_pts": 33.92
+        },
+        "CLE": {
+          "n_appearances": 177,
+          "empirical_coverage_80": 0.8192,
+          "mean_width_pts": 34.55
+        },
+        "DAL": {
+          "n_appearances": 182,
+          "empirical_coverage_80": 0.7363,
+          "mean_width_pts": 34.77
+        },
+        "DEN": {
+          "n_appearances": 178,
+          "empirical_coverage_80": 0.8034,
+          "mean_width_pts": 34.5
+        },
+        "DET": {
+          "n_appearances": 178,
+          "empirical_coverage_80": 0.8315,
+          "mean_width_pts": 34.67
+        },
+        "GB": {
+          "n_appearances": 185,
+          "empirical_coverage_80": 0.827,
+          "mean_width_pts": 34.34
+        },
+        "HOU": {
+          "n_appearances": 185,
+          "empirical_coverage_80": 0.8054,
+          "mean_width_pts": 34.66
+        },
+        "IND": {
+          "n_appearances": 178,
+          "empirical_coverage_80": 0.809,
+          "mean_width_pts": 34.24
+        },
+        "JAX": {
+          "n_appearances": 181,
+          "empirical_coverage_80": 0.779,
+          "mean_width_pts": 34.73
+        },
+        "KC": {
+          "n_appearances": 198,
+          "empirical_coverage_80": 0.8788,
+          "mean_width_pts": 34.31
+        },
+        "LAC": {
+          "n_appearances": 180,
+          "empirical_coverage_80": 0.8278,
+          "mean_width_pts": 34.23
+        },
+        "LAR": {
+          "n_appearances": 191,
+          "empirical_coverage_80": 0.7958,
+          "mean_width_pts": 34.71
+        },
+        "LV": {
+          "n_appearances": 178,
+          "empirical_coverage_80": 0.8202,
+          "mean_width_pts": 34.67
+        },
+        "MIA": {
+          "n_appearances": 178,
+          "empirical_coverage_80": 0.8146,
+          "mean_width_pts": 34.74
+        },
+        "MIN": {
+          "n_appearances": 180,
+          "empirical_coverage_80": 0.8222,
+          "mean_width_pts": 34.21
+        },
+        "NE": {
+          "n_appearances": 190,
+          "empirical_coverage_80": 0.7684,
+          "mean_width_pts": 34.14
+        },
+        "NO": {
+          "n_appearances": 182,
+          "empirical_coverage_80": 0.8132,
+          "mean_width_pts": 34.42
+        },
+        "NYG": {
+          "n_appearances": 176,
+          "empirical_coverage_80": 0.8636,
+          "mean_width_pts": 34.52
+        },
+        "NYJ": {
+          "n_appearances": 176,
+          "empirical_coverage_80": 0.7898,
+          "mean_width_pts": 34.8
+        },
+        "PHI": {
+          "n_appearances": 190,
+          "empirical_coverage_80": 0.8158,
+          "mean_width_pts": 34.68
+        },
+        "PIT": {
+          "n_appearances": 182,
+          "empirical_coverage_80": 0.8571,
+          "mean_width_pts": 33.74
+        },
+        "SEA": {
+          "n_appearances": 184,
+          "empirical_coverage_80": 0.8967,
+          "mean_width_pts": 34.95
+        },
+        "SF": {
+          "n_appearances": 189,
+          "empirical_coverage_80": 0.8095,
+          "mean_width_pts": 34.91
+        },
+        "TB": {
+          "n_appearances": 185,
+          "empirical_coverage_80": 0.8216,
+          "mean_width_pts": 34.42
+        },
+        "TEN": {
+          "n_appearances": 182,
+          "empirical_coverage_80": 0.7692,
+          "mean_width_pts": 34.98
+        },
+        "WAS": {
+          "n_appearances": 176,
+          "empirical_coverage_80": 0.8125,
+          "mean_width_pts": 34.59
+        }
+      }
+    },
+    "section_8_2_giacomini_white_cpa": {
+      "kernel_id": "BK-271",
+      "n_obs": 2913,
+      "n_instruments_q": 3,
+      "hac_lags": 16,
+      "gw_wald_chi2_stat": 5.7212,
+      "p_value": 0.125992,
+      "unconditional_brier_gain": 0.000787,
+      "high_conviction_state_brier_gain": 0.000313,
+      "low_conviction_state_brier_gain": 0.001676,
+      "rejects_equal_conditional_ability_at_0_05": false
+    },
+    "section_8_3_white_rc_and_hansen_spa": {
+      "kernel_id": "BK-272",
+      "n_obs": 2913,
+      "n_searched_candidates_K": 12,
+      "best_candidate": "p_v51",
+      "best_candidate_brier_gain": 0.000787,
+      "white_rc_stat": 0.0425,
+      "white_reality_check_p_value": 0.22977,
+      "hansen_spa_stat": 1.9243,
+      "hansen_spa_p_value": 0.14386,
+      "survives_data_snooping_at_0_05": false
+    }
+  },
+  "phase113_85paper_and_section9_11_summary": {
+    "phase": "Phase_113_85Paper_MeMo_And_Section9_11_Warehouse_V51",
+    "generated_utc": "2026-11-25T06:27:26Z",
+    "bk381_alphaxiv_85_master_corpus": {
+      "kernel_id": "BK-381",
+      "registry_path": "config/alphaxiv_85_deduplicated_with_memo_v51.json",
+      "registry_sha256": "da49c2a80fbfb679e0f94958781eb84fbfd80c05d9e48a4370df6b66588e4b83",
+      "total_unique_papers": 85,
+      "wave_af_84_subset_exact_match": true,
+      "exact_85_unique_verified": true,
+      "placeholder_titles_count": 0,
+      "unwired_papers_count": 0,
+      "dag_stage_distribution": {
+        "S4_UNIVERSE_PHYSICS_CIRCADIAN_BIOMECHANICS": 20,
+        "S2_SWITCHING_LDS_QB_AND_GRAPH_LAPLACIAN": 11,
+        "S6_GBDT45_AND_COUPLED_EQUILIBRIUM_FUSION": 16,
+        "S5_ZERO_BOOKMAKER_FWL_MP_LOWDIN_WHITENING": 2,
+        "S9_POSTGAME_MURPHY_HLN_MCS_SUPERMARTINGALE": 10,
+        "S8_HARVEY_HETEROSKEDASTIC_NACI_AND_ESS_ABSTAIN": 5,
+        "S7_RQMC_TO_MIN_KL_KEY_NUMBER_TILTING": 2,
+        "S1_ASOF_LEAK_GUARD_AND_POLARITY": 5,
+        "S8_PORTFOLIO_VARIANCE_OVERLAP_MILP": 14
+      },
+      "v51_kernel_distribution": {
+        "BK-189": 1,
+        "BK-192": 1,
+        "BK-186": 1,
+        "BK-191": 1,
+        "BK-194": 1,
+        "BK-187": 1,
+        "BK-190": 1,
+        "BK-184": 1,
+        "BK-185": 1,
+        "BK-183": 1,
+        "BK-196": 1,
+        "BK-195": 1,
+        "BK-197": 1,
+        "BK-198": 1,
+        "BK-202a": 1,
+        "BK-202b": 1,
+        "BK-200": 1,
+        "BK-201": 1,
+        "BK-204a": 1,
+        "BK-203a": 1,
+        "BK-203b": 1,
+        "BK-204b": 1,
+        "BK-205a": 1,
+        "BK-205b": 1,
+        "BK-205c": 1,
+        "BK-188": 1,
+        "BK-214": 1,
+        "BK-215a": 1,
+        "BK-215b": 1,
+        "BK-216a": 1,
+        "BK-216b": 1,
+        "BK-217a": 1,
+        "BK-217b": 1,
+        "BK-380": 3,
+        "BK-378": 9,
+        "BK-375": 4,
+        "BK-389": 9,
+        "BK-386": 5,
+        "BK-372": 3,
+        "BK-388": 5,
+        "BK-374": 3,
+        "BK-371": 1,
+        "BK-376": 1,
+        "BK-370": 1,
+        "BK-387": 4,
+        "BK-377": 1,
+        "BK-379": 2,
+        "BK-381": 1
+      },
+      "synthesis_doc_path": "docs/arxiv-program/research/2026-11-24/alphaxiv_85_deduplicated_master_corpus_synthesis_v51.md"
+    },
+    "bk382_section9_master_sources": {
+      "kernel_id": "BK-382",
+      "wave_xy_agent_research_repos_count": 25,
+      "earlier_wave_agent_tooling_repos_count": 72,
+      "ocr_pdf_data_rag_repos_count": 34,
+      "total_unique_github_repos_cataloged": 133,
+      "gpl_quarantined_repos": [
+        "google-deepmind/lab",
+        "qwertygc/SonalPi",
+        "nflverse/nflverse-pfr"
+      ],
+      "zero_prediction_weight_repos": [
+        "alibaba/alpha",
+        "google-deepmind/lab",
+        "liangdabiao/amazon-sorftime-research-MCP-skill",
+        "stepfun-ai/gelab-zero",
+        "darkzOGx/youtube-automation-agent"
+      ],
+      "kaggle_wave_q_total_items": 26,
+      "kaggle_bdb2027_cc_by_nc_4_quarantined": [
+        "vladimirradev07/bdb-2027-getoff-notebook-assets",
+        "vangnguyenvu1503/nfl-bdb-2027-wr-route-kinetics-src",
+        "lifeofmorr/nfl-big-data-bowl-2027-notebook-modules",
+        "pablodiegoo/nfl-bdb-2027-kinematic-valuation-atlas",
+        "nfl-big-data-bowl-2027/discussion/761103"
+      ],
+      "kaggle_track2_market_benchmark_only": [
+        "kirkins/nfl-nba-sportsbook-odds",
+        "minmaxer/pinnacle-player-props-results-nba-nhl",
+        "ironflow/hyperliquid-outcomes",
+        "kenmutisya/sportsbook-player-props-sample"
+      ],
+      "osf_node_verified": "osf.io/9szk6",
+      "drive_vault_folders_count": 8,
+      "wave_v_catalog_present": true,
+      "wave_w_96_drive_catalog_present": true,
+      "ngs_receiving_local_supersession": {
+        "local_2016_2026_rows": 15544,
+        "legacy_snapshot_rows": 15348,
+        "delta_newer_2026_rows": 196,
+        "drive_1gXws3PL0XjnXNdFhYPMvXzucJoJjMs8T_superseded": true
+      }
+    },
+    "bk383_section10_modules_and_waves": {
+      "kernel_id": "BK-383",
+      "section10_key_modules_checked": 15,
+      "section10_missing_modules": [],
+      "all_section10_modules_present": true,
+      "wave_catalogs_present_count": 22,
+      "wave_eval_benchmarks_present_count": 20,
+      "current_equation_count": 10248,
+      "matrix_sha256_valid": true
+    },
+    "bk384_section11_closure_and_ocr": {
+      "kernel_id": "BK-384",
+      "wave_y_untruncated_verified": true,
+      "wave_y_top_total_factor": "f7_prev_ot_fatigue_diff",
+      "wave_y_top_total_icir": -1.44251,
+      "wave_y_2nd_total_factor": "f3_qb_switch_diff",
+      "wave_y_oos_ars_brier": 0.251326,
+      "opencodereview_rules_count": 4,
+      "opencodereview_parity_verified": true,
+      "middleware_all_crawler_routes_open": true,
+      "zero_live_firecrawl_v1_verified": true,
+      "sacred_pbp_files_untouched": true,
+      "charter_path": "docs/data-sources/research/2026-11-24/section9_11_master_estate_sources_and_open_items_charter.json"
+    }
+  },
+  "phase114_real2026_thread2_and_universe_summary": {
+    "phase": "Phase_114_Real2026_Thread2_AlphaXiv_And_Universe_Physics_V51",
+    "generated_utc": "2026-11-25T06:27:27Z",
+    "games_covered": 7548,
+    "bitemporal_raw_truncation_2022_max_diff": 0.0,
+    "zero_market_columns_verified": true,
+    "bk386_hvz_clark_and_sinkhorn": {
+      "kernel_id": "BK-386",
+      "arxiv_sources": [
+        "1604.01455",
+        "2112.07002",
+        "2111.02859",
+        "2309.15253",
+        "2505.02170"
+      ],
+      "scratched_slot_exact_zero_mass": true,
+      "sinkhorn_total_mass_error": 0.0,
+      "min_kl_achieved_mean": -2.85,
+      "ess_abstain_triggered_under_collapse": true,
+      "hvz_selected_indices": [
+        0,
+        2
+      ],
+      "hvz_pairwise_overlap": 0,
+      "clark_expected_max_hvz_decorrelated": 62.4944,
+      "clark_expected_max_chalk_high_overlap": 56.5843,
+      "hvz_beats_mean_only_chalk_ceiling": true
+    },
+    "bk387_blom_copula_and_parlay_vig": {
+      "kernel_id": "BK-387",
+      "arxiv_sources": [
+        "2611.10152",
+        "2603.26620",
+        "2607.14430",
+        "2412.14144"
+      ],
+      "real_2026_team_games_evaluated": 299,
+      "thresholds_75pct_pass_and_wr1": [
+        285.0,
+        105.0
+      ],
+      "copula_joint_exceedance_prob": 0.1495,
+      "independence_joint_prob": 0.06376,
+      "copula_over_independence_ratio": 2.3448,
+      "positive_qb_wr1_tail_dependence_verified": true,
+      "four_leg_compounded_overround_pct": 19.457,
+      "stage5_sgp_vig_firewall_status": "QUARANTINED_COMPOUND_VIG_TRAP"
+    },
+    "bk388_fractional_tackle_pep_nflwar": {
+      "kernel_id": "BK-388",
+      "arxiv_sources": [
+        "2403.14769",
+        "2407.08508",
+        "1910.12337",
+        "1802.00998",
+        "1906.01760"
+      ],
+      "fractional_tackle_simplex_sum_error": 0.0,
+      "closest_defender_fractional_credit": 0.5856,
+      "top_2026_pep_solo_defender": "Q.Williams",
+      "top_2026_total_pep_points_prevented": 27.099,
+      "replacement_qb_epa_per_dropback": -0.0584,
+      "top_2026_nflwar_qb": "J.Burrow",
+      "top_2026_nflwar_wins_above_replacement": 3.967,
+      "ehcp_open_checkdown_vs_tight_vertical_delta": 0.2912
+    },
+    "bk389_blown_lead_dpi_and_multisport": {
+      "kernel_id": "BK-389",
+      "arxiv_sources": [
+        "2601.18774",
+        "2206.13222",
+        "2311.03490",
+        "2511.18730",
+        "1602.08754",
+        "2506.03057",
+        "2605.16066",
+        "2207.13747",
+        "2403.03862"
+      ],
+      "dpi_expected_hidden_yards_26air": 0.7359,
+      "fourth_down_humility_verdict": "TOSS_UP_HUMILITY_BAND",
+      "non_tie_2026_games_audited": 149,
+      "team_crossings_wp_80": 181,
+      "seesaw_dual_crossing_excess_80": 32,
+      "per_game_blown_80_incidence_rate": 0.2148,
+      "team_crossings_wp_90": 160,
+      "empirical_blown_90_rate": 0.0688,
+      "doob_first_passage_expected_loss_90": 0.0782,
+      "stopping_time_calibration_gap_abs": 0.0095,
+      "blown_lead_paradox_explained_by_dual_crossings_and_overshoot": true,
+      "nba_scorekeeper_debiased_road_blocks": 2.247,
+      "soccer_late_game_hazard_acceleration_verified": true,
+      "ncaa_cfp_10win_strength_of_record": 0.6768
+    }
+  },
+  "week12_thanksgiving_shortweek_and_weather_board": [
+    {
+      "game_id": "2026_12_ATL_MIN",
+      "matchup": "ATL @ MIN",
+      "roof": "dome",
+      "home_rest_days": 7.0,
+      "away_rest_days": 14.0,
+      "short_week_flag": false,
+      "bimodal_shortweek_fatigue_diff": -0.0641,
+      "asymmetric_circadian_adv": 0.0,
+      "universe_aero_drag_index": 0.0,
+      "kent_turf_traction_mult": 1.28,
+      "lean_winner": "MIN",
+      "fair_home_margin": 5.66,
+      "fair_total_proj": 44.8,
+      "conviction_xx_100": 65
+    },
+    {
+      "game_id": "2026_12_BAL_HOU",
+      "matchup": "BAL @ HOU",
+      "roof": "closed",
+      "home_rest_days": 10.0,
+      "away_rest_days": 7.0,
+      "short_week_flag": false,
+      "bimodal_shortweek_fatigue_diff": 0.0448,
+      "asymmetric_circadian_adv": 0.0,
+      "universe_aero_drag_index": 0.0,
+      "kent_turf_traction_mult": 1.28,
+      "lean_winner": "HOU",
+      "fair_home_margin": 6.75,
+      "fair_total_proj": 44.7,
+      "conviction_xx_100": 68
+    },
+    {
+      "game_id": "2026_12_CAR_TB",
+      "matchup": "CAR @ TB",
+      "roof": "outdoors",
+      "home_rest_days": 8.0,
+      "away_rest_days": 8.0,
+      "short_week_flag": false,
+      "bimodal_shortweek_fatigue_diff": 0.0,
+      "asymmetric_circadian_adv": 0.0,
+      "universe_aero_drag_index": 2.0897,
+      "kent_turf_traction_mult": 1.0,
+      "lean_winner": "TB",
+      "fair_home_margin": 3.96,
+      "fair_total_proj": 44.1,
+      "conviction_xx_100": 61
+    },
+    {
+      "game_id": "2026_12_CHI_DET",
+      "matchup": "CHI @ DET",
+      "roof": "dome",
+      "home_rest_days": 4.0,
+      "away_rest_days": 4.0,
+      "short_week_flag": true,
+      "bimodal_shortweek_fatigue_diff": 0.0,
+      "asymmetric_circadian_adv": 0.0,
+      "universe_aero_drag_index": 0.0,
+      "kent_turf_traction_mult": 1.16,
+      "lean_winner": "DET",
+      "fair_home_margin": 1.35,
+      "fair_total_proj": 45.7,
+      "conviction_xx_100": 53
+    },
+    {
+      "game_id": "2026_12_DEN_PIT",
+      "matchup": "DEN @ PIT",
+      "roof": "outdoors",
+      "home_rest_days": 5.0,
+      "away_rest_days": 5.0,
+      "short_week_flag": true,
+      "bimodal_shortweek_fatigue_diff": 0.0,
+      "asymmetric_circadian_adv": 0.995,
+      "universe_aero_drag_index": 2.0897,
+      "kent_turf_traction_mult": 1.0,
+      "lean_winner": "DEN",
+      "fair_home_margin": -0.12,
+      "fair_total_proj": 44.2,
+      "conviction_xx_100": 50
+    },
+    {
+      "game_id": "2026_12_GB_LA",
+      "matchup": "GB @ LA",
+      "roof": "dome",
+      "home_rest_days": 10.0,
+      "away_rest_days": 10.0,
+      "short_week_flag": false,
+      "bimodal_shortweek_fatigue_diff": 0.0,
+      "asymmetric_circadian_adv": 0.5,
+      "universe_aero_drag_index": 0.0,
+      "kent_turf_traction_mult": 1.28,
+      "lean_winner": "LAR",
+      "fair_home_margin": 4.74,
+      "fair_total_proj": 45.5,
+      "conviction_xx_100": 63
+    },
+    {
+      "game_id": "2026_12_KC_BUF",
+      "matchup": "KC @ BUF",
+      "roof": "outdoors",
+      "home_rest_days": 4.0,
+      "away_rest_days": 4.0,
+      "short_week_flag": true,
+      "bimodal_shortweek_fatigue_diff": 0.0,
+      "asymmetric_circadian_adv": 0.0,
+      "universe_aero_drag_index": 2.0897,
+      "kent_turf_traction_mult": 1.16,
+      "lean_winner": "BUF",
+      "fair_home_margin": 2.6,
+      "fair_total_proj": 44.7,
+      "conviction_xx_100": 57
+    },
+    {
+      "game_id": "2026_12_LV_CLE",
+      "matchup": "LV @ CLE",
+      "roof": "outdoors",
+      "home_rest_days": 14.0,
+      "away_rest_days": 7.0,
+      "short_week_flag": false,
+      "bimodal_shortweek_fatigue_diff": 0.0641,
+      "asymmetric_circadian_adv": 1.995,
+      "universe_aero_drag_index": 2.0897,
+      "kent_turf_traction_mult": 1.0,
+      "lean_winner": "CLE",
+      "fair_home_margin": 3.82,
+      "fair_total_proj": 44.4,
+      "conviction_xx_100": 60
+    },
+    {
+      "game_id": "2026_12_NE_LAC",
+      "matchup": "NE @ LAC",
+      "roof": "dome",
+      "home_rest_days": 7.0,
+      "away_rest_days": 14.0,
+      "short_week_flag": false,
+      "bimodal_shortweek_fatigue_diff": -0.0641,
+      "asymmetric_circadian_adv": 1.5,
+      "universe_aero_drag_index": 0.0,
+      "kent_turf_traction_mult": 1.28,
+      "lean_winner": "NE",
+      "fair_home_margin": -2.62,
+      "fair_total_proj": 45.5,
+      "conviction_xx_100": 58
+    },
+    {
+      "game_id": "2026_12_NO_CIN",
+      "matchup": "NO @ CIN",
+      "roof": "outdoors",
+      "home_rest_days": 6.0,
+      "away_rest_days": 7.0,
+      "short_week_flag": false,
+      "bimodal_shortweek_fatigue_diff": -0.0288,
+      "asymmetric_circadian_adv": 0.0,
+      "universe_aero_drag_index": 2.0897,
+      "kent_turf_traction_mult": 1.16,
+      "lean_winner": "CIN",
+      "fair_home_margin": 6.67,
+      "fair_total_proj": 44.9,
+      "conviction_xx_100": 68
+    },
+    {
+      "game_id": "2026_12_NYG_IND",
+      "matchup": "NYG @ IND",
+      "roof": "closed",
+      "home_rest_days": 10.0,
+      "away_rest_days": 7.0,
+      "short_week_flag": false,
+      "bimodal_shortweek_fatigue_diff": 0.0448,
+      "asymmetric_circadian_adv": 0.0,
+      "universe_aero_drag_index": 0.0,
+      "kent_turf_traction_mult": 1.16,
+      "lean_winner": "NYG",
+      "fair_home_margin": -2.28,
+      "fair_total_proj": 44.5,
+      "conviction_xx_100": 57
+    },
+    {
+      "game_id": "2026_12_NYJ_MIA",
+      "matchup": "NYJ @ MIA",
+      "roof": "outdoors",
+      "home_rest_days": 7.0,
+      "away_rest_days": 7.0,
+      "short_week_flag": false,
+      "bimodal_shortweek_fatigue_diff": 0.0,
+      "asymmetric_circadian_adv": 0.0,
+      "universe_aero_drag_index": 2.0897,
+      "kent_turf_traction_mult": 1.0,
+      "lean_winner": "MIA",
+      "fair_home_margin": 2.38,
+      "fair_total_proj": 44.2,
+      "conviction_xx_100": 57
+    },
+    {
+      "game_id": "2026_12_PHI_DAL",
+      "matchup": "PHI @ DAL",
+      "roof": "closed",
+      "home_rest_days": 4.0,
+      "away_rest_days": 4.0,
+      "short_week_flag": true,
+      "bimodal_shortweek_fatigue_diff": 0.0,
+      "asymmetric_circadian_adv": 0.0,
+      "universe_aero_drag_index": 0.0,
+      "kent_turf_traction_mult": 1.28,
+      "lean_winner": "DAL",
+      "fair_home_margin": 4.18,
+      "fair_total_proj": 44.8,
+      "conviction_xx_100": 61
+    },
+    {
+      "game_id": "2026_12_SEA_SF",
+      "matchup": "SEA @ SF",
+      "roof": "outdoors",
+      "home_rest_days": 7.0,
+      "away_rest_days": 14.0,
+      "short_week_flag": false,
+      "bimodal_shortweek_fatigue_diff": -0.0641,
+      "asymmetric_circadian_adv": 0.0,
+      "universe_aero_drag_index": 2.0897,
+      "kent_turf_traction_mult": 1.0,
+      "lean_winner": "SF",
+      "fair_home_margin": 1.33,
+      "fair_total_proj": 44.6,
+      "conviction_xx_100": 53
+    },
+    {
+      "game_id": "2026_12_TEN_JAX",
+      "matchup": "TEN @ JAX",
+      "roof": "outdoors",
+      "home_rest_days": 7.0,
+      "away_rest_days": 7.0,
+      "short_week_flag": false,
+      "bimodal_shortweek_fatigue_diff": 0.0,
+      "asymmetric_circadian_adv": 0.0,
+      "universe_aero_drag_index": 2.0897,
+      "kent_turf_traction_mult": 1.0,
+      "lean_winner": "JAX",
+      "fair_home_margin": 11.24,
+      "fair_total_proj": 44.3,
+      "conviction_xx_100": 78
+    },
+    {
+      "game_id": "2026_12_WAS_ARI",
+      "matchup": "WAS @ ARI",
+      "roof": "closed",
+      "home_rest_days": 7.0,
+      "away_rest_days": 6.0,
+      "short_week_flag": false,
+      "bimodal_shortweek_fatigue_diff": 0.0288,
+      "asymmetric_circadian_adv": 0.5,
+      "universe_aero_drag_index": 0.0,
+      "kent_turf_traction_mult": 1.0,
+      "lean_winner": "WAS",
+      "fair_home_margin": -2.51,
+      "fair_total_proj": 44.5,
+      "conviction_xx_100": 57
+    }
+  ]
+}

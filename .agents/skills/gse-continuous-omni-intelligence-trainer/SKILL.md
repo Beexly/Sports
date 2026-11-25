@@ -1,11 +1,11 @@
 ---
 name: gse-continuous-omni-intelligence-trainer
-description: Execute the GSE Sovereign V21-V49 continuous multi-generation intelligence ingestion (Motif 14,438-corpus + MeMo arXiv:2605.15156 + 20 nflverse tables + 67 NFL sources + 131 bayesRatings multi-sport resources + 260 universal 7-league sports metrics + 36 nfl-farm cycles + 21 clean-room contextual equations + 60 alphaXiv/OpenAlex arXiv/DOI papers + 40 Google/Agent/Quant/Mobile repos + 13 Reference Math/Tracking/Conformal/QRF/CV repos), real R nfl4th 500-play golden parity, Hansen MCS / Giacomini-White CPA / White Reality Check / Czado Discrete PIT, Omega v4.0 Switching-LDS + FTN Ridge Deconv + Harvey N-ACI, Line-Free K01/K07 FWL + Marchenko-Pastur + Lowdin + PID, Closed-Loop 16x12 Revenge RGI, Rams Dime/Blitz-Counter/SumerSports + GB@LA Tale-of-the-Tape, OCR/Cedar/SymPy/ModelOpt governance, and zero-peek 17-Pillar Credal Polytope promotion loop (354 kernels BK-01..BK-354, 62 MCP tools, 80 Mem0 rules, 10,208 equations). Use when adding new datasets or equations, querying https://api.alphaxiv.org/mcp/v1, auditing bitemporal leaks, retraining multi-sport/game/prop/DFS models, or generating zero-bookmaker weekly NFL dossiers.
+description: Execute the GSE Sovereign V21-V55 continuous multi-generation intelligence ingestion (Complete 9-Year NFL Big Data Bowl 2019-2027 502-repo GitHub/Kaggle synthesis + 12 multi-platform 2024-2026 scholarly works + Wave AH W11/W12 live harvest + 60-Day Master Sweep 14,437 unique corpus records + 553 deduplicated GitHub repos + 6,991 Foundry Tier-B primitives + 85+33 deduplicated alphaXiv/arXiv papers + 20 nflverse tables + 67 NFL sources + 131 bayesRatings resources + 260 universal 7-league metrics + 36 nfl-farm cycles), real R nfl4th 500-play golden parity, BDB20 Zoo 199-bin CRPS, BDB23/25 STRAIN + Who-Blocks-Whom + Dome Silent-Count Cadence, BDB26 23rd-Node Entmax15 + D_2 + Ghostbusters/redEPA, BDB27 10Hz Cut Force + BRK+ + KTD, 1,350-trial randomized algebraic & adversarial stress harness, and zero-peek 20-Pillar Credal Polytope promotion loop (444 kernels BK-01..BK-444, 78 MCP tools, 98 Mem0 rules, 10,330 equations). Use when adding new datasets or equations, querying https://api.alphaxiv.org/mcp/v1, auditing bitemporal leaks, retraining multi-sport/game/prop/DFS models, or generating zero-bookmaker weekly NFL dossiers.
 ---
 
-# GSE Continuous Omni-Intelligence Trainer (`V21 -> V49`)
+# GSE Continuous Omni-Intelligence Trainer (`V21 -> V55`)
 
-Distilled operational workflow for continuous multi-generation NFL & 7-league (`NFL, NBA, MLB, NHL, CFB, CBB, SOCCER`) game, player prop, kicker, streaming DST, Same-Game Parlay, and DraftKings 200-pt DFS retraining under strict zero-bookmaker Track-1 isolation (`0.0%` market contamination, `0.216715` champion OOS Brier & `0.216662` Pillar-17 shadow rest Brier across `2,913` games, `81.02%` `QRF-CQR` coverage across `11` seasons & `32` franchises, `91.03%` Top-5% Credal win accuracy), Track-2 `Goto-Conversion` closing-line benchmark (`0.210454` Brier, `MCS 90%` superior set `p = 0.9775`), `chmod 0600` air-gapped `https://api.alphaxiv.org/mcp/v1` (`2025-11-25`) quota/IP governance, and `13/13` institutional anti-pattern guards (`AP-01..AP-13`).
+Distilled operational workflow for continuous multi-generation NFL & 7-league (`NFL, NBA, MLB, NHL, CFB, CBB, SOCCER`) game, player prop, kicker, streaming DST, Same-Game Parlay, and DraftKings 200-pt DFS retraining under strict zero-bookmaker Track-1 isolation (`0.0%` market contamination, `0.216715` champion OOS Brier with `0.001239` Murphy Reliability, `0.216385` Pillar-18 Asymmetric Circadian, `0.216468` Pillar-19 Dynamic-BT & `0.216616` Pillar-20 BDB-QB-Ordinal-Cadence shadow Briers across `2,913` games, `81.02%` `QRF-CQR` & `80.75%` `Barber` non-exchangeable coverage, `91.03%` Top-5% Credal win accuracy, `1,350/1,350` randomized stress trials), Track-2 `Goto-Conversion` closing-line benchmark (`0.210454` Brier, `MCS 90%` superior set `p = 0.9775`), `chmod 0600` air-gapped `https://api.alphaxiv.org/mcp/v1` (`2025-11-25`) quota/IP governance, and `13/13` institutional anti-pattern guards (`AP-01..AP-13`).
 
 ## Headless alphaXiv Streamable HTTP MCP v1 Registration (Zero Secrets in Repo)
 
@@ -20,13 +20,13 @@ claude mcp add --transport http alphaxiv https://api.alphaxiv.org/mcp/v1 --heade
 Run bundled actions via `scripts/omni_trainer_cli.py` using `python3` and write structured JSON outputs directly to a file (`--output`) to preserve context budget:
 
 ```bash
-# 1. Verify Sovereign V49 readiness, 354 kernels, 62 MCP tools, 80 Mem0 rules, 10,208 equations & Neon sleep-window safety
+# 1. Verify Sovereign V55 readiness, 444 kernels, 78 MCP tools, 98 Mem0 rules, 10,330 equations & Neon sleep-window safety
 python3 .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
-  --action status --output /tmp/gse_v49_status.json
+  --action status --output /tmp/gse_v55_status.json
 
-# 2. Query V49 17-Pillar Motif 14,438 + MeMo + Rams Dime + GB@LA Tale-of-the-Tape Master Scoreboard
+# 2. Query V55 20-Pillar 9-Year BDB (2019-2027) + 502-Repo + 1,350-Trial Stress Master Scoreboard
 python3 .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
-  --action v49-master-scoreboard --output /tmp/gse_v49_scoreboard.json
+  --action v55-master-scoreboard --output /tmp/gse_v55_scoreboard.json
 
 # 3. Run Phase 53 60-table bitemporal leak audit & Sheaf Cohomology consistency check
 python3 .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \

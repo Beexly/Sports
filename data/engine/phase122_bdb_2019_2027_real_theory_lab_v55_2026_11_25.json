@@ -1,0 +1,157 @@
+{
+  "schema": "PHASE122_BDB_2019_2027_REAL_THEORY_LAB_V55",
+  "generated_utc": "2026-11-25T09:30:53Z",
+  "bk433_zoo_199bin_crps": {
+    "kernel_id": "BK-433",
+    "permutation_invariance_max_abs_err": 7.105427357601002e-15,
+    "exact_s11_x_s10_invariant": true,
+    "real_2026_rushing_199bin_crps": {
+      "train_plays_w1_w5": 4219,
+      "oos_plays_w6_w10": 3841,
+      "crps_199bin_skewed_pmf": 0.012962,
+      "crps_gaussian_baseline": 0.013775,
+      "crps_improvement_pct": 5.901,
+      "beats_gaussian_oos": true
+    },
+    "real_2026_receiving_199bin_crps": {
+      "train_plays_w1_w5": 3365,
+      "oos_plays_w6_w10": 2954,
+      "crps_199bin_skewed_pmf": 0.025689,
+      "crps_gaussian_baseline": 0.026803,
+      "crps_improvement_pct": 4.155,
+      "beats_gaussian_oos": true
+    },
+    "status": "VERIFIED"
+  },
+  "bk434_strain_blocking_and_cadence": {
+    "kernel_id": "BK-434",
+    "who_blocks_whom_overload_proof": {
+      "expected_unblocked_strain_4rush": 0.42772,
+      "expected_unblocked_strain_6blitz": 1.65242,
+      "overload_blitz_increases_unblocked_strain": true,
+      "blocker_row_sums_le_one": true
+    },
+    "real_75738_play_dome_silent_count_cadence_asymmetry": {
+      "total_plays_2024_plus_2026": 75738,
+      "dome_road_off_presnap_pen_pct": 2.0882,
+      "dome_home_off_presnap_pen_pct": 1.7113,
+      "dome_road_relative_spike_pct": 22.03,
+      "welch_t_stat": 2.0915,
+      "two_sided_p_value": 0.036495,
+      "did_net_cadence_wedge_per_100_plays": -0.4671
+    },
+    "real_bdb2025_snap_timing_unblocked_pressure_proof": {
+      "dropbacks_analyzed": 9736,
+      "unblocked_pressure_pct_playclock_le_3s": 9.389,
+      "unblocked_pressure_pct_playclock_gt_3s": 6.961,
+      "welch_t_stat": 2.6314,
+      "two_sided_p_value": 0.008603,
+      "epa_when_unblocked_pressure": -0.5706,
+      "epa_when_blocked": 0.0309,
+      "unblocked_pressure_epa_cost": -0.6015
+    },
+    "status": "VERIFIED"
+  },
+  "bk435_ball_node_entmax_d2": {
+    "kernel_id": "BK-435",
+    "frontside_cb_ball_node_attention": 0.692049,
+    "backside_man_cb_ball_node_attention": 0.0,
+    "backside_man_cb_exact_zero_ball_noise": true,
+    "d2_fourfold_equivariance_max_err": 7.105427357601002e-15,
+    "exact_d2_equivariant": true,
+    "real_bdb2026_sumersupplement_173150_rows": {
+      "total_defender_rows": 173150,
+      "man_target_rate": 0.201483,
+      "half_safety_target_rate": 0.032623,
+      "post_safety_target_rate": 0.003611,
+      "man_to_post_target_ratio": 55.79
+    },
+    "agarwal_2026_geometry_over_tda_guard": {
+      "n_defenders": 7,
+      "convex_hull_area_sq_yds": 279.475,
+      "mean_nearest_defender_yds": 9.6449,
+      "mean_centroid_spread_yds": 12.2315,
+      "prefer_continuous_geometry_over_tda": true
+    },
+    "status": "VERIFIED"
+  },
+  "bk436_ghostbusters_and_redepe": {
+    "kernel_id": "BK-436",
+    "ghost_expected_epa_on_target": 0.93598,
+    "actual_expected_epa_on_target": 0.3634,
+    "ghostbusters_epa_saved_on_target": 0.57258,
+    "ghost_closing_percentile": 0.9336,
+    "redepe_deterrence_epa_saved_per_snap": 0.0192,
+    "total_coverage_epa_saved_per_snap": 0.0736,
+    "status": "VERIFIED"
+  },
+  "bk437_step_turn_and_tackle_mto": {
+    "kernel_id": "BK-437",
+    "step_turn_and_mto_demo": {
+      "kernel_id": "BK-437",
+      "observed_downfield_yards": 10.6686,
+      "counterfactual_expected_yards": 4.5241,
+      "step_and_turn_yards_over_expected": 6.1444,
+      "tackle_opportunity_detected": true,
+      "missed_tackle_opportunity_mto": true,
+      "converted_tackle_opportunity": false,
+      "momentum_interference_newton_sec": 499.377,
+      "fractional_tackle_velocity_share": 0.7568,
+      "status": "VERIFIED"
+    },
+    "real_pfr_2018_2026_rushing_tackle_audit": {
+      "qualified_rusher_games": 6407,
+      "spearman_yac_per_att_vs_broken_tackle_rate": 0.3561,
+      "p_value": 7.622531954155678e-191
+    },
+    "status": "VERIFIED"
+  },
+  "bk438_punt_aiming_and_kicker_icing": {
+    "kernel_id": "BK-438",
+    "real_2026_punt_aiming_audit": {
+      "total_2026_punts": 1153,
+      "mean_punting_epa_inside_20": 0.1774,
+      "mean_punting_epa_coffin_corner_oob_in20": 0.2132,
+      "mean_punting_epa_touchback": -0.3709,
+      "inside20_strictly_beats_touchback": true
+    },
+    "real_1793_fg_clutch_kicker_icing_audit": {
+      "total_fgs_2024_plus_2026": 1793,
+      "clutch_fgs": 304,
+      "iced_clutch_fgs": 69,
+      "iced_mean_distance_yds": 37.9,
+      "uniced_mean_distance_yds": 42.91,
+      "simpsons_distance_confounding_yds": 5.01,
+      "distance_adjusted_fgoe_diff": -0.0662,
+      "welch_t_stat": -1.314,
+      "two_sided_p_value": 0.1917,
+      "eb_shrunk_icing_delta": -0.01433,
+      "verdict": "SHRUNK_DISTANCE_CONFOUNDED_FINITE_SAMPLE"
+    },
+    "status": "VERIFIED"
+  },
+  "bk439_bdb2027_combine_translation": {
+    "kernel_id": "BK-439",
+    "kinematic_primitives_demo": {
+      "cut_force_g": 0.7101,
+      "spearman_disattenuated_r": 0.4514,
+      "db_braking_overshoot_yds": 0.1646,
+      "ktd_score": 0.777,
+      "shadowline_db_eb_weight": 0.2771
+    },
+    "real_2025_2026_nfl_wr_combine_vs_ngs_proof": {
+      "matched_qualified_wrs": 99,
+      "forty_n": 81,
+      "forty_vs_air_yards_spearman_r": -0.2815,
+      "forty_vs_air_yards_p": 0.0109,
+      "forty_vs_separation_spearman_r": -0.2081,
+      "forty_vs_separation_p": 0.0623,
+      "cone_vs_separation_spearman_r": 0.0536,
+      "cone_vs_separation_p": 0.7526,
+      "shuttle_vs_cushion_spearman_r": -0.4101,
+      "shuttle_vs_cushion_p": 0.007,
+      "stopwatch_fails_separation_proving_10hz_need": true
+    },
+    "status": "VERIFIED"
+  }
+}

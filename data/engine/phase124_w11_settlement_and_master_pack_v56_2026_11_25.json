@@ -1,0 +1,61 @@
+{
+  "schema": "PHASE124_W11_SETTLEMENT_AND_MASTER_PACK_V56",
+  "generated_utc": "2026-11-25T10:02:27Z",
+  "bk445_w11_nonmarket_games": {
+    "kernel_id": "BK-445",
+    "parquet_path": "data/nflverse/games_2026_w11_settled_nonmarket.parquet",
+    "total_2026_schedule_rows": 272,
+    "settled_2026_games_w1_w11": 163,
+    "settled_week11_games": 13,
+    "max_settled_week": 11,
+    "mnf_cin_was_verified": true,
+    "market_columns_present": 0
+  },
+  "bk446_w11_master_pack_32team": {
+    "kernel_id": "BK-446",
+    "source_artifact": "data/engine/w11_postgame_master_pack_summary_2026_11_25.json",
+    "canonical_teams_count": 32,
+    "all_32_nfl_teams_resolved": true,
+    "filtered_non_team_rows": [
+      "2TM"
+    ],
+    "tables_wired": [
+      "drives",
+      "kicking",
+      "ol_penalties",
+      "redzone",
+      "returns"
+    ]
+  },
+  "bk447_448_w1_w11_autopsy_closure": {
+    "kernel_ids": [
+      "BK-447",
+      "BK-448"
+    ],
+    "total_rows_consolidated": 614,
+    "pending_rows_awaiting_final": 0,
+    "all_mnf_cin_was_rows_settled": true,
+    "max_slate_avg_model_prob": 0.6647,
+    "min_slate_calibration_gap": -0.3314,
+    "probability_scale_bug_eliminated": true,
+    "official_staked_overall": {
+      "wins": 193,
+      "losses": 184,
+      "pushes": 4,
+      "graded": 377,
+      "win_pct": 51.19,
+      "units_staked": 240.5,
+      "net_units": -3.46,
+      "roi_pct": -1.44
+    },
+    "murphy_brier_decomposition": {
+      "n": 299,
+      "base_rate": 0.5184,
+      "brier": 0.26368,
+      "reliability": 0.01862,
+      "resolution": 0.00605,
+      "uncertainty": 0.24966,
+      "bss_vs_50": -0.05473
+    }
+  }
+}

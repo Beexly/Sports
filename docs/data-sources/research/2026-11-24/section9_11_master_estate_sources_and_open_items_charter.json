@@ -1,0 +1,172 @@
+{
+  "schema": "gse.data_sources.section9_11_master_estate_charter.v51",
+  "generated_utc": "2026-11-25T06:27:26Z",
+  "governance_contract": "AGENTS.md Sections 1-4 + INGEST-AND-LEARN + Zero Fake Secrets",
+  "wave_y_untruncated_icir_and_ars_mpo_summary": {
+    "n_settled_total": 2801,
+    "n_train_2016_2023": 2077,
+    "n_oos_2024_2026": 703,
+    "spread_top_5_factors": [
+      {
+        "factor": "f7_short_week_diff",
+        "periods": 2,
+        "mean_ic": -0.02193207244877044,
+        "icir": -2.054128945418775,
+        "mean_rank_ic": -0.015838614402876077,
+        "rank_icir": -1.395138916163994,
+        "abs_icir": 2.054128945418775,
+        "positive_ic_rate": 0.0
+      },
+      {
+        "factor": "f8_avg_box_diff",
+        "periods": 5,
+        "mean_ic": -0.091401701088888,
+        "icir": -1.529949400137189,
+        "mean_rank_ic": -0.0799826983918795,
+        "rank_icir": -1.402311509877905,
+        "abs_icir": 1.529949400137189,
+        "positive_ic_rate": 0.0
+      },
+      {
+        "factor": "f8_play_action_diff",
+        "periods": 5,
+        "mean_ic": 0.0327486727118198,
+        "icir": 1.0840765047838372,
+        "mean_rank_ic": 0.0412483010034508,
+        "rank_icir": 1.8646118977246935,
+        "abs_icir": 1.0840765047838372,
+        "positive_ic_rate": 0.8
+      },
+      {
+        "factor": "f7_fourth_down_aggr_diff",
+        "periods": 11,
+        "mean_ic": 0.046940643530416985,
+        "icir": 0.9833503389774509,
+        "mean_rank_ic": 0.045364270494922636,
+        "rank_icir": 1.1128372314955413,
+        "abs_icir": 0.9833503389774509,
+        "positive_ic_rate": 0.7272727272727273
+      },
+      {
+        "factor": "f8_separation_control_diff",
+        "periods": 11,
+        "mean_ic": 0.05174208560919396,
+        "icir": 0.7539016582117676,
+        "mean_rank_ic": 0.05414319570948251,
+        "rank_icir": 0.8031215350374575,
+        "abs_icir": 0.7539016582117676,
+        "positive_ic_rate": 0.7272727272727273
+      }
+    ],
+    "total_top_5_factors": [
+      {
+        "factor": "f7_prev_ot_fatigue_diff",
+        "periods": 11,
+        "mean_ic": -0.03948867746162588,
+        "icir": -1.4425099004465802,
+        "mean_rank_ic": -0.04231057970988414,
+        "rank_icir": -1.2179844106336237,
+        "abs_icir": 1.4425099004465802,
+        "positive_ic_rate": 0.0
+      },
+      {
+        "factor": "f3_qb_switch_diff",
+        "periods": 11,
+        "mean_ic": 0.0700487238932298,
+        "icir": 1.1642410990148149,
+        "mean_rank_ic": 0.06640499885285658,
+        "rank_icir": 1.24846707589429,
+        "abs_icir": 1.1642410990148149,
+        "positive_ic_rate": 0.8181818181818182
+      },
+      {
+        "factor": "f7_fourth_down_wpa_diff",
+        "periods": 11,
+        "mean_ic": 0.060229894197500015,
+        "icir": 1.1551773607990206,
+        "mean_rank_ic": 0.06618395777618423,
+        "rank_icir": 1.38174486262647,
+        "abs_icir": 1.1551773607990206,
+        "positive_ic_rate": 0.8181818181818182
+      },
+      {
+        "factor": "f6_cold_dome_shock_diff",
+        "periods": 11,
+        "mean_ic": -0.034353919563769535,
+        "icir": -1.0252733611349594,
+        "mean_rank_ic": -0.029047677767701997,
+        "rank_icir": -0.6710737480060562,
+        "abs_icir": 1.0252733611349594,
+        "positive_ic_rate": 0.2727272727272727
+      },
+      {
+        "factor": "f7_stadium_over_te",
+        "periods": 11,
+        "mean_ic": 0.04665274566160973,
+        "icir": 0.9935085080990708,
+        "mean_rank_ic": 0.04374654164314579,
+        "rank_icir": 1.0926290147833502,
+        "abs_icir": 0.9935085080990708,
+        "positive_ic_rate": 0.8181818181818182
+      }
+    ],
+    "ars_selected_train_factors": [
+      "f8_motion_rate_diff",
+      "f8_play_action_diff",
+      "f3_qb_switch_diff",
+      "f7_prev_ot_fatigue_diff"
+    ],
+    "oos_2024_2026_baseline_brier": 0.25172,
+    "oos_2024_2026_ars_brier": 0.251326,
+    "oos_2024_2026_ars_hit_rate": 0.519203,
+    "mpo_eta_star": 0.592305,
+    "mpo_policy_probs": [
+      0.315552,
+      0.145574,
+      0.377865,
+      0.161009
+    ],
+    "lancedb_doc_count": 20685
+  },
+  "section11_open_items_resolution_matrix": {
+    "wave_y_truncated_log_item": "CLOSED_FULL_JSON_EXTRACTED_AND_VERIFIED",
+    "middleware_public_crawler_routes": "VERIFIED_ALREADY_OPEN_ZERO_MIDDLEWARE_INVOCATIONS",
+    "firecrawl_v1_live_endpoints": "VERIFIED_ZERO_LIVE_V1_ENDPOINTS_IN_RUNTIME",
+    "pbp_2026_w1_w11_and_sacred_artifacts": "HONORED_SACRED_UNSTAGED_PER_AGENTS_MD",
+    "drive_file_stream_flakiness": "STANDING_RCLONE_PARALLEL_FALLBACK_DOCUMENTED",
+    "operator_credential_gated_items_no_invented_secrets": [
+      "X social dispatch: requires founder X Developer Portal Read+Write toggle + token regeneration",
+      "Telegram broadcast: requires valid TELEGRAM_CHAT_ID in production env",
+      "Whop community CLI feed: requires WHOP_API_KEY in production env",
+      "Mem0 hosted extraction: attach BYOK key in Mem0 dashboard settings if using hosted cloud"
+    ]
+  },
+  "opencodereview_rule_ids": [
+    "gse-truth-file-zero-bookmaker",
+    "gse-dag-non-commutativity-order",
+    "gsi-clean-room-and-fda-guard",
+    "wolfprime-brand-and-neon-sleep-firewall"
+  ],
+  "opencodereview_parity_verified": true,
+  "middleware_crawler_audit": {
+    "middleware_path": "apps/web/middleware.ts",
+    "configured_matchers": [
+      "/dashboard/:path*",
+      "/admin/:path*",
+      "/cockpit/:path*",
+      "/waitlist/:path*"
+    ],
+    "public_crawler_routes_checked": [
+      "/board",
+      "/picks",
+      "/pricing",
+      "/record",
+      "/ev",
+      "/embed",
+      "/packages"
+    ],
+    "blocked_public_crawler_routes": [],
+    "all_crawler_routes_open": true
+  },
+  "firecrawl_v1_runtime_hits": []
+}

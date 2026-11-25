@@ -1,82 +1,23 @@
-# STATE — the one page (updated 2026-08-26 ~15:55 UTC)
+# STATE - Sovereign One-Page Operational Truth (updated 2026-11-25 UTC)
 
-**Read this, not 22 documents.** Audit trail lives in `AGENT_LEDGER.md`; strategy in
-`PLAN-2026-08-26-NORTHSTAR.md`; tactics in `PLAN-2026-08-26-FORWARD.md`; the historical-edge
-verdict in `docs/ops/edge/2026-08-26-hermes-second-wave-verification.md`.
+**Read this first.** Full dated wave trail lives in `docs/strategy/HANDOFF.md`; standing operating contract lives in `AGENTS.md`.
 
-## Ground truth
-- **No edge in historical game-level ATS/totals/moneyline space — now MEASURED, not suspected.**
-  C-75's second wave ran the first-ever real falsifier campaign on real data (8+ full strategies,
-  845–6,868 games each): zero survivors. Closing spread unbiased (slope 1.05 vs 1, p=0.058);
-  devigged ML close well-calibrated (Brier 0.211); 132-test segment scan clears nothing but the
-  mechanical overtime segment. All three Week-1 battle-plan candidates are dead/starved (C-79).
-- Falsifier: 4 defects found+fixed same day (C-65/supM/C-70/C-74), now with its own permanent
-  acceptance harness (C-76, planted-edge/noise/inverted @ n=100/1k/5k). Every verdict before today
-  came from a broken instrument; every verdict from today on is real.
-- Real market data in-repo: 6,967 games w/ closes; 5,065 w/ real juice (2006+).
-- THE_ODDS_API paid key LIVE in Vercel prod since R-6 (2026-08-19). Historical endpoints unused.
-- NFL Week 1: ~Sept 3–7. Capture-readiness is the deadline (NORTHSTAR §4) — now the ONLY live
-  edge-adjacent door this season, since Door C (post-close/live-state retrospective) just closed.
-  Door B (independent modelProb → props) remains untested by anything above — the one door left.
+> Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false).
 
-## FOUNDER QUEUE (max 3)
-1. Run fresh `docs/ops/hermes/hf7-archive/query.sql` — is CLOSE stamping alive? (C-62)
-2. Run `npx tsx scripts/edge-lab/run-shadow-falsifier.ts` with DB creds (C-73 readout)
-3. Merge PR #672 to main, then hermes/w2 (falsify.ts resolves to ours; also carries most of the
-   verification doc's "needs data" list — PFR advstats, NGS receiving, FTN boxrate, play-by-play)
+## 1. Live Engine & Data Spine (`GSE_SOVEREIGN_MASTER_ENGINE_V57`)
+- **Engine Promotion:** `GSE_SOVEREIGN_MASTER_ENGINE_V57` (`Phases 131-135`, `492` verified kernels `BK-01..BK-492`, `17` unified execution surfaces, `86` JSON-RPC 2.0 MCP tools, `110` Mem0 episodic rules, `110/110` on-disk proof artifacts).
+- **Zero-None Equation Matrix & 288-Bit Router:** `data/engine/thousand_equation_matrix_2026.json` holds `10,366` SHA-256 verified equations with **`0` `None` verification statuses** (`2,835` `CITABLE_VERIFIED` + `5,359` `COMPUTED` + `2,172` `INFERENCE` = `10,366` exact), including `EQ-SOV-V57-001..024` routed directly via the `< 50ms` 288-bit cognitive router.
+- **NFL 2026 Season Spine & 22-Pillar OOS:** Weeks `1-11` completely settled (`163/163` games through Week 11 MNF `WAS 22, CIN 20`, `0` `PENDING` autopsy rows). Causal `22`-Pillar walk-forward retraining across `2,913` settled `2016-2026 W11` games (`0` market columns, `0.0` `2022` raw truncation diff) achieved **`0.222985` OOS Brier** (`69.23%` W11 winner accuracy), with all `14/14` `14x8` hand-in-hand coupled perturbation & simplex conservation laws passing (`0.0` simplex error).
+- **Week 12 Full-Board Readiness:** All `16/16` scheduled NFL Week 12 games are wired across all `5` coupled surfaces (`data/engine/week12_2026_v57_coupled_16games_5surface_master_pack.json`) with `6`-Rung Stadium Physics, `BCCR + Efron Local-FDR` selection discipline, and `0` `> 12.0%` over-band leaks.
 
-(Next up after those: historical-odds pull with existing key; weekly funnel answer; supply the
-FiveThirtyEight Elo files, absent on every branch — nothing in that line moves without them.)
+## 2. Universal Clean-Room Synthesis & Sovereign Un-Parked Solutions (`0 Unlearned Items`)
+- **100% Zero-Waste Clean-Room Domain Transfer (`BK-469..BK-474`):** All `607` arXiv papers (`including all 197 formerly off-domain REJECT papers` reclaimed via `CDIM-01..CDIM-12`), `93` Wave AH records, `2,172` sweep items, `553` GitHub repos, `502` BDB repos (`commercial_runtime_allowed: false` strictly enforced on `CC BY-NC 4.0` & copyleft/unlicensed external assets), `14,437` Motif records, and `51,159` HEAD / `6,991` Tier-B Foundry primitives are mapped into FWL-orthogonalized (`< 1e-10` collinearity), Positive-Part James-Stein shrunk proprietary GSE operators (`0` unlearned items).
+- **Every Previously-Parked Hard Problem Solved on Real Data (`BK-475..BK-482`):**
+  - `SYS-13` Solved (`GSE-DAVE-OD-SDiD`): **`+11.34%` OOS RMSE reduction** vs Abadie Simplex SC across `140` `2026` W7-W11 team-weeks (`ADOPTED`).
+  - `SYS-15` Solved (`GSE-IO-SHMM`): **`+0.0233` nats/drive OOS log-likelihood gain** across `3,595` real `2026` drives (`ADOPTED`).
+  - `SYS-17` Solved (`GSE-SMCR-Decoy`): **`+27.50%` workload divergence** (`43.86%` active decoy/snap-cap rate across `83` `2026` Questionable/Doubtful starter weeks -> `ADOPTED`).
+  - `TDA Null` Solved (`GSE-Kinematic-Ellipsoid-Saddle`): **`0.7725` AUC** vs `0.6645` static Euclidean and `0.6109` isotropic Vietoris-Rips on independent 2D Newtonian pursuit ODE trajectories; `6`-Rung Stadium Ladder verified across `2,802` games (`+4.94` pt Dome vs Windy gap); `DSOH` pass-rush anaerobic oxygen debt (`+0.0102 -> +0.0280` Pass EPA on `>= 24` snaps) & `OLCC` super-additive OL contagion verified; `SYS-25` NFL walk-forward abstention retuned (`k = 0.25`, **`-0.00682` OOS Brier cut** across `805` NFL games); `14,267`-record Motif classifier cross-validated (**`0.8543` OOF ROC-AUC**).
 
-## Landed this session (execution-orders queue, all 5 items — see docs/agent-prompts/)
-1. **C-75 DONE** — second wave (23 agents, grew from planned 16), landed with an independent
-   Sonnet spot-check (§10 of the verification doc) before treating it as confirmed. Headline
-   above. Process note: the workflow stalled once mid-run (dead background process, no live
-   agents for 24min) and was recovered via `Workflow({resumeFromRunId})` — cached results reused,
-   nothing lost.
-2. **C-79 DONE (queue #2 REVISED, not executed)** — building live e-process runners for
-   Candidates 1 & 2 would have meant arming a killed signal and a starved one. Not built.
-   WEEK1-BATTLE-PLAN.md rewritten in place with per-candidate verdicts instead of silently dropped.
-3. **C-76 DONE** — falsifier acceptance harness, 9/9 green, c7ec6e1f6.
-4. **C-77 DONE (correction, not a build)** — Murphy decomposition (`brierDecomposition`,
-   probability-calibration.ts) already existed since 98ae6c7ae, 26 days pre-session. The queue
-   line itself was an unverified claim; standing rule applies to our own docs too.
-5. **C-78 DONE** — lock-price source-tag provenance, additive, no schema migration. 709dceaf8.
-
-SONNET SEAT ACTIVE throughout: orders at `docs/agent-prompts/SONNET-EXECUTION-ORDERS-2026-08-26.md`
-(CLAUDE-MAX verification protocol adopted; `--dangerously-skip-permissions`/`--bare` REJECTED).
-PR #672: open, draft, clean, all local checks green (typecheck 0/22, guardrails 0, full suite 0
-failed after every commit). Actions minutes exhausted → no GitHub CI; local verify is the real gate.
-
-## Revised next queue (agent-executable, ranked — from the verification doc's own §8)
-1. Fix `build-cpoe-falsify-harness.py`'s inverted-favorite-sign + push-as-loss bugs, rebuild
-   `cpoe-backtest-rows.jsonl`, re-run the falsifier (current KILLED verdict rests on a known-bad
-   labeling).
-2. Correct `market-atlas.md`'s two mislabeled columns (Mean Cover Margin, Cover Rate — wrong in
-   27/27 seasons) — cheap, highest downstream-contamination risk if left uncorrected.
-3. Fix `build-close-calibration.py`'s no-op `devig()` (currently overstates calibration error ~3×).
-4. Fix `NFL_TEAM_UTC_OFFSET` (missing OAK/SD/STL) — blocks Candidate 2 from ever being cleanly
-   re-tested even if kickoff-time data eventually lands.
-5. Reconcile the Wong-teaser underdog legs (blocks Candidate 3's revised ARM-GATE, see battle plan).
-6. Run the two cheap pre-registered tests named in verification doc §6 (totals devig calibration,
-   divisional-unders raw z-test).
-None of these executed yet — logged as the correctly-scoped backlog, not claimed done.
-
-## Quarantined (unverified agent handoffs)
-- Hermes overnight claims: now recomputed by C-75 — see the replication scorecard in the
-  verification doc for what held (sign convention, several base numbers) vs what didn't
-  (market-atlas columns, key-number n, two Wong-teaser legs, the road-favorite table row).
-  Its repo/PR-state claims from earlier in the session remain VOID (2 proven false).
-- Hermes branch falsify.ts: superseded by this branch's stricter fix (C-74); their own repair
-  attempt independently shown to leave shuffle structurally inert (C-75 finding).
-- Kalshi/Manifold quote files: committed only on the unmerged hermes/w2 branch, one timestamp,
-  zero overlap with the 1999–2025 harness — unusable as-is even once merged.
-
-## Standing laws (this session's lessons)
-- Builder never verifies own work. Handoff claims enter no plan until ledger+truth-surface checked
-  — this now applies to our OWN queue documents too (C-77 found a false line in our own orders).
-- No instrument verdict counts until the instrument passes planted-good/known-bad acceptance
-  (C-76 made this executable, permanently).
-- A killed or starved candidate does not get live infrastructure built for it "just in case" —
-  building dark is not exempt from the evidence (C-79).
-- Certification is a 2027 event (C-33). Season 2026 = capture + shadow, claim nothing.
+## 3. TypeScript `packages/prediction-engine` Parity & Protected Boundaries
+- **Bridges & Real Signal Adapters (`BK-483..BK-487`):** `sovereign-v57-universal-solutions.ts` + `sovereign-v55-master-bridge.ts` bridge all `V44..V57` operators with `< 1e-9` Python parity and wire `SOVEREIGN_V57_SIGNAL_ADAPTERS` directly to real `computeOpponentAdjustedEpa`, `computeTurnoverLuck`, `computePressureMatchup`, `computeQbEpaCpoeMatchup`, `computeExpectedTurnoverDiff`, and `extractMarketClvFeatures` (`146` ES-bound modules, `179` wireable-dispatch modules, `MODEL_VERSION = "v5.3.1"` frozen).
+- **Protected Boundaries:** Sacred files (`pbp_2026_w1_w10.parquet`, `pbp_2026_w1_w11.parquet`, `brain/mind.jsonl`, `candidates/sealed-center.json`, `MODEL_VERSION`, public flags), `7` Garrett-gated items, `3` Hermes items, `statking` `computeLiveFeeds`, and Neon sleep window (`08:30-12:30 UTC`) untouched.

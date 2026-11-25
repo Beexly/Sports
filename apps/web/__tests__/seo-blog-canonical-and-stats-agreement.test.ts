@@ -179,7 +179,8 @@ describe("FIX 2 — sitemap.xml carries the /blog surface", () => {
 
 describe("FIX 3 — robots.txt and sitemap.xml AGREE about /stats in both flag states", () => {
   for (const [label, flag] of [
-    ["STATS_PUBLIC unset (stats dark)", undefined],
+    ["STATS_PUBLIC=false (stats dark)", "false"],
+    ["STATS_PUBLIC unset (stats default open)", undefined],
     ["STATS_PUBLIC=true (stats public)", "true"],
   ] as ReadonlyArray<readonly [string, string | undefined]>) {
     it(`submits no sitemap URL that robots.txt blocks — ${label}`, async () => {
@@ -202,7 +203,7 @@ describe("FIX 3 — robots.txt and sitemap.xml AGREE about /stats in both flag s
   }
 
   it("dark state: robots blocks /stats AND the sitemap submits none of it", async () => {
-    setStatsPublic(undefined);
+    setStatsPublic("false");
     const { SITE_URL } = await import("@/lib/seo/site-url");
     const robots = (await import("@/app/robots")).default;
     const sitemap = (await import("@/app/sitemap")).default;
@@ -216,7 +217,7 @@ describe("FIX 3 — robots.txt and sitemap.xml AGREE about /stats in both flag s
   });
 
   it("public state: the sitemap submits the five /stats URLs AND robots stops blocking them", async () => {
-    setStatsPublic("true");
+    setStatsPublic(undefined);
     const { SITE_URL } = await import("@/lib/seo/site-url");
     const robots = (await import("@/app/robots")).default;
     const sitemap = (await import("@/app/sitemap")).default;

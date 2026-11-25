@@ -28,6 +28,8 @@ export default defineConfig({
       "src/expected-metrics/**/*.test.ts",
       "src/promotion/__tests__/**/*.test.ts",
       "src/calibration/**/*.test.ts",
+      "src/signals/**/*.test.ts",
+      "src/edge-lab/**/*.test.ts",
       "test/**/*.spec.ts",
       "test/**/*.test.ts",
     ],

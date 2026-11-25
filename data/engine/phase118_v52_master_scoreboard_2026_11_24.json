@@ -1,0 +1,522 @@
+{
+  "schema_version": "52.0.0",
+  "generated_at_utc": "2026-11-25T07:47:00Z",
+  "engine_version": "GSE_SOVEREIGN_MASTER_ENGINE_V52",
+  "runtime_seconds": 45.211,
+  "sweep_60day_corpus_unique_records": 14437,
+  "sweep_60day_github_distinct_repos": 553,
+  "foundry_tierb_primitives_verified": 6991,
+  "equations_master_rows_cataloged": 940102,
+  "oos_games_n": 2913,
+  "track1_bookmaker_contamination_pct": 0.0,
+  "bitemporal_raw_truncation_2022_max_diff": 0.0,
+  "oos_brier_progression": {
+    "v51_brier": 0.216715,
+    "v52_brier": 0.216715,
+    "v51_shadow_circadian_brier": 0.216385,
+    "v52_shadow_dynamic_bt_brier": 0.216468,
+    "v52_schervish_beta_loss": 0.153857,
+    "v52_shadow_schervish_beta_loss": 0.153631,
+    "hln_2011_mcs_survivors_2913_games": [
+      "GSE_V52_Shadow_DynamicBT",
+      "GSE_V51_Shadow_Circadian",
+      "GSE_V52_Champion"
+    ]
+  },
+  "murphy_brier_decomposition_walk_forward": {
+    "champion_v52": {
+      "brier_exact": 0.216715,
+      "reliability_calibration_loss": 0.001239,
+      "resolution_sharpness_gain": 0.030703,
+      "uncertainty_base": 0.247674,
+      "binned_murphy_reconstructed": 0.21821
+    },
+    "shadow_dynamic_bt_v52": {
+      "brier_exact": 0.216468,
+      "reliability_calibration_loss": 0.001459,
+      "resolution_sharpness_gain": 0.031027,
+      "uncertainty_base": 0.247674,
+      "binned_murphy_reconstructed": 0.218105
+    }
+  },
+  "bind_falsifier_verdicts": [
+    {
+      "bind_name": "dynamic_bt_logit_diff",
+      "verdict": "STARVED",
+      "oos_brier": 0.216726,
+      "mean_brier_gain": -1.1e-05,
+      "eb_lcb_90": -0.001959,
+      "eb_ucb_90": 0.001938,
+      "paired_t_stat": -0.2168,
+      "ville_martingale_e_wealth": 0.9918
+    },
+    {
+      "bind_name": "dynamic_bt_fast_momentum",
+      "verdict": "STARVED",
+      "oos_brier": 0.216762,
+      "mean_brier_gain": -4.7e-05,
+      "eb_lcb_90": -0.001948,
+      "eb_ucb_90": 0.001854,
+      "paired_t_stat": -1.8064,
+      "ville_martingale_e_wealth": 0.9663
+    },
+    {
+      "bind_name": "dynamic_bt_circadian_composite",
+      "verdict": "PARKED",
+      "oos_brier": 0.216468,
+      "mean_brier_gain": 0.000248,
+      "eb_lcb_90": -0.00201,
+      "eb_ucb_90": 0.002506,
+      "paired_t_stat": 1.2878,
+      "ville_martingale_e_wealth": 1.186
+    }
+  ],
+  "credal_19pillar_and_conformal_audit": {
+    "credal_pillars_k": 19,
+    "pillar_names": [
+      "p_v23",
+      "p_parsim",
+      "p_v25",
+      "p_v26",
+      "p_v27",
+      "p_v30",
+      "p_v33",
+      "p_v35",
+      "p_v36",
+      "p_wave_aa",
+      "p_v38",
+      "p_v40",
+      "p_v42",
+      "p_v44",
+      "p_v46",
+      "p_v48",
+      "p_v49_shadow_rest",
+      "p_v51_shadow_universe",
+      "p_v52_shadow_dynamic_bt"
+    ],
+    "containment_rate": 1.0,
+    "mean_credal_width": 0.07096,
+    "top_5pct_credal_win_accuracy_pct": 91.03,
+    "qrf_cqr_80_coverage": 0.8102,
+    "barber_nonexchangeable_80_coverage": 0.8075,
+    "abol_80_coverage": 0.8021,
+    "cox_calibration_intercept": -0.01418,
+    "cox_calibration_slope": 1.0086,
+    "seven_layer_validator_passed": true
+  },
+  "phase116_sweep60day_warehouse": {
+    "phase": "Phase 116",
+    "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V52",
+    "bk393_corpus_reconciliation": {
+      "kernel_id": "BK-393",
+      "window": "2026-09-25..2026-11-24",
+      "manifest_stated_total": 14438,
+      "true_unique_lane_item_pairs": 14437,
+      "unique_by_lane": {
+        "ig-for-you": 3815,
+        "x-for-you": 8059,
+        "x-analytics": 2563
+      },
+      "cross_lane_x_shared_keys": 34,
+      "globally_distinct_item_keys": 14403,
+      "reconciled_duplicate_slug": "@IGN GTA 6 trailer details video",
+      "git_jsonl_files_scanned": 50,
+      "git_jsonl_x_analytics_pending_raw_blobs": 170,
+      "nov24_gridiron_drive_start_supersede": {
+        "superseded_date": "2026-11-23",
+        "superseded_rows": 24,
+        "superseded_footer": "2025",
+        "verified_replacement_date": "2026-11-24",
+        "verified_replacement_rows": 26,
+        "verified_replacement_footer": "2026",
+        "gap_item_closed": 6
+      },
+      "reports_and_tables": {
+        "x_for_you_reports": 72,
+        "x_seen_index_non_empty_lines": 8086,
+        "x_intel_sections": 92,
+        "x_intel_oct28_corrections": 4,
+        "x_intel_staging_sections": 158,
+        "x_intel_csv_tables": 2443,
+        "ig_for_you_reports": 68,
+        "ig_seen_index_urls": 3292
+      },
+      "ledger_sha256": "287318158b082f737276826f849dca74548b4cc4132ac6248e9c5ed7ee599978",
+      "status": "VERIFIED"
+    },
+    "bk394_github_553_firewall": {
+      "kernel_id": "BK-394",
+      "distinct_repos_verified": 553,
+      "source_partition": {
+        "lane_github_469": 469,
+        "supplement_github_74": 74,
+        "supplement_m8_10": 10,
+        "m12_raw_pool_keepers_tracked_separately": 895
+      },
+      "domain_breakdown": {
+        "AGENT_ORCHESTRATION_MEMORY_MCP": 208,
+        "HARD_QUARANTINE_OFFENSIVE_OR_BAN_EVASION": 7,
+        "SPORTS_NFL_SIM_DFS_MARKETS": 68,
+        "DEVELOPER_INFRA_RESEARCH_CATALOG": 219,
+        "HTTP_404_PHANTOM_SLUG": 2,
+        "BEEXLY_SOVEREIGN_OWN_REPO": 21,
+        "COPYLEFT_AGPL_GPL_ISOLATED": 8,
+        "CONFORMAL_CALIBRATION_QUANT_MATH": 15,
+        "NC_OR_PROPRIETARY_CLEANROOM_ONLY": 5
+      },
+      "governance_breakdown": {
+        "UNTESTED - QUEUED FOR EVALUATION": 16,
+        "QUARANTINED_NO_FLEET_USE": 7,
+        "CATALOGED_REFERENCE": 128,
+        "TEST_QUEUED_CLEANROOM": 228,
+        "LEARN_ONLY_CLEANROOM": 95,
+        "WATCH_MONITORED": 36,
+        "ADOPT_OR_CANDIDATE_VERIFIED": 7,
+        "UNRESOLVED_404_EXCLUDED_FROM_RUNTIME": 2,
+        "VERIFIED_PRIVATE_SOVEREIGN": 6,
+        "OWN_REPO_LOCAL_DOSSIER": 15,
+        "ISOLATED_CLEANROOM_MATH_ONLY": 8,
+        "LEARN_ONLY_NO_CODE_IMPORT": 5
+      },
+      "sports_and_quant_repo_count": 83,
+      "hard_quarantined_repos": [
+        "0x4m4/hexstrike-ai",
+        "AbirHasan2005/ShellPhish",
+        "itbrowser-net/undetectable-fingerprint-browser",
+        "kinghacker0/WishFish",
+        "r00t-3xp10it/venom",
+        "spyboy-productions/CamXploit",
+        "Unknownx007/Mexstrike"
+      ],
+      "copyleft_isolated_repos": [
+        "AstrBotDevs/AstrBot",
+        "brainstormity/LightPost",
+        "chenglou/handwired",
+        "Fosowl/agenticSeek",
+        "GeoLarryLai/pyGeoMapper",
+        "indexable-inc/blaze",
+        "khoj-ai/khoj",
+        "oxnw/ai-phone"
+      ],
+      "nc_cleanroom_only_repos": [
+        "Imbad0202/academic-research-skills",
+        "onestardao/WFGY",
+        "ProjectPhysX/FluidX3D",
+        "Significant-Gravitas/AutoGPT",
+        "Th0rgal/orb"
+      ],
+      "resolved_404_and_alias_fixes": {
+        "phantom_404_excluded_from_runtime": [
+          "anthropics/mcp-adapter",
+          "yhilpisch/py4f"
+        ],
+        "rune_alias_resolved_to": "anomalyco/rune",
+        "safemcp_ambiguous_candidates_flagged": 5,
+        "untested_queued_for_evaluation_count": 16
+      },
+      "verified_private_beexly_repos": [
+        "Beexly/agent-bus",
+        "Beexly/espn-groupme-bot",
+        "Beexly/galaxy-math-core",
+        "Beexly/gse-gsi",
+        "Beexly/gsi-research",
+        "Beexly/Sports"
+      ],
+      "status": "VERIFIED"
+    },
+    "bk395_books_masters_foundry_ocr603": {
+      "kernel_id": "BK-395",
+      "equations_master_rows": 940102,
+      "situational_master_rows": 102082,
+      "mathir_retrieval_sample_rows_wired": 0,
+      "deep_read_books_completed": 106,
+      "deep_read_total_lines": 1132567,
+      "foundry_tierb_total_artifacts": 222,
+      "foundry_tierb_content_artifacts": 201,
+      "foundry_tierb_refusal_artifacts": 21,
+      "foundry_tierb_total_primitives": 6991,
+      "foundry_head_main_primitive_files_verified": 12558,
+      "supplement_additional_pdfs": 891,
+      "m1_corpus_intelligence_unique_briefs": 3053,
+      "arxiv_tracker_reconciliation": {
+        "deep_dossiers": 1511,
+        "state_750_records": 1251,
+        "second_pass_750_working_records": 1252,
+        "working_minus_state_extra_adapt": 1,
+        "full_tracker_records": 607,
+        "full_tracker_breakdown": {
+          "ADAPT": 342,
+          "ADOPT": 23,
+          "REJECT": 145,
+          "UNVERDICTED": 97
+        }
+      },
+      "ocr_603_quarantine_filter": {
+        "clean_eligible_papers": 494,
+        "mixed_papers_page_gated": 99,
+        "damaged_blocked_ids": [
+          39,
+          126,
+          218,
+          249,
+          251,
+          298,
+          336,
+          364,
+          439,
+          502
+        ],
+        "container_proceedings_excluded_ids": [
+          2,
+          272,
+          310,
+          429,
+          464,
+          537
+        ],
+        "halmos_and_dixon_coles_p10_ocr_display_blocked": true
+      },
+      "status": "VERIFIED"
+    },
+    "bk396_gap72_and_wikitrace_gate": {
+      "kernel_id": "BK-396",
+      "gap_partition_totals": {
+        "total": 72,
+        "authorized_closable": 41,
+        "needs_garrett": 7,
+        "assigned_to_hermes": 3,
+        "closed_by_design_or_loss": 21
+      },
+      "garrett_gated_items": [
+        16,
+        25,
+        26,
+        29,
+        36,
+        51,
+        57
+      ],
+      "hermes_assigned_items": [
+        52,
+        53,
+        56
+      ],
+      "proposed_gap_item": null,
+      "action_decision": "PARTITION_VERIFIED",
+      "wikitrace_sample_grounded": {
+        "grounded": true,
+        "wikitrace_id": "wt-2bf4ec1a34c57bd0",
+        "missing_fields": []
+      },
+      "wikitrace_sample_rejected": {
+        "grounded": false,
+        "wikitrace_id": "UNGROUNDED_QUARANTINED",
+        "missing_fields": [
+          "artifact_or_commit",
+          "empirical_metric"
+        ]
+      },
+      "status": "VERIFIED"
+    }
+  },
+  "phase117_real2026_sweep60day_kernels": {
+    "phase": "Phase 117",
+    "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V52",
+    "bk397_net_kickoff_ep_and_hierarchical_fg": {
+      "kernel_id": "BK-397",
+      "kickoff_drives_2026_n": 1531,
+      "avg_start_own_yardline_2026": 30.49,
+      "ep_opp_kickoff_2026": 1.072,
+      "ep_opp_kickoff_legacy_25yd": 0.92,
+      "v_td_gross": 6.96,
+      "v_td_net_nflfastr_pr618": 5.888,
+      "v_fg_net_nflfastr_pr618": 1.928,
+      "ep_opp_after_missed_55yd_fg": 1.7923,
+      "fg_2026_attempts_n": 627,
+      "fg_hierarchical_make_probs_outdoor": {
+        "30_yd": 0.9638,
+        "45_yd": 0.8513,
+        "55_yd": 0.6726
+      },
+      "fg_monotonic_distance_decay": true,
+      "top_2026_eb_kicker": "K.Fairbairn",
+      "drive_multinomial_p_td": 0.2247,
+      "conserved_team_td_budget_per_game": 2.5033,
+      "dixon_coles_pmf_mass": 1.0,
+      "bivariate_poisson_pmf_mass": 1.0,
+      "status": "VERIFIED"
+    },
+    "bk398_marcel_negbin_icc_vacancy_xpass": {
+      "kernel_id": "BK-398",
+      "league_2026_ypc": 4.1808,
+      "marcel_ypc_prior_k": 110.0,
+      "small_sample_hot_back_ypc_trimmed": 1.5942,
+      "negbin_weekly_carries": {
+        "mean": 6.7055,
+        "variance": 40.7841,
+        "overdispersed_vs_poisson": true,
+        "alpha_dispersion": 1.3194,
+        "p_param": 0.1644
+      },
+      "real2026_icc_sticky_shares_vs_noisy_tds": {
+        "icc_wr_target_share": 0.5171,
+        "icc_rb_carry_share": 0.7205,
+        "icc_wr_td_per_target": 0.0031,
+        "icc_rb_td_per_carry": 0.019,
+        "shares_strictly_stickier_than_td_rates": true
+      },
+      "dirichlet_vacancy_te_inheritance": {
+        "posterior_mean_shares": [
+          0.0,
+          0.421683,
+          0.206807,
+          0.371511
+        ],
+        "prob_leads_group_in_usage": [
+          0.0,
+          0.716,
+          0.001,
+          0.283
+        ],
+        "scratched_exact_zero": true,
+        "simplex_sum_exact_one": true,
+        "shrunk_td_rates_active": [
+          0.0,
+          0.0551,
+          0.0563,
+          0.0555
+        ],
+        "share_vs_td_stickiness_ratio": 25.854
+      },
+      "patton_xpass_wp_conditioning_2026": {
+        "epa_low_xpass_under_40": 0.1181,
+        "epa_obvious_pass_over_75_all": -0.0214,
+        "epa_obvious_pass_over_75_wp_ge_20": -0.0247
+      },
+      "status": "VERIFIED"
+    },
+    "bk399_dynamic_kernel_bradley_terry": {
+      "kernel_id": "BK-399",
+      "causal_games_n": 7548,
+      "max_season_2022_truncation_diff": 0.0,
+      "track1_market_columns_used": 0,
+      "parquet_path": "data/engine/phase117_dynamic_bt_causal_v52.parquet",
+      "status": "VERIFIED"
+    },
+    "bk400_robust_dfs_psd_and_gpp_grammar": {
+      "kernel_id": "BK-400",
+      "psd_min_eig_before": -7.147673,
+      "psd_min_eig_after": 0.0001,
+      "psd_cone_guaranteed": true,
+      "robust_stack_score": 41.9424,
+      "fragile_lineup_score": 36.8852,
+      "robust_stack_beats_fragile": true,
+      "cmain7_calibrated_ownership": [
+        0.06,
+        0.144,
+        0.378,
+        0.588
+      ],
+      "rufusjonz_pool_vs_field_exposure_gaps": [
+        0.08,
+        -0.064,
+        0.042,
+        -0.148
+      ],
+      "gpp_qb_grammar": {
+        "top5_qb_core_budget_cap": 0.65,
+        "fragile_qb_max_cap": 0.05,
+        "value_multiple_band": [
+          3.0,
+          6.0
+        ]
+      },
+      "conditional_late_swap_rb2_own_jump": 0.42,
+      "status": "VERIFIED"
+    },
+    "bk401_covshift_barber_spci_and_sample_cert": {
+      "kernel_id": "BK-401",
+      "oos_eval_games": 800,
+      "barber_nonexchangeable_coverage_80": 0.8075,
+      "tibshirani_covshift_coverage_80": 0.8538,
+      "barber_mean_width_pts": 34.512,
+      "enbpi_mean_width_pts": 33.839,
+      "spci_lag_gate_audit": {
+        "residual_lag1_autocorr": 0.0105,
+        "width_reduction_vs_enbpi_pct": -1.989,
+        "spci_residual_forest_adopted": false,
+        "gate_verdict": "GATED_EFFICIENT_RESIDUALS_KEEP_CONFORMAL_BASE"
+      },
+      "bettingiscool_sample_size_certification": {
+        "at_55pct_minus110": {
+          "breakeven_prob": 0.52381,
+          "edge_prob": 0.02619,
+          "n_min_one_sided_95": 977,
+          "n_two_sided_95": 1387,
+          "n_power_80_one_sided_95": 2231,
+          "certified_at_500_bets": false
+        },
+        "at_54pct_minus110": {
+          "breakeven_prob": 0.52381,
+          "edge_prob": 0.01619,
+          "n_min_one_sided_95": 2564,
+          "n_two_sided_95": 3641,
+          "n_power_80_one_sided_95": 5859,
+          "certified_at_500_bets": false
+        },
+        "clv_carries_primary_weight_below_n_cert": true
+      },
+      "status": "VERIFIED"
+    },
+    "bk402_leap_crowds_dtw_and_4view_sim": {
+      "kernel_id": "BK-402",
+      "leap_likelihood_aggregation": {
+        "prior_prob": 0.52,
+        "posterior_prob_leap": 0.66241,
+        "naive_unshrunk_posterior_prob": 0.77006,
+        "effective_evidence_weight": 0.5263
+      },
+      "deserve_to_win_2026_audit": {
+        "games_audited": 150,
+        "high_dtw_unlucky_results_count": 24,
+        "max_dtw_boxscore_divergence": 0.9305,
+        "max_dtw_divergence_game_id": "2026_02_MIN_CHI"
+      },
+      "four_view_coherent_world_proof": {
+        "worlds_simulated": 512,
+        "exact_player_sum_equals_team_tds": true,
+        "exact_showdown_cpt_1_5x_classic": true,
+        "mean_team_points": 23.838,
+        "mean_rb1_dk_classic": 12.923
+      },
+      "samhoppen_war_epa_bridge_sample": [
+        0.146,
+        1.14,
+        1.85,
+        2.702,
+        3.838
+      ],
+      "status": "VERIFIED"
+    }
+  },
+  "bk405_wikitrace_hand_in_hand_proof": {
+    "kernel_id": "BK-405",
+    "claims_verified": 4,
+    "all_grounded": true,
+    "wikitrace_ids": [
+      "wt-ad394d4f6de24476",
+      "wt-faf890a2fa307b6a",
+      "wt-f845a8bde46fa15e",
+      "wt-beb7b89a4603eba4"
+    ],
+    "status": "VERIFIED"
+  },
+  "five_gate_multivendor_audit": {
+    "gate_1_aws_cedar_kiro": "PASS",
+    "gate_2_google_nvidia_numerics": "PASS",
+    "gate_3_claude_alibaba_dag": "PASS",
+    "gate_4_alphaevolve_falsification": "PASS (19/19 invariants verified incl. BK-355..BK-380)",
+    "gate_5_walkforward_mcs_gatekeeper": "PASS",
+    "dag_stages_verified": 9
+  }
+}

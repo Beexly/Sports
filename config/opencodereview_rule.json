@@ -1,0 +1,43 @@
+{
+  "merge_system_rule": true,
+  "rules": [
+    {
+      "id": "gse-truth-file-zero-bookmaker",
+      "paths": [
+        "intelligence/**",
+        "scripts/**",
+        "apps/web/**"
+      ],
+      "severity": "blocker",
+      "instruction": "Fail any Track-1 model, FWL projection, calibration step, or public UI copy that ingests or anchors to sportsbook spreads, totals, moneylines, or implied probabilities. Enforce integer XX/100 conviction badges (never %) and REAL_MONEY_STAKE_CLEARED=false."
+    },
+    {
+      "id": "gse-dag-non-commutativity-order",
+      "paths": [
+        "intelligence/models/**",
+        "intelligence/features/**"
+      ],
+      "severity": "blocker",
+      "instruction": "Verify strict 9-stage topological execution: (1) ASOF leak removal & Sharp Def_EPA sign flip before Graph-Laplacian/FTN ridge deconvolution, (2) support-masked log_sinkhorn (c_j=0.0 -> exact 0 mass) and zero-sum target simplex conservation before prop projection, (3) internal B_v4 FWL + Marchenko-Pastur + Lowdin whitening before ensemble pooling, (4) RQMC before Minimum-KL integer key-number tilting, and (5) Harvey heteroskedastic N-ACI before ESS_ABSTAIN (n/ESS > 12.42) and predictable F_{t-1} supermartingale."
+    },
+    {
+      "id": "gsi-clean-room-and-fda-guard",
+      "paths": [
+        "gse-gsi/**",
+        "gsi-research/**"
+      ],
+      "severity": "blocker",
+      "instruction": "Enforce ADR-0003 and 21 CFR 866.5830(b)(2): mmp13_excluded = True everywhere (including eval_gsi_tbi_ode.py), return_to_play_clearance_permitted = False, upte_clinical.c <= 264 B DTCM SRAM, immutable score_calibration_first.py, and strict CC BY-NC 4.0 clean-room isolation on Kaggle NFL Big Data Bowl 2027 tracking files."
+    },
+    {
+      "id": "wolfprime-brand-and-neon-sleep-firewall",
+      "paths": [
+        "work/**",
+        "workers/**",
+        "apps/**"
+      ],
+      "severity": "critical",
+      "instruction": "Enforce zero-Sports brand separation on WolfPrimeV7 (Apex Prime & VaultShield) and block any direct Neon Postgres queries during the 02:30-06:30 America/Chicago (08:30-12:30 UTC) sleep window."
+    }
+  ]
+}

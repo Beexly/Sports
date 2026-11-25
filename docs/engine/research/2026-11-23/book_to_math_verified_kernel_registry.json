@@ -1,7 +1,7 @@
 {
   "schema": "gse.book_to_math_verified_kernel_registry.v1",
-  "generated_utc": "2026-11-25T03:04:31Z",
-  "module": "intelligence/kernels/book_synthesized_alpha_kernels.py",
+  "generated_utc": "2026-11-25T12:05:00Z",
+  "module": "GSE_SOVEREIGN_MASTER_ENGINE_V57",
   "kernels": [
     {
       "id": "BK-01",
@@ -3533,7 +3533,974 @@
       "source": "Phase 111 GSE Sovereign Architecture V49",
       "implementation": "intelligence/gse_unified_sovereign_engine.py::GSESovereignMasterEngine",
       "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-355",
+      "name": "Dynamic Switching-LDS QB Filter & Short-Sample Backup Downward Damping",
+      "source": "Sovereign V50 Lockstep / Omega v4.0 (0.64 offseason, 0.972 weekly, +2.8 P_off spike, 0.58 damping)",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk355_switching_lds_qb_filter_and_backup_damping",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-356",
+      "name": "Point-in-Time ASOF Leak Guard & Sharp Football Def_EPA Polarity Normalization",
+      "source": "Sovereign V50 Lockstep / TNF ASOF & Sign Audit",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk356_asof_leak_guard_and_polarity_flip",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-357",
+      "name": "Zero-Bookmaker QR FWL + Marchenko-Pastur Eigen-Clip + Lowdin Orthogonal Whitener",
+      "source": "Sovereign V50 Lockstep / 00-TRUTH-FILE",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk357_zero_bookmaker_fwl_mp_lowdin_whitener",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-358",
+      "name": "Harvey Heteroskedastic N-ACI & Importance-Weight ESS_ABSTAIN Gate (n/ESS <= 12.42)",
+      "source": "Sovereign V50 Lockstep / Harvey Conformal Calibration",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk358_harvey_heteroskedastic_naci_and_ess_abstain",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-359",
+      "name": "Coupled Stratified Revenge RGI + Zero-Sum Target Simplex + IZOF Over-Arousal & Familiarity Decay",
+      "source": "Sovereign V50 Lockstep / ARSB vs Ben Johnson Archetype",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk359_coupled_rgi_ortools_izof_familiarity_equilibrium",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-360",
+      "name": "Discrete Key-Number (+/-3, +/-7) Preserving Minimum-KL Entropic Margin Tilter",
+      "source": "Sovereign V50 Lockstep / RQMC-to-MinKL Stage S7",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk360_rqmc_min_kl_key_number_tilter",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-361",
+      "name": "Universe Physics Covariate Law 1: Dalton-Buck Humid Air Density Reduction",
+      "source": "Buck (1981) / Sovereign V50 Lockstep",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk361_365_universe_physics_circadian_turf_vector",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-362",
+      "name": "Universe Physics Covariate Law 2: USNA Wind-Tunnel Football Yaw Aerodynamic Drag",
+      "source": "Guzman, Brownell & Kommer (2016) / Sovereign V50 Lockstep",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk361_365_universe_physics_circadian_turf_vector",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-363",
+      "name": "Universe Physics Covariate Law 3: Kent 3-Tier Turf Rotational Traction Shear Multiplier",
+      "source": "Kent et al. (2015) / Sovereign V50 Lockstep",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk361_365_universe_physics_circadian_turf_vector",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-364",
+      "name": "Universe Physics Covariate Law 4: Asymmetric Circadian Shift (0.67 East vs 1.00 West) & Bimodal 28h/74h Fatigue",
+      "source": "Smith et al. / Roy & Forest / GSSI Bimodal Recovery",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk361_365_universe_physics_circadian_turf_vector",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-365",
+      "name": "Universe Physics Covariate Law 5: Wehrlin & Hallen Acute Mile-High Altitude VO2max Deficit",
+      "source": "Wehrlin & Hallen (2006) / Sovereign V50 Lockstep",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk361_365_universe_physics_circadian_turf_vector",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-366",
+      "name": "5-Gate Multi-Vendor Continuous Verifier, Masked Log-Sinkhorn, 9-Stage Non-Commutative DAG & HLN Signed MCS",
+      "source": "AWS Cedar / Google AlphaEvolve / NVIDIA / Anthropic / Alibaba OpenCodeReview",
+      "implementation": "scripts/ops/gse_v50_5gate_continuous_verifier.py::run_all_5_gates",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-367",
+      "name": "Hunter-Vielma-Zaman (arXiv:1604.01455) Variance-Overlap MILP Portfolio Selector vs 31st-Pct Chalk Trap (2111.02859/2309.15253/2505.02170)",
+      "source": "alphaXiv Thread-2 Quantitative Optimization",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk367_hunter_vielma_zaman_portfolio_selector",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-368",
+      "name": "Pre-Game Rank-Normal Gaussian Copula Joint Box-Score Exceedance Probability (arXiv:2611.10152)",
+      "source": "alphaXiv 2611.10152",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk368_gaussian_copula_joint_exceedance_prob",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-369",
+      "name": "Precision-Weighted Multi-Granularity Action/Team Total Coherence Projection + nflWAR & Going Deep Attribution (2511.18730/1802.00998/1906.01760)",
+      "source": "alphaXiv 2511.18730 + 1802.00998 + 1906.01760",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk369_multi_granularity_action_total_coherence",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-370",
+      "name": "Rule 8-5 DPI Spot-Foul Proximity (<5.56 yd, 2206.13222), 4th-Down Bootstrap Humility Band (2311.03490), CFB Elo (2403.03862) & Calibration Audit (2410.21484)",
+      "source": "alphaXiv Thread-2 Quantitative Football",
+      "implementation": "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py::bk370_dpi_spot_foul_and_4th_down_humility_gate",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-371",
+      "name": "Blown-Lead Pathwise Martingale Calibration (Doob Peak E[max P_t | Y=0]) & Bayesian Remaining-Drive WP (2601.18774/2207.13747/2102.01846)",
+      "source": "Wave AF / alphaXiv 2601.18774 + 2207.13747 + 2102.01846",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk371_blown_lead_pathwise_martingale_calibration",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-372",
+      "name": "Track-2 Whitrow State-Price Implicit-Cash Parlay Kelly & Prediction-Market FLB Debiasing (2603.26620/2607.14430/2412.14144/1710.02824/2604.17194/2403.16282)",
+      "source": "Wave AF / alphaXiv Track-2 Execution Portfolio",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk372_whitrow_state_price_parlay_kelly_and_pm_debias",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-373",
+      "name": "Continuous Tracking Fractional Tackles & Counterfactual Prevented Expected Points PEP (2403.14769/2407.08508)",
+      "source": "Wave AF / alphaXiv 2403.14769 + 2407.08508",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk373_fractional_tackles_and_prevented_expected_points",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-374",
+      "name": "Expected Hypothetical Completion Probability (xHCP) Decision Regret & Unsupervised DB Coverage Entropy (1910.12337/1906.11373/1906.03339/2503.19809)",
+      "source": "Wave AF / alphaXiv Tracking & Pass Coverage",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk374_xhcp_and_unsupervised_db_coverage_entropy",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-375",
+      "name": "Exact Clark Multivariate Gaussian Max Dual-Stack Ceiling & Budget Herfindahl Diversity (2112.07002/2211.02417/1601.04203/2411.11012/2307.13807)",
+      "source": "Wave AF / alphaXiv Portfolio & GPP Payout Geometry",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk375_clark_gaussian_max_stack_and_payout_diversity",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-376",
+      "name": "Partially Regularized Ordinal SOS Unit Decoupling & Home Venue Scorekeeper Bias Shrinkage (2506.03057/1602.08754/2408.08331)",
+      "source": "Wave AF / alphaXiv 2506.03057 + 1602.08754 + 2408.08331",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk376_partially_regularized_ordinal_sos_and_scorekeeper_debias",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-377",
+      "name": "Line-Free Weibull Accelerated Failure Time (AFT) Drive Scoring-Arrival Hazard (2605.16066/2505.21275)",
+      "source": "Wave AF / alphaXiv 2605.16066 + 2505.21275 (Line-Free Track 1)",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk377_weibull_aft_drive_scoring_hazard",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-378",
+      "name": "Playoff-Biased Multi-Horizon Fantasy Valuation & Skill-vs-Luck Variance Ratio (2511.17535/2412.19215/2508.09992/1909.12938/1505.06918/2009.01206/2307.02188/2409.09884/2501.00933)",
+      "source": "Wave AF / alphaXiv Fantasy & Season-Long RL",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk378_playoff_biased_multi_horizon_fantasy_valuation",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-379",
+      "name": "Urgency-Aware DFS Contest Overlay Fill Projection & Ranking Engine (2604.13796/2508.14065)",
+      "source": "Wave AF / alphaXiv 2604.13796 + 2508.14065",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk379_urgency_aware_contest_overlay_ranker",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-380",
+      "name": "Social & Multimodal NLP Crowd Sentiment Orthogonalization + Positive-Part James-Stein Shrinkage (1310.6998/2111.02874/2406.12252)",
+      "source": "Wave AF / alphaXiv 1310.6998 + 2111.02874 + 2406.12252",
+      "implementation": "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py::bk380_social_nlp_crowd_james_stein_shrinkage",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-381",
+      "name": "85-Paper Deduplicated alphaXiv + MeMo Atom Metadata Superset & Hygiene Verifier (84 Wave AF + MeMo 2605.15156)",
+      "source": "alphaXiv Threads 01a20c93 + 01a21022 + arXiv:2605.15156",
+      "implementation": "intelligence/warehouse/phase113_85paper_memo_and_section9_11_warehouse_v51.py::bk381_verify_and_synthesize_85_alphaxiv_with_memo",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-382",
+      "name": "Section 9 Unified 133-Repo, 26-Kaggle Wave Q (BDB 2027 CC BY-NC 4.0 Lock), OSF 9szk6, 96-Drive & NGS Supersession Reconciler",
+      "source": "Estate Section 9 Data-Source Charter",
+      "implementation": "intelligence/warehouse/phase113_85paper_memo_and_section9_11_warehouse_v51.py::bk382_reconcile_section9_master_data_sources",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-383",
+      "name": "Section 10 Local 15-Module Production Spine, Wave H..AF Ledger & Thousand-Equation SHA-256 Bridge",
+      "source": "Estate Section 10 Artifact Ledger",
+      "implementation": "intelligence/warehouse/phase113_85paper_memo_and_section9_11_warehouse_v51.py::bk383_verify_section10_artifacts_and_wave_ledger",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-384",
+      "name": "Section 11 Open-Items Closure: Un-Truncated Wave Y ICIR/ARS/MPO, Crawler Middleware Openness, Zero Firecrawl v1 & Sacred PBP Guard",
+      "source": "Estate Section 11 Open-Items Charter",
+      "implementation": "intelligence/warehouse/phase113_85paper_memo_and_section9_11_warehouse_v51.py::bk384_close_section11_open_items_and_connector_hygiene",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-385",
+      "name": "Causal 7,548-Game NFL Universe Physics, Bimodal 28h/74h Short-Week Recovery, Asymmetric Circadian & NaN-Safe Roof Panel",
+      "source": "Roy & Forest + Wehrlin-Hallen + Kent Turf + nflverse Schedules (1999-2026)",
+      "implementation": "intelligence/kernels/alphaxiv_85paper_universe_copula_hvz_blownlead_v51.py::bk385_build_causal_universe_circadian_shortweek_panel",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-386",
+      "name": "HVZ Variance-Overlap MILP + Exact Closed-Form Clark E[max(L1, L2)] GPP Ceiling vs 31st-Pct Chalk Trap & Masked Log-Sinkhorn",
+      "source": "arXiv:1604.01455 + 2112.07002 + 2111.02859",
+      "implementation": "intelligence/kernels/alphaxiv_85paper_universe_copula_hvz_blownlead_v51.py::bk386_hvz_clark_gpp_ceiling_vs_chalk_trap",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-387",
+      "name": "Real 2026 NFL 299-Team-Game Blom Shrinkage Gaussian Copula Exceedance (2.345x) vs 19.46% 4-Leg SGP Compounding Vig Firewall",
+      "source": "arXiv:2611.10152 + 2603.26620 + 2607.14430 + pbp_2026_w1_w10",
+      "implementation": "intelligence/kernels/alphaxiv_85paper_universe_copula_hvz_blownlead_v51.py::bk387_real2026_nfl_blom_copula_and_whitrow_sgp_vig_firewall",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-388",
+      "name": "Real 2026 NFL PBP Defender Prevention of Expected Points (PEP), Spatial Fractional Tackles, EHCP & QB nflWAR",
+      "source": "arXiv:2407.08508 + 2403.14769 + 1910.12337 + 1802.00998 + pbp_2026_w1_w10",
+      "implementation": "intelligence/kernels/alphaxiv_85paper_universe_copula_hvz_blownlead_v51.py::bk388_real2026_pbp_pep_fractional_tackles_ehcp_and_nflwar",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-389",
+      "name": "Real 2026 NFL 149-Game Blown Lead Paradox (Doob First-Passage Stopping-Time & Dual-Crossing Seesaw Audit) + Multi-Sport Debiasing",
+      "source": "arXiv:2601.18774 + 2206.13222 + 2311.03490 + 1602.08754 + 2605.16066 + 2403.03862",
+      "implementation": "intelligence/kernels/alphaxiv_85paper_universe_copula_hvz_blownlead_v51.py::bk389_real2026_pbp_blown_lead_paradox_dpi_and_multisport",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-390",
+      "name": "2,913-Game Paired Empirical-Bernstein + Ville + HLN 2011 MCS Universe Falsifier & 18-Pillar Relative-Likelihood Credal Polytope",
+      "source": "arXiv:2505.22332 + 2503.16395 + HLN 2011 + Sovereign V51",
+      "implementation": "intelligence/models/phase115_v51_section9_11_18pillar_universe_retraining.py::bk390_paired_universe_circadian_falsifier_and_18pillar_polytope",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-391",
+      "name": "2026 NFL Week 12 Thanksgiving 88h Bimodal Glycogen/Sarcomere Recovery, Circadian Travel & NaN-Safe Outdoor Aero-Drag Board",
+      "source": "nflverse schedules_2026.csv + Sovereign V51 Universe Physics",
+      "implementation": "intelligence/models/phase115_v51_section9_11_18pillar_universe_retraining.py::bk391_build_week12_thanksgiving_shortweek_and_weather_board",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-392",
+      "name": "Sovereign V51 Master Scoreboard, Pure Human Football Copy Dossier (XX/100 Conviction) & Trainer Feed Emitter",
+      "source": "AGENTS.md Sections 1-4 + Sovereign V51",
+      "implementation": "intelligence/models/phase115_v51_section9_11_18pillar_universe_retraining.py::run_phase115_v51_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-393",
+      "name": "60-Day Sweep 6-Spelling Lane Normalizer, 14,438->14,437 Deduplicator & Season-Footer Superseder",
+      "source": "60-Day Master Sweep Audit (audit-recount.md + Gap #6 2025->2026 footer fix)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk393_corpus_lane_normalizer_and_superseding_reconciler",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-394",
+      "name": "nflfastR PR #618 Dynamic-Kickoff Net-of-Next-Possession Scoring Value Kernel (Line-Free)",
+      "source": "nflverse/nflfastR PR #618 (lane-github.md + lane-x.md)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk394_nflfastr_pr618_net_next_possession_ep_kernel",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-395",
+      "name": "553-Repo Deduplicated GitHub Provenance, Broken-404, Gist & Copyleft Quarantine Firewall",
+      "source": "lane-github.md + supplement-github.md + M8 repos-lane (553 unique owner/repo)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk395_github_553_repo_provenance_and_404_gist_firewall",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-396",
+      "name": "Skillware (2611.07652) 0/1 Utility Budget Selector, MCPHallu (2611.07689) & WikiTrace Guard",
+      "source": "arpahls/skillware + J1zz/mcp_hallu + yukyeongleee/wikitrace (lane-github.md)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk396_skillware_capability_selector_and_mcphallu_guard",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-397",
+      "name": "Flow-Matching Uncached 2-Step Heun Trajectory Integrator vs Stale Feature Cache",
+      "source": "gabhinav001/cache-or-denoise-less (arXiv:2611.19709, lane-github.md)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk397_flow_matching_uncached_2step_trajectory_integrator",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-398",
+      "name": "Reliance Mechanistic Representation Drift Monitor (2611.07071) & EvolvingInfra Tier Governor (2611.12304)",
+      "source": "goodfire-ai/reliance + mit-han-lab/EvolvingInfra (lane-github.md)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk398_reliance_representation_drift_and_evolvinginfra_governor",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-399",
+      "name": "Dixon-Coles (1997) Low-Score Tau Dependence & Exponential Time-Decay Weighting",
+      "source": "books-38 Lane C Dixon & Coles (1997) (lane-books-pdfs.md)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk399_dixon_coles_low_score_tau_and_exponential_time_decay",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-400",
+      "name": "Thorp (2006) Track-2 Continuous Simultaneous Kelly & Diffusion Drawdown Scaling",
+      "source": "books-38 Lane C Thorp (2006) Kelly Criterion (Track-2 Only, lane-books-pdfs.md)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk400_thorp_continuous_simultaneous_kelly_and_drawdown_cap",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-401",
+      "name": "Track-1 Brownian Terminal-Boundary WP, Velocity Pitch Ellipse & Wind Gust Exceedance Hazard",
+      "source": "books-38 Lane C Spatial/Weather/Win-Prob clean-room math (lane-books-pdfs.md)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk401_spatial_weather_hazard_and_winprob_patent_cleanroom_kernel",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-402",
+      "name": "60-Day Sweep 72-Gap Partition Triage & Foundry Tier-B 21-Refusal Non-Fabrication Gate",
+      "source": "SWEEP-60DAY-MASTER-2026-11-24.md + lane-books-pdfs.md (21 explicit refusals)",
+      "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk402_gap72_triage_and_foundry_21refusal_honesty_gate",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-403",
+      "name": "Cryptographic SHA-256 60-Day Sweep Corpus Reconciler (14,438->14,437 Unique Pairs, Git JSONL Sync Audit & Nov 24 26-Row Gridiron Drive Start Supersession)",
+      "source": "SWEEP-60DAY-MASTER-2026-11-24 + audit-recount.md + Sovereign V53",
+      "implementation": "intelligence/warehouse/phase116_sweep60day_553repos_foundry_and_gap_reconciler_v52.py::bk393_reconcile_60day_sweep_14437_corpus_and_nov24_gridiron",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-404",
+      "name": "Full 553-Repo Deduplicated GitHub Master Charter, UNTESTED Queueing & Offensive/Ban-Evasion/AGPL/NC/404 Security Firewall",
+      "source": "lane-github.md (469) + supplement-github.md (74) + M8 repos-lane.md (10)",
+      "implementation": "intelligence/warehouse/phase116_sweep60day_553repos_foundry_and_gap_reconciler_v52.py::bk394_audit_553_github_master_charter_and_security_firewall",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-405",
+      "name": "EQUATIONS-MASTER (940,102), SITUATIONAL-MASTER (102,082), Foundry Tier-B (6,991 Primitives / 222 Artifacts; 12,558 Main JSONs) & 603-Paper OCR Quarantine Audit",
+      "source": "lane-books-pdfs.md + supplement-books-pdfs.md + motif/foundry-tierb-2026-11-14",
+      "implementation": "intelligence/warehouse/phase116_sweep60day_553repos_foundry_and_gap_reconciler_v52.py::bk395_audit_books_masters_foundry_6991_and_ocr603_quarantine",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-406",
+      "name": "72-Item Sweep Gap Governance Enforcement & WikiTrace Evidence-Linked Claim Provenance Gate",
+      "source": "SWEEP-60DAY-MASTER Section 5 + yukyeongleee/wikitrace",
+      "implementation": "intelligence/warehouse/phase116_sweep60day_553repos_foundry_and_gap_reconciler_v52.py::bk396_enforce_72gap_governance_and_wikitrace_provenance_gate",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-407",
+      "name": "Real 2026 NFL 1,531-Drive nflfastR PR #618 Net-Kickoff Scoring EP, 627-Kick Empirical-Bayes Hierarchical FG Model & Karlis-Ntzoufras Bivariate Poisson",
+      "source": "nflfastR PR #618 + Yurko Multinomial EP + @nfl_simulator + Karlis-Ntzoufras (2003)",
+      "implementation": "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py::bk397_real2026_net_next_possession_scoring_ep_and_hierarchical_fg",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-408",
+      "name": "Real 2026 NFL Marcel Rushing Shrinkage, NegBin Overdispersion, Sticky-Share vs Noisy-TD ICC Proof (RB 0.7205 vs 0.0190), Dirichlet TE Vacancy & Patton xpass Conditioning",
+      "source": "EQUATIONS-MASTER (Eager Marcel/ICC, Gelman BDA3, Murphy 2022) + @PattonAnalytics + @HaydenWinks",
+      "implementation": "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py::bk398_real2026_marcel_negbin_dirichlet_icc_and_onoff_vacancy",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-409",
+      "name": "Causal 7,548-Game Nonparametric Kernel-Smoothed Dynamic Bradley-Terry Team Strength & Fast Momentum Spine (1999-2026, 0.0 2022 Raw Truncation Diff)",
+      "source": "Bong et al. (2020) + Caron (2010) + Wu (2022) + arXiv:2601.14727",
+      "implementation": "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py::bk399_dynamic_kernel_bradley_terry_causal_nfl_1999_2026",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-410",
+      "name": "RobustDFS PSD-Projected Ellipsoidal Portfolio, Dirichlet Opponent-Field Uncertainty, @cmain7 Ownership Calibration & Conditional Late-Swap Delta",
+      "source": "drmbeledogu/RobustDFS (2023) + Haugh & Singal (2019/2021) + Getty (2018) + @cmain7 + @rufusjonz + @ToeTagginTambo",
+      "implementation": "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py::bk400_robust_dfs_psd_ellipsoidal_dirichlet_field_and_gpp_grammar",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-411",
+      "name": "Tibshirani Covariate-Shift & Barber Non-Exchangeable 80.75% Conformal Intervals, SPCI Lag-{4,8,16} Residual Gate & @BettingIsCool Sample-Size Power Certifier",
+      "source": "Tibshirani et al. (2019) + Barber et al. (2022) + SPCI + TimeCopilot/foundationforecast + @BettingIsCool",
+      "implementation": "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py::bk401_covshift_barber_spci_conformal_and_sample_size_certifier",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-412",
+      "name": "LEAP Bayesian Likelihood Elicitation & Aggregation, Deliberative Crowds, Real-2026 150-Game Deserve-to-Win & 4-View Single-World Coherent Simulator",
+      "source": "arXiv:2609.01337 + 2607.00164 + 2609.22497 + dgrifka/nfl_simulator + jrakestr/nfl-edge + samhoppen/NFL_public",
+      "implementation": "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py::bk402_leap_likelihood_deliberative_crowds_and_4view_dtw_bridge",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-413",
+      "name": "2,913-Game Paired Empirical-Bernstein + Ville + HLN 2011 MCS Dynamic-BT Falsifier & Walk-Forward Murphy Brier Decomposition",
+      "source": "Murphy (1973) + EQ-W8BOOK-124-EQ-WALK-FORWARD-BRIER + Sovereign V53",
+      "implementation": "intelligence/models/phase118_v52_sweep60day_master_retraining.py::compute_murphy_brier_decomposition",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-414",
+      "name": "19-Pillar Relative-Likelihood Credal Polytope (Pillar #19 dynamic_bt_circadian_composite 0.216468 Shadow Brier, 100.0% Containment)",
+      "source": "Sovereign V53 19-Pillar Credal Polytope",
+      "implementation": "intelligence/models/phase118_v52_sweep60day_master_retraining.py::bk403_404_406_paired_falsifier_murphy_and_19pillar_polytope",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-415",
+      "name": "WikiTrace Hand-in-Hand Equation, Corpus & Kernel Provenance Verifier",
+      "source": "yukyeongleee/wikitrace + Sovereign V53",
+      "implementation": "intelligence/models/phase118_v52_sweep60day_master_retraining.py::bk405_wikitrace_hand_in_hand_equation_and_registry_verifier",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-416",
+      "name": "Sovereign V53 Master Scoreboard, 60-Day Sweep Real-Data Proof & Trainer Feed Emitter",
+      "source": "AGENTS.md Sections 1-4 + Sovereign V53",
+      "implementation": "intelligence/models/phase118_v52_sweep60day_master_retraining.py::run_phase118_v52_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-417",
+      "name": "Empirical 2026 W1-W11 Dynamic Kickoff (35-yd TB) vs Legacy Net-of-Next-Possession EP",
+      "source": "nflverse play_by_play_2026.parquet (1,691 W1-W11 kickoffs, CC-BY-4.0) + PR #618",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk417_empirical_dynamic_kickoff_35yd_vs_legacy_ep",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-418",
+      "name": "Deserve-to-Win Fumble-Recovery & Opponent-FG-Miss Luck Filter + Walk-Forward Audit",
+      "source": "dgrifka/nfl_simulator + @sfdata9ers + 2026 PBP & 1999-2025 harness",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk418_deserve_to_win_turnover_and_opp_fg_luck_filter",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-419",
+      "name": "State-Matched CopulaCPTS Multi-Horizon Conformal Trajectory Predictor",
+      "source": "arXiv:2610.19484 + arXiv:2212.03281 CopulaCPTS + arXiv:2611.12004",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk419_state_matched_copulacpts_trajectory_conformal",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-420",
+      "name": "Opponent-Adjusted OL Pass Protection & DL Pass Rush Ridge Deconvolution (2026 W1-W11)",
+      "source": "arXiv:2604.01491 (Penn) + nflverse CC-BY-4.0 12,128 dropbacks",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk420_opponent_adjusted_trench_ridge_deconvolution",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-421",
+      "name": "FTN 2026 W1-W11 Motion x Play-Action x RPO x Blitz-Box Empirical Interaction Matrix",
+      "source": "FTN charting via nflverse (CC-BY-SA-4.0 internal modeling, 19,924 plays)",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk421_ftn_w11_motion_playaction_blitz_box_matrix",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-422",
+      "name": "Normalized Dixon-Coles Low-Score & Key-Number 2.75x NFL Tail OOS Backtest (2016-2025)",
+      "source": "Dixon & Coles (1997) + Real NFL 2016-2025 Harness (n=1,552 fit / 1,087 OOS)",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk422_dixon_coles_real_nfl_low_score_and_key_number_backtest",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-423",
+      "name": "AS-OF Open-Meteo Week 12 Aerodynamic Air-Density, Gust & Roof-Posture Weather Gate",
+      "source": "Open-Meteo Forecast API (CC-BY-4.0) + ESPN W12 Scoreboard + StadiumRegistry",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk423_asof_openmeteo_week12_aerodynamic_weather_gate",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-424",
+      "name": "32-Team 2026 W1-W11 PBP Hidden Yardage, Red-Zone TD%, 3rd-Down% & OL Penalty Overlay",
+      "source": "nflverse CC-BY-4.0 PBP 32-team situational audit (cross-checked vs W11 pack)",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk424_pfr_hidden_yardage_redzone_and_ol_penalty_overlay",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-425",
+      "name": "PageIndex Hierarchical Section-Tree vs Flat Chunk RAG Head-to-Head A/B Benchmark",
+      "source": "VectifyAI/PageIndex + arXiv:2610.06902 + 2611.29966 (lane-github.md high-priority TEST)",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk425_pageindex_hierarchical_tree_vs_flat_rag_ab_benchmark",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-426",
+      "name": "Rescued Foundry Tier-B Manifest/Primitive & Motif Sweep Multi-Branch Integrity Auditor",
+      "source": "origin/motif/foundry-tierb-2026-11-14 (40 batches) + origin/motif/sweep-ingestion-2026-11-14",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk426_foundry_tierb_6991_and_motif_sweep_synthesizer",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-427",
+      "name": "Trustless Local SHA-256 Receipt Chain, Sealed Privacy & Binary OpenTimestamps Verifier",
+      "source": "galaxy-proof-mcp + gse-ots-anchor (packages/prediction-engine/src/ots-anchor.ts)",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk427_galaxy_proof_mcp_local_receipt_and_ots_verifier",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-428",
+      "name": "Sleeper 24h Roster Velocity x W1-W11 Snap Deltas x Live Week 12 Injury Shock Detector",
+      "source": "Sleeper API v1 + nflverse snap_counts_2026 (W11) + injuries_2026 (W12)",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk428_sleeper_velocity_and_w12_snap_injury_shock_detector",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-429",
+      "name": "Complete 9-Year NFL Big Data Bowl (2019-2027) Champion, Finalist & 502-Repo GitHub/Kaggle Synthesis Atlas",
+      "source": "Kaggle NFL Big Data Bowl (2019-2027) + GitHub Search API (502 Distinct Repos) + NFL Football Operations",
+      "implementation": "intelligence/warehouse/phase121_bdb_2019_2027_and_multiplatform_atlas_v55.py::bk429_bdb_9year_2019_2027_champion_and_502repo_atlas",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-430",
+      "name": "BDB CC-BY-NC-4.0 & Copyleft/NOASSERTION Clean-Room License Firewall (AGENTS.md Rule 3)",
+      "source": "Kaggle CC-BY-NC-4.0 Competition Terms + SPDX License Registry",
+      "implementation": "intelligence/warehouse/phase121_bdb_2019_2027_and_multiplatform_atlas_v55.py::bk430_bdb_cc_by_nc_and_copyleft_cleanroom_license_firewall",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-431",
+      "name": "Multi-Platform 2024-2026 Scholarly Retrieval & Falsification Ledger (alphaXiv MCP v1, arXiv, OpenAlex, Europe PMC, Crossref, Zenodo, HF)",
+      "source": "arXiv:2609.33664, 2603.17866, 2506.03057, 2409.04889, 2609.00065 + Agarwal 2026 TDA Null Boundary (doi:10.20944/preprints202607.1646.v1)",
+      "implementation": "intelligence/warehouse/phase121_bdb_2019_2027_and_multiplatform_atlas_v55.py::bk431_multiplatform_scholarly_2024_2026_ingest_and_falsifier_ledger",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-432",
+      "name": "Chronological 9-Stage Acyclic NFL Snap Lifecycle Dependency DAG Coupling All 9 Big Data Bowl Years (2019-2027)",
+      "source": "Sovereign V55 Hand-in-Hand BDB Cross-Year Architecture",
+      "implementation": "intelligence/warehouse/phase121_bdb_2019_2027_and_multiplatform_atlas_v55.py::bk432_bdb_cross_year_hand_in_hand_dependency_dag",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-433",
+      "name": "BDB 2020 'The Zoo' S_11xS_10 Permutation-Invariant Relational Pooling (0.3*Max+0.7*Mean) & 199-Bin Yardage CRPS (+5.90% OOS 2026 Rushing)",
+      "source": "Singer & Gordeev (BDB 2020 1st Place -> Official NGS RYOE) + Real 2026 nflverse W1-W10 Plays",
+      "implementation": "intelligence/kernels/bdb_2019_2027_zoo_strain_ghosts_entmax_cutforce_v55.py::bk433_bdb2020_zoo_199bin_crps_and_relational_pooling",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-434",
+      "name": "BDB 2023 STRAIN + Who-Blocks-Whom Attention + 75,738-Play Dome Silent-Count Cadence (+22.03%, p=0.0365) & 9,736-Dropback Low-PlayClock Pressure (+34.88%, p=0.0086)",
+      "source": "Nguyen, Yurko & Matthews (BDB 2023 STRAIN) + Brahme et al. (arXiv:2609.33664) + Bajaj & Sandwar (BDB 2025) + Nguyen & Yurko (arXiv:2502.16313)",
+      "implementation": "intelligence/kernels/bdb_2019_2027_zoo_strain_ghosts_entmax_cutforce_v55.py::bk434_bdb2023_strain_who_blocks_whom_and_bdb2025_silent_count_cadence",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-435",
+      "name": "BDB 2026 Takoi 23rd-Node Ball-Landing Entmax15 Exact-Zero Pooling + Mifune D_2 Equivariance + Sumer 173,150-Row Coverage + Agarwal TDA Guard",
+      "source": "Takoi & Mifune (BDB 2026 Prediction Gold) + SumerSupplement BDB26 + Agarwal (2026 doi:10.20944/preprints202607.1646.v1)",
+      "implementation": "intelligence/kernels/bdb_2019_2027_zoo_strain_ghosts_entmax_cutforce_v55.py::bk435_bdb2026_ball_node_entmax_d2_equivariance_and_sumer_coverage",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-436",
+      "name": "BDB 2026 Winner Lucca Ferraz 'Ghostbusters' & Yurko (AoAS 2026) Counterfactual Ghost Defender Ball-in-Air EPV + BDB 2021 Josh Li redEPA Deterrence",
+      "source": "Lucca Ferraz (2026 Big Data Bowl Winner) + Yurko et al. (AoAS 2026 NFL Ghosts) + Josh Li & Toumi et al. (BDB 2021)",
+      "implementation": "intelligence/kernels/bdb_2019_2027_zoo_strain_ghosts_entmax_cutforce_v55.py::evaluate_ghostbusters_and_redepe_coverage",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-437",
+      "name": "Nguyen & Yurko (arXiv:2603.17866) Bayesian Gamma Step-Length x von Mises Turning-Angle Simulator + BDB 2024 Chang MTO & Fractional Tackles",
+      "source": "arXiv:2603.17866v3 + Chang (BDB 2024 Winner) + Nguyen et al. (Sci Rep 2025 doi:10.1038/s41598-025-85993-1)",
+      "implementation": "intelligence/kernels/bdb_2019_2027_zoo_strain_ghosts_entmax_cutforce_v55.py::bk437_arxiv2603_step_and_turn_vonmises_and_bdb2024_tackle_momentum",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-438",
+      "name": "BDB 2022 Coffin-Corner Punt Aiming (+0.5841 EPA vs Touchback on 1,153 Punts) & CHANCE (2024) Distance-Controlled Clutch Kicker Icing (1,793 FGs)",
+      "source": "Ritchie et al. & Richards et al. (BDB 2022) + Gonzalez Sanchez & Yurko (CHANCE 2024) + Brill, Wyner & Yurko (arXiv:2409.04889)",
+      "implementation": "intelligence/kernels/bdb_2019_2027_zoo_strain_ghosts_entmax_cutforce_v55.py::bk438_bdb2022_punt_coffin_corner_path_and_clutch_kicker_icing_audit",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-439",
+      "name": "BDB 2027 10Hz Combine-to-NFL Translation: Kelley Cut Force (v*|omega|/g), BRK+ DB Overshoot, KTD, SHADOWLINE Shrinkage & 98-WR Combine x NGS Proof",
+      "source": "jekelle/cut-force-big-data-bowl-2027 + egorfm/nfl-big-data-bowl-2027 + usufalbaz/nfl-big-data-bowl-2027-ktd + BROCKUGANDA/shadowline (MIT)",
+      "implementation": "intelligence/kernels/bdb_2019_2027_zoo_strain_ghosts_entmax_cutforce_v55.py::bk439_bdb2027_cut_force_braking_ktd_and_real_combine_ngs_audit",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-440",
+      "name": "Causal 7,548-Game (1999-2026) QB-Continuity + Partially Regularized Ordinal Offense/Defense (arXiv:2506.03057) + NaN-Safe Dome Silent-Count Pillar #20",
+      "source": "arXiv:2506.03057 + BDB 2025 Silent-Count Cadence + Non-Market NFL Schedules (0.0 2022 Raw Truncation Diff)",
+      "implementation": "intelligence/models/phase123_v55_bdb_all_years_stress_and_20pillar_retraining.py::bk440_causal_7548game_qb_continuity_ordinal_dome_cadence_pillar20",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-441",
+      "name": "2,913-Game Walk-Forward Empirical-Bernstein + Murphy Brier + Ville + HLN 2011 MCS Falsifier & 20-Pillar Relative-Likelihood Credal Polytope",
+      "source": "Sovereign V55 20-Pillar Credal Polytope (0.216616 Pillar #20 Shadow Brier, 100.0% Containment, 91.03% Top-5% Win Acc)",
+      "implementation": "intelligence/models/phase123_v55_bdb_all_years_stress_and_20pillar_retraining.py::run_phase123_v55_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-442",
+      "name": "1,350-Trial Deterministic Randomized Algebraic-Invariant, KKT, D_2/S_11xS_10 Equivariance, PSD Cone & Adversarial Leak-Injection Stress Harness",
+      "source": "Sovereign V55 Property-Based & Adversarial Verification Harness (1,350/1,350 Passed)",
+      "implementation": "intelligence/models/phase123_v55_bdb_all_years_stress_and_20pillar_retraining.py::bk442_randomized_algebraic_invariant_and_adversarial_stress_harness",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-443",
+      "name": "Hand-in-Hand Closed-Loop Cross-Surface Coupled Equilibrium & WikiTrace Provenance Verifier (Games, Props, Kickers, Streaming DST & DFS)",
+      "source": "Sovereign V55 Cross-Surface Equilibrium & WikiTrace Law",
+      "implementation": "intelligence/models/phase123_v55_bdb_all_years_stress_and_20pillar_retraining.py::bk443_v55_hand_in_hand_closed_loop_coupled_equilibrium_verifier",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-444",
+      "name": "Sovereign V55 Master Scoreboard, 20-Pillar Proof Artifact & Same-Day Trainer Feed Emitter",
+      "source": "GSE_SOVEREIGN_MASTER_ENGINE_V55 (444 Kernels, 78 MCP Tools, 98 Mem0 Rules, 10,330 Equations)",
+      "implementation": "intelligence/models/phase123_v55_bdb_all_years_stress_and_20pillar_retraining.py::run_phase123_v55_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-445",
+      "name": "Live 2026 W1-W11 Non-Market Schedule Hydration (163 Settled Games incl. MNF WAS 22, CIN 20)",
+      "source": "Phase 124 nflverse CC-BY-4.0 Schedule Spine",
+      "implementation": "intelligence/warehouse/phase124_w11_live_hydration_master_pack_and_mnf_autopsy_v56.py::bk445_materialize_or_load_2026_w11_nonmarket_games",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-446",
+      "name": "32-Team Canonical Week 11 Postgame Master Pack Normalizer (PFR + Full-Name Merge, 2TM Filter)",
+      "source": "Phase 124 Week 11 Postgame Master Pack",
+      "implementation": "intelligence/warehouse/phase124_w11_live_hydration_master_pack_and_mnf_autopsy_v56.py::bk446_normalize_w11_postgame_master_pack",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-447",
+      "name": "Week 11 MNF CIN@WAS Complete 33-Row Pending Settlement Grader (0 Pending Rows Remaining)",
+      "source": "Phase 124 Continuous Post-Game Learning Loop",
+      "implementation": "scripts/ops/build_season_w1_w11_master_pick_autopsy.py::_settle_w11_mnf_cin_was_pending",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-448",
+      "name": "Unit-Interval Probability & Edge Scale Guard (Eliminating 62.5x Percentage Corruption)",
+      "source": "Phase 124 Calibration Scale Hygiene",
+      "implementation": "scripts/ops/build_season_w1_w11_master_pick_autopsy.py::_safe_prob",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-449",
+      "name": "Ziebart (2008) Maximum Entropy IRL Coaching Play-Call Policy Learner Across 21,889 Real 2026 Plays",
+      "source": "Ziebart et al. (2008 AAAI) + 2026 NFL W1-W11 PBP",
+      "implementation": "intelligence/kernels/real_pbp_maxent_irl_sys13_17_and_real_combining_v56.py::bk449_fit_real_nfl_maxent_irl_coaching_rewards",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-450",
+      "name": "SYS-13 TASC, SYS-14 Dynamic Probit EP vs PFM-VB, SYS-15 Copula-HMM & SYS-17 Competing-Events IPW Real NFL Gate Suite",
+      "source": "Phase 125 Real-Data Empirical Complexity Gate",
+      "implementation": "intelligence/kernels/real_pbp_maxent_irl_sys13_17_and_real_combining_v56.py::bk450_evaluate_sys13_sys14_sys15_sys17_on_real_nfl_data",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-451",
+      "name": "20-Pillar Almost-Fair CRPS / Angular Log-Pool Real Ensemble Combiner & W1-5->W6-11 rGAX Cross-Fit Shrinkage",
+      "source": "Gneiting & Ranjan (2013) + Phase 125 Real Combining",
+      "implementation": "intelligence/kernels/real_pbp_maxent_irl_sys13_17_and_real_combining_v56.py::bk451_452_real_20pillar_combining_rgax_and_conditioning_audit",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-452",
+      "name": "Score-State-Conditioned Gamma Trajectory Draws & Local Sweep-Corpus MirrorFetcher (Zero NotImplementedError)",
+      "source": "AGENTS.md Stage-3 Score-State Law + Trust-Signals Fetcher",
+      "implementation": "intelligence/trust-signals/fetch.py::MirrorFetcher.fetch_since",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-453",
+      "name": "Thousand-Equation Matrix Zero-None Verification Closure (125 Wave K..AE Equations Linked & Verified)",
+      "source": "Phase 126 Equation Matrix Integrity",
+      "implementation": "intelligence/warehouse/phase126_matrix_repos_arxiv_foundry_zero_gap_closure_v56.py::bk453_close_equation_matrix_125_nones",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-454",
+      "name": "553-Repo Master Charter Zero-UNTESTED Governance Closure (ESP32Marauder Quarantined, AGPL Isolated, SafeMCP & Obsidian Resolved)",
+      "source": "Phase 126 GitHub Security & License Firewall",
+      "implementation": "intelligence/warehouse/phase126_matrix_repos_arxiv_foundry_zero_gap_closure_v56.py::bk454_close_553_repos_untested_and_update_master_ledger",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-455",
+      "name": "arXiv 607-Paper Zero-Blank Verdict Tracker & Wave AH 93-Record Complete Triage (OpenAlex CC0 + arXiv Attribution)",
+      "source": "Phase 126 Scholarly Provenance Closure",
+      "implementation": "intelligence/warehouse/phase126_matrix_repos_arxiv_foundry_zero_gap_closure_v56.py::bk455_close_arxiv_97_nones_and_wave_ah_93_triage",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-456",
+      "name": "Foundry 51,159 HEAD / 6,991 Tier-B Primitive Semantic Classifier (0 UNSPECIFIED) & Gap #6 Supersession Delta",
+      "source": "Phase 126 Foundry Mathematical Typing",
+      "implementation": "intelligence/warehouse/phase126_matrix_repos_arxiv_foundry_zero_gap_closure_v56.py::bk456_emit_gap6_delta_and_type_foundry_primitives",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-457",
+      "name": "Tibshirani/Barber Finite-Sample Weighted Conformal +w_{n+1} Denominator & Exact Raw-Reconciled Murphy Brier",
+      "source": "Tibshirani et al. (2019) + Barber et al. (2023 AoS) + Murphy (1973)",
+      "implementation": "packages/prediction-engine/src/calibration/weighted-conformal-shift.ts::finiteSampleWeightedConformalQuantile",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-458",
+      "name": "SIGNAL_GAP_MAP Zero-Hole Closure (pressure-matchup.ts, qb-epa-cpoe.ts, frontier-signal-catalog.ts & gaps.json)",
+      "source": "Phase 127 Prediction-Engine Signal Gap Closure",
+      "implementation": "packages/prediction-engine/src/signal-gap-map.ts::SIGNAL_GAP_MAP",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-459",
+      "name": "Sovereign V55/V56 TypeScript 9-Family Master Bridge (BDB 2019-2027, 20-Pillar Credal, 5-Surface, Dynamic-BT, RobustDFS, MaxEnt IRL)",
+      "source": "Phase 127 Python-to-TypeScript Clean-Room Bridge",
+      "implementation": "packages/prediction-engine/src/sovereign-v55-master-bridge.ts::evaluateSovereignV55MasterBridge",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-460",
+      "name": "Cross-Language Python-vs-TypeScript Numerical Parity Gate (< 1e-9 Error)",
+      "source": "Phase 127 Cross-Runtime Determinism Proof",
+      "implementation": "packages/prediction-engine/src/__tests__/sovereign-v55-master-bridge.test.ts",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-461",
+      "name": "146-Module Live ES Namespace Wiring in zero-orphan-expected-metrics-bridge.ts (incl. weather-edge.ts) & SignalLedgerEvent Rollup",
+      "source": "Phase 127 Zero-Orphan TS Engine Doctrine",
+      "implementation": "packages/prediction-engine/src/nfl/zero-orphan-expected-metrics-bridge.ts::MODULE_NAMESPACE_REGISTRY",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-462",
+      "name": "179-Module Wireable-Dispatch Generator Sync (Named-Refusal Stem Filter + Duplicate Stem Disambiguation + Vitest Glob Completion)",
+      "source": "Phase 127 Wireable Dispatch & Vitest Config",
+      "implementation": "scripts/generate-wireable-dispatch.py::build",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-463",
+      "name": "Stream 16C Sovereign V56 Weeks 4-11 Causal Non-Market Dynamic-BT OOS Calibration Gate",
+      "source": "Phase 128 Out-of-Sample Calibration Gate",
+      "implementation": "tests/verify_out_of_sample_calibration.py::run_real_nflverse_walk_forward_backtests",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-464",
+      "name": "All-Position (QB/RB/WR/TE/K/DST) Zero-Synthetic 2026 W1-W11 Expanding Frozen Ablation Ladder",
+      "source": "Phase 128 Multi-Position Walk-Forward Ablation",
+      "implementation": "scripts/calibration/run_frozen_ablation_ladder.py::run_all_ablations",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-465",
+      "name": "2,913-Game (2016-2026 W11) 21-Pillar Causal Credal Polytope Retraining (Grading All 13 Non-Tie Settled W11 Games OOS)",
+      "source": "Phase 128 21-Pillar Causal OOS Scoreboard",
+      "implementation": "intelligence/models/phase128_v56_w11_oos_and_week12_16game_5surface_board.py::bk465_evaluate_2927game_21pillar_causal_w11_oos",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-466",
+      "name": "Unified 2026 Week 12 16-Game 5-Surface Sovereign Master Pack & Stage-5 >12% Divergence Quarantine",
+      "source": "Phase 128 Week 12 Full-Board 5-Surface Engine",
+      "implementation": "intelligence/models/phase128_v56_w11_oos_and_week12_16game_5surface_board.py::bk466_generate_week12_16game_5surface_master_pack",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-467",
+      "name": "Historical Relocation Timezone Map (OAK/SD/STL), Cadence Relative REPO Fix & Verified Outcome-Claim Guardrail",
+      "source": "Phase 129 Ops & Guardrail Hardening",
+      "implementation": "packages/prediction-engine/src/edge-lab/features/nfl-body-clock.ts::NFL_TEAM_UTC_OFFSET",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-468",
+      "name": "Sovereign V56 Master Scoreboard, 468-Kernel Registry, 82-Tool MCP Surface & Same-Day Trainer Feed Emitter",
+      "source": "GSE_SOVEREIGN_MASTER_ENGINE_V56",
+      "implementation": "intelligence/models/phase130_v56_master_promotion_and_feed_emitter.py::run_phase130_v56_master_promotion",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-469",
+      "name": "Canonical OpenAlex, arXiv & CC-BY-NC-4.0 / Copyleft Clean-Room Quarantine Notice Enforcer",
+      "source": "OpenAlex CC0 + arXiv API ToU + Clean-Room Law",
+      "implementation": "intelligence/warehouse/phase131_universal_cleanroom_transformation_and_notices_v57.py::bk469_enforce_terms_and_clean_room_notices",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-470",
+      "name": "Zero-Waste 197-Paper Off-Domain arXiv Reclaimer via 12 Cross-Domain Mathematical Isomorphisms (CDIM-01..12)",
+      "source": "Phase 131 Universal Scholarly Domain Transfer",
+      "implementation": "intelligence/warehouse/phase131_universal_cleanroom_transformation_and_notices_v57.py::classify_cdim_operator",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-471",
+      "name": "2,172-Item Sweep Corpus Clean-Room Operator Projection (Preserving Raw Social Quarantine)",
+      "source": "Phase 131 Universal Sweep Transformation",
+      "implementation": "intelligence/warehouse/phase131_universal_cleanroom_transformation_and_notices_v57.py::run_phase131_universal_cleanroom_transformation",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-472",
+      "name": "Frisch-Waugh-Lovell (FWL) Exact Orthogonalization & Positive-Part James-Stein Shrinkage (< 1e-10 Collinearity)",
+      "source": "Frisch-Waugh (1933) + James-Stein (1961) + Efron-Morris (1973)",
+      "implementation": "intelligence/warehouse/phase131_universal_cleanroom_transformation_and_notices_v57.py::fwl_and_positive_part_james_stein_operator",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-473",
+      "name": "553-Repo & 502-BDB Clean-Room Study Mapper (commercial_runtime_allowed: false on NC/Copyleft)",
+      "source": "Phase 131 Repository Clean-Room Governance",
+      "implementation": "intelligence/warehouse/phase131_universal_cleanroom_transformation_and_notices_v57.py::CDIM_OPERATORS",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-474",
+      "name": "51,159 HEAD / 6,991 Tier-B Foundry Primitive Universal Intake Ledger (0 Unlearned Items)",
+      "source": "Phase 131 Zero-Waste Foundry Synthesis",
+      "implementation": "intelligence/warehouse/phase131_universal_cleanroom_transformation_and_notices_v57.py::CANONICAL_TERMS_AND_CLEAN_ROOM_NOTICE",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-475",
+      "name": "GSE-DAVE-OD-SDiD: 2025 Prior-Anchored Causal Opponent-Defense Synthetic DiD (+11.34% OOS RMSE Gain Solving SYS-13)",
+      "source": "Arkhangelsky et al. (2021 AER) + Sovereign V57",
+      "implementation": "intelligence/kernels/sovereign_solutions_mrsc_ioshmm_smcr_kintda_cdim_v57.py::bk475_gse_mrsc_ascm_quarter_tensor_synthetic_control",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-476",
+      "name": "GSE-IO-SHMM: Covariate-Gated Input-Output Sticky 4-Outcome Drive Regime Filter (+0.0233 nats/drive OOS Solving SYS-15)",
+      "source": "Bengio-Frasconi IO-HMM + Fox Sticky HMM + Sovereign V57",
+      "implementation": "intelligence/kernels/sovereign_solutions_mrsc_ioshmm_smcr_kintda_cdim_v57.py::bk476_gse_io_shmm_covariate_sticky_drive_regimes",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-477",
+      "name": "GSE-SMCR-Decoy: 4-State Semi-Markov Competing-Risk & Hurdle-Beta Injury Decoy Operator (+27.50% Workload Gap Solving SYS-17)",
+      "source": "Phase 132 Real 2026 Injuries x Snap Counts",
+      "implementation": "intelligence/kernels/sovereign_solutions_mrsc_ioshmm_smcr_kintda_cdim_v57.py::bk477_gse_smcr_decoy_4state_injury_workload",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-478",
+      "name": "GSE-Kinematic-Ellipsoid-Saddle: Velocity-Sheared Anisotropic Intercept Filtration (0.7725 Newtonian ODE AUC vs 0.6109 Isotropic VR Solving TDA Null)",
+      "source": "Sovereign V57 Clean-Room Spatial Physics",
+      "implementation": "intelligence/kernels/sovereign_solutions_mrsc_ioshmm_smcr_kintda_cdim_v57.py::compute_kinematic_ellipsoid_passing_saddle",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-479",
+      "name": "6-Rung Hierarchical Stadium Physics Ladder (Air Density rho(T,P,elev) + Magnus Wind + Glare + Acoustics Across 2,802 Games)",
+      "source": "Sovereign V57 Aerodynamic & Stadium Physics",
+      "implementation": "intelligence/kernels/sovereign_solutions_mrsc_ioshmm_smcr_kintda_cdim_v57.py::compute_6rung_stadium_physics_adjustment",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-480",
+      "name": "Proprietary GSE Metrics: GERV End-Game Resource, OLCC Adjacent OL Contagion, DSOH Pass-Rush Oxygen Debt & BCCR/LFDR",
+      "source": "Sovereign V57 Proprietary Multi-Sport Analytics",
+      "implementation": "intelligence/kernels/sovereign_solutions_mrsc_ioshmm_smcr_kintda_cdim_v57.py::bk480_verify_proprietary_metrics_on_2026_pbp",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-481",
+      "name": "Real NFL Walk-Forward NNTD x Market Disagreement Abstention Calibrator (k=0.25, -0.00682 OOS Brier Cut Across 805 Games)",
+      "source": "SYS-25 Real NFL Calibration",
+      "implementation": "intelligence/kernels/sovereign_solutions_mrsc_ioshmm_smcr_kintda_cdim_v57.py::bk481_calibrate_nntd_abstention_on_real_nfl",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-482",
+      "name": "5-Fold Cross-Validated 14,267-Record Motif Corpus Multinomial Ridge + Temperature Classifier (0.8543 ROC-AUC)",
+      "source": "Phase 132 Real Corpus Signal Classifier",
+      "implementation": "intelligence/trust-signals/trained_corpus_classifier_v57.py::train_and_cross_validate_corpus_classifier",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-483",
+      "name": "TypeScript SOVEREIGN_V57_SIGNAL_ADAPTERS Direct Wiring (computeOpponentAdjustedEpa, computeTurnoverLuck & 4 Frontier Flags)",
+      "source": "Phase 133 Real Signal Adapter Adoption",
+      "implementation": "packages/prediction-engine/src/sovereign-v57-universal-solutions.ts::SOVEREIGN_V57_SIGNAL_ADAPTERS",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-484",
+      "name": "TypeScript Kinematic Ellipsoid Saddle & 6-Rung Stadium Physics Clean-Room Port (< 1e-9 Python Parity)",
+      "source": "Phase 133 Cross-Language Physics Bridge",
+      "implementation": "packages/prediction-engine/src/sovereign-v57-universal-solutions.ts::computeKinematicEllipsoidPassingSaddle",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-485",
+      "name": "TypeScript Proprietary GERV, OLCC Contagion & DSOH Oxygen-Debt Hazard Clean-Room Port (< 1e-9 Parity)",
+      "source": "Phase 133 Cross-Language Proprietary Metrics",
+      "implementation": "packages/prediction-engine/src/sovereign-v57-universal-solutions.ts::computeOlccContagionCascade",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-486",
+      "name": "TypeScript SMCR Injury Decoy & Borda-Copeland + Efron Local-FDR Sniper Controller",
+      "source": "Phase 133 Cross-Language Selection Discipline",
+      "implementation": "packages/prediction-engine/src/sovereign-v57-universal-solutions.ts::computeBccrAndEfronLfdrSniperController",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-487",
+      "name": "TypeScript Clean-Room Policy & Terms Constant Export + 179-Module Wireable Dispatch Sync",
+      "source": "Phase 133 Prediction-Engine Index & Dispatch",
+      "implementation": "packages/prediction-engine/src/sovereign-v57-universal-solutions.ts::SOVEREIGN_V57_CLEAN_ROOM_POLICY",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-488",
+      "name": "Full-System 14x8 Hand-in-Hand Perturbation & Simplex Conservation Jacobian Verifier (14/14 Laws Passed, 0.0 Simplex Leak)",
+      "source": "Phase 134 Cross-Equation Coupling Proof",
+      "implementation": "intelligence/models/phase134_v57_hand_in_hand_jacobian_and_22pillar_retraining.py::bk488_verify_14x8_hand_in_hand_jacobian",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-489",
+      "name": "22-Pillar Causal Non-Market Walk-Forward Scoreboard Across 2,913 Games (0.222985 OOS Brier, 0.0 2022 Truncation Diff)",
+      "source": "Phase 134 22-Pillar Causal Retraining",
+      "implementation": "intelligence/models/phase134_v57_hand_in_hand_jacobian_and_22pillar_retraining.py::bk489_490_retrain_22pillar_w11_and_update_week12_pack",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-490",
+      "name": "Week 12 2026 V57 Coupled 16-Game 5-Surface Master Pack Enriched With 6-Rung Stadium & BCCR/LFDR",
+      "source": "Phase 134 Week 12 V57 Coupled Board",
+      "implementation": "intelligence/models/phase134_v57_hand_in_hand_jacobian_and_22pillar_retraining.py::evaluate_coupled_8surface_master_state",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-491",
+      "name": "Mem0 Episodic Lessons MEM-105..MEM-110 (SMCR Decoy, DAVE-OD-SDiD, OLCC Contagion, DSOH Oxygen Debt & Clean-Room Law)",
+      "source": "Phase 135 Episodic Betting Memory",
+      "implementation": "intelligence/ops/mlops_drift_lineage_memory_hub.py::EpisodicBettingMemory.critique_prop_candidate",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-492",
+      "name": "Sovereign V57 Master Scoreboard, 492-Kernel Registry, 86-Tool MCP Surface & Same-Day Trainer Feed Emitter",
+      "source": "GSE_SOVEREIGN_MASTER_ENGINE_V57",
+      "implementation": "intelligence/models/phase135_v57_master_promotion_and_feed_emitter.py::run_phase135_v57_master_promotion",
+      "status": "VERIFIED_IN_TESTS"
     }
   ],
-  "total_verified_kernels": 354
+  "total_verified_kernels": 492,
+  "terms_and_clean_room_notices": "Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false)."
 }

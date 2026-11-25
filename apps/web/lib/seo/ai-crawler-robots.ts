@@ -20,6 +20,11 @@ export const PRIVATE_DISALLOW_PATHS: string[] = [
 
 export const PUBLIC_AGENT_ALLOW_PATHS: string[] = [
   "/",
+  "/stats",
+  "/standings",
+  "/matchups",
+  "/calibration",
+  "/accountability",
   "/api/og/",
   "/llms.txt",
   "/llms-full.txt",
@@ -70,7 +75,17 @@ export function buildGseRobotsMetadata(options?: {
     allowTraining
       ? {
           userAgent: ua,
-          allow: ["/llms.txt", "/llms-full.txt", "/accountability", "/picks", "/pricing"],
+          allow: [
+            "/llms.txt",
+            "/llms-full.txt",
+            "/accountability",
+            "/stats",
+            "/standings",
+            "/matchups",
+            "/calibration",
+            "/picks",
+            "/pricing",
+          ],
           disallow: PRIVATE_DISALLOW_PATHS,
         }
       : {

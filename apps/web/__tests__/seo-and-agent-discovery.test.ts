@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { buildGseAgentCard } from "../app/.well-known/agent-card.json/route";
 import { buildGseMcpServerCard } from "../app/.well-known/mcp/server-card.json/route";
 import { buildGseMcpManifest } from "../app/.well-known/mcp/route";
-import { buildGseRobotsMetadata, AI_SEARCH_AND_CITATION_BOTS } from "../lib/seo/ai-crawler-robots";
+import { buildGseRobotsMetadata, AI_SEARCH_AND_CITATION_BOTS, PUBLIC_AGENT_ALLOW_PATHS } from "../lib/seo/ai-crawler-robots";
 import { buildGseCompliantOrganizationAndDatasetNodes, GSE_DATASET_LICENSE_URL } from "../lib/seo/gse-compliant-schema";
 import { assertAdLandingPageCleanRoom, buildGlobalHreflangAlternates } from "../lib/seo/global-multisport-seo";
 import { buildGseLlmsAgentDiscoveryAppendix } from "../lib/seo/llms-agent-discovery";
@@ -39,7 +39,11 @@ describe("Global SEO, Dataset license, and A2A/MCP Agent Discovery", () => {
       const entry = rules.find((r) => r.userAgent === bot);
       expect(entry?.disallow).toContain("/api/");
       expect(entry?.disallow).toContain("/cockpit/");
+      for (const pubPath of ["/stats", "/standings", "/matchups", "/calibration", "/accountability", "/llms.txt"]) {
+        expect(entry?.allow).toContain(pubPath);
+      }
     }
+    expect(PUBLIC_AGENT_ALLOW_PATHS).toContain("/stats");
 
     const cleanRes = assertAdLandingPageCleanRoom("<html><body>Galaxy Sports Edge Analytics</body></html>");
     expect(cleanRes.clean).toBe(true);

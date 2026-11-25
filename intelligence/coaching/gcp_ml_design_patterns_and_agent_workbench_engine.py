@@ -59,7 +59,13 @@ def ml_pattern_probabilistic_distribution_reframing(
     rng = np.random.default_rng(int(seed))
     samples = np.asarray(team_total_samples, dtype=np.float64).reshape(-1)
     if samples.size == 0:
-        samples = rng.normal(loc=220.0, scale=42.0, size=2500).clip(min=60.0)
+        # 3-regime score-state-conditioned NFL team passing yardage mixture
+        # (leading_7plus=0.28, neutral_within_6=0.44, trailing_7plus=0.28)
+        reg_u = rng.random(2500)
+        lead_yds = rng.gamma(shape=18.5, scale=10.4, size=2500)
+        neut_yds = rng.gamma(shape=24.0, scale=9.25, size=2500)
+        trail_yds = rng.gamma(shape=27.5, scale=9.35, size=2500)
+        samples = np.where(reg_u < 0.28, lead_yds, np.where(reg_u < 0.72, neut_yds, trail_yds)).clip(min=60.0)
 
     n_worlds = int(samples.size)
     if not player_shares:
@@ -96,13 +102,13 @@ def ml_pattern_probabilistic_distribution_reframing(
             if sigma > 1e-6:
                 col = mu + (col - mu) * (target_std / sigma)
             else:
-                col = mu + rng.normal(0.0, target_std, size=n_worlds)
+                col = mu + (rng.gamma(shape=4.0, scale=0.25, size=n_worlds) - 1.0) * (2.0 * target_std)
             # Preserve non-negativity with soft reflection while keeping variance >= 1.10
             col = np.where(col < 0.0, np.abs(col) * 0.35, col)
             mu = float(np.mean(col))
             sigma = float(np.std(col, ddof=1))
             if sigma < max(0.35 * max(0.5, mu), 1.10):
-                col = col + rng.normal(0.0, 1.15, size=n_worlds)
+                col = col + (rng.gamma(shape=4.0, scale=0.25, size=n_worlds) - 1.0) * 2.30
                 mu = float(np.mean(col))
                 sigma = float(np.std(col, ddof=1))
 
@@ -424,7 +430,7 @@ def gcp_healthcare_data_engine_fhir_mimic_bridge(
     depth = max(1, min(6, int(rough_path_depth)))
     channels_d = 5  # (time, ECG_II, ABP_MAP, Pleth_SpO2, Resp_Impedance)
 
-    # Möbius function for small integers k <= 6
+    # Mobius function for small integers k <= 6
     mobius = {1: 1, 2: -1, 3: -1, 4: 0, 5: -1, 6: 1}
     sig_dim = sum(channels_d**k for k in range(1, depth + 1))
 
@@ -513,7 +519,11 @@ def gcp_cloud_run_mcp_and_agent_starter_telemetry(
 def run_gcp_ml_design_patterns_and_agent_workbench_suite() -> dict[str, Any]:
     """Execute a deterministic end-to-end verification of all 6 Wave 10 GCP & RunPod kernels."""
     rng = np.random.default_rng(42)
-    team_samples = rng.normal(loc=218.0, scale=38.0, size=2500).clip(min=85.0)
+    reg_u = rng.random(2500)
+    lead_yds = rng.gamma(shape=18.5, scale=10.4, size=2500)
+    neut_yds = rng.gamma(shape=24.0, scale=9.25, size=2500)
+    trail_yds = rng.gamma(shape=27.5, scale=9.35, size=2500)
+    team_samples = np.where(reg_u < 0.28, lead_yds, np.where(reg_u < 0.72, neut_yds, trail_yds)).clip(min=85.0)
     reframing_res = ml_pattern_probabilistic_distribution_reframing(
         team_total_samples=team_samples,
         player_shares={

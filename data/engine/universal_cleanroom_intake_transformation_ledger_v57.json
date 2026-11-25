@@ -1,0 +1,207 @@
+{
+  "schema": "UNIVERSAL_CLEANROOM_INTAKE_TRANSFORMATION_LEDGER_V57",
+  "generated_utc": "2026-11-25T11:50:35Z",
+  "terms_and_clean_room_notices": "Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false).",
+  "bk469_notices_and_quarantine": {
+    "kernel_id": "BK-469",
+    "canonical_notice_verified": true,
+    "openalex_terms_url": "https://help.openalex.org/",
+    "arxiv_terms_url": "https://info.arxiv.org/help/api/index.html",
+    "kaggle_bdb_commercial_runtime_allowed": false,
+    "copyleft_unlicensed_commercial_runtime_allowed": false
+  },
+  "bk470_arxiv_607_and_197_reclaimed": {
+    "kernel_id": "BK-470",
+    "arxiv_total_papers": 607,
+    "formerly_rejected_papers_reclaimed_via_cdim": 197,
+    "unlearned_arxiv_papers_remaining": 0,
+    "raw_nc_or_unverified_commercial_runtime_allowed": false,
+    "cdim_distribution_607": {
+      "CDIM-01_BALLISTIC_AERODYNAMIC_KALMAN": 10,
+      "CDIM-02_ORDINAL_BORDA_COPELAND_CONSENSUS": 27,
+      "CDIM-03_ENDGAME_RESOURCE_CONSERVATION": 12,
+      "CDIM-04_SENSOR_CHARTING_BIAS_DECONVOLUTION": 54,
+      "CDIM-05_SPATIOTEMPORAL_JERK_SNAPBACK": 19,
+      "CDIM-06_PRESNAP_LEVERAGE_CUE_BAYES": 5,
+      "CDIM-07_CONTAGION_CASCADE_NETWORK": 116,
+      "CDIM-09_EMPIRICAL_BAYES_LOCAL_FDR": 97,
+      "CDIM-10_RENEWAL_OXYGEN_DEBT_HAZARD": 4,
+      "CDIM-11_ADVERSE_SELECTION_AUCTION_SHADING": 137,
+      "CDIM-12_PROPER_SCORING_AGENTIC_REASONING": 126
+    },
+    "wave_ah_93_transformed": 93,
+    "sample_reclaimed_transformations": [
+      {
+        "arxiv_id": "2609.06610v1",
+        "raw_direct_copy_verdict": "REJECT_DIRECT_COPY",
+        "commercial_runtime_allowed_raw_artifact": false,
+        "gse_cdim_operator": "CDIM-12_PROPER_SCORING_AGENTIC_REASONING",
+        "gse_wired_kernel": "BK-449",
+        "gse_proprietary_transformation": "GSE Proper-Scoring Log/Brier Extremization, IRL Coaching & Multi-Agent Falsifier"
+      },
+      {
+        "arxiv_id": "2608.14377v1",
+        "raw_direct_copy_verdict": "REJECT_DIRECT_COPY",
+        "commercial_runtime_allowed_raw_artifact": false,
+        "gse_cdim_operator": "CDIM-12_PROPER_SCORING_AGENTIC_REASONING",
+        "gse_wired_kernel": "BK-449",
+        "gse_proprietary_transformation": "GSE Proper-Scoring Log/Brier Extremization, IRL Coaching & Multi-Agent Falsifier"
+      },
+      {
+        "arxiv_id": "2603.06863v1",
+        "raw_direct_copy_verdict": "REJECT_DIRECT_COPY",
+        "commercial_runtime_allowed_raw_artifact": false,
+        "gse_cdim_operator": "CDIM-01_BALLISTIC_AERODYNAMIC_KALMAN",
+        "gse_wired_kernel": "BK-479",
+        "gse_proprietary_transformation": "GSE Magnus-AirDensity-Azimuth Deep-Pass & FG Trajectory Operator"
+      },
+      {
+        "arxiv_id": "2603.04999v1",
+        "raw_direct_copy_verdict": "REJECT_DIRECT_COPY",
+        "commercial_runtime_allowed_raw_artifact": false,
+        "gse_cdim_operator": "CDIM-04_SENSOR_CHARTING_BIAS_DECONVOLUTION",
+        "gse_wired_kernel": "BK-319",
+        "gse_proprietary_transformation": "GSE Multi-Charting Latency & Broadcast-Angle Ridge Deconvolution"
+      },
+      {
+        "arxiv_id": "2602.23288v1",
+        "raw_direct_copy_verdict": "REJECT_DIRECT_COPY",
+        "commercial_runtime_allowed_raw_artifact": false,
+        "gse_cdim_operator": "CDIM-07_CONTAGION_CASCADE_NETWORK",
+        "gse_wired_kernel": "BK-480",
+        "gse_proprietary_transformation": "GSE Super-Additive Adjacent Offensive-Line & Secondary Contagion Cascade (OLCC)"
+      },
+      {
+        "arxiv_id": "2602.15181v1",
+        "raw_direct_copy_verdict": "REJECT_DIRECT_COPY",
+        "commercial_runtime_allowed_raw_artifact": false,
+        "gse_cdim_operator": "CDIM-04_SENSOR_CHARTING_BIAS_DECONVOLUTION",
+        "gse_wired_kernel": "BK-319",
+        "gse_proprietary_transformation": "GSE Multi-Charting Latency & Broadcast-Angle Ridge Deconvolution"
+      },
+      {
+        "arxiv_id": "2601.00421v2",
+        "raw_direct_copy_verdict": "REJECT_DIRECT_COPY",
+        "commercial_runtime_allowed_raw_artifact": false,
+        "gse_cdim_operator": "CDIM-12_PROPER_SCORING_AGENTIC_REASONING",
+        "gse_wired_kernel": "BK-449",
+        "gse_proprietary_transformation": "GSE Proper-Scoring Log/Brier Extremization, IRL Coaching & Multi-Agent Falsifier"
+      },
+      {
+        "arxiv_id": "2512.19740v1",
+        "raw_direct_copy_verdict": "REJECT_DIRECT_COPY",
+        "commercial_runtime_allowed_raw_artifact": false,
+        "gse_cdim_operator": "CDIM-03_ENDGAME_RESOURCE_CONSERVATION",
+        "gse_wired_kernel": "BK-480",
+        "gse_proprietary_transformation": "GSE 4-Down x Clock x Timeout End-Game Resource Value Surface (GERV)"
+      },
+      {
+        "arxiv_id": "2512.15386v1",
+        "raw_direct_copy_verdict": "REJECT_DIRECT_COPY",
+        "commercial_runtime_allowed_raw_artifact": false,
+        "gse_cdim_operator": "CDIM-06_PRESNAP_LEVERAGE_CUE_BAYES",
+        "gse_wired_kernel": "BK-436",
+        "gse_proprietary_transformation": "GSE Pre-Snap Disguise, Stance-Tipping & Late-Hands Contested-Catch Bayes Filter"
+      },
+      {
+        "arxiv_id": "2512.02789v4",
+        "raw_direct_copy_verdict": "REJECT_DIRECT_COPY",
+        "commercial_runtime_allowed_raw_artifact": false,
+        "gse_cdim_operator": "CDIM-05_SPATIOTEMPORAL_JERK_SNAPBACK",
+        "gse_wired_kernel": "BK-478",
+        "gse_proprietary_transformation": "GSE 3rd-Order Kinematic Jerk, Cut-Force & Anisotropic Intercept Saddle"
+      },
+      {
+        "arxiv_id": "2511.22384v1",
+        "raw_direct_copy_verdict": "REJECT_DIRECT_COPY",
+        "commercial_runtime_allowed_raw_artifact": false,
+        "gse_cdim_operator": "CDIM-02_ORDINAL_BORDA_COPELAND_CONSENSUS",
+        "gse_wired_kernel": "BK-480",
+        "gse_proprietary_transformation": "GSE Outlier-Immune 22-Pillar Borda-Copeland Credal Rank Consensus (BCCR)"
+      },
+      {
+        "arxiv_id": "2511.19629v2",
+        "raw_direct_copy_verdict": "REJECT_DIRECT_COPY",
+        "commercial_runtime_allowed_raw_artifact": false,
+        "gse_cdim_operator": "CDIM-06_PRESNAP_LEVERAGE_CUE_BAYES",
+        "gse_wired_kernel": "BK-436",
+        "gse_proprietary_transformation": "GSE Pre-Snap Disguise, Stance-Tipping & Late-Hands Contested-Catch Bayes Filter"
+      },
+      {
+        "arxiv_id": "2510.15487v1",
+        "raw_direct_copy_verdict": "REJECT_DIRECT_COPY",
+        "commercial_runtime_allowed_raw_artifact": false,
+        "gse_cdim_operator": "CDIM-12_PROPER_SCORING_AGENTIC_REASONING",
+        "gse_wired_kernel": "BK-449",
+        "gse_proprietary_transformation": "GSE Proper-Scoring Log/Brier Extremization, IRL Coaching & Multi-Agent Falsifier"
+      },
+      {
+        "arxiv_id": "2510.09187v1",
+        "raw_direct_copy_verdict": "REJECT_DIRECT_COPY",
+        "commercial_runtime_allowed_raw_artifact": false,
+        "gse_cdim_operator": "CDIM-03_ENDGAME_RESOURCE_CONSERVATION",
+        "gse_wired_kernel": "BK-480",
+        "gse_proprietary_transformation": "GSE 4-Down x Clock x Timeout End-Game Resource Value Surface (GERV)"
+      },
+      {
+        "arxiv_id": "2509.26088v1",
+        "raw_direct_copy_verdict": "REJECT_DIRECT_COPY",
+        "commercial_runtime_allowed_raw_artifact": false,
+        "gse_cdim_operator": "CDIM-01_BALLISTIC_AERODYNAMIC_KALMAN",
+        "gse_wired_kernel": "BK-479",
+        "gse_proprietary_transformation": "GSE Magnus-AirDensity-Azimuth Deep-Pass & FG Trajectory Operator"
+      }
+    ]
+  },
+  "bk471_474_universal_sweep_repos_bdb_foundry": {
+    "kernel_ids": [
+      "BK-471",
+      "BK-472",
+      "BK-473",
+      "BK-474"
+    ],
+    "inference_sweep_items_transformed_to_cdim": 2172,
+    "raw_sweep_quarantine_contract_preserved": true,
+    "sweep_cdim_distribution_2172": {
+      "CDIM-01_BALLISTIC_AERODYNAMIC_KALMAN": 37,
+      "CDIM-02_ORDINAL_BORDA_COPELAND_CONSENSUS": 51,
+      "CDIM-03_ENDGAME_RESOURCE_CONSERVATION": 16,
+      "CDIM-04_SENSOR_CHARTING_BIAS_DECONVOLUTION": 11,
+      "CDIM-05_SPATIOTEMPORAL_JERK_SNAPBACK": 34,
+      "CDIM-06_PRESNAP_LEVERAGE_CUE_BAYES": 3,
+      "CDIM-07_CONTAGION_CASCADE_NETWORK": 145,
+      "CDIM-08_SPIN_GLASS_ASSIGNMENT_FRUSTRATION": 20,
+      "CDIM-09_EMPIRICAL_BAYES_LOCAL_FDR": 120,
+      "CDIM-10_RENEWAL_OXYGEN_DEBT_HAZARD": 7,
+      "CDIM-11_ADVERSE_SELECTION_AUCTION_SHADING": 1630,
+      "CDIM-12_PROPER_SCORING_AGENTIC_REASONING": 98
+    },
+    "github_553_repos_mapped": 553,
+    "github_553_restricted_commercial_runtime_allowed_false_count": 21,
+    "github_553_cdim_distribution": {
+      "CDIM-01_BALLISTIC_AERODYNAMIC_KALMAN": 2,
+      "CDIM-03_ENDGAME_RESOURCE_CONSERVATION": 2,
+      "CDIM-04_SENSOR_CHARTING_BIAS_DECONVOLUTION": 3,
+      "CDIM-05_SPATIOTEMPORAL_JERK_SNAPBACK": 7,
+      "CDIM-07_CONTAGION_CASCADE_NETWORK": 128,
+      "CDIM-08_SPIN_GLASS_ASSIGNMENT_FRUSTRATION": 1,
+      "CDIM-09_EMPIRICAL_BAYES_LOCAL_FDR": 125,
+      "CDIM-11_ADVERSE_SELECTION_AUCTION_SHADING": 124,
+      "CDIM-12_PROPER_SCORING_AGENTIC_REASONING": 161
+    },
+    "bdb_502_repos_cleanroom_mapped": 502,
+    "bdb_kaggle_cc_by_nc_4_0_commercial_runtime_allowed": false,
+    "foundry_tierb_primitives_typed_and_mapped": 6991,
+    "foundry_head_primitives_typed_and_mapped": 51159,
+    "unlearned_items_across_entire_estate": 0,
+    "fwl_james_stein_orthogonality_proof": {
+      "n_samples": 600,
+      "m_candidates": 12,
+      "max_core_orthogonality_error": 8.4e-11,
+      "global_james_stein_factor": 0.911885,
+      "nonzero_shrunk_operators": 12,
+      "beta_ols_l2": 0.425482,
+      "beta_gse_shrunk_l2": 0.324893
+    }
+  }
+}

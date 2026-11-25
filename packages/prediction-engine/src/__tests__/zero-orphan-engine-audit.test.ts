@@ -16,6 +16,7 @@ import {
   computeCleanPocketPassingSuccessSplit,
 } from "../expected-metrics/situational-expected-metrics-catalog.js";
 import {
+  MODULE_NAMESPACE_REGISTRY,
   REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES,
   evaluateZeroOrphanExpectedMetricsOverlay,
 } from "../nfl/zero-orphan-expected-metrics-bridge.js";
@@ -40,7 +41,7 @@ import {
 } from "../expected-metrics/batch3-sports-physics-bridge.js";
 
 describe("Zero-Orphan GSE Engine Audit & W1-W14 / F2-F3 Dossier Calculators", () => {
-  it("verifies zero orphaned non-test modules across src/expected-metrics and src/nfl", () => {
+  it("verifies zero orphaned non-test modules across src/expected-metrics and src/nfl with live ES bindings", () => {
     const expectedMetricsDir = resolve(__dirname, "../expected-metrics");
     const nflDir = resolve(__dirname, "../nfl");
 
@@ -52,10 +53,14 @@ describe("Zero-Orphan GSE Engine Audit & W1-W14 / F2-F3 Dossier Calculators", ()
     );
 
     for (const file of emFiles) {
-      expect(REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES).toContain(`expected-metrics/${file}`);
+      const id = `expected-metrics/${file}`;
+      expect(REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES).toContain(id);
+      expect(MODULE_NAMESPACE_REGISTRY[id]).toBeDefined();
     }
     for (const file of nflFiles) {
-      expect(REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES).toContain(`nfl/${file}`);
+      const id = `nfl/${file}`;
+      expect(REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES).toContain(id);
+      expect(MODULE_NAMESPACE_REGISTRY[id]).toBeDefined();
     }
   });
 

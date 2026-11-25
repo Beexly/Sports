@@ -6,7 +6,7 @@ and zero Neon sleep-window wakeups:
   1. Great Expectations-style Fail-Closed Data Contracts (`validate_lakehouse_expectations`)
   2. Evidently-style PSI Feature Drift & Rolling Calibration Decay Monitor (`compute_psi_and_calibration_drift`)
   3. MLflow + OpenLineage Immutable Experiment & Data-Lineage Ledger (`log_mlflow_openlineage_run`)
-  4. Mem0 / Letta Persistent Episodic Betting Memory (`EpisodicBettingMemory`) — remembers exact
+  4. Mem0 / Letta Persistent Episodic Betting Memory (`EpisodicBettingMemory`) -- remembers exact
      causal failure & win archetypes (stale rosters, backup QB shocks, 4th-down coach suppression,
      wind/dome shock, high-confluence snap+vacancy breakouts) and critiques every live candidate pick!
 """
@@ -833,6 +833,246 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Phase 111 Sovereign V49 Promotion-Gate Law (BK-351..BK-354): evaluate every new feature bind on identical paired events with Empirical-Bernstein 90% LCB > delta_prac (0.000050) + Anti-DEC-062 identity/oracle checks; record verbatim KILLED (net_sack_ledger_diff), PARKED (dime/sticks/q4 routed strictly to Prop/YAC/Tale-of-the-Tape surfaces), and SHADOW (schedule_rest_days_diff 0.216662 Brier held as Credal Pillar #17) verdicts without corrupting the 0.216715 Game-ML champion.",
         "confidence_impact": "HOLD_CHAMPION_UNTIL_EB_LCB_CLEARS_DELTA_PRAC",
     },
+    {
+        "lesson_id": "MEM-81",
+        "type": "HARD_RULE",
+        "domain": "alphaxiv_85paper_memo_superset_and_zero_placeholder_hygiene",
+        "condition": "arxiv_paper_corpus_ingestion_or_registry_update",
+        "rule": "Phase 113 alphaXiv 85-Paper Superset Law (BK-381): maintain exact superset parity between Wave AF's 84-paper lockstep registry and V51's 85-paper metadata registry (33 Thread-1 + 51 Thread-2 + MeMo 2605.15156) with full arXiv Atom API metadata, 0 placeholder titles, 0 duplicates, and repaired paste-concatenation/swap IDs.",
+        "confidence_impact": "ENFORCE_85PAPER_ATOM_METADATA_AND_ZERO_PLACEHOLDERS",
+    },
+    {
+        "lesson_id": "MEM-82",
+        "type": "HARD_RULE",
+        "domain": "section9_11_133repos_kaggle_bdb2027_and_open_items_governance",
+        "condition": "external_repo_kaggle_ingest_or_crawler_firecrawl_secret_check",
+        "rule": "Phase 113 Section 9-11 Estate Law (BK-382..BK-384): enforce GPL/non-predictive 0.0-weight quarantine across all 133 cataloged GitHub repos, CC BY-NC 4.0 clean-room isolation on Kaggle BDB 2027, local ngs_receiving_2016_2026.csv.gz (+196 rows) supersession, 0 public crawler middleware blocks, 0 live Firecrawl /v1 endpoints, sacred pbp_2026_w1_w10/w11 ring-fence, and zero invented OAuth secrets.",
+        "confidence_impact": "ENFORCE_133REPO_QUARANTINE_AND_ZERO_FAKE_SECRETS",
+    },
+    {
+        "lesson_id": "MEM-83",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "hvz_variance_overlap_milp_and_clark_emax_gpp_ceiling",
+        "condition": "dk_gpp_multi_entry_lineup_portfolio_selection",
+        "rule": "Phase 114 HVZ & Clark Ceiling Law (BK-386; arXiv:1604.01455, 2112.07002, 2111.02859): in multi-entry GPP tournaments, decorrelated high-variance game stacks under Hunter-Vielma-Zaman overlap caps achieve +5.91 DK pts higher exact Clark E[max(L1, L2)] ceiling (62.49 vs 56.58) than high-overlap mean-only chalk traps, while masked log-Sinkhorn guarantees exact 0.0 mass on Out/IR slots.",
+        "confidence_impact": "+1_HVZ_CLARK_DECORRELATED_GPP_STACK",
+    },
+    {
+        "lesson_id": "MEM-84",
+        "type": "HARD_RULE",
+        "domain": "blom_copula_2026_qb_wr1_tail_vs_compounding_4leg_sgp_vig_trap",
+        "condition": "same_game_parlay_or_qb_wr1_correlated_prop_combo",
+        "rule": "Phase 114 Copula vs Parlay-Vig Law (BK-387; arXiv:2611.10152, 2603.26620, 2607.14430): across 299 real 2026 NFL team-games, QB pass yds + WR1 rec yds 75th-pct joint exceedance is 14.95% vs 6.38% independence (2.345x), yet 4-leg SGP compounding overround reaches 19.46% -- route positive QB+WR1 correlation to DFS GPP stacks while quarantining multi-leg SGPs under Stage-5.",
+        "confidence_impact": "QUARANTINE_4LEG_SGP_VIG_TRAP_ROUTE_TO_DFS_STACK",
+    },
+    {
+        "lesson_id": "MEM-85",
+        "type": "METHODOLOGY_LAW",
+        "domain": "blown_lead_paradox_doob_stopping_time_and_2026_pep_nflwar",
+        "condition": "live_ingame_wp_interpretation_or_defender_qb_attribution",
+        "rule": "Phase 114 Blown-Lead & Attribution Law (BK-388..BK-389; arXiv:2601.18774, 2407.08508, 1802.00998): across 149 non-tie 2026 NFL games, 21.48% feature a >=80% WP blown lead because both teams can cross 80% in seesaw games (181 crossings), while Doob first-passage overshoot at WP>=90% (7.82%) aligns within 0.95 pp of empirical 6.88%; credit interior stops via PEP (Q.Williams +27.10 EP) and QBs via replacement-level nflWAR (J.Burrow +3.97 WAR).",
+        "confidence_impact": "ACCOUNT_FOR_SEESAW_DUAL_CROSSINGS_AND_PEP_NFLWAR",
+    },
+    {
+        "lesson_id": "MEM-86",
+        "type": "HARD_RULE",
+        "domain": "bimodal_88h_shortweek_asymmetric_circadian_and_18pillar_credal_v51",
+        "condition": "thanksgiving_tnf_short_week_or_eastbound_body_clock_or_v51_credal_gate",
+        "rule": "Phase 115 Sovereign V51 Universe & 18-Pillar Law (BK-390..BK-392): resolve NaN stadium roofs safely for retractable-roof venues (ARI/ATL/DAL/HOU/IND -> closed); model 88h Thanksgiving/TNF turnarounds with bimodal tau_glycogen=28h vs tau_sarcomere=74h recovery and 0.67 vs 1.00 h/d Eastbound circadian lag, holding asymmetric_circadian_adv (0.216385 OOS Brier, -33.0 bps raw gain, Ville E=1.5464) as Shadow Pillar #18 inside the 18-Pillar Credal Polytope (100.0% containment, 91.03% Top-5% accuracy).",
+        "confidence_impact": "ENFORCE_NAN_SAFE_ROOF_AND_18PILLAR_CIRCADIAN_SHADOW",
+    },
+    {
+        "lesson_id": "MEM-87",
+        "type": "METHODOLOGY_LAW",
+        "domain": "nflfastr_pr618_net_next_possession_kickoff_ep_and_hierarchical_fg",
+        "condition": "fourth_down_or_drive_scoring_valuation_in_2026_dynamic_kickoff_regime",
+        "rule": "Phase 117 Net-Scoring-EP Law (BK-397; nflfastR PR #618 + @nfl_simulator): across 1,531 real 2026 kickoff drives, receiving offenses start at own 30.49 with EP_opp_kickoff = +1.0720 (vs +0.92 legacy 25-yd touchbacks), reducing net TD value to +5.8880 pts and net FG value to +1.9280 pts while a missed 55-yd FG gifts +1.7923 opponent midfield EP; price FGs via partial-pooled kicker + weather curves (30 yd 96.4%, 45 yd 85.1%, 55 yd 67.3%).",
+        "confidence_impact": "PRICE_SCORING_PLAYS_NET_OF_2026_KICKOFF_EP",
+    },
+    {
+        "lesson_id": "MEM-88",
+        "type": "CALIBRATION_LAW",
+        "domain": "marcel_rushing_ypc_shrinkage_and_negbin_carry_overdispersion",
+        "condition": "small_sample_rusher_under_40_carries_with_inflated_ypc",
+        "rule": "Phase 117 Marcel & NegBin Rushing Law (BK-398; EQUATIONS-MASTER EQ-MAT-0038 + Gelman BDA3 p.145): shrink observed YPC toward the 2026 league prior (4.42 YPC) with K_ypc=110 carries to eliminate +2-yard median bias on small-sample hot backs, and model weekly carries via Gamma-Poisson Negative Binomial dispersion rather than thin-tailed Poisson.",
+        "confidence_impact": "SHRINK_SMALL_SAMPLE_HOT_YPC_TOWARD_PRIOR",
+    },
+    {
+        "lesson_id": "MEM-89",
+        "type": "HARD_RULE",
+        "domain": "sticky_usage_shares_vs_noisy_td_rates_on_injury_vacancy",
+        "condition": "starter_ruled_out_usage_and_td_vacancy_reallocation",
+        "rule": "Phase 117 Real-2026 ICC Vacancy Law (BK-398; EQUATIONS-MASTER EQ-W8BOOK-048 + @HaydenWinks): on real 2026 NFL weekly data, RB carry share (ICC=0.7205) and WR target share (ICC=0.5171) are 38x-166x stickier than RB TD/carry (ICC=0.0190) and WR TD/target (ICC=0.0031) -- reallocate vacated shares across active group/TE room via Dirichlet renormalization, but shrink vacated TD rates heavily toward team TD prior.",
+        "confidence_impact": "TRANSFER_STICKY_SHARES_SHRINK_NOISY_VACATED_TDS",
+    },
+    {
+        "lesson_id": "MEM-90",
+        "type": "CALIBRATION_LAW",
+        "domain": "robustdfs_psd_ellipsoidal_cmain7_ownership_and_conditional_late_swap",
+        "condition": "dfs_gpp_portfolio_optimization_or_pending_late_news_slate",
+        "rule": "Phase 117 RobustDFS & Late-Swap Law (BK-400; Mbeledogu 2023 + Haugh-Singal 2021 + @cmain7 + @ToeTagginTambo): project empirical player covariance onto PSD cone (min_eig >= 1e-4), penalize parameter estimation error via ellipsoidal robustness, de-flatten ownership curves by band/position (10-25% mid-QB -3.6%, 25-50% TE +3.8%), and compute two-state (IN vs OUT) conditional ownership before late-swap lock.",
+        "confidence_impact": "ENFORCE_PSD_ROBUST_DFS_AND_CONDITIONAL_LATE_SWAP",
+    },
+    {
+        "lesson_id": "MEM-91",
+        "type": "HARD_RULE",
+        "domain": "barber_nonexchangeable_conformal_murphy_reliability_and_sample_size_cert",
+        "condition": "claim_certification_under_n_cert_or_model_promotion_gate",
+        "rule": "Phase 117-118 Sample-Size & Murphy Gate Law (BK-401, BK-403; Barber 2022 + Murphy 1973 + @BettingIsCool): certifying a true 55% bettor at -110 (52.381% breakeven) requires 977-1,387 settled bets (2,564-3,641 at 54%), so CLV and walk-forward Murphy Reliability (0.001239 on V52 Champion) govern promotion alongside Paired Empirical-Bernstein LCB_90 >= +0.000050.",
+        "confidence_impact": "GATE_EDGE_CLAIMS_ON_SAMPLE_POWER_AND_MURPHY_RELIABILITY",
+    },
+    {
+        "lesson_id": "MEM-92",
+        "type": "HARD_RULE",
+        "domain": "sweep60day_553_repo_security_firewall_and_wikitrace_provenance",
+        "condition": "external_repo_ingestion_or_memory_rule_promotion",
+        "rule": "Phase 116 Governance & WikiTrace Law (BK-393..BK-396, BK-405; yukyeongleee/wikitrace + SWEEP-60DAY-MASTER): enforce hard quarantine on 7 offensive/ban-evasion repos (incl. undetectable-fingerprint-browser), isolate 8 AGPL/GPL and 5 NC repos to clean-room math, respect 7 Garrett-gated and 3 Hermes-assigned gap boundaries, and block any memory claim lacking WikiTrace {source_id, artifact_or_commit, empirical_metric}.",
+        "confidence_impact": "QUARANTINE_UNGROUNDED_CLAIMS_AND_OFFENSIVE_REPOS",
+    },
+    {
+        "lesson_id": "MEM-93",
+        "type": "CALIBRATION_LAW",
+        "domain": "bdb2020_zoo_199bin_crps_and_permutation_invariant_yardage_pmf",
+        "condition": "rushing_or_receiving_yardage_prop_tail_pricing",
+        "rule": "Phase 122 BDB 2020 Zoo CRPS Law (BK-433; Singer & Gordeev 2020): price NFL rushing and receiving yardage distributions via 199-bin [-99..+99] skewed discrete PMFs rather than symmetric Gaussian approximations (+5.901% OOS CRPS gain on 3,841 2026 W6-W10 rushes and +4.155% on 2,954 receptions, S_11xS_10 permutation error 7.1e-15).",
+        "confidence_impact": "USE_199BIN_SKEWED_CRPS_PMF_OVER_SYMMETRIC_GAUSSIAN",
+    },
+    {
+        "lesson_id": "MEM-94",
+        "type": "HARD_RULE",
+        "domain": "bdb2025_dome_silent_count_cadence_and_low_playclock_unblocked_pressure",
+        "condition": "road_offense_in_closed_dome_or_slow_huddle_low_playclock_qb",
+        "rule": "Phase 122 Cadence & Unblocked-Pressure Law (BK-434; Bajaj & Sandwar BDB25 + Nguyen & Yurko arXiv:2502.16313 + Brahme et al. arXiv:2609.33664): across 75,738 real 2024+2026 plays, road offenses in domes suffer +22.03% more False Start/Delay penalties (2.088% vs 1.711%, p=0.0365, -0.4671/100 plays net DiD wedge), and across 9,736 BDB25 dropbacks, playClock<=3s spikes unblocked pressure +34.88% (9.389% vs 6.961%, p=0.0086, -0.6015 EPA/dropback).",
+        "confidence_impact": "PENALIZE_ROAD_DOME_SLOW_CLOCK_QB_BOOST_OPP_DST",
+    },
+    {
+        "lesson_id": "MEM-95",
+        "type": "METHODOLOGY_LAW",
+        "domain": "bdb2026_ball_node_entmax15_d2_equivariance_and_ghostbusters_redepe",
+        "condition": "ball_in_air_coverage_evaluation_or_wr_vs_man_post_matchup",
+        "rule": "Phase 122 Ball-Node Entmax15 & Ghostbusters Law (BK-435, BK-436; Ferraz BDB26 Winner + Takoi/Mifune Gold + Yurko AoAS 2026 + SumerSupplement 173,150 rows): isolate ball_land as a 23rd graph node under alpha=1.5 Entmax sparse attention (exact 0.0 ball noise on backside man CBs, D_2 error 7.1e-15) and combine Ghost Defender closing EPA with redEPA deterrence (MAN targeted 20.15% vs POST safety 0.36%, 55.79x ratio).",
+        "confidence_impact": "COUPLE_GHOST_CLOSING_EPA_WITH_REDEPE_TARGET_DETERRENCE",
+    },
+    {
+        "lesson_id": "MEM-96",
+        "type": "FALSIFICATION_LAW",
+        "domain": "agarwal_2026_tda_persistent_homology_sparse_defender_boundary",
+        "condition": "spatial_formation_feature_extraction_on_11_or_fewer_defenders",
+        "rule": "Phase 121-122 Sparse Point-Cloud TDA Boundary Law (BK-431, BK-435; Agarwal 2026 doi:10.20944/preprints202607.1646.v1): on sparse 7-11 coverage-defender point clouds (1,360 BDB21 plays), Vietoris-Rips persistent homology degrades OOS AUC (0.6742 vs 0.6811 baseline) -- enforce continuous Convex Hull Area + Nearest-Defender Distance + Centroid Spread over TDA when N_def <= 11.",
+        "confidence_impact": "PREFER_CONTINUOUS_CONVEX_HULL_GEOMETRY_OVER_SPARSE_TDA",
+    },
+    {
+        "lesson_id": "MEM-97",
+        "type": "CALIBRATION_LAW",
+        "domain": "bdb2022_coffin_corner_punt_ep_and_clutch_kicker_icing_confounding",
+        "condition": "punt_field_position_or_end_of_half_iced_field_goal_pricing",
+        "rule": "Phase 122 Special-Teams & Icing Law (BK-438; Ritchie et al. BDB22 + Gonzalez Sanchez & Yurko CHANCE 2024): on 1,153 real 2026 punts, coffin-corner OOB inside-20 punts gain +0.5841 EPA over touchbacks (+0.2132 vs -0.3709), while across 304 clutch 2024+2026 FGs, iced kicks average 5.01 yds shorter (37.90 vs 42.91 yds) -- apply EB-shrunk distance-controlled FGOE (-1.43%) rather than unadjusted make rates.",
+        "confidence_impact": "DECONFOUND_KICKER_ICING_DISTANCE_AND_PRICE_COFFIN_CORNER_EP",
+    },
+    {
+        "lesson_id": "MEM-98",
+        "type": "CALIBRATION_LAW",
+        "domain": "bdb2027_10hz_cut_force_brk_plus_vs_stopwatch_and_shadowline_db_shrinkage",
+        "condition": "rookie_or_breakout_wr_db_combine_translation_to_nfl_props",
+        "rule": "Phase 122 BDB 2027 Combine Sensor Law (BK-439; Kelley Cut Force + egorfm BRK+ + usufalbaz KTD + BROCKUGANDA SHADOWLINE): across 98 qualified 2025-2026 NFL WRs, 40-yd dash tracks aDOT (r=-0.2824, p=0.0111) rather than separation (p=0.080) and 3-cone fails raw separation (p=0.753); weight 10Hz Cut Force (v*|omega|/g, r_disatt=0.4514) and BRK+ for breaking-route WR sleepers, while shrinking small-n DB drill metrics (n=23, p=0.322) via w=n/(n+60).",
+        "confidence_impact": "WEIGHT_10HZ_CUTFORCE_BRK_FOR_WRS_SHRINK_SMALL_N_DB_DRILLS",
+    },
+    {
+        "lesson_id": "MEM-99",
+        "type": "HARD_RULE",
+        "domain": "w11_mnf_uncatalyzed_prop_under_spray_ban",
+        "condition": "single_game_prop_under_without_injury_or_weather_catalyst",
+        "rule": "Phase 124 Week 11 MNF CIN@WAS Settlement Law (BK-447): spraying correlated single-game player-prop UNDERS without an explicit injury pitch-count or >=16 mph weather catalyst suffers severe correlation drawdown when pace accelerates in H2 (CIN 20, WAS 22 after 0-0 1Q). Enforce <=1 play/game and require explicit structural catalyst on UNDERS.",
+        "confidence_impact": "BLOCK_UNCATALYZED_PROP_UNDER_SPRAY",
+    },
+    {
+        "lesson_id": "MEM-100",
+        "type": "CALIBRATION_LAW",
+        "domain": "prob_percentage_vs_unit_interval_scale_guard",
+        "condition": "ingesting_heterogeneous_csv_model_prob_or_edge_columns",
+        "rule": "Phase 124 Unit-Interval Scale Law (BK-448): historical CSV probability/edge columns mixing [0,1] decimals with [0,100] percentages corrupt calibration gap metrics by 62.5x if un-normalized. Always pass ingested probability/edge fields through unit-interval normalization (`>1.0 -> /100.0`) before ECE/Brier computation.",
+        "confidence_impact": "ENFORCE_UNIT_INTERVAL_PROB_NORMALIZATION",
+    },
+    {
+        "lesson_id": "MEM-101",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "ziebart_maxent_irl_coaching_playcall_reward",
+        "condition": "trailing_or_short_yardage_coach_aggression_regime",
+        "rule": "Phase 125 Ziebart MaxEnt IRL Law (BK-449): across 21,889 real 2026 W1-W11 plays, coaching staffs exhibit stable latent aggression offsets (top 2026 pass-over-expected staffs: CIN +0.114, GB +0.094, KC +0.054; most conservative: LAC -0.084, TB -0.080, MIA -0.077). Condition sequential snap priors on fitted MaxEnt IRL reward weights.",
+        "confidence_impact": "+1_COACH_IRL_CATALYST",
+    },
+    {
+        "lesson_id": "MEM-102",
+        "type": "CALIBRATION_LAW",
+        "domain": "tibshirani_barber_finite_sample_conformal_test_mass",
+        "condition": "weighted_conformal_prediction_under_covariate_or_temporal_shift",
+        "rule": "Phase 127 Weighted Conformal Denominator Law (BK-457; Tibshirani et al. 2019 / Barber et al. 2023 AoS): omitting the test-point weight `+ w_{n+1}` from `(1 - alpha) * (sum w_i + w_{n+1})` under-covers in finite samples; always include `+ testWeight` in weighted conformal intervals.",
+        "confidence_impact": "REQUIRE_TEST_WEIGHT_IN_CONFORMAL_DENOMINATOR",
+    },
+    {
+        "lesson_id": "MEM-103",
+        "type": "FILED_NEGATIVE_RESULT",
+        "domain": "sys13_tasc_sys15_hmm_sys17_competing_ipw_empirical_gates",
+        "condition": "promoting_complex_state_space_or_causal_survival_machinery",
+        "rule": "Phase 125 Real-Data Gate Law (BK-450): on 2026 W1-W11 NFL data, SYS-13 TASC gains +2.52% RMSE (<10% gate -> PARKED), SYS-14 EP beats PFM-VB (0.6766 vs 0.6788 logloss -> EP ADOPTED), SYS-15 3-state drive HMM gains +0.00043 nats/obs (<0.02 gate -> PARKED), and SYS-17 IPW diverges 3.87% (<10% -> TAXONOMY_ONLY).",
+        "confidence_impact": "ENFORCE_EMPIRICAL_COMPLEXITY_GATES",
+    },
+    {
+        "lesson_id": "MEM-104",
+        "type": "HARD_QUARANTINE",
+        "domain": "stage5_sniper_12pct_divergence_and_16game_completeness",
+        "condition": "weekly_nfl_board_release",
+        "rule": "Phase 128 Stage-5 Completeness & Quarantine Law (BK-465..BK-466): evaluate 100% of scheduled NFL games (16/16 in Week 12) across all 5 coupled surfaces and strictly quarantine any claimed edge > 12.0% as PASS_MODEL_DIVERGENCE_AUDIT (`0` +24% stale-prior leaks).",
+        "confidence_impact": "ENFORCE_12PCT_QUARANTINE_AND_FULL_SLATE_COVERAGE",
+    },
+    {
+        "lesson_id": "MEM-105",
+        "type": "HARD_RULE",
+        "domain": "smcr_decoy_4state_questionable_workload_cliff",
+        "condition": "questionable_or_doubtful_skill_starter_prop_over",
+        "rule": "Phase 132 SMCR-Decoy Law (BK-477): across 83 real 2026 Questionable/Doubtful starter weeks, 43.86% of active starters suffer a snap-capped decoy or early-exit workload (<75% of baseline), causing naive binary availability models to overestimate snap share by +27.50% (0.496 vs 0.389). Always apply BK-477 4-state SMCR hurdle-beta haircut and reallocate vacated targets via Dirichlet simplex.",
+        "confidence_impact": "ENFORCE_SMCR_DECOY_HAIRCUT_ON_QUESTIONABLE_OVERS",
+    },
+    {
+        "lesson_id": "MEM-106",
+        "type": "CALIBRATION_LAW",
+        "domain": "dave_od_sdid_synthetic_control_and_io_shmm_drive_regimes",
+        "condition": "midseason_team_shock_or_predrive_regime_simulation",
+        "rule": "Phase 132 Sovereign Un-Parking Law (BK-475..BK-476): anchoring Synthetic DiD on 2025 DAVE priors + causal opponent-defense SOS (`GSE-DAVE-OD-SDiD`) cuts 2026 W7-W11 OOS RMSE by 11.34% vs Abadie Simplex SC, and conditioning drive transitions on pre-drive field/clock/fatigue covariates (`GSE-IO-SHMM`) gains +0.0233 nats/drive OOS across 3,595 drives.",
+        "confidence_impact": "USE_DAVE_OD_SDID_AND_COVARIATE_IO_SHMM",
+    },
+    {
+        "lesson_id": "MEM-107",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "kinematic_ellipsoid_saddle_and_6rung_stadium_physics",
+        "condition": "receiver_separation_or_extreme_stadium_density_wind",
+        "rule": "Phase 132 Physics Law (BK-478..BK-479): velocity-sheared anisotropic intercept ellipsoids (`GSE-Kinematic-Ellipsoid-Saddle`, AUC 0.7725 vs 0.6645 static Euclidean and 0.6109 isotropic VR on independent 2D Newtonian pursuit ODE trajectories) resolve the sparse-shell TDA null, while the 6-rung stadium physics ladder captures the +4.94 pt realized Dome vs >=16 mph outdoor wind total gap across 2,802 NFL games.",
+        "confidence_impact": "+1_KINEMATIC_AND_STADIUM_PHYSICS_CATALYST",
+    },
+    {
+        "lesson_id": "MEM-108",
+        "type": "HARD_RULE",
+        "domain": "olcc_adjacent_offensive_line_contagion_cascade",
+        "condition": "two_or_more_adjacent_ol_starters_out",
+        "rule": "Phase 132 Trench Contagion Law (BK-480 `OLCC`): adjacent OL absences (`LT+LG`, `LG+C`, `C+RG`, `RG+RT`) induce a super-additive stunt/twist communication surge (+0.085 pressure delta on LT+LG vs +0.058 on non-adjacent LT+RT) that propagates simultaneously to QB Pass Yds DOWN, Team Margin DOWN, and Opponent DST Sacks UP.",
+        "confidence_impact": "APPLY_SUPERADDITIVE_ADJACENT_OL_CONTAGION",
+    },
+    {
+        "lesson_id": "MEM-109",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "dsoh_pass_rush_anaerobic_oxygen_debt_deconfounded",
+        "condition": "defense_trailing_3drive_snaps_ge_24_open_field",
+        "rule": "Phase 132 Deconfounded Fatigue Law (BK-480 `DSOH`): raw all-field YPC against high-snap defenses is confounded by Red-Zone/short-yardage compression; on open-field plays (yardline_100 > 20), >=24 trailing 3-drive defensive snaps nearly triples Pass EPA/dropback (+0.0102 -> +0.0280 across 1,872 gassed pass plays) via 300-lb pass-rusher anaerobic oxygen debt.",
+        "confidence_impact": "+1_ANAEROBIC_PASS_RUSH_FATIGUE_BOOST",
+    },
+    {
+        "lesson_id": "MEM-110",
+        "type": "HARD_RULE",
+        "domain": "universal_clean_room_transformation_fwl_js_and_notices",
+        "condition": "ingesting_any_external_paper_repo_or_dataset",
+        "rule": "Phase 131 Universal Clean-Room Law (BK-469..BK-474): never discard off-domain papers or repos un-studied and never copy restricted data/copyleft code (`commercial_runtime_allowed: false` on Kaggle BDB CC BY-NC 4.0 & copyleft/unlicensed repos; preserve OpenAlex & arXiv Terms notices); map 100% of external insights into FWL-orthogonalized, Positive-Part James-Stein shrunk proprietary GSE operators verified via the 14x8 hand-in-hand Jacobian (BK-488).",
+        "confidence_impact": "ENFORCE_CLEANROOM_TRANSFORMATION_AND_HAND_IN_HAND_JACOBIAN",
+    },
 ]
 
 
@@ -904,6 +1144,35 @@ class EpisodicBettingMemory:
             warnings.append("MEM-78: Max-protecting (<=3 routes out) into a Spagnuolo/Shula robber-converting blitz adds intermediate robbers (2.33 def/route).")
         if bool(ctx.get("rb_committee_last5_ypc_flip_against", False)) and ctx.get("side") == "OVER":
             warnings.append("MEM-79: Last-5 backfield efficiency flip alert (RB2 >=35% share and >=+1.0 YPC edge) - season-long RB1 volume prior is stale.")
+        if int(ctx.get("parlay_legs", 1)) >= 4:
+            warnings.append("MEM-84: 4+ leg parlay compounds bookmaker overround (~19.5%) - quarantined under Stage-5 single-play discipline.")
+        if float(ctx.get("eastbound_unadjusted_circadian_hours", 0.0)) >= 1.5 and ctx.get("side") == "OVER":
+            warnings.append("MEM-86: Road team carries >=1.5h unadjusted Eastbound circadian lag (0.67 h/d resync rate).")
+        if int(ctx.get("season_carries", 999)) < 40 and float(ctx.get("raw_ypc", 0.0)) >= 5.5 and ctx.get("side") == "OVER":
+            warnings.append("MEM-88: Small-sample rusher (<40 carries, YPC >=5.5) - apply Marcel K=110 shrinkage toward 4.42 YPC prior.")
+        if bool(ctx.get("unshrunk_vacated_td_extrapolation", False)):
+            warnings.append("MEM-89: Vacated TD rates are noisy (2026 ICC <= 0.019) - transfer sticky shares (ICC 0.52-0.72) but shrink TD rates to team prior.")
+        if bool(ctx.get("wikitrace_ungrounded", False)):
+            role_shock_quarantine = True
+            warnings.append("MEM-92: Claim lacks WikiTrace {source_id, artifact_or_commit, empirical_metric} provenance (QUARANTINED).")
+        if bool(ctx.get("road_offense_in_dome", False)) and float(ctx.get("playclock_le_3s_rate", 0.0)) >= 0.12 and ctx.get("side") == "OVER":
+            warnings.append("MEM-94: Road offense in closed dome with slow play-clock cadence faces +22% pre-snap penalty & +34.9% unblocked-pressure hazard.")
+        if bool(ctx.get("uses_sparse_defender_tda", False)):
+            warnings.append("MEM-96: Vietoris-Rips persistent homology underperforms continuous Convex Hull geometry on N<=11 defenders (Agarwal 2026 boundary).")
+        if bool(ctx.get("unadjusted_iced_kicker_penalty", False)):
+            warnings.append("MEM-97: Raw clutch kicker-icing rates carry a 5.01-yd distance bias - use EB-shrunk distance-adjusted FGOE (-1.43%).")
+        if float(ctx.get("wr_cut_force_g", 0.0)) >= 0.68 and ctx.get("side") == "OVER":
+            boosts.append("MEM-98: Elite 10Hz Combine Cut Force (>=0.68g, r_disatt=0.451) supports breaking-route target/separation OVER.")
+        if ctx.get("side") == "UNDER" and bool(ctx.get("uncatalyzed_prop_under_spray", False)):
+            warnings.append("MEM-99: Un-catalyzed single-game prop UNDER spray blocked after W11 MNF H2 pace acceleration audit.")
+        if float(ctx.get("coach_maxent_irl_aggr", 0.0)) >= 0.05 and ctx.get("side") == "OVER":
+            boosts.append("MEM-101: High Ziebart MaxEnt IRL pass-aggression coaching staff (>=+0.05) supports pass-volume OVER.")
+        if bool(ctx.get("questionable_soft_tissue_decoy", False)) and ctx.get("side") == "OVER":
+            warnings.append("MEM-105: Questionable soft-tissue starter carries 43.9% decoy/snap-cap risk (+27.5% binary overestimation) - apply SMCR-Decoy haircut.")
+        if bool(ctx.get("adjacent_ol_out_contagion", False)) and ctx.get("side") == "OVER":
+            warnings.append("MEM-108: Adjacent OL starters out triggers super-additive OLCC stunt/pressure contagion.")
+        if float(ctx.get("opp_def_trailing_3drive_snaps", 0.0)) >= 24.0 and ctx.get("side") == "OVER":
+            boosts.append("MEM-109: Opponent defense carries >=24 trailing 3-drive snaps - anaerobic pass-rush oxygen debt boosts offensive efficiency.")
 
         return {
             "memory_boosts": boosts,

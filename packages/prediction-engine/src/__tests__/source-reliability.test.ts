@@ -1,27 +1,22 @@
 /**
- * Per-Source Reliability (Pillar D â€” stub) â€” unit tests
- *
- * The stub always returns INSUFFICIENT_DATA because SignalLedgerEvent is not
- * yet available on this branch. Tests verify:
- *   - Correct return type and shape
- *   - Always returns INSUFFICIENT_DATA verdict
- *   - Never writes to the database (no Prisma calls in stub)
+ * Per-Source Reliability (Pillar D) - unit tests
  */
 
 import { describe, expect, it } from "vitest";
 import {
   computeSourceReliability,
+  type SignalLedgerEvent,
   type SourceReliabilityReport,
   type SourceReliabilityVerdict,
 } from "../source-reliability.js";
 
-describe("computeSourceReliability (stub)", () => {
-  it("returns INSUFFICIENT_DATA for any source name", async () => {
+describe("computeSourceReliability", () => {
+  it("returns INSUFFICIENT_DATA for any source name when no ledger events supplied", async () => {
     const result = await computeSourceReliability("openweather");
     expect(result.verdict).toBe<SourceReliabilityVerdict>("INSUFFICIENT_DATA");
   });
 
-  it("always returns INSUFFICIENT_DATA regardless of source name", async () => {
+  it("always returns INSUFFICIENT_DATA regardless of source name when cohort is empty", async () => {
     const sources = [
       "schedule-internal",
       "openweather",
@@ -35,7 +30,7 @@ describe("computeSourceReliability (stub)", () => {
     }
   });
 
-  it("returns a correctly shaped SourceReliabilityReport", async () => {
+  it("returns a correctly shaped SourceReliabilityReport on empty cohort", async () => {
     const result: SourceReliabilityReport =
       await computeSourceReliability("schedule-internal");
 
@@ -43,9 +38,7 @@ describe("computeSourceReliability (stub)", () => {
     expect(typeof result.verdict).toBe("string");
     expect(typeof result.sampleSize).toBe("number");
     expect(result.sampleSize).toBe(0);
-    // hitRate must be null in the stub (no data to compute)
     expect(result.hitRate).toBeNull();
-    // recommendedTrustLevel must be null (no recommendation possible)
     expect(result.recommendedTrustLevel).toBeNull();
     expect(typeof result.reason).toBe("string");
     expect(result.reason.length).toBeGreaterThan(0);
@@ -62,12 +55,37 @@ describe("computeSourceReliability (stub)", () => {
     expect(result.reason.toLowerCase()).toContain("ledger");
   });
 
-  it("does NOT write to the database (no Prisma import in the stub)", async () => {
-    // This is structural: the stub module does not import @sports/db or @prisma/client.
-    // We verify this by calling the function successfully in a vitest environment
-    // where no DB connection is available â€” if Prisma were called, the test would throw.
+  it("does NOT write to the database (no Prisma import)", async () => {
     const result = await computeSourceReliability("test-source");
-    // If we reach here without error, no DB calls were made.
     expect(result).toBeDefined();
+  });
+
+  it("grades real settled SignalLedgerEvent cohorts into TRUSTED, DEMOTE, and INSUFFICIENT_DATA", async () => {
+    const strongEvents: SignalLedgerEvent[] = Array.from({ length: 40 }, (_, idx) => ({
+      sourceName: "open-meteo-asof",
+      settled: true,
+      outcome: idx < 28 ? "WON" : "LOST",
+      clvBps: 42,
+    }));
+    const trusted = await computeSourceReliability("open-meteo-asof", strongEvents, 20);
+    expect(trusted.verdict).toBe("TRUSTED");
+    expect(trusted.sampleSize).toBe(40);
+    expect(trusted.hitRate).toBeCloseTo(0.7, 4);
+    expect(trusted.recommendedTrustLevel).toBeGreaterThan(0.7);
+
+    const weakEvents: SignalLedgerEvent[] = Array.from({ length: 35 }, (_, idx) => ({
+      sourceName: "stale-blog",
+      settled: true,
+      outcome: idx < 11 ? "WON" : "LOST",
+      clvBps: -55,
+    }));
+    const demoted = await computeSourceReliability("stale-blog", weakEvents, 20);
+    expect(demoted.verdict).toBe("DEMOTE");
+    expect(demoted.recommendedTrustLevel).toBeLessThan(0.45);
+
+    const smallSample = await computeSourceReliability("open-meteo-asof", strongEvents.slice(0, 8), 20);
+    expect(smallSample.verdict).toBe("INSUFFICIENT_DATA");
+    expect(smallSample.sampleSize).toBe(8);
+    expect(smallSample.recommendedTrustLevel).toBeNull();
   });
 });

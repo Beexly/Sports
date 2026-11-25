@@ -1,0 +1,24 @@
+{
+  "kernel_id": "BK-442",
+  "total_randomized_stress_trials": 1350,
+  "elapsed_sec": 3.6012,
+  "all_invariants_and_traps_passed": true,
+  "zoo_permutation_invariance_200_trials_max_err": 2.842170943040401e-14,
+  "crps_step_mae_identity_100_trials_max_err": 0.0,
+  "crps_strict_properness_100_trials_win_rate": 1.0,
+  "d2_dihedral_equivariance_200_trials_max_err": 2.842170943040401e-14,
+  "entmax15_250_trials": {
+    "max_simplex_sum_err": 1.1102230246251565e-16,
+    "max_shift_invariance_err": 3.3306690738754696e-15,
+    "order_monotonic_and_nonnegative": true,
+    "sparse_exact_zero_trials": 248
+  },
+  "psd_cone_idempotence_150_trials": {
+    "max_idempotence_err": 6.217248937900877e-15,
+    "min_eigenvalue": 9.999999985259396e-07
+  },
+  "who_blocks_whom_150_trials_conservation_and_monotonicity": true,
+  "extreme_weather_scratch_ess_100_trials_passed": 100,
+  "bitemporal_and_market_leak_100_traps_caught": 100,
+  "status": "VERIFIED"
+}

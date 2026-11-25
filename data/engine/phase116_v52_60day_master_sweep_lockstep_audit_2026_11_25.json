@@ -1,0 +1,54 @@
+{
+  "schema_version": "phase116_v52_60day_master_sweep_lockstep_v1",
+  "generated_at_utc": "2026-11-25T06:51:36Z",
+  "engine_version": "GSE_SOVEREIGN_MASTER_ENGINE_V52",
+  "phase_range": "Phase 116",
+  "kernels_range": "BK-393..BK-402",
+  "total_verified_kernels": 402,
+  "total_equations": 10258,
+  "matrix_sha256": "db19db259b5ee52cf2059ca842ceb5846723ba1ee148d0e7f22bb92f06f9d4c3",
+  "corpus_reconciliation": {
+    "manifest_running_total": 14438,
+    "deduped_unique_lane_item_count": 14437,
+    "globally_distinct_item_keys": 14403,
+    "cross_lane_shared_keys": 34,
+    "x_for_you_unique": 8059,
+    "x_analytics_unique": 2563,
+    "ig_for_you_unique": 3815,
+    "raw_record_lines_across_57_files": 16124,
+    "resolved_duplicate_key": "@IGN GTA 6 trailer details video"
+  },
+  "github_total_deduped_repos": 553,
+  "missed_collections_count": 21,
+  "gap_audit_partition": {
+    "authorized_closable": 41,
+    "founder_gated": 7,
+    "hermes_lane": 3,
+    "closed_by_design_or_source_loss": 21,
+    "total_gaps": 72
+  },
+  "five_gate_verifier": {
+    "gate_1_aws_cedar_kiro": "PASS",
+    "gate_2_google_nvidia_numerics": "PASS",
+    "gate_3_claude_alibaba_dag": "PASS",
+    "gate_4_alphaevolve_falsification": "PASS (19/19 invariants verified incl. BK-355..BK-380)",
+    "gate_5_walkforward_mcs_gatekeeper": "PASS",
+    "dag_stages_verified": 9
+  },
+  "wave_ag_benchmarks": {
+    "bk393_duplicate_in_lane_resolved": 1,
+    "bk393_superseded_count": 1,
+    "bk394_pr618_net_next_poss_td_ep": 5.8048,
+    "bk394_dynamic_kickoff_compression": 0.3152,
+    "bk395_clean_mit_allowed": true,
+    "bk395_404_blocked": true,
+    "bk396_skillware_selected_utility": 1.07,
+    "bk397_heun_beats_stale_cache": true,
+    "bk398_evolving_infra_tier": "LOCAL_FLASH",
+    "bk399_dixon_coles_marginal_max_err": 7.599476603559197e-14,
+    "bk400_thorp_drawdown_bound_satisfied": true,
+    "bk400_thorp_track1_contamination": 0.0,
+    "bk401_pitch_control_spd": true,
+    "bk402_gap_total_verified_and_refusal": true
+  }
+}

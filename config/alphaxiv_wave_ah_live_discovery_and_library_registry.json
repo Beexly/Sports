@@ -1,0 +1,1078 @@
+{
+  "discovered_paper_ids": [
+    "2311.13707",
+    "2406.17220",
+    "2409.04889",
+    "2502.16313",
+    "2506.03057",
+    "2507.06122",
+    "2508.13362",
+    "2510.05060",
+    "2511.13608",
+    "2511.23072",
+    "2602.23233",
+    "2603.17866",
+    "2604.01491",
+    "2604.07325",
+    "2605.00529",
+    "2605.04957",
+    "2605.08857",
+    "2605.17705",
+    "2605.30292",
+    "2606.18381",
+    "2607.24781",
+    "2608.10553",
+    "2608.16586",
+    "2608.17333",
+    "2608.21237",
+    "2608.21610",
+    "2609.03874",
+    "2609.33664",
+    "2610.02357",
+    "2610.06902",
+    "2610.10170",
+    "2610.11370",
+    "2610.13296",
+    "2610.18622",
+    "2610.19484",
+    "2610.26987",
+    "2610.28957",
+    "2611.12004",
+    "2611.29966",
+    "2611.31679"
+  ],
+  "discovery_excerpts": {
+    "conformal_trajectory": "1. [ID=2610.19484] **State-Matched Sequence Conformal Prediction** (https://www.alphaxiv.org/abs/2610.19484?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-10-14 by Georgia State University  6 votes  44 views: Sequential conformal prediction needs to decide which past errors should calibrate uncertainty for the current target. Recency and online error feedback are useful when recent observations remain rele...\n2. [ID=2611.12004] **Conformal Prediction for Multi-Step Forecasting: Conditional Coverage and Sharp Score Calibration Rates** (https://www.alphaxiv.org/abs/2611.12004?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-11-09 by Tsinghua University, Beijing Institute of Mathematical Sciences and Applications  1 votes  7 views: Uncertainty quantification in prediction is a central problem in statistics and machine learning. Conformal prediction provides a flexible approach to constructing prediction sets with valid marginal ...\n3. [ID=2608.10553] **Retrieval-Corrected Conformal Prediction for Time Series** (https://www.alphaxiv.org/abs/2608.10553?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-08-11 by Ulsan National Institute of Science and Technology  16 votes  171 views: Conformal prediction (CP) provides distribution-free prediction intervals for fixed forecasters, but its standard calibration procedure is often inefficient for time series data, where forecast errors...\n4. [ID=2605.08857] **RareCP: Regime-Aware Retrieval for Efficient Conformal Prediction** (https://www.alphaxiv.org/abs/2605.08857?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-05-09 by Freie Universitat Berlin  3 votes  44 views: Recent advances in uncertainty quantification for time series forecasting show that conformal prediction can provide reliable prediction intervals, yet standard conformal methods are often inefficient...\n5. [ID=2604.07325] **Conformal Prediction with Time-Series Data via Sequential Conformalized Density Regions** (https://www.alphaxiv.org/abs/2604.07325?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-04-08 by University of Iowa  6 votes  49 views: We propose a new conformal prediction method for time-series data with a guaranteed asymptotic conditional coverage rate, Sequential Conformalized Density Regions (SCDR), which is flexible enough to p...\n6. [ID=2605.04957] **Delving into Non-Exchangeability for Conformal Prediction in Graph-Structured Multivariate Time Series** (https://www.alphaxiv.org/abs/2605.04957?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-05-06 by Shanghai Jiao Tong University  6 votes  79 views: Point forecasting for graph-structured multivariate time series is a fundamental problem, but rigorous uncertainty quantification for such predictions is still underexplored. Conformal prediction (CP)...\n7. [ID=2610.02357] **Conformal Prediction for Time Series with Deep Sequence Models** (https://www.alphaxiv.org/abs/2610.02357?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-10-01 by Georgia Institute of Technology  7 votes  64 views: Recent advances in deep learning for time series prediction have amplified the need for reliable uncertainty quantification. Conformal prediction has gained attention as a distribution-free framework ...\n8. [ID=2605.30292] **Leave a Window Out: Modifying the Jackknife for Predictive Inference in Time Series** (https://www.alphaxiv.org/abs/2605.30292?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-05-28  5 votes  55 views: Conformal prediction methods enjoy strong theoretical and empirical predictive inference performance, provided the data is exchangeable and is treated symmetrically during training. However, these ass...\n9. [ID=2605.17705] **Online Conformal Prediction for Non-Exchangeable Panel Data** (https://www.alphaxiv.org/abs/2605.17705?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-05-18 by Stanford University  0 votes  14 views: We study online conformal prediction in a partially observe",
+    "hierarchical_bayesian_sports": "1. [ID=2604.01491] **Opponent-Adjusted Evaluation of NFL Pass Protection and Pass Rush** (https://www.alphaxiv.org/abs/2604.01491?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-04-02 by University of Pennsylvania  1 votes  13 views: Evaluating NFL pass protectors and rushers is difficult because observed win rates reflect both player performance and the difficulty of the blocking assignments each player faces. Using Hudl player c...\n2. [ID=2609.33664] **Who Blocks Whom? Probabilistic Pass-Blocking Assignments for Evaluating Blockers and Pass Rushers in American Football** (https://www.alphaxiv.org/abs/2609.33664?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-09-27 by University of California, Santa Barbara, Loyola University Chicago  1 votes  5 views: Historically, statistical analysis of offensive lineman has been hindered by the lack of easily measurable quantities. More recently, with the introduction of player tracking data new methodological a...\n3. [ID=2603.17866] **NFL step-and-turn: A generative framework for evaluating player movement in American football** (https://www.alphaxiv.org/abs/2603.17866?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-03-18  1 votes  14 views: In sports analytics, player tracking data have driven significant advancements in the task of player evaluation. We present a novel generative framework for evaluating the observed frame-by-frame play...\n4. [ID=2507.06122] **A Bayesian circular mixed-effects model for explaining variability in directional movement in American football** (https://www.alphaxiv.org/abs/2507.06122?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2025-07-08 by Carnegie Mellon University  2 votes  55 views: Change of direction is a key element of player movement in American football, yet there remains a lack of objective approaches for in-game performance evaluation of this athletic trait. Using tracking...\n5. [ID=2502.16313] **A multilevel model with heterogeneous variances for snap timing in the  National Football League** (https://www.alphaxiv.org/abs/2502.16313?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2025-02-22 by Carnegie Mellon University  3 votes  33 views: Player tracking data have provided great opportunities to generate novel\ninsights into understudied areas of American football, such as pre-snap motion.\nUsing a Bayesian multilevel model with heteroge...\n6. [ID=2406.17220] **NFL Ghosts: A framework for evaluating defender positioning with conditional density estimation** (https://www.alphaxiv.org/abs/2406.17220?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2024-06-25 by Carnegie Mellon University, University of Pittsburgh  4 votes  48 views: Player attribution in American football remains an open problem due to the complex nature of twenty-two players interacting on the field, but the granularity of player tracking data provides ample opp...\n7. [ID=2506.03057] **Partially Regularized Ordinal Regression to Adjust Teams' Scoring for  Strength of Schedule and Complementary Unit Performance in American Football** (https://www.alphaxiv.org/abs/2506.03057?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2025-06-03 by New College of Florida  0 votes  10 views: American football is unique in that offensive and defensive units typically\nconsist of separate players who don't share the field simultaneously, which\ntempts one to evaluate them independently. Howev...\n8. [ID=2602.23233] **The Counterfactual Combine: A Causal Framework for Player Evaluation** (https://www.alphaxiv.org/abs/2602.23233?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-02-26  0 votes  4 views: Evaluating sports players based on their performance shares core challenges with evaluating healthcare providers based on patient outcomes. Drawing on recent advances in healthcare provider profiling,...\n9. [ID=2511.23072] **What If They Took the Shot? A Hierarchical Bayesian Framework for Counterfactual Expected Goals** (https://www.alphaxiv.or",
+    "tree_rag_retrieval": "1. [ID=2610.06902] **Tree Navigation Without LLM Summaries: A Matched-Cost Study of Hierarchical Retrieval for Long-Document QA** (https://www.alphaxiv.org/abs/2610.06902?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-09-30 by Birla Institute of Technology and Science, Pilani  1 votes  54 views: Retrieval-augmented generation grounds language models in external context, but for long documents flat top-$k$ retrieval can cluster on a single region and miss complementary evidence. RAPTOR-style s...\n2. [ID=2611.29966] **Structure-Exploiting Hierarchical Retrieval for Long Narrative Documents: A Precision-Oriented Alternative to Learned Abstraction Trees** (https://www.alphaxiv.org/abs/2611.29966?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-11-23  0 votes  0 views: Retrieval-augmented generation over book-length documents must locate a small, coherent set of passages inside tens of thousands of tokens. Flat dense retrieval ignores document structure; RAPTOR inst...\n3. [ID=2610.10170] **Does Document Structure Help Dense Retrieval? A Placebo-Controlled Ablation of Four Mechanisms Across Two Corpora** (https://www.alphaxiv.org/abs/2610.10170?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-10-07 by University of Notre Dame  7 votes  53 views: Retrieval-augmented generation systems increasingly rely on document-structure treatments: structure-aligned chunking, LLM-generated chunk contexts, heading-path metadata, and hierarchical two-stage r...\n4. [ID=2605.00529] **Hierarchical Abstract Tree for Cross-Document Retrieval-Augmented Generation** (https://www.alphaxiv.org/abs/2605.00529?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-05-01 by The Hong Kong University of Science and Technology (Guangzhou)  28 votes  473 views: Retrieval-augmented generation (RAG) enhances large language models with external knowledge, and tree-based RAG organizes documents into hierarchical indexes to support queries at multiple granulariti...\n5. [ID=2610.28957] **Scan or Index? large Evidence Coverage, Answer Quality, and Cost in Long-Document RAG** (https://www.alphaxiv.org/abs/2610.28957?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-10-20 by Instituto Politecnico Nacional, Universidad Autonoma de Queretaro, Fundacion Universitaria de San Gil - Unisangil, Universidad de Investigacion y Desarrollo, Universidad Nacional Autonoma de Mexico  6 votes  36 views: Scanning every passage in a long document seems thorough, but does it preserve more useful evidence or produce better answers? We compare 11 retrieval configurations spanning lexical and dense search,...\n6. [ID=2608.21237] **Indexing Long Documents for LLM-Based Analysis** (https://www.alphaxiv.org/abs/2608.21237?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-08-21 by University of Michigan  5 votes  37 views: Long documents such as clinical records, legal contracts, and scientific papers are increasingly analyzed with large language models (LLMs). Naturally, feeding the full document to the model for every...\n7. [ID=2611.31679] **Rethinking Document Indexing for LLM-based Analysis** (https://www.alphaxiv.org/abs/2611.31679?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-11-23 by University of Michigan  0 votes  0 views: Documents such as clinical records, legal contracts, and scientific papers are increasingly analyzed with large language models (LLMs). The naive approach of prompting the model with the full text for...\n8. [ID=2610.11370] **RIT-RAG: Navigating Document Corpora with Retrieval-Induced Trees** (https://www.alphaxiv.org/abs/2610.11370?utm_source=alphaxiv-mcp&utm_medium=mcp). Published 2026-10-08 by IBM, IIT Kharagpur  13 votes  116 views: Retrieval-augmented generation (RAG) grounds language models in external corpora. Agentic RAG enables iterative search, yet exposes the model to isolated chunks without document structure, making it d...\n9. [ID=2606.18381] **SproutRAG: Attention-Guided Tree Search with Progressi"
+  },
+  "for_you_feed_paper_ids": [
+    "2610.36183",
+    "2611.21988",
+    "2611.30325",
+    "2611.15023",
+    "2611.26531",
+    "2611.sample-efficient-in-context-adaptation-sleep",
+    "2611.12116",
+    "2611.08929",
+    "2611.30111",
+    "2611.10521",
+    "2611.09780",
+    "2610.39452",
+    "2611.31026",
+    "2610.41226",
+    "2611.05726",
+    "2611.06183",
+    "2611.14804",
+    "2611.17024",
+    "2611.07335",
+    "2611.13388",
+    "2611.12466",
+    "2611.16222",
+    "2611.11372",
+    "2611.03331",
+    "2611.07784"
+  ],
+  "harvested_utc": "2026-11-25T07:42:04Z",
+  "hot_feed_paper_ids": [
+    "2611.30325",
+    "2611.sample-efficient-in-context-adaptation-sleep",
+    "2611.30111",
+    "2611.31002",
+    "2609.32811",
+    "2611.31118",
+    "2611.31240",
+    "2611.30714",
+    "2611.31154",
+    "2611.28298",
+    "2611.30017",
+    "2611.30963",
+    "2611.30916",
+    "2611.31201",
+    "2611.30771",
+    "2611.30813",
+    "2611.31076",
+    "2611.30597",
+    "2611.30965",
+    "2611.glm-5",
+    "2611.30637",
+    "2611.30898",
+    "2611.31094",
+    "2611.30013",
+    "2611.24778",
+    "2611.30835"
+  ],
+  "known_85paper_baseline_ids": 85,
+  "library_folders": [
+    {
+      "folder_id": "01a1f79d-0575-749a-8b45-c0414f041144",
+      "name": "Private Papers",
+      "paper_count": 6,
+      "papers": [
+        {
+          "publication_date": "2026-11-20",
+          "title": "Master Data Compendium: 2026 NFL Analytics, Research, Coaching & GCP Architecture",
+          "type": "private",
+          "universal_paper_id": "dcf4a4f9-f7bd-4c68-8e13-d1a7e267b4e6"
+        },
+        {
+          "publication_date": "2026-11-20",
+          "title": "SuperMimic: Scaling Humanoid Whole-Body Control With One Differentiable World Model",
+          "type": "private",
+          "universal_paper_id": "d4920977-ab47-4cd3-a81d-b46de3e51bad"
+        },
+        {
+          "publication_date": "2026-11-20",
+          "title": "Opponent-Adjusted Evaluation of NFL Pass Protection and Pass Rush",
+          "type": "private",
+          "universal_paper_id": "25840493-2758-4dd6-a762-31aa30bb8941"
+        },
+        {
+          "publication_date": "2026-11-20",
+          "title": "NFL Ghosts: A Framework for Evaluating Defender Positioning With Conditional Density Estimation",
+          "type": "private",
+          "universal_paper_id": "543faa03-a5ed-4463-b625-e503c79ccd43"
+        },
+        {
+          "publication_date": "2026-11-20",
+          "title": "NFL Step-and-Turn: A Generative Framework for Evaluating Player Movement in American Football",
+          "type": "private",
+          "universal_paper_id": "020297e0-42f5-408f-91ad-3a06f4e56929"
+        },
+        {
+          "publication_date": "2026-11-20",
+          "title": "NFL Career Success as Predicted by NFL Scouting Combine",
+          "type": "private",
+          "universal_paper_id": "f0377783-5179-4a4b-818b-9413e295e199"
+        }
+      ],
+      "papers_truncated": false,
+      "parent_id": null,
+      "sharing_status": "not_shared",
+      "type": "private-papers"
+    },
+    {
+      "folder_id": "019f737f-8e1f-77b6-b803-e2c8bcb3edbc",
+      "name": "Want to read",
+      "paper_count": 0,
+      "papers": [],
+      "papers_truncated": false,
+      "parent_id": null,
+      "sharing_status": "not_shared",
+      "type": "default-to-read"
+    },
+    {
+      "folder_id": "019f737f-8e1f-7fa7-ab23-def457087566",
+      "name": "Reading",
+      "paper_count": 20,
+      "papers": [
+        {
+          "publication_date": "2026-04-15",
+          "title": "Driving Engagement in Daily Fantasy Sports with a Scalable and Urgency-Aware Ranking Engine",
+          "type": "public",
+          "universal_paper_id": "2604.13796"
+        },
+        {
+          "publication_date": "2025-11-05",
+          "title": "A Genetic Algorithm for Optimizing Fantasy Football Trades with Playoff Biasing",
+          "type": "public",
+          "universal_paper_id": "2511.17535"
+        },
+        {
+          "publication_date": "2025-08-11",
+          "title": "Personalized Contest Recommendation in Fantasy Sports",
+          "type": "public",
+          "universal_paper_id": "2508.14065"
+        },
+        {
+          "publication_date": "2025-05-28",
+          "title": "Credal Prediction based on Relative Likelihood",
+          "type": "public",
+          "universal_paper_id": "2505.22332"
+        },
+        {
+          "publication_date": "2025-03-20",
+          "title": "Truthful Elicitation of Imprecise Forecasts",
+          "type": "public",
+          "universal_paper_id": "2503.16395"
+        },
+        {
+          "publication_date": "2025-01-10",
+          "title": "Forecasting Soccer Matches through Distributions",
+          "type": "public",
+          "universal_paper_id": "2501.05873"
+        },
+        {
+          "publication_date": "2025-01-01",
+          "title": "Optimizing for Rotisserie Fantasy Basketball",
+          "type": "public",
+          "universal_paper_id": "2501.00933"
+        },
+        {
+          "publication_date": "2024-12-26",
+          "title": "Optimizing Fantasy Sports Team Selection with Deep Reinforcement Learning",
+          "type": "public",
+          "universal_paper_id": "2412.19215"
+        },
+        {
+          "publication_date": "2024-12-13",
+          "title": "Diversity is Key: Fantasy football dream teams under budget constraints",
+          "type": "public",
+          "universal_paper_id": "2211.02417"
+        },
+        {
+          "publication_date": "2024-11-17",
+          "title": "Optimizing Daily Fantasy Baseball Lineups: A Linear Programming Approach for Enhanced Accuracy",
+          "type": "public",
+          "universal_paper_id": "2411.11012"
+        },
+        {
+          "publication_date": "2024-09-15",
+          "title": "Dynamic quantification of player value for fantasy basketball",
+          "type": "public",
+          "universal_paper_id": "2409.09884"
+        },
+        {
+          "publication_date": "2023-09-26",
+          "title": "Method and Validation for Optimal Lineup Creation for Daily Fantasy Football Using Machine Learning and Linear Programming",
+          "type": "public",
+          "universal_paper_id": "2309.15253"
+        },
+        {
+          "publication_date": "2023-07-05",
+          "title": "Improving Algorithms for Fantasy Basketball",
+          "type": "public",
+          "universal_paper_id": "2307.02188"
+        },
+        {
+          "publication_date": "2021-12-13",
+          "title": "Optimizing the expected maximum of two linear functions defined on a  multivariate Gaussian distribution",
+          "type": "public",
+          "universal_paper_id": "2112.07002"
+        },
+        {
+          "publication_date": "2021-11-04",
+          "title": "Deep Artificial Intelligence for Fantasy Football Language Understanding",
+          "type": "public",
+          "universal_paper_id": "2111.02874"
+        },
+        {
+          "publication_date": "2021-11-04",
+          "title": "Large Scale Diverse Combinatorial Optimization: ESPN Fantasy Football Player Trades",
+          "type": "public",
+          "universal_paper_id": "2111.02859"
+        },
+        {
+          "publication_date": "2020-09-02",
+          "title": "Identification of skill in an online game: The case of Fantasy Premier  League",
+          "type": "public",
+          "universal_paper_id": "2009.01206"
+        },
+        {
+          "publication_date": "2019-01-23",
+          "title": "Picking Winners in Daily Fantasy Sports Using Integer Programming",
+          "type": "public",
+          "universal_paper_id": "1604.01455"
+        },
+        {
+          "publication_date": "2016-02-28",
+          "title": "Adjusting for Scorekeeper Bias in NBA Box Scores",
+          "type": "public",
+          "universal_paper_id": "1602.08754"
+        },
+        {
+          "publication_date": "2016-01-16",
+          "title": "Determining Tournament Payout Structures for Daily Fantasy Sports",
+          "type": "public",
+          "universal_paper_id": "1601.04203"
+        }
+      ],
+      "papers_truncated": false,
+      "parent_id": null,
+      "sharing_status": "not_shared",
+      "type": "default-reading"
+    },
+    {
+      "folder_id": "019f737f-8e1f-757a-9db0-f477744d8251",
+      "name": "Completed",
+      "paper_count": 0,
+      "papers": [],
+      "papers_truncated": false,
+      "parent_id": null,
+      "sharing_status": "not_shared",
+      "type": "default-completed"
+    },
+    {
+      "folder_id": "019f737f-8e1f-737f-a507-0b5325c762b8",
+      "name": "My publications",
+      "paper_count": 0,
+      "papers": [],
+      "papers_truncated": false,
+      "parent_id": null,
+      "sharing_status": "not_shared",
+      "type": "default-publications"
+    }
+  ],
+  "net_new_discovered_ids": [
+    "2311.13707",
+    "2507.06122",
+    "2508.13362",
+    "2510.05060",
+    "2511.13608",
+    "2511.23072",
+    "2604.07325",
+    "2605.00529",
+    "2605.04957",
+    "2605.08857",
+    "2605.17705",
+    "2605.30292",
+    "2606.18381",
+    "2607.24781",
+    "2608.10553",
+    "2608.16586",
+    "2608.17333",
+    "2608.21237",
+    "2608.21610",
+    "2609.03874",
+    "2609.33664",
+    "2610.02357",
+    "2610.06902",
+    "2610.10170",
+    "2610.11370",
+    "2610.13296",
+    "2610.18622",
+    "2610.19484",
+    "2610.26987",
+    "2610.28957",
+    "2611.12004",
+    "2611.29966",
+    "2611.31679"
+  ],
+  "net_new_feed_ids": [
+    "2609.32811",
+    "2610.36183",
+    "2610.39452",
+    "2610.41226",
+    "2611.03331",
+    "2611.05726",
+    "2611.06183",
+    "2611.07335",
+    "2611.07784",
+    "2611.08929",
+    "2611.09780",
+    "2611.10521",
+    "2611.11372",
+    "2611.12116",
+    "2611.12466",
+    "2611.13388",
+    "2611.14804",
+    "2611.15023",
+    "2611.16222",
+    "2611.17024",
+    "2611.21988",
+    "2611.24778",
+    "2611.26531",
+    "2611.28298",
+    "2611.30013",
+    "2611.30017",
+    "2611.30111",
+    "2611.30325",
+    "2611.30597",
+    "2611.30637",
+    "2611.30714",
+    "2611.30771",
+    "2611.30813",
+    "2611.30835",
+    "2611.30898",
+    "2611.30916",
+    "2611.30963",
+    "2611.30965",
+    "2611.31002",
+    "2611.31026",
+    "2611.31076",
+    "2611.31094",
+    "2611.31118",
+    "2611.31154",
+    "2611.31201",
+    "2611.31240",
+    "2611.glm-5",
+    "2611.sample-efficient-in-context-adaptation-sleep"
+  ],
+  "openalex_top_2024_2026_works": [
+    {
+      "cited_by_count": 1037,
+      "doi": "https://doi.org/10.48550/arxiv.2410.00037",
+      "id": "https://openalex.org/W4403883071",
+      "is_oa": true,
+      "publication_year": 2024,
+      "title": "Moshi: a speech-text foundation model for real-time dialogue"
+    },
+    {
+      "cited_by_count": 466,
+      "doi": "https://doi.org/10.1038/s44221-024-00202-z",
+      "id": "https://openalex.org/W4392715357",
+      "is_oa": true,
+      "publication_year": 2024,
+      "title": "Deep learning for water quality"
+    },
+    {
+      "cited_by_count": 259,
+      "doi": "https://doi.org/10.3390/info15060299",
+      "id": "https://openalex.org/W4398256042",
+      "is_oa": true,
+      "publication_year": 2024,
+      "title": "The Era of Artificial Intelligence Deception: Unraveling the Complexities of False Realities and Emerging Threats of Misinformation"
+    },
+    {
+      "cited_by_count": 222,
+      "doi": "https://doi.org/10.1021/acs.chemrev.3c00708",
+      "id": "https://openalex.org/W4393257823",
+      "is_oa": true,
+      "publication_year": 2024,
+      "title": "Machine Learning Aided Design and Optimization of Thermal Metamaterials"
+    },
+    {
+      "cited_by_count": 188,
+      "doi": "https://doi.org/10.1021/acs.chemrev.4c00049",
+      "id": "https://openalex.org/W4402012888",
+      "is_oa": true,
+      "publication_year": 2024,
+      "title": "Toward an AI Era: Advances in Electronic Skins"
+    },
+    {
+      "cited_by_count": 182,
+      "doi": "https://doi.org/10.3390/bios15070410",
+      "id": "https://openalex.org/W4411698028",
+      "is_oa": true,
+      "publication_year": 2025,
+      "title": "AI-Driven Wearable Bioelectronics in Digital Healthcare"
+    },
+    {
+      "cited_by_count": 164,
+      "doi": "https://doi.org/10.1021/acsnano.4c05851",
+      "id": "https://openalex.org/W4401612739",
+      "is_oa": true,
+      "publication_year": 2024,
+      "title": "Advances in Machine Learning for Wearable Sensors"
+    },
+    {
+      "cited_by_count": 160,
+      "doi": "https://doi.org/10.1073/pnas.2518075122",
+      "id": "https://openalex.org/W4416424397",
+      "is_oa": true,
+      "publication_year": 2025,
+      "title": "The potential existential threat of large language models to online survey research"
+    },
+    {
+      "cited_by_count": 154,
+      "doi": "https://doi.org/10.1007/s10994-024-06585-0",
+      "id": "https://openalex.org/W4400728177",
+      "is_oa": true,
+      "publication_year": 2024,
+      "title": "Methodology and evaluation in sports analytics: challenges, approaches, and lessons learned"
+    },
+    {
+      "cited_by_count": 153,
+      "doi": "https://doi.org/10.1016/j.physrep.2024.11.007",
+      "id": "https://openalex.org/W4406312272",
+      "is_oa": true,
+      "publication_year": 2025,
+      "title": "Overview of high-density QCD studies with the CMS experiment at the LHC"
+    },
+    {
+      "cited_by_count": 153,
+      "doi": "https://doi.org/10.1039/d4lc00089g",
+      "id": "https://openalex.org/W4392250619",
+      "is_oa": true,
+      "publication_year": 2024,
+      "title": "Recent developments and future perspectives of microfluidics and smart technologies in wearable devices"
+    },
+    {
+      "cited_by_count": 152,
+      "doi": "https://doi.org/10.3390/jfb15100280",
+      "id": "https://openalex.org/W4402849878",
+      "is_oa": true,
+      "publication_year": 2024,
+      "title": "Functional Scaffolds for Bone Tissue Regeneration: A Comprehensive Review of Materials, Methods, and Future Directions"
+    }
+  ],
+  "schema_version": "gse_alphaxiv_wave_ah_live_discovery_v1",
+  "attribution_notices": {
+    "arxiv": "Thank you to arXiv for use of its open access interoperability.",
+    "openalex": "Bibliographic metadata sourced via OpenAlex API under CC0 public-domain dedication."
+  },
+  "triage_ledger_93_v56": {
+    "arxiv:2311.13707": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADOPT_WIRED",
+      "weight": 1.0,
+      "note": "BK-421 Conformal Trajectory Prediction"
+    },
+    "arxiv:2507.06122": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADOPT_WIRED",
+      "weight": 1.0,
+      "note": "BK-422 Hierarchical Bayesian Sports State-Space"
+    },
+    "arxiv:2508.13362": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADOPT_WIRED",
+      "weight": 1.0,
+      "note": "BK-423 Spatial Tracking Attention"
+    },
+    "arxiv:2510.05060": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADOPT_WIRED",
+      "weight": 1.0,
+      "note": "BK-424 Non-Exchangeable Conformal Calibration"
+    },
+    "arxiv:2511.13608": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADOPT_WIRED",
+      "weight": 1.0,
+      "note": "BK-425 Tree-RAG Evidence Retrieval"
+    },
+    "arxiv:2511.23072": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADOPT_WIRED",
+      "weight": 1.0,
+      "note": "BK-426 Proper Scoring & Credal Pooling"
+    },
+    "arxiv:2604.07325": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2605.00529": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2605.04957": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2605.08857": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2605.17705": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2605.30292": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2606.18381": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2607.24781": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2608.10553": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2608.16586": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2608.17333": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2608.21237": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2608.21610": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2609.03874": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2609.33664": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2610.02357": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2610.06902": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2610.10170": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2610.11370": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2610.13296": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2610.18622": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2610.19484": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2610.26987": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2610.28957": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2611.12004": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2611.29966": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "arxiv:2611.31679": {
+      "bucket": "net_new_discovered",
+      "verdict": "ADAPT_METHODOLOGY_GUARD",
+      "weight": 0.25,
+      "note": "Triaged in Wave AH/AI methodology corpus (UQ, tree-RAG, and sequential calibration)."
+    },
+    "feed:2609.32811": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2610.36183": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2610.39452": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2610.41226": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.03331": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.05726": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.06183": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.07335": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.07784": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.08929": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.09780": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.10521": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.11372": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.12116": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.12466": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.13388": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.14804": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.15023": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.16222": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.17024": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.21988": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.24778": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.26531": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.28298": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.30013": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.30017": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.30111": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.30325": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.30597": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.30637": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.30714": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.30771": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.30813": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.30835": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.30898": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.30916": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.30963": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.30965": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.31002": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.31026": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.31076": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.31094": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.31118": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.31154": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.31201": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.31240": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.glm-5": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "feed:2611.sample-efficient-in-context-adaptation-sleep": {
+      "bucket": "net_new_feed",
+      "verdict": "PARKED_POPULAR_FEED_NON_LOAD_BEARING",
+      "weight": 0.0,
+      "note": "General LLM/systems popular-feed preprint; zero NFL runtime weight until domain gate."
+    },
+    "https://openalex.org/W4403883071": {
+      "bucket": "openalex_top_2024_2026",
+      "title": "Moshi: a speech-text foundation model for real-time dialogue",
+      "verdict": "DOMAIN_EXCLUDED_NON_SPORTS",
+      "weight": 0.0,
+      "note": "Out-of-domain general high-citation OpenAlex work (water/LHC/metamaterials/bone/dialogue); weight=0.0."
+    },
+    "https://openalex.org/W4392715357": {
+      "bucket": "openalex_top_2024_2026",
+      "title": "Deep learning for water quality",
+      "verdict": "DOMAIN_EXCLUDED_NON_SPORTS",
+      "weight": 0.0,
+      "note": "Out-of-domain general high-citation OpenAlex work (water/LHC/metamaterials/bone/dialogue); weight=0.0."
+    },
+    "https://openalex.org/W4398256042": {
+      "bucket": "openalex_top_2024_2026",
+      "title": "The Era of Artificial Intelligence Deception: Unraveling the Complexities of False Realities and Emerging Threats of Misinformation",
+      "verdict": "ADAPT_CONTAMINATION_GUARD",
+      "weight": 0.5,
+      "note": "Synthetic/LLM contamination & provenance guard wired into WikiTrace evidence-linked memory check."
+    },
+    "https://openalex.org/W4393257823": {
+      "bucket": "openalex_top_2024_2026",
+      "title": "Machine Learning Aided Design and Optimization of Thermal Metamaterials",
+      "verdict": "DOMAIN_EXCLUDED_NON_SPORTS",
+      "weight": 0.0,
+      "note": "Out-of-domain general high-citation OpenAlex work (water/LHC/metamaterials/bone/dialogue); weight=0.0."
+    },
+    "https://openalex.org/W4402012888": {
+      "bucket": "openalex_top_2024_2026",
+      "title": "Toward an AI Era: Advances in Electronic Skins",
+      "verdict": "DOMAIN_EXCLUDED_NON_SPORTS",
+      "weight": 0.0,
+      "note": "Out-of-domain general high-citation OpenAlex work (water/LHC/metamaterials/bone/dialogue); weight=0.0."
+    },
+    "https://openalex.org/W4411698028": {
+      "bucket": "openalex_top_2024_2026",
+      "title": "AI-Driven Wearable Bioelectronics in Digital Healthcare",
+      "verdict": "ISOLATED_BIOMECH_REFERENCE",
+      "weight": 0.0,
+      "note": "Wearable sensor literature ring-fenced from consumer GSE copy per AGENTS.md Rule 7."
+    },
+    "https://openalex.org/W4401612739": {
+      "bucket": "openalex_top_2024_2026",
+      "title": "Advances in Machine Learning for Wearable Sensors",
+      "verdict": "ISOLATED_BIOMECH_REFERENCE",
+      "weight": 0.0,
+      "note": "Wearable sensor literature ring-fenced from consumer GSE copy per AGENTS.md Rule 7."
+    },
+    "https://openalex.org/W4416424397": {
+      "bucket": "openalex_top_2024_2026",
+      "title": "The potential existential threat of large language models to online survey research",
+      "verdict": "ADAPT_CONTAMINATION_GUARD",
+      "weight": 0.5,
+      "note": "Synthetic/LLM contamination & provenance guard wired into WikiTrace evidence-linked memory check."
+    },
+    "https://openalex.org/W4400728177": {
+      "bucket": "openalex_top_2024_2026",
+      "title": "Methodology and evaluation in sports analytics: challenges, approaches, and lessons learned",
+      "verdict": "ADOPT_WIRED",
+      "weight": 1.0,
+      "note": "Davis et al. (2024) sports analytics evaluation methodology wired into V56 walk-forward calibration audit."
+    },
+    "https://openalex.org/W4406312272": {
+      "bucket": "openalex_top_2024_2026",
+      "title": "Overview of high-density QCD studies with the CMS experiment at the LHC",
+      "verdict": "DOMAIN_EXCLUDED_NON_SPORTS",
+      "weight": 0.0,
+      "note": "Out-of-domain general high-citation OpenAlex work (water/LHC/metamaterials/bone/dialogue); weight=0.0."
+    },
+    "https://openalex.org/W4392250619": {
+      "bucket": "openalex_top_2024_2026",
+      "title": "Recent developments and future perspectives of microfluidics and smart technologies in wearable devices",
+      "verdict": "ISOLATED_BIOMECH_REFERENCE",
+      "weight": 0.0,
+      "note": "Wearable sensor literature ring-fenced from consumer GSE copy per AGENTS.md Rule 7."
+    },
+    "https://openalex.org/W4402849878": {
+      "bucket": "openalex_top_2024_2026",
+      "title": "Functional Scaffolds for Bone Tissue Regeneration: A Comprehensive Review of Materials, Methods, and Future Directions",
+      "verdict": "DOMAIN_EXCLUDED_NON_SPORTS",
+      "weight": 0.0,
+      "note": "Out-of-domain general high-citation OpenAlex work (water/LHC/metamaterials/bone/dialogue); weight=0.0."
+    }
+  },
+  "terms_and_clean_room_notices": "Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false).",
+  "kaggle_bdb_and_copyleft_commercial_runtime_allowed": false
+}

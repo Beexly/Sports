@@ -44,7 +44,7 @@ export type {
 } from "./game-context.js";
 export { calculatePickResult, selectGradingLine, selectionIsHomeSide } from "./settlement.js";
 export type { SettlementResult } from "./settlement.js";
-// Mint-time calibration history builder — pure mapper from settled picks to
+// Mint-time calibration history builder - pure mapper from settled picks to
 // CalibrationHistoryRow[] for calibrationHistoryWithholds. Fail-open on absence.
 export { buildCalibrationHistory } from "./calibration/build-calibration-history.js";
 export type { SettledPickHistorySource } from "./calibration/build-calibration-history.js";
@@ -52,7 +52,7 @@ export type { SettledPickHistorySource } from "./calibration/build-calibration-h
 // nearest line a book actually posted, never the raw consensus mean (which makes
 // PUSH structurally unreachable for spreads and totals). See published-line.ts.
 export { snapToPostedLine, formatPublishedLine } from "./published-line.js";
-// Historical backfill settlement engine ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â re-run the FROZEN model on past games
+// Historical backfill settlement engine - re-run the FROZEN model on past games
 // using ONLY pre-game data, then settle vs the known result (no-lookahead by design).
 export {
   assemblePreGameFeatures,
@@ -72,7 +72,7 @@ export type {
   SettledHistoricalPick,
   PostKickoffField,
 } from "./historical-replay.js";
-// Closing-Line Value ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â sharp-grade credibility metric (pure; not yet surfaced publicly)
+// Closing-Line Value - sharp-grade credibility metric (pure; not yet surfaced publicly)
 export {
   computeSpreadClv,
   computeTotalClv,
@@ -87,7 +87,7 @@ export type {
   MoneylineClvResult,
   ClvSummary,
 } from "./clv.js";
-// CLV capture ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â derive the closing line from the timestamped odds history and
+// CLV capture - derive the closing line from the timestamped odds history and
 // grade a pick's lock-time line/price against it. Pure; the settlement pipeline
 // supplies real rows and persists the graded result.
 export {
@@ -101,10 +101,10 @@ export type {
   ClvKind,
   ClvGrade,
 } from "./clv-capture.js";
-// Edge engine ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â surfaces a pick only where INDEPENDENT estimators (Poisson model,
-// Kalshi exchange, FPI, ClubElo, DixonÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œColes, ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¦) diverge from the sportsbook fair
+// Edge engine - surfaces a pick only where INDEPENDENT estimators (Poisson model,
+// Kalshi exchange, FPI, ClubElo, Dixon-Coles, -) diverge from the sportsbook fair
 // value AND are not contradicted by a referee. Wired into moneyline scoring via
-// context.independentFairValues + deriveRankingProbability (MODEL_VERSION ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¥ v5.2.0).
+// context.independentFairValues + deriveRankingProbability (MODEL_VERSION - v5.2.0).
 // Pure functions; no I/O. Founder-gated only for map activation / floors, not assessEdge.
 export {
   assessEdge,
@@ -120,7 +120,7 @@ export {
   SOURCE_DIRECTION_EPSILON,
 } from "./independent-agreement.js";
 export type { SourceAgreement, AgreementInput } from "./independent-agreement.js";
-// The fantasy variance model — OUR projection. Deliberately separate from the
+// The fantasy variance model - OUR projection. Deliberately separate from the
 // process grade, which is context and never a forecast. See fantasy-variance.ts
 // for the measured-CV snapshot and the McCaffrey spot-check falsifiers.
 export {
@@ -156,7 +156,7 @@ export type {
   AnchorAgreement,
   EdgeAssessment,
 } from "./edge-engine.js";
-// Conviction tier ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â the honest "70% tier" selector (additive, gated off; see
+// Conviction tier - the honest "70% tier" selector (additive, gated off; see
 // docs/path-to-70.md). Classifies a pick on calibrated P + edge + CLV history.
 export {
   convictionTier,
@@ -171,7 +171,7 @@ export type {
   ConvictionInput,
   ConvictionResult,
 } from "./conviction-tier.js";
-// Calibration application ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â confidence ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ calibrated win probability (self-suppressing
+// Calibration application - confidence - calibrated win probability (self-suppressing
 // until a settled sample exists; activation is an audited MODEL_VERSION step). See
 // docs/path-to-70.md. Additive: does not touch the live scoring path or the freeze.
 export {
@@ -179,8 +179,8 @@ export {
   DEFAULT_MIN_CALIBRATION_SAMPLE,
 } from "./calibration-apply.js";
 export type { Calibrator, CalibratedProbability } from "./calibration-apply.js";
-// Book-path â‰¥80 confidence tail shrink (v5.3.0, inverted band only). Pure,
-// additive, DISABLED BY DEFAULT â€” identity unless BOOK_PATH_TAIL_SHRINK_ENABLED
+// Book-path -80 confidence tail shrink (v5.3.0, inverted band only). Pure,
+// additive, DISABLED BY DEFAULT - identity unless BOOK_PATH_TAIL_SHRINK_ENABLED
 // and CALIBRATION_ADJUSTMENTS_ENABLED are both true. Never touches
 // independentEdge / rankingP / selection. See book-path-tail-shrink.ts.
 export {
@@ -197,8 +197,8 @@ export type {
   BookPathTailRow,
   BookPathTailShrinkReport,
 } from "./book-path-tail-shrink.js";
-// market_clv_features â€” CLV lock/close feature extractor for the Elite
-// line-value ledger and the ESTABLISHED â‰¥52.4% gate. Flag default off.
+// market_clv_features - CLV lock/close feature extractor for the Elite
+// line-value ledger and the ESTABLISHED -52.4% gate. Flag default off.
 export {
   extractMarketClvFeatures,
   clvBpsFromPrices,
@@ -212,7 +212,7 @@ export type {
   MarketClvOptions,
   MarketClvSide,
 } from "./market-clv-features.js";
-// Competitive/research signal gap map â€” precise file:line inventory. Pure data.
+// Competitive/research signal gap map - precise file:line inventory. Pure data.
 export {
   SIGNAL_GAP_MAP,
   signalGapSummary,
@@ -226,7 +226,7 @@ export type { PlatformConfig, ConfidenceDisplayMode } from "./platform-config.js
 export { getReadinessGates, bootstrapGateResponse } from "./readiness.js";
 
 // =====================================================================
-// Literature index — pgvector retrieval over the structured premises
+// Literature index - pgvector retrieval over the structured premises
 // and the MIND corpus. See packages/prediction-engine/src/literature/.
 // =====================================================================
 export {
@@ -325,7 +325,7 @@ export type {
   RetrievalOutcome,
 } from "./literature/literature-retrieval.js";
 
-// Literature discovery — the broader raw corpus, surfaced only on repeated
+// Literature discovery - the broader raw corpus, surfaced only on repeated
 // retrieval, structured only then.
 export {
   findDiscoveryCandidates,
@@ -336,7 +336,7 @@ export {
 } from "./literature/literature-discovery.js";
 export type { DiscoveryCandidate } from "./literature/literature-discovery.js";
 
-// Causal promotion — premises to edges, then do-calculus on promoted edges only.
+// Causal promotion - premises to edges, then do-calculus on promoted edges only.
 export {
   runCausalPromotionSweep,
   listPromotedEdges,
@@ -349,7 +349,7 @@ export type {
   InterventionOutcome,
 } from "./literature/literature-causal.js";
 export type { ReadinessGates } from "./readiness.js";
-// Proof-of-record ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â tamper-evident Merkle commitment over published picks.
+// Proof-of-record - tamper-evident Merkle commitment over published picks.
 export {
   hashLeaf,
   merkleRoot,
@@ -360,7 +360,7 @@ export {
   parseCanonicalPayload,
 } from "./proof-of-record.js";
 export type { HashFn, PickRecord, MerkleSibling, MerkleProof } from "./proof-of-record.js";
-// Pre-result proof receipt ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â freeze + verify a tamper-evident per-pick claim.
+// Pre-result proof receipt - freeze + verify a tamper-evident per-pick claim.
 export {
   buildPickProofReceipt,
   verifyPickProofReceipt,
@@ -375,7 +375,7 @@ export type {
   PickProofReceipt,
   ReceiptModelProbSource,
 } from "./pick-proof-receipt.js";
-// Slate commitment (commit-reveal) ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â pre-register the whole population; kills cherry-picking.
+// Slate commitment (commit-reveal) - pre-register the whole population; kills cherry-picking.
 export {
   buildSlateCommitment,
   provePickInSlate,
@@ -401,7 +401,7 @@ export type {
   EvidenceReadinessMatrix,
   FailureHorizon,
 } from "./evidence-readiness-matrix.js";
-// v6 ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â bankroll math helpers. Exported for future model work; not wired to
+// v6 - bankroll math helpers. Exported for future model work; not wired to
 // the public API until price provenance and policy review are complete.
 export {
   recommendStake,
@@ -414,7 +414,7 @@ export {
   MIN_EDGE_FOR_STAKE,
 } from "./kelly.js";
 export type { KellyStake, StakeInput } from "./kelly.js";
-// v6 ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â Poisson model (helper module, not yet wired into scoring)
+// v6 - Poisson model (helper module, not yet wired into scoring)
 export {
   factorial,
   poissonPmf,
@@ -425,7 +425,7 @@ export {
   poissonConsistencyScore,
   assertTeamRatesAvailable,
 } from "./poisson.js";
-// Skellam margin / cover ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â hockey/baseball/soccer (same sport gate as Poisson).
+// Skellam margin / cover - hockey/baseball/soccer (same sport gate as Poisson).
 // Live: source "skellam_cover" on SPREAD rankingP only. NFL key-numbers are separate.
 export {
   skellamPmf,
@@ -444,8 +444,8 @@ export type {
   SkellamCoverFairValue,
   SkellamPmfPoint,
 } from "./skellam.js";
-// #11 ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â team scoring rates computed from REAL stored final scores (no new
-// provider, no fabricated ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â½ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â») ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ an INDEPENDENT Poisson fair value that slots into
+// #11 - team scoring rates computed from REAL stored final scores (no new
+// provider, no fabricated -) - an INDEPENDENT Poisson fair value that slots into
 // the edge engine as a 2nd estimator. Pure; the ingestion-cron wiring +
 // TEAM_RATES_AVAILABLE=true + MODEL_VERSION bump are founder-gated.
 export {
@@ -463,7 +463,7 @@ export type {
   PoissonFairValueInput,
   PoissonFairValue,
 } from "./team-rates.js";
-// DixonÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œColes ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¾(ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â) soccer independent (market-free; TeamGameLog ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â½ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â» + low-score corr).
+// Dixon-Coles -(-) soccer independent (market-free; TeamGameLog - + low-score corr).
 export {
   dixonColesTau,
   jointScoreMatrixDixonColes,
@@ -490,7 +490,7 @@ export {
   eloHomeWinFromRatings,
 } from "./elo-from-results.js";
 export type { EloResultGame } from "./elo-from-results.js";
-// ESPN PowerIndex ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ independent win probability (logistic). Model-fair only.
+// ESPN PowerIndex - independent win probability (logistic). Model-fair only.
 export {
   powerIndexToWinProbs,
   powerIndexToIndependentFairValue,
@@ -504,13 +504,13 @@ export type {
   PowerIndexLogisticInput,
   PowerIndexLogisticResult,
 } from "./espn-powerindex.js";
-// MLB / general standings win% ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ independent ML fair value.
+// MLB / general standings win% - independent ML fair value.
 export {
   standingsWinPctToWinProbs,
   standingsWinPctToIndependentFairValue,
 } from "./standings-strength.js";
 export type { StandingsStrengthInput } from "./standings-strength.js";
-// NFL opponent-adjusted EPA ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ independent ML fair value.
+// NFL opponent-adjusted EPA - independent ML fair value.
 export {
   nflEpaToWinProbs,
   nflEpaToIndependentFairValue,
@@ -519,7 +519,7 @@ export {
   NFL_EPA_MIN_GAMES,
 } from "./nfl-epa-fair-value.js";
 export type { NflEpaFairValueInput } from "./nfl-epa-fair-value.js";
-// R&D ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â probability calibration toolkit (isotonic/PAVA, Brier decomposition, ECE).
+// R&D - probability calibration toolkit (isotonic/PAVA, Brier decomposition, ECE).
 // NOT wired into live scoring; built for the future human-gated MODEL_VERSION
 // calibration that turns the confidence score into a calibrated win probability.
 export {
@@ -543,7 +543,7 @@ export type {
   SelectedSliceEceResult,
 } from "./probability-calibration.js";
 
-// R&D ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â parametric calibration maps (Platt, Beta) + cross-validated selection
+// R&D - parametric calibration maps (Platt, Beta) + cross-validated selection
 // across calibrator families (the honest fix for "isotonic by fiat"). Composes
 // the isotonic/ECE toolkit above; equal-mass ECE for robust small-fold scoring.
 export {
@@ -554,11 +554,11 @@ export {
   applyCorpusRegularizedBookPathCalibration,
 } from "./calibration-map.js";
 
-// R&D ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â temperature scaling (one-parameter overconfidence softener). Not live.
+// R&D - temperature scaling (one-parameter overconfidence softener). Not live.
 export { fitTemperature, applyTemperature } from "./temperature-scaling.js";
 export type { TemperatureModel } from "./temperature-scaling.js";
 
-// R&D ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â log-loss optimization + isotonic diagnostics (offline; apply OFF).
+// R&D - log-loss optimization + isotonic diagnostics (offline; apply OFF).
 export {
   meanLogLossAtTemperature,
   temperatureLogLossGradient,
@@ -582,7 +582,7 @@ export type {
   CorpusRegularizedBookCalibrationReceipt,
 } from "./calibration-map.js";
 
-// R&D ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â linear Thompson sampling contextual bandit (2026-07-02 ZK/ML dump,
+// R&D - linear Thompson sampling contextual bandit (2026-07-02 ZK/ML dump,
 // extraction ledger Cluster B). Dark, NOT wired: the future explore/exploit
 // primitive for allocation decisions (content variants, estimator trials).
 // Must NEVER gate a real-money action without its own founder-approved policy.
@@ -599,7 +599,7 @@ export type {
   LinTsDecision,
 } from "./linear-thompson.js";
 
-// R&D ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â tamper-evident pre-registration of the calibration MAP itself (composes
+// R&D - tamper-evident pre-registration of the calibration MAP itself (composes
 // proof-of-record). NOT zero-knowledge; CommitmentEnvelope is a documented
 // future seam only, proof always null. See ZK-ML-DUMP-EXTRACTION-LEDGER.md.
 export {
@@ -613,7 +613,7 @@ export type {
   CommitmentEnvelope,
 } from "./calibration-commitment.js";
 
-// R&D ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â anytime-valid CALIBRATION monitoring (the profit ledger's sibling):
+// R&D - anytime-valid CALIBRATION monitoring (the profit ledger's sibling):
 // a Ville e-process testing "the stated probabilities are honest" continuously,
 // two-sided (over/under-confidence) with a per-region bin layer. Dark, unwired;
 // order-sensitive (settlement order required). Proven by adversarial-peeking MC.
@@ -626,7 +626,7 @@ export type {
   CalibrationBinDiagnostic,
 } from "./calibration-sequence.js";
 
-// R&D ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â Pedersen homomorphic commitments (the ADDITIVE layer Merkle lacks:
+// R&D - Pedersen homomorphic commitments (the ADDITIVE layer Merkle lacks:
 // verify a published aggregate against per-pick commitments without opening the
 // picks). Dark, unwired; ADDITIVE to the SHA-256 Merkle layer, never a
 // replacement (classical DLOG only, NOT post-quantum). Group verified by
@@ -648,7 +648,7 @@ export {
 } from "./pedersen-ledger.js";
 export type { PedersenGroup, PedersenCommitment, LedgerCommitmentResult } from "./pedersen-ledger.js";
 
-// Performance CIs for CONTINUOUS returns (ROI/units) ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â the BCa bootstrap
+// Performance CIs for CONTINUOUS returns (ROI/units) - the BCa bootstrap
 // counterpart to the Wilson interval (which only covers binomial win rate).
 // Deterministic/seeded so a public performance band is reproducible from the
 // sealed ledger by anyone. Honest uncertainty for the public loss ledger.
@@ -794,7 +794,7 @@ export type { EloBacktestGame, EloBacktestReport, EloBacktestOptions } from "./e
 export { opponentAdjustedRatings } from "./opponent-adjusted.js";
 export type { TeamGameEfficiency, TeamRating, OpponentAdjustOptions } from "./opponent-adjusted.js";
 
-// Weighted composite score ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â the "weight everything" matrix that blends hard
+// Weighted composite score - the "weight everything" matrix that blends hard
 // metrics + soft signals (with confidence + freshness valves) into one number
 // plus attributed contributions for interpretation/narration.
 export { compositeScore } from "./composite-score.js";
@@ -1169,7 +1169,7 @@ export type {
   MarginMixtureVerdict,
   NflMarginMixtureFit,
 } from "./nfl/margin-mixture-model.js";
-// Universal signal ledger ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â the persistent "weight everything" accumulation layer
+// Universal signal ledger - the persistent "weight everything" accumulation layer
 // that bridges stored ledger rows to the composer (NOT wired into the live score).
 export { composeLedger, ledgerAgeDays } from "./signal-ledger.js";
 export type { LedgerSignalRow, ComposeLedgerOptions } from "./signal-ledger.js";
@@ -1216,7 +1216,7 @@ export type { KeyOutcome, TunedWeight } from "./tune-signal-weights.js";
 
 // The CALL SITE for `tuneSignalWeights` above. Until this module existed the
 // tuner had zero non-test callers, so every signal reaching the composer carried
-// the flat CATEGORY_PRIORS weight (HEALTH 1.0, PRODUCTION 1.0) — a uniform 1
+// the flat CATEGORY_PRIORS weight (HEALTH 1.0, PRODUCTION 1.0) - a uniform 1
 // asserted across ten keys whose raw readings span 103x in standard deviation.
 // This module calls the tuner and pays the evidence floor in DISTINCT FIXTURES,
 // because #924's row-counted floor was measured to be inflated by fixture
@@ -1238,7 +1238,7 @@ export type {
 
 // The FAMILY-weight evidence census. Every signal in the registry carries a
 // hand-assigned `trustWeight`, and the hierarchical pool carries
-// `DEFAULT_FAMILY_PRIOR_WEIGHTS` (SITUATIONAL 0.12, NARRATIVE 0.05, …). Those
+// `DEFAULT_FAMILY_PRIOR_WEIGHTS` (SITUATIONAL 0.12, NARRATIVE 0.05, -). Those
 // numbers move a published probability and had never been measured against a
 // settled outcome. This module measures them, stratified by pickType, and
 // refuses to report "no effect" when the honest answer is "we do not know".
@@ -1328,7 +1328,7 @@ export {
   type LimitationFlag,
 } from "./model-limitations.js";
 
-// Exact binomial interval â€” conservative counterpart to Wilson. Used by the
+// Exact binomial interval - conservative counterpart to Wilson. Used by the
 // public performance / calibration CI layer so a headline rate is never a
 // bare point estimate. NOTE: model-limitations already owns the name
 // `wilsonInterval`; the stats.ts variant is exported as `statsWilsonInterval`.
@@ -1379,7 +1379,7 @@ export type {
 } from "./edge-lab/asof-store.js";
 
 // Edge-lab placebo / walk-forward eval (distinct from honesty/placebo-leak).
-// shuffledTimePlacebo is renamed — honesty/placebo-leak already owns that name.
+// shuffledTimePlacebo is renamed - honesty/placebo-leak already owns that name.
 export {
   evVsClose,
   walkForwardEval,
@@ -1426,7 +1426,7 @@ export {
   DEFAULT_MARGIN_SET_ALPHA,
 } from "./conformal-margin-set.js";
 export type { MarginCalibrationRow, MarginPredictionSet } from "./conformal-margin-set.js";
-// Build-queue #4 ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ML independent estimator scaffold (kyleskom concept).
+// Build-queue #4 - ML independent estimator scaffold (kyleskom concept).
 // Gradient-boosted stumps inference + honesty gate. Fed into independentFairValues
 // ONLY after calibration proves it (same law as Poisson / Elo estimators).
 // Reference: repo-firehose-review.md build-queue item #4; edge-engine.ts.
@@ -1466,7 +1466,7 @@ export type {
   ReplayBacktestReport,
 } from "./replay-harness.js";
 
-// R&D ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â SimHash (random-hyperplane LSH, Charikar) angular-similarity signatures
+// R&D - SimHash (random-hyperplane LSH, Charikar) angular-similarity signatures
 // with inverse-magnitude multi-probe querying. Dark, NOT wired into live scoring:
 // the approximate-nearest-neighbor primitive for future "closest historical comp /
 // games like this one" surfaces. See ZK-ML-DUMP-EXTRACTION-LEDGER.md, Cluster B.
@@ -1486,7 +1486,7 @@ export type {
   SimhashQueryOptions,
 } from "./simhash.js";
 
-// Expected-metrics engine ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â our OWN expected-value metrics (CPOE / RYOE / xYAC)
+// Expected-metrics engine - our OWN expected-value metrics (CPOE / RYOE / xYAC)
 // computed from public play-by-play, proven against Next Gen Stats. Pure,
 // deterministic, fit-on-load; additive and dark. See docs/math/GSE_EXPECTED_METRICS.md.
 export {
@@ -1635,7 +1635,7 @@ export {
 } from "./honesty/commit-reveal.js";
 export type { PickCommitment, PickCommitmentBody } from "./honesty/commit-reveal.js";
 
-// Fire authority ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â dual-asOf + cal + LIVE_BOARD + selective composition (pure)
+// Fire authority - dual-asOf + cal + LIVE_BOARD + selective composition (pure)
 // Glass Ledger hash-chain math (pure; persistence is ingestion-pipeline)
 export {
   GENESIS_HASH,
@@ -1664,7 +1664,7 @@ export type {
   ChainDigest,
 } from "./edge-lab/ledger-chain.js";
 
-// Fire authority — dual-asOf + cal + LIVE_BOARD + selective composition (pure)
+// Fire authority - dual-asOf + cal + LIVE_BOARD + selective composition (pure)
 export {
   evaluateFireAuthority,
   topologyScore,
@@ -1674,7 +1674,7 @@ export {
   type FireRefuseReason,
 } from "./edge-lab/fire-authority.js";
 
-// Multiple-testing honesty ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â BH-FDR + append-only trials registry (Phase-3 gate)
+// Multiple-testing honesty - BH-FDR + append-only trials registry (Phase-3 gate)
 export {
   TRIALS_GENESIS_HASH,
   createTrialsRegistry,
@@ -1691,7 +1691,7 @@ export type {
   BhResult,
 } from "./edge-lab/trials-registry.js";
 
-// Unified prefire ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â run BEFORE selective FIRE (cheap topology refuse)
+// Unified prefire - run BEFORE selective FIRE (cheap topology refuse)
 export {
   evaluateUnifiedPrefire,
   composePrefireWithSelective,
@@ -1700,7 +1700,7 @@ export {
   type PrefireRefuseReason,
 } from "./edge-lab/unified-prefire.js";
 
-// Fair Skill Brier (Wang et al.): BrS ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ (BÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢1)/B so binary ATD and K-way
+// Fair Skill Brier (Wang et al.): BrS - (B-1)/B so binary ATD and K-way
 // yards ladders are comparable. Not Murphy BSS vs grouped climatology.
 export {
   FAIR_SKILL_BRIER_METHOD_TAG,
@@ -1711,7 +1711,7 @@ export {
   meanFairSkillBrier,
 } from "./edge-lab/fair-skill-brier.js";
 
-// Grouped climatology ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â score the props specialist against positionÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Âweek
+// Grouped climatology - score the props specialist against position-week
 // naive rates, not the pooled dummy. Positive BSS vs grouped is skill;
 // beating pooled while losing to grouped is grouping-loss, not edge.
 export {
@@ -1734,8 +1734,8 @@ export type {
   ClimatologyScorecard,
 } from "./edge-lab/grouped-climatology.js";
 
-// Market consensus q (Bradley-Terry futures + logit blend). q only ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â never
-// re-anchor independent p toward the market (Mania 3rd-place ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â½ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±=0.90 is a
+// Market consensus q (Bradley-Terry futures + logit blend). q only - never
+// re-anchor independent p toward the market (Mania 3rd-place -=0.90 is a
 // Brier win, not an edge).
 export {
   bradleyTerryPair,
@@ -1745,9 +1745,9 @@ export {
 export type { LabeledQ, ConsensusQ, ReanchorResidual } from "./edge-lab/market-consensus-q.js";
 
 // Hierarchical-Bayes props specialist (one-level Gamma-Poisson) plus nested
-// player ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ position ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ league EB with empirical 1/n observation-noise
-// calibration, market-priced e = p ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ q (never ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â½ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Âº = |2pÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢1|), and the
-// observation-process layer: mean-dependent ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â (ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â½ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼), shrunken QL, idcap,
+// player - position - league EB with empirical 1/n observation-noise
+// calibration, market-priced e = p - q (never - = |2p-1|), and the
+// observation-process layer: mean-dependent -(-), shrunken QL, idcap,
 // recency discount, regime-shift band, expected surplus.
 export {
   fitGroupPrior,
@@ -1799,9 +1799,9 @@ export {
   fitMeanVarianceFromGameLogs,
   phiForMean,
   shrinkQuasiLikelihood,
-  // scaleObservation is NOT re-exported here ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â props-hb-nested.js already
+  // scaleObservation is NOT re-exported here - props-hb-nested.js already
   // exports a function of that name with identical semantics (divide
-  // total/games by clamped ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ). Both modules keep their own local copy for
+  // total/games by clamped -). Both modules keep their own local copy for
   // internal use; the barrel surfaces exactly one to avoid a duplicate-export
   // compile error.
   posteriorRateObs,
@@ -1831,7 +1831,7 @@ export {
 } from "./edge-lab/props-hb-catch.js";
 export type { CatchSample, BetaPrior, BetaPosterior } from "./edge-lab/props-hb-catch.js";
 
-// Kaunitz X1 math ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â named-book Shin q ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¥ ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¾ below the cross-book median.
+// Kaunitz X1 math - named-book Shin q - - below the cross-book median.
 // Log-only; priced:false. Not wired into process-sport (ox-alpha owns q ingest).
 export {
   KAUNITZ_METHOD_TAG,
@@ -1878,7 +1878,7 @@ export {
 } from "./edge-lab/props-hb-atd.js";
 export type { TouchTdSample } from "./edge-lab/props-hb-atd.js";
 
-// X4 math ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â Kalshi two-way vs Shin book. Log-only; priced:false.
+// X4 math - Kalshi two-way vs Shin book. Log-only; priced:false.
 export {
   KALSHI_BOOK_METHOD_TAG,
   DEFAULT_KALSHI_BOOK_TAU,
@@ -1923,7 +1923,7 @@ export type {
   AirYacPosteriors,
 } from "./edge-lab/props-hb-air-yac.js";
 
-// Posted-price juice floor. e = p ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ q is not +EV at ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢110.
+// Posted-price juice floor. e = p - q is not +EV at -110.
 export {
   JUICE_FLOOR_METHOD_TAG,
   BREAK_EVEN_MINUS_110,
@@ -1958,7 +1958,7 @@ export type { PassYardsSample } from "./edge-lab/props-hb-pass-yards.js";
 
 // Pass-yards air-yards-diff bind: couples the covariate bus
 // (avgAirYardsDifferential) into the passing-yards | attempts model.
-// Fail-closed on null/non-finite — never imputes. priced:false.
+// Fail-closed on null/non-finite - never imputes. priced:false.
 export {
   PASS_AIR_YARDS_DIFF_BIND_METHOD_TAG,
   bindPassAirYardsDiffSamples,
@@ -1972,7 +1972,7 @@ export type {
 
 // Completed-air-yards (depth-of-target realized in completions) covariate
 // bind: couples the covariate bus (avgCompletedAirYards) into the
-// passing-yards model. Fail-closed on null/non-finite — never imputes.
+// passing-yards model. Fail-closed on null/non-finite - never imputes.
 // priced:false.
 export {
   PASS_CAY_BIND_METHOD_TAG,
@@ -2019,7 +2019,7 @@ export type {
   ExpectedMeasurement,
 } from "./edge-lab/ngs-measurement-loop.js";
 
-// Catch rate by aDOT ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â NGS separation. Independent p. Not a new Odds market.
+// Catch rate by aDOT - NGS separation. Independent p. Not a new Odds market.
 export {
   ADOT_SEP_METHOD_TAG,
   TIGHT_SEP_MAX,
@@ -2030,7 +2030,7 @@ export {
 } from "./edge-lab/props-hb-adot-sep.js";
 export type { SepBucket, AdotSepCell, AdotSepCatchSample, AdotSepFit } from "./edge-lab/props-hb-adot-sep.js";
 
-// Covariate bus: leak-safe NGS weekly-mean ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ next-game input features (p path).
+// Covariate bus: leak-safe NGS weekly-mean - next-game input features (p path).
 // Pure, no I/O. Does NOT surface vendor expected/yoe y-axis metrics.
 export {
   COVARIATE_BUS_TAG,
@@ -2048,8 +2048,8 @@ export type {
   StatType,
 } from "./edge-lab/covariate-bus.js";
 
-// SEP bind: couples the covariate bus (sepForKickoff) to the aDOTÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚ÂSEP catch
-// sample. Fail-closed on null ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â never invents 3.0 yards. Honest weekly-mean
+// SEP bind: couples the covariate bus (sepForKickoff) to the aDOT-SEP catch
+// sample. Fail-closed on null - never invents 3.0 yards. Honest weekly-mean
 // grain forwarded verbatim. priced:false.
 export { SEP_BIND_METHOD_TAG, bindSepSamples, boundSepSamples } from "./edge-lab/props-hb-adot-sep-bind.js";
 export type { SepBindRequest, SepBindResult } from "./edge-lab/props-hb-adot-sep-bind.js";
@@ -2057,7 +2057,7 @@ export type { SepBindRequest, SepBindResult } from "./edge-lab/props-hb-adot-sep
 // Catch-separation bind: couples the covariate bus (avgSeparation on
 // CovariateRow) into the catches/receptions model (props-hb-catch). H2 Edge:
 // books price catches on target volume but miss separation. Fail-closed on
-// null/non-finite — never imputes. Honest weekly-mean grain forwarded verbatim.
+// null/non-finite - never imputes. Honest weekly-mean grain forwarded verbatim.
 // priced:false.
 export {
   CATCH_SEPARATION_BIND_METHOD_TAG,
@@ -2071,13 +2071,13 @@ export type {
 } from "./edge-lab/props-hb-separation-bind.js";
 
 // YAC bind: couples the covariate bus (avgYac) to the air+YAC model.
-// Fail-closed on null ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â never invents YAC. Honest weekly-mean grain forwarded
+// Fail-closed on null - never invents YAC. Honest weekly-mean grain forwarded
 // verbatim. priced:false.
 export { YAC_BIND_METHOD_TAG, bindYacSamples, boundYacSamples } from "./edge-lab/props-hb-air-yac-bind.js";
 export type { YacBindRequest, YacBindResult, BoundAirYacSample } from "./edge-lab/props-hb-air-yac-bind.js";
 
 // CPOE completion bind: couples the covariate bus (avgTimeToThrow + avgIntendedAirYards)
-// + GSE-CPOE to the completions | attempts model. Fail-closed ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â drops samples
+// + GSE-CPOE to the completions | attempts model. Fail-closed - drops samples
 // when any covariate is missing. Never exposes vendor expected/y-axis metrics.
 // priced:false.
 export {
@@ -2109,7 +2109,7 @@ export type {
 // Aggressiveness bind: couples the covariate bus weekly NGS `aggressiveness`
 // (% throws into tight coverage, <1 yd) into the pass-TDs | attempts model
 // (props-hb-pass-td). A QB forcing throws into tight windows has higher TD
-// variance AND higher INT risk — the market doesn't separate the two.
+// variance AND higher INT risk - the market doesn't separate the two.
 // Fail-closed on null/non-finite. Honest weekly-mean grain forwarded verbatim.
 // priced:false. H2 Edge.
 export {
@@ -2124,7 +2124,7 @@ export type {
 } from "./edge-lab/props-hb-aggressiveness-bind.js";
 
 // Rush-yards bind: couples the covariate bus (pctAttemptsGte8Defenders + avgTimeToLos)
-// to the rushing-yards | attempts model. Fail-closed on null ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â never invents stacking.
+// to the rushing-yards | attempts model. Fail-closed on null - never invents stacking.
 // Honest weekly-mean grain forwarded verbatim. priced:false.
 export {
   RUSH_YARDS_BIND_METHOD_TAG,
@@ -2167,8 +2167,8 @@ export type {
   BoundRpoRushTdSample,
 } from "./edge-lab/props-hb-rpoe-bind.js";
 
-// Kickoff return yards | returns (Gamma-Poisson). Books price return TDs only —
-// return YARDS are the uncovered edge. See H1 Edge #5 — Tier 1 Special Teams.
+// Kickoff return yards | returns (Gamma-Poisson). Books price return TDs only -
+// return YARDS are the uncovered edge. See H1 Edge #5 - Tier 1 Special Teams.
 export {
   KICKOFF_RETURN_YARDS_METHOD_TAG,
   fitKickoffReturnYardsPrior,
@@ -2187,7 +2187,7 @@ export type {
 // Kickoff return-yards game-script covariate bind (pre-game win probability).
 // Game-script WP asymmetry: high-WP teams return more conservatively, low-WP
 // teams more aggressively. Same-week pre-game spread is leak-safe (known at
-// kickoff). Fail-closed — never imputes 0.5. priced:false.
+// kickoff). Fail-closed - never imputes 0.5. priced:false.
 export {
   KICKOFF_RETURN_YARDS_BIND_METHOD_TAG,
   DEFAULT_KICKOFF_SCRIPT_ELASTICITY,
@@ -2208,7 +2208,7 @@ export type {
 } from "./edge-lab/kickoff-return-yards-bind.js";
 
 // INT bind: couples the covariate bus (avgTimeToThrow + aggressiveness) to the
-// interceptions | attempts model. Fail-closed on null ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â never invents risk.
+// interceptions | attempts model. Fail-closed on null - never invents risk.
 // Honest weekly-mean grain forwarded verbatim. priced:false.
 export {
   INT_BIND_METHOD_TAG,
@@ -2281,12 +2281,12 @@ export {
 } from "./edge-lab/props-hb-snap-exposure.js";
 export type { SnapSample, SnapShare, SnapDenied } from "./edge-lab/props-hb-snap-exposure.js";
 
-// Intelligence cockpit ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ log-only player features. priced:false until hold-out.
+// Intelligence cockpit - log-only player features. priced:false until hold-out.
 // Est-routes / TPRR proxy from CC-BY snaps + PBP dropbacks. L1 exposure. priced:false.
 export { EST_ROUTES_METHOD_TAG, estRoutesTprr } from "./edge-lab/est-routes-tprr.js";
 export type { EstRoutesInput, EstRoutesResult } from "./edge-lab/est-routes-tprr.js";
 
-// Intelligence cockpit → log-only player features. priced:false until hold-out.
+// Intelligence cockpit - log-only player features. priced:false until hold-out.
 export { RESEARCH_LOG_METHOD_TAG, playerResearchLog } from "./edge-lab/player-research-log.js";
 export type { ResearchFeatureInput, ResearchLog, ResearchDenied } from "./edge-lab/player-research-log.js";
 
@@ -2339,8 +2339,8 @@ export {
 } from "./edge-lab/props-hb-comp.js";
 export type { CompSample } from "./edge-lab/props-hb-comp.js";
 
-// INTs | attempts. Rare counts on the same exposure. Poisson fallback when no ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â .
-// H2 Edge — Interceptions | attempts. Beta-Binomial over attempts.
+// INTs | attempts. Rare counts on the same exposure. Poisson fallback when no -.
+// H2 Edge - Interceptions | attempts. Beta-Binomial over attempts.
 export {
   INT_HB_METHOD_TAG,
   fitIntPrior,
@@ -2349,7 +2349,7 @@ export {
 } from "./edge-lab/props-hb-int.js";
 export type { IntSample, IntPosterior, IntPrior } from "./edge-lab/props-hb-int.js";
 
-// H2 Edge — Fumbles | touches. Beta-Binomial over touches (bounded).
+// H2 Edge - Fumbles | touches. Beta-Binomial over touches (bounded).
 export {
   FUMBLE_HB_METHOD_TAG,
   fitFumblePrior,
@@ -2394,9 +2394,9 @@ export {
 } from "./edge-lab/props-hb-sacks.js";
 export type { SackSample } from "./edge-lab/props-hb-sacks.js";
 
-// Portfolio Kelly layer (Session 2) ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â size for survival. R&D / operator sizing
+// Portfolio Kelly layer (Session 2) - size for survival. R&D / operator sizing
 // Kneel-out / hurry-up garbage-time remaining-attempt adjustment (C2.1 / H0.2).
-// Script/end-state volume only — not a new HB family. HYPOTHESIS. priced:false.
+// Script/end-state volume only - not a new HB family. HYPOTHESIS. priced:false.
 export {
   KNEEL_GARBAGE_METHOD_TAG,
   evaluateKneelGarbage,
@@ -2405,7 +2405,7 @@ export type {
   KneelGarbageInput,
   KneelGarbageResult,
 } from "./edge-lab/nfl-kneel-garbage.js";
-// H1 Edge #2 — TFL (tackles for loss). Mispriced as a sack prop.
+// H1 Edge #2 - TFL (tackles for loss). Mispriced as a sack prop.
 // Beta-Binomial over defensive snaps.
 export {
   TFL_HB_METHOD_TAG,
@@ -2417,7 +2417,7 @@ export {
 } from "./edge-lab/props-hb-tfl.js";
 export type { TflSample } from "./edge-lab/props-hb-tfl.js";
 
-// TFL covariate bind: PFR weekly TFL rate → TflSample.
+// TFL covariate bind: PFR weekly TFL rate - TflSample.
 export {
   TFL_RATE_BIND_METHOD_TAG,
   bindTflSamples,
@@ -2429,7 +2429,7 @@ export type {
   BoundTflSample,
 } from "./edge-lab/props-hb-tfl-bind.js";
 
-// H1 Edge #3 — Pass Deflections (PD). Books rarely price PD directly;
+// H1 Edge #3 - Pass Deflections (PD). Books rarely price PD directly;
 // when they do, they miss the target-adjusted rate. Gamma-Poisson over games.
 export {
   PD_HB_METHOD_TAG,
@@ -2440,7 +2440,7 @@ export {
 } from "./edge-lab/props-hb-pd.js";
 export type { PdSample } from "./edge-lab/props-hb-pd.js";
 
-// PD covariate bind: PFR weekly PD rate → PdSample.
+// PD covariate bind: PFR weekly PD rate - PdSample.
 export {
   PD_RATE_BIND_METHOD_TAG,
   bindPdSamples,
@@ -2452,7 +2452,7 @@ export type {
   BoundPdSample,
 } from "./edge-lab/props-hb-pd-bind.js";
 
-// H1 Edge #4 — Defensive snap share %. PFR defensive snap count → share,
+// H1 Edge #4 - Defensive snap share %. PFR defensive snap count - share,
 // role signal priced implicitly via volume props. Gamma-Poisson posterior.
 export {
   DEF_SNAP_SHARE_HB_METHOD_TAG,
@@ -2462,7 +2462,7 @@ export {
 } from "./edge-lab/props-hb-def-snap-share.js";
 export type { DefSnapShareSample } from "./edge-lab/props-hb-def-snap-share.js";
 
-// Defensive snap-share covariate bind: PFR weekly snap share → DefSnapShareSample.
+// Defensive snap-share covariate bind: PFR weekly snap share - DefSnapShareSample.
 export {
   DEF_SNAP_SHARE_BIND_METHOD_TAG,
   bindSnapShareSamples,
@@ -2474,7 +2474,7 @@ export type {
   BoundDefSnapShareSample,
 } from "./edge-lab/props-hb-def-snap-share-bind.js";
 
-// H1 Edge #1 — QB Pressures (hurries + hits + sacks). Books price sacks only;
+// H1 Edge #1 - QB Pressures (hurries + hits + sacks). Books price sacks only;
 // pressures capture QB disruption (~5% edge). PFR advstats def side.
 export {
   PRESSURES_HB_METHOD_TAG,
@@ -2486,7 +2486,7 @@ export {
 } from "./edge-lab/props-hb-pressures.js";
 export type { PressureSample } from "./edge-lab/props-hb-pressures.js";
 
-// Pressure-rate covariate bind: PFR weekly mean pressure-rate → PressureSample.
+// Pressure-rate covariate bind: PFR weekly mean pressure-rate - PressureSample.
 export {
   PRESSURE_RATE_BIND_METHOD_TAG,
   bindPressureSamples,
@@ -2499,9 +2499,9 @@ export type {
 } from "./edge-lab/props-hb-pressure-rate-bind.js";
 
 
-// Portfolio Kelly layer (Session 2) — size for survival. R&D / operator sizing
+// Portfolio Kelly layer (Session 2) - size for survival. R&D / operator sizing
 // surfaces only; never report stakes as CLV. CLV deflator self-disarms until
-// ~50 settled samples. Do not invert ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â½ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ (no Markowitz).
+// ~50 settled samples. Do not invert - (no Markowitz).
 export {
   fractionalKellyStake,
   jamesSteinShrink,
@@ -2516,7 +2516,7 @@ export type {
   PortfolioKellyResult,
 } from "./edge-lab/kelly.js";
 
-// CIR ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ Kelly bridge: fit calibrator on hold-out train, size on calibrated p.
+// CIR - Kelly bridge: fit calibrator on hold-out train, size on calibrated p.
 export {
   applyCalibrator,
   sizeAfterCalibration,
@@ -2525,7 +2525,7 @@ export {
   type SizeAfterCalibrationResult,
 } from "./calibration-kelly-bridge.js";
 
-// R&D ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â online Brier OGD convex ensemble (binary probs). Shadow only; no live gate flips.
+// R&D - online Brier OGD convex ensemble (binary probs). Shadow only; no live gate flips.
 export {
   runBrierOgdEnsemble,
   equalWeightBlend,
@@ -2540,7 +2540,7 @@ export type {
   BrierOgdReport,
 } from "./brier-ogd-ensemble.js";
 
-// R&D ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â RES-aware Beta + OCO (online Beta log-loss, Hedge adaptive-ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â½ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â´, full pipeline). Shadow only.
+// R&D - RES-aware Beta + OCO (online Beta log-loss, Hedge adaptive--, full pipeline). Shadow only.
 export {
   applyOnlineBeta,
   runOnlineBetaRecalibration,
@@ -2575,7 +2575,7 @@ export type {
   OcoPipelineReport,
 } from "./oco-pipeline.js";
 
-// R&D ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â sliding-window Online Beta OGD + Hedge adaptive-ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â½ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â´ analysis (shadow).
+// R&D - sliding-window Online Beta OGD + Hedge adaptive-- analysis (shadow).
 export {
   runOnlineBetaSlidingWindow,
   analyzeSlidingWindowOgd,
@@ -2587,11 +2587,11 @@ export type {
 export { analyzeAdaptiveDeltaHedge } from "./adaptive-delta-analysis.js";
 export type { HedgeAdaptiveDeltaAnalysis } from "./adaptive-delta-analysis.js";
 
-// ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ R&D shadow modules (2026-08-10 research spec) ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚ÂÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬
+// - R&D shadow modules (2026-08-10 research spec) -
 // Pure, deterministic, seeded. None reads a gate, env var, DB or network, and
-// none is wired into live scoring ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â they exist to be measured in shadow first.
+// none is wired into live scoring - they exist to be measured in shadow first.
 
-// Sequential Monte Carlo latent team strength ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â a direct Murphy-RES
+// Sequential Monte Carlo latent team strength - a direct Murphy-RES
 // (resolution/discrimination) lever: time-evolving independent probabilities
 // with genuine posterior uncertainty instead of point estimates.
 export {
@@ -2613,7 +2613,7 @@ export type {
 } from "./team-strength-filter.js";
 
 // Information-theoretic selective-publication gate, in bits. The closed-form
-// counterpart of the spec's VIB bit-threshold gate ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â no neural network needed.
+// counterpart of the spec's VIB bit-threshold gate - no neural network needed.
 // NOTE the realised-vs-prior distinction: the prior-only measure rewards
 // confidence regardless of accuracy, so only the realised form is anti-gaming.
 export {
@@ -2658,7 +2658,7 @@ export type {
 // Anytime-valid forecast-SKILL test vs the market (likelihood-ratio E-process).
 // Complements anytime-ledger.ts, which tests betting PROFITABILITY: this one
 // needs no odds/stake model and speaks directly to calibration + resolution.
-// High evidence here is skill vs the market's probabilities only ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â NOT proof of
+// High evidence here is skill vs the market's probabilities only - NOT proof of
 // profitability and NOT a licence to claim PROVEN.
 export {
   forecastSkillEProcess,
@@ -2678,7 +2678,7 @@ export type {
   ForecastSkillFoldState,
 } from "./forecast-skill-eprocess.js";
 
-// Shadow ensemble orchestrator ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â see the module header for the full "why". Not
+// Shadow ensemble orchestrator - see the module header for the full "why". Not
 // wired into any live/publishing path; SHADOW ONLY.
 export {
   LiveOrchestrator,
@@ -2690,7 +2690,7 @@ export type {
   OrchestratorSettlementResult,
 } from "./pipeline/live-orchestrator.js";
 
-// BAEE ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â shadow-mode-only ensemble weight learner. Not wired for blending.
+// BAEE - shadow-mode-only ensemble weight learner. Not wired for blending.
 export { BAEEEnsemble } from "./ensemble/baee-ensemble.js";
 
 // Stable team-name -> filter-index mapping. Append-only ON PURPOSE: reusing an
@@ -2707,12 +2707,12 @@ export {
 } from "./team-index-registry.js";
 export type { TeamIndexRegistry, AssignTeamIndexResult } from "./team-index-registry.js";
 
-// Consecutive-day Brier health check. Pure/DB-agnostic ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â see
+// Consecutive-day Brier health check. Pure/DB-agnostic - see
 // apps/web/lib/ops/calibration-regression-snapshot.ts for the DB-backed series builder.
 export { checkCalibrationHealth } from "./calibration-monitor.js";
 export type { CalibrationHealthResult } from "./calibration-monitor.js";
 
-// Calibration-snapshot regression comparison. Pure/DB-agnostic ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â reuses
+// Calibration-snapshot regression comparison. Pure/DB-agnostic - reuses
 // brierDecomposition rather than a second Brier/RES calculator.
 export {
   buildCalibrationSnapshot,
@@ -2724,12 +2724,12 @@ export type {
   RegressionVerdict,
 } from "./regression-detector.js";
 
-// De-vig oracle ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â seven-method reference (penaltyblog MIT). Fair probabilities
+// De-vig oracle - seven-method reference (penaltyblog MIT). Fair probabilities
 // feed the pick pipeline as calibration *inputs* only; they never bypass scoring.
 export { devig, bisectRoot } from "./devig/oracle.js";
 export type { DevigMethod, DevigResult } from "./devig/oracle.js";
 
-// Parlay MRI v1 ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â same-match bivariate Poisson correlation. priced:false until
+// Parlay MRI v1 - same-match bivariate Poisson correlation. priced:false until
 // correlated survivability beats naive on a walk-forward against book SGP quotes.
 export {
   PARLAY_MRI_PRICED,
@@ -2742,7 +2742,7 @@ export {
 } from "./parlay/correlationAdjuster.js";
 export type { SameMatchLeg, ParlayEvaluation } from "./parlay/correlationAdjuster.js";
 
-// Per-sport NB2 dispersion estimation ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â OFFLINE/research evidence only.
+// Per-sport NB2 dispersion estimation - OFFLINE/research evidence only.
 // Deliberately not wired into live scoring: changing a constant a priced path
 // uses is MODEL_VERSION-affecting and is the founder's call. Consume from a
 // runner or report. Returns a VERDICT first ("poisson" for NHL-like data) so a
@@ -2854,7 +2854,7 @@ export type { EarlyDownProeContext, EarlyDownProeResult } from "./signals/tactic
 export { evaluateTwoMinuteHurryUpEfficiency } from "./signals/tactical/two-minute-hurry-up-efficiency.js";
 export type { TwoMinuteHurryUpContext, TwoMinuteHurryUpResult } from "./signals/tactical/two-minute-hurry-up-efficiency.js";
 
-// expected_turnover_diff â€” signed home-minus-away turnover-regression
+// expected_turnover_diff - signed home-minus-away turnover-regression
 // differential over the already-tested computeTurnoverLuck decomposition.
 // Flag EXPECTED_TURNOVER_DIFF_ENABLED, default false. Additive.
 export {
@@ -2885,8 +2885,8 @@ export type {
 // Hierarchical Bayesian Pooling across 8 Signal Families
 export { poolSignalsHierarchically } from "./hierarchical-pool.js";
 export type { IndividualSignalInput, FamilyAggregation, HierarchicalPoolResult } from "./hierarchical-pool.js";
-// Salvaged research modules (branch harvest 2026-09-21) â€” not yet in the live scoring path
-// Multi-market true-probability ensemble â€” precision-weighted fusion of independent estimators
+// Salvaged research modules (branch harvest 2026-09-21) - not yet in the live scoring path
+// Multi-market true-probability ensemble - precision-weighted fusion of independent estimators
 export {
   precisionWeightedEnsemble,
   ensembleForSide,
@@ -2902,7 +2902,7 @@ export type {
   SideEstimateOptions,
 } from "./multi-market-ensemble.js";
 
-// Synthetic public-lean / fade â€” glass-box crowd model (not betting data)
+// Synthetic public-lean / fade - glass-box crowd model (not betting data)
 export {
   syntheticPublicLean,
   MAX_FADE_NUDGE,
@@ -2915,9 +2915,9 @@ export type {
   SyntheticPublicLean,
 } from "./synthetic-fade.js";
 
-// Calibration ladder (path-to-70 Step 1) â€” binned-empirical + Wilson-bounded bins.
+// Calibration ladder (path-to-70 Step 1) - binned-empirical + Wilson-bounded bins.
 // NOTE (rescue 2026-09-25): plattScaling, PlattModel and CalibrationMethod are NOT
-// re-exported here â€” this barrel already exports those names from
+// re-exported here - this barrel already exports those names from
 // ./calibration-map.js (a different implementation); re-exporting them would
 // create duplicate barrel exports and break the Next.js build. The ladder's own
 // Platt implementation remains importable via the submodule path
@@ -2984,8 +2984,8 @@ export { MODEL_VERSION } from "./constants.js";
 
 
 // ---------------------------------------------------------------------------
-// Live-path promotion ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â reasoning surface + real computation adapters
-// (waves 4ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“5). Fail-closed. No imputation. Engine must reason, not average.
+// Live-path promotion - reasoning surface + real computation adapters
+// (waves 4-5). Fail-closed. No imputation. Engine must reason, not average.
 // ---------------------------------------------------------------------------
 export {
   REASONING_SURFACE,
@@ -3084,7 +3084,7 @@ export {
   type DispersionBayesianAdapterName,
 } from "./engine/dispersion-bayesian-adapters.js";
 
-// universal-adapter / composition use node:crypto ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â not re-exported from the
+// universal-adapter / composition use node:crypto - not re-exported from the
 // package root so client bundles stay free of node builtins. Deep-import via
 // "@sports/prediction-engine/src/engine/universal-adapter.js" in server code.
 
@@ -3109,7 +3109,7 @@ export {
   computeOnOffEpa,
 } from "./nfl/ngs-adjacent-metrics.js";
 
-// V5ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“V8 + W3ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“W6 modules
+// V5-V8 + W3-W6 modules
 export {
   validateSubmission,
   writeSubmissionCsv,
@@ -3556,7 +3556,7 @@ export {
 } from "./certificate/stratum-coverage.js";
 
 // Promotion: CLV non-inferiority, empirical Bernstein, walk-forward integrity.
-// Leaf imports only — promotion/index.js re-exports window-hash.ts (node:crypto)
+// Leaf imports only - promotion/index.js re-exports window-hash.ts (node:crypto)
 // and must not be reached from the package root (client-bundle landmine).
 export { welchOneSidedNonInferiority } from "./promotion/clv-non-inferiority.js";
 export { pairedBrierLcb } from "./promotion/empirical-bernstein.js";
@@ -3710,7 +3710,7 @@ export {
 } from "./bayesian/2002-01193-copula-hmm-momentum.js";
 
 // Doubly-self-exciting scores: Hawkes grid fit (intensity/logLik already
-// aliased from generation-of-threat — do not duplicate)
+// aliased from generation-of-threat - do not duplicate)
 export {
   hawkesGridFit,
 } from "./bayesian/2304-01538-doubly-self-exciting-scores.js";
@@ -3887,7 +3887,7 @@ export {
   type SafeLeadParams,
 } from "./inplay/safe-lead.js";
 
-// ── DFS batch: portfolio construction, dominance pruning, payout calibration ──
+// - DFS batch: portfolio construction, dominance pruning, payout calibration -
 // cluster-salary-screen.ts
 export {
   kMeansClusters,
@@ -3896,7 +3896,7 @@ export {
   type SlatePlayer,
   type ValueFlag,
 } from "./dfs/cluster-salary-screen.js";
-// dominance-pruning.ts — DfsPlayer aliased; ip-portfolio.ts owns the other one.
+// dominance-pruning.ts - DfsPlayer aliased; ip-portfolio.ts owns the other one.
 export {
   paretoFilter,
   dominancePrune,
@@ -3939,8 +3939,8 @@ export {
   type MispriceFlag,
 } from "./dfs/value-tier.js";
 
-// ── NFL batch: score-distribution blocks, season regression, progress metrics ──
-// block-poisson.ts — chance-rate MLE with Dawid-Sebastiani dispersion
+// - NFL batch: score-distribution blocks, season regression, progress metrics -
+// block-poisson.ts - chance-rate MLE with Dawid-Sebastiani dispersion
 export {
   logLambda,
   poissonLogLik,
@@ -3949,7 +3949,7 @@ export {
   type BlockObs,
   type ChanceRateParams,
 } from "./nfl/block-poisson.js";
-// parsimonious-season.ts — schedule-adjusted wins regression against a null table
+// parsimonious-season.ts - schedule-adjusted wins regression against a null table
 export {
   maeNullTable,
   scheduleAdjustedDiff,
@@ -3958,13 +3958,13 @@ export {
   tableMae,
   type EarlyGame,
 } from "./nfl/parsimonious-season.js";
-// progress-target.ts — play/drive progress + incremental R-squared
+// progress-target.ts - play/drive progress + incremental R-squared
 export {
   playProgress,
   driveProgress,
   incrementalRSquared,
 } from "./nfl/progress-target.js";
-// skellam-margin.ts — independent-Poisson margin distribution (lamdba \u2212 l2)
+// skellam-margin.ts - independent-Poisson margin distribution (lamdba \u2212 l2)
 export {
   besselI,
   skellamPMF,
@@ -3978,7 +3978,7 @@ export {
   type MarginProbs,
   type SkellamRegression,
 } from "./nfl/skellam-margin.js";
-// ── Research surface: capital / DML / NB-RBPF / opponent-adjusted EPA ────────
+// - Research surface: capital / DML / NB-RBPF / opponent-adjusted EPA -
 export {
   stepCapital,
   runCapital,
@@ -4039,7 +4039,7 @@ export {
   type OpponentAdjustedEpaSolve,
 } from "./signals/opponent-adjusted-epa.js";
 
-// ── GSE-score calibration action policy ──────────────────────────────────────
+// - GSE-score calibration action policy -
 export {
   calibrationActionCap,
   calibrationRequiresHardPass,
@@ -4445,7 +4445,7 @@ export {
 // Deliberately NOT re-exported (already bound elsewhere in this barrel, or
 // deliberate duplicates): benjaminiHochberg, BookOdds, devig, logLoss,
 // brierScore, kellyGrowthRate, poissonMle, poissonLogLik, poissonPmf,
-// negBinMoments, and every module-level `ENABLED` — a barrel can bind only
+// negBinMoments, and every module-level `ENABLED` - a barrel can bind only
 // one `ENABLED`, so bridges read those through the deep path instead.
 // `spearman` already binds, hence the alias.
 export {
@@ -4752,7 +4752,7 @@ export {
 export * from './public-baseline/index.js';
 export * from './reasoning/gse-coach-brain-llm.js';
 
-// ── Situational work, measured 2026-10-22/23 (nfl-farm cycles 1-36) ───────────
+// - Situational work, measured 2026-10-22/23 (nfl-farm cycles 1-36) -
 // Registry first: it carries the verdict and the weight for every situational
 // term, including the killed ones, so call sites do not re-derive coefficients.
 export {
@@ -5632,7 +5632,7 @@ export {
   evaluateLifecycleDataQualityGate,
 } from "./enterprise/universal-world-model-sdk.js";
 
-/* Streams 12–14 (2026-10-22). Explicit named exports so a duplicate barrel
+/* Streams 12-14 (2026-10-22). Explicit named exports so a duplicate barrel
  * name cannot silently shadow an existing symbol. */
 
 export {
@@ -5736,7 +5736,7 @@ export {
   runMasterSituationalReasoningOverlay,
 } from "./nfl/master-situational-reasoning-aggregator.js";
 
-// ── Clean-room ranking kernels (RATING_ATLAS port) ──────────────────────────
+// - Clean-room ranking kernels (RATING_ATLAS port) -
 // Public textbook methods; market-touching kernels are named explicitly.
 export {
   gaussSolve,
@@ -5770,7 +5770,7 @@ export type {
   MarketSlateRow,
 } from "./public-baseline/rankings.js";
 
-// ── The 10 Belichick game-level metrics ─────────────────────────────────────
+// - The 10 Belichick game-level metrics -
 export {
   shrinkSituational,
   defensiveEfficiencyByFormation,
@@ -5816,16 +5816,16 @@ export type {
   BelichickMetricBundle,
 } from "./nfl/belichick-ten-metrics.js";
 
-// ── All-In-One 2026 Human-Charted Analytics, Funnels, Equilibrium & LineOfEvidence ──
+// - All-In-One 2026 Human-Charted Analytics, Funnels, Equilibrium & LineOfEvidence -
 export * from "./nfl/all-in-one-research-signals.js";
 
-// ── X Consolidated Sweep Signals (@BeatTheRecords, @RyanPaganetti, @ihartitz, @mockingboardapp, @RyNoonan, @thelocktalk) ──
+// - X Consolidated Sweep Signals (@BeatTheRecords, @RyanPaganetti, @ihartitz, @mockingboardapp, @RyNoonan, @thelocktalk) -
 export * from "./nfl/x-consolidated-sweep-signals.js";
 
-// ── IG Consolidated Conformal Selective Abstention, Borghesi/Rosen Priors, Kats CUSUM & Laya Gate ──
+// - IG Consolidated Conformal Selective Abstention, Borghesi/Rosen Priors, Kats CUSUM & Laya Gate -
 export * from "./nfl/ig-consolidated-conformal-and-kats-signals.js";
 
-// ── Workstream 1–3 Restored Archeology, 10 Textbook Algorithms & Wave 13 Sheaf/Navier–Stokes Bridges ──
+// - Workstream 1-3 Restored Archeology, 10 Textbook Algorithms & Wave 13 Sheaf/Navier-Stokes Bridges -
 export {
   computeAfmlFractionalDiffAndMetaLabel,
   solveBoydConvexKktAllocation,
@@ -6203,3 +6203,99 @@ export {
   type WeatherFeatures,
   type WeatherDeps,
 } from "./nfl/weather-edge.js";
+
+// Wave AH Empirical Bridge (BK-417..BK-419, BK-427) -- pure line-free TS primitives
+export {
+  computeDynamicKickoffNetEp,
+  stripTurnoverAndOpponentFgLuck,
+  computeStateMatchedCopulaCptsQuantile,
+  verifyReceiptChainAndOtsDigest,
+  type KickoffEra,
+  type DynamicKickoffEpInput,
+  type DynamicKickoffEpResult,
+  type LuckRegressionInput,
+  type LuckRegressionResult,
+  type StateMatchedCopulaInput,
+  type StateMatchedCopulaResult,
+  type ReceiptChainEntry,
+  type ReceiptAndOtsVerificationResult,
+} from "./wave-ah-empirical-bridge.js";
+// Sovereign V55/V56 Master Bridge & Closed Signal-Gap Primitives (BK-457..BK-462)
+export {
+  finiteSampleWeightedConformalQuantile,
+  finiteSampleWeightedConformalInterval,
+} from "./calibration/weighted-conformal-shift.js";
+export {
+  PRESSURE_MATCHUP_FLAG,
+  MIN_PRESSURE_DROPBACKS,
+  computePressureMatchup,
+  type TrenchSideProfile,
+  type PressureMatchupOptions,
+  type TeamExpectedPressureBreakdown,
+  type PressureMatchupResult,
+} from "./signals/pressure-matchup.js";
+export {
+  QB_EPA_CPOE_FLAG,
+  MIN_QB_DROPBACKS,
+  computeQbEpaCpoeMatchup,
+  type TrailingQbProfile,
+  type QbEpaCpoeOptions,
+  type QbCompositeBreakdown,
+  type QbEpaCpoeMatchupResult,
+} from "./signals/qb-epa-cpoe.js";
+export {
+  FRONTIER_SIGNAL_CATALOG,
+  findFrontierSignal,
+  type FrontierSignalSpec,
+} from "./frontier-signal-catalog.js";
+export {
+  zooSymmetricRelationalPool,
+  compute199BinCrps,
+  computeWhoBlocksWhomAndStrain,
+  entmax15,
+  d2EquivariantBallNodeTrajectory,
+  evaluateGhostbustersAndRedEpa,
+  agarwalContinuousGeometryGuard,
+  simulateStepAndTurnMto,
+  computeCoffinCornerPuntAndKickerIcing,
+  computeBdb2027CutForceBrkKtd,
+  compute20PillarCredalPolytope,
+  compute5SurfaceCoupledEquilibrium,
+  computeExactMurphyBrier,
+  computeBarberNonExchangeableConformal,
+  certifyBettingSampleSizePower,
+  updateDynamicKernelBradleyTerry,
+  reallocateDirichletStickyShareVacancy,
+  shrinkMarcelRushingYpc,
+  computeDomeSilentCountAndBoundedOrdinal,
+  psdProject2x2Covariance,
+  aggregateLeapCrowdLogOdds,
+  computeMaxEntIrlPlayCallProb,
+  evaluateSovereignV55MasterBridge,
+  type CredalPolytopeSummary,
+  type Coupled5SurfaceResult,
+  type ExactMurphyBrierResult,
+  type SovereignV55BridgeReceipt,
+} from "./sovereign-v55-master-bridge.js";
+export {
+  CANONICAL_TERMS_AND_CLEAN_ROOM_NOTICE,
+  SOVEREIGN_V57_CLEAN_ROOM_POLICY,
+  computeKinematicEllipsoidPassingSaddle,
+  compute6RungStadiumPhysicsAdjustment,
+  computeGervEndgameResourceValue,
+  computeOlccContagionCascade,
+  computeDsohDefensiveOxygenDebtHazard,
+  computeSmcrInjuryDecoyAdjustment,
+  computeBccrAndEfronLfdrSniperController,
+  SOVEREIGN_V57_SIGNAL_ADAPTERS,
+  type KinematicEllipsoidInput,
+  type KinematicEllipsoidResult,
+  type StadiumLadderInput,
+  type StadiumLadderResult,
+  type OlContagionResult,
+  type DsohFatigueResult,
+  type SmcrInjuryDecoyInput,
+  type SmcrInjuryDecoyResult,
+  type BccrLfdrResult,
+} from "./sovereign-v57-universal-solutions.js";
+

@@ -103,11 +103,11 @@ describe("buildBodyClockFeatureRows", () => {
     expect(skipped.noOdds).toBe(1);
   });
 
-  it("every current franchise abbreviation resolves to a zone (map completeness)", () => {
+  it("every current and historical relocated franchise abbreviation resolves to a zone", () => {
     const teams = [
-      "BUF","MIA","NE","NYJ","NYG","PHI","WAS","BAL","CIN","CLE","PIT","ATL","CAR","JAX",
-      "TB","DET","IND","CHI","GB","MIN","DAL","HOU","TEN","NO","KC","DEN","ARI","SEA","SF",
-      "LA","LAC","LV",
+      "BUF","MIA","NE","NYJ","NYG","PHI","WAS","WSH","BAL","CIN","CLE","PIT","ATL","CAR","JAX",
+      "TB","DET","IND","CHI","GB","MIN","DAL","HOU","TEN","NO","KC","STL","DEN","ARI","SEA","SF",
+      "LA","LAR","LAC","LV","OAK","SD",
     ];
     for (const t of teams) {
       expect(NFL_TEAM_UTC_OFFSET[t], `missing zone for ${t}`).toBeDefined();

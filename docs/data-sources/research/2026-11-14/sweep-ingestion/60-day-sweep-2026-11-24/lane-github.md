@@ -1,0 +1,506 @@
+# GitHub Lane Inventory, 60-Day Master Sweep
+
+Window: 2026-09-25 through 2026-11-24. Built 2026-11-24 by parsing the local records named below. Counts come from parsing the files, not estimates. Live GitHub state was checked only for the six Beexly repos in section 3; every other entry restates the local record and asserts no live stars, activity, or existence.
+
+## Header counts
+
+- Total distinct repos (owner/repo, strictly deduped): 469
+- Corpus-surfaced (sweep corpus JSONL, feeds/ and work/, all lanes, 16,124 records parsed, all inside the window): 370
+- Standalone dossier or clone or installed tool (gse-repo-intel per-repo dossiers dated 2026-10-02, pinned dossier, standalone dissections, cloned tools, installed tools): 99
+- Garrett own repos (Beexly): 21
+- Overlaps: 4 repos are both corpus-surfaced and standalone-dossiered; 17 own repos also carry a standalone per-repo dossier. Category counts sum above the total because of these overlaps.
+
+## 1. Full enumerated list
+
+Format: owner/repo | source | first date surfaced | verdict or status | one-line description from the record.
+
+- 0x1903/safemcp | corpus:x_for_you | 2026-10-29 | (no verdict on first record) | safemcp (from @themuscleai's post) , FLAG (#4), with an ambiguity warning
+- 0x4m4/hexstrike-ai | corpus:ig_for_you | 2026-10-30 | LEARN-ONLY | @d3ndr1t30x , carousel , HexStrike AI , LEARN-ONLY
+- 1canhhoa/sports-betting-toolbox | standalone | 2026-10-02 | dossiered (standalone) | 1canhhoa/sports-betting-toolbox
+- a-ghorbani/pocketpal-ai | corpus:ig-for-you | 2026-11-24 | TEST (the candidate, not the gate) | "Uncensored AI On Your Phone" (offline, gated) - the run's only tool post
+- a2aproject/A2A | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- AbirHasan2005/ShellPhish | corpus:ig_for_you | 2026-10-31 | (no verdict on first record) | photo (text graphic)
+- AddisonTech/Chalk | standalone | 2026-10-02 | dossiered (standalone) | AddisonTech / Chalk
+- addyosmani/agent-skills | corpus:x_for_you | 2026-11-12 | TEST | agent-skills (Addy Osmani): a senior engineer's workflow packaged as 25 open-source AI skills
+- affaan-m/ECC | corpus:ig_for_you | 2026-11-05 | TEST | ECC (Everything Claude Code): agent harness OS
+- agent-substrate/substrate | corpus:ig-for-you | 2026-11-18 | WATCH (wake condition: any fleet move to a cluster) | Agent Substrate, Google's agent orchestrator donated to CNCF
+- agentes-chat/agentes-chat | corpus:ig-for-you | 2026-11-16 | TEST | agentes.chat - self-hosted agent Slack
+- AgriciDaniel/claude-cybersecurity | corpus:ig_for_you | 2026-10-30 | TEST | A "top 10 Claude/Codex skills to stop getting hacked" video whose full ranked list of 320 skills (with install commands)
+- AgriciDaniel/claude-obsidian | corpus:ig_for_you | 2026-11-04 | TEST | claude-obsidian: a self-organizing second-brain system for Obsidian + Claude Code
+- AgriciDaniel/claude-seo | corpus:ig_for_you | 2026-10-29 | TEST | Claude SEO (the reel's gate hides a real, large repo) , TEST
+- ahmedkhaleel2004/gitdiagram | corpus:ig_for_you+standalone | 2026-10-02 | TEST | "GitHub secrets": GitDiagram + Gitingest + VS Code on the web (+ a 90K-star codebase explainer)
+- airbnb/lottie-web | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- Airkid29/TruthMarket | standalone | 2026-10-02 | dossiered (standalone) | Airkid29/TruthMarket
+- AISecurityConsortium/AIGoat | corpus:ig_for_you | 2026-10-30 | TEST | AIGoat (AI security training playground) , TEST
+- akitaonrails/ai-memory | corpus:x_for_you | 2026-11-11 | TEST | Seven second brains: gbrain and the agent-memory shelf, led by Garry Tan's own system
+- alibaba/open-code-review | corpus:ig-for-you | 2026-11-22 | TEST (bundle) | GitHub's Most Starred, week of Nov 22 - 5 repos, verified at GitHub
+- Alishahryar1/free-claude-code | corpus:ig_for_you | 2026-11-13 | TEST | Free Claude Code: Claude Code's harness on 49-61 free providers (VERIFIED repo; the headline is the trap)
+- allenwalker3/playcall | standalone | 2026-10-02 | dossiered (standalone) | allenwalker3/playcall , Dossier
+- amirkiarafiei/open-scholar-peer | corpus:x-for-you | 2026-11-17 | TEST | Open ScholarPeer: Google's ScholarPeer protocol as installable agent skills
+- amitshekhariitbhu/ai-engineer-roadmap | corpus:x-for-you | 2026-11-16 | LEARN-ONLY | ai-engineer-roadmap: a 17-part AI engineering curriculum with a blog per topic, Apache-2.0
+- amosblomqvist/learnharness | corpus:x_for_you | 2026-11-06 | TEST | LearnHarness: open-source AI learning tool (review post)
+- andyhtran/deepwiki-by-cc | standalone | 2026-10-02 | dossiered (standalone) | andyhtran/deepwiki-by-cc , 9 stars
+- anefzaoui/misterdownloadmanager | corpus:ig-for-you | 2026-11-22 | TEST (bundle) | TOP 10 GITHUB TODAY carousel - 10 repos, verified at GitHub
+- anomalyco/rune | corpus:ig-for-you | 2026-11-24 | TEST | Rune: native GPU-rendered Rust UI framework (anomalyco/rune) - the run's find
+- anthropics/claude-cookbooks | corpus:x-for-you | 2026-11-21 | ADOPT | Anthropic Claude Cookbooks: 91 notebooks on GitHub (VERIFIED at source)
+- anthropics/mcp-adapter | corpus:x-for-you | 2026-11-22 | TEST | Code-mode MCP (MCP-Adapter post) - provenance corrected
+- anthropics/skills | corpus:x_for_you | 2026-11-07 | TEST | Anthropic's official skills repo (github.com/anthropics/skills)
+- Ar-Kareem/SwaT | corpus:x_for_you | 2026-11-05 | LEARN-ONLY (WATCH for replication) | SwaT (Swarm Telepathy): KV-cache transfer between LLM families (MIT CSAIL)
+- arahmani1/library-of-layers | corpus:x_for_you | 2026-11-03 | LEARN-ONLY | F3 , Library of Layers (LoL): router that orders transformer blocks at runtime
+- Archive228/claude-fable-rea-bla | corpus:x-for-you | 2026-11-15 | TEST | graphify + REA + BLA: map a codebase, audit its leaks, harden it before release
+- Arize-ai/phoenix | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- arpahls/skillware | corpus:x_for_you | 2026-11-13 | TEST | Skillware: agents should select verified capability modules, not improvise code (arXiv:2611.07652) , VERIFIED
+- array-carpenter/nfl | corpus:x_for_you | 2026-10-30 | (no verdict on first record) | Here's that coin toss data from this write-up btw as promised https://github.com/array-carpenter/nfl
+- ashishps1/awesome-system-design-resources | corpus:x_for_you | 2026-11-12 | LEARN-ONLY | awesome-system-design-resources: a 43K-star free system-design library (VERIFIED)
+- AsyncFuncAI/deepwiki-open | standalone | 2026-10-02 | dossiered (standalone) | AsyncFuncAI/deepwiki-open , 18,111 stars
+- Avazbek22/DevProjex | standalone | 2026-10-02 | dossiered (standalone) | Avazbek22/DevProjex , 26 stars
+- averygan/reclip | standalone | 2026-09-28 | dossiered (standalone) | Reclip, self hosted media downloader (Flask + yt-dlp + ffmpeg), cloned and verified end to end 2026-09-28
+- BabylonJS/Babylon.js | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- backnotprop/plannotator | corpus:x-for-you | 2026-11-18 | TEST | Plannotator: PR-style review for agent plans (repo VERIFIED: 13,326 stars, Apache-2.0)
+- BaderBC/halupedia | corpus:ig_for_you | 2026-10-30 | LEARN-ONLY | @simplifyinai , carousel , Halupedia / vibeserver , LEARN-ONLY
+- bangtutorial/bang-motion | corpus:ig_for_you | 2026-10-31 | TEST | A screen recording of the Bang Motion repo with narration (per stored description): an agent skill that turns a coding a
+- bcanfield/southpaw | standalone | 2026-10-02 | dossiered (standalone) | bcanfield/southpaw
+- Beexly/agent-bus | standalone+own | 2026-10-02 | dossiered (standalone) | Fleet git message bus (archive lane; MCP bus is the live lane). Verified via github-api: exists, private.
+- Beexly/autonomous-revenue-engine | standalone+own | 2026-10-02 | dossiered (standalone) | Beexly/autonomous-revenue-engine , AI Wiki Intel
+- Beexly/awesome-ai-agents-2026 | standalone+own | 2026-10-02 | dossiered (standalone) | Beexly/awesome-ai-agents-2026 , AI Wiki Intel
+- Beexly/chick-goodies-kit | standalone+own | 2026-10-02 | dossiered (standalone) | Beexly/chick-goodies-kit , AI Wiki Intel
+- Beexly/claude-code-best-practice | standalone+own | 2026-10-02 | dossiered (standalone) | Beexly / claude-code-best-practice
+- Beexly/Clouds-bruh | standalone+own | 2026-10-02 | dossiered (standalone) | Beexly / Clouds-bruh
+- Beexly/Doug.As-Builders | standalone+own | 2026-10-02 | dossiered (standalone) | Beexly / Doug.As-Builders
+- Beexly/espn-groupme-bot | standalone+own | 2026-10-02 | dossiered (standalone) | Garrett ESPN fantasy GroupMe bot; full dissection at ~/workspace/groupme/REPO-DISSECTION.md (2026-11-13). Verified via github-api: exists, private.
+- Beexly/Fablechain | standalone+own | 2026-10-02 | dossiered (standalone) | Beexly/Fablechain
+- Beexly/galaxy-math-core | own | 2026-11-21 | own repo | Private math core owned by GALAXY SPORTS NETWORK LLC per the dual-entity plan; initial commit 8bc5a53 recorded 2026-11-21. Verified via github-api: exists, private.
+- Beexly/gradio-GSN | standalone+own | 2026-10-02 | dossiered (standalone) | Beexly/gradio-GSN
+- Beexly/gse-competitive-intel | standalone+own | 2026-10-02 | dossiered (standalone) | Beexly/gse-competitive-intel
+- Beexly/gse-grok-build-sandbox | own | n/a | own repo | Isolated Grok build sandbox; standing record says untouched by design, never wired into production. Not API checked in this lane.
+- Beexly/gse-gsi | own | 2026-11-20 | own repo | GSE / GSI Autonomous Quantitative Research Workspace (README as recorded). Flipped public to private 2026-11-21. Verified via github-api: exists, private.
+- Beexly/gsi-research | own | 2026-11-21 | own repo | Private clean room research repo; initial commit 9b76d58 recorded 2026-11-21. Verified via github-api: exists, private.
+- Beexly/GSN.Cards | standalone+own | 2026-10-02 | dossiered (standalone) | Beexly/GSN.Cards
+- Beexly/OmniRoute | standalone+own | 2026-10-02 | dossiered (standalone) | Beexly/OmniRoute
+- Beexly/Project-Tree | standalone+own | 2026-10-02 | dossiered (standalone) | Beexly/Project-Tree , AI Wiki Intel
+- Beexly/Sports | standalone+own | 2026-10-02 | dossiered (standalone) | Main GSE monorepo (engine, web, mobile). Verified via github-api at build time: exists, private.
+- Beexly/SupaAgent | standalone+own | 2026-10-02 | dossiered (standalone) | Beexly/SupaAgent , AI Wiki Intel
+- Beexly/UltimaScraper | standalone+own | 2026-10-02 | dossiered (standalone) | Beexly/UltimaScraper , AI Wiki Intel
+- Belluxx/Aleph | corpus:ig_for_you | 2026-10-31 | TEST | A screen-recorded walkthrough of the Aleph repo (stored description): draw a rectangle or polygon on a map, pick sources
+- BenBrostoff/draftfast | standalone | 2026-10-02 | dossiered (standalone) | BenBrostoff/draftfast , Dossier
+- benchup/benchup | corpus:ig_for_you | 2026-11-13 | TEST | BenchUp , free, open-source 3D woodworking/furniture app, Rust, MIT, browser + desktop (Windows x64 / macOS Apple Silicon / Linux x64), automated joinery (mortise-and-tenon, dovetail, finger, half-lap, tongue-and-groove,
+- BenchUp3D/editor | corpus:ig_for_you | 2026-11-13 | TEST | BenchUp , free, open-source 3D woodworking/furniture app, Rust, MIT, browser + desktop (Windows x64 / macOS Apple Silicon / Linux x64), automated joinery (mortise-and-tenon, dovetail, finger, half-lap, tongue-and-groove,
+- bis-med-it/marco-BIS | corpus:x_for_you | 2026-11-12 | WATCH | MaRCo@BIS: a central bank's agentic research companion for macroeconometrics (repo NOT located)
+- Bistutu/FluentRead | corpus:ig_for_you | 2026-11-12 | TEST | FluentRead , bilingual browser translation extension
+- blender/blender | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- BloopAI/vibe-kanban | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- BoazBD/Winner-Predictor | standalone | 2026-10-02 | dossiered (standalone) | BoazBD/Winner-Predictor
+- bochum-crypto/subexponential-ecdl | corpus:x_for_you | 2026-10-29 | WATCH | claimed subexponential ECDL algorithm (extraordinary claim, UNVERIFIED)
+- boykopovar/AnyPS5 | corpus:ig-for-you | 2026-11-22 | TEST (bundle) | TOP 10 GITHUB TODAY carousel - 10 repos, verified at GitHub
+- brainstormity/LightPost | corpus:ig_for_you | 2026-11-04 | TEST | Five real, active, permissively-licensed tools (one AGPL exception) spanning build speed, local voice/telephony, self-ho
+- Breakthrough/PySceneDetect | corpus:ig-for-you | 2026-11-14 | TEST | The video-to-clips stack: WhisperX + PySceneDetect + Auto-Editor + Remotion + FFmpeg (all five repos named in the caption)
+- btatkinson/sportsball-elo | standalone | 2026-10-02 | dossiered (standalone) | btatkinson/sportsball-elo
+- budtmo/docker-android | corpus:ig_for_you | 2026-11-05 | TEST | docker-android: the Android emulator as a Docker service
+- BurntSushi/nflgame | standalone | 2026-10-02 | dossiered (standalone) | BurntSushi/nflgame , Dossier
+- bytedance/deer-flow | corpus:ig_for_you | 2026-10-30 | TEST | DeerFlow 2.0 (ByteDance) , TEST
+- caezium/burrow | corpus:ig_for_you | 2026-11-01 | WATCH | A screen-recorded walkthrough of the Burrow README (stored description + caption): a free, open-source Mac cleaner frame
+- camel-ai/oasis | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- cameron-eth/sleeper-sdk | standalone | 2026-10-02 | dossiered (standalone) | cameron-eth / sleeper-sdk
+- cbratkovics/fantasy-football-ai | standalone | 2026-10-02 | dossiered (standalone) | cbratkovics/fantasy-football-ai , Dossier
+- chanzer0/NBA-DFS-Tools | standalone | 2026-10-02 | dossiered (standalone) | chanzer0/NBA-DFS-Tools
+- chanzer0/NFL-DFS-Tools | standalone | 2026-10-02 | dossiered (standalone) | chanzer0/NFL-DFS-Tools
+- charlesmalafosse/sports-betting-customloss | standalone | 2026-10-02 | dossiered (standalone) | charlesmalafosse/sports-betting-customloss
+- chenglou/handwired | corpus:ig_for_you | 2026-11-04 | TEST | Five real, active, permissively-licensed tools (one AGPL exception) spanning build speed, local voice/telephony, self-ho
+- chrisgillam/polymarket_gambot | standalone | 2026-10-02 | dossiered (standalone) | chrisgillam/polymarket_gambot
+- ChristianDiBratto25/hattip-linkedin-os | corpus:ig_for_you | 2026-10-30 | TEST | hattip-linkedin-os: LinkedIn strategy as a Claude skill , TEST
+- chuanqisun/spaceship | corpus:x-for-you | 2026-11-17 | TEST | Spaceship: a realtime LLM vector-steering IDE from an MIT researcher, pitched for long-form writing (feed row 94)
+- clausherther/nfl-dbt | standalone | 2026-10-02 | dossiered (standalone) | clausherther/nfl-dbt , Dossier
+- cliply-video/offcut | standalone | 2026-10-02 | dossiered (standalone) | cliply-video / offcut
+- cloudflare/security-audit-skill | corpus:ig_for_you | 2026-10-30 | TEST | Top-10 Claude/Codex security skills; Cloudflare's audit skill at #1 , TEST
+- coderamp-labs/gitingest | standalone | 2026-10-02 | dossiered (standalone) | coderamp-labs/gitingest , 15,803 stars
+- comet-ml/opik | corpus:ig_for_you | 2026-10-29 | TEST | Opik, self-hosted AI observability stack ⭐
+- Conductor/Meta | corpus:ig_for_you | 2026-11-05 | LEARN-ONLY | Meta acquires Conductor; cloud dies Nov 20
+- conorkcorbin/evolve-dfs | standalone | 2026-10-02 | dossiered (standalone) | conorkcorbin / evolve-dfs
+- CopilotKit/openbot | corpus:ig_for_you | 2026-11-12 | TEST | OpenBot: CopilotKit's open-source AI coworker with its own computer
+- CopilotKit/openmuse | corpus:ig_for_you | 2026-10-30 | WATCH | @gittrend.io , reel , OpenMuse ⭐ , WATCH
+- cporter202/agentic-ai-apis | corpus:ig_for_you | 2026-11-05 | LEARN-ONLY | agentic-ai-apis: a daily-refreshed catalog of agent APIs
+- CreateJS/TweenJS | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- crewAIInc/crewAI | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- cursor/plugins | corpus:x_for_you | 2026-10-30 | TEST | pstack v0.15.36: the /statechart skill is stable
+- cutetailbud/ff-ruyijs | corpus:ig_for_you | 2026-11-01 | TEST | A screen-recorded walkthrough of the ruyiJS GitHub page (stored description + caption, paraphrased): a tool for running
+- cyclotruc/gitingest | corpus:ig_for_you | 2026-11-06 | TEST | "GitHub secrets": GitDiagram + Gitingest + VS Code on the web (+ a 90K-star codebase explainer)
+- D3voz/openjutsu | corpus:ig_for_you | 2026-10-29 | WATCH | Openjutsu , D3voz/openjutsu
+- Danuka97/safemcp | corpus:x_for_you | 2026-10-29 | (no verdict on first record) | safemcp (from @themuscleai's post) , FLAG (#4), with an ambiguity warning
+- datascopeanalytics/fantasy-football-projections | standalone | 2026-10-02 | dossiered (standalone) | datascopeanalytics / fantasy-football-projections
+- dav1dngy/era-agent | corpus:x_for_you | 2026-11-01 | WATCH | 15 GitHub repos wrapping REA
+- davidondrej/cloudroom | corpus:ig_for_you | 2026-11-06 | WATCH | Cloudroom: open-source cloud sandboxes so coding agents keep working after you close the laptop
+- DeanChensj/jiangshan-map | corpus:ig-for-you | 2026-11-19 | LEARN-ONLY (pattern), WATCH on the MCP claim | Chronicles of the Realm (jiangshan-map), interactive historical atlas of China
+- deepentropy/tvscreener | corpus:ig_for_you | 2026-11-09 | TEST | tvscreener (inventoried pos 81, resolved this run)
+- deepseek-ai/deepseek-harness | corpus:ig_for_you | 2026-11-04 | TEST | Two things: (a) DeepSeek's official plugin-native agent harness , "everything is a plugin" , now one of the largest agen
+- deepseek-ai/dsh-superagent-prototype | corpus:x_for_you | 2026-10-31 | LEARN-ONLY | DeepSeek dsh-superagent prototype
+- derekrbreese/fantasy-football-mcp-public | standalone | 2026-10-02 | dossiered (standalone) | derekrbreese / fantasy-football-mcp-public
+- DevanshDaxini/Sports-EV-Bot | standalone | 2026-10-02 | dossiered (standalone) | DevanshDaxini/Sports-EV-Bot
+- dfs-with-r/coach | standalone | 2026-10-02 | dossiered (standalone) | dfs-with-r/coach
+- dgrifka/nfl_simulator | corpus:x_for_you | 2026-10-30 | (no verdict on first record) | M-33 , "And last one lowkey was barely a drop if you ask me (extremely biased)" (2115984450865844558, Oct 29 20:49 CT)
+- DietrichGebert/ponytail | corpus:x_for_you | 2026-10-29 | LEARN-ONLY | Top 10 Claude Code skill repos
+- DimaKudosh/pydfs-lineup-optimizer | standalone | 2026-10-02 | dossiered (standalone) | DimaKudosh/pydfs-lineup-optimizer
+- divagr18/qwenputer | corpus:ig_for_you | 2026-11-02 | LEARN-ONLY | A screen-recorded README walkthrough (caption + stored description) of Qwenputer: a computer compiled into a language mo
+- dockur/windows | corpus:ig_for_you | 2026-11-03 | TEST | carousel, 3 slides
+- Donchitos/Claude-Code-Game-Studios | corpus:ig_for_you | 2026-11-06 | TEST | Claude Code Game Studios: a 49-agent game-dev studio as a Claude Code template
+- Dr-Logvinovich/codon-torus-syntax | corpus:x-for-you | 2026-11-15 | LEARN-ONLY | Codon-torus syntax: a zero-RNG, fully reproducible genomics claim with code and data public
+- dragonked2/alphacode | corpus:ig_for_you | 2026-11-02 | TEST | A product post for AlphaCode (caption + terminal screenshot read via stored description): the image shows a dark termina
+- drawcall/Proton | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- dream-num/univer | corpus:ig_for_you | 2026-10-29 | TEST | Univer , dream-num/univer
+- dream-num/univer-mcp | corpus:ig_for_you | 2026-10-29 | TEST | Univer , dream-num/univer
+- drmbeledogu/RobustDFS | standalone | 2026-10-02 | dossiered (standalone) | drmbeledogu / RobustDFS
+- dtsong/sleeper-api-wrapper | standalone | 2026-10-02 | dossiered (standalone) | dtsong / sleeper-api-wrapper
+- DuarteSantos8/openGym | corpus:ig_for_you | 2026-10-30 | WATCH | openGym: self-hosted fitness tracker , WATCH
+- e2b-dev/E2B | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- eddwebster/football_analytics | corpus:x_for_you | 2026-10-30 | LEARN-ONLY | Football analytics code + resources repo
+- edenfunf/reelmimic | corpus:ig_for_you | 2026-10-29 | LEARN-ONLY | ReelMimic , edenfunf/reelmimic
+- Edge0-AI/Audio8_TTS | corpus:ig-for-you | 2026-11-14 | TEST | Audio8-TTS-Realistic: free voice cloning from a few seconds of audio (VERIFIED model; the danger framing is the poster's, the capability is real)
+- Edge0-AI/Edge0 | corpus:ig_for_you | 2026-11-05 | LEARN-ONLY | Edge0: SSD-streamed MoE inference, 35B in 2.9 GB
+- elementalsouls/Claude-BugHunter | corpus:ig-for-you | 2026-11-22 | TEST (bundle) | TOP 10 GITHUB TODAY carousel - 10 repos, verified at GitHub
+- elie222/inbox-zero | standalone | 2026-11-06 | dossiered (standalone) | Inbox Zero, AI email assistant, dissected for the email lane
+- enesozturk/dimensional-drawing | corpus:ig_for_you | 2026-11-06 | TEST | dimensional-drawing: an agent skill that turns a UI component into an Apple-style technical drawing
+- erickroro68/Gridiron-IQ-Footbal-Video-and-Coach-Analysis-System | standalone | 2026-10-02 | dossiered (standalone) | erickroro68 / Gridiron-IQ-Footbal-Video-and-Coach-Analysis-System
+- evenfire-ai/evenfire | corpus:ig_for_you | 2026-10-30 | TEST | @gittrend.io , reel , Evenfire ⭐ , TEST
+- facebookresearch/Kats | corpus:ig_for_you | 2026-11-06 | TEST | Kats: Meta's time-series toolkit (forecasting, detection, TS features)
+- FareedKhan-dev/train-llm-from-scratch | corpus:x_for_you | 2026-10-30 | LEARN-ONLY | Train an LLM from scratch (repo, VERIFIED)
+- featherless-ai/simple-jev | corpus:ig_for_you | 2026-10-30 | TEST | @gittrend.io , reel , Simple Jev: any open model becomes a classifier , TEST
+- feuersteiner/bref-ui | corpus:x_for_you | 2026-10-29 | (no verdict on first record) | feuersteiner/bref-ui , NOTE
+- FFmpeg/FFmpeg | corpus:ig-for-you | 2026-11-14 | TEST | The video-to-clips stack: WhisperX + PySceneDetect + Auto-Editor + Remotion + FFmpeg (all five repos named in the caption)
+- firecrawl/firecrawl | corpus:ig-for-you | 2026-11-22 | TEST (bundle) | TOP 10 GITHUB TODAY carousel - 10 repos, verified at GitHub
+- fivethirtyeight/nfl-elo-game | standalone | 2026-10-02 | dossiered (standalone) | fivethirtyeight/nfl-elo-game
+- FlashML-org/FreeToken | corpus:ig_for_you | 2026-11-05 | TEST | FreeToken: edge-native MoE serving engine
+- flashml-org/freevideo | corpus:ig_for_you | 2026-10-30 | WATCH | @githubsignals , reel , FreeVideo ⭐ , WATCH
+- flectar/mail | corpus:ig_for_you | 2026-10-30 | WATCH | A showcase of Flectar Mail: a native, from-scratch email client pitched on speed (instant startup, as little as 90MB RAM
+- flipperbw/FantasyPlus | standalone | 2026-10-02 | dossiered (standalone) | flipperbw / FantasyPlus
+- FluentRead/FluentRead | corpus:ig_for_you | 2026-11-12 | TEST | FluentRead , bilingual browser translation extension
+- FortoGraphy/prism-download-manager | corpus:ig-for-you | 2026-11-22 | TEST | 'Comment prism' gate - FortoGraphy/prism-download-manager, provenance-resolved
+- franciscop/ola | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- FreeMathBooks/free-math-books-collection | corpus:x_for_you | 2026-10-30 | (no verdict on first record) | FreeMathBooks repo: Calculus of Variations path (github.com/FreeMathBooks/free-math-books-collection)
+- Future-Proof-DS/interactive-ai-ml-tools | corpus:x_for_you | 2026-11-11 | TEST | Six free interactive ML tools (FutureProofDS): system map, project structure, data drift, agentic analytics, AI evals, skills tracker
+- gabhinav001/cache-or-denoise-less | corpus:x-for-you | 2026-11-18 | LEARN-ONLY | 'Cache or Denoise Less?' - flow-matching world model paper (arXiv:2611.19709) with code: 2 uncached steps beat an 8-step cache (feed row 19)
+- galleonlabs/hypergrok-trading-desk | corpus:ig_for_you | 2026-11-05 | LEARN-ONLY | Six Grok bots run a trading desk
+- gamedev-skills/awesome-gamedev-agent-skills | corpus:x_for_you | 2026-10-29 | WATCH | Awesome Gamedev Agent Skills (agent-skills repo)
+- garrytan/gbrain | corpus:x_for_you | 2026-11-11 | TEST | Seven second brains: gbrain and the agent-memory shelf, led by Garry Tan's own system
+- Gathin23/cleanyourtv | corpus:ig_for_you | 2026-11-05 | TEST | Tellyscope (post: "Tellyscape"): debloat Android TV from your phone
+- GBSOSS/ai-drawio | standalone | 2026-10-02 | dossiered (standalone) | GBSOSS/ai-drawio , 81 stars
+- geekan/MetaGPT | corpus:x-for-you | 2026-11-14 | LEARN-ONLY (as a catalog; TEST for the three named gaps when read) | 50 useful GitHub repositories in one list: agents, local models, automation, databases, SEO
+- GeoLarryLai/pyGeoMapper | corpus:x_for_you | 2026-11-09 | WATCH | pyGeoMapper: Python + Rust geological mapping on AlphaEarth embeddings (VERIFIED; AGPL)
+- godotengine/godot | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- GokuMohandas/Made-With-ML | corpus:x-for-you | 2026-11-20 | TEST | Seven-repo AI-engineer curriculum list (2 of 7 verified at source)
+- goodfire-ai/reliance | corpus:x_for_you | 2026-11-07 | LEARN-ONLY | Mechanistic Shaping: shaping and monitoring models through internal representations (arXiv:2611.07071, VERIFIED)
+- goodnight000/api-anything | corpus:ig_for_you | 2026-11-05 | TEST | API Anything: turn any website into an API for agents
+- google-labs-code/stitch-skills | corpus:ig-for-you | 2026-11-22 | TEST (bundle) | GitHub's Most Starred, week of Nov 22 - 5 repos, verified at GitHub
+- google-research/harness2 | corpus:x_for_you | 2026-10-30 | TEST | harness2: Google Research's self-improving agent harness
+- google-research/paper-orchestra | corpus:x-for-you | 2026-11-15 | TEST | PaperOrchestra: Google's multi-agent framework for automated paper writing (poster claims corrected at the primary source)
+- google/adk-python | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- google/elephant-goldfish-model | corpus:ig_for_you | 2026-11-09 | TEST | Elephant-Goldfish Model (EGM): design with full context, review with none
+- GoogleChrome/modern-web-guidance-src | corpus:ig-for-you | 2026-11-22 | TEST (bundle) | GitHub's Most Starred, week of Nov 22 - 5 repos, verified at GitHub
+- govijr/terminal-mac | corpus:ig_for_you | 2026-11-05 | TEST | terminal-mac: a whole Mac inside your terminal, for agents
+- Graphify-Labs/graphify | corpus:x_for_you | 2026-10-29 | LEARN-ONLY | Top 10 Claude Code skill repos
+- gtonic/nfl_mcp | standalone | 2026-10-02 | dossiered (standalone) | gtonic / nfl_mcp
+- halcyon-video/halcyon-video | corpus:ig_for_you | 2026-11-02 | WATCH | A walkthrough of the Halcyon Video GitHub README (stored description + caption): a free open-source app that renders you
+- HandsOnLLM/Hands-On-Large-Language-Models | corpus:x-for-you | 2026-11-20 | TEST | Seven-repo AI-engineer curriculum list (2 of 7 verified at source)
+- HarnessRouter/harnessrouter | corpus:x_for_you | 2026-11-03 | TEST | F1 , Harness cluster: Harness2, UHP/HarnessRouter, 11-agent anatomy, forever-agent, OpenHands
+- harry0703/MoneyPrinterTurbo | corpus:x-for-you | 2026-11-18 | TEST (Screenpipe personal-use lane, Meetily, Skyvern internal lane, Stirling-PDF, Chatterbox bounded, Paperless-ngx) / LEARN-ONLY for GSE (MoneyPrinterTurbo, rule-bound) | Seven GitHub repos as an 'AI survival kit': Screenpipe, Meetily, Skyvern, Stirling-PDF, MoneyPrinterTurbo, Chatterbox, Paperless-ngx (poster star counts wrong on 6 of 7; feed row 9)
+- headroomlabs-ai/headroom | corpus:ig_for_you | 2026-10-29 | TEST | Headroom , headroomlabs-ai/headroom
+- heydamir/unslop | corpus:ig_for_you | 2026-11-01 | TEST | A reel promoting unslop; the stored description returned empty, but the full caption is the payload and it is unusually
+- hi3d-official/Hi3Dv1.0 | corpus:x_for_you | 2026-10-30 | LEARN-ONLY | Hi3D V1.0 , geometry refiner, not image-to-3D generator (VERIFIED)
+- HKUDS/Vibe-Trading | corpus:ig_for_you | 2026-10-30 | TEST | A blueprint claim: four open-source repos wired into one trading system covering forecasting, portfolio construction, ex
+- holtzy/data_to_viz | corpus:x_for_you | 2026-11-04 | ADOPT | Data to Viz: chart caveats collection
+- huytieu/COG-second-brain | corpus:x_for_you | 2026-11-11 | TEST | Seven second brains: gbrain and the agent-memory shelf, led by Garry Tan's own system
+- Imbad0202/academic-research-skills | corpus:x-for-you | 2026-11-18 | TEST | Academic Research Skills for Claude Code (repo VERIFIED: 57,512 stars, CC BY-NC 4.0 badge / NOASSERTION field)
+- imputnet/cobalt | corpus:x_for_you | 2026-11-02 | WATCH | 50 websites listicle, lead item cobalt
+- indexable-inc/blaze | corpus:ig_for_you | 2026-11-04 | TEST | Five real, active, permissively-licensed tools (one AGPL exception) spanning build speed, local voice/telephony, self-ho
+- Infini-AI-Lab/hermit | corpus:x_for_you | 2026-10-29 | (no verdict on first record) | Hermit (Infini-AI-Lab/hermit) , NOTE
+- interplains/Zero-Breach-Toolkit | corpus:ig_for_you | 2026-10-29 | TEST | Zero Breach Toolkit , interplains/Zero-Breach-Toolkit
+- itechmeat/open-second-brain | corpus:x_for_you | 2026-11-11 | TEST | Seven second brains: gbrain and the agent-memory shelf, led by Garry Tan's own system
+- ItsTitle/fantasy-football-draft-room | standalone | 2026-10-02 | dossiered (standalone) | ItsTitle / fantasy-football-draft-room
+- J1zz/mcp_hallu | corpus:x_for_you | 2026-11-07 | TEST | MCPHallu: benchmarking reasoning, execution, and memory hallucinations in MCP agents (arXiv:2611.07689, VERIFIED)
+- jackc625/nfl-predict | standalone | 2026-10-02 | dossiered (standalone) | jackc625/nfl-predict , Dossier
+- jasonjeske/hermes-master-class | corpus:x_for_you | 2026-10-30 | TEST | F1. Hermes Tuning Masterclass , repo VERIFIED (2116216283972747359, part 3; 2116228907297022319, part 1) , TEST ★ (2116216283972747359)
+- Jayashree1743/kaggle-nfl-big-data-bowl | corpus:x_for_you | 2026-10-30 | LEARN-ONLY | LSTM player-movement prediction for Big Data Bowl 2026
+- JaydenTeoh/Sof | corpus:x_for_you | 2026-10-30 | LEARN-ONLY | Soft Multi-Token Prediction
+- jenovauh/locally-uncensored-LLM | corpus:ig_for_you | 2026-11-01 | (no verdict on first record) | Two layers
+- jeremyckahn/shifty | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- jessepinkman9900/claude-second-brain | corpus:x_for_you | 2026-11-11 | TEST | Seven second brains: gbrain and the agent-memory shelf, led by Garry Tan's own system
+- jingyaogong/minimind | corpus:x-for-you | 2026-11-17 | LEARN-ONLY | MiniMind: a 64M-parameter LLM trained from scratch, full pipeline open
+- jjti/ff | standalone | 2026-10-02 | dossiered (standalone) | jjti / ff (ffdraft.app)
+- jnederlo/dfs_optimizers | standalone | 2026-10-02 | dossiered (standalone) | jnederlo/dfs_optimizers
+- JohnHeibel/ClaudeAnimationBase | corpus:ig_for_you | 2026-10-30 | TEST | A list post claiming Claude can now help make movies with code-based animation repos
+- jonaslejon/malicious-pdf | corpus:ig_for_you | 2026-10-29 | LEARN-ONLY | malicious-pdf , jonaslejon/malicious-pdf
+- jonobr1/two.js | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- jpmorganchase/python-training | corpus:ig_for_you | 2026-10-31 | TEST | An empty-caption carousel whose slides (per stored description) screenshot a real GitHub repo , J.P
+- juliangarnier/anime | corpus:ig_for_you | 2026-11-13 | ADOPT | Anime.js: MIT JavaScript animation engine, 74,008 stars as posted (VERIFIED)
+- juliobsz/skills | corpus:ig_for_you | 2026-10-31 | TEST | An explainer for /awwwards, a free MIT agent skill (caption + stored description paraphrased): give it a one-line descri
+- JuliusBrussee/caveman | corpus:x_for_you | 2026-10-29 | LEARN-ONLY | Top 10 Claude Code skill repos
+- justcallmekoko/ESP32Marauder | corpus:ig_for_you | 2026-11-08 | (no verdict on first record) | @valleytechsolutions cluster , ESP32 Marauder post (inventoried pos 36)
+- juubd/Concat | corpus:ig_for_you | 2026-10-30 | WATCH | Concat: pitched as a free, open-source, fully local video editor that does what CapCut does , no watermarks, no account,
+- K-Dense-AI/scientific-agent-skills | corpus:ig_for_you | 2026-10-30 | TEST | K-Dense's Scientific Agent Skills: a large library of validated skills that turn a general AI agent into a research scie
+- kalkman-code/beamer | corpus:ig_for_you | 2026-11-05 | TEST | Beamer: one keyboard and mouse across Mac and Windows
+- karim852/KUMO-Domain-Recon-Tool | corpus:ig_for_you | 2026-11-11 | TEST | KUMO-Domain-Recon-Tool: one domain in, 29 parallel recon modules out, no API key
+- karlo-ks/Infradeck | corpus:ig-for-you | 2026-11-15 | TEST | Infradeck: self-hosted homelab monitoring (VERIFIED at repo level)
+- karpathy/autoresearch | corpus:x_for_you | 2026-10-31 | TEST | autoresearch: the autonomous experiment loop
+- karpathy/nn-zero-to-hero | corpus:x-for-you | 2026-11-20 | TEST | Seven-repo AI-engineer curriculum list (2 of 7 verified at source)
+- KatrielMoses/voidaccess | corpus:ig_for_you | 2026-11-05 | TEST | Three "lethal" repos: VoidAccess, Cue, Jailbreaks
+- kepano/obsidia | corpus:x_for_you | 2026-11-05 | WATCH (verify the repo directly before any use) | obsidian-claude-code plugin (kepano)
+- keven-cyber/SafeMCP | corpus:x_for_you | 2026-10-29 | (no verdict on first record) | safemcp (from @themuscleai's post) , FLAG (#4), with an ambiguity warning
+- kinghacker0/WishFish | corpus:ig_for_you | 2026-10-29 | (no verdict on first record) | WishFish
+- KnifeLemon/Droidline | corpus:ig_for_you | 2026-11-06 | TEST | Droidline: automate real Android phones from code , no ADB, no cable, no root, with an MCP server
+- konvajs/konva | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- kvistgaard/horoi | corpus:x_for_you | 2026-11-05 | TEST | Horoi: open-source ontology documentation generator (Apache-2.0)
+- langchain-ai/langgraph-swarm-py | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- langfuse/langfuse | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- leggedrobotics/defm | corpus:ig_for_you | 2026-10-31 | LEARN-ONLY | A carousel presenting DeFM, a depth-only vision foundation model (caption + stored description paraphrased): a backbone
+- lemomo-ai/lemo-opuscar | corpus:ig_for_you | 2026-10-30 | TEST | A list post claiming Claude can now help make movies with code-based animation repos
+- Leonxlnx/taste-skill | corpus:x_for_you | 2026-10-29 | LEARN-ONLY | Top 10 Claude Code skill repos
+- letta-ai/letta | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- Lightning-AI/litgpt | corpus:x_for_you | 2026-10-30 | LEARN-ONLY | LitGPT (Lightning-AI/litgpt) , pretrain/finetune recipes, incl. LoRA
+- Limex-com/ziplime | corpus:ig_for_you | 2026-10-30 | LEARN-ONLY | DfCzlfQnBnO
+- liquidslr/system-design-notes | corpus:ig_for_you | 2026-10-30 | LEARN-ONLY | A screen-scroll of a GitHub repo collecting structured notes on Alex Xu's two system-design interview books: scaling, co
+- long-mathematics/kelly-wagering | corpus:x_for_you | 2026-10-30 | WATCH | Kelly wagering & betting-market mathematics repo
+- louisrosenblum/NFL-Machine-Learning | standalone | 2026-10-02 | dossiered (standalone) | louisrosenblum / NFL-Machine-Learning
+- lumahoops/hoop-impact-bench | corpus:x_for_you | 2026-10-30 | TEST | Hoop Impact Bench: an open benchmark for impact metrics
+- lume/lume | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- luongnv89/claude-howto | corpus:ig_for_you | 2026-10-31 | LEARN-ONLY | A screen-recorded tour of claude-howto (caption + stored description paraphrased): a visual, example-driven guide to Cla
+- lxe/phoneuse | corpus:ig_for_you | 2026-11-07 | TEST | PhoneUse: an agent drives a real, unmodified iPhone from a Linux PC , AirPlay in, Bluetooth HID out
+- lxgr/vibeserver | corpus:ig_for_you | 2026-10-30 | LEARN-ONLY | @simplifyinai , carousel , Halupedia / vibeserver , LEARN-ONLY
+- lyogavin/airllm | corpus:x-for-you | 2026-11-23 | TEST | AirLLM: layer-wise inference (verified at source)
+- lyramakesmusic/neuron-explorer | corpus:ig_for_you | 2026-10-31 | LEARN-ONLY | A screen-recorded promo for neuron-explorer (caption + stored description paraphrased): a steering-first interpretabilit
+- m-bain/whisperX | corpus:ig-for-you | 2026-11-14 | TEST | The video-to-clips stack: WhisperX + PySceneDetect + Auto-Editor + Remotion + FFmpeg (all five repos named in the caption)
+- Magnemo-AI/MAGNEMO | corpus:x_for_you | 2026-10-29 | (no verdict on first record) | Magnemo , The Memory MCP (Magnemo-AI/MAGNEMO) , FLAG (#1)
+- makerspet/oomwoo | corpus:ig_for_you | 2026-10-29 | WATCH | OOMWOO open-source robot vacuum ⭐
+- man15h/tellyscape | corpus:ig_for_you | 2026-11-05 | TEST | Tellyscope (post: "Tellyscape"): debloat Android TV from your phone
+- man15h/tellyscope | corpus:ig_for_you | 2026-11-05 | TEST | Tellyscope (post: "Tellyscape"): debloat Android TV from your phone
+- ManimCommunity/manim | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- marcodavidd020/cerebro-code-memory | standalone | 2026-10-02 | dossiered (standalone) | marcodavidd020/cerebro-code-memory , 6 stars
+- mattdesl/gifenc | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- Matthew-Selvam/EdgeLab | corpus:x_for_you | 2026-10-30 | WATCH | EdgeLab , sports analytics portfolio project
+- mattpocock/skills | corpus:x_for_you | 2026-10-29 | LEARN-ONLY | Top 10 Claude Code skill repos
+- maxtixador/PuckTheNCAA | corpus:x-for-you | 2026-11-22 | LEARN-ONLY | PuckTheNCAA: single-file NCAA hockey data fetcher (pattern find)
+- McGill-NLP/llm2vec | corpus:x_for_you | 2026-10-30 | LEARN-ONLY | LLM2Vec (McGill-NLP/llm2vec) , decoder LLMs as text encoders
+- mem0ai/mem0 | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- MemPalace/mempalace | corpus:x_for_you | 2026-10-29 | TEST | MemPalace, local-first AI memory (TEST)
+- Mesh-LLM/mesh-llm | corpus:ig_for_you | 2026-10-29 | WATCH | Mesh LLM , Mesh-LLM/mesh-llm (register S49, deepened)
+- meta/astryx | corpus:ig_for_you | 2026-11-09 | TEST | Meta Astryx design library (inventoried pos 88, resolved this run)
+- michael-denyer/pstack-claude | corpus:x_for_you | 2026-10-30 | TEST | pstack v0.15.36: the /statechart skill is stable
+- microsoft/agent-framework | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- microsoft/agent-lightning | corpus:ig_for_you | 2026-11-03 | TEST | An RL training layer that decouples the agent from the trainer
+- microsoft/ai-agents-for-beginners | corpus:x-for-you | 2026-11-20 | TEST | Seven-repo AI-engineer curriculum list (2 of 7 verified at source)
+- microsoft/AI-For-Beginners | corpus:x-for-you | 2026-11-20 | TEST | Seven-repo AI-engineer curriculum list (2 of 7 verified at source)
+- microsoft/ML-F | corpus:x-for-you | 2026-11-16 | CONTEXT-ONLY | The broken AI-repo list: seven truncated links, a verified 404, and a list that contradicts itself
+- microsoft/ML-For-Beginners | corpus:x-for-you | 2026-11-16 | LEARN-ONLY (syllabus cataloged; links queued for resolution) | Seven-repo AI-engineering reading list, filed as displayed (six paths truncated by X)
+- microsoft/skill-recorder | corpus:ig_for_you | 2026-11-02 | TEST | A screen-recorded walkthrough of the microsoft/skill-recorder GitHub page (stored description + full caption): Skill Rec
+- microsoft/TokenEconomizer | corpus:ig_for_you | 2026-11-07 | TEST | TokenEconomizer: Microsoft Research plugin that makes coding agents cheaper by learning from finished sessions
+- microsoft/VibeVoice | corpus:ig_for_you | 2026-11-07 | TEST | VibeVoice: Microsoft's open-source voice AI family , 90-minute multi-speaker TTS, 60-minute single-pass ASR
+- mit-han-lab/EvolvingInfra | corpus:ig-for-you | 2026-11-18 | LEARN-ONLY (architecture), WATCH for any future self-hosting decision | EvolvingInfra, agent-adaptive LLM serving (arXiv:2611.12304)
+- mizorewww/laya-coreml | corpus:ig_for_you | 2026-10-30 | TEST | Laya-CoreML , WATCH
+- mochiiwuff/capri-desktop | corpus:ig-for-you | 2026-11-16 | TEST | Capri Desktop (mochiiwuff/capri-desktop)
+- morelandjs/melo-legacy | standalone | 2026-10-02 | dossiered (standalone) | morelandjs/melo-legacy
+- morluto/rea | corpus:ig_for_you | 2026-10-30 | TEST | REA: Reverse Engineer Anything , TEST
+- motion-canvas/motion-canvas | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- motiondivision/motion | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- mrdoob/three.js | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- msitarzewski/agency-agents | corpus:ig_for_you | 2026-10-31 | TEST | An explainer for The Agency (caption + stored description paraphrased): a free, MIT-licensed repo holding 283 specialist
+- multi-agent-systems-failure-taxonomy/MAST | corpus:x_for_you | 2026-10-30 | LEARN-ONLY | Paper spotlight: why multi-agent systems fail (MAST taxonomy)
+- multica-ai/andrej-karpathy-skills | corpus:x_for_you | 2026-10-29 | LEARN-ONLY | Top 10 Claude Code skill repos
+- mvanhorn/last30days-skill | corpus:ig-for-you | 2026-11-22 | TEST (bundle) | GitHub's Most Starred, week of Nov 22 - 5 repos, verified at GitHub
+- MySportsFeeds/mysportsfeeds-node | standalone | 2026-10-02 | dossiered (standalone) | MySportsFeeds/mysportsfeeds-node , Dossier
+- n-roth12/DFSLineupOptimizer | standalone | 2026-10-02 | dossiered (standalone) | n-roth12/DFSLineupOptimizer , Dossier
+- n8n-io/n8n | corpus:x-for-you | 2026-11-14 | LEARN-ONLY (as a catalog; TEST for the three named gaps when read) | 50 useful GitHub repositories in one list: agents, local models, automation, databases, SEO
+- nace-ai/drex-decision-models | corpus:x_for_you | 2026-11-09 | TEST | Drex: open "decision models" that answer without generating text
+- nautechsystems/nautilus_trader | corpus:ig_for_you | 2026-10-30 | TEST | A blueprint claim: four open-source repos wired into one trading system covering forecasting, portfolio construction, ex
+- neiii/awesome-rune | corpus:ig-for-you | 2026-11-24 | TEST | Rune: native GPU-rendered Rust UI framework (anomalyco/rune) - the run's find
+- neuregex/freefield | corpus:ig_for_you | 2026-10-30 | WATCH | @githubsignals , reel , Freefield ⭐ , WATCH
+- nextlevelbuilder/ui-ux-pro-max-skill | corpus:ig_for_you | 2026-11-05 | TEST | UI UX Pro Max: design-intelligence skill for coding agents
+- nexu-io/openmotion | corpus:ig-for-you | 2026-11-21 | TEST | OpenMotion, open-source agent video studio
+- nflverse/nflfastR | corpus:x_for_you+standalone | 2026-10-02 | TEST | nflfastR is changing how EP/EPA is computed: PR #618 values scoring plays net of the opponent's next possession
+- nflverse/nflreadpy | standalone | 2026-10-02 | dossiered (standalone) | nflverse/nflreadpy , Dossier
+- nflverse/nflreadr | standalone | 2026-10-02 | dossiered (standalone) | nflverse/nflreadr , Dossier
+- nflverse/nflverse-data | standalone | 2026-10-02 | dossiered (standalone) | nflverse/nflverse-data , Dossier
+- nflverse/nflverse-pbp | standalone | 2026-10-02 | dossiered (standalone) | nflverse/nflverse-pbp , Dossier
+- nflverse/nflverse-rosters | standalone | 2026-10-02 | dossiered (standalone) | nflverse/nflverse-rosters , Dossier
+- nflverse/ngs-data | standalone | 2026-10-02 | dossiered (standalone) | nflverse/ngs-data , Dossier
+- nflverse/open-source-football | standalone | 2026-10-24 | dossiered (standalone) | Open Source Football, nflverse community research compendium, full dissection and wiring brief
+- NirDiamant/RAG_Techniques | corpus:x-for-you | 2026-11-20 | TEST | Seven-repo AI-engineer curriculum list (2 of 7 verified at source)
+- NiuTrans/NLPBook | corpus:x_for_you | 2026-10-29 | ADOPT | Foundations of Large Language Models (free book, verified)
+- nntrn/espn-wiki | standalone | 2026-10-02 | dossiered (standalone) | nntrn/espn-wiki , 43 stars
+- NoFxAiOS/nofx | corpus:ig_for_you | 2026-11-06 | LEARN-ONLY | NOFX: self-hosted AI trading terminal with human-approved entry plans (Frontier)
+- Nutlope/hallmark | corpus:ig_for_you | 2026-11-02 | TEST | A ranked list post (caption + all 7 slides read via stored description): the five most-starred GitHub repos of Oct 26-No
+- NVIDIA/auto-ontology | corpus:ig_for_you | 2026-11-08 | TEST | NVIDIA Auto Ontology: a certified semantic layer between your databases and your agents
+- NVIDIA/Model-Optimizer | corpus:ig_for_you | 2026-10-30 | TEST | NVIDIA Model Optimizer , TEST
+- nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B | corpus:x_for_you | 2026-10-30 | WATCH | NVIDIA Nemotron 3.5 Transcribe , open-weight speech model (Oct 28, 2026)
+- NVIDIA/SkillEvaluator | corpus:ig-for-you | 2026-11-21 | TEST | NVIDIA SkillEvaluator
+- o-ostrovskiy/sport-python-learning | corpus:x_for_you | 2026-10-30 | LEARN-ONLY | Sport Python Learning: open NFL notebooks
+- obra/superpowers | corpus:ig_for_you | 2026-11-02 | TEST | A ranked list post (caption + all 7 slides read via stored description): the five most-starred GitHub repos of Oct 26-No
+- obsidianmd/jsoncanvas | corpus:x_for_you | 2026-10-29 | LEARN-ONLY | Obsidian's 7 official repos, 42,437 stars claim
+- obsidianmd/obsidian-api | corpus:x_for_you | 2026-10-29 | LEARN-ONLY | Obsidian's 7 official repos, 42,437 stars claim
+- obsidianmd/obsidian-clipper | corpus:x_for_you | 2026-10-29 | LEARN-ONLY | Obsidian's 7 official repos, 42,437 stars claim
+- obsidianmd/obsidian-help | corpus:x_for_you | 2026-10-29 | LEARN-ONLY | Obsidian's 7 official repos, 42,437 stars claim
+- obsidianmd/obsidian-importer | corpus:x_for_you | 2026-10-29 | LEARN-ONLY | Obsidian's 7 official repos, 42,437 stars claim
+- obsidianmd/obsidian-releases | corpus:x_for_you | 2026-10-29 | LEARN-ONLY | Obsidian's 7 official repos, 42,437 stars claim
+- obsidianmd/obsidian-sample-plugin | corpus:x_for_you | 2026-10-29 | LEARN-ONLY | Obsidian's 7 official repos, 42,437 stars claim
+- ollama/ollama | corpus:x-for-you | 2026-11-14 | LEARN-ONLY (as a catalog; TEST for the three named gaps when read) | 50 useful GitHub repositories in one list: agents, local models, automation, databases, SEO
+- omlahore/RemoveMacAI | corpus:ig_for_you | 2026-10-30 | LEARN-ONLY | RemoveMacAI: a macOS debloat tool that turns off Apple Intelligence on macOS 27, deletes the models it left on disk (12
+- Open-Finance-Lab/AgenticTrading | corpus:ig_for_you | 2026-11-03 | TEST | carousel, 4 slides
+- open-jarvis/OpenJarvis | corpus:ig_for_you | 2026-11-03 | TEST | A personal AI agent framework that runs on the user's own hardware instead of cloud APIs
+- openai/openai-agents-python | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- OpenBitSys/BitDecoding-FP4 | corpus:ig_for_you | 2026-11-13 | LEARN-ONLY | BitDecoding FP4: native FP4 KV-cache decoding, ~2.4-3.0× serving throughput (VERIFIED, hardware-gated)
+- OpenBMB/RepoAgent | standalone | 2026-10-02 | dossiered (standalone) | OpenBMB/RepoAgent , 1,053 stars
+- opennavo/OpenNavo | corpus:ig_for_you | 2026-10-29 | WATCH | OpenNavo , opennavo/OpenNavo
+- OpenPipe/ART | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- openshieldai/safe-mcp-manager | corpus:x_for_you | 2026-10-29 | (no verdict on first record) | safemcp (from @themuscleai's post) , FLAG (#4), with an ambiguity warning
+- OrionStarAI/DeepV-Ki | standalone | 2026-10-02 | dossiered (standalone) | OrionStarAI/DeepV-Ki , 298 stars
+- orthodoxenthusiastic/SIGIT | corpus:ig_for_you | 2026-10-30 | LEARN-ONLY | SIGIT: 12 OSINT tools in one menu , LEARN-ONLY
+- overdriveps5/overdrive-releases | corpus:ig-for-you | 2026-11-15 | CONTEXT-ONLY | PS5 Overdrive: a jailbreak game-library project (partially resolved; handle with care)
+- OWASP/Nettacker | corpus:ig_for_you | 2026-10-30 | LEARN-ONLY | OWASP Nettacker , LEARN-ONLY
+- oxnw/ai-phone | corpus:ig_for_you | 2026-11-04 | TEST | Five real, active, permissively-licensed tools (one AGPL exception) spanning build speed, local voice/telephony, self-ho
+- oxylabs/web-api-skills | corpus:x_for_you | 2026-11-06 | TEST (method) / WATCH (paid API) | Oxylabs web-api-skills: agent skills that teach a coding agent live web research
+- p-e-w/heretic | corpus:ig_for_you | 2026-11-01 | (no verdict on first record) | Two layers
+- pablostanley/yoinks | corpus:ig_for_you | 2026-11-06 | TEST | yoinks: terminal video downloader over yt-dlp (1,800+ sites)
+- pachterlab/Manimble | corpus:x-for-you | 2026-11-15 | TEST | Manimble: a free, open-source slide editor where every slide is a Manim program
+- papagorgio23/FantasyFootball | standalone | 2026-10-02 | dossiered (standalone) | papagorgio23 / FantasyFootball
+- paperless-ngx/paperless-ngx | corpus:x-for-you | 2026-11-18 | TEST (Screenpipe personal-use lane, Meetily, Skyvern internal lane, Stirling-PDF, Chatterbox bounded, Paperless-ngx) / LEARN-ONLY for GSE (MoneyPrinterTurbo, rule-bound) | Seven GitHub repos as an 'AI survival kit': Screenpipe, Meetily, Skyvern, Stirling-PDF, MoneyPrinterTurbo, Chatterbox, Paperless-ngx (poster star counts wrong on 6 of 7; feed row 9)
+- ParajuliSaroj16/Linear-Algebra-and-Matrix-Theory | corpus:x_for_you | 2026-11-06 | LEARN-ONLY | Linear Algebra and Matrix Theory (Stoll) notes repository
+- patchy631/ai-engineering-hub | corpus:x_for_you | 2026-11-05 | TEST (as reference library; not a dependency) | patchy631/ai-engineering-hub: 93+ project AI engineering collection
+- pbakaus/impeccable | corpus:ig_for_you | 2026-11-02 | TEST | A ranked list post (caption + all 7 slides read via stored description): the five most-starred GitHub repos of Oct 26-No
+- pinecone-io/pg_pinecone | corpus:x_for_you | 2026-11-03 | TEST | F1 , pg_pinecone: Pinecone open-source Postgres vector-search extension
+- pingdotgg/t3code | corpus:ig_for_you | 2026-11-13 | TEST | T3 Code: free, MIT control surface for coding agents, driven from your phone (VERIFIED)
+- pocketbase/pocketbase | corpus:x-for-you | 2026-11-14 | LEARN-ONLY (as a catalog; TEST for the three named gaps when read) | 50 useful GitHub repositories in one list: agents, local models, automation, databases, SEO
+- ppmpreetham/BUI | corpus:ig_for_you | 2026-11-08 | TEST | BUI: Blender's interface, decoupled into a library for Python, Rust, JavaScript, C and C++
+- Project-HAL/HAL | corpus:x_for_you | 2026-10-30 | TEST | Paper + public code + docs, shipped together (Project HAL)
+- projectdiscovery/katana | standalone | 2026-11-24 | dossiered (standalone) | Katana, web crawler, installed release binary in ~/workspace/tools, upstream named in its bundled README
+- projectdiscovery/nuclei | standalone | 2026-11-24 | dossiered (standalone) | Nuclei, vulnerability scanner, installed release binary in ~/workspace/tools, upstream named in its bundled README
+- projectdiscovery/subfinder | standalone | 2026-11-24 | dossiered (standalone) | Subfinder, subdomain discovery, installed release binary in ~/workspace/tools, upstream named in its bundled README
+- pseudo-r/Public-NFL-API | standalone | 2026-10-02 | dossiered (standalone) | pseudo-r/Public-NFL-API , Dossier
+- pseudo-r/sportly | standalone | 2026-10-02 | dossiered (standalone) | pseudo-r/sportly , Dossier
+- public-apis/public-apis | corpus:x-for-you | 2026-11-14 | LEARN-ONLY (as a catalog; TEST for the three named gaps when read) | 50 useful GitHub repositories in one list: agents, local models, automation, databases, SEO
+- puppyone-ai/puppyone | corpus:ig_for_you | 2026-11-07 | TEST | PuppyOne: one Git-backed folder that you and every agent can read and write
+- Pushary/hermes-plugin-pushary | corpus:x_for_you | 2026-11-09 | TEST | Pushary , agent approvals delivered to your phone
+- r00t-3xp10it/venom | corpus:ig_for_you | 2026-11-06 | LEARN-ONLY | VENOM 1.0.17: shellcode generator/handler framework (SSA RedTeam)
+- Raphire/Win11Debloat | corpus:ig_for_you | 2026-10-31 | LEARN-ONLY | A listicle carousel naming seven free utilities, each on its own card (paraphrased): a Linux GPU unlock for RTX cards, a
+- raymondchins/Bridgeplay | corpus:ig_for_you | 2026-11-01 | WATCH | A screen recording of the Bridgeplay README (stored description): play Windows-only Steam games on Apple Silicon Macs in
+- reacher-z/Awesome-REA | corpus:ig_for_you | 2026-11-10 | TEST | Awesome-REA: a source-reviewed catalog of reverse-engineering tools, cases, and papers
+- rednote-hilab/dots.mocr | corpus:ig-for-you | 2026-11-19 | TEST | dots.ocr, 1.7B open-source document parser
+- rednote-hilab/dots.ocr | corpus:ig-for-you | 2026-11-19 | TEST | dots.ocr, 1.7B open-source document parser
+- remotion-dev/remotion | corpus:ig-for-you | 2026-11-14 | TEST | The video-to-clips stack: WhisperX + PySceneDetect + Auto-Editor + Remotion + FFmpeg (all five repos named in the caption)
+- remotion-dev/skills | corpus:x-for-you | 2026-11-14 | TEST (Remotion Skills + Manim first; the rest LEARN-ONLY as a cataloged stack) | An animation design studio in 18 open-source repos
+- resemble-ai/chatterbox | corpus:x-for-you | 2026-11-18 | TEST (Screenpipe personal-use lane, Meetily, Skyvern internal lane, Stirling-PDF, Chatterbox bounded, Paperless-ngx) / LEARN-ONLY for GSE (MoneyPrinterTurbo, rule-bound) | Seven GitHub repos as an 'AI survival kit': Screenpipe, Meetily, Skyvern, Stirling-PDF, MoneyPrinterTurbo, Chatterbox, Paperless-ngx (poster star counts wrong on 6 of 7; feed row 9)
+- respanai/respan-gateway | corpus:ig_for_you | 2026-11-01 | TEST | A screen recording of the Respan Gateway README (stored description): one Rust binary that sits between your code and ev
+- rfaile313/samsucks | corpus:ig_for_you | 2026-10-31 | WATCH | A screen recording walking the README of SamSUCKS, a from-scratch Plex client for Samsung TVs built for speed: the reel'
+- RikiyaT/lm_understand-logs | corpus:x_for_you | 2026-11-05 | LEARN-ONLY (WATCH for peer review / replication at larger scale) | Weight-Space Programming: an LLM edits another LLM's weights (MIT CSAIL)
+- rlaope/oh-my-hermes | corpus:ig_for_you | 2026-10-29 | TEST | oh-my-hermes ⭐ , TEST
+- routerhubSI/uncensored-ai-api | corpus:ig_for_you | 2026-11-03 | WATCH | Verified at the primary source: the repo is a README-only marketing document for a paid hosted gateway at routerhub.si ,
+- rozzac90/pinnacle | standalone | 2026-10-02 | dossiered (standalone) | rozzac90/pinnacle , 55 stars
+- RustingStudio/RustingStrata | corpus:ig-for-you | 2026-11-18 | WATCH (GPU-gated) | RustingStrata, pure-Rust Qwen inference engine
+- ruvnet/claude-flow | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- Ryder-Sun/Meldwork | corpus:ig_for_you | 2026-10-31 | TEST | A screen recording of the Meldwork README with synthetic voiceover (stored description): the problem is context relay be
+- ryurko/nflscrapR-models | standalone | 2026-10-02 | dossiered (standalone) | ryurko/nflscrapR-models , Dossier
+- safishamsi/graphify | corpus:ig_for_you | 2026-11-14 | TEST | Graphify + Obsidian + Claude Code: docs → knowledge graph → vault
+- SaifPunjwani/Exploration-Distillation | corpus:x_for_you | 2026-10-30 | TEST | 23 , @sammy_capital , REA: give your AI agents reverse-engineering tools (repo VERIFIED, security warning attached)
+- samhoppen/NFL_public | corpus:x_for_you | 2026-11-07 | TEST | PFF WAR correlates 0.85 with EPA/play (640 team-seasons, 2006-2025)
+- savvides/ff | standalone | 2026-10-02 | dossiered (standalone) | savvides / ff
+- screenpipe/screenpipe | corpus:x-for-you | 2026-11-18 | TEST (Screenpipe personal-use lane, Meetily, Skyvern internal lane, Stirling-PDF, Chatterbox bounded, Paperless-ngx) / LEARN-ONLY for GSE (MoneyPrinterTurbo, rule-bound) | Seven GitHub repos as an 'AI survival kit': Screenpipe, Meetily, Skyvern, Stirling-PDF, MoneyPrinterTurbo, Chatterbox, Paperless-ngx (poster star counts wrong on 6 of 7; feed row 9)
+- SecuritahGuy/NFLDrafter | standalone | 2026-10-02 | dossiered (standalone) | SecuritahGuy / NFLDrafter
+- sherlock-project/sherlock | corpus:ig_for_you | 2026-11-06 | LEARN-ONLY | Watson: one field in, 3,100+ public sites checked in ~30 seconds
+- shiyu-coder/Kronos | corpus:ig_for_you | 2026-10-30 | TEST | A blueprint claim: four open-source repos wired into one trading system covering forecasting, portfolio construction, ex
+- shobrook/adrenaline | standalone | 2026-10-02 | dossiered (standalone) | shobrook/adrenaline , 3,740 stars
+- shrinedogg/harness2-hermes | corpus:ig_for_you | 2026-11-04 | LEARN-ONLY | A recursive self-improvement loop for agent harnesses: task-level recursion (retry the task) plus harness-level recursio
+- simplexai-labs/linger | corpus:ig-for-you | 2026-11-21 | TEST | Linger, local personal AI agent
+- simplexai-labs/PolyStrata | corpus:ig-for-you | 2026-11-21 | TEST | Linger, local personal AI agent
+- skfolio/skfolio | corpus:ig_for_you | 2026-10-30 | TEST | A blueprint claim: four open-source repos wired into one trading system covering forecasting, portfolio construction, ex
+- Skyvern-AI/skyvern | corpus:x-for-you | 2026-11-18 | TEST (Screenpipe personal-use lane, Meetily, Skyvern internal lane, Stirling-PDF, Chatterbox bounded, Paperless-ngx) / LEARN-ONLY for GSE (MoneyPrinterTurbo, rule-bound) | Seven GitHub repos as an 'AI survival kit': Screenpipe, Meetily, Skyvern, Stirling-PDF, MoneyPrinterTurbo, Chatterbox, Paperless-ngx (poster star counts wrong on 6 of 7; feed row 9)
+- smixs/agent-second-brain | corpus:x_for_you | 2026-11-11 | TEST | Seven second brains: gbrain and the agent-memory shelf, led by Garry Tan's own system
+- smtg-ai/claude-squad | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- SoMarkAI/OXR | corpus:x_for_you | 2026-10-29 | (no verdict on first record) | SoMarkAI/OXR , FLAG (#6)
+- soxoj/maigret | corpus:ig_for_you | 2026-11-06 | LEARN-ONLY | Watson: one field in, 3,100+ public sites checked in ~30 seconds
+- sportsdataverse/cfbfastR | standalone | 2026-10-02 | dossiered (standalone) | sportsdataverse/cfbfastR , Dossier
+- sportsdataverse/sportsdataverse-py | standalone | 2026-10-02 | dossiered (standalone) | sportsdataverse/sportsdataverse-py , 120 stars
+- spyboy-productions/CamXploit | corpus:ig_for_you | 2026-10-29 | (no verdict on first record) | CamXploit (offensive tool , recognition only)
+- squall01337/mixamo-llm-mocap | corpus:ig_for_you | 2026-10-30 | LEARN-ONLY | @githubsignals , reel , Mixamo LLM Mocap , LEARN-ONLY
+- stablyai/orca | corpus:ig-for-you+standalone | 2026-11-22 | TEST (bundle) | TOP 10 GITHUB TODAY carousel - 10 repos, verified at GitHub
+- Stirling-Tools/Stirling-PDF | corpus:x-for-you | 2026-11-18 | TEST (Screenpipe personal-use lane, Meetily, Skyvern internal lane, Stirling-PDF, Chatterbox bounded, Paperless-ngx) / LEARN-ONLY for GSE (MoneyPrinterTurbo, rule-bound) | Seven GitHub repos as an 'AI survival kit': Screenpipe, Meetily, Skyvern, Stirling-PDF, MoneyPrinterTurbo, Chatterbox, Paperless-ngx (poster star counts wrong on 6 of 7; feed row 9)
+- Storia-AI/sage | standalone | 2026-10-02 | dossiered (standalone) | Storia-AI/sage , 1,265 stars
+- storytold/craft-anything | corpus:ig_for_you+standalone | 2026-11-02 | TEST | A presenter walkthrough (caption + stored description + repo README read this run) of Craft Anything, a clean-room study
+- strands-agents/sdk-python | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- strelov1/freehire | corpus:ig_for_you | 2026-10-30 | TEST | freehire (open-source job search engine) , TEST
+- supabase/supabase | corpus:x-for-you | 2026-11-14 | LEARN-ONLY (as a catalog; TEST for the three named gaps when read) | 50 useful GitHub repositories in one list: agents, local models, automation, databases, SEO
+- supermemoryai/company-brain | corpus:ig_for_you | 2026-10-30 | TEST | Company Brain: an open-source AI teammate that lives in Slack, remembers everything the team has said across conversatio
+- superplanehq/superplane | corpus:x_for_you | 2026-10-29 | (no verdict on first record) | SuperPlane (superplanehq/superplane) , FLAG (#3)
+- swfunc/Fantasy-Regression | standalone | 2026-10-02 | dossiered (standalone) | swfunc / Fantasy-Regression
+- swirl-ai/ai-engineers-handbook | corpus:x-for-you | 2026-11-20 | LEARN-ONLY | Nine places to use Decision Models in Agentic RAG (SwirlAI) - primary link BROKEN (404)
+- Tangshitao/ClipShots | standalone | 2026-10-02 | dossiered (standalone) | Tangshitao / ClipShots
+- TauricResearch/TradingAgents | corpus:ig-for-you | 2026-11-15 | TEST | TradingAgents: the multi-agent LLM trading-firm framework (VERIFIED at repo level; the post's license label is wrong)
+- techiescamp/kubernetes-projects | corpus:ig_for_you | 2026-10-30 | LEARN-ONLY | 3 GitHub repos for learning Kubernetes , LEARN-ONLY
+- tejashmakwana/motionmaxxing | corpus:ig_for_you | 2026-10-30 | TEST | @githubsignals , reel , Motionmaxxing ⭐ , TEST
+- thalesgroup-cert/Watcher | corpus:ig_for_you | 2026-10-29 | TEST | Watcher , thalesgroup-cert/Watcher
+- thedotmack/claude-mem | corpus:ig_for_you | 2026-11-02 | TEST | A ranked list post (caption + all 7 slides read via stored description): the five most-starred GitHub repos of Oct 26-No
+- thinkdev123/match_data | standalone | 2026-10-02 | dossiered (standalone) | thinkdev123/match_data , 19 stars
+- thtbee/nectarlink | corpus:ig_for_you | 2026-10-30 | TEST | NectarLink: phone↔PC over your own LAN , TEST
+- THU-Agent/Coca-cola | corpus:x_for_you | 2026-11-09 | LEARN-ONLY | Coca-Cola: latent context compression for agents
+- Thworry/reposcope | standalone | 2026-10-02 | dossiered (standalone) | Thworry/reposcope , 283 stars
+- TIGER-AI-Lab/WebsiteBench | corpus:ig-for-you | 2026-11-16 | TEST | WebsiteBench (TIGER-AI-Lab)
+- TimeCopilot/foundationforecast | corpus:x_for_you | 2026-11-05 | TEST | FoundationForecast: conformal prediction on time-series foundation models (TimeCopilot)
+- ToolJet/ToolJet | corpus:x-for-you | 2026-11-14 | LEARN-ONLY (as a catalog; TEST for the three named gaps when read) | 50 useful GitHub repositories in one list: agents, local models, automation, databases, SEO
+- torinmb/mediapipe-touchdesigner | corpus:ig_for_you | 2026-10-30 | LEARN-ONLY | @wxll.hx , reel , installing MediaPipe in TouchDesigner (torinmb/mediapipe-touchdesigner) , LEARN-ONLY
+- tradermonty/claude-trading-skills | corpus:ig_for_you | 2026-11-14 | TEST | claude-trading-skills , free Claude skill pack for investors (VERIFIED repo)
+- trufflesecurity/trufflehog | standalone | 2026-11-24 | dossiered (standalone) | TruffleHog, secret scanner, installed release binary in ~/workspace/tools, upstream named in its bundled README
+- uberfastman/fantasy-football-metrics-weekly-report | standalone | 2026-10-02 | dossiered (standalone) | uberfastman / fantasy-football-metrics-weekly-report
+- uberfastman/yfpy | standalone | 2026-10-02 | dossiered (standalone) | uberfastman/yfpy , 269 stars
+- ucbepic/docetl | corpus:x-for-you | 2026-11-14 | TEST | DocETL: agentic ETL for documents, from UC Berkeley's EPIC lab (VERIFIED, MIT)
+- Unknownx007/Mexstrike | corpus:ig_for_you | 2026-11-02 | (no verdict on first record) | A product post for MEXSTRIKE v2.6 (full caption + terminal screenshot read via stored description): a Kali terminal UI (
+- unslothai/unsloth | corpus:ig_for_you | 2026-11-09 | TEST | Unsloth Desktop browser use: a local Qwen3.8-27B drives a browser
+- v-modal/vmodal_sdk_flutter | corpus:ig_for_you | 2026-10-30 | WATCH | VModal for Flutter (search inside video by describing it) , WATCH
+- valeman/Awesome_Math_Books | corpus:x_for_you | 2026-11-03 | ADOPT | F2 , valeman/Awesome_Math_Books: 200+ free math texts
+- VectifyAI/PageIndex | corpus:x_for_you | 2026-11-05 | TEST (high priority , it A/Bs against infrastructure Garrett uses daily) | Vectorless RAG: no vector DB, no embeddings, no chunking (PageIndex)
+- vercel-labs/agent-browser | corpus:ig-for-you | 2026-11-15 | TEST | GitHub most starred, 11.9-11.15: Astryx / Sherlock / Anthropic Skills / Elephant-Goldfish / agent-browser (ALL FIVE VERIFIED at repo level; every star count in the post is stale)
+- vercel-labs/agent-desktop | corpus:ig_for_you | 2026-11-02 | TEST | A presenter walkthrough (caption + stored description) of Vercel Labs' agent-desktop: a tool that lets AI coding agents
+- vercel-labs/ui | corpus:ig-for-you | 2026-11-15 | TEST | UI SDK: interface behaviors for agent-built UIs (VERIFIED at repo level; the frame repo slug is wrong, corrected here)
+- vercel-labs/ui-sdk | corpus:ig-for-you | 2026-11-15 | TEST | UI SDK: interface behaviors for agent-built UIs (VERIFIED at repo level; the frame repo slug is wrong, corrected here)
+- Vincentwei1021/mg-styles-15 | corpus:ig_for_you | 2026-10-30 | TEST | Fifteen ten-second films, each made by an AI writing code from a single prompt , the reel is a screen recording of the r
+- viviennep/spinning-baseball | corpus:x_for_you | 2026-10-30 | LEARN-ONLY | Notes on spinning baseball physics (seam reorientation)
+- voyager-so/vork | corpus:ig_for_you | 2026-11-10 | TEST | The agent writes the scene as code, renders it, and revises it , @gittrend.io (recreator; origin: Voyager) , resolved: vork
+- wagerlab/model-aggregator | standalone | 2026-10-02 | dossiered (standalone) | wagerlab/model-aggregator
+- WalrusQuant/bayesratings-data | corpus:x_for_you | 2026-10-31 | TEST | sports-leader-mcp: a free MCP server for live sports data (v0.4.0)
+- WalrusQuant/sports-analytic-skills | corpus:x-for-you | 2026-11-17 | TEST | Build your own sports analytics team with AI agents: Sports Leader MCP + sports-analytic-skills, both verified at source this run (X Article)
+- WalrusQuant/sports-leader-mcp | corpus:x_for_you | 2026-10-31 | TEST | sports-leader-mcp: a free MCP server for live sports data (v0.4.0)
+- wassgha/rescript | corpus:ig-for-you | 2026-11-17 | TEST | Rescript (wassgha/rescript), transcript based video and audio editor
+- wkentaro/labelme | corpus:ig_for_you | 2026-11-06 | TEST | Labelme: the image-annotation tool that built a thousand vision datasets, now with SAM/YOLO-World AI assist
+- wlc2424762917/SafeMCP | corpus:x_for_you | 2026-10-29 | (no verdict on first record) | safemcp (from @themuscleai's post) , FLAG (#4), with an ambiguity warning
+- woschofsky/domain-digger | corpus:ig_for_you | 2026-10-30 | WATCH | Domain Digger: a one-page toolkit that shows everything behind a website's address , DNS records, ownership (WHOIS), and
+- wshobson/agents | corpus:x_for_you | 2026-11-13 | LEARN-ONLY | The agent swarm toolkit: 18 open-source repos to run a whole team of agents
+- WyattBlue/auto-editor | corpus:ig-for-you | 2026-11-14 | TEST | The video-to-clips stack: WhisperX + PySceneDetect + Auto-Editor + Remotion + FFmpeg (all five repos named in the caption)
+- yanglu3048/harness2 | corpus:ig_for_you | 2026-11-04 | LEARN-ONLY | A recursive self-improvement loop for agent harnesses: task-level recursion (retry the task) plus harness-level recursio
+- yexi-by/dsh-unrestricted | corpus:ig_for_you | 2026-11-04 | TEST | Two things: (a) DeepSeek's official plugin-native agent harness , "everything is a plugin" , now one of the largest agen
+- yhilpisch/py4f | corpus:x-for-you | 2026-11-23 | WATCH | Python for Finance companion code, free - claimed repo 404 (provenance gap)
+- yihui-dev/awesome-opus5-5-videos | corpus:ig_for_you | 2026-10-31 | TEST | An explainer for a free prompt library (caption paraphrased): a GitHub repo collecting 703 videos made with Claude, each
+- youpi-pg/YouPI-PG | corpus:ig_for_you | 2026-10-29 | WATCH | GATE "OPEN": YouPi-PG, zero-fee payment gateway ⭐
+- yukyeongleee/wikitrace | corpus:x_for_you | 2026-11-11 | TEST | Evidence-Linked Memory (WikiTrace): agent memory that makes agents worse, and the fix that links every lesson to its source run
+- yzRobo/draftkings_api_explorer | standalone | 2026-10-02 | dossiered (standalone) | yzRobo/draftkings_api_explorer , Dossier
+- zacharytgray/HyprMac | corpus:ig_for_you | 2026-11-11 | TEST | HyprMac: a keyboard-driven tiling window manager for macOS, free and open source
+- Zackriya-Solutions/meetily | corpus:x-for-you | 2026-11-18 | TEST (Screenpipe personal-use lane, Meetily, Skyvern internal lane, Stirling-PDF, Chatterbox bounded, Paperless-ngx) / LEARN-ONLY for GSE (MoneyPrinterTurbo, rule-bound) | Seven GitHub repos as an 'AI survival kit': Screenpipe, Meetily, Skyvern, Stirling-PDF, MoneyPrinterTurbo, Chatterbox, Paperless-ngx (poster star counts wrong on 6 of 7; feed row 9)
+- zadescoxp/calibrain-harness | corpus:ig-for-you | 2026-11-14 | TEST | Calibrain Harness: a forward-testing harness that scores a trading model honestly (VERIFIED at repo level; its own published results are negative)
+- Zagitta/gpu-unlock | corpus:ig_for_you | 2026-10-31 | LEARN-ONLY | A listicle carousel naming seven free utilities, each on its own card (paraphrased): a Linux GPU unlock for RTX cards, a
+- zainudinnoori/gitmanual | corpus:ig_for_you | 2026-11-07 | TEST | GitManual: paste a repo link, get an OS-specific setup guide
+- Zedong-Liu/SparseReading | corpus:x-for-you | 2026-11-15 | TEST | SparseRead: a reading-control layer that cuts agent token use by up to 92.9% (verified at arXiv:2608.22237)
+- zenhosta/9drive | corpus:ig_for_you | 2026-10-29 | LEARN-ONLY | GATE "DRIVE": 9Drive, pooled Google Drive storage
+- ziplab/atas | corpus:ig_for_you | 2026-10-30 | LEARN-ONLY | @githubsignals , reel , A-T-A-S ⭐ , LEARN-ONLY
+
+## 2. NOT COVERED (gap audit)
+
+- yhilpisch/py4f: listed above on its corpus record, but the record itself (2026-11-23) states the claimed repo returned HTTP 404 and does not resolve at that address (renamed, moved, or mistyped in the post reply thread). Unresolved.
+- anthropics/mcp-adapter: listed above on its corpus record, but the record (2026-11-22) states github.com/anthropics/mcp-adapter returned HTTP 404 this run; corrected provenance is an Anthropic engineering post, not a repo.
+- anomalyco/rune-runtime: the on-screen path in the 2026-11-24 Rune post returns GitHub 404 per the record; the upstream was resolved as anomalyco/rune instead. rune-runtime is not in the count.
+- SwirlAI "Decision Models in Agentic RAG" notebooks (record 2026-11-20): the linked GitHub notebooks hard 404 as posted; no owner/repo recoverable, not in the count.
+- The broken AI-repo list (record 2026-11-16): seven truncated links with the first verified 404 and a list that contradicts itself; repo names not recoverable from the post, not in the count.
+- Joaquinvesapa/ (owner only, no repo name): fragment extracted from a corpus record dated 2026-11-02; excluded from the count as malformed.
+- karpathy/442a6 and karpathy/442a6bf555914893e9891c11519de94f: gist IDs that parse as repo paths in corpus records; they are gists, not repositories, excluded from the count.
+- SafeMCP ambiguity (record 2026-10-29, FLAG): five candidate repos are all in the list (0x1903/safemcp, Danuka97/safemcp, keven-cyber/SafeMCP, wlc2424762917/SafeMCP, openshieldai/safe-mcp-manager), but which one the poster meant is unresolved in the record.
+- kepano/obsidia: the corpus record itself says verify the repo directly before any use; not verified in this lane.
+- 20 corpus repos carry no verdict on their first record (blank-verdict FLAG and NOTE records, mostly from 2026-10-29); they are listed with "(no verdict on first record)" and their status is exactly as printed in the corpus: unverdicted.
+- gitleaks: release tarballs (v8.30.1) sit in ~/workspace/tools/gitleaks with no git origin and no github.com URL in the local files checked, so no owner/repo is asserted for it in this lane.
+- About 60 further owner/repo strings appear inside gse-repo-intel readmes and parts as dependency or further-reading links; they were not counted as dossiered. Only the 90 per-repo dossier files (external/ and per-repo/) count as standalone dossiers.
+- Live GitHub existence, privacy, stars, and activity were verified only for Beexly/Sports, Beexly/agent-bus, Beexly/gse-gsi, Beexly/galaxy-math-core, Beexly/gsi-research, and Beexly/espn-groupme-bot. Every other repo in this file rests on the local record alone.
+- repo-dig-2026-09-12.md (~/workspace/your_files/) predates the window (2026-09-12) and was excluded.
+
+## 3. Garrett own repos, verification detail
+
+Checked read-only via the github-api helper at build time (2026-11-24): Beexly/Sports exists, private. Beexly/agent-bus exists, private. Beexly/gse-gsi exists, private. Beexly/galaxy-math-core exists, private. Beexly/gsi-research exists, private. Beexly/espn-groupme-bot exists, private. The remaining 15 Beexly repos rest on the gse-repo-intel per-repo dossiers (2026-10-02) and local records only.

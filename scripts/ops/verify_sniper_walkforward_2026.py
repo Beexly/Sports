@@ -71,7 +71,19 @@ from scripts.ops.gse_sniper_card import (
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PBP_2026_PATH = REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w11.parquet"
+PBP_2026_PATH = next(
+    (
+        p
+        for p in (
+            REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w11.parquet",
+            REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "play_by_play_2026.parquet",
+            REPO_ROOT / "data" / "nflverse" / "cache_v6_full_deep" / "nflverse_releases" / "play_by_play_2026.parquet",
+            REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w10.parquet",
+        )
+        if p.is_file()
+    ),
+    REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w10.parquet",
+)
 REPORT_OUT_PATH = REPO_ROOT / "docs" / "predictions" / "research" / "2026-11-23" / "sniper_walkforward_2026_w1_w11.json"
 
 

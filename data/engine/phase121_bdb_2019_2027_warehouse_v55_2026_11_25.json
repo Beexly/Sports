@@ -1,0 +1,27 @@
+{
+  "schema": "PHASE121_BDB_2019_2027_WAREHOUSE_V55",
+  "atlas_path": "data/engine/bdb_2019_2027_502repos_and_multiplatform_atlas_v55.json",
+  "atlas_sha256": "6244bf95b628e4cae70fd20919f04a3b7db636fb9adccd8fa447b91e0063d9b3",
+  "bdb_editions_count": 9,
+  "distinct_github_bdb_repos_count": 502,
+  "year_repo_counts": {
+    "2019": 11,
+    "2020": 231,
+    "2021": 55,
+    "2022": 54,
+    "2023": 52,
+    "2024": 55,
+    "2025": 54,
+    "2026": 65,
+    "2027": 79,
+    "general": 67
+  },
+  "governance_tier_counts": {
+    "UNLICENSED_NOASSERTION_CLEAN_ROOM_ONLY": 444,
+    "PERMISSIVE_CLEARED_WITH_ATTRIBUTION": 53,
+    "COPYLEFT_QUARANTINED_CLEAN_ROOM_ONLY": 5
+  },
+  "scholarly_works_count": 12,
+  "dag_strictly_acyclic": true,
+  "firewall_verified": true
+}
