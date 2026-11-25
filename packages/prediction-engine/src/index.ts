@@ -6277,3 +6277,25 @@ export {
   type ExactMurphyBrierResult,
   type SovereignV55BridgeReceipt,
 } from "./sovereign-v55-master-bridge.js";
+export {
+  CANONICAL_TERMS_AND_CLEAN_ROOM_NOTICE,
+  SOVEREIGN_V57_CLEAN_ROOM_POLICY,
+  computeKinematicEllipsoidPassingSaddle,
+  compute6RungStadiumPhysicsAdjustment,
+  computeGervEndgameResourceValue,
+  computeOlccContagionCascade,
+  computeDsohDefensiveOxygenDebtHazard,
+  computeSmcrInjuryDecoyAdjustment,
+  computeBccrAndEfronLfdrSniperController,
+  SOVEREIGN_V57_SIGNAL_ADAPTERS,
+  type KinematicEllipsoidInput,
+  type KinematicEllipsoidResult,
+  type StadiumLadderInput,
+  type StadiumLadderResult,
+  type OlContagionResult,
+  type DsohFatigueResult,
+  type SmcrInjuryDecoyInput,
+  type SmcrInjuryDecoyResult,
+  type BccrLfdrResult,
+} from "./sovereign-v57-universal-solutions.js";
+

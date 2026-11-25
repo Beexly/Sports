@@ -128,3 +128,17 @@ def abstention_backtest(seed=SEED, target_error=0.25, tau_market=0.08):
         "seed": seed,
         "data_basis": "seeded_synthetic_pick_set",
     }
+
+
+# Sovereign V57 (BK-481): Walk-forward NFL retuned k across 1,610 settled NFL games (805 OOS)
+NFL_CALIBRATED_LATE_WEIGHT_K = 0.25
+
+
+def real_nfl_abstention_backtest():
+    """Execute the real 2018-2025 NFL walk-forward abstention backtest (BK-481)."""
+    from intelligence.kernels.sovereign_solutions_mrsc_ioshmm_smcr_kintda_cdim_v57 import (
+        bk481_calibrate_nntd_abstention_on_real_nfl,
+    )
+
+    return bk481_calibrate_nntd_abstention_on_real_nfl()
+

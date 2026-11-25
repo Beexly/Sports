@@ -1,5 +1,5 @@
 /**
- * thousand-equation-registry.ts — In-memory registry and 288-bit context mask selector
+ * thousand-equation-registry.ts - In-memory registry and 288-bit context mask selector
  * for the Thousand-Equation Matrix (9,092+ grounded and sweep-governed equations).
  *
  * Grounded in:
@@ -59,7 +59,7 @@ let _cachedMatrix: ThousandEquationMatrix | null = null;
  */
 export function resolveMatrixPath(): string {
   // Module-relative repo path first: deterministic regardless of cwd. The old
-  // hardcoded C:/c/wt-week8-forensic worktree candidate is purged — it silently
+  // hardcoded C:/c/wt-week8-forensic worktree candidate is purged - it silently
   // shadowed the repo's own matrix with a stale foreign copy whenever the cwd
   // was not the repo root (e.g. under vitest).
   const candidates: string[] = [];
@@ -180,7 +180,7 @@ function getOrBuildMatrixBitIndex(matrix: ThousandEquationMatrix): MatrixBitInde
 
   for (const eq of matrix.equations) {
     const bit = eq.signalFamilyIdx;
-    if (bit < 0 || bit >= SIGNAL_FAMILIES) continue;
+    if (!Number.isInteger(bit) || bit < 0 || bit >= SIGNAL_FAMILIES) continue;
     rawAll[bit]!.push(eq);
     if (eq.load_bearing) {
       rawLoadBearing[bit]!.push(eq);

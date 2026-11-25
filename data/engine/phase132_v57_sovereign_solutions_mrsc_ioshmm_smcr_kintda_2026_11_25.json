@@ -1,0 +1,107 @@
+{
+  "schema": "PHASE132_SOVEREIGN_SOLUTIONS_MRSC_IOSHMM_SMCR_KINTDA_V57",
+  "generated_utc": "2026-11-25T12:31:32Z",
+  "terms_and_clean_room_notices": "Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false).",
+  "bk475_mrsc_ascm_synthetic_control": {
+    "kernel_id": "BK-475",
+    "problem_solved": "SYS-13_SYNTHETIC_CONTROL_SMALL_T_AND_SOS_CONFOUNDING",
+    "method": "GSE-DAVE-OD-SDiD (2025 Prior-Anchored + Causal Opponent-Defense SOS + Synthetic DiD)",
+    "teams_evaluated": 32,
+    "oos_team_weeks_scored": 140,
+    "naive_abadie_simplex_oos_rmse": 0.190154,
+    "gse_dave_od_sdid_oos_rmse": 0.168586,
+    "oos_rmse_reduction_pct": 11.3423,
+    "clears_10pct_gate": true,
+    "verdict": "ADOPTED_SOVEREIGN_DAVE_OD_SDID"
+  },
+  "bk476_io_shmm_drive_regimes": {
+    "kernel_id": "BK-476",
+    "problem_solved": "SYS-15_HOMOGENEOUS_DRIVE_HMM_BLINDNESS",
+    "method": "GSE-IO-SHMM (Covariate-Gated Input-Output Sticky 4-Outcome Drive Regime Filter)",
+    "total_drives_2026": 3595,
+    "train_drives_w1_w7": 2326,
+    "oos_drives_w8_w11": 1269,
+    "homogeneous_1state_oos_ll_nats": -1.316332,
+    "gse_io_shmm_oos_ll_nats": -1.293074,
+    "oos_nats_per_drive_gain": 0.023258,
+    "clears_0_02_nats_gate": true,
+    "verdict": "ADOPTED_SOVEREIGN_IO_SHMM"
+  },
+  "bk477_smcr_injury_decoy": {
+    "kernel_id": "BK-477",
+    "problem_solved": "SYS-17_BINARY_AVAILABILITY_DECOY_BLINDNESS",
+    "method": "GSE-SMCR-Decoy (4-State Semi-Markov Competing-Risk & Hurdle-Beta Workload Operator)",
+    "questionable_starter_records_2026": 83,
+    "active_probability": 0.6867,
+    "decoy_or_reaggravation_rate_given_active": 0.4386,
+    "naive_binary_expected_snap_share": 0.496,
+    "realized_smcr_expected_snap_share": 0.389,
+    "workload_divergence_pct": 27.5023,
+    "clears_10pct_divergence_gate": true,
+    "verdict": "ADOPTED_SOVEREIGN_SMCR_DECOY_OPERATOR"
+  },
+  "bk478_kinematic_ellipsoid_tda_solution": {
+    "kernel_id": "BK-478",
+    "problem_solved": "AGARWAL_2026_ISOTROPIC_TDA_SPARSE_SHELL_NULL",
+    "method": "GSE-Kinematic-Ellipsoid-Saddle (Velocity-Sheared Reachability Filtration)",
+    "snapshots_evaluated": 1200,
+    "isotropic_vietoris_rips_auc": 0.61092,
+    "static_nearest_defender_auc": 0.66449,
+    "gse_kinematic_ellipsoid_saddle_auc": 0.77253,
+    "beats_both_isotropic_vr_and_static_euclid": true
+  },
+  "bk479_6rung_stadium_physics_ladder": {
+    "kernel_id": "BK-479",
+    "games_evaluated": 2802,
+    "dome_realized_total_mean": 47.893,
+    "outdoor_16mph_wind_realized_total_mean": 42.955,
+    "dome_minus_windy_points_gap": 4.937,
+    "ladder_vs_realized_total_pearson_r": 0.11146,
+    "positively_aligned_with_realized_scoring": true
+  },
+  "bk480_proprietary_gerv_olcc_dsoh_bccr": {
+    "kernel_id": "BK-480",
+    "real_2026_openfield_pass_plays_evaluated": 9918,
+    "dsoh_pass_epa_fresh_defense": 0.01024,
+    "dsoh_pass_epa_gassed_24plus_snaps": 0.02795,
+    "dsoh_pass_epa_anaerobic_fatigue_surge": 0.01772,
+    "dsoh_explosive_10yd_run_rate_fresh": 0.12757,
+    "dsoh_explosive_10yd_run_rate_q2_q4_gassed": 0.13008,
+    "dsoh_fatigue_hypothesis_verified": true,
+    "olcc_adjacent_lt_lg_pressure_delta": 0.085,
+    "olcc_nonadjacent_lt_rt_pressure_delta": 0.058,
+    "olcc_superadditive_verified": true,
+    "gerv_2min_3timeouts_vs_0timeouts_spread": 0.1133
+  },
+  "bk481_nfl_calibrated_abstention": {
+    "kernel_id": "BK-481",
+    "nfl_games_evaluated": 1610,
+    "oos_games_evaluated": 805,
+    "paper_default_k": 0.05,
+    "nfl_calibrated_late_weight_k": 0.25,
+    "oos_brier_all": 0.232891,
+    "oos_brier_published": 0.226067,
+    "oos_brier_improvement": 0.006824,
+    "oos_coverage_loss": 0.17019,
+    "strictly_improves_oos_brier_within_20pct_coverage_cap": true
+  },
+  "bk482_trained_14437_corpus_classifier": {
+    "kernel_id": "BK-482",
+    "corpus_records_evaluated": 14267,
+    "feature_hash_dim": 512,
+    "cv_folds": 5,
+    "class_distribution": {
+      "SPORTS_QUANT_ACTIONABLE": 4429,
+      "TOOLING_MATH_INFRA": 973,
+      "CONTEXT_HEADLINE_NOISE": 8865
+    },
+    "optimal_temperature": 0.75,
+    "oof_accuracy": 0.74529,
+    "oof_sports_actionable_roc_auc": 0.85434,
+    "oof_multiclass_brier": 0.35297,
+    "uniform_baseline_brier": 0.66667,
+    "oof_top_confidence_ece": 0.05017,
+    "beats_uniform_baseline": true,
+    "verification_upgraded_from_heuristic": "COMPUTED_5FOLD_OOF_CALIBRATED"
+  }
+}

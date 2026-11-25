@@ -1,0 +1,42 @@
+{
+  "schema": "GSE_CLEAN_ROOM_TERMS_AND_SCHOLARLY_NOTICES_V57",
+  "generated_utc": "2026-11-25T11:45:00Z",
+  "canonical_notice": "Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false).",
+  "openalex_compliance": {
+    "provider": "OpenAlex",
+    "terms_url": "https://help.openalex.org/",
+    "license": "CC0 1.0 Public Domain Dedication",
+    "scholarly_metadata_compliant": true
+  },
+  "arxiv_compliance": {
+    "provider": "arXiv",
+    "terms_url": "https://info.arxiv.org/help/api/index.html",
+    "acknowledgment": "Thank you to arXiv for open-access interoperability.",
+    "rate_limit_and_attribution_enforced": true
+  },
+  "clean_room_quarantine_law": {
+    "kaggle_big_data_bowl_cc_by_nc_4_0": {
+      "license": "CC BY-NC 4.0",
+      "commercial_runtime_allowed": false,
+      "clean_room_mathematical_study_only": true,
+      "gse_proprietary_adjusted_math_allowed": true
+    },
+    "copyleft_and_unlicensed_repositories": {
+      "licenses": [
+        "GPL-2.0",
+        "GPL-3.0",
+        "AGPL-3.0",
+        "NOASSERTION",
+        "PROPRIETARY_NC"
+      ],
+      "commercial_runtime_allowed": false,
+      "clean_room_mathematical_study_only": true,
+      "zero_code_or_weight_copying": true,
+      "gse_proprietary_adjusted_math_allowed": true
+    },
+    "public_redistribution_policy": {
+      "beexly_sports_visibility": "STRICTLY_PRIVATE",
+      "raw_third_party_data_republished": false
+    }
+  }
+}

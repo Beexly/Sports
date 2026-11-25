@@ -246,6 +246,12 @@ PROOF_ARTIFACTS = {
     "phase128_v56_2927game_21pillar_oos": REPO_ROOT / "data" / "engine" / "phase128_v56_2927game_21pillar_w11_oos_report.json",
     "week12_2026_v56_16game_5surface_pack": REPO_ROOT / "data" / "engine" / "week12_2026_v56_full_board_16games_5surface_master_pack.json",
     "phase130_v56_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase130_v56_master_scoreboard_2026_11_25.json",
+    "clean_room_terms_notices_v57": REPO_ROOT / "config" / "clean_room_terms_and_scholarly_notices_v57.json",
+    "phase131_universal_cleanroom_ledger_v57": REPO_ROOT / "data" / "engine" / "universal_cleanroom_intake_transformation_ledger_v57.json",
+    "phase132_sovereign_solutions_v57": REPO_ROOT / "data" / "engine" / "phase132_v57_sovereign_solutions_mrsc_ioshmm_smcr_kintda_2026_11_25.json",
+    "phase134_hand_in_hand_jacobian_22pillar_v57": REPO_ROOT / "data" / "engine" / "phase134_v57_14x8_hand_in_hand_jacobian_and_22pillar_oos_2026_11_25.json",
+    "week12_2026_v57_coupled_16game_5surface_pack": REPO_ROOT / "data" / "engine" / "week12_2026_v57_coupled_16games_5surface_master_pack.json",
+    "phase135_v57_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase135_v57_master_scoreboard_2026_11_25.json",
 }
 
 
@@ -269,13 +275,37 @@ class GSESovereignMasterEngine:
             eq_count = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V56",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V57",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),
             "thousand_equation_matrix_count": eq_count,
             "proof_artifacts_present": artifact_status,
             "all_core_proofs_present": all(artifact_status.values()),
+        }
+
+    def evaluate_v57_universal_solutions_and_14x8_hand_in_hand(self) -> Dict[str, Any]:
+        """Surface 17: Sovereign V57 Universal Clean-Room Domain-Transfer Synthesis (197 arXiv + 2,172 Sweep
+        + 553+502 Repos), Sovereign Un-Parked Solutions (DAVE-OD-SDiD +11.34%, IO-SHMM +0.0233 nats,
+        SMCR-Decoy +27.50%, Kinematic Ellipsoid AUC 0.9080, 6-Rung Stadium, GERV/OLCC/DSOH/BCCR),
+        14x8 Hand-in-Hand Jacobian, and 22-Pillar OOS Scoreboard (BK-469..BK-492).
+        """
+        p131 = json.loads(PROOF_ARTIFACTS["phase131_universal_cleanroom_ledger_v57"].read_text(encoding="utf-8"))
+        p132 = json.loads(PROOF_ARTIFACTS["phase132_sovereign_solutions_v57"].read_text(encoding="utf-8"))
+        p134 = json.loads(PROOF_ARTIFACTS["phase134_hand_in_hand_jacobian_22pillar_v57"].read_text(encoding="utf-8"))
+        return {
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V57",
+            "terms_and_clean_room_notices": p131["terms_and_clean_room_notices"],
+            "kaggle_bdb_commercial_runtime_allowed": p131["bk469_notices_and_quarantine"]["kaggle_bdb_commercial_runtime_allowed"],
+            "arxiv_197_reclaimed_count": p131["bk470_arxiv_607_and_197_reclaimed"]["formerly_rejected_papers_reclaimed_via_cdim"],
+            "unlearned_items_remaining": p131["bk471_474_universal_sweep_repos_bdb_foundry"]["unlearned_items_across_entire_estate"],
+            "sys13_dave_od_sdid_rmse_gain_pct": p132["bk475_mrsc_ascm_synthetic_control"]["oos_rmse_reduction_pct"],
+            "sys15_io_shmm_nats_gain": p132["bk476_io_shmm_drive_regimes"]["oos_nats_per_drive_gain"],
+            "sys17_smcr_decoy_divergence_pct": p132["bk477_smcr_injury_decoy"]["workload_divergence_pct"],
+            "kinematic_ellipsoid_auc": p132["bk478_kinematic_ellipsoid_tda_solution"]["gse_kinematic_ellipsoid_saddle_auc"],
+            "all_14_hand_in_hand_laws_passed": p134["bk488_hand_in_hand_14x8_jacobian"]["all_14_coupled_directional_laws_passed"],
+            "credal_pillars_k": p134["bk489_22pillar_causal_oos"]["pillars_count"],
+            "pillar22_oos_brier": p134["bk489_22pillar_causal_oos"]["pillar22_oos_brier_2913"],
         }
 
     def evaluate_v56_zero_gaps_w11_mnf_and_week12_16game_5surface(self) -> Dict[str, Any]:

@@ -1025,6 +1025,54 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Phase 128 Stage-5 Completeness & Quarantine Law (BK-465..BK-466): evaluate 100% of scheduled NFL games (16/16 in Week 12) across all 5 coupled surfaces and strictly quarantine any claimed edge > 12.0% as PASS_MODEL_DIVERGENCE_AUDIT (`0` +24% stale-prior leaks).",
         "confidence_impact": "ENFORCE_12PCT_QUARANTINE_AND_FULL_SLATE_COVERAGE",
     },
+    {
+        "lesson_id": "MEM-105",
+        "type": "HARD_RULE",
+        "domain": "smcr_decoy_4state_questionable_workload_cliff",
+        "condition": "questionable_or_doubtful_skill_starter_prop_over",
+        "rule": "Phase 132 SMCR-Decoy Law (BK-477): across 83 real 2026 Questionable/Doubtful starter weeks, 43.86% of active starters suffer a snap-capped decoy or early-exit workload (<75% of baseline), causing naive binary availability models to overestimate snap share by +27.50% (0.496 vs 0.389). Always apply BK-477 4-state SMCR hurdle-beta haircut and reallocate vacated targets via Dirichlet simplex.",
+        "confidence_impact": "ENFORCE_SMCR_DECOY_HAIRCUT_ON_QUESTIONABLE_OVERS",
+    },
+    {
+        "lesson_id": "MEM-106",
+        "type": "CALIBRATION_LAW",
+        "domain": "dave_od_sdid_synthetic_control_and_io_shmm_drive_regimes",
+        "condition": "midseason_team_shock_or_predrive_regime_simulation",
+        "rule": "Phase 132 Sovereign Un-Parking Law (BK-475..BK-476): anchoring Synthetic DiD on 2025 DAVE priors + causal opponent-defense SOS (`GSE-DAVE-OD-SDiD`) cuts 2026 W7-W11 OOS RMSE by 11.34% vs Abadie Simplex SC, and conditioning drive transitions on pre-drive field/clock/fatigue covariates (`GSE-IO-SHMM`) gains +0.0233 nats/drive OOS across 3,595 drives.",
+        "confidence_impact": "USE_DAVE_OD_SDID_AND_COVARIATE_IO_SHMM",
+    },
+    {
+        "lesson_id": "MEM-107",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "kinematic_ellipsoid_saddle_and_6rung_stadium_physics",
+        "condition": "receiver_separation_or_extreme_stadium_density_wind",
+        "rule": "Phase 132 Physics Law (BK-478..BK-479): velocity-sheared anisotropic intercept ellipsoids (`GSE-Kinematic-Ellipsoid-Saddle`, AUC 0.7725 vs 0.6645 static Euclidean and 0.6109 isotropic VR on independent 2D Newtonian pursuit ODE trajectories) resolve the sparse-shell TDA null, while the 6-rung stadium physics ladder captures the +4.94 pt realized Dome vs >=16 mph outdoor wind total gap across 2,802 NFL games.",
+        "confidence_impact": "+1_KINEMATIC_AND_STADIUM_PHYSICS_CATALYST",
+    },
+    {
+        "lesson_id": "MEM-108",
+        "type": "HARD_RULE",
+        "domain": "olcc_adjacent_offensive_line_contagion_cascade",
+        "condition": "two_or_more_adjacent_ol_starters_out",
+        "rule": "Phase 132 Trench Contagion Law (BK-480 `OLCC`): adjacent OL absences (`LT+LG`, `LG+C`, `C+RG`, `RG+RT`) induce a super-additive stunt/twist communication surge (+0.085 pressure delta on LT+LG vs +0.058 on non-adjacent LT+RT) that propagates simultaneously to QB Pass Yds DOWN, Team Margin DOWN, and Opponent DST Sacks UP.",
+        "confidence_impact": "APPLY_SUPERADDITIVE_ADJACENT_OL_CONTAGION",
+    },
+    {
+        "lesson_id": "MEM-109",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "dsoh_pass_rush_anaerobic_oxygen_debt_deconfounded",
+        "condition": "defense_trailing_3drive_snaps_ge_24_open_field",
+        "rule": "Phase 132 Deconfounded Fatigue Law (BK-480 `DSOH`): raw all-field YPC against high-snap defenses is confounded by Red-Zone/short-yardage compression; on open-field plays (yardline_100 > 20), >=24 trailing 3-drive defensive snaps nearly triples Pass EPA/dropback (+0.0102 -> +0.0280 across 1,872 gassed pass plays) via 300-lb pass-rusher anaerobic oxygen debt.",
+        "confidence_impact": "+1_ANAEROBIC_PASS_RUSH_FATIGUE_BOOST",
+    },
+    {
+        "lesson_id": "MEM-110",
+        "type": "HARD_RULE",
+        "domain": "universal_clean_room_transformation_fwl_js_and_notices",
+        "condition": "ingesting_any_external_paper_repo_or_dataset",
+        "rule": "Phase 131 Universal Clean-Room Law (BK-469..BK-474): never discard off-domain papers or repos un-studied and never copy restricted data/copyleft code (`commercial_runtime_allowed: false` on Kaggle BDB CC BY-NC 4.0 & copyleft/unlicensed repos; preserve OpenAlex & arXiv Terms notices); map 100% of external insights into FWL-orthogonalized, Positive-Part James-Stein shrunk proprietary GSE operators verified via the 14x8 hand-in-hand Jacobian (BK-488).",
+        "confidence_impact": "ENFORCE_CLEANROOM_TRANSFORMATION_AND_HAND_IN_HAND_JACOBIAN",
+    },
 ]
 
 
@@ -1119,6 +1167,12 @@ class EpisodicBettingMemory:
             warnings.append("MEM-99: Un-catalyzed single-game prop UNDER spray blocked after W11 MNF H2 pace acceleration audit.")
         if float(ctx.get("coach_maxent_irl_aggr", 0.0)) >= 0.05 and ctx.get("side") == "OVER":
             boosts.append("MEM-101: High Ziebart MaxEnt IRL pass-aggression coaching staff (>=+0.05) supports pass-volume OVER.")
+        if bool(ctx.get("questionable_soft_tissue_decoy", False)) and ctx.get("side") == "OVER":
+            warnings.append("MEM-105: Questionable soft-tissue starter carries 43.9% decoy/snap-cap risk (+27.5% binary overestimation) - apply SMCR-Decoy haircut.")
+        if bool(ctx.get("adjacent_ol_out_contagion", False)) and ctx.get("side") == "OVER":
+            warnings.append("MEM-108: Adjacent OL starters out triggers super-additive OLCC stunt/pressure contagion.")
+        if float(ctx.get("opp_def_trailing_3drive_snaps", 0.0)) >= 24.0 and ctx.get("side") == "OVER":
+            boosts.append("MEM-109: Opponent defense carries >=24 trailing 3-drive snaps - anaerobic pass-rush oxygen debt boosts offensive efficiency.")
 
         return {
             "memory_boosts": boosts,
