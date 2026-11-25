@@ -78,14 +78,33 @@ from scripts.ops.verify_sniper_walkforward_2026 import (
 W12_CARD_OUT_PATH = REPO_ROOT / "data" / "engine" / "week12_thanksgiving_calibrated_sniper_card_2026_11_26.json"
 W12_PACK_OUT_PATH = REPO_ROOT / "data" / "engine" / "week12_thanksgiving_pack_2026_11_26.json"
 W12_MERKLE_OUT_PATH = REPO_ROOT / "data" / "engine" / "week12_thanksgiving_merkle_commitment.json"
-DEFAULT_DOWNLOADS_CSV_PATH = Path(r"C:\Users\Garrett\Downloads\WEEK12_THANKSGIVING_5GAME_SNIPER_2026_11_26.csv")
+DEFAULT_DOWNLOADS_CSV_PATH: Optional[Path] = None
 
 ESPN_TO_NFLVERSE = {"LAR": "LA", "WSH": "WAS"}
 INDOOR_DOME_TEAMS = {"LA", "DET", "DAL", "ARI", "ATL", "HOU", "IND", "LV", "MIN", "NO"}
 
 OUTDOOR_COORDS: Dict[str, Tuple[float, float]] = {
+    "BAL": (39.2780, -76.6227),
     "BUF": (42.7738, -78.7870),
+    "CAR": (35.2258, -80.8528),
+    "CHI": (41.8623, -87.6167),
+    "CIN": (39.0955, -84.5161),
+    "CLE": (41.5061, -81.6995),
+    "DEN": (39.7439, -105.0201),
+    "GB": (44.5013, -88.0622),
+    "JAX": (30.3240, -81.6373),
+    "KC": (39.0489, -94.4839),
+    "MIA": (25.9580, -80.2389),
+    "NE": (42.0909, -71.2643),
+    "NYG": (40.8128, -74.0742),
+    "NYJ": (40.8128, -74.0742),
+    "PHI": (39.9008, -75.1675),
     "PIT": (40.4468, -80.0158),
+    "SEA": (47.5952, -122.3316),
+    "SF": (37.4032, -121.9698),
+    "TB": (27.9759, -82.5033),
+    "TEN": (36.1665, -86.7713),
+    "WAS": (38.9076, -76.8645),
 }
 
 FALLBACK_W12_GAMES: List[Dict[str, Any]] = [
@@ -318,7 +337,8 @@ def _run_jev_thanksgiving_synthesis(game_state: Dict[str, Any], fetch_live: bool
     }
     if not fetch_live:
         return fallback
-    jev_root = Path(r"C:\Users\Garrett\hermes-jev-skills")
+    jev_env = os.environ.get("GSE_JEV_SKILLS_ROOT", "").strip()
+    jev_root = Path(jev_env) if jev_env else (REPO_ROOT.parent / "hermes-jev-skills")
     if jev_root.is_dir() and str(jev_root) not in sys.path:
         sys.path.insert(0, str(jev_root))
     try:
@@ -849,17 +869,20 @@ def build_week12_thanksgiving_sniper_card(
             np.clip(0.08 * ((float(hc_probs.get("home", 0.25)) - float(hc_probs.get("away", 0.25))) + upset_home_nudge), -0.08, 0.08)
         )
 
-        p_home = float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_p)) + jev_logit_nudge), 0.12, 0.88))
+        unshrunk_home = float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_p)) + jev_logit_nudge), 0.12, 0.88))
+        # Empirical-Bayes shrinkage around Layer-1 spread consensus (AGENTS.md Doctrine 4 & +/-0.12 movement cap)
+        eb_spread_shrink = 0.36
+        p_home = float(np.clip(0.50 + eb_spread_shrink * (unshrunk_home - 0.50), 0.39, 0.61))
         p_away = 1.0 - p_home
-        feat_lo = min(p_home, float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_lo)) + jev_logit_nudge), 0.08, p_home)))
-        feat_hi = max(p_home, float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_hi)) + jev_logit_nudge), p_home, 0.92)))
+        feat_lo_raw = min(unshrunk_home, float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_lo)) + jev_logit_nudge), 0.08, unshrunk_home)))
+        feat_hi_raw = max(unshrunk_home, float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_hi)) + jev_logit_nudge), unshrunk_home, 0.92)))
         beta_se = float(em["beta_se"])
-        half_w_lo = math.hypot(p_home - feat_lo, 1.28 * beta_se)
-        half_w_hi = math.hypot(feat_hi - p_home, 1.28 * beta_se)
-        p_home_lo90 = float(np.clip(p_home - half_w_lo, 0.08, p_home))
-        p_home_hi90 = float(np.clip(p_home + half_w_hi, p_home, 0.92))
-        p_away_lo90 = float(np.clip(1.0 - p_home_hi90, 0.08, p_away))
-        p_away_hi90 = float(np.clip(1.0 - p_home_lo90, p_away, 0.92))
+        half_w_lo = eb_spread_shrink * math.hypot(unshrunk_home - feat_lo_raw, 1.28 * beta_se)
+        half_w_hi = eb_spread_shrink * math.hypot(feat_hi_raw - unshrunk_home, 1.28 * beta_se)
+        p_home_lo90 = float(np.clip(p_home - half_w_lo, 0.35, p_home))
+        p_home_hi90 = float(np.clip(p_home + half_w_hi, p_home, 0.65))
+        p_away_lo90 = float(np.clip(1.0 - p_home_hi90, 0.35, p_away))
+        p_away_hi90 = float(np.clip(1.0 - p_home_lo90, p_away, 0.65))
 
         home_line_label = f"{-spread:+g}"
         away_line_label = f"{spread:+g}"

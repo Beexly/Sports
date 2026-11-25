@@ -1,4 +1,45 @@
 {
-  "total": 0,
-  "entries": []
+  "schema": "PREDICTION_ENGINE_SIGNAL_GAP_SNAPSHOT_V56",
+  "total": 6,
+  "wiredLive": 0,
+  "wiredFlagged": 4,
+  "implementedNotWired": 2,
+  "catalogOnly": 0,
+  "clearDataPath": 6,
+  "entries": [
+    {
+      "key": "opp_adj_epa_team",
+      "status": "IMPLEMENTED_NOT_WIRED",
+      "module": "packages/prediction-engine/src/signals/opponent-adjusted-epa.ts"
+    },
+    {
+      "key": "expected_turnover_diff",
+      "status": "WIRED_FLAGGED",
+      "module": "packages/prediction-engine/src/signals/expected-turnover-diff.ts",
+      "flag": "EXPECTED_TURNOVER_DIFF_ENABLED"
+    },
+    {
+      "key": "pressure_matchup",
+      "status": "WIRED_FLAGGED",
+      "module": "packages/prediction-engine/src/signals/pressure-matchup.ts",
+      "flag": "PRESSURE_MATCHUP_ENABLED"
+    },
+    {
+      "key": "qb_epa_cpoe",
+      "status": "WIRED_FLAGGED",
+      "module": "packages/prediction-engine/src/signals/qb-epa-cpoe.ts",
+      "flag": "QB_EPA_CPOE_ENABLED"
+    },
+    {
+      "key": "market_clv_features",
+      "status": "WIRED_FLAGGED",
+      "module": "packages/prediction-engine/src/market-clv-features.ts",
+      "flag": "MARKET_CLV_FEATURES_ENABLED"
+    },
+    {
+      "key": "strength.opp_adj_epa (frontier catalog)",
+      "status": "IMPLEMENTED_NOT_WIRED",
+      "module": "packages/prediction-engine/src/frontier-signal-catalog.ts"
+    }
+  ]
 }

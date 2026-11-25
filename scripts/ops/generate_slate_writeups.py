@@ -2,14 +2,14 @@
 """
 GSE 2026 Week 8 Real 10,000-Run Monte Carlo Simulation & Coach Writeup Engine
 =============================================================================
-1. Reads the measured 2026 Weeks 1–7 32-team & player synthesis from:
+1. Reads the measured 2026 Weeks 1-7 32-team & player synthesis from:
    data/engine/nfl_2026_w1_w7_trends_and_usage.json
 2. Reads the live 166-snap JEV Decision Spine (`nfl_2026_w8_jev_full_game_spine.json`),
    the 10,000-world JEV player prop projections (`nfl_2026_w8_jev_10k_player_props.json`),
    and the 5-Stage GSE Engine verdicts (`nfl_2026_w8_five_stage_engine_verdicts.json`).
 3. Consumes the 5-Stage Engine verdicts as the sole source of truth for post-reasoning
    probabilities, selectivity gating (top 5 games / 6 total PLAYs across the 14-game slate),
-   and Fréchet-Hoeffding 3-leg SGP copula pricing (`[0.14, 0.28]`).
+   and Frechet-Hoeffding 3-leg SGP copula pricing (`[0.14, 0.28]`).
 4. Emits:
    - data/writeups/latest_slate_writeups.json
    - data/packages/live-slate-writeups.json
@@ -29,7 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
-REPO = Path(r"C:\Users\Garrett\Sports")
+REPO = Path(__file__).resolve().parents[2]
 if str(REPO / "scripts" / "ops") not in sys.path:
     sys.path.insert(0, str(REPO / "scripts" / "ops"))
 
@@ -54,7 +54,7 @@ OUT_PACKAGES = REPO / "data" / "packages" / "live-slate-writeups.json"
 OUT_PACKET_MD = REPO / "docs" / "predictions" / "research" / "2026-10-29" / "GAME-DAY-CONTENT-PACKET-2026-10-29.md"
 
 WEEK8_GAMES = [
-    {"espnEventId": "401873023", "awayAbbr": "CAR", "homeAbbr": "GB", "awayTeam": "Carolina Panthers", "homeTeam": "Green Bay Packers", "kickoff": "2026-11-01T18:00Z", "windowSlot": "TNF", "postedDetails": "GB -3.5", "postedHomeSpread": -3.5, "postedTotal": 46.5, "scoreboardStatus": "Sunday 1:00 PM ET · Week 9 Spotlight"},
+    {"espnEventId": "401873023", "awayAbbr": "CAR", "homeAbbr": "GB", "awayTeam": "Carolina Panthers", "homeTeam": "Green Bay Packers", "kickoff": "2026-11-01T18:00Z", "windowSlot": "TNF", "postedDetails": "GB -3.5", "postedHomeSpread": -3.5, "postedTotal": 46.5, "scoreboardStatus": "Sunday 1:00 PM ET - Week 9 Spotlight"},
     {"espnEventId": "401873026", "awayAbbr": "BAL", "homeAbbr": "BUF", "awayTeam": "Baltimore Ravens", "homeTeam": "Buffalo Bills", "kickoff": "2026-11-01T18:00Z", "windowSlot": "SUN_EARLY", "postedDetails": "BUF -3", "postedHomeSpread": -3.0, "postedTotal": 54.5, "scoreboardStatus": "Sunday 1:00 PM ET"},
     {"espnEventId": "401873031", "awayAbbr": "TEN", "homeAbbr": "CIN", "awayTeam": "Tennessee Titans", "homeTeam": "Cincinnati Bengals", "kickoff": "2026-11-01T18:00Z", "windowSlot": "SUN_EARLY", "postedDetails": "CIN -11.5", "postedHomeSpread": -11.5, "postedTotal": 46.5, "scoreboardStatus": "Sunday 1:00 PM ET"},
     {"espnEventId": "401873024", "awayAbbr": "ARI", "homeAbbr": "DAL", "awayTeam": "Arizona Cardinals", "homeTeam": "Dallas Cowboys", "kickoff": "2026-11-01T18:00Z", "windowSlot": "SUN_EARLY", "postedDetails": "DAL -7", "postedHomeSpread": -7.0, "postedTotal": 54.5, "scoreboardStatus": "Sunday 1:00 PM ET"},
@@ -79,7 +79,7 @@ LIVE_DK_GAME_PROPS = {
         ("Derrick Henry", "Rushing Yards", "rush_yds", 79.5, "OVER", 54, "PASS", "Vegas has Derrick Henry priced right near 79.5 rushing yards in a high-total game script. Sit this prop out."),
     ],
     "401873031": [  # TEN @ CIN (CIN -11.5, O/U 46.5)
-        ("Tony Pollard", "Rushing Yards", "rush_yds", 64.5, "UNDER", 54, "PASS", "Tony Pollard's three touchdowns last week came with Tyjae Spears taking two-minute snaps, and Tennessee is an 11.5-point road underdog. Fade the box-score mirage — PASS."),
+        ("Tony Pollard", "Rushing Yards", "rush_yds", 64.5, "UNDER", 54, "PASS", "Tony Pollard's three touchdowns last week came with Tyjae Spears taking two-minute snaps, and Tennessee is an 11.5-point road underdog. Fade the box-score mirage - PASS."),
         ("Ja'Marr Chase", "Receiving Yards", "rec_yds", 80.5, "OVER", 54, "PASS", "Vegas has Ja'Marr Chase priced efficiently at 80.5 receiving yards with blowout fourth-quarter script risk. Sit this prop out."),
         ("Tee Higgins", "Receiving Yards", "rec_yds", 67.5, "OVER", 53, "PASS", "Vegas has Tee Higgins priced accurately near 67.5 receiving yards. Sit this prop out."),
     ],
@@ -115,7 +115,7 @@ LIVE_DK_GAME_PROPS = {
         ("Jonathan Taylor", "Rushing Yards", "rush_yds", 60.5, "UNDER", 53, "PASS", "Vegas has Jonathan Taylor priced efficiently at 60.5 rushing yards as a 10-point underdog. Sit this prop out."),
     ],
     "401873032": [  # LAC @ LAR (LAR -6.5, O/U 45.5)
-        ("Puka Nacua", "Receiving Yards", "rec_yds", 92.5, "OVER", 54, "PASS", "DraftKings has already steamed Puka Nacua up to 92.5 receiving yards (opened 90.5). At 92.5, the edge is gone — PASS."),
+        ("Puka Nacua", "Receiving Yards", "rec_yds", 92.5, "OVER", 54, "PASS", "DraftKings has already steamed Puka Nacua up to 92.5 receiving yards (opened 90.5). At 92.5, the edge is gone - PASS."),
         ("Kyren Williams", "Rushing Yards", "rush_yds", 58.5, "OVER", 54, "PASS", "Vegas has Kyren Williams priced accurately at 58.5 rushing yards. Sit this prop out."),
         ("Ladd McConkey", "Receiving Yards", "rec_yds", 45.5, "OVER", 53, "PASS", "Vegas has Ladd McConkey priced right near 45.5 receiving yards. Sit this prop out."),
     ],
@@ -142,45 +142,45 @@ LIVE_DK_GAME_PROPS = {
 }
 
 GROK_GOLD_CAR_GB_COPY = (
-    "Green Bay’s offensive line is healthier and Jordan Love has been more accurate under pressure than Bryce Young the last three weeks. "
+    "Green Bay's offensive line is healthier and Jordan Love has been more accurate under pressure than Bryce Young the last three weeks. "
     "Carolina is missing two starting offensive linemen and their best edge rusher. "
     "The Packers should control the line of scrimmage and keep the Panthers off the field. "
     "Take Green Bay and the under."
 )
 
-# Free preview copy: TEASES the matchup, trench storylines, and what is at stake — NEVER reveals any pick, side, over/under, or confidence score.
+# Free preview copy: TEASES the matchup, trench storylines, and what is at stake - NEVER reveals any pick, side, over/under, or confidence score.
 GAME_FREE_STORYLINE_TEASERS = {
     "401873023": (
         "Sunday Week 9 at Lambeau Field pits Jordan Love and a healthier Green Bay offensive line against a Carolina team missing two starting offensive linemen and its top edge rusher. "
-        "Whether Bryce Young can handle third-down pressure on the road is the key question in this NFC matchup — our official spread call, over/under call, and player prop card are locked inside the pack."
+        "Whether Bryce Young can handle third-down pressure on the road is the key question in this NFC matchup - our official spread call, over/under call, and player prop card are locked inside the pack."
     ),
     "401873026": (
         "Josh Allen and Lamar Jackson headline the Sunday afternoon slate against a Baltimore secondary missing cornerback T.J. Tampa and safety Jaylinn Hawkins. "
-        "Both offenses can strike quickly from anywhere on the field — unlock the pack to see our official side call, total call, and player props for Ravens at Bills."
+        "Both offenses can strike quickly from anywhere on the field - unlock the pack to see our official side call, total call, and player props for Ravens at Bills."
     ),
     "401873031": (
         "Cincinnati's downfield passing game tests a physical Tennessee front that wants to slow the game down and lean on the run. "
-        "With a double-digit spread on the board at Paycor Stadium, fourth-quarter game script matters everything here — our official side and total calls are locked inside."
+        "With a double-digit spread on the board at Paycor Stadium, fourth-quarter game script matters everything here - our official side and total calls are locked inside."
     ),
     "401873024": (
         "Dallas plays fast indoors on the AT&T Stadium turf, while Arizona brings a physical rushing attack designed to shorten the game and keep the chains moving. "
-        "How the Cardinals offensive line holds up against the Cowboys pass rush will dictate the afternoon — unlock the pack for our official game calls."
+        "How the Cardinals offensive line holds up against the Cowboys pass rush will dictate the afternoon - unlock the pack for our official game calls."
     ),
     "401873030": (
         "Detroit has missed only twelve tackles all season and brings one of the league's cleanest offensive lines into an NFC North clash at Ford Field against Minnesota. "
-        "Divisional familiarity and red-zone execution will decide this three-point matchup — our official spread, total, and prop calls are locked inside the pack."
+        "Divisional familiarity and red-zone execution will decide this three-point matchup - our official spread, total, and prop calls are locked inside the pack."
     ),
     "401873029": (
         "Las Vegas travels east to face the Jets in the Meadowlands wind, where both offensive lines have been tested in obvious passing situations. "
-        "Field position and third-down protection will swing this tight AFC matchup — unlock the pack for our official game breakdown and picks."
+        "Field position and third-down protection will swing this tight AFC matchup - unlock the pack for our official game breakdown and picks."
     ),
     "401873027": (
         "AFC North football takes center stage at Acrisure Stadium as Pittsburgh's defensive front squares off against a bruised Cleveland offensive line. "
-        "Physical trench play and open-field tackling always define Browns-Steelers — our official spread call, total call, and player prop bets are locked inside."
+        "Physical trench play and open-field tackling always define Browns-Steelers - our official spread call, total call, and player prop bets are locked inside."
     ),
     "401873025": (
         "First place in the NFC South is on the line in Tampa as the Buccaneers' interior front battles an Atlanta offense that leans heavily on its running backs in the passing game. "
-        "With the spread sitting inside a field goal, late-game execution is everything — unlock the pack to reveal our official calls."
+        "With the spread sitting inside a field goal, late-game execution is everything - unlock the pack to reveal our official calls."
     ),
     "401873028": (
         "Jacksonville's edge rushers look to pin their ears back at home against an Indianapolis offense trying to stay balanced on early downs in an AFC South showdown. "
@@ -188,23 +188,23 @@ GAME_FREE_STORYLINE_TEASERS = {
     ),
     "401873032": (
         "Matthew Stafford and the Rams share SoFi Stadium with a Chargers team that plays deliberate, ball-control football and rarely beats itself. "
-        "Red-zone finishing and third-down conversions will separate these two Los Angeles rosters — unlock the pack for our official game calls."
+        "Red-zone finishing and third-down conversions will separate these two Los Angeles rosters - unlock the pack for our official game calls."
     ),
     "401873033": (
         "Kansas City heads into the thin air at Mile High to face a Denver defense that has been tough against the pass all season in AFC West play. "
-        "Divisional games in Denver almost always come down to the final two possessions — our official spread, total, and player prop calls are locked inside."
+        "Divisional games in Denver almost always come down to the final two possessions - our official spread, total, and player prop calls are locked inside."
     ),
     "401873034": (
         "New England takes its young offense on the road into South Florida against a Miami defense looking to bounce back in an AFC East matchup. "
-        "How both teams handle the heat and early-down run fits sets the tone — unlock the pack for our official calls on Patriots at Dolphins."
+        "How both teams handle the heat and early-down run fits sets the tone - unlock the pack for our official calls on Patriots at Dolphins."
     ),
     "401873035": (
         "Sunday Night Football features an NFC East rivalry as Washington's quick-rhythm passing attack meets Philadelphia's physical offensive line under the lights. "
-        "Open-field tackling and third-and-short execution will decide this prime-time battle — our official side, total, and prop picks are locked inside."
+        "Open-field tackling and third-and-short execution will decide this prime-time battle - our official side, total, and prop picks are locked inside."
     ),
     "401873036": (
         "Monday Night Football wraps up the slate in the Pacific Northwest as Chicago's takeaway-minded defense visits Seattle at Lumen Field. "
-        "Crowd noise, pass protection, and red-zone defense headline the finale — unlock the pack to see our official Monday night spread, total, and prop calls."
+        "Crowd noise, pass protection, and red-zone defense headline the finale - unlock the pack to see our official Monday night spread, total, and prop calls."
     ),
 }
 
@@ -611,7 +611,7 @@ def simulate_game_10000(
         leg3_conf = int(props[0]["confidence"].split("/")[0])
         p_leg3 = leg3_conf / 100.0
 
-    # Vector 5: Fréchet-Hoeffding 3-Leg SGP Copula from 5-Stage Verdict
+    # Vector 5: Frechet-Hoeffding 3-Leg SGP Copula from 5-Stage Verdict
     cal_sgp = verdict.get("calibrated_sgp") or {}
     upper_bound = min(side_prob, tot_prob, p_leg3)
     raw_joint = float(cal_sgp.get("joint_prob", min(upper_bound * 0.92, side_prob * tot_prob * p_leg3 * 1.12)))
@@ -627,7 +627,7 @@ def simulate_game_10000(
     sgp_note = (
         f"When {side_sel} and {tot_sel} cash together, {leg3_player_name} {leg3_side} {home_wr1_line} receiving yards fits the exact same game script."
         if sgp_ok
-        else "PASS — Stick to straight bets in this matchup; parlay payout does not beat the true risk."
+        else "PASS - Stick to straight bets in this matchup; parlay payout does not beat the true risk."
     )
 
     matchup_str = f"{g['awayTeam']} @ {g['homeTeam']}"
@@ -675,7 +675,7 @@ def simulate_game_10000(
                 f"Ball security, open-field tackling, and red-zone play-calling between {g['awayTeam']} and {g['homeTeam']} headline the film study for this game."
             ),
             "notes": (
-                f"Posted Line: {g['postedDetails']} · O/U {posted_total} · {g['scoreboardStatus']} — Official spread call, total call, and player prop picks are locked inside the pack."
+                f"Posted Line: {g['postedDetails']} - O/U {posted_total} - {g['scoreboardStatus']} - Official spread call, total call, and player prop picks are locked inside the pack."
             ),
         },
         "sideTotalCall": {
@@ -814,7 +814,7 @@ def write_ts_files(writeups: list[dict]):
 
     board_ts = REPO / "apps" / "web" / "lib" / "writeups" / "week8-2026-board.ts"
     board_code = f"""/**
- * 2026 NFL Week 8 board — Bound to 18,738 2026 W1–W7 plays + 5-Stage GSE Engine Verdicts.
+ * 2026 NFL Week 8 board - Bound to 18,738 2026 W1-W7 plays + 5-Stage GSE Engine Verdicts.
  */
 
 export type Week8WindowSlot = 'TNF' | 'SUN_EARLY' | 'SUN_LATE' | 'SNF' | 'MNF';
@@ -847,21 +847,21 @@ export const LIVE_WEEK8_2026_BOARD: readonly Week8BoardCard[] = {json.dumps(boar
 
     engine_ts = REPO / "apps" / "web" / "lib" / "writeups" / "coach-writeup-engine.ts"
     header_code = """/**
- * Coach Writeup Engine — High-Fidelity Tactical Game & Slate Breakdowns
+ * Coach Writeup Engine - High-Fidelity Tactical Game & Slate Breakdowns
  *
  * Provides structured tactical intelligence for Week 8/9 NFL slates:
  * - Pace of play & situational tempo metrics
  * - Scheme matchup breakdowns (coverage shells, blitz vs pressure-to-sack)
  * - Calibrated Side & Total calls (formatted strictly as XX/100 confidence, NEVER %)
  * - Plain-English football notes for player props
- * - Correlated Same Game Parlay (SGP) tickets with Fréchet-Hoeffding copula bounds
+ * - Correlated Same Game Parlay (SGP) tickets with Frechet-Hoeffding copula bounds
  * - DFS Captain, Cash core, and GPP primary stack + bring-back blueprints
  * - Quad-Engine scientific citations (arxiv, openalex, kaggle, huggingface)
  *
  * DOCTRINE & GUARDRAILS:
  * - NEVER render confidence as a % (always format as XX/100).
  * - NEVER leak any pick, side, total, prop direction, or confidence number in free teasers.
- * - Preserve honest PASS decisions ("Market efficient — no forced bet") and only throw when PLAY claims expectedClv < 0.
+ * - Preserve honest PASS decisions ("Market efficient - no forced bet") and only throw when PLAY claims expectedClv < 0.
  */
 
 import { LIVE_WEEK8_2026_BOARD } from "./week8-2026-board";
@@ -977,7 +977,7 @@ export function sanitizePlainFootballText(input: string): string {
   return input
     .replace(/%/g, " out of 100")
     .replace(/\\b10,000[-\\s]*(sim|simulation|world|worlds|monte carlo)\\b/gi, "film and trench study")
-    .replace(/\\b(simulations?|monte carlo|jev|sinkhorn|cholesky|copula|fr[eé]chet[-\\s]*hoeffding|n_eff|epa\\s*\\/\\s*play|epa|proe|clv)\\b/gi, "matchup")
+    .replace(/\\b(simulations?|monte carlo|jev|sinkhorn|cholesky|copula|fr[e\\u00e9-]chet[-\\s]*hoeffding|n_eff|epa\\s*\\/\\s*play|epa|proe|clv)\\b/gi, "matchup")
     .replace(/\\bdropbacks\\b/gi, "pass plays")
     .replace(/\\s{2,}/g, " ")
     .trim();
@@ -989,11 +989,11 @@ export function sanitizePlainFootballText(input: string): string {
  */
 export function formatWindowSlotLabel(windowSlot: string, matchup?: string): string {
   if (matchup && /Carolina|Green Bay/i.test(matchup)) {
-    return "Tonight · Thursday Night Football (8:15 PM ET)";
+    return "Tonight - Thursday Night Football (8:15 PM ET)";
   }
   switch (windowSlot) {
     case "TNF":
-      return "Tonight · Thursday Night Football (8:15 PM ET)";
+      return "Tonight - Thursday Night Football (8:15 PM ET)";
     case "SUN_EARLY":
       return "Sunday Early Slate (1:00 PM ET)";
     case "SUN_LATE":
@@ -1038,7 +1038,7 @@ export function formatConfidenceScore(value: string | number): string {
 
 /**
  * Builds and validates a CoachGameWriteup.
- * Preserves honest PASS decisions ("Market efficient — no forced bet") without throwing.
+ * Preserves honest PASS decisions ("Market efficient - no forced bet") without throwing.
  * Only throws when a caller claims decision === 'PLAY' while expectedClv < 0 or omits required fields.
  */
 export function buildCoachGameWriteup(input: Partial<CoachGameWriteup> & {
@@ -1130,7 +1130,7 @@ export function buildCoachGameWriteup(input: Partial<CoachGameWriteup> & {
       totalConfidence: formatConfidenceScore(input.sideTotalCall.totalConfidence),
       totalExpectedClv: input.sideTotalCall.totalExpectedClv,
       totalDecision: totalDec,
-      rationale: input.sideTotalCall.rationale || "Market efficient — no forced bet",
+      rationale: input.sideTotalCall.rationale || "Market efficient - no forced bet",
     },
     topProps: input.topProps.map((p) => ({
       ...p,
@@ -1197,10 +1197,10 @@ export function getRedactedTeasersForWindowSlot(windowSlot: string) {{
 def write_game_day_packet(writeups: list[dict]):
     tnf = writeups[0]
     lines = [
-        "# 2026 NFL WEEK 8/9 — COMPLETE 5-STAGE ENGINE & JEV SNAP-BY-SNAP SLATE PACKET",
+        "# 2026 NFL WEEK 8/9 - COMPLETE 5-STAGE ENGINE & JEV SNAP-BY-SNAP SLATE PACKET",
         "",
         f"- **Generated:** `{dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}`",
-        "- **Data Provenance:** `18,738` 2026 Weeks 1–7 plays (`play_by_play_2026.parquet`) + `18,019` charted play tendencies + `166` live JEV snaps (`typesafe/jev-1.14`) + `5-Stage GSE Engine Verdicts` (`nfl_2026_w8_five_stage_engine_verdicts.json`).",
+        "- **Data Provenance:** `18,738` 2026 Weeks 1-7 plays (`play_by_play_2026.parquet`) + `18,019` charted play tendencies + `166` live JEV snaps (`typesafe/jev-1.14`) + `5-Stage GSE Engine Verdicts` (`nfl_2026_w8_five_stage_engine_verdicts.json`).",
         "",
         "## 1. Sunday Week 9 Spotlight: Carolina Panthers @ Green Bay Packers (`GB -3.5, O/U 46.5`)",
         f"- **Fair Line:** `GB {tnf['_simMeta']['fairHomeSpread']:+.1f}` | **Fair Total:** `{tnf['_simMeta']['fairTotal']:.1f}`",

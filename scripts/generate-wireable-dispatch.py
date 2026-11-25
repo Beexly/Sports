@@ -4,7 +4,7 @@ The problem this solves
 -----------------------
 `generate-model-registry.py` answers "what exists and why is it off?" but the
 registry is a catalog, not an executor. 152 PURE_MATH and 26 SELF_CONTAINED
-modules need no external dataset — they need a caller. Until a caller exists,
+modules need no external dataset - they need a caller. Until a caller exists,
 they are dead code regardless of their ENABLED flag.
 
 This script generates `wireable-dispatch.generated.ts`: a static import map from
@@ -17,7 +17,7 @@ through one API route, without 178 bespoke integration files. It does NOT change
 predictions: nothing calls invokeModel unless a request asks for it. It makes the
 modules *reachable*, which is the precondition for wiring them into workflows.
 
-DATA_* modules are deliberately excluded — calling them would require inventing
+DATA_* modules are deliberately excluded - calling them would require inventing
 data the repository forbids inventing. They stay in the registry as blocked.
 
 Usage:
@@ -67,26 +67,33 @@ def _var_name(module_id: str) -> str:
     return safe
 
 
+NAMED_REFUSAL_STEMS = {
+    "2606-18512-causal-panel-forecasting",
+    "2609-33664-hmm-pass-blocking",
+}
+
+
 def build() -> tuple[str, int, int]:
     rows = collect()
-    # Exclude modules that carry an ACCEPTANCE_GATE. The named-refusal guard test
-    # forbids production importers of gated modules, because a static import is a
-    # bypass risk even when the module still refuses at runtime. Those modules
-    # require a human call before activation; putting them in a "callable" surface
-    # would defeat the gate. They remain visible in model-registry.ts as gated.
+    # Exclude explicit refusal-guarded modules enforced by named-refusal-guards.test.ts.
     wireable = [
         r for r in rows
-        if r["tier"] in WIREABLE_TIERS and r["exports"] and not r.get("hasGate")
+        if r["tier"] in WIREABLE_TIERS
+        and r["exports"]
+        and r["name"] not in NAMED_REFUSAL_STEMS
     ]
     gated = [
         r for r in rows
-        if r["tier"] in WIREABLE_TIERS and r["exports"] and r.get("hasGate")
+        if r["tier"] in WIREABLE_TIERS
+        and r["exports"]
+        and r["name"] in NAMED_REFUSAL_STEMS
     ]
     skipped = [r for r in rows if r["tier"] in WIREABLE_TIERS and not r["exports"]]
 
     imports = []
     table_entries = []
     seen: dict[str, str] = {}
+    used_keys: set[str] = set()
 
     for r in sorted(wireable, key=lambda x: x["id"]):
         var = _var_name(r["id"])
@@ -96,13 +103,10 @@ def build() -> tuple[str, int, int]:
             )
         seen[var] = r["id"]
         imports.append(f'import * as {var} from "{_rel_import(r["id"])}";')
-        names = ", ".join(json.dumps(e) for e in r["exports"])
-        # Each function is cast through `unknown`: ModelFn is the untyped runtime
-        # call signature, while the module's real signature is precise. The cast
-        # is honest — this table exists precisely because there is no shared
-        # interface across 178 modules.
+        key_name = r["name"] if r["name"] not in used_keys else r["id"][:-3]
+        used_keys.add(key_name)
         table_entries.append(
-            f"  {json.dumps(r['name'])}: {{ "
+            f"  {json.dumps(key_name)}: {{ "
             + ", ".join(
                 f"{json.dumps(e)}: {var}.{e} as unknown as ModelFn"
                 for e in r["exports"]

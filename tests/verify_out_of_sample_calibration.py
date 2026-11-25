@@ -448,6 +448,87 @@ def run_real_nflverse_walk_forward_backtests() -> dict[str, dict[str, Any]]:
         eval_weeks=tuple(range(4, 11))
     )
 
+    # Stream 16C (Sovereign V56): Causal 2016-2026 W11 Dynamic-BT + Margin EWMA evaluated OOS on 2026 Weeks 4..11
+    hist_games_src = next(
+        (
+            p
+            for p in (
+                ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "games.parquet",
+                ROOT / "data" / "nflverse" / "cache_v6_full_deep" / "nflverse_releases" / "games.parquet",
+            )
+            if p.exists()
+        ),
+        None,
+    )
+    if hist_games_src is not None:
+        gdf = pd.read_parquet(
+            hist_games_src,
+            columns=["game_id", "season", "week", "gameday", "away_team", "home_team", "away_score", "home_score", "roof"],
+        )
+        settled_g = gdf[
+            (gdf["season"] >= 2016)
+            & gdf["home_score"].notna()
+            & gdf["away_score"].notna()
+            & (gdf["home_score"] != gdf["away_score"])
+        ].sort_values(["season", "week", "gameday", "game_id"])
+        tm_norm = {"LAR": "LA", "WSH": "WAS", "OAK": "LV", "SD": "LAC", "STL": "LA"}
+        rf: dict[str, float] = {}
+        rs: dict[str, float] = {}
+        mew: dict[str, float] = {}
+        prev_szn: int | None = None
+        hist_wins = 0
+        hist_n = 0
+        y_w11_oos: list[int] = []
+        p_base_oos: list[float] = []
+        p_v56_oos: list[float] = []
+        max_eval_wk = 0
+        for row in settled_g.to_dict("records"):
+            szn_i = int(row["season"])
+            wk_i = int(row["week"])
+            ht = tm_norm.get(str(row["home_team"]), str(row["home_team"]))
+            at = tm_norm.get(str(row["away_team"]), str(row["away_team"]))
+            hs = float(row["home_score"])
+            as_ = float(row["away_score"])
+            y_win = 1 if hs > as_ else 0
+            if prev_szn is not None and szn_i != prev_szn:
+                for k in list(rf.keys()):
+                    rf[k] *= 0.64
+                    rs[k] = rs.get(k, 0.0) * 0.72
+                    mew[k] = mew.get(k, 0.0) * 0.55
+            prev_szn = szn_i
+            is_dome = str(row.get("roof") or "").lower() in ("dome", "closed")
+            hfa = 0.16 if is_dome else 0.13
+            z = (
+                1.35 * (0.52 * (rf.get(ht, 0.0) - rf.get(at, 0.0)) + 0.48 * (rs.get(ht, 0.0) - rs.get(at, 0.0)))
+                + 0.045 * (mew.get(ht, 0.0) - mew.get(at, 0.0))
+                + hfa
+            )
+            p_v56 = 1.0 / (1.0 + math.exp(-z))
+            if szn_i == 2026 and wk_i >= 4:
+                y_w11_oos.append(y_win)
+                p_base_oos.append(max(0.05, min(0.95, hist_wins / max(1, hist_n))))
+                p_v56_oos.append(max(0.05, min(0.95, p_v56)))
+                max_eval_wk = max(max_eval_wk, wk_i)
+            hist_wins += y_win
+            hist_n += 1
+            margin = max(-28.0, min(28.0, hs - as_))
+            soft_y = 1.0 / (1.0 + math.exp(-margin / 7.0))
+            pf = 1.0 / (1.0 + math.exp(-(rf.get(ht, 0.0) - rf.get(at, 0.0) + hfa)))
+            ps = 1.0 / (1.0 + math.exp(-(rs.get(ht, 0.0) - rs.get(at, 0.0) + hfa)))
+            rf[ht] = rf.get(ht, 0.0) + 0.18 * (soft_y - pf)
+            rf[at] = rf.get(at, 0.0) - 0.18 * (soft_y - pf)
+            rs[ht] = rs.get(ht, 0.0) + 0.09 * (soft_y - ps)
+            rs[at] = rs.get(at, 0.0) - 0.09 * (soft_y - ps)
+            mew[ht] = 0.82 * mew.get(ht, 0.0) + 0.18 * margin
+            mew[at] = 0.82 * mew.get(at, 0.0) - 0.18 * margin
+        s16c_eval = run_historical_backtest_eval(y_w11_oos, p_base_oos, p_v56_oos)
+        s16c_eval["max_settled_week_evaluated"] = max_eval_wk
+        s16c_eval["oos_games_evaluated"] = len(y_w11_oos)
+        s16c_eval["beats_unshrunk_baseline_through_w11"] = (
+            s16c_eval["PROMOTION_GATE_STATUS"] == "APPROVED" and max_eval_wk >= 11
+        )
+        results["stream_16c_sovereign_v56_w11_walkforward"] = s16c_eval
+
     return results
 
 
@@ -598,6 +679,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not s16b.get("all_promoted_components_beat_baseline"):
             print(
                 "EPISTEMIC GATE FAILURE: Stream 16B sequencing/Bradley-Terry/punting failed OOS gate",
+                file=sys.stderr,
+            )
+            return 1
+        s16c = suite.get("stream_16c_sovereign_v56_w11_walkforward")
+        if s16c is not None and not s16c.get("beats_unshrunk_baseline_through_w11"):
+            print(
+                "EPISTEMIC GATE FAILURE: Stream 16C Sovereign V56 Week 11 OOS gate failed",
                 file=sys.stderr,
             )
             return 1

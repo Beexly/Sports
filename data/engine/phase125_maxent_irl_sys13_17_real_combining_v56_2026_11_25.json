@@ -1,0 +1,117 @@
+{
+  "schema": "PHASE125_MAXENT_IRL_SYS13_17_REAL_COMBINING_V56",
+  "generated_utc": "2026-11-25T10:13:58Z",
+  "bk449_real_pbp_maxent_irl": {
+    "kernel_id": "BK-449",
+    "pbp_plays_fitted": 21889,
+    "teams_fitted": 32,
+    "initial_maxent_nll": 0.693147,
+    "converged_maxent_nll": 0.659311,
+    "nll_strictly_improved": true,
+    "feature_expectation_sup_norm_err": 0.022036,
+    "league_theta_weights": {
+      "intercept_pass_bias": 0.16568,
+      "short_yardage_go_weight": -0.21213,
+      "opp_territory_aggression_weight": -0.08677,
+      "trailing_urgency_weight": 0.26466,
+      "fourth_down_conservatism_cost": 0.5465
+    },
+    "top3_aggressive_staffs_2026": [
+      {
+        "team": "CIN",
+        "plays": 648,
+        "maxent_aggr_over_expected": 0.11418
+      },
+      {
+        "team": "GB",
+        "plays": 668,
+        "maxent_aggr_over_expected": 0.09371
+      },
+      {
+        "team": "KC",
+        "plays": 672,
+        "maxent_aggr_over_expected": 0.05355
+      }
+    ],
+    "bottom3_conservative_staffs_2026": [
+      {
+        "team": "MIA",
+        "plays": 617,
+        "maxent_aggr_over_expected": -0.07738
+      },
+      {
+        "team": "TB",
+        "plays": 686,
+        "maxent_aggr_over_expected": -0.08028
+      },
+      {
+        "team": "LAC",
+        "plays": 670,
+        "maxent_aggr_over_expected": -0.08387
+      }
+    ]
+  },
+  "bk450_sys13_14_15_17_real_nfl": {
+    "kernel_id": "BK-450",
+    "sys13_tasc_synthetic_control": {
+      "teams_evaluated": 32,
+      "rmse_static_convex": 0.124053,
+      "rmse_tasc_kalman": 0.120925,
+      "rmse_temporal_permuted": 0.121867,
+      "relative_rmse_gain_pct": 2.521,
+      "temporal_order_used": true,
+      "gate_verdict": "PARKED_BELOW_10PCT_GATE"
+    },
+    "sys14_dynamic_probit_bakeoff": {
+      "teams_fitted": 32,
+      "ep_convergence_rate": 1.0,
+      "ep_holdout_logloss": 0.676577,
+      "pfm_vb_holdout_logloss": 0.678837,
+      "adopted_backend_winner": "EP"
+    },
+    "sys15_copula_hmm_drive_regimes": {
+      "drives_evaluated": 3612,
+      "holdout_ll_independence": -0.660001,
+      "holdout_ll_3state_hmm": -0.659574,
+      "nats_per_obs_gain": 0.000427,
+      "gate_verdict": "PARKED_BELOW_0_02_NATS_GATE"
+    },
+    "sys17_injury_competing_events_ipw": {
+      "player_week_transitions": 5548,
+      "injury_records_2026": 3585,
+      "positivity_treatment_share": 0.4259,
+      "naive_censor_at_ir_effect": 0.50977,
+      "ipw_competing_event_total_effect": 0.49005,
+      "relative_estimand_divergence_pct": 3.869,
+      "gate_verdict": "TAXONOMY_ONLY_REJECT_MACHINERY"
+    }
+  },
+  "bk451_452_real_combining_and_conditioning": {
+    "kernel_ids": [
+      "BK-451",
+      "BK-452"
+    ],
+    "real_20pillar_ensemble_combining": {
+      "games_evaluated": 1457,
+      "pillars_combined": 20,
+      "linear_pool_oos_brier": 0.218042,
+      "angular_log_pool_oos_brier": 0.218096,
+      "almost_fair_crps_score": 0.217301
+    },
+    "real_2026_qb_crossfit_rgax": {
+      "qualified_qbs_w1_5_to_w6_11": 31,
+      "raw_early_to_late_mse": 0.032668,
+      "volume_shrunk_rgax_mse": 0.026104,
+      "shrunk_beats_unshrunk_oos": true
+    },
+    "mirror_fetcher_local_corpus_verified": {
+      "not_implemented_eliminated": true,
+      "items_recovered_for_sumersports": 414
+    },
+    "score_state_conditioning_guard": {
+      "zero_rng_normal_in_gcp_dirichlet_module": true,
+      "sg4_anti_point_mass_all_cv_ok": true,
+      "sg7_tail_cap_ok": true
+    }
+  }
+}

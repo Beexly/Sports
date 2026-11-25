@@ -977,6 +977,54 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Phase 122 BDB 2027 Combine Sensor Law (BK-439; Kelley Cut Force + egorfm BRK+ + usufalbaz KTD + BROCKUGANDA SHADOWLINE): across 98 qualified 2025-2026 NFL WRs, 40-yd dash tracks aDOT (r=-0.2824, p=0.0111) rather than separation (p=0.080) and 3-cone fails raw separation (p=0.753); weight 10Hz Cut Force (v*|omega|/g, r_disatt=0.4514) and BRK+ for breaking-route WR sleepers, while shrinking small-n DB drill metrics (n=23, p=0.322) via w=n/(n+60).",
         "confidence_impact": "WEIGHT_10HZ_CUTFORCE_BRK_FOR_WRS_SHRINK_SMALL_N_DB_DRILLS",
     },
+    {
+        "lesson_id": "MEM-99",
+        "type": "HARD_RULE",
+        "domain": "w11_mnf_uncatalyzed_prop_under_spray_ban",
+        "condition": "single_game_prop_under_without_injury_or_weather_catalyst",
+        "rule": "Phase 124 Week 11 MNF CIN@WAS Settlement Law (BK-447): spraying correlated single-game player-prop UNDERS without an explicit injury pitch-count or >=16 mph weather catalyst suffers severe correlation drawdown when pace accelerates in H2 (CIN 20, WAS 22 after 0-0 1Q). Enforce <=1 play/game and require explicit structural catalyst on UNDERS.",
+        "confidence_impact": "BLOCK_UNCATALYZED_PROP_UNDER_SPRAY",
+    },
+    {
+        "lesson_id": "MEM-100",
+        "type": "CALIBRATION_LAW",
+        "domain": "prob_percentage_vs_unit_interval_scale_guard",
+        "condition": "ingesting_heterogeneous_csv_model_prob_or_edge_columns",
+        "rule": "Phase 124 Unit-Interval Scale Law (BK-448): historical CSV probability/edge columns mixing [0,1] decimals with [0,100] percentages corrupt calibration gap metrics by 62.5x if un-normalized. Always pass ingested probability/edge fields through unit-interval normalization (`>1.0 -> /100.0`) before ECE/Brier computation.",
+        "confidence_impact": "ENFORCE_UNIT_INTERVAL_PROB_NORMALIZATION",
+    },
+    {
+        "lesson_id": "MEM-101",
+        "type": "CONFLUENCE_BOOSTER",
+        "domain": "ziebart_maxent_irl_coaching_playcall_reward",
+        "condition": "trailing_or_short_yardage_coach_aggression_regime",
+        "rule": "Phase 125 Ziebart MaxEnt IRL Law (BK-449): across 21,889 real 2026 W1-W11 plays, coaching staffs exhibit stable latent aggression offsets (top 2026 pass-over-expected staffs: CIN +0.114, GB +0.094, KC +0.054; most conservative: LAC -0.084, TB -0.080, MIA -0.077). Condition sequential snap priors on fitted MaxEnt IRL reward weights.",
+        "confidence_impact": "+1_COACH_IRL_CATALYST",
+    },
+    {
+        "lesson_id": "MEM-102",
+        "type": "CALIBRATION_LAW",
+        "domain": "tibshirani_barber_finite_sample_conformal_test_mass",
+        "condition": "weighted_conformal_prediction_under_covariate_or_temporal_shift",
+        "rule": "Phase 127 Weighted Conformal Denominator Law (BK-457; Tibshirani et al. 2019 / Barber et al. 2023 AoS): omitting the test-point weight `+ w_{n+1}` from `(1 - alpha) * (sum w_i + w_{n+1})` under-covers in finite samples; always include `+ testWeight` in weighted conformal intervals.",
+        "confidence_impact": "REQUIRE_TEST_WEIGHT_IN_CONFORMAL_DENOMINATOR",
+    },
+    {
+        "lesson_id": "MEM-103",
+        "type": "FILED_NEGATIVE_RESULT",
+        "domain": "sys13_tasc_sys15_hmm_sys17_competing_ipw_empirical_gates",
+        "condition": "promoting_complex_state_space_or_causal_survival_machinery",
+        "rule": "Phase 125 Real-Data Gate Law (BK-450): on 2026 W1-W11 NFL data, SYS-13 TASC gains +2.52% RMSE (<10% gate -> PARKED), SYS-14 EP beats PFM-VB (0.6766 vs 0.6788 logloss -> EP ADOPTED), SYS-15 3-state drive HMM gains +0.00043 nats/obs (<0.02 gate -> PARKED), and SYS-17 IPW diverges 3.87% (<10% -> TAXONOMY_ONLY).",
+        "confidence_impact": "ENFORCE_EMPIRICAL_COMPLEXITY_GATES",
+    },
+    {
+        "lesson_id": "MEM-104",
+        "type": "HARD_QUARANTINE",
+        "domain": "stage5_sniper_12pct_divergence_and_16game_completeness",
+        "condition": "weekly_nfl_board_release",
+        "rule": "Phase 128 Stage-5 Completeness & Quarantine Law (BK-465..BK-466): evaluate 100% of scheduled NFL games (16/16 in Week 12) across all 5 coupled surfaces and strictly quarantine any claimed edge > 12.0% as PASS_MODEL_DIVERGENCE_AUDIT (`0` +24% stale-prior leaks).",
+        "confidence_impact": "ENFORCE_12PCT_QUARANTINE_AND_FULL_SLATE_COVERAGE",
+    },
 ]
 
 
@@ -1067,6 +1115,10 @@ class EpisodicBettingMemory:
             warnings.append("MEM-97: Raw clutch kicker-icing rates carry a 5.01-yd distance bias - use EB-shrunk distance-adjusted FGOE (-1.43%).")
         if float(ctx.get("wr_cut_force_g", 0.0)) >= 0.68 and ctx.get("side") == "OVER":
             boosts.append("MEM-98: Elite 10Hz Combine Cut Force (>=0.68g, r_disatt=0.451) supports breaking-route target/separation OVER.")
+        if ctx.get("side") == "UNDER" and bool(ctx.get("uncatalyzed_prop_under_spray", False)):
+            warnings.append("MEM-99: Un-catalyzed single-game prop UNDER spray blocked after W11 MNF H2 pace acceleration audit.")
+        if float(ctx.get("coach_maxent_irl_aggr", 0.0)) >= 0.05 and ctx.get("side") == "OVER":
+            boosts.append("MEM-101: High Ziebart MaxEnt IRL pass-aggression coaching staff (>=+0.05) supports pass-volume OVER.")
 
         return {
             "memory_boosts": boosts,

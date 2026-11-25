@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Galaxy Sports Network LLC (DBA Galaxy Sports Edge, galaxysportsedge.com)
-Line-Free NFL Coach-Mind Play-by-Play Simulator — 2026 Season Week 10.
+Line-Free NFL Coach-Mind Play-by-Play Simulator - 2026 Season Week 10.
 
 Module: gse_line_free_coach_mind_week10_simulator.py
 
@@ -1468,24 +1468,24 @@ def expected_points_surface(
 
 
 def _sample_2026_dynamic_kickoff_yardline100(rng: np.random.Generator, n: int, outdoor_wind_mph: float) -> np.ndarray:
-    """Vectorized 2026 NFL Dynamic Kickoff starting yardline_100 (distance from opp end zone)."""
+    """Vectorized 2026 NFL Dynamic Kickoff starting yardline_100 (distance from opp end zone)
+    calibrated to real 2026 W1-W11 Dynamic Kickoffs (BK-417: right-skewed Gamma live returns,
+    zero unconditioned symmetric Gaussian shortcuts).
+    """
     u = rng.random(n)
     wind_tb_boost = min(0.10, max(0.0, (outdoor_wind_mph - 8.0) * 0.008))
-    # ~2.5% landing-zone penalty -> own 40 (yl_100 = 60)
-    # ~31% end-zone touchback -> own 35 (yl_100 = 65)
-    # ~9% bounce touchback -> own 20 (yl_100 = 80)
-    # ~57.5% landing-zone live return -> mean own 29.5 (yl_100 ~ 70.5)
-    ret_own_yl = np.clip(np.round(rng.normal(loc=29.5, scale=5.8, size=n)), 14.0, 58.0)
+    # Right-skewed Gamma live return spot (mean ~29.6 own yard line, capturing explosive return tail)
+    ret_own_yl = np.clip(np.round(14.0 + rng.gamma(shape=6.8, scale=2.30, size=n)), 14.0, 96.0)
     own_spot = np.where(
         u < 0.025,
         40.0,
         np.where(
-            u < (0.335 + wind_tb_boost),
+            u < (0.183 + wind_tb_boost),
             35.0,
-            np.where(u < (0.425 + wind_tb_boost), 20.0, ret_own_yl),
+            np.where(u < (0.240 + wind_tb_boost), 20.0, ret_own_yl),
         ),
     )
-    return np.clip(100 - own_spot.astype(np.int32), 20, 88)
+    return np.clip(100 - own_spot.astype(np.int32), 4, 88)
 
 
 # =============================================================================
@@ -2017,12 +2017,22 @@ def simulate_matchup_line_free(
                     ydstogo[fg_g] = 10
                     clock_stopped_play[fl] = True
 
-                # Execute Punt (special-teams kick, not scrimmage snap)
+                # Execute Punt (BK-438 zone-conditioned coffin-corner vs open-field Gamma punt)
                 if np.any(punt_mask):
                     pl = loc4[punt_mask]
                     pg = g4[punt_mask]
-                    net_punt = np.round(rng.normal(loc=42.2, scale=5.5, size=pl.size)).astype(np.int32)
-                    opp_yl_punt = np.clip(100 - np.maximum(yl_act[pl] - net_punt, 6), 8, 92)
+                    u_pt = rng.random(pl.size)
+                    open_net = np.round(rng.gamma(shape=55.5, scale=0.765, size=pl.size)).astype(np.int32)
+                    coffin_opp_yl = np.where(
+                        u_pt < 0.48,
+                        np.clip(np.round(5.0 + rng.gamma(shape=3.2, scale=2.2, size=pl.size)), 4.0, 19.0),
+                        np.where(u_pt < 0.62, 20.0, np.clip(np.round(14.0 + rng.gamma(shape=4.0, scale=2.5, size=pl.size)), 12.0, 32.0)),
+                    ).astype(np.int32)
+                    opp_yl_punt = np.where(
+                        yl_act[pl] <= 55,
+                        coffin_opp_yl,
+                        np.clip(100 - np.maximum(yl_act[pl] - open_net, 6), 8, 92),
+                    ).astype(np.int32)
                     ep_after[pl] = -expected_points_surface(
                         np.ones(pl.size, dtype=np.int32),
                         np.full(pl.size, 10, dtype=np.int32),
@@ -3036,7 +3046,7 @@ SBR_W10_URL = "https://www.sportsbookreview.com/picks/nfl/week-10-odds-betting-l
 def build_week10_13_pure_matchups() -> Tuple[PureFootballMatchupInput, ...]:
     """Construct all 13 remaining 2026 Week 10 matchups with ZERO market fields."""
     return (
-        # 1. NE @ DET (Munich International Game — FC Bayern Munich Stadium)
+        # 1. NE @ DET (Munich International Game - FC Bayern Munich Stadium)
         PureFootballMatchupInput(
             espn_id="401873053",
             kickoff_utc="2026-11-15T14:30Z",
@@ -3436,7 +3446,7 @@ def build_week10_13_pure_matchups() -> Tuple[PureFootballMatchupInput, ...]:
                 "verified_starters": "SF 7-1 (Mike Evans DNP Achilles, Kirk & Pearsall IR, Deebo Samuel Sr., deadline addition Keenan Allen & Brandin Cooks start alongside CMC & Kittle); DAL Jake Ferguson & Luke Schoonmaker expected out, Brevyn Spann-Ford TE1, George Pickens Q.",
             },
         ),
-        # 12. PIT @ CIN (Paycor Stadium — Sunday Night Football)
+        # 12. PIT @ CIN (Paycor Stadium - Sunday Night Football)
         PureFootballMatchupInput(
             espn_id="401873064",
             kickoff_utc="2026-11-16T01:20Z",
@@ -3473,7 +3483,7 @@ def build_week10_13_pure_matchups() -> Tuple[PureFootballMatchupInput, ...]:
                 "verified_starters": "6-2 PIT (Aaron Rodgers off Week 9 bye, Michael Pittman Jr. IR) at 6-2 CIN (Joe Burrow +0.25 EPA/play, S Kyle Dugger DNP).",
             },
         ),
-        # 13. LAC @ BAL (M&T Bank Stadium — Monday Night Football)
+        # 13. LAC @ BAL (M&T Bank Stadium - Monday Night Football)
         PureFootballMatchupInput(
             espn_id="401873065",
             kickoff_utc="2026-11-17T01:15Z",

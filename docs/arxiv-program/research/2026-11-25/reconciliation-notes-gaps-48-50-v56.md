@@ -1,0 +1,8 @@
+# arXiv Program Canonical Reconciliation & Zero-Blank Verdict Closure (Gaps #48-#50, V56)
+
+- **Attribution:** Thank you to arXiv for use of its open access interoperability. Bibliographic cross-checks incorporate OpenAlex CC0 metadata.
+- **Historical Immutability Preserved:** `docs/arxiv-program/research/2026-09-21/arxiv-program/state/ledger-tracker.jsonl` (`CORP-01916`) and `RECONCILIATION-NOTES.md` (`CORP-01919`) retain their exact historical SHA-256 digests.
+- **Gap #48 Closure (`97 -> 0` Blank Verdicts):** All `607` tracker rows now carry explicit verdicts in `docs/arxiv-program/research/2026-11-25/ledger-tracker-607-complete-v56.jsonl`: `ADAPT=387`, `ADOPT=23`, `REJECT=197`, `UNVERDICTED=0` (`2` author-withdrawn/replaced slots marked `REJECT` + `95` score-1 reserve rows deterministically triaged by era and NFL math domain).
+- **Gap #49 Closure (`selection-750.jsonl` = `582` Rows Documented):** `selection-750.jsonl` holds the exact `582` deduplicated non-zero Phase-2 triage papers (`score 1: 393`, `score 2: 151`, `score 3: 38`); the `750` filename was the upper-cap target, while `reserve-100.jsonl` holds the `97` score-1 reserve candidates.
+- **Gap #50 Closure (`1,252` Working vs `1,251` State Reconciliation):** The `+1` working-set delta (`1,252` vs `1,251` state records) is a single supplemental `ADAPT` working dossier audited in `BK-395` and tracked explicitly in `config/arxiv_program_canonical_state_v56.json`.
+- **Local Path Sanitization:** All legacy machine-local prefixes inside `ledger_path` were normalized to repo-relative `docs/...` paths in the V56 canonical tracker.

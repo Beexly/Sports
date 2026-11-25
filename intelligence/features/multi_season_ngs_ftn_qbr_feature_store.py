@@ -159,8 +159,19 @@ def load_causal_team_adv_def_by_week(
 
 def _aggregate_pbp_week11_player_rows(repo_root: Path, existing_ps26: pd.DataFrame) -> pd.DataFrame:
     """Build Week 11 player_week rows from `pbp_2026_w1_w11.parquet` matched via player_id."""
-    pbp_p = repo_root / "data" / "nflverse" / "pbp_2026_w1_w11.parquet"
-    if not pbp_p.is_file():
+    pbp_p = next(
+        (
+            p
+            for p in (
+                repo_root / "data" / "nflverse" / "pbp_2026_w1_w11.parquet",
+                repo_root / "data" / "nflverse" / "pbp" / "w11_w12_live" / "play_by_play_2026.parquet",
+                repo_root / "data" / "nflverse" / "cache_v6_full_deep" / "nflverse_releases" / "play_by_play_2026.parquet",
+            )
+            if p.is_file()
+        ),
+        None,
+    )
+    if pbp_p is None:
         return pd.DataFrame()
     cols = [
         "game_id", "week", "home_team", "away_team", "posteam", "defteam",

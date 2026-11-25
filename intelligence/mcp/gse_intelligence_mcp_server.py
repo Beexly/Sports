@@ -1119,6 +1119,26 @@ class GSEIntelligenceMCPServer:
                     "properties": {},
                 },
             },
+            {
+                "name": "audit_v56_w11_mnf_settlement_and_master_pack",
+                "description": "Inspect Phase 124 Week 11 complete settlement (163 settled 2026 games incl. MNF WAS 22 CIN 20, 0 pending rows, unit-interval probability normalization, and 32-team postgame master pack, BK-445..BK-448).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "evaluate_v56_maxent_irl_sys13_17_and_real_combining",
+                "description": "Evaluate Phase 125 Ziebart MaxEnt IRL across 21,889 real 2026 plays, SYS-13/14/15/17 real NFL gate verdicts, 20-pillar AFCRPS/angular combining, and W1-5->W6-11 rGAX shrinkage (BK-449..BK-452).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "verify_v56_zero_gap_matrix_repos_arxiv_foundry",
+                "description": "Verify Phase 126 zero-gap closure across 10,342 equations (0 None statuses), 553 GitHub repos (0 UNTESTED), 607 arXiv tracker rows (0 UNVERDICTED), 93 Wave AH records, and 51,159/6,991 typed Foundry primitives (BK-453..BK-456).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "query_v56_21pillar_w11_and_week12_16game_5surface",
+                "description": "Query Sovereign V56 21-Pillar W11 OOS report, complete 16-game Week 12 5-Surface Master Pack, and V56 Master Scoreboard (468 kernels BK-01..BK-468, BK-463..BK-468).",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
         ]
 
     @staticmethod
@@ -1127,25 +1147,25 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 444 verified kernels (BK-01..BK-444), 9-year BDB 502-repo atlas, deduplicated alphaXiv/scholarly works (85 core + 33 Wave-AH + 12 multi-platform), 553+502 GitHub repos, 14,437 deduplicated 60-day Motif corpus, 6,991 Foundry primitives, 98 Mem0 lessons, 10,330+ equations, and 97/97 OOS proofs.",
+                "description": "Live inventory of 468 verified kernels (BK-01..BK-468), 9-year BDB 502-repo atlas, 553+502 GitHub repos (0 UNTESTED), 607 verdicted arXiv rows (0 None), 14,437 deduplicated 60-day Motif corpus, 6,991 typed Foundry primitives, 104 Mem0 lessons, 10,342 equations (0 None), and 104/104 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper/sweep/alphaXiv/BDB-2019..2027/Wave-AA..AH/GH39/553-Repo/Foundry/nflverse-20/bayesRatings/260-metric/V48..V55 mathematical kernels (BK-01..BK-444).",
+                "description": "All verified book/paper/sweep/alphaXiv/BDB-2019..2027/Wave-AA..AH/GH39/553-Repo/Foundry/nflverse-20/bayesRatings/260-metric/V48..V56 mathematical kernels (BK-01..BK-468).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://memory/episodic",
                 "name": "Mem0 Episodic Betting Memory",
-                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-98).",
+                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-104).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest V55 20-Pillar BDB 2019-2027 & 1,350-Trial Stress Scoreboard (BK-429..BK-444), V54 Wave AH Deep Leverage & Live Week 12 Audit (BK-417..BK-428), V53 19-Pillar Real-2026 Scoreboard, V52 60-Day Sweep Reconciliation, V51 18-Pillar Universe, and V50 5-Gate Lockstep results.",
+                "description": "Latest V56 21-Pillar Zero-Gap & Week 12 16-Game 5-Surface Scoreboard (BK-445..BK-468), V55 20-Pillar BDB 2019-2027 & 1,350-Trial Stress Scoreboard, V54 Wave AH Deep Leverage Audit, V53 19-Pillar Real-2026 Scoreboard, V52 60-Day Sweep Reconciliation, V51 18-Pillar Universe, and V50 5-Gate Lockstep results.",
                 "mimeType": "application/json",
             },
         ]
@@ -2538,6 +2558,43 @@ class GSEIntelligenceMCPServer:
                 "thousand_equation_matrix_count": eq_cnt,
                 "v55_scoreboard": sb55,
             }
+        elif name == "audit_v56_w11_mnf_settlement_and_master_pack":
+            p124 = REPO_ROOT / "data" / "engine" / "phase124_w11_settlement_and_master_pack_v56_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V56",
+                "phase124_settlement": json.loads(p124.read_text(encoding="utf-8")),
+            }
+        elif name == "evaluate_v56_maxent_irl_sys13_17_and_real_combining":
+            p125 = REPO_ROOT / "data" / "engine" / "phase125_maxent_irl_sys13_17_real_combining_v56_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V56",
+                "phase125_maxent_sys": json.loads(p125.read_text(encoding="utf-8")),
+            }
+        elif name == "verify_v56_zero_gap_matrix_repos_arxiv_foundry":
+            p126 = REPO_ROOT / "data" / "engine" / "phase126_zero_gap_closure_v56_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V56",
+                "phase126_zero_gaps": json.loads(p126.read_text(encoding="utf-8")),
+            }
+        elif name == "query_v56_21pillar_w11_and_week12_16game_5surface":
+            p128 = REPO_ROOT / "data" / "engine" / "phase128_v56_2927game_21pillar_w11_oos_report.json"
+            w12 = REPO_ROOT / "data" / "engine" / "week12_2026_v56_full_board_16games_5surface_master_pack.json"
+            p130 = REPO_ROOT / "data" / "engine" / "phase130_v56_master_scoreboard_2026_11_25.json"
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V56",
+                "verified_kernels_count": len(reg.get("kernels", [])),
+                "oos_21pillar_w11": json.loads(p128.read_text(encoding="utf-8")) if p128.exists() else None,
+                "week12_16game_summary": {
+                    "games_evaluated_count": json.loads(w12.read_text(encoding="utf-8"))["games_evaluated_count"],
+                    "official_sniper_card_count": json.loads(w12.read_text(encoding="utf-8"))["official_sniper_card_count"],
+                } if w12.exists() else None,
+                "v56_master_scoreboard": json.loads(p130.read_text(encoding="utf-8")) if p130.exists() else None,
+            }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -2576,6 +2633,7 @@ class GSEIntelligenceMCPServer:
                 "v53_19pillar_real2026_sweep_proof_present": (REPO_ROOT / "data" / "engine" / "phase118_v52_master_scoreboard_2026_11_24.json").exists(),
                 "v54_wave_ah_deep_leverage_proof_present": (REPO_ROOT / "data" / "engine" / "phase120_v54_wave_ah_deep_leverage_master_audit_2026_11_25.json").exists(),
                 "v55_20pillar_bdb_2019_2027_proof_present": (REPO_ROOT / "data" / "engine" / "phase123_v55_master_scoreboard_2026_11_25.json").exists(),
+                "v56_21pillar_zero_gap_proof_present": (REPO_ROOT / "data" / "engine" / "phase130_v56_master_scoreboard_2026_11_25.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -2602,7 +2660,9 @@ class GSEIntelligenceMCPServer:
             p119 = REPO_ROOT / "data" / "engine" / "phase118_v52_master_scoreboard_2026_11_24.json"
             p120 = REPO_ROOT / "data" / "engine" / "phase120_v54_wave_ah_deep_leverage_master_audit_2026_11_25.json"
             p123 = REPO_ROOT / "data" / "engine" / "phase123_v55_master_scoreboard_2026_11_25.json"
+            p130 = REPO_ROOT / "data" / "engine" / "phase130_v56_master_scoreboard_2026_11_25.json"
             payload = {
+                "v56_21pillar_zero_gap_scoreboard": json.loads(p130.read_text(encoding="utf-8")) if p130.exists() else None,
                 "v55_20pillar_bdb_2019_2027_scoreboard": json.loads(p123.read_text(encoding="utf-8")) if p123.exists() else None,
                 "v54_wave_ah_deep_leverage_scoreboard": json.loads(p120.read_text(encoding="utf-8")) if p120.exists() else None,
                 "v53_19pillar_real2026_sweep_scoreboard": json.loads(p119.read_text(encoding="utf-8")) if p119.exists() else None,

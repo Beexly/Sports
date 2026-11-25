@@ -48,22 +48,38 @@ OTS_BITCOIN_TAG = bytes.fromhex("0588960d73d71901")
 def _resolve_pbp_path(explicit: Optional[Path] = None) -> Path:
     if explicit is not None:
         return Path(explicit)
-    live = LIVE_PBP_DIR / "play_by_play_2026.parquet"
-    return live if live.is_file() else (TRACKED_NFLVERSE_DIR / "pbp_2026_w1_w10.parquet")
+    for cand in (
+        LIVE_PBP_DIR / "play_by_play_2026.parquet",
+        TRACKED_NFLVERSE_DIR / "pbp_2026_w1_w11.parquet",
+        TRACKED_NFLVERSE_DIR / "cache_v6_full_deep" / "nflverse_releases" / "play_by_play_2026.parquet",
+    ):
+        if cand.is_file():
+            return cand
+    return TRACKED_NFLVERSE_DIR / "pbp_2026_w1_w10.parquet"
 
 
 def _resolve_ftn_path(explicit: Optional[Path] = None) -> Path:
     if explicit is not None:
         return Path(explicit)
-    live = LIVE_PBP_DIR / "ftn_charting_2026.parquet"
-    return live if live.is_file() else (TRACKED_NFLVERSE_DIR / "ftn_charting_2026_w1_w10.parquet")
+    for cand in (
+        LIVE_PBP_DIR / "ftn_charting_2026.parquet",
+        TRACKED_NFLVERSE_DIR / "cache_v6_full_deep" / "nflverse_releases" / "ftn_charting_2026.parquet",
+    ):
+        if cand.is_file():
+            return cand
+    return TRACKED_NFLVERSE_DIR / "ftn_charting_2026_w1_w10.parquet"
 
 
 def _resolve_snap_path(explicit: Optional[Path] = None) -> Path:
     if explicit is not None:
         return Path(explicit)
-    live = LIVE_PBP_DIR / "snap_counts_2026.parquet"
-    return live if live.is_file() else (TRACKED_NFLVERSE_DIR / "snap_counts_2026_w1_w10.parquet")
+    for cand in (
+        LIVE_PBP_DIR / "snap_counts_2026.parquet",
+        TRACKED_NFLVERSE_DIR / "cache_v6_full_deep" / "nflverse_releases" / "snap_counts_2026.parquet",
+    ):
+        if cand.is_file():
+            return cand
+    return TRACKED_NFLVERSE_DIR / "snap_counts_2026_w1_w10.parquet"
 
 
 def _resolve_inj_path(explicit: Optional[Path] = None) -> Path:

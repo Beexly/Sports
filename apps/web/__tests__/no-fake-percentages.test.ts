@@ -7,10 +7,10 @@ import { resolve, join } from "node:path";
  *
  * Walks every customer-facing app/ page (anything not under /cockpit
  * or /admin) and scans for hardcoded percentages that LOOK like
- * outcome claims — win rate, accuracy, ROI, edge — but aren't
+ * outcome claims - win rate, accuracy, ROI, edge - but aren't
  * gated through a runtime value.
  *
- * The rule isn't "no percentages allowed" — it's "no percentage that
+ * The rule isn't "no percentages allowed" - it's "no percentage that
  * the user would read as a model-performance number unless it's
  * dynamically rendered by `evaluatePublicPerformancePolicy()`".
  *
@@ -22,7 +22,7 @@ import { resolve, join } from "node:path";
  *   - percentages inside import URLs / version strings
  *   - percentages inside ARIA labels that describe a UI element
  *
- * A future false positive is fine to add to the allowlist — but the
+ * A future false positive is fine to add to the allowlist - but the
  * test must fail loudly the first time a real fabricated stat lands.
  */
 
@@ -79,17 +79,17 @@ function walkComponents(dir: string): string[] {
 // Tokens that turn a bare percentage into an outcome-claim red flag.
 // "win", "edge", "accurate", "accuracy", "hit rate", "roi", "profit",
 // "guaranteed". Plus "verified" because the dashboard uses "Verified
-// Record" — a static "verified record: 67%" would be the exact bug.
+// Record" - a static "verified record: 67%" would be the exact bug.
 //
 // One narrowed-context exemption (proven both ways on 2026-11-03 when the
 // sealed picks page tripped on it): the brand name itself contains the token
 // ("Galaxy Sports Edge"), so `edge` only counts as an outcome claim when it
 // is NOT the brand, i.e. not immediately preceded by "Sports ". A real edge
 // claim ("edge 62%", "our edge: 62%") still trips and still fails the build.
-const OUTCOME_CONTEXT = /(win[\s-]?rate|win\s+%|(?<!Sports )edge|accuracy|accurate|hit\s+rate|hit\s+%|roi|profit|guaranteed|beat[\s-]the[\s-]close|beat[\s-]close|\bclv\b)/i;
+const OUTCOME_CONTEXT = /(win[\s-]?rate|win\s+%|(?<!Sports )edge|accuracy|accurate|hit\s+rate|hit\s+%|roi|profit|guaranteed|beat[\s-]the[\s-]close|beat[\s-]close|\bclv\b|\bverified\b)/i;
 
 // A regex that matches a literal hardcoded percentage in a string,
-// JSX text node, or comment — but NOT inside `{}` (dynamic), `=`
+// JSX text node, or comment - but NOT inside `{}` (dynamic), `=`
 // (attribute value), or backtick template (likely dynamic).
 const HARDCODED_PCT = /(\d{1,3}(?:\.\d+)?)\s*%/g;
 
@@ -109,7 +109,7 @@ describe("no fake percentages on customer pages", () => {
     // Strip dynamic JSX expressions ({...}) and common attribute strings
     // so we don't flag innocent style values or accessibility labels.
     const cleaned = src
-      // Block comments (incl. JSDoc) are never customer-visible — a "~50%" in a
+      // Block comments (incl. JSDoc) are never customer-visible - a "~50%" in a
       // doc string explaining the math is not a rendered claim.
       .replace(/\/\*[\s\S]*?\*\//g, "")
       // Line comments (// ...) are equally non-customer-visible. Strip them too,
@@ -132,7 +132,7 @@ describe("no fake percentages on customer pages", () => {
       const line = lines[i] ?? "";
       HARDCODED_PCT.lastIndex = 0;
       if (!HARDCODED_PCT.test(line)) continue;
-      // Look at this line and its immediate neighbors only — anything
+      // Look at this line and its immediate neighbors only - anything
       // outside that range isn't realistically the same claim.
       const ctx = [
         lines[i - 1] ?? "",

@@ -52,6 +52,91 @@ def _safe_float(val: Any, default: Optional[float] = None) -> Optional[float]:
         return default
 
 
+def _safe_prob(val: Any, default: Optional[float] = None) -> Optional[float]:
+    v = _safe_float(val, default=None)
+    if v is None:
+        return default
+    if v > 1.0:
+        v = v / 100.0
+    return round(max(0.0, min(1.0, v)), 6)
+
+
+def _safe_edge(val: Any, default: Optional[float] = None) -> Optional[float]:
+    v = _safe_float(val, default=None)
+    if v is None:
+        return default
+    if abs(v) > 1.0:
+        v = v / 100.0
+    return round(v, 6)
+
+
+# Verified Official NFL Week 11 MNF (2026-11-23, game_id=2026_11_CIN_WAS) Final & Box Score
+# CIN 20 @ WAS 22 (End Q1: CIN 0, WAS 0; Halftime: CIN 10, WAS 7; End Q3: CIN 17, WAS 13; Final: CIN 20, WAS 22)
+W11_MNF_CIN_WAS_ACTUALS: Dict[str, Dict[str, float]] = {
+    "Stefon Diggs": {"receptions": 4.0, "rec_yds": 45.0, "anytime_td": 0.0},
+    "Samaje Perine": {"receptions": 4.0, "rec_yds": 71.0, "rush_yds": 26.0, "anytime_td": 0.0},
+    "Mike Gesicki": {"receptions": 5.0, "rec_yds": 77.0, "anytime_td": 0.0},
+    "Tee Higgins": {"receptions": 2.0, "rec_yds": 43.0, "anytime_td": 1.0},
+    "Joe Burrow": {"pass_att": 40.0, "pass_tds": 2.0, "rush_yds": -1.0},
+    "Evan McPherson": {"fg_made": 2.0},
+    "Ja'Marr Chase": {"receptions": 5.0, "rec_yds": 31.0, "anytime_td": 0.0},
+    "Chig Okonkwo": {"receptions": 4.0, "rec_yds": 66.0, "anytime_td": 0.0},
+    "Chase Brown": {"receptions": 5.0, "rec_yds": 30.0, "rush_yds": 6.0, "anytime_td": 0.0},
+    "Jayden Daniels": {"pass_att": 35.0, "pass_tds": 0.0, "rush_yds": 55.0, "anytime_td": 0.0},
+    "Antonio Williams": {"receptions": 9.0, "rec_yds": 122.0, "anytime_td": 0.0},
+}
+
+
+def _settle_w11_mnf_cin_was_pending(row_csv: Dict[str, Any]) -> Tuple[str, Optional[float]]:
+    """Auto-settle any PENDING Week 11 MNF CIN@WAS (or SF ML + CIN@WAS U55.0 parlay) row."""
+    matchup = _ascii(row_csv.get("matchup"))
+    period = _ascii(row_csv.get("period_or_scope")).lower()
+    mkt = _ascii(row_csv.get("market")).lower()
+    entity = _ascii(row_csv.get("entity_or_player"))
+    sel = _ascii(row_csv.get("selection")).upper()
+    direction = _ascii(row_csv.get("direction")).upper()
+    line = _safe_float(row_csv.get("line"))
+    units = _safe_float(row_csv.get("units_staked"), 0.0) or 0.0
+    odds = _safe_float(row_csv.get("odds"), -110.0)
+
+    outcome: Optional[str] = None
+    # Multi-leg primetime anchor parlay: SF ML (SF 35, MIN 10 -> WON) + CIN@WAS U55.0 (42 < 55.0 -> WON)
+    if "SF ML" in sel and "CIN@WAS U55.0" in sel:
+        outcome = "WON"
+    elif matchup == "CIN@WAS":
+        if entity == "GAME":
+            if period == "full_game" and mkt == "moneyline" and "WAS" in sel:
+                outcome = "WON"  # WAS 22 > CIN 20
+            elif period == "full_game" and mkt == "total" and line is not None:
+                tot = 42.0
+                outcome = "PUSHED" if tot == line else ("WON" if (direction == "UNDER" and tot < line) or (direction == "OVER" and tot > line) else "LOST")
+            elif period == "1h" and mkt == "spread" and "WAS +3.5" in sel:
+                outcome = "WON"  # WAS 7 + 3.5 = 10.5 > CIN 10
+            elif period == "1h" and mkt == "total" and line is not None:
+                tot_1h = 17.0  # CIN 10 + WAS 7
+                outcome = "PUSHED" if tot_1h == line else ("WON" if (direction == "UNDER" and tot_1h < line) or (direction == "OVER" and tot_1h > line) else "LOST")
+            elif period == "1q" and mkt == "spread" and "CIN -0.5" in sel:
+                outcome = "LOST"  # CIN 0 - 0.5 < WAS 0
+            elif period == "1q" and mkt == "total" and line is not None:
+                tot_1q = 0.0  # CIN 0 + WAS 0
+                outcome = "PUSHED" if tot_1q == line else ("WON" if (direction == "OVER" and tot_1q > line) or (direction == "UNDER" and tot_1q < line) else "LOST")
+        elif entity in W11_MNF_CIN_WAS_ACTUALS and line is not None:
+            actual = W11_MNF_CIN_WAS_ACTUALS[entity].get(mkt)
+            if actual is not None:
+                side = "OVER" if "OVER" in f"{direction} {sel}" else "UNDER"
+                if actual == line:
+                    outcome = "PUSHED"
+                elif side == "OVER":
+                    outcome = "WON" if actual > line else "LOST"
+                else:
+                    outcome = "WON" if actual < line else "LOST"
+
+    if outcome is None:
+        return "PENDING", None
+    pnl = _odds_win_profit(odds, units) if outcome == "WON" else (-units if outcome == "LOST" else 0.0)
+    return outcome, round(pnl, 4)
+
+
 def _norm_outcome(raw: Any) -> str:
     s = str(raw or "").strip().upper()
     if s in ("WIN", "WON", "CASHED", "HIT", "W"):
@@ -306,7 +391,7 @@ def load_all_season_picks() -> List[Dict[str, Any]]:
         d = json.loads(w11_tnf_p.read_text(encoding="utf-8"))
         for pr in d.get("props_24") or []:
             out = _norm_outcome(pr.get("status") or pr.get("outcome") or pr.get("result"))
-            wp = _safe_float(pr.get("win_prob"))
+            wp = _safe_prob(pr.get("win_prob"))
             conf = _safe_float(pr.get("confidence"))
             mkt = _ascii(pr.get("market") or pr.get("stat_key"))
             side = _infer_direction(_ascii(pr.get("side")))
@@ -333,7 +418,7 @@ def load_all_season_picks() -> List[Dict[str, Any]]:
                 "raw_archetype": "W11_TNF_TOP24",
             })
 
-    # 5. Week 11 Weekend Complete Forensic Ledger (493 rows)
+    # 5. Week 11 Weekend Complete Forensic Ledger (493 rows, auto-settling 33 MNF CIN@WAS rows)
     w11_csv = REPO_ROOT / "docs" / "predictions" / "research" / "2026-11-23" / "week11_weekend_all_picks_plays_props_forensic_ledger_2026_11_23.csv"
     if w11_csv.exists():
         with w11_csv.open(encoding="utf-8", newline="") as f:
@@ -342,20 +427,24 @@ def load_all_season_picks() -> List[Dict[str, Any]]:
                 out = _norm_outcome(r.get("outcome"))
                 if out in ("WOULD_HAVE_LOST_SAVED", "WOULD_HAVE_WON_MISSED"):
                     continue
+                auto_pnl: Optional[float] = None
+                if out == "PENDING":
+                    out, auto_pnl = _settle_w11_mnf_cin_was_pending(r)
                 is_official = cg in (
                     "OFFICIAL_SUN_PERIOD",
                     "OFFICIAL_SUN_PROP",
                     "LIVE_DEBIASED_SNF_CARD",
                     "OFFICIAL_PARLAY_SGP",
                 )
-                mp = _safe_float(r.get("model_prob"))
-                fp = _safe_float(r.get("market_fair_prob"), 0.50)
-                edge = _safe_float(r.get("edge"))
+                mp = _safe_prob(r.get("model_prob"))
+                fp = _safe_prob(r.get("market_fair_prob"), 0.50)
+                edge = _safe_edge(r.get("edge"))
                 conf = _safe_float(r.get("confidence"))
                 mkt_raw = _ascii(r.get("market"))
                 period_raw = _ascii(r.get("period_or_scope"))
                 sel_raw = _ascii(r.get("selection"))
                 mf = _infer_market_family(f"{period_raw} {mkt_raw}", sel_raw)
+                rec_pnl = auto_pnl if auto_pnl is not None else (_safe_float(r.get("unit_pnl"), 0.0) or 0.0)
                 records.append({
                     "season": 2026,
                     "week": 11,
@@ -374,7 +463,7 @@ def load_all_season_picks() -> List[Dict[str, Any]]:
                     "confidence": conf,
                     "outcome": out,
                     "units_staked": _safe_float(r.get("units_staked"), 0.0) or 0.0,
-                    "unit_pnl": _safe_float(r.get("unit_pnl"), 0.0) or 0.0,
+                    "unit_pnl": rec_pnl,
                     "raw_archetype": _ascii(r.get("archetype_code")),
                 })
 
@@ -544,7 +633,7 @@ def build_master_autopsy(write_outputs: bool = True) -> Dict[str, Any]:
             "unit_pnl", "raw_archetype", "loss_taxonomy",
         ]
         with OUT_CSV.open("w", encoding="utf-8", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=fieldnames)
+            w = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
             w.writeheader()
             for r in rows:
                 w.writerow({k: r.get(k) for k in fieldnames})

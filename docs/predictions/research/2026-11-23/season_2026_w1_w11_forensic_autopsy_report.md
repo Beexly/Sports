@@ -1,15 +1,15 @@
 # Season 2026 (Weeks 1-11) Master Graded Pick Ledger & Forensic Autopsy
 
-- Generated UTC: `2026-11-24T00:33:28.710396+00:00`
-- Consolidated Rows: `614` (Pending MNF: `33`)
-- Official Staked Overall: **`192-184-4` (51.06%)**, Net Units: **`-3.46u`**, ROI: **`-1.44%`**
-- Murphy Brier Decomposition (n=298): Brier=`0.26387`, Reliability=`0.01893` (calibration error), Resolution=`0.00609` (signal skill), BSS vs 0.25=`-0.05548`
+- Generated UTC: `2026-11-25T11:31:22.516160+00:00`
+- Consolidated Rows: `614` (Pending MNF: `0`)
+- Official Staked Overall: **`193-184-4` (51.19%)**, Net Units: **`-3.46u`**, ROI: **`-1.44%`**
+- Murphy Brier Decomposition (n=299): Brier=`0.26368`, Reliability=`0.01862` (calibration error), Resolution=`0.00605` (signal skill), BSS vs 0.25=`-0.05473`
 
 ## 1. Claimed Edge Curve (Proof of Optimizer's Curse / Overconfidence)
 
 | Claimed Edge Bin | W-L | Win % | Avg Model Prob | Cal Gap (Act - Pred) | Net Units |
 |---|---:|---:|---:|---:|---:|
-| 0_UNRECORDED | 11-13 | 45.83% | 0.396 | +0.062 | +3.67u |
+| 0_UNRECORDED | 12-13 | 48.0% | 0.414 | +0.066 | +3.67u |
 | 2_3_TO_6PCT | 7-3 | 70.0% | 0.580 | +0.120 | +2.14u |
 | 3_6_TO_10PCT | 32-33 | 49.23% | 0.601 | -0.109 | -3.34u |
 | 4_10_TO_15PCT | 82-56 | 59.42% | 0.626 | -0.032 | +11.84u |
@@ -19,7 +19,7 @@
 
 | Confidence Tier | W-L | Win % | Avg Model Prob | Cal Gap | Net Units |
 |---|---:|---:|---:|---:|---:|
-| 0_UNRECORDED | 11-13 | 45.83% | 0.396 | +0.062 | +3.67u |
+| 0_UNRECORDED | 12-13 | 48.0% | 0.414 | +0.066 | +3.67u |
 | 1_LT_65 | 21-11 | 65.62% | 0.609 | +0.047 | +7.66u |
 | 2_65_69 | 47-48 | 49.47% | 0.626 | -0.132 | -5.09u |
 | 3_70_74 | 42-31 | 57.53% | 0.628 | -0.052 | -0.05u |
@@ -55,7 +55,7 @@
 | ints | 5-1 | 83.33% | +2.23u | +63.63% |
 | moneyline | 7-4 | 63.64% | +1.75u | +19.00% |
 | other | 3-3 | 50.0% | -0.27u | -4.54% |
-| parlay_sgp | 1-8 | 11.11% | -1.40u | -100.00% |
+| parlay_sgp | 2-8 | 20.0% | -1.40u | -100.00% |
 | pass_att | 5-5 | 50.0% | -0.71u | -12.99% |
 | pass_comp | 3-4 | 42.86% | -1.64u | -36.37% |
 | pass_tds | 3-4 | 42.86% | -0.64u | -18.19% |
