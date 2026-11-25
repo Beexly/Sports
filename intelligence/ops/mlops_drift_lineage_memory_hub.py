@@ -881,6 +881,54 @@ DEFAULT_EPISODIC_LESSONS: List[Dict[str, Any]] = [
         "rule": "Phase 115 Sovereign V51 Universe & 18-Pillar Law (BK-390..BK-392): resolve NaN stadium roofs safely for retractable-roof venues (ARI/ATL/DAL/HOU/IND -> closed); model 88h Thanksgiving/TNF turnarounds with bimodal tau_glycogen=28h vs tau_sarcomere=74h recovery and 0.67 vs 1.00 h/d Eastbound circadian lag, holding asymmetric_circadian_adv (0.216385 OOS Brier, -33.0 bps raw gain, Ville E=1.5464) as Shadow Pillar #18 inside the 18-Pillar Credal Polytope (100.0% containment, 91.03% Top-5% accuracy).",
         "confidence_impact": "ENFORCE_NAN_SAFE_ROOF_AND_18PILLAR_CIRCADIAN_SHADOW",
     },
+    {
+        "lesson_id": "MEM-87",
+        "type": "METHODOLOGY_LAW",
+        "domain": "nflfastr_pr618_net_next_possession_kickoff_ep_and_hierarchical_fg",
+        "condition": "fourth_down_or_drive_scoring_valuation_in_2026_dynamic_kickoff_regime",
+        "rule": "Phase 117 Net-Scoring-EP Law (BK-397; nflfastR PR #618 + @nfl_simulator): across 1,531 real 2026 kickoff drives, receiving offenses start at own 30.49 with EP_opp_kickoff = +1.0720 (vs +0.92 legacy 25-yd touchbacks), reducing net TD value to +5.8880 pts and net FG value to +1.9280 pts while a missed 55-yd FG gifts +1.7923 opponent midfield EP; price FGs via partial-pooled kicker + weather curves (30 yd 96.4%, 45 yd 85.1%, 55 yd 67.3%).",
+        "confidence_impact": "PRICE_SCORING_PLAYS_NET_OF_2026_KICKOFF_EP",
+    },
+    {
+        "lesson_id": "MEM-88",
+        "type": "CALIBRATION_LAW",
+        "domain": "marcel_rushing_ypc_shrinkage_and_negbin_carry_overdispersion",
+        "condition": "small_sample_rusher_under_40_carries_with_inflated_ypc",
+        "rule": "Phase 117 Marcel & NegBin Rushing Law (BK-398; EQUATIONS-MASTER EQ-MAT-0038 + Gelman BDA3 p.145): shrink observed YPC toward the 2026 league prior (4.42 YPC) with K_ypc=110 carries to eliminate +2-yard median bias on small-sample hot backs, and model weekly carries via Gamma-Poisson Negative Binomial dispersion rather than thin-tailed Poisson.",
+        "confidence_impact": "SHRINK_SMALL_SAMPLE_HOT_YPC_TOWARD_PRIOR",
+    },
+    {
+        "lesson_id": "MEM-89",
+        "type": "HARD_RULE",
+        "domain": "sticky_usage_shares_vs_noisy_td_rates_on_injury_vacancy",
+        "condition": "starter_ruled_out_usage_and_td_vacancy_reallocation",
+        "rule": "Phase 117 Real-2026 ICC Vacancy Law (BK-398; EQUATIONS-MASTER EQ-W8BOOK-048 + @HaydenWinks): on real 2026 NFL weekly data, RB carry share (ICC=0.7205) and WR target share (ICC=0.5171) are 38x-166x stickier than RB TD/carry (ICC=0.0190) and WR TD/target (ICC=0.0031) -- reallocate vacated shares across active group/TE room via Dirichlet renormalization, but shrink vacated TD rates heavily toward team TD prior.",
+        "confidence_impact": "TRANSFER_STICKY_SHARES_SHRINK_NOISY_VACATED_TDS",
+    },
+    {
+        "lesson_id": "MEM-90",
+        "type": "CALIBRATION_LAW",
+        "domain": "robustdfs_psd_ellipsoidal_cmain7_ownership_and_conditional_late_swap",
+        "condition": "dfs_gpp_portfolio_optimization_or_pending_late_news_slate",
+        "rule": "Phase 117 RobustDFS & Late-Swap Law (BK-400; Mbeledogu 2023 + Haugh-Singal 2021 + @cmain7 + @ToeTagginTambo): project empirical player covariance onto PSD cone (min_eig >= 1e-4), penalize parameter estimation error via ellipsoidal robustness, de-flatten ownership curves by band/position (10-25% mid-QB -3.6%, 25-50% TE +3.8%), and compute two-state (IN vs OUT) conditional ownership before late-swap lock.",
+        "confidence_impact": "ENFORCE_PSD_ROBUST_DFS_AND_CONDITIONAL_LATE_SWAP",
+    },
+    {
+        "lesson_id": "MEM-91",
+        "type": "HARD_RULE",
+        "domain": "barber_nonexchangeable_conformal_murphy_reliability_and_sample_size_cert",
+        "condition": "claim_certification_under_n_cert_or_model_promotion_gate",
+        "rule": "Phase 117-118 Sample-Size & Murphy Gate Law (BK-401, BK-403; Barber 2022 + Murphy 1973 + @BettingIsCool): certifying a true 55% bettor at -110 (52.381% breakeven) requires 977-1,387 settled bets (2,564-3,641 at 54%), so CLV and walk-forward Murphy Reliability (0.001239 on V52 Champion) govern promotion alongside Paired Empirical-Bernstein LCB_90 >= +0.000050.",
+        "confidence_impact": "GATE_EDGE_CLAIMS_ON_SAMPLE_POWER_AND_MURPHY_RELIABILITY",
+    },
+    {
+        "lesson_id": "MEM-92",
+        "type": "HARD_RULE",
+        "domain": "sweep60day_553_repo_security_firewall_and_wikitrace_provenance",
+        "condition": "external_repo_ingestion_or_memory_rule_promotion",
+        "rule": "Phase 116 Governance & WikiTrace Law (BK-393..BK-396, BK-405; yukyeongleee/wikitrace + SWEEP-60DAY-MASTER): enforce hard quarantine on 7 offensive/ban-evasion repos (incl. undetectable-fingerprint-browser), isolate 8 AGPL/GPL and 5 NC repos to clean-room math, respect 7 Garrett-gated and 3 Hermes-assigned gap boundaries, and block any memory claim lacking WikiTrace {source_id, artifact_or_commit, empirical_metric}.",
+        "confidence_impact": "QUARANTINE_UNGROUNDED_CLAIMS_AND_OFFENSIVE_REPOS",
+    },
 ]
 
 
@@ -956,6 +1004,13 @@ class EpisodicBettingMemory:
             warnings.append("MEM-84: 4+ leg parlay compounds bookmaker overround (~19.5%) - quarantined under Stage-5 single-play discipline.")
         if float(ctx.get("eastbound_unadjusted_circadian_hours", 0.0)) >= 1.5 and ctx.get("side") == "OVER":
             warnings.append("MEM-86: Road team carries >=1.5h unadjusted Eastbound circadian lag (0.67 h/d resync rate).")
+        if int(ctx.get("season_carries", 999)) < 40 and float(ctx.get("raw_ypc", 0.0)) >= 5.5 and ctx.get("side") == "OVER":
+            warnings.append("MEM-88: Small-sample rusher (<40 carries, YPC >=5.5) - apply Marcel K=110 shrinkage toward 4.42 YPC prior.")
+        if bool(ctx.get("unshrunk_vacated_td_extrapolation", False)):
+            warnings.append("MEM-89: Vacated TD rates are noisy (2026 ICC <= 0.019) - transfer sticky shares (ICC 0.52-0.72) but shrink TD rates to team prior.")
+        if bool(ctx.get("wikitrace_ungrounded", False)):
+            role_shock_quarantine = True
+            warnings.append("MEM-92: Claim lacks WikiTrace {source_id, artifact_or_commit, empirical_metric} provenance (QUARANTINED).")
 
         return {
             "memory_boosts": boosts,

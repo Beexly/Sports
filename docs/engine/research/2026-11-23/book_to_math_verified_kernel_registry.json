@@ -3869,7 +3869,105 @@
       "source": "SWEEP-60DAY-MASTER-2026-11-24.md + lane-books-pdfs.md (21 explicit refusals)",
       "implementation": "intelligence/models/wave_ag_60day_master_sweep_reconciliation_kernels.py::bk402_gap72_triage_and_foundry_21refusal_honesty_gate",
       "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-403",
+      "name": "Cryptographic SHA-256 60-Day Sweep Corpus Reconciler (14,438->14,437 Unique Pairs, Git JSONL Sync Audit & Nov 24 26-Row Gridiron Drive Start Supersession)",
+      "source": "SWEEP-60DAY-MASTER-2026-11-24 + audit-recount.md + Sovereign V53",
+      "implementation": "intelligence/warehouse/phase116_sweep60day_553repos_foundry_and_gap_reconciler_v52.py::bk393_reconcile_60day_sweep_14437_corpus_and_nov24_gridiron",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-404",
+      "name": "Full 553-Repo Deduplicated GitHub Master Charter, UNTESTED Queueing & Offensive/Ban-Evasion/AGPL/NC/404 Security Firewall",
+      "source": "lane-github.md (469) + supplement-github.md (74) + M8 repos-lane.md (10)",
+      "implementation": "intelligence/warehouse/phase116_sweep60day_553repos_foundry_and_gap_reconciler_v52.py::bk394_audit_553_github_master_charter_and_security_firewall",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-405",
+      "name": "EQUATIONS-MASTER (940,102), SITUATIONAL-MASTER (102,082), Foundry Tier-B (6,991 Primitives / 222 Artifacts; 12,558 Main JSONs) & 603-Paper OCR Quarantine Audit",
+      "source": "lane-books-pdfs.md + supplement-books-pdfs.md + motif/foundry-tierb-2026-11-14",
+      "implementation": "intelligence/warehouse/phase116_sweep60day_553repos_foundry_and_gap_reconciler_v52.py::bk395_audit_books_masters_foundry_6991_and_ocr603_quarantine",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-406",
+      "name": "72-Item Sweep Gap Governance Enforcement & WikiTrace Evidence-Linked Claim Provenance Gate",
+      "source": "SWEEP-60DAY-MASTER Section 5 + yukyeongleee/wikitrace",
+      "implementation": "intelligence/warehouse/phase116_sweep60day_553repos_foundry_and_gap_reconciler_v52.py::bk396_enforce_72gap_governance_and_wikitrace_provenance_gate",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-407",
+      "name": "Real 2026 NFL 1,531-Drive nflfastR PR #618 Net-Kickoff Scoring EP, 627-Kick Empirical-Bayes Hierarchical FG Model & Karlis-Ntzoufras Bivariate Poisson",
+      "source": "nflfastR PR #618 + Yurko Multinomial EP + @nfl_simulator + Karlis-Ntzoufras (2003)",
+      "implementation": "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py::bk397_real2026_net_next_possession_scoring_ep_and_hierarchical_fg",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-408",
+      "name": "Real 2026 NFL Marcel Rushing Shrinkage, NegBin Overdispersion, Sticky-Share vs Noisy-TD ICC Proof (RB 0.7205 vs 0.0190), Dirichlet TE Vacancy & Patton xpass Conditioning",
+      "source": "EQUATIONS-MASTER (Eager Marcel/ICC, Gelman BDA3, Murphy 2022) + @PattonAnalytics + @HaydenWinks",
+      "implementation": "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py::bk398_real2026_marcel_negbin_dirichlet_icc_and_onoff_vacancy",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-409",
+      "name": "Causal 7,548-Game Nonparametric Kernel-Smoothed Dynamic Bradley-Terry Team Strength & Fast Momentum Spine (1999-2026, 0.0 2022 Raw Truncation Diff)",
+      "source": "Bong et al. (2020) + Caron (2010) + Wu (2022) + arXiv:2601.14727",
+      "implementation": "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py::bk399_dynamic_kernel_bradley_terry_causal_nfl_1999_2026",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-410",
+      "name": "RobustDFS PSD-Projected Ellipsoidal Portfolio, Dirichlet Opponent-Field Uncertainty, @cmain7 Ownership Calibration & Conditional Late-Swap Delta",
+      "source": "drmbeledogu/RobustDFS (2023) + Haugh & Singal (2019/2021) + Getty (2018) + @cmain7 + @rufusjonz + @ToeTagginTambo",
+      "implementation": "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py::bk400_robust_dfs_psd_ellipsoidal_dirichlet_field_and_gpp_grammar",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-411",
+      "name": "Tibshirani Covariate-Shift & Barber Non-Exchangeable 80.75% Conformal Intervals, SPCI Lag-{4,8,16} Residual Gate & @BettingIsCool Sample-Size Power Certifier",
+      "source": "Tibshirani et al. (2019) + Barber et al. (2022) + SPCI + TimeCopilot/foundationforecast + @BettingIsCool",
+      "implementation": "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py::bk401_covshift_barber_spci_conformal_and_sample_size_certifier",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-412",
+      "name": "LEAP Bayesian Likelihood Elicitation & Aggregation, Deliberative Crowds, Real-2026 150-Game Deserve-to-Win & 4-View Single-World Coherent Simulator",
+      "source": "arXiv:2609.01337 + 2607.00164 + 2609.22497 + dgrifka/nfl_simulator + jrakestr/nfl-edge + samhoppen/NFL_public",
+      "implementation": "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py::bk402_leap_likelihood_deliberative_crowds_and_4view_dtw_bridge",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-413",
+      "name": "2,913-Game Paired Empirical-Bernstein + Ville + HLN 2011 MCS Dynamic-BT Falsifier & Walk-Forward Murphy Brier Decomposition",
+      "source": "Murphy (1973) + EQ-W8BOOK-124-EQ-WALK-FORWARD-BRIER + Sovereign V53",
+      "implementation": "intelligence/models/phase118_v52_sweep60day_master_retraining.py::compute_murphy_brier_decomposition",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-414",
+      "name": "19-Pillar Relative-Likelihood Credal Polytope (Pillar #19 dynamic_bt_circadian_composite 0.216468 Shadow Brier, 100.0% Containment)",
+      "source": "Sovereign V53 19-Pillar Credal Polytope",
+      "implementation": "intelligence/models/phase118_v52_sweep60day_master_retraining.py::bk403_404_406_paired_falsifier_murphy_and_19pillar_polytope",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-415",
+      "name": "WikiTrace Hand-in-Hand Equation, Corpus & Kernel Provenance Verifier",
+      "source": "yukyeongleee/wikitrace + Sovereign V53",
+      "implementation": "intelligence/models/phase118_v52_sweep60day_master_retraining.py::bk405_wikitrace_hand_in_hand_equation_and_registry_verifier",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-416",
+      "name": "Sovereign V53 Master Scoreboard, 60-Day Sweep Real-Data Proof & Trainer Feed Emitter",
+      "source": "AGENTS.md Sections 1-4 + Sovereign V53",
+      "implementation": "intelligence/models/phase118_v52_sweep60day_master_retraining.py::run_phase118_v52_master_retraining",
+      "status": "VERIFIED_IN_TESTS"
     }
   ],
-  "total_verified_kernels": 402
+  "total_verified_kernels": 416
 }

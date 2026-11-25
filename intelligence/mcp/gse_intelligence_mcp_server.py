@@ -1014,6 +1014,43 @@ class GSEIntelligenceMCPServer:
                     },
                 },
             },
+            {
+                "name": "audit_60day_sweep_553repos_and_foundry_v53",
+                "description": "Audit the cryptographic SHA-256 60-Day Sweep Ledger (14,437 unique pairs, 553 deduped GitHub repos with offensive/AGPL/NC/404 firewall, 6,991 Foundry Tier-B primitives, 72-gap governance & WikiTrace gate, BK-403..BK-406).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "proposed_gap_item": {"type": "integer", "minimum": 1, "maximum": 72},
+                    },
+                },
+            },
+            {
+                "name": "evaluate_net_kickoff_ep_marcel_icc_and_vacancy_v53",
+                "description": "Evaluate real 2026 NFL 1,531-drive nflfastR PR #618 net-kickoff scoring EP (V_TD_net=5.888, V_FG_net=1.928), 627-kick hierarchical FG curve, Marcel rushing shrinkage, NegBin carries, and sticky-share vs noisy-TD ICC vacancy reallocation (BK-407..BK-408).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {},
+                },
+            },
+            {
+                "name": "evaluate_robust_dfs_conformal_leap_and_4view_v53",
+                "description": "Evaluate RobustDFS PSD-projected ellipsoidal portfolio + @cmain7 ownership calibration, Barber (2022) non-exchangeable 80.75% conformal + @BettingIsCool sample-size certifier, and LEAP likelihood aggregation + 150-game 2026 Deserve-to-Win + 4-view conservation (BK-410..BK-412).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "p_true": {"type": "number", "default": 0.55},
+                        "american_odds": {"type": "number", "default": -110.0},
+                    },
+                },
+            },
+            {
+                "name": "query_v53_19pillar_sweep60day_master_scoreboard",
+                "description": "Query the Sovereign V53 Master Scoreboard (416 kernels BK-01..BK-416, 7,548-game Dynamic Kernel BT, Murphy Brier decomposition, 19-Pillar Credal Polytope with Dynamic-BT Shadow Pillar #19 at 0.216468 Brier, and 10,286 SHA-256 equations, BK-413..BK-416).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {},
+                },
+            },
         ]
 
     @staticmethod
@@ -1022,19 +1059,19 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 402 verified kernels (BK-01..BK-402), 85 deduplicated alphaXiv papers, 553 deduplicated GitHub repos, 14,437 deduplicated 60-day Motif corpus (14,438 MANIFEST reconciled), 86 Mem0 lessons, 10,258+ equations, and 87/87 OOS proofs.",
+                "description": "Live inventory of 416 verified kernels (BK-01..BK-416), 85 deduplicated alphaXiv papers, 553 deduplicated GitHub repos, 14,437 deduplicated 60-day Motif corpus, 6,991 Foundry primitives, 92 Mem0 lessons, 10,286+ equations, and 91/91 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AG/GH39/nflverse-20/bayesRatings/260-metric/V48..V52 mathematical kernels (BK-01..BK-402).",
+                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AG/GH39/553-Repo/Foundry/nflverse-20/bayesRatings/260-metric/V48..V53 mathematical kernels (BK-01..BK-416).",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://memory/episodic",
                 "name": "Mem0 Episodic Betting Memory",
-                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-86).",
+                "description": "Persistent causal betting lessons and circuit-breaker guardrails (MEM-01..MEM-92).",
                 "mimeType": "application/json",
             },
             {
@@ -2260,6 +2297,64 @@ class GSEIntelligenceMCPServer:
                 "surface_12_wave_ag": surf12,
                 "phase116_audit": json.loads(p116.read_text(encoding="utf-8")) if p116.exists() else None,
             }
+        elif name == "audit_60day_sweep_553repos_and_foundry_v53":
+            from intelligence.warehouse.phase116_sweep60day_553repos_foundry_and_gap_reconciler_v52 import (
+                bk396_enforce_72gap_governance_and_wikitrace_provenance_gate,
+                run_phase116_sweep60day_warehouse,
+            )
+
+            w_res = dict(run_phase116_sweep60day_warehouse(write_artifact=False))
+            prop_gap = arguments.get("proposed_gap_item")
+            if prop_gap is not None:
+                w_res["bk396_gap72_and_wikitrace_gate"] = bk396_enforce_72gap_governance_and_wikitrace_provenance_gate(
+                    int(prop_gap)
+                )
+            res = {"ok": True, "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V53", "phase116_warehouse": w_res}
+        elif name == "evaluate_net_kickoff_ep_marcel_icc_and_vacancy_v53":
+            from intelligence.kernels.sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52 import (
+                run_phase117_sweep60day_kernel_suite,
+            )
+
+            k_res = run_phase117_sweep60day_kernel_suite(force_rebuild=False)
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V53",
+                "bk397_net_kickoff_ep_and_fg": k_res["bk397_net_kickoff_ep_and_hierarchical_fg"],
+                "bk398_marcel_negbin_icc_vacancy": k_res["bk398_marcel_negbin_icc_vacancy_xpass"],
+            }
+        elif name == "evaluate_robust_dfs_conformal_leap_and_4view_v53":
+            from intelligence.kernels.sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52 import (
+                run_phase117_sweep60day_kernel_suite,
+                sample_size_edge_certification,
+            )
+
+            k_res = run_phase117_sweep60day_kernel_suite(force_rebuild=False)
+            p_tr = float(arguments.get("p_true", 0.55))
+            am_odds = float(arguments.get("american_odds", -110.0))
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V53",
+                "bk400_robust_dfs": k_res["bk400_robust_dfs_psd_and_gpp_grammar"],
+                "bk401_conformal_and_sample_cert": k_res["bk401_covshift_barber_spci_and_sample_cert"],
+                "bk402_leap_dtw_4view": k_res["bk402_leap_crowds_dtw_and_4view_sim"],
+                "custom_sample_size_check": sample_size_edge_certification(p_tr, am_odds),
+            }
+        elif name == "query_v53_19pillar_sweep60day_master_scoreboard":
+            from intelligence.models.phase118_v52_sweep60day_master_retraining import (
+                run_phase118_v52_master_retraining,
+            )
+
+            sb = dict(run_phase118_v52_master_retraining(force_retrain=False))
+            reg = json.loads(KERNEL_REGISTRY_JSON.read_text(encoding="utf-8")) if KERNEL_REGISTRY_JSON.exists() else {"kernels": []}
+            eq_p = REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json"
+            eq_cnt = int(json.loads(eq_p.read_text(encoding="utf-8")).get("total_equations", 0)) if eq_p.exists() else 0
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V53",
+                "verified_kernels_count": len(reg.get("kernels", [])),
+                "thousand_equation_matrix_count": eq_cnt,
+                "v53_scoreboard": sb,
+            }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -2295,6 +2390,7 @@ class GSEIntelligenceMCPServer:
                 "v50_lockstep_proof_present": (REPO_ROOT / "data" / "engine" / "phase112_v50_84paper_5gate_lockstep_audit_2026_11_24.json").exists(),
                 "v51_18pillar_universe_proof_present": (REPO_ROOT / "data" / "engine" / "phase115_v51_master_scoreboard_2026_11_24.json").exists(),
                 "v52_60day_sweep_proof_present": (REPO_ROOT / "data" / "engine" / "phase116_v52_60day_master_sweep_lockstep_audit_2026_11_25.json").exists(),
+                "v53_19pillar_real2026_sweep_proof_present": (REPO_ROOT / "data" / "engine" / "phase118_v52_master_scoreboard_2026_11_24.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -2318,7 +2414,9 @@ class GSEIntelligenceMCPServer:
             p112 = REPO_ROOT / "data" / "engine" / "phase112_v50_84paper_5gate_lockstep_audit_2026_11_24.json"
             p115 = REPO_ROOT / "data" / "engine" / "phase115_v51_master_scoreboard_2026_11_24.json"
             p116 = REPO_ROOT / "data" / "engine" / "phase116_v52_60day_master_sweep_lockstep_audit_2026_11_25.json"
+            p119 = REPO_ROOT / "data" / "engine" / "phase118_v52_master_scoreboard_2026_11_24.json"
             payload = {
+                "v53_19pillar_real2026_sweep_scoreboard": json.loads(p119.read_text(encoding="utf-8")) if p119.exists() else None,
                 "v52_60day_sweep_scoreboard": json.loads(p116.read_text(encoding="utf-8")) if p116.exists() else None,
                 "v51_18pillar_universe_scoreboard": json.loads(p115.read_text(encoding="utf-8")) if p115.exists() else None,
                 "v50_84paper_lockstep_audit": json.loads(p112.read_text(encoding="utf-8")) if p112.exists() else None,

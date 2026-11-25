@@ -1,0 +1,180 @@
+{
+  "phase": "Phase 117",
+  "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V52",
+  "bk397_net_kickoff_ep_and_hierarchical_fg": {
+    "kernel_id": "BK-397",
+    "kickoff_drives_2026_n": 1531,
+    "avg_start_own_yardline_2026": 30.49,
+    "ep_opp_kickoff_2026": 1.072,
+    "ep_opp_kickoff_legacy_25yd": 0.92,
+    "v_td_gross": 6.96,
+    "v_td_net_nflfastr_pr618": 5.888,
+    "v_fg_net_nflfastr_pr618": 1.928,
+    "ep_opp_after_missed_55yd_fg": 1.7923,
+    "fg_2026_attempts_n": 627,
+    "fg_hierarchical_make_probs_outdoor": {
+      "30_yd": 0.9638,
+      "45_yd": 0.8513,
+      "55_yd": 0.6726
+    },
+    "fg_monotonic_distance_decay": true,
+    "top_2026_eb_kicker": "K.Fairbairn",
+    "drive_multinomial_p_td": 0.2247,
+    "conserved_team_td_budget_per_game": 2.5033,
+    "dixon_coles_pmf_mass": 1.0,
+    "bivariate_poisson_pmf_mass": 1.0,
+    "status": "VERIFIED"
+  },
+  "bk398_marcel_negbin_icc_vacancy_xpass": {
+    "kernel_id": "BK-398",
+    "league_2026_ypc": 4.1808,
+    "marcel_ypc_prior_k": 110.0,
+    "small_sample_hot_back_ypc_trimmed": 1.5942,
+    "negbin_weekly_carries": {
+      "mean": 6.7055,
+      "variance": 40.7841,
+      "overdispersed_vs_poisson": true,
+      "alpha_dispersion": 1.3194,
+      "p_param": 0.1644
+    },
+    "real2026_icc_sticky_shares_vs_noisy_tds": {
+      "icc_wr_target_share": 0.5171,
+      "icc_rb_carry_share": 0.7205,
+      "icc_wr_td_per_target": 0.0031,
+      "icc_rb_td_per_carry": 0.019,
+      "shares_strictly_stickier_than_td_rates": true
+    },
+    "dirichlet_vacancy_te_inheritance": {
+      "posterior_mean_shares": [
+        0.0,
+        0.421683,
+        0.206807,
+        0.371511
+      ],
+      "prob_leads_group_in_usage": [
+        0.0,
+        0.716,
+        0.001,
+        0.283
+      ],
+      "scratched_exact_zero": true,
+      "simplex_sum_exact_one": true,
+      "shrunk_td_rates_active": [
+        0.0,
+        0.0551,
+        0.0563,
+        0.0555
+      ],
+      "share_vs_td_stickiness_ratio": 25.854
+    },
+    "patton_xpass_wp_conditioning_2026": {
+      "epa_low_xpass_under_40": 0.1181,
+      "epa_obvious_pass_over_75_all": -0.0214,
+      "epa_obvious_pass_over_75_wp_ge_20": -0.0247
+    },
+    "status": "VERIFIED"
+  },
+  "bk399_dynamic_kernel_bradley_terry": {
+    "kernel_id": "BK-399",
+    "causal_games_n": 7548,
+    "max_season_2022_truncation_diff": 0.0,
+    "track1_market_columns_used": 0,
+    "parquet_path": "data/engine/phase117_dynamic_bt_causal_v52.parquet",
+    "status": "VERIFIED"
+  },
+  "bk400_robust_dfs_psd_and_gpp_grammar": {
+    "kernel_id": "BK-400",
+    "psd_min_eig_before": -7.147673,
+    "psd_min_eig_after": 0.0001,
+    "psd_cone_guaranteed": true,
+    "robust_stack_score": 41.9424,
+    "fragile_lineup_score": 36.8852,
+    "robust_stack_beats_fragile": true,
+    "cmain7_calibrated_ownership": [
+      0.06,
+      0.144,
+      0.378,
+      0.588
+    ],
+    "rufusjonz_pool_vs_field_exposure_gaps": [
+      0.08,
+      -0.064,
+      0.042,
+      -0.148
+    ],
+    "gpp_qb_grammar": {
+      "top5_qb_core_budget_cap": 0.65,
+      "fragile_qb_max_cap": 0.05,
+      "value_multiple_band": [
+        3.0,
+        6.0
+      ]
+    },
+    "conditional_late_swap_rb2_own_jump": 0.42,
+    "status": "VERIFIED"
+  },
+  "bk401_covshift_barber_spci_and_sample_cert": {
+    "kernel_id": "BK-401",
+    "oos_eval_games": 800,
+    "barber_nonexchangeable_coverage_80": 0.8075,
+    "tibshirani_covshift_coverage_80": 0.8538,
+    "barber_mean_width_pts": 34.512,
+    "enbpi_mean_width_pts": 33.839,
+    "spci_lag_gate_audit": {
+      "residual_lag1_autocorr": 0.0105,
+      "width_reduction_vs_enbpi_pct": -1.989,
+      "spci_residual_forest_adopted": false,
+      "gate_verdict": "GATED_EFFICIENT_RESIDUALS_KEEP_CONFORMAL_BASE"
+    },
+    "bettingiscool_sample_size_certification": {
+      "at_55pct_minus110": {
+        "breakeven_prob": 0.52381,
+        "edge_prob": 0.02619,
+        "n_min_one_sided_95": 977,
+        "n_two_sided_95": 1387,
+        "n_power_80_one_sided_95": 2231,
+        "certified_at_500_bets": false
+      },
+      "at_54pct_minus110": {
+        "breakeven_prob": 0.52381,
+        "edge_prob": 0.01619,
+        "n_min_one_sided_95": 2564,
+        "n_two_sided_95": 3641,
+        "n_power_80_one_sided_95": 5859,
+        "certified_at_500_bets": false
+      },
+      "clv_carries_primary_weight_below_n_cert": true
+    },
+    "status": "VERIFIED"
+  },
+  "bk402_leap_crowds_dtw_and_4view_sim": {
+    "kernel_id": "BK-402",
+    "leap_likelihood_aggregation": {
+      "prior_prob": 0.52,
+      "posterior_prob_leap": 0.66241,
+      "naive_unshrunk_posterior_prob": 0.77006,
+      "effective_evidence_weight": 0.5263
+    },
+    "deserve_to_win_2026_audit": {
+      "games_audited": 150,
+      "high_dtw_unlucky_results_count": 24,
+      "max_dtw_boxscore_divergence": 0.9305,
+      "max_dtw_divergence_game_id": "2026_02_MIN_CHI"
+    },
+    "four_view_coherent_world_proof": {
+      "worlds_simulated": 512,
+      "exact_player_sum_equals_team_tds": true,
+      "exact_showdown_cpt_1_5x_classic": true,
+      "mean_team_points": 23.838,
+      "mean_rb1_dk_classic": 12.923
+    },
+    "samhoppen_war_epa_bridge_sample": [
+      0.146,
+      1.14,
+      1.85,
+      2.702,
+      3.838
+    ],
+    "status": "VERIFIED"
+  }
+}
