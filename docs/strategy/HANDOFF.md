@@ -3,6 +3,30 @@
 Dated entries only. Each entry carries what changed, what was proven, what was not, and what the
 next role must do. ---
 
+## 2026-11-25 (Sovereign V54 + Wave AH -- Rebased Atop V53 57c0c4f3e, Deep Estate Gap Closure, Live W11/W12 Multi-Feed Harvest, Stranded Branch Rescue, Real Empirical Backtests BK-417..BK-428 & TS Bridge)
+
+- **What changed**:
+  - **Rescued Stranded Multi-Branch Fleet Assets onto `main`**:
+    - Rescued the remaining 51 unmerged `docs/data-sources/research/2026-11-14/sweep-ingestion/` files from `origin/motif/sweep-ingestion-2026-11-14` (`MANIFEST.md` updated to `14,438`, `sim-improvements-2026-11-22/from-masters.md` + `from-sweeps.md`, and 50 canonical JSONL feeds/deltas spanning `2026-11-14..24`; retired `docs/research/` files stayed excluded).
+    - Rescued all 244 `origin/motif/foundry-tierb-2026-11-14` assets (`foundry/manifests/MANIFEST-BATCH-01..40.md` + `foundry/artifacts/primitives/*.json`) with newer branch extractions promoted cleanly.
+  - **Fresh Multi-Connector Week 11 Complete + Week 12 Thanksgiving Eve Dataset Harvest (`scripts/ops/harvest_wave_ah_live_connectors_and_w11_w12_feeds.py`)**:
+    - Downloaded approved `nflverse-data` (`CC-BY-4.0` / `FTN CC-BY-SA-4.0` internal-only, never touching sacred `pbp_2026_w1_w10.parquet` and skipping automated `pfr_advstats` pulls) into gitignored `data/nflverse/pbp/w11_w12_live/`: `play_by_play_2026.parquet` (`28,467` plays, `163` games through W11), `ftn_charting_2026.parquet` (`27,470` rows), `snap_counts_2026.parquet` (`15,217` rows), `injuries_2026.parquet` (`3,585` rows including `104` live W12 reports), `stats_player_week_2026.parquet`, and `stats_team_week_2026.parquet`.
+    - Queried live `alphaXiv` HTTP MCP v1 (`AlphaXivMCPClient`, `allow_writes=False`) + `OpenAlex` CC0 (`12` works) into `config/alphaxiv_wave_ah_live_discovery_and_library_registry.json` (`33` net-new discovered + `48` net-new feed papers including `2610.19484` State-Matched Conformal, `2611.12004` Multi-Step Conformal, `2604.01491` Penn OL/DL Trench Ridge, `2610.06902` / `2611.29966` Tree RAG).
+    - Snapshotted all 16 live `ESPN` Week 12 games + `Sleeper` Week 12 state & 24h trending + leak-safe `as_of_utc <= kickoff_utc` `Open-Meteo` hourly stadium aerodynamics (`KC@BUF` 35.6 mph gusts / 96% precip / 34.2 F; `DEN@PIT` 26.8 mph gusts; fixed/retractable roof posture via `stadium-registry.ts`) into `data/engine/week12_live_multifeed_context_2026_11_25.json`.
+    - Summarized Garrett's uploaded postgame pack into internal R&D `data/engine/w11_postgame_master_pack_summary_2026_11_25.json`.
+  - **Wave AH Kernels (`BK-417..BK-428` -> `428` Verified Kernels), TypeScript Production Bridge & `Sovereign V54` (`Phase 120`, atop `V53` `57c0c4f3e`)**:
+    - Created `intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py` (`BK-417..BK-428`) and `packages/prediction-engine/src/wave-ah-empirical-bridge.ts` + `packages/prediction-engine/src/__tests__/wave-ah-empirical-bridge.test.ts` (line-free dynamic-kickoff net EP, fumble/FG luck filter, State-Matched CopulaCPTS, and trustless receipt chain + `.ots` verifier; `MODEL_VERSION` unchanged).
+    - Promoted `GSESovereignMasterEngine` (`GSE_SOVEREIGN_MASTER_ENGINE_V54`, `428` kernels, `10,298` SHA-256 equations, `92` core proofs, Surface 14; preserving V53 Surface 13 intact) & `GSEIntelligenceMCPServer` (74 MCP tools including #73–#74).
+    - Executed `scripts/ops/run_wave_ah_v54_deep_leverage_benchmark.py`: staged Mind JSONL shard, rebuilt LanceDB Mind, synced Waves `S..AG` eval JSONs, and wrote `data/engine/phase120_v54_wave_ah_deep_leverage_master_audit_2026_11_25.json` + `docs/engine/research/2026-11-25/wave_ah_v54_deep_leverage_and_empirical_audit_2026_11_25.md`.
+- **What was proven**:
+  - Real 2026 W1–W11 Dynamic Kickoff (`1,691` kickoffs): `15.79%` touchback rate, `84.21%` return rate, compressing TD net EP by `0.2653` vs 25-yd era (`BK-417`).
+  - Deserve-to-Win fumble/FG luck filter across 163 real 2026 games lifts W1–5 -> W6–11 margin Spearman `0.5024 -> 0.5470` (`+0.0445`); 2022–2025 blind test (`n=1,087`) confirms NFL `|M|=3` lands at `14.81%` (`2.754x` Gaussian baseline); State-Matched CopulaCPTS hits `78.8%` joint Q1..Final coverage (`80%` target) while cutting half-width `5.23%` vs Bonferroni; Ridge OL/DL trench deconvolution (`12,128` dropbacks) + FTN `19,924` joined plays (`+0.0651` PA EPA lift, `-0.0468` blitz EPA drop); PageIndex tree RAG reduces index nodes `61.75%` at `1.0` Recall@5/MRR@5.
+  - `pytest`, `Vitest` (`wave-ah-empirical-bridge` + `ots-anchor`), `5-Gate Verifier` (`5/5`), Semgrep, and full repo guardrails.
+- **What was not**:
+  - Zero Neon DB queries executed (Neon quiet window respected); `brain/mind.jsonl`, `MODEL_VERSION`, and sacred `pbp_2026_w1_w10.parquet` untouched; raw third-party parquets stay gitignored under `data/nflverse/pbp/`.
+- **Next role must do**:
+  - Use `data/engine/week12_live_multifeed_context_2026_11_25.json` and `BK-417..BK-428` (`Surface 14` / MCP tools #73–#74) for pre-Thanksgiving kickoff prep while keeping Track-1 line-free discipline intact. ---
+
 ## 2026-11-25 (Sovereign V52 + Wave AG -- 60-Day Master Sweep Complete Reconciliation, 553-Repo Census, 14,437 Deduplicated Corpus & Clean-Room Kernels BK-393..BK-402)
 
 - **What changed**:

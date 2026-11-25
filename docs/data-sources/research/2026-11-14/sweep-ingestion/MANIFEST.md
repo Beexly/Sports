@@ -744,3 +744,386 @@ precedent). Motif spot-verified the delta against the final
 report file: 49 unique status IDs in the report = 48 delta
 keys + the 1 SEEN re-open.
 Running corpus total: 13,583 records.
+## 2026-11-22 X analytics AM delta
+
+File: delta-2026-11-22-x-analytics-am.jsonl (38,136 bytes, 44 records)
+Source: section-22.md (GSE advanced-metrics benchmark sweep,
+morning run 2026-11-22; section landed on Sports main at
+1e5e17e with 8 full-table CSVs in docs/research/2026-11-22/
+full-tables/). All 44 records verdict INVENTORIED.
+Breakdown: 4 genuinely new (Ball Placement when Pressured,
+WR Avg Separation Leaders, WR Avg Separation by Team,
+EPA/Play Allowed to Opposing QBs by Week PARTIAL),
+13 different-angle notes, 5 data-endpoint records,
+18 per-account coverage, 4 home-feed/term-search records.
+4 ID-keyed, 40 slug-keyed. 8 section items skipped as
+duplicates already in corpus via the x-for-you lane
+(Off-Target Throw Rate, Total QB EPA when Pressured,
+QB efficiency when blitzed, CFB pressure-free streaks,
+Matchup Cards, QB vs OL sack responsibility, Open Route
+Rate) plus 2 intra-section duplicates. Ball Placement
+when Pressured kept as a distinct-status-ID record with
+full 29-row values; its relationship to the values-unread
+x-for-you record is stated in its summary. Motif
+spot-verified: 44 lines, 16 keys in canonical order,
+0 em/en dashes, headline items present.
+Running corpus total: 13,627 records.
+## 2026-11-22 IG For You AM delta
+
+File: delta-2026-11-22-ig-am.jsonl (51,999 bytes, 54 records)
+Source report: 2026-11-22-AM.md (Instagram For You
+discovery sweep, morning run). All 54 NEW organic posts:
+20 dossiers + 34 inventoried-only (34/34 with codes).
+All 54 shortcode-keyed, 0 media-ID-keyed, 0 slug-keyed.
+0 duplicates against the full corpus. Verdicts:
+TEST (bundle) 1 (dossier 01, 10-repo @gittrend.io
+carousel), TEST 1 (prism-download-manager), LEARN-ONLY 2,
+CONTEXT-ONLY 50. 13 ads excluded by rule. Strongest:
+obra/superpowers, pingdotgg/t3code, morluto/rea,
+FortoGraphy/prism-download-manager. Provenance catches
+in the report: ARTEX translation (upstream Autumn-27),
+Prism name collision with the Yigder/Prism YT Music
+client. Motif spot-verified: 54 lines, 16 keys in
+canonical order, 0 em/en dashes, headline items present.
+Running corpus total: 13,681 records.
+## 2026-11-22 X For You AM delta
+
+File: delta-2026-11-22-x-am.jsonl (50,369 bytes, 38 records)
+Source report: 2026-11-22-AM.md (X For You discovery sweep,
+morning run). 23 dossier records (20 dossiers; F1, F4, W2,
+W6 cover 2 posts each, one record per post) plus 15
+inventoried-only. All 38 records ID-keyed, 0 slug-keyed,
+0 duplicates against 13,646 existing keys scanned.
+Verdicts: TEST 9, LEARN-ONLY 6, CONTEXT-ONLY 8,
+INVENTORIED 15. 87 NO-ID feed lines skipped as raw
+inventory only (report + seen index hold them); the
+report's gap audit names that class as a loss. Health
+list (McConkey cleared, Carter questionable, Pierce
+shut down, Adams Week 14, Nacua out unverified) lives
+in the report; its posted items are covered once in
+this delta. W4 (GridironInfo MIN@SF matchup card RT)
+kept as a distinct-status-ID record with its
+relationship to the 2026-11-21 PM original stated in
+the record, per the Ball Placement precedent. Primary
+source verified in the run: MatchQuarters Bowles
+article. Catch-up targets unrecovered, third straight
+run; sfdata9ers archive deep-pass owed. Motif
+spot-verified: 38 lines, 16 keys in canonical order,
+0 em/en dashes, headline items present.
+Running corpus total: 13,719 records.
+## 2026-11-22 Instagram For You PM delta
+
+File: delta-2026-11-22-ig-pm.jsonl (38,078 bytes, 46 records)
+Source report: 2026-11-22-PM.md (Instagram For You discovery
+sweep, evening run). 63 feed positions (50 organic + 13 ads),
+46 NEW, 4 duplicates skipped by the sweep itself, 20 posts
+fully dossiered, 26 inventoried-only, all with shortcodes
+(no loss). All 46 records ID-keyed (shortcode), 0 slug-keyed,
+0 duplicates against 15,404 existing keys scanned across all
+lanes. Selected 02 (5-repo carousel: GoogleChrome
+modern-web-guidance-src, alibaba/open-code-review,
+backnotprop/plannotator, google-labs-code/stitch-skills,
+mvanhorn/last30days-skill) written as ONE bundle record with
+verdict TEST (bundle), per the 2026-11-22 AM carousel
+precedent; all five repos carried in full with verified
+GitHub API figures. Inventoried-only items carry
+CONTEXT-ONLY per the landed convention. One inventory line's
+Kalshi market-odds mention omitted under the
+zero-sportsbook-content rule; the substance is retained.
+Motif spot-verified: 46 lines, 16 keys in canonical order,
+0 em/en dashes, headline items present.
+Running corpus total: 13,765 records.
+## 2026-11-22 X For You PM delta
+
+File: delta-2026-11-22-x-pm.jsonl (106,542 bytes, 75 records)
+Source report: 2026-11-22-PM.md (X For You discovery sweep,
+evening run). Feed 103 rows (102 distinct, 0 promoted, 2
+trading-bot skips); watchlist 117 returned (64 NEW + 53 SEEN,
+all 15 accounts, no rate limit). 30 dossier records (20
+dossiers, one record per post; F9's follow-up post carries no
+status ID and is covered inside F9's record) plus 45
+inventoried-only. All 75 records ID-keyed, 0 slug-keyed,
+0 duplicates. Verdicts: TEST 12, LEARN-ONLY 15, WATCH 1,
+CONTEXT-ONLY 2, INVENTORIED 45. Skipped: 96 NO-ID feed rows
+(raw inventory only; the report's gap audit names the class
+as a loss), 1 watchlist odds-celebration post excluded under
+the zero-sportsbook-content rule, 1 health item (Justin
+Herbert concussion protocol, Schefter post-inventory
+sighting, no status ID) held in the report only. F1 carries
+the provenance correction: the claimed anthropics/mcp-adapter
+repo is HTTP 404; the real source is Anthropic's Nov 4, 2025
+code-execution post. Count note: the report's gap audit says
+47 inventoried-only watchlist items and its run notes say 48;
+the authoritative ID list (64 NEW watchlist IDs, 18 in
+dossiers) yields 46 candidates, 45 written after the
+sportsbook exclusion. Catch-up targets unrecovered, fourth
+straight run. Motif spot-verified: 75 lines, 16 keys in
+canonical order, 0 em/en dashes, headline items present.
+Running corpus total: 13,840 records.
+## 2026-11-23 X analytics AM delta
+
+File: delta-2026-11-23-x-analytics-am.jsonl (35,528 bytes, 29 records)
+Source: section-23.md (GSE advanced-metrics benchmark sweep,
+morning run); section landed on Sports main at 9f84102 with
+18 CSVs in docs/research/2026-11-23/full-tables/. 14 ID-keyed,
+15 slug-keyed, all verdicts INVENTORIED. 1 duplicate skipped:
+2124615172107190443 (@sfdata9ers Early-Window QB EPA/Play,
+Dak Prescott 0.66) already held as a dossier record in the
+2026-11-22 X PM delta. 16 records from "Genuinely new"
+(full QB EPA/Play table Weeks 1-11, GridironInfo_ recaps,
+SumerStar cards, Statyx postgame card), 11 new-cut records
+(QB-vs-blitz kernel set, pressure-control kernel, TTT YoY
+delta, Downs TPRR / Mahomes aDOT split), 1 endpoint record
+(jsonify.com weekly 2026 NFL dataset), 1 per-account metric
+(Tai Felton target share). Market boxes on the CIN vs WAS
+matchup card omitted under the zero-sportsbook-content rule;
+the 14 stat rows and CSV reference are carried in full.
+Motif spot-verified: 29 lines, 16 keys in canonical order,
+0 em/en dashes, headline items present.
+Running corpus total: 13,869 records.
+## 2026-11-23 Instagram For You AM delta
+
+File: delta-2026-11-23-ig-am.jsonl (74,272 bytes, 107 records)
+Source report: 2026-11-23-AM.md (Instagram For You discovery
+sweep, morning run). 139 feed positions (108 organic, 31 ads),
+107 NEW organic, 1 duplicate skipped by the sweep itself, 20
+posts fully dossiered, 87 inventoried-only, all with
+shortcodes (zero inventory loss). All 107 records ID-keyed,
+0 slug-keyed, 0 duplicates against 13,834 existing keys
+scanned. Standout: Linger (simplexai-labs/linger) dossier
+carries verified GitHub API figures (4,126 stars vs the post's
+stale 3.8k), the modified-Apache license trap, and PolyStrata
+as upstream sibling in provenance. Five-post NVIDIA/Jensen
+Huang claim cluster quarantined as UNVERIFIED (verdicts carry
+the parenthetical forms as printed). Inventoried-only items
+carry CONTEXT-ONLY per the landed convention. Motif
+spot-verified: 107 lines, 16 keys in canonical order,
+0 em/en dashes, headline items present.
+Running corpus total: 13,976 records.
+## 2026-11-23 X For You AM delta
+
+File: delta-2026-11-23-x-am.jsonl (69,140 bytes, 58 records)
+Source report: 2026-11-23-AM.md (X For You discovery sweep,
+morning run). Feed 101 rows (14 opened, 0 ads, 2 trading-bot
+skips); watchlist 119 returned (55 NEW + 64 SEEN, all 15
+accounts). 29 dossier records (20 dossiers, one record per
+post, multi-post dossiers split) plus 29 inventoried-only.
+All 58 records ID-keyed, 0 slug-keyed. 9 duplicates skipped,
+all already held in today's x-analytics AM delta (the
+analytics lane captured them first): the W1 Purdy extremum
+main post, W4 Carter/Coleman/Dak, and 5 GridironInfo_
+inventoried posts. Verdicts: TEST 7, LEARN-ONLY 20,
+CONTEXT-ONLY 2, INVENTORIED 29. Skipped: 87 NO-ID feed rows
+(raw inventory only; named as a loss in the report's gap
+audit), 2 trading-bot posts (hard exclusion), 1 health item
+(Colton McKivitz leg injury; its corroborating sfdata9ers RT
+is in the delta as an inventoried record with the health
+relationship stated). One transcription conflict flagged
+inside its record rather than propagated: W3 NYJ @ LAC, the
+post's own figures (NYJ 78% / LAC 22%) agree with the dossier
+header while the report body reverses the split. Provenance
+correction carried: MeMo (arXiv 2605.15156) is NUS-led, not
+the poster's claimed MIT paper. Motif spot-verified: 58
+lines, 16 keys in canonical order, 0 em/en dashes, headline
+items present.
+Running corpus total: 14,034 records.
+## 2026-11-23 Instagram For You PM delta
+
+File: delta-2026-11-23-ig-pm.jsonl (39,173 bytes, 45 records)
+Source report: 2026-11-23-PM.md (Instagram For You discovery
+sweep, evening run). 60 feed positions (48 organic + 12 ads),
+20 posts fully dossiered, 2 duplicates excluded by the sweep
+itself. All 45 records ID-keyed (shortcode), 0 slug-keyed,
+0 duplicates against 13,999 existing keys scanned. COUNT
+DISCREPANCY IN THE SOURCE REPORT: its header claims 26
+inventoried-only items (26 + 20 + 2 = 48), but the
+INVENTORIED-ONLY section lists only 25 lines; one claimed
+inventoried item has no line or shortcode anywhere in the
+report, so no record could be written for it. All 25 listed
+items were converted. Top find: OpenAI OpenWorks program
+(Houston pilot, no deadline), verdict TEST (owner tap to
+apply) as printed. Huang reinstatement cluster carries
+wire-level VERIFIED verdicts as printed. The 2 relevant ads
+(GoHighLevel Black Friday, ends Nov 29; Base44 free plan)
+hold no records per contract. Motif spot-verified: 45 lines,
+16 keys in canonical order, 0 em/en dashes, headline items
+present.
+Running corpus total: 14,079 records.
+## 2026-11-23 X For You PM delta
+
+File: delta-2026-11-23-x-pm.jsonl (89,450 bytes, 66 records)
+Source report: 2026-11-23-PM.md (X For You discovery sweep,
+evening run). Feed 103 rows (0 promoted, 0 trading-bot
+skips), watchlist 114 returned (57 NEW + 57 SEEN). 27
+dossiered posts across 20 dossiers (verdicts as printed:
+TEST 15, LEARN-ONLY 11, WATCH 1) plus 39 inventoried-only
+watchlist records, all 66 ID-keyed, 0 slug-keyed, 0
+duplicates against 14,044 existing keys scanned. No count
+discrepancy: seen-append lists exactly 27 dossiered posts
+and 39 INVENTORIED lines. Named loss: 99 feed rows captured
+with author and text only, no status IDs (browser feed view
+does not expose IDs without opening each post); text
+preserved in the run feed-inventory.md. 2 health news items
+(Parsons cleared; Aiyuk release) carry no IDs and were not
+converted. Strongest: FTN Stats iQ free through the season
+(primary source checked live), Evans EPA/target extremum
+cross-validated three ways, Chicago defense convergence.
+Provenance note carried in-record: the F3 item claimed repo
+github.com/yhilpisch/py4f returned HTTP 404, unresolved.
+Motif spot-verified: 66 lines, 16 keys in canonical order,
+0 em/en dashes, headline items present.
+Running corpus total: 14,145 records.
+## 2026-11-24 Instagram For You AM delta
+
+File: delta-2026-11-24-ig-am.jsonl (37,125 bytes, 51 records)
+Source report: 2026-11-24-AM.md (Instagram For You discovery
+sweep, morning run). 71 feed positions (56 organic + 15 ads),
+51 NEW, 5 duplicates skipped by the sweep itself. 20
+dossiered + 31 inventoried-only, all 51 ID-keyed (shortcode),
+0 duplicates against 14,110 existing keys scanned. No count
+discrepancy: the report lists exactly 20 dossiers and 31
+inventoried lines. Strongest: Rune (anomalyco/rune), native
+GPU-rendered Rust UI framework, verdict TEST; provenance
+corrected in-record (the on-screen rune-runtime path 404s).
+One blocked item (@whatsapp post page not found) still
+carried a shortcode and feed-level caption, so it was
+converted with the limitation noted. The 15 ads hold no
+records per contract (one relevant ad, Ramp Stack 45-day
+trial, recorded in the report only, terms UNVERIFIED).
+Motif spot-verified: 51 lines, 16 keys in canonical order,
+0 em/en dashes, headline items present.
+Running corpus total: 14,196 records.
+## 2026-11-24 X analytics AM delta
+
+File: delta-2026-11-24-x-analytics-am.jsonl (36,342 bytes,
+22 records)
+Source section: x-intel-2026-11-24-09.md (the run's section
+copy; md5-identical to staging section-24.md), landed on
+Sports main at 30f93ff with 19 CSVs under
+docs/research/2026-11-24/full-tables/. Note: the benchmark
+archive moved this run - root AGENTS.md was slimmed and the
+running inventory now lives in
+docs/archive/AGENTS_HISTORY_2026_11.md. Window: after
+watermark 2124881937366151208 through 2026-11-24 09:30 CT;
+new watermark 2125250590704034223. 12 dossier records + 10
+inventoried (9 new-cut angles + 1 per-account bundle); 3
+ID-keyed, 19 slug-keyed; verdict INVENTORIED throughout per
+lane convention. 4 duplicates skipped (SumerStar Carter,
+Karlaftis, Lamb; GridironInfo Week 11 Drive Start).
+STALE-DATA FLAG: the corpus's Nov 23 Drive Start records
+carry the superseded as-printed claims (24 rows, footer
+2025); this run verified the corrections (26 rows, footers
+2026, NYG 37.3 top, BAL 23.1 bottom, nflverse source) and
+the corrected values live in the section and landed CSV,
+not in a new record, because the key was already held. The
+same applies to the full SumerStar Carter/Karlaftis/Lamb
+card values: verified in the section/CSV, not re-recorded.
+New metrics: Patton EPA-per-completion YAC/air split,
+FantasyPtsData Explosive Run Rate and RB EPA/run by season,
+Sumer missed tackle rate (PARTIAL) and blitz EPA,
+NFLResearcher Burrow NGS pass-TD splits. SumerStar Evans
+and Simmons cards observed but unread - no records. No new
+public endpoint this run. Motif spot-verified: 22 lines, 16
+keys in canonical order, 0 em/en dashes, headline items
+present.
+Running corpus total: 14,218 records.
+## 2026-11-24 X For You AM delta
+
+File: delta-2026-11-24-x-am.jsonl (95,341 bytes, 68 records)
+Source report: 2026-11-24-AM.md (X For You discovery sweep,
+morning run). 100 feed rows (0 promoted, 0 trading bots
+counted; 1 trading-bot post in the refreshed feed flagged
+and never opened per the standing exclusion), watchlist 115
+posts (60 NEW + 55 SEEN). 35 dossier records + 33
+inventoried-only, all 68 ID-keyed, 0 slug-keyed. Verdicts as
+printed: TEST 25, LEARN-ONLY 10, INVENTORIED 33. 1 duplicate
+skipped: 2125250590704034223 (SumerSports pressure post),
+already held as the watermark record in the 2026-11-24
+x-analytics AM delta. 1 health item skipped per the
+news-only rule (HaydenWinks, Jeremiyah Love ankle). Internal
+report inconsistency flagged: the gap audit claims 71
+unique NEW posts with IDs, but post 2125235492765696197 is
+both a feed row and a watchlist NEW post, so the true unique
+count is 70 - exactly what the appends contain; no items
+invented. Named loss: 89 feed rows with author and payload
+but no status IDs (browser route limitation); payloads
+preserved in the run feed-inventory.md. Strongest: EVstrike
+free tier, nfl_simulator net lucky wins via nflverse,
+SumerSports QB pressure sensitivity, TejF Washington nickel
+defense. Motif spot-verified: 68 lines, 16 keys in canonical
+order, 0 em/en dashes, headline items present.
+Running corpus total: 14,286 records.
+## 2026-11-24 IG For You PM delta
+
+File: delta-2026-11-24-ig-pm.jsonl (49,640 bytes, 70 records)
+Source report: 2026-11-24-PM.md (Instagram For You discovery
+sweep, evening run). 86 feed positions: 70 NEW organic (all
+with shortcodes) + 16 ads excluded (all NOCODE; 3 relevant
+recorded in the report only: YouTube TV Sunday Ticket $48
+ends Nov 30, Base44 repeat, HeyGen). 20 dossier records + 50
+inventoried-only, all 70 ID-keyed by shortcode, 0 slug-keyed,
+0 duplicates skipped (verified by exact shortcode match
+against the full local corpus, all lanes, before writing).
+Verdicts as printed: TEST 1, CONTEXT-ONLY 69 (dossier 06
+carries its printed parenthetical: Kit pattern reference,
+deadline Dec 13, 2026 noted). 15 of the 50 inventoried also
+received browser deep reads (first-35-organic window).
+Headline: @ariacodez DgF2VgTKl3- "Uncensored AI On Your
+Phone" - the run's only tool post is a nameless comment-gate
+funnel; PocketPal AI (a-ghorbani/pocketpal-ai, MIT, about
+9.8K stars, v1.23.0) recorded as a CANDIDATE match from one
+commenter's comparison, verified only via secondary README
+snapshots dated 2026-11-24, not a direct repo read; the
+creator's actual gated setup stays UNRESOLVED by design (the
+gate requires commenting, which the sweep's read-only rules
+forbid). No count discrepancies: the report's count proof
+(70 NEW, 0 duplicates, 50/50 inventoried with codes) matches
+the records written exactly. Gaps carried from the report:
+spoken payload unrecovered across the run (reels muted, no
+subtitles); two inventoried frames never loaded
+(DgI9Umnsbil, DgI-otIpYA_; captions recovered for both);
+per-slide gaps on DgIcRy3mqcu, DgGPo6TGGSo, DgDsSNYkwrZ;
+roster and news claims left UNVERIFIED as printed (Marte,
+Buechele, Sato, Mustapha fine, Morejon, Skubal terms,
+Dobbins suspension, Panettiere estate figures, Huang
+"record" claim). Motif spot-verified: 70 lines, 16 keys in
+canonical order, 0 em/en dashes, headline item present.
+Running corpus total: 14,356 records.
+## 2026-11-24 X For You PM delta
+
+File: delta-2026-11-24-x-pm.jsonl (109,004 bytes, 82 records)
+Source report: 2026-11-24-PM.md (X For You discovery sweep,
+evening run). Feed 102 rows (0 Promoted in timeline; 4
+trading-bot posts skipped unopened plus 5 trading-related
+posts not opened, per the standing exclusion), watchlist
+116 posts (71 NEW + 45 SEEN). 28 dossier records + 54
+inventoried-only, all 82 ID-keyed, 0 slug-keyed, 0
+duplicates skipped (verified by exact status-ID match
+against the full local corpus, all lanes, before writing).
+Verdicts as printed: TEST 15, LEARN-ONLY 7, WATCH 4,
+ADOPT 1, CONTEXT-ONLY 1, INVENTORIED 54. MeMo note: this
+run's MeMo post (@simplifyinAI, 2125167807792918651)
+carries a different status ID from the 2026-11-23 X AM
+record (@thesupermannx, 2124755826967740620), so it is a
+new record, not a duplicate; its record carries the
+NUS-led provenance correction. No count discrepancies:
+the report's count proof (21 dossiers covering 28 posts,
+54 inventoried-only with IDs) matches the records written
+exactly. Named losses carried from the report: about 90
+feed rows inventoried by author and paraphrased payload
+but without status IDs (browser route limitation;
+payloads preserved in the run's feed-inventory.md); chart
+values unreadable via x_search in W1 (QB EPA by quarter,
+sacks ledger), W5 (Statyx corner/safety/TE boards), and
+W9 (Timo Week 12 leverage boards), dossiered at method
+level with no values claimed. Health items stayed
+news-only in the report and were not recorded (Josh
+Jacobs questionable, finger; Kenneth Walker return
+timeline UNVERIFIED; Week 12 storm flags). Strongest:
+Rams dime dossier completed from two sides (F7
+@benlinsey_ dime share 43.5% plus W7 @The_Coach_A Shula
+mechanism), SumerSports time-to-pressure and tackler
+boards (W2, W4), Timo Week 12 playoff leverage (W9),
+MeMo (F10). Motif spot-verified: 82 lines, 16 keys in
+canonical order, 0 em/en dashes, headline items present.
+Running corpus total: 14,438 records.

@@ -1051,6 +1051,31 @@ class GSEIntelligenceMCPServer:
                     "properties": {},
                 },
             },
+            {
+                "name": "evaluate_v54_wave_ah_empirical_backtests_and_week12_live",
+                "description": "Evaluate Sovereign V54 Wave AH real-data empirical backtests (BK-417..BK-428): 2026 W1-W11 35-yd dynamic kickoff EP, Deserve-to-Win luck filter, State-Matched CopulaCPTS, 12,128-dropback OL/DL Ridge trench, 19,924-play FTN matrix, 2.75x Key-3 Dixon-Coles tail, live Week 12 AS-OF Open-Meteo aerodynamics & injuries, PageIndex tree vs flat RAG A/B, and rescued Foundry/Motif integrity.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "raw_score_pts": {"type": "number", "default": 6.0},
+                        "pre_snap_ep": {"type": "number", "default": 2.0},
+                    },
+                },
+            },
+            {
+                "name": "verify_trustless_receipt_chain_and_ots_commitment",
+                "description": "Locally verify SHA-256 receipt hash chain, pre-kickoff SEALED privacy (fail closed on pre-kickoff selection leaks), and binary OpenTimestamps (.ots) header & SHA-256 commitment (BK-427).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "receipts": {"type": "array"},
+                        "verify_utc": {"type": "string"},
+                        "ots_hex": {"type": "string"},
+                        "expected_root_hex": {"type": "string"},
+                    },
+                    "required": ["receipts"],
+                },
+            },
         ]
 
     @staticmethod
@@ -1059,13 +1084,13 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://engine/status",
                 "name": "GSE Engine Status",
-                "description": "Live inventory of 416 verified kernels (BK-01..BK-416), 85 deduplicated alphaXiv papers, 553 deduplicated GitHub repos, 14,437 deduplicated 60-day Motif corpus, 6,991 Foundry primitives, 92 Mem0 lessons, 10,286+ equations, and 91/91 OOS proofs.",
+                "description": "Live inventory of 428 verified kernels (BK-01..BK-428), deduplicated alphaXiv papers (85 core + 33 Wave-AH discovered / 48 feed IDs), 553 deduplicated GitHub repos, 14,437 deduplicated 60-day Motif corpus, 6,991 Foundry primitives, 92 Mem0 lessons, 10,298+ equations, and 92/92 OOS proofs.",
                 "mimeType": "application/json",
             },
             {
                 "uri": "gse://kernels/registry",
                 "name": "Verified Book-to-Math Kernel Registry",
-                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AG/GH39/553-Repo/Foundry/nflverse-20/bayesRatings/260-metric/V48..V53 mathematical kernels (BK-01..BK-416).",
+                "description": "All verified book/paper/sweep/alphaXiv/Wave-AA..AH/GH39/553-Repo/Foundry/nflverse-20/bayesRatings/260-metric/V48..V54 mathematical kernels (BK-01..BK-428).",
                 "mimeType": "application/json",
             },
             {
@@ -1077,7 +1102,7 @@ class GSEIntelligenceMCPServer:
             {
                 "uri": "gse://validation/latest",
                 "name": "Latest Zero-Book-Copying OOS Validation Proofs",
-                "description": "Latest V52 60-Day Sweep Reconciliation (Wave AG, Phase 116), V51 18-Pillar 85-Paper & Section 9-11 Master Scoreboard, V50 5-Gate 84-Paper Lockstep (Wave AF), V49 Motif-14438/MeMo/GB-LA, V48 Omega-v4/Line-Free-FWL/Closed-Loop-RGI, and V46 Universal 5-Surface results.",
+                "description": "Latest V54 Wave AH Deep Leverage & Live Week 12 Audit (Phase 120, BK-417..BK-428), V53 19-Pillar Real-2026 Scoreboard, V52 60-Day Sweep Reconciliation (Wave AG, Phase 116), V51 18-Pillar 85-Paper & Section 9-11 Master Scoreboard, V50 5-Gate 84-Paper Lockstep (Wave AF), V49 Motif-14438/MeMo/GB-LA, V48 Omega-v4/Line-Free-FWL/Closed-Loop-RGI, and V46 Universal 5-Surface results.",
                 "mimeType": "application/json",
             },
         ]
@@ -2355,6 +2380,34 @@ class GSEIntelligenceMCPServer:
                 "thousand_equation_matrix_count": eq_cnt,
                 "v53_scoreboard": sb,
             }
+        elif name == "evaluate_v54_wave_ah_empirical_backtests_and_week12_live":
+            from intelligence.gse_unified_sovereign_engine import GSESovereignMasterEngine
+
+            surf14 = GSESovereignMasterEngine().evaluate_v54_wave_ah_empirical_and_connector_lockstep(
+                raw_score_pts=float(arguments.get("raw_score_pts", 6.0)),
+                pre_snap_ep=float(arguments.get("pre_snap_ep", 2.0)),
+            )
+            p120 = REPO_ROOT / "data" / "engine" / "phase120_v54_wave_ah_deep_leverage_master_audit_2026_11_25.json"
+            res = {
+                "ok": True,
+                "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V54",
+                "surface_14_wave_ah": surf14,
+                "phase120_audit": json.loads(p120.read_text(encoding="utf-8")) if p120.exists() else None,
+            }
+        elif name == "verify_trustless_receipt_chain_and_ots_commitment":
+            from intelligence.models.wave_ah_empirical_backtests_and_live_connectors_v54 import (
+                bk427_galaxy_proof_mcp_local_receipt_and_ots_verifier,
+            )
+
+            ots_hex = arguments.get("ots_hex")
+            ots_bytes = bytes.fromhex(str(ots_hex)) if ots_hex else None
+            ver = bk427_galaxy_proof_mcp_local_receipt_and_ots_verifier(
+                receipts=list(arguments.get("receipts") or []),
+                verify_utc=arguments.get("verify_utc"),
+                ots_bytes=ots_bytes,
+                expected_root_hex=arguments.get("expected_root_hex"),
+            )
+            res = {"ok": True, "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V54", "verification": ver}
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -2391,6 +2444,7 @@ class GSEIntelligenceMCPServer:
                 "v51_18pillar_universe_proof_present": (REPO_ROOT / "data" / "engine" / "phase115_v51_master_scoreboard_2026_11_24.json").exists(),
                 "v52_60day_sweep_proof_present": (REPO_ROOT / "data" / "engine" / "phase116_v52_60day_master_sweep_lockstep_audit_2026_11_25.json").exists(),
                 "v53_19pillar_real2026_sweep_proof_present": (REPO_ROOT / "data" / "engine" / "phase118_v52_master_scoreboard_2026_11_24.json").exists(),
+                "v54_wave_ah_deep_leverage_proof_present": (REPO_ROOT / "data" / "engine" / "phase120_v54_wave_ah_deep_leverage_master_audit_2026_11_25.json").exists(),
                 "sanctioned_llm_channels": len(self.llm_router.channels),
             }
         elif uri == "gse://kernels/registry":
@@ -2415,7 +2469,9 @@ class GSEIntelligenceMCPServer:
             p115 = REPO_ROOT / "data" / "engine" / "phase115_v51_master_scoreboard_2026_11_24.json"
             p116 = REPO_ROOT / "data" / "engine" / "phase116_v52_60day_master_sweep_lockstep_audit_2026_11_25.json"
             p119 = REPO_ROOT / "data" / "engine" / "phase118_v52_master_scoreboard_2026_11_24.json"
+            p120 = REPO_ROOT / "data" / "engine" / "phase120_v54_wave_ah_deep_leverage_master_audit_2026_11_25.json"
             payload = {
+                "v54_wave_ah_deep_leverage_scoreboard": json.loads(p120.read_text(encoding="utf-8")) if p120.exists() else None,
                 "v53_19pillar_real2026_sweep_scoreboard": json.loads(p119.read_text(encoding="utf-8")) if p119.exists() else None,
                 "v52_60day_sweep_scoreboard": json.loads(p116.read_text(encoding="utf-8")) if p116.exists() else None,
                 "v51_18pillar_universe_scoreboard": json.loads(p115.read_text(encoding="utf-8")) if p115.exists() else None,

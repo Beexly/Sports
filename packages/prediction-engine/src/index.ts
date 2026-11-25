@@ -6203,3 +6203,20 @@ export {
   type WeatherFeatures,
   type WeatherDeps,
 } from "./nfl/weather-edge.js";
+
+// Wave AH Empirical Bridge (BK-417..BK-419, BK-427) -- pure line-free TS primitives
+export {
+  computeDynamicKickoffNetEp,
+  stripTurnoverAndOpponentFgLuck,
+  computeStateMatchedCopulaCptsQuantile,
+  verifyReceiptChainAndOtsDigest,
+  type KickoffEra,
+  type DynamicKickoffEpInput,
+  type DynamicKickoffEpResult,
+  type LuckRegressionInput,
+  type LuckRegressionResult,
+  type StateMatchedCopulaInput,
+  type StateMatchedCopulaResult,
+  type ReceiptChainEntry,
+  type ReceiptAndOtsVerificationResult,
+} from "./wave-ah-empirical-bridge.js";

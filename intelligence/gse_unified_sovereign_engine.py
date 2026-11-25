@@ -20,6 +20,7 @@ Surfaces exposed:
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -232,6 +233,7 @@ PROOF_ARTIFACTS = {
     "phase117_sweep60day_warehouse_v53": REPO_ROOT / "data" / "engine" / "phase116_sweep60day_553repos_foundry_warehouse_v52_2026_11_24.json",
     "phase118_real2026_sweep60day_kernels_v53": REPO_ROOT / "data" / "engine" / "phase117_real2026_sweep60day_kernels_audit_2026_11_24.json",
     "phase119_v53_master_scoreboard": REPO_ROOT / "data" / "engine" / "phase118_v52_master_scoreboard_2026_11_24.json",
+    "phase120_v54_wave_ah_deep_leverage_audit": REPO_ROOT / "data" / "engine" / "phase120_v54_wave_ah_deep_leverage_master_audit_2026_11_25.json",
 }
 
 
@@ -255,13 +257,64 @@ class GSESovereignMasterEngine:
             eq_count = int(eq_obj.get("total_equations") or len(eq_obj.get("equations", [])))
         artifact_status = {k: p.exists() for k, p in PROOF_ARTIFACTS.items()}
         return {
-            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V53",
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V54",
             "zero_book_shrinkage": True,
             "verified_kernels_count": len(kernels),
             "mem0_lessons_count": len(self.memory.lessons),
             "thousand_equation_matrix_count": eq_count,
             "proof_artifacts_present": artifact_status,
             "all_core_proofs_present": all(artifact_status.values()),
+        }
+
+    def evaluate_v54_wave_ah_empirical_and_connector_lockstep(
+        self,
+        raw_score_pts: float = 6.0,
+        pre_snap_ep: float = 2.0,
+    ) -> Dict[str, Any]:
+        """Surface 14: Sovereign V54 Wave AH Real-Data Empirical Backtests, Week 12 Live Multi-Feed
+        Aerodynamics & Injuries, Rescued Foundry/Motif Corpus & PageIndex A/B (BK-417..BK-428).
+        """
+        from intelligence.models.wave_ah_empirical_backtests_and_live_connectors_v54 import (
+            OTS_HEADER_MAGIC,
+            bk423_asof_openmeteo_week12_aerodynamic_weather_gate,
+            bk425_pageindex_hierarchical_tree_vs_flat_rag_ab_benchmark,
+            bk426_foundry_tierb_6991_and_motif_sweep_synthesizer,
+            bk427_galaxy_proof_mcp_local_receipt_and_ots_verifier,
+            compute_era_kickoff_net_ep,
+            compute_luck_adjusted_margin_and_epa,
+        )
+
+        ko_dyn = compute_era_kickoff_net_ep(raw_score_pts, pre_snap_ep, era="dynamic_2025_2026_35yd")
+        ko_leg = compute_era_kickoff_net_ep(raw_score_pts, pre_snap_ep, era="legacy_25yd")
+        luck_sample = compute_luck_adjusted_margin_and_epa(-4.0, 2.0, 2.0, 9.0, 6.4)
+        w12_wx = bk423_asof_openmeteo_week12_aerodynamic_weather_gate()
+        rag_ab = bk425_pageindex_hierarchical_tree_vs_flat_rag_ab_benchmark()
+        rescued = bk426_foundry_tierb_6991_and_motif_sweep_synthesizer()
+        payload_canon = json.dumps({"model": "track1", "pick_id": "gse_w12_surface14"}, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+        digest = hashlib.sha256(payload_canon.encode("utf-8")).hexdigest()
+        ots_blob = OTS_HEADER_MAGIC + b"\x01\x08" + bytes.fromhex(digest) + b"\x00\x83\xdf\xe3\x0d\x2e\xf9\x0c\x8e\x02\x01a"
+        receipt_chk = bk427_galaxy_proof_mcp_local_receipt_and_ots_verifier(
+            [{"payload": {"model": "track1", "pick_id": "gse_w12_surface14"}, "content_hash": digest, "prev_hash": "0" * 64, "kickoff_utc": "2026-11-29T18:00:00Z"}],
+            verify_utc="2026-11-25T07:45:00Z",
+            ots_bytes=ots_blob,
+            expected_root_hex=digest,
+        )
+        return {
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V54",
+            "phase": "Phase 120",
+            "kernels_range": "BK-417..BK-428",
+            "dynamic_kickoff_35yd_ep": ko_dyn,
+            "legacy_kickoff_25yd_ep": ko_leg,
+            "ep_compression_vs_25yd": round(ko_leg["net_next_possession_ep"] - ko_dyn["net_next_possession_ep"], 6),
+            "luck_regression_sample": luck_sample,
+            "week12_live_weather": {
+                "week12_games_evaluated": w12_wx.get("week12_games_evaluated"),
+                "as_of_leak_free": w12_wx.get("as_of_leak_free"),
+                "high_wind_or_gust_alerts": w12_wx.get("high_wind_or_gust_alerts"),
+            },
+            "pageindex_vs_flat_rag_ab": rag_ab,
+            "foundry_motif_rescued": rescued,
+            "trustless_receipt_ots": receipt_chk,
         }
 
     def evaluate_v53_real2026_sweep_sim_dynamic_bt_and_19pillar(self) -> Dict[str, Any]:

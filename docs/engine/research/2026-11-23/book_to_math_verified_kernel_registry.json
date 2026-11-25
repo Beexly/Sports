@@ -1,6 +1,6 @@
 {
   "schema": "gse.book_to_math_verified_kernel_registry.v1",
-  "generated_utc": "2026-11-25T06:51:36Z",
+  "generated_utc": "2026-11-25T08:16:10Z",
   "module": "intelligence/kernels/book_synthesized_alpha_kernels.py",
   "kernels": [
     {
@@ -3967,7 +3967,91 @@
       "source": "AGENTS.md Sections 1-4 + Sovereign V53",
       "implementation": "intelligence/models/phase118_v52_sweep60day_master_retraining.py::run_phase118_v52_master_retraining",
       "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-417",
+      "name": "Empirical 2026 W1-W11 Dynamic Kickoff (35-yd TB) vs Legacy Net-of-Next-Possession EP",
+      "source": "nflverse play_by_play_2026.parquet (1,691 W1-W11 kickoffs, CC-BY-4.0) + PR #618",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk417_empirical_dynamic_kickoff_35yd_vs_legacy_ep",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-418",
+      "name": "Deserve-to-Win Fumble-Recovery & Opponent-FG-Miss Luck Filter + Walk-Forward Audit",
+      "source": "dgrifka/nfl_simulator + @sfdata9ers + 2026 PBP & 1999-2025 harness",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk418_deserve_to_win_turnover_and_opp_fg_luck_filter",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-419",
+      "name": "State-Matched CopulaCPTS Multi-Horizon Conformal Trajectory Predictor",
+      "source": "arXiv:2610.19484 + arXiv:2212.03281 CopulaCPTS + arXiv:2611.12004",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk419_state_matched_copulacpts_trajectory_conformal",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-420",
+      "name": "Opponent-Adjusted OL Pass Protection & DL Pass Rush Ridge Deconvolution (2026 W1-W11)",
+      "source": "arXiv:2604.01491 (Penn) + nflverse CC-BY-4.0 12,128 dropbacks",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk420_opponent_adjusted_trench_ridge_deconvolution",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-421",
+      "name": "FTN 2026 W1-W11 Motion x Play-Action x RPO x Blitz-Box Empirical Interaction Matrix",
+      "source": "FTN charting via nflverse (CC-BY-SA-4.0 internal modeling, 19,924 plays)",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk421_ftn_w11_motion_playaction_blitz_box_matrix",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-422",
+      "name": "Normalized Dixon-Coles Low-Score & Key-Number 2.75x NFL Tail OOS Backtest (2016-2025)",
+      "source": "Dixon & Coles (1997) + Real NFL 2016-2025 Harness (n=1,552 fit / 1,087 OOS)",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk422_dixon_coles_real_nfl_low_score_and_key_number_backtest",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-423",
+      "name": "AS-OF Open-Meteo Week 12 Aerodynamic Air-Density, Gust & Roof-Posture Weather Gate",
+      "source": "Open-Meteo Forecast API (CC-BY-4.0) + ESPN W12 Scoreboard + StadiumRegistry",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk423_asof_openmeteo_week12_aerodynamic_weather_gate",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-424",
+      "name": "32-Team 2026 W1-W11 PBP Hidden Yardage, Red-Zone TD%, 3rd-Down% & OL Penalty Overlay",
+      "source": "nflverse CC-BY-4.0 PBP 32-team situational audit (cross-checked vs W11 pack)",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk424_pfr_hidden_yardage_redzone_and_ol_penalty_overlay",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-425",
+      "name": "PageIndex Hierarchical Section-Tree vs Flat Chunk RAG Head-to-Head A/B Benchmark",
+      "source": "VectifyAI/PageIndex + arXiv:2610.06902 + 2611.29966 (lane-github.md high-priority TEST)",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk425_pageindex_hierarchical_tree_vs_flat_rag_ab_benchmark",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-426",
+      "name": "Rescued Foundry Tier-B Manifest/Primitive & Motif Sweep Multi-Branch Integrity Auditor",
+      "source": "origin/motif/foundry-tierb-2026-11-14 (40 batches) + origin/motif/sweep-ingestion-2026-11-14",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk426_foundry_tierb_6991_and_motif_sweep_synthesizer",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-427",
+      "name": "Trustless Local SHA-256 Receipt Chain, Sealed Privacy & Binary OpenTimestamps Verifier",
+      "source": "galaxy-proof-mcp + gse-ots-anchor (packages/prediction-engine/src/ots-anchor.ts)",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk427_galaxy_proof_mcp_local_receipt_and_ots_verifier",
+      "status": "VERIFIED_IN_TESTS"
+    },
+    {
+      "id": "BK-428",
+      "name": "Sleeper 24h Roster Velocity x W1-W11 Snap Deltas x Live Week 12 Injury Shock Detector",
+      "source": "Sleeper API v1 + nflverse snap_counts_2026 (W11) + injuries_2026 (W12)",
+      "implementation": "intelligence/models/wave_ah_empirical_backtests_and_live_connectors_v54.py::bk428_sleeper_velocity_and_w12_snap_injury_shock_detector",
+      "status": "VERIFIED_IN_TESTS"
     }
   ],
-  "total_verified_kernels": 416
+  "total_verified_kernels": 428
 }

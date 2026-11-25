@@ -1,11 +1,11 @@
 {
   "schema_version": "GSE-THOUSAND-EQUATION-MATRIX-v2.0",
   "generated_at_utc": "2026-11-25T07:57:03Z",
-  "total_equations": 10286,
-  "citable_verified_count": 2630,
+  "total_equations": 10298,
+  "citable_verified_count": 2642,
   "computed_count": 5359,
   "inference_quarantined_count": 2172,
-  "load_bearing_count": 7989,
+  "load_bearing_count": 8001,
   "categories": {
     "A": "Fluid, Environmental & Aerodynamic Dynamics",
     "B": "Biomechanical & Kinetic Fatigue Translation",
@@ -154974,7 +154974,139 @@
       "verificationStatus": "CITABLE_VERIFIED",
       "load_bearing": true,
       "production_allowed": true
+    },
+    {
+      "id": "EQ-WAH-001",
+      "family": "F_WAH_Dynamic_Kickoff_Empirical",
+      "family_name": "Empirical 2026 35-yd Dynamic Kickoff Next-Drive Expected Points",
+      "name": "Era-Calibrated Net-of-Next-Possession Scoring Value",
+      "formula": "EP_net(s, era) = E[Pts_gross] - (p_TB * EP_TB + (1 - p_TB) * EP_ret); 2026 W11 p_TB = 0.1579, delta_vs_25yd = -0.2653",
+      "source": "BK-417 nflverse play_by_play_2026.parquet (n=1691 kickoffs)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAH-002",
+      "family": "F_WAH_Deserve_To_Win_Luck",
+      "family_name": "Binomial Fumble-Recovery & Opponent-FG-Miss Luck Residualization",
+      "name": "Line-Free Luck-Adjusted Team Skill Margin",
+      "formula": "M_skill = M_raw - 4.46*(0.5*F_tot - F_lost) - (FGOE_opp_exp - FG_opp_pts)",
+      "source": "BK-418 dgrifka/nfl_simulator + @sfdata9ers (2026 rho 0.5024 -> 0.5470)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAH-003",
+      "family": "F_WAH_State_Matched_CopulaCPTS",
+      "family_name": "State-Matched Multi-Horizon Copula Conformal Prediction",
+      "name": "RBF Context-Weighted Empirical Copula Quantile Radius",
+      "formula": "w_i propto exp(-||z_tgt - z_i||^2/(2*h^2)); u* = Q_{1-alpha}^w(max_j F_j^w(r_{i,j})); r_j = (F_j^w)^{-1}(u*)",
+      "source": "BK-419 arXiv:2610.19484 + arXiv:2212.03281 CopulaCPTS",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAH-004",
+      "family": "F_WAH_Opponent_Adj_Trench",
+      "family_name": "Ridge Paired-Comparison OL Pass Protection & DL Disruption Deconvolution",
+      "name": "Zero-Sum Centered Weighted Ridge Trench Linear System",
+      "formula": "(X^T W X + lambda I) theta = X^T W y; y_ij = mu + beta_{DL,j} - alpha_{OL,i}, sum alpha = sum beta = 0",
+      "source": "BK-420 arXiv:2604.01491 (Penn) + 12,128 dropbacks",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAH-005",
+      "family": "F_WAH_FTN_Scheme_Box_Matrix",
+      "family_name": "FTN Motion x Play-Action x Blitz-Box Conditional EPA Surface",
+      "name": "Conditional Play-Type EPA Lift Under Blitz & Box Density",
+      "formula": "Delta_EPA_scheme(c) = E[EPA | scheme=c, W] - E[EPA | scheme!=c, W]; PA +0.0651, Blitz -0.0468",
+      "source": "BK-421 FTN charting 2026 W1-W11 (19,924 plays)",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAH-006",
+      "family": "F_WAH_Key3_Tail_Mass",
+      "family_name": "Empirical Key-Number Excess Margin Mass vs Continuous Gaussian",
+      "name": "Key-3 Discrete Tail Multiplier Audit on Blind OOS NFL Games",
+      "formula": "R_3 = P_emp(|M|=3) / Phi_bin(2.5, 3.5) = 0.14811 / 0.05378 = 2.754x (n=1,087 OOS)",
+      "source": "BK-422 Dixon-Coles & Real NFL Margin OOS Backtest",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAH-007",
+      "family": "F_WAH_AsOf_Aerodynamic_Weather",
+      "family_name": "AS-OF Open-Meteo Dry-Air Density & Gust Turbulence Factor",
+      "name": "Dry-Air Drag Density Ratio and Roof-Gated Effective Wind",
+      "formula": "rho/rho_0 = (P/1013.25)*(288.15/T_K); w_eff = (1 - 1_{indoor})*(0.65 w + 0.35 w_gust), t_freeze <= t_kickoff",
+      "source": "BK-423 Open-Meteo CC-BY-4.0 + gse-weather-edge",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAH-008",
+      "family": "F_WAH_Hidden_Yardage_Index",
+      "family_name": "Red-Zone TD, 3rd-Down, OL Penalty Drag & Return Hidden Points",
+      "name": "Line-Free 32-Team Situational Execution Composite",
+      "formula": "H_idx = 8*(RZ_TD - 0.55) + 12*(3D - 0.40) - 0.45*(OL_pen/G - 2.8) + 0.015*(RetYds/G - 90)",
+      "source": "BK-424 nflverse 2026 W1-W11 32-team PBP",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAH-009",
+      "family": "F_WAH_PageIndex_Tree_RAG",
+      "family_name": "Hierarchical Section-Tree Breadcrumb BM25 Index Compression",
+      "name": "Structural Node Compression Under Matched Recall & MRR",
+      "formula": "Compression = 1 - |Nodes_tree| / |Chunks_flat| = 61.75% at Recall@5 = 1.000, MRR@5 = 1.000",
+      "source": "BK-425 VectifyAI/PageIndex + arXiv:2610.06902 A/B Benchmark",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAH-010",
+      "family": "F_WAH_Foundry_Motif_Integrity",
+      "family_name": "Multi-Branch Rescued Corpus & Foundry Tier-B Completeness Conservation",
+      "name": "Rescued Branch File & Primitive Inventory Accounting Law",
+      "formula": "N_disk_prims = 12,569; N_batches = 40; N_sweep_jsonl = 50; 0 unverified secrets or licenses",
+      "source": "BK-426 Foundry Tier-B + Motif Sweep Rescued Branches",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAH-011",
+      "family": "F_WAH_Trustless_OTS_Receipt",
+      "family_name": "SHA-256 Recursive Hash-Chain & Binary OpenTimestamps Header Invariant",
+      "name": "Tamper-Evident Pre-Kickoff Sealed Commitment Verification",
+      "formula": "H_t = SHA256(H_{t-1} || ':' || SHA256(canon(payload_t))); magic=OTS_31B, op=0x08, t_now < t_kick => SEALED",
+      "source": "BK-427 galaxy-proof-mcp + gse-ots-anchor",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
+    },
+    {
+      "id": "EQ-WAH-012",
+      "family": "F_WAH_Role_Shock_Velocity",
+      "family_name": "Snap-Share L1-vs-L4 Innovation Joined to Live Injury & Add/Drop Velocity",
+      "name": "Pre-Lock Vacancy & Snap Role-Shock Detection Trigger",
+      "formula": "Delta_snap = pct_L1 - pct_L4; flag when |Delta_snap| >= 0.25 or status in {Out, Doubtful, DNP}",
+      "source": "BK-428 Sleeper v1 + nflverse snap_counts W11 + injuries W12",
+      "verificationStatus": "CITABLE_VERIFIED",
+      "load_bearing": true,
+      "production_allowed": true
     }
   ],
-  "matrix_sha256": "7c41e43e7c4ff8436b6a858065f732359a20fab5aef2405aff42c29974080195"
+  "matrix_sha256": "6f2b55ba87b261133f50f1fef35309188d39604c185daf493aea39848e77de54"
 }

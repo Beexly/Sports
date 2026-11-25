@@ -1,0 +1,87 @@
+{
+  "attribution": "Data from nflverse (https://github.com/nflverse), CC-BY-4.0; FTN charting CC-BY-SA-4.0 internal modeling only",
+  "files": {
+    "ftn_charting_2026.parquet": {
+      "bytes": 335267,
+      "cols": 29,
+      "license": "CC-BY-SA-4.0",
+      "local_rel_path": "data/nflverse/pbp/w11_w12_live/ftn_charting_2026.parquet",
+      "max_week": 11,
+      "rows": 27470,
+      "sha256": "c1fb485fa868aeccdc9d85f9fd09915219e5e271478c268c11c57db5aca14e02",
+      "source_id": "nflverse-ftn-internal",
+      "status": "DOWNLOADED",
+      "unique_games": null,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet"
+    },
+    "injuries_2026.parquet": {
+      "bytes": 70637,
+      "cols": 16,
+      "license": "CC-BY-4.0",
+      "local_rel_path": "data/nflverse/pbp/w11_w12_live/injuries_2026.parquet",
+      "max_week": 12,
+      "rows": 3585,
+      "sha256": "6de85977230202d9b052346496f5f508f9da7c3b6ad981556f8d3cd775d49a9e",
+      "source_id": "nflverse",
+      "status": "DOWNLOADED",
+      "unique_games": null,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet"
+    },
+    "play_by_play_2026.parquet": {
+      "bytes": 13097328,
+      "cols": 372,
+      "license": "CC-BY-4.0",
+      "local_rel_path": "data/nflverse/pbp/w11_w12_live/play_by_play_2026.parquet",
+      "max_week": 11,
+      "rows": 28467,
+      "sha256": "b74af456d30b27138744f885d9a1d38de03664a4d5b6fae5fc55b23d6fc63488",
+      "source_id": "nflverse",
+      "status": "DOWNLOADED",
+      "unique_games": 163,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet"
+    },
+    "snap_counts_2026.parquet": {
+      "bytes": 152479,
+      "cols": 16,
+      "license": "CC-BY-4.0",
+      "local_rel_path": "data/nflverse/pbp/w11_w12_live/snap_counts_2026.parquet",
+      "max_week": 11,
+      "rows": 15217,
+      "sha256": "ef0897b31ad563191aec8f63da3addb004a18ef9e50f99595185b297bd63f5a7",
+      "source_id": "nflverse",
+      "status": "DOWNLOADED",
+      "unique_games": 163,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet"
+    },
+    "stats_player_week_2026.parquet": {
+      "bytes": 567427,
+      "cols": 150,
+      "license": "CC-BY-4.0",
+      "local_rel_path": "data/nflverse/pbp/w11_w12_live/stats_player_week_2026.parquet",
+      "max_week": 11,
+      "rows": 11339,
+      "sha256": "3d07f04c92fd9c77b1f7f6b033b2b1900f0c5d96d83c6fafa93266ec683b6e71",
+      "source_id": "nflverse",
+      "status": "DOWNLOADED",
+      "unique_games": 163,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.parquet"
+    },
+    "stats_team_week_2026.parquet": {
+      "bytes": 99866,
+      "cols": 138,
+      "license": "CC-BY-4.0",
+      "local_rel_path": "data/nflverse/pbp/w11_w12_live/stats_team_week_2026.parquet",
+      "max_week": 11,
+      "rows": 326,
+      "sha256": "4fc169a65bf3b0a96df193c5bc515f224980797599df9a3897b47299a53ca806",
+      "source_id": "nflverse",
+      "status": "DOWNLOADED",
+      "unique_games": 163,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.parquet"
+    }
+  },
+  "harvested_utc": "2026-11-25T07:41:57Z",
+  "pfr_advstats_automation_skipped": true,
+  "sacred_w1_w10_fixture_untouched": true,
+  "schema_version": "gse_nflverse_w11_w12_live_manifest_v1"
+}
