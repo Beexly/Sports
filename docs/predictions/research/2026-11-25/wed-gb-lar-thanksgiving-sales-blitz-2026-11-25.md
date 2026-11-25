@@ -44,13 +44,13 @@ When Sean McVay loses his interior pocket and outside alpha WRs indoors at SoFi,
 **Post 3 (The Chris Shula 6-DB Umbrella vs Green Bay):**
 2. On the other side, Chris Shula is running 6+ defensive backs on 43.5 out of every 100 snaps (FTN 2026 charting; league average is 6.7) while still fielding a top-tier run defense.
 
-Green Bay enters ranked #32 of 32 in 2026 nflverse rush EPA/play (-0.220 EPA/rush through Week 10) with Josh Jacobs and three offensive linemen listed Questionable.
+Green Bay enters ranked #32 of 32 in 2026 nflverse rush EPA/play (-0.206 EPA/designed rush through Week 10) with Josh Jacobs OUT, Jayden Reed (IR), and Luke Musgrave (Out).
 
 **Post 4 (Free Sharp Read + Where the Real Edge Sits):**
 Free main-line read from our coach-first desk (zero bookmaker lines fed into the simulation):
 
 Market has LAR -2.5 (-110) and Total 44.5.
-Our pure coach-mind simulation sits at Packers 22.0, Rams 20.4 (Fair Line: GB -1.6, Total 42.4) - pointing toward Packers +2.5 and Under 44.5 on LA's missing WR/OL firepower, while our highest-conviction Official Sniper Releases isolate the exact inline-blocking and pass-catcher role props inside the vault.
+Our pure coach-mind simulation (Dual 10-Day Post-Bye, Josh Jacobs OUT) sits at Packers 22.0, Rams 20.6 (Fair Line: GB -1.45, Total 42.6) - pointing toward Packers +2.5 and Under 44.5 on LA's missing WR/OL firepower, while our highest-conviction Official Sniper Releases isolate the exact GB backfield replacement, inline-blocking, and WR role props inside the vault.
 
 **Post 5 (Direct Offer Ladder CTA):**
 Tonight starts a 5-primetime-game holiday run (GB @ LAR tonight + CHI @ DET, PHI @ DAL, KC @ BUF tomorrow).
@@ -90,7 +90,7 @@ https://www.galaxysportsedge.com/packages
 ### Drop C - `6:35 PM CT` (5 Minutes After Official 6:30 PM ET Inactives)
 Official GB @ LAR inactives are IN for 8:00 PM ET kickoff on Netflix.
 
-Josh Jacobs' active/inactive status + LA sitting both Steve Avila and Coleman Shelton directly locks our final prop allocation tonight.
+With Josh Jacobs OUT for Green Bay + LA sitting both Steve Avila and Coleman Shelton, our final backfield and pass-catcher prop allocation is locked in.
 
 Official GB @ LAR Sniper release + DraftKings Showdown optimal builds are live inside the vault right now:
 - Tonight Primetime Pack ($9 w/ 72h $9 Pro upgrade credit): https://whop.com/checkout/plan_0hpAyNY6P0kCg
@@ -105,7 +105,7 @@ Official GB @ LAR Sniper release + DraftKings Showdown optimal builds are live i
   - Text: `PACKERS AT RAMS TONIGHT (8 PM ET NETFLIX) - 3 ROSTER & COACHING FACTS DRIVING TONIGHT'S GAME`
   - Poll Sticker: `Who covers -2.5 tonight?` [`Rams -2.5` / `Packers +2.5`]
 - **Story 2 (The Breakdown):**
-  - Text: `1. Rams out Puka Nacua + Davante Adams + TE Terrance Ferguson + BOTH interior OL starters (Avila & Shelton). 2. Rams run 6+ DBs on 43.5/100 snaps (FTN) vs GB's #32 nflverse rush EPA (-0.220/rush). 3. Our zero-book coach simulation projects Packers 22.0, Rams 20.4 (Total 42.4) - leaning GB +2.5 & Under 44.5 while isolating the sharpest role props inside the vault.`
+  - Text: `1. Rams out Puka Nacua + Davante Adams + TE Terrance Ferguson + BOTH interior OL starters (Avila & Shelton). 2. Rams run 6+ DBs on 43.5/100 snaps (FTN) vs GB's #32 nflverse rush EPA (-0.206/designed rush) with Josh Jacobs OUT. 3. Our zero-book coach simulation projects Packers 22.0, Rams 20.6 (Total 42.6) - leaning GB +2.5 & Under 44.5 while isolating the sharpest role props inside the vault.`
 - **Story 3 (Free Value Proof):**
   - Screenshot of live `galaxysportsedge.com/ev` refreshed at post time.
   - Text: `Plus 9 NBA + 14 NHL games tonight. 3 live cross-book line gaps unlocked free right now on /ev.`
@@ -115,24 +115,24 @@ Official GB @ LAR Sniper release + DraftKings Showdown optimal builds are live i
   - Link Sticker: `https://www.galaxysportsedge.com/packages`
 
 ### 30-Second Vertical Reel / TikTok / X Video Script
-- **0-4s (Hook):** "Packers at Rams kicks off tonight on Netflix, and if you're only staring at the 2.5-point spread, you're missing what injuries just did to this game script."
-- **4-14s (Meat):** "LA is missing Puka Nacua, Davante Adams, tight end Terrance Ferguson, and both starting interior offensive linemen, Steve Avila and Coleman Shelton. Meanwhile, Chris Shula plays six defensive backs on over forty-three out of every hundred snaps while Green Bay enters dead last in nflverse rush EPA per play."
-- **14-23s (Free Read):** "Built strictly from coaching tendencies and rosters with zero Vegas input, our simulation makes this game Packers 22.0, Rams 20.4 - giving value to Green Bay plus 2.5 and Under 44.5, with our top official plays in the inline-blocking and receiving props."
+- **0-4s (Hook):** "Packers at Rams kicks off tonight on Netflix, and with Josh Jacobs out, the real value on this board just shifted."
+- **4-14s (Meat):** "LA is missing Puka Nacua, Davante Adams, tight end Terrance Ferguson, and both starting interior offensive linemen, Steve Avila and Coleman Shelton. Meanwhile, Chris Shula plays six defensive backs on over forty-three out of every hundred snaps while Green Bay enters dead last in nflverse rush EPA without Josh Jacobs, Jayden Reed, or Luke Musgrave."
+- **14-23s (Free Read):** "Built strictly from coaching tendencies and rosters with zero Vegas input, our simulation makes this game Packers 22.0, Rams 20.6 - giving value to Green Bay plus 2.5 and Under 44.5, with our top official plays in the replacement backfield, inline-blocking, and receiving props."
 - **23-30s (CTA):** "Grab tonight's primetime release for nine bucks - with full nine-dollar credit toward Pro - or get all Thanksgiving games for fourteen at GalaxySportsEdge dot com."
 
 ---
 
 ## 5. Discord / Telegram / Email List Blast (Copy-Paste Ready)
 
-**Subject:** Tonight 8 PM ET (Netflix): GB @ LAR Coach-First 360 Breakdown + Holiday Slate Doors Open ($9 / $14)
+**Subject:** Tonight 8 PM ET (Netflix): GB @ LAR (Josh Jacobs OUT) Coach-First 360 Breakdown + Holiday Slate Doors Open ($9 / $14)
 
 Hey everyone,
 
 Thanksgiving football starts **tonight at 8:00 PM ET on Netflix** with **Packers at Rams** inside SoFi Stadium, alongside a **9-game NBA + 14-game NHL** Thanksgiving Eve board.
 
 **Free Pregame Coach-First Read on GB @ LAR:**
-- **Roster & Trench Reality:** LA is without **Puka Nacua (IR)**, **Davante Adams (IR)**, **Terrance Ferguson (TE, IR)**, and starting interior OL **Steve Avila (Out)** and **Coleman Shelton (Out)**. Green Bay (`#32` in 2026 nflverse rush EPA at `-0.220` EPA/rush) is without **Jayden Reed (IR)** and **Luke Musgrave (Out)** off their bye week.
-- **Pure Coach-Mind Full-Game Projection (`0%` Vegas Input):** **Packers 22.0, Rams 20.4** (`Fair Spread: GB -1.6`, `Fair Total: 42.4`). Compared last against the live `LAR -2.5 (-109)` and `44.5` main board, our coach-first numbers point toward **Packers +2.5** and **Under 44.5**, while our highest-conviction Official Sniper Releases target the two-sided player-prop market where inline pass-protection duty and WR target vacating create clean separation.
+- **Roster & Trench Reality:** **Josh Jacobs is OUT** for Green Bay (`#32` in 2026 nflverse rush EPA at `-0.206` EPA/designed rush), joining **Jayden Reed (IR)** and **Luke Musgrave (Out)**. LA is without **Puka Nacua (IR)**, **Davante Adams (IR)**, **Terrance Ferguson (TE, IR)**, and starting interior OL **Steve Avila (Out)** and **Coleman Shelton (Out)**.
+- **Pure Coach-Mind Full-Game Projection (`0%` Vegas Input, Dual 10-Day Post-Bye):** **Packers 22.0, Rams 20.6** (`Fair Spread: GB -1.45`, `Fair Total: 42.6`). Compared last against the live `LAR -2.5 (-109)` and `44.5` main board, our coach-first numbers point toward **Packers +2.5** and **Under 44.5**, while our highest-conviction Official Sniper Releases target the two-sided player-prop market where Green Bay's Jacobs-free backfield split, inline pass-protection duty, and WR target vacating create clean separation.
 - **Free Bonus Tonight (`/ev`):** Check `https://www.galaxysportsedge.com/ev` live before tip-off/puck-drop for 3 unlocked cross-book pick'em discrepancies across tonight's NBA and NHL slates.
 
 **Unlock Tonight & Thanksgiving:**

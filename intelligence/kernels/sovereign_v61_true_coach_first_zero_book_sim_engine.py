@@ -2824,7 +2824,8 @@ def evaluate_books_last_and_anchor_parlays(
         # Must pass all 8 anti-grift checks (`p_win <= 0.720`, `edge_devig <= 0.120`),
         # carry standard juice (`-145..+125`), and clear starter line floors (zero RB4/WR5 micro-lines!).
         micro_line_veto = (
-            (sk in {"rush_yds", "rush_plus_rec_yds"} and ln_f < 24.5)
+            (sk == "rush_yds" and ln_f < 24.5)
+            or (sk == "rush_plus_rec_yds" and ln_f < 20.5)
             or (sk == "rec_yds" and ln_f < 18.5)
             or (sk == "receptions" and ln_f < 2.5)
             or (sk == "carries" and ln_f < 5.5)
