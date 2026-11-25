@@ -8,6 +8,7 @@ import { getActiveUpcomingWriteups } from "@/lib/writeups/coach-writeup-engine";
 import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 import { loadDoctrineBoard } from "@/lib/board/doctrine-loader";
 import { DoctrineBoardView } from "@/components/board/doctrine-board";
+import { TonightPrimetimeFastDoors } from "@/components/conversion/TonightPrimetimeFastDoors";
 
 export const revalidate = 300;
 
@@ -19,14 +20,24 @@ export const metadata: Metadata = {
     title: "Galaxy Sports Edge | Week 12 NFL Primetime & +EV Scanner",
     description:
       "Tonight GB @ LAR ($9 with 72h Pro credit), 5-Game Thanksgiving ($14), Pro Founding ($39/mo), and free top-3 live Pick'em discrepancies on /ev.",
-    url: "/",
+    url: "https://www.galaxysportsedge.com",
+    siteName: "Galaxy Sports Edge",
     type: "website",
+    images: [
+      {
+        url: "https://www.galaxysportsedge.com/api/og?page=home&v=20261125-w12",
+        width: 1200,
+        height: 630,
+        alt: "Galaxy Sports Edge Live Board",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Galaxy Sports Edge | Week 12 NFL Primetime & +EV Scanner",
     description:
       "Tonight GB @ LAR ($9), Thanksgiving 5-Game ($14), Pro Founding ($39/mo), and free live +EV discrepancies on /ev.",
+    images: ["https://www.galaxysportsedge.com/api/og?page=home&v=20261125-w12"],
   },
 };
 
@@ -60,6 +71,11 @@ export default async function HomePage(): Promise<JSX.Element> {
       </a>
       <main id="main-content" className="relative min-h-screen">
         <RedlineWorld packs={packs} writeups={writeups} initialStage={2} />
+        <div className="relative z-10 border-t border-mineral bg-carbon px-6 pt-10">
+          <div className="mx-auto max-w-5xl">
+            <TonightPrimetimeFastDoors surface="home" />
+          </div>
+        </div>
         <section
           id="doctrine-board"
           data-testid="homepage-doctrine-board"

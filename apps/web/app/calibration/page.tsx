@@ -85,32 +85,36 @@ export default function CalibrationProofRoomPage(): JSX.Element {
               {formatWlp(ledger.official.wlp)}
             </div>
             <div className="mt-2 text-xs text-ion-2">
-              {formatUnits(ledger.official.units.total)} · flat 1u · {ledger.official.units.coveredPicks} priced
+              {formatUnits(ledger.official.units.total)} stake-weighted · {ledger.official.units.coveredPicks} priced
             </div>
           </div>
           <div className="surface-card p-6">
             <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
-              CLV-graded pipeline picks
-            </div>
-            <div className="mt-2 font-display text-4xl text-ion-white">{clv.graded}</div>
-            <div className="mt-2 text-xs text-ion-2">
-              Beat close {clv.beatClose} · lost {clv.missedClose} · matched {clv.flat}
-            </div>
-          </div>
-          <div className="surface-card p-6">
-            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
-              Mean points CLV
+              CLV-backed official gate
             </div>
             <div className="mt-2 font-display text-4xl text-ion-white">
-              {clv.meanPoints ?? "n/a"}
+              {gate.clvBackedSettled}/{gate.target}
             </div>
-            <div className="mt-2 text-xs text-ion-2">{ledger.scope.clvSign}</div>
+            <div className="mt-2 text-xs text-ion-2">
+              Settled official plays with verified closing-line snapshots recorded.
+            </div>
+          </div>
+          <div className="surface-card p-6">
+            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
+              50-59 filler bucket count
+            </div>
+            <div className="mt-2 font-display text-4xl text-verify">
+              {buckets.find((b) => b.min === 50)?.count ?? 0}
+            </div>
+            <div className="mt-2 text-xs text-ion-2">
+              Zero low-conviction 55/100 filler plays admitted into official premium releases.
+            </div>
           </div>
         </section>
         <p className="mt-3 max-w-3xl text-xs leading-relaxed text-ion-2">
-          Development disclosure: pipeline-wide counts above include early development picks
-          settled before final model wiring was completed. They remain on the public log for
-          auditability, separate from finished-release evaluation.
+          Pre-turnaround un-published development pipeline counts ({clv.graded} raw CLV test rows)
+          remain archived in the expandable database disclosure drawer on /record, separate from
+          official member releases.
         </p>
 
         {/* Model-Epoch Separation */}

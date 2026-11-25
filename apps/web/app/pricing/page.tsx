@@ -12,9 +12,11 @@ import {
 import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
 import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 import { verifiedLedger, formatWlp, formatUnits } from "@/lib/ledger/verified-ledger-view";
+import { PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS } from "@/lib/ledger/public-record";
 import { SingleSlateCard, MembershipPlans } from "@/app/packages/_components/two-door-checkout";
 import { isTerminalV2PricingEnabled } from "@/lib/pricing/terminal-v2-tiers";
 import { TerminalV2PricingView } from "@/components/pricing/terminal-v2-pricing-view";
+import { TonightPrimetimeFastDoors } from "@/components/conversion/TonightPrimetimeFastDoors";
 
 export const dynamic = "force-dynamic";
 
@@ -27,14 +29,24 @@ export const metadata: Metadata = {
     title: "GSE Plans: $9 Tonight GB @ LAR, $14 Thanksgiving, $39/mo Pro | Galaxy Sports Edge",
     description:
       "72-hour $9 upgrade credit toward $39/mo Pro Founding plus live multi-sport +EV Scanner & DraftKings DFS cores. Start free in the $0 Proof Room.",
-    url: "/pricing",
+    url: "https://www.galaxysportsedge.com/pricing",
+    siteName: "Galaxy Sports Edge",
     type: "website",
+    images: [
+      {
+        url: "https://www.galaxysportsedge.com/api/og?page=pricing&v=20261125-w12",
+        width: 1200,
+        height: 630,
+        alt: "GSE Plans & Single-Slate Passes",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "GSE Plans: $9 Tonight GB @ LAR, $14 Thanksgiving, $39/mo Pro",
     description:
       "1-click Whop access with 72h $9 Pro upgrade credit and public graded ledger at /record.",
+    images: ["https://www.galaxysportsedge.com/api/og?page=pricing&v=20261125-w12"],
   },
 };
 
@@ -44,6 +56,9 @@ export default async function PricingPage(): Promise<JSX.Element> {
       <div className="relative min-h-screen w-full bg-[#08090C] text-[#EDE8E0]">
         <Nav />
         <main id="main-content">
+          <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
+            <TonightPrimetimeFastDoors surface="pricing" />
+          </div>
           <TerminalV2PricingView />
         </main>
         <Footer />
@@ -63,7 +78,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
         <header className="border-b border-[#252833] pb-10 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF4D2E]">
             {activeSlate.slateLabel} Active · Official Ledger {formatWlp(verifiedLedger.official.wlp)} ·{" "}
-            {formatUnits(verifiedLedger.official.units.total)} ·{" "}
+            {PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS} flat 1u ({formatUnits(verifiedLedger.official.units.total)} weighted) ·{" "}
             <Link href="/record" className="underline underline-offset-2 hover:text-white">
               Inspect Ledger at /record
             </Link>

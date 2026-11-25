@@ -16,14 +16,24 @@ export const metadata: Metadata = {
     title: "Live Multi-Sport +EV & Pick'em Line-Gap Scanner | Galaxy Sports Edge",
     description:
       "Top 3 live PrizePicks vs Underdog line discrepancies always open free across NFL, NBA, NHL, and CFB.",
-    url: "/ev",
+    url: "https://www.galaxysportsedge.com/ev",
+    siteName: "Galaxy Sports Edge",
     type: "website",
+    images: [
+      {
+        url: "https://www.galaxysportsedge.com/api/og?page=ev&v=20261125-w12",
+        width: 1200,
+        height: 630,
+        alt: "Live Multi-Sport +EV & Pick'em Scanner",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Live Multi-Sport +EV & Pick'em Line-Gap Scanner",
     description:
       "Spot live PrizePicks vs Underdog half-point gaps free in the top 3 preview on /ev.",
+    images: ["https://www.galaxysportsedge.com/api/og?page=ev&v=20261125-w12"],
   },
 };
 

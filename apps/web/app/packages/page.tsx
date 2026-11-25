@@ -27,14 +27,24 @@ export const metadata: Metadata = {
     title: "Tonight GB @ LAR ($9) & Thanksgiving 5-Game ($14) | Galaxy Sports Edge",
     description:
       "1-click Whop checkout with 72-hour $9 upgrade credit toward $39/mo Pro Founding. Public graded ledger on /record.",
-    url: "/packages",
+    url: "https://www.galaxysportsedge.com/packages",
+    siteName: "Galaxy Sports Edge",
     type: "website",
+    images: [
+      {
+        url: "https://www.galaxysportsedge.com/api/og?page=packages&v=20261125-w12",
+        width: 1200,
+        height: 630,
+        alt: "Tonight GB @ LAR ($9) & Thanksgiving 5-Game ($14)",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Tonight GB @ LAR ($9) & Thanksgiving 5-Game ($14) | Galaxy Sports Edge",
     description:
       "1-click Whop checkout with 72-hour $9 upgrade credit toward $39/mo Pro Founding. Public graded ledger on /record.",
+    images: ["https://www.galaxysportsedge.com/api/og?page=packages&v=20261125-w12"],
   },
 };
 

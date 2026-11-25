@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkWaitlistGate } from "@/lib/waitlist/access-gate";
+import { isPublicStorefrontOrPreviewRoute } from "@/lib/conversion/week12-primetime-config";
 
 /**
  * Middleware for route protection.
@@ -30,6 +31,10 @@ const AUTH_COOKIE_NAMES = [
 
 export function middleware(req: NextRequest): NextResponse {
   const { pathname } = req.nextUrl;
+
+  if (isPublicStorefrontOrPreviewRoute(pathname)) {
+    return NextResponse.next();
+  }
 
   // ── Free embed widgets: always public, never auth-redirected ─────────────
   // (DEC-017 free Edge Index.) Framing headers are NOT set here: next.config

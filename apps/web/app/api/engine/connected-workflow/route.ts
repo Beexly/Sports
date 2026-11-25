@@ -8,13 +8,21 @@
 
 import { NextResponse } from "next/server";
 import { loadVerifiedConnectedWorkflowBundle } from "../../../../lib/engine/connected-workflow-loader";
+import { loadVerifiedWeek12SovereignSlate } from "../../../../lib/slate/sovereign-week12-loader";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
     const payload = loadVerifiedConnectedWorkflowBundle();
-    return NextResponse.json(payload, { status: 200 });
+    const week12Sovereign = loadVerifiedWeek12SovereignSlate();
+    return NextResponse.json(
+      {
+        ...payload,
+        week12SovereignExecutionReceipt: week12Sovereign?.execution_receipt ?? null,
+      },
+      { status: 200 },
+    );
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);
     return NextResponse.json(

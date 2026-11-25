@@ -5,6 +5,16 @@ next role must do.
 
 ---
 
+## 2026-11-25 (Sovereign V61 -> apps/web Execution Receipt Bridge, /record Sniper 5 Era Separation, Zone-1 55/100 Quarantine & /api/og Deployment)
+
+- **What changed**:
+  - **`/record` & `/calibration` Sniper 5 Era vs Pre-Turnaround Dev Archive Separation (AGENTS.md Section 4)**: Replaced the above-the-fold `2388-2029-32 / -324.28u` un-published background scraper hero grid, `2026-07-22` MLB test sample table, and `-1020` NBA scraper rows on `apps/web/app/record/page.tsx` with Zone 1 (Active Sniper 5 Pre-Kickoff Commitments), Zone 2 (Official Published Premium Record `79-46-0` showing `+25.82u` flat 1u `-110` normalized alongside `+81.47u` stake-weighted + `53/200` CLV gate), and Zone 3 (collapsed read-only `<details>` Pre-Turnaround & Un-Published Dev Pipeline Archive).
+  - **Sovereign V61 -> `apps/web` Runtime Receipt Verifier & Zone-1 `55/100` Filler Quarantine**: Added `scripts/ops/compile_week12_sovereign_sealed_slate_and_receipt.py`, `apps/web/lib/slate/sovereign-week12-loader.ts`, and `apps/web/lib/slate/week12-sovereign-sealed-slate.json`; wired `quarantineUngatedFillerFromState()` (`<= 56/100` un-gated filler demoted out of Zone 1) and Week 12 documented passes into `apps/web/lib/board/doctrine-loader.ts`, `/picks`, and `/api/engine/connected-workflow`.
+  - **OpenGraph `/api/og`, `TonightPrimetimeFastDoors` & `BK-396` `founder_unlock_v54`**: Installed `apps/web/app/api/og/route.tsx`, `apps/web/components/conversion/TonightPrimetimeFastDoors.tsx`, `apps/web/lib/conversion/*`, `apps/web/middleware.ts` allow-list, refreshed `data/ev/live_ev_board.json`, and added `founder_unlock_v54` support to `BK-396`.
+- **What was proven**: `compile_week12_sovereign_sealed_slate_and_receipt.py`, `verify_sovereign_week12_web_bridge.ts` (`PASS`), `test_lessons_learned_2026_11_25.py`, `test_phase116_118`, `trust-gate`, `commercial-copy-scan`, `no-raw-ngs-export`, `pre-sim-total-intelligence-gate`, `lint-rules.js`, `connected-workflow-dossier-guard.py`, and `verify_total_corpus_and_w11_preflight.py`.
+- **What was not**: Sacred files and public flags untouched; `b413315c4` `stage5-gate.ts` (`gse_sovereign_execution_receipt_v1`) and `Parsons/Franklin` active-returner guard preserved intact.
+- **Next role must do**: Keep `/record` Sniper 5 Era separated from un-published background scraper pipeline rows and re-run `compile_week12_sovereign_sealed_slate_and_receipt.py` when refreshing active NFL slate dossiers.
+
 ## 2026-11-25 (Hermes takeover cycle -- Vercel build unblocked: no more `Can't resolve 'fs'`)
 
 - **What changed**: the zero-orphan bridge no longer imports Node-only modules.

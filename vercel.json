@@ -11,27 +11,27 @@
   "crons": [
     {
       "path": "/api/cron/refresh-odds",
-      "schedule": "*/15 * * * *"
+      "schedule": "*/15 0-7,13-23 * * *"
     },
     {
       "path": "/api/cron/board-fill",
-      "schedule": "2,17,32,47 * * * *"
+      "schedule": "2,17,32,47 0-7,13-23 * * *"
     },
     {
       "path": "/api/cron/settle-picks",
-      "schedule": "20 * * * *"
+      "schedule": "20 0-7,13-23 * * *"
     },
     {
       "path": "/api/cron/deliver-settlement-alerts",
-      "schedule": "15 */3 * * *"
+      "schedule": "15 0,3,6,15,18,21 * * *"
     },
     {
       "path": "/api/cron/generate-signal-slate",
-      "schedule": "5,20,35,50 * * * *"
+      "schedule": "5,20,35,50 0-7,13-23 * * *"
     },
     {
       "path": "/api/cron/reconcile-entitlements",
-      "schedule": "45 * * * *"
+      "schedule": "45 0-7,13-23 * * *"
     },
     {
       "path": "/api/cron/prune-rate-limits",
@@ -39,35 +39,35 @@
     },
     {
       "path": "/api/cron/repair-checkout-attempts",
-      "schedule": "50 * * * *"
+      "schedule": "50 0-7,13-23 * * *"
     },
     {
       "path": "/api/cron/free-spine-health",
-      "schedule": "0 */2 * * *"
+      "schedule": "0 0,2,4,6,14,16,18,20,22 * * *"
     },
     {
       "path": "/api/cron/health-alert",
-      "schedule": "*/15 * * * *"
+      "schedule": "*/15 0-7,13-23 * * *"
     },
     {
       "path": "/api/cron/autonomy-cycle",
-      "schedule": "7,22,37,52 * * * *"
+      "schedule": "7,22,37,52 0-7,13-23 * * *"
     },
     {
       "path": "/api/cron/calibration-metrics",
-      "schedule": "40 */6 * * *"
+      "schedule": "40 0,6,14,20 * * *"
     },
     {
       "path": "/api/cron/refresh-player-stats",
-      "schedule": "0,30 * * * *"
+      "schedule": "0,30 0-7,13-23 * * *"
     },
     {
       "path": "/api/ops/daily-truth",
-      "schedule": "5 12 * * *"
+      "schedule": "5 13 * * *"
     },
     {
       "path": "/api/cron/arbiter-adjudication",
-      "schedule": "41 * * * *"
+      "schedule": "41 0-7,13-23 * * *"
     },
     {
       "path": "/api/cron/site-wide-workflows",

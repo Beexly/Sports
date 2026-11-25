@@ -1542,6 +1542,7 @@ def _get_matchup_env_coach_safe(away: str, home: str, week: int = 9, pure_coach_
     venue_name = f"{home_u} Home Venue"
     window_detail = f"Week {wk} Slate"
     kickoff_utc: str | None = None
+    espn_lookup_fallback_reason: str | None = None
     try:
         espn_map = _get_espn_scoreboard_odds_lookup(wk) if wk >= 10 else _get_espn_week9_odds_lookup()
         espn_row = espn_map.get(key) or {}
@@ -1551,8 +1552,8 @@ def _get_matchup_env_coach_safe(away: str, home: str, week: int = 9, pure_coach_
             window_detail = str(espn_row.get("window_detail") or window_detail)
             if espn_row.get("kickoff_utc"):
                 kickoff_utc = str(espn_row["kickoff_utc"])
-    except Exception:
-        pass
+    except (OSError, ValueError, KeyError) as exc:
+        espn_lookup_fallback_reason = f"{type(exc).__name__}: {exc}"
     aw_tier, _ = _infer_week_qb_tier(away_u, wk)
     hm_tier, _ = _infer_week_qb_tier(home_u, wk)
     env: dict[str, Any] = {
@@ -1577,6 +1578,8 @@ def _get_matchup_env_coach_safe(away: str, home: str, week: int = 9, pure_coach_
     }
     if kickoff_utc:
         env["kickoff_utc"] = kickoff_utc
+    if espn_lookup_fallback_reason:
+        env["espn_lookup_fallback_reason"] = espn_lookup_fallback_reason
     if key in WEEK10_MATCHUP_WEATHER_REGISTRY and wk == 10:
         env.update(WEEK10_MATCHUP_WEATHER_REGISTRY[key])
     return env

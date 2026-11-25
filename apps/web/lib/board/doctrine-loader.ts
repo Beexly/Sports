@@ -12,9 +12,52 @@
 
 import type { Entitlements } from "@sports/types";
 import { getEntitlements } from "@sports/types";
-import { loadBoardState } from "./state";
-import { loadBoardPasses } from "./passes";
+import { loadBoardState, type BoardStatePayload, type BoardStateRow } from "./state";
+import { loadBoardPasses, type BoardPassesPayload, type PassListRow } from "./passes";
 import { composeDoctrineBoard, type DoctrineBoard } from "./staleness-law";
+import { loadVerifiedWeek12SovereignSlate } from "@/lib/slate/sovereign-week12-loader";
+
+/**
+ * Chow/ESS & Sovereign 5-Gate Zone-1 Filter:
+ * Quarantines un-gated <=56/100 DB filler rows (e.g., 55/100 MLS/NHL/NBA/CFB
+ * single-book echoes) out of Zone 1 (`publishedToday`) into `gatedTodayRows`
+ * so zero unverified filler plays ever surface on /, /board, /picks, or /api/board.
+ */
+function quarantineUngatedFillerFromState(
+  state: BoardStatePayload | null,
+): BoardStatePayload | null {
+  if (!state) return null;
+  const keptPublished: BoardStateRow[] = [];
+  const demotedToPass: BoardStateRow[] = [];
+
+  for (const row of state.data.publishedToday) {
+    const conf = typeof row.confidence === "number" ? Math.round(row.confidence) : 0;
+    if (conf <= 56) {
+      demotedToPass.push({
+        ...row,
+        status: "GATED_TODAY",
+        gateReason:
+          row.gateReason ??
+          "Pass discipline: projection sits inside the conservative uncertainty interval and fails the minimum conviction threshold.",
+      });
+    } else {
+      keptPublished.push(row);
+    }
+  }
+
+  if (demotedToPass.length === 0) return state;
+
+  return {
+    ...state,
+    data: {
+      ...state.data,
+      openPicks: keptPublished.length,
+      gatedToday: state.data.gatedToday + demotedToPass.length,
+      publishedToday: keptPublished,
+      gatedTodayRows: [...demotedToPass, ...state.data.gatedTodayRows],
+    },
+  };
+}
 
 export async function loadDoctrineBoard(
   viewerEntitlements?: Entitlements,
@@ -35,9 +78,38 @@ export async function loadDoctrineBoard(
     passes = null;
   }
 
+  const sanitizedState = quarantineUngatedFillerFromState(state);
+
+  // Merge verified Sovereign V61 Week 12 documented passes when execution_receipt passes G1..G5
+  let mergedPasses: BoardPassesPayload | null = passes;
+  try {
+    const sovereignSlate = loadVerifiedWeek12SovereignSlate();
+    if (sovereignSlate && sovereignSlate.documented_passes.length > 0) {
+      const sovereignPassRows: PassListRow[] = sovereignSlate.documented_passes.map((p) => ({
+        id: p.gameId,
+        gameId: p.gameId,
+        matchup: `${p.matchup} (${p.selection})`,
+        sport: "NFL",
+        edgeIndex: null,
+        reason: p.rationale,
+        evaluatedAt: sovereignSlate.generated_at,
+      }));
+      const existing = passes?.data.passes ?? [];
+      mergedPasses = {
+        data: {
+          date: passes?.data.date ?? sovereignSlate.generated_at.slice(0, 10),
+          passes: [...sovereignPassRows, ...existing],
+        },
+        meta: passes?.meta ?? { isSampleData: false },
+      };
+    }
+  } catch {
+    // Fail closed: if Sovereign execution_receipt fails verification, never inject unverified rows.
+  }
+
   return composeDoctrineBoard({
-    state,
-    passes,
+    state: sanitizedState,
+    passes: mergedPasses,
     viewerCanSeeSelection: base.canSeePremiumPicks === true,
   });
 }

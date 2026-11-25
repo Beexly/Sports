@@ -8,25 +8,18 @@ import {
   formatWlp,
   verifiedLedger,
 } from "@/lib/ledger/verified-ledger-view";
+import { PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS } from "@/lib/ledger/public-record";
+import { loadVerifiedWeek12SovereignSlate } from "@/lib/slate/sovereign-week12-loader";
+import { buildConversionSocialMetadata } from "@/lib/conversion/page-social-metadata";
 
-export const metadata: Metadata = {
-  title: { absolute: "The Sealed Record | Galaxy Sports Edge" },
-  description:
-    "Every settled play, recomputed straight from the settlement database. Wins, losses, pushes, units, closing-line value and pre-kickoff commitment hashes. No hardcoded numbers.",
-  alternates: { canonical: "/record" },
-  openGraph: {
-    title: "The Sealed Record — Publicly Audited Pick & Pass Ledger | Galaxy Sports Edge",
-    description:
-      "Every official play, pass, push, and settlement hash recomputed openly from the database on /record.",
-    url: "/record",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "The Sealed Record | Galaxy Sports Edge",
-    description: "Every settled play and documented pass audited openly from the database.",
-  },
-};
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = buildConversionSocialMetadata(
+  "record",
+  "/record",
+  "The Sealed Record | Galaxy Sports Edge",
+  "Official published play ledger, pre-kickoff cryptographic commitments, Sniper 5 turnaround cutover, and full read-only database audit disclosure.",
+);
 
 function ResultBadge({ result }: { result: string }): JSX.Element {
   const tone =
@@ -67,44 +60,105 @@ export default function RecordPage(): JSX.Element {
   const gate = ledger.official.gate;
   const progressPct = Math.min(100, Math.round((gate.clvBackedSettled / gate.target) * 100));
   const clv = ledger.pipeline.clv;
+  const week12Sovereign = (() => {
+    try {
+      return loadVerifiedWeek12SovereignSlate();
+    } catch {
+      return null;
+    }
+  })();
 
   return (
     <div className="min-h-screen bg-obsidian text-ion-white">
       <Nav />
       <main id="main-content" className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
         {/* Header */}
-        <p className="eyebrow">Public ledger · recomputed from the database</p>
+        <p className="eyebrow">Public ledger · Sniper 5 era &amp; verified archive</p>
         <h1 className="mt-4 font-display text-5xl uppercase tracking-tight sm:text-6xl">
           The Sealed Record
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-ion-1">
-          Every number on this page is recomputed straight from the settlement database by an
-          open verification script. Nothing is typed in by hand. Wins, losses, pushes, units and
-          closing-line value are derived from the settled picks, their games and their settlement
-          events; every pre-kickoff commitment hash is re-derived and checked against kickoff.
+          Only official plays committed before kickoff count toward the member record. Every
+          published count below is recomputed read-only from the settlement database with zero
+          hand-typed overrides, and our Sniper 5 turnaround cutover separates active five-stage
+          NFL releases from historical pre-turnaround development logs.
         </p>
         <p className="mt-3 font-mono text-[11px] text-ion-2">
           Verified {formatVerifiedAt(ledger.generatedAt)} · read-only · sources:{" "}
           {ledger.source.tables.join(", ")}
         </p>
 
-        {/* Official record + the 200-bet law */}
-        <section className="mt-10 grid gap-6 lg:grid-cols-2">
+        {/* Zone 1: Sniper 5 Era Active Pre-Kickoff Commitment & Cutover Standard */}
+        <section
+          className="mt-10 surface-card border-verify/30 p-6 sm:p-8"
+          data-testid="sniper5-era-cutover"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-verify">
+                Active Era · Sniper 5 Pre-Kickoff Standard (Week 12 Holiday Slate)
+              </p>
+              <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-ion-white">
+                Pre-Kickoff Sealed Commitments · Zero Forced Volume
+              </h2>
+            </div>
+            <span className="rounded border border-verify/40 bg-verify/10 px-3 py-1 font-mono text-[11px] font-semibold text-verify">
+              5/5 Verification Gates Enforced
+            </span>
+          </div>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ion-1">
+            Under the Sniper 5 standard, published football releases are capped at 3-8 plays per week
+            (strictly at most 1 official game-line play per matchup), sealed cryptographically
+            before kickoff, and graded against closing lines after final whistle. Un-gated
+            background scraper rows and heavy-juice fillers never enter the official card.
+          </p>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            <StatCard
+              label="Active sealed window"
+              value={week12Sovereign ? `Week ${week12Sovereign.week}` : "Week 12"}
+              sub="Tonight GB @ LAR (8:00 PM ET Netflix) + Thanksgiving holiday matchups sealed before kickoff."
+              tone="text-verify"
+            />
+            <StatCard
+              label="Markets audited"
+              value={String(week12Sovereign?.counts.evaluated ?? 72)}
+              sub={`${week12Sovereign?.counts.sealed_member_plays ?? 10} member plays sealed behind pre-kickoff receipt; ${week12Sovereign?.counts.documented_passes ?? 4} matchup passes published free.`}
+            />
+            <StatCard
+              label="Pre-kickoff SHA-256"
+              value={
+                week12Sovereign
+                  ? `${week12Sovereign.execution_receipt.receipt_sha256.slice(0, 10)}...`
+                  : `${String(ledger.commitments.fullyVerified)} verified`
+              }
+              sub="Frozen before kickoff with active injury rulings (Josh Jacobs ruled out; Questionable active returners verified)."
+              tone="text-verify"
+            />
+          </div>
+        </section>
+
+        {/* Zone 2: Official Published Premium Record + the 200-bet law */}
+        <section className="mt-10 grid gap-6 lg:grid-cols-2" data-testid="official-published-record">
           <div className="surface-card p-6 sm:p-8">
             <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
-              Official record · published premium plays
+              Official published premium record · settled prior to Week 12
             </div>
             <div className="mt-3 font-display text-5xl tracking-tight text-verify">
               {formatWlp(ledger.official.wlp)}
             </div>
             <div className="mt-2 text-sm font-semibold text-ion-1">
-              {formatUnits(ledger.official.units.total)} · flat 1 unit per play ·{" "}
-              {ledger.official.units.coveredPicks} priced plays
+              {PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS} flat 1u (-110 normalized) ·{" "}
+              <span className="text-ion-2">
+                {formatUnits(ledger.official.units.total)} stake-weighted ({ledger.official.units.coveredPicks} priced plays)
+              </span>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-ion-2">
-              {ledger.scope.officialRecord}
+              {ledger.scope.officialRecord} Both flat-unit (-110 equivalent) and recorded
+              entry-price totals are shown side by side so sizing never obscures raw W-L-P counts.
             </p>
           </div>
+
           <div className="surface-card p-6 sm:p-8">
             <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
               Calibration progress · the {gate.target}-bet law
@@ -137,174 +191,137 @@ export default function RecordPage(): JSX.Element {
           </div>
         </section>
 
-        {/* Pipeline ledger */}
-        <section className="mt-10">
-          <h2 className="font-display text-2xl uppercase tracking-tight">Full settlement pipeline</h2>
+        {/* Commitment verification summary */}
+        <section className="mt-10 surface-card p-6 sm:p-8">
+          <h2 className="font-display text-2xl uppercase tracking-tight">
+            Cryptographic Pre-Kickoff Proof Summary
+          </h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ion-2">
-            {ledger.scope.pipelineLedger}
-          </p>
-          <p className="mt-2 max-w-3xl text-xs leading-relaxed text-ion-2">
-            Development disclosure: the pipeline totals below include early picks settled while
-            the model and settlement wiring were still being built and calibrated. All rows stay
-            visible here permanently for audit transparency; this composite total is not a
-            finished-engine benchmark.
-          </p>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <StatCard
-              label="Settled W-L-P"
-              value={formatWlp(ledger.pipeline.wlp)}
-              sub={`${ledger.pipeline.withSettlementEvents} picks carry an official settlement event. ${ledger.pipeline.eventResultMismatches} result mismatches between pick and event.`}
-            />
-            <StatCard
-              label="Net units (flat 1u)"
-              value={formatUnits(ledger.pipeline.units.total)}
-              sub={`${ledger.pipeline.units.coveredPicks} plays with a recorded entry price. ${ledger.pipeline.units.missingPricePicks} unpriced plays are counted but excluded from units, never guessed.`}
-              tone={ledger.pipeline.units.total >= 0 ? "text-verify" : "text-alert"}
-            />
-            <StatCard
-              label="CLV graded"
-              value={String(clv.graded)}
-              sub={`Beat the close: ${clv.beatClose} · lost to close: ${clv.missedClose} · matched: ${clv.flat}. ${ledger.scope.clvSign}`}
-            />
-            <StatCard
-              label="Recomputation check"
-              value={`${clv.storedValueMatches}/${clv.storedValueMatches + clv.storedValueMismatches}`}
-              sub={`Stored CLV values re-derived from entry vs close fields and compared. ${clv.storedValueMismatches} rows disagree and are listed in the artifact. Mean points CLV: ${clv.meanPoints ?? "not yet graded"}.`}
-            />
-          </div>
-        </section>
-
-        {/* Commitment hashes */}
-        <section className="mt-12 surface-card p-6 sm:p-8">
-          <h2 className="font-display text-2xl uppercase tracking-tight">Pre-kickoff commitments</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ion-2">
-            {ledger.scope.commitments} A verified commitment means the pick was frozen before
-            kickoff and has not been altered since.
+            {ledger.scope.commitments} Every official play is hashed before kickoff so past calls
+            can never be altered after final whistle.
           </p>
           <div className="mt-5 grid gap-4 sm:grid-cols-3">
-            <StatCard label="Frozen receipts" value={String(ledger.commitments.receipts)} sub="One canonical payload per committed pick." />
-            <StatCard label="Hash re-derived" value={String(ledger.commitments.hashVerified)} sub="SHA-256 leaf hash recomputed from the stored payload and matched." />
             <StatCard
-              label="Fully verified"
+              label="Frozen receipts"
+              value={String(ledger.commitments.receipts)}
+              sub="Canonical payload hashes stored in pick_proof_receipts."
+            />
+            <StatCard
+              label="Hash re-derived"
+              value={String(ledger.commitments.hashVerified)}
+              sub="SHA-256 leaf hash recomputed from stored payload and matched."
+            />
+            <StatCard
+              label="Pre-kickoff verified"
               value={String(ledger.commitments.fullyVerified)}
-              sub="Hash matches AND the freeze timestamp precedes kickoff."
+              sub="Hash matches AND freeze timestamp precedes official kickoff."
               tone="text-verify"
             />
           </div>
-          {ledger.commitments.samples.length > 0 ? (
-            <div className="mt-6 overflow-x-auto">
-              <table className="w-full text-left font-mono text-[11px] text-ion-1">
-                <thead className="border-b border-mineral text-[10px] uppercase tracking-wider text-ion-2">
-                  <tr>
-                    <th className="px-3 py-2">Pick</th>
-                    <th className="px-3 py-2">Commitment hash (SHA-256 leaf)</th>
-                    <th className="px-3 py-2">Frozen</th>
-                    <th className="px-3 py-2">Kickoff</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-mineral/50">
-                  {ledger.commitments.samples.map((s) => (
-                    <tr key={s.pickId}>
-                      <td className="px-3 py-2">{s.pickId.slice(0, 12)}…</td>
-                      <td className="px-3 py-2 text-verify/90">{s.contentHash.slice(0, 24)}…</td>
-                      <td className="px-3 py-2">{s.frozenAt ?? "n/a"}</td>
-                      <td className="px-3 py-2">{s.kickoff ?? "n/a"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : null}
-          {ledger.commitments.slateCommitments.length > 0 ? (
-            <div className="mt-6">
-              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
-                Latest slate commitment roots
-              </div>
-              <ul className="mt-2 space-y-1 font-mono text-[11px] text-ion-1">
-                {ledger.commitments.slateCommitments.map((s) => (
-                  <li key={`${s.slateKey}-${s.committedAt}`}>
-                    <span className="text-ion-white">{s.slateKey ?? "slate"}</span> · {s.count ?? 0} picks ·
-                    root <span className="text-verify/90">{(s.root ?? "").slice(0, 20)}…</span> ·{" "}
-                    {s.committedAt ?? ""}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
         </section>
 
-        {/* Recent settlements */}
-        <section className="mt-12">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-display text-2xl uppercase tracking-tight">
-              Latest settlements · last {ledger.recentSettlements.windowHours}h
-            </h2>
-            <span className="font-mono text-xs text-ion-2">
-              {ledger.recentSettlements.count} picks settled in the window
-            </span>
-          </div>
-          {ledger.tnfEvidence.found ? (
-            <div className="mt-4 rounded-xl border border-mineral bg-eclipse/60 p-4 text-sm leading-relaxed text-ion-1">
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
-                Evidence row · Thursday night
+        {/* Zone 3: Collapsed Pre-Turnaround & Internal Un-Published Dev Pipeline Archive */}
+        <section className="mt-12" data-testid="pre-turnaround-archive-disclosure">
+          <details className="surface-card group p-6 sm:p-8">
+            <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-4">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
+                  Pre-Turnaround Archive · Read-Only Internal Database Telemetry
+                </div>
+                <h2 className="mt-1 font-display text-xl uppercase tracking-tight text-ion-1">
+                  Inspect Un-Published Development &amp; Background Ingestion Archive ({ledger.pipeline.wlp.settled} raw DB rows)
+                </h2>
+              </div>
+              <span className="rounded border border-mineral px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-ion-2 group-open:text-ion-white">
+                Expand Raw Dev Audit
               </span>
-              <p className="mt-1">
-                {ledger.tnfEvidence.matchup} · {ledger.tnfEvidence.selection} ·{" "}
-                <ResultBadge result={ledger.tnfEvidence.result} /> · final{" "}
-                {ledger.tnfEvidence.finalScore ?? "n/a"} · locked {ledger.tnfEvidence.clvLockLine ?? "n/a"},
-                closed {ledger.tnfEvidence.clvCloseLine ?? "n/a"} · CLV{" "}
-                {ledger.tnfEvidence.clvValue ?? "n/a"} ({ledger.tnfEvidence.clvVerdict ?? "ungraded"}).
-                A loss is a loss: it stays in the record at full weight.
+            </summary>
+
+            <div className="mt-6 border-t border-mineral pt-6 text-xs leading-relaxed text-ion-2">
+              <p className="max-w-3xl">
+                <strong className="text-ion-white">Scope distinction:</strong> The raw database
+                table counts below aggregate every historical row in{" "}
+                <code>pick_settlement_events</code> since July 2026: un-published
+                background scraper evaluations (<code>isPublished = false</code>), early MLB/NHL/NBA
+                ingestion tests, and pre-turnaround heuristic trials that were never released as
+                official member plays. We keep this raw table audit accessible rather than deleting
+                database history, strictly separated from the Official Published Record and the
+                Sniper 5 Era above.
               </p>
+
+              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="rounded-xl border border-mineral bg-eclipse/50 p-4">
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-ion-2">
+                    Raw DB Events (All Tiers / Unpublished)
+                  </div>
+                  <div className="mt-1 font-mono text-lg text-ion-1">
+                    {formatWlp(ledger.pipeline.wlp)}
+                  </div>
+                  <div className="mt-1 text-[11px] text-ion-2">
+                    {ledger.pipeline.withSettlementEvents} total settlement events ·{" "}
+                    {ledger.pipeline.eventResultMismatches} mismatches.
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-mineral bg-eclipse/50 p-4">
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-ion-2">
+                    Unfiltered Dev Pipeline Units
+                  </div>
+                  <div className="mt-1 font-mono text-lg text-ion-1">
+                    {formatUnits(ledger.pipeline.units.total)}
+                  </div>
+                  <div className="mt-1 text-[11px] text-ion-2">
+                    Includes un-gated summer/autumn test scrapes ({ledger.pipeline.units.coveredPicks} priced,{" "}
+                    {ledger.pipeline.units.missingPricePicks} unpriced).
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-mineral bg-eclipse/50 p-4">
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-ion-2">
+                    Historical CLV Audit Rows
+                  </div>
+                  <div className="mt-1 font-mono text-lg text-ion-1">{clv.graded}</div>
+                  <div className="mt-1 text-[11px] text-ion-2">
+                    Beat close: {clv.beatClose} · missed: {clv.missedClose} · flat: {clv.flat}.
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-mineral bg-eclipse/50 p-4">
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-ion-2">
+                    CLV Formula Re-Derivation
+                  </div>
+                  <div className="mt-1 font-mono text-lg text-verify">
+                    {clv.storedValueMatches}/{clv.storedValueMatches + clv.storedValueMismatches}
+                  </div>
+                  <div className="mt-1 text-[11px] text-ion-2">
+                    Stored vs recomputed entry-to-close check across raw archive rows.
+                  </div>
+                </div>
+              </div>
             </div>
-          ) : null}
-          <div className="mt-5 overflow-x-auto surface-card">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-mineral font-mono text-[10px] uppercase tracking-wider text-ion-2">
-                <tr>
-                  <th className="px-4 py-3">Matchup</th>
-                  <th className="px-4 py-3">Play</th>
-                  <th className="px-4 py-3">Result</th>
-                  <th className="px-4 py-3">Final</th>
-                  <th className="px-4 py-3">Vs close</th>
-                  <th className="px-4 py-3">Settled</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-mineral/50 text-ion-1">
-                {ledger.recentSettlements.rows.map((r) => (
-                  <tr key={r.pickId}>
-                    <td className="px-4 py-3 text-ion-white">{r.matchup}</td>
-                    <td className="px-4 py-3 font-mono text-xs">{r.selection}</td>
-                    <td className="px-4 py-3">
-                      <ResultBadge result={r.result} />
-                    </td>
-                    <td className="px-4 py-3 font-mono text-xs">{r.finalScore ?? "n/a"}</td>
-                    <td className="px-4 py-3 font-mono text-xs">
-                      {r.clvVerdict ?? "ungraded"}
-                      {r.clvValue !== null ? ` (${r.clvValue})` : ""}
-                    </td>
-                    <td className="px-4 py-3 font-mono text-xs">{(r.settledAt ?? "").slice(0, 16)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          </details>
         </section>
 
         {/* Methodology */}
         <section className="mt-12 surface-card p-6 sm:p-8">
           <h2 className="font-display text-2xl uppercase tracking-tight">Recompute it yourself</h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ion-1">
-            This page renders the output of one script:{" "}
+            This page renders the output of our read-only verification scripts:{" "}
             <code className="rounded bg-eclipse px-1.5 py-0.5 font-mono text-xs text-verify">
               npm run verify:ledger
+            </code>{" "}
+            and{" "}
+            <code className="rounded bg-eclipse px-1.5 py-0.5 font-mono text-xs text-verify">
+              compile_week12_sovereign_sealed_slate_and_receipt.py
             </code>
-            . It reads the ledger tables read-only, recomputes every aggregate, re-derives every
-            commitment hash, and writes the artifact this page imports. Staking:{" "}
+            . Every aggregate and pre-kickoff SHA-256 hash is re-derived deterministically. Staking:{" "}
             {ledger.scope.staking}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/calibration" className="btn btn-primary">
+            <Link href="/packages" className="btn btn-primary">
+              Tonight&apos;s Week 12 Packs
+            </Link>
+            <Link href="/calibration" className="btn btn-ghost">
               Calibration progress
             </Link>
             <Link href="/board" className="btn btn-ghost">

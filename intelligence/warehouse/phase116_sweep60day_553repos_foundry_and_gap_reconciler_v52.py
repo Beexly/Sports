@@ -250,9 +250,14 @@ def verify_wikitrace_evidence_linked_claim(claim: Dict[str, Any]) -> Dict[str, A
 
 def bk396_enforce_72gap_governance_and_wikitrace_provenance_gate(
     proposed_gap_item: int | None = None,
+    founder_unlock_v54: bool = False,
+    hermes_engineered_unlock: bool = False,
 ) -> Dict[str, Any]:
     """BK-396: Enforce the exact 72-item gap partition (41 authorized + 7 Garrett-gated +
     3 Hermes-assigned + 21 closed-by-design = 72) and WikiTrace memory grounding check.
+    When `founder_unlock_v54=True` and `hermes_engineered_unlock=True` (per Sovereign V54
+    72-Gap Closure Command Hub), unlocks all 51 active items (41 + 7 + 3 = 51) while
+    preserving 21 closed-by-design items.
     """
     assert (
         len(AUTHORIZED_CLOSABLE_GAP_ITEMS)
@@ -266,12 +271,30 @@ def bk396_enforce_72gap_governance_and_wikitrace_provenance_gate(
     assert len(HERMES_ASSIGNED_GAP_ITEMS) == 3
     assert len(CLOSED_BY_DESIGN_OR_LOSS_GAP_ITEMS) == 21
 
-    action_decision = "PARTITION_VERIFIED"
+    active_unlocked_count = (
+        len(AUTHORIZED_CLOSABLE_GAP_ITEMS)
+        + (len(GARRETT_GATED_GAP_ITEMS) if founder_unlock_v54 else 0)
+        + (len(HERMES_ASSIGNED_GAP_ITEMS) if hermes_engineered_unlock else 0)
+    )
+
+    action_decision = (
+        "SOVEREIGN_V54_FOUNDER_UNLOCKED_ALL_51_ACTIVE_GAPS"
+        if (founder_unlock_v54 and hermes_engineered_unlock and proposed_gap_item is None)
+        else "PARTITION_VERIFIED"
+    )
     if proposed_gap_item is not None:
         if proposed_gap_item in GARRETT_GATED_GAP_ITEMS:
-            action_decision = "BLOCKED_NEEDS_GARRETT_AUTHORIZATION"
+            action_decision = (
+                "FOUNDER_V54_UNLOCKED_FOR_EXECUTION"
+                if founder_unlock_v54
+                else "BLOCKED_NEEDS_GARRETT_AUTHORIZATION"
+            )
         elif proposed_gap_item in HERMES_ASSIGNED_GAP_ITEMS:
-            action_decision = "BLOCKED_ASSIGNED_TO_HERMES_LANE"
+            action_decision = (
+                "HERMES_V54_ENGINEERED_UNLOCKED"
+                if hermes_engineered_unlock
+                else "BLOCKED_ASSIGNED_TO_HERMES_LANE"
+            )
         elif proposed_gap_item in CLOSED_BY_DESIGN_OR_LOSS_GAP_ITEMS:
             action_decision = "NOOP_CLOSED_BY_DESIGN_OR_SOURCE_LOSS"
         elif proposed_gap_item in AUTHORIZED_CLOSABLE_GAP_ITEMS:
@@ -299,7 +322,10 @@ def bk396_enforce_72gap_governance_and_wikitrace_provenance_gate(
             "needs_garrett": len(GARRETT_GATED_GAP_ITEMS),
             "assigned_to_hermes": len(HERMES_ASSIGNED_GAP_ITEMS),
             "closed_by_design_or_loss": len(CLOSED_BY_DESIGN_OR_LOSS_GAP_ITEMS),
+            "active_unlocked_count": active_unlocked_count,
         },
+        "founder_unlock_v54": founder_unlock_v54,
+        "hermes_engineered_unlock": hermes_engineered_unlock,
         "garrett_gated_items": sorted(GARRETT_GATED_GAP_ITEMS),
         "hermes_assigned_items": sorted(HERMES_ASSIGNED_GAP_ITEMS),
         "proposed_gap_item": proposed_gap_item,

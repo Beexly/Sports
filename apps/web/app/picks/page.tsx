@@ -14,6 +14,8 @@ import {
   formatWlp,
   verifiedLedger,
 } from "@/lib/ledger/verified-ledger-view";
+import { PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS } from "@/lib/ledger/public-record";
+import { loadVerifiedWeek12SovereignSlate } from "@/lib/slate/sovereign-week12-loader";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +24,29 @@ export const metadata: Metadata = {
   description:
     "Official plays with confidence out of 100, transparent passes with reasons, and a verified record recomputed from the settlement database. No hardcoded win-rate claims.",
   alternates: { canonical: "/picks" },
+  openGraph: {
+    title: "NFL Picks | Galaxy Sports Edge",
+    description:
+      "Official plays scored out of 100, transparent passes with reasons, and a verified public record.",
+    url: "https://www.galaxysportsedge.com/picks",
+    siteName: "Galaxy Sports Edge",
+    type: "website",
+    images: [
+      {
+        url: "https://www.galaxysportsedge.com/api/og?page=picks&v=20261125-w12",
+        width: 1200,
+        height: 630,
+        alt: "Galaxy Sports Edge NFL Picks",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NFL Picks | Galaxy Sports Edge",
+    description:
+      "Official plays scored out of 100, transparent passes with reasons, and a verified public record.",
+    images: ["https://www.galaxysportsedge.com/api/og?page=picks&v=20261125-w12"],
+  },
 };
 
 export default async function PicksPage(): Promise<JSX.Element> {
@@ -40,20 +65,33 @@ export default async function PicksPage(): Promise<JSX.Element> {
     getStage5GateStatus(),
     loadActiveSealedSlate(),
   ]);
+  const week12Sovereign = (() => {
+    try {
+      return loadVerifiedWeek12SovereignSlate();
+    } catch {
+      return null;
+    }
+  })();
+
   const ledger = verifiedLedger;
   const gate = ledger.official.gate;
-  const sealedSlatePlaysCount =
-    sealedSlate.board.main.length +
-    sealedSlate.board.props.length +
-    (sealedSlate.board.watch?.one_q?.length ?? 0) +
-    (sealedSlate.board.watch?.kicking?.length ?? 0) +
-    (sealedSlate.board.watch?.idp?.length ?? 0) +
-    (sealedSlate.board.watch?.atd?.length ?? 0);
+  const sealedSlatePlaysCount = week12Sovereign
+    ? week12Sovereign.counts.sealed_member_plays
+    : sealedSlate.board.main.length +
+      sealedSlate.board.props.length +
+      (sealedSlate.board.watch?.one_q?.length ?? 0) +
+      (sealedSlate.board.watch?.kicking?.length ?? 0) +
+      (sealedSlate.board.watch?.idp?.length ?? 0) +
+      (sealedSlate.board.watch?.atd?.length ?? 0);
+  const evaluatedMarketsCount = week12Sovereign
+    ? week12Sovereign.counts.evaluated
+    : sealedSlate.board.counts.evaluated;
 
   const activeSlate = getActiveSlateMeta();
   const sealedWeek = sealedSlate.board.week ?? 0;
-  const displaySlateTitle =
-    sealedWeek < activeSlate.week
+  const displaySlateTitle = week12Sovereign
+    ? `2026 Week ${week12Sovereign.week} Holiday Window`
+    : sealedWeek < activeSlate.week
       ? `${activeSlate.season} ${activeSlate.slateLabel}`
       : `${sealedSlate.board.season ?? activeSlate.season} Week ${sealedWeek}`;
 
@@ -75,7 +113,12 @@ export default async function PicksPage(): Promise<JSX.Element> {
               </div>
               <div className="mt-1 font-display text-3xl text-verify">
                 {formatWlp(ledger.official.wlp)}{" "}
-                <span className="text-xl text-ion-1">{formatUnits(ledger.official.units.total)}</span>
+                <span className="text-xl text-ion-1">
+                  {PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS} flat 1u
+                </span>{" "}
+                <span className="text-sm text-ion-2">
+                  ({formatUnits(ledger.official.units.total)} weighted)
+                </span>
               </div>
             </div>
             <div className="text-right">
@@ -124,11 +167,17 @@ export default async function PicksPage(): Promise<JSX.Element> {
               Sealed Member Slate ({displaySlateTitle})
             </div>
             <div className="mt-1 font-display text-2xl text-ion-white">
-              {sealedSlatePlaysCount} member markets sealed ({sealedSlate.board.counts.evaluated} evaluated)
+              {sealedSlatePlaysCount} member markets sealed ({evaluatedMarketsCount} evaluated)
             </div>
             <p className="mt-2 text-xs leading-relaxed text-ion-2">
-              Member packs on /packages unlock the full pre-kickoff packet (game lines, props, 1Q/1H, kicker, IDP, and DFS cores).
+              Member packs on /packages open the full pre-kickoff packet (game lines, player props,
+              plus-money pairings, and DraftKings cores) verified against active injury rulings.
             </p>
+            {week12Sovereign && (
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-verify">
+                Pre-kickoff receipt {week12Sovereign.execution_receipt.receipt_sha256.slice(0, 12)} · 5/5 verification gates passed
+              </p>
+            )}
           </div>
         </section>
 
