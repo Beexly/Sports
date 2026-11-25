@@ -2175,31 +2175,37 @@ def allocate_pure_coach_first_players(
             rec_td_w: List[float] = []
 
             for p in rec_cands:
-                raw_rec = (0.45 * float(p["hapm_rec"]) + 0.55 * float(p["l4_rec"])) if p["gp"] >= 5 else max(0.12, float(p["hapm_rec"]))
-                route_snap_mult = 0.22 + 0.78 * float(p["snap_pct"])
-                base_rec = max(0.05, raw_rec * route_snap_mult)
+                raw_rec = (0.45 * float(p["hapm_rec"]) + 0.55 * float(p["l4_rec"])) if p["gp"] >= 5 else max(0.25, float(p["hapm_rec"]))
+                # Recent-debut WRs (`gp <= 2`, e.g. CJ Daniels 61% W10 snaps) step into vacated WR1+WR2 snaps!
+                eff_snap = max(float(p["snap_pct"]), 0.58) if (p["position"] == "WR" and int(p["gp"]) <= 2 and wr_te_outs >= 2) else float(p["snap_pct"])
+                route_snap_mult = 0.22 + 0.78 * eff_snap
+                base_rec = max(0.08, raw_rec * route_snap_mult)
                 adot_p = float(p["adot"])
                 downfield_pref = _sigmoid((adot_p - 7.2) / 2.8)
                 short_pref = 1.0 - downfield_pref
 
-                # Vacated outside WR1/WR2 (`Nacua` + `Adams` Out!) elevates active top-3 WRs on short & downfield routes!
-                wr_vac_boost = (1.0 + 0.22 * min(2, wr_te_outs)) if (p["name"] in top_active_wrs and wr_te_outs >= 2) else 1.0
+                # Vacated outside WR1/WR2 (`Nacua` + `Adams` Out!) elevates active WRs (`1.65x`), while multi-TE
+                # `13-personnel` blocking committees (`>= 3` active TEs w/ OL injuries) stay capped on route share!
+                is_active_wr = p["position"] == "WR" and (p["name"] in top_active_wrs or int(p["gp"]) <= 2)
+                wr_vac_boost = (1.0 + 0.34 * min(2, wr_te_outs)) if (is_active_wr and wr_te_outs >= 2) else 1.0
+                multi_te_13p_cap = 0.62 if (p["position"] == "TE" and len(tes_sorted) >= 3 and wr_te_outs >= 2) else 1.0
                 # Inline TE1 (`Tyler Higbee` when `Avila` + `Shelton` Out) stays in to chip/pass-block!
-                te_block_tax = 0.54 if (p["name"] == inline_te1_nm and ol_outs >= 2 and p["l4_rec_yds"] < 24.0) else 1.0
+                te_block_tax = 0.54 if (p["name"] == inline_te1_nm and ol_outs >= 2 and p["l4_rec_yds"] < 24.0) else multi_te_13p_cap
                 q_tax = 0.88 if p["is_questionable"] else 1.0
 
-                wa = base_rec * (0.30 + 0.70 * short_pref) * (1.10 if p["name"] in top_active_wrs and wr_te_outs >= 2 else 1.0) * te_block_tax * q_tax
+                wa = base_rec * (0.30 + 0.70 * short_pref) * (1.35 if is_active_wr and wr_te_outs >= 2 else 1.0) * te_block_tax * q_tax
                 wb = base_rec * (0.15 + 0.85 * downfield_pref) * wr_vac_boost * te_block_tax * q_tax
                 if p["position"] == "RB":
-                    wb *= 0.22  # RBs rarely run 15+ yd intermediate/deep posts
+                    wb *= 0.20  # RBs rarely run 15+ yd intermediate/deep posts
                 band_a_comp_w.append(max(0.01, wa))
                 band_b_comp_w.append(max(0.005, wb))
                 rec_td_w.append(max(0.015, float(p["rec_td_rate"]) * route_snap_mult * wr_vac_boost * te_block_tax * q_tax))
 
-            # Include 8% `OTHER_DEPTH_REC` bucket so named players aren't forced to absorb 100% of completions
-            band_a_arr = np.array(band_a_comp_w + [0.08 * sum(band_a_comp_w)], dtype=np.float64)
+            # Include `OTHER_DEPTH_REC` bucket (`14%` when WR1+WR2 Out, `8%` normal) so remaining TEs/RBs aren't artificially inflated
+            depth_sh = 0.14 if wr_te_outs >= 2 else 0.08
+            band_a_arr = np.array(band_a_comp_w + [depth_sh * sum(band_a_comp_w)], dtype=np.float64)
             band_a_arr /= np.sum(band_a_arr)
-            band_b_arr = np.array(band_b_comp_w + [0.07 * sum(band_b_comp_w)], dtype=np.float64)
+            band_b_arr = np.array(band_b_comp_w + [depth_sh * sum(band_b_comp_w)], dtype=np.float64)
             band_b_arr /= np.sum(band_b_arr)
 
             # Sample Dirichlet world share fluctuations + discrete completions per band
@@ -2258,18 +2264,18 @@ def allocate_pure_coach_first_players(
                     "h1_rec_yds_mean": round(float(np.mean(rc_y)) * 0.49, 2),
                 })
 
-        # 3) Non-QB Rushing Pool (`RB`, gadget `WR`/`TE`) + Snap-Weighted RB1 Hierarchy & `BK-127` Turf RTP!
+        # 3) Non-QB Rushing Pool (`RB`, gadget `WR`/`TE`) + L4 Co-Starter (`1A/1B`) Hierarchy & `BK-127` Turf RTP!
         rush_cands = [p for p in roster_by_name.values() if p["position"] == "RB" or p["hapm_carries"] >= 0.45]
         non_qb_rtd = np.maximum(0, (vecs[f"{side_key}_rush_tds"] - vecs[f"{side_key}_qb_rush_tds"]).astype(np.int32))
         if rush_cands:
             non_qb_ry = np.maximum(0.0, vecs[f"{side_key}_rush_yds"] - np.maximum(0.0, vecs[f"{side_key}_qb_rush_yds"]))
             non_qb_car = np.maximum(0.0, vecs[f"{side_key}_rush_att"] - vecs[f"{side_key}_qb_scrambles"] - vecs[f"{side_key}_kneeldowns"])
-            # Rank active RBs by healthy per-game snap role (never penalizing a returning 45%+ snap RB1 by missed IR weeks!)
+            # Rank active RBs by L4-weighted carry/snap role (detecting true 1A/1B splits like Kyren/Corum!)
             rb_role_scores = sorted(
                 [
                     (
                         i,
-                        float(p["hapm_carries"])
+                        (0.42 * float(p["hapm_carries"]) + 0.58 * float(p["l4_carries"]))
                         * (0.40 + 0.60 * float(p["snap_pct"]))
                         * (0.40 if (int(p["gp"]) <= 2 and float(p["snap_pct"]) < 0.35) else 1.0),
                     )
@@ -2279,14 +2285,19 @@ def allocate_pure_coach_first_players(
                 key=lambda x: -x[1],
             )
             rb_depth_mult: Dict[int, float] = {}
-            tier_mults = (1.35, 0.90, 0.32)
+            is_co_starter_1a_1b = (
+                len(rb_role_scores) >= 2
+                and float(rush_cands[rb_role_scores[1][0]]["l4_carries"]) >= 0.75 * max(1.0, float(rush_cands[rb_role_scores[0][0]]["l4_carries"]))
+                and float(rush_cands[rb_role_scores[1][0]]["l4_carries"]) >= 10.0
+            )
+            tier_mults = (1.04, 1.00, 0.24) if is_co_starter_1a_1b else (1.35, 0.90, 0.32)
             for rank_idx, (cand_i, _) in enumerate(rb_role_scores):
                 rb_depth_mult[cand_i] = tier_mults[rank_idx] if rank_idx < 3 else 0.05
 
             base_car_w = np.array([
                 max(
                     0.05,
-                    float(p["hapm_carries"])
+                    (0.42 * float(p["hapm_carries"]) + 0.58 * float(p["l4_carries"]) if p["gp"] >= 5 else float(p["hapm_carries"]))
                     * (0.40 + 0.60 * float(p["snap_pct"]))
                     * rb_depth_mult.get(idx_c, 0.65),
                 )
@@ -2295,7 +2306,7 @@ def allocate_pure_coach_first_players(
             base_ry_w = np.array([
                 max(
                     0.20,
-                    float(p["hapm_rush_yds"])
+                    (0.38 * float(p["hapm_rush_yds"]) + 0.62 * float(p["l4_rush_yds"]) if p["gp"] >= 5 else float(p["hapm_rush_yds"]))
                     * (0.40 + 0.60 * float(p["snap_pct"]))
                     * rb_depth_mult.get(idx_c, 0.65),
                 )
