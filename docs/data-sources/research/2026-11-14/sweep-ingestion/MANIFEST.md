@@ -1153,3 +1153,30 @@ true unique after this delta is 14,480. Motif
 spot-verified: 43 lines, 16 keys in canonical order, 0
 em/en dashes, headline items present. Running corpus
 total: 14,481 records.
+
+## Delta: 2026-11-25 X AM (X For You sweep, morning run)
+File: delta-2026-11-25-x-am.jsonl (73,576 bytes, 62 records).
+Feed 104 rows (0 promoted, 0 trading-bot skips), 12 opened,
+all NEW; watchlist 116 returned (52 NEW + 64 SEEN), 15 of
+15 accounts. 23 dossiered posts + 40 inventoried candidates;
+1 duplicate skipped at conversion (@ihartitz Dike post,
+already in delta-2026-11-24-x-pm), leaving 62 written, all
+ID-keyed. Verdicts: TEST 12, LEARN-ONLY 8, WATCH 3,
+INVENTORIED 39. Strongest: WOWY stability paper (aWOWY,
+Par+/-, HAPM; @Starro____ paper via @DeanO_Lytics),
+Bayesian QB posteriors for Rodgers and Rudolph, PGWE fraud
+table (DEN +1.95, HOU -2.24, values UNVERIFIED), 55+ FG era
+regime shift, rbsdm playoff sim (Ben Baldwin), model-grift
+debunk checklist. Health list in the report only, not
+converted (Rodgers benching UNVERIFIED, Mitchell/Jones PHI
+DNP, McMillan/Rozeboom TB windows). Four inventoried
+@GridironInfo_ market-odds chart posts are included at
+inventory grade per prior-delta precedent (no sportsbook
+promotion; values unread). Named gaps: about 92 feed rows
+captured without status IDs (harness loss); bayesratings.com
+unreachable at check. All chart values UNVERIFIED pending
+reproduction. True unique after this delta: 14,542 (see
+the Nov 25 IG AM entry for the reconciliation note).
+Motif spot-verified: 62 lines, 16 keys in canonical order,
+0 em/en dashes, headline items present. Running corpus
+total: 14,543 records.
