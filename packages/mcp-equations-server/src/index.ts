@@ -17,6 +17,14 @@ export * from "./foreman-warden-caveman-watcher.js";
 export * from "./gse-content-os-engine.js";
 export * from "./rea-evidence-investigation-tools.js";
 export * from "./foundry-sovereign-corpus-bridge.js";
+export * from "./code-mode-gateway.js";
+
+import {
+  codeModeExecuteBatch,
+  codeModeSearchTools,
+  type McpToolLike,
+  type PrismRole,
+} from "./code-mode-gateway.js";
 
 import {
   inspectEquationSession,
@@ -192,7 +200,7 @@ export const updateUnknownTool = {
   execute: async (args: Parameters<typeof updateUnknown>[0]) => updateUnknown(args),
 };
 
-export const tools = [
+const baseTools: readonly McpToolLike[] = [
   inspectEquationSessionTool,
   queryQuadEngineCrosswalkTool,
   inspectQuadEngineEvidenceTool,
@@ -200,4 +208,62 @@ export const tools = [
   inspectAnalysisViewTool,
   recordUnknownTool,
   updateUnknownTool,
+];
+
+export const codeModeSearchToolsTool = {
+  name: "code_mode_search_tools",
+  description:
+    "Semantic Code Mode discovery returning typed TypeScript stubs with return-shape hints and bounded fallback under PRISM role isolation.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      query: { type: "string" },
+      role: { type: "string" },
+      topK: { type: "number" },
+    },
+    required: ["query"],
+  },
+  handler: (args: { query: string; role?: PrismRole; topK?: number }) =>
+    codeModeSearchTools(tools, args.query, { role: args.role, topK: args.topK }),
+  execute: async (args: { query: string; role?: PrismRole; topK?: number }) =>
+    codeModeSearchTools(tools, args.query, { role: args.role, topK: args.topK }),
+};
+
+export const codeModeExecuteBatchTool = {
+  name: "code_mode_execute_batch",
+  description:
+    "Execute a bounded sequence of MCP calls under PRISM role checks and SHA-256 schema pins, returning signed execution receipts.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      steps: { type: "array" },
+      role: { type: "string" },
+      pinnedHashes: { type: "object" },
+    },
+    required: ["steps"],
+  },
+  handler: async (args: {
+    steps: ReadonlyArray<{ tool: string; arguments?: Record<string, unknown> }>;
+    role?: PrismRole;
+    pinnedHashes?: Record<string, string>;
+  }) =>
+    codeModeExecuteBatch(tools, args.steps, {
+      role: args.role,
+      pinnedHashes: args.pinnedHashes,
+    }),
+  execute: async (args: {
+    steps: ReadonlyArray<{ tool: string; arguments?: Record<string, unknown> }>;
+    role?: PrismRole;
+    pinnedHashes?: Record<string, string>;
+  }) =>
+    codeModeExecuteBatch(tools, args.steps, {
+      role: args.role,
+      pinnedHashes: args.pinnedHashes,
+    }),
+};
+
+export const tools = [
+  ...baseTools,
+  codeModeSearchToolsTool,
+  codeModeExecuteBatchTool,
 ];

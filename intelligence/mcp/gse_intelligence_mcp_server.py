@@ -139,31 +139,32 @@ class GSEIntelligenceMCPServer:
     """Pure-Python MCP JSON-RPC 2.0 dispatcher exposing GSE tools, resources, and prompts."""
 
     def __init__(self) -> None:
+        from intelligence.mcp.mcp_v70_code_mode_epistemic_gateway import (
+            EpistemicReceiptLedger,
+            MCPTaskManager,
+        )
+
         self.memory = EpisodicBettingMemory()
         self.llm_router = OfficialFreeLLMChannelRouter(telemetry_path=None)
+        self.receipt_ledger = EpistemicReceiptLedger()
+        self.task_manager = MCPTaskManager()
+        self._tool_agentdb: Any = None
+
+    def _get_tool_agentdb(self) -> Any:
+        if self._tool_agentdb is None:
+            from gse_engine.memory.agentdb_store import AgentDbMemoryStore
+            from intelligence.mcp.mcp_v70_code_mode_epistemic_gateway import (
+                index_mcp_tools_into_agentdb,
+            )
+
+            st = AgentDbMemoryStore(":memory:", dimension=256, quantization="scalar")
+            index_mcp_tools_into_agentdb(st)
+            self._tool_agentdb = st
+        return self._tool_agentdb
 
     # ------------------------------------------------------------------
     # Capabilities Metadata
     # ------------------------------------------------------------------
-    @classmethod
-    def list_all_tools(cls) -> List[Dict[str, Any]]:
-        return cls.list_tools(
-            include_v61_extensions=True,
-            include_v62_extensions=True,
-            include_v63_extensions=True,
-            include_v64_extensions=True,
-            include_v65_extensions=True,
-            include_v66_extensions=True,
-            include_v66_props_extensions=True,
-            include_openalex_extensions=True,
-            include_v67_extensions=True,
-            include_v68_research_extensions=True,
-            include_v68_trap_radar_extensions=True,
-            include_v68_verification_extensions=True,
-            include_v68_slpo_exchange_extensions=True,
-            include_v69_sportrxiv17_extensions=True,
-        )
-
     @staticmethod
     def list_tools(
         include_v61_extensions: bool = False,
@@ -180,6 +181,7 @@ class GSEIntelligenceMCPServer:
         include_v68_verification_extensions: bool = False,
         include_v68_slpo_exchange_extensions: bool = False,
         include_v69_sportrxiv17_extensions: bool = False,
+        include_v70_mcp_gateway_extensions: bool = False,
     ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {
@@ -1685,6 +1687,60 @@ class GSEIntelligenceMCPServer:
                                 "within_person_soreness_scores": {"type": "array", "items": {"type": "number"}},
                                 "prior_speed_drop_pct": {"type": "number", "default": 0.0},
                             },
+                        },
+                    },
+                ]
+            )
+        if include_v70_mcp_gateway_extensions:
+            tools.extend(
+                [
+                    {
+                        "name": "gse_code_mode_search_tools",
+                        "description": "RAG-MCP semantic search returning typed Code Mode stubs with return-shape hints and bounded fallback under PRISM role isolation.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "query": {"type": "string"},
+                                "role": {"type": "string", "default": "research_readonly"},
+                                "top_k": {"type": "integer", "default": 5},
+                            },
+                            "required": ["query"],
+                        },
+                    },
+                    {
+                        "name": "gse_code_mode_execute_batch",
+                        "description": "Execute a bounded sequence of MCP calls under PRISM role gate & SHA-256 schema pins, returning HMAC-SHA256 receipts & Merkle root.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "steps": {"type": "array"},
+                                "role": {"type": "string", "default": "research_readonly"},
+                                "pinned_hashes": {"type": "object"},
+                            },
+                            "required": ["steps"],
+                        },
+                    },
+                    {
+                        "name": "gse_task_create",
+                        "description": "Create an MCP 2026-07-28 durable Task handle (working/input_required/completed) for long-running sims or grading.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "operation": {"type": "string"},
+                                "arguments": {"type": "object"},
+                                "role": {"type": "string", "default": "research_readonly"},
+                                "sensitive": {"type": "boolean", "default": False},
+                            },
+                            "required": ["operation"],
+                        },
+                    },
+                    {
+                        "name": "gse_task_status",
+                        "description": "Fetch status and signed receipt of an existing MCP 2026-07-28 durable Task handle.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {"task_id": {"type": "string"}},
+                            "required": ["task_id"],
                         },
                     },
                 ]
@@ -3584,6 +3640,38 @@ class GSEIntelligenceMCPServer:
             )
 
             res = dispatch_v69_kalkhoven_decoy_rmst(arguments)
+        elif name == "gse_code_mode_search_tools":
+            from intelligence.mcp.mcp_v70_code_mode_epistemic_gateway import (
+                gse_code_mode_search_tools,
+            )
+
+            res = gse_code_mode_search_tools(
+                query=str(arguments.get("query", "")),
+                store=self._get_tool_agentdb(),
+                role=str(arguments.get("role", "research_readonly")),
+                top_k=int(arguments.get("top_k", 5)),
+            )
+        elif name == "gse_code_mode_execute_batch":
+            from intelligence.mcp.mcp_v70_code_mode_epistemic_gateway import (
+                gse_code_mode_execute_batch,
+            )
+
+            res = gse_code_mode_execute_batch(
+                steps=list(arguments.get("steps") or []),
+                call_fn=self.call_tool,
+                ledger=self.receipt_ledger,
+                role=str(arguments.get("role", "research_readonly")),
+                pinned_hashes=arguments.get("pinned_hashes"),
+            )
+        elif name == "gse_task_create":
+            res = self.task_manager.create_task(
+                operation=str(arguments.get("operation", "")),
+                arguments=dict(arguments.get("arguments") or {}),
+                role=str(arguments.get("role", "research_readonly")),
+                sensitive=bool(arguments.get("sensitive", False)),
+            )
+        elif name == "gse_task_status":
+            res = self.task_manager.get_task(str(arguments.get("task_id", "")))
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
@@ -3752,10 +3840,7 @@ class GSEIntelligenceMCPServer:
             elif method == "ping":
                 result = {}
             elif method == "tools/list":
-                if params.get("legacy_only"):
-                    result = {"tools": self.list_tools()}
-                else:
-                    result = {"tools": self.list_all_tools()}
+                result = {"tools": self.list_tools()}
             elif method == "tools/call":
                 result = self.call_tool(str(params.get("name", "")), dict(params.get("arguments") or {}))
             elif method == "resources/list":
@@ -3766,6 +3851,26 @@ class GSEIntelligenceMCPServer:
                 result = {"prompts": self.list_prompts()}
             elif method == "prompts/get":
                 result = self.get_prompt(str(params.get("name", "")), params.get("arguments"))
+            elif method == "code_mode/search":
+                from intelligence.mcp.mcp_v70_code_mode_epistemic_gateway import (
+                    gse_code_mode_search_tools,
+                )
+
+                result = gse_code_mode_search_tools(
+                    query=str(params.get("query", "")),
+                    store=self._get_tool_agentdb(),
+                    role=str(params.get("role", "research_readonly")),
+                    top_k=int(params.get("top_k", 5)),
+                )
+            elif method == "tasks/create":
+                result = self.task_manager.create_task(
+                    operation=str(params.get("operation", "")),
+                    arguments=dict(params.get("arguments") or {}),
+                    role=str(params.get("role", "research_readonly")),
+                    sensitive=bool(params.get("sensitive", False)),
+                )
+            elif method == "tasks/get":
+                result = self.task_manager.get_task(str(params.get("task_id", "")))
             else:
                 return {
                     "jsonrpc": "2.0",

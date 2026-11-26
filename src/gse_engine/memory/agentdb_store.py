@@ -22,7 +22,7 @@ import math
 import re
 import sqlite3
 from collections import OrderedDict
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -350,6 +350,39 @@ class AgentDbMemoryStore:
         self._conn.commit()
         self._invalidate_cache()
         return entry
+
+    def upsert_with_receipt(
+        self,
+        *,
+        entry_id: str,
+        namespace: str,
+        text: str,
+        receipt: Mapping[str, Any],
+        verify_receipt_fn: Callable[[Mapping[str, Any]], bool],
+        embedding: Sequence[float] | None = None,
+        recorded_utc: str,
+        metadata: Mapping[str, Any] | None = None,
+        polarity: str = "success",
+        utility_score: float = 0.85,
+    ) -> MemoryEntry:
+        """Epistemic Guard provenance boundary: reject failed or unverified MCP receipts."""
+        if not bool(receipt.get("executed")) or not bool(receipt.get("ok")) or not verify_receipt_fn(receipt):
+            raise PermissionError("unverified_or_failed_receipt")
+        enriched_meta = dict(metadata or {})
+        enriched_meta["receipt_id"] = str(receipt.get("receipt_id", ""))
+        enriched_meta["merkle_leaf_sha256"] = str(receipt.get("merkle_leaf_sha256", ""))
+        enriched_meta["schema_pin_sha256"] = str(receipt.get("schema_pin_sha256", ""))
+        return self.upsert(
+            entry_id=entry_id,
+            namespace=namespace,
+            text=text,
+            embedding=embedding,
+            recorded_utc=recorded_utc,
+            metadata=enriched_meta,
+            polarity=polarity,
+            utility_score=utility_score,
+            external_verified=True,
+        )
 
     def batch_upsert(self, records: Sequence[Mapping[str, Any]]) -> int:
         """Inserts or updates many records inside a single SQLite transaction."""

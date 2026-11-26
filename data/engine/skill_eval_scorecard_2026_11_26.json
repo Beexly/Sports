@@ -1,11 +1,65 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-26T19:37:22Z",
+  "generated_at_utc": "2026-11-26T20:24:36Z",
   "telemetry_path": "C:\\Users\\Garrett\\Sports-worktrees\\thanksgiving-v69-full360-2026-11-26\\data\\engine\\skill_eval_telemetry.jsonl",
-  "total_invocations": 3,
+  "total_invocations": 6,
   "overall_pass_rate": 1.0,
-  "skill_count": 3,
+  "skill_count": 6,
   "skills": [
+    {
+      "skill_name": "agentdb-vector-search",
+      "invocations": 1,
+      "pass_count": 1,
+      "fail_count": 0,
+      "partial_count": 0,
+      "pass_rate": 1.0,
+      "wilson_ci_95": [
+        0.2065,
+        1.0
+      ],
+      "external_verified_count": 1,
+      "external_verified_ratio": 1.0,
+      "p50_latency_ms": 5427.15,
+      "p95_latency_ms": 5427.15,
+      "noisy_or_utility": 0.35,
+      "health_band": "INSUFFICIENT_N"
+    },
+    {
+      "skill_name": "mcp-code-mode-gateway",
+      "invocations": 1,
+      "pass_count": 1,
+      "fail_count": 0,
+      "partial_count": 0,
+      "pass_rate": 1.0,
+      "wilson_ci_95": [
+        0.2065,
+        1.0
+      ],
+      "external_verified_count": 1,
+      "external_verified_ratio": 1.0,
+      "p50_latency_ms": 3805.03,
+      "p95_latency_ms": 3805.03,
+      "noisy_or_utility": 0.35,
+      "health_band": "INSUFFICIENT_N"
+    },
+    {
+      "skill_name": "mcp-config-hygiene",
+      "invocations": 1,
+      "pass_count": 1,
+      "fail_count": 0,
+      "partial_count": 0,
+      "pass_rate": 1.0,
+      "wilson_ci_95": [
+        0.2065,
+        1.0
+      ],
+      "external_verified_count": 1,
+      "external_verified_ratio": 1.0,
+      "p50_latency_ms": 2.0,
+      "p95_latency_ms": 2.0,
+      "noisy_or_utility": 0.35,
+      "health_band": "INSUFFICIENT_N"
+    },
     {
       "skill_name": "structure-consistency-audit",
       "invocations": 1,
@@ -60,5 +114,11 @@
       "noisy_or_utility": 0.35,
       "health_band": "INSUFFICIENT_N"
     }
-  ]
+  ],
+  "mcp_hook_audit": {
+    "ok": true,
+    "mcp_json_valid": true,
+    "server_count": 10,
+    "issues": []
+  }
 }

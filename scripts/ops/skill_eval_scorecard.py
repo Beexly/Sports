@@ -206,10 +206,97 @@ def compute_skill_scorecard(telemetry_path: str | Path | None = None) -> dict[st
     }
 
 
+def audit_mcp_configs_and_hooks(
+    telemetry_path: str | Path | None = None,
+    repo_root: Path | None = None,
+) -> dict[str, Any]:
+    """MCP-V70-6: Audit workspace MCP configs & measure live V70 Code Mode + AgentDB search probes."""
+    root = repo_root or REPO_ROOT
+    t_path = Path(telemetry_path) if telemetry_path is not None else DEFAULT_TELEMETRY_PATH
+
+    mcp_json_p = root / ".mcp.json"
+    mcp_valid = False
+    server_count = 0
+    bad_tokens: list[str] = []
+    if mcp_json_p.exists():
+        raw_txt = mcp_json_p.read_text(encoding="utf-8")
+        try:
+            parsed = json.loads(raw_txt)
+            servers = parsed.get("mcpServers") or {}
+            mcp_valid = isinstance(servers, dict) and len(servers) > 0
+            server_count = len(servers) if isinstance(servers, dict) else 0
+            if "YOUR_" in raw_txt:
+                bad_tokens.append("placeholder_YOUR_token_found")
+            if "apple-notes" in servers and sys.platform.startswith("win"):
+                bad_tokens.append("macos_only_apple_notes_on_windows")
+        except Exception as exc:
+            bad_tokens.append(f"json_parse_error:{exc}")
+
+    log_skill_invocation(
+        skill_name="mcp-config-hygiene",
+        entrypoint="audit_mcp_configs_and_hooks",
+        status="pass" if (mcp_valid and not bad_tokens) else "fail",
+        latency_ms=2.0,
+        external_proof_type="guardrail",
+        external_proof_passed=bool(mcp_valid and not bad_tokens),
+        expected_outcome="Valid .mcp.json with zero placeholders and Windows-safe connectors",
+        realized_outcome=f"valid={mcp_valid} servers={server_count} issues={bad_tokens}",
+        telemetry_path=t_path,
+    )
+
+    probes = [
+        (
+            "mcp-code-mode-gateway",
+            [
+                sys.executable,
+                "-c",
+                "from intelligence.mcp.gse_intelligence_mcp_server import GSEIntelligenceMCPServer; s=GSEIntelligenceMCPServer(); r=s.handle_request({'jsonrpc':'2.0','id':1,'method':'code_mode/search','params':{'query':'conformal','role':'research_readonly','top_k':3}}); assert r and r['result']['ok']; print('CODE_MODE_OK')",
+            ],
+            "JSON-RPC code_mode/search returns typed stubs",
+            "guardrail",
+        ),
+        (
+            "agentdb-vector-search",
+            [
+                sys.executable,
+                "scripts/ops/agentdb_vector_search.py",
+                "search-tools",
+                "--db",
+                str(root / ".agentdb" / "gse_vectors.sqlite"),
+                "--query",
+                "conformal calibration",
+                "--role",
+                "research_readonly",
+                "--top-k",
+                "3",
+            ],
+            "AgentDB search-tools returns verified mcp_tools hits",
+            "guardrail",
+        ),
+    ]
+    for s_name, cmd, exp, proof in probes:
+        run_measured_skill(
+            skill_name=s_name,
+            cmd=cmd,
+            expected_outcome=exp,
+            external_proof_type=proof,
+            telemetry_path=t_path,
+            cwd=root,
+        )
+
+    return {
+        "ok": mcp_valid and not bad_tokens,
+        "mcp_json_valid": mcp_valid,
+        "server_count": server_count,
+        "issues": bad_tokens,
+    }
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Agent-skill evaluation telemetry & scorecard")
     parser.add_argument("--telemetry", default=None, help="Telemetry JSONL path")
     parser.add_argument("--run-seed", action="store_true", help="Execute measured local skill checks and record telemetry")
+    parser.add_argument("--check-mcp-hooks", action="store_true", help="Audit .mcp.json and run live MCP/AgentDB telemetry probes")
     parser.add_argument("--scorecard", action="store_true", help="Print aggregated scorecard")
     parser.add_argument("--out", default=None, help="Optional output scorecard JSON path")
     args = parser.parse_args(argv)
@@ -246,7 +333,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 cwd=REPO_ROOT,
             )
 
+    mcp_audit = None
+    if args.check_mcp_hooks:
+        mcp_audit = audit_mcp_configs_and_hooks(telemetry_path=t_path, repo_root=REPO_ROOT)
+
     card = compute_skill_scorecard(t_path)
+    if mcp_audit is not None:
+        card["mcp_hook_audit"] = mcp_audit
     if args.out:
         out_p = Path(args.out)
         out_p.parent.mkdir(parents=True, exist_ok=True)

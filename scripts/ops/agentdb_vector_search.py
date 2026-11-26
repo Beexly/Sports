@@ -124,6 +124,15 @@ def collect_gse_corpus_records(repo_root: Path | None = None) -> list[dict[str, 
                 }
             )
 
+    try:
+        from intelligence.mcp.mcp_v70_code_mode_epistemic_gateway import (
+            build_mcp_tool_agentdb_records,
+        )
+
+        records.extend(build_mcp_tool_agentdb_records())
+    except Exception:
+        pass
+
     return records
 
 
@@ -322,6 +331,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_e.add_argument("--db", default=str(DEFAULT_DB_PATH))
     p_e.add_argument("--out", required=True)
 
+    p_st = sub.add_parser("search-tools", help="RAG-MCP / Code Mode search over indexed MCP tools")
+    p_st.add_argument("--db", default=str(DEFAULT_DB_PATH))
+    p_st.add_argument("--query", required=True)
+    p_st.add_argument("--role", default="research_readonly")
+    p_st.add_argument("--top-k", type=int, default=5)
+    p_st.add_argument("--dimension", type=int, default=256)
+
     args = parser.parse_args(argv)
     if args.cmd == "index-gse":
         res = cmd_index_gse(Path(args.db), args.quantization, args.dimension)
@@ -338,6 +354,24 @@ def main(argv: Sequence[str] | None = None) -> int:
             quantization=args.quantization,
             dimension=args.dimension,
         )
+    elif args.cmd == "search-tools":
+        from intelligence.mcp.mcp_v70_code_mode_epistemic_gateway import (
+            gse_code_mode_search_tools,
+            index_mcp_tools_into_agentdb,
+        )
+
+        st = AgentDbMemoryStore(db_path=Path(args.db), dimension=args.dimension)
+        try:
+            if st.stats().get("mcp_tools", 0) == 0:
+                index_mcp_tools_into_agentdb(st)
+            res = gse_code_mode_search_tools(
+                query=args.query,
+                store=st,
+                role=args.role,
+                top_k=args.top_k,
+            )
+        finally:
+            st.close()
     elif args.cmd == "benchmark":
         res = cmd_benchmark(Path(args.db), args.dimension, Path(args.out) if args.out else None)
     elif args.cmd == "stats":
