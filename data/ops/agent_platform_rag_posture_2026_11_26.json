@@ -1,0 +1,123 @@
+{
+  "schema": "gse.agent_platform_rag_posture.v1",
+  "generated_utc": "2026-11-26T21:07:18Z",
+  "project_id": "galaxysportsedge",
+  "regions_checked": [
+    "us-central1",
+    "us-east4",
+    "us-west1",
+    "us-west4",
+    "us-east1",
+    "europe-west3",
+    "europe-west4"
+  ],
+  "total_corpora_found": 0,
+  "spanner_idle_billing_blocked_regions": [
+    "us-central1",
+    "us-east4",
+    "us-west1",
+    "us-west4",
+    "us-east1",
+    "europe-west3",
+    "europe-west4"
+  ],
+  "regions": [
+    {
+      "region": "us-central1",
+      "status": "ok",
+      "corpora": [],
+      "corpora_count": 0,
+      "rag_engine_config": {
+        "mode": "spanner.basic",
+        "spanner_idle_billing_risk": true,
+        "recommendation": "Blocked mode 'spanner.basic' auto-provisions idle Cloud Spanner capacity on first corpus; switch to serverless (RagManagedVertexVectorSearch) or keep corpora at 0."
+      }
+    },
+    {
+      "region": "us-east4",
+      "status": "ok",
+      "corpora": [],
+      "corpora_count": 0,
+      "rag_engine_config": {
+        "mode": "spanner.basic",
+        "spanner_idle_billing_risk": true,
+        "recommendation": "Blocked mode 'spanner.basic' auto-provisions idle Cloud Spanner capacity on first corpus; switch to serverless (RagManagedVertexVectorSearch) or keep corpora at 0."
+      }
+    },
+    {
+      "region": "us-west1",
+      "status": "ok",
+      "corpora": [],
+      "corpora_count": 0,
+      "rag_engine_config": {
+        "mode": "spanner.basic",
+        "spanner_idle_billing_risk": true,
+        "recommendation": "Blocked mode 'spanner.basic' auto-provisions idle Cloud Spanner capacity on first corpus; switch to serverless (RagManagedVertexVectorSearch) or keep corpora at 0."
+      }
+    },
+    {
+      "region": "us-west4",
+      "status": "ok",
+      "corpora": [],
+      "corpora_count": 0,
+      "rag_engine_config": {
+        "mode": "spanner.basic",
+        "spanner_idle_billing_risk": true,
+        "recommendation": "Blocked mode 'spanner.basic' auto-provisions idle Cloud Spanner capacity on first corpus; switch to serverless (RagManagedVertexVectorSearch) or keep corpora at 0."
+      }
+    },
+    {
+      "region": "us-east1",
+      "status": "ok",
+      "corpora": [],
+      "corpora_count": 0,
+      "rag_engine_config": {
+        "mode": "spanner.basic",
+        "spanner_idle_billing_risk": true,
+        "recommendation": "Blocked mode 'spanner.basic' auto-provisions idle Cloud Spanner capacity on first corpus; switch to serverless (RagManagedVertexVectorSearch) or keep corpora at 0."
+      }
+    },
+    {
+      "region": "europe-west3",
+      "status": "ok",
+      "corpora": [],
+      "corpora_count": 0,
+      "rag_engine_config": {
+        "mode": "spanner.basic",
+        "spanner_idle_billing_risk": true,
+        "recommendation": "Blocked mode 'spanner.basic' auto-provisions idle Cloud Spanner capacity on first corpus; switch to serverless (RagManagedVertexVectorSearch) or keep corpora at 0."
+      }
+    },
+    {
+      "region": "europe-west4",
+      "status": "ok",
+      "corpora": [],
+      "corpora_count": 0,
+      "rag_engine_config": {
+        "mode": "spanner.basic",
+        "spanner_idle_billing_risk": true,
+        "recommendation": "Blocked mode 'spanner.basic' auto-provisions idle Cloud Spanner capacity on first corpus; switch to serverless (RagManagedVertexVectorSearch) or keep corpora at 0."
+      }
+    }
+  ],
+  "local_agentdb_tier0": {
+    "present": true,
+    "db_path": "C:\\Users\\Garrett\\Sports\\.agentdb\\gse_vectors.sqlite",
+    "total_records": 7894,
+    "external_verified_count": 7825,
+    "namespaces": {
+      "lessons_ledger": 76,
+      "mcp_tools": 141,
+      "mind_feeds_2026_11_26": 7674,
+      "skill_telemetry": 3
+    }
+  },
+  "spec_validation": {
+    "ok": true,
+    "checks_passed": 11,
+    "checks_total": 11,
+    "violations": [],
+    "spec_path": "C:\\Users\\Garrett\\Sports-worktrees\\_ship_agent_platform_rag_guard\\infra\\gcp-agent-platform\\rag-corpus-spec.json"
+  },
+  "recommended_action": "Keep cloud RAG corpora at 0 until RagEngineConfig is switched to serverless (RagManagedVertexVectorSearch) and ADK ReasoningEngine is promoted; serve retrieval from local SQLite AgentDB ($0.00/mo)."
+}

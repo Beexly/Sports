@@ -1,0 +1,53 @@
+{
+  "schema": "gse.gcp_agent_platform_rag_corpus_spec.v1",
+  "created_utc": "2026-11-26T21:00:00Z",
+  "project_id": "galaxysportsedge",
+  "project_number": "401722503155",
+  "location": "us-central1",
+  "apply_mode": "dry_run",
+  "cost_guard": {
+    "required_rag_engine_mode": "serverless",
+    "required_vector_db": "RagManagedVertexVectorSearch",
+    "blocked_rag_engine_modes": [
+      "spanner.basic",
+      "spanner.scaled",
+      "spanner.enterprise"
+    ],
+    "spanner_idle_billing_blocked": true,
+    "max_ingest_total_bytes": 26214400,
+    "default_local_tier0_store": ".agentdb/gse_vectors.sqlite"
+  },
+  "corpus": {
+    "display_name": "gse-nfl-situational-research-corpus",
+    "description": "Curated non-paywalled NFL situational context and live news turbulence for ADK grounding under Serverless Vector Search 2.0 (zero paid picks, zero secrets, zero idle Spanner nodes).",
+    "allowed_buckets": [
+      "galaxysportsedge-gse-data"
+    ],
+    "allowed_gcs_uris": [
+      "gs://galaxysportsedge-gse-data/live/current_nfl_context_snapshot.json",
+      "gs://galaxysportsedge-gse-data/live/current_breaking_news_turbulence.json"
+    ],
+    "denied_gcs_patterns": [
+      "live/live_ev_board.json",
+      "live/master_connector_control_plane_latest.json",
+      "hermes/batches/",
+      "hermes/ocr/",
+      "backups/",
+      ".env",
+      "secret",
+      "token",
+      "call_sheet",
+      "picks"
+    ],
+    "chunking": {
+      "chunk_size": 1024,
+      "chunk_overlap": 200
+    }
+  },
+  "tier_rc_generation": {
+    "default_model": "gemini-2.5-flash",
+    "top_k": 3,
+    "vector_similarity_threshold": 0.5,
+    "requires_explicit_confirmation": true
+  }
+}
