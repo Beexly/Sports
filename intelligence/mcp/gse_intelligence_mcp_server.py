@@ -158,6 +158,7 @@ class GSEIntelligenceMCPServer:
         include_v67_extensions: bool = False,
         include_v68_research_extensions: bool = False,
         include_v68_trap_radar_extensions: bool = False,
+        include_v68_verification_extensions: bool = False,
     ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {
@@ -1540,6 +1541,35 @@ class GSEIntelligenceMCPServer:
                                 "line_shaded_below_l4_pct": {"type": "number", "default": 0.0},
                                 "public_ticket_pct": {"type": "number", "default": 0.50},
                                 "line_move_toward_side": {"type": "number", "default": 0.0},
+                            },
+                        },
+                    },
+                ]
+            )
+        if include_v68_verification_extensions:
+            tools.extend(
+                [
+                    {
+                        "name": "gse_evaluate_v68_verification_csp_travel",
+                        "description": "Execute Sovereign V68 Siegert generalized score decomposition, Yates/Sanders/Spiegelhalter Brier audit, Merkle-Flores log-score GLM, Manokhin CSP-Adaptive, SportRxiv.1087 travel prior & Wilks/Armstrong selector (BK-593..BK-598).",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "seed": {"type": "integer", "default": 20261126},
+                            },
+                        },
+                    },
+                    {
+                        "name": "gse_v68_yates_siegert_csp_audit",
+                        "description": "Run BK-593 Siegert decomposition, BK-594 Yates/Spiegelhalter Brier audit & BK-596 Conformal Seasonal Pools on caller forecasts/history.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "forecasts": {"type": "array", "items": {"type": "number"}},
+                                "outcomes": {"type": "array", "items": {"type": "number"}},
+                                "history": {"type": "array", "items": {"type": "number"}},
+                                "season_period": {"type": "integer", "default": 1},
+                                "horizon": {"type": "integer", "default": 1},
                             },
                         },
                     },
@@ -3389,6 +3419,19 @@ class GSEIntelligenceMCPServer:
             )
 
             res = {"ok": True, **bk589_yara_ast_bookmaker_trap_radar(arguments)}
+        elif name == "gse_evaluate_v68_verification_csp_travel":
+            from intelligence.kernels.sovereign_v68_verification_csp_yates_siegert_travel import (
+                run_v68_verification_csp_travel_showcase,
+            )
+
+            sd = int(arguments.get("seed", 20261126))
+            res = {"ok": True, **run_v68_verification_csp_travel_showcase(seed=sd)}
+        elif name == "gse_v68_yates_siegert_csp_audit":
+            from intelligence.sovereign_kernel_catalog import (
+                dispatch_v68_yates_siegert_csp_audit,
+            )
+
+            res = dispatch_v68_yates_siegert_csp_audit(arguments)
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
