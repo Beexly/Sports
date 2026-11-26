@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "ok": true,
+  "db_target": ".agentdb\\gse_vectors.sqlite",
+  "records_indexed": 7745,
+  "index_elapsed_ms": 5652.93,
+  "quantization_compression_ratios": {
+    "binary": 32.0,
+    "scalar": 4.0,
+    "product": 16.0,
+    "none": 1.0
+  },
+  "corpus_stats": {
+    "db_target": ".agentdb\\gse_vectors.sqlite",
+    "total_records": 7745,
+    "dimension": 256,
+    "quantization": "scalar",
+    "cache_entries": 4,
+    "cache_capacity": 1000,
+    "external_verified_count": 7676,
+    "namespaces": {
+      "lessons_ledger": 76,
+      "mind_feeds_2026_11_26": 7666,
+      "skill_telemetry": 3
+    },
+    "polarities": {
+      "failure": 76,
+      "success": 7669
+    }
+  },
+  "query_benchmarks": [
+    {
+      "query": "Merkle pre-kickoff member delivery manifest fail closed",
+      "metric": "cosine",
+      "use_mmr": true,
+      "cold_latency_ms": 1197.525,
+      "warm_cache_latency_ms": 2.109,
+      "top_hits": [
+        {
+          "entry_id": "feed:lessons_learned_consistency_architecture_and_closed_loop_grader_2026_11_26:LL-2026-11-26-071",
+          "namespace": "mind_feeds_2026_11_26",
+          "score": 0.409683,
+          "cosine_similarity": 0.469548,
+          "lexical_overlap": 0.1
+        },
+        {
+          "entry_id": "feed:lessons_learned_consistency_architecture_and_closed_loop_grader_2026_11_26:LL-2026-11-26-075",
+          "namespace": "mind_feeds_2026_11_26",
+          "score": 0.244434,
+          "cosine_similarity": 0.25777,
+          "lexical_overlap": 0.078431
+        },
+        {
+          "entry_id": "feed:deep_research_v70_dual_polarity_memory_online_conformal_and_market_microstructure_2026_11_26:DR-2026-11-26-007",
+          "namespace": "mind_feeds_2026_11_26",
+          "score": 0.327349,
+          "cosine_similarity": 0.366018,
+          "lexical_overlap": 0.083333
+        }
+      ]
+    },
+    {
+      "query": "AdMem noisy-OR utility eviction dual polarity memory",
+      "metric": "cosine",
+      "use_mmr": false,
+      "cold_latency_ms": 998.702,
+      "warm_cache_latency_ms": 0.702,
+      "top_hits": [
+        {
+          "entry_id": "feed:deep_research_v70_dual_polarity_memory_online_conformal_and_market_microstructure_2026_11_26:DR-2026-11-26-004",
+          "namespace": "mind_feeds_2026_11_26",
+          "score": 0.458642,
+          "cosine_similarity": 0.524797,
+          "lexical_overlap": 0.129032
+        },
+        {
+          "entry_id": "feed:sweep_verified_kernels_f1_f3_w1_w2_and_skill_scorecard_2026_11_26:SWEEP-VERIFIED-2026-11-26-005",
+          "namespace": "mind_feeds_2026_11_26",
+          "score": 0.233203,
+          "cosine_similarity": 0.241783,
+          "lexical_overlap": 0.078431
+        },
+        {
+          "entry_id": "lesson:LL-2026-11-16-038",
+          "namespace": "lessons_ledger",
+          "score": 0.202646,
+          "cosine_similarity": 0.236453,
+          "lexical_overlap": 0.0
+        }
+      ]
+    },
+    {
+      "query": "XGBoost calibration Brier closed-loop Hedge update",
+      "metric": "euclidean",
+      "use_mmr": true,
+      "cold_latency_ms": 734.844,
+      "warm_cache_latency_ms": 1.136,
+      "top_hits": [
+        {
+          "entry_id": "feed:lessons_learned_consistency_architecture_and_closed_loop_grader_2026_11_26:LL-2026-11-26-075",
+          "namespace": "mind_feeds_2026_11_26",
+          "score": 0.397016,
+          "cosine_similarity": 0.451978,
+          "lexical_overlap": 0.102041
+        },
+        {
+          "entry_id": "lesson:LL-2026-11-17-AWS-NGS-GOING-DEEP",
+          "namespace": "lessons_ledger",
+          "score": 0.365799,
+          "cosine_similarity": 0.444921,
+          "lexical_overlap": 0.014493
+        },
+        {
+          "entry_id": "lesson:LL-2026-11-26-073",
+          "namespace": "lessons_ledger",
+          "score": 0.383292,
+          "cosine_similarity": 0.45687,
+          "lexical_overlap": 0.034483
+        }
+      ]
+    },
+    {
+      "query": "Windows PowerShell Copy-Item slug bracket trap",
+      "metric": "dot",
+      "use_mmr": false,
+      "cold_latency_ms": 934.94,
+      "warm_cache_latency_ms": 1.451,
+      "top_hits": [
+        {
+          "entry_id": "feed:lessons_learned_consistency_architecture_and_closed_loop_grader_2026_11_26:LL-2026-11-26-074",
+          "namespace": "mind_feeds_2026_11_26",
+          "score": 0.473434,
+          "cosine_similarity": 0.549421,
+          "lexical_overlap": 0.115385
+        },
+        {
+          "entry_id": "lesson:LL-2026-11-26-074",
+          "namespace": "lessons_ledger",
+          "score": 0.452876,
+          "cosine_similarity": 0.491027,
+          "lexical_overlap": 0.208333
+        },
+        {
+          "entry_id": "lesson:LL-2026-11-16-021",
+          "namespace": "lessons_ledger",
+          "score": 0.152496,
+          "cosine_similarity": 0.16629,
+          "lexical_overlap": 0.0
+        }
+      ]
+    }
+  ]
+}
