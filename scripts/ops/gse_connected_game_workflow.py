@@ -324,8 +324,12 @@ def calibrate_qb_rush_distribution(
     kneel_vec: np.ndarray,
     ol_scramble_boost: float,
     rng: np.random.Generator,
+    pure_coach_first: bool = False,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Calibrate per-world QB scramble carries and rushing yards preserving zero/negative kneeldowns."""
+    if pure_coach_first:
+        qb_rush_board_line = None
+        qb_car_board_line = None
     n_w = len(kneel_vec)
     kn = np.asarray(kneel_vec, dtype=np.float64)
     mean_kn = float(np.mean(kn))
@@ -385,8 +389,12 @@ def enforce_joint_qb_pass_coherence(
     qb_comp_line: float | None = None,
     qb_pbp_comp_pct: float = 0.645,
     qb_pbp_ypa: float = 7.15,
+    pure_coach_first: bool = False,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Enforce physically coherent (pass_yds, pass_att, pass_comp) trajectories per world."""
+    if pure_coach_first:
+        qb_att_line = None
+        qb_comp_line = None
     py = np.maximum(0.0, np.asarray(pass_yds_vec, dtype=np.float64))
     pa = np.maximum(12.0, np.asarray(pass_att_vec, dtype=np.float64))
     pc = np.maximum(4.0, np.asarray(pass_comp_vec, dtype=np.float64))
@@ -474,6 +482,7 @@ def allocate_conserved_receptions(
     athletes: dict[str, Any],
     rec_yds_alloc: dict[str, np.ndarray],
     rng: np.random.Generator,
+    pure_coach_first: bool = False,
 ) -> dict[str, np.ndarray]:
     """Allocate conserved per-world receptions summing identically to team completions."""
     tm_comp = np.maximum(0.0, np.asarray(team_comp_vec, dtype=np.float64))
@@ -486,7 +495,7 @@ def allocate_conserved_receptions(
         if pos not in ("WR", "TE", "RB"):
             continue
         pbp_st = info.get("pbp_2026") or {}
-        core_l = info.get("core_lines") or {}
+        core_l = {} if pure_coach_first else (info.get("core_lines") or {})
         prior_ypr = 12.2 if pos == "WR" else (10.2 if pos == "TE" else 7.6)
         min_ypr = 8.2 if pos == "WR" else (7.5 if pos == "TE" else 6.4)
         raw_rec_n = float(pbp_st.get("receptions") or 0.0)
@@ -496,7 +505,7 @@ def allocate_conserved_receptions(
         base_rec = rec_yds_v / ypr
         p_gp = max(1.0, float(pbp_st.get("player_gp") or 1.0))
         pbp_rpg = raw_rec_n / p_gp if raw_rec_n > 0.0 else float(pbp_st.get("receptions_per_pg") or np.mean(base_rec))
-        dk_line = core_l.get("Total Receptions (incl. overtime)")
+        dk_line = None if pure_coach_first else core_l.get("Total Receptions (incl. overtime)")
         if dk_line is not None and float(dk_line) > 0.0:
             anchor = 0.60 * float(dk_line) + 0.40 * pbp_rpg
             cur_m = max(0.05, float(np.mean(base_rec)))
@@ -1394,34 +1403,40 @@ def _load_live_context_snapshot_matchup(away: str, home: str, week: int) -> dict
     snap_path = REPO_ROOT / "data" / "live" / "current_nfl_context_snapshot.json"
     if not snap_path.is_file():
         return {}
-    try:
-        snap = json.loads(snap_path.read_text(encoding="utf-8"))
-        sb = snap.get("scoreboard") or {}
-        snap_wk = sb.get("week")
-        if snap_wk is not None and int(snap_wk) != int(week):
-            return {}
-        def _canon_u(t: str) -> str:
-            u = str(t or "").strip().upper()
-            return {"LA": "LAR", "WSH": "WAS", "JAC": "JAX"}.get(u, u)
-        aw_u, hm_u = _canon_u(away), _canon_u(home)
-        for g in sb.get("games") or []:
-            if _canon_u(g.get("away_team", "")) == aw_u and _canon_u(g.get("home_team", "")) == hm_u:
-                wx = dict(g.get("weather") or {})
-                is_in = bool(g.get("indoor", False))
-                return {
-                    "is_indoor": is_in,
-                    "roof": str(g.get("roof") or ("dome" if is_in else "outdoors")),
-                    "stadium": str(g.get("venue") or ""),
-                    "kickoff_utc": g.get("kickoff_utc"),
-                    "wind_mph": 0.0 if is_in else float(wx.get("wind_mph", 6.0)),
-                    "temp_f": 70.0 if is_in else float(wx.get("temp_f", 54.0)),
-                    "precip_in": 0.0 if is_in else float(wx.get("precip_in", 0.0)),
-                    "precip_prob": 0.0 if is_in else min(1.0, float(wx.get("precip_in", 0.0)) * 5.0),
-                    "referee": dict(g.get("referee") or {}),
-                    "weather_source": str(g.get("weather_source") or "current_nfl_context_snapshot"),
-                }
-    except Exception:
+    raw_txt = snap_path.read_text(encoding="utf-8").strip()
+    if not raw_txt.startswith("{"):
         return {}
+    snap = json.loads(raw_txt)
+    if not isinstance(snap, dict):
+        return {}
+    sb = snap.get("scoreboard") or {}
+    if not isinstance(sb, dict):
+        return {}
+    snap_wk = sb.get("week")
+    if snap_wk is not None and int(snap_wk) != int(week):
+        return {}
+
+    def _canon_u(t: str) -> str:
+        u = str(t or "").strip().upper()
+        return {"LA": "LAR", "WSH": "WAS", "JAC": "JAX"}.get(u, u)
+
+    aw_u, hm_u = _canon_u(away), _canon_u(home)
+    for g in sb.get("games") or []:
+        if isinstance(g, dict) and _canon_u(g.get("away_team", "")) == aw_u and _canon_u(g.get("home_team", "")) == hm_u:
+            wx = dict(g.get("weather") or {})
+            is_in = bool(g.get("indoor", False))
+            return {
+                "is_indoor": is_in,
+                "roof": str(g.get("roof") or ("dome" if is_in else "outdoors")),
+                "stadium": str(g.get("venue") or ""),
+                "kickoff_utc": g.get("kickoff_utc"),
+                "wind_mph": 0.0 if is_in else float(wx.get("wind_mph", 6.0)),
+                "temp_f": 70.0 if is_in else float(wx.get("temp_f", 54.0)),
+                "precip_in": 0.0 if is_in else float(wx.get("precip_in", 0.0)),
+                "precip_prob": 0.0 if is_in else min(1.0, float(wx.get("precip_in", 0.0)) * 5.0),
+                "referee": dict(g.get("referee") or {}),
+                "weather_source": str(g.get("weather_source") or "current_nfl_context_snapshot"),
+            }
     return {}
 
 
@@ -1663,13 +1678,15 @@ def _get_2026_team_pbp_ftn_stats() -> dict[str, dict[str, Any]]:
 
     import pandas as pd
 
-    pbp_path = REPO_ROOT / "data" / "nflverse" / "pbp" / "play_by_play_2026.parquet"
+    w11_live_pbp = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "play_by_play_2026.parquet"
+    pbp_path = w11_live_pbp if w11_live_pbp.is_file() else (REPO_ROOT / "data" / "nflverse" / "pbp" / "play_by_play_2026.parquet")
     if not pbp_path.is_file():
         pbp_path = (
             REPO_ROOT / "intelligence" / "coaching" / "data" / "play_by_play_2026.parquet"
         )
     slim_csv_path = REPO_ROOT / "data" / "nflverse" / "pbp_2026_slim_clean_checkout.csv.gz"
-    ftn_path = REPO_ROOT / "data" / "nflverse" / "ftn_charting_2026.parquet"
+    w11_live_ftn = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "ftn_charting_2026.parquet"
+    ftn_path = w11_live_ftn if w11_live_ftn.is_file() else (REPO_ROOT / "data" / "nflverse" / "ftn_charting_2026.parquet")
     pbp = None
     if pbp_path.is_file():
         _verify_parquet_magic_or_raise(pbp_path)
@@ -2945,8 +2962,23 @@ def run_stage1b_all_5367_equations_pre_sim_review(
         )
     )
 
-    # Run all 213 Equations of `gse_213_equation_engine.py` across all 37 verified board athletes
+    # Run all 213 Equations of `gse_213_equation_engine.py` across all verified board athletes
     is_post_bye_w12 = bool(wk_1b == 12 and away_tm_1b == "GB" and home_tm_1b == "LAR")
+    tm_pbp_ftn_1b = _get_2026_team_pbp_ftn_stats() if wk_1b >= 10 else {}
+    _snap_map_1b: dict[str, float] = {}
+    if wk_1b >= 10:
+        import pandas as _pd_1b
+
+        _spq_1b = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "snap_counts_2026.parquet"
+        if not _spq_1b.is_file() or wk_1b <= 11:
+            _spq_1b = REPO_ROOT / "data" / "nflverse" / "snap_counts_2026_w1_w10.parquet"
+        if _spq_1b.is_file():
+            _sdf_1b = _pd_1b.read_parquet(_spq_1b)
+            _sdf_1b = _sdf_1b[_sdf_1b["week"] < int(wk_1b)]
+            if len(_sdf_1b) > 0:
+                for _p_nm, _grp in _sdf_1b.groupby("player"):
+                    _snap_map_1b[str(_p_nm).strip().lower()] = float(_grp["offense_pct"].mean())
+
     context_jax_off = {
         "two_high_rate": 0.595,
         "man_coverage_rate": 0.245,
@@ -2971,12 +3003,24 @@ def run_stage1b_all_5367_equations_pre_sim_review(
     athlete_213_features_summary: dict[str, dict[str, Any]] = {}
     for name, info in stage0_allowlist["verified_board_athletes"].items():
         tm = info["team"]
+        opp_1b = home_tm_1b if tm == away_tm_1b else away_tm_1b
         pbp_st = info["pbp_2026"]
         tm_tot = stage0_allowlist["team_totals_2026_pbp"][tm]
         gp = max(1, int(pbp_st["player_gp"] or 1))
         tgt_sh = float(pbp_st["targets"]) / max(1.0, float(tm_tot["targets"]))
         air_sh = float(pbp_st["air_yds"]) / max(1.0, float(tm_tot["targets"]) * 7.8)
         adot_val = float(pbp_st["air_yds"]) / max(1.0, float(pbp_st["targets"])) if pbp_st["targets"] > 0 else 0.0
+        emp_snap = _snap_map_1b.get(str(name).strip().lower())
+        snap_sh_val = (
+            round(min(0.98, max(0.05, float(emp_snap))), 3)
+            if emp_snap is not None and emp_snap > 0.0
+            else round(min(0.95, max(0.15, gp / max(1.0, float(tm_tot["team_gp"])))), 3)
+        )
+        route_part_val = (
+            round(min(0.95, max(tgt_sh * 3.1, snap_sh_val * 0.88)), 3)
+            if info["position"] in ("WR", "TE", "RB")
+            else 0.0
+        )
         player_base_vec = {
             "soe_yd": round(0.12 * tgt_sh, 4),
             "avg_separation": 2.85 if info["position"] in ("WR", "TE", "RB") else 0.0,
@@ -2985,13 +3029,26 @@ def run_stage1b_all_5367_equations_pre_sim_review(
             "tprr": round(tgt_sh * 1.18, 4),
             "air_yard_share": round(max(0.0, air_sh), 4),
             "ryoe": round(ryoe(pbp_st["rush_yds_per_pg"], pbp_st["carries_per_pg"] * 4.2), 3) if pbp_st["carries"] > 0 else 0.0,
-            "snap_share": round(min(0.95, max(0.15, gp / max(1.0, float(tm_tot["team_gp"])))), 3),
-            "route_participation": round(min(0.92, tgt_sh * 3.4), 3) if info["position"] in ("WR", "TE", "RB") else 0.0,
-            "pocket_depth": 3.75 if tm == "JAX" else 3.42,
+            "snap_share": snap_sh_val,
+            "route_participation": route_part_val,
+            "pocket_depth": 3.75 if tm == away_tm_1b else 3.55,
             "cpoe": round(cpoe(pbp_st["completions"], pbp_st["dropbacks"] * 0.64) / max(1, pbp_st["dropbacks"]), 4) if pbp_st["dropbacks"] > 0 else 0.0,
-            "qbr": 68.4 if name == "Trevor Lawrence" else (34.2 if name == "Joe Fagnano" else 0.0),
+            "qbr": 68.4 if name == "Trevor Lawrence" else (34.2 if name == "Joe Fagnano" else (64.0 if info["position"] == "QB" else 0.0)),
         }
-        ctx = context_jax_off if tm == "JAX" else context_bal_off
+        if wk_1b == 9 and away_tm_1b == "JAX" and home_tm_1b == "BAL":
+            ctx = context_jax_off if tm == "JAX" else context_bal_off
+        else:
+            opp_d_1b = tm_pbp_ftn_1b.get(opp_1b) or {}
+            ctx = {
+                "two_high_rate": float(opp_d_1b.get("def_light_box_rate", 0.50)),
+                "man_coverage_rate": float(np.clip(0.30 + 0.25 * float(opp_d_1b.get("def_blitz_rate", 0.26)) - 0.10, 0.18, 0.44)),
+                "pressure_rate": float(np.clip(float(opp_d_1b.get("def_pressure_rate", 0.33)), 0.20, 0.48)),
+                "wr1_out": 0.0,
+                "def_out": 0.0,
+                "trailing_prob": 0.48 if tm == away_tm_1b else 0.44,
+                "short_week": 0.0 if is_post_bye_w12 else 0.0,
+                "is_home": 1.0 if tm == home_tm_1b else 0.0,
+            }
         fv_204 = build_full_feature_vector(player_base_vec, ctx)
         eb_rec = james_stein_shrink(pbp_st["rec_yds_per_pg"], gp, 32.0)
         eb_rush = james_stein_shrink(pbp_st["rush_yds_per_pg"], gp, 38.0)
@@ -3001,10 +3058,12 @@ def run_stage1b_all_5367_equations_pre_sim_review(
             "features_generated": len(fv_204),
             "foundational_equations_applied": 21,
             "total_equations_evaluated_for_athlete": len(fv_204) + 9,
+            "snap_share": snap_sh_val,
+            "route_participation": route_part_val,
             "eb_shrunk_rec_yds_prior": round(float(eb_rec), 2),
             "eb_shrunk_rush_yds_prior": round(float(eb_rush), 2),
             "pocket_depth_adjusted_catch_rate": round(
-                float(pocket_depth_penalty(0.66, player_base_vec["pocket_depth"], 9 if tm == "BAL" else 16)), 4
+                float(pocket_depth_penalty(0.66, player_base_vec["pocket_depth"], 9 if tm == "BAL" else 14)), 4
             ),
             "physics_completion_prob": round(
                 float(physics_completion_prob(0.70, 1.8, 4.5, 1)), 4
@@ -4555,15 +4614,178 @@ def run_stage2_jev_spine_and_10k_world_simulation(
         }
 
         q_players_s0: list[dict[str, Any]] = []
+        away_qb1_nm = stage0_allowlist["confirmed_qb1"][away]
+        home_qb1_nm = stage0_allowlist["confirmed_qb1"][home]
+        away_qb1_p_start = 1.0
+        home_qb1_p_start = 1.0
         for _anm, _ainfo in (stage0_allowlist.get("verified_board_athletes") or {}).items():
             _ist = (_ainfo.get("injury_status") or {})
-            if str(_ist.get("report_status") or "").strip().lower() == "questionable":
+            _rep_st = str(_ist.get("report_status") or "").strip().lower()
+            _prac_st = str(_ist.get("practice_status") or "").strip().lower()
+            if _rep_st == "questionable":
                 q_players_s0.append({
                     "name": _anm,
                     "team": _ainfo.get("team", ""),
                     "position": _ainfo.get("position", ""),
                     "injury": _ist.get("primary_injury") or "Questionable",
+                    "practice_status": str(_ist.get("practice_status") or ""),
                 })
+                _p_q_start = (
+                    0.68 if ("did not" in _prac_st or _prac_st == "dnp")
+                    else (0.86 if ("limited" in _prac_st or _prac_st == "lp") else 0.94)
+                )
+                if _anm == away_qb1_nm:
+                    away_qb1_p_start = _p_q_start
+                elif _anm == home_qb1_nm:
+                    home_qb1_p_start = _p_q_start
+
+        # Resolve live schedule rest days, prior-week OT, divisional flag, surface, and referee DPI
+        sched_away_rest = 10.0 if (away, home, int(week)) == ("GB", "LAR", 12) else 7.0
+        sched_home_rest = 10.0 if (away, home, int(week)) == ("GB", "LAR", 12) else 7.0
+        sched_is_div = False
+        sched_away_ot = False
+        sched_home_ot = False
+        sched_surface = str(env_cfg.get("surface") or "matrixturf")
+        resolved_crew_dpi: float | None = None
+        _games_pq = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "games.parquet"
+        if _games_pq.is_file():
+            import pandas as _pd_g
+
+            _gdf = _pd_g.read_parquet(_games_pq)
+            _gdf26 = _gdf[_gdf["season"] == 2026].copy()
+            _gdf26["away_norm"] = _gdf26["away_team"].replace({"LA": "LAR"})
+            _gdf26["home_norm"] = _gdf26["home_team"].replace({"LA": "LAR"})
+            _cur_g = _gdf26[
+                (_gdf26["week"] == int(week))
+                & (_gdf26["away_norm"] == away)
+                & (_gdf26["home_norm"] == home)
+            ]
+            if len(_cur_g) > 0:
+                _gr = _cur_g.iloc[0]
+                if _pd_g.notna(_gr.get("away_rest")):
+                    sched_away_rest = float(_gr["away_rest"])
+                if _pd_g.notna(_gr.get("home_rest")):
+                    sched_home_rest = float(_gr["home_rest"])
+                if _pd_g.notna(_gr.get("div_game")):
+                    sched_is_div = bool(int(float(_gr["div_game"])) == 1)
+                if str(_gr.get("surface") or "").strip():
+                    sched_surface = str(_gr["surface"]).strip()
+            _prev_g = _gdf26[_gdf26["week"] == max(1, int(week) - 1)]
+            if len(_prev_g) > 0:
+                _aw_p = _prev_g[(_prev_g["away_norm"] == away) | (_prev_g["home_norm"] == away)]
+                _hm_p = _prev_g[(_prev_g["away_norm"] == home) | (_prev_g["home_norm"] == home)]
+                if len(_aw_p) > 0 and _pd_g.notna(_aw_p.iloc[0].get("overtime")):
+                    sched_away_ot = bool(int(float(_aw_p.iloc[0]["overtime"])) > 0)
+                if len(_hm_p) > 0 and _pd_g.notna(_hm_p.iloc[0].get("overtime")):
+                    sched_home_ot = bool(int(float(_hm_p.iloc[0]["overtime"])) > 0)
+
+        # BK-561: AT&T Stadium (DAL) afternoon west-axis transparent-glass solar glare
+        solar_glare_pen = 0.0
+        if home == "DAL" and ("21:30" in ko_cf or "20:" in ko_cf or "21:" in ko_cf):
+            from intelligence.kernels.sovereign_v62_tan_ids_second_opinion_and_drift_firewall import (
+                bk561_spherical_stadium_solar_wind_glare_drift,
+            )
+
+            _gl_res = bk561_spherical_stadium_solar_wind_glare_drift(
+                stadium_lat_deg=32.7473,
+                stadium_lon_deg=-97.0945,
+                field_axis_azimuth_deg=68.0,
+                day_of_year=330,
+                utc_hour_decimal=21.5,
+                wind_speed_mph=0.0,
+                wind_from_azimuth_deg=0.0,
+                has_west_transparent_glass=True,
+            )
+            solar_glare_pen = float(_gl_res.get("west_glare_index", 0.0))
+
+        # Stage 1A + Stage 1B + Stage 1C (Sovereign V63: OpenJEV 2.0, Skew-Symmetric GPM, Glicko-2, IMM)
+        # pure zero-bookmaker pre-simulation coupling into Sovereign V61!
+        from intelligence.kernels.sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival import (
+            bk563_openjev2_dual_channel_calibration_and_dag,
+            bk564_context_skew_symmetric_general_preference,
+            bk566_glicko2_volatility_bye_inflation_and_shock,
+            bk567_imm_nis_adaptive_kalman_and_matern_rest,
+        )
+
+        _aw_s1_epa = float(load_bearing_ref.get("away_off_epa_adj", 0.0))
+        _hm_s1_epa = float(load_bearing_ref.get("home_off_epa_adj", 0.0))
+        _rt_epa_diff = float(coupled_out.get("off_epa_adj", 0.0))
+        _v63_gpm = bk564_context_skew_symmetric_general_preference(
+            strength_i=_aw_s1_epa,
+            strength_j=_hm_s1_epa,
+            tactical_u_i=[
+                float(load_bearing_ref.get("away_pass_rate_corpus_delta", 0.02)) + 0.35,
+                float(load_bearing_ref.get("away_script_elasticity", -0.15)) + 0.30,
+                0.22,
+                -0.18,
+            ],
+            tactical_u_j=[
+                float(load_bearing_ref.get("home_pass_rate_corpus_delta", 0.01)) + 0.30,
+                float(load_bearing_ref.get("home_script_elasticity", -0.14)) + 0.32,
+                -0.16,
+                0.24,
+            ],
+            context_gates=[0.55, 0.45],
+            covariate_delta=0.05 * _rt_epa_diff,
+        )
+        _v63_imm_aw = bk567_imm_nis_adaptive_kalman_and_matern_rest(
+            obs_y=_aw_s1_epa,
+            rest_days=sched_away_rest,
+        )
+        _v63_imm_hm = bk567_imm_nis_adaptive_kalman_and_matern_rest(
+            obs_y=_hm_s1_epa,
+            rest_days=sched_home_rest,
+        )
+        _v63_glicko_aw = bk566_glicko2_volatility_bye_inflation_and_shock(
+            rating=1520.0 + 350.0 * _aw_s1_epa,
+            rd=58.0,
+            sigma=0.06,
+            opp_rating=1520.0 + 350.0 * _hm_s1_epa,
+            opp_rd=58.0,
+            score_obs=0.55 if _aw_s1_epa >= _hm_s1_epa else 0.45,
+            inactive_periods=1 if sched_away_rest >= 10.0 else 0,
+            qb_starter_changed=(away_qb1_p_start < 0.90),
+        )
+        _v63_openjev2 = bk563_openjev2_dual_channel_calibration_and_dag(
+            logits=[float(_v63_gpm["matchup_logodds"]), -float(_v63_gpm["matchup_logodds"])],
+            temperature=1.12,
+            regime_reliability_prior=max(0.45, 1.0 - 0.5 * float(_v63_imm_aw["regime_shift_prob"])),
+            n_oof=180,
+            selective_wilson_floor=0.52,
+            parent_abstained=False,
+        )
+
+        _coupled_aw_epa_delta = float(
+            np.clip(
+                0.25 * float(_v63_imm_aw["fused_state_mean"])
+                + 0.04 * float(_v63_gpm["non_transitive_skew_term"])
+                + 0.025 * _rt_epa_diff,
+                -0.022,
+                0.022,
+            )
+        )
+        _coupled_hm_epa_delta = float(
+            np.clip(
+                0.25 * float(_v63_imm_hm["fused_state_mean"])
+                - 0.04 * float(_v63_gpm["non_transitive_skew_term"])
+                - 0.025 * _rt_epa_diff,
+                -0.022,
+                0.022,
+            )
+        )
+        stage1_v63_coupling = {
+            "away_epa_delta": round(_coupled_aw_epa_delta, 6),
+            "home_epa_delta": round(_coupled_hm_epa_delta, 6),
+            "away_comp_pct_delta": round(float(np.clip(0.01 * float(coupled_out.get("ypa_adj", 0.0)), -0.012, 0.012)), 6),
+            "home_comp_pct_delta": round(float(np.clip(-0.006 * float(coupled_out.get("ypa_adj", 0.0)), -0.012, 0.012)), 6),
+            "stage1_runtime_off_epa_adj": round(_rt_epa_diff, 6),
+            "l01_l25_layers_count": int(len(l01_l25_out)),
+            "v63_gpm_non_transitive_skew": round(float(_v63_gpm["non_transitive_skew_term"]), 6),
+            "v63_openjev2_conviction_int": int(_v63_openjev2["conviction_int"]),
+            "v63_openjev2_verdict": str(_v63_openjev2["verdict"]),
+            "v63_imm_regime_shift_prob": round(float(_v63_imm_aw["regime_shift_prob"]), 6),
+            "v63_glicko2_away_rd": round(float(_v63_glicko_aw["rd_new"]), 4),
+        }
 
         from intelligence.kernels.breaking_news_and_locker_room_turbulence import (
             compute_team_schedule_context,
@@ -4696,21 +4918,27 @@ def run_stage2_jev_spine_and_10k_world_simulation(
             home_team=home,
             week=int(week),
             is_indoor=bool(env_cfg.get("is_indoor", True)),
-            roof="dome" if env_cfg.get("is_indoor", True) else "outdoors",
-            surface=str(env_cfg.get("surface") or "matrixturf"),
+            roof="dome" if bool(env_cfg.get("is_indoor", True)) else "outdoors",
+            surface=sched_surface,
             temp_f=float(env_cfg.get("temp_f", 70.0)),
             wind_mph=float(env_cfg.get("wind_mph", 0.0)),
-            away_rest_days=float(_aw_sched_v61.get("rest_days", 10.0 if (away, home, int(week)) == ("GB", "LAR", 12) else 7.0)),
-            home_rest_days=float(_hm_sched_v61.get("rest_days", 10.0 if (away, home, int(week)) == ("GB", "LAR", 12) else 7.0)),
-            away_prev_ot=bool(_aw_sched_v61.get("prev_game_went_ot", False)),
-            home_prev_ot=bool(_hm_sched_v61.get("prev_game_went_ot", False)),
+            away_rest_days=float(_aw_sched_v61.get("rest_days", sched_away_rest)),
+            home_rest_days=float(_hm_sched_v61.get("rest_days", sched_home_rest)),
+            away_prev_ot=bool(_aw_sched_v61.get("prev_game_went_ot", sched_away_ot)),
+            home_prev_ot=bool(_hm_sched_v61.get("prev_game_went_ot", sched_home_ot)),
             is_primetime=("night" in str(env_cfg.get("window", "")).lower() or (away, home) == ("GB", "LAR")),
-            away_qb1_name=stage0_allowlist["confirmed_qb1"][away],
-            home_qb1_name=stage0_allowlist["confirmed_qb1"][home],
+            is_divisional=sched_is_div,
+            away_qb1_name=away_qb1_nm,
+            home_qb1_name=home_qb1_nm,
+            away_qb1_prob_starts=away_qb1_p_start,
+            home_qb1_prob_starts=home_qb1_p_start,
             excluded_players=_merged_excl_s0,
             questionable_players=q_players_s0,
-            auto_hydrate_week12_weather=True,
+            auto_hydrate_week12_weather=(int(week) == 12),
             coach_safe_upstream_bridge=coach_safe_upstream_bridge,
+            crew_dpi_per_game=resolved_crew_dpi,
+            solar_glare_west_axis_penalty=solar_glare_pen,
+            stage1_prior_coupling=stage1_v63_coupling,
         )
         for _side_key in ("away", "home"):
             _opp_key = "home" if _side_key == "away" else "away"
@@ -4853,6 +5081,7 @@ def run_stage2_jev_spine_and_10k_world_simulation(
         "l01_to_l25_pure_coach_first_layers": l01_l25_coach_first_audit,
         "sovereign_v61_coach_first_summary": v61_summary_meta,
         "sovereign_v63_frontier_receipt": sim_branch_a.get("sovereign_v63_frontier_receipt"),
+        "stage1_and_v63_coupling_receipt": (sim_branch_a.get("_v61_tensor") or {}).get("stage1_and_v63_coupling_receipt"),
         "parent_stage1b_receipt_sha256": stage1b_receipt["stage1b_receipt_sha256"],
         "away": away,
         "home": home,
@@ -5046,16 +5275,16 @@ def _run_pure_coach_first_stage3_4_projections(
                 v_arr = p_vecs.get((name, sk), zero_vec if not is_qb1 else zero_vec)
                 local_emp_vectors[(name, sk)] = v_arr
                 _STAGE3_4_EMPIRICAL_VECTORS_CACHE[(away, home, name, sk)] = v_arr
-                projs_out[sk] = _quantiles_from_vec(v_arr, 1.0) if np.any(v_arr != 0.0) else dict(zero_quant)
+                projs_out[sk] = _quantiles_from_vec(v_arr, cqr_mult) if np.any(v_arr != 0.0) else dict(zero_quant)
             sk_taken = vecs_a[f"{side_k}_sacks"] if is_qb1 else zero_vec
             local_emp_vectors[(name, "sacks_taken")] = sk_taken
-            projs_out["sacks_taken"] = _quantiles_from_vec(sk_taken, 1.0) if is_qb1 else dict(zero_quant)
+            projs_out["sacks_taken"] = _quantiles_from_vec(sk_taken, cqr_mult) if is_qb1 else dict(zero_quant)
         elif pos in ("WR", "TE", "RB"):
             for sk in ("rec_yds", "receptions", "rec_tds", "rush_yds", "carries", "rush_tds", "rush_plus_rec_yds", "total_tds"):
                 v_arr = p_vecs.get((name, sk), zero_vec)
                 local_emp_vectors[(name, sk)] = v_arr
                 _STAGE3_4_EMPIRICAL_VECTORS_CACHE[(away, home, name, sk)] = v_arr
-                projs_out[sk] = _quantiles_from_vec(v_arr, 1.0) if np.any(v_arr != 0.0) else dict(zero_quant)
+                projs_out[sk] = _quantiles_from_vec(v_arr, cqr_mult) if np.any(v_arr != 0.0) else dict(zero_quant)
             tm_comp_m = max(1.0, float(np.mean(vecs_a[f"{side_k}_pass_comp"])))
             projs_out["target_share_conserved"] = round(float(projs_out["receptions"]["mean"]) / tm_comp_m, 4)
         elif pos in ("K", "PK"):
@@ -5063,7 +5292,7 @@ def _run_pure_coach_first_stage3_4_projections(
                 v_arr = p_vecs.get((name, sk), vecs_a[f"{side_k}_fg_made"] if sk == "fg_made" else (vecs_a[f"{side_k}_pat_made"] if sk == "pat_made" else (3.0 * vecs_a[f"{side_k}_fg_made"] + vecs_a[f"{side_k}_pat_made"])))
                 local_emp_vectors[(name, sk)] = v_arr
                 _STAGE3_4_EMPIRICAL_VECTORS_CACHE[(away, home, name, sk)] = v_arr
-                projs_out[sk] = _quantiles_from_vec(v_arr, 1.0)
+                projs_out[sk] = _quantiles_from_vec(v_arr, cqr_mult)
         else:
             pbp_tk_pg = max(3.2, float((info.get("pbp_2026") or {}).get("tackles_per_pg") or 3.8))
             rng_idp = np.random.default_rng(20261125 + int(seed_offset) + sum(ord(ch) for ch in name))
@@ -5083,7 +5312,7 @@ def _run_pure_coach_first_stage3_4_projections(
                     v_arr = fb_map[sk]
                 local_emp_vectors[(name, sk)] = v_arr
                 _STAGE3_4_EMPIRICAL_VECTORS_CACHE[(away, home, name, sk)] = v_arr
-                projs_out[sk] = _quantiles_from_vec(v_arr, 1.0)
+                projs_out[sk] = _quantiles_from_vec(v_arr, cqr_mult)
 
         player_projections[name] = {
             "team": tm,

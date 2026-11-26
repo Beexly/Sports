@@ -767,12 +767,15 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
     questionable_players: Sequence[Mapping[str, Any]] = (),
     auto_hydrate_week12_weather: bool = False,
     coach_safe_upstream_bridge: Optional[Mapping[str, Any]] = None,
+    crew_dpi_per_game: float | None = None,
+    solar_glare_west_axis_penalty: float = 0.0,
+    stage1_prior_coupling: Mapping[str, Any] | None = None,
     repo_root: Path = REPO_ROOT,
 ) -> Dict[str, Any]:
     """
     BK-548..BK-551: Compiles all Coach-First Intelligence Pillars from causal Weeks 1..W-1
     PBP, FTN, Snap-Count, Biomechanics, Psychology, Nutrition/Circadian/WBGT, and Sovereign
-    V22/V49/V54/V55/V57/V58/V59/V60/V63 kernels with ZERO sportsbook inputs.
+    V22/V49/V54/V55/V57/V58/V59/V60/V62/V63/V64 kernels with ZERO sportsbook inputs.
     """
     live_w12_wx = _load_live_multifeed_or_snapshot_weather(away_team, home_team, week, repo_root=repo_root)
     if auto_hydrate_week12_weather and live_w12_wx is not None:
@@ -788,7 +791,7 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
     if coach_safe_upstream_bridge is not None:
         assert_zero_bookmaker_contamination_pre_stage5(coach_safe_upstream_bridge)
 
-    raw_input_audit = {
+    raw_input_audit: Dict[str, Any] = {
         "away_team": away_team,
         "home_team": home_team,
         "week": week,
@@ -801,6 +804,13 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
         "home_rest_days": home_rest_days,
         "is_primetime": is_primetime,
     }
+    if stage1_prior_coupling is not None:
+        assert_zero_bookmaker_contamination_pre_stage5(dict(stage1_prior_coupling))
+        raw_input_audit["stage1_prior_coupling"] = dict(stage1_prior_coupling)
+    if crew_dpi_per_game is not None:
+        raw_input_audit["crew_dpi_per_game"] = float(crew_dpi_per_game)
+    if float(solar_glare_west_axis_penalty) != 0.0:
+        raw_input_audit["solar_glare_west_axis_penalty"] = float(solar_glare_west_axis_penalty)
     zero_book_seal = assert_zero_bookmaker_contamination_pre_stage5(raw_input_audit)
 
     aw = _norm_team(away_team)
@@ -1066,9 +1076,13 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
         shell_probs = np.array([opp_dime_r, nickel_r, single_man_r, creeper_r, heavy_blitz_r], dtype=np.float64)
         shell_probs /= np.sum(shell_probs)
 
-        crew_dpi_val = float(live_w12_wx.get("crew_dpi_per_game", 1.14)) if live_w12_wx else 1.14
+        eff_crew_dpi = (
+            float(crew_dpi_per_game)
+            if crew_dpi_per_game is not None
+            else (float(live_w12_wx.get("crew_dpi_per_game", 1.14)) if live_w12_wx else 1.14)
+        )
         dpi_info = compute_dpi_spot_foul_cannibalization(
-            crew_dpi_per_game=crew_dpi_val,
+            crew_dpi_per_game=eff_crew_dpi,
             qb_adot_yds=float(off.get("adot", 7.8)),
             opp_man_coverage_rate=float(single_man_r + heavy_blitz_r),
             wr_air_yards_share=0.36,
@@ -1086,13 +1100,27 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
         stadium_tot_adj = float(stadium_phys.get("net_total_points_adjustment", 0.0))
         acoustic_hfa_pts = float(stadium_phys.get("rung6_acoustic_home_margin_pts", 0.35))
 
+        glare_pen = max(0.0, float(solar_glare_west_axis_penalty))
+        s1_side_key = "home" if is_home else "away"
+        s1_epa_delta = 0.0
+        s1_comp_delta = 0.0
+        if stage1_prior_coupling is not None:
+            s1_epa_delta = float(
+                np.clip(float(stage1_prior_coupling.get(f"{s1_side_key}_epa_delta", 0.0)), -0.045, 0.045)
+            )
+            s1_comp_delta = float(
+                np.clip(float(stage1_prior_coupling.get(f"{s1_side_key}_comp_pct_delta", 0.0)), -0.025, 0.025)
+            )
+
         base_comp_pct = float(np.clip(
             0.55 * float(off.get("comp_pct", 0.639))
             + 0.45 * float(opp_def.get("def_comp_allowed", 0.639))
             + 0.005 * stadium_tot_adj
             + 0.012 * (float(qb_mix["mixture_epa_per_dropback"]) - 0.02)
             - 0.011 * min(3, wr_te_out_cnt)
-            + (0.010 if opp_cb_s_out_cnt >= 2 else 0.0),
+            + (0.010 if opp_cb_s_out_cnt >= 2 else 0.0)
+            - 0.018 * glare_pen
+            + s1_comp_delta,
             0.50, 0.73
         ))
 
@@ -1135,7 +1163,8 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
         twp_r = float(ftn_o.get("twp_rate", 0.028))
         base_int_rate = float(np.clip(
             0.58 * pbp_int_r + 0.24 * (twp_r * 0.78) + 0.18 * 0.0223
-            + (0.0025 if not is_indoor and wind_mph >= 14.0 else 0.0),
+            + (0.0025 if not is_indoor and wind_mph >= 14.0 else 0.0)
+            + 0.0035 * glare_pen,
             0.010, 0.046
         ))
 
@@ -1201,12 +1230,46 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
             + 0.40 * dime_epa_mod
             + float(contact_load.get("net_epa_per_play_delta", 0.0)) * 0.50
             + up_bridge_shift
+            + s1_epa_delta
+        )
+
+        from intelligence.kernels.sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival import (
+            bk575_presim_exact_shapley_pillar_attribution,
+        )
+
+        presim_shapley = bk575_presim_exact_shapley_pillar_attribution(
+            pillar_names=[
+                "pgwe_play_grade",
+                "circadian_body_clock",
+                "primetime_psychology",
+                "post_bye_focus",
+                "coaching_tree_tax",
+                "stadium_acoustic_hfa",
+                "rams_dime_robber",
+                "contact_load_fatigue",
+                "stage1_v63_coupled_prior",
+            ],
+            pillar_values=[
+                float(pgwe_prob),
+                float(circadian_epa_delta),
+                float(primetime_psych_epa),
+                float(post_bye_focus_epa),
+                float(def_hc_tax),
+                float(hfa_epa_bonus),
+                float(dime_epa_mod),
+                float(contact_load.get("net_epa_per_play_delta", 0.0)),
+                float(up_bridge_shift + s1_epa_delta),
+            ],
+            pillar_weights=[0.28, 1.0, 1.0, 1.0, 1.0, 1.0, 0.40, 0.50, 1.0],
+            background_means=[0.50, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            intercept=0.0,
         )
 
         return {
             "team": tm_disp,
             "norm_team": tm,
             "qb1_name": qb_nm,
+            "presim_shapley_waterfall": presim_shapley,
             "qb_posterior": qb_post,
             "qb_mixture": qb_mix,
             "pgwe_win_grade": round(pgwe_prob, 4),
@@ -1275,7 +1338,7 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
             _WAVE_AH_KO_CACHE["ko_2026"] = {"era": "dynamic_2025_2026_35yd", "net_next_possession_ep": 5.8339}
     wave_ah_ko = _WAVE_AH_KO_CACHE["ko_2026"]
 
-    return {
+    out_tensor: Dict[str, Any] = {
         "schema": "sovereign_v61_holistic_coach_first_tensor_v2",
         "zero_bookmaker_pre_stage5_seal_sha256": zero_book_seal,
         "causal_max_week_used": causal_max_w,
@@ -1293,6 +1356,9 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
         "away": away_prof,
         "home": home_prof,
     }
+    if stage1_prior_coupling is not None:
+        out_tensor["stage1_and_v63_coupling_receipt"] = dict(stage1_prior_coupling)
+    return out_tensor
 
 
 # ---------------------------------------------------------------------------

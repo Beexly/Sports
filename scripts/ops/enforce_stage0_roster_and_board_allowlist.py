@@ -486,6 +486,16 @@ def resolve_or_generate_matchup_board(
         str(ep.get("name") or "").strip().lower()
         for ep in stage0_cfg.get("excluded_players", [])
     } | set(_effective_hallucination_denylist(away, home, week).keys())
+    stage0_truth_w_path = REPO_ROOT / "data" / "nflverse" / f"stage0_truth_s2026_w{int(week)}.json"
+    if stage0_truth_w_path.is_file():
+        try:
+            s0_truth_w = json.loads(stage0_truth_w_path.read_text(encoding="utf-8"))
+            for bp_item in s0_truth_w.get("book_pulled_star_alerts") or []:
+                bp_name = str(bp_item.get("name") or "").strip().lower()
+                if bp_name:
+                    excluded_lower.add(bp_name)
+        except Exception:
+            pass
 
     rosters_path = REPO_ROOT / "data" / "nflverse" / "rosters_2026.csv"
     roster_rows: list[dict[str, str]] = []
@@ -706,7 +716,7 @@ def load_stage0_game_roster_allowlist(
     primary_pbp_path = REPO_ROOT / "data" / "nflverse" / "pbp" / "play_by_play_2026.parquet"
     pbp_path = (
         w11_pbp_path
-        if w11_pbp_path.is_file()
+        if (int(week) >= 12 and w11_pbp_path.is_file())
         else (
             primary_pbp_path
             if primary_pbp_path.is_file()
@@ -719,6 +729,8 @@ def load_stage0_game_roster_allowlist(
     if pd is not None and pbp_path.is_file():
         try:
             pbp = pd.read_parquet(pbp_path)
+            if int(week) >= 12 and "week" in pbp.columns:
+                pbp = pbp[pbp["week"] < int(week)]
         except Exception:
             pbp = None
     if pbp is None and slim_csv_path.is_file():
@@ -748,7 +760,7 @@ def load_stage0_game_roster_allowlist(
         pbp["defteam"] = pbp["defteam"].replace({"LA": "LAR"})
     pbp_teams = pbp[(pbp["posteam"].isin([away, home])) | (pbp["defteam"].isin([away, home]))]
 
-    # Load 2026 injuries CSV for latest designations
+    # Load 2026 injuries CSV + Week 11/12 live injuries parquet for latest designations & practice_status
     inj_path = REPO_ROOT / "data" / "nflverse" / "injuries_2026.csv"
     injury_map: dict[tuple[str, str], dict[str, str]] = {}
     if inj_path.is_file():
@@ -768,6 +780,23 @@ def load_stage0_game_roster_allowlist(
                     "practice_status": str(r.get("practice_status") or "").strip(),
                     "primary_injury": str(r.get("report_primary_injury") or r.get("practice_primary_injury") or "").strip(),
                 }
+    w11_live_inj_pq = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "injuries_2026.parquet"
+    if pd is not None and int(week) >= 11 and w11_live_inj_pq.is_file():
+        try:
+            inj_df = pd.read_parquet(w11_live_inj_pq)
+            inj_w = inj_df[inj_df["week"] == int(week)]
+            for _, ir in inj_w.iterrows():
+                tm = _normalize_team_abbr(str(ir.get("team") or ""), away, home)
+                fn = str(ir.get("full_name") or "").strip()
+                if tm in (away, home) and fn:
+                    injury_map[(tm, fn.lower())] = {
+                        "week": str(int(week)),
+                        "report_status": str(ir.get("report_status") or "").strip(),
+                        "practice_status": str(ir.get("practice_status") or "").strip(),
+                        "primary_injury": str(ir.get("report_primary_injury") or ir.get("practice_primary_injury") or "").strip(),
+                    }
+        except Exception:
+            pass
 
     board, resolved_board_rel_path = resolve_or_generate_matchup_board(
         away=away,

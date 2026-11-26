@@ -1,0 +1,462 @@
+{
+  "schema": "gse_omni_research_harvester_v1",
+  "generated_at_utc": "2026-11-26T02:42:09Z",
+  "lanes_executed": 3,
+  "unique_github_repos_discovered": 3,
+  "unique_arxiv_preprints_discovered": 9,
+  "unique_scholarly_dois_discovered": 18,
+  "katana_crawl": {
+    "ok": true,
+    "engine": "katana_cli:katana",
+    "seeds": [
+      "https://arxiv.org/list/stat.AP/recent"
+    ],
+    "urls_count": 20,
+    "urls": [
+      "https://arxiv.org/static/browse/0.3.4/images/icons/apple-touch-icon.png",
+      "https://arxiv.org/static/browse/0.3.4/images/icons/favicon-32x32.png",
+      "https://arxiv.org/static/browse/0.3.4/images/icons/favicon-16x16.png",
+      "https://arxiv.org/static/browse/0.3.4/images/icons/site.webmanifest",
+      "https://arxiv.org/static/browse/0.3.4/images/icons/safari-pinned-tab.svg",
+      "https://arxiv.org/static/browse/0.3.4/css/arXiv.css?v=20260318",
+      "https://arxiv.org/static/browse/0.3.4/css/arXiv-print.css?v=20260924",
+      "https://arxiv.org/static/browse/0.3.4/css/browse_search.css",
+      "https://arxiv.org/IgnoreMe",
+      "https://arxiv.org/",
+      "https://arxiv.org/search",
+      "https://arxiv.org/submit",
+      "https://arxiv.org/login",
+      "https://arxiv.org/search/advanced",
+      "https://arxiv.org/list/stat.AP/new",
+      "https://arxiv.org/pdf/2611.32679",
+      "https://arxiv.org/html/2611.32679v1",
+      "https://arxiv.org/format/2611.32679",
+      "https://arxiv.org/search/stat?searchtype=author&amp;query=Zeng,+Z",
+      "https://arxiv.org/search/stat?searchtype=author&amp;query=Li,+S"
+    ]
+  },
+  "offensive_or_malware_quarantined_count": 0,
+  "prompt_injections_stripped_count": 0,
+  "lanes": [
+    {
+      "lane": "non_transitive_bradley_terry_and_ratings",
+      "github": {
+        "ok": true,
+        "source": "github_gh_cli",
+        "total_count": 317,
+        "items": [
+          {
+            "repo": "zjujy/direct-preference-optimization-dpo-from-scratch",
+            "spdx_license": "NONE_OR_CUSTOM",
+            "disposition": "CLEAN_ROOM_UNLICENSED_LEARN_ONLY",
+            "note": "Implement Direct Preference Optimization end-to-end: log-prob utilities, a policy model, BradleyTerry preferences, the DPO loss and gradients, IPO variants, and a full train/eval pipeline. Build the math that aligns language models to human preferences without a separate reward model or RL loop.",
+            "offensive_or_malware_quarantined": false,
+            "agpl_gpl_isolated": false,
+            "commercial_use_blocked": true,
+            "learn_and_reason_only": true,
+            "prompt_injection_stripped": false,
+            "stars": 0,
+            "pushed_at": "2026-11-26T01:27:18Z",
+            "language": "Python",
+            "url": "https://github.com/zjujy/direct-preference-optimization-dpo-from-scratch"
+          },
+          {
+            "repo": "dustalov/evalica",
+            "spdx_license": "Apache-2.0",
+            "disposition": "PERMISSIVE_CLEAN_ROOM_ELIGIBLE",
+            "note": "Evalica, your favourite evaluation toolkit",
+            "offensive_or_malware_quarantined": false,
+            "agpl_gpl_isolated": false,
+            "commercial_use_blocked": false,
+            "learn_and_reason_only": true,
+            "prompt_injection_stripped": false,
+            "stars": 67,
+            "pushed_at": "2026-11-25T23:46:14Z",
+            "language": "Python",
+            "url": "https://github.com/dustalov/evalica"
+          },
+          {
+            "repo": "nagarjunak-pixel/calibra",
+            "spdx_license": "Apache-2.0",
+            "disposition": "PERMISSIVE_CLEAN_ROOM_ELIGIBLE",
+            "note": "Statistically rigorous LLM evaluation: paired bootstrap & exact McNemar, Bradley-Terry arena leaderboards with bootstrap CIs, 2PL IRT anchor benchmarking (38% lower error at 5% of items), temperature scaling, MinHash-LSH contamination detection & judge agreement validated on known-truth data, bit-exact C++20 kernels",
+            "offensive_or_malware_quarantined": false,
+            "agpl_gpl_isolated": false,
+            "commercial_use_blocked": false,
+            "learn_and_reason_only": true,
+            "prompt_injection_stripped": false,
+            "stars": 0,
+            "pushed_at": "2026-11-25T20:38:37Z",
+            "language": "Python",
+            "url": "https://github.com/nagarjunak-pixel/calibra"
+          }
+        ]
+      },
+      "arxiv": {
+        "ok": true,
+        "source": "arxiv_atom",
+        "items": [
+          {
+            "arxiv_id": "2611.30135",
+            "title": "Sparse Hodge Preference Optimization: Fine-Tuning Language Models toward Alignment beyond Transitive Preferences",
+            "published": "2026-11-23",
+            "summary_excerpt": "The growing adoption of Direct Preference Optimization (DPO), which leverages pairwise preference data, reflects its great success in fine-tuning large language models to align with human expectations. It directly optimizes the policy from human preferences without explicit reward modeling or the complexities of reinfo",
+            "url": "https://arxiv.org/abs/2611.30135",
+            "prompt_injection_stripped": false,
+            "learn_and_reason_only": true
+          },
+          {
+            "arxiv_id": "2611.08856",
+            "title": "Competitive Balance Beyond Standings: Bayesian Inference for Latent Tiers and Structural Heterogeneity",
+            "published": "2026-11-06",
+            "summary_excerpt": "Competitive balance has long been a central concern in sports economics, tied to outcome uncertainty, fan engagement, and the way leagues design their policies. Most existing measures of competitive balance are built from standings or winning percentages, which say little about how overall parity relates to the way tea",
+            "url": "https://arxiv.org/abs/2611.08856",
+            "prompt_injection_stripped": false,
+            "learn_and_reason_only": true
+          },
+          {
+            "arxiv_id": "2609.22170",
+            "title": "Multiple latent orderings better predict language model preferences",
+            "published": "2026-08-26",
+            "summary_excerpt": "Language models are frequently employed in settings where they are asked to make value judgments and choices. These observed choices often exhibit intransitivity: A model may prefer item $A$ to $B$ and $B$ to $C$, while also preferring $C$ to $A$. Existing work that models LLM preferences treats such inconsistencies as",
+            "url": "https://arxiv.org/abs/2609.22170",
+            "prompt_injection_stripped": false,
+            "learn_and_reason_only": true
+          }
+        ]
+      },
+      "huggingface": {
+        "ok": true,
+        "source": "huggingface_hub",
+        "papers": [],
+        "datasets": [],
+        "errors": [
+          "JSONDecodeError:Unterminated string starting at: line 1 column 260666 (char 260665)"
+        ]
+      },
+      "kaggle": {
+        "ok": true,
+        "source": "kaggle_datasets",
+        "items": [
+          {
+            "ref": "dariushafshar/bdb-2027-public-enrichment",
+            "title": "BDB 2027 Public Enrichment: IDs, Snaps, Outcomes",
+            "license": "CC BY-SA 4.0",
+            "commercial_use_blocked": true,
+            "learn_and_reason_only": true
+          },
+          {
+            "ref": "thedevastator/nfl-player-performance-statistics",
+            "title": "NFL Player Performance Statistics",
+            "license": "Other (specified in description)",
+            "commercial_use_blocked": true,
+            "learn_and_reason_only": true
+          },
+          {
+            "ref": "georgedurrant/nfl-qb-shoulder-injuries",
+            "title": "NFL-QB-Shoulder-Injuries",
+            "license": "Unknown",
+            "commercial_use_blocked": true,
+            "learn_and_reason_only": true
+          }
+        ]
+      },
+      "scholarly_osf_zenodo_crossref_openalex": {
+        "osf": {
+          "ok": true,
+          "items": [],
+          "error": ""
+        },
+        "zenodo": {
+          "ok": true,
+          "items": [
+            {
+              "doi": "10.5281/zenodo.23023878",
+              "title": "Predicting Elo-type Ratings in Sports",
+              "url": "https://zenodo.org/records/23023878"
+            },
+            {
+              "doi": "10.1093/ejcts/ezac170",
+              "title": "External validation of the European Society of Thoracic Surgeons morbidity and mortality risk models",
+              "url": "https://zenodo.org/records/16901673"
+            },
+            {
+              "doi": "10.5281/zenodo.23693581",
+              "title": "Calibration of Polymarket prices against 6,776 resolved markets",
+              "url": "https://zenodo.org/records/23693581"
+            }
+          ],
+          "error": ""
+        },
+        "crossref": {
+          "ok": true,
+          "items": [
+            {
+              "doi": "10.2139/ssrn.7034659",
+              "title": "Who Will Win the 2026 FIFA World Cup? An Elo-Seeded Dixon-Coles Model for Probabilistic Football Forecasting"
+            },
+            {
+              "doi": "10.1111/1467-9876.00065",
+              "title": "Modelling Association Football Scores and Inefficiencies in the Football Betting Market"
+            },
+            {
+              "doi": "10.1093/jrsssc/qlae050",
+              "title": "Extending the Dixon and Coles model: an application to womens football data"
+            }
+          ],
+          "error": ""
+        },
+        "openalex": {
+          "ok": false,
+          "items": [],
+          "status_note": "HTTP_429"
+        }
+      }
+    },
+    {
+      "lane": "calibration_proper_scoring_and_conformal",
+      "github": {
+        "ok": true,
+        "source": "github_gh_cli",
+        "total_count": 0,
+        "items": []
+      },
+      "arxiv": {
+        "ok": true,
+        "source": "arxiv_atom",
+        "items": [
+          {
+            "arxiv_id": "2606.05042",
+            "title": "In-Context Graphical Inference",
+            "published": "2026-06-03",
+            "summary_excerpt": "Marginal inference in discrete graphical models forces a choice between exactness and scalability: exact algorithms are intractable for high-treewidth graphs, while iterative approximations (Belief Propagation, variational methods) sacrifice convergence guarantees on frustrated topologies. We argue that this dichotomy ",
+            "url": "https://arxiv.org/abs/2606.05042",
+            "prompt_injection_stripped": false,
+            "learn_and_reason_only": true
+          },
+          {
+            "arxiv_id": "2601.19944",
+            "title": "Classifier Calibration at Scale: An Empirical Study of Model-Agnostic Post-Hoc Methods",
+            "published": "2026-01-19",
+            "summary_excerpt": "We study model-agnostic post-hoc calibration methods intended to improve probabilistic predictions in supervised binary classification on real i.i.d. tabular data, with particular emphasis on conformal and Venn-based approaches that provide distribution-free validity guarantees under exchangeability. We benchmark 21 wi",
+            "url": "https://arxiv.org/abs/2601.19944",
+            "prompt_injection_stripped": false,
+            "learn_and_reason_only": true
+          },
+          {
+            "arxiv_id": "2509.01455",
+            "title": "Trusted Uncertainty in Large Language Models: A Unified Framework for Confidence Calibration and Risk-Controlled Refusal",
+            "published": "2025-09-01",
+            "summary_excerpt": "Deployed language models must decide not only what to answer but also when not to answer. We present UniCR, a unified framework that turns heterogeneous uncertainty evidence including sequence likelihoods, self-consistency dispersion, retrieval compatibility, and tool or verifier feedback into a calibrated probability ",
+            "url": "https://arxiv.org/abs/2509.01455",
+            "prompt_injection_stripped": false,
+            "learn_and_reason_only": true
+          }
+        ]
+      },
+      "huggingface": {
+        "ok": true,
+        "source": "huggingface_hub",
+        "papers": [],
+        "datasets": [],
+        "errors": [
+          "JSONDecodeError:Unterminated string starting at: line 1 column 261255 (char 261254)"
+        ]
+      },
+      "kaggle": {
+        "ok": true,
+        "source": "kaggle_datasets",
+        "items": [
+          {
+            "ref": "dariushafshar/bdb-2027-public-enrichment",
+            "title": "BDB 2027 Public Enrichment: IDs, Snaps, Outcomes",
+            "license": "CC BY-SA 4.0",
+            "commercial_use_blocked": true,
+            "learn_and_reason_only": true
+          }
+        ]
+      },
+      "scholarly_osf_zenodo_crossref_openalex": {
+        "osf": {
+          "ok": true,
+          "items": [],
+          "error": ""
+        },
+        "zenodo": {
+          "ok": true,
+          "items": [
+            {
+              "doi": "10.11646/zootaxa.5604.4.12",
+              "title": "BRADLEY J. SINCLAIR, LODIE A. VAJDA, TOYOHEI SAIGUSA, IGOR A. SHAMSHEV & TERRY A. WHEELER (2019) Rhamphomyia Meigen of the Canadian Arctic Archipelago, Greenland and Iceland (Diptera: Empididae). Zoot",
+              "url": "https://zenodo.org/records/15225903"
+            },
+            {
+              "doi": "10.5281/zenodo.23898941",
+              "title": "Great Driver, or Just a Great Car? 101-driver Formula One teammate ranking (Data Settles It, Episode 3)",
+              "url": "https://zenodo.org/records/23898941"
+            },
+            {
+              "doi": "10.5281/zenodo.10426418",
+              "title": "Dairy cow dry matter intake for multiverse analysis and Bradley-Terry modeling",
+              "url": "https://zenodo.org/records/10426418"
+            }
+          ],
+          "error": ""
+        },
+        "crossref": {
+          "ok": true,
+          "items": [
+            {
+              "doi": "10.56902/duurj.2020.2.1.6",
+              "title": "Fourth Down Decision Making: Challenging the Conservative Nature of NFL Coaches"
+            },
+            {
+              "doi": "10.1002/9781119646068.ch40",
+              "title": "Do <scp>NFL</scp> Teams Pass Too Much and Go for It Often Enough on Fourth Down?"
+            },
+            {
+              "doi": "10.5040/9798216518907.ch09",
+              "title": "Perfect Laces"
+            }
+          ],
+          "error": ""
+        },
+        "openalex": {
+          "ok": false,
+          "items": [],
+          "status_note": "HTTP_429"
+        }
+      }
+    },
+    {
+      "lane": "bayesian_kalman_state_space_and_survival",
+      "github": {
+        "ok": true,
+        "source": "github_gh_cli",
+        "total_count": 0,
+        "items": []
+      },
+      "arxiv": {
+        "ok": true,
+        "source": "arxiv_atom",
+        "items": [
+          {
+            "arxiv_id": "2605.30209",
+            "title": "Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football",
+            "published": "2026-05-28",
+            "summary_excerpt": "Match-fixing undermines the integrity of sport by eroding public trust and threatening the financial sustainability of clubs and leagues. The expansion of sports betting markets has created new incentives and opportunities for manipulation, calling for rigorous, data-driven monitoring tools. Football, which accounts fo",
+            "url": "https://arxiv.org/abs/2605.30209",
+            "prompt_injection_stripped": false,
+            "learn_and_reason_only": true
+          },
+          {
+            "arxiv_id": "2605.10717",
+            "title": "Heteroscedastic Diffusion for Multi-Agent Trajectory Modeling",
+            "published": "2026-05-11",
+            "summary_excerpt": "Multi-agent trajectory modeling traditionally focuses on forecasting, often neglecting more general tasks like trajectory completion, which is essential for real-world applications such as correcting tracking data. Existing methods also generally predict agents' states without offering any state-wise measure of heteros",
+            "url": "https://arxiv.org/abs/2605.10717",
+            "prompt_injection_stripped": false,
+            "learn_and_reason_only": true
+          },
+          {
+            "arxiv_id": "2603.23722",
+            "title": "Dual-Gated Epistemic Time-Dilation: Autonomous Compute Modulation in Asynchronous MARL",
+            "published": "2026-03-24",
+            "summary_excerpt": "While Multi-Agent Reinforcement Learning (MARL) algorithms achieve unprecedented successes across complex continuous domains, their standard deployment strictly adheres to a synchronous operational paradigm. Under this paradigm, agents are universally forced to execute deep neural network inferences at every micro-fram",
+            "url": "https://arxiv.org/abs/2603.23722",
+            "prompt_injection_stripped": false,
+            "learn_and_reason_only": true
+          }
+        ]
+      },
+      "huggingface": {
+        "ok": true,
+        "source": "huggingface_hub",
+        "papers": [],
+        "datasets": [],
+        "errors": [
+          "JSONDecodeError:Unterminated string starting at: line 1 column 262100 (char 262099)"
+        ]
+      },
+      "kaggle": {
+        "ok": true,
+        "source": "kaggle_datasets",
+        "items": [
+          {
+            "ref": "tombliss/nfl-big-data-bowl-2021-bonus",
+            "title": "Nfl Big Data Bowl 2021 Bonus",
+            "license": "Data files Original Authors",
+            "commercial_use_blocked": true,
+            "learn_and_reason_only": true
+          },
+          {
+            "ref": "aryashah2k/beginners-sports-analytics-nfl-dataset",
+            "title": "Beginners Sports Analytics NFL Dataset",
+            "license": "CC0: Public Domain",
+            "commercial_use_blocked": true,
+            "learn_and_reason_only": true
+          },
+          {
+            "ref": "mathurinache/nflbigdatabowl2021-feather-files",
+            "title": "nfl-big-data-bowl-2021 Feather files",
+            "license": "Other (specified in description)",
+            "commercial_use_blocked": true,
+            "learn_and_reason_only": true
+          }
+        ]
+      },
+      "scholarly_osf_zenodo_crossref_openalex": {
+        "osf": {
+          "ok": true,
+          "items": [],
+          "error": ""
+        },
+        "zenodo": {
+          "ok": true,
+          "items": [
+            {
+              "doi": "10.5281/zenodo.22014169",
+              "title": "Computational Techniques for Cancer Prognosis using Multi-Omics Data",
+              "url": "https://zenodo.org/records/22014169"
+            },
+            {
+              "doi": "10.5281/zenodo.21207234",
+              "title": "Predicting Survival in Critically ill Patients Using Classical and Machine Learning Models",
+              "url": "https://zenodo.org/records/21207234"
+            },
+            {
+              "doi": "10.5281/zenodo.4005122",
+              "title": "Assessment of HER2 Status in Breast Cancer, Access to Trastuzumab and Their Overall Survival",
+              "url": "https://zenodo.org/records/4005122"
+            }
+          ],
+          "error": ""
+        },
+        "crossref": {
+          "ok": true,
+          "items": [
+            {
+              "doi": "10.1123/jsm.2018-0117",
+              "title": "How Coaching Ability Moderates Player Incentives to Perform: A Hierarchical Bayesian Approach of the NFL"
+            },
+            {
+              "doi": "10.2307/j.ctv1t8q8wq.32",
+              "title": "PLAYER TRACKING DATA IN THE NFL"
+            },
+            {
+              "doi": "10.1515/9780691189291-030",
+              "title": "27. Player Tracking Data in the NFL"
+            }
+          ],
+          "error": ""
+        },
+        "openalex": {
+          "ok": false,
+          "items": [],
+          "status_note": "HTTP_429"
+        }
+      }
+    }
+  ],
+  "receipt_sha256": "2805eb0e000e723345bcc967586bf04ee7dee97bd05f34fe3c96284a3d300e77"
+}

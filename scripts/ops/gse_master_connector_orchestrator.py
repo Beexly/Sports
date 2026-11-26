@@ -246,6 +246,22 @@ def run_connect(repo_root: Path = REPO_ROOT, *, week: str = "auto") -> dict[str,
     env_hydration = load_gse_env(repo_root)
 
     steps: dict[str, Any] = {}
+    steps["omni_research_harvester"] = _run_subprocess(
+        [sys.executable, str(repo_root / "scripts" / "ops" / "gse_omni_research_harvester.py"), "--lanes", "2", "--limit", "3"],
+        cwd=repo_root,
+        timeout=60,
+    )
+    wk_arg = "12" if week == "auto" else str(week)
+    steps["stage0_live_truth"] = _run_subprocess(
+        [sys.executable, str(repo_root / "scripts" / "ops" / "build_live_stage0_truth.py"), "--season", "2026", "--week", wk_arg],
+        cwd=repo_root,
+        timeout=90,
+    )
+    steps["game_boards_360"] = _run_subprocess(
+        [sys.executable, str(repo_root / "scripts" / "ops" / "build_game_boards_360.py"), "--season", "2026", "--week", wk_arg],
+        cwd=repo_root,
+        timeout=90,
+    )
     steps["whop_catalog_sync"] = _run_subprocess(
         ["node", str(repo_root / "scripts" / "ops" / "sync-whop-storefront-catalog.mjs")],
         cwd=repo_root,

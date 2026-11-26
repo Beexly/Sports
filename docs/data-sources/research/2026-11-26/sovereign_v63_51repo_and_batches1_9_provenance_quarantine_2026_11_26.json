@@ -1,0 +1,72 @@
+{
+  "schema": "gse_sovereign_v63_provenance_and_quarantine_v1",
+  "date": "2026-11-26",
+  "engine_version": "GSE_SOVEREIGN_MASTER_ENGINE_V63",
+  "kernels_synthesized": "BK-563..BK-575",
+  "core_unique_repos_inspected_line_by_line": 51,
+  "core_urls_submitted": 53,
+  "deduplicated_urls": [
+    "holarissun/RewardModelingBeyondBradleyTerry",
+    "general-preference/general-preference-model"
+  ],
+  "constructive_batches_1_to_9_repos_inspected": 8,
+  "upstream_mathematical_bugs_caught_and_fixed_in_clean_room": [
+    {
+      "repo": "jwainer/bbtcomp",
+      "file": "stan/bbt-full.stan:54",
+      "bug": "Unconditional win probability w1/(w1+w2+aux) passed into conditional non-tie binomial likelihood (WAIC degrades 774 -> 4730).",
+      "clean_room_fix": "BK-565 uses exact conditional non-tie probability a/(a+b) alongside 3-way Symmetric Generalized Davidson probabilities."
+    },
+    {
+      "repo": "Ruhallah93/superior-scoring-rules",
+      "file": "losses.py",
+      "bug": "ceil(ST) discretization breaks strict propriety at boundary forecasts.",
+      "clean_room_fix": "BK-572 uses continuous Convention-C Schervish breakeven-weighted proper score."
+    },
+    {
+      "repo": "skyee1/SurvMetrics",
+      "file": "R/Gt.R:660",
+      "bug": "Unsorted time vector indexing corrupts Kaplan-Meier censoring survival G(t*).",
+      "clean_room_fix": "BK-573 performs explicit stable ascending sort on time before Kaplan-Meier G(t) and IPCW Brier evaluation."
+    },
+    {
+      "repo": "wlrwx/football-engine",
+      "file": "calibration.py",
+      "bug": "Upper bracket hi = 1 - 1/max(q_i) becomes negative on odds-on favorites (< +100), breaking Shin bisection.",
+      "clean_room_fix": "BK-569 bisects z across the full theoretical domain (0, 1 - 1e-12) for 64 iterations."
+    },
+    {
+      "repo": "rewired89/Predicta",
+      "file": "dixon_coles.py:17",
+      "bug": "Hardcoded positive TAU = +0.10 suppresses 0-0 and 1-1 draw probabilities instead of inflating low-score correlation.",
+      "clean_room_fix": "BK-569 enforces non-positive rho in [-0.25, 0.0]."
+    }
+  ],
+  "hard_quarantined_repos": [
+    {
+      "repo": "Hawkar-usls/Janus-Demiurge",
+      "reason": "HARD_QUARANTINE_EXTREMIST_AND_SHELL_INJECTION: keymaster.py embeds extremist numeric marker 1488, shell=True ArtMoney memory injection, and numerology. Zero bytes copied or executed."
+    },
+    {
+      "repo": "Batches 1-9 Offensive / Stealer / Cracker / RAT / OSINT / Dorking / Malware Suites",
+      "reason": "HARD_QUARANTINE_OFFENSIVE_SECURITY: Pr0x13/iDict, Free-AppleId-Serve, Cracktivat0r, INC-Icloud-Notes-Cracker, iCloudCracker, Bjorn, SigThief, fakelogonscreen, PySilon, Bad-Pdf, Adamantium-Thief, LummaC2, steal-an-egg*, HyperDm, darknet-mcp-server, WormGPTmobile, pagodo, dork-runner, dorking-scout, CrackLab, CrackMapExec, K8tools, scan4all, IDM_Cracker, hate_crack, hashtopolis, NavicatCracker, hashcat-utils, Osintgram, theHarvester, etc. Zero bytes imported or executed."
+    },
+    {
+      "repo": "GH_SWEEP_REPORT.md 12-Repo Shortlist & Credential/Stealer/Paywall-Bypass Lanes",
+      "reason": "HARD_QUARANTINE_OFFENSIVE_AND_BYPASS: KatrielMoses/MailAccess, MalBeacon/what-is-this-stealer, moonD4rk/HackBrowserData, lakiw/pcfg_cracker, Kr0wZ/SnapIntel, daturadev/snapcrack, Ekultek/WhatBreach, sharsil/mailcat, soxoj/socid-extractor, everywall/ladder, httptoolkit/frida-interception-and-unpinning, marin-m/pbtk, Dadoum/Sideloader, AlteredSecurity/365-Stealer, Cyber-Dioxide/Gmail-Brute. Zero bytes imported or executed; only legal-by-design Unpaywall OA DOI resolution (resolve_unpaywall_open_access_pdf) and name-collision disambiguation (libfork, lightning-hydra-template) retained."
+    }
+  ],
+  "non_commercial_and_copyleft_isolated_math_only": [
+    "rewired89/Predicta (Custom Non-Commercial)",
+    "edisonymy/forecast-scaffold (PolyForm-Noncommercial-1.0.0)",
+    "hydra-db/hydradb (Elastic-2.0)",
+    "labuladong/fucking-algorithm (CC-BY-NC-SA-4.0)",
+    "EllaKaye/BradleyTerryScalable (GPL-3.0)",
+    "hturner/BradleyTerry2 (GPL-2.0+)",
+    "skyee1/SurvMetrics (GPL-2.0+)",
+    "UM-KevinHe/BRIER (GPL-3.0)",
+    "scibrokes/dixon-coles1996 (GPL-2.0)",
+    "seanhagen/bradleyterry (MPL-2.0)"
+  ],
+  "zero_proprietary_or_offensive_bytes_copied": true
+}

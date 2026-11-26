@@ -187,12 +187,44 @@ def _check_web_whop_and_stage5_wiring(errors: list[str]) -> None:
         errors.append("mcp-cognitive-router.ts SIGNAL_FAMILIES must equal 288 so matrix indices 279..287 are not dropped")
 
 
+def _check_v63_harvester_and_presim_dag_wiring(errors: list[str]) -> None:
+    wf_src = (REPO_ROOT / "scripts" / "ops" / "gse_connected_game_workflow.py").read_text(encoding="utf-8")
+    for req_tok in (
+        "sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival",
+        "stage1_prior_coupling",
+        "w11_w12_live",
+    ):
+        if req_tok not in wf_src:
+            errors.append(f"gse_connected_game_workflow.py missing V63/live-parquet token: {req_tok}")
+
+    orch_src = (REPO_ROOT / "scripts" / "ops" / "gse_master_connector_orchestrator.py").read_text(encoding="utf-8")
+    if "gse_omni_research_harvester.py" not in orch_src:
+        errors.append("gse_master_connector_orchestrator.py must wire gse_omni_research_harvester.py")
+
+    eng_src = (REPO_ROOT / "intelligence" / "gse_unified_sovereign_engine.py").read_text(encoding="utf-8")
+    if "system_readiness_snapshot_v63" not in eng_src:
+        errors.append("gse_unified_sovereign_engine.py missing system_readiness_snapshot_v63")
+
+    ts_idx_src = (REPO_ROOT / "packages" / "prediction-engine" / "src" / "index.ts").read_text(encoding="utf-8")
+    if "sovereign-v63-openjev2-gpm-cascade-survival.js" not in ts_idx_src:
+        errors.append("packages/prediction-engine/src/index.ts missing sovereign-v63 export")
+
+    dag_manifest = REPO_ROOT / "data" / "engine" / "pregame_presim_master_dag_manifest_2026_11_26.json"
+    if not dag_manifest.is_file():
+        errors.append("pregame_presim_master_dag_manifest_2026_11_26.json missing from data/engine/")
+
+
 def verify_repo_wiring_integrity() -> None:
     errors: list[str] = []
     _check_python_wiring(errors)
-    _check_web_whop_and_stage5_wiring(errors)
+    _check_web_whop_and_presim_bundle(errors)
     if errors:
         raise RuntimeError("WIRING_INTEGRITY_FAIL: " + " | ".join(errors))
+
+
+def _check_web_whop_and_presim_bundle(errors: list[str]) -> None:
+    _check_web_whop_and_stage5_wiring(errors)
+    _check_v63_harvester_and_presim_dag_wiring(errors)
 
 
 def main() -> int:

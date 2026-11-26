@@ -776,6 +776,21 @@ def build_live_stage0_truth(
         except Exception:
             board_props_live = []
     book_pulled_star_alerts = detect_book_pulled_stars(depth_charts, board_props_live, excluded_players)
+    if book_pulled_star_alerts:
+        existing_ex_norm = {_normalize_name(p.get("name", "")) for p in excluded_players}
+        for bp_alert in book_pulled_star_alerts:
+            bp_nm = str(bp_alert.get("name") or "").strip()
+            if bp_nm and _normalize_name(bp_nm) not in existing_ex_norm:
+                excluded_players.append(
+                    {
+                        "name": bp_nm,
+                        "team": str(bp_alert.get("team") or ""),
+                        "position": str(bp_alert.get("position") or ""),
+                        "status": "BOOK_PULLED_LIKELY_OUT",
+                        "reason": str(bp_alert.get("reason") or "BOOK_PULLED_LIKELY_OUT: 0 active props on 360 board"),
+                    }
+                )
+                existing_ex_norm.add(_normalize_name(bp_nm))
 
     confirmed_qb1 = resolve_single_qb1_truth(
         depth_charts,

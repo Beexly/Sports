@@ -150,6 +150,7 @@ class GSEIntelligenceMCPServer:
         include_v61_extensions: bool = False,
         include_v62_extensions: bool = False,
         include_v63_extensions: bool = False,
+        include_v64_extensions: bool = False,
     ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {
@@ -1264,6 +1265,19 @@ class GSEIntelligenceMCPServer:
                         "type": "object",
                         "properties": {
                             "seed": {"type": "integer", "default": 20261125},
+                        },
+                    },
+                }
+            )
+        if include_v64_extensions:
+            tools.append(
+                {
+                    "name": "gse_evaluate_v63_openjev2_gpm_firth_glicko2_imm_cascade",
+                    "description": "Execute Clean-Room OpenJEV Verdict 2.0 Dual-Channel Calibration & Kahn DAG, Skew-Symmetric General Preference Matchup Operator, Firth Jeffreys BT + Symmetric Davidson Tie, Glicko-2 Volatility & Shock, IMM + NIS Adaptive Regime Filter, HurdleGamma + PCHIP CDF, Composable Dixon-Coles + Full-Domain Shin Devig, Brier Warrant Shrinkage, Risk Cascade + Clopper-Pearson Gate, Sorted CRPS + Debiased ECE, Sorted IPCW Survival Brier, BoTorch MARS Perturbation CVaR, and Exact Interventional Pre-Sim Shapley Waterfall.",
+                    "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                            "seed": {"type": "integer", "default": 20261126},
                         },
                     },
                 }
@@ -2906,6 +2920,13 @@ class GSEIntelligenceMCPServer:
 
             sd = int(arguments.get("seed", 20261125))
             res = {"ok": True, **run_v63_frontier_calibration_preference_and_dag_showcase(seed=sd)}
+        elif name == "gse_evaluate_v63_openjev2_gpm_firth_glicko2_imm_cascade":
+            from intelligence.kernels.sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival import (
+                run_v63_openjev2_gpm_firth_glicko2_imm_cascade_showcase,
+            )
+
+            sd = int(arguments.get("seed", 20261126))
+            res = {"ok": True, **run_v63_openjev2_gpm_firth_glicko2_imm_cascade_showcase(seed=sd)}
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 

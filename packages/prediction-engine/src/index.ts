@@ -6364,5 +6364,6 @@ export {
 export * from "./sovereign-v60-xsweep-bayesian-wowy-pgwe.js";
 export * from "./sovereign-v61-coach-first-zero-book.js";
 export * from "./sovereign-v62-tan-second-opinion-drift.js";
+export * from "./sovereign-v63-openjev2-gpm-cascade-survival.js";
 
 export * from "./nfl/sovereign-v63-frontier-calibration-dag.js";
