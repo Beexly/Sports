@@ -151,6 +151,7 @@ class GSEIntelligenceMCPServer:
         include_v62_extensions: bool = False,
         include_v63_extensions: bool = False,
         include_v64_extensions: bool = False,
+        include_v65_extensions: bool = False,
     ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {
@@ -1278,6 +1279,19 @@ class GSEIntelligenceMCPServer:
                         "type": "object",
                         "properties": {
                             "seed": {"type": "integer", "default": 20261126},
+                        },
+                    },
+                }
+            )
+        if include_v65_extensions:
+            tools.append(
+                {
+                    "name": "gse_evaluate_v64_survival_murphy_dc_bt_ukf",
+                    "description": "Execute Sovereign V65 Survival Calibration (IPCW/IBS/Harrell C), Murphy Brier Decomposition, Dixon-Coles TD Grid, Davidson Bradley-Terry Covariate Solver, UKF-IMM Regime Filter, CVaR-Bounded Kelly & EI, and Media/Podcast Turbulence + Janus Cross-Exam (BK-571..BK-578).",
+                    "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                            "seed": {"type": "integer", "default": 20261125},
                         },
                     },
                 }
@@ -2927,6 +2941,13 @@ class GSEIntelligenceMCPServer:
 
             sd = int(arguments.get("seed", 20261126))
             res = {"ok": True, **run_v63_openjev2_gpm_firth_glicko2_imm_cascade_showcase(seed=sd)}
+        elif name == "gse_evaluate_v64_survival_murphy_dc_bt_ukf":
+            from intelligence.kernels.sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast import (
+                run_v64_survival_murphy_dc_bt_ukf_showcase,
+            )
+
+            sd = int(arguments.get("seed", 20261125))
+            res = {"ok": True, **run_v64_survival_murphy_dc_bt_ukf_showcase(seed=sd)}
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 

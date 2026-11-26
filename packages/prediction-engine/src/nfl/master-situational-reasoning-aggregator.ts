@@ -132,6 +132,11 @@ import {
   type SovereignV63FrontierInput,
   type SovereignV63FrontierResult,
 } from "./sovereign-v63-frontier-calibration-dag.js";
+import {
+  evaluateSovereignV64SurvivalMurphyDcBtUkf,
+  type SovereignV64Input,
+  type SovereignV64Result,
+} from "./sovereign-v64-survival-murphy-dc-bt-ukf.js";
 
 export const FAMILY_NAMES = [
   "pressure",
@@ -674,6 +679,8 @@ export interface OverlayInput {
   liveBreakingNewsRadarInput?: MatchupLiveSituationalDisruptionInput;
   /** Optional Stream 15O Sovereign V63 Frontier Calibration, Non-Transitive Preference & DAG input. */
   sovereignV63Input?: SovereignV63FrontierInput;
+  /** Optional Stream 15P Sovereign V64 Survival, Murphy, Dixon-Coles, UKF-IMM & Media/Janus input. */
+  sovereignV64Input?: SovereignV64Input;
 }
 
 export interface OverlayResult {
@@ -705,6 +712,7 @@ export interface OverlayResult {
   whitefieldTrenchIsolation: WhitefieldTrenchIsolationResult;
   liveBreakingNewsRadar?: MatchupLiveSituationalDisruptionResult;
   sovereignV63Result?: SovereignV63FrontierResult;
+  sovereignV64Result?: SovereignV64Result;
   orthogonalization: OrthogonalizationResult;
   independentEdgeDecision: "SPEAK" | "PASS";
   publishAllowed: boolean;
@@ -836,8 +844,29 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
       ),
     };
   }
+  const sovereignV64Result = input.sovereignV64Input
+    ? evaluateSovereignV64SurvivalMurphyDcBtUkf(input.sovereignV64Input)
+    : undefined;
+  if (sovereignV64Result) {
+    familyDeltas = {
+      ...familyDeltas,
+      pressure: addFamily(
+        familyDeltas.pressure,
+        sovereignV64Result.familyDeltaContributions.pressure,
+      ),
+      coveragePersonnel: addFamily(
+        familyDeltas.coveragePersonnel,
+        sovereignV64Result.familyDeltaContributions.coveragePersonnel,
+      ),
+      qbSkillScript: addFamily(
+        familyDeltas.qbSkillScript,
+        sovereignV64Result.familyDeltaContributions.qbSkillScript,
+      ),
+    };
+  }
   const radarBlocked = liveBreakingNewsRadar?.blockBackingTeam === true;
   const v63DagBlocked = sovereignV63Result?.dagHalted === true;
+  const v64JanusBlocked = sovereignV64Result?.janusDivergenceHalt === true;
   const result: OverlayResult = {
     streamCalls: calls,
     universal360AndDeepKernels: evaluateUniversalNfl360MetricAndSituationalDossier(
@@ -851,6 +880,7 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
     ...(liveBreakingNewsRadar ? { liveBreakingNewsRadar } : {}),
     ...(zeroOrphanResult ? { zeroOrphanResult } : {}),
     ...(sovereignV63Result ? { sovereignV63Result } : {}),
+    ...(sovereignV64Result ? { sovereignV64Result } : {}),
     orthogonalization: orthogonalizeAndShrink(familyDeltas, input.marketAnchorProb, {
       correlationMatrix:
         input.correlationMatrix ?? CORPUS_REGULARIZED_SIX_FAMILY_CORRELATION_MATRIX,
@@ -861,7 +891,11 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
       : {}),
     ...(foundryCorpusPriors ? { foundryCorpusPriors } : {}),
     independentEdgeDecision: input.independentEdgeDecision,
-    publishAllowed: input.independentEdgeDecision === "SPEAK" && !radarBlocked && !v63DagBlocked,
+    publishAllowed:
+      input.independentEdgeDecision === "SPEAK" &&
+      !radarBlocked &&
+      !v63DagBlocked &&
+      !v64JanusBlocked,
     feedRecord: { feedPath: "", lineBytes: 0, inputHash: "", streamId: "", scrubbed: false },
   };
 
@@ -1064,6 +1098,15 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
     );
   } else {
     mark("15O:evaluateSovereignV63FrontierCalibrationAndDag", false, "no sovereignV63Input supplied");
+  }
+  if (sovereignV64Result) {
+    mark(
+      "15P:evaluateSovereignV64SurvivalMurphyDcBtUkf",
+      true,
+      `regime=${sovereignV64Result.ukfImm.regimeState} rho=${sovereignV64Result.dixonColes.rhoLowScore} janusHalt=${sovereignV64Result.janusDivergenceHalt}`,
+    );
+  } else {
+    mark("15P:evaluateSovereignV64SurvivalMurphyDcBtUkf", false, "no sovereignV64Input supplied");
   }
 
   const canonicalInputs = {

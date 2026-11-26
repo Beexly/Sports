@@ -6367,3 +6367,4 @@ export * from "./sovereign-v62-tan-second-opinion-drift.js";
 export * from "./sovereign-v63-openjev2-gpm-cascade-survival.js";
 
 export * from "./nfl/sovereign-v63-frontier-calibration-dag.js";
+export * from "./nfl/sovereign-v64-survival-murphy-dc-bt-ukf.js";

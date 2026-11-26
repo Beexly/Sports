@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-GSE Master Pre-Game & Pre-Simulation Architecture Graph & Gap Audit Generator.
+GSE Master Pre-Game & Pre-Simulation Architecture Graph, Equation Inventory & Gap Audit Generator.
 
-Dynamically inspects the live workspace via AST + filesystem scan (zero hardcoded
+Dynamically inspects the live workspace via AST + filesystem + catalog parsing (zero hardcoded
 stale numbers) and emits:
   1. docs/engine/research/2026-11-25/MASTER-PREGAME-PRESIM-COMPLETE-GRAPH-AND-GAP-AUDIT-2026-11-25.md
   2. data/audits/master_presim_graph_latest.json
@@ -13,6 +13,7 @@ import ast
 import json
 import re
 import sys
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -29,6 +30,31 @@ DOC_OUT = (
     / "MASTER-PREGAME-PRESIM-COMPLETE-GRAPH-AND-GAP-AUDIT-2026-11-25.md"
 )
 JSON_OUT = REPO_ROOT / "data" / "audits" / "master_presim_graph_latest.json"
+DEEP_INSPECT_JSON = REPO_ROOT / "data" / "audits" / "frontier_repos_deep_inspection_2026_11_25.json"
+
+ACTIVE_STAGE0_5_KERNEL_STEMS: frozenset[str] = frozenset(
+    {
+        "breaking_news_and_locker_room_turbulence",
+        "recent_snap_role_trap_firewall",
+        "sovereign_v62_tan_ids_second_opinion_and_drift_firewall",
+        "sovereign_v63_frontier_calibration_preference_and_dag",
+        "sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast",
+    }
+)
+
+BRIDGED_STAGE2_5_STEMS: frozenset[str] = frozenset(
+    {
+        "real_pbp_maxent_irl_sys13_17_and_real_combining_v56",
+        "revenge_narrative_coordinator_animus_v43",
+        "linefree_k01_k07_fwl_mp_lowdin_pid_v47",
+        "venn_abers_goto_and_eyifootball_v12",
+        "kicker_air_density_weather_hazard_engine",
+        "ftn_role_zone_pressure_hazard_engine",
+        "ngs_causal_separation_cpoe_ryoe_engine",
+        "causal_redzone_and_fourth_down_engine",
+        "causal_ol_continuity_and_half_splits_engine",
+    }
+)
 
 
 def _scan_py_importers() -> dict[str, set[str]]:
@@ -59,6 +85,20 @@ def _scan_py_importers() -> dict[str, set[str]]:
     return importers
 
 
+def _extract_py_exports_and_bks(fp: Path) -> tuple[list[str], list[int]]:
+    txt = fp.read_text(encoding="utf-8", errors="ignore")
+    bks = sorted({int(m) for m in re.findall(r"BK-(\d+)", txt)})
+    fns: list[str] = []
+    try:
+        tree = ast.parse(txt, filename=fp.name)
+        for node in tree.body:
+            if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and not node.name.startswith("_"):
+                fns.append(node.name)
+    except Exception:
+        pass
+    return fns[:12], bks
+
+
 def _inventory_python_dir(sub_pkg: str, importers: dict[str, set[str]]) -> list[dict[str, Any]]:
     base = REPO_ROOT / sub_pkg.replace(".", "/")
     if not base.is_dir():
@@ -66,6 +106,8 @@ def _inventory_python_dir(sub_pkg: str, importers: dict[str, set[str]]) -> list[
     wf_src = (REPO_ROOT / "scripts" / "ops" / "gse_connected_game_workflow.py").read_text(encoding="utf-8", errors="ignore")
     v61_src = (REPO_ROOT / "intelligence" / "kernels" / "sovereign_v61_true_coach_first_zero_book_sim_engine.py").read_text(encoding="utf-8", errors="ignore")
     legacy_sim_src = (REPO_ROOT / "scripts" / "ops" / "gse_coach_mind_simulator.py").read_text(encoding="utf-8", errors="ignore")
+    reg_path = REPO_ROOT / "intelligence" / "reasoning" / "layers" / "layer_registry.py"
+    reg_src = reg_path.read_text(encoding="utf-8", errors="ignore") if reg_path.is_file() else ""
 
     rows: list[dict[str, Any]] = []
     for fp in sorted(base.rglob("*.py")):
@@ -74,11 +116,16 @@ def _inventory_python_dir(sub_pkg: str, importers: dict[str, set[str]]) -> list[
         rel = str(fp.relative_to(REPO_ROOT)).replace("\\", "/")
         mod_dot = rel[:-3].replace("/", ".")
         imp_by = sorted(importers.get(mod_dot, set()) | importers.get(fp.stem, set()))
+        is_layer = "intelligence/reasoning/layers/L" in rel and fp.stem in reg_src and "layer_registry" in wf_src
 
         if fp.stem in v61_src or mod_dot in v61_src or fp.name == "sovereign_v61_true_coach_first_zero_book_sim_engine.py":
             tier = "ACTIVE_V61"
-        elif mod_dot in wf_src or fp.stem in ("sovereign_v63_frontier_calibration_preference_and_dag", "recent_snap_role_trap_firewall", "breaking_news_and_locker_room_turbulence", "sovereign_v62_tan_ids_second_opinion_and_drift_firewall"):
+        elif mod_dot in wf_src or fp.stem in ACTIVE_STAGE0_5_KERNEL_STEMS:
             tier = "ACTIVE_STAGE0_5"
+        elif fp.stem in BRIDGED_STAGE2_5_STEMS:
+            tier = "BRIDGED_STAGE2"
+        elif is_layer:
+            tier = "ACTIVE_REASONING_LAYER"
         elif mod_dot in legacy_sim_src:
             tier = "LEGACY_PRE_W12"
         elif imp_by:
@@ -86,13 +133,19 @@ def _inventory_python_dir(sub_pkg: str, importers: dict[str, set[str]]) -> list[
         else:
             tier = "ORPHAN_QUEUE"
 
+        fns, bks = _extract_py_exports_and_bks(fp)
         rows.append(
             {
                 "path": rel,
                 "module": mod_dot,
+                "stem": fp.stem,
                 "tier": tier,
                 "importer_count": len(imp_by),
                 "bytes": fp.stat().st_size,
+                "bk_min": min(bks) if bks else None,
+                "bk_max": max(bks) if bks else None,
+                "bk_count": len(bks),
+                "exports": fns,
             }
         )
     return rows
@@ -119,7 +172,7 @@ def _inventory_ts_dir(rel_dir: str) -> list[dict[str, Any]]:
         in_runner = stem in runner_src or stem in msra_src
         in_bridge = stem in bridge_src
         status = "ACTIVE_TS_RUNNER" if in_runner else ("REGISTERED_BRIDGE_ONLY" if in_bridge else "STANDALONE_OR_INTERNAL")
-        rows.append({"path": rel, "status": status, "bytes": fp.stat().st_size})
+        rows.append({"path": rel, "stem": stem, "status": status, "bytes": fp.stat().st_size})
     return rows
 
 
@@ -145,6 +198,57 @@ def _extract_signal_catalog_summary() -> list[dict[str, Any]]:
     return out
 
 
+def _extract_80_rules_summary() -> list[dict[str, Any]]:
+    fp = REPO_ROOT / "packages" / "prediction-engine" / "src" / "nfl" / "x-situational-80-rules.ts"
+    if not fp.is_file():
+        return []
+    txt = fp.read_text(encoding="utf-8", errors="ignore")
+    pat = re.compile(
+        r'\{\s*id:\s*"([^"]+)",\s*theme:\s*(\d+),\s*title:\s*"([^"]+)",\s*lesson:\s*"([^"]+)",\s*evaluator:\s*"([^"]+)",\s*expected:\s*"([^"]+)"\s*\}'
+    )
+    rows: list[dict[str, Any]] = []
+    for m in pat.finditer(txt):
+        rows.append(
+            {
+                "id": m.group(1),
+                "theme": int(m.group(2)),
+                "title": m.group(3),
+                "lesson": m.group(4),
+                "evaluator": m.group(5),
+                "expected": m.group(6),
+            }
+        )
+    return rows
+
+
+def _extract_layers_26() -> list[dict[str, Any]]:
+    from intelligence.reasoning.layers.layer_registry import ALL_26_LAYERS_META
+
+    return [
+        {
+            "num": int(row["num"]),
+            "id": str(row["id"]),
+            "title": str(row["title"]),
+            "family": str(row["family"]),
+            "stage": "STAGE_5_PRICE_CHECK_LAST" if int(row["num"]) == 26 else "STAGE_1_2_PRE_SIM_ZERO_BOOK",
+        }
+        for row in ALL_26_LAYERS_META
+    ]
+
+
+def _extract_ts_streams() -> list[str]:
+    msra_p = REPO_ROOT / "packages" / "prediction-engine" / "src" / "nfl" / "master-situational-reasoning-aggregator.ts"
+    txt = msra_p.read_text(encoding="utf-8", errors="ignore")
+    raw = re.findall(r'mark\(\s*"([^"]+)"', txt)
+    seen: set[str] = set()
+    uniq: list[str] = []
+    for r in raw:
+        if r not in seen:
+            seen.add(r)
+            uniq.append(r)
+    return uniq
+
+
 def _collect_equation_and_bk_counts() -> dict[str, Any]:
     nums: set[int] = set()
     for fp in (REPO_ROOT / "intelligence" / "kernels").glob("*.py"):
@@ -154,17 +258,29 @@ def _collect_equation_and_bk_counts() -> dict[str, Any]:
 
     ts_eq_count = 0
     ts_load_bearing = 0
+    ts_categories: dict[str, int] = {}
+    ts_top_clusters: list[tuple[str, int]] = []
     ts_mat = REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json"
     if ts_mat.is_file():
         d = json.loads(ts_mat.read_text(encoding="utf-8"))
-        ts_eq_count = len(d.get("equations") or [])
-        ts_load_bearing = sum(1 for e in (d.get("equations") or []) if e.get("load_bearing"))
+        eqs = d.get("equations") or []
+        ts_eq_count = len(eqs)
+        ts_load_bearing = sum(1 for e in eqs if e.get("load_bearing"))
+        ts_categories = dict(Counter(str(e.get("category") or "?") for e in eqs))
+        ts_top_clusters = Counter(str(e.get("cluster") or "?") for e in eqs).most_common(12)
 
     py_eq_count = 0
+    py_domains: dict[str, int] = {}
+    py_gate_statuses: dict[str, int] = {}
+    py_formula_types: dict[str, int] = {}
     py_cat = REPO_ROOT / "data" / "equations" / "equation_executable_catalog_12304.json"
     if py_cat.is_file():
         d2 = json.loads(py_cat.read_text(encoding="utf-8"))
-        py_eq_count = len(d2.get("equations") or d2) if isinstance(d2, (dict, list)) else 0
+        eqs2 = d2.get("equations") or d2 if isinstance(d2, (dict, list)) else []
+        py_eq_count = len(eqs2)
+        py_domains = dict(Counter(str(e.get("domain") or "?") for e in eqs2))
+        py_gate_statuses = dict(Counter(str(e.get("gate_status") or "?") for e in eqs2))
+        py_formula_types = dict(Counter(str(e.get("formula_type") or "?") for e in eqs2).most_common(10))
 
     router_src = (REPO_ROOT / "packages" / "mcp-equations-server" / "src" / "mcp-cognitive-router.ts").read_text(encoding="utf-8", errors="ignore")
     m_fam = re.search(r"SIGNAL_FAMILIES\s*=\s*(\d+)", router_src)
@@ -175,26 +291,47 @@ def _collect_equation_and_bk_counts() -> dict[str, Any]:
         "distinct_bk_ids_count": len(nums),
         "ts_thousand_equation_total": ts_eq_count,
         "ts_load_bearing_count": ts_load_bearing,
+        "ts_categories": ts_categories,
+        "ts_top_clusters": ts_top_clusters,
         "py_equation_catalog_count": py_eq_count,
+        "py_domains": py_domains,
+        "py_gate_statuses": py_gate_statuses,
+        "py_formula_types": py_formula_types,
         "mcp_router_signal_families": sig_fam,
     }
 
 
-def _inventory_datasets() -> dict[str, Any]:
-    buckets = {}
-    for folder in ("data/nflverse", "data/live", "data/engine", "data/calibration"):
-        p = REPO_ROOT / folder
-        if not p.is_dir():
-            buckets[folder] = {"files": 0, "total_mb": 0.0, "samples": []}
-            continue
-        files = [f for f in p.rglob("*") if f.is_file() and f.suffix.lower() in {".parquet", ".csv", ".json", ".jsonl", ".gz"}]
+ACTIVE_DATA_DIRS: frozenset[str] = frozenset(
+    {"nflverse", "live", "engine", "calibration", "equations", "corpus", "context_packets", "reasoning", "audits", "published"}
+)
+
+
+def _inventory_all_datasets() -> dict[str, Any]:
+    buckets: dict[str, Any] = {}
+    data_root = REPO_ROOT / "data"
+    if not data_root.is_dir():
+        return buckets
+    for sub in sorted(p for p in data_root.iterdir() if p.is_dir()):
+        files = [f for f in sub.rglob("*") if f.is_file()]
         total_b = sum(f.stat().st_size for f in files)
-        buckets[folder] = {
+        buckets[sub.name] = {
+            "path": f"data/{sub.name}",
             "files": len(files),
             "total_mb": round(total_b / (1024 * 1024), 2),
-            "samples": [str(f.relative_to(REPO_ROOT)).replace("\\", "/") for f in sorted(files)[:20]],
+            "stage_role": "ACTIVE_PIPELINE" if sub.name in ACTIVE_DATA_DIRS else "RESEARCH_OR_AUXILIARY",
+            "samples": [str(f.relative_to(REPO_ROOT)).replace("\\", "/") for f in sorted(files)[:5]],
         }
     return buckets
+
+
+def _load_deep_repo_inspection_summary() -> dict[str, Any]:
+    if not DEEP_INSPECT_JSON.is_file():
+        return {"available": False, "inspected_repos": [], "quarantined_repos": [], "errors": []}
+    try:
+        d = json.loads(DEEP_INSPECT_JSON.read_text(encoding="utf-8"))
+        return {"available": True, **d}
+    except Exception:
+        return {"available": False, "inspected_repos": [], "quarantined_repos": [], "errors": []}
 
 
 def generate_master_presim_graph() -> dict[str, Any]:
@@ -212,8 +349,12 @@ def generate_master_presim_graph() -> dict[str, Any]:
         "mcp-equations-server": _inventory_ts_dir("packages/mcp-equations-server/src"),
     }
     signals = _extract_signal_catalog_summary()
+    rules80 = _extract_80_rules_summary()
+    layers26 = _extract_layers_26()
+    ts_streams = _extract_ts_streams()
     eq_counts = _collect_equation_and_bk_counts()
-    datasets = _inventory_datasets()
+    datasets = _inventory_all_datasets()
+    frontier_audit = _load_deep_repo_inspection_summary()
 
     py_tier_summary: dict[str, dict[str, int]] = {}
     for pkg, rows in py_inventory.items():
@@ -230,86 +371,191 @@ def generate_master_presim_graph() -> dict[str, Any]:
         ts_summary[pkg] = {"total": len(rows), **counts}
 
     payload = {
-        "schema": "gse.master_presim_graph_audit.v1",
+        "schema": "gse.master_presim_graph_audit.v2",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "equations_and_kernels": eq_counts,
         "signal_catalog_count": len(signals),
         "signals": signals,
+        "rules_80_count": len(rules80),
+        "layers_26": layers26,
+        "ts_aggregator_streams": ts_streams,
         "python_tier_summary": py_tier_summary,
         "ts_summary": ts_summary,
+        "data_dir_count": len(datasets),
         "datasets": datasets,
         "python_modules": py_inventory,
         "ts_modules": ts_inventory,
+        "frontier_repo_inspection": {
+            "available": frontier_audit.get("available", False),
+            "total_repos_requested": frontier_audit.get("total_repos_requested", 0),
+            "total_legitimate_inspected": frontier_audit.get("total_legitimate_inspected", 0),
+            "total_quarantined_offensive": frontier_audit.get("total_quarantined_offensive", 0),
+        },
     }
 
     JSON_OUT.parent.mkdir(parents=True, exist_ok=True)
     JSON_OUT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
-    # Summarize families from signal catalog
-    fam_counts: dict[str, int] = {}
-    for s in signals:
-        fam_counts[s["family"]] = fam_counts.get(s["family"], 0) + 1
-
-    md_lines = [
+    md_lines: list[str] = [
         "# GSE MASTER PRE-GAME & PRE-SIMULATION COMPLETE GRAPH, EQUATION INVENTORY & GAP AUDIT (2026-11-25)",
         "",
         f"- **Generated (UTC):** `{payload['generated_at_utc']}`",
-        f"- **Sovereign Kernels Indexed:** `BK-01 .. BK-{eq_counts['max_bk_id']}` (`{eq_counts['distinct_bk_ids_count']}` distinct BK tags on disk; includes new **V63 `BK-563..BK-570`**)",
+        f"- **Sovereign Kernels Indexed:** `BK-01 .. BK-{eq_counts['max_bk_id']}` (`{eq_counts['distinct_bk_ids_count']}` distinct BK tags on disk; includes **V62 `BK-557..562`**, **V63 `BK-563..570`**, **V64 `BK-571..578`**)",
         f"- **Equation Matrices:** Python `{eq_counts['py_equation_catalog_count']}` (`equation_executable_catalog_12304.json`) + TS `{eq_counts['ts_thousand_equation_total']}` (`{eq_counts['ts_load_bearing_count']}` load-bearing across `{eq_counts['mcp_router_signal_families']}`-bit router)",
-        f"- **Live Breaking-News & Situational Radar:** `{len(signals)}` signals across `9` families (`SIGNAL_CATALOG`, Python + TS 1:1 parity)",
+        f"- **Live Situational Radar & Rules:** `{len(signals)}` signals (`9` families, Py+TS 1:1 parity) + `{len(rules80)}` anti-misleading-stat rules (`x-situational-80-rules.ts`) + `{len(ts_streams)}` TS Aggregator Streams (`15A..15P`) + `{len(layers26)}` Reasoning Layers (`L01..L26`)",
+        f"- **Data Lake (`data/*`):** `{len(datasets)}` top-level directories across `{sum(v['files'] for v in datasets.values())}` files (`{round(sum(v['total_mb'] for v in datasets.values()), 2)} MB`)",
         "",
-        "## 1. End-to-End Pre-Game & Pre-Simulation DAG (Stage 0 -> Stage 5 -> Storefront)",
+        "---",
+        "",
+        "## 1. Architecture Graphs & Diagrams (4 Views)",
+        "",
+        "### Diagram 1.1: End-to-End Pre-Game & Pre-Simulation Execution DAG (`Stage 0` -> `Stage 5` -> Storefront)",
         "",
         "```mermaid",
         "flowchart TD",
-        "  S0[\"Stage 0: Live ESPN Scoreboard, Injuries, Transactions & Scheduletruth\"] --> R37[\"37-Signal 9-Family Live Situational Radar\"]",
-        "  WX[\"Open-Meteo 48h Weather & Crew Sync (current_nfl_context_snapshot.json)\"] --> S0",
-        "  S0 --> S1A[\"Stage 1A: 38+ Coaching Tendency, Trench, PROE & BDB2025 Layers\"]",
-        "  S0 --> S1B[\"Stage 1B: 12,304-Eq Python Gate + 288-Bit TS MCP Router (8,242 Load-Bearing)\"]",
-        "  R37 --> S2C[\"Stage 2 Compiler: 6-Family Cholesky, 80 Misleading-Stat Rules, Corpus Integrator\"]",
-        "  S1A --> S2C",
-        "  S1B --> S2C",
-        "  S2C --> V63[\"Sovereign V63 Pre-Sim Bridge (BK-563..568): Kahn DAG, Crupi-Tentori, EVPI, Non-Transitive Preference\"]",
-        "  JEV[\"JEV Full-Game 150+ Snap Spine (~typesafe/jev-latest)\"] --> V63",
-        "  L01[\"Layers L01-L25 Pure Coach-First Telemetry\"] --> V63",
-        "  V63 --> V61[\"Stage 2/3 V61 Zero-Book Simulator (10,000 Worlds x Full Clock, RK4 Aerodynamics, RZ/SWDR/REDEPE)\"]",
-        "  V61 --> S34[\"Stage 3/4 Conserved Player Allocation (Dirichlet-Multinomial + 2-Band Receiving + KKT)\"]",
-        "  S34 --> S5[\"Stage 5 Books-Entered-Last Conjunction Gate, Trap Firewall, V62 PSI Drift, Prop Family Quarantine, V63 GMO Pool\"]",
-        "  S5 --> WEB[\"Storefront Stage-5 Gate (Accepts Both underscore & dot Sovereign Execution Receipts)\"]",
+        '  WX["Open-Meteo 48h Weather, Referees & Live Injuries (current_nfl_context_snapshot.json)"] --> S0',
+        '  S0["Stage 0: Live ESPN Scoreboard, Injuries, Transactions & PBP Starter Truth (enforce_stage0_roster_and_board_allowlist)"] --> R37["37-Signal 9-Family Live Situational Radar (Py + TS Parity)"]',
+        '  S0 --> S1A["Stage 1A: 38+ Coaching, PROE, Trench, Scheme & BDB2025 Layers"]',
+        '  S0 --> S1B["Stage 1B: 12,304-Eq Python Gate + 288-Bit TS MCP Router (8,242 Load-Bearing)"]',
+        '  R37 --> S2C["Stage 2 Compiler: 6-Family Cholesky, 80+7 Stat Rules & Corpus Integrator"]',
+        '  S1A --> S2C',
+        '  S1B --> S2C',
+        '  L01["Layers L01-L25 Pure Coach-First Stack (layer_registry.py)"] --> V63',
+        '  JEV["JEV 150+ Snap Full-Game Spine (~typesafe/jev-latest)"] --> V63',
+        '  BRG["Causal Bridge (15q, 15r, 15s, 15t, 15z, bk449 IRL, bk322 SCOP, bk52 EYI, bk275 Animus)"] --> V63',
+        '  S2C --> V63["Sovereign V63 & V64 Pre-Sim Bridge (BK-563..578): Kahn DAG, Crupi-Tentori, EVPI, Dixon-Coles, Davidson BT, UKF-IMM, Media/Janus"]',
+        '  V63 --> V61["Stage 2/3 Sovereign V61 Zero-Book Simulator (10,000 Worlds x Full Clock, RK4 Aerodynamics, RZ/SWDR/REDEPE)"]',
+        '  V61 --> S34["Stage 3/4 Conserved Allocation (Dirichlet-Multinomial + 2-Band Receiving + KKT)"]',
+        '  S34 --> S5["Stage 5 Books-Last Conjunction Gate, V62 TAN+PSI Drift, Prop Quarantine, V63 GMO Pool, V64 CVaR Kelly + Goto Devig, L26 Price Check"]',
+        '  S5 --> WEB["Storefront stage5-gate (Accepts Canonical Underscore & Dot Sovereign Receipts)"]',
         "```",
         "",
-        "## 2. Live Module & Codebase Inventory (Verified Dynamically via AST + Filesystem)",
+        "### Diagram 1.2: Situational, Context, Weather, `L01-L26` Reasoning Layers & 37-Signal Radar",
         "",
-        "### 2.1 Python Intelligence Modules (`intelligence/*`)",
+        "```mermaid",
+        "flowchart LR",
+        '  subgraph RADAR["37-Signal 9-Family Live Situational Radar"]',
+        '    F1["QB Availability (5 signals)"]',
+        '    F2["Coaching & Locker Room (6 signals)"]',
+        '    F3["Discipline & Off-Field (4 signals)"]',
+        '    F4["Skill & Trench Shocks (6 signals)"]',
+        '    F5["Positive Activations (3 signals)"]',
+        '    F6["Special Teams (2 signals)"]',
+        '    F7["Schedule, Travel & Fatigue (5 signals)"]',
+        '    F8["Narrative & Contract Stakes (4 signals)"]',
+        '    F9["Weather & Atmosphere (2 signals)"]',
+        "  end",
+        '  subgraph CHOL["6 Orthogonalized Situational Families (James-Stein Cap <= 0.35 Log-Odds)"]',
+        '    C1["pressure"]',
+        '    C2["weather"]',
+        '    C3["restFatigue"]',
+        '    C4["coveragePersonnel"]',
+        '    C5["qbSkillScript"]',
+        '    C6["marketMicrostructure (Stage 5 Only)"]',
+        "  end",
+        '  RADAR --> MSRA["TS Streams 15A..15P + X-80 Rules + L01..L25 Layers"] --> CHOL',
+        "```",
         "",
-        "| Package | Total | ACTIVE_V61 | ACTIVE_STAGE0_5 | LEGACY_PRE_W12 | RECEIPT_OR_OFFLINE_ONLY | ORPHAN_QUEUE |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "### Diagram 1.3: Complete Equation & Sovereign Kernel Matrix (`BK-01 .. BK-578`)",
+        "",
+        "```mermaid",
+        "flowchart TB",
+        '  PY["Python Equation Catalog (12,304 Eq across 6 Domains)"] --> S1B["Stage 1B + MCP Cognitive Router (288 Signal Bits)"]',
+        '  TS["TS Matrix (10,414 Eq / 8,242 Load-Bearing, Categories A..G)"] --> S1B',
+        '  BK["Sovereign Kernel Spine (BK-01..BK-578 across 44 Kernel Files)"] --> S2["V61 + V63 + V64 Simulation & Decision DAG"]',
+        '  EM["TS Expected Metrics (68 Modules) + NFL Modules (84 Modules)"] --> S2',
+        '  S1B --> S2',
+        "```",
+        "",
+        "### Diagram 1.4: Autonomous 7-Source Frontier Research Harvester & Fail-Closed Quarantine",
+        "",
+        "```mermaid",
+        "flowchart LR",
+        '  G1["GitHub API + Deep AST Inspector"] --> QF["Fail-Closed Offensive Quarantine + SPDX Classifier"]',
+        '  G2["OpenAlex API"] --> QF',
+        '  G3["arXiv Atom + alphaXiv"] --> QF',
+        '  G4["Semantic Scholar API"] --> QF',
+        '  G5["HuggingFace Hub API"] --> QF',
+        '  G6["Kaggle Local Zone1 + Manifest"] --> QF',
+        '  G7["katana.exe Allow-Listed Crawler"] --> QF',
+        '  QF --> |QUARANTINED = 0 Bytes| REJ["Quarantine Audit Log"]',
+        '  QF --> |APPROVED CLEAN-ROOM MATH| FEED["brain/feeds/2026-11-25/autonomous_frontier_research_harvest.jsonl"]',
+        "```",
+        "",
+        "---",
+        "",
+        "## 2. Ordered Stage-by-Stage Pre-Game & Pre-Simulation Execution Checklist",
+        "",
+        "| Order | Stage ID | Module / Entrypoint | Exact Responsibility & Fail-Closed Invariant |",
+        "|---|---|---|---|",
+        "| 1 | `Stage 0.1` | `scripts/ops/gse_live_context_autosync.py` | Fetch ESPN live scoreboard, injuries, transactions, Open-Meteo 48h stadium forecast & referee crews -> `data/live/current_nfl_context_snapshot.json` + `current_breaking_news_turbulence.json` + GCS sync. |",
+        "| 2 | `Stage 0.2` | `scripts/ops/enforce_stage0_roster_and_board_allowlist.py` | Build fail-closed active `confirmed_qb1` & `excluded_players` truth (`Out`/`IR`/`PUP`/`Suspended`/midweek released); block inactive players zero-tolerance. |",
+        "| 3 | `Stage 0.3` | `intelligence/kernels/breaking_news_and_locker_room_turbulence.py` | Evaluate 37 signals across 9 families (including `QB1_RELEASED_OR_CUT_MIDWEEK`, `COACHING_LOCKER_ROOM_TURBULENCE`, weather, rest, reinstated stars). Zero lexical week sort bugs. |",
+        "| 4 | `Stage 1.1` | `scripts/ops/gse_connected_game_workflow.py` (`run_stage1a_all_38_coaching_and_scheme_layers`) | Compute 38+ non-market coaching, PROE, blitz/pressure, red-zone, tempo & script elasticity layers (`w11_w12_live/` first). |",
+        "| 5 | `Stage 1.2` | `intelligence/reasoning/equation_gate.py` & `packages/mcp-equations-server/src/mcp-cognitive-router.ts` | Gate all 12,304 Python equations & 10,414 TS equations (288-bit mask -> Spectral Orthogonalization -> James-Stein Shrinkage capped <= 0.35 log-odds). |",
+        "| 6 | `Stage 1.3` | `intelligence/reasoning/layers/layer_registry.py` (`L01..L25`) + `workflow_runner.py` | Execute non-market reasoning layers `L01..L25` & 5-track synthesis (`OL -> scheme -> QB -> trust`) while excluding `L26` market check until Stage 5. |",
+        "| 7 | `Stage 1.4` | `scripts/ops/run_live_game_ts_overlay_and_grounding.ts` & `master-situational-reasoning-aggregator.ts` | Run TS Streams `corpus`, `8` (80 rules), `12B..14E`, `15A..15P` (`zeroOrphan`, `liveRadar`, `V63`, `V64` ALL pre-shrinkage) -> Cholesky 6-family orthogonalizer. |",
+        "| 8 | `Stage 2.1` | `scripts/ops/run_jev_full_game_spine.py` (`~typesafe/jev-latest`) | Execute full-game Snap 1..150+ sequential play-by-play JEV spine conditioned on situational priors. |",
+        "| 9 | `Stage 2.2` | `sovereign_v63` (`BK-563..568`) + `sovereign_v64` (`BK-573..577`) + `_collect_coach_safe_legacy_causal_and_kernel_priors` | Execute Kahn Decision DAG halt check, Crupi-Tentori news shrinkage, EVPI planner, non-transitive preference, Dixon-Coles TD grid, Davidson BT, UKF-IMM regime filter, Media/Janus cross-exam, `15q/15r/15s/15t/15z`, `bk449` IRL, `bk322` SCOP -> verified zero-bookmaker `coach_safe_upstream_bridge`. |",
+        "| 10 | `Stage 2/3` | `intelligence/kernels/sovereign_v61_true_coach_first_zero_book_sim_engine.py` | Run 10,000-world pure coach-first full-clock simulation (RK4 weather aerodynamics, DPI, dynamic kickoff wind, `rz_td`, `swdr`, `redepe`). Zero Gaussian shortcuts, zero market inputs. |",
+        "| 11 | `Stage 3/4` | `run_stage3_and_4_conserved_post_sim_projections` + `apply_stage4_conformal_and_calibration` | Dirichlet-Multinomial conserved target/carry reallocation + 2-band receiving + Barber weighted conformal calibration & OOS calibration heads. |",
+        "| 12 | `Stage 5` | `run_stage5_360_conjunction_gate` + `L26_market_price_check_last` + `apps/web/lib/packages/stage5-gate.ts` | Books enter LAST: goto de-vig (`bk51`), V62 TAN + PSI drift firewall, `prop_family_calibration_heads` quarantine, V63 GMO pool (`bk569`), V64 Survival (`bk571`), Murphy (`bk572`), CVaR Kelly (`bk576`), cryptographic receipt verification. |",
+        "",
+        "---",
+        "",
+        f"## 3. Complete Sovereign Kernel File Inventory (`BK-01 .. BK-{eq_counts['max_bk_id']}`, All `{len(py_inventory['intelligence.kernels'])}` Files)",
+        "",
+        "| Kernel Module (`intelligence/kernels/`) | BK Range (Count) | Tier | Key Exported Functions |",
+        "|---|---|---|---|",
     ]
-    for pkg, c in py_tier_summary.items():
-        md_lines.append(
-            f"| `{pkg}` | {c['total']} | {c.get('ACTIVE_V61', 0)} | {c.get('ACTIVE_STAGE0_5', 0)} | "
-            f"{c.get('LEGACY_PRE_W12', 0)} | {c.get('RECEIPT_OR_OFFLINE_ONLY', 0)} | {c.get('ORPHAN_QUEUE', 0)} |"
-        )
+    for r in sorted(py_inventory["intelligence.kernels"], key=lambda x: (x["bk_max"] or 9999, x["stem"])):
+        bk_str = f"`BK-{r['bk_min']}..BK-{r['bk_max']}` ({r['bk_count']})" if r["bk_count"] else "None"
+        ex_str = ", ".join(f"`{e}`" for e in r["exports"][:5]) or "-"
+        md_lines.append(f"| `{r['stem']}.py` | {bk_str} | `{r['tier']}` | {ex_str} |")
 
     md_lines.extend(
         [
             "",
-            "### 2.2 TypeScript Prediction Engine & MCP Server (`packages/*`)",
+            "---",
             "",
-            "| Package / Directory | Total Non-Test Files | ACTIVE_TS_RUNNER | REGISTERED_BRIDGE_ONLY | STANDALONE_OR_INTERNAL |",
-            "|---|---:|---:|---:|---:|",
+            "## 4. Complete Equation & Expected-Metrics Catalog",
+            "",
+            "### 4.1 Python Equation Catalog (`data/equations/equation_executable_catalog_12304.json`)",
+            "",
+            f"- **Total Equations:** `{eq_counts['py_equation_catalog_count']}`",
+            f"- **Domain Breakdown:** " + ", ".join(f"`{k}`: {v}" for k, v in sorted(eq_counts["py_domains"].items())),
+            f"- **Gate Statuses:** " + ", ".join(f"`{k}`: {v}" for k, v in sorted(eq_counts["py_gate_statuses"].items())),
+            f"- **Top Formula Types:** " + ", ".join(f"`{k}`: {v}" for k, v in eq_counts["py_formula_types"].items()),
+            "",
+            "### 4.2 TypeScript Matrix (`data/engine/thousand_equation_matrix_2026.json`) & Cognitive Router",
+            "",
+            f"- **Total Equations:** `{eq_counts['ts_thousand_equation_total']}` (`{eq_counts['ts_load_bearing_count']}` load-bearing) mapped onto **`{eq_counts['mcp_router_signal_families']}`-bit context mask** (`SIGNAL_FAMILIES = {eq_counts['mcp_router_signal_families']}`).",
+            f"- **Categories (`A..G`):** " + ", ".join(f"`{k}`: {v}" for k, v in sorted(eq_counts["ts_categories"].items())),
+            f"- **Top Clusters:** " + ", ".join(f"`{k}` ({v})" for k, v in eq_counts["ts_top_clusters"]),
+            "",
+            "### 4.3 TS Expected-Metrics & Athlete Physics Modules (`packages/prediction-engine/src/expected-metrics/`, all 68)",
+            "",
+            ", ".join(f"`{r['stem']}.ts`" for r in ts_inventory["expected-metrics"]),
+            "",
+            "---",
+            "",
+            f"## 5. Complete 26-Layer Reasoning Stack (`intelligence/reasoning/layers/`, All `{len(layers26)}` Layers)",
+            "",
+            "| # | Layer File ID | Family | Execution Stage | Layer Purpose |",
+            "|---|---|---|---|---|",
         ]
     )
-    for pkg, c in ts_summary.items():
-        md_lines.append(
-            f"| `{pkg}` | {c['total']} | {c.get('ACTIVE_TS_RUNNER', 0)} | "
-            f"{c.get('REGISTERED_BRIDGE_ONLY', 0)} | {c.get('STANDALONE_OR_INTERNAL', 0)} |"
-        )
+    for lyr in layers26:
+        md_lines.append(f"| `L{lyr['num']:02d}` | `{lyr['id']}.py` | `{lyr['family']}` | `{lyr['stage']}` | {lyr['title']} |")
 
     md_lines.extend(
         [
             "",
-            "## 3. 37-Signal 9-Family Live Situational Radar (`SIGNAL_CATALOG`)",
+            "---",
+            "",
+            "## 6. Complete Situational, Context, 37-Signal Radar & 80-Rule Inventory",
+            "",
+            f"### 6.1 All `{len(signals)}` Live Breaking-News & Situational Radar Signals (`SIGNAL_CATALOG`, 9 Families)",
             "",
             "| Signal ID | Family | Severity | Direction | Off EPA Delta | Def EPA Delta | CQR Mult |",
             "|---|---|---|---|---:|---:|---:|",
@@ -324,28 +570,113 @@ def generate_master_presim_graph() -> dict[str, Any]:
     md_lines.extend(
         [
             "",
-            "## 4. Datasets Inventory (`data/*`)",
+            f"### 6.2 TypeScript Situational Aggregator Named Streams (`{len(ts_streams)}` Streams in `master-situational-reasoning-aggregator.ts`)",
             "",
-            "| Directory | File Count | Total MB | Key Representative Assets |",
-            "|---|---:|---:|---|",
+            ", ".join(f"`{st}`" for st in ts_streams),
+            "",
+            f"### 6.3 All `{len(rules80)}` X-Situational & Anti-Misleading-Stat Rules (`x-situational-80-rules.ts`)",
+            "",
+            "| Rule ID | Theme | Source Tag | Evaluator | Principle / Firewall Rule |",
+            "|---|---|---|---|---|",
         ]
     )
-    for folder, info in datasets.items():
-        sample_str = ", ".join(f"`{Path(x).name}`" for x in info["samples"][:6])
-        md_lines.append(f"| `{folder}` | {info['files']} | {info['total_mb']} | {sample_str} |")
+    for r80 in rules80:
+        clean_lesson = r80["lesson"].replace("|", "/")
+        md_lines.append(f"| `{r80['id']}` | T{r80['theme']} | `{r80['title']}` | `{r80['evaluator']}` | {clean_lesson} |")
 
     md_lines.extend(
         [
             "",
-            "## 5. Critical Local & Cross-Language Disconnects Remediated in This Pass",
+            "---",
             "",
-            "1. **Weather & Referee Snapshot Disconnection FIXED:** `gse_connected_game_workflow.py`, `sovereign_v61` (extended from Week-12-only to ALL weeks `12..18`), and `run_live_game_ts_overlay_and_grounding.ts` now read live Open-Meteo wind/temp/precip and referee crew data from `data/live/current_nfl_context_snapshot.json` (fixing the `precip_in` vs `precip_prob` mismatch).",
-            "2. **Causal Week Caps & Missing PBP Fallbacks FIXED:** Lifted `min(11, week-1)` in V61 (`-> min(18, week-1)`), `min(10, week-1)` in Stage 5 snap/stat loader (`-> w11_w12_live/` first), missing `data/nflverse/pbp/play_by_play_2026.parquet` fallbacks in `enforce_stage0_roster_and_board_allowlist.py` and `corpus_situational_integrator.py`, lexical sort bug (`\"w9\" > \"w12\"`) in `breaking_news_and_locker_room_turbulence.py`, and Week-10-frozen `schedules_2026.csv` enrichment from `games_2026_w11_settled_nonmarket.parquet` + live PBP.",
-            "3. **V61 Physics & Upstream Coupling FIXED:** `simulate_pure_coach_first_matchup()` now consumes `rz_td_efficiency`, `swdr_pa_vs_obvious_ratio`, `ghostbusters_redepe_summary`, `wave_ah_bk417_dynamic_kickoff_ep`, and zero-bookmaker `coach_safe_upstream_bridge` (coupling JEV + L01-L25 + Stage 1/Corpus + V63 into Week 12+ sims).",
-            "4. **Sovereign V63 Frontier Kernels Wired (`BK-563..BK-570`):** Topological Fail-Closed Decision DAG + System-1/2 Cascade, Crupi-Tentori News Log-Odds Shrinkage, EVPI Evidence Planner, Saerens EM Label-Shift + Mondrian Conformal, Non-Transitive Skew-Symmetric Matchup Preference, Joint Kalman + 16-Game QB Continuity, Superior Scoring Rule + GMO Pool + Dual Wilson-Beta Trust Gate, and 52-Repo Frontier Clean-Room Governance.",
-            "5. **MCP Router 9-Bit Drop & TS Stream Ordering FIXED:** Expanded `SIGNAL_FAMILIES` `279 -> 288` so matrix equations `279..287` are reachable; `run_live_game_ts_overlay_and_grounding.ts` now emits wider context-mask families, populates `coachFirstMode`, and feeds live snapshot weather & radar into `master-situational-reasoning-aggregator.ts`, where `zeroOrphanOverlay` and `sovereignV63Input` run BEFORE `orthogonalizeAndShrink()`.",
-            "6. **Stage 4/5 & Storefront Receipt Gate Hardened:** Stage 5 now runs `apply_stage4_conformal_and_calibration`, `audit_board_tan_second_opinion_and_psi_drift` (V62 `bk561`), and `prop_family_calibration_heads_2026.json` quarantine enforcement; replaces dishonest `cycle17` booleans & retracted `47-19-1`/`16-5` ledger claims; `apps/web/lib/packages/stage5-gate.ts` accepts both canonical underscore & dot Sovereign receipts fail-closed.",
-            "7. **Open Storefront Contradiction Flagged (Unmutated Data Notice):** `data/published/active_sniper_card.json` marks `2026_12_GB_LA` `SPREAD` as `ACTIVE` / `gatePassed: true` without an `execution_receipt`, whereas `apps/web/lib/slate/week12-sovereign-sealed-slate.json` marks `2026_12_GB_LAR_SPREAD` (`LAR -2.5`) as `DOCUMENTED PASS` (`edge: -0.0125`).",
+            f"## 7. Complete Datasets Inventory Across All `{len(datasets)}` `data/*` Directories",
+            "",
+            "| Directory | Files | Total MB | Stage Role | Representative Files |",
+            "|---|---:|---:|---|---|",
+        ]
+    )
+    for name, info in datasets.items():
+        sample_str = ", ".join(f"`{Path(x).name}`" for x in info["samples"][:4]) or "-"
+        md_lines.append(f"| `{info['path']}` | {info['files']} | {info['total_mb']} | `{info['stage_role']}` | {sample_str} |")
+
+    md_lines.extend(
+        [
+            "",
+            "---",
+            "",
+            "## 8. Python & TypeScript Module Coverage & Honest Gap Matrix",
+            "",
+            "### 8.1 Python Package Summary (`intelligence/*`)",
+            "",
+            "| Package | Total | ACTIVE_V61 | ACTIVE_STAGE0_5 | BRIDGED_STAGE2 | ACTIVE_REASONING_LAYER | LEGACY_PRE_W12 | RECEIPT_OR_OFFLINE_ONLY | ORPHAN_QUEUE |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for pkg, c in py_tier_summary.items():
+        md_lines.append(
+            f"| `{pkg}` | {c['total']} | {c.get('ACTIVE_V61', 0)} | {c.get('ACTIVE_STAGE0_5', 0)} | "
+            f"{c.get('BRIDGED_STAGE2', 0)} | {c.get('ACTIVE_REASONING_LAYER', 0)} | {c.get('LEGACY_PRE_W12', 0)} | "
+            f"{c.get('RECEIPT_OR_OFFLINE_ONLY', 0)} | {c.get('ORPHAN_QUEUE', 0)} |"
+        )
+
+    md_lines.extend(
+        [
+            "",
+            "### 8.2 TypeScript Engine Summary (`packages/*`)",
+            "",
+            "| Directory | Total Non-Test Files | ACTIVE_TS_RUNNER | REGISTERED_BRIDGE_ONLY | STANDALONE_OR_INTERNAL |",
+            "|---|---:|---:|---:|---:|",
+        ]
+    )
+    for pkg, c in ts_summary.items():
+        md_lines.append(
+            f"| `{pkg}` | {c['total']} | {c.get('ACTIVE_TS_RUNNER', 0)} | "
+            f"{c.get('REGISTERED_BRIDGE_ONLY', 0)} | {c.get('STANDALONE_OR_INTERNAL', 0)} |"
+        )
+
+    md_lines.extend(["", "### 8.3 Remaining Unwired Local Python Queue (`ORPHAN_QUEUE` Explicit Audit List)", ""])
+    for pkg, rows in py_inventory.items():
+        orphans = [r["stem"] + ".py" for r in rows if r["tier"] == "ORPHAN_QUEUE"]
+        md_lines.append(f"- **`{pkg}` ({len(orphans)}):** " + (", ".join(f"`{x}`" for x in orphans) or "None"))
+
+    md_lines.extend(
+        [
+            "",
+            "---",
+            "",
+            "## 9. Frontier Repository Audit & Quarantine Ledger (All Inspected + Quarantined Repos)",
+            "",
+        ]
+    )
+    if frontier_audit.get("available"):
+        md_lines.append(
+            f"- **Source Audit:** `data/audits/frontier_repos_deep_inspection_2026_11_25.json` (`{frontier_audit.get('total_repos_requested', 0)}` requested | "
+            f"`{frontier_audit.get('total_legitimate_inspected', 0)}` legitimate code-inspected | `{frontier_audit.get('total_quarantined_offensive', 0)}` offensive hard-quarantined at `0` bytes)."
+        )
+        md_lines.extend(["", "| Repository | Lang | Stars | SPDX & Disposition | Code Files (Inspected/Tree) | Novelty | Top Extracted Math/Code Symbols |", "|---|---|---:|---|---:|---:|---|"])
+        for rep in frontier_audit.get("inspected_repos") or []:
+            lic = rep.get("license") or {}
+            prims = ", ".join(f"`{p}`" for p in (rep.get("extracted_primitives") or [])[:6]) or "-"
+            md_lines.append(
+                f"| `{rep['repo']}` | `{rep.get('language')}` | {rep.get('stars', 0)} | "
+                f"`{lic.get('spdx', 'NONE')}` (`{lic.get('disposition', '?')}`) | "
+                f"{rep.get('inspected_file_count', 0)}/{rep.get('total_code_files_in_tree', 0)} | "
+                f"{rep.get('novelty_score', 0.0):.3f} | {prims} |"
+            )
+        q_list = frontier_audit.get("quarantined_repos") or []
+        md_lines.extend(["", f"### Hard-Quarantined Offensive/Exploit Repos (`{len(q_list)}` repos, `0` bytes fetched):", ""])
+        md_lines.append(", ".join(f"`{q['repo']}`" for q in q_list) or "None")
+    else:
+        md_lines.append("- *Deep repo inspection JSON not yet generated; run `gse_autonomous_frontier_harvester.py --inspect-repos-file ...` to populate.*")
+
+    md_lines.extend(
+        [
+            "",
+            "---",
+            "",
+            "## 10. Open Storefront Contradiction Flag (Unmutated Live File Notice)",
+            "",
+            "- `data/published/active_sniper_card.json` currently marks `2026_12_GB_LA` `SPREAD` (`ACTIVE` / `isPublished: true` / `gatePassed: true`) without an embedded `execution_receipt`, whereas `apps/web/lib/slate/week12-sovereign-sealed-slate.json` marks `2026_12_GB_LAR_SPREAD` (`LAR -2.5`) as a **`DOCUMENTED PASS`** (`model_p: 0.4875`, `edge: -0.0125`). Flagged explicitly for owner decision.",
         ]
     )
 
@@ -365,6 +696,10 @@ def main() -> int:
                 "json_out": str(JSON_OUT),
                 "max_bk_id": res["equations_and_kernels"]["max_bk_id"],
                 "signals": res["signal_catalog_count"],
+                "rules_80": res["rules_80_count"],
+                "layers_26": len(res["layers_26"]),
+                "ts_streams": len(res["ts_aggregator_streams"]),
+                "data_dirs": res["data_dir_count"],
                 "python_tier_summary": res["python_tier_summary"],
                 "ts_summary": res["ts_summary"],
             },

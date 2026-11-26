@@ -186,6 +186,26 @@ def _check_web_whop_and_stage5_wiring(errors: list[str]) -> None:
     if "SIGNAL_FAMILIES = 288" not in router_ts_src:
         errors.append("mcp-cognitive-router.ts SIGNAL_FAMILIES must equal 288 so matrix indices 279..287 are not dropped")
 
+    # Sovereign V64 + Stream 15P + Casual Bridge Zero-Orphan Assertions
+    v64_py_path = (
+        REPO_ROOT / "intelligence" / "kernels" / "sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast.py"
+    )
+    if not v64_py_path.is_file():
+        errors.append("missing sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast.py")
+    v64_ts_path = (
+        REPO_ROOT / "packages" / "prediction-engine" / "src" / "nfl" / "sovereign-v64-survival-murphy-dc-bt-ukf.ts"
+    )
+    if not v64_ts_path.is_file():
+        errors.append("missing sovereign-v64-survival-murphy-dc-bt-ukf.ts")
+    if "evaluateSovereignV64SurvivalMurphyDcBtUkf" not in ts_agg_src:
+        errors.append("master-situational-reasoning-aggregator.ts must wire evaluateSovereignV64SurvivalMurphyDcBtUkf (Stream 15P)")
+    if "_collect_coach_safe_legacy_causal_and_kernel_priors" not in wf_src:
+        errors.append("gse_connected_game_workflow.py must wire Sovereign V64 & causal bridge")
+    if "system_readiness_snapshot_v65" not in unified_eng_src:
+        errors.append("gse_unified_sovereign_engine.py missing system_readiness_snapshot_v65")
+    if "gse_evaluate_v64_survival_murphy_dc_bt_ukf" not in mcp_srv_src:
+        errors.append("gse_intelligence_mcp_server.py missing gse_evaluate_v64_survival_murphy_dc_bt_ukf")
+
 
 def _check_v63_harvester_and_presim_dag_wiring(errors: list[str]) -> None:
     wf_src = (REPO_ROOT / "scripts" / "ops" / "gse_connected_game_workflow.py").read_text(encoding="utf-8")

@@ -513,6 +513,42 @@ class GSESovereignMasterEngine:
 
         return run_v63_openjev2_gpm_firth_glicko2_imm_cascade_showcase(seed=seed)
 
+    def system_readiness_snapshot_v65(self) -> Dict[str, Any]:
+        """Return extended Sovereign V65 Survival Calibration, Murphy Brier Decomposition,
+        Dixon-Coles Low-Score TD Grid, Davidson Bradley-Terry Covariate Solver,
+        UKF-IMM Regime Filter, CVaR-Bounded Kelly & EI, Media/Podcast Turbulence + Janus
+        Cross-Exam, and 73-Repo Deep AST Provenance (591 kernels, Surfaces 1..25)
+        preserving V59/V61/V62/V63/V64 lockstep.
+        """
+        base64 = self.system_readiness_snapshot_v64()
+        v64_path = (
+            REPO_ROOT
+            / "intelligence"
+            / "kernels"
+            / "sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast.py"
+        )
+        return {
+            **base64,
+            "engine_v65": "GSE_SOVEREIGN_MASTER_ENGINE_V65",
+            "active_kernels_through_v65": 591,
+            "surfaces_exposed_count": 25,
+            "v64_kernel_module_present": v64_path.is_file(),
+        }
+
+    def evaluate_v64_survival_murphy_dc_bt_ukf(
+        self,
+        seed: int = 20261125,
+    ) -> Dict[str, Any]:
+        """Surface 25: Sovereign V65 Survival Calibration, Murphy Brier Decomposition,
+        Dixon-Coles Low-Score TD Grid, Davidson Bradley-Terry, UKF-IMM Regime Filter,
+        CVaR Kelly & Media/Podcast Turbulence + Janus Cross-Exam (BK-571..BK-578).
+        """
+        from intelligence.kernels.sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast import (
+            run_v64_survival_murphy_dc_bt_ukf_showcase,
+        )
+
+        return run_v64_survival_murphy_dc_bt_ukf_showcase(seed=seed)
+
 
     def evaluate_v59_out_of_box_multisport_and_22x8(self) -> Dict[str, Any]:
         """Surface 19: Sovereign V59 Out-of-the-Box NFL Mechanisms (Split-EPA Kill-Line -186.4 bps,

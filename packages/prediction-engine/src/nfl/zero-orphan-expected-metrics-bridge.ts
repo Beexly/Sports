@@ -193,6 +193,7 @@ import * as ns_nfl_situational_adjustments from "./situational-adjustments.js";
 import * as ns_nfl_situational_constants from "./situational-constants.js";
 import * as ns_nfl_skellam_margin from "./skellam-margin.js";
 import * as ns_nfl_sovereign_v63_frontier_calibration_dag from "./sovereign-v63-frontier-calibration-dag.js";
+import * as ns_nfl_sovereign_v64_survival_murphy_dc_bt_ukf from "./sovereign-v64-survival-murphy-dc-bt-ukf.js";
 import * as ns_nfl_stadium_coordinates_c33 from "./stadium-coordinates-c33.js";
 import * as ns_nfl_tackle_probability from "./tackle-probability.js";
 import * as ns_nfl_teb_avalanche_braid_overlay from "./teb-avalanche-braid-overlay.js";
@@ -343,6 +344,7 @@ export const REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES: readonly string[] = [
   "nfl/skellam-margin.ts",
   "nfl/snap-state.ts",
   "nfl/sovereign-v63-frontier-calibration-dag.ts",
+  "nfl/sovereign-v64-survival-murphy-dc-bt-ukf.ts",
   "nfl/stadium-coordinates-c33.ts",
   "nfl/tackle-probability.ts",
   "nfl/teb-avalanche-braid-overlay.ts",
@@ -496,6 +498,7 @@ export const MODULE_NAMESPACE_REGISTRY: Readonly<Record<string, Record<string, u
   "nfl/situational-constants.ts": ns_nfl_situational_constants,
   "nfl/skellam-margin.ts": ns_nfl_skellam_margin,
   "nfl/sovereign-v63-frontier-calibration-dag.ts": ns_nfl_sovereign_v63_frontier_calibration_dag,
+  "nfl/sovereign-v64-survival-murphy-dc-bt-ukf.ts": ns_nfl_sovereign_v64_survival_murphy_dc_bt_ukf,
   "nfl/stadium-coordinates-c33.ts": ns_nfl_stadium_coordinates_c33,
   "nfl/tackle-probability.ts": ns_nfl_tackle_probability,
   "nfl/teb-avalanche-braid-overlay.ts": ns_nfl_teb_avalanche_braid_overlay,

@@ -1,6 +1,6 @@
 {
   "schema": "gse.master_connector_control_plane.v1",
-  "generated_at_utc": "2026-11-26T02:04:15.898667+00:00",
+  "generated_at_utc": "2026-11-26T03:04:25.064669+00:00",
   "mode": "connect",
   "env_hydration": {
     "schema": "gse.env_hydration_summary.v1",
@@ -163,7 +163,7 @@
     "sovereign_slate_compile": {
       "ok": true,
       "returncode": 0,
-      "output_tail": "      \"week\": 12,\n      \"master_bundle_sha256\": \"c658576e0ef6f5f48f8524e072d2362239e143353b220bca27ed1bbfce51cf79\",\n      \"execution_receipt_sha256\": \"33c71400a578202e5f72fbcff643701e8888d0465ab741574f6fc2d712686f8d\",\n      \"gates_1_to_5_pass\": true,\n      \"kernels_invoked_count\": 556,\n      \"trap_firewall_active\": false,\n      \"stage5_published_count\": 0\n    }\n  ],\n  \"primary_receipt_sha256\": \"8a10ebffedbeab9172ca2af194891c312cfce9a5248be473437ba1d81509d0de\",\n  \"manifest_sha256\": \"743aa615fb022659734a7c3bf901d735acc518453842f62122f8057d89a6edb8\"\n}"
+      "output_tail": "      \"week\": 12,\n      \"master_bundle_sha256\": \"c658576e0ef6f5f48f8524e072d2362239e143353b220bca27ed1bbfce51cf79\",\n      \"execution_receipt_sha256\": \"33c71400a578202e5f72fbcff643701e8888d0465ab741574f6fc2d712686f8d\",\n      \"gates_1_to_5_pass\": true,\n      \"kernels_invoked_count\": 556,\n      \"trap_firewall_active\": false,\n      \"stage5_published_count\": 0\n    }\n  ],\n  \"primary_receipt_sha256\": \"8a10ebffedbeab9172ca2af194891c312cfce9a5248be473437ba1d81509d0de\",\n  \"manifest_sha256\": \"6e91c10e331cff140b41a617aadcce09395384eed03a28231534b2a59df323e5\"\n}"
     },
     "live_context_autosync": {
       "ok": false,
@@ -183,7 +183,7 @@
   },
   "control_plane_cloud_bus": {
     "schema": "gse.cloud_artifact_receipt.v1",
-    "published_at_utc": "2026-11-26T02:04:40.286986+00:00",
+    "published_at_utc": "2026-11-26T03:04:59.018713+00:00",
     "local_path": "C:\\Users\\Garrett\\Sports-worktrees\\overnight-goal-2026-11-21\\data\\audits\\master_connector_control_plane_latest.json",
     "object_path": "live/master_connector_control_plane_latest.json",
     "gcs_uri": "gs://galaxysportsedge-gse-data/live/master_connector_control_plane_latest.json",
@@ -191,7 +191,7 @@
     "gcs_detail": "gcloud_storage_cp_ok",
     "r2_uploaded": false,
     "r2_detail": "r2_env_unconfigured",
-    "sha256": "900f526b187dfc9b2e8991196d7f2461062a16320d6df3986608b43278032198",
+    "sha256": "a68fc5de72268d3bd75f9fa98b54d5fda7fbd44f438c61bd46378a7b53521214",
     "bytes": 6769,
     "ok": true
   }

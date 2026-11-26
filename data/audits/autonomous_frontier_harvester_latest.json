@@ -1,23 +1,152 @@
 {
   "schema": "gse.autonomous_frontier_harvest.v1",
-  "generated_at_utc": "2026-11-26T02:49:33.645555+00:00",
+  "generated_at_utc": "2026-11-26T03:26:44.413872+00:00",
   "dry_run": false,
   "sources_requested": [
     "arxiv",
     "github",
     "hf",
     "kaggle",
-    "openalex"
+    "katana",
+    "openalex",
+    "s2"
   ],
-  "total_items_harvested": 16,
+  "total_items_harvested": 28,
   "total_quarantined_offensive": 0,
   "quarantined_items": [],
   "katana_crawl": {
-    "executed": false,
-    "reason": "katana_crawl_disabled",
-    "discovered_urls": []
+    "executed": true,
+    "katana_bin": "C:\\Users\\Garrett\\AppData\\Roaming\\npm\\katana.exe",
+    "discovered_urls": [],
+    "rejected_urls": []
   },
   "top_novel_candidates": [
+    {
+      "id": "github:shi-ang/MakeSurvivalCalibratedAgain",
+      "source": "github_ast_code_inspection",
+      "title": "shi-ang/MakeSurvivalCalibratedAgain",
+      "url": "https://github.com/shi-ang/MakeSurvivalCalibratedAgain",
+      "summary": "This repository contains the code for two conformal prediction-based methods presented at ICML 2024 and NeurIPS 2024. These plug-in post-processing techniques are designed to improve the calibration of survival distribution models while preserving their discriminative power.",
+      "stars": 13,
+      "inspected_code_files": [
+        "CondCalEvaluation/__init__.py",
+        "args/__init__.py"
+      ],
+      "extracted_primitives": [
+        "cond_xcal",
+        "wsc_xcal",
+        "wsc_vab",
+        "worst_slab",
+        "wsc_v",
+        "sample_sphere",
+        "str_to_bool",
+        "str_to_list",
+        "generate_parser"
+      ],
+      "license": {
+        "spdx": "MIT",
+        "disposition": "PERMISSIVE_ADAPTABLE",
+        "commercial_use_blocked": false,
+        "clean_room_only": false
+      },
+      "novelty_score": 0.8474
+    },
+    {
+      "id": "github:msesia/conformal-label-noise",
+      "source": "github_ast_code_inspection",
+      "title": "msesia/conformal-label-noise",
+      "url": "https://github.com/msesia/conformal-label-noise",
+      "summary": "This repository implements conformal prediction methods for classification tasks that can automatically adapt to random label contamination in the calibration sample.",
+      "stars": 5,
+      "inspected_code_files": [
+        "cln/classification.py",
+        "cln/contamination.py"
+      ],
+      "extracted_primitives": [
+        "estimate_c_const",
+        "LabelNoiseConformal",
+        "compute_F_hat_scores",
+        "compute_Delta_hat",
+        "compute_delta_const",
+        "compute_Delta_hat_marginal",
+        "compute_delta_const_marginal",
+        "compute_Delta_hat_bounded",
+        "compute_delta_const_bounded",
+        "compute_delta_const_calcond",
+        "predict",
+        "LabelNoiseConformal_bounded_RR",
+        "compute_Delta_hat_bounded_RR",
+        "compute_delta_const_bounded_RR",
+        "construct_T_matrix_simple",
+        "construct_T_matrix_block",
+        "construct_T_matrix_block_RR",
+        "construct_T_matrix_random",
+        "convert_T_to_M",
+        "LinearContaminationModel"
+      ],
+      "license": {
+        "spdx": "MIT",
+        "disposition": "PERMISSIVE_ADAPTABLE",
+        "commercial_use_blocked": false,
+        "clean_room_only": false
+      },
+      "novelty_score": 0.8238
+    },
+    {
+      "id": "github:kclip/meta-XB",
+      "source": "github_ast_code_inspection",
+      "title": "kclip/meta-XB",
+      "url": "https://github.com/kclip/meta-XB",
+      "summary": "Code for the paper \"Few-Shot Calibration of Set Predictors via Meta-Learned Cross-Validation-Based Conformal Prediction\"",
+      "stars": 4,
+      "inspected_code_files": [
+        "compute_empirical_validity_inefficiency/empirical_est.py",
+        "data/__init__.py"
+      ],
+      "extracted_primitives": [
+        "generate_rep_dataset",
+        "compute_empirical_est",
+        "Trans",
+        "compute_val_ineff",
+        "compute_conditional_coverage",
+        "compute_conditional_inefficiency",
+        "wsc_vab",
+        "wsc",
+        "wsc_v",
+        "sample_sphere"
+      ],
+      "license": {
+        "spdx": "NONE",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.6583
+    },
+    {
+      "id": "github:MMatinGerami/lncrna-pancancer-classifier",
+      "source": "github_ast_code_inspection",
+      "title": "MMatinGerami/lncrna-pancancer-classifier",
+      "url": "https://github.com/MMatinGerami/lncrna-pancancer-classifier",
+      "summary": "Can long non-coding RNAs alone identify a tumour's tissue of origin? 9,337 TCGA tumours, 33 cancer types, with external validation, unseen-hospital tests, calibration and conformal prediction sets",
+      "stars": 4,
+      "inspected_code_files": [
+        "scripts/01_prepare_data.py",
+        "scripts/02_benchmark.py"
+      ],
+      "extracted_primitives": [
+        "main",
+        "run_one",
+        "main"
+      ],
+      "license": {
+        "spdx": "MIT",
+        "disposition": "PERMISSIVE_ADAPTABLE",
+        "commercial_use_blocked": false,
+        "clean_room_only": false
+      },
+      "novelty_score": 0.6486
+    },
     {
       "id": "openalex:W4389456064",
       "source": "openalex",
@@ -91,6 +220,30 @@
       "novelty_score": 0.5442
     },
     {
+      "id": "openalex:W2102705755",
+      "source": "openalex",
+      "title": "Label ranking by learning pairwise preferences",
+      "url": "https://openalex.org/W2102705755",
+      "year": 2008,
+      "cited_by_count": 632,
+      "summary": "Pairwise comparison, Ranking (information retrieval), Preference learning, Learning to rank, Preference, Machine learning",
+      "extracted_primitives": [
+        "Pairwise comparison",
+        "Ranking (information retrieval)",
+        "Preference learning",
+        "Learning to rank",
+        "Preference",
+        "Machine learning"
+      ],
+      "license": {
+        "spdx": "CLEAN_ROOM_RESEARCH_PAPER",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.5432
+    },
+    {
       "id": "openalex:W7224121374",
       "source": "openalex",
       "title": "Close Races and Similarity Bias: A Bayesian Analysis of the Ranked Ballots for the Ballon d'Or",
@@ -115,6 +268,50 @@
       "novelty_score": 0.5312
     },
     {
+      "id": "openalex:W2972535563",
+      "source": "openalex",
+      "title": "Data Analytics Mechanisms for Sport's Related Data Retrieval and Multimedia Augmentation",
+      "url": "https://openalex.org/W2972535563",
+      "year": 2019,
+      "cited_by_count": 0,
+      "summary": "Analytics, Computer science, Data science, Data analysis, Multimedia, Information retrieval",
+      "extracted_primitives": [
+        "Analytics",
+        "Computer science",
+        "Data science",
+        "Data analysis",
+        "Multimedia",
+        "Information retrieval"
+      ],
+      "license": {
+        "spdx": "CLEAN_ROOM_RESEARCH_PAPER",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.5167
+    },
+    {
+      "id": "github:NKI-AI/kandinsky-calibration",
+      "source": "github_ast_code_inspection",
+      "title": "NKI-AI/kandinsky-calibration",
+      "url": "https://github.com/NKI-AI/kandinsky-calibration",
+      "summary": "Kandinsky conformal prediction for image segmentation algorithms",
+      "stars": 10,
+      "inspected_code_files": [
+        "configs/__init__.py",
+        "setup.py"
+      ],
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "MIT",
+        "disposition": "PERMISSIVE_ADAPTABLE",
+        "commercial_use_blocked": false,
+        "clean_room_only": false
+      },
+      "novelty_score": 0.475
+    },
+    {
       "id": "arxiv:2611.30779v1",
       "source": "arxiv_alphaxiv",
       "title": "SignalCount: Approximate Counts with Structured and Semantic Predicates in Seconds",
@@ -129,6 +326,22 @@
         "clean_room_only": true
       },
       "novelty_score": 0.4615
+    },
+    {
+      "id": "arxiv:2611.28960v1",
+      "source": "arxiv_alphaxiv",
+      "title": "EmoRouter: Adaptive Modality Cascading for Multimodal Emotion Recognition",
+      "url": "http://arxiv.org/abs/2611.28960v1",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2611.28960",
+      "summary": "Multimodal Emotion Recognition (MER) involves detecting the underlying emotion behind each utterance within a conversation, which is essential for emotionally aware human-computer interaction. While omni-modal large language models (Omni-LLMs) demonstrate strong capability for MER by jointly processing modalities including text, audio, and vision, different ",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "CLEAN_ROOM_ARXIV_PREPRINT",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.4506
     },
     {
       "id": "arxiv:2611.29609v1",
@@ -161,167 +374,136 @@
         "clean_room_only": true
       },
       "novelty_score": 0.4407
-    },
-    {
-      "id": "arxiv:2611.33023v1",
-      "source": "arxiv_alphaxiv",
-      "title": "PAC-style Bounds on the Conditional Validity of Conformal Predictors",
-      "url": "http://arxiv.org/abs/2611.33023v1",
-      "alphaxiv_url": "https://www.alphaxiv.org/abs/2611.33023",
-      "summary": "Conformal prediction sets are guaranteed to be marginally valid over the attribute space, but local coverage can diverge from the user-defined target $1-\u03b1$. Constructing conditionally valid prediction sets with finite calibration data is impossible for a general data-generating distribution. We derive PAC-type probabilistic lower bounds on the input-conditio",
-      "extracted_primitives": [],
-      "license": {
-        "spdx": "CLEAN_ROOM_ARXIV_PREPRINT",
-        "disposition": "CLEAN_ROOM_MATH_ONLY",
-        "commercial_use_blocked": true,
-        "clean_room_only": true
-      },
-      "novelty_score": 0.4384
-    },
-    {
-      "id": "hf_dataset:nfL6/yahoo_answers_qa",
-      "source": "huggingface_hub",
-      "title": "nfL6/yahoo_answers_qa",
-      "url": "https://huggingface.co/datasets/nfL6/yahoo_answers_qa",
-      "downloads": 507,
-      "summary": "Public HuggingFace dataset candidate",
-      "extracted_primitives": [
-        "task_categories:question-answering",
-        "task_ids:open-domain-qa",
-        "annotations_creators:found",
-        "language_creators:found",
-        "multilinguality:monolingual",
-        "source_datasets:extended|other-yahoo-webscope-l6",
-        "language:en",
-        "license:unknown"
-      ],
-      "license": {
-        "spdx": "HF_DATASET_VERIFY_CARD",
-        "disposition": "CLEAN_ROOM_MATH_ONLY",
-        "commercial_use_blocked": true,
-        "clean_room_only": true
-      },
-      "novelty_score": 0.35
-    },
-    {
-      "id": "hf_dataset:keremberke/nfl-object-detection",
-      "source": "huggingface_hub",
-      "title": "keremberke/nfl-object-detection",
-      "url": "https://huggingface.co/datasets/keremberke/nfl-object-detection",
-      "downloads": 228,
-      "summary": "Public HuggingFace dataset candidate",
-      "extracted_primitives": [
-        "task_categories:object-detection",
-        "region:us",
-        "roboflow",
-        "roboflow2huggingface"
-      ],
-      "license": {
-        "spdx": "HF_DATASET_VERIFY_CARD",
-        "disposition": "CLEAN_ROOM_MATH_ONLY",
-        "commercial_use_blocked": true,
-        "clean_room_only": true
-      },
-      "novelty_score": 0.35
-    },
-    {
-      "id": "hf_dataset:nflechas/semantic_sentence_similarity_ES",
-      "source": "huggingface_hub",
-      "title": "nflechas/semantic_sentence_similarity_ES",
-      "url": "https://huggingface.co/datasets/nflechas/semantic_sentence_similarity_ES",
-      "downloads": 27,
-      "summary": "Public HuggingFace dataset candidate",
-      "extracted_primitives": [
-        "size_categories:1K<n<10K",
-        "format:parquet",
-        "modality:text",
-        "library:datasets",
-        "library:pandas",
-        "library:mlcroissant",
-        "library:polars",
-        "region:us"
-      ],
-      "license": {
-        "spdx": "HF_DATASET_VERIFY_CARD",
-        "disposition": "CLEAN_ROOM_MATH_ONLY",
-        "commercial_use_blocked": true,
-        "clean_room_only": true
-      },
-      "novelty_score": 0.35
-    },
-    {
-      "id": "hf_dataset:nflechas/recycling_app",
-      "source": "huggingface_hub",
-      "title": "nflechas/recycling_app",
-      "url": "https://huggingface.co/datasets/nflechas/recycling_app",
-      "downloads": 128,
-      "summary": "Public HuggingFace dataset candidate",
-      "extracted_primitives": [
-        "task_categories:object-detection",
-        "size_categories:10K<n<100K",
-        "modality:image",
-        "modality:text",
-        "library:datasets",
-        "library:mlcroissant",
-        "region:us",
-        "roboflow"
-      ],
-      "license": {
-        "spdx": "HF_DATASET_VERIFY_CARD",
-        "disposition": "CLEAN_ROOM_MATH_ONLY",
-        "commercial_use_blocked": true,
-        "clean_room_only": true
-      },
-      "novelty_score": 0.35
-    },
-    {
-      "id": "kaggle_local:kaggle_keonim_2010_2026_scores_zone1",
-      "source": "kaggle_local_parquet",
-      "title": "kaggle_keonim_2010_2026_scores_zone1.parquet",
-      "url": "",
-      "summary": "Local Kaggle zone1 parquet (85037 bytes)",
-      "extracted_primitives": [],
-      "license": {
-        "spdx": "KAGGLE_LEARN_AND_REASON_ONLY",
-        "disposition": "CLEAN_ROOM_MATH_ONLY",
-        "commercial_use_blocked": true,
-        "clean_room_only": true
-      },
-      "novelty_score": 0.2625
-    },
-    {
-      "id": "kaggle_local:kaggle_qb_shoulder_injuries_zone1",
-      "source": "kaggle_local_parquet",
-      "title": "kaggle_qb_shoulder_injuries_zone1.parquet",
-      "url": "",
-      "summary": "Local Kaggle zone1 parquet (5433 bytes)",
-      "extracted_primitives": [],
-      "license": {
-        "spdx": "KAGGLE_LEARN_AND_REASON_ONLY",
-        "disposition": "CLEAN_ROOM_MATH_ONLY",
-        "commercial_use_blocked": true,
-        "clean_room_only": true
-      },
-      "novelty_score": 0.2625
-    },
-    {
-      "id": "kaggle_local:kaggle_sumersupplement_bdb26_zone1",
-      "source": "kaggle_local_parquet",
-      "title": "kaggle_sumersupplement_bdb26_zone1.parquet",
-      "url": "",
-      "summary": "Local Kaggle zone1 parquet (712870 bytes)",
-      "extracted_primitives": [],
-      "license": {
-        "spdx": "KAGGLE_LEARN_AND_REASON_ONLY",
-        "disposition": "CLEAN_ROOM_MATH_ONLY",
-        "commercial_use_blocked": true,
-        "clean_room_only": true
-      },
-      "novelty_score": 0.2333
     }
   ],
   "items": [
     {
+      "id": "github:shi-ang/MakeSurvivalCalibratedAgain",
+      "source": "github_ast_code_inspection",
+      "title": "shi-ang/MakeSurvivalCalibratedAgain",
+      "url": "https://github.com/shi-ang/MakeSurvivalCalibratedAgain",
+      "summary": "This repository contains the code for two conformal prediction-based methods presented at ICML 2024 and NeurIPS 2024. These plug-in post-processing techniques are designed to improve the calibration of survival distribution models while preserving their discriminative power.",
+      "stars": 13,
+      "inspected_code_files": [
+        "CondCalEvaluation/__init__.py",
+        "args/__init__.py"
+      ],
+      "extracted_primitives": [
+        "cond_xcal",
+        "wsc_xcal",
+        "wsc_vab",
+        "worst_slab",
+        "wsc_v",
+        "sample_sphere",
+        "str_to_bool",
+        "str_to_list",
+        "generate_parser"
+      ],
+      "license": {
+        "spdx": "MIT",
+        "disposition": "PERMISSIVE_ADAPTABLE",
+        "commercial_use_blocked": false,
+        "clean_room_only": false
+      },
+      "novelty_score": 0.8474
+    },
+    {
+      "id": "github:msesia/conformal-label-noise",
+      "source": "github_ast_code_inspection",
+      "title": "msesia/conformal-label-noise",
+      "url": "https://github.com/msesia/conformal-label-noise",
+      "summary": "This repository implements conformal prediction methods for classification tasks that can automatically adapt to random label contamination in the calibration sample.",
+      "stars": 5,
+      "inspected_code_files": [
+        "cln/classification.py",
+        "cln/contamination.py"
+      ],
+      "extracted_primitives": [
+        "estimate_c_const",
+        "LabelNoiseConformal",
+        "compute_F_hat_scores",
+        "compute_Delta_hat",
+        "compute_delta_const",
+        "compute_Delta_hat_marginal",
+        "compute_delta_const_marginal",
+        "compute_Delta_hat_bounded",
+        "compute_delta_const_bounded",
+        "compute_delta_const_calcond",
+        "predict",
+        "LabelNoiseConformal_bounded_RR",
+        "compute_Delta_hat_bounded_RR",
+        "compute_delta_const_bounded_RR",
+        "construct_T_matrix_simple",
+        "construct_T_matrix_block",
+        "construct_T_matrix_block_RR",
+        "construct_T_matrix_random",
+        "convert_T_to_M",
+        "LinearContaminationModel"
+      ],
+      "license": {
+        "spdx": "MIT",
+        "disposition": "PERMISSIVE_ADAPTABLE",
+        "commercial_use_blocked": false,
+        "clean_room_only": false
+      },
+      "novelty_score": 0.8238
+    },
+    {
+      "id": "github:kclip/meta-XB",
+      "source": "github_ast_code_inspection",
+      "title": "kclip/meta-XB",
+      "url": "https://github.com/kclip/meta-XB",
+      "summary": "Code for the paper \"Few-Shot Calibration of Set Predictors via Meta-Learned Cross-Validation-Based Conformal Prediction\"",
+      "stars": 4,
+      "inspected_code_files": [
+        "compute_empirical_validity_inefficiency/empirical_est.py",
+        "data/__init__.py"
+      ],
+      "extracted_primitives": [
+        "generate_rep_dataset",
+        "compute_empirical_est",
+        "Trans",
+        "compute_val_ineff",
+        "compute_conditional_coverage",
+        "compute_conditional_inefficiency",
+        "wsc_vab",
+        "wsc",
+        "wsc_v",
+        "sample_sphere"
+      ],
+      "license": {
+        "spdx": "NONE",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.6583
+    },
+    {
+      "id": "github:MMatinGerami/lncrna-pancancer-classifier",
+      "source": "github_ast_code_inspection",
+      "title": "MMatinGerami/lncrna-pancancer-classifier",
+      "url": "https://github.com/MMatinGerami/lncrna-pancancer-classifier",
+      "summary": "Can long non-coding RNAs alone identify a tumour's tissue of origin? 9,337 TCGA tumours, 33 cancer types, with external validation, unseen-hospital tests, calibration and conformal prediction sets",
+      "stars": 4,
+      "inspected_code_files": [
+        "scripts/01_prepare_data.py",
+        "scripts/02_benchmark.py"
+      ],
+      "extracted_primitives": [
+        "main",
+        "run_one",
+        "main"
+      ],
+      "license": {
+        "spdx": "MIT",
+        "disposition": "PERMISSIVE_ADAPTABLE",
+        "commercial_use_blocked": false,
+        "clean_room_only": false
+      },
+      "novelty_score": 0.6486
+    },
+    {
       "id": "openalex:W4389456064",
       "source": "openalex",
       "title": "Socio-economics of sport \u2013 A critical analysis",
@@ -394,6 +576,30 @@
       "novelty_score": 0.5442
     },
     {
+      "id": "openalex:W2102705755",
+      "source": "openalex",
+      "title": "Label ranking by learning pairwise preferences",
+      "url": "https://openalex.org/W2102705755",
+      "year": 2008,
+      "cited_by_count": 632,
+      "summary": "Pairwise comparison, Ranking (information retrieval), Preference learning, Learning to rank, Preference, Machine learning",
+      "extracted_primitives": [
+        "Pairwise comparison",
+        "Ranking (information retrieval)",
+        "Preference learning",
+        "Learning to rank",
+        "Preference",
+        "Machine learning"
+      ],
+      "license": {
+        "spdx": "CLEAN_ROOM_RESEARCH_PAPER",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.5432
+    },
+    {
       "id": "openalex:W7224121374",
       "source": "openalex",
       "title": "Close Races and Similarity Bias: A Bayesian Analysis of the Ranked Ballots for the Ballon d'Or",
@@ -418,6 +624,50 @@
       "novelty_score": 0.5312
     },
     {
+      "id": "openalex:W2972535563",
+      "source": "openalex",
+      "title": "Data Analytics Mechanisms for Sport's Related Data Retrieval and Multimedia Augmentation",
+      "url": "https://openalex.org/W2972535563",
+      "year": 2019,
+      "cited_by_count": 0,
+      "summary": "Analytics, Computer science, Data science, Data analysis, Multimedia, Information retrieval",
+      "extracted_primitives": [
+        "Analytics",
+        "Computer science",
+        "Data science",
+        "Data analysis",
+        "Multimedia",
+        "Information retrieval"
+      ],
+      "license": {
+        "spdx": "CLEAN_ROOM_RESEARCH_PAPER",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.5167
+    },
+    {
+      "id": "github:NKI-AI/kandinsky-calibration",
+      "source": "github_ast_code_inspection",
+      "title": "NKI-AI/kandinsky-calibration",
+      "url": "https://github.com/NKI-AI/kandinsky-calibration",
+      "summary": "Kandinsky conformal prediction for image segmentation algorithms",
+      "stars": 10,
+      "inspected_code_files": [
+        "configs/__init__.py",
+        "setup.py"
+      ],
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "MIT",
+        "disposition": "PERMISSIVE_ADAPTABLE",
+        "commercial_use_blocked": false,
+        "clean_room_only": false
+      },
+      "novelty_score": 0.475
+    },
+    {
       "id": "arxiv:2611.30779v1",
       "source": "arxiv_alphaxiv",
       "title": "SignalCount: Approximate Counts with Structured and Semantic Predicates in Seconds",
@@ -432,6 +682,22 @@
         "clean_room_only": true
       },
       "novelty_score": 0.4615
+    },
+    {
+      "id": "arxiv:2611.28960v1",
+      "source": "arxiv_alphaxiv",
+      "title": "EmoRouter: Adaptive Modality Cascading for Multimodal Emotion Recognition",
+      "url": "http://arxiv.org/abs/2611.28960v1",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2611.28960",
+      "summary": "Multimodal Emotion Recognition (MER) involves detecting the underlying emotion behind each utterance within a conversation, which is essential for emotionally aware human-computer interaction. While omni-modal large language models (Omni-LLMs) demonstrate strong capability for MER by jointly processing modalities including text, audio, and vision, different ",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "CLEAN_ROOM_ARXIV_PREPRINT",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.4506
     },
     {
       "id": "arxiv:2611.29609v1",
@@ -480,6 +746,42 @@
         "clean_room_only": true
       },
       "novelty_score": 0.4384
+    },
+    {
+      "id": "github:Fabio-Rossi-Hub/Conformal-HFT",
+      "source": "github_ast_code_inspection",
+      "title": "Fabio-Rossi-Hub/Conformal-HFT",
+      "url": "https://github.com/Fabio-Rossi-Hub/Conformal-HFT",
+      "summary": "Msc Thesis turned working paper on the applications of conformal prediction in an HFT setting for better model calibration and uncertainty quantification.",
+      "stars": 6,
+      "inspected_code_files": [
+        "src/custom_calibrators/custom_torchcp/__init__.py",
+        "src/custom_calibrators/custom_torchcp/classification/__init__.py"
+      ],
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "AGPL-3.0",
+        "disposition": "COPYLEFT_ISOLATED_LEARN_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.3817
+    },
+    {
+      "id": "arxiv:2603.17866v3",
+      "source": "arxiv_alphaxiv",
+      "title": "NFL step-and-turn: A generative framework for evaluating player movement in American football",
+      "url": "http://arxiv.org/abs/2603.17866v3",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2603.17866",
+      "summary": "In sports analytics, player tracking data have driven significant advancements in the task of player evaluation. We present a novel generative framework for evaluating the observed frame-by-frame player positioning against a distribution of hypothetical alternatives. We illustrate our approach by modeling the within-play movement of an individual ball carrie",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "CLEAN_ROOM_ARXIV_PREPRINT",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.3731
     },
     {
       "id": "hf_dataset:nfL6/yahoo_answers_qa",
@@ -578,6 +880,31 @@
       "novelty_score": 0.35
     },
     {
+      "id": "hf_dataset:nfliu/nli_mix",
+      "source": "huggingface_hub",
+      "title": "nfliu/nli_mix",
+      "url": "https://huggingface.co/datasets/nfliu/nli_mix",
+      "downloads": 55,
+      "summary": "Public HuggingFace dataset candidate",
+      "extracted_primitives": [
+        "size_categories:1M<n<10M",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:mlcroissant",
+        "library:polars",
+        "region:us"
+      ],
+      "license": {
+        "spdx": "HF_DATASET_VERIFY_CARD",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.35
+    },
+    {
       "id": "kaggle_local:kaggle_keonim_2010_2026_scores_zone1",
       "source": "kaggle_local_parquet",
       "title": "kaggle_keonim_2010_2026_scores_zone1.parquet",
@@ -621,6 +948,21 @@
         "clean_room_only": true
       },
       "novelty_score": 0.2333
+    },
+    {
+      "id": "kaggle_local:kaggle_tobycrabtree_scores_weather_zone1",
+      "source": "kaggle_local_parquet",
+      "title": "kaggle_tobycrabtree_scores_weather_zone1.parquet",
+      "url": "",
+      "summary": "Local Kaggle zone1 parquet (126775 bytes)",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "KAGGLE_LEARN_AND_REASON_ONLY",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.21
     },
     {
       "id": "kaggle_local:kaggle_bdb2027_public_enrichment_zone1",

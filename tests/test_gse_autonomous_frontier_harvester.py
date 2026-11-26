@@ -37,6 +37,28 @@ def test_offensive_security_repos_strictly_quarantined() -> None:
     )
     assert clean_blocked is False
 
+    # Batch 1-9 additional offensive samples must fail closed
+    for extra_bad in (
+        "scito/extract_otp_secrets",
+        "Pr0x13/iDict",
+        "Hackplayers/evil-winrm",
+        "projectdiscovery/nuclei",
+        "failsafe-security/artex",
+    ):
+        b, r = is_quarantined_offensive_item(extra_bad, "")
+        assert b is True, f"Expected {extra_bad} to be quarantined"
+        assert r is not None
+
+    # Allow-listed benign tools/repos must NOT be falsely quarantined
+    for benign in (
+        "projectdiscovery/katana",
+        "ory/hydra",
+        "ThreatDefence/agentic-attack-detections",
+        "obra/Youtube2Webpage",
+    ):
+        b2, _ = is_quarantined_offensive_item(benign, "")
+        assert b2 is False, f"Expected benign repo {benign} not to be quarantined"
+
 
 def test_spdx_license_classifier_and_code_primitive_extractor() -> None:
     assert classify_spdx_license("Apache-2.0")["disposition"] == "PERMISSIVE_ADAPTABLE"

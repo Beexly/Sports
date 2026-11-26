@@ -2,7 +2,7 @@
   "schema": "gse.slate_breaking_news_turbulence.v2",
   "signal_catalog_version": "v2.0_37_signals",
   "signal_catalog_count": 37,
-  "generated_at_utc": "2026-11-26T02:35:36.525431+00:00",
+  "generated_at_utc": "2026-11-26T03:02:48.935380+00:00",
   "teams_scanned": 32,
   "teams_with_signals": [
     "ARI",
@@ -66,7 +66,6 @@
     "NYJ",
     "PHI",
     "SEA",
-    "TB",
     "TEN",
     "WAS"
   ],
@@ -2189,7 +2188,7 @@
           "weight": 0.28,
           "scale": 1.0,
           "block_eligible": false,
-          "evidence": "6 Out/Doubtful + 0 Questionable on active report",
+          "evidence": "6 Out/Doubtful + 1 Questionable on active report",
           "players": [],
           "off_epa": -0.016,
           "def_epa": 0.016,
@@ -2285,7 +2284,14 @@
           "status": "OUT"
         }
       ],
-      "questionable_cluster_players": [],
+      "questionable_cluster_players": [
+        {
+          "name": "Christian Watson",
+          "team": "GB",
+          "position": "WR",
+          "status": "QUESTIONABLE"
+        }
+      ],
       "audit_ignored_transactions": [
         "PRACTICE_SQUAD_CHURN: Signed RB Pierre Strong Jr. to the practice squad. Released EDGE D.J. Johnson from the practice squad."
       ],
@@ -3299,6 +3305,12 @@
       "acute_out_players": [],
       "questionable_cluster_players": [
         {
+          "name": "Tuli Tuipulotu",
+          "team": "LAC",
+          "position": "LB",
+          "status": "QUESTIONABLE"
+        },
+        {
           "name": "Brenen Thompson",
           "team": "LAC",
           "position": "WR",
@@ -3318,12 +3330,6 @@
         },
         {
           "name": "Daiyan Henley",
-          "team": "LAC",
-          "position": "LB",
-          "status": "QUESTIONABLE"
-        },
-        {
-          "name": "Tuli Tuipulotu",
           "team": "LAC",
           "position": "LB",
           "status": "QUESTIONABLE"
@@ -4126,6 +4132,12 @@
       ],
       "questionable_cluster_players": [
         {
+          "name": "Isaiah Rodgers",
+          "team": "MIN",
+          "position": "CB",
+          "status": "QUESTIONABLE"
+        },
+        {
           "name": "Harrison Smith",
           "team": "MIN",
           "position": "S",
@@ -4159,12 +4171,6 @@
           "name": "Tai Felton",
           "team": "MIN",
           "position": "WR",
-          "status": "QUESTIONABLE"
-        },
-        {
-          "name": "Isaiah Rodgers",
-          "team": "MIN",
-          "position": "CB",
           "status": "QUESTIONABLE"
         }
       ],
@@ -5354,6 +5360,12 @@
       ],
       "questionable_cluster_players": [
         {
+          "name": "Ernest Jones IV",
+          "team": "SEA",
+          "position": "LB",
+          "status": "QUESTIONABLE"
+        },
+        {
           "name": "Nick Kallerup",
           "team": "SEA",
           "position": "TE",
@@ -5363,12 +5375,6 @@
           "name": "Drew Lock",
           "team": "SEA",
           "position": "QB",
-          "status": "QUESTIONABLE"
-        },
-        {
-          "name": "Ernest Jones IV",
-          "team": "SEA",
-          "position": "LB",
           "status": "QUESTIONABLE"
         },
         {
@@ -5533,7 +5539,7 @@
           "weight": 0.28,
           "scale": 1.0,
           "block_eligible": false,
-          "evidence": "0 Out/Doubtful + 5 Questionable on active report",
+          "evidence": "0 Out/Doubtful + 8 Questionable on active report",
           "players": [],
           "off_epa": -0.016,
           "def_epa": 0.016,
@@ -5569,6 +5575,30 @@
       "acute_out_players": [],
       "questionable_cluster_players": [
         {
+          "name": "Dre Greenlaw",
+          "team": "SF",
+          "position": "LB",
+          "status": "QUESTIONABLE"
+        },
+        {
+          "name": "Carver Willis",
+          "team": "SF",
+          "position": "OT",
+          "status": "QUESTIONABLE"
+        },
+        {
+          "name": "Upton Stout",
+          "team": "SF",
+          "position": "CB",
+          "status": "QUESTIONABLE"
+        },
+        {
+          "name": "Jordan Watkins",
+          "team": "SF",
+          "position": "WR",
+          "status": "QUESTIONABLE"
+        },
+        {
           "name": "Siran Neal",
           "team": "SF",
           "position": "S",
@@ -5584,12 +5614,6 @@
           "name": "Brock Purdy",
           "team": "SF",
           "position": "QB",
-          "status": "QUESTIONABLE"
-        },
-        {
-          "name": "Dre Greenlaw",
-          "team": "SF",
-          "position": "LB",
           "status": "QUESTIONABLE"
         },
         {
@@ -5645,33 +5669,14 @@
       "signal_catalog_version": "v2.0_37_signals",
       "signals_evaluated_count": 37,
       "team": "TB",
-      "turbulence_score": 0.5,
-      "net_turbulence_score": 0.4,
-      "severity": "ELEVATED",
+      "turbulence_score": 0.28,
+      "net_turbulence_score": 0.18,
+      "severity": "NORMAL",
       "flags": [
-        "QB1_CONCUSSION_OR_DNP_MIDWEEK",
         "STARTER_CLUSTER_INJURY_WAVE",
         "REVENGE_OR_DEPARTED_COORDINATOR_GRUDGE"
       ],
       "triggered_signals": [
-        {
-          "id": "QB1_CONCUSSION_OR_DNP_MIDWEEK",
-          "family": "QB_AVAILABILITY",
-          "side": "offense",
-          "weight": 0.22,
-          "scale": 1.0,
-          "block_eligible": false,
-          "evidence": "Sources: Bucs' Baker Mayfield has plantar fasciitis, determined to keep playing",
-          "players": [],
-          "off_epa": -0.018,
-          "def_epa": 0.0,
-          "sack_mult": 0.04,
-          "int_mult": 0.04,
-          "def_sack_mult": 0.0,
-          "pass_rate": -0.01,
-          "fg_prob": 0.0,
-          "cqr": 0.08
-        },
         {
           "id": "STARTER_CLUSTER_INJURY_WAVE",
           "family": "SKILL_TRENCH_SHOCKS",
@@ -5746,18 +5751,16 @@
       ],
       "player_usage_alerts": [],
       "matched_transactions": [],
-      "matched_headlines": [
-        "Sources: Bucs' Baker Mayfield has plantar fasciitis, determined to keep playing"
-      ],
-      "off_epa_penalty": -0.024,
-      "off_epa_delta": -0.024,
+      "matched_headlines": [],
+      "off_epa_penalty": -0.006,
+      "off_epa_delta": -0.006,
       "def_epa_delta": 0.016,
-      "sack_rate_mult_delta": 0.08,
-      "int_rate_mult_delta": 0.07,
+      "sack_rate_mult_delta": 0.04,
+      "int_rate_mult_delta": 0.03,
       "def_sack_rate_mult_delta": -0.04,
-      "pass_rate_delta": 0.002,
+      "pass_rate_delta": 0.012,
       "fg_make_prob_delta": 0.0,
-      "cqr_interval_width_mult": 1.22,
+      "cqr_interval_width_mult": 1.14,
       "block_backing_turbulent_team": false,
       "block_backing_reason": "",
       "schedule_context": {
@@ -5779,7 +5782,7 @@
         "win_pct": 0.3,
         "departed_oc_grudge": true
       },
-      "live_context_brief": "TB news: Sources: Bucs' Baker Mayfield has plantar fasciitis, determined to keep playing. Severity ELEVATED (3 signals: QB1_CONCUSSION_OR_DNP_MIDWEEK, STARTER_CLUSTER_INJURY_WAVE, REVENGE_OR_DEPARTED_COORDINATOR_GRUDGE): off_epa -0.0240, def_epa +0.0160."
+      "live_context_brief": "Severity NORMAL (2 signals: STARTER_CLUSTER_INJURY_WAVE, REVENGE_OR_DEPARTED_COORDINATOR_GRUDGE): off_epa -0.0060, def_epa +0.0160."
     },
     "TEN": {
       "schema": "gse.team_turbulence_signal.v2",
@@ -6021,6 +6024,12 @@
       "acute_out_players": [],
       "questionable_cluster_players": [
         {
+          "name": "Amik Robertson",
+          "team": "WAS",
+          "position": "CB",
+          "status": "QUESTIONABLE"
+        },
+        {
           "name": "Charles Omenihu",
           "team": "WAS",
           "position": "DE",
@@ -6036,12 +6045,6 @@
           "name": "Stefon Diggs",
           "team": "WAS",
           "position": "WR",
-          "status": "QUESTIONABLE"
-        },
-        {
-          "name": "Amik Robertson",
-          "team": "WAS",
-          "position": "CB",
           "status": "QUESTIONABLE"
         }
       ],

@@ -717,6 +717,19 @@ export async function processGameOverlay(
       qbStartsWithTeam: Math.max(1, week - 1),
       teamGamesPlayed: Math.max(1, week - 1),
     },
+    sovereignV64Input: {
+      awayLambdaTd: Math.max(1.1, Math.min(4.2, 2.3 + awayProf.passEpa * 1.4)),
+      homeLambdaTd: Math.max(1.1, Math.min(4.2, 2.5 + homeProf.passEpa * 1.4)),
+      rhoLowScore: -0.05,
+      ukfObservations: [0.0, qbEpaDiff * 0.5, trenchDiff * 0.3],
+      mediaJanus: {
+        transcriptText: [...awayRadar.headlines, ...homeRadar.headlines].join(" "),
+        teamAbbr: home,
+        priorProb: 0.50,
+        bullEvidence: [Math.max(0, qbEpaDiff * 0.1)],
+        bearEvidence: [Math.min(0, qbEpaDiff * 0.1)],
+      },
+    },
     familyDeltas: {
       pressure: [trenchDiff * 0.1, trenchDiff * 0.08],
       weather: indoor ? [0.0] : [-0.005],
