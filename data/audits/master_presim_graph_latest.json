@@ -1,6 +1,6 @@
 {
   "schema": "gse.master_presim_graph_audit.v2",
-  "generated_at_utc": "2026-11-26T04:02:34.073749+00:00",
+  "generated_at_utc": "2026-11-26T04:24:44.681235+00:00",
   "equations_and_kernels": {
     "max_bk_id": 578,
     "distinct_bk_ids_count": 254,
@@ -653,11 +653,13 @@
       "ORPHAN_QUEUE": 1
     },
     "intelligence.coaching": {
-      "total": 80,
-      "ORPHAN_QUEUE": 26,
-      "LEGACY_PRE_W12": 20,
-      "ACTIVE_STAGE0_5": 13,
+      "total": 81,
+      "BRIDGED_STAGE2": 18,
+      "ORPHAN_QUEUE": 23,
+      "LEGACY_PRE_W12": 10,
+      "STAGE5_MARKET_AUDIT_ONLY": 1,
       "RECEIPT_OR_OFFLINE_ONLY": 16,
+      "ACTIVE_STAGE0_5": 8,
       "ACTIVE_V61": 5
     },
     "intelligence.models": {
@@ -720,7 +722,7 @@
       "total_mb": 8.5,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
-        "data/audits/__pycache__/doctrine.cpython-312.pyc",
+        "data/audits/__pycache__/doctrine.cpython-313.pyc",
         "data/audits/adversarial_reaudit_2026_11_06.md",
         "data/audits/antigravity_portal_workspace_and_posthog_pr1243_receipt_2026_11_06.json",
         "data/audits/autonomous_frontier_harvester_latest.json",
@@ -756,15 +758,15 @@
     },
     "calibration": {
       "path": "data/calibration",
-      "files": 5,
-      "total_mb": 0.02,
+      "files": 6,
+      "total_mb": 0.03,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/calibration/market_calibration_heads_2026.json",
         "data/calibration/multisport_walkforward_heads_2026.json",
         "data/calibration/prop_family_calibration_heads_2026.json",
-        "data/calibration/textbook_and_real_sportsbook_prop_benchmark_2026.json",
-        "data/calibration/week9_settled_15_games_dma_aci_calibration_2026_11_10.json"
+        "data/calibration/sovereign_v65_walkforward_oos_calibration_2026.json",
+        "data/calibration/textbook_and_real_sportsbook_prop_benchmark_2026.json"
       ]
     },
     "cards": {
@@ -826,8 +828,8 @@
         "data/corpus/dfs_lineup_optimization_5000_page_corpus_2026_11_07.json",
         "data/corpus/downloads_20_sovereign_artifacts_2026_11_07.jsonl",
         "data/corpus/grading_feedback_records.jsonl",
-        "data/corpus/inbox-motif/MANIFEST.md",
-        "data/corpus/inbox-motif/README.md"
+        "data/corpus/inbox-motif/ig-reports/2026-10-29-AM-deep-dive.md",
+        "data/corpus/inbox-motif/ig-reports/2026-10-29-AM.md"
       ]
     },
     "corpus_parsed_full": {
@@ -857,27 +859,27 @@
     "dfs": {
       "path": "data/dfs",
       "files": 62,
-      "total_mb": 2.12,
+      "total_mb": 2.14,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
-        "data/dfs/DKSalaries_week9_main_2026-11-08.csv",
-        "data/dfs/DKSalaries_week9_tnf_jax_bal_2026-11-05.csv",
         "data/dfs/Dad_Top20_DK_Upload_FullSlate_Week9_2026_11_08.csv",
         "data/dfs/Dad_Top20_DK_Upload_MainSlate_Week9_2026_11_08.csv",
-        "data/dfs/Garrett_20_Archetypes_250k_StressTested_DK_Upload_Week9_2026_11_08.csv"
+        "data/dfs/deep_research_12_domain_dfs_corpus_2026_11_07.json",
+        "data/dfs/deep_research_12_domain_empirical_dfs_dataset_2026_11_07.json",
+        "data/dfs/dk-2026-10-31/DKSalaries-1.csv"
       ]
     },
     "engine": {
       "path": "data/engine",
-      "files": 807,
-      "total_mb": 258.71,
+      "files": 733,
+      "total_mb": 312.73,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/engine/2026-11-02-MNF-CHI-SEA-SETTLEMENT-AND-LEDGER.md",
         "data/engine/2026-11-09-WEEK9-SUNDAY-SETTLEMENT-AND-LEDGER.md",
-        "data/engine/AUTONOMOUS-AUTHOR-GRAPH-HARVEST-2026-11-03.json",
-        "data/engine/INGESTION-MANIFEST-2026-11-02.json",
-        "data/engine/_espn_week9_scoreboard.json"
+        "data/engine/_espn_week9_scoreboard.json",
+        "data/engine/archive/sanders_conditional_hou_cle_week10_2026_11_13/2026_10_HOU_CLE.sim.json",
+        "data/engine/archive/sanders_conditional_hou_cle_week10_2026_11_13/2026_10_HOU_CLE.trace.json"
       ]
     },
     "equations": {
@@ -902,7 +904,7 @@
     "eval": {
       "path": "data/eval",
       "files": 52,
-      "total_mb": 1.62,
+      "total_mb": 1.63,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
         "data/eval/cycle17_vs_cycle16_oos_nov22_comparison_2026_11_23.json",
@@ -991,9 +993,9 @@
       "samples": [
         "data/gse-dataset/bridge-premises.jsonl",
         "data/gse-dataset/contracts.jsonl",
-        "data/gse-dataset/current/DKSalaries-Week3-SunMon.csv",
         "data/gse-dataset/current/airwave-edges.jsonl",
-        "data/gse-dataset/current/airwave-week3.jsonl"
+        "data/gse-dataset/current/airwave-week3.jsonl",
+        "data/gse-dataset/current/calibration-weights.json"
       ]
     },
     "identity": {
@@ -1090,8 +1092,8 @@
     },
     "nflverse": {
       "path": "data/nflverse",
-      "files": 207,
-      "total_mb": 253.74,
+      "files": 39382,
+      "total_mb": 9019.21,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/nflverse/.gitignore",
@@ -1180,8 +1182,8 @@
       "total_mb": 0.05,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
-        "data/public_benchmarks/README.md",
-        "data/public_benchmarks/calibbench_adversarial_sample.json"
+        "data/public_benchmarks/calibbench_adversarial_sample.json",
+        "data/public_benchmarks/README.md"
       ]
     },
     "published": {
@@ -1250,11 +1252,11 @@
       "total_mb": 8.43,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
-        "data/snapshots/GSE_HANDOFF_PACK_2026-10-10.md",
         "data/snapshots/dk_submap.json",
         "data/snapshots/espn_prop_bets_bills_rams_2026-10-12.json",
         "data/snapshots/eyi_engineering_2026-10-16/30-NIGHTS-DELIVERED-2026-10-14.md",
-        "data/snapshots/eyi_engineering_2026-10-16/AGENT-WORK-AUDIT-2026-10-14.md"
+        "data/snapshots/eyi_engineering_2026-10-16/AGENT-WORK-AUDIT-2026-10-14.md",
+        "data/snapshots/eyi_engineering_2026-10-16/FULL_STACK_DELIVERY__9.md"
       ]
     },
     "source-atlas": {
@@ -2148,7 +2150,7 @@
         "module": "intelligence.kernels.sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival",
         "stem": "sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival",
         "tier": "ACTIVE_V61",
-        "importer_count": 4,
+        "importer_count": 5,
         "bytes": 42415,
         "bk_min": 563,
         "bk_max": 575,
@@ -2173,7 +2175,7 @@
         "module": "intelligence.kernels.sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast",
         "stem": "sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast",
         "tier": "ACTIVE_STAGE0_5",
-        "importer_count": 3,
+        "importer_count": 4,
         "bytes": 32166,
         "bk_min": 571,
         "bk_max": 578,
@@ -2328,6 +2330,23 @@
     ],
     "intelligence.coaching": [
       {
+        "path": "intelligence/coaching/_shared_nflverse_cache.py",
+        "module": "intelligence.coaching._shared_nflverse_cache",
+        "stem": "_shared_nflverse_cache",
+        "tier": "BRIDGED_STAGE2",
+        "importer_count": 14,
+        "bytes": 4754,
+        "bk_min": null,
+        "bk_max": null,
+        "bk_count": 0,
+        "exports": [
+          "resolve_live_2026_parquet",
+          "read_parquet_cached",
+          "clear_shared_nflverse_cache",
+          "shared_nflverse_cache_stats"
+        ]
+      },
+      {
         "path": "intelligence/coaching/adjustments.py",
         "module": "intelligence.coaching.adjustments",
         "stem": "adjustments",
@@ -2435,9 +2454,9 @@
         "path": "intelligence/coaching/causal_air_yac_and_rush_success_engine.py",
         "module": "intelligence.coaching.causal_air_yac_and_rush_success_engine",
         "stem": "causal_air_yac_and_rush_success_engine",
-        "tier": "LEGACY_PRE_W12",
+        "tier": "BRIDGED_STAGE2",
         "importer_count": 2,
-        "bytes": 18485,
+        "bytes": 18583,
         "bk_min": null,
         "bk_max": null,
         "bk_count": 0,
@@ -2451,9 +2470,9 @@
         "path": "intelligence/coaching/causal_box_shell_and_charting_engine.py",
         "module": "intelligence.coaching.causal_box_shell_and_charting_engine",
         "stem": "causal_box_shell_and_charting_engine",
-        "tier": "LEGACY_PRE_W12",
+        "tier": "BRIDGED_STAGE2",
         "importer_count": 2,
-        "bytes": 20492,
+        "bytes": 20554,
         "bk_min": null,
         "bk_max": null,
         "bk_count": 0,
@@ -2467,9 +2486,9 @@
         "path": "intelligence/coaching/causal_ol_continuity_and_half_splits_engine.py",
         "module": "intelligence.coaching.causal_ol_continuity_and_half_splits_engine",
         "stem": "causal_ol_continuity_and_half_splits_engine",
-        "tier": "ACTIVE_STAGE0_5",
+        "tier": "BRIDGED_STAGE2",
         "importer_count": 2,
-        "bytes": 17985,
+        "bytes": 18056,
         "bk_min": null,
         "bk_max": null,
         "bk_count": 0,
@@ -2483,9 +2502,9 @@
         "path": "intelligence/coaching/causal_pace_and_penalty_discipline_engine.py",
         "module": "intelligence.coaching.causal_pace_and_penalty_discipline_engine",
         "stem": "causal_pace_and_penalty_discipline_engine",
-        "tier": "LEGACY_PRE_W12",
+        "tier": "BRIDGED_STAGE2",
         "importer_count": 2,
-        "bytes": 18168,
+        "bytes": 18266,
         "bk_min": null,
         "bk_max": null,
         "bk_count": 0,
@@ -2499,9 +2518,9 @@
         "path": "intelligence/coaching/causal_positional_vulnerability_engine.py",
         "module": "intelligence.coaching.causal_positional_vulnerability_engine",
         "stem": "causal_positional_vulnerability_engine",
-        "tier": "LEGACY_PRE_W12",
+        "tier": "BRIDGED_STAGE2",
         "importer_count": 4,
-        "bytes": 22774,
+        "bytes": 22886,
         "bk_min": null,
         "bk_max": null,
         "bk_count": 0,
@@ -2516,9 +2535,9 @@
         "path": "intelligence/coaching/causal_redzone_and_fourth_down_engine.py",
         "module": "intelligence.coaching.causal_redzone_and_fourth_down_engine",
         "stem": "causal_redzone_and_fourth_down_engine",
-        "tier": "ACTIVE_STAGE0_5",
+        "tier": "BRIDGED_STAGE2",
         "importer_count": 2,
-        "bytes": 24265,
+        "bytes": 24367,
         "bk_min": null,
         "bk_max": null,
         "bk_count": 0,
@@ -2532,7 +2551,7 @@
         "path": "intelligence/coaching/causal_rest_travel_and_market_hfa_engine.py",
         "module": "intelligence.coaching.causal_rest_travel_and_market_hfa_engine",
         "stem": "causal_rest_travel_and_market_hfa_engine",
-        "tier": "LEGACY_PRE_W12",
+        "tier": "STAGE5_MARKET_AUDIT_ONLY",
         "importer_count": 2,
         "bytes": 13533,
         "bk_min": null,
@@ -2548,9 +2567,9 @@
         "path": "intelligence/coaching/causal_sequencing_trench_punting_engine.py",
         "module": "intelligence.coaching.causal_sequencing_trench_punting_engine",
         "stem": "causal_sequencing_trench_punting_engine",
-        "tier": "LEGACY_PRE_W12",
+        "tier": "BRIDGED_STAGE2",
         "importer_count": 2,
-        "bytes": 25170,
+        "bytes": 25264,
         "bk_min": null,
         "bk_max": null,
         "bk_count": 0,
@@ -2565,9 +2584,9 @@
         "path": "intelligence/coaching/causal_third_down_cpoe_st_engine.py",
         "module": "intelligence.coaching.causal_third_down_cpoe_st_engine",
         "stem": "causal_third_down_cpoe_st_engine",
-        "tier": "LEGACY_PRE_W12",
+        "tier": "BRIDGED_STAGE2",
         "importer_count": 2,
-        "bytes": 17256,
+        "bytes": 17350,
         "bk_min": null,
         "bk_max": null,
         "bk_count": 0,
@@ -2581,9 +2600,9 @@
         "path": "intelligence/coaching/causal_turnover_and_early_down_regression_engine.py",
         "module": "intelligence.coaching.causal_turnover_and_early_down_regression_engine",
         "stem": "causal_turnover_and_early_down_regression_engine",
-        "tier": "LEGACY_PRE_W12",
+        "tier": "BRIDGED_STAGE2",
         "importer_count": 2,
-        "bytes": 16809,
+        "bytes": 16907,
         "bk_min": null,
         "bk_max": null,
         "bk_count": 0,
@@ -2776,8 +2795,8 @@
         "path": "intelligence/coaching/drive_dire_situations.py",
         "module": "intelligence.coaching.drive_dire_situations",
         "stem": "drive_dire_situations",
-        "tier": "ORPHAN_QUEUE",
-        "importer_count": 0,
+        "tier": "BRIDGED_STAGE2",
+        "importer_count": 1,
         "bytes": 4701,
         "bk_min": null,
         "bk_max": null,
@@ -2857,9 +2876,9 @@
         "path": "intelligence/coaching/ftn_role_zone_pressure_hazard_engine.py",
         "module": "intelligence.coaching.ftn_role_zone_pressure_hazard_engine",
         "stem": "ftn_role_zone_pressure_hazard_engine",
-        "tier": "ACTIVE_STAGE0_5",
+        "tier": "BRIDGED_STAGE2",
         "importer_count": 2,
-        "bytes": 26649,
+        "bytes": 26695,
         "bk_min": null,
         "bk_max": null,
         "bk_count": 0,
@@ -2994,9 +3013,9 @@
         "path": "intelligence/coaching/kicker_air_density_weather_hazard_engine.py",
         "module": "intelligence.coaching.kicker_air_density_weather_hazard_engine",
         "stem": "kicker_air_density_weather_hazard_engine",
-        "tier": "ACTIVE_STAGE0_5",
+        "tier": "BRIDGED_STAGE2",
         "importer_count": 2,
-        "bytes": 15448,
+        "bytes": 15514,
         "bk_min": null,
         "bk_max": null,
         "bk_count": 0,
@@ -3094,9 +3113,9 @@
         "path": "intelligence/coaching/ngs_causal_separation_cpoe_ryoe_engine.py",
         "module": "intelligence.coaching.ngs_causal_separation_cpoe_ryoe_engine",
         "stem": "ngs_causal_separation_cpoe_ryoe_engine",
-        "tier": "ACTIVE_STAGE0_5",
+        "tier": "BRIDGED_STAGE2",
         "importer_count": 2,
-        "bytes": 18396,
+        "bytes": 18498,
         "bk_min": null,
         "bk_max": null,
         "bk_count": 0,
@@ -3148,9 +3167,9 @@
         "path": "intelligence/coaching/penalty_discipline_and_defender_coverage_16d.py",
         "module": "intelligence.coaching.penalty_discipline_and_defender_coverage_16d",
         "stem": "penalty_discipline_and_defender_coverage_16d",
-        "tier": "LEGACY_PRE_W12",
+        "tier": "BRIDGED_STAGE2",
         "importer_count": 2,
-        "bytes": 20706,
+        "bytes": 21963,
         "bk_min": null,
         "bk_max": null,
         "bk_count": 0,
@@ -3166,8 +3185,8 @@
         "path": "intelligence/coaching/pfr_learned_trench_scheme_contact_engine.py",
         "module": "intelligence.coaching.pfr_learned_trench_scheme_contact_engine",
         "stem": "pfr_learned_trench_scheme_contact_engine",
-        "tier": "LEGACY_PRE_W12",
-        "importer_count": 14,
+        "tier": "BRIDGED_STAGE2",
+        "importer_count": 15,
         "bytes": 7261,
         "bk_min": null,
         "bk_max": null,
@@ -3182,8 +3201,8 @@
         "path": "intelligence/coaching/pgwe_luck_audit.py",
         "module": "intelligence.coaching.pgwe_luck_audit",
         "stem": "pgwe_luck_audit",
-        "tier": "ORPHAN_QUEUE",
-        "importer_count": 0,
+        "tier": "BRIDGED_STAGE2",
+        "importer_count": 1,
         "bytes": 4698,
         "bk_min": null,
         "bk_max": null,
@@ -3395,9 +3414,9 @@
         "path": "intelligence/coaching/schedule_cleaned_epa.py",
         "module": "intelligence.coaching.schedule_cleaned_epa",
         "stem": "schedule_cleaned_epa",
-        "tier": "ORPHAN_QUEUE",
-        "importer_count": 0,
-        "bytes": 6419,
+        "tier": "BRIDGED_STAGE2",
+        "importer_count": 1,
+        "bytes": 6527,
         "bk_min": null,
         "bk_max": null,
         "bk_count": 0,
@@ -7454,5 +7473,146 @@
     "total_repos_requested": 185,
     "total_legitimate_inspected": 73,
     "total_quarantined_offensive": 112
+  },
+  "master_dag_manifest_crosslink": {
+    "path": "data/engine/pregame_presim_master_dag_manifest_2026_11_26.json",
+    "present": true
+  },
+  "walkforward_oos_calibration_v65": {
+    "available": true,
+    "n_oos_games": 115,
+    "eval_weeks": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_winner_model": "unconstrained_l2_logit",
+    "candidate_oos_metrics": {
+      "coin_flip_0.50": {
+        "n_games": 115,
+        "brier_score": 0.247826,
+        "brier_skill_score_vs_hfa": 0.02641,
+        "log_loss": 0.693147,
+        "accuracy": 0.47826,
+        "wins_k": 55,
+        "clopper_pearson_95_lcb": 0.398416,
+        "murphy": {
+          "reliability": 0.033706,
+          "resolution": 0.033404,
+          "uncertainty": 0.249698,
+          "within_bin_residual": -0.002174,
+          "adaptive_ece": 0.156522
+        }
+      },
+      "causal_hfa_base_rate": {
+        "n_games": 115,
+        "brier_score": 0.254549,
+        "brier_skill_score_vs_hfa": 0.0,
+        "log_loss": 0.706633,
+        "accuracy": 0.41739,
+        "wins_k": 48,
+        "clopper_pearson_95_lcb": 0.339712,
+        "murphy": {
+          "reliability": 0.060137,
+          "resolution": 0.052586,
+          "uncertainty": 0.249698,
+          "within_bin_residual": -0.0027,
+          "adaptive_ece": 0.211058
+        }
+      },
+      "unconstrained_l2_logit": {
+        "n_games": 115,
+        "brier_score": 0.225004,
+        "brier_skill_score_vs_hfa": 0.116067,
+        "log_loss": 0.645922,
+        "accuracy": 0.61739,
+        "wins_k": 71,
+        "clopper_pearson_95_lcb": 0.536838,
+        "murphy": {
+          "reliability": 0.012675,
+          "resolution": 0.034698,
+          "uncertainty": 0.249698,
+          "within_bin_residual": -0.002671,
+          "adaptive_ece": 0.105944
+        }
+      },
+      "sign_consistent_nonneg_l2_logit": {
+        "n_games": 115,
+        "brier_score": 0.225415,
+        "brier_skill_score_vs_hfa": 0.114453,
+        "log_loss": 0.646711,
+        "accuracy": 0.62609,
+        "wins_k": 72,
+        "clopper_pearson_95_lcb": 0.545691,
+        "murphy": {
+          "reliability": 0.022097,
+          "resolution": 0.044387,
+          "uncertainty": 0.249698,
+          "within_bin_residual": -0.001993,
+          "adaptive_ece": 0.130867
+        }
+      },
+      "rating_kernels_only_l2_logit": {
+        "n_games": 115,
+        "brier_score": 0.228594,
+        "brier_skill_score_vs_hfa": 0.101965,
+        "log_loss": 0.654183,
+        "accuracy": 0.62609,
+        "wins_k": 72,
+        "clopper_pearson_95_lcb": 0.545691,
+        "murphy": {
+          "reliability": 0.015162,
+          "resolution": 0.034698,
+          "uncertainty": 0.249698,
+          "within_bin_residual": -0.001569,
+          "adaptive_ece": 0.102734
+        }
+      },
+      "bk570_shrunk_nonneg_cal_logit": {
+        "n_games": 115,
+        "brier_score": 0.23133,
+        "brier_skill_score_vs_hfa": 0.091216,
+        "log_loss": 0.659045,
+        "accuracy": 0.57391,
+        "wins_k": 66,
+        "clopper_pearson_95_lcb": 0.492941,
+        "murphy": {
+          "reliability": 0.010397,
+          "resolution": 0.026871,
+          "uncertainty": 0.249698,
+          "within_bin_residual": -0.001894,
+          "adaptive_ece": 0.082477
+        }
+      }
+    },
+    "promoted_features": [
+      "s15p_pos_vuln",
+      "s15t_rz_4th",
+      "s15u_pace_vol",
+      "s15v_early_down",
+      "s15x_air_rush",
+      "s15y_box_chart",
+      "s15z_ol_half",
+      "s16a_3d_cpoe_st",
+      "s16b_seq_trench_punt",
+      "s16d_pen_cov_yac",
+      "pbp_sched_cleaned_epa",
+      "pbp_dire_drive_epa",
+      "k_bk573_dc_td_edge",
+      "k_bk574_davidson_bt",
+      "k_bk565_firth_bt",
+      "k_bk566_glicko2"
+    ],
+    "pruned_zero_weight_features": [
+      "s15q_scheme_hazard",
+      "s15r_kicker_weather",
+      "s15s_ngs_skill",
+      "pbp_pgwe_luck_rebound"
+    ]
   }
 }

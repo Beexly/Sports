@@ -33,15 +33,19 @@ from evaluation.frozen.score_walkforward_calibration_v1 import (
     expected_calibration_error,
     paired_brier_empirical_bernstein_lcb,
 )
+from intelligence.coaching._shared_nflverse_cache import (
+    read_parquet_cached,
+    resolve_live_2026_parquet,
+)
 from intelligence.coaching.pfr_learned_trench_scheme_contact_engine import (
     TEAM_ALIASES,
     normalize_nfl_team,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PBP_2026_PATH = REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w10.parquet"
-FTN_2026_PATH = REPO_ROOT / "data" / "nflverse" / "ftn_charting_2026_w1_w10.parquet"
-SNAP_2026_PATH = REPO_ROOT / "data" / "nflverse" / "snap_counts_2026_w1_w10.parquet"
+PBP_2026_PATH = resolve_live_2026_parquet("pbp")
+FTN_2026_PATH = resolve_live_2026_parquet("ftn")
+SNAP_2026_PATH = resolve_live_2026_parquet("snap_counts")
 
 LAMBDA_PRESS_TEAM = 75.0
 LAMBDA_PRESS_COV = 25.0
@@ -64,7 +68,7 @@ def _sigmoid(z: np.ndarray) -> np.ndarray:
 def _load_merged_pbp_ftn() -> Tuple[pd.DataFrame, pd.DataFrame]:
     if "merged" not in _FRAME_CACHE:
         if PBP_2026_PATH.is_file() and FTN_2026_PATH.is_file():
-            pbp = pd.read_parquet(
+            pbp = read_parquet_cached(
                 PBP_2026_PATH,
                 columns=[
                     "game_id",
@@ -79,7 +83,7 @@ def _load_merged_pbp_ftn() -> Tuple[pd.DataFrame, pd.DataFrame]:
                     "epa",
                 ],
             )
-            ftn = pd.read_parquet(
+            ftn = read_parquet_cached(
                 FTN_2026_PATH,
                 columns=[
                     "nflverse_game_id",
@@ -118,10 +122,10 @@ def _load_merged_pbp_ftn() -> Tuple[pd.DataFrame, pd.DataFrame]:
 
     if "snap" not in _FRAME_CACHE:
         if SNAP_2026_PATH.is_file():
-            snap = pd.read_parquet(
+            snap = read_parquet_cached(
                 SNAP_2026_PATH,
                 columns=["week", "player", "position", "team", "offense_pct", "defense_pct"],
-            )
+            ).copy()
             snap["team_norm"] = snap["team"].map(lambda x: normalize_nfl_team(str(x or "")))
             snap = snap[snap["team_norm"] != ""].copy()
             _FRAME_CACHE["snap"] = snap

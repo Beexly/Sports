@@ -5,7 +5,9 @@ Pre-Game/Pre-Sim Master DAG Manifest, and the Autonomous Omni Research Harvester
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -231,10 +233,14 @@ console.log(JSON.stringify({
   ),
 }));
 """
-    import shutil
-
     npx_bin = shutil.which("npx") or shutil.which("npx.cmd") or "npx"
-    proc = subprocess.run([npx_bin, "tsx", "-e", ts_code], cwd=str(REPO_ROOT), capture_output=True, text=True, check=True)
+    with tempfile.NamedTemporaryFile("w", suffix=".ts", dir=str(REPO_ROOT), delete=False, encoding="utf-8") as tf:
+        tf.write(ts_code)
+        tmp_ts = Path(tf.name)
+    try:
+        proc = subprocess.run([npx_bin, "tsx", str(tmp_ts)], cwd=str(REPO_ROOT), capture_output=True, text=True, check=True)
+    finally:
+        tmp_ts.unlink(missing_ok=True)
     ts = json.loads(proc.stdout.strip().splitlines()[-1])
 
     assert abs(ts["r563"]["wilsonLow95"] - py_show["bk563_openjev2"]["wilson_low_95"]) < 1e-9

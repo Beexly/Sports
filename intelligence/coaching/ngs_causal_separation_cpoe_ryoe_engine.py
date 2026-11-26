@@ -28,13 +28,17 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 
+from intelligence.coaching._shared_nflverse_cache import (
+    read_parquet_cached,
+    resolve_live_2026_parquet,
+)
 from intelligence.coaching.pfr_learned_trench_scheme_contact_engine import normalize_nfl_team
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 NGS_PASS_PATH = REPO_ROOT / "data" / "nflverse" / "ngs_passing_2025_2026_w1_w10.parquet"
 NGS_REC_PATH = REPO_ROOT / "data" / "nflverse" / "ngs_receiving_2025_2026_w1_w10.parquet"
 NGS_RUSH_PATH = REPO_ROOT / "data" / "nflverse" / "ngs_rushing_2025_2026_w1_w10.parquet"
-STATS_PW_2026_PATH = REPO_ROOT / "data" / "nflverse" / "stats_player_week_2026_w1_w10.parquet"
+STATS_PW_2026_PATH = resolve_live_2026_parquet("stats_player_week")
 STATS_PW_2025_PATH = REPO_ROOT / "data" / "nflverse" / "stats_player_week_2025.parquet"
 
 _DF_CACHE: Dict[str, pd.DataFrame] = {}
@@ -54,7 +58,7 @@ def _load_ngs_frames() -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     for key, path, cols in specs:
         if key not in _DF_CACHE:
             if path.is_file():
-                df = pd.read_parquet(path, columns=cols)
+                df = read_parquet_cached(path, columns=cols)
                 df = df[df["week"].astype(int) >= 1].copy()
                 df["team_norm"] = df["team_abbr"].map(lambda x: normalize_nfl_team(str(x or "")))
                 df = df[df["team_norm"] != ""].copy()
@@ -80,9 +84,9 @@ def _load_stats_pw() -> Tuple[pd.DataFrame, pd.DataFrame]:
         "receiving_epa",
     ]
     if "pw25" not in _DF_CACHE:
-        _DF_CACHE["pw25"] = pd.read_parquet(STATS_PW_2025_PATH, columns=cols) if STATS_PW_2025_PATH.is_file() else pd.DataFrame(columns=cols)
+        _DF_CACHE["pw25"] = read_parquet_cached(STATS_PW_2025_PATH, columns=cols) if STATS_PW_2025_PATH.is_file() else pd.DataFrame(columns=cols)
     if "pw26" not in _DF_CACHE:
-        _DF_CACHE["pw26"] = pd.read_parquet(STATS_PW_2026_PATH, columns=cols) if STATS_PW_2026_PATH.is_file() else pd.DataFrame(columns=cols)
+        _DF_CACHE["pw26"] = read_parquet_cached(STATS_PW_2026_PATH, columns=cols) if STATS_PW_2026_PATH.is_file() else pd.DataFrame(columns=cols)
     return _DF_CACHE["pw25"], _DF_CACHE["pw26"]
 
 

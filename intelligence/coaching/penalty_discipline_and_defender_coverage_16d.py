@@ -27,8 +27,13 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence
 import numpy as np
 import pandas as pd
 
+from intelligence.coaching._shared_nflverse_cache import (
+    read_parquet_cached,
+    resolve_live_2026_parquet,
+)
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PBP_2026_PATH = REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w10.parquet"
+PBP_2026_PATH = resolve_live_2026_parquet("pbp")
 PBP_2025_PATH = REPO_ROOT / "intelligence" / "coaching" / "data" / "play_by_play_2025.parquet"
 PBP_2024_PATH = REPO_ROOT / "intelligence" / "coaching" / "data" / "play_by_play_2024.parquet"
 PFR_SOURCES_DIR = REPO_ROOT / "data" / "engine" / "sources"
@@ -133,7 +138,7 @@ def _corr(y: Sequence[float], p: Sequence[float]) -> float:
 def _team_weeks_from_pbp(path: Path, season: int) -> pd.DataFrame:
     if not path.is_file():
         return pd.DataFrame()
-    df = pd.read_parquet(path, columns=PBP_COLS)
+    df = read_parquet_cached(path, columns=PBP_COLS)
     p = df[(df["season_type"] == "REG") & df["epa"].notna()].copy()
     if p.empty:
         return pd.DataFrame()
@@ -150,38 +155,83 @@ def _team_weeks_from_pbp(path: Path, season: int) -> pd.DataFrame:
     ).astype(float)
     p["has_pbu"] = p["pass_defense_1_player_name"].notna().astype(float)
 
-    off_g = p[p["posteam"].isin(CANON_32_TEAMS)].groupby(["week", "posteam"])
-    def_g = {k: g for k, g in p[p["defteam"].isin(CANON_32_TEAMS)].groupby(["week", "defteam"])}
+    off_df = p[p["posteam"].isin(CANON_32_TEAMS)]
+    def_df = p[p["defteam"].isin(CANON_32_TEAMS)]
+    if off_df.empty or def_df.empty:
+        return pd.DataFrame()
 
-    rows: List[Dict[str, Any]] = []
-    for (wk, tm), og in off_g:
-        dg = def_g.get((wk, tm))
-        if dg is None:
-            continue
-        ocmp = og[(og["complete_pass"] == 1) & og["yards_after_catch"].notna()]
-        dcmp = dg[(dg["complete_pass"] == 1) & dg["yards_after_catch"].notna()]
-        dpass = dg[dg["pass_attempt"] == 1]
-        rows.append(
-            {
-                "season": season,
-                "week": int(wk),
-                "team": tm,
-                "off_penalty_discipline_epa": float(-og["off_pen_epa"].mean()),
-                "def_dpi_roughing_rate": float(dg["is_dpi_rough"].sum() / max(1, len(dpass))),
-                "def_yac_per_cmp_suppression": float(-dcmp["yards_after_catch"].mean()) if len(dcmp) else np.nan,
-                "def_pass_breakup_rate": float(dpass["has_pbu"].mean()) if len(dpass) else np.nan,
-                "off_yac_share_resilience": float(ocmp["yards_after_catch"].mean()) if len(ocmp) else np.nan,
-            }
-        )
-    return pd.DataFrame(rows)
+    off_base = (
+        off_df.groupby(["week", "posteam"], sort=True)["off_pen_epa"]
+        .mean()
+        .mul(-1.0)
+        .rename("off_penalty_discipline_epa")
+        .reset_index()
+        .rename(columns={"posteam": "team"})
+    )
+    def_base = (
+        def_df.groupby(["week", "defteam"], sort=True)["is_dpi_rough"]
+        .sum()
+        .rename("_dpi_sum")
+        .reset_index()
+        .rename(columns={"defteam": "team"})
+    )
+    tw = off_base.merge(def_base, on=["week", "team"], how="inner")
+    if tw.empty:
+        return pd.DataFrame()
+
+    ocmp = off_df[(off_df["complete_pass"] == 1) & off_df["yards_after_catch"].notna()]
+    off_yac = (
+        ocmp.groupby(["week", "posteam"], sort=True)["yards_after_catch"]
+        .mean()
+        .rename("off_yac_share_resilience")
+        .reset_index()
+        .rename(columns={"posteam": "team"})
+    )
+    dcmp = def_df[(def_df["complete_pass"] == 1) & def_df["yards_after_catch"].notna()]
+    def_yac = (
+        dcmp.groupby(["week", "defteam"], sort=True)["yards_after_catch"]
+        .mean()
+        .mul(-1.0)
+        .rename("def_yac_per_cmp_suppression")
+        .reset_index()
+        .rename(columns={"defteam": "team"})
+    )
+    dpass = def_df[def_df["pass_attempt"] == 1]
+    dpass_agg = (
+        dpass.groupby(["week", "defteam"], sort=True)["has_pbu"]
+        .agg(_dpass_n="count", def_pass_breakup_rate="mean")
+        .reset_index()
+        .rename(columns={"defteam": "team"})
+    )
+
+    tw = tw.merge(off_yac, on=["week", "team"], how="left")
+    tw = tw.merge(def_yac, on=["week", "team"], how="left")
+    tw = tw.merge(dpass_agg, on=["week", "team"], how="left")
+    tw["def_dpi_roughing_rate"] = (
+        tw["_dpi_sum"].astype(float) / tw["_dpass_n"].fillna(0).clip(lower=1).astype(float)
+    )
+    tw["season"] = season
+    tw["week"] = tw["week"].astype(int)
+    return tw[
+        [
+            "season",
+            "week",
+            "team",
+            "off_penalty_discipline_epa",
+            "def_dpi_roughing_rate",
+            "def_yac_per_cmp_suppression",
+            "def_pass_breakup_rate",
+            "off_yac_share_resilience",
+        ]
+    ]
 
 
 def _load_frames() -> Dict[str, pd.DataFrame]:
     if "frames" not in _CACHE:
-        tw24 = _team_weeks_from_pbp(PBP_2024_PATH, 2024)
+        # 2024 frame is not consumed by Stream 16D; skip redundant PBP_2024_PATH read.
         tw25 = _team_weeks_from_pbp(PBP_2025_PATH, 2025)
         tw26 = _team_weeks_from_pbp(PBP_2026_PATH, 2026)
-        _CACHE["frames"] = {"tw24": tw24, "tw25": tw25, "tw26": tw26}
+        _CACHE["frames"] = {"tw24": pd.DataFrame(), "tw25": tw25, "tw26": tw26}
     return _CACHE["frames"]
 
 

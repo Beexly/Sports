@@ -39,10 +39,14 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence
 import numpy as np
 import pandas as pd
 
+from intelligence.coaching._shared_nflverse_cache import (
+    read_parquet_cached,
+    resolve_live_2026_parquet,
+)
 from intelligence.coaching.pfr_learned_trench_scheme_contact_engine import normalize_nfl_team
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PBP_2026_PATH = REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w10.parquet"
+PBP_2026_PATH = resolve_live_2026_parquet("pbp")
 STW_2025_PATH = REPO_ROOT / "data" / "nflverse" / "stats_team_week_2025.parquet"
 
 _CACHE: Dict[str, Any] = {}
@@ -91,7 +95,7 @@ def _load_frames() -> Dict[str, Any]:
             "sack",
             "qb_scramble",
         ]
-        pbp = pd.read_parquet(PBP_2026_PATH, columns=cols).copy()
+        pbp = read_parquet_cached(PBP_2026_PATH, columns=cols).copy()
         pbp["posteam"] = pbp["posteam"].map(lambda x: normalize_nfl_team(str(x or "")))
         pbp["defteam"] = pbp["defteam"].map(lambda x: normalize_nfl_team(str(x or "")))
         pbp["week"] = pbp["week"].fillna(0).astype(int)
@@ -124,7 +128,7 @@ def _load_frames() -> Dict[str, Any]:
     o25_r: Dict[str, float] = {}
     d25_r: Dict[str, float] = {}
     if STW_2025_PATH.is_file():
-        stw25 = pd.read_parquet(
+        stw25 = read_parquet_cached(
             STW_2025_PATH,
             columns=["team", "opponent_team", "passing_epa", "rushing_epa", "attempts", "carries"],
         ).copy()

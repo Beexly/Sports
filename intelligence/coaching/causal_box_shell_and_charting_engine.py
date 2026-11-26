@@ -47,11 +47,15 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 
+from intelligence.coaching._shared_nflverse_cache import (
+    read_parquet_cached,
+    resolve_live_2026_parquet,
+)
 from intelligence.coaching.pfr_learned_trench_scheme_contact_engine import normalize_nfl_team
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PBP_2026_PATH = REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w10.parquet"
-FTN_2026_PATH = REPO_ROOT / "data" / "nflverse" / "ftn_charting_2026_w1_w10.parquet"
+PBP_2026_PATH = resolve_live_2026_parquet("pbp")
+FTN_2026_PATH = resolve_live_2026_parquet("ftn")
 PBP_2025_PATH = REPO_ROOT / "intelligence" / "coaching" / "data" / "play_by_play_2025.parquet"
 FTN_2025_PATH = REPO_ROOT / "data" / "nflverse" / "ftn_charting_2025.parquet"
 
@@ -109,8 +113,8 @@ def _merge_pbp_ftn(pbp_path: Path, ftn_path: Path) -> Tuple[pd.DataFrame, int]:
         "is_catchable_ball",
         "is_interception_worthy",
     ]
-    pbp = pd.read_parquet(pbp_path, columns=pbp_cols)
-    ftn = pd.read_parquet(ftn_path, columns=ftn_cols)
+    pbp = read_parquet_cached(pbp_path, columns=pbp_cols)
+    ftn = read_parquet_cached(ftn_path, columns=ftn_cols)
 
     pbp = pbp[pbp["season_type"] == "REG"].copy()
     pbp["play_id_int"] = pbp["play_id"].astype("int64")

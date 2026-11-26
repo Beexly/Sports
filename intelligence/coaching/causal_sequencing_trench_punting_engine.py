@@ -30,10 +30,14 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 
+from intelligence.coaching._shared_nflverse_cache import (
+    read_parquet_cached,
+    resolve_live_2026_parquet,
+)
 from intelligence.coaching.pfr_learned_trench_scheme_contact_engine import normalize_nfl_team
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PBP_2026_PATH = REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w10.parquet"
+PBP_2026_PATH = resolve_live_2026_parquet("pbp")
 PBP_2025_PATH = REPO_ROOT / "intelligence" / "coaching" / "data" / "play_by_play_2025.parquet"
 PBP_2024_PATH = REPO_ROOT / "intelligence" / "coaching" / "data" / "play_by_play_2024.parquet"
 PFR_PUNTING_AUDIT_PATH = REPO_ROOT / "data" / "engine" / "sources" / "pfr_2026_punting.csv"
@@ -93,7 +97,7 @@ def _read_pbp_slice(pbp_path: Path) -> pd.DataFrame:
         "punt_blocked",
         "touchback",
     ]
-    pbp = pd.read_parquet(pbp_path, columns=cols)
+    pbp = read_parquet_cached(pbp_path, columns=cols)
     p = pbp[(pbp["season_type"] == "REG") & pbp["epa"].notna()].copy()
     if p.empty:
         return pd.DataFrame()

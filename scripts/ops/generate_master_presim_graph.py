@@ -45,15 +45,34 @@ ACTIVE_STAGE0_5_KERNEL_STEMS: frozenset[str] = frozenset(
 
 BRIDGED_STAGE2_5_STEMS: frozenset[str] = frozenset(
     {
+        "_shared_nflverse_cache",
         "real_pbp_maxent_irl_sys13_17_and_real_combining_v56",
         "revenge_narrative_coordinator_animus_v43",
         "linefree_k01_k07_fwl_mp_lowdin_pid_v47",
         "venn_abers_goto_and_eyifootball_v12",
-        "kicker_air_density_weather_hazard_engine",
+        "pfr_learned_trench_scheme_contact_engine",
+        "causal_positional_vulnerability_engine",
         "ftn_role_zone_pressure_hazard_engine",
+        "kicker_air_density_weather_hazard_engine",
         "ngs_causal_separation_cpoe_ryoe_engine",
         "causal_redzone_and_fourth_down_engine",
+        "causal_pace_and_penalty_discipline_engine",
+        "causal_turnover_and_early_down_regression_engine",
+        "causal_air_yac_and_rush_success_engine",
+        "causal_box_shell_and_charting_engine",
         "causal_ol_continuity_and_half_splits_engine",
+        "causal_third_down_cpoe_st_engine",
+        "causal_sequencing_trench_punting_engine",
+        "penalty_discipline_and_defender_coverage_16d",
+        "schedule_cleaned_epa",
+        "pgwe_luck_audit",
+        "drive_dire_situations",
+    }
+)
+
+STAGE5_MARKET_AUDIT_STEMS: frozenset[str] = frozenset(
+    {
+        "causal_rest_travel_and_market_hfa_engine",
     }
 )
 
@@ -119,7 +138,9 @@ def _inventory_python_dir(sub_pkg: str, importers: dict[str, set[str]]) -> list[
         imp_by = sorted(importers.get(mod_dot, set()) | importers.get(fp.stem, set()))
         is_layer = "intelligence/reasoning/layers/L" in rel and fp.stem in reg_src and "layer_registry" in wf_src
 
-        if fp.stem in v61_src or mod_dot in v61_src or fp.name == "sovereign_v61_true_coach_first_zero_book_sim_engine.py":
+        if fp.stem in STAGE5_MARKET_AUDIT_STEMS:
+            tier = "STAGE5_MARKET_AUDIT_ONLY"
+        elif fp.stem in v61_src or mod_dot in v61_src or fp.name == "sovereign_v61_true_coach_first_zero_book_sim_engine.py":
             tier = "ACTIVE_V61"
         elif mod_dot in wf_src or fp.stem in ACTIVE_STAGE0_5_KERNEL_STEMS:
             tier = "ACTIVE_STAGE0_5"
@@ -356,6 +377,17 @@ def generate_master_presim_graph() -> dict[str, Any]:
     eq_counts = _collect_equation_and_bk_counts()
     datasets = _inventory_all_datasets()
     frontier_audit = _load_deep_repo_inspection_summary()
+    v65_cal_path = REPO_ROOT / "data" / "calibration" / "sovereign_v65_walkforward_oos_calibration_2026.json"
+    v65_cal = (
+        json.loads(v65_cal_path.read_text(encoding="ascii"))
+        if v65_cal_path.is_file()
+        else {"available": False}
+    )
+    master_dag_path = REPO_ROOT / "data" / "engine" / "pregame_presim_master_dag_manifest_2026_11_26.json"
+    master_dag_ref = {
+        "path": "data/engine/pregame_presim_master_dag_manifest_2026_11_26.json",
+        "present": master_dag_path.is_file(),
+    }
 
     py_tier_summary: dict[str, dict[str, int]] = {}
     for pkg, rows in py_inventory.items():
@@ -391,6 +423,16 @@ def generate_master_presim_graph() -> dict[str, Any]:
             "total_repos_requested": frontier_audit.get("total_repos_requested", 0),
             "total_legitimate_inspected": frontier_audit.get("total_legitimate_inspected", 0),
             "total_quarantined_offensive": frontier_audit.get("total_quarantined_offensive", 0),
+        },
+        "master_dag_manifest_crosslink": master_dag_ref,
+        "walkforward_oos_calibration_v65": {
+            "available": bool(v65_cal.get("strict_zero_bookmaker_verified", False)),
+            "n_oos_games": v65_cal.get("n_oos_games", 0),
+            "eval_weeks": v65_cal.get("eval_weeks", []),
+            "selected_winner_model": v65_cal.get("selected_winner_model"),
+            "candidate_oos_metrics": v65_cal.get("candidate_oos_metrics", {}),
+            "promoted_features": ((v65_cal.get("final_model_params_w2_to_w11") or {}).get("promoted_features") or []),
+            "pruned_zero_weight_features": ((v65_cal.get("final_model_params_w2_to_w11") or {}).get("pruned_zero_weight_features") or []),
         },
     }
 
@@ -609,14 +651,15 @@ def generate_master_presim_graph() -> dict[str, Any]:
             "",
             "### 8.1 Python Package Summary (`intelligence/*`)",
             "",
-            "| Package | Total | ACTIVE_V61 | ACTIVE_STAGE0_5 | BRIDGED_STAGE2 | ACTIVE_REASONING_LAYER | LEGACY_PRE_W12 | RECEIPT_OR_OFFLINE_ONLY | ORPHAN_QUEUE |",
-            "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            "| Package | Total | ACTIVE_V61 | ACTIVE_STAGE0_5 | BRIDGED_STAGE2 | ACTIVE_REASONING_LAYER | STAGE5_MARKET_AUDIT_ONLY | LEGACY_PRE_W12 | RECEIPT_OR_OFFLINE_ONLY | ORPHAN_QUEUE |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
     )
     for pkg, c in py_tier_summary.items():
         md_lines.append(
             f"| `{pkg}` | {c['total']} | {c.get('ACTIVE_V61', 0)} | {c.get('ACTIVE_STAGE0_5', 0)} | "
-            f"{c.get('BRIDGED_STAGE2', 0)} | {c.get('ACTIVE_REASONING_LAYER', 0)} | {c.get('LEGACY_PRE_W12', 0)} | "
+            f"{c.get('BRIDGED_STAGE2', 0)} | {c.get('ACTIVE_REASONING_LAYER', 0)} | "
+            f"{c.get('STAGE5_MARKET_AUDIT_ONLY', 0)} | {c.get('LEGACY_PRE_W12', 0)} | "
             f"{c.get('RECEIPT_OR_OFFLINE_ONLY', 0)} | {c.get('ORPHAN_QUEUE', 0)} |"
         )
 
@@ -678,8 +721,26 @@ def generate_master_presim_graph() -> dict[str, Any]:
             "## 10. Open Storefront Contradiction Flag (Unmutated Live File Notice)",
             "",
             "- `data/published/active_sniper_card.json` currently marks `2026_12_GB_LA` `SPREAD` (`ACTIVE` / `isPublished: true` / `gatePassed: true`) without an embedded `execution_receipt`, whereas `apps/web/lib/slate/week12-sovereign-sealed-slate.json` marks `2026_12_GB_LAR_SPREAD` (`LAR -2.5`) as a **`DOCUMENTED PASS`** (`model_p: 0.4875`, `edge: -0.0125`). Flagged explicitly for owner decision.",
+            "",
+            "---",
+            "",
+            "## 11. Sovereign V65 Chronological Walk-Forward OOS Calibration & Causal Audit",
+            "",
+            f"- **Canonical Manifest Cross-Link:** `data/engine/pregame_presim_master_dag_manifest_2026_11_26.json` (present=`{master_dag_ref['present']}`)",
+            f"- **OOS Audit Artifact:** `data/calibration/sovereign_v65_walkforward_oos_calibration_2026.json` (`n_oos_games={v65_cal.get('n_oos_games', 0)}`, `eval_weeks={v65_cal.get('eval_weeks', [])}`, `winner={v65_cal.get('selected_winner_model', 'none')}`)",
         ]
     )
+    cand_map = v65_cal.get("candidate_oos_metrics") or {}
+    if cand_map:
+        md_lines.extend(["", "| Model / Baseline | N | Brier | BSS vs HFA | Log-Loss | Accuracy | Adaptive ECE |", "|---|---:|---:|---:|---:|---:|---:|"])
+        for cname, cmet in cand_map.items():
+            mu_c = cmet.get("murphy") or {}
+            bss_v = cmet.get("brier_skill_score_vs_hfa")
+            bss_s = f"{bss_v:+.4f}" if isinstance(bss_v, (int, float)) else "-"
+            md_lines.append(
+                f"| `{cname}` | {cmet.get('n_games', 0)} | {cmet.get('brier_score', 0.0):.6f} | {bss_s} | "
+                f"{cmet.get('log_loss', 0.0):.6f} | {cmet.get('accuracy', 0.0):.4f} | {mu_c.get('adaptive_ece', 0.0):.6f} |"
+            )
 
     DOC_OUT.parent.mkdir(parents=True, exist_ok=True)
     DOC_OUT.write_text("\n".join(md_lines) + "\n", encoding="utf-8")

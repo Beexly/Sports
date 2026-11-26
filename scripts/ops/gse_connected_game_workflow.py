@@ -165,35 +165,41 @@ def build_armed_context_and_reasoning_trace(
 _STAGE3_4_EMPIRICAL_VECTORS_CACHE: dict[tuple[str, str, str, str], np.ndarray] = {}
 _CACHED_SOVEREIGN_V61_SNAPSHOT: dict[str, Any] | None = None
 _CACHED_LEGACY_CAUSAL_IRL_PRIOR: dict[str, Any] | None = None
-_CACHED_2026_SETTLED_NONMARKET_GAMES: list[dict[str, Any]] | None = None
+_CACHED_V65_WALKFORWARD_WEIGHTS: tuple[str, int, int, dict[str, Any]] | None = None
 
 
 def _load_2026_settled_nonmarket_games_cached() -> list[dict[str, Any]]:
-    """Load strictly non-market 2026 game outcomes from parquet once per process."""
-    global _CACHED_2026_SETTLED_NONMARKET_GAMES
-    if _CACHED_2026_SETTLED_NONMARKET_GAMES is not None:
-        return _CACHED_2026_SETTLED_NONMARKET_GAMES
-    import pandas as pd
-    pq = REPO_ROOT / "data" / "nflverse" / "games_2026_w11_settled_nonmarket.parquet"
-    rows: list[dict[str, Any]] = []
-    if pq.is_file() and pq.stat().st_size > 0:
-        df = pd.read_parquet(pq, columns=["week", "away_team", "home_team", "away_score", "home_score"])
-        for _, r in df.iterrows():
-            aw_s = r.get("away_score")
-            hm_s = r.get("home_score")
-            wk_v = r.get("week")
-            if pd.notna(aw_s) and pd.notna(hm_s) and pd.notna(wk_v):
-                rows.append(
-                    {
-                        "week": int(wk_v),
-                        "away": "LAR" if str(r["away_team"]).strip().upper() == "LA" else str(r["away_team"]).strip().upper(),
-                        "home": "LAR" if str(r["home_team"]).strip().upper() == "LA" else str(r["home_team"]).strip().upper(),
-                        "away_score": float(aw_s),
-                        "home_score": float(hm_s),
-                    }
-                )
-    _CACHED_2026_SETTLED_NONMARKET_GAMES = rows
-    return rows
+    """Delegate strictly non-market 2026 game outcomes to the shared walk-forward loader."""
+    from scripts.ops.train_and_calibrate_sovereign_v65_walkforward import (
+        load_2026_settled_nonmarket_games,
+    )
+
+    return load_2026_settled_nonmarket_games()
+
+
+def _load_sovereign_v65_walkforward_weights() -> tuple[str, dict[str, Any]]:
+    """Load OOS-calibrated Stage-2 production weights keyed by (path, mtime_ns, size)."""
+    global _CACHED_V65_WALKFORWARD_WEIGHTS
+    cal_path = REPO_ROOT / "data" / "calibration" / "sovereign_v65_walkforward_oos_calibration_2026.json"
+    if cal_path.is_file():
+        st = cal_path.stat()
+        resolved = str(cal_path.resolve())
+        if (
+            _CACHED_V65_WALKFORWARD_WEIGHTS is not None
+            and _CACHED_V65_WALKFORWARD_WEIGHTS[0] == resolved
+            and _CACHED_V65_WALKFORWARD_WEIGHTS[1] == int(st.st_mtime_ns)
+            and _CACHED_V65_WALKFORWARD_WEIGHTS[2] == int(st.st_size)
+        ):
+            return "data/calibration/sovereign_v65_walkforward_oos_calibration_2026.json", _CACHED_V65_WALKFORWARD_WEIGHTS[3]
+        try:
+            payload = json.loads(cal_path.read_text(encoding="ascii"))
+            if isinstance(payload, dict) and payload.get("strict_zero_bookmaker_verified"):
+                _CACHED_V65_WALKFORWARD_WEIGHTS = (resolved, int(st.st_mtime_ns), int(st.st_size), payload)
+                return "data/calibration/sovereign_v65_walkforward_oos_calibration_2026.json", payload
+        except Exception:
+            pass
+
+    return "fallback_default", {}
 
 
 def _collect_coach_safe_legacy_causal_and_kernel_priors(
@@ -203,44 +209,86 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
     env_cfg: Mapping[str, Any],
     turb_block: Mapping[str, Any],
 ) -> dict[str, Any]:
-    """Bridge verified zero-bookmaker causal coaching (15q/15r/15s/15t/15z) & kernels into Stage 2."""
+    """Bridge all 14 zero-bookmaker causal streams (15o..16d, excl. 15w), 3 PBP modules & V63/V64/V65 kernels into Stage 2."""
     global _CACHED_LEGACY_CAUSAL_IRL_PRIOR
     from intelligence.kernels.sovereign_v61_true_coach_first_zero_book_sim_engine import (
         assert_zero_bookmaker_contamination_pre_stage5,
     )
     from intelligence.kernels.sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast import (
-        bk573_dixon_coles_low_score_rho_and_time_decay_mle,
-        bk574_davidson_covariate_bayesian_bradley_terry,
         bk575_ukf_imm_regime_state_filter,
         bk577_media_transcript_turbulence_and_janus_cross_exam,
     )
+    from scripts.ops.train_and_calibrate_sovereign_v65_walkforward import (
+        FEATURE_ORDER,
+        extract_causal_stage2_feature_vector,
+    )
 
-    as_of_w = max(1, min(17, int(week) - 1))
+    as_of_w = max(2, min(18, int(week)))
     ctx = {
         "temp_f": float(env_cfg.get("temp_f", 68.0) or 68.0),
         "wind_mph": float(env_cfg.get("wind_mph", 0.0) or 0.0),
         "is_indoor": bool(env_cfg.get("is_indoor", True)),
+        "is_dome": bool(env_cfg.get("is_indoor", True)),
     }
-    bridge_payload: dict[str, Any] = {"as_of_week": as_of_w, "modules_invoked": []}
+
+    ext = extract_causal_stage2_feature_vector(
+        away=away,
+        home=home,
+        week=int(week),
+        env_cfg=ctx,
+        include_week11_pfr=(int(week) >= 11),
+    )
+    feat_map = dict(ext.get("features") or {})
+    modules_invoked = list(ext.get("modules_invoked") or [])
+
+    weights_src, cal_art = _load_sovereign_v65_walkforward_weights()
+    final_p = cal_art.get("final_model_params_w2_to_w11") or {}
+    hyps = cal_art.get("calibration_hyperparams") or {}
+    f_means = final_p.get("feature_means") or {}
+    f_stds = final_p.get("feature_stds") or {}
+    epa_w = final_p.get("production_epa_weights") or {}
+    nn_w = final_p.get("nonneg_standardized_weights") or {}
+    b0_nn = float(final_p.get("nonneg_intercept", 0.0) or 0.0)
+    temp_T = max(0.5, float(hyps.get("median_temperature_T", 1.25) or 1.25))
+    c_shrink = float(hyps.get("median_bk570_shrinkage_c", 0.50) or 0.50)
+    base_rate = float(hyps.get("home_base_win_rate", 0.50) or 0.50)
 
     net_home_edge = 0.0
-    causal_specs = [
-        ("15q", "intelligence.coaching.ftn_role_zone_pressure_hazard_engine", "evaluate_causal_15q_matchup", "stream_15q_net_scheme_hazard_diff", 0.12),
-        ("15r", "intelligence.coaching.kicker_air_density_weather_hazard_engine", "evaluate_causal_15r_kicker_matchup", "stream_15r_net_kicker_diff", 0.15),
-        ("15s", "intelligence.coaching.ngs_causal_separation_cpoe_ryoe_engine", "evaluate_causal_15s_ngs_matchup", "stream_15s_net_ngs_skill_diff", 0.18),
-        ("15t", "intelligence.coaching.causal_redzone_and_fourth_down_engine", "evaluate_causal_15t_redzone_4th_matchup", "stream_15t_net_rz_4th_diff", 0.08),
-        ("15z", "intelligence.coaching.causal_ol_continuity_and_half_splits_engine", "evaluate_causal_15z_ol_half_matchup", "stream_15z_net_ol_half_diff", 0.10),
-    ]
-    for tag, mod_path, fn_name, edge_key, scale in causal_specs:
-        mod = __import__(mod_path, fromlist=[fn_name])
-        fn_obj = getattr(mod, fn_name, None)
-        if callable(fn_obj):
-            res = fn_obj(away, home, ctx, as_of_week=as_of_w)
-            if isinstance(res, Mapping):
-                delta = float(res.get(edge_key, 0.0) or 0.0) * scale
-                net_home_edge += float(np.clip(delta, -0.012, 0.012))
-                bridge_payload["modules_invoked"].append(tag)
-                bridge_payload[f"{tag}_net_diff"] = round(float(res.get(edge_key, 0.0) or 0.0), 5)
+    logit_score = b0_nn
+    for fname in FEATURE_ORDER:
+        x_val = float(feat_map.get(fname, 0.0) or 0.0)
+        mu_f = float(f_means.get(fname, 0.0) or 0.0)
+        sd_f = float(f_stds.get(fname, 1.0) or 1.0)
+        if sd_f < 1e-8:
+            sd_f = 1.0
+        # Zero-mean antisymmetric z-delta (preserve pure away<->home swap antisymmetry around 0)
+        z_delta = float(np.clip(x_val / sd_f, -3.0, 3.0))
+        if epa_w:
+            w_epa = float(epa_w.get(fname, 0.0) or 0.0)
+            net_home_edge += float(np.clip(z_delta * w_epa, -0.012, 0.012))
+        else:
+            net_home_edge += float(np.clip(z_delta * 0.0012, -0.012, 0.012))
+        z_centered = (x_val - mu_f) / sd_f
+        logit_score += float(nn_w.get(fname, 0.05) or 0.0) * z_centered
+
+    # Optional Week>=11 PFR micro-trench adjustment bounded separately
+    s15o_val = float(ext.get("s15o_pfr_trench", 0.0) or 0.0)
+    if s15o_val != 0.0:
+        net_home_edge += float(np.clip(s15o_val * 0.10, -0.008, 0.008))
+
+    p_raw_cal = 1.0 / (1.0 + math.exp(-max(-15.0, min(15.0, logit_score / temp_T))))
+    p_home_v65 = float(np.clip((1.0 - c_shrink) * base_rate + c_shrink * p_raw_cal, 0.05, 0.95))
+
+    bridge_payload: dict[str, Any] = {
+        "as_of_week": as_of_w,
+        "modules_invoked": modules_invoked,
+        "excluded_market_streams": list(ext.get("excluded_market_streams") or ["15w"]),
+        "causal_stream_home_deltas": {k: round(float(v), 6) for k, v in feat_map.items()},
+        "s15o_pfr_trench_home_delta": round(s15o_val, 6),
+        "calibrated_weights_source": weights_src,
+        "v65_oos_calibrated_home_win_prob": round(p_home_v65, 6),
+        "real_settled_nonmarket_games_used": int(ext.get("real_settled_nonmarket_games_used", 0) or 0),
+    }
 
     # V56 MaxEnt IRL (cached across matchup loop), V47 Linefree SCOP, V43 Animus, V12 EYI Physics
     if _CACHED_LEGACY_CAUSAL_IRL_PRIOR is None:
@@ -285,46 +333,8 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
     if isinstance(rgi_res, Mapping):
         bridge_payload["modules_invoked"].append("bk275_animus_izof")
 
-    # V64 Stage 2 Zero-Book Kernels: BK-573 Dixon-Coles TD Grid, BK-574 Davidson BT, BK-575 UKF-IMM, BK-577 Media/Janus
-    away_u = "LAR" if away.strip().upper() == "LA" else away.strip().upper()
-    home_u = "LAR" if home.strip().upper() == "LA" else home.strip().upper()
-    settled_pre = [
-        g for g in _load_2026_settled_nonmarket_games_cached()
-        if int(g["week"]) < int(week)
-    ]
-    aw_team_scores = [
-        int(max(0, round((g["away_score"] if g["away"] == away_u else g["home_score"]) / 7.0)))
-        for g in settled_pre if away_u in (g["away"], g["home"])
-    ]
-    hm_team_scores = [
-        int(max(0, round((g["home_score"] if g["home"] == home_u else g["away_score"]) / 7.0)))
-        for g in settled_pre if home_u in (g["away"], g["home"])
-    ]
-    n_pair = min(len(aw_team_scores), len(hm_team_scores))
-    aw_hist = aw_team_scores[-n_pair:] if n_pair >= 3 else [2, 2, 1, 3, 2]
-    hm_hist = hm_team_scores[-n_pair:] if n_pair >= 3 else [3, 2, 2, 3, 2]
-    v64_dc = bk573_dixon_coles_low_score_rho_and_time_decay_mle(
-        away_tds_hist=aw_hist,
-        home_tds_hist=hm_hist,
-    )
-    bt_matchups = [
-        {
-            "away": g["away"],
-            "home": g["home"],
-            "home_outcome": 1.0 if g["home_score"] > g["away_score"] else (0.0 if g["home_score"] < g["away_score"] else 0.5),
-            "weight": float(math.exp(-0.08 * max(0, int(week) - 1 - int(g["week"])))),
-        }
-        for g in settled_pre
-    ] or [
-        {"away": away_u, "home": home_u, "home_outcome": 0.5, "weight": 0.5},
-        {"away": away_u, "home": "LG_AVG", "home_outcome": 0.5, "weight": 0.5},
-        {"away": "LG_AVG", "home": home_u, "home_outcome": 0.5, "weight": 0.5},
-    ]
-    v64_bt = bk574_davidson_covariate_bayesian_bradley_terry(bt_matchups, n_boot=10)
-    bt_strengths = {r["team"]: float(r["theta_strength"]) for r in v64_bt.get("rankings") or []}
-    bt_edge = float(np.clip((bt_strengths.get(home_u, 0.0) - bt_strengths.get(away_u, 0.0)) * 0.015, -0.012, 0.012))
-    net_home_edge += bt_edge
-    bridge_payload["real_settled_nonmarket_games_used"] = len(settled_pre)
+    v64_dc = ext.get("v64_dc") or {}
+    v64_bt = ext.get("v64_bt") or {}
     aw_off_d = float((turb_block.get("away") or {}).get("off_epa_delta", 0.0) or 0.0)
     hm_off_d = float((turb_block.get("home") or {}).get("off_epa_delta", 0.0) or 0.0)
     v64_ukf = bk575_ukf_imm_regime_state_filter([0.0, (hm_off_d - aw_off_d) * 3.0, net_home_edge * 2.0])
@@ -340,7 +350,7 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
         bull_evidence=[max(0.0, net_home_edge)],
         bear_evidence=[min(0.0, hm_off_d - aw_off_d)],
     )
-    net_home_edge += float(np.clip((v64_dc["home_more_tds_prob"] - v64_dc["away_more_tds_prob"]) * 0.025, -0.01, 0.01))
+    bridge_payload["modules_invoked"].extend(["bk575_ukf_imm", "bk577_media_janus"])
     net_home_edge += float(np.clip(v64_ukf["filtered_mean"] * 0.02, -0.01, 0.01))
 
     bridge_payload["net_home_epa_delta"] = round(float(np.clip(net_home_edge, -0.03, 0.03)), 5)

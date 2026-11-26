@@ -43,11 +43,15 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence
 import numpy as np
 import pandas as pd
 
+from intelligence.coaching._shared_nflverse_cache import (
+    read_parquet_cached,
+    resolve_live_2026_parquet,
+)
 from intelligence.coaching.pfr_learned_trench_scheme_contact_engine import normalize_nfl_team
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-SNAPS_2026_PATH = REPO_ROOT / "data" / "nflverse" / "snap_counts_2026_w1_w10.parquet"
-PBP_2026_PATH = REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w10.parquet"
+SNAPS_2026_PATH = resolve_live_2026_parquet("snap_counts")
+PBP_2026_PATH = resolve_live_2026_parquet("pbp")
 PBP_2025_PATH = REPO_ROOT / "intelligence" / "coaching" / "data" / "play_by_play_2025.parquet"
 PBP_2024_PATH = REPO_ROOT / "intelligence" / "coaching" / "data" / "play_by_play_2024.parquet"
 
@@ -83,7 +87,7 @@ def _compute_ol_continuity(snaps_path: Path) -> pd.DataFrame:
     if not snaps_path.is_file():
         return pd.DataFrame(columns=["week", "team", "ol_shared_prev_wk"])
     cols = ["week", "team", "player", "position", "offense_pct"]
-    snaps = pd.read_parquet(snaps_path, columns=cols)
+    snaps = read_parquet_cached(snaps_path, columns=cols)
     ol = snaps[snaps["position"].isin(_OL_POSITIONS)].copy()
     if ol.empty:
         return pd.DataFrame(columns=["week", "team", "ol_shared_prev_wk"])
@@ -119,7 +123,7 @@ def _extract_pbp_team_week(pbp_path: Path) -> pd.DataFrame:
         "wp",
         "yards_gained",
     ]
-    pbp = pd.read_parquet(pbp_path, columns=cols)
+    pbp = read_parquet_cached(pbp_path, columns=cols)
     p = pbp[
         (pbp["season_type"] == "REG")
         & pbp["epa"].notna()

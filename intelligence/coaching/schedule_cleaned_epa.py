@@ -45,13 +45,16 @@ def compute_schedule_adjusted_epa(pbp_df: pd.DataFrame, ridge_lambda: float = 15
     t_idx = {t: i for i, t in enumerate(teams)}
     o_idx = {o: i for i, o in enumerate(opponents)}
 
-    # Design matrix: team one-hot + opponent one-hot + home flag.
+    # Design matrix: team one-hot + opponent one-hot + home flag (vectorized).
     n = len(d)
-    X = np.zeros((n, len(teams) + len(opponents) + 1))
-    for row_i, (t, o) in enumerate(zip(d["posteam"], d["defteam"])):
-        X[row_i, t_idx[t]] = 1.0
-        X[row_i, len(teams) + o_idx[o]] = 1.0
-        X[row_i, -1] = 1.0 if d.get("posteam_type", pd.Series(index=d.index)).iloc[row_i] == "home" else 0.0
+    X = np.zeros((n, len(teams) + len(opponents) + 1), dtype=float)
+    row_idx = np.arange(n)
+    off_codes = d["posteam"].map(t_idx).to_numpy(dtype=np.intp)
+    def_codes = d["defteam"].map(o_idx).to_numpy(dtype=np.intp)
+    X[row_idx, off_codes] = 1.0
+    X[row_idx, len(teams) + def_codes] = 1.0
+    if "posteam_type" in d.columns:
+        X[:, -1] = (d["posteam_type"] == "home").to_numpy(dtype=float)
     y = d["epa"].to_numpy(dtype=float)
     A = X.T @ X + ridge_lambda * np.eye(X.shape[1])
     beta = np.linalg.solve(A, X.T @ y)

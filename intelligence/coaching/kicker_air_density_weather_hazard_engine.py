@@ -26,11 +26,15 @@ from evaluation.frozen.score_walkforward_calibration_v1 import (
     expected_calibration_error,
     paired_brier_empirical_bernstein_lcb,
 )
+from intelligence.coaching._shared_nflverse_cache import (
+    read_parquet_cached,
+    resolve_live_2026_parquet,
+)
 from intelligence.coaching.pfr_learned_trench_scheme_contact_engine import normalize_nfl_team
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PBP_2026_PATH = REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w10.parquet"
-SCHED_2026_PATH = REPO_ROOT / "data" / "nflverse" / "schedules_games_through_2026_w10.parquet"
+PBP_2026_PATH = resolve_live_2026_parquet("pbp")
+SCHED_2026_PATH = resolve_live_2026_parquet("games_nonmarket")
 
 # Verified NFL home stadium elevations (feet above sea level)
 STADIUM_ELEVATION_FT: Dict[str, float] = {
@@ -92,7 +96,7 @@ def _load_fg_frame() -> pd.DataFrame:
         _FG_DF_CACHE = pd.DataFrame()
         return _FG_DF_CACHE
 
-    pbp = pd.read_parquet(
+    pbp = read_parquet_cached(
         PBP_2026_PATH,
         columns=[
             "game_id",
@@ -113,7 +117,7 @@ def _load_fg_frame() -> pd.DataFrame:
     )
     fg = pbp[pbp["field_goal_attempt"] == 1].copy()
     if SCHED_2026_PATH.is_file():
-        sched = pd.read_parquet(SCHED_2026_PATH, columns=["game_id", "roof", "temp", "wind"]).drop_duplicates("game_id")
+        sched = read_parquet_cached(SCHED_2026_PATH, columns=["game_id", "roof", "temp", "wind"]).drop_duplicates("game_id")
         fg = fg.merge(sched, on="game_id", how="left", suffixes=("", "_sched"))
         fg["roof"] = fg["roof"].fillna(fg["roof_sched"])
         fg["temp"] = fg["temp"].fillna(fg["temp_sched"])
