@@ -1,0 +1,230 @@
+{
+  "schema": "gse_official_tracked_confidence_card_v2",
+  "compiled_by": "scripts/ops/compile_official_confidence_card.py",
+  "source_dossier": "data/engine/connected_workflow_dossier_phi_dal_week12.json",
+  "season": 2026,
+  "week": 12,
+  "matchup": "PHI @ DAL",
+  "kickoff_utc": "2026-11-26T21:30:00Z",
+  "master_bundle_sha256": "99218f7ca2a05bfd4caaf19a0ebf56fb164f00ad2d27859d0d49dfe6aa9ad62a",
+  "execution_receipt": {
+    "schema": "gse_sovereign_execution_receipt_v1",
+    "generated_at_utc": "2026-11-26T11:46:05Z",
+    "engine_commit": "unknown",
+    "engine_version": "GSE_SOVEREIGN_MASTER_ENGINE_V67",
+    "sovereign_unified_engine_wired": true,
+    "five_gate_verifier_module": "scripts/ops/gse_v50_5gate_continuous_verifier.py",
+    "dag_stages_executed": [
+      "S1_ASOF_LEAK_GUARD_AND_POLARITY",
+      "S2_SWITCHING_LDS_QB_AND_GRAPH_LAPLACIAN",
+      "S3_MASKED_SINKHORN_AND_COUPLED_RGI_SIMPLEX",
+      "S4_UNIVERSE_PHYSICS_CIRCADIAN_BIOMECHANICS",
+      "S5_ZERO_BOOKMAKER_FWL_MP_LOWDIN_WHITENING",
+      "S6_GBDT45_AND_COUPLED_EQUILIBRIUM_FUSION",
+      "S7_RQMC_TO_MIN_KL_KEY_NUMBER_TILTING",
+      "S8_HARVEY_HETEROSKEDASTIC_NACI_AND_ESS_ABSTAIN",
+      "S9_POSTGAME_MURPHY_HLN_MCS_SUPERMARTINGALE"
+    ],
+    "dag_stages_count": 9,
+    "kernels_invoked_count": 619,
+    "verified_kernels_registry_count": 540,
+    "thousand_equation_matrix_count": 10414,
+    "equations_reviewed_stage1b": 20644,
+    "all_core_proofs_present": true,
+    "zero_bookmaker_pre_stage5_verified": true,
+    "gates_1_to_5_pass": true,
+    "five_gate_verifier_report": {
+      "gate_1_aws_cedar_kiro": "PASS",
+      "gate_2_google_nvidia_numerics": "PASS",
+      "gate_3_claude_alibaba_dag": "PASS",
+      "gate_4_alphaevolve_falsification": "PASS (19/19 invariants verified incl. BK-355..BK-380)",
+      "gate_5_walkforward_mcs_gatekeeper": "PASS",
+      "dag_stages_verified": 9
+    },
+    "v67_stage_provenance_chain": {
+      "kernel_id": "BK-591",
+      "status": "CLEAN_LOCKSTEP",
+      "drift_detected": false,
+      "chain_root_sha256": "fc88fbb1806168f5c6a1c9bccaa8c356d23e34151eced7bd8fa76ff20adccf3f",
+      "stage_chain": [
+        {
+          "stage": "stage0_roster",
+          "input_fingerprint": "unknown",
+          "chained_sha256": "1826924a9b93a6069fc2dbba97e2701e2273471dea3bd65d27565dc911b7db82"
+        },
+        {
+          "stage": "stage1_context",
+          "input_fingerprint": "20644",
+          "chained_sha256": "19b4e6ede7261f84df9aa08e45c376fc94e1829427b84e702e2ad3e675bddaa4"
+        },
+        {
+          "stage": "stage2_priors",
+          "input_fingerprint": "v67_fla_14stream_antisym",
+          "chained_sha256": "26e3a17494b268db50186f2b44762d675127792b702a112c47c5489bb1ddaf2b"
+        },
+        {
+          "stage": "stage3_sim",
+          "input_fingerprint": "jev_score_conditioned_sinkhorn",
+          "chained_sha256": "aa14b5dd8ee39f8aeed23ffdd144c33957595b69fa6dba135c6dcacc93acc317"
+        },
+        {
+          "stage": "stage4_calibration",
+          "input_fingerprint": "v66_props_4block_fwl_cvap_beta",
+          "chained_sha256": "574da6ac5df9ee1843046448a8c656d0df8b97f55d67a371908a2cacfa3e15f1"
+        },
+        {
+          "stage": "stage5_card",
+          "input_fingerprint": "71c891ce1d20e59f3a701987a98ee61be3729de8b63991346a9c6563aa281ae1",
+          "chained_sha256": "fc88fbb1806168f5c6a1c9bccaa8c356d23e34151eced7bd8fa76ff20adccf3f"
+        }
+      ]
+    },
+    "parent_stage5_receipt_sha256": "71c891ce1d20e59f3a701987a98ee61be3729de8b63991346a9c6563aa281ae1",
+    "execution_receipt_sha256": "3b87d6cebdf3505fe729fa6d9c4d31e7cdae0e52e216905bfdb350b3f454a61e"
+  },
+  "stage5_filter_enforced": true,
+  "antigrift_required": true,
+  "team_volume_over_cluster_cap_units": 1.5,
+  "game_line_verdict": {
+    "verdict": "PASS",
+    "reason": "0 qualified game lines passed Stage-5 Conjunction Gate"
+  },
+  "official_tracked_single_confidence_picks": [
+    {
+      "pick_id": "W12_PHI_DAL_S5_01",
+      "athlete": "Joe Milton",
+      "team": "PHI",
+      "position": "QB",
+      "market": "Total Pass Completions (incl. overtime)",
+      "stat_key": "pass_completions",
+      "lean": "OVER",
+      "line": 17.5,
+      "american_odds": -125,
+      "selection": "Joe Milton OVER 17.5 Total Pass Completions (incl. overtime)",
+      "win_prob": 0.6354,
+      "devig_market_prob": 0.5203,
+      "edge_vs_devig": 0.1151,
+      "confidence": "64/100",
+      "recommended_units": 0.63,
+      "questionable_haircut_applied": false,
+      "antigrift_passed": true,
+      "sniper_stage5_eligible": true
+    },
+    {
+      "pick_id": "W12_PHI_DAL_S5_02",
+      "athlete": "Makai Lemon",
+      "team": "PHI",
+      "position": "WR",
+      "market": "Total Receiving Yards (incl. overtime)",
+      "stat_key": "rec_yds",
+      "lean": "UNDER",
+      "line": 31.5,
+      "american_odds": -120,
+      "selection": "Makai Lemon UNDER 31.5 Total Receiving Yards (incl. overtime)",
+      "win_prob": 0.6261,
+      "devig_market_prob": 0.5101,
+      "edge_vs_devig": 0.116,
+      "confidence": "63/100",
+      "recommended_units": 0.63,
+      "questionable_haircut_applied": false,
+      "antigrift_passed": true,
+      "sniper_stage5_eligible": true
+    }
+  ],
+  "official_tracked_giveaway_x_high_conf_parlays": [
+    {
+      "anchor_leg": "Alt Total Under 56.5",
+      "anchor_kind": "alt_total_under",
+      "anchor_category": "GAME_ENV",
+      "anchor_odds": -295,
+      "anchor_sim_prob": 0.925,
+      "edge_leg": "Makai Lemon UNDER 31.5 rec_yds",
+      "edge_athlete": "Makai Lemon",
+      "edge_market": "Total Receiving Yards (incl. overtime)",
+      "edge_stat_key": "rec_yds",
+      "edge_odds": -120,
+      "edge_sim_prob": 0.6261,
+      "combined_decimal_odds": 2.4548,
+      "combined_american_odds": 145,
+      "parlay_breakeven_prob": 0.4074,
+      "empirical_world_joint_prob": 0.5909,
+      "joint_prob_low_90": 0.5828,
+      "coach_script_correlation_lift": 0.0118,
+      "expected_roi_pct": 45.05,
+      "recommended_units": 0.77,
+      "operator_research_only": true,
+      "parlay_id": "W12_PHI_DAL_PARLAY_01"
+    },
+    {
+      "anchor_leg": "Alt Total Under 56.5",
+      "anchor_kind": "alt_total_under",
+      "anchor_category": "GAME_ENV",
+      "anchor_odds": -295,
+      "anchor_sim_prob": 0.925,
+      "edge_leg": "Joe Milton OVER 17.5 pass_completions",
+      "edge_athlete": "Joe Milton",
+      "edge_market": "Total Pass Completions (incl. overtime)",
+      "edge_stat_key": "pass_completions",
+      "edge_odds": -125,
+      "edge_sim_prob": 0.6354,
+      "combined_decimal_odds": 2.4102,
+      "combined_american_odds": 141,
+      "parlay_breakeven_prob": 0.4149,
+      "empirical_world_joint_prob": 0.573,
+      "joint_prob_low_90": 0.5648,
+      "coach_script_correlation_lift": -0.0147,
+      "expected_roi_pct": 38.1,
+      "recommended_units": 0.68,
+      "operator_research_only": true,
+      "parlay_id": "W12_PHI_DAL_PARLAY_02"
+    },
+    {
+      "anchor_leg": "PHI +15.0 Alt Spread",
+      "anchor_kind": "alt_away_spread",
+      "anchor_category": "GAME_ENV",
+      "anchor_odds": -265,
+      "anchor_sim_prob": 0.8096,
+      "edge_leg": "Joe Milton OVER 17.5 pass_completions",
+      "edge_athlete": "Joe Milton",
+      "edge_market": "Total Pass Completions (incl. overtime)",
+      "edge_stat_key": "pass_completions",
+      "edge_odds": -125,
+      "edge_sim_prob": 0.6354,
+      "combined_decimal_odds": 2.4792,
+      "combined_american_odds": 148,
+      "parlay_breakeven_prob": 0.4033,
+      "empirical_world_joint_prob": 0.5565,
+      "joint_prob_low_90": 0.5483,
+      "coach_script_correlation_lift": 0.0421,
+      "expected_roi_pct": 37.97,
+      "recommended_units": 0.64,
+      "operator_research_only": true,
+      "parlay_id": "W12_PHI_DAL_PARLAY_03"
+    }
+  ],
+  "team_over_volume_exposure_units": {
+    "PHI": 0.63
+  },
+  "v66_calibration_gate_summary": {
+    "enforced": true,
+    "mode": "oos_artifact_smoothece_fallback",
+    "smooth_ece_observed": 0.03335278,
+    "n_calibration": 0,
+    "vetoed_epistemic_count": 0,
+    "vetoed_smoothece_count": 0,
+    "max_epistemic_width_cap": 0.1,
+    "smoothece_veto_ceiling": 0.08
+  },
+  "rejected_stage5_summary": {
+    "ranked_comparisons_total": 52,
+    "qualified_singles_count": 2,
+    "qualified_parlays_count": 3,
+    "rejected_counts_by_reason": {
+      "7_sniper_golden_band_3_5_to_12_pct": 46,
+      "8_realistic_calibrated_prob_bounds": 39,
+      "2_juice_better_than_minus_175": 3,
+      "4_mean_and_median_both_confirm_lean": 4
+    }
+  },
+  "compiler_card_sha256": "935e423148ed47d171b782cfdadf015ffaecbe7e6308448bb014f8ac9d66747d"
+}

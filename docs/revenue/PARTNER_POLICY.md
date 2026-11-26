@@ -1,15 +1,17 @@
 # Partner Policy
 
-Updated: 2026-07-04
+Updated: 2026-11-26
 
 Partner approval and offer approval are separate.
 
 An approved partner does not make an offer approved. An approved offer does not matter if the partner is expired, rejected, suspended, or not approved.
 
-## Partner Categories
+## Hard Refusal Policy (Affiliate-Free Pledge)
 
-- sportsbook
-- dfs
+Galaxy Sports Edge hard-refuses sportsbook CPA, sportsbook rev-share, DFS operator commission deals, and tout affiliate placements across all surfaces (`/pledge`, `/partners`, `/media-kit`, `/how-we-make-money`).
+
+## Approved Non-Gambling Partner Categories
+
 - fantasy_tool
 - sports_data
 - sports_cards

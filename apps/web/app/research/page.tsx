@@ -74,12 +74,12 @@ export default function ResearchPortalPage(): JSX.Element {
     },
     {
       id: "NOTE-07",
-      title: "Return-to-Play Biomechanics: High-Ankle, Hamstring & Turf-Toe Curves (GSI)",
-      category: "Galaxy Sports Institute (GSI) Sports Medicine",
+      title: "Return-to-Play Biomechanics: High-Ankle, Hamstring & Turf-Toe Curves",
+      category: "Galaxy Sports Edge Sports Science",
       status: "Live Process Standard",
       abstract:
-        "Clearing the Friday injury report does not mean a player is back at 100%. Through Galaxy Sports Institute (GSI), we track position-specific return-to-play degradation -- including lateral cutting loss in Weeks 1-3 after a high-ankle sprain, top-speed sprinting caps and re-injury risk after a hamstring strain, and quarterback deep-out velocity loss after shoulder or rib trauma.",
-      keywords: ["Return-to-Play Curves", "High-Ankle Cutting Loss", "Hamstring Re-Injury Risk", "GSI Biomechanics"],
+        "Clearing the Friday injury report does not mean a player is back at 100%. Through Galaxy Sports Edge Sports Science, we track position-specific return-to-play degradation -- including lateral cutting loss in Weeks 1-3 after a high-ankle sprain, top-speed sprinting caps and re-injury risk after a hamstring strain, and quarterback deep-out velocity loss after shoulder or rib trauma.",
+      keywords: ["Return-to-Play Curves", "High-Ankle Cutting Loss", "Hamstring Re-Injury Risk", "Sports Science"],
     },
     {
       id: "NOTE-08",
@@ -92,12 +92,12 @@ export default function ResearchPortalPage(): JSX.Element {
     },
     {
       id: "NOTE-09",
-      title: "Cumulative Contact Load & Mid-Game Fatigue Tipping Points (GSI)",
-      category: "Galaxy Sports Institute (GSI) Contact & Recovery Science",
+      title: "Cumulative Contact Load & Mid-Game Fatigue Tipping Points",
+      category: "Galaxy Sports Edge Contact & Recovery Science",
       status: "Live Process Standard",
       abstract:
-        "Repeated interior line collisions and back-to-back quarterback hits accumulate across a four-quarter game rather than resetting between drives. Galaxy Sports Institute (GSI) tracks cumulative contact load, helmet and turf impact conditions, and fourth-quarter fatigue tipping points where pass-rush win rates and tackling missed-yardage spikes accelerate.",
-      keywords: ["Cumulative Contact Load", "Fourth-Quarter Tipping Points", "Trench Fatigue", "GSI Recovery Science"],
+        "Repeated interior line collisions and back-to-back quarterback hits accumulate across a four-quarter game rather than resetting between drives. Galaxy Sports Edge tracks cumulative contact load, helmet and turf impact conditions, and fourth-quarter fatigue tipping points where pass-rush win rates and tackling missed-yardage spikes accelerate.",
+      keywords: ["Cumulative Contact Load", "Fourth-Quarter Tipping Points", "Trench Fatigue", "Recovery Science"],
     },
     {
       id: "NOTE-10",
@@ -145,7 +145,7 @@ export default function ResearchPortalPage(): JSX.Element {
             <span className="inline-flex items-center gap-2 rounded-full border border-mineral/40 bg-eclipse/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-ion-1">
               Public Settlement Ledger · 2026 NFL Season
             </span>
-            <span className="text-xs font-mono text-ion-1">Updated Through Week 8</span>
+            <span className="text-xs font-mono text-ion-1">2026 NFL Season Live Walk-Forward</span>
           </div>
 
           <h2 className="mt-4 text-2xl sm:text-3xl font-bold text-white">

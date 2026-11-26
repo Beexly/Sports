@@ -81,6 +81,11 @@ export function initObservability(): void {
     ],
     ignoreTransactions: [
       "/api/cron/free-spine-health",
+      "/api/cron/refresh-odds",
+      "/api/cron/board-fill",
+      "/api/cron/generate-signal-slate",
+      "/api/cron/health-alert",
+      "/api/cron/autonomy-cycle",
       "/api/health",
       "/api/ops/public-surface-truth",
     ],

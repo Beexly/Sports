@@ -1436,6 +1436,8 @@ def compute_pre_projection_universal_and_deep_non_stationary_priors(
         home_clean_epa=float(ctx.get("home_off_epa_base") or 0.05),
         effective_wind_mph=wind_mph,
         is_indoor=_indoor,
+        away_qb_name=ctx.get("away_qb1_starter"),
+        home_qb_name=ctx.get("home_qb1_starter"),
         enforce_sim_hold=False,
     )
     spatial_micro_bundle = compute_game_spatial_micro_pbp_conditioners(

@@ -101,8 +101,8 @@ function buildSubReplyLink({ roomSlug, summary }) {
   if (summary) {
     lines.push(summary);
   }
-  lines.push(`Full snap-by-snap trajectory & post-game forensic dossier:`);
-  lines.push(`https://galaxyedge.ai/room/${roomSlug}`);
+  lines.push(`Full game-script trajectory & post-game forensic breakdown:`);
+  lines.push(`https://www.galaxysportsedge.com/room/${roomSlug}`);
   
   const text = lines.join("\n");
   if (text.length > 280) {

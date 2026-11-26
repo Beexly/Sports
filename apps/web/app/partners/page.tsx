@@ -22,7 +22,7 @@ const CATEGORIES = [
 
 const WILL_NOT_PROMOTE = [
   "Unclear or undisclosed sponsor relationships.",
-  "Sportsbook or DFS offers without complete compliance metadata.",
+  "Sportsbook affiliate links, tout promises, or promo-code lead generation.",
   "Products that require fabricated performance, audience, or revenue claims.",
   "Unlicensed sports footage, copyrighted broadcast clips, or scraped assets.",
   "Any partner asking GSE to alter editorial conclusions or model accountability.",
@@ -64,8 +64,7 @@ export default function PartnersPage() {
             <article className="surface-card p-6">
               <h2 className="font-display text-2xl text-ion-white">Responsible gaming</h2>
               <p className="mt-4 text-sm leading-7 text-ion-1">
-                Betting content stays educational and analytical. Regulated offers require terms, state eligibility, restricted-state
-                handling, responsible-gaming text, and manual approval before public display.
+                Analysis and market-gap data stay strictly educational and informational. Consistent with our pledge, GSE carries zero sportsbook affiliate links and never accepts operator handle rev-share or deposit commissions.
               </p>
             </article>
           </div>

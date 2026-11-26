@@ -45,7 +45,7 @@ const LEDGER_LINE = `${LEDGER.verifiedRecord} (${LEDGER.verifiedUnits} - see /re
 const SLATE_WINDOW_LINE = `${ACTIVE_SLATE_META.slateLabel.toUpperCase()} · ${ACTIVE_SLATE_META.matchupsSummary}`;
 
 const SEALED_MAIN_CALLS = [
-  { matchup: "GB @ LAR", selection: "[SEALED - MEMBER ACCESS] Active Slate Spread & Totals Review", market: "Thanksgiving", conf: "82/100", freeTeaser: false },
+  { matchup: "KC @ BUF", selection: "[SEALED - MEMBER ACCESS] Active Slate Spread & Totals Review", market: "Thanksgiving", conf: "82/100", freeTeaser: false },
   { matchup: "CHI @ DET", selection: "[SEALED - MEMBER ACCESS] Active Slate Trench & Pace Read", market: "Total", conf: "80/100", freeTeaser: false },
   { matchup: "PHI @ DAL", selection: "[SEALED - MEMBER ACCESS] Active Slate Division Matchup Read", market: "Spread", conf: "81/100", freeTeaser: false },
   { matchup: "KC @ BUF", selection: "[SEALED - MEMBER ACCESS] Active Slate Primetime Read", market: "Main Line", conf: "82/100", freeTeaser: false },
@@ -53,7 +53,7 @@ const SEALED_MAIN_CALLS = [
 ] as const;
 
 const SEALED_PROPS = [
-  { matchup: "GB @ LAR", player: "Active Slate Prop #1 (Workhorse Rush Volume)", prop: "[SEALED - MEMBER ACCESS]", conf: "81/100", freeTeaser: false },
+  { matchup: "KC @ BUF", player: "Active Slate Prop #1 (Workhorse Rush Volume)", prop: "[SEALED - MEMBER ACCESS]", conf: "81/100", freeTeaser: false },
   { matchup: "CHI @ DET", player: "Active Slate Prop #2 (Primary WR Target Share)", prop: "[SEALED - MEMBER ACCESS]", conf: "80/100", freeTeaser: false },
   { matchup: "PHI @ DAL", player: "Active Slate Prop #3 (QB Completion Rate)", prop: "[SEALED - MEMBER ACCESS]", conf: "79/100", freeTeaser: false },
   { matchup: "KC @ BUF", player: "Active Slate Prop #4 (TE Red-Zone Targets)", prop: "[SEALED - MEMBER ACCESS]", conf: "82/100", freeTeaser: false },
@@ -412,15 +412,15 @@ export function RedlineWorld({
           </div>
 
           <div className="plate-copy plate-a" data-active={stage === 0} data-no-camera>
-            <p className="plate-kicker">REDZONE · {ACTIVE_SLATE_META.slateLabel.toUpperCase()} · GB @ LAR TONIGHT (8 PM ET NETFLIX)</p>
+            <p className="plate-kicker">REDZONE · {ACTIVE_SLATE_META.slateLabel.toUpperCase()} · THANKSGIVING TRIPLEHEADER</p>
             <h1>Leave the noise.<br /><em>Enter the field.</em></h1>
             <p>
               Plain-English NFL picks, player props, Same-Game Parlays, and Thanksgiving DFS cores — all in one unified board.
             </p>
             <div className="plate-actions">
               <button type="button" className="plate-go" onClick={() => goProgress(0.5)}>Enter the field →</button>
-              <a href="/api/packages/checkout?packageSlug=primetime-showdown-pack" className="plate-ghost">Tonight GB @ LAR · $9</a>
-              <a href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack" className="plate-ghost">5-Game Holiday · $14</a>
+              <a href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack" className="plate-ghost">Thanksgiving 5-Game · $14</a>
+              <a href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly" className="plate-ghost">Pro Founding · $39/mo</a>
             </div>
           </div>
 
@@ -465,7 +465,7 @@ export function RedlineWorld({
               <div>
                 <p className="plate-kicker">REDZONE STOREFRONT · PUBLIC LEDGER {LEDGER_LINE} · {ACTIVE_SLATE_META.slateLabel.toUpperCase()}</p>
                 <h1>Pick your gate.</h1>
-                <p className="plate-deck">Tonight GB @ LAR (8 PM ET Netflix) &amp; Thanksgiving 5-Game Slate — unlock in one click via Whop or pick a full-slate bundle below.</p>
+                <p className="plate-deck">Week 12 Thanksgiving Tripleheader &amp; Sunday Slate — unlock in one click via Whop or pick a full-slate bundle below.</p>
               </div>
               <div className="overhead-quick-links">
                 <button type="button" className="plate-ghost" onClick={() => setPanel("dfs")}>Preview DFS Lineups &amp; Pool</button>
@@ -498,7 +498,7 @@ export function RedlineWorld({
                   textDecoration: "none",
                 }}
               >
-                Tonight GB @ LAR Pack · $9 ($9 Pro Credit) →
+                Primetime Showdown Pack · $9 ($9 Pro Credit) →
               </a>
               <a
                 href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
@@ -648,7 +648,7 @@ export function RedlineWorld({
 
         {panel === "packs" && (
           <PanelFrame eyebrow="RedZone Storefront · One-time purchase" title="Choose your pack" close={closePanel} className="pack-panel">
-            <p className="panel-intro">Unified {ACTIVE_SLATE_META.slateLabel} Thanksgiving &amp; Sunday packs, including tonight&apos;s $9 GB @ LAR pack, $14 5-game holiday pass, and $39.99 RedZone DFS Pro Pack.</p>
+            <p className="panel-intro">Unified {ACTIVE_SLATE_META.slateLabel} Thanksgiving &amp; Sunday packs, including the $14 5-game holiday pass, $29 Sunday slate, and $39.99 RedZone DFS Pro Pack.</p>
             <div className="edition-list">
               {activePacks.map((pack, index) => (
                 <div className={`edition-row${selectedSlug === pack.slug ? " selected" : ""}`} key={pack.slug}>
@@ -669,7 +669,7 @@ export function RedlineWorld({
         {panel === "dfs" && (
           <PanelFrame eyebrow="RedZone Standalone DFS Pro Pack · $39.99" title={`${ACTIVE_SLATE_META.slateLabel} DFS Lineups`} close={closePanel} className="dfs-panel">
             <p className="panel-intro">
-              Integrated directly into the unified RedZone site. Includes tonight&apos;s GB @ LAR Showdown builds, Thanksgiving Classic optimal lineups (Cash High-Floor &amp; GPP Stack), Sunday Main builds, and our active player pool with coaching and injury replacement notes.
+              Integrated directly into the unified RedZone site. Includes Thanksgiving 3-Game Classic optimal lineups (Cash High-Floor &amp; GPP Stack), Sunday Main builds, and our active player pool with coaching and injury replacement notes.
             </p>
 
             <h3 className="sub-heading">Free {ACTIVE_SLATE_META.slateLabel} Matchup Environment Setup</h3>
@@ -856,7 +856,7 @@ export function RedlineWorld({
                   className="unlock-action-btn"
                   style={{ display: "inline-block", textDecoration: "none" }}
                 >
-                  Unlock Tonight GB @ LAR · From $9 →
+                  Unlock Thanksgiving Slate · From $14 →
                 </a>
               </div>
             </div>
@@ -885,7 +885,7 @@ export function RedlineWorld({
         )}
 
         {panel === "purchase" && selectedPack && (
-          <PanelFrame eyebrow="Stripe checkout · receipt unlock" title="Review your pack" close={closePanel} className="purchase-panel">
+          <PanelFrame eyebrow="Whop checkout · receipt unlock" title="Review your pack" close={closePanel} className="purchase-panel">
             <PaywallRevealCard pkg={selectedPack} teasers={[]} featured ctaTone="solid" />
           </PanelFrame>
         )}

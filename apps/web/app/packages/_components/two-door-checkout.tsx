@@ -18,6 +18,7 @@ import type {
   MembershipPlanId,
 } from "@/lib/packages/two-door-offers";
 import { MEMBERSHIP_PLANS } from "@/lib/packages/two-door-offers";
+import { isPackWindowOpen } from "@/lib/packages/current-slate-meta";
 
 type CheckoutState = "idle" | "loading" | "error";
 
@@ -132,12 +133,12 @@ export function SingleSlateCard({
 
   const priceCents = tier === "credit-back" ? offer.creditBackPriceCents : offer.standardPriceCents;
   const tierConfigured = tier === "credit-back" ? creditBackConfigured : standardConfigured;
-  const checkoutOpen = gate.checkoutEnabled && tierConfigured;
+  const checkoutOpen = gate.checkoutEnabled && tierConfigured && isPackWindowOpen(offer.windowSlot);
   const slateLabel =
     offer.slateKey === "primetime-showdown"
-      ? "tonight's GB @ LAR primetime slate"
+      ? "this primetime showdown slate"
       : offer.slateKey === "thanksgiving-slate"
-        ? "this Thanksgiving 5-game slate"
+        ? "today's Thanksgiving tripleheader slate"
         : "this Sunday slate";
 
   return (

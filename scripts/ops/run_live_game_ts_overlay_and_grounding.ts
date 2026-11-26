@@ -673,16 +673,20 @@ export async function processGameOverlay(
     ...(awayRadar.headlines.length > 0 || homeRadar.headlines.length > 0
       ? {
           liveBreakingNewsRadarInput: {
-            awayTeam: away,
-            homeTeam: home,
-            awayHeadlines: awayRadar.headlines,
-            homeHeadlines: homeRadar.headlines,
-            awayQb1Expected: awayRadar.qb1Expected || awayProf.qb1,
-            homeQb1Expected: homeRadar.qb1Expected || homeProf.qb1,
-            windMph: effWind,
-            tempF: effTemp,
-            isIndoor: indoor,
-            isShortWeek: isThu,
+            away: {
+              team: away,
+              knownQb1: awayRadar.qb1Expected || awayProf.qb1,
+              headlines: awayRadar.headlines,
+              schedule: { isShortWeekKickoff: isThu, isHome: false, week },
+              weather: { isIndoor: indoor, windMph: effWind, tempF: effTemp },
+            },
+            home: {
+              team: home,
+              knownQb1: homeRadar.qb1Expected || homeProf.qb1,
+              headlines: homeRadar.headlines,
+              schedule: { isShortWeekKickoff: isThu, isHome: true, week },
+              weather: { isIndoor: indoor, windMph: effWind, tempF: effTemp },
+            },
           },
         }
       : {}),

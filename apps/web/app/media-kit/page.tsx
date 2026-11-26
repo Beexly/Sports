@@ -109,8 +109,7 @@ export default function MediaKitPage() {
             <p className="eyebrow">Compliance posture</p>
             <h2 className="mt-3 font-display text-display-lg text-ion-white">Evidence first, disclosure always.</h2>
             <p className="mt-4 text-sm leading-7 text-ion-1">
-              Betting-related partner content is educational and compliance-gated. Sportsbook or DFS offers are not first-lane unless
-              disclosure, terms URL, eligible states, restricted states, responsible-gaming text, and approval metadata are complete.
+              Partner placements are strictly educational, disclosed, and sponsor-walled. GSE carries zero sportsbook affiliate links and does not take operator deposit or handle rev-share partnerships.
               GSE uses original graphics, app screenshots, diagrams, cleared assets, and commentary-first formats.
             </p>
           </div>

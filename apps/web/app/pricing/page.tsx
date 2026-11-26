@@ -26,15 +26,15 @@ export const metadata: Metadata = {
     "Unified Galaxy Sports Edge Whop checkout: GSE Pro Founding ($39/mo) for the live multi-sport price-gap scanner, Sniper 5 NFL desk, and DraftKings DFS cores, or auto-rotating single-slate NFL packs.",
   alternates: { canonical: "/pricing" },
   openGraph: {
-    title: "GSE Plans: $9 Tonight GB @ LAR, $14 Thanksgiving, $39/mo Pro | Galaxy Sports Edge",
+    title: "GSE Plans: $14 Thanksgiving Tripleheader, $9 Showdown, $39/mo Pro | Galaxy Sports Edge",
     description:
-      "72-hour $9 upgrade credit toward $39/mo Pro Founding plus live multi-sport +EV Scanner & DraftKings DFS cores. Start free in the $0 Proof Room.",
+      "72-hour upgrade credit toward $39/mo Pro Founding plus live multi-sport +EV Scanner & DraftKings DFS cores. Start free in the $0 Proof Room.",
     url: "https://www.galaxysportsedge.com/pricing",
     siteName: "Galaxy Sports Edge",
     type: "website",
     images: [
       {
-        url: "https://www.galaxysportsedge.com/api/og?page=pricing&v=20261125-w12",
+        url: "https://www.galaxysportsedge.com/api/og?page=pricing&v=20261126-w12",
         width: 1200,
         height: 630,
         alt: "GSE Plans & Single-Slate Passes",
@@ -43,10 +43,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "GSE Plans: $9 Tonight GB @ LAR, $14 Thanksgiving, $39/mo Pro",
+    title: "GSE Plans: $14 Thanksgiving Tripleheader, $9 Showdown, $39/mo Pro",
     description:
-      "1-click Whop access with 72h $9 Pro upgrade credit and public graded ledger at /record.",
-    images: ["https://www.galaxysportsedge.com/api/og?page=pricing&v=20261125-w12"],
+      "1-click Whop access with 72h Pro upgrade credit and public graded ledger at /record.",
+    images: ["https://www.galaxysportsedge.com/api/og?page=pricing&v=20261126-w12"],
   },
 };
 
@@ -96,20 +96,20 @@ export default async function PricingPage(): Promise<JSX.Element> {
             className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-3 border border-[#FF4D2E]/50 bg-[#0E1015] p-4"
           >
             <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF4D2E]">
-              Tonight GB @ LAR (8 PM ET Netflix) · 72h $9 Credit Toward Pro
+              Thanksgiving Tripleheader Today (CHI @ DET, PHI @ DAL, KC @ BUF) · 72h Credit Toward Pro
             </span>
             <div className="flex flex-wrap justify-center gap-2.5">
               <a
-                href="/api/packages/checkout?packageSlug=primetime-showdown-pack"
+                href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
                 className="inline-flex min-h-[44px] items-center justify-center rounded bg-[#FF4D2E] px-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
               >
-                GB @ LAR Pack · $9
+                Thanksgiving Slate · $14
               </a>
               <a
-                href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+                href="/api/packages/checkout?packageSlug=primetime-showdown-pack"
                 className="inline-flex min-h-[44px] items-center justify-center rounded border border-[#FF4D2E]/70 px-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#FF4D2E]/15"
               >
-                Thanksgiving 5-Game · $14
+                Primetime Showdown · $9
               </a>
               <a
                 href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"

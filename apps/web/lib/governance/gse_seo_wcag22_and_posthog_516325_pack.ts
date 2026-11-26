@@ -24,14 +24,14 @@ export const GSE_LEGAL_ENTITY = {
   dbaName: "Galaxy Sports Edge",
   shortCode: "GSE",
   jurisdiction: "Texas, United States",
-  canonicalOrigin: "https://galaxysportsedge.com",
+  canonicalOrigin: "https://www.galaxysportsedge.com",
   socialSameAs: ["https://x.com/GalaxySportsAI"] as const,
-  publicCalibrationUrl: "https://galaxysportsedge.com/calibration",
-  parlayMriUrl: "https://galaxysportsedge.com/parlay-mri",
-  packagesUrl: "https://galaxysportsedge.com/packages",
-  methodologyUrl: "https://galaxysportsedge.com/methodology",
-  faqUrl: "https://galaxysportsedge.com/faq",
-  responsiblePlayUrl: "https://galaxysportsedge.com/responsible-play",
+  publicCalibrationUrl: "https://www.galaxysportsedge.com/calibration",
+  parlayMriUrl: "https://www.galaxysportsedge.com/parlay-mri",
+  packagesUrl: "https://www.galaxysportsedge.com/packages",
+  methodologyUrl: "https://www.galaxysportsedge.com/methodology",
+  faqUrl: "https://www.galaxysportsedge.com/faq",
+  responsiblePlayUrl: "https://www.galaxysportsedge.com/responsible-play",
   positioningStatement:
     "Galaxy Sports Edge is the trust layer for forecasts, human and AI, with the NFL as the proving ground.",
   publicLedgerRuleCopy:
@@ -334,10 +334,10 @@ export function buildSoftwareApplicationJsonLdNode(
       "@type": "AggregateOffer",
       url: GSE_LEGAL_ENTITY.packagesUrl,
       priceCurrency: "USD",
-      lowPrice: "19.00",
-      highPrice: "199.00",
+      lowPrice: "9.00",
+      highPrice: "149.00",
       description:
-        "NFL Sunday Pass and seasonal analytics memberships governed by contractual 100% Store-Credit Alignment.",
+        "Single-slate NFL packs and founding memberships governed by contractual 100% Store-Credit Alignment.",
     },
   };
 }

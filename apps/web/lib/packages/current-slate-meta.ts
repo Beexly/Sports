@@ -44,13 +44,13 @@ export const NFL_2026_SCHEDULE_WINDOWS: readonly ScheduledSlateWindow[] = [
     week: 12,
     slateKey: "week-12-thanksgiving",
     slateLabel: "Week 12 Thanksgiving",
-    primetimeLabel: "Tonight GB @ LAR (Netflix) + Thanksgiving 5-Game Slate",
-    tnfMatchup: "Tonight GB @ LAR (8 PM ET) | CHI @ DET | PHI @ DAL | KC @ BUF",
+    primetimeLabel: "Thanksgiving Day Tripleheader + DEN @ PIT",
+    tnfMatchup: "CHI @ DET (1:00 PM ET) | PHI @ DAL (4:30 PM ET) | KC @ BUF (8:20 PM ET)",
     tnfKickoffIso: "2026-11-26T01:00:00Z",
-    sundayMainDateLabel: "Wed Nov 25 - Sun Nov 29",
+    sundayMainDateLabel: "Thu Nov 26 - Sun Nov 29",
     mnfMatchup: "Week 12 MNF",
     mnfCutoffIso: "2026-12-01T04:30:00Z",
-    matchupsSummary: "Tonight GB @ LAR (8 PM ET Netflix) | Thu CHI @ DET, PHI @ DAL, KC @ BUF | DEN @ PIT",
+    matchupsSummary: "Thu CHI @ DET (1:00 PM ET), PHI @ DAL (4:30 PM ET), KC @ BUF (8:20 PM ET) | Fri DEN @ PIT",
     startsAtIso: "2026-11-24T04:30:00Z",
     endsAtIso: "2026-12-01T04:30:00Z",
   },
@@ -211,7 +211,7 @@ export const ACTIVE_SLATE_META: ActiveSlateMeta = getActiveSlateMeta();
 export function isPackWindowOpen(windowSlot: PackWindowSlot | string, now: Date = new Date()): boolean {
   const active = resolveActiveNflSlate(now);
   const cutoffMs = Date.parse(active.mnfCutoffIso);
-  if (windowSlot === "TNF" && active.week === 11) {
+  if (windowSlot === "TNF" || windowSlot === "PRIMETIME") {
     return now.getTime() < Date.parse(active.tnfKickoffIso);
   }
   if (windowSlot === "THANKSGIVING_SLATE") {

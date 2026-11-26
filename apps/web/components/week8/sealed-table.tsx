@@ -125,7 +125,7 @@ export function SealedTable({ rows, watch = false, freeLimit }: SealedTableProps
                         href="/packages"
                         className="inline-flex min-h-[44px] items-center rounded border border-[#FF4D2E] px-6 text-xs font-bold uppercase tracking-wider text-[#FF4D2E] hover:bg-[#FF4D2E]/10"
                       >
-                        Unlock Full Card (From $19) →
+                        Unlock Full Card (From $14) →
                       </Link>
                     </form>
                   ) : (

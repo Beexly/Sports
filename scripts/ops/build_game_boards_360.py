@@ -59,8 +59,33 @@ DEFAULT_REMAINING_GAMES = ["SEA@LV", "LAR@ARI", "SF@DAL", "PIT@CIN", "LAC@BAL"]
 def classify_market_suite(market_name: str, period: str = "FULL_GAME") -> str:
     m = market_name.lower()
     p = period.upper()
-    if p in ("1Q", "2Q", "3Q", "4Q", "1H", "2H"):
-        if any(term in m for term in ("passing", "rushing", "receiving", "receptions", "pass completions", "carries")):
+    is_period = p in ("1Q", "2Q", "3Q", "4Q", "1H", "2H") or any(
+        term in m
+        for term in (
+            "1st quarter",
+            "1st half",
+            "first quarter",
+            "first half",
+            "2nd quarter",
+            "3rd quarter",
+            "4th quarter",
+            "2nd half",
+        )
+    )
+    if is_period:
+        if any(
+            term in m
+            for term in (
+                "passing",
+                "rushing",
+                "receiving",
+                "receptions",
+                "pass completions",
+                "carries",
+                "touchdown",
+                "td scorer",
+            )
+        ) and not any(t in m for t in ("spread", "total touches", "team ", "quarter total", "half total")):
             return "1q_1h_player_props"
         return "quarters_halves"
 
@@ -78,9 +103,6 @@ def classify_market_suite(market_name: str, period: str = "FULL_GAME") -> str:
 
     if any(term in m for term in ("tackles", "assists", "sacks", "solo tackles", "defense")):
         return "defense_idp"
-
-    if any(term in m for term in ("1st quarter", "1st half", "first quarter", "first half")):
-        return "1q_1h_player_props"
 
     return "skill_full_game"
 
@@ -215,7 +237,7 @@ def hydrate_game_360_board(
         desc = b_ev.get("description", "")
         # Bovada description format: "Seattle Seahawks @ Las Vegas Raiders" or similar
         words = desc.upper()
-        if (away in words or home in words) and ("@" in words or "VS" in words):
+        if away in words and home in words and ("@" in words or "VS" in words):
             bovada_link = b_ev.get("link", "")
             break
 
@@ -395,7 +417,21 @@ def main():
     scoreboard = json.loads(scoreboard_file.read_text(encoding="utf-8"))
     events = scoreboard.get("events", [])
 
-    target_matchups = [g.strip().upper() for g in args.games.split(",")] if args.games else DEFAULT_REMAINING_GAMES
+    if args.games:
+        target_matchups = [g.strip().upper() for g in args.games.split(",") if g.strip()]
+    else:
+        target_matchups = []
+        for _ev in events:
+            _st = (((_ev.get("status") or {}).get("type") or {}).get("state") or "pre").lower()
+            if _st == "post":
+                continue
+            _cs = ((_ev.get("competitions") or [{}])[0]).get("competitors") or []
+            _hm = next((c.get("team", {}).get("abbreviation", "") for c in _cs if c.get("homeAway") == "home"), "")
+            _aw = next((c.get("team", {}).get("abbreviation", "") for c in _cs if c.get("homeAway") == "away"), "")
+            if _aw and _hm:
+                target_matchups.append(f"{_aw}@{_hm}")
+        if not target_matchups:
+            target_matchups = DEFAULT_REMAINING_GAMES
     print(f"[360-BOARD] Targeting {len(target_matchups)} games for Season {season} Week {week}: {target_matchups}")
 
     tid_map = team_id_map()

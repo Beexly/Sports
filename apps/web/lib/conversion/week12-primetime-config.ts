@@ -1,5 +1,5 @@
 /**
- * Week 12 Primetime (GB @ LAR Tonight 8:00 PM ET Netflix) + Thanksgiving 5-Game Conversion Config
+ * Week 12 Thanksgiving Holiday Slate (CHI @ DET, PHI @ DAL, KC @ BUF, DEN @ PIT) Conversion Config
  * Strictly adheres to GSE Public Copy & Compliance Fence:
  * - Zero banned tout vocabulary or unverified historical banners; ledger proof points to /record
  * - Confidence strictly formatted as XX/100 (never %)
@@ -14,7 +14,7 @@ export const WHOP_CHECKOUT_PLAN_MAP: Record<
     planId: "plan_0hpAyNY6P0kCg",
     checkoutUrl: "https://whop.com/checkout/plan_0hpAyNY6P0kCg",
     priceLabel: "$9",
-    title: "Tonight GB @ LAR Primetime Pack",
+    title: "Week 12 Midweek Primetime Pack",
   },
   "thanksgiving-5game-pack": {
     planId: "plan_7PAdKsKwd0I4e",

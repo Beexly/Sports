@@ -4,22 +4,22 @@ export const runtime = "edge";
 
 const SURFACE_COPY: Record<string, { badge: string; headline: string; subline: string }> = {
   home: {
-    badge: "TONIGHT 8:00 PM ET NETFLIX · GB @ LAR + THANKSGIVING 5-GAME SLATE",
+    badge: "THANKSGIVING TRIPLEHEADER · CHI @ DET · PHI @ DAL · KC @ BUF",
     headline: "Galaxy Sports Edge · Live NFL & Multi-Sport Board",
     subline:
-      "$9 Tonight Pack (+$9 Pro Credit) · $14 Thanksgiving 5-Game · $39/mo Pro Founding · Free /ev Scanner",
+      "$14 Thanksgiving 5-Game · $9 Showdown (+$9 Pro Credit) · $39/mo Pro Founding · Free /ev Scanner",
   },
   ev: {
     badge: "LIVE MULTI-SPORT SCANNER · 3 OPEN PREVIEW EDGES",
     headline: "Real-Time Market Discrepancy & Matchup Scanner",
     subline:
-      "Scored strictly out of 100 · Tonight GB @ LAR ($9) & Thanksgiving 5-Game ($14) Open Now",
+      "Scored strictly out of 100 · Thanksgiving Slate ($14) & Pro Founding ($39/mo) Available Now",
   },
   packages: {
     badge: "INSTANT WHOP ACCESS · CODE SHARP20 FOR 20% OFF",
-    headline: "Tonight GB @ LAR ($9) & 5-Game Thanksgiving Pack ($14)",
+    headline: "Thanksgiving Tripleheader ($14) & Founding Pro ($39/mo)",
     subline:
-      "Includes 72-hour $9 upgrade credit toward $39/mo Pro Founding · Public ledger at /record",
+      "Includes 72-hour upgrade credit toward $39/mo Pro Founding · Public ledger at /record",
   },
   pricing: {
     badge: "FOUNDING MEMBERSHIP & SINGLE-SLATE PASSES",

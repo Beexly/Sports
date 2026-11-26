@@ -804,6 +804,7 @@ def evaluate_qb_neuro_cognitive_processing(
     opp_disguise_rate: float | None = None,
     opp_blitz_rate: float | None = None,
     pocket_voronoi_sq_yds: float = 16.5,
+    qb_name_override: str | None = None,
     repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """Quantify QB Hick-Hyman read latency, blitz hot-route response, and visual load."""
@@ -817,7 +818,7 @@ def evaluate_qb_neuro_cognitive_processing(
     tcache_own = dict(causal["team_ftn_cache"].get(tm_u, {}))
     qb_s = dict(causal["team_qb_stats"].get(tm_u, {}))
 
-    qb_name_resolved = str(qb_s.get("qb_leader_name") or tm_info["qb1_name"])
+    qb_name_resolved = str(qb_name_override or qb_s.get("qb_leader_name") or tm_info["qb1_name"]).strip()
     qb_roster_entry = dict(tm_info.get("qb_roster_map", {})).get(_norm_name(qb_name_resolved))
     exp_y = (
         float(qb_exp_years)
@@ -1176,6 +1177,8 @@ def evaluate_wave34_holistic_matchup_biometrics_and_science(
     wind_mph: float = 5.0,
     humidity_pct: float = 50.0,
     is_indoor: bool | None = None,
+    away_qb_name: str | None = None,
+    home_qb_name: str | None = None,
     repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """Compute bounded Wave 34 holistic matchup biometrics, cognition, bioenergetics & transfers."""
@@ -1191,6 +1194,8 @@ def evaluate_wave34_holistic_matchup_biometrics_and_science(
         bool(is_indoor) if is_indoor is not None else None,
         int(round(temp_f)),
         float(round(wind_mph, 1)),
+        str(away_qb_name or ""),
+        str(home_qb_name or ""),
     )
     if ck in _MATCHUP_CACHE:
         return _MATCHUP_CACHE[ck]
@@ -1218,12 +1223,14 @@ def evaluate_wave34_holistic_matchup_biometrics_and_science(
         qb_team=aw_u,
         opp_team=hm_u,
         as_of_week=as_of_week,
+        qb_name_override=away_qb_name,
         repo_root=repo_root,
     )
     hm_cog = evaluate_qb_neuro_cognitive_processing(
         qb_team=hm_u,
         opp_team=aw_u,
         as_of_week=as_of_week,
+        qb_name_override=home_qb_name,
         repo_root=repo_root,
     )
     bio = evaluate_bioenergetic_nutrition_environment_state(

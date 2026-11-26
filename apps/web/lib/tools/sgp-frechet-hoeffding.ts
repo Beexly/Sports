@@ -36,16 +36,43 @@ export function probToAmericanOdds(prob: number): number {
 
 export function claytonSurvivalCopulaProb(marginals: readonly number[], theta = 0.35): number {
   const th = Math.max(1e-6, Math.min(8.0, theta));
-  const clean = marginals.map((p) => Math.max(1e-8, Math.min(1 - 1e-8, p)));
-  if (clean.length === 0) return 0;
-  let sumPow = 0;
-  for (const p of clean) {
-    sumPow += Math.pow(p, -th) - 1;
+  if (marginals.length === 0) return 0;
+  for (const p of marginals) {
+    if (!Number.isFinite(p)) {
+      throw new Error("claytonSurvivalCopulaProb requires finite leg probabilities");
+    }
   }
-  const joint = Math.pow(Math.max(1e-12, 1 + sumPow), -1 / th);
+  const clean = marginals.map((p) => Math.max(1e-8, Math.min(1 - 1e-8, p)));
+  const independent = clean.reduce((a, b) => a * b, 1);
   const lo = Math.max(0, clean.reduce((a, b) => a + b, 0) - (clean.length - 1));
   const hi = Math.min(...clean);
-  return Math.max(lo, Math.min(hi, joint));
+  if (th <= 1e-5 || clean.length < 2) {
+    return Math.max(lo, Math.min(hi, independent));
+  }
+  const u = clean.map((p) => 1 - p);
+  if (clean.length === 2) {
+    const c = Math.pow(Math.pow(u[0]!, -th) + Math.pow(u[1]!, -th) - 1, -1 / th);
+    const joint = 1 - u[0]! - u[1]! + c;
+    return Math.min(hi, Math.max(Math.max(independent, lo), joint));
+  }
+  if (clean.length <= 10) {
+    let joint = 1;
+    const totalMasks = 1 << clean.length;
+    for (let mask = 1; mask < totalMasks; mask += 1) {
+      let bits = 0;
+      let sumTerm = 0;
+      for (let i = 0; i < clean.length; i += 1) {
+        if ((mask & (1 << i)) !== 0) {
+          bits += 1;
+          sumTerm += Math.pow(u[i]!, -th) - 1;
+        }
+      }
+      const cSub = Math.pow(Math.max(1e-12, 1 + sumTerm), -1 / th);
+      joint += bits % 2 === 1 ? -cSub : cSub;
+    }
+    return Math.min(hi, Math.max(Math.max(independent, lo), joint));
+  }
+  return Math.min(hi, Math.max(independent, lo));
 }
 
 export function computeFrechetHoeffdingSgp(params: {

@@ -101,7 +101,14 @@ export function highamNearestCorrelation(
     throw new Error("rawCorr must be at least 2x2");
   }
   const sym = rawCorr.map((row, i) =>
-    row.map((_, j) => 0.5 * ((rawCorr[i]?.[j] ?? 0) + (rawCorr[j]?.[i] ?? 0))),
+    row.map((_, j) => {
+      const a = rawCorr[i]?.[j] ?? 0;
+      const b = rawCorr[j]?.[i] ?? 0;
+      if (!Number.isFinite(a) || !Number.isFinite(b)) {
+        throw new Error("rawCorr entries must be finite");
+      }
+      return 0.5 * (a + b);
+    }),
   );
   // Symmetric Jacobi diagonalization + clipping iteratively enforces PSD + unit diagonal
   const clipPsd = (mat: number[][]): { psd: number[][]; minEig: number } => {
@@ -318,6 +325,11 @@ export function evaluateFiveRegimeRVineSgp(params: {
   readonly shootoutUpperTailLambda: number;
   readonly minEigenvalue: number;
 } {
+  for (const rawP of params.legExceedanceProbs) {
+    if (!Number.isFinite(rawP)) {
+      throw new Error("legExceedanceProbs must contain only finite probabilities");
+    }
+  }
   const legs = params.legExceedanceProbs.map((p) => Math.min(1, Math.max(0, p)));
   const d = legs.length;
   if (d < 2 || d > 6) {

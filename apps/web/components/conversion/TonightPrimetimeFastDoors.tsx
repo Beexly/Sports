@@ -26,10 +26,10 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center rounded-full bg-emerald-500/20 px-2.5 py-1 text-xs font-semibold text-emerald-300">
-            TONIGHT · 8:00 PM ET NETFLIX
+            THANKSGIVING TRIPLEHEADER · TODAY
           </span>
           <span className="text-xs font-semibold tracking-wide text-sky-300 sm:text-sm">
-            GB @ LAR Primetime + Thu/Fri Thanksgiving 5-Game Slate (CHI @ DET · PHI @ DAL · KC @ BUF · DEN @ PIT)
+            Thu/Fri Thanksgiving 5-Game Slate (CHI @ DET · PHI @ DAL · KC @ BUF · DEN @ PIT)
           </span>
         </div>
         <a
@@ -41,8 +41,8 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
       </div>
 
       <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
-        Start with tonight&apos;s <strong className="text-white">$9 GB @ LAR Pack</strong> and apply your full{" "}
-        <strong className="text-emerald-300">$9 credit toward $39/mo Pro Founding within 72 hours</strong>. Use pre-kickoff code{" "}
+        Unlock today&apos;s <strong className="text-white">$14 Thanksgiving 5-Game Pack</strong> or{" "}
+        <strong className="text-emerald-300">Founding Pro ($39/mo)</strong> (72h single-slate upgrade credit included). Use pre-kickoff code{" "}
         <code className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-amber-300">
           {ACTIVE_PRE_KICKOFF_PROMO_CODE}
         </code>{" "}
@@ -55,7 +55,7 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
           href="/api/packages/checkout?packageSlug=primetime-showdown-pack"
           className="flex min-h-[48px] w-full items-center justify-between rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-sky-500"
         >
-          <span>Tonight GB @ LAR Pack</span>
+          <span>Primetime Showdown Pack</span>
           <span className="rounded-md bg-slate-950/35 px-2 py-0.5 text-xs font-semibold">
             $9 · +$9 Credit
           </span>

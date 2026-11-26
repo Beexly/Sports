@@ -43,7 +43,24 @@ DEFAULT_V68_FEED_OUT = (
 
 
 def _clamp_prob(p: float, eps: float = 1e-6) -> float:
-    return float(min(1.0 - eps, max(eps, float(p))))
+    pf = float(p)
+    if not math.isfinite(pf):
+        raise ValueError(f"Probability must be finite, got {p}")
+    return float(min(1.0 - eps, max(eps, pf)))
+
+
+def _coerce_bool_flag(val: Any, default: bool = False) -> bool:
+    if val is None:
+        return default
+    if isinstance(val, bool):
+        return val
+    if isinstance(val, str):
+        low = val.strip().lower()
+        if low in ("false", "0", "no", "off", ""):
+            return False
+        if low in ("true", "1", "yes", "on"):
+            return True
+    return bool(val)
 
 
 def _american_to_net_payout(american: int | float) -> float:
@@ -373,11 +390,13 @@ def bk604_cftc_exchange_best_execution_and_uc_governed_kpis(
     venues: dict[str, float] = {"sportsbook": round(ev_sb, 8)}
 
     if kalshi_yes_price_cents is not None:
-        q_k = _clamp_prob(float(kalshi_yes_price_cents) / 100.0, 0.01)
-        fee_taker = 0.07 * q_k * (1.0 - q_k)
-        fee_maker = 0.0175 * q_k * (1.0 - q_k)
-        venues["kalshi_taker"] = round((p - q_k - fee_taker) / (q_k + fee_taker), 8)
-        venues["kalshi_maker"] = round((p - q_k - fee_maker) / (q_k + fee_maker), 8)
+        cents_f = float(kalshi_yes_price_cents)
+        if math.isfinite(cents_f) and 0.0 < cents_f < 100.0:
+            q_k = _clamp_prob(cents_f / 100.0, 0.01)
+            fee_taker = 0.07 * q_k * (1.0 - q_k)
+            fee_maker = 0.0175 * q_k * (1.0 - q_k)
+            venues["kalshi_taker"] = round((p - q_k - fee_taker) / (q_k + fee_taker), 8)
+            venues["kalshi_maker"] = round((p - q_k - fee_maker) / (q_k + fee_maker), 8)
 
     if novig_american_odds is not None:
         b_nv = _american_to_net_payout(novig_american_odds)
@@ -401,8 +420,8 @@ def bk604_cftc_exchange_best_execution_and_uc_governed_kpis(
             r
             for r in settled_ledger_rows
             if str(r.get("settlement_status") or "").upper() == "SETTLED"
-            and bool(r.get("eligible_for_learning", True)) is True
-            and bool(r.get("batch_voided", False)) is False
+            and _coerce_bool_flag(r.get("eligible_for_learning", True), True) is True
+            and _coerce_bool_flag(r.get("batch_voided", False), False) is False
         ]
         wins = sum(1 for r in valid if str(r.get("outcome_code") or "").upper() == "WIN")
         losses = sum(1 for r in valid if str(r.get("outcome_code") or "").upper() == "LOSS")

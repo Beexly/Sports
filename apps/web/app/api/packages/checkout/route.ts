@@ -14,6 +14,7 @@ import {
   singleSlateCheckoutAvailability,
   membershipCheckoutAvailability,
 } from "@/lib/packages/two-door-offers";
+import { isPackWindowOpen } from "@/lib/packages/current-slate-meta";
 import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
 import { trackConversionFunnelEvent } from "@/lib/packages/member-delivery";
 
@@ -443,6 +444,22 @@ async function handleSingleSlateCheckout(
     return NextResponse.json(
       { error: `Package with slug '${ctx.packageSlug}' not found in catalog.` },
       { status: 404, headers: CORS_HEADERS },
+    );
+  }
+  if (!isPackWindowOpen(offer.windowSlot)) {
+    if (ctx.isFormSubmit) {
+      return NextResponse.redirect(
+        `${ctx.origin}/packages?checkout=closed#${offer.slug}`,
+        303,
+      );
+    }
+    return NextResponse.json(
+      {
+        checkoutEnabled: false,
+        officialPlayCount: 0,
+        reason: "This single-slate window has kicked off or closed. Active Thanksgiving and Pro passes remain open.",
+      },
+      { status: 503, headers: CORS_HEADERS },
     );
   }
   const tier = ctx.creditBack ? "credit-back" : "standard";

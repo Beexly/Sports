@@ -24,27 +24,27 @@ export const metadata: Metadata = {
   description:
     "Unified Whop checkout for Galaxy Sports Edge: continuous multi-sport +EV Scanner & Sniper 5 Pro Membership, or Stage-5 gated single-slate NFL packs with free pass reasoning.",
   openGraph: {
-    title: "Tonight GB @ LAR ($9) & Thanksgiving 5-Game ($14) | Galaxy Sports Edge",
+    title: "Thanksgiving Tripleheader ($14) & Week 12 NFL Packs | Galaxy Sports Edge",
     description:
-      "1-click Whop checkout with 72-hour $9 upgrade credit toward $39/mo Pro Founding. Public graded ledger on /record.",
+      "1-click Whop checkout with 72-hour upgrade credit toward $39/mo Pro Founding. Public graded ledger on /record.",
     url: "https://www.galaxysportsedge.com/packages",
     siteName: "Galaxy Sports Edge",
     type: "website",
     images: [
       {
-        url: "https://www.galaxysportsedge.com/api/og?page=packages&v=20261125-w12",
+        url: "https://www.galaxysportsedge.com/api/og?page=packages&v=20261126-w12",
         width: 1200,
         height: 630,
-        alt: "Tonight GB @ LAR ($9) & Thanksgiving 5-Game ($14)",
+        alt: "Thanksgiving Tripleheader ($14) & Week 12 NFL Packs",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tonight GB @ LAR ($9) & Thanksgiving 5-Game ($14) | Galaxy Sports Edge",
+    title: "Thanksgiving Tripleheader ($14) & Week 12 NFL Packs | Galaxy Sports Edge",
     description:
-      "1-click Whop checkout with 72-hour $9 upgrade credit toward $39/mo Pro Founding. Public graded ledger on /record.",
-    images: ["https://www.galaxysportsedge.com/api/og?page=packages&v=20261125-w12"],
+      "1-click Whop checkout with 72-hour upgrade credit toward $39/mo Pro Founding. Public graded ledger on /record.",
+    images: ["https://www.galaxysportsedge.com/api/og?page=packages&v=20261126-w12"],
   },
 };
 
@@ -103,19 +103,19 @@ export default async function PackagesPage(): Promise<JSX.Element> {
             data-testid="tonight-kickoff-urgent-bar"
             className="mt-7 flex flex-wrap items-center gap-3 border border-plasma/50 bg-eclipse p-4"
           >
-            <span className={`${eyebrow} text-plasma`}>Tonight 8 PM ET (Netflix) · Live 1-Click Checkout</span>
+            <span className={`${eyebrow} text-plasma`}>Thanksgiving Tripleheader · Live 1-Click Checkout</span>
             <div className="flex flex-wrap gap-2.5 sm:ml-auto">
               <a
-                href="/api/packages/checkout?packageSlug=primetime-showdown-pack"
+                href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
                 className="bg-plasma px-4 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-plasma-ink hover:bg-plasma-glow"
               >
-                GB @ LAR Pack · $9
+                Thanksgiving 5-Game · $14
               </a>
               <a
-                href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+                href="/api/packages/checkout?packageSlug=primetime-showdown-pack"
                 className="border border-plasma px-4 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-ion-white hover:bg-plasma/20"
               >
-                Thanksgiving 5-Game · $14
+                Primetime Showdown · $9
               </a>
               <a
                 href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"

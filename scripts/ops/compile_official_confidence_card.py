@@ -344,7 +344,17 @@ def compile_official_card_from_dossier(
         or {}
     )
 
-    kickoff_utc = str(dossier.get("kickoff_utc") or "").strip()
+    s1a = (
+        dossier.get("stage1a_coaching_mind_and_schemes")
+        or dossier.get("stage1a_coaching_film_and_matchup")
+        or dossier.get("stage1a")
+        or {}
+    )
+    kickoff_utc = str(
+        dossier.get("kickoff_utc")
+        or ((s1a.get("matchup_environment") or {}).get("kickoff_utc"))
+        or ""
+    ).strip()
     if not kickoff_utc:
         venues = s0.get("venues") or {}
         if isinstance(venues, dict):
@@ -357,6 +367,10 @@ def compile_official_card_from_dossier(
         for x in (s0.get("excluded_players_union") or [])
         if str(x).strip()
     }
+    for _ex_item in (s0.get("excluded_players") or []):
+        _ex_nm = _ex_item.get("name") if isinstance(_ex_item, dict) else _ex_item
+        if str(_ex_nm or "").strip():
+            excluded_norm.add(str(_ex_nm).strip().lower())
     questionable_s0_norm = {
         str(qp.get("name") or "").strip().lower()
         for qp in (s0.get("questionable_players") or [])

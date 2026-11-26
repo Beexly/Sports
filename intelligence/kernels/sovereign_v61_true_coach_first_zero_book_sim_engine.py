@@ -670,6 +670,8 @@ def _load_live_multifeed_or_snapshot_weather(
 ) -> Optional[Dict[str, Any]]:
     aw_d = _display_team(away_team)
     hm_d = _display_team(home_team)
+    candidates: List[Dict[str, Any]] = []
+
     if int(week) == 12:
         mf_path = repo_root / "data" / "engine" / "week12_live_multifeed_context_2026_11_25.json"
         if mf_path.is_file():
@@ -688,7 +690,7 @@ def _load_live_multifeed_or_snapshot_weather(
                             parts = t_part.split(":")
                             if len(parts) >= 2:
                                 ko_hr = float(parts[0]) + float(parts[1]) / 60.0
-                        return {
+                        candidates.append({
                             "stadium": str(g.get("stadium") or ""),
                             "kickoff_utc": ko_utc,
                             "kickoff_hour_utc": round(ko_hr, 3),
@@ -703,7 +705,8 @@ def _load_live_multifeed_or_snapshot_weather(
                             "surface_pressure_hpa": float(wx.get("surface_pressure_hpa", 1013.25)),
                             "crew_dpi_per_game": float((g.get("referee") or {}).get("dpi_per_game", 1.14)),
                             "source": str(wx.get("source") or "week12_live_multifeed"),
-                        }
+                        })
+                        break
             except Exception:
                 pass
 
@@ -713,43 +716,47 @@ def _load_live_multifeed_or_snapshot_weather(
             snap = json.loads(snap_path.read_text(encoding="utf-8"))
             sb = snap.get("scoreboard") or {}
             snap_wk = sb.get("week")
-            if snap_wk is not None and int(snap_wk) != int(week):
-                return None
-            as_of = str(snap.get("generated_at_utc") or "")
-            for g in sb.get("games") or []:
-                if _display_team(str(g.get("away_team", ""))) == aw_d and _display_team(str(g.get("home_team", ""))) == hm_d:
-                    wx = dict(g.get("weather") or {})
-                    ko_utc = str(g.get("kickoff_utc") or "")
-                    if as_of and ko_utc and as_of > ko_utc:
-                        return None
-                    ko_hr = 18.0
-                    if "T" in ko_utc:
-                        t_part = ko_utc.split("T", 1)[1].rstrip("Z")
-                        parts = t_part.split(":")
-                        if len(parts) >= 2:
-                            ko_hr = float(parts[0]) + float(parts[1]) / 60.0
-                    ref_d = dict(g.get("referee") or {})
-                    pen_pg = float(ref_d.get("crew_penalties_per_game") or 12.0)
-                    dpi_pg = float(np.clip(1.14 * (pen_pg / 12.0), 0.75, 1.85))
-                    return {
-                        "stadium": str(g.get("venue") or ""),
-                        "kickoff_utc": ko_utc,
-                        "kickoff_hour_utc": round(ko_hr, 3),
-                        "as_of_utc": as_of,
-                        "is_indoor": bool(g.get("indoor", False)),
-                        "roof_posture": str(g.get("roof") or ("dome" if g.get("indoor") else "outdoors")),
-                        "temp_f": float(wx["temp_f"]) if wx.get("temp_f") is not None else 70.0,
-                        "humidity_pct": float(wx.get("rel_humidity_pct", 45.0)),
-                        "wind_mph": float(wx.get("wind_mph", 0.0)),
-                        "wind_gust_mph": float(wx.get("wind_gust_mph", wx.get("wind_mph", 0.0))),
-                        "precip_prob_pct": float(wx.get("precip_in", 0.0)) * 100.0,
-                        "surface_pressure_hpa": float(wx.get("surface_pressure_hpa", 1013.25)),
-                        "crew_dpi_per_game": round(dpi_pg, 3),
-                        "source": str(g.get("weather_source") or "current_nfl_context_snapshot"),
-                    }
+            if snap_wk is None or int(snap_wk) == int(week):
+                as_of = str(snap.get("generated_at_utc") or "")
+                for g in sb.get("games") or []:
+                    if _display_team(str(g.get("away_team", ""))) == aw_d and _display_team(str(g.get("home_team", ""))) == hm_d:
+                        wx = dict(g.get("weather") or {})
+                        ko_utc = str(g.get("kickoff_utc") or "")
+                        if as_of and ko_utc and as_of > ko_utc:
+                            continue
+                        ko_hr = 18.0
+                        if "T" in ko_utc:
+                            t_part = ko_utc.split("T", 1)[1].rstrip("Z")
+                            parts = t_part.split(":")
+                            if len(parts) >= 2:
+                                ko_hr = float(parts[0]) + float(parts[1]) / 60.0
+                        ref_d = dict(g.get("referee") or {})
+                        pen_pg = float(ref_d.get("crew_penalties_per_game") or 12.0)
+                        dpi_pg = float(np.clip(1.14 * (pen_pg / 12.0), 0.75, 1.85))
+                        candidates.append({
+                            "stadium": str(g.get("venue") or ""),
+                            "kickoff_utc": ko_utc,
+                            "kickoff_hour_utc": round(ko_hr, 3),
+                            "as_of_utc": as_of,
+                            "is_indoor": bool(g.get("indoor", False)),
+                            "roof_posture": str(g.get("roof") or ("dome" if g.get("indoor") else "outdoors")),
+                            "temp_f": float(wx["temp_f"]) if wx.get("temp_f") is not None else 70.0,
+                            "humidity_pct": float(wx.get("rel_humidity_pct", 45.0)),
+                            "wind_mph": float(wx.get("wind_mph", 0.0)),
+                            "wind_gust_mph": float(wx.get("wind_gust_mph", wx.get("wind_mph", 0.0))),
+                            "precip_prob_pct": float(wx.get("precip_in", 0.0)) * 100.0,
+                            "surface_pressure_hpa": float(wx.get("surface_pressure_hpa", 1013.25)),
+                            "crew_dpi_per_game": round(dpi_pg, 3),
+                            "source": str(g.get("weather_source") or "current_nfl_context_snapshot"),
+                        })
+                        break
         except Exception:
-            return None
-    return None
+            pass
+
+    if not candidates:
+        return None
+    candidates.sort(key=lambda c: str(c.get("as_of_utc") or ""), reverse=True)
+    return candidates[0]
 
 
 _load_week12_live_multifeed_weather = _load_live_multifeed_or_snapshot_weather

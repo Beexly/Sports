@@ -346,7 +346,7 @@ test("buildSubReplyLink contains the room dossier link", () => {
     summary: "Full snap-by-snap trajectory:",
   });
 
-  assert.ok(sub.text.includes("https://galaxyedge.ai/room/det-gb-2026-w9"));
+  assert.ok(sub.text.includes("https://www.galaxysportsedge.com/room/det-gb-2026-w9"));
   assert.ok(sub.text.length <= 280);
 });
 
@@ -374,7 +374,7 @@ test("generateSamHoppenReply generates high-signal reply with zero links in root
   assert.ok(plan.rootTweet.text.length <= 280);
 
   // Sub-reply carries link
-  assert.ok(plan.subReply.text.includes("galaxyedge.ai/room/det-gb-2026-w9"));
+  assert.ok(plan.subReply.text.includes("www.galaxysportsedge.com/room/det-gb-2026-w9"));
 });
 
 test("generateFantasyPointsReply generates separation context with zero links in root", () => {
@@ -498,7 +498,7 @@ test("dispatchSniperReply dispatches root reply and sub-reply when governed appr
     assert.deepEqual(sentPosts[0].reply, { in_reply_to_tweet_id: "sam-tweet-99" });
     // Sub-reply replies to root post
     assert.deepEqual(sentPosts[1].reply, { in_reply_to_tweet_id: "tweet-1" });
-    assert.ok(sentPosts[1].text.includes("galaxyedge.ai/room/det-gb-2026-w9"));
+    assert.ok(sentPosts[1].text.includes("www.galaxysportsedge.com/room/det-gb-2026-w9"));
   } finally {
     if (oldEnv !== undefined) {
       process.env.MUSE_X_PUBLISH_APPROVED = oldEnv;

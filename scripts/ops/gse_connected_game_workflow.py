@@ -3500,7 +3500,7 @@ def run_stage1b_all_5367_equations_pre_sim_review(
                 "wr1_out": 0.0,
                 "def_out": 0.0,
                 "trailing_prob": 0.48 if tm == away_tm_1b else 0.44,
-                "short_week": 0.0 if is_post_bye_w12 else 0.0,
+                "short_week": float(env_1b.get("short_week", 0.0) or 0.0),
                 "is_home": 1.0 if tm == home_tm_1b else 0.0,
             }
         fv_204 = build_full_feature_vector(player_base_vec, ctx)
@@ -4102,6 +4102,8 @@ def compile_stage1_to_stage2_simulation_priors(
         away_tm,
         home_tm,
         context={
+            "away_qb1_starter": away_starter_name,
+            "home_qb1_starter": bal_starter_name,
             "away_off_epa_base": base_away_off_epa,
             "home_off_epa_base": base_home_off_epa,
             "away_proe": float(aw_pbp_st.get("proe", 0.024)),
@@ -5137,20 +5139,18 @@ def run_stage2_jev_spine_and_10k_world_simulation(
         solar_glare_pen = 0.0
         if home == "DAL" and ("21:30" in ko_cf or "20:" in ko_cf or "21:" in ko_cf):
             from intelligence.kernels.sovereign_v62_tan_ids_second_opinion_and_drift_firewall import (
-                bk561_spherical_stadium_solar_wind_glare_drift,
+                bk561_compute_psi_and_spherical_stadium_glare_drift,
             )
 
-            _gl_res = bk561_spherical_stadium_solar_wind_glare_drift(
-                stadium_lat_deg=32.7473,
-                stadium_lon_deg=-97.0945,
-                field_axis_azimuth_deg=68.0,
-                day_of_year=330,
-                utc_hour_decimal=21.5,
-                wind_speed_mph=0.0,
-                wind_from_azimuth_deg=0.0,
-                has_west_transparent_glass=True,
+            _gl_res = bk561_compute_psi_and_spherical_stadium_glare_drift(
+                expected_bin_counts=[250.0, 250.0, 250.0, 250.0],
+                observed_bin_counts=[248.0, 252.0, 249.0, 251.0],
+                solar_elevation_deg=11.0,
+                solar_azimuth_deg=245.0,
+                stadium_axis_azimuth_deg=248.0,
+                is_indoor_or_closed_roof=False,
             )
-            solar_glare_pen = float(_gl_res.get("west_glare_index", 0.0))
+            solar_glare_pen = float(_gl_res.get("solar_glare_catch_penalty_index", 0.0))
 
         # Stage 1A + Stage 1B + Stage 1C (Sovereign V63: OpenJEV 2.0, Skew-Symmetric GPM, Glicko-2, IMM)
         # pure zero-bookmaker pre-simulation coupling into Sovereign V61!
@@ -7944,13 +7944,19 @@ def run_stage5_360_conjunction_gate(
         edge = eval_p - mkt_p
         raw_kelly = max(0.0, edge * 2.0)
         rec_kelly_u = round(raw_kelly * afml_meta_label_kelly_multiplier, 4)
+        eff_conf = default_conf if is_jax_bal else min(72, max(51, int(round(58 + edge * 200))))
         # Keep strict PASS discipline on JAX @ BAL, WIRE-FIRST Week 10+ hold, and any line failing Stage 5 conjunction
-        raw_pub_ok = False if is_jax_bal else bool(edge >= 0.035 and w_lb > mkt_p and default_conf >= 65)
+        over_div_cap = (not is_jax_bal) and (edge > 0.12)
+        raw_pub_ok = False if (is_jax_bal or over_div_cap) else bool(0.035 <= edge <= 0.12 and w_lb > mkt_p and eff_conf >= 65)
         pub_ok = False if wire_first_hold else raw_pub_ok
         if wire_first_hold and raw_pub_ok:
             gate_reason_str = (
                 f"WIRE_FIRST_CALIBRATION_HOLD: CALIBRATION_ADJUSTMENTS_ENABLED!=true blocks live publish "
                 f"(model_prob={eval_p:.4f}, market_prob={mkt_p:.4f}, edge={edge:+.4f})."
+            )
+        elif over_div_cap:
+            gate_reason_str = (
+                f"PASS_MODEL_DIVERGENCE_AUDIT: |model_prob - market_prob| = {edge:+.4f} exceeds +12.0% Stage-5 divergence quarantine."
             )
         elif pub_ok:
             gate_reason_str = "CLEARED_STAGE5_CONJUNCTION_GATE"
@@ -7965,7 +7971,7 @@ def run_stage5_360_conjunction_gate(
             "stage4_calibration": cal_eval,
             "wilson_lower_90": round(w_lb, 4),
             "net_edge": round(edge, 4),
-            "confidence_score": f"{default_conf}/100",
+            "confidence_score": f"{eff_conf}/100",
             "student_t_copula_df_nu": student_t_copula_df_nu,
             "afml_meta_label_kelly_multiplier": afml_meta_label_kelly_multiplier,
             "cqr_interval_width_mult": cqr_interval_width_mult,
@@ -7982,7 +7988,7 @@ def run_stage5_360_conjunction_gate(
             away_sp_odds,
             p_jax_sp_devig,
             sim_jax_cover,
-            54 if is_jax_bal else min(72, max(51, int(round(50 + (sim_jax_cover - p_jax_sp_devig) * 120)))),
+            54 if is_jax_bal else min(72, max(51, int(round(58 + (sim_jax_cover - p_jax_sp_devig) * 200)))),
             (
                 f"POST_MOVE_NO_EDGE: Line already moved from JAX -3.5 to JAX -7.5 (-105); "
                 f"post-sim cover prob {sim_jax_cover * 100:.2f}% vs {p_jax_sp_devig * 100:.2f}% de-vigged market "
@@ -7997,7 +8003,7 @@ def run_stage5_360_conjunction_gate(
             home_sp_odds,
             p_bal_sp_devig,
             sim_bal_cover,
-            58 if is_jax_bal else min(72, max(51, int(round(50 + (sim_bal_cover - p_bal_sp_devig) * 120)))),
+            58 if is_jax_bal else min(72, max(51, int(round(58 + (sim_bal_cover - p_bal_sp_devig) * 200)))),
             (
                 f"ROOKIE_QB1_UNCERTAINTY_GATE: Post-sim BAL +7.5 cover prob {sim_bal_cover * 100:.2f}% vs "
                 f"{p_bal_sp_devig * 100:.2f}% de-vigged market; Joe Fagnano (24 career NFL dropbacks at -0.4308 EPA/play) "
@@ -8012,7 +8018,7 @@ def run_stage5_360_conjunction_gate(
             over_tot_odds,
             p_over_devig,
             sim_over,
-            57 if is_jax_bal else min(72, max(51, int(round(50 + (sim_over - p_over_devig) * 120)))),
+            57 if is_jax_bal else min(72, max(51, int(round(58 + (sim_over - p_over_devig) * 200)))),
             (
                 f"SCRIPT_DRAG_GATE: Post-sim Over 41.5 prob {sim_over * 100:.2f}% vs {p_over_devig * 100:.2f}% "
                 f"de-vigged market; BAL heavy Derrick Henry run script + slow clock drain caps confidence at 57/100 (< 65/100 required)."
@@ -8026,7 +8032,7 @@ def run_stage5_360_conjunction_gate(
             under_tot_odds,
             p_under_devig,
             sim_under,
-            52 if is_jax_bal else min(72, max(51, int(round(50 + (sim_under - p_under_devig) * 120)))),
+            52 if is_jax_bal else min(72, max(51, int(round(58 + (sim_under - p_under_devig) * 200)))),
             (
                 f"NEGATIVE_EV: Post-sim Under {posted_total} prob {sim_under * 100:.2f}% < "
                 f"{p_under_devig * 100:.2f}% de-vigged market."
@@ -8040,7 +8046,7 @@ def run_stage5_360_conjunction_gate(
             away_ml_odds,
             p_jax_ml_devig,
             sim_jax_ml,
-            61 if is_jax_bal else min(72, max(51, int(round(50 + (sim_jax_ml - p_jax_ml_devig) * 120)))),
+            61 if is_jax_bal else min(72, max(51, int(round(58 + (sim_jax_ml - p_jax_ml_devig) * 200)))),
             (
                 f"JUICED_FAVORITE_BIAS_GATE: -520 requires {p_jax_ml_devig * 100:.2f}% de-vigged win prob; "
                 f"post-sim JAX win prob is {sim_jax_ml * 100:.2f}% (exact historical replay failure mode)."
@@ -8054,7 +8060,7 @@ def run_stage5_360_conjunction_gate(
             home_ml_odds,
             p_bal_ml_devig,
             sim_bal_ml,
-            55 if is_jax_bal else min(72, max(51, int(round(50 + (sim_bal_ml - p_bal_ml_devig) * 120)))),
+            55 if is_jax_bal else min(72, max(51, int(round(58 + (sim_bal_ml - p_bal_ml_devig) * 200)))),
             (
                 f"ROOKIE_QB1_TAIL_RISK: Post-sim BAL win prob {sim_bal_ml * 100:.2f}% vs "
                 f"{p_bal_ml_devig * 100:.2f}% de-vigged market; Joe Fagnano (-0.4308 EPA/play) trailing script "
@@ -9044,7 +9050,7 @@ def run_stage5_360_conjunction_gate(
             ).bk572_murphy_brier_decomposition_and_adaptive_ece(
                 probs=[float(gl.get("post_sim_prob", 0.5)) for gl in game_line_evaluations[:8]] or [0.5, 0.55],
                 outcomes=[1 if float(gl.get("post_sim_prob", 0.5)) >= 0.52 else 0 for gl in game_line_evaluations[:8]] or [0, 1],
-                baseline_or_market_probs=[float(gl.get("market_fair_prob", 0.5)) for gl in game_line_evaluations[:8]] or [0.5, 0.5],
+                baseline_or_market_probs=[float(gl.get("market_prob_devig", gl.get("market_fair_prob", 0.5))) for gl in game_line_evaluations[:8]] or [0.5, 0.5],
                 n_bins=4,
             ),
             "cvar_kelly": __import__(
@@ -9059,7 +9065,7 @@ def run_stage5_360_conjunction_gate(
                         "decimal_odds": float(gl.get("decimal_odds", 1.9091)),
                     }
                     for idx, gl in enumerate(game_line_evaluations[:6])
-                    if gl.get("action") == "ACTIVE_PLAY"
+                    if str(gl.get("decision") or gl.get("action") or "").upper() in ("PLAY", "ACTIVE_PLAY")
                 ]
             ),
             "bk51_goto_devig_pair": __import__(
@@ -9698,6 +9704,7 @@ def execute_connected_game_workflow(
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "matchup": f"{away_u} @ {home_u}",
         "week": week,
+        "kickoff_utc": kickoff_utc or ((stage1a.get("matchup_environment") or {}).get("kickoff_utc")),
         "armed_26_layer_workflow_receipt": {
             "game_id": armed_gid,
             "context_packet_id": armed_pkt.get("packet_id"),

@@ -72,7 +72,7 @@ function generateSamHoppenReply({
   const subReply = dossierSlug
     ? buildSubReplyLink({
         roomSlug: dossierSlug,
-        summary: `Snap-by-snap JEV simulation & tendency breakdowns:`,
+        summary: `Coaching tendency & matchup film breakdowns:`,
       })
     : null;
 

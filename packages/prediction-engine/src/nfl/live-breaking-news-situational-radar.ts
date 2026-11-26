@@ -349,6 +349,9 @@ function clamp(v: number, lo: number, hi: number): number {
 export function evaluateTeamLiveSituationalDisruption(
   input: TeamLiveSituationalDisruptionInput,
 ): TeamLiveSituationalDisruptionResult {
+  if (!input || typeof input.team !== "string" || !input.team.trim()) {
+    throw new Error("TeamLiveSituationalDisruptionInput.team is required");
+  }
   const team = input.team.trim().toUpperCase();
   const knownQb1 = (input.knownQb1 ?? "").trim();
   const triggered = new Map<

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -71,7 +72,7 @@ def test_v67_regin_treenav_provenance_chain_and_ltv_funding() -> None:
     assert ltv["ltv_lift_pct"] > 30.0
 
 
-def test_python_to_typescript_exact_parity_across_all_6_v67_kernels() -> None:
+def test_python_to_typescript_exact_parity_across_all_6_v67_kernels(tmp_path: Path) -> None:
     x_base = [[1.0, 0.3, -0.2], [0.4, -0.5, 0.8], [-0.6, 0.7, 0.1], [0.2, 0.1, -0.7]]
     y_base = [0.5, -0.1, 0.3, -0.2]
     x_new = [[0.8, -0.2, 0.4], [-0.3, 0.6, -0.5]]
@@ -102,6 +103,9 @@ def test_python_to_typescript_exact_parity_across_all_6_v67_kernels() -> None:
     )
     py592 = bk592_pro_retention_ltv_and_nondilutive_grant_scorer()
 
+    ts_mod_uri = (
+        REPO_ROOT / "packages" / "prediction-engine" / "src" / "nfl" / "sovereign-v67-flame-regin-trap-radar.ts"
+    ).as_uri()
     ts_script = """
 import {
   bk587FlameIncrementalCholeskyRidgeUpdater,
@@ -109,7 +113,7 @@ import {
   bk589YaraAstBookmakerTrapRadar,
   bk591CryptographicStageProvenanceDriftChain,
   bk592ProRetentionLtvAndNondilutiveGrantScorer,
-} from "./packages/prediction-engine/src/nfl/sovereign-v67-flame-regin-trap-radar.ts";
+} from "__TS_MOD_URI__";
 
 const r587 = bk587FlameIncrementalCholeskyRidgeUpdater({
   xBase: [[1.0, 0.3, -0.2], [0.4, -0.5, 0.8], [-0.6, 0.7, 0.1], [0.2, 0.1, -0.7]],
@@ -143,8 +147,16 @@ const r591 = bk591CryptographicStageProvenanceDriftChain({
 const r592 = bk592ProRetentionLtvAndNondilutiveGrantScorer();
 console.log(JSON.stringify({ r587, r588, r589, r591, r592 }));
 """
+    ts_file = tmp_path / "v67_parity_check.ts"
+    ts_file.write_text(ts_script.replace("__TS_MOD_URI__", ts_mod_uri), encoding="utf-8")
+    local_tsx = REPO_ROOT / "node_modules" / ".bin" / "tsx.cmd"
+    if local_tsx.is_file():
+        cmd = [str(local_tsx), str(ts_file)]
+    else:
+        npx_exe = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
+        cmd = [npx_exe, "tsx", str(ts_file)]
     proc = subprocess.run(
-        ["npx", "tsx", "-e", ts_script],
+        cmd,
         cwd=str(REPO_ROOT),
         capture_output=True,
         text=True,

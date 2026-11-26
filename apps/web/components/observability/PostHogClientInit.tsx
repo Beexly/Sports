@@ -42,6 +42,13 @@ export function PostHogClientInit(): null {
 
     async function identifyAuthenticatedUser() {
       try {
+        const previousUserId = sessionStorage.getItem(identityStorageKey);
+        const hasSessionCookie =
+          typeof document !== "undefined" &&
+          /(?:next-auth|authjs)\.session-token=/.test(document.cookie);
+        if (!hasSessionCookie && !previousUserId) {
+          return;
+        }
         const response = await fetch("/api/auth/session");
         if (!response.ok) return;
         const session = (await response.json()) as AuthSession;

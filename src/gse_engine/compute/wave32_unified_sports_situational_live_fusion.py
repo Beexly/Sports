@@ -879,6 +879,8 @@ def evaluate_wave32_unified_sports_situational_live_fusion(
     humidity_pct: float = 50.0,
     away_rest_days: float | None = None,
     home_rest_days: float = 7.0,
+    away_qb_name: str | None = None,
+    home_qb_name: str | None = None,
     enforce_sim_hold: bool = True,
     repo_root: Path | None = None,
 ) -> dict[str, Any]:
@@ -914,6 +916,8 @@ def evaluate_wave32_unified_sports_situational_live_fusion(
         round(float(humidity_pct), 1),
         round(eff_away_rest, 1),
         round(float(home_rest_days), 1),
+        str(away_qb_name or ""),
+        str(home_qb_name or ""),
     )
     cached = _WAVE32_FUSION_CACHE.get(cache_key)
     if cached is not None:
@@ -1071,6 +1075,8 @@ def evaluate_wave32_unified_sports_situational_live_fusion(
         wind_mph=float(effective_wind_mph),
         humidity_pct=float(humidity_pct),
         is_indoor=bool(is_indoor),
+        away_qb_name=away_qb_name,
+        home_qb_name=home_qb_name,
         repo_root=root,
     )
     w34_d = w34["stage2_deltas"]

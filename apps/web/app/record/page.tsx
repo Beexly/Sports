@@ -82,7 +82,7 @@ export default function RecordPage(): JSX.Element {
                 Active Release Baseline · 2026-11-25 Cutover (Week 12 Holiday Slate)
               </p>
               <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-ion-white">
-                0-0-0 Walk-Forward Live Slate · Starting Tonight GB @ LAR
+                0-0-0 Walk-Forward Live Slate · Week 12 Thanksgiving Tripleheader
               </h2>
             </div>
             <span className="rounded border border-verify/40 bg-verify/10 px-3 py-1 font-mono text-[11px] font-semibold text-verify">
@@ -101,7 +101,7 @@ export default function RecordPage(): JSX.Element {
             <StatCard
               label="Active release baseline"
               value="0-0-0"
-              sub="Clean walk-forward cutover starting tonight GB @ LAR (8:00 PM ET Netflix) + Thanksgiving holiday matchups."
+              sub="Clean walk-forward cutover covering Week 12 Thanksgiving Tripleheader (CHI @ DET, PHI @ DAL, KC @ BUF) and Sunday main slate."
               tone="text-verify"
             />
             <StatCard
@@ -214,14 +214,14 @@ export default function RecordPage(): JSX.Element {
             </code>{" "}
             and{" "}
             <code className="rounded bg-eclipse px-1.5 py-0.5 font-mono text-xs text-verify">
-              compile_week12_sovereign_sealed_slate_and_receipt.py
+              our signed pre-kickoff slate receipt check
             </code>
             . Every aggregate and pre-kickoff SHA-256 hash is re-derived deterministically. Staking:{" "}
             {ledger.scope.staking}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/packages" className="btn btn-primary">
-              Tonight&apos;s Week 12 Packs
+              Week 12 Thanksgiving Packs
             </Link>
             <Link href="/calibration" className="btn btn-ghost">
               Calibration progress

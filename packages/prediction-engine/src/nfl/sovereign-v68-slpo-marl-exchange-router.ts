@@ -470,7 +470,12 @@ export function bk604CftcExchangeBestExecutionRouter(params: {
   const evSb = p * bSb - (1 - p);
   const venues: Record<string, number> = { sportsbook: roundTo(evSb, 8) };
 
-  if (params.kalshiYesPriceCents !== undefined) {
+  if (
+    params.kalshiYesPriceCents !== undefined &&
+    Number.isFinite(params.kalshiYesPriceCents) &&
+    params.kalshiYesPriceCents > 0 &&
+    params.kalshiYesPriceCents < 100
+  ) {
     const qK = clampProb(params.kalshiYesPriceCents / 100, 0.01);
     const feeTaker = 0.07 * qK * (1 - qK);
     const feeMaker = 0.0175 * qK * (1 - qK);

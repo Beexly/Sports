@@ -392,3 +392,20 @@ def test_sovereign_v68_kernels_uc_kpis_and_mcp_123_tools() -> None:
     assert r1["ok"] is True
     r2 = json.loads(srv.call_tool("gse_route_best_execution_venue_v68", {"fair_win_prob": 0.56, "sportsbook_american_odds": -110, "novig_american_odds": -102})["content"][0]["text"])
     assert r2["ok"] is True and r2["execution_alpha_bps_vs_sportsbook"] > 0
+
+    # Regression hardening: NaN probabilities fail closed; Kalshi 0c excluded; string bools parsed accurately
+    with pytest.raises(ValueError, match="finite"):
+        bk600_slpo_ternary_reference_abstain_calibrator(float("nan"), 0.50)
+    k0 = bk604_cftc_exchange_best_execution_and_uc_governed_kpis(
+        fair_win_prob=0.55,
+        sportsbook_american_odds=-110,
+        kalshi_yes_price_cents=0.0,
+        settled_ledger_rows=[
+            {"settlement_status": "SETTLED", "eligible_for_learning": "false", "batch_voided": "false", "outcome_code": "WIN", "staked_units": 1.0, "net_profit_units": 1.0},
+            {"settlement_status": "SETTLED", "eligible_for_learning": "true", "batch_voided": "true", "outcome_code": "WIN", "staked_units": 1.0, "net_profit_units": 1.0},
+            {"settlement_status": "SETTLED", "eligible_for_learning": "true", "batch_voided": "false", "outcome_code": "LOSS", "staked_units": 0.5, "net_profit_units": -0.5},
+        ],
+    )
+    assert "kalshi_taker" not in k0["venue_net_ev_per_unit"]
+    assert k0["uc_governed_kpis"]["settled_picks"] == 1
+    assert k0["uc_governed_kpis"]["losses"] == 1
