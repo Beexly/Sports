@@ -1225,3 +1225,28 @@ items present. Running corpus total: 14,613 records.
   delta: 14,701. Motif spot-verified: 89 lines, 16 keys
   in canonical order, 0 em/en dashes, headline items
   present. Running corpus total: 14,702 records.
+
+## Delta 2026-11-26 X analytics AM (landed 2026-11-26 morning CT)
+
+- File: delta-2026-11-26-x-analytics-am.jsonl (26 records,
+  21,027 B)
+- Lane: x-analytics. Source section:
+  goals/gse-advanced-metrics-benchmark-sweep hidden files
+  x-intel-2026-11-26-09.md (appended to the Sports main
+  benchmark archive at 95a16bc with 16 full-table CSVs).
+- 20 ID-keyed, 6 slug-keyed; 10 duplicates skipped (all
+  already in the corpus from the Nov 25 X-lane deltas).
+- All verdicts INVENTORIED (analytics-lane convention).
+- Strongest: @nflmcp CPOE allowed on no-hit/no-sack
+  dropbacks (Rams -5.7, league avg +0.2; NFL MCP /
+  nflfastR); @sfdata9ers QB scramble rushing EPA full
+  table (Fantasy Points Data); @PattonAnalytics EPA per
+  pressured dropback by time-to-pressure and blocking
+  advantage. 9 records carry PARTIAL markers as printed.
+- Skipped with reasons in the converter return: 7
+  innovation-kernel bullets folded into matching records;
+  CIN-WAS recap not transcribed; Young/Allen PRWR post
+  not located; several OPEN/PARTIAL items with no values
+  captured. True unique after this delta: 14,727. Motif
+  spot-verified: 26 lines, 16 keys in canonical order,
+  0 em/en dashes. Running corpus total: 14,728 records.
