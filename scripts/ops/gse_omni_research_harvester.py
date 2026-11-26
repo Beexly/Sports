@@ -58,6 +58,9 @@ ALLOWLISTED_KATANA_HOSTS: frozenset[str] = frozenset(
         "zenodo.org",
         "nflverse.nflfastR.com",
         "stat.cmu.edu",
+        "sportrxiv.org",
+        "www.techrxiv.org",
+        "openreview.net",
     }
 )
 
@@ -604,7 +607,11 @@ def search_huggingface_hub(query: str, limit: int = 4) -> dict[str, Any]:
 
 def search_kaggle_datasets(query: str, limit: int = 4) -> dict[str, Any]:
     q_enc = urllib.parse.quote(query, safe="")
-    code, data, err = _http_get_json(f"https://www.kaggle.com/api/v1/datasets/list?search={q_enc}&page=1")
+    k_tok = os.environ.get("KAGGLE_API_TOKEN", "").strip()
+    hdrs = {"Authorization": f"Bearer {k_tok}"} if k_tok else None
+    code, data, err = _http_get_json(f"https://www.kaggle.com/api/v1/datasets/list?search={q_enc}&page=1", headers=hdrs)
+    if k_tok and err:
+        err = err.replace(k_tok, "[REDACTED]")
     if code != 200 or not isinstance(data, list):
         return {"ok": False, "source": "kaggle_datasets", "error": err or f"HTTP_{code}", "items": []}
     items = []

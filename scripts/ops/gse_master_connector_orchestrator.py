@@ -66,6 +66,8 @@ TRACKED_SECRET_KEYS = (
     "CLOUDFLARE_R2_BUCKET",
     "AWS_ENDPOINT_URL_S3",
     "OPENALEX_API_KEY",
+    "KAGGLE_API_TOKEN",
+    "SPORTRXIV_API_TOKEN",
 )
 
 
@@ -116,7 +118,7 @@ def _http_post_unsigned_status(url: str, timeout: float = 8.0) -> int:
 
 def _probe_cli_tools() -> dict[str, Any]:
     cli_status: dict[str, bool] = {}
-    for cmd in ("gh", "vercel", "gcloud", "aws", "neonctl", "stripe", "hermes", "jev", "openalex", "python", "node"):
+    for cmd in ("gh", "vercel", "gcloud", "aws", "neonctl", "stripe", "hermes", "jev", "openalex", "kaggle", "python", "node"):
         cli_status[cmd] = shutil.which(cmd) is not None
     return cli_status
 

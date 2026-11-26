@@ -84,6 +84,7 @@ CLI_TOOLCHAIN: tuple[str, ...] = (
     "ngrok",
     "coderabbit",
     "openalex",
+    "kaggle",
 )
 
 ACTIVE_SESSION_MCP_SERVERS: tuple[str, ...] = (
@@ -162,6 +163,8 @@ TRACKED_ENV_KEYS: tuple[str, ...] = (
     "HF_TOKEN",
     "ARIZE_API_KEY",
     "OPENALEX_API_KEY",
+    "KAGGLE_API_TOKEN",
+    "SPORTRXIV_API_TOKEN",
     "CRON_SECRET",
     "CALIBRATION_ADJUSTMENTS_ENABLED",
 )

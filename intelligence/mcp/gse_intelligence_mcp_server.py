@@ -156,6 +156,7 @@ class GSEIntelligenceMCPServer:
         include_v66_props_extensions: bool = False,
         include_openalex_extensions: bool = False,
         include_v67_extensions: bool = False,
+        include_v68_research_extensions: bool = False,
     ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {
@@ -1468,6 +1469,44 @@ class GSEIntelligenceMCPServer:
                                 "decimal_odds": {"type": "array", "items": {"type": "number"}},
                                 "leg_probs": {"type": "array", "items": {"type": "number"}},
                                 "lower_tail_dep": {"type": "number", "default": 0.15},
+                            },
+                        },
+                    },
+                ]
+            )
+        if include_v68_research_extensions:
+            tools.extend(
+                [
+                    {
+                        "name": "gse_openreview_search_papers",
+                        "description": "Search OpenReview API v2 (ICLR/NeurIPS/ICML) papers via sanitized forum search.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "query": {"type": "string", "default": "conformal prediction"},
+                                "limit": {"type": "integer", "default": 10},
+                            },
+                        },
+                    },
+                    {
+                        "name": "gse_sportrxiv_search_preprints",
+                        "description": "Search the locally harvested 100% SportRxiv preprint corpus (prefix 10.51224).",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "query": {"type": "string", "default": "football"},
+                                "limit": {"type": "integer", "default": 10},
+                            },
+                        },
+                    },
+                    {
+                        "name": "gse_kaggle_search_datasets_and_models",
+                        "description": "Search Kaggle datasets & model cards via authenticated Bearer KAGGLE_API_TOKEN.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "query": {"type": "string", "default": "nfl"},
+                                "limit": {"type": "integer", "default": 5},
                             },
                         },
                     },
@@ -3272,6 +3311,38 @@ class GSEIntelligenceMCPServer:
                 "shin": bk589_shin_insider_devig(odds_arg),
                 "sgp": bk591_frechet_hoeffding_clayton_sgp_bounds(legs_arg, lower_tail_dep=tail_arg),
             }
+        elif name == "gse_openreview_search_papers":
+            from scripts.ops.gse_kaggle_openreview_sportrxiv_techrxiv_harvester import search_openreview_notes
+
+            res = search_openreview_notes(
+                str(arguments.get("query") or "conformal prediction"),
+                limit=int(arguments.get("limit", 10)),
+            )
+        elif name == "gse_sportrxiv_search_preprints":
+            from scripts.ops.gse_kaggle_openreview_sportrxiv_techrxiv_harvester import DEFAULT_SPORTRXIV_CORPUS
+
+            q = str(arguments.get("query") or "").strip().lower()
+            lim = max(1, min(25, int(arguments.get("limit", 10))))
+            works = (
+                json.loads(DEFAULT_SPORTRXIV_CORPUS.read_text(encoding="ascii")).get("works", [])
+                if DEFAULT_SPORTRXIV_CORPUS.is_file()
+                else []
+            )
+            hits = [
+                w
+                for w in works
+                if not q
+                or q in str(w.get("title") or "").lower()
+                or q in str(w.get("abstract_excerpt") or "").lower()
+            ][:lim]
+            res = {"ok": True, "query": q, "count": len(hits), "results": hits}
+        elif name == "gse_kaggle_search_datasets_and_models":
+            from scripts.ops.gse_omni_research_harvester import search_kaggle_datasets
+
+            res = search_kaggle_datasets(
+                str(arguments.get("query") or "nfl"),
+                limit=int(arguments.get("limit", 5)),
+            )
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 

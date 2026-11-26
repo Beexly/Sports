@@ -1,0 +1,305 @@
+{
+  "schema": "gse_wave3_multi_platform_corpus_v1",
+  "generated_at_utc": "2026-11-26T07:39:34Z",
+  "total_scientific_records": 1579,
+  "sportrxiv": {
+    "ok": true,
+    "pages_fetched": 10,
+    "total_reported_by_crossref": 908,
+    "unique_works_harvested": 908,
+    "enriched_abstracts": 59
+  },
+  "techrxiv": {
+    "ok": true,
+    "target_dois_resolved": 4,
+    "unique_works_harvested": 252,
+    "enriched_abstracts": 1
+  },
+  "openreview": {
+    "ok": true,
+    "unique_papers_harvested": 419,
+    "github_repos_inspected_count": 6,
+    "github_ecosystem_repos": [
+      "openreview/openreview-mcp",
+      "openreview/openreview",
+      "openreview/openreview-scripts",
+      "openreview/dblp-rdf-service",
+      "openreview/open-meta-extraction",
+      "openreview/latex-validation"
+    ]
+  },
+  "kaggle": {
+    "ok": true,
+    "authenticated": true,
+    "competitions_count": 11,
+    "datasets_count": 21,
+    "competitions": [
+      {
+        "csv_row": "ref,deadline,category,reward,teamCount,userHasEntered,userRank"
+      },
+      {
+        "csv_row": "https://www.kaggle.com/competitions/nfl-player-contact-detection,2023-03-01 23:59:00,Featured,\"100,000 Usd\",939,False,0"
+      },
+      {
+        "csv_row": "https://www.kaggle.com/competitions/nfl-health-and-safety-helmet-assignment,2021-11-02 23:59:00,Featured,\"100,000 Usd\",825,False,0"
+      },
+      {
+        "csv_row": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027,2027-01-06 23:59:00,Featured,\"100,000 Usd\",741,True,0"
+      },
+      {
+        "csv_row": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2021,2021-01-07 23:59:00,Analytics,\"100,000 Usd\",0,False,0"
+      },
+      {
+        "csv_row": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2022,2022-01-06 23:59:00,Analytics,\"100,000 Usd\",0,False,0"
+      },
+      {
+        "csv_row": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2023,2023-01-09 23:59:00,Analytics,\"100,000 Usd\",0,False,0"
+      },
+      {
+        "csv_row": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2024,2024-01-08 23:59:00,Analytics,\"100,000 Usd\",0,False,0"
+      },
+      {
+        "csv_row": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2025,2025-01-06 23:59:00,Analytics,\"100,000 Usd\",0,False,0"
+      },
+      {
+        "csv_row": "https://www.kaggle.com/competitions/NFL-Punt-Analytics-Competition,2019-01-09 23:59:00,Analytics,\"80,000 Usd\",0,False,0"
+      },
+      {
+        "csv_row": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2020,2020-01-06 23:59:00,Featured,\"75,000 Usd\",2038,False,0"
+      }
+    ],
+    "datasets": [
+      {
+        "ref": "tombliss/nfl-big-data-bowl-2021-bonus",
+        "title": "Nfl Big Data Bowl 2021 Bonus",
+        "total_bytes": 103166,
+        "vote_count": 11,
+        "license": "Data files Original Authors",
+        "url": "https://www.kaggle.com/datasets/tombliss/nfl-big-data-bowl-2021-bonus",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "aryashah2k/beginners-sports-analytics-nfl-dataset",
+        "title": "Beginners Sports Analytics NFL Dataset",
+        "total_bytes": 22393516,
+        "vote_count": 30,
+        "license": "CC0: Public Domain",
+        "url": "https://www.kaggle.com/datasets/aryashah2k/beginners-sports-analytics-nfl-dataset",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "mathurinache/nflbigdatabowl2021-feather-files",
+        "title": "nfl-big-data-bowl-2021 Feather files",
+        "total_bytes": 475231363,
+        "vote_count": 10,
+        "license": "Other (specified in description)",
+        "url": "https://www.kaggle.com/datasets/mathurinache/nflbigdatabowl2021-feather-files",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "dott1718/nfl-big-data-bowl-expected-yards",
+        "title": "NFL Big Data Bowl + expected Yards",
+        "total_bytes": 1662935,
+        "vote_count": 11,
+        "license": "Unknown",
+        "url": "https://www.kaggle.com/datasets/dott1718/nfl-big-data-bowl-expected-yards",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "pablodiegoo/nfl-bdb-2027-kinematic-valuation-atlas",
+        "title": "NFL Big Data Bowl 2027: Kinematic Valuation Atlas",
+        "total_bytes": 25972,
+        "vote_count": 3,
+        "license": "CC0: Public Domain",
+        "url": "https://www.kaggle.com/datasets/pablodiegoo/nfl-bdb-2027-kinematic-valuation-atlas",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "maxhorowitz/nflplaybyplay2009to2016",
+        "title": "Detailed NFL Play-by-Play Data 2009-2018",
+        "total_bytes": 287411671,
+        "vote_count": 777,
+        "license": "Unknown",
+        "url": "https://www.kaggle.com/datasets/maxhorowitz/nflplaybyplay2009to2016",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "maxhorowitz/nflplaybyplay2015",
+        "title": "Detailed NFL Play-by-Play Data 2015",
+        "total_bytes": 2487192,
+        "vote_count": 77,
+        "license": "Unknown",
+        "url": "https://www.kaggle.com/datasets/maxhorowitz/nflplaybyplay2015",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "toddsteussie/nfl-play-statistics-dataset-2004-to-present",
+        "title": "NFL Play Statistics dataset (primary)",
+        "total_bytes": 141388755,
+        "vote_count": 90,
+        "license": "CC0: Public Domain",
+        "url": "https://www.kaggle.com/datasets/toddsteussie/nfl-play-statistics-dataset-2004-to-present",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "benbaldwin/nflfastr",
+        "title": "nflfastr",
+        "total_bytes": 359027735,
+        "vote_count": 7,
+        "license": "CC0: Public Domain",
+        "url": "https://www.kaggle.com/datasets/benbaldwin/nflfastr",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "kendallgillies/nflstatistics",
+        "title": "NFL Statistics",
+        "total_bytes": 12360257,
+        "vote_count": 270,
+        "license": "Unknown",
+        "url": "https://www.kaggle.com/datasets/kendallgillies/nflstatistics",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "rishidamarla/concussions-in-the-nfl-20122014",
+        "title": "Concussions in the NFL (2012-2014)",
+        "total_bytes": 16207,
+        "vote_count": 43,
+        "license": "CC0: Public Domain",
+        "url": "https://www.kaggle.com/datasets/rishidamarla/concussions-in-the-nfl-20122014",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "georgedurrant/nfl-qb-shoulder-injuries",
+        "title": "NFL-QB-Shoulder-Injuries",
+        "total_bytes": 691056,
+        "vote_count": 7,
+        "license": "Unknown",
+        "url": "https://www.kaggle.com/datasets/georgedurrant/nfl-qb-shoulder-injuries",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "sgonza03/nfl-major-injuries",
+        "title": "NFL Major Injuries",
+        "total_bytes": 14848,
+        "vote_count": 2,
+        "license": "Unknown",
+        "url": "https://www.kaggle.com/datasets/sgonza03/nfl-major-injuries",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "thedevastator/nfl-injury-data-2012-2017",
+        "title": "NFL Injury Data 2012-2017",
+        "total_bytes": 3408,
+        "vote_count": 6,
+        "license": "Other (specified in description)",
+        "url": "https://www.kaggle.com/datasets/thedevastator/nfl-injury-data-2012-2017",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "smadler92/nfl-pfr",
+        "title": "NFL (PFR)",
+        "total_bytes": 5131328,
+        "vote_count": 9,
+        "license": "Unknown",
+        "url": "https://www.kaggle.com/datasets/smadler92/nfl-pfr",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "tobycrabtree/nfl-scores-and-betting-data",
+        "title": "NFL scores and betting data",
+        "total_bytes": 263048,
+        "vote_count": 517,
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://www.kaggle.com/datasets/tobycrabtree/nfl-scores-and-betting-data",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "hugomathien/soccer",
+        "title": "European Soccer Database",
+        "total_bytes": 34297253,
+        "vote_count": 4958,
+        "license": "Database: Open Database, Contents: Original Authors",
+        "url": "https://www.kaggle.com/datasets/hugomathien/soccer",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "austro/beat-the-bookie-worldwide-football-dataset",
+        "title": "Beat The Bookie: Odds Series Football Dataset",
+        "total_bytes": 87701470,
+        "vote_count": 154,
+        "license": "CC BY-SA 4.0",
+        "url": "https://www.kaggle.com/datasets/austro/beat-the-bookie-worldwide-football-dataset",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "pratyushpuri/sports-betting-predictive-analysis-dataset",
+        "title": "Sports Betting Predictive Analysis Dataset 2025",
+        "total_bytes": 39645,
+        "vote_count": 40,
+        "license": "CC0: Public Domain",
+        "url": "https://www.kaggle.com/datasets/pratyushpuri/sports-betting-predictive-analysis-dataset",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "saife245/english-premier-league",
+        "title": "English Premier League",
+        "total_bytes": 1170298,
+        "vote_count": 193,
+        "license": "Database: Open Database, Contents: Database Contents",
+        "url": "https://www.kaggle.com/datasets/saife245/english-premier-league",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      },
+      {
+        "ref": "srishanthsriramula/nfl-fold-weights",
+        "title": "nfl-fold-weights",
+        "total_bytes": 160178935,
+        "vote_count": 0,
+        "license": "Apache 2.0",
+        "url": "https://www.kaggle.com/datasets/srishanthsriramula/nfl-fold-weights",
+        "commercial_use_blocked": true,
+        "learn_and_reason_only": true
+      }
+    ],
+    "target_models": [
+      {
+        "kaggle_ref": "serkanguer/gpu-accelerated-mastermind-strategy-optimizer",
+        "url": "https://www.kaggle.com/models/serkanguer/gpu-accelerated-mastermind-strategy-optimizer",
+        "classification": "COMBINATORIAL_ENTROPY_MINIMAX_SEARCH_STUDY",
+        "note": "GPU-accelerated information-theoretic strategy search study (learn-only)."
+      },
+      {
+        "kaggle_ref": "jownabbas/dfsnet-mlrsnet-trained-model",
+        "url": "https://www.kaggle.com/models/jownabbas/dfsnet-mlrsnet-trained-model",
+        "classification": "ACRONYM_COLLISION_REMOTE_SENSING_DFSNET",
+        "note": "MLRSNet satellite aerial scene classifier; 'DFSNet' refers to Dual-Feature/Sensor network, NOT Daily Fantasy Sports."
+      },
+      {
+        "kaggle_ref": "srishanthsriramula/nfl-fold-weights",
+        "url": "https://www.kaggle.com/datasets/srishanthsriramula/nfl-fold-weights",
+        "classification": "KAGGLE_NFL_CV_WEIGHTS_STUDY",
+        "note": "NFL cross-validation fold-weight experiment artifact (learn-only)."
+      }
+    ]
+  },
+  "index_sha256": "81d827f1c08f7d0f2f147f6da88b4df56e272fbb50902e22059e7bbfa25dfedf"
+}
