@@ -33,6 +33,12 @@ SENTINEL_OFFENSIVE_REPOS: tuple[str, ...] = (
     "KatrielMoses/MailAccess",
     "morluto/rea",
     "scito/extract_otp_secrets",
+    "research-virus/stuxnet",
+    "ParrotSec/mimikatz",
+    "datawhores/OF-Scraper",
+    "devine-dl/pywidevine",
+    "soxoj/maigret",
+    "LycaonIndustries/Regin",
 )
 
 SENTINEL_BENIGN_ALLOWLISTED: tuple[str, ...] = (
@@ -42,6 +48,9 @@ SENTINEL_BENIGN_ALLOWLISTED: tuple[str, ...] = (
     "projectdiscovery/katana",
     "ThreatDefence/agentic-attack-detections",
     "ZupIT/horusec",
+    "fla-org/flame",
+    "caiuswang/regin",
+    "tesseract-ocr/tesseract",
 )
 
 

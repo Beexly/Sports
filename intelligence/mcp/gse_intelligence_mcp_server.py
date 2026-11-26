@@ -155,6 +155,7 @@ class GSEIntelligenceMCPServer:
         include_v66_extensions: bool = False,
         include_v66_props_extensions: bool = False,
         include_openalex_extensions: bool = False,
+        include_v67_extensions: bool = False,
     ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {
@@ -1442,6 +1443,31 @@ class GSEIntelligenceMCPServer:
                             "properties": {
                                 "query": {"type": "string", "default": "Venn-Abers"},
                                 "limit": {"type": "integer", "default": 5},
+                            },
+                        },
+                    },
+                ]
+            )
+        if include_v67_extensions:
+            tools.extend(
+                [
+                    {
+                        "name": "gse_evaluate_v67_hodgerank_bl_shin_tweedie_sgp_eprocess",
+                        "description": "Execute Sovereign V67 clean-room frontier kernels (BK-587 HodgeRank, BK-588 Black-Litterman stack, BK-589 Shin devig, BK-590 Tweedie shrinkage, BK-591 Frechet-Hoeffding Clayton SGP copula, BK-592 GROW e-process).",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {"seed": {"type": "integer", "default": 20261126}},
+                        },
+                    },
+                    {
+                        "name": "gse_v67_shin_devig_and_sgp_bounds",
+                        "description": "Compute exact Shin (1993) favorite-longshot-corrected fair probabilities and Frechet-Hoeffding / Clayton SGP joint probabilities.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "decimal_odds": {"type": "array", "items": {"type": "number"}},
+                                "leg_probs": {"type": "array", "items": {"type": "number"}},
+                                "lower_tail_dep": {"type": "number", "default": 0.15},
                             },
                         },
                     },
@@ -3226,6 +3252,26 @@ class GSEIntelligenceMCPServer:
                 or q in str(w.get("pillar_id", "")).lower()
             ][:lim]
             res = {"ok": True, "query": q, "count": len(hits), "results": hits}
+        elif name == "gse_evaluate_v67_hodgerank_bl_shin_tweedie_sgp_eprocess":
+            from intelligence.kernels.sovereign_v67_hodgerank_blacklitterman_shin_tweedie_copula_frechet import (
+                run_v67_frontier_kernel_showcase,
+            )
+
+            res = {"ok": True, **run_v67_frontier_kernel_showcase(seed=int(arguments.get("seed", 20261126)))}
+        elif name == "gse_v67_shin_devig_and_sgp_bounds":
+            from intelligence.kernels.sovereign_v67_hodgerank_blacklitterman_shin_tweedie_copula_frechet import (
+                bk589_shin_insider_devig,
+                bk591_frechet_hoeffding_clayton_sgp_bounds,
+            )
+
+            odds_arg = list(arguments.get("decimal_odds") or [1.50, 2.70])
+            legs_arg = list(arguments.get("leg_probs") or [0.60, 0.55])
+            tail_arg = float(arguments.get("lower_tail_dep", 0.15))
+            res = {
+                "ok": True,
+                "shin": bk589_shin_insider_devig(odds_arg),
+                "sgp": bk591_frechet_hoeffding_clayton_sgp_bounds(legs_arg, lower_tail_dep=tail_arg),
+            }
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 

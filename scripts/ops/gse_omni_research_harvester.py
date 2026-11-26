@@ -113,6 +113,76 @@ DEFAULT_QUERY_BANK: tuple[dict[str, str], ...] = (
         "zenodo": "exponentially weighted sports ratings",
         "crossref": "NFL snap count injury return play",
     },
+    {
+        "lane": "hodgerank_and_intransitive_matchup_cycles",
+        "github": "hodgerank pairwise ranking graph laplacian pushed:>2024-01-01",
+        "arxiv": 'all:"HodgeRank" OR (all:"pairwise ranking" AND all:Laplacian)',
+        "hf": "pairwise ranking preference learning",
+        "kaggle": "sports ratings pairwise matchups",
+        "osf": "paired comparison ranking sports",
+        "zenodo": "Hodge decomposition pairwise ranking",
+        "crossref": "HodgeRank statistical ranking combinatorial",
+    },
+    {
+        "lane": "black_litterman_and_shin_devig_microstructure",
+        "github": "black-litterman portfolio shin odds devig pushed:>2024-01-01",
+        "arxiv": 'all:"Black-Litterman" OR (all:"market microstructure" AND all:calibration)',
+        "hf": "financial market microstructure order flow",
+        "kaggle": "sports betting closing odds",
+        "osf": "sports betting market efficiency",
+        "zenodo": "Shin betting odds probability",
+        "crossref": "Shin insider trading betting odds",
+    },
+    {
+        "lane": "martingale_optimal_transport_and_dro",
+        "github": "optimal-transport sinkhorn distributionally-robust pushed:>2025-01-01",
+        "arxiv": 'all:"Sinkhorn" AND (all:"optimal transport" OR all:"Wasserstein")',
+        "hf": "optimal transport wasserstein sinkhorn",
+        "kaggle": "player movement trajectory coordinates",
+        "osf": "optimal transport matching",
+        "zenodo": "Wasserstein distributionally robust",
+        "crossref": "Sinkhorn optimal transport Wasserstein",
+    },
+    {
+        "lane": "spatiotemporal_gnn_tracking_and_coverage",
+        "github": "nfl graph-neural trajectory player-tracking pushed:>2024-01-01",
+        "arxiv": 'all:"player tracking" AND (all:"graph neural" OR all:trajectory)',
+        "hf": "spatiotemporal trajectory sports",
+        "kaggle": "nfl big data bowl tracking",
+        "osf": "sports tracking trajectory neural",
+        "zenodo": "sports trajectory graph neural",
+        "crossref": "NFL player tracking graph neural",
+    },
+    {
+        "lane": "vine_copula_sgp_tail_dependence",
+        "github": "vine-copula tail-dependence simulation pushed:>2024-01-01",
+        "arxiv": 'all:"vine copula" AND (all:"tail dependence" OR all:multivariate)',
+        "hf": "copula multivariate dependence simulation",
+        "kaggle": "correlated outcomes simulation",
+        "osf": "copula multivariate sports",
+        "zenodo": "vine copula dependence",
+        "crossref": "pair copula tail dependence multivariate",
+    },
+    {
+        "lane": "online_conformal_drift_and_evalues",
+        "github": "e-value anytime-valid online-conformal drift pushed:>2025-01-01",
+        "arxiv": 'all:"e-value" AND (all:martingale OR all:"conformal")',
+        "hf": "online conformal distribution shift",
+        "kaggle": "concept drift forecasting",
+        "osf": "sequential martingale testing",
+        "zenodo": "anytime valid e-process",
+        "crossref": "e-process anytime valid martingale",
+    },
+    {
+        "lane": "biomechanics_fatigue_and_aerodynamics",
+        "github": "3d-pose biomechanics kinematics trajectory pushed:>2025-01-01",
+        "arxiv": 'all:"pose estimation" AND (all:biomechanics OR all:kinematics)',
+        "hf": "3d human pose kinematics",
+        "kaggle": "biomechanics pose injury workload",
+        "osf": "athlete workload fatigue kinematics",
+        "zenodo": "biomechanics kinematics injury",
+        "crossref": "athlete biomechanics circadian fatigue",
+    },
 )
 
 # Constructive name-collisions that contain words like "steal", "hydra", or "cipher"
@@ -172,6 +242,26 @@ CONSTRUCTIVE_NAME_COLLISION_ALLOWLIST: dict[str, dict[str, str]] = {
     "doomemacs/core": {
         "classification": "CONSTRUCTIVE_EDITOR_CONFIG",
         "note": "MIT Emacs configuration framework (benign 'doom' name token).",
+    },
+    "fla-org/flame": {
+        "classification": "CONSTRUCTIVE_FLASH_LINEAR_ATTENTION_TRAINER",
+        "note": "MIT minimal training framework for scaling Flash Linear Attention (FLA) models (name collision with Flame malware).",
+    },
+    "caiuswang/regin": {
+        "classification": "CONSTRUCTIVE_GOAL_VERIFIED_AGENT_HARNESS",
+        "note": "MIT agentic goal-verified tree-navigation harness (name collision with Regin malware).",
+    },
+    "pawelmalak/flame": {
+        "classification": "CONSTRUCTIVE_SELF_HOSTED_STARTPAGE",
+        "note": "MIT self-hosted dashboard/startpage (name collision with Flame malware).",
+    },
+    "tesseract-ocr/tesseract": {
+        "classification": "CONSTRUCTIVE_APACHE2_OCR_ENGINE",
+        "note": "Apache-2.0 OCR engine useful for structured chart image extraction.",
+    },
+    "ciphey/ciphey": {
+        "classification": "CONSTRUCTIVE_ASTAR_DISTRIBUTION_SEARCH",
+        "note": "MIT A* / MCTS + chi-squared distribution search heuristic reference.",
     },
 }
 

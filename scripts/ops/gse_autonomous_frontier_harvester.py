@@ -80,6 +80,13 @@ ALLOWLIST_BENIGN_REPO_IDS: frozenset[str] = frozenset(
         "labuladong/fucking-algorithm",
         "obra/youtube2webpage",
         "doomemacs/core",
+        "fla-org/flame",
+        "caiuswang/regin",
+        "pawelmalak/flame",
+        "tesseract-ocr/tesseract",
+        "ciphey/ciphey",
+        "withsecurelabs/doublepulsar-detection-script",
+        "yara-rules/rules",
     }
 )
 
@@ -87,12 +94,14 @@ OFFENSIVE_QUARANTINE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"(?:hawkar-usls/janus-demiurge|janus[-_]?demiurge)", re.I),
     re.compile(r"(?:credsniper|evilginx|phish[-_]?kit|love[-_]?phish|zphiser|fakelogon|blackeye)", re.I),
     re.compile(r"(?:2fa|otp)[-_]?(?:bypass|crack|extract)|crackedauth|extract_otp|2f2chrome", re.I),
-    re.compile(r"(?:crackmapexec|thc-hydra|openwall/john|johnny|hashcat|cracklab|cracktivat|icloudcracker|idict|free-appleid|inc-icloud|idm_cracker|hate_crack|hashtopolis|navicatcracker|auth-cracker|wifi-password-tester|pw-manager-2fa|passvault-audit|ciphey)", re.I),
+    re.compile(r"(?:crackmapexec|thc-hydra|openwall(?:\.com)?/john|johnny|hashcat|cracklab|cracktivat|icloudcracker|idict|free-appleid|inc-icloud|idm_cracker|hate_crack|hashtopolis|navicatcracker|auth-cracker|wifi-password-tester|pw-manager-2fa|passvault-audit)", re.I),
     re.compile(r"(?:mhddos|ddos|lummac2|pysilon|adamantium[-_]?thief|bad[-_]?pdf|wormgpt|steal-an-egg|pet-simulator-99|jcraig949jfi/prometheus|hyperdm|unshackle|sigthief|infinition/bjorn)", re.I),
     re.compile(r"(?:scan4all|mailaccess|osintgram|torbot|evil[-_]?winrm|evil[-_]?m5|evil-huawei|dedsec|decepticon|masquerad|masqoverflow|artex|scopeweaver|theharvester|spiderfoot|amass|nuclei|naabu|uncover|proxify|dnsx|vulnx|shuffledns|asnmap|cloudlist|chaos-client)", re.I),
     re.compile(r"(?:pagodo|claude-osint|dorks-collections|dork-runner|dorking-scout|troll-hunter|hacktricks|awesome-osint|osint-framework|sinwindie/osint|photon|heroku-cybertor|6abd/horus|divinelabio/argus|tool-x|sherlock|zixun/godeye|project-eyes-on|non-typical-osint|h8mail|hack-sql|rsmangler|mentalist|hydralauncher|hydra-db|k8tools|awesome-hacking|travel-hacking|agentic-hacking|darknet-mcp|ramibot|torrent-search-mcp|inarrow12/angler|cybertexpert03-rgb/aether|hackdome|realwaan/otog|programmer-job-blacklist)", re.I),
     re.compile(r"\b(?:credential\s+harvest|password\s+cracker|malware|ransomware|keylogger|trojan|botnet|reverse\s+shell)\b", re.I),
     re.compile(r"(?:binary[-_ ]reverse[-_ ]engineering|darknet[-_ ]mcp|morluto/rea)", re.I),
+    re.compile(r"(?:stuxnet|eternal[-_]?blue|cve[-_]?2017[-_]?0144|doublepulsar|equationgroupleak|mimikatz|pypykatz|impacket|cobalt[-_]?strike|metasploit|grayfish|grey[-_]?fish|fanny\.bmp|duqu|malware[-_]?sample|lycaonindustries/regin|loneicewolf|funnywolf/viper|wechat[-_]?dump|leo4j/amnesiac|red[-_]?team[-_]?tools|redteam[-_]?tools|awesome[-_]?pentest|ethical[-_]?hacking|hacker[-_]?roadmap|rockyou|sqlmap|ffuf|rustscan|masscan|zmap|fscan|tscanplus|chainreactors/gogo|railgun|atscan|xrcross|redamon|pentestgpt|keyfinder)", re.I),
+    re.compile(r"(?:of[-_]?scraper|ofscraper|of[-_]?dl|of[-_]?drm|pywidevine|cdrm[-_]?project|maigret|holehe|blackbird|nebulaosint|naminter|username[-_]?anarchy|aliens[-_]?eye|voidscan|user[-_]?scanner|email[-_]?osint|openosint|social[-_]?analyzer|d4rk[-_]?intel|osint[-_]?kit|osint[-_]?arsenal|modern[-_]?osint|dehashed|leakcheck|snusbase|intelx|leak[-_]?lookup|osintleak|epieos|ghunt|spycloud|hudsonrock|leakradar|leakix|intelbase|proxynova|ilyasscodex/artex)", re.I),
 )
 
 PERMISSIVE_LICENSES: frozenset[str] = frozenset(
