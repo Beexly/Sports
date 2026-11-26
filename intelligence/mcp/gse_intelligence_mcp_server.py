@@ -145,6 +145,25 @@ class GSEIntelligenceMCPServer:
     # ------------------------------------------------------------------
     # Capabilities Metadata
     # ------------------------------------------------------------------
+    @classmethod
+    def list_all_tools(cls) -> List[Dict[str, Any]]:
+        return cls.list_tools(
+            include_v61_extensions=True,
+            include_v62_extensions=True,
+            include_v63_extensions=True,
+            include_v64_extensions=True,
+            include_v65_extensions=True,
+            include_v66_extensions=True,
+            include_v66_props_extensions=True,
+            include_openalex_extensions=True,
+            include_v67_extensions=True,
+            include_v68_research_extensions=True,
+            include_v68_trap_radar_extensions=True,
+            include_v68_verification_extensions=True,
+            include_v68_slpo_exchange_extensions=True,
+            include_v69_sportrxiv17_extensions=True,
+        )
+
     @staticmethod
     def list_tools(
         include_v61_extensions: bool = False,
@@ -3733,7 +3752,10 @@ class GSEIntelligenceMCPServer:
             elif method == "ping":
                 result = {}
             elif method == "tools/list":
-                result = {"tools": self.list_tools()}
+                if params.get("legacy_only"):
+                    result = {"tools": self.list_tools()}
+                else:
+                    result = {"tools": self.list_all_tools()}
             elif method == "tools/call":
                 result = self.call_tool(str(params.get("name", "")), dict(params.get("arguments") or {}))
             elif method == "resources/list":

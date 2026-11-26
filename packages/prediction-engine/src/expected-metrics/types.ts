@@ -20,7 +20,8 @@ export interface ExpectedMetricProvenance {
     | "ridge-linear"
     | "multinomial-ovr-logistic" // EP: 7 one-vs-rest binary logistics, renormalized
     | "deterministic-rule" // Success rate: closed-form threshold, no fit
-    | "drive-segmentation"; // Drive aggregation: partition, no fit
+    | "drive-segmentation" // Drive aggregation: partition, no fit
+    | "empirical-bayes-shrinkage"; // Point-in-time EB shrinkage across defensive tiers
   /** Canonical ordered feature-key list the model was fit on. */
   readonly featureKeys: readonly string[];
   /** Deterministic hash of `featureKeys` — detects silent feature-contract drift. */

@@ -19,7 +19,6 @@ function num(value: string | undefined): number {
   if (value === undefined || value === null || value === "") return NaN;
   return Number(value);
 }
-import { parseWeekId, extractSeason, extractWeek } from "../nfl/week-id.js";
 
 /** One kick miss event quantified. */
 export interface OpponentKickMissEvent {

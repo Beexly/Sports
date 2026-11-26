@@ -6,6 +6,9 @@
  * Pure data + lookup helpers. Zero I/O, zero MODEL_VERSION mutation.
  */
 
+export const SIGNAL_WEIGHT_FLOOR = 0.05;
+export const SIGNAL_WEIGHT_CANDIDATE = 0.25;
+
 export interface FrontierSignalSpec {
   readonly id: string;
   readonly domain: "team_strength" | "trench" | "quarterback" | "turnovers" | "market_clv";

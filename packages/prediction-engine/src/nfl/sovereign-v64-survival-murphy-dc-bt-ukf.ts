@@ -134,8 +134,10 @@ export function bk571SurvivalCalibration(
   }
 
   // Kaplan-Meier censoring survival G(t)
-  const sortedIdx = input.times.map((_, i) => i).sort((a, b) => input.times[a] - input.times[b]);
-  const uniqT = Array.from(new Set(sortedIdx.map((i) => input.times[i])));
+  const sortedIdx = input.times
+    .map((_, i) => i)
+    .sort((a, b) => (input.times[a] ?? 0) - (input.times[b] ?? 0));
+  const uniqT = Array.from(new Set(sortedIdx.map((i) => input.times[i] ?? 0)));
   const gTimes: number[] = [0];
   const gVals: number[] = [1];
   let gCurr = 1;
@@ -143,8 +145,9 @@ export function bk571SurvivalCalibration(
     let atRisk = 0;
     let cens = 0;
     for (let i = 0; i < n; i += 1) {
-      if (input.times[i] >= tj) atRisk += 1;
-      if (input.times[i] === tj && input.events[i] === 0) cens += 1;
+      const ti = input.times[i] ?? 0;
+      if (ti >= tj) atRisk += 1;
+      if (ti === tj && input.events[i] === 0) cens += 1;
     }
     if (atRisk > 0 && cens > 0) {
       gCurr *= Math.max(1e-4, 1 - cens / atRisk);
@@ -155,7 +158,7 @@ export function bk571SurvivalCalibration(
   const evalG = (tVal: number): number => {
     let out = 1;
     for (let i = 0; i < gTimes.length; i += 1) {
-      if (gTimes[i] <= tVal) out = gVals[i];
+      if ((gTimes[i] ?? 0) <= tVal) out = gVals[i] ?? 1;
       else break;
     }
     return Math.max(0.05, out);
@@ -163,13 +166,13 @@ export function bk571SurvivalCalibration(
 
   const brierCurve: number[] = [];
   for (let k = 0; k < g; k += 1) {
-    const tau = input.evalTimes[k];
+    const tau = input.evalTimes[k] ?? 0;
     const gTau = evalG(tau);
     let sum = 0;
     for (let i = 0; i < n; i += 1) {
-      const ti = input.times[i];
+      const ti = input.times[i] ?? 0;
       const yInd = ti > tau ? 1 : 0;
-      const sHat = clamp(input.survivalCurves[i][k], 1e-6, 1 - 1e-6);
+      const sHat = clamp(input.survivalCurves[i]?.[k] ?? 0.5, 1e-6, 1 - 1e-6);
       let w = 0;
       if (ti > tau) w = 1 / gTau;
       else if (input.events[i] === 1) w = 1 / evalG(ti);
@@ -178,13 +181,16 @@ export function bk571SurvivalCalibration(
     brierCurve.push(Number((sum / n).toFixed(6)));
   }
 
-  let ibs = brierCurve[0];
+  let ibs = brierCurve[0] ?? 0;
   if (g > 1) {
     let area = 0;
     for (let k = 1; k < g; k += 1) {
-      area += 0.5 * (brierCurve[k - 1] + brierCurve[k]) * (input.evalTimes[k] - input.evalTimes[k - 1]);
+      area +=
+        0.5 *
+        ((brierCurve[k - 1] ?? 0) + (brierCurve[k] ?? 0)) *
+        ((input.evalTimes[k] ?? 0) - (input.evalTimes[k - 1] ?? 0));
     }
-    ibs = area / Math.max(1e-9, input.evalTimes[g - 1] - input.evalTimes[0]);
+    ibs = area / Math.max(1e-9, (input.evalTimes[g - 1] ?? 0) - (input.evalTimes[0] ?? 0));
   }
 
   const risks = input.survivalCurves.map(
@@ -194,11 +200,15 @@ export function bk571SurvivalCalibration(
   let comp = 0;
   for (let i = 0; i < n; i += 1) {
     if (input.events[i] === 0) continue;
+    const ti = input.times[i] ?? 0;
+    const ri = risks[i] ?? 0;
     for (let j = 0; j < n; j += 1) {
-      if (input.times[j] > input.times[i]) {
+      const tj = input.times[j] ?? 0;
+      const rj = risks[j] ?? 0;
+      if (tj > ti) {
         comp += 1;
-        if (risks[i] > risks[j]) conc += 1;
-        else if (Math.abs(risks[i] - risks[j]) <= 1e-12) conc += 0.5;
+        if (ri > rj) conc += 1;
+        else if (Math.abs(ri - rj) <= 1e-12) conc += 0.5;
       }
     }
   }
@@ -226,11 +236,11 @@ export function bk572MurphyBrierDecomposition(input: MurphyBrierInput): MurphyBr
   const yBar = y.reduce((a, b) => a + b, 0) / n;
   const uncertainty = yBar * (1 - yBar);
   let brierSum = 0;
-  for (let i = 0; i < n; i += 1) brierSum += Math.pow(p[i] - y[i], 2);
+  for (let i = 0; i < n; i += 1) brierSum += Math.pow((p[i] ?? 0) - (y[i] ?? 0), 2);
   const brierScore = brierSum / n;
 
   const effBins = Math.max(2, Math.min(input.nBins ?? 10, n));
-  const order = p.map((_, i) => i).sort((a, b) => p[a] - p[b]);
+  const order = p.map((_, i) => i).sort((a, b) => (p[a] ?? 0) - (p[b] ?? 0));
   let reliability = 0;
   let resolution = 0;
   let adaptiveEce = 0;
@@ -241,8 +251,9 @@ export function bk572MurphyBrierDecomposition(input: MurphyBrierInput): MurphyBr
     let ps = 0;
     let ys = 0;
     for (let idx = start; idx < end; idx += 1) {
-      ps += p[order[idx]];
-      ys += y[order[idx]];
+      const oi = order[idx] ?? 0;
+      ps += p[oi] ?? 0;
+      ys += y[oi] ?? 0;
     }
     const cnt = end - start;
     const pk = ps / cnt;
@@ -257,7 +268,7 @@ export function bk572MurphyBrierDecomposition(input: MurphyBrierInput): MurphyBr
   if (input.baselineProbs && input.baselineProbs.length === n) {
     let bSum = 0;
     for (let i = 0; i < n; i += 1) {
-      bSum += Math.pow(clamp(input.baselineProbs[i], 1e-6, 1 - 1e-6) - y[i], 2);
+      bSum += Math.pow(clamp(input.baselineProbs[i] ?? 0.5, 1e-6, 1 - 1e-6) - (y[i] ?? 0), 2);
     }
     const baseBrier = bSum / n;
     if (baseBrier > 1e-9) bss = Number((1 - brierScore / baseBrier).toFixed(6));
@@ -321,14 +332,14 @@ export function bk573DixonColesTdGrid(
 
 export function bk575UkfImmRegimeFilter(observations: readonly number[]): UkfImmResult {
   const obs = observations.length > 0 ? observations : [0];
-  const trans = [
+  const trans: readonly [readonly [number, number], readonly [number, number]] = [
     [0.9, 0.1],
     [0.28, 0.72],
   ];
-  let mu = [0.82, 0.18];
-  let means = [0, 0];
-  let vars = [0.2, 0.3];
-  const qModels = [0.025, 0.22];
+  let mu: [number, number] = [0.82, 0.18];
+  let means: [number, number] = [0, 0];
+  let vars: [number, number] = [0.2, 0.3];
+  const qModels: readonly [number, number] = [0.025, 0.22];
   const rVal = 0.12;
   const alpha = 0.8;
   const kappa = 0.5;
@@ -339,15 +350,15 @@ export function bk575UkfImmRegimeFilter(observations: readonly number[]): UkfImm
 
   let lastInnovZ = 0;
   for (const zObs of obs) {
-    const cBar = [
+    const cBar: [number, number] = [
       Math.max(1e-8, trans[0][0] * mu[0] + trans[1][0] * mu[1]),
       Math.max(1e-8, trans[0][1] * mu[0] + trans[1][1] * mu[1]),
     ];
-    const newMeans = [0, 0];
-    const newVars = [0, 0];
-    const liks = [0, 0];
+    const newMeans: [number, number] = [0, 0];
+    const newVars: [number, number] = [0, 0];
+    const liks: [number, number] = [0, 0];
 
-    for (let j = 0; j < 2; j += 1) {
+    for (const j of [0, 1] as const) {
       const mw0 = (trans[0][j] * mu[0]) / cBar[j];
       const mw1 = (trans[1][j] * mu[1]) / cBar[j];
       const m0 = mw0 * means[0] + mw1 * means[1];
@@ -356,8 +367,11 @@ export function bk575UkfImmRegimeFilter(observations: readonly number[]): UkfImm
         mw1 * (vars[1] + Math.pow(means[1] - m0, 2)) +
         qModels[j];
       const spread = Math.sqrt(Math.max(1e-8, (1 + lam) * p0));
-      const sig = [m0, m0 + spread, m0 - spread];
-      const xSig = sig.map((s) => 0.96 * s);
+      const xSig: [number, number, number] = [
+        0.96 * m0,
+        0.96 * (m0 + spread),
+        0.96 * (m0 - spread),
+      ];
       const xPred = wM0 * xSig[0] + wI * (xSig[1] + xSig[2]);
       const pPred =
         wC0 * Math.pow(xSig[0] - xPred, 2) +

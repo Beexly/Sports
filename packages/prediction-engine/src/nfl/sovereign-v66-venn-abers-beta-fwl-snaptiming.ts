@@ -167,28 +167,34 @@ function logit(p: number): number {
 }
 
 function solve3x3(A: number[][], b: number[]): [number, number, number] {
-  const M = [
-    [A[0][0], A[0][1], A[0][2], b[0]],
-    [A[1][0], A[1][1], A[1][2], b[1]],
-    [A[2][0], A[2][1], A[2][2], b[2]],
+  const M: number[][] = [
+    [A[0]?.[0] ?? 0, A[0]?.[1] ?? 0, A[0]?.[2] ?? 0, b[0] ?? 0],
+    [A[1]?.[0] ?? 0, A[1]?.[1] ?? 0, A[1]?.[2] ?? 0, b[1] ?? 0],
+    [A[2]?.[0] ?? 0, A[2]?.[1] ?? 0, A[2]?.[2] ?? 0, b[2] ?? 0],
   ];
   for (let col = 0; col < 3; col++) {
     let piv = col;
     for (let r = col + 1; r < 3; r++) {
-      if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
+      if (Math.abs(M[r]?.[col] ?? 0) > Math.abs(M[piv]?.[col] ?? 0)) piv = r;
     }
-    const tmp = M[col];
-    M[col] = M[piv];
-    M[piv] = tmp;
-    const diag = Math.abs(M[col][col]) < 1e-12 ? 1e-12 : M[col][col];
-    for (let c = col; c < 4; c++) M[col][c] /= diag;
+    const rowCol = M[col]!;
+    const rowPiv = M[piv]!;
+    M[col] = rowPiv;
+    M[piv] = rowCol;
+    const pivRow = M[col]!;
+    const rawDiag = pivRow[col] ?? 0;
+    const diag = Math.abs(rawDiag) < 1e-12 ? 1e-12 : rawDiag;
+    for (let c = col; c < 4; c++) pivRow[c] = (pivRow[c] ?? 0) / diag;
     for (let r = 0; r < 3; r++) {
       if (r === col) continue;
-      const factor = M[r][col];
-      for (let c = col; c < 4; c++) M[r][c] -= factor * M[col][c];
+      const curRow = M[r]!;
+      const factor = curRow[col] ?? 0;
+      for (let c = col; c < 4; c++) {
+        curRow[c] = (curRow[c] ?? 0) - factor * (pivRow[c] ?? 0);
+      }
     }
   }
-  return [M[0][3], M[1][3], M[2][3]];
+  return [M[0]?.[3] ?? 0, M[1]?.[3] ?? 0, M[2]?.[3] ?? 0];
 }
 
 export function pavaIsotonicNonDecreasingV66(
@@ -206,7 +212,7 @@ export function pavaIsotonicNonDecreasingV66(
   }
 
   const pairs = scores
-    .map((s, i) => ({ s, y: labels[i], w: wList[i] }))
+    .map((s, i) => ({ s, y: labels[i] ?? 0, w: wList[i] ?? 1.0 }))
     .sort((a, b) => a.s - b.s);
 
   const tiedMin: number[] = [];
@@ -215,10 +221,11 @@ export function pavaIsotonicNonDecreasingV66(
   const tiedW: number[] = [];
 
   for (const item of pairs) {
-    if (tiedMax.length > 0 && Math.abs(item.s - tiedMax[tiedMax.length - 1]) <= 1e-12) {
-      tiedMax[tiedMax.length - 1] = item.s;
-      tiedWy[tiedWy.length - 1] += item.w * item.y;
-      tiedW[tiedW.length - 1] += item.w;
+    const lastIdx = tiedMax.length - 1;
+    if (lastIdx >= 0 && Math.abs(item.s - (tiedMax[lastIdx] ?? 0)) <= 1e-12) {
+      tiedMax[lastIdx] = item.s;
+      tiedWy[lastIdx] = (tiedWy[lastIdx] ?? 0) + item.w * item.y;
+      tiedW[lastIdx] = (tiedW[lastIdx] ?? 0) + item.w;
     } else {
       tiedMin.push(item.s);
       tiedMax.push(item.s);
@@ -233,17 +240,19 @@ export function pavaIsotonicNonDecreasingV66(
   const blkW: number[] = [];
 
   for (let i = 0; i < tiedMin.length; i++) {
-    blkMin.push(tiedMin[i]);
-    blkMax.push(tiedMax[i]);
-    blkWy.push(tiedWy[i]);
-    blkW.push(tiedW[i]);
+    blkMin.push(tiedMin[i] ?? 0);
+    blkMax.push(tiedMax[i] ?? 0);
+    blkWy.push(tiedWy[i] ?? 0);
+    blkW.push(tiedW[i] ?? 1.0);
     while (blkW.length >= 2) {
-      const mPrev = blkWy[blkWy.length - 2] / blkW[blkW.length - 2];
-      const mCurr = blkWy[blkWy.length - 1] / blkW[blkW.length - 1];
+      const pIdx = blkW.length - 2;
+      const cIdx = blkW.length - 1;
+      const mPrev = (blkWy[pIdx] ?? 0) / (blkW[pIdx] ?? 1.0);
+      const mCurr = (blkWy[cIdx] ?? 0) / (blkW[cIdx] ?? 1.0);
       if (mPrev <= mCurr + 1e-15) break;
-      blkMax[blkMax.length - 2] = blkMax[blkMax.length - 1];
-      blkWy[blkWy.length - 2] += blkWy[blkWy.length - 1];
-      blkW[blkW.length - 2] += blkW[blkW.length - 1];
+      blkMax[pIdx] = blkMax[cIdx] ?? 0;
+      blkWy[pIdx] = (blkWy[pIdx] ?? 0) + (blkWy[cIdx] ?? 0);
+      blkW[pIdx] = (blkW[pIdx] ?? 0) + (blkW[cIdx] ?? 0);
       blkMin.pop();
       blkMax.pop();
       blkWy.pop();
@@ -251,7 +260,7 @@ export function pavaIsotonicNonDecreasingV66(
     }
   }
 
-  const blkVal = blkWy.map((wy, j) => clipProb(wy / blkW[j], 1e-6));
+  const blkVal = blkWy.map((wy, j) => clipProb(wy / (blkW[j] ?? 1.0), 1e-6));
   return { blockMin: blkMin, blockMax: blkMax, blockVal: blkVal };
 }
 
@@ -263,19 +272,23 @@ function evalPavaAtScore(
 ): number {
   const m = blkVal.length;
   for (let j = 0; j < m; j++) {
-    if (blkMin[j] - 1e-12 <= q && q <= blkMax[j] + 1e-12) return blkVal[j];
+    if ((blkMin[j] ?? 0) - 1e-12 <= q && q <= (blkMax[j] ?? 0) + 1e-12) return blkVal[j] ?? 0.5;
   }
-  if (q < blkMin[0]) return blkVal[0];
-  if (q > blkMax[m - 1]) return blkVal[m - 1];
+  if (q < (blkMin[0] ?? 0)) return blkVal[0] ?? 0.5;
+  if (q > (blkMax[m - 1] ?? 0)) return blkVal[m - 1] ?? 0.5;
   for (let j = 0; j < m - 1; j++) {
-    if (blkMax[j] < q && q < blkMin[j + 1]) {
-      const span = blkMin[j + 1] - blkMax[j];
-      if (span <= 1e-12) return 0.5 * (blkVal[j] + blkVal[j + 1]);
-      const frac = (q - blkMax[j]) / span;
-      return (1 - frac) * blkVal[j] + frac * blkVal[j + 1];
+    const bMaxJ = blkMax[j] ?? 0;
+    const bMinNext = blkMin[j + 1] ?? 0;
+    const vJ = blkVal[j] ?? 0.5;
+    const vNext = blkVal[j + 1] ?? 0.5;
+    if (bMaxJ < q && q < bMinNext) {
+      const span = bMinNext - bMaxJ;
+      if (span <= 1e-12) return 0.5 * (vJ + vNext);
+      const frac = (q - bMaxJ) / span;
+      return (1 - frac) * vJ + frac * vNext;
     }
   }
-  return blkVal[m - 1];
+  return blkVal[m - 1] ?? 0.5;
 }
 
 export function bk579InductiveAndCrossVennAbersCalibrate(
@@ -334,9 +347,9 @@ export function bk579InductiveAndCrossVennAbersCalibrate(
         const sk: number[] = [];
         const yk: number[] = [];
         for (let i = 0; i < sBase.length; i++) {
-          if (Math.trunc((foldIds ?? [])[i]) === fk) {
-            sk.push(sBase[i]);
-            yk.push(yBase[i]);
+          if (Math.trunc((foldIds ?? [])[i] ?? -999999) === fk) {
+            sk.push(sBase[i] ?? 0);
+            yk.push(yBase[i] ?? 0);
           }
         }
         const wk = [...new Array<number>(sk.length).fill(1.0), pw];
@@ -362,7 +375,7 @@ export function bk579InductiveAndCrossVennAbersCalibrate(
 
   let mono = true;
   for (let i = 0; i < pVaOut.length - 1; i++) {
-    if (queryScores[i] <= queryScores[i + 1] && pVaOut[i] > pVaOut[i + 1] + 1e-7) {
+    if ((queryScores[i] ?? 0) <= (queryScores[i + 1] ?? 0) && (pVaOut[i] ?? 0) > (pVaOut[i + 1] ?? 0) + 1e-7) {
       mono = false;
       break;
     }
@@ -410,9 +423,10 @@ export function bk580FitPredictMonotoneBetaCalibration(
       let grad = lam * (aVal - 1.0);
       let hess = lam;
       for (let i = 0; i < n; i++) {
-        const p = sigmoid(Math.max(-25, Math.min(25, aVal * z[i])));
-        grad += (p - y[i]) * z[i];
-        hess += p * (1 - p) * z[i] * z[i];
+        const zi = z[i] ?? 0;
+        const p = sigmoid(Math.max(-25, Math.min(25, aVal * zi)));
+        grad += (p - (y[i] ?? 0)) * zi;
+        hess += p * (1 - p) * zi * zi;
       }
       const aNext = Math.max(0.05, Math.min(4.0, aVal - grad / Math.max(1e-9, hess)));
       if (Math.abs(aNext - aVal) < 1e-9) {
@@ -430,25 +444,25 @@ export function bk580FitPredictMonotoneBetaCalibration(
     let th: [number, number, number] = [0.0, 1.0, 1.0];
     const anchor: [number, number, number] = [0.0, 1.0, 1.0];
     for (let it = 0; it < maxIter; it++) {
-      const grad = [
+      const grad: [number, number, number] = [
         lam * (th[0] - anchor[0]),
         lam * (th[1] - anchor[1]),
         lam * (th[2] - anchor[2]),
       ];
-      const H = [
+      const H: [[number, number, number], [number, number, number], [number, number, number]] = [
         [lam, 0, 0],
         [0, lam, 0],
         [0, 0, lam],
       ];
       for (let i = 0; i < n; i++) {
-        const x = [1.0, z1[i], z2[i]];
+        const x: [number, number, number] = [1.0, z1[i] ?? 0, z2[i] ?? 0];
         const eta = Math.max(-25, Math.min(25, th[0] + th[1] * x[1] + th[2] * x[2]));
         const p = sigmoid(eta);
         const w = p * (1 - p);
-        const diff = p - y[i];
-        for (let r = 0; r < 3; r++) {
+        const diff = p - (y[i] ?? 0);
+        for (const r of [0, 1, 2] as const) {
           grad[r] += x[r] * diff;
-          for (let c = 0; c < 3; c++) H[r][c] += w * x[r] * x[c];
+          for (const c of [0, 1, 2] as const) H[r][c] += w * x[r] * x[c];
         }
       }
       const delta = solve3x3(H, grad);
@@ -498,7 +512,7 @@ export function poolVennAbersAndBetaLogLinearV66(
   const wVa = Math.max(0, Math.min(1, weightVennAbers));
   const wBt = 1 - wVa;
   return pVennAbers.map((pva, idx) =>
-    roundTo(clipProb(sigmoid(wVa * logit(pva) + wBt * logit(pBeta[idx])), 1e-5), 8),
+    roundTo(clipProb(sigmoid(wVa * logit(pva) + wBt * logit(pBeta[idx] ?? 0.5)), 1e-5), 8),
   );
 }
 
@@ -553,7 +567,7 @@ export function bk583SmoothKernelEceAndDistanceToCalibration(
   }
   const p = probs.map((v) => clipProb(v, 1e-6));
   const y = labels.map((v) => (v >= 0.5 ? 1.0 : 0.0));
-  const r = p.map((pi, i) => y[i] - pi);
+  const r = p.map((pi, i) => (y[i] ?? 0) - pi);
 
   const bwRaw =
     bandwidth !== undefined
@@ -573,13 +587,15 @@ export function bk583SmoothKernelEceAndDistanceToCalibration(
     let fluxSum = 0;
     let densSum = 0;
     for (let i = 0; i < n; i++) {
-      const d0 = (t - p[i]) / bw;
-      const dl = (t + p[i]) / bw;
-      const dr = (2 - t - p[i]) / bw;
+      const pi = p[i] ?? 0.5;
+      const ri = r[i] ?? 0;
+      const d0 = (t - pi) / bw;
+      const dl = (t + pi) / bw;
+      const dr = (2 - t - pi) / bw;
       const k =
         invNorm *
         (Math.exp(-0.5 * d0 * d0) + Math.exp(-0.5 * dl * dl) + Math.exp(-0.5 * dr * dr));
-      fluxSum += k * r[i];
+      fluxSum += k * ri;
       densSum += k;
     }
     const flux = fluxSum / n;
@@ -590,13 +606,15 @@ export function bk583SmoothKernelEceAndDistanceToCalibration(
 
   const dt = 1 / (g - 1);
   let midSum = 0;
-  for (let gi = 1; gi < g - 1; gi++) midSum += absFlux[gi];
-  const smEce = dt * (0.5 * absFlux[0] + midSum + 0.5 * absFlux[g - 1]);
+  for (let gi = 1; gi < g - 1; gi++) midSum += absFlux[gi] ?? 0;
+  const smEce = dt * (0.5 * (absFlux[0] ?? 0) + midSum + 0.5 * (absFlux[g - 1] ?? 0));
 
   let lapSq = 0;
   for (let i = 0; i < n; i++) {
+    const pi = p[i] ?? 0.5;
+    const ri = r[i] ?? 0;
     for (let j = 0; j < n; j++) {
-      lapSq += r[i] * r[j] * Math.exp(-Math.abs(p[i] - p[j]) / bw);
+      lapSq += ri * (r[j] ?? 0) * Math.exp(-Math.abs(pi - (p[j] ?? 0.5)) / bw);
     }
   }
   const laplaceKce = Math.sqrt(Math.max(0, lapSq / (n * n)));
@@ -604,13 +622,14 @@ export function bk583SmoothKernelEceAndDistanceToCalibration(
   const knots: SovereignV66SmoothEceKnot[] = [];
   for (let k = 0; k < 11; k++) {
     const idx = Math.trunc((k * (g - 1)) / 10);
+    const gVal = grid[idx] ?? 0;
     knots.push({
-      pGrid: roundTo(grid[idx], 4),
+      pGrid: roundTo(gVal, 4),
       smoothedEmpiricalRate: roundTo(
-        Math.min(1, Math.max(0, grid[idx] + smoothedGap[idx])),
+        Math.min(1, Math.max(0, gVal + (smoothedGap[idx] ?? 0))),
         6,
       ),
-      densityWeightedAbsFlux: roundTo(absFlux[idx], 6),
+      densityWeightedAbsFlux: roundTo(absFlux[idx] ?? 0, 6),
     });
   }
 
@@ -702,33 +721,41 @@ export function bk585DynamicBivariateCountAndEwmaBt(
     const hm = g.homeTeam;
     const aw = g.awayTeam;
     if (!hm || !aw) continue;
-    for (const tm of [hm, aw]) {
-      attack[tm] = phi * (attack[tm] ?? 0);
-      defense[tm] = phi * (defense[tm] ?? 0);
-      btAbility[tm] = phi * (btAbility[tm] ?? 0);
-    }
+    let attHm = phi * (attack[hm] ?? 0);
+    let defHm = phi * (defense[hm] ?? 0);
+    let btHm = phi * (btAbility[hm] ?? 0);
+    let attAw = phi * (attack[aw] ?? 0);
+    let defAw = phi * (defense[aw] ?? 0);
+    let btAw = phi * (btAbility[aw] ?? 0);
+
     const yh = Math.max(0, g.homeScore) / 5.0;
     const ya = Math.max(0, g.awayScore) / 5.0;
 
     const lamH =
-      Math.exp(Math.max(-1.5, Math.min(2.5, Math.log(4.3) + hfa + attack[hm] - defense[aw]))) +
-      lam0;
+      Math.exp(Math.max(-1.5, Math.min(2.5, Math.log(4.3) + hfa + attHm - defAw))) + lam0;
     const lamA =
-      Math.exp(Math.max(-1.5, Math.min(2.5, Math.log(4.3) + attack[aw] - defense[hm]))) + lam0;
+      Math.exp(Math.max(-1.5, Math.min(2.5, Math.log(4.3) + attAw - defHm))) + lam0;
 
     const innovH = (yh - lamH) / Math.sqrt(Math.max(0.5, lamH));
     const innovA = (ya - lamA) / Math.sqrt(Math.max(0.5, lamA));
 
-    attack[hm] += kappa * innovH;
-    defense[aw] -= kappa * innovH;
-    attack[aw] += kappa * innovA;
-    defense[hm] -= kappa * innovA;
+    attHm += kappa * innovH;
+    defAw -= kappa * innovH;
+    attAw += kappa * innovA;
+    defHm -= kappa * innovA;
 
     const yWin = g.homeScore > g.awayScore ? 1.0 : g.homeScore === g.awayScore ? 0.5 : 0.0;
-    const pBt = sigmoid(2.0 * hfa + btAbility[hm] - btAbility[aw]);
+    const pBt = sigmoid(2.0 * hfa + btHm - btAw);
     const btGrad = 1.8 * kappa * (yWin - pBt);
-    btAbility[hm] += btGrad;
-    btAbility[aw] -= btGrad;
+    btHm += btGrad;
+    btAw -= btGrad;
+
+    attack[hm] = attHm;
+    defense[hm] = defHm;
+    btAbility[hm] = btHm;
+    attack[aw] = attAw;
+    defense[aw] = defAw;
+    btAbility[aw] = btAw;
   }
 
   const ah = attack[homeTeam] ?? 0;
@@ -782,13 +809,13 @@ export function bk586WeightedAdaptiveConformalInterval(
   const normW = rawW.map((w) => w / totalW);
   const targetLevel = 1 - aCurr;
 
-  const order = res.map((_, i) => i).sort((a, b) => res[a] - res[b]);
+  const order = res.map((_, i) => i).sort((a, b) => (res[a] ?? 0) - (res[b] ?? 0));
   let cumW = 0;
-  let qHat = res[order[order.length - 1]];
+  let qHat = res[order[order.length - 1] ?? 0] ?? 0;
   for (const idx of order) {
-    cumW += normW[idx];
+    cumW += normW[idx] ?? 0;
     if (cumW >= targetLevel - 1e-12) {
-      qHat = res[idx];
+      qHat = res[idx] ?? qHat;
       break;
     }
   }

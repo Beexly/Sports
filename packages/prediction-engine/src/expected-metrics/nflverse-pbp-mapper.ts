@@ -32,6 +32,35 @@ import { type DefensiveFieldZonePlay } from "./defensive-field-zone-split.js";
 import { type QbOpponentTierDropbackPlay } from "./qb-opponent-tier-efficiency-split.js";
 import { type QbPostFirstIntDropbackPlay } from "./qb-post-first-int-efficiency-split.js";
 
+export interface DirectionalAttemptPlay {
+  readonly playId?: string;
+  readonly season?: number;
+  readonly week: number;
+  readonly passerPlayerId: string;
+  readonly qbSpike: number;
+  readonly epa: number | null;
+  readonly passLocation: string | null;
+  readonly passLength: string | null;
+  readonly airYards: number;
+}
+
+export interface NeutralScriptPlay extends WpPlay {
+  readonly playId: string;
+  readonly week: number;
+  readonly posteam: string;
+  readonly defteam: string;
+  readonly qb_kneel?: string;
+  readonly qb_spike?: string;
+  readonly epa: number | null;
+}
+
+export interface SequencingPlay {
+  readonly playId: string;
+  readonly season: number;
+  readonly week: number;
+  readonly playType: string;
+}
+
 /**
  * The ONLY pbp columns this wiring reads. 44 of ~372 (OOM defense — pass to
  * `parseCsv(text, { columns })` so the projecting parser never materializes

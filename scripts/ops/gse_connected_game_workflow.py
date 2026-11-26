@@ -1610,7 +1610,9 @@ def _get_espn_scoreboard_odds_lookup(week: int = 9) -> dict[tuple[str, str], dic
                 away_ml_odds_raw = ((ml.get("away") or {}).get("close") or {}).get("odds")
                 home_ml_odds_raw = ((ml.get("home") or {}).get("close") or {}).get("odds")
                 venue = comp.get("venue") or {}
-                status_detail = str(((comp.get("status") or {}).get("type") or {}).get("detail") or "")
+                status_type = (comp.get("status") or {}).get("type") or {}
+                status_detail = str(status_type.get("detail") or "")
+                status_name = str(status_type.get("name") or "")
                 row = {
                     "espn_event_id": str(ev.get("id") or ""),
                     "kickoff_utc": str(ev.get("date") or ""),
@@ -1628,6 +1630,46 @@ def _get_espn_scoreboard_odds_lookup(week: int = 9) -> dict[tuple[str, str], dic
                     "away_ml_odds": _parse_american_int(away_ml_odds_raw),
                     "home_ml_odds": _parse_american_int(home_ml_odds_raw),
                 }
+                if status_name and status_name != "STATUS_SCHEDULED" and row["close_home_spread"] is None:
+                    dossier_path = (
+                        REPO_ROOT
+                        / "data"
+                        / "engine"
+                        / f"connected_workflow_dossier_{away_ab.lower()}_{home_ab.lower()}_week{wk}.json"
+                    )
+                    if dossier_path.is_file():
+                        dossier_obj = json.loads(dossier_path.read_text(encoding="utf-8"))
+                        gle = (dossier_obj.get("stage5_360_conjunction_gate") or {}).get("game_line_evaluations") or []
+                        for g_eval in gle:
+                            if not isinstance(g_eval, dict):
+                                continue
+                            mkt = str(g_eval.get("market") or "").strip()
+                            sel = str(g_eval.get("selection") or "").strip()
+                            am_odds = _parse_american_int(g_eval.get("american_odds"))
+                            if mkt == "Spread":
+                                parts = sel.split()
+                                if sel.upper().startswith(f"{away_ab} ") and row["away_sp_odds"] is None:
+                                    row["away_sp_odds"] = am_odds
+                                elif sel.upper().startswith(f"{home_ab} "):
+                                    if row["home_sp_odds"] is None:
+                                        row["home_sp_odds"] = am_odds
+                                    if row["close_home_spread"] is None and len(parts) >= 2:
+                                        sp_tok = parts[-1].upper()
+                                        row["close_home_spread"] = 0.0 if sp_tok in ("PK", "EVEN") else float(sp_tok)
+                            elif mkt == "Total":
+                                parts = sel.split()
+                                if sel.lower().startswith("over "):
+                                    if row["over_tot_odds"] is None:
+                                        row["over_tot_odds"] = am_odds
+                                    if row["close_total"] is None and len(parts) >= 2:
+                                        row["close_total"] = float(parts[-1])
+                                elif sel.lower().startswith("under ") and row["under_tot_odds"] is None:
+                                    row["under_tot_odds"] = am_odds
+                            elif mkt == "Moneyline":
+                                if sel.upper().startswith(f"{away_ab} ") and row["away_ml_odds"] is None:
+                                    row["away_ml_odds"] = am_odds
+                                elif sel.upper().startswith(f"{home_ab} ") and row["home_ml_odds"] is None:
+                                    row["home_ml_odds"] = am_odds
                 aw_variants = {away_ab, "WAS" if away_ab == "WSH" else ("WSH" if away_ab == "WAS" else away_ab)}
                 hm_variants = {home_ab, "WAS" if home_ab == "WSH" else ("WSH" if home_ab == "WAS" else home_ab)}
                 for ak in aw_variants:

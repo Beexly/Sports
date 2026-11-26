@@ -228,24 +228,31 @@ function solveLinearMultiRhs(A: number[][], B: number[][]): number[][] {
   const d = A.length;
   const m = B[0]?.length ?? 0;
   if (d === 0 || m === 0) return [];
-  const M = A.map((row, r) => [...row, ...B[r]]);
+  const M: number[][] = A.map((row, r) => [...row, ...(B[r] ?? [])]);
   const totalCols = d + m;
 
   for (let col = 0; col < d; col++) {
     let piv = col;
     for (let r = col + 1; r < d; r++) {
-      if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
+      if (Math.abs(M[r]?.[col] ?? 0) > Math.abs(M[piv]?.[col] ?? 0)) piv = r;
     }
-    const tmp = M[col];
-    M[col] = M[piv];
-    M[piv] = tmp;
+    const rowCol = M[col] ?? [];
+    const rowPiv = M[piv] ?? [];
+    M[col] = rowPiv;
+    M[piv] = rowCol;
 
-    const diag = Math.abs(M[col][col]) < 1e-12 ? 1e-12 : M[col][col];
-    for (let c = col; c < totalCols; c++) M[col][c] /= diag;
+    const pivRow = M[col]!;
+    const rawDiag = pivRow[col] ?? 0;
+    const diag = Math.abs(rawDiag) < 1e-12 ? 1e-12 : rawDiag;
+    for (let c = col; c < totalCols; c++) pivRow[c] = (pivRow[c] ?? 0) / diag;
     for (let r = 0; r < d; r++) {
       if (r === col) continue;
-      const factor = M[r][col];
-      for (let c = col; c < totalCols; c++) M[r][c] -= factor * M[col][c];
+      const curRow = M[r];
+      if (!curRow) continue;
+      const factor = curRow[col] ?? 0;
+      for (let c = col; c < totalCols; c++) {
+        curRow[c] = (curRow[c] ?? 0) - factor * (pivRow[c] ?? 0);
+      }
     }
   }
   return M.map((row) => row.slice(d, totalCols));
@@ -254,21 +261,25 @@ function solveLinearMultiRhs(A: number[][], B: number[][]): number[][] {
 function jacobiSymmetricEigenvalues(S: number[][]): number[] {
   const d = S.length;
   if (d === 0) return [];
-  if (d === 1) return [S[0][0]];
-  const A = S.map((r) => [...r]);
+  if (d === 1) return [S[0]?.[0] ?? 0];
+  const A: number[][] = S.map((r) => [...r]);
   for (let sweep = 0; sweep < 60; sweep++) {
     let maxOff = 0;
     for (let p = 0; p < d; p++) {
       for (let q = p + 1; q < d; q++) {
-        maxOff = Math.max(maxOff, Math.abs(A[p][q]));
+        maxOff = Math.max(maxOff, Math.abs(A[p]?.[q] ?? 0));
       }
     }
     if (maxOff < 1e-12) break;
     for (let p = 0; p < d; p++) {
+      const rowP = A[p]!;
       for (let q = p + 1; q < d; q++) {
-        const apq = A[p][q];
+        const rowQ = A[q]!;
+        const apq = rowP[q] ?? 0;
         if (Math.abs(apq) < 1e-14) continue;
-        const diff = A[q][q] - A[p][p];
+        const app = rowP[p] ?? 0;
+        const aqq = rowQ[q] ?? 0;
+        const diff = aqq - app;
         let t: number;
         if (Math.abs(apq) < 1e-15 * Math.abs(diff)) {
           t = apq / diff;
@@ -278,25 +289,26 @@ function jacobiSymmetricEigenvalues(S: number[][]): number[] {
         }
         const c = 1.0 / Math.sqrt(1.0 + t * t);
         const s = t * c;
-        const app = A[p][p];
-        const aqq = A[q][q];
-        A[p][p] = app - t * apq;
-        A[q][q] = aqq + t * apq;
-        A[p][q] = 0.0;
-        A[q][p] = 0.0;
+        rowP[p] = app - t * apq;
+        rowQ[q] = aqq + t * apq;
+        rowP[q] = 0.0;
+        rowQ[p] = 0.0;
         for (let r = 0; r < d; r++) {
           if (r === p || r === q) continue;
-          const arp = A[r][p];
-          const arq = A[r][q];
-          A[r][p] = c * arp - s * arq;
-          A[p][r] = A[r][p];
-          A[r][q] = s * arp + c * arq;
-          A[q][r] = A[r][q];
+          const rowR = A[r]!;
+          const arp = rowR[p] ?? 0;
+          const arq = rowR[q] ?? 0;
+          const nrp = c * arp - s * arq;
+          const nrq = s * arp + c * arq;
+          rowR[p] = nrp;
+          rowP[r] = nrp;
+          rowR[q] = nrq;
+          rowQ[r] = nrq;
         }
       }
     }
   }
-  return A.map((r, i) => r[i]).sort((a, b) => a - b);
+  return A.map((r, i) => r[i] ?? 0).sort((a, b) => a - b);
 }
 
 function fitSingleBlockLogisticWithOffset(
@@ -322,18 +334,19 @@ function fitSingleBlockLogisticWithOffset(
     const gradW = w.map((wj) => lamEff * wj);
     let sumErr = 0.0;
     for (let i = 0; i < n; i++) {
+      const zRow = ZBlock[i]!;
       let dot = 0.0;
-      for (let j = 0; j < d; j++) dot += ZBlock[i][j] * w[j];
-      const eta = Math.max(-25.0, Math.min(25.0, offset[i] + b0 + dot));
+      for (let j = 0; j < d; j++) dot += (zRow[j] ?? 0) * (w[j] ?? 0);
+      const eta = Math.max(-25.0, Math.min(25.0, (offset[i] ?? 0) + b0 + dot));
       const p = sigmoid(eta);
-      const err = p - yBin[i];
+      const err = p - (yBin[i] ?? 0);
       sumErr += err;
-      for (let j = 0; j < d; j++) gradW[j] += ZBlock[i][j] * err;
+      for (let j = 0; j < d; j++) gradW[j] = (gradW[j] ?? 0) + (zRow[j] ?? 0) * err;
     }
-    const wNext = w.map((wj, j) => wj - lr * (gradW[j] / Math.max(1, n)));
+    const wNext = w.map((wj, j) => wj - lr * ((gradW[j] ?? 0) / Math.max(1, n)));
     const b0Next = fitIntercept ? b0 - lr * (sumErr / Math.max(1, n)) : 0.0;
     let maxStep = 0.0;
-    for (let j = 0; j < d; j++) maxStep = Math.max(maxStep, Math.abs(wNext[j] - w[j]));
+    for (let j = 0; j < d; j++) maxStep = Math.max(maxStep, Math.abs((wNext[j] ?? 0) - (w[j] ?? 0)));
     if (maxStep + Math.abs(b0Next - b0) < 1e-9) {
       w = wNext;
       b0 = b0Next;
@@ -370,17 +383,17 @@ export function bk581PropsFitPredict4BlockFwlRidge(params: {
     params.xEfficiencyTrain,
     params.xMatchupTrain,
     params.xEnvTrain,
-  ];
+  ] as const;
   const qRaw = [
     params.xUsageQuery,
     params.xEfficiencyQuery,
     params.xMatchupQuery,
     params.xEnvQuery,
-  ];
+  ] as const;
 
   const zTrList: number[][][] = [];
   const zQList: number[][][] = [];
-  for (let b = 0; b < 4; b++) {
+  for (const b of [0, 1, 2, 3] as const) {
     const xbTr = trRaw[b];
     const xbQ = qRaw[b];
     const d = xbTr[0]?.length ?? 0;
@@ -394,100 +407,113 @@ export function bk581PropsFitPredict4BlockFwlRidge(params: {
     }
     const mu = new Array<number>(d).fill(0);
     for (let i = 0; i < n; i++) {
-      for (let j = 0; j < d; j++) mu[j] += xbTr[i][j] / n;
+      const row = xbTr[i]!;
+      for (let j = 0; j < d; j++) mu[j] = (mu[j] ?? 0) + (row[j] ?? 0) / n;
     }
     const sd = new Array<number>(d).fill(0);
     for (let i = 0; i < n; i++) {
+      const row = xbTr[i]!;
       for (let j = 0; j < d; j++) {
-        const df = xbTr[i][j] - mu[j];
-        sd[j] += (df * df) / n;
+        const df = (row[j] ?? 0) - (mu[j] ?? 0);
+        sd[j] = (sd[j] ?? 0) + (df * df) / n;
       }
     }
     for (let j = 0; j < d; j++) {
-      sd[j] = Math.sqrt(sd[j]);
-      if (sd[j] < 1e-8) sd[j] = 1.0;
+      const sVal = Math.sqrt(sd[j] ?? 0);
+      sd[j] = sVal < 1e-8 ? 1.0 : sVal;
     }
     zTrList.push(
       xbTr.map((row) =>
-        row.map((v, j) => Math.max(-3.5, Math.min(3.5, (v - mu[j]) / sd[j]))),
+        row.map((v, j) => Math.max(-3.5, Math.min(3.5, (v - (mu[j] ?? 0)) / (sd[j] ?? 1.0)))),
       ),
     );
     zQList.push(
       xbQ.map((row) =>
-        row.map((v, j) => Math.max(-3.5, Math.min(3.5, (v - mu[j]) / sd[j]))),
+        row.map((v, j) => Math.max(-3.5, Math.min(3.5, (v - (mu[j] ?? 0)) / (sd[j] ?? 1.0)))),
       ),
     );
   }
 
   const gam = Math.max(1e-3, params.fwlRidge ?? 1.0);
-  const zPerpTr: number[][][] = [zTrList[0]];
-  const zPerpQ: number[][][] = [zQList[0]];
+  const zPerpTr: number[][][] = [zTrList[0]!];
+  const zPerpQ: number[][][] = [zQList[0]!];
   let maxCovBefore = 0.0;
   let maxCovAfter = 0.0;
 
   for (let k = 1; k < 4; k++) {
     const basisTr: number[][] = Array.from({ length: n }, (_, r) => {
       const acc: number[] = [];
-      for (const blk of zPerpTr) acc.push(...blk[r]);
+      for (const blk of zPerpTr) acc.push(...(blk[r] ?? []));
       return acc;
     });
     const basisQ: number[][] = Array.from({ length: nQ }, (_, r) => {
       const acc: number[] = [];
-      for (const blk of zPerpQ) acc.push(...blk[r]);
+      for (const blk of zPerpQ) acc.push(...(blk[r] ?? []));
       return acc;
     });
-    const zkTr = zTrList[k];
-    const zkQ = zQList[k];
+    const zkTr = zTrList[k]!;
+    const zkQ = zQList[k]!;
     const dBasis = basisTr[0]?.length ?? 0;
     const dZk = zkTr[0]?.length ?? 0;
 
     if (dBasis > 0 && dZk > 0) {
       const btZk: number[][] = Array.from({ length: dBasis }, () => new Array<number>(dZk).fill(0));
       for (let i = 0; i < n; i++) {
+        const bRow = basisTr[i]!;
+        const zRow = zkTr[i]!;
         for (let r = 0; r < dBasis; r++) {
-          const br = basisTr[i][r];
+          const br = bRow[r] ?? 0;
+          const btRow = btZk[r]!;
           for (let c = 0; c < dZk; c++) {
-            btZk[r][c] += br * zkTr[i][c];
+            btRow[c] = (btRow[c] ?? 0) + br * (zRow[c] ?? 0);
           }
         }
       }
       for (let r = 0; r < dBasis; r++) {
+        const btRow = btZk[r]!;
         for (let c = 0; c < dZk; c++) {
-          maxCovBefore = Math.max(maxCovBefore, Math.abs(btZk[r][c]) / n);
+          maxCovBefore = Math.max(maxCovBefore, Math.abs(btRow[c] ?? 0) / n);
         }
       }
       const gram: number[][] = Array.from({ length: dBasis }, (_, r) =>
         Array.from({ length: dBasis }, (__, c) => (r === c ? gam : 0)),
       );
       for (let i = 0; i < n; i++) {
+        const bRow = basisTr[i]!;
         for (let r = 0; r < dBasis; r++) {
-          const br = basisTr[i][r];
+          const br = bRow[r] ?? 0;
+          const gRowR = gram[r]!;
           for (let c = r; c < dBasis; c++) {
-            const prod = br * basisTr[i][c];
-            gram[r][c] += prod;
-            if (r !== c) gram[c][r] += prod;
+            const prod = br * (bRow[c] ?? 0);
+            gRowR[c] = (gRowR[c] ?? 0) + prod;
+            if (r !== c) {
+              const gRowC = gram[c]!;
+              gRowC[r] = (gRowC[r] ?? 0) + prod;
+            }
           }
         }
       }
       const pk = solveLinearMultiRhs(gram, btZk);
-      const rkTr = zkTr.map((row, i) =>
-        row.map((val, c) => {
+      const rkTr = zkTr.map((row, i) => {
+        const bRow = basisTr[i]!;
+        return row.map((val, c) => {
           let proj = 0.0;
-          for (let r = 0; r < dBasis; r++) proj += basisTr[i][r] * pk[r][c];
+          for (let r = 0; r < dBasis; r++) proj += (bRow[r] ?? 0) * (pk[r]?.[c] ?? 0);
           return val - proj;
-        }),
-      );
-      const rkQ = zkQ.map((row, i) =>
-        row.map((val, c) => {
+        });
+      });
+      const rkQ = zkQ.map((row, i) => {
+        const bRow = basisQ[i]!;
+        return row.map((val, c) => {
           let proj = 0.0;
-          for (let r = 0; r < dBasis; r++) proj += basisQ[i][r] * pk[r][c];
+          for (let r = 0; r < dBasis; r++) proj += (bRow[r] ?? 0) * (pk[r]?.[c] ?? 0);
           return val - proj;
-        }),
-      );
+        });
+      });
       for (let r = 0; r < dBasis; r++) {
         for (let c = 0; c < dZk; c++) {
           let dot = 0.0;
-          for (let i = 0; i < n; i++) dot += basisTr[i][r] * rkTr[i][c];
+          for (let i = 0; i < n; i++) dot += (basisTr[i]?.[r] ?? 0) * (rkTr[i]?.[c] ?? 0);
           maxCovAfter = Math.max(maxCovAfter, Math.abs(dot) / n);
         }
       }
@@ -499,61 +525,69 @@ export function bk581PropsFitPredict4BlockFwlRidge(params: {
     }
   }
 
-  const l2Base = params.l2PenaltiesAbcd ?? [12.0, 45.0, 85.0, 140.0];
+  const l2Base: readonly [number, number, number, number] =
+    params.l2PenaltiesAbcd ?? [12.0, 45.0, 85.0, 140.0];
   const offsetTr = new Array<number>(n).fill(0.0);
   const offsetQ = new Array<number>(nQ).fill(0.0);
   let intercept = 0.0;
-  const weightsByBlock: number[][] = [];
-  const blockLamsUsed: number[] = [];
+  const weightsByBlock: [number[], number[], number[], number[]] = [[], [], [], []];
+  const blockLamsUsed: [number, number, number, number] = [0, 0, 0, 0];
 
-  for (let bIdx = 0; bIdx < 4; bIdx++) {
-    const zbTr = zPerpTr[bIdx];
-    const zbQ = zPerpQ[bIdx];
+  for (const bIdx of [0, 1, 2, 3] as const) {
+    const zbTr = zPerpTr[bIdx]!;
+    const zbQ = zPerpQ[bIdx]!;
     const dB = zbTr[0]?.length ?? 0;
     const lamB = roundTo(l2Base[bIdx] * Math.sqrt(Math.max(1.0, dB / 3.0)), 6);
-    blockLamsUsed.push(lamB);
+    blockLamsUsed[bIdx] = lamB;
     const fit = fitSingleBlockLogisticWithOffset(zbTr, y, offsetTr, lamB, bIdx === 0);
     if (bIdx === 0) {
       intercept = fit.b0;
-      for (let i = 0; i < n; i++) offsetTr[i] += fit.b0;
-      for (let i = 0; i < nQ; i++) offsetQ[i] += fit.b0;
+      for (let i = 0; i < n; i++) offsetTr[i] = (offsetTr[i] ?? 0) + fit.b0;
+      for (let i = 0; i < nQ; i++) offsetQ[i] = (offsetQ[i] ?? 0) + fit.b0;
     }
     if (dB > 0) {
       for (let i = 0; i < n; i++) {
+        const zRow = zbTr[i]!;
         let dot = 0.0;
-        for (let j = 0; j < dB; j++) dot += zbTr[i][j] * fit.w[j];
-        offsetTr[i] += dot;
+        for (let j = 0; j < dB; j++) dot += (zRow[j] ?? 0) * (fit.w[j] ?? 0);
+        offsetTr[i] = (offsetTr[i] ?? 0) + dot;
       }
       for (let i = 0; i < nQ; i++) {
+        const zRow = zbQ[i]!;
         let dot = 0.0;
-        for (let j = 0; j < dB; j++) dot += zbQ[i][j] * fit.w[j];
-        offsetQ[i] += dot;
+        for (let j = 0; j < dB; j++) dot += (zRow[j] ?? 0) * (fit.w[j] ?? 0);
+        offsetQ[i] = (offsetQ[i] ?? 0) + dot;
       }
     }
-    weightsByBlock.push(fit.w.map((v) => roundTo(v, 8)));
+    weightsByBlock[bIdx] = fit.w.map((v) => roundTo(v, 8));
   }
 
   const vDiag = offsetTr.map((et) => {
     const p = sigmoid(Math.max(-25.0, Math.min(25.0, et)));
     return p * (1.0 - p);
   });
-  const dfBlocks: number[] = [];
-  for (let bIdx = 0; bIdx < 4; bIdx++) {
-    const zbTr = zPerpTr[bIdx];
+  const dfBlocks: [number, number, number, number] = [0, 0, 0, 0];
+  for (const bIdx of [0, 1, 2, 3] as const) {
+    const zbTr = zPerpTr[bIdx]!;
     const dB = zbTr[0]?.length ?? 0;
     if (dB === 0) {
-      dfBlocks.push(0.0);
+      dfBlocks[bIdx] = 0.0;
       continue;
     }
     const hMat: number[][] = Array.from({ length: dB }, () => new Array<number>(dB).fill(0.0));
     for (let i = 0; i < n; i++) {
-      const vi = vDiag[i];
+      const vi = vDiag[i] ?? 0;
+      const zRow = zbTr[i]!;
       for (let r = 0; r < dB; r++) {
-        const zr = zbTr[i][r] * vi;
+        const zr = (zRow[r] ?? 0) * vi;
+        const hRowR = hMat[r]!;
         for (let c = r; c < dB; c++) {
-          const prod = zr * zbTr[i][c];
-          hMat[r][c] += prod;
-          if (r !== c) hMat[c][r] += prod;
+          const prod = zr * (zRow[c] ?? 0);
+          hRowR[c] = (hRowR[c] ?? 0) + prod;
+          if (r !== c) {
+            const hRowC = hMat[c]!;
+            hRowC[r] = (hRowC[r] ?? 0) + prod;
+          }
         }
       }
     }
@@ -563,10 +597,10 @@ export function bk581PropsFitPredict4BlockFwlRidge(params: {
       const ep = Math.max(0.0, ev);
       dfB += ep / (ep + blockLamsUsed[bIdx]);
     }
-    dfBlocks.push(roundTo(dfB, 6));
+    dfBlocks[bIdx] = roundTo(dfB, 6);
   }
 
-  const dfTotal = 1.0 + dfBlocks.reduce((a, b) => a + b, 0);
+  const dfTotal = 1.0 + dfBlocks[0] + dfBlocks[1] + dfBlocks[2] + dfBlocks[3];
   const bllTau = Math.max(0.0, params.bllTau ?? 0.65);
   const kappaBll = 1.0 / Math.sqrt(1.0 + (bllTau * dfTotal) / n);
   const probsTr = offsetTr.map((et) => roundTo(clipProb(sigmoid(kappaBll * et), 1e-5), 8));
@@ -793,9 +827,9 @@ export function calibrateV66PropProjection(params: {
   const isSurge = params.isSurgingRoleTakeover ?? false;
 
   const decisions: SovereignV66PropsStage5Decision[] = pooledOver.map((pOv, idx) => {
-    const p0Ov = vaRes.p0Lower[idx];
-    const p1Ov = vaRes.p1Upper[idx];
-    const width = vaRes.epistemicIntervalWidth[idx];
+    const p0Ov = vaRes.p0Lower[idx] ?? pOv;
+    const p1Ov = vaRes.p1Upper[idx] ?? pOv;
+    const width = vaRes.epistemicIntervalWidth[idx] ?? 0;
     const lean: "OVER" | "UNDER" = pOv >= 0.5 ? "OVER" : "UNDER";
     const pSide = lean === "OVER" ? pOv : roundTo(1.0 - pOv, 8);
     const pSideLower =

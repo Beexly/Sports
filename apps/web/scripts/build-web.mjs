@@ -25,7 +25,7 @@ const result = spawnSync(process.execPath, [nextBin, "build"], {
   env: {
     ...process.env,
     SKIP_ENV_VALIDATION: process.env.SKIP_ENV_VALIDATION ?? "true",
-    NODE_OPTIONS: "--max-old-space-size=8192",
+    NODE_OPTIONS: process.env.NODE_OPTIONS || "--max-old-space-size=8192",
   },
 });
 

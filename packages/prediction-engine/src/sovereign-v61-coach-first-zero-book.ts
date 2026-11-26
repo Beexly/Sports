@@ -149,8 +149,12 @@ export function computeTwoBandConceptReceiverShares(
   const bandAShortScreenShares: Record<string, number> = {};
   const bandBInterDeepShares: Record<string, number> = {};
   for (let i = 0; i < candidates.length; i += 1) {
-    bandAShortScreenShares[candidates[i].name] = denomA > 0 ? rawA[i] / denomA : 0;
-    bandBInterDeepShares[candidates[i].name] = denomB > 0 ? rawB[i] / denomB : 0;
+    const cand = candidates[i];
+    if (!cand) continue;
+    const ra = rawA[i] ?? 0;
+    const rb = rawB[i] ?? 0;
+    bandAShortScreenShares[cand.name] = denomA > 0 ? ra / denomA : 0;
+    bandBInterDeepShares[cand.name] = denomB > 0 ? rb / denomB : 0;
   }
   bandAShortScreenShares.OTHER_DEPTH_REC = denomA > 0 ? depthA / denomA : 0;
   bandBInterDeepShares.OTHER_DEPTH_REC = denomB > 0 ? depthB / denomB : 0;

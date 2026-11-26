@@ -5,6 +5,20 @@ next role must do.
 
 ---
 
+## 2026-11-26 (Verification-Before-Completion Audit: Full `@sports/prediction-engine` Strict `tsc --noEmit`, MCP 128-Tool `tools/list` Parity, `STATUS_FINAL` Sealed Dossier Backfill & `next build` Exit 0)
+
+- **What changed**:
+  - Executed a fresh, full-repo `/verification-before-completion` pass on top of `origin/main` (`8d08a2547`) and remediated four findings uncovered by running unfiltered workspace typecheck, protocol, ASCII, workflow, and production build checks:
+    1. **`@sports/prediction-engine` `npm run typecheck` (`tsc --noEmit`, `noUncheckedIndexedAccess: true`):** Eliminated all strict indexed-access and shadow-module type errors across `sovereign-v64-survival-murphy-dc-bt-ukf.ts`, `sovereign-v66-props-calibrator.ts`, `sovereign-v66-venn-abers-beta-fwl-snaptiming.ts`, `sovereign-v61-coach-first-zero-book.ts`, `frontier-signal-catalog.ts` (`SIGNAL_WEIGHT_FLOOR`), `covariate-bus.ts`, `expected-metrics/types.ts`, `expected-metrics/opponent-kick-miss.ts`, and `expected-metrics/nflverse-pbp-mapper.ts` without altering any mathematical formula.
+    2. **MCP JSON-RPC `tools/list` Wire Parity (`intelligence/mcp/gse_intelligence_mcp_server.py`):** Added `list_all_tools()` and wired `handle_request({"method": "tools/list"})` to advertise all `128` MCP tools over stdio while preserving `list_tools() == 94` default for legacy direct callers (`legacy_only=True` opt-in).
+    3. **Pure 7-Bit ASCII Filing Law (`AGENTS.md` Section 1):** Replaced a stray UTF-8 en-dash in `docs/engine/research/2026-11-26/master-pregame-presim-complete-dag-equations-datasets-atlas-2026-11-26.md`.
+    4. **Completed-Game ESPN Scoreboard Odds Stripping & Constrained-VM Build (`scripts/ops/gse_connected_game_workflow.py`, `apps/web/scripts/build-web.mjs`):** When ESPN strips `comp["odds"]` on non-`STATUS_SCHEDULED` (`STATUS_IN_PROGRESS` / `STATUS_FINAL`) games such as `GB @ LAR`, `_get_espn_scoreboard_odds_lookup` now backfills missing closing lines strictly from the sealed pregame `connected_workflow_dossier_{away}_{home}_week{wk}.json` (preserving fail-closed `ENV_GATE_FAIL` on scheduled or unsealed games); `build-web.mjs` now honors `process.env.NODE_OPTIONS` overrides while preserving its `8192` MB default.
+- **What was proven**: `npm run typecheck --workspace=@sports/prediction-engine` (`exit 0`, `0` errors under `noUncheckedIndexedAccess: true`), `0` `@sports/prediction-engine` errors inside `apps/web` `tsc --noEmit` (remaining `apps/web` `tsc --noEmit` diagnostics are pre-existing `.next/types/*`, `components/codex/*`, `storefront-and-cloud-probe.ts`, and `two-door-offers.ts`), `NODE_OPTIONS="--max-old-space-size=4096" npm run build --workspace=apps/web` (`exit 0`, `290/290` static + dynamic routes built), `@sports/prediction-engine` Vitest (`505/505` active suites, `5,990` tests passed + `13/13` post-fix Vitest suites), `pytest` (`106/106` Sovereign V63..V69 + `86/86` post-fix batch + `14/14` post-FF consistency/grader/V69 + `5/5` non-walkforward V61 invariance suite), `10/10` structure consistency checks, `39/39` `npm run guardrails`, and live `https://www.galaxysportsedge.com/api/health` (`healthy`).
+- **What was NOT done**: Zero sacred files, picks, cards, feature flags, prices, or Whop SKUs touched.
+- **Next role must do**: Always run full workspace `npm run typecheck --workspace=@sports/prediction-engine` (never single-file filtered `tsc`) before claiming zero TypeScript errors, and run `next build` sequentially on `<= 8 GiB` VMs.
+
+---
+
 ## 2026-11-26 (Sovereign V69: 17/17 SportRxiv Preprints Resolved & Wired -- Magnet Gravity, Short-Rest 29.2% Rotation Surge, Mondrian Cross-League Conformal Translation & Kalkhoven/Fails Decoy RMST -- BK-605..BK-612, 639 Kernels, 128 MCP Tools + 14/14 Google Drive PDF SHA-256 Audit)
 
 - **What changed**:
