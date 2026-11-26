@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import whopLiveCatalog from "@/lib/integrations/whop-live-catalog.json";
+import { isPackWindowOpen } from "@/lib/packages/current-slate-meta";
 import { TWO_DOOR_PACK_OFFERS, MEMBERSHIP_PLANS, POSITIVE_CLV_PLEDGE } from "@/lib/packages/two-door-offers";
 
 export const revalidate = 300;
@@ -26,7 +27,7 @@ export async function GET(): Promise<NextResponse> {
       standardPriceCents: offer.standardPriceCents,
       creditBackPriceCents: offer.creditBackPriceCents,
       gamesCount: offer.gamesCount,
-      forSale: offer.forSale !== false,
+      forSale: offer.forSale !== false && isPackWindowOpen(offer.windowSlot),
       url: `https://www.galaxysportsedge.com/packages#${offer.slug}`,
     })),
     membershipPlans: MEMBERSHIP_PLANS.map((plan) => ({

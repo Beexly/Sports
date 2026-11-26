@@ -47,7 +47,7 @@
     }
   ],
   "webhook": {
-    "id": "hook_IfoCqkZf54X6N",
+    "id": "hook_In6zdUMHCOps3",
     "url": "https://www.galaxysportsedge.com/api/webhooks/whop",
     "events": [
       "payment.succeeded",
@@ -84,7 +84,7 @@
       "priceCents": 900,
       "billingInterval": "one-time",
       "currency": "usd",
-      "forSale": true,
+      "forSale": false,
       "productId": "prod_gaOKwBQQcPLi2",
       "planId": "plan_0hpAyNY6P0kCg",
       "whopCheckoutEnv": "WHOP_CHECKOUT_PRIMETIME_STANDARD",
@@ -100,7 +100,7 @@
       "priceCents": 1900,
       "billingInterval": "one-time",
       "currency": "usd",
-      "forSale": true,
+      "forSale": false,
       "productId": "prod_gaOKwBQQcPLi2",
       "planId": "plan_YSP45q7ambsFX",
       "whopCheckoutEnv": "WHOP_CHECKOUT_PRIMETIME_CREDIT_BACK",
@@ -247,10 +247,74 @@
       "forSale": true,
       "productId": "prod_nZCodleRfIA18",
       "planId": "plan_lyi84loo2aMJ0",
-      "whopCheckoutEnv": "WHOP_CHECKOUT_MEMBERSHIP_REST_OF_SEASON",
+      "whopCheckoutEnv": "WHOP_CHECKOUT_MEMBERSHIP_GLOBAL_VIP",
       "checkoutUrl": "https://whop.com/checkout/plan_lyi84loo2aMJ0",
+      "pledge": "30-Day Positive-CLV Pledge"
+    },
+    {
+      "id": "sunday_full_slate_standard",
+      "slug": "sunday-full-slate-pack",
+      "door": "single-slate",
+      "title": "Sunday Full Slate Pack ($29)",
+      "badge": "Sunday Full Slate Pack ($29)",
+      "priceCents": 2900,
+      "billingInterval": "one-time",
+      "currency": "usd",
+      "forSale": true,
+      "productId": "prod_UpMpbWPaiv0eo",
+      "planId": "plan_dtbuLS510yf7z",
+      "whopCheckoutEnv": "WHOP_CHECKOUT_SUNDAY_STANDARD",
+      "checkoutUrl": "https://whop.com/checkout/plan_dtbuLS510yf7z",
+      "pledge": "30-Day Positive-CLV Pledge"
+    },
+    {
+      "id": "sunday_full_slate_credit_back",
+      "slug": "sunday-full-slate-pack",
+      "door": "single-slate",
+      "title": "Sunday Full Slate Pack Credit-Back ($39)",
+      "badge": "Sunday Full Slate Pack Credit-Back ($39)",
+      "priceCents": 3900,
+      "billingInterval": "one-time",
+      "currency": "usd",
+      "forSale": true,
+      "productId": "prod_UpMpbWPaiv0eo",
+      "planId": "plan_sJD1XkNEFaPS4",
+      "whopCheckoutEnv": "WHOP_CHECKOUT_SUNDAY_CREDIT_BACK",
+      "checkoutUrl": "https://whop.com/checkout/plan_sJD1XkNEFaPS4",
+      "pledge": "30-Day Positive-CLV Pledge"
+    },
+    {
+      "id": "sunday_full_slate_monthly",
+      "slug": "sunday-full-slate-pack",
+      "door": "single-slate",
+      "title": "Sunday Full Slate Pack Monthly ($29.99/mo)",
+      "badge": "Sunday Full Slate Pack Monthly ($29.99/mo)",
+      "priceCents": 2999,
+      "billingInterval": "monthly",
+      "currency": "usd",
+      "forSale": true,
+      "productId": "prod_UpMpbWPaiv0eo",
+      "planId": "plan_kwZsIGavKmNNQ",
+      "whopCheckoutEnv": "WHOP_CHECKOUT_SUNDAY_MONTHLY",
+      "checkoutUrl": "https://whop.com/checkout/plan_kwZsIGavKmNNQ",
+      "pledge": "30-Day Positive-CLV Pledge"
+    },
+    {
+      "id": "rest_of_season_all_access",
+      "slug": "season-membership",
+      "door": "membership",
+      "title": "Rest-of-Season All-Access Pass ($149 One-Time)",
+      "badge": "Rest-of-Season All-Access Pass ($149 One-Time)",
+      "priceCents": 14900,
+      "billingInterval": "one-time",
+      "currency": "usd",
+      "forSale": true,
+      "productId": "prod_AMfKV7HsjETHF",
+      "planId": "plan_uQBNjfb1VOsWu",
+      "whopCheckoutEnv": "WHOP_CHECKOUT_MEMBERSHIP_REST_OF_SEASON",
+      "checkoutUrl": "https://whop.com/checkout/plan_uQBNjfb1VOsWu",
       "pledge": "30-Day Positive-CLV Pledge"
     }
   ],
-  "lastSyncedAt": "2026-11-26T03:01:32.303Z"
+  "lastSyncedAt": "2026-11-26T23:12:00.000Z"
 }

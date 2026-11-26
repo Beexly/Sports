@@ -56,6 +56,10 @@ export const WHOP_PLAN_ID_TO_PACK_SLUG: Readonly<Record<string, string>> = {
   plan_YSP45q7ambsFX: "primetime-showdown-pack",
   plan_7PAdKsKwd0I4e: "thanksgiving-5game-pack",
   plan_5xNuUDR90Q8u3: "thanksgiving-5game-pack",
+  plan_dtbuLS510yf7z: "sunday-full-slate-pack",
+  plan_sJD1XkNEFaPS4: "sunday-full-slate-pack",
+  plan_kwZsIGavKmNNQ: "sunday-full-slate-pack",
+  plan_uQBNjfb1VOsWu: "season-membership",
   plan_LPIZ56mbxu2sX: "sunday-full-slate-pack",
   plan_IyQZXkw65pgAz: "sunday-nfl-5pct-slate",
   plan_bETkfuLzudWoh: "redzone-dfs-pro-pack",
@@ -69,12 +73,92 @@ export const WHOP_PRODUCT_ID_TO_PACK_SLUG: Readonly<Record<string, string>> = {
   prod_62WWBPsQBESk7: "free-proof-room",
   prod_gaOKwBQQcPLi2: "primetime-showdown-pack",
   prod_Al5hkLeaotlra: "thanksgiving-5game-pack",
+  prod_UpMpbWPaiv0eo: "sunday-full-slate-pack",
+  prod_AMfKV7HsjETHF: "season-membership",
   prod_kmm8wSrtDyoaZ: "sunday-full-slate-pack",
   prod_KrOhmnzYaBFBX: "sunday-nfl-5pct-slate",
   prod_56tNywfOXu9D0: "redzone-dfs-pro-pack",
   prod_zaZTH81ry62xM: "week8-all-access",
   prod_nZCodleRfIA18: "global-multisport-pro",
 };
+
+function asRecord(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
+
+function firstNonEmptyString(...candidates: unknown[]): string | null {
+  for (const c of candidates) {
+    if (typeof c === "string" && c.trim().length > 0) {
+      return c.trim();
+    }
+  }
+  return null;
+}
+
+export function extractWhopPlanAndProductIds(data: Record<string, unknown>): {
+  planId: string | null;
+  productId: string | null;
+  buyerEmail: string | null;
+  whopUserId: string | null;
+  metadata: Record<string, unknown>;
+} {
+  const planObj = asRecord(data.plan);
+  const productObj = asRecord(data.product);
+  const accessPassObj = asRecord(data.access_pass);
+  const membershipObj = asRecord(data.membership);
+  const membershipPlanObj = asRecord(membershipObj.plan);
+  const membershipProductObj = asRecord(membershipObj.product);
+  const membershipAccessPassObj = asRecord(membershipObj.access_pass);
+  const userObj = asRecord(data.user ?? data.member);
+  const membershipUserObj = asRecord(membershipObj.user ?? membershipObj.member);
+
+  const planId = firstNonEmptyString(
+    data.plan_id,
+    planObj.id,
+    membershipObj.plan_id,
+    membershipPlanObj.id,
+  );
+  const productId = firstNonEmptyString(
+    data.product_id,
+    productObj.id,
+    data.access_pass_id,
+    accessPassObj.id,
+    membershipObj.product_id,
+    membershipProductObj.id,
+    membershipObj.access_pass_id,
+    membershipAccessPassObj.id,
+  );
+  const buyerEmail = firstNonEmptyString(
+    data.email,
+    userObj.email,
+    membershipObj.email,
+    membershipUserObj.email,
+  );
+  const whopUserId = firstNonEmptyString(
+    userObj.id,
+    data.user_id,
+    membershipUserObj.id,
+    membershipObj.user_id,
+  );
+  const metadata =
+    (data.metadata && typeof data.metadata === "object" && !Array.isArray(data.metadata)
+      ? (data.metadata as Record<string, unknown>)
+      : null) ??
+    (productObj.metadata && typeof productObj.metadata === "object" && !Array.isArray(productObj.metadata)
+      ? (productObj.metadata as Record<string, unknown>)
+      : null) ??
+    (planObj.metadata && typeof planObj.metadata === "object" && !Array.isArray(planObj.metadata)
+      ? (planObj.metadata as Record<string, unknown>)
+      : null) ??
+    (membershipObj.metadata && typeof membershipObj.metadata === "object" && !Array.isArray(membershipObj.metadata)
+      ? (membershipObj.metadata as Record<string, unknown>)
+      : null) ??
+    {};
+
+  return { planId, productId, buyerEmail, whopUserId, metadata };
+}
 
 export function verifyWhopStandardWebhook(params: {
   rawBody: string;
@@ -174,7 +258,9 @@ export function resolveWhopSubscriptionTier(
   if (
     planId === "plan_RfS7KJHdLIbA3" ||
     planId === "plan_lyi84loo2aMJ0" ||
+    planId === "plan_uQBNjfb1VOsWu" ||
     planId === "plan_eTtNKm8CMa5tp" ||
+    productId === "prod_AMfKV7HsjETHF" ||
     gsePackSlug === "week8-all-access" ||
     gsePackSlug === "season-membership" ||
     metaTier === "ELITE" ||
@@ -182,7 +268,15 @@ export function resolveWhopSubscriptionTier(
   ) {
     return "ELITE";
   }
-  if (planId === "plan_38ybjdK4BU88I" || metaTier === "GSE_PRO" || metaTier === "PRO") {
+  if (
+    planId === "plan_38ybjdK4BU88I" ||
+    planId === "plan_dtbuLS510yf7z" ||
+    planId === "plan_sJD1XkNEFaPS4" ||
+    planId === "plan_kwZsIGavKmNNQ" ||
+    productId === "prod_UpMpbWPaiv0eo" ||
+    metaTier === "GSE_PRO" ||
+    metaTier === "PRO"
+  ) {
     return "PRO";
   }
   if (gsePackSlug && WHOP_SLUG_ALLOWLIST.has(gsePackSlug)) {
@@ -192,26 +286,14 @@ export function resolveWhopSubscriptionTier(
 }
 
 export function mapWhopEventToGseEntitlement(envelope: WhopWebhookEnvelope): GseWhopEntitlementGrant {
-  const data = (envelope.data ?? {}) as Record<string, unknown>;
-  const planObj = (data.plan ?? {}) as Record<string, unknown>;
-  const productObj = (data.product ?? {}) as Record<string, unknown>;
-  const metadata = ((data.metadata ??
-    productObj.metadata ??
-    planObj.metadata) ??
-    {}) as Record<string, unknown>;
-
-  const rawPlanId =
-    typeof data.plan_id === "string"
-      ? data.plan_id
-      : typeof planObj.id === "string"
-        ? planObj.id
-        : null;
-  const rawProductId =
-    typeof data.product_id === "string"
-      ? data.product_id
-      : typeof productObj.id === "string"
-        ? productObj.id
-        : null;
+  const data = asRecord(envelope.data);
+  const {
+    planId: rawPlanId,
+    productId: rawProductId,
+    buyerEmail,
+    whopUserId,
+    metadata,
+  } = extractWhopPlanAndProductIds(data);
 
   const rawSlug =
     (typeof metadata.gse_pack_slug === "string" ? metadata.gse_pack_slug : null) ??
@@ -225,11 +307,15 @@ export function mapWhopEventToGseEntitlement(envelope: WhopWebhookEnvelope): Gse
       ? "FREE_PREVIEW"
       : rawTier === "FREE_PREVIEW" || rawTier === "ONE_TIME_PACK" || rawTier === "MONTHLY_SUBSCRIPTION"
         ? rawTier
-        : gsePackSlug === "global-multisport-pro" || gsePackSlug === "season-membership"
-          ? "MONTHLY_SUBSCRIPTION"
-          : gsePackSlug
-            ? "ONE_TIME_PACK"
-            : null;
+        : rawPlanId === "plan_uQBNjfb1VOsWu"
+          ? "ONE_TIME_PACK"
+          : rawPlanId === "plan_kwZsIGavKmNNQ" ||
+              gsePackSlug === "global-multisport-pro" ||
+              gsePackSlug === "season-membership"
+            ? "MONTHLY_SUBSCRIPTION"
+            : gsePackSlug
+              ? "ONE_TIME_PACK"
+              : null;
   const subscriptionTier = resolveWhopSubscriptionTier(
     rawPlanId,
     rawProductId,
@@ -237,14 +323,6 @@ export function mapWhopEventToGseEntitlement(envelope: WhopWebhookEnvelope): Gse
     gsePackSlug,
   );
 
-  const userObj = (data.user ?? data.member ?? {}) as Record<string, unknown>;
-  const buyerEmail =
-    typeof data.email === "string"
-      ? data.email
-      : typeof userObj.email === "string"
-        ? userObj.email
-        : null;
-  const whopUserId = typeof userObj.id === "string" ? userObj.id : null;
   const entityId = typeof data.id === "string" ? data.id : null;
   const recoveryUrl = typeof data.recovery_url === "string" ? data.recovery_url : null;
 

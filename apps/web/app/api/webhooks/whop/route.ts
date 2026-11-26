@@ -57,15 +57,17 @@ export async function POST(req: Request) {
           const dataObj = (envelope.data ?? {}) as Record<string, unknown>;
           const rawAmt = Number(dataObj.amount ?? dataObj.final_amount ?? 0);
           const defaultAmt =
-            decision.subscriptionTier === "ELITE"
-              ? 7900
-              : decision.entitlementType === "MONTHLY_SUBSCRIPTION"
-                ? 3900
-                : decision.gsePackSlug === "primetime-showdown-pack"
-                  ? 900
-                  : decision.gsePackSlug === "thanksgiving-5game-pack"
-                    ? 1400
-                    : 2900;
+            decision.gsePackSlug === "season-membership"
+              ? 14900
+              : decision.subscriptionTier === "ELITE"
+                ? 7900
+                : decision.entitlementType === "MONTHLY_SUBSCRIPTION"
+                  ? 3900
+                  : decision.gsePackSlug === "primetime-showdown-pack"
+                    ? 900
+                    : decision.gsePackSlug === "thanksgiving-5game-pack"
+                      ? 1400
+                      : 2900;
           const amountCents = rawAmt > 0 ? rawAmt : defaultAmt;
           await recordPurchaseLedgerEntry({
             sessionId: String(decision.whopPaymentOrMembershipId || envelope.id),
@@ -82,7 +84,11 @@ export async function POST(req: Request) {
               receiptSha256: decision.receiptSha256,
             },
           });
-          if (decision.entitlementType === "MONTHLY_SUBSCRIPTION" && decision.buyerEmail) {
+          if (
+            (decision.entitlementType === "MONTHLY_SUBSCRIPTION" ||
+              decision.gsePackSlug === "season-membership") &&
+            decision.buyerEmail
+          ) {
             try {
               const existingUser = await db.user.findFirst({
                 where: { email: decision.buyerEmail.trim().toLowerCase() },

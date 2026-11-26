@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { db } from "@sports/db";
 import {
+  extractWhopPlanAndProductIds,
   resolveWhopSubscriptionTier,
   WHOP_PLAN_ID_TO_PACK_SLUG,
   WHOP_PRODUCT_ID_TO_PACK_SLUG,
@@ -150,32 +151,17 @@ export async function POST(req: Request): Promise<NextResponse> {
   const { envelope } = verified;
   const accountOrCompanyId = envelope.account_id ?? envelope.company_id ?? null;
   const data = (envelope.data ?? {}) as Record<string, unknown>;
-  const userObj = (data.user ?? data.member ?? {}) as Record<string, unknown>;
-  const metadata = (data.metadata ?? {}) as Record<string, unknown>;
-  const email =
-    typeof data.email === "string"
-      ? data.email
-      : typeof userObj.email === "string"
-        ? userObj.email
-        : null;
+  const {
+    planId,
+    productId,
+    buyerEmail: email,
+    whopUserId: extractedUserId,
+    metadata,
+  } = extractWhopPlanAndProductIds(data);
   const userId =
-    (typeof userObj.id === "string" && userObj.id) ||
+    extractedUserId ||
     (email ? email.trim().toLowerCase() : null) ||
     String(data.id ?? envelope.id);
-  const planObj = (data.plan ?? {}) as Record<string, unknown>;
-  const productObj = (data.product ?? {}) as Record<string, unknown>;
-  const planId =
-    typeof data.plan_id === "string"
-      ? data.plan_id
-      : typeof planObj.id === "string"
-        ? planObj.id
-        : null;
-  const productId =
-    typeof data.product_id === "string"
-      ? data.product_id
-      : typeof productObj.id === "string"
-        ? productObj.id
-        : null;
   const packageSlug =
     (typeof metadata.gse_pack_slug === "string" ? metadata.gse_pack_slug : null) ??
     (planId ? WHOP_PLAN_ID_TO_PACK_SLUG[planId] ?? null : null) ??
@@ -208,7 +194,9 @@ export async function POST(req: Request): Promise<NextResponse> {
       tier: mappedTier,
       enqueuedAt: Date.now(),
     });
-    const amountCents = Number(data.amount ?? data.final_amount ?? (mappedTier === "ELITE" ? 7900 : 3900)) || 3900;
+    const defaultAmountCents =
+      packageSlug === "season-membership" ? 14900 : mappedTier === "ELITE" ? 7900 : 3900;
+    const amountCents = Number(data.amount ?? data.final_amount ?? defaultAmountCents) || defaultAmountCents;
     await recordPurchaseLedgerEntry({
       sessionId: String(data.id || envelope.id),
       packageSlug,

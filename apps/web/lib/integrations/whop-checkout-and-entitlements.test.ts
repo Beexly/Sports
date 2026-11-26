@@ -19,6 +19,7 @@ vi.mock("stripe", () => {
 });
 
 import { GET } from "@/app/api/packages/checkout/route";
+import { GET as productsJsonGet } from "@/app/products.json/route";
 import { POST as whopWebhookPost } from "@/app/api/webhooks/whop/route";
 import { POST as whopV2WebhookPost } from "@/app/api/v2/webhooks/whop/route";
 import {
@@ -27,6 +28,8 @@ import {
   recordPurchaseLedgerEntry,
   revokePurchaseLedgerAccess,
 } from "@/lib/packages/purchase-ledger";
+import { resolveWhopCheckoutUrl } from "@/lib/packages/two-door-offers";
+import { WHOP_CHECKOUT_PLAN_MAP } from "@/lib/conversion/week12-primetime-config";
 import { mapWhopEventToGseEntitlement } from "./whop-v1-entitlements";
 
 beforeEach(() => {
@@ -38,7 +41,7 @@ describe("GET /api/packages/checkout query plan forwarding & aliases", () => {
     const cases: Array<[string, string]> = [
       ["founding-monthly", "https://whop.com/checkout/plan_38ybjdK4BU88I"],
       ["standard-monthly", "https://whop.com/checkout/plan_RfS7KJHdLIbA3"],
-      ["rest-of-season", "https://whop.com/checkout/plan_lyi84loo2aMJ0"],
+      ["rest-of-season", "https://whop.com/checkout/plan_uQBNjfb1VOsWu"],
     ];
     for (const [plan, expectedUrl] of cases) {
       const res = await GET(
@@ -51,11 +54,11 @@ describe("GET /api/packages/checkout query plan forwarding & aliases", () => {
     }
   });
 
-  it("resolves friendly membership slug aliases directly to their Whop checkout plans", async () => {
+  it("resolves friendly membership slug aliases directly to their live Whop checkout plans and pins Sunday/ROS defaults", async () => {
     const cases: Array<[string, string]> = [
       ["gse-pro-founding", "https://whop.com/checkout/plan_38ybjdK4BU88I"],
       ["gse-elite", "https://whop.com/checkout/plan_RfS7KJHdLIbA3"],
-      ["gse-pro-rest-of-season", "https://whop.com/checkout/plan_lyi84loo2aMJ0"],
+      ["gse-pro-rest-of-season", "https://whop.com/checkout/plan_uQBNjfb1VOsWu"],
     ];
     for (const [slug, expectedUrl] of cases) {
       const res = await GET(
@@ -66,6 +69,18 @@ describe("GET /api/packages/checkout query plan forwarding & aliases", () => {
       expect(res.status).toBe(303);
       expect(res.headers.get("location")).toBe(expectedUrl);
     }
+
+    expect(resolveWhopCheckoutUrl("WHOP_CHECKOUT_SUNDAY_STANDARD")).toBe(
+      "https://whop.com/checkout/plan_dtbuLS510yf7z",
+    );
+    expect(resolveWhopCheckoutUrl("WHOP_CHECKOUT_SUNDAY_CREDIT_BACK")).toBe(
+      "https://whop.com/checkout/plan_sJD1XkNEFaPS4",
+    );
+    expect(resolveWhopCheckoutUrl("WHOP_CHECKOUT_MEMBERSHIP_REST_OF_SEASON")).toBe(
+      "https://whop.com/checkout/plan_uQBNjfb1VOsWu",
+    );
+    expect(WHOP_CHECKOUT_PLAN_MAP["sunday-full-slate-pack"]?.planId).toBe("plan_dtbuLS510yf7z");
+    expect(WHOP_CHECKOUT_PLAN_MAP["gse-pro-rest-of-season"]?.planId).toBe("plan_uQBNjfb1VOsWu");
   });
 });
 
@@ -178,5 +193,82 @@ describe("Whop v1 entitlement mapping fallback when custom metadata is omitted",
       email: "buyer@example.com",
     });
     expect(afterRefund.unlocked).toBe(false);
+  });
+
+  it("maps all 4 Nov 26 Whop plans, 2 new product IDs, and nested membership.plan / access_pass payloads", () => {
+    const planCases: Array<[string, string, "ONE_TIME_PACK" | "MONTHLY_SUBSCRIPTION", "PRO" | "ELITE"]> = [
+      ["plan_dtbuLS510yf7z", "sunday-full-slate-pack", "ONE_TIME_PACK", "PRO"],
+      ["plan_sJD1XkNEFaPS4", "sunday-full-slate-pack", "ONE_TIME_PACK", "PRO"],
+      ["plan_kwZsIGavKmNNQ", "sunday-full-slate-pack", "MONTHLY_SUBSCRIPTION", "PRO"],
+      ["plan_uQBNjfb1VOsWu", "season-membership", "ONE_TIME_PACK", "ELITE"],
+    ];
+    for (const [planId, expectedSlug, expectedType, expectedTier] of planCases) {
+      const grant = mapWhopEventToGseEntitlement({
+        id: `evt_nov26_${planId}`,
+        type: "payment.succeeded",
+        api_version: "v1",
+        timestamp: "2026-11-26T20:00:00Z",
+        data: {
+          id: `pay_${planId}`,
+          plan_id: planId,
+          user: { id: "user_nov26", email: "buyer26@example.com" },
+        },
+      });
+      expect(grant.action).toBe("GRANT");
+      expect(grant.gsePackSlug).toBe(expectedSlug);
+      expect(grant.entitlementType).toBe(expectedType);
+      expect(grant.subscriptionTier).toBe(expectedTier);
+    }
+
+    const nestedGrant = mapWhopEventToGseEntitlement({
+      id: "evt_nested_v1",
+      type: "payment.succeeded",
+      api_version: "v1",
+      timestamp: "2026-11-26T20:05:00Z",
+      data: {
+        id: "pay_nested_1",
+        member: { id: "mber_nested_1", email: "NestedBuyer@Example.com" },
+        membership: {
+          id: "mem_nested_1",
+          plan: { id: "plan_uQBNjfb1VOsWu" },
+          access_pass: { id: "prod_AMfKV7HsjETHF" },
+        },
+      },
+    });
+    expect(nestedGrant.action).toBe("GRANT");
+    expect(nestedGrant.gsePackSlug).toBe("season-membership");
+    expect(nestedGrant.subscriptionTier).toBe("ELITE");
+    expect(nestedGrant.buyerEmail).toBe("NestedBuyer@Example.com");
+
+    const prodFallback = mapWhopEventToGseEntitlement({
+      id: "evt_prod_fallback",
+      type: "membership.activated",
+      api_version: "v1",
+      timestamp: "2026-11-26T20:06:00Z",
+      data: {
+        id: "mem_prod_fb",
+        access_pass: { id: "prod_UpMpbWPaiv0eo" },
+        user: { id: "user_fb", email: "fb@example.com" },
+      },
+    });
+    expect(prodFallback.action).toBe("GRANT");
+    expect(prodFallback.gsePackSlug).toBe("sunday-full-slate-pack");
+    expect(prodFallback.subscriptionTier).toBe("PRO");
+  });
+
+  it("closes Wed GB @ LAR primetime-showdown-pack in /products.json and publishes Nov 26 plan IDs", async () => {
+    const res = await productsJsonGet();
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as {
+      singleSlateOffers: Array<{ slug: string; forSale: boolean }>;
+      whopProducts: Array<{ planId: string }>;
+    };
+    const primetime = body.singleSlateOffers.find((o) => o.slug === "primetime-showdown-pack");
+    expect(primetime?.forSale).toBe(false);
+    const planIds = new Set(body.whopProducts.map((p) => p.planId));
+    expect(planIds.has("plan_dtbuLS510yf7z")).toBe(true);
+    expect(planIds.has("plan_sJD1XkNEFaPS4")).toBe(true);
+    expect(planIds.has("plan_kwZsIGavKmNNQ")).toBe(true);
+    expect(planIds.has("plan_uQBNjfb1VOsWu")).toBe(true);
   });
 });

@@ -88,14 +88,14 @@ export const WEEK11_VERIFIED_SLATE = {
     { matchup: "CHI @ DET", window: "Thanksgiving Week 12", kickoffEt: "Thu Nov 26 1:00 PM ET" },
     { matchup: "PHI @ DAL", window: "Thanksgiving Week 12", kickoffEt: "Thu Nov 26 4:30 PM ET" },
     { matchup: "KC @ BUF", window: "Thanksgiving Week 12", kickoffEt: "Thu Nov 26 8:20 PM ET" },
-    { matchup: "DEN @ PIT", window: "Week 12 Slate", kickoffEt: "Sun Nov 29" },
+    { matchup: "DEN @ PIT", window: "Black Friday Week 12", kickoffEt: "Fri Nov 27 3:00 PM ET" },
   ],
   thanksgivingWeek12Games: [
     { matchup: "GB @ LAR", window: "Wednesday Primetime (Netflix)", kickoffEt: "Wed Nov 25 8:00 PM ET" },
     { matchup: "CHI @ DET", window: "Thanksgiving Week 12", kickoffEt: "Thu Nov 26 1:00 PM ET" },
     { matchup: "PHI @ DAL", window: "Thanksgiving Week 12", kickoffEt: "Thu Nov 26 4:30 PM ET" },
     { matchup: "KC @ BUF", window: "Thanksgiving Week 12", kickoffEt: "Thu Nov 26 8:20 PM ET" },
-    { matchup: "DEN @ PIT", window: "Week 12 Slate", kickoffEt: "Sun Nov 29" },
+    { matchup: "DEN @ PIT", window: "Black Friday Week 12", kickoffEt: "Fri Nov 27 3:00 PM ET" },
   ],
 } as const;
 
@@ -286,11 +286,11 @@ export const LIVE_WHOP_CHECKOUT_DEFAULTS: Readonly<Record<string, string>> = {
   WHOP_CHECKOUT_PRIMETIME_CREDIT_BACK: "https://whop.com/checkout/plan_YSP45q7ambsFX",
   WHOP_CHECKOUT_THANKSGIVING_STANDARD: "https://whop.com/checkout/plan_7PAdKsKwd0I4e",
   WHOP_CHECKOUT_THANKSGIVING_CREDIT_BACK: "https://whop.com/checkout/plan_5xNuUDR90Q8u3",
-  WHOP_CHECKOUT_SUNDAY_STANDARD: "https://whop.com/checkout/plan_LPIZ56mbxu2sX",
-  WHOP_CHECKOUT_SUNDAY_CREDIT_BACK: "https://whop.com/checkout/plan_IyQZXkw65pgAz",
+  WHOP_CHECKOUT_SUNDAY_STANDARD: "https://whop.com/checkout/plan_dtbuLS510yf7z",
+  WHOP_CHECKOUT_SUNDAY_CREDIT_BACK: "https://whop.com/checkout/plan_sJD1XkNEFaPS4",
   WHOP_CHECKOUT_MEMBERSHIP_FOUNDING: "https://whop.com/checkout/plan_38ybjdK4BU88I",
   WHOP_CHECKOUT_MEMBERSHIP_STANDARD: "https://whop.com/checkout/plan_RfS7KJHdLIbA3",
-  WHOP_CHECKOUT_MEMBERSHIP_REST_OF_SEASON: "https://whop.com/checkout/plan_lyi84loo2aMJ0",
+  WHOP_CHECKOUT_MEMBERSHIP_REST_OF_SEASON: "https://whop.com/checkout/plan_uQBNjfb1VOsWu",
 };
 
 export function resolveWhopCheckoutUrl(

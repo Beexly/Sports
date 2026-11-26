@@ -145,6 +145,54 @@
       "checkoutUrl": "https://whop.com/checkout/plan_lyi84loo2aMJ0",
       "globalAffiliatePct": 30,
       "memberAffiliatePct": 40
+    },
+    {
+      "key": "sunday_full_slate_standard",
+      "gsePackSlug": "sunday-full-slate-pack",
+      "title": "Sunday Full Slate Pack ($29)",
+      "priceUsd": 29,
+      "billingType": "one_time",
+      "productId": "prod_UpMpbWPaiv0eo",
+      "variantId": "plan_dtbuLS510yf7z",
+      "checkoutUrl": "https://whop.com/checkout/plan_dtbuLS510yf7z",
+      "globalAffiliatePct": 30,
+      "memberAffiliatePct": 40
+    },
+    {
+      "key": "sunday_full_slate_credit_back",
+      "gsePackSlug": "sunday-full-slate-pack",
+      "title": "Sunday Full Slate Pack Credit-Back ($39)",
+      "priceUsd": 39,
+      "billingType": "one_time",
+      "productId": "prod_UpMpbWPaiv0eo",
+      "variantId": "plan_sJD1XkNEFaPS4",
+      "checkoutUrl": "https://whop.com/checkout/plan_sJD1XkNEFaPS4",
+      "globalAffiliatePct": 30,
+      "memberAffiliatePct": 40
+    },
+    {
+      "key": "sunday_full_slate_monthly",
+      "gsePackSlug": "sunday-full-slate-pack",
+      "title": "Sunday Full Slate Pack Monthly ($29.99/mo)",
+      "priceUsd": 29.99,
+      "billingType": "renewal",
+      "productId": "prod_UpMpbWPaiv0eo",
+      "variantId": "plan_kwZsIGavKmNNQ",
+      "checkoutUrl": "https://whop.com/checkout/plan_kwZsIGavKmNNQ",
+      "globalAffiliatePct": 30,
+      "memberAffiliatePct": 40
+    },
+    {
+      "key": "rest_of_season_all_access",
+      "gsePackSlug": "season-membership",
+      "title": "Rest-of-Season All-Access Pass ($149 One-Time)",
+      "priceUsd": 149,
+      "billingType": "one_time",
+      "productId": "prod_AMfKV7HsjETHF",
+      "variantId": "plan_uQBNjfb1VOsWu",
+      "checkoutUrl": "https://whop.com/checkout/plan_uQBNjfb1VOsWu",
+      "globalAffiliatePct": 30,
+      "memberAffiliatePct": 40
     }
   ],
   "promoCodes": [
@@ -174,7 +222,7 @@
     }
   ],
   "webhook": {
-    "id": "hook_IfoCqkZf54X6N",
+    "id": "hook_In6zdUMHCOps3",
     "url": "https://www.galaxysportsedge.com/api/webhooks/whop",
     "events": [
       "payment.succeeded",

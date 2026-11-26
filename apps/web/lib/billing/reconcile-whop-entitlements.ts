@@ -11,6 +11,7 @@
 
 import { db } from "@sports/db";
 import {
+  extractWhopPlanAndProductIds,
   WHOP_PLAN_ID_TO_PACK_SLUG,
   WHOP_PRODUCT_ID_TO_PACK_SLUG,
   resolveWhopSubscriptionTier,
@@ -63,6 +64,7 @@ function extractMembershipEmail(m: WhopMembershipApiRecord): string | null {
 }
 
 function defaultAmountCents(slug: string, tier: "FREE" | "PRO" | "ELITE"): number {
+  if (slug === "season-membership") return 14900;
   if (tier === "ELITE") return 7900;
   if (slug === "primetime-showdown-pack") return 900;
   if (slug === "thanksgiving-5game-pack") return 1400;
@@ -143,9 +145,10 @@ export async function reconcileWhopEntitlements(
 
   for (const m of memberships) {
     checked += 1;
-    const planId = (m.plan_id ?? m.plan?.id ?? null) || null;
-    const productId = (m.product_id ?? m.product?.id ?? null) || null;
-    const metadata = (m.metadata ?? m.product?.metadata ?? m.plan?.metadata ?? {}) as Record<string, unknown>;
+    const extracted = extractWhopPlanAndProductIds(m as Record<string, unknown>);
+    const planId = extracted.planId;
+    const productId = extracted.productId;
+    const metadata = extracted.metadata;
     const rawSlug =
       (typeof metadata.gse_pack_slug === "string" ? metadata.gse_pack_slug : null) ??
       (planId ? WHOP_PLAN_ID_TO_PACK_SLUG[planId] ?? null : null) ??
@@ -160,8 +163,8 @@ export async function reconcileWhopEntitlements(
       continue;
     }
 
-    const email = extractMembershipEmail(m);
-    const whopUserId = m.user?.id ?? m.member?.id ?? null;
+    const email = extractMembershipEmail(m) ?? (extracted.buyerEmail ? extracted.buyerEmail.toLowerCase() : null);
+    const whopUserId = m.user?.id ?? m.member?.id ?? extracted.whopUserId ?? null;
     const membershipId = m.id || `whop_${planId || productId}_${email || whopUserId || checked}`;
     const cleanStatus = String(m.status || "").trim().toLowerCase();
     const isGranting = m.valid === true || GRANTING_STATUSES.has(cleanStatus);
