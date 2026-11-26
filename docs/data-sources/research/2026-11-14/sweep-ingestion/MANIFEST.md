@@ -1180,3 +1180,26 @@ the Nov 25 IG AM entry for the reconciliation note).
 Motif spot-verified: 62 lines, 16 keys in canonical order,
 0 em/en dashes, headline items present. Running corpus
 total: 14,543 records.
+
+## Delta: 2026-11-25 IG PM (Instagram For You sweep, evening run)
+File: delta-2026-11-25-ig-pm.jsonl (56,369 bytes, 70 records).
+89 feed positions (72 organic + 17 ads), 2 duplicates
+skipped in-run, 70 NEW after dedupe; 0 duplicates at
+conversion (all 70 shortcodes checked against 14,508
+existing item keys). 20 dossiered + 50 inventoried-only,
+all ID-keyed, zero inventory loss (every inventoried item
+saved with its code). Verdicts: TEST 1, LEARN-ONLY 1,
+CONTEXT-ONLY 68. Strongest: DeepMind Gemini 4 agent teams
++ Lean-verified quantum programs (@0xsojalsec recreating
+arXiv:2611.09822, TEST; spec + verifier + wiki pattern for
+fleet verification) and the Fragnesia CVE-2026-46300 +
+PHP2Shell chain vs PAN-OS (@thecybersecurityhub
+aggregating PAN-SA-2026-0015, LEARN-ONLY; Family Shield
+material). Two WATCH items ride inside the inventoried
+records with full notes: Field Coach AI (pos 61) and the
+unconfirmed Opus 5.6 leak post (pos 88, UNVERIFIED).
+Feed dominated by the Rodgers cluster, a Pacifica
+king-tide cluster, and Iowa detonation day 5. True unique
+after this delta: 14,612. Motif spot-verified: 70 lines,
+16 keys in canonical order, 0 em/en dashes, headline
+items present. Running corpus total: 14,613 records.
