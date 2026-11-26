@@ -180,8 +180,14 @@ def _load_2026_settled_nonmarket_games_cached() -> list[dict[str, Any]]:
 def _load_sovereign_v65_walkforward_weights() -> tuple[str, dict[str, Any]]:
     """Load OOS-calibrated Stage-2 production weights keyed by (path, mtime_ns, size)."""
     global _CACHED_V65_WALKFORWARD_WEIGHTS
-    cal_path = REPO_ROOT / "data" / "calibration" / "sovereign_v65_walkforward_oos_calibration_2026.json"
-    if cal_path.is_file():
+    candidates = (
+        "data/calibration/sovereign_v66_walkforward_oos_calibration_2026.json",
+        "data/calibration/sovereign_v65_walkforward_oos_calibration_2026.json",
+    )
+    for rel_cal in candidates:
+        cal_path = REPO_ROOT / rel_cal
+        if not cal_path.is_file():
+            continue
         st = cal_path.stat()
         resolved = str(cal_path.resolve())
         if (
@@ -190,14 +196,19 @@ def _load_sovereign_v65_walkforward_weights() -> tuple[str, dict[str, Any]]:
             and _CACHED_V65_WALKFORWARD_WEIGHTS[1] == int(st.st_mtime_ns)
             and _CACHED_V65_WALKFORWARD_WEIGHTS[2] == int(st.st_size)
         ):
-            return "data/calibration/sovereign_v65_walkforward_oos_calibration_2026.json", _CACHED_V65_WALKFORWARD_WEIGHTS[3]
-        try:
-            payload = json.loads(cal_path.read_text(encoding="ascii"))
-            if isinstance(payload, dict) and payload.get("strict_zero_bookmaker_verified"):
-                _CACHED_V65_WALKFORWARD_WEIGHTS = (resolved, int(st.st_mtime_ns), int(st.st_size), payload)
-                return "data/calibration/sovereign_v65_walkforward_oos_calibration_2026.json", payload
-        except Exception:
-            pass
+            return rel_cal, _CACHED_V65_WALKFORWARD_WEIGHTS[3]
+        if int(st.st_size) > 2:
+            raw_txt = cal_path.read_text(encoding="ascii").strip()
+            if raw_txt.startswith("{") and raw_txt.endswith("}"):
+                payload = json.loads(raw_txt)
+                if isinstance(payload, dict) and payload.get("strict_zero_bookmaker_verified"):
+                    _CACHED_V65_WALKFORWARD_WEIGHTS = (
+                        resolved,
+                        int(st.st_mtime_ns),
+                        int(st.st_size),
+                        payload,
+                    )
+                    return rel_cal, payload
 
     return "fallback_default", {}
 
@@ -405,10 +416,57 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
         5,
     )
 
+    from intelligence.kernels.sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming import (
+        bk582_compute_regime_gated_nfl_interactions,
+        bk584_multilevel_gamma_snap_timing_variability,
+        bk585_dynamic_bivariate_count_and_ewma_bt,
+    )
+
+    settled_prior = [
+        g for g in _load_2026_settled_nonmarket_games_cached() if int(g.get("week", 99)) < int(week)
+    ]
+    v66_ix = bk582_compute_regime_gated_nfl_interactions(
+        s15r_kicker_home_delta=float(feat_map.get("s15r_kicker_st", 0.0) or 0.0),
+        pgwe_luck_rebound_home_delta=float(feat_map.get("pgwe_luck_rebound", 0.0) or 0.0),
+        s15q_pressure_home_delta=float(feat_map.get("s15q_pressure_sack", 0.0) or 0.0),
+        s15u_fourth_down_home_delta=float(feat_map.get("s15u_fourth_down", 0.0) or 0.0),
+        wind_mph=float(ctx["wind_mph"]),
+        is_indoor=bool(ctx["is_indoor"]),
+        home_ol_starters_out=int(env_cfg.get("home_ol_starters_out", 0) or 0),
+        away_ol_starters_out=int(env_cfg.get("away_ol_starters_out", 0) or 0),
+        home_rest_days=float(env_cfg.get("home_rest_days", 7.0) or 7.0),
+        away_rest_days=float(env_cfg.get("away_rest_days", 7.0) or 7.0),
+    )
+    v66_snap_home = bk584_multilevel_gamma_snap_timing_variability(
+        motion_snap_frames=[11.0, 17.0, 24.0, 14.0, 29.0, 16.0],
+        motion_at_snap_rate=0.30,
+        is_road_silent_count=False,
+    )
+    v66_snap_away = bk584_multilevel_gamma_snap_timing_variability(
+        motion_snap_frames=[11.0, 17.0, 24.0, 14.0, 29.0, 16.0],
+        motion_at_snap_rate=0.30,
+        is_road_silent_count=not bool(ctx["is_indoor"]),
+    )
+    v66_dyn = bk585_dynamic_bivariate_count_and_ewma_bt(
+        prior_games=settled_prior,
+        away_team=away,
+        home_team=home,
+        home_adv_log=0.0,
+    )
     bridge_payload["modules_invoked"].extend(
-        ["bk575_ukf_imm", "bk577_media_janus", "coach_speak_emotional_deflection_probe", "qb_visual_cognitive_load"]
+        [
+            "bk575_ukf_imm",
+            "bk577_media_janus",
+            "coach_speak_emotional_deflection_probe",
+            "qb_visual_cognitive_load",
+            "bk582_regime_ix",
+            "bk584_snap_timing",
+            "bk585_dynamic_bt",
+        ]
     )
     net_home_edge += float(np.clip(v64_ukf["filtered_mean"] * 0.02, -0.01, 0.01))
+    net_home_edge += float(np.clip(v66_ix["regime_interaction_composite"] * 0.015, -0.005, 0.005))
+    net_home_edge += float(np.clip(v66_dyn["dynamic_skill_home_minus_away"] * 0.0025, -0.004, 0.004))
 
     bridge_payload["net_home_epa_delta"] = round(float(np.clip(net_home_edge, -0.03, 0.03)), 5)
     bridge_payload["v64_stage2"] = {
@@ -430,6 +488,12 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
             "home_cognitive_advantage_delta": qb_cog_adv_delta,
         },
     }
+    bridge_payload["v66_stage2"] = {
+        "bk582_regime_interactions": v66_ix,
+        "bk584_snap_timing_home": v66_snap_home,
+        "bk584_snap_timing_away": v66_snap_away,
+        "bk585_dynamic_bivariate_bt": v66_dyn,
+    }
     assert_zero_bookmaker_contamination_pre_stage5(bridge_payload)
     return bridge_payload
 
@@ -437,7 +501,7 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
 def _build_sovereign_execution_receipt(
     stage1b: dict[str, Any], stage5: dict[str, Any]
 ) -> dict[str, Any]:
-    """Run the 5-Gate continuous verifier and emit a cryptographic V64 execution_receipt."""
+    """Run the 5-Gate continuous verifier and emit a cryptographic V66 execution_receipt."""
     global _CACHED_SOVEREIGN_V61_SNAPSHOT
     from intelligence.gse_unified_sovereign_engine import GSESovereignMasterEngine
     from scripts.ops.gse_v50_5gate_continuous_verifier import (
@@ -460,28 +524,41 @@ def _build_sovereign_execution_receipt(
         raise RuntimeError(f"SOVEREIGN_5GATE_VERIFIER_FAIL: {verifier_report}")
 
     if _CACHED_SOVEREIGN_V61_SNAPSHOT is None:
-        _CACHED_SOVEREIGN_V61_SNAPSHOT = GSESovereignMasterEngine().system_readiness_snapshot_v65()
+        _CACHED_SOVEREIGN_V61_SNAPSHOT = GSESovereignMasterEngine().system_readiness_snapshot_v66()
     snap = _CACHED_SOVEREIGN_V61_SNAPSHOT
 
-    try:
-        engine_commit = subprocess.check_output(
+    engine_commit = "unknown"
+    git_head = REPO_ROOT / ".git" / "HEAD"
+    if git_head.exists():
+        proc = subprocess.run(
             ["git", "rev-parse", "--short", "HEAD"],
             cwd=str(REPO_ROOT),
+            capture_output=True,
             text=True,
-        ).strip() or "unknown"
-    except Exception:
-        engine_commit = "unknown"
+            check=False,
+        )
+        if proc.returncode == 0 and proc.stdout.strip():
+            engine_commit = proc.stdout.strip()
 
     receipt: dict[str, Any] = {
         "schema": "gse_sovereign_execution_receipt_v1",
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "engine_commit": engine_commit,
-        "engine_version": str(snap.get("engine_v65") or snap.get("engine_v64") or snap.get("engine_v63") or "GSE_SOVEREIGN_MASTER_ENGINE_V65"),
+        "engine_version": str(
+            snap.get("engine_v66")
+            or snap.get("engine_v65")
+            or snap.get("engine_v64")
+            or "GSE_SOVEREIGN_MASTER_ENGINE_V66"
+        ),
         "sovereign_unified_engine_wired": True,
         "five_gate_verifier_module": "scripts/ops/gse_v50_5gate_continuous_verifier.py",
         "dag_stages_executed": list(CANONICAL_9_STAGE_DAG),
         "dag_stages_count": len(CANONICAL_9_STAGE_DAG),
-        "kernels_invoked_count": int(snap.get("active_kernels_through_v65") or snap.get("active_kernels_through_v64") or 591),
+        "kernels_invoked_count": int(
+            snap.get("active_kernels_through_v66")
+            or snap.get("active_kernels_through_v65")
+            or 599
+        ),
         "verified_kernels_registry_count": int(snap.get("verified_kernels_count") or 540),
         "thousand_equation_matrix_count": int(snap.get("thousand_equation_matrix_count") or 10414),
         "equations_reviewed_stage1b": int(

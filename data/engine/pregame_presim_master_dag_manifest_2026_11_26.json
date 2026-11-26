@@ -5,11 +5,11 @@
   "counts": {
     "dag_stages": 8,
     "dag_edges": 12,
-    "active_sovereign_kernels": 591,
-    "coaching_python_modules": 77,
+    "active_sovereign_kernels": 599,
+    "coaching_python_modules": 78,
     "ts_expected_metrics_modules": 68,
-    "ts_nfl_situational_modules": 81,
-    "sovereign_kernel_python_modules": 49,
+    "ts_nfl_situational_modules": 82,
+    "sovereign_kernel_python_modules": 50,
     "reasoning_layer_modules_l01_l25": 25,
     "live_breaking_news_radar_signals": 37,
     "foundational_books_and_scans": 21,
@@ -2042,6 +2042,7 @@
   },
   "module_inventories": {
     "coaching_modules": [
+      "intelligence/coaching/_shared_nflverse_cache.py",
       "intelligence/coaching/adjustments.py",
       "intelligence/coaching/base_data.py",
       "intelligence/coaching/behavior.py",
@@ -2257,6 +2258,7 @@
       "packages/prediction-engine/src/nfl/snap-state.ts",
       "packages/prediction-engine/src/nfl/sovereign-v63-frontier-calibration-dag.ts",
       "packages/prediction-engine/src/nfl/sovereign-v64-survival-murphy-dc-bt-ukf.ts",
+      "packages/prediction-engine/src/nfl/sovereign-v66-venn-abers-beta-fwl-snaptiming.ts",
       "packages/prediction-engine/src/nfl/stadium-coordinates-c33.ts",
       "packages/prediction-engine/src/nfl/tackle-probability.ts",
       "packages/prediction-engine/src/nfl/teb-avalanche-braid-overlay.ts",
@@ -2316,6 +2318,7 @@
       "intelligence/kernels/sovereign_v63_frontier_calibration_preference_and_dag.py",
       "intelligence/kernels/sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival.py",
       "intelligence/kernels/sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast.py",
+      "intelligence/kernels/sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming.py",
       "intelligence/kernels/spatial_opportunity_alpha_kernels_v5.py",
       "intelligence/kernels/spearman_epv_cqr_qrf_bytetrack_statsbomb_v41.py",
       "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py",
@@ -2501,5 +2504,5 @@
       "name": "73-Repo Deep AST File-by-File Inspection & 112-Repo Zero-Byte Quarantine Ledger"
     }
   ],
-  "manifest_sha256": "50c092ed8b50a170460724e5e9681ce6d28a8e4d335c2bb5653c2963a6f1eebc"
+  "manifest_sha256": "516b36782e7ee9af1501ca0d9509a52853e04e2a47fac35d19853399bd5cdf34"
 }

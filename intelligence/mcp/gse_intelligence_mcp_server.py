@@ -152,6 +152,7 @@ class GSEIntelligenceMCPServer:
         include_v63_extensions: bool = False,
         include_v64_extensions: bool = False,
         include_v65_extensions: bool = False,
+        include_v66_extensions: bool = False,
     ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {
@@ -1292,6 +1293,19 @@ class GSEIntelligenceMCPServer:
                         "type": "object",
                         "properties": {
                             "seed": {"type": "integer", "default": 20261125},
+                        },
+                    },
+                }
+            )
+        if include_v66_extensions:
+            tools.append(
+                {
+                    "name": "gse_evaluate_v66_venn_abers_beta_fwl_smoothece",
+                    "description": "Execute Sovereign V66 Cross-Venn-Abers Multiprobability Calibrator, Identity-Anchored Monotone Beta Calibration, Two-Stage FWL Differential Block-Ridge, Regime-Gated NFL Physics Interactions, Reflected Smooth ECE, Multilevel Gamma Snap-Timing, Dynamic Bivariate BT, and WACI (BK-579..BK-586).",
+                    "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                            "seed": {"type": "integer", "default": 20261126},
                         },
                     },
                 }
@@ -2948,6 +2962,13 @@ class GSEIntelligenceMCPServer:
 
             sd = int(arguments.get("seed", 20261125))
             res = {"ok": True, **run_v64_survival_murphy_dc_bt_ukf_showcase(seed=sd)}
+        elif name == "gse_evaluate_v66_venn_abers_beta_fwl_smoothece":
+            from intelligence.kernels.sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming import (
+                run_v66_venn_abers_beta_fwl_smoothece_showcase,
+            )
+
+            sd = int(arguments.get("seed", 20261126))
+            res = {"ok": True, **run_v66_venn_abers_beta_fwl_smoothece_showcase(seed=sd)}
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 

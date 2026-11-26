@@ -233,6 +233,29 @@ def _check_v63_harvester_and_presim_dag_wiring(errors: list[str]) -> None:
     if not dag_manifest.is_file():
         errors.append("pregame_presim_master_dag_manifest_2026_11_26.json missing from data/engine/")
 
+    v66_py_path = (
+        REPO_ROOT / "intelligence" / "kernels" / "sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming.py"
+    )
+    if not v66_py_path.is_file():
+        errors.append("missing sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming.py")
+    v66_ts_path = (
+        REPO_ROOT / "packages" / "prediction-engine" / "src" / "nfl" / "sovereign-v66-venn-abers-beta-fwl-snaptiming.ts"
+    )
+    if not v66_ts_path.is_file():
+        errors.append("missing sovereign-v66-venn-abers-beta-fwl-snaptiming.ts")
+    if "system_readiness_snapshot_v66" not in eng_src:
+        errors.append("gse_unified_sovereign_engine.py missing system_readiness_snapshot_v66")
+    if "sovereign-v66-venn-abers-beta-fwl-snaptiming.js" not in ts_idx_src:
+        errors.append("packages/prediction-engine/src/index.ts missing sovereign-v66 export")
+    mcp_src = (REPO_ROOT / "intelligence" / "mcp" / "gse_intelligence_mcp_server.py").read_text(encoding="utf-8")
+    if "gse_evaluate_v66_venn_abers_beta_fwl_smoothece" not in mcp_src:
+        errors.append("gse_intelligence_mcp_server.py missing gse_evaluate_v66_venn_abers_beta_fwl_smoothece")
+    ts_agg_src = (
+        REPO_ROOT / "packages" / "prediction-engine" / "src" / "nfl" / "master-situational-reasoning-aggregator.ts"
+    ).read_text(encoding="utf-8")
+    if "evaluateSovereignV66VennAbersBetaFwlBundle" not in ts_agg_src:
+        errors.append("master-situational-reasoning-aggregator.ts must wire evaluateSovereignV66VennAbersBetaFwlBundle")
+
 
 def verify_repo_wiring_integrity() -> None:
     errors: list[str] = []

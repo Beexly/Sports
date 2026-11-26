@@ -549,6 +549,49 @@ class GSESovereignMasterEngine:
 
         return run_v64_survival_murphy_dc_bt_ukf_showcase(seed=seed)
 
+    def system_readiness_snapshot_v66(self) -> Dict[str, Any]:
+        """Return extended Sovereign V66 Cross-Venn-Abers, Monotone Beta Calibration,
+        Two-Stage FWL Differential Block-Ridge, Regime-Gated NFL Physics Interactions,
+        Reflected Smooth ECE, Multilevel Gamma Snap-Timing, Dynamic Bivariate Count &
+        Weighted Adaptive Conformal Inference (599 kernels, Surfaces 1..26) preserving
+        V59..V65 lockstep.
+        """
+        base65 = self.system_readiness_snapshot_v65()
+        v66_path = (
+            REPO_ROOT
+            / "intelligence"
+            / "kernels"
+            / "sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming.py"
+        )
+        v66_cal_path = (
+            REPO_ROOT
+            / "data"
+            / "calibration"
+            / "sovereign_v66_walkforward_oos_calibration_2026.json"
+        )
+        return {
+            **base65,
+            "engine_v66": "GSE_SOVEREIGN_MASTER_ENGINE_V66",
+            "active_kernels_through_v66": 599,
+            "surfaces_exposed_count": 26,
+            "v66_kernel_module_present": v66_path.is_file(),
+            "v66_walkforward_calibration_present": v66_cal_path.is_file(),
+        }
+
+    def evaluate_v66_venn_abers_beta_fwl_smoothece(
+        self,
+        seed: int = 20261126,
+    ) -> Dict[str, Any]:
+        """Surface 26: Sovereign V66 Cross-Venn-Abers, Identity-Anchored Beta Calibration,
+        FWL Differential Block-Ridge, Regime Physics Interactions, Smooth ECE, Multilevel
+        Gamma Snap-Timing, Dynamic Bivariate BT & WACI (BK-579..BK-586).
+        """
+        from intelligence.kernels.sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming import (
+            run_v66_venn_abers_beta_fwl_smoothece_showcase,
+        )
+
+        return run_v66_venn_abers_beta_fwl_smoothece_showcase(seed=seed)
+
 
     def evaluate_v59_out_of_box_multisport_and_22x8(self) -> Dict[str, Any]:
         """Surface 19: Sovereign V59 Out-of-the-Box NFL Mechanisms (Split-EPA Kill-Line -186.4 bps,
