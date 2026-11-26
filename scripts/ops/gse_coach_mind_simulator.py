@@ -2224,6 +2224,10 @@ def simulate_matchup_pbp(
                 away_qb_tier = str(qb_t_map["away"])
             if qb_t_map.get("home"):
                 home_qb_tier = str(qb_t_map["home"])
+        if w1_w7_override.get("away_qb_tier"):
+            away_qb_tier = str(w1_w7_override["away_qb_tier"])
+        if w1_w7_override.get("home_qb_tier"):
+            home_qb_tier = str(w1_w7_override["home_qb_tier"])
         aw_ov = w1_w7_override.get("away") or {}
         hm_ov = w1_w7_override.get("home") or {}
         if w1_w7_override.get("away_off_epa") is not None:

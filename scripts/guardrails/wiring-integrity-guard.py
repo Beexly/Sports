@@ -111,6 +111,15 @@ def _check_web_whop_and_stage5_wiring(errors: list[str]) -> None:
         if "publish_artifact_to_cloud" not in src_txt:
             errors.append(f"{bus_consumer} must wire gse_cloud_artifact_bus.publish_artifact_to_cloud")
 
+    wf_src = (REPO_ROOT / "scripts" / "ops" / "gse_connected_game_workflow.py").read_text(encoding="utf-8")
+    for req_tok in (
+        "evaluate_matchup_breaking_news_and_turbulence",
+        "STAGE5_TURBULENCE_CIRCUIT_BREAKER",
+        'env_cfg.get("home_qb_tier") in {"QB2_BACKUP", "EMERGENCY_QB3_UDFA"}',
+    ):
+        if req_tok not in wf_src:
+            errors.append(f"gse_connected_game_workflow.py missing turbulence/symmetry guard: {req_tok}")
+
 
 def verify_repo_wiring_integrity() -> None:
     errors: list[str] = []

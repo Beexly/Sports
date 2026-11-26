@@ -5,6 +5,17 @@ next role must do.
 
 ---
 
+## 2026-11-26 (Live Breaking News & Locker-Room Turbulence Radar + Home/Away QB2 Symmetry + DEN@PIT Post-Rodgers Rebuild)
+
+- **What changed**:
+  - Added 32-team `intelligence/kernels/breaking_news_and_locker_room_turbulence.py` fetching live ESPN NFL transactions & team news (offline fallback `data/live/current_breaking_news_turbulence.json`) to detect midweek QB releases, benchings, coaching/locker-room fallout, and Thu/Fri short-week compounding.
+  - Wired turbulence radar into Stage 1A/2 EPA/sack/INT/CQR multipliers, Sovereign V61 coach-first tensor (`compile_holistic_coach_psych_nutrition_and_sovereign_tensor` side profile adjustments), `scripts/ops/run_jev_full_game_spine.py` snap prompts (plus updated PIT Mike McCarthy coaching profile), Stage 5 `STAGE5_TURBULENCE_CIRCUIT_BREAKER`, `scripts/ops/gse_live_context_autosync.py` (GCS bus upload), and `scripts/guardrails/wiring-integrity-guard.py`.
+  - Fixed home/away `QB2_BACKUP` asymmetry bug across `scripts/ops/gse_connected_game_workflow.py` (`away_inj_a`/`home_inj_a`) and `scripts/ops/gse_coach_mind_simulator.py` (`away_qb_tier`/`home_qb_tier`).
+  - Rebuilt live 168-snap JEV spine and re-ran 25,000-sim Sovereign V61 + 5-Gate for `DEN @ PIT` Week 12 after Aaron Rodgers's midweek release and Mike McCarthy/McAfee podcast fallout (`home_qb_tier: QB2_BACKUP`, PIT score drop `20.46 -> 17.45`, fair spread shifted to `DEN -0.04`, `PIT +3.5` and `PIT ML` cleanly blocked `PASS`).
+- **What was proven**: `pytest` (`15 passed`), `gse_master_connector_orchestrator.py --mode connect --week auto`, `wiring-integrity-guard.py`, `connected-workflow-dossier-guard.py`, `verify-skills-integrity.mjs`, `trust-gate.mjs`, `anti-staleness-and-honesty-guard.mjs`, `slate-freshness-canary.mjs`, `apps/mobile/scripts/lint-rules.js`, `verify_sovereign_week12_web_bridge.ts`, and 4 GCS live artifacts in `gs://galaxysportsedge-gse-data/live/`.
+- **What was NOT done**: Zero sacred files or public feature gates touched.
+- **Next role must do**: Check `data/live/current_breaking_news_turbulence.json` before releasing Thanksgiving (`CHI @ DET`) or Black Friday (`DEN @ PIT`) tickets.
+
 ## 2026-11-26 (Sovereign V62 Clean-Room Bayesian TAN Trap/Anomaly Engine & 20-Repository Intake Quarantine, BK-557..BK-562)
 
 - **What changed**:

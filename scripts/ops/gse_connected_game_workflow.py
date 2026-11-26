@@ -1442,7 +1442,7 @@ def _get_matchup_env(away: str, home: str, week: int = 9) -> dict[str, Any]:
             "wind_mph": 0.0 if is_indoor else 6.0,
             "temp_f": 70.0 if is_indoor else 54.0,
             "precip_prob": 0.0 if is_indoor else 0.10,
-            "short_week": 0.0,
+            "short_week": 1.0 if espn_row.get("kickoff_utc") and __import__("intelligence.kernels.breaking_news_and_locker_room_turbulence", fromlist=["is_short_week_kickoff"]).is_short_week_kickoff(str(espn_row.get("kickoff_utc"))) else 0.0,
             "away_qb_tier": aw_tier,
             "home_qb_tier": hm_tier,
             "weather_note": (
@@ -1567,7 +1567,7 @@ def _get_matchup_env_coach_safe(away: str, home: str, week: int = 9, pure_coach_
         "wind_mph": 0.0 if is_indoor else 6.0,
         "temp_f": 70.0 if is_indoor else 54.0,
         "precip_prob": 0.0 if is_indoor else 0.10,
-        "short_week": 0.0,
+        "short_week": 1.0 if kickoff_utc and __import__("intelligence.kernels.breaking_news_and_locker_room_turbulence", fromlist=["is_short_week_kickoff"]).is_short_week_kickoff(kickoff_utc) else 0.0,
         "away_qb_tier": aw_tier,
         "home_qb_tier": hm_tier,
         "pure_coach_first_mode": True,
@@ -3673,6 +3673,24 @@ def compile_stage1_to_stage2_simulation_priors(
     away_off_epa_adj = round(away_off_epa + away_off_epa_delta_sit, 4)
     home_off_epa_adj = round(home_off_epa + home_off_epa_delta_sit, 4)
 
+    from intelligence.kernels.breaking_news_and_locker_room_turbulence import (
+        evaluate_matchup_breaking_news_and_turbulence,
+    )
+
+    turb_report = evaluate_matchup_breaking_news_and_turbulence(
+        away_tm, home_tm, kickoff_utc=env_cfg.get("kickoff_utc")
+    )
+    away_turb = dict(turb_report.get("away") or {})
+    home_turb = dict(turb_report.get("home") or {})
+    if "QB1_RELEASED_OR_CUT_MIDWEEK" in (away_turb.get("flags") or []) and away_qb_tier in ("QB1", "QB1_STARTER"):
+        away_qb_tier = "QB2_BACKUP"
+        away_qb_adj = compute_qb_tier_adjusted_epa(away_off_epa, away_qb_tier)
+    if "QB1_RELEASED_OR_CUT_MIDWEEK" in (home_turb.get("flags") or []) and home_qb_tier in ("QB1", "QB1_STARTER"):
+        home_qb_tier = "QB2_BACKUP"
+        home_qb_adj = compute_qb_tier_adjusted_epa(home_off_epa, home_qb_tier)
+    away_off_epa_adj = round(away_off_epa_adj + float(away_turb.get("off_epa_penalty", 0.0)), 4)
+    home_off_epa_adj = round(home_off_epa_adj + float(home_turb.get("off_epa_penalty", 0.0)), 4)
+
     jax_blitz = float(
         jax_vs_bal.get(
             "jax_overall_blitz_rate_2026",
@@ -3887,6 +3905,10 @@ def compile_stage1_to_stage2_simulation_priors(
             float(unified_corpus_priors.get("barber_romano_cqr_width_mult", 1.0))
             if (is_w10_plus_s2 and not is_jax_bal_pair)
             else 1.0
+        )
+        * max(
+            float(away_turb.get("cqr_interval_width_mult", 1.0)),
+            float(home_turb.get("cqr_interval_width_mult", 1.0)),
         ),
         4,
     )
@@ -4002,6 +4024,7 @@ def compile_stage1_to_stage2_simulation_priors(
         "roster_truth_player_adjustments": roster_truth_player_adjustments,
         "pre_projection_universal_and_deep_priors": pre_projection_universal_and_deep_priors,
         "live_18_authority_cognitive_upgrade": live_18_authority_upgrade,
+        "breaking_news_and_turbulence": turb_report,
     }
 
     away_wr1_share = 9.1 if wr1_is_decoy_trap else 25.8
@@ -4084,10 +4107,10 @@ def compile_stage1_to_stage2_simulation_priors(
             "comp_rate_w6_w7": round(min(0.74, away_comp_rate_adj + 0.014), 4),
             "completion_floor": float(away_qb_adj["completion_floor"]),
             "execution_multiplier": float(away_qb_adj["execution_multiplier"]),
-            "sack_multiplier": float(away_qb_adj["sack_multiplier"]),
-            "int_multiplier": float(away_qb_adj["int_multiplier"]),
+            "sack_multiplier": round(float(away_qb_adj["sack_multiplier"]) + float(away_turb.get("sack_rate_mult_delta", 0.0)), 4),
+            "int_multiplier": round(float(away_qb_adj["int_multiplier"]) + float(away_turb.get("int_rate_mult_delta", 0.0)), 4),
             "lambda_margin": float(away_qb_adj["lambda_margin"]),
-            "sack_rate_allowed": round(5.8 * float(away_qb_adj["sack_multiplier"]), 2),
+            "sack_rate_allowed": round(5.8 * (float(away_qb_adj["sack_multiplier"]) + float(away_turb.get("sack_rate_mult_delta", 0.0))), 2),
             "def_pressure_rate": round(max(21.0, jax_blitz * 79.0), 2),
             "wr1_target_share": away_wr1_share,
             "wr1_is_decoy_trap": wr1_is_decoy_trap,
@@ -4104,15 +4127,16 @@ def compile_stage1_to_stage2_simulation_priors(
             "comp_rate_w6_w7": round(max(float(home_qb_adj["completion_floor"]), home_comp_rate_adj - 0.018), 4),
             "completion_floor": float(home_qb_adj["completion_floor"]),
             "execution_multiplier": float(home_qb_adj["execution_multiplier"]),
-            "sack_multiplier": round(float(home_qb_adj["sack_multiplier"]) * (sack_rate_mult / 1.48), 4),
+            "sack_multiplier": round((float(home_qb_adj["sack_multiplier"]) + float(home_turb.get("sack_rate_mult_delta", 0.0))) * (sack_rate_mult / 1.48), 4),
             "sack_rate_mult": round(sack_rate_mult, 4),
-            "int_multiplier": float(home_qb_adj["int_multiplier"]),
+            "int_multiplier": round(float(home_qb_adj["int_multiplier"]) + float(home_turb.get("int_rate_mult_delta", 0.0)), 4),
             "lambda_margin": float(home_qb_adj["lambda_margin"]),
-            "sack_rate_allowed": round(6.2 * float(home_qb_adj["sack_multiplier"]) * (sack_rate_mult / 1.48), 2),
+            "sack_rate_allowed": round(6.2 * (float(home_qb_adj["sack_multiplier"]) + float(home_turb.get("sack_rate_mult_delta", 0.0))) * (sack_rate_mult / 1.48), 2),
             "def_pressure_rate": 21.8,
             "wr1_target_share": 27.0,
             "rb1_carry_share": 74.5,
         },
+        "breaking_news_and_turbulence": turb_report,
     }
 
 
@@ -4243,8 +4267,16 @@ def run_stage2_jev_spine_and_10k_world_simulation(
         away_inj_desc = ["RB1 (Bhayshul Tuten Questionable DNP modeled Out)"]
         home_inj_desc = ["QB1 (Lamar Jackson IR + Tyler Huntley Out for Season -> Joe Fagnano EMERGENCY_QB3_UDFA)"]
     else:
-        away_inj_a = ["QB2_BACKUP"] if env_cfg["away_qb_tier"] == "QB2_BACKUP" else []
-        home_inj_a = ["EMERGENCY_QB3_UDFA"] if env_cfg["home_qb_tier"] == "EMERGENCY_QB3_UDFA" else []
+        away_inj_a = (
+            [env_cfg["away_qb_tier"]]
+            if env_cfg.get("away_qb_tier") in {"QB2_BACKUP", "EMERGENCY_QB3_UDFA"}
+            else []
+        )
+        home_inj_a = (
+            [env_cfg["home_qb_tier"]]
+            if env_cfg.get("home_qb_tier") in {"QB2_BACKUP", "EMERGENCY_QB3_UDFA"}
+            else []
+        )
         away_inj_b = list(away_inj_a)
         home_inj_b = list(home_inj_a)
         away_inj_desc = [f"{away} Active Injury Overlay ({', '.join(away_inj_a) or 'Full Starter Strength'})"]
@@ -4265,9 +4297,13 @@ def run_stage2_jev_spine_and_10k_world_simulation(
     x_pillar = dict(load_bearing_ref.get("x_twitter_pillar") or {})
     matchup_label = f"2026_W{int(week):02d}_{away}_at_{home}"
     matchup_hdr_bytes = json.dumps({"matchup": matchup_label, "week": int(week)}).encode("utf-8")
+    turb_brief = str(
+        (compiled_stage1_priors.get("breaking_news_and_turbulence") or {}).get("combined_brief") or ""
+    ).strip()
     beat_summary_text = (
         f"{away} deploys Cover-1 with {stage0_allowlist['confirmed_qb1'][away]} at QB; "
         f"{home} deploys Two-High with {stage0_allowlist['confirmed_qb1'][home]} at QB."
+        + (f" {turb_brief}" if turb_brief else "")
     )
     as_of_trend_dt = datetime(2026, 11, 16, 18, 0, tzinfo=timezone.utc)
     ath_values = list((stage0_allowlist.get("verified_board_athletes") or {}).values())
@@ -4481,6 +4517,28 @@ def run_stage2_jev_spine_and_10k_world_simulation(
             questionable_players=q_players_s0,
             auto_hydrate_week12_weather=(int(week) == 12),
         )
+        _v61_turb = dict(compiled_stage1_priors.get("breaking_news_and_turbulence") or {})
+        for _side_key in ("away", "home"):
+            _tsig = dict(_v61_turb.get(_side_key) or {})
+            _tscore = float(_tsig.get("turbulence_score") or 0.0)
+            if _tscore > 0.0 and isinstance(v61_tensor.get(_side_key), dict):
+                _side_d = v61_tensor[_side_key]
+                _side_d["holistic_epa_shift"] = round(
+                    float(_side_d.get("holistic_epa_shift", 0.0)) + float(_tsig.get("off_epa_penalty", 0.0)), 5
+                )
+                _side_d["base_comp_pct"] = round(
+                    max(0.48, float(_side_d.get("base_comp_pct", 0.62)) - 0.045 * _tscore), 4
+                )
+                _side_d["base_sack_rate"] = round(
+                    min(0.145, float(_side_d.get("base_sack_rate", 0.06)) * (1.0 + float(_tsig.get("sack_rate_mult_delta", 0.0)))), 4
+                )
+                _side_d["base_int_rate"] = round(
+                    min(0.055, float(_side_d.get("base_int_rate", 0.022)) * (1.0 + float(_tsig.get("int_rate_mult_delta", 0.0)))), 4
+                )
+                _side_d["rz_td_efficiency"] = round(
+                    max(0.35, float(_side_d.get("rz_td_efficiency", 0.56)) - 0.06 * _tscore), 4
+                )
+                _side_d["breaking_news_turbulence_applied"] = _tsig
         v61_sim_a = simulate_pure_coach_first_matchup(
             v61_tensor, n_sims=n_sims, seed=20261125 + int(seed_offset)
         )
@@ -7021,6 +7079,32 @@ def run_stage5_360_conjunction_gate(
         ),
     ]
 
+    # STAGE5_TURBULENCE_CIRCUIT_BREAKER: block backing any club in CRITICAL midweek QB/coaching turbulence
+    _s2_priors = dict(stage2_receipt.get("compiled_stage1_priors") or {})
+    _turb_block = dict(
+        _s2_priors.get("breaking_news_and_turbulence")
+        or (_s2_priors.get("combined_load_bearing_priors") or {}).get("breaking_news_and_turbulence")
+        or {}
+    )
+    _blocked_teams = {
+        str(t).upper()
+        for t in (away if (_turb_block.get("away") or {}).get("block_backing_turbulent_team") else None,
+                  home if (_turb_block.get("home") or {}).get("block_backing_turbulent_team") else None)
+        if t
+    }
+    if _blocked_teams:
+        for _gl in game_line_evaluations:
+            _sel_u = str(_gl.get("selection") or "").upper()
+            _mkt_u = str(_gl.get("market") or "").upper()
+            if _mkt_u in {"SPREAD", "MONEYLINE"} and any(_sel_u.startswith(f"{_bt} ") for _bt in _blocked_teams):
+                if _gl.get("decision") == "PLAY" or _gl.get("publishAllowed") is True:
+                    _gl["decision"] = "PASS"
+                    _gl["publishAllowed"] = False
+                    _gl["recommended_kelly_units"] = 0.0
+                    _gl["gate_reason"] = (
+                        "STAGE5_TURBULENCE_CIRCUIT_BREAKER: CRITICAL midweek QB1 release / coaching locker-room turbulence"
+                    )
+
     # 2. Evaluate all core player prop lines against conserved post-simulation distributions (SG-4 & SG-8)
     board_path = REPO_ROOT / board_rel_path
     board = json.loads(board_path.read_text(encoding="utf-8"))
@@ -7714,6 +7798,7 @@ def run_stage5_360_conjunction_gate(
             "contest_field_50man_dfs": True,
         },
         "sgp_conjunction_gate": sgp_eval,
+        "breaking_news_turbulence_summary": _turb_block,
         "dual_panel_ledger_summary": {
             "panel_a_15947_historical_replay": (
                 ledger_audit.get("panel_a_large_sample_replay")

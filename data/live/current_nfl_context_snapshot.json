@@ -1,6 +1,6 @@
 {
   "schema": "gse.live_context_snapshot.v1",
-  "generated_at_utc": "2026-11-26T01:02:24.840232+00:00",
+  "generated_at_utc": "2026-11-26T01:29:06.844632+00:00",
   "ml_sidecar": {
     "url": "https://gse-ml-service-z3nslqwvla-uc.a.run.app/health",
     "status": "ok",
@@ -13,8 +13,8 @@
     "week": 12,
     "game_count": 16,
     "status_counts": {
-      "STATUS_SCHEDULED": 16,
-      "STATUS_IN_PROGRESS": 0,
+      "STATUS_SCHEDULED": 15,
+      "STATUS_IN_PROGRESS": 1,
       "STATUS_FINAL": 0,
       "OTHER": 0
     },
@@ -25,8 +25,8 @@
         "home_team": "LA",
         "away_team": "GB",
         "kickoff_utc": "2026-11-26T01:00Z",
-        "status": "STATUS_SCHEDULED",
-        "home_score": 0,
+        "status": "STATUS_IN_PROGRESS",
+        "home_score": 3,
         "away_score": 0,
         "venue": "SoFi Stadium",
         "indoor": false,
@@ -131,16 +131,16 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 1.0097,
-          "drag_coeff": 0.1511,
-          "passing_suppression_index": 0.0,
-          "kicking_difficulty_index": 0.0,
-          "expected_total_drop_pts": -0.0,
-          "temp_f": 60.0,
-          "wind_mph": 5.0,
-          "precip_in": 0.0
+          "air_density_ratio": 1.0558,
+          "drag_coeff": 0.2667,
+          "passing_suppression_index": 0.6163,
+          "kicking_difficulty_index": 0.8989,
+          "expected_total_drop_pts": -7.574,
+          "temp_f": 37.3,
+          "wind_mph": 22.4,
+          "precip_in": 0.169
         },
-        "weather_source": "fallback_neutral"
+        "weather_source": "open_meteo_live"
       },
       {
         "event_id": "401873083",
@@ -197,13 +197,13 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 1.0409,
-          "drag_coeff": 0.1563,
-          "passing_suppression_index": 0.0001,
+          "air_density_ratio": 1.0453,
+          "drag_coeff": 0.1521,
+          "passing_suppression_index": 0.0008,
           "kicking_difficulty_index": 0.0,
           "expected_total_drop_pts": -0.0,
-          "temp_f": 44.4,
-          "wind_mph": 5.1,
+          "temp_f": 42.3,
+          "wind_mph": 4.3,
           "precip_in": 0.0
         },
         "weather_source": "open_meteo_live"
@@ -260,14 +260,14 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 0.9891,
-          "drag_coeff": 0.1773,
-          "passing_suppression_index": 0.35,
-          "kicking_difficulty_index": 0.4167,
-          "expected_total_drop_pts": -1.5804,
-          "temp_f": 70.8,
-          "wind_mph": 10.0,
-          "precip_in": 0.48
+          "air_density_ratio": 0.9874,
+          "drag_coeff": 0.1536,
+          "passing_suppression_index": 0.0,
+          "kicking_difficulty_index": 0.0,
+          "expected_total_drop_pts": -0.0,
+          "temp_f": 71.7,
+          "wind_mph": 6.0,
+          "precip_in": 0.0
         },
         "weather_source": "open_meteo_live"
       },
@@ -323,13 +323,13 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 1.0217,
-          "drag_coeff": 0.1716,
-          "passing_suppression_index": 0.0025,
-          "kicking_difficulty_index": 0.0428,
-          "expected_total_drop_pts": -0.0,
-          "temp_f": 53.9,
-          "wind_mph": 8.1,
+          "air_density_ratio": 1.0225,
+          "drag_coeff": 0.1845,
+          "passing_suppression_index": 0.055,
+          "kicking_difficulty_index": 0.1244,
+          "expected_total_drop_pts": -0.6492,
+          "temp_f": 53.5,
+          "wind_mph": 10.2,
           "precip_in": 0.0
         },
         "weather_source": "open_meteo_live"
@@ -446,13 +446,13 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 1.0095,
-          "drag_coeff": 0.1708,
-          "passing_suppression_index": 0.0075,
-          "kicking_difficulty_index": 0.0506,
+          "air_density_ratio": 1.0074,
+          "drag_coeff": 0.1632,
+          "passing_suppression_index": 0.0,
+          "kicking_difficulty_index": 0.0039,
           "expected_total_drop_pts": -0.0,
-          "temp_f": 60.1,
-          "wind_mph": 8.3,
+          "temp_f": 61.2,
+          "wind_mph": 7.1,
           "precip_in": 0.0
         },
         "weather_source": "open_meteo_live"
@@ -479,13 +479,13 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 1.0499,
-          "drag_coeff": 0.1882,
-          "passing_suppression_index": 0.0515,
-          "kicking_difficulty_index": 0.1167,
-          "expected_total_drop_pts": -0.541,
-          "temp_f": 40.1,
-          "wind_mph": 10.0,
+          "air_density_ratio": 1.0505,
+          "drag_coeff": 0.1833,
+          "passing_suppression_index": 0.0316,
+          "kicking_difficulty_index": 0.0856,
+          "expected_total_drop_pts": -0.1082,
+          "temp_f": 39.8,
+          "wind_mph": 9.2,
           "precip_in": 0.0
         },
         "weather_source": "open_meteo_live"
@@ -512,13 +512,13 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 0.9983,
-          "drag_coeff": 0.15,
+          "air_density_ratio": 0.9982,
+          "drag_coeff": 0.1606,
           "passing_suppression_index": 0.0,
           "kicking_difficulty_index": 0.0,
           "expected_total_drop_pts": -0.0,
-          "temp_f": 65.9,
-          "wind_mph": 5.1,
+          "temp_f": 66.0,
+          "wind_mph": 6.9,
           "precip_in": 0.0
         },
         "weather_source": "open_meteo_live"
@@ -527,10 +527,10 @@
   },
   "injuries": {
     "teams_tracked": 32,
-    "total_tracked_players": 215,
+    "total_tracked_players": 217,
     "counts_by_status": {
       "Doubtful": 4,
-      "Injured Reserve": 37,
+      "Injured Reserve": 39,
       "Out": 31,
       "Questionable": 143
     },
@@ -905,6 +905,12 @@
       ],
       "DET": [
         {
+          "player": "Chuck Clark",
+          "position": "S",
+          "status": "Questionable",
+          "short_comment": "Clark (hamstring) is listed as questionable for Thursday's game against the Bears."
+        },
+        {
           "player": "DJ Wonnum",
           "position": "LB",
           "status": "Questionable",
@@ -921,12 +927,6 @@
           "position": "CB",
           "status": "Out",
           "short_comment": "out"
-        },
-        {
-          "player": "Chuck Clark",
-          "position": "S",
-          "status": "Questionable",
-          "short_comment": "Clark (hamstring) was a limited participant in Tuesday's walkthrough practice."
         },
         {
           "player": "Cade Mays",
@@ -1030,6 +1030,12 @@
         }
       ],
       "IND": [
+        {
+          "player": "Cam Taylor-Britt",
+          "position": "CB",
+          "status": "Injured Reserve",
+          "short_comment": "The Colts designated Taylor-Britt (groin) to return from injured reserve Wednesday, Abby Halpin of the team's official site reports."
+        },
         {
           "player": "Charvarius Ward",
           "position": "CB",
@@ -1569,10 +1575,16 @@
       ],
       "NYJ": [
         {
+          "player": "David Onyemata",
+          "position": "DT",
+          "status": "Injured Reserve",
+          "short_comment": "Onyemata (abdomen) was estimated as a full practice participant on Wednesday's report."
+        },
+        {
           "player": "Harrison Phillips",
           "position": "DT",
           "status": "Questionable",
-          "short_comment": "Phillips (ankle) did not participate in Wednesday's practice."
+          "short_comment": "Phillips (ankle) was listed as a DNP on Wednesday's estimated practice report."
         },
         {
           "player": "T'Vondre Sweat",
@@ -1890,5 +1902,14 @@
         }
       ]
     }
+  },
+  "breaking_news_turbulence": {
+    "critical_teams": [
+      "PIT"
+    ],
+    "elevated_teams": [
+      "ARI",
+      "BAL"
+    ]
   }
 }

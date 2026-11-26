@@ -158,8 +158,8 @@ COACH_ARCHETYPES: dict[str, dict[str, str]] = {
         "dc": "Jim Schwartz (Wide-9 attack front + single-high man-free/Cover-3 press)",
     },
     "PIT": {
-        "hc_oc": "Mike Tomlin / Arthur Smith (Heavy 12/13-personnel outside zone + play-action deep over routes)",
-        "dc": "Teryl Austin (Single-high Cover-3/Cover-1 + edge blitzes)",
+        "hc_oc": "Mike McCarthy (West Coast rhythm / 11-12 personnel; monitor active QB transition & locker-room cohesion)",
+        "dc": "Teryl Austin / Patrick Graham defensive look (single-high Cover-3/Cover-1 + edge blitzes)",
     },
     "ATL": {
         "hc_oc": "Raheem Morris / Zac Robinson (McVay pistol/shotgun motion + Bijan Robinson wide zone + PA crossers)",
@@ -695,6 +695,14 @@ def simulate_full_game_with_jev(
     hm_tend = normalize_team_tendencies(home, trends_teams)
     aw_inj = load_team_injury_summary(away)
     hm_inj = load_team_injury_summary(home)
+    try:
+        from intelligence.kernels.breaking_news_and_locker_room_turbulence import (
+            evaluate_matchup_breaking_news_and_turbulence,
+        )
+
+        breaking_news_context = evaluate_matchup_breaking_news_and_turbulence(away, home)
+    except Exception:
+        breaking_news_context = {}
     resolved_model = model
 
     clock_sec = 3600.0
@@ -800,6 +808,7 @@ def simulate_full_game_with_jev(
                 "def_epa_allowed": def_tend.get("def_epa_allowed"),
                 "active_injuries": def_inj,
             },
+            "breaking_news_and_locker_room_turbulence": breaking_news_context.get("combined_brief") or "NORMAL",
         }
 
         questions = build_snap_questions(off_team, def_team, down, ydstogo, yardline_100, off_tend)

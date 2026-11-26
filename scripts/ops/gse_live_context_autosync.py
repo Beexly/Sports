@@ -271,6 +271,18 @@ def build_live_context_snapshot(
     scoreboard["games"] = enrich_games_with_open_meteo(scoreboard["games"])
     injuries = parse_espn_injuries(inj_raw)
 
+    try:
+        from intelligence.kernels.breaking_news_and_locker_room_turbulence import (
+            scan_active_slate_breaking_news,
+        )
+
+        turbulence_scan = scan_active_slate_breaking_news(
+            write_disk=write_output,
+            upload_cloud=bool(upload_cloud),
+        )
+    except Exception as exc:
+        turbulence_scan = {"critical_teams": [], "elevated_teams": [], "error": str(exc)}
+
     snapshot: Dict[str, Any] = {
         "schema": "gse.live_context_snapshot.v1",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -281,6 +293,10 @@ def build_live_context_snapshot(
         },
         "scoreboard": scoreboard,
         "injuries": injuries,
+        "breaking_news_turbulence": {
+            "critical_teams": turbulence_scan.get("critical_teams", []),
+            "elevated_teams": turbulence_scan.get("elevated_teams", []),
+        },
     }
     if write_output:
         output_path.parent.mkdir(parents=True, exist_ok=True)

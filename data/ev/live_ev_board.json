@@ -1,61 +1,35 @@
 {
-  "generated_at": "2026-11-26T01:03:22.900465+00:00",
+  "generated_at": "2026-11-26T01:25:11.242395+00:00",
   "counts": {
-    "total_edges": 1,
+    "total_edges": 0,
     "sharp_vs_soft": 0,
-    "cross_book_gaps": 1,
+    "cross_book_gaps": 0,
     "correlated_slips": 0,
     "by_sport": {
       "NFL": 0,
       "NBA": 0,
       "NHL": 0,
-      "CFB": 1
+      "CFB": 0
     }
   },
-  "edges": [
-    {
-      "id": "xbook_CFB_cam settles_rush_yds",
-      "edge_type": "CROSS_BOOK_LINE_GAP",
-      "sport": "CFB",
-      "book": "PrizePicks",
-      "compare_book": "Underdog",
-      "player_name": "Cam Settles",
-      "team": "ARK",
-      "stat_display": "Rush Yards",
-      "stat_key": "rush_yds",
-      "direction": "OVER",
-      "soft_line": 41.5,
-      "sharp_line": 46.5,
-      "line_gap": 5.0,
-      "line_gap_pct": 12.0,
-      "fair_prob": 0.5442,
-      "p_push_integer": 0.0,
-      "conviction_score": 55,
-      "breakeven_5flex": 0.5434,
-      "ev_5flex_pct": 0.15,
-      "ev_6flex_pct": 0.39,
-      "exact_6flex_slip_roi_pct": 7.0464,
-      "kelly_units": 0.01,
-      "snapshot_age_minutes": 18.9
-    }
-  ],
+  "edges": [],
   "correlated_slips": [],
   "feed_status": {
     "NFL": {
-      "prizepicks_rows": 0,
-      "underdog_rows": 1981
+      "prizepicks_rows": 1250,
+      "underdog_rows": 1914
     },
     "NBA": {
-      "prizepicks_rows": 0,
-      "underdog_rows": 624
+      "prizepicks_rows": 546,
+      "underdog_rows": 466
     },
     "NHL": {
       "prizepicks_rows": 0,
-      "underdog_rows": 273
+      "underdog_rows": 187
     },
     "CFB": {
-      "prizepicks_rows": 1098,
-      "underdog_rows": 1488
+      "prizepicks_rows": 0,
+      "underdog_rows": 1465
     }
   }
 }
