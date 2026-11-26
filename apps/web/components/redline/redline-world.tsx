@@ -483,7 +483,7 @@ export function RedlineWorld({
               }}
             >
               <a
-                href="/api/packages/checkout?packageSlug=primetime-showdown-pack"
+                href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -498,10 +498,10 @@ export function RedlineWorld({
                   textDecoration: "none",
                 }}
               >
-                Primetime Showdown Pack · $9 ($9 Pro Credit) →
+                Thanksgiving 5-Game Pack · $14 →
               </a>
               <a
-                href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+                href="/api/packages/checkout?packageSlug=sunday-full-slate-pack"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -517,7 +517,7 @@ export function RedlineWorld({
                   textDecoration: "none",
                 }}
               >
-                Thanksgiving 5-Game Pack · $14 →
+                Sunday Full-Slate Pack · $29 →
               </a>
               <a
                 href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
@@ -849,10 +849,10 @@ export function RedlineWorld({
               <div className="locked-paywall-modal">
                 <h4>🔒 Official Sealed Board</h4>
                 <p>
-                  Every graded play and pass is sealed in the public ledger at <Link href="/record">/record</Link> - unlock {ACTIVE_SLATE_META.slateLabel} ({ACTIVE_SLATE_META.matchupsSummary}) sides, totals, player props, and correlated 2-leg parlays starting at $9.
+                  Every graded play and pass is sealed in the public ledger at <Link href="/record">/record</Link> - unlock {ACTIVE_SLATE_META.slateLabel} ({ACTIVE_SLATE_META.matchupsSummary}) sides, totals, player props, and correlated 2-leg parlays starting at $14.
                 </p>
                 <a
-                  href="/api/packages/checkout?packageSlug=primetime-showdown-pack"
+                  href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
                   className="unlock-action-btn"
                   style={{ display: "inline-block", textDecoration: "none" }}
                 >

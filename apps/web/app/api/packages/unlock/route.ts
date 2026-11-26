@@ -7,6 +7,7 @@ import {
 } from "@/lib/writeups/coach-writeup-engine";
 import { verifyPackagePurchase } from "@/lib/packages/verify-purchase";
 import { signUnlockCookie, verifyUnlockCookie } from "@/lib/packages/unlock-cookie";
+import { loadVerifiedMemberSniperCard } from "@/lib/packages/member-sniper-card-server";
 
 function extractCookieValue(cookieHeader: string, cookieName: string): string | null {
   if (!cookieHeader || !cookieName) return null;
@@ -74,12 +75,14 @@ export async function GET(req: Request) {
       LIVE_SLATE_COACH_WRITEUPS,
       pkg.windowSlot,
     );
+    const memberSlate = loadVerifiedMemberSniperCard(true);
 
     const res = NextResponse.json({
       unlocked: true,
       authSource: verification.authSource,
       package: pkg,
       writeups,
+      memberSlate,
     });
 
     if (effectiveSessionId) {

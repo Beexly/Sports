@@ -3961,7 +3961,12 @@ export function filterWriteupsForWindowSlot(
   windowSlot: string,
 ): CoachGameWriteup[] {
   return writeups.filter((w) => {
-    if (windowSlot === "WEEKEND_PASS" || windowSlot === "WEEKLY_PASS" || windowSlot === "ALL") {
+    if (
+      windowSlot === "WEEKEND_PASS" ||
+      windowSlot === "WEEKLY_PASS" ||
+      windowSlot === "ALL" ||
+      windowSlot === "THANKSGIVING_SLATE"
+    ) {
       return true;
     }
     if (windowSlot === "SUN_MAIN") {

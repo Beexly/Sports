@@ -117,12 +117,27 @@ describe("Galaxy Picks storefront catalog", () => {
     );
     expect(resNotFound.status).toBe(404);
 
-    // Valid packageSlug
-    const resOk = await checkoutRoute(
+    // Finalized packageSlug (forSale: false) fails closed with 410
+    const resClosed = await checkoutRoute(
       new Request("http://localhost/api/packages/checkout", {
         method: "POST",
         body: JSON.stringify({
           packageSlug: "tnf-all-in-pack",
+          guaranteed: false,
+          email: "guest@example.com",
+        }),
+      }),
+    );
+    expect(resClosed.status).toBe(410);
+    const closedData = await resClosed.json();
+    expect(closedData.checkoutEnabled).toBe(false);
+
+    // Valid active packageSlug
+    const resOk = await checkoutRoute(
+      new Request("http://localhost/api/packages/checkout", {
+        method: "POST",
+        body: JSON.stringify({
+          packageSlug: "sunday-nfl-5pct-slate",
           guaranteed: false,
           email: "guest@example.com",
         }),

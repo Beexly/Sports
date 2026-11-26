@@ -106,10 +106,10 @@ export default async function PricingPage(): Promise<JSX.Element> {
                 Thanksgiving Slate · $14
               </a>
               <a
-                href="/api/packages/checkout?packageSlug=primetime-showdown-pack"
+                href="/api/packages/checkout?packageSlug=sunday-full-slate-pack"
                 className="inline-flex min-h-[44px] items-center justify-center rounded border border-[#FF4D2E]/70 px-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#FF4D2E]/15"
               >
-                Primetime Showdown · $9
+                Sunday Full-Slate · $29
               </a>
               <a
                 href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"

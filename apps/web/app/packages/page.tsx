@@ -112,10 +112,10 @@ export default async function PackagesPage(): Promise<JSX.Element> {
                 Thanksgiving 5-Game · $14
               </a>
               <a
-                href="/api/packages/checkout?packageSlug=primetime-showdown-pack"
+                href="/api/packages/checkout?packageSlug=sunday-full-slate-pack"
                 className="border border-plasma px-4 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-ion-white hover:bg-plasma/20"
               >
-                Primetime Showdown · $9
+                Sunday Full-Slate · $29
               </a>
               <a
                 href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"

@@ -19,6 +19,7 @@ import type { CoachGameWriteup } from "@/lib/writeups/coach-writeup-engine";
 import { loadActiveSealedSlate } from "@/lib/slate/sealed-slate-store";
 import { cardFreshness } from "@/lib/week8/card-freshness";
 import { SingleSlateCard } from "../_components/two-door-checkout";
+import { loadVerifiedMemberSniperCard } from "@/lib/packages/member-sniper-card-server";
 
 // Live Stage-5 state must never be cached into a stale checkout snapshot.
 export const dynamic = "force-dynamic";
@@ -93,6 +94,7 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
     }
 
     const gate = await getStage5GateStatus();
+    const memberDelivery = memberUnlocked ? loadVerifiedMemberSniperCard(true) : null;
     const availability = singleSlateCheckoutAvailability().find(
       (a) => a.offerSlug === singleSlateOffer.slug,
     );
@@ -120,6 +122,33 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
               <p className="mt-1 text-sm text-ion-1">
                 Go straight to the full vetted card, live edge scanner, and member desk:
               </p>
+              {memberDelivery && memberDelivery.sniperPlays.length > 0 ? (
+                <div data-testid="unlocked-sniper-card-plays" className="mt-4 space-y-3">
+                  {memberDelivery.sniperPlays.map((play) => (
+                    <div
+                      key={play.pickId}
+                      className="border border-verify/40 bg-obsidian p-4"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="font-display text-lg text-ion-white">
+                          {play.matchup} · {play.selection} ({play.americanOdds > 0 ? `+${play.americanOdds}` : play.americanOdds})
+                        </span>
+                        <span className="font-numerals text-xs uppercase tracking-[0.16em] text-verify">
+                          {play.confidence} · {play.units}
+                        </span>
+                      </div>
+                      <p className="mt-1 font-numerals text-[11px] uppercase tracking-[0.14em] text-ion-2">
+                        {play.market} · {play.environment === "indoor_dome" ? "Indoor Dome" : play.environment} · Kickoff {play.kickoffUtc}
+                      </p>
+                    </div>
+                  ))}
+                  {memberDelivery.merkleRoot ? (
+                    <p className="font-numerals text-[11px] uppercase tracking-[0.14em] text-verify">
+                      Pre-kickoff commitment receipt: {memberDelivery.merkleRoot.slice(0, 12)}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
               <div className="mt-4 flex flex-wrap gap-3">
                 <Link
                   href="/picks"

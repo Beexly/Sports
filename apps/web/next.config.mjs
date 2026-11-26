@@ -176,9 +176,22 @@ const nextConfig = {
       "/api/cron/board-fill": ["../../data/gse-dataset/bridge-premises.jsonl"],
       "/api/cron/generate-signal-slate": ["../../data/gse-dataset/bridge-premises.jsonl"],
       "/packages": ["../../data/published/active_sniper_card.json"],
-      "/packages/**": ["../../data/published/active_sniper_card.json"],
+      "/packages/**": [
+        "../../data/published/active_sniper_card.json",
+        "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
+        "../../data/engine/week12_thanksgiving_merkle_commitment.json",
+      ],
+      "/picks": [
+        "../../data/published/active_sniper_card.json",
+        "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
+        "../../data/engine/week12_thanksgiving_merkle_commitment.json",
+      ],
       "/pricing": ["../../data/published/active_sniper_card.json"],
       "/api/packages/checkout": ["../../data/published/active_sniper_card.json"],
+      "/api/packages/unlock": [
+        "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
+        "../../data/engine/week12_thanksgiving_merkle_commitment.json",
+      ],
     },
   },
   webpack: (config, { dev, isServer, nextRuntime }) => {

@@ -174,12 +174,20 @@ describe("checkout route — live PASS-only state (0 official plays)", () => {
 });
 
 describe("checkout route — legacy backward compatibility", () => {
-  it("still returns a Stripe session for legacy slugs (existing path intact)", async () => {
-    const res = await post({ packageSlug: "tnf-all-in-pack", email: "buyer@example.com" });
+  it("still returns a Stripe session for active legacy slugs (existing path intact)", async () => {
+    const res = await post({ packageSlug: "sunday-nfl-5pct-slate", email: "buyer@example.com" });
     expect(res.status).toBe(200);
     const data = await res.json();
     expect(data.sessionId).toBe("cs_test_mock_two_door");
     expect(data.url).toContain("checkout.stripe.com");
+  });
+
+  it("blocks finalized forSale: false legacy slugs with 410", async () => {
+    const res = await post({ packageSlug: "tnf-all-in-pack", email: "buyer@example.com" });
+    expect(res.status).toBe(410);
+    const data = await res.json();
+    expect(data.checkoutEnabled).toBe(false);
+    expect(data.url).toBeUndefined();
   });
 
   it("still 400s on missing slug and 404s on unknown slugs", async () => {

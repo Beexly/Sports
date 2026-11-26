@@ -52,22 +52,22 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
 
       <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
         <a
-          href="/api/packages/checkout?packageSlug=primetime-showdown-pack"
+          href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
           className="flex min-h-[48px] w-full items-center justify-between rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-sky-500"
         >
-          <span>Primetime Showdown Pack</span>
+          <span>5-Game Thanksgiving Pack</span>
           <span className="rounded-md bg-slate-950/35 px-2 py-0.5 text-xs font-semibold">
-            $9 · +$9 Credit
+            $14 · Active
           </span>
         </a>
 
         <a
-          href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+          href="/api/packages/checkout?packageSlug=sunday-full-slate-pack"
           className="flex min-h-[48px] w-full items-center justify-between rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2.5 text-sm font-bold text-amber-200 transition hover:bg-amber-500/25"
         >
-          <span>5-Game Thanksgiving Pack</span>
+          <span>Sunday Full-Slate Pack</span>
           <span className="rounded-md bg-slate-950/45 px-2 py-0.5 text-xs font-semibold text-amber-300">
-            $14
+            $29
           </span>
         </a>
 

@@ -231,6 +231,23 @@ export async function POST(req: Request) {
       );
     }
 
+    if (pkg.forSale === false) {
+      if (isFormSubmit) {
+        return NextResponse.redirect(
+          `${origin}/packages?checkout=closed#${pkg.slug}`,
+          303,
+        );
+      }
+      return NextResponse.json(
+        {
+          checkoutEnabled: false,
+          error: `Package '${pkg.slug}' is closed and no longer for sale.`,
+          reason: "This slate window is final and closed. Active Thanksgiving, Sunday, and Pro passes remain open.",
+        },
+        { status: 410, headers: CORS_HEADERS },
+      );
+    }
+
     const payload = buildStripePackageCheckoutPayload(
       pkg,
       Boolean(creditBack),

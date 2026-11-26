@@ -133,7 +133,8 @@ export function SingleSlateCard({
 
   const priceCents = tier === "credit-back" ? offer.creditBackPriceCents : offer.standardPriceCents;
   const tierConfigured = tier === "credit-back" ? creditBackConfigured : standardConfigured;
-  const checkoutOpen = gate.checkoutEnabled && tierConfigured && isPackWindowOpen(offer.windowSlot);
+  const windowOpen = isPackWindowOpen(offer.windowSlot);
+  const checkoutOpen = gate.checkoutEnabled && tierConfigured && windowOpen;
   const slateLabel =
     offer.slateKey === "primetime-showdown"
       ? "this primetime showdown slate"
@@ -257,6 +258,11 @@ export function SingleSlateCard({
             <DisabledNote>
               Checkout for this tier is not open yet: our payment provider is still being
               set up. Nothing has been charged.
+            </DisabledNote>
+          ) : !windowOpen ? (
+            <DisabledNote>
+              This primetime window has kicked off or closed. Active Thanksgiving ($14), Sunday ($29),
+              and Pro ($39/mo) doors are open.
             </DisabledNote>
           ) : null}
 

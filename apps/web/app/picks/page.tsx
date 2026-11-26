@@ -16,6 +16,8 @@ import {
 } from "@/lib/ledger/verified-ledger-view";
 import { PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS } from "@/lib/ledger/public-record";
 import { loadVerifiedWeek12SovereignSlate } from "@/lib/slate/sovereign-week12-loader";
+import { checkPurchaseLedgerAccess } from "@/lib/packages/purchase-ledger";
+import { loadVerifiedMemberSniperCard } from "@/lib/packages/member-sniper-card-server";
 
 export const dynamic = "force-dynamic";
 
@@ -51,14 +53,34 @@ export const metadata: Metadata = {
 
 export default async function PicksPage(): Promise<JSX.Element> {
   let viewerEntitlements: Awaited<ReturnType<typeof getUserEntitlements>> | undefined;
+  let ledgerUnlocked = false;
   try {
     const session = await auth();
-    if (session?.user?.id) {
-      viewerEntitlements = await getUserEntitlements(session.user.id);
+    const userId = session?.user?.id ?? null;
+    const userEmail = session?.user?.email ?? null;
+    if (userId || userEmail) {
+      const [entitlements, ledger] = await Promise.all([
+        userId ? getUserEntitlements(userId, userEmail) : Promise.resolve(undefined),
+        checkPurchaseLedgerAccess({
+          slug: "thanksgiving-5game-pack",
+          email: userEmail,
+          userId,
+        }),
+      ]);
+      viewerEntitlements = entitlements;
+      ledgerUnlocked = ledger.unlocked;
     }
   } catch {
     viewerEntitlements = undefined;
+    ledgerUnlocked = false;
   }
+
+  const memberUnlocked = Boolean(
+    viewerEntitlements?.canSeePremiumPicks ||
+      viewerEntitlements?.canUseFantasyFull ||
+      ledgerUnlocked,
+  );
+  const memberDelivery = memberUnlocked ? loadVerifiedMemberSniperCard(true) : null;
 
   const [board, gateStatus, sealedSlate] = await Promise.all([
     loadDoctrineBoard(viewerEntitlements),
@@ -180,6 +202,44 @@ export default async function PicksPage(): Promise<JSX.Element> {
             )}
           </div>
         </section>
+
+        {memberUnlocked && memberDelivery && memberDelivery.sniperPlays.length > 0 ? (
+          <section
+            data-testid="member-sniper-card-unlocked"
+            className="mt-10 border border-verify/50 bg-verify/10 p-6"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-verify">
+                Unlocked Member Sniper Card · Week 12 Thanksgiving
+              </p>
+              {memberDelivery.merkleRoot ? (
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-verify">
+                  Receipt {memberDelivery.merkleRoot.slice(0, 12)}
+                </span>
+              ) : null}
+            </div>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              {memberDelivery.sniperPlays.map((play) => (
+                <div
+                  key={play.pickId}
+                  className="border border-mineral bg-obsidian p-4"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="font-display text-xl text-ion-white">
+                      {play.matchup} · {play.selection} ({play.americanOdds > 0 ? `+${play.americanOdds}` : play.americanOdds})
+                    </span>
+                    <span className="font-numerals text-xs uppercase tracking-[0.16em] text-verify">
+                      {play.confidence} · {play.units}
+                    </span>
+                  </div>
+                  <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-ion-2">
+                    {play.market} · {play.environment === "indoor_dome" ? "Indoor Dome" : play.environment} · Kickoff {play.kickoffUtc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {/* Today's two-doctrines board */}
         <div className="mt-10">
