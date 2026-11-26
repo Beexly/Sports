@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import sys
 from pathlib import Path
 from typing import Any
@@ -28,12 +29,25 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from intelligence.kernels.sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming import (
+    bk579_inductive_and_cross_venn_abers_calibrate,
+    bk583_smooth_kernel_ece_and_distance_to_calibration,
+)
+
 COMPILER_ID = "scripts/ops/compile_official_confidence_card.py"
 CARD_SCHEMA_V2 = "gse_official_tracked_confidence_card_v2"
 TEAM_VOLUME_OVER_CLUSTER_CAP_UNITS = 1.50
 QB_RUSH_MICRO_UNDER_MAX_LINE = 6.5
 QUESTIONABLE_PROB_HAIRCUT_DELTA = 0.025
 QUESTIONABLE_KELLY_HAIRCUT_MULT = 0.70
+
+V66_MAX_EPISTEMIC_INTERVAL_WIDTH = 0.10
+V66_SMOOTHECE_HAIRCUT_START = 0.030
+V66_SMOOTHECE_VETO_CEILING = 0.080
+V66_MIN_CALIBRATION_SAMPLES = 4
+V66_OOS_CALIBRATION_ARTIFACT = (
+    REPO_ROOT / "data" / "calibration" / "sovereign_v66_walkforward_oos_calibration_2026.json"
+)
 
 OFFENSIVE_VOLUME_STAT_KEYS = frozenset({
     "pass_yds",
@@ -98,6 +112,193 @@ def _is_qb_rush_micro_under(pos: str, stat_key: str, market: str, lean: str, lin
 def _calibrated_confidence_str(win_prob: float) -> str:
     conf_int = min(78, max(51, int(round(50.0 + abs(float(win_prob) - 0.50) * 100.0))))
     return f"{conf_int}/100"
+
+
+def _validate_finite_float(val: Any, name: str) -> float:
+    if isinstance(val, bool) or val is None:
+        raise ValueError(f"{name} must be a finite numeric value")
+    f = float(val)
+    if not math.isfinite(f):
+        raise ValueError(f"{name} must be finite")
+    return f
+
+
+def _find_smooth_ece_recursive(obj: Any) -> float | None:
+    if isinstance(obj, dict):
+        if "smooth_ece" in obj and obj["smooth_ece"] is not None:
+            return float(obj["smooth_ece"])
+        for v in obj.values():
+            found = _find_smooth_ece_recursive(v)
+            if found is not None:
+                return found
+    elif isinstance(obj, list):
+        for item in obj:
+            found = _find_smooth_ece_recursive(item)
+            if found is not None:
+                return found
+    return None
+
+
+def _load_v66_oos_fallback_smooth_ece() -> float:
+    """Read verified V66 winner model SmoothECE from OOS artifact; fail conservative at haircut start."""
+    if V66_OOS_CALIBRATION_ARTIFACT.is_file():
+        payload = json.loads(V66_OOS_CALIBRATION_ARTIFACT.read_text(encoding="utf-8"))
+        if isinstance(payload, dict):
+            winner = payload.get("selected_winner_model")
+            cands = payload.get("candidate_oos_metrics")
+            if isinstance(winner, str) and isinstance(cands, dict):
+                win_block = cands.get(winner)
+                if isinstance(win_block, dict) and win_block.get("smooth_ece") is not None:
+                    val = float(win_block["smooth_ece"])
+                    if math.isfinite(val) and 0.0 <= val <= 1.0:
+                        return val
+        found = _find_smooth_ece_recursive(payload)
+        if found is not None and math.isfinite(found) and 0.0 <= found <= 1.0:
+            return float(found)
+    return V66_SMOOTHECE_HAIRCUT_START
+
+
+def evaluate_v66_venn_abers_epistemic_gate(
+    *,
+    win_prob: float,
+    devig_market_prob: float,
+    cal_scores: Any,
+    cal_labels: Any,
+    fold_ids: Any = None,
+    max_epistemic_width: float = V66_MAX_EPISTEMIC_INTERVAL_WIDTH,
+    min_edge_vs_devig: float | None = None,
+) -> dict[str, Any]:
+    """Evaluate BK-579 Cross/Inductive Venn-Abers interval [p0, p1] against market breakeven."""
+    wp = _validate_finite_float(win_prob, "win_prob")
+    dp = _validate_finite_float(devig_market_prob, "devig_market_prob")
+    if not (0.0 < wp < 1.0) or not (0.0 < dp < 1.0):
+        raise ValueError("win_prob and devig_market_prob must lie strictly in (0, 1)")
+    max_w = _validate_finite_float(max_epistemic_width, "max_epistemic_width")
+    if max_w <= 0.0:
+        raise ValueError("max_epistemic_width must be strictly positive")
+
+    scores_list = list(cal_scores)
+    labels_list = list(cal_labels)
+    if len(scores_list) < V66_MIN_CALIBRATION_SAMPLES or len(scores_list) != len(labels_list):
+        raise ValueError("cal_scores and cal_labels must have equal length >= 4")
+
+    clean_scores = [_validate_finite_float(s, "cal_score") for s in scores_list]
+    clean_labels: list[float] = []
+    for y in labels_list:
+        yv = _validate_finite_float(y, "cal_label")
+        if yv not in (0.0, 1.0):
+            raise ValueError("cal_labels must contain binary values 0 or 1")
+        clean_labels.append(yv)
+
+    clean_folds: list[int] | None = None
+    if fold_ids is not None:
+        raw_folds = list(fold_ids)
+        if len(raw_folds) != len(clean_scores):
+            raise ValueError("fold_ids length must match cal_scores length")
+        clean_folds = [int(f) for f in raw_folds]
+
+    va = bk579_inductive_and_cross_venn_abers_calibrate(
+        clean_scores,
+        clean_labels,
+        [wp],
+        fold_ids=clean_folds,
+    )
+    p0 = float(va["p0_lower"][0])
+    p1 = float(va["p1_upper"][0])
+    p_cal = float(va["p_calibrated"][0])
+    width = float(va["epistemic_interval_width"][0])
+    cal_edge = p_cal - dp
+
+    veto_reasons: list[str] = []
+    if width > max_w + 1e-12:
+        veto_reasons.append("epistemic_width_exceeds_cap")
+    if p0 <= dp + 1e-12:
+        veto_reasons.append("p0_lower_below_devig_breakeven")
+    if min_edge_vs_devig is not None:
+        min_e = _validate_finite_float(min_edge_vs_devig, "min_edge_vs_devig")
+        if cal_edge < min_e - 1e-12:
+            veto_reasons.append("calibrated_edge_below_floor")
+
+    return {
+        "passed": len(veto_reasons) == 0,
+        "veto_reason": veto_reasons[0] if veto_reasons else None,
+        "veto_reasons": veto_reasons,
+        "mode": va["mode"],
+        "p0_lower": p0,
+        "p1_upper": p1,
+        "p_calibrated": p_cal,
+        "epistemic_interval_width": width,
+        "calibrated_edge_vs_devig": round(cal_edge, 8),
+        "n_calibration": len(clean_scores),
+    }
+
+
+def apply_v66_smoothece_unit_sizing(
+    *,
+    base_units: float,
+    epistemic_interval_width: float,
+    smooth_ece: float,
+    max_epistemic_width: float = V66_MAX_EPISTEMIC_INTERVAL_WIDTH,
+    haircut_start: float = V66_SMOOTHECE_HAIRCUT_START,
+    veto_ceiling: float = V66_SMOOTHECE_VETO_CEILING,
+    min_units: float = 0.25,
+    max_units: float = 0.65,
+) -> dict[str, Any]:
+    """Scale or veto fractional-Kelly units smoothly from epistemic width and BK-583 SmoothECE."""
+    bu = _validate_finite_float(base_units, "base_units")
+    w = _validate_finite_float(epistemic_interval_width, "epistemic_interval_width")
+    ece = _validate_finite_float(smooth_ece, "smooth_ece")
+    min_u = _validate_finite_float(min_units, "min_units")
+    max_u = _validate_finite_float(max_units, "max_units")
+    max_w = _validate_finite_float(max_epistemic_width, "max_epistemic_width")
+    h_start = _validate_finite_float(haircut_start, "haircut_start")
+    v_ceil = _validate_finite_float(veto_ceiling, "veto_ceiling")
+
+    if bu < 0.0 or w < 0.0 or ece < 0.0 or ece > 1.0 or min_u < 0.0 or max_u < min_u or max_w <= 0.0 or h_start >= v_ceil:
+        raise ValueError("Invalid domain parameter for V66 SmoothECE unit sizing")
+
+    if ece > v_ceil + 1e-12:
+        return {
+            "vetoed": True,
+            "reason": "smoothece_exceeds_veto_ceiling",
+            "base_units": bu,
+            "sized_units": 0.0,
+            "sizing_multiplier": 0.0,
+            "epistemic_interval_width": w,
+            "smooth_ece": ece,
+        }
+    if w > max_w + 1e-12:
+        return {
+            "vetoed": True,
+            "reason": "epistemic_width_exceeds_cap",
+            "base_units": bu,
+            "sized_units": 0.0,
+            "sizing_multiplier": 0.0,
+            "epistemic_interval_width": w,
+            "smooth_ece": ece,
+        }
+
+    width_mult = max(0.65, 1.0 - 0.35 * (w / max_w))
+    if ece <= h_start:
+        ece_mult = 1.0
+    else:
+        ece_mult = max(0.50, 1.0 - 0.50 * ((ece - h_start) / (v_ceil - h_start)))
+    mult = float(width_mult * ece_mult)
+
+    if bu == 0.0:
+        sized = 0.0
+    else:
+        sized = round(min(max_u, max(min_u, bu * mult)), 2)
+
+    return {
+        "vetoed": False,
+        "reason": None,
+        "base_units": bu,
+        "sized_units": sized,
+        "sizing_multiplier": mult,
+        "epistemic_interval_width": w,
+        "smooth_ece": ece,
+    }
 
 
 def compile_official_card_from_dossier(
@@ -171,6 +372,48 @@ def compile_official_card_from_dossier(
     pack = s5.get("coach_first_books_last_and_anchor_parlays") or {}
     ranked_comparisons = list(pack.get("ranked_prop_comparisons") or [])
 
+    v66_ctx = s5.get("v66_calibration_context")
+    v66_cal_scores: list[float] | None = None
+    v66_cal_labels: list[float] | None = None
+    v66_fold_ids: list[int] | None = None
+    v66_mode = "oos_artifact_smoothece_fallback"
+    if isinstance(v66_ctx, dict):
+        raw_scores = list(v66_ctx.get("cal_scores") or [])
+        raw_labels = list(v66_ctx.get("cal_labels") or [])
+        raw_folds = v66_ctx.get("fold_ids")
+        if len(raw_scores) < V66_MIN_CALIBRATION_SAMPLES or len(raw_scores) != len(raw_labels):
+            raise ValueError("v66_calibration_context requires equal-length cal_scores and cal_labels (>= 4)")
+        v66_cal_scores = [_validate_finite_float(s, "cal_score") for s in raw_scores]
+        v66_cal_labels = []
+        for y in raw_labels:
+            yv = _validate_finite_float(y, "cal_label")
+            if yv not in (0.0, 1.0):
+                raise ValueError("v66_calibration_context cal_labels must be binary (0 or 1)")
+            v66_cal_labels.append(yv)
+        if raw_folds is not None:
+            v66_fold_ids = [int(f) for f in raw_folds]
+            if len(v66_fold_ids) != len(v66_cal_scores):
+                raise ValueError("v66_calibration_context fold_ids length must match cal_scores")
+        override_ece = v66_ctx.get("smooth_ece_override")
+        if override_ece is not None:
+            v66_smooth_ece = _validate_finite_float(override_ece, "smooth_ece_override")
+        else:
+            v66_smooth_ece = float(
+                bk583_smooth_kernel_ece_and_distance_to_calibration(
+                    v66_cal_scores, v66_cal_labels
+                )["smooth_ece"]
+            )
+        distinct_folds = sorted(set(v66_fold_ids)) if v66_fold_ids is not None else []
+        use_cvap = len(distinct_folds) >= 2 and all(
+            sum(1 for f in (v66_fold_ids or []) if f == fk) >= 3 for fk in distinct_folds
+        )
+        v66_mode = "cross_venn_abers_geometric" if use_cvap else "inductive_venn_abers_exact"
+    else:
+        v66_smooth_ece = _load_v66_oos_fallback_smooth_ece()
+
+    v66_vetoed_epistemic_count = 0
+    v66_vetoed_smoothece_count = 0
+
     approved_game_lines = [
         gl
         for gl in (s5.get("game_line_evaluations") or [])
@@ -204,7 +447,8 @@ def compile_official_card_from_dossier(
         mkt = str(rc.get("market") or "").strip()
         sk = str(rc.get("stat_key") or "").strip()
         lean = str(rc.get("lean") or "").strip().upper()
-        line_f = float(rc.get("book_line") or rc.get("line") or 0.0)
+        raw_line = rc.get("book_line") if rc.get("book_line") is not None else (rc.get("line") if rc.get("line") is not None else 0.0)
+        line_f = float(raw_line)
         am_odds = rc.get("american_odds")
 
         if ath_norm in excluded_norm:
@@ -217,9 +461,9 @@ def compile_official_card_from_dossier(
             rejected_reasons["unpriced_market"] = rejected_reasons.get("unpriced_market", 0) + 1
             continue
 
-        wp = float(rc.get("win_prob") or 0.0)
-        devig_p = float(rc.get("devig_market_prob") or 0.5)
-        edge_devig = float(rc.get("edge_vs_devig") or (wp - devig_p))
+        wp = float(rc.get("win_prob") if rc.get("win_prob") is not None else 0.0)
+        devig_p = float(rc.get("devig_market_prob") if rc.get("devig_market_prob") is not None else 0.5)
+        edge_devig = float(rc.get("edge_vs_devig") if rc.get("edge_vs_devig") is not None else (wp - devig_p))
 
         core_pe = core_props_lookup.get((ath_norm, mkt.lower())) or {}
         if core_pe and core_pe.get("recommended_kelly_units") is not None and float(core_pe.get("recommended_kelly_units") or 0.0) > 0:
@@ -246,6 +490,60 @@ def compile_official_card_from_dossier(
                 continue
             raw_units = round(max(0.25, raw_units * QUESTIONABLE_KELLY_HAIRCUT_MULT), 2)
 
+        v66_va_meta: dict[str, Any] | None = None
+        if v66_smooth_ece > V66_SMOOTHECE_VETO_CEILING + 1e-12:
+            v66_vetoed_smoothece_count += 1
+            rejected_reasons["v66_smoothece_exceeds_veto_ceiling"] = (
+                rejected_reasons.get("v66_smoothece_exceeds_veto_ceiling", 0) + 1
+            )
+            continue
+
+        if v66_cal_scores is not None and v66_cal_labels is not None:
+            va_res = evaluate_v66_venn_abers_epistemic_gate(
+                win_prob=wp,
+                devig_market_prob=devig_p,
+                cal_scores=v66_cal_scores,
+                cal_labels=v66_cal_labels,
+                fold_ids=v66_fold_ids,
+            )
+            if not va_res["passed"]:
+                v66_vetoed_epistemic_count += 1
+                v_key = f"v66_{va_res['veto_reason'] or 'epistemic_veto'}"
+                rejected_reasons[v_key] = rejected_reasons.get(v_key, 0) + 1
+                continue
+            sizing = apply_v66_smoothece_unit_sizing(
+                base_units=raw_units,
+                epistemic_interval_width=va_res["epistemic_interval_width"],
+                smooth_ece=v66_smooth_ece,
+            )
+            if sizing["vetoed"]:
+                v66_vetoed_smoothece_count += 1
+                s_key = f"v66_{sizing['reason'] or 'smoothece_veto'}"
+                rejected_reasons[s_key] = rejected_reasons.get(s_key, 0) + 1
+                continue
+            raw_units = float(sizing["sized_units"])
+            v66_va_meta = {
+                "mode": va_res["mode"],
+                "p0_lower": va_res["p0_lower"],
+                "p1_upper": va_res["p1_upper"],
+                "p_calibrated": va_res["p_calibrated"],
+                "epistemic_interval_width": va_res["epistemic_interval_width"],
+                "smoothece_sizing_mult": sizing["sizing_multiplier"],
+                "smooth_ece": round(v66_smooth_ece, 8),
+            }
+        else:
+            sizing = apply_v66_smoothece_unit_sizing(
+                base_units=raw_units,
+                epistemic_interval_width=0.0,
+                smooth_ece=v66_smooth_ece,
+            )
+            if sizing["vetoed"]:
+                v66_vetoed_smoothece_count += 1
+                s_key = f"v66_{sizing['reason'] or 'smoothece_veto'}"
+                rejected_reasons[s_key] = rejected_reasons.get(s_key, 0) + 1
+                continue
+            raw_units = float(sizing["sized_units"])
+
         candidates.append({
             "_sort_idx": idx,
             "athlete": ath,
@@ -262,6 +560,7 @@ def compile_official_card_from_dossier(
             "confidence": _calibrated_confidence_str(wp),
             "recommended_units": round(min(0.65, max(0.25, raw_units)), 2),
             "questionable_haircut_applied": is_q,
+            "v66_venn_abers": v66_va_meta,
             "antigrift_passed": True,
             "sniper_stage5_eligible": True,
         })
@@ -311,6 +610,7 @@ def compile_official_card_from_dossier(
             "confidence": c["confidence"],
             "recommended_units": units,
             "questionable_haircut_applied": c["questionable_haircut_applied"],
+            **({"v66_venn_abers": c["v66_venn_abers"]} if c.get("v66_venn_abers") is not None else {}),
             "antigrift_passed": True,
             "sniper_stage5_eligible": True,
         })
@@ -378,6 +678,16 @@ def compile_official_card_from_dossier(
         "official_tracked_single_confidence_picks": singles,
         "official_tracked_giveaway_x_high_conf_parlays": qualified_parlays,
         "team_over_volume_exposure_units": team_over_volume_units,
+        "v66_calibration_gate_summary": {
+            "enforced": True,
+            "mode": v66_mode,
+            "smooth_ece_observed": round(v66_smooth_ece, 8),
+            "n_calibration": len(v66_cal_scores) if v66_cal_scores is not None else 0,
+            "vetoed_epistemic_count": v66_vetoed_epistemic_count,
+            "vetoed_smoothece_count": v66_vetoed_smoothece_count,
+            "max_epistemic_width_cap": V66_MAX_EPISTEMIC_INTERVAL_WIDTH,
+            "smoothece_veto_ceiling": V66_SMOOTHECE_VETO_CEILING,
+        },
         "rejected_stage5_summary": {
             "ranked_comparisons_total": len(ranked_comparisons),
             "qualified_singles_count": len(singles),
