@@ -1203,3 +1203,25 @@ king-tide cluster, and Iowa detonation day 5. True unique
 after this delta: 14,612. Motif spot-verified: 70 lines,
 16 keys in canonical order, 0 em/en dashes, headline
 items present. Running corpus total: 14,613 records.
+
+## Delta 2026-11-25 X PM (landed 2026-11-25 evening CT)
+
+- File: delta-2026-11-25-x-pm.jsonl (89 records, 88,114 B)
+- Lane: x-for-you. Source report:
+  x-for-you-sweep/reports/2026-11-25-PM.md.
+- All 89 ID-keyed; 0 duplicates skipped against all
+  existing feeds and deltas (14,578 keys checked).
+- Verdicts: TEST 16, LEARN-ONLY 12, CONTEXT-ONLY 1,
+  INVENTORIED 60.
+- Strongest: @Rusty_Bill read-only model-audit prompt
+  (TEST, highest priority); @sfdata9ers schedule-adjusted
+  QB EPA with leave-one-out defensive strength (TEST);
+  Money Zone passing with play-caller portability
+  (TEST); @4thandDataFF Week 12 matchup sheet (TEST);
+  QB safety-valve receiving share under pressure (TEST).
+- Skipped: 5 health-list items and the 97-row feed
+  inventory appendix, none carrying status IDs (the
+  run's named NO-ID loss). True unique after this
+  delta: 14,701. Motif spot-verified: 89 lines, 16 keys
+  in canonical order, 0 em/en dashes, headline items
+  present. Running corpus total: 14,702 records.
