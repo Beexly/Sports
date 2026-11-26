@@ -543,6 +543,21 @@ def verify_official_confidence_cards(cards: list[Path] | None = None) -> None:
                         f"GUARD_FAIL: Banned QB rushing micro-UNDER <= 6.5 ({ath} U{ln_val}) in {card_path.name}"
                     )
 
+                if data.get("v70_chi_det_postgame_gates_enforced") is True:
+                    if sk == "interceptions" or "interception" in mkt.lower():
+                        raise RuntimeError(
+                            f"GUARD_FAIL: Banned binary interception prop ({ath} {mkt}) in {card_path.name}"
+                        )
+                    am_odds_g = pick.get("american_odds")
+                    if isinstance(am_odds_g, (int, float)) and am_odds_g < -150:
+                        raise RuntimeError(
+                            f"GUARD_FAIL: Heavy juice below -150 ({ath} {am_odds_g}) in {card_path.name}"
+                        )
+                    if pos == "QB" and (sk == "carries" or "carries" in mkt.lower()) and lean == "UNDER" and ln_val <= 3.5:
+                        raise RuntimeError(
+                            f"GUARD_FAIL: Banned QB carries micro-UNDER <= 3.5 ({ath} U{ln_val}) in {card_path.name}"
+                        )
+
                 rc = comp_map.get((ath.lower(), mkt.lower()))
                 if not rc or rc.get("antigrift_passed") is not True or rc.get("sniper_stage5_eligible") is not True:
                     raise RuntimeError(

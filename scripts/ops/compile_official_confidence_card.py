@@ -38,6 +38,15 @@ COMPILER_ID = "scripts/ops/compile_official_confidence_card.py"
 CARD_SCHEMA_V2 = "gse_official_tracked_confidence_card_v2"
 TEAM_VOLUME_OVER_CLUSTER_CAP_UNITS = 1.50
 QB_RUSH_MICRO_UNDER_MAX_LINE = 6.5
+QB_CARRIES_MICRO_UNDER_MAX_LINE = 3.5
+MAX_SINGLE_PROP_HEAVY_JUICE_AMERICAN = -150
+TEAM_IMPLIED_PTS_UNDER_VETO_THRESHOLD = -3.0
+SIM_TOTAL_DIVERGENCE_ALT_UNDER_THRESHOLD = -4.5
+DOME_ALT_TOTAL_UNDER_MIN_BOOK_TOTAL = 50.5
+BACKUP_RB_MICRO_OVER_MAX_LINE = 24.5
+BELLCOW_RB1_MIN_CARRIES_MEAN = 14.0
+BELLCOW_RB1_MIN_SCRIMMAGE_MEAN = 85.0
+REVENGE_REGISTRY_PATH = REPO_ROOT / "data" / "engine" / "narrative_revenge_registry_2026.json"
 QUESTIONABLE_PROB_HAIRCUT_DELTA = 0.025
 QUESTIONABLE_KELLY_HAIRCUT_MULT = 0.70
 
@@ -95,18 +104,141 @@ def _is_offensive_volume_market(stat_key: str, market: str) -> bool:
     return any(term in mkt_low for term in OFFENSIVE_VOLUME_MARKET_TERMS)
 
 
+def _is_binary_int_prop(stat_key: str, market: str) -> bool:
+    sk = str(stat_key or "").strip().lower()
+    mkt_low = str(market or "").strip().lower()
+    return sk == "interceptions" or "interception" in mkt_low
+
+
 def _is_qb_rush_micro_under(pos: str, stat_key: str, market: str, lean: str, line: Any) -> bool:
     try:
         ln_val = float(line)
     except (TypeError, ValueError):
         return False
-    is_rush = str(stat_key or "").strip().lower() == "rush_yds" or ("rushing yards" in str(market or "").strip().lower())
-    return (
-        str(pos or "").strip().upper() == "QB"
-        and is_rush
-        and str(lean or "").strip().upper() == "UNDER"
-        and ln_val <= QB_RUSH_MICRO_UNDER_MAX_LINE
+    if str(pos or "").strip().upper() != "QB" or str(lean or "").strip().upper() != "UNDER":
+        return False
+    sk = str(stat_key or "").strip().lower()
+    mkt_low = str(market or "").strip().lower()
+    is_rush_yds = sk == "rush_yds" or ("rushing yards" in mkt_low)
+    is_carries = sk == "carries" or ("carries" in mkt_low) or ("rushing attempts" in mkt_low)
+    return (is_rush_yds and ln_val <= QB_RUSH_MICRO_UNDER_MAX_LINE) or (
+        is_carries and ln_val <= QB_CARRIES_MICRO_UNDER_MAX_LINE
     )
+
+
+def _norm_matchup_key(matchup: str) -> str:
+    return str(matchup or "").replace(" ", "").upper()
+
+
+def _compute_team_implied_point_diffs(
+    matchup: str,
+    game_line_comparison: dict[str, Any],
+) -> dict[str, float]:
+    """Compute per-team simulated vs market implied point gaps plus game total gap."""
+    if not isinstance(game_line_comparison, dict) or "@" not in str(matchup or ""):
+        return {}
+    sim_tot = game_line_comparison.get("gse_fair_total")
+    mkt_tot = game_line_comparison.get("book_total")
+    sim_hs = game_line_comparison.get("gse_fair_home_spread")
+    mkt_hs = game_line_comparison.get("book_home_spread")
+    if any(isinstance(v, bool) or v is None for v in (sim_tot, mkt_tot, sim_hs, mkt_hs)):
+        return {}
+    parts = [p.strip().upper() for p in str(matchup).split("@", 1)]
+    if len(parts) != 2 or not parts[0] or not parts[1]:
+        return {}
+    away_tm, home_tm = parts
+    sim_tot_f = float(sim_tot)
+    mkt_tot_f = float(mkt_tot)
+    sim_hs_f = float(sim_hs)
+    mkt_hs_f = float(mkt_hs)
+    home_sim_pts = (sim_tot_f - sim_hs_f) / 2.0
+    away_sim_pts = (sim_tot_f + sim_hs_f) / 2.0
+    home_mkt_pts = (mkt_tot_f - mkt_hs_f) / 2.0
+    away_mkt_pts = (mkt_tot_f + mkt_hs_f) / 2.0
+    return {
+        away_tm: round(away_sim_pts - away_mkt_pts, 4),
+        home_tm: round(home_sim_pts - home_mkt_pts, 4),
+        "_total_diff": round(sim_tot_f - mkt_tot_f, 4),
+        "_book_total": mkt_tot_f,
+    }
+
+
+def _has_same_team_bellcow_rb(
+    team: str,
+    athlete_norm: str,
+    athlete_projections: dict[str, Any],
+) -> bool:
+    """True when another RB on the same team projects bellcow carry or scrimmage volume."""
+    if not isinstance(athlete_projections, dict):
+        return False
+    tm_up = str(team or "").strip().upper()
+    for name, payload in athlete_projections.items():
+        if not isinstance(payload, dict):
+            continue
+        if str(name or "").strip().lower() == athlete_norm:
+            continue
+        if str(payload.get("team") or "").strip().upper() != tm_up:
+            continue
+        if str(payload.get("position") or "").strip().upper() != "RB":
+            continue
+        projs = payload.get("projections") or {}
+        if not isinstance(projs, dict):
+            continue
+        carries_mean = float(((projs.get("carries") or {}).get("mean")) or 0.0)
+        scrim_mean = float(((projs.get("rush_plus_rec_yds") or {}).get("mean")) or 0.0)
+        if carries_mean >= BELLCOW_RB1_MIN_CARRIES_MEAN or scrim_mean >= BELLCOW_RB1_MIN_SCRIMMAGE_MEAN:
+            return True
+    return False
+
+
+def _load_calibrated_q50_lookup(week: int, matchup: str) -> dict[tuple[str, str], float]:
+    """Load calibrated sniper q50 medians matching `(player_lower, market_key_lower)`."""
+    if not week:
+        return {}
+    target_matchup = _norm_matchup_key(matchup)
+    out: dict[tuple[str, str], float] = {}
+    engine_dir = REPO_ROOT / "data" / "engine"
+    if not engine_dir.is_dir():
+        return out
+    for card_p in sorted(engine_dir.glob(f"week{week}_*calibrated_sniper_card*.json")):
+        try:
+            doc = json.loads(card_p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for proj in doc.get("player_prop_projections") or []:
+            if not isinstance(proj, dict):
+                continue
+            if _norm_matchup_key(str(proj.get("matchup") or "")) != target_matchup:
+                continue
+            player = str(proj.get("player") or "").strip().lower()
+            mkt = str(proj.get("market") or "").strip().lower()
+            q50 = proj.get("q50")
+            if player and mkt and q50 is not None and not isinstance(q50, bool):
+                out[(player, mkt)] = float(q50)
+    return out
+
+
+def _load_revenge_under_veto_athletes(week: int, matchup: str) -> set[str]:
+    """Load documented revenge-game athletes whose offensive-volume Unders are vetoed."""
+    if not REVENGE_REGISTRY_PATH.is_file():
+        return set()
+    try:
+        doc = json.loads(REVENGE_REGISTRY_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return set()
+    target_matchup = _norm_matchup_key(matchup)
+    out: set[str] = set()
+    for entry in doc.get("entries") or []:
+        if not isinstance(entry, dict) or entry.get("veto_offensive_under") is not True:
+            continue
+        if int(entry.get("week") or 0) != int(week):
+            continue
+        if _norm_matchup_key(str(entry.get("matchup") or "")) != target_matchup:
+            continue
+        ath = str(entry.get("athlete") or "").strip().lower()
+        if ath:
+            out.add(ath)
+    return out
 
 
 def _calibrated_confidence_str(win_prob: float) -> str:
@@ -385,6 +517,13 @@ def compile_official_card_from_dossier(
 
     pack = s5.get("coach_first_books_last_and_anchor_parlays") or {}
     ranked_comparisons = list(pack.get("ranked_prop_comparisons") or [])
+    game_line_cmp = pack.get("game_line_comparison") or {}
+    team_pt_diffs = _compute_team_implied_point_diffs(matchup, game_line_cmp)
+    athlete_projs = s34.get("athlete_post_sim_projections") or {}
+    calibrated_q50_map = _load_calibrated_q50_lookup(week, matchup)
+    revenge_veto_athletes = _load_revenge_under_veto_athletes(week, matchup)
+    env_info = s1a.get("matchup_environment") or {}
+    is_indoor_env = bool(env_info.get("is_indoor") or env_info.get("is_dome"))
 
     v66_ctx = s5.get("v66_calibration_context")
     v66_cal_scores: list[float] | None = None
@@ -468,11 +607,64 @@ def compile_official_card_from_dossier(
         if ath_norm in excluded_norm:
             rejected_reasons["stage0_excluded_player"] = rejected_reasons.get("stage0_excluded_player", 0) + 1
             continue
-        if _is_qb_rush_micro_under(pos, sk, mkt, lean, line_f):
-            rejected_reasons["qb_rush_micro_under_ban"] = rejected_reasons.get("qb_rush_micro_under_ban", 0) + 1
+        if _is_binary_int_prop(sk, mkt):
+            rejected_reasons["binary_int_prop_ban"] = rejected_reasons.get("binary_int_prop_ban", 0) + 1
             continue
         if am_odds is None:
             rejected_reasons["unpriced_market"] = rejected_reasons.get("unpriced_market", 0) + 1
+            continue
+        if int(am_odds) < MAX_SINGLE_PROP_HEAVY_JUICE_AMERICAN:
+            rejected_reasons["heavy_juice_below_minus_150"] = (
+                rejected_reasons.get("heavy_juice_below_minus_150", 0) + 1
+            )
+            continue
+        if _is_qb_rush_micro_under(pos, sk, mkt, lean, line_f):
+            rejected_reasons["qb_rush_micro_under_ban"] = rejected_reasons.get("qb_rush_micro_under_ban", 0) + 1
+            continue
+
+        is_off_vol_cand = _is_offensive_volume_market(sk, mkt)
+        if (
+            lean == "UNDER"
+            and is_off_vol_cand
+            and tm in team_pt_diffs
+            and team_pt_diffs[tm] <= TEAM_IMPLIED_PTS_UNDER_VETO_THRESHOLD
+        ):
+            rejected_reasons["team_implied_pts_divergence_under_veto"] = (
+                rejected_reasons.get("team_implied_pts_divergence_under_veto", 0) + 1
+            )
+            continue
+
+        if (
+            pos == "RB"
+            and lean == "OVER"
+            and sk.lower() in {"rush_yds", "rush_plus_rec_yds", "carries"}
+            and line_f <= BACKUP_RB_MICRO_OVER_MAX_LINE
+            and _has_same_team_bellcow_rb(tm, ath_norm, athlete_projs)
+        ):
+            rejected_reasons["backup_rb_micro_over_cannibalization_veto"] = (
+                rejected_reasons.get("backup_rb_micro_over_cannibalization_veto", 0) + 1
+            )
+            continue
+
+        if (
+            lean == "UNDER"
+            and is_off_vol_cand
+            and (ath_norm, sk.lower()) in calibrated_q50_map
+            and calibrated_q50_map[(ath_norm, sk.lower())] > line_f
+        ):
+            rejected_reasons["calibrated_q50_contradiction_veto"] = (
+                rejected_reasons.get("calibrated_q50_contradiction_veto", 0) + 1
+            )
+            continue
+
+        if (
+            lean == "UNDER"
+            and is_off_vol_cand
+            and (ath_norm in revenge_veto_athletes or rc.get("revenge_spot") is True)
+        ):
+            rejected_reasons["revenge_narrative_under_veto"] = (
+                rejected_reasons.get("revenge_narrative_under_veto", 0) + 1
+            )
             continue
 
         wp = float(rc.get("win_prob") if rc.get("win_prob") is not None else 0.0)
@@ -672,8 +864,8 @@ def compile_official_card_from_dossier(
             "sniper_stage5_eligible": True,
         })
 
-    # Enforce deterministic ranking + max 1 single per athlete + <= 1.50u team offensive-volume OVER cap
-    candidates.sort(key=lambda c: (-c["win_prob"], -c["edge_vs_devig"], c["athlete"], c["market"]))
+    # Enforce deterministic ranking by edge first + max 1 single per athlete + <= 1.50u cluster cap
+    candidates.sort(key=lambda c: (-c["edge_vs_devig"], -c["win_prob"], c["athlete"], c["market"]))
     singles: list[dict[str, Any]] = []
     seen_athletes: set[str] = set()
     team_over_volume_units: dict[str, float] = {}
@@ -746,6 +938,20 @@ def compile_official_card_from_dossier(
                 rejected_reasons.get("banned_player_volume_over_anchor", 0) + 1
             )
             continue
+        total_diff_val = team_pt_diffs.get("_total_diff")
+        book_tot_val = team_pt_diffs.get("_book_total")
+        if anc_kind == "alt_total_under" and (
+            (total_diff_val is not None and total_diff_val <= SIM_TOTAL_DIVERGENCE_ALT_UNDER_THRESHOLD)
+            or (
+                is_indoor_env
+                and book_tot_val is not None
+                and book_tot_val >= DOME_ALT_TOTAL_UNDER_MIN_BOOK_TOTAL
+            )
+        ):
+            rejected_reasons["dome_or_divergent_alt_total_under_ban"] = (
+                rejected_reasons.get("dome_or_divergent_alt_total_under_ban", 0) + 1
+            )
+            continue
         if isinstance(edge_leg, dict):
             edge_key = (
                 str(edge_leg.get("athlete") or parlay.get("edge_athlete") or "").strip().lower(),
@@ -784,6 +990,7 @@ def compile_official_card_from_dossier(
         "execution_receipt": exec_receipt,
         "stage5_filter_enforced": True,
         "antigrift_required": True,
+        "v70_chi_det_postgame_gates_enforced": True,
         "team_volume_over_cluster_cap_units": TEAM_VOLUME_OVER_CLUSTER_CAP_UNITS,
         "game_line_verdict": game_line_verdict,
         "official_tracked_single_confidence_picks": singles,
