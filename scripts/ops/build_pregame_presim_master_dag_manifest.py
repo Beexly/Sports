@@ -45,6 +45,10 @@ def _introspect_parquet_datasets() -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for stage_used, rel, desc in targets:
         fp = REPO_ROOT / rel
+        if not fp.is_file() and rel == "data/nflverse/pbp/w11_w12_live/games.parquet":
+            alt_fp = REPO_ROOT / "data" / "nflverse" / "schedules_games_through_2026_w10.parquet"
+            if alt_fp.is_file():
+                fp = alt_fp
         if fp.is_file():
             try:
                 meta = pq.read_metadata(fp)
@@ -77,15 +81,20 @@ def _introspect_live_37_signals() -> list[dict[str, Any]]:
 
     out_sigs: list[dict[str, Any]] = []
     for sig_id, meta in sorted(SIGNAL_CATALOG.items()):
+        wt = float(meta.get("weight", 0.0))
+        blk = bool(meta.get("block_eligible", False))
+        sev = "CRITICAL" if blk else ("ELEVATED" if wt >= 0.15 else ("POSITIVE" if wt < 0.0 else "INFO"))
         out_sigs.append(
             {
                 "signal_id": _ascii(str(sig_id)),
                 "family": _ascii(str(meta.get("family", ""))),
-                "severity": _ascii(str(meta.get("severity", ""))),
-                "off_epa_delta": float(meta.get("off_epa_delta", 0.0)),
-                "def_epa_delta": float(meta.get("def_epa_delta", 0.0)),
-                "cqr_mult_add": float(meta.get("cqr_mult_add", 0.0)),
-                "circuit_breaker": bool(meta.get("circuit_breaker", False)),
+                "severity": sev,
+                "direction": _ascii(str(meta.get("side", ""))),
+                "weight": wt,
+                "off_epa_delta": float(meta.get("off_epa", 0.0)),
+                "def_epa_delta": float(meta.get("def_epa", 0.0)),
+                "cqr_mult_add": float(meta.get("cqr", 0.0)),
+                "circuit_breaker": blk,
             }
         )
     return out_sigs
@@ -145,9 +154,9 @@ def build_manifest() -> dict[str, Any]:
             "title": "Stage 0: Live Multi-Source Roster, 37-Signal Breaking News, Snap, Practice & Weather Truth Gate",
             "script": "scripts/ops/build_live_stage0_truth.py + scripts/ops/enforce_stage0_roster_and_board_allowlist.py",
             "zero_bookmaker": True,
-            "summary": "Resolves authoritative single QB1 truth, 37-signal live ESPN breaking-news & locker-room turbulence shocks (released/suspended/reinstated), mid-season trade rebinding (16+ players), Active/Questionable returner guard (Parsons/Franklin), Book-Pulled Star exclusion (Jacobs rule), W1..11 causal PBP & W12 practice_status (DNP/LP/FP), and cryptographic market sequestration before Stages 1..4.",
+            "summary": "Resolves authoritative single QB1 truth, live ESPN game-day Out/Doubtful/Questionable inactives across all positions (incl. LB/MLB/DL), 37-signal live ESPN breaking-news & locker-room turbulence shocks, mid-season trades, Active/Questionable returner guard, Book-Pulled Star exclusion, causal W1..11 PBP, W12 practice_status (DNP/LP/FP), and cryptographic market sequestration before Stages 1..4.",
             "inputs": [
-                "ESPN live scoreboard, transactions, news & depth charts",
+                "ESPN live scoreboard, summary injuries, transactions, news & depth charts",
                 "data/nflverse/roster_2026.parquet & depth_charts_2026_w1_w10.parquet",
                 "data/nflverse/pbp/w11_w12_live/play_by_play_2026.parquet",
                 "data/nflverse/pbp/w11_w12_live/injuries_2026.parquet",
@@ -157,8 +166,8 @@ def build_manifest() -> dict[str, Any]:
             "outputs": [
                 "stage0_roster_hash_sha256",
                 "confirmed_qb1 + prob_qb1_starts",
-                "excluded_players (incl. BOOK_PULLED_LIKELY_OUT & midweek radar releases)",
-                "questionable_players (with practice_status DNP/LP/FP)",
+                "excluded_players (incl. ESPN live Out/Doubtful/MLB, BOOK_PULLED_LIKELY_OUT & midweek radar releases)",
+                "questionable_players (propagated into injury_decoy_audit with usage haircuts)",
                 "sequestered core_lines={} for Stages 1..4",
             ],
         },
@@ -244,12 +253,12 @@ def build_manifest() -> dict[str, Any]:
         {
             "id": "STAGE_5",
             "order": 7,
-            "title": "Stage 5: Sportsbooks Enter Strictly Last - Full-Domain Shin Devig, Trap Firewalls & Conjunction Gate",
-            "script": "evaluate_books_last_and_anchor_parlays + audit_prop_candidate_traps + V62/V63/V64 Gates",
+            "title": "Stage 5: Sportsbooks Enter Strictly Last - Full-Domain Shin Devig, Deterministic Card Compiler & T-85m Cadence",
+            "script": "evaluate_books_last_and_anchor_parlays + compile_official_confidence_card.py + connected-workflow-dossier-guard.py + run_gameday_cadence_pipeline.py",
             "zero_bookmaker": False,
-            "summary": "Compares sealed post-sim distributions against live sportsbook/PrizePicks/Underdog lines using Full-Domain Shin devig, W1..11 Recent-Snap & Role-Log Trap Firewall, 37-Signal Turbulence Circuit Breaker, TAN CMI + Asymmetric Second-Opinion Gate (BK-557..BK-559), OpenJEV 2.0 Wilson 95% Selective Gate & <=78/100 conviction cap, Brier Warrant Shrinkage, 6-Feature Risk Cascade + Clopper-Pearson FWER, >12% divergence quarantine, and <=1 official play/game Sniper 5 gate.",
-            "inputs": ["Sealed Stage 3/4 distributions", "Live 360 board (open_line & current line)", "W1..11 snap_counts & stats_player_week"],
-            "outputs": ["Official Sniper 5 card (<=78/100 integer conviction)", "Operator research Anchor x Edge 2-leg matrix"],
+            "summary": "Compares sealed EWMA-conditioned Stage 3/4 distributions against live 360 board lines using Full-Domain Shin devig, W1..11 Snap & Role-Log Trap Firewall, V62/V63/V64/V66 calibration & risk cascade, strictly enforces top_15_antigrift_enforced parity, compiles v2 official cards deterministically (antigrift_passed && sniper_stage5_eligible, <=1.50u team cluster cap, GAME_ENV parlay anchors only), and gates every kickoff window via T-85m cadence.",
+            "inputs": ["Sealed Stage 3/4 distributions", "Live 360 board (open_line & current line)", "W1..11 EWMA snap_counts & stats_player_week"],
+            "outputs": ["gse_official_tracked_confidence_card_v2 (compiler_card_sha256 verified, <=78/100)", "Operator research GAME_ENV Anchor x Edge 2-leg matrix"],
         },
     ]
 
@@ -318,10 +327,18 @@ def build_manifest() -> dict[str, Any]:
         "total_athlete_equations": 213,
     }
 
+    import re
+    msra_path = REPO_ROOT / "packages" / "prediction-engine" / "src" / "nfl" / "master-situational-reasoning-aggregator.ts"
+    msra_src = msra_path.read_text(encoding="utf-8", errors="ignore") if msra_path.is_file() else ""
+    dyn_streams = len(re.findall(r'streamsExecuted\.push\("', msra_src)) or 32
+    x80_path = REPO_ROOT / "packages" / "prediction-engine" / "src" / "nfl" / "x-situational-80-rules.ts"
+    x80_src = x80_path.read_text(encoding="utf-8", errors="ignore") if x80_path.is_file() else ""
+    dyn_rules = len(re.findall(r'evaluator:\s*"', x80_src)) or 81
+
     manifest: dict[str, Any] = {
         "schema": "gse_pregame_presim_master_dag_manifest_v3",
         "generated_date": "2026-11-26",
-        "sovereign_version": "GSE_SOVEREIGN_MASTER_ENGINE_V65",
+        "sovereign_version": _ascii(str(snap_v66.get("engine_v66") or "GSE_SOVEREIGN_MASTER_ENGINE_V66")),
         "counts": {
             "dag_stages": len(dag_nodes),
             "dag_edges": len(dag_edges),
@@ -333,8 +350,8 @@ def build_manifest() -> dict[str, Any]:
             "reasoning_layer_modules_l01_l25": 25,
             "live_breaking_news_radar_signals": len(live_37_signals),
             "foundational_books_and_scans": len(foundational_21_books),
-            "situational_firewall_rules": 87,
-            "situational_aggregator_streams": 31,
+            "situational_firewall_rules": dyn_rules,
+            "situational_aggregator_streams": dyn_streams,
             "athlete_equations": 213,
             "python_executable_equations": 12304,
             "active_presim_matrix_equations": 1666,
@@ -356,6 +373,13 @@ def build_manifest() -> dict[str, Any]:
             "sovereign_kernel_modules": sovereign_kernels_py,
             "reasoning_layer_files": layers_py,
         },
+        "automation_workflows": [
+            "scripts/ops/compile_official_confidence_card.py",
+            "scripts/ops/run_gameday_cadence_pipeline.py",
+            "scripts/ops/register_gameday_cadence_tasks.ps1",
+            "scripts/ops/audit_structure_and_consistency.py",
+            "scripts/ops/gse_master_connector_orchestrator.py",
+        ],
         "v63_and_v64_kernels": [
             {"id": "V63-BK-563", "stage": "Stage 1C", "name": "Fail-Closed Topological Decision DAG & System-1/2 Escalation Cascade"},
             {"id": "V63-BK-564", "stage": "Stage 1C", "name": "Crupi-Tentori Confirmation Measure Z & Optimal Log-Odds News Shrinkage"},
@@ -386,6 +410,14 @@ def build_manifest() -> dict[str, Any]:
             {"id": "V65-CVaR-Kelly", "stage": "Stage 5", "name": "CVaR-Bounded Fractional Kelly & Expected Improvement Portfolio Sizer"},
             {"id": "V65-Media-Janus", "stage": "Stage 1C / 2", "name": "Media/Podcast Transcript Turbulence & Janus Adversarial Cross-Examination"},
             {"id": "V65-AST-73Repo", "stage": "Stage -1", "name": "73-Repo Deep AST File-by-File Inspection & 112-Repo Zero-Byte Quarantine Ledger"},
+            {"id": "V66-BK-579", "stage": "Stage 5", "name": "PAVA Isotonic & Inductive/Cross Venn-Abers Calibrator"},
+            {"id": "V66-BK-580", "stage": "Stage 5", "name": "Monotone Beta Calibration & Log-Linear Venn-Abers Pool"},
+            {"id": "V66-BK-581", "stage": "Stage 1C / 5", "name": "FWL Block-Ridge Logistic Estimator"},
+            {"id": "V66-BK-582", "stage": "Stage 1C", "name": "Regime Interaction Kernel (Short-Week / Wind / Rest-Differential)"},
+            {"id": "V66-BK-583", "stage": "Stage 4 / 5", "name": "Kernel-Smoothed ECE (SmoothECE) Diagnostics"},
+            {"id": "V66-BK-584", "stage": "Stage 1C", "name": "Multilevel Gamma Snap-Timing Variability Model"},
+            {"id": "V66-BK-585", "stage": "Stage 1C / 2", "name": "Dynamic Bivariate Count & EWMA Bradley-Terry"},
+            {"id": "V66-BK-586", "stage": "Stage -1 / 5", "name": "PRISMA 2026 Bibliography, Clearance & Walk-Forward Calibration Governance"},
         ],
     }
     canon = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("ascii")

@@ -353,8 +353,60 @@ def _load_deep_repo_inspection_summary() -> dict[str, Any]:
     if not DEEP_INSPECT_JSON.is_file():
         return {"available": False, "inspected_repos": [], "quarantined_repos": [], "errors": []}
     try:
+        from scripts.ops.gse_autonomous_frontier_harvester import is_quarantined_offensive_item
+
         d = json.loads(DEEP_INSPECT_JSON.read_text(encoding="utf-8"))
-        return {"available": True, **d}
+        quar_doc_p = (
+            REPO_ROOT
+            / "docs"
+            / "data-sources"
+            / "research"
+            / "2026-11-26"
+            / "sovereign_v63_51repo_and_batches1_9_provenance_quarantine_2026_11_26.json"
+        )
+        explicit_quar: dict[str, str] = {}
+        if quar_doc_p.is_file():
+            try:
+                q_doc = json.loads(quar_doc_p.read_text(encoding="utf-8"))
+                for q_row in (q_doc.get("hard_quarantined_repos") or []):
+                    if isinstance(q_row, dict) and q_row.get("repo"):
+                        explicit_quar[str(q_row["repo"]).strip().lower()] = str(
+                            q_row.get("reason") or "HARD_QUARANTINED_PROVENANCE_LEDGER"
+                        )
+            except Exception:
+                explicit_quar = {}
+
+        clean_inspected: list[dict[str, Any]] = []
+        quarantined_list: list[dict[str, Any]] = list(d.get("quarantined_repos") or [])
+        quar_seen = {
+            str(q.get("repo") or "").strip().lower()
+            for q in quarantined_list
+            if isinstance(q, dict)
+        }
+        for rep in (d.get("inspected_repos") or []):
+            if not isinstance(rep, dict):
+                continue
+            r_name = str(rep.get("repo") or "").strip()
+            r_low = r_name.lower()
+            blk, reason = is_quarantined_offensive_item(r_name, "")
+            if r_low in explicit_quar:
+                blk = True
+                reason = explicit_quar[r_low]
+            if blk:
+                if r_low not in quar_seen:
+                    quarantined_list.append({"repo": r_name, "reason": reason or "HARD_QUARANTINED"})
+                    quar_seen.add(r_low)
+                continue
+            clean_inspected.append(rep)
+
+        return {
+            "available": True,
+            **d,
+            "inspected_repos": clean_inspected,
+            "quarantined_repos": quarantined_list,
+            "total_legitimate_inspected": len(clean_inspected),
+            "total_quarantined_offensive": len(quarantined_list),
+        }
     except Exception:
         return {"available": False, "inspected_repos": [], "quarantined_repos": [], "errors": []}
 
@@ -432,6 +484,16 @@ def generate_master_presim_graph() -> dict[str, Any]:
             "total_repos_requested": frontier_audit.get("total_repos_requested", 0),
             "total_legitimate_inspected": frontier_audit.get("total_legitimate_inspected", 0),
             "total_quarantined_offensive": frontier_audit.get("total_quarantined_offensive", 0),
+            "inspected_repos": [
+                str(r.get("repo") or "")
+                for r in (frontier_audit.get("inspected_repos") or [])
+                if isinstance(r, dict) and r.get("repo")
+            ],
+            "quarantined_repos": [
+                str(q.get("repo") or "")
+                for q in (frontier_audit.get("quarantined_repos") or [])
+                if isinstance(q, dict) and q.get("repo")
+            ],
         },
         "master_dag_manifest_crosslink": master_dag_ref,
         "walkforward_oos_calibration_v65": {
@@ -460,7 +522,7 @@ def generate_master_presim_graph() -> dict[str, Any]:
         "# GSE MASTER PRE-GAME & PRE-SIMULATION COMPLETE GRAPH, EQUATION INVENTORY & GAP AUDIT (2026-11-25)",
         "",
         f"- **Generated (UTC):** `{payload['generated_at_utc']}`",
-        f"- **Sovereign Kernels Indexed:** `BK-01 .. BK-{eq_counts['max_bk_id']}` (`{eq_counts['distinct_bk_ids_count']}` distinct BK tags on disk; includes **V62 `BK-557..562`**, **V63 `BK-563..570`**, **V64 `BK-571..578`**)",
+        f"- **Sovereign Kernels Indexed:** `BK-01 .. BK-{eq_counts['max_bk_id']}` (`{eq_counts['distinct_bk_ids_count']}` distinct BK tags on disk; includes **V62 `BK-557..562`**, **V63 `BK-563..570`**, **V64 `BK-571..578`**, **V66 `BK-579..586`**)",
         f"- **Equation Matrices:** Python `{eq_counts['py_equation_catalog_count']}` (`equation_executable_catalog_12304.json`) + TS `{eq_counts['ts_thousand_equation_total']}` (`{eq_counts['ts_load_bearing_count']}` load-bearing across `{eq_counts['mcp_router_signal_families']}`-bit router)",
         f"- **Live Situational Radar & Rules:** `{len(signals)}` signals (`9` families, Py+TS 1:1 parity) + `{len(rules80)}` anti-misleading-stat rules (`x-situational-80-rules.ts`) + `{len(ts_streams)}` TS Aggregator Streams (`15A..15P`) + `{len(layers26)}` Reasoning Layers (`L01..L26`)",
         f"- **Data Lake (`data/*`):** `{len(datasets)}` top-level directories across `{sum(v['files'] for v in datasets.values())}` files (`{round(sum(v['total_mb'] for v in datasets.values()), 2)} MB`)",
@@ -483,10 +545,10 @@ def generate_master_presim_graph() -> dict[str, Any]:
         '  L01["Layers L01-L25 Pure Coach-First Stack (layer_registry.py)"] --> V63',
         '  JEV["JEV 150+ Snap Full-Game Spine (~typesafe/jev-latest)"] --> V63',
         '  BRG["Causal Bridge (15q, 15r, 15s, 15t, 15z, bk449 IRL, bk322 SCOP, bk52 EYI, bk275 Animus)"] --> V63',
-        '  S2C --> V63["Sovereign V63 & V64 Pre-Sim Bridge (BK-563..578): Kahn DAG, Crupi-Tentori, EVPI, Dixon-Coles, Davidson BT, UKF-IMM, Media/Janus"]',
-        '  V63 --> V61["Stage 2/3 Sovereign V61 Zero-Book Simulator (10,000 Worlds x Full Clock, RK4 Aerodynamics, RZ/SWDR/REDEPE)"]',
+        '  S2C --> V63["Sovereign V63/V64/V66 Pre-Sim Bridge (BK-563..586): Kahn DAG, Crupi-Tentori, EVPI, Dixon-Coles, Davidson BT, UKF-IMM, Venn-Abers/FWL"]',
+        '  V63 --> V61["Stage 2/3 Sovereign V61 Zero-Book Simulator (10,000 Worlds x Full Clock, RK4 Aerodynamics, EWMA=0.65, RZ/SWDR/REDEPE)"]',
         '  V61 --> S34["Stage 3/4 Conserved Allocation (Dirichlet-Multinomial + 2-Band Receiving + KKT)"]',
-        '  S34 --> S5["Stage 5 Books-Last Conjunction Gate, V62 TAN+PSI Drift, Prop Quarantine, V63 GMO Pool, V64 CVaR Kelly + Goto Devig, L26 Price Check"]',
+        '  S34 --> S5["Stage 5 Books-Last Conjunction Gate, V62 TAN+PSI, V66 Venn-Abers, Compile Official Card v2 & Dossier Guard"]',
         '  S5 --> WEB["Storefront stage5-gate (Accepts Canonical Underscore & Dot Sovereign Receipts)"]',
         "```",
         "",
@@ -513,16 +575,16 @@ def generate_master_presim_graph() -> dict[str, Any]:
         '    C5["qbSkillScript"]',
         '    C6["marketMicrostructure (Stage 5 Only)"]',
         "  end",
-        '  RADAR --> MSRA["TS Streams 15A..15P + X-80 Rules + L01..L25 Layers"] --> CHOL',
+        '  RADAR --> MSRA["TS Streams 15A..15Q + X-80 Rules + L01..L25 Layers"] --> CHOL',
         "```",
         "",
-        "### Diagram 1.3: Complete Equation & Sovereign Kernel Matrix (`BK-01 .. BK-578`)",
+        "### Diagram 1.3: Complete Equation & Sovereign Kernel Matrix (`BK-01 .. BK-586`)",
         "",
         "```mermaid",
         "flowchart TB",
         '  PY["Python Equation Catalog (12,304 Eq across 6 Domains)"] --> S1B["Stage 1B + MCP Cognitive Router (288 Signal Bits)"]',
         '  TS["TS Matrix (10,414 Eq / 8,242 Load-Bearing, Categories A..G)"] --> S1B',
-        '  BK["Sovereign Kernel Spine (BK-01..BK-578 across 44 Kernel Files)"] --> S2["V61 + V63 + V64 Simulation & Decision DAG"]',
+        '  BK["Sovereign Kernel Spine (BK-01..BK-586 across Kernel Files)"] --> S2["V61 + V63 + V64 + V66 Simulation & Decision DAG"]',
         '  EM["TS Expected Metrics (68 Modules) + NFL Modules (84 Modules)"] --> S2',
         '  S1B --> S2',
         "```",
@@ -559,7 +621,9 @@ def generate_master_presim_graph() -> dict[str, Any]:
         "| 9 | `Stage 2.2` | `sovereign_v63` (`BK-563..568`) + `sovereign_v64` (`BK-573..577`) + `_collect_coach_safe_legacy_causal_and_kernel_priors` | Execute Kahn Decision DAG halt check, Crupi-Tentori news shrinkage, EVPI planner, non-transitive preference, Dixon-Coles TD grid, Davidson BT, UKF-IMM regime filter, Media/Janus cross-exam, `15q/15r/15s/15t/15z`, `bk449` IRL, `bk322` SCOP -> verified zero-bookmaker `coach_safe_upstream_bridge`. |",
         "| 10 | `Stage 2/3` | `intelligence/kernels/sovereign_v61_true_coach_first_zero_book_sim_engine.py` | Run 10,000-world pure coach-first full-clock simulation (RK4 weather aerodynamics, DPI, dynamic kickoff wind, `rz_td`, `swdr`, `redepe`). Zero Gaussian shortcuts, zero market inputs. |",
         "| 11 | `Stage 3/4` | `run_stage3_and_4_conserved_post_sim_projections` + `apply_stage4_conformal_and_calibration` | Dirichlet-Multinomial conserved target/carry reallocation + 2-band receiving + Barber weighted conformal calibration & OOS calibration heads. |",
-        "| 12 | `Stage 5` | `run_stage5_360_conjunction_gate` + `L26_market_price_check_last` + `apps/web/lib/packages/stage5-gate.ts` | Books enter LAST: goto de-vig (`bk51`), V62 TAN + PSI drift firewall, `prop_family_calibration_heads` quarantine, V63 GMO pool (`bk569`), V64 Survival (`bk571`), Murphy (`bk572`), CVaR Kelly (`bk576`), cryptographic receipt verification. |",
+        "| 12 | `Stage 5` | `run_stage5_360_conjunction_gate` + `L26_market_price_check_last` + `apps/web/lib/packages/stage5-gate.ts` | Books enter LAST: goto de-vig (`bk51`), V62 TAN + PSI drift firewall, `prop_family_calibration_heads` quarantine, V63 GMO pool (`bk569`), V64 Survival (`bk571`), Murphy (`bk572`), CVaR Kelly (`bk576`), `top_15_antigrift_enforced`, cryptographic receipt verification. |",
+        "| 13 | `Stage 5.2` | `scripts/ops/compile_official_confidence_card.py` + `scripts/guardrails/connected-workflow-dossier-guard.py` | Compile deterministic v2 official cards (`antigrift_passed && sniper_stage5_eligible`, `<=1.50u` cluster cap, `GAME_ENV` parlay anchors only, `compiler_card_sha256`), verified fail-closed before commit/publish. |",
+        "| 14 | `Cadence` | `scripts/ops/run_gameday_cadence_pipeline.py` + `scripts/ops/audit_structure_and_consistency.py` | Execute T-85m fail-closed window chain (`Stage 0 -> Workflow -> Compile Card -> Guardrail`) + cross-system manifest/quarantine/engine consistency audit. |",
         "",
         "---",
         "",

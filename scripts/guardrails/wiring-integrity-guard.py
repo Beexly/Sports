@@ -257,6 +257,54 @@ def _check_v63_harvester_and_presim_dag_wiring(errors: list[str]) -> None:
         errors.append("master-situational-reasoning-aggregator.ts must wire evaluateSovereignV66VennAbersBetaFwlBundle")
 
 
+def _check_fail_closed_card_cadence_and_manifest_consistency(errors: list[str]) -> None:
+    import json as _json
+
+    s0_src = (REPO_ROOT / "scripts" / "ops" / "build_live_stage0_truth.py").read_text(encoding="utf-8")
+    for tok in ("fetch_espn_live_game_injuries", "questionable_players"):
+        if tok not in s0_src:
+            errors.append(f"build_live_stage0_truth.py missing live injury token: {tok}")
+
+    al_src = (REPO_ROOT / "scripts" / "ops" / "enforce_stage0_roster_and_board_allowlist.py").read_text(encoding="utf-8")
+    if "questionable_players" not in al_src:
+        errors.append("enforce_stage0_roster_and_board_allowlist.py missing questionable_players propagation")
+
+    wf_src = (REPO_ROOT / "scripts" / "ops" / "gse_connected_game_workflow.py").read_text(encoding="utf-8")
+    for tok in ("top_15_antigrift_enforced", "v65_oos_calibrated_home_win_prob"):
+        if tok not in wf_src:
+            errors.append(f"gse_connected_game_workflow.py missing fail-closed token: {tok}")
+
+    for req_script in (
+        "scripts/ops/compile_official_confidence_card.py",
+        "scripts/ops/run_gameday_cadence_pipeline.py",
+        "scripts/ops/audit_structure_and_consistency.py",
+    ):
+        if not (REPO_ROOT / req_script).is_file():
+            errors.append(f"missing required automation script: {req_script}")
+
+    cdg_src = (REPO_ROOT / "scripts" / "guardrails" / "connected-workflow-dossier-guard.py").read_text(encoding="utf-8")
+    for tok in ("gse_official_tracked_confidence_card_v2", "compiler_card_sha256"):
+        if tok not in cdg_src:
+            errors.append(f"connected-workflow-dossier-guard.py missing v2 enforcement token: {tok}")
+
+    dag_manifest = REPO_ROOT / "data" / "engine" / "pregame_presim_master_dag_manifest_2026_11_26.json"
+    if dag_manifest.is_file():
+        import hashlib as _hashlib
+
+        man = _json.loads(dag_manifest.read_text(encoding="ascii"))
+        man_sha = str(man.get("manifest_sha256") or "")
+        canon = _json.dumps({k: v for k, v in man.items() if k != "manifest_sha256"}, sort_keys=True, separators=(",", ":")).encode("ascii")
+        if _hashlib.sha256(canon).hexdigest() != man_sha:
+            errors.append("pregame_presim_master_dag_manifest_2026_11_26.json manifest_sha256 mismatch")
+        nonzero_sigs = sum(
+            1
+            for s in (man.get("live_37_breaking_news_signals") or [])
+            if abs(float(s.get("off_epa_delta", 0.0))) > 0.0 or abs(float(s.get("def_epa_delta", 0.0))) > 0.0
+        )
+        if nonzero_sigs < 30:
+            errors.append(f"pregame_presim_master_dag_manifest live_37_breaking_news_signals nonzero={nonzero_sigs} (< 30)")
+
+
 def verify_repo_wiring_integrity() -> None:
     errors: list[str] = []
     _check_python_wiring(errors)
@@ -268,6 +316,7 @@ def verify_repo_wiring_integrity() -> None:
 def _check_web_whop_and_presim_bundle(errors: list[str]) -> None:
     _check_web_whop_and_stage5_wiring(errors)
     _check_v63_harvester_and_presim_dag_wiring(errors)
+    _check_fail_closed_card_cadence_and_manifest_consistency(errors)
 
 
 def main() -> int:

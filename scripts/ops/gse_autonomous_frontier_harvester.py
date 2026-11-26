@@ -73,10 +73,12 @@ ALLOWLIST_BENIGN_REPO_IDS: frozenset[str] = frozenset(
         "conorwilliams/libfork",
         "labuladong/fucking-algorithm",
         "obra/youtube2webpage",
+        "doomemacs/core",
     }
 )
 
 OFFENSIVE_QUARANTINE_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"(?:hawkar-usls/janus-demiurge|janus[-_]?demiurge)", re.I),
     re.compile(r"(?:credsniper|evilginx|phish[-_]?kit|love[-_]?phish|zphiser|fakelogon|blackeye)", re.I),
     re.compile(r"(?:2fa|otp)[-_]?(?:bypass|crack|extract)|crackedauth|extract_otp|2f2chrome", re.I),
     re.compile(r"(?:crackmapexec|thc-hydra|openwall/john|johnny|hashcat|cracklab|cracktivat|icloudcracker|idict|free-appleid|inc-icloud|idm_cracker|hate_crack|hashtopolis|navicatcracker|auth-cracker|wifi-password-tester|pw-manager-2fa|passvault-audit|ciphey)", re.I),
@@ -104,11 +106,15 @@ OPENALEX_FRONTIER_QUERIES: tuple[str, ...] = (
     "National Football League betting spread calibration conformal",
     "Bradley-Terry non-transitive pairwise preference learning",
     "selective classification abstention conformal prediction calibration",
+    "Venn-Abers calibration smooth expected calibration error forecasting",
+    "EWMA player usage survival injury hazard NFL tracking",
 )
 
 ARXIV_FRONTIER_QUERIES: tuple[str, ...] = (
     '(all:"conformal prediction" OR all:"proper scoring rule") AND (all:calibration OR all:forecasting)',
     '(all:"National Football League" OR all:"American football") AND (all:bayesian OR all:kalman OR all:probability)',
+    '(all:"Venn-Abers" OR all:"beta calibration") AND (all:forecasting OR all:probability)',
+    '(all:"survival analysis" OR all:"exponentially weighted") AND (all:sports OR all:injury OR all:football)',
 )
 
 S2_FRONTIER_QUERIES: tuple[str, ...] = (

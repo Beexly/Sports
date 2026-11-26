@@ -1,0 +1,44 @@
+{
+  "schema": "gse_structure_consistency_audit_v1",
+  "generated_utc": "2026-11-26T06:29:41Z",
+  "all_passed": true,
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": {
+    "presim_manifest_integrity": {
+      "passed": true,
+      "sha_verified": true,
+      "sovereign_version": "GSE_SOVEREIGN_MASTER_ENGINE_V66",
+      "active_sovereign_kernels": 599,
+      "signals_count": 37,
+      "signals_nonzero_epa_count": 35
+    },
+    "master_graph_and_quarantine_parity": {
+      "passed": true,
+      "max_bk_id": 586,
+      "inspected_count": 72,
+      "quarantined_count": 113,
+      "leaked_offensive_repos": []
+    },
+    "unified_harvester_quarantine_parity": {
+      "passed": true,
+      "offensive_tested": 10,
+      "benign_tested": 6,
+      "mismatches": []
+    },
+    "engine_and_mcp_lockstep": {
+      "passed": true,
+      "active_kernels_through_v66": 599,
+      "mcp_tools_count": 101
+    },
+    "fail_closed_card_compiler_and_guard": {
+      "passed": true
+    },
+    "gameday_cadence_schedule_integrity": {
+      "passed": true,
+      "windows_count": 8,
+      "workflow_cmd_ok": true
+    }
+  },
+  "advisories": []
+}

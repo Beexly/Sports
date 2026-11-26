@@ -93,6 +93,26 @@ DEFAULT_QUERY_BANK: tuple[dict[str, str], ...] = (
         "zenodo": "survival concordance brier score",
         "crossref": "Bayesian hierarchical NFL player tracking",
     },
+    {
+        "lane": "venn_abers_and_smooth_ece_sports",
+        "github": "venn-abers smooth-ece calibration pushed:>2025-01-01",
+        "arxiv": 'all:"Venn-Abers" OR (all:"smoothECE" AND all:calibration)',
+        "hf": "venn abers probability calibration",
+        "kaggle": "nfl probability calibration brier",
+        "osf": "proper scoring calibration forecast",
+        "zenodo": "isotonic venn abers calibration",
+        "crossref": "Venn-Abers predictors probability calibration",
+    },
+    {
+        "lane": "ewma_player_usage_and_injury_survival",
+        "github": "nfl injury survival hazard ewma snap share pushed:>2025-01-01",
+        "arxiv": 'all:"American football" AND (all:injury OR all:tracking OR all:conformal)',
+        "hf": "nfl player tracking snap share",
+        "kaggle": "nfl player injuries snap counts",
+        "osf": "football player workload injury hazard",
+        "zenodo": "exponentially weighted sports ratings",
+        "crossref": "NFL snap count injury return play",
+    },
 )
 
 # Constructive name-collisions that contain words like "steal", "hydra", or "cipher"
@@ -140,6 +160,18 @@ CONSTRUCTIVE_NAME_COLLISION_ALLOWLIST: dict[str, dict[str, str]] = {
     "projectdiscovery/awesome-search-queries": {
         "classification": "SEARCH_DSL_SYNTAX_REFERENCE",
         "note": "Search query operator syntax reference; adapted strictly for public scientific/code discovery.",
+    },
+    "exorust/torchleet": {
+        "classification": "CONSTRUCTIVE_PYTORCH_PRACTICE_BENCH",
+        "note": "MIT PyTorch kernel/math practice repository.",
+    },
+    "labuladong/fucking-algorithm": {
+        "classification": "CONSTRUCTIVE_ALGORITHMS_REFERENCE",
+        "note": "Algorithmic study reference (CC-BY-NC-SA learn-only, 0 runtime code).",
+    },
+    "doomemacs/core": {
+        "classification": "CONSTRUCTIVE_EDITOR_CONFIG",
+        "note": "MIT Emacs configuration framework (benign 'doom' name token).",
     },
 }
 
@@ -280,14 +312,17 @@ def classify_repo_safety_and_license(
             "prompt_injection_stripped": inj,
         }
 
+    from scripts.ops.gse_autonomous_frontier_harvester import is_quarantined_offensive_item
+
     haystack = f"{norm_name} {desc_clean.lower()}"
-    if OFFENSIVE_OR_MALWARE_REGEX.search(haystack):
+    frontier_blocked, frontier_reason = is_quarantined_offensive_item(full_name, desc_clean)
+    if frontier_blocked or OFFENSIVE_OR_MALWARE_REGEX.search(haystack):
         is_copyleft = any(spdx_norm.upper().startswith(p) for p in COPYLEFT_SPDX_PREFIXES)
         return {
             "repo": full_name,
             "spdx_license": spdx_norm,
             "disposition": "HARD_QUARANTINED_OFFENSIVE_OR_OSINT_OR_MALWARE",
-            "note": "Matched offensive/stealer/phishing/cracker/OSINT/keyless-script signature; 0 bytes cloned or executed.",
+            "note": frontier_reason or "Matched offensive/stealer/phishing/cracker/OSINT/keyless-script signature; 0 bytes cloned or executed.",
             "offensive_or_malware_quarantined": True,
             "agpl_gpl_isolated": is_copyleft,
             "commercial_use_blocked": True,

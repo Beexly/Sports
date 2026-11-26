@@ -1,10 +1,10 @@
 # GSE MASTER PRE-GAME & PRE-SIMULATION COMPLETE GRAPH, EQUATION INVENTORY & GAP AUDIT (2026-11-25)
 
-- **Generated (UTC):** `2026-11-26T05:36:19.935173+00:00`
-- **Sovereign Kernels Indexed:** `BK-01 .. BK-586` (`262` distinct BK tags on disk; includes **V62 `BK-557..562`**, **V63 `BK-563..570`**, **V64 `BK-571..578`**)
+- **Generated (UTC):** `2026-11-26T06:27:15.541051+00:00`
+- **Sovereign Kernels Indexed:** `BK-01 .. BK-586` (`262` distinct BK tags on disk; includes **V62 `BK-557..562`**, **V63 `BK-563..570`**, **V64 `BK-571..578`**, **V66 `BK-579..586`**)
 - **Equation Matrices:** Python `12304` (`equation_executable_catalog_12304.json`) + TS `10414` (`8242` load-bearing across `288`-bit router)
 - **Live Situational Radar & Rules:** `37` signals (`9` families, Py+TS 1:1 parity) + `81` anti-misleading-stat rules (`x-situational-80-rules.ts`) + `32` TS Aggregator Streams (`15A..15P`) + `26` Reasoning Layers (`L01..L26`)
-- **Data Lake (`data/*`):** `54` top-level directories across `38435` files (`3080.77 MB`)
+- **Data Lake (`data/*`):** `54` top-level directories across `77539` files (`11899.89 MB`)
 
 ---
 
@@ -24,10 +24,10 @@ flowchart TD
   L01["Layers L01-L25 Pure Coach-First Stack (layer_registry.py)"] --> V63
   JEV["JEV 150+ Snap Full-Game Spine (~typesafe/jev-latest)"] --> V63
   BRG["Causal Bridge (15q, 15r, 15s, 15t, 15z, bk449 IRL, bk322 SCOP, bk52 EYI, bk275 Animus)"] --> V63
-  S2C --> V63["Sovereign V63 & V64 Pre-Sim Bridge (BK-563..578): Kahn DAG, Crupi-Tentori, EVPI, Dixon-Coles, Davidson BT, UKF-IMM, Media/Janus"]
-  V63 --> V61["Stage 2/3 Sovereign V61 Zero-Book Simulator (10,000 Worlds x Full Clock, RK4 Aerodynamics, RZ/SWDR/REDEPE)"]
+  S2C --> V63["Sovereign V63/V64/V66 Pre-Sim Bridge (BK-563..586): Kahn DAG, Crupi-Tentori, EVPI, Dixon-Coles, Davidson BT, UKF-IMM, Venn-Abers/FWL"]
+  V63 --> V61["Stage 2/3 Sovereign V61 Zero-Book Simulator (10,000 Worlds x Full Clock, RK4 Aerodynamics, EWMA=0.65, RZ/SWDR/REDEPE)"]
   V61 --> S34["Stage 3/4 Conserved Allocation (Dirichlet-Multinomial + 2-Band Receiving + KKT)"]
-  S34 --> S5["Stage 5 Books-Last Conjunction Gate, V62 TAN+PSI Drift, Prop Quarantine, V63 GMO Pool, V64 CVaR Kelly + Goto Devig, L26 Price Check"]
+  S34 --> S5["Stage 5 Books-Last Conjunction Gate, V62 TAN+PSI, V66 Venn-Abers, Compile Official Card v2 & Dossier Guard"]
   S5 --> WEB["Storefront stage5-gate (Accepts Canonical Underscore & Dot Sovereign Receipts)"]
 ```
 
@@ -54,16 +54,16 @@ flowchart LR
     C5["qbSkillScript"]
     C6["marketMicrostructure (Stage 5 Only)"]
   end
-  RADAR --> MSRA["TS Streams 15A..15P + X-80 Rules + L01..L25 Layers"] --> CHOL
+  RADAR --> MSRA["TS Streams 15A..15Q + X-80 Rules + L01..L25 Layers"] --> CHOL
 ```
 
-### Diagram 1.3: Complete Equation & Sovereign Kernel Matrix (`BK-01 .. BK-578`)
+### Diagram 1.3: Complete Equation & Sovereign Kernel Matrix (`BK-01 .. BK-586`)
 
 ```mermaid
 flowchart TB
   PY["Python Equation Catalog (12,304 Eq across 6 Domains)"] --> S1B["Stage 1B + MCP Cognitive Router (288 Signal Bits)"]
   TS["TS Matrix (10,414 Eq / 8,242 Load-Bearing, Categories A..G)"] --> S1B
-  BK["Sovereign Kernel Spine (BK-01..BK-578 across 44 Kernel Files)"] --> S2["V61 + V63 + V64 Simulation & Decision DAG"]
+  BK["Sovereign Kernel Spine (BK-01..BK-586 across Kernel Files)"] --> S2["V61 + V63 + V64 + V66 Simulation & Decision DAG"]
   EM["TS Expected Metrics (68 Modules) + NFL Modules (84 Modules)"] --> S2
   S1B --> S2
 ```
@@ -100,7 +100,9 @@ flowchart LR
 | 9 | `Stage 2.2` | `sovereign_v63` (`BK-563..568`) + `sovereign_v64` (`BK-573..577`) + `_collect_coach_safe_legacy_causal_and_kernel_priors` | Execute Kahn Decision DAG halt check, Crupi-Tentori news shrinkage, EVPI planner, non-transitive preference, Dixon-Coles TD grid, Davidson BT, UKF-IMM regime filter, Media/Janus cross-exam, `15q/15r/15s/15t/15z`, `bk449` IRL, `bk322` SCOP -> verified zero-bookmaker `coach_safe_upstream_bridge`. |
 | 10 | `Stage 2/3` | `intelligence/kernels/sovereign_v61_true_coach_first_zero_book_sim_engine.py` | Run 10,000-world pure coach-first full-clock simulation (RK4 weather aerodynamics, DPI, dynamic kickoff wind, `rz_td`, `swdr`, `redepe`). Zero Gaussian shortcuts, zero market inputs. |
 | 11 | `Stage 3/4` | `run_stage3_and_4_conserved_post_sim_projections` + `apply_stage4_conformal_and_calibration` | Dirichlet-Multinomial conserved target/carry reallocation + 2-band receiving + Barber weighted conformal calibration & OOS calibration heads. |
-| 12 | `Stage 5` | `run_stage5_360_conjunction_gate` + `L26_market_price_check_last` + `apps/web/lib/packages/stage5-gate.ts` | Books enter LAST: goto de-vig (`bk51`), V62 TAN + PSI drift firewall, `prop_family_calibration_heads` quarantine, V63 GMO pool (`bk569`), V64 Survival (`bk571`), Murphy (`bk572`), CVaR Kelly (`bk576`), cryptographic receipt verification. |
+| 12 | `Stage 5` | `run_stage5_360_conjunction_gate` + `L26_market_price_check_last` + `apps/web/lib/packages/stage5-gate.ts` | Books enter LAST: goto de-vig (`bk51`), V62 TAN + PSI drift firewall, `prop_family_calibration_heads` quarantine, V63 GMO pool (`bk569`), V64 Survival (`bk571`), Murphy (`bk572`), CVaR Kelly (`bk576`), `top_15_antigrift_enforced`, cryptographic receipt verification. |
+| 13 | `Stage 5.2` | `scripts/ops/compile_official_confidence_card.py` + `scripts/guardrails/connected-workflow-dossier-guard.py` | Compile deterministic v2 official cards (`antigrift_passed && sniper_stage5_eligible`, `<=1.50u` cluster cap, `GAME_ENV` parlay anchors only, `compiler_card_sha256`), verified fail-closed before commit/publish. |
+| 14 | `Cadence` | `scripts/ops/run_gameday_cadence_pipeline.py` + `scripts/ops/audit_structure_and_consistency.py` | Execute T-85m fail-closed window chain (`Stage 0 -> Workflow -> Compile Card -> Guardrail`) + cross-system manifest/quarantine/engine consistency audit. |
 
 ---
 
@@ -356,7 +358,7 @@ flowchart LR
 | Directory | Files | Total MB | Stage Role | Representative Files |
 |---|---:|---:|---|---|
 | `data/arxiv_2026_11_alphaxiv` | 4 | 0.13 | `RESEARCH_OR_AUXILIARY` | `alphaxiv_28paper_dfl_causal_sports_integrity_and_rg_vault_2026.json`, `alphaxiv_31paper_frontier_and_arithmetic_audit_vault_2026.json`, `alphaxiv_66paper_persistent_memory_durable_ci_governance_and_spec_ledger_vault_2026.json`, `alphaxiv_78paper_conformal_copula_dfs_parlay_nfl_and_referee_vault_2026.json` |
-| `data/audits` | 81 | 8.51 | `ACTIVE_PIPELINE` | `doctrine.cpython-312.pyc`, `adversarial_reaudit_2026_11_06.md`, `antigravity_portal_workspace_and_posthog_pr1243_receipt_2026_11_06.json`, `autonomous_frontier_harvester_latest.json` |
+| `data/audits` | 81 | 8.52 | `ACTIVE_PIPELINE` | `doctrine.cpython-313.pyc`, `adversarial_reaudit_2026_11_06.md`, `antigravity_portal_workspace_and_posthog_pr1243_receipt_2026_11_06.json`, `autonomous_frontier_harvester_latest.json` |
 | `data/backtest` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `.gitignore` |
 | `data/beex-picks` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `2026-09-18-texans-bengals-week2.md` |
 | `data/bundles` | 1 | 0.23 | `RESEARCH_OR_AUXILIARY` | `2026-10-25-week7-sunday-master.json` |
@@ -365,44 +367,44 @@ flowchart LR
 | `data/coach-brain` | 5 | 32.5 | `RESEARCH_OR_AUXILIARY` | `clarusc64_8_coherence_suites_zone1.jsonl`, `coach-brain-train.jsonl`, `coach-brain-val.jsonl`, `hf_adamroch_play_normalization_zone1.jsonl` |
 | `data/content-os` | 20 | 12.22 | `RESEARCH_OR_AUXILIARY` | `NOVA_SOUL.md`, `APPROVAL-DIGEST-2026-10-29.json`, `20261029-BOARD-01.json`, `20261029-DEBATE-01.json` |
 | `data/context_packets` | 35 | 89.24 | `ACTIVE_PIPELINE` | `2024_10_CIN_BAL.json`, `2026_09_ARI_SEA.json`, `2026_09_BUF_MIN.json`, `2026_09_CIN_ATL.json` |
-| `data/corpus` | 143 | 75.93 | `ACTIVE_PIPELINE` | `dfs_lineup_optimization_5000_page_corpus_2026_11_07.json`, `downloads_20_sovereign_artifacts_2026_11_07.jsonl`, `grading_feedback_records.jsonl`, `MANIFEST.md` |
+| `data/corpus` | 143 | 75.93 | `ACTIVE_PIPELINE` | `dfs_lineup_optimization_5000_page_corpus_2026_11_07.json`, `downloads_20_sovereign_artifacts_2026_11_07.jsonl`, `grading_feedback_records.jsonl`, `2026-10-29-AM-deep-dive.md` |
 | `data/corpus_parsed_full` | 3 | 1.28 | `RESEARCH_OR_AUXILIARY` | `extracted_theorems_lemmas_algorithms_2026_11_06.jsonl`, `page_by_page_zero_skip_audit_2026_11_06.json`, `parsed_877_papers_index.json` |
 | `data/decision-time-prices` | 7 | 0.01 | `RESEARCH_OR_AUXILIARY` | `2026-10-21.jsonl`, `2026-10-22.jsonl`, `2026-10-25.jsonl`, `2026-11-02.jsonl` |
-| `data/dfs` | 62 | 2.12 | `RESEARCH_OR_AUXILIARY` | `DKSalaries_week9_main_2026-11-08.csv`, `DKSalaries_week9_tnf_jax_bal_2026-11-05.csv`, `Dad_Top20_DK_Upload_FullSlate_Week9_2026_11_08.csv`, `Dad_Top20_DK_Upload_MainSlate_Week9_2026_11_08.csv` |
-| `data/engine` | 808 | 258.76 | `ACTIVE_PIPELINE` | `2026-11-02-MNF-CHI-SEA-SETTLEMENT-AND-LEDGER.md`, `2026-11-09-WEEK9-SUNDAY-SETTLEMENT-AND-LEDGER.md`, `AUTONOMOUS-AUTHOR-GRAPH-HARVEST-2026-11-03.json`, `INGESTION-MANIFEST-2026-11-02.json` |
+| `data/dfs` | 62 | 2.14 | `RESEARCH_OR_AUXILIARY` | `Dad_Top20_DK_Upload_FullSlate_Week9_2026_11_08.csv`, `Dad_Top20_DK_Upload_MainSlate_Week9_2026_11_08.csv`, `deep_research_12_domain_dfs_corpus_2026_11_07.json`, `deep_research_12_domain_empirical_dfs_dataset_2026_11_07.json` |
+| `data/engine` | 736 | 312.26 | `ACTIVE_PIPELINE` | `2026-11-02-MNF-CHI-SEA-SETTLEMENT-AND-LEDGER.md`, `2026-11-09-WEEK9-SUNDAY-SETTLEMENT-AND-LEDGER.md`, `_espn_week9_scoreboard.json`, `2026_10_HOU_CLE.sim.json` |
 | `data/equations` | 2 | 63.18 | `ACTIVE_PIPELINE` | `equation_executable_catalog_12304.json`, `equation_execution_registry.jsonl` |
 | `data/ev` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `live_ev_board.json` |
-| `data/eval` | 52 | 1.62 | `RESEARCH_OR_AUXILIARY` | `cycle17_vs_cycle16_oos_nov22_comparison_2026_11_23.json`, `dark_intelligence_bakeoff_leaderboard_2026_11_18.json`, `intelligence_overhaul_ablation_2026_11_23.json`, `intelligence_v2_ablation_2026_11_23.json` |
+| `data/eval` | 52 | 1.63 | `RESEARCH_OR_AUXILIARY` | `cycle17_vs_cycle16_oos_nov22_comparison_2026_11_23.json`, `dark_intelligence_bakeoff_leaderboard_2026_11_18.json`, `intelligence_overhaul_ablation_2026_11_23.json`, `intelligence_v2_ablation_2026_11_23.json` |
 | `data/external_benchmarks_2026_11_06` | 12 | 7.59 | `RESEARCH_OR_AUXILIARY` | `arc_challenge_test_50.json`, `forecastbench_2024_07_21_llm_questions.json`, `forecastbench_2024_07_21_resolutions.json`, `forecastbench_leaderboard_baseline.csv` |
 | `data/external_verified_2026_11_06` | 11 | 6.11 | `RESEARCH_OR_AUXILIARY` | `firstandthirty_fanduel_pass_yds_history.csv`, `firstandthirty_fanduel_receptions_history.csv`, `firstandthirty_game_context.csv`, `firstandthirty_merged_props_with_context.csv` |
 | `data/fantasy` | 2 | 0.05 | `RESEARCH_OR_AUXILIARY` | `sleeper_live_trending_waivers_2026_11_07.json`, `week9_unified_fantasy_and_dfs_rankings_2026_11_07.json` |
 | `data/film_room_2026` | 36337 | 1652.25 | `RESEARCH_OR_AUXILIARY` | `blocking_frame_0001.jpg`, `blocking_frame_0002.jpg`, `blocking_frame_0003.jpg`, `blocking_frame_0004.jpg` |
 | `data/frontier_ingestion` | 23 | 0.04 | `RESEARCH_OR_AUXILIARY` | `0805_3583_pure_logic.tex`, `0805_3583_summary.md`, `1601_03641_pure_logic.tex`, `1601_03641_summary.md` |
 | `data/grok-export` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `.gitignore` |
-| `data/gse-dataset` | 61 | 511.72 | `RESEARCH_OR_AUXILIARY` | `bridge-premises.jsonl`, `contracts.jsonl`, `DKSalaries-Week3-SunMon.csv`, `airwave-edges.jsonl` |
+| `data/gse-dataset` | 61 | 511.72 | `RESEARCH_OR_AUXILIARY` | `bridge-premises.jsonl`, `contracts.jsonl`, `airwave-edges.jsonl`, `airwave-week3.jsonl` |
 | `data/identity` | 2 | 3.53 | `RESEARCH_OR_AUXILIARY` | `canonical_entities.jsonl`, `player_tenure_map.jsonl` |
-| `data/live` | 3 | 0.25 | `ACTIVE_PIPELINE` | `auto_daily_funnel_drafts.json`, `current_breaking_news_turbulence.json`, `current_nfl_context_snapshot.json` |
+| `data/live` | 3 | 0.26 | `ACTIVE_PIPELINE` | `auto_daily_funnel_drafts.json`, `current_breaking_news_turbulence.json`, `current_nfl_context_snapshot.json` |
 | `data/llm` | 2 | 8.94 | `RESEARCH_OR_AUXILIARY` | `gse-coach-brain-v1-sft.jsonl`, `gse_gsi_rlvr_220_curriculum_2026.jsonl` |
 | `data/metrics` | 4 | 1.33 | `RESEARCH_OR_AUXILIARY` | `cfbd_opponent_adjusted_line_yards_2026_11_10.json`, `intel_loop_q52_q54_and_nov7_9_research_signals_2026_11_09.json`, `week9_book_equations_compiled_stats_2026.json`, `week9_competitor_floor_and_front_office_micro_metrics_2026.json` |
 | `data/mimic_iv_demo` | 5 | 5.39 | `RESEARCH_OR_AUXILIARY` | `hosp_admissions.csv.gz`, `hosp_diagnoses_icd.csv.gz`, `icu_chartevents.csv.gz`, `icu_d_items.csv.gz` |
 | `data/mind` | 18 | 14.29 | `RESEARCH_OR_AUXILIARY` | `book_domain_crosswalk_2026.json`, `complete_458_book_registry.json`, `equation_inventory_v2.json`, `equations.jsonl` |
 | `data/mind_staging` | 52 | 11.62 | `RESEARCH_OR_AUXILIARY` | `2026_11_24_phase103_108_v48_closedloop_fwl.jsonl`, `2026_11_24_phase109_111_v49_motif14438_memo_gbla.jsonl`, `2026_11_24_phase113_115_v51_85papers_section9_11_18pillar.jsonl`, `2026_11_24_phase116_118_v52_sweep60day_553repos_19pillar.jsonl` |
 | `data/multisport` | 2 | 0.82 | `RESEARCH_OR_AUXILIARY` | `nhl_moneypuck_2024_2026_games.json`, `universal_sports_baseline_stats_vault_2026.json` |
-| `data/nflverse` | 207 | 253.74 | `ACTIVE_PIPELINE` | `.gitignore`, `advstats_season_def.parquet`, `advstats_season_pass.parquet`, `advstats_season_rec.parquet` |
+| `data/nflverse` | 39382 | 9019.3 | `ACTIVE_PIPELINE` | `.gitignore`, `advstats_season_def.parquet`, `advstats_season_pass.parquet`, `advstats_season_rec.parquet` |
 | `data/nova` | 4 | 0.06 | `RESEARCH_OR_AUXILIARY` | `ai-capability-inventory-2026-07-21.json`, `ai-capability-inventory-additions-2026-07-21.json`, `capability-governance-2026-07-22.json`, `official-source-registry.json` |
-| `data/ops` | 5 | 0.11 | `RESEARCH_OR_AUXILIARY` | `daily_multisport_audio_and_telegram_receipt_2026.json`, `decision_ontology_ledger.jsonl`, `enterprise_credit_and_autonomy_status_2026.json`, `funding_inventory_2026_11_06.json` |
+| `data/ops` | 6 | 0.12 | `RESEARCH_OR_AUXILIARY` | `daily_multisport_audio_and_telegram_receipt_2026.json`, `decision_ontology_ledger.jsonl`, `enterprise_credit_and_autonomy_status_2026.json`, `funding_inventory_2026_11_06.json` |
 | `data/outbox` | 1 | 0.02 | `RESEARCH_OR_AUXILIARY` | `morning_report_0730_cst_2026_11_08.eml` |
 | `data/packages` | 2 | 0.12 | `RESEARCH_OR_AUXILIARY` | `2026-10-28-commercial-packages.json`, `live-slate-writeups.json` |
 | `data/pfr` | 1 | 1.3 | `RESEARCH_OR_AUXILIARY` | `gse_2026_nfl_postgame_master_leak_cleaned_2026_11_24.json` |
 | `data/projections` | 4 | 0.5 | `RESEARCH_OR_AUXILIARY` | `mnf_buf_min_conserved_stat_projections_2026_11_09.json`, `week10_unified_conserved_stat_projections_2026_11_10.json`, `week9_book_vs_gse_discrepancies_2026.json`, `week9_canonical_looped_funnel_projections_2026.json` |
 | `data/props` | 1 | 0.92 | `RESEARCH_OR_AUXILIARY` | `week9_spatial_micro_metrics_prop_evaluations_2026.json` |
-| `data/public_benchmarks` | 2 | 0.05 | `RESEARCH_OR_AUXILIARY` | `README.md`, `calibbench_adversarial_sample.json` |
+| `data/public_benchmarks` | 2 | 0.05 | `RESEARCH_OR_AUXILIARY` | `calibbench_adversarial_sample.json`, `README.md` |
 | `data/published` | 1 | 0.0 | `ACTIVE_PIPELINE` | `active_sniper_card.json` |
 | `data/reasoning` | 48 | 7.04 | `ACTIVE_PIPELINE` | `calibration-holdout-2025.json`, `dark-candidates.jsonl`, `feature-catalog.jsonl`, `grain-inventory.jsonl` |
 | `data/research` | 25 | 29.7 | `RESEARCH_OR_AUXILIARY` | `arxiv_causal_2026_11_04.jsonl`, `arxiv_gap_2026_11_04.jsonl`, `arxiv_gap_retry_2026_11_04.jsonl`, `arxiv_nfl_2026_11_04.jsonl` |
 | `data/science` | 4 | 0.05 | `RESEARCH_OR_AUXILIARY` | `alphafold_interpro_gsi_structural_disorder_atlas_2026.json`, `gtex_v10_human_tissue_transcriptomics_2026.json`, `hpa_human_protein_subcellular_atlas_2026.json`, `reactome_uniprot_gsi_pathway_and_mass_atlas_2026.json` |
 | `data/simulations` | 50 | 2.64 | `RESEARCH_OR_AUXILIARY` | `2026_09_ARI_SEA.sim.json`, `2026_09_BUF_MIN.sim.json`, `2026_09_CIN_ATL.sim.json`, `2026_09_CLE_NO.sim.json` |
-| `data/snapshots` | 208 | 8.43 | `RESEARCH_OR_AUXILIARY` | `GSE_HANDOFF_PACK_2026-10-10.md`, `dk_submap.json`, `espn_prop_bets_bills_rams_2026-10-12.json`, `30-NIGHTS-DELIVERED-2026-10-14.md` |
+| `data/snapshots` | 208 | 8.43 | `RESEARCH_OR_AUXILIARY` | `dk_submap.json`, `espn_prop_bets_bills_rams_2026-10-12.json`, `30-NIGHTS-DELIVERED-2026-10-14.md`, `AGENT-WORK-AUDIT-2026-10-14.md` |
 | `data/source-atlas` | 31 | 1.9 | `RESEARCH_OR_AUXILIARY` | `discovered_academic_sources.csv`, `discovered_blogs_newsletters.csv`, `discovered_experts.csv`, `discovered_github_repos.csv` |
 | `data/sports_research_papers` | 1 | 0.26 | `RESEARCH_OR_AUXILIARY` | `manifest_877_pdfs.json` |
 | `data/statking` | 55 | 2.55 | `RESEARCH_OR_AUXILIARY` | `active_metric_manifest.json`, `backtest_summary.json`, `competitive_landscape.yaml`, `coverage_report.json` |
@@ -443,13 +445,12 @@ flowchart LR
 
 ## 9. Frontier Repository Audit & Quarantine Ledger (All Inspected + Quarantined Repos)
 
-- **Source Audit:** `data/audits/frontier_repos_deep_inspection_2026_11_25.json` (`185` requested | `73` legitimate code-inspected | `112` offensive hard-quarantined at `0` bytes).
+- **Source Audit:** `data/audits/frontier_repos_deep_inspection_2026_11_25.json` (`185` requested | `72` legitimate code-inspected | `113` offensive hard-quarantined at `0` bytes).
 
 | Repository | Lang | Stars | SPDX & Disposition | Code Files (Inspected/Tree) | Novelty | Top Extracted Math/Code Symbols |
 |---|---|---:|---|---:|---:|---|
 | `Heman10x-NGU/openJev-verdict-2.0` | `Python` | 304 | `NOASSERTION` (`CLEAN_ROOM_MATH_ONLY`) | 18/67 | 0.684 | `DAGCycleError`, `DAGMissingDependencyError`, `DAGNode`, `resolve_query`, `DecisionDAG`, `add_node` |
 | `jdev-02/gooseline-model-hq` | `Python` | 0 | `NONE` (`CLEAN_ROOM_MATH_ONLY`) | 17/74 | 0.706 | `build_park_factors`, `park_lookup`, `regression_report`, `assert_no_leakage`, `classification_report_test_only`, `brier_score` |
-| `Hawkar-usls/Janus-Demiurge` | `Python` | 1 | `MIT` (`PERMISSIVE_ADAPTABLE`) | 17/728 | 0.703 | `Cult`, `act`, `CultEngine`, `spawn_cult`, `update`, `RegretEngine` |
 | `FinixLLC/stock-analysis-viewer` | `PureBasic` | 0 | `NONE` (`CLEAN_ROOM_MATH_ONLY`) | 1/1 | 0.569 | `http_get`, `cik_for_ticker`, `get_form4_accessions`, `parse_form4_xml`, `fetch_form4_xml`, `compute_signal` |
 | `AmirhosseinHonardoust/Cognitivelens-AI-Human-Comparison` | `Python` | 21 | `MIT` (`PERMISSIVE_ADAPTABLE`) | 1/1 | 0.599 | `load_csv`, `make_model` |
 | `CamDavidsonPilon/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers` | `Jupyter Notebook` | 28213 | `MIT` (`PERMISSIVE_ADAPTABLE`) | 13/51 | 0.708 | `tied_rank`, `auc`, `calc_delta_r`, `calc_theta`, `convert_to_360`, `get_ref` |
@@ -521,9 +522,9 @@ flowchart LR
 | `projectdiscovery/awesome-search-queries` | `Go` | 419 | `MIT` (`PERMISSIVE_ADAPTABLE`) | 5/5 | 0.738 | `read_yaml_files`, `normalize_query`, `map_query`, `map_publicwww_query`, `load_ignore_list`, `should_ignore_query` |
 | `szl-holdings/szl-calibration` | `Python` | 0 | `Apache-2.0` (`PERMISSIVE_ADAPTABLE`) | 17/32 | 0.839 | `JevError`, `parse_json`, `canonical_bytes`, `validate_request`, `validate_response`, `request_summary` |
 
-### Hard-Quarantined Offensive/Exploit Repos (`112` repos, `0` bytes fetched):
+### Hard-Quarantined Offensive/Exploit Repos (`113` repos, `0` bytes fetched):
 
-`morluto/rea`, `Pr0x13/iDict`, `dongyubin/Free-AppleId-Serve`, `IdevicePlaysGames-mir7/Cracktivat0r`, `luijait/INC-Icloud-Notes-Cracker`, `b3tt3rlynx/iCloudCracker`, `infinition/Bjorn`, `secretsquirrel/SigThief`, `Fadi002/unshackle`, `bitsadmin/fakelogonscreen`, `mategol/PySilon`, `deepzec/Bad-Pdf`, `LimerBoy/Adamantium-Thief`, `jcraig949jfi/Prometheus`, `ursulagarcia861/steal-an-egg-script`, `Kazukir16586/pet-simulator-99-script-keyless-auto-huges`, `luishuallpa1202-lab/LummaC2-Reverse-Engineering-Lab`, `Jeba-Coder-123/steal-an-egg-vault`, `Robertow001/steal-an-egg-script-keyless-2026`, `suraj1803/HyperDm`, `badchars/darknet-mcp-server`, `RamiBotAI/ramibot`, `philogicae/torrent-search-mcp`, `taielab/awesome-hacking-lists`, `borski/travel-hacking-toolkit`, `mrhlaingbwardev/agentic-hacking-skills`, `mushfiqur47/WormGPTmobile`, `opsdisk/pagodo`, `elementalsouls/Claude-OSINT`, `cipher387/Dorks-collections-list`, `devapromix/troll-hunter`, `fmfalgun/dork-runner`, `ajendras/dorking-scout`, `aathreynair22-bit/wifi-password-tester`, `Udinocraft/CrackLab`, `bee-san/Ciphey`, `byt3bl33d3r/CrackMapExec`, `k8gege/K8tools`, `GhostTroops/scan4all`, `YuHuanTin/IDM_Cracker`, `trustedsec/hate_crack`, `hashtopolis/server`, `shuhongfan/NavicatCracker`, `hashcat/hashcat-utils`, `zixun/GodEye`, `Y0oshi/Project-Eyes-On`, `trmxvibs/Tool-X`, `sherlock-project/sherlock`, `projectdiscovery/nuclei`, `HackTricks-wiki/hacktricks`, `jivoi/awesome-osint`, `Datalux/Osintgram`, `lockfale/OSINT-Framework`, `sinwindie/OSINT`, `laramies/theHarvester`, `s0md3v/Photon`, `DedSecInside/TorBot`, `shakilofficial0/Heroku-CyberTOR`, `OWASP/www-project-torbot`, `6abd/horus`, `aarsaputra/MasqOverflow-Suite`, `BaaRai/ARTEX`, `jiwoochris/artex-global`, `cskwork/scopeweaver`, `failsafe-security/artex`, `divinelabio/Argus`, `MatrixTM/MHDDoS`, `scito/extract_otp_secrets`, `ustayready/CredSniper`, `iNarrow12/Angler`, `cybertexpert03-rgb/aether`, `LoveHacker14377/LOVE-PHISH`, `Joshua-Wise/2F2Chrome`, `jojin1709/Phish-Kit`, `bisesdulal16/HackDome-Live-CTF`, `Realwaan/OTOG`, `martin0wong/pw-manager-2FA`, `WallisonWS/passvault-audit`, `CohenPlayz/Auth-Cracker`, `byt3n33dl3/.crackedauth`, `MagicMikeHoncho/OTP-CRACKED-2FA-BYPASS`, `KatrielMoses/MailAccess`, `BitterSecurity/Decepticon`, `dedsec1121fk/DedSec`, `hydralauncher/hydra`, `hydra-db/hydradb`, `vanhauser-thc/thc-hydra`, `openwall/john`, `sc0tfree/mentalist`, `openwall/johnny`, `digininja/RSMangler`, `khast3x/h8mail`, `Don-No7/Hack-SQL`, `owasp-amass/amass`, `OffcierCia/non-typical-OSINT-guide`, `smicallef/spiderfoot`, `projectdiscovery/naabu`, `projectdiscovery/uncover`, `projectdiscovery/proxify`, `projectdiscovery/dnsx`, `projectdiscovery/vulnx`, `projectdiscovery/shuffledns`, `projectdiscovery/nuclei-burp-plugin`, `projectdiscovery/asnmap`, `projectdiscovery/cloudlist`, `projectdiscovery/chaos-client`, `projectdiscovery/nuclei-ai-extension`, `kgretzky/evilginx2`, `Hackplayers/evil-winrm`, `evil-huawei/evil-huawei`, `7h30th3r0n3/Evil-M5Project`, `Krish848/Zphiser`
+`morluto/rea`, `Pr0x13/iDict`, `dongyubin/Free-AppleId-Serve`, `IdevicePlaysGames-mir7/Cracktivat0r`, `luijait/INC-Icloud-Notes-Cracker`, `b3tt3rlynx/iCloudCracker`, `infinition/Bjorn`, `secretsquirrel/SigThief`, `Fadi002/unshackle`, `bitsadmin/fakelogonscreen`, `mategol/PySilon`, `deepzec/Bad-Pdf`, `LimerBoy/Adamantium-Thief`, `jcraig949jfi/Prometheus`, `ursulagarcia861/steal-an-egg-script`, `Kazukir16586/pet-simulator-99-script-keyless-auto-huges`, `luishuallpa1202-lab/LummaC2-Reverse-Engineering-Lab`, `Jeba-Coder-123/steal-an-egg-vault`, `Robertow001/steal-an-egg-script-keyless-2026`, `suraj1803/HyperDm`, `badchars/darknet-mcp-server`, `RamiBotAI/ramibot`, `philogicae/torrent-search-mcp`, `taielab/awesome-hacking-lists`, `borski/travel-hacking-toolkit`, `mrhlaingbwardev/agentic-hacking-skills`, `mushfiqur47/WormGPTmobile`, `opsdisk/pagodo`, `elementalsouls/Claude-OSINT`, `cipher387/Dorks-collections-list`, `devapromix/troll-hunter`, `fmfalgun/dork-runner`, `ajendras/dorking-scout`, `aathreynair22-bit/wifi-password-tester`, `Udinocraft/CrackLab`, `bee-san/Ciphey`, `byt3bl33d3r/CrackMapExec`, `k8gege/K8tools`, `GhostTroops/scan4all`, `YuHuanTin/IDM_Cracker`, `trustedsec/hate_crack`, `hashtopolis/server`, `shuhongfan/NavicatCracker`, `hashcat/hashcat-utils`, `zixun/GodEye`, `Y0oshi/Project-Eyes-On`, `trmxvibs/Tool-X`, `sherlock-project/sherlock`, `projectdiscovery/nuclei`, `HackTricks-wiki/hacktricks`, `jivoi/awesome-osint`, `Datalux/Osintgram`, `lockfale/OSINT-Framework`, `sinwindie/OSINT`, `laramies/theHarvester`, `s0md3v/Photon`, `DedSecInside/TorBot`, `shakilofficial0/Heroku-CyberTOR`, `OWASP/www-project-torbot`, `6abd/horus`, `aarsaputra/MasqOverflow-Suite`, `BaaRai/ARTEX`, `jiwoochris/artex-global`, `cskwork/scopeweaver`, `failsafe-security/artex`, `divinelabio/Argus`, `MatrixTM/MHDDoS`, `scito/extract_otp_secrets`, `ustayready/CredSniper`, `iNarrow12/Angler`, `cybertexpert03-rgb/aether`, `LoveHacker14377/LOVE-PHISH`, `Joshua-Wise/2F2Chrome`, `jojin1709/Phish-Kit`, `bisesdulal16/HackDome-Live-CTF`, `Realwaan/OTOG`, `martin0wong/pw-manager-2FA`, `WallisonWS/passvault-audit`, `CohenPlayz/Auth-Cracker`, `byt3n33dl3/.crackedauth`, `MagicMikeHoncho/OTP-CRACKED-2FA-BYPASS`, `KatrielMoses/MailAccess`, `BitterSecurity/Decepticon`, `dedsec1121fk/DedSec`, `hydralauncher/hydra`, `hydra-db/hydradb`, `vanhauser-thc/thc-hydra`, `openwall/john`, `sc0tfree/mentalist`, `openwall/johnny`, `digininja/RSMangler`, `khast3x/h8mail`, `Don-No7/Hack-SQL`, `owasp-amass/amass`, `OffcierCia/non-typical-OSINT-guide`, `smicallef/spiderfoot`, `projectdiscovery/naabu`, `projectdiscovery/uncover`, `projectdiscovery/proxify`, `projectdiscovery/dnsx`, `projectdiscovery/vulnx`, `projectdiscovery/shuffledns`, `projectdiscovery/nuclei-burp-plugin`, `projectdiscovery/asnmap`, `projectdiscovery/cloudlist`, `projectdiscovery/chaos-client`, `projectdiscovery/nuclei-ai-extension`, `kgretzky/evilginx2`, `Hackplayers/evil-winrm`, `evil-huawei/evil-huawei`, `7h30th3r0n3/Evil-M5Project`, `Krish848/Zphiser`, `Hawkar-usls/Janus-Demiurge`
 
 ---
 

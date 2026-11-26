@@ -223,6 +223,11 @@ def run_doctor(repo_root: Path = REPO_ROOT, *, offline: bool = False) -> dict[st
         cwd=repo_root,
         timeout=30,
     )
+    structure_consistency_audit = _run_subprocess(
+        [sys.executable, str(repo_root / "scripts" / "ops" / "audit_structure_and_consistency.py"), "--no-write"],
+        cwd=repo_root,
+        timeout=45,
+    )
 
     report = {
         "schema": "gse.master_connector_control_plane.v1",
@@ -233,6 +238,7 @@ def run_doctor(repo_root: Path = REPO_ROOT, *, offline: bool = False) -> dict[st
         "cli_tools": _probe_cli_tools(),
         "local_runtime": _probe_local_daemons_and_files(repo_root),
         "wiring_integrity_guard": local_guard_check,
+        "structure_consistency_audit": structure_consistency_audit,
         "production_vercel": prod_surfaces,
         "gcp_ml_service": ml_service,
         "whop_checkout_redirects": whop_redirects,
@@ -286,6 +292,21 @@ def run_connect(repo_root: Path = REPO_ROOT, *, week: str = "auto") -> dict[str,
         ["node", str(repo_root / "scripts" / "guardrails" / "verify-skills-integrity.mjs")],
         cwd=repo_root,
         timeout=30,
+    )
+    steps["presim_dag_manifest"] = _run_subprocess(
+        [sys.executable, str(repo_root / "scripts" / "ops" / "build_pregame_presim_master_dag_manifest.py")],
+        cwd=repo_root,
+        timeout=45,
+    )
+    steps["gameday_cadence_plan"] = _run_subprocess(
+        [sys.executable, str(repo_root / "scripts" / "ops" / "run_gameday_cadence_pipeline.py"), "--schedule-plan", "--week", wk_arg, "--write-plan"],
+        cwd=repo_root,
+        timeout=30,
+    )
+    steps["structure_consistency_audit"] = _run_subprocess(
+        [sys.executable, str(repo_root / "scripts" / "ops" / "audit_structure_and_consistency.py")],
+        cwd=repo_root,
+        timeout=45,
     )
 
     doctor = run_doctor(repo_root, offline=False)

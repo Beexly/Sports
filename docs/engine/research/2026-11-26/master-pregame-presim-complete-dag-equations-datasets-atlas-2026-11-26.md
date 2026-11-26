@@ -1,7 +1,8 @@
 # GSE Sovereign V63 Master Pre-Game & Pre-Simulation Complete DAG, Equations, Datasets & Wiring Atlas (2026-11-26)
 
-- **Engine Version:** `GSE_SOVEREIGN_MASTER_ENGINE_V63` (`BK-01..BK-574`, `23` Exposed Surfaces, `99` MCP Tools)
+- **Engine Version:** `GSE_SOVEREIGN_MASTER_ENGINE_V66` (`BK-01..BK-586`, `26` Exposed Surfaces, `101+` MCP Tools)
 - **Canonical Machine-Readable Manifest:** `data/engine/pregame_presim_master_dag_manifest_2026_11_26.json`
+- **Structural & Consistency Audit:** `scripts/ops/audit_structure_and_consistency.py` -> `data/audits/structure_consistency_latest.json`
 - **Zero-Bookmaker Pre-Stage-5 Law:** Enforced via `assert_zero_bookmaker_contamination_pre_stage5` (`SHA-256` seal) across Stages `-1, 0, 1A, 1B, 1C, 2, 3, 4`. Sportsbooks enter strictly LAST in `Stage 5`.
 
 ---
@@ -86,3 +87,12 @@ flowchart TD
 10. **`BK-572` (`Convention-C Proper Score + Kumar Debiased ECE + O(S log S) Sorted-Rank CRPS`):** Fixes `superior-scoring-rules` `ceil(ST)` impropriety via continuous Convention-C breakeven weighting, computes Kumar debiased squared ECE, and evaluates exact ensemble CRPS in $O(S \log S)$ sorted-rank form.
 11. **`BK-573` (`Sorted-Time Graf IPCW Right-Censored Brier Score`):** Explicitly sorts observed times ascending first (fixing `SurvMetrics` `Gt.R:660`) to evaluate blowout/injury snap right-censoring without survival bias.
 12. **`BK-574` (`BoTorch Smooth Chebyshev MARS Scalarization + SGP Perturbation CVaR + Governance`):** Evaluates multi-objective Pareto shortfall via smooth Chebyshev log-sum-exp and worst-tail perturbation CVaR while enforcing the 51-repo + Batches 1-9 clean-room & offensive quarantine table.
+
+---
+
+## 5. V65/V66 Calibration, Fail-Closed Stage-5 Card Compiler, T-85m Cadence & Unified Quarantine
+
+1. **`Sovereign V65/V66 Walk-Forward & Venn-Abers (`BK-575..BK-586`):** Couples OOS walk-forward calibration (`v65_oos_calibrated_home_win_prob`) into Stage 2 alongside PAVA/Venn-Abers, Monotone Beta, FWL Block-Ridge Logistic, SmoothECE diagnostics, Multilevel Gamma Snap-Timing Variability, and Dynamic Bivariate EWMA Bradley-Terry (`data/calibration/sovereign_v66_walkforward_oos_calibration_2026.json`).
+2. **Live Stage 0–3 Input Hardening:** `build_live_stage0_truth.py` ingests live ESPN game-day Out/Doubtful/Questionable inactives across all positions (including `LB`/`MLB`/`DL`), protects ESPN Out/Doubtful statuses from being restored by `guard_questionable_active_returners`, and pipes `questionable_players` through `enforce_stage0_roster_and_board_allowlist.py` into `injury_decoy_audit`. Sovereign V61 uses EWMA (`decay=0.65`) snap/player recency decay and couples `MLB` front-7 Outs into `eff_pass_rate`.
+3. **Single Deterministic Stage-5 Card Compiler & Guardrail:** `scripts/ops/compile_official_confidence_card.py` emits tamper-evident `gse_official_tracked_confidence_card_v2` cards (`compiler_card_sha256`), accepting ONLY `antigrift_passed == True && sniper_stage5_eligible == True` rows, enforcing `<= 1.50u` team offensive-volume `OVER` cluster caps, `GAME_ENV`-only parlay anchors, and banning QB rushing micro-`UNDER <= 6.5` lines, while `gse_connected_game_workflow.py` enforces `top_15_antigrift_enforced`.
+4. **Unified T-85m Gameday Cadence & Consistency Audit:** `scripts/ops/run_gameday_cadence_pipeline.py` and `scripts/ops/register_gameday_cadence_tasks.ps1` orchestrate `Stage 0 -> Workflow -> Compile Card -> Guardrail` across every kickoff window (`data/ops/gameday_cadence_schedule_s2026_w12.json`), and `scripts/ops/audit_structure_and_consistency.py` continuously verifies manifest/graph/quarantine/engine lockstep and unified harvester offensive-quarantine parity (`Hawkar-usls/Janus-Demiurge` and all Batches 1-9 offensive suites blocked at `0` bytes).
