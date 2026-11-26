@@ -35,6 +35,7 @@ DEEP_INSPECT_JSON = REPO_ROOT / "data" / "audits" / "frontier_repos_deep_inspect
 ACTIVE_STAGE0_5_KERNEL_STEMS: frozenset[str] = frozenset(
     {
         "breaking_news_and_locker_room_turbulence",
+        "multisport_pickem_dp_nba_nhl_cfb_v59",
         "recent_snap_role_trap_firewall",
         "sovereign_v62_tan_ids_second_opinion_and_drift_firewall",
         "sovereign_v63_frontier_calibration_preference_and_dag",

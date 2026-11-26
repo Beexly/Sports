@@ -97,8 +97,8 @@ def build_manifest() -> dict[str, Any]:
         sys.path.insert(0, str(REPO_ROOT))
     from intelligence.gse_unified_sovereign_engine import GSESovereignMasterEngine
 
-    snap_v64 = GSESovereignMasterEngine().system_readiness_snapshot_v64()
-    active_kernels_total = int(snap_v64.get("active_kernels_through_v64", 583))
+    snap_v65 = GSESovereignMasterEngine().system_readiness_snapshot_v65()
+    active_kernels_total = int(snap_v65.get("active_kernels_through_v65", 591))
     live_37_signals = _introspect_live_37_signals()
 
     coaching_py = sorted(
@@ -319,9 +319,9 @@ def build_manifest() -> dict[str, Any]:
     }
 
     manifest: dict[str, Any] = {
-        "schema": "gse_pregame_presim_master_dag_manifest_v2",
+        "schema": "gse_pregame_presim_master_dag_manifest_v3",
         "generated_date": "2026-11-26",
-        "sovereign_version": "GSE_SOVEREIGN_MASTER_ENGINE_V64",
+        "sovereign_version": "GSE_SOVEREIGN_MASTER_ENGINE_V65",
         "counts": {
             "dag_stages": len(dag_nodes),
             "dag_edges": len(dag_edges),
@@ -334,8 +334,9 @@ def build_manifest() -> dict[str, Any]:
             "live_breaking_news_radar_signals": len(live_37_signals),
             "foundational_books_and_scans": len(foundational_21_books),
             "situational_firewall_rules": 87,
-            "situational_aggregator_streams": 28,
+            "situational_aggregator_streams": 31,
             "athlete_equations": 213,
+            "python_executable_equations": 12304,
             "active_presim_matrix_equations": 1666,
             "registered_total_matrix_equations": 10414,
             "verified_datasets_inventoried": len(datasets),
@@ -364,19 +365,27 @@ def build_manifest() -> dict[str, Any]:
             {"id": "V63-BK-568", "stage": "Stage 1C", "name": "Joint Team + HFA Kalman State Update & QB Continuity Discount"},
             {"id": "V63-BK-569", "stage": "Stage 5", "name": "Superior Scoring S_lambda, Wilson/Beta Small-Sample Trust & GMO Pool"},
             {"id": "V63-BK-570", "stage": "Stage -1", "name": "52-Repo Frontier Wave Governance Gate"},
-            {"id": "V64-BK-571 (OpenJEV2)", "stage": "Stage 1C / 5", "name": "OpenJEV Verdict 2.0 Dual-Channel TempTable + 7-Feature CorrectnessHead + Kahn DecisionDAG Short-Circuit + <=78 Cap"},
-            {"id": "V64-BK-572 (GPM)", "stage": "Stage 1C", "name": "Context-Conditioned 2m-Dim Skew-Symmetric General Preference Matchup Operator"},
-            {"id": "V64-BK-573 (Firth-Davidson)", "stage": "Stage 1C", "name": "Firth Jeffreys Hat-Matrix Small-Sample BT + Corrected Symmetric Generalized Davidson Conditional Tie"},
-            {"id": "V64-BK-574 (Glicko-2)", "stage": "Stage 1C", "name": "Glicko-2 Illinois Volatility, Bye-Week RD Inflation & QB-Shock Boost"},
-            {"id": "V64-BK-575 (IMM-NIS)", "stage": "Stage 1C", "name": "Blom-Bar-Shalom 2-Mode IMM + NIS Adaptive-Q + Irregular-dt Matern-1/2 Rest SDE"},
-            {"id": "V64-BK-576 (Hurdle-PCHIP)", "stage": "Stage 3/4", "name": "Safe-Gradient HurdleGamma Prop Survival + (1+1/gp) Variance + Fritsch-Carlson Monotone PCHIP CDF"},
-            {"id": "V64-BK-577 (DC-Shin)", "stage": "Stage 1C / 5", "name": "Composable Dixon-Coles Low-Score Tau (rho <= 0) + LumpedAdapter + Full-Domain z in (0,1) Shin Devig"},
-            {"id": "V64-BK-578 (Warrant)", "stage": "Stage 5", "name": "Closed-Form Brier-Optimal Layer-2 Warrant Shrinkage + val_auc > 0.52 Slope Guard"},
-            {"id": "V64-BK-579 (Cascade-FWER)", "stage": "Stage 5", "name": "6-Feature Logistic Risk-Aware Decision Cascade + Exact Clopper-Pearson FWER Gate"},
-            {"id": "V64-BK-580 (CRPS-ECE)", "stage": "Stage 4 / 5", "name": "Convention-C Breakeven Proper Score + Kumar Debiased ECE + O(S log S) Sorted-Rank CRPS"},
-            {"id": "V64-BK-581 (IPCW)", "stage": "Stage 4 / 5", "name": "Sorted-Time Graf IPCW Right-Censored Brier Score (Blowout/Injury Snap Censoring)"},
-            {"id": "V64-BK-582 (MARS-CVaR)", "stage": "Stage 5", "name": "BoTorch Smooth Chebyshev MARS Scalarization + Correlated SGP Perturbation CVaR + Batches 1-9 Governance"},
-            {"id": "V64-BK-583 (SHAP)", "stage": "Stage 1C / 4", "name": "Exact Interventional Pre-Simulation Shapley Pillar Attribution Waterfall (<1e-12 Additivity Error)"},
+            {"id": "V64-OpenJEV2", "stage": "Stage 1C / 5", "name": "OpenJEV Verdict 2.0 Dual-Channel TempTable + 7-Feature CorrectnessHead + Kahn DecisionDAG Short-Circuit + <=78 Cap"},
+            {"id": "V64-GPM", "stage": "Stage 1C", "name": "Context-Conditioned 2m-Dim Skew-Symmetric General Preference Matchup Operator"},
+            {"id": "V64-Firth-Davidson", "stage": "Stage 1C", "name": "Firth Jeffreys Hat-Matrix Small-Sample BT + Corrected Symmetric Generalized Davidson Conditional Tie"},
+            {"id": "V64-Glicko-2", "stage": "Stage 1C", "name": "Glicko-2 Illinois Volatility, Bye-Week RD Inflation & QB-Shock Boost"},
+            {"id": "V64-IMM-NIS", "stage": "Stage 1C", "name": "Blom-Bar-Shalom 2-Mode IMM + NIS Adaptive-Q + Irregular-dt Matern-1/2 Rest SDE"},
+            {"id": "V64-Hurdle-PCHIP", "stage": "Stage 3/4", "name": "Safe-Gradient HurdleGamma Prop Survival + (1+1/gp) Variance + Fritsch-Carlson Monotone PCHIP CDF"},
+            {"id": "V64-DC-Shin", "stage": "Stage 1C / 5", "name": "Composable Dixon-Coles Low-Score Tau (rho <= 0) + LumpedAdapter + Full-Domain z in (0,1) Shin Devig"},
+            {"id": "V64-Warrant", "stage": "Stage 5", "name": "Closed-Form Brier-Optimal Layer-2 Warrant Shrinkage + val_auc > 0.52 Slope Guard"},
+            {"id": "V64-Cascade-FWER", "stage": "Stage 5", "name": "6-Feature Logistic Risk-Aware Decision Cascade + Exact Clopper-Pearson FWER Gate"},
+            {"id": "V64-CRPS-ECE", "stage": "Stage 4 / 5", "name": "Convention-C Breakeven Proper Score + Kumar Debiased ECE + O(S log S) Sorted-Rank CRPS"},
+            {"id": "V64-IPCW", "stage": "Stage 4 / 5", "name": "Sorted-Time Graf IPCW Right-Censored Brier Score (Blowout/Injury Snap Censoring)"},
+            {"id": "V64-MARS-CVaR", "stage": "Stage 5", "name": "BoTorch Smooth Chebyshev MARS Scalarization + Correlated SGP Perturbation CVaR + Batches 1-9 Governance"},
+            {"id": "V64-SHAP", "stage": "Stage 1C / 4", "name": "Exact Interventional Pre-Simulation Shapley Pillar Attribution Waterfall (<1e-12 Additivity Error)"},
+            {"id": "V65-Survival-IBS", "stage": "Stage 5", "name": "Survival Calibration IPCW Integrated Brier Score & Uno C-Index"},
+            {"id": "V65-Murphy-Brier", "stage": "Stage 5", "name": "Murphy 3-Term Brier Decomposition (Reliability, Resolution, Uncertainty) & Adaptive ECE"},
+            {"id": "V65-DC-TD-Grid", "stage": "Stage 1C / 2", "name": "Dixon-Coles Low-Score Rho & Exponential Time-Decay TD Grid MLE"},
+            {"id": "V65-Davidson-BT", "stage": "Stage 1C / 2", "name": "Davidson Covariate Bayesian Bradley-Terry Matchup Solver"},
+            {"id": "V65-UKF-IMM", "stage": "Stage 1C / 2", "name": "Unscented Kalman + Interacting Multiple Model (UKF-IMM) Regime State Filter"},
+            {"id": "V65-CVaR-Kelly", "stage": "Stage 5", "name": "CVaR-Bounded Fractional Kelly & Expected Improvement Portfolio Sizer"},
+            {"id": "V65-Media-Janus", "stage": "Stage 1C / 2", "name": "Media/Podcast Transcript Turbulence & Janus Adversarial Cross-Examination"},
+            {"id": "V65-AST-73Repo", "stage": "Stage -1", "name": "73-Repo Deep AST File-by-File Inspection & 112-Repo Zero-Byte Quarantine Ledger"},
         ],
     }
     canon = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("ascii")

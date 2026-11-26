@@ -1,21 +1,22 @@
 {
-  "schema": "gse_pregame_presim_master_dag_manifest_v2",
+  "schema": "gse_pregame_presim_master_dag_manifest_v3",
   "generated_date": "2026-11-26",
-  "sovereign_version": "GSE_SOVEREIGN_MASTER_ENGINE_V64",
+  "sovereign_version": "GSE_SOVEREIGN_MASTER_ENGINE_V65",
   "counts": {
     "dag_stages": 8,
     "dag_edges": 12,
-    "active_sovereign_kernels": 583,
+    "active_sovereign_kernels": 591,
     "coaching_python_modules": 77,
     "ts_expected_metrics_modules": 68,
-    "ts_nfl_situational_modules": 80,
-    "sovereign_kernel_python_modules": 48,
+    "ts_nfl_situational_modules": 81,
+    "sovereign_kernel_python_modules": 49,
     "reasoning_layer_modules_l01_l25": 25,
     "live_breaking_news_radar_signals": 37,
     "foundational_books_and_scans": 21,
     "situational_firewall_rules": 87,
-    "situational_aggregator_streams": 28,
+    "situational_aggregator_streams": 31,
     "athlete_equations": 213,
+    "python_executable_equations": 12304,
     "active_presim_matrix_equations": 1666,
     "registered_total_matrix_equations": 10414,
     "verified_datasets_inventoried": 13,
@@ -2255,6 +2256,7 @@
       "packages/prediction-engine/src/nfl/skellam-margin.ts",
       "packages/prediction-engine/src/nfl/snap-state.ts",
       "packages/prediction-engine/src/nfl/sovereign-v63-frontier-calibration-dag.ts",
+      "packages/prediction-engine/src/nfl/sovereign-v64-survival-murphy-dc-bt-ukf.ts",
       "packages/prediction-engine/src/nfl/stadium-coordinates-c33.ts",
       "packages/prediction-engine/src/nfl/tackle-probability.ts",
       "packages/prediction-engine/src/nfl/teb-avalanche-braid-overlay.ts",
@@ -2313,6 +2315,7 @@
       "intelligence/kernels/sovereign_v62_tan_ids_second_opinion_and_drift_firewall.py",
       "intelligence/kernels/sovereign_v63_frontier_calibration_preference_and_dag.py",
       "intelligence/kernels/sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival.py",
+      "intelligence/kernels/sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast.py",
       "intelligence/kernels/spatial_opportunity_alpha_kernels_v5.py",
       "intelligence/kernels/spearman_epv_cqr_qrf_bytetrack_statsbomb_v41.py",
       "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py",
@@ -2393,70 +2396,110 @@
       "name": "52-Repo Frontier Wave Governance Gate"
     },
     {
-      "id": "V64-BK-571 (OpenJEV2)",
+      "id": "V64-OpenJEV2",
       "stage": "Stage 1C / 5",
       "name": "OpenJEV Verdict 2.0 Dual-Channel TempTable + 7-Feature CorrectnessHead + Kahn DecisionDAG Short-Circuit + <=78 Cap"
     },
     {
-      "id": "V64-BK-572 (GPM)",
+      "id": "V64-GPM",
       "stage": "Stage 1C",
       "name": "Context-Conditioned 2m-Dim Skew-Symmetric General Preference Matchup Operator"
     },
     {
-      "id": "V64-BK-573 (Firth-Davidson)",
+      "id": "V64-Firth-Davidson",
       "stage": "Stage 1C",
       "name": "Firth Jeffreys Hat-Matrix Small-Sample BT + Corrected Symmetric Generalized Davidson Conditional Tie"
     },
     {
-      "id": "V64-BK-574 (Glicko-2)",
+      "id": "V64-Glicko-2",
       "stage": "Stage 1C",
       "name": "Glicko-2 Illinois Volatility, Bye-Week RD Inflation & QB-Shock Boost"
     },
     {
-      "id": "V64-BK-575 (IMM-NIS)",
+      "id": "V64-IMM-NIS",
       "stage": "Stage 1C",
       "name": "Blom-Bar-Shalom 2-Mode IMM + NIS Adaptive-Q + Irregular-dt Matern-1/2 Rest SDE"
     },
     {
-      "id": "V64-BK-576 (Hurdle-PCHIP)",
+      "id": "V64-Hurdle-PCHIP",
       "stage": "Stage 3/4",
       "name": "Safe-Gradient HurdleGamma Prop Survival + (1+1/gp) Variance + Fritsch-Carlson Monotone PCHIP CDF"
     },
     {
-      "id": "V64-BK-577 (DC-Shin)",
+      "id": "V64-DC-Shin",
       "stage": "Stage 1C / 5",
       "name": "Composable Dixon-Coles Low-Score Tau (rho <= 0) + LumpedAdapter + Full-Domain z in (0,1) Shin Devig"
     },
     {
-      "id": "V64-BK-578 (Warrant)",
+      "id": "V64-Warrant",
       "stage": "Stage 5",
       "name": "Closed-Form Brier-Optimal Layer-2 Warrant Shrinkage + val_auc > 0.52 Slope Guard"
     },
     {
-      "id": "V64-BK-579 (Cascade-FWER)",
+      "id": "V64-Cascade-FWER",
       "stage": "Stage 5",
       "name": "6-Feature Logistic Risk-Aware Decision Cascade + Exact Clopper-Pearson FWER Gate"
     },
     {
-      "id": "V64-BK-580 (CRPS-ECE)",
+      "id": "V64-CRPS-ECE",
       "stage": "Stage 4 / 5",
       "name": "Convention-C Breakeven Proper Score + Kumar Debiased ECE + O(S log S) Sorted-Rank CRPS"
     },
     {
-      "id": "V64-BK-581 (IPCW)",
+      "id": "V64-IPCW",
       "stage": "Stage 4 / 5",
       "name": "Sorted-Time Graf IPCW Right-Censored Brier Score (Blowout/Injury Snap Censoring)"
     },
     {
-      "id": "V64-BK-582 (MARS-CVaR)",
+      "id": "V64-MARS-CVaR",
       "stage": "Stage 5",
       "name": "BoTorch Smooth Chebyshev MARS Scalarization + Correlated SGP Perturbation CVaR + Batches 1-9 Governance"
     },
     {
-      "id": "V64-BK-583 (SHAP)",
+      "id": "V64-SHAP",
       "stage": "Stage 1C / 4",
       "name": "Exact Interventional Pre-Simulation Shapley Pillar Attribution Waterfall (<1e-12 Additivity Error)"
+    },
+    {
+      "id": "V65-Survival-IBS",
+      "stage": "Stage 5",
+      "name": "Survival Calibration IPCW Integrated Brier Score & Uno C-Index"
+    },
+    {
+      "id": "V65-Murphy-Brier",
+      "stage": "Stage 5",
+      "name": "Murphy 3-Term Brier Decomposition (Reliability, Resolution, Uncertainty) & Adaptive ECE"
+    },
+    {
+      "id": "V65-DC-TD-Grid",
+      "stage": "Stage 1C / 2",
+      "name": "Dixon-Coles Low-Score Rho & Exponential Time-Decay TD Grid MLE"
+    },
+    {
+      "id": "V65-Davidson-BT",
+      "stage": "Stage 1C / 2",
+      "name": "Davidson Covariate Bayesian Bradley-Terry Matchup Solver"
+    },
+    {
+      "id": "V65-UKF-IMM",
+      "stage": "Stage 1C / 2",
+      "name": "Unscented Kalman + Interacting Multiple Model (UKF-IMM) Regime State Filter"
+    },
+    {
+      "id": "V65-CVaR-Kelly",
+      "stage": "Stage 5",
+      "name": "CVaR-Bounded Fractional Kelly & Expected Improvement Portfolio Sizer"
+    },
+    {
+      "id": "V65-Media-Janus",
+      "stage": "Stage 1C / 2",
+      "name": "Media/Podcast Transcript Turbulence & Janus Adversarial Cross-Examination"
+    },
+    {
+      "id": "V65-AST-73Repo",
+      "stage": "Stage -1",
+      "name": "73-Repo Deep AST File-by-File Inspection & 112-Repo Zero-Byte Quarantine Ledger"
     }
   ],
-  "manifest_sha256": "db8d17b754373a7c634ce215891460b3d84dea7f47ec03f145dff62b7275a101"
+  "manifest_sha256": "50c092ed8b50a170460724e5e9681ce6d28a8e4d335c2bb5653c2963a6f1eebc"
 }

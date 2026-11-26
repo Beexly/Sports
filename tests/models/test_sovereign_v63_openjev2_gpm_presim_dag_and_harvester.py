@@ -231,7 +231,10 @@ console.log(JSON.stringify({
   ),
 }));
 """
-    proc = subprocess.run(["npx", "tsx", "-e", ts_code], cwd=str(REPO_ROOT), capture_output=True, text=True, check=True)
+    import shutil
+
+    npx_bin = shutil.which("npx") or shutil.which("npx.cmd") or "npx"
+    proc = subprocess.run([npx_bin, "tsx", "-e", ts_code], cwd=str(REPO_ROOT), capture_output=True, text=True, check=True)
     ts = json.loads(proc.stdout.strip().splitlines()[-1])
 
     assert abs(ts["r563"]["wilsonLow95"] - py_show["bk563_openjev2"]["wilson_low_95"]) < 1e-9
@@ -286,11 +289,11 @@ def test_presim_disconnect_guards_harvester_and_engine_mcp_lockstep() -> None:
     assert 0 <= splitmix64_rendezvous_shard("repo", "Heman10x-NGU/openJev-verdict-2.0", 16) < 16
     assert is_synthetic_default_bot_handle("Helpful_Ad_4829") is True
 
-    # 3. Canonical Master DAG manifest & Engine/MCP V59/V61/V62/V63 lockstep
+    # 3. Canonical Master DAG manifest & Engine/MCP V59/V61/V62/V63/V64/V65 lockstep
     dag_p = REPO_ROOT / "data" / "engine" / "pregame_presim_master_dag_manifest_2026_11_26.json"
     dag = json.loads(dag_p.read_text(encoding="ascii"))
     assert dag["counts"]["dag_stages"] == 8
-    assert dag["counts"]["active_sovereign_kernels"] == 583
+    assert dag["counts"]["active_sovereign_kernels"] == 591
     assert dag["counts"]["live_breaking_news_radar_signals"] == 37
     assert dag["counts"]["foundational_books_and_scans"] == 21
     assert all(d["present"] is True for d in dag["datasets"])
@@ -305,6 +308,9 @@ def test_presim_disconnect_guards_harvester_and_engine_mcp_lockstep() -> None:
     snap64 = eng.system_readiness_snapshot_v64()
     assert snap64["active_kernels_through_v64"] == 583
     assert snap64["surfaces_exposed_count"] == 24
+    snap65 = eng.system_readiness_snapshot_v65()
+    assert snap65["active_kernels_through_v65"] == 591
+    assert snap65["surfaces_exposed_count"] == 25
 
     mcp = GSEIntelligenceMCPServer()
     assert len(mcp.list_tools()) == 94
@@ -312,5 +318,6 @@ def test_presim_disconnect_guards_harvester_and_engine_mcp_lockstep() -> None:
     assert len(mcp.list_tools(include_v61_extensions=True, include_v62_extensions=True)) == 98
     assert len(mcp.list_tools(include_v61_extensions=True, include_v62_extensions=True, include_v63_extensions=True)) == 99
     assert len(mcp.list_tools(include_v61_extensions=True, include_v62_extensions=True, include_v63_extensions=True, include_v64_extensions=True)) == 100
+    assert len(mcp.list_tools(include_v61_extensions=True, include_v62_extensions=True, include_v63_extensions=True, include_v64_extensions=True, include_v65_extensions=True)) == 101
     res_mcp = mcp.call_tool("gse_evaluate_v63_openjev2_gpm_firth_glicko2_imm_cascade", {"seed": 20261126})
     assert res_mcp["isError"] is False

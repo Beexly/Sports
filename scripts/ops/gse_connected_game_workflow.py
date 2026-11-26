@@ -176,25 +176,22 @@ def _load_2026_settled_nonmarket_games_cached() -> list[dict[str, Any]]:
     import pandas as pd
     pq = REPO_ROOT / "data" / "nflverse" / "games_2026_w11_settled_nonmarket.parquet"
     rows: list[dict[str, Any]] = []
-    if pq.is_file():
-        try:
-            df = pd.read_parquet(pq, columns=["week", "away_team", "home_team", "away_score", "home_score"])
-            for _, r in df.iterrows():
-                aw_s = r.get("away_score")
-                hm_s = r.get("home_score")
-                wk_v = r.get("week")
-                if pd.notna(aw_s) and pd.notna(hm_s) and pd.notna(wk_v):
-                    rows.append(
-                        {
-                            "week": int(wk_v),
-                            "away": "LAR" if str(r["away_team"]).strip().upper() == "LA" else str(r["away_team"]).strip().upper(),
-                            "home": "LAR" if str(r["home_team"]).strip().upper() == "LA" else str(r["home_team"]).strip().upper(),
-                            "away_score": float(aw_s),
-                            "home_score": float(hm_s),
-                        }
-                    )
-        except Exception:
-            rows = []
+    if pq.is_file() and pq.stat().st_size > 0:
+        df = pd.read_parquet(pq, columns=["week", "away_team", "home_team", "away_score", "home_score"])
+        for _, r in df.iterrows():
+            aw_s = r.get("away_score")
+            hm_s = r.get("home_score")
+            wk_v = r.get("week")
+            if pd.notna(aw_s) and pd.notna(hm_s) and pd.notna(wk_v):
+                rows.append(
+                    {
+                        "week": int(wk_v),
+                        "away": "LAR" if str(r["away_team"]).strip().upper() == "LA" else str(r["away_team"]).strip().upper(),
+                        "home": "LAR" if str(r["home_team"]).strip().upper() == "LA" else str(r["home_team"]).strip().upper(),
+                        "away_score": float(aw_s),
+                        "home_score": float(hm_s),
+                    }
+                )
     _CACHED_2026_SETTLED_NONMARKET_GAMES = rows
     return rows
 
@@ -235,71 +232,58 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
         ("15z", "intelligence.coaching.causal_ol_continuity_and_half_splits_engine", "evaluate_causal_15z_ol_half_matchup", "stream_15z_net_ol_half_diff", 0.10),
     ]
     for tag, mod_path, fn_name, edge_key, scale in causal_specs:
-        try:
-            mod = __import__(mod_path, fromlist=[fn_name])
-            res = getattr(mod, fn_name)(away, home, ctx, as_of_week=as_of_w)
+        mod = __import__(mod_path, fromlist=[fn_name])
+        fn_obj = getattr(mod, fn_name, None)
+        if callable(fn_obj):
+            res = fn_obj(away, home, ctx, as_of_week=as_of_w)
             if isinstance(res, Mapping):
                 delta = float(res.get(edge_key, 0.0) or 0.0) * scale
                 net_home_edge += float(np.clip(delta, -0.012, 0.012))
                 bridge_payload["modules_invoked"].append(tag)
                 bridge_payload[f"{tag}_net_diff"] = round(float(res.get(edge_key, 0.0) or 0.0), 5)
-        except Exception:
-            pass
 
     # V56 MaxEnt IRL (cached across matchup loop), V47 Linefree SCOP, V43 Animus, V12 EYI Physics
-    try:
-        if _CACHED_LEGACY_CAUSAL_IRL_PRIOR is None:
-            from intelligence.kernels.real_pbp_maxent_irl_sys13_17_and_real_combining_v56 import (
-                bk449_fit_real_nfl_maxent_irl_coaching_rewards,
-            )
-
-            irl_out = bk449_fit_real_nfl_maxent_irl_coaching_rewards(epochs=20)
-            _CACHED_LEGACY_CAUSAL_IRL_PRIOR = {"bk449_converged": bool(irl_out)}
-        bridge_payload["modules_invoked"].append("bk449_maxent_irl")
-    except Exception:
-        pass
-
-    try:
-        from intelligence.kernels.linefree_k01_k07_fwl_mp_lowdin_pid_v47 import (
-            bk322_k01_linefree_scop_survival_density,
+    if _CACHED_LEGACY_CAUSAL_IRL_PRIOR is None:
+        from intelligence.kernels.real_pbp_maxent_irl_sys13_17_and_real_combining_v56 import (
+            bk449_fit_real_nfl_maxent_irl_coaching_rewards,
         )
 
-        scop_res = bk322_k01_linefree_scop_survival_density(
-            mu_internal_margin=net_home_edge * 45.0,
-            sigma_internal=12.5,
-            epistemic_sd=0.35,
-            allow_track2_market=False,
-        )
-        bridge_payload["modules_invoked"].append("bk322_linefree_scop")
-        bridge_payload["bk322_summary"] = str(type(scop_res).__name__)
-    except Exception:
-        pass
+        irl_out = bk449_fit_real_nfl_maxent_irl_coaching_rewards(epochs=20)
+        _CACHED_LEGACY_CAUSAL_IRL_PRIOR = {"bk449_converged": bool(irl_out)}
+    bridge_payload["modules_invoked"].append("bk449_maxent_irl")
 
-    try:
-        from intelligence.kernels.venn_abers_goto_and_eyifootball_v12 import (
-            bk52_eyi_football_physics_composite,
-        )
+    from intelligence.kernels.linefree_k01_k07_fwl_mp_lowdin_pid_v47 import (
+        bk322_k01_linefree_scop_survival_density,
+    )
 
-        eyi_res = bk52_eyi_football_physics_composite()
-        if isinstance(eyi_res, Mapping):
-            bridge_payload["modules_invoked"].append("bk52_eyi_physics")
-    except Exception:
-        pass
+    scop_res = bk322_k01_linefree_scop_survival_density(
+        mu_internal_margin=net_home_edge * 45.0,
+        sigma_internal=12.5,
+        epistemic_sd=0.35,
+        allow_track2_market=False,
+    )
+    bridge_payload["modules_invoked"].append("bk322_linefree_scop")
+    bridge_payload["bk322_summary"] = str(type(scop_res).__name__)
 
-    try:
-        from intelligence.kernels.revenge_narrative_coordinator_animus_v43 import (
-            bk275_vocal_public_animus_commitment_and_izof_arousal_kernel,
-        )
+    from intelligence.kernels.venn_abers_goto_and_eyifootball_v12 import (
+        bk52_eyi_football_physics_composite,
+    )
 
-        rgi_res = bk275_vocal_public_animus_commitment_and_izof_arousal_kernel(
-            tier=1,
-            baseline_usage_share=0.22,
-            route_depth_or_risk_metric=10.5,
-        )
-        if isinstance(rgi_res, Mapping):
-            bridge_payload["modules_invoked"].append("bk275_animus_izof")
-    except Exception:
-        pass
+    eyi_res = bk52_eyi_football_physics_composite()
+    if isinstance(eyi_res, Mapping):
+        bridge_payload["modules_invoked"].append("bk52_eyi_physics")
+
+    from intelligence.kernels.revenge_narrative_coordinator_animus_v43 import (
+        bk275_vocal_public_animus_commitment_and_izof_arousal_kernel,
+    )
+
+    rgi_res = bk275_vocal_public_animus_commitment_and_izof_arousal_kernel(
+        tier=1,
+        baseline_usage_share=0.22,
+        route_depth_or_risk_metric=10.5,
+    )
+    if isinstance(rgi_res, Mapping):
+        bridge_payload["modules_invoked"].append("bk275_animus_izof")
 
     # V64 Stage 2 Zero-Book Kernels: BK-573 Dixon-Coles TD Grid, BK-574 Davidson BT, BK-575 UKF-IMM, BK-577 Media/Janus
     away_u = "LAR" if away.strip().upper() == "LA" else away.strip().upper()

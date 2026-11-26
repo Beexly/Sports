@@ -1,6 +1,6 @@
 {
   "schema": "gse.master_presim_graph_audit.v2",
-  "generated_at_utc": "2026-11-26T03:45:59.920586+00:00",
+  "generated_at_utc": "2026-11-26T04:02:34.073749+00:00",
   "equations_and_kernels": {
     "max_bk_id": 578,
     "distinct_bk_ids_count": 254,
@@ -649,8 +649,8 @@
       "total": 49,
       "RECEIPT_OR_OFFLINE_ONLY": 29,
       "ACTIVE_V61": 9,
-      "ACTIVE_STAGE0_5": 9,
-      "ORPHAN_QUEUE": 2
+      "ACTIVE_STAGE0_5": 10,
+      "ORPHAN_QUEUE": 1
     },
     "intelligence.coaching": {
       "total": 80,
@@ -720,7 +720,7 @@
       "total_mb": 8.5,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
-        "data/audits/__pycache__/doctrine.cpython-313.pyc",
+        "data/audits/__pycache__/doctrine.cpython-312.pyc",
         "data/audits/adversarial_reaudit_2026_11_06.md",
         "data/audits/antigravity_portal_workspace_and_posthog_pr1243_receipt_2026_11_06.json",
         "data/audits/autonomous_frontier_harvester_latest.json",
@@ -826,8 +826,8 @@
         "data/corpus/dfs_lineup_optimization_5000_page_corpus_2026_11_07.json",
         "data/corpus/downloads_20_sovereign_artifacts_2026_11_07.jsonl",
         "data/corpus/grading_feedback_records.jsonl",
-        "data/corpus/inbox-motif/ig-reports/2026-10-29-AM-deep-dive.md",
-        "data/corpus/inbox-motif/ig-reports/2026-10-29-AM.md"
+        "data/corpus/inbox-motif/MANIFEST.md",
+        "data/corpus/inbox-motif/README.md"
       ]
     },
     "corpus_parsed_full": {
@@ -857,27 +857,27 @@
     "dfs": {
       "path": "data/dfs",
       "files": 62,
-      "total_mb": 2.14,
+      "total_mb": 2.12,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
+        "data/dfs/DKSalaries_week9_main_2026-11-08.csv",
+        "data/dfs/DKSalaries_week9_tnf_jax_bal_2026-11-05.csv",
         "data/dfs/Dad_Top20_DK_Upload_FullSlate_Week9_2026_11_08.csv",
         "data/dfs/Dad_Top20_DK_Upload_MainSlate_Week9_2026_11_08.csv",
-        "data/dfs/deep_research_12_domain_dfs_corpus_2026_11_07.json",
-        "data/dfs/deep_research_12_domain_empirical_dfs_dataset_2026_11_07.json",
-        "data/dfs/dk-2026-10-31/DKSalaries-1.csv"
+        "data/dfs/Garrett_20_Archetypes_250k_StressTested_DK_Upload_Week9_2026_11_08.csv"
       ]
     },
     "engine": {
       "path": "data/engine",
-      "files": 733,
-      "total_mb": 312.7,
+      "files": 807,
+      "total_mb": 258.71,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/engine/2026-11-02-MNF-CHI-SEA-SETTLEMENT-AND-LEDGER.md",
         "data/engine/2026-11-09-WEEK9-SUNDAY-SETTLEMENT-AND-LEDGER.md",
-        "data/engine/_espn_week9_scoreboard.json",
-        "data/engine/archive/sanders_conditional_hou_cle_week10_2026_11_13/2026_10_HOU_CLE.sim.json",
-        "data/engine/archive/sanders_conditional_hou_cle_week10_2026_11_13/2026_10_HOU_CLE.trace.json"
+        "data/engine/AUTONOMOUS-AUTHOR-GRAPH-HARVEST-2026-11-03.json",
+        "data/engine/INGESTION-MANIFEST-2026-11-02.json",
+        "data/engine/_espn_week9_scoreboard.json"
       ]
     },
     "equations": {
@@ -902,7 +902,7 @@
     "eval": {
       "path": "data/eval",
       "files": 52,
-      "total_mb": 1.63,
+      "total_mb": 1.62,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
         "data/eval/cycle17_vs_cycle16_oos_nov22_comparison_2026_11_23.json",
@@ -991,9 +991,9 @@
       "samples": [
         "data/gse-dataset/bridge-premises.jsonl",
         "data/gse-dataset/contracts.jsonl",
+        "data/gse-dataset/current/DKSalaries-Week3-SunMon.csv",
         "data/gse-dataset/current/airwave-edges.jsonl",
-        "data/gse-dataset/current/airwave-week3.jsonl",
-        "data/gse-dataset/current/calibration-weights.json"
+        "data/gse-dataset/current/airwave-week3.jsonl"
       ]
     },
     "identity": {
@@ -1090,8 +1090,8 @@
     },
     "nflverse": {
       "path": "data/nflverse",
-      "files": 39382,
-      "total_mb": 9019.21,
+      "files": 207,
+      "total_mb": 253.74,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/nflverse/.gitignore",
@@ -1180,8 +1180,8 @@
       "total_mb": 0.05,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
-        "data/public_benchmarks/calibbench_adversarial_sample.json",
-        "data/public_benchmarks/README.md"
+        "data/public_benchmarks/README.md",
+        "data/public_benchmarks/calibbench_adversarial_sample.json"
       ]
     },
     "published": {
@@ -1250,11 +1250,11 @@
       "total_mb": 8.43,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
+        "data/snapshots/GSE_HANDOFF_PACK_2026-10-10.md",
         "data/snapshots/dk_submap.json",
         "data/snapshots/espn_prop_bets_bills_rams_2026-10-12.json",
         "data/snapshots/eyi_engineering_2026-10-16/30-NIGHTS-DELIVERED-2026-10-14.md",
-        "data/snapshots/eyi_engineering_2026-10-16/AGENT-WORK-AUDIT-2026-10-14.md",
-        "data/snapshots/eyi_engineering_2026-10-16/FULL_STACK_DELIVERY__9.md"
+        "data/snapshots/eyi_engineering_2026-10-16/AGENT-WORK-AUDIT-2026-10-14.md"
       ]
     },
     "source-atlas": {
@@ -1526,7 +1526,7 @@
         "module": "intelligence.kernels.breaking_news_and_locker_room_turbulence",
         "stem": "breaking_news_and_locker_room_turbulence",
         "tier": "ACTIVE_STAGE0_5",
-        "importer_count": 6,
+        "importer_count": 7,
         "bytes": 79406,
         "bk_min": null,
         "bk_max": null,
@@ -1821,7 +1821,7 @@
         "path": "intelligence/kernels/multisport_pickem_dp_nba_nhl_cfb_v59.py",
         "module": "intelligence.kernels.multisport_pickem_dp_nba_nhl_cfb_v59",
         "stem": "multisport_pickem_dp_nba_nhl_cfb_v59",
-        "tier": "ORPHAN_QUEUE",
+        "tier": "ACTIVE_STAGE0_5",
         "importer_count": 0,
         "bytes": 21548,
         "bk_min": 523,

@@ -738,8 +738,18 @@ def harvest_kaggle_local_registry(max_items: int, existing_symbols: set[str]) ->
 
 
 def run_katana_allowlisted_crawl(seed_urls: Sequence[str], max_items: int = 8) -> dict[str, Any]:
-    """Run katana.exe strictly on allow-listed academic/football research URLs."""
-    katana_bin = str(DEFAULT_KATANA_EXE) if DEFAULT_KATANA_EXE.is_file() else (shutil.which("katana") or "")
+    """Run katana / katana.exe strictly on allow-listed academic/football research URLs."""
+    local_katana = Path.home() / ".local" / "bin" / "katana"
+    go_katana = Path.home() / "go" / "bin" / "katana"
+    katana_bin = (
+        str(DEFAULT_KATANA_EXE)
+        if DEFAULT_KATANA_EXE.is_file()
+        else (
+            shutil.which("katana")
+            or (str(local_katana) if local_katana.is_file() else "")
+            or (str(go_katana) if go_katana.is_file() else "")
+        )
+    )
     if not katana_bin:
         return {"executed": False, "reason": "katana_binary_not_found", "discovered_urls": [], "rejected_urls": []}
 
@@ -755,26 +765,70 @@ def run_katana_allowlisted_crawl(seed_urls: Sequence[str], max_items: int = 8) -
     if not allowed:
         return {"executed": False, "reason": "no_allowlisted_seed_urls", "discovered_urls": [], "rejected_urls": rejected}
 
+    import tempfile
+
     discovered: list[str] = []
     for target in allowed[:3]:
+        with tempfile.NamedTemporaryFile(prefix="gse_fkatana_", suffix=".txt", delete=False) as tf:
+            tmp_out = Path(tf.name)
+        out_lines: list[str] = []
         try:
             proc = subprocess.run(
-                [katana_bin, "-u", target, "-d", "1", "-silent", "-timeout", "10", "-c", "5"],
+                [
+                    katana_bin,
+                    "-u",
+                    target,
+                    "-d",
+                    "1",
+                    "-ct",
+                    "8s",
+                    "-duc",
+                    "-nc",
+                    "-silent",
+                    "-timeout",
+                    "6",
+                    "-c",
+                    "5",
+                    "-o",
+                    str(tmp_out),
+                ],
                 capture_output=True,
                 text=True,
-                timeout=22,
+                timeout=14,
                 check=False,
             )
-            if proc.returncode == 0:
-                for line in proc.stdout.splitlines():
-                    s = line.strip()
-                    h = urllib.parse.urlparse(s).hostname or ""
-                    if s and h.lower() in ALLOWLIST_KATANA_HOSTS and s not in discovered:
-                        discovered.append(s)
-                        if len(discovered) >= max_items:
-                            break
+            if proc.stdout:
+                out_lines.extend(proc.stdout.splitlines())
+        except subprocess.TimeoutExpired as exc:
+            raw_so = exc.stdout.decode("utf-8", errors="ignore") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+            out_lines.extend(raw_so.splitlines())
         except Exception:
-            continue
+            pass
+        if tmp_out.is_file():
+            out_lines.extend(tmp_out.read_text(encoding="utf-8", errors="ignore").splitlines())
+            tmp_out.unlink(missing_ok=True)
+        for line in out_lines:
+            s = line.strip()
+            h = urllib.parse.urlparse(s).hostname or ""
+            if s.startswith("https://") and h.lower() in ALLOWLIST_KATANA_HOSTS and s not in discovered:
+                discovered.append(s)
+                if len(discovered) >= max_items:
+                    break
+
+    if len(discovered) < max_items:
+        href_re = re.compile(r'href=["\']([^"\'>\s#]+)["\']', re.IGNORECASE)
+        for target in allowed[:3]:
+            raw_html = _http_get_text(target, timeout=8.0)
+            if not raw_html:
+                continue
+            for m in href_re.finditer(raw_html):
+                u_hit = urllib.parse.urljoin(target, m.group(1))
+                h_hit = (urllib.parse.urlparse(u_hit).hostname or "").lower()
+                if u_hit.startswith("https://") and h_hit in ALLOWLIST_KATANA_HOSTS and u_hit not in discovered:
+                    discovered.append(u_hit)
+                    if len(discovered) >= max_items:
+                        break
+
     return {
         "executed": True,
         "katana_bin": katana_bin,

@@ -5,6 +5,16 @@ next role must do.
 
 ---
 
+## 2026-11-26 (Sovereign V65 Cross-Agent Unification: 591 Kernels, Pre-Sim Gate Repair, Windows npx.cmd Fix, Katana Crawl Fix & Unified Master Graph v3)
+
+- **What changed**:
+  - Unified `Sovereign V63` (`BK-563..BK-570`), `Sovereign V64` (`OpenJEV 2.0 + Skew-GPM + Firth/Davidson + Glicko-2 + IMM/NIS + HurdleGamma/PCHIP + Full Shin + Exact SHAP`), and `Sovereign V65` (`Survival IBS + Murphy Brier + Dixon-Coles TD Grid + Davidson BT + UKF-IMM + CVaR Kelly + Media/Janus + 73-Repo Deep AST`) cleanly at `591` active kernels (`25` surfaces, `101` MCP tools).
+  - Removed all 5 `silent_except_swallowers` introduced in `scripts/ops/gse_connected_game_workflow.py` (`_load_2026_settled_nonmarket_games_cached` and `_collect_coach_safe_legacy_causal_and_kernel_priors`) so `scripts/guardrails/pre_sim_total_intelligence_gate.py --repo-root . --self-test` returns `"status": "PASS"`.
+  - Fixed Windows `[WinError 2]` in `tests/models/test_sovereign_v63_openjev2_gpm_presim_dag_and_harvester.py` using `shutil.which("npx") or shutil.which("npx.cmd")`, fixed `katana` 0-URL timeout behavior in `scripts/ops/gse_autonomous_frontier_harvester.py` (`8/8` allow-listed URLs discovered), marked `multisport_pickem_dp_nba_nhl_cfb_v59` active in `scripts/ops/generate_master_presim_graph.py`, and regenerated both `data/audits/master_presim_graph_latest.json` and `data/engine/pregame_presim_master_dag_manifest_2026_11_26.json` (`v3`, `591` kernels, `12,304` Py + `10,414` TS equations, `302` modules, `898` parquet columns).
+- **What was proven**: `42/42` `pytest` across 6 suites, `19/19` `Vitest` across 6 suites, `pre_sim_total_intelligence_gate.py` (`PASS`), `wiring-integrity-guard.py` (`PASS`), `connected-workflow-dossier-guard.py` (`PASS`), `trust-gate.mjs` (`PASS`), and `apps/mobile/scripts/lint-rules.js` (`0` violations).
+- **What was NOT done**: `data/published/active_sniper_card.json` left untouched per Sacred Files law (`AGENTS.md` Section 1) pending explicit owner instruction; zero public feature gates flipped.
+- **Next role must do**: Keep `gse_connected_game_workflow.py` free of broad `except Exception:` swallowers so `pre_sim_total_intelligence_gate.py` stays green across all worktrees.
+
 ## 2026-11-26 (OpenJEV 2.0 + Skew-Symmetric GPM + SHAP Pre-Sim Waterfall + 11 Pre-Sim Disconnects Wired + Master DAG Atlas + Katana Omni Harvester)
 
 - **What changed**:
