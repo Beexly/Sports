@@ -7,7 +7,7 @@ scientific foundations (zero proprietary or quarantined code):
   - BK-587: Combinatorial HodgeRank Pairwise Intransitivity & Curl Cycles
             (Jiang, Lim, Yao & Ye 2011, Math. Program.)
   - BK-588: Black-Litterman Precision-Weighted Stack Posterior
-            (Black & Litterman 1992 — formalizes THE STACK Layer 1 + Layer 2)
+            (Black & Litterman 1992 - formalizes THE STACK Layer 1 + Layer 2)
   - BK-589: Shin Insider-Trading & Favorite-Longshot Bias Exact De-Vig
             (Shin 1993, Economic Journal; Clarke et al. 2017)
   - BK-590: Tweedie Empirical Bayes Selection-Bias ("Winner's Curse") Shrinkage
@@ -92,12 +92,25 @@ def bk587_hodgerank_pairwise_intransitivity(
         global_ratio = float(min(1.0, max(0.0, grad_norm_sq / w_norm_sq)))
         cyclic_ratio = float(min(1.0, max(0.0, cyc_norm_sq / w_norm_sq)))
 
-    # Compute mean absolute 3-cycle curl on present triangles
+    # Compute mean absolute 3-cycle curl on present triangles (weight-average repeated edges)
+    pair_wy: dict[tuple[int, int], float] = {}
+    pair_w: dict[tuple[int, int], float] = {}
+    for edge in pairwise_edges:
+        i, j, y_ij, w_ij = int(edge[0]), int(edge[1]), float(edge[2]), float(edge[3])
+        if i < j:
+            key = (i, j)
+            val = y_ij
+        else:
+            key = (j, i)
+            val = -y_ij
+        pair_wy[key] = pair_wy.get(key, 0.0) + val * w_ij
+        pair_w[key] = pair_w.get(key, 0.0) + w_ij
+
     edge_map: dict[tuple[int, int], float] = {}
-    for idx, edge in enumerate(pairwise_edges):
-        i, j, y_ij = int(edge[0]), int(edge[1]), float(edge[2])
-        edge_map[(i, j)] = y_ij
-        edge_map[(j, i)] = -y_ij
+    for (u, v), total_w in pair_w.items():
+        avg_y = pair_wy[(u, v)] / total_w
+        edge_map[(u, v)] = avg_y
+        edge_map[(v, u)] = -avg_y
     triangle_curls: list[dict[str, Any]] = []
     for a in range(n):
         for b in range(a + 1, n):
@@ -314,6 +327,49 @@ def bk590_tweedie_empirical_bayes_selection_debias(
 # ---------------------------------------------------------------------------
 
 
+def _fast_erf_vec(x: np.ndarray) -> np.ndarray:
+    """Vectorized pure-NumPy erf approximation (Abramowitz & Stegun 7.1.26, max err < 1.5e-7)."""
+    x_arr = np.asarray(x, dtype=np.float64)
+    sign = np.where(x_arr >= 0.0, 1.0, -1.0)
+    ax = np.abs(x_arr)
+    t = 1.0 / (1.0 + 0.3275911 * ax)
+    poly = (
+        ((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t
+        + 0.254829592
+    ) * t
+    y = 1.0 - poly * np.exp(-ax * ax)
+    return sign * y
+
+
+def _project_nearest_psd_correlation(
+    R: np.ndarray,
+    eig_floor: float = 1e-6,
+) -> tuple[np.ndarray, bool]:
+    """Project an empirical symmetric matrix onto the PSD correlation elliptope."""
+    k = R.shape[0]
+    S = 0.5 * (R + R.T)
+    evals, evecs = np.linalg.eigh(S)
+    projected = bool(float(np.min(evals)) < 1e-8)
+    diag_err = float(np.max(np.abs(np.diag(S) - 1.0)))
+    if not projected and diag_err <= 1e-8:
+        return S + 1e-8 * np.eye(k, dtype=np.float64), False
+
+    clipped = np.maximum(evals, eig_floor)
+    M = (evecs * clipped) @ evecs.T
+    inv_sqrt = 1.0 / np.sqrt(np.maximum(np.diag(M), 1e-12))
+    M = (M * inv_sqrt[:, None]) * inv_sqrt[None, :]
+    M = 0.5 * (M + M.T)
+    np.fill_diagonal(M, 1.0)
+
+    min_after = float(np.min(np.linalg.eigvalsh(M)))
+    if min_after < eig_floor:
+        alpha = (eig_floor - min_after) + 1e-6
+        M = (M + alpha * np.eye(k, dtype=np.float64)) / (1.0 + alpha)
+        M = 0.5 * (M + M.T)
+        np.fill_diagonal(M, 1.0)
+    return M, True
+
+
 def bk591_frechet_hoeffding_clayton_sgp_bounds(
     leg_probs: Sequence[float],
     corr_matrix: Sequence[Sequence[float]] | None = None,
@@ -336,11 +392,12 @@ def bk591_frechet_hoeffding_clayton_sgp_bounds(
 
     if corr_matrix is None:
         R = np.eye(k, dtype=np.float64)
+        psd_projected = False
     else:
-        R = np.asarray(corr_matrix, dtype=np.float64)
-        if R.shape != (k, k):
+        R_raw = np.asarray(corr_matrix, dtype=np.float64)
+        if R_raw.shape != (k, k):
             raise ValueError("corr_matrix must have shape (k, k)")
-        R = 0.5 * (R + R.T) + 1e-8 * np.eye(k)
+        R, psd_projected = _project_nearest_psd_correlation(R_raw)
 
     # Pure zero-correlation zero-tail fast exact path
     off_diag_max = float(np.max(np.abs(R - np.eye(k))))
@@ -354,8 +411,8 @@ def bk591_frechet_hoeffding_clayton_sgp_bounds(
         z_half = rng.standard_normal((half_n, k))
         z = np.vstack([z_half, -z_half])  # antithetic variance reduction
         g = z @ L.T
-        # Map normal marginals via rational erf approx (vectorized math.erf)
-        u_gauss = 0.5 * (1.0 + np.vectorize(math.erf)(g / math.sqrt(2.0)))
+        # Map normal marginals via vectorized pure-NumPy erf approximation
+        u_gauss = 0.5 * (1.0 + _fast_erf_vec(g / math.sqrt(2.0)))
         gauss_joint = float(np.mean(np.all(u_gauss <= p[None, :], axis=1)))
 
         if lam > 1e-7:
@@ -389,6 +446,7 @@ def bk591_frechet_hoeffding_clayton_sgp_bounds(
         "frechet_hoeffding_upper": round(fh_upper, 8),
         "independence_prob": round(indep_prob, 8),
         "joint_sgp_prob": round(joint_prob, 8),
+        "psd_projection_applied": psd_projected,
         "correlation_lift_ratio": round(joint_prob / max(1e-9, indep_prob), 6),
         "implied_book_prob": round(implied_book_prob, 8) if implied_book_prob is not None else None,
         "sgp_ev_vs_book": round(ev_vs_book, 8) if ev_vs_book is not None else None,

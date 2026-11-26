@@ -21,7 +21,7 @@ export function impliedFromDecimalOdds(decimalOdds: readonly number[]): number[]
 
 export interface ShinResult {
   readonly probabilities: number[];
-  /** Estimated insider-trading proportion z in [0, 0.5). */
+  /** Estimated insider-trading proportion z in [0, 1). */
   readonly z: number;
   /** Booksum (sum of raw implied probs); 1 = a perfectly balanced, margin-free book. */
   readonly booksum: number;
@@ -50,11 +50,11 @@ export function shinDevig(rawImplied: readonly number[]): ShinResult {
     return { probabilities: rawImplied.map(round6), z: 0, booksum: round6(booksum) };
   }
 
-  // At z=0 the recovered sum is sqrt(booksum) > 1; it falls below 1 as z rises.
+  // At z=0 the recovered sum is sqrt(booksum) > 1; it falls below 1 as z rises toward 1.
   let lo = 0;
-  let hi = 0.5;
+  let hi = 1 - 1e-6;
   let z = 0;
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 100; i++) {
     z = (lo + hi) / 2;
     const sum = shinProbsForZ(rawImplied, booksum, z).reduce((acc, p) => acc + p, 0);
     if (sum > 1) lo = z;

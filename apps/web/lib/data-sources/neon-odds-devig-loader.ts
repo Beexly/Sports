@@ -46,25 +46,27 @@ function shinProbsForZ(raw: readonly number[], booksum: number, z: number): numb
 }
 
 /**
- * Shin de-vig of raw implied probabilities. Returns fair probabilities that
- * sum to exactly 1 (the last outcome absorbs floating-point residue).
- * A margin-free or under-round book is proportionally normalized with z = 0.
+ * Shin de-vig solver returning both fair probabilities and the estimated insider
+ * share `z` in a single pass. Uses full-domain bisection `z in [0, 1 - 1e-6)`.
  */
-export function shinFromImplied(rawImplied: readonly number[]): number[] {
+export function shinSolveFromImplied(rawImplied: readonly number[]): {
+  probabilities: number[];
+  z: number;
+} {
   const n = rawImplied.length;
-  if (n === 0) return [];
+  if (n === 0) return { probabilities: [], z: 0 };
   const raw = rawImplied.map((p) => (Number.isFinite(p) && p > 0 ? p : 0));
   const booksum = raw.reduce((a, b) => a + b, 0);
-  if (booksum <= 0) return raw.map(() => 0);
+  if (booksum <= 0) return { probabilities: raw.map(() => 0), z: 0 };
   if (booksum <= 1 + 1e-9) {
     const probs = raw.map((p) => p / booksum);
-    return closeSum(probs);
+    return { probabilities: closeSum(probs), z: 0 };
   }
-  // At z = 0 the recovered sum is sqrt(booksum) > 1; it falls as z rises.
+  // At z = 0 the recovered sum is sqrt(booksum) > 1; it falls as z rises toward 1.
   let lo = 0;
-  let hi = 0.5;
+  let hi = 1 - 1e-6;
   let z = 0;
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 100; i++) {
     z = (lo + hi) / 2;
     const sum = shinProbsForZ(raw, booksum, z).reduce((a, p) => a + p, 0);
     if (sum > 1) lo = z;
@@ -73,7 +75,16 @@ export function shinFromImplied(rawImplied: readonly number[]): number[] {
   const probs = shinProbsForZ(raw, booksum, z);
   const total = probs.reduce((a, p) => a + p, 0);
   const normalized = total > 0 ? probs.map((p) => p / total) : probs;
-  return closeSum(normalized);
+  return { probabilities: closeSum(normalized), z };
+}
+
+/**
+ * Shin de-vig of raw implied probabilities. Returns fair probabilities that
+ * sum to exactly 1 (the last outcome absorbs floating-point residue).
+ * A margin-free or under-round book is proportionally normalized with z = 0.
+ */
+export function shinFromImplied(rawImplied: readonly number[]): number[] {
+  return shinSolveFromImplied(rawImplied).probabilities;
 }
 
 /** Force the probability vector to sum to exactly 1 (last element absorbs). */
@@ -145,8 +156,12 @@ export interface DevigMarketRow {
  */
 const PRICE_COLUMNS: Record<string, { cols: string[]; outcomes: string[] }> = {
   H2H: { cols: ["homePrice", "awayPrice"], outcomes: ["home", "away"] },
+  H2H_3WAY: { cols: ["homePrice", "drawPrice", "awayPrice"], outcomes: ["home", "draw", "away"] },
   SPREADS: { cols: ["homeSpreadPrice", "awaySpreadPrice"], outcomes: ["home_spread", "away_spread"] },
   TOTALS: { cols: ["overPrice", "underPrice"], outcomes: ["over", "under"] },
+  PLAYER_PROPS: { cols: ["overPrice", "underPrice"], outcomes: ["over", "under"] },
+  QUARTERS: { cols: ["overPrice", "underPrice"], outcomes: ["over", "under"] },
+  HALVES: { cols: ["overPrice", "underPrice"], outcomes: ["over", "under"] },
 };
 
 interface OddsSnapshotRow {
@@ -177,11 +192,11 @@ export function consensusDevig(
     const prices = spec.cols.map((c) => Number(row[c]));
     if (prices.some((p) => !Number.isFinite(p) || p === 0)) continue;
     const implied = prices.map(americanToImplied);
-    const fair = shinFromImplied(implied);
+    const solved = shinSolveFromImplied(implied);
+    const fair = solved.probabilities;
     if (fair.length !== spec.cols.length || fair.some((p) => !(p > 0 && p < 1))) continue;
     perBook.push(fair);
-    // Recover z for telemetry via the booksum identity (cheap re-solve).
-    zs.push(estimateZ(implied));
+    zs.push(solved.z);
     const t = row.fetchedAt ? new Date(row.fetchedAt).getTime() : NaN;
     if (Number.isFinite(t) && (latest === null || t > latest)) latest = t;
   }
@@ -197,22 +212,6 @@ export function consensusDevig(
     meanZ: zs.length ? zs.reduce((a, z) => a + z, 0) / zs.length : 0,
     asOf: latest !== null ? new Date(latest).toISOString() : null,
   };
-}
-
-/** Estimate the Shin insider share z for telemetry (bisection, same solver). */
-function estimateZ(raw: readonly number[]): number {
-  const booksum = raw.reduce((a, b) => a + b, 0);
-  if (booksum <= 1 + 1e-9) return 0;
-  let lo = 0;
-  let hi = 0.5;
-  let z = 0;
-  for (let i = 0; i < 60; i++) {
-    z = (lo + hi) / 2;
-    const sum = shinProbsForZ(raw, booksum, z).reduce((a, p) => a + p, 0);
-    if (sum > 1) lo = z;
-    else hi = z;
-  }
-  return z;
 }
 
 export interface LoadWeek10DevigOptions {

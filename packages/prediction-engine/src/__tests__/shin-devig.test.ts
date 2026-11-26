@@ -45,6 +45,16 @@ describe("shinDevig", () => {
     const { probabilities } = shinDevig(raw);
     expect(probabilities[0]!).not.toBeCloseTo(proportional[0]!, 4);
   });
+
+  it("converges cleanly on high-overround multi-way books where true z exceeds 0.5", () => {
+    const raw = [0.8, 0.75, 0.7]; // booksum = 2.25
+    const { probabilities, z } = shinDevig(raw);
+    expect(sum(probabilities)).toBeCloseTo(1, 5);
+    expect(z).toBeGreaterThan(0.5);
+    expect(z).toBeLessThan(1.0);
+    expect(probabilities[0]!).toBeGreaterThan(probabilities[1]!);
+    expect(probabilities[1]!).toBeGreaterThan(probabilities[2]!);
+  });
 });
 
 describe("gotoConversion", () => {

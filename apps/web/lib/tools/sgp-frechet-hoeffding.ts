@@ -1,9 +1,11 @@
 /**
  * Classical Frechet-Hoeffding SGP bounds & Hidden-Vig Tax calculator ($0 Open Field tool).
  */
+import { shinDevig } from "../data-sources/neon-odds-devig-loader";
 
 export interface FrechetHoeffdingResult {
   readonly legImpliedProbs: readonly number[];
+  readonly devigApplied: boolean;
   readonly independentJointProb: number;
   readonly frechetLowerBound: number;
   readonly frechetUpperBound: number;
@@ -34,16 +36,36 @@ export function computeFrechetHoeffdingSgp(params: {
   legAmericanOdds: readonly number[];
   quotedSgpAmericanOdds: number;
   correlationLambda?: number;
+  legTwoWayAmericanOdds?: readonly (readonly [number, number])[];
 }): FrechetHoeffdingResult {
-  const { legAmericanOdds, quotedSgpAmericanOdds, correlationLambda = 0.0 } = params;
-  if (legAmericanOdds.length < 2) {
-    throw new Error("Provide at least 2 SGP legs");
-  }
+  const {
+    legAmericanOdds,
+    quotedSgpAmericanOdds,
+    correlationLambda = 0.0,
+    legTwoWayAmericanOdds,
+  } = params;
   if (!Number.isFinite(correlationLambda) || correlationLambda < -1 || correlationLambda > 1) {
     throw new Error("correlationLambda must lie in [-1, 1]");
   }
 
-  const legProbs = legAmericanOdds.map(americanToImpliedProb);
+  let legProbs: number[];
+  let devigApplied = false;
+  if (legTwoWayAmericanOdds !== undefined) {
+    if (legTwoWayAmericanOdds.length < 2) {
+      throw new Error("Provide at least 2 two-way SGP legs");
+    }
+    legProbs = legTwoWayAmericanOdds.map(([target, opp]) => {
+      americanToImpliedProb(target);
+      americanToImpliedProb(opp);
+      return shinDevig([target, opp])[0]!;
+    });
+    devigApplied = true;
+  } else {
+    if (legAmericanOdds.length < 2) {
+      throw new Error("Provide at least 2 SGP legs");
+    }
+    legProbs = legAmericanOdds.map(americanToImpliedProb);
+  }
   const k = legProbs.length;
   const independentJointProb = legProbs.reduce((acc, p) => acc * p, 1);
   const frechetLowerBound = Math.max(0, legProbs.reduce((acc, p) => acc + p, 0) - (k - 1));
@@ -60,6 +82,7 @@ export function computeFrechetHoeffdingSgp(params: {
 
   return {
     legImpliedProbs: legProbs,
+    devigApplied,
     independentJointProb,
     frechetLowerBound,
     frechetUpperBound,

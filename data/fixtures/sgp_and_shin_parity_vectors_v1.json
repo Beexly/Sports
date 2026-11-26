@@ -1,0 +1,168 @@
+{
+  "schema": "gse_sgp_and_shin_parity_vectors_v1",
+  "shin_cases": [
+    {
+      "id": "balanced_2way",
+      "american_odds": [
+        -110,
+        -110
+      ],
+      "decimal_odds": [
+        1.9090909090909092,
+        1.9090909090909092
+      ],
+      "raw_implied": [
+        0.5238095238095238,
+        0.5238095238095238
+      ],
+      "expected_fair_probs": [
+        0.5,
+        0.5
+      ],
+      "expected_shin_z": 0.04761905
+    },
+    {
+      "id": "asymmetric_2way",
+      "american_odds": [
+        -150,
+        130
+      ],
+      "decimal_odds": [
+        1.6666666666666665,
+        2.3
+      ],
+      "raw_implied": [
+        0.6000000000000001,
+        0.4347826086956522
+      ],
+      "expected_fair_probs": [
+        0.5826087,
+        0.4173913
+      ],
+      "expected_shin_z": 0.03481542
+    },
+    {
+      "id": "heavy_fav_2way",
+      "american_odds": [
+        -400,
+        310
+      ],
+      "decimal_odds": [
+        1.25,
+        4.1
+      ],
+      "raw_implied": [
+        0.8,
+        0.24390243902439027
+      ],
+      "expected_fair_probs": [
+        0.77804878,
+        0.22195122
+      ],
+      "expected_shin_z": 0.04472904
+    },
+    {
+      "id": "three_way_balanced",
+      "american_odds": [
+        100,
+        200,
+        300
+      ],
+      "decimal_odds": [
+        2.0,
+        3.0,
+        4.0
+      ],
+      "raw_implied": [
+        0.5,
+        0.3333333333333333,
+        0.25
+      ],
+      "expected_fair_probs": [
+        0.46941354,
+        0.30606906,
+        0.2245174
+      ],
+      "expected_shin_z": 0.04183719
+    },
+    {
+      "id": "high_overround_z_gt_half",
+      "american_odds": null,
+      "decimal_odds": [
+        1.25,
+        1.3333333333333333,
+        1.4285714285714286
+      ],
+      "raw_implied": [
+        0.8,
+        0.75,
+        0.7
+      ],
+      "expected_fair_probs": [
+        0.37161384,
+        0.33289908,
+        0.29548708
+      ],
+      "expected_shin_z": 0.62671069
+    }
+  ],
+  "frechet_cases": [
+    {
+      "id": "two_leg_mod",
+      "leg_probs": [
+        0.6,
+        0.55
+      ],
+      "expected_lower": 0.15,
+      "expected_upper": 0.55,
+      "expected_indep": 0.33
+    },
+    {
+      "id": "three_leg_high_marginal",
+      "leg_probs": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "expected_lower": 0.55,
+      "expected_upper": 0.85,
+      "expected_indep": 0.614125
+    },
+    {
+      "id": "four_leg_mixed",
+      "leg_probs": [
+        0.7,
+        0.65,
+        0.6,
+        0.55
+      ],
+      "expected_lower": 0.0,
+      "expected_upper": 0.55,
+      "expected_indep": 0.15015
+    }
+  ],
+  "non_psd_corr_case": {
+    "leg_probs": [
+      0.6,
+      0.55,
+      0.5
+    ],
+    "corr_matrix": [
+      [
+        1.0,
+        0.9,
+        0.9
+      ],
+      [
+        0.9,
+        1.0,
+        -0.9
+      ],
+      [
+        0.9,
+        -0.9,
+        1.0
+      ]
+    ]
+  }
+}
