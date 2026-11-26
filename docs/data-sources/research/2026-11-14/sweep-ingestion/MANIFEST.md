@@ -1250,3 +1250,23 @@ items present. Running corpus total: 14,613 records.
   captured. True unique after this delta: 14,727. Motif
   spot-verified: 26 lines, 16 keys in canonical order,
   0 em/en dashes. Running corpus total: 14,728 records.
+
+## Delta 2026-11-26 IG AM (landed 2026-11-26 morning CT)
+
+- File: delta-2026-11-26-ig-am.jsonl (75 records, 53,697 B)
+- Lane: ig-for-you. Source report:
+  ig-for-you-sweep/reports/2026-11-26-AM.md.
+- All 75 shortcode-keyed; 0 duplicates skipped.
+- Verdicts: TEST 1, WATCH 1, LEARN-ONLY 3, CONTEXT-ONLY 70.
+- Strongest: mobile-agent-testers
+  (pierridotite/mobile-agent-testers, MIT) via
+  @simplifyinai, verdict TEST - 20 AI phone testers on
+  free GitHub runners, website mode fits Kit/GSE QA.
+  QuantPad WATCH. Two verified news items graded
+  LEARN-ONLY in the report's own notes (SpaceX Starmind
+  approval, FIFA cyberattack).
+- Zero inventory loss this run: all 55 inventoried-only
+  posts saved with codes. True unique after this delta:
+  14,802. Motif spot-verified: 75 lines, 16 keys in
+  canonical order, 0 em/en dashes, headline items
+  present. Running corpus total: 14,803 records.
