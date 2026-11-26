@@ -1,0 +1,115 @@
+{
+  "displayName": "gse-sovereign-v69-adk-agent",
+  "description": "Galaxy Sports Edge ADK ReasoningEngine with governed ALL_TRAFFIC egress via Agent Gateway, AGENT_IDENTITY SPIFFE SVIDs, fail-closed Model Armor, and 128-tool Cloud Run MCP spoke",
+  "spec": {
+    "identityType": "AGENT_IDENTITY",
+    "agentFramework": "google-adk",
+    "classMethods": [
+      {
+        "name": "async_create_session",
+        "apiMode": "async",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "user_id": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "query",
+        "apiMode": "",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "stream_query",
+        "apiMode": "stream",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string"
+            },
+            "user_id": {
+              "type": "string"
+            },
+            "session_id": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "packageSpec": {
+      "pickleObjectGcsUri": "gs://${PROJECT_ID}-${REGION}/agent_artifacts/agent_engine.pkl",
+      "dependencyFilesGcsUri": "gs://${PROJECT_ID}-${REGION}/agent_artifacts/dependencies.tar.gz",
+      "requirementsGcsUri": "gs://${PROJECT_ID}-${REGION}/agent_artifacts/requirements.txt",
+      "pythonVersion": "3.11"
+    },
+    "deploymentSpec": {
+      "env": [
+        {
+          "name": "GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY",
+          "value": "true"
+        },
+        {
+          "name": "GOOGLE_CLOUD_LOCATION",
+          "value": "us-central1"
+        },
+        {
+          "name": "VERTEXAI_LOCATION",
+          "value": "us-central1"
+        },
+        {
+          "name": "GOOGLE_GENAI_USE_ENTERPRISE",
+          "value": "1"
+        },
+        {
+          "name": "GOOGLE_GENAI_API_TRANSPORT",
+          "value": "rest"
+        },
+        {
+          "name": "OTEL_SERVICE_NAME",
+          "value": "gse-sovereign-v69-adk-agent"
+        },
+        {
+          "name": "ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS",
+          "value": "false"
+        },
+        {
+          "name": "GOOGLE_API_PREVENT_AGENT_TOKEN_SHARING_FOR_GCP_SERVICES",
+          "value": "False"
+        },
+        {
+          "name": "LIVE_BOARD",
+          "value": "false"
+        },
+        {
+          "name": "PUBLISH_LEDGER",
+          "value": "false"
+        },
+        {
+          "name": "PUBLIC_PICKS",
+          "value": "false"
+        },
+        {
+          "name": "PERFORMANCE_STATS",
+          "value": "false"
+        }
+      ],
+      "agentGatewayConfig": {
+        "agentToAnywhereConfig": {
+          "agentGateway": "projects/${PROJECT_NUMBER}/locations/${REGION}/agentGateways/${GATEWAY_ID}"
+        }
+      }
+    }
+  }
+}

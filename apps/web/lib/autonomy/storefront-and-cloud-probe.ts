@@ -16,6 +16,11 @@ export interface StorefrontAndCloudObservation {
   readonly cloudOrCronDriftDetected: boolean;
   readonly cloudDriftDetail: string | null;
   readonly imminentFilingDeadlines: readonly string[];
+  /** Pure read-only GCP Gemini Agent Platform (ACT / AgentGateway / UAP V2 / Model Armor) drift probe. */
+  readonly agentPlatformGovernanceDriftDetected?: boolean;
+  readonly agentPlatformGovernanceDriftDetail?: string | null;
+  /** Active MCP connector count loaded into workspace/agent context (budget <= 12). */
+  readonly activeMcpConnectorCount?: number | null;
 }
 
 const TRACKED_DEADLINES: ReadonlyArray<{
@@ -51,7 +56,10 @@ export function probeStorefrontAndCloudHealth(params: {
   const missingWhopUrls = whopEnvKeys.filter((k) => !(env[k] ?? "").trim()).length;
   const settledPackStillForSaleCount = catalog.filter((p) => {
     const expiredByBadge = /^FINAL\b/i.test(p.badge ?? "");
-    const expiredByWindow = Boolean(p.windowEndsUtc && !isPackWindowOpen(now, p.windowEndsUtc));
+    const maybeWindowEndsUtc = (p as { readonly windowEndsUtc?: string }).windowEndsUtc;
+    const expiredByWindow = maybeWindowEndsUtc
+      ? nowMs >= Date.parse(maybeWindowEndsUtc)
+      : Boolean(expiredByBadge && !isPackWindowOpen(p.windowSlot, now));
     return (expiredByBadge || expiredByWindow) && p.forSale !== false;
   }).length;
 
@@ -67,6 +75,17 @@ export function probeStorefrontAndCloudHealth(params: {
   const cloudDriftDetail = cloudOrCronDriftDetected
     ? env["GSE_CLOUD_CRON_DRIFT_DETAIL"] ?? "Cloud or Hermes cron drift reported by env probe."
     : null;
+
+  const agentPlatformGovernanceDriftDetected =
+    env["GSE_AGENT_PLATFORM_DRIFT"]?.trim().toLowerCase() === "true";
+  const agentPlatformGovernanceDriftDetail = agentPlatformGovernanceDriftDetected
+    ? env["GSE_AGENT_PLATFORM_DRIFT_DETAIL"] ??
+      "GCP Gemini Agent Platform governance drift detected (ACT/AgentGateway/UAP V2/Model Armor fail-closed check)."
+    : null;
+
+  const rawMcpCount = (env["GSE_ACTIVE_MCP_CONNECTORS"] ?? "").trim();
+  const parsedMcpCount = rawMcpCount ? Number.parseInt(rawMcpCount, 10) : NaN;
+  const activeMcpConnectorCount = Number.isFinite(parsedMcpCount) ? parsedMcpCount : null;
 
   const imminentFilingDeadlines: string[] = [];
   for (const d of TRACKED_DEADLINES) {
@@ -86,5 +105,8 @@ export function probeStorefrontAndCloudHealth(params: {
     cloudOrCronDriftDetected,
     cloudDriftDetail,
     imminentFilingDeadlines,
+    agentPlatformGovernanceDriftDetected,
+    agentPlatformGovernanceDriftDetail,
+    activeMcpConnectorCount,
   };
 }

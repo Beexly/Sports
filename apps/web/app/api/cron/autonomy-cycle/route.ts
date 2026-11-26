@@ -165,6 +165,9 @@ export async function GET(request: Request): Promise<NextResponse> {
     cronSecret,
     dryRun,
     maxActions: AUTONOMY_MAX_ACTIONS_PER_CYCLE,
+    now: new Date(),
+    forceDuringSleepWindow:
+      url.searchParams.get("force") === "1" || url.searchParams.get("force") === "true",
   });
 
   if (cycle.failedCount > 0) {

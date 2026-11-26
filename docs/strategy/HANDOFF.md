@@ -5,6 +5,20 @@ next role must do.
 
 ---
 
+## 2026-11-26 (GCP Gemini Agent Platform `us-central1` Reference Architecture, Fail-Closed ADK Guard, Autonomy Kernel Sleep/Governance Probes & 55-Connector MCP Partitioning)
+
+- **What changed**:
+  - Authored canonical Google Cloud **Gemini platform** manifests under `infra/gcp-agent-platform/` for `galaxysportsedge` (`us-central1`, `$110.47 + $70.70/mo` GEAR credits, zero live GCP mutations): `act-all-traffic.yaml` (`vpcEgress: ALL_TRAFFIC`, `/26` `PRIVATE` PSC-I subnet `10.20.1.0/26` with PGA, `additionalRoots: PUBLICLY_TRUSTED_ROOTS`), `agent-gateway.yaml` (Dual-Registry `global` + `us-central1`), `authz-extensions-and-policies.yaml` (`iapPolicyVersion: "V2"` `REQUEST_AUTHZ` + fail-closed Model Armor `CONTENT_AUTHZ` excluding `application/grpc`, omitting `loadBalancingScheme`/`iamEnforcementMode`), `uap-policy-v2-rules.json` (3-tier `"iap.googleapis.com/resources.egressViaIAP"` ruleset with `method == 'tools'` null-deref guard, empty `tool.name == ''` discovery guard, and paid-LLM `DENY`), `reasoning-engine-spec.json` (`AGENT_IDENTITY` SPIFFE + `GOOGLE_GENAI_API_TRANSPORT="rest"`), and dry-run-by-default `cloud-run-mcp-spoke-and-bootstrap.sh` (`ENDPOINT_TYPE_VM,ENDPOINT_TYPE_SWG` Cloud NAT + consolidated `googleapis` + 128-tool `JSONRPC` `/mcp` Cloud Run spoke).
+  - Implemented `intelligence/ops/adk_agent_platform_fail_closed_guard.py` (3-step NFKC + bounded recursive Base64/`0x`-hex unpacking `max_depth=3`, binary/control rejection, fail-closed Model Armor `MATCH_FOUND`/`PARTIAL`/`FAILURE`/`EXECUTION_SKIPPED` gate, `part.thought` filter, GSI `21 CFR 866.5830` clinical ring-fence, ADK `02:30-06:30 CT` Neon Sleep Window pre-tool guard, and 12-invariant `validate_gcp_agent_platform_manifests()`).
+  - Reconciled the 51-connector MCP directory (`mcp.json`, `vscode-mcp.json`, `claude-desktop-config.json`, `mcp_setup_guide.md`) + 4 GSE sovereign servers (`55` total) in `data/ops/mcp_51_connector_governance_manifest_2026.json` and updated `.mcp.json` (`8/12` active core servers including `gse-intelligence-mcp` and `cloudflare`, excluding `neon`/`postgres` from ambient autoload -> `-81.39%` prompt schema overhead, `21,060 -> 3,920` tokens/turn).
+  - Extended `apps/web/lib/autonomy/operating-kernel.ts`, `storefront-and-cloud-probe.ts` (also fixing the `windowEndsUtc` / `isPackWindowOpen` type + arg-order bug), `execute-autonomy-cycle.ts`, and `autonomy-cycle/route.ts` with pure owner-only `REVIEW_AGENT_PLATFORM_GOVERNANCE_DRIFT` (`P1`) and `TRIM_MCP_CONNECTOR_TOKEN_BLOAT` (`P2`) advisories plus defense-in-depth `skipped_sleep_window` (`02:30-06:30 CT`) actuator protection.
+  - Published pure 7-bit ASCII architecture blueprint `docs/engine/research/2026-11-26/GCP-GEMINI-AGENT-PLATFORM-AND-AUTONOMY-KERNEL-ARCHITECTURE-2026-11-26.md` and trainer feed `brain/feeds/2026-11-26/agent_platform_architecture_and_autonomy_kernel_2026_11_26.jsonl`.
+- **What was proven**: `autonomy-kernel.test.ts` + `autonomy-executor.test.ts` (`34/34` passed), `npm run nova:cycle:dry` (`exit 0`, `stateChanged: false`), `pytest` (`test_gcp_agent_platform_and_mcp_governance.py`, `test_wave_consumption_proofs.py`, `test_sovereign_v69` -- `18/18` passed), `10/10` structure consistency checks, `39/39` `npm run guardrails`, and `12/12` Agent Platform manifest invariants.
+- **What was NOT done**: Zero live GCP mutations (`APPLY_MODE="false"` dry-run preserved pending explicit founder IAM/UAP approval); zero public gate flips or sacred file edits.
+- **Next role must do**: When ready to provision on GCP `galaxysportsedge` (`us-central1`), review IAM/`roles/iap.egressor` bindings and invoke `infra/gcp-agent-platform/cloud-run-mcp-spoke-and-bootstrap.sh --apply-with-human-approval`.
+
+---
+
 ## 2026-11-26 (Verification-Before-Completion Audit: Full `@sports/prediction-engine` Strict `tsc --noEmit`, MCP 128-Tool `tools/list` Parity, `STATUS_FINAL` Sealed Dossier Backfill & `next build` Exit 0)
 
 - **What changed**:

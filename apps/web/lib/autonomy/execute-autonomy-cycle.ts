@@ -22,6 +22,7 @@ import {
   AUTONOMY_MAX_ACTIONS_PER_CYCLE,
   AUTONOMY_SAFE_CRON_TARGETS,
 } from "@/lib/autonomy/safe-cron-targets";
+import { isNeonSleepWindow } from "@/lib/cron/neon-sleep-window";
 
 /** Cron paths the executor is allowed to invoke. Anything else is skipped. */
 export const EXECUTABLE_CRON_TARGETS = {
@@ -80,6 +81,7 @@ export type AutonomyActStatus =
   | "skipped_owner"
   | "skipped_not_executable"
   | "skipped_dry_run"
+  | "skipped_sleep_window"
   | "skipped_cap"
   | "failed"
   | "skipped_duplicate";
@@ -130,6 +132,10 @@ export interface ExecuteAutonomyCycleOptions {
   readonly fetchImpl?: AutonomyFetch;
   /** Request timeout ms per cron call (default 90_000). */
   readonly timeoutMs?: number;
+  /** Optional evaluation clock for defense-in-depth Neon Sleep Window (02:30-06:30 CT) enforcement. */
+  readonly now?: Date;
+  /** Explicit founder override for Neon Sleep Window inside executor. */
+  readonly forceDuringSleepWindow?: boolean;
 }
 
 function resolveBaseUrl(raw: string): string {
@@ -326,6 +332,10 @@ export async function executeAutonomyCycle(
     });
   }
 
+  const sleepBlocked =
+    options.now !== undefined &&
+    isNeonSleepWindow(options.now, options.forceDuringSleepWindow ? "1" : null);
+
   for (const action of toRun) {
     const path = executableTargetFor(action)!;
     if (dryRun) {
@@ -337,6 +347,20 @@ export async function executeAutonomyCycle(
         httpStatus: null,
         ok: true,
         detail: "dryRun=true — no network",
+        elapsedMs: 0,
+      });
+      continue;
+    }
+
+    if (sleepBlocked) {
+      acts.push({
+        kind: action.kind,
+        title: action.title,
+        target: path,
+        status: "skipped_sleep_window",
+        httpStatus: null,
+        ok: true,
+        detail: "neon_sleep_window_0230_0630_ct — zero DB wakeups",
         elapsedMs: 0,
       });
       continue;

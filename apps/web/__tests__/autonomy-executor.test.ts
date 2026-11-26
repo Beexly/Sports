@@ -282,4 +282,50 @@ describe("executeAutonomyCycle", () => {
         .every((a) => a.status === "skipped_owner"),
     ).toBe(true);
   });
+
+  it("enforces defense-in-depth Neon Sleep Window (02:30-06:30 CT / 08:30-12:30 UTC) without waking DB", async () => {
+    const fetchImpl = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    const plan = planAutonomyCycle(
+      baseObs({
+        ingestionAgeMinutes: 200,
+        ingestionOk: false,
+        settlementBand: "CRITICAL",
+        settlementOverdue: 8,
+        storefrontAndCloud: {
+          whopApiKeyPresent: true,
+          whopPaidCheckoutGapCount: 0,
+          aiGatewayKeyPresent: true,
+          nousFreePromoExpiringOrExpired: false,
+          cloudOrCronDriftDetected: false,
+          cloudDriftDetail: null,
+          imminentFilingDeadlines: [],
+          agentPlatformGovernanceDriftDetected: true,
+          agentPlatformGovernanceDriftDetail: "UAP V2 drift",
+          activeMcpConnectorCount: 51,
+        },
+      }),
+    );
+
+    // 2026-11-26T09:30:00Z == 03:30 America/Chicago (inside 02:30-06:30 CT sleep window)
+    const sleepResult = await executeAutonomyCycle({
+      plan,
+      baseUrl: "https://www.galaxysportsedge.com",
+      cronSecret: "test-secret",
+      dryRun: false,
+      now: new Date("2026-11-26T09:30:00.000Z"),
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+    });
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(sleepResult.executedCount).toBe(0);
+    expect(sleepResult.acts.some((a) => a.status === "skipped_sleep_window")).toBe(true);
+    expect(
+      sleepResult.acts
+        .filter(
+          (a) =>
+            a.kind === "REVIEW_AGENT_PLATFORM_GOVERNANCE_DRIFT" ||
+            a.kind === "TRIM_MCP_CONNECTOR_TOKEN_BLOAT",
+        )
+        .every((a) => a.status === "skipped_owner"),
+    ).toBe(true);
+  });
 });

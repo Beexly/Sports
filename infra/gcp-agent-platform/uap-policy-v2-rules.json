@@ -1,0 +1,174 @@
+{
+  "schema": "gse-uap-policy-v2-bundle-v1",
+  "permission_fqdn": "iap.googleapis.com/resources.egressViaIAP",
+  "tiers": {
+    "tier1_organization_guardrails": {
+      "name": "organizations/${ORG_ID}/locations/global/accessPolicies/gse-org-security-guardrails",
+      "displayName": "GSE Organization Zero-Trust & Zero-Waste Egress Guardrails",
+      "details": {
+        "rules": [
+          {
+            "description": "ALLOW essential startup mTLS and OpenTelemetry endpoints required for Agent Runtime container initialization",
+            "effect": "ALLOW",
+            "principals": [
+              "principalSet://agents.global.org-${ORG_ID}.system.id.goog/*"
+            ],
+            "operation": {
+              "permissions": [
+                "iap.googleapis.com/resources.egressViaIAP"
+              ]
+            },
+            "conditions": {
+              "iap.googleapis.com": {
+                "title": "allow_essential_agent_startup_telemetry",
+                "expression": "(destination.is_registered == false) && (destination.unregistered.host in ['telemetry.mtls.googleapis.com', 'trace.mtls.googleapis.com', 'logging.googleapis.com', 'monitoring.googleapis.com', 'cloudtrace.googleapis.com', 'telemetry.googleapis.com'])"
+              }
+            }
+          },
+          {
+            "description": "DENY unapproved paid external LLM APIs across unregistered hosts (AGENTS.md Doctrine 5 Zero-Waste Cost Doctrine)",
+            "effect": "DENY",
+            "principals": [
+              "principalSet://agents.global.org-${ORG_ID}.system.id.goog/*"
+            ],
+            "operation": {
+              "permissions": [
+                "iap.googleapis.com/resources.egressViaIAP"
+              ]
+            },
+            "conditions": {
+              "iap.googleapis.com": {
+                "title": "deny_unapproved_external_paid_llms",
+                "expression": "(destination.is_registered == false) && ((destination.unregistered.host in ['api.openai.com', 'api.anthropic.com', 'api.cohere.ai']) || (destination.unregistered.host.endsWith('.openai.com')) || (destination.unregistered.host.endsWith('.anthropic.com')) || (destination.unregistered.host.endsWith('.cohere.ai')))"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tier2_folder_platform_defaults": {
+      "name": "folders/${FOLDER_ID}/locations/global/accessPolicies/gse-folder-platform-defaults",
+      "displayName": "GSE Platform Defaults (Consolidated googleapis + Read-Only 128-Tool MCP Discovery)",
+      "details": {
+        "rules": [
+          {
+            "description": "ALLOW consolidated Google Cloud APIs endpoint registered in Agent Registry",
+            "effect": "ALLOW",
+            "principals": [
+              "principalSet://agents.global.org-${ORG_ID}.system.id.goog/attribute.platform/aiplatform"
+            ],
+            "operation": {
+              "permissions": [
+                "iap.googleapis.com/resources.egressViaIAP"
+              ]
+            },
+            "conditions": {
+              "iap.googleapis.com": {
+                "title": "allow_consolidated_googleapis",
+                "expression": "(destination.is_registered == true) && (destination.agent_registry.resource_type == 'ENDPOINT') && (destination.agent_registry.endpoint.name in ['googleapis', 'projects/${PROJECT_ID}/locations/${REGION}/endpoints/googleapis', 'projects/${PROJECT_NUMBER}/locations/${REGION}/endpoints/googleapis'])"
+              }
+            }
+          },
+          {
+            "description": "ALLOW read-only MCP tool execution and initialize/tools/list discovery (empty tool.name + method=='tools' null-dereference guard)",
+            "effect": "ALLOW",
+            "principals": [
+              "principalSet://agents.global.org-${ORG_ID}.system.id.goog/attribute.platform/aiplatform"
+            ],
+            "operation": {
+              "permissions": [
+                "iap.googleapis.com/resources.egressViaIAP"
+              ]
+            },
+            "conditions": {
+              "iap.googleapis.com": {
+                "title": "allow_readonly_gse_intelligence_mcp",
+                "expression": "(destination.is_registered == true) && (destination.agent_registry.resource_type == 'MCP_SERVER') && (destination.agent_registry.project_id == '${MCP_PROJECT_ID}') && (destination.agent_registry.mcp_server.method == 'tools') && ((destination.agent_registry.mcp_server.tool.name == '') || (destination.agent_registry.mcp_server.tool.annotations.read_only_hint == true))"
+              }
+            }
+          },
+          {
+            "description": "ALLOW read-only MCP resources/prompts inspection without dereferencing null tool struct",
+            "effect": "ALLOW",
+            "principals": [
+              "principalSet://agents.global.org-${ORG_ID}.system.id.goog/attribute.platform/aiplatform"
+            ],
+            "operation": {
+              "permissions": [
+                "iap.googleapis.com/resources.egressViaIAP"
+              ]
+            },
+            "conditions": {
+              "iap.googleapis.com": {
+                "title": "allow_gse_mcp_prompts_and_resources",
+                "expression": "(destination.is_registered == true) && (destination.agent_registry.resource_type == 'MCP_SERVER') && (destination.agent_registry.project_id == '${MCP_PROJECT_ID}') && (destination.agent_registry.mcp_server.method in ['prompts', 'resources'])"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tier3_project_workload_egress": {
+      "name": "projects/${PROJECT_NUMBER}/locations/global/accessPolicies/gse-project-agent-egress",
+      "displayName": "GSE Sovereign ReasoningEngine Scoped Egress (128-Tool MCP + Sanctioned Free Sports/Scholarly Feeds)",
+      "details": {
+        "rules": [
+          {
+            "description": "ALLOW specific GSE Sovereign ReasoningEngine SPIFFE identity to invoke all verified simulation/evaluation tools on gse-intelligence-mcp",
+            "effect": "ALLOW",
+            "principals": [
+              "principal://agents.global.org-${ORG_ID}.system.id.goog/resources/aiplatform/projects/${PROJECT_NUMBER}/locations/${REGION}/reasoningEngines/${ENGINE_ID}"
+            ],
+            "operation": {
+              "permissions": [
+                "iap.googleapis.com/resources.egressViaIAP"
+              ]
+            },
+            "conditions": {
+              "iap.googleapis.com": {
+                "title": "allow_sovereign_engine_mcp_tools",
+                "expression": "(destination.is_registered == true) && (destination.agent_registry.resource_type == 'MCP_SERVER') && (destination.agent_registry.mcp_server.name == 'projects/${MCP_PROJECT_ID}/locations/${REGION}/mcpServers/gse-intelligence-mcp') && (destination.agent_registry.mcp_server.method == 'tools') && ((destination.agent_registry.mcp_server.tool.name == '') || (destination.agent_registry.mcp_server.tool.annotations.destructive_hint == false))"
+              }
+            }
+          },
+          {
+            "description": "ALLOW read-only GET egress to unauthenticated PrizePicks, Underdog v2, and ESPN public sports feeds with strict path boundary normalization",
+            "effect": "ALLOW",
+            "principals": [
+              "principal://agents.global.org-${ORG_ID}.system.id.goog/resources/aiplatform/projects/${PROJECT_NUMBER}/locations/${REGION}/reasoningEngines/${ENGINE_ID}"
+            ],
+            "operation": {
+              "permissions": [
+                "iap.googleapis.com/resources.egressViaIAP"
+              ]
+            },
+            "conditions": {
+              "iap.googleapis.com": {
+                "title": "allow_sanctioned_readonly_sports_feeds",
+                "expression": "(destination.is_registered == false) && (destination.unregistered.method == 'GET') && (((destination.unregistered.host == 'partner-api.prizepicks.com') && ((destination.unregistered.path == '/projections') || (destination.unregistered.path.startsWith('/projections?')))) || ((destination.unregistered.host == 'api.underdogfantasy.com') && ((destination.unregistered.path == '/v2/over_under_lines') || (destination.unregistered.path.startsWith('/v2/over_under_lines?')))) || ((destination.unregistered.host == 'site.api.espn.com') && (destination.unregistered.path.startsWith('/apis/site/v2/sports/'))))"
+              }
+            }
+          },
+          {
+            "description": "ALLOW scholarly MCP discovery/retrieval against OpenAlex and alphaXiv /mcp endpoints",
+            "effect": "ALLOW",
+            "principals": [
+              "principal://agents.global.org-${ORG_ID}.system.id.goog/resources/aiplatform/projects/${PROJECT_NUMBER}/locations/${REGION}/reasoningEngines/${ENGINE_ID}"
+            ],
+            "operation": {
+              "permissions": [
+                "iap.googleapis.com/resources.egressViaIAP"
+              ]
+            },
+            "conditions": {
+              "iap.googleapis.com": {
+                "title": "allow_scholarly_openalex_and_alphaxiv_mcp",
+                "expression": "(destination.is_registered == false) && (destination.unregistered.method in ['GET', 'POST']) && (((destination.unregistered.host == 'mcp.openalex.org') && ((destination.unregistered.path == '/mcp') || (destination.unregistered.path.startsWith('/mcp?')))) || ((destination.unregistered.host == 'api.alphaxiv.org') && ((destination.unregistered.path == '/mcp/v1') || (destination.unregistered.path.startsWith('/mcp/v1?')))))"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

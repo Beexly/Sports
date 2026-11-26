@@ -504,4 +504,61 @@ describe("settlement learning loop", () => {
     expect(promo!.autonomousSafe).toBe(false);
     expect(plan.introspection.refuseDefaultHeld).toBe(true);
   });
+
+  it("routes REVIEW_AGENT_PLATFORM_GOVERNANCE_DRIFT (P1) and TRIM_MCP_CONNECTOR_TOKEN_BLOAT (P2) strictly to ownerQueue", () => {
+    const scBloated = probeStorefrontAndCloudHealth({
+      now: new Date("2026-11-26T18:00:00Z"),
+      env: {
+        WHOP_API_KEY: "whop_present",
+        WHOP_CHECKOUT_PRIMETIME_STANDARD: "https://whop.com/p1",
+        WHOP_CHECKOUT_SUNDAY_STANDARD: "https://whop.com/p2",
+        WHOP_CHECKOUT_MEMBERSHIP_FOUNDING: "https://whop.com/p3",
+        AI_GATEWAY_API_KEY: "gw_present",
+        GSE_AGENT_PLATFORM_DRIFT: "true",
+        GSE_AGENT_PLATFORM_DRIFT_DETAIL: "Model Armor EXECUTION_SKIPPED fail-open detected on us-central1",
+        GSE_ACTIVE_MCP_CONNECTORS: "51",
+      },
+      catalog: [],
+    });
+
+    const plan = planAutonomyCycle(
+      baseObs({
+        observedAt: "2026-11-26T18:00:00.000Z",
+        storefrontAndCloud: scBloated,
+      }),
+    );
+
+    const agwAct = plan.ownerQueue.find((a) => a.kind === "REVIEW_AGENT_PLATFORM_GOVERNANCE_DRIFT");
+    expect(agwAct).toBeDefined();
+    expect(agwAct!.severity).toBe("P1");
+    expect(agwAct!.requiresOwner).toBe(true);
+    expect(agwAct!.autonomousSafe).toBe(false);
+    expect(agwAct!.detail).toContain("Model Armor EXECUTION_SKIPPED");
+    expect(plan.autonomousQueue.some((a) => a.kind === "REVIEW_AGENT_PLATFORM_GOVERNANCE_DRIFT")).toBe(false);
+    expect(plan.introspection.contradictions.some((c) => c.includes("Agent Platform fail-closed"))).toBe(true);
+
+    const mcpAct = plan.ownerQueue.find((a) => a.kind === "TRIM_MCP_CONNECTOR_TOKEN_BLOAT");
+    expect(mcpAct).toBeDefined();
+    expect(mcpAct!.severity).toBe("P2");
+    expect(mcpAct!.requiresOwner).toBe(true);
+    expect(mcpAct!.autonomousSafe).toBe(false);
+    expect(mcpAct!.title).toContain("51/12");
+    expect(plan.autonomousQueue.some((a) => a.kind === "TRIM_MCP_CONNECTOR_TOKEN_BLOAT")).toBe(false);
+
+    const scTrimmed = probeStorefrontAndCloudHealth({
+      now: new Date("2026-11-26T18:00:00Z"),
+      env: {
+        WHOP_API_KEY: "whop_present",
+        WHOP_CHECKOUT_PRIMETIME_STANDARD: "https://whop.com/p1",
+        WHOP_CHECKOUT_SUNDAY_STANDARD: "https://whop.com/p2",
+        WHOP_CHECKOUT_MEMBERSHIP_FOUNDING: "https://whop.com/p3",
+        AI_GATEWAY_API_KEY: "gw_present",
+        GSE_ACTIVE_MCP_CONNECTORS: "8",
+      },
+      catalog: [],
+    });
+    const cleanPlan = planAutonomyCycle(baseObs({ storefrontAndCloud: scTrimmed }));
+    expect(cleanPlan.actions.some((a) => a.kind === "TRIM_MCP_CONNECTOR_TOKEN_BLOAT")).toBe(false);
+    expect(cleanPlan.actions.some((a) => a.kind === "REVIEW_AGENT_PLATFORM_GOVERNANCE_DRIFT")).toBe(false);
+  });
 });

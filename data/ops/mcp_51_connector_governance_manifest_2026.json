@@ -1,0 +1,572 @@
+{
+  "schema": "gse_mcp_connector_governance_v1",
+  "as_of_date": "2026-11-26",
+  "source_files_reconciled": [
+    "mcp.json (51 connectors)",
+    "vscode-mcp.json (51 connectors)",
+    "claude-desktop-config.json (51 connectors)",
+    "mcp_setup_guide.md (51-Server Directory)",
+    ".mcp.json (GSE Sovereign Core)"
+  ],
+  "attached_directory_count": 51,
+  "total_cataloged_connectors": 55,
+  "active_workspace_connector_budget": 12,
+  "active_workspace_connector_count": 8,
+  "estimated_unpartitioned_prompt_tokens": 21060,
+  "estimated_active_workspace_prompt_tokens": 3920,
+  "prompt_token_savings_per_turn": 17140,
+  "prompt_token_reduction_pct": 81.39,
+  "neon_sleep_window_rule": "02:30-06:30 America/Chicago (08:30-12:30 UTC) - neon and postgres MCP connectors excluded from ambient workspace autoload",
+  "connectors": [
+    {
+      "id": "airtable",
+      "tier": "EXCLUDED_OS_OR_UNPROVISIONED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "DEFAULT_DENY_UNPROVISIONED",
+      "estimated_schema_tokens": 350,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "apple-notes",
+      "tier": "EXCLUDED_OS_OR_UNPROVISIONED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "DEFAULT_DENY_UNPROVISIONED",
+      "estimated_schema_tokens": 350,
+      "os_restriction": "macos_only_applescript"
+    },
+    {
+      "id": "atlassian-rovo",
+      "tier": "EXCLUDED_OS_OR_UNPROVISIONED",
+      "transport": "http",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "DEFAULT_DENY_UNPROVISIONED",
+      "estimated_schema_tokens": 350,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "aws",
+      "tier": "ON_DEMAND_CLOUD_DEVOPS",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "OWNER_GATED_PER_AGENT_SPIFFE_ALLOW",
+      "estimated_schema_tokens": 410,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "azure",
+      "tier": "ON_DEMAND_CLOUD_DEVOPS",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "OWNER_GATED_PER_AGENT_SPIFFE_ALLOW",
+      "estimated_schema_tokens": 410,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "bigquery",
+      "tier": "RESTRICTED_READONLY_SLEEP_GUARDED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_OUTSIDE_NEON_SLEEP_0230_0630_CT",
+      "estimated_schema_tokens": 380,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "brave-search",
+      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_HARVESTER_SPOKE",
+      "estimated_schema_tokens": 340,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "chroma",
+      "tier": "RESTRICTED_READONLY_SLEEP_GUARDED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_OUTSIDE_NEON_SLEEP_0230_0630_CT",
+      "estimated_schema_tokens": 380,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "cloudflare",
+      "tier": "ACTIVE_CORE_WORKSPACE",
+      "transport": "http",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_REGISTERED_OR_SANCTIONED_READONLY",
+      "estimated_schema_tokens": 420,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "context7",
+      "tier": "ACTIVE_CORE_WORKSPACE",
+      "transport": "http",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_REGISTERED_OR_SANCTIONED_READONLY",
+      "estimated_schema_tokens": 420,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "deepsearch",
+      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_HARVESTER_SPOKE",
+      "estimated_schema_tokens": 340,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "discord",
+      "tier": "EXCLUDED_OS_OR_UNPROVISIONED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "DEFAULT_DENY_UNPROVISIONED",
+      "estimated_schema_tokens": 350,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "docker",
+      "tier": "ON_DEMAND_CLOUD_DEVOPS",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "OWNER_GATED_PER_AGENT_SPIFFE_ALLOW",
+      "estimated_schema_tokens": 410,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "everything",
+      "tier": "EXCLUDED_OS_OR_UNPROVISIONED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "DEFAULT_DENY_UNPROVISIONED",
+      "estimated_schema_tokens": 350,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "exa",
+      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_HARVESTER_SPOKE",
+      "estimated_schema_tokens": 340,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "fetch",
+      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_HARVESTER_SPOKE",
+      "estimated_schema_tokens": 340,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "figma",
+      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "transport": "http",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_HARVESTER_SPOKE",
+      "estimated_schema_tokens": 340,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "filesystem",
+      "tier": "ON_DEMAND_CLOUD_DEVOPS",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "OWNER_GATED_PER_AGENT_SPIFFE_ALLOW",
+      "estimated_schema_tokens": 410,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "firecrawl",
+      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_HARVESTER_SPOKE",
+      "estimated_schema_tokens": 340,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "git",
+      "tier": "ON_DEMAND_CLOUD_DEVOPS",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "OWNER_GATED_PER_AGENT_SPIFFE_ALLOW",
+      "estimated_schema_tokens": 410,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "github",
+      "tier": "ACTIVE_CORE_WORKSPACE",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_REGISTERED_OR_SANCTIONED_READONLY",
+      "estimated_schema_tokens": 420,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "gitlab",
+      "tier": "ON_DEMAND_CLOUD_DEVOPS",
+      "transport": "http",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "OWNER_GATED_PER_AGENT_SPIFFE_ALLOW",
+      "estimated_schema_tokens": 410,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "google-drive",
+      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_HARVESTER_SPOKE",
+      "estimated_schema_tokens": 340,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "google-maps",
+      "tier": "EXCLUDED_OS_OR_UNPROVISIONED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "DEFAULT_DENY_UNPROVISIONED",
+      "estimated_schema_tokens": 350,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "gse-intelligence-mcp",
+      "tier": "ACTIVE_CORE_WORKSPACE",
+      "transport": "stdio",
+      "in_attached_51_directory": false,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_REGISTERED_OR_SANCTIONED_READONLY",
+      "estimated_schema_tokens": 980,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "kubernetes",
+      "tier": "ON_DEMAND_CLOUD_DEVOPS",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "OWNER_GATED_PER_AGENT_SPIFFE_ALLOW",
+      "estimated_schema_tokens": 410,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "linear",
+      "tier": "ON_DEMAND_CLOUD_DEVOPS",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "OWNER_GATED_PER_AGENT_SPIFFE_ALLOW",
+      "estimated_schema_tokens": 410,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "memory",
+      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_HARVESTER_SPOKE",
+      "estimated_schema_tokens": 340,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "mongodb",
+      "tier": "RESTRICTED_READONLY_SLEEP_GUARDED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_OUTSIDE_NEON_SLEEP_0230_0630_CT",
+      "estimated_schema_tokens": 380,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "mysql",
+      "tier": "EXCLUDED_OS_OR_UNPROVISIONED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "DEFAULT_DENY_UNPROVISIONED",
+      "estimated_schema_tokens": 350,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "n8n",
+      "tier": "EXCLUDED_OS_OR_UNPROVISIONED",
+      "transport": "http",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "DEFAULT_DENY_UNPROVISIONED",
+      "estimated_schema_tokens": 350,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "neon",
+      "tier": "RESTRICTED_READONLY_SLEEP_GUARDED",
+      "transport": "http",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": true,
+      "uap_v2_policy": "ALLOW_READONLY_OUTSIDE_NEON_SLEEP_0230_0630_CT",
+      "estimated_schema_tokens": 380,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "notion",
+      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "transport": "http",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_HARVESTER_SPOKE",
+      "estimated_schema_tokens": 340,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "obsidian",
+      "tier": "EXCLUDED_OS_OR_UNPROVISIONED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "DEFAULT_DENY_UNPROVISIONED",
+      "estimated_schema_tokens": 350,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "openalex",
+      "tier": "ACTIVE_CORE_WORKSPACE",
+      "transport": "http",
+      "in_attached_51_directory": false,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_REGISTERED_OR_SANCTIONED_READONLY",
+      "estimated_schema_tokens": 420,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "opentelemetry",
+      "tier": "ON_DEMAND_CLOUD_DEVOPS",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "OWNER_GATED_PER_AGENT_SPIFFE_ALLOW",
+      "estimated_schema_tokens": 410,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "playwright",
+      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_HARVESTER_SPOKE",
+      "estimated_schema_tokens": 340,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "postgres",
+      "tier": "RESTRICTED_READONLY_SLEEP_GUARDED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": true,
+      "uap_v2_policy": "ALLOW_READONLY_OUTSIDE_NEON_SLEEP_0230_0630_CT",
+      "estimated_schema_tokens": 380,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "posthog",
+      "tier": "ACTIVE_CORE_WORKSPACE",
+      "transport": "http",
+      "in_attached_51_directory": false,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_REGISTERED_OR_SANCTIONED_READONLY",
+      "estimated_schema_tokens": 420,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "puppeteer",
+      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_HARVESTER_SPOKE",
+      "estimated_schema_tokens": 340,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "qdrant",
+      "tier": "RESTRICTED_READONLY_SLEEP_GUARDED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_OUTSIDE_NEON_SLEEP_0230_0630_CT",
+      "estimated_schema_tokens": 380,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "redis",
+      "tier": "RESTRICTED_READONLY_SLEEP_GUARDED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_OUTSIDE_NEON_SLEEP_0230_0630_CT",
+      "estimated_schema_tokens": 380,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "sentry",
+      "tier": "ACTIVE_CORE_WORKSPACE",
+      "transport": "http",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_REGISTERED_OR_SANCTIONED_READONLY",
+      "estimated_schema_tokens": 420,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "sequential-thinking",
+      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_HARVESTER_SPOKE",
+      "estimated_schema_tokens": 340,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "serpapi",
+      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_HARVESTER_SPOKE",
+      "estimated_schema_tokens": 340,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "slack",
+      "tier": "EXCLUDED_OS_OR_UNPROVISIONED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "DEFAULT_DENY_UNPROVISIONED",
+      "estimated_schema_tokens": 350,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "snowflake",
+      "tier": "EXCLUDED_OS_OR_UNPROVISIONED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "DEFAULT_DENY_UNPROVISIONED",
+      "estimated_schema_tokens": 350,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "sqlite",
+      "tier": "RESTRICTED_READONLY_SLEEP_GUARDED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_OUTSIDE_NEON_SLEEP_0230_0630_CT",
+      "estimated_schema_tokens": 380,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "supabase",
+      "tier": "EXCLUDED_OS_OR_UNPROVISIONED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "DEFAULT_DENY_UNPROVISIONED",
+      "estimated_schema_tokens": 350,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "tavily",
+      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_HARVESTER_SPOKE",
+      "estimated_schema_tokens": 340,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "terraform",
+      "tier": "ON_DEMAND_CLOUD_DEVOPS",
+      "transport": "http",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "OWNER_GATED_PER_AGENT_SPIFFE_ALLOW",
+      "estimated_schema_tokens": 410,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "time",
+      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_READONLY_HARVESTER_SPOKE",
+      "estimated_schema_tokens": 340,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "todoist",
+      "tier": "EXCLUDED_OS_OR_UNPROVISIONED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "DEFAULT_DENY_UNPROVISIONED",
+      "estimated_schema_tokens": 350,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "vercel",
+      "tier": "ACTIVE_CORE_WORKSPACE",
+      "transport": "http",
+      "in_attached_51_directory": false,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "ALLOW_REGISTERED_OR_SANCTIONED_READONLY",
+      "estimated_schema_tokens": 420,
+      "os_restriction": "cross_platform"
+    },
+    {
+      "id": "zendesk",
+      "tier": "EXCLUDED_OS_OR_UNPROVISIONED",
+      "transport": "stdio",
+      "in_attached_51_directory": true,
+      "sleep_window_blocked_0230_0630_ct": false,
+      "uap_v2_policy": "DEFAULT_DENY_UNPROVISIONED",
+      "estimated_schema_tokens": 350,
+      "os_restriction": "cross_platform"
+    }
+  ]
+}

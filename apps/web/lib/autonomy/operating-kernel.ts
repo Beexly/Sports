@@ -59,7 +59,10 @@ export type AutonomyActionKind =
   | "REVIEW_EPISTEMIC_CALIBRATION_DRIFT"
   // Pure owner advisories for live /dfs salary/sidecar wiring & 3-leg challenger promotion
   | "WIRE_LIVE_DFS_SALARY_OR_ML_SIDECAR"
-  | "PROMOTE_THREE_LEG_CHALLENGER_MODEL";
+  | "PROMOTE_THREE_LEG_CHALLENGER_MODEL"
+  // GCP Gemini Agent Platform fail-closed governance & 51-connector MCP token-budget advisories
+  | "REVIEW_AGENT_PLATFORM_GOVERNANCE_DRIFT"
+  | "TRIM_MCP_CONNECTOR_TOKEN_BLOAT";
 
 export interface AutonomyAction {
   readonly kind: AutonomyActionKind;
@@ -138,6 +141,9 @@ export const FREE_SPINE_SLA_MINUTES = 120;
 
 /** Wave 14/16 compound-fabric index freshness ceiling (minutes). */
 export const COMPOUND_FABRIC_SLA_MINUTES = 360;
+
+/** Maximum active MCP servers loaded simultaneously before schema token bloat triggers owner trim advisory. */
+export const MCP_ACTIVE_CONNECTOR_BUDGET = 12;
 
 export interface AutonomyIntrospection {
   readonly honestyScore: number; // 0..100
@@ -561,6 +567,37 @@ export function planAutonomyCycle(obs: AutonomyObservation): AutonomyPlan {
         autonomousSafe: false,
       });
     }
+    if (sc.agentPlatformGovernanceDriftDetected === true) {
+      severity = worse(severity, "P1");
+      actions.push({
+        kind: "REVIEW_AGENT_PLATFORM_GOVERNANCE_DRIFT",
+        priority: 730,
+        severity: "P1",
+        title: "Remediate GCP Gemini Agent Platform fail-closed governance drift",
+        detail:
+          sc.agentPlatformGovernanceDriftDetail ??
+          "Agent Gateway / ACT / UAP Policy V2 / Model Armor fail-closed invariant drifted in us-central1. Review infra/gcp-agent-platform manifests.",
+        target: "infra:gcp-agent-platform:uap-and-model-armor",
+        requiresOwner: true,
+        autonomousSafe: false,
+      });
+    }
+    if (
+      typeof sc.activeMcpConnectorCount === "number" &&
+      sc.activeMcpConnectorCount > MCP_ACTIVE_CONNECTOR_BUDGET
+    ) {
+      severity = worse(severity, "P2");
+      actions.push({
+        kind: "TRIM_MCP_CONNECTOR_TOKEN_BLOAT",
+        priority: 290,
+        severity: "P2",
+        title: `Trim active MCP connectors (${sc.activeMcpConnectorCount}/${MCP_ACTIVE_CONNECTOR_BUDGET} budget)`,
+        detail: `Active MCP servers (${sc.activeMcpConnectorCount}) exceed the ${MCP_ACTIVE_CONNECTOR_BUDGET}-connector workspace cap, burning upfront tool-schema prompt tokens and risking sleep-window DB wakeups.`,
+        target: "ops:mcp:active-connector-budget",
+        requiresOwner: true,
+        autonomousSafe: false,
+      });
+    }
   }
 
   if (obs.epistemicCalibrationDriftDetected === true) {
@@ -765,6 +802,9 @@ function introspect(
   }
   if ((obs.storefrontAndCloud?.settledPackStillForSaleCount ?? 0) > 0) {
     contradictions.push("Settled FINAL pack still marked forSale in storefront catalog -- commercial quarantine required.");
+  }
+  if (obs.storefrontAndCloud?.agentPlatformGovernanceDriftDetected === true) {
+    contradictions.push("GCP Gemini Agent Platform fail-closed governance drift detected -- owner remediation required.");
   }
 
   const growthEdges: string[] = [];

@@ -1,5 +1,12 @@
 {
   "mcpServers": {
+    "gse-intelligence-mcp": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "intelligence.mcp.gse_intelligence_mcp_server"
+      ]
+    },
     "github": {
       "type": "http",
       "url": "https://api.githubcopilot.com/mcp/"
@@ -23,6 +30,10 @@
     "openalex": {
       "type": "http",
       "url": "https://mcp.openalex.org/mcp"
+    },
+    "cloudflare": {
+      "type": "http",
+      "url": "https://mcp.cloudflare.com/mcp"
     }
   }
 }

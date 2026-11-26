@@ -1,0 +1,59 @@
+# Canonical AuthzExtension & AuthzPolicy Bundle - GSE Sovereign Agent Platform
+# Invariants enforced:
+#   1. Omit loadBalancingScheme and iamEnforcementMode when targeting an AgentGateway.
+#   2. Attach <= 4 CUSTOM AuthzPolicy resources per AgentGateway (here: 2 = IAP V2 REQUEST_AUTHZ + Model Armor CONTENT_AUTHZ).
+#   3. Strip trailing dots on service/authority FQDNs.
+#   4. Exclude binary application/grpc streams on CONTENT_AUTHZ while ADK runs GOOGLE_GENAI_API_TRANSPORT="rest".
+#   5. Administer Model Armor template in us-central1 (ignorePartialInvocationFailures = false) and call regional modelarmor.${REGION}.rep.googleapis.com:443.
+---
+# 1. IAP V2 Request Authorization Extension (networkservices.googleapis.com/v1)
+name: projects/${PROJECT_NUMBER}/locations/${REGION}/authzExtensions/gse-iap-request-authz-ext
+authority: iap.googleapis.com
+service: iap.googleapis.com
+timeout: 1s
+failOpen: false
+forwardHeaders:
+  - Authorization
+metadata:
+  iapPolicyVersion: "V2"
+---
+# 2. IAP V2 Request Authorization Policy (networksecurity.googleapis.com/v1)
+name: projects/${PROJECT_NUMBER}/locations/${REGION}/authzPolicies/gse-iap-request-authz-policy
+action: CUSTOM
+policyProfile: REQUEST_AUTHZ
+target:
+  resources:
+    - projects/${PROJECT_NUMBER}/locations/${REGION}/agentGateways/${GATEWAY_ID}
+customProvider:
+  authzExtension:
+    resources:
+      - projects/${PROJECT_NUMBER}/locations/${REGION}/authzExtensions/gse-iap-request-authz-ext
+---
+# 3. Inline Model Armor Fail-Closed Content Authz Extension (networkservices.googleapis.com/v1)
+name: projects/${PROJECT_NUMBER}/locations/${REGION}/authzExtensions/gse-ma-content-authz-ext
+authority: "modelarmor.${REGION}.rep.googleapis.com"
+service: "modelarmor.${REGION}.rep.googleapis.com:443"
+timeout: 1s
+failOpen: false
+metadata:
+  model_armor_settings: >-
+    [{"request_template_id":"projects/${PROJECT_ID}/locations/us-central1/templates/${MA_TEMPLATE_NAME}",
+      "response_template_id":"projects/${PROJECT_ID}/locations/us-central1/templates/${MA_TEMPLATE_NAME}"}]
+---
+# 4. Inline Model Armor Content Authz Policy (networksecurity.googleapis.com/v1)
+name: projects/${PROJECT_NUMBER}/locations/${REGION}/authzPolicies/gse-ma-content-authz-policy
+action: CUSTOM
+policyProfile: CONTENT_AUTHZ
+target:
+  resources:
+    - projects/${PROJECT_NUMBER}/locations/${REGION}/agentGateways/${GATEWAY_ID}
+customProvider:
+  authzExtension:
+    resources:
+      - projects/${PROJECT_NUMBER}/locations/${REGION}/authzExtensions/gse-ma-content-authz-ext
+httpRules:
+  - to:
+      operations:
+        - paths:
+            - prefix: "/"
+    when: "(!('content-type' in request.headers) || !request.headers['content-type'].lowerAscii().startsWith('application/grpc')) && (request.path.endsWith(':generateContent') || request.path.contains(':generateContent?') || request.path.endsWith(':streamGenerateContent') || request.path.contains(':streamGenerateContent?'))"

@@ -1,0 +1,10 @@
+# Canonical Agent Gateway - GSE Sovereign Agent Platform
+# Enforces the Dual-Registry Invariant: max 2 registries (1 global + 1 regional us-central1 using numeric uint64 PROJECT_NUMBER; never us/eu multi-regions)
+name: projects/${PROJECT_NUMBER}/locations/${REGION}/agentGateways/${GATEWAY_ID}
+description: "GSE Central Agent Gateway (us-central1) governing ADK ReasoningEngines and 128-tool Cloud Run MCP spoke"
+agentConnectivityTemplate: "projects/${PROJECT_NUMBER}/locations/${REGION}/agentConnectivityTemplates/${TEMPLATE_ID}"
+googleManaged:
+  governedAccessPath: AGENT_TO_ANYWHERE
+registries:
+  - "//agentregistry.googleapis.com/projects/${PROJECT_NUMBER}/locations/global"
+  - "//agentregistry.googleapis.com/projects/${PROJECT_NUMBER}/locations/${REGION}"

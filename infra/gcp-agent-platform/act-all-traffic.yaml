@@ -1,0 +1,21 @@
+# Canonical Agent Connectivity Template (ACT) - GSE Sovereign Agent Platform
+# Project: galaxysportsedge (${PROJECT_ID} / numeric ${PROJECT_NUMBER})
+# Region: us-central1 (strictly avoids reserved 10.0.0.0/24..10.0.2.0/24 ranges; uses /26 PSC-I subnet 10.20.1.0/26)
+name: projects/${PROJECT_NUMBER}/locations/${REGION}/agentConnectivityTemplates/${TEMPLATE_ID}
+description: "GSE Production ACT (us-central1) with 100% ALL_TRAFFIC egress governance via AGW VIP 240.0.0.2:443 and Private Cloud DNS peering"
+accessPath: AGENT_TO_ANYWHERE
+accessTypes:
+  - PRIVATE
+agentCompute: GKE
+deploymentModel: CENTRALIZED
+egressNetworkConfig:
+  networkAttachment: "projects/${PROJECT_NUMBER}/regions/${REGION}/networkAttachments/${ATTACHMENT_NAME}"
+  vpcEgress: ALL_TRAFFIC
+  dnsPeeringConfig:
+    domains:
+      - "internal.galaxysportsedge.com."
+    targetNetwork: "projects/${PROJECT_NUMBER}/global/networks/${VPC_NAME}"
+  tlsConfig:
+    trustConfig: "projects/${PROJECT_NUMBER}/locations/${REGION}/trustConfigs/${TRUST_CONFIG_ID}"
+    # Mandatory in ALL_TRAFFIC mode: preserves WebPKI root bundle so outbound TLS to aiplatform.googleapis.com succeeds
+    additionalRoots: PUBLICLY_TRUSTED_ROOTS
