@@ -66,7 +66,7 @@ CANONICAL_HEALTHY_QB1 = {
     "NE": "Tommy DeVito",
     "NO": "Tyler Shough",
     "NYJ": "Geno Smith",
-    "PIT": "Aaron Rodgers",
+    "PIT": "Mason Rudolph",
     "SEA": "Drew Lock",
     "SF": "Brock Purdy",
     "TEN": "Cam Ward",
@@ -118,7 +118,6 @@ def load_espn_scoreboard(season: int, week: int, offline_file: Path | None = Non
     candidate_files = [
         REPO_ROOT / "data" / "engine" / f"espn_{season}_week{week}_scoreboard.json",
         REPO_ROOT / "data" / "engine" / f"_espn_week{week}_scoreboard.json",
-        REPO_ROOT / "data" / "engine" / "espn_2026_week10_scoreboard.json",
     ]
     for cand in candidate_files:
         if cand.is_file():
@@ -135,6 +134,14 @@ def load_espn_scoreboard(season: int, week: int, offline_file: Path | None = Non
             return data
     except Exception as exc:
         print(f"[WARN] Live ESPN scoreboard fetch failed: {exc}", file=sys.stderr)
+
+    if int(week) == 10 and int(season) == 2026:
+        w10_cache = REPO_ROOT / "data" / "engine" / "espn_2026_week10_scoreboard.json"
+        if w10_cache.is_file():
+            try:
+                return json.loads(w10_cache.read_text(encoding="utf-8"))
+            except Exception:
+                pass
 
     return {"events": []}
 
@@ -619,6 +626,88 @@ def guard_questionable_active_returners(
     return kept, restored
 
 
+def merge_breaking_news_roster_shocks(
+    excluded_players: list[dict[str, Any]],
+    return_from_ir: dict[str, dict[str, Any]],
+    turbulence_scan: dict[str, Any] | None,
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[str, Any]]:
+    """Apply live breaking-news released/suspended exclusions and active IR/PUP reinstatements."""
+    excluded_map: dict[str, dict[str, Any]] = {}
+    for row in excluded_players:
+        nm = _normalize_name(row.get("name") or "")
+        if nm:
+            excluded_map[nm] = dict(row)
+
+    updated_return = dict(return_from_ir)
+    added_exclusions: list[dict[str, Any]] = []
+    lifted_reinstatements: list[dict[str, Any]] = []
+
+    teams_map = (turbulence_scan or {}).get("teams") or {}
+    for tm_key, sig in teams_map.items():
+        if not isinstance(sig, dict):
+            continue
+        tm_u = _normalize_team(str(sig.get("team") or tm_key or ""))
+        for row in sig.get("released_players") or []:
+            nm = str(row.get("name") or "").strip()
+            norm_n = _normalize_name(nm)
+            if not norm_n:
+                continue
+            entry = {
+                "name": nm,
+                "team": _normalize_team(str(row.get("team") or tm_u)),
+                "position": str(row.get("position") or "QB").upper(),
+                "reason": "MIDWEEK_RELEASED_OR_SUSPENDED_LIVE_RADAR (RELEASED_MIDWEEK)",
+            }
+            excluded_map[norm_n] = entry
+            added_exclusions.append(entry)
+
+        for row in sig.get("suspended_players") or []:
+            nm = str(row.get("name") or "").strip()
+            norm_n = _normalize_name(nm)
+            if not norm_n:
+                continue
+            entry = {
+                "name": nm,
+                "team": _normalize_team(str(row.get("team") or tm_u)),
+                "position": str(row.get("position") or "UNK").upper(),
+                "reason": "MIDWEEK_RELEASED_OR_SUSPENDED_LIVE_RADAR (SUSPENDED)",
+            }
+            excluded_map[norm_n] = entry
+            added_exclusions.append(entry)
+
+        for row in sig.get("reinstated_players") or []:
+            nm = str(row.get("name") or "").strip()
+            norm_n = _normalize_name(nm)
+            if not norm_n:
+                continue
+            existing = excluded_map.get(norm_n)
+            if existing is not None:
+                rsn_low = str(existing.get("reason") or "").lower()
+                if "suspended" in rsn_low or "season-ending" in rsn_low:
+                    continue
+                del excluded_map[norm_n]
+            pos_u = str(row.get("position") or "UNK").upper()
+            info = {
+                "name": nm,
+                "team": _normalize_team(str(row.get("team") or tm_u)),
+                "position": pos_u,
+                "ramp_factor": 0.85,
+                "consensus_sources": ["espn_live_transactions_reinstated"],
+                "status": "REINSTATED_FROM_IR_PUP_LIVE",
+            }
+            updated_return[nm] = info
+            lifted_reinstatements.append(info)
+
+    cleaned_excluded = sorted(excluded_map.values(), key=lambda x: (str(x.get("team", "")), str(x.get("name", ""))))
+    summary = {
+        "added_exclusions_count": len(added_exclusions),
+        "added_exclusions": added_exclusions,
+        "lifted_reinstatements_count": len(lifted_reinstatements),
+        "lifted_reinstatements": lifted_reinstatements,
+    }
+    return cleaned_excluded, updated_return, summary
+
+
 def build_live_stage0_truth(
     season: int = 2026,
     week: int = 10,
@@ -646,6 +735,31 @@ def build_live_stage0_truth(
     )
     excluded_players, restored_questionable_active = guard_questionable_active_returners(
         excluded_players, injuries
+    )
+
+    turbulence_scan: dict[str, Any] = {}
+    turb_cache_path = REPO_ROOT / "data" / "live" / "current_breaking_news_turbulence.json"
+    if not offline:
+        try:
+            from intelligence.kernels.breaking_news_and_locker_room_turbulence import (
+                scan_active_slate_breaking_news,
+            )
+
+            turbulence_scan = scan_active_slate_breaking_news(
+                write_disk=False,
+                upload_cloud=False,
+                scoreboard_payload=scoreboard,
+            )
+        except Exception:
+            turbulence_scan = {}
+    if not turbulence_scan and turb_cache_path.is_file():
+        try:
+            turbulence_scan = json.loads(turb_cache_path.read_text(encoding="utf-8"))
+        except Exception:
+            turbulence_scan = {}
+
+    excluded_players, return_from_ir, breaking_news_shocks = merge_breaking_news_roster_shocks(
+        excluded_players, return_from_ir, turbulence_scan
     )
 
     board_props_live: list[dict[str, Any]] = []
@@ -697,6 +811,7 @@ def build_live_stage0_truth(
         "excluded_players_union": [p["name"] for p in excluded_players],
         "return_from_ir": return_from_ir,
         "restored_questionable_active": restored_questionable_active,
+        "breaking_news_roster_shocks": breaking_news_shocks,
         "book_pulled_star_alerts": book_pulled_star_alerts,
         "effective_role_snap_share": effective_role_snap_share,
         "traded_players": traded_players,
@@ -848,27 +963,28 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Sealed started teams ({len(truth['sealed_started_teams'])}): {truth['sealed_started_teams']}")
     print(f"Unstarted pre teams ({len(truth['unstarted_pre_teams'])}): {truth['unstarted_pre_teams']}")
 
-    # Verify target matchups are pre
-    for ev in truth["events"]:
-        if ev["matchup"] in target_pre_matchups:
-            print(f"  Matchup {ev['matchup']} kickoff={ev['kickoff_utc']} state={ev['state']} -> PRE={ev['state'] == 'pre'}")
-            assert ev["state"] == "pre", f"Expected {ev['matchup']} to be 'pre', got {ev['state']}"
+    if int(args.week) == 10:
+        # Verify target matchups are pre
+        for ev in truth["events"]:
+            if ev["matchup"] in target_pre_matchups:
+                print(f"  Matchup {ev['matchup']} kickoff={ev['kickoff_utc']} state={ev['state']} -> PRE={ev['state'] == 'pre'}")
+                assert ev["state"] == "pre", f"Expected {ev['matchup']} to be 'pre', got {ev['state']}"
 
-    # Verify CLE Watson resolution
-    cle_qb = truth["confirmed_qb1"].get("CLE")
-    watson_excluded = any(p["name"] == "Deshaun Watson" for p in truth["excluded_players"])
-    print(f"CLE confirmed_qb1: {cle_qb}")
-    print(f"Deshaun Watson in excluded_players: {watson_excluded}")
-    assert cle_qb != "Deshaun Watson", f"CLE QB1 must not be Watson, got {cle_qb}"
-    assert watson_excluded, "Deshaun Watson must be in excluded_players"
+        # Verify CLE Watson resolution
+        cle_qb = truth["confirmed_qb1"].get("CLE")
+        watson_excluded = any(p["name"] == "Deshaun Watson" for p in truth["excluded_players"])
+        print(f"CLE confirmed_qb1: {cle_qb}")
+        print(f"Deshaun Watson in excluded_players: {watson_excluded}")
+        assert cle_qb != "Deshaun Watson", f"CLE QB1 must not be Watson, got {cle_qb}"
+        assert watson_excluded, "Deshaun Watson must be in excluded_players"
 
-    # Verify Tank Dell return from IR
-    tank_return = truth["return_from_ir"].get("Tank Dell")
-    tank_excluded = any(p["name"] == "Tank Dell" for p in truth["excluded_players"])
-    print(f"Tank Dell return_from_ir: {tank_return}")
-    print(f"Tank Dell in excluded_players: {tank_excluded}")
-    assert tank_return is not None, "Tank Dell must be in return_from_ir"
-    assert not tank_excluded, "Tank Dell must NOT be in excluded_players"
+        # Verify Tank Dell return from IR
+        tank_return = truth["return_from_ir"].get("Tank Dell")
+        tank_excluded = any(p["name"] == "Tank Dell" for p in truth["excluded_players"])
+        print(f"Tank Dell return_from_ir: {tank_return}")
+        print(f"Tank Dell in excluded_players: {tank_excluded}")
+        assert tank_return is not None, "Tank Dell must be in return_from_ir"
+        assert not tank_excluded, "Tank Dell must NOT be in excluded_players"
 
     # Verify zero intersection
     qb1_names = {_normalize_name(n) for n in truth["confirmed_qb1"].values()}

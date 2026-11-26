@@ -225,14 +225,22 @@ SOVEREIGN_SHARD_DIR = REPO_ROOT / "brain" / "feeds" / "2026-11-14"
 GSI_TELEMETRY_PATH = (
     REPO_ROOT / "data" / "engine" / "gsi_wave16_translational_and_datascience_telemetry_2026.json"
 )
+_W11_LIVE_PBP_2026_PATH = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "play_by_play_2026.parquet"
 _PRIMARY_PBP_2026_PATH = REPO_ROOT / "data" / "nflverse" / "pbp" / "play_by_play_2026.parquet"
 _FALLBACK_PBP_2026_PATH = (
     REPO_ROOT / "intelligence" / "coaching" / "data" / "play_by_play_2026.parquet"
 )
 PBP_2026_PATH = (
-    _PRIMARY_PBP_2026_PATH if _PRIMARY_PBP_2026_PATH.is_file() else _FALLBACK_PBP_2026_PATH
+    _W11_LIVE_PBP_2026_PATH
+    if _W11_LIVE_PBP_2026_PATH.is_file()
+    else (_PRIMARY_PBP_2026_PATH if _PRIMARY_PBP_2026_PATH.is_file() else _FALLBACK_PBP_2026_PATH)
 )
-FTN_2026_PATH = REPO_ROOT / "data" / "nflverse" / "ftn_charting_2026.parquet"
+_W11_LIVE_FTN_2026_PATH = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "ftn_charting_2026.parquet"
+FTN_2026_PATH = (
+    _W11_LIVE_FTN_2026_PATH
+    if _W11_LIVE_FTN_2026_PATH.is_file()
+    else (REPO_ROOT / "data" / "nflverse" / "ftn_charting_2026.parquet")
+)
 
 _MANIFEST_CACHE: dict[str, Any] | None = None
 _MANIFEST_PAPERS_CACHE: list[str] | None = None
@@ -2946,7 +2954,7 @@ def compile_all_books_pdfs_ig_x_and_situational_priors(
             evaluate_unified_reasoning_simulation_projection_spine_suite(
                 away_u,
                 home_u,
-                min(10, max(1, int(week))),
+                max(1, int(week)),
                 is_indoor=bool(is_indoor),
             )
         ),

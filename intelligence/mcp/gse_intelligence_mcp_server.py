@@ -149,6 +149,7 @@ class GSEIntelligenceMCPServer:
     def list_tools(
         include_v61_extensions: bool = False,
         include_v62_extensions: bool = False,
+        include_v63_extensions: bool = False,
     ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {
@@ -1246,6 +1247,19 @@ class GSEIntelligenceMCPServer:
                 {
                     "name": "gse_evaluate_v62_tan_ids_second_opinion_and_drift",
                     "description": "Execute Sovereign V62 Clean-Room Tree-Augmented Naive Bayes (TAN) CMI Trap Detector, Monotone 2-Parameter Log-Odds Recalibrator, Asymmetric Orthogonal Second-Opinion Gate, 4-Bin 99.5% Benign-Surprise Novelty Tail, PSI + Spherical Stadium Glare Drift Monitor, and 20-Repo Clean-Room & Offensive Quarantine Gate (BK-557..BK-562).",
+                    "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                            "seed": {"type": "integer", "default": 20261125},
+                        },
+                    },
+                }
+            )
+        if include_v63_extensions:
+            tools.append(
+                {
+                    "name": "gse_evaluate_v63_frontier_calibration_preference_and_dag",
+                    "description": "Execute Sovereign V63 Frontier Calibration, Fail-Closed Decision DAG, Crupi-Tentori News Shrinkage, EVPI Evidence Planner, Saerens EM + Mondrian Conformal, Non-Transitive Skew-Symmetric Matchup Preference, Joint Kalman + QB Continuity, and 52-Repo Frontier Governance Gate (BK-563..BK-570).",
                     "inputSchema": {
                         "type": "object",
                         "properties": {
@@ -2885,6 +2899,13 @@ class GSEIntelligenceMCPServer:
 
             sd = int(arguments.get("seed", 20261125))
             res = {"ok": True, **run_v62_tan_ids_second_opinion_and_drift_showcase(seed=sd)}
+        elif name == "gse_evaluate_v63_frontier_calibration_preference_and_dag":
+            from intelligence.kernels.sovereign_v63_frontier_calibration_preference_and_dag import (
+                run_v63_frontier_calibration_preference_and_dag_showcase,
+            )
+
+            sd = int(arguments.get("seed", 20261125))
+            res = {"ok": True, **run_v63_frontier_calibration_preference_and_dag_showcase(seed=sd)}
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 

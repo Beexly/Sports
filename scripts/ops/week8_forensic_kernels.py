@@ -356,10 +356,11 @@ def block_inactive_player(
     player_gp: int,
     activated_from_ir_verified: bool = False,
     projection: float = 0.0,
+    week: int | None = None,
 ) -> dict[str, Any]:
     name = player_name.strip().lower()
     status = (report_status or "").strip()
-    hard_name = name in WEEK8_INACTIVE_NAMES
+    hard_name = (week is None or int(week) == 8) and (name in WEEK8_INACTIVE_NAMES)
     bad_status = status in INACTIVE_STATUSES
     zero_gp = int(player_gp) == 0 and not activated_from_ir_verified
     if hard_name or bad_status or zero_gp:

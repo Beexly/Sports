@@ -119,6 +119,19 @@ import {
   type WhitefieldTrenchIsolationInput,
   type WhitefieldTrenchIsolationResult,
 } from "./whitefield-and-trench-isolation-metrics.js";
+import {
+  LIVE_SITUATIONAL_SIGNAL_CATALOG,
+  addLiveRadarDeltasToFamilies,
+  evaluateMatchupLiveSituationalDisruption,
+  evaluateTeamLiveSituationalDisruption,
+  type MatchupLiveSituationalDisruptionInput,
+  type MatchupLiveSituationalDisruptionResult,
+} from "./live-breaking-news-situational-radar.js";
+import {
+  evaluateSovereignV63FrontierCalibrationAndDag,
+  type SovereignV63FrontierInput,
+  type SovereignV63FrontierResult,
+} from "./sovereign-v63-frontier-calibration-dag.js";
 
 export const FAMILY_NAMES = [
   "pressure",
@@ -657,6 +670,10 @@ export interface OverlayInput {
   correlationMatrix?: readonly (readonly number[])[];
   /** Optional Wave 15 Stage-2 Empirical-Bayes Foundry corpus situational priors input (Stream 15L). */
   foundryCorpusModulation?: FoundryCorpusSituationalInput;
+  /** Optional Stream 15N 37-Signal Universal Breaking-News & Situational Disruption Radar input. */
+  liveBreakingNewsRadarInput?: MatchupLiveSituationalDisruptionInput;
+  /** Optional Stream 15O Sovereign V63 Frontier Calibration, Non-Transitive Preference & DAG input. */
+  sovereignV63Input?: SovereignV63FrontierInput;
 }
 
 export interface OverlayResult {
@@ -686,6 +703,8 @@ export interface OverlayResult {
   megaSweep20261106Pipeline: MegaSweepPipelineOutput;
   liveCorpusPlaybookAnd4Book: LiveCorpusPlaybookAnd4BookResult;
   whitefieldTrenchIsolation: WhitefieldTrenchIsolationResult;
+  liveBreakingNewsRadar?: MatchupLiveSituationalDisruptionResult;
+  sovereignV63Result?: SovereignV63FrontierResult;
   orthogonalization: OrthogonalizationResult;
   independentEdgeDecision: "SPEAK" | "PASS";
   publishAllowed: boolean;
@@ -770,6 +789,55 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
       qbSkillScript: addFamily(familyDeltas.qbSkillScript, w.qbSkillScript),
     };
   }
+  const liveBreakingNewsRadar = input.liveBreakingNewsRadarInput
+    ? evaluateMatchupLiveSituationalDisruption(input.liveBreakingNewsRadarInput)
+    : undefined;
+  if (liveBreakingNewsRadar) {
+    familyDeltas = addLiveRadarDeltasToFamilies(
+      familyDeltas,
+      liveBreakingNewsRadar.familyDeltaContributions,
+    );
+  }
+  const zeroOrphanResult = input.zeroOrphanOverlay
+    ? evaluateZeroOrphanExpectedMetricsOverlay(input.zeroOrphanOverlay)
+    : undefined;
+  if (zeroOrphanResult) {
+    familyDeltas = {
+      ...familyDeltas,
+      pressure: addFamily(familyDeltas.pressure, zeroOrphanResult.familyAdjustments.pressure),
+      restFatigue: addFamily(familyDeltas.restFatigue, zeroOrphanResult.familyAdjustments.restFatigue),
+      coveragePersonnel: addFamily(
+        familyDeltas.coveragePersonnel,
+        zeroOrphanResult.familyAdjustments.coveragePersonnel,
+      ),
+      qbSkillScript: addFamily(
+        familyDeltas.qbSkillScript,
+        zeroOrphanResult.familyAdjustments.qbSkillScript,
+      ),
+    };
+  }
+  const sovereignV63Result = input.sovereignV63Input
+    ? evaluateSovereignV63FrontierCalibrationAndDag(input.sovereignV63Input)
+    : undefined;
+  if (sovereignV63Result) {
+    familyDeltas = {
+      ...familyDeltas,
+      coveragePersonnel: addFamily(
+        familyDeltas.coveragePersonnel,
+        sovereignV63Result.familyDeltaContributions.coveragePersonnel,
+      ),
+      qbSkillScript: addFamily(
+        familyDeltas.qbSkillScript,
+        sovereignV63Result.familyDeltaContributions.qbSkillScript,
+      ),
+      marketMicrostructure: addFamily(
+        familyDeltas.marketMicrostructure,
+        sovereignV63Result.familyDeltaContributions.marketMicrostructure,
+      ),
+    };
+  }
+  const radarBlocked = liveBreakingNewsRadar?.blockBackingTeam === true;
+  const v63DagBlocked = sovereignV63Result?.dagHalted === true;
   const result: OverlayResult = {
     streamCalls: calls,
     universal360AndDeepKernels: evaluateUniversalNfl360MetricAndSituationalDossier(
@@ -780,6 +848,9 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
     ),
     liveCorpusPlaybookAnd4Book,
     whitefieldTrenchIsolation,
+    ...(liveBreakingNewsRadar ? { liveBreakingNewsRadar } : {}),
+    ...(zeroOrphanResult ? { zeroOrphanResult } : {}),
+    ...(sovereignV63Result ? { sovereignV63Result } : {}),
     orthogonalization: orthogonalizeAndShrink(familyDeltas, input.marketAnchorProb, {
       correlationMatrix:
         input.correlationMatrix ?? CORPUS_REGULARIZED_SIX_FAMILY_CORRELATION_MATRIX,
@@ -790,7 +861,7 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
       : {}),
     ...(foundryCorpusPriors ? { foundryCorpusPriors } : {}),
     independentEdgeDecision: input.independentEdgeDecision,
-    publishAllowed: input.independentEdgeDecision === "SPEAK",
+    publishAllowed: input.independentEdgeDecision === "SPEAK" && !radarBlocked && !v63DagBlocked,
     feedRecord: { feedPath: "", lineBytes: 0, inputHash: "", streamId: "", scrubbed: false },
   };
 
@@ -934,13 +1005,14 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
     result.tebAvalancheBraid = computeTebAvalancheBraidOverlay(input.tebAvalancheBraidInput);
     mark("15H:computeTebAvalancheBraidOverlay", true, result.tebAvalancheBraid.pocketRegime);
   }
-  if (input.zeroOrphanOverlay) {
-    result.zeroOrphanResult = evaluateZeroOrphanExpectedMetricsOverlay(input.zeroOrphanOverlay);
+  if (zeroOrphanResult) {
     mark(
       "15I:evaluateZeroOrphanExpectedMetricsOverlay",
       true,
-      `${result.zeroOrphanResult.wiredModuleCount} modules / ${result.zeroOrphanResult.catalogSignalCount} catalog signals`,
+      `${zeroOrphanResult.wiredModuleCount} modules / ${zeroOrphanResult.catalogSignalCount} catalog signals`,
     );
+  } else {
+    mark("15I:evaluateZeroOrphanExpectedMetricsOverlay", false, "no zeroOrphanOverlay supplied");
   }
   mark(
     "15J:evaluateUniversalNfl360MetricAndSituationalDossier",
@@ -962,18 +1034,36 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
     true,
     `PBWR=${whitefieldTrenchIsolation.trenchIsolation.pbwr} ASS-breakout=${whitefieldTrenchIsolation.trueRoutesAndAss.breakoutLeadingScore}`,
   );
+  if (liveBreakingNewsRadar) {
+    mark(
+      "15N:evaluateMatchupLiveSituationalDisruption",
+      true,
+      `away=${liveBreakingNewsRadar.away.severity}(${liveBreakingNewsRadar.away.flags.length}) home=${liveBreakingNewsRadar.home.severity}(${liveBreakingNewsRadar.home.flags.length}) block=${liveBreakingNewsRadar.blockBackingTeam}`,
+    );
+  } else {
+    mark("15N:evaluateMatchupLiveSituationalDisruption", false, "no liveBreakingNewsRadarInput supplied");
+  }
   if (foundryCorpusPriors) {
     mark(
-      "15L:evaluateFoundryCorpusSituationalPriors",
+      "15L2:evaluateFoundryCorpusSituationalPriors",
       true,
       `combinedLogOdds=${foundryCorpusPriors.combinedLogOddsDelta} n=${foundryCorpusPriors.effectiveSampleSizeN}`,
     );
   } else {
     mark(
-      "15L:evaluateFoundryCorpusSituationalPriors",
+      "15L2:evaluateFoundryCorpusSituationalPriors",
       false,
       "no foundryCorpusModulation supplied",
     );
+  }
+  if (sovereignV63Result) {
+    mark(
+      "15O:evaluateSovereignV63FrontierCalibrationAndDag",
+      true,
+      `halted=${sovereignV63Result.dagHalted} z=${sovereignV63Result.newsShrinkage.crupiTentoriZ} pref=${sovereignV63Result.matchupPreference.probHomeBeatsAway}`,
+    );
+  } else {
+    mark("15O:evaluateSovereignV63FrontierCalibrationAndDag", false, "no sovereignV63Input supplied");
   }
 
   const canonicalInputs = {
@@ -1029,6 +1119,7 @@ export interface PreProjectionSimulationConditionedInput {
   readonly megaSweepPipelineInput?: MegaSweepPipelineInput;
   readonly corpusPlaybookAnd4BookInput?: LiveCorpusPlaybookAnd4BookInput;
   readonly whitefieldTrenchInput?: WhitefieldTrenchIsolationInput;
+  readonly liveBreakingNewsRadarInput?: MatchupLiveSituationalDisruptionInput;
   readonly baseFamilyDeltas?: FamilyDeltas;
 }
 
@@ -1171,6 +1262,7 @@ export function computePreProjectionAndSimulationConditionedOverlay(
     megaSweepPipelineInput: matchupInput.megaSweepPipelineInput,
     corpusPlaybookAnd4BookInput: matchupInput.corpusPlaybookAnd4BookInput,
     whitefieldTrenchInput: matchupInput.whitefieldTrenchInput,
+    liveBreakingNewsRadarInput: matchupInput.liveBreakingNewsRadarInput,
     correlationMatrix: CORPUS_REGULARIZED_SIX_FAMILY_CORRELATION_MATRIX,
     foundryCorpusModulation: {
       pressureSignalZ: pressureDelta * 25,
@@ -1235,4 +1327,13 @@ export function computePreProjectionAndSimulationConditionedOverlay(
   };
 }
 
-export { mean, computeTebAvalancheBraidOverlay, type TebAvalancheBraidInput, type TebAvalancheBraidResult };
+export {
+  mean,
+  computeTebAvalancheBraidOverlay,
+  type TebAvalancheBraidInput,
+  type TebAvalancheBraidResult,
+  LIVE_SITUATIONAL_SIGNAL_CATALOG,
+  evaluateTeamLiveSituationalDisruption,
+  evaluateMatchupLiveSituationalDisruption,
+  addLiveRadarDeltasToFamilies,
+};

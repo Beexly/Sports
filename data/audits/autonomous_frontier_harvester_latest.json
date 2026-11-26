@@ -1,0 +1,641 @@
+{
+  "schema": "gse.autonomous_frontier_harvest.v1",
+  "generated_at_utc": "2026-11-26T02:49:33.645555+00:00",
+  "dry_run": false,
+  "sources_requested": [
+    "arxiv",
+    "github",
+    "hf",
+    "kaggle",
+    "openalex"
+  ],
+  "total_items_harvested": 16,
+  "total_quarantined_offensive": 0,
+  "quarantined_items": [],
+  "katana_crawl": {
+    "executed": false,
+    "reason": "katana_crawl_disabled",
+    "discovered_urls": []
+  },
+  "top_novel_candidates": [
+    {
+      "id": "openalex:W4389456064",
+      "source": "openalex",
+      "title": "Socio-economics of sport \u2013 A critical analysis",
+      "url": "https://openalex.org/W4389456064",
+      "year": 2023,
+      "cited_by_count": 4,
+      "summary": "Football, Presentation (obstetrics), Dimension (graph theory), Economic analysis, Value (mathematics), Political science",
+      "extracted_primitives": [
+        "Football",
+        "Presentation (obstetrics)",
+        "Dimension (graph theory)",
+        "Economic analysis",
+        "Value (mathematics)",
+        "Political science"
+      ],
+      "license": {
+        "spdx": "CLEAN_ROOM_RESEARCH_PAPER",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.5938
+    },
+    {
+      "id": "openalex:W2754450676",
+      "source": "openalex",
+      "title": "Economic Analysis of Horseracing Betting Markets",
+      "url": "https://openalex.org/W2754450676",
+      "year": 2017,
+      "cited_by_count": 0,
+      "summary": "Economics, Odds, Insider, Econometrics, Financial economics, Comparability",
+      "extracted_primitives": [
+        "Economics",
+        "Odds",
+        "Insider",
+        "Econometrics",
+        "Financial economics",
+        "Comparability"
+      ],
+      "license": {
+        "spdx": "CLEAN_ROOM_RESEARCH_PAPER",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.575
+    },
+    {
+      "id": "openalex:W4388763207",
+      "source": "openalex",
+      "title": "Using Conformal Win Probability to Predict the Winners of the Canceled 2020 NCAA Basketball Tournaments",
+      "url": "https://openalex.org/W4388763207",
+      "year": 2023,
+      "cited_by_count": 1,
+      "summary": "Tournament, Basketball, Actuarial science, Conformal map, Operations research, Econometrics",
+      "extracted_primitives": [
+        "Tournament",
+        "Basketball",
+        "Actuarial science",
+        "Conformal map",
+        "Operations research",
+        "Econometrics"
+      ],
+      "license": {
+        "spdx": "CLEAN_ROOM_RESEARCH_PAPER",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.5442
+    },
+    {
+      "id": "openalex:W7224121374",
+      "source": "openalex",
+      "title": "Close Races and Similarity Bias: A Bayesian Analysis of the Ranked Ballots for the Ballon d'Or",
+      "url": "https://openalex.org/W7224121374",
+      "year": 2026,
+      "cited_by_count": 0,
+      "summary": "Voting, Jury, Robustness (evolution), Bayesian probability, Similarity (geometry), Mathematics",
+      "extracted_primitives": [
+        "Voting",
+        "Jury",
+        "Robustness (evolution)",
+        "Bayesian probability",
+        "Similarity (geometry)",
+        "Mathematics"
+      ],
+      "license": {
+        "spdx": "CLEAN_ROOM_RESEARCH_PAPER",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.5312
+    },
+    {
+      "id": "arxiv:2611.30779v1",
+      "source": "arxiv_alphaxiv",
+      "title": "SignalCount: Approximate Counts with Structured and Semantic Predicates in Seconds",
+      "url": "http://arxiv.org/abs/2611.30779v1",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2611.30779",
+      "summary": "Many applications store records with structured columns and a text document, and ask how many records in a filtered set meet a criterion that only a reader of the text can judge, such as \"How many patients with type 2 diabetes, aged 40 to 70, stopped metformin because their blood sugar stayed high?\" An interactive application needs this count in seconds, as ",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "CLEAN_ROOM_ARXIV_PREPRINT",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.4615
+    },
+    {
+      "id": "arxiv:2611.29609v1",
+      "source": "arxiv_alphaxiv",
+      "title": "JEPA-Shield: Safe Diffusion Planning with Latent World Models via Conformal Shielding",
+      "url": "http://arxiv.org/abs/2611.29609v1",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2611.29609",
+      "summary": "Latent world models enable planning from images, but their predictions do not directly establish whether a robot will satisfy physical constraints. We present JEPA-Shield, which connects a frozen action-conditioned Joint-Embedding Predictive Architecture (JEPA) world model to task-space safety enforcement. Two downstream models predict relative motion from i",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "CLEAN_ROOM_ARXIV_PREPRINT",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.4437
+    },
+    {
+      "id": "arxiv:2611.29037v1",
+      "source": "arxiv_alphaxiv",
+      "title": "Distributed Interactive Conformal Prediction for Multi-Agent Systems",
+      "url": "http://arxiv.org/abs/2611.29037v1",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2611.29037",
+      "summary": "Multi-agent systems increasingly rely on learning-enabled components and distributed algorithms for perception, estimation, and control, introducing uncertainty that makes it challenging to satisfy mission requirements. Conformal prediction quantifies uncertainty with distribution-free guarantees, but existing methods do not address the challenging combinati",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "CLEAN_ROOM_ARXIV_PREPRINT",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.4407
+    },
+    {
+      "id": "arxiv:2611.33023v1",
+      "source": "arxiv_alphaxiv",
+      "title": "PAC-style Bounds on the Conditional Validity of Conformal Predictors",
+      "url": "http://arxiv.org/abs/2611.33023v1",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2611.33023",
+      "summary": "Conformal prediction sets are guaranteed to be marginally valid over the attribute space, but local coverage can diverge from the user-defined target $1-\u03b1$. Constructing conditionally valid prediction sets with finite calibration data is impossible for a general data-generating distribution. We derive PAC-type probabilistic lower bounds on the input-conditio",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "CLEAN_ROOM_ARXIV_PREPRINT",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.4384
+    },
+    {
+      "id": "hf_dataset:nfL6/yahoo_answers_qa",
+      "source": "huggingface_hub",
+      "title": "nfL6/yahoo_answers_qa",
+      "url": "https://huggingface.co/datasets/nfL6/yahoo_answers_qa",
+      "downloads": 507,
+      "summary": "Public HuggingFace dataset candidate",
+      "extracted_primitives": [
+        "task_categories:question-answering",
+        "task_ids:open-domain-qa",
+        "annotations_creators:found",
+        "language_creators:found",
+        "multilinguality:monolingual",
+        "source_datasets:extended|other-yahoo-webscope-l6",
+        "language:en",
+        "license:unknown"
+      ],
+      "license": {
+        "spdx": "HF_DATASET_VERIFY_CARD",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.35
+    },
+    {
+      "id": "hf_dataset:keremberke/nfl-object-detection",
+      "source": "huggingface_hub",
+      "title": "keremberke/nfl-object-detection",
+      "url": "https://huggingface.co/datasets/keremberke/nfl-object-detection",
+      "downloads": 228,
+      "summary": "Public HuggingFace dataset candidate",
+      "extracted_primitives": [
+        "task_categories:object-detection",
+        "region:us",
+        "roboflow",
+        "roboflow2huggingface"
+      ],
+      "license": {
+        "spdx": "HF_DATASET_VERIFY_CARD",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.35
+    },
+    {
+      "id": "hf_dataset:nflechas/semantic_sentence_similarity_ES",
+      "source": "huggingface_hub",
+      "title": "nflechas/semantic_sentence_similarity_ES",
+      "url": "https://huggingface.co/datasets/nflechas/semantic_sentence_similarity_ES",
+      "downloads": 27,
+      "summary": "Public HuggingFace dataset candidate",
+      "extracted_primitives": [
+        "size_categories:1K<n<10K",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:mlcroissant",
+        "library:polars",
+        "region:us"
+      ],
+      "license": {
+        "spdx": "HF_DATASET_VERIFY_CARD",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.35
+    },
+    {
+      "id": "hf_dataset:nflechas/recycling_app",
+      "source": "huggingface_hub",
+      "title": "nflechas/recycling_app",
+      "url": "https://huggingface.co/datasets/nflechas/recycling_app",
+      "downloads": 128,
+      "summary": "Public HuggingFace dataset candidate",
+      "extracted_primitives": [
+        "task_categories:object-detection",
+        "size_categories:10K<n<100K",
+        "modality:image",
+        "modality:text",
+        "library:datasets",
+        "library:mlcroissant",
+        "region:us",
+        "roboflow"
+      ],
+      "license": {
+        "spdx": "HF_DATASET_VERIFY_CARD",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.35
+    },
+    {
+      "id": "kaggle_local:kaggle_keonim_2010_2026_scores_zone1",
+      "source": "kaggle_local_parquet",
+      "title": "kaggle_keonim_2010_2026_scores_zone1.parquet",
+      "url": "",
+      "summary": "Local Kaggle zone1 parquet (85037 bytes)",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "KAGGLE_LEARN_AND_REASON_ONLY",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.2625
+    },
+    {
+      "id": "kaggle_local:kaggle_qb_shoulder_injuries_zone1",
+      "source": "kaggle_local_parquet",
+      "title": "kaggle_qb_shoulder_injuries_zone1.parquet",
+      "url": "",
+      "summary": "Local Kaggle zone1 parquet (5433 bytes)",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "KAGGLE_LEARN_AND_REASON_ONLY",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.2625
+    },
+    {
+      "id": "kaggle_local:kaggle_sumersupplement_bdb26_zone1",
+      "source": "kaggle_local_parquet",
+      "title": "kaggle_sumersupplement_bdb26_zone1.parquet",
+      "url": "",
+      "summary": "Local Kaggle zone1 parquet (712870 bytes)",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "KAGGLE_LEARN_AND_REASON_ONLY",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.2333
+    }
+  ],
+  "items": [
+    {
+      "id": "openalex:W4389456064",
+      "source": "openalex",
+      "title": "Socio-economics of sport \u2013 A critical analysis",
+      "url": "https://openalex.org/W4389456064",
+      "year": 2023,
+      "cited_by_count": 4,
+      "summary": "Football, Presentation (obstetrics), Dimension (graph theory), Economic analysis, Value (mathematics), Political science",
+      "extracted_primitives": [
+        "Football",
+        "Presentation (obstetrics)",
+        "Dimension (graph theory)",
+        "Economic analysis",
+        "Value (mathematics)",
+        "Political science"
+      ],
+      "license": {
+        "spdx": "CLEAN_ROOM_RESEARCH_PAPER",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.5938
+    },
+    {
+      "id": "openalex:W2754450676",
+      "source": "openalex",
+      "title": "Economic Analysis of Horseracing Betting Markets",
+      "url": "https://openalex.org/W2754450676",
+      "year": 2017,
+      "cited_by_count": 0,
+      "summary": "Economics, Odds, Insider, Econometrics, Financial economics, Comparability",
+      "extracted_primitives": [
+        "Economics",
+        "Odds",
+        "Insider",
+        "Econometrics",
+        "Financial economics",
+        "Comparability"
+      ],
+      "license": {
+        "spdx": "CLEAN_ROOM_RESEARCH_PAPER",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.575
+    },
+    {
+      "id": "openalex:W4388763207",
+      "source": "openalex",
+      "title": "Using Conformal Win Probability to Predict the Winners of the Canceled 2020 NCAA Basketball Tournaments",
+      "url": "https://openalex.org/W4388763207",
+      "year": 2023,
+      "cited_by_count": 1,
+      "summary": "Tournament, Basketball, Actuarial science, Conformal map, Operations research, Econometrics",
+      "extracted_primitives": [
+        "Tournament",
+        "Basketball",
+        "Actuarial science",
+        "Conformal map",
+        "Operations research",
+        "Econometrics"
+      ],
+      "license": {
+        "spdx": "CLEAN_ROOM_RESEARCH_PAPER",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.5442
+    },
+    {
+      "id": "openalex:W7224121374",
+      "source": "openalex",
+      "title": "Close Races and Similarity Bias: A Bayesian Analysis of the Ranked Ballots for the Ballon d'Or",
+      "url": "https://openalex.org/W7224121374",
+      "year": 2026,
+      "cited_by_count": 0,
+      "summary": "Voting, Jury, Robustness (evolution), Bayesian probability, Similarity (geometry), Mathematics",
+      "extracted_primitives": [
+        "Voting",
+        "Jury",
+        "Robustness (evolution)",
+        "Bayesian probability",
+        "Similarity (geometry)",
+        "Mathematics"
+      ],
+      "license": {
+        "spdx": "CLEAN_ROOM_RESEARCH_PAPER",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.5312
+    },
+    {
+      "id": "arxiv:2611.30779v1",
+      "source": "arxiv_alphaxiv",
+      "title": "SignalCount: Approximate Counts with Structured and Semantic Predicates in Seconds",
+      "url": "http://arxiv.org/abs/2611.30779v1",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2611.30779",
+      "summary": "Many applications store records with structured columns and a text document, and ask how many records in a filtered set meet a criterion that only a reader of the text can judge, such as \"How many patients with type 2 diabetes, aged 40 to 70, stopped metformin because their blood sugar stayed high?\" An interactive application needs this count in seconds, as ",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "CLEAN_ROOM_ARXIV_PREPRINT",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.4615
+    },
+    {
+      "id": "arxiv:2611.29609v1",
+      "source": "arxiv_alphaxiv",
+      "title": "JEPA-Shield: Safe Diffusion Planning with Latent World Models via Conformal Shielding",
+      "url": "http://arxiv.org/abs/2611.29609v1",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2611.29609",
+      "summary": "Latent world models enable planning from images, but their predictions do not directly establish whether a robot will satisfy physical constraints. We present JEPA-Shield, which connects a frozen action-conditioned Joint-Embedding Predictive Architecture (JEPA) world model to task-space safety enforcement. Two downstream models predict relative motion from i",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "CLEAN_ROOM_ARXIV_PREPRINT",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.4437
+    },
+    {
+      "id": "arxiv:2611.29037v1",
+      "source": "arxiv_alphaxiv",
+      "title": "Distributed Interactive Conformal Prediction for Multi-Agent Systems",
+      "url": "http://arxiv.org/abs/2611.29037v1",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2611.29037",
+      "summary": "Multi-agent systems increasingly rely on learning-enabled components and distributed algorithms for perception, estimation, and control, introducing uncertainty that makes it challenging to satisfy mission requirements. Conformal prediction quantifies uncertainty with distribution-free guarantees, but existing methods do not address the challenging combinati",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "CLEAN_ROOM_ARXIV_PREPRINT",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.4407
+    },
+    {
+      "id": "arxiv:2611.33023v1",
+      "source": "arxiv_alphaxiv",
+      "title": "PAC-style Bounds on the Conditional Validity of Conformal Predictors",
+      "url": "http://arxiv.org/abs/2611.33023v1",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2611.33023",
+      "summary": "Conformal prediction sets are guaranteed to be marginally valid over the attribute space, but local coverage can diverge from the user-defined target $1-\u03b1$. Constructing conditionally valid prediction sets with finite calibration data is impossible for a general data-generating distribution. We derive PAC-type probabilistic lower bounds on the input-conditio",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "CLEAN_ROOM_ARXIV_PREPRINT",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.4384
+    },
+    {
+      "id": "hf_dataset:nfL6/yahoo_answers_qa",
+      "source": "huggingface_hub",
+      "title": "nfL6/yahoo_answers_qa",
+      "url": "https://huggingface.co/datasets/nfL6/yahoo_answers_qa",
+      "downloads": 507,
+      "summary": "Public HuggingFace dataset candidate",
+      "extracted_primitives": [
+        "task_categories:question-answering",
+        "task_ids:open-domain-qa",
+        "annotations_creators:found",
+        "language_creators:found",
+        "multilinguality:monolingual",
+        "source_datasets:extended|other-yahoo-webscope-l6",
+        "language:en",
+        "license:unknown"
+      ],
+      "license": {
+        "spdx": "HF_DATASET_VERIFY_CARD",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.35
+    },
+    {
+      "id": "hf_dataset:keremberke/nfl-object-detection",
+      "source": "huggingface_hub",
+      "title": "keremberke/nfl-object-detection",
+      "url": "https://huggingface.co/datasets/keremberke/nfl-object-detection",
+      "downloads": 228,
+      "summary": "Public HuggingFace dataset candidate",
+      "extracted_primitives": [
+        "task_categories:object-detection",
+        "region:us",
+        "roboflow",
+        "roboflow2huggingface"
+      ],
+      "license": {
+        "spdx": "HF_DATASET_VERIFY_CARD",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.35
+    },
+    {
+      "id": "hf_dataset:nflechas/semantic_sentence_similarity_ES",
+      "source": "huggingface_hub",
+      "title": "nflechas/semantic_sentence_similarity_ES",
+      "url": "https://huggingface.co/datasets/nflechas/semantic_sentence_similarity_ES",
+      "downloads": 27,
+      "summary": "Public HuggingFace dataset candidate",
+      "extracted_primitives": [
+        "size_categories:1K<n<10K",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:mlcroissant",
+        "library:polars",
+        "region:us"
+      ],
+      "license": {
+        "spdx": "HF_DATASET_VERIFY_CARD",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.35
+    },
+    {
+      "id": "hf_dataset:nflechas/recycling_app",
+      "source": "huggingface_hub",
+      "title": "nflechas/recycling_app",
+      "url": "https://huggingface.co/datasets/nflechas/recycling_app",
+      "downloads": 128,
+      "summary": "Public HuggingFace dataset candidate",
+      "extracted_primitives": [
+        "task_categories:object-detection",
+        "size_categories:10K<n<100K",
+        "modality:image",
+        "modality:text",
+        "library:datasets",
+        "library:mlcroissant",
+        "region:us",
+        "roboflow"
+      ],
+      "license": {
+        "spdx": "HF_DATASET_VERIFY_CARD",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.35
+    },
+    {
+      "id": "kaggle_local:kaggle_keonim_2010_2026_scores_zone1",
+      "source": "kaggle_local_parquet",
+      "title": "kaggle_keonim_2010_2026_scores_zone1.parquet",
+      "url": "",
+      "summary": "Local Kaggle zone1 parquet (85037 bytes)",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "KAGGLE_LEARN_AND_REASON_ONLY",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.2625
+    },
+    {
+      "id": "kaggle_local:kaggle_qb_shoulder_injuries_zone1",
+      "source": "kaggle_local_parquet",
+      "title": "kaggle_qb_shoulder_injuries_zone1.parquet",
+      "url": "",
+      "summary": "Local Kaggle zone1 parquet (5433 bytes)",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "KAGGLE_LEARN_AND_REASON_ONLY",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.2625
+    },
+    {
+      "id": "kaggle_local:kaggle_sumersupplement_bdb26_zone1",
+      "source": "kaggle_local_parquet",
+      "title": "kaggle_sumersupplement_bdb26_zone1.parquet",
+      "url": "",
+      "summary": "Local Kaggle zone1 parquet (712870 bytes)",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "KAGGLE_LEARN_AND_REASON_ONLY",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.2333
+    },
+    {
+      "id": "kaggle_local:kaggle_bdb2027_public_enrichment_zone1",
+      "source": "kaggle_local_parquet",
+      "title": "kaggle_bdb2027_public_enrichment_zone1.parquet",
+      "url": "",
+      "summary": "Local Kaggle zone1 parquet (275858 bytes)",
+      "extracted_primitives": [],
+      "license": {
+        "spdx": "KAGGLE_LEARN_AND_REASON_ONLY",
+        "disposition": "CLEAN_ROOM_MATH_ONLY",
+        "commercial_use_blocked": true,
+        "clean_room_only": true
+      },
+      "novelty_score": 0.175
+    }
+  ]
+}

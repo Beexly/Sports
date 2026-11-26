@@ -276,12 +276,27 @@ def build_live_context_snapshot(
             scan_active_slate_breaking_news,
         )
 
+        wx_by_matchup = {
+            str(g.get("matchup") or ""): dict(g.get("weather") or {})
+            for g in scoreboard.get("games") or []
+            if g.get("matchup")
+        }
         turbulence_scan = scan_active_slate_breaking_news(
             write_disk=write_output,
             upload_cloud=bool(upload_cloud),
+            scoreboard_payload=sb_raw,
+            injuries_payload=inj_raw,
+            weather_by_matchup=wx_by_matchup,
         )
     except Exception as exc:
-        turbulence_scan = {"critical_teams": [], "elevated_teams": [], "error": str(exc)}
+        turbulence_scan = {
+            "signal_catalog_count": 37,
+            "teams_with_signals": [],
+            "critical_teams": [],
+            "elevated_teams": [],
+            "positive_boost_teams": [],
+            "error": str(exc),
+        }
 
     snapshot: Dict[str, Any] = {
         "schema": "gse.live_context_snapshot.v1",
@@ -294,8 +309,11 @@ def build_live_context_snapshot(
         "scoreboard": scoreboard,
         "injuries": injuries,
         "breaking_news_turbulence": {
+            "signal_catalog_count": turbulence_scan.get("signal_catalog_count", 37),
+            "teams_with_signals": turbulence_scan.get("teams_with_signals", []),
             "critical_teams": turbulence_scan.get("critical_teams", []),
             "elevated_teams": turbulence_scan.get("elevated_teams", []),
+            "positive_boost_teams": turbulence_scan.get("positive_boost_teams", []),
         },
     }
     if write_output:

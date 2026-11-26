@@ -702,11 +702,17 @@ def load_stage0_game_roster_allowlist(
     stage0_cfg = apply_stage0_qb1_live_starter_resolutions(stage0_cfg, week)
     matchup_key = f"{away}@{home}"
 
-    pbp_path = REPO_ROOT / "data" / "nflverse" / "pbp" / "play_by_play_2026.parquet"
-    if not pbp_path.is_file():
-        pbp_path = (
-            REPO_ROOT / "intelligence" / "coaching" / "data" / "play_by_play_2026.parquet"
+    w11_pbp_path = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "play_by_play_2026.parquet"
+    primary_pbp_path = REPO_ROOT / "data" / "nflverse" / "pbp" / "play_by_play_2026.parquet"
+    pbp_path = (
+        w11_pbp_path
+        if w11_pbp_path.is_file()
+        else (
+            primary_pbp_path
+            if primary_pbp_path.is_file()
+            else (REPO_ROOT / "intelligence" / "coaching" / "data" / "play_by_play_2026.parquet")
         )
+    )
     slim_csv_path = REPO_ROOT / "data" / "nflverse" / "pbp_2026_slim_clean_checkout.csv.gz"
     wh_pbp_path = REPO_ROOT / "data" / "warehouse" / "v1" / "pbp_normalized.parquet"
     pbp: Any = None

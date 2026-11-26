@@ -221,6 +221,22 @@ COACH_ARCHETYPES: dict[str, dict[str, str]] = {
         "hc_oc": "Mike Macdonald / Klint Kubiak (Wide-zone play-action boot + Jaxon Smith-Njigba slot motion)",
         "dc": "Mike Macdonald (Disguised 2-high quarters + simulated creeper pressures)",
     },
+    "SF": {
+        "hc_oc": "Kyle Shanahan (Under-center outside zone + multi-shift play-action intermediate crossers)",
+        "dc": "Robert Saleh (4-3 wide-9 Cover-3/Quarters with four-man rush lane discipline)",
+    },
+    "NYG": {
+        "hc_oc": "John Harbaugh / Todd Monken-style balance (Play-action boot + Malik Nabers vertical stress)",
+        "dc": "Shane Bowen / Dennard Wilson aggressive fronts (Simulated pressures + Cover-1/Cover-3)",
+    },
+    "HOU": {
+        "hc_oc": "DeMeco Ryans / Bobby Slowik lineage (Zone-stretch + Nico Collins vertical crossers)",
+        "dc": "DeMeco Ryans / Matt Burke (4-3 swarming edge rush + split-safety pattern-match coverage)",
+    },
+    "NO": {
+        "hc_oc": "Kellen Moore (Motion-heavy shotgun spread + quick-game RPO + Alvin Kamara option routes)",
+        "dc": "Brandon Staley (Two-high Fangio match quarters + light-box penny fronts)",
+    },
 }
 
 
@@ -320,9 +336,9 @@ def load_team_injury_summary(team: str) -> list[str]:
         rep = str(r.get("report_status", "")).strip()
         prac = str(r.get("practice_status", "")).strip()
         inj = str(r.get("report_primary_injury", "") or r.get("practice_primary_injury", "")).strip()
-        if wk == 8 and ("Did Not Participate" in prac or "Limited" in prac):
+        if wk == SIM_WEEK and ("Did Not Participate" in prac or "Limited" in prac):
             tag = "DNP" if "Did Not Participate" in prac else "LP"
-            out.append(f"{name} ({pos}, W8 {tag}{f' - {inj}' if inj else ''})")
+            out.append(f"{name} ({pos}, W{wk} {tag}{f' - {inj}' if inj else ''})")
         elif rep in ("Out", "Doubtful", "Questionable"):
             out.append(f"{name} ({pos}, {rep}{f' - {inj}' if inj else ''})")
     return out[:8]
@@ -774,7 +790,7 @@ def simulate_full_game_with_jev(
         def_inj = hm_inj if off_team == away else aw_inj
 
         state_payload = {
-            "matchup": f"{away} @ {home} (2026 NFL Week 8)",
+            "matchup": f"{away} @ {home} (2026 NFL Week {SIM_WEEK})",
             "snap_number": snap_num,
             "drive_number": drive_num,
             "drive_snap": drive_snap,
@@ -809,6 +825,28 @@ def simulate_full_game_with_jev(
                 "active_injuries": def_inj,
             },
             "breaking_news_and_locker_room_turbulence": breaking_news_context.get("combined_brief") or "NORMAL",
+            "live_situational_disruption_radar": {
+                "combined_brief": breaking_news_context.get("combined_brief") or "NORMAL",
+                "away_flags": (breaking_news_context.get("away") or {}).get("flags") or [],
+                "home_flags": (breaking_news_context.get("home") or {}).get("flags") or [],
+                "away_off_epa_delta": float((breaking_news_context.get("away") or {}).get("off_epa_delta", 0.0)),
+                "away_def_epa_delta": float((breaking_news_context.get("away") or {}).get("def_epa_delta", 0.0)),
+                "home_off_epa_delta": float((breaking_news_context.get("home") or {}).get("off_epa_delta", 0.0)),
+                "home_def_epa_delta": float((breaking_news_context.get("home") or {}).get("def_epa_delta", 0.0)),
+                "suspended_or_released_players": [
+                    p.get("name")
+                    for p in (
+                        list(breaking_news_context.get("all_released_players") or [])
+                        + list(breaking_news_context.get("all_suspended_players") or [])
+                    )
+                    if isinstance(p, dict) and p.get("name")
+                ],
+                "reinstated_players": [
+                    p.get("name")
+                    for p in (breaking_news_context.get("all_reinstated_players") or [])
+                    if isinstance(p, dict) and p.get("name")
+                ],
+            },
         }
 
         questions = build_snap_questions(off_team, def_team, down, ydstogo, yardline_100, off_tend)
@@ -1024,11 +1062,13 @@ def simulate_full_game_with_jev(
             "jev_mean_pass_call_prob": round(b["jev_pass_prob_sum"] / n_p, 4),
         }
 
+    from datetime import datetime, timezone
+
     return {
         "matchup": f"{away} @ {home}",
         "model": model,
         "jev_model_resolved": resolved_model,
-        "generated_at": "2026-10-29T16:55:00Z",
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "total_snaps_simulated_with_jev": snap_num,
         "total_drives": drive_num,
         "final_score_spine": scores,
@@ -1096,9 +1136,11 @@ def main() -> None:
             for mk, val in games_map.items():
                 if mk not in ordered_games:
                     ordered_games[mk] = val
+            from datetime import datetime, timezone
+
             payload = {
                 "schema": "gse_jev_full_game_spine.v1",
-                "updated_at": "2026-10-29T16:55:00Z",
+                "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "total_games": len(ordered_games),
                 "games": ordered_games,
             }

@@ -56,7 +56,7 @@ describe("Master Situational Pre-Projection & Simulation Conditioned Overlay E2E
       "15J:evaluateUniversalNfl360MetricAndSituationalDossier",
     );
     expect(streamNames).toContain("15K:evaluateMegaSweep20261106Pipeline");
-    expect(streamNames).toContain("15L:evaluateFoundryCorpusSituationalPriors");
+    expect(streamNames).toContain("15L2:evaluateFoundryCorpusSituationalPriors");
     expect(res.foundryCorpusPriors?.allFiniteNonNan).toBe(true);
     expect(res.orthogonalization.correlationMatrixSource).toBe("caller");
   });
@@ -103,7 +103,7 @@ describe("Master Situational Pre-Projection & Simulation Conditioned Overlay E2E
     expect(conditioned.masterOverlayResult.foundryCorpusPriors?.allFiniteNonNan).toBe(true);
     expect(
       conditioned.masterOverlayResult.streamCalls.find(
-        (c) => c.stream === "15L:evaluateFoundryCorpusSituationalPriors",
+        (c) => c.stream === "15L2:evaluateFoundryCorpusSituationalPriors",
       )?.called,
     ).toBe(true);
     expect(conditioned.masterOverlayResult.orthogonalization.correlationMatrixSource).toBe("caller");

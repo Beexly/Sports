@@ -5734,6 +5734,10 @@ export {
   scrubSensitive,
   emitMindFeedRecord,
   runMasterSituationalReasoningOverlay,
+  LIVE_SITUATIONAL_SIGNAL_CATALOG,
+  evaluateTeamLiveSituationalDisruption,
+  evaluateMatchupLiveSituationalDisruption,
+  addLiveRadarDeltasToFamilies,
 } from "./nfl/master-situational-reasoning-aggregator.js";
 
 // - Clean-room ranking kernels (RATING_ATLAS port) -
@@ -6361,3 +6365,4 @@ export * from "./sovereign-v60-xsweep-bayesian-wowy-pgwe.js";
 export * from "./sovereign-v61-coach-first-zero-book.js";
 export * from "./sovereign-v62-tan-second-opinion-drift.js";
 
+export * from "./nfl/sovereign-v63-frontier-calibration-dag.js";

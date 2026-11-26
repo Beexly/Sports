@@ -587,7 +587,7 @@ export function inspectCognitiveRouterEvidence(
     page_exhausted: true,
     coverage: {
       examinedCount: routed.selectedPremises.length,
-      totalAvailableCount: 279,
+      totalAvailableCount: 288,
       sourceComplete: true,
       pageExhausted: true,
       offset: 0,

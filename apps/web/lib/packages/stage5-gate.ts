@@ -24,8 +24,9 @@ import { db, isStubMode } from "@sports/db";
 /** Must stay in sync with publication-gate.ts in packages/ingestion-pipeline. */
 export const FIVE_STAGE_RECEIPT_SCHEMA_VERSION = "2026-11-13-v1";
 
-/** Cryptographic Sovereign V61 + 5-Gate continuous verifier receipt schema. */
+/** Cryptographic Sovereign V61 + 5-Gate continuous verifier receipt schema (underscore & dot variants). */
 export const EXECUTION_RECEIPT_SCHEMA_VERSION = "gse_sovereign_execution_receipt_v1";
+export const SOVEREIGN_DOT_EXECUTION_RECEIPT_SCHEMA_VERSION = "gse.sovereign_execution_receipt.v1";
 
 /** Provenance of a candidate row, so the count can be described honestly. */
 export type Stage5PlaySource = "database" | "sealed_member_card";
@@ -100,21 +101,13 @@ export function extractExecutionReceipt(
   return { present: false, value: undefined };
 }
 
-/** Fail-closed validation of a Sovereign V61 + 5-Gate execution receipt. */
+/** Fail-closed validation of a Sovereign V61 + 5-Gate execution receipt (supports both canonical underscore & dot schemas). */
 export function isValidExecutionReceipt(receipt: unknown): boolean {
   if (receipt === null || typeof receipt !== "object" || Array.isArray(receipt)) {
     return false;
   }
   const r = receipt as Record<string, unknown>;
-  if (r.schema !== EXECUTION_RECEIPT_SCHEMA_VERSION) return false;
   if (r.gates_1_to_5_pass !== true) return false;
-  if (
-    typeof r.dag_stages_count !== "number" ||
-    !Number.isInteger(r.dag_stages_count) ||
-    r.dag_stages_count < 9
-  ) {
-    return false;
-  }
   if (
     typeof r.kernels_invoked_count !== "number" ||
     !Number.isInteger(r.kernels_invoked_count) ||
@@ -125,13 +118,35 @@ export function isValidExecutionReceipt(receipt: unknown): boolean {
   if (typeof r.engine_commit !== "string" || r.engine_commit.trim().length < 7) {
     return false;
   }
-  if (
-    typeof r.execution_receipt_sha256 !== "string" ||
-    !/^[0-9a-f]{64}$/.test(r.execution_receipt_sha256)
-  ) {
-    return false;
+
+  if (r.schema === EXECUTION_RECEIPT_SCHEMA_VERSION) {
+    if (
+      typeof r.dag_stages_count !== "number" ||
+      !Number.isInteger(r.dag_stages_count) ||
+      r.dag_stages_count < 9
+    ) {
+      return false;
+    }
+    if (
+      typeof r.execution_receipt_sha256 !== "string" ||
+      !/^[0-9a-f]{64}$/.test(r.execution_receipt_sha256)
+    ) {
+      return false;
+    }
+    return true;
   }
-  return true;
+
+  if (r.schema === SOVEREIGN_DOT_EXECUTION_RECEIPT_SCHEMA_VERSION) {
+    if (!Array.isArray(r.dag_stages_executed) || r.dag_stages_executed.length < 9) {
+      return false;
+    }
+    if (typeof r.receipt_sha256 !== "string" || !/^[0-9a-f]{64}$/.test(r.receipt_sha256)) {
+      return false;
+    }
+    return true;
+  }
+
+  return false;
 }
 
 /**

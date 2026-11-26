@@ -116,9 +116,75 @@ def _check_web_whop_and_stage5_wiring(errors: list[str]) -> None:
         "evaluate_matchup_breaking_news_and_turbulence",
         "STAGE5_TURBULENCE_CIRCUIT_BREAKER",
         'env_cfg.get("home_qb_tier") in {"QB2_BACKUP", "EMERGENCY_QB3_UDFA"}',
+        "def_epa_delta",
+        "def_sack_rate_mult_delta",
+        "STAGE5_RADAR_PLAYER_UNAVAILABLE",
+        "compute_team_schedule_context",
     ):
         if req_tok not in wf_src:
             errors.append(f"gse_connected_game_workflow.py missing turbulence/symmetry guard: {req_tok}")
+
+    # 37-Signal Universal Radar Zero-Orphan Parity Assertions
+    py_radar_path = REPO_ROOT / "intelligence" / "kernels" / "breaking_news_and_locker_room_turbulence.py"
+    py_radar_src = py_radar_path.read_text(encoding="utf-8")
+    ns_py: dict[str, object] = {}
+    exec(compile("import ast\n", str(py_radar_path), "exec"), ns_py)
+    py_tree = ast.parse(py_radar_src, filename=str(py_radar_path))
+    py_catalog_keys: list[str] = []
+    for node in py_tree.body:
+        if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id == "SIGNAL_CATALOG":
+            if isinstance(node.value, ast.Dict):
+                for k_node in node.value.keys:
+                    if isinstance(k_node, ast.Constant) and isinstance(k_node.value, str):
+                        py_catalog_keys.append(k_node.value)
+    if len(py_catalog_keys) < 37:
+        errors.append(f"breaking_news_and_locker_room_turbulence.py SIGNAL_CATALOG count {len(py_catalog_keys)} < 37")
+
+    s0_full_src = (REPO_ROOT / "scripts" / "ops" / "build_live_stage0_truth.py").read_text(encoding="utf-8")
+    if "merge_breaking_news_roster_shocks" not in s0_full_src:
+        errors.append("build_live_stage0_truth.py must wire merge_breaking_news_roster_shocks")
+
+    jev_spine_src = (REPO_ROOT / "scripts" / "ops" / "run_jev_full_game_spine.py").read_text(encoding="utf-8")
+    if "live_situational_disruption_radar" not in jev_spine_src:
+        errors.append("run_jev_full_game_spine.py must inject live_situational_disruption_radar")
+
+    ts_agg_src = (
+        REPO_ROOT / "packages" / "prediction-engine" / "src" / "nfl" / "master-situational-reasoning-aggregator.ts"
+    ).read_text(encoding="utf-8")
+    if "evaluateMatchupLiveSituationalDisruption" not in ts_agg_src:
+        errors.append("master-situational-reasoning-aggregator.ts must import/call evaluateMatchupLiveSituationalDisruption")
+
+    ts_radar_src = (
+        REPO_ROOT / "packages" / "prediction-engine" / "src" / "nfl" / "live-breaking-news-situational-radar.ts"
+    ).read_text(encoding="utf-8")
+    for sig_id in py_catalog_keys:
+        if f"{sig_id}:" not in ts_radar_src:
+            errors.append(f"live-breaking-news-situational-radar.ts missing signal parity for '{sig_id}'")
+
+    # Sovereign V63 + 288-Bit Router + Harvester Zero-Orphan Assertions
+    v63_py_path = (
+        REPO_ROOT / "intelligence" / "kernels" / "sovereign_v63_frontier_calibration_preference_and_dag.py"
+    )
+    if not v63_py_path.is_file():
+        errors.append("missing sovereign_v63_frontier_calibration_preference_and_dag.py")
+    v63_ts_path = (
+        REPO_ROOT / "packages" / "prediction-engine" / "src" / "nfl" / "sovereign-v63-frontier-calibration-dag.ts"
+    )
+    if not v63_ts_path.is_file():
+        errors.append("missing sovereign-v63-frontier-calibration-dag.ts")
+    if "evaluateSovereignV63FrontierCalibrationAndDag" not in ts_agg_src:
+        errors.append("master-situational-reasoning-aggregator.ts must wire evaluateSovereignV63FrontierCalibrationAndDag")
+    if "bk563_execute_fail_closed_decision_dag_and_cascade" not in wf_src:
+        errors.append("gse_connected_game_workflow.py must wire Sovereign V63 BK-563 DAG")
+    unified_eng_src = (REPO_ROOT / "intelligence" / "gse_unified_sovereign_engine.py").read_text(encoding="utf-8")
+    if "system_readiness_snapshot_v63" not in unified_eng_src:
+        errors.append("gse_unified_sovereign_engine.py missing system_readiness_snapshot_v63")
+    mcp_srv_src = (REPO_ROOT / "intelligence" / "mcp" / "gse_intelligence_mcp_server.py").read_text(encoding="utf-8")
+    if "gse_evaluate_v63_frontier_calibration_preference_and_dag" not in mcp_srv_src:
+        errors.append("gse_intelligence_mcp_server.py missing gse_evaluate_v63_frontier_calibration_preference_and_dag")
+    router_ts_src = (REPO_ROOT / "packages" / "mcp-equations-server" / "src" / "mcp-cognitive-router.ts").read_text(encoding="utf-8")
+    if "SIGNAL_FAMILIES = 288" not in router_ts_src:
+        errors.append("mcp-cognitive-router.ts SIGNAL_FAMILIES must equal 288 so matrix indices 279..287 are not dropped")
 
 
 def verify_repo_wiring_integrity() -> None:

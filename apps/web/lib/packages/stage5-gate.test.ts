@@ -14,6 +14,7 @@ vi.hoisted(() => {
 import {
   FIVE_STAGE_RECEIPT_SCHEMA_VERSION,
   EXECUTION_RECEIPT_SCHEMA_VERSION,
+  SOVEREIGN_DOT_EXECUTION_RECEIPT_SCHEMA_VERSION,
   isOfficialStage5Play,
   isValidExecutionReceipt,
   extractExecutionReceipt,
@@ -269,6 +270,27 @@ function validExecReceipt(overrides: Record<string, unknown> = {}): Record<strin
 describe("executionReceipt fail-closed verification", () => {
   it("accepts a valid Sovereign V61 + 5-gate execution receipt and rejects failed or malformed ones", () => {
     expect(isValidExecutionReceipt(validExecReceipt())).toBe(true);
+    expect(
+      isValidExecutionReceipt({
+        schema: SOVEREIGN_DOT_EXECUTION_RECEIPT_SCHEMA_VERSION,
+        engine_commit: "e9fff8a1f",
+        engine_version: "GSE_SOVEREIGN_MASTER_ENGINE_V61",
+        dag_stages_executed: ["S0", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"],
+        kernels_invoked_count: 556,
+        gates_1_to_5_pass: true,
+        receipt_sha256: "b".repeat(64),
+      }),
+    ).toBe(true);
+    expect(
+      isValidExecutionReceipt({
+        schema: SOVEREIGN_DOT_EXECUTION_RECEIPT_SCHEMA_VERSION,
+        engine_commit: "e9fff8a1f",
+        dag_stages_executed: ["S0", "S1"],
+        kernels_invoked_count: 556,
+        gates_1_to_5_pass: true,
+        receipt_sha256: "b".repeat(64),
+      }),
+    ).toBe(false);
     expect(isValidExecutionReceipt(null)).toBe(false);
     expect(isValidExecutionReceipt(validExecReceipt({ gates_1_to_5_pass: false }))).toBe(false);
     expect(isValidExecutionReceipt(validExecReceipt({ gates_1_to_5_pass: "true" }))).toBe(false);

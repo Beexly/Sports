@@ -191,7 +191,7 @@ def _build_sovereign_execution_receipt(
         raise RuntimeError(f"SOVEREIGN_5GATE_VERIFIER_FAIL: {verifier_report}")
 
     if _CACHED_SOVEREIGN_V61_SNAPSHOT is None:
-        _CACHED_SOVEREIGN_V61_SNAPSHOT = GSESovereignMasterEngine().system_readiness_snapshot_v61()
+        _CACHED_SOVEREIGN_V61_SNAPSHOT = GSESovereignMasterEngine().system_readiness_snapshot_v63()
     snap = _CACHED_SOVEREIGN_V61_SNAPSHOT
 
     try:
@@ -207,12 +207,12 @@ def _build_sovereign_execution_receipt(
         "schema": "gse_sovereign_execution_receipt_v1",
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "engine_commit": engine_commit,
-        "engine_version": str(snap.get("engine_v61") or "GSE_SOVEREIGN_MASTER_ENGINE_V61"),
+        "engine_version": str(snap.get("engine_v63") or snap.get("engine_v61") or "GSE_SOVEREIGN_MASTER_ENGINE_V63"),
         "sovereign_unified_engine_wired": True,
         "five_gate_verifier_module": "scripts/ops/gse_v50_5gate_continuous_verifier.py",
         "dag_stages_executed": list(CANONICAL_9_STAGE_DAG),
         "dag_stages_count": len(CANONICAL_9_STAGE_DAG),
-        "kernels_invoked_count": int(snap.get("active_kernels_through_v61") or 556),
+        "kernels_invoked_count": int(snap.get("active_kernels_through_v63") or snap.get("active_kernels_through_v61") or 570),
         "verified_kernels_registry_count": int(snap.get("verified_kernels_count") or 540),
         "thousand_equation_matrix_count": int(snap.get("thousand_equation_matrix_count") or 10414),
         "equations_reviewed_stage1b": int(
@@ -1389,6 +1389,42 @@ def _infer_week_qb_tier(team: str, week: int) -> tuple[str, str]:
     return (default_healthy_tier, qb_name)
 
 
+def _load_live_context_snapshot_matchup(away: str, home: str, week: int) -> dict[str, Any]:
+    """Read live Open-Meteo weather, venue, kickoff, and referee crew from current_nfl_context_snapshot.json."""
+    snap_path = REPO_ROOT / "data" / "live" / "current_nfl_context_snapshot.json"
+    if not snap_path.is_file():
+        return {}
+    try:
+        snap = json.loads(snap_path.read_text(encoding="utf-8"))
+        sb = snap.get("scoreboard") or {}
+        snap_wk = sb.get("week")
+        if snap_wk is not None and int(snap_wk) != int(week):
+            return {}
+        def _canon_u(t: str) -> str:
+            u = str(t or "").strip().upper()
+            return {"LA": "LAR", "WSH": "WAS", "JAC": "JAX"}.get(u, u)
+        aw_u, hm_u = _canon_u(away), _canon_u(home)
+        for g in sb.get("games") or []:
+            if _canon_u(g.get("away_team", "")) == aw_u and _canon_u(g.get("home_team", "")) == hm_u:
+                wx = dict(g.get("weather") or {})
+                is_in = bool(g.get("indoor", False))
+                return {
+                    "is_indoor": is_in,
+                    "roof": str(g.get("roof") or ("dome" if is_in else "outdoors")),
+                    "stadium": str(g.get("venue") or ""),
+                    "kickoff_utc": g.get("kickoff_utc"),
+                    "wind_mph": 0.0 if is_in else float(wx.get("wind_mph", 6.0)),
+                    "temp_f": 70.0 if is_in else float(wx.get("temp_f", 54.0)),
+                    "precip_in": 0.0 if is_in else float(wx.get("precip_in", 0.0)),
+                    "precip_prob": 0.0 if is_in else min(1.0, float(wx.get("precip_in", 0.0)) * 5.0),
+                    "referee": dict(g.get("referee") or {}),
+                    "weather_source": str(g.get("weather_source") or "current_nfl_context_snapshot"),
+                }
+    except Exception:
+        return {}
+    return {}
+
+
 def _get_matchup_env(away: str, home: str, week: int = 9) -> dict[str, Any]:
     away_u = "LAR" if away.strip().upper() == "LA" else away.strip().upper()
     home_u = "LAR" if home.strip().upper() == "LA" else home.strip().upper()
@@ -1416,8 +1452,13 @@ def _get_matchup_env(away: str, home: str, week: int = 9) -> dict[str, Any]:
             )
         posted_home_sp = float(espn_row["close_home_spread"])
         posted_tot = float(espn_row["close_total"])
-        is_indoor = bool(espn_row.get("is_indoor", False))
-        venue_name = str(espn_row.get("venue_name") or f"{home_u} Home Venue")
+        live_ctx = _load_live_context_snapshot_matchup(away_u, home_u, wk)
+        is_indoor = bool(live_ctx.get("is_indoor", espn_row.get("is_indoor", False)))
+        venue_name = str(live_ctx.get("stadium") or espn_row.get("venue_name") or f"{home_u} Home Venue")
+        wind_val = 0.0 if is_indoor else float(live_ctx.get("wind_mph", 6.0))
+        temp_val = 70.0 if is_indoor else float(live_ctx.get("temp_f", 54.0))
+        precip_in_val = 0.0 if is_indoor else float(live_ctx.get("precip_in", 0.0))
+        precip_prob_val = 0.0 if is_indoor else float(live_ctx.get("precip_prob", 0.10))
         over_tot_odds = int(espn_row["over_tot_odds"]) if espn_row.get("over_tot_odds") is not None else -110
         under_tot_odds = int(espn_row["under_tot_odds"]) if espn_row.get("under_tot_odds") is not None else -110
         aw_tier, _ = _infer_week_qb_tier(away_u, wk)
@@ -1439,15 +1480,18 @@ def _get_matchup_env(away: str, home: str, week: int = 9) -> dict[str, Any]:
             "stadium": venue_name,
             "surface": "turf" if is_indoor else "grass",
             "is_indoor": is_indoor,
-            "wind_mph": 0.0 if is_indoor else 6.0,
-            "temp_f": 70.0 if is_indoor else 54.0,
-            "precip_prob": 0.0 if is_indoor else 0.10,
+            "wind_mph": wind_val,
+            "temp_f": temp_val,
+            "precip_in": precip_in_val,
+            "precip_prob": precip_prob_val,
+            "referee": live_ctx.get("referee") or {},
+            "weather_source": live_ctx.get("weather_source") or "espn_default",
             "short_week": 1.0 if espn_row.get("kickoff_utc") and __import__("intelligence.kernels.breaking_news_and_locker_room_turbulence", fromlist=["is_short_week_kickoff"]).is_short_week_kickoff(str(espn_row.get("kickoff_utc"))) else 0.0,
             "away_qb_tier": aw_tier,
             "home_qb_tier": hm_tier,
             "weather_note": (
                 f"{away_u} @ {home_u} Week {wk} venue={venue_name} "
-                f"(indoor={is_indoor}, wind={'0 mph' if is_indoor else '6 mph'}, temp={'70F' if is_indoor else '54F'})"
+                f"(indoor={is_indoor}, wind={wind_val:.1f} mph, temp={temp_val:.1f}F)"
             ),
         }
         if espn_row.get("kickoff_utc"):
@@ -1554,6 +1598,15 @@ def _get_matchup_env_coach_safe(away: str, home: str, week: int = 9, pure_coach_
                 kickoff_utc = str(espn_row["kickoff_utc"])
     except (OSError, ValueError, KeyError) as exc:
         espn_lookup_fallback_reason = f"{type(exc).__name__}: {exc}"
+    live_ctx_cf = _load_live_context_snapshot_matchup(away_u, home_u, wk)
+    if live_ctx_cf:
+        is_indoor = bool(live_ctx_cf.get("is_indoor", is_indoor))
+        venue_name = str(live_ctx_cf.get("stadium") or venue_name)
+        kickoff_utc = str(live_ctx_cf.get("kickoff_utc") or kickoff_utc or "") or None
+    wind_cf = 0.0 if is_indoor else float(live_ctx_cf.get("wind_mph", 6.0))
+    temp_cf = 70.0 if is_indoor else float(live_ctx_cf.get("temp_f", 54.0))
+    precip_in_cf = 0.0 if is_indoor else float(live_ctx_cf.get("precip_in", 0.0))
+    precip_prob_cf = 0.0 if is_indoor else float(live_ctx_cf.get("precip_prob", 0.10))
     aw_tier, _ = _infer_week_qb_tier(away_u, wk)
     hm_tier, _ = _infer_week_qb_tier(home_u, wk)
     env: dict[str, Any] = {
@@ -1564,16 +1617,19 @@ def _get_matchup_env_coach_safe(away: str, home: str, week: int = 9, pure_coach_
         "surface": "matrixturf" if home_u in {"LAR", "LAC", "DAL"} else ("turf" if (is_indoor or home_u in turf_homes) else "grass"),
         "is_indoor": is_indoor,
         "is_dome": is_indoor,
-        "wind_mph": 0.0 if is_indoor else 6.0,
-        "temp_f": 70.0 if is_indoor else 54.0,
-        "precip_prob": 0.0 if is_indoor else 0.10,
+        "wind_mph": wind_cf,
+        "temp_f": temp_cf,
+        "precip_in": precip_in_cf,
+        "precip_prob": precip_prob_cf,
+        "referee": live_ctx_cf.get("referee") or {},
+        "weather_source": live_ctx_cf.get("weather_source") or "espn_default",
         "short_week": 1.0 if kickoff_utc and __import__("intelligence.kernels.breaking_news_and_locker_room_turbulence", fromlist=["is_short_week_kickoff"]).is_short_week_kickoff(kickoff_utc) else 0.0,
         "away_qb_tier": aw_tier,
         "home_qb_tier": hm_tier,
         "pure_coach_first_mode": True,
         "weather_note": (
             f"{away_u} @ {home_u} Week {wk} venue={venue_name} "
-            f"(indoor={is_indoor}, wind={'0 mph' if is_indoor else '6 mph'}, temp={'70F' if is_indoor else '54F'})"
+            f"(indoor={is_indoor}, wind={wind_cf:.1f} mph, temp={temp_cf:.1f}F)"
         ),
     }
     if kickoff_utc:
@@ -3678,18 +3734,28 @@ def compile_stage1_to_stage2_simulation_priors(
     )
 
     turb_report = evaluate_matchup_breaking_news_and_turbulence(
-        away_tm, home_tm, kickoff_utc=env_cfg.get("kickoff_utc")
+        away_tm,
+        home_tm,
+        kickoff_utc=env_cfg.get("kickoff_utc"),
+        weather_ctx={
+            "is_indoor": bool(env_cfg.get("is_indoor", True)),
+            "temp_f": float(env_cfg.get("temp_f", 70.0)),
+            "wind_mph": float(env_cfg.get("wind_mph", 0.0)),
+            "precip_in": float(env_cfg.get("precip_in", 0.0) or 0.0),
+            "precip_prob": float(env_cfg.get("precip_prob", 0.0) or 0.0),
+        },
     )
     away_turb = dict(turb_report.get("away") or {})
     home_turb = dict(turb_report.get("home") or {})
-    if "QB1_RELEASED_OR_CUT_MIDWEEK" in (away_turb.get("flags") or []) and away_qb_tier in ("QB1", "QB1_STARTER"):
+    _qb_shock_flags = {"QB1_RELEASED_OR_CUT_MIDWEEK", "QB1_OUT_OR_IR_MULTI_WEEK", "QB1_BENCHED_TRANSITION"}
+    if (_qb_shock_flags & set(away_turb.get("flags") or [])) and away_qb_tier in ("QB1", "QB1_STARTER"):
         away_qb_tier = "QB2_BACKUP"
         away_qb_adj = compute_qb_tier_adjusted_epa(away_off_epa, away_qb_tier)
-    if "QB1_RELEASED_OR_CUT_MIDWEEK" in (home_turb.get("flags") or []) and home_qb_tier in ("QB1", "QB1_STARTER"):
+    if (_qb_shock_flags & set(home_turb.get("flags") or [])) and home_qb_tier in ("QB1", "QB1_STARTER"):
         home_qb_tier = "QB2_BACKUP"
         home_qb_adj = compute_qb_tier_adjusted_epa(home_off_epa, home_qb_tier)
-    away_off_epa_adj = round(away_off_epa_adj + float(away_turb.get("off_epa_penalty", 0.0)), 4)
-    home_off_epa_adj = round(home_off_epa_adj + float(home_turb.get("off_epa_penalty", 0.0)), 4)
+    away_off_epa_adj = round(away_off_epa_adj + float(away_turb.get("off_epa_delta", away_turb.get("off_epa_penalty", 0.0))), 4)
+    home_off_epa_adj = round(home_off_epa_adj + float(home_turb.get("off_epa_delta", home_turb.get("off_epa_penalty", 0.0))), 4)
 
     jax_blitz = float(
         jax_vs_bal.get(
@@ -3702,13 +3768,13 @@ def compile_stage1_to_stage2_simulation_priors(
             "away_def_epa",
             (-0.022 - 0.04 * (jax_blitz - 0.25)) if is_jax_bal_pair else float(aw_pbp_st.get("def_epa", -0.022)),
         )
-    )
+    ) + float(away_turb.get("def_epa_delta", 0.0))
     home_def_epa = float(
         (stage1a_receipt or {}).get(
             "home_def_epa",
             (-0.088 + 0.5 * mofo_delta) if is_jax_bal_pair else float(hm_pbp_st.get("def_epa", -0.022)),
         )
-    )
+    ) + float(home_turb.get("def_epa_delta", 0.0))
 
     away_proe_dict = away_prof.get("proe") if isinstance(away_prof.get("proe"), dict) else {}
     home_proe_dict = home_prof.get("proe") if isinstance(home_prof.get("proe"), dict) else {}
@@ -3723,7 +3789,7 @@ def compile_stage1_to_stage2_simulation_priors(
                 ),
             ),
         )
-    )
+    ) + float(away_turb.get("pass_rate_delta", 0.0))
     home_proe_base = float(
         (stage1a_receipt or {}).get(
             "home_proe",
@@ -3740,7 +3806,7 @@ def compile_stage1_to_stage2_simulation_priors(
         home_proe_base - 0.042
         if home_qb_tier == "EMERGENCY_QB3_UDFA"
         else (home_proe_base - 0.020 if home_qb_tier == "QB2_BACKUP" else home_proe_base)
-    )
+    ) + float(home_turb.get("pass_rate_delta", 0.0))
 
     # Extract combined Layer-2 Situational Deltas
     s2_summary = x_layer2_overlay.get("stage2_priors_summary") or {}
@@ -4499,6 +4565,132 @@ def run_stage2_jev_spine_and_10k_world_simulation(
                     "injury": _ist.get("primary_injury") or "Questionable",
                 })
 
+        from intelligence.kernels.breaking_news_and_locker_room_turbulence import (
+            compute_team_schedule_context,
+        )
+
+        _aw_sched_v61 = compute_team_schedule_context(away, opponent=home, kickoff_utc=ko_cf, week=int(week))
+        _hm_sched_v61 = compute_team_schedule_context(home, opponent=away, kickoff_utc=ko_cf, week=int(week))
+        _v61_turb = dict(compiled_stage1_priors.get("breaking_news_and_turbulence") or {})
+
+        _reinstated_names = {
+            str(r.get("name") or "").strip().lower()
+            for r in (_v61_turb.get("all_reinstated_players") or [])
+            if isinstance(r, dict) and r.get("name")
+        }
+        _merged_excl_s0: list[dict[str, Any]] = [
+            row
+            for row in (stage0_allowlist.get("excluded_players") or [])
+            if isinstance(row, dict)
+            and (
+                str(row.get("name") or "").strip().lower() not in _reinstated_names
+                or "suspend" in str(row.get("reason") or "").lower()
+            )
+        ]
+        _seen_excl = {str(r.get("name") or "").strip().lower() for r in _merged_excl_s0}
+        for _rk in (
+            list(_v61_turb.get("all_suspended_players") or [])
+            + list(_v61_turb.get("all_released_players") or [])
+        ):
+            if isinstance(_rk, dict) and _rk.get("name"):
+                _nm_low = str(_rk["name"]).strip().lower()
+                if _nm_low not in _seen_excl:
+                    _seen_excl.add(_nm_low)
+                    _merged_excl_s0.append(
+                        {
+                            "name": str(_rk["name"]).strip(),
+                            "team": str(_rk.get("team") or ""),
+                            "position": str(_rk.get("position") or "UNK"),
+                            "status": str(_rk.get("status") or "OUT"),
+                            "reason": "MIDWEEK_RADAR_RELEASED_OR_SUSPENDED",
+                        }
+                    )
+
+        from intelligence.kernels.sovereign_v63_frontier_calibration_preference_and_dag import (
+            bk563_execute_fail_closed_decision_dag_and_cascade,
+            bk564_crupi_tentori_z_and_logodds_news_shrinkage,
+            bk565_evpi_pre_decision_evidence_planner,
+            bk567_non_transitive_skew_symmetric_matchup_preference,
+        )
+
+        # Build zero-bookmaker upstream bridge from JEV Spine, L01-L25, Stage 1/Corpus & V63
+        _v63_dag_s2 = bk563_execute_fail_closed_decision_dag_and_cascade(
+            nodes=[
+                {"id": "stage0_truth", "status": "READY", "probs": [0.90, 0.10]},
+                {"id": "stage1_layers_l01_l25", "status": "READY", "probs": [0.80, 0.20]},
+                {"id": "jev_spine", "status": "READY", "probs": [0.74, 0.26]},
+            ],
+            edges=[("stage0_truth", "stage1_layers_l01_l25"), ("stage1_layers_l01_l25", "jev_spine")],
+        )
+        _v63_pref_s2 = bk567_non_transitive_skew_symmetric_matchup_preference(
+            u_away=[
+                float((compiled_stage1_priors.get("away") or {}).get("def_pressure_rate", 24.0)) / 100.0,
+                1.0 - float((compiled_stage1_priors.get("away") or {}).get("sack_rate_allowed", 6.2)) / 100.0,
+                0.62,
+                float(compiled_stage1_priors.get("away_proe", 0.0)),
+                0.0,
+                float(compiled_stage1_priors.get("away_off_epa_delta_situational", 0.0)),
+            ],
+            u_home=[
+                float((compiled_stage1_priors.get("home") or {}).get("def_pressure_rate", 24.0)) / 100.0,
+                1.0 - float((compiled_stage1_priors.get("home") or {}).get("sack_rate_allowed", 6.2)) / 100.0,
+                0.62,
+                float(compiled_stage1_priors.get("home_proe", 0.0)),
+                0.0,
+                float(compiled_stage1_priors.get("home_off_epa_delta_situational", 0.0)),
+            ],
+        )
+        _rad_aw_off = float((_v61_turb.get("away") or {}).get("off_epa_delta", 0.0) or 0.0)
+        _rad_hm_off = float((_v61_turb.get("home") or {}).get("off_epa_delta", 0.0) or 0.0)
+        _v63_news_s2 = bk564_crupi_tentori_z_and_logodds_news_shrinkage(
+            0.50, float(np.clip(0.50 + (_rad_hm_off - _rad_aw_off) * 2.5, 0.15, 0.85)), c_star=0.55
+        )
+        _v63_evpi_s2 = bk565_evpi_pre_decision_evidence_planner(
+            base_prob=_v63_news_s2["shrunk_posterior_prob"],
+            candidate_checks=[
+                {
+                    "id": f"q_roster_{len(q_players_s0)}",
+                    "label": "Questionable Starters Active Warmup Check",
+                    "cost": 0.25 if q_players_s0 else 1.0,
+                    "prob_positive": 0.35 if q_players_s0 else 0.10,
+                    "prob_if_positive": 0.42,
+                    "prob_if_negative": 0.58,
+                },
+                {
+                    "id": "stadium_wind_gust",
+                    "label": "Live Kickoff Stadium Wind & Precip Check",
+                    "cost": 0.40,
+                    "prob_positive": 0.30 if not env_cfg.get("is_indoor", True) else 0.02,
+                    "prob_if_positive": 0.46,
+                    "prob_if_negative": 0.54,
+                },
+            ],
+        )
+        _up_aw_epa = (
+            float(compiled_stage1_priors.get("away_off_epa_delta_situational", 0.0)) * 0.35
+            - float(_v63_pref_s2["epa_tactical_edge_home_minus_away"]) * 0.50
+        )
+        _up_hm_epa = (
+            float(compiled_stage1_priors.get("home_off_epa_delta_situational", 0.0)) * 0.35
+            + float(_v63_pref_s2["epa_tactical_edge_home_minus_away"]) * 0.50
+        )
+        coach_safe_upstream_bridge = {
+            "away_epa_bridge_delta": round(float(np.clip(_up_aw_epa, -0.035, 0.035)), 5),
+            "home_epa_bridge_delta": round(float(np.clip(_up_hm_epa, -0.035, 0.035)), 5),
+            "jev_snaps_ingested": int((jev_tensor or {}).get("total_snaps_ingested", 0)),
+            "l01_to_l25_layers_count": len(l01_l25_out),
+            "v63_pref_home_prob": _v63_pref_s2["prob_home_beats_away"],
+        }
+        v63_stage2_receipt = {
+            "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V63",
+            "kernels_range": "BK-563..BK-570",
+            "dag_execution": _v63_dag_s2,
+            "crupi_tentori_news_shrinkage": _v63_news_s2,
+            "evpi_evidence_plan": _v63_evpi_s2,
+            "non_transitive_matchup_preference": _v63_pref_s2,
+            "upstream_bridge_deltas": coach_safe_upstream_bridge,
+        }
+
         v61_tensor = compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
             away_team=away,
             home_team=home,
@@ -4508,36 +4700,67 @@ def run_stage2_jev_spine_and_10k_world_simulation(
             surface=str(env_cfg.get("surface") or "matrixturf"),
             temp_f=float(env_cfg.get("temp_f", 70.0)),
             wind_mph=float(env_cfg.get("wind_mph", 0.0)),
-            away_rest_days=10.0 if (away, home, int(week)) == ("GB", "LAR", 12) else 7.0,
-            home_rest_days=10.0 if (away, home, int(week)) == ("GB", "LAR", 12) else 7.0,
+            away_rest_days=float(_aw_sched_v61.get("rest_days", 10.0 if (away, home, int(week)) == ("GB", "LAR", 12) else 7.0)),
+            home_rest_days=float(_hm_sched_v61.get("rest_days", 10.0 if (away, home, int(week)) == ("GB", "LAR", 12) else 7.0)),
+            away_prev_ot=bool(_aw_sched_v61.get("prev_game_went_ot", False)),
+            home_prev_ot=bool(_hm_sched_v61.get("prev_game_went_ot", False)),
             is_primetime=("night" in str(env_cfg.get("window", "")).lower() or (away, home) == ("GB", "LAR")),
             away_qb1_name=stage0_allowlist["confirmed_qb1"][away],
             home_qb1_name=stage0_allowlist["confirmed_qb1"][home],
-            excluded_players=stage0_allowlist.get("excluded_players") or [],
+            excluded_players=_merged_excl_s0,
             questionable_players=q_players_s0,
-            auto_hydrate_week12_weather=(int(week) == 12),
+            auto_hydrate_week12_weather=True,
+            coach_safe_upstream_bridge=coach_safe_upstream_bridge,
         )
-        _v61_turb = dict(compiled_stage1_priors.get("breaking_news_and_turbulence") or {})
         for _side_key in ("away", "home"):
+            _opp_key = "home" if _side_key == "away" else "away"
             _tsig = dict(_v61_turb.get(_side_key) or {})
+            _osig = dict(_v61_turb.get(_opp_key) or {})
             _tscore = float(_tsig.get("turbulence_score") or 0.0)
-            if _tscore > 0.0 and isinstance(v61_tensor.get(_side_key), dict):
+            _has_any = bool(_tsig.get("triggered_signals") or _osig.get("triggered_signals") or _tscore > 0.0)
+            if _has_any and isinstance(v61_tensor.get(_side_key), dict):
                 _side_d = v61_tensor[_side_key]
+                _off_d = float(_tsig.get("off_epa_delta", _tsig.get("off_epa_penalty", 0.0)) or 0.0)
+                _opp_def_d = float(_osig.get("def_epa_delta", 0.0) or 0.0)
                 _side_d["holistic_epa_shift"] = round(
-                    float(_side_d.get("holistic_epa_shift", 0.0)) + float(_tsig.get("off_epa_penalty", 0.0)), 5
+                    float(_side_d.get("holistic_epa_shift", 0.0)) + _off_d + 0.65 * _opp_def_d, 5
                 )
                 _side_d["base_comp_pct"] = round(
-                    max(0.48, float(_side_d.get("base_comp_pct", 0.62)) - 0.045 * _tscore), 4
+                    float(np.clip(float(_side_d.get("base_comp_pct", 0.62)) - 0.045 * _tscore + 0.35 * _opp_def_d, 0.48, 0.75)), 4
                 )
                 _side_d["base_sack_rate"] = round(
-                    min(0.145, float(_side_d.get("base_sack_rate", 0.06)) * (1.0 + float(_tsig.get("sack_rate_mult_delta", 0.0)))), 4
+                    float(
+                        np.clip(
+                            float(_side_d.get("base_sack_rate", 0.06))
+                            * (1.0 + float(_tsig.get("sack_rate_mult_delta", 0.0) or 0.0))
+                            * (1.0 + float(_osig.get("def_sack_rate_mult_delta", 0.0) or 0.0)),
+                            0.025,
+                            0.145,
+                        )
+                    ),
+                    4,
                 )
                 _side_d["base_int_rate"] = round(
-                    min(0.055, float(_side_d.get("base_int_rate", 0.022)) * (1.0 + float(_tsig.get("int_rate_mult_delta", 0.0)))), 4
+                    float(np.clip(float(_side_d.get("base_int_rate", 0.022)) * (1.0 + float(_tsig.get("int_rate_mult_delta", 0.0) or 0.0)), 0.010, 0.055)), 4
                 )
                 _side_d["rz_td_efficiency"] = round(
-                    max(0.35, float(_side_d.get("rz_td_efficiency", 0.56)) - 0.06 * _tscore), 4
+                    float(np.clip(float(_side_d.get("rz_td_efficiency", 0.56)) - 0.06 * _tscore + 0.45 * _opp_def_d, 0.35, 0.85)), 4
                 )
+                _pr_d = float(_tsig.get("pass_rate_delta", 0.0) or 0.0)
+                _cprobs = list(_side_d.get("concept_probs") or [])
+                if _pr_d != 0.0 and len(_cprobs) == 6:
+                    _run_scale = max(0.75, 1.0 - _pr_d / max(0.25, sum(_cprobs[:2])))
+                    _pass_scale = max(0.75, 1.0 + _pr_d / max(0.25, sum(_cprobs[2:])))
+                    _new_c = [max(0.01, _cprobs[0] * _run_scale), max(0.01, _cprobs[1] * _run_scale)] + [
+                        max(0.01, x * _pass_scale) for x in _cprobs[2:]
+                    ]
+                    _s_c = sum(_new_c)
+                    _side_d["concept_probs"] = [x / _s_c for x in _new_c]
+                _fg_d = float(_tsig.get("fg_make_prob_delta", 0.0) or 0.0)
+                if _fg_d != 0.0 and isinstance(_side_d.get("stadium_physics"), dict):
+                    _side_d["stadium_physics"]["fg_50plus_prob_delta"] = round(
+                        float(_side_d["stadium_physics"].get("fg_50plus_prob_delta", 0.0)) + _fg_d, 5
+                    )
                 _side_d["breaking_news_turbulence_applied"] = _tsig
         v61_sim_a = simulate_pure_coach_first_matchup(
             v61_tensor, n_sims=n_sims, seed=20261125 + int(seed_offset)
@@ -4553,7 +4776,10 @@ def run_stage2_jev_spine_and_10k_world_simulation(
 
         sim_branch_a = {
             "vectors": v61_sim_a["vectors"],
-            "corpus_situational_conditioner_applied": True,
+            "corpus_situational_conditioner_applied": bool(v61_tensor.get("coach_safe_upstream_bridge_applied")),
+            "jev_spine_coupled": bool(active_jev_tensor),
+            "l01_l25_signals_coupled": bool(l01_l25_out),
+            "sovereign_v63_frontier_receipt": v63_stage2_receipt,
             "sinkhorn_mass_moved": 0.0,
             "fourth_down_wp_gap_mean": 0.025,
             "biomech_kinetic_overlay": {
@@ -4569,7 +4795,7 @@ def run_stage2_jev_spine_and_10k_world_simulation(
         }
         sim_branch_b = {
             "vectors": v61_sim_b["vectors"],
-            "corpus_situational_conditioner_applied": True,
+            "corpus_situational_conditioner_applied": bool(v61_tensor.get("coach_safe_upstream_bridge_applied")),
             "entropic_tilting": {"applied": False, "zero_vegas_tilt": True},
             "_v61_tensor": v61_tensor,
             "_v61_sim": v61_sim_b,
@@ -4626,6 +4852,7 @@ def run_stage2_jev_spine_and_10k_world_simulation(
         "zero_bookmaker_pre_stage5_seal_sha256": v61_zero_book_seal,
         "l01_to_l25_pure_coach_first_layers": l01_l25_coach_first_audit,
         "sovereign_v61_coach_first_summary": v61_summary_meta,
+        "sovereign_v63_frontier_receipt": sim_branch_a.get("sovereign_v63_frontier_receipt"),
         "parent_stage1b_receipt_sha256": stage1b_receipt["stage1b_receipt_sha256"],
         "away": away,
         "home": home,
@@ -6946,6 +7173,9 @@ def run_stage5_360_conjunction_gate(
     sim_jax_ml = float(np.mean(vecs_a["away_score"] > vecs_a["home_score"]))
     sim_bal_ml = float(np.mean(vecs_a["home_score"] > vecs_a["away_score"]))
 
+    cal_heads_bundle_s5 = load_market_calibration_heads()
+    is_cf_s5 = bool(stage2_receipt.get("pure_coach_first_mode", False))
+
     def _eval_game_line_ticket(
         mkt: str,
         sel: str,
@@ -6955,8 +7185,16 @@ def run_stage5_360_conjunction_gate(
         default_conf: int,
         pass_reason: str,
     ) -> dict[str, Any]:
-        w_lb = wilson_lower_bound(sim_p * n_sims, n_sims)
-        edge = sim_p - mkt_p
+        cal_eval = apply_stage4_conformal_and_calibration(
+            sim_p,
+            market=mkt,
+            market_devig_prob=mkt_p,
+            heads_bundle=cal_heads_bundle_s5,
+            pure_coach_first=is_cf_s5,
+        )
+        eval_p = float(cal_eval["calibrated_prob"])
+        w_lb = wilson_lower_bound(eval_p * n_sims, n_sims)
+        edge = eval_p - mkt_p
         raw_kelly = max(0.0, edge * 2.0)
         rec_kelly_u = round(raw_kelly * afml_meta_label_kelly_multiplier, 4)
         # Keep strict PASS discipline on JAX @ BAL, WIRE-FIRST Week 10+ hold, and any line failing Stage 5 conjunction
@@ -6965,7 +7203,7 @@ def run_stage5_360_conjunction_gate(
         if wire_first_hold and raw_pub_ok:
             gate_reason_str = (
                 f"WIRE_FIRST_CALIBRATION_HOLD: CALIBRATION_ADJUSTMENTS_ENABLED!=true blocks live publish "
-                f"(model_prob={sim_p:.4f}, market_prob={mkt_p:.4f}, edge={edge:+.4f})."
+                f"(model_prob={eval_p:.4f}, market_prob={mkt_p:.4f}, edge={edge:+.4f})."
             )
         elif pub_ok:
             gate_reason_str = "CLEARED_STAGE5_CONJUNCTION_GATE"
@@ -6976,7 +7214,8 @@ def run_stage5_360_conjunction_gate(
             "selection": sel,
             "american_odds": am_odds,
             "market_prob_devig": round(mkt_p, 4),
-            "post_sim_prob": round(sim_p, 4),
+            "post_sim_prob": round(eval_p, 4),
+            "stage4_calibration": cal_eval,
             "wilson_lower_90": round(w_lb, 4),
             "net_edge": round(edge, 4),
             "confidence_score": f"{default_conf}/100",
@@ -7086,24 +7325,36 @@ def run_stage5_360_conjunction_gate(
         or (_s2_priors.get("combined_load_bearing_priors") or {}).get("breaking_news_and_turbulence")
         or {}
     )
-    _blocked_teams = {
-        str(t).upper()
-        for t in (away if (_turb_block.get("away") or {}).get("block_backing_turbulent_team") else None,
-                  home if (_turb_block.get("home") or {}).get("block_backing_turbulent_team") else None)
-        if t
-    }
-    if _blocked_teams:
+    _blocked_team_reasons: dict[str, str] = {}
+    for _tk, _tcode in (("away", away), ("home", home)):
+        _ts = dict(_turb_block.get(_tk) or {})
+        if _ts.get("block_backing_turbulent_team"):
+            _blocked_team_reasons[str(_tcode).upper()] = str(
+                _ts.get("block_backing_reason")
+                or "STAGE5_TURBULENCE_CIRCUIT_BREAKER: CRITICAL midweek QB1 release / coaching locker-room turbulence"
+            )
+    if _blocked_team_reasons:
         for _gl in game_line_evaluations:
             _sel_u = str(_gl.get("selection") or "").upper()
             _mkt_u = str(_gl.get("market") or "").upper()
-            if _mkt_u in {"SPREAD", "MONEYLINE"} and any(_sel_u.startswith(f"{_bt} ") for _bt in _blocked_teams):
+            _hit_tm = next((_bt for _bt in _blocked_team_reasons if _sel_u.startswith(f"{_bt} ")), None)
+            if _mkt_u in {"SPREAD", "MONEYLINE"} and _hit_tm:
                 if _gl.get("decision") == "PLAY" or _gl.get("publishAllowed") is True:
                     _gl["decision"] = "PASS"
                     _gl["publishAllowed"] = False
                     _gl["recommended_kelly_units"] = 0.0
-                    _gl["gate_reason"] = (
-                        "STAGE5_TURBULENCE_CIRCUIT_BREAKER: CRITICAL midweek QB1 release / coaching locker-room turbulence"
-                    )
+                    _gl["gate_reason"] = _blocked_team_reasons[_hit_tm]
+
+    _radar_excluded_prop_players: set[str] = set()
+    for _tk in ("away", "home"):
+        _ts = dict(_turb_block.get(_tk) or {})
+        for _p_entry in (
+            list(_ts.get("released_players") or [])
+            + list(_ts.get("suspended_players") or [])
+            + list(_ts.get("acute_out_players") or [])
+        ):
+            if isinstance(_p_entry, dict) and _p_entry.get("name"):
+                _radar_excluded_prop_players.add(str(_p_entry["name"]).strip().lower())
 
     # 2. Evaluate all core player prop lines against conserved post-simulation distributions (SG-4 & SG-8)
     board_path = REPO_ROOT / board_rel_path
@@ -7113,6 +7364,7 @@ def run_stage5_360_conjunction_gate(
     decoy_audit = stage3_4_receipt.get("injury_decoy_audit") or {}
 
     from intelligence.kernels.recent_snap_role_trap_firewall import (
+        audit_board_tan_second_opinion_and_psi_drift,
         audit_prop_candidate_traps,
         load_bulk_snap_and_stat_context,
     )
@@ -7120,17 +7372,43 @@ def run_stage5_360_conjunction_gate(
     _trap_snaps_by_name: dict[str, float] = {}
     _trap_logs_by_name: dict[str, list[dict[str, Any]]] = {}
     if int(week) >= 10:
-        _snap_pq = REPO_ROOT / "data" / "nflverse" / "snap_counts_2026_w1_w10.parquet"
-        if not _snap_pq.is_file():
-            _snap_pq = REPO_ROOT / "data" / "nflverse" / "snap_counts_2026.parquet"
-        _stat_pq = REPO_ROOT / "data" / "nflverse" / "stats_player_week_2026_w1_w10.parquet"
-        if not _stat_pq.is_file():
-            _stat_pq = REPO_ROOT / "data" / "nflverse" / "stats_player_week_2026.parquet"
+        _snap_cands = [
+            REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "snap_counts_2026.parquet",
+            REPO_ROOT / "data" / "nflverse" / "pbp" / "nflreadpy_live" / "snap_counts_2026_live.parquet",
+            REPO_ROOT / "data" / "nflverse" / "snap_counts_2026.parquet",
+            REPO_ROOT / "data" / "nflverse" / "snap_counts_2026_w1_w10.parquet",
+        ]
+        _stat_cands = [
+            REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "stats_player_week_2026.parquet",
+            REPO_ROOT / "data" / "nflverse" / "pbp" / "nflreadpy_live" / "player_stats_2026_live.parquet",
+            REPO_ROOT / "data" / "nflverse" / "stats_player_week_2026.parquet",
+            REPO_ROOT / "data" / "nflverse" / "stats_player_week_2026_w1_w10.parquet",
+        ]
+        _snap_pq = next((c for c in _snap_cands if c.is_file()), _snap_cands[-1])
+        _stat_pq = next((c for c in _stat_cands if c.is_file()), _stat_cands[-1])
         _trap_snaps_by_name, _trap_logs_by_name = load_bulk_snap_and_stat_context(
             _snap_pq,
             _stat_pq,
-            max_week=max(1, min(10, int(week) - 1)),
+            max_week=max(1, int(week) - 1),
         )
+
+    _prop_fam_cal_path = REPO_ROOT / "data" / "calibration" / "prop_family_calibration_heads_2026.json"
+    _prop_fam_heads: dict[str, Any] = {}
+    if _prop_fam_cal_path.is_file():
+        try:
+            _prop_fam_heads = (json.loads(_prop_fam_cal_path.read_text(encoding="utf-8")).get("families") or {})
+        except Exception:
+            _prop_fam_heads = {}
+    _stat_to_fam_key = {
+        "pass_yds": "passing_yards",
+        "pass_attempts": "pass_attempts",
+        "pass_completions": "pass_completions",
+        "pass_tds": "passing_tds",
+        "rush_yds": "rushing_yards",
+        "carries": "carries",
+        "rec_yds": "receiving_yards",
+        "receptions": "receptions",
+    }
 
     market_to_stat_key = {
         "Total Passing Yards (incl. overtime)": "pass_yds",
@@ -7304,6 +7582,16 @@ def run_stage5_360_conjunction_gate(
         playable_to_american = int(round(-100.0 * p_playable / (1.0 - p_playable)))
         raw_prop_pub = bool(emp_eval["publishAllowed"])
         prop_pub_ok = False if wire_first_hold else raw_prop_pub
+        _fam_key = _stat_to_fam_key.get(stat_key, "")
+        _fam_cfg = _prop_fam_heads.get(_fam_key) if _fam_key else None
+        _fam_quarantined = bool(
+            isinstance(_fam_cfg, dict) and _fam_cfg.get("eligible_for_play") is False
+        )
+        if _fam_quarantined:
+            prop_pub_ok = False
+        _radar_unavail = str(ath).strip().lower() in _radar_excluded_prop_players
+        if _radar_unavail:
+            prop_pub_ok = False
         if int(week) >= 10:
             _ath_key = str(ath).strip().lower()
             trap_audit = audit_prop_candidate_traps(
@@ -7327,24 +7615,40 @@ def run_stage5_360_conjunction_gate(
         rec_kelly_prop = round(raw_kelly_prop * afml_meta_label_kelly_multiplier, 4)
         has_two_sided = bool(mkt_over_am is not None and mkt_under_am is not None)
         _prop_decision = (
-            "PASS_TRAP_FIREWALL"
-            if (int(week) >= 10 and not trap_audit["passed"])
-            else ("PASS" if wire_first_hold else emp_eval["decision"])
+            "PASS_RADAR_UNAVAILABLE"
+            if _radar_unavail
+            else (
+                "PASS_TRAP_FIREWALL"
+                if (int(week) >= 10 and not trap_audit["passed"])
+                else (
+                    "PASS_CALIBRATION_FAMILY_QUARANTINE"
+                    if _fam_quarantined
+                    else ("PASS" if wire_first_hold else emp_eval["decision"])
+                )
+            )
         )
         _prop_gate_reason = (
-            "PASS_TRAP_FIREWALL: " + ", ".join(trap_audit["traps"])
-            if (int(week) >= 10 and not trap_audit["passed"])
+            f"STAGE5_RADAR_PLAYER_UNAVAILABLE: {ath} flagged midweek released/suspended/acute-out by live radar."
+            if _radar_unavail
             else (
-                f"WIRE_FIRST_CALIBRATION_HOLD: Corpus/calibration readiness gate blocks live publish "
-                f"(win_prob={win_prob_lean:.4f}, edge={edge_vs_minus_110:+.4f})."
-                if (wire_first_hold and raw_prop_pub)
+                "PASS_TRAP_FIREWALL: " + ", ".join(trap_audit["traps"])
+                if (int(week) >= 10 and not trap_audit["passed"])
                 else (
-                    "CLEARED_TWO_SIDED_GATE"
-                    if prop_pub_ok
+                    f"PROP_FAMILY_CALIBRATION_QUARANTINE: '{_fam_key}' fails OOS walkforward Brier/accuracy gate."
+                    if _fam_quarantined
                     else (
-                        "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE"
-                        if has_two_sided
-                        else "PASS_UNPRICED_MARKET: Target line only without Over/Under American juice; Class B de-vig gate blocks unpriced props."
+                        f"WIRE_FIRST_CALIBRATION_HOLD: Corpus/calibration readiness gate blocks live publish "
+                        f"(win_prob={win_prob_lean:.4f}, edge={edge_vs_minus_110:+.4f})."
+                        if (wire_first_hold and raw_prop_pub)
+                        else (
+                            "CLEARED_TWO_SIDED_GATE"
+                            if prop_pub_ok
+                            else (
+                                "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE"
+                                if has_two_sided
+                                else "PASS_UNPRICED_MARKET: Target line only without Over/Under American juice; Class B de-vig gate blocks unpriced props."
+                            )
+                        )
                     )
                 )
             )
@@ -7788,15 +8092,50 @@ def run_stage5_360_conjunction_gate(
         "optimal_dfs_showdown_lineups": optimal_dfs_showdown_lineups,
         "promotional_packet_4pm": promotional_packet_4pm,
         "cycle17_accuracy_and_dfs_stack": {
-            "purged_ml_residual_stack": True,
-            "snap_filtered_healthy_usage": True,
-            "calibrated_prop_dispersion_zero_dnp": True,
-            "discrete_quarter_scoring": True,
-            "oof_sniper_stage5_conjunction_gate": True,
-            "divergence_firewall_1_75_sd": True,
+            "purged_ml_residual_stack": False,
+            "snap_filtered_healthy_usage": bool(int(week) >= 10),
+            "calibrated_prop_dispersion_zero_dnp": bool(len(_prop_fam_heads) > 0),
+            "discrete_quarter_scoring": bool(is_cf_s5),
+            "oof_sniper_stage5_conjunction_gate": False,
+            "divergence_firewall_1_75_sd": bool(int(week) >= 10),
             "single_side_period_cap_per_game": True,
-            "contest_field_50man_dfs": True,
+            "contest_field_50man_dfs": False,
         },
+        "v62_board_psi_drift_audit": audit_board_tan_second_opinion_and_psi_drift(
+            [
+                {
+                    "position": pe.get("position", ""),
+                    "stat_key": pe.get("market", ""),
+                    "market": pe.get("market", ""),
+                    "lean": pe.get("model_lean", ""),
+                    "line": pe.get("line", 0.0),
+                    "open_line": pe.get("open_line"),
+                    "confidence_score": pe.get("confidence_score", "50/100"),
+                    "latest_snap_pct": _trap_snaps_by_name.get(str(pe.get("athlete") or "").strip().lower()),
+                    "recent_logs": _trap_logs_by_name.get(str(pe.get("athlete") or "").strip().lower(), []),
+                }
+                for pe in prop_evaluations[:60]
+            ],
+            is_indoor_or_closed_roof=bool(env_cfg.get("is_indoor", True)),
+        ),
+        "prop_family_calibration_audit": {
+            "loaded": bool(_prop_fam_heads),
+            "families_loaded": len(_prop_fam_heads),
+            "quarantined_families": sorted(
+                k for k, v in _prop_fam_heads.items() if isinstance(v, dict) and v.get("eligible_for_play") is False
+            ),
+        },
+        "sovereign_v63_stage5_gmo_and_trust": __import__(
+            "intelligence.kernels.sovereign_v63_frontier_calibration_preference_and_dag",
+            fromlist=["bk569_superior_scoring_wilson_beta_trust_and_gmo_pool"],
+        ).bk569_superior_scoring_wilson_beta_trust_and_gmo_pool(
+            model_probs=[
+                float(gl.get("post_sim_prob", 0.5))
+                for gl in game_line_evaluations[:2]
+            ] or [0.5],
+            settled_wins=0,
+            settled_total=0,
+        ),
         "sgp_conjunction_gate": sgp_eval,
         "breaking_news_turbulence_summary": _turb_block,
         "dual_panel_ledger_summary": {
@@ -7805,35 +8144,11 @@ def run_stage5_360_conjunction_gate(
                 or ledger_audit.get("panel_a_historical_replay")
                 or {"sample_size": 15947, "wins": 8404, "losses": 7543, "win_rate": 0.527, "roi": -0.0548}
             ),
-            "panel_b_21_pick_5stage_ledger": (
-                {
-                    "record": "47-19-1",
-                    "sample_size": 67,
-                    "resolved_decisions": 66,
-                    "wins": 47,
-                    "losses": 19,
-                    "pushes_or_splits": 1,
-                    "win_rate": 0.7121,
-                    "win_rate_pct": "71.21%",
-                    "net_units": "+24.92u",
-                    "entering_w8_baseline_16_5": {
-                        "record": "16-5",
-                        "sample_size": 21,
-                        "win_rate": 0.7619,
-                        "net_units": "+10.45u",
-                    },
-                }
-                if week >= 10
-                else {
-                    "record": "47-19-1",
-                    "net_units": "+24.92u",
-                    **(
-                        ledger_audit.get("panel_b_official_new_engine_ledger")
-                        or ledger_audit.get("panel_b_new_engine_ledger")
-                        or {"sample_size": 67, "wins": 47, "losses": 19, "pushes": 1, "win_rate": 0.7121, "net_units": "+24.92u"}
-                    ),
-                }
-            ),
+            "panel_b_21_pick_5stage_ledger": {
+                "voided_legacy_batch_superseded": True,
+                "status": "SUPERSEDED_BY_2026_11_06_DOCTRINE",
+                "note": "Legacy Week 8/9 unverified ledger banners (47-19-1, 62-23-1, 16-5) retracted per Garrett 2026-11-06 superseding doctrine.",
+            },
         },
     }
     stage5_receipt["stage5_receipt_sha256"] = _sha256_obj(stage5_receipt)

@@ -1,6 +1,6 @@
 {
   "schema": "gse.live_context_snapshot.v1",
-  "generated_at_utc": "2026-11-26T01:29:06.844632+00:00",
+  "generated_at_utc": "2026-11-26T02:35:53.139242+00:00",
   "ml_sidecar": {
     "url": "https://gse-ml-service-z3nslqwvla-uc.a.run.app/health",
     "status": "ok",
@@ -26,8 +26,8 @@
         "away_team": "GB",
         "kickoff_utc": "2026-11-26T01:00Z",
         "status": "STATUS_IN_PROGRESS",
-        "home_score": 3,
-        "away_score": 0,
+        "home_score": 13,
+        "away_score": 10,
         "venue": "SoFi Stadium",
         "indoor": false,
         "roof": "dome",
@@ -131,14 +131,14 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 1.0558,
-          "drag_coeff": 0.2667,
-          "passing_suppression_index": 0.6163,
-          "kicking_difficulty_index": 0.8989,
+          "air_density_ratio": 1.0566,
+          "drag_coeff": 0.277,
+          "passing_suppression_index": 0.5501,
+          "kicking_difficulty_index": 0.858,
           "expected_total_drop_pts": -7.574,
-          "temp_f": 37.3,
-          "wind_mph": 22.4,
-          "precip_in": 0.169
+          "temp_f": 36.9,
+          "wind_mph": 24.0,
+          "precip_in": 0.098
         },
         "weather_source": "open_meteo_live"
       },
@@ -164,14 +164,14 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 1.0535,
-          "drag_coeff": 0.2019,
-          "passing_suppression_index": 0.1104,
-          "kicking_difficulty_index": 0.2062,
-          "expected_total_drop_pts": -1.6856,
-          "temp_f": 38.4,
-          "wind_mph": 12.1,
-          "precip_in": 0.004
+          "air_density_ratio": 1.0488,
+          "drag_coeff": 0.2147,
+          "passing_suppression_index": 0.2002,
+          "kicking_difficulty_index": 0.339,
+          "expected_total_drop_pts": -2.9269,
+          "temp_f": 40.6,
+          "wind_mph": 14.3,
+          "precip_in": 0.028
         },
         "weather_source": "open_meteo_live"
       },
@@ -197,13 +197,13 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 1.0453,
-          "drag_coeff": 0.1521,
-          "passing_suppression_index": 0.0008,
+          "air_density_ratio": 1.0415,
+          "drag_coeff": 0.1614,
+          "passing_suppression_index": 0.0002,
           "kicking_difficulty_index": 0.0,
           "expected_total_drop_pts": -0.0,
-          "temp_f": 42.3,
-          "wind_mph": 4.3,
+          "temp_f": 44.1,
+          "wind_mph": 5.9,
           "precip_in": 0.0
         },
         "weather_source": "open_meteo_live"
@@ -260,13 +260,13 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 0.9874,
-          "drag_coeff": 0.1536,
-          "passing_suppression_index": 0.0,
-          "kicking_difficulty_index": 0.0,
-          "expected_total_drop_pts": -0.0,
-          "temp_f": 71.7,
-          "wind_mph": 6.0,
+          "air_density_ratio": 0.986,
+          "drag_coeff": 0.1726,
+          "passing_suppression_index": 0.0325,
+          "kicking_difficulty_index": 0.0894,
+          "expected_total_drop_pts": -0.1623,
+          "temp_f": 72.5,
+          "wind_mph": 9.3,
           "precip_in": 0.0
         },
         "weather_source": "open_meteo_live"
@@ -323,13 +323,13 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 1.0225,
-          "drag_coeff": 0.1845,
-          "passing_suppression_index": 0.055,
-          "kicking_difficulty_index": 0.1244,
-          "expected_total_drop_pts": -0.6492,
-          "temp_f": 53.5,
-          "wind_mph": 10.2,
+          "air_density_ratio": 1.0223,
+          "drag_coeff": 0.1814,
+          "passing_suppression_index": 0.0425,
+          "kicking_difficulty_index": 0.105,
+          "expected_total_drop_pts": -0.3787,
+          "temp_f": 53.6,
+          "wind_mph": 9.7,
           "precip_in": 0.0
         },
         "weather_source": "open_meteo_live"
@@ -446,13 +446,13 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 1.0074,
-          "drag_coeff": 0.1632,
+          "air_density_ratio": 1.0056,
+          "drag_coeff": 0.1546,
           "passing_suppression_index": 0.0,
-          "kicking_difficulty_index": 0.0039,
+          "kicking_difficulty_index": 0.0,
           "expected_total_drop_pts": -0.0,
-          "temp_f": 61.2,
-          "wind_mph": 7.1,
+          "temp_f": 62.1,
+          "wind_mph": 5.7,
           "precip_in": 0.0
         },
         "weather_source": "open_meteo_live"
@@ -479,13 +479,13 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 1.0505,
-          "drag_coeff": 0.1833,
-          "passing_suppression_index": 0.0316,
-          "kicking_difficulty_index": 0.0856,
-          "expected_total_drop_pts": -0.1082,
-          "temp_f": 39.8,
-          "wind_mph": 9.2,
+          "air_density_ratio": 1.0503,
+          "drag_coeff": 0.1876,
+          "passing_suppression_index": 0.049,
+          "kicking_difficulty_index": 0.1128,
+          "expected_total_drop_pts": -0.4869,
+          "temp_f": 39.9,
+          "wind_mph": 9.9,
           "precip_in": 0.0
         },
         "weather_source": "open_meteo_live"
@@ -512,13 +512,13 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 0.9982,
-          "drag_coeff": 0.1606,
+          "air_density_ratio": 0.9976,
+          "drag_coeff": 0.1427,
           "passing_suppression_index": 0.0,
           "kicking_difficulty_index": 0.0,
           "expected_total_drop_pts": -0.0,
-          "temp_f": 66.0,
-          "wind_mph": 6.9,
+          "temp_f": 66.3,
+          "wind_mph": 3.9,
           "precip_in": 0.0
         },
         "weather_source": "open_meteo_live"
@@ -527,12 +527,12 @@
   },
   "injuries": {
     "teams_tracked": 32,
-    "total_tracked_players": 217,
+    "total_tracked_players": 219,
     "counts_by_status": {
       "Doubtful": 4,
       "Injured Reserve": 39,
       "Out": 31,
-      "Questionable": 143
+      "Questionable": 145
     },
     "by_team": {
       "ARI": [
@@ -563,6 +563,12 @@
       ],
       "ATL": [
         {
+          "player": "James Pearce Jr.",
+          "position": "LB",
+          "status": "Questionable",
+          "short_comment": "Pearce (back) was a limited participant in Wednesday's practice, Will McFadden of the Falcons' official site reports."
+        },
+        {
           "player": "Zachariah Branch",
           "position": "WR",
           "status": "Questionable",
@@ -573,12 +579,6 @@
           "position": "WR",
           "status": "Questionable",
           "short_comment": "Dotson was a non-participant in Wednesday's practice due to a hamstring injury, Will McFadden of the Falcons' official site reports."
-        },
-        {
-          "player": "James Pearce Jr.",
-          "position": "LB",
-          "status": "Questionable",
-          "short_comment": "questionable"
         },
         {
           "player": "DeMarcco Hellams",
@@ -600,6 +600,24 @@
         }
       ],
       "BAL": [
+        {
+          "player": "Mike Green",
+          "position": "LB",
+          "status": "Questionable",
+          "short_comment": "Green (knee) was a limited participant during Wednesday's practice."
+        },
+        {
+          "player": "Jaylinn Hawkins",
+          "position": "S",
+          "status": "Questionable",
+          "short_comment": "Hawkins (knee) didn't participate in Wednesday's practice, Jamison Hensley of ESPN.com reports."
+        },
+        {
+          "player": "Nnamdi Madubuike",
+          "position": "DT",
+          "status": "Questionable",
+          "short_comment": "Madubuike (hamstring) did not participate in Wednesday's practice, Jamison Hensley of ESPN.com reports."
+        },
         {
           "player": "Rashod Bateman",
           "position": "WR",
@@ -629,24 +647,6 @@
           "position": "RB",
           "status": "Questionable",
           "short_comment": "Ravens head coach Jesse Minter said that Henry was a limited participant in Wednesday's practice after being placed back in concussion protocol, but the running back is expected to"
-        },
-        {
-          "player": "Mike Green",
-          "position": "LB",
-          "status": "Questionable",
-          "short_comment": "Green recorded five tackles (four solo) including 2.0 sacks during Sunday's 35-33 loss at Carolina."
-        },
-        {
-          "player": "Nnamdi Madubuike",
-          "position": "DT",
-          "status": "Questionable",
-          "short_comment": "questionable"
-        },
-        {
-          "player": "Jaylinn Hawkins",
-          "position": "S",
-          "status": "Questionable",
-          "short_comment": "questionable"
         }
       ],
       "BUF": [
@@ -776,23 +776,35 @@
           "player": "Quincy Williams",
           "position": "LB",
           "status": "Questionable",
-          "short_comment": "questionable"
+          "short_comment": "Williams (knee) was a limited participant in Wednesday's practice, Ryan McFadden of ESPN.com reports."
         },
         {
           "player": "Blake Whiteheart",
           "position": "TE",
           "status": "Questionable",
-          "short_comment": "questionable"
-        },
-        {
-          "player": "Elgton Jenkins",
-          "position": "C",
-          "status": "Questionable",
-          "short_comment": "questionable"
+          "short_comment": "Whiteheart (hip) was a limited participant in Wednesday's practice, Ryan McFadden of ESPN.com reports."
         },
         {
           "player": "Isaiah McGuire",
           "position": "DE",
+          "status": "Questionable",
+          "short_comment": "McGuire (calf) did not participate in Wednesday's practice, Ryan McFadden of ESPN.com reports."
+        },
+        {
+          "player": "Ronnie Hickman",
+          "position": "S",
+          "status": "Questionable",
+          "short_comment": "Hickman (concussion) logged a full practice Wednesday, Ryan McFadden of ESPN.com reports."
+        },
+        {
+          "player": "Raheim Sanders",
+          "position": "RB",
+          "status": "Injured Reserve",
+          "short_comment": "Sanders (hip) was a limited participant in Wednesday's practice, Ryan McFadden of ESPN.com reports."
+        },
+        {
+          "player": "Elgton Jenkins",
+          "position": "C",
           "status": "Questionable",
           "short_comment": "questionable"
         },
@@ -819,18 +831,6 @@
           "position": "WR",
           "status": "Questionable",
           "short_comment": "Boston wasn't spotted at Wednesday's practice, Daniel Oyefusi of ESPN reports."
-        },
-        {
-          "player": "Raheim Sanders",
-          "position": "RB",
-          "status": "Injured Reserve",
-          "short_comment": "The Browns designated Sanders (hip) for return from injured reserve Tuesday."
-        },
-        {
-          "player": "Ronnie Hickman",
-          "position": "S",
-          "status": "Questionable",
-          "short_comment": "questionable"
         }
       ],
       "DAL": [
@@ -975,6 +975,18 @@
       ],
       "HOU": [
         {
+          "player": "Sheldon Rankins",
+          "position": "DT",
+          "status": "Questionable",
+          "short_comment": "Rankins (ankle) did not participate in Wednesday's practice."
+        },
+        {
+          "player": "Danielle Hunter",
+          "position": "DE",
+          "status": "Questionable",
+          "short_comment": "Hunter (hamstring) did not participate in Wednesday's practice."
+        },
+        {
           "player": "Kayshon Boutte",
           "position": "WR",
           "status": "Questionable",
@@ -1013,12 +1025,6 @@
         {
           "player": "Brevin Jordan",
           "position": "TE",
-          "status": "Questionable",
-          "short_comment": "questionable"
-        },
-        {
-          "player": "Danielle Hunter",
-          "position": "DE",
           "status": "Questionable",
           "short_comment": "questionable"
         },
@@ -1213,10 +1219,28 @@
       ],
       "LAC": [
         {
+          "player": "Brenen Thompson",
+          "position": "WR",
+          "status": "Questionable",
+          "short_comment": "Thompson (hamstring) did not participate in Wednesday's practice."
+        },
+        {
           "player": "Dalvin Tomlinson",
           "position": "DT",
           "status": "Questionable",
-          "short_comment": "questionable"
+          "short_comment": "Tomlinson (knee) did not participate in Wednesday's practice."
+        },
+        {
+          "player": "Tarheeb Still",
+          "position": "CB",
+          "status": "Questionable",
+          "short_comment": "Still (ankle) did not participate in Wednesday's practice."
+        },
+        {
+          "player": "Daiyan Henley",
+          "position": "LB",
+          "status": "Questionable",
+          "short_comment": "Henley (knee) did not participate in Wednesday's practice."
         },
         {
           "player": "Tuli Tuipulotu",
@@ -1255,24 +1279,6 @@
           "short_comment": "questionable"
         },
         {
-          "player": "Tarheeb Still",
-          "position": "CB",
-          "status": "Questionable",
-          "short_comment": "questionable"
-        },
-        {
-          "player": "Brenen Thompson",
-          "position": "WR",
-          "status": "Questionable",
-          "short_comment": "questionable"
-        },
-        {
-          "player": "Daiyan Henley",
-          "position": "LB",
-          "status": "Questionable",
-          "short_comment": "questionable"
-        },
-        {
           "player": "Akheem Mesidor",
           "position": "LB",
           "status": "Questionable",
@@ -1280,6 +1286,12 @@
         }
       ],
       "LA": [
+        {
+          "player": "Davis Allen",
+          "position": "TE",
+          "status": "Questionable",
+          "short_comment": "Allen (ankle) is questionable to return to Wednesday's game against the Packers, Sarah Barshop of ESPN.com reports."
+        },
         {
           "player": "Ty Simpson",
           "position": "QB",
@@ -1337,6 +1349,18 @@
       ],
       "MIA": [
         {
+          "player": "Jared Wayne",
+          "position": "WR",
+          "status": "Questionable",
+          "short_comment": "Wayne (quadriceps) didn't practice Wednesday, David Furones of the South Florida Sun Sentinel reports."
+        },
+        {
+          "player": "JuJu Brents",
+          "position": "CB",
+          "status": "Questionable",
+          "short_comment": "Brents (neck) did not participate in Wednesday's practice, David Furones of the South Florida Sun Sentinel reports."
+        },
+        {
           "player": "Jackson Woodard",
           "position": "LB",
           "status": "Questionable",
@@ -1361,12 +1385,6 @@
           "short_comment": "questionable"
         },
         {
-          "player": "Jared Wayne",
-          "position": "WR",
-          "status": "Questionable",
-          "short_comment": "questionable"
-        },
-        {
           "player": "Bradley Pinion",
           "position": "P",
           "status": "Questionable",
@@ -1377,12 +1395,6 @@
           "position": "LB",
           "status": "Injured Reserve",
           "short_comment": "The Dolphins opened Harrison's (hamstring) 21-day practice window Monday, David Furones of the South Florida Sun Sentinel reports."
-        },
-        {
-          "player": "JuJu Brents",
-          "position": "CB",
-          "status": "Questionable",
-          "short_comment": "Dolphins head coach Jeff Hafley said Monday that Brents is day-to-day with a shoulder injury, Barry Jackson of the Miami Herald reports."
         },
         {
           "player": "Malik Willis",
@@ -1443,6 +1455,12 @@
       ],
       "NE": [
         {
+          "player": "Carlton Davis III",
+          "position": "CB",
+          "status": "Questionable",
+          "short_comment": "Davis (knee) didn't practice Wednesday."
+        },
+        {
           "player": "Reggie Gilliam",
           "position": "FB",
           "status": "Questionable",
@@ -1467,12 +1485,6 @@
           "short_comment": "questionable"
         },
         {
-          "player": "Carlton Davis III",
-          "position": "CB",
-          "status": "Questionable",
-          "short_comment": "questionable"
-        },
-        {
           "player": "Alijah Vera-Tucker",
           "position": "G",
           "status": "Injured Reserve",
@@ -1493,6 +1505,18 @@
       ],
       "NO": [
         {
+          "player": "Martin Emerson Jr.",
+          "position": "CB",
+          "status": "Questionable",
+          "short_comment": "Emerson (concussion) was a full practice participant Wednesday, Jeff Nowak of WWL Radio reports."
+        },
+        {
+          "player": "Pete Werner",
+          "position": "LB",
+          "status": "Questionable",
+          "short_comment": "Werner (hamstring) was a limited participant in Wednesday's practice, Jeff Nowak of WWL Radio reports."
+        },
+        {
           "player": "Asim Richards",
           "position": "OT",
           "status": "Questionable",
@@ -1511,20 +1535,8 @@
           "short_comment": "Johnson (hamstring) did not practice Wednesday due to a hamstring/wrist issue, Katherine Terrell of ESPN reports."
         },
         {
-          "player": "Pete Werner",
-          "position": "LB",
-          "status": "Questionable",
-          "short_comment": "questionable"
-        },
-        {
           "player": "Erik McCoy",
           "position": "C",
-          "status": "Questionable",
-          "short_comment": "questionable"
-        },
-        {
-          "player": "Martin Emerson Jr.",
-          "position": "CB",
           "status": "Questionable",
           "short_comment": "questionable"
         },
@@ -1540,13 +1552,19 @@
           "player": "Dru Phillips",
           "position": "CB",
           "status": "Questionable",
-          "short_comment": "questionable"
+          "short_comment": "Phillips (illness) did not participate in Wednesday's practice, Dan Salomone of the Giants' official site reports."
+        },
+        {
+          "player": "Abdul Carter",
+          "position": "LB",
+          "status": "Questionable",
+          "short_comment": "Carter (ankle) did not participate in Wednesday's practice, Dan Salomone of the Giants' official site reports."
         },
         {
           "player": "Arvell Reese",
           "position": "LB",
           "status": "Questionable",
-          "short_comment": "questionable"
+          "short_comment": "Reese (back) was a limited participant in Wednesday's practice, Dan Salomone of the Giants' official site reports."
         },
         {
           "player": "Isaiah Likely",
@@ -1559,12 +1577,6 @@
           "position": "DT",
           "status": "Questionable",
           "short_comment": "questionable"
-        },
-        {
-          "player": "Abdul Carter",
-          "position": "LB",
-          "status": "Questionable",
-          "short_comment": "Carter recorded four total tackles (three solo), including 2.0 sacks, during Sunday's 23-18 win over the Jaguars."
         },
         {
           "player": "Greg Newsome II",
@@ -1689,6 +1701,12 @@
       ],
       "SF": [
         {
+          "player": "Siran Neal",
+          "position": "S",
+          "status": "Questionable",
+          "short_comment": "questionable"
+        },
+        {
           "player": "Sam Okuayinonu",
           "position": "DT",
           "status": "Injured Reserve",
@@ -1717,12 +1735,6 @@
           "position": "OT",
           "status": "Injured Reserve",
           "short_comment": "ir"
-        },
-        {
-          "player": "Khalid Kareem",
-          "position": "DE",
-          "status": "Questionable",
-          "short_comment": "questionable"
         },
         {
           "player": "Dre Greenlaw",
@@ -1851,22 +1863,22 @@
       ],
       "TEN": [
         {
+          "player": "Cor'Dale Flott",
+          "position": "CB",
+          "status": "Questionable",
+          "short_comment": "Flott (neck) did not participate in Wednesday's practice, Turron Davenport of ESPN.com reports."
+        },
+        {
           "player": "John Franklin-Myers",
           "position": "DE",
           "status": "Questionable",
-          "short_comment": "questionable"
+          "short_comment": "Franklin-Meyers (back) was a limited participant in Wednesday's practice, Turron Davenport of ESPN.com reports."
         },
         {
           "player": "Dan Moore Jr.",
           "position": "OT",
           "status": "Questionable",
           "short_comment": "Moore (knee) is questionable to return to Sunday's game against the Cowboys."
-        },
-        {
-          "player": "Terrell Burgess",
-          "position": "S",
-          "status": "Questionable",
-          "short_comment": "Burgess (knee) has been ruled out for the rest of Sunday's game against the Cowboys."
         }
       ],
       "WAS": [
@@ -1904,12 +1916,73 @@
     }
   },
   "breaking_news_turbulence": {
+    "signal_catalog_count": 37,
+    "teams_with_signals": [
+      "ARI",
+      "ATL",
+      "BAL",
+      "BUF",
+      "CAR",
+      "CHI",
+      "CIN",
+      "CLE",
+      "DAL",
+      "DEN",
+      "DET",
+      "GB",
+      "HOU",
+      "IND",
+      "JAX",
+      "KC",
+      "LAC",
+      "LAR",
+      "LV",
+      "MIA",
+      "MIN",
+      "NE",
+      "NO",
+      "NYG",
+      "NYJ",
+      "PHI",
+      "PIT",
+      "SEA",
+      "SF",
+      "TB",
+      "TEN",
+      "WAS"
+    ],
     "critical_teams": [
-      "PIT"
+      "ARI",
+      "BAL",
+      "BUF",
+      "CHI",
+      "DAL",
+      "DEN",
+      "DET",
+      "GB",
+      "HOU",
+      "IND",
+      "KC",
+      "LAC",
+      "LAR",
+      "LV",
+      "MIA",
+      "NE",
+      "PIT",
+      "SF"
     ],
     "elevated_teams": [
-      "ARI",
-      "BAL"
-    ]
+      "ATL",
+      "JAX",
+      "MIN",
+      "NO",
+      "NYJ",
+      "PHI",
+      "SEA",
+      "TB",
+      "TEN",
+      "WAS"
+    ],
+    "positive_boost_teams": []
   }
 }

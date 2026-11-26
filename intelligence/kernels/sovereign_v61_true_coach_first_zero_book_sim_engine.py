@@ -646,52 +646,97 @@ def _load_stage0_trades_and_ir_ramp(
 # ---------------------------------------------------------------------------
 
 
-def _load_week12_live_multifeed_weather(
+def _load_live_multifeed_or_snapshot_weather(
     away_team: str,
     home_team: str,
     week: int,
     repo_root: Path = REPO_ROOT,
 ) -> Optional[Dict[str, Any]]:
-    if int(week) != 12:
-        return None
-    mf_path = repo_root / "data" / "engine" / "week12_live_multifeed_context_2026_11_25.json"
-    if not mf_path.is_file():
-        return None
-    try:
-        raw = json.loads(mf_path.read_text(encoding="utf-8"))
-        aw_d = _display_team(away_team)
-        hm_d = _display_team(home_team)
-        for g in raw.get("week12_games") or []:
-            if _display_team(str(g.get("away_team", ""))) == aw_d and _display_team(str(g.get("home_team", ""))) == hm_d:
-                wx = dict(g.get("weather") or {})
-                ko_utc = str(g.get("kickoff_utc") or "")
-                as_of = str(wx.get("as_of_utc") or raw.get("as_of_utc") or "")
-                if as_of and ko_utc and as_of > ko_utc:
-                    return None
-                ko_hr = 18.0
-                if "T" in ko_utc:
-                    t_part = ko_utc.split("T", 1)[1].rstrip("Z")
-                    parts = t_part.split(":")
-                    if len(parts) >= 2:
-                        ko_hr = float(parts[0]) + float(parts[1]) / 60.0
-                return {
-                    "stadium": str(g.get("stadium") or ""),
-                    "kickoff_utc": ko_utc,
-                    "kickoff_hour_utc": round(ko_hr, 3),
-                    "as_of_utc": as_of,
-                    "is_indoor": bool(wx.get("is_indoor", False)),
-                    "roof_posture": str(wx.get("roof_posture") or ("dome" if wx.get("is_indoor") else "outdoors")),
-                    "temp_f": float(wx["temp_f"]) if wx.get("temp_f") is not None else 70.0,
-                    "humidity_pct": float(wx.get("rel_humidity_pct", 45.0)),
-                    "wind_mph": float(wx.get("wind_mph", 0.0)),
-                    "wind_gust_mph": float(wx.get("wind_gust_mph", 0.0)),
-                    "precip_prob_pct": float(wx.get("precip_prob_pct", 0.0)),
-                    "surface_pressure_hpa": float(wx.get("surface_pressure_hpa", 1013.25)),
-                    "source": str(wx.get("source") or "week12_live_multifeed"),
-                }
-    except Exception:
-        return None
+    aw_d = _display_team(away_team)
+    hm_d = _display_team(home_team)
+    if int(week) == 12:
+        mf_path = repo_root / "data" / "engine" / "week12_live_multifeed_context_2026_11_25.json"
+        if mf_path.is_file():
+            try:
+                raw = json.loads(mf_path.read_text(encoding="utf-8"))
+                for g in raw.get("week12_games") or []:
+                    if _display_team(str(g.get("away_team", ""))) == aw_d and _display_team(str(g.get("home_team", ""))) == hm_d:
+                        wx = dict(g.get("weather") or {})
+                        ko_utc = str(g.get("kickoff_utc") or "")
+                        as_of = str(wx.get("as_of_utc") or raw.get("as_of_utc") or "")
+                        if as_of and ko_utc and as_of > ko_utc:
+                            continue
+                        ko_hr = 18.0
+                        if "T" in ko_utc:
+                            t_part = ko_utc.split("T", 1)[1].rstrip("Z")
+                            parts = t_part.split(":")
+                            if len(parts) >= 2:
+                                ko_hr = float(parts[0]) + float(parts[1]) / 60.0
+                        return {
+                            "stadium": str(g.get("stadium") or ""),
+                            "kickoff_utc": ko_utc,
+                            "kickoff_hour_utc": round(ko_hr, 3),
+                            "as_of_utc": as_of,
+                            "is_indoor": bool(wx.get("is_indoor", False)),
+                            "roof_posture": str(wx.get("roof_posture") or ("dome" if wx.get("is_indoor") else "outdoors")),
+                            "temp_f": float(wx["temp_f"]) if wx.get("temp_f") is not None else 70.0,
+                            "humidity_pct": float(wx.get("rel_humidity_pct", 45.0)),
+                            "wind_mph": float(wx.get("wind_mph", 0.0)),
+                            "wind_gust_mph": float(wx.get("wind_gust_mph", 0.0)),
+                            "precip_prob_pct": float(wx.get("precip_prob_pct", 0.0)),
+                            "surface_pressure_hpa": float(wx.get("surface_pressure_hpa", 1013.25)),
+                            "crew_dpi_per_game": float((g.get("referee") or {}).get("dpi_per_game", 1.14)),
+                            "source": str(wx.get("source") or "week12_live_multifeed"),
+                        }
+            except Exception:
+                pass
+
+    snap_path = repo_root / "data" / "live" / "current_nfl_context_snapshot.json"
+    if snap_path.is_file():
+        try:
+            snap = json.loads(snap_path.read_text(encoding="utf-8"))
+            sb = snap.get("scoreboard") or {}
+            snap_wk = sb.get("week")
+            if snap_wk is not None and int(snap_wk) != int(week):
+                return None
+            as_of = str(snap.get("generated_at_utc") or "")
+            for g in sb.get("games") or []:
+                if _display_team(str(g.get("away_team", ""))) == aw_d and _display_team(str(g.get("home_team", ""))) == hm_d:
+                    wx = dict(g.get("weather") or {})
+                    ko_utc = str(g.get("kickoff_utc") or "")
+                    if as_of and ko_utc and as_of > ko_utc:
+                        return None
+                    ko_hr = 18.0
+                    if "T" in ko_utc:
+                        t_part = ko_utc.split("T", 1)[1].rstrip("Z")
+                        parts = t_part.split(":")
+                        if len(parts) >= 2:
+                            ko_hr = float(parts[0]) + float(parts[1]) / 60.0
+                    ref_d = dict(g.get("referee") or {})
+                    pen_pg = float(ref_d.get("crew_penalties_per_game") or 12.0)
+                    dpi_pg = float(np.clip(1.14 * (pen_pg / 12.0), 0.75, 1.85))
+                    return {
+                        "stadium": str(g.get("venue") or ""),
+                        "kickoff_utc": ko_utc,
+                        "kickoff_hour_utc": round(ko_hr, 3),
+                        "as_of_utc": as_of,
+                        "is_indoor": bool(g.get("indoor", False)),
+                        "roof_posture": str(g.get("roof") or ("dome" if g.get("indoor") else "outdoors")),
+                        "temp_f": float(wx["temp_f"]) if wx.get("temp_f") is not None else 70.0,
+                        "humidity_pct": float(wx.get("rel_humidity_pct", 45.0)),
+                        "wind_mph": float(wx.get("wind_mph", 0.0)),
+                        "wind_gust_mph": float(wx.get("wind_gust_mph", wx.get("wind_mph", 0.0))),
+                        "precip_prob_pct": float(wx.get("precip_in", 0.0)) * 100.0,
+                        "surface_pressure_hpa": float(wx.get("surface_pressure_hpa", 1013.25)),
+                        "crew_dpi_per_game": round(dpi_pg, 3),
+                        "source": str(g.get("weather_source") or "current_nfl_context_snapshot"),
+                    }
+        except Exception:
+            return None
     return None
+
+
+_load_week12_live_multifeed_weather = _load_live_multifeed_or_snapshot_weather
 
 
 def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
@@ -721,14 +766,15 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
     excluded_players: Sequence[Mapping[str, Any]] = (),
     questionable_players: Sequence[Mapping[str, Any]] = (),
     auto_hydrate_week12_weather: bool = False,
+    coach_safe_upstream_bridge: Optional[Mapping[str, Any]] = None,
     repo_root: Path = REPO_ROOT,
 ) -> Dict[str, Any]:
     """
     BK-548..BK-551: Compiles all Coach-First Intelligence Pillars from causal Weeks 1..W-1
     PBP, FTN, Snap-Count, Biomechanics, Psychology, Nutrition/Circadian/WBGT, and Sovereign
-    V22/V49/V54/V55/V57/V58/V59/V60 kernels with ZERO sportsbook inputs.
+    V22/V49/V54/V55/V57/V58/V59/V60/V63 kernels with ZERO sportsbook inputs.
     """
-    live_w12_wx = _load_week12_live_multifeed_weather(away_team, home_team, week, repo_root=repo_root)
+    live_w12_wx = _load_live_multifeed_or_snapshot_weather(away_team, home_team, week, repo_root=repo_root)
     if auto_hydrate_week12_weather and live_w12_wx is not None:
         kickoff_hour_utc = float(live_w12_wx["kickoff_hour_utc"])
         is_indoor = bool(live_w12_wx["is_indoor"])
@@ -738,6 +784,9 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
         sust_w = float(live_w12_wx["wind_mph"])
         gust_w = float(live_w12_wx["wind_gust_mph"])
         wind_mph = 0.0 if is_indoor else round(sust_w + 0.20 * max(0.0, gust_w - sust_w), 2)
+
+    if coach_safe_upstream_bridge is not None:
+        assert_zero_bookmaker_contamination_pre_stage5(coach_safe_upstream_bridge)
 
     raw_input_audit = {
         "away_team": away_team,
@@ -756,7 +805,7 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
 
     aw = _norm_team(away_team)
     hm = _norm_team(home_team)
-    causal_max_w = max(1, min(11, int(week) - 1))
+    causal_max_w = max(1, min(18, int(week) - 1))
     feats = load_causal_2026_coach_and_roster_features(causal_max_w, repo_root=repo_root)
 
     all_off = list(feats["off_map"].values())
@@ -1017,8 +1066,9 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
         shell_probs = np.array([opp_dime_r, nickel_r, single_man_r, creeper_r, heavy_blitz_r], dtype=np.float64)
         shell_probs /= np.sum(shell_probs)
 
+        crew_dpi_val = float(live_w12_wx.get("crew_dpi_per_game", 1.14)) if live_w12_wx else 1.14
         dpi_info = compute_dpi_spot_foul_cannibalization(
-            crew_dpi_per_game=1.14,
+            crew_dpi_per_game=crew_dpi_val,
             qb_adot_yds=float(off.get("adot", 7.8)),
             opp_man_coverage_rate=float(single_man_r + heavy_blitz_r),
             wr_air_yards_share=0.36,
@@ -1136,6 +1186,11 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
             temp_f=70.0 if is_indoor else float(temp_f),
         )
 
+        up_bridge_shift = 0.0
+        if isinstance(coach_safe_upstream_bridge, Mapping):
+            side_bkey = "home_epa_bridge_delta" if is_home else "away_epa_bridge_delta"
+            up_bridge_shift = float(np.clip(float(coach_safe_upstream_bridge.get(side_bkey, 0.0)), -0.035, 0.035))
+
         holistic_epa_shift = (
             0.28 * (pgwe_prob - 0.50)
             + circadian_epa_delta
@@ -1145,6 +1200,7 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
             + hfa_epa_bonus
             + 0.40 * dime_epa_mod
             + float(contact_load.get("net_epa_per_play_delta", 0.0)) * 0.50
+            + up_bridge_shift
         )
 
         return {
@@ -1226,6 +1282,7 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
         "pbp_source": feats["pbp_source"],
         "ftn_source": feats["ftn_source"],
         "wave_ah_bk417_dynamic_kickoff_ep": wave_ah_ko,
+        "coach_safe_upstream_bridge_applied": bool(coach_safe_upstream_bridge),
         "week12_live_multifeed_weather": live_w12_wx,
         "week": int(week),
         "is_indoor": bool(is_indoor),
@@ -1325,6 +1382,15 @@ def simulate_pure_coach_first_matchup(
     glyco_init = np.array([float(aw_p["glycogen_tank_init"]), float(hm_p["glycogen_tank_init"])])
     dsoh_boost = np.array([float(aw_p["dsoh_ypc_boost"]), float(hm_p["dsoh_ypc_boost"])])
     pl_lev = np.array([float(aw_p["playoff_leverage"]), float(hm_p["playoff_leverage"])])
+    rz_eff = np.array([float(aw_p.get("rz_td_efficiency", 0.56)), float(hm_p.get("rz_td_efficiency", 0.56))])
+    swdr_pa = np.array([float(aw_p.get("swdr_pa_vs_obvious_ratio", 1.15)), float(hm_p.get("swdr_pa_vs_obvious_ratio", 1.15))])
+    opp_redepe = np.array([
+        float((hm_p.get("ghostbusters_redepe_summary") or {}).get("redepe_value", 0.0)),
+        float((aw_p.get("ghostbusters_redepe_summary") or {}).get("redepe_value", 0.0)),
+    ])
+    wave_ah_ep = float((tensor.get("wave_ah_bk417_dynamic_kickoff_ep") or {}).get("net_next_possession_ep", 5.8339))
+    ko_ep_yl_shift = float(np.clip((wave_ah_ep - 5.8339) * 1.25, -2.5, 2.5))
+    ko_yl = np.clip(ko_yl - ko_ep_yl_shift, 64.0, 75.0)
 
     q_scores = np.zeros((2, 4, n), dtype=np.float64)
     ot_scores = np.zeros((2, n), dtype=np.float64)
@@ -1559,7 +1625,9 @@ def simulate_pure_coach_first_matchup(
 
             # --- Execute Run Plays ---
             if np.any(run_exec):
-                ry_mu = np.where(pos == 0, base_rypc[0], base_rypc[1]) * INTERACTION_YARDS_MULT[concept, shell] + dsoh_add + 1.6 * q4_glyco_drag
+                in_rz = yl <= 20.0
+                rz_rush_mod = np.where(in_rz, np.clip((np.where(pos == 0, rz_eff[0], rz_eff[1]) - 0.56) * 1.25, -0.20, 0.20), 0.0)
+                ry_mu = np.where(pos == 0, base_rypc[0], base_rypc[1]) * INTERACTION_YARDS_MULT[concept, shell] + dsoh_add + 1.6 * q4_glyco_drag + rz_rush_mod
                 raw_r = rng.gamma(shape=2.30, scale=np.maximum(0.75, (ry_mu + 1.15) / 2.30), size=n) - 1.15
                 expl_r = rng.random(size=n) < np.where(concept == 1, 0.048, 0.028)
                 raw_r = np.where(expl_r, raw_r + rng.exponential(10.5, size=n), raw_r)
@@ -1590,7 +1658,8 @@ def simulate_pure_coach_first_matchup(
             if np.any(pass_exec):
                 own_sacks = np.where(pos == 0, sacks_taken[0], sacks_taken[1])
                 # Obvious passing down increases pass-rush speed (`SWDR` inverse on 3rd & long)
-                obv_pass_mult = np.where(long_yardage, 1.24, 1.0)
+                swdr_vec = np.where(pos == 0, swdr_pa[0], swdr_pa[1])
+                obv_pass_mult = np.where(long_yardage, 1.24 + np.clip((1.15 - swdr_vec) * 0.12, -0.05, 0.05), 1.0)
                 sk_p = (
                     np.where(pos == 0, base_sack[0], base_sack[1])
                     * INTERACTION_SACK_MULT[concept, shell]
@@ -1655,12 +1724,18 @@ def simulate_pure_coach_first_matchup(
 
                 if np.any(is_clean_att):
                     bat_p = np.where(pos == 0, base_bat[0], base_bat[1])
+                    rz_pass_mod = np.where(yl <= 20.0, np.clip((np.where(pos == 0, rz_eff[0], rz_eff[1]) - 0.56) * 0.28, -0.04, 0.04), 0.0)
+                    redepe_pen = np.clip(0.015 * np.where(pos == 0, opp_redepe[0], opp_redepe[1]), -0.025, 0.025)
+                    swdr_pa_boost = np.where(concept == 4, np.clip((swdr_vec - 1.15) * 0.03, -0.02, 0.02), 0.0)
                     cp_p = (
                         np.where(pos == 0, base_comp[0], base_comp[1])
                         + INTERACTION_COMP_DELTA[concept, shell]
                         + 0.042 * world_qb_mod
                         + script_boost
                         + q4_glyco_drag
+                        + rz_pass_mod
+                        + swdr_pa_boost
+                        - redepe_pen
                         - bat_p
                         - 0.008 * np.maximum(0.0, own_sacks - 2.0)
                     )

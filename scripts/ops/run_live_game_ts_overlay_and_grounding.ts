@@ -120,6 +120,7 @@ export interface ChartingHooks360 {
 
 export interface GameTsOverlayReceipt {
   schema: "gse-game-ts-overlay-receipt-v1";
+  coachFirstMode: boolean;
   season: number;
   week: number;
   matchup: string;
@@ -401,6 +402,65 @@ function resolveGameSlot(kickoffUtc: string, isThu: boolean, isMon: boolean): Ga
 // Core Per-Game Overlay Runner
 // --------------------------------------------------------------------------- //
 
+function getLiveMatchupContextFromSnapshot(away: string, home: string): {
+  windMph: number;
+  tempF: number;
+  isPrecip: boolean;
+  indoor?: boolean;
+} | null {
+  try {
+    const snapPath = path.resolve(process.cwd(), "data/live/current_nfl_context_snapshot.json");
+    if (!fs.existsSync(snapPath)) return null;
+    const raw = JSON.parse(fs.readFileSync(snapPath, "utf-8"));
+    const norm = (t: string) => (t === "LA" ? "LAR" : t === "WSH" ? "WAS" : t.toUpperCase());
+    const awU = norm(away);
+    const hmU = norm(home);
+    for (const g of raw?.scoreboard?.games ?? []) {
+      const gAw = norm(String(g.away_team ?? ""));
+      const gHm = norm(String(g.home_team ?? ""));
+      if (gAw === awU && gHm === hmU) {
+        const wx = g.weather ?? {};
+        const indoor = Boolean(g.indoor ?? false);
+        return {
+          windMph: indoor ? 0 : Number(wx.wind_mph ?? 6.0),
+          tempF: indoor ? 72 : Number(wx.temp_f ?? 54.0),
+          isPrecip: !indoor && Number(wx.precip_in ?? 0) >= 0.05,
+          indoor,
+        };
+      }
+    }
+  } catch {
+    // Graceful fallback to defaults if snapshot unreadable
+  }
+  return null;
+}
+
+function getLiveRadarHeadlinesForTeam(team: string): {
+  headlines: string[];
+  qb1Expected: string;
+} {
+  const norm = team === "LA" ? "LAR" : team === "WSH" ? "WAS" : team.toUpperCase();
+  try {
+    const radPath = path.resolve(process.cwd(), "data/live/current_breaking_news_turbulence.json");
+    if (!fs.existsSync(radPath)) return { headlines: [], qb1Expected: "" };
+    const raw = JSON.parse(fs.readFileSync(radPath, "utf-8"));
+    const tEntry = raw?.teams?.[norm] ?? raw?.teams?.[team.toUpperCase()];
+    if (!tEntry) return { headlines: [], qb1Expected: "" };
+    const sigEv: string[] = [];
+    for (const s of tEntry.triggered_signals ?? []) {
+      if (typeof s?.evidence === "string" && s.evidence.trim().length > 0) {
+        sigEv.push(s.evidence.trim());
+      }
+    }
+    return {
+      headlines: sigEv,
+      qb1Expected: String(tEntry.expected_qb1 ?? ""),
+    };
+  } catch {
+    return { headlines: [], qb1Expected: "" };
+  }
+}
+
 export async function processGameOverlay(
   away: string,
   home: string,
@@ -418,14 +478,19 @@ export async function processGameOverlay(
   const isMon = dateStr.includes("-11-16") || dateStr.includes("-11-17") || dateStr.includes("MON");
   const gameSlot = resolveGameSlot(dateStr, isThu, isMon);
 
+  const liveWx = getLiveMatchupContextFromSnapshot(away, home);
+  const awayRadar = getLiveRadarHeadlinesForTeam(away);
+  const homeRadar = getLiveRadarHeadlinesForTeam(home);
   const venue = event.venue?.fullName || event.venue || "Stadium";
-  const indoor = Boolean(event.venue?.indoor ?? event.is_indoor ?? false);
+  const indoor = Boolean(liveWx?.indoor ?? event.venue?.indoor ?? event.is_indoor ?? false);
 
-  // 1. Build distinct signals vector for this specific matchup (MCP 4-Stage Router)
+  // 1. Build distinct signals vector across wider 288-bit families for this matchup (MCP 4-Stage Router)
   const trenchDiff = Number((homeProf.pressureRate - awayProf.pressureRate).toFixed(4));
   const qbEpaDiff = Number((homeProf.passEpa - awayProf.passEpa).toFixed(4));
   const rushDiff = Number((homeProf.rushEpa - awayProf.rushEpa).toFixed(4));
   const proeDiff = Number((homeProf.proe - awayProf.proe).toFixed(4));
+  const effWind = liveWx?.windMph ?? (indoor ? 0 : 10.5);
+  const effTemp = liveWx?.tempF ?? (indoor ? 72 : 50);
 
   const signals: Signal[] = [
     { family: 0, displacement: trenchDiff * 1.5, n: 130 },
@@ -435,7 +500,21 @@ export async function processGameOverlay(
     { family: 4, displacement: rushDiff * 2.0, n: 155 },
     { family: 5, displacement: proeDiff * 3.0, n: 120 },
     { family: 6, displacement: homeProf.blitzRate - 0.25, n: 105 },
-    { family: 7, displacement: indoor ? -0.10 : 0.15, n: 160 },
+    { family: 7, displacement: indoor ? -0.10 : (effWind >= 14 ? -0.25 : 0.15), n: 160 },
+    { family: 12, displacement: qbEpaDiff * 1.1, n: 140 },
+    { family: 24, displacement: trenchDiff * 1.3, n: 120 },
+    { family: 48, displacement: homeProf.defPassEpa - awayProf.defPassEpa, n: 135 },
+    { family: 64, displacement: rushDiff * 1.4, n: 125 },
+    { family: 94, displacement: proeDiff * 2.4, n: 115 },
+    { family: 118, displacement: (homeProf.neutralPace - awayProf.neutralPace) * 0.05, n: 110 },
+    { family: 132, displacement: (awayRadar.headlines.length - homeRadar.headlines.length) * -0.04, n: 90 },
+    { family: 160, displacement: indoor ? 0.05 : (effTemp < 35 ? -0.18 : 0.04), n: 105 },
+    { family: 176, displacement: homeProf.manCoverageRate - awayProf.manCoverageRate, n: 115 },
+    { family: 210, displacement: trenchDiff * 0.9, n: 100 },
+    { family: 240, displacement: qbEpaDiff * 0.85, n: 100 },
+    { family: 254, displacement: (homeProf.defRushEpa - awayProf.defRushEpa), n: 95 },
+    { family: 279, displacement: qbEpaDiff * 0.75, n: 90 },
+    { family: 284, displacement: proeDiff * 1.5, n: 85 },
   ];
 
   const routerResult = routeInMemoryFourStage(signals, {
@@ -582,14 +661,61 @@ export async function processGameOverlay(
       targetCoverageAlpha: 0.10,
     },
     borghesiRosenInput: {
-      windMph: indoor ? 0 : 10.5,
-      tempF: indoor ? 72 : 50,
-      isPrecipitation: false,
+      windMph: liveWx?.windMph ?? (indoor ? 0 : 10.5),
+      tempF: liveWx?.tempF ?? (indoor ? 72 : 50),
+      isPrecipitation: liveWx?.isPrecip ?? false,
       isIndoor: indoor,
       qbStarterOut: false,
       backupPriorStartsThisSeason: 0,
       hasPost2011ByeRestAdvantage: false,
       isWestToEastEarlyKickoff: false,
+    },
+    ...(awayRadar.headlines.length > 0 || homeRadar.headlines.length > 0
+      ? {
+          liveBreakingNewsRadarInput: {
+            awayTeam: away,
+            homeTeam: home,
+            awayHeadlines: awayRadar.headlines,
+            homeHeadlines: homeRadar.headlines,
+            awayQb1Expected: awayRadar.qb1Expected || awayProf.qb1,
+            homeQb1Expected: homeRadar.qb1Expected || homeProf.qb1,
+            windMph: effWind,
+            tempF: effTemp,
+            isIndoor: indoor,
+            isShortWeek: isThu,
+          },
+        }
+      : {}),
+    sovereignV63Input: {
+      nodes: [
+        { id: "stage0", status: "READY", probs: [0.85, 0.15] },
+        { id: "stage1", status: "READY", probs: [0.76, 0.24] },
+        { id: "stage2", status: "READY", probs: [0.64, 0.36] },
+      ],
+      edges: [
+        { from: "stage0", to: "stage1" },
+        { from: "stage1", to: "stage2" },
+      ],
+      priorProb: 0.52,
+      newsShockProb: Math.max(0.25, Math.min(0.75, 0.52 + qbEpaDiff * 0.2)),
+      uAwayTactical: [
+        awayProf.blitzRate,
+        1 - awayProf.pressureRate,
+        awayProf.zoneCoverageRate,
+        awayProf.proe,
+        awayProf.rushEpa,
+        awayProf.passEpa,
+      ],
+      uHomeTactical: [
+        homeProf.blitzRate,
+        1 - homeProf.pressureRate,
+        homeProf.zoneCoverageRate,
+        homeProf.proe,
+        homeProf.rushEpa,
+        homeProf.passEpa,
+      ],
+      qbStartsWithTeam: Math.max(1, week - 1),
+      teamGamesPlayed: Math.max(1, week - 1),
     },
     familyDeltas: {
       pressure: [trenchDiff * 0.1, trenchDiff * 0.08],
@@ -714,6 +840,7 @@ export async function processGameOverlay(
 
   // 7. Receipt Merkle Hash
   const receiptBase = {
+    coachFirstMode: Boolean(coachFirst),
     season,
     week,
     matchup,

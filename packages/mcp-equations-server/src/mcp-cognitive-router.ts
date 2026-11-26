@@ -17,7 +17,7 @@ import { randomUUID } from "node:crypto";
 
 export const MASK_BITS = 288;
 export const MASK_WORDS = 9;
-export const SIGNAL_FAMILIES = 279;
+export const SIGNAL_FAMILIES = 288;
 export const MIN_SAMPLE = 30;
 
 /** HNSW ef_search. In-play is cheaper; pre-game buys recall. */

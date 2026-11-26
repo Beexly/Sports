@@ -158,6 +158,7 @@ import * as ns_nfl_key_number_mass from "./key-number-mass.js";
 import * as ns_nfl_killed_claims from "./killed-claims.js";
 import * as ns_nfl_kneeldown_mass from "./kneeldown-mass.js";
 import * as ns_nfl_leverage_surplus from "./leverage-surplus.js";
+import * as ns_nfl_live_breaking_news_situational_radar from "./live-breaking-news-situational-radar.js";
 import * as ns_nfl_live_corpus_playbook_and_4book_intelligence from "./live-corpus-playbook-and-4book-intelligence.js";
 import * as ns_nfl_luck_neutralized_epa from "./luck-neutralized-epa.js";
 import * as ns_nfl_margin_mixture_model from "./margin-mixture-model.js";
@@ -191,6 +192,7 @@ import * as ns_nfl_sgp_copula from "./sgp-copula.js";
 import * as ns_nfl_situational_adjustments from "./situational-adjustments.js";
 import * as ns_nfl_situational_constants from "./situational-constants.js";
 import * as ns_nfl_skellam_margin from "./skellam-margin.js";
+import * as ns_nfl_sovereign_v63_frontier_calibration_dag from "./sovereign-v63-frontier-calibration-dag.js";
 import * as ns_nfl_stadium_coordinates_c33 from "./stadium-coordinates-c33.js";
 import * as ns_nfl_tackle_probability from "./tackle-probability.js";
 import * as ns_nfl_teb_avalanche_braid_overlay from "./teb-avalanche-braid-overlay.js";
@@ -299,6 +301,7 @@ export const REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES: readonly string[] = [
   "nfl/killed-claims.ts",
   "nfl/kneeldown-mass.ts",
   "nfl/leverage-surplus.ts",
+  "nfl/live-breaking-news-situational-radar.ts",
   "nfl/live-corpus-playbook-and-4book-intelligence.ts",
   "nfl/luck-neutralized-epa.ts",
   "nfl/margin-mixture-model.ts",
@@ -339,6 +342,7 @@ export const REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES: readonly string[] = [
   "nfl/situational-reality.ts",
   "nfl/skellam-margin.ts",
   "nfl/snap-state.ts",
+  "nfl/sovereign-v63-frontier-calibration-dag.ts",
   "nfl/stadium-coordinates-c33.ts",
   "nfl/tackle-probability.ts",
   "nfl/teb-avalanche-braid-overlay.ts",
@@ -457,6 +461,7 @@ export const MODULE_NAMESPACE_REGISTRY: Readonly<Record<string, Record<string, u
   "nfl/killed-claims.ts": ns_nfl_killed_claims,
   "nfl/kneeldown-mass.ts": ns_nfl_kneeldown_mass,
   "nfl/leverage-surplus.ts": ns_nfl_leverage_surplus,
+  "nfl/live-breaking-news-situational-radar.ts": ns_nfl_live_breaking_news_situational_radar,
   "nfl/live-corpus-playbook-and-4book-intelligence.ts": ns_nfl_live_corpus_playbook_and_4book_intelligence,
   "nfl/luck-neutralized-epa.ts": ns_nfl_luck_neutralized_epa,
   "nfl/margin-mixture-model.ts": ns_nfl_margin_mixture_model,
@@ -490,6 +495,7 @@ export const MODULE_NAMESPACE_REGISTRY: Readonly<Record<string, Record<string, u
   "nfl/situational-adjustments.ts": ns_nfl_situational_adjustments,
   "nfl/situational-constants.ts": ns_nfl_situational_constants,
   "nfl/skellam-margin.ts": ns_nfl_skellam_margin,
+  "nfl/sovereign-v63-frontier-calibration-dag.ts": ns_nfl_sovereign_v63_frontier_calibration_dag,
   "nfl/stadium-coordinates-c33.ts": ns_nfl_stadium_coordinates_c33,
   "nfl/tackle-probability.ts": ns_nfl_tackle_probability,
   "nfl/teb-avalanche-braid-overlay.ts": ns_nfl_teb_avalanche_braid_overlay,

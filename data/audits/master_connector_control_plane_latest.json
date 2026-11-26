@@ -1,6 +1,6 @@
 {
   "schema": "gse.master_connector_control_plane.v1",
-  "generated_at_utc": "2026-11-26T01:25:38.188563+00:00",
+  "generated_at_utc": "2026-11-26T02:04:15.898667+00:00",
   "mode": "connect",
   "env_hydration": {
     "schema": "gse.env_hydration_summary.v1",
@@ -14,7 +14,7 @@
       "C:\\Users\\Garrett\\.hermes\\.env"
     ],
     "keys_hydrated_count": 116,
-    "total_env_keys": 233
+    "total_env_keys": 205
   },
   "env_presence": {
     "DATABASE_URL": true,
@@ -87,7 +87,7 @@
     "health": {
       "status_code": 200,
       "ok": true,
-      "deployment_sha": "f9f8d0d0315cc1c2af3333212664717f8b20efba",
+      "deployment_sha": "517142d0bd9ef41a529599b727c71da18d12f134",
       "service_status": "healthy"
     },
     "/packages": {
@@ -163,17 +163,17 @@
     "sovereign_slate_compile": {
       "ok": true,
       "returncode": 0,
-      "output_tail": "      \"week\": 12,\n      \"master_bundle_sha256\": \"c658576e0ef6f5f48f8524e072d2362239e143353b220bca27ed1bbfce51cf79\",\n      \"execution_receipt_sha256\": \"33c71400a578202e5f72fbcff643701e8888d0465ab741574f6fc2d712686f8d\",\n      \"gates_1_to_5_pass\": true,\n      \"kernels_invoked_count\": 556,\n      \"trap_firewall_active\": false,\n      \"stage5_published_count\": 0\n    }\n  ],\n  \"primary_receipt_sha256\": \"add6c683905616defd66ba5f339279156130573c6a562aafa7c5105e1fe02ad2\",\n  \"manifest_sha256\": \"800d7b681396d0af70c506ebbccd8b3f561ea0cbf063d8f53d725f482788140c\"\n}"
+      "output_tail": "      \"week\": 12,\n      \"master_bundle_sha256\": \"c658576e0ef6f5f48f8524e072d2362239e143353b220bca27ed1bbfce51cf79\",\n      \"execution_receipt_sha256\": \"33c71400a578202e5f72fbcff643701e8888d0465ab741574f6fc2d712686f8d\",\n      \"gates_1_to_5_pass\": true,\n      \"kernels_invoked_count\": 556,\n      \"trap_firewall_active\": false,\n      \"stage5_published_count\": 0\n    }\n  ],\n  \"primary_receipt_sha256\": \"8a10ebffedbeab9172ca2af194891c312cfce9a5248be473437ba1d81509d0de\",\n  \"manifest_sha256\": \"743aa615fb022659734a7c3bf901d735acc518453842f62122f8057d89a6edb8\"\n}"
     },
     "live_context_autosync": {
-      "ok": true,
-      "returncode": 0,
-      "output_tail": "    \"local_path\": \"C:\\\\Users\\\\Garrett\\\\Sports-worktrees\\\\overnight-goal-2026-11-21\\\\data\\\\live\\\\current_nfl_context_snapshot.json\",\n    \"object_path\": \"live/current_nfl_context_snapshot.json\",\n    \"gcs_uri\": \"gs://galaxysportsedge-gse-data/live/current_nfl_context_snapshot.json\",\n    \"gcs_uploaded\": true,\n    \"gcs_detail\": \"gcloud_storage_cp_ok\",\n    \"r2_uploaded\": false,\n    \"r2_detail\": \"r2_env_unconfigured\",\n    \"sha256\": \"dd9f95645a3f0697d4a03a96b59a1deb4ca73ac88ebcbb666951b1c889fe9c7e\",\n    \"bytes\": 64878,\n    \"ok\": true\n  }\n}"
+      "ok": false,
+      "returncode": -1,
+      "output_tail": "TimeoutExpired: Command '['C:\\\\Users\\\\Garrett\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe', 'C:\\\\Users\\\\Garrett\\\\Sports-worktrees\\\\overnight-goal-2026-11-21\\\\scripts\\\\ops\\\\gse_live_context_autosync.py', '--upload-cloud']' timed out after 60 seconds"
     },
     "ev_pickem_scanner": {
-      "ok": true,
-      "returncode": 0,
-      "output_tail": "    \"local_path\": \"C:\\\\Users\\\\Garrett\\\\Sports-worktrees\\\\overnight-goal-2026-11-21\\\\data\\\\ev\\\\live_ev_board.json\",\n    \"object_path\": \"live/live_ev_board.json\",\n    \"gcs_uri\": \"gs://galaxysportsedge-gse-data/live/live_ev_board.json\",\n    \"gcs_uploaded\": true,\n    \"gcs_detail\": \"gcloud_storage_cp_ok\",\n    \"r2_uploaded\": false,\n    \"r2_detail\": \"r2_env_unconfigured\",\n    \"sha256\": \"cf1f8a1f1b8b291dc3e370913e0071b624b85b5dfa381b560dc9d450581fe781\",\n    \"bytes\": 668,\n    \"ok\": true\n  }\n}"
+      "ok": false,
+      "returncode": -1,
+      "output_tail": "TimeoutExpired: Command '['C:\\\\Users\\\\Garrett\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe', 'C:\\\\Users\\\\Garrett\\\\Sports-worktrees\\\\overnight-goal-2026-11-21\\\\scripts\\\\ops\\\\gse_ev_pickem_scanner.py', '--upload-cloud']' timed out after 60 seconds"
     },
     "skills_integrity": {
       "ok": true,
@@ -183,7 +183,7 @@
   },
   "control_plane_cloud_bus": {
     "schema": "gse.cloud_artifact_receipt.v1",
-    "published_at_utc": "2026-11-26T01:25:55.861138+00:00",
+    "published_at_utc": "2026-11-26T02:04:40.286986+00:00",
     "local_path": "C:\\Users\\Garrett\\Sports-worktrees\\overnight-goal-2026-11-21\\data\\audits\\master_connector_control_plane_latest.json",
     "object_path": "live/master_connector_control_plane_latest.json",
     "gcs_uri": "gs://galaxysportsedge-gse-data/live/master_connector_control_plane_latest.json",
@@ -191,8 +191,8 @@
     "gcs_detail": "gcloud_storage_cp_ok",
     "r2_uploaded": false,
     "r2_detail": "r2_env_unconfigured",
-    "sha256": "1700b8824670a4a3e7282d4b8c9648486c3e2c9bed19be5f81cc0d1fdd94102d",
-    "bytes": 7326,
+    "sha256": "900f526b187dfc9b2e8991196d7f2461062a16320d6df3986608b43278032198",
+    "bytes": 6769,
     "ok": true
   }
 }
