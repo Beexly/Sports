@@ -16,9 +16,14 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import sys
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import quote
 import requests
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 from intelligence.models.ocr_extracted_physics_and_trench_equations import (
     aerodynamic_drag_and_weather_suppression,
@@ -26,7 +31,6 @@ from intelligence.models.ocr_extracted_physics_and_trench_equations import (
 )
 from scripts.ops.gse_pregame_sniper_job import is_neon_sleep_window
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
 SNAPSHOT_OUT_PATH = REPO_ROOT / "data" / "live" / "current_nfl_context_snapshot.json"
 
 ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
@@ -257,6 +261,7 @@ def enrich_games_with_open_meteo(
 def build_live_context_snapshot(
     write_output: bool = True,
     output_path: Path = SNAPSHOT_OUT_PATH,
+    upload_cloud: bool = False,
 ) -> Dict[str, Any]:
     sb_raw = _fetch_json(ESPN_SCOREBOARD_URL) or {}
     inj_raw = _fetch_json(ESPN_INJURIES_URL) or {}
@@ -266,7 +271,7 @@ def build_live_context_snapshot(
     scoreboard["games"] = enrich_games_with_open_meteo(scoreboard["games"])
     injuries = parse_espn_injuries(inj_raw)
 
-    snapshot = {
+    snapshot: Dict[str, Any] = {
         "schema": "gse.live_context_snapshot.v1",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "ml_sidecar": {
@@ -280,14 +285,32 @@ def build_live_context_snapshot(
     if write_output:
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(json.dumps(snapshot, indent=2), encoding="utf-8")
+        try:
+            from scripts.ops.gse_cloud_artifact_bus import (
+                is_cloud_bus_auto_enabled,
+                publish_artifact_to_cloud,
+            )
+
+            if upload_cloud or is_cloud_bus_auto_enabled():
+                snapshot["cloud_bus"] = publish_artifact_to_cloud(
+                    output_path, "current_nfl_context_snapshot.json"
+                )
+        except Exception as exc:
+            snapshot["cloud_bus"] = {"ok": False, "error": str(exc)}
     return snapshot
 
 
 def main() -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Autonomous Live NFL Context Auto-Sync")
+    parser.add_argument("--upload-cloud", action="store_true", help="Publish snapshot to GCS/R2 artifact bus")
+    args = parser.parse_args()
+
     if is_neon_sleep_window():
         print(json.dumps({"ok": True, "skipped": True, "reason": "neon_sleep_window_0230_0630_ct"}))
         return 0
-    snap = build_live_context_snapshot(write_output=True)
+    snap = build_live_context_snapshot(write_output=True, upload_cloud=args.upload_cloud)
     sb = snap["scoreboard"]
     inj = snap["injuries"]
     print(
@@ -301,6 +324,7 @@ def main() -> int:
                 "injury_teams": inj.get("teams_tracked"),
                 "injury_players": inj.get("total_tracked_players"),
                 "ml_sidecar_status": snap["ml_sidecar"]["status"],
+                "cloud_bus": snap.get("cloud_bus"),
             },
             indent=2,
         )

@@ -1,0 +1,198 @@
+{
+  "schema": "gse.master_connector_control_plane.v1",
+  "generated_at_utc": "2026-11-26T01:03:39.535994+00:00",
+  "mode": "connect",
+  "env_hydration": {
+    "schema": "gse.env_hydration_summary.v1",
+    "repo_root": "C:\\Users\\Garrett\\Sports-worktrees\\overnight-goal-2026-11-21",
+    "main_checkout": "C:\\Users\\Garrett\\Sports",
+    "sources_loaded": [
+      "C:\\Users\\Garrett\\Sports-worktrees\\overnight-goal-2026-11-21\\.env.local",
+      "C:\\Users\\Garrett\\Sports\\.env.local",
+      "C:\\Users\\Garrett\\Sports\\.env",
+      "C:\\Users\\Garrett\\Sports\\apps\\web\\.env.local",
+      "C:\\Users\\Garrett\\.hermes\\.env"
+    ],
+    "keys_hydrated_count": 116,
+    "total_env_keys": 231
+  },
+  "env_presence": {
+    "DATABASE_URL": true,
+    "DIRECT_URL": true,
+    "CRON_SECRET": false,
+    "WHOP_API_KEY": false,
+    "WHOP_WEBHOOK_SECRET": false,
+    "STRIPE_SECRET_KEY": true,
+    "THE_ODDS_API_KEY": false,
+    "GSE_ML_SERVICE_URL": false,
+    "GEMINI_API_KEY": false,
+    "OPENROUTER_API_KEY": false,
+    "NVIDIA_GSE_API_KEY": true,
+    "NVIDIA_API_KEY": true,
+    "ALIBABA_API_KEY": true,
+    "NOUS_API_KEY": true,
+    "JULES_API_KEY": true,
+    "PINECONE_API_KEY": true,
+    "POSTHOG_PERSONAL_API_KEY": true,
+    "NEXT_PUBLIC_POSTHOG_KEY": true,
+    "SENTRY_AUTH_TOKEN": true,
+    "SENTRY_DSN": false,
+    "RESEND_API_KEY": false,
+    "TELEGRAM_BOT_TOKEN": true,
+    "X_BEARER_TOKEN": true,
+    "CLOUDFLARE_R2_BUCKET": false,
+    "AWS_ENDPOINT_URL_S3": true
+  },
+  "cli_tools": {
+    "gh": true,
+    "vercel": true,
+    "gcloud": true,
+    "aws": true,
+    "neonctl": true,
+    "stripe": true,
+    "hermes": true,
+    "jev": true,
+    "python": true,
+    "node": true
+  },
+  "local_runtime": {
+    "jevkit_client_present": true,
+    "hermes_config_present": true,
+    "omniroute_localhost_20128_up": false,
+    "skills_counts": {
+      "gemini_config_skills": 186,
+      "home_agents_skills": 341,
+      "repo_claude_skills": 19,
+      "repo_agents_skills": 55,
+      "hermes_skills": 7
+    },
+    "windows_soc_gate_hook_diagnosis": {
+      "hook_name": "jsonhook__soc-gate_PreToolUse_0_0",
+      "suspected_root_cause": "POSIX inline subcommand / single-quoted command expression invoked under cmd.exe/PowerShell raises `'_in' is not recognized` on Windows hosts.",
+      "recommended_remediation": "Invoke hook via explicit `bash -lc ...` or native Python executable instead of raw sh syntax under cmd.exe.",
+      "config_files_observed": [
+        "C:\\Users\\Garrett\\.gemini\\settings.json",
+        "C:\\Users\\Garrett\\.claude\\settings.json"
+      ],
+      "soc_gate_reference_detected": false,
+      "read_only": true
+    }
+  },
+  "wiring_integrity_guard": {
+    "ok": true,
+    "returncode": 0,
+    "output_tail": "PASS  wiring-integrity-guard -- zero orphaned engine/Stage0/Whop/Stage5 wiring verified"
+  },
+  "production_vercel": {
+    "health": {
+      "status_code": 200,
+      "ok": true,
+      "deployment_sha": "ec502518889713ff34f4af8fe5d5c72f8be964fa",
+      "service_status": "healthy"
+    },
+    "/packages": {
+      "status_code": 200,
+      "ok": true
+    },
+    "/pricing": {
+      "status_code": 200,
+      "ok": true
+    },
+    "/ev": {
+      "status_code": 200,
+      "ok": true
+    },
+    "/picks": {
+      "status_code": 200,
+      "ok": true
+    },
+    "/record": {
+      "status_code": 200,
+      "ok": true
+    },
+    "/products.json": {
+      "status_code": 200,
+      "ok": true
+    }
+  },
+  "gcp_ml_service": {
+    "url": "https://gse-ml-service-z3nslqwvla-uc.a.run.app/health",
+    "ok": true,
+    "status_code": 200,
+    "consensus_eligible": [
+      "etkf"
+    ]
+  },
+  "whop_checkout_redirects": {
+    "open-field-pass": {
+      "status": 303,
+      "location": "https://whop.com/checkout/plan_vrJX4trKVp9Qs"
+    },
+    "primetime-showdown-pack": {
+      "status": 303,
+      "location": "https://whop.com/checkout/plan_0hpAyNY6P0kCg"
+    },
+    "thanksgiving-5game-pack": {
+      "status": 303,
+      "location": "https://whop.com/checkout/plan_7PAdKsKwd0I4e"
+    },
+    "pro-monthly": {
+      "status": 303,
+      "location": "https://whop.com/checkout/plan_38ybjdK4BU88I"
+    },
+    "elite-monthly": {
+      "status": 303,
+      "location": "https://whop.com/checkout/plan_RfS7KJHdLIbA3"
+    },
+    "gse-pro-rest-of-season": {
+      "status": 303,
+      "location": "https://whop.com/checkout/plan_lyi84loo2aMJ0"
+    }
+  },
+  "fail_closed_endpoints": {
+    "/api/webhooks/whop": 401,
+    "/api/v2/webhooks/whop": 401,
+    "/api/cron/reconcile-entitlements": 401
+  },
+  "connect_steps": {
+    "whop_catalog_sync": {
+      "ok": true,
+      "returncode": 0,
+      "output_tail": "    \"xWhopApp\": \"app_PrbVglxvAeazeA\",\n    \"ok\": true\n  },\n  \"originFeedStatus\": {\n    \"status\": 200,\n    \"ok\": true\n  },\n  \"whopApiProducts\": {\n    \"configured\": false,\n    \"note\": \"Set WHOP_API_KEY to query api.whop.com/api/v5/products directly.\"\n  }\n}"
+    },
+    "sovereign_slate_compile": {
+      "ok": true,
+      "returncode": 0,
+      "output_tail": "      \"week\": 12,\n      \"master_bundle_sha256\": \"c658576e0ef6f5f48f8524e072d2362239e143353b220bca27ed1bbfce51cf79\",\n      \"execution_receipt_sha256\": \"33c71400a578202e5f72fbcff643701e8888d0465ab741574f6fc2d712686f8d\",\n      \"gates_1_to_5_pass\": true,\n      \"kernels_invoked_count\": 556,\n      \"trap_firewall_active\": false,\n      \"stage5_published_count\": 0\n    }\n  ],\n  \"primary_receipt_sha256\": \"635fa803e7c877d44450028fdaf50083d3e214cb59e37d64e38652fcd9aed2e9\",\n  \"manifest_sha256\": \"7344b05ab3516309de9e0ee99d25f23f7a5265d4e494829f458d7dee7502785c\"\n}"
+    },
+    "live_context_autosync": {
+      "ok": true,
+      "returncode": 0,
+      "output_tail": "    \"local_path\": \"C:\\\\Users\\\\Garrett\\\\Sports-worktrees\\\\overnight-goal-2026-11-21\\\\data\\\\live\\\\current_nfl_context_snapshot.json\",\n    \"object_path\": \"live/current_nfl_context_snapshot.json\",\n    \"gcs_uri\": \"gs://galaxysportsedge-gse-data/live/current_nfl_context_snapshot.json\",\n    \"gcs_uploaded\": true,\n    \"gcs_detail\": \"gcloud_storage_cp_ok\",\n    \"r2_uploaded\": false,\n    \"r2_detail\": \"r2_env_unconfigured\",\n    \"sha256\": \"8fc87f9fec5ab3d0de12d8a93e5c10b7919580dfbc537c7de9199b4b4001355e\",\n    \"bytes\": 64137,\n    \"ok\": true\n  }\n}"
+    },
+    "ev_pickem_scanner": {
+      "ok": true,
+      "returncode": 0,
+      "output_tail": "    \"local_path\": \"C:\\\\Users\\\\Garrett\\\\Sports-worktrees\\\\overnight-goal-2026-11-21\\\\data\\\\ev\\\\live_ev_board.json\",\n    \"object_path\": \"live/live_ev_board.json\",\n    \"gcs_uri\": \"gs://galaxysportsedge-gse-data/live/live_ev_board.json\",\n    \"gcs_uploaded\": true,\n    \"gcs_detail\": \"gcloud_storage_cp_ok\",\n    \"r2_uploaded\": false,\n    \"r2_detail\": \"r2_env_unconfigured\",\n    \"sha256\": \"c75bdb0a95e86dabb0aa32d89568cb33e79d42f1c82f5177cac8d28f78374af1\",\n    \"bytes\": 1410,\n    \"ok\": true\n  }\n}"
+    },
+    "skills_integrity": {
+      "ok": true,
+      "returncode": 0,
+      "output_tail": "[verify-skills-integrity] OK (.claude=19, .agents=55, parity=17/17)"
+    }
+  },
+  "control_plane_cloud_bus": {
+    "schema": "gse.cloud_artifact_receipt.v1",
+    "published_at_utc": "2026-11-26T01:03:50.562890+00:00",
+    "local_path": "C:\\Users\\Garrett\\Sports-worktrees\\overnight-goal-2026-11-21\\data\\audits\\master_connector_control_plane_latest.json",
+    "object_path": "live/master_connector_control_plane_latest.json",
+    "gcs_uri": "gs://galaxysportsedge-gse-data/live/master_connector_control_plane_latest.json",
+    "gcs_uploaded": true,
+    "gcs_detail": "gcloud_storage_cp_ok",
+    "r2_uploaded": false,
+    "r2_detail": "r2_env_unconfigured",
+    "sha256": "9bc5c4ed88417b72a432aea0b9d8414e058d0db716ff7a24607c8ba6739f3261",
+    "bytes": 7327,
+    "ok": true
+  }
+}

@@ -54,8 +54,16 @@ def inspect_windows_soc_gate_hook() -> dict[str, Any]:
     }
 
 
-def diagnose_platform_connectors_and_hooks() -> dict[str, Any]:
+def diagnose_platform_connectors_and_hooks(*, hydrate_env: bool = True) -> dict[str, Any]:
     """Return secret-free readiness matrix across all clouds, telemetry, and payment gateways."""
+    env_summary: dict[str, Any] | None = None
+    if hydrate_env:
+        try:
+            from scripts.ops.gse_env_loader import load_gse_env
+
+            env_summary = load_gse_env()
+        except Exception:
+            env_summary = None
     connectors: dict[str, Any] = {}
     for name, keys in CONNECTOR_ENV_MAP.items():
         present = {k: bool(os.environ.get(k, "").strip()) for k in keys}
@@ -66,6 +74,7 @@ def diagnose_platform_connectors_and_hooks() -> dict[str, Any]:
         }
     return {
         "schema": "gse_platform_health_diagnosis_v1",
+        "env_hydration": env_summary,
         "windows_hook_diagnosis": inspect_windows_soc_gate_hook(),
         "connectors": connectors,
     }

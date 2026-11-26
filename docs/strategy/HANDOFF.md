@@ -5,6 +5,17 @@ next role must do.
 
 ---
 
+## 2026-11-26 (Unified Master Connector Control Plane, Cloud Artifact Bus, Hourly Whop Reconciler & Repaired Scheduler Tasks)
+
+- **What changed**:
+  - Added `scripts/ops/gse_env_loader.py` (worktree-aware secret/env hydrator inheriting shared `.env.local` + Hermes keys cleanly without copying secrets) and `scripts/ops/gse_cloud_artifact_bus.py` (durable GCS `gs://galaxysportsedge-gse-data/live/` + optional R2 publisher wired into `gse_ev_pickem_scanner.py`, `gse_live_context_autosync.py`, and `commit_sniper_slate_to_neon_and_r2.py`).
+  - Added week-agnostic `scripts/ops/compile_sovereign_sealed_slate.py` (auto-discovers all Week 12 dossiers, emits `apps/web/lib/slate/current-sovereign-sealed-slate.json` + `data/audits/sovereign_slate_manifest_latest.json`) and updated `scripts/ops/sync-whop-storefront-catalog.mjs` + `infra/whop-storefront/storefront-products.json` to eliminate stale Week 11 copy from `whop-live-catalog.json` as single source of truth.
+  - Added hourly fail-safe Whop entitlement reconciler (`apps/web/lib/billing/reconcile-whop-entitlements.ts` + tests) wired into `apps/web/app/api/cron/reconcile-entitlements/route.ts` alongside Stripe reconciliation.
+  - Added `scripts/ops/gse_master_connector_orchestrator.py` (`npm run gse:doctor` / `npm run gse:connect`), repaired `scripts/ops/register_gse_autonomous_tasks.ps1` (replaced dead `Sports_prepack_audit_wt` path with dynamic root + registered `GSE-Master-Connector-Control-Plane`), and extended `scripts/guardrails/wiring-integrity-guard.py` + `tests/test_master_connector_control_plane.py`.
+- **What was proven**: `gse_master_connector_orchestrator.py --mode connect --week auto` (uploaded 3 live artifacts to `gs://galaxysportsedge-gse-data/live/`), `pytest` (`11 passed`), `eslint` (0 errors), Vitest `6/6` suites (`116/116` tests), `verify_sovereign_week12_web_bridge.ts` (`PASS`), `wiring-integrity-guard.py`, `connected-workflow-dossier-guard.py`, `verify-skills-integrity.mjs`, `trust-gate.mjs`, `anti-staleness-and-honesty-guard.mjs`, `slate-freshness-canary.mjs`, and `apps/mobile/scripts/lint-rules.js`.
+- **What was NOT done**: Zero sacred files or public feature gates touched; host plugin hook `C:\Users\Garrett\.gemini\config\plugins\soc\hooks.json` diagnosed read-only (left untouched for owner fix).
+- **Next role must do**: Run `npm run gse:connect` whenever syncing local/cloud feeds and never disconnect `gse_cloud_artifact_bus` or `reconcileWhopEntitlements`.
+
 ## 2026-11-26 (Complete Removal of Obsolete Dev Pipeline Counts & Active MODEL_VERSION Baseline Isolation)
 
 - **What changed**: Completely removed `ledger.pipeline` (`2388-2029-32 / -324.28u`, `4,449` un-published background scraper rows, and `clv.graded` dev counts) from `apps/web/app/record/page.tsx` and `apps/web/app/calibration/page.tsx`; replaced `PUBLIC_PIPELINE_SETTLED` (`4449`) with `PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS` (`+25.82u`) on `apps/web/app/research/page.tsx`; filtered `apps/web/app/performance/page.tsx` strictly to the active `MODEL_VERSION` so obsolete `v5.2.7` half-scale rows never render as active model performance; recompiled `apps/web/lib/slate/week12-sovereign-sealed-slate.json` atop `2199adfff`'s confirmed 5:51 PM CT `GB @ LAR` inactives; added regression assertions in `scripts/ops/verify_sovereign_week12_web_bridge.ts` and logged `tmrts/go-patterns` clean-room evaluation in `docs/engine/research/2026-11-25/sovereign-web-receipt-and-record-separation-audit-2026-11-25.md`.

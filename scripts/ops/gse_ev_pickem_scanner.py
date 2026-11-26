@@ -644,6 +644,16 @@ def run_live_scan(leagues: Iterable[str] = ("NFL", "NBA", "NHL", "CFB"), write_d
     if write_disk:
         EV_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
         EV_OUT_PATH.write_text(json.dumps(board, indent=2) + "\n", encoding="utf-8")
+        try:
+            from scripts.ops.gse_cloud_artifact_bus import (
+                is_cloud_bus_auto_enabled,
+                publish_artifact_to_cloud,
+            )
+
+            if is_cloud_bus_auto_enabled():
+                board["cloud_bus"] = publish_artifact_to_cloud(EV_OUT_PATH, "live_ev_board.json")
+        except Exception as exc:
+            board["cloud_bus"] = {"ok": False, "error": str(exc)}
     return board
 
 
@@ -727,10 +737,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="GSE Multi-Sport Soft-Book & Pick'em +EV Scanner")
     parser.add_argument("--leagues", default="NFL,NBA,NHL,CFB", help="Comma-separated sport keys")
     parser.add_argument("--dry-run", action="store_true", help="Do not overwrite data/ev/live_ev_board.json")
+    parser.add_argument("--upload-cloud", action="store_true", help="Publish live_ev_board.json to GCS/R2 artifact bus")
     args = parser.parse_args()
     leagues = [s.strip().upper() for s in args.leagues.split(",") if s.strip()]
     board = run_live_scan(leagues=leagues, write_disk=not args.dry_run)
-    print(json.dumps({"counts": board["counts"], "feed_status": board["feed_status"]}, indent=2))
+    if args.upload_cloud and not args.dry_run and "cloud_bus" not in board:
+        from scripts.ops.gse_cloud_artifact_bus import publish_artifact_to_cloud
+
+        board["cloud_bus"] = publish_artifact_to_cloud(EV_OUT_PATH, "live_ev_board.json")
+    print(json.dumps({"counts": board["counts"], "feed_status": board["feed_status"], "cloud_bus": board.get("cloud_bus")}, indent=2))
 
 
 if __name__ == "__main__":

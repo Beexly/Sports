@@ -112,3 +112,20 @@ def write_commitment_bundle(
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(bundle, indent=2) + "\n", encoding="utf-8")
     return bundle
+
+
+def publish_commitment_bundle(
+    sniper_plays: Sequence[Mapping[str, Any]],
+    frozen_at_utc: str,
+    out_path: Path,
+    *,
+    slate_key: str = "nfl_sniper_card",
+    upload_cloud: bool = True,
+) -> dict[str, Any]:
+    """Write Merkle slate commitment and mirror to GCS/R2 cloud artifact bus."""
+    from scripts.ops.gse_cloud_artifact_bus import publish_artifact_to_cloud
+
+    bundle = write_commitment_bundle(sniper_plays, frozen_at_utc, out_path, slate_key=slate_key)
+    if upload_cloud:
+        bundle["cloud_bus"] = publish_artifact_to_cloud(out_path, out_path.name)
+    return bundle

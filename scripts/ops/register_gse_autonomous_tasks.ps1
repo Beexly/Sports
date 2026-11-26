@@ -1,28 +1,39 @@
 <#
 .SYNOPSIS
-Registers idempotent Windows Scheduled Tasks for the GSE Site-Wide Autonomous
-Workflow Fabric and the disjoint Shard A (sha256[0] in 4..7) extractor worker,
-plus optional GCP Cloud Scheduler Always-Free (<= 3 jobs) configuration.
+Registers idempotent Windows Scheduled Tasks for the GSE Master Connector
+Control Plane, the Site-Wide Autonomous Workflow Fabric, and the disjoint
+Shard A (sha256[0] in 4..7) extractor worker, plus optional GCP Cloud Scheduler.
 
 .PARAMETER ModelLane
 Inference lane: free | deepseek_1017 | gcp_credit | jules | hybrid_auto.
 
+.PARAMETER RepoRoot
+Live checkout root (defaults dynamically to the parent repo/worktree of this script).
+
 .PARAMETER ConfigureGcpScheduler
-When passed, provisions up to 3 Cloud Scheduler Always-Free jobs in project `galaxysportsedge`.
+When passed, provisions Cloud Scheduler jobs in project `galaxysportsedge`.
 #>
 [CmdletBinding()]
 param(
   [ValidateSet("free", "deepseek_1017", "gcp_credit", "jules", "hybrid_auto")]
   [string]$ModelLane = "hybrid_auto",
 
-  [string]$RepoRoot = "C:\Users\Garrett\Sports_prepack_audit_wt",
+  [string]$RepoRoot = "",
 
   [switch]$ConfigureGcpScheduler
 )
 
 $ErrorActionPreference = "Stop"
+if ([string]::IsNullOrWhiteSpace($RepoRoot)) {
+  $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+}
+
+if (-not (Test-Path $RepoRoot)) {
+  throw "RepoRoot path does not exist: $RepoRoot"
+}
 
 $PythonExe = if (Get-Command python -ErrorAction SilentlyContinue) { (Get-Command python).Source } else { "python" }
+$ControlPlaneScript = Join-Path $RepoRoot "scripts\ops\gse_master_connector_orchestrator.py"
 $FabricScript = Join-Path $RepoRoot "intelligence\ops\gse_autonomous_platform_fabric.py"
 $ExtractorScript = Join-Path $RepoRoot "intelligence\foundry_bridge\multi_lane_sovereign_extractor.py"
 $LogDir = Join-Path $RepoRoot "reports\autonomous-logs"
@@ -41,8 +52,14 @@ function Register-GseTask {
   $Trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(2) -RepetitionInterval $RepeatInterval -RepetitionDuration ([TimeSpan]::FromDays(3650))
   $Settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -MultipleInstances IgnoreNew
   Register-ScheduledTask -TaskName $TaskName -Action $Action -Trigger $Trigger -Settings $Settings -Description $Description -Force | Out-Null
-  Write-Host "[GSE-Scheduler] Registered Windows Scheduled Task: $TaskName (every $($RepeatInterval.TotalMinutes)m)"
+  Write-Host "[GSE-Scheduler] Registered Windows Scheduled Task: $TaskName (every $($RepeatInterval.TotalMinutes)m) -> $RepoRoot"
 }
+
+Register-GseTask `
+  -TaskName "GSE-Master-Connector-Control-Plane" `
+  -Arguments "`"$ControlPlaneScript`" --mode connect --week auto" `
+  -RepeatInterval ([TimeSpan]::FromMinutes(60)) `
+  -Description "Syncs Whop catalog, compiles week-agnostic Sovereign slate, refreshes live feeds + EV scanner, and pushes artifacts to GCS."
 
 Register-GseTask `
   -TaskName "GSE-SiteWide-Autonomous-Fabric" `

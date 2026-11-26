@@ -176,7 +176,10 @@
     "turbo:affected:build": "turbo build --filter=...[origin/main]",
     "mobile:start": "npm --prefix apps/mobile run start",
     "mobile:verify": "sh apps/mobile/scripts/verify.sh",
-    "mobile:test": "npm --prefix apps/mobile run test"
+    "mobile:test": "npm --prefix apps/mobile run test",
+    "gse:doctor": "python scripts/ops/gse_master_connector_orchestrator.py --mode doctor",
+    "gse:connect": "python scripts/ops/gse_master_connector_orchestrator.py --mode connect",
+    "gse:slate:compile": "python scripts/ops/compile_sovereign_sealed_slate.py --week auto"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

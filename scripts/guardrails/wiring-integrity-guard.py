@@ -90,6 +90,27 @@ def _check_web_whop_and_stage5_wiring(errors: list[str]) -> None:
     if "isValidExecutionReceipt" not in s5_src:
         errors.append("stage5-gate.ts missing fail-closed isValidExecutionReceipt")
 
+    reconcile_route_src = (
+        REPO_ROOT / "apps" / "web" / "app" / "api" / "cron" / "reconcile-entitlements" / "route.ts"
+    ).read_text(encoding="utf-8")
+    if "reconcileWhopEntitlements" not in reconcile_route_src:
+        errors.append("reconcile-entitlements/route.ts must wire reconcileWhopEntitlements")
+
+    master_orch_src = (REPO_ROOT / "scripts" / "ops" / "gse_master_connector_orchestrator.py").read_text(
+        encoding="utf-8"
+    )
+    if "load_gse_env" not in master_orch_src:
+        errors.append("gse_master_connector_orchestrator.py must wire gse_env_loader.load_gse_env")
+
+    doctor_src = (REPO_ROOT / "scripts" / "ops" / "platform_health_and_hook_doctor.py").read_text(encoding="utf-8")
+    if "load_gse_env" not in doctor_src:
+        errors.append("platform_health_and_hook_doctor.py must wire gse_env_loader.load_gse_env")
+
+    for bus_consumer in ("gse_ev_pickem_scanner.py", "gse_live_context_autosync.py"):
+        src_txt = (REPO_ROOT / "scripts" / "ops" / bus_consumer).read_text(encoding="utf-8")
+        if "publish_artifact_to_cloud" not in src_txt:
+            errors.append(f"{bus_consumer} must wire gse_cloud_artifact_bus.publish_artifact_to_cloud")
+
 
 def verify_repo_wiring_integrity() -> None:
     errors: list[str] = []

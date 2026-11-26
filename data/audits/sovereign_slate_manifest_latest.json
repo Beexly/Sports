@@ -1,0 +1,66 @@
+{
+  "schema": "gse.sovereign_slate_manifest.v1",
+  "generated_at_utc": "2026-11-26T01:02:13Z",
+  "active_week": 12,
+  "games_discovered": 5,
+  "all_gates_1_to_5_pass": true,
+  "multi_game_slate_index": [
+    {
+      "file": "connected_workflow_dossier_chi_det_week12.json",
+      "matchup": "CHI @ DET",
+      "week": 12,
+      "master_bundle_sha256": "e762e396f0962aa858b843cb1c3158843c160eddf94cb3b468c09fe55814e044",
+      "execution_receipt_sha256": "a7ca3b1f3d0736dce05dea0c7af08d120ab8351b98285cda689619277cb8903e",
+      "gates_1_to_5_pass": true,
+      "kernels_invoked_count": 556,
+      "trap_firewall_active": false,
+      "stage5_published_count": 0
+    },
+    {
+      "file": "connected_workflow_dossier_den_pit_week12.json",
+      "matchup": "DEN @ PIT",
+      "week": 12,
+      "master_bundle_sha256": "deadbf7ec41120b1b2a07f528cbe4e314b5a51f13f50a0426a5d922f303082fe",
+      "execution_receipt_sha256": "c110e76a4b5303a2ebf064f1037ac45d2ca12f248cc853147d0506b377cbcf34",
+      "gates_1_to_5_pass": true,
+      "kernels_invoked_count": 556,
+      "trap_firewall_active": false,
+      "stage5_published_count": 0
+    },
+    {
+      "file": "connected_workflow_dossier_gb_lar_week12.json",
+      "matchup": "GB @ LAR",
+      "week": 12,
+      "master_bundle_sha256": "97c944b07ac3e5e219761230a95c4e83ed44990527f0883cbf39ecd13ba19683",
+      "execution_receipt_sha256": "10d95ad9ed988454f62294b71def3564ba29a3acc065bc9ef77e2326efa6b9c9",
+      "gates_1_to_5_pass": true,
+      "kernels_invoked_count": 556,
+      "trap_firewall_active": true,
+      "stage5_published_count": 0
+    },
+    {
+      "file": "connected_workflow_dossier_kc_buf_week12.json",
+      "matchup": "KC @ BUF",
+      "week": 12,
+      "master_bundle_sha256": "ff4fa0adecf67afecddba2c3104f3005feb8e59ca268a168c46ae58fc72b002d",
+      "execution_receipt_sha256": "e9f16c4cb6b1e32268b11a3c7adaaf0c584a08e582ae92a132a0f41d5c954a60",
+      "gates_1_to_5_pass": true,
+      "kernels_invoked_count": 556,
+      "trap_firewall_active": false,
+      "stage5_published_count": 0
+    },
+    {
+      "file": "connected_workflow_dossier_phi_dal_week12.json",
+      "matchup": "PHI @ DAL",
+      "week": 12,
+      "master_bundle_sha256": "c658576e0ef6f5f48f8524e072d2362239e143353b220bca27ed1bbfce51cf79",
+      "execution_receipt_sha256": "33c71400a578202e5f72fbcff643701e8888d0465ab741574f6fc2d712686f8d",
+      "gates_1_to_5_pass": true,
+      "kernels_invoked_count": 556,
+      "trap_firewall_active": false,
+      "stage5_published_count": 0
+    }
+  ],
+  "primary_receipt_sha256": "635fa803e7c877d44450028fdaf50083d3e214cb59e37d64e38652fcd9aed2e9",
+  "manifest_sha256": "7344b05ab3516309de9e0ee99d25f23f7a5265d4e494829f458d7dee7502785c"
+}

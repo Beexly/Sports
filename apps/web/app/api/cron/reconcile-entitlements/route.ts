@@ -28,6 +28,7 @@ import { NextResponse } from "next/server";
 import { DurableWriteStoreUnavailableError } from "@sports/db";
 import { cronAuthError } from "@/lib/cron/authorize";
 import { reconcileEntitlements } from "@/lib/billing/reconcile-entitlements";
+import { reconcileWhopEntitlements } from "@/lib/billing/reconcile-whop-entitlements";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -40,6 +41,21 @@ export async function GET(request: Request): Promise<NextResponse> {
 
   try {
     const summary = await reconcileEntitlements();
+    let whopSummary: Awaited<ReturnType<typeof reconcileWhopEntitlements>> | null = null;
+    try {
+      whopSummary = await reconcileWhopEntitlements();
+    } catch (whopErr) {
+      whopSummary = {
+        skipped: false,
+        reason: whopErr instanceof Error ? whopErr.message : "WHOP_RECONCILE_ERROR",
+        checked: 0,
+        granted: 0,
+        revoked: 0,
+        ignoredFree: 0,
+        errors: 1,
+        listReliable: false,
+      };
+    }
 
     return NextResponse.json({
       // `ok` reflects a clean pass: any Stripe/DB error means some checks were
@@ -58,6 +74,7 @@ export async function GET(request: Request): Promise<NextResponse> {
       repairNeedsOperator: summary.repairNeedsOperator,
       errors: summary.errors,
       listReliable: summary.listReliable,
+      whop: whopSummary,
     });
   } catch (err) {
     if (err instanceof DurableWriteStoreUnavailableError) {
