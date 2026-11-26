@@ -1,0 +1,1947 @@
+{
+  "schema_version": "2026-11-25.week12_wed_settlement_autopsy.v1",
+  "settled_at_utc": "2026-11-26T05:28:12.897913+00:00",
+  "scope": {
+    "date": "2026-11-25",
+    "nfl_official_cards": 1,
+    "nba_official_picks_emitted": 0,
+    "nhl_official_picks_emitted": 0,
+    "ncaab_official_picks_emitted": 0,
+    "ev_board_edges_at_1930_ct": 0
+  },
+  "espn_live_check": {
+    "checked": true,
+    "scores": {
+      "LAR": 26,
+      "GB": 13
+    },
+    "matches_verified_snapshot": true
+  },
+  "game_meta": {
+    "event_id": "401873079",
+    "matchup": "GB @ LAR",
+    "kickoff_utc": "2026-11-26T01:00Z",
+    "status": "Final",
+    "away_team": "GB",
+    "home_team": "LAR",
+    "away_score": 13,
+    "home_score": 26,
+    "quarters": {
+      "GB": [
+        3,
+        10,
+        0,
+        0
+      ],
+      "LAR": [
+        6,
+        7,
+        7,
+        6
+      ]
+    },
+    "halftime_score": {
+      "GB": 13,
+      "LAR": 13
+    },
+    "second_half_score": {
+      "GB": 0,
+      "LAR": 13
+    },
+    "total_points": 39,
+    "home_margin": 13,
+    "team_stats": {
+      "GB": {
+        "plays": 44,
+        "total_yards": 244,
+        "ypp": 5.5,
+        "pass_comp": 17,
+        "pass_att": 29,
+        "net_pass_yds": 189,
+        "gross_pass_yds": 198,
+        "sacks_taken": 1,
+        "sack_yds": 9,
+        "interceptions_thrown": 2,
+        "fumbles_lost": 1,
+        "turnovers": 3,
+        "rush_att": 14,
+        "rush_yds": 55,
+        "ypc": 3.9,
+        "first_downs": 11,
+        "third_down": "2-8",
+        "fourth_down": "1-1",
+        "red_zone": "1-1",
+        "penalties": "8-78",
+        "top": "19:20",
+        "pbp_half_splits": {
+          "1H_plays_raw": 33,
+          "2H_plays_raw": 18,
+          "1H_rush": 10,
+          "2H_rush": 4,
+          "1H_pass": 18,
+          "2H_pass": 12
+        }
+      },
+      "LAR": {
+        "plays": 71,
+        "total_yards": 373,
+        "ypp": 5.3,
+        "pass_comp": 16,
+        "pass_att": 23,
+        "net_pass_yds": 132,
+        "gross_pass_yds": 140,
+        "sacks_taken": 1,
+        "sack_yds": 8,
+        "interceptions_thrown": 1,
+        "fumbles_lost": 0,
+        "turnovers": 1,
+        "rush_att": 47,
+        "rush_yds": 241,
+        "ypc": 5.1,
+        "first_downs": 23,
+        "third_down": "8-15",
+        "fourth_down": "0-0",
+        "red_zone": "2-3",
+        "penalties": "5-35",
+        "top": "40:40",
+        "pbp_half_splits": {
+          "1H_plays_raw": 31,
+          "2H_plays_raw": 47,
+          "1H_rush": 11,
+          "2H_rush": 35,
+          "1H_pass": 16,
+          "2H_pass": 8
+        }
+      }
+    }
+  },
+  "official_scorecard": {
+    "singles": {
+      "wins": 3,
+      "losses": 7,
+      "pushes": 0,
+      "record": "3-7",
+      "win_pct": 30.0,
+      "units_risked": 8.0,
+      "net_units": -2.9339,
+      "roi_pct": -36.67
+    },
+    "parlays": {
+      "wins": 2,
+      "losses": 2,
+      "pushes": 0,
+      "record": "2-2",
+      "win_pct": 50.0,
+      "units_risked": 3.25,
+      "net_units": 0.5,
+      "roi_pct": 15.38
+    },
+    "combined": {
+      "wins": 5,
+      "losses": 9,
+      "pushes": 0,
+      "record": "5-9",
+      "win_pct": 35.71,
+      "units_risked": 11.25,
+      "net_units": -2.4339,
+      "roi_pct": -21.63
+    },
+    "parlays_by_anchor_type": {
+      "game_env_total_under": {
+        "wins": 2,
+        "losses": 0,
+        "pushes": 0,
+        "record": "2-0",
+        "win_pct": 100.0,
+        "units_risked": 1.5,
+        "net_units": 2.25,
+        "roi_pct": 150.0
+      },
+      "player_volume_over": {
+        "wins": 0,
+        "losses": 2,
+        "pushes": 0,
+        "record": "0-2",
+        "win_pct": 0.0,
+        "units_risked": 1.75,
+        "net_units": -1.75,
+        "roi_pct": -100.0
+      }
+    },
+    "parlay_revision_counterfactual": {
+      "d9ea7b82d_golden4_only_anchor": {
+        "record": "0-6",
+        "net_units": -5.25,
+        "note": "Single anchor Golden 4+ Rec went 1/5."
+      },
+      "70d42844e_pre_inactives_rotated_anchors": {
+        "record": "1-5",
+        "net_units": -3.125,
+        "note": "Stafford 175+ (140) lost; only Alt U52.5 x Kraft cashed."
+      },
+      "e8817f888_locked_final_card": {
+        "record": "2-2",
+        "net_units": 0.5,
+        "note": "Pulling Stafford 175+ saved +3.625u to +5.75u on parlays."
+      }
+    }
+  },
+  "graded_singles": [
+    {
+      "pick_id": "GB_LAR_W12_S1",
+      "rank": 1,
+      "athlete": "Kaleb Johnson",
+      "stat_key": "rush_yds",
+      "selection": "Kaleb Johnson OVER 31.5 Rush Yds (playable up to 41.5)",
+      "line": 31.5,
+      "direction": "OVER",
+      "odds": -115,
+      "units": 1.0,
+      "confidence": "70/100",
+      "coach_mean": 52.89,
+      "actual": 13.0,
+      "error_actual_minus_mean": -39.89,
+      "outcome": "LOSS",
+      "net_units": -1.0,
+      "cal_brier": 0.4894,
+      "sim_brier": 0.7811,
+      "root_cause": "BYPASSED_ANTI_GRIFT_GATE + RB1_VACANCY_OVERALLOCATION + CORRELATED_GB_RUSH_VS_ELITE_DL",
+      "micro_trace": "First 3 carries went -2 (B.Young), -4 (M.Garrett), -2 (A.Donald/K.Turner); finished 8 car / 13 yds (1.6 YPC) as GB had only 44 total plays (19:20 TOP)."
+    },
+    {
+      "pick_id": "GB_LAR_W12_S2",
+      "rank": 2,
+      "athlete": "Tyler Higbee",
+      "stat_key": "rec_yds",
+      "selection": "Tyler Higbee UNDER 29.5 Rec Yds (alt: U3.5 Receptions -135, 69/100)",
+      "line": 29.5,
+      "direction": "UNDER",
+      "odds": -115,
+      "units": 1.25,
+      "confidence": "68/100",
+      "coach_mean": 18.96,
+      "actual": 14.0,
+      "error_actual_minus_mean": -4.96,
+      "outcome": "WIN",
+      "net_units": 1.087,
+      "cal_brier": 0.1041,
+      "sim_brier": 0.0253,
+      "root_cause": "THESIS_CONFIRMED_INLINE_CHIP_TAX",
+      "micro_trace": "With Avila+Shelton Out vs Micah Parsons, Higbee caught 1/3 for 14 yds (only 1H 14y catch; 2H targets fell incomplete/INT). Alt U3.5 Rec (-135) also cashed cleanly (1 vs 3.5).",
+      "alt_recommendation": {
+        "stat_key": "receptions",
+        "line": 3.5,
+        "direction": "UNDER",
+        "actual": 1.0,
+        "outcome": "WIN"
+      }
+    },
+    {
+      "pick_id": "GB_LAR_W12_S3",
+      "rank": 3,
+      "athlete": "Blake Corum",
+      "stat_key": "rec_yds",
+      "selection": "Blake Corum UNDER 13.5 Rec Yds",
+      "line": 13.5,
+      "direction": "UNDER",
+      "odds": -115,
+      "units": 1.0,
+      "confidence": "68/100",
+      "coach_mean": 6.48,
+      "actual": 21.0,
+      "error_actual_minus_mean": 14.52,
+      "outcome": "LOSS",
+      "net_units": -1.0,
+      "cal_brier": 0.4609,
+      "sim_brier": 0.7548,
+      "root_cause": "BYPASSED_ANTI_GRIFT_GATE + MISSED_W7_W10_CORUM_BELLCOW_SHIFT",
+      "micro_trace": "Corum logged 3 targets / 2 catches / 21 yds (7y Q2 + 14y Q4) while playing 71% rush-bellcow role (32 car, 184 rush yds). Open line was 11.5 -> steamed to 13.5."
+    },
+    {
+      "pick_id": "GB_LAR_W12_S4",
+      "rank": 4,
+      "athlete": "Kaleb Johnson",
+      "stat_key": "carries",
+      "selection": "Kaleb Johnson OVER 9.5 Carries (playable up to 10.5)",
+      "line": 9.5,
+      "direction": "OVER",
+      "odds": -115,
+      "units": 0.75,
+      "confidence": "64/100",
+      "coach_mean": 12.77,
+      "actual": 8.0,
+      "error_actual_minus_mean": -4.77,
+      "outcome": "LOSS",
+      "net_units": -0.75,
+      "cal_brier": 0.4159,
+      "sim_brier": 0.6062,
+      "root_cause": "BYPASSED_ANTI_GRIFT_GATE + CORRELATED_EXPOSURE_TO_S1 + 44_PLAY_TOP_STARVATION",
+      "micro_trace": "Double-exposed to S1 on GB rush volume. GB ran 14 team rushes total in 44 plays (only 4 rushes in 2H); Johnson took 8 carries (57% share, hit target share, missed volume)."
+    },
+    {
+      "pick_id": "GB_LAR_W12_S5",
+      "rank": 5,
+      "athlete": "Tucker Kraft",
+      "stat_key": "rec_yds",
+      "selection": "Tucker Kraft UNDER 38.5 Rec Yds (alt: U4.5 Receptions -160, 65/100)",
+      "line": 38.5,
+      "direction": "UNDER",
+      "odds": -115,
+      "units": 0.75,
+      "confidence": "60/100",
+      "coach_mean": 33.85,
+      "actual": 24.0,
+      "error_actual_minus_mean": -9.85,
+      "outcome": "WIN",
+      "net_units": 0.6522,
+      "cal_brier": 0.1593,
+      "sim_brier": 0.1061,
+      "root_cause": "THESIS_CONFIRMED_6DB_DIME_UMBRELLA_AND_TURNOVER_DRAG",
+      "micro_trace": "3/5 for 24 yds plus a Q1 lost fumble. Rams 43.5% 6-DB dime capped explosive TE gains (long 10). Alt U4.5 Rec (-160) also cashed (3 vs 4.5).",
+      "alt_recommendation": {
+        "stat_key": "receptions",
+        "line": 4.5,
+        "direction": "UNDER",
+        "actual": 3.0,
+        "outcome": "WIN"
+      }
+    },
+    {
+      "pick_id": "GB_LAR_W12_S6",
+      "rank": 6,
+      "athlete": "MarShawn Lloyd",
+      "stat_key": "rush_rec_yds",
+      "selection": "MarShawn Lloyd OVER 21.5 Rush+Rec Yds (playable up to 24.5)",
+      "line": 21.5,
+      "direction": "OVER",
+      "odds": -115,
+      "units": 0.75,
+      "confidence": "60/100",
+      "coach_mean": 28.85,
+      "actual": 16.0,
+      "error_actual_minus_mean": -12.85,
+      "outcome": "LOSS",
+      "net_units": -0.75,
+      "cal_brier": 0.3647,
+      "sim_brier": 0.4897,
+      "root_cause": "BYPASSED_ANTI_GRIFT_GATE + PASSED_OUT_BY_CHRIS_BROOKS_3RD_DOWN_ROLE + 44_PLAYS",
+      "micro_trace": "Had only 2 touches all night (1 car 10y + 1 rec 6y = 16y, both in Q2 D09) while Chris Brooks monopolized passing-down RB snaps (4 rec / 22 yds on 5 tgts)."
+    },
+    {
+      "pick_id": "GB_LAR_W12_S7",
+      "rank": 7,
+      "athlete": "Matthew Golden",
+      "stat_key": "receptions",
+      "selection": "Matthew Golden OVER 5.5 Receptions",
+      "line": 5.5,
+      "direction": "OVER",
+      "odds": -125,
+      "units": 0.75,
+      "confidence": "59/100",
+      "coach_mean": 6.67,
+      "actual": 1.0,
+      "error_actual_minus_mean": -5.67,
+      "outcome": "LOSS",
+      "net_units": -0.75,
+      "cal_brier": 0.3531,
+      "sim_brier": 0.464,
+      "root_cause": "BYPASSED_ANTI_GRIFT_GATE + SHADOW_COVERAGE_MC_DUFFIE_DIME + 44_PLAY_COLLAPSE",
+      "micro_trace": "5 targets produced just 1 catch (39 yds D07): PD by T.McDuffie Q2, PD by Q.Lake Q2, OPI Q2, INT by J.McCollough Q3, reversed INT by McDuffie Q4. Target rate held; catch % collapsed."
+    },
+    {
+      "pick_id": "GB_LAR_W12_S8",
+      "rank": 8,
+      "athlete": "Matthew Stafford",
+      "stat_key": "pass_td",
+      "selection": "Matthew Stafford UNDER 1.5 Pass TDs",
+      "line": 1.5,
+      "direction": "UNDER",
+      "odds": -130,
+      "units": 0.75,
+      "confidence": "58/100",
+      "coach_mean": 1.22,
+      "actual": 0.0,
+      "error_actual_minus_mean": -1.22,
+      "outcome": "WIN",
+      "net_units": 0.5769,
+      "cal_brier": 0.1776,
+      "sim_brier": 0.1217,
+      "root_cause": "THESIS_CONFIRMED_MISSING_NACUA_ADAMS_FERGUSON + LAR_47_RUSH_BALL_CONTROL",
+      "micro_trace": "Finished 0 Pass TDs (140 yds, 16/23, 1 INT; lone D11 2y TD pass to Mumpfield was erased/offset on defensive holding then Corum scored 1y rush TD)."
+    },
+    {
+      "pick_id": "GB_LAR_W12_S9",
+      "rank": 9,
+      "athlete": "Jordan Love",
+      "stat_key": "rush_yds",
+      "selection": "Jordan Love UNDER 3.5 Rush Yds",
+      "line": 3.5,
+      "direction": "UNDER",
+      "odds": -115,
+      "units": 0.5,
+      "confidence": "57/100",
+      "coach_mean": 3.09,
+      "actual": 7.0,
+      "error_actual_minus_mean": 3.91,
+      "outcome": "LOSS",
+      "net_units": -0.5,
+      "cal_brier": 0.3297,
+      "sim_brier": 0.4131,
+      "root_cause": "MICRO_LINE_QB_RUSH_VARIANCE_TRAP",
+      "micro_trace": "One 7-yard Q2 9:39 scramble cleared 3.5 in a single snap; kneels/zero scrambles did not materialize before trailing 2H."
+    },
+    {
+      "pick_id": "GB_LAR_W12_S10",
+      "rank": 10,
+      "athlete": "Christian Watson",
+      "stat_key": "receptions",
+      "selection": "Christian Watson OVER 4.5 Receptions (prefer over steamed 73.5 Rec Yds)",
+      "line": 4.5,
+      "direction": "OVER",
+      "odds": -130,
+      "units": 0.5,
+      "confidence": "57/100",
+      "coach_mean": 5.3,
+      "actual": 4.0,
+      "error_actual_minus_mean": -1.3,
+      "outcome": "LOSS",
+      "net_units": -0.5,
+      "cal_brier": 0.3226,
+      "sim_brier": 0.3979,
+      "root_cause": "INJURY_DECOY_FLAG_BROKEN + Q2_2MIN_KNOCKOUT_BY_KINCHENS_DQ",
+      "micro_trace": "Started 4/4 for 65 yds + 1 TD in first 28 minutes (projected 8+ catches), left briefly in Q1 then exited permanently at Q2 2:00 on K.Kinchens disqualifying hit."
+    }
+  ],
+  "graded_parlays": [
+    {
+      "pick_id": "GB_LAR_W12_P1",
+      "rank": 1,
+      "anchor_type": "PLAYER_VOLUME_OVER",
+      "anchor_leg": "Matthew Golden 4+ Receptions (-320)",
+      "edge_leg": "Blake Corum UNDER 13.5 Rec Yds (-115)",
+      "combined_american_odds": 145,
+      "units": 1.0,
+      "outcome": "LOSS",
+      "net_units": -1.0,
+      "legs": [
+        {
+          "label": "Matthew Golden 4+ Receptions (-320)",
+          "athlete": "Matthew Golden",
+          "stat_key": "receptions",
+          "line": 3.5,
+          "direction": "OVER",
+          "actual": 1.0,
+          "outcome": "LOSS"
+        },
+        {
+          "label": "Blake Corum UNDER 13.5 Rec Yds (-115)",
+          "athlete": "Blake Corum",
+          "stat_key": "rec_yds",
+          "line": 13.5,
+          "direction": "UNDER",
+          "actual": 21.0,
+          "outcome": "LOSS"
+        }
+      ]
+    },
+    {
+      "pick_id": "GB_LAR_W12_P2",
+      "rank": 2,
+      "anchor_type": "GAME_ENV_TOTAL_UNDER",
+      "anchor_leg": "Alt Total Under 52.5 (-295)",
+      "edge_leg": "Tyler Higbee UNDER 29.5 Rec Yds (-115)",
+      "combined_american_odds": 150,
+      "units": 1.0,
+      "outcome": "WIN",
+      "net_units": 1.5,
+      "legs": [
+        {
+          "label": "Alt Total Under 52.5 (-295)",
+          "athlete": "__GAME__",
+          "stat_key": "total_points",
+          "line": 52.5,
+          "direction": "UNDER",
+          "actual": 39.0,
+          "outcome": "WIN"
+        },
+        {
+          "label": "Tyler Higbee UNDER 29.5 Rec Yds (-115)",
+          "athlete": "Tyler Higbee",
+          "stat_key": "rec_yds",
+          "line": 29.5,
+          "direction": "UNDER",
+          "actual": 14.0,
+          "outcome": "WIN"
+        }
+      ]
+    },
+    {
+      "pick_id": "GB_LAR_W12_P3",
+      "rank": 3,
+      "anchor_type": "PLAYER_VOLUME_OVER",
+      "anchor_leg": "Jordan Love 215+ Pass Yds (-305)",
+      "edge_leg": "Kaleb Johnson OVER 31.5 Rush Yds (-115)",
+      "combined_american_odds": 148,
+      "units": 0.75,
+      "outcome": "LOSS",
+      "net_units": -0.75,
+      "legs": [
+        {
+          "label": "Jordan Love 215+ Pass Yds (-305)",
+          "athlete": "Jordan Love",
+          "stat_key": "pass_yds",
+          "line": 214.5,
+          "direction": "OVER",
+          "actual": 198.0,
+          "outcome": "LOSS"
+        },
+        {
+          "label": "Kaleb Johnson OVER 31.5 Rush Yds (-115)",
+          "athlete": "Kaleb Johnson",
+          "stat_key": "rush_yds",
+          "line": 31.5,
+          "direction": "OVER",
+          "actual": 13.0,
+          "outcome": "LOSS"
+        }
+      ]
+    },
+    {
+      "pick_id": "GB_LAR_W12_P4",
+      "rank": 4,
+      "anchor_type": "GAME_ENV_TOTAL_UNDER",
+      "anchor_leg": "Alt Total Under 52.5 (-295)",
+      "edge_leg": "Tucker Kraft UNDER 38.5 Rec Yds (-115)",
+      "combined_american_odds": 150,
+      "units": 0.5,
+      "outcome": "WIN",
+      "net_units": 0.75,
+      "legs": [
+        {
+          "label": "Alt Total Under 52.5 (-295)",
+          "athlete": "__GAME__",
+          "stat_key": "total_points",
+          "line": 52.5,
+          "direction": "UNDER",
+          "actual": 39.0,
+          "outcome": "WIN"
+        },
+        {
+          "label": "Tucker Kraft UNDER 38.5 Rec Yds (-115)",
+          "athlete": "Tucker Kraft",
+          "stat_key": "rec_yds",
+          "line": 38.5,
+          "direction": "UNDER",
+          "actual": 24.0,
+          "outcome": "WIN"
+        }
+      ]
+    }
+  ],
+  "main_line_grades": [
+    {
+      "market": "Spread",
+      "selection": "GB +2.5",
+      "decision": "PASS",
+      "actual": "GB -13 (13-26)",
+      "hypothetical_outcome": "LOSS",
+      "note": "Stage-5 PASS disciplined/saved 1u."
+    },
+    {
+      "market": "Moneyline",
+      "selection": "GB ML (+116)",
+      "decision": "PASS",
+      "actual": "GB lost 13-26",
+      "hypothetical_outcome": "LOSS",
+      "note": "Stage-5 PASS saved 1u."
+    },
+    {
+      "market": "Total",
+      "selection": "Under 44.5 / 43.5 (-114)",
+      "decision": "PASS",
+      "actual": "39 points",
+      "hypothetical_outcome": "WIN",
+      "note": "Right direction (LAR 26+GB 13=39), correctly monetized via Alt U52.5 parlays."
+    }
+  ],
+  "killed_traps_graded": [
+    {
+      "trap": "Blake Corum Rush Yds (56.5)",
+      "dossier_lean": "UNDER (56.78)",
+      "actual": 184.0,
+      "verdict": "KILL_SAVED_MAJOR_LOSS_OVER_WOULD_WIN"
+    },
+    {
+      "trap": "Colby Parkinson Rec Yds (17.5)",
+      "dossier_lean": "OVER (30.37)",
+      "actual": -1.0,
+      "verdict": "KILL_SAVED_LOSS_UNDER_CASHED"
+    },
+    {
+      "trap": "Tutu Atwell Rec Yds (24.5)",
+      "dossier_lean": "OVER (33.74)",
+      "actual": 0.0,
+      "verdict": "KILL_SAVED_LOSS_UNDER_CASHED"
+    },
+    {
+      "trap": "Matthew Stafford 175+ Pass Yds (-305)",
+      "dossier_lean": "OVER (232.73)",
+      "actual": 140.0,
+      "verdict": "PULL_SAVED_ANCHOR_WIPEOUT"
+    },
+    {
+      "trap": "Josh Jacobs All Props",
+      "dossier_lean": "EXCLUDED_STAGE0",
+      "actual": 0.0,
+      "verdict": "STAGE0_EXCLUSION_CLEAN_SAVE"
+    }
+  ],
+  "dk_72_prop_board_audit": {
+    "total_board_props": 72,
+    "modeled_dossier_props": {
+      "count": 56,
+      "wins": 20,
+      "losses": 36,
+      "win_pct": 35.71
+    },
+    "sniper_stage5_eligible_props": {
+      "count": 6,
+      "wins": 1,
+      "losses": 5,
+      "win_pct": 16.67,
+      "note": "Sole winner among the 6 eligible dossier props was Savion Williams O4.5 Rush Yds (18 yds), which was dropped from the card."
+    },
+    "unmodeled_props": {
+      "count": 16,
+      "kicking_fg_and_pts_overs_hit": 4,
+      "idp_tackle_props_count": 10
+    },
+    "props": [
+      {
+        "athlete": "Brandon Cisse",
+        "team": "GB",
+        "stat_key": "tackles_plus_assists",
+        "line": 3.5,
+        "actual": 2.0,
+        "modeled": false,
+        "actual_side": "UNDER",
+        "priced": false
+      },
+      {
+        "athlete": "Chris Brooks",
+        "team": "GB",
+        "stat_key": "rec_yds",
+        "line": 6.5,
+        "actual": 22.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 3.15,
+        "win_prob": 0.8163,
+        "conviction": 88,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Chris Brooks",
+        "team": "GB",
+        "stat_key": "receptions",
+        "line": 1.5,
+        "actual": 4.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 0.6,
+        "win_prob": 0.9071,
+        "conviction": 88,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Chris Brooks",
+        "team": "GB",
+        "stat_key": "rush_rec_yds",
+        "line": 16.5,
+        "actual": 26.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 7.47,
+        "win_prob": 0.9015,
+        "conviction": 88,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Chris Brooks",
+        "team": "GB",
+        "stat_key": "rush_yds",
+        "line": 6.5,
+        "actual": 4.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 4.32,
+        "win_prob": 0.7396,
+        "conviction": 80,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Christian Watson",
+        "team": "GB",
+        "stat_key": "rec_yds",
+        "line": 71.5,
+        "actual": 65.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 82.33,
+        "win_prob": 0.5854,
+        "conviction": 60,
+        "sniper_stage5_eligible": true,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Christian Watson",
+        "team": "GB",
+        "stat_key": "receptions",
+        "line": 4.5,
+        "actual": 4.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 5.32,
+        "win_prob": 0.6318,
+        "conviction": 62,
+        "sniper_stage5_eligible": true,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Evan Williams",
+        "team": "GB",
+        "stat_key": "tackles_plus_assists",
+        "line": 7.5,
+        "actual": 9.0,
+        "modeled": false,
+        "actual_side": "OVER",
+        "priced": false
+      },
+      {
+        "athlete": "Jordan Love",
+        "team": "GB",
+        "stat_key": "pass_comp",
+        "line": 22.5,
+        "actual": 17.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 22.83,
+        "win_prob": 0.5231,
+        "conviction": 54,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Jordan Love",
+        "team": "GB",
+        "stat_key": "pass_att",
+        "line": 35.5,
+        "actual": 29.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 38.58,
+        "win_prob": 0.6874,
+        "conviction": 69,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Jordan Love",
+        "team": "GB",
+        "stat_key": "pass_int",
+        "line": 0.5,
+        "actual": 2.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 0.82,
+        "win_prob": 0.5514,
+        "conviction": 51,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Jordan Love",
+        "team": "GB",
+        "stat_key": "pass_td",
+        "line": 1.5,
+        "actual": 1.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 1.61,
+        "win_prob": 0.5036,
+        "conviction": 50,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Jordan Love",
+        "team": "GB",
+        "stat_key": "pass_yds",
+        "line": 272.5,
+        "actual": 198.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 271.6,
+        "win_prob": 0.5117,
+        "conviction": 51,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Jordan Love",
+        "team": "GB",
+        "stat_key": "rush_yds",
+        "line": 3.5,
+        "actual": 7.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 3.1,
+        "win_prob": 0.6421,
+        "conviction": 66,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Kaleb Johnson",
+        "team": "GB",
+        "stat_key": "carries",
+        "line": 9.5,
+        "actual": 8.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 12.76,
+        "win_prob": 0.7785,
+        "conviction": 82,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Kaleb Johnson",
+        "team": "GB",
+        "stat_key": "rush_yds",
+        "line": 31.5,
+        "actual": 13.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 52.86,
+        "win_prob": 0.8847,
+        "conviction": 88,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Keisean Nixon",
+        "team": "GB",
+        "stat_key": "tackles_plus_assists",
+        "line": 4.5,
+        "actual": 9.0,
+        "modeled": false,
+        "actual_side": "OVER",
+        "priced": false
+      },
+      {
+        "athlete": "MarShawn Lloyd",
+        "team": "GB",
+        "stat_key": "rec_yds",
+        "line": 7.5,
+        "actual": 6.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 5.72,
+        "win_prob": 0.6827,
+        "conviction": 70,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "MarShawn Lloyd",
+        "team": "GB",
+        "stat_key": "receptions",
+        "line": 1.5,
+        "actual": 1.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 0.9,
+        "win_prob": 0.8173,
+        "conviction": 86,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "MarShawn Lloyd",
+        "team": "GB",
+        "stat_key": "rush_rec_yds",
+        "line": 21.5,
+        "actual": 16.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 28.89,
+        "win_prob": 0.7021,
+        "conviction": 73,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "MarShawn Lloyd",
+        "team": "GB",
+        "stat_key": "rush_yds",
+        "line": 11.5,
+        "actual": 10.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 23.17,
+        "win_prob": 0.8943,
+        "conviction": 88,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Matthew Golden",
+        "team": "GB",
+        "stat_key": "rec_yds",
+        "line": 73.5,
+        "actual": 39.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 88.01,
+        "win_prob": 0.6395,
+        "conviction": 66,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Matthew Golden",
+        "team": "GB",
+        "stat_key": "receptions",
+        "line": 5.5,
+        "actual": 1.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 6.66,
+        "win_prob": 0.6807,
+        "conviction": 68,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Savion Williams",
+        "team": "GB",
+        "stat_key": "rec_yds",
+        "line": 16.5,
+        "actual": 3.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 18.65,
+        "win_prob": 0.502,
+        "conviction": 50,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Savion Williams",
+        "team": "GB",
+        "stat_key": "receptions",
+        "line": 1.5,
+        "actual": 1.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 1.69,
+        "win_prob": 0.5035,
+        "conviction": 62,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Savion Williams",
+        "team": "GB",
+        "stat_key": "rush_rec_yds",
+        "line": 23.5,
+        "actual": 21.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 25.33,
+        "win_prob": 0.5023,
+        "conviction": 50,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Savion Williams",
+        "team": "GB",
+        "stat_key": "rush_yds",
+        "line": 4.5,
+        "actual": 18.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 6.68,
+        "win_prob": 0.6059,
+        "conviction": 62,
+        "sniper_stage5_eligible": true,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Trey Smack",
+        "team": "GB",
+        "stat_key": "xp_made",
+        "line": 1.5,
+        "actual": 1.0,
+        "modeled": false,
+        "actual_side": "UNDER",
+        "priced": false
+      },
+      {
+        "athlete": "Trey Smack",
+        "team": "GB",
+        "stat_key": "fg_made",
+        "line": 1.5,
+        "actual": 2.0,
+        "modeled": false,
+        "actual_side": "OVER",
+        "priced": false
+      },
+      {
+        "athlete": "Trey Smack",
+        "team": "GB",
+        "stat_key": "kicking_pts",
+        "line": 6.5,
+        "actual": 7.0,
+        "modeled": false,
+        "actual_side": "OVER",
+        "priced": false
+      },
+      {
+        "athlete": "Tucker Kraft",
+        "team": "GB",
+        "stat_key": "rec_yds",
+        "line": 39.5,
+        "actual": 24.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 33.87,
+        "win_prob": 0.6905,
+        "conviction": 73,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Tucker Kraft",
+        "team": "GB",
+        "stat_key": "receptions",
+        "line": 4.5,
+        "actual": 3.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 3.4,
+        "win_prob": 0.7918,
+        "conviction": 75,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Xavier McKinney",
+        "team": "GB",
+        "stat_key": "tackles_plus_assists",
+        "line": 4.5,
+        "actual": 6.0,
+        "modeled": false,
+        "actual_side": "OVER",
+        "priced": false
+      },
+      {
+        "athlete": "Blake Corum",
+        "team": "LAR",
+        "stat_key": "carries",
+        "line": 11.5,
+        "actual": 32.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 10.62,
+        "win_prob": 0.6265,
+        "conviction": 69,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Blake Corum",
+        "team": "LAR",
+        "stat_key": "rec_yds",
+        "line": 13.5,
+        "actual": 21.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 6.48,
+        "win_prob": 0.8688,
+        "conviction": 88,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Blake Corum",
+        "team": "LAR",
+        "stat_key": "receptions",
+        "line": 1.5,
+        "actual": 2.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 1.06,
+        "win_prob": 0.751,
+        "conviction": 88,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Blake Corum",
+        "team": "LAR",
+        "stat_key": "rush_rec_yds",
+        "line": 75.5,
+        "actual": 205.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 63.26,
+        "win_prob": 0.7429,
+        "conviction": 78,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Blake Corum",
+        "team": "LAR",
+        "stat_key": "rush_yds",
+        "line": 56.5,
+        "actual": 184.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 56.78,
+        "win_prob": 0.5395,
+        "conviction": 55,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Brandon McManus",
+        "team": "LAR",
+        "stat_key": "xp_made",
+        "line": 2.5,
+        "actual": 2.0,
+        "modeled": false,
+        "actual_side": "UNDER",
+        "priced": false
+      },
+      {
+        "athlete": "Brandon McManus",
+        "team": "LAR",
+        "stat_key": "fg_made",
+        "line": 1.5,
+        "actual": 4.0,
+        "modeled": false,
+        "actual_side": "OVER",
+        "priced": false
+      },
+      {
+        "athlete": "Brandon McManus",
+        "team": "LAR",
+        "stat_key": "kicking_pts",
+        "line": 7.5,
+        "actual": 14.0,
+        "modeled": false,
+        "actual_side": "OVER",
+        "priced": false
+      },
+      {
+        "athlete": "CJ Daniels",
+        "team": "LAR",
+        "stat_key": "rec_yds",
+        "line": 25.5,
+        "actual": 0.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 28.73,
+        "win_prob": 0.5158,
+        "conviction": 52,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "CJ Daniels",
+        "team": "LAR",
+        "stat_key": "receptions",
+        "line": 2.5,
+        "actual": 0.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 2.26,
+        "win_prob": 0.6388,
+        "conviction": 55,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Colby Parkinson",
+        "team": "LAR",
+        "stat_key": "rec_yds",
+        "line": 17.5,
+        "actual": -1.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 30.37,
+        "win_prob": 0.833,
+        "conviction": 88,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Colby Parkinson",
+        "team": "LAR",
+        "stat_key": "receptions",
+        "line": 2.5,
+        "actual": 2.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 4.26,
+        "win_prob": 0.8502,
+        "conviction": 88,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Davis Allen",
+        "team": "LAR",
+        "stat_key": "rec_yds",
+        "line": 12.5,
+        "actual": 14.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 11.46,
+        "win_prob": 0.6225,
+        "conviction": 63,
+        "sniper_stage5_eligible": true,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Davis Allen",
+        "team": "LAR",
+        "stat_key": "receptions",
+        "line": 1.5,
+        "actual": 2.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 1.49,
+        "win_prob": 0.5842,
+        "conviction": 59,
+        "sniper_stage5_eligible": true,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Josh Wallace",
+        "team": "LAR",
+        "stat_key": "tackles_plus_assists",
+        "line": 4.5,
+        "actual": 2.0,
+        "modeled": false,
+        "actual_side": "UNDER",
+        "priced": false
+      },
+      {
+        "athlete": "Kam Curl",
+        "team": "LAR",
+        "stat_key": "tackles_plus_assists",
+        "line": 4.5,
+        "actual": 2.0,
+        "modeled": false,
+        "actual_side": "UNDER",
+        "priced": false
+      },
+      {
+        "athlete": "Konata Mumpfield",
+        "team": "LAR",
+        "stat_key": "rec_yds",
+        "line": 34.5,
+        "actual": 69.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 44.46,
+        "win_prob": 0.6298,
+        "conviction": 65,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Konata Mumpfield",
+        "team": "LAR",
+        "stat_key": "receptions",
+        "line": 2.5,
+        "actual": 4.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 2.88,
+        "win_prob": 0.4436,
+        "conviction": 51,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Kyren Williams",
+        "team": "LAR",
+        "stat_key": "carries",
+        "line": 12.5,
+        "actual": 12.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 16.04,
+        "win_prob": 0.7656,
+        "conviction": 78,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Kyren Williams",
+        "team": "LAR",
+        "stat_key": "rec_yds",
+        "line": 23.5,
+        "actual": 19.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 21.61,
+        "win_prob": 0.6372,
+        "conviction": 65,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Kyren Williams",
+        "team": "LAR",
+        "stat_key": "receptions",
+        "line": 3.5,
+        "actual": 4.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 3.54,
+        "win_prob": 0.5521,
+        "conviction": 51,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Kyren Williams",
+        "team": "LAR",
+        "stat_key": "rush_rec_yds",
+        "line": 80.5,
+        "actual": 65.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 93.3,
+        "win_prob": 0.664,
+        "conviction": 69,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Kyren Williams",
+        "team": "LAR",
+        "stat_key": "rush_yds",
+        "line": 52.5,
+        "actual": 46.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 71.69,
+        "win_prob": 0.7868,
+        "conviction": 83,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Matthew Stafford",
+        "team": "LAR",
+        "stat_key": "pass_comp",
+        "line": 22.5,
+        "actual": 16.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 23.69,
+        "win_prob": 0.5904,
+        "conviction": 59,
+        "sniper_stage5_eligible": true,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Matthew Stafford",
+        "team": "LAR",
+        "stat_key": "pass_att",
+        "line": 34.5,
+        "actual": 23.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 37.98,
+        "win_prob": 0.7134,
+        "conviction": 73,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Matthew Stafford",
+        "team": "LAR",
+        "stat_key": "pass_int",
+        "line": 0.5,
+        "actual": 1.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 0.86,
+        "win_prob": 0.5715,
+        "conviction": 54,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Matthew Stafford",
+        "team": "LAR",
+        "stat_key": "pass_td",
+        "line": 1.5,
+        "actual": 0.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 1.22,
+        "win_prob": 0.6512,
+        "conviction": 64,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Matthew Stafford",
+        "team": "LAR",
+        "stat_key": "pass_yds",
+        "line": 232.5,
+        "actual": 140.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 232.73,
+        "win_prob": 0.5106,
+        "conviction": 51,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Matthew Stafford",
+        "team": "LAR",
+        "stat_key": "rush_yds",
+        "line": 0.5,
+        "actual": 0.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 3.37,
+        "win_prob": 0.6384,
+        "conviction": 78,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Nate Landman",
+        "team": "LAR",
+        "stat_key": "tackles_plus_assists",
+        "line": 6.5,
+        "actual": 5.0,
+        "modeled": false,
+        "actual_side": "UNDER",
+        "priced": false
+      },
+      {
+        "athlete": "Omar Speights",
+        "team": "LAR",
+        "stat_key": "tackles_plus_assists",
+        "line": 3.5,
+        "actual": 5.0,
+        "modeled": false,
+        "actual_side": "OVER",
+        "priced": false
+      },
+      {
+        "athlete": "Quentin Lake",
+        "team": "LAR",
+        "stat_key": "tackles_plus_assists",
+        "line": 5.5,
+        "actual": 4.0,
+        "modeled": false,
+        "actual_side": "UNDER",
+        "priced": false
+      },
+      {
+        "athlete": "Trent McDuffie",
+        "team": "LAR",
+        "stat_key": "tackles_plus_assists",
+        "line": 3.5,
+        "actual": 2.0,
+        "modeled": false,
+        "actual_side": "UNDER",
+        "priced": false
+      },
+      {
+        "athlete": "Tutu Atwell",
+        "team": "LAR",
+        "stat_key": "rec_yds",
+        "line": 24.5,
+        "actual": 0.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 33.74,
+        "win_prob": 0.6502,
+        "conviction": 66,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Tutu Atwell",
+        "team": "LAR",
+        "stat_key": "receptions",
+        "line": 1.5,
+        "actual": 0.0,
+        "modeled": true,
+        "lean": "OVER",
+        "proj_mean": 2.29,
+        "win_prob": 0.7148,
+        "conviction": 66,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      },
+      {
+        "athlete": "Tyler Higbee",
+        "team": "LAR",
+        "stat_key": "rec_yds",
+        "line": 30.5,
+        "actual": 14.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 18.96,
+        "win_prob": 0.8564,
+        "conviction": 88,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Tyler Higbee",
+        "team": "LAR",
+        "stat_key": "receptions",
+        "line": 3.5,
+        "actual": 1.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 2.12,
+        "win_prob": 0.8738,
+        "conviction": 88,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Xavier Smith",
+        "team": "LAR",
+        "stat_key": "rec_yds",
+        "line": 8.5,
+        "actual": 4.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 4.61,
+        "win_prob": 0.773,
+        "conviction": 81,
+        "sniper_stage5_eligible": false,
+        "outcome": "WIN"
+      },
+      {
+        "athlete": "Xavier Smith",
+        "team": "LAR",
+        "stat_key": "receptions",
+        "line": 0.5,
+        "actual": 1.0,
+        "modeled": true,
+        "lean": "UNDER",
+        "proj_mean": 0.49,
+        "win_prob": 0.5922,
+        "conviction": 73,
+        "sniper_stage5_eligible": false,
+        "outcome": "LOSS"
+      }
+    ]
+  },
+  "model_architecture_head_to_head": {
+    "actual_lar_home_win": 1,
+    "v61_official_card": {
+      "lar_win_prob": 0.4518,
+      "brier": 0.3005,
+      "fair_score": "GB 22.00 - LAR 20.55"
+    },
+    "v61_dossier_sim": {
+      "lar_win_prob": 0.4564,
+      "brier": 0.2955,
+      "fair_score": "GB 22.00 - LAR 20.55"
+    },
+    "v56_board_baseline": {
+      "fair_score": "GB 20.7 - LAR 23.8",
+      "direction": "LAR -3.1 (winner correct)"
+    },
+    "v65_walkforward_oos": {
+      "lar_win_prob": 0.5693,
+      "brier": 0.1855,
+      "brier_improvement_vs_v61_sim": 0.11
+    }
+  },
+  "operational_anomalies": {
+    "ts_overlay_metadata_drift": {
+      "venue": "Stadium",
+      "indoor": false,
+      "gameSlot": "SUN_EARLY",
+      "expected": "SoFi indoor dome Wednesday night primetime"
+    },
+    "sealed_slate_emanuel_wilson_hallucination": "apps/web/lib/slate/current-sovereign-sealed-slate.json PASS rationale names Emanuel Wilson while official card played Kaleb Johnson & MarShawn Lloyd.",
+    "active_sniper_card_contradiction": {
+      "active_sniper_card_games": [
+        "2026_12_CHI_DET",
+        "2026_12_PHI_DAL",
+        "2026_12_GB_LA"
+      ],
+      "sealed_slate_gb_lar_spread_decision": "PASS"
+    }
+  },
+  "eight_forensic_smoking_guns": [
+    {
+      "id": "SG-01",
+      "severity": "CRITICAL",
+      "title": "Bypassed +12% Over-Divergence Firewall & Draft-Card Override",
+      "evidence": "All 9 top singles (S1..S9) carried sniper_stage5_eligible=False inside connected_workflow_dossier_gb_lar_week12.json, yet 9/10 official card picks ignored that rejection; the only card pick with eligible=True (S10 Watson) exited injured in Q2. Meanwhile Savion Williams O4.5 Rush Yds (eligible=True) cashed cleanly at 18 yds and was omitted.",
+      "permanent_fix": "Make sniper_stage5_eligible=True a mandatory CI gate in verify_official_confidence_cards(); forbid manual card construction from unshrunk Stage 3/4 outputs."
+    },
+    {
+      "id": "SG-02",
+      "severity": "CRITICAL",
+      "title": "Zaire Franklin INACTIVE Missed by Stage 0 & Confused in Web/Social Copy",
+      "evidence": "Zaire Franklin was officially Out and logged 0 snaps, yet `Zaire Franklin` does NOT appear in stage0_truth_s2026_w12.json (`in_stage0_excluded=False`), and sales-blitz / sealed-slate copy claimed he was returning. LAR exploited GB's run fit for 47 rushes, 241 yds (5.1 YPC), 40:40 TOP, and 35 2H rushes (81.4% run), starving GB to 44 offensive plays (-22.3 plays vs V61 sim 66.3).",
+      "permanent_fix": "Sync live ESPN game-day inactives directly into Stage 0 within 5m of official 90m inactive drop and trigger automatic 2H TOP/play-volume re-allocation when a starting LB/IDL is Out."
+    },
+    {
+      "id": "SG-03",
+      "severity": "CRITICAL",
+      "title": "Undecayed Full-Season Shares Missed Blake Corum Bellcow Shift, Mumpfield Breakout & Chris Brooks Passing Role",
+      "evidence": "Weeks 7-10 nflverse data already showed Corum (56 car / 324 yds / 5.79 YPC, W10 17/100 + 3 rec) overtaking Kyren (W10 12/23), Mumpfield breaking out (W10 81 yds), and Chris Brooks acting as GB's pass-down RB. Flat season shares priced Brooks U1.5 rec at 90.7% (actual 4 rec / 22 yds -> 0-3 LOSS) and Corum U11.5 car / U13.5 rec yds at 86.9% (actual 32 car / 184 rush / 2 rec / 21 rec yds -> 0-5 LOSS).",
+      "permanent_fix": "Apply exponential EWMA recency decay (lambda=0.65, last 3 games weighted ~70%) to RB/WR snap, carry, and route shares in Stage 3/4."
+    },
+    {
+      "id": "SG-04",
+      "severity": "HIGH",
+      "title": "Unchecked Correlated Exposure (3.25u = 28.9% of Card) on #32 Rush Offense vs Elite DL",
+      "evidence": "Placed S1 (1.00u), S4 (0.75u), S6 (0.75u), and P3 (0.75u) all betting on GB rush/play volume despite GB ranking #32 in rush EPA (-0.206/rush) against Aaron Donald, Myles Garrett, and Byron Young. Kaleb Johnson started -2, -4, -2 (-8 yds on 3 carries).",
+      "permanent_fix": "Enforce hard <= 1.50u (or <= 15% card risk) correlated team-volume cluster cap across singles + parlays combined."
+    },
+    {
+      "id": "SG-05",
+      "severity": "HIGH",
+      "title": "Broken injury_decoy_audit Marked Questionable Christian Watson False",
+      "evidence": "ESPN listed Christian Watson as Questionable pregame, yet dossier `injury_decoy_audit['Christian Watson']` recorded `questionable: false, is_decoy_trap: false`. Watson briefly exited Q1, then suffered a game-ending head/neck hit at Q2 2:00 (4 rec / 65 yds / 1 TD) half a reception short of O4.5.",
+      "permanent_fix": "Join ESPN Questionable/DNP/LP feed before setting `questionable` booleans and raise Q4 exit hazard in Stage 3 Monte Carlo paths."
+    },
+    {
+      "id": "SG-06",
+      "severity": "HIGH",
+      "title": "Fragile -300 Single-Player Volume Anchors vs Game-Environment Anchors (+2.25u vs -1.75u)",
+      "evidence": "Alt Total Under 52.5 (-295) anchor cashed 2-0 (+2.25u, +69.2% ROI) matching the low-scoring missing-WR/OL thesis. Player-volume Overs (Golden 4+ rec 1/5, Love 215+ pass yds 198 on 44 plays) went 0-2 (-1.75u) because one blowout/TOP squeeze + shadow coverage kills a -305 anchor.",
+      "permanent_fix": "Ban -300/+ single-player OVER anchors in parlay builder unless game TOP >= 60 plays AND opponent DB shadow risk is cleared; prefer game-environment Alt Total anchors."
+    },
+    {
+      "id": "SG-07",
+      "severity": "MEDIUM",
+      "title": "V61 vs V65 Model Split, Stale TS Metadata, Storefront Copy Drift & /api/picks 503",
+      "evidence": "V61 favored GB (54.4% win, Brier 0.2955-0.3005), whereas V65 walk-forward OOS model (LAR 56.93%, Brier 0.1855) and V56 (LAR 23.8-20.7) correctly backed LAR with 13/14 causal streams pointing LAR. Meanwhile `GB_LAR_ts_overlay_receipt.json` logged `indoor: false, gameSlot: SUN_EARLY`, `current-sovereign-sealed-slate.json` mentioned Emanuel Wilson (0 snaps) in pass rationale, `active_sniper_card.json` still lists GB@LAR spread ACTIVE conflicting with sealed slate PASS, and `GET /api/picks` returned HTTP 503.",
+      "permanent_fix": "Couple V65 OOS causal logits into Stage 2 consensus gating, validate TS overlay roof/slot metadata against schedule, purge unused inactive names from PASS rationales, and check /api/picks runtime error."
+    },
+    {
+      "id": "SG-08",
+      "severity": "MEDIUM",
+      "title": "Unmonetized 360 Edges: 4/4 Kicking OVERs, 7/10 Play-Volume IDP Tackles & Killed-Trap Fades",
+      "evidence": "All 4 Kicking OVERs (McManus 4 FG / 14 pts vs L1.5 / L7.5; Smack 2 FG / 7 pts vs L1.5 / L6.5) cashed cleanly and aligned with Stage 3/4 kicking projections (8.4 and 8.6 pts), yet went unpriced/unplayed. Meanwhile flipping killed traps (Parkinson U17.5 -> -1, Atwell U24.5 -> 0, Stafford U232.5 -> 140) and taking Full-Game Under 44.5/43.5 (total 39) all won.",
+      "permanent_fix": "Fetch multi-book (Bovada/Pinnacle/DK) prices for Kicking, IDP tackles, and Alt Totals so unpriced DK props become playable, and formalize 'Fade-Eligible Killed Trap' flags."
+    }
+  ],
+  "player_actuals": {
+    "Jordan Love": {
+      "team": "GB",
+      "pass_comp": 17,
+      "pass_att": 29,
+      "pass_yds": 198.0,
+      "pass_td": 1,
+      "pass_int": 2,
+      "carries": 1,
+      "rush_yds": 7.0,
+      "rec_yds": 0.0,
+      "receptions": 0,
+      "rush_rec_yds": 7.0
+    },
+    "Kaleb Johnson": {
+      "team": "GB",
+      "carries": 8,
+      "rush_yds": 13.0,
+      "receptions": 1,
+      "rec_yds": 19.0,
+      "targets": 2,
+      "rush_rec_yds": 32.0
+    },
+    "MarShawn Lloyd": {
+      "team": "GB",
+      "carries": 1,
+      "rush_yds": 10.0,
+      "receptions": 1,
+      "rec_yds": 6.0,
+      "targets": 1,
+      "rush_rec_yds": 16.0
+    },
+    "Chris Brooks": {
+      "team": "GB",
+      "carries": 1,
+      "rush_yds": 4.0,
+      "receptions": 4,
+      "rec_yds": 22.0,
+      "targets": 5,
+      "rush_rec_yds": 26.0
+    },
+    "Savion Williams": {
+      "team": "GB",
+      "carries": 2,
+      "rush_yds": 18.0,
+      "receptions": 1,
+      "rec_yds": 3.0,
+      "targets": 3,
+      "rush_rec_yds": 21.0
+    },
+    "Christian Watson": {
+      "team": "GB",
+      "carries": 0,
+      "rush_yds": 0.0,
+      "receptions": 4,
+      "rec_yds": 65.0,
+      "rec_td": 1,
+      "targets": 4,
+      "rush_rec_yds": 65.0
+    },
+    "Matthew Golden": {
+      "team": "GB",
+      "carries": 0,
+      "rush_yds": 0.0,
+      "receptions": 1,
+      "rec_yds": 39.0,
+      "targets": 5,
+      "rush_rec_yds": 39.0
+    },
+    "Tucker Kraft": {
+      "team": "GB",
+      "carries": 0,
+      "rush_yds": 0.0,
+      "receptions": 3,
+      "rec_yds": 24.0,
+      "targets": 5,
+      "rush_rec_yds": 24.0,
+      "fumbles_lost": 1
+    },
+    "Bo Melton": {
+      "team": "GB",
+      "carries": 1,
+      "rush_yds": 3.0,
+      "receptions": 2,
+      "rec_yds": 20.0,
+      "targets": 3,
+      "rush_rec_yds": 23.0
+    },
+    "J. Michael Sturdivant": {
+      "team": "GB",
+      "carries": 0,
+      "rush_yds": 0.0,
+      "receptions": 0,
+      "rec_yds": 0.0,
+      "targets": 1,
+      "rush_rec_yds": 0.0
+    },
+    "Josh Jacobs": {
+      "team": "GB",
+      "carries": 0,
+      "rush_yds": 0.0,
+      "receptions": 0,
+      "rec_yds": 0.0,
+      "rush_rec_yds": 0.0
+    },
+    "Trey Smack": {
+      "team": "GB",
+      "fg_made": 2,
+      "fg_att": 2,
+      "xp_made": 1,
+      "xp_att": 1,
+      "kicking_pts": 7.0
+    },
+    "Brandon Cisse": {
+      "team": "GB",
+      "tackles_plus_assists": 2.0,
+      "solo_tackles": 1.0,
+      "sacks": 0.0
+    },
+    "Evan Williams": {
+      "team": "GB",
+      "tackles_plus_assists": 9.0,
+      "solo_tackles": 8.0,
+      "sacks": 0.0
+    },
+    "Keisean Nixon": {
+      "team": "GB",
+      "tackles_plus_assists": 9.0,
+      "solo_tackles": 8.0,
+      "sacks": 0.0
+    },
+    "Xavier McKinney": {
+      "team": "GB",
+      "tackles_plus_assists": 6.0,
+      "solo_tackles": 5.0,
+      "sacks": 0.0
+    },
+    "Micah Parsons": {
+      "team": "GB",
+      "tackles_plus_assists": 1.0,
+      "solo_tackles": 1.0,
+      "sacks": 1.0
+    },
+    "Matthew Stafford": {
+      "team": "LAR",
+      "pass_comp": 16,
+      "pass_att": 23,
+      "pass_yds": 140.0,
+      "pass_td": 0,
+      "pass_int": 1,
+      "carries": 1,
+      "rush_yds": 0.0,
+      "receptions": 0,
+      "rec_yds": 0.0,
+      "rush_rec_yds": 0.0
+    },
+    "Blake Corum": {
+      "team": "LAR",
+      "carries": 32,
+      "rush_yds": 184.0,
+      "rush_td": 1,
+      "receptions": 2,
+      "rec_yds": 21.0,
+      "targets": 3,
+      "rush_rec_yds": 205.0
+    },
+    "Kyren Williams": {
+      "team": "LAR",
+      "carries": 12,
+      "rush_yds": 46.0,
+      "rush_td": 1,
+      "receptions": 4,
+      "rec_yds": 19.0,
+      "targets": 5,
+      "rush_rec_yds": 65.0
+    },
+    "Konata Mumpfield": {
+      "team": "LAR",
+      "carries": 0,
+      "rush_yds": 0.0,
+      "receptions": 4,
+      "rec_yds": 69.0,
+      "targets": 5,
+      "rush_rec_yds": 69.0
+    },
+    "Tyler Higbee": {
+      "team": "LAR",
+      "carries": 0,
+      "rush_yds": 0.0,
+      "receptions": 1,
+      "rec_yds": 14.0,
+      "targets": 3,
+      "rush_rec_yds": 14.0
+    },
+    "Davis Allen": {
+      "team": "LAR",
+      "carries": 0,
+      "rush_yds": 0.0,
+      "receptions": 2,
+      "rec_yds": 14.0,
+      "targets": 2,
+      "rush_rec_yds": 14.0
+    },
+    "Xavier Smith": {
+      "team": "LAR",
+      "carries": 2,
+      "rush_yds": 11.0,
+      "receptions": 1,
+      "rec_yds": 4.0,
+      "targets": 1,
+      "rush_rec_yds": 15.0
+    },
+    "Colby Parkinson": {
+      "team": "LAR",
+      "carries": 0,
+      "rush_yds": 0.0,
+      "receptions": 2,
+      "rec_yds": -1.0,
+      "targets": 2,
+      "rush_rec_yds": -1.0
+    },
+    "CJ Daniels": {
+      "team": "LAR",
+      "carries": 0,
+      "rush_yds": 0.0,
+      "receptions": 0,
+      "rec_yds": 0.0,
+      "targets": 0,
+      "rush_rec_yds": 0.0
+    },
+    "Tutu Atwell": {
+      "team": "LAR",
+      "carries": 0,
+      "rush_yds": 0.0,
+      "receptions": 0,
+      "rec_yds": 0.0,
+      "targets": 0,
+      "rush_rec_yds": 0.0
+    },
+    "Brandon McManus": {
+      "team": "LAR",
+      "fg_made": 4,
+      "fg_att": 4,
+      "xp_made": 2,
+      "xp_att": 2,
+      "kicking_pts": 14.0
+    },
+    "Josh Wallace": {
+      "team": "LAR",
+      "tackles_plus_assists": 2.0,
+      "solo_tackles": 2.0,
+      "sacks": 0.0
+    },
+    "Kam Curl": {
+      "team": "LAR",
+      "tackles_plus_assists": 2.0,
+      "solo_tackles": 2.0,
+      "sacks": 0.0
+    },
+    "Nate Landman": {
+      "team": "LAR",
+      "tackles_plus_assists": 5.0,
+      "solo_tackles": 2.0,
+      "sacks": 0.0
+    },
+    "Omar Speights": {
+      "team": "LAR",
+      "tackles_plus_assists": 5.0,
+      "solo_tackles": 4.0,
+      "sacks": 0.0
+    },
+    "Quentin Lake": {
+      "team": "LAR",
+      "tackles_plus_assists": 4.0,
+      "solo_tackles": 1.0,
+      "sacks": 0.0
+    },
+    "Trent McDuffie": {
+      "team": "LAR",
+      "tackles_plus_assists": 2.0,
+      "solo_tackles": 2.0,
+      "sacks": 0.0
+    }
+  }
+}
