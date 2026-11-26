@@ -5,6 +5,16 @@ next role must do.
 
 ---
 
+## 2026-11-26 (Sovereign V62 Clean-Room Bayesian TAN Trap/Anomaly Engine & 20-Repository Intake Quarantine, BK-557..BK-562)
+
+- **What changed**:
+  - Synthesized clean-room **Sovereign V62** (`BK-557..BK-562`) in `intelligence/kernels/sovereign_v62_tan_ids_second_opinion_and_drift_firewall.py` from Friedman, Geiger & Goldszmidt (1997) Tree-Augmented Naive Bayes (`TAN`) with `16` equal-frequency training-only quantile bins + Chow-Liu `CMI` Maximum-Weight Spanning Tree (`BK-557`), chronological `56/14/30` 2-parameter monotone log-odds recalibrator with `<= 78/100` integer cap (`BK-558`), asymmetric orthogonal second-opinion confirmation gate where the secondary auditor never fires alone (`BK-559`), coarse `4`-bin `99.5th`-percentile Chow-Liu + sub-Gaussian tail benign-surprise novelty channel (`BK-560`), per-source `PSI` + 3D spherical solar-glare drift watcher (`BK-561`), and deterministic 20-repo clean-room/copyleft/offensive quarantine (`BK-562`).
+  - Wired V62 into `intelligence/kernels/recent_snap_role_trap_firewall.py` (`audit_prop_candidate_traps` + `audit_board_tan_second_opinion_and_psi_drift`), `intelligence/gse_unified_sovereign_engine.py` (`system_readiness_snapshot_v62` -> `562` active kernels, `Surface 22` `evaluate_v62_tan_ids_second_opinion_and_drift`, preserving `V59 = 540` and `V61 = 556`), `intelligence/mcp/gse_intelligence_mcp_server.py` (`gse_evaluate_v62_tan_ids_second_opinion_and_drift`), and pure client-safe TypeScript (`packages/prediction-engine/src/sovereign-v62-tan-second-opinion-drift.ts` exported in `packages/prediction-engine/src/index.ts`, `< 1e-9` parity, zero Node builtins).
+  - Recorded 20-repo provenance/quarantine (`docs/data-sources/research/2026-11-25/twenty_repo_wave_provenance_and_quarantine_2026_11_25.json`), research dossier (`docs/engine/research/2026-11-25/sovereign-v62-kirhash-bayesian-tan-ids-and-20repo-quarantine-2026-11-25.md`), and trainer feed (`brain/feeds/2026-11-25/trainer_feed_sovereign_v62_tan_ids_and_20repo_sweep_2026_11_25.jsonl`).
+- **What was proven**: `test_sovereign_v62_tan_ids_second_opinion_and_20repo_quarantine.py`, `test_sovereign_v61_true_coach_first_zero_book.py`, `test_phase141_145_sovereign_v59_out_of_box_multisport_lockstep.py`, `test_lessons_learned_2026_11_25.py`, Vitest `< 1e-9` Python-to-TS parity + `client-safe-barrel-imports` + `zero-orphan-engine-audit`, `wiring-integrity-guard.py`, `connected-workflow-dossier-guard.py`, `trust-gate`, `commercial-copy-scan`, `em-dash-scan`, `ingestion-source-clearance`, and 7-bit ASCII check.
+- **What was NOT done**: Zero vendor code copied from unlicensed `KirHash/Bayesian-Network-based-Intrusion-Detection-System`; zero bytes imported or executed from the 9 quarantined offensive/pentest/WiFi/OSINT/recon repos or 3 AGPL/GPL repos; sacred files (`brain/mind.jsonl`, `pbp_2026_*.parquet`, `book_to_math_verified_kernel_registry.json`, `active_sniper_card.json`) and public flags untouched.
+- **Next role must do**: Enforce source-built SHA-pinned Docker images only (per `failsafe-security/artex` Nov 2026 upstream backdoor lesson) and keep `audit_board_tan_second_opinion_and_psi_drift` active on 360 prop boards.
+
 ## 2026-11-26 (Unified Master Connector Control Plane, Cloud Artifact Bus, Hourly Whop Reconciler & Repaired Scheduler Tasks)
 
 - **What changed**:

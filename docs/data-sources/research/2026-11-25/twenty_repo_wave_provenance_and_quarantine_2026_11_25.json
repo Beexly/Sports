@@ -1,0 +1,238 @@
+{
+  "wave_id": "GSE_SOVEREIGN_V62_TWENTY_REPO_WAVE_2026_11_25",
+  "audited_at_utc": "2026-11-26T01:05:00Z",
+  "raw_urls_submitted": 21,
+  "duplicate_urls_collapsed": [
+    "https://github.com/aarsaputra/MasqOverflow-Suite"
+  ],
+  "unique_repos_count": 20,
+  "centerpiece_priority_repo": "KirHash/Bayesian-Network-based-Intrusion-Detection-System",
+  "global_invariants": {
+    "zero_vendor_code_copied": true,
+    "zero_offensive_or_recon_code_imported_or_executed": true,
+    "zero_agpl_or_gpl_code_linked": true,
+    "unverified_prebuilt_docker_images_blocked": true
+  },
+  "repositories": [
+    {
+      "repo": "KirHash/Bayesian-Network-based-Intrusion-Detection-System",
+      "url": "https://github.com/KirHash/Bayesian-Network-based-Intrusion-Detection-System",
+      "spdx_license": "NONE_ALL_RIGHTS_RESERVED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": false,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": ["BK-557", "BK-558", "BK-559", "BK-560", "BK-561"],
+      "architectural_takeaway": "Clean-room synthesis from Friedman, Geiger & Goldszmidt (1997) Tree-Augmented Naive Bayes (TAN) with 16 equal-frequency bins and Chow-Liu CMI spanning tree, 2-parameter monotone log-odds validation recalibration (56/14/30 chronological split), asymmetric orthogonal forest second-opinion gate (forest never creates alerts alone), 4-bin 99.5th-percentile generative benign-surprise novelty channel, and per-source PSI + tail-rate drift watcher."
+    },
+    {
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "spdx_license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": false,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": ["BK-558", "BK-562"],
+      "architectural_takeaway": "Chronological split discipline and reproducible statistical validation skill contracts (arXiv:2609.00065)."
+    },
+    {
+      "repo": "tmrts/go-patterns",
+      "url": "https://github.com/tmrts/go-patterns",
+      "spdx_license": "Apache-2.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": false,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": ["BK-562"],
+      "architectural_takeaway": "Classical Circuit Breaker, Fan-In/Fan-Out, Bounded Parallelism, and Strategy isolation patterns."
+    },
+    {
+      "repo": "vitest-dev/vitest",
+      "url": "https://github.com/vitest-dev/vitest",
+      "spdx_license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": false,
+      "OFFENSIVE_TOOLING_QUARANTINED": false,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": ["BK-562"],
+      "architectural_takeaway": "Active TypeScript parity and client-bundle safety test runner in packages/prediction-engine and apps/web."
+    },
+    {
+      "repo": "bilawalsidhu/gods-eye-view",
+      "url": "https://github.com/bilawalsidhu/gods-eye-view",
+      "spdx_license": "CUSTOM_OTHER",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": false,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": ["BK-561", "BK-562"],
+      "architectural_takeaway": "Custom license requires strict clean-room isolation; inspired pure spherical solar-elevation/azimuth stadium glare alignment math in BK-561."
+    },
+    {
+      "repo": "dsx-ai-factory/nvke",
+      "url": "https://github.com/dsx-ai-factory/nvke",
+      "spdx_license": "Apache-2.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": false,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": ["BK-562"],
+      "architectural_takeaway": "NVIDIA Kubernetes Engine preview reference; GSE batch workloads remain on credited GCP Cloud Run Jobs per Zero-Waste Cost Doctrine."
+    },
+    {
+      "repo": "gemini-cli-extensions/stitch",
+      "url": "https://github.com/gemini-cli-extensions/stitch",
+      "spdx_license": "Apache-2.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": false,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": ["BK-562"],
+      "architectural_takeaway": "MCP server tool schema design pattern for UI token extraction."
+    },
+    {
+      "repo": "storytold/craft-anything",
+      "url": "https://github.com/storytold/craft-anything",
+      "spdx_license": "Apache-2.0",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": false,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": ["BK-562"],
+      "architectural_takeaway": "Multi-stage spec-to-artifact decomposition reference."
+    },
+    {
+      "repo": "obra/Youtube2Webpage",
+      "url": "https://github.com/obra/Youtube2Webpage",
+      "spdx_license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": false,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": false,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": ["BK-562"],
+      "architectural_takeaway": "Timestamped VTT transcript-to-keyframe alignment concept for postgame coach press-conference review."
+    },
+    {
+      "repo": "qwertygc/SonalPi",
+      "url": "https://github.com/qwertygc/SonalPi",
+      "spdx_license": "GPL-3.0",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": false,
+      "AGPL_GPL_ISOLATED": true,
+      "clean_room_synthesized_kernels": ["BK-562"],
+      "architectural_takeaway": "GPL-3.0 copyleft isolated (zero code copied); qualitative audio/transcript span-coding concept only."
+    },
+    {
+      "repo": "qwertygc/qualcoder-org",
+      "url": "https://github.com/qwertygc/qualcoder-org",
+      "spdx_license": "NONE_ALL_RIGHTS_RESERVED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": false,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": ["BK-562"],
+      "architectural_takeaway": "Unlicensed org landing repo; classical Cohen/Krippendorff inter-rater agreement concept only."
+    },
+    {
+      "repo": "aarsaputra/MasqOverflow-Suite",
+      "url": "https://github.com/aarsaputra/MasqOverflow-Suite",
+      "spdx_license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": true,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": [],
+      "architectural_takeaway": "HARD QUARANTINED: Offensive masquerade/overflow security suite (submitted twice in URL list). Zero code imported or executed."
+    },
+    {
+      "repo": "7h30th3r0n3/Evil-M5Project",
+      "url": "https://github.com/7h30th3r0n3/Evil-M5Project",
+      "spdx_license": "NONE_ALL_RIGHTS_RESERVED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": true,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": [],
+      "architectural_takeaway": "HARD QUARANTINED: Unlicensed M5Stack WiFi/RF offensive firmware. Zero code imported or executed."
+    },
+    {
+      "repo": "failsafe-security/artex",
+      "url": "https://github.com/failsafe-security/artex",
+      "spdx_license": "AGPL-3.0",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": true,
+      "AGPL_GPL_ISOLATED": true,
+      "clean_room_synthesized_kernels": [],
+      "architectural_takeaway": "HARD QUARANTINED (AGPL-3.0 + autonomous pentest): Defensive supply-chain lesson recorded - upstream tomicdd/artex shipped a backdoored prebuilt Docker image in Nov 2026; GSE enforces source-built SHA-pinned containers only."
+    },
+    {
+      "repo": "cskwork/scopeweaver",
+      "url": "https://github.com/cskwork/scopeweaver",
+      "spdx_license": "AGPL-3.0",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": true,
+      "AGPL_GPL_ISOLATED": true,
+      "clean_room_synthesized_kernels": [],
+      "architectural_takeaway": "HARD QUARANTINED: AGPL-3.0 autonomous pentesting derivative. Zero code imported or executed."
+    },
+    {
+      "repo": "OWASP/www-project-torbot",
+      "url": "https://github.com/OWASP/www-project-torbot",
+      "spdx_license": "NONE_ALL_RIGHTS_RESERVED",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": true,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": [],
+      "architectural_takeaway": "HARD QUARANTINED: Darknet/Tor OSINT documentation project, out of sports analytics domain."
+    },
+    {
+      "repo": "KatrielMoses/MailAccess",
+      "url": "https://github.com/KatrielMoses/MailAccess",
+      "spdx_license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": true,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": [],
+      "architectural_takeaway": "HARD QUARANTINED: Email/credential OSINT access utility; forbidden by GSE security and privacy rules."
+    },
+    {
+      "repo": "GhostTroops/scan4all",
+      "url": "https://github.com/GhostTroops/scan4all",
+      "spdx_license": "BSD-3-Clause",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": true,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": [],
+      "architectural_takeaway": "HARD QUARANTINED: Offensive vulnerability and brute-force scanner."
+    },
+    {
+      "repo": "morluto/rea",
+      "url": "https://github.com/morluto/rea",
+      "spdx_license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": true,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": [],
+      "architectural_takeaway": "HARD QUARANTINED: Ghidra binary reverse-engineering agent; out of domain."
+    },
+    {
+      "repo": "divinelabio/Argus",
+      "url": "https://github.com/divinelabio/Argus",
+      "spdx_license": "MIT",
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "OFFENSIVE_TOOLING_QUARANTINED": true,
+      "AGPL_GPL_ISOLATED": false,
+      "clean_room_synthesized_kernels": [],
+      "architectural_takeaway": "HARD QUARANTINED: Network reconnaissance and enumeration toolkit; out of domain."
+    }
+  ]
+}

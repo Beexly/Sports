@@ -146,7 +146,10 @@ class GSEIntelligenceMCPServer:
     # Capabilities Metadata
     # ------------------------------------------------------------------
     @staticmethod
-    def list_tools(include_v61_extensions: bool = False) -> List[Dict[str, Any]]:
+    def list_tools(
+        include_v61_extensions: bool = False,
+        include_v62_extensions: bool = False,
+    ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {
                 "name": "query_book_corpus",
@@ -1238,6 +1241,19 @@ class GSEIntelligenceMCPServer:
                     },
                 },
             ])
+        if include_v62_extensions:
+            tools.append(
+                {
+                    "name": "gse_evaluate_v62_tan_ids_second_opinion_and_drift",
+                    "description": "Execute Sovereign V62 Clean-Room Tree-Augmented Naive Bayes (TAN) CMI Trap Detector, Monotone 2-Parameter Log-Odds Recalibrator, Asymmetric Orthogonal Second-Opinion Gate, 4-Bin 99.5% Benign-Surprise Novelty Tail, PSI + Spherical Stadium Glare Drift Monitor, and 20-Repo Clean-Room & Offensive Quarantine Gate (BK-557..BK-562).",
+                    "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                            "seed": {"type": "integer", "default": 20261125},
+                        },
+                    },
+                }
+            )
         return tools
 
     @staticmethod
@@ -2862,6 +2878,13 @@ class GSEIntelligenceMCPServer:
                 ]),
             )
             res = {"ok": True, "engine": "GSE_SOVEREIGN_MASTER_ENGINE_V61", **stage5_ev}
+        elif name == "gse_evaluate_v62_tan_ids_second_opinion_and_drift":
+            from intelligence.kernels.sovereign_v62_tan_ids_second_opinion_and_drift_firewall import (
+                run_v62_tan_ids_second_opinion_and_drift_showcase,
+            )
+
+            sd = int(arguments.get("seed", 20261125))
+            res = {"ok": True, **run_v62_tan_ids_second_opinion_and_drift_showcase(seed=sd)}
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 

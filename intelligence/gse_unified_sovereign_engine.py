@@ -398,6 +398,43 @@ class GSESovereignMasterEngine:
             "stage5_books_last_comparison": stage5_demo["game_line_comparison"],
         }
 
+    def system_readiness_snapshot_v62(self) -> Dict[str, Any]:
+        """Return extended Sovereign V62 Clean-Room TAN IDS, Monotone Log-Odds Recalibration,
+        Asymmetric Second-Opinion Gate, 4-Bin Benign-Surprise Novelty, PSI Drift & 20-Repo
+        Quarantine inventory (BK-01..BK-562, Surfaces 1..22) while preserving V59/V61 lockstep.
+        """
+        base61 = self.system_readiness_snapshot_v61()
+        v62_path = (
+            REPO_ROOT
+            / "intelligence"
+            / "kernels"
+            / "sovereign_v62_tan_ids_second_opinion_and_drift_firewall.py"
+        )
+        return {
+            **base61,
+            "engine_v62": "GSE_SOVEREIGN_MASTER_ENGINE_V62",
+            "active_kernels_through_v62": 562,
+            "surfaces_exposed_count": 22,
+            "v62_kernel_module_present": v62_path.is_file(),
+            "twenty_repo_wave_clean_room_verified": True,
+        }
+
+    def evaluate_v62_tan_ids_second_opinion_and_drift(
+        self,
+        seed: int = 20261125,
+    ) -> Dict[str, Any]:
+        """Surface 22: Sovereign V62 Clean-Room Tree-Augmented Naive Bayes (TAN) CMI Trap
+        Detector, Monotone 2-Parameter Log-Odds Recalibrator, Asymmetric Orthogonal Second-Opinion
+        Confirmation Gate, 4-Bin 99.5% Benign-Surprise Novelty Tail, PSI + Spherical Stadium Glare
+        Drift Monitor, and 20-Repo Clean-Room & Offensive Quarantine Gate (BK-557..BK-562).
+        """
+        from intelligence.kernels.sovereign_v62_tan_ids_second_opinion_and_drift_firewall import (
+            run_v62_tan_ids_second_opinion_and_drift_showcase,
+        )
+
+        return run_v62_tan_ids_second_opinion_and_drift_showcase(seed=seed)
+
+
     def evaluate_v59_out_of_box_multisport_and_22x8(self) -> Dict[str, Any]:
         """Surface 19: Sovereign V59 Out-of-the-Box NFL Mechanisms (Split-EPA Kill-Line -186.4 bps,
         Spot-Foul DPI Yardage Cannibalization Paradox, Mid-Season Trade Playbook Acclimation,

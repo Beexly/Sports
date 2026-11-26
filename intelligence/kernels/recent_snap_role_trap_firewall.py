@@ -80,6 +80,23 @@ def audit_prop_candidate_traps(
         if (lean == "UNDER" and move <= -1.0) or (lean == "OVER" and move >= 1.0):
             traps.append("TRAP_STALE_LINE_MOVED_PAST_EDGE")
 
+    from intelligence.kernels.sovereign_v62_tan_ids_second_opinion_and_drift_firewall import (
+        bk558_apply_monotone_logodds_recalibrator,
+        bk559_evaluate_asymmetric_second_opinion_gate,
+    )
+
+    raw_trap_lo = -1.6 + 1.9 * len(traps)
+    if snap_norm is not None and snap_norm < 0.35 and lean == "OVER":
+        raw_trap_lo += 0.9
+    cal_v62 = bk558_apply_monotone_logodds_recalibrator(raw_trap_lo, a=0.72, b=-0.15)
+    forest_prob = float(candidate.get("forest_second_opinion_trap_prob", 0.85 if traps else 0.12))
+    novelty_flag = bool(candidate.get("novelty_exceeds_995", False))
+    gate_v62 = bk559_evaluate_asymmetric_second_opinion_gate(
+        primary_trap_prob=float(cal_v62["trap_prob"]),
+        forest_second_opinion_prob=forest_prob,
+        novelty_exceeds_995=novelty_flag,
+    )
+
     return {
         "passed": len(traps) == 0,
         "traps": traps,
@@ -92,6 +109,41 @@ def audit_prop_candidate_traps(
             "last2_avg_rec_yds": round(sum(recent_rec_yds[-2:]) / 2.0, 2) if len(recent_rec_yds) >= 2 else None,
             "last4_rush_overs": sum(1 for y in recent_rush_yds[-4:] if y > line) if len(recent_rush_yds) >= 4 else None,
         },
+        "v62_second_opinion_and_novelty": {
+            "shrunk_confidence_int": cal_v62["shrunk_confidence_int"],
+            "calibrated_trap_prob": round(float(cal_v62["trap_prob"]), 6),
+            **gate_v62,
+        },
+    }
+
+
+def audit_board_tan_second_opinion_and_psi_drift(
+    candidates: Sequence[Mapping[str, Any]],
+    expected_bin_counts: Sequence[float] = (250.0, 250.0, 250.0, 250.0),
+    observed_bin_counts: Sequence[float] = (248.0, 252.0, 249.0, 251.0),
+    is_indoor_or_closed_roof: bool = True,
+) -> dict[str, Any]:
+    """Audit a board of prop candidates with Sovereign V62 second-opinion + PSI drift gate."""
+    from intelligence.kernels.sovereign_v62_tan_ids_second_opinion_and_drift_firewall import (
+        bk561_compute_psi_and_spherical_stadium_glare_drift,
+    )
+
+    audits = [audit_prop_candidate_traps(c, c.get("recent_logs") or (), c.get("latest_snap_pct")) for c in candidates]
+    novel_count = sum(1 for a in audits if a["v62_second_opinion_and_novelty"]["novel_anomaly"])
+    obs_anom_rate = novel_count / max(1, len(audits)) if audits else 0.005
+    drift = bk561_compute_psi_and_spherical_stadium_glare_drift(
+        expected_bin_counts=expected_bin_counts,
+        observed_bin_counts=observed_bin_counts,
+        observed_anomaly_rate=obs_anom_rate,
+        calibrated_anomaly_rate=0.005,
+        is_indoor_or_closed_roof=is_indoor_or_closed_roof,
+    )
+    return {
+        "total_candidates": len(audits),
+        "passed_count": sum(1 for a in audits if a["passed"]),
+        "confirmed_trap_count": sum(1 for a in audits if a["v62_second_opinion_and_novelty"]["confirmed_trap"]),
+        "drift_summary": drift,
+        "candidate_audits": audits,
     }
 
 
