@@ -1270,3 +1270,27 @@ items present. Running corpus total: 14,613 records.
   14,802. Motif spot-verified: 75 lines, 16 keys in
   canonical order, 0 em/en dashes, headline items
   present. Running corpus total: 14,803 records.
+
+## Delta 2026-11-26 X AM (landed 2026-11-26 morning CT)
+
+- File: delta-2026-11-26-x-am.jsonl (66 records, 59,498 B)
+- Lane: x-for-you. Source report:
+  x-for-you-sweep/reports/2026-11-26-AM.md.
+- All 66 ID-keyed; 4 duplicates skipped (cross-lane
+  overlap with the same morning's x-analytics delta).
+- Verdicts: TEST 8, LEARN-ONLY 11, WATCH 1, ADOPT 1,
+  INVENTORIED 45.
+- Strongest: MatchQuarters Coverage and Run Execution
+  Indexes for CHI@DET Week 12 (TEST); Uber agent-skill
+  evaluation at enterprise scale (TEST, highest fleet
+  priority this run); QB pocket-escape rate x EPA on
+  escape plays (TEST); net rest disadvantage (TEST);
+  Deserve-to-Win GB@LA graded GB 55 / LA 45 in a 13-26
+  loss (LEARN-ONLY); Hugging Face Learn free course
+  catalog (ADOPT).
+- Skipped: 6 health-list items and 96 inventoried feed
+  rows, none carrying status IDs (the run's named NO-ID
+  loss). True unique after this delta: 14,868. Motif
+  spot-verified: 66 lines, 16 keys in canonical order,
+  0 em/en dashes, headline items present. Running corpus
+  total: 14,869 records.
