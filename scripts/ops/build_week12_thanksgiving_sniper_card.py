@@ -79,6 +79,7 @@ from scripts.ops.verify_sniper_walkforward_2026 import (
 W12_CARD_OUT_PATH = REPO_ROOT / "data" / "engine" / "week12_thanksgiving_calibrated_sniper_card_2026_11_26.json"
 W12_PACK_OUT_PATH = REPO_ROOT / "data" / "engine" / "week12_thanksgiving_pack_2026_11_26.json"
 W12_MERKLE_OUT_PATH = REPO_ROOT / "data" / "engine" / "week12_thanksgiving_merkle_commitment.json"
+MEMBER_DELIVERY_MANIFEST_PATH = REPO_ROOT / "data" / "published" / "active_member_delivery_manifest.json"
 DEFAULT_DOWNLOADS_CSV_PATH: Optional[Path] = None
 
 ESPN_TO_NFLVERSE = {"LAR": "LA", "WSH": "WAS"}
@@ -1078,6 +1079,7 @@ def build_week12_thanksgiving_sniper_card(
         existing_doc = json.loads(active_card_path.read_text(encoding="utf-8")) if active_card_path.is_file() else {}
         kept_plays: List[Dict[str, Any]] = []
         seen_ids = set()
+        pre_ids = {sp["pickId"] for sp in pre_kickoff_sniper_items}
         for p in existing_doc.get("plays") or []:
             ct = str(p.get("commenceTime") or "").strip()
             pid = str(p.get("id") or "")
@@ -1086,6 +1088,9 @@ def build_week12_thanksgiving_sniper_card(
             try:
                 ct_dt = datetime.fromisoformat(ct.replace("Z", "+00:00"))
                 if ct_dt > now:
+                    receipt = dict(p.get("fiveStageReceipt") or {})
+                    if pid in pre_ids:
+                        receipt["merkleCommittedAt"] = frozen_at_utc
                     kept_plays.append({
                         "id": pid,
                         "gameId": p.get("gameId"),
@@ -1093,7 +1098,7 @@ def build_week12_thanksgiving_sniper_card(
                         "isPublished": bool(p.get("isPublished", True)),
                         "result": p.get("result", "PENDING"),
                         "commenceTime": ct,
-                        "fiveStageReceipt": p.get("fiveStageReceipt"),
+                        "fiveStageReceipt": receipt,
                     })
                     seen_ids.add(pid)
             except Exception:
@@ -1139,6 +1144,32 @@ def build_week12_thanksgiving_sniper_card(
         }
         active_card_path.parent.mkdir(parents=True, exist_ok=True)
         active_card_path.write_text(json.dumps(active_payload, indent=2) + "\n", encoding="utf-8")
+
+        # Auto-rotating selection-free manifest linking active_sniper_card to calibrated card & Merkle receipt
+        merkle_doc = json.loads(merkle_out_path.read_text(encoding="utf-8")) if merkle_out_path.is_file() else {}
+        def _rel_posix(pth: Path) -> str:
+            try:
+                return pth.resolve().relative_to(REPO_ROOT.resolve()).as_posix()
+            except Exception:
+                return pth.as_posix()
+
+        manifest_payload = {
+            "schema": "gse.member_delivery_manifest.v1",
+            "updated_at_utc": frozen_at_utc,
+            "season": 2026,
+            "week": 12,
+            "slate_key": str(merkle_doc.get("slateKey") or "w12_thanksgiving_5game_sniper"),
+            "calibrated_card_relpath": _rel_posix(card_out_path),
+            "merkle_commitment_relpath": _rel_posix(merkle_out_path),
+            "active_sniper_card_relpath": _rel_posix(active_card_path),
+            "expected_merkle_root": str(merkle_doc.get("merkle_root") or ""),
+            "committed_pick_ids": [sp["pickId"] for sp in pre_kickoff_sniper_items],
+        }
+        MEMBER_DELIVERY_MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
+        MEMBER_DELIVERY_MANIFEST_PATH.write_text(
+            json.dumps(manifest_payload, indent=2, ensure_ascii=True) + "\n",
+            encoding="ascii",
+        )
 
     return card_doc
 

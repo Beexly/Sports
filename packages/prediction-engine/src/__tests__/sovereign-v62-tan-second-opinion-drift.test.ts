@@ -10,6 +10,8 @@ import {
   scoreCoarseBenignSurpriseAndNovelty,
 } from "../index.js";
 
+const PYTHON_BIN = process.env.PYTHON_BIN || (process.platform === "win32" ? "python" : "python3");
+
 describe("Sovereign V62 TAN Log-Odds Recalibrator, Second-Opinion Gate & 20-Repo Quarantine", () => {
   it("preserves 100% monotone rank order for a > 0 and caps official confidence at 78/100", () => {
     const rawGrid = [-4.2, -1.8, -0.5, 0.0, 0.75, 2.1, 5.4];
@@ -102,7 +104,7 @@ describe("Sovereign V62 TAN Log-Odds Recalibrator, Second-Opinion Gate & 20-Repo
   it("matches Python Sovereign V62 kernels to < 1e-9 numerical parity", () => {
     const repoRoot = resolve(__dirname, "../../../..");
     const pyOut = execFileSync(
-      "python3",
+      PYTHON_BIN,
       [
         "-c",
         [

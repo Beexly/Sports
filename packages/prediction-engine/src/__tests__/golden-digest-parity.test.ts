@@ -17,6 +17,8 @@ import { describe, expect, it } from "vitest";
 import { spawnSync } from "node:child_process";
 import { computeCanonicalSealDigest } from "../coach-sim/locked-projection.js";
 
+const PYTHON_BIN = process.env.PYTHON_BIN || (process.platform === "win32" ? "python" : "python3");
+
 /** Reverse-lexicographic insertion at every depth, so insertion order != sorted order. */
 const FIXTURE = {
   zulu: 1,
@@ -57,8 +59,8 @@ print(hashlib.sha256(canon(json.loads(sys.stdin.buffer.read().decode("utf-8"))).
 
 /** Hash a Python *expression* — needed for values JSON cannot carry (NaN, Infinity). */
 function pythonDigestExpr(expr: string): string {
-  const res = spawnSync("python3", ["-c", PYTHON_EXPR.replace("__EXPR__", expr)], { encoding: "utf8" });
-  if (res.status !== 0) throw new Error(`python3 failed: ${res.stderr}`);
+  const res = spawnSync(PYTHON_BIN, ["-c", PYTHON_EXPR.replace("__EXPR__", expr)], { encoding: "utf8" });
+  if (res.status !== 0) throw new Error(`${PYTHON_BIN} failed: ${res.stderr}`);
   return res.stdout.trim();
 }
 
@@ -70,8 +72,8 @@ const PYTHON_EXPR = PYTHON.replace(
 function pythonDigest(payload: unknown): string {
   // Round-trip through JSON so Python sees exactly what JS would serialise.
   const wire = JSON.stringify(payload);
-  const res = spawnSync("python3", ["-c", PYTHON], { input: wire, encoding: "utf8" });
-  if (res.status !== 0) throw new Error(`python3 failed: ${res.stderr}`);
+  const res = spawnSync(PYTHON_BIN, ["-c", PYTHON], { input: wire, encoding: "utf8" });
+  if (res.status !== 0) throw new Error(`${PYTHON_BIN} failed: ${res.stderr}`);
   return res.stdout.trim();
 }
 

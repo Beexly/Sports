@@ -18,6 +18,7 @@ import {
 import { MODEL_VERSION } from "../constants.js";
 
 const REPO_ROOT = resolve(__dirname, "../../../..");
+const PYTHON_BIN = process.env.PYTHON_BIN || (process.platform === "win32" ? "python" : "python3");
 
 describe("Sovereign V58 CMSAC, CMU Stat & DS, CMSACamp, NLP-LLMs & StatThink Bridge", () => {
   it("enforces clean-room policy and frozen MODEL_VERSION", () => {
@@ -30,7 +31,7 @@ describe("Sovereign V58 CMSAC, CMU Stat & DS, CMSACamp, NLP-LLMs & StatThink Bri
 
   it("matches Python V58 CMSAC/CMU kernels within < 1e-9 across all 11 mathematical operators", () => {
     const pyOut = execFileSync(
-      "python3",
+      PYTHON_BIN,
       [
         "-c",
         [

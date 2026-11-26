@@ -90,6 +90,26 @@ def _check_web_whop_and_stage5_wiring(errors: list[str]) -> None:
     if "isValidExecutionReceipt" not in s5_src:
         errors.append("stage5-gate.ts missing fail-closed isValidExecutionReceipt")
 
+    delivery_srv_path = REPO_ROOT / "apps" / "web" / "lib" / "packages" / "member-sniper-card-server.ts"
+    if not delivery_srv_path.is_file():
+        errors.append("missing apps/web/lib/packages/member-sniper-card-server.ts")
+    else:
+        delivery_srv_src = delivery_srv_path.read_text(encoding="utf-8")
+        if "buildMemberSlateAccessPayload" not in delivery_srv_src:
+            errors.append("member-sniper-card-server.ts must route unlocked payloads through buildMemberSlateAccessPayload")
+
+    for consumer_rel in (
+        "apps/web/app/packages/[slug]/page.tsx",
+        "apps/web/app/picks/page.tsx",
+        "apps/web/app/api/packages/unlock/route.ts",
+    ):
+        c_src = (REPO_ROOT / consumer_rel).read_text(encoding="utf-8")
+        if "loadVerifiedMemberSniperCard" not in c_src:
+            errors.append(f"{consumer_rel} must wire loadVerifiedMemberSniperCard")
+
+    if "pkg.forSale === false" not in checkout_src:
+        errors.append("api/packages/checkout/route.ts must reject pkg.forSale === false")
+
     reconcile_route_src = (
         REPO_ROOT / "apps" / "web" / "app" / "api" / "cron" / "reconcile-entitlements" / "route.ts"
     ).read_text(encoding="utf-8")

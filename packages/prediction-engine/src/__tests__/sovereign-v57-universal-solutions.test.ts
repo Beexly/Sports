@@ -17,6 +17,7 @@ import { isObservation, isFailClosed } from "../engine/universal-adapter.js";
 import { MODEL_VERSION } from "../constants.js";
 
 const REPO_ROOT = resolve(__dirname, "../../../..");
+const PYTHON_BIN = process.env.PYTHON_BIN || (process.platform === "win32" ? "python" : "python3");
 
 describe("Sovereign V57 Universal Clean-Room Solutions & Real Signal Adapters", () => {
   it("enforces verbatim OpenAlex, arXiv, and CC-BY-NC-4.0 / copyleft clean-room notices", () => {
@@ -32,7 +33,7 @@ describe("Sovereign V57 Universal Clean-Room Solutions & Real Signal Adapters", 
 
   it("matches Python V57 kernels within < 1e-9 across Kinematic Ellipsoid, 6-Rung Stadium, GERV, OLCC, and DSOH", () => {
     const pyJson = execFileSync(
-      "python3",
+      PYTHON_BIN,
       [
         "-c",
         [

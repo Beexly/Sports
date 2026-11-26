@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import inspect
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -59,7 +61,7 @@ def run_structure_consistency_audit(
     *,
     write_output: bool = True,
 ) -> dict[str, Any]:
-    """Run all 6 hard structural/consistency checks + storefront advisory."""
+    """Run all 10 hard structural/consistency checks + storefront advisory."""
     checks: dict[str, dict[str, Any]] = {}
     advisories: list[str] = []
 
@@ -150,20 +152,18 @@ def run_structure_consistency_audit(
     from intelligence.gse_unified_sovereign_engine import GSESovereignMasterEngine
     from intelligence.mcp.gse_intelligence_mcp_server import GSEIntelligenceMCPServer
 
-    eng_snap = GSESovereignMasterEngine().system_readiness_snapshot_v66()
+    eng_snap = GSESovereignMasterEngine().system_readiness_snapshot_v69()
     k_v66 = int(eng_snap.get("active_kernels_through_v66") or 0)
-    mcp_cnt = len(
-        GSEIntelligenceMCPServer().list_tools(
-            include_v61_extensions=True,
-            include_v62_extensions=True,
-            include_v63_extensions=True,
-            include_v64_extensions=True,
-            include_v65_extensions=True,
-        )
-    )
+    k_v69 = int(eng_snap.get("active_kernels_through_v69") or 0)
+    list_sig = inspect.signature(GSEIntelligenceMCPServer.list_tools)
+    all_ext_kwargs = {
+        k: True for k in list_sig.parameters if k.startswith("include_")
+    }
+    mcp_cnt = len(GSEIntelligenceMCPServer().list_tools(**all_ext_kwargs))
     checks["engine_and_mcp_lockstep"] = {
-        "passed": (k_v66 >= 599 and mcp_cnt >= 101),
+        "passed": (k_v69 >= 639 and mcp_cnt >= 128),
         "active_kernels_through_v66": k_v66,
+        "active_kernels_through_v69": k_v69,
         "mcp_tools_count": mcp_cnt,
     }
 
@@ -195,6 +195,153 @@ def run_structure_consistency_audit(
         "passed": ok6,
         "windows_count": win_cnt,
         "workflow_cmd_ok": ("--coach-first" in wf_cmd_str and "--season" not in wf_cmd_str),
+    }
+
+    # 7. Member Delivery Manifest, Active Sniper Card & Merkle Commitment Parity
+    manifest_p = repo_root / "data" / "published" / "active_member_delivery_manifest.json"
+    active_card_p = repo_root / "data" / "published" / "active_sniper_card.json"
+    ok7 = False
+    chk7: dict[str, Any] = {"passed": False}
+    if manifest_p.is_file() and active_card_p.is_file():
+        m_raw = manifest_p.read_text(encoding="utf-8")
+        a_raw = active_card_p.read_text(encoding="utf-8")
+        no_leak_manifest = not any(tok in m_raw for tok in ("CHI -1.5", "PHI +8.5", '"selection"'))
+        no_leak_active = not any(tok in a_raw for tok in ("CHI -1.5", "PHI +8.5", '"selection"'))
+        m_doc = json.loads(m_raw)
+        a_doc = json.loads(a_raw)
+        card_rel = str(m_doc.get("calibrated_card_relpath") or "")
+        comm_rel = str(m_doc.get("merkle_commitment_relpath") or "")
+        card_p = repo_root / card_rel if card_rel.startswith("data/") and ".." not in card_rel else None
+        comm_p = repo_root / comm_rel if comm_rel.startswith("data/") and ".." not in comm_rel else None
+        if card_p and card_p.is_file() and comm_p and comm_p.is_file():
+            c_doc = json.loads(card_p.read_text(encoding="utf-8"))
+            k_doc = json.loads(comm_p.read_text(encoding="utf-8"))
+            expected_root = str(m_doc.get("expected_merkle_root") or "")
+            actual_root = str(k_doc.get("merkle_root") or "")
+            frozen_utc = str(k_doc.get("frozenAtUtc") or "")
+            manifest_ids = set(str(x) for x in (m_doc.get("committed_pick_ids") or []))
+            active_plays = a_doc.get("plays") or []
+            active_ids = {str(p.get("id") or "") for p in active_plays}
+            card_ids = {str(p.get("pickId") or "") for p in (c_doc.get("sniper_card") or [])}
+            ts_match = bool(active_plays) and all(
+                str((p.get("fiveStageReceipt") or {}).get("merkleCommittedAt") or "") == frozen_utc
+                for p in active_plays
+            )
+            ok7 = (
+                no_leak_manifest
+                and no_leak_active
+                and bool(expected_root)
+                and expected_root == actual_root
+                and bool(manifest_ids)
+                and manifest_ids == active_ids == card_ids
+                and ts_match
+            )
+            chk7 = {
+                "passed": ok7,
+                "no_leak_manifest": no_leak_manifest,
+                "no_leak_active": no_leak_active,
+                "merkle_root_match": bool(expected_root) and expected_root == actual_root,
+                "pick_ids_match": manifest_ids == active_ids == card_ids,
+                "merkle_timestamps_match": ts_match,
+                "committed_count": len(manifest_ids),
+            }
+    checks["member_delivery_manifest_and_merkle_parity"] = chk7
+
+    # 8. Storefront Checkout CTA, forSale:false Gate & Bundle Tracing Integrity
+    two_door_src = (repo_root / "apps" / "web" / "lib" / "packages" / "two-door-offers.ts").read_text(encoding="utf-8")
+    primetime_closed = 'badge: "Midweek Primetime - Closed"' in two_door_src
+    cta_files = (
+        "apps/web/components/redline/redline-world.tsx",
+        "apps/web/components/conversion/TonightPrimetimeFastDoors.tsx",
+        "apps/web/app/packages/page.tsx",
+        "apps/web/app/pricing/page.tsx",
+    )
+    stale_cta_hits: list[str] = []
+    for rel in cta_files:
+        txt = (repo_root / rel).read_text(encoding="utf-8")
+        if "packageSlug=tnf-all-in-pack" in txt:
+            stale_cta_hits.append(f"{rel}:tnf-all-in-pack")
+        if primetime_closed and re.search(r'href=["\'][^"\']*packageSlug=primetime-showdown-pack', txt):
+            stale_cta_hits.append(f"{rel}:primetime-showdown-pack")
+    checkout_src = (repo_root / "apps" / "web" / "app" / "api" / "packages" / "checkout" / "route.ts").read_text(encoding="utf-8")
+    next_cfg_src = (repo_root / "apps" / "web" / "next.config.mjs").read_text(encoding="utf-8")
+    forsale_gated = "pkg.forSale === false" in checkout_src
+    traced_all = all(
+        tok in next_cfg_src
+        for tok in (
+            "active_member_delivery_manifest.json",
+            "active_sniper_card.json",
+            "week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
+            "week12_thanksgiving_merkle_commitment.json",
+        )
+    )
+    ok8 = (len(stale_cta_hits) == 0) and forsale_gated and traced_all
+    checks["storefront_checkout_cta_and_forsale_integrity"] = {
+        "passed": ok8,
+        "stale_cta_hits": stale_cta_hits,
+        "forsale_gated": forsale_gated,
+        "next_config_traced_all": traced_all,
+    }
+
+    # 9. Canonical Team Alias Crosswalk & Stage-5 360 Market Contract Parity
+    from intelligence.audit.multi_season_walkforward_harness import TEAM_ALIASES, norm_team
+
+    alias_expected = {"KAN": "KC", "WSH": "WAS", "JAC": "JAX", "LVR": "LV", "LA": "LAR"}
+    alias_ok = all(norm_team(k) == v for k, v in alias_expected.items()) and len(TEAM_ALIASES) >= 15
+    ev360_src = (repo_root / "scripts" / "ops" / "evaluate_slate_360_full_markets.py").read_text(encoding="utf-8")
+    ev360_ok = ("0.78" in ev360_src) and ("period_ml_2way" in ev360_src)
+    checks["canonical_team_alias_and_stage5_contract_parity"] = {
+        "passed": alias_ok and ev360_ok,
+        "alias_count": len(TEAM_ALIASES),
+        "alias_ok": alias_ok,
+        "evaluate_360_contracts_ok": ev360_ok,
+    }
+
+    # 10. Permanent Lessons Ledger Freshness & Schema Integrity
+    lessons_p = repo_root / "data" / "engine" / "lessons_learned_permanent_ledger.jsonl"
+    strict_new_keys = {"lesson_id", "rule_number", "discovered_date", "title", "root_cause", "permanent_fix", "severity"}
+    lessons_ok = False
+    max_rule = 0
+    lesson_count = 0
+    dup_ids: list[str] = []
+    if lessons_p.is_file():
+        seen_lids: set[str] = set()
+        schema_valid = True
+        for raw_ln in lessons_p.read_text(encoding="utf-8").splitlines():
+            s = raw_ln.strip()
+            if not s:
+                continue
+            try:
+                obj = json.loads(s)
+            except Exception:
+                schema_valid = False
+                break
+            if not isinstance(obj, dict) or not obj.get("lesson_id"):
+                schema_valid = False
+                break
+            if not (obj.get("discovered_date") or obj.get("timestamp_utc")):
+                schema_valid = False
+                break
+            if not (obj.get("permanent_fix") or obj.get("summary")):
+                schema_valid = False
+                break
+            rn = int(obj.get("rule_number") or 0)
+            if rn >= 69 and not strict_new_keys.issubset(obj.keys()):
+                schema_valid = False
+                break
+            lid = str(obj.get("lesson_id") or "")
+            if lid in seen_lids:
+                dup_ids.append(lid)
+            seen_lids.add(lid)
+            lesson_count += 1
+            if rn > max_rule:
+                max_rule = rn
+        lessons_ok = schema_valid and len(dup_ids) == 0 and max_rule >= 75 and lesson_count >= 75
+    checks["permanent_lessons_ledger_freshness_and_schema"] = {
+        "passed": lessons_ok,
+        "lesson_count": lesson_count,
+        "max_rule_number": max_rule,
+        "duplicate_ids": dup_ids,
     }
 
     # 7. Storefront Contradiction Advisory (read-only telemetry; never mutates live card)

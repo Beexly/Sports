@@ -4,6 +4,12 @@
  *
  * FAIL-CLOSED INVARIANT:
  * - Never reads or returns any sniper play when `unlocked !== true`.
+ * - Resolves card & Merkle commitment paths dynamically via
+ *   `data/published/active_member_delivery_manifest.json` (with safe path
+ *   validation strictly confined under `data/`) before falling back to the
+ *   pinned default paths.
+ * - Fails closed (`unlocked: false`, `sniperPlays: []`) if `manifest.expected_merkle_root`
+ *   does not match `commitment.merkle_root`.
  * - Routes every unlocked payload through `buildMemberSlateAccessPayload` so
  *   `member-delivery.ts` enforces the redaction/delivery contract.
  * - Strips internal math/model fields (`p_mean`, `p_low_90`, `p_high_90`,
@@ -18,8 +24,9 @@ import {
 } from "./member-delivery";
 
 const DEFAULT_SLATE_KEY = "w12_thanksgiving_5game_sniper";
-const CARD_FILENAME = "week12_thanksgiving_calibrated_sniper_card_2026_11_26.json";
-const COMMITMENT_FILENAME = "week12_thanksgiving_merkle_commitment.json";
+const MANIFEST_RELPATH = "data/published/active_member_delivery_manifest.json";
+const DEFAULT_CARD_RELPATH = "data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json";
+const DEFAULT_COMMITMENT_RELPATH = "data/engine/week12_thanksgiving_merkle_commitment.json";
 
 export interface MemberSniperPlay {
   readonly pickId: string;
@@ -43,13 +50,24 @@ export interface VerifiedMemberSniperDelivery extends MemberSlateAccessPayload {
   readonly slateKey: string;
 }
 
-function readJsonFromDataEngine(filename: string): Record<string, unknown> | null {
-  const candidates = [
-    path.resolve(process.cwd(), "data", "engine", filename),
-    path.resolve(process.cwd(), "..", "..", "data", "engine", filename),
-  ];
-  for (const filePath of candidates) {
+function isSafeDataRelpath(relpath: unknown): relpath is string {
+  if (typeof relpath !== "string") return false;
+  const trimmed = relpath.trim().replace(/\\/g, "/");
+  if (!trimmed.startsWith("data/") || trimmed.includes("..") || trimmed.startsWith("/")) {
+    return false;
+  }
+  return trimmed.endsWith(".json");
+}
+
+function readJsonFromSafeRelpath(relpath: string): Record<string, unknown> | null {
+  if (!isSafeDataRelpath(relpath)) return null;
+  const parts = relpath.trim().replace(/\\/g, "/").split("/");
+  const roots = [process.cwd(), path.resolve(process.cwd(), "..", "..")];
+  for (const baseRoot of roots) {
     try {
+      const dataRoot = path.resolve(baseRoot, "data");
+      const filePath = path.resolve(baseRoot, ...parts);
+      if (!filePath.startsWith(dataRoot + path.sep)) continue;
       if (!fs.existsSync(filePath)) continue;
       const parsed: unknown = JSON.parse(fs.readFileSync(filePath, "utf-8"));
       if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
@@ -99,26 +117,53 @@ function mapRawPlay(item: unknown): MemberSniperPlay | null {
   };
 }
 
+function failClosedResult(slateKey: string = DEFAULT_SLATE_KEY): VerifiedMemberSniperDelivery {
+  const base = buildMemberSlateAccessPayload({
+    unlocked: false,
+    publicSlate: { slateKey },
+    memberData: null,
+  });
+  return {
+    ...base,
+    sniperPlays: [],
+    merkleRoot: null,
+    generatedAtUtc: null,
+    slateKey,
+  };
+}
+
 export function loadVerifiedMemberSniperCard(
   unlocked: boolean,
 ): VerifiedMemberSniperDelivery {
   if (unlocked !== true) {
-    const base = buildMemberSlateAccessPayload({
-      unlocked: false,
-      publicSlate: { slateKey: DEFAULT_SLATE_KEY },
-      memberData: null,
-    });
-    return {
-      ...base,
-      sniperPlays: [],
-      merkleRoot: null,
-      generatedAtUtc: null,
-      slateKey: DEFAULT_SLATE_KEY,
-    };
+    return failClosedResult(DEFAULT_SLATE_KEY);
   }
 
-  const card = readJsonFromDataEngine(CARD_FILENAME);
-  const commitment = readJsonFromDataEngine(COMMITMENT_FILENAME);
+  const manifest = readJsonFromSafeRelpath(MANIFEST_RELPATH);
+  const cardRelpath =
+    manifest && isSafeDataRelpath(manifest.calibrated_card_relpath)
+      ? manifest.calibrated_card_relpath
+      : DEFAULT_CARD_RELPATH;
+  const commitmentRelpath =
+    manifest && isSafeDataRelpath(manifest.merkle_commitment_relpath)
+      ? manifest.merkle_commitment_relpath
+      : DEFAULT_COMMITMENT_RELPATH;
+
+  const card = readJsonFromSafeRelpath(cardRelpath);
+  const commitment = readJsonFromSafeRelpath(commitmentRelpath);
+
+  const expectedRoot =
+    manifest && typeof manifest.expected_merkle_root === "string"
+      ? manifest.expected_merkle_root.trim()
+      : "";
+  const actualRoot =
+    typeof commitment?.merkle_root === "string"
+      ? commitment.merkle_root.trim()
+      : "";
+
+  if (expectedRoot && expectedRoot !== actualRoot) {
+    return failClosedResult(DEFAULT_SLATE_KEY);
+  }
 
   const rawItems = Array.isArray(card?.sniper_card) ? card.sniper_card : [];
   const sniperPlays = rawItems
@@ -128,11 +173,10 @@ export function loadVerifiedMemberSniperCard(
   const slateKey =
     typeof commitment?.slateKey === "string" && commitment.slateKey.trim()
       ? commitment.slateKey.trim()
-      : DEFAULT_SLATE_KEY;
-  const merkleRoot =
-    typeof commitment?.merkle_root === "string" && commitment.merkle_root.trim()
-      ? commitment.merkle_root.trim()
-      : null;
+      : manifest && typeof manifest.slate_key === "string" && manifest.slate_key.trim()
+        ? manifest.slate_key.trim()
+        : DEFAULT_SLATE_KEY;
+  const merkleRoot = actualRoot || null;
   const generatedAtUtc =
     typeof card?.generated_at_utc === "string" && card.generated_at_utc.trim()
       ? card.generated_at_utc.trim()

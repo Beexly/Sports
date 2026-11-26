@@ -31,6 +31,16 @@ TEAM_ALIASES: dict[str, str] = {
     "OAK": "LV",
     "STL": "LAR",
     "SD": "LAC",
+    "KAN": "KC",
+    "GBP": "GB",
+    "NEP": "NE",
+    "NOS": "NO",
+    "SFO": "SF",
+    "TBB": "TB",
+    "ARZ": "ARI",
+    "BLT": "BAL",
+    "CLV": "CLE",
+    "HST": "HOU",
 }
 
 

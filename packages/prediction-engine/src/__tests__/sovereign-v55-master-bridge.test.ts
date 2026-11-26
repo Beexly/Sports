@@ -1,6 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+
+const PYTHON_BIN = process.env.PYTHON_BIN || (process.platform === "win32" ? "python" : "python3");
 import {
   agarwalContinuousGeometryGuard,
   aggregateLeapCrowdLogOdds,
@@ -138,7 +140,7 @@ describe("Sovereign V55/V56 Master Bridge - 9 Kernel Families + Python Parity", 
 
   it("matches Python sample_size_edge_certification and Murphy Brier to < 1e-9", () => {
     const pyOut = execFileSync(
-      "python3",
+      PYTHON_BIN,
       [
         "-c",
         [

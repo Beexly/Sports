@@ -1,5 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect, vi } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 
 vi.hoisted(() => {
   if (process.env.FORCE_REAL_PRISMA !== "true") {
@@ -11,6 +13,21 @@ import { loadVerifiedMemberSniperCard } from "../member-sniper-card-server";
 import { GET as unlockGet } from "@/app/api/packages/unlock/route";
 
 describe("member-sniper-card-server — fail-closed Thanksgiving delivery", () => {
+  it("resolves via selection-free active_member_delivery_manifest.json with zero leaked picks", () => {
+    const manifestCandidates = [
+      path.resolve(process.cwd(), "data", "published", "active_member_delivery_manifest.json"),
+      path.resolve(process.cwd(), "..", "..", "data", "published", "active_member_delivery_manifest.json"),
+    ];
+    const manifestPath = manifestCandidates.find((p) => fs.existsSync(p));
+    expect(manifestPath).toBeDefined();
+    const raw = fs.readFileSync(manifestPath!, "utf-8");
+    expect(raw).not.toContain("CHI -1.5");
+    expect(raw).not.toContain("PHI +8.5");
+    const manifest = JSON.parse(raw);
+    expect(manifest.schema).toBe("gse.member_delivery_manifest.v1");
+    expect(manifest.expected_merkle_root).toMatch(/^efc819cd/);
+  });
+
   it("returns zero plays and zero leaked selections when unlocked is false", () => {
     const res = loadVerifiedMemberSniperCard(false);
     expect(res.unlocked).toBe(false);

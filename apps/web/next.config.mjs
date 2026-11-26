@@ -178,17 +178,20 @@ const nextConfig = {
       "/packages": ["../../data/published/active_sniper_card.json"],
       "/packages/**": [
         "../../data/published/active_sniper_card.json",
+        "../../data/published/active_member_delivery_manifest.json",
         "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
         "../../data/engine/week12_thanksgiving_merkle_commitment.json",
       ],
       "/picks": [
         "../../data/published/active_sniper_card.json",
+        "../../data/published/active_member_delivery_manifest.json",
         "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
         "../../data/engine/week12_thanksgiving_merkle_commitment.json",
       ],
       "/pricing": ["../../data/published/active_sniper_card.json"],
       "/api/packages/checkout": ["../../data/published/active_sniper_card.json"],
       "/api/packages/unlock": [
+        "../../data/published/active_member_delivery_manifest.json",
         "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
         "../../data/engine/week12_thanksgiving_merkle_commitment.json",
       ],
