@@ -139,7 +139,7 @@ def extract_bundle_game_metrics(bundle: dict[str, Any]) -> dict[str, Any]:
                 "team": str(item.get("team") or ""),
                 "market": str(item.get("market") or ""),
                 "lean": str(item.get("lean") or ""),
-                "line": item.get("line"),
+                "line": item.get("book_line") if item.get("book_line") is not None else item.get("line"),
                 "american_odds": item.get("american_odds"),
                 "win_prob": item.get("win_prob"),
                 "edge_vs_devig": item.get("edge_vs_devig"),

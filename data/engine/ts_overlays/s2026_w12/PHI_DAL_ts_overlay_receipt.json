@@ -1,12 +1,13 @@
 {
   "schema": "gse-game-ts-overlay-receipt-v1",
+  "coachFirstMode": true,
   "season": 2026,
   "week": 12,
   "matchup": "PHI@DAL",
   "espnEventId": "401873080",
   "kickoffUtc": "2026-11-26T21:30Z",
   "venue": "Stadium",
-  "indoor": false,
+  "indoor": true,
   "gameSlot": "SUN_LATE",
   "confirmedQb1": {
     "away": {
@@ -20,31 +21,31 @@
   },
   "mcpCognitiveRouter": {
     "contextMaskWords": [
-      255,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      16781567,
+      65536,
+      1073741825,
+      4194304,
+      16,
+      65537,
+      262144,
+      1073807360,
+      276824064
     ],
     "stageCSelectedCount": 20,
     "jamesSteinShrinkage": 0,
     "clampedLogOddsDelta": 0.0036,
     "clamped": false,
-    "mpRankShrinkage": 0.97443
+    "mpRankShrinkage": 0.95531
   },
   "masterSituationalOverlay": {
-    "streamsExecutedCount": 15,
-    "streamsTotalCount": 21,
+    "streamsExecutedCount": 18,
+    "streamsTotalCount": 30,
     "situational80EvaluatedCount": 72,
-    "zeroOrphanModulesCount": 146,
+    "zeroOrphanModulesCount": 154,
     "conformalAbstentionVerdict": "ABSTAIN_CONFORMAL"
   },
   "corpusGrounding": {
-    "overallSupport": 0.574041,
+    "overallSupport": 0.573792,
     "coverage": 0.8,
     "facetsCount": 5,
     "evidenceCount": 8,
@@ -139,6 +140,6 @@
       "adjustmentUtc": "2026-11-26T20:00:00.000Z"
     }
   },
-  "generatedUtc": "2026-11-25T23:54:42.784Z",
-  "merkleHash": "229dbc5ca28c33339ef5fa7c88228c3fb0e37c832409431ccfef13bbdc256f6c"
+  "generatedUtc": "2026-11-26T14:31:32.650Z",
+  "merkleHash": "fb82728888b2a1f63ef81a590bbc2d295a43396917abc137a74208716bb4950e"
 }

@@ -1,6 +1,6 @@
 {
   "schema": "gse_week12_thanksgiving_calibrated_card_v1",
-  "generated_at_utc": "2026-11-25T10:53:45Z",
+  "generated_at_utc": "2026-11-26T14:59:34Z",
   "walkforward_verified_positive": true,
   "walkforward_record": "24-6-0",
   "sniper_card": [
@@ -9,38 +9,19 @@
       "gameId": "2026_12_CHI_DET",
       "matchup": "CHI@DET",
       "market": "SPREAD",
-      "selection": "CHI -2.5",
-      "line": -2.5,
+      "selection": "CHI -1.5",
+      "line": -1.5,
       "american_odds": -110,
       "grade": "STRONG_PLAY",
       "tier": "STANDARD_TIER_B",
       "confidence": "59/100",
-      "p_mean": 0.5904,
-      "p_low_90": 0.5628,
-      "p_high_90": 0.618,
-      "edge": 0.0666,
+      "p_mean": 0.5898,
+      "p_low_90": 0.5622,
+      "p_high_90": 0.6173,
+      "edge": 0.066,
       "units": "0.5u",
       "environment": "indoor_dome",
       "kickoff_utc": "2026-11-26T18:00:00Z"
-    },
-    {
-      "pickId": "w12_tday_2026_12_gb_la_spread",
-      "gameId": "2026_12_GB_LA",
-      "matchup": "GB@LA",
-      "market": "SPREAD",
-      "selection": "GB +2.5",
-      "line": 2.5,
-      "american_odds": -110,
-      "grade": "STRONG_PLAY",
-      "tier": "STANDARD_TIER_B",
-      "confidence": "59/100",
-      "p_mean": 0.5896,
-      "p_low_90": 0.562,
-      "p_high_90": 0.6173,
-      "edge": 0.0658,
-      "units": "0.5u",
-      "environment": "indoor_dome",
-      "kickoff_utc": "2026-11-26T01:00:00Z"
     },
     {
       "pickId": "w12_tday_2026_12_phi_dal_spread",
@@ -53,13 +34,34 @@
       "grade": "STRONG_PLAY",
       "tier": "STANDARD_TIER_B",
       "confidence": "59/100",
-      "p_mean": 0.5889,
-      "p_low_90": 0.5613,
-      "p_high_90": 0.6165,
-      "edge": 0.0651,
+      "p_mean": 0.5867,
+      "p_low_90": 0.5591,
+      "p_high_90": 0.6143,
+      "edge": 0.0629,
       "units": "0.5u",
       "environment": "indoor_dome",
       "kickoff_utc": "2026-11-26T21:30:00Z"
+    }
+  ],
+  "started_historical_sniper_items": [
+    {
+      "pickId": "w12_tday_2026_12_gb_la_spread",
+      "gameId": "2026_12_GB_LA",
+      "matchup": "GB@LA",
+      "market": "SPREAD",
+      "selection": "GB +2.5",
+      "line": 2.5,
+      "american_odds": -110,
+      "grade": "STRONG_PLAY",
+      "tier": "STANDARD_TIER_B",
+      "confidence": "59/100",
+      "p_mean": 0.5895,
+      "p_low_90": 0.5618,
+      "p_high_90": 0.6171,
+      "edge": 0.0657,
+      "units": "0.5u",
+      "environment": "indoor_dome",
+      "kickoff_utc": "2026-11-26T01:00:00Z"
     }
   ],
   "player_prop_projections": [
@@ -70,10 +72,10 @@
       "opponent": "DEN",
       "position": "RB",
       "market": "rec_yds",
-      "q25": 3.21,
-      "q50": 24.73,
-      "q75": 31.73,
-      "iqr_width": 28.52,
+      "q25": 3.1,
+      "q50": 24.9,
+      "q75": 32.06,
+      "iqr_width": 28.96,
       "snap_pct_l3": 0.527,
       "snap_velocity": -0.1567,
       "opp_dvp": 1.4389,
@@ -108,8 +110,8 @@
       "market": "rec_yds",
       "q25": 26.44,
       "q50": 40.44,
-      "q75": 69.29,
-      "iqr_width": 42.86,
+      "q75": 68.73,
+      "iqr_width": 42.29,
       "snap_pct_l3": 0.88,
       "snap_velocity": 0.0178,
       "opp_dvp": 1.3768,
@@ -161,9 +163,9 @@
       "position": "RB",
       "market": "rush_yds",
       "q25": 53.16,
-      "q50": 80.55,
-      "q75": 109.26,
-      "iqr_width": 56.1,
+      "q50": 81.7,
+      "q75": 111.56,
+      "iqr_width": 58.4,
       "snap_pct_l3": 0.597,
       "snap_velocity": -0.0467,
       "opp_dvp": 0.7794,
@@ -215,9 +217,9 @@
       "position": "RB",
       "market": "rush_yds",
       "q25": 51.02,
-      "q50": 77.39,
-      "q75": 102.43,
-      "iqr_width": 51.41,
+      "q50": 77.51,
+      "q75": 103.14,
+      "iqr_width": 52.12,
       "snap_pct_l3": 0.71,
       "snap_velocity": -0.0522,
       "opp_dvp": 0.8358,
@@ -232,10 +234,10 @@
       "opponent": "DET",
       "position": "RB",
       "market": "rush_yds",
-      "q25": 30.3,
-      "q50": 51.65,
-      "q75": 82.22,
-      "iqr_width": 51.91,
+      "q25": 29.18,
+      "q50": 51.31,
+      "q75": 80.29,
+      "iqr_width": 51.11,
       "snap_pct_l3": 0.783,
       "snap_velocity": 0.1389,
       "opp_dvp": 0.7512,
@@ -250,10 +252,10 @@
       "opponent": "DET",
       "position": "RB",
       "market": "rush_yds",
-      "q25": 35.04,
-      "q50": 56.89,
-      "q75": 72.9,
-      "iqr_width": 37.86,
+      "q25": 34.64,
+      "q50": 55.44,
+      "q75": 69.59,
+      "iqr_width": 34.95,
       "snap_pct_l3": 0.397,
       "snap_velocity": -0.0083,
       "opp_dvp": 0.7512,
@@ -268,10 +270,10 @@
       "opponent": "PHI",
       "position": "WR",
       "market": "rec_yds",
-      "q25": 50.91,
+      "q25": 51.18,
       "q50": 82.55,
       "q75": 102.79,
-      "iqr_width": 51.88,
+      "iqr_width": 51.61,
       "snap_pct_l3": 0.857,
       "snap_velocity": 0.0497,
       "opp_dvp": 1.1421,
@@ -323,9 +325,9 @@
       "position": "RB",
       "market": "rush_att",
       "q25": 12.82,
-      "q50": 17.54,
-      "q75": 19.1,
-      "iqr_width": 6.28,
+      "q50": 17.6,
+      "q75": 19.43,
+      "iqr_width": 6.61,
       "snap_pct_l3": 0.597,
       "snap_velocity": -0.0467,
       "opp_dvp": 0.7794,
@@ -377,9 +379,9 @@
       "position": "RB",
       "market": "rush_yds",
       "q25": 19.7,
-      "q50": 32.88,
-      "q75": 52.67,
-      "iqr_width": 32.97,
+      "q50": 33.14,
+      "q75": 53.64,
+      "iqr_width": 33.95,
       "snap_pct_l3": 0.423,
       "snap_velocity": 0.0162,
       "opp_dvp": 0.774,
@@ -478,42 +480,6 @@
       "matchup_grade": "TOUGH_UNDER"
     },
     {
-      "matchup": "KC@BUF",
-      "player": "Khalil Shakir",
-      "team": "BUF",
-      "opponent": "KC",
-      "position": "WR",
-      "market": "rec_yds",
-      "q25": 19.35,
-      "q50": 38.01,
-      "q75": 62.21,
-      "iqr_width": 42.86,
-      "snap_pct_l3": 0.607,
-      "snap_velocity": -0.0178,
-      "opp_dvp": 0.8116,
-      "opp_ypt": 6.62,
-      "opp_press_pg": 8.82,
-      "matchup_grade": "TOUGH_UNDER"
-    },
-    {
-      "matchup": "KC@BUF",
-      "player": "Keon Coleman",
-      "team": "BUF",
-      "opponent": "KC",
-      "position": "WR",
-      "market": "rec_yds",
-      "q25": 11.76,
-      "q50": 29.33,
-      "q75": 43.7,
-      "iqr_width": 31.94,
-      "snap_pct_l3": 0.637,
-      "snap_velocity": -0.0256,
-      "opp_dvp": 0.8116,
-      "opp_ypt": 6.62,
-      "opp_press_pg": 8.82,
-      "matchup_grade": "TOUGH_UNDER"
-    },
-    {
       "matchup": "GB@LA",
       "player": "Kaleb Johnson",
       "team": "GB",
@@ -529,6 +495,24 @@
       "opp_dvp": 0.787,
       "opp_ypt": 6.545,
       "opp_press_pg": 8.92,
+      "matchup_grade": "TOUGH_UNDER"
+    },
+    {
+      "matchup": "KC@BUF",
+      "player": "Khalil Shakir",
+      "team": "BUF",
+      "opponent": "KC",
+      "position": "WR",
+      "market": "rec_yds",
+      "q25": 18.22,
+      "q50": 36.79,
+      "q75": 59.75,
+      "iqr_width": 41.53,
+      "snap_pct_l3": 0.607,
+      "snap_velocity": -0.0178,
+      "opp_dvp": 0.8116,
+      "opp_ypt": 6.62,
+      "opp_press_pg": 8.82,
       "matchup_grade": "TOUGH_UNDER"
     },
     {
@@ -550,6 +534,24 @@
       "matchup_grade": "TOUGH_UNDER"
     },
     {
+      "matchup": "KC@BUF",
+      "player": "Keon Coleman",
+      "team": "BUF",
+      "opponent": "KC",
+      "position": "WR",
+      "market": "rec_yds",
+      "q25": 9.89,
+      "q50": 28.1,
+      "q75": 42.84,
+      "iqr_width": 32.94,
+      "snap_pct_l3": 0.637,
+      "snap_velocity": -0.0256,
+      "opp_dvp": 0.8116,
+      "opp_ypt": 6.62,
+      "opp_press_pg": 8.82,
+      "matchup_grade": "TOUGH_UNDER"
+    },
+    {
       "matchup": "CHI@DET",
       "player": "Jahmyr Gibbs",
       "team": "DET",
@@ -558,31 +560,13 @@
       "market": "rush_att",
       "q25": 13.64,
       "q50": 18.32,
-      "q75": 19.71,
-      "iqr_width": 6.07,
+      "q75": 20.18,
+      "iqr_width": 6.54,
       "snap_pct_l3": 0.71,
       "snap_velocity": -0.0522,
       "opp_dvp": 0.8358,
       "opp_ypt": 8.055,
       "opp_press_pg": 9.83,
-      "matchup_grade": "TOUGH_UNDER"
-    },
-    {
-      "matchup": "KC@BUF",
-      "player": "Kenneth Walker III",
-      "team": "KC",
-      "opponent": "BUF",
-      "position": "RB",
-      "market": "rush_yds",
-      "q25": 48.09,
-      "q50": 70.81,
-      "q75": 91.56,
-      "iqr_width": 43.47,
-      "snap_pct_l3": 0.733,
-      "snap_velocity": -0.0067,
-      "opp_dvp": 0.8466,
-      "opp_ypt": 6.96,
-      "opp_press_pg": 11.91,
       "matchup_grade": "TOUGH_UNDER"
     },
     {
@@ -604,24 +588,6 @@
       "matchup_grade": "TOUGH_UNDER"
     },
     {
-      "matchup": "KC@BUF",
-      "player": "Josh Allen",
-      "team": "BUF",
-      "opponent": "KC",
-      "position": "QB",
-      "market": "pass_yds",
-      "q25": 194.38,
-      "q50": 235.86,
-      "q75": 294.23,
-      "iqr_width": 99.85,
-      "snap_pct_l3": 0.953,
-      "snap_velocity": -0.0311,
-      "opp_dvp": 0.943,
-      "opp_ypt": 6.62,
-      "opp_press_pg": 8.82,
-      "matchup_grade": "NEUTRAL"
-    },
-    {
       "matchup": "PHI@DAL",
       "player": "Will Shipley",
       "team": "PHI",
@@ -629,7 +595,7 @@
       "position": "RB",
       "market": "rush_att",
       "q25": 2.52,
-      "q50": 4.89,
+      "q50": 4.78,
       "q75": 9.36,
       "iqr_width": 6.84,
       "snap_pct_l3": 0.417,
@@ -638,24 +604,6 @@
       "opp_ypt": 7.377,
       "opp_press_pg": 10.08,
       "matchup_grade": "FAVORABLE_OVER"
-    },
-    {
-      "matchup": "KC@BUF",
-      "player": "Patrick Mahomes",
-      "team": "KC",
-      "opponent": "BUF",
-      "position": "QB",
-      "market": "pass_yds",
-      "q25": 201.22,
-      "q50": 252.26,
-      "q75": 314.82,
-      "iqr_width": 113.61,
-      "snap_pct_l3": 0.963,
-      "snap_velocity": -0.0244,
-      "opp_dvp": 1.0302,
-      "opp_ypt": 6.96,
-      "opp_press_pg": 11.91,
-      "matchup_grade": "NEUTRAL"
     },
     {
       "matchup": "GB@LA",
@@ -682,15 +630,69 @@
       "opponent": "DEN",
       "position": "QB",
       "market": "pass_yds",
-      "q25": 154.08,
-      "q50": 196.65,
-      "q75": 265.34,
-      "iqr_width": 111.27,
+      "q25": 152.24,
+      "q50": 197.6,
+      "q75": 268.87,
+      "iqr_width": 116.64,
       "snap_pct_l3": 0.923,
       "snap_velocity": -0.0433,
       "opp_dvp": 1.076,
       "opp_ypt": 6.871,
       "opp_press_pg": 11.92,
+      "matchup_grade": "NEUTRAL"
+    },
+    {
+      "matchup": "GB@LA",
+      "player": "Jordan Love",
+      "team": "GB",
+      "opponent": "LAR",
+      "position": "QB",
+      "market": "pass_comp",
+      "q25": 16.5,
+      "q50": 18.64,
+      "q75": 23.18,
+      "iqr_width": 6.69,
+      "snap_pct_l3": 0.943,
+      "snap_velocity": -0.0367,
+      "opp_dvp": 0.8455,
+      "opp_ypt": 6.545,
+      "opp_press_pg": 8.92,
+      "matchup_grade": "TOUGH_UNDER"
+    },
+    {
+      "matchup": "KC@BUF",
+      "player": "Dalton Kincaid",
+      "team": "BUF",
+      "opponent": "KC",
+      "position": "TE",
+      "market": "rec_yds",
+      "q25": 12.65,
+      "q50": 27.38,
+      "q75": 43.56,
+      "iqr_width": 30.91,
+      "snap_pct_l3": 0.51,
+      "snap_velocity": -0.1111,
+      "opp_dvp": 1.2019,
+      "opp_ypt": 6.62,
+      "opp_press_pg": 8.82,
+      "matchup_grade": "NEUTRAL"
+    },
+    {
+      "matchup": "CHI@DET",
+      "player": "Jared Goff",
+      "team": "DET",
+      "opponent": "CHI",
+      "position": "QB",
+      "market": "pass_yds",
+      "q25": 227.83,
+      "q50": 262.75,
+      "q75": 320.97,
+      "iqr_width": 93.14,
+      "snap_pct_l3": 0.953,
+      "snap_velocity": -0.0256,
+      "opp_dvp": 1.0016,
+      "opp_ypt": 8.055,
+      "opp_press_pg": 9.83,
       "matchup_grade": "NEUTRAL"
     }
   ],
@@ -725,76 +727,93 @@
       },
       "trench_ridge": {
         "GB": [
-          0.00608,
-          -0.00392
+          0.00607,
+          -0.00389
         ],
         "LA": [
-          0.01223,
-          -0.0255
+          0.01219,
+          -0.02547
         ]
       },
       "injuries": {
-        "GB": [],
-        "LA": []
+        "GB": [
+          "Barryn Sorrell (DE): Questionable",
+          "Christian Watson (WR): Questionable",
+          "Zaire Franklin (LB): Out",
+          "Donovan Jennings (G): Out",
+          "Jager Burton (C): Out"
+        ],
+        "LA": [
+          "Bill Murray (G): Questionable",
+          "Tyler Higbee (TE): Questionable",
+          "Davis Allen (TE): Questionable",
+          "Ty Simpson (QB): Out",
+          "Darryl Peterson III (LB): Out"
+        ]
       },
       "jev_synthesis": {
-        "status": "fallback_neutral",
+        "status": "live_jev_w12",
         "home_cover_situational_tilt": {
-          "choice": "neutral",
+          "type": "choice",
+          "choice": "home",
           "probabilities": {
-            "away": 0.25,
-            "neutral": 0.5,
-            "home": 0.25
-          }
+            "away": 0.39,
+            "neutral": 0.2,
+            "home": 0.41
+          },
+          "confidence": 0.11
         },
         "scoring_tempo_tilt": {
-          "choice": "neutral",
+          "type": "choice",
+          "choice": "higher",
           "probabilities": {
-            "lower": 0.25,
-            "neutral": 0.5,
-            "higher": 0.25
-          }
+            "lower": 0.01,
+            "neutral": 0.43,
+            "higher": 0.56
+          },
+          "confidence": 0.34
         },
         "short_week_upset_risk": {
-          "noul": 0.5
+          "type": "noul",
+          "noul": 0.46
         }
       },
-      "jev_logit_nudge": 0.0,
-      "p_home_cover": 0.4104,
+      "jev_logit_nudge": 0.00272,
+      "p_home_cover": 0.4105,
       "p_home_ci90": [
-        0.3827,
-        0.438
+        0.3829,
+        0.4382
       ],
-      "projected_total": 44.5,
+      "projected_total": 44.86,
       "projected_home_margin": 1.29,
       "side_evaluations": [
         {
           "side": "HOME",
           "selection": "LA -2.5",
           "line": -2.5,
-          "p_mean": 0.4104,
-          "p_low_90": 0.3827,
-          "p_high_90": 0.438,
+          "p_mean": 0.4105,
+          "p_low_90": 0.3829,
+          "p_high_90": 0.4382,
           "approved": false,
           "reasons": [
-            "FAIL_DROPCONNECT_CI_GATE:0.3827<0.5388"
+            "FAIL_DROPCONNECT_CI_GATE:0.3829<0.5388"
           ],
-          "claimed_edge": -0.1134,
+          "claimed_edge": -0.1133,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": -0.1411
+          "conservative_edge_vs_vig": -0.1409
         },
         {
           "side": "AWAY",
           "selection": "GB +2.5",
           "line": 2.5,
-          "p_mean": 0.5896,
-          "p_low_90": 0.562,
-          "p_high_90": 0.6173,
+          "p_mean": 0.5895,
+          "p_low_90": 0.5618,
+          "p_high_90": 0.6171,
           "approved": true,
           "reasons": [],
-          "claimed_edge": 0.0658,
+          "claimed_edge": 0.0657,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": 0.0382
+          "conservative_edge_vs_vig": 0.038
         }
       ],
       "approved_selection": "GB +2.5"
@@ -807,8 +826,8 @@
       "gameday": "2026-11-26",
       "weekday": "Thursday",
       "environment": "indoor_dome",
-      "market_home_spread_fav": -2.5,
-      "market_total": 55.5,
+      "market_home_spread_fav": -1.5,
+      "market_total": 56.5,
       "weather": {
         "temp_f": 70.0,
         "wind_mph": 0.0,
@@ -829,79 +848,96 @@
       },
       "trench_ridge": {
         "CHI": [
-          0.02103,
-          0.02135
+          0.02104,
+          0.02137
         ],
         "DET": [
-          -0.01011,
-          0.01847
+          -0.01012,
+          0.0185
         ]
       },
       "injuries": {
-        "CHI": [],
-        "DET": []
+        "CHI": [
+          "D'Marco Jackson (LB): Questionable",
+          "Tyrique Stevenson Sr. (CB): Questionable",
+          "Kyler Gordon (CB): Out",
+          "Roschon Johnson (RB): Out",
+          "Elijah Hicks (S): Out"
+        ],
+        "DET": [
+          "Skyler Gill-Howard (DT): Injured Reserve",
+          "Ennis Rakestraw Jr. (CB): Out",
+          "Chuck Clark (S): Questionable",
+          "DJ Wonnum (LB): Questionable",
+          "Cade Mays (C): Injured Reserve"
+        ]
       },
       "jev_synthesis": {
-        "status": "fallback_neutral",
+        "status": "live_jev_w12",
         "home_cover_situational_tilt": {
-          "choice": "neutral",
+          "type": "choice",
+          "choice": "home",
           "probabilities": {
-            "away": 0.25,
-            "neutral": 0.5,
-            "home": 0.25
-          }
+            "away": 0.32,
+            "neutral": 0.34,
+            "home": 0.34
+          },
+          "confidence": 0.01
         },
         "scoring_tempo_tilt": {
-          "choice": "neutral",
+          "type": "choice",
+          "choice": "higher",
           "probabilities": {
-            "lower": 0.25,
-            "neutral": 0.5,
-            "higher": 0.25
-          }
+            "lower": 0.01,
+            "neutral": 0.24,
+            "higher": 0.75
+          },
+          "confidence": 0.62
         },
         "short_week_upset_risk": {
-          "noul": 0.5
+          "type": "noul",
+          "noul": 0.67
         }
       },
-      "jev_logit_nudge": 0.0,
-      "p_home_cover": 0.4096,
+      "jev_logit_nudge": 0.00636,
+      "p_home_cover": 0.4102,
       "p_home_ci90": [
-        0.382,
-        0.4372
+        0.3827,
+        0.4378
       ],
-      "projected_total": 55.5,
-      "projected_home_margin": -3.72,
+      "projected_total": 56.98,
+      "projected_home_margin": -2.71,
       "side_evaluations": [
         {
           "side": "HOME",
-          "selection": "DET +2.5",
-          "line": 2.5,
-          "p_mean": 0.4096,
-          "p_low_90": 0.382,
-          "p_high_90": 0.4372,
+          "selection": "DET +1.5",
+          "line": 1.5,
+          "p_mean": 0.4102,
+          "p_low_90": 0.3827,
+          "p_high_90": 0.4378,
           "approved": false,
           "reasons": [
-            "FAIL_DROPCONNECT_CI_GATE:0.3820<0.5388"
+            "FAIL_DROPCONNECT_CI_GATE:0.3827<0.5388"
           ],
-          "claimed_edge": -0.1142,
+          "claimed_edge": -0.1136,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": -0.1418
+          "conservative_edge_vs_vig": -0.1411
         },
         {
           "side": "AWAY",
-          "selection": "CHI -2.5",
-          "line": -2.5,
-          "p_mean": 0.5904,
-          "p_low_90": 0.5628,
-          "p_high_90": 0.618,
+          "selection": "CHI -1.5",
+          "line": -1.5,
+          "p_mean": 0.5898,
+          "p_low_90": 0.5622,
+          "p_high_90": 0.6173,
           "approved": true,
           "reasons": [],
-          "claimed_edge": 0.0666,
+          "claimed_edge": 0.066,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": 0.039
+          "conservative_edge_vs_vig": 0.0384
         }
       ],
-      "approved_selection": "CHI -2.5"
+      "approved_selection": "CHI -1.5"
     },
     {
       "game_id": "2026_12_PHI_DAL",
@@ -912,7 +948,7 @@
       "weekday": "Thursday",
       "environment": "indoor_dome",
       "market_home_spread_fav": 8.5,
-      "market_total": 48.5,
+      "market_total": 49.5,
       "weather": {
         "temp_f": 70.0,
         "wind_mph": 0.0,
@@ -933,76 +969,93 @@
       },
       "trench_ridge": {
         "PHI": [
-          -0.01824,
-          -0.02748
+          -0.01828,
+          -0.02734
         ],
         "DAL": [
-          0.01342,
+          0.0134,
           -0.01477
         ]
       },
       "injuries": {
-        "PHI": [],
-        "DAL": []
+        "PHI": [
+          "Arnold Ebiketie (LB): Out",
+          "Jonathan Jones (CB): Out",
+          "Zack Baun (LB): Injured Reserve",
+          "Dontayvion Wicks (WR): Injured Reserve",
+          "Jalen Hurts (QB): Injured Reserve"
+        ],
+        "DAL": [
+          "Devin Moore (CB): Injured Reserve",
+          "P.J. Locke (S): Out",
+          "Jonathan Mingo (WR): Out",
+          "Jalen Thompson (S): Questionable",
+          "Jake Ferguson (TE): Out"
+        ]
       },
       "jev_synthesis": {
-        "status": "fallback_neutral",
+        "status": "live_jev_w12",
         "home_cover_situational_tilt": {
-          "choice": "neutral",
+          "type": "choice",
+          "choice": "home",
           "probabilities": {
-            "away": 0.25,
-            "neutral": 0.5,
-            "home": 0.25
-          }
+            "away": 0.18,
+            "neutral": 0.15,
+            "home": 0.67
+          },
+          "confidence": 0.5
         },
         "scoring_tempo_tilt": {
-          "choice": "neutral",
+          "type": "choice",
+          "choice": "higher",
           "probabilities": {
-            "lower": 0.25,
-            "neutral": 0.5,
-            "higher": 0.25
-          }
+            "lower": 0.05,
+            "neutral": 0.47,
+            "higher": 0.48
+          },
+          "confidence": 0.22
         },
         "short_week_upset_risk": {
-          "noul": 0.5
+          "type": "noul",
+          "noul": 0.75
         }
       },
-      "jev_logit_nudge": 0.0,
-      "p_home_cover": 0.4111,
+      "jev_logit_nudge": 0.0322,
+      "p_home_cover": 0.4133,
       "p_home_ci90": [
-        0.3835,
-        0.4387
+        0.3857,
+        0.4409
       ],
-      "projected_total": 48.5,
-      "projected_home_margin": 7.3,
+      "projected_total": 49.78,
+      "projected_home_margin": 7.33,
       "side_evaluations": [
         {
           "side": "HOME",
           "selection": "DAL -8.5",
           "line": -8.5,
-          "p_mean": 0.4111,
-          "p_low_90": 0.3835,
-          "p_high_90": 0.4387,
+          "p_mean": 0.4133,
+          "p_low_90": 0.3857,
+          "p_high_90": 0.4409,
           "approved": false,
           "reasons": [
-            "FAIL_DROPCONNECT_CI_GATE:0.3835<0.5388"
+            "FAIL_DROPCONNECT_CI_GATE:0.3857<0.5388"
           ],
-          "claimed_edge": -0.1127,
+          "claimed_edge": -0.1105,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": -0.1403
+          "conservative_edge_vs_vig": -0.1381
         },
         {
           "side": "AWAY",
           "selection": "PHI +8.5",
           "line": 8.5,
-          "p_mean": 0.5889,
-          "p_low_90": 0.5613,
-          "p_high_90": 0.6165,
+          "p_mean": 0.5867,
+          "p_low_90": 0.5591,
+          "p_high_90": 0.6143,
           "approved": true,
           "reasons": [],
-          "claimed_edge": 0.0651,
+          "claimed_edge": 0.0629,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": 0.0375
+          "conservative_edge_vs_vig": 0.0353
         }
       ],
       "approved_selection": "PHI +8.5"
@@ -1016,16 +1069,16 @@
       "weekday": "Thursday",
       "environment": "outdoor",
       "market_home_spread_fav": 3.0,
-      "market_total": 48.5,
+      "market_total": 45.5,
       "weather": {
-        "temp_f": 40.0,
-        "wind_mph": 10.0,
+        "temp_f": 36.8,
+        "wind_mph": 16.1,
         "indoor_neutral": 0.0,
-        "air_density_ratio": 1.0501,
-        "drag_coeff": 0.1882,
-        "passing_suppression_index": 0.0515,
-        "kicking_difficulty_index": 0.1167,
-        "expected_total_drop_pts": -0.541
+        "air_density_ratio": 1.0569,
+        "drag_coeff": 0.2276,
+        "passing_suppression_index": 0.205,
+        "kicking_difficulty_index": 0.3539,
+        "expected_total_drop_pts": -3.8411
       },
       "rest": {
         "away_days": 5.0,
@@ -1037,78 +1090,95 @@
       },
       "trench_ridge": {
         "KC": [
-          -0.00394,
-          -0.01858
+          -0.00396,
+          -0.01856
         ],
         "BUF": [
-          0.0167,
-          0.03853
+          0.01666,
+          0.03855
         ]
       },
       "injuries": {
-        "KC": [],
-        "BUF": []
+        "KC": [
+          "Peter Woods (DT): Questionable",
+          "Omarr Norman-Lott (DT): Out",
+          "Jaylon Moore (OT): Out",
+          "Noah Gray (TE): Questionable",
+          "Kenneth Walker III (RB): Out"
+        ],
+        "BUF": [
+          "T.J. Sanders (DT): Questionable",
+          "Dorian Williams (LB): Questionable",
+          "Christian Benford (CB): Questionable",
+          "Dalton Kincaid (TE): Questionable",
+          "O'Cyrus Torrence (G): Questionable"
+        ]
       },
       "jev_synthesis": {
-        "status": "fallback_neutral",
+        "status": "live_jev_w12",
         "home_cover_situational_tilt": {
-          "choice": "neutral",
+          "type": "choice",
+          "choice": "home",
           "probabilities": {
-            "away": 0.25,
-            "neutral": 0.5,
-            "home": 0.25
-          }
+            "away": 0.07,
+            "neutral": 0.11,
+            "home": 0.82
+          },
+          "confidence": 0.73
         },
         "scoring_tempo_tilt": {
-          "choice": "neutral",
+          "type": "choice",
+          "choice": "lower",
           "probabilities": {
-            "lower": 0.25,
-            "neutral": 0.5,
-            "higher": 0.25
-          }
+            "lower": 1.0,
+            "neutral": 0.0,
+            "higher": 0.0
+          },
+          "confidence": 1.0
         },
         "short_week_upset_risk": {
-          "noul": 0.5
+          "type": "noul",
+          "noul": 0.65
         }
       },
-      "jev_logit_nudge": 0.0,
-      "p_home_cover": 0.5033,
+      "jev_logit_nudge": 0.0558,
+      "p_home_cover": 0.5083,
       "p_home_ci90": [
-        0.4881,
-        0.5185
+        0.4931,
+        0.5236
       ],
-      "projected_total": 47.96,
-      "projected_home_margin": 3.04,
+      "projected_total": 41.01,
+      "projected_home_margin": 3.11,
       "side_evaluations": [
         {
           "side": "HOME",
           "selection": "BUF -3",
           "line": -3.0,
-          "p_mean": 0.5033,
-          "p_low_90": 0.4881,
-          "p_high_90": 0.5185,
+          "p_mean": 0.5083,
+          "p_low_90": 0.4931,
+          "p_high_90": 0.5236,
           "approved": false,
           "reasons": [
-            "FAIL_DROPCONNECT_CI_GATE:0.4881<0.5388"
+            "FAIL_DROPCONNECT_CI_GATE:0.4931<0.5388"
           ],
-          "claimed_edge": -0.0205,
+          "claimed_edge": -0.0155,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": -0.0357
+          "conservative_edge_vs_vig": -0.0307
         },
         {
           "side": "AWAY",
           "selection": "KC +3",
           "line": 3.0,
-          "p_mean": 0.4967,
-          "p_low_90": 0.4815,
-          "p_high_90": 0.5119,
+          "p_mean": 0.4917,
+          "p_low_90": 0.4764,
+          "p_high_90": 0.5069,
           "approved": false,
           "reasons": [
-            "FAIL_DROPCONNECT_CI_GATE:0.4815<0.5388"
+            "FAIL_DROPCONNECT_CI_GATE:0.4764<0.5388"
           ],
-          "claimed_edge": -0.0271,
+          "claimed_edge": -0.0321,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": -0.0423
+          "conservative_edge_vs_vig": -0.0474
         }
       ],
       "approved_selection": "PASS"
@@ -1121,17 +1191,17 @@
       "gameday": "2026-11-27",
       "weekday": "Friday",
       "environment": "outdoor",
-      "market_home_spread_fav": -3.0,
-      "market_total": 38.5,
+      "market_home_spread_fav": -4.5,
+      "market_total": 36.5,
       "weather": {
-        "temp_f": 40.0,
-        "wind_mph": 10.0,
+        "temp_f": 41.7,
+        "wind_mph": 11.7,
         "indoor_neutral": 0.0,
-        "air_density_ratio": 1.0501,
-        "drag_coeff": 0.1882,
-        "passing_suppression_index": 0.0515,
-        "kicking_difficulty_index": 0.1167,
-        "expected_total_drop_pts": -0.541
+        "air_density_ratio": 1.0465,
+        "drag_coeff": 0.1981,
+        "passing_suppression_index": 0.0935,
+        "kicking_difficulty_index": 0.1828,
+        "expected_total_drop_pts": -1.4607
       },
       "rest": {
         "away_days": 5.0,
@@ -1143,78 +1213,95 @@
       },
       "trench_ridge": {
         "DEN": [
-          0.04246,
-          0.02966
+          0.04242,
+          0.02969
         ],
         "PIT": [
-          0.00445,
-          -0.01226
+          0.00622,
+          -0.01223
         ]
       },
       "injuries": {
-        "DEN": [],
-        "PIT": []
+        "DEN": [
+          "Sai'vion Jones (DE): Out",
+          "Taylor Rapp (S): Out",
+          "J.K. Dobbins (RB): Suspension",
+          "Jonah Elliss (LB): Injured Reserve",
+          "Tyler Badie (RB): Injured Reserve"
+        ],
+        "PIT": [
+          "DeShon Elliott (S): Questionable",
+          "Michael Pittman Jr. (WR): Injured Reserve",
+          "Cole Holcomb (LB): Questionable",
+          "Gennings Dunker (G): Injured Reserve",
+          "Nick Herbig (LB): Questionable"
+        ]
       },
       "jev_synthesis": {
-        "status": "fallback_neutral",
+        "status": "live_jev_w12",
         "home_cover_situational_tilt": {
-          "choice": "neutral",
+          "type": "choice",
+          "choice": "home",
           "probabilities": {
-            "away": 0.25,
-            "neutral": 0.5,
-            "home": 0.25
-          }
+            "away": 0.18,
+            "neutral": 0.24,
+            "home": 0.58
+          },
+          "confidence": 0.37
         },
         "scoring_tempo_tilt": {
-          "choice": "neutral",
+          "type": "choice",
+          "choice": "lower",
           "probabilities": {
-            "lower": 0.25,
-            "neutral": 0.5,
-            "higher": 0.25
-          }
+            "lower": 0.99,
+            "neutral": 0.01,
+            "higher": 0.0
+          },
+          "confidence": 0.98
         },
         "short_week_upset_risk": {
-          "noul": 0.5
+          "type": "noul",
+          "noul": 0.59
         }
       },
-      "jev_logit_nudge": 0.0,
-      "p_home_cover": 0.5033,
+      "jev_logit_nudge": 0.03452,
+      "p_home_cover": 0.5064,
       "p_home_ci90": [
-        0.4881,
-        0.5185
+        0.4912,
+        0.5216
       ],
-      "projected_total": 37.96,
-      "projected_home_margin": -2.96,
+      "projected_total": 34.4,
+      "projected_home_margin": -4.41,
       "side_evaluations": [
         {
           "side": "HOME",
-          "selection": "PIT +3",
-          "line": 3.0,
-          "p_mean": 0.5033,
-          "p_low_90": 0.4881,
-          "p_high_90": 0.5185,
+          "selection": "PIT +4.5",
+          "line": 4.5,
+          "p_mean": 0.5064,
+          "p_low_90": 0.4912,
+          "p_high_90": 0.5216,
           "approved": false,
           "reasons": [
-            "FAIL_DROPCONNECT_CI_GATE:0.4881<0.5388"
+            "FAIL_DROPCONNECT_CI_GATE:0.4912<0.5388"
           ],
-          "claimed_edge": -0.0205,
+          "claimed_edge": -0.0174,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": -0.0357
+          "conservative_edge_vs_vig": -0.0326
         },
         {
           "side": "AWAY",
-          "selection": "DEN -3",
-          "line": -3.0,
-          "p_mean": 0.4967,
-          "p_low_90": 0.4815,
-          "p_high_90": 0.5119,
+          "selection": "DEN -4.5",
+          "line": -4.5,
+          "p_mean": 0.4936,
+          "p_low_90": 0.4784,
+          "p_high_90": 0.5088,
           "approved": false,
           "reasons": [
-            "FAIL_DROPCONNECT_CI_GATE:0.4815<0.5388"
+            "FAIL_DROPCONNECT_CI_GATE:0.4784<0.5388"
           ],
-          "claimed_edge": -0.0271,
+          "claimed_edge": -0.0302,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": -0.0423
+          "conservative_edge_vs_vig": -0.0454
         }
       ],
       "approved_selection": "PASS"

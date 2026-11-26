@@ -1,5 +1,6 @@
 {
   "schema": "gse-game-ts-overlay-receipt-v1",
+  "coachFirstMode": true,
   "season": 2026,
   "week": 12,
   "matchup": "KC@BUF",
@@ -20,27 +21,27 @@
   },
   "mcpCognitiveRouter": {
     "contextMaskWords": [
-      255,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      16781567,
+      65536,
+      1073741825,
+      4194304,
+      16,
+      65537,
+      262144,
+      1073807360,
+      276824064
     ],
     "stageCSelectedCount": 20,
     "jamesSteinShrinkage": 0,
     "clampedLogOddsDelta": 0.0036,
     "clamped": false,
-    "mpRankShrinkage": 0.97443
+    "mpRankShrinkage": 0.95531
   },
   "masterSituationalOverlay": {
-    "streamsExecutedCount": 15,
-    "streamsTotalCount": 21,
+    "streamsExecutedCount": 18,
+    "streamsTotalCount": 30,
     "situational80EvaluatedCount": 72,
-    "zeroOrphanModulesCount": 146,
+    "zeroOrphanModulesCount": 154,
     "conformalAbstentionVerdict": "ABSTAIN_CONFORMAL"
   },
   "corpusGrounding": {
@@ -139,6 +140,6 @@
       "adjustmentUtc": "2026-11-26T23:50:00.000Z"
     }
   },
-  "generatedUtc": "2026-11-25T23:57:26.548Z",
-  "merkleHash": "f5814b6c6f91eb9dd0b70775dd3fda18d6517d7abac6e503f4600e83ad1244e3"
+  "generatedUtc": "2026-11-26T14:31:35.867Z",
+  "merkleHash": "0df355f79b8b2ae56ece3f849bc11dc4b4bd555f8271f31a7e40c794221d8cb6"
 }

@@ -2,7 +2,7 @@
   "schema": "gse.slate_breaking_news_turbulence.v2",
   "signal_catalog_version": "v2.0_37_signals",
   "signal_catalog_count": 37,
-  "generated_at_utc": "2026-11-26T03:02:48.935380+00:00",
+  "generated_at_utc": "2026-11-26T14:30:23.622368+00:00",
   "teams_scanned": 32,
   "teams_with_signals": [
     "ARI",
@@ -11,7 +11,6 @@
     "BUF",
     "CAR",
     "CHI",
-    "CIN",
     "CLE",
     "DAL",
     "DEN",
@@ -51,7 +50,6 @@
     "IND",
     "KC",
     "LAC",
-    "LAR",
     "LV",
     "MIA",
     "NE",
@@ -61,6 +59,7 @@
   "elevated_teams": [
     "ATL",
     "JAX",
+    "LAR",
     "MIN",
     "NO",
     "NYJ",
@@ -659,7 +658,7 @@
           "weight": 0.22,
           "scale": 1.0,
           "block_eligible": false,
-          "evidence": "Outdoor wind=24.0mph temp=36.9F precip=0.10in",
+          "evidence": "Outdoor wind=19.0mph temp=37.3F precip=0.30in",
           "players": [],
           "off_epa": -0.02,
           "def_epa": 0.0,
@@ -713,6 +712,12 @@
       "acute_out_players": [],
       "questionable_cluster_players": [
         {
+          "name": "T.J. Sanders",
+          "team": "BUF",
+          "position": "DT",
+          "status": "QUESTIONABLE"
+        },
+        {
           "name": "Dorian Williams",
           "team": "BUF",
           "position": "LB",
@@ -728,12 +733,6 @@
           "name": "Dalton Kincaid",
           "team": "BUF",
           "position": "TE",
-          "status": "QUESTIONABLE"
-        },
-        {
-          "name": "T.J. Sanders",
-          "team": "BUF",
-          "position": "DT",
           "status": "QUESTIONABLE"
         },
         {
@@ -875,8 +874,7 @@
       "audit_ignored_transactions": [
         "PRACTICE_SQUAD_CHURN: Signed DT C.J. Ravenell to the practice squad.",
         "PRACTICE_SQUAD_CHURN: Activated CB Michael Jackson from injured reserve. Placed LB Isaiah Simmons on injured reserve. Activated LBs Nick Hampton and Ja'Markis Wes",
-        "PRACTICE_SQUAD_CHURN: Released WR Ihmir Smith-Marsette from the practice squad injured reserve with an injury settlement.",
-        "PRACTICE_SQUAD_CHURN: Signed OT Albert Reese to the practice squad. Released OT Da'Metrius Weatherspoon from the practice squad."
+        "PRACTICE_SQUAD_CHURN: Released WR Ihmir Smith-Marsette from the practice squad injured reserve with an injury settlement."
       ],
       "player_usage_alerts": [],
       "matched_transactions": [],
@@ -1088,15 +1086,15 @@
       ],
       "questionable_cluster_players": [
         {
-          "name": "Tyrique Stevenson Sr.",
-          "team": "CHI",
-          "position": "CB",
-          "status": "QUESTIONABLE"
-        },
-        {
           "name": "D'Marco Jackson",
           "team": "CHI",
           "position": "LB",
+          "status": "QUESTIONABLE"
+        },
+        {
+          "name": "Tyrique Stevenson Sr.",
+          "team": "CHI",
+          "position": "CB",
           "status": "QUESTIONABLE"
         }
       ],
@@ -1147,34 +1145,11 @@
       "signal_catalog_version": "v2.0_37_signals",
       "signals_evaluated_count": 37,
       "team": "CIN",
-      "turbulence_score": 0.0,
-      "net_turbulence_score": -0.04,
+      "turbulence_score": 0,
+      "net_turbulence_score": 0,
       "severity": "NORMAL",
-      "flags": [
-        "DESIGNATED_TO_RETURN_PRACTICE_WINDOW"
-      ],
-      "triggered_signals": [
-        {
-          "id": "DESIGNATED_TO_RETURN_PRACTICE_WINDOW",
-          "family": "POSITIVE_ACTIVATIONS",
-          "side": "informational",
-          "weight": -0.04,
-          "scale": 1.0,
-          "block_eligible": false,
-          "evidence": "Designated LB Swayze Bozeman to return from injured reserve.",
-          "players": [
-            "Swayze Bozeman"
-          ],
-          "off_epa": 0.0,
-          "def_epa": 0.0,
-          "sack_mult": 0.0,
-          "int_mult": 0.0,
-          "def_sack_mult": 0.0,
-          "pass_rate": 0.0,
-          "fg_prob": 0.0,
-          "cqr": 0.02
-        }
-      ],
+      "flags": [],
+      "triggered_signals": [],
       "released_players": [],
       "suspended_players": [],
       "reinstated_players": [],
@@ -1194,15 +1169,15 @@
       "player_usage_alerts": [],
       "matched_transactions": [],
       "matched_headlines": [],
-      "off_epa_penalty": 0.0,
-      "off_epa_delta": 0.0,
-      "def_epa_delta": 0.0,
-      "sack_rate_mult_delta": 0.0,
-      "int_rate_mult_delta": 0.0,
-      "def_sack_rate_mult_delta": 0.0,
-      "pass_rate_delta": 0.0,
-      "fg_make_prob_delta": 0.0,
-      "cqr_interval_width_mult": 1.02,
+      "off_epa_penalty": 0,
+      "off_epa_delta": 0,
+      "def_epa_delta": 0,
+      "sack_rate_mult_delta": 0,
+      "int_rate_mult_delta": 0,
+      "def_sack_rate_mult_delta": 0,
+      "pass_rate_delta": 0,
+      "fg_make_prob_delta": 0,
+      "cqr_interval_width_mult": 1.0,
       "block_backing_turbulent_team": false,
       "block_backing_reason": "",
       "schedule_context": {
@@ -1224,7 +1199,7 @@
         "win_pct": 0.7,
         "departed_oc_grudge": false
       },
-      "live_context_brief": "Severity NORMAL (1 signals: DESIGNATED_TO_RETURN_PRACTICE_WINDOW): off_epa +0.0000, def_epa +0.0000."
+      "live_context_brief": "CIN breaking news & situational status NORMAL."
     },
     "CLE": {
       "schema": "gse.team_turbulence_signal.v2",
@@ -1357,9 +1332,7 @@
           "status": "QUESTIONABLE"
         }
       ],
-      "audit_ignored_transactions": [
-        "PRACTICE_SQUAD_CHURN: Signed TE Carsen Ryan to the practice squad."
-      ],
+      "audit_ignored_transactions": [],
       "player_usage_alerts": [],
       "matched_transactions": [],
       "matched_headlines": [],
@@ -1605,8 +1578,7 @@
       ],
       "audit_ignored_transactions": [
         "PRACTICE_SQUAD_CHURN: Reinstated S Jalen Thompson from injured reserve. Elevated RB Jashaun Corbin from the practice squad to the active roster.",
-        "PRACTICE_SQUAD_CHURN: Placed CB DaRon Bland on injured reserve. Elevated RB Jashaun Corbin and CB Derion Kendrick from the practice squad.",
-        "PRACTICE_SQUAD_CHURN: Signed G Jake Kubas and OLB Bralen Trice to the practice squad."
+        "PRACTICE_SQUAD_CHURN: Placed CB DaRon Bland on injured reserve. Elevated RB Jashaun Corbin and CB Derion Kendrick from the practice squad."
       ],
       "player_usage_alerts": [],
       "matched_transactions": [],
@@ -1656,8 +1628,8 @@
       "flags": [
         "CONDUCT_DETRIMENTAL_TEAM_SUSPENSION",
         "RB1_OUT_SUSPENDED_OR_CONCUSSION",
-        "DEF_SECONDARY_CB_S_OUT_OR_IR",
         "DEF_FRONT_EDGE_DL_LB_OUT_OR_IR",
+        "DEF_SECONDARY_CB_S_OUT_OR_IR",
         "CROSS_COUNTRY_CIRCADIAN_OR_ALTITUDE_SHOCK",
         "SHORT_WEEK_COMPOUNDING"
       ],
@@ -1703,26 +1675,6 @@
           "cqr": 0.06
         },
         {
-          "id": "DEF_SECONDARY_CB_S_OUT_OR_IR",
-          "family": "SKILL_TRENCH_SHOCKS",
-          "side": "defense_secondary",
-          "weight": 0.24,
-          "scale": 1.0,
-          "block_eligible": false,
-          "evidence": "Taylor Rapp (S Out; safety deep-shell nuance applied)",
-          "players": [
-            "Taylor Rapp"
-          ],
-          "off_epa": 0.0,
-          "def_epa": 0.022,
-          "sack_mult": 0.0,
-          "int_mult": 0.0,
-          "def_sack_mult": -0.03,
-          "pass_rate": 0.0,
-          "fg_prob": 0.0,
-          "cqr": 0.06
-        },
-        {
           "id": "DEF_FRONT_EDGE_DL_LB_OUT_OR_IR",
           "family": "SKILL_TRENCH_SHOCKS",
           "side": "defense_front",
@@ -1741,6 +1693,26 @@
           "pass_rate": 0.0,
           "fg_prob": 0.0,
           "cqr": 0.05
+        },
+        {
+          "id": "DEF_SECONDARY_CB_S_OUT_OR_IR",
+          "family": "SKILL_TRENCH_SHOCKS",
+          "side": "defense_secondary",
+          "weight": 0.24,
+          "scale": 1.0,
+          "block_eligible": false,
+          "evidence": "Taylor Rapp (S Out; safety deep-shell nuance applied)",
+          "players": [
+            "Taylor Rapp"
+          ],
+          "off_epa": 0.0,
+          "def_epa": 0.022,
+          "sack_mult": 0.0,
+          "int_mult": 0.0,
+          "def_sack_mult": -0.03,
+          "pass_rate": 0.0,
+          "fg_prob": 0.0,
+          "cqr": 0.06
         },
         {
           "id": "CROSS_COUNTRY_CIRCADIAN_OR_ALTITUDE_SHOCK",
@@ -1791,15 +1763,15 @@
       "reinstated_players": [],
       "acute_out_players": [
         {
-          "name": "Taylor Rapp",
-          "team": "DEN",
-          "position": "S",
-          "status": "OUT"
-        },
-        {
           "name": "Sai'vion Jones",
           "team": "DEN",
           "position": "DE",
+          "status": "OUT"
+        },
+        {
+          "name": "Taylor Rapp",
+          "team": "DEN",
+          "position": "S",
           "status": "OUT"
         }
       ],
@@ -1845,7 +1817,7 @@
         "win_pct": 0.8,
         "departed_oc_grudge": false
       },
-      "live_context_brief": "DEN suspended: J.K. Dobbins one game. DEN acute out/IR: Taylor Rapp, Sai'vion Jones. DEN news: Broncos' Sean Payton: J.K. Dobbins suspended one game for detrimental conduct. Severity CRITICAL (score=1.00): off_epa -0.0600, def_epa +0.0650, CQR 1.35x, block backing DEN."
+      "live_context_brief": "DEN suspended: J.K. Dobbins one game. DEN acute out/IR: Sai'vion Jones, Taylor Rapp. DEN news: Broncos' Sean Payton: J.K. Dobbins suspended one game for detrimental conduct. Severity CRITICAL (score=1.00): off_epa -0.0600, def_epa +0.0650, CQR 1.35x, block backing DEN."
     },
     "DET": {
       "schema": "gse.team_turbulence_signal.v2",
@@ -2188,7 +2160,7 @@
           "weight": 0.28,
           "scale": 1.0,
           "block_eligible": false,
-          "evidence": "6 Out/Doubtful + 1 Questionable on active report",
+          "evidence": "6 Out/Doubtful + 2 Questionable on active report",
           "players": [],
           "off_epa": -0.016,
           "def_epa": 0.016,
@@ -2285,6 +2257,12 @@
         }
       ],
       "questionable_cluster_players": [
+        {
+          "name": "Barryn Sorrell",
+          "team": "GB",
+          "position": "DE",
+          "status": "QUESTIONABLE"
+        },
         {
           "name": "Christian Watson",
           "team": "GB",
@@ -2510,8 +2488,7 @@
       ],
       "audit_ignored_transactions": [
         "PRACTICE_SQUAD_CHURN: Signed DT Junior Tafuna and WR Daniel Sobkowicz to the practice squad. Released RB Dare Ogunbowale from the practice squad.",
-        "PRACTICE_SQUAD_CHURN: Placed DE Chris Braswell on the practice squad injured list.",
-        "PRACTICE_SQUAD_CHURN: Activated CB Jaylin Smith from injured reserve. Elevated LBs Chris Braswell and Chad Muma from the practice squad to the active roster."
+        "PRACTICE_SQUAD_CHURN: Placed DE Chris Braswell on the practice squad injured list."
       ],
       "player_usage_alerts": [],
       "matched_transactions": [],
@@ -2713,8 +2690,7 @@
       "audit_ignored_transactions": [
         "PRACTICE_SQUAD_CHURN: Waived T Charlie Heck. Signed QB Shane Buechele from Buffalo's practice squad and DE Carl Lawson from the practice squad to the active roste",
         "PRACTICE_SQUAD_CHURN: Signed RB Eric Gray to the practice squad.",
-        "DEPTH_QB_TRANSACTION: Released QB Daniel Jones. Released LS Jacob Bobenmoyer. Waived QB Daniel Jones.",
-        "PRACTICE_SQUAD_CHURN: Elevated DB Natrone Brooks and G Reid Holskey from the practice squad to the active roster. Designated LB Swayze Bozeman to return to injure"
+        "DEPTH_QB_TRANSACTION: Released QB Daniel Jones. Released LS Jacob Bobenmoyer. Waived QB Daniel Jones."
       ],
       "player_usage_alerts": [],
       "matched_transactions": [],
@@ -3075,7 +3051,7 @@
           "weight": 0.22,
           "scale": 1.0,
           "block_eligible": false,
-          "evidence": "Outdoor wind=24.0mph temp=36.9F precip=0.10in",
+          "evidence": "Outdoor wind=19.0mph temp=37.3F precip=0.30in",
           "players": [],
           "off_epa": -0.02,
           "def_epa": 0.0,
@@ -3136,15 +3112,15 @@
       ],
       "questionable_cluster_players": [
         {
-          "name": "Noah Gray",
-          "team": "KC",
-          "position": "TE",
-          "status": "QUESTIONABLE"
-        },
-        {
           "name": "Peter Woods",
           "team": "KC",
           "position": "DT",
+          "status": "QUESTIONABLE"
+        },
+        {
+          "name": "Noah Gray",
+          "team": "KC",
+          "position": "TE",
           "status": "QUESTIONABLE"
         }
       ],
@@ -3305,6 +3281,12 @@
       "acute_out_players": [],
       "questionable_cluster_players": [
         {
+          "name": "Akheem Mesidor",
+          "team": "LAC",
+          "position": "LB",
+          "status": "QUESTIONABLE"
+        },
+        {
           "name": "Tuli Tuipulotu",
           "team": "LAC",
           "position": "LB",
@@ -3363,18 +3345,11 @@
           "team": "LAC",
           "position": "S",
           "status": "QUESTIONABLE"
-        },
-        {
-          "name": "Akheem Mesidor",
-          "team": "LAC",
-          "position": "LB",
-          "status": "QUESTIONABLE"
         }
       ],
       "audit_ignored_transactions": [
         "PRACTICE_SQUAD_CHURN: Waived WR Theo Wease. Signed RB Ian Wheeler to the practice squad. Released TE Josiah Deguara from the practice squad.",
-        "PRACTICE_SQUAD_CHURN: Activated OL Trey Pipkins form injured reserve. Placed DB Rodney shelley on injured reserve. Elevated DB Jalyn Armour-Davis from the practic",
-        "PRACTICE_SQUAD_CHURN: Signed TE Josiah Deguara to the practice squad. Released G Daniel Brunskill from the practice squad."
+        "PRACTICE_SQUAD_CHURN: Activated OL Trey Pipkins form injured reserve. Placed DB Rodney shelley on injured reserve. Elevated DB Jalyn Armour-Davis from the practic"
       ],
       "player_usage_alerts": [],
       "matched_transactions": [],
@@ -3418,58 +3393,16 @@
       "signal_catalog_version": "v2.0_37_signals",
       "signals_evaluated_count": 37,
       "team": "LAR",
-      "turbulence_score": 1.0,
-      "net_turbulence_score": 1.0,
-      "severity": "CRITICAL",
+      "turbulence_score": 0.62,
+      "net_turbulence_score": 0.52,
+      "severity": "ELEVATED",
       "flags": [
-        "LEAGUE_SUSPENSION_POLICY_VIOLATION",
-        "WR1_OR_TE1_OUT_OR_IR_MIDWEEK",
         "DEF_FRONT_EDGE_DL_LB_OUT_OR_IR",
         "OL_STARTER_OUT_OR_IR_MIDWEEK",
         "STARTER_CLUSTER_INJURY_WAVE",
         "POST_BYE_PREPARATION_BOOST"
       ],
       "triggered_signals": [
-        {
-          "id": "LEAGUE_SUSPENSION_POLICY_VIOLATION",
-          "family": "DISCIPLINE_OFF_FIELD",
-          "side": "position_routed",
-          "weight": 0.26,
-          "scale": 1.0,
-          "block_eligible": false,
-          "evidence": "Placed WR Puka Nacua on the reserve/suspended list.",
-          "players": [
-            "Puka Nacua"
-          ],
-          "off_epa": -0.016,
-          "def_epa": 0.008,
-          "sack_mult": 0.02,
-          "int_mult": 0.02,
-          "def_sack_mult": 0.0,
-          "pass_rate": 0.0,
-          "fg_prob": 0.0,
-          "cqr": 0.07
-        },
-        {
-          "id": "WR1_OR_TE1_OUT_OR_IR_MIDWEEK",
-          "family": "SKILL_TRENCH_SHOCKS",
-          "side": "offense_pass",
-          "weight": 0.28,
-          "scale": 1.0,
-          "block_eligible": false,
-          "evidence": "Placed WR Puka Nacua on the reserve/suspended list.",
-          "players": [
-            "Puka Nacua"
-          ],
-          "off_epa": -0.022,
-          "def_epa": 0.0,
-          "sack_mult": 0.03,
-          "int_mult": 0.04,
-          "def_sack_mult": 0.0,
-          "pass_rate": -0.018,
-          "fg_prob": 0.0,
-          "cqr": 0.07
-        },
         {
           "id": "DEF_FRONT_EDGE_DL_LB_OUT_OR_IR",
           "family": "SKILL_TRENCH_SHOCKS",
@@ -3520,7 +3453,7 @@
           "weight": 0.28,
           "scale": 1.0,
           "block_eligible": false,
-          "evidence": "6 Out/Doubtful + 1 Questionable on active report",
+          "evidence": "6 Out/Doubtful + 3 Questionable on active report",
           "players": [],
           "off_epa": -0.016,
           "def_epa": 0.016,
@@ -3551,14 +3484,7 @@
         }
       ],
       "released_players": [],
-      "suspended_players": [
-        {
-          "name": "Puka Nacua",
-          "team": "LAR",
-          "position": "WR",
-          "status": "SUSPENDED"
-        }
-      ],
+      "suspended_players": [],
       "reinstated_players": [],
       "acute_out_players": [
         {
@@ -3600,6 +3526,18 @@
       ],
       "questionable_cluster_players": [
         {
+          "name": "Bill Murray",
+          "team": "LAR",
+          "position": "G",
+          "status": "QUESTIONABLE"
+        },
+        {
+          "name": "Tyler Higbee",
+          "team": "LAR",
+          "position": "TE",
+          "status": "QUESTIONABLE"
+        },
+        {
           "name": "Davis Allen",
           "team": "LAR",
           "position": "TE",
@@ -3611,19 +3549,17 @@
         "PRACTICE_SQUAD_CHURN: Activated DE Kobie Turner and OL Justin Dedich from injured reserve. Released S Jake McQuaide from the practice squad. Received practice exe"
       ],
       "player_usage_alerts": [],
-      "matched_transactions": [
-        "Placed WR Puka Nacua on the reserve/suspended list."
-      ],
+      "matched_transactions": [],
       "matched_headlines": [],
-      "off_epa_penalty": -0.051,
-      "off_epa_delta": -0.051,
-      "def_epa_delta": 0.034,
-      "sack_rate_mult_delta": 0.125,
-      "int_rate_mult_delta": 0.085,
+      "off_epa_penalty": -0.013,
+      "off_epa_delta": -0.013,
+      "def_epa_delta": 0.026,
+      "sack_rate_mult_delta": 0.075,
+      "int_rate_mult_delta": 0.025,
       "def_sack_rate_mult_delta": -0.12,
-      "pass_rate_delta": -0.024,
+      "pass_rate_delta": -0.006,
       "fg_make_prob_delta": 0.0,
-      "cqr_interval_width_mult": 1.31,
+      "cqr_interval_width_mult": 1.17,
       "block_backing_turbulent_team": false,
       "block_backing_reason": "",
       "schedule_context": {
@@ -3645,7 +3581,7 @@
         "win_pct": 0.6,
         "departed_oc_grudge": false
       },
-      "live_context_brief": "LAR suspended: Puka Nacua. LAR acute out/IR: Ty Simpson, Darryl Peterson III, Coleman Shelton, Desjuan Johnson. Severity CRITICAL (6 signals: LEAGUE_SUSPENSION_POLICY_VIOLATION, WR1_OR_TE1_OUT_OR_IR_MIDWEEK, DEF_FRONT_EDGE_DL_LB_OUT_OR_IR, OL_STARTER_OUT_OR_IR_MIDWEEK): off_epa -0.0510, def_epa +0.0340."
+      "live_context_brief": "LAR acute out/IR: Ty Simpson, Darryl Peterson III, Coleman Shelton, Desjuan Johnson. Severity ELEVATED (4 signals: DEF_FRONT_EDGE_DL_LB_OUT_OR_IR, OL_STARTER_OUT_OR_IR_MIDWEEK, STARTER_CLUSTER_INJURY_WAVE, POST_BYE_PREPARATION_BOOST): off_epa -0.0130, def_epa +0.0260."
     },
     "LV": {
       "schema": "gse.team_turbulence_signal.v2",
@@ -3743,25 +3679,25 @@
       "acute_out_players": [],
       "questionable_cluster_players": [
         {
-          "name": "Brock Bowers",
-          "team": "LV",
-          "position": "TE",
-          "status": "QUESTIONABLE"
-        },
-        {
           "name": "Tonka Hemingway",
           "team": "LV",
           "position": "DT",
           "status": "QUESTIONABLE"
         },
         {
-          "name": "Tim Keenan III",
+          "name": "Adam Butler",
           "team": "LV",
           "position": "DT",
           "status": "QUESTIONABLE"
         },
         {
-          "name": "Adam Butler",
+          "name": "Brock Bowers",
+          "team": "LV",
+          "position": "TE",
+          "status": "QUESTIONABLE"
+        },
+        {
+          "name": "Tim Keenan III",
           "team": "LV",
           "position": "DT",
           "status": "QUESTIONABLE"
@@ -4383,6 +4319,12 @@
       ],
       "questionable_cluster_players": [
         {
+          "name": "Walter Rouse",
+          "team": "NE",
+          "position": "OL",
+          "status": "QUESTIONABLE"
+        },
+        {
           "name": "Carlton Davis III",
           "team": "NE",
           "position": "CB",
@@ -4392,12 +4334,6 @@
           "name": "Reggie Gilliam",
           "team": "NE",
           "position": "FB",
-          "status": "QUESTIONABLE"
-        },
-        {
-          "name": "Walter Rouse",
-          "team": "NE",
-          "position": "OL",
           "status": "QUESTIONABLE"
         },
         {
@@ -5055,7 +4991,7 @@
           "weight": 0.35,
           "scale": 1.0,
           "block_eligible": true,
-          "evidence": "Mike McCarthy defends himself amid accusations from Aaron Rodgers",
+          "evidence": "Adam Schefter breaks down 'unprecedented' Aaron Rodgers, Mike McCarthy fallout",
           "players": [],
           "off_epa": -0.028,
           "def_epa": 0.014,
@@ -5212,11 +5148,11 @@
         "Released QB Aaron Rodgers."
       ],
       "matched_headlines": [
+        "Adam Schefter breaks down 'unprecedented' Aaron Rodgers, Mike McCarthy fallout",
         "Mike McCarthy defends himself amid accusations from Aaron Rodgers",
         "Aaron Rodgers' comments on 'The Pat McAfee Show' draw NFL reaction",
         "Steelers players try to keep focus on Broncos amid Aaron Rodgers fallout",
-        "Aaron Rodgers' 2026 NFL season: Tracking records, milestones",
-        "Steelers cut Rodgers after QB rips McCarthy in scorched-earth interview"
+        "Aaron Rodgers' 2026 NFL season: Tracking records, milestones"
       ],
       "off_epa_penalty": -0.095,
       "off_epa_delta": -0.095,
@@ -5248,7 +5184,7 @@
         "win_pct": 0.6,
         "departed_oc_grudge": false
       },
-      "live_context_brief": "PIT released midweek QB(s): Aaron Rodgers. PIT acute out/IR: Alex Highsmith. PIT news: Mike McCarthy defends himself amid accusations from Aaron Rodgers; Aaron Rodgers' comments on 'The Pat McAfee Show' draw NFL reaction. Severity CRITICAL (score=1.00): off_epa -0.0950, def_epa +0.0540, CQR 1.38x, block backing PIT."
+      "live_context_brief": "PIT released midweek QB(s): Aaron Rodgers. PIT acute out/IR: Alex Highsmith. PIT news: Adam Schefter breaks down 'unprecedented' Aaron Rodgers, Mike McCarthy fallout; Mike McCarthy defends himself amid accusations from Aaron Rodgers. Severity CRITICAL (score=1.00): off_epa -0.0950, def_epa +0.0540, CQR 1.38x, block backing PIT."
     },
     "SEA": {
       "schema": "gse.team_turbulence_signal.v2",
@@ -5575,6 +5511,18 @@
       "acute_out_players": [],
       "questionable_cluster_players": [
         {
+          "name": "Jordan Watkins",
+          "team": "SF",
+          "position": "WR",
+          "status": "QUESTIONABLE"
+        },
+        {
+          "name": "Deommodore Lenoir",
+          "team": "SF",
+          "position": "CB",
+          "status": "QUESTIONABLE"
+        },
+        {
           "name": "Dre Greenlaw",
           "team": "SF",
           "position": "LB",
@@ -5593,12 +5541,6 @@
           "status": "QUESTIONABLE"
         },
         {
-          "name": "Jordan Watkins",
-          "team": "SF",
-          "position": "WR",
-          "status": "QUESTIONABLE"
-        },
-        {
           "name": "Siran Neal",
           "team": "SF",
           "position": "S",
@@ -5614,12 +5556,6 @@
           "name": "Brock Purdy",
           "team": "SF",
           "position": "QB",
-          "status": "QUESTIONABLE"
-        },
-        {
-          "name": "Deommodore Lenoir",
-          "team": "SF",
-          "position": "CB",
           "status": "QUESTIONABLE"
         }
       ],
@@ -6049,8 +5985,7 @@
         }
       ],
       "audit_ignored_transactions": [
-        "PRACTICE_SQUAD_CHURN: Released RB Craig Reynolds from the practice squad.",
-        "PRACTICE_SQUAD_CHURN: Signed WR Malik Heath to the practice squad."
+        "PRACTICE_SQUAD_CHURN: Released RB Craig Reynolds from the practice squad."
       ],
       "player_usage_alerts": [],
       "matched_transactions": [

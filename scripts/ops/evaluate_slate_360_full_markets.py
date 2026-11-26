@@ -325,28 +325,35 @@ def _eval_vec_against_line(
     alignment_signals_count: int | None = None,
     calibration_heads: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    min_req = 1.15 if stat_type in ("receptions", "tackles_plus_assists", "solo_tackles", "assist_tackles") else 0.90
-    if float(np.std(vec)) >= min_req:
-        emp = evaluate_empirical_prop_probability(
-            samples=vec,
-            line=float(line),
-            market_over_american=over_odds,
-            market_under_american=under_odds,
-            max_prob_cap=0.780,
-            stat_type=stat_type,
-        )
-        p_over = min(0.780, max(0.005, float(emp["p_over"])))
-        p_under = min(0.780, max(0.005, float(emp["p_under"])))
+    if stat_type == "period_ml_2way":
+        n_decided = int(np.sum(np.abs(vec) > 0.5))
+        n_eff = max(1, n_decided)
+        p_over = min(0.780, max(0.005, float(np.sum(vec > 0.5)) / float(n_eff)))
+        p_under = min(0.780, max(0.005, float(np.sum(vec < -0.5)) / float(n_eff)))
     else:
-        p_over = min(0.780, max(0.005, float(np.mean(vec > float(line)))))
-        p_under = min(0.780, max(0.005, float(np.mean(vec < float(line)))))
+        n_eff = n_sims
+        min_req = 1.15 if stat_type in ("receptions", "tackles_plus_assists", "solo_tackles", "assist_tackles") else 0.90
+        if float(np.std(vec)) >= min_req:
+            emp = evaluate_empirical_prop_probability(
+                samples=vec,
+                line=float(line),
+                market_over_american=over_odds,
+                market_under_american=under_odds,
+                max_prob_cap=0.780,
+                stat_type=stat_type,
+            )
+            p_over = min(0.780, max(0.005, float(emp["p_over"])))
+            p_under = min(0.780, max(0.005, float(emp["p_under"])))
+        else:
+            p_over = min(0.780, max(0.005, float(np.mean(vec > float(line)))))
+            p_under = min(0.780, max(0.005, float(np.mean(vec < float(line)))))
 
     drift_res = check_sim_market_drift_circuit_breaker(float(np.mean(vec)), float(line), market_family or stat_type)
     devig = _devig_two_way(over_odds, under_odds)
     if drift_res["tripped"]:
         lean = "OVER" if p_over >= p_under else "UNDER"
         w_prob = min(0.780, p_over if lean == "OVER" else p_under)
-        w_lb = wilson_lower_bound(w_prob * n_sims, n_sims)
+        w_lb = wilson_lower_bound(w_prob * n_eff, n_eff)
         mkt_p = (devig[0] if lean == "OVER" else devig[1]) if devig is not None else None
         edge_vs_mkt = (w_prob - mkt_p) if mkt_p is not None else None
         ev_units = None
@@ -368,11 +375,11 @@ def _eval_vec_against_line(
             lean=lean,
             heads=calibration_heads,
         )
-        w_prob = float(cal_res["calibrated_prob"])
+        w_prob = min(0.780, max(0.005, float(cal_res["calibrated_prob"])))
         prof = _american_to_profit_per_unit(lean_american) or 0.9091
         ev_units = w_prob * prof - (1.0 - w_prob)
         edge_vs_mkt = w_prob - mkt_p
-        w_lb = wilson_lower_bound(w_prob * n_sims, n_sims)
+        w_lb = wilson_lower_bound(w_prob * n_eff, n_eff)
         if not bool(cal_res.get("eligible_for_play", True)):
             decision = "PASS_QUARANTINED_UNCALIBRATED_FAMILY"
             publish_allowed = False
@@ -396,7 +403,7 @@ def _eval_vec_against_line(
     else:
         lean = "OVER" if p_over >= p_under else "UNDER"
         w_prob = min(0.780, p_over if lean == "OVER" else p_under)
-        w_lb = wilson_lower_bound(w_prob * n_sims, n_sims)
+        w_lb = wilson_lower_bound(w_prob * n_eff, n_eff)
         mkt_p = None
         edge_vs_mkt = None
         ev_units = None
@@ -718,8 +725,9 @@ def evaluate_slate_360_markets(
                 "1st Half Moneyline": (aw_1h, hm_1h),
             }[mkt]
             tm_p, opp_p = q_pair if tm == away_u else (q_pair[1], q_pair[0])
-            vec = (tm_p > opp_p + 0.5).astype(np.float64)
-            line_f = 0.5
+            vec = np.asarray(tm_p - opp_p, dtype=np.float64)
+            line_f = 0.0
+            st_type = "period_ml_2way"
         elif mkt == "Team Total Points" and tm in (away_u, home_u):
             vec = np.asarray(vecs["away_score"] if tm == away_u else vecs["home_score"], dtype=np.float64)
         elif mkt == "Team 1st Half Total Points" and tm in (away_u, home_u):

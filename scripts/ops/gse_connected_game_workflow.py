@@ -8561,11 +8561,14 @@ def run_stage5_360_conjunction_gate(
     # SG-7 Stage 5 Circuit Breaker: When approved_prop_bets == 0 (publishAllowed == False),
     # top_15_ranked_prop_plays and correlated_sgp_constructions MUST be empty ([])
     sgp_publish_enabled = bool(os.environ.get("GSE_SGP_PUBLISH_ENABLED", "").strip().lower() == "true")
+    two_sided_prop_cnt = sum(1 for pe in prop_evaluations if pe.get("has_two_sided_price"))
     if approved_prop_bets == 0:
         ranked_prop_edges: list[dict[str, Any]] = []
         correlated_sgp_constructions: list[dict[str, Any]] = []
         if approved_game_bets > 0:
             circuit_breaker_status = "STAGE_5_GAME_LINES_ACTIVE_PROP_PRICES_PENDING"
+        elif two_sided_prop_cnt > 0:
+            circuit_breaker_status = "STAGE_5_TWO_SIDED_PRICES_VERIFIED_ALL_PASSED_CONJUNCTION_GATE"
         else:
             circuit_breaker_status = "STAGE_5_CIRCUIT_BREAKER_HALT_0_TWO_SIDED_PRICES"
     else:
@@ -8789,8 +8792,8 @@ def run_stage5_360_conjunction_gate(
         "circuit_breaker_status": circuit_breaker_status,
         "publishAllowed": bool(total_approved_bets > 0),
         "x_twitter_lead_post": (
-            f"STAGE_5_CIRCUIT_BREAKER_HALT_0_TWO_SIDED_PRICES: 0 official bets published on {away} @ {home} "
-            "(all 6 main lines failed Stage 5 EV/confidence thresholds and 0 player props carry two-sided American odds)."
+            f"{circuit_breaker_status}: 0 official bets published on {away} @ {home} "
+            f"(two_sided_props={two_sided_prop_cnt}; remaining main/prop lines held below Stage 5 conjunction thresholds)."
             if total_approved_bets == 0
             else f"{away} @ {home} Week {week}: {total_approved_bets} official plays cleared the 5-Stage Conjunction Gate."
         ),
@@ -8927,15 +8930,17 @@ def run_stage5_360_conjunction_gate(
                     )
 
         approved_prop_bets = sum(1 for pe in prop_evaluations if pe.get("publishAllowed") is True)
+        two_sided_prop_cnt = sum(1 for pe in prop_evaluations if pe.get("has_two_sided_price"))
         total_approved_bets = approved_prop_bets + approved_game_bets
         if approved_prop_bets == 0:
             ranked_prop_edges = []
             correlated_sgp_constructions = []
-            circuit_breaker_status = (
-                "STAGE_5_GAME_LINES_ACTIVE_PROP_PRICES_PENDING"
-                if approved_game_bets > 0
-                else "STAGE_5_CIRCUIT_BREAKER_HALT_0_TWO_SIDED_PRICES"
-            )
+            if approved_game_bets > 0:
+                circuit_breaker_status = "STAGE_5_GAME_LINES_ACTIVE_PROP_PRICES_PENDING"
+            elif two_sided_prop_cnt > 0:
+                circuit_breaker_status = "STAGE_5_TWO_SIDED_PRICES_VERIFIED_ALL_PASSED_CONJUNCTION_GATE"
+            else:
+                circuit_breaker_status = "STAGE_5_CIRCUIT_BREAKER_HALT_0_TWO_SIDED_PRICES"
         else:
             ranked_prop_edges = sorted(
                 [

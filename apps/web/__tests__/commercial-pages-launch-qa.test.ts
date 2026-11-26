@@ -82,12 +82,12 @@ const LAUNCH_PAGES: readonly LaunchPage[] = [
     // promise lives on /faq and is pinned there). What must remain visible is
     // the grading discipline and the pack terms.
     requiredCopy: [
-      "No Monthly Subscription Needed Right Now",
-      "One-Time Packs",
-      "Honest Football Grading",
-      "We never force action.",
-      "Timestamped Pre-Kickoff Ledger",
-      "One-time checkout, zero recurring billing.",
+      "Sports Market Data, Live Price-Gap Software",
+      "Thanksgiving Tripleheader Today",
+      "Inspect Ledger at /record",
+      "Open Live Edge Scanner",
+      "View Stage-5 Gate Status",
+      "Open DraftKings DFS Suite",
     ],
   },
 ] as const;

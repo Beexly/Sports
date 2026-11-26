@@ -1,31 +1,23 @@
 {
   "schema": "gse_merkle_slate_commitment_v1",
   "slateKey": "w12_thanksgiving_5game_sniper",
-  "frozenAtUtc": "2026-11-25T10:53:45Z",
-  "committed_count": 3,
-  "merkle_root": "0adca29a3ed23fcd75e32a517e619fb05179c7f6d5e7802098b9c2e4dfdcebb6",
+  "frozenAtUtc": "2026-11-26T14:59:34Z",
+  "committed_count": 2,
+  "merkle_root": "efc819cd0843deaf96e42a8b7ff9d5101e1f2bf6482c9f26f4c6bac740a9b6df",
   "leaves": [
     {
       "pickId": "w12_tday_2026_12_chi_det_spread",
-      "canonicalPayload": "2026_12_CHI_DET|SPREAD|CHI -2.5|-2.5|-110|STRONG_PLAY|2026-11-26T18:00:00Z",
-      "contentHash": "65420a4c00ce6d2740de12d9155b2bbc20888d1e2c8ce74a17b559f434ee6d9a",
-      "frozenAt": "2026-11-25T10:53:45Z",
+      "canonicalPayload": "2026_12_CHI_DET|SPREAD|CHI -1.5|-1.5|-110|STRONG_PLAY|2026-11-26T18:00:00Z",
+      "contentHash": "1ae2e3b61590aeb6c9f5b2f763a7bd22a255398887a5304f21642a13f323f4d5",
+      "frozenAt": "2026-11-26T14:59:34Z",
       "kickoffAt": "2026-11-26T18:00:00Z",
-      "grade": "STRONG_PLAY"
-    },
-    {
-      "pickId": "w12_tday_2026_12_gb_la_spread",
-      "canonicalPayload": "2026_12_GB_LA|SPREAD|GB +2.5|2.5|-110|STRONG_PLAY|2026-11-26T01:00:00Z",
-      "contentHash": "e39f1313ac10bba18ba33b666084ef90cc625fda1bc34fbfbae68e1cf99c0656",
-      "frozenAt": "2026-11-25T10:53:45Z",
-      "kickoffAt": "2026-11-26T01:00:00Z",
       "grade": "STRONG_PLAY"
     },
     {
       "pickId": "w12_tday_2026_12_phi_dal_spread",
       "canonicalPayload": "2026_12_PHI_DAL|SPREAD|PHI +8.5|8.5|-110|STRONG_PLAY|2026-11-26T21:30:00Z",
       "contentHash": "9808aa34d3f23f80c97c2bd1edb08772fc2869c85d9f738534fd77d11272296c",
-      "frozenAt": "2026-11-25T10:53:45Z",
+      "frozenAt": "2026-11-26T14:59:34Z",
       "kickoffAt": "2026-11-26T21:30:00Z",
       "grade": "STRONG_PLAY"
     }

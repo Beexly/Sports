@@ -1,12 +1,13 @@
 {
   "schema": "gse-game-ts-overlay-receipt-v1",
+  "coachFirstMode": true,
   "season": 2026,
   "week": 12,
   "matchup": "CHI@DET",
   "espnEventId": "401873081",
   "kickoffUtc": "2026-11-26T18:00Z",
   "venue": "Stadium",
-  "indoor": false,
+  "indoor": true,
   "gameSlot": "SUN_EARLY",
   "confirmedQb1": {
     "away": {
@@ -20,31 +21,31 @@
   },
   "mcpCognitiveRouter": {
     "contextMaskWords": [
-      255,
+      16781567,
+      65536,
+      1073741825,
+      4194304,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      1,
+      262144,
+      65536,
+      276824064
     ],
     "stageCSelectedCount": 20,
     "jamesSteinShrinkage": 0,
     "clampedLogOddsDelta": 0.0036,
     "clamped": false,
-    "mpRankShrinkage": 0.97443
+    "mpRankShrinkage": 0.95531
   },
   "masterSituationalOverlay": {
-    "streamsExecutedCount": 15,
-    "streamsTotalCount": 21,
+    "streamsExecutedCount": 18,
+    "streamsTotalCount": 30,
     "situational80EvaluatedCount": 72,
-    "zeroOrphanModulesCount": 146,
+    "zeroOrphanModulesCount": 154,
     "conformalAbstentionVerdict": "ABSTAIN_CONFORMAL"
   },
   "corpusGrounding": {
-    "overallSupport": 0.560736,
+    "overallSupport": 0.561015,
     "coverage": 0.8,
     "facetsCount": 5,
     "evidenceCount": 8,
@@ -139,6 +140,6 @@
       "adjustmentUtc": "2026-11-26T16:30:00.000Z"
     }
   },
-  "generatedUtc": "2026-11-25T23:50:50.231Z",
-  "merkleHash": "84e0ac4bb7812b3dc2866cebdb4eb590582d914522de3a240d2d09c99d44f937"
+  "generatedUtc": "2026-11-26T14:31:29.363Z",
+  "merkleHash": "e3c22f8f8dc5275e54e15c3e3fdd2b4431fc9a0178a4998a6234a471c162d7fe"
 }

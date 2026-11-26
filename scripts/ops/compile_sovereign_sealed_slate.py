@@ -55,8 +55,22 @@ def discover_week_dossiers(week: int, repo_root: Path = REPO_ROOT) -> list[dict[
         except Exception:
             continue
         rec = doc.get("execution_receipt") or {}
-        stage5 = doc.get("stage5_conjunction_gate_360") or {}
+        stage5 = (
+            doc.get("stage5_360_conjunction_gate")
+            or doc.get("stage5_conjunction_gate_360")
+            or {}
+        )
+        cf = stage5.get("coach_first_books_last_and_anchor_parlays") or {}
+        ranked_cmps = cf.get("ranked_prop_comparisons") or []
         plays_count = int(len(stage5.get("published_plays") or []))
+        if plays_count == 0 and ranked_cmps:
+            plays_count = sum(
+                1
+                for rc in ranked_cmps
+                if isinstance(rc, dict)
+                and rc.get("antigrift_passed") is True
+                and rc.get("sniper_stage5_eligible") is True
+            )
         entries.append(
             {
                 "file": p.name,
@@ -68,6 +82,7 @@ def discover_week_dossiers(week: int, repo_root: Path = REPO_ROOT) -> list[dict[
                 "kernels_invoked_count": int(rec.get("kernels_invoked_count") or 0),
                 "trap_firewall_active": bool(
                     stage5.get("trap_firewall_applied")
+                    or stage5.get("top_15_antigrift_enforced")
                     or '"trap_firewall"' in raw_text
                     or "recent_snap_role_trap_firewall" in raw_text
                 ),

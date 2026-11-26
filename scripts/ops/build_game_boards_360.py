@@ -42,6 +42,7 @@ from scripts.ops.build_week10_game_boards import (
     fetch_event_propbets,
     fetch_bovada_coupon_index,
     fetch_bovada_event_props,
+    extract_bovada_props_from_event_obj,
     _parse_american_odds,
     _norm_name,
     _match_key,
@@ -54,6 +55,82 @@ from scripts.ops.build_week10_game_boards import (
 )
 
 DEFAULT_REMAINING_GAMES = ["SEA@LV", "LAR@ARI", "SF@DAL", "PIT@CIN", "LAC@BAL"]
+
+TEAM_BOVADA_TOKENS: dict[str, tuple[str, ...]] = {
+    "ARI": ("ARIZONA", "CARDINALS"),
+    "ATL": ("ATLANTA", "FALCONS"),
+    "BAL": ("BALTIMORE", "RAVENS"),
+    "BUF": ("BUFFALO", "BILLS"),
+    "CAR": ("CAROLINA", "PANTHERS"),
+    "CHI": ("CHICAGO", "BEARS"),
+    "CIN": ("CINCINNATI", "BENGALS"),
+    "CLE": ("CLEVELAND", "BROWNS"),
+    "DAL": ("DALLAS", "COWBOYS"),
+    "DEN": ("DENVER", "BRONCOS"),
+    "DET": ("DETROIT", "LIONS"),
+    "GB": ("GREEN BAY", "PACKERS"),
+    "HOU": ("HOUSTON", "TEXANS"),
+    "IND": ("INDIANAPOLIS", "COLTS"),
+    "JAX": ("JACKSONVILLE", "JAGUARS"),
+    "JAC": ("JACKSONVILLE", "JAGUARS"),
+    "KC": ("KANSAS CITY", "CHIEFS"),
+    "LV": ("LAS VEGAS", "RAIDERS"),
+    "LVR": ("LAS VEGAS", "RAIDERS"),
+    "LAC": ("LOS ANGELES CHARGERS", "LA CHARGERS", "CHARGERS"),
+    "LAR": ("LOS ANGELES RAMS", "LA RAMS", "RAMS"),
+    "LA": ("LOS ANGELES RAMS", "LA RAMS", "RAMS"),
+    "MIA": ("MIAMI", "DOLPHINS"),
+    "MIN": ("MINNESOTA", "VIKINGS"),
+    "NE": ("NEW ENGLAND", "PATRIOTS"),
+    "NO": ("NEW ORLEANS", "SAINTS"),
+    "NYG": ("NEW YORK GIANTS", "NY GIANTS", "GIANTS"),
+    "NYJ": ("NEW YORK JETS", "NY JETS", "JETS"),
+    "PHI": ("PHILADELPHIA", "EAGLES"),
+    "PIT": ("PITTSBURGH", "STEELERS"),
+    "SEA": ("SEATTLE", "SEAHAWKS"),
+    "SF": ("SAN FRANCISCO", "49ERS"),
+    "TB": ("TAMPA BAY", "BUCCANEERS"),
+    "TEN": ("TENNESSEE", "TITANS"),
+    "WAS": ("WASHINGTON", "COMMANDERS"),
+    "WSH": ("WASHINGTON", "COMMANDERS"),
+}
+
+PINNACLE_CAT_TO_CANON = {
+    "pass_yds": "Total Passing Yards (incl. overtime)",
+    "pass_att": "Total Passing Attempts (incl. overtime)",
+    "pass_comp": "Total Pass Completions (incl. overtime)",
+    "pass_tds": "Total Passing Touchdowns (incl. overtime)",
+    "ints": "Total Passing Interceptions (incl. overtime)",
+    "rush_yds": "Total Rushing Yards (incl. overtime)",
+    "rush_att": "Total Carries (incl. overtime)",
+    "rec_yds": "Total Receiving Yards (incl. overtime)",
+    "receptions": "Total Receptions (incl. overtime)",
+    "rush_rec_yds": "Total Rushing Plus Receiving Yards (incl. overtime)",
+    "pass_rush_yds": "Total Passing Plus Rushing Yards (incl. overtime)",
+    "kicking_pts": "Total Kicking Points (incl. overtime)",
+    "fg_made": "Total Field Goals Made (incl. overtime)",
+    "longest_rec": "Longest Reception (incl. overtime)",
+    "longest_rush": "Longest Rush (incl. overtime)",
+    "longest_pass": "Longest Passing Completion (incl. overtime)",
+}
+
+
+def _matches_bovada_team(desc_upper: str, abbr: str) -> bool:
+    u = abbr.upper()
+    if any(tok in desc_upper for tok in TEAM_BOVADA_TOKENS.get(u, ())):
+        return True
+    return bool(re.search(rf"\b{re.escape(u)}\b", desc_upper))
+
+
+def _load_pinnacle_360_snapshot() -> dict[str, dict]:
+    p_path = REPO_ROOT / "data" / "engine" / "nov22_sun_mon_pinnacle_360_pricecheck_2026_11_21.json"
+    if not p_path.is_file():
+        return {}
+    try:
+        raw = json.loads(p_path.read_text(encoding="utf-8"))
+        return raw.get("games") if isinstance(raw.get("games"), dict) else {}
+    except Exception:
+        return {}
 
 
 def classify_market_suite(market_name: str, period: str = "FULL_GAME") -> str:
@@ -89,11 +166,11 @@ def classify_market_suite(market_name: str, period: str = "FULL_GAME") -> str:
             return "1q_1h_player_props"
         return "quarters_halves"
 
+    if any(term in m for term in ("passing yards", "passing touchdowns", "pass touchdowns", "interceptions", "passing attempts", "pass completions", "passing ints", "qb rushing")):
+        return "qb_full_game"
+
     if any(term in m for term in ("touchdown", "td scorer", "anytime td", "first td")):
         return "touchdown_scorers"
-
-    if any(term in m for term in ("passing yards", "passing touchdowns", "interceptions", "passing attempts", "pass completions", "passing ints", "qb rushing")):
-        return "qb_full_game"
 
     if any(term in m for term in ("rushing yards", "carries", "receiving yards", "receptions", "rushing plus receiving", "rushing & receiving", "longest rush", "longest reception")):
         return "skill_full_game"
@@ -227,21 +304,40 @@ def hydrate_game_360_board(
     tid_map: dict[str, str],
     excluded: set[str],
     bovada_coupons: list[dict],
+    pinnacle_games: dict[str, dict] | None = None,
 ) -> dict:
     matchup = f"{away}@{home}"
     print(f"  [360-HYDRATE] Building 360-deg board for {matchup} (Event {ev_id})...", flush=True)
 
-    # 1. Match Bovada event link
+    # 1. Match Bovada event object / link using full city + mascot + word-boundary tokens
     bovada_link = ""
+    bovada_ev_obj = None
     for b_ev in bovada_coupons:
         desc = b_ev.get("description", "")
-        # Bovada description format: "Seattle Seahawks @ Las Vegas Raiders" or similar
         words = desc.upper()
-        if away in words and home in words and ("@" in words or "VS" in words):
+        if ("@" in words or "VS" in words) and _matches_bovada_team(words, away) and _matches_bovada_team(words, home):
             bovada_link = b_ev.get("link", "")
+            bovada_ev_obj = b_ev
             break
 
-    bovada_props = fetch_bovada_event_props(bovada_link) if bovada_link else {}
+    bovada_props = (
+        extract_bovada_props_from_event_obj(bovada_ev_obj)
+        if bovada_ev_obj and (bovada_ev_obj.get("displayGroups") or [])
+        else {}
+    )
+    if not bovada_props and bovada_link:
+        bovada_props = fetch_bovada_event_props(bovada_link)
+
+    pin_game = (pinnacle_games or {}).get(matchup, {})
+    pin_props: dict[tuple[str, str], dict] = {}
+    for pp in (pin_game.get("player_props") or []):
+        if not isinstance(pp, dict):
+            continue
+        canon_p = PINNACLE_CAT_TO_CANON.get(str(pp.get("market") or ""))
+        if not canon_p or pp.get("line") is None or pp.get("over_odds") is None or pp.get("under_odds") is None:
+            continue
+        pk = (_match_key(str(pp.get("player") or "")), canon_p)
+        pin_props[pk] = pp
 
     # Initialize 7 market suites
     suites: dict[str, list[dict]] = {
@@ -332,6 +428,7 @@ def hydrate_game_360_board(
         for f in concurrent.futures.as_completed(futs):
             info[futs[f]] = f.result()
 
+    matched_bovada_keys: set[tuple[str, str]] = set()
     for (ref, t_name), v in by_key.items():
         a = info.get(ref, {"name": "Unknown", "position": "", "team": ""})
         if a["team"] not in (away, home):
@@ -345,9 +442,9 @@ def hydrate_game_360_board(
         has_price = v["has_price"]
         source = v["source"]
 
-        # If ESPN lacks price, attempt Bovada cross-hydration
+        # If ESPN lacks price, attempt Bovada then Pinnacle 360 cross-hydration
+        b_key = (_match_key(a["name"]), t_name)
         if not has_price:
-            b_key = (_match_key(a["name"]), t_name)
             b_entry = bovada_props.get(b_key)
             if b_entry:
                 chosen = _choose_bovada_rung(b_entry["rungs"], prefer_line=line_val)
@@ -356,7 +453,23 @@ def hydrate_game_360_board(
                     line_val = float(b_line)
                     over_am = int(b_over)
                     under_am = int(b_under)
+                    has_price = True
                     source = "Bovada 2W-OU"
+                    matched_bovada_keys.add(b_key)
+        if not has_price and b_key in pin_props:
+            p_entry = pin_props[b_key]
+            try:
+                p_ln = float(p_entry["line"])
+                p_ov = _parse_american_odds(p_entry["over_odds"])
+                p_un = _parse_american_odds(p_entry["under_odds"])
+                if p_ov is not None and p_un is not None and abs(p_ln - float(line_val)) <= 2.5:
+                    line_val = p_ln
+                    over_am = p_ov
+                    under_am = p_un
+                    has_price = True
+                    source = "Pinnacle 360 2W"
+            except (TypeError, ValueError):
+                pass
 
         suite = classify_market_suite(t_name)
         record = build_two_sided_record(
@@ -376,6 +489,71 @@ def hydrate_game_360_board(
         record["line_move"] = round(line_val - open_val, 2)
         record["needs_sportsbook_price_check"] = not record["two_sided_valid"]
         suites[suite].append(record)
+
+    # Append Bovada two-sided props that ESPN omitted so full two-sided depth is preserved
+    for b_key, b_entry in bovada_props.items():
+        if b_key in matched_bovada_keys:
+            continue
+        if b_entry["team"] not in (away, home):
+            continue
+        if _norm_name(b_entry["athlete"]) in excluded:
+            continue
+        chosen = _choose_bovada_rung(b_entry["rungs"], prefer_line=None)
+        if chosen is None:
+            continue
+        b_line, b_over, b_under = chosen
+        canon_mkt = b_key[1]
+        suite = classify_market_suite(canon_mkt)
+        rec = build_two_sided_record(
+            market=canon_mkt,
+            selection=f"OVER {float(b_line):.1f}",
+            line=float(b_line),
+            over_odds=int(b_over),
+            under_odds=int(b_under),
+            athlete=b_entry["athlete"],
+            team=b_entry["team"],
+            position="",
+            suite=suite,
+            source="Bovada 2W-OU",
+        )
+        rec["open_line"] = float(b_line)
+        rec["line_move"] = 0.0
+        rec["needs_sportsbook_price_check"] = False
+        suites[suite].append(rec)
+
+    # Hydrate two-sided Pinnacle 1H / 1Q / Team Total lines when present
+    for per_lbl, pin_lbl in (("1H", "1st Half"), ("1Q", "1st Quarter")):
+        p_blk = (pin_game.get("periods") or {}).get(per_lbl) or {}
+        if not isinstance(p_blk, dict):
+            continue
+        sp_d = p_blk.get("spread")
+        if isinstance(sp_d, dict) and sp_d.get("home_line") is not None and sp_d.get("home_odds") is not None and sp_d.get("away_odds") is not None:
+            suites["quarters_halves"].append(
+                build_two_sided_record(
+                    market=f"{pin_lbl} Spread",
+                    selection=f"{home} {float(sp_d['home_line']):+.1f}",
+                    line=float(sp_d["home_line"]),
+                    over_odds=_parse_american_odds(sp_d["home_odds"]),
+                    under_odds=_parse_american_odds(sp_d["away_odds"]),
+                    team=home,
+                    suite="quarters_halves",
+                    source="Pinnacle 360 2W",
+                )
+            )
+        tot_d = p_blk.get("total")
+        if isinstance(tot_d, dict) and tot_d.get("line") is not None and tot_d.get("over_odds") is not None and tot_d.get("under_odds") is not None:
+            suites["quarters_halves"].append(
+                build_two_sided_record(
+                    market=f"{pin_lbl} Total",
+                    selection=f"OVER {float(tot_d['line']):.1f}",
+                    line=float(tot_d["line"]),
+                    over_odds=_parse_american_odds(tot_d["over_odds"]),
+                    under_odds=_parse_american_odds(tot_d["under_odds"]),
+                    team=matchup,
+                    suite="quarters_halves",
+                    source="Pinnacle 360 2W",
+                )
+            )
 
     # Do not fabricate synthetic Touchdown Scorer or 1Q/1H placeholder props; real items come from raw_props above.
 
@@ -437,6 +615,7 @@ def main():
     tid_map = team_id_map()
     excluded = stage0_excluded(week=week)
     bovada_coupons = fetch_bovada_coupon_index()
+    pinnacle_games = _load_pinnacle_360_snapshot()
 
     game_boards_360: dict[str, dict] = {}
 
@@ -462,6 +641,7 @@ def main():
             tid_map=tid_map,
             excluded=excluded,
             bovada_coupons=bovada_coupons,
+            pinnacle_games=pinnacle_games,
         )
         game_boards_360[matchup] = board
 

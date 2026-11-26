@@ -21,6 +21,7 @@ import csv
 from datetime import datetime, timezone
 import json
 import math
+import os
 from pathlib import Path
 import re
 import sys
@@ -992,10 +993,23 @@ def build_week12_thanksgiving_sniper_card(
         })
 
     frozen_at_utc = now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    if sniper_card_items:
+    pre_kickoff_sniper_items: List[Dict[str, Any]] = []
+    started_sniper_items: List[Dict[str, Any]] = []
+    for sp_it in sniper_card_items:
+        kick_raw = str(sp_it.get("kickoff_utc") or "").strip()
+        try:
+            kick_dt = datetime.fromisoformat(kick_raw.replace("Z", "+00:00"))
+        except Exception:
+            kick_dt = None
+        if kick_dt is None or kick_dt > now:
+            pre_kickoff_sniper_items.append(sp_it)
+        else:
+            started_sniper_items.append(sp_it)
+
+    if pre_kickoff_sniper_items:
         merkle_out_path.parent.mkdir(parents=True, exist_ok=True)
         write_commitment_bundle(
-            sniper_card_items,
+            pre_kickoff_sniper_items,
             frozen_at_utc=frozen_at_utc,
             out_path=merkle_out_path,
             slate_key="w12_thanksgiving_5game_sniper",
@@ -1008,7 +1022,8 @@ def build_week12_thanksgiving_sniper_card(
         "generated_at_utc": frozen_at_utc,
         "walkforward_verified_positive": walkforward_verified,
         "walkforward_record": f"{wf_sniper.get('wins', 0)}-{wf_sniper.get('losses', 0)}-{wf_sniper.get('pushes', 0)}",
-        "sniper_card": sniper_card_items,
+        "sniper_card": pre_kickoff_sniper_items,
+        "started_historical_sniper_items": started_sniper_items,
         "player_prop_projections": prop_projections,
         "games": evaluations,
     }
@@ -1031,7 +1046,7 @@ def build_week12_thanksgiving_sniper_card(
         with downloads_csv_path.open("w", encoding="utf-8", newline="") as f:
             writer = csv.writer(f)
             writer.writerow(["SECTION", "MATCHUP_OR_GAME", "ENV_OR_TEAM", "PLAY_OR_PLAYER", "MARKET_OR_CONF", "Q25_OR_CI90", "Q50_OR_EDGE", "Q75_OR_TIER", "GRADE_OR_UNITS", "KICKOFF_OR_OPP"])
-            for sp_item in sniper_card_items:
+            for sp_item in pre_kickoff_sniper_items:
                 writer.writerow([
                     "W12_SNIPER_SIDE",
                     sp_item["matchup"],
@@ -1059,7 +1074,7 @@ def build_week12_thanksgiving_sniper_card(
                 ])
 
     # Merge strictly paywall-safe Stage-5 receipt stubs into active_sniper_card.json (ZERO selection leakage)
-    if walkforward_verified and sniper_card_items:
+    if walkforward_verified and pre_kickoff_sniper_items:
         existing_doc = json.loads(active_card_path.read_text(encoding="utf-8")) if active_card_path.is_file() else {}
         kept_plays: List[Dict[str, Any]] = []
         seen_ids = set()
@@ -1084,7 +1099,7 @@ def build_week12_thanksgiving_sniper_card(
             except Exception:
                 continue
 
-        for sp_item in sniper_card_items:
+        for sp_item in pre_kickoff_sniper_items:
             if sp_item["pickId"] in seen_ids:
                 continue
             kept_plays.append({
