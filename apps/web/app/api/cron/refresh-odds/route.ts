@@ -68,6 +68,7 @@ export const maxDuration = 300;
 export async function GET(request: Request) {
   const denied = cronAuthError(request);
   if (denied) return denied;
+  const cronStartedAt = Date.now();
 
   const apiKey = resolveOddsApiKey();
   const gates = getReadinessGates();
@@ -132,6 +133,10 @@ export async function GET(request: Request) {
     ? SUPPORTED_SPORTS.filter((sport) => sport.key === requestedSport)
     : SUPPORTED_SPORTS;
   for (const sport of shadowSports) {
+    if (Date.now() - cronStartedAt > 240_000) {
+      shadow[sport.key] = { error: "skipped: time budget (240s) exhausted" };
+      continue;
+    }
     try {
       shadow[sport.key] = await runShadowEvaluationPass(sport.key);
     } catch (shadowErr) {
