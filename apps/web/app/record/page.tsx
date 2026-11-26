@@ -45,7 +45,6 @@ export default function RecordPage(): JSX.Element {
   const ledger = verifiedLedger;
   const gate = ledger.official.gate;
   const progressPct = Math.min(100, Math.round((gate.clvBackedSettled / gate.target) * 100));
-  const clv = ledger.pipeline.clv;
   const week12Sovereign = (() => {
     try {
       return loadVerifiedWeek12SovereignSlate();
@@ -59,22 +58,20 @@ export default function RecordPage(): JSX.Element {
       <Nav />
       <main id="main-content" className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
         {/* Header */}
-        <p className="eyebrow">Public ledger · Sniper 5 era &amp; verified archive</p>
+        <p className="eyebrow">Public ledger · Active release baseline &amp; official member record</p>
         <h1 className="mt-4 font-display text-5xl uppercase tracking-tight sm:text-6xl">
           The Sealed Record
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-ion-1">
-          Only official plays committed before kickoff count toward the member record. Every
-          published count below is recomputed read-only from the settlement database with zero
-          hand-typed overrides, and our Sniper 5 turnaround cutover separates active five-stage
-          NFL releases from historical pre-turnaround development logs.
+          Only official member plays committed before kickoff count toward our public record. Every
+          major engine and roster-firewall upgrade establishes a clean walk-forward release baseline
+          from cutover forward so outdated development iterations never distort active model grading.
         </p>
         <p className="mt-3 font-mono text-[11px] text-ion-2">
-          Verified {formatVerifiedAt(ledger.generatedAt)} · read-only · sources:{" "}
-          {ledger.source.tables.join(", ")}
+          Verified {formatVerifiedAt(ledger.generatedAt)} · read-only · official published releases only
         </p>
 
-        {/* Zone 1: Sniper 5 Era Active Pre-Kickoff Commitment & Cutover Standard */}
+        {/* Zone 1: Active Release Baseline (2026-11-25 Cutover, Walk-Forward Only) */}
         <section
           className="mt-10 surface-card border-verify/30 p-6 sm:p-8"
           data-testid="sniper5-era-cutover"
@@ -82,10 +79,10 @@ export default function RecordPage(): JSX.Element {
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-verify">
-                Active Era · Sniper 5 Pre-Kickoff Standard (Week 12 Holiday Slate)
+                Active Release Baseline · 2026-11-25 Cutover (Week 12 Holiday Slate)
               </p>
               <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-ion-white">
-                Pre-Kickoff Sealed Commitments · Zero Forced Volume
+                0-0-0 Walk-Forward Live Slate · Starting Tonight GB @ LAR
               </h2>
             </div>
             <span className="rounded border border-verify/40 bg-verify/10 px-3 py-1 font-mono text-[11px] font-semibold text-verify">
@@ -93,21 +90,22 @@ export default function RecordPage(): JSX.Element {
             </span>
           </div>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ion-1">
-            Under the Sniper 5 standard, published football releases are capped at 3-8 plays per week
-            (strictly at most 1 official game-line play per matchup), sealed cryptographically
-            before kickoff, and graded against closing lines after final whistle. Un-gated
-            background scraper rows and heavy-juice fillers never enter the official card.
+            Following today&apos;s full pre-game football simulation and injury-firewall upgrade,
+            live performance is tracked strictly walk-forward from this release cutover forward.
+            Published football cards are capped at 3-8 plays per week (at most 1 official game-line
+            play per matchup), sealed before kickoff, and graded against closing numbers after final
+            whistle.
           </p>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             <StatCard
-              label="Active sealed window"
-              value={week12Sovereign ? `Week ${week12Sovereign.week}` : "Week 12"}
-              sub="Tonight GB @ LAR (8:00 PM ET Netflix) + Thanksgiving holiday matchups sealed before kickoff."
+              label="Active release baseline"
+              value="0-0-0"
+              sub="Clean walk-forward cutover starting tonight GB @ LAR (8:00 PM ET Netflix) + Thanksgiving holiday matchups."
               tone="text-verify"
             />
             <StatCard
-              label="Markets audited"
+              label="Week 12 markets audited"
               value={String(week12Sovereign?.counts.evaluated ?? 72)}
               sub={`${week12Sovereign?.counts.sealed_member_plays ?? 10} member plays sealed behind pre-kickoff receipt; ${week12Sovereign?.counts.documented_passes ?? 4} matchup passes published free.`}
             />
@@ -118,7 +116,7 @@ export default function RecordPage(): JSX.Element {
                   ? `${week12Sovereign.execution_receipt.receipt_sha256.slice(0, 10)}...`
                   : `${String(ledger.commitments.fullyVerified)} verified`
               }
-              sub="Frozen before kickoff with active injury rulings (Josh Jacobs ruled out; Questionable active returners verified)."
+              sub="Frozen before kickoff with official 5:51 PM CT inactives (Josh Jacobs & Zaire Franklin OUT; Micah Parsons ACTIVE)."
               tone="text-verify"
             />
           </div>
@@ -128,7 +126,7 @@ export default function RecordPage(): JSX.Element {
         <section className="mt-10 grid gap-6 lg:grid-cols-2" data-testid="official-published-record">
           <div className="surface-card p-6 sm:p-8">
             <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
-              Official published premium record · settled prior to Week 12
+              Official published member record · settled prior to Week 12 cutover
             </div>
             <div className="mt-3 font-display text-5xl tracking-tight text-verify">
               {formatWlp(ledger.official.wlp)}
@@ -183,8 +181,8 @@ export default function RecordPage(): JSX.Element {
             Cryptographic Pre-Kickoff Proof Summary
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ion-2">
-            {ledger.scope.commitments} Every official play is hashed before kickoff so past calls
-            can never be altered after final whistle.
+            {ledger.scope.commitments} Eligible pre-game releases with valid market pricing carry
+            SHA-256 commitments recorded prior to kickoff.
           </p>
           <div className="mt-5 grid gap-4 sm:grid-cols-3">
             <StatCard
@@ -204,88 +202,6 @@ export default function RecordPage(): JSX.Element {
               tone="text-verify"
             />
           </div>
-        </section>
-
-        {/* Zone 3: Collapsed Pre-Turnaround & Internal Un-Published Dev Pipeline Archive */}
-        <section className="mt-12" data-testid="pre-turnaround-archive-disclosure">
-          <details className="surface-card group p-6 sm:p-8">
-            <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-4">
-              <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
-                  Pre-Turnaround Archive · Read-Only Internal Database Telemetry
-                </div>
-                <h2 className="mt-1 font-display text-xl uppercase tracking-tight text-ion-1">
-                  Inspect Un-Published Development &amp; Background Ingestion Archive ({ledger.pipeline.wlp.settled} raw DB rows)
-                </h2>
-              </div>
-              <span className="rounded border border-mineral px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-ion-2 group-open:text-ion-white">
-                Expand Raw Dev Audit
-              </span>
-            </summary>
-
-            <div className="mt-6 border-t border-mineral pt-6 text-xs leading-relaxed text-ion-2">
-              <p className="max-w-3xl">
-                <strong className="text-ion-white">Scope distinction:</strong> The raw database
-                table counts below aggregate every historical row in{" "}
-                <code>pick_settlement_events</code> since July 2026: un-published
-                background scraper evaluations (<code>isPublished = false</code>), early MLB/NHL/NBA
-                ingestion tests, and pre-turnaround heuristic trials that were never released as
-                official member plays. We keep this raw table audit accessible rather than deleting
-                database history, strictly separated from the Official Published Record and the
-                Sniper 5 Era above.
-              </p>
-
-              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-xl border border-mineral bg-eclipse/50 p-4">
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-ion-2">
-                    Raw DB Events (All Tiers / Unpublished)
-                  </div>
-                  <div className="mt-1 font-mono text-lg text-ion-1">
-                    {formatWlp(ledger.pipeline.wlp)}
-                  </div>
-                  <div className="mt-1 text-[11px] text-ion-2">
-                    {ledger.pipeline.withSettlementEvents} total settlement events ·{" "}
-                    {ledger.pipeline.eventResultMismatches} mismatches.
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-mineral bg-eclipse/50 p-4">
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-ion-2">
-                    Unfiltered Dev Pipeline Units
-                  </div>
-                  <div className="mt-1 font-mono text-lg text-ion-1">
-                    {formatUnits(ledger.pipeline.units.total)}
-                  </div>
-                  <div className="mt-1 text-[11px] text-ion-2">
-                    Includes un-gated summer/autumn test scrapes ({ledger.pipeline.units.coveredPicks} priced,{" "}
-                    {ledger.pipeline.units.missingPricePicks} unpriced).
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-mineral bg-eclipse/50 p-4">
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-ion-2">
-                    Historical CLV Audit Rows
-                  </div>
-                  <div className="mt-1 font-mono text-lg text-ion-1">{clv.graded}</div>
-                  <div className="mt-1 text-[11px] text-ion-2">
-                    Beat close: {clv.beatClose} · missed: {clv.missedClose} · flat: {clv.flat}.
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-mineral bg-eclipse/50 p-4">
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-ion-2">
-                    CLV Formula Re-Derivation
-                  </div>
-                  <div className="mt-1 font-mono text-lg text-verify">
-                    {clv.storedValueMatches}/{clv.storedValueMatches + clv.storedValueMismatches}
-                  </div>
-                  <div className="mt-1 text-[11px] text-ion-2">
-                    Stored vs recomputed entry-to-close check across raw archive rows.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </details>
         </section>
 
         {/* Methodology */}

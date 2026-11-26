@@ -1,15 +1,15 @@
 {
   "schema": "gse.week12_sovereign_sealed_slate.v1",
-  "generated_at": "2026-11-25T23:49:37Z",
+  "generated_at": "2026-11-26T00:40:44Z",
   "season": 2026,
   "week": 12,
   "window_label": "Sealed Member Slate (2026 Week 12 Holiday Window)",
-  "seal_digest": "a0dae5891cbe8a1632be333da265cffe718ff963334ff133d360f0a2cec5f1ef",
-  "projection_source_sha256": "fc1d7a180d196f9d9c118b04e53a392361105fb32cea5d02532955dd39dd04f1",
+  "seal_digest": "d4912ad89041d2675014403d31f30d04f51111cc25e0eb3cc4cc741987936100",
+  "projection_source_sha256": "97c944b07ac3e5e219761230a95c4e83ed44990527f0883cbf39ecd13ba19683",
   "execution_receipt": {
     "schema": "gse.sovereign_execution_receipt.v1",
     "engine_version": "GSE_SOVEREIGN_MASTER_ENGINE_V61",
-    "engine_commit": "b413315c4524ee248629365c967637efbd5368cd",
+    "engine_commit": "2199adfff05efa070b829ec8a679e520ada09966",
     "season": 2026,
     "week": 12,
     "primary_matchup": "GB @ LAR",
@@ -35,7 +35,7 @@
       "gate5_walkforward_mcs_naci_supermartingale": true
     },
     "zero_bookmaker_pre_stage5_seal_sha256": "d7bcbc843501b9f478a21ce258a8dfc4fc2f2f595135c797ceac8e4fefa778fa",
-    "dossier_master_sha256": "fc1d7a180d196f9d9c118b04e53a392361105fb32cea5d02532955dd39dd04f1",
+    "dossier_master_sha256": "97c944b07ac3e5e219761230a95c4e83ed44990527f0883cbf39ecd13ba19683",
     "sinkhorn_scratched_jacobs_mass": 0.0,
     "sinkhorn_l1_residual": 7.51e-14,
     "key_number_push_mass_3": 0.125969,
@@ -54,8 +54,8 @@
     "stage0_exclusions_count": 183,
     "josh_jacobs_excluded": true,
     "parsons_franklin_active_guarded": true,
-    "generated_at_utc": "2026-11-25T23:49:37Z",
-    "receipt_sha256": "a0dae5891cbe8a1632be333da265cffe718ff963334ff133d360f0a2cec5f1ef"
+    "generated_at_utc": "2026-11-26T00:40:44Z",
+    "receipt_sha256": "d4912ad89041d2675014403d31f30d04f51111cc25e0eb3cc4cc741987936100"
   },
   "counts": {
     "evaluated": 72,

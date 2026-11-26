@@ -12,12 +12,12 @@
    - `apps/web/lib/board/staleness-law.ts` (`composeDoctrineBoard`) previously admitted all `publishedToday` database rows into Zone 1 regardless of whether they cleared Chow/ESS abstention or carried a Stage-5 Sovereign receipt, allowing legacy `55/100` MLS/NHL/NBA/CFB single-book rows into Zone 1.
    - **Fix:** `quarantineUngatedFillerFromState()` in `apps/web/lib/board/doctrine-loader.ts` now quarantines any `<= 56/100` un-gated row out of `publishedToday` into `gatedTodayRows` across `/`, `/board`, `/picks`, and `/api/board`, while merging verified Sovereign V61 Week 12 `GB @ LAR` documented passes into Zone 2.
 
-3. **Root Cause of `-324.28u` (`2388-2029-32`) Hero Display on `/record`:**
-   - `apps/web/app/record/page.tsx` previously rendered `ledger.pipeline` (all 4,449 raw rows in `pick_settlement_events` since July 2026, including `isPublished = false` background scraper tests, summer MLB bootstrap runs, `-1020` NBA moneyline scrapes, and `-36.5` college basketball scrapes) as four 4xl hero cards above the fold.
-   - **Fix (Enforcing AGENTS.md Section 4):** `/record` (`apps/web/app/record/page.tsx`) and `/calibration` (`apps/web/app/calibration/page.tsx`) now cleanly lead with:
-     - **Zone 1 (Active Sniper 5 Turnaround Era):** Pre-kickoff SHA-256 `execution_receipt` commitments (`Week 12 Holiday Slate`, `5/5` verification gates enforced, `72` markets audited, `Josh Jacobs` ruled out before simulation and Questionable active returners `Micah Parsons` / `Zaire Franklin` verified).
-     - **Zone 2 (Official Published Premium Record & 200-Bet Calibration Gate):** `79-46-0` settled counts showing both flat 1u `-110` normalized units (`+25.82u`) and stake-weighted units (`+81.47u` across 75 priced plays) side by side, plus `53/200` CLV gate progress.
-     - **Zone 3 (Collapsed `<details>` Pre-Turnaround & Un-Published Dev Pipeline Archive):** Preserves full read-only database auditability without presenting un-published background scraper rows as official member releases.
+3. **Root Cause & Complete Removal of `-324.28u` (`2388-2029-32`) and Legacy `v5.2.7` Dev Scraper Counts:**
+   - `apps/web/app/record/page.tsx`, `apps/web/app/calibration/page.tsx`, `apps/web/app/research/page.tsx`, and `apps/web/app/performance/page.tsx` previously leaked un-published internal development/scraper rows (`ledger.pipeline` = `2388-2029-32 / -324.28u`, `PUBLIC_PIPELINE_SETTLED` = `4449`, and un-filtered `v5.2.7` `LEGACY_HALF_SCALE_THROUGH_MODEL_VERSION` `performance_summaries`) onto customer-facing surfaces.
+   - **Fix (Enforcing AGENTS.md Standing Core Doctrine #2 & Section 4):**
+     - **Removed 100% of `ledger.pipeline` and `PUBLIC_PIPELINE_SETTLED` displays** from `/record` (`apps/web/app/record/page.tsx`), `/calibration` (`apps/web/app/calibration/page.tsx`), and `/research` (`apps/web/app/research/page.tsx`), and filtered `/performance` (`apps/web/app/performance/page.tsx`) strictly to the active `MODEL_VERSION` so obsolete `v5.2.7` half-scale summer rows never masquerade as active model performance.
+     - **Zone 1 (Active Release Baseline - `2026-11-25` Cutover):** `/record` leads with the clean `0-0-0` walk-forward release baseline starting tonight with `GB @ LAR` (`8:00 PM ET` Netflix) + Thanksgiving Week 12 holiday matchups (`5/5` verification gates enforced, `72` markets audited, `Josh Jacobs` ruled out before simulation, Questionable active returners `Micah Parsons` / `Zaire Franklin` verified).
+     - **Zone 2 (Official Published Member Record & 200-Bet Calibration Gate):** Displays ONLY the verified official member record (`79-46-0`, `+25.82u` flat 1u `-110` normalized alongside `+81.47u` stake-weighted across 75 priced plays, plus `53/200` CLV gate progress).
 
 ## 2. Deterministic 9-Stage Sovereign DAG -> `apps/web` Fail-Closed Bridge
 
@@ -28,8 +28,16 @@
 - **TypeScript Runtime Verifier (`apps/web/lib/slate/sovereign-week12-loader.ts`):**
   - Re-derives the canonical pipe-delimited leaf `receipt_sha256` at runtime inside `apps/web` (`/picks`, `doctrine-loader.ts`, `stage5-gate.ts`, and `/api/engine/connected-workflow`) and throws `SovereignExecutionReceiptError` fail-closed on any tampering or gate failure.
 
-## 3. Week 12 Primetime Conversion, OpenGraph `/api/og` & 9-Route Whop Checkout
+## 3. Week 12 Primetime Conversion, OpenGraph `/api/og` & 12-Route Whop Checkout
 
 - Installed `apps/web/app/api/og/route.tsx` (`1200x630` Edge `ImageResponse` for `home`, `ev`, `packages`, `pricing`, `picks`, `record`), `apps/web/components/conversion/TonightPrimetimeFastDoors.tsx`, `apps/web/lib/conversion/week12-primetime-config.ts`, and `apps/web/lib/conversion/page-social-metadata.ts`.
-- Updated `apps/web/app/api/packages/checkout/route.ts` to forward `plan` on `GET` requests and resolve `gse-pro-founding`, `gse-elite`, and `gse-pro-rest-of-season` aliases so all 9 Whop checkout targets resolve cleanly.
+- Updated `apps/web/app/api/packages/checkout/route.ts` to forward `plan` on `GET` requests and resolve both canonical and shorthand package slug aliases across all 12 Whop checkout doors.
 - Updated `BK-396` (`intelligence/warehouse/phase116_sweep60day_553repos_foundry_and_gap_reconciler_v52.py`) with `founder_unlock_v54` and `hermes_engineered_unlock` support (`41 + 7 + 3 = 51` active items unlocked when enabled, `21` closed-by-design preserved).
+
+## 4. Clean-Room Ingest-and-Learn Evaluation: `https://github.com/tmrts/go-patterns`
+
+- **Source Provenance:** `https://github.com/tmrts/go-patterns` (MIT License, curated Go Creational, Structural, Behavioral, Concurrency, Messaging, and Stability patterns).
+- **Architectural Mapping onto GSE Sovereign Spine (Learn-Only / Zero Direct Vendor Code):**
+  1. **Stability -> Circuit Breaker (`stability/circuit-breaker.md`):** Directly reinforces our fail-closed `SovereignExecutionReceiptError` circuit breaker in `sovereign-week12-loader.ts` and `official_llm_channel_router.py` `429/5xx` endpoint tripwire so degraded or obsolete upstream payloads fail closed instead of leaking stale state.
+  2. **Concurrency -> Bounded Parallelism & Fan-In/Fan-Out (`concurrency/bounded_parallelism.md`, `messaging/fan-in.md`, `messaging/fan-out.md`):** Matches our `run-all.mjs` bounded worker pool (`concurrency: 2`) and multi-seed (`6 x 10k/50k` worlds) independent Monte Carlo world fan-out / deterministic SHA-256 fan-in reducer.
+  3. **Behavioral -> Strategy & Specification Gates (`behavioral/strategy.md`):** Aligns with our `MODEL_VERSION` release-epoch isolation (`performance/page.tsx` and `record/page.tsx`) so each versioned strategy is evaluated strictly walk-forward from its own release baseline.

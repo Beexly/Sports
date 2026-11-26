@@ -111,19 +111,34 @@ assert.equal(
   "Sealed Member Slate (2026 Week 12 Holiday Window)",
 );
 
-// 5. Verify /record separates Sniper 5 Era from collapsed Pre-Turnaround Dev Archive
+// 5. Verify /record, /calibration, /research, and /performance exclude obsolete dev/scraper pipeline counts
 const recordSrc = fs.readFileSync(
   path.join(repoRoot, "apps/web/app/record/page.tsx"),
   "utf-8",
 );
+const calibrationSrc = fs.readFileSync(
+  path.join(repoRoot, "apps/web/app/calibration/page.tsx"),
+  "utf-8",
+);
+const researchSrc = fs.readFileSync(
+  path.join(repoRoot, "apps/web/app/research/page.tsx"),
+  "utf-8",
+);
+const performanceSrc = fs.readFileSync(
+  path.join(repoRoot, "apps/web/app/performance/page.tsx"),
+  "utf-8",
+);
+
 assert(recordSrc.includes('data-testid="sniper5-era-cutover"'));
 assert(recordSrc.includes('data-testid="official-published-record"'));
 assert(recordSrc.includes("PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS"));
-assert(recordSrc.includes('data-testid="pre-turnaround-archive-disclosure"'));
-assert(recordSrc.includes("<details"));
+assert(!recordSrc.includes("ledger.pipeline"), "Un-published dev/scraper pipeline counts (2388-2029-32 / -324.28u) must never appear on /record");
 assert(!recordSrc.includes("Full settlement pipeline"), "Giant un-gated pipeline hero must be retired");
-assert(!recordSrc.includes("commitments.samples"), "July 2026 MLB dev-test sample rows must not render as hero table");
-assert(!recordSrc.includes("recentSettlements.rows"), "Un-published -1020 NBA/NCAAB background rows must not render as official picks");
+assert(!recordSrc.includes("commitments.samples"), "July 2026 MLB dev-test sample rows must not render on /record");
+assert(!recordSrc.includes("recentSettlements.rows"), "Un-published -1020 NBA/NCAAB background rows must not render on /record");
+assert(!calibrationSrc.includes("ledger.pipeline"), "Un-published dev/scraper pipeline counts must never appear on /calibration");
+assert(!researchSrc.includes("PUBLIC_PIPELINE_SETTLED"), "Un-published dev/scraper pipeline counts must never appear on /research");
+assert(performanceSrc.includes("MODEL_VERSION"), "/performance must filter summaries to the active MODEL_VERSION");
 
 console.log(
   JSON.stringify(
@@ -134,7 +149,7 @@ console.log(
       dag_stages: slate.execution_receipt.dag_stages_executed.length,
       gates_1_to_5_pass: slate.execution_receipt.gates_1_to_5_pass,
       whop_routes_verified: expectedRoutes.length,
-      record_sniper5_separation_verified: true,
+      zero_obsolete_pipeline_record_verified: true,
     },
     null,
     2,

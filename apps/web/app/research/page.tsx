@@ -4,8 +4,8 @@ import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import {
   PUBLIC_CALIBRATION_PROGRESS,
-  PUBLIC_PIPELINE_SETTLED,
   PUBLIC_RECORD_COUNTS,
+  PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS,
   PUBLIC_RECORD_UNITS,
 } from "@/lib/ledger/public-record";
 
@@ -112,7 +112,7 @@ export default function ResearchPortalPage(): JSX.Element {
 
   const processMetrics = [
     { label: "Official Settled Record", value: PUBLIC_RECORD_COUNTS, sub: `${PUBLIC_RECORD_UNITS} verified · win rate locked until 200 CLV-backed settled plays (${PUBLIC_CALIBRATION_PROGRESS})` },
-    { label: "Settled Pipeline Plays", value: `${PUBLIC_PIPELINE_SETTLED}`, sub: "every pick carrying an official settlement event" },
+    { label: "Flat 1u Normalized", value: PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS, sub: "1u flat (-110 equivalent) on official settled releases" },
     { label: "Main Slate Evaluated", value: "573", sub: "295 published · 278 abstained/passed" },
     { label: "32-Team Roster Checks", value: "100%", sub: "Verified Starters & Injury Tags" },
   ];

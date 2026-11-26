@@ -22,7 +22,6 @@ export default function CalibrationProofRoomPage(): JSX.Element {
   const buckets = ledger.official.confidenceBuckets;
   const maxCount = Math.max(1, ...buckets.map((b) => b.count));
   const progressPct = Math.min(100, Math.round((gate.clvBackedSettled / gate.target) * 100));
-  const clv = ledger.pipeline.clv;
 
   return (
     <div className="min-h-screen bg-obsidian text-ion-white">
@@ -36,8 +35,8 @@ export default function CalibrationProofRoomPage(): JSX.Element {
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-ion-1">
           A tout service that claims 85/100 confidence and hits half the time destroys bankrolls.
           So we do not publish a win rate until the sample has earned it. This room shows exactly
-          where the calibration sample stands, recomputed from the settlement database, and what
-          will be published once it clears the bar.
+          where the official member calibration sample stands, recomputed from the settlement
+          database, and what will be published once it clears the bar.
         </p>
         <p className="mt-3 font-mono text-[11px] text-ion-2">
           Verified {formatVerifiedAt(ledger.generatedAt)} · same artifact as /record · read-only
@@ -111,36 +110,31 @@ export default function CalibrationProofRoomPage(): JSX.Element {
             </div>
           </div>
         </section>
-        <p className="mt-3 max-w-3xl text-xs leading-relaxed text-ion-2">
-          Pre-turnaround un-published development pipeline counts ({clv.graded} raw CLV test rows)
-          remain archived in the expandable database disclosure drawer on /record, separate from
-          official member releases.
-        </p>
 
         {/* Model-Epoch Separation */}
         <section className="mt-10 surface-card p-6 sm:p-8">
           <h2 className="font-display text-2xl uppercase tracking-tight">
-            Model-Epoch Separation (Legacy v1 vs Causal Walk-Forward)
+            Release-Baseline Separation (Walk-Forward Versioning)
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl border border-mineral bg-eclipse/50 p-4">
               <div className="font-mono text-xs uppercase tracking-wider text-ion-2">
-                Epoch 1 - Legacy Heuristic Development Log
+                Prior Official Member Releases · Settled Pre-Week 12
               </div>
               <p className="mt-2 text-xs leading-relaxed text-ion-1">
-                Early-season picks settled before causal walk-forward and indoor-dome calibration
-                fixes were deployed. Preserved read-only on /record for auditability; never mixed
-                into active edge claims.
+                Verified member releases settled prior to the 2026-11-25 simulation and
+                injury-firewall cutover. Un-published internal development test runs are excluded
+                so non-member test scrapes never mix into official counts.
               </p>
             </div>
             <div className="rounded-xl border border-mineral bg-eclipse/50 p-4">
               <div className="font-mono text-xs uppercase tracking-wider text-verify">
-                Epoch 2 - Causal Walk-Forward &amp; Environment Split
+                Active Release Baseline · 2026-11-25 Cutover (Walk-Forward Only)
               </div>
               <p className="mt-2 text-xs leading-relaxed text-ion-1">
-                Uses strictly causal opponent-adjusted trench, aerodynamic weather, short-week
-                recovery, and separate indoor/outdoor heads. Holds bottom-up Sniper cards in honest
-                PASS mode until out-of-sample thresholds clear.
+                Grades strictly forward from tonight&apos;s Week 12 holiday slate under five-stage
+                pre-game football simulation, active injury exclusions, and separate indoor/outdoor
+                calibration heads.
               </p>
             </div>
           </div>

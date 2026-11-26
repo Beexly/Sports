@@ -5,6 +5,13 @@ next role must do.
 
 ---
 
+## 2026-11-26 (Complete Removal of Obsolete Dev Pipeline Counts & Active MODEL_VERSION Baseline Isolation)
+
+- **What changed**: Completely removed `ledger.pipeline` (`2388-2029-32 / -324.28u`, `4,449` un-published background scraper rows, and `clv.graded` dev counts) from `apps/web/app/record/page.tsx` and `apps/web/app/calibration/page.tsx`; replaced `PUBLIC_PIPELINE_SETTLED` (`4449`) with `PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS` (`+25.82u`) on `apps/web/app/research/page.tsx`; filtered `apps/web/app/performance/page.tsx` strictly to the active `MODEL_VERSION` so obsolete `v5.2.7` half-scale rows never render as active model performance; recompiled `apps/web/lib/slate/week12-sovereign-sealed-slate.json` atop `2199adfff`'s confirmed 5:51 PM CT `GB @ LAR` inactives; added regression assertions in `scripts/ops/verify_sovereign_week12_web_bridge.ts` and logged `tmrts/go-patterns` clean-room evaluation in `docs/engine/research/2026-11-25/sovereign-web-receipt-and-record-separation-audit-2026-11-25.md`.
+- **What was proven**: ESLint (`0` errors, `0` warnings), Vitest public-record/copy/performance suites, `verify_sovereign_week12_web_bridge.ts` (`PASS`), `wiring-integrity-guard.py`, `connected-workflow-dossier-guard.py`, `trust-gate`, `commercial-copy-scan`, `em-dash-scan`, `no-unsupported-performance-claims`, and `lint-rules.js`.
+- **What was not**: Zero fabricated W-L records introduced; no sacred files or public flags modified.
+- **Next role must do**: Grade all Week 12+ official releases strictly walk-forward from the `2026-11-25` release baseline cutover.
+
 ## 2026-11-26 (End-to-End Engine, Whop, Stage-0 & Zero-Orphan Wiring Closure + Week 12 Thanksgiving V61 Dossiers)
 
 - **What changed**:

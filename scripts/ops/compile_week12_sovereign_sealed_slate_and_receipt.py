@@ -212,13 +212,14 @@ def compile_week12_sovereign_web_slate() -> dict[str, Any]:
     if not (naci_lo <= -2.50 <= naci_hi):
         raise RuntimeError("Full-game spread LAR -2.5 must straddle conformal interval -> mandatory PASS")
 
-    # 5. Verify Stage-0 hard exclusions & active returner guard in Week 12 confidence card
-    if card.get("josh_jacobs_status") != "OUT_EXCLUDED":
-        raise RuntimeError(f"Josh Jacobs must be OUT_EXCLUDED, got {card.get('josh_jacobs_status')}")
-    parsons_guarded = str(card.get("micah_parsons_status", "")).startswith("QUESTIONABLE")
-    franklin_guarded = str(card.get("zaire_franklin_status", "")).startswith("QUESTIONABLE")
+    # 5. Verify Stage-0 hard exclusions & official 5:51 PM CT inactive/active rulings
+    jacobs_status = str(card.get("josh_jacobs_status", ""))
+    if not jacobs_status.startswith("OUT"):
+        raise RuntimeError(f"Josh Jacobs must be OUT, got {jacobs_status}")
+    parsons_guarded = str(card.get("micah_parsons_status", "")).startswith(("ACTIVE", "QUESTIONABLE"))
+    franklin_guarded = str(card.get("zaire_franklin_status", "")).startswith(("OUT", "QUESTIONABLE"))
     if not (parsons_guarded and franklin_guarded):
-        raise RuntimeError("Micah Parsons & Zaire Franklin active-returner guard mismatch")
+        raise RuntimeError("Micah Parsons & Zaire Franklin official status guard mismatch")
 
     # Ensure zero 55/100 filler plays exist in official single picks
     single_picks = list(card.get("official_tracked_single_confidence_picks") or [])

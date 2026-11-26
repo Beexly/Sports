@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { db, isStubMode, isDemoPicksEnabled } from "@sports/db";
 import Link from "next/link";
-import { getReadinessGates } from "@sports/prediction-engine";
+import { getReadinessGates, MODEL_VERSION } from "@sports/prediction-engine";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import { RiskDisclosure } from "@/components/ui/risk-disclosure";
@@ -199,7 +199,9 @@ export default async function PerformancePage() {
   let fetchError: string | null = null;
 
   try {
-    summaries = await getPerformanceSummaries();
+    summaries = (await getPerformanceSummaries()).filter(
+      (s) => decodeLaneModelVersion(s.modelVersion).modelVersion === MODEL_VERSION,
+    );
   } catch (err) {
     fetchError =
       err instanceof Error ? err.message : "Failed to load performance data.";
