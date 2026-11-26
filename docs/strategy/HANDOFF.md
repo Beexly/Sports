@@ -5,6 +5,19 @@ next role must do.
 
 ---
 
+## 2026-11-26 (PostHog SPA Funnel `$pageview` Fix, DraftKings CSV BOM/Showdown `CPT` Normalization & Cloud/R2/Storefront Reconciliation)
+
+- **What changed**:
+  - Fixed live **PostHog Project `516325` SPA conversion funnel blindness** (Self-Driving incident `9c4a8d93-7876-54dc-b5e8-d44bb86aae9d` where `/pricing` and `/auth/signin` emitted `0` `$pageview` events on Next.js App Router `<Link>` navigations) by updating `capture_pageview` from `true` to `"history_change"` in `apps/web/lib/analytics/posthog-config.ts` and pinning it in `apps/web/__tests__/posthog-config.test.ts`.
+  - Fixed **DraftKings CSV UTF-8 BOM & Showdown `CPT` (`1.5x`) vs `FLEX` (`1.0x`) salary normalization** in `parseDraftKingsSalaryCsv()` (`apps/web/lib/fantasy/engine-slate.ts`) + added row-order-invariant unit tests in `apps/web/__tests__/engine-slate.test.ts` while keeping public `/fantasy/dfs` strictly fail-closed on licensed providers (`SPORTSDATAIO_API_KEY`, `FANTASYDATA_API_KEY`).
+  - Updated `TonightPrimetimeFastDoors.tsx` `/ev` CTA sublabel to evergreen `"Open Preview Edges ->"` per `AGENTS.md` Section 5.1.
+  - Reconciled external cloud/storefront truth in `data/ops/cloud_storefront_r2_and_dk_reconciliation_2026_11_26.json`, `docs/engine/research/2026-11-26/LIVE-CLOUD-STOREFRONT-R2-AND-DK-RECONCILIATION-2026-11-26.md` (pure 7-bit ASCII), and `brain/feeds/2026-11-26/cloud_storefront_posthog_dk_reconciliation_2026_11_26.jsonl`: Cloudflare R2 (`46f1c1d1c65d19f3f983713b3a8ab67c` / `gse-proof-exports`), Vercel+Neon (`24dfd43896f7806f90ae291e7006234b59b6551c`, `summer-brook-99380762`, `healthy`), GCP active projects (`galaxysportsedge`, `sports-494203`), Whop HTTP 200 checkout doors + closed `PRIMETIME` gate, and Week 12 DraftKings operator reference `DraftGroupId`s (`157066`, `157074`, `157075`, `157076`).
+- **What was proven**: Vitest (`posthog-config.test.ts`, `engine-slate.test.ts`, `dfs-salaries.test.ts`, `dfs-honesty-contract.test.ts`, `autonomy-kernel.test.ts`, `autonomy-executor.test.ts`), Pytest, `audit_structure_and_consistency.py`, pure 7-bit ASCII check, and all `39/39` pre-push guardrails.
+- **What was NOT done**: Zero unverified commercial scraping added to public `/fantasy/dfs`; zero public feature gates flipped; zero sacred files modified.
+- **Next role must do**: Paste `infra/snowflake/setup_gse_snowflake_400_guardrails.sql` directly into the open local Chrome Snowflake tab (`https://app.snowflake.com/suwqeou/ug17964/#/homepage` -> `+ Create -> SQL Worksheet -> Run All`) if live `$400` Snowflake warehouse/Cortex execution from this VM is desired.
+
+---
+
 ## 2026-11-26 (GCP Gemini Agent Platform `us-central1` Architecture, Snowflake `$400` `suwqeou-ug17964` Key-Pair/Cortex Bridge, Autonomy Kernel Sleep/Drift Guards & 55-Connector MCP Partitioning)
 
 - **What changed**:

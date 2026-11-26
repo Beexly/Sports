@@ -96,8 +96,10 @@ describe("zero-waste PostHog crawler and replay guards", () => {
     ).toBe(false);
   });
 
-  it("keeps session replay and heatmaps disabled by default while rate-limiting events", () => {
+  it("keeps session replay and heatmaps disabled by default while capturing SPA history_change pageviews", () => {
     const opts = buildPostHogZeroWasteInitOptions("https://us.i.posthog.com", {});
+    expect(opts.capture_pageview).toBe("history_change");
+    expect(opts.capture_pageleave).toBe(true);
     expect(opts.disable_session_recording).toBe(true);
     expect(opts.capture_dead_clicks).toBe(false);
     expect(opts.capture_heatmaps).toBe(false);

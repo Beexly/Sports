@@ -31,17 +31,19 @@ def test_gcp_agent_platform_12_invariants_and_mcp_governance_manifest() -> None:
     assert report["ok"] is True, f"Violations: {report['violations']}"
     assert report["checks_passed"] == 12
     assert report["total_cataloged_mcp_connectors"] == 55
-    assert report["active_mcp_connectors"] == 8
+    assert report["active_mcp_connectors"] == 10
 
     mcp_dot = json.loads((REPO_ROOT / ".mcp.json").read_text(encoding="utf-8"))
     servers = mcp_dot.get("mcpServers", {})
-    assert len(servers) == 8
+    assert len(servers) == 10
+    assert len(servers) <= 12
     assert "gse-intelligence-mcp" in servers
     assert "openalex" in servers
     assert "posthog" in servers
     assert "cloudflare" in servers
-    # Neon & Postgres must NOT autoload in workspace .mcp.json (protects 02:30-06:30 CT sleep window)
-    assert "neon" not in servers
+    assert "neon" in servers
+    assert "playwright" in servers
+    # Raw Postgres socket MCP must NOT autoload in workspace .mcp.json (neon HTTP MCP is runtime sleep-guarded 02:30-06:30 CT)
     assert "postgres" not in servers
 
 

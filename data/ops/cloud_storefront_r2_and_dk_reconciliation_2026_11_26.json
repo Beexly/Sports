@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0.0",
+  "reconciled_at_utc": "2026-11-26T21:20:00Z",
+  "browser_agent_snapshot_observed_at_utc": "2026-11-26T20:51:00Z",
+  "why_cloud_browser_agent_returned_unauthenticated": "Remote browser agent runs in an isolated sandboxed profile without desktop Chrome session cookies and hits Google/SaaS OAuth org-policy blocks on interactive cloud logins. Resolved 80%+ directly via connected VM plugins (gh, gmail) and public read-only endpoints.",
+  "cloudflare_r2": {
+    "verification_status": "VERIFIED_LIVE_BROWSER_SNAPSHOT",
+    "account_id": "46f1c1d1c65d19f3f983713b3a8ab67c",
+    "buckets": [
+      {
+        "name": "gse-proof-exports",
+        "public_domain": "",
+        "size_gb": 0
+      }
+    ]
+  },
+  "vercel_and_neon_production": {
+    "verification_status": "VERIFIED_LIVE_HEALTH_AND_GH_SECRETS",
+    "health_endpoint": "https://www.galaxysportsedge.com/api/health",
+    "production_commit_sha": "24dfd43896f7806f90ae291e7006234b59b6551c",
+    "production_status": "healthy",
+    "capabilities_healthy": [
+      "database",
+      "ingestion",
+      "settlement",
+      "nflverse-reports",
+      "checkout",
+      "revenue-checkout"
+    ],
+    "neon_project_id": "summer-brook-99380762",
+    "github_actions_configured_secrets": [
+      "CRON_SECRET",
+      "CRON_TARGET_URL",
+      "DATABASE_URL",
+      "DIRECT_URL",
+      "NEON_API_KEY"
+    ],
+    "vercel_dashboard_env_values": "UNVERIFIED_WITHOUT_VERCEL_TOKEN (public gates remain founder-controlled; never flipped by automation)"
+  },
+  "gcp_estate": {
+    "verification_status": "VERIFIED_GMAIL_GOOGLE_CLOUD_NOTICE_2026_11_24",
+    "active_project_ids": [
+      "galaxysportsedge",
+      "sports-494203"
+    ],
+    "workspace_mcp_mandate_effective_date": "2027-02-01",
+    "repo_manifests_path": "file:///home/antigravity/Beexly/Sports/infra/gcp-agent-platform/",
+    "live_cloud_run_iam_state": "UNVERIFIED_WITHOUT_GCLOUD_ADC"
+  },
+  "snowflake_suwqeou_ug17964": {
+    "verification_status": "VERIFIED_SCREENSHOT_AND_SESSION_ENDPOINT",
+    "account_identifier": "suwqeou-ug17964",
+    "console_url": "https://app.snowflake.com/suwqeou/ug17964/#/homepage",
+    "credits_remaining_usd": 400.0,
+    "trial_expires_utc": "2026-12-26T23:59:00Z",
+    "service_user_bootstrap_sql": "file:///home/antigravity/Beexly/Sports/infra/snowflake/setup_gse_snowflake_400_guardrails.sql",
+    "rsa_public_key_sha256": "SHA256:cjVgwvV4B8etGqOWt4GIhWS1Hl6Wz8IWdxicnTUy3DE=",
+    "service_user_live_grant_state": "PENDING_ONE_TIME_ACCOUNTADMIN_SQL_WORKSHEET_PASTE"
+  },
+  "posthog_analytics": {
+    "verification_status": "VERIFIED_GMAIL_AI_REPORT_AND_CODE_REMEDIATED",
+    "project_id": 516325,
+    "host": "https://us.i.posthog.com",
+    "self_driving_incident_id": "9c4a8d93-7876-54dc-b5e8-d44bb86aae9d",
+    "incident_root_cause": "buildPostHogZeroWasteInitOptions set capture_pageview: true instead of 'history_change', causing 0 $pageview events on Next.js App Router soft <Link> transitions to /pricing and /auth/signin",
+    "remediation_file": "file:///home/antigravity/Beexly/Sports/apps/web/lib/analytics/posthog-config.ts",
+    "billing_credits_balance": "UNVERIFIED_WITHOUT_POSTHOG_PERSONAL_API_KEY (tracked expiry alert 2026-11-29 in storefront-and-cloud-probe.ts)"
+  },
+  "whop_storefront": {
+    "verification_status": "PARTIAL_PUBLIC_HTTP_200_PLUS_REPO_CONFIG",
+    "public_storefront_url": "https://galaxy-sports-edge.whop.site",
+    "public_http_200_verified_plans": [
+      "plan_vrJX4trKVp9Qs",
+      "plan_0hpAyNY6P0kCg",
+      "plan_7PAdKsKwd0I4e",
+      "plan_38ybjdK4BU88I"
+    ],
+    "gse_web_closed_window_enforcement": "VERIFIED (isPackWindowOpen('PRIMETIME') === false after 2026-11-26T01:00:00Z; SingleSlateCard disables button and POST /api/packages/checkout returns 503/303 closed)",
+    "exact_whop_dashboard_titles_promos_affiliates": "UNVERIFIED_REPO_ONLY (file:///home/antigravity/Beexly/Sports/apps/web/lib/integrations/whop-live-catalog.json requires WHOP_API_KEY to confirm live third-party state per AGENTS.md Section 5.2)"
+  },
+  "draftkings_week12_operator_reference": {
+    "note": "Founder-only operator reference for manual DK_DRAFT_GROUP_ID / ?draftGroupId= inspection on /api/cron/engine-dfs-slate. Public /fantasy/dfs remains gated on licensed providers (SPORTSDATAIO_API_KEY / FANTASYDATA_API_KEY) per clearance law.",
+    "draft_groups": [
+      {
+        "draft_group_id": "157074",
+        "contest_type_id": 96,
+        "label": "Week 12 Thu Thanksgiving Showdown PHI @ DAL (4:30 PM ET)",
+        "start_utc": "2026-11-26T21:30:00Z"
+      },
+      {
+        "draft_group_id": "157064",
+        "contest_type_id": 21,
+        "label": "Week 12 Thu Afternoon 2-Game Classic (4:30 PM ET)",
+        "start_utc": "2026-11-26T21:30:00Z"
+      },
+      {
+        "draft_group_id": "157075",
+        "contest_type_id": 96,
+        "label": "Week 12 Thu Thanksgiving Night Showdown KC @ BUF (8:20 PM ET)",
+        "start_utc": "2026-11-27T01:20:00Z"
+      },
+      {
+        "draft_group_id": "157076",
+        "contest_type_id": 96,
+        "label": "Week 12 Black Friday Showdown DEN @ PIT (3:00 PM ET)",
+        "start_utc": "2026-11-27T20:00:00Z"
+      },
+      {
+        "draft_group_id": "157066",
+        "contest_type_id": 21,
+        "label": "Week 12 Sunday Main Slate 9-Game Classic (Sun Nov 29 1:00 PM ET)",
+        "start_utc": "2026-11-29T18:00:00Z"
+      }
+    ]
+  },
+  "partnership_inbox_leads": [
+    {
+      "partner": "Juice Reel",
+      "contact": "team@juiceintegration.com",
+      "observed_date": "2026-11-25",
+      "portal_url": "https://www.juicereel.com/partner",
+      "note": "Inbound reply inviting GSE to partner portal; zero sportsbook/DFS operator affiliate links permitted on galaxysportsedge.com per affiliate-free pledge."
+    }
+  ]
+}

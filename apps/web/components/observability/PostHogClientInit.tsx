@@ -33,7 +33,7 @@ type AuthSession = {
 
 export function PostHogClientInit(): null {
   useEffect(() => {
-    // posthog-js captures $pageview itself (capture_pageview: true).
+    // posthog-js captures initial + History API SPA $pageview events (capture_pageview: "history_change").
     initPostHogClient();
   }, []);
 

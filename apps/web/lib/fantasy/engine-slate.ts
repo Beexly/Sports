@@ -149,22 +149,34 @@ export function parseDraftKingsSalaryCsv(csvText: string): {
 } {
   const lines = csvText.split(/\r?\n/).filter((l) => l.trim().length > 0);
   if (lines.length < 2) return { byName: {}, byId: {} };
-  const headers = splitCsvLine(lines[0]!).map((h) => h.toLowerCase());
+  const headers = splitCsvLine(lines[0]!.replace(/^\uFEFF/, "")).map((h) => h.toLowerCase());
   const nameIdx = headers.findIndex((h) => h === "name");
   const idIdx = headers.findIndex((h) => h === "id");
   const salIdx = headers.findIndex((h) => h === "salary");
+  const rosterPosIdx = headers.findIndex((h) => h === "roster position");
   if (nameIdx < 0 || salIdx < 0) return { byName: {}, byId: {} };
 
   const byName: Record<string, number> = {};
   const byId: Record<string, number> = {};
+  const hasBaseSalaryForName = new Set<string>();
   for (let i = 1; i < lines.length; i += 1) {
     const cols = splitCsvLine(lines[i]!);
     const rawName = cols[nameIdx] ?? "";
     const rawId = idIdx >= 0 ? (cols[idIdx] ?? "") : "";
+    const rosterPos = rosterPosIdx >= 0 ? (cols[rosterPosIdx] ?? "").trim().toUpperCase() : "";
     const sal = Number(cols[salIdx] ?? "0");
     if (!rawName || !Number.isFinite(sal) || sal <= 0) continue;
     const nk = normalizePlayerNameKey(rawName);
-    if (nk) byName[nk] = sal;
+    if (nk) {
+      if (rosterPos === "CPT") {
+        if (!hasBaseSalaryForName.has(nk)) {
+          byName[nk] = Math.round(sal / 1.5);
+        }
+      } else {
+        byName[nk] = sal;
+        hasBaseSalaryForName.add(nk);
+      }
+    }
     if (rawId) byId[rawId] = sal;
   }
   return { byName, byId };

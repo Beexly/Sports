@@ -1,5 +1,9 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { PROJECTION_WINDOW } from "@/lib/fantasy/engine-slate";
+import {
+  PROJECTION_WINDOW,
+  normalizePlayerNameKey,
+  parseDraftKingsSalaryCsv,
+} from "@/lib/fantasy/engine-slate";
 import {
   activeDfsSlate,
   resolveDfsSlateProvider,
@@ -65,5 +69,27 @@ describe("engine slate projection contract", () => {
     expect(Number.isInteger(PROJECTION_WINDOW)).toBe(true);
     expect(PROJECTION_WINDOW).toBeGreaterThan(0);
     expect(PROJECTION_WINDOW).toBeLessThanOrEqual(10);
+  });
+
+  it("strips UTF-8 BOM and keeps 1.0x FLEX base salary over 1.5x Showdown CPT rows regardless of row order", () => {
+    const showdownCsvCptFirst = [
+      "\uFEFFPosition,Name + ID,Name,ID,Roster Position,Salary,Game Info,TeamAbbrev,AvgPointsPerGame,Status",
+      "WR,CeeDee Lamb (45065429),CeeDee Lamb,45065429,CPT,16200,PHI@DAL 11/26/2026 04:30PM ET,DAL,24.4,",
+      "WR,CeeDee Lamb (45065376),CeeDee Lamb,45065376,FLEX,10800,PHI@DAL 11/26/2026 04:30PM ET,DAL,24.4,",
+    ].join("\n");
+    const parsedA = parseDraftKingsSalaryCsv(showdownCsvCptFirst);
+    expect(parsedA.byName[normalizePlayerNameKey("CeeDee Lamb")]).toBe(10800);
+    expect(parsedA.byId["45065429"]).toBe(16200);
+    expect(parsedA.byId["45065376"]).toBe(10800);
+
+    const showdownCsvFlexFirst = [
+      "\uFEFFPosition,Name + ID,Name,ID,Roster Position,Salary,Game Info,TeamAbbrev,AvgPointsPerGame,Status",
+      "WR,CeeDee Lamb (45065376),CeeDee Lamb,45065376,FLEX,10800,PHI@DAL 11/26/2026 04:30PM ET,DAL,24.4,",
+      "WR,CeeDee Lamb (45065429),CeeDee Lamb,45065429,CPT,16200,PHI@DAL 11/26/2026 04:30PM ET,DAL,24.4,",
+      "RB,Kenneth Walker III (45065539),Kenneth Walker III,45065539,CPT,16200,KC@BUF 11/26/2026 08:20PM ET,KC,26.4,OUT",
+    ].join("\n");
+    const parsedB = parseDraftKingsSalaryCsv(showdownCsvFlexFirst);
+    expect(parsedB.byName[normalizePlayerNameKey("CeeDee Lamb")]).toBe(10800);
+    expect(parsedB.byName[normalizePlayerNameKey("Kenneth Walker III")]).toBe(10800);
   });
 });

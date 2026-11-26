@@ -101,7 +101,7 @@ export function buildPostHogZeroWasteInitOptions(
     api_host: host,
     ui_host: "https://us.posthog.com",
     person_profiles: "identified_only" as const,
-    capture_pageview: true,
+    capture_pageview: "history_change" as const,
     capture_pageleave: true,
     // Prevent dynamic remote <script> injection on Mobile Safari / ITP blockers.
     disable_external_dependency_loading: true,

@@ -11,12 +11,12 @@
   "attached_directory_count": 51,
   "total_cataloged_connectors": 55,
   "active_workspace_connector_budget": 12,
-  "active_workspace_connector_count": 8,
+  "active_workspace_connector_count": 10,
   "estimated_unpartitioned_prompt_tokens": 21060,
-  "estimated_active_workspace_prompt_tokens": 3920,
-  "prompt_token_savings_per_turn": 17140,
-  "prompt_token_reduction_pct": 81.39,
-  "neon_sleep_window_rule": "02:30-06:30 America/Chicago (08:30-12:30 UTC) - neon and postgres MCP connectors excluded from ambient workspace autoload",
+  "estimated_active_workspace_prompt_tokens": 4640,
+  "prompt_token_savings_per_turn": 16420,
+  "prompt_token_reduction_pct": 77.97,
+  "neon_sleep_window_rule": "02:30-06:30 America/Chicago (08:30-12:30 UTC) - raw postgres MCP excluded from .mcp.json; neon HTTP MCP invocations blocked during sleep window by guard_adk_tool_invocation",
   "connectors": [
     {
       "id": "airtable",
@@ -330,7 +330,7 @@
     },
     {
       "id": "neon",
-      "tier": "RESTRICTED_READONLY_SLEEP_GUARDED",
+      "tier": "ACTIVE_CORE_WORKSPACE",
       "transport": "http",
       "in_attached_51_directory": true,
       "sleep_window_blocked_0230_0630_ct": true,
@@ -380,7 +380,7 @@
     },
     {
       "id": "playwright",
-      "tier": "ON_DEMAND_RESEARCH_WEB",
+      "tier": "ACTIVE_CORE_WORKSPACE",
       "transport": "stdio",
       "in_attached_51_directory": true,
       "sleep_window_blocked_0230_0630_ct": false,

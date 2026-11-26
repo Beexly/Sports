@@ -87,7 +87,7 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
             className="flex min-h-[48px] w-full items-center justify-between rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-slate-500 hover:bg-slate-800"
           >
             <span>Free Live /ev Scanner</span>
-            <span className="text-xs text-sky-300">3 Open Rows →</span>
+            <span className="text-xs text-sky-300">Open Preview Edges →</span>
           </a>
         ) : (
           <a

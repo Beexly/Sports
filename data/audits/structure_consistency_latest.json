@@ -1,9 +1,9 @@
 {
   "schema": "gse_structure_consistency_audit_v1",
-  "generated_utc": "2026-11-26T10:32:12Z",
+  "generated_utc": "2026-11-26T21:30:10Z",
   "all_passed": true,
-  "checks_passed": 6,
-  "checks_total": 6,
+  "checks_passed": 10,
+  "checks_total": 10,
   "checks": {
     "presim_manifest_integrity": {
       "passed": true,
@@ -29,7 +29,8 @@
     "engine_and_mcp_lockstep": {
       "passed": true,
       "active_kernels_through_v66": 599,
-      "mcp_tools_count": 101
+      "active_kernels_through_v69": 639,
+      "mcp_tools_count": 132
     },
     "fail_closed_card_compiler_and_guard": {
       "passed": true
@@ -38,6 +39,33 @@
       "passed": true,
       "windows_count": 8,
       "workflow_cmd_ok": true
+    },
+    "member_delivery_manifest_and_merkle_parity": {
+      "passed": true,
+      "no_leak_manifest": true,
+      "no_leak_active": true,
+      "merkle_root_match": true,
+      "pick_ids_match": true,
+      "merkle_timestamps_match": true,
+      "committed_count": 2
+    },
+    "storefront_checkout_cta_and_forsale_integrity": {
+      "passed": true,
+      "stale_cta_hits": [],
+      "forsale_gated": true,
+      "next_config_traced_all": true
+    },
+    "canonical_team_alias_and_stage5_contract_parity": {
+      "passed": true,
+      "alias_count": 17,
+      "alias_ok": true,
+      "evaluate_360_contracts_ok": true
+    },
+    "permanent_lessons_ledger_freshness_and_schema": {
+      "passed": true,
+      "lesson_count": 76,
+      "max_rule_number": 75,
+      "duplicate_ids": []
     }
   },
   "advisories": [],
