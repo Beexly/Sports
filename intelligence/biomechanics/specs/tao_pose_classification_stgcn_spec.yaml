@@ -1,0 +1,28 @@
+# NVIDIA TAO Toolkit PoseClassificationNet ST-GCN Spec (GSI Biomechanical Action Classifier)
+# Tensor shape convention: (N, C, T, V, M) with V=18 joints (BPNet-18) and T=300 frames @ 30fps.
+# Paths use /workspace/tao-experiments/* strictly inside Docker container mounts.
+
+model:
+  arch: "stgcn"
+  num_joints: 18
+  num_channels: 3
+  sequence_length: 300
+  max_persons: 22
+  dropout: 0.25
+  graph_layout: "bpnet_18"
+
+dataset:
+  train_numpy_data: "/workspace/tao-experiments/data/pose_cls/train_data.npy"
+  train_numpy_labels: "/workspace/tao-experiments/data/pose_cls/train_labels.pkl"
+  val_numpy_data: "/workspace/tao-experiments/data/pose_cls/val_data.npy"
+  val_numpy_labels: "/workspace/tao-experiments/data/pose_cls/val_labels.pkl"
+  batch_size: 32
+
+train:
+  num_epochs: 60
+  lr: 0.001
+  results_dir: "/workspace/tao-experiments/pose_classification/train"
+
+export:
+  onnx_file: "/workspace/tao-experiments/pose_classification/export/pose_cls_stgcn.onnx"
+  tensorrt_engine: "/workspace/tao-experiments/pose_classification/export/pose_cls_fp16.engine"

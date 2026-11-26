@@ -1,0 +1,40 @@
+# NVIDIA TAO Toolkit BodyPoseNet QAT Training & Export Spec (GSI Shadow Pose)
+# Paths use /workspace/tao-experiments/* strictly inside Docker container mounts.
+# Pass encryption/auth keys via runtime $NGC_API_KEY env var only; never store secrets here.
+
+model_config:
+  backbone: "fan_small"
+  input_shape: [288, 384, 3]
+  num_keypoints: 18
+  skeleton_format: "bpnet_coco18"
+  heatmaps_loss_weight: 1.0
+  paf_loss_weight: 1.0
+
+dataset_config:
+  train_data_path: "/workspace/tao-experiments/data/coco/train_annotations.json"
+  val_data_path: "/workspace/tao-experiments/data/coco/val_annotations.json"
+  image_root_dir: "/workspace/tao-experiments/data/frames"
+  batch_size: 16
+  num_workers: 4
+
+training_config:
+  num_epochs: 120
+  learning_rate: 0.0005
+  enable_qat: true
+  qat_start_epoch: 80
+  checkpoint_dir: "/workspace/tao-experiments/bodyposenet/train"
+
+pruning_config:
+  normalizer: "L2"
+  criterion: "MIN_WEIGHT"
+  granularity: 8
+  threshold: 0.1
+  output_checkpoint: "/workspace/tao-experiments/bodyposenet/pruned/model_pruned.tlt"
+
+export_config:
+  onnx_output: "/workspace/tao-experiments/bodyposenet/export/bpnet_qat.onnx"
+  tensorrt_engine: "/workspace/tao-experiments/bodyposenet/export/bpnet_fp16.engine"
+  dynamic_shapes:
+    min: "1x288x384x3"
+    opt: "4x288x384x3"
+    max: "16x288x384x3"
