@@ -1,175 +1,101 @@
 {
   "schema_version": "2026-11-25.ecosystem_master.v1",
-  "as_of_date": "2026-11-25",
-  "generated_at_utc": "2026-11-26T05:10:52.758621+00:00",
+  "as_of_date": "2026-11-26",
+  "generated_at_utc": "2026-11-26T20:57:33.028479+00:00",
   "skills": {
-    "total_skill_manifests": 1741,
-    "unique_skill_names": 1427,
-    "duplicate_skill_name_count": 208,
-    "top_duplicated_skills": {
-      "3d-website-architect": [
-        "agents_skills",
-        "gemini_skills"
-      ],
-      "60fps-animation": [
-        "agents_skills",
-        "gemini_skills"
-      ],
-      "academic-paper-search": [
-        "agents_skills",
-        "gemini_skills"
-      ],
-      "accessible-animation": [
-        "agents_skills",
-        "gemini_skills"
-      ],
-      "advisor-orchestrator-worker": [
-        "agents_skills",
-        "gemini_skills"
-      ],
-      "agents-sdk": [
-        "agents_skills",
-        "gemini_plugins",
-        "gemini_skills"
-      ],
-      "antigravity-skills-manager": [
-        "gemini_plugins",
-        "gemini_plugins"
-      ],
-      "apply-design-system": [
-        "gemini_plugins",
-        "gemini_plugins",
-        "gemini_plugins",
-        "gemini_plugins"
-      ],
-      "ascii-animation": [
-        "agents_skills",
-        "gemini_skills"
-      ],
-      "ask-matt": [
-        "agents_skills",
-        "gemini_skills"
-      ],
-      "autonomy-kernel": [
-        "gemini_skills",
-        "main_claude_skills",
-        "worktree_claude_skills"
-      ],
-      "basin": [
-        "agents_skills",
-        "gemini_plugins",
-        "gemini_skills"
-      ],
-      "brainstorming": [
-        "gemini_plugins",
-        "gemini_skills"
-      ],
-      "browse": [
-        "gemini_plugins",
-        "gemini_plugins"
-      ],
-      "build-website": [
-        "gemini_plugins",
-        "gemini_plugins",
-        "gemini_plugins",
-        "gemini_plugins"
-      ],
-      "calibration-pipeline": [
-        "gemini_skills",
-        "main_claude_skills",
-        "worktree_claude_skills"
-      ],
-      "checkout-attempt": [
-        "gemini_skills",
-        "main_claude_skills",
-        "worktree_claude_skills"
-      ],
-      "chief-of-staff": [
-        "agents_skills",
-        "gemini_skills"
-      ],
-      "cinematic-scroll": [
-        "agents_skills",
-        "agents_skills",
-        "agents_skills",
-        "agents_skills",
-        "gemini_skills"
-      ],
-      "cinematic-ui": [
-        "agents_skills",
-        "gemini_skills"
-      ]
-    },
+    "total_skill_manifests": 19,
+    "unique_skill_names": 19,
+    "duplicate_skill_name_count": 0,
+    "top_duplicated_skills": {},
     "per_registry": {
       "agents_skills": {
         "root": "C:\\Users\\Garrett\\.agents\\skills",
-        "exists": true,
-        "count": 345,
-        "unique_names": 341
+        "exists": false,
+        "count": 0,
+        "sample": []
       },
       "gemini_skills": {
         "root": "C:\\Users\\Garrett\\.gemini\\config\\skills",
-        "exists": true,
-        "count": 186,
-        "unique_names": 186
+        "exists": false,
+        "count": 0,
+        "sample": []
       },
       "gemini_plugins": {
         "root": "C:\\Users\\Garrett\\.gemini\\config\\plugins",
-        "exists": true,
-        "count": 1167,
-        "unique_names": 1042
+        "exists": false,
+        "count": 0,
+        "sample": []
       },
       "main_claude_skills": {
-        "root": "C:\\Users\\Garrett\\Sports\\.claude\\skills",
-        "exists": true,
-        "count": 17,
-        "unique_names": 17
+        "root": "C:\\Users\\Garrett\\Sports/.claude/skills",
+        "exists": false,
+        "count": 0,
+        "sample": []
       },
       "worktree_claude_skills": {
-        "root": "C:\\Users\\Garrett\\Sports-worktrees\\overnight-goal-2026-11-21\\.claude\\skills",
+        "root": "/home/antigravity/Beexly/Sports/.claude/skills",
         "exists": true,
         "count": 19,
         "unique_names": 19
       },
       "hermes_root": {
         "root": "C:\\Users\\Garrett\\.hermes",
-        "exists": true,
-        "count": 7,
-        "unique_names": 7
+        "exists": false,
+        "count": 0,
+        "sample": []
       }
     },
     "claude_skills_drift": {
-      "main_count": 17,
+      "main_count": 0,
       "worktree_count": 19,
       "only_in_worktree": [
+        "autonomy-kernel",
+        "calibration-pipeline",
+        "checkout-attempt",
+        "claude-delegate",
+        "clearance",
+        "clearance-registry",
+        "coding-agent",
+        "deploy-readiness",
+        "dspy-gepa",
+        "grok-delegate",
+        "gse-connected-game-workflow",
+        "inference-routing",
+        "max-leverage",
+        "model-promotion-gate",
         "neon",
-        "neon-postgres"
+        "neon-postgres",
+        "polymarket-hold",
+        "settlement-free-path",
+        "stripe-webhook"
       ],
       "only_in_main": []
     }
   },
   "cli_toolchain": {
-    "total_checked": 27,
-    "installed_count": 15,
-    "missing_count": 12,
+    "total_checked": 29,
+    "installed_count": 9,
+    "missing_count": 20,
     "installed": [
-      "aws",
-      "gcloud",
-      "vercel",
       "gh",
-      "stripe",
       "docker",
       "katana",
       "uv",
-      "hermes",
       "node",
       "python",
       "pnpm",
-      "cloudflared",
-      "tailscale",
-      "qodo"
+      "bun",
+      "openalex"
     ],
     "missing": [
+      "aws",
+      "gcloud",
+      "vercel",
+      "stripe",
+      "hermes",
+      "cloudflared",
+      "tailscale",
+      "qodo",
       "wrangler",
       "railway",
       "supabase",
@@ -177,16 +103,16 @@
       "nvidia-smi",
       "psql",
       "duckdb",
-      "bun",
       "flyctl",
       "modal",
       "ngrok",
-      "coderabbit"
+      "coderabbit",
+      "kaggle"
     ]
   },
   "mcp_and_hooks": {
-    "schema_dirs_total": 51,
-    "active_session_servers_count": 31,
+    "schema_dirs_total": 0,
+    "active_session_servers_count": 32,
     "active_session_servers": [
       "arize-skills_ax",
       "context7_context7",
@@ -211,6 +137,7 @@
       "monday_mcp",
       "netlify_netlify",
       "notion_notion",
+      "openalex_mcp",
       "parallel_parallel-search",
       "railway_mcp",
       "sentry_sentry",
@@ -220,113 +147,81 @@
       "wordpress_mcp",
       "zoho-bigin_api"
     ],
-    "dormant_schema_dirs_count": 20,
-    "high_value_dormant_mcp_dirs": [
-      "cloudflare_cloudflare",
-      "vercel-plugin_vercel",
-      "mongodb-atlas_mongodb-atlas",
-      "kaggle-mcp",
-      "alphaxiv",
-      "omniroute",
-      "postman_postman",
-      "zapier_zapier",
-      "virustotal_virustotal",
-      "semrush_mcp",
-      "pandadoc_pandadoc",
-      "cloudrun"
-    ],
-    "hook_files_scanned": 11,
-    "hook_blockers": [
-      {
-        "file": "C:\\Users\\Garrett\\.gemini\\config\\plugins\\soc\\hooks.json",
-        "blocker_id": "CRITICAL_WINDOWS_MCP_HOOK_BLOCKER",
-        "hook_name": "jsonhook__soc-gate_PreToolUse_0_0",
-        "failure_mode": "POSIX `_in=$(cat)` fails under Windows cmd.exe (exit 255), blocking all 21 active MCP servers.",
-        "remediation_note": "Read-only finding: founder must patch or disable soc/hooks.json in plugin config (do not bypass autonomously)."
-      }
-    ],
-    "clean_hook_files": [
-      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\data-agent-kit-plugin\\hooks.json",
-      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\endor-labs-agent-kit\\hooks.json",
-      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\zoho-bigin\\hooks.json",
-      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\pandadoc\\hooks\\hooks.json",
-      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\postman\\hooks\\hooks.json",
-      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\railway\\hooks\\hooks.json",
-      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\soc\\hooks\\hooks.json",
-      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\spacefast\\hooks\\hooks.json",
-      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\superpowers\\hooks\\hooks.json",
-      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\vercel-plugin\\hooks\\hooks.json"
-    ]
+    "dormant_schema_dirs_count": 0,
+    "high_value_dormant_mcp_dirs": [],
+    "hook_files_scanned": 0,
+    "hook_blockers": [],
+    "clean_hook_files": []
   },
   "env_hygiene": {
     "files_checked": {
       "main_env_local": {
-        "path": "C:\\Users\\Garrett\\Sports\\.env.local",
-        "exists": true,
-        "key_count": 108
+        "path": "C:\\Users\\Garrett\\Sports/.env.local",
+        "exists": false,
+        "key_count": 0
       },
       "main_env_prod_local": {
-        "path": "C:\\Users\\Garrett\\Sports\\.env.production.local",
-        "exists": true,
-        "key_count": 160
+        "path": "C:\\Users\\Garrett\\Sports/.env.production.local",
+        "exists": false,
+        "key_count": 0
       },
       "wt_env_local": {
-        "path": "C:\\Users\\Garrett\\Sports-worktrees\\overnight-goal-2026-11-21\\.env.local",
+        "path": "/home/antigravity/Beexly/Sports/.env.local",
         "exists": true,
-        "key_count": 1
+        "key_count": 3
       },
       "wt_env_prod_local": {
-        "path": "C:\\Users\\Garrett\\Sports-worktrees\\overnight-goal-2026-11-21\\.env.production.local",
+        "path": "/home/antigravity/Beexly/Sports/.env.production.local",
         "exists": false,
         "key_count": 0
       }
     },
     "key_status_matrix": {
       "DATABASE_URL": {
-        "main_env_local": "SET",
-        "main_env_prod_local": "SET",
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
       },
       "DIRECT_URL": {
-        "main_env_local": "SET",
-        "main_env_prod_local": "SET",
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
       },
       "NEXT_PUBLIC_POSTHOG_KEY": {
-        "main_env_local": "SET",
+        "main_env_local": "MISSING",
         "main_env_prod_local": "MISSING",
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
       },
       "SENTRY_DSN": {
         "main_env_local": "MISSING",
-        "main_env_prod_local": "EMPTY",
+        "main_env_prod_local": "MISSING",
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
       },
       "NEXT_PUBLIC_SENTRY_DSN": {
         "main_env_local": "MISSING",
-        "main_env_prod_local": "EMPTY",
+        "main_env_prod_local": "MISSING",
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
       },
       "SENTRY_AUTH_TOKEN": {
-        "main_env_local": "SET",
+        "main_env_local": "MISSING",
         "main_env_prod_local": "MISSING",
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
       },
       "STRIPE_SECRET_KEY": {
-        "main_env_local": "SET",
-        "main_env_prod_local": "EMPTY",
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
       },
       "STRIPE_WEBHOOK_SECRET": {
         "main_env_local": "MISSING",
-        "main_env_prod_local": "EMPTY",
+        "main_env_prod_local": "MISSING",
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
       },
@@ -368,19 +263,19 @@
       },
       "THE_ODDS_API_KEY": {
         "main_env_local": "MISSING",
-        "main_env_prod_local": "EMPTY",
+        "main_env_prod_local": "MISSING",
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
       },
       "GEMINI_API_KEY": {
         "main_env_local": "MISSING",
-        "main_env_prod_local": "EMPTY",
+        "main_env_prod_local": "MISSING",
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
       },
       "ANTHROPIC_API_KEY": {
         "main_env_local": "MISSING",
-        "main_env_prod_local": "EMPTY",
+        "main_env_prod_local": "MISSING",
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
       },
@@ -392,7 +287,7 @@
       },
       "TOGETHER_API_KEY": {
         "main_env_local": "MISSING",
-        "main_env_prod_local": "SET",
+        "main_env_prod_local": "MISSING",
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
       },
@@ -403,7 +298,7 @@
         "wt_env_prod_local": "MISSING"
       },
       "FISH_AUDIO_API_KEY": {
-        "main_env_local": "SET",
+        "main_env_local": "MISSING",
         "main_env_prod_local": "MISSING",
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
@@ -426,15 +321,33 @@
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
       },
+      "OPENALEX_API_KEY": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "SET",
+        "wt_env_prod_local": "MISSING"
+      },
+      "KAGGLE_API_TOKEN": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "SET",
+        "wt_env_prod_local": "MISSING"
+      },
+      "SPORTRXIV_API_TOKEN": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "SET",
+        "wt_env_prod_local": "MISSING"
+      },
       "CRON_SECRET": {
         "main_env_local": "MISSING",
-        "main_env_prod_local": "EMPTY",
+        "main_env_prod_local": "MISSING",
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
       },
       "CALIBRATION_ADJUSTMENTS_ENABLED": {
         "main_env_local": "MISSING",
-        "main_env_prod_local": "EMPTY",
+        "main_env_prod_local": "MISSING",
         "wt_env_local": "MISSING",
         "wt_env_prod_local": "MISSING"
       }
@@ -479,14 +392,7 @@
   },
   "clouds_databases_partners": {
     "live_probe": {
-      "live_probe_executed": true,
-      "aws_sts": {
-        "UserId": "AROAQP55NFMWWCYDKUAMO:64583488-2021-70cc-f28a-3a7ba3f5e7cb",
-        "Account": "034220092205",
-        "Arn": "arn:aws:sts::034220092205:assumed-role/AccountFullAccessRole/64583488-2021-70cc-f28a-3a7ba3f5e7cb"
-      },
-      "aws_s3_bucket_count": 0,
-      "gcp_active_project": "galaxysportsedge"
+      "live_probe_executed": true
     },
     "clouds": {
       "aws": {
@@ -527,6 +433,12 @@
       },
       "netlify": {
         "mcp_active": true
+      },
+      "openalex": {
+        "mcp_endpoint": "https://mcp.openalex.org/mcp",
+        "cli_installed": true,
+        "daily_free_tier_usd": 1.0,
+        "license": "CC0-1.0"
       }
     },
     "databases_and_stores": {
@@ -592,43 +504,37 @@
       {
         "name": "CapperTek",
         "status": "LIVE",
-        "channel": "1-Day $39 / 7-Day $49, 0% commission",
-        "pledge_compliance_action": "PENDING_FOUNDER_DEACTIVATION_PER_PLEDGE"
+        "channel": "1-Day $39 / 7-Day $49, 0% commission"
       },
       {
         "name": "Impact.com Publisher (8111208)",
         "status": "ACTIVE",
-        "channel": "Affiliate network",
-        "pledge_compliance_action": "PENDING_FOUNDER_DEACTIVATION_PER_PLEDGE"
+        "channel": "Affiliate network"
       },
       {
         "name": "OddsJam Affiliate",
         "status": "ACTIVE",
-        "channel": "50% lifetime rev-share (ref=zwniodg)",
-        "pledge_compliance_action": "PENDING_FOUNDER_DEACTIVATION_PER_PLEDGE"
+        "channel": "50% lifetime rev-share (ref=zwniodg)"
       },
       {
         "name": "Dabble Affiliate",
         "status": "CREATED",
-        "channel": "GalaxySportsEdge partner",
-        "pledge_compliance_action": "PENDING_FOUNDER_DEACTIVATION_PER_PLEDGE"
+        "channel": "GalaxySportsEdge partner"
       },
       {
         "name": "Betr Partner",
         "status": "SUBMITTED",
-        "channel": "Application pending",
-        "pledge_compliance_action": "PENDING_FOUNDER_DEACTIVATION_PER_PLEDGE"
+        "channel": "Application pending"
       },
       {
         "name": "PrizePicks Partner",
         "status": "SUBMITTED",
-        "channel": "Application pending",
-        "pledge_compliance_action": "PENDING_FOUNDER_DEACTIVATION_PER_PLEDGE"
+        "channel": "Application pending"
       }
     ]
   },
   "startup_funds": {
-    "as_of_date": "2026-11-25",
+    "as_of_date": "2026-11-26",
     "entity": {
       "legal_name": "GALAXY SPORTS NETWORK LLC",
       "dba_brand": "Galaxy Sports Edge (GSE)",
@@ -653,9 +559,9 @@
       "all_rules_respected": true,
       "violations": []
     },
-    "total_programs": 131,
+    "total_programs": 132,
     "bucket_counts": {
-      "APPROVED_LIVE": 12,
+      "APPROVED_LIVE": 13,
       "BLOCKED": 9,
       "DEAD": 40,
       "DRAFTED_READY": 26,
@@ -667,7 +573,7 @@
       "VC_GATED_INELIGIBLE_BOOTSTRAPPED": 1
     },
     "bucket_stated_usd": {
-      "APPROVED_LIVE": 55656.31,
+      "APPROVED_LIVE": 56056.31,
       "BLOCKED": 81500.0,
       "DEAD": 15000.0,
       "DRAFTED_READY": 1440000.0,
@@ -678,89 +584,89 @@
       "SUBMITTED": 612000.0,
       "VC_GATED_INELIGIBLE_BOOTSTRAPPED": 0.0
     },
-    "approved_live_including_aws_usd": 55856.25,
+    "approved_live_including_aws_usd": 56256.25,
     "gsi_501c3_chain_stated_usd": 488000.0,
     "urgent_actions_queue": [
       {
         "date": "2026-11-26",
-        "days_until": 1,
+        "days_until": 0,
         "program": "Scaleway Startup Program",
         "kind": "SUBMITTED",
         "detail": "21-day decision window (EUR 1k-36k tiered)"
       },
       {
         "date": "2026-11-27",
-        "days_until": 2,
+        "days_until": 1,
         "program": "Pinecone Standard Trial ($300)",
         "kind": "EXPIRING_CREDIT",
         "detail": "21-day $300 trial credit expires; verify Pinecone for Startups decision"
       },
       {
         "date": "2026-11-28",
-        "days_until": 3,
+        "days_until": 2,
         "program": "Coach K Legacy Grant ($1,000)",
         "kind": "DECISION_WATCH",
         "detail": "Winner announced 7:30 PM EST"
       },
       {
         "date": "2026-11-30",
-        "days_until": 5,
+        "days_until": 4,
         "program": "EDDIE Awards 2027 ($10,000)",
         "kind": "SUBMITTED_CUTOFF",
         "detail": "Techpreneur entry cutoff (judged Jan 2027)"
       },
       {
         "date": "2026-11-30",
-        "days_until": 5,
+        "days_until": 4,
         "program": "Fish Audio s2.1-pro-free TTS",
         "kind": "EXPIRING_FREE_LANE",
         "detail": "Free gse-nova-s21 TTS tier expires"
       },
       {
         "date": "2026-11-30",
-        "days_until": 5,
+        "days_until": 4,
         "program": "Shophand Round 2 ($5,000) & Freed Fellowship ($3,000)",
         "kind": "HARD_DEADLINE",
         "detail": "Shophand needs founder social follows; Freed needs $19 fee decision"
       },
       {
         "date": "2026-12-01",
-        "days_until": 6,
+        "days_until": 5,
         "program": "Latitude Prompt Eval (19,997 credits)",
         "kind": "QUOTA_RESET",
         "detail": "Monthly free quota resets"
       },
       {
         "date": "2026-12-05",
-        "days_until": 10,
+        "days_until": 9,
         "program": "NVIDIA Inception DLI Course Codes (14 remaining)",
         "kind": "EXPIRING_PERK",
         "detail": "14 remaining NVIDIA DLI course codes expire"
       },
       {
         "date": "2026-12-07",
-        "days_until": 12,
+        "days_until": 11,
         "program": "Anthropic AI for Science ($50k) & Ext Researcher ($1k)",
         "kind": "DECISION_WATCH",
         "detail": "Monthly review window"
       },
       {
         "date": "2026-12-14",
-        "days_until": 19,
+        "days_until": 18,
         "program": "Google Skills Pro Subscription Cancel Guard",
         "kind": "COST_GUARD",
         "detail": "Cancel before renewal charge on 2026-12-14"
       },
       {
         "date": "2026-12-21",
-        "days_until": 26,
+        "days_until": 25,
         "program": "Metaculus Market Pulse 26Q4 ($58,500 pool)",
         "kind": "HARD_DEADLINE",
         "detail": "Blocked on setting account password via Secure Vault"
       },
       {
         "date": "2027-01-06",
-        "days_until": 42,
+        "days_until": 41,
         "program": "NFL Big Data Bowl 2027 Open Track ($45,000)",
         "kind": "SUBMISSION_DEADLINE",
         "detail": "Draft scaffolded in research/nfl_big_data_bowl_2027/"
@@ -1280,8 +1186,7 @@
         "bucket": "STORE_PARTNER",
         "amount_usd": 0.0,
         "status_date": "2026-11-03",
-        "notes": "1-Day $39 / 7-Day $49, 0% commission.",
-        "pledge_compliance_action": "PENDING_FOUNDER_DEACTIVATION_PER_PLEDGE"
+        "notes": "1-Day $39 / 7-Day $49, 0% commission."
       },
       {
         "id": "prog-053",
@@ -1299,8 +1204,7 @@
         "bucket": "STORE_PARTNER",
         "amount_usd": 0.0,
         "status_date": "2026-11-03",
-        "notes": "Publisher 8111208 (hq@galaxysportsedge.com).",
-        "pledge_compliance_action": "PENDING_FOUNDER_DEACTIVATION_PER_PLEDGE"
+        "notes": "Publisher 8111208 (hq@galaxysportsedge.com)."
       },
       {
         "id": "prog-055",
@@ -1309,8 +1213,7 @@
         "bucket": "STORE_PARTNER",
         "amount_usd": 0.0,
         "status_date": "2026-11-03",
-        "notes": "50% lifetime rev-share; oddsjam.com/?ref=zwniodg.",
-        "pledge_compliance_action": "PENDING_FOUNDER_DEACTIVATION_PER_PLEDGE"
+        "notes": "50% lifetime rev-share; oddsjam.com/?ref=zwniodg."
       },
       {
         "id": "prog-056",
@@ -1319,8 +1222,7 @@
         "bucket": "STORE_PARTNER",
         "amount_usd": 0.0,
         "status_date": "2026-11-03",
-        "notes": "Account GalaxySportsEdge created Nov 3.",
-        "pledge_compliance_action": "PENDING_FOUNDER_DEACTIVATION_PER_PLEDGE"
+        "notes": "Account GalaxySportsEdge created Nov 3."
       },
       {
         "id": "prog-057",
@@ -1329,8 +1231,7 @@
         "bucket": "STORE_PARTNER",
         "amount_usd": 0.0,
         "status_date": "2026-11-03",
-        "notes": "Application submitted Nov 3.",
-        "pledge_compliance_action": "PENDING_FOUNDER_DEACTIVATION_PER_PLEDGE"
+        "notes": "Application submitted Nov 3."
       },
       {
         "id": "prog-058",
@@ -1339,8 +1240,7 @@
         "bucket": "STORE_PARTNER",
         "amount_usd": 0.0,
         "status_date": "2026-11-03",
-        "notes": "Application submitted Nov 3.",
-        "pledge_compliance_action": "PENDING_FOUNDER_DEACTIVATION_PER_PLEDGE"
+        "notes": "Application submitted Nov 3."
       },
       {
         "id": "prog-059",
@@ -2002,6 +1902,18 @@
         "status_date": "2026-11-26",
         "eligibility_note": "Active authenticated OPENALEX_API_KEY ($1.00/day = 10,000 daily credits at 30 req/s; $0.00 singleton work/entity lookups; ~100 PDFs or TEI-XML/day; CC0 metadata).",
         "notes": "Wired across openalex-official CLI (v0.3.2 parallel checkpointed downloader), .mcp.json Streamable HTTP MCP (https://mcp.openalex.org/mcp, 17 tools), and resolve-first harvester."
+      },
+      {
+        "id": "supp-2026-snowflake-400-cortex-and-warehouse",
+        "name": "Snowflake $400 Compute, Cortex AI Gateway & Horizon Catalog Credits (suwqeou-ug17964)",
+        "provider": "Snowflake",
+        "bucket": "APPROVED_LIVE",
+        "amount_usd": 400.0,
+        "status_date": "2026-11-26",
+        "expires_date": "2026-12-26",
+        "account_identifier": "suwqeou-ug17964",
+        "eligibility_note": "Live ACCOUNTADMIN account https://app.snowflake.com/suwqeou/ug17964 ($400.00 of $400.00 remaining; 30-day window ending 2026-12-26; zero equity/debt).",
+        "notes": "Wired via passwordless RSA-2048 KEYPAIR_JWT (scripts/ops/gse_snowflake_keypair_and_cortex_bridge.py) + 60s auto-suspending GSE_SOVEREIGN_WH + GSE_TRIAL_400_CAP Resource Monitor + Cortex REST Inference."
       }
     ]
   }

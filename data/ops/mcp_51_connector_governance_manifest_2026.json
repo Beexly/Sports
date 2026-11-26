@@ -480,13 +480,17 @@
     },
     {
       "id": "snowflake",
-      "tier": "EXCLUDED_OS_OR_UNPROVISIONED",
+      "tier": "ON_DEMAND_CLOUD_DEVOPS",
       "transport": "stdio",
       "in_attached_51_directory": true,
       "sleep_window_blocked_0230_0630_ct": false,
-      "uap_v2_policy": "DEFAULT_DENY_UNPROVISIONED",
+      "uap_v2_policy": "OWNER_GATED_PER_AGENT_SPIFFE_ALLOW",
       "estimated_schema_tokens": 350,
-      "os_restriction": "cross_platform"
+      "os_restriction": "cross_platform",
+      "account_identifier": "suwqeou-ug17964",
+      "auth_mode": "RSA_2048_KEYPAIR_JWT_ZERO_SECRET",
+      "credit_balance_usd": 400.0,
+      "expires_date": "2026-12-26"
     },
     {
       "id": "sqlite",

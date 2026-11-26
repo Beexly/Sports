@@ -40,6 +40,7 @@ SANCTIONED_OFFICIAL_HOSTS = (
     "openrouter.ai",
     "integrate.api.nvidia.com",
     "models.inference.ai.azure.com",
+    "suwqeou-ug17964.snowflakecomputing.com",
     "api.openai.com",
     "api.anthropic.com",
     "127.0.0.1",

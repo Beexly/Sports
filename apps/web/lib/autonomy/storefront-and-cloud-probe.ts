@@ -33,6 +33,7 @@ const TRACKED_DEADLINES: ReadonlyArray<{
   { id: "Nova-Higgsfield-218-Credits-Expiry-2026-12-06", isoDate: "2026-12-06T23:59:00Z", warnDays: 14 },
   { id: "TX-SOS-GSI-Cure-15043440630001-2026-12-10", isoDate: "2026-12-10T23:59:00Z", warnDays: 10 },
   { id: "DOE-SBIR-2026-12-16", isoDate: "2026-12-16T23:59:00Z", warnDays: 10 },
+  { id: "Snowflake-400-Credits-Trial-Expiry-2026-12-26", isoDate: "2026-12-26T23:59:00Z", warnDays: 10 },
 ];
 
 const NOUS_FREE_PROMO_CUTOFF_MS = Date.parse("2026-11-23T15:00:00Z");

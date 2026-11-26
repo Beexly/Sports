@@ -166,6 +166,24 @@
                 "expression": "(destination.is_registered == false) && (destination.unregistered.method in ['GET', 'POST']) && (((destination.unregistered.host == 'mcp.openalex.org') && ((destination.unregistered.path == '/mcp') || (destination.unregistered.path.startsWith('/mcp?')))) || ((destination.unregistered.host == 'api.alphaxiv.org') && ((destination.unregistered.path == '/mcp/v1') || (destination.unregistered.path.startsWith('/mcp/v1?')))))"
               }
             }
+          },
+          {
+            "description": "ALLOW scoped Snowflake SQL REST v2 and Cortex AI Inference on suwqeou-ug17964 ($400 credit pool, 60s auto-suspend)",
+            "effect": "ALLOW",
+            "principals": [
+              "principal://agents.global.org-${ORG_ID}.system.id.goog/resources/aiplatform/projects/${PROJECT_NUMBER}/locations/${REGION}/reasoningEngines/${ENGINE_ID}"
+            ],
+            "operation": {
+              "permissions": [
+                "iap.googleapis.com/resources.egressViaIAP"
+              ]
+            },
+            "conditions": {
+              "iap.googleapis.com": {
+                "title": "allow_snowflake_suwqeou_ug17964_sql_and_cortex",
+                "expression": "(destination.is_registered == false) && (destination.unregistered.host == 'suwqeou-ug17964.snowflakecomputing.com') && (destination.unregistered.method in ['GET', 'POST']) && ((destination.unregistered.path == '/api/v2/statements') || (destination.unregistered.path.startsWith('/api/v2/statements/')) || (destination.unregistered.path.startsWith('/api/v2/statements?')) || (destination.unregistered.path == '/api/v2/cortex/inference:complete'))"
+              }
+            }
           }
         ]
       }

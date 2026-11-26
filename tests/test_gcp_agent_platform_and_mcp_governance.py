@@ -117,3 +117,55 @@ def test_bootstrap_script_runs_strictly_in_dry_run_mode_by_default() -> None:
     assert "mode=DRY_RUN" in proc.stdout
     assert "[DRY-RUN] gcloud" in proc.stdout
     assert "[APPLY]" not in proc.stdout
+
+
+def test_snowflake_400_keypair_jwt_sql_v2_and_cortex_bridge() -> None:
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+
+    from scripts.ops.gse_snowflake_keypair_and_cortex_bridge import (
+        GSESnowflakeSovereignClient,
+        mint_snowflake_keypair_jwt,
+    )
+
+    ephemeral_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    pem = ephemeral_key.private_bytes(
+        encoding=serialization.Encoding.PEM,
+        format=serialization.PrivateFormat.PKCS8,
+        encryption_algorithm=serialization.NoEncryption(),
+    )
+    tok = mint_snowflake_keypair_jwt(
+        account="suwqeou-ug17964",
+        user="GSE_SOVEREIGN_AGENT",
+        private_key_pem=pem,
+        now_epoch=1764190000,
+    )
+    assert tok["qualified_user"] == "SUWQEOU-UG17964.GSE_SOVEREIGN_AGENT"
+    assert tok["public_key_fp"].startswith("SHA256:")
+    assert tok["host"] == "suwqeou-ug17964.snowflakecomputing.com"
+    assert len(tok["jwt"].split(".")) == 3
+
+    calls: list[tuple[str, dict, dict]] = []
+
+    def fake_transport(url: str, headers: dict, body: dict, timeout: float) -> dict:
+        calls.append((url, headers, body))
+        return {"ok": True, "code": "090001"}
+
+    client = GSESnowflakeSovereignClient(private_key_pem=pem, transport=fake_transport)
+    res_sql = client.execute_sql("SELECT CURRENT_REGION()")
+    assert res_sql["ok"] is True
+    assert calls[0][0] == "https://suwqeou-ug17964.snowflakecomputing.com/api/v2/statements"
+    assert calls[0][1]["X-Snowflake-Authorization-Token-Type"] == "KEYPAIR_JWT"
+    assert calls[0][2]["warehouse"] == "GSE_SOVEREIGN_WH"
+
+    res_cx = client.cortex_complete([{"role": "user", "content": "audit"}], model="llama3.3-70b")
+    assert res_cx["ok"] is True
+    assert calls[1][0] == "https://suwqeou-ug17964.snowflakecomputing.com/api/v2/cortex/inference:complete"
+
+    sql_file = REPO_ROOT / "infra" / "snowflake" / "setup_gse_snowflake_400_guardrails.sql"
+    sql_txt = sql_file.read_text(encoding="utf-8")
+    assert "CREATE RESOURCE MONITOR IF NOT EXISTS GSE_TRIAL_400_CAP" in sql_txt
+    assert "AUTO_SUSPEND = 60" in sql_txt
+    assert "TYPE = SERVICE" in sql_txt
+    assert "PRIVATE KEY" not in sql_txt
+

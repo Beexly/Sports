@@ -288,6 +288,18 @@ SUPPLEMENTAL_2026_PROGRAMS: tuple[dict[str, Any], ...] = (
         "eligibility_note": "Active authenticated OPENALEX_API_KEY ($1.00/day = 10,000 daily credits at 30 req/s; $0.00 singleton work/entity lookups; ~100 PDFs or TEI-XML/day; CC0 metadata).",
         "notes": "Wired across openalex-official CLI (v0.3.2 parallel checkpointed downloader), .mcp.json Streamable HTTP MCP (https://mcp.openalex.org/mcp, 17 tools), and resolve-first harvester.",
     },
+    {
+        "id": "supp-2026-snowflake-400-cortex-and-warehouse",
+        "name": "Snowflake $400 Compute, Cortex AI Gateway & Horizon Catalog Credits (suwqeou-ug17964)",
+        "provider": "Snowflake",
+        "bucket": "APPROVED_LIVE",
+        "amount_usd": 400.0,
+        "status_date": "2026-11-26",
+        "expires_date": "2026-12-26",
+        "account_identifier": "suwqeou-ug17964",
+        "eligibility_note": "Live ACCOUNTADMIN account https://app.snowflake.com/suwqeou/ug17964 ($400.00 of $400.00 remaining; 30-day window ending 2026-12-26; zero equity/debt).",
+        "notes": "Wired via passwordless RSA-2048 KEYPAIR_JWT (scripts/ops/gse_snowflake_keypair_and_cortex_bridge.py) + 60s auto-suspending GSE_SOVEREIGN_WH + GSE_TRIAL_400_CAP Resource Monitor + Cortex REST Inference.",
+    },
 )
 
 KNOWN_LOAN_IDS: frozenset[str] = frozenset({"prog-114", "prog-115", "prog-118", "prog-119", "prog-120"})
