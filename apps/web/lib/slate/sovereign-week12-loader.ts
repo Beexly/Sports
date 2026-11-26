@@ -12,8 +12,7 @@
  */
 
 import crypto from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
+import bundledWeek12Slate from "./week12-sovereign-sealed-slate.json";
 
 export const CANONICAL_9_STAGE_DAG = [
   "S1_ASOF_LEAK_GUARD_AND_POLARITY",
@@ -111,18 +110,6 @@ export class SovereignExecutionReceiptError extends Error {
   }
 }
 
-function canonicalJson(value: unknown): string {
-  if (value === null || typeof value !== "object") {
-    return JSON.stringify(value);
-  }
-  if (Array.isArray(value)) {
-    return `[${value.map((item) => canonicalJson(item)).join(",")}]`;
-  }
-  const obj = value as Record<string, unknown>;
-  const keys = Object.keys(obj).sort();
-  return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalJson(obj[k])}`).join(",")}}`;
-}
-
 export function verifySovereignExecutionReceipt(
   receipt: SovereignExecutionReceipt,
 ): boolean {
@@ -212,22 +199,9 @@ export function verifySovereignExecutionReceipt(
   return true;
 }
 
-function resolveWeek12SlatePath(): string | null {
-  const candidates = [
-    path.resolve(process.cwd(), "lib", "slate", "week12-sovereign-sealed-slate.json"),
-    path.resolve(process.cwd(), "apps", "web", "lib", "slate", "week12-sovereign-sealed-slate.json"),
-    path.resolve(__dirname, "week12-sovereign-sealed-slate.json"),
-  ];
-  for (const cand of candidates) {
-    if (fs.existsSync(cand)) return cand;
-  }
-  return null;
-}
-
 export function loadVerifiedWeek12SovereignSlate(): Week12SovereignSealedSlate | null {
-  const filePath = resolveWeek12SlatePath();
-  if (!filePath) return null;
-  const parsed = JSON.parse(fs.readFileSync(filePath, "utf-8")) as Week12SovereignSealedSlate;
+  const parsed = bundledWeek12Slate as unknown as Week12SovereignSealedSlate;
+  if (!parsed) return null;
   verifySovereignExecutionReceipt(parsed.execution_receipt);
 
   for (const row of parsed.sealed_plays) {

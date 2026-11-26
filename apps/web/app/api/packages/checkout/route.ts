@@ -158,7 +158,14 @@ export async function POST(req: Request) {
     // ── New two-door offers: Stage-5 gate + Whop only. Never Stripe, never a
     //    mock success. Legacy slugs below keep the existing Stripe path. ──
     const normalizedSlug = packageSlug.trim().toLowerCase();
+    const SINGLE_SLATE_SLUG_ALIASES: Record<string, string> = {
+      "tonight-nfl-primetime-card": "primetime-showdown-pack",
+      "nfl-thanksgiving-week12": "thanksgiving-5game-pack",
+    };
+    const resolvedSingleSlateSlug = SINGLE_SLATE_SLUG_ALIASES[normalizedSlug] ?? packageSlug;
+
     const MEMBERSHIP_SLUG_ALIAS_PLAN: Record<string, MembershipPlanId> = {
+      "gse-pro": "founding-monthly",
       "gse-pro-founding": "founding-monthly",
       "pro": "founding-monthly",
       "pro-monthly": "founding-monthly",
@@ -169,15 +176,30 @@ export async function POST(req: Request) {
       "rest-of-season": "rest-of-season",
       "ros": "rest-of-season",
     };
+    const normalizedPlanAlias: Record<string, MembershipPlanId> = {
+      "monthly": "founding-monthly",
+      "founding-monthly": "founding-monthly",
+      "standard-monthly": "standard-monthly",
+      "annual": "rest-of-season",
+      "rest-of-season": "rest-of-season",
+    };
     if (packageSlug === SEASON_MEMBERSHIP_SLUG || normalizedSlug in MEMBERSHIP_SLUG_ALIAS_PLAN) {
+      const resolvedPlan =
+        (plan ? normalizedPlanAlias[plan.trim().toLowerCase()] ?? plan : undefined) ??
+        MEMBERSHIP_SLUG_ALIAS_PLAN[normalizedSlug];
       return handleMembershipCheckout({
-        plan: plan ?? MEMBERSHIP_SLUG_ALIAS_PLAN[normalizedSlug],
+        plan: resolvedPlan,
         isFormSubmit,
         origin,
       });
     }
-    if (isSingleSlateOfferSlug(packageSlug)) {
-      return handleSingleSlateCheckout({ packageSlug, creditBack, isFormSubmit, origin });
+    if (isSingleSlateOfferSlug(resolvedSingleSlateSlug)) {
+      return handleSingleSlateCheckout({
+        packageSlug: resolvedSingleSlateSlug,
+        creditBack,
+        isFormSubmit,
+        origin,
+      });
     }
 
     const pkg = getPackageBySlug(packageSlug);

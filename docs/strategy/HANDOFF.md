@@ -5,6 +5,13 @@ next role must do.
 
 ---
 
+## 2026-11-26 (Next.js ESLint Build Fix, Static Week 12 Slate Bundling & Checkout Aliases)
+
+- **What changed**: Removed two unused functions (`ResultBadge` in `apps/web/app/record/page.tsx` and `canonicalJson` in `apps/web/lib/slate/sovereign-week12-loader.ts`) flagged by `@typescript-eslint/no-unused-vars` during Vercel `next build`; switched `sovereign-week12-loader.ts` to static JSON import (`bundledWeek12Slate`) for Vercel serverless bundling; added shorthand checkout slug aliases (`tonight-nfl-primetime-card`, `nfl-thanksgiving-week12`, `gse-pro`) in `apps/web/app/api/packages/checkout/route.ts`.
+- **What was proven**: Local `eslint` (`0` errors, `0` warnings across all 16 modified `apps/web` files), `verify_sovereign_week12_web_bridge.ts` (`PASS`), `trust-gate`, `commercial-copy-scan`, `em-dash-scan`, `no-unsupported-performance-claims`, `no-raw-ngs-export`, `api-route-boundary`, `lint-rules.js`, and `connected-workflow-dossier-guard.py`.
+- **What was not**: No sacred files or public flags modified.
+- **Next role must do**: Verify live `https://www.galaxysportsedge.com/api/og?page=home`, `/record`, `/picks`, and `/api/health` after Vercel deployment completes.
+
 ## 2026-11-25 (Sovereign V61 -> apps/web Execution Receipt Bridge, /record Sniper 5 Era Separation, Zone-1 55/100 Quarantine & /api/og Deployment)
 
 - **What changed**:

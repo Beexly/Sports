@@ -21,20 +21,6 @@ export const metadata: Metadata = buildConversionSocialMetadata(
   "Official published play ledger, pre-kickoff cryptographic commitments, Sniper 5 turnaround cutover, and full read-only database audit disclosure.",
 );
 
-function ResultBadge({ result }: { result: string }): JSX.Element {
-  const tone =
-    result === "WIN"
-      ? "border-verify/40 bg-verify/10 text-verify"
-      : result === "LOSS"
-        ? "border-alert/40 bg-alert/10 text-alert"
-        : "border-mineral-hi bg-titanium/40 text-ion-1";
-  return (
-    <span className={`inline-flex rounded-md border px-2 py-0.5 font-mono text-[11px] font-bold ${tone}`}>
-      {result}
-    </span>
-  );
-}
-
 function StatCard({
   label,
   value,
