@@ -9,7 +9,10 @@ import {
   type CoachGameWriteup,
 } from "@/lib/writeups/coach-writeup-engine";
 import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
-import { THALER_SEGREGATED_BUNDLE_VALUATION } from "@/lib/engine/engine-live-bridge";
+import {
+  THALER_SEGREGATED_BUNDLE_VALUATION,
+  liveThalerItemizedGains,
+} from "@/lib/engine/engine-live-bridge";
 
 export { sanitizePlainFootballText };
 
@@ -281,7 +284,7 @@ export function PaywallRevealCard({
                     {THALER_SEGREGATED_BUNDLE_VALUATION.transactionUtilitySurplusUsd}
                   </span>
                   <ul className="mt-1.5 space-y-1">
-                    {THALER_SEGREGATED_BUNDLE_VALUATION.itemizedGains.map((item) => (
+                    {liveThalerItemizedGains(getActiveSlateMeta().slateLabel).map((item) => (
                       <li key={item.label} className="flex justify-between gap-2">
                         <span>{item.label}</span>
                         <span className="rl-figure text-ion-white">${item.standaloneUsd}</span>

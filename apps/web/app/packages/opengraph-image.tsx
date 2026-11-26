@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { BRAND_NAME } from "@/lib/brand";
+import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 
 export const runtime = "edge";
 export const alt = `${BRAND_NAME} - NFL Packages & Membership Plans`;
@@ -54,7 +55,7 @@ export default async function Image() {
               textTransform: "uppercase",
             }}
           >
-            WEEK 11 + THANKSGIVING SLATE
+            {getActiveSlateMeta().slateLabel.toUpperCase()}
           </span>
         </div>
 
@@ -78,7 +79,7 @@ export default async function Image() {
               maxWidth: "980px",
             }}
           >
-            Week 11 TNF IND @ HOU ($9) - Thanksgiving 5-Game ($14) - Sunday Full Slate ($29) - Pro ($39/mo) & Elite ($79/mo) with the 30-Day Positive-CLV Pledge.
+            Single-Slate ($9) - Thanksgiving 5-Game ($14) - Sunday Full Slate ($29) - Pro ($39/mo) & Elite ($79/mo) with the 30-Day Positive-CLV Pledge.
           </div>
         </div>
 

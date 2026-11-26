@@ -89,6 +89,32 @@ export const THALER_SEGREGATED_BUNDLE_VALUATION = {
   ],
 } as const;
 
+/**
+ * Live, auto-rotating view of the segregated bundle valuation for the ACTIVE slate.
+ *
+ * THALER_SEGREGATED_BUNDLE_VALUATION above is a frozen Week 11 snapshot (pinned by
+ * week11-bridge-and-storefront.test.ts and kept as a historical anchor). Storefront
+ * surfaces must NOT render its hardcoded week literal -- the active slate rotates
+ * every week (lib/packages/current-slate-meta.ts), so a literal is stale the moment
+ * the week turns. This function carries the same standalone ladder and prices while
+ * sourcing the week label from the caller's active-slate meta, so no hardcoded week
+ * string can reach the DOM (AGENTS.md: zero hardcoded Week strings; auto-rotating slate).
+ */
+export function liveThalerItemizedGains(
+  slateLabel: string,
+): readonly { readonly label: string; readonly standaloneUsd: number }[] {
+  const slate = slateLabel.trim();
+  return [
+    { label: `${slate} Main Slate & MNF Best Bets Pack (#sunday-nfl-5pct-slate)`, standaloneUsd: 39 },
+    {
+      label: `${slate} Player Props, Anytime TD, Defense/IDP & Correlated Parlay/SGP Pack (#sgp-correlation-basket)`,
+      standaloneUsd: 29,
+    },
+    { label: `RedZone Standalone ${slate} DFS Pro Pack (#redzone-dfs-pro-pack)`, standaloneUsd: 40 },
+    { label: `${slate} Showdown & Conserved Box-Score Packet ($9 Impulse Door)`, standaloneUsd: 9 },
+  ];
+}
+
 export const WEEK9_SUNDAY_SETTLED_PROOF_SUMMARY = {
   asOfDate: "2026-11-09",
   completedGamesCount: 14,

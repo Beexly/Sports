@@ -76,11 +76,17 @@ describe("Task 4: Week 11 sealed slate, bridge, catalog, two-door offers, and pr
     expect(bridgeSource).not.toContain("Lamar Jackson");
   });
 
-  it("updates catalog.ts and two-door-offers.ts for Week 11 SKU ladder and 30-day Positive-CLV Pledge", async () => {
+  it("updates catalog.ts and two-door-offers.ts for the live SKU ladder and 30-day Positive-CLV Pledge", async () => {
     const catalog = await import("@/lib/packages/catalog");
     const twoDoor = await import("@/lib/packages/two-door-offers");
+    const { getActiveSlateMeta } = await import("@/lib/packages/current-slate-meta");
 
-    expect(catalog.WEEK8_GAME_DAY_CATALOG_METADATA.slateWindowLabel).toMatch(/Week\s+11/i);
+    // The catalog window label rotates with the active slate (auto-rotating slate
+    // calendar). Assert it tracks the live slate rather than pinning a literal week,
+    // so a week turn cannot leave the label stale while the suite stays green.
+    expect(catalog.WEEK8_GAME_DAY_CATALOG_METADATA.slateWindowLabel).toContain(
+      getActiveSlateMeta().slateLabel,
+    );
     expect(catalog.LIVE_PACKAGE_CATALOG).toHaveLength(5);
     expect(catalog.LIVE_PACKAGE_CATALOG.map((p) => p.slug)).toContain("tnf-all-in-pack");
     expect(catalog.ACTIVE_FOR_SALE_PACKAGE_CATALOG.map((p) => p.slug)).toContain(

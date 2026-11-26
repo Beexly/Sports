@@ -5,6 +5,20 @@ next role must do.
 
 ---
 
+## 2026-11-26 (Storefront Week-Rotation: Slate-Dynamic Bundle Valuation + Share-Card Week Removal + Stale Week-11 Test Repair)
+
+- **What changed**:
+  - `apps/web/lib/engine/engine-live-bridge.ts`: added `liveThalerItemizedGains(slateLabel)` -- the same 39/29/40/9 standalone ladder as the frozen `THALER_SEGREGATED_BUNDLE_VALUATION`, but with the week sourced from the caller's active-slate meta instead of a hardcoded literal. The frozen Week-11 constant is kept intact (it is pinned by `week11-bridge-and-storefront.test.ts` and retained as a historical anchor).
+  - `apps/web/components/packages/paywall-reveal-card.tsx`: the all-access bundle card now renders `liveThalerItemizedGains(getActiveSlateMeta().slateLabel)`, so `/fantasy/dfs` and `/packages/[slug]` no longer print `Week 11 TNF IND @ HOU` pack names on a Week-12 surface.
+  - `apps/web/app/packages/opengraph-image.tsx` (edge runtime): the share-card header eyebrow now draws `getActiveSlateMeta().slateLabel.toUpperCase()` (was `WEEK 11 + THANKSGIVING SLATE`) and the ladder line drops the stale `Week 11 TNF IND @ HOU ($9)` game token for an evergreen single-slate phrase.
+  - New `apps/web/__tests__/live-bundle-gains-rotation.test.ts` (5 tests) pins rotation to any slate label, the frozen anchor, that no public surface renders the frozen itemized labels, and ASCII/no-percent/no-hype.
+  - `apps/web/__tests__/week11-bridge-and-storefront.test.ts:83`: repaired a stale assertion that pinned the catalog window label to a literal `Week 11` -- a parallel lane had already rotated the (misnamed) `WEEK11_SLATE_WINDOW_LABEL` value to Week 12, leaving the test RED on `origin/main`. The assertion now tracks `getActiveSlateMeta().slateLabel` so it cannot go stale again.
+- **What was proven**: `live-bundle-gains-rotation` 5/5, `week11-bridge-and-storefront` 5/5, `share-card-claim-truth` 6/6 (16/16); `packages-storefront-paywall` + `whop-entitlements` + `packages-storefront` + `public-copy-plain-language` 24/24; `eslint --max-warnings=0` exit 0; `scripts/trust-gate.mjs` OK (4,917 files); `apps/mobile/scripts/lint-rules.js` 0 violations; `connected-workflow-dossier-guard.py` PASS. Pre-fix live evidence on `/fantasy/dfs`: 13 `Week 11` occurrences + 4 `C.J. Stroud` (frozen Week-11 DFS core vs IND); `/packages` carried zero `Week 11` strings.
+- **What was NOT done**: `app/api/storefront/thursday-conversion-pack/route.ts`, the misnamed `catalog.ts` constant `WEEK11_SLATE_WINDOW_LABEL`, and `lib/jarvis/stealth-skeleton-brain.ts` still carry Week-11 residue -- named in the ledger, not rewritten. No public feature flag, pick, board, price, SKU, gate or selection surface was touched.
+- **Next role must do**: when the slate turns again (Week 13), confirm `/fantasy/dfs` and the `/packages` share card render the new slate label without a code edit; then drain the remaining Week-11 residue named above.
+
+---
+
 ## 2026-11-26 (Sovereign V65 Cross-Agent Unification: 591 Kernels, Pre-Sim Gate Repair, Windows npx.cmd Fix, Katana Crawl Fix & Unified Master Graph v3)
 
 - **What changed**:
