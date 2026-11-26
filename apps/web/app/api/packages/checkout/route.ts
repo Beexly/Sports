@@ -155,9 +155,29 @@ export async function POST(req: Request) {
 
     const origin = resolveSafeOrigin(req);
 
+    // ── Free Proof Room ($0 Open Field Whop door) ──
+    const normalizedSlug = packageSlug.trim().toLowerCase();
+    if (normalizedSlug === "open-field-pass" || normalizedSlug === "free-proof-room") {
+      const freeProofUrl =
+        resolveWhopCheckoutUrl("WHOP_CHECKOUT_FREE_PROOF_ROOM") ??
+        "https://whop.com/checkout/plan_vrJX4trKVp9Qs";
+      if (isFormSubmit) {
+        return NextResponse.redirect(freeProofUrl, 303);
+      }
+      return NextResponse.json(
+        {
+          checkoutEnabled: true,
+          provider: "whop",
+          url: freeProofUrl,
+          offerSlug: "free-proof-room",
+          tier: "free",
+        },
+        { headers: CORS_HEADERS },
+      );
+    }
+
     // ── New two-door offers: Stage-5 gate + Whop only. Never Stripe, never a
     //    mock success. Legacy slugs below keep the existing Stripe path. ──
-    const normalizedSlug = packageSlug.trim().toLowerCase();
     const SINGLE_SLATE_SLUG_ALIASES: Record<string, string> = {
       "tonight-nfl-primetime-card": "primetime-showdown-pack",
       "nfl-thanksgiving-week12": "thanksgiving-5game-pack",

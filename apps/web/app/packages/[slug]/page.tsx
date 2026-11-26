@@ -12,6 +12,9 @@ import {
 } from "@/lib/writeups/coach-writeup-engine";
 import { PaywallRevealCard } from "@/components/packages/paywall-reveal-card";
 import { verifyPackagePurchase } from "@/lib/packages/verify-purchase";
+import { auth } from "@/lib/auth";
+import { getUserEntitlements } from "@/lib/entitlements";
+import { checkPurchaseLedgerAccess } from "@/lib/packages/purchase-ledger";
 import type { CoachGameWriteup } from "@/lib/writeups/coach-writeup-engine";
 import { loadActiveSealedSlate } from "@/lib/slate/sealed-slate-store";
 import { cardFreshness } from "@/lib/week8/card-freshness";
@@ -58,9 +61,37 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
     );
   }
 
-  // ── New two-door single-slate offers: Stage-5 gated, Whop checkout (with Stripe fallback) ──
+  // ── New two-door offers: Stage-5 gated, Whop checkout (with Stripe fallback) ──
   const singleSlateOffer = getSingleSlateOffer(rawPkg.slug);
   if (singleSlateOffer) {
+    const queryWhopToken = typeof searchParams.whop_token === "string" ? searchParams.whop_token : undefined;
+    const querySessionId = typeof searchParams.session_id === "string" ? searchParams.session_id : undefined;
+    let memberUnlocked = false;
+    try {
+      const session = await auth();
+      const userEmail = session?.user?.email ?? null;
+      const userId = session?.user?.id ?? null;
+      if (userId || userEmail) {
+        const [entitlements, ledger] = await Promise.all([
+          userId ? getUserEntitlements(userId, userEmail) : Promise.resolve(null),
+          checkPurchaseLedgerAccess({ slug: singleSlateOffer.slug, email: userEmail, userId }),
+        ]);
+        memberUnlocked = Boolean(
+          ledger.unlocked || entitlements?.canSeePremiumPicks || entitlements?.canUseFantasyFull,
+        );
+      }
+      if (!memberUnlocked && (queryWhopToken || querySessionId)) {
+        const directCheck = await verifyPackagePurchase({
+          whopToken: queryWhopToken,
+          sessionId: querySessionId,
+          slug: singleSlateOffer.slug,
+        });
+        memberUnlocked = directCheck.authorized;
+      }
+    } catch {
+      memberUnlocked = false;
+    }
+
     const gate = await getStage5GateStatus();
     const availability = singleSlateCheckoutAvailability().find(
       (a) => a.offerSlug === singleSlateOffer.slug,
@@ -77,6 +108,40 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
       <div className="min-h-screen bg-obsidian text-ion-white">
         <Nav />
         <main id="main-content" className="mx-auto w-full max-w-3xl px-4 pb-20 pt-12 sm:px-6">
+          {memberUnlocked ? (
+            <section
+              data-testid="whop-pack-unlocked-banner"
+              className="mb-6 border border-verify/50 bg-verify/10 p-5"
+            >
+              <p className={`${eyebrow} text-verify`}>Member Access Active</p>
+              <h2 className="mt-1 font-display text-xl text-ion-white">
+                Your pack or Pro entitlement is unlocked
+              </h2>
+              <p className="mt-1 text-sm text-ion-1">
+                Go straight to the full vetted card, live edge scanner, and member desk:
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link
+                  href="/picks"
+                  className="bg-verify px-4 py-2 font-numerals text-xs font-semibold uppercase tracking-[0.16em] text-plasma-ink"
+                >
+                  Open Full Picks Card →
+                </Link>
+                <Link
+                  href="/ev"
+                  className="border border-verify/60 px-4 py-2 font-numerals text-xs font-semibold uppercase tracking-[0.16em] text-verify"
+                >
+                  Open Full +EV Scanner →
+                </Link>
+                <Link
+                  href="/account"
+                  className="border border-mineral px-4 py-2 font-numerals text-xs uppercase tracking-[0.16em] text-ion-1"
+                >
+                  Manage Access
+                </Link>
+              </div>
+            </section>
+          ) : null}
           <Link href="/packages" className={`${eyebrow} text-plasma transition-colors hover:text-plasma-glow`}>
             ← All packs &amp; membership
           </Link>

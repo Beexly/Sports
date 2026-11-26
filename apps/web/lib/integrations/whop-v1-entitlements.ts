@@ -25,6 +25,7 @@ export interface GseWhopEntitlementGrant {
   action: "GRANT" | "REVOKE" | "RECOVERY_REQUIRED" | "IGNORE";
   gsePackSlug: string | null;
   entitlementType: "FREE_PREVIEW" | "ONE_TIME_PACK" | "MONTHLY_SUBSCRIPTION" | null;
+  subscriptionTier: "FREE" | "PRO" | "ELITE";
   buyerEmail: string | null;
   whopUserId: string | null;
   whopPaymentOrMembershipId: string | null;
@@ -155,6 +156,41 @@ export function verifyWhopStandardWebhook(params: {
   return { duplicate: false, envelope };
 }
 
+export function resolveWhopSubscriptionTier(
+  planId: string | null,
+  productId: string | null,
+  metadata: Record<string, unknown>,
+  gsePackSlug: string | null,
+): "FREE" | "PRO" | "ELITE" {
+  if (
+    planId === "plan_vrJX4trKVp9Qs" ||
+    productId === "prod_62WWBPsQBESk7" ||
+    gsePackSlug === "free-proof-room" ||
+    gsePackSlug === "open-field-pass"
+  ) {
+    return "FREE";
+  }
+  const metaTier = typeof metadata.tier === "string" ? metadata.tier.trim().toUpperCase() : "";
+  if (
+    planId === "plan_RfS7KJHdLIbA3" ||
+    planId === "plan_lyi84loo2aMJ0" ||
+    planId === "plan_eTtNKm8CMa5tp" ||
+    gsePackSlug === "week8-all-access" ||
+    gsePackSlug === "season-membership" ||
+    metaTier === "ELITE" ||
+    metaTier === "GSE_ELITE"
+  ) {
+    return "ELITE";
+  }
+  if (planId === "plan_38ybjdK4BU88I" || metaTier === "GSE_PRO" || metaTier === "PRO") {
+    return "PRO";
+  }
+  if (gsePackSlug && WHOP_SLUG_ALLOWLIST.has(gsePackSlug)) {
+    return "PRO";
+  }
+  return "FREE";
+}
+
 export function mapWhopEventToGseEntitlement(envelope: WhopWebhookEnvelope): GseWhopEntitlementGrant {
   const data = (envelope.data ?? {}) as Record<string, unknown>;
   const planObj = (data.plan ?? {}) as Record<string, unknown>;
@@ -185,13 +221,21 @@ export function mapWhopEventToGseEntitlement(envelope: WhopWebhookEnvelope): Gse
 
   const rawTier = typeof metadata.gse_entitlement_type === "string" ? metadata.gse_entitlement_type : null;
   const entitlementType =
-    rawTier === "FREE_PREVIEW" || rawTier === "ONE_TIME_PACK" || rawTier === "MONTHLY_SUBSCRIPTION"
-      ? rawTier
-      : gsePackSlug === "global-multisport-pro"
-        ? "MONTHLY_SUBSCRIPTION"
-        : gsePackSlug
-          ? "ONE_TIME_PACK"
-          : null;
+    gsePackSlug === "free-proof-room"
+      ? "FREE_PREVIEW"
+      : rawTier === "FREE_PREVIEW" || rawTier === "ONE_TIME_PACK" || rawTier === "MONTHLY_SUBSCRIPTION"
+        ? rawTier
+        : gsePackSlug === "global-multisport-pro" || gsePackSlug === "season-membership"
+          ? "MONTHLY_SUBSCRIPTION"
+          : gsePackSlug
+            ? "ONE_TIME_PACK"
+            : null;
+  const subscriptionTier = resolveWhopSubscriptionTier(
+    rawPlanId,
+    rawProductId,
+    metadata,
+    gsePackSlug,
+  );
 
   const userObj = (data.user ?? data.member ?? {}) as Record<string, unknown>;
   const buyerEmail =
@@ -241,6 +285,7 @@ export function mapWhopEventToGseEntitlement(envelope: WhopWebhookEnvelope): Gse
     action,
     gsePackSlug,
     entitlementType,
+    subscriptionTier,
     buyerEmail,
     whopUserId,
     whopPaymentOrMembershipId: entityId,

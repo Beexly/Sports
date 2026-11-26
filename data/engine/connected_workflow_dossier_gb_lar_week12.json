@@ -1,13 +1,13 @@
 {
   "schema": "gse_connected_game_workflow_master_bundle_v1",
-  "generated_at_utc": "2026-11-25T23:27:13.064055+00:00",
+  "generated_at_utc": "2026-11-26T00:10:42.778486+00:00",
   "matchup": "GB @ LAR",
   "week": 12,
   "armed_26_layer_workflow_receipt": {
     "game_id": "2026_12_GB_LAR",
-    "context_packet_id": "PKT-2026_12_GB_LAR-20261125",
+    "context_packet_id": "PKT-2026_12_GB_LAR-20261126",
     "context_packet_path": "data/context_packets/2026_12_GB_LAR.json",
-    "reasoning_trace_id": "TRC-2026_12_GB_LAR-20261125",
+    "reasoning_trace_id": "TRC-2026_12_GB_LAR-20261126",
     "reasoning_trace_path": "data/reasoning/traces/2026_12_GB_LAR.trace.json",
     "simulation_distribution_path": "data/simulations/2026_12_GB_LAR.sim.json",
     "layers_populated": 26,
@@ -17,8 +17,8 @@
   "max_prop_win_prob": 0.7001,
   "execution_receipt": {
     "schema": "gse_sovereign_execution_receipt_v1",
-    "generated_at_utc": "2026-11-25T23:27:08Z",
-    "engine_commit": "e9fff8a1f",
+    "generated_at_utc": "2026-11-26T00:10:40Z",
+    "engine_commit": "b413315c4",
     "engine_version": "GSE_SOVEREIGN_MASTER_ENGINE_V61",
     "sovereign_unified_engine_wired": true,
     "five_gate_verifier_module": "scripts/ops/gse_v50_5gate_continuous_verifier.py",
@@ -49,16 +49,16 @@
       "gate_5_walkforward_mcs_gatekeeper": "PASS",
       "dag_stages_verified": 9
     },
-    "parent_stage5_receipt_sha256": "c2c8582ae7d6bd71d22ddcabf48b0c5cd59d8c9cec2c8fda414cbac17f9dfe95",
-    "execution_receipt_sha256": "25de7cea03d7fb600126f7fd7205c46b4c3dcdf979234e215c0a4137526b1a36"
+    "parent_stage5_receipt_sha256": "0591aae0460617f588f142bdb4f392cc892079e933fc201934fc654e450c9c5d",
+    "execution_receipt_sha256": "10d95ad9ed988454f62294b71def3564ba29a3acc065bc9ef77e2326efa6b9c9"
   },
   "cryptographic_receipt_chain": {
     "stage0_receipt_sha256": "4504299edb14e9abaa36a9bcf6d559d7078c8750aaeffb9d812a30f21e4b7084",
-    "stage1a_receipt_sha256": "7786d4b61155eb1f3b4b32c5676b298a07ac2e93196e0c76f00341806af4ba2f",
-    "stage1b_receipt_sha256": "41634f3b4ad1d34167fbbdf2cf6279b8802adf2cd8960fcdf666e07970aad301",
-    "stage2_receipt_sha256": "f4f0966a2b05019f2f3600e7d26b0c98e4feb2325d35b33a93e8bf65188e7995",
-    "stage3_4_receipt_sha256": "1582cf5032580c1fb3edb1dc0174488cfe215667f4f20ade7cb51f51b25c3eda",
-    "stage5_receipt_sha256": "c2c8582ae7d6bd71d22ddcabf48b0c5cd59d8c9cec2c8fda414cbac17f9dfe95"
+    "stage1a_receipt_sha256": "5ba6df5e87a46a9b50d0add579dae8727443bdfd38acc215a2b11017292c535b",
+    "stage1b_receipt_sha256": "c388c55f152739835f722bb7b01e0b6100dff536514bd3aa157e78caa7cbf7a9",
+    "stage2_receipt_sha256": "682c207a3dc9bc8352025ae84e994323def89f109a3de4f3c6662484a76bbc6e",
+    "stage3_4_receipt_sha256": "90ec93af4c0a861ded1b1673f95b7b281cfe03ef9bc1371ab9704e0e89039ab4",
+    "stage5_receipt_sha256": "0591aae0460617f588f142bdb4f392cc892079e933fc201934fc654e450c9c5d"
   },
   "stage0_roster_and_board_allowlist": {
     "schema": "gse_stage0_game_roster_allowlist_v1",
@@ -4717,8 +4717,8 @@
       }
     },
     "l1_to_l5_specialist_reasoning_trace": {
-      "trace_id": "2026-11-25T232351Z0000-480573d7",
-      "content_hash": "d6ad82618028b9c4c38a42f0e6e4dbe3e64de924f04605ef6650509fa4ba6dc2",
+      "trace_id": "2026-11-26T000803Z0000-28643004",
+      "content_hash": "7cf40b7f45b36c4a7876c93a189709f92bab7dc607c6dc5bd9d7392867c21aec",
       "depth_reached": "L5",
       "hierarchy_order": [
         "offensive_line",
@@ -5934,7 +5934,7 @@
     },
     "python_31_intelligence_subpackages_and_31_datasets": {
       "schema_version": "gse_python_intelligence_and_datasets_v2.1",
-      "generated_at_utc": "2026-11-25T23:23:48.819857+00:00",
+      "generated_at_utc": "2026-11-26T00:08:01.710592+00:00",
       "datasets_connected_count": 33,
       "datasets_report": {
         "ftn_charting_2026": {
@@ -7865,7 +7865,7 @@
           },
           "kernels": {
             "python_files": 45,
-            "top_level_functions": 389,
+            "top_level_functions": 390,
             "top_level_classes": 8,
             "status": "CONNECTED_AND_AUDITED"
           },
@@ -9567,11 +9567,11 @@
       "RedZone/GoalLine/Other": 889
     },
     "pure_coach_first_mode": true,
-    "stage1a_receipt_sha256": "7786d4b61155eb1f3b4b32c5676b298a07ac2e93196e0c76f00341806af4ba2f"
+    "stage1a_receipt_sha256": "5ba6df5e87a46a9b50d0add579dae8727443bdfd38acc215a2b11017292c535b"
   },
   "stage1b_5367_equations_pre_sim_review": {
     "schema": "gse_stage1b_5367_equations_pre_sim_receipt_v2",
-    "parent_stage1a_receipt_sha256": "7786d4b61155eb1f3b4b32c5676b298a07ac2e93196e0c76f00341806af4ba2f",
+    "parent_stage1a_receipt_sha256": "5ba6df5e87a46a9b50d0add579dae8727443bdfd38acc215a2b11017292c535b",
     "equation_corpus_inventory": {
       "thousand_equation_matrix_load_bearing": 10414,
       "citable_verified_count": 2883,
@@ -11551,7 +11551,7 @@
       "rb_regime_mixture_derrick_henry": 60.51
     },
     "pure_coach_first_mode": true,
-    "stage1b_receipt_sha256": "41634f3b4ad1d34167fbbdf2cf6279b8802adf2cd8960fcdf666e07970aad301"
+    "stage1b_receipt_sha256": "c388c55f152739835f722bb7b01e0b6100dff536514bd3aa157e78caa7cbf7a9"
   },
   "stage2_jev_spine_and_10k_simulation": {
     "schema": "gse_stage2_jev_spine_and_10k_sim_receipt_v1",
@@ -11582,7 +11582,7 @@
       "away_plays_mean": 66.3,
       "home_plays_mean": 70.4
     },
-    "parent_stage1b_receipt_sha256": "41634f3b4ad1d34167fbbdf2cf6279b8802adf2cd8960fcdf666e07970aad301",
+    "parent_stage1b_receipt_sha256": "c388c55f152739835f722bb7b01e0b6100dff536514bd3aa157e78caa7cbf7a9",
     "away": "GB",
     "home": "LAR",
     "week": 12,
@@ -11590,15 +11590,15 @@
     "runtime_intelligence_receipt": {
       "matchup_id": "2026_W12_GB_at_LAR",
       "verified_module_call_counts": {
-        "execute_fwl_mp_gpid_black_litterman_fusion": 1,
-        "extract_football_knowledge_triples": 1,
-        "compute_last30days_trend": 1,
-        "compute_k14_translational_tissue_hazard_prior": 1,
-        "verify_feed_payload": 1,
-        "hybrid_rrf_corpus_and_arxiv_retriever": 1,
-        "extract_grounded_beat_claims": 1,
         "evaluate_deception_decoy_and_chalk_firewall": 1,
-        "assert_all_books_pdfs_ig_x_situational_wired": 1
+        "assert_all_books_pdfs_ig_x_situational_wired": 1,
+        "extract_football_knowledge_triples": 1,
+        "compute_k14_translational_tissue_hazard_prior": 1,
+        "extract_grounded_beat_claims": 1,
+        "compute_last30days_trend": 1,
+        "execute_fwl_mp_gpid_black_litterman_fusion": 1,
+        "verify_feed_payload": 1,
+        "hybrid_rrf_corpus_and_arxiv_retriever": 1
       },
       "pillar_jacobian_l2_norms": {
         "books_pdfs": 0.31622777,
@@ -12080,7 +12080,7 @@
         "hotswap_verify_reason": "ok",
         "hotswap_version_tag": "v1.0.0-baseline",
         "hotswap_bundle_sha256": "c06b5d06ee7a8946bc778a9f789c46ecf6e72e29db0bee48695e3d74c33c3069",
-        "hotswap_latency_ms": 0.0077,
+        "hotswap_latency_ms": 0.0047,
         "foundry_files_swept": 12558,
         "foundry_lessons_ledger_count": 69,
         "manifest_total_pdfs": 877,
@@ -18152,10 +18152,10 @@
                   "empirical_joint_over_rate": 0.2115,
                   "indep_joint_over_prob": 0.2387,
                   "gaussian_copula_joint_prob": 0.219,
-                  "student_t4_copula_joint_prob": 0.219,
+                  "student_t4_copula_joint_prob": 0.2191,
                   "emp_p85_extreme_joint_rate": 0.0241,
                   "gaussian_p85_extreme_joint": 0.0162,
-                  "student_t4_p85_extreme_joint": 0.0232,
+                  "student_t4_p85_extreme_joint": 0.0233,
                   "indep_joint_brier": 0.16751,
                   "gaussian_copula_brier": 0.16683,
                   "student_t4_copula_brier": 0.16683,
@@ -22322,10 +22322,10 @@
                 "empirical_joint_over_rate": 0.2115,
                 "indep_joint_over_prob": 0.2387,
                 "gaussian_copula_joint_prob": 0.219,
-                "student_t4_copula_joint_prob": 0.219,
+                "student_t4_copula_joint_prob": 0.2191,
                 "emp_p85_extreme_joint_rate": 0.0241,
                 "gaussian_p85_extreme_joint": 0.0162,
-                "student_t4_p85_extreme_joint": 0.0232,
+                "student_t4_p85_extreme_joint": 0.0233,
                 "indep_joint_brier": 0.16751,
                 "gaussian_copula_brier": 0.16683,
                 "student_t4_copula_brier": 0.16683,
@@ -25874,7 +25874,7 @@
           "hotswap_verify_reason": "ok",
           "hotswap_version_tag": "v1.0.0-baseline",
           "hotswap_bundle_sha256": "c06b5d06ee7a8946bc778a9f789c46ecf6e72e29db0bee48695e3d74c33c3069",
-          "hotswap_latency_ms": 0.0077,
+          "hotswap_latency_ms": 0.0047,
           "foundry_files_swept": 12558,
           "foundry_lessons_ledger_count": 69,
           "manifest_total_pdfs": 877,
@@ -31946,10 +31946,10 @@
                     "empirical_joint_over_rate": 0.2115,
                     "indep_joint_over_prob": 0.2387,
                     "gaussian_copula_joint_prob": 0.219,
-                    "student_t4_copula_joint_prob": 0.219,
+                    "student_t4_copula_joint_prob": 0.2191,
                     "emp_p85_extreme_joint_rate": 0.0241,
                     "gaussian_p85_extreme_joint": 0.0162,
-                    "student_t4_p85_extreme_joint": 0.0232,
+                    "student_t4_p85_extreme_joint": 0.0233,
                     "indep_joint_brier": 0.16751,
                     "gaussian_copula_brier": 0.16683,
                     "student_t4_copula_brier": 0.16683,
@@ -36116,10 +36116,10 @@
                   "empirical_joint_over_rate": 0.2115,
                   "indep_joint_over_prob": 0.2387,
                   "gaussian_copula_joint_prob": 0.219,
-                  "student_t4_copula_joint_prob": 0.219,
+                  "student_t4_copula_joint_prob": 0.2191,
                   "emp_p85_extreme_joint_rate": 0.0241,
                   "gaussian_p85_extreme_joint": 0.0162,
-                  "student_t4_p85_extreme_joint": 0.0232,
+                  "student_t4_p85_extreme_joint": 0.0233,
                   "indep_joint_brier": 0.16751,
                   "gaussian_copula_brier": 0.16683,
                   "student_t4_copula_brier": 0.16683,
@@ -39347,12 +39347,12 @@
           "spine_home_qb1": "Matthew Stafford",
           "current_qb1_away": "Jordan Love",
           "current_qb1_home": "Matthew Stafford",
-          "updated_at": "2026-11-25T23:24:34.566558+00:00",
-          "evaluated_at_utc": "2026-11-25T23:24:34.566558+00:00",
+          "updated_at": "2026-11-26T00:08:43.212062+00:00",
+          "evaluated_at_utc": "2026-11-26T00:08:43.212062+00:00",
           "age_hours": 0.0,
           "max_age_hours": 72.0,
-          "spine_digest_sha256": "9ac14c7531c7917e4b8f9088742bf3d37f24dcaa96cce109959249817fe2aba5",
-          "live_state_digest_sha256": "9ac14c7531c7917e4b8f9088742bf3d37f24dcaa96cce109959249817fe2aba5",
+          "spine_digest_sha256": "38cc94aa54f28bbd6793bb489c0733bb63f190642a1e796b105b87ea303b1367",
+          "live_state_digest_sha256": "38cc94aa54f28bbd6793bb489c0733bb63f190642a1e796b105b87ea303b1367",
           "qb1_away_match": true,
           "qb1_home_match": true,
           "age_within_sla": true,
@@ -39494,7 +39494,7 @@
       },
       "full_repo_279_family_situational_matrix": {
         "status": "LIVE_FULL_REPO_SITUATIONAL_ENGINE_ACTIVE",
-        "generated_at_utc": "2026-11-25T23:24:34.849761+00:00",
+        "generated_at_utc": "2026-11-26T00:08:43.391289+00:00",
         "total_ts_modules_cataloged": 1528,
         "prediction_engine_ts_modules": 1516,
         "mcp_equations_server_ts_modules": 12,
@@ -41380,7 +41380,7 @@
           "probability_movement_cap": 0.12,
           "post_overlay_prob": 0.5073
         },
-        "receipt_sha256": "40b751909ab3a175780bf9ace86ed1e3ba3b2e1ab899773137692b60d04fb888",
+        "receipt_sha256": "1bc484794eb2e2a9506527cd53c6c9c34d936d8633ae2ab7fb682efbc637613b",
         "measured_primitives": {
           "measured_primitives_count": 3,
           "wr1_absorption": {
@@ -41747,7 +41747,7 @@
       "uncompressed_25k_repo_books_papers_routes_bridge": {
         "bridge_version": "uncompressed_25k_v1.0",
         "monorepo_census_summary": {
-          "total_repo_files_indexed": 115001,
+          "total_repo_files_indexed": 115036,
           "docs_files_indexed": 12750,
           "arxiv_program_files_indexed": 1826,
           "engine_docs_indexed": 4055,
@@ -41755,7 +41755,7 @@
           "packages_count": 25,
           "intelligence_files_indexed": 1376,
           "intelligence_domains_count": 35,
-          "scripts_files_indexed": 1098,
+          "scripts_files_indexed": 1099,
           "apps_files_indexed": 3725,
           "web_api_routes_indexed": 286,
           "formal_proof_files_indexed": 69,
@@ -48651,10 +48651,10 @@
                     "empirical_joint_over_rate": 0.2115,
                     "indep_joint_over_prob": 0.2387,
                     "gaussian_copula_joint_prob": 0.219,
-                    "student_t4_copula_joint_prob": 0.219,
+                    "student_t4_copula_joint_prob": 0.2191,
                     "emp_p85_extreme_joint_rate": 0.0241,
                     "gaussian_p85_extreme_joint": 0.0162,
-                    "student_t4_p85_extreme_joint": 0.0232,
+                    "student_t4_p85_extreme_joint": 0.0233,
                     "indep_joint_brier": 0.16751,
                     "gaussian_copula_brier": 0.16683,
                     "student_t4_copula_brier": 0.16683,
@@ -52821,10 +52821,10 @@
                   "empirical_joint_over_rate": 0.2115,
                   "indep_joint_over_prob": 0.2387,
                   "gaussian_copula_joint_prob": 0.219,
-                  "student_t4_copula_joint_prob": 0.219,
+                  "student_t4_copula_joint_prob": 0.2191,
                   "emp_p85_extreme_joint_rate": 0.0241,
                   "gaussian_p85_extreme_joint": 0.0162,
-                  "student_t4_p85_extreme_joint": 0.0232,
+                  "student_t4_p85_extreme_joint": 0.0233,
                   "indep_joint_brier": 0.16751,
                   "gaussian_copula_brier": 0.16683,
                   "student_t4_copula_brier": 0.16683,
@@ -61810,10 +61810,10 @@
                   "empirical_joint_over_rate": 0.2115,
                   "indep_joint_over_prob": 0.2387,
                   "gaussian_copula_joint_prob": 0.219,
-                  "student_t4_copula_joint_prob": 0.219,
+                  "student_t4_copula_joint_prob": 0.2191,
                   "emp_p85_extreme_joint_rate": 0.0241,
                   "gaussian_p85_extreme_joint": 0.0162,
-                  "student_t4_p85_extreme_joint": 0.0232,
+                  "student_t4_p85_extreme_joint": 0.0233,
                   "indep_joint_brier": 0.16751,
                   "gaussian_copula_brier": 0.16683,
                   "student_t4_copula_brier": 0.16683,
@@ -65980,10 +65980,10 @@
                 "empirical_joint_over_rate": 0.2115,
                 "indep_joint_over_prob": 0.2387,
                 "gaussian_copula_joint_prob": 0.219,
-                "student_t4_copula_joint_prob": 0.219,
+                "student_t4_copula_joint_prob": 0.2191,
                 "emp_p85_extreme_joint_rate": 0.0241,
                 "gaussian_p85_extreme_joint": 0.0162,
-                "student_t4_p85_extreme_joint": 0.0232,
+                "student_t4_p85_extreme_joint": 0.0233,
                 "indep_joint_brier": 0.16751,
                 "gaussian_copula_brier": 0.16683,
                 "student_t4_copula_brier": 0.16683,
@@ -68840,7 +68840,7 @@
       "freshness_verification": {
         "valid": true,
         "reason": "FRESH_AND_QB1_VERIFIED",
-        "age_hours": 6.75,
+        "age_hours": 7.49,
         "expected_week": 12
       },
       "total_snaps_ingested": 164,
@@ -69030,13 +69030,13 @@
         "zero_vegas_tilt": true
       }
     },
-    "stage2_receipt_sha256": "f4f0966a2b05019f2f3600e7d26b0c98e4feb2325d35b33a93e8bf65188e7995"
+    "stage2_receipt_sha256": "682c207a3dc9bc8352025ae84e994323def89f109a3de4f3c6662484a76bbc6e"
   },
   "stage3_4_conserved_post_sim_projections": {
     "schema": "gse_stage3_4_conserved_post_sim_projections_v2",
     "pure_coach_first_mode": true,
     "zero_bookmaker_verified": true,
-    "parent_stage2_receipt_sha256": "f4f0966a2b05019f2f3600e7d26b0c98e4feb2325d35b33a93e8bf65188e7995",
+    "parent_stage2_receipt_sha256": "682c207a3dc9bc8352025ae84e994323def89f109a3de4f3c6662484a76bbc6e",
     "pbp_conservation_verified": true,
     "load_bearing_priors_applied": {
       "cqr_interval_width_mult": 1.1261,
@@ -73546,13 +73546,13 @@
         }
       ]
     },
-    "stage3_4_receipt_sha256": "1582cf5032580c1fb3edb1dc0174488cfe215667f4f20ade7cb51f51b25c3eda"
+    "stage3_4_receipt_sha256": "90ec93af4c0a861ded1b1673f95b7b281cfe03ef9bc1371ab9704e0e89039ab4"
   },
   "stage3_and_4_projections_and_situational": {
     "schema": "gse_stage3_4_conserved_post_sim_projections_v2",
     "pure_coach_first_mode": true,
     "zero_bookmaker_verified": true,
-    "parent_stage2_receipt_sha256": "f4f0966a2b05019f2f3600e7d26b0c98e4feb2325d35b33a93e8bf65188e7995",
+    "parent_stage2_receipt_sha256": "682c207a3dc9bc8352025ae84e994323def89f109a3de4f3c6662484a76bbc6e",
     "pbp_conservation_verified": true,
     "load_bearing_priors_applied": {
       "cqr_interval_width_mult": 1.1261,
@@ -78062,7 +78062,7 @@
         }
       ]
     },
-    "stage3_4_receipt_sha256": "1582cf5032580c1fb3edb1dc0174488cfe215667f4f20ade7cb51f51b25c3eda"
+    "stage3_4_receipt_sha256": "90ec93af4c0a861ded1b1673f95b7b281cfe03ef9bc1371ab9704e0e89039ab4"
   },
   "stage5_360_conjunction_gate": {
     "schema": "gse_stage5_360_conjunction_gate_receipt_v1",
@@ -79533,7 +79533,7 @@
         }
       ]
     },
-    "parent_stage3_4_receipt_sha256": "1582cf5032580c1fb3edb1dc0174488cfe215667f4f20ade7cb51f51b25c3eda",
+    "parent_stage3_4_receipt_sha256": "90ec93af4c0a861ded1b1673f95b7b281cfe03ef9bc1371ab9704e0e89039ab4",
     "publishAllowed": true,
     "circuit_breaker_status": "STAGE_5_ACTIVE_TWO_SIDED_PRICES_VERIFIED_SGP_QUARANTINED",
     "max_prop_win_prob": 0.7001,
@@ -79685,6 +79685,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 54
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -79875,6 +79888,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.85,
+            "recent_weeks_checked": 10,
+            "confidence_int": 54
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 104.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -79909,6 +79935,19 @@
         "market_under_american": 100,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.85,
+            "recent_weeks_checked": 10,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 104.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -79943,13 +79982,28 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 52
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS_UNPRICED_MARKET",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_UNPRICED_MARKET: Target line only without Over/Under American juice; Class B de-vig gate blocks unpriced props.",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -79977,6 +80031,19 @@
         "market_under_american": -120,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80011,6 +80078,19 @@
         "market_under_american": -105,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 60
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80045,6 +80125,19 @@
         "market_under_american": 105,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 53
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80079,6 +80172,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80113,6 +80219,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80147,13 +80266,28 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -80181,6 +80315,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 8,
+            "confidence_int": 64
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 3
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80215,6 +80362,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 8,
+            "confidence_int": 70
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 2
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80250,6 +80410,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 55
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80322,6 +80495,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 9,
+            "confidence_int": 66
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 17.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80357,6 +80543,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 9,
+            "confidence_int": 61
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 17.5,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80429,6 +80628,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.84,
+            "recent_weeks_checked": 10,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 117.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80463,6 +80675,19 @@
         "market_under_american": -105,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.84,
+            "recent_weeks_checked": 10,
+            "confidence_int": 59
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 117.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80535,13 +80760,28 @@
         "market_under_american": 135,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.36,
+            "recent_weeks_checked": 5,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 26.0,
+            "last4_rush_overs": 3
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -80569,13 +80809,28 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.36,
+            "recent_weeks_checked": 5,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 26.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -80641,6 +80896,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80675,6 +80943,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 59
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80709,6 +80990,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 60
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80743,6 +81037,19 @@
         "market_under_american": -110,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 60
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 10.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80777,6 +81084,19 @@
         "market_under_american": -160,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 65
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 10.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80812,6 +81132,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80846,13 +81179,28 @@
         "market_under_american": 105,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 9.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -80880,6 +81228,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 68
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 9.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80915,13 +81276,28 @@
         "market_under_american": 140,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 63
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 9.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
-        "recommended_kelly_units": 0.3929,
-        "decision": "PASS_PORTFOLIO_CORR_OR_CAP",
+        "recommended_kelly_units": 0.0,
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: max 1 straight prop per athlete (Blake Corum).",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -80949,6 +81325,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 63
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 9.5,
+            "last4_rush_overs": 2
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -80983,13 +81372,28 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_CO_STARTER_RB_UNDER"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 52
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 9.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_CO_STARTER_RB_UNDER",
         "recommended_stake_pct": 0.0
       },
       {
@@ -81017,6 +81421,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 4,
+            "confidence_int": 62
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81051,6 +81468,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 4,
+            "confidence_int": 59
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81085,6 +81515,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 4,
+            "confidence_int": 53
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81119,13 +81562,28 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.61,
+            "recent_weeks_checked": 1,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": null,
+            "last4_rush_overs": null
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -81153,6 +81611,19 @@
         "market_under_american": -170,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.61,
+            "recent_weeks_checked": 1,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": null,
+            "last4_rush_overs": null
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81225,15 +81696,29 @@
         "market_under_american": -105,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_BLOCKING_TE_13P_OVER"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.7,
+            "recent_weeks_checked": 8,
+            "confidence_int": 68
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
-        "recommended_kelly_units": 0.2654,
-        "decision": "PLAY",
-        "publishAllowed": true,
-        "gate_reason": "CLEARED_TWO_SIDED_GATE",
-        "recommended_stake_pct": 0.009721,
-        "is_a_plus_conviction": false
+        "recommended_kelly_units": 0.0,
+        "decision": "PASS_TRAP_FIREWALL",
+        "publishAllowed": false,
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_BLOCKING_TE_13P_OVER",
+        "recommended_stake_pct": 0.0
       },
       {
         "athlete": "Davis Allen",
@@ -81337,6 +81822,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 9,
+            "confidence_int": 60
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81371,6 +81869,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": null,
+            "recent_weeks_checked": 10,
+            "confidence_int": 56
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81405,6 +81916,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.63,
+            "recent_weeks_checked": 9,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 50.5,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81439,6 +81963,19 @@
         "market_under_american": 115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.63,
+            "recent_weeks_checked": 9,
+            "confidence_int": 53
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 50.5,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81473,13 +82010,26 @@
         "market_under_american": -105,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 64
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.1932,
         "decision": "PASS_PORTFOLIO_CORR_OR_CAP",
         "publishAllowed": false,
-        "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: standard-tier game cap (6) reached.",
+        "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: max 1 straight prop per athlete (Kyren Williams).",
         "recommended_stake_pct": 0.0
       },
       {
@@ -81507,6 +82057,19 @@
         "market_under_american": -120,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.5,
+            "last4_rush_overs": 3
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81541,6 +82104,19 @@
         "market_under_american": -135,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 53
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81575,6 +82151,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 59
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.5,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81609,14 +82198,28 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 65
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.5,
+            "last4_rush_overs": 2
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.2445,
-        "decision": "PASS_PORTFOLIO_CORR_OR_CAP",
-        "publishAllowed": false,
-        "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: standard-tier game cap (6) reached.",
-        "recommended_stake_pct": 0.0
+        "decision": "PLAY",
+        "publishAllowed": true,
+        "gate_reason": "CLEARED_TWO_SIDED_GATE",
+        "recommended_stake_pct": 0.00688,
+        "is_a_plus_conviction": false
       },
       {
         "athlete": "Matthew Stafford",
@@ -81643,13 +82246,28 @@
         "market_under_american": -110,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 1.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 55
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -81677,13 +82295,28 @@
         "market_under_american": -110,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 1.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 61
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
-        "recommended_kelly_units": 0.1655,
-        "decision": "PASS_PORTFOLIO_CORR_OR_CAP",
+        "recommended_kelly_units": 0.0,
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: standard-tier game cap (6) reached.",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -81711,6 +82344,19 @@
         "market_under_american": 105,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 1.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 54
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81745,6 +82391,19 @@
         "market_under_american": -130,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 1.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 58
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81779,13 +82438,28 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 1.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -81813,6 +82487,19 @@
         "market_under_american": -185,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 1.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 55
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81847,6 +82534,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": null,
+            "recent_weeks_checked": 9,
+            "confidence_int": 56
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81881,6 +82581,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 54
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81915,6 +82628,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 53
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -81949,13 +82675,28 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 7,
+            "confidence_int": 55
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS_UNPRICED_MARKET",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_UNPRICED_MARKET: Target line only without Over/Under American juice; Class B de-vig gate blocks unpriced props.",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -81983,13 +82724,29 @@
         "market_under_american": -110,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_LOW_SNAP_WR_OVER",
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.21,
+            "recent_weeks_checked": 6,
+            "confidence_int": 58
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 23.5,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_LOW_SNAP_WR_OVER, TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -82017,13 +82774,28 @@
         "market_under_american": 120,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_LOW_SNAP_WR_OVER"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.21,
+            "recent_weeks_checked": 6,
+            "confidence_int": 61
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 23.5,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
-        "recommended_kelly_units": 0.06,
-        "decision": "PASS_PORTFOLIO_CORR_OR_CAP",
+        "recommended_kelly_units": 0.0,
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: standard-tier game cap (6) reached.",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_LOW_SNAP_WR_OVER",
         "recommended_stake_pct": 0.0
       },
       {
@@ -82051,13 +82823,28 @@
         "market_under_american": -110,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.67,
+            "recent_weeks_checked": 9,
+            "confidence_int": 68
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 15.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
-        "recommended_kelly_units": 0.3073,
-        "decision": "PASS_PORTFOLIO_CORR_OR_CAP",
+        "recommended_kelly_units": 0.0,
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: max 1 straight prop per athlete (Tyler Higbee).",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -82085,6 +82872,19 @@
         "market_under_american": -135,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.67,
+            "recent_weeks_checked": 9,
+            "confidence_int": 69
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 15.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -82199,6 +82999,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 8,
+            "confidence_int": 70
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 2
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -82234,6 +83047,19 @@
         "market_under_american": -135,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.67,
+            "recent_weeks_checked": 9,
+            "confidence_int": 69
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 15.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -82242,41 +83068,6 @@
         "publishAllowed": true,
         "gate_reason": "CLEARED_TWO_SIDED_GATE",
         "recommended_stake_pct": 0.010656,
-        "is_a_plus_conviction": false
-      },
-      {
-        "athlete": "Colby Parkinson",
-        "team": "LAR",
-        "position": "TE",
-        "market": "Total Receptions (incl. overtime)",
-        "line": 2.5,
-        "open_line": 3.5,
-        "post_sim_mean": 4.26,
-        "post_sim_p50": 4.0,
-        "post_sim_std": 1.78,
-        "post_sim_p25": 3.0,
-        "post_sim_p75": 5.0,
-        "model_lean": "OVER",
-        "model_prob_over": 0.6821,
-        "model_prob_under": 0.3179,
-        "win_prob_on_lean": 0.6821,
-        "wilson_lower_90_on_lean": 0.6772,
-        "edge_vs_minus_110_breakeven": 0.1618,
-        "edge_vs_devig_50": 0.1821,
-        "confidence_score": "68/100",
-        "playable_to_american_odds": -200,
-        "market_over_american": -125,
-        "market_under_american": -105,
-        "has_two_sided_price": true,
-        "is_decoy_trap": false,
-        "student_t_copula_df_nu": 4.5,
-        "afml_meta_label_kelly_multiplier": 0.82,
-        "cqr_interval_width_mult": 1.1261,
-        "recommended_kelly_units": 0.2654,
-        "decision": "PLAY",
-        "publishAllowed": true,
-        "gate_reason": "CLEARED_TWO_SIDED_GATE",
-        "recommended_stake_pct": 0.009721,
         "is_a_plus_conviction": false
       },
       {
@@ -82304,6 +83095,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 68
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 9.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -82339,6 +83143,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 9,
+            "confidence_int": 66
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 17.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -82374,6 +83191,19 @@
         "market_under_american": -160,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 65
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 10.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -82382,6 +83212,54 @@
         "publishAllowed": true,
         "gate_reason": "CLEARED_TWO_SIDED_GATE",
         "recommended_stake_pct": 0.007047,
+        "is_a_plus_conviction": false
+      },
+      {
+        "athlete": "Kyren Williams",
+        "team": "LAR",
+        "position": "RB",
+        "market": "Total Rushing Yards (incl. overtime)",
+        "line": 52.5,
+        "open_line": 60.5,
+        "post_sim_mean": 71.69,
+        "post_sim_p50": 69.0,
+        "post_sim_std": 23.45,
+        "post_sim_p25": 55.0,
+        "post_sim_p75": 86.0,
+        "model_lean": "OVER",
+        "model_prob_over": 0.6491,
+        "model_prob_under": 0.3509,
+        "win_prob_on_lean": 0.6491,
+        "wilson_lower_90_on_lean": 0.6441,
+        "edge_vs_minus_110_breakeven": 0.1491,
+        "edge_vs_devig_50": 0.1491,
+        "confidence_score": "65/100",
+        "playable_to_american_odds": -173,
+        "market_over_american": -115,
+        "market_under_american": -115,
+        "has_two_sided_price": true,
+        "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 65
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.5,
+            "last4_rush_overs": 2
+          }
+        },
+        "student_t_copula_df_nu": 4.5,
+        "afml_meta_label_kelly_multiplier": 0.82,
+        "cqr_interval_width_mult": 1.1261,
+        "recommended_kelly_units": 0.2445,
+        "decision": "PLAY",
+        "publishAllowed": true,
+        "gate_reason": "CLEARED_TWO_SIDED_GATE",
+        "recommended_stake_pct": 0.00688,
         "is_a_plus_conviction": false
       }
     ],
@@ -82411,6 +83289,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 8,
+            "confidence_int": 70
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 2
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -82446,6 +83337,19 @@
         "market_under_american": -135,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.67,
+            "recent_weeks_checked": 9,
+            "confidence_int": 69
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 15.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -82454,41 +83358,6 @@
         "publishAllowed": true,
         "gate_reason": "CLEARED_TWO_SIDED_GATE",
         "recommended_stake_pct": 0.010656,
-        "is_a_plus_conviction": false
-      },
-      {
-        "athlete": "Colby Parkinson",
-        "team": "LAR",
-        "position": "TE",
-        "market": "Total Receptions (incl. overtime)",
-        "line": 2.5,
-        "open_line": 3.5,
-        "post_sim_mean": 4.26,
-        "post_sim_p50": 4.0,
-        "post_sim_std": 1.78,
-        "post_sim_p25": 3.0,
-        "post_sim_p75": 5.0,
-        "model_lean": "OVER",
-        "model_prob_over": 0.6821,
-        "model_prob_under": 0.3179,
-        "win_prob_on_lean": 0.6821,
-        "wilson_lower_90_on_lean": 0.6772,
-        "edge_vs_minus_110_breakeven": 0.1618,
-        "edge_vs_devig_50": 0.1821,
-        "confidence_score": "68/100",
-        "playable_to_american_odds": -200,
-        "market_over_american": -125,
-        "market_under_american": -105,
-        "has_two_sided_price": true,
-        "is_decoy_trap": false,
-        "student_t_copula_df_nu": 4.5,
-        "afml_meta_label_kelly_multiplier": 0.82,
-        "cqr_interval_width_mult": 1.1261,
-        "recommended_kelly_units": 0.2654,
-        "decision": "PLAY",
-        "publishAllowed": true,
-        "gate_reason": "CLEARED_TWO_SIDED_GATE",
-        "recommended_stake_pct": 0.009721,
         "is_a_plus_conviction": false
       },
       {
@@ -82516,6 +83385,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 68
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 9.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -82551,6 +83433,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 9,
+            "confidence_int": 66
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 17.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -82586,6 +83481,19 @@
         "market_under_american": -160,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 65
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 10.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -82594,6 +83502,54 @@
         "publishAllowed": true,
         "gate_reason": "CLEARED_TWO_SIDED_GATE",
         "recommended_stake_pct": 0.007047,
+        "is_a_plus_conviction": false
+      },
+      {
+        "athlete": "Kyren Williams",
+        "team": "LAR",
+        "position": "RB",
+        "market": "Total Rushing Yards (incl. overtime)",
+        "line": 52.5,
+        "open_line": 60.5,
+        "post_sim_mean": 71.69,
+        "post_sim_p50": 69.0,
+        "post_sim_std": 23.45,
+        "post_sim_p25": 55.0,
+        "post_sim_p75": 86.0,
+        "model_lean": "OVER",
+        "model_prob_over": 0.6491,
+        "model_prob_under": 0.3509,
+        "win_prob_on_lean": 0.6491,
+        "wilson_lower_90_on_lean": 0.6441,
+        "edge_vs_minus_110_breakeven": 0.1491,
+        "edge_vs_devig_50": 0.1491,
+        "confidence_score": "65/100",
+        "playable_to_american_odds": -173,
+        "market_over_american": -115,
+        "market_under_american": -115,
+        "has_two_sided_price": true,
+        "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 65
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.5,
+            "last4_rush_overs": 2
+          }
+        },
+        "student_t_copula_df_nu": 4.5,
+        "afml_meta_label_kelly_multiplier": 0.82,
+        "cqr_interval_width_mult": 1.1261,
+        "recommended_kelly_units": 0.2445,
+        "decision": "PLAY",
+        "publishAllowed": true,
+        "gate_reason": "CLEARED_TWO_SIDED_GATE",
+        "recommended_stake_pct": 0.00688,
         "is_a_plus_conviction": false
       }
     ],
@@ -82776,7 +83732,7 @@
         }
       }
     },
-    "stage5_receipt_sha256": "c2c8582ae7d6bd71d22ddcabf48b0c5cd59d8c9cec2c8fda414cbac17f9dfe95"
+    "stage5_receipt_sha256": "0591aae0460617f588f142bdb4f392cc892079e933fc201934fc654e450c9c5d"
   },
   "stage5_360_conjunction_gate_and_call_sheet": {
     "schema": "gse_stage5_360_conjunction_gate_receipt_v1",
@@ -84247,7 +85203,7 @@
         }
       ]
     },
-    "parent_stage3_4_receipt_sha256": "1582cf5032580c1fb3edb1dc0174488cfe215667f4f20ade7cb51f51b25c3eda",
+    "parent_stage3_4_receipt_sha256": "90ec93af4c0a861ded1b1673f95b7b281cfe03ef9bc1371ab9704e0e89039ab4",
     "publishAllowed": true,
     "circuit_breaker_status": "STAGE_5_ACTIVE_TWO_SIDED_PRICES_VERIFIED_SGP_QUARANTINED",
     "max_prop_win_prob": 0.7001,
@@ -84399,6 +85355,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 54
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -84589,6 +85558,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.85,
+            "recent_weeks_checked": 10,
+            "confidence_int": 54
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 104.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -84623,6 +85605,19 @@
         "market_under_american": 100,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.85,
+            "recent_weeks_checked": 10,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 104.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -84657,13 +85652,28 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 52
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS_UNPRICED_MARKET",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_UNPRICED_MARKET: Target line only without Over/Under American juice; Class B de-vig gate blocks unpriced props.",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -84691,6 +85701,19 @@
         "market_under_american": -120,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -84725,6 +85748,19 @@
         "market_under_american": -105,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 60
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -84759,6 +85795,19 @@
         "market_under_american": 105,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 53
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -84793,6 +85842,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -84827,6 +85889,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -84861,13 +85936,28 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -84895,6 +85985,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 8,
+            "confidence_int": 64
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 3
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -84929,6 +86032,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 8,
+            "confidence_int": 70
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 2
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -84964,6 +86080,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 55
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85036,6 +86165,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 9,
+            "confidence_int": 66
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 17.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85071,6 +86213,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 9,
+            "confidence_int": 61
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 17.5,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85143,6 +86298,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.84,
+            "recent_weeks_checked": 10,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 117.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85177,6 +86345,19 @@
         "market_under_american": -105,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.84,
+            "recent_weeks_checked": 10,
+            "confidence_int": 59
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 117.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85249,13 +86430,28 @@
         "market_under_american": 135,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.36,
+            "recent_weeks_checked": 5,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 26.0,
+            "last4_rush_overs": 3
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -85283,13 +86479,28 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.36,
+            "recent_weeks_checked": 5,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 26.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -85355,6 +86566,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85389,6 +86613,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 59
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85423,6 +86660,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 60
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85457,6 +86707,19 @@
         "market_under_american": -110,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 60
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 10.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85491,6 +86754,19 @@
         "market_under_american": -160,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 65
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 10.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85526,6 +86802,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85560,13 +86849,28 @@
         "market_under_american": 105,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 9.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -85594,6 +86898,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 68
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 9.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85629,13 +86946,28 @@
         "market_under_american": 140,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 63
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 9.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
-        "recommended_kelly_units": 0.3929,
-        "decision": "PASS_PORTFOLIO_CORR_OR_CAP",
+        "recommended_kelly_units": 0.0,
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: max 1 straight prop per athlete (Blake Corum).",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -85663,6 +86995,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 63
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 9.5,
+            "last4_rush_overs": 2
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85697,13 +87042,28 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_CO_STARTER_RB_UNDER"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 52
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 9.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_CO_STARTER_RB_UNDER",
         "recommended_stake_pct": 0.0
       },
       {
@@ -85731,6 +87091,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 4,
+            "confidence_int": 62
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85765,6 +87138,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 4,
+            "confidence_int": 59
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85799,6 +87185,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 4,
+            "confidence_int": 53
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85833,13 +87232,28 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.61,
+            "recent_weeks_checked": 1,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": null,
+            "last4_rush_overs": null
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -85867,6 +87281,19 @@
         "market_under_american": -170,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.61,
+            "recent_weeks_checked": 1,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": null,
+            "last4_rush_overs": null
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -85939,15 +87366,29 @@
         "market_under_american": -105,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_BLOCKING_TE_13P_OVER"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.7,
+            "recent_weeks_checked": 8,
+            "confidence_int": 68
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
-        "recommended_kelly_units": 0.2654,
-        "decision": "PLAY",
-        "publishAllowed": true,
-        "gate_reason": "CLEARED_TWO_SIDED_GATE",
-        "recommended_stake_pct": 0.009721,
-        "is_a_plus_conviction": false
+        "recommended_kelly_units": 0.0,
+        "decision": "PASS_TRAP_FIREWALL",
+        "publishAllowed": false,
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_BLOCKING_TE_13P_OVER",
+        "recommended_stake_pct": 0.0
       },
       {
         "athlete": "Davis Allen",
@@ -86051,6 +87492,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 9,
+            "confidence_int": 60
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86085,6 +87539,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": null,
+            "recent_weeks_checked": 10,
+            "confidence_int": 56
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86119,6 +87586,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.63,
+            "recent_weeks_checked": 9,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 50.5,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86153,6 +87633,19 @@
         "market_under_american": 115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.63,
+            "recent_weeks_checked": 9,
+            "confidence_int": 53
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 50.5,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86187,13 +87680,26 @@
         "market_under_american": -105,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 64
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.1932,
         "decision": "PASS_PORTFOLIO_CORR_OR_CAP",
         "publishAllowed": false,
-        "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: standard-tier game cap (6) reached.",
+        "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: max 1 straight prop per athlete (Kyren Williams).",
         "recommended_stake_pct": 0.0
       },
       {
@@ -86221,6 +87727,19 @@
         "market_under_american": -120,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 57
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.5,
+            "last4_rush_overs": 3
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86255,6 +87774,19 @@
         "market_under_american": -135,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 53
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86289,6 +87821,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 59
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.5,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86323,14 +87868,28 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 65
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.5,
+            "last4_rush_overs": 2
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.2445,
-        "decision": "PASS_PORTFOLIO_CORR_OR_CAP",
-        "publishAllowed": false,
-        "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: standard-tier game cap (6) reached.",
-        "recommended_stake_pct": 0.0
+        "decision": "PLAY",
+        "publishAllowed": true,
+        "gate_reason": "CLEARED_TWO_SIDED_GATE",
+        "recommended_stake_pct": 0.00688,
+        "is_a_plus_conviction": false
       },
       {
         "athlete": "Matthew Stafford",
@@ -86357,13 +87916,28 @@
         "market_under_american": -110,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 1.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 55
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -86391,13 +87965,28 @@
         "market_under_american": -110,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 1.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 61
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
-        "recommended_kelly_units": 0.1655,
-        "decision": "PASS_PORTFOLIO_CORR_OR_CAP",
+        "recommended_kelly_units": 0.0,
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: standard-tier game cap (6) reached.",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -86425,6 +88014,19 @@
         "market_under_american": 105,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 1.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 54
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86459,6 +88061,19 @@
         "market_under_american": -130,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 1.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 58
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86493,13 +88108,28 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 1.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 51
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -86527,6 +88157,19 @@
         "market_under_american": -185,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 1.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 55
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86561,6 +88204,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": null,
+            "recent_weeks_checked": 9,
+            "confidence_int": 56
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86595,6 +88251,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 54
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86629,6 +88298,19 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 10,
+            "confidence_int": 53
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86663,13 +88345,28 @@
         "market_under_american": null,
         "has_two_sided_price": false,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.0,
+            "recent_weeks_checked": 7,
+            "confidence_int": 55
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS_UNPRICED_MARKET",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_UNPRICED_MARKET: Target line only without Over/Under American juice; Class B de-vig gate blocks unpriced props.",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -86697,13 +88394,29 @@
         "market_under_american": -110,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_LOW_SNAP_WR_OVER",
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.21,
+            "recent_weeks_checked": 6,
+            "confidence_int": 58
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 23.5,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
         "recommended_kelly_units": 0.0,
-        "decision": "PASS",
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_LOW_SNAP_WR_OVER, TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -86731,13 +88444,28 @@
         "market_under_american": 120,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_LOW_SNAP_WR_OVER"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.21,
+            "recent_weeks_checked": 6,
+            "confidence_int": 61
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 23.5,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
-        "recommended_kelly_units": 0.06,
-        "decision": "PASS_PORTFOLIO_CORR_OR_CAP",
+        "recommended_kelly_units": 0.0,
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: standard-tier game cap (6) reached.",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_LOW_SNAP_WR_OVER",
         "recommended_stake_pct": 0.0
       },
       {
@@ -86765,13 +88493,28 @@
         "market_under_american": -110,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": false,
+          "traps": [
+            "TRAP_STALE_LINE_MOVED_PAST_EDGE"
+          ],
+          "provenance": {
+            "latest_snap_pct": 0.67,
+            "recent_weeks_checked": 9,
+            "confidence_int": 68
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 15.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
-        "recommended_kelly_units": 0.3073,
-        "decision": "PASS_PORTFOLIO_CORR_OR_CAP",
+        "recommended_kelly_units": 0.0,
+        "decision": "PASS_TRAP_FIREWALL",
         "publishAllowed": false,
-        "gate_reason": "PASS_PORTFOLIO_CORR_OR_CAP: max 1 straight prop per athlete (Tyler Higbee).",
+        "gate_reason": "PASS_TRAP_FIREWALL: TRAP_STALE_LINE_MOVED_PAST_EDGE",
         "recommended_stake_pct": 0.0
       },
       {
@@ -86799,6 +88542,19 @@
         "market_under_american": -135,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.67,
+            "recent_weeks_checked": 9,
+            "confidence_int": 69
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 15.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86913,6 +88669,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 8,
+            "confidence_int": 70
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 2
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86948,6 +88717,19 @@
         "market_under_american": -135,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.67,
+            "recent_weeks_checked": 9,
+            "confidence_int": 69
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 15.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -86956,41 +88738,6 @@
         "publishAllowed": true,
         "gate_reason": "CLEARED_TWO_SIDED_GATE",
         "recommended_stake_pct": 0.010656,
-        "is_a_plus_conviction": false
-      },
-      {
-        "athlete": "Colby Parkinson",
-        "team": "LAR",
-        "position": "TE",
-        "market": "Total Receptions (incl. overtime)",
-        "line": 2.5,
-        "open_line": 3.5,
-        "post_sim_mean": 4.26,
-        "post_sim_p50": 4.0,
-        "post_sim_std": 1.78,
-        "post_sim_p25": 3.0,
-        "post_sim_p75": 5.0,
-        "model_lean": "OVER",
-        "model_prob_over": 0.6821,
-        "model_prob_under": 0.3179,
-        "win_prob_on_lean": 0.6821,
-        "wilson_lower_90_on_lean": 0.6772,
-        "edge_vs_minus_110_breakeven": 0.1618,
-        "edge_vs_devig_50": 0.1821,
-        "confidence_score": "68/100",
-        "playable_to_american_odds": -200,
-        "market_over_american": -125,
-        "market_under_american": -105,
-        "has_two_sided_price": true,
-        "is_decoy_trap": false,
-        "student_t_copula_df_nu": 4.5,
-        "afml_meta_label_kelly_multiplier": 0.82,
-        "cqr_interval_width_mult": 1.1261,
-        "recommended_kelly_units": 0.2654,
-        "decision": "PLAY",
-        "publishAllowed": true,
-        "gate_reason": "CLEARED_TWO_SIDED_GATE",
-        "recommended_stake_pct": 0.009721,
         "is_a_plus_conviction": false
       },
       {
@@ -87018,6 +88765,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 68
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 9.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -87053,6 +88813,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 9,
+            "confidence_int": 66
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 17.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -87088,6 +88861,19 @@
         "market_under_american": -160,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 65
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 10.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -87096,6 +88882,54 @@
         "publishAllowed": true,
         "gate_reason": "CLEARED_TWO_SIDED_GATE",
         "recommended_stake_pct": 0.007047,
+        "is_a_plus_conviction": false
+      },
+      {
+        "athlete": "Kyren Williams",
+        "team": "LAR",
+        "position": "RB",
+        "market": "Total Rushing Yards (incl. overtime)",
+        "line": 52.5,
+        "open_line": 60.5,
+        "post_sim_mean": 71.69,
+        "post_sim_p50": 69.0,
+        "post_sim_std": 23.45,
+        "post_sim_p25": 55.0,
+        "post_sim_p75": 86.0,
+        "model_lean": "OVER",
+        "model_prob_over": 0.6491,
+        "model_prob_under": 0.3509,
+        "win_prob_on_lean": 0.6491,
+        "wilson_lower_90_on_lean": 0.6441,
+        "edge_vs_minus_110_breakeven": 0.1491,
+        "edge_vs_devig_50": 0.1491,
+        "confidence_score": "65/100",
+        "playable_to_american_odds": -173,
+        "market_over_american": -115,
+        "market_under_american": -115,
+        "has_two_sided_price": true,
+        "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 65
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.5,
+            "last4_rush_overs": 2
+          }
+        },
+        "student_t_copula_df_nu": 4.5,
+        "afml_meta_label_kelly_multiplier": 0.82,
+        "cqr_interval_width_mult": 1.1261,
+        "recommended_kelly_units": 0.2445,
+        "decision": "PLAY",
+        "publishAllowed": true,
+        "gate_reason": "CLEARED_TWO_SIDED_GATE",
+        "recommended_stake_pct": 0.00688,
         "is_a_plus_conviction": false
       }
     ],
@@ -87125,6 +88959,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 8,
+            "confidence_int": 70
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 0.0,
+            "last4_rush_overs": 2
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -87160,6 +89007,19 @@
         "market_under_american": -135,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.67,
+            "recent_weeks_checked": 9,
+            "confidence_int": 69
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 15.0,
+            "last4_rush_overs": 0
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -87168,41 +89028,6 @@
         "publishAllowed": true,
         "gate_reason": "CLEARED_TWO_SIDED_GATE",
         "recommended_stake_pct": 0.010656,
-        "is_a_plus_conviction": false
-      },
-      {
-        "athlete": "Colby Parkinson",
-        "team": "LAR",
-        "position": "TE",
-        "market": "Total Receptions (incl. overtime)",
-        "line": 2.5,
-        "open_line": 3.5,
-        "post_sim_mean": 4.26,
-        "post_sim_p50": 4.0,
-        "post_sim_std": 1.78,
-        "post_sim_p25": 3.0,
-        "post_sim_p75": 5.0,
-        "model_lean": "OVER",
-        "model_prob_over": 0.6821,
-        "model_prob_under": 0.3179,
-        "win_prob_on_lean": 0.6821,
-        "wilson_lower_90_on_lean": 0.6772,
-        "edge_vs_minus_110_breakeven": 0.1618,
-        "edge_vs_devig_50": 0.1821,
-        "confidence_score": "68/100",
-        "playable_to_american_odds": -200,
-        "market_over_american": -125,
-        "market_under_american": -105,
-        "has_two_sided_price": true,
-        "is_decoy_trap": false,
-        "student_t_copula_df_nu": 4.5,
-        "afml_meta_label_kelly_multiplier": 0.82,
-        "cqr_interval_width_mult": 1.1261,
-        "recommended_kelly_units": 0.2654,
-        "decision": "PLAY",
-        "publishAllowed": true,
-        "gate_reason": "CLEARED_TWO_SIDED_GATE",
-        "recommended_stake_pct": 0.009721,
         "is_a_plus_conviction": false
       },
       {
@@ -87230,6 +89055,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 68
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 9.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -87265,6 +89103,19 @@
         "market_under_american": -115,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.25,
+            "recent_weeks_checked": 9,
+            "confidence_int": 66
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 17.5,
+            "last4_rush_overs": 4
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -87300,6 +89151,19 @@
         "market_under_american": -160,
         "has_two_sided_price": true,
         "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.95,
+            "recent_weeks_checked": 10,
+            "confidence_int": 65
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 10.0,
+            "last4_rush_overs": 1
+          }
+        },
         "student_t_copula_df_nu": 4.5,
         "afml_meta_label_kelly_multiplier": 0.82,
         "cqr_interval_width_mult": 1.1261,
@@ -87308,6 +89172,54 @@
         "publishAllowed": true,
         "gate_reason": "CLEARED_TWO_SIDED_GATE",
         "recommended_stake_pct": 0.007047,
+        "is_a_plus_conviction": false
+      },
+      {
+        "athlete": "Kyren Williams",
+        "team": "LAR",
+        "position": "RB",
+        "market": "Total Rushing Yards (incl. overtime)",
+        "line": 52.5,
+        "open_line": 60.5,
+        "post_sim_mean": 71.69,
+        "post_sim_p50": 69.0,
+        "post_sim_std": 23.45,
+        "post_sim_p25": 55.0,
+        "post_sim_p75": 86.0,
+        "model_lean": "OVER",
+        "model_prob_over": 0.6491,
+        "model_prob_under": 0.3509,
+        "win_prob_on_lean": 0.6491,
+        "wilson_lower_90_on_lean": 0.6441,
+        "edge_vs_minus_110_breakeven": 0.1491,
+        "edge_vs_devig_50": 0.1491,
+        "confidence_score": "65/100",
+        "playable_to_american_odds": -173,
+        "market_over_american": -115,
+        "market_under_american": -115,
+        "has_two_sided_price": true,
+        "is_decoy_trap": false,
+        "trap_firewall": {
+          "passed": true,
+          "traps": [],
+          "provenance": {
+            "latest_snap_pct": 0.51,
+            "recent_weeks_checked": 10,
+            "confidence_int": 65
+          },
+          "recent_summary": {
+            "last2_avg_rec_yds": 12.5,
+            "last4_rush_overs": 2
+          }
+        },
+        "student_t_copula_df_nu": 4.5,
+        "afml_meta_label_kelly_multiplier": 0.82,
+        "cqr_interval_width_mult": 1.1261,
+        "recommended_kelly_units": 0.2445,
+        "decision": "PLAY",
+        "publishAllowed": true,
+        "gate_reason": "CLEARED_TWO_SIDED_GATE",
+        "recommended_stake_pct": 0.00688,
         "is_a_plus_conviction": false
       }
     ],
@@ -87490,7 +89402,7 @@
         }
       }
     },
-    "stage5_receipt_sha256": "c2c8582ae7d6bd71d22ddcabf48b0c5cd59d8c9cec2c8fda414cbac17f9dfe95"
+    "stage5_receipt_sha256": "0591aae0460617f588f142bdb4f392cc892079e933fc201934fc654e450c9c5d"
   },
   "wave13_universal_phase_transition_navier_stokes_sheaf": {
     "status": "WAVE13_PROJECT_TREE_SHEAF_NAVIER_STOKES_PHASE_TRANSITION_ACTIVE",
@@ -87604,5 +89516,5 @@
     },
     "wave13_epa_signal_delta": -2e-06
   },
-  "master_bundle_sha256": "fc1d7a180d196f9d9c118b04e53a392361105fb32cea5d02532955dd39dd04f1"
+  "master_bundle_sha256": "97c944b07ac3e5e219761230a95c4e83ed44990527f0883cbf39ecd13ba19683"
 }

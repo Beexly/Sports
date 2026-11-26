@@ -1,7 +1,15 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { db } from "@sports/db";
-import { recordPurchaseLedgerEntry } from "@/lib/packages/purchase-ledger";
+import {
+  resolveWhopSubscriptionTier,
+  WHOP_PLAN_ID_TO_PACK_SLUG,
+  WHOP_PRODUCT_ID_TO_PACK_SLUG,
+} from "@/lib/integrations/whop-v1-entitlements";
+import {
+  recordPurchaseLedgerEntry,
+  revokePurchaseLedgerAccess,
+} from "@/lib/packages/purchase-ledger";
 
 export const WHOP_V2_PINNED_API_VERSION_DATE = "2026-08-14";
 
@@ -154,14 +162,44 @@ export async function POST(req: Request): Promise<NextResponse> {
     (typeof userObj.id === "string" && userObj.id) ||
     (email ? email.trim().toLowerCase() : null) ||
     String(data.id ?? envelope.id);
-  const mappedTier = metadata.tier === "GSE_PRO" ? "PRO" : "ELITE";
+  const planObj = (data.plan ?? {}) as Record<string, unknown>;
+  const productObj = (data.product ?? {}) as Record<string, unknown>;
+  const planId =
+    typeof data.plan_id === "string"
+      ? data.plan_id
+      : typeof planObj.id === "string"
+        ? planObj.id
+        : null;
+  const productId =
+    typeof data.product_id === "string"
+      ? data.product_id
+      : typeof productObj.id === "string"
+        ? productObj.id
+        : null;
+  const packageSlug =
+    (typeof metadata.gse_pack_slug === "string" ? metadata.gse_pack_slug : null) ??
+    (planId ? WHOP_PLAN_ID_TO_PACK_SLUG[planId] ?? null : null) ??
+    (productId ? WHOP_PRODUCT_ID_TO_PACK_SLUG[productId] ?? null : null) ??
+    "global-multisport-pro";
+  const mappedTier = resolveWhopSubscriptionTier(planId, productId, metadata, packageSlug);
 
-  let nextStatus: "ACTIVE" | "PAST_DUE_GRACE" | "CANCELED" | "REVOKED" | "IGNORED" = "IGNORED";
+  let nextStatus: "ACTIVE" | "PAST_DUE_GRACE" | "CANCELED" | "REVOKED" | "FREE_IGNORED" | "IGNORED" = "IGNORED";
   if (
     envelope.type === "membership.activated" ||
     envelope.type === "membership.went_valid" ||
     envelope.type === "payment.succeeded"
   ) {
+    if (mappedTier === "FREE" || packageSlug === "free-proof-room" || packageSlug === "open-field-pass") {
+      nextStatus = "FREE_IGNORED";
+      return NextResponse.json({
+        received: true,
+        pinnedApiVersionDate: WHOP_V2_PINNED_API_VERSION_DATE,
+        accountOrCompanyId,
+        eventType: envelope.type,
+        packageSlug,
+        status: nextStatus,
+      });
+    }
     nextStatus = "ACTIVE";
     REVOKED_USERS.delete(userId);
     DISCORD_ROLE_SYNC_QUEUE.push({
@@ -170,9 +208,7 @@ export async function POST(req: Request): Promise<NextResponse> {
       tier: mappedTier,
       enqueuedAt: Date.now(),
     });
-    const packageSlug =
-      typeof metadata.gse_pack_slug === "string" ? metadata.gse_pack_slug : "global-multisport-pro";
-    const amountCents = Number(data.amount ?? data.final_amount ?? 3900) || 3900;
+    const amountCents = Number(data.amount ?? data.final_amount ?? (mappedTier === "ELITE" ? 7900 : 3900)) || 3900;
     await recordPurchaseLedgerEntry({
       sessionId: String(data.id || envelope.id),
       packageSlug,
@@ -183,6 +219,7 @@ export async function POST(req: Request): Promise<NextResponse> {
       metadata: {
         provider: "whop_v2",
         whopEventId: envelope.id,
+        planId: planId ?? "",
         tier: mappedTier,
         discordSyncAction: "ADD_ROLE",
       },
@@ -226,6 +263,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   ) {
     nextStatus = "CANCELED";
     REVOKED_USERS.add(userId);
+    await revokePurchaseLedgerAccess({ email, userId, sessionId: typeof data.id === "string" ? data.id : null });
     DISCORD_ROLE_SYNC_QUEUE.push({
       userId,
       action: "REMOVE_ROLE",
@@ -248,6 +286,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   } else if (envelope.type === "refund.created" || envelope.type === "dispute.created") {
     nextStatus = "REVOKED";
     REVOKED_USERS.add(userId);
+    await revokePurchaseLedgerAccess({ email, userId, sessionId: typeof data.id === "string" ? data.id : null });
     DISCORD_ROLE_SYNC_QUEUE.push({
       userId,
       action: "REMOVE_ROLE",

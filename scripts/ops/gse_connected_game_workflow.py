@@ -7028,6 +7028,26 @@ def run_stage5_360_conjunction_gate(
     athlete_projs = stage3_4_receipt["athlete_post_sim_projections"]
     decoy_audit = stage3_4_receipt.get("injury_decoy_audit") or {}
 
+    from intelligence.kernels.recent_snap_role_trap_firewall import (
+        audit_prop_candidate_traps,
+        load_bulk_snap_and_stat_context,
+    )
+
+    _trap_snaps_by_name: dict[str, float] = {}
+    _trap_logs_by_name: dict[str, list[dict[str, Any]]] = {}
+    if int(week) >= 10:
+        _snap_pq = REPO_ROOT / "data" / "nflverse" / "snap_counts_2026_w1_w10.parquet"
+        if not _snap_pq.is_file():
+            _snap_pq = REPO_ROOT / "data" / "nflverse" / "snap_counts_2026.parquet"
+        _stat_pq = REPO_ROOT / "data" / "nflverse" / "stats_player_week_2026_w1_w10.parquet"
+        if not _stat_pq.is_file():
+            _stat_pq = REPO_ROOT / "data" / "nflverse" / "stats_player_week_2026.parquet"
+        _trap_snaps_by_name, _trap_logs_by_name = load_bulk_snap_and_stat_context(
+            _snap_pq,
+            _stat_pq,
+            max_week=max(1, min(10, int(week) - 1)),
+        )
+
     market_to_stat_key = {
         "Total Passing Yards (incl. overtime)": "pass_yds",
         "Total Passing Touchdowns (incl. overtime)": "pass_tds",
@@ -7200,9 +7220,51 @@ def run_stage5_360_conjunction_gate(
         playable_to_american = int(round(-100.0 * p_playable / (1.0 - p_playable)))
         raw_prop_pub = bool(emp_eval["publishAllowed"])
         prop_pub_ok = False if wire_first_hold else raw_prop_pub
+        if int(week) >= 10:
+            _ath_key = str(ath).strip().lower()
+            trap_audit = audit_prop_candidate_traps(
+                {
+                    "position": athlete_projs[ath]["position"],
+                    "stat_key": stat_key,
+                    "market": mkt,
+                    "lean": lean_side,
+                    "line": line_f,
+                    "open_line": p.get("open_line"),
+                    "confidence_score": f"{conf_int}/100",
+                },
+                recent_logs=_trap_logs_by_name.get(_ath_key, []),
+                latest_snap_pct=_trap_snaps_by_name.get(_ath_key),
+            )
+            if not trap_audit["passed"]:
+                prop_pub_ok = False
+        else:
+            trap_audit = {"passed": True, "traps": []}
         raw_kelly_prop = max(0.0, edge_vs_minus_110 * 2.0) if prop_pub_ok else 0.0
         rec_kelly_prop = round(raw_kelly_prop * afml_meta_label_kelly_multiplier, 4)
         has_two_sided = bool(mkt_over_am is not None and mkt_under_am is not None)
+        _prop_decision = (
+            "PASS_TRAP_FIREWALL"
+            if (int(week) >= 10 and not trap_audit["passed"])
+            else ("PASS" if wire_first_hold else emp_eval["decision"])
+        )
+        _prop_gate_reason = (
+            "PASS_TRAP_FIREWALL: " + ", ".join(trap_audit["traps"])
+            if (int(week) >= 10 and not trap_audit["passed"])
+            else (
+                f"WIRE_FIRST_CALIBRATION_HOLD: Corpus/calibration readiness gate blocks live publish "
+                f"(win_prob={win_prob_lean:.4f}, edge={edge_vs_minus_110:+.4f})."
+                if (wire_first_hold and raw_prop_pub)
+                else (
+                    "CLEARED_TWO_SIDED_GATE"
+                    if prop_pub_ok
+                    else (
+                        "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE"
+                        if has_two_sided
+                        else "PASS_UNPRICED_MARKET: Target line only without Over/Under American juice; Class B de-vig gate blocks unpriced props."
+                    )
+                )
+            )
+        )
         prop_evaluations.append({
             "athlete": ath,
             "team": athlete_projs[ath]["team"],
@@ -7228,26 +7290,14 @@ def run_stage5_360_conjunction_gate(
             "market_under_american": mkt_under_am,
             "has_two_sided_price": has_two_sided,
             "is_decoy_trap": bool(ath_decoy.get("is_decoy_trap", False)),
+            "trap_firewall": trap_audit,
             "student_t_copula_df_nu": student_t_copula_df_nu,
             "afml_meta_label_kelly_multiplier": afml_meta_label_kelly_multiplier,
             "cqr_interval_width_mult": cqr_interval_width_mult,
             "recommended_kelly_units": rec_kelly_prop,
-            "decision": "PASS" if wire_first_hold else emp_eval["decision"],
+            "decision": _prop_decision,
             "publishAllowed": prop_pub_ok,
-            "gate_reason": (
-                f"WIRE_FIRST_CALIBRATION_HOLD: Corpus/calibration readiness gate blocks live publish "
-                f"(win_prob={win_prob_lean:.4f}, edge={edge_vs_minus_110:+.4f})."
-                if (wire_first_hold and raw_prop_pub)
-                else (
-                    "CLEARED_TWO_SIDED_GATE"
-                    if prop_pub_ok
-                    else (
-                        "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE"
-                        if has_two_sided
-                        else "PASS_UNPRICED_MARKET: Target line only without Over/Under American juice; Class B de-vig gate blocks unpriced props."
-                    )
-                )
-            ),
+            "gate_reason": _prop_gate_reason,
         })
         if prop_pub_ok and has_two_sided:
             is_yards_mkt = ("yard" in mkt.lower()) or ("yds" in mkt.lower())

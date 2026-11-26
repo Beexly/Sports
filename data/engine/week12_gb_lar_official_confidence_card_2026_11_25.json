@@ -4,15 +4,15 @@
   "week": 12,
   "kickoff_utc": "2026-11-26T01:00:00Z",
   "locked_pre_kickoff_utc": "2026-11-25T22:35:00+00:00",
-  "josh_jacobs_status": "OUT_EXCLUDED",
-  "micah_parsons_status": "QUESTIONABLE_EXPECTED_TO_PLAY",
-  "zaire_franklin_status": "QUESTIONABLE_EXPECTED_TO_PLAY",
+  "josh_jacobs_status": "OUT_INACTIVE_CONFIRMED_551PM_CT",
+  "micah_parsons_status": "ACTIVE_CONFIRMED_551PM_CT",
+  "zaire_franklin_status": "OUT_INACTIVE_CONFIRMED_551PM_CT",
   "stage0_exclusions_count": 183,
-  "master_bundle_sha256": "fc1d7a180d196f9d9c118b04e53a392361105fb32cea5d02532955dd39dd04f1",
+  "master_bundle_sha256": "97c944b07ac3e5e219761230a95c4e83ed44990527f0883cbf39ecd13ba19683",
   "execution_receipt": {
     "schema": "gse_sovereign_execution_receipt_v1",
-    "generated_at_utc": "2026-11-25T23:27:08Z",
-    "engine_commit": "e9fff8a1f",
+    "generated_at_utc": "2026-11-26T00:10:40Z",
+    "engine_commit": "b413315c4",
     "engine_version": "GSE_SOVEREIGN_MASTER_ENGINE_V61",
     "sovereign_unified_engine_wired": true,
     "five_gate_verifier_module": "scripts/ops/gse_v50_5gate_continuous_verifier.py",
@@ -43,8 +43,8 @@
       "gate_5_walkforward_mcs_gatekeeper": "PASS",
       "dag_stages_verified": 9
     },
-    "parent_stage5_receipt_sha256": "c2c8582ae7d6bd71d22ddcabf48b0c5cd59d8c9cec2c8fda414cbac17f9dfe95",
-    "execution_receipt_sha256": "25de7cea03d7fb600126f7fd7205c46b4c3dcdf979234e215c0a4137526b1a36"
+    "parent_stage5_receipt_sha256": "0591aae0460617f588f142bdb4f392cc892079e933fc201934fc654e450c9c5d",
+    "execution_receipt_sha256": "10d95ad9ed988454f62294b71def3564ba29a3acc065bc9ef77e2326efa6b9c9"
   },
   "pure_coach_first_game_projection": {
     "away_team": "GB",
@@ -97,7 +97,7 @@
     {
       "pick_id": "GB_LAR_W12_S1",
       "rank": 1,
-      "timing_gate": "WAIT_530PM_CT_JACOBS_INACTIVE",
+      "timing_gate": "GREEN_LIT_JACOBS_OUT_551PM_CT",
       "confidence": "70/100",
       "selection": "Kaleb Johnson OVER 31.5 Rush Yds (playable up to 41.5)",
       "odds": -115,
@@ -142,7 +142,7 @@
     {
       "pick_id": "GB_LAR_W12_S4",
       "rank": 4,
-      "timing_gate": "WAIT_530PM_CT_JACOBS_INACTIVE",
+      "timing_gate": "GREEN_LIT_JACOBS_OUT_551PM_CT",
       "confidence": "64/100",
       "selection": "Kaleb Johnson OVER 9.5 Carries (playable up to 10.5)",
       "odds": -115,
@@ -172,7 +172,7 @@
     {
       "pick_id": "GB_LAR_W12_S6",
       "rank": 6,
-      "timing_gate": "WAIT_530PM_CT_JACOBS_INACTIVE",
+      "timing_gate": "GREEN_LIT_JACOBS_OUT_551PM_CT",
       "confidence": "60/100",
       "selection": "MarShawn Lloyd OVER 21.5 Rush+Rec Yds (playable up to 24.5)",
       "odds": -115,
@@ -279,7 +279,7 @@
     {
       "pick_id": "GB_LAR_W12_P3",
       "rank": 3,
-      "timing_gate": "WAIT_530PM_CT_JACOBS_INACTIVE",
+      "timing_gate": "GREEN_LIT_JACOBS_OUT_551PM_CT",
       "anchor_leg": "Jordan Love 215+ Pass Yds (-305)",
       "anchor_w6_w10": "5/5 (100%) W6-W10: 276..220; 79.82% Sim",
       "edge_leg": "Kaleb Johnson OVER 31.5 Rush Yds (-115)",

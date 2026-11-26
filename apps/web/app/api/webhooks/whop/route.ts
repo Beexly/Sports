@@ -3,9 +3,15 @@ import { db } from "@sports/db";
 import { verifyWhopWebhookSignature } from "@/lib/integrations/whop";
 import {
   mapWhopEventToGseEntitlement,
+  resolveWhopSubscriptionTier,
   verifyWhopStandardWebhook,
+  WHOP_PLAN_ID_TO_PACK_SLUG,
+  WHOP_PRODUCT_ID_TO_PACK_SLUG,
 } from "@/lib/integrations/whop-v1-entitlements";
-import { recordPurchaseLedgerEntry } from "@/lib/packages/purchase-ledger";
+import {
+  recordPurchaseLedgerEntry,
+  revokePurchaseLedgerAccess,
+} from "@/lib/packages/purchase-ledger";
 
 export async function POST(req: Request) {
   try {
@@ -47,15 +53,20 @@ export async function POST(req: Request) {
           return NextResponse.json({ received: true, status: "duplicate_ignored", id: envelope.id });
         }
         const decision = mapWhopEventToGseEntitlement(envelope);
-        if (decision.action === "GRANT" && decision.gsePackSlug && decision.gsePackSlug !== "free-proof-room") {
+        if (decision.action === "GRANT" && decision.gsePackSlug && decision.gsePackSlug !== "free-proof-room" && decision.subscriptionTier !== "FREE") {
           const dataObj = (envelope.data ?? {}) as Record<string, unknown>;
           const rawAmt = Number(dataObj.amount ?? dataObj.final_amount ?? 0);
-          const amountCents =
-            rawAmt > 0
-              ? rawAmt
+          const defaultAmt =
+            decision.subscriptionTier === "ELITE"
+              ? 7900
               : decision.entitlementType === "MONTHLY_SUBSCRIPTION"
-                ? 14900
-                : 4900;
+                ? 3900
+                : decision.gsePackSlug === "primetime-showdown-pack"
+                  ? 900
+                  : decision.gsePackSlug === "thanksgiving-5game-pack"
+                    ? 1400
+                    : 2900;
+          const amountCents = rawAmt > 0 ? rawAmt : defaultAmt;
           await recordPurchaseLedgerEntry({
             sessionId: String(decision.whopPaymentOrMembershipId || envelope.id),
             packageSlug: decision.gsePackSlug,
@@ -67,6 +78,7 @@ export async function POST(req: Request) {
               provider: "whop_v1",
               whopEventId: envelope.id,
               entitlementType: decision.entitlementType,
+              subscriptionTier: decision.subscriptionTier,
               receiptSha256: decision.receiptSha256,
             },
           });
@@ -79,17 +91,39 @@ export async function POST(req: Request) {
               if (existingUser?.id) {
                 await db.subscription.upsert({
                   where: { userId: existingUser.id },
-                  update: { tier: "ELITE", status: "ACTIVE", pastDueSince: null },
+                  update: { tier: decision.subscriptionTier, status: "ACTIVE", pastDueSince: null },
                   create: {
                     userId: existingUser.id,
                     stripeCustomerId: `whop:${decision.whopUserId || existingUser.id}`,
-                    tier: "ELITE",
+                    tier: decision.subscriptionTier,
                     status: "ACTIVE",
                   },
                 });
               }
             } catch {
-              // Purchase ledger entry above already grants ELITE via resolvePackEntitlementTier.
+              // Purchase ledger entry above already grants entitlement via resolvePackEntitlementTier.
+            }
+          }
+        } else if (decision.action === "REVOKE") {
+          await revokePurchaseLedgerAccess({
+            email: decision.buyerEmail,
+            userId: decision.whopUserId,
+            sessionId: decision.whopPaymentOrMembershipId,
+          });
+          if (decision.buyerEmail) {
+            try {
+              const existingUser = await db.user.findFirst({
+                where: { email: decision.buyerEmail.trim().toLowerCase() },
+                select: { id: true },
+              });
+              if (existingUser?.id) {
+                await db.subscription.updateMany({
+                  where: { userId: existingUser.id },
+                  data: { tier: "FREE", status: "CANCELED" },
+                });
+              }
+            } catch {
+              // Ledger revocation above already cleared access.
             }
           }
         }
@@ -127,13 +161,29 @@ export async function POST(req: Request) {
       case "payment.succeeded": {
         const userId = data.user_id || data.user?.id || null;
         const email = data.email || data.user?.email || null;
+        const planId = data.plan_id || data.plan?.id || null;
         const productId = data.product_id || data.product?.id || "unknown_product";
         const packageSlug =
           data.metadata?.gse_pack_slug ||
           data.metadata?.packageSlug ||
           data.metadata?.slug ||
           data.product?.slug ||
+          (planId ? WHOP_PLAN_ID_TO_PACK_SLUG[String(planId)] : undefined) ||
+          (productId ? WHOP_PRODUCT_ID_TO_PACK_SLUG[String(productId)] : undefined) ||
           "primetime-showdown-pack";
+        const resolvedTier = resolveWhopSubscriptionTier(
+          planId ? String(planId) : null,
+          productId ? String(productId) : null,
+          (data.metadata as Record<string, unknown>) || {},
+          String(packageSlug),
+        );
+        if (packageSlug === "free-proof-room" || resolvedTier === "FREE") {
+          return NextResponse.json({
+            received: true,
+            action: "free_preview_ignored",
+            packageSlug,
+          });
+        }
         const amountCents = Number(data.amount ?? data.final_amount ?? 0) || 0;
         const paymentId = String(data.id || data.payment_id || `whop_${Date.now()}`);
 
@@ -144,7 +194,7 @@ export async function POST(req: Request) {
           userId: typeof userId === "string" ? userId : null,
           amountCents,
           currency: String(data.currency || "usd"),
-          metadata: { provider: "whop", productId: String(productId) },
+          metadata: { provider: "whop", productId: String(productId), planId: String(planId ?? "") },
         });
 
         return NextResponse.json({
@@ -167,12 +217,28 @@ export async function POST(req: Request) {
           ? String(data.email || data.user?.email).trim().toLowerCase()
           : null;
         const planId = data.plan_id || data.plan?.id || null;
+        const productId = data.product_id || data.product?.id || null;
         const packageSlug = String(
           data.metadata?.gse_pack_slug ||
           data.metadata?.packageSlug ||
+          (planId ? WHOP_PLAN_ID_TO_PACK_SLUG[String(planId)] : undefined) ||
+          (productId ? WHOP_PRODUCT_ID_TO_PACK_SLUG[String(productId)] : undefined) ||
           "global-multisport-pro",
         );
-        const amountCents = Number(data.amount ?? data.final_amount ?? 3900) || 3900;
+        const resolvedTier = resolveWhopSubscriptionTier(
+          planId ? String(planId) : null,
+          productId ? String(productId) : null,
+          (data.metadata as Record<string, unknown>) || {},
+          packageSlug,
+        );
+        if (packageSlug === "free-proof-room" || resolvedTier === "FREE") {
+          return NextResponse.json({
+            received: true,
+            action: "free_membership_ignored",
+            membershipId,
+          });
+        }
+        const amountCents = Number(data.amount ?? data.final_amount ?? (resolvedTier === "ELITE" ? 7900 : 3900)) || 3900;
 
         await recordPurchaseLedgerEntry({
           sessionId: membershipId,
@@ -181,7 +247,7 @@ export async function POST(req: Request) {
           userId: typeof userId === "string" ? userId : null,
           amountCents,
           currency: String(data.currency || "usd"),
-          metadata: { provider: "whop_membership", action, planId: String(planId ?? "") },
+          metadata: { provider: "whop_membership", action, planId: String(planId ?? ""), subscriptionTier: resolvedTier },
         });
 
         if (email) {
@@ -191,11 +257,11 @@ export async function POST(req: Request) {
               if (!u?.id) return null;
               return db.subscription.upsert({
                 where: { userId: u.id },
-                update: { tier: "PRO", status: "ACTIVE", pastDueSince: null },
+                update: { tier: resolvedTier, status: "ACTIVE", pastDueSince: null },
                 create: {
                   userId: u.id,
                   stripeCustomerId: `whop:${typeof userId === "string" ? userId : u.id}`,
-                  tier: "PRO",
+                  tier: resolvedTier,
                   status: "ACTIVE",
                 },
               });
@@ -211,6 +277,27 @@ export async function POST(req: Request) {
           planId,
           status: "active",
         });
+      }
+
+      case "refund.created":
+      case "dispute.created":
+      case "membership.went_invalid": {
+        const userId = typeof (data.user_id || data.user?.id) === "string" ? String(data.user_id || data.user?.id) : null;
+        const email = typeof (data.email || data.user?.email) === "string"
+          ? String(data.email || data.user?.email).trim().toLowerCase()
+          : null;
+        await revokePurchaseLedgerAccess({ email, userId, sessionId: typeof data.id === "string" ? data.id : null });
+        if (email) {
+          await db.user
+            .findFirst({ where: { email }, select: { id: true } })
+            .then((u) =>
+              u?.id
+                ? db.subscription.updateMany({ where: { userId: u.id }, data: { tier: "FREE", status: "CANCELED" } })
+                : null,
+            )
+            .catch(() => null);
+        }
+        return NextResponse.json({ received: true, action: "membership.revoked", email });
       }
 
       default: {

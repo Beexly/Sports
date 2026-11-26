@@ -128,6 +128,75 @@ def build_two_sided_record(
     }
 
 
+def extract_live_period_and_team_markets(
+    raw_props: list[dict],
+    away: str,
+    home: str,
+    tid_map: dict[str, str] | None = None,
+) -> list[dict]:
+    """
+    Parse real ESPN Core API propBets quarter/half/team markets (`1Q-4Q`, `1H`,
+    `Team 1st Half Total Points`, `Team Total Touchdowns`) with real open/current lines.
+    Never synthesizes fake 0.55x/0.50x halves.
+    """
+    period_names = {
+        "1st Quarter Spread",
+        "1st Quarter Total",
+        "2nd Quarter Spread",
+        "2nd Quarter Total",
+        "3rd Quarter Spread",
+        "3rd Quarter Total",
+        "4th Quarter Spread",
+        "4th Quarter Total",
+        "1st Half Spread",
+        "1st Half Total",
+        "Team 1st Half Total Points",
+        "Team Total Touchdowns",
+    }
+    seen: set[tuple[str, str]] = set()
+    records: list[dict] = []
+    tid_map = tid_map or {}
+    for item in raw_props:
+        t_name = str((item.get("type") or {}).get("name") or "").strip()
+        if t_name not in period_names:
+            continue
+        cur = item.get("current") or {}
+        op = item.get("open") or {}
+        tgt_val = (cur.get("target") or {}).get("value")
+        if tgt_val is None:
+            continue
+        line_val = float(tgt_val)
+        open_raw = (op.get("target") or {}).get("value")
+        open_val = float(open_raw) if open_raw is not None else line_val
+        team_ref = str((item.get("team") or {}).get("$ref") or "")
+        tm = ""
+        if team_ref:
+            m_tid = re.search(r"/teams/(\d+)", team_ref)
+            if m_tid:
+                tm = tid_map.get(m_tid.group(1), "")
+        dedupe_key = (tm or "GAME", t_name)
+        if dedupe_key in seen:
+            continue
+        seen.add(dedupe_key)
+        over_am = _parse_american_odds((cur.get("over") or {}).get("alternateDisplayValue") or (cur.get("over") or {}).get("american"))
+        under_am = _parse_american_odds((cur.get("under") or {}).get("alternateDisplayValue") or (cur.get("under") or {}).get("american"))
+        rec = build_two_sided_record(
+            market=t_name,
+            selection=f"{tm + ' ' if tm else ''}{line_val:g}",
+            line=line_val,
+            over_odds=over_am,
+            under_odds=under_am,
+            team=tm or f"{away}@{home}",
+            suite="quarters_halves",
+            source="DraftKings Live ESPN",
+        )
+        rec["open_line"] = open_val
+        rec["line_move"] = round(line_val - open_val, 2)
+        rec["needs_sportsbook_price_check"] = not rec["two_sided_valid"]
+        records.append(rec)
+    return records
+
+
 def hydrate_game_360_board(
     ev_id: str,
     away: str,
@@ -200,77 +269,6 @@ def hydrate_game_360_board(
                     suite="quarters_halves",
                 )
             )
-
-def extract_live_period_and_team_markets(
-    raw_props: list[dict],
-    away: str,
-    home: str,
-    tid_map: dict[str, str] | None = None,
-) -> list[dict]:
-    """
-    Parse real ESPN Core API propBets quarter/half/team markets (`1Q-4Q`, `1H`,
-    `Team 1st Half Total Points`, `Team Total Touchdowns`) with real open/current lines.
-    Never synthesizes fake 0.55x/0.50x halves.
-    """
-    period_names = {
-        "1st Quarter Spread",
-        "1st Quarter Total",
-        "2nd Quarter Spread",
-        "2nd Quarter Total",
-        "3rd Quarter Spread",
-        "3rd Quarter Total",
-        "4th Quarter Spread",
-        "4th Quarter Total",
-        "1st Half Spread",
-        "1st Half Total",
-        "Team 1st Half Total Points",
-        "Team Total Touchdowns",
-    }
-    seen: set[tuple[str, str]] = set()
-    records: list[dict] = []
-    tid_map = tid_map or {}
-    for item in raw_props:
-        t_name = str((item.get("type") or {}).get("name") or "").strip()
-        if t_name not in period_names:
-            continue
-        cur = item.get("current") or {}
-        op = item.get("open") or {}
-        tgt_val = (cur.get("target") or {}).get("value")
-        if tgt_val is None:
-            continue
-        line_val = float(tgt_val)
-        open_raw = (op.get("target") or {}).get("value")
-        open_val = float(open_raw) if open_raw is not None else line_val
-        team_ref = str((item.get("team") or {}).get("$ref") or "")
-        tm = ""
-        if team_ref:
-            m_tid = re.search(r"/teams/(\d+)", team_ref)
-            if m_tid:
-                tm = tid_map.get(m_tid.group(1), "")
-        dedupe_key = (tm or "GAME", t_name)
-        if dedupe_key in seen:
-            continue
-        seen.add(dedupe_key)
-        over_am = _parse_american_odds((cur.get("over") or {}).get("alternateDisplayValue") or (cur.get("over") or {}).get("american"))
-        under_am = _parse_american_odds((cur.get("under") or {}).get("alternateDisplayValue") or (cur.get("under") or {}).get("american"))
-        rec = build_two_sided_record(
-            market=t_name,
-            selection=f"{tm + ' ' if tm else ''}{line_val:g}",
-            line=line_val,
-            over_odds=over_am,
-            under_odds=under_am,
-            team=tm or f"{away}@{home}",
-            suite="quarters_halves",
-            source="DraftKings Live ESPN",
-        )
-        rec["open_line"] = open_val
-        rec["line_move"] = round(line_val - open_val, 2)
-        rec["needs_sportsbook_price_check"] = not rec["two_sided_valid"]
-        records.append(rec)
-    return records
-
-
-        # Extract real 1Q-4Q / 1H / Team Total lines from ESPN propBets (no fake 0.5x halving)
 
     # 3. Ingest ESPN Core API propBets for full game & player props (plus real 1Q-4Q / 1H lines)
     raw_props = fetch_event_propbets(ev_id)

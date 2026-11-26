@@ -450,6 +450,14 @@ def main() -> int:
             verify_dossier_markdown(mp, allowlist)
         verify_official_confidence_cards()
         verify_web_storefront_human_copy()
+        from scripts.guardrails import __name__ as _unused_pkg  # noqa: F401
+        import importlib.util as _ilu
+        _wg_path = REPO_ROOT / "scripts" / "guardrails" / "wiring-integrity-guard.py"
+        _wg_spec = _ilu.spec_from_file_location("wiring_integrity_guard", _wg_path)
+        if _wg_spec and _wg_spec.loader:
+            _wg_mod = _ilu.module_from_spec(_wg_spec)
+            _wg_spec.loader.exec_module(_wg_mod)
+            _wg_mod.verify_repo_wiring_integrity()
     except Exception as exc:
         print(f"  FAIL  connected-workflow-dossier-guard — {exc}", file=sys.stderr)
         return 1

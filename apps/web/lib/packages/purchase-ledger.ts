@@ -20,6 +20,7 @@ export interface PurchaseLedgerRecord {
 }
 
 const IN_MEMORY_PURCHASE_CACHE = new Map<string, PurchaseLedgerRecord>();
+const IN_MEMORY_REVOKED_AT_MS = new Map<string, number>();
 const LEDGER_QUERY_TAKE = 500;
 const WEEKLY_PACK_TTL_MS = 8 * 24 * 60 * 60 * 1000;
 const SEASON_PASS_TTL_MS = 365 * 24 * 60 * 60 * 1000;
@@ -91,6 +92,71 @@ export function higherEntitlementTier(a: SubscriptionTier, b: SubscriptionTier):
 /** Clears the in-memory purchase cache (for automated unit test isolation). */
 export function clearPurchaseLedgerCacheForTests(): void {
   IN_MEMORY_PURCHASE_CACHE.clear();
+  IN_MEMORY_REVOKED_AT_MS.clear();
+}
+
+function recordIsRevoked(
+  rec: Pick<PurchaseLedgerRecord, "sessionId" | "customerEmail" | "userId" | "timestamp">,
+): boolean {
+  const tsMs = Date.parse(rec.timestamp);
+  const effectiveTs = Number.isFinite(tsMs) ? tsMs : 0;
+  const keys: string[] = [];
+  if (rec.sessionId) keys.push(`session:${rec.sessionId}`);
+  if (rec.customerEmail) keys.push(`email:${rec.customerEmail.trim().toLowerCase()}`);
+  if (rec.userId) keys.push(`user:${rec.userId.trim()}`);
+  for (const k of keys) {
+    const revAt = IN_MEMORY_REVOKED_AT_MS.get(k);
+    if (revAt !== undefined && effectiveTs <= revAt) return true;
+  }
+  return false;
+}
+
+/** Revokes prior pack purchases across memory cache and DB ledger on refund/dispute/cancel. */
+export async function revokePurchaseLedgerAccess(params: {
+  email?: string | null;
+  userId?: string | null;
+  sessionId?: string | null;
+  revokedAtMs?: number;
+}): Promise<void> {
+  const revAt = params.revokedAtMs ?? Date.now();
+  const cleanEmail = params.email?.trim().toLowerCase() || null;
+  const cleanUser = params.userId?.trim() || null;
+  const cleanSession = params.sessionId?.trim() || null;
+
+  if (cleanSession) IN_MEMORY_REVOKED_AT_MS.set(`session:${cleanSession}`, revAt);
+  if (cleanEmail) IN_MEMORY_REVOKED_AT_MS.set(`email:${cleanEmail}`, revAt);
+  if (cleanUser) IN_MEMORY_REVOKED_AT_MS.set(`user:${cleanUser}`, revAt);
+
+  for (const [k, rec] of IN_MEMORY_PURCHASE_CACHE.entries()) {
+    const recEmail = rec.customerEmail?.trim().toLowerCase() || null;
+    if (
+      (cleanSession && rec.sessionId === cleanSession) ||
+      (cleanEmail && recEmail === cleanEmail) ||
+      (cleanUser && rec.userId === cleanUser)
+    ) {
+      IN_MEMORY_PURCHASE_CACHE.delete(k);
+    }
+  }
+
+  try {
+    if (typeof db?.revenueEvent?.create === "function") {
+      await db.revenueEvent.create({
+        data: {
+          kind: "one_time_pack_revoked",
+          amountCents: 0,
+          currency: "usd",
+          userId: cleanUser,
+          meta: {
+            customerEmail: cleanEmail,
+            sessionId: cleanSession,
+            revokedAtIso: new Date(revAt).toISOString(),
+          },
+        },
+      });
+    }
+  } catch {
+    // In-memory revocation above still blocks access immediately.
+  }
 }
 
 /** Persists a completed one-time package checkout purchase. */
@@ -170,7 +236,7 @@ export async function checkPurchaseLedgerAccess(params: {
 
   if (sessionId && IN_MEMORY_PURCHASE_CACHE.has(sessionId)) {
     const rec = IN_MEMORY_PURCHASE_CACHE.get(sessionId)!;
-    if (!slug || rec.packageSlug === slug || isAllAccessBundleSlug(rec.packageSlug)) {
+    if (!recordIsRevoked(rec) && (!slug || rec.packageSlug === slug || isAllAccessBundleSlug(rec.packageSlug))) {
       return { unlocked: true, record: rec };
     }
   }
@@ -179,27 +245,52 @@ export async function checkPurchaseLedgerAccess(params: {
     const cleanEmail = email.toLowerCase().trim();
     const emailKey = `email:${cleanEmail}:${slug}`;
     if (IN_MEMORY_PURCHASE_CACHE.has(emailKey)) {
-      return { unlocked: true, record: IN_MEMORY_PURCHASE_CACHE.get(emailKey) };
+      const rec = IN_MEMORY_PURCHASE_CACHE.get(emailKey)!;
+      if (!recordIsRevoked(rec)) {
+        return { unlocked: true, record: rec };
+      }
     }
     const allAccessKey = `email:${cleanEmail}:*`;
     if (IN_MEMORY_PURCHASE_CACHE.has(allAccessKey)) {
-      return { unlocked: true, record: IN_MEMORY_PURCHASE_CACHE.get(allAccessKey) };
+      const rec = IN_MEMORY_PURCHASE_CACHE.get(allAccessKey)!;
+      if (!recordIsRevoked(rec)) {
+        return { unlocked: true, record: rec };
+      }
     }
   }
 
   if (sessionId || email || userId) {
     try {
       if (typeof db?.revenueEvent?.findMany === "function") {
+        // Never filter by userId in the DB query so Whop purchases (stored with Whop user IDs)
+        // still match signed-in NextAuth members by email or sessionId.
         const events = await db.revenueEvent.findMany({
           where: {
-            kind: "one_time_pack",
-            ...(userId ? { userId } : {}),
+            kind: { in: ["one_time_pack", "one_time_pack_revoked"] },
           },
           orderBy: { at: "desc" },
           take: LEDGER_QUERY_TAKE,
         });
 
+        let latestRevokeMs = -1;
         for (const ev of events) {
+          const evKind = (ev as unknown as { kind?: string }).kind;
+          if (evKind !== "one_time_pack_revoked") continue;
+          const meta = (ev.meta as Record<string, unknown>) || {};
+          const metaSession = typeof meta.sessionId === "string" ? meta.sessionId : null;
+          const metaEmail = typeof meta.customerEmail === "string" ? meta.customerEmail.toLowerCase().trim() : null;
+          if (
+            (sessionId && metaSession === sessionId) ||
+            (email && metaEmail === email.toLowerCase().trim()) ||
+            (userId && ev.userId === userId)
+          ) {
+            latestRevokeMs = Math.max(latestRevokeMs, ev.at.getTime());
+          }
+        }
+
+        for (const ev of events) {
+          const evKind = (ev as unknown as { kind?: string }).kind;
+          if (evKind === "one_time_pack_revoked") continue;
           const meta = (ev.meta as Record<string, unknown>) || {};
           const metaSession = typeof meta.sessionId === "string" ? meta.sessionId : null;
           const metaSlug = typeof meta.packageSlug === "string" ? meta.packageSlug : null;
@@ -212,6 +303,9 @@ export async function checkPurchaseLedgerAccess(params: {
           const userMatches = Boolean(userId && ev.userId === userId);
 
           if (sessionMatches || emailMatches || userMatches) {
+            if (latestRevokeMs >= 0 && ev.at.getTime() <= latestRevokeMs) {
+              continue;
+            }
             if (!slug || metaSlug === slug || (metaSlug ? isAllAccessBundleSlug(metaSlug) : false)) {
               const restored: PurchaseLedgerRecord = {
                 sessionId: metaSession || ev.id,
@@ -223,6 +317,7 @@ export async function checkPurchaseLedgerAccess(params: {
                 timestamp: ev.at.toISOString(),
                 metadata: meta,
               };
+              if (recordIsRevoked(restored)) continue;
               IN_MEMORY_PURCHASE_CACHE.set(restored.sessionId, restored);
               return { unlocked: true, record: restored };
             }
@@ -262,6 +357,7 @@ export async function resolvePackEntitlementTier(params: {
     const recEmail = rec.customerEmail?.trim().toLowerCase() || null;
     const matchesIdentity = Boolean((userId && rec.userId === userId) || (email && recEmail === email));
     if (!matchesIdentity) continue;
+    if (recordIsRevoked(rec)) continue;
     if (!isPurchaseActiveAt(rec.timestamp, rec.packageSlug, nowMs)) continue;
     bestTier = higherEntitlementTier(bestTier, tierForPackageSlug(rec.packageSlug));
   }

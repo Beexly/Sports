@@ -5,6 +5,18 @@ next role must do.
 
 ---
 
+## 2026-11-26 (End-to-End Engine, Whop, Stage-0 & Zero-Orphan Wiring Closure + Week 12 Thanksgiving V61 Dossiers)
+
+- **What changed**:
+  - Wired `recent_snap_role_trap_firewall.py` (`load_bulk_snap_and_stat_context` + `audit_prop_candidate_traps`) into `scripts/ops/gse_connected_game_workflow.py` Stage 5 so blocking TE / low-snap WR / co-starter RB / >=1.0-line-move traps are automatically blocked (`PASS_TRAP_FIREWALL`, e.g., Colby Parkinson O2.5 rec killed).
+  - Wired `guard_questionable_active_returners` + `detect_book_pulled_stars` inside `scripts/ops/build_live_stage0_truth.py`, and fixed nested `extract_live_period_and_team_markets` placement in `scripts/ops/build_game_boards_360.py`.
+  - Fixed Whop end-to-end checkout, webhook, and entitlement parity: `open-field-pass` / `free-proof-room` redirects `303 -> https://whop.com/checkout/plan_vrJX4trKVp9Qs` instead of 404; `purchase-ledger.ts` matches Whop purchases by email across NextAuth userIds and supports `revokePurchaseLedgerAccess`; `/api/webhooks/whop` handles `REVOKE` and exact `PRO`/`ELITE` subscriptionTier; `/api/v2/webhooks/whop` enforces `WHOP_PLAN_ID_TO_PACK_SLUG` / `resolveWhopSubscriptionTier` (blocking free Proof Room ELITE escalation); `/packages/[slug]/page.tsx` displays verified member unlock banner on Two-Door packs.
+  - Added `scripts/guardrails/wiring-integrity-guard.py` (chained into `connected-workflow-dossier-guard.py` pre-commit) to block any future disconnected kernel, nested helper, or unmapped Whop plan.
+  - Generated full 360 boards, live JEV spines, and 25,000-sim Sovereign V61 + 5-Gate `execution_receipt` dossiers for `GB @ LAR`, `CHI @ DET`, `PHI @ DAL`, `KC @ BUF`, and `DEN @ PIT`, with confirmed 5:51 PM CT official `GB @ LAR` inactives (`Josh Jacobs` & `Zaire Franklin` OUT; `Micah Parsons`, `Kevin Zeitler`, `Sean Rhyan` ACTIVE).
+- **What was proven**: `pytest` (`17 passed, 1 skipped` incl. 7/7 in `test_lessons_learned_2026_11_25.py`), all 10 `apps/web` Vitest suites (`86/86` tests), `wiring-integrity-guard.py`, `connected-workflow-dossier-guard.py`, `trust-gate.mjs`, `anti-staleness-and-honesty-guard.mjs`, `slate-freshness-canary.mjs`, and `apps/mobile/scripts/lint-rules.js` all exited `0`.
+- **What was NOT done**: Zero sacred files (`pbp_2026_*.parquet`, `brain/mind.jsonl`, `constants.ts`, `gaps.json`, `active_sniper_card.json`, `week12_gb_lar_dk_full_board_2026_11_25.json`) or feature gates touched.
+- **Next role must do**: Run `scripts/guardrails/wiring-integrity-guard.py` whenever modifying engine kernels, Stage-0 helpers, or Whop checkout/webhooks, and verify live Thanksgiving two-sided sportsbook prices before releasing Thursday prop tickets.
+
 ## 2026-11-26 (Next.js ESLint Build Fix, Static Week 12 Slate Bundling & Checkout Aliases)
 
 - **What changed**: Removed two unused functions (`ResultBadge` in `apps/web/app/record/page.tsx` and `canonicalJson` in `apps/web/lib/slate/sovereign-week12-loader.ts`) flagged by `@typescript-eslint/no-unused-vars` during Vercel `next build`; switched `sovereign-week12-loader.ts` to static JSON import (`bundledWeek12Slate`) for Vercel serverless bundling; added shorthand checkout slug aliases (`tonight-nfl-primetime-card`, `nfl-thanksgiving-week12`, `gse-pro`) in `apps/web/app/api/packages/checkout/route.ts`.

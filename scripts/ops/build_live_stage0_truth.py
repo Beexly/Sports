@@ -644,6 +644,24 @@ def build_live_stage0_truth(
         sealed_started_teams=sealed_started_teams,
         live_gate_baseline=live_gate_baseline,
     )
+    excluded_players, restored_questionable_active = guard_questionable_active_returners(
+        excluded_players, injuries
+    )
+
+    board_props_live: list[dict[str, Any]] = []
+    board_360_path = REPO_ROOT / "data" / "engine" / f"game_boards_360_s{season}_w{week}.json"
+    if board_360_path.is_file():
+        try:
+            b360 = json.loads(board_360_path.read_text(encoding="utf-8"))
+            for _m_board in (b360.get("game_boards") or {}).values():
+                if not isinstance(_m_board, dict):
+                    continue
+                for _suite_rows in (_m_board.get("suites") or {}).values():
+                    if isinstance(_suite_rows, list):
+                        board_props_live.extend([r for r in _suite_rows if isinstance(r, dict)])
+        except Exception:
+            board_props_live = []
+    book_pulled_star_alerts = detect_book_pulled_stars(depth_charts, board_props_live, excluded_players)
 
     confirmed_qb1 = resolve_single_qb1_truth(
         depth_charts,
@@ -678,6 +696,8 @@ def build_live_stage0_truth(
         "excluded_players": excluded_players,
         "excluded_players_union": [p["name"] for p in excluded_players],
         "return_from_ir": return_from_ir,
+        "restored_questionable_active": restored_questionable_active,
+        "book_pulled_star_alerts": book_pulled_star_alerts,
         "effective_role_snap_share": effective_role_snap_share,
         "traded_players": traded_players,
         "venues": venues_map,

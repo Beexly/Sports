@@ -191,3 +191,22 @@ def test_sovereign_v61_5gate_execution_receipt_end_to_end(tmp_path: Path):
         raise AssertionError("Expected verify_official_confidence_cards to fail closed on gates_1_to_5_pass=False")
     except RuntimeError as exc:
         assert "gates_1_to_5_pass" in str(exc)
+
+
+def test_wiring_integrity_guard_and_parkinson_firewall_in_dossier():
+    wg_path = Path(__file__).resolve().parents[1] / "scripts" / "guardrails" / "wiring-integrity-guard.py"
+    spec = importlib.util.spec_from_file_location("wiring_integrity_guard", wg_path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.verify_repo_wiring_integrity()
+
+    dossier_path = Path(__file__).resolve().parents[1] / "data" / "engine" / "connected_workflow_dossier_gb_lar_week12.json"
+    dossier = json.loads(dossier_path.read_text(encoding="utf-8"))
+    props = (dossier.get("stage5_360_conjunction_gate") or {}).get("core_prop_evaluations") or []
+    parkinson_props = [p for p in props if p.get("athlete") == "Colby Parkinson" and p.get("model_lean") == "OVER"]
+    assert parkinson_props, "Expected Colby Parkinson prop evaluations in Week 12 GB @ LAR dossier"
+    for p in parkinson_props:
+        assert p.get("publishAllowed") is False
+        assert p.get("decision") == "PASS_TRAP_FIREWALL"
+        assert "TRAP_BLOCKING_TE_13P_OVER" in (p.get("trap_firewall") or {}).get("traps", [])

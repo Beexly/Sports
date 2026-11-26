@@ -130,3 +130,47 @@ def load_player_snap_and_stat_context(
                 }
             )
     return latest_snap, logs
+
+
+def load_bulk_snap_and_stat_context(
+    snap_parquet: Path,
+    stats_parquet: Path,
+    max_week: int = 10,
+) -> tuple[dict[str, float], dict[str, list[dict[str, Any]]]]:
+    """Load latest snap share and weekly stat logs for all players in a single DuckDB pass."""
+    import duckdb
+
+    snaps_by_name: dict[str, float] = {}
+    logs_by_name: dict[str, list[dict[str, Any]]] = {}
+    con = duckdb.connect()
+    try:
+        if snap_parquet.is_file():
+            rows = con.execute(
+                "SELECT player, week, offense_pct FROM read_parquet(?) WHERE week <= ? AND offense_pct IS NOT NULL ORDER BY week ASC",
+                [str(snap_parquet), int(max_week)],
+            ).fetchall()
+            for nm, _wk, pct in rows:
+                k = str(nm or "").strip().lower()
+                if k and pct is not None:
+                    snaps_by_name[k] = float(pct)
+
+        if stats_parquet.is_file():
+            rows = con.execute(
+                "SELECT player_display_name, week, rushing_yards, receiving_yards, receptions FROM read_parquet(?) WHERE week <= ? ORDER BY week ASC",
+                [str(stats_parquet), int(max_week)],
+            ).fetchall()
+            for nm, wk, ry, recy, rec in rows:
+                k = str(nm or "").strip().lower()
+                if not k:
+                    continue
+                logs_by_name.setdefault(k, []).append(
+                    {
+                        "week": int(wk),
+                        "rushing_yards": float(ry or 0.0),
+                        "receiving_yards": float(recy or 0.0),
+                        "receptions": float(rec or 0.0),
+                    }
+                )
+    finally:
+        con.close()
+    return snaps_by_name, logs_by_name
