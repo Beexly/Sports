@@ -1,6 +1,6 @@
 {
   "schema": "gse.master_presim_graph_audit.v2",
-  "generated_at_utc": "2026-11-26T03:33:43.143951+00:00",
+  "generated_at_utc": "2026-11-26T03:45:59.920586+00:00",
   "equations_and_kernels": {
     "max_bk_id": 578,
     "distinct_bk_ids_count": 254,
@@ -646,9 +646,9 @@
   ],
   "python_tier_summary": {
     "intelligence.kernels": {
-      "total": 48,
+      "total": 49,
       "RECEIPT_OR_OFFLINE_ONLY": 29,
-      "ACTIVE_V61": 8,
+      "ACTIVE_V61": 9,
       "ACTIVE_STAGE0_5": 9,
       "ORPHAN_QUEUE": 2
     },
@@ -716,8 +716,8 @@
     },
     "audits": {
       "path": "data/audits",
-      "files": 80,
-      "total_mb": 8.51,
+      "files": 81,
+      "total_mb": 8.5,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/audits/__pycache__/doctrine.cpython-313.pyc",
@@ -869,8 +869,8 @@
     },
     "engine": {
       "path": "data/engine",
-      "files": 732,
-      "total_mb": 312.65,
+      "files": 733,
+      "total_mb": 312.7,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/engine/2026-11-02-MNF-CHI-SEA-SETTLEMENT-AND-LEDGER.md",
@@ -1009,7 +1009,7 @@
     "live": {
       "path": "data/live",
       "files": 3,
-      "total_mb": 0.26,
+      "total_mb": 0.25,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/live/auto_daily_funnel_drafts.json",
@@ -2080,7 +2080,7 @@
         "stem": "sovereign_v61_true_coach_first_zero_book_sim_engine",
         "tier": "ACTIVE_V61",
         "importer_count": 3,
-        "bytes": 160262,
+        "bytes": 163167,
         "bk_min": 127,
         "bk_max": 556,
         "bk_count": 19,
@@ -2100,7 +2100,7 @@
         "module": "intelligence.kernels.sovereign_v62_tan_ids_second_opinion_and_drift_firewall",
         "stem": "sovereign_v62_tan_ids_second_opinion_and_drift_firewall",
         "tier": "ACTIVE_STAGE0_5",
-        "importer_count": 3,
+        "importer_count": 4,
         "bytes": 33238,
         "bk_min": 557,
         "bk_max": 562,
@@ -2141,6 +2141,31 @@
           "bk569_superior_scoring_wilson_beta_trust_and_gmo_pool",
           "bk570_audit_fifty_two_repo_frontier_wave_governance",
           "run_v63_frontier_calibration_preference_and_dag_showcase"
+        ]
+      },
+      {
+        "path": "intelligence/kernels/sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival.py",
+        "module": "intelligence.kernels.sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival",
+        "stem": "sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival",
+        "tier": "ACTIVE_V61",
+        "importer_count": 4,
+        "bytes": 42415,
+        "bk_min": 563,
+        "bk_max": 575,
+        "bk_count": 13,
+        "exports": [
+          "bk563_openjev2_dual_channel_calibration_and_dag",
+          "bk564_context_skew_symmetric_general_preference",
+          "bk565_firth_jeffreys_bt_and_symmetric_davidson_tie",
+          "bk566_glicko2_volatility_bye_inflation_and_shock",
+          "bk567_imm_nis_adaptive_kalman_and_matern_rest",
+          "bk568_hurdle_gamma_zinb_and_pchip_prop_cdf",
+          "bk569_composable_dixon_coles_lumped_and_full_shin",
+          "bk570_brier_optimal_warrant_shrinkage_and_slope_guard",
+          "bk571_risk_aware_decision_cascade_and_clopper_pearson_gate",
+          "bk572_convention_c_scoring_debiased_ece_and_sorted_crps",
+          "bk573_sorted_ipcw_survival_brier_and_competing_risks",
+          "bk574_mars_chebyshev_sgp_cvar_and_v63_governance"
         ]
       },
       {

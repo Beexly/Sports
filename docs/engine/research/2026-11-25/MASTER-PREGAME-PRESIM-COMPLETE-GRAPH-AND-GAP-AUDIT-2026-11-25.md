@@ -1,10 +1,10 @@
 # GSE MASTER PRE-GAME & PRE-SIMULATION COMPLETE GRAPH, EQUATION INVENTORY & GAP AUDIT (2026-11-25)
 
-- **Generated (UTC):** `2026-11-26T03:33:43.143951+00:00`
+- **Generated (UTC):** `2026-11-26T03:45:59.920586+00:00`
 - **Sovereign Kernels Indexed:** `BK-01 .. BK-578` (`254` distinct BK tags on disk; includes **V62 `BK-557..562`**, **V63 `BK-563..570`**, **V64 `BK-571..578`**)
 - **Equation Matrices:** Python `12304` (`equation_executable_catalog_12304.json`) + TS `10414` (`8242` load-bearing across `288`-bit router)
 - **Live Situational Radar & Rules:** `37` signals (`9` families, Py+TS 1:1 parity) + `81` anti-misleading-stat rules (`x-situational-80-rules.ts`) + `31` TS Aggregator Streams (`15A..15P`) + `26` Reasoning Layers (`L01..L26`)
-- **Data Lake (`data/*`):** `54` top-level directories across `77530` files (`11900.09 MB`)
+- **Data Lake (`data/*`):** `54` top-level directories across `77532` files (`11900.12 MB`)
 
 ---
 
@@ -104,7 +104,7 @@ flowchart LR
 
 ---
 
-## 3. Complete Sovereign Kernel File Inventory (`BK-01 .. BK-578`, All `48` Files)
+## 3. Complete Sovereign Kernel File Inventory (`BK-01 .. BK-578`, All `49` Files)
 
 | Kernel Module (`intelligence/kernels/`) | BK Range (Count) | Tier | Key Exported Functions |
 |---|---|---|---|
@@ -151,6 +151,7 @@ flowchart LR
 | `sovereign_v61_true_coach_first_zero_book_sim_engine.py` | `BK-127..BK-556` (19) | `ACTIVE_V61` | `BookmakerContaminationError`, `assert_zero_bookmaker_contamination_pre_stage5`, `load_causal_2026_coach_and_roster_features`, `compile_holistic_coach_psych_nutrition_and_sovereign_tensor`, `simulate_pure_coach_first_matchup` |
 | `sovereign_v62_tan_ids_second_opinion_and_drift_firewall.py` | `BK-557..BK-562` (6) | `ACTIVE_STAGE0_5` | `CleanRoomTANModel`, `fit_equal_frequency_quantile_edges`, `discretize_with_edges`, `bk557_fit_tan_cmi_bayesian_network`, `bk557_score_tan_posteriors_and_trap_logodds` |
 | `sovereign_v63_frontier_calibration_preference_and_dag.py` | `BK-563..BK-570` (8) | `ACTIVE_STAGE0_5` | `bk563_execute_fail_closed_decision_dag_and_cascade`, `bk564_crupi_tentori_z_and_logodds_news_shrinkage`, `fit_optimal_logodds_news_scale`, `bk565_evpi_pre_decision_evidence_planner`, `bk566_saerens_em_label_shift_and_mondrian_conformal` |
+| `sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival.py` | `BK-563..BK-575` (13) | `ACTIVE_V61` | `bk563_openjev2_dual_channel_calibration_and_dag`, `bk564_context_skew_symmetric_general_preference`, `bk565_firth_jeffreys_bt_and_symmetric_davidson_tie`, `bk566_glicko2_volatility_bye_inflation_and_shock`, `bk567_imm_nis_adaptive_kalman_and_matern_rest` |
 | `sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast.py` | `BK-571..BK-578` (8) | `ACTIVE_STAGE0_5` | `bk571_survival_calibration_ipcw_ibs_and_cindex`, `bk572_murphy_brier_decomposition_and_adaptive_ece`, `bk573_dixon_coles_low_score_rho_and_time_decay_mle`, `bk574_davidson_covariate_bayesian_bradley_terry`, `bk575_ukf_imm_regime_state_filter` |
 | `book_synthesized_alpha_kernels.py` | None | `RECEIPT_OR_OFFLINE_ONLY` | `estimate_eb_prior_strength`, `empirical_bayes_hierarchical_shrink`, `market_anchored_logodds_shrink`, `market_anchored_mean_blend`, `dixon_coles_time_decay_weights` |
 | `breaking_news_and_locker_room_turbulence.py` | None | `ACTIVE_STAGE0_5` | `is_short_week_kickoff`, `compute_team_schedule_context`, `score_team_turbulence_signals`, `evaluate_team_breaking_news_and_turbulence`, `evaluate_matchup_breaking_news_and_turbulence` |
@@ -354,7 +355,7 @@ flowchart LR
 | Directory | Files | Total MB | Stage Role | Representative Files |
 |---|---:|---:|---|---|
 | `data/arxiv_2026_11_alphaxiv` | 4 | 0.13 | `RESEARCH_OR_AUXILIARY` | `alphaxiv_28paper_dfl_causal_sports_integrity_and_rg_vault_2026.json`, `alphaxiv_31paper_frontier_and_arithmetic_audit_vault_2026.json`, `alphaxiv_66paper_persistent_memory_durable_ci_governance_and_spec_ledger_vault_2026.json`, `alphaxiv_78paper_conformal_copula_dfs_parlay_nfl_and_referee_vault_2026.json` |
-| `data/audits` | 80 | 8.51 | `ACTIVE_PIPELINE` | `doctrine.cpython-313.pyc`, `adversarial_reaudit_2026_11_06.md`, `antigravity_portal_workspace_and_posthog_pr1243_receipt_2026_11_06.json`, `autonomous_frontier_harvester_latest.json` |
+| `data/audits` | 81 | 8.5 | `ACTIVE_PIPELINE` | `doctrine.cpython-313.pyc`, `adversarial_reaudit_2026_11_06.md`, `antigravity_portal_workspace_and_posthog_pr1243_receipt_2026_11_06.json`, `autonomous_frontier_harvester_latest.json` |
 | `data/backtest` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `.gitignore` |
 | `data/beex-picks` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `2026-09-18-texans-bengals-week2.md` |
 | `data/bundles` | 1 | 0.23 | `RESEARCH_OR_AUXILIARY` | `2026-10-25-week7-sunday-master.json` |
@@ -367,7 +368,7 @@ flowchart LR
 | `data/corpus_parsed_full` | 3 | 1.28 | `RESEARCH_OR_AUXILIARY` | `extracted_theorems_lemmas_algorithms_2026_11_06.jsonl`, `page_by_page_zero_skip_audit_2026_11_06.json`, `parsed_877_papers_index.json` |
 | `data/decision-time-prices` | 7 | 0.01 | `RESEARCH_OR_AUXILIARY` | `2026-10-21.jsonl`, `2026-10-22.jsonl`, `2026-10-25.jsonl`, `2026-11-02.jsonl` |
 | `data/dfs` | 62 | 2.14 | `RESEARCH_OR_AUXILIARY` | `Dad_Top20_DK_Upload_FullSlate_Week9_2026_11_08.csv`, `Dad_Top20_DK_Upload_MainSlate_Week9_2026_11_08.csv`, `deep_research_12_domain_dfs_corpus_2026_11_07.json`, `deep_research_12_domain_empirical_dfs_dataset_2026_11_07.json` |
-| `data/engine` | 732 | 312.65 | `ACTIVE_PIPELINE` | `2026-11-02-MNF-CHI-SEA-SETTLEMENT-AND-LEDGER.md`, `2026-11-09-WEEK9-SUNDAY-SETTLEMENT-AND-LEDGER.md`, `_espn_week9_scoreboard.json`, `2026_10_HOU_CLE.sim.json` |
+| `data/engine` | 733 | 312.7 | `ACTIVE_PIPELINE` | `2026-11-02-MNF-CHI-SEA-SETTLEMENT-AND-LEDGER.md`, `2026-11-09-WEEK9-SUNDAY-SETTLEMENT-AND-LEDGER.md`, `_espn_week9_scoreboard.json`, `2026_10_HOU_CLE.sim.json` |
 | `data/equations` | 2 | 63.18 | `ACTIVE_PIPELINE` | `equation_executable_catalog_12304.json`, `equation_execution_registry.jsonl` |
 | `data/ev` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `live_ev_board.json` |
 | `data/eval` | 52 | 1.63 | `RESEARCH_OR_AUXILIARY` | `cycle17_vs_cycle16_oos_nov22_comparison_2026_11_23.json`, `dark_intelligence_bakeoff_leaderboard_2026_11_18.json`, `intelligence_overhaul_ablation_2026_11_23.json`, `intelligence_v2_ablation_2026_11_23.json` |
@@ -379,7 +380,7 @@ flowchart LR
 | `data/grok-export` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `.gitignore` |
 | `data/gse-dataset` | 61 | 511.72 | `RESEARCH_OR_AUXILIARY` | `bridge-premises.jsonl`, `contracts.jsonl`, `airwave-edges.jsonl`, `airwave-week3.jsonl` |
 | `data/identity` | 2 | 3.53 | `RESEARCH_OR_AUXILIARY` | `canonical_entities.jsonl`, `player_tenure_map.jsonl` |
-| `data/live` | 3 | 0.26 | `ACTIVE_PIPELINE` | `auto_daily_funnel_drafts.json`, `current_breaking_news_turbulence.json`, `current_nfl_context_snapshot.json` |
+| `data/live` | 3 | 0.25 | `ACTIVE_PIPELINE` | `auto_daily_funnel_drafts.json`, `current_breaking_news_turbulence.json`, `current_nfl_context_snapshot.json` |
 | `data/llm` | 2 | 8.94 | `RESEARCH_OR_AUXILIARY` | `gse-coach-brain-v1-sft.jsonl`, `gse_gsi_rlvr_220_curriculum_2026.jsonl` |
 | `data/metrics` | 4 | 1.33 | `RESEARCH_OR_AUXILIARY` | `cfbd_opponent_adjusted_line_yards_2026_11_10.json`, `intel_loop_q52_q54_and_nov7_9_research_signals_2026_11_09.json`, `week9_book_equations_compiled_stats_2026.json`, `week9_competitor_floor_and_front_office_micro_metrics_2026.json` |
 | `data/mimic_iv_demo` | 5 | 5.39 | `RESEARCH_OR_AUXILIARY` | `hosp_admissions.csv.gz`, `hosp_diagnoses_icd.csv.gz`, `icu_chartevents.csv.gz`, `icu_d_items.csv.gz` |
@@ -416,7 +417,7 @@ flowchart LR
 
 | Package | Total | ACTIVE_V61 | ACTIVE_STAGE0_5 | BRIDGED_STAGE2 | ACTIVE_REASONING_LAYER | LEGACY_PRE_W12 | RECEIPT_OR_OFFLINE_ONLY | ORPHAN_QUEUE |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `intelligence.kernels` | 48 | 8 | 9 | 0 | 0 | 0 | 29 | 2 |
+| `intelligence.kernels` | 49 | 9 | 9 | 0 | 0 | 0 | 29 | 2 |
 | `intelligence.coaching` | 80 | 5 | 13 | 0 | 0 | 20 | 16 | 26 |
 | `intelligence.models` | 90 | 1 | 4 | 0 | 0 | 1 | 57 | 27 |
 | `intelligence.reasoning` | 59 | 2 | 10 | 0 | 26 | 0 | 14 | 7 |
