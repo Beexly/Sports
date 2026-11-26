@@ -57,12 +57,12 @@ const ROUTES: ReadonlyArray<{
   { path: "/record", priority: 0.85, changeFrequency: "daily" },
   { path: "/picks", priority: 0.8, changeFrequency: "daily" },
   { path: "/dfs", priority: 0.75, changeFrequency: "daily" },
+  { path: "/fantasy/dfs", priority: 0.75, changeFrequency: "daily" },
   { path: "/props", priority: 0.75, changeFrequency: "daily" },
   { path: "/standings", priority: 0.75, changeFrequency: "daily" },
   { path: "/matchups", priority: 0.8, changeFrequency: "daily" },
   { path: "/partners", priority: 0.65, changeFrequency: "weekly" },
   { path: "/media-kit", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/picks", priority: 0.55, changeFrequency: "daily" },
   { path: "/house", priority: 0.8, changeFrequency: "weekly" },
   { path: "/methodology", priority: 0.8, changeFrequency: "monthly" },
   { path: "/how-we-make-money", priority: 0.6, changeFrequency: "monthly" },
@@ -70,7 +70,6 @@ const ROUTES: ReadonlyArray<{
   { path: "/performance", priority: 0.7, changeFrequency: "daily" },
   { path: "/journal", priority: 0.7, changeFrequency: "weekly" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
-  { path: "/pricing", priority: 0.7, changeFrequency: "monthly" },
   { path: "/observatory", priority: 0.6, changeFrequency: "weekly" },
   { path: "/airwave", priority: 0.6, changeFrequency: "weekly" },
   { path: "/vault", priority: 0.6, changeFrequency: "weekly" },
@@ -275,7 +274,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [
+  const assembled: MetadataRoute.Sitemap = [
     ...staticRoutes,
     ...podcastRoutes,
     ...newsletterRoutes,
@@ -283,4 +282,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...blogRoutes,
     ...previewRoutes,
   ];
+  const seen = new Set<string>();
+  return assembled.filter((entry) => {
+    if (seen.has(entry.url)) return false;
+    seen.add(entry.url);
+    return true;
+  });
 }

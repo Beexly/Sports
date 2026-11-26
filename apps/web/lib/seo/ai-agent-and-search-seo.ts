@@ -6,6 +6,7 @@
 import { PUBLIC_RECORD_AS_OF, PUBLIC_RECORD_LINE } from "@/lib/ledger/public-record";
 import { SOCIAL } from "@/lib/brand";
 import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
+import { SITE_URL } from "@/lib/seo/site-url";
 
 export const HIGH_INTENT_SEARCH_KEYWORDS: string[] = [
   "sports betting +EV scanner",
@@ -43,7 +44,7 @@ export const AI_CRAWLER_USER_AGENTS: string[] = [
   "CCBot",
 ];
 
-export function buildGlobalSearchAndAiJsonLd(siteUrl: string = "https://galaxysportsedge.com") {
+export function buildGlobalSearchAndAiJsonLd(siteUrl: string = SITE_URL) {
   const activeSlate = getActiveSlateMeta();
 
   return {
@@ -73,7 +74,7 @@ export function buildGlobalSearchAndAiJsonLd(siteUrl: string = "https://galaxysp
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
         url: siteUrl,
-        name: "Galaxy Sports Edge — Live Multi-Sport +EV Scanner, NFL Sniper Picks & DraftKings DFS",
+        name: "Galaxy Sports Edge - Live Multi-Sport +EV Scanner, NFL Sniper Picks & DraftKings DFS",
         publisher: { "@id": `${siteUrl}/#organization` },
         inLanguage: "en-US",
         speakable: {
