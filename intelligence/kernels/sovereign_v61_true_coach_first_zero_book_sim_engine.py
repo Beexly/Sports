@@ -106,6 +106,20 @@ FORBIDDEN_PRE_STAGE5_BOOK_KEYS: Tuple[str, ...] = (
     "clv",
 )
 
+
+def _ewma_weighted_mean(week_vals: Sequence[Tuple[int, float]], decay: float = 0.65) -> float:
+    """Exponentially weighted moving average ordered newest->oldest (`w = decay**age_idx`)."""
+    if not week_vals:
+        return 0.0
+    ordered = sorted(((int(w), float(v)) for w, v in week_vals), key=lambda x: x[0], reverse=True)
+    num = 0.0
+    den = 0.0
+    for idx, (_, val) in enumerate(ordered):
+        w = float(decay) ** idx
+        num += w * val
+        den += w
+    return float(num / den) if den > 0.0 else 0.0
+
 TEAM_TZ_UTC_OFFSET: Dict[str, float] = {
     "SEA": -8.0, "SF": -8.0, "LAR": -8.0, "LA": -8.0, "LAC": -8.0, "LV": -8.0,
     "ARI": -7.0, "DEN": -7.0,
@@ -481,24 +495,26 @@ def load_causal_2026_coach_and_roster_features(
             "non_kneel_ypc": float(r[3] or 4.2),
         }
 
-    # Load snap shares & total snap game-equivalents (`week <= mw`)
+    # Load EWMA snap shares (decay=0.65) & total snap game-equivalents (`week <= mw`)
     snap_share_map: Dict[Tuple[str, str], float] = {}
     snap_game_eq_map: Dict[Tuple[str, str], float] = {}
     if snap_path.is_file():
         s_rows = con.execute(
             f"""
-            SELECT team, player,
-                   AVG(GREATEST(COALESCE(offense_pct, 0.0), COALESCE(defense_pct, 0.0))) AS snap_pct,
-                   SUM(GREATEST(COALESCE(offense_pct, 0.0), COALESCE(defense_pct, 0.0))) AS snap_game_eq
+            SELECT team, player, week,
+                   GREATEST(COALESCE(offense_pct, 0.0), COALESCE(defense_pct, 0.0)) AS snap_pct
             FROM read_parquet('{snap_path.as_posix()}')
             WHERE game_type = 'REG' AND week <= {mw} AND player IS NOT NULL
-            GROUP BY 1, 2
+            ORDER BY team, player, week
             """
         ).fetchall()
+        snap_grouped: Dict[Tuple[str, str], List[Tuple[int, float]]] = {}
         for r in s_rows:
             k_sn = (_norm_team(r[0]), str(r[1]).strip().lower())
-            snap_share_map[k_sn] = float(r[2] or 0.0)
-            snap_game_eq_map[k_sn] = float(r[3] or 0.0)
+            snap_grouped.setdefault(k_sn, []).append((int(r[2] or 1), float(r[3] or 0.0)))
+        for k_sn, w_vals in snap_grouped.items():
+            snap_share_map[k_sn] = _ewma_weighted_mean(w_vals, decay=0.65)
+            snap_game_eq_map[k_sn] = float(sum(v for _, v in w_vals))
 
     player_logs: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
     player_logs_by_name: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
@@ -911,7 +927,7 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
                 elif ex_pos in {"WR", "TE"} and (ex_snap >= 0.38 or ex_gp >= 5 or ex_nm in {"Puka Nacua", "Davante Adams", "Jayden Reed"}):
                     wr_te_out_cnt += 1
             elif ex_tm == opp_disp:
-                if ex_pos in {"DE", "DT", "DL", "EDGE", "LB", "OLB", "ILB"}:
+                if ex_pos in {"DE", "DT", "DL", "EDGE", "LB", "MLB", "OLB", "ILB"}:
                     opp_dl_lb_out_cnt += 1
                 elif ex_pos in {"CB", "S", "DB", "FS", "SS"}:
                     opp_cb_s_out_cnt += 1
@@ -1040,12 +1056,13 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
             and str(qp.get("position", "")).upper() in {"DE", "DT", "DL", "LB", "OLB", "CB", "S", "DB"}
         )
 
-        # Empirical-Bayes shrunk early-neutral pass rate (with WR1+WR2 cluster depletion run-shift!)
+        # Empirical-Bayes shrunk early-neutral pass rate (with WR1+WR2 cluster depletion & front-7 Out run-shift!)
         raw_en_pr = float(off.get("early_neutral_pass_rate", lg_en_pass))
         shrunk_pass_rate = w_eb * raw_en_pr + (1.0 - w_eb) * lg_en_pass
         ol_quick_shift = 0.055 if len(ol_out_slots) >= 2 else (0.025 if len(ol_out_slots) == 1 else 0.0)
         wr_cluster_run_shift = 0.036 if wr_te_out_cnt >= 2 else 0.0
-        rush_eff_tilt = float(np.clip((rush_epa - lg_rush_epa) * 0.22, -0.04, 0.04))
+        front7_out_rush_tilt = min(0.030, 0.012 * opp_dl_lb_out_cnt)
+        rush_eff_tilt = float(np.clip((rush_epa - lg_rush_epa) * 0.22 + front7_out_rush_tilt, -0.04, 0.055))
         eff_pass_rate = float(np.clip(shrunk_pass_rate - 0.032 - wr_cluster_run_shift - rush_eff_tilt, 0.42, 0.63))
 
         run_tot = 1.0 - eff_pass_rate
@@ -1316,6 +1333,7 @@ def compile_holistic_coach_psych_nutrition_and_sovereign_tensor(
             "wr_te_out_cnt": wr_te_out_cnt,
             "opp_dl_lb_out_cnt": opp_dl_lb_out_cnt,
             "opp_cb_s_out_cnt": opp_cb_s_out_cnt,
+            "eff_pass_rate": round(eff_pass_rate, 5),
             "playoff_leverage": round(float(pl_lev), 4),
             "stadium_physics": stadium_phys,
             "is_artificial_turf": is_artificial_turf,
@@ -2193,17 +2211,23 @@ def allocate_pure_coach_first_players(
             comb_mult = trade_mult * ir_mult
 
             rec_y_s = sum(x["receiving_yards"] for x in logs) / gp
-            rec_y_l4 = sum(x["receiving_yards"] for x in l4) / n_l4
+            rec_y_ewma = _ewma_weighted_mean([(int(x.get("week", i + 1)), x["receiving_yards"]) for i, x in enumerate(logs)], decay=0.65)
+            rec_y_l4 = 0.65 * rec_y_ewma + 0.35 * rec_y_s
             rec_s = sum(x["receptions"] for x in logs) / gp
-            rec_l4 = sum(x["receptions"] for x in l4) / n_l4
+            rec_ewma = _ewma_weighted_mean([(int(x.get("week", i + 1)), x["receptions"]) for i, x in enumerate(logs)], decay=0.65)
+            rec_l4 = 0.65 * rec_ewma + 0.35 * rec_s
             tgt_s = sum(x["targets"] for x in logs) / gp
-            tgt_l4 = sum(x["targets"] for x in l4) / n_l4
+            tgt_ewma = _ewma_weighted_mean([(int(x.get("week", i + 1)), x["targets"]) for i, x in enumerate(logs)], decay=0.65)
+            tgt_l4 = 0.65 * tgt_ewma + 0.35 * tgt_s
             car_s = sum(x["carries"] for x in logs) / gp
-            car_l4 = sum(x["carries"] for x in l4) / n_l4
+            car_ewma = _ewma_weighted_mean([(int(x.get("week", i + 1)), x["carries"]) for i, x in enumerate(logs)], decay=0.65)
+            car_l4 = 0.65 * car_ewma + 0.35 * car_s
             ry_s = sum(x["rushing_yards"] for x in logs) / gp
-            ry_l4 = sum(x["rushing_yards"] for x in l4) / n_l4
+            ry_ewma = _ewma_weighted_mean([(int(x.get("week", i + 1)), x["rushing_yards"]) for i, x in enumerate(logs)], decay=0.65)
+            ry_l4 = 0.65 * ry_ewma + 0.35 * ry_s
             tk_s = sum(x["def_tackles_solo"] + x["def_tackle_assists"] for x in logs) / gp
-            tk_l4 = sum(x["def_tackles_solo"] + x["def_tackle_assists"] for x in l4) / n_l4
+            tk_ewma = _ewma_weighted_mean([(int(x.get("week", i + 1)), x["def_tackles_solo"] + x["def_tackle_assists"]) for i, x in enumerate(logs)], decay=0.65)
+            tk_l4 = 0.65 * tk_ewma + 0.35 * tk_s
             sk_s = sum(x["def_sacks"] for x in logs) / gp
 
             tot_tgts = sum(x["targets"] for x in logs)
@@ -2989,9 +3013,17 @@ def evaluate_books_last_and_anchor_parlays(
     prop_edges.sort(key=lambda x: (-int(x["sniper_stage5_eligible"]), -int(x["antigrift_passed"]), -x["edge_vs_raw_be"]))
     edge_hit_masks.sort(key=lambda pair: -float(pair[0]["edge_vs_devig"]))
 
+    allow_player_volume_anchors = (
+        __import__("os").environ.get("GSE_ALLOW_PLAYER_VOLUME_ANCHORS", "").strip().lower() == "true"
+    )
     resolved_anchors: List[Tuple[Dict[str, Any], np.ndarray]] = []
     for anc in book_anchor_candidates:
         kind = str(anc.get("kind", "")).lower()
+        anc_cat = str(anc.get("anchor_category", "")).upper()
+        if (not allow_player_volume_anchors) and (
+            anc_cat == "PLAYER_VOLUME_OVER" or kind in {"player_milestone_over", "player_alt_over"}
+        ):
+            continue
         am = int(anc["american_odds"])
         if not (-420 <= am <= -195):
             continue
@@ -3020,6 +3052,7 @@ def evaluate_books_last_and_anchor_parlays(
             resolved_anchors.append(({
                 "label": str(anc["label"]),
                 "kind": kind,
+                "anchor_category": anc_cat or ("PLAYER_VOLUME_OVER" if kind in {"player_milestone_over", "player_alt_over"} else "GAME_ENV"),
                 "team": str(anc.get("team", "")),
                 "athlete": str(anc.get("athlete", "")),
                 "american_odds": am,
@@ -3051,9 +3084,14 @@ def evaluate_books_last_and_anchor_parlays(
             rec_units = round(min(1.50, 0.25 * kelly_full * 10.0), 2)
             raw_anchor_parlays.append({
                 "anchor_leg": anc_meta["label"],
+                "anchor_kind": anc_meta["kind"],
+                "anchor_category": anc_meta["anchor_category"],
                 "anchor_odds": anc_meta["american_odds"],
                 "anchor_sim_prob": anc_meta["coach_sim_win_prob"],
                 "edge_leg": f"{ed_meta['athlete']} {ed_meta['lean']} {ed_meta['book_line']} {ed_meta['stat_key']}",
+                "edge_athlete": ed_meta["athlete"],
+                "edge_market": ed_meta["market"],
+                "edge_stat_key": ed_meta["stat_key"],
                 "edge_odds": ed_meta["american_odds"],
                 "edge_sim_prob": ed_meta["win_prob"],
                 "combined_decimal_odds": round(dec_comb, 4),
@@ -3086,5 +3124,6 @@ def evaluate_books_last_and_anchor_parlays(
         "books_entered_strictly_last": True,
         "game_line_comparison": game_comparison,
         "ranked_prop_comparisons": prop_edges,
+        "qualifying_coach_script_anchors": [m for m, _ in resolved_anchors],
         "anchor_plus_edge_two_leg_parlays": anchor_parlays[:12],
     }

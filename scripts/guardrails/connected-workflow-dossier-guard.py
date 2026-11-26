@@ -238,6 +238,32 @@ def verify_connected_workflow_json(json_path: Path) -> dict[str, Any]:
     if int(data.get("week") or 0) >= 12 or "execution_receipt" in data:
         verify_execution_receipt(data.get("execution_receipt"), json_path.name, require_zero_book=True)
 
+    # Enforce Stage-5 top_15_ranked_prop_plays parity on all non-legacy dossiers
+    if json_path.name not in LEGACY_SETTLED_V1_DOSSIERS:
+        pack_s5 = s5.get("coach_first_books_last_and_anchor_parlays") or {}
+        comp_rows = pack_s5.get("ranked_prop_comparisons") or []
+        comp_lookup = {
+            (str(rc.get("athlete") or "").strip().lower(), str(rc.get("market") or "").strip().lower()): rc
+            for rc in comp_rows
+            if isinstance(rc, dict)
+        }
+        if comp_lookup or s5.get("top_15_antigrift_enforced") is True:
+            for item in (s5.get("top_15_ranked_prop_plays") or []):
+                if not isinstance(item, dict):
+                    continue
+                is_play = str(item.get("decision") or "").upper() == "PLAY" or item.get("publishAllowed") is True
+                if not is_play:
+                    continue
+                k_item = (str(item.get("athlete") or "").strip().lower(), str(item.get("market") or "").strip().lower())
+                rc_match = comp_lookup.get(k_item)
+                ag_ok = (rc_match.get("antigrift_passed") is True) if rc_match is not None else (item.get("antigrift_passed") is True)
+                s5_ok = (rc_match.get("sniper_stage5_eligible") is True) if rc_match is not None else (item.get("sniper_stage5_eligible") is True)
+                if not (ag_ok and s5_ok):
+                    raise RuntimeError(
+                        f"GUARD_FAIL: top_15_ranked_prop_plays bypasses Stage-5 Anti-Grift on "
+                        f"{item.get('athlete')} {item.get('market')} in {json_path.name}"
+                    )
+
     assert_zero_roster_contamination(data, s0, f"json:{json_path.name}")
     return s0
 
@@ -357,6 +383,52 @@ def verify_dossier_markdown(md_path: Path, allowlist: dict[str, Any]) -> None:
 CONFIDENCE_SLASH_RE = re.compile(r"^(\d{1,3})/100$")
 CARD_BANNED_WORD_RE = re.compile(r"\b(lock|guaranteed|risk-free|can't lose|sure thing)\b", re.IGNORECASE)
 EXECUTION_RECEIPT_SCHEMA = "gse_sovereign_execution_receipt_v1"
+LEGACY_SETTLED_V1_CARDS = frozenset({"week12_gb_lar_official_confidence_card_2026_11_25.json"})
+LEGACY_SETTLED_V1_DOSSIERS = frozenset({"connected_workflow_dossier_gb_lar_week12.json"})
+CARD_V2_SCHEMA = "gse_official_tracked_confidence_card_v2"
+CARD_COMPILER_ID = "scripts/ops/compile_official_confidence_card.py"
+TEAM_VOLUME_CLUSTER_CAP_UNITS = 1.50
+OFFENSIVE_VOLUME_STAT_KEYS = frozenset({
+    "pass_yds", "pass_attempts", "pass_completions", "pass_tds",
+    "rush_yds", "carries", "rec_yds", "receptions", "rush_plus_rec_yds",
+    "longest_completion", "longest_reception", "longest_rush",
+})
+OFFENSIVE_VOLUME_MARKET_TERMS = (
+    "passing yards", "pass completions", "passing attempts", "passing touchdowns",
+    "rushing yards", "carries", "receiving yards", "receptions",
+    "rushing plus receiving yards", "longest completion", "longest reception", "longest rush",
+)
+
+
+def _compute_card_sha256(card_data: dict[str, Any]) -> str:
+    import hashlib
+    body = {k: v for k, v in card_data.items() if k != "compiler_card_sha256"}
+    canonical = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _resolve_matching_dossier(card_data: dict[str, Any], card_path: Path) -> dict[str, Any] | None:
+    expected_sha = str(card_data.get("master_bundle_sha256") or "").strip()
+    candidates: list[Path] = []
+    src_rel = str(card_data.get("source_dossier") or "").strip()
+    if src_rel:
+        candidates.append(REPO_ROOT / src_rel)
+        candidates.append(card_path.parent / Path(src_rel).name)
+    candidates.extend(sorted((REPO_ROOT / "data" / "engine").glob("connected_workflow_dossier_*.json")))
+    candidates.extend(sorted(card_path.parent.glob("*.json")))
+    seen: set[Path] = set()
+    for p in candidates:
+        rp = p.resolve() if p.exists() else p
+        if rp in seen or not rp.is_file() or rp == card_path.resolve():
+            continue
+        seen.add(rp)
+        try:
+            d = json.loads(rp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if isinstance(d, dict) and str(d.get("master_bundle_sha256") or "").strip() == expected_sha:
+            return d
+    return None
 
 
 def verify_execution_receipt(receipt: Any, label: str, *, require_zero_book: bool = True) -> None:
@@ -409,6 +481,100 @@ def verify_official_confidence_cards(cards: list[Path] | None = None) -> None:
                 raise RuntimeError(
                     f"GUARD_FAIL: Pick {pick.get('pick_id')} confidence '{conf}' exceeds calibrated 78/100 ceiling in {card_path.name}"
                 )
+
+        # Strict v2 Compiler + Stage-5 Anti-Grift + 1.50u Cluster Cap enforcement
+        is_repo_engine_card = card_path.resolve().parent == (REPO_ROOT / "data" / "engine").resolve()
+        enforce_v2_contract = (
+            card_path.name not in LEGACY_SETTLED_V1_CARDS
+            and (is_repo_engine_card or data.get("schema") == CARD_V2_SCHEMA)
+        )
+        if enforce_v2_contract:
+            if data.get("schema") != CARD_V2_SCHEMA:
+                raise RuntimeError(f"GUARD_FAIL: Uncompiled/non-v2 card schema '{data.get('schema')}' in {card_path.name}")
+            if data.get("compiled_by") != CARD_COMPILER_ID:
+                raise RuntimeError(f"GUARD_FAIL: Invalid compiled_by '{data.get('compiled_by')}' in {card_path.name}")
+            card_sha = str(data.get("compiler_card_sha256") or "")
+            if not re.fullmatch(r"[0-9a-f]{64}", card_sha) or card_sha != _compute_card_sha256(data):
+                raise RuntimeError(f"GUARD_FAIL: compiler_card_sha256 mismatch or missing in {card_path.name}")
+
+            dossier_data = _resolve_matching_dossier(data, card_path)
+            if not dossier_data:
+                raise RuntimeError(
+                    f"GUARD_FAIL: No matching connected_workflow_dossier with master_bundle_sha256={sha} for {card_path.name}"
+                )
+            s5_d = dossier_data.get("stage5_360_conjunction_gate") or {}
+            pack_d = s5_d.get("coach_first_books_last_and_anchor_parlays") or {}
+            comp_rows = pack_d.get("ranked_prop_comparisons") or []
+            comp_map = {
+                (str(rc.get("athlete") or "").strip().lower(), str(rc.get("market") or "").strip().lower()): rc
+                for rc in comp_rows
+                if isinstance(rc, dict)
+            }
+
+            team_volume_over_units: dict[str, float] = {}
+            for pick in data.get("official_tracked_single_confidence_picks") or []:
+                ath = str(pick.get("athlete") or "").strip()
+                tm = str(pick.get("team") or "").strip().upper()
+                pos = str(pick.get("position") or "").strip().upper()
+                mkt = str(pick.get("market") or "").strip()
+                sk = str(pick.get("stat_key") or "").strip().lower()
+                lean = str(pick.get("lean") or "").strip().upper()
+                try:
+                    ln_val = float(pick.get("line") if pick.get("line") is not None else 999.0)
+                except (TypeError, ValueError):
+                    ln_val = 999.0
+
+                if pos == "QB" and (sk == "rush_yds" or "rushing yards" in mkt.lower()) and lean == "UNDER" and ln_val <= 6.5:
+                    raise RuntimeError(
+                        f"GUARD_FAIL: Banned QB rushing micro-UNDER <= 6.5 ({ath} U{ln_val}) in {card_path.name}"
+                    )
+
+                rc = comp_map.get((ath.lower(), mkt.lower()))
+                if not rc or rc.get("antigrift_passed") is not True or rc.get("sniper_stage5_eligible") is not True:
+                    raise RuntimeError(
+                        f"GUARD_FAIL: Card pick '{ath} {mkt}' lacks antigrift_passed==True && sniper_stage5_eligible==True "
+                        f"in dossier for {card_path.name}"
+                    )
+
+                is_off_vol = sk in OFFENSIVE_VOLUME_STAT_KEYS or any(t in mkt.lower() for t in OFFENSIVE_VOLUME_MARKET_TERMS)
+                if lean == "OVER" and is_off_vol:
+                    units = float(pick.get("recommended_units") or 0.0)
+                    team_volume_over_units[tm] = team_volume_over_units.get(tm, 0.0) + units
+                    if team_volume_over_units[tm] > TEAM_VOLUME_CLUSTER_CAP_UNITS + 1e-6:
+                        raise RuntimeError(
+                            f"GUARD_FAIL: Correlated offensive-volume OVER exposure for team {tm} "
+                            f"({team_volume_over_units[tm]:.2f}u > {TEAM_VOLUME_CLUSTER_CAP_UNITS:.2f}u) in {card_path.name}"
+                        )
+
+            for parlay in data.get("official_tracked_giveaway_x_high_conf_parlays") or []:
+                anc_leg = parlay.get("anchor_leg")
+                edge_leg = parlay.get("edge_leg")
+                if isinstance(anc_leg, dict):
+                    anc_kind = str(anc_leg.get("kind") or parlay.get("anchor_kind") or "").strip().lower()
+                    anc_cat = str(anc_leg.get("anchor_category") or parlay.get("anchor_category") or "").strip().upper()
+                    anc_lbl = anc_leg.get("label")
+                else:
+                    anc_kind = str(parlay.get("anchor_kind") or "").strip().lower()
+                    anc_cat = str(parlay.get("anchor_category") or "").strip().upper()
+                    anc_lbl = str(anc_leg or "")
+                if anc_cat == "PLAYER_VOLUME_OVER" or anc_kind in {"player_milestone_over", "player_alt_over"}:
+                    raise RuntimeError(
+                        f"GUARD_FAIL: Banned PLAYER_VOLUME_OVER parlay anchor '{anc_lbl}' in {card_path.name}"
+                    )
+                if isinstance(edge_leg, dict):
+                    edge_ath = str(edge_leg.get("athlete") or parlay.get("edge_athlete") or "").strip().lower()
+                    edge_mkt = str(edge_leg.get("market") or parlay.get("edge_market") or "").strip().lower()
+                    edge_lbl = f"{edge_leg.get('athlete')} {edge_leg.get('market')}"
+                else:
+                    edge_ath = str(parlay.get("edge_athlete") or "").strip().lower()
+                    edge_mkt = str(parlay.get("edge_market") or "").strip().lower()
+                    edge_lbl = str(edge_leg or "")
+                e_rc = comp_map.get((edge_ath, edge_mkt))
+                if not e_rc or e_rc.get("antigrift_passed") is not True or e_rc.get("sniper_stage5_eligible") is not True:
+                    raise RuntimeError(
+                        f"GUARD_FAIL: Parlay edge leg '{edge_lbl}' "
+                        f"failed Stage-5 Anti-Grift check in {card_path.name}"
+                    )
 
 
 def main() -> int:

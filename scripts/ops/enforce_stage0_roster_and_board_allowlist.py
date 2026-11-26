@@ -823,6 +823,36 @@ def load_stage0_game_roster_allowlist(
             "primary_injury": "Ankle (FP, no game designation; confirmed Week 9 QB1 starter)",
         }
 
+    # Propagate live Questionable designations from Stage-0 config / unified stage0_truth_s2026_w{week}.json
+    raw_q_list = list(stage0_cfg.get("questionable_players") or [])
+    if not raw_q_list:
+        s0_truth_fallback = REPO_ROOT / "data" / "nflverse" / f"stage0_truth_s2026_w{week}.json"
+        if s0_truth_fallback.is_file():
+            try:
+                _s0_fb = json.loads(s0_truth_fallback.read_text(encoding="utf-8"))
+                raw_q_list = list(_s0_fb.get("questionable_players") or [])
+            except Exception:
+                raw_q_list = []
+
+    questionable_players: list[dict[str, Any]] = []
+    for _qp in raw_q_list:
+        if not isinstance(_qp, dict):
+            continue
+        _q_tm = _normalize_team_abbr(str(_qp.get("team") or ""), away, home)
+        _q_nm = str(_qp.get("name") or _qp.get("full_name") or "").strip()
+        if _q_tm in (away, home) and _q_nm:
+            questionable_players.append(dict(_qp))
+            _q_k = (_q_tm, _q_nm.lower())
+            _cur_inj = injury_map.get(_q_k) or {}
+            _cur_st = str(_cur_inj.get("report_status") or "").strip().lower()
+            if _cur_st not in {"out", "doubtful", "ir", "injured reserve"}:
+                injury_map[_q_k] = {
+                    "week": str(week),
+                    "report_status": "Questionable",
+                    "practice_status": str(_qp.get("practice_status") or _cur_inj.get("practice_status") or ""),
+                    "primary_injury": str(_qp.get("injury") or _cur_inj.get("primary_injury") or "Questionable"),
+                }
+
     inj_stripped_map: dict[tuple[str, str], dict[str, str]] = {
         (i_tm, _strip_name_suffix(i_nm)): dict(i_val)
         for (i_tm, i_nm), i_val in injury_map.items()
@@ -1290,6 +1320,7 @@ def load_stage0_game_roster_allowlist(
         "qb1_ban_conflict_resolutions": stage0_cfg.get("qb1_ban_conflict_resolutions", []),
         "traded_players": traded_players,
         "excluded_players": excluded_players,
+        "questionable_players": questionable_players,
         "off_roster_hallucination_denylist": matchup_denylist,
         "dynamic_league_wide_denylist_count": len(dynamic_denylist),
         "situational_multipliers_unfitted": situational_mults,

@@ -5164,7 +5164,9 @@ def run_stage2_jev_spine_and_10k_world_simulation(
             env_cfg=env_cfg,
             turb_block=_v61_turb,
         )
-        _bridge_home_shift = float(_legacy_v64_bridge.get("net_home_epa_delta", 0.0) or 0.0)
+        _v65_home_p = float(_legacy_v64_bridge.get("v65_oos_calibrated_home_win_prob", 0.5) or 0.5)
+        _v65_epa_shift = float(np.clip((_v65_home_p - 0.50) * 0.06, -0.015, 0.015))
+        _bridge_home_shift = float(_legacy_v64_bridge.get("net_home_epa_delta", 0.0) or 0.0) + _v65_epa_shift
         _up_aw_epa = (
             float(compiled_stage1_priors.get("away_off_epa_delta_situational", 0.0)) * 0.35
             - float(_v63_pref_s2["epa_tactical_edge_home_minus_away"]) * 0.50
@@ -5181,6 +5183,8 @@ def run_stage2_jev_spine_and_10k_world_simulation(
             "jev_snaps_ingested": int((jev_tensor or {}).get("total_snaps_ingested", 0)),
             "l01_to_l25_layers_count": len(l01_l25_out),
             "v63_pref_home_prob": _v63_pref_s2["prob_home_beats_away"],
+            "v65_oos_calibrated_home_win_prob": round(_v65_home_p, 6),
+            "v65_epa_shift": round(_v65_epa_shift, 6),
             "legacy_causal_modules_bridged": list(_legacy_v64_bridge.get("modules_invoked") or []),
             "v64_janus_halt": bool(((_legacy_v64_bridge.get("v64_stage2") or {}).get("bk577_media_janus") or {}).get("divergence_halt", False)),
         }
@@ -5483,17 +5487,39 @@ def _run_pure_coach_first_stage3_4_projections(
         )
         v61_sim_a = simulate_pure_coach_first_matchup(v61_tensor, n_sims=n_sims, seed=20261125 + int(seed_offset))
 
+    q_stage0_map = {
+        str(_qp.get("name") or "").strip().lower(): _qp
+        for _qp in (stage0_allowlist.get("questionable_players") or [])
+        if str(_qp.get("name") or "").strip()
+    }
     q_players_s0: list[dict[str, Any]] = []
+    q_seen_norm: set[str] = set()
     extra_active: list[dict[str, Any]] = []
     for _anm, _ainfo in athletes.items():
         extra_active.append({"name": _anm, "team": _ainfo.get("team", ""), "position": _ainfo.get("position", "WR")})
-        _ist = _ainfo.get("injury_status") or {}
+        _anm_norm = _anm.strip().lower()
+        _ist = dict(_ainfo.get("injury_status") or {})
+        _s0_q = q_stage0_map.get(_anm_norm)
+        if _s0_q and str(_ist.get("report_status") or "").strip().lower() not in {"out", "doubtful", "ir"}:
+            _ist["report_status"] = "Questionable"
+            if not _ist.get("primary_injury"):
+                _ist["primary_injury"] = _s0_q.get("injury") or "Questionable"
+            _ainfo["injury_status"] = _ist
         if str(_ist.get("report_status") or "").strip().lower() == "questionable":
+            q_seen_norm.add(_anm_norm)
             q_players_s0.append({
                 "name": _anm,
                 "team": _ainfo.get("team", ""),
                 "position": _ainfo.get("position", ""),
                 "injury": _ist.get("primary_injury") or "Questionable",
+            })
+    for _q_norm, _qp in q_stage0_map.items():
+        if _q_norm not in q_seen_norm and str(_qp.get("team") or "").upper() in {away, home}:
+            q_players_s0.append({
+                "name": _qp.get("name", ""),
+                "team": _qp.get("team", ""),
+                "position": _qp.get("position", ""),
+                "injury": _qp.get("injury") or "Questionable",
             })
 
     alloc_a = allocate_pure_coach_first_players(
@@ -5546,8 +5572,16 @@ def _run_pure_coach_first_stage3_4_projections(
         pos = str(info["position"]).upper()
         side_k = "away" if tm == away else "home"
         ist = dict(info.get("injury_status") or {})
-        is_q = str(ist.get("report_status") or "").strip().lower() == "questionable"
-        injury_decoy_audit[name] = {"status": ist.get("report_status") or "Active", "is_decoy_trap": False, "questionable": is_q}
+        _rep_low = str(ist.get("report_status") or "").strip().lower()
+        is_q = _rep_low in {"questionable", "doubtful", "limited", "pitch_count"} or (name.strip().lower() in q_stage0_map)
+        injury_decoy_audit[name] = {
+            "status": ist.get("report_status") or ("Questionable" if is_q else "Active"),
+            "is_decoy_trap": bool(is_q),
+            "questionable": bool(is_q),
+            "block_over_bets": bool(is_q),
+            "usage_haircut_mult": 0.85 if is_q else 1.0,
+            "injury": str(ist.get("primary_injury") or ist.get("injury") or ""),
+        }
 
         sum_entry = p_sums.get(name)
         projs_out: dict[str, Any] = {}
@@ -8535,26 +8569,29 @@ def run_stage5_360_conjunction_gate(
         away_qb1_nm = stage0_allowlist["confirmed_qb1"].get(away, "")
         home_qb1_nm = stage0_allowlist["confirmed_qb1"].get(home, "")
         anchor_cands: list[dict[str, Any]] = [
-            {"label": f"{away} {(-posted_home_spread + 6.5):+.1f} Alt Spread", "kind": "alt_away_spread", "team": away, "line": round(posted_home_spread - 6.5, 1), "american_odds": -265},
-            {"label": f"{away} {(-posted_home_spread + 7.5):+.1f} Alt Spread", "kind": "alt_away_spread", "team": away, "line": round(posted_home_spread - 7.5, 1), "american_odds": -310},
-            {"label": f"{home} {(posted_home_spread + 10.5):+.1f} Alt Spread", "kind": "alt_home_spread", "team": home, "line": round(posted_home_spread + 10.5, 1), "american_odds": -295},
-            {"label": f"Alt Total Under {posted_total + 8.0:.1f}", "kind": "alt_total_under", "line": round(posted_total + 8.0, 1), "american_odds": -295},
-            {"label": f"Alt Total Over {max(28.5, posted_total - 9.0):.1f}", "kind": "alt_total_over", "line": round(max(28.5, posted_total - 9.0), 1), "american_odds": -305},
+            {"label": f"{away} {(-posted_home_spread + 6.5):+.1f} Alt Spread", "kind": "alt_away_spread", "anchor_category": "GAME_ENV", "team": away, "line": round(posted_home_spread - 6.5, 1), "american_odds": -265},
+            {"label": f"{away} {(-posted_home_spread + 7.5):+.1f} Alt Spread", "kind": "alt_away_spread", "anchor_category": "GAME_ENV", "team": away, "line": round(posted_home_spread - 7.5, 1), "american_odds": -310},
+            {"label": f"{home} {(posted_home_spread + 10.5):+.1f} Alt Spread", "kind": "alt_home_spread", "anchor_category": "GAME_ENV", "team": home, "line": round(posted_home_spread + 10.5, 1), "american_odds": -295},
+            {"label": f"Alt Total Under {posted_total + 8.0:.1f}", "kind": "alt_total_under", "anchor_category": "GAME_ENV", "line": round(posted_total + 8.0, 1), "american_odds": -295},
+            {"label": f"Alt Total Over {max(28.5, posted_total - 9.0):.1f}", "kind": "alt_total_over", "anchor_category": "GAME_ENV", "line": round(max(28.5, posted_total - 9.0), 1), "american_odds": -305},
         ]
-        for q_nm, q_tm in ((away_qb1_nm, away), (home_qb1_nm, home)):
-            if q_nm and q_nm in athlete_projs:
-                q_m = float((athlete_projs[q_nm]["projections"].get("pass_yds") or {}).get("mean", 0.0))
-                if q_m >= 230.0:
-                    ms_line = float(int(max(175, round((q_m - 56.0) / 5.0) * 5)))
-                    anchor_cands.append({
-                        "label": f"{q_nm} {int(ms_line)}+ Pass Yds",
-                        "kind": "player_milestone_over",
-                        "team": q_tm,
-                        "athlete": q_nm,
-                        "stat_key": "pass_yds",
-                        "line": ms_line,
-                        "american_odds": -305,
-                    })
+        # PLAYER_VOLUME_OVER parlay anchors are disabled by default (11/25 postmortem: high correlated bust risk)
+        if os.environ.get("GSE_ALLOW_PLAYER_VOLUME_ANCHORS", "").strip().lower() == "true":
+            for q_nm, q_tm in ((away_qb1_nm, away), (home_qb1_nm, home)):
+                if q_nm and q_nm in athlete_projs:
+                    q_m = float((athlete_projs[q_nm]["projections"].get("pass_yds") or {}).get("mean", 0.0))
+                    if q_m >= 230.0:
+                        ms_line = float(int(max(175, round((q_m - 56.0) / 5.0) * 5)))
+                        anchor_cands.append({
+                            "label": f"{q_nm} {int(ms_line)}+ Pass Yds",
+                            "kind": "player_milestone_over",
+                            "anchor_category": "PLAYER_VOLUME_OVER",
+                            "team": q_tm,
+                            "athlete": q_nm,
+                            "stat_key": "pass_yds",
+                            "line": ms_line,
+                            "american_odds": -305,
+                        })
         verified_props_s5 = [p for p in props_list if str(p.get("athlete") or "").strip() in athlete_projs]
         coach_first_books_last_pack = evaluate_books_last_and_anchor_parlays(
             v61_sim_s5,
@@ -8564,9 +8601,81 @@ def run_stage5_360_conjunction_gate(
             book_anchor_candidates=anchor_cands,
         )
 
+        # Stage-5 Anti-Grift Parity Lock: strip decision="PLAY" from prop_evaluations and
+        # top_15_ranked_prop_plays whenever antigrift_passed != True or sniper_stage5_eligible != True.
+        _s5_comp_lookup = {
+            (
+                str(rc.get("athlete") or "").strip().lower(),
+                str(rc.get("market") or "").strip().lower(),
+            ): rc
+            for rc in ((coach_first_books_last_pack or {}).get("ranked_prop_comparisons") or [])
+            if isinstance(rc, dict)
+        }
+        for _pe in prop_evaluations:
+            _k_pe_cmp = (
+                str(_pe.get("athlete") or "").strip().lower(),
+                str(_pe.get("market") or "").strip().lower(),
+            )
+            _rc = _s5_comp_lookup.get(_k_pe_cmp)
+            _is_qb_micro_under = (
+                str(_pe.get("position") or "").upper() == "QB"
+                and "rushing yards" in str(_pe.get("market") or "").lower()
+                and str(_pe.get("model_lean") or "").upper() == "UNDER"
+                and float(_pe.get("line") or 999.0) <= 6.5
+            )
+            if _rc is not None:
+                _ag_ok = bool(_rc.get("antigrift_passed"))
+                _sn_ok = bool(_rc.get("sniper_stage5_eligible"))
+                _ag_fails = list(_rc.get("antigrift_failures") or [])
+            else:
+                _ag_ok = False
+                _sn_ok = False
+                _ag_fails = ["unmapped_stage5_market"] if _s5_comp_lookup else []
+            if _is_qb_micro_under:
+                _ag_ok = False
+                _sn_ok = False
+                if "qb_rush_micro_under_ban" not in _ag_fails:
+                    _ag_fails.append("qb_rush_micro_under_ban")
+            _pe["antigrift_passed"] = _ag_ok
+            _pe["sniper_stage5_eligible"] = _sn_ok
+            _pe["antigrift_failures"] = _ag_fails
+            if _s5_comp_lookup and (not _ag_ok or not _sn_ok):
+                _pe["publishAllowed"] = False
+                _pe["recommended_kelly_units"] = 0.0
+                if str(_pe.get("decision") or "").upper() == "PLAY":
+                    _pe["decision"] = "PASS_QB_RUSH_MICRO_UNDER_BAN" if _is_qb_micro_under else "PASS_ANTIGRIFT_STAGE5"
+                    _pe["gate_reason"] = (
+                        f"STAGE5_ANTIGRIFT_ENFORCED: {', '.join(_ag_fails) or 'sniper_stage5_eligible=False'}"
+                    )
+
+        approved_prop_bets = sum(1 for pe in prop_evaluations if pe.get("publishAllowed") is True)
+        total_approved_bets = approved_prop_bets + approved_game_bets
+        if approved_prop_bets == 0:
+            ranked_prop_edges = []
+            correlated_sgp_constructions = []
+            circuit_breaker_status = (
+                "STAGE_5_GAME_LINES_ACTIVE_PROP_PRICES_PENDING"
+                if approved_game_bets > 0
+                else "STAGE_5_CIRCUIT_BREAKER_HALT_0_TWO_SIDED_PRICES"
+            )
+        else:
+            ranked_prop_edges = sorted(
+                [
+                    pe
+                    for pe in prop_evaluations
+                    if pe.get("publishAllowed") is True
+                    and str(pe.get("decision") or "").upper() == "PLAY"
+                    and pe.get("antigrift_passed") is True
+                    and pe.get("sniper_stage5_eligible") is True
+                ],
+                key=lambda item: float(item["win_prob_on_lean"]),
+                reverse=True,
+            )[:15]
+
     stage5_receipt = {
         "schema": "gse_stage5_360_conjunction_gate_receipt_v1",
         "books_entered_strictly_last": bool(coach_first_books_last_pack is not None),
+        "top_15_antigrift_enforced": True,
         "coach_first_books_last_and_anchor_parlays": coach_first_books_last_pack,
         "parent_stage3_4_receipt_sha256": stage3_4_receipt["stage3_4_receipt_sha256"],
         "publishAllowed": bool(total_approved_bets > 0),

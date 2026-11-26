@@ -1,0 +1,206 @@
+{
+  "schema": "gse_gameday_cadence_schedule_v1",
+  "season": 2026,
+  "week": 12,
+  "cadence_lead_minutes": 85,
+  "generated_utc": "2026-11-26T06:04:05Z",
+  "windows_count": 8,
+  "windows": [
+    {
+      "window_id": "W12_THANKSGIVING_EARLY",
+      "slate_label": "Thanksgiving Early",
+      "kickoff_utc": "2026-11-26T17:30:00Z",
+      "kickoff_ct": "2026-11-26 11:30 CT",
+      "cadence_t_minus_min": 85,
+      "cadence_trigger_utc": "2026-11-26T16:05:00Z",
+      "cadence_trigger_ct": "2026-11-26 10:05 CT",
+      "matchups": [
+        {
+          "away": "CHI",
+          "home": "DET"
+        }
+      ],
+      "steps": [
+        "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
+        "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
+        "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
+        "scripts/guardrails/connected-workflow-dossier-guard.py"
+      ]
+    },
+    {
+      "window_id": "W12_THANKSGIVING_LATE",
+      "slate_label": "Thanksgiving Late",
+      "kickoff_utc": "2026-11-26T21:30:00Z",
+      "kickoff_ct": "2026-11-26 15:30 CT",
+      "cadence_t_minus_min": 85,
+      "cadence_trigger_utc": "2026-11-26T20:05:00Z",
+      "cadence_trigger_ct": "2026-11-26 14:05 CT",
+      "matchups": [
+        {
+          "away": "PHI",
+          "home": "DAL"
+        }
+      ],
+      "steps": [
+        "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
+        "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
+        "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
+        "scripts/guardrails/connected-workflow-dossier-guard.py"
+      ]
+    },
+    {
+      "window_id": "W12_THANKSGIVING_NIGHT",
+      "slate_label": "Thanksgiving Night",
+      "kickoff_utc": "2026-11-27T01:20:00Z",
+      "kickoff_ct": "2026-11-26 19:20 CT",
+      "cadence_t_minus_min": 85,
+      "cadence_trigger_utc": "2026-11-26T23:55:00Z",
+      "cadence_trigger_ct": "2026-11-26 17:55 CT",
+      "matchups": [
+        {
+          "away": "KC",
+          "home": "BUF"
+        }
+      ],
+      "steps": [
+        "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
+        "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
+        "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
+        "scripts/guardrails/connected-workflow-dossier-guard.py"
+      ]
+    },
+    {
+      "window_id": "W12_BLACK_FRIDAY",
+      "slate_label": "Black Friday",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "kickoff_ct": "2026-11-27 14:00 CT",
+      "cadence_t_minus_min": 85,
+      "cadence_trigger_utc": "2026-11-27T18:35:00Z",
+      "cadence_trigger_ct": "2026-11-27 12:35 CT",
+      "matchups": [
+        {
+          "away": "DEN",
+          "home": "PIT"
+        }
+      ],
+      "steps": [
+        "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
+        "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
+        "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
+        "scripts/guardrails/connected-workflow-dossier-guard.py"
+      ]
+    },
+    {
+      "window_id": "W12_SUNDAY_EARLY",
+      "slate_label": "Sunday Early (12:00 CT)",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "kickoff_ct": "2026-11-29 12:00 CT",
+      "cadence_t_minus_min": 85,
+      "cadence_trigger_utc": "2026-11-29T16:35:00Z",
+      "cadence_trigger_ct": "2026-11-29 10:35 CT",
+      "matchups": [
+        {
+          "away": "NO",
+          "home": "CIN"
+        },
+        {
+          "away": "NYG",
+          "home": "IND"
+        },
+        {
+          "away": "NYJ",
+          "home": "MIA"
+        },
+        {
+          "away": "ATL",
+          "home": "MIN"
+        },
+        {
+          "away": "TEN",
+          "home": "JAX"
+        },
+        {
+          "away": "BAL",
+          "home": "HOU"
+        }
+      ],
+      "steps": [
+        "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
+        "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
+        "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
+        "scripts/guardrails/connected-workflow-dossier-guard.py"
+      ]
+    },
+    {
+      "window_id": "W12_SUNDAY_LATE",
+      "slate_label": "Sunday Afternoon (15:05/15:25 CT)",
+      "kickoff_utc": "2026-11-29T21:05:00Z",
+      "kickoff_ct": "2026-11-29 15:05 CT",
+      "cadence_t_minus_min": 85,
+      "cadence_trigger_utc": "2026-11-29T19:40:00Z",
+      "cadence_trigger_ct": "2026-11-29 13:40 CT",
+      "matchups": [
+        {
+          "away": "NE",
+          "home": "LAC"
+        },
+        {
+          "away": "WAS",
+          "home": "ARI"
+        },
+        {
+          "away": "SEA",
+          "home": "SF"
+        }
+      ],
+      "steps": [
+        "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
+        "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
+        "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
+        "scripts/guardrails/connected-workflow-dossier-guard.py"
+      ]
+    },
+    {
+      "window_id": "W12_SUNDAY_SNF",
+      "slate_label": "Sunday Night Football (19:20 CT)",
+      "kickoff_utc": "2026-11-30T01:20:00Z",
+      "kickoff_ct": "2026-11-29 19:20 CT",
+      "cadence_t_minus_min": 85,
+      "cadence_trigger_utc": "2026-11-29T23:55:00Z",
+      "cadence_trigger_ct": "2026-11-29 17:55 CT",
+      "matchups": [
+        {
+          "away": "LV",
+          "home": "CLE"
+        }
+      ],
+      "steps": [
+        "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
+        "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
+        "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
+        "scripts/guardrails/connected-workflow-dossier-guard.py"
+      ]
+    },
+    {
+      "window_id": "W12_MONDAY_MNF",
+      "slate_label": "Monday Night Football (19:15 CT)",
+      "kickoff_utc": "2026-12-01T01:15:00Z",
+      "kickoff_ct": "2026-11-30 19:15 CT",
+      "cadence_t_minus_min": 85,
+      "cadence_trigger_utc": "2026-11-30T23:50:00Z",
+      "cadence_trigger_ct": "2026-11-30 17:50 CT",
+      "matchups": [
+        {
+          "away": "CAR",
+          "home": "TB"
+        }
+      ],
+      "steps": [
+        "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
+        "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
+        "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
+        "scripts/guardrails/connected-workflow-dossier-guard.py"
+      ]
+    }
+  ]
+}
