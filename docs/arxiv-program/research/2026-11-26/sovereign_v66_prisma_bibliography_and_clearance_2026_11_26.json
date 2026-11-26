@@ -1,0 +1,69 @@
+{
+  "schema": "gse_prisma_systematic_review_and_clean_room_receipt_v1",
+  "generated_at_utc": "2026-11-26T05:25:00Z",
+  "engine_release": "GSE_SOVEREIGN_MASTER_ENGINE_V66",
+  "kernels_compiled": [
+    "BK-579",
+    "BK-580",
+    "BK-581",
+    "BK-582",
+    "BK-583",
+    "BK-584",
+    "BK-585",
+    "BK-586"
+  ],
+  "active_kernels_total": 599,
+  "surfaces_exposed_count": 26,
+  "mcp_tools_total": 102,
+  "CLEAN_ROOM_SYNTHESIS": true,
+  "COMMERCIAL_USE_BLOCKED_ON_EXTERNAL_GPL_REPOS": true,
+  "LEARN_AND_REASON_ONLY": true,
+  "strict_zero_bookmaker_pre_stage5": true,
+  "prisma_2020_flow_counts": {
+    "records_identified_total": 136,
+    "records_by_source": {
+      "arxiv_atom_api": 31,
+      "crossref_rest_api": 36,
+      "unpaywall_oa_api": 8,
+      "github_search_api": 15,
+      "scholarly_publisher_and_openreview": 46
+    },
+    "duplicates_removed": 38,
+    "unique_records_screened": 98,
+    "records_excluded_title_abstract": 66,
+    "reports_sought_for_retrieval": 32,
+    "reports_not_retrieved": 0,
+    "reports_assessed_for_eligibility": 32,
+    "reports_excluded_full_text": 8,
+    "reports_excluded_reasons": {
+      "doi_collision_wrong_work_10_1093_jrsssa_qnaf139": 1,
+      "multiclass_neural_only_temperature_redundant_for_binary": 3,
+      "iid_only_exchangeable_conformal_superseded": 2,
+      "static_poisson_superseded_by_dynamic_state_space": 2
+    },
+    "included_verified_reports": 24,
+    "included_unique_quantitative_studies": 20,
+    "procedural_methodology_standard": "Kassis et al. (2026) arXiv:2609.00065 (https://doi.org/10.48550/arXiv.2609.00065)"
+  },
+  "walkforward_empirical_proof_2026_w4_to_w11": {
+    "n_oos_games": 115,
+    "v65_champion_model": "v65_unconstrained_l2_logit",
+    "v65_brier": 0.225004,
+    "v65_log_loss": 0.645923,
+    "v65_adaptive_ece": 0.105944,
+    "v65_smooth_ece": 0.03516919,
+    "v65_accuracy": 0.61739,
+    "v66_champion_model": "v66_fwl_cross_venn_abers",
+    "v66_brier": 0.216199,
+    "v66_log_loss": 0.627678,
+    "v66_adaptive_ece": 0.05278,
+    "v66_smooth_ece": 0.03335278,
+    "v66_accuracy": 0.64348,
+    "v66_wins_k": 74,
+    "v66_clopper_pearson_95_lcb": 0.563471,
+    "net_brier_improvement": -0.008805,
+    "net_logloss_improvement": -0.018245,
+    "net_adaptive_ece_improvement": -0.053164,
+    "net_smooth_ece_improvement": -0.001816
+  }
+}

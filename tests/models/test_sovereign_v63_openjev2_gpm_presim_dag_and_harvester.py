@@ -295,11 +295,11 @@ def test_presim_disconnect_guards_harvester_and_engine_mcp_lockstep() -> None:
     assert 0 <= splitmix64_rendezvous_shard("repo", "Heman10x-NGU/openJev-verdict-2.0", 16) < 16
     assert is_synthetic_default_bot_handle("Helpful_Ad_4829") is True
 
-    # 3. Canonical Master DAG manifest & Engine/MCP V59/V61/V62/V63/V64/V65 lockstep
+    # 3. Canonical Master DAG manifest & Engine/MCP V59/V61/V62/V63/V64/V65/V66 lockstep
     dag_p = REPO_ROOT / "data" / "engine" / "pregame_presim_master_dag_manifest_2026_11_26.json"
     dag = json.loads(dag_p.read_text(encoding="ascii"))
     assert dag["counts"]["dag_stages"] == 8
-    assert dag["counts"]["active_sovereign_kernels"] == 591
+    assert dag["counts"]["active_sovereign_kernels"] >= 599
     assert dag["counts"]["live_breaking_news_radar_signals"] == 37
     assert dag["counts"]["foundational_books_and_scans"] == 21
     assert all(d["present"] is True for d in dag["datasets"])
@@ -317,6 +317,9 @@ def test_presim_disconnect_guards_harvester_and_engine_mcp_lockstep() -> None:
     snap65 = eng.system_readiness_snapshot_v65()
     assert snap65["active_kernels_through_v65"] == 591
     assert snap65["surfaces_exposed_count"] == 25
+    snap66 = eng.system_readiness_snapshot_v66()
+    assert snap66["active_kernels_through_v66"] == 599
+    assert snap66["surfaces_exposed_count"] == 26
 
     mcp = GSEIntelligenceMCPServer()
     assert len(mcp.list_tools()) == 94

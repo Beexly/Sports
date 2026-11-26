@@ -40,6 +40,7 @@ ACTIVE_STAGE0_5_KERNEL_STEMS: frozenset[str] = frozenset(
         "sovereign_v62_tan_ids_second_opinion_and_drift_firewall",
         "sovereign_v63_frontier_calibration_preference_and_dag",
         "sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast",
+        "sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming",
     }
 )
 
@@ -385,6 +386,12 @@ def generate_master_presim_graph() -> dict[str, Any]:
         if v65_cal_path.is_file()
         else {"available": False}
     )
+    v66_cal_path = REPO_ROOT / "data" / "calibration" / "sovereign_v66_walkforward_oos_calibration_2026.json"
+    v66_cal = (
+        json.loads(v66_cal_path.read_text(encoding="ascii"))
+        if v66_cal_path.is_file()
+        else {"available": False}
+    )
     master_dag_path = REPO_ROOT / "data" / "engine" / "pregame_presim_master_dag_manifest_2026_11_26.json"
     master_dag_ref = {
         "path": "data/engine/pregame_presim_master_dag_manifest_2026_11_26.json",
@@ -435,6 +442,14 @@ def generate_master_presim_graph() -> dict[str, Any]:
             "candidate_oos_metrics": v65_cal.get("candidate_oos_metrics", {}),
             "promoted_features": ((v65_cal.get("final_model_params_w2_to_w11") or {}).get("promoted_features") or []),
             "pruned_zero_weight_features": ((v65_cal.get("final_model_params_w2_to_w11") or {}).get("pruned_zero_weight_features") or []),
+        },
+        "walkforward_oos_calibration_v66": {
+            "available": bool(v66_cal.get("strict_zero_bookmaker_verified", False)),
+            "n_oos_games": v66_cal.get("n_oos_games", 0),
+            "eval_weeks": v66_cal.get("eval_weeks", []),
+            "selected_winner_model": v66_cal.get("selected_winner_model"),
+            "v66_vs_v65_deltas": v66_cal.get("v66_vs_v65_deltas", {}),
+            "candidate_oos_metrics": v66_cal.get("candidate_oos_metrics", {}),
         },
     }
 
@@ -742,6 +757,31 @@ def generate_master_presim_graph() -> dict[str, Any]:
             md_lines.append(
                 f"| `{cname}` | {cmet.get('n_games', 0)} | {cmet.get('brier_score', 0.0):.6f} | {bss_s} | "
                 f"{cmet.get('log_loss', 0.0):.6f} | {cmet.get('accuracy', 0.0):.4f} | {mu_c.get('adaptive_ece', 0.0):.6f} |"
+            )
+
+    cand_map_v66 = v66_cal.get("candidate_oos_metrics") or {}
+    if cand_map_v66:
+        md_lines.extend(
+            [
+                "",
+                "---",
+                "",
+                "## 12. Sovereign V66 Deep Research PRISMA Synthesis & Chronological Walk-Forward Proof",
+                "",
+                f"- **OOS Audit Artifact:** `data/calibration/sovereign_v66_walkforward_oos_calibration_2026.json` (`n_oos_games={v66_cal.get('n_oos_games', 0)}`, `winner={v66_cal.get('selected_winner_model', 'none')}`)",
+                "",
+                "| Model / Calibrator | N | Brier | BSS vs HFA | Log-Loss | Accuracy | Adaptive ECE | SmoothECE |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for cname, cmet in cand_map_v66.items():
+            mu_c = cmet.get("murphy") or {}
+            bss_v = cmet.get("brier_skill_score_vs_hfa")
+            bss_s = f"{bss_v:+.4f}" if isinstance(bss_v, (int, float)) else "-"
+            md_lines.append(
+                f"| `{cname}` | {cmet.get('n_games', 0)} | {cmet.get('brier_score', 0.0):.6f} | {bss_s} | "
+                f"{cmet.get('log_loss', 0.0):.6f} | {cmet.get('accuracy', 0.0):.4f} | "
+                f"{mu_c.get('adaptive_ece', 0.0):.6f} | {cmet.get('smooth_ece', 0.0):.6f} |"
             )
 
     DOC_OUT.parent.mkdir(parents=True, exist_ok=True)

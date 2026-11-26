@@ -6368,3 +6368,4 @@ export * from "./sovereign-v63-openjev2-gpm-cascade-survival.js";
 
 export * from "./nfl/sovereign-v63-frontier-calibration-dag.js";
 export * from "./nfl/sovereign-v64-survival-murphy-dc-bt-ukf.js";
+export * from "./nfl/sovereign-v66-venn-abers-beta-fwl-snaptiming.js";

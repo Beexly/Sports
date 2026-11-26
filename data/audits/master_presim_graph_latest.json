@@ -1,9 +1,9 @@
 {
   "schema": "gse.master_presim_graph_audit.v2",
-  "generated_at_utc": "2026-11-26T05:11:32.793389+00:00",
+  "generated_at_utc": "2026-11-26T05:36:19.935173+00:00",
   "equations_and_kernels": {
-    "max_bk_id": 578,
-    "distinct_bk_ids_count": 254,
+    "max_bk_id": 586,
+    "distinct_bk_ids_count": 262,
     "ts_thousand_equation_total": 10414,
     "ts_load_bearing_count": 8242,
     "ts_categories": {
@@ -642,14 +642,15 @@
     "15L2:evaluateFoundryCorpusSituationalPriors",
     "15O:evaluateSovereignV63FrontierCalibrationAndDag",
     "15P:evaluateSovereignV64SurvivalMurphyDcBtUkf",
+    "15Q:evaluateSovereignV66VennAbersBetaFwlBundle",
     "14E:emitMindFeedRecord"
   ],
   "python_tier_summary": {
     "intelligence.kernels": {
-      "total": 49,
+      "total": 50,
       "RECEIPT_OR_OFFLINE_ONLY": 29,
       "ACTIVE_V61": 9,
-      "ACTIVE_STAGE0_5": 10,
+      "ACTIVE_STAGE0_5": 11,
       "ORPHAN_QUEUE": 1
     },
     "intelligence.coaching": {
@@ -681,8 +682,8 @@
   },
   "ts_summary": {
     "nfl": {
-      "total": 84,
-      "ACTIVE_TS_RUNNER": 23,
+      "total": 85,
+      "ACTIVE_TS_RUNNER": 24,
       "REGISTERED_BRIDGE_ONLY": 58,
       "STANDALONE_OR_INTERNAL": 3
     },
@@ -719,10 +720,10 @@
     "audits": {
       "path": "data/audits",
       "files": 81,
-      "total_mb": 8.52,
+      "total_mb": 8.51,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
-        "data/audits/__pycache__/doctrine.cpython-313.pyc",
+        "data/audits/__pycache__/doctrine.cpython-312.pyc",
         "data/audits/adversarial_reaudit_2026_11_06.md",
         "data/audits/antigravity_portal_workspace_and_posthog_pr1243_receipt_2026_11_06.json",
         "data/audits/autonomous_frontier_harvester_latest.json",
@@ -758,15 +759,15 @@
     },
     "calibration": {
       "path": "data/calibration",
-      "files": 6,
-      "total_mb": 0.03,
+      "files": 7,
+      "total_mb": 0.04,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/calibration/market_calibration_heads_2026.json",
         "data/calibration/multisport_walkforward_heads_2026.json",
         "data/calibration/prop_family_calibration_heads_2026.json",
         "data/calibration/sovereign_v65_walkforward_oos_calibration_2026.json",
-        "data/calibration/textbook_and_real_sportsbook_prop_benchmark_2026.json"
+        "data/calibration/sovereign_v66_walkforward_oos_calibration_2026.json"
       ]
     },
     "cards": {
@@ -828,8 +829,8 @@
         "data/corpus/dfs_lineup_optimization_5000_page_corpus_2026_11_07.json",
         "data/corpus/downloads_20_sovereign_artifacts_2026_11_07.jsonl",
         "data/corpus/grading_feedback_records.jsonl",
-        "data/corpus/inbox-motif/ig-reports/2026-10-29-AM-deep-dive.md",
-        "data/corpus/inbox-motif/ig-reports/2026-10-29-AM.md"
+        "data/corpus/inbox-motif/MANIFEST.md",
+        "data/corpus/inbox-motif/README.md"
       ]
     },
     "corpus_parsed_full": {
@@ -859,27 +860,27 @@
     "dfs": {
       "path": "data/dfs",
       "files": 62,
-      "total_mb": 2.14,
+      "total_mb": 2.12,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
+        "data/dfs/DKSalaries_week9_main_2026-11-08.csv",
+        "data/dfs/DKSalaries_week9_tnf_jax_bal_2026-11-05.csv",
         "data/dfs/Dad_Top20_DK_Upload_FullSlate_Week9_2026_11_08.csv",
         "data/dfs/Dad_Top20_DK_Upload_MainSlate_Week9_2026_11_08.csv",
-        "data/dfs/deep_research_12_domain_dfs_corpus_2026_11_07.json",
-        "data/dfs/deep_research_12_domain_empirical_dfs_dataset_2026_11_07.json",
-        "data/dfs/dk-2026-10-31/DKSalaries-1.csv"
+        "data/dfs/Garrett_20_Archetypes_250k_StressTested_DK_Upload_Week9_2026_11_08.csv"
       ]
     },
     "engine": {
       "path": "data/engine",
-      "files": 735,
-      "total_mb": 312.12,
+      "files": 808,
+      "total_mb": 258.76,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/engine/2026-11-02-MNF-CHI-SEA-SETTLEMENT-AND-LEDGER.md",
         "data/engine/2026-11-09-WEEK9-SUNDAY-SETTLEMENT-AND-LEDGER.md",
-        "data/engine/_espn_week9_scoreboard.json",
-        "data/engine/archive/sanders_conditional_hou_cle_week10_2026_11_13/2026_10_HOU_CLE.sim.json",
-        "data/engine/archive/sanders_conditional_hou_cle_week10_2026_11_13/2026_10_HOU_CLE.trace.json"
+        "data/engine/AUTONOMOUS-AUTHOR-GRAPH-HARVEST-2026-11-03.json",
+        "data/engine/INGESTION-MANIFEST-2026-11-02.json",
+        "data/engine/_espn_week9_scoreboard.json"
       ]
     },
     "equations": {
@@ -904,7 +905,7 @@
     "eval": {
       "path": "data/eval",
       "files": 52,
-      "total_mb": 1.63,
+      "total_mb": 1.62,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
         "data/eval/cycle17_vs_cycle16_oos_nov22_comparison_2026_11_23.json",
@@ -993,9 +994,9 @@
       "samples": [
         "data/gse-dataset/bridge-premises.jsonl",
         "data/gse-dataset/contracts.jsonl",
+        "data/gse-dataset/current/DKSalaries-Week3-SunMon.csv",
         "data/gse-dataset/current/airwave-edges.jsonl",
-        "data/gse-dataset/current/airwave-week3.jsonl",
-        "data/gse-dataset/current/calibration-weights.json"
+        "data/gse-dataset/current/airwave-week3.jsonl"
       ]
     },
     "identity": {
@@ -1011,7 +1012,7 @@
     "live": {
       "path": "data/live",
       "files": 3,
-      "total_mb": 0.26,
+      "total_mb": 0.25,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/live/auto_daily_funnel_drafts.json",
@@ -1092,8 +1093,8 @@
     },
     "nflverse": {
       "path": "data/nflverse",
-      "files": 39382,
-      "total_mb": 9019.21,
+      "files": 207,
+      "total_mb": 253.74,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/nflverse/.gitignore",
@@ -1118,7 +1119,7 @@
     "ops": {
       "path": "data/ops",
       "files": 5,
-      "total_mb": 0.12,
+      "total_mb": 0.11,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
         "data/ops/daily_multisport_audio_and_telegram_receipt_2026.json",
@@ -1183,8 +1184,8 @@
       "total_mb": 0.05,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
-        "data/public_benchmarks/calibbench_adversarial_sample.json",
-        "data/public_benchmarks/README.md"
+        "data/public_benchmarks/README.md",
+        "data/public_benchmarks/calibbench_adversarial_sample.json"
       ]
     },
     "published": {
@@ -1253,11 +1254,11 @@
       "total_mb": 8.43,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
+        "data/snapshots/GSE_HANDOFF_PACK_2026-10-10.md",
         "data/snapshots/dk_submap.json",
         "data/snapshots/espn_prop_bets_bills_rams_2026-10-12.json",
         "data/snapshots/eyi_engineering_2026-10-16/30-NIGHTS-DELIVERED-2026-10-14.md",
-        "data/snapshots/eyi_engineering_2026-10-16/AGENT-WORK-AUDIT-2026-10-14.md",
-        "data/snapshots/eyi_engineering_2026-10-16/FULL_STACK_DELIVERY__9.md"
+        "data/snapshots/eyi_engineering_2026-10-16/AGENT-WORK-AUDIT-2026-10-14.md"
       ]
     },
     "source-atlas": {
@@ -2151,7 +2152,7 @@
         "module": "intelligence.kernels.sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival",
         "stem": "sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival",
         "tier": "ACTIVE_V61",
-        "importer_count": 5,
+        "importer_count": 6,
         "bytes": 42415,
         "bk_min": 563,
         "bk_max": 575,
@@ -2176,7 +2177,7 @@
         "module": "intelligence.kernels.sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast",
         "stem": "sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast",
         "tier": "ACTIVE_STAGE0_5",
-        "importer_count": 4,
+        "importer_count": 5,
         "bytes": 32166,
         "bk_min": 571,
         "bk_max": 578,
@@ -2191,6 +2192,30 @@
           "bk577_media_transcript_turbulence_and_janus_cross_exam",
           "bk578_master_frontier_wave_provenance_and_quarantine_ledger",
           "run_v64_survival_murphy_dc_bt_ukf_showcase"
+        ]
+      },
+      {
+        "path": "intelligence/kernels/sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming.py",
+        "module": "intelligence.kernels.sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming",
+        "stem": "sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming",
+        "tier": "ACTIVE_STAGE0_5",
+        "importer_count": 4,
+        "bytes": 41174,
+        "bk_min": 579,
+        "bk_max": 586,
+        "bk_count": 8,
+        "exports": [
+          "pava_isotonic_non_decreasing",
+          "bk579_inductive_and_cross_venn_abers_calibrate",
+          "bk580_fit_predict_monotone_beta_calibration",
+          "pool_venn_abers_and_beta_log_linear",
+          "bk581_fit_predict_fwl_block_ridge_logistic",
+          "bk582_compute_regime_gated_nfl_interactions",
+          "bk583_smooth_kernel_ece_and_distance_to_calibration",
+          "bk584_multilevel_gamma_snap_timing_variability",
+          "bk585_dynamic_bivariate_count_and_ewma_bt",
+          "bk586_weighted_adaptive_conformal_interval",
+          "run_v66_venn_abers_beta_fwl_smoothece_showcase"
         ]
       },
       {
@@ -6469,7 +6494,7 @@
         "path": "packages/prediction-engine/src/nfl/master-situational-reasoning-aggregator.ts",
         "stem": "master-situational-reasoning-aggregator",
         "status": "ACTIVE_TS_RUNNER",
-        "bytes": 60664
+        "bytes": 62502
       },
       {
         "path": "packages/prediction-engine/src/nfl/mega-sweep-2026-11-06-reasoning-engine.ts",
@@ -6700,6 +6725,12 @@
         "bytes": 16554
       },
       {
+        "path": "packages/prediction-engine/src/nfl/sovereign-v66-venn-abers-beta-fwl-snaptiming.ts",
+        "stem": "sovereign-v66-venn-abers-beta-fwl-snaptiming",
+        "status": "ACTIVE_TS_RUNNER",
+        "bytes": 29267
+      },
+      {
         "path": "packages/prediction-engine/src/nfl/stadium-coordinates-c33.ts",
         "stem": "stadium-coordinates-c33",
         "status": "REGISTERED_BRIDGE_ONLY",
@@ -6787,7 +6818,7 @@
         "path": "packages/prediction-engine/src/nfl/zero-orphan-expected-metrics-bridge.ts",
         "stem": "zero-orphan-expected-metrics-bridge",
         "status": "ACTIVE_TS_RUNNER",
-        "bytes": 44905
+        "bytes": 45194
       }
     ],
     "expected-metrics": [
@@ -7615,5 +7646,174 @@
       "s15s_ngs_skill",
       "pbp_pgwe_luck_rebound"
     ]
+  },
+  "walkforward_oos_calibration_v66": {
+    "available": true,
+    "n_oos_games": 115,
+    "eval_weeks": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_winner_model": "v66_fwl_cross_venn_abers",
+    "v66_vs_v65_deltas": {
+      "brier_delta_vs_v65_best": -0.008805,
+      "logloss_delta_vs_v65_best": -0.018245,
+      "smooth_ece_delta_vs_v65_best": -0.001816,
+      "adaptive_ece_delta_vs_v65_best": -0.053164,
+      "accuracy_delta_vs_v65_best": 0.02609,
+      "mean_venn_abers_epistemic_width": 0.417894
+    },
+    "candidate_oos_metrics": {
+      "causal_hfa_base_rate": {
+        "n_games": 115,
+        "brier_score": 0.254549,
+        "brier_skill_score_vs_hfa": 0.0,
+        "log_loss": 0.706633,
+        "accuracy": 0.41739,
+        "wins_k": 48,
+        "clopper_pearson_95_lcb": 0.339712,
+        "smooth_ece": 0.03135973,
+        "laplace_kernel_ce": 0.05579166,
+        "murphy": {
+          "reliability": 0.060137,
+          "resolution": 0.052586,
+          "uncertainty": 0.249698,
+          "within_bin_residual": -0.0027,
+          "adaptive_ece": 0.211058
+        }
+      },
+      "v65_unconstrained_l2_logit": {
+        "n_games": 115,
+        "brier_score": 0.225004,
+        "brier_skill_score_vs_hfa": 0.116065,
+        "log_loss": 0.645923,
+        "accuracy": 0.61739,
+        "wins_k": 71,
+        "clopper_pearson_95_lcb": 0.536838,
+        "smooth_ece": 0.03516919,
+        "laplace_kernel_ce": 0.03499648,
+        "murphy": {
+          "reliability": 0.012675,
+          "resolution": 0.034698,
+          "uncertainty": 0.249698,
+          "within_bin_residual": -0.002671,
+          "adaptive_ece": 0.105944
+        }
+      },
+      "v65_sign_consistent_nonneg_l2_logit": {
+        "n_games": 115,
+        "brier_score": 0.225415,
+        "brier_skill_score_vs_hfa": 0.114451,
+        "log_loss": 0.646712,
+        "accuracy": 0.62609,
+        "wins_k": 72,
+        "clopper_pearson_95_lcb": 0.545691,
+        "smooth_ece": 0.04377477,
+        "laplace_kernel_ce": 0.0383946,
+        "murphy": {
+          "reliability": 0.022097,
+          "resolution": 0.044387,
+          "uncertainty": 0.249698,
+          "within_bin_residual": -0.001992,
+          "adaptive_ece": 0.130865
+        }
+      },
+      "v65_rating_kernels_only_l2_logit": {
+        "n_games": 115,
+        "brier_score": 0.228594,
+        "brier_skill_score_vs_hfa": 0.101966,
+        "log_loss": 0.654183,
+        "accuracy": 0.62609,
+        "wins_k": 72,
+        "clopper_pearson_95_lcb": 0.545691,
+        "smooth_ece": 0.03199747,
+        "laplace_kernel_ce": 0.03720586,
+        "murphy": {
+          "reliability": 0.015162,
+          "resolution": 0.034698,
+          "uncertainty": 0.249698,
+          "within_bin_residual": -0.001569,
+          "adaptive_ece": 0.102734
+        }
+      },
+      "v66_fwl_block_ridge_bll": {
+        "n_games": 115,
+        "brier_score": 0.222004,
+        "brier_skill_score_vs_hfa": 0.127851,
+        "log_loss": 0.639125,
+        "accuracy": 0.64348,
+        "wins_k": 74,
+        "clopper_pearson_95_lcb": 0.563471,
+        "smooth_ece": 0.04299083,
+        "laplace_kernel_ce": 0.03445175,
+        "murphy": {
+          "reliability": 0.010886,
+          "resolution": 0.034698,
+          "uncertainty": 0.249698,
+          "within_bin_residual": -0.003881,
+          "adaptive_ece": 0.091344
+        }
+      },
+      "v66_fwl_monotone_beta": {
+        "n_games": 115,
+        "brier_score": 0.223517,
+        "brier_skill_score_vs_hfa": 0.121911,
+        "log_loss": 0.642045,
+        "accuracy": 0.62609,
+        "wins_k": 72,
+        "clopper_pearson_95_lcb": 0.545691,
+        "smooth_ece": 0.04596854,
+        "laplace_kernel_ce": 0.03855068,
+        "murphy": {
+          "reliability": 0.012304,
+          "resolution": 0.035484,
+          "uncertainty": 0.249698,
+          "within_bin_residual": -0.003,
+          "adaptive_ece": 0.095076
+        }
+      },
+      "v66_fwl_cross_venn_abers": {
+        "n_games": 115,
+        "brier_score": 0.216199,
+        "brier_skill_score_vs_hfa": 0.150657,
+        "log_loss": 0.627678,
+        "accuracy": 0.64348,
+        "wins_k": 74,
+        "clopper_pearson_95_lcb": 0.563471,
+        "smooth_ece": 0.03335278,
+        "laplace_kernel_ce": 0.03345659,
+        "murphy": {
+          "reliability": 0.006317,
+          "resolution": 0.037586,
+          "uncertainty": 0.249698,
+          "within_bin_residual": -0.00223,
+          "adaptive_ece": 0.05278
+        }
+      },
+      "v66_fwl_venn_abers_beta_logpool": {
+        "n_games": 115,
+        "brier_score": 0.220715,
+        "brier_skill_score_vs_hfa": 0.132915,
+        "log_loss": 0.636565,
+        "accuracy": 0.62609,
+        "wins_k": 72,
+        "clopper_pearson_95_lcb": 0.545691,
+        "smooth_ece": 0.0447138,
+        "laplace_kernel_ce": 0.03744766,
+        "murphy": {
+          "reliability": 0.012907,
+          "resolution": 0.038621,
+          "uncertainty": 0.249698,
+          "within_bin_residual": -0.003268,
+          "adaptive_ece": 0.093697
+        }
+      }
+    }
   }
 }
