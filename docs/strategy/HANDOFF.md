@@ -5,6 +5,20 @@ next role must do.
 
 ---
 
+## 2026-11-26 (OpenAlex Official CLI v0.3.2, Streamable HTTP MCP Connector, Credential Scrub & V66 Resolve-First Harvest)
+
+- **What changed**:
+  - Scrubbed all 5 legacy hardcoded OpenAlex API key occurrences and Windows paths from `scripts/ops/harvest_openalex_arxiv_master.py`, `scripts/ops/scrape_openalex_academic_corpus.py`, `scripts/ops/scrape_openalex_nfl_corpus.py`, `scripts/ops/quad_engine_live_edge_researcher.py`, and `docs/arxiv-program/research/2026-10-28/OPENALEX_ARXIV_NFL_COACHING_SCHEME_FIT_CORPUS.md`, migrating authentication strictly to untracked `$OPENALEX_API_KEY` (`0600` `.env.local` / `~/.env`) and documenting `# OPENALEX_API_KEY=` in `.env.example`.
+  - Installed & verified `openalex-official` CLI (`v0.3.2`), registered the official OpenAlex Streamable HTTP MCP server (`https://mcp.openalex.org/mcp`, 17 tools: 12 read + 5 author curation) in `.mcp.json`, and added `include_openalex_extensions` (`gse_openalex_connector_and_cli_status`, `gse_openalex_search_harvested_v66_corpus`) to `intelligence/mcp/gse_intelligence_mcp_server.py`.
+  - Created `scripts/ops/gse_openalex_cli_and_mcp_harvester.py` implementing `literature-search-openalex` Resolve-First (`resolve -> filter`) workflows, `openalex download --ids` parallel checkpointed verification, `Accept: text/markdown` agent record twin probes, and fail-closed `assert_no_key_leak` checks.
+  - Registered `supp-2026-openalex-daily-api-and-mcp` (`APPROVED_LIVE`, `$1.00/day` / `$365/yr` non-dilutive daily research allowance, `total_programs: 131`) plus `openalex` CLI, `openalex_mcp`, `OPENALEX_API_KEY`, and `api_key=` leak pattern in `scripts/ops/gse_ecosystem_connectors_and_credits_auditor.py` and `data/ops/startup_credits_partners_and_connectors_master_2026.json`.
+- **What was proven**:
+  - Verified all `6/6` foundational Sovereign V66/V66-Props DOIs (`Vovk & Petej` Venn-Abers `W2232432533`, `Kull et al. 2017` Beta Calibration `W2773235741`, `Karlis & Ntzoufras 2003` Bivariate Poisson `W2172229041`, `Cattelan, Varin & Firth 2013` Dynamic BT `W1588819017`, `Koopman & Lit 2015` Dynamic Bivariate Poisson `W1480768621`, `Yurko et al. 2019` nflWAR `W2787615756`), harvested `67` unique works (`63` net-new vs Oct 28 corpus) across 5 resolved OpenAlex topics (`T12072`, `T11674`, `T10136`, `T11246`), verified `10/10` parallel CLI `W*.json` downloads, and wrote `data/engine/openalex_v66_cli_harvest_2026_11_26.json`, `docs/data-sources/research/2026-11-26/OPENALEX-CLI-MCP-CONNECTOR-AND-V66-HARVEST-2026-11-26.md`, and `brain/feeds/2026-11-26/trainer_feed_openalex_v66_cli_harvest_2026_11_26.jsonl`.
+- **What was NOT done**: Sacred files (`brain/mind.jsonl`, `pbp_2026_w1_w10.parquet`, `pbp_2026_w1_w11.parquet`, `active_sniper_card.json`) and public feature gates left untouched; zero full-text copyrighted PDFs redistributed.
+- **Next role must do**: Use `scripts/ops/gse_openalex_cli_and_mcp_harvester.py` or the `openalex` MCP connector (`https://mcp.openalex.org/mcp`) with `OPENALEX_API_KEY` from untracked `.env.local` for future scholarly corpus harvests.
+
+---
+
 ## 2026-11-26 (Sovereign V66-Props End-to-End Upgrade: BK-579P..BK-586P, 607 Kernels, -112.2 bps OOS Brier, -69.0% SmoothECE & Runpod 100 GB Global Volume)
 
 - **What changed**:

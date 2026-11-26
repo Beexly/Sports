@@ -3,7 +3,7 @@
 ## 1. Executive Summary & Reconciliation Metrics
 
 - **Generated UTC**: `2026-10-29T00:53:54.911515+00:00`
-- **OpenAlex API Key Used**: `vl5mztSmzowNO9S0khTkEt` (`19` domain queries across 4th-down MDP, schemes/shells, NGS tracking, turf/injury biomechanics, and Bayesian/copula calibration)
+- **OpenAlex API Key Used**: `$OPENALEX_API_KEY` (authenticated via env; `19` domain queries across 4th-down MDP, schemes/shells, NGS tracking, turf/injury biomechanics, and Bayesian/copula calibration)
 - **arXiv Atom API Queries**: `5` queries across NFL tracking, coaching MDP/RL, tactical GNN/Transformers, and Bayesian/copula markets
 - **Existing `docs/arxiv-program/` Files Reconciled**: `1784` files (`2446` canonical unique keys verified against `scripts/verify-corpus-count.py`)
 - **Total Verified & Disambiguated NFL Coaching / Scheme-Fit / Game-Flow Works**: **`761`**

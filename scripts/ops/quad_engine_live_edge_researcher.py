@@ -36,7 +36,7 @@ COACHING_DIR = REPO_ROOT / "intelligence" / "coaching" / "data"
 OUT_JSON = REPO_ROOT / "data" / "engine" / "quad_engine_live_edge_hunt_2026_10_29.json"
 OUT_MD = REPO_ROOT / "docs" / "engine" / "research" / "2026-10-29" / "QUAD-ENGINE-MATHEMATICAL-EDGE-DOSSIER-2026-10-29.md"
 
-OPENALEX_API_KEY = "vl5mztSmzowNO9S0khTkEt"
+OPENALEX_API_KEY = os.environ.get("OPENALEX_API_KEY", "").strip()
 HEADERS = {
     "User-Agent": "GalaxySportsEdge-QuadEngine/5.3.0 (mailto:garrett@galaxysportsedge.com)"
 }

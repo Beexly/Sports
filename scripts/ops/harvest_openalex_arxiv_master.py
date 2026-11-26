@@ -3,7 +3,7 @@ Master Harvester & Literature Feed Builder: OpenAlex + arXiv NFL Coaching,
 Scheme-Fit, Next Gen Tracking, Injury Biomechanics & Causal Game-Flow Corpus.
 
 Queries:
-1. OpenAlex API (`https://api.openalex.org/works?api_key=vl5mztSmzowNO9S0khTkEt&...`)
+1. OpenAlex API (`https://api.openalex.org/works?api_key=$OPENALEX_API_KEY&...`)
    with full `abstract_inverted_index` reconstruction across 5 domain families (a-e).
 2. arXiv Atom API (`http://export.arxiv.org/api/query?...`) across NFL tracking,
    coaching MDP/RL, scheme/tactical GNN/Transformer, and causal/Bayesian game flow.
@@ -30,8 +30,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path(r"C:\Users\Garrett\Sports")
-OPENALEX_API_KEY = "vl5mztSmzowNO9S0khTkEt"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+OPENALEX_API_KEY = os.environ.get("OPENALEX_API_KEY", "").strip()
 HEADERS = {
     "User-Agent": "GalaxySportsEdge-Engine/1.0 (mailto:garrett@galaxysportsedge.com)"
 }
@@ -914,7 +914,7 @@ def main() -> int:
         "## 1. Executive Summary & Reconciliation Metrics",
         "",
         f"- **Generated UTC**: `{now}`",
-        f"- **OpenAlex API Key Used**: `vl5mztSmzowNO9S0khTkEt` (`{len(OPENALEX_QUERIES)}` domain queries across 4th-down MDP, schemes/shells, NGS tracking, turf/injury biomechanics, and Bayesian/copula calibration)",
+        f"- **OpenAlex API Key Used**: `$OPENALEX_API_KEY` (`{len(OPENALEX_QUERIES)}` domain queries across 4th-down MDP, schemes/shells, NGS tracking, turf/injury biomechanics, and Bayesian/copula calibration)",
         f"- **arXiv Atom API Queries**: `{len(ARXIV_QUERIES)}` queries across NFL tracking, coaching MDP/RL, tactical GNN/Transformers, and Bayesian/copula markets",
         f"- **Existing `docs/arxiv-program/` Files Reconciled**: `{existing_file_count}` files (`{len(existing_keys['canonical_unique'])}` canonical unique keys verified against `scripts/verify-corpus-count.py`)",
         f"- **Total Verified & Disambiguated NFL Coaching / Scheme-Fit / Game-Flow Works**: **`{len(final_records)}`**",

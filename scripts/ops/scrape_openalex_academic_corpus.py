@@ -4,7 +4,10 @@ import json
 import time
 import os
 
-api_key = "vl5mztSmzowNO9S0khTkEt"
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+api_key = os.environ.get("OPENALEX_API_KEY", "").strip()
 headers = {
     'User-Agent': 'GalaxySportsEdge-Engine/1.0 (mailto:garrett@galaxysportsedge.com)'
 }
@@ -18,7 +21,7 @@ queries = [
     "referee bias crowd noise sports"
 ]
 
-out_dir = r"C:\Users\Garrett\Sports\docs\arxiv-program\research\2026-10-17"
+out_dir = str(REPO_ROOT / "docs" / "arxiv-program" / "research" / "2026-10-17")
 os.makedirs(out_dir, exist_ok=True)
 
 all_openalex_works = {}

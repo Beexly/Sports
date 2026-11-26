@@ -1426,6 +1426,25 @@ class GSEIntelligenceMCPServer:
                             },
                         },
                     },
+                    {
+                        "name": "gse_openalex_connector_and_cli_status",
+                        "description": "Inspect OpenAlex Streamable HTTP MCP configuration (https://mcp.openalex.org/mcp, 17 tools), openalex-official CLI availability, and harvested V66 scholarly corpus telemetry without exposing credentials.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                        },
+                    },
+                    {
+                        "name": "gse_openalex_search_harvested_v66_corpus",
+                        "description": "Search the verified OpenAlex Sovereign V66/V66-Props scholarly harvest (conformal/Venn-Abers, FWL/ridge, bivariate Poisson/BT, NFL tracking, athlete injury survival) with full OpenAlex URL provenance.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "query": {"type": "string", "default": "Venn-Abers"},
+                                "limit": {"type": "integer", "default": 5},
+                            },
+                        },
+                    },
                 ]
             )
         return tools
@@ -3163,6 +3182,50 @@ class GSEIntelligenceMCPServer:
                 query=str(arguments.get("query") or ""),
                 filter_expr=str(arguments.get("filter_expr") or ""),
             )
+        elif name == "gse_openalex_connector_and_cli_status":
+            mcp_cfg = json.loads((REPO_ROOT / ".mcp.json").read_text(encoding="utf-8")) if (REPO_ROOT / ".mcp.json").is_file() else {}
+            oa_srv = (mcp_cfg.get("mcpServers") or {}).get("openalex") or {}
+            harvest_path = REPO_ROOT / "data" / "engine" / "openalex_v66_cli_harvest_2026_11_26.json"
+            harvest_meta: Dict[str, Any] = {}
+            if harvest_path.is_file():
+                hdata = json.loads(harvest_path.read_text(encoding="utf-8"))
+                harvest_meta = {
+                    "schema": hdata.get("schema"),
+                    "total_unique_works_harvested": hdata.get("total_unique_works_harvested", 0),
+                    "net_new_works_vs_oct28_corpus": hdata.get("net_new_works_vs_oct28_corpus", 0),
+                    "cli_downloaded_json_count": (hdata.get("cli_bulk_download_proof") or {}).get("downloaded_json_count", 0),
+                }
+            res = {
+                "ok": True,
+                "openalex_streamable_http_mcp_configured": oa_srv.get("url") == "https://mcp.openalex.org/mcp",
+                "openalex_mcp_url": oa_srv.get("url", ""),
+                "harvest_summary": harvest_meta,
+            }
+        elif name == "gse_openalex_search_harvested_v66_corpus":
+            q = str(arguments.get("query", "Venn-Abers")).strip().lower()
+            lim = max(1, min(25, int(arguments.get("limit", 5))))
+            harvest_path = REPO_ROOT / "data" / "engine" / "openalex_v66_cli_harvest_2026_11_26.json"
+            works = (
+                json.loads(harvest_path.read_text(encoding="utf-8")).get("works", [])
+                if harvest_path.is_file()
+                else []
+            )
+            hits = [
+                {
+                    "work_id": w.get("work_id"),
+                    "title": w.get("title"),
+                    "year": w.get("publication_year"),
+                    "cited_by_count": w.get("cited_by_count"),
+                    "pillar_id": w.get("pillar_id"),
+                    "openalex_url": w.get("openalex_url"),
+                }
+                for w in works
+                if not q
+                or q in str(w.get("title", "")).lower()
+                or q in str(w.get("abstract_excerpt", "")).lower()
+                or q in str(w.get("pillar_id", "")).lower()
+            ][:lim]
+            res = {"ok": True, "query": q, "count": len(hits), "results": hits}
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 
