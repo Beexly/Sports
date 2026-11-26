@@ -472,6 +472,7 @@ def verify_official_confidence_cards(cards: list[Path] | None = None) -> None:
             raise RuntimeError(f"GUARD_FAIL: Missing valid 64-char master_bundle_sha256 in {card_path.name}")
         if int(data.get("week") or 0) >= 12 or "execution_receipt" in data:
             verify_execution_receipt(data.get("execution_receipt"), card_path.name, require_zero_book=True)
+        is_post_gb_lar_card = not card_path.name.endswith("2026_11_25.json")
         for pick in data.get("official_tracked_single_confidence_picks") or []:
             conf = str(pick.get("confidence") or "").strip()
             m_conf = CONFIDENCE_SLASH_RE.fullmatch(conf)
@@ -481,6 +482,19 @@ def verify_official_confidence_cards(cards: list[Path] | None = None) -> None:
                 raise RuntimeError(
                     f"GUARD_FAIL: Pick {pick.get('pick_id')} confidence '{conf}' exceeds calibrated 78/100 ceiling in {card_path.name}"
                 )
+            if is_post_gb_lar_card and pick.get("sniper_stage5_eligible") is False:
+                raise RuntimeError(
+                    f"GUARD_FAIL: Pick {pick.get('pick_id')} has sniper_stage5_eligible=False in {card_path.name}"
+                )
+        if is_post_gb_lar_card:
+            for parlay in data.get("official_tracked_parlays") or []:
+                for leg in parlay.get("legs") or []:
+                    am_odds = leg.get("american_odds")
+                    leg_kind = str(leg.get("kind") or leg.get("anchor_kind") or "").lower()
+                    if isinstance(am_odds, (int, float)) and am_odds <= -300 and "player" in leg_kind and "over" in leg_kind:
+                        raise RuntimeError(
+                            f"GUARD_FAIL: Parlay {parlay.get('parlay_id')} uses -300+ player OVER anchor ({am_odds}) in {card_path.name}"
+                        )
 
         # Strict v2 Compiler + Stage-5 Anti-Grift + 1.50u Cluster Cap enforcement
         is_repo_engine_card = card_path.resolve().parent == (REPO_ROOT / "data" / "engine").resolve()

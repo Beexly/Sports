@@ -424,3 +424,138 @@ def summarize_postop_numeric_dataset(csv_path: Path) -> dict[str, Any]:
         "bmi_mean": round(float(bmi.mean()), 2) if len(bmi) else None,
         "frailty_cfs_mean": round(float(cfs.mean()), 2) if len(cfs) else None,
     }
+
+
+# ---------------------------------------------------------------------------
+# 5. Sovereign V66-Props Upgrade: Biomechanical Trench/Route Swap-Antisymmetry
+#    & Cross Venn-Abers + Monotone Beta Sharp-Prop Calibration (`BK-579P..BK-585P`)
+# ---------------------------------------------------------------------------
+def compute_v66_ot_wr_cb_prop_trench_matchup(
+    dl_neg_log_t1: float = 1.15,
+    ot_early_pressure_share_2p5s: float = 0.045,
+    opp_ol_starters_out: int = 0,
+    own_dl_starters_out: int = 0,
+    wr_braking_power_index: float = 18.0,
+    wr_speed_cut_retention: float = 0.78,
+    cb_hip_turn_rads: float = 3.20,
+    cb_hip_dir_alignment: float = 0.85,
+    man_coverage_rate: float = 0.30,
+    own_kicker_skill_z: float = 0.0,
+    opp_kicker_skill_z: float = 0.0,
+    wind_mph: float = 0.0,
+    is_indoor: bool = True,
+    player_rest_days: float = 7.0,
+    opp_rest_days: float = 7.0,
+    base_snap_share: float = 0.68,
+) -> dict[str, float]:
+    """Sovereign V66-Props (`BK-582P`): Convert Wave T BDB27 tracking & OT `<2.5s` early-pressure
+    metrics into standardized z-scores and strictly swap-antisymmetric prop matchup interactions.
+    """
+    from intelligence.kernels.sovereign_v66_props_fwl_venn_abers_bivariate_engine import (
+        bk582_props_swap_antisymmetric_interactions,
+    )
+
+    # Standardize Wave T biomechanics around empirical NFL league baselines
+    edge_z = (float(dl_neg_log_t1) - 1.15) / 0.25
+    # Higher OT early_pressure_share_2p5s = weaker pass block -> lower ot_pass_block_z
+    ot_z = (0.045 - float(ot_early_pressure_share_2p5s)) / 0.020
+    wr_z = 0.55 * ((float(wr_braking_power_index) - 18.0) / 6.0) + 0.45 * (
+        (float(wr_speed_cut_retention) - 0.78) / 0.12
+    )
+    cb_z = 0.60 * ((float(cb_hip_turn_rads) - 3.20) / 0.80) + 0.40 * (
+        (float(cb_hip_dir_alignment) - 0.85) / 0.10
+    )
+
+    ix = bk582_props_swap_antisymmetric_interactions(
+        wr_separation_z=wr_z,
+        cb_coverage_grade_z=cb_z,
+        man_coverage_rate=man_coverage_rate,
+        edge_prwr_z=edge_z,
+        ot_pass_block_z=ot_z,
+        opp_ol_starters_out=opp_ol_starters_out,
+        own_dl_starters_out=own_dl_starters_out,
+        own_kicker_skill_z=own_kicker_skill_z,
+        opp_kicker_skill_z=opp_kicker_skill_z,
+        wind_mph=wind_mph,
+        is_indoor=is_indoor,
+        player_rest_days=player_rest_days,
+        opp_rest_days=opp_rest_days,
+        base_snap_share=base_snap_share,
+    )
+    # Causal OT <2.5s early-pressure EPA penalty (-0.750 EPA diff scaled by pressure excess)
+    early_pressure_epa_penalty = -0.750 * max(0.0, float(ot_early_pressure_share_2p5s) - 0.035) * (
+        1.0 + 0.25 * max(0, int(opp_ol_starters_out))
+    )
+    return {
+        **ix,
+        "edge_getoff_z": round(edge_z, 6),
+        "ot_pass_block_z": round(ot_z, 6),
+        "wr_kinetics_z": round(wr_z, 6),
+        "cb_hip_coverage_z": round(cb_z, 6),
+        "ot_early_pressure_epa_penalty": round(early_pressure_epa_penalty, 6),
+    }
+
+
+def calibrate_sharp_props_v66_venn_abers_beta(
+    cal_raw_over_probs: list[float] | np.ndarray,
+    cal_over_outcomes: list[int | float] | np.ndarray,
+    query_raw_over_probs: list[float] | np.ndarray,
+    cal_fold_weeks: list[int] | None = None,
+    pinnacle_close_over_Decimal: list[float] | None = None,
+    pinnacle_close_under_Decimal: list[float] | None = None,
+) -> dict[str, Any]:
+    """Sovereign V66-Props (`BK-579P + BK-580P + BK-583`): Calibrate sharp/model player-prop
+    probabilities via Cross-Venn-Abers `[p0, p1]` + Identity-Anchored Monotone Beta + SmoothECE,
+    with optional Power/Shin de-vigged Pinnacle benchmark comparison.
+    """
+    from intelligence.kernels.sovereign_v66_props_fwl_venn_abers_bivariate_engine import (
+        calibrate_v66_prop_projection,
+    )
+    from intelligence.kernels.sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming import (
+        bk583_smooth_kernel_ece_and_distance_to_calibration,
+    )
+
+    cal_p = [float(v) for v in cal_raw_over_probs]
+    cal_y = [1.0 if float(v) >= 0.5 else 0.0 for v in cal_over_outcomes]
+    q_p = [float(v) for v in query_raw_over_probs]
+
+    v66_cal = calibrate_v66_prop_projection(
+        cal_raw_probs=cal_p,
+        cal_over_labels=cal_y,
+        query_raw_probs=q_p,
+        cal_fold_weeks=cal_fold_weeks,
+    )
+    cal_self = calibrate_v66_prop_projection(
+        cal_raw_probs=cal_p,
+        cal_over_labels=cal_y,
+        query_raw_probs=cal_p,
+        cal_fold_weeks=cal_fold_weeks,
+    )
+    sm_raw = bk583_smooth_kernel_ece_and_distance_to_calibration(cal_p, cal_y)
+    sm_v66 = bk583_smooth_kernel_ece_and_distance_to_calibration(cal_self["p_over_pooled"], cal_y)
+
+    pin_edges: list[float] = []
+    if (
+        pinnacle_close_over_Decimal is not None
+        and pinnacle_close_under_Decimal is not None
+        and len(pinnacle_close_over_Decimal) == len(q_p)
+    ):
+        for idx, p_ov in enumerate(v66_cal["p_over_pooled"]):
+            imp_o = 1.0 / max(1.01, float(pinnacle_close_over_Decimal[idx]))
+            imp_u = 1.0 / max(1.01, float(pinnacle_close_under_Decimal[idx]))
+            fair_o, _ = devig_shin(imp_o, imp_u)
+            pin_edges.append(round(float(p_ov) - float(fair_o), 6))
+
+    return {
+        "engine": "SOVEREIGN_V66_PROPS_WAVE_T_SHARP_CALIBRATOR",
+        "raw_smooth_ece": sm_raw["smooth_ece"],
+        "v66_calibrated_smooth_ece": sm_v66["smooth_ece"],
+        "venn_abers_mode": v66_cal["venn_abers"]["mode"],
+        "mean_epistemic_width": v66_cal["venn_abers"]["mean_epistemic_width"],
+        "p_over_calibrated": v66_cal["p_over_pooled"],
+        "p0_lower": v66_cal["venn_abers"]["p0_lower"],
+        "p1_upper": v66_cal["venn_abers"]["p1_upper"],
+        "stage5_decisions": v66_cal["stage5_decisions"],
+        "edges_vs_shin_pinnacle": pin_edges,
+    }
+

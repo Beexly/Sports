@@ -475,10 +475,17 @@ def build_causal_player_week_frame(
         opp_pass_yds=("passing_yards", "sum"),
         opp_comps=("completions", "sum"),
     ).sort_values(["season", "opp_n", "position", "week"])
-    for c in ("opp_rec_yds", "opp_recs", "opp_rush_yds", "opp_carries", "opp_pass_yds", "opp_comps"):
-        opp_pos[f"lag_{c}"] = opp_pos.groupby(["season", "opp_n", "position"])[c].transform(
-            lambda s: s.shift(1).expanding().mean()
-        )
+    opp_stat_cols = ["opp_rec_yds", "opp_recs", "opp_rush_yds", "opp_carries", "opp_pass_yds", "opp_comps"]
+    opp_sh = opp_pos.groupby(["season", "opp_n", "position"], sort=False)[opp_stat_cols].shift(1)
+    opp_lags = (
+        opp_sh.groupby([opp_pos["season"], opp_pos["opp_n"], opp_pos["position"]], sort=False)
+        .expanding()
+        .mean()
+        .reset_index(level=[0, 1, 2], drop=True)
+        .sort_index()
+        .add_prefix("lag_")
+    )
+    opp_pos = pd.concat([opp_pos, opp_lags], axis=1)
     lg_pos = opp_pos.groupby(["season", "week", "position"])[
         ["lag_opp_rec_yds", "lag_opp_recs", "lag_opp_rush_yds", "lag_opp_carries", "lag_opp_pass_yds", "lag_opp_comps"]
     ].transform("mean")
@@ -518,10 +525,12 @@ def build_causal_player_week_frame(
             def_press=("def_pressures", "sum"),
             def_mt=("def_missed_tackles", "sum"),
             def_tkl=("def_tackles_combined", "sum"),
-        ).sort_values(["season", "team_n", "week"])
-        ad_tm_wk["gp_d"] = ad_tm_wk.groupby(["season", "team_n"])["week"].transform(lambda s: np.arange(len(s)))
-        for c in ("def_yds", "def_tgts", "def_cmps", "def_press", "def_mt", "def_tkl"):
-            ad_tm_wk[f"cum_{c}"] = ad_tm_wk.groupby(["season", "team_n"])[c].transform(lambda s: s.shift(1).cumsum())
+        ).sort_values(["season", "team_n", "week"]).reset_index(drop=True)
+        ad_tm_wk["gp_d"] = ad_tm_wk.groupby(["season", "team_n"], sort=False).cumcount()
+        ad_stat_cols = ["def_yds", "def_tgts", "def_cmps", "def_press", "def_mt", "def_tkl"]
+        ad_sh = ad_tm_wk.groupby(["season", "team_n"], sort=False)[ad_stat_cols].shift(1)
+        ad_cums = ad_sh.groupby([ad_tm_wk["season"], ad_tm_wk["team_n"]], sort=False).cumsum().add_prefix("cum_")
+        ad_tm_wk = pd.concat([ad_tm_wk, ad_cums], axis=1)
         ad_tm_wk["opp_ypt"] = ((ad_tm_wk["cum_def_yds"] + 350.0) / (ad_tm_wk["cum_def_tgts"] + 50.0)).fillna(7.0)
         ad_tm_wk["opp_cmp"] = ((ad_tm_wk["cum_def_cmps"] + 32.0) / (ad_tm_wk["cum_def_tgts"] + 50.0)).fillna(0.64)
         ad_tm_wk["opp_press_pg"] = ((ad_tm_wk["cum_def_press"] + 36.0) / (ad_tm_wk["gp_d"] + 3.0)).fillna(12.0)
@@ -544,24 +553,39 @@ def build_causal_player_week_frame(
 
     # Strictly shifted per-player expanding/rolling metrics within season (zero week-W leakage)
     df = df.sort_values(["season", "nk", "week"]).reset_index(drop=True)
-    grp = df.groupby(["season", "nk"])
-    lag_cols: dict[str, pd.Series] = {}
-    for col in _STAT_LAG_COLS:
-        if col not in df.columns:
-            continue
-        lag_cols[f"szn_{col}"] = grp[col].transform(lambda s: s.shift(1).expanding().mean())
-        lag_cols[f"l3_{col}"] = grp[col].transform(lambda s: s.shift(1).rolling(3, min_periods=1).mean())
-        lag_cols[f"med_{col}"] = grp[col].transform(lambda s: s.shift(1).expanding().median())
-    lag_cols["lag_gp"] = grp["week"].transform(lambda s: np.arange(len(s)))
-    df = pd.concat([df, pd.DataFrame(lag_cols, index=df.index)], axis=1)
+    present_lag_cols = [col for col in _STAT_LAG_COLS if col in df.columns]
+    if present_lag_cols:
+        sh = df.groupby(["season", "nk"], sort=False)[present_lag_cols].shift(1)
+        g_sh = sh.groupby([df["season"], df["nk"]], sort=False)
+        szn_df = g_sh.expanding().mean().reset_index(level=[0, 1], drop=True).sort_index().add_prefix("szn_")
+        l3_df = g_sh.rolling(3, min_periods=1).mean().reset_index(level=[0, 1], drop=True).sort_index().add_prefix("l3_")
+        med_df = g_sh.expanding().median().reset_index(level=[0, 1], drop=True).sort_index().add_prefix("med_")
+        df = pd.concat([df, szn_df, l3_df, med_df], axis=1)
+    df["lag_gp"] = df.groupby(["season", "nk"], sort=False).cumcount()
 
     # Causal team-level FTN charting tendencies strictly lagged by 1 week
     if "ftn_game_motion" in df.columns:
         tm_ftn = df[["season", "week", "team_n", "ftn_game_box", "ftn_game_motion", "ftn_game_pa", "ftn_game_blitz"]].drop_duplicates(
             subset=["season", "week", "team_n"]
-        ).sort_values(["season", "team_n", "week"])
-        for fc, outc in (("ftn_game_motion", "lag_tm_motion"), ("ftn_game_pa", "lag_tm_pa"), ("ftn_game_box", "lag_opp_box"), ("ftn_game_blitz", "lag_opp_blitz")):
-            tm_ftn[outc] = tm_ftn.groupby(["season", "team_n"])[fc].transform(lambda s: s.shift(1).expanding().mean())
+        ).sort_values(["season", "team_n", "week"]).reset_index(drop=True)
+        ftn_cols = ["ftn_game_motion", "ftn_game_pa", "ftn_game_box", "ftn_game_blitz"]
+        ftn_sh = tm_ftn.groupby(["season", "team_n"], sort=False)[ftn_cols].shift(1)
+        ftn_lags = (
+            ftn_sh.groupby([tm_ftn["season"], tm_ftn["team_n"]], sort=False)
+            .expanding()
+            .mean()
+            .reset_index(level=[0, 1], drop=True)
+            .sort_index()
+            .rename(
+                columns={
+                    "ftn_game_motion": "lag_tm_motion",
+                    "ftn_game_pa": "lag_tm_pa",
+                    "ftn_game_box": "lag_opp_box",
+                    "ftn_game_blitz": "lag_opp_blitz",
+                }
+            )
+        )
+        tm_ftn = pd.concat([tm_ftn, ftn_lags], axis=1)
         df = df.merge(tm_ftn[["season", "week", "team_n", "lag_tm_motion", "lag_tm_pa"]], on=["season", "week", "team_n"], how="left")
         df = df.merge(
             tm_ftn[["season", "week", "team_n", "lag_opp_box", "lag_opp_blitz"]].rename(columns={"team_n": "opp_n"}),

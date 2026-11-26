@@ -1,10 +1,10 @@
 # GSE MASTER PRE-GAME & PRE-SIMULATION COMPLETE GRAPH, EQUATION INVENTORY & GAP AUDIT (2026-11-25)
 
-- **Generated (UTC):** `2026-11-26T06:27:15.541051+00:00`
+- **Generated (UTC):** `2026-11-26T06:39:51.709097+00:00`
 - **Sovereign Kernels Indexed:** `BK-01 .. BK-586` (`262` distinct BK tags on disk; includes **V62 `BK-557..562`**, **V63 `BK-563..570`**, **V64 `BK-571..578`**, **V66 `BK-579..586`**)
 - **Equation Matrices:** Python `12304` (`equation_executable_catalog_12304.json`) + TS `10414` (`8242` load-bearing across `288`-bit router)
-- **Live Situational Radar & Rules:** `37` signals (`9` families, Py+TS 1:1 parity) + `81` anti-misleading-stat rules (`x-situational-80-rules.ts`) + `32` TS Aggregator Streams (`15A..15P`) + `26` Reasoning Layers (`L01..L26`)
-- **Data Lake (`data/*`):** `54` top-level directories across `77539` files (`11899.89 MB`)
+- **Live Situational Radar & Rules:** `37` signals (`9` families, Py+TS 1:1 parity) + `81` anti-misleading-stat rules (`x-situational-80-rules.ts`) + `33` TS Aggregator Streams (`15A..15P`) + `26` Reasoning Layers (`L01..L26`)
+- **Data Lake (`data/*`):** `54` top-level directories across `38438` files (`3080.82 MB`)
 
 ---
 
@@ -106,7 +106,7 @@ flowchart LR
 
 ---
 
-## 3. Complete Sovereign Kernel File Inventory (`BK-01 .. BK-586`, All `50` Files)
+## 3. Complete Sovereign Kernel File Inventory (`BK-01 .. BK-586`, All `51` Files)
 
 | Kernel Module (`intelligence/kernels/`) | BK Range (Count) | Tier | Key Exported Functions |
 |---|---|---|---|
@@ -155,6 +155,7 @@ flowchart LR
 | `sovereign_v63_frontier_calibration_preference_and_dag.py` | `BK-563..BK-570` (8) | `ACTIVE_STAGE0_5` | `bk563_execute_fail_closed_decision_dag_and_cascade`, `bk564_crupi_tentori_z_and_logodds_news_shrinkage`, `fit_optimal_logodds_news_scale`, `bk565_evpi_pre_decision_evidence_planner`, `bk566_saerens_em_label_shift_and_mondrian_conformal` |
 | `sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival.py` | `BK-563..BK-575` (13) | `ACTIVE_V61` | `bk563_openjev2_dual_channel_calibration_and_dag`, `bk564_context_skew_symmetric_general_preference`, `bk565_firth_jeffreys_bt_and_symmetric_davidson_tie`, `bk566_glicko2_volatility_bye_inflation_and_shock`, `bk567_imm_nis_adaptive_kalman_and_matern_rest` |
 | `sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast.py` | `BK-571..BK-578` (8) | `ACTIVE_STAGE0_5` | `bk571_survival_calibration_ipcw_ibs_and_cindex`, `bk572_murphy_brier_decomposition_and_adaptive_ece`, `bk573_dixon_coles_low_score_rho_and_time_decay_mle`, `bk574_davidson_covariate_bayesian_bradley_terry`, `bk575_ukf_imm_regime_state_filter` |
+| `sovereign_v66_props_fwl_venn_abers_bivariate_engine.py` | `BK-579..BK-586` (8) | `ACTIVE_STAGE0_5` | `raw_quantile50_gaussian_over_prob`, `bk581_props_fit_predict_4block_fwl_ridge`, `bk582_props_swap_antisymmetric_interactions`, `bk584_props_snap_timing_volume_modifier`, `bk585_props_dynamic_bivariate_poisson_and_ewma_bt` |
 | `sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming.py` | `BK-579..BK-586` (8) | `ACTIVE_STAGE0_5` | `pava_isotonic_non_decreasing`, `bk579_inductive_and_cross_venn_abers_calibrate`, `bk580_fit_predict_monotone_beta_calibration`, `pool_venn_abers_and_beta_log_linear`, `bk581_fit_predict_fwl_block_ridge_logistic` |
 | `book_synthesized_alpha_kernels.py` | None | `RECEIPT_OR_OFFLINE_ONLY` | `estimate_eb_prior_strength`, `empirical_bayes_hierarchical_shrink`, `market_anchored_logodds_shrink`, `market_anchored_mean_blend`, `dixon_coles_time_decay_weights` |
 | `breaking_news_and_locker_room_turbulence.py` | None | `ACTIVE_STAGE0_5` | `is_short_week_kickoff`, `compute_team_schedule_context`, `score_team_turbulence_signals`, `evaluate_team_breaking_news_and_turbulence`, `evaluate_matchup_breaking_news_and_turbulence` |
@@ -261,9 +262,9 @@ flowchart LR
 | `SEVERE_WEATHER_WIND_COLD_PRECIP_SHOCK` | `WEATHER_ATMOSPHERE` | `ELEVATED` | `weather` | -0.0200 | +0.0000 | 1.07 |
 | `HOME_PRIMETIME_ATMOSPHERE_SPOT` | `WEATHER_ATMOSPHERE` | `POSITIVE` | `home_atmosphere` | +0.0060 | -0.0060 | 1.00 |
 
-### 6.2 TypeScript Situational Aggregator Named Streams (`32` Streams in `master-situational-reasoning-aggregator.ts`)
+### 6.2 TypeScript Situational Aggregator Named Streams (`33` Streams in `master-situational-reasoning-aggregator.ts`)
 
-`corpus:applyCorpusGroundingToFamilyDeltas`, `13A:runNgsAwsCnnAttentionCoveragePipeline`, `13B:computeLeverageAdjustedEpa`, `13B:evaluateDecisionBranchWp`, `14B:computeTackleProbability`, `14B:computeClobMicroPrice`, `14C:filterKnownAt`, `12B:computeQbEpaGiniAndVolOe`, `12C:estimateMultilevelTeamEpaAbility`, `12D:evaluateDefenseAgainstWr1`, `14D:bayesianReverseTokenLogitUpdate`, `8:validateFeatureAgainstMisleadingStats`, `15A:evaluateBelichickTenMetrics`, `15B:computeCatchableBallAndPlacementEdge`, `15C:evaluateTargetFunnelMatchup`, `15D:computeRushConceptZoneGapMatchup`, `15E:evaluateConformalSelectiveAbstention`, `15F:computeBorghesiWeatherAndRosenQbBackupTransition`, `15G:detectKatsMarketCusumAndHarmonicRegime`, `0:stage0RosterGate`, `15H:computeTebAvalancheBraidOverlay`, `15I:evaluateZeroOrphanExpectedMetricsOverlay`, `15J:evaluateUniversalNfl360MetricAndSituationalDossier`, `15K:evaluateMegaSweep20261106Pipeline`, `15L:evaluateLiveCorpusPlaybookAnd4BookBundle`, `15M:evaluateWhitefieldTrenchIsolationBundle`, `15N:evaluateMatchupLiveSituationalDisruption`, `15L2:evaluateFoundryCorpusSituationalPriors`, `15O:evaluateSovereignV63FrontierCalibrationAndDag`, `15P:evaluateSovereignV64SurvivalMurphyDcBtUkf`, `15Q:evaluateSovereignV66VennAbersBetaFwlBundle`, `14E:emitMindFeedRecord`
+`corpus:applyCorpusGroundingToFamilyDeltas`, `13A:runNgsAwsCnnAttentionCoveragePipeline`, `13B:computeLeverageAdjustedEpa`, `13B:evaluateDecisionBranchWp`, `14B:computeTackleProbability`, `14B:computeClobMicroPrice`, `14C:filterKnownAt`, `12B:computeQbEpaGiniAndVolOe`, `12C:estimateMultilevelTeamEpaAbility`, `12D:evaluateDefenseAgainstWr1`, `14D:bayesianReverseTokenLogitUpdate`, `8:validateFeatureAgainstMisleadingStats`, `15A:evaluateBelichickTenMetrics`, `15B:computeCatchableBallAndPlacementEdge`, `15C:evaluateTargetFunnelMatchup`, `15D:computeRushConceptZoneGapMatchup`, `15E:evaluateConformalSelectiveAbstention`, `15F:computeBorghesiWeatherAndRosenQbBackupTransition`, `15G:detectKatsMarketCusumAndHarmonicRegime`, `0:stage0RosterGate`, `15H:computeTebAvalancheBraidOverlay`, `15I:evaluateZeroOrphanExpectedMetricsOverlay`, `15J:evaluateUniversalNfl360MetricAndSituationalDossier`, `15K:evaluateMegaSweep20261106Pipeline`, `15L:evaluateLiveCorpusPlaybookAnd4BookBundle`, `15M:evaluateWhitefieldTrenchIsolationBundle`, `15N:evaluateMatchupLiveSituationalDisruption`, `15L2:evaluateFoundryCorpusSituationalPriors`, `15O:evaluateSovereignV63FrontierCalibrationAndDag`, `15P:evaluateSovereignV64SurvivalMurphyDcBtUkf`, `15Q:evaluateSovereignV66VennAbersBetaFwlBundle`, `15R:evaluateSovereignV66PropsBundle`, `14E:emitMindFeedRecord`
 
 ### 6.3 All `81` X-Situational & Anti-Misleading-Stat Rules (`x-situational-80-rules.ts`)
 
@@ -276,10 +277,10 @@ flowchart LR
 | `1.5` | T1 | `@ArkansasQuant` | `leverage` | Evaluate decisions by the delta versus the alternative, never by the absolute success rate. Leverage is a gap, not a level. |
 | `1.6` | T1 | `@BenjaminSolak` | `leverage` | Judge decisions by the ex-ante WP delta (+14.5%), not by the outcome that followed. Resulting is a training-data poison: a correct go that fails is still a correct go. |
 | `1.7` | T1 | `@Timo_NFL` | `leverage` | Edge states (1 second left, kneel-out clocks, OT) are separate regimes, not the tail of the mid-game distribution. The same nominal choice is a different decision depending on whic |
-| `1.9` | T1 | `@tejfbanalytics` | `leverage` | Track cumulative decision WPA. A coach/team decision tendency is a measurable, persistent quantity — small per-play leaks are a real signal, not noise. |
+| `1.9` | T1 | `@tejfbanalytics` | `leverage` | Track cumulative decision WPA. A coach/team decision tendency is a measurable, persistent quantity -- small per-play leaks are a real signal, not noise. |
 | `1.10` | T1 | `@nfl4thbot` | `leverage` | Do not treat early-game decisions as low-stakes by default. Price every 4th down in WP; the coach's conservative lean is not evidence the model is wrong. |
 | `2.1` | T2 | `@dwainmcfarland` | `script` | Learn a team-specific offset from the script-conditioned expectation. Score changes the play call in a predictable direction, but the size of the shift is a team trait. |
-| `2.2` | T2 | `@LateRoundQB` | `script` | Estimate pace, pass rate, and efficiency in close games first (margin within ~6, or WP roughly 20–80%). That is the team prior; extreme scripts are a separate state. |
+| `2.2` | T2 | `@LateRoundQB` | `script` | Estimate pace, pass rate, and efficiency in close games first (margin within ~6, or WP roughly 20-80%). That is the team prior; extreme scripts are a separate state. |
 | `2.3` | T2 | `@grok` | `script` | Train on residuals versus expected pass rate given score, down, and distance (PROE), not on raw attempt shares. (Provenance note: this post is from X's own AI account summarizing t |
 | `2.4` | T2 | `@PurpyNFL` | `script` | Any feature built from attempt counts must be script-adjusted before it enters a model, or it encodes the schedule of scores the team happened to face. |
 | `2.5` | T2 | `@PurpyNFL` | `script` | Exclude or reclassify kneel-downs, sacks, and scrambles before estimating script effects or team tendencies. |
@@ -290,7 +291,7 @@ flowchart LR
 | `2.10` | T2 | `@NFLSnapIQ` | `script` | The neutral-script early-down split is the diagnostic view. Build it before drawing any conclusion about coaching philosophy. |
 | `2.11` | T2 | `@BAI8app` | `script` | Do not average across states. Reweight to a common script distribution before ranking teams or feeding a predictive feature. |
 | `2.12` | T2 | `@RoyRobi73192051` | `script` | Encode the base rule as the expectation; measure every team and game as a deviation from it. |
-| `3.1` | T3 | `@SharpFootball` | `redzone` | Define the red zone as its own state (inside the 20, goal-to-go nested inside it) and score the drive outcome — TD vs FG vs nothing — separately from the yards earned getting there |
+| `3.1` | T3 | `@SharpFootball` | `redzone` | Define the red zone as its own state (inside the 20, goal-to-go nested inside it) and score the drive outcome -- TD vs FG vs nothing -- separately from the yards earned getting there |
 | `3.2` | T3 | `@GridironInfo_` | `redzone` | Keep red-zone EPA as a split feature for both offense and defense; never let full-field EPA stand in for it. |
 | `3.3` | T3 | `@SharpFootball` | `redzone` | Within the red zone, split by down. An aggregate red-zone number can hide the exact down where the offense breaks. |
 | `3.4` | T3 | `@TheJetPress` | `redzone` | Full-field explosiveness does not imply finishing ability. Model the red zone as a distinct regime with its own team ratings. |
@@ -298,9 +299,9 @@ flowchart LR
 | `3.6` | T3 | `@officialctpod` | `redzone` | Fourth-down conversion priors must be era-current and distance-specific; stale priors systematically under-price going for it. |
 | `3.8` | T3 | `@GridironInfo_` | `redzone` | The two-minute drill is its own efficiency regime. Condition on clock, timeouts, and score; do not borrow neutral-script play values into it. |
 | `3.9` | T3 | `@YUNOsports_NFL` | `redzone` | Carry a clutch/two-minute conversion split for offense and defense separately from overall third-down rates. |
-| `3.10` | T3 | `@RedlineFootball` | `redzone` | State the WP band any EPA feature was computed on (common operational garbage-time definitions: WP outside ~5–95% or ~10–90%, or 17+ down in Q4). Rankings without the filter defini |
+| `3.10` | T3 | `@RedlineFootball` | `redzone` | State the WP band any EPA feature was computed on (common operational garbage-time definitions: WP outside ~5-95% or ~10-90%, or 17+ down in Q4). Rankings without the filter defini |
 | `3.12` | T3 | `@LordReebs` | `redzone` | Player efficiency features must be state-split. A QB's red-zone TD/INT profile is a separate quantity from his overall line and can diverge sharply. |
-| `4.1` | T4 | `@RyanPaganetti` | `decision` | Price the full WP of go vs punt with branch values (WP after success ≈ 71%, after failure ≈ 29%), not conversion rate alone. A modest conversion chance still wins when the alternat |
+| `4.1` | T4 | `@RyanPaganetti` | `decision` | Price the full WP of go vs punt with branch values (WP after success  71%, after failure  29%), not conversion rate alone. A modest conversion chance still wins when the alternat |
 | `4.2` | T4 | `@BenjaminSolak` | `decision` | Always price all three branches. In long-field-goal range late in a tie, the field goal can be dominated by both alternatives. |
 | `4.3` | T4 | `@billbarnwell` | `decision` | Historical base rates in narrow state bins are strong priors. When a coach deviates from a near-unanimous bin, the burden of proof is on the deviation. |
 | `4.4` | T4 | `@NextGenStats` | `decision` | No state is categorically off-limits to the EV computation. Compute the branches everywhere; let the numbers, not field-position folklore, draw the lines. |
@@ -315,8 +316,8 @@ flowchart LR
 | `5.7` | T5 | `@HoodBall_15` | `personnel` | The value of heavy personnel is partly the conflict it imposes, not the bodies themselves. Features should capture gap count and LB conflict, not only box count. |
 | `5.8` | T5 | `@Kovb41` | `personnel` | Never use box count as a standalone feature. Its effect is an interaction with personnel and era; model it as such. |
 | `5.9` | T5 | `@popofansports` | `personnel` | Credit for beating a heavy box should be adjusted for whether the offense forced that box or simply declared heavy and ran into the natural response. |
-| `5.10` | T5 | `@CaseL731` | `personnel` | Usage is endogenous — defenses price tendencies in. Residual EPA after conditioning on personnel, down-and-distance, and defensive response is closer to skill than raw EPA by perso |
-| `6.1` | T6 | `@SalVetriDFS` | `backup` | Condition skill-player volume and efficiency on the specific quarterback, game by game. A starter/backup flag is too coarse — the identity of the QB is the feature. |
+| `5.10` | T5 | `@CaseL731` | `personnel` | Usage is endogenous -- defenses price tendencies in. Residual EPA after conditioning on personnel, down-and-distance, and defensive response is closer to skill than raw EPA by perso |
+| `6.1` | T6 | `@SalVetriDFS` | `backup` | Condition skill-player volume and efficiency on the specific quarterback, game by game. A starter/backup flag is too coarse -- the identity of the QB is the feature. |
 | `6.2` | T6 | `@KyleM_FF` | `backup` | Do not apply a uniform backup-QB penalty. Target share and per-route efficiency can survive the QB change while TD rate does not; model the components separately, by player. |
 | `6.3` | T6 | `@weatherqb` | `weather` | Apply player-specific weather interactions measured against each player's own baseline, never a single game-level weather penalty. |
 | `6.4` | T6 | `@weatherqb` | `weather` | Wind speed (with a ~15 mph threshold) should directly cut QB/WR/kicker expectations. Do not transfer the lost passing value to running backs by assumption. |
@@ -324,20 +325,20 @@ flowchart LR
 | `6.6` | T6 | `@SharpFootball` | `attrition` | Days-of-rest difference and short-week indicators are material features. Flag extreme differentials (multiple days, repeated short weeks, opponents off byes) explicitly. |
 | `6.7` | T6 | `@JusttheFoosball` | `attrition` | Treat OL availability as a first-class, graded feature: number of starters out, replacement quality (veteran vs rookie), and injury vs coach's-decision. It should shift expected QB |
 | `6.8` | T6 | `@CynicalPublius` | `attrition` | Altitude is an acclimatization effect, asymmetric by team and by half. Model visitor performance decay at elevation venues rather than a flat venue penalty. |
-| `6.10` | T6 | `@trenchpower2025` | `attrition` | Track injury context beyond the binary out/active label — practice participation, injury type, and playing-through-it status all change expected performance even when the player is |
+| `6.10` | T6 | `@trenchpower2025` | `attrition` | Track injury context beyond the binary out/active label -- practice participation, injury type, and playing-through-it status all change expected performance even when the player is |
 | `7.1` | T7 | `@AdamKoffler` | `market` | Forecast wind speed and precipitation should directly lower expected points, especially outdoors. Weather hits totals more than spreads. |
 | `7.2` | T7 | `@MrMathBet` | `market` | Confirmed QB absence is a first-order repricing event (team strength and scoring rate, immediately). Score injury clusters, not single absences. A move against the public ticket sp |
 | `7.3` | T7 | `@offshoreinsider` | `market` | QB-to-IR is not a flag, it is a multi-point team-strength rewrite applied immediately. Moves of this size with a confirmed availability cause should be treated as information-compl |
 | `7.4` | T7 | `@SBD` | `market` | Availability news propagates across markets at once. Cross-market consistency is a check on whether a move is news-driven or flow-driven. |
 | `7.5` | T7 | `@BTBSportsIntel` | `market` | Unexplained moves are information. Do not assume every move has a fully observed public driver at the moment it happens; soft availability signals belong in the model before offici |
 | `7.6` | T7 | `@kukluxkraut` | `market` | Weight moves by the numbers they cross. A move through 3 or 7 is stronger evidence than an equal move elsewhere, and overshoot past a key is a fade candidate once the news is alrea |
-| `7.7` | T7 | `@fredwinss_` | `market` | Short-week and rest-differential indicators belong in the pre-move prior — the market applies them before any news arrives. |
+| `7.7` | T7 | `@fredwinss_` | `market` | Short-week and rest-differential indicators belong in the pre-move prior -- the market applies them before any news arrives. |
 | `7.8` | T7 | `@QcrackinBookies` | `market` | Context factors compound. Price weather and venue together; a total move can be the sum of two situational inputs, neither of which is team news. |
 | `8.1` | T8 | `@statsowar` | `gate` | A yard is not a yard. Score plays against pre-snap expected points (down, distance, field position), not absolute yards. |
 | `8.2` | T8 | `@ArifHasanNFL` | `gate` | Prefer per-play rates over totals for any quality judgment, and carry the script context with any volume feature. |
 | `8.3` | T8 | `@ARKNDJL` | `gate` | Completion percentage is not accuracy. Condition on air yards/aDOT, designed YAC, and throw difficulty (CPOE or depth bins) before comparing passers. |
 | `8.4` | T8 | `@AccidentalZen` | `gate` | Adjust defensive yardage for opponent run/pass mix and opponent quality, or use success-rate / adjusted metrics. Never rank a defense on raw yards allowed. |
-| `8.5` | T8 | `@EaglesXsandOs` | `gate` | Stack the adjustments: state value (EPA) → leverage (WP context) → opponent quality. Each layer removes a different lie. (Same post as Record 1.1 — the lesson differs by theme.) |
+| `8.5` | T8 | `@EaglesXsandOs` | `gate` | Stack the adjustments: state value (EPA) -> leverage (WP context) -> opponent quality. Each layer removes a different lie. (Same post as Record 1.1 -- the lesson differs by theme.) |
 | `8.6` | T8 | `@ScottKacsmar` | `gate` | Do not treat play EPA as player skill. Split air yards from YAC and be explicit about credit assignment before aggregating plays into player ratings. (Same post as Record 1.2.) |
 | `8.7` | T8 | `@KenIngalls` | `gate` | Yards/play is a rough efficiency proxy, not the full read. The model should hunt the residual: the ~19% of EPA that down, distance, and state explain beyond yardage. |
 | `8.8` | T8 | `@LordBenne` | `gate` | Pair yards per play with success rate, negative-play rate, and third-down conversion. Averages without the distribution are a different (worse) statistic. |
@@ -358,39 +359,39 @@ flowchart LR
 | Directory | Files | Total MB | Stage Role | Representative Files |
 |---|---:|---:|---|---|
 | `data/arxiv_2026_11_alphaxiv` | 4 | 0.13 | `RESEARCH_OR_AUXILIARY` | `alphaxiv_28paper_dfl_causal_sports_integrity_and_rg_vault_2026.json`, `alphaxiv_31paper_frontier_and_arithmetic_audit_vault_2026.json`, `alphaxiv_66paper_persistent_memory_durable_ci_governance_and_spec_ledger_vault_2026.json`, `alphaxiv_78paper_conformal_copula_dfs_parlay_nfl_and_referee_vault_2026.json` |
-| `data/audits` | 81 | 8.52 | `ACTIVE_PIPELINE` | `doctrine.cpython-313.pyc`, `adversarial_reaudit_2026_11_06.md`, `antigravity_portal_workspace_and_posthog_pr1243_receipt_2026_11_06.json`, `autonomous_frontier_harvester_latest.json` |
+| `data/audits` | 82 | 8.52 | `ACTIVE_PIPELINE` | `doctrine.cpython-312.pyc`, `adversarial_reaudit_2026_11_06.md`, `antigravity_portal_workspace_and_posthog_pr1243_receipt_2026_11_06.json`, `autonomous_frontier_harvester_latest.json` |
 | `data/backtest` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `.gitignore` |
 | `data/beex-picks` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `2026-09-18-texans-bengals-week2.md` |
 | `data/bundles` | 1 | 0.23 | `RESEARCH_OR_AUXILIARY` | `2026-10-25-week7-sunday-master.json` |
-| `data/calibration` | 7 | 0.04 | `ACTIVE_PIPELINE` | `market_calibration_heads_2026.json`, `multisport_walkforward_heads_2026.json`, `prop_family_calibration_heads_2026.json`, `sovereign_v65_walkforward_oos_calibration_2026.json` |
+| `data/calibration` | 8 | 0.06 | `ACTIVE_PIPELINE` | `market_calibration_heads_2026.json`, `multisport_walkforward_heads_2026.json`, `prop_family_calibration_heads_2026.json`, `sovereign_v65_walkforward_oos_calibration_2026.json` |
 | `data/cards` | 3 | 0.01 | `RESEARCH_OR_AUXILIARY` | `multisport_daily_card_2026_11_16.md`, `ranked_plays_card_w10_lac_bal.md`, `ranked_plays_card_w11_ind_hou.md` |
 | `data/coach-brain` | 5 | 32.5 | `RESEARCH_OR_AUXILIARY` | `clarusc64_8_coherence_suites_zone1.jsonl`, `coach-brain-train.jsonl`, `coach-brain-val.jsonl`, `hf_adamroch_play_normalization_zone1.jsonl` |
 | `data/content-os` | 20 | 12.22 | `RESEARCH_OR_AUXILIARY` | `NOVA_SOUL.md`, `APPROVAL-DIGEST-2026-10-29.json`, `20261029-BOARD-01.json`, `20261029-DEBATE-01.json` |
 | `data/context_packets` | 35 | 89.24 | `ACTIVE_PIPELINE` | `2024_10_CIN_BAL.json`, `2026_09_ARI_SEA.json`, `2026_09_BUF_MIN.json`, `2026_09_CIN_ATL.json` |
-| `data/corpus` | 143 | 75.93 | `ACTIVE_PIPELINE` | `dfs_lineup_optimization_5000_page_corpus_2026_11_07.json`, `downloads_20_sovereign_artifacts_2026_11_07.jsonl`, `grading_feedback_records.jsonl`, `2026-10-29-AM-deep-dive.md` |
+| `data/corpus` | 143 | 75.93 | `ACTIVE_PIPELINE` | `dfs_lineup_optimization_5000_page_corpus_2026_11_07.json`, `downloads_20_sovereign_artifacts_2026_11_07.jsonl`, `grading_feedback_records.jsonl`, `MANIFEST.md` |
 | `data/corpus_parsed_full` | 3 | 1.28 | `RESEARCH_OR_AUXILIARY` | `extracted_theorems_lemmas_algorithms_2026_11_06.jsonl`, `page_by_page_zero_skip_audit_2026_11_06.json`, `parsed_877_papers_index.json` |
 | `data/decision-time-prices` | 7 | 0.01 | `RESEARCH_OR_AUXILIARY` | `2026-10-21.jsonl`, `2026-10-22.jsonl`, `2026-10-25.jsonl`, `2026-11-02.jsonl` |
-| `data/dfs` | 62 | 2.14 | `RESEARCH_OR_AUXILIARY` | `Dad_Top20_DK_Upload_FullSlate_Week9_2026_11_08.csv`, `Dad_Top20_DK_Upload_MainSlate_Week9_2026_11_08.csv`, `deep_research_12_domain_dfs_corpus_2026_11_07.json`, `deep_research_12_domain_empirical_dfs_dataset_2026_11_07.json` |
-| `data/engine` | 736 | 312.26 | `ACTIVE_PIPELINE` | `2026-11-02-MNF-CHI-SEA-SETTLEMENT-AND-LEDGER.md`, `2026-11-09-WEEK9-SUNDAY-SETTLEMENT-AND-LEDGER.md`, `_espn_week9_scoreboard.json`, `2026_10_HOU_CLE.sim.json` |
+| `data/dfs` | 62 | 2.12 | `RESEARCH_OR_AUXILIARY` | `DKSalaries_week9_main_2026-11-08.csv`, `DKSalaries_week9_tnf_jax_bal_2026-11-05.csv`, `Dad_Top20_DK_Upload_FullSlate_Week9_2026_11_08.csv`, `Dad_Top20_DK_Upload_MainSlate_Week9_2026_11_08.csv` |
+| `data/engine` | 808 | 258.77 | `ACTIVE_PIPELINE` | `2026-11-02-MNF-CHI-SEA-SETTLEMENT-AND-LEDGER.md`, `2026-11-09-WEEK9-SUNDAY-SETTLEMENT-AND-LEDGER.md`, `AUTONOMOUS-AUTHOR-GRAPH-HARVEST-2026-11-03.json`, `INGESTION-MANIFEST-2026-11-02.json` |
 | `data/equations` | 2 | 63.18 | `ACTIVE_PIPELINE` | `equation_executable_catalog_12304.json`, `equation_execution_registry.jsonl` |
 | `data/ev` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `live_ev_board.json` |
-| `data/eval` | 52 | 1.63 | `RESEARCH_OR_AUXILIARY` | `cycle17_vs_cycle16_oos_nov22_comparison_2026_11_23.json`, `dark_intelligence_bakeoff_leaderboard_2026_11_18.json`, `intelligence_overhaul_ablation_2026_11_23.json`, `intelligence_v2_ablation_2026_11_23.json` |
+| `data/eval` | 52 | 1.62 | `RESEARCH_OR_AUXILIARY` | `cycle17_vs_cycle16_oos_nov22_comparison_2026_11_23.json`, `dark_intelligence_bakeoff_leaderboard_2026_11_18.json`, `intelligence_overhaul_ablation_2026_11_23.json`, `intelligence_v2_ablation_2026_11_23.json` |
 | `data/external_benchmarks_2026_11_06` | 12 | 7.59 | `RESEARCH_OR_AUXILIARY` | `arc_challenge_test_50.json`, `forecastbench_2024_07_21_llm_questions.json`, `forecastbench_2024_07_21_resolutions.json`, `forecastbench_leaderboard_baseline.csv` |
 | `data/external_verified_2026_11_06` | 11 | 6.11 | `RESEARCH_OR_AUXILIARY` | `firstandthirty_fanduel_pass_yds_history.csv`, `firstandthirty_fanduel_receptions_history.csv`, `firstandthirty_game_context.csv`, `firstandthirty_merged_props_with_context.csv` |
 | `data/fantasy` | 2 | 0.05 | `RESEARCH_OR_AUXILIARY` | `sleeper_live_trending_waivers_2026_11_07.json`, `week9_unified_fantasy_and_dfs_rankings_2026_11_07.json` |
 | `data/film_room_2026` | 36337 | 1652.25 | `RESEARCH_OR_AUXILIARY` | `blocking_frame_0001.jpg`, `blocking_frame_0002.jpg`, `blocking_frame_0003.jpg`, `blocking_frame_0004.jpg` |
 | `data/frontier_ingestion` | 23 | 0.04 | `RESEARCH_OR_AUXILIARY` | `0805_3583_pure_logic.tex`, `0805_3583_summary.md`, `1601_03641_pure_logic.tex`, `1601_03641_summary.md` |
 | `data/grok-export` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `.gitignore` |
-| `data/gse-dataset` | 61 | 511.72 | `RESEARCH_OR_AUXILIARY` | `bridge-premises.jsonl`, `contracts.jsonl`, `airwave-edges.jsonl`, `airwave-week3.jsonl` |
+| `data/gse-dataset` | 61 | 511.72 | `RESEARCH_OR_AUXILIARY` | `bridge-premises.jsonl`, `contracts.jsonl`, `DKSalaries-Week3-SunMon.csv`, `airwave-edges.jsonl` |
 | `data/identity` | 2 | 3.53 | `RESEARCH_OR_AUXILIARY` | `canonical_entities.jsonl`, `player_tenure_map.jsonl` |
-| `data/live` | 3 | 0.26 | `ACTIVE_PIPELINE` | `auto_daily_funnel_drafts.json`, `current_breaking_news_turbulence.json`, `current_nfl_context_snapshot.json` |
+| `data/live` | 3 | 0.25 | `ACTIVE_PIPELINE` | `auto_daily_funnel_drafts.json`, `current_breaking_news_turbulence.json`, `current_nfl_context_snapshot.json` |
 | `data/llm` | 2 | 8.94 | `RESEARCH_OR_AUXILIARY` | `gse-coach-brain-v1-sft.jsonl`, `gse_gsi_rlvr_220_curriculum_2026.jsonl` |
 | `data/metrics` | 4 | 1.33 | `RESEARCH_OR_AUXILIARY` | `cfbd_opponent_adjusted_line_yards_2026_11_10.json`, `intel_loop_q52_q54_and_nov7_9_research_signals_2026_11_09.json`, `week9_book_equations_compiled_stats_2026.json`, `week9_competitor_floor_and_front_office_micro_metrics_2026.json` |
 | `data/mimic_iv_demo` | 5 | 5.39 | `RESEARCH_OR_AUXILIARY` | `hosp_admissions.csv.gz`, `hosp_diagnoses_icd.csv.gz`, `icu_chartevents.csv.gz`, `icu_d_items.csv.gz` |
 | `data/mind` | 18 | 14.29 | `RESEARCH_OR_AUXILIARY` | `book_domain_crosswalk_2026.json`, `complete_458_book_registry.json`, `equation_inventory_v2.json`, `equations.jsonl` |
 | `data/mind_staging` | 52 | 11.62 | `RESEARCH_OR_AUXILIARY` | `2026_11_24_phase103_108_v48_closedloop_fwl.jsonl`, `2026_11_24_phase109_111_v49_motif14438_memo_gbla.jsonl`, `2026_11_24_phase113_115_v51_85papers_section9_11_18pillar.jsonl`, `2026_11_24_phase116_118_v52_sweep60day_553repos_19pillar.jsonl` |
 | `data/multisport` | 2 | 0.82 | `RESEARCH_OR_AUXILIARY` | `nhl_moneypuck_2024_2026_games.json`, `universal_sports_baseline_stats_vault_2026.json` |
-| `data/nflverse` | 39382 | 9019.3 | `ACTIVE_PIPELINE` | `.gitignore`, `advstats_season_def.parquet`, `advstats_season_pass.parquet`, `advstats_season_rec.parquet` |
+| `data/nflverse` | 207 | 253.74 | `ACTIVE_PIPELINE` | `.gitignore`, `advstats_season_def.parquet`, `advstats_season_pass.parquet`, `advstats_season_rec.parquet` |
 | `data/nova` | 4 | 0.06 | `RESEARCH_OR_AUXILIARY` | `ai-capability-inventory-2026-07-21.json`, `ai-capability-inventory-additions-2026-07-21.json`, `capability-governance-2026-07-22.json`, `official-source-registry.json` |
 | `data/ops` | 6 | 0.12 | `RESEARCH_OR_AUXILIARY` | `daily_multisport_audio_and_telegram_receipt_2026.json`, `decision_ontology_ledger.jsonl`, `enterprise_credit_and_autonomy_status_2026.json`, `funding_inventory_2026_11_06.json` |
 | `data/outbox` | 1 | 0.02 | `RESEARCH_OR_AUXILIARY` | `morning_report_0730_cst_2026_11_08.eml` |
@@ -398,13 +399,13 @@ flowchart LR
 | `data/pfr` | 1 | 1.3 | `RESEARCH_OR_AUXILIARY` | `gse_2026_nfl_postgame_master_leak_cleaned_2026_11_24.json` |
 | `data/projections` | 4 | 0.5 | `RESEARCH_OR_AUXILIARY` | `mnf_buf_min_conserved_stat_projections_2026_11_09.json`, `week10_unified_conserved_stat_projections_2026_11_10.json`, `week9_book_vs_gse_discrepancies_2026.json`, `week9_canonical_looped_funnel_projections_2026.json` |
 | `data/props` | 1 | 0.92 | `RESEARCH_OR_AUXILIARY` | `week9_spatial_micro_metrics_prop_evaluations_2026.json` |
-| `data/public_benchmarks` | 2 | 0.05 | `RESEARCH_OR_AUXILIARY` | `calibbench_adversarial_sample.json`, `README.md` |
+| `data/public_benchmarks` | 2 | 0.05 | `RESEARCH_OR_AUXILIARY` | `README.md`, `calibbench_adversarial_sample.json` |
 | `data/published` | 1 | 0.0 | `ACTIVE_PIPELINE` | `active_sniper_card.json` |
 | `data/reasoning` | 48 | 7.04 | `ACTIVE_PIPELINE` | `calibration-holdout-2025.json`, `dark-candidates.jsonl`, `feature-catalog.jsonl`, `grain-inventory.jsonl` |
 | `data/research` | 25 | 29.7 | `RESEARCH_OR_AUXILIARY` | `arxiv_causal_2026_11_04.jsonl`, `arxiv_gap_2026_11_04.jsonl`, `arxiv_gap_retry_2026_11_04.jsonl`, `arxiv_nfl_2026_11_04.jsonl` |
 | `data/science` | 4 | 0.05 | `RESEARCH_OR_AUXILIARY` | `alphafold_interpro_gsi_structural_disorder_atlas_2026.json`, `gtex_v10_human_tissue_transcriptomics_2026.json`, `hpa_human_protein_subcellular_atlas_2026.json`, `reactome_uniprot_gsi_pathway_and_mass_atlas_2026.json` |
 | `data/simulations` | 50 | 2.64 | `RESEARCH_OR_AUXILIARY` | `2026_09_ARI_SEA.sim.json`, `2026_09_BUF_MIN.sim.json`, `2026_09_CIN_ATL.sim.json`, `2026_09_CLE_NO.sim.json` |
-| `data/snapshots` | 208 | 8.43 | `RESEARCH_OR_AUXILIARY` | `dk_submap.json`, `espn_prop_bets_bills_rams_2026-10-12.json`, `30-NIGHTS-DELIVERED-2026-10-14.md`, `AGENT-WORK-AUDIT-2026-10-14.md` |
+| `data/snapshots` | 208 | 8.43 | `RESEARCH_OR_AUXILIARY` | `GSE_HANDOFF_PACK_2026-10-10.md`, `dk_submap.json`, `espn_prop_bets_bills_rams_2026-10-12.json`, `30-NIGHTS-DELIVERED-2026-10-14.md` |
 | `data/source-atlas` | 31 | 1.9 | `RESEARCH_OR_AUXILIARY` | `discovered_academic_sources.csv`, `discovered_blogs_newsletters.csv`, `discovered_experts.csv`, `discovered_github_repos.csv` |
 | `data/sports_research_papers` | 1 | 0.26 | `RESEARCH_OR_AUXILIARY` | `manifest_877_pdfs.json` |
 | `data/statking` | 55 | 2.55 | `RESEARCH_OR_AUXILIARY` | `active_metric_manifest.json`, `backtest_summary.json`, `competitive_landscape.yaml`, `coverage_report.json` |
@@ -420,7 +421,7 @@ flowchart LR
 
 | Package | Total | ACTIVE_V61 | ACTIVE_STAGE0_5 | BRIDGED_STAGE2 | ACTIVE_REASONING_LAYER | STAGE5_MARKET_AUDIT_ONLY | LEGACY_PRE_W12 | RECEIPT_OR_OFFLINE_ONLY | ORPHAN_QUEUE |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `intelligence.kernels` | 50 | 9 | 11 | 0 | 0 | 0 | 0 | 29 | 1 |
+| `intelligence.kernels` | 51 | 9 | 12 | 0 | 0 | 0 | 0 | 29 | 1 |
 | `intelligence.coaching` | 81 | 5 | 10 | 18 | 0 | 1 | 10 | 16 | 21 |
 | `intelligence.models` | 90 | 1 | 4 | 0 | 0 | 0 | 1 | 57 | 27 |
 | `intelligence.reasoning` | 59 | 2 | 10 | 0 | 26 | 0 | 0 | 14 | 7 |
@@ -429,7 +430,7 @@ flowchart LR
 
 | Directory | Total Non-Test Files | ACTIVE_TS_RUNNER | REGISTERED_BRIDGE_ONLY | STANDALONE_OR_INTERNAL |
 |---|---:|---:|---:|---:|
-| `nfl` | 85 | 24 | 58 | 3 |
+| `nfl` | 86 | 25 | 58 | 3 |
 | `expected-metrics` | 68 | 2 | 66 | 0 |
 | `engine` | 32 | 2 | 0 | 30 |
 | `mcp-equations-server` | 12 | 3 | 0 | 9 |

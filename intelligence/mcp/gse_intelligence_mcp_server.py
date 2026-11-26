@@ -153,6 +153,7 @@ class GSEIntelligenceMCPServer:
         include_v64_extensions: bool = False,
         include_v65_extensions: bool = False,
         include_v66_extensions: bool = False,
+        include_v66_props_extensions: bool = False,
     ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {
@@ -1309,6 +1310,34 @@ class GSEIntelligenceMCPServer:
                         },
                     },
                 }
+            )
+        if include_v66_props_extensions:
+            tools.extend(
+                [
+                    {
+                        "name": "gse_evaluate_v66_props_calibrator",
+                        "description": "Execute Sovereign V66-Props 4-Block FWL Differential Ridge, Cross-Venn-Abers [p0, p1], Identity-Anchored Monotone Beta, Swap-Antisymmetric Prop Matchups, Multilevel Gamma Snap-Timing, Dynamic Bivariate Poisson Prop Counts, and SmoothECE showcase (BK-579P..BK-586P).",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "seed": {"type": "integer", "default": 20261126},
+                            },
+                        },
+                    },
+                    {
+                        "name": "gse_calibrate_prop_candidate_v66",
+                        "description": "Calibrate a candidate NFL player prop OVER probability using Sovereign V66-Props Cross-Venn-Abers + Monotone Beta + Stage-5 Anti-Regression Firewall (>12% divergence quarantine, Questionable decoy OVER veto, surging L3 UNDER veto).",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "query_raw_over_prob": {"type": "number", "default": 0.58},
+                                "market_implied_breakeven": {"type": "number", "default": 0.5238},
+                                "is_questionable": {"type": "boolean", "default": False},
+                                "is_surging_role_takeover": {"type": "boolean", "default": False},
+                            },
+                        },
+                    },
+                ]
             )
         return tools
 
@@ -2969,6 +2998,34 @@ class GSEIntelligenceMCPServer:
 
             sd = int(arguments.get("seed", 20261126))
             res = {"ok": True, **run_v66_venn_abers_beta_fwl_smoothece_showcase(seed=sd)}
+        elif name == "gse_evaluate_v66_props_calibrator":
+            from intelligence.kernels.sovereign_v66_props_fwl_venn_abers_bivariate_engine import (
+                run_v66_props_engine_showcase,
+            )
+
+            sd = int(arguments.get("seed", 20261126))
+            res = {"ok": True, **run_v66_props_engine_showcase(seed=sd)}
+        elif name == "gse_calibrate_prop_candidate_v66":
+            from intelligence.kernels.sovereign_v66_props_fwl_venn_abers_bivariate_engine import (
+                calibrate_v66_prop_projection,
+            )
+
+            qp = float(arguments.get("query_raw_over_prob", 0.58))
+            be = float(arguments.get("market_implied_breakeven", 0.5238))
+            is_q = bool(arguments.get("is_questionable", False))
+            is_surge = bool(arguments.get("is_surging_role_takeover", False))
+            cal_grid = [0.22, 0.30, 0.38, 0.44, 0.49, 0.54, 0.59, 0.65, 0.72, 0.80, 0.35, 0.62]
+            lbl_grid = [0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1]
+            out_c = calibrate_v66_prop_projection(
+                cal_raw_probs=cal_grid,
+                cal_over_labels=lbl_grid,
+                query_raw_probs=[qp],
+                cal_fold_weeks=[0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+                market_implied_breakeven=be,
+                is_questionable=is_q,
+                is_surging_role_takeover=is_surge,
+            )
+            res = {"ok": True, **out_c}
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 

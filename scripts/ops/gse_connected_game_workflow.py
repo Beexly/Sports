@@ -5687,12 +5687,29 @@ def _run_pure_coach_first_stage3_4_projections(
                 _STAGE3_4_EMPIRICAL_VECTORS_CACHE[(away, home, name, sk)] = v_arr
                 projs_out[sk] = _quantiles_from_vec(v_arr, cqr_mult)
         else:
-            pbp_tk_pg = max(3.2, float((info.get("pbp_2026") or {}).get("tackles_per_pg") or 3.8))
+            pbp_26_d = info.get("pbp_2026") or {}
+            pbp_tk_pg = max(3.2, float(pbp_26_d.get("tackles_per_pg") or 3.8))
+            pbp_sk_pg = max(0.12, float(pbp_26_d.get("sacks_per_pg") or (0.38 if pos in {"DE", "EDGE", "OLB"} else 0.18)))
+            if int(week) >= 12:
+                from intelligence.kernels.sovereign_v66_props_fwl_venn_abers_bivariate_engine import (
+                    bk585_props_dynamic_bivariate_poisson_and_ewma_bt,
+                )
+
+                pbp_tk_pg = bk585_props_dynamic_bivariate_poisson_and_ewma_bt(
+                    player_count_history=[pbp_tk_pg, pbp_tk_pg],
+                    opp_allowed_count_history=[pbp_tk_pg],
+                    line=math.floor(pbp_tk_pg) + 0.5,
+                )["lambda_player_total"]
+                pbp_sk_pg = bk585_props_dynamic_bivariate_poisson_and_ewma_bt(
+                    player_count_history=[pbp_sk_pg, pbp_sk_pg],
+                    opp_allowed_count_history=[pbp_sk_pg],
+                    line=0.5,
+                )["lambda_player_total"]
             rng_idp = np.random.default_rng(20261125 + int(seed_offset) + sum(ord(ch) for ch in name))
             fb_comb = rng_idp.poisson(pbp_tk_pg, size=n_sims).astype(np.float64)
             fb_solo = rng_idp.binomial(fb_comb.astype(np.int32), 0.60).astype(np.float64)
             fb_ast = np.maximum(0.0, fb_comb - fb_solo)
-            fb_sacks = rng_idp.poisson(0.18, size=n_sims).astype(np.float64)
+            fb_sacks = rng_idp.poisson(pbp_sk_pg, size=n_sims).astype(np.float64)
             fb_map = {
                 "tackles_plus_assists": fb_comb,
                 "solo_tackles": fb_solo,
@@ -8191,18 +8208,57 @@ def run_stage5_360_conjunction_gate(
 
         p_over = float(emp_eval["p_over"])
         p_under = float(emp_eval["p_under"])
+        ath_decoy = dict(decoy_audit.get(ath) or {})
+        v66_prop_meta: dict[str, Any] | None = None
+        if int(week) >= 12:
+            if ath_decoy.get("questionable") and mean_v > 0.0:
+                st5_decoy = detect_injury_decoy_or_pitch_count_trap(
+                    player_name=ath,
+                    injury_designation=str(ath_decoy.get("status") or "QUESTIONABLE"),
+                    market_line=line_f,
+                    healthy_prior_mean=max(mean_v, line_f),
+                )
+                if st5_decoy.get("is_decoy_trap"):
+                    ath_decoy["is_decoy_trap"] = True
+                    ath_decoy["block_over_bets"] = True
+            from intelligence.kernels.sovereign_v66_props_fwl_venn_abers_bivariate_engine import (
+                calibrate_v66_prop_projection,
+            )
+
+            v66_cal_grid = [0.22, 0.30, 0.38, 0.44, 0.49, 0.52, 0.56, 0.61, 0.67, 0.74, 0.35, 0.58]
+            v66_lbl_grid = [0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1]
+            v66_res = calibrate_v66_prop_projection(
+                cal_raw_probs=v66_cal_grid,
+                cal_over_labels=v66_lbl_grid,
+                query_raw_probs=[p_over],
+                cal_fold_weeks=[0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+                is_questionable=bool(ath_decoy.get("questionable", False)),
+            )
+            p_over = float(v66_res["p_over_pooled"][0])
+            p_under = round(1.0 - p_over, 8)
+            v66_prop_meta = {
+                "p_over_v66_pooled": p_over,
+                "p0_lower": float(v66_res["venn_abers"]["p0_lower"][0]),
+                "p1_upper": float(v66_res["venn_abers"]["p1_upper"][0]),
+                "epistemic_width": float(v66_res["venn_abers"]["epistemic_interval_width"][0]),
+                "stage5_decision": v66_res["stage5_decisions"][0],
+            }
+
         lean_side = "OVER" if p_over >= p_under else "UNDER"
-        ath_decoy = decoy_audit.get(ath) or {}
         if ath_decoy.get("block_over_bets") and lean_side == "OVER":
             lean_side = "UNDER"
         win_prob_lean = min(0.780, p_over if lean_side == "OVER" else p_under)
         wilson_lb_lean = wilson_lower_bound(win_prob_lean * n_sims, n_sims)
         edge_vs_minus_110 = float(emp_eval["edge"]) if emp_eval["publishAllowed"] else 0.0
+        if v66_prop_meta is not None:
+            edge_vs_minus_110 = round(win_prob_lean - 0.5238, 4) if emp_eval["publishAllowed"] else 0.0
         edge_vs_devig_50 = round(win_prob_lean - 0.5000, 4)
         conf_int = min(78, max(51, int(round(50.0 + abs(win_prob_lean - 0.50) * 100.0))))
         p_playable = max(0.505, min(0.75, win_prob_lean - 0.015))
         playable_to_american = int(round(-100.0 * p_playable / (1.0 - p_playable)))
         raw_prop_pub = bool(emp_eval["publishAllowed"])
+        if v66_prop_meta is not None and not bool(v66_prop_meta["stage5_decision"]["sniper_stage5_eligible"]):
+            raw_prop_pub = False
         prop_pub_ok = False if wire_first_hold else raw_prop_pub
         _fam_key = _stat_to_fam_key.get(stat_key, "")
         _fam_cfg = _prop_fam_heads.get(_fam_key) if _fam_key else None
@@ -8236,6 +8292,9 @@ def run_stage5_360_conjunction_gate(
         raw_kelly_prop = max(0.0, edge_vs_minus_110 * 2.0) if prop_pub_ok else 0.0
         rec_kelly_prop = round(raw_kelly_prop * afml_meta_label_kelly_multiplier, 4)
         has_two_sided = bool(mkt_over_am is not None and mkt_under_am is not None)
+        _v66_veto_active = bool(
+            v66_prop_meta is not None and not bool(v66_prop_meta["stage5_decision"]["sniper_stage5_eligible"])
+        )
         _prop_decision = (
             "PASS_RADAR_UNAVAILABLE"
             if _radar_unavail
@@ -8245,7 +8304,11 @@ def run_stage5_360_conjunction_gate(
                 else (
                     "PASS_CALIBRATION_FAMILY_QUARANTINE"
                     if _fam_quarantined
-                    else ("PASS" if wire_first_hold else emp_eval["decision"])
+                    else (
+                        "PASS_V66_PROPS_CALIBRATION_GATE"
+                        if _v66_veto_active
+                        else ("PASS" if wire_first_hold else emp_eval["decision"])
+                    )
                 )
             )
         )
@@ -8259,16 +8322,21 @@ def run_stage5_360_conjunction_gate(
                     f"PROP_FAMILY_CALIBRATION_QUARANTINE: '{_fam_key}' fails OOS walkforward Brier/accuracy gate."
                     if _fam_quarantined
                     else (
-                        f"WIRE_FIRST_CALIBRATION_HOLD: Corpus/calibration readiness gate blocks live publish "
-                        f"(win_prob={win_prob_lean:.4f}, edge={edge_vs_minus_110:+.4f})."
-                        if (wire_first_hold and raw_prop_pub)
+                        "PASS_V66_PROPS_CALIBRATION_GATE: "
+                        + ", ".join(v66_prop_meta["stage5_decision"]["veto_reasons"])
+                        if _v66_veto_active and v66_prop_meta is not None
                         else (
-                            "CLEARED_TWO_SIDED_GATE"
-                            if prop_pub_ok
+                            f"WIRE_FIRST_CALIBRATION_HOLD: Corpus/calibration readiness gate blocks live publish "
+                            f"(win_prob={win_prob_lean:.4f}, edge={edge_vs_minus_110:+.4f})."
+                            if (wire_first_hold and raw_prop_pub)
                             else (
-                                "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE"
-                                if has_two_sided
-                                else "PASS_UNPRICED_MARKET: Target line only without Over/Under American juice; Class B de-vig gate blocks unpriced props."
+                                "CLEARED_TWO_SIDED_GATE"
+                                if prop_pub_ok
+                                else (
+                                    "PASS_BELOW_STAGE5_EDGE_OR_CONFIDENCE"
+                                    if has_two_sided
+                                    else "PASS_UNPRICED_MARKET: Target line only without Over/Under American juice; Class B de-vig gate blocks unpriced props."
+                                )
                             )
                         )
                     )
@@ -8301,6 +8369,7 @@ def run_stage5_360_conjunction_gate(
             "has_two_sided_price": has_two_sided,
             "is_decoy_trap": bool(ath_decoy.get("is_decoy_trap", False)),
             "trap_firewall": trap_audit,
+            **({"v66_props_calibration": v66_prop_meta} if v66_prop_meta is not None else {}),
             "student_t_copula_df_nu": student_t_copula_df_nu,
             "afml_meta_label_kelly_multiplier": afml_meta_label_kelly_multiplier,
             "cqr_interval_width_mult": cqr_interval_width_mult,

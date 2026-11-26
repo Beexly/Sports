@@ -106,8 +106,8 @@ def build_manifest() -> dict[str, Any]:
         sys.path.insert(0, str(REPO_ROOT))
     from intelligence.gse_unified_sovereign_engine import GSESovereignMasterEngine
 
-    snap_v66 = GSESovereignMasterEngine().system_readiness_snapshot_v66()
-    active_kernels_total = int(snap_v66.get("active_kernels_through_v66", 599))
+    snap_v66 = GSESovereignMasterEngine().system_readiness_snapshot_v66_props()
+    active_kernels_total = int(snap_v66.get("active_kernels_through_v66_props", 607))
     live_37_signals = _introspect_live_37_signals()
 
     coaching_py = sorted(

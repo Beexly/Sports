@@ -256,6 +256,25 @@ def _check_v63_harvester_and_presim_dag_wiring(errors: list[str]) -> None:
     if "evaluateSovereignV66VennAbersBetaFwlBundle" not in ts_agg_src:
         errors.append("master-situational-reasoning-aggregator.ts must wire evaluateSovereignV66VennAbersBetaFwlBundle")
 
+    v66p_py_path = (
+        REPO_ROOT / "intelligence" / "kernels" / "sovereign_v66_props_fwl_venn_abers_bivariate_engine.py"
+    )
+    if not v66p_py_path.is_file():
+        errors.append("missing sovereign_v66_props_fwl_venn_abers_bivariate_engine.py")
+    v66p_ts_path = (
+        REPO_ROOT / "packages" / "prediction-engine" / "src" / "nfl" / "sovereign-v66-props-calibrator.ts"
+    )
+    if not v66p_ts_path.is_file():
+        errors.append("missing sovereign-v66-props-calibrator.ts")
+    if "system_readiness_snapshot_v66_props" not in eng_src:
+        errors.append("gse_unified_sovereign_engine.py missing system_readiness_snapshot_v66_props")
+    if "sovereign-v66-props-calibrator.js" not in ts_idx_src:
+        errors.append("packages/prediction-engine/src/index.ts missing sovereign-v66-props export")
+    if "gse_evaluate_v66_props_calibrator" not in mcp_src:
+        errors.append("gse_intelligence_mcp_server.py missing gse_evaluate_v66_props_calibrator")
+    if "evaluateSovereignV66PropsBundle" not in ts_agg_src:
+        errors.append("master-situational-reasoning-aggregator.ts must wire evaluateSovereignV66PropsBundle")
+
 
 def _check_fail_closed_card_cadence_and_manifest_consistency(errors: list[str]) -> None:
     import json as _json

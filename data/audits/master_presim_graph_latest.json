@@ -1,6 +1,6 @@
 {
   "schema": "gse.master_presim_graph_audit.v2",
-  "generated_at_utc": "2026-11-26T06:27:15.541051+00:00",
+  "generated_at_utc": "2026-11-26T06:39:51.709097+00:00",
   "equations_and_kernels": {
     "max_bk_id": 586,
     "distinct_bk_ids_count": 262,
@@ -643,14 +643,15 @@
     "15O:evaluateSovereignV63FrontierCalibrationAndDag",
     "15P:evaluateSovereignV64SurvivalMurphyDcBtUkf",
     "15Q:evaluateSovereignV66VennAbersBetaFwlBundle",
+    "15R:evaluateSovereignV66PropsBundle",
     "14E:emitMindFeedRecord"
   ],
   "python_tier_summary": {
     "intelligence.kernels": {
-      "total": 50,
+      "total": 51,
       "RECEIPT_OR_OFFLINE_ONLY": 29,
       "ACTIVE_V61": 9,
-      "ACTIVE_STAGE0_5": 11,
+      "ACTIVE_STAGE0_5": 12,
       "ORPHAN_QUEUE": 1
     },
     "intelligence.coaching": {
@@ -682,8 +683,8 @@
   },
   "ts_summary": {
     "nfl": {
-      "total": 85,
-      "ACTIVE_TS_RUNNER": 24,
+      "total": 86,
+      "ACTIVE_TS_RUNNER": 25,
       "REGISTERED_BRIDGE_ONLY": 58,
       "STANDALONE_OR_INTERNAL": 3
     },
@@ -719,11 +720,11 @@
     },
     "audits": {
       "path": "data/audits",
-      "files": 81,
+      "files": 82,
       "total_mb": 8.52,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
-        "data/audits/__pycache__/doctrine.cpython-313.pyc",
+        "data/audits/__pycache__/doctrine.cpython-312.pyc",
         "data/audits/adversarial_reaudit_2026_11_06.md",
         "data/audits/antigravity_portal_workspace_and_posthog_pr1243_receipt_2026_11_06.json",
         "data/audits/autonomous_frontier_harvester_latest.json",
@@ -759,15 +760,15 @@
     },
     "calibration": {
       "path": "data/calibration",
-      "files": 7,
-      "total_mb": 0.04,
+      "files": 8,
+      "total_mb": 0.06,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/calibration/market_calibration_heads_2026.json",
         "data/calibration/multisport_walkforward_heads_2026.json",
         "data/calibration/prop_family_calibration_heads_2026.json",
         "data/calibration/sovereign_v65_walkforward_oos_calibration_2026.json",
-        "data/calibration/sovereign_v66_walkforward_oos_calibration_2026.json"
+        "data/calibration/sovereign_v66_props_walkforward_oos_calibration_2026.json"
       ]
     },
     "cards": {
@@ -829,8 +830,8 @@
         "data/corpus/dfs_lineup_optimization_5000_page_corpus_2026_11_07.json",
         "data/corpus/downloads_20_sovereign_artifacts_2026_11_07.jsonl",
         "data/corpus/grading_feedback_records.jsonl",
-        "data/corpus/inbox-motif/ig-reports/2026-10-29-AM-deep-dive.md",
-        "data/corpus/inbox-motif/ig-reports/2026-10-29-AM.md"
+        "data/corpus/inbox-motif/MANIFEST.md",
+        "data/corpus/inbox-motif/README.md"
       ]
     },
     "corpus_parsed_full": {
@@ -860,27 +861,27 @@
     "dfs": {
       "path": "data/dfs",
       "files": 62,
-      "total_mb": 2.14,
+      "total_mb": 2.12,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
+        "data/dfs/DKSalaries_week9_main_2026-11-08.csv",
+        "data/dfs/DKSalaries_week9_tnf_jax_bal_2026-11-05.csv",
         "data/dfs/Dad_Top20_DK_Upload_FullSlate_Week9_2026_11_08.csv",
         "data/dfs/Dad_Top20_DK_Upload_MainSlate_Week9_2026_11_08.csv",
-        "data/dfs/deep_research_12_domain_dfs_corpus_2026_11_07.json",
-        "data/dfs/deep_research_12_domain_empirical_dfs_dataset_2026_11_07.json",
-        "data/dfs/dk-2026-10-31/DKSalaries-1.csv"
+        "data/dfs/Garrett_20_Archetypes_250k_StressTested_DK_Upload_Week9_2026_11_08.csv"
       ]
     },
     "engine": {
       "path": "data/engine",
-      "files": 736,
-      "total_mb": 312.26,
+      "files": 808,
+      "total_mb": 258.77,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/engine/2026-11-02-MNF-CHI-SEA-SETTLEMENT-AND-LEDGER.md",
         "data/engine/2026-11-09-WEEK9-SUNDAY-SETTLEMENT-AND-LEDGER.md",
-        "data/engine/_espn_week9_scoreboard.json",
-        "data/engine/archive/sanders_conditional_hou_cle_week10_2026_11_13/2026_10_HOU_CLE.sim.json",
-        "data/engine/archive/sanders_conditional_hou_cle_week10_2026_11_13/2026_10_HOU_CLE.trace.json"
+        "data/engine/AUTONOMOUS-AUTHOR-GRAPH-HARVEST-2026-11-03.json",
+        "data/engine/INGESTION-MANIFEST-2026-11-02.json",
+        "data/engine/_espn_week9_scoreboard.json"
       ]
     },
     "equations": {
@@ -905,7 +906,7 @@
     "eval": {
       "path": "data/eval",
       "files": 52,
-      "total_mb": 1.63,
+      "total_mb": 1.62,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
         "data/eval/cycle17_vs_cycle16_oos_nov22_comparison_2026_11_23.json",
@@ -994,9 +995,9 @@
       "samples": [
         "data/gse-dataset/bridge-premises.jsonl",
         "data/gse-dataset/contracts.jsonl",
+        "data/gse-dataset/current/DKSalaries-Week3-SunMon.csv",
         "data/gse-dataset/current/airwave-edges.jsonl",
-        "data/gse-dataset/current/airwave-week3.jsonl",
-        "data/gse-dataset/current/calibration-weights.json"
+        "data/gse-dataset/current/airwave-week3.jsonl"
       ]
     },
     "identity": {
@@ -1012,7 +1013,7 @@
     "live": {
       "path": "data/live",
       "files": 3,
-      "total_mb": 0.26,
+      "total_mb": 0.25,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/live/auto_daily_funnel_drafts.json",
@@ -1093,8 +1094,8 @@
     },
     "nflverse": {
       "path": "data/nflverse",
-      "files": 39382,
-      "total_mb": 9019.3,
+      "files": 207,
+      "total_mb": 253.74,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/nflverse/.gitignore",
@@ -1184,8 +1185,8 @@
       "total_mb": 0.05,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
-        "data/public_benchmarks/calibbench_adversarial_sample.json",
-        "data/public_benchmarks/README.md"
+        "data/public_benchmarks/README.md",
+        "data/public_benchmarks/calibbench_adversarial_sample.json"
       ]
     },
     "published": {
@@ -1254,11 +1255,11 @@
       "total_mb": 8.43,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
+        "data/snapshots/GSE_HANDOFF_PACK_2026-10-10.md",
         "data/snapshots/dk_submap.json",
         "data/snapshots/espn_prop_bets_bills_rams_2026-10-12.json",
         "data/snapshots/eyi_engineering_2026-10-16/30-NIGHTS-DELIVERED-2026-10-14.md",
-        "data/snapshots/eyi_engineering_2026-10-16/AGENT-WORK-AUDIT-2026-10-14.md",
-        "data/snapshots/eyi_engineering_2026-10-16/FULL_STACK_DELIVERY__9.md"
+        "data/snapshots/eyi_engineering_2026-10-16/AGENT-WORK-AUDIT-2026-10-14.md"
       ]
     },
     "source-atlas": {
@@ -2177,7 +2178,7 @@
         "module": "intelligence.kernels.sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast",
         "stem": "sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast",
         "tier": "ACTIVE_STAGE0_5",
-        "importer_count": 5,
+        "importer_count": 6,
         "bytes": 32166,
         "bk_min": 571,
         "bk_max": 578,
@@ -2195,11 +2196,32 @@
         ]
       },
       {
+        "path": "intelligence/kernels/sovereign_v66_props_fwl_venn_abers_bivariate_engine.py",
+        "module": "intelligence.kernels.sovereign_v66_props_fwl_venn_abers_bivariate_engine",
+        "stem": "sovereign_v66_props_fwl_venn_abers_bivariate_engine",
+        "tier": "ACTIVE_STAGE0_5",
+        "importer_count": 6,
+        "bytes": 34575,
+        "bk_min": 579,
+        "bk_max": 586,
+        "bk_count": 8,
+        "exports": [
+          "raw_quantile50_gaussian_over_prob",
+          "bk581_props_fit_predict_4block_fwl_ridge",
+          "bk582_props_swap_antisymmetric_interactions",
+          "bk584_props_snap_timing_volume_modifier",
+          "bk585_props_dynamic_bivariate_poisson_and_ewma_bt",
+          "fast_exact_venn_abers_calibrate",
+          "calibrate_v66_prop_projection",
+          "run_v66_props_engine_showcase"
+        ]
+      },
+      {
         "path": "intelligence/kernels/sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming.py",
         "module": "intelligence.kernels.sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming",
         "stem": "sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming",
         "tier": "ACTIVE_STAGE0_5",
-        "importer_count": 4,
+        "importer_count": 7,
         "bytes": 41174,
         "bk_min": 579,
         "bk_max": 586,
@@ -5112,18 +5134,22 @@
         "module": "intelligence.models.prop_quantile_matchup_engine",
         "stem": "prop_quantile_matchup_engine",
         "tier": "RECEIPT_OR_OFFLINE_ONLY",
-        "importer_count": 8,
-        "bytes": 24342,
-        "bk_min": null,
-        "bk_max": null,
-        "bk_count": 0,
+        "importer_count": 9,
+        "bytes": 51142,
+        "bk_min": 579,
+        "bk_max": 586,
+        "bk_count": 6,
         "exports": [
           "train_quantile_prop_models",
           "predict_player_prop_quantiles",
           "run_strict_oos_2026_w6_w10_quantile_benchmark",
           "train_and_eval_prop_engine_v2",
           "evaluate_ngs_rfid_nonstationary_huber_aci",
-          "compute_rookie_wr_combine_frame_and_soe_prior"
+          "compute_rookie_wr_combine_frame_and_soe_prior",
+          "causal_prop_threshold_lines",
+          "train_v66_fwl_calibrated_prop_models",
+          "predict_player_prop_v66_batch",
+          "predict_player_prop_v66"
         ]
       },
       {
@@ -6494,7 +6520,7 @@
         "path": "packages/prediction-engine/src/nfl/master-situational-reasoning-aggregator.ts",
         "stem": "master-situational-reasoning-aggregator",
         "status": "ACTIVE_TS_RUNNER",
-        "bytes": 62502
+        "bytes": 64312
       },
       {
         "path": "packages/prediction-engine/src/nfl/mega-sweep-2026-11-06-reasoning-engine.ts",
@@ -6725,6 +6751,12 @@
         "bytes": 16554
       },
       {
+        "path": "packages/prediction-engine/src/nfl/sovereign-v66-props-calibrator.ts",
+        "stem": "sovereign-v66-props-calibrator",
+        "status": "ACTIVE_TS_RUNNER",
+        "bytes": 30454
+      },
+      {
         "path": "packages/prediction-engine/src/nfl/sovereign-v66-venn-abers-beta-fwl-snaptiming.ts",
         "stem": "sovereign-v66-venn-abers-beta-fwl-snaptiming",
         "status": "ACTIVE_TS_RUNNER",
@@ -6818,7 +6850,7 @@
         "path": "packages/prediction-engine/src/nfl/zero-orphan-expected-metrics-bridge.ts",
         "stem": "zero-orphan-expected-metrics-bridge",
         "status": "ACTIVE_TS_RUNNER",
-        "bytes": 45194
+        "bytes": 45413
       }
     ],
     "expected-metrics": [

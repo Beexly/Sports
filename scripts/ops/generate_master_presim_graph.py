@@ -41,6 +41,7 @@ ACTIVE_STAGE0_5_KERNEL_STEMS: frozenset[str] = frozenset(
         "sovereign_v63_frontier_calibration_preference_and_dag",
         "sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast",
         "sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming",
+        "sovereign_v66_props_fwl_venn_abers_bivariate_engine",
     }
 )
 

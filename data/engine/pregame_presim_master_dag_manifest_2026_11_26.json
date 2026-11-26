@@ -5,11 +5,11 @@
   "counts": {
     "dag_stages": 8,
     "dag_edges": 12,
-    "active_sovereign_kernels": 599,
+    "active_sovereign_kernels": 607,
     "coaching_python_modules": 78,
     "ts_expected_metrics_modules": 68,
-    "ts_nfl_situational_modules": 82,
-    "sovereign_kernel_python_modules": 50,
+    "ts_nfl_situational_modules": 83,
+    "sovereign_kernel_python_modules": 51,
     "reasoning_layer_modules_l01_l25": 25,
     "live_breaking_news_radar_signals": 37,
     "foundational_books_and_scans": 21,
@@ -1135,7 +1135,7 @@
       "stage": "Stage 0 / 2",
       "description": "NFL Schedule, Rest Days, Divisional, Roof, Surface & Overtime",
       "present": true,
-      "rows": 7426,
+      "rows": 7548,
       "column_count": 46,
       "key_columns": [
         "game_id",
@@ -2332,6 +2332,7 @@
       "packages/prediction-engine/src/nfl/snap-state.ts",
       "packages/prediction-engine/src/nfl/sovereign-v63-frontier-calibration-dag.ts",
       "packages/prediction-engine/src/nfl/sovereign-v64-survival-murphy-dc-bt-ukf.ts",
+      "packages/prediction-engine/src/nfl/sovereign-v66-props-calibrator.ts",
       "packages/prediction-engine/src/nfl/sovereign-v66-venn-abers-beta-fwl-snaptiming.ts",
       "packages/prediction-engine/src/nfl/stadium-coordinates-c33.ts",
       "packages/prediction-engine/src/nfl/tackle-probability.ts",
@@ -2392,6 +2393,7 @@
       "intelligence/kernels/sovereign_v63_frontier_calibration_preference_and_dag.py",
       "intelligence/kernels/sovereign_v63_openjev2_gpm_firth_glicko2_imm_cascade_survival.py",
       "intelligence/kernels/sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast.py",
+      "intelligence/kernels/sovereign_v66_props_fwl_venn_abers_bivariate_engine.py",
       "intelligence/kernels/sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming.py",
       "intelligence/kernels/spatial_opportunity_alpha_kernels_v5.py",
       "intelligence/kernels/spearman_epv_cqr_qrf_bytetrack_statsbomb_v41.py",
@@ -2625,5 +2627,5 @@
       "name": "PRISMA 2026 Bibliography, Clearance & Walk-Forward Calibration Governance"
     }
   ],
-  "manifest_sha256": "637e0a25d7d957fb503b341f27268bb038dc796dd9af54c4e10fb0dfc6038b1d"
+  "manifest_sha256": "6d1f11d4597eb47bcf1619389e163ff28da435a849836b15e3735bf75a545c38"
 }

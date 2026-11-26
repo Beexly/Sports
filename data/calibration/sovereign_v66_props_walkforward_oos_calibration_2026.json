@@ -1,0 +1,606 @@
+{
+  "schema_version": "sovereign_v66_props.walkforward_oos.v1",
+  "generated_at_utc": "2026-11-26T06:21:37Z",
+  "policy": {
+    "version": "SOVEREIGN_V66_PROPS_ENGINE",
+    "kernel_range": "BK-579P..BK-586P",
+    "fwl_blocks": [
+      "A_usage_volume",
+      "B_efficiency_ngs",
+      "C_matchup_trench",
+      "D_env_weather_rest"
+    ],
+    "active_kernels_added": 8,
+    "active_kernels_total": 607,
+    "surface_id": 27,
+    "strict_zero_bookmaker_pre_stage5": true,
+    "clean_room_implementation": true
+  },
+  "walkforward_window": {
+    "train_prior_seasons": [
+      2025
+    ],
+    "eval_2026_weeks": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "strict_train_lt_eval_week": true,
+    "zero_bookmaker_features_in_stage1_to_4": true,
+    "total_oos_prop_evaluations": 4693,
+    "markets_evaluated": [
+      "rec_yds",
+      "receptions",
+      "rush_yds",
+      "rush_att",
+      "pass_yds",
+      "pass_comp",
+      "pass_att",
+      "tackles",
+      "sacks"
+    ]
+  },
+  "pooled_head_to_head": {
+    "legacy_quantile50_uncalibrated": {
+      "n_props": 4693,
+      "brier_score": 0.243164,
+      "brier_skill_score_vs_climatology": 0.012937,
+      "log_loss": 0.690235,
+      "accuracy": 0.59514,
+      "adaptive_ece_8bin": 0.054903,
+      "smooth_ece": 0.05296185,
+      "laplace_kernel_ce": 0.01799026,
+      "murphy_reliability": 0.005227,
+      "murphy_resolution": 0.010947
+    },
+    "legacy_trisignal_scalar_l2": {
+      "n_props": 4693,
+      "brier_score": 0.240084,
+      "brier_skill_score_vs_climatology": 0.025437,
+      "log_loss": 0.676663,
+      "accuracy": 0.59621,
+      "adaptive_ece_8bin": 0.055671,
+      "smooth_ece": 0.05193731,
+      "laplace_kernel_ce": 0.02068303,
+      "murphy_reliability": 0.003617,
+      "murphy_resolution": 0.011344
+    },
+    "v66_props_4block_fwl_bll": {
+      "n_props": 4693,
+      "brier_score": 0.234643,
+      "brier_skill_score_vs_climatology": 0.047527,
+      "log_loss": 0.663263,
+      "accuracy": 0.61219,
+      "adaptive_ece_8bin": 0.034613,
+      "smooth_ece": 0.03442649,
+      "laplace_kernel_ce": 0.01449116,
+      "murphy_reliability": 0.00186,
+      "murphy_resolution": 0.013733
+    },
+    "v66_props_monotone_beta": {
+      "n_props": 4693,
+      "brier_score": 0.232013,
+      "brier_skill_score_vs_climatology": 0.058202,
+      "log_loss": 0.656313,
+      "accuracy": 0.60516,
+      "adaptive_ece_8bin": 0.019688,
+      "smooth_ece": 0.01934861,
+      "laplace_kernel_ce": 0.01090969,
+      "murphy_reliability": 0.000537,
+      "murphy_resolution": 0.014906
+    },
+    "v66_props_cross_venn_abers": {
+      "n_props": 4693,
+      "brier_score": 0.232664,
+      "brier_skill_score_vs_climatology": 0.055557,
+      "log_loss": 0.657446,
+      "accuracy": 0.60601,
+      "adaptive_ece_8bin": 0.024963,
+      "smooth_ece": 0.02301178,
+      "laplace_kernel_ce": 0.01120918,
+      "murphy_reliability": 0.00103,
+      "murphy_resolution": 0.014845
+    },
+    "v66_props_cvap_beta_geometric_pool": {
+      "n_props": 4693,
+      "brier_score": 0.231941,
+      "brier_skill_score_vs_climatology": 0.058494,
+      "log_loss": 0.655956,
+      "accuracy": 0.60345,
+      "adaptive_ece_8bin": 0.025885,
+      "smooth_ece": 0.01642089,
+      "laplace_kernel_ce": 0.01069215,
+      "murphy_reliability": 0.001312,
+      "murphy_resolution": 0.015533
+    }
+  },
+  "v66_props_improvement_summary": {
+    "brier_bps_vs_quantile50": -112.23,
+    "brier_bps_vs_trisignal_scalar_l2": -81.43,
+    "logloss_delta_vs_quantile50": -0.034279,
+    "logloss_delta_vs_trisignal_scalar_l2": -0.020707,
+    "adaptive_ece_pct_reduction_vs_quantile50": 52.85,
+    "adaptive_ece_pct_reduction_vs_trisignal_scalar_l2": 53.5,
+    "smooth_ece_pct_reduction_vs_quantile50": 68.99,
+    "smooth_ece_pct_reduction_vs_trisignal_scalar_l2": 68.38
+  },
+  "by_market": {
+    "rec_yds": {
+      "n_props": 1000,
+      "legacy_quantile50_uncalibrated": {
+        "n_props": 1000,
+        "brier_score": 0.235974,
+        "brier_skill_score_vs_climatology": 0.041362,
+        "log_loss": 0.670701,
+        "accuracy": 0.622,
+        "adaptive_ece_8bin": 0.057233,
+        "smooth_ece": 0.04847767,
+        "laplace_kernel_ce": 0.02259819,
+        "murphy_reliability": 0.005125,
+        "murphy_resolution": 0.015692
+      },
+      "legacy_trisignal_scalar_l2": {
+        "n_props": 1000,
+        "brier_score": 0.237394,
+        "brier_skill_score_vs_climatology": 0.035596,
+        "log_loss": 0.668803,
+        "accuracy": 0.614,
+        "adaptive_ece_8bin": 0.053221,
+        "smooth_ece": 0.04147949,
+        "laplace_kernel_ce": 0.021864,
+        "murphy_reliability": 0.003702,
+        "murphy_resolution": 0.012924
+      },
+      "v66_props_cvap_beta_pool": {
+        "n_props": 1000,
+        "brier_score": 0.239237,
+        "brier_skill_score_vs_climatology": 0.028109,
+        "log_loss": 0.671556,
+        "accuracy": 0.584,
+        "adaptive_ece_8bin": 0.024328,
+        "smooth_ece": 0.02610007,
+        "laplace_kernel_ce": 0.01739047,
+        "murphy_reliability": 0.001337,
+        "murphy_resolution": 0.010012
+      }
+    },
+    "receptions": {
+      "n_props": 890,
+      "legacy_quantile50_uncalibrated": {
+        "n_props": 890,
+        "brier_score": 0.237639,
+        "brier_skill_score_vs_climatology": 0.036283,
+        "log_loss": 0.673558,
+        "accuracy": 0.59663,
+        "adaptive_ece_8bin": 0.02979,
+        "smooth_ece": 0.02348799,
+        "laplace_kernel_ce": 0.01541971,
+        "murphy_reliability": 0.001359,
+        "murphy_resolution": 0.011674
+      },
+      "legacy_trisignal_scalar_l2": {
+        "n_props": 890,
+        "brier_score": 0.237418,
+        "brier_skill_score_vs_climatology": 0.037182,
+        "log_loss": 0.668117,
+        "accuracy": 0.59551,
+        "adaptive_ece_8bin": 0.029468,
+        "smooth_ece": 0.01809738,
+        "laplace_kernel_ce": 0.0130322,
+        "murphy_reliability": 0.001438,
+        "murphy_resolution": 0.011373
+      },
+      "v66_props_cvap_beta_pool": {
+        "n_props": 890,
+        "brier_score": 0.242084,
+        "brier_skill_score_vs_climatology": 0.018259,
+        "log_loss": 0.677119,
+        "accuracy": 0.57079,
+        "adaptive_ece_8bin": 0.026248,
+        "smooth_ece": 0.01257711,
+        "laplace_kernel_ce": 0.01136931,
+        "murphy_reliability": 0.001014,
+        "murphy_resolution": 0.005396
+      }
+    },
+    "rush_yds": {
+      "n_props": 292,
+      "legacy_quantile50_uncalibrated": {
+        "n_props": 292,
+        "brier_score": 0.248037,
+        "brier_skill_score_vs_climatology": -0.004208,
+        "log_loss": 0.693781,
+        "accuracy": 0.56849,
+        "adaptive_ece_8bin": 0.094053,
+        "smooth_ece": 0.07083075,
+        "laplace_kernel_ce": 0.04057328,
+        "murphy_reliability": 0.011591,
+        "murphy_resolution": 0.007071
+      },
+      "legacy_trisignal_scalar_l2": {
+        "n_props": 292,
+        "brier_score": 0.237737,
+        "brier_skill_score_vs_climatology": 0.037493,
+        "log_loss": 0.668577,
+        "accuracy": 0.60274,
+        "adaptive_ece_8bin": 0.074041,
+        "smooth_ece": 0.03042904,
+        "laplace_kernel_ce": 0.02520616,
+        "murphy_reliability": 0.006739,
+        "murphy_resolution": 0.014445
+      },
+      "v66_props_cvap_beta_pool": {
+        "n_props": 292,
+        "brier_score": 0.239318,
+        "brier_skill_score_vs_climatology": 0.031094,
+        "log_loss": 0.670952,
+        "accuracy": 0.57534,
+        "adaptive_ece_8bin": 0.062225,
+        "smooth_ece": 0.01395797,
+        "laplace_kernel_ce": 0.02065349,
+        "murphy_reliability": 0.004872,
+        "murphy_resolution": 0.009516
+      }
+    },
+    "rush_att": {
+      "n_props": 309,
+      "legacy_quantile50_uncalibrated": {
+        "n_props": 309,
+        "brier_score": 0.24045,
+        "brier_skill_score_vs_climatology": 0.037948,
+        "log_loss": 0.679089,
+        "accuracy": 0.61165,
+        "adaptive_ece_8bin": 0.073763,
+        "smooth_ece": 0.05505489,
+        "laplace_kernel_ce": 0.02877055,
+        "murphy_reliability": 0.008376,
+        "murphy_resolution": 0.017294
+      },
+      "legacy_trisignal_scalar_l2": {
+        "n_props": 309,
+        "brier_score": 0.228594,
+        "brier_skill_score_vs_climatology": 0.085384,
+        "log_loss": 0.64935,
+        "accuracy": 0.6343,
+        "adaptive_ece_8bin": 0.061436,
+        "smooth_ece": 0.02495169,
+        "laplace_kernel_ce": 0.019156,
+        "murphy_reliability": 0.005098,
+        "murphy_resolution": 0.026321
+      },
+      "v66_props_cvap_beta_pool": {
+        "n_props": 309,
+        "brier_score": 0.227092,
+        "brier_skill_score_vs_climatology": 0.091394,
+        "log_loss": 0.644652,
+        "accuracy": 0.61165,
+        "adaptive_ece_8bin": 0.051267,
+        "smooth_ece": 0.00888116,
+        "laplace_kernel_ce": 0.0188078,
+        "murphy_reliability": 0.005725,
+        "murphy_resolution": 0.027752
+      }
+    },
+    "pass_yds": {
+      "n_props": 177,
+      "legacy_quantile50_uncalibrated": {
+        "n_props": 177,
+        "brier_score": 0.274524,
+        "brier_skill_score_vs_climatology": -0.120448,
+        "log_loss": 0.767195,
+        "accuracy": 0.50282,
+        "adaptive_ece_8bin": 0.164581,
+        "smooth_ece": 0.12581722,
+        "laplace_kernel_ce": 0.06506554,
+        "murphy_reliability": 0.038276,
+        "murphy_resolution": 0.007847
+      },
+      "legacy_trisignal_scalar_l2": {
+        "n_props": 177,
+        "brier_score": 0.25419,
+        "brier_skill_score_vs_climatology": -0.037458,
+        "log_loss": 0.701454,
+        "accuracy": 0.49718,
+        "adaptive_ece_8bin": 0.11785,
+        "smooth_ece": 0.05669871,
+        "laplace_kernel_ce": 0.04641236,
+        "murphy_reliability": 0.018988,
+        "murphy_resolution": 0.010605
+      },
+      "v66_props_cvap_beta_pool": {
+        "n_props": 177,
+        "brier_score": 0.261297,
+        "brier_skill_score_vs_climatology": -0.066464,
+        "log_loss": 0.717462,
+        "accuracy": 0.48023,
+        "adaptive_ece_8bin": 0.118973,
+        "smooth_ece": 0.07305372,
+        "laplace_kernel_ce": 0.05826802,
+        "murphy_reliability": 0.021322,
+        "murphy_resolution": 0.007177
+      }
+    },
+    "pass_comp": {
+      "n_props": 177,
+      "legacy_quantile50_uncalibrated": {
+        "n_props": 177,
+        "brier_score": 0.27086,
+        "brier_skill_score_vs_climatology": -0.087642,
+        "log_loss": 0.790856,
+        "accuracy": 0.52542,
+        "adaptive_ece_8bin": 0.154024,
+        "smooth_ece": 0.11261996,
+        "laplace_kernel_ce": 0.05523413,
+        "murphy_reliability": 0.033376,
+        "murphy_resolution": 0.018546
+      },
+      "legacy_trisignal_scalar_l2": {
+        "n_props": 177,
+        "brier_score": 0.254718,
+        "brier_skill_score_vs_climatology": -0.022823,
+        "log_loss": 0.704519,
+        "accuracy": 0.51412,
+        "adaptive_ece_8bin": 0.087742,
+        "smooth_ece": 0.05006316,
+        "laplace_kernel_ce": 0.03760488,
+        "murphy_reliability": 0.010354,
+        "murphy_resolution": 0.008274
+      },
+      "v66_props_cvap_beta_pool": {
+        "n_props": 177,
+        "brier_score": 0.25406,
+        "brier_skill_score_vs_climatology": -0.020179,
+        "log_loss": 0.701414,
+        "accuracy": 0.50847,
+        "adaptive_ece_8bin": 0.101861,
+        "smooth_ece": 0.03582198,
+        "laplace_kernel_ce": 0.03581838,
+        "murphy_reliability": 0.011336,
+        "murphy_resolution": 0.007057
+      }
+    },
+    "pass_att": {
+      "n_props": 177,
+      "legacy_quantile50_uncalibrated": {
+        "n_props": 177,
+        "brier_score": 0.259031,
+        "brier_skill_score_vs_climatology": -0.036953,
+        "log_loss": 0.746582,
+        "accuracy": 0.58192,
+        "adaptive_ece_8bin": 0.118314,
+        "smooth_ece": 0.07749631,
+        "laplace_kernel_ce": 0.04270044,
+        "murphy_reliability": 0.019572,
+        "murphy_resolution": 0.010324
+      },
+      "legacy_trisignal_scalar_l2": {
+        "n_props": 177,
+        "brier_score": 0.24813,
+        "brier_skill_score_vs_climatology": 0.006686,
+        "log_loss": 0.690856,
+        "accuracy": 0.58192,
+        "adaptive_ece_8bin": 0.068448,
+        "smooth_ece": 0.02474594,
+        "laplace_kernel_ce": 0.03048993,
+        "murphy_reliability": 0.00828,
+        "murphy_resolution": 0.014935
+      },
+      "v66_props_cvap_beta_pool": {
+        "n_props": 177,
+        "brier_score": 0.249844,
+        "brier_skill_score_vs_climatology": -0.000175,
+        "log_loss": 0.69442,
+        "accuracy": 0.55932,
+        "adaptive_ece_8bin": 0.07718,
+        "smooth_ece": 0.02323428,
+        "laplace_kernel_ce": 0.02749301,
+        "murphy_reliability": 0.011035,
+        "murphy_resolution": 0.011865
+      }
+    },
+    "tackles": {
+      "n_props": 1077,
+      "legacy_quantile50_uncalibrated": {
+        "n_props": 1077,
+        "brier_score": 0.230198,
+        "brier_skill_score_vs_climatology": 0.073972,
+        "log_loss": 0.653123,
+        "accuracy": 0.62488,
+        "adaptive_ece_8bin": 0.052687,
+        "smooth_ece": 0.05380608,
+        "laplace_kernel_ce": 0.02843268,
+        "murphy_reliability": 0.003758,
+        "murphy_resolution": 0.022195
+      },
+      "legacy_trisignal_scalar_l2": {
+        "n_props": 1077,
+        "brier_score": 0.230149,
+        "brier_skill_score_vs_climatology": 0.074167,
+        "log_loss": 0.652951,
+        "accuracy": 0.62488,
+        "adaptive_ece_8bin": 0.051093,
+        "smooth_ece": 0.05240477,
+        "laplace_kernel_ce": 0.02856055,
+        "murphy_reliability": 0.003725,
+        "murphy_resolution": 0.022195
+      },
+      "v66_props_cvap_beta_pool": {
+        "n_props": 1077,
+        "brier_score": 0.224385,
+        "brier_skill_score_vs_climatology": 0.097355,
+        "log_loss": 0.640508,
+        "accuracy": 0.63417,
+        "adaptive_ece_8bin": 0.048715,
+        "smooth_ece": 0.04351006,
+        "laplace_kernel_ce": 0.02406469,
+        "murphy_reliability": 0.003774,
+        "murphy_resolution": 0.029118
+      }
+    },
+    "sacks": {
+      "n_props": 594,
+      "legacy_quantile50_uncalibrated": {
+        "n_props": 594,
+        "brier_score": 0.263744,
+        "brier_skill_score_vs_climatology": -0.334877,
+        "log_loss": 0.749747,
+        "accuracy": 0.55051,
+        "adaptive_ece_8bin": 0.240064,
+        "smooth_ece": 0.24006414,
+        "laplace_kernel_ce": 0.10354266,
+        "murphy_reliability": 0.068799,
+        "murphy_resolution": 0.004699
+      },
+      "legacy_trisignal_scalar_l2": {
+        "n_props": 594,
+        "brier_score": 0.262793,
+        "brier_skill_score_vs_climatology": -0.330067,
+        "log_loss": 0.743962,
+        "accuracy": 0.55051,
+        "adaptive_ece_8bin": 0.239742,
+        "smooth_ece": 0.23974174,
+        "laplace_kernel_ce": 0.10458584,
+        "murphy_reliability": 0.067906,
+        "murphy_resolution": 0.004699
+      },
+      "v66_props_cvap_beta_pool": {
+        "n_props": 594,
+        "brier_score": 0.196382,
+        "brier_skill_score_vs_climatology": 0.006058,
+        "log_loss": 0.581165,
+        "accuracy": 0.71717,
+        "adaptive_ece_8bin": 0.04131,
+        "smooth_ece": 0.0204565,
+        "laplace_kernel_ce": 0.01574359,
+        "murphy_reliability": 0.002327,
+        "murphy_resolution": 0.004349
+      }
+    }
+  },
+  "week11_fwl_4block_diagnostics": {
+    "rec_yds": {
+      "effective_df_abcd": [
+        8.084147,
+        2.698801,
+        3.767731,
+        1.137222
+      ],
+      "bll_deflation_kappa": 0.99771363,
+      "max_cross_block_cov_before_fwl": 0.99998742,
+      "max_cross_block_cov_after_fwl": 0.00042283
+    },
+    "receptions": {
+      "effective_df_abcd": [
+        7.172328,
+        2.348412,
+        3.457499,
+        1.118258
+      ],
+      "bll_deflation_kappa": 0.99758469,
+      "max_cross_block_cov_before_fwl": 0.99998693,
+      "max_cross_block_cov_after_fwl": 0.00049382
+    },
+    "rush_yds": {
+      "effective_df_abcd": [
+        5.429833,
+        1.606371,
+        2.280397,
+        0.671532
+      ],
+      "bll_deflation_kappa": 0.99472779,
+      "max_cross_block_cov_before_fwl": 0.99998727,
+      "max_cross_block_cov_after_fwl": 0.00215876
+    },
+    "rush_att": {
+      "effective_df_abcd": [
+        4.56217,
+        1.324977,
+        2.199392,
+        0.693957
+      ],
+      "bll_deflation_kappa": 0.99558375,
+      "max_cross_block_cov_before_fwl": 0.99998772,
+      "max_cross_block_cov_after_fwl": 0.00139664
+    },
+    "pass_yds": {
+      "effective_df_abcd": [
+        3.879178,
+        0.926325,
+        1.586141,
+        0.455662
+      ],
+      "bll_deflation_kappa": 0.99386666,
+      "max_cross_block_cov_before_fwl": 0.99696638,
+      "max_cross_block_cov_after_fwl": 0.00241377
+    },
+    "pass_comp": {
+      "effective_df_abcd": [
+        3.629725,
+        0.808546,
+        1.818651,
+        0.482693
+      ],
+      "bll_deflation_kappa": 0.99395007,
+      "max_cross_block_cov_before_fwl": 0.9969669,
+      "max_cross_block_cov_after_fwl": 0.0057136
+    },
+    "pass_att": {
+      "effective_df_abcd": [
+        3.540431,
+        0.569007,
+        1.678004,
+        0.491762
+      ],
+      "bll_deflation_kappa": 0.99432057,
+      "max_cross_block_cov_before_fwl": 0.99700564,
+      "max_cross_block_cov_after_fwl": 0.00240727
+    }
+  },
+  "week11_pinnacle_360_real_line_replay": {
+    "available": true,
+    "as_of_week": 10,
+    "eval_slate": "2026 Week 11 Sunday Pinnacle 360",
+    "n_matched_props": 352,
+    "legacy_cycle17_raw": {
+      "n_props": 352,
+      "brier_score": 0.285359,
+      "brier_skill_score_vs_climatology": -0.142358,
+      "log_loss": 0.787865,
+      "accuracy": 0.49432,
+      "adaptive_ece_8bin": 0.136337,
+      "smooth_ece": 0.12112586,
+      "laplace_kernel_ce": 0.06536219,
+      "murphy_reliability": 0.040641,
+      "murphy_resolution": 0.006061
+    },
+    "legacy_quantile50_raw": {
+      "n_props": 352,
+      "brier_score": 0.283096,
+      "brier_skill_score_vs_climatology": -0.133299,
+      "log_loss": 0.781616,
+      "accuracy": 0.50284,
+      "adaptive_ece_8bin": 0.129055,
+      "smooth_ece": 0.11212825,
+      "laplace_kernel_ce": 0.04902787,
+      "murphy_reliability": 0.034858,
+      "murphy_resolution": 0.005803
+    },
+    "sovereign_v66_props": {
+      "n_props": 352,
+      "brier_score": 0.260625,
+      "brier_skill_score_vs_climatology": -0.043342,
+      "log_loss": 0.716079,
+      "accuracy": 0.50852,
+      "adaptive_ece_8bin": 0.124001,
+      "smooth_ece": 0.06632533,
+      "laplace_kernel_ce": 0.04083459,
+      "murphy_reliability": 0.01956,
+      "murphy_resolution": 0.007869
+    }
+  }
+}

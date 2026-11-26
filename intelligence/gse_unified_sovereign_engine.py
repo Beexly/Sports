@@ -592,6 +592,47 @@ class GSESovereignMasterEngine:
 
         return run_v66_venn_abers_beta_fwl_smoothece_showcase(seed=seed)
 
+    def system_readiness_snapshot_v66_props(self) -> Dict[str, Any]:
+        """Return extended Sovereign V66-Props 4-Block FWL Differential Ridge, Cross-Venn-Abers,
+        Identity-Anchored Monotone Beta, Swap-Antisymmetric Prop Matchups, Gamma Snap-Timing,
+        and Dynamic Bivariate Poisson Prop Engine (607 kernels, Surfaces 1..27) preserving
+        V59..V66 lockstep.
+        """
+        base66 = self.system_readiness_snapshot_v66()
+        v66p_path = (
+            REPO_ROOT
+            / "intelligence"
+            / "kernels"
+            / "sovereign_v66_props_fwl_venn_abers_bivariate_engine.py"
+        )
+        v66p_cal_path = (
+            REPO_ROOT
+            / "data"
+            / "calibration"
+            / "sovereign_v66_props_walkforward_oos_calibration_2026.json"
+        )
+        return {
+            **base66,
+            "engine_v66_props": "GSE_SOVEREIGN_MASTER_ENGINE_V66_PROPS",
+            "active_kernels_through_v66_props": 607,
+            "surfaces_exposed_count": 27,
+            "v66_props_kernel_module_present": v66p_path.is_file(),
+            "v66_props_walkforward_calibration_present": v66p_cal_path.is_file(),
+        }
+
+    def evaluate_v66_props_fwl_venn_abers_bivariate(
+        self,
+        seed: int = 20261126,
+    ) -> Dict[str, Any]:
+        """Surface 27: Sovereign V66-Props 4-Block FWL Ridge, Cross-Venn-Abers, Monotone Beta,
+        Swap-Antisymmetric Prop Matchups, Gamma Snap-Timing & Dynamic Bivariate Poisson (BK-579P..BK-586P).
+        """
+        from intelligence.kernels.sovereign_v66_props_fwl_venn_abers_bivariate_engine import (
+            run_v66_props_engine_showcase,
+        )
+
+        return run_v66_props_engine_showcase(seed=seed)
+
 
     def evaluate_v59_out_of_box_multisport_and_22x8(self) -> Dict[str, Any]:
         """Surface 19: Sovereign V59 Out-of-the-Box NFL Mechanisms (Split-EPA Kill-Line -186.4 bps,

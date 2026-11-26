@@ -142,6 +142,11 @@ import {
   type SovereignV66BundleSummary,
   type SovereignV66RegimeInteractionInput,
 } from "./sovereign-v66-venn-abers-beta-fwl-snaptiming.js";
+import {
+  evaluateSovereignV66PropsBundle,
+  type SovereignV66PropsBundleSummary,
+  type SovereignV66PropsInteractionInput,
+} from "./sovereign-v66-props-calibrator.js";
 
 export const FAMILY_NAMES = [
   "pressure",
@@ -688,6 +693,8 @@ export interface OverlayInput {
   sovereignV64Input?: SovereignV64Input;
   /** Optional Stream 15Q Sovereign V66 Venn-Abers, Beta Calibration, Regime Interactions & Smooth ECE input. */
   sovereignV66InteractionInput?: SovereignV66RegimeInteractionInput;
+  /** Optional Stream 15R Sovereign V66-Props 4-Block FWL, CVAP+Beta, Gamma Snap-Timing & Bivariate Count input. */
+  sovereignV66PropsInput?: SovereignV66PropsInteractionInput;
 }
 
 export interface OverlayResult {
@@ -721,6 +728,7 @@ export interface OverlayResult {
   sovereignV63Result?: SovereignV63FrontierResult;
   sovereignV64Result?: SovereignV64Result;
   sovereignV66Result?: SovereignV66BundleSummary;
+  sovereignV66PropsResult?: SovereignV66PropsBundleSummary;
   orthogonalization: OrthogonalizationResult;
   independentEdgeDecision: "SPEAK" | "PASS";
   publishAllowed: boolean;
@@ -898,6 +906,30 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
       ),
     };
   }
+  const sovereignV66PropsResult = input.sovereignV66PropsInput
+    ? evaluateSovereignV66PropsBundle({
+        calRawProbs: [0.30, 0.39, 0.46, 0.51, 0.57, 0.64, 0.72, 0.34],
+        calOverLabels: [0, 0, 1, 0, 1, 1, 1, 0],
+        queryRawProbs: [input.marketAnchorProb],
+        calFoldWeeks: [0, 0, 0, 0, 1, 1, 1, 1],
+        interactionInput: input.sovereignV66PropsInput,
+        snapTimingInput: { baseProjectedSnaps: 48.0 },
+        bivariateCountInput: { playerCountHistory: [4, 5, 6, 5], line: 4.5 },
+      })
+    : undefined;
+  if (sovereignV66PropsResult) {
+    familyDeltas = {
+      ...familyDeltas,
+      coveragePersonnel: addFamily(
+        familyDeltas.coveragePersonnel,
+        sovereignV66PropsResult.interactions.ixWrVsCbSeparation * 0.15,
+      ),
+      pressure: addFamily(
+        familyDeltas.pressure,
+        sovereignV66PropsResult.interactions.ixEdgeVsOtPressure * 0.15,
+      ),
+    };
+  }
   const radarBlocked = liveBreakingNewsRadar?.blockBackingTeam === true;
   const v63DagBlocked = sovereignV63Result?.dagHalted === true;
   const v64JanusBlocked = sovereignV64Result?.janusDivergenceHalt === true;
@@ -916,6 +948,7 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
     ...(sovereignV63Result ? { sovereignV63Result } : {}),
     ...(sovereignV64Result ? { sovereignV64Result } : {}),
     ...(sovereignV66Result ? { sovereignV66Result } : {}),
+    ...(sovereignV66PropsResult ? { sovereignV66PropsResult } : {}),
     orthogonalization: orthogonalizeAndShrink(familyDeltas, input.marketAnchorProb, {
       correlationMatrix:
         input.correlationMatrix ?? CORPUS_REGULARIZED_SIX_FAMILY_CORRELATION_MATRIX,
@@ -1151,6 +1184,15 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
     );
   } else {
     mark("15Q:evaluateSovereignV66VennAbersBetaFwlBundle", false, "no sovereignV66InteractionInput supplied");
+  }
+  if (sovereignV66PropsResult) {
+    mark(
+      "15R:evaluateSovereignV66PropsBundle",
+      true,
+      `smEce=${sovereignV66PropsResult.smoothEce.smoothEce} snapMult=${sovereignV66PropsResult.snapTiming.snapVolumeMultiplier} bivP=${sovereignV66PropsResult.bivariateCount.pBivariateCountOver}`,
+    );
+  } else {
+    mark("15R:evaluateSovereignV66PropsBundle", false, "no sovereignV66PropsInput supplied");
   }
 
   const canonicalInputs = {

@@ -468,11 +468,693 @@ def compute_rookie_wr_combine_frame_and_soe_prior(
     }
 
 
+# ============================================================================
+# Sovereign V66-Props (`BK-579P..BK-586P`): 4-Block FWL Differential Ridge,
+# Swap-Antisymmetric Matchups, Gamma Snap-Timing, Dynamic Bivariate Poisson &
+# Cross-Venn-Abers + Monotone Beta Multiprobability Prop Engine
+# ============================================================================
+
+DISCRETE_COUNT_PROP_MARKETS: frozenset[str] = frozenset(
+    {"receptions", "rush_att", "pass_comp", "pass_att", "tackles", "sacks"}
+)
+
+PROP_V66_FWL_4BLOCK_SPECS: dict[str, dict[str, Any]] = {
+    "rec_yds": {
+        "target_col": "receiving_yards",
+        "poses": ("WR", "TE", "RB"),
+        "scale": 18.0,
+        "A_usage_volume": [
+            "v66_med_vs_line",
+            "v66_szn_vs_line",
+            "v66_l3_vs_line",
+            "szn_targets",
+            "l3_targets",
+            "szn_offense_pct",
+            "l3_offense_pct",
+            "snap_vel",
+            "szn_target_share",
+            "szn_air_yards_share",
+            "v66_snap_vol_mult",
+        ],
+        "B_efficiency_ngs": [
+            "v66_q50_nonmkt_z",
+            "szn_avg_separation",
+            "szn_avg_yac_above_expectation",
+            "separation_control_index",
+            "szn_rec_yards_gained_exp",
+            "l3_rec_yards_gained_exp",
+            "szn_rec_yards_gained_diff",
+        ],
+        "C_matchup_trench": [
+            "dvp_rec",
+            "opp_ypt",
+            "opp_cmp",
+            "opp_press_pg",
+            "lag_opp_box",
+            "lag_opp_blitz",
+            "v66_ix_wr_cb",
+            "v66_ix_edge_ot",
+        ],
+        "D_env_weather_rest": [
+            "is_dome",
+            "wind_c",
+            "v66_ix_kick_wind",
+            "v66_ix_rest_snap",
+            "v66_silent_count",
+        ],
+    },
+    "receptions": {
+        "target_col": "receptions",
+        "poses": ("WR", "TE", "RB"),
+        "scale": 1.8,
+        "A_usage_volume": [
+            "v66_med_vs_line",
+            "v66_szn_vs_line",
+            "v66_l3_vs_line",
+            "szn_targets",
+            "l3_targets",
+            "szn_offense_pct",
+            "l3_offense_pct",
+            "snap_vel",
+            "szn_target_share",
+            "v66_snap_vol_mult",
+        ],
+        "B_efficiency_ngs": [
+            "v66_q50_nonmkt_z",
+            "v66_biv_pois_logit",
+            "szn_avg_separation",
+            "separation_control_index",
+            "szn_receptions_exp",
+            "l3_receptions_exp",
+            "szn_receptions_diff",
+        ],
+        "C_matchup_trench": [
+            "dvp_rec",
+            "dvp_recs",
+            "opp_ypt",
+            "opp_cmp",
+            "opp_press_pg",
+            "v66_ix_wr_cb",
+            "v66_ix_edge_ot",
+        ],
+        "D_env_weather_rest": [
+            "is_dome",
+            "wind_c",
+            "v66_ix_rest_snap",
+            "v66_silent_count",
+        ],
+    },
+    "rush_yds": {
+        "target_col": "rushing_yards",
+        "poses": ("RB",),
+        "scale": 18.0,
+        "A_usage_volume": [
+            "v66_med_vs_line",
+            "v66_szn_vs_line",
+            "v66_l3_vs_line",
+            "szn_carries",
+            "l3_carries",
+            "szn_offense_pct",
+            "l3_offense_pct",
+            "snap_vel",
+            "v66_snap_vol_mult",
+        ],
+        "B_efficiency_ngs": [
+            "v66_q50_nonmkt_z",
+            "szn_rush_yards_over_expected_per_att",
+            "szn_percent_attempts_gte_eight_defenders",
+            "szn_rush_yards_gained_exp",
+            "l3_rush_yards_gained_exp",
+            "szn_rush_yards_gained_diff",
+        ],
+        "C_matchup_trench": [
+            "dvp_rush",
+            "opp_mt",
+            "opp_press_pg",
+            "lag_opp_box",
+            "v66_ix_edge_ot",
+        ],
+        "D_env_weather_rest": [
+            "is_dome",
+            "wind_c",
+            "v66_ix_rest_snap",
+            "v66_silent_count",
+        ],
+    },
+    "rush_att": {
+        "target_col": "carries",
+        "poses": ("RB",),
+        "scale": 3.5,
+        "A_usage_volume": [
+            "v66_med_vs_line",
+            "v66_szn_vs_line",
+            "v66_l3_vs_line",
+            "szn_carries",
+            "l3_carries",
+            "szn_offense_pct",
+            "l3_offense_pct",
+            "snap_vel",
+            "v66_snap_vol_mult",
+        ],
+        "B_efficiency_ngs": [
+            "v66_q50_nonmkt_z",
+            "v66_biv_pois_logit",
+            "szn_percent_attempts_gte_eight_defenders",
+            "szn_rush_yards_gained_exp",
+            "szn_total_touchdown_exp",
+        ],
+        "C_matchup_trench": [
+            "dvp_rush",
+            "dvp_carries",
+            "opp_press_pg",
+            "lag_opp_box",
+            "v66_ix_edge_ot",
+        ],
+        "D_env_weather_rest": [
+            "is_dome",
+            "wind_c",
+            "v66_ix_rest_snap",
+            "v66_silent_count",
+        ],
+    },
+    "pass_yds": {
+        "target_col": "passing_yards",
+        "poses": ("QB",),
+        "scale": 35.0,
+        "A_usage_volume": [
+            "v66_med_vs_line",
+            "v66_szn_vs_line",
+            "v66_l3_vs_line",
+            "szn_attempts",
+            "l3_attempts",
+            "v66_snap_vol_mult",
+        ],
+        "B_efficiency_ngs": [
+            "v66_q50_nonmkt_z",
+            "szn_completion_percentage_above_expectation",
+            "szn_pass_yards_gained_exp",
+            "l3_pass_yards_gained_exp",
+            "szn_pass_yards_gained_diff",
+        ],
+        "C_matchup_trench": [
+            "dvp_pass",
+            "opp_ypt",
+            "opp_cmp",
+            "opp_press_pg",
+            "lag_opp_blitz",
+            "v66_ix_edge_ot",
+        ],
+        "D_env_weather_rest": [
+            "is_dome",
+            "wind_c",
+            "v66_ix_kick_wind",
+            "v66_ix_rest_snap",
+            "v66_silent_count",
+        ],
+    },
+    "pass_comp": {
+        "target_col": "completions",
+        "poses": ("QB",),
+        "scale": 3.5,
+        "A_usage_volume": [
+            "v66_med_vs_line",
+            "v66_szn_vs_line",
+            "v66_l3_vs_line",
+            "szn_completions",
+            "l3_completions",
+            "szn_attempts",
+            "l3_attempts",
+            "v66_snap_vol_mult",
+        ],
+        "B_efficiency_ngs": [
+            "v66_q50_nonmkt_z",
+            "v66_biv_pois_logit",
+            "szn_completion_percentage_above_expectation",
+            "szn_pass_completions_exp",
+            "szn_pass_yards_gained_exp",
+        ],
+        "C_matchup_trench": [
+            "dvp_pass",
+            "dvp_comps",
+            "opp_ypt",
+            "opp_cmp",
+            "opp_press_pg",
+            "v66_ix_edge_ot",
+        ],
+        "D_env_weather_rest": [
+            "is_dome",
+            "wind_c",
+            "v66_ix_rest_snap",
+            "v66_silent_count",
+        ],
+    },
+    "pass_att": {
+        "target_col": "attempts",
+        "poses": ("QB",),
+        "scale": 4.0,
+        "A_usage_volume": [
+            "v66_med_vs_line",
+            "v66_szn_vs_line",
+            "v66_l3_vs_line",
+            "szn_attempts",
+            "l3_attempts",
+            "szn_completions",
+            "l3_completions",
+            "v66_snap_vol_mult",
+        ],
+        "B_efficiency_ngs": [
+            "v66_q50_nonmkt_z",
+            "v66_biv_pois_logit",
+            "szn_pass_yards_gained_exp",
+        ],
+        "C_matchup_trench": [
+            "dvp_pass",
+            "opp_ypt",
+            "opp_cmp",
+            "opp_press_pg",
+            "v66_ix_edge_ot",
+        ],
+        "D_env_weather_rest": [
+            "is_dome",
+            "wind_c",
+            "v66_ix_rest_snap",
+            "v66_silent_count",
+        ],
+    },
+}
+
+
+def _enrich_v66_prop_feature_frame(
+    sub_df: pd.DataFrame,
+    market: str,
+    target_col: str,
+    scale: float,
+    nonmkt_tree_spec: Mapping[str, Any],
+    lines: np.ndarray,
+) -> pd.DataFrame:
+    """Construct causal V66-Props 4-Block feature columns (`BK-582P`, `BK-584P`, `BK-585P`) with zero market leak."""
+    from intelligence.kernels.sovereign_v66_props_fwl_venn_abers_bivariate_engine import (
+        _logit,
+        bk582_props_swap_antisymmetric_interactions,
+        bk584_props_snap_timing_volume_modifier,
+        bk585_props_dynamic_bivariate_poisson_and_ewma_bt,
+    )
+
+    out = sub_df.copy()
+    ln_arr = np.asarray(lines, dtype=np.float64)
+    sc = max(1.0, float(scale))
+
+    def _num_ser(col_name: str, fallback: float | pd.Series) -> pd.Series:
+        raw_c = out[col_name] if col_name in out.columns else pd.Series(np.nan, index=out.index)
+        return pd.to_numeric(raw_c, errors="coerce").fillna(fallback)
+
+    med_ser = _num_ser(f"med_{target_col}", 0.0)
+    szn_ser = _num_ser(f"szn_{target_col}", med_ser)
+    l3_ser = _num_ser(f"l3_{target_col}", szn_ser)
+    med_s = med_ser.to_numpy(dtype=np.float64)
+    szn_s = szn_ser.to_numpy(dtype=np.float64)
+    l3_s = l3_ser.to_numpy(dtype=np.float64)
+
+    out["v66_med_vs_line"] = (med_s - ln_arr) / sc
+    out["v66_szn_vs_line"] = (szn_s - ln_arr) / sc
+    out["v66_l3_vs_line"] = (l3_s - ln_arr) / sc
+
+    # Zero-bookmaker tree quantile z-score
+    x_tree = out.reindex(columns=nonmkt_tree_spec["fcols"]).fillna(nonmkt_tree_spec["meds"])
+    q25 = np.maximum(0.0, nonmkt_tree_spec["q25"].predict(x_tree))
+    q50 = np.maximum(q25, nonmkt_tree_spec["q50"].predict(x_tree))
+    q75 = np.maximum(q50 + 0.5, nonmkt_tree_spec["q75"].predict(x_tree))
+    iqr_sc = np.where(q50 >= ln_arr, np.maximum(1.0, (q75 - q50) / 0.6745), np.maximum(1.0, (q50 - q25) / 0.6745))
+    out["v66_q50_nonmkt_z"] = np.clip((q50 - ln_arr) / iqr_sc, -3.5, 3.5)
+
+    # Row-level BK-582P, BK-584P, BK-585P physics
+    n_rows = len(out)
+    sep_arr = _num_ser("szn_avg_separation", 2.9).to_numpy(dtype=np.float64)
+    opp_cmp_arr = _num_ser("opp_cmp", 0.64).to_numpy(dtype=np.float64)
+    opp_pr_arr = _num_ser("opp_press_pg", 12.0).to_numpy(dtype=np.float64)
+    dome_arr = _num_ser("is_dome", 0.0).to_numpy(dtype=np.float64)
+    wind_arr = _num_ser("wind_c", 5.0).to_numpy(dtype=np.float64)
+    mot_arr = _num_ser("lag_tm_motion", 0.28).to_numpy(dtype=np.float64)
+    snap_pct_arr = _num_ser("szn_offense_pct", 0.65).to_numpy(dtype=np.float64)
+    ttt_arr = _num_ser("szn_avg_time_to_throw", 2.75).to_numpy(dtype=np.float64)
+
+    # Infer home vs away from causal non-market schedule indicator if present, else neutral
+    is_away_arr = _num_ser("is_away", 0.0).to_numpy(dtype=np.float64) > 0.5
+    opp_cnt_col = (
+        "dvp_recs"
+        if market == "receptions"
+        else ("dvp_carries" if market == "rush_att" else ("dvp_comps" if market in {"pass_comp", "pass_att"} else "dvp_rec"))
+    )
+    opp_dvp_arr = _num_ser(opp_cnt_col, 1.0).to_numpy(dtype=np.float64)
+
+    snap_mults = np.ones(n_rows, dtype=np.float64)
+    silent_flags = np.zeros(n_rows, dtype=np.float64)
+    ix_wr = np.zeros(n_rows, dtype=np.float64)
+    ix_ed = np.zeros(n_rows, dtype=np.float64)
+    ix_kw = np.zeros(n_rows, dtype=np.float64)
+    ix_rs = np.zeros(n_rows, dtype=np.float64)
+    biv_logits = np.zeros(n_rows, dtype=np.float64)
+    is_cnt = market in DISCRETE_COUNT_PROP_MARKETS
+
+    for i in range(n_rows):
+        # QB Gamma shape proxy around 5.2 modulated by time-to-throw stability
+        qb_alpha = max(1.8, min(9.5, 5.20 - 1.5 * (float(ttt_arr[i]) - 2.75)))
+        st_mod = bk584_props_snap_timing_volume_modifier(
+            base_projected_snaps=62.0 * float(snap_pct_arr[i]),
+            qb_gamma_shape_alpha=qb_alpha,
+            motion_at_snap_rate=float(mot_arr[i]),
+            is_away_team=bool(is_away_arr[i]),
+            is_indoor_or_loud_stadium=bool(dome_arr[i] >= 0.5),
+            crowd_decibels=99.0 if (bool(is_away_arr[i]) and dome_arr[i] >= 0.5) else 89.0,
+            player_rest_days=7.0,
+        )
+        snap_mults[i] = st_mod["snap_volume_multiplier"]
+        silent_flags[i] = st_mod["silent_count_compression_active"]
+
+        wr_z = (float(sep_arr[i]) - 2.90) / 0.45
+        cb_z = (0.64 - float(opp_cmp_arr[i])) / 0.05
+        edge_z = (float(opp_pr_arr[i]) - 12.0) / 3.0
+        ix = bk582_props_swap_antisymmetric_interactions(
+            wr_separation_z=wr_z,
+            cb_coverage_grade_z=cb_z,
+            man_coverage_rate=0.30,
+            edge_prwr_z=-edge_z,
+            ot_pass_block_z=0.0,
+            wind_mph=float(wind_arr[i]),
+            is_indoor=bool(dome_arr[i] >= 0.5),
+            base_snap_share=float(snap_pct_arr[i]),
+        )
+        ix_wr[i] = ix["ix_wr_vs_cb_separation"]
+        ix_ed[i] = ix["ix_edge_vs_ot_pressure"]
+        ix_kw[i] = ix["ix_kicker_vs_wind_antisym"]
+        ix_rs[i] = ix["ix_short_week_snap_compression"]
+
+        if is_cnt:
+            p_hist = [max(0.1, float(med_s[i])), max(0.1, float(szn_s[i])), max(0.1, float(l3_s[i]))]
+            o_hist = [max(0.1, float(szn_s[i]) * float(opp_dvp_arr[i]))]
+            biv = bk585_props_dynamic_bivariate_poisson_and_ewma_bt(
+                player_count_history=p_hist,
+                opp_allowed_count_history=o_hist,
+                line=float(ln_arr[i]),
+                snap_volume_multiplier=float(snap_mults[i]),
+            )
+            biv_logits[i] = _logit(biv["p_bivariate_count_over"])
+
+    out["v66_snap_vol_mult"] = snap_mults
+    out["v66_silent_count"] = silent_flags
+    out["v66_ix_wr_cb"] = ix_wr
+    out["v66_ix_edge_ot"] = ix_ed
+    out["v66_ix_kick_wind"] = ix_kw
+    out["v66_ix_rest_snap"] = ix_rs
+    out["v66_biv_pois_logit"] = biv_logits
+    return out
+
+
+def causal_prop_threshold_lines(sub_df: pd.DataFrame, target_col: str, pos_prior_mean: float) -> np.ndarray:
+    """Compute strictly causal half-integer prop lines anchored to `(0.55 * szn_stat + 0.45 * pos_prior)`."""
+    szn_v = pd.to_numeric(sub_df.get(f"szn_{target_col}"), errors="coerce")
+    med_v = pd.to_numeric(sub_df.get(f"med_{target_col}"), errors="coerce").fillna(pos_prior_mean)
+    szn_clean = szn_v.fillna(med_v).to_numpy(dtype=np.float64)
+    anchor = 0.55 * szn_clean + 0.45 * float(pos_prior_mean)
+    return np.maximum(0.5, np.floor(anchor) + 0.5)
+
+
+def train_v66_fwl_calibrated_prop_models(
+    df: pd.DataFrame,
+    l2_penalties_abcd: tuple[float, float, float, float] = (14.0, 50.0, 95.0, 150.0),
+) -> dict[str, Any]:
+    """Train zero-bookmaker Sovereign V66-Props (`BK-579P..BK-585P`) models per prop market.
+
+    Uses strictly non-market features (excluding `implied_pts`, `team_spread`, `total_line`),
+    splits training chronologically into inner base-fit (`70%` earliest player-weeks) and
+    out-of-fold calibration (`30%` most recent prior player-weeks across `K=4` chronological folds)
+    so Cross-Venn-Abers (`BK-579`) and Identity-Anchored Monotone Beta (`BK-580`) calibrate
+    true out-of-sample raw FWL prop scores with zero in-sample overfitting.
+    """
+    banned_mkt_cols = {"implied_pts", "team_spread", "total_line"}
+    bundles: dict[str, Any] = {}
+    if df.empty:
+        return bundles
+
+    work_df = df.sort_values(["season", "week"]).reset_index(drop=True)
+    for mkt, bspec in PROP_V66_FWL_4BLOCK_SPECS.items():
+        tcol = bspec["target_col"]
+        poses = bspec["poses"]
+        sub = work_df[
+            (work_df["position"].isin(poses))
+            & (work_df["lag_gp"] >= 3)
+            & (work_df["offense_pct"].fillna(0.0) >= 0.20)
+        ].copy()
+        if tcol not in sub.columns or f"med_{tcol}" not in sub.columns:
+            continue
+        min_med = 8.0 if "yards" in tcol else 1.5
+        base_med_all = pd.to_numeric(sub[f"med_{tcol}"], errors="coerce").fillna(0.0)
+        sub = sub[base_med_all >= min_med].reset_index(drop=True)
+        if len(sub) < 80:
+            continue
+
+        # Strictly causal positional prior from earliest fit slice (zero future peek, zero bookmaker leak)
+        n_sub = len(sub)
+        n_fit = max(48, int(round(0.70 * n_sub)))
+        if n_sub - n_fit < 24:
+            n_fit = max(40, n_sub - 24)
+        pos_prior_mean = float(
+            pd.to_numeric(sub.iloc[:n_fit][f"szn_{tcol}"], errors="coerce").dropna().median() or min_med
+        )
+        lines_all = causal_prop_threshold_lines(sub, tcol, pos_prior_mean)
+        y_val_all = pd.to_numeric(sub[tcol], errors="coerce").fillna(0.0).to_numpy()
+        y_over_all = (y_val_all > lines_all).astype(np.float64)
+        sub_fit = sub.iloc[:n_fit].reset_index(drop=True)
+        sub_cal = sub.iloc[n_fit:].reset_index(drop=True)
+        ln_fit, y_over_fit = lines_all[:n_fit], y_over_all[:n_fit]
+        ln_cal, y_over_cal = lines_all[n_fit:], y_over_all[n_fit:]
+
+        # Fit zero-bookmaker quantile tree triad strictly on `sub_fit`
+        raw_fcols = [c for c in MARKET_QUANTILE_SPECS[mkt][2] if c not in banned_mkt_cols and c in sub_fit.columns]
+        tree_meds = sub_fit[raw_fcols].median().fillna(0.0)
+        X_tree_fit = sub_fit[raw_fcols].fillna(tree_meds)
+        y_cont_fit = pd.to_numeric(sub_fit[tcol], errors="coerce").fillna(0.0).to_numpy()
+        fit_kw = dict(
+            loss="quantile",
+            max_depth=3,
+            learning_rate=0.04,
+            max_iter=110,
+            min_samples_leaf=25,
+            l2_regularization=12.0,
+            random_state=42,
+        )
+        nonmkt_tree = {
+            "q25": HistGradientBoostingRegressor(quantile=0.25, **fit_kw).fit(X_tree_fit, y_cont_fit),
+            "q50": HistGradientBoostingRegressor(quantile=0.50, **fit_kw).fit(X_tree_fit, y_cont_fit),
+            "q75": HistGradientBoostingRegressor(quantile=0.75, **fit_kw).fit(X_tree_fit, y_cont_fit),
+            "meds": tree_meds,
+            "fcols": raw_fcols,
+        }
+
+        enr_fit = _enrich_v66_prop_feature_frame(sub_fit, mkt, tcol, bspec["scale"], nonmkt_tree, ln_fit)
+        enr_cal = _enrich_v66_prop_feature_frame(sub_cal, mkt, tcol, bspec["scale"], nonmkt_tree, ln_cal)
+
+        blk_cols: dict[str, list[str]] = {}
+        blk_meds: dict[str, pd.Series] = {}
+        for bk_name in ("A_usage_volume", "B_efficiency_ngs", "C_matchup_trench", "D_env_weather_rest"):
+            cols_present = [c for c in bspec[bk_name] if c in enr_fit.columns]
+            blk_cols[bk_name] = cols_present
+            blk_meds[bk_name] = enr_fit[cols_present].median().fillna(0.0) if cols_present else pd.Series(dtype=float)
+
+        from intelligence.kernels.sovereign_v66_props_fwl_venn_abers_bivariate_engine import (
+            bk581_props_fit_predict_4block_fwl_ridge,
+        )
+
+        fwl_cal = bk581_props_fit_predict_4block_fwl_ridge(
+            X_usage_train=enr_fit[blk_cols["A_usage_volume"]].fillna(blk_meds["A_usage_volume"]).to_numpy().tolist(),
+            X_efficiency_train=enr_fit[blk_cols["B_efficiency_ngs"]].fillna(blk_meds["B_efficiency_ngs"]).to_numpy().tolist(),
+            X_matchup_train=enr_fit[blk_cols["C_matchup_trench"]].fillna(blk_meds["C_matchup_trench"]).to_numpy().tolist(),
+            X_env_train=enr_fit[blk_cols["D_env_weather_rest"]].fillna(blk_meds["D_env_weather_rest"]).to_numpy().tolist(),
+            y_over_train=y_over_fit.tolist(),
+            X_usage_query=enr_cal[blk_cols["A_usage_volume"]].fillna(blk_meds["A_usage_volume"]).to_numpy().tolist(),
+            X_efficiency_query=enr_cal[blk_cols["B_efficiency_ngs"]].fillna(blk_meds["B_efficiency_ngs"]).to_numpy().tolist(),
+            X_matchup_query=enr_cal[blk_cols["C_matchup_trench"]].fillna(blk_meds["C_matchup_trench"]).to_numpy().tolist(),
+            X_env_query=enr_cal[blk_cols["D_env_weather_rest"]].fillna(blk_meds["D_env_weather_rest"]).to_numpy().tolist(),
+            l2_penalties_abcd=l2_penalties_abcd,
+        )
+
+        # Full-prior refit of 4-Block FWL design matrices for query evaluation while keeping OOF calibration scores
+        enr_all = pd.concat([enr_fit, enr_cal], ignore_index=True)
+        cal_folds = [int((i * 4) // max(1, len(sub_cal))) for i in range(len(sub_cal))]
+
+        bundles[mkt] = {
+            "market": mkt,
+            "target_col": tcol,
+            "poses": set(poses),
+            "scale": float(bspec["scale"]),
+            "pos_prior_mean": round(pos_prior_mean, 6),
+            "nonmkt_tree": nonmkt_tree,
+            "block_cols": blk_cols,
+            "block_meds": blk_meds,
+            "X_train_abcd": {
+                bk_name: enr_all[blk_cols[bk_name]].fillna(blk_meds[bk_name]).to_numpy().tolist()
+                for bk_name in ("A_usage_volume", "B_efficiency_ngs", "C_matchup_trench", "D_env_weather_rest")
+            },
+            "y_over_train_all": y_over_all.tolist(),
+            "l2_penalties_abcd": l2_penalties_abcd,
+            "oof_cal_raw_probs": fwl_cal["query_probs"],
+            "oof_cal_labels": y_over_cal.tolist(),
+            "oof_cal_folds": cal_folds,
+            "fwl_diagnostics": {
+                "effective_df_abcd": fwl_cal["effective_df_abcd"],
+                "bll_deflation_kappa": fwl_cal["bll_deflation_kappa"],
+                "max_cross_block_cov_before_fwl": fwl_cal["max_cross_block_cov_before_fwl"],
+                "max_cross_block_cov_after_fwl": fwl_cal["max_cross_block_cov_after_fwl"],
+            },
+            "n_train_total": int(n_sub),
+            "n_oof_calibration": int(len(sub_cal)),
+        }
+    return bundles
+
+
+def predict_player_prop_v66_batch(
+    v66_bundles: Mapping[str, Any],
+    market: str,
+    query_df: pd.DataFrame,
+    lines: np.ndarray | list[float],
+    cvap_pool_weight: float = 0.45,
+) -> dict[str, Any] | None:
+    """Batch-predict Sovereign V66-Props (`4-Block FWL + CVAP + Monotone Beta`) on a query DataFrame."""
+    bundle = v66_bundles.get(market)
+    if not bundle or query_df.empty:
+        return None
+    from intelligence.kernels.sovereign_v66_props_fwl_venn_abers_bivariate_engine import (
+        bk581_props_fit_predict_4block_fwl_ridge,
+        calibrate_v66_prop_projection,
+    )
+
+    ln_arr = np.asarray(lines, dtype=np.float64)
+    enr_q = _enrich_v66_prop_feature_frame(
+        query_df.reset_index(drop=True),
+        market,
+        bundle["target_col"],
+        bundle["scale"],
+        bundle["nonmkt_tree"],
+        ln_arr,
+    )
+    bcols = bundle["block_cols"]
+    bmeds = bundle["block_meds"]
+    xtr = bundle["X_train_abcd"]
+
+    fwl_q = bk581_props_fit_predict_4block_fwl_ridge(
+        X_usage_train=xtr["A_usage_volume"],
+        X_efficiency_train=xtr["B_efficiency_ngs"],
+        X_matchup_train=xtr["C_matchup_trench"],
+        X_env_train=xtr["D_env_weather_rest"],
+        y_over_train=bundle["y_over_train_all"],
+        X_usage_query=enr_q.reindex(columns=bcols["A_usage_volume"]).fillna(bmeds["A_usage_volume"]).fillna(0.0).to_numpy().tolist(),
+        X_efficiency_query=enr_q.reindex(columns=bcols["B_efficiency_ngs"]).fillna(bmeds["B_efficiency_ngs"]).fillna(0.0).to_numpy().tolist(),
+        X_matchup_query=enr_q.reindex(columns=bcols["C_matchup_trench"]).fillna(bmeds["C_matchup_trench"]).fillna(0.0).to_numpy().tolist(),
+        X_env_query=enr_q.reindex(columns=bcols["D_env_weather_rest"]).fillna(bmeds["D_env_weather_rest"]).fillna(0.0).to_numpy().tolist(),
+        l2_penalties_abcd=bundle["l2_penalties_abcd"],
+    )
+
+    cal_q = calibrate_v66_prop_projection(
+        cal_raw_probs=bundle["oof_cal_raw_probs"],
+        cal_over_labels=bundle["oof_cal_labels"],
+        query_raw_probs=fwl_q["query_probs"],
+        cal_fold_weeks=bundle["oof_cal_folds"],
+        cvap_pool_weight=cvap_pool_weight,
+    )
+    return {
+        "market": market,
+        "fwl_raw_over_probs": fwl_q["query_probs"],
+        "venn_abers_over_probs": cal_q["venn_abers"]["p_calibrated"],
+        "monotone_beta_over_probs": cal_q["monotone_beta"]["p_calibrated"],
+        "v66_pooled_over_probs": cal_q["p_over_pooled"],
+        "p0_lower": cal_q["venn_abers"]["p0_lower"],
+        "p1_upper": cal_q["venn_abers"]["p1_upper"],
+        "epistemic_width": cal_q["venn_abers"]["epistemic_interval_width"],
+        "stage5_decisions": cal_q["stage5_decisions"],
+        "fwl_diagnostics": {
+            "effective_df_abcd": fwl_q["effective_df_abcd"],
+            "bll_deflation_kappa": fwl_q["bll_deflation_kappa"],
+            "max_cross_block_cov_before_fwl": fwl_q["max_cross_block_cov_before_fwl"],
+            "max_cross_block_cov_after_fwl": fwl_q["max_cross_block_cov_after_fwl"],
+        },
+    }
+
+
+def predict_player_prop_v66(
+    v66_bundles: Mapping[str, Any],
+    market: str,
+    player_snap: Mapping[str, Any],
+    opp_dvp: Mapping[str, float] | None,
+    opp_adv: Mapping[str, float] | None,
+    game_ctx: Mapping[str, float] | None,
+    line: float,
+) -> dict[str, Any] | None:
+    """Single-player Sovereign V66-Props projection returning calibrated `[p0, p1]` & Stage-5 verdict."""
+    bundle = v66_bundles.get(market)
+    if not bundle:
+        return None
+    pos = str(player_snap.get("pos") or player_snap.get("position") or "")
+    if pos not in bundle["poses"]:
+        return None
+    dvp = opp_dvp or {}
+    adv = opp_adv or {}
+    gctx = game_ctx or {}
+    row_dict = {
+        **player_snap,
+        "position": pos,
+        "dvp_rec": float(dvp.get("dvp_rec", 1.0)),
+        "dvp_recs": float(dvp.get("dvp_recs", 1.0)),
+        "dvp_rush": float(dvp.get("dvp_rush", 1.0)),
+        "dvp_carries": float(dvp.get("dvp_carries", 1.0)),
+        "dvp_pass": float(dvp.get("dvp_pass", 1.0)),
+        "dvp_comps": float(dvp.get("dvp_comps", 1.0)),
+        "opp_ypt": float(adv.get("opp_ypt", 7.0)),
+        "opp_cmp": float(adv.get("opp_cmp", 0.64)),
+        "opp_press_pg": float(adv.get("opp_press_pg", 12.0)),
+        "opp_mt": float(adv.get("opp_mt", 0.10)),
+        "is_dome": float(gctx.get("is_dome", 0.0)),
+        "wind_c": float(gctx.get("wind_c", 5.0)),
+        "is_away": float(gctx.get("is_away", 0.0)),
+    }
+    res = predict_player_prop_v66_batch(
+        v66_bundles=v66_bundles,
+        market=market,
+        query_df=pd.DataFrame([row_dict]),
+        lines=[float(line)],
+    )
+    if not res:
+        return None
+    dec = res["stage5_decisions"][0]
+    p_ov = float(res["v66_pooled_over_probs"][0])
+    return {
+        "market": market,
+        "line": float(line),
+        "p_fwl_raw_over": float(res["fwl_raw_over_probs"][0]),
+        "p_venn_abers_over": float(res["venn_abers_over_probs"][0]),
+        "p_monotone_beta_over": float(res["monotone_beta_over_probs"][0]),
+        "p_v66_over": round(p_ov, 6),
+        "p_v66_under": round(1.0 - p_ov, 6),
+        "p0_lower": float(res["p0_lower"][0]),
+        "p1_upper": float(res["p1_upper"][0]),
+        "epistemic_width": float(res["epistemic_width"][0]),
+        "stage5_decision": dec,
+        "fwl_diagnostics": res["fwl_diagnostics"],
+    }
+
+
 __all__ = [
     "MARKET_QUANTILE_SPECS",
+    "PROP_V66_FWL_4BLOCK_SPECS",
+    "DISCRETE_COUNT_PROP_MARKETS",
+    "train_quantile_prop_models",
+    "predict_player_prop_quantiles",
+    "train_v66_fwl_calibrated_prop_models",
+    "predict_player_prop_v66_batch",
+    "predict_player_prop_v66",
     "compute_receiver_spatial_leverage",
     "evaluate_ngs_rfid_nonstationary_huber_aci",
     "compute_rookie_wr_combine_frame_and_soe_prior",
     "fit_predict_rfcde_ghost_defender_epv",
     "compute_supermimic_differentiable_survival_shac",
 ]
+

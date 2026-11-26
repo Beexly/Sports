@@ -256,6 +256,17 @@ SUPPLEMENTAL_2026_PROGRAMS: tuple[dict[str, Any], ...] = (
         "eligibility_note": "VC-gated / accelerator-backed; use free developer tier only, zero equity chase.",
         "notes": "Marked VC_GATED_INELIGIBLE_BOOTSTRAPPED per Founder No-Equity Order.",
     },
+    {
+        "id": "supp-2026-runpod-100gb-global-volume",
+        "name": "Runpod 100 GB Free Global Volume Storage (Pods + Serverless Multi-Region Mount)",
+        "provider": "Runpod",
+        "bucket": "APPROVED_LIVE",
+        "amount_usd": 0.0,
+        "free_storage_gb": 100,
+        "status_date": "2026-11-26",
+        "eligibility_note": "Automatic account-wide benefit ($0/mo for first 100 GB combined across all global network volumes).",
+        "notes": "Upload model weights, LoRAs, and tokenizers once and mount across Pods or Serverless GPU workers in any region with free GPU availability.",
+    },
 )
 
 KNOWN_LOAN_IDS: frozenset[str] = frozenset({"prog-114", "prog-115", "prog-118", "prog-119", "prog-120"})
