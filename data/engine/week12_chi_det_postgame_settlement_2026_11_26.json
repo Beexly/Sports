@@ -1,0 +1,310 @@
+{
+  "schema": "gse.postgame_settlement_and_autopsy.v1",
+  "settled_at_utc": "2026-11-26T21:48:00Z",
+  "season": 2026,
+  "week": 12,
+  "event_id": "401873081",
+  "matchup": "CHI @ DET",
+  "venue": "Ford Field (indoor dome, turf)",
+  "closing_market": {
+    "provider": "DraftKings",
+    "home_spread": 1.5,
+    "away_spread": -1.5,
+    "total": 56.5,
+    "away_ml": -119,
+    "home_ml": 101
+  },
+  "final_score": {
+    "CHI": 39,
+    "DET": 35,
+    "total": 74,
+    "margin_home": -4,
+    "quarters": {
+      "CHI": [0, 10, 14, 15],
+      "DET": [3, 16, 7, 9]
+    }
+  },
+  "merkle_commitment_integrity": {
+    "verified": true,
+    "committed_count": 2,
+    "merkle_root": "efc819cd0843deaf96e42a8b7ff9d5101e1f2bf6482c9f26f4c6bac740a9b6df",
+    "frozen_at_utc": "2026-11-26T15:53:00Z"
+  },
+  "pregame_model_surfaces": {
+    "coach_first_10k_dossier": {
+      "source": "data/engine/connected_workflow_dossier_chi_det_week12.json",
+      "fair_home_spread": -7.04,
+      "fair_total": 46.4,
+      "game_line_card_verdict": "PASS"
+    },
+    "calibrated_sniper_card": {
+      "source": "data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
+      "projected_home_margin": -2.7,
+      "projected_total": 56.99,
+      "approved_side": "CHI -1.5"
+    }
+  },
+  "graded_surfaces": {
+    "merkle_sniper_card": {
+      "record": "1-0-0",
+      "risked_units": 0.5,
+      "net_units": 0.4545,
+      "roi": 0.909,
+      "plays": [
+        {
+          "pick_id": "w12_tday_2026_12_chi_det_spread",
+          "market": "SPREAD",
+          "selection": "CHI -1.5",
+          "line": -1.5,
+          "american_odds": -110,
+          "risk_units": 0.5,
+          "actual_margin_away": 4,
+          "status": "WIN",
+          "profit_units": 0.4545
+        }
+      ]
+    },
+    "official_tracked_singles": {
+      "source": "data/engine/week12_chi_det_official_confidence_card_2026_11_26.json",
+      "record": "2-5-0",
+      "risked_units": 3.39,
+      "net_units": -1.3644,
+      "roi": -0.4025,
+      "plays": [
+        {
+          "pick_id": "W12_CHI_DET_S5_01",
+          "athlete": "Jared Goff",
+          "team": "DET",
+          "market": "Total Passing Interceptions",
+          "selection": "UNDER 0.5",
+          "line": 0.5,
+          "american_odds": -170,
+          "confidence": "65/100",
+          "risk_units": 0.36,
+          "model_mean": 0.43,
+          "model_p50": 0.0,
+          "actual": 1,
+          "status": "LOSS",
+          "profit_units": -0.36
+        },
+        {
+          "pick_id": "W12_CHI_DET_S5_02",
+          "athlete": "Caleb Williams",
+          "team": "CHI",
+          "market": "Total Passing Interceptions",
+          "selection": "OVER 0.5",
+          "line": 0.5,
+          "american_odds": -135,
+          "confidence": "63/100",
+          "risk_units": 0.54,
+          "model_mean": 1.04,
+          "model_p50": 1.0,
+          "actual": 0,
+          "status": "LOSS",
+          "profit_units": -0.54
+        },
+        {
+          "pick_id": "W12_CHI_DET_S5_03",
+          "athlete": "Luther Burden III",
+          "team": "CHI",
+          "market": "Total Receiving Yards",
+          "selection": "UNDER 62.5",
+          "line": 62.5,
+          "american_odds": -115,
+          "confidence": "61/100",
+          "risk_units": 0.63,
+          "model_mean": 59.23,
+          "model_p50": 56.0,
+          "actual": 44,
+          "status": "WIN",
+          "profit_units": 0.5478
+        },
+        {
+          "pick_id": "W12_CHI_DET_S5_04",
+          "athlete": "Sione Vaki",
+          "team": "DET",
+          "market": "Total Rushing Plus Receiving Yards",
+          "selection": "OVER 17.5",
+          "line": 17.5,
+          "american_odds": -120,
+          "confidence": "59/100",
+          "risk_units": 0.44,
+          "model_mean": 21.71,
+          "model_p50": 20.0,
+          "actual": 15,
+          "status": "LOSS",
+          "profit_units": -0.44
+        },
+        {
+          "pick_id": "W12_CHI_DET_S5_05",
+          "athlete": "D'Andre Swift",
+          "team": "CHI",
+          "market": "Total Rushing Yards",
+          "selection": "UNDER 47.5",
+          "line": 47.5,
+          "american_odds": -115,
+          "confidence": "59/100",
+          "risk_units": 0.49,
+          "model_mean": 45.97,
+          "model_p50": 44.0,
+          "actual": 65,
+          "status": "LOSS",
+          "profit_units": -0.49
+        },
+        {
+          "pick_id": "W12_CHI_DET_S5_06",
+          "athlete": "Rome Odunze",
+          "team": "CHI",
+          "market": "Total Receiving Yards",
+          "selection": "UNDER 48.5",
+          "line": 48.5,
+          "american_odds": -115,
+          "confidence": "57/100",
+          "risk_units": 0.43,
+          "model_mean": 48.17,
+          "model_p50": 44.0,
+          "actual": 87,
+          "status": "LOSS",
+          "profit_units": -0.43
+        },
+        {
+          "pick_id": "W12_CHI_DET_S5_07",
+          "athlete": "Isaac TeSlaa",
+          "team": "DET",
+          "market": "Total Receiving Yards",
+          "selection": "UNDER 19.5",
+          "line": 19.5,
+          "american_odds": -115,
+          "confidence": "57/100",
+          "risk_units": 0.4,
+          "model_mean": 19.3,
+          "model_p50": 17.0,
+          "actual": 0,
+          "status": "WIN",
+          "profit_units": 0.3478
+        }
+      ]
+    },
+    "research_anchor_parlays": {
+      "operator_research_only": true,
+      "record": "1-4-0",
+      "risked_units": 3.48,
+      "net_units": -1.705,
+      "roi": -0.4899,
+      "plays": [
+        {
+          "parlay_id": "W12_CHI_DET_PARLAY_01",
+          "anchor_leg": "Alt Total Under 64.5",
+          "anchor_result": "LOSS (actual 74)",
+          "edge_leg": "Luther Burden III UNDER 62.5 rec_yds",
+          "edge_result": "WIN (actual 44)",
+          "american_odds": 150,
+          "risk_units": 0.75,
+          "status": "LOSS",
+          "profit_units": -0.75
+        },
+        {
+          "parlay_id": "W12_CHI_DET_PARLAY_02",
+          "anchor_leg": "DET +12.0 Alt Spread",
+          "anchor_result": "WIN (actual margin -4)",
+          "edge_leg": "Luther Burden III UNDER 62.5 rec_yds",
+          "edge_result": "WIN (actual 44)",
+          "american_odds": 150,
+          "risk_units": 0.71,
+          "status": "WIN",
+          "profit_units": 1.065
+        },
+        {
+          "parlay_id": "W12_CHI_DET_PARLAY_04",
+          "anchor_leg": "DET +12.0 Alt Spread",
+          "anchor_result": "WIN (actual margin -4)",
+          "edge_leg": "D'Andre Swift UNDER 47.5 rush_yds",
+          "edge_result": "LOSS (actual 65)",
+          "american_odds": 150,
+          "risk_units": 0.67,
+          "status": "LOSS",
+          "profit_units": -0.67
+        },
+        {
+          "parlay_id": "W12_CHI_DET_PARLAY_05",
+          "anchor_leg": "DET +12.0 Alt Spread",
+          "anchor_result": "WIN (actual margin -4)",
+          "edge_leg": "Caleb Williams OVER 0.5 interceptions",
+          "edge_result": "LOSS (actual 0)",
+          "american_odds": 133,
+          "risk_units": 0.73,
+          "status": "LOSS",
+          "profit_units": -0.73
+        },
+        {
+          "parlay_id": "W12_CHI_DET_PARLAY_06",
+          "anchor_leg": "Alt Total Under 64.5",
+          "anchor_result": "LOSS (actual 74)",
+          "edge_leg": "Rome Odunze UNDER 48.5 rec_yds",
+          "edge_result": "LOSS (actual 87)",
+          "american_odds": 150,
+          "risk_units": 0.62,
+          "status": "LOSS",
+          "profit_units": -0.62
+        }
+      ]
+    }
+  },
+  "calibrated_quantile_audit": {
+    "iqr_hit_count": 2,
+    "iqr_total": 10,
+    "rows": [
+      {"player": "Colston Loveland", "team": "CHI", "market": "rec_yds", "q25": 26.44, "q50": 40.44, "q75": 68.73, "actual": 5, "in_iqr": false, "matchup_grade": "FAVORABLE_OVER"},
+      {"player": "Colston Loveland", "team": "CHI", "market": "receptions", "q25": 2.32, "q50": 4.12, "q75": 5.2, "actual": 1, "in_iqr": false, "matchup_grade": "FAVORABLE_OVER"},
+      {"player": "Jahmyr Gibbs", "team": "DET", "market": "rush_yds", "q25": 51.02, "q50": 77.51, "q75": 103.14, "actual": 205, "in_iqr": false, "matchup_grade": "TOUGH_UNDER"},
+      {"player": "Jahmyr Gibbs", "team": "DET", "market": "rush_att", "q25": 13.64, "q50": 18.32, "q75": 20.18, "actual": 21, "in_iqr": false, "matchup_grade": "TOUGH_UNDER"},
+      {"player": "D'Andre Swift", "team": "CHI", "market": "rush_yds", "q25": 29.18, "q50": 51.31, "q75": 80.29, "actual": 65, "in_iqr": true, "matchup_grade": "NEUTRAL"},
+      {"player": "D'Andre Swift", "team": "CHI", "market": "rush_att", "q25": 11.61, "q50": 15.0, "q75": 18.57, "actual": 9, "in_iqr": false, "matchup_grade": "NEUTRAL"},
+      {"player": "Kyle Monangai", "team": "CHI", "market": "rush_yds", "q25": 34.64, "q50": 55.44, "q75": 69.59, "actual": 15, "in_iqr": false, "matchup_grade": "TOUGH_UNDER"},
+      {"player": "Kyle Monangai", "team": "CHI", "market": "rush_att", "q25": 10.44, "q50": 12.27, "q75": 14.47, "actual": 8, "in_iqr": false, "matchup_grade": "TOUGH_UNDER"},
+      {"player": "Caleb Williams", "team": "CHI", "market": "pass_yds", "q25": 244.06, "q50": 278.46, "q75": 326.58, "actual": 345, "in_iqr": false, "matchup_grade": "NEUTRAL"},
+      {"player": "Jared Goff", "team": "DET", "market": "pass_yds", "q25": 227.83, "q50": 262.75, "q75": 320.97, "actual": 313, "in_iqr": true, "matchup_grade": "NEUTRAL"}
+    ]
+  },
+  "matchquarters_f1_postgame_test": {
+    "claim_1_run_defenses_leaky": {
+      "verified": true,
+      "actual_combined_rushing_yards": 392,
+      "det_rush_yards": 246,
+      "chi_rush_yards": 146,
+      "explosive_highlight": "Jahmyr Gibbs 21 carries, 205 yds (9.8 avg), 3 TDs incl. 70-yd TD"
+    },
+    "claim_2_det_pass_defense_strong_execution": {
+      "verified": false,
+      "actual_chi_gross_pass_yards": 345,
+      "actual_chi_net_pass_yards": 312,
+      "actual_caleb_line": "30/44, 345 yds, 2 TD, 0 INT, 106.7 RTG, Q4 comeback TDs 41 yds and 6 yds at 0:03"
+    }
+  },
+  "revenge_narrative_findings": {
+    "amon_ra_st_brown": {
+      "angle": "Lions WR1 vs former OC Ben Johnson (now CHI HC)",
+      "projected_coach_p50": 71.0,
+      "projected_coach_p90": 137.26,
+      "actual": "7 rec / 10 tgts / 146 yds / 20.9 avg / 28 long"
+    },
+    "dandre_swift": {
+      "angle": "Former Lions RB returning to Ford Field on Thanksgiving",
+      "projected_coach_rush_plus_rec_mean": 55.13,
+      "calibrated_rush_q50": 51.31,
+      "snap_velocity": 0.1389,
+      "actual": "9/65/1 rush (30-yd TD) + 7/97 rec (8 tgts, 33 long) = 162 scrimmage yds"
+    },
+    "ben_johnson": {
+      "angle": "Bears HC returning to Ford Field",
+      "actual": "39 pts, 458 yds, 7-14 3rd down, 2-3 4th down, 0 INT, game-winning TD with 0:03 left"
+    }
+  },
+  "lessons_added": [
+    "LL-2026-11-26-076",
+    "LL-2026-11-26-077",
+    "LL-2026-11-26-078",
+    "LL-2026-11-26-079",
+    "LL-2026-11-26-080"
+  ]
+}
