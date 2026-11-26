@@ -55,7 +55,6 @@ export function PostHogClientInit(): null {
         const user = session.user;
         if (cancelled) return;
 
-        const previousUserId = sessionStorage.getItem(identityStorageKey);
         if (!user?.id) {
           if (previousUserId) {
             sessionStorage.removeItem(identityStorageKey);

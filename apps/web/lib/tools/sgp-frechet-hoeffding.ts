@@ -1,7 +1,7 @@
 /**
  * Classical Frechet-Hoeffding SGP bounds & Hidden-Vig Tax calculator ($0 Open Field tool).
  */
-import { shinDevig } from "../data-sources/neon-odds-devig-loader";
+import { shinDevig } from "../data-sources/shin-devig";
 
 export interface FrechetHoeffdingResult {
   readonly legImpliedProbs: readonly number[];
