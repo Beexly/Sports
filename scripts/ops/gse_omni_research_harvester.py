@@ -48,6 +48,11 @@ ALLOWLISTED_KATANA_HOSTS: frozenset[str] = frozenset(
         "github.com",
         "arxiv.org",
         "export.arxiv.org",
+        "alphaxiv.org",
+        "www.alphaxiv.org",
+        "semanticscholar.org",
+        "www.ebi.ac.uk",
+        "doaj.org",
         "huggingface.co",
         "osf.io",
         "zenodo.org",
@@ -549,6 +554,45 @@ def search_osf_zenodo_crossref_openalex(
             oa_items.append({"openalex_id": str(w.get("id") or ""), "doi": str(w.get("doi") or ""), "title": t_c})
     out["openalex"] = {"ok": c_oa == 200, "items": oa_items, "status_note": e_oa or "OK"}
 
+    # 5. alphaXiv trending/search endpoint (`alphaxiv.org`)
+    c_axv, d_axv, e_axv = _http_get_json(f"https://api.alphaxiv.org/papers/v2/search?q={cr_enc}&limit={int(limit)}", timeout=6.0)
+    axv_items = []
+    if c_axv == 200 and isinstance(d_axv, (dict, list)):
+        rows_axv = d_axv if isinstance(d_axv, list) else (d_axv.get("papers") or d_axv.get("results") or d_axv.get("data") or [])
+        for w in rows_axv[:limit]:
+            if isinstance(w, dict):
+                t_c, _ = sanitize_untrusted_text(str(w.get("title") or w.get("paper_title") or ""), 200)
+                axv_items.append({"id": str(w.get("universal_paper_id") or w.get("arxiv_id") or w.get("id") or ""), "title": t_c})
+    out["alphaxiv"] = {"ok": c_axv == 200, "items": axv_items, "status_note": e_axv or "OK"}
+
+    # 6. Semantic Scholar Graph API
+    c_s2, d_s2, e_s2 = _http_get_json(f"https://api.semanticscholar.org/graph/v1/paper/search?query={cr_enc}&limit={int(limit)}&fields=title,externalIds,year", timeout=6.0)
+    s2_items = []
+    if c_s2 == 200 and isinstance(d_s2, dict):
+        for w in (d_s2.get("data") or [])[:limit]:
+            t_c, _ = sanitize_untrusted_text(str(w.get("title") or ""), 200)
+            ext = w.get("externalIds") or {}
+            s2_items.append({"paper_id": str(w.get("paperId") or ""), "doi": str(ext.get("DOI") or ""), "title": t_c})
+    out["semanticscholar"] = {"ok": c_s2 == 200, "items": s2_items, "status_note": e_s2 or "OK"}
+
+    # 7. Europe PMC (PubMed / PMC / Preprints) & DOAJ Open-Access Articles
+    c_epmc, d_epmc, e_epmc = _http_get_json(f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?query={cr_enc}&format=json&pageSize={int(limit)}", timeout=6.0)
+    epmc_items = []
+    if c_epmc == 200 and isinstance(d_epmc, dict):
+        for w in (((d_epmc.get("resultList") or {}).get("result")) or [])[:limit]:
+            t_c, _ = sanitize_untrusted_text(str(w.get("title") or ""), 200)
+            epmc_items.append({"id": str(w.get("id") or ""), "doi": str(w.get("doi") or ""), "title": t_c})
+    out["europepmc"] = {"ok": c_epmc == 200, "items": epmc_items, "status_note": e_epmc or "OK"}
+
+    c_doaj, d_doaj, e_doaj = _http_get_json(f"https://doaj.org/api/search/articles/{cr_enc}?pageSize={int(limit)}", timeout=6.0)
+    doaj_items = []
+    if c_doaj == 200 and isinstance(d_doaj, dict):
+        for w in (d_doaj.get("results") or [])[:limit]:
+            bib = w.get("bibjson") or {}
+            t_c, _ = sanitize_untrusted_text(str(bib.get("title") or ""), 200)
+            doaj_items.append({"id": str(w.get("id") or ""), "title": t_c})
+    out["doaj"] = {"ok": c_doaj == 200, "items": doaj_items, "status_note": e_doaj or "OK"}
+
     return out
 
 
@@ -704,7 +748,7 @@ def execute_omni_harvest(
         scholarly_res = search_osf_zenodo_crossref_openalex(
             lane_cfg["osf"], lane_cfg["zenodo"], lane_cfg["crossref"], limit=per_index_limit
         )
-        for sub in ("zenodo", "crossref", "openalex"):
+        for sub in ("zenodo", "crossref", "openalex", "semanticscholar", "europepmc"):
             for it in (scholarly_res.get(sub) or {}).get("items") or []:
                 if it.get("doi"):
                     seen_dois.add(it["doi"].lower())

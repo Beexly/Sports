@@ -290,7 +290,9 @@ def test_presim_disconnect_guards_harvester_and_engine_mcp_lockstep() -> None:
     dag_p = REPO_ROOT / "data" / "engine" / "pregame_presim_master_dag_manifest_2026_11_26.json"
     dag = json.loads(dag_p.read_text(encoding="ascii"))
     assert dag["counts"]["dag_stages"] == 8
-    assert dag["counts"]["active_sovereign_kernels"] == 575
+    assert dag["counts"]["active_sovereign_kernels"] == 583
+    assert dag["counts"]["live_breaking_news_radar_signals"] == 37
+    assert dag["counts"]["foundational_books_and_scans"] == 21
     assert all(d["present"] is True for d in dag["datasets"])
 
     eng = GSESovereignMasterEngine()
