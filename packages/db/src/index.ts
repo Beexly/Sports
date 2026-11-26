@@ -275,8 +275,37 @@ function buildClient(): PrismaClient {
   }
 
   return new PrismaClient({
+    datasourceUrl: withPoolParams(url),
     log: process.env["NODE_ENV"] === "development" ? ["error", "warn"] : ["error"],
   });
+}
+
+// Default-driver connection sizing (2026-11-26): with no connection_limit/
+// pool_timeout on the URL, Prisma computes connection_limit from the
+// container's visible CPU count (num_cpus*2+1), which on Vercel's small
+// serverless runtime lands at 3 -- exactly the "connection limit: 3" in the
+// readRankingPauseApply PrismaClientKnownRequestError timeouts seen in
+// Sentry on /api/ops/public-surface-truth. Raising the per-instance limit
+// is safe here because production already runs through the Neon pooler
+// (pgbouncer), which multiplexes far more client connections than the
+// direct endpoint allows. Only appends params that aren't already present,
+// so an operator-set value on the URL itself is never overridden.
+function withPoolParams(url: string | undefined): string | undefined {
+  if (!url) return url;
+  try {
+    const parsed = new URL(url);
+    if (!parsed.searchParams.has("connection_limit")) {
+      parsed.searchParams.set("connection_limit", "10");
+    }
+    if (!parsed.searchParams.has("pool_timeout")) {
+      parsed.searchParams.set("pool_timeout", "20");
+    }
+    return parsed.toString();
+  } catch {
+    // Not a parseable URL (shouldn't happen past the stub-url check above) --
+    // fall back to the raw value rather than throwing during client init.
+    return url;
+  }
 }
 
 export const db = globalForPrisma.prisma ?? buildClient();
