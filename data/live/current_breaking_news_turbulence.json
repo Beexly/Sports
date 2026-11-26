@@ -2,7 +2,7 @@
   "schema": "gse.slate_breaking_news_turbulence.v2",
   "signal_catalog_version": "v2.0_37_signals",
   "signal_catalog_count": 37,
-  "generated_at_utc": "2026-11-26T14:30:23.622368+00:00",
+  "generated_at_utc": "2026-11-26T15:46:32.489631+00:00",
   "teams_scanned": 32,
   "teams_with_signals": [
     "ARI",
@@ -658,7 +658,7 @@
           "weight": 0.22,
           "scale": 1.0,
           "block_eligible": false,
-          "evidence": "Outdoor wind=19.0mph temp=37.3F precip=0.30in",
+          "evidence": "Outdoor wind=16.1mph temp=36.8F precip=0.17in",
           "players": [],
           "off_epa": -0.02,
           "def_epa": 0.0,
@@ -3051,7 +3051,7 @@
           "weight": 0.22,
           "scale": 1.0,
           "block_eligible": false,
-          "evidence": "Outdoor wind=19.0mph temp=37.3F precip=0.30in",
+          "evidence": "Outdoor wind=16.1mph temp=36.8F precip=0.17in",
           "players": [],
           "off_epa": -0.02,
           "def_epa": 0.0,
@@ -3177,7 +3177,6 @@
       "flags": [
         "QB1_OUT_OR_IR_MULTI_WEEK",
         "COACHING_HOT_SEAT_OR_LOSING_SKID_SPIRAL",
-        "QB1_CONCUSSION_OR_DNP_MIDWEEK",
         "STARTER_CLUSTER_INJURY_WAVE",
         "ELIMINATED_TANK_OR_ROOKIE_WALL_REGIME"
       ],
@@ -3217,26 +3216,6 @@
           "pass_rate": 0.0,
           "fg_prob": 0.0,
           "cqr": 0.05
-        },
-        {
-          "id": "QB1_CONCUSSION_OR_DNP_MIDWEEK",
-          "family": "QB_AVAILABILITY",
-          "side": "offense",
-          "weight": 0.22,
-          "scale": 1.0,
-          "block_eligible": false,
-          "evidence": "Justin Herbert (Questionable): Chargers coach Jim Harbaugh said that Herbert (concussion) won't practice Wednesday, Noah Furtado of The Athletic reports.",
-          "players": [
-            "Justin Herbert"
-          ],
-          "off_epa": -0.018,
-          "def_epa": 0.0,
-          "sack_mult": 0.04,
-          "int_mult": 0.04,
-          "def_sack_mult": 0.0,
-          "pass_rate": -0.01,
-          "fg_prob": 0.0,
-          "cqr": 0.08
         },
         {
           "id": "STARTER_CLUSTER_INJURY_WAVE",
@@ -3356,15 +3335,15 @@
       "matched_headlines": [
         "Patriots-Chargers shaping up to be battle of backup QBs for 2 of AFC's biggest disappointments"
       ],
-      "off_epa_penalty": -0.095,
-      "off_epa_delta": -0.095,
+      "off_epa_penalty": -0.084,
+      "off_epa_delta": -0.084,
       "def_epa_delta": 0.042,
-      "sack_rate_mult_delta": 0.23,
-      "int_rate_mult_delta": 0.24,
+      "sack_rate_mult_delta": 0.19,
+      "int_rate_mult_delta": 0.2,
       "def_sack_rate_mult_delta": -0.11,
-      "pass_rate_delta": -0.03,
+      "pass_rate_delta": -0.02,
       "fg_make_prob_delta": 0.0,
-      "cqr_interval_width_mult": 1.38,
+      "cqr_interval_width_mult": 1.31,
       "block_backing_turbulent_team": true,
       "block_backing_reason": "STAGE5_TURBULENCE_CIRCUIT_BREAKER: CRITICAL midweek shock on LAC (score=1.00, triggers=QB1_OUT_OR_IR_MULTI_WEEK)",
       "schedule_context": {
@@ -3386,7 +3365,7 @@
         "win_pct": 0.1,
         "departed_oc_grudge": false
       },
-      "live_context_brief": "LAC news: Patriots-Chargers shaping up to be battle of backup QBs for 2 of AFC's biggest disappointments. Severity CRITICAL (score=1.00): off_epa -0.0950, def_epa +0.0420, CQR 1.38x, block backing LAC."
+      "live_context_brief": "LAC news: Patriots-Chargers shaping up to be battle of backup QBs for 2 of AFC's biggest disappointments. Severity CRITICAL (score=1.00): off_epa -0.0840, def_epa +0.0420, CQR 1.31x, block backing LAC."
     },
     "LAR": {
       "schema": "gse.team_turbulence_signal.v2",
@@ -4957,7 +4936,6 @@
       "flags": [
         "QB1_RELEASED_OR_CUT_MIDWEEK",
         "COACHING_LOCKER_ROOM_TURBULENCE",
-        "CONTRACT_INCENTIVE_OR_MILESTONE_WATCH",
         "DEF_FRONT_EDGE_DL_LB_OUT_OR_IR",
         "STARTER_CLUSTER_INJURY_WAVE",
         "HOME_PRIMETIME_ATMOSPHERE_SPOT",
@@ -5001,24 +4979,6 @@
           "pass_rate": 0.0,
           "fg_prob": 0.0,
           "cqr": 0.1
-        },
-        {
-          "id": "CONTRACT_INCENTIVE_OR_MILESTONE_WATCH",
-          "family": "NARRATIVE_STAKES_REGIME",
-          "side": "player_prop_watch",
-          "weight": -0.04,
-          "scale": 1.0,
-          "block_eligible": false,
-          "evidence": "Aaron Rodgers' 2026 NFL season: Tracking records, milestones",
-          "players": [],
-          "off_epa": 0.0,
-          "def_epa": 0.0,
-          "sack_mult": 0.0,
-          "int_mult": 0.0,
-          "def_sack_mult": 0.0,
-          "pass_rate": 0.0,
-          "fg_prob": 0.0,
-          "cqr": 0.02
         },
         {
           "id": "DEF_FRONT_EDGE_DL_LB_OUT_OR_IR",
@@ -5150,9 +5110,7 @@
       "matched_headlines": [
         "Adam Schefter breaks down 'unprecedented' Aaron Rodgers, Mike McCarthy fallout",
         "Mike McCarthy defends himself amid accusations from Aaron Rodgers",
-        "Aaron Rodgers' comments on 'The Pat McAfee Show' draw NFL reaction",
-        "Steelers players try to keep focus on Broncos amid Aaron Rodgers fallout",
-        "Aaron Rodgers' 2026 NFL season: Tracking records, milestones"
+        "Aaron Rodgers' comments on 'The Pat McAfee Show' draw NFL reaction"
       ],
       "off_epa_penalty": -0.095,
       "off_epa_delta": -0.095,

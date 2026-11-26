@@ -2,20 +2,20 @@
   "schema": "gse.preflight_roster_gate.v1",
   "week": 12,
   "as_of": "2026-11-26",
-  "generated_utc": "2026-11-26T14:30:24.475257+00:00",
+  "generated_utc": "2026-11-26T15:46:32.969774+00:00",
   "verified_by": "build_live_stage0_truth (ADR-0007 / ADR-0008 unified truth v2)",
   "note": "Synced from gse-unified-stage0-truth-v2",
   "max_age_days": 3,
   "blocked_statuses": [
-    "OUT",
-    "O",
-    "D",
     "SUSP",
-    "PUP",
-    "OUT_FOR_SEASON",
+    "NFI",
     "IR",
     "DOUBTFUL",
-    "NFI"
+    "OUT",
+    "O",
+    "PUP",
+    "D",
+    "OUT_FOR_SEASON"
   ],
   "excluded_players": [
     {
@@ -24,6 +24,12 @@
       "position": "RB",
       "reason": "ESPN_LIVE_GAME_STATUS_IR: Ankle",
       "status": "IR"
+    },
+    {
+      "name": "Michael Wilson",
+      "team": "ARI",
+      "position": "WR",
+      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
     },
     {
       "name": "Zachary Carter",
@@ -721,6 +727,12 @@
       "reason": "INJURED RESERVE - ESPN roster injury (ESPN T-90m live)"
     },
     {
+      "name": "Daniel Jones",
+      "team": "IND",
+      "position": "QB",
+      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
+    },
+    {
       "name": "Daniel Scott",
       "team": "IND",
       "position": "S",
@@ -841,6 +853,12 @@
       "reason": "OUT - Hamstring (ESPN T-90m live)"
     },
     {
+      "name": "Bhayshul Tuten",
+      "team": "JAX",
+      "position": "RB",
+      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
+    },
+    {
       "name": "Patrick Mekari",
       "team": "JAX",
       "position": "G",
@@ -879,6 +897,24 @@
       "team": "KC",
       "position": "WR",
       "reason": "IR - Season-ending LCL/knee surgery / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "Charlie Kolar",
+      "team": "LAC",
+      "position": "TE",
+      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
+    },
+    {
+      "name": "Justin Herbert",
+      "team": "LAC",
+      "position": "QB",
+      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
+    },
+    {
+      "name": "Ladd McConkey",
+      "team": "LAC",
+      "position": "WR",
+      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
     },
     {
       "name": "Bill Norton",
@@ -1082,6 +1118,12 @@
       "status": "IR"
     },
     {
+      "name": "Malik Willis",
+      "team": "MIA",
+      "position": "QB",
+      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
+    },
+    {
       "name": "Ronnie Harrison Jr.",
       "team": "MIA",
       "position": "LB",
@@ -1113,6 +1155,12 @@
       "status": "Doubtful"
     },
     {
+      "name": "Drake Maye",
+      "team": "NE",
+      "position": "QB",
+      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
+    },
+    {
       "name": "Romeo Doubs",
       "team": "NE",
       "position": "WR",
@@ -1120,10 +1168,22 @@
       "status": "IR"
     },
     {
+      "name": "Alvin Kamara",
+      "team": "NO",
+      "position": "RB",
+      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
+    },
+    {
       "name": "Asim Richards",
       "team": "NO",
       "position": "OT",
       "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+    },
+    {
+      "name": "Juwan Johnson",
+      "team": "NO",
+      "position": "TE",
+      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
     },
     {
       "name": "Braxton Berrios",
@@ -1204,6 +1264,12 @@
       "status": "Out"
     },
     {
+      "name": "Tanner McKee",
+      "team": "PHI",
+      "position": "QB",
+      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
+    },
+    {
       "name": "Zack Baun",
       "team": "PHI",
       "position": "LB",
@@ -1248,6 +1314,12 @@
       "team": "SEA",
       "position": "WR",
       "reason": "OUT / Reserve-IR / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "Emanuel Wilson",
+      "team": "SEA",
+      "position": "RB",
+      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
     },
     {
       "name": "George Holani",
@@ -1353,101 +1425,16 @@
       "status": "IR"
     },
     {
+      "name": "Rachaad White",
+      "team": "WAS",
+      "position": "RB",
+      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
+    },
+    {
       "name": "Stefon Diggs",
       "team": "WAS",
       "position": "WR",
       "reason": "IR - Season-ending ACL tear / Master-Plan Stage 0 Ban"
-    },
-    {
-      "name": "Michael Wilson",
-      "team": "ARI",
-      "position": "WR",
-      "status": "BOOK_PULLED_LIKELY_OUT",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
-    },
-    {
-      "name": "Daniel Jones",
-      "team": "IND",
-      "position": "QB",
-      "status": "BOOK_PULLED_LIKELY_OUT",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
-    },
-    {
-      "name": "Bhayshul Tuten",
-      "team": "JAX",
-      "position": "RB",
-      "status": "BOOK_PULLED_LIKELY_OUT",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
-    },
-    {
-      "name": "Justin Herbert",
-      "team": "LAC",
-      "position": "QB",
-      "status": "BOOK_PULLED_LIKELY_OUT",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
-    },
-    {
-      "name": "Ladd McConkey",
-      "team": "LAC",
-      "position": "WR",
-      "status": "BOOK_PULLED_LIKELY_OUT",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
-    },
-    {
-      "name": "Charlie Kolar",
-      "team": "LAC",
-      "position": "TE",
-      "status": "BOOK_PULLED_LIKELY_OUT",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
-    },
-    {
-      "name": "Malik Willis",
-      "team": "MIA",
-      "position": "QB",
-      "status": "BOOK_PULLED_LIKELY_OUT",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
-    },
-    {
-      "name": "Drake Maye",
-      "team": "NE",
-      "position": "QB",
-      "status": "BOOK_PULLED_LIKELY_OUT",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
-    },
-    {
-      "name": "Alvin Kamara",
-      "team": "NO",
-      "position": "RB",
-      "status": "BOOK_PULLED_LIKELY_OUT",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
-    },
-    {
-      "name": "Juwan Johnson",
-      "team": "NO",
-      "position": "TE",
-      "status": "BOOK_PULLED_LIKELY_OUT",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
-    },
-    {
-      "name": "Tanner McKee",
-      "team": "PHI",
-      "position": "QB",
-      "status": "BOOK_PULLED_LIKELY_OUT",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
-    },
-    {
-      "name": "Emanuel Wilson",
-      "team": "SEA",
-      "position": "RB",
-      "status": "BOOK_PULLED_LIKELY_OUT",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
-    },
-    {
-      "name": "Rachaad White",
-      "team": "WAS",
-      "position": "RB",
-      "status": "BOOK_PULLED_LIKELY_OUT",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
     }
   ],
   "questionable_players": [
@@ -1821,15 +1808,6 @@
       "source": "espn_live_summary"
     },
     {
-      "name": "Bhayshul Tuten",
-      "team": "JAX",
-      "position": "RB",
-      "report_status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
       "name": "Cole Van Lanen",
       "team": "JAX",
       "position": "OT",
@@ -2103,15 +2081,6 @@
       "name": "David Edwards",
       "team": "NO",
       "position": "G",
-      "report_status": "Questionable",
-      "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Juwan Johnson",
-      "team": "NO",
-      "position": "TE",
       "report_status": "Questionable",
       "injury": "Hamstring",
       "practice_status": "QUESTIONABLE",

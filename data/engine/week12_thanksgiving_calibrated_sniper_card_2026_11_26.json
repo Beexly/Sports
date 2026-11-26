@@ -1,6 +1,6 @@
 {
   "schema": "gse_week12_thanksgiving_calibrated_card_v1",
-  "generated_at_utc": "2026-11-26T14:59:34Z",
+  "generated_at_utc": "2026-11-26T15:53:00Z",
   "walkforward_verified_positive": true,
   "walkforward_record": "24-6-0",
   "sniper_card": [
@@ -15,10 +15,10 @@
       "grade": "STRONG_PLAY",
       "tier": "STANDARD_TIER_B",
       "confidence": "59/100",
-      "p_mean": 0.5898,
-      "p_low_90": 0.5622,
-      "p_high_90": 0.6173,
-      "edge": 0.066,
+      "p_mean": 0.5892,
+      "p_low_90": 0.5616,
+      "p_high_90": 0.6167,
+      "edge": 0.0654,
       "units": "0.5u",
       "environment": "indoor_dome",
       "kickoff_utc": "2026-11-26T18:00:00Z"
@@ -55,10 +55,10 @@
       "grade": "STRONG_PLAY",
       "tier": "STANDARD_TIER_B",
       "confidence": "59/100",
-      "p_mean": 0.5895,
-      "p_low_90": 0.5618,
-      "p_high_90": 0.6171,
-      "edge": 0.0657,
+      "p_mean": 0.5898,
+      "p_low_90": 0.5622,
+      "p_high_90": 0.6174,
+      "edge": 0.066,
       "units": "0.5u",
       "environment": "indoor_dome",
       "kickoff_utc": "2026-11-26T01:00:00Z"
@@ -755,34 +755,34 @@
         "status": "live_jev_w12",
         "home_cover_situational_tilt": {
           "type": "choice",
-          "choice": "home",
+          "choice": "away",
           "probabilities": {
-            "away": 0.39,
-            "neutral": 0.2,
-            "home": 0.41
+            "away": 0.42,
+            "neutral": 0.22,
+            "home": 0.36
           },
-          "confidence": 0.11
+          "confidence": 0.13
         },
         "scoring_tempo_tilt": {
           "type": "choice",
           "choice": "higher",
           "probabilities": {
-            "lower": 0.01,
-            "neutral": 0.43,
-            "higher": 0.56
+            "lower": 0.02,
+            "neutral": 0.41,
+            "higher": 0.57
           },
-          "confidence": 0.34
+          "confidence": 0.35
         },
         "short_week_upset_risk": {
           "type": "noul",
-          "noul": 0.46
+          "noul": 0.42
         }
       },
-      "jev_logit_nudge": 0.00272,
-      "p_home_cover": 0.4105,
+      "jev_logit_nudge": -0.00256,
+      "p_home_cover": 0.4102,
       "p_home_ci90": [
-        0.3829,
-        0.4382
+        0.3826,
+        0.4378
       ],
       "projected_total": 44.86,
       "projected_home_margin": 1.29,
@@ -791,29 +791,29 @@
           "side": "HOME",
           "selection": "LA -2.5",
           "line": -2.5,
-          "p_mean": 0.4105,
-          "p_low_90": 0.3829,
-          "p_high_90": 0.4382,
+          "p_mean": 0.4102,
+          "p_low_90": 0.3826,
+          "p_high_90": 0.4378,
           "approved": false,
           "reasons": [
-            "FAIL_DROPCONNECT_CI_GATE:0.3829<0.5388"
+            "FAIL_DROPCONNECT_CI_GATE:0.3826<0.5388"
           ],
-          "claimed_edge": -0.1133,
+          "claimed_edge": -0.1136,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": -0.1409
+          "conservative_edge_vs_vig": -0.1412
         },
         {
           "side": "AWAY",
           "selection": "GB +2.5",
           "line": 2.5,
-          "p_mean": 0.5895,
-          "p_low_90": 0.5618,
-          "p_high_90": 0.6171,
+          "p_mean": 0.5898,
+          "p_low_90": 0.5622,
+          "p_high_90": 0.6174,
           "approved": true,
           "reasons": [],
-          "claimed_edge": 0.0657,
+          "claimed_edge": 0.066,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": 0.038
+          "conservative_edge_vs_vig": 0.0384
         }
       ],
       "approved_selection": "GB +2.5"
@@ -878,63 +878,63 @@
           "type": "choice",
           "choice": "home",
           "probabilities": {
-            "away": 0.32,
+            "away": 0.26,
             "neutral": 0.34,
-            "home": 0.34
+            "home": 0.4
           },
-          "confidence": 0.01
+          "confidence": 0.1
         },
         "scoring_tempo_tilt": {
           "type": "choice",
           "choice": "higher",
           "probabilities": {
             "lower": 0.01,
-            "neutral": 0.24,
-            "higher": 0.75
+            "neutral": 0.23,
+            "higher": 0.76
           },
-          "confidence": 0.62
+          "confidence": 0.64
         },
         "short_week_upset_risk": {
           "type": "noul",
-          "noul": 0.67
+          "noul": 0.65
         }
       },
-      "jev_logit_nudge": 0.00636,
-      "p_home_cover": 0.4102,
+      "jev_logit_nudge": 0.0154,
+      "p_home_cover": 0.4108,
       "p_home_ci90": [
-        0.3827,
-        0.4378
+        0.3833,
+        0.4384
       ],
-      "projected_total": 56.98,
-      "projected_home_margin": -2.71,
+      "projected_total": 56.99,
+      "projected_home_margin": -2.7,
       "side_evaluations": [
         {
           "side": "HOME",
           "selection": "DET +1.5",
           "line": 1.5,
-          "p_mean": 0.4102,
-          "p_low_90": 0.3827,
-          "p_high_90": 0.4378,
+          "p_mean": 0.4108,
+          "p_low_90": 0.3833,
+          "p_high_90": 0.4384,
           "approved": false,
           "reasons": [
-            "FAIL_DROPCONNECT_CI_GATE:0.3827<0.5388"
+            "FAIL_DROPCONNECT_CI_GATE:0.3833<0.5388"
           ],
-          "claimed_edge": -0.1136,
+          "claimed_edge": -0.113,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": -0.1411
+          "conservative_edge_vs_vig": -0.1405
         },
         {
           "side": "AWAY",
           "selection": "CHI -1.5",
           "line": -1.5,
-          "p_mean": 0.5898,
-          "p_low_90": 0.5622,
-          "p_high_90": 0.6173,
+          "p_mean": 0.5892,
+          "p_low_90": 0.5616,
+          "p_high_90": 0.6167,
           "approved": true,
           "reasons": [],
-          "claimed_edge": 0.066,
+          "claimed_edge": 0.0654,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": 0.0384
+          "conservative_edge_vs_vig": 0.0378
         }
       ],
       "approved_selection": "CHI -1.5"
@@ -1010,10 +1010,10 @@
           "choice": "higher",
           "probabilities": {
             "lower": 0.05,
-            "neutral": 0.47,
-            "higher": 0.48
+            "neutral": 0.45,
+            "higher": 0.5
           },
-          "confidence": 0.22
+          "confidence": 0.25
         },
         "short_week_upset_risk": {
           "type": "noul",
@@ -1026,7 +1026,7 @@
         0.3857,
         0.4409
       ],
-      "projected_total": 49.78,
+      "projected_total": 49.79,
       "projected_home_margin": 7.33,
       "side_evaluations": [
         {
@@ -1120,11 +1120,11 @@
           "type": "choice",
           "choice": "home",
           "probabilities": {
-            "away": 0.07,
-            "neutral": 0.11,
-            "home": 0.82
+            "away": 0.08,
+            "neutral": 0.13,
+            "home": 0.79
           },
-          "confidence": 0.73
+          "confidence": 0.68
         },
         "scoring_tempo_tilt": {
           "type": "choice",
@@ -1141,11 +1141,11 @@
           "noul": 0.65
         }
       },
-      "jev_logit_nudge": 0.0558,
-      "p_home_cover": 0.5083,
+      "jev_logit_nudge": 0.0526,
+      "p_home_cover": 0.5081,
       "p_home_ci90": [
-        0.4931,
-        0.5236
+        0.4928,
+        0.5233
       ],
       "projected_total": 41.01,
       "projected_home_margin": 3.11,
@@ -1154,31 +1154,31 @@
           "side": "HOME",
           "selection": "BUF -3",
           "line": -3.0,
-          "p_mean": 0.5083,
-          "p_low_90": 0.4931,
-          "p_high_90": 0.5236,
+          "p_mean": 0.5081,
+          "p_low_90": 0.4928,
+          "p_high_90": 0.5233,
           "approved": false,
           "reasons": [
-            "FAIL_DROPCONNECT_CI_GATE:0.4931<0.5388"
+            "FAIL_DROPCONNECT_CI_GATE:0.4928<0.5388"
           ],
-          "claimed_edge": -0.0155,
+          "claimed_edge": -0.0157,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": -0.0307
+          "conservative_edge_vs_vig": -0.031
         },
         {
           "side": "AWAY",
           "selection": "KC +3",
           "line": 3.0,
-          "p_mean": 0.4917,
-          "p_low_90": 0.4764,
-          "p_high_90": 0.5069,
+          "p_mean": 0.4919,
+          "p_low_90": 0.4767,
+          "p_high_90": 0.5072,
           "approved": false,
           "reasons": [
-            "FAIL_DROPCONNECT_CI_GATE:0.4764<0.5388"
+            "FAIL_DROPCONNECT_CI_GATE:0.4767<0.5388"
           ],
-          "claimed_edge": -0.0321,
+          "claimed_edge": -0.0319,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": -0.0474
+          "conservative_edge_vs_vig": -0.0471
         }
       ],
       "approved_selection": "PASS"
@@ -1243,65 +1243,65 @@
           "type": "choice",
           "choice": "home",
           "probabilities": {
-            "away": 0.18,
-            "neutral": 0.24,
-            "home": 0.58
+            "away": 0.24,
+            "neutral": 0.2,
+            "home": 0.56
           },
-          "confidence": 0.37
+          "confidence": 0.34
         },
         "scoring_tempo_tilt": {
           "type": "choice",
           "choice": "lower",
           "probabilities": {
-            "lower": 0.99,
+            "lower": 0.98,
             "neutral": 0.01,
-            "higher": 0.0
+            "higher": 0.01
           },
-          "confidence": 0.98
+          "confidence": 0.97
         },
         "short_week_upset_risk": {
           "type": "noul",
-          "noul": 0.59
+          "noul": 0.6
         }
       },
-      "jev_logit_nudge": 0.03452,
-      "p_home_cover": 0.5064,
+      "jev_logit_nudge": 0.0284,
+      "p_home_cover": 0.5059,
       "p_home_ci90": [
-        0.4912,
-        0.5216
+        0.4907,
+        0.5211
       ],
-      "projected_total": 34.4,
-      "projected_home_margin": -4.41,
+      "projected_total": 34.41,
+      "projected_home_margin": -4.42,
       "side_evaluations": [
         {
           "side": "HOME",
           "selection": "PIT +4.5",
           "line": 4.5,
-          "p_mean": 0.5064,
-          "p_low_90": 0.4912,
-          "p_high_90": 0.5216,
+          "p_mean": 0.5059,
+          "p_low_90": 0.4907,
+          "p_high_90": 0.5211,
           "approved": false,
           "reasons": [
-            "FAIL_DROPCONNECT_CI_GATE:0.4912<0.5388"
+            "FAIL_DROPCONNECT_CI_GATE:0.4907<0.5388"
           ],
-          "claimed_edge": -0.0174,
+          "claimed_edge": -0.0179,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": -0.0326
+          "conservative_edge_vs_vig": -0.0331
         },
         {
           "side": "AWAY",
           "selection": "DEN -4.5",
           "line": -4.5,
-          "p_mean": 0.4936,
-          "p_low_90": 0.4784,
-          "p_high_90": 0.5088,
+          "p_mean": 0.4941,
+          "p_low_90": 0.4789,
+          "p_high_90": 0.5093,
           "approved": false,
           "reasons": [
-            "FAIL_DROPCONNECT_CI_GATE:0.4784<0.5388"
+            "FAIL_DROPCONNECT_CI_GATE:0.4789<0.5388"
           ],
-          "claimed_edge": -0.0302,
+          "claimed_edge": -0.0297,
           "breakeven_prob": 0.5238,
-          "conservative_edge_vs_vig": -0.0454
+          "conservative_edge_vs_vig": -0.0449
         }
       ],
       "approved_selection": "PASS"

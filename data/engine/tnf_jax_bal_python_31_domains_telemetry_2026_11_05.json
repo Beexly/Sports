@@ -1,35 +1,35 @@
 {
   "schema_version": "gse_python_intelligence_and_datasets_v2.1",
-  "generated_at_utc": "2026-11-15T20:07:57.434358+00:00",
+  "generated_at_utc": "2026-11-26T15:49:05.226755+00:00",
   "datasets_connected_count": 33,
   "datasets_report": {
     "ftn_charting_2026": {
-      "rows": 18019,
+      "rows": 25480,
       "cols": 29,
       "teams": {
         "JAX": {
-          "off_plays_charted": 477,
-          "motion_rate": 0.5031,
-          "play_action_rate": 0.1048,
-          "rpo_rate": 0.0063,
-          "screen_rate": 0.0398,
-          "no_huddle_rate": 0.0294,
-          "catchable_ball_rate": 0.2977,
-          "int_worthy_rate": 0.0147,
-          "def_blitz_rate_ftn": 0.1659,
-          "def_mean_box_defenders": 5.108
+          "off_plays_charted": 711,
+          "motion_rate": 0.5218,
+          "play_action_rate": 0.1083,
+          "rpo_rate": 0.0183,
+          "screen_rate": 0.0352,
+          "no_huddle_rate": 0.0295,
+          "catchable_ball_rate": 0.2785,
+          "int_worthy_rate": 0.0127,
+          "def_blitz_rate_ftn": 0.1577,
+          "def_mean_box_defenders": 5.084
         },
         "BAL": {
-          "off_plays_charted": 578,
-          "motion_rate": 0.5,
-          "play_action_rate": 0.1159,
-          "rpo_rate": 0.0311,
-          "screen_rate": 0.0311,
-          "no_huddle_rate": 0.0329,
-          "catchable_ball_rate": 0.2785,
-          "int_worthy_rate": 0.0121,
-          "def_blitz_rate_ftn": 0.1581,
-          "def_mean_box_defenders": 4.985
+          "off_plays_charted": 809,
+          "motion_rate": 0.4833,
+          "play_action_rate": 0.1088,
+          "rpo_rate": 0.0321,
+          "screen_rate": 0.0371,
+          "no_huddle_rate": 0.0284,
+          "catchable_ball_rate": 0.2744,
+          "int_worthy_rate": 0.0148,
+          "def_blitz_rate_ftn": 0.1567,
+          "def_mean_box_defenders": 5.027
         }
       }
     },
@@ -768,16 +768,16 @@
         "qb_questionable_conditional_dropoff": 0.1159,
         "team_load_scaling": {
           "JAX": {
-            "target_hhi": 0.1525,
-            "effective_n": 6.56,
-            "load_multiplier": 1.0629,
-            "scaled_qb_q_dropoff": 0.1007
+            "target_hhi": 0.1426,
+            "effective_n": 7.01,
+            "load_multiplier": 1.0278,
+            "scaled_qb_q_dropoff": 0.0973
           },
           "BAL": {
-            "target_hhi": 0.1467,
-            "effective_n": 6.82,
-            "load_multiplier": 1.0425,
-            "scaled_qb_q_dropoff": 0.0987
+            "target_hhi": 0.1414,
+            "effective_n": 7.07,
+            "load_multiplier": 1.0233,
+            "scaled_qb_q_dropoff": 0.0969
           },
           "DET_reference": {
             "target_hhi": 0.159,
@@ -798,65 +798,65 @@
             "flag": "play action",
             "n_on": 1815,
             "n_off": 6098,
-            "epa_on": 0.0918,
-            "epa_off": 0.054,
-            "delta": 0.0378
+            "epa_on": 0.0741,
+            "epa_off": 0.0584,
+            "delta": 0.0157
           },
           {
             "flag": "motion",
             "n_on": 8026,
             "n_off": 9153,
-            "epa_on": -0.0024,
-            "epa_off": 0.0201,
-            "delta": -0.0225
+            "epa_on": 0.0045,
+            "epa_off": -0.0143,
+            "delta": 0.0188
           },
           {
             "flag": "RPO",
             "n_on": 643,
             "n_off": 16536,
-            "epa_on": -0.0948,
-            "epa_off": 0.0136,
-            "delta": -0.1084
+            "epa_on": -0.0759,
+            "epa_off": -0.0028,
+            "delta": -0.0731
           },
           {
             "flag": "screen",
             "n_on": 668,
             "n_off": 7245,
-            "epa_on": -0.0986,
-            "epa_off": 0.0775,
-            "delta": -0.1761
+            "epa_on": -0.0827,
+            "epa_off": 0.0754,
+            "delta": -0.1581
           },
           {
             "flag": "no huddle",
             "n_on": 932,
             "n_off": 16247,
-            "epa_on": 0.0663,
-            "epa_off": 0.0063,
-            "delta": 0.06
+            "epa_on": 0.062,
+            "epa_off": -0.0094,
+            "delta": 0.0715
           },
           {
             "flag": "QB out of pocket",
             "n_on": 1592,
             "n_off": 6321,
-            "epa_on": 0.0422,
-            "epa_off": 0.0678,
-            "delta": -0.0255
+            "epa_on": 0.0444,
+            "epa_off": 0.0665,
+            "delta": -0.0221
           },
           {
             "flag": "box 8+ vs 6-",
             "n_on": 471,
             "n_off": 2685,
-            "epa_on": -0.0276,
-            "epa_off": -0.0582,
-            "delta": 0.0306
+            "epa_on": -0.0127,
+            "epa_off": -0.0443,
+            "delta": 0.0316
           },
           {
             "flag": "blitz 5+ vs rush 4",
             "n_on": 2511,
             "n_off": 5174,
-            "epa_on": -0.0005,
-            "epa_off": 0.0971,
-            "delta": -0.0977
+            "epa_on": 0.0131,
+            "epa_off": 0.0895,
+            "delta": -0.0764
           }
         ],
         "three_season_benchmark_deltas": {
@@ -1333,16 +1333,16 @@
       "qb_questionable_conditional_dropoff": 0.1159,
       "team_load_scaling": {
         "JAX": {
-          "target_hhi": 0.1525,
-          "effective_n": 6.56,
-          "load_multiplier": 1.0629,
-          "scaled_qb_q_dropoff": 0.1007
+          "target_hhi": 0.1426,
+          "effective_n": 7.01,
+          "load_multiplier": 1.0278,
+          "scaled_qb_q_dropoff": 0.0973
         },
         "BAL": {
-          "target_hhi": 0.1467,
-          "effective_n": 6.82,
-          "load_multiplier": 1.0425,
-          "scaled_qb_q_dropoff": 0.0987
+          "target_hhi": 0.1414,
+          "effective_n": 7.07,
+          "load_multiplier": 1.0233,
+          "scaled_qb_q_dropoff": 0.0969
         },
         "DET_reference": {
           "target_hhi": 0.159,
@@ -1363,65 +1363,65 @@
           "flag": "play action",
           "n_on": 1815,
           "n_off": 6098,
-          "epa_on": 0.0918,
-          "epa_off": 0.054,
-          "delta": 0.0378
+          "epa_on": 0.0741,
+          "epa_off": 0.0584,
+          "delta": 0.0157
         },
         {
           "flag": "motion",
           "n_on": 8026,
           "n_off": 9153,
-          "epa_on": -0.0024,
-          "epa_off": 0.0201,
-          "delta": -0.0225
+          "epa_on": 0.0045,
+          "epa_off": -0.0143,
+          "delta": 0.0188
         },
         {
           "flag": "RPO",
           "n_on": 643,
           "n_off": 16536,
-          "epa_on": -0.0948,
-          "epa_off": 0.0136,
-          "delta": -0.1084
+          "epa_on": -0.0759,
+          "epa_off": -0.0028,
+          "delta": -0.0731
         },
         {
           "flag": "screen",
           "n_on": 668,
           "n_off": 7245,
-          "epa_on": -0.0986,
-          "epa_off": 0.0775,
-          "delta": -0.1761
+          "epa_on": -0.0827,
+          "epa_off": 0.0754,
+          "delta": -0.1581
         },
         {
           "flag": "no huddle",
           "n_on": 932,
           "n_off": 16247,
-          "epa_on": 0.0663,
-          "epa_off": 0.0063,
-          "delta": 0.06
+          "epa_on": 0.062,
+          "epa_off": -0.0094,
+          "delta": 0.0715
         },
         {
           "flag": "QB out of pocket",
           "n_on": 1592,
           "n_off": 6321,
-          "epa_on": 0.0422,
-          "epa_off": 0.0678,
-          "delta": -0.0255
+          "epa_on": 0.0444,
+          "epa_off": 0.0665,
+          "delta": -0.0221
         },
         {
           "flag": "box 8+ vs 6-",
           "n_on": 471,
           "n_off": 2685,
-          "epa_on": -0.0276,
-          "epa_off": -0.0582,
-          "delta": 0.0306
+          "epa_on": -0.0127,
+          "epa_off": -0.0443,
+          "delta": 0.0316
         },
         {
           "flag": "blitz 5+ vs rush 4",
           "n_on": 2511,
           "n_off": 5174,
-          "epa_on": -0.0005,
-          "epa_off": 0.0971,
-          "delta": -0.0977
+          "epa_on": 0.0131,
+          "epa_off": 0.0895,
+          "delta": -0.0764
         }
       ],
       "three_season_benchmark_deltas": {
@@ -1692,8 +1692,8 @@
     }
   },
   "intelligence_31_subpackages": {
-    "subpackages_connected_count": 84,
-    "total_intelligence_python_files": 804,
+    "subpackages_connected_count": 93,
+    "total_intelligence_python_files": 1073,
     "subpackage_inventory": {
       "adjustment-layer": {
         "python_files": 5,
@@ -1702,33 +1702,33 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "architecture": {
-        "python_files": 1,
+        "python_files": 2,
         "top_level_functions": 34,
         "top_level_classes": 0,
         "status": "CONNECTED_AND_AUDITED"
       },
       "audit": {
-        "python_files": 12,
-        "top_level_functions": 34,
-        "top_level_classes": 0,
+        "python_files": 14,
+        "top_level_functions": 42,
+        "top_level_classes": 1,
         "status": "CONNECTED_AND_AUDITED"
       },
       "calibration": {
-        "python_files": 3,
-        "top_level_functions": 13,
-        "top_level_classes": 7,
+        "python_files": 7,
+        "top_level_functions": 62,
+        "top_level_classes": 8,
         "status": "CONNECTED_AND_AUDITED"
       },
       "cloud_and_enterprise_skills": {
-        "python_files": 1,
+        "python_files": 2,
         "top_level_functions": 9,
         "top_level_classes": 0,
         "status": "CONNECTED_AND_AUDITED"
       },
       "coaching": {
-        "python_files": 70,
-        "top_level_functions": 388,
-        "top_level_classes": 27,
+        "python_files": 91,
+        "top_level_functions": 586,
+        "top_level_classes": 29,
         "status": "CONNECTED_AND_AUDITED"
       },
       "colab": {
@@ -1768,8 +1768,8 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "corpus": {
-        "python_files": 2,
-        "top_level_functions": 2,
+        "python_files": 11,
+        "top_level_functions": 63,
         "top_level_classes": 1,
         "status": "CONNECTED_AND_AUDITED"
       },
@@ -1804,9 +1804,9 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "dfs": {
-        "python_files": 12,
-        "top_level_functions": 63,
-        "top_level_classes": 15,
+        "python_files": 16,
+        "top_level_functions": 100,
+        "top_level_classes": 33,
         "status": "CONNECTED_AND_AUDITED"
       },
       "doctrine": {
@@ -1839,6 +1839,12 @@
         "top_level_classes": 11,
         "status": "CONNECTED_AND_AUDITED"
       },
+      "eval": {
+        "python_files": 7,
+        "top_level_functions": 39,
+        "top_level_classes": 5,
+        "status": "CONNECTED_AND_AUDITED"
+      },
       "external_charting": {
         "python_files": 3,
         "top_level_functions": 16,
@@ -1849,6 +1855,12 @@
         "python_files": 2,
         "top_level_functions": 3,
         "top_level_classes": 0,
+        "status": "CONNECTED_AND_AUDITED"
+      },
+      "features": {
+        "python_files": 17,
+        "top_level_functions": 172,
+        "top_level_classes": 2,
         "status": "CONNECTED_AND_AUDITED"
       },
       "feedback": {
@@ -1870,8 +1882,8 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "gates": {
-        "python_files": 16,
-        "top_level_functions": 105,
+        "python_files": 17,
+        "top_level_functions": 115,
         "top_level_classes": 5,
         "status": "CONNECTED_AND_AUDITED"
       },
@@ -1881,21 +1893,27 @@
         "top_level_classes": 4,
         "status": "CONNECTED_AND_AUDITED"
       },
-      "identity": {
+      "governance": {
         "python_files": 2,
-        "top_level_functions": 0,
-        "top_level_classes": 2,
+        "top_level_functions": 8,
+        "top_level_classes": 1,
+        "status": "CONNECTED_AND_AUDITED"
+      },
+      "identity": {
+        "python_files": 3,
+        "top_level_functions": 6,
+        "top_level_classes": 3,
         "status": "CONNECTED_AND_AUDITED"
       },
       "ingest": {
-        "python_files": 2,
-        "top_level_functions": 2,
-        "top_level_classes": 0,
+        "python_files": 6,
+        "top_level_functions": 36,
+        "top_level_classes": 2,
         "status": "CONNECTED_AND_AUDITED"
       },
       "ingestion": {
-        "python_files": 28,
-        "top_level_functions": 200,
+        "python_files": 30,
+        "top_level_functions": 207,
         "top_level_classes": 13,
         "status": "CONNECTED_AND_AUDITED"
       },
@@ -1912,15 +1930,15 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "jev": {
-        "python_files": 33,
-        "top_level_functions": 63,
-        "top_level_classes": 0,
+        "python_files": 34,
+        "top_level_functions": 66,
+        "top_level_classes": 2,
         "status": "CONNECTED_AND_AUDITED"
       },
       "kernels": {
-        "python_files": 2,
-        "top_level_functions": 3,
-        "top_level_classes": 1,
+        "python_files": 57,
+        "top_level_functions": 548,
+        "top_level_classes": 9,
         "status": "CONNECTED_AND_AUDITED"
       },
       "markets": {
@@ -1947,6 +1965,12 @@
         "top_level_classes": 0,
         "status": "CONNECTED_AND_AUDITED"
       },
+      "mcp": {
+        "python_files": 3,
+        "top_level_functions": 9,
+        "top_level_classes": 2,
+        "status": "CONNECTED_AND_AUDITED"
+      },
       "memory": {
         "python_files": 2,
         "top_level_functions": 5,
@@ -1954,15 +1978,15 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "metrics": {
-        "python_files": 3,
+        "python_files": 4,
         "top_level_functions": 29,
         "top_level_classes": 2,
         "status": "CONNECTED_AND_AUDITED"
       },
       "models": {
-        "python_files": 3,
-        "top_level_functions": 17,
-        "top_level_classes": 1,
+        "python_files": 91,
+        "top_level_functions": 570,
+        "top_level_classes": 18,
         "status": "CONNECTED_AND_AUDITED"
       },
       "multi_agent_and_hybrid_memory": {
@@ -2002,15 +2026,21 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "ops": {
-        "python_files": 12,
-        "top_level_functions": 77,
-        "top_level_classes": 6,
+        "python_files": 16,
+        "top_level_functions": 94,
+        "top_level_classes": 9,
         "status": "CONNECTED_AND_AUDITED"
       },
       "optimizer": {
         "python_files": 7,
         "top_level_functions": 16,
         "top_level_classes": 8,
+        "status": "CONNECTED_AND_AUDITED"
+      },
+      "orchestration": {
+        "python_files": 1,
+        "top_level_functions": 4,
+        "top_level_classes": 0,
         "status": "CONNECTED_AND_AUDITED"
       },
       "performance": {
@@ -2031,10 +2061,16 @@
         "top_level_classes": 3,
         "status": "CONNECTED_AND_AUDITED"
       },
+      "portfolio": {
+        "python_files": 2,
+        "top_level_functions": 7,
+        "top_level_classes": 0,
+        "status": "CONNECTED_AND_AUDITED"
+      },
       "props": {
         "python_files": 17,
-        "top_level_functions": 152,
-        "top_level_classes": 16,
+        "top_level_functions": 155,
+        "top_level_classes": 17,
         "status": "CONNECTED_AND_AUDITED"
       },
       "providers": {
@@ -2050,7 +2086,7 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "qb-behavior": {
-        "python_files": 40,
+        "python_files": 41,
         "top_level_functions": 97,
         "top_level_classes": 71,
         "status": "CONNECTED_AND_AUDITED"
@@ -2068,8 +2104,8 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "reasoning": {
-        "python_files": 61,
-        "top_level_functions": 386,
+        "python_files": 62,
+        "top_level_functions": 395,
         "top_level_classes": 51,
         "status": "CONNECTED_AND_AUDITED"
       },
@@ -2083,6 +2119,12 @@
         "python_files": 16,
         "top_level_functions": 77,
         "top_level_classes": 7,
+        "status": "CONNECTED_AND_AUDITED"
+      },
+      "research_gated": {
+        "python_files": 5,
+        "top_level_functions": 5,
+        "top_level_classes": 0,
         "status": "CONNECTED_AND_AUDITED"
       },
       "retrieval": {
@@ -2128,7 +2170,7 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "simulation": {
-        "python_files": 2,
+        "python_files": 3,
         "top_level_functions": 15,
         "top_level_classes": 7,
         "status": "CONNECTED_AND_AUDITED"
@@ -2163,28 +2205,34 @@
         "top_level_classes": 94,
         "status": "CONNECTED_AND_AUDITED"
       },
-      "trends": {
+      "tracking": {
         "python_files": 2,
+        "top_level_functions": 5,
+        "top_level_classes": 0,
+        "status": "CONNECTED_AND_AUDITED"
+      },
+      "trends": {
+        "python_files": 3,
         "top_level_functions": 3,
         "top_level_classes": 13,
         "status": "CONNECTED_AND_AUDITED"
       },
       "trust": {
         "python_files": 11,
-        "top_level_functions": 41,
+        "top_level_functions": 42,
         "top_level_classes": 10,
         "status": "CONNECTED_AND_AUDITED"
       },
       "trust-signals": {
-        "python_files": 25,
-        "top_level_functions": 67,
+        "python_files": 26,
+        "top_level_functions": 73,
         "top_level_classes": 44,
         "status": "CONNECTED_AND_AUDITED"
       },
       "vision": {
-        "python_files": 43,
-        "top_level_functions": 198,
-        "top_level_classes": 52,
+        "python_files": 44,
+        "top_level_functions": 199,
+        "top_level_classes": 56,
         "status": "CONNECTED_AND_AUDITED"
       },
       "voice_brain": {
@@ -2193,8 +2241,14 @@
         "top_level_classes": 11,
         "status": "CONNECTED_AND_AUDITED"
       },
+      "warehouse": {
+        "python_files": 15,
+        "top_level_functions": 85,
+        "top_level_classes": 0,
+        "status": "CONNECTED_AND_AUDITED"
+      },
       "week10_engines_2026_11_13": {
-        "python_files": 23,
+        "python_files": 33,
         "top_level_functions": 315,
         "top_level_classes": 208,
         "status": "CONNECTED_AND_AUDITED"

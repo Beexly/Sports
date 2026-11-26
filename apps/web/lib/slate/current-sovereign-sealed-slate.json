@@ -1,15 +1,15 @@
 {
   "schema": "gse.week12_sovereign_sealed_slate.v1",
-  "generated_at": "2026-11-26T15:00:21Z",
+  "generated_at": "2026-11-26T15:53:47Z",
   "season": 2026,
   "week": 12,
   "window_label": "Sealed Member Slate (2026 Week 12 Holiday Window)",
-  "seal_digest": "e48c56210378412f16352de8d225ee6ee09a1ce8acec5403eb84aaf5260b42f5",
+  "seal_digest": "ac22f9f1a7fe75f88fefe0bd1ef9d8be0eedb758fd16f28a14ace707e23de614",
   "projection_source_sha256": "97c944b07ac3e5e219761230a95c4e83ed44990527f0883cbf39ecd13ba19683",
   "execution_receipt": {
     "schema": "gse.sovereign_execution_receipt.v1",
     "engine_version": "GSE_SOVEREIGN_MASTER_ENGINE_V61",
-    "engine_commit": "85d66a9144a6aabac11ddc276de604376c78b3db",
+    "engine_commit": "7e5aef0a3e80b2acc8bfb17f1b09c7bdcd633ace",
     "season": 2026,
     "week": 12,
     "primary_matchup": "GB @ LAR",
@@ -54,8 +54,8 @@
     "stage0_exclusions_count": 183,
     "josh_jacobs_excluded": true,
     "parsons_franklin_active_guarded": true,
-    "generated_at_utc": "2026-11-26T15:00:21Z",
-    "receipt_sha256": "e48c56210378412f16352de8d225ee6ee09a1ce8acec5403eb84aaf5260b42f5"
+    "generated_at_utc": "2026-11-26T15:53:47Z",
+    "receipt_sha256": "ac22f9f1a7fe75f88fefe0bd1ef9d8be0eedb758fd16f28a14ace707e23de614"
   },
   "counts": {
     "evaluated": 72,
@@ -252,8 +252,8 @@
       "file": "connected_workflow_dossier_kc_buf_week12.json",
       "matchup": "KC @ BUF",
       "week": 12,
-      "master_bundle_sha256": "f84382d646f2c34584c11fb5773fd57b738264c472b7848456c0e348e5a98a51",
-      "execution_receipt_sha256": "0978ee90899d4e39040d9c3f1a908d9211c453462bdb61628088c9791ff2d798",
+      "master_bundle_sha256": "ab068f18a3771f0b62aa0b02f3f345f9619b8f39a0949d15950364acf2c42ada",
+      "execution_receipt_sha256": "54f53dd3f4d7dbc36ac987112f8be7b118230eb84e60087302fe21eefd489060",
       "gates_1_to_5_pass": true,
       "kernels_invoked_count": 639,
       "trap_firewall_active": true,
@@ -271,5 +271,5 @@
       "stage5_published_count": 1
     }
   ],
-  "manifest_sha256": "c02c0e9d5e2a93ac3acaa2db6b119b26075f131c157869f51258fcfeb9fb07a5"
+  "manifest_sha256": "fb81a2399a7e3a8ac577ca2a0904a57214d28f21acb84e1f0759fae839629666"
 }
