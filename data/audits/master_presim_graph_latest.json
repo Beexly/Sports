@@ -1,9 +1,9 @@
 {
   "schema": "gse.master_presim_graph_audit.v2",
-  "generated_at_utc": "2026-11-26T08:33:41.972806+00:00",
+  "generated_at_utc": "2026-11-26T09:26:53.017936+00:00",
   "equations_and_kernels": {
-    "max_bk_id": 592,
-    "distinct_bk_ids_count": 268,
+    "max_bk_id": 604,
+    "distinct_bk_ids_count": 274,
     "ts_thousand_equation_total": 10414,
     "ts_load_bearing_count": 8242,
     "ts_categories": {
@@ -645,14 +645,15 @@
     "15Q:evaluateSovereignV66VennAbersBetaFwlBundle",
     "15R:evaluateSovereignV66PropsBundle",
     "15S:evaluateSovereignV67Bundle",
+    "15T:evaluateSovereignV68Bundle",
     "14E:emitMindFeedRecord"
   ],
   "python_tier_summary": {
     "intelligence.kernels": {
-      "total": 53,
+      "total": 54,
       "RECEIPT_OR_OFFLINE_ONLY": 30,
       "ACTIVE_V61": 9,
-      "ACTIVE_STAGE0_5": 13,
+      "ACTIVE_STAGE0_5": 14,
       "ORPHAN_QUEUE": 1
     },
     "intelligence.coaching": {
@@ -684,8 +685,8 @@
   },
   "ts_summary": {
     "nfl": {
-      "total": 87,
-      "ACTIVE_TS_RUNNER": 26,
+      "total": 88,
+      "ACTIVE_TS_RUNNER": 27,
       "REGISTERED_BRIDGE_ONLY": 58,
       "STANDALONE_OR_INTERNAL": 3
     },
@@ -1120,8 +1121,8 @@
     },
     "ops": {
       "path": "data/ops",
-      "files": 6,
-      "total_mb": 0.12,
+      "files": 7,
+      "total_mb": 0.13,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
         "data/ops/daily_multisport_audio_and_telegram_receipt_2026.json",
@@ -2268,7 +2269,7 @@
         "stem": "sovereign_v67_hodgerank_blacklitterman_shin_tweedie_copula_frechet",
         "tier": "RECEIPT_OR_OFFLINE_ONLY",
         "importer_count": 1,
-        "bytes": 20637,
+        "bytes": 22363,
         "bk_min": 587,
         "bk_max": 592,
         "bk_count": 6,
@@ -2280,6 +2281,27 @@
           "bk591_frechet_hoeffding_clayton_sgp_bounds",
           "bk592_anytime_valid_grow_eprocess_drift_guard",
           "run_v67_frontier_kernel_showcase"
+        ]
+      },
+      {
+        "path": "intelligence/kernels/sovereign_v68_techrxiv15_slpo_marl_synergy_exchange_engine.py",
+        "module": "intelligence.kernels.sovereign_v68_techrxiv15_slpo_marl_synergy_exchange_engine",
+        "stem": "sovereign_v68_techrxiv15_slpo_marl_synergy_exchange_engine",
+        "tier": "ACTIVE_STAGE0_5",
+        "importer_count": 3,
+        "bytes": 22878,
+        "bk_min": 599,
+        "bk_max": 604,
+        "bk_count": 6,
+        "exports": [
+          "bk599_no_free_money_pinsker_vig_friction_gate",
+          "bk600_slpo_ternary_reference_abstain_calibrator",
+          "bk601_coma_marl_off_def_shell_counterfactual_advantage",
+          "bk602_nmf_kinematic_muscular_synergy_asymmetry",
+          "bk603_purged_walkforward_oof_fold_simplex_and_entropy_search",
+          "bk604_cftc_exchange_best_execution_and_uc_governed_kpis",
+          "evaluate_sovereign_v68_smoke_suite",
+          "emit_v68_trainer_feed"
         ]
       },
       {
@@ -6562,7 +6584,7 @@
         "path": "packages/prediction-engine/src/nfl/master-situational-reasoning-aggregator.ts",
         "stem": "master-situational-reasoning-aggregator",
         "status": "ACTIVE_TS_RUNNER",
-        "bytes": 65350
+        "bytes": 66653
       },
       {
         "path": "packages/prediction-engine/src/nfl/mega-sweep-2026-11-06-reasoning-engine.ts",
@@ -6742,7 +6764,7 @@
         "path": "packages/prediction-engine/src/nfl/sgp-copula.ts",
         "stem": "sgp-copula",
         "status": "REGISTERED_BRIDGE_ONLY",
-        "bytes": 12088
+        "bytes": 14786
       },
       {
         "path": "packages/prediction-engine/src/nfl/site-rebuild.ts",
@@ -6809,6 +6831,12 @@
         "stem": "sovereign-v67-flame-regin-trap-radar",
         "status": "ACTIVE_TS_RUNNER",
         "bytes": 22160
+      },
+      {
+        "path": "packages/prediction-engine/src/nfl/sovereign-v68-slpo-marl-exchange-router.ts",
+        "stem": "sovereign-v68-slpo-marl-exchange-router",
+        "status": "ACTIVE_TS_RUNNER",
+        "bytes": 22268
       },
       {
         "path": "packages/prediction-engine/src/nfl/stadium-coordinates-c33.ts",
@@ -6898,7 +6926,7 @@
         "path": "packages/prediction-engine/src/nfl/zero-orphan-expected-metrics-bridge.ts",
         "stem": "zero-orphan-expected-metrics-bridge",
         "status": "ACTIVE_TS_RUNNER",
-        "bytes": 45662
+        "bytes": 45926
       }
     ],
     "expected-metrics": [

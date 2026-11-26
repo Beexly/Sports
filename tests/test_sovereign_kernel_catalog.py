@@ -66,6 +66,10 @@ def test_catalog_dispatch_and_mcp_server_tool_parity() -> None:
     assert out_v68["ok"] is True
     assert out_v68["kernels"] == ["BK-593", "BK-594", "BK-595", "BK-596", "BK-597", "BK-598"]
 
+    out_v68_slpo = dispatch_catalog_tool("gse_evaluate_v68_techrxiv15_slpo_marl_synergy_exchange", {"seed": 20261126})
+    assert out_v68_slpo["ok"] is True
+    assert out_v68_slpo["kernels_verified"] == ["BK-599", "BK-600", "BK-601", "BK-602", "BK-603", "BK-604"]
+
     with pytest.raises(KeyError, match="Unknown catalog tool"):
         dispatch_catalog_tool("non_existent_tool_xyz")
 
@@ -79,10 +83,12 @@ def test_catalog_dispatch_and_mcp_server_tool_parity() -> None:
             include_v65_extensions=True,
             include_v66_extensions=True,
             include_v66_props_extensions=True,
+            include_openalex_extensions=True,
             include_v67_extensions=True,
             include_v68_research_extensions=True,
             include_v68_trap_radar_extensions=True,
             include_v68_verification_extensions=True,
+            include_v68_slpo_exchange_extensions=True,
         )
     }
     catalog_names = {t["name"] for t in list_catalog_mcp_tools()}

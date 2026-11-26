@@ -106,8 +106,8 @@ def build_manifest() -> dict[str, Any]:
         sys.path.insert(0, str(REPO_ROOT))
     from intelligence.gse_unified_sovereign_engine import GSESovereignMasterEngine
 
-    snap_v67 = GSESovereignMasterEngine().system_readiness_snapshot_v67()
-    active_kernels_total = int(snap_v67.get("active_kernels_through_v67", 619))
+    snap_v68 = GSESovereignMasterEngine().system_readiness_snapshot_v68()
+    active_kernels_total = int(snap_v68.get("active_kernels_through_v68", 625))
     live_37_signals = _introspect_live_37_signals()
 
     coaching_py = sorted(
@@ -338,7 +338,7 @@ def build_manifest() -> dict[str, Any]:
     manifest: dict[str, Any] = {
         "schema": "gse_pregame_presim_master_dag_manifest_v3",
         "generated_date": "2026-11-26",
-        "sovereign_version": _ascii(str(snap_v67.get("engine_v67") or "GSE_SOVEREIGN_MASTER_ENGINE_V67")),
+        "sovereign_version": _ascii(str(snap_v68.get("engine_v68") or "GSE_SOVEREIGN_MASTER_ENGINE_V68")),
         "counts": {
             "dag_stages": len(dag_nodes),
             "dag_edges": len(dag_edges),

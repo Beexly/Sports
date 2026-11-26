@@ -503,6 +503,29 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
         shock_flags=[False, False, abs(float(hm_off_d - aw_off_d)) > 0.015],
     )
     bridge_payload["modules_invoked"].append("sovereign_v67_fla_gated_delta_regime_memory")
+    from intelligence.kernels.sovereign_v68_techrxiv15_slpo_marl_synergy_exchange_engine import (
+        bk601_coma_marl_off_def_shell_counterfactual_advantage,
+        bk602_nmf_kinematic_muscular_synergy_asymmetry,
+    )
+
+    v68_coma = bk601_coma_marl_off_def_shell_counterfactual_advantage(
+        epa_payoff_matrix=[
+            [0.16 + float(hm_off_d), 0.03, -0.04],
+            [-0.06, 0.13 + float(cs_epa_delta), 0.08],
+            [0.10, -0.05, 0.11 - float(aw_off_d)],
+        ],
+        chosen_off_idx=0,
+        chosen_def_idx=0,
+    )
+    v68_nmf = bk602_nmf_kinematic_muscular_synergy_asymmetry(
+        athlete_kinematic_matrix=[
+            [4.48, 6.80, 8.85, 0.91],
+            [4.49, 6.78, 8.82, 0.90],
+            [4.47, 6.81, 8.86, 0.91],
+        ],
+        n_synergies=2,
+    )
+    bridge_payload["modules_invoked"].append("sovereign_v68_coma_marl_and_nmf_synergy")
     bridge_payload["v66_stage2"] = {
         "bk582_regime_interactions": v66_ix,
         "bk584_snap_timing_home": v66_snap_home,
@@ -513,6 +536,12 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
         "bk588_fla_regime_readout": v67_fla["pregame_predictions_gated_delta"][-1],
         "bk588_betas_used": v67_fla["betas_used"],
     }
+    bridge_payload["v68_stage2"] = {
+        "bk601_saddle_point_epa": v68_coma["saddle_point_epa"],
+        "bk601_coma_advantage_epa": v68_coma["coma_counterfactual_advantage_epa"],
+        "bk602_synergy_vaf": v68_nmf["variance_accounted_for_vaf"],
+        "bk602_compensatory_decel_flag": v68_nmf["compensatory_decel_flag"],
+    }
     assert_zero_bookmaker_contamination_pre_stage5(bridge_payload)
     return bridge_payload
 
@@ -520,7 +549,7 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
 def _build_sovereign_execution_receipt(
     stage1b: dict[str, Any], stage5: dict[str, Any]
 ) -> dict[str, Any]:
-    """Run the 5-Gate continuous verifier and emit a cryptographic V67 execution_receipt."""
+    """Run the 5-Gate continuous verifier and emit a cryptographic V68 execution_receipt."""
     global _CACHED_SOVEREIGN_V61_SNAPSHOT
     from intelligence.gse_unified_sovereign_engine import GSESovereignMasterEngine
     from intelligence.kernels.sovereign_v67_flame_regin_yara_trap_radar_engine import (
@@ -546,7 +575,7 @@ def _build_sovereign_execution_receipt(
         raise RuntimeError(f"SOVEREIGN_5GATE_VERIFIER_FAIL: {verifier_report}")
 
     if _CACHED_SOVEREIGN_V61_SNAPSHOT is None:
-        _CACHED_SOVEREIGN_V61_SNAPSHOT = GSESovereignMasterEngine().system_readiness_snapshot_v67()
+        _CACHED_SOVEREIGN_V61_SNAPSHOT = GSESovereignMasterEngine().system_readiness_snapshot_v68()
     snap = _CACHED_SOVEREIGN_V61_SNAPSHOT
 
     engine_commit = "unknown"

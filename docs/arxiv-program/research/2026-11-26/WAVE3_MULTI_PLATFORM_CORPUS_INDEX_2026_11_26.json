@@ -1,7 +1,7 @@
 {
   "schema": "gse_wave3_multi_platform_corpus_v1",
-  "generated_at_utc": "2026-11-26T07:39:34Z",
-  "total_scientific_records": 1579,
+  "generated_at_utc": "2026-11-26T09:01:45Z",
+  "total_scientific_records": 1590,
   "sportrxiv": {
     "ok": true,
     "pages_fetched": 10,
@@ -11,18 +11,21 @@
   },
   "techrxiv": {
     "ok": true,
-    "target_dois_resolved": 4,
-    "unique_works_harvested": 252,
+    "target_dois_requested": 15,
+    "target_dois_resolved": 15,
+    "unique_works_harvested": 263,
     "enriched_abstracts": 1
   },
   "openreview": {
     "ok": true,
     "unique_papers_harvested": 419,
-    "github_repos_inspected_count": 6,
+    "github_repos_inspected_count": 8,
     "github_ecosystem_repos": [
       "openreview/openreview-mcp",
       "openreview/openreview",
       "openreview/openreview-scripts",
+      "openreview/openreview-js",
+      "openreview/openreview-web",
       "openreview/dblp-rdf-service",
       "openreview/open-meta-extraction",
       "openreview/latex-validation"
@@ -31,41 +34,13 @@
   "kaggle": {
     "ok": true,
     "authenticated": true,
-    "competitions_count": 11,
+    "sportrxiv_api_token_configured": true,
+    "competitions_count": 1,
     "datasets_count": 21,
     "competitions": [
       {
-        "csv_row": "ref,deadline,category,reward,teamCount,userHasEntered,userRank"
-      },
-      {
-        "csv_row": "https://www.kaggle.com/competitions/nfl-player-contact-detection,2023-03-01 23:59:00,Featured,\"100,000 Usd\",939,False,0"
-      },
-      {
-        "csv_row": "https://www.kaggle.com/competitions/nfl-health-and-safety-helmet-assignment,2021-11-02 23:59:00,Featured,\"100,000 Usd\",825,False,0"
-      },
-      {
-        "csv_row": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027,2027-01-06 23:59:00,Featured,\"100,000 Usd\",741,True,0"
-      },
-      {
-        "csv_row": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2021,2021-01-07 23:59:00,Analytics,\"100,000 Usd\",0,False,0"
-      },
-      {
-        "csv_row": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2022,2022-01-06 23:59:00,Analytics,\"100,000 Usd\",0,False,0"
-      },
-      {
-        "csv_row": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2023,2023-01-09 23:59:00,Analytics,\"100,000 Usd\",0,False,0"
-      },
-      {
-        "csv_row": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2024,2024-01-08 23:59:00,Analytics,\"100,000 Usd\",0,False,0"
-      },
-      {
-        "csv_row": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2025,2025-01-06 23:59:00,Analytics,\"100,000 Usd\",0,False,0"
-      },
-      {
-        "csv_row": "https://www.kaggle.com/competitions/NFL-Punt-Analytics-Competition,2019-01-09 23:59:00,Analytics,\"80,000 Usd\",0,False,0"
-      },
-      {
-        "csv_row": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2020,2020-01-06 23:59:00,Featured,\"75,000 Usd\",2038,False,0"
+        "title": "NFL Big Data Bowl 2027",
+        "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027"
       }
     ],
     "datasets": [
@@ -284,22 +259,39 @@
       {
         "kaggle_ref": "serkanguer/gpu-accelerated-mastermind-strategy-optimizer",
         "url": "https://www.kaggle.com/models/serkanguer/gpu-accelerated-mastermind-strategy-optimizer",
+        "api_verified": true,
+        "kaggle_model_id": 394562,
         "classification": "COMBINATORIAL_ENTROPY_MINIMAX_SEARCH_STUDY",
-        "note": "GPU-accelerated information-theoretic strategy search study (learn-only)."
+        "mapped_kernel": "BK-603",
+        "note": "GPU-accelerated information-theoretic Shannon minimax strategy search (wired in BK-603; learn-only)."
       },
       {
         "kaggle_ref": "jownabbas/dfsnet-mlrsnet-trained-model",
         "url": "https://www.kaggle.com/models/jownabbas/dfsnet-mlrsnet-trained-model",
+        "api_verified": true,
+        "kaggle_model_id": 478553,
         "classification": "ACRONYM_COLLISION_REMOTE_SENSING_DFSNET",
+        "mapped_kernel": null,
         "note": "MLRSNet satellite aerial scene classifier; 'DFSNet' refers to Dual-Feature/Sensor network, NOT Daily Fantasy Sports."
       },
       {
         "kaggle_ref": "srishanthsriramula/nfl-fold-weights",
         "url": "https://www.kaggle.com/datasets/srishanthsriramula/nfl-fold-weights",
+        "api_verified": true,
+        "spdx_license": "Apache 2.0",
+        "total_bytes": 173548070,
+        "fold_artifacts": [
+          "models_advanced/advanced_fold1.pt",
+          "models_advanced/advanced_fold2.pt",
+          "models_advanced/advanced_fold3.pt",
+          "models_advanced/advanced_fold4.pt",
+          "models_advanced/advanced_fold5.pt"
+        ],
         "classification": "KAGGLE_NFL_CV_WEIGHTS_STUDY",
-        "note": "NFL cross-validation fold-weight experiment artifact (learn-only)."
+        "mapped_kernel": "BK-603",
+        "note": "5-fold NFL trajectory CV ensemble study (Apache-2.0); raw .pt pickles never deserialized; purged OOF simplex stacking wired in BK-603."
       }
     ]
   },
-  "index_sha256": "81d827f1c08f7d0f2f147f6da88b4df56e272fbb50902e22059e7bbfa25dfedf"
+  "index_sha256": "a658b3ccd94240b877aa8cbd090abcf149de584846c3d654d49bcc21b6539acd"
 }

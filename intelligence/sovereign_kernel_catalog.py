@@ -120,6 +120,44 @@ def dispatch_v68_yates_siegert_csp_audit(arguments: Mapping[str, Any]) -> dict[s
     }
 
 
+def dispatch_v68_techrxiv_boolean_query(arguments: Mapping[str, Any]) -> dict[str, Any]:
+    """Dispatch `gse_build_techrxiv_boolean_query_v68` against Wave-3.5 harvester."""
+    from scripts.ops.gse_kaggle_openreview_sportrxiv_techrxiv_harvester import (
+        build_techrxiv_boolean_query,
+    )
+
+    return {
+        "ok": True,
+        **build_techrxiv_boolean_query(
+            exact_phrases=list(arguments.get("exact_phrases") or []),
+            any_terms=list(arguments.get("any_terms") or []),
+            wildcard_tokens=list(arguments.get("wildcard_tokens") or []),
+            authors=list(arguments.get("authors") or []),
+            exclude_terms=list(arguments.get("exclude_terms") or []),
+            bare_doi=str(arguments.get("bare_doi") or ""),
+        ),
+    }
+
+
+def dispatch_v68_best_execution_venue(arguments: Mapping[str, Any]) -> dict[str, Any]:
+    """Dispatch `gse_route_best_execution_venue_v68` against BK-604."""
+    from intelligence.kernels.sovereign_v68_techrxiv15_slpo_marl_synergy_exchange_engine import (
+        bk604_cftc_exchange_best_execution_and_uc_governed_kpis,
+    )
+
+    return {
+        "ok": True,
+        **bk604_cftc_exchange_best_execution_and_uc_governed_kpis(
+            fair_win_prob=float(arguments.get("fair_win_prob", 0.56)),
+            sportsbook_american_odds=int(arguments.get("sportsbook_american_odds", -110)),
+            kalshi_yes_price_cents=arguments.get("kalshi_yes_price_cents"),
+            novig_american_odds=arguments.get("novig_american_odds"),
+            prophetx_american_odds=arguments.get("prophetx_american_odds"),
+            is_live_in_game=bool(arguments.get("is_live_in_game", False)),
+        ),
+    }
+
+
 SOVEREIGN_KERNEL_CATALOG: tuple[KernelSurfaceSpec, ...] = (
     KernelSurfaceSpec(
         surface_id="v62_tan_ids",
@@ -333,6 +371,45 @@ SOVEREIGN_KERNEL_CATALOG: tuple[KernelSurfaceSpec, ...] = (
                 callable_name="dispatch_v68_yates_siegert_csp_audit",
                 description="Run BK-593 Siegert, BK-594 Yates/Spiegelhalter & BK-596 CSP on caller series.",
                 default_args={},
+                arg_mode="dict_passthrough",
+            ),
+        ),
+    ),
+    KernelSurfaceSpec(
+        surface_id="v68_techrxiv15_slpo_exchange",
+        engine_tag="GSE_SOVEREIGN_MASTER_ENGINE_V68",
+        bk_range="BK-599..BK-604",
+        declared_bk_ids=_bk_seq("BK-", 599, 604),
+        kernel_count=6,
+        module_path="intelligence.kernels.sovereign_v68_techrxiv15_slpo_marl_synergy_exchange_engine",
+        showcase_callable="evaluate_sovereign_v68_smoke_suite",
+        proof_artifacts=(
+            "docs/arxiv-program/research/2026-11-26/WAVE3_MULTI_PLATFORM_CORPUS_INDEX_2026_11_26.json",
+            "docs/engine/research/2026-11-26/SOVEREIGN-V68-TECHRXIV15-OPENREVIEW8-STAGE5-GREEN-AND-EXCHANGE-ROUTER-2026-11-26.md",
+        ),
+        tools=(
+            CatalogToolSpec(
+                tool_name="gse_evaluate_v68_techrxiv15_slpo_marl_synergy_exchange",
+                module_path="intelligence.kernels.sovereign_v68_techrxiv15_slpo_marl_synergy_exchange_engine",
+                callable_name="evaluate_sovereign_v68_smoke_suite",
+                description="Evaluate V68 Pinsker Vig Floor, SLPO Calibrator, COMA MARL, NMF Synergy, Purged OOF & CFTC Exchange Router (BK-599..BK-604).",
+                default_args={"seed": 20261126},
+                arg_mode="seed_only",
+            ),
+            CatalogToolSpec(
+                tool_name="gse_build_techrxiv_boolean_query_v68",
+                module_path="intelligence.sovereign_kernel_catalog",
+                callable_name="dispatch_v68_techrxiv_boolean_query",
+                description="Build compliant IEEE/TechRxiv exact-phrase, wildcard, bare-DOI & Boolean query with PDA-NFL collision guard.",
+                default_args={"any_terms": ["NFL", "calibration"]},
+                arg_mode="dict_passthrough",
+            ),
+            CatalogToolSpec(
+                tool_name="gse_route_best_execution_venue_v68",
+                module_path="intelligence.sovereign_kernel_catalog",
+                callable_name="dispatch_v68_best_execution_venue",
+                description="Route best execution across Sportsbook, Kalshi, Novig ($0 pregame), and ProphetX via BK-604.",
+                default_args={"fair_win_prob": 0.56, "sportsbook_american_odds": -110, "novig_american_odds": -102},
                 arg_mode="dict_passthrough",
             ),
         ),

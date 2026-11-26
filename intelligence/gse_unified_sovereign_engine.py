@@ -676,6 +676,49 @@ class GSESovereignMasterEngine:
 
         return run_v67_flame_regin_trap_radar_showcase(seed=seed)
 
+    def system_readiness_snapshot_v68(self) -> Dict[str, Any]:
+        """Return Sovereign V68 readiness snapshot: 15/15 IEEE TechRxiv DOIs, 8/8 OpenReview repos,
+        Stage-5 V66 Cross-Venn-Abers & SmoothECE Green compiler, SGP/Shin P1-P2 fixes, and
+        BK-599..BK-604 (625 active kernels, Surfaces 1..29).
+        """
+        base67 = self.system_readiness_snapshot_v67()
+        v68_path = (
+            REPO_ROOT
+            / "intelligence"
+            / "kernels"
+            / "sovereign_v68_techrxiv15_slpo_marl_synergy_exchange_engine.py"
+        )
+        wave3_index = (
+            REPO_ROOT
+            / "docs"
+            / "arxiv-program"
+            / "research"
+            / "2026-11-26"
+            / "WAVE3_MULTI_PLATFORM_CORPUS_INDEX_2026_11_26.json"
+        )
+        return {
+            **base67,
+            "engine_v68": "GSE_SOVEREIGN_MASTER_ENGINE_V68",
+            "active_kernels_through_v68": 625,
+            "surfaces_exposed_count": 29,
+            "v68_kernel_module_present": v68_path.is_file(),
+            "wave3_multi_platform_index_present": wave3_index.is_file(),
+        }
+
+    def evaluate_v68_techrxiv15_slpo_marl_synergy_exchange(
+        self,
+        seed: int = 20261126,
+    ) -> Dict[str, Any]:
+        """Surface 29: Sovereign V68 Pinsker No-Free-Money Vig Floor, SLPO Ternary Abstain Calibrator,
+        COMA MARL Off/Def Shell Advantage, NMF Kinematic Synergy Asymmetry, Purged OOF Fold Simplex &
+        CFTC Exchange Best-Execution + UC v1.1 Governed KPI Parity (BK-599..BK-604).
+        """
+        from intelligence.kernels.sovereign_v68_techrxiv15_slpo_marl_synergy_exchange_engine import (
+            evaluate_sovereign_v68_smoke_suite,
+        )
+
+        return evaluate_sovereign_v68_smoke_suite(seed=seed)
+
 
     def evaluate_v59_out_of_box_multisport_and_22x8(self) -> Dict[str, Any]:
         """Surface 19: Sovereign V59 Out-of-the-Box NFL Mechanisms (Split-EPA Kill-Line -186.4 bps,

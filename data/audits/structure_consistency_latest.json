@@ -1,6 +1,6 @@
 {
   "schema": "gse_structure_consistency_audit_v1",
-  "generated_utc": "2026-11-26T08:34:28Z",
+  "generated_utc": "2026-11-26T09:49:39Z",
   "all_passed": true,
   "checks_passed": 6,
   "checks_total": 6,
@@ -8,14 +8,14 @@
     "presim_manifest_integrity": {
       "passed": true,
       "sha_verified": true,
-      "sovereign_version": "GSE_SOVEREIGN_MASTER_ENGINE_V67",
-      "active_sovereign_kernels": 619,
+      "sovereign_version": "GSE_SOVEREIGN_MASTER_ENGINE_V68",
+      "active_sovereign_kernels": 625,
       "signals_count": 37,
       "signals_nonzero_epa_count": 35
     },
     "master_graph_and_quarantine_parity": {
       "passed": true,
-      "max_bk_id": 592,
+      "max_bk_id": 604,
       "inspected_count": 72,
       "quarantined_count": 113,
       "leaked_offensive_repos": []
@@ -40,5 +40,34 @@
       "workflow_cmd_ok": true
     }
   },
-  "advisories": []
+  "advisories": [],
+  "telemetry": {
+    "large_json_blobs_gt_5mb_count": 6,
+    "large_json_blobs_gt_5mb": [
+      {
+        "path": "data/engine/drive_300k_word_equation_audit_ledger_2026_11_23.json",
+        "size_bytes": 5516106
+      },
+      {
+        "path": "data/engine/espn_nfl_injuries_2026-11-18.json",
+        "size_bytes": 8772657
+      },
+      {
+        "path": "data/engine/espn_nfl_injuries_2026-11-25.json",
+        "size_bytes": 9352180
+      },
+      {
+        "path": "data/engine/nfl_2026_w8_jev_full_game_spine.json",
+        "size_bytes": 7092833
+      },
+      {
+        "path": "data/engine/nov22_sun_mon_12game_live_market_pricecheck_2026_11_21.json",
+        "size_bytes": 8845297
+      },
+      {
+        "path": "data/engine/thousand_equation_matrix_2026.json",
+        "size_bytes": 6373584
+      }
+    ]
+  }
 }

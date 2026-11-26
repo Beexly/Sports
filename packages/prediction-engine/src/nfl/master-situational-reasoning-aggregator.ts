@@ -151,6 +151,11 @@ import {
   evaluateSovereignV67Bundle,
   type SovereignV67Input,
 } from "./sovereign-v67-flame-regin-trap-radar.js";
+import {
+  evaluateSovereignV68Bundle,
+  type SovereignV68BundleSummary,
+  type SovereignV68Input,
+} from "./sovereign-v68-slpo-marl-exchange-router.js";
 
 export const FAMILY_NAMES = [
   "pressure",
@@ -701,6 +706,8 @@ export interface OverlayInput {
   sovereignV66PropsInput?: SovereignV66PropsInteractionInput;
   /** Optional Stream 15S Sovereign V67 FLAME Cholesky, FLA Gated Delta-Rule & YARA-AST Trap Radar input. */
   sovereignV67Input?: SovereignV67Input;
+  /** Optional Stream 15T Sovereign V68 Pinsker Vig Floor, SLPO Abstain, COMA MARL, NMF Synergy & Exchange Router input. */
+  sovereignV68Input?: SovereignV68Input;
 }
 
 export interface OverlayResult {
@@ -736,6 +743,7 @@ export interface OverlayResult {
   sovereignV66Result?: SovereignV66BundleSummary;
   sovereignV66PropsResult?: SovereignV66PropsBundleSummary;
   sovereignV67Result?: ReturnType<typeof evaluateSovereignV67Bundle>;
+  sovereignV68Result?: SovereignV68BundleSummary;
   orthogonalization: OrthogonalizationResult;
   independentEdgeDecision: "SPEAK" | "PASS";
   publishAllowed: boolean;
@@ -946,9 +954,22 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
       pressure: addFamily(familyDeltas.pressure, sovereignV67Result.homeMinusAwayRegimeDelta * 0.2),
     };
   }
+  const sovereignV68Result = input.sovereignV68Input
+    ? evaluateSovereignV68Bundle(input.sovereignV68Input)
+    : undefined;
+  if (sovereignV68Result && !sovereignV68Result.automationBiasQuarantined) {
+    familyDeltas = {
+      ...familyDeltas,
+      coveragePersonnel: addFamily(
+        familyDeltas.coveragePersonnel,
+        sovereignV68Result.netHomeAdvantageDelta * 0.25,
+      ),
+    };
+  }
   const radarBlocked = liveBreakingNewsRadar?.blockBackingTeam === true;
   const v63DagBlocked = sovereignV63Result?.dagHalted === true;
   const v64JanusBlocked = sovereignV64Result?.janusDivergenceHalt === true;
+  const v68AutoBlocked = sovereignV68Result?.automationBiasQuarantined === true;
   const result: OverlayResult = {
     streamCalls: calls,
     universal360AndDeepKernels: evaluateUniversalNfl360MetricAndSituationalDossier(
@@ -966,6 +987,7 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
     ...(sovereignV66Result ? { sovereignV66Result } : {}),
     ...(sovereignV66PropsResult ? { sovereignV66PropsResult } : {}),
     ...(sovereignV67Result ? { sovereignV67Result } : {}),
+    ...(sovereignV68Result ? { sovereignV68Result } : {}),
     orthogonalization: orthogonalizeAndShrink(familyDeltas, input.marketAnchorProb, {
       correlationMatrix:
         input.correlationMatrix ?? CORPUS_REGULARIZED_SIX_FAMILY_CORRELATION_MATRIX,
@@ -980,7 +1002,8 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
       input.independentEdgeDecision === "SPEAK" &&
       !radarBlocked &&
       !v63DagBlocked &&
-      !v64JanusBlocked,
+      !v64JanusBlocked &&
+      !v68AutoBlocked,
     feedRecord: { feedPath: "", lineBytes: 0, inputHash: "", streamId: "", scrubbed: false },
   };
 
@@ -1219,6 +1242,15 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
     );
   } else {
     mark("15S:evaluateSovereignV67Bundle", false, "no sovereignV67Input supplied");
+  }
+  if (sovereignV68Result) {
+    mark(
+      "15T:evaluateSovereignV68Bundle",
+      true,
+      `pinsker=${sovereignV68Result.pinskerGate.verdict} slpo=${sovereignV68Result.slpoCalibrator.recommendedAction} venue=${sovereignV68Result.bestExecution.bestVenue}`,
+    );
+  } else {
+    mark("15T:evaluateSovereignV68Bundle", false, "no sovereignV68Input supplied");
   }
 
   const canonicalInputs = {

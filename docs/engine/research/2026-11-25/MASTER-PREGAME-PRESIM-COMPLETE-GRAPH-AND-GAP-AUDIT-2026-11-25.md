@@ -1,10 +1,10 @@
 # GSE MASTER PRE-GAME & PRE-SIMULATION COMPLETE GRAPH, EQUATION INVENTORY & GAP AUDIT (2026-11-25)
 
-- **Generated (UTC):** `2026-11-26T08:33:41.972806+00:00`
-- **Sovereign Kernels Indexed:** `BK-01 .. BK-592` (`268` distinct BK tags on disk; includes **V62 `BK-557..562`**, **V63 `BK-563..570`**, **V64 `BK-571..578`**, **V66 `BK-579..586`**)
+- **Generated (UTC):** `2026-11-26T09:26:53.017936+00:00`
+- **Sovereign Kernels Indexed:** `BK-01 .. BK-604` (`274` distinct BK tags on disk; includes **V62 `BK-557..562`**, **V63 `BK-563..570`**, **V64 `BK-571..578`**, **V66 `BK-579..586`**)
 - **Equation Matrices:** Python `12304` (`equation_executable_catalog_12304.json`) + TS `10414` (`8242` load-bearing across `288`-bit router)
-- **Live Situational Radar & Rules:** `37` signals (`9` families, Py+TS 1:1 parity) + `81` anti-misleading-stat rules (`x-situational-80-rules.ts`) + `34` TS Aggregator Streams (`15A..15P`) + `26` Reasoning Layers (`L01..L26`)
-- **Data Lake (`data/*`):** `54` top-level directories across `38451` files (`3081.17 MB`)
+- **Live Situational Radar & Rules:** `37` signals (`9` families, Py+TS 1:1 parity) + `81` anti-misleading-stat rules (`x-situational-80-rules.ts`) + `35` TS Aggregator Streams (`15A..15P`) + `26` Reasoning Layers (`L01..L26`)
+- **Data Lake (`data/*`):** `54` top-level directories across `38452` files (`3081.18 MB`)
 
 ---
 
@@ -106,7 +106,7 @@ flowchart LR
 
 ---
 
-## 3. Complete Sovereign Kernel File Inventory (`BK-01 .. BK-592`, All `53` Files)
+## 3. Complete Sovereign Kernel File Inventory (`BK-01 .. BK-604`, All `54` Files)
 
 | Kernel Module (`intelligence/kernels/`) | BK Range (Count) | Tier | Key Exported Functions |
 |---|---|---|---|
@@ -159,6 +159,7 @@ flowchart LR
 | `sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming.py` | `BK-579..BK-586` (8) | `ACTIVE_STAGE0_5` | `pava_isotonic_non_decreasing`, `bk579_inductive_and_cross_venn_abers_calibrate`, `bk580_fit_predict_monotone_beta_calibration`, `pool_venn_abers_and_beta_log_linear`, `bk581_fit_predict_fwl_block_ridge_logistic` |
 | `sovereign_v67_flame_regin_yara_trap_radar_engine.py` | `BK-587..BK-592` (6) | `ACTIVE_STAGE0_5` | `bk587_flame_incremental_cholesky_ridge_updater`, `bk588_wsd_seasonal_schedule`, `bk588_fla_gated_delta_rule_regime_memory`, `bk589_yara_ast_bookmaker_trap_radar`, `bk590_regin_treenav_antiskip_and_rounds_to_done` |
 | `sovereign_v67_hodgerank_blacklitterman_shin_tweedie_copula_frechet.py` | `BK-587..BK-592` (6) | `RECEIPT_OR_OFFLINE_ONLY` | `bk587_hodgerank_pairwise_intransitivity`, `bk588_black_litterman_stack_posterior`, `bk589_shin_insider_devig`, `bk590_tweedie_empirical_bayes_selection_debias`, `bk591_frechet_hoeffding_clayton_sgp_bounds` |
+| `sovereign_v68_techrxiv15_slpo_marl_synergy_exchange_engine.py` | `BK-599..BK-604` (6) | `ACTIVE_STAGE0_5` | `bk599_no_free_money_pinsker_vig_friction_gate`, `bk600_slpo_ternary_reference_abstain_calibrator`, `bk601_coma_marl_off_def_shell_counterfactual_advantage`, `bk602_nmf_kinematic_muscular_synergy_asymmetry`, `bk603_purged_walkforward_oof_fold_simplex_and_entropy_search` |
 | `book_synthesized_alpha_kernels.py` | None | `RECEIPT_OR_OFFLINE_ONLY` | `estimate_eb_prior_strength`, `empirical_bayes_hierarchical_shrink`, `market_anchored_logodds_shrink`, `market_anchored_mean_blend`, `dixon_coles_time_decay_weights` |
 | `breaking_news_and_locker_room_turbulence.py` | None | `ACTIVE_STAGE0_5` | `is_short_week_kickoff`, `compute_team_schedule_context`, `score_team_turbulence_signals`, `evaluate_team_breaking_news_and_turbulence`, `evaluate_matchup_breaking_news_and_turbulence` |
 | `recent_snap_role_trap_firewall.py` | None | `ACTIVE_STAGE0_5` | `audit_prop_candidate_traps`, `audit_board_tan_second_opinion_and_psi_drift`, `load_player_snap_and_stat_context`, `load_bulk_snap_and_stat_context` |
@@ -264,9 +265,9 @@ flowchart LR
 | `SEVERE_WEATHER_WIND_COLD_PRECIP_SHOCK` | `WEATHER_ATMOSPHERE` | `ELEVATED` | `weather` | -0.0200 | +0.0000 | 1.07 |
 | `HOME_PRIMETIME_ATMOSPHERE_SPOT` | `WEATHER_ATMOSPHERE` | `POSITIVE` | `home_atmosphere` | +0.0060 | -0.0060 | 1.00 |
 
-### 6.2 TypeScript Situational Aggregator Named Streams (`34` Streams in `master-situational-reasoning-aggregator.ts`)
+### 6.2 TypeScript Situational Aggregator Named Streams (`35` Streams in `master-situational-reasoning-aggregator.ts`)
 
-`corpus:applyCorpusGroundingToFamilyDeltas`, `13A:runNgsAwsCnnAttentionCoveragePipeline`, `13B:computeLeverageAdjustedEpa`, `13B:evaluateDecisionBranchWp`, `14B:computeTackleProbability`, `14B:computeClobMicroPrice`, `14C:filterKnownAt`, `12B:computeQbEpaGiniAndVolOe`, `12C:estimateMultilevelTeamEpaAbility`, `12D:evaluateDefenseAgainstWr1`, `14D:bayesianReverseTokenLogitUpdate`, `8:validateFeatureAgainstMisleadingStats`, `15A:evaluateBelichickTenMetrics`, `15B:computeCatchableBallAndPlacementEdge`, `15C:evaluateTargetFunnelMatchup`, `15D:computeRushConceptZoneGapMatchup`, `15E:evaluateConformalSelectiveAbstention`, `15F:computeBorghesiWeatherAndRosenQbBackupTransition`, `15G:detectKatsMarketCusumAndHarmonicRegime`, `0:stage0RosterGate`, `15H:computeTebAvalancheBraidOverlay`, `15I:evaluateZeroOrphanExpectedMetricsOverlay`, `15J:evaluateUniversalNfl360MetricAndSituationalDossier`, `15K:evaluateMegaSweep20261106Pipeline`, `15L:evaluateLiveCorpusPlaybookAnd4BookBundle`, `15M:evaluateWhitefieldTrenchIsolationBundle`, `15N:evaluateMatchupLiveSituationalDisruption`, `15L2:evaluateFoundryCorpusSituationalPriors`, `15O:evaluateSovereignV63FrontierCalibrationAndDag`, `15P:evaluateSovereignV64SurvivalMurphyDcBtUkf`, `15Q:evaluateSovereignV66VennAbersBetaFwlBundle`, `15R:evaluateSovereignV66PropsBundle`, `15S:evaluateSovereignV67Bundle`, `14E:emitMindFeedRecord`
+`corpus:applyCorpusGroundingToFamilyDeltas`, `13A:runNgsAwsCnnAttentionCoveragePipeline`, `13B:computeLeverageAdjustedEpa`, `13B:evaluateDecisionBranchWp`, `14B:computeTackleProbability`, `14B:computeClobMicroPrice`, `14C:filterKnownAt`, `12B:computeQbEpaGiniAndVolOe`, `12C:estimateMultilevelTeamEpaAbility`, `12D:evaluateDefenseAgainstWr1`, `14D:bayesianReverseTokenLogitUpdate`, `8:validateFeatureAgainstMisleadingStats`, `15A:evaluateBelichickTenMetrics`, `15B:computeCatchableBallAndPlacementEdge`, `15C:evaluateTargetFunnelMatchup`, `15D:computeRushConceptZoneGapMatchup`, `15E:evaluateConformalSelectiveAbstention`, `15F:computeBorghesiWeatherAndRosenQbBackupTransition`, `15G:detectKatsMarketCusumAndHarmonicRegime`, `0:stage0RosterGate`, `15H:computeTebAvalancheBraidOverlay`, `15I:evaluateZeroOrphanExpectedMetricsOverlay`, `15J:evaluateUniversalNfl360MetricAndSituationalDossier`, `15K:evaluateMegaSweep20261106Pipeline`, `15L:evaluateLiveCorpusPlaybookAnd4BookBundle`, `15M:evaluateWhitefieldTrenchIsolationBundle`, `15N:evaluateMatchupLiveSituationalDisruption`, `15L2:evaluateFoundryCorpusSituationalPriors`, `15O:evaluateSovereignV63FrontierCalibrationAndDag`, `15P:evaluateSovereignV64SurvivalMurphyDcBtUkf`, `15Q:evaluateSovereignV66VennAbersBetaFwlBundle`, `15R:evaluateSovereignV66PropsBundle`, `15S:evaluateSovereignV67Bundle`, `15T:evaluateSovereignV68Bundle`, `14E:emitMindFeedRecord`
 
 ### 6.3 All `81` X-Situational & Anti-Misleading-Stat Rules (`x-situational-80-rules.ts`)
 
@@ -279,10 +280,10 @@ flowchart LR
 | `1.5` | T1 | `@ArkansasQuant` | `leverage` | Evaluate decisions by the delta versus the alternative, never by the absolute success rate. Leverage is a gap, not a level. |
 | `1.6` | T1 | `@BenjaminSolak` | `leverage` | Judge decisions by the ex-ante WP delta (+14.5%), not by the outcome that followed. Resulting is a training-data poison: a correct go that fails is still a correct go. |
 | `1.7` | T1 | `@Timo_NFL` | `leverage` | Edge states (1 second left, kneel-out clocks, OT) are separate regimes, not the tail of the mid-game distribution. The same nominal choice is a different decision depending on whic |
-| `1.9` | T1 | `@tejfbanalytics` | `leverage` | Track cumulative decision WPA. A coach/team decision tendency is a measurable, persistent quantity -- small per-play leaks are a real signal, not noise. |
+| `1.9` | T1 | `@tejfbanalytics` | `leverage` | Track cumulative decision WPA. A coach/team decision tendency is a measurable, persistent quantity — small per-play leaks are a real signal, not noise. |
 | `1.10` | T1 | `@nfl4thbot` | `leverage` | Do not treat early-game decisions as low-stakes by default. Price every 4th down in WP; the coach's conservative lean is not evidence the model is wrong. |
 | `2.1` | T2 | `@dwainmcfarland` | `script` | Learn a team-specific offset from the script-conditioned expectation. Score changes the play call in a predictable direction, but the size of the shift is a team trait. |
-| `2.2` | T2 | `@LateRoundQB` | `script` | Estimate pace, pass rate, and efficiency in close games first (margin within ~6, or WP roughly 20-80%). That is the team prior; extreme scripts are a separate state. |
+| `2.2` | T2 | `@LateRoundQB` | `script` | Estimate pace, pass rate, and efficiency in close games first (margin within ~6, or WP roughly 20–80%). That is the team prior; extreme scripts are a separate state. |
 | `2.3` | T2 | `@grok` | `script` | Train on residuals versus expected pass rate given score, down, and distance (PROE), not on raw attempt shares. (Provenance note: this post is from X's own AI account summarizing t |
 | `2.4` | T2 | `@PurpyNFL` | `script` | Any feature built from attempt counts must be script-adjusted before it enters a model, or it encodes the schedule of scores the team happened to face. |
 | `2.5` | T2 | `@PurpyNFL` | `script` | Exclude or reclassify kneel-downs, sacks, and scrambles before estimating script effects or team tendencies. |
@@ -293,7 +294,7 @@ flowchart LR
 | `2.10` | T2 | `@NFLSnapIQ` | `script` | The neutral-script early-down split is the diagnostic view. Build it before drawing any conclusion about coaching philosophy. |
 | `2.11` | T2 | `@BAI8app` | `script` | Do not average across states. Reweight to a common script distribution before ranking teams or feeding a predictive feature. |
 | `2.12` | T2 | `@RoyRobi73192051` | `script` | Encode the base rule as the expectation; measure every team and game as a deviation from it. |
-| `3.1` | T3 | `@SharpFootball` | `redzone` | Define the red zone as its own state (inside the 20, goal-to-go nested inside it) and score the drive outcome -- TD vs FG vs nothing -- separately from the yards earned getting there |
+| `3.1` | T3 | `@SharpFootball` | `redzone` | Define the red zone as its own state (inside the 20, goal-to-go nested inside it) and score the drive outcome — TD vs FG vs nothing — separately from the yards earned getting there |
 | `3.2` | T3 | `@GridironInfo_` | `redzone` | Keep red-zone EPA as a split feature for both offense and defense; never let full-field EPA stand in for it. |
 | `3.3` | T3 | `@SharpFootball` | `redzone` | Within the red zone, split by down. An aggregate red-zone number can hide the exact down where the offense breaks. |
 | `3.4` | T3 | `@TheJetPress` | `redzone` | Full-field explosiveness does not imply finishing ability. Model the red zone as a distinct regime with its own team ratings. |
@@ -301,9 +302,9 @@ flowchart LR
 | `3.6` | T3 | `@officialctpod` | `redzone` | Fourth-down conversion priors must be era-current and distance-specific; stale priors systematically under-price going for it. |
 | `3.8` | T3 | `@GridironInfo_` | `redzone` | The two-minute drill is its own efficiency regime. Condition on clock, timeouts, and score; do not borrow neutral-script play values into it. |
 | `3.9` | T3 | `@YUNOsports_NFL` | `redzone` | Carry a clutch/two-minute conversion split for offense and defense separately from overall third-down rates. |
-| `3.10` | T3 | `@RedlineFootball` | `redzone` | State the WP band any EPA feature was computed on (common operational garbage-time definitions: WP outside ~5-95% or ~10-90%, or 17+ down in Q4). Rankings without the filter defini |
+| `3.10` | T3 | `@RedlineFootball` | `redzone` | State the WP band any EPA feature was computed on (common operational garbage-time definitions: WP outside ~5–95% or ~10–90%, or 17+ down in Q4). Rankings without the filter defini |
 | `3.12` | T3 | `@LordReebs` | `redzone` | Player efficiency features must be state-split. A QB's red-zone TD/INT profile is a separate quantity from his overall line and can diverge sharply. |
-| `4.1` | T4 | `@RyanPaganetti` | `decision` | Price the full WP of go vs punt with branch values (WP after success  71%, after failure  29%), not conversion rate alone. A modest conversion chance still wins when the alternat |
+| `4.1` | T4 | `@RyanPaganetti` | `decision` | Price the full WP of go vs punt with branch values (WP after success ≈ 71%, after failure ≈ 29%), not conversion rate alone. A modest conversion chance still wins when the alternat |
 | `4.2` | T4 | `@BenjaminSolak` | `decision` | Always price all three branches. In long-field-goal range late in a tie, the field goal can be dominated by both alternatives. |
 | `4.3` | T4 | `@billbarnwell` | `decision` | Historical base rates in narrow state bins are strong priors. When a coach deviates from a near-unanimous bin, the burden of proof is on the deviation. |
 | `4.4` | T4 | `@NextGenStats` | `decision` | No state is categorically off-limits to the EV computation. Compute the branches everywhere; let the numbers, not field-position folklore, draw the lines. |
@@ -318,8 +319,8 @@ flowchart LR
 | `5.7` | T5 | `@HoodBall_15` | `personnel` | The value of heavy personnel is partly the conflict it imposes, not the bodies themselves. Features should capture gap count and LB conflict, not only box count. |
 | `5.8` | T5 | `@Kovb41` | `personnel` | Never use box count as a standalone feature. Its effect is an interaction with personnel and era; model it as such. |
 | `5.9` | T5 | `@popofansports` | `personnel` | Credit for beating a heavy box should be adjusted for whether the offense forced that box or simply declared heavy and ran into the natural response. |
-| `5.10` | T5 | `@CaseL731` | `personnel` | Usage is endogenous -- defenses price tendencies in. Residual EPA after conditioning on personnel, down-and-distance, and defensive response is closer to skill than raw EPA by perso |
-| `6.1` | T6 | `@SalVetriDFS` | `backup` | Condition skill-player volume and efficiency on the specific quarterback, game by game. A starter/backup flag is too coarse -- the identity of the QB is the feature. |
+| `5.10` | T5 | `@CaseL731` | `personnel` | Usage is endogenous — defenses price tendencies in. Residual EPA after conditioning on personnel, down-and-distance, and defensive response is closer to skill than raw EPA by perso |
+| `6.1` | T6 | `@SalVetriDFS` | `backup` | Condition skill-player volume and efficiency on the specific quarterback, game by game. A starter/backup flag is too coarse — the identity of the QB is the feature. |
 | `6.2` | T6 | `@KyleM_FF` | `backup` | Do not apply a uniform backup-QB penalty. Target share and per-route efficiency can survive the QB change while TD rate does not; model the components separately, by player. |
 | `6.3` | T6 | `@weatherqb` | `weather` | Apply player-specific weather interactions measured against each player's own baseline, never a single game-level weather penalty. |
 | `6.4` | T6 | `@weatherqb` | `weather` | Wind speed (with a ~15 mph threshold) should directly cut QB/WR/kicker expectations. Do not transfer the lost passing value to running backs by assumption. |
@@ -327,20 +328,20 @@ flowchart LR
 | `6.6` | T6 | `@SharpFootball` | `attrition` | Days-of-rest difference and short-week indicators are material features. Flag extreme differentials (multiple days, repeated short weeks, opponents off byes) explicitly. |
 | `6.7` | T6 | `@JusttheFoosball` | `attrition` | Treat OL availability as a first-class, graded feature: number of starters out, replacement quality (veteran vs rookie), and injury vs coach's-decision. It should shift expected QB |
 | `6.8` | T6 | `@CynicalPublius` | `attrition` | Altitude is an acclimatization effect, asymmetric by team and by half. Model visitor performance decay at elevation venues rather than a flat venue penalty. |
-| `6.10` | T6 | `@trenchpower2025` | `attrition` | Track injury context beyond the binary out/active label -- practice participation, injury type, and playing-through-it status all change expected performance even when the player is |
+| `6.10` | T6 | `@trenchpower2025` | `attrition` | Track injury context beyond the binary out/active label — practice participation, injury type, and playing-through-it status all change expected performance even when the player is |
 | `7.1` | T7 | `@AdamKoffler` | `market` | Forecast wind speed and precipitation should directly lower expected points, especially outdoors. Weather hits totals more than spreads. |
 | `7.2` | T7 | `@MrMathBet` | `market` | Confirmed QB absence is a first-order repricing event (team strength and scoring rate, immediately). Score injury clusters, not single absences. A move against the public ticket sp |
 | `7.3` | T7 | `@offshoreinsider` | `market` | QB-to-IR is not a flag, it is a multi-point team-strength rewrite applied immediately. Moves of this size with a confirmed availability cause should be treated as information-compl |
 | `7.4` | T7 | `@SBD` | `market` | Availability news propagates across markets at once. Cross-market consistency is a check on whether a move is news-driven or flow-driven. |
 | `7.5` | T7 | `@BTBSportsIntel` | `market` | Unexplained moves are information. Do not assume every move has a fully observed public driver at the moment it happens; soft availability signals belong in the model before offici |
 | `7.6` | T7 | `@kukluxkraut` | `market` | Weight moves by the numbers they cross. A move through 3 or 7 is stronger evidence than an equal move elsewhere, and overshoot past a key is a fade candidate once the news is alrea |
-| `7.7` | T7 | `@fredwinss_` | `market` | Short-week and rest-differential indicators belong in the pre-move prior -- the market applies them before any news arrives. |
+| `7.7` | T7 | `@fredwinss_` | `market` | Short-week and rest-differential indicators belong in the pre-move prior — the market applies them before any news arrives. |
 | `7.8` | T7 | `@QcrackinBookies` | `market` | Context factors compound. Price weather and venue together; a total move can be the sum of two situational inputs, neither of which is team news. |
 | `8.1` | T8 | `@statsowar` | `gate` | A yard is not a yard. Score plays against pre-snap expected points (down, distance, field position), not absolute yards. |
 | `8.2` | T8 | `@ArifHasanNFL` | `gate` | Prefer per-play rates over totals for any quality judgment, and carry the script context with any volume feature. |
 | `8.3` | T8 | `@ARKNDJL` | `gate` | Completion percentage is not accuracy. Condition on air yards/aDOT, designed YAC, and throw difficulty (CPOE or depth bins) before comparing passers. |
 | `8.4` | T8 | `@AccidentalZen` | `gate` | Adjust defensive yardage for opponent run/pass mix and opponent quality, or use success-rate / adjusted metrics. Never rank a defense on raw yards allowed. |
-| `8.5` | T8 | `@EaglesXsandOs` | `gate` | Stack the adjustments: state value (EPA) -> leverage (WP context) -> opponent quality. Each layer removes a different lie. (Same post as Record 1.1 -- the lesson differs by theme.) |
+| `8.5` | T8 | `@EaglesXsandOs` | `gate` | Stack the adjustments: state value (EPA) → leverage (WP context) → opponent quality. Each layer removes a different lie. (Same post as Record 1.1 — the lesson differs by theme.) |
 | `8.6` | T8 | `@ScottKacsmar` | `gate` | Do not treat play EPA as player skill. Split air yards from YAC and be explicit about credit assignment before aggregating plays into player ratings. (Same post as Record 1.2.) |
 | `8.7` | T8 | `@KenIngalls` | `gate` | Yards/play is a rough efficiency proxy, not the full read. The model should hunt the residual: the ~19% of EPA that down, distance, and state explain beyond yardage. |
 | `8.8` | T8 | `@LordBenne` | `gate` | Pair yards per play with success rate, negative-play rate, and third-down conversion. Averages without the distribution are a different (worse) statistic. |
@@ -395,7 +396,7 @@ flowchart LR
 | `data/multisport` | 2 | 0.82 | `RESEARCH_OR_AUXILIARY` | `nhl_moneypuck_2024_2026_games.json`, `universal_sports_baseline_stats_vault_2026.json` |
 | `data/nflverse` | 207 | 253.74 | `ACTIVE_PIPELINE` | `.gitignore`, `advstats_season_def.parquet`, `advstats_season_pass.parquet`, `advstats_season_rec.parquet` |
 | `data/nova` | 4 | 0.06 | `RESEARCH_OR_AUXILIARY` | `ai-capability-inventory-2026-07-21.json`, `ai-capability-inventory-additions-2026-07-21.json`, `capability-governance-2026-07-22.json`, `official-source-registry.json` |
-| `data/ops` | 6 | 0.12 | `RESEARCH_OR_AUXILIARY` | `daily_multisport_audio_and_telegram_receipt_2026.json`, `decision_ontology_ledger.jsonl`, `enterprise_credit_and_autonomy_status_2026.json`, `funding_inventory_2026_11_06.json` |
+| `data/ops` | 7 | 0.13 | `RESEARCH_OR_AUXILIARY` | `daily_multisport_audio_and_telegram_receipt_2026.json`, `decision_ontology_ledger.jsonl`, `enterprise_credit_and_autonomy_status_2026.json`, `funding_inventory_2026_11_06.json` |
 | `data/outbox` | 1 | 0.02 | `RESEARCH_OR_AUXILIARY` | `morning_report_0730_cst_2026_11_08.eml` |
 | `data/packages` | 2 | 0.12 | `RESEARCH_OR_AUXILIARY` | `2026-10-28-commercial-packages.json`, `live-slate-writeups.json` |
 | `data/pfr` | 1 | 1.3 | `RESEARCH_OR_AUXILIARY` | `gse_2026_nfl_postgame_master_leak_cleaned_2026_11_24.json` |
@@ -423,7 +424,7 @@ flowchart LR
 
 | Package | Total | ACTIVE_V61 | ACTIVE_STAGE0_5 | BRIDGED_STAGE2 | ACTIVE_REASONING_LAYER | STAGE5_MARKET_AUDIT_ONLY | LEGACY_PRE_W12 | RECEIPT_OR_OFFLINE_ONLY | ORPHAN_QUEUE |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `intelligence.kernels` | 53 | 9 | 13 | 0 | 0 | 0 | 0 | 30 | 1 |
+| `intelligence.kernels` | 54 | 9 | 14 | 0 | 0 | 0 | 0 | 30 | 1 |
 | `intelligence.coaching` | 81 | 5 | 10 | 18 | 0 | 1 | 10 | 16 | 21 |
 | `intelligence.models` | 90 | 1 | 4 | 0 | 0 | 0 | 1 | 57 | 27 |
 | `intelligence.reasoning` | 59 | 2 | 10 | 0 | 26 | 0 | 0 | 14 | 7 |
@@ -432,7 +433,7 @@ flowchart LR
 
 | Directory | Total Non-Test Files | ACTIVE_TS_RUNNER | REGISTERED_BRIDGE_ONLY | STANDALONE_OR_INTERNAL |
 |---|---:|---:|---:|---:|
-| `nfl` | 87 | 26 | 58 | 3 |
+| `nfl` | 88 | 27 | 58 | 3 |
 | `expected-metrics` | 68 | 2 | 66 | 0 |
 | `engine` | 32 | 2 | 0 | 30 |
 | `mcp-equations-server` | 12 | 3 | 0 | 9 |

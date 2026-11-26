@@ -159,6 +159,7 @@ class GSEIntelligenceMCPServer:
         include_v68_research_extensions: bool = False,
         include_v68_trap_radar_extensions: bool = False,
         include_v68_verification_extensions: bool = False,
+        include_v68_slpo_exchange_extensions: bool = False,
     ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {
@@ -1570,6 +1571,51 @@ class GSEIntelligenceMCPServer:
                                 "history": {"type": "array", "items": {"type": "number"}},
                                 "season_period": {"type": "integer", "default": 1},
                                 "horizon": {"type": "integer", "default": 1},
+                            },
+                        },
+                    },
+                ]
+            )
+        if include_v68_slpo_exchange_extensions:
+            tools.extend(
+                [
+                    {
+                        "name": "gse_evaluate_v68_techrxiv15_slpo_marl_synergy_exchange",
+                        "description": "Execute Sovereign V68 BK-599..BK-604 (Pinsker No-Free-Money Vig Floor, SLPO Ternary Abstain Calibrator, COMA MARL Off/Def Shell Advantage, NMF Kinematic Synergy Asymmetry, Purged OOF Fold Simplex & CFTC Exchange Best-Execution + UC v1.1 KPIs).",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "seed": {"type": "integer", "default": 20261126},
+                            },
+                        },
+                    },
+                    {
+                        "name": "gse_build_techrxiv_boolean_query_v68",
+                        "description": "Build a compliant IEEE/TechRxiv exact-phrase, non-leading wildcard (?/*), bare-DOI & uppercase Boolean (AND/OR/NOT) query with automatic PDA-NFL MEMS collision exclusion.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "exact_phrases": {"type": "array", "items": {"type": "string"}},
+                                "any_terms": {"type": "array", "items": {"type": "string"}},
+                                "wildcard_tokens": {"type": "array", "items": {"type": "string"}},
+                                "authors": {"type": "array", "items": {"type": "string"}},
+                                "exclude_terms": {"type": "array", "items": {"type": "string"}},
+                                "bare_doi": {"type": "string", "default": ""},
+                            },
+                        },
+                    },
+                    {
+                        "name": "gse_route_best_execution_venue_v68",
+                        "description": "Compare fee-adjusted net EV across Sportsbook, Kalshi (maker/taker), Novig ($0 pregame), and ProphetX (2% net win) via BK-604.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "fair_win_prob": {"type": "number", "default": 0.56},
+                                "sportsbook_american_odds": {"type": "integer", "default": -110},
+                                "kalshi_yes_price_cents": {"type": "number", "default": 51.0},
+                                "novig_american_odds": {"type": "integer", "default": -102},
+                                "prophetx_american_odds": {"type": "integer", "default": -101},
+                                "is_live_in_game": {"type": "boolean", "default": False},
                             },
                         },
                     },
@@ -3432,6 +3478,25 @@ class GSEIntelligenceMCPServer:
             )
 
             res = dispatch_v68_yates_siegert_csp_audit(arguments)
+        elif name == "gse_evaluate_v68_techrxiv15_slpo_marl_synergy_exchange":
+            from intelligence.kernels.sovereign_v68_techrxiv15_slpo_marl_synergy_exchange_engine import (
+                evaluate_sovereign_v68_smoke_suite,
+            )
+
+            sd = int(arguments.get("seed", 20261126))
+            res = {"ok": True, **evaluate_sovereign_v68_smoke_suite(seed=sd)}
+        elif name == "gse_build_techrxiv_boolean_query_v68":
+            from intelligence.sovereign_kernel_catalog import (
+                dispatch_v68_techrxiv_boolean_query,
+            )
+
+            res = dispatch_v68_techrxiv_boolean_query(arguments)
+        elif name == "gse_route_best_execution_venue_v68":
+            from intelligence.sovereign_kernel_catalog import (
+                dispatch_v68_best_execution_venue,
+            )
+
+            res = dispatch_v68_best_execution_venue(arguments)
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 

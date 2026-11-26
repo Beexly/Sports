@@ -498,6 +498,15 @@ def compile_official_card_from_dossier(
             )
             continue
 
+        # V67 YARA-AST Trap Radar HARD_VETO gate
+        trap_action = str(rc.get("trap_radar_action") or "").strip().upper()
+        if trap_action == "HARD_VETO":
+            rejected_reasons["trap_radar_hard_veto"] = rejected_reasons.get("trap_radar_hard_veto", 0) + 1
+            continue
+
+        row_va_p0: float | None = None
+        row_va_width: float | None = None
+        row_smooth_ece_val: float | None = None
         if v66_cal_scores is not None and v66_cal_labels is not None:
             va_res = evaluate_v66_venn_abers_epistemic_gate(
                 win_prob=wp,
@@ -522,6 +531,9 @@ def compile_official_card_from_dossier(
                 rejected_reasons[s_key] = rejected_reasons.get(s_key, 0) + 1
                 continue
             raw_units = float(sizing["sized_units"])
+            row_va_p0 = float(va_res["p0_lower"])
+            row_va_width = float(va_res["epistemic_interval_width"])
+            row_smooth_ece_val = round(v66_smooth_ece, 8)
             v66_va_meta = {
                 "mode": va_res["mode"],
                 "p0_lower": va_res["p0_lower"],
@@ -532,10 +544,57 @@ def compile_official_card_from_dossier(
                 "smooth_ece": round(v66_smooth_ece, 8),
             }
         else:
+            # Pre-calibrated / row-level candidate enforcement: check Stage-5 edge band [0.035, 0.12]
+            if edge_devig < 0.035 - 1e-9:
+                rejected_reasons["below_stage5_min_edge_floor"] = (
+                    rejected_reasons.get("below_stage5_min_edge_floor", 0) + 1
+                )
+                continue
+            if edge_devig > 0.12 + 1e-9:
+                rejected_reasons["PASS_MODEL_DIVERGENCE_AUDIT"] = (
+                    rejected_reasons.get("PASS_MODEL_DIVERGENCE_AUDIT", 0) + 1
+                )
+                continue
+
+            eff_ece = (
+                _validate_finite_float(rc["smooth_ece"], "row_smooth_ece")
+                if rc.get("smooth_ece") is not None
+                else v66_smooth_ece
+            )
+            if eff_ece > V66_SMOOTHECE_VETO_CEILING + 1e-12:
+                v66_vetoed_smoothece_count += 1
+                rejected_reasons["smooth_ece_above_stage5_ceiling"] = (
+                    rejected_reasons.get("smooth_ece_above_stage5_ceiling", 0) + 1
+                )
+                continue
+
+            eff_width = 0.0
+            if rc.get("p0_lower") is not None and rc.get("p1_upper") is not None:
+                p0_r = _validate_finite_float(rc["p0_lower"], "p0_lower")
+                p1_r = _validate_finite_float(rc["p1_upper"], "p1_upper")
+                eff_width = max(0.0, p1_r - p0_r)
+                if eff_width > V66_MAX_EPISTEMIC_INTERVAL_WIDTH + 1e-12:
+                    v66_vetoed_epistemic_count += 1
+                    rejected_reasons["venn_abers_epistemic_width_exceeded"] = (
+                        rejected_reasons.get("venn_abers_epistemic_width_exceeded", 0) + 1
+                    )
+                    continue
+                if p0_r <= devig_p + 1e-12:
+                    v66_vetoed_epistemic_count += 1
+                    rejected_reasons["venn_abers_p0_below_devig_market"] = (
+                        rejected_reasons.get("venn_abers_p0_below_devig_market", 0) + 1
+                    )
+                    continue
+                row_va_p0 = round(p0_r, 6)
+                row_va_width = round(eff_width, 6)
+
+            if rc.get("smooth_ece") is not None:
+                row_smooth_ece_val = round(eff_ece, 6)
+
             sizing = apply_v66_smoothece_unit_sizing(
                 base_units=raw_units,
-                epistemic_interval_width=0.0,
-                smooth_ece=v66_smooth_ece,
+                epistemic_interval_width=eff_width,
+                smooth_ece=eff_ece,
             )
             if sizing["vetoed"]:
                 v66_vetoed_smoothece_count += 1
@@ -543,6 +602,27 @@ def compile_official_card_from_dossier(
                 rejected_reasons[s_key] = rejected_reasons.get(s_key, 0) + 1
                 continue
             raw_units = float(sizing["sized_units"])
+
+        banned_jargon = (
+            "romano cqr",
+            "sinkhorn",
+            "cholesky",
+            "hmnn",
+            "dropconnect",
+            "tau_hat",
+            "10,000 worlds",
+            "jev",
+            "venn-abers",
+            "smoothece",
+        )
+        raw_badges = rc.get("customer_badges")
+        clean_badges: list[str] | None = None
+        if isinstance(raw_badges, list):
+            clean_badges = [
+                str(b).strip()
+                for b in raw_badges
+                if str(b).strip() and not any(tok in str(b).lower() for tok in banned_jargon)
+            ]
 
         candidates.append({
             "_sort_idx": idx,
@@ -561,6 +641,10 @@ def compile_official_card_from_dossier(
             "recommended_units": round(min(0.65, max(0.25, raw_units)), 2),
             "questionable_haircut_applied": is_q,
             "v66_venn_abers": v66_va_meta,
+            "venn_abers_p0": row_va_p0,
+            "venn_abers_width": row_va_width,
+            "smooth_ece": row_smooth_ece_val,
+            "customer_badges": clean_badges,
             "antigrift_passed": True,
             "sniper_stage5_eligible": True,
         })
@@ -611,6 +695,10 @@ def compile_official_card_from_dossier(
             "recommended_units": units,
             "questionable_haircut_applied": c["questionable_haircut_applied"],
             **({"v66_venn_abers": c["v66_venn_abers"]} if c.get("v66_venn_abers") is not None else {}),
+            **({"venn_abers_p0": c["venn_abers_p0"]} if c.get("venn_abers_p0") is not None else {}),
+            **({"venn_abers_width": c["venn_abers_width"]} if c.get("venn_abers_width") is not None else {}),
+            **({"smooth_ece": c["smooth_ece"]} if c.get("smooth_ece") is not None else {}),
+            **({"customer_badges": c["customer_badges"]} if c.get("customer_badges") is not None else {}),
             "antigrift_passed": True,
             "sniper_stage5_eligible": True,
         })

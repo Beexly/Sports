@@ -62,20 +62,30 @@ export function shinSolveFromImplied(rawImplied: readonly number[]): {
     const probs = raw.map((p) => p / booksum);
     return { probabilities: closeSum(probs), z: 0 };
   }
-  // At z = 0 the recovered sum is sqrt(booksum) > 1; it falls as z rises toward 1.
+  // At z = 0 the recovered sum is sqrt(booksum) > 1; it falls monotonically as z -> 1.
   let lo = 0;
-  let hi = 1 - 1e-6;
+  let hi = 1 - 1e-9;
   let z = 0;
   for (let i = 0; i < 100; i++) {
-    z = (lo + hi) / 2;
+    z = 0.5 * (lo + hi);
     const sum = shinProbsForZ(raw, booksum, z).reduce((a, p) => a + p, 0);
     if (sum > 1) lo = z;
     else hi = z;
+    if (hi - lo < 1e-12) break;
   }
+  z = 0.5 * (lo + hi);
   const probs = shinProbsForZ(raw, booksum, z);
   const total = probs.reduce((a, p) => a + p, 0);
   const normalized = total > 0 ? probs.map((p) => p / total) : probs;
   return { probabilities: closeSum(normalized), z };
+}
+
+export function solveShinFromImplied(rawImplied: readonly number[]): {
+  fairProbs: number[];
+  z: number;
+} {
+  const solved = shinSolveFromImplied(rawImplied);
+  return { fairProbs: solved.probabilities, z: solved.z };
 }
 
 /**
@@ -159,6 +169,12 @@ const PRICE_COLUMNS: Record<string, { cols: string[]; outcomes: string[] }> = {
   H2H_3WAY: { cols: ["homePrice", "drawPrice", "awayPrice"], outcomes: ["home", "draw", "away"] },
   SPREADS: { cols: ["homeSpreadPrice", "awaySpreadPrice"], outcomes: ["home_spread", "away_spread"] },
   TOTALS: { cols: ["overPrice", "underPrice"], outcomes: ["over", "under"] },
+  H2H_1H: { cols: ["homePrice", "awayPrice"], outcomes: ["home_1h", "away_1h"] },
+  SPREADS_1H: { cols: ["homeSpreadPrice", "awaySpreadPrice"], outcomes: ["home_spread_1h", "away_spread_1h"] },
+  TOTALS_1H: { cols: ["overPrice", "underPrice"], outcomes: ["over_1h", "under_1h"] },
+  H2H_1Q: { cols: ["homePrice", "awayPrice"], outcomes: ["home_1q", "away_1q"] },
+  SPREADS_1Q: { cols: ["homeSpreadPrice", "awaySpreadPrice"], outcomes: ["home_spread_1q", "away_spread_1q"] },
+  TOTALS_1Q: { cols: ["overPrice", "underPrice"], outcomes: ["over_1q", "under_1h".replace("1h", "1q")] },
   PLAYER_PROPS: { cols: ["overPrice", "underPrice"], outcomes: ["over", "under"] },
   QUARTERS: { cols: ["overPrice", "underPrice"], outcomes: ["over", "under"] },
   HALVES: { cols: ["overPrice", "underPrice"], outcomes: ["over", "under"] },

@@ -207,12 +207,70 @@ export function highamNearestCorrelation(
   };
 }
 
-function claytonLowerTailCopula(u: number, v: number, theta: number): number {
+/** Exact Clayton copula conditional CDF h(u|v) = dC(u, v)/dv in [0, 1]. */
+function claytonConditionalCdf(u: number, v: number, theta: number): number {
   const th = Math.max(0.01, Math.min(4.5, theta));
-  const uc = Math.max(1e-9, Math.min(1.0 - 1e-9, u));
-  const vc = Math.max(1e-9, Math.min(1.0 - 1e-9, v));
-  const val = Math.pow(uc, -th) + Math.pow(vc, -th) - 1.0;
-  return val <= 0 ? 0.0 : Math.pow(val, -1.0 / th);
+  const uc = Math.max(1e-7, Math.min(1.0 - 1e-7, u));
+  const vc = Math.max(1e-7, Math.min(1.0 - 1e-7, v));
+  const inner = Math.pow(uc, -th) + Math.pow(vc, -th) - 1.0;
+  if (inner <= 0) return 0.0;
+  const h = Math.pow(vc, -th - 1.0) * Math.pow(inner, -1.0 / th - 1.0);
+  return Math.min(1.0, Math.max(0.0, h));
+}
+
+/** Exact Gumbel copula conditional CDF h(u|v) = dC(u, v)/dv in [0, 1]. */
+function gumbelConditionalCdf(u: number, v: number, theta: number): number {
+  const th = Math.max(1.001, Math.min(4.0, theta));
+  const uc = Math.max(1e-7, Math.min(1.0 - 1e-7, u));
+  const vc = Math.max(1e-7, Math.min(1.0 - 1e-7, v));
+  const lu = -Math.log(uc);
+  const lv = -Math.log(vc);
+  const sumPow = Math.pow(lu, th) + Math.pow(lv, th);
+  const a = Math.pow(sumPow, 1.0 / th);
+  const cVal = Math.exp(-a);
+  const h = (cVal / vc) * Math.pow(lv, th - 1.0) * Math.pow(sumPow, 1.0 / th - 1.0);
+  return Math.min(1.0, Math.max(0.0, h));
+}
+
+function normCdf(x: number): number {
+  const sign = x < 0 ? -1 : 1;
+  const ax = Math.abs(x) / Math.SQRT2;
+  const t = 1.0 / (1.0 + 0.3275911 * ax);
+  const poly =
+    (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t);
+  const erf = sign * (1.0 - poly * Math.exp(-ax * ax));
+  return 0.5 * (1.0 + erf);
+}
+
+function normInv(p: number): number {
+  const q = Math.max(1e-8, Math.min(1.0 - 1e-8, p));
+  const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239];
+  const b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+  const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+  const d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+  const pLow = 0.02425;
+  if (q < pLow) {
+    const r = Math.sqrt(-2 * Math.log(q));
+    return (((((c[0]! * r + c[1]!) * r + c[2]!) * r + c[3]!) * r + c[4]!) * r + c[5]!) /
+      ((((d[0]! * r + d[1]!) * r + d[2]!) * r + d[3]!) * r + 1);
+  }
+  if (q <= 1 - pLow) {
+    const r = q - 0.5;
+    const s = r * r;
+    return ((((((a[0]! * s + a[1]!) * s + a[2]!) * s + a[3]!) * s + a[4]!) * s + a[5]!) * r) /
+      (((((b[0]! * s + b[1]!) * s + b[2]!) * s + b[3]!) * s + b[4]!) * s + 1);
+  }
+  const r = Math.sqrt(-2 * Math.log(1 - q));
+  return -(((((c[0]! * r + c[1]!) * r + c[2]!) * r + c[3]!) * r + c[4]!) * r + c[5]!) /
+    ((((d[0]! * r + d[1]!) * r + d[2]!) * r + d[3]!) * r + 1);
+}
+
+function gaussianFactorConditionalCdf(u: number, v: number, rho: number): number {
+  const r = Math.max(-0.88, Math.min(0.88, rho));
+  if (Math.abs(r) < 1e-6) return u;
+  const zu = normInv(u);
+  const zv = normInv(v);
+  return normCdf((zu - r * zv) / Math.sqrt(1.0 - r * r));
 }
 
 function topEigenvectorLoadings(corr: readonly (readonly number[])[], d: number): number[] {
@@ -245,7 +303,7 @@ export function frechetHoeffdingNBounds(marginals: readonly number[]): readonly 
 }
 
 /**
- * K13 5-Regime 1-Factor R-Vine SGP evaluator matching Python rvine_sgp_copula.
+ * K13 5-Regime 1-Factor R-Vine SGP evaluator using exact copula conditional CDFs h(u|v) = dC/dv.
  */
 export function evaluateFiveRegimeRVineSgp(params: {
   readonly legExceedanceProbs: readonly number[];
@@ -274,8 +332,8 @@ export function evaluateFiveRegimeRVineSgp(params: {
   const gumbelTheta = Math.max(1.001, Math.min(4.0, params.shootoutGumbelTheta ?? 1.45));
   const claytonTheta = Math.max(0.01, Math.min(4.5, params.grindClaytonTheta ?? 0.65));
 
-  // 21-point midpoint quadrature over common pace factor V_0 in (0, 1)
-  const nodes = 21;
+  // 25-point midpoint quadrature over common latent factor V_0 in (0, 1) using exact h(u|v_0) = dC/dv_0
+  const nodes = 25;
   let jointRaw = 0;
   for (let r = 0; r < 5; r += 1) {
     let regSum = 0;
@@ -285,24 +343,24 @@ export function evaluateFiveRegimeRVineSgp(params: {
       for (let j = 0; j < d; j += 1) {
         const pj = legs[j]!;
         const load = loadings[j]!;
-        let cond = pj;
+        if (pj <= 0) {
+          prod = 0;
+          break;
+        }
+        if (pj >= 1) {
+          continue;
+        }
+        let cond: number;
         if (r === 0) {
-          const gumb = Math.exp(
-            -Math.pow(
-              Math.pow(-Math.log(Math.max(1e-7, pj)), gumbelTheta) +
-                Math.pow(-Math.log(Math.max(1e-7, v0)), gumbelTheta),
-              1 / gumbelTheta,
-            ),
-          );
-          cond = 0.6 * gumb + 0.4 * Math.min(1, Math.max(0, pj + 0.12 * load * (v0 - 0.5)));
+          const survCond = gumbelConditionalCdf(1.0 - pj, 1.0 - v0, gumbelTheta);
+          cond = 1.0 - survCond;
         } else if (r === 4) {
-          const cClay = claytonLowerTailCopula(pj, v0, claytonTheta);
-          cond = Math.min(1, Math.max(0, 0.4 * cClay + 0.6 * pj));
+          cond = claytonConditionalCdf(pj, v0, claytonTheta);
         } else {
           const rotSign = r === 2 ? -0.75 : r === 3 ? 0.75 : 1.0;
-          cond = Math.min(1, Math.max(0, pj + 0.18 * rotSign * load * (v0 - 0.5)));
+          cond = gaussianFactorConditionalCdf(pj, v0, rotSign * load);
         }
-        prod *= cond;
+        prod *= Math.min(1, Math.max(0, cond));
       }
       regSum += prod / nodes;
     }

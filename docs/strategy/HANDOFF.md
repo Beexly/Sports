@@ -5,6 +5,23 @@ next role must do.
 
 ---
 
+## 2026-11-26 (Sovereign V68: 15/15 IEEE TechRxiv DOIs, 8/8 OpenReview Repos, Stage-5 Venn-Abers/SmoothECE Green Compiler, SGP/Shin Remediation & CFTC Best-Execution Router -- BK-599..BK-604, 625 Kernels, 123 MCP Tools)
+
+- **What changed**:
+  - Hydrated `KAGGLE_API_TOKEN` and `SPORTRXIV_API_TOKEN` exclusively into untracked `0600` local VM credential stores (`~/.kaggle/access_token` & `.env.local`) and added `kaggle_token` (`KGAT_`) + `jwt_bearer_literal` (`eyJ0eXAiOiJKV1Qi`) to `SECRET_LEAK_PATTERNS` in `scripts/ops/gse_ecosystem_connectors_and_credits_auditor.py`.
+  - Upgraded `scripts/ops/gse_kaggle_openreview_sportrxiv_techrxiv_harvester.py` and re-ran live Wave-3.5 harvest (`1,590` total records): resolved **`15/15` IEEE TechRxiv target DOIs** (including DataCite/OpenAlex fallback for #12 `W4403886035` *No Free Money Theorem* and explicit `PDA-NFL` MEMS pressure-sensor collision tagging across all 5 Mikhail Basov papers), inspected **`8/8` OpenReview GitHub repos** (`openreview-js` MIT, `openreview-web` AGPL-3.0 copyleft-quarantined), implemented the IEEE/TechRxiv Boolean (`AND`/`OR`/`NOT`), exact-phrase, non-leading wildcard (`?`/`*`), and bare-DOI query builder, and verified live Kaggle targets (`nfl-big-data-bowl-2027`, `srishanthsriramula/nfl-fold-weights` Apache-2.0, `serkanguer/gpu-accelerated-mastermind-strategy-optimizer`, and `dfsnet-mlrsnet` remote-sensing collision).
+  - Completed all `WP-A..WP-D` (`REV-01..REV-12`) money-path & calibration remediations:
+    1. `WP-A` (`apps/web/lib/tools/sgp-frechet-hoeffding.ts`): two-way `shinDevigTwoWayAmerican` (`[-110,-110]` -> exact `0.25` independence) + Clayton survival copula.
+    2. `WP-B` (`packages/prediction-engine/src/nfl/sgp-copula.ts`): removed axiom-violating `0.28` ceiling on heavy-favorite 3-leg SGPs and replaced heuristic R-Vine linear offsets with exact copula conditional CDFs $h(u \mid v) = \partial C(u, v)/\partial v$.
+    3. `WP-C` (`scripts/ops/compile_official_confidence_card.py` -- **TDD-Green**): fixed falsy-zero `0.0` pick'em line & `0.0` edge bugs, wired `BK-579` Cross-Venn-Abers (`p1 - p0 <= 0.10`, `p0 > devig_market_prob`), `BK-583` `SmoothECE <= 0.080` ceiling + continuous reliability sizing, `> 12%` divergence quarantine, and V67 Trap Radar `HARD_VETO` + jargon-free `customer_badges`.
+    4. `WP-D` (`neon-odds-devig-loader.ts` & `sovereign_v67_...py`): unified Shin upper bracket `hi = 1 - 1e-9` (`z > 0.50` parity), single-pass `solveShinFromImplied`, 1H/1Q/PLAYER_PROPS `PRICE_COLUMNS`, Higham PSD projection before `np.linalg.cholesky` + vectorized NumPy `erf` in `BK-591`, and weighted edge averaging in `BK-587`.
+  - Compiled **Sovereign V68** (`BK-599..BK-604`, `625` active kernels, `Surface 29`, `123` MCP tools, `Stream 15T`) in `intelligence/kernels/sovereign_v68_techrxiv15_slpo_marl_synergy_exchange_engine.py` + client-safe TS mirror `packages/prediction-engine/src/nfl/sovereign-v68-slpo-marl-exchange-router.ts`.
+- **What was proven**: Verified `< 1e-7` cross-runtime golden parity (`data/ops/shin_and_sgp_copula_golden_vectors_v68.json`), Pytest, Vitest, `6/6` structure consistency checks, and all pre-push guardrails.
+- **What was NOT done**: Sacred files (`brain/mind.jsonl`, frozen W1..W10/W11 parquets, `active_sniper_card.json`) and public feature gates left untouched; zero untrusted `.pt` pickles deserialized.
+- **Next role must do**: Offload historical multi-MB JSON corpus archives (`> 5 MB`) to Cloudflare R2 (`WP-E`) once R2 bucket write credentials are provisioned for batch corpus archiving.
+
+---
+
 ## 2026-11-26 (Sovereign V67: FLAME Incremental Cholesky, FLA Gated Delta-Rule, YARA-AST Trap Radar, Regin TreeNav & 26-URL Quarantine -- BK-587..BK-592, 613 Kernels)
 
 - **What changed**:

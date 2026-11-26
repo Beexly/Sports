@@ -180,6 +180,8 @@ SECRET_LEAK_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("resend_key", re.compile(r"\bre_[A-Za-z0-9_]{20,}")),
     ("posthog_key", re.compile(r"\bphc_[A-Za-z0-9]{20,}")),
     ("openalex_api_key_param", re.compile(r"\bapi_key=[A-Za-z0-9_-]{16,}")),
+    ("kaggle_token", re.compile(r"\bKGAT_[A-Za-z0-9]{16,}")),
+    ("jwt_bearer_literal", re.compile(r"\beyJ0eXAiOiJKV1Qi[A-Za-z0-9._-]{20,}")),
 )
 
 SUPPLEMENTAL_2026_PROGRAMS: tuple[dict[str, Any], ...] = (

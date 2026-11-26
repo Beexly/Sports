@@ -294,6 +294,25 @@ def _check_v63_harvester_and_presim_dag_wiring(errors: list[str]) -> None:
     if "evaluateSovereignV67Bundle" not in ts_agg_src:
         errors.append("master-situational-reasoning-aggregator.ts must wire evaluateSovereignV67Bundle")
 
+    v68_py_path = (
+        REPO_ROOT / "intelligence" / "kernels" / "sovereign_v68_techrxiv15_slpo_marl_synergy_exchange_engine.py"
+    )
+    if not v68_py_path.is_file():
+        errors.append("missing sovereign_v68_techrxiv15_slpo_marl_synergy_exchange_engine.py")
+    v68_ts_path = (
+        REPO_ROOT / "packages" / "prediction-engine" / "src" / "nfl" / "sovereign-v68-slpo-marl-exchange-router.ts"
+    )
+    if not v68_ts_path.is_file():
+        errors.append("missing sovereign-v68-slpo-marl-exchange-router.ts")
+    if "system_readiness_snapshot_v68" not in eng_src:
+        errors.append("gse_unified_sovereign_engine.py missing system_readiness_snapshot_v68")
+    if "sovereign-v68-slpo-marl-exchange-router.js" not in ts_idx_src:
+        errors.append("packages/prediction-engine/src/index.ts missing sovereign-v68 export")
+    if "gse_evaluate_v68_techrxiv15_slpo_marl_synergy_exchange" not in mcp_src:
+        errors.append("gse_intelligence_mcp_server.py missing gse_evaluate_v68_techrxiv15_slpo_marl_synergy_exchange")
+    if "evaluateSovereignV68Bundle" not in ts_agg_src:
+        errors.append("master-situational-reasoning-aggregator.ts must wire evaluateSovereignV68Bundle")
+
 
 def _check_fail_closed_card_cadence_and_manifest_consistency(errors: list[str]) -> None:
     import json as _json
