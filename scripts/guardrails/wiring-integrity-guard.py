@@ -312,6 +312,20 @@ def _check_v63_harvester_and_presim_dag_wiring(errors: list[str]) -> None:
         errors.append("gse_intelligence_mcp_server.py missing gse_evaluate_v68_techrxiv15_slpo_marl_synergy_exchange")
     if "evaluateSovereignV68Bundle" not in ts_agg_src:
         errors.append("master-situational-reasoning-aggregator.ts must wire evaluateSovereignV68Bundle")
+    v69_py = REPO_ROOT / "intelligence" / "kernels" / "sovereign_v69_sportrxiv17_gravity_rotation_conformal_decoy_engine.py"
+    v69_ts = REPO_ROOT / "packages" / "prediction-engine" / "src" / "nfl" / "sovereign-v69-sportrxiv17-gravity-rotation-decoy.ts"
+    if not v69_py.is_file():
+        errors.append("missing sovereign_v69_sportrxiv17_gravity_rotation_conformal_decoy_engine.py")
+    if not v69_ts.is_file():
+        errors.append("missing sovereign-v69-sportrxiv17-gravity-rotation-decoy.ts")
+    if "system_readiness_snapshot_v69" not in eng_src:
+        errors.append("gse_unified_sovereign_engine.py missing system_readiness_snapshot_v69")
+    if "sovereign-v69-sportrxiv17-gravity-rotation-decoy.js" not in ts_idx_src:
+        errors.append("packages/prediction-engine/src/index.ts missing sovereign-v69 export")
+    if "gse_evaluate_v69_sportrxiv17_gravity_rotation_conformal_decoy" not in mcp_src:
+        errors.append("gse_intelligence_mcp_server.py missing gse_evaluate_v69_sportrxiv17_gravity_rotation_conformal_decoy")
+    if "evaluateSovereignV69Bundle" not in ts_agg_src:
+        errors.append("master-situational-reasoning-aggregator.ts must wire evaluateSovereignV69Bundle")
 
 
 def _check_fail_closed_card_cadence_and_manifest_consistency(errors: list[str]) -> None:

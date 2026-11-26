@@ -198,6 +198,7 @@ import * as ns_nfl_sovereign_v66_props_calibrator from "./sovereign-v66-props-ca
 import * as ns_nfl_sovereign_v66_venn_abers_beta_fwl_snaptiming from "./sovereign-v66-venn-abers-beta-fwl-snaptiming.js";
 import * as ns_nfl_sovereign_v67_flame_regin_trap_radar from "./sovereign-v67-flame-regin-trap-radar.js";
 import * as ns_nfl_sovereign_v68_slpo_marl_exchange_router from "./sovereign-v68-slpo-marl-exchange-router.js";
+import * as ns_nfl_sovereign_v69_sportrxiv17_gravity_rotation_decoy from "./sovereign-v69-sportrxiv17-gravity-rotation-decoy.js";
 import * as ns_nfl_stadium_coordinates_c33 from "./stadium-coordinates-c33.js";
 import * as ns_nfl_tackle_probability from "./tackle-probability.js";
 import * as ns_nfl_teb_avalanche_braid_overlay from "./teb-avalanche-braid-overlay.js";
@@ -353,6 +354,7 @@ export const REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES: readonly string[] = [
   "nfl/sovereign-v66-venn-abers-beta-fwl-snaptiming.ts",
   "nfl/sovereign-v67-flame-regin-trap-radar.ts",
   "nfl/sovereign-v68-slpo-marl-exchange-router.ts",
+  "nfl/sovereign-v69-sportrxiv17-gravity-rotation-decoy.ts",
   "nfl/stadium-coordinates-c33.ts",
   "nfl/tackle-probability.ts",
   "nfl/teb-avalanche-braid-overlay.ts",
@@ -511,6 +513,7 @@ export const MODULE_NAMESPACE_REGISTRY: Readonly<Record<string, Record<string, u
   "nfl/sovereign-v66-venn-abers-beta-fwl-snaptiming.ts": ns_nfl_sovereign_v66_venn_abers_beta_fwl_snaptiming,
   "nfl/sovereign-v67-flame-regin-trap-radar.ts": ns_nfl_sovereign_v67_flame_regin_trap_radar,
   "nfl/sovereign-v68-slpo-marl-exchange-router.ts": ns_nfl_sovereign_v68_slpo_marl_exchange_router,
+  "nfl/sovereign-v69-sportrxiv17-gravity-rotation-decoy.ts": ns_nfl_sovereign_v69_sportrxiv17_gravity_rotation_decoy,
   "nfl/stadium-coordinates-c33.ts": ns_nfl_stadium_coordinates_c33,
   "nfl/tackle-probability.ts": ns_nfl_tackle_probability,
   "nfl/teb-avalanche-braid-overlay.ts": ns_nfl_teb_avalanche_braid_overlay,

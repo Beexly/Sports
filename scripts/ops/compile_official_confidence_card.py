@@ -504,6 +504,15 @@ def compile_official_card_from_dossier(
             rejected_reasons["trap_radar_hard_veto"] = rejected_reasons.get("trap_radar_hard_veto", 0) + 1
             continue
 
+        # V69 BK-610 Kalkhoven/Fails structural tissue decoy OVER veto (non-clinical sports workload)
+        if lean == "OVER" and rc.get("structural_decoy_prob") is not None:
+            decoy_p = _validate_finite_float(rc["structural_decoy_prob"], "structural_decoy_prob")
+            if decoy_p >= 0.55:
+                rejected_reasons["kalkhoven_structural_decoy_over_veto"] = (
+                    rejected_reasons.get("kalkhoven_structural_decoy_over_veto", 0) + 1
+                )
+                continue
+
         row_va_p0: float | None = None
         row_va_width: float | None = None
         row_smooth_ece_val: float | None = None

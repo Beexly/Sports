@@ -158,6 +158,53 @@ def dispatch_v68_best_execution_venue(arguments: Mapping[str, Any]) -> dict[str,
     }
 
 
+def dispatch_v69_magnet_and_short_rest(arguments: Mapping[str, Any]) -> dict[str, Any]:
+    """Dispatch `gse_compute_magnet_gravity_and_short_rest_rotation_v69` combining BK-605 and BK-606."""
+    from intelligence.kernels.sovereign_v69_sportrxiv17_gravity_rotation_conformal_decoy_engine import (
+        bk605_magnet_player_offball_gravity_and_spillover,
+        bk606_short_rest_rotation_and_sequential_kickoff_gate,
+    )
+
+    dists = list(
+        arguments.get("defender_distances_yards")
+        or [[1.5, 2.2, 6.4], [4.7, 6.1, 7.5], [5.1, 6.7, 8.2]]
+    )
+    shares = arguments.get("base_target_shares")
+    tier = str(arguments.get("validation_tier") or "convergent_verified")
+    rest_d = float(arguments.get("rest_days", 4.0))
+    sport_s = str(arguments.get("sport") or "NFL")
+    return {
+        "ok": True,
+        "bk605_magnet_gravity": bk605_magnet_player_offball_gravity_and_spillover(
+            dists, base_target_shares=shares, validation_tier=tier
+        ),
+        "bk606_short_rest_rotation": bk606_short_rest_rotation_and_sequential_kickoff_gate(
+            rest_days=rest_d,
+            sport=sport_s,
+            claimed_rest_only_game_edge=float(arguments.get("claimed_rest_only_game_edge", 0.0)),
+            unpriced_injury_or_qb_catalyst=bool(arguments.get("unpriced_injury_or_qb_catalyst", False)),
+        ),
+    }
+
+
+def dispatch_v69_kalkhoven_decoy_rmst(arguments: Mapping[str, Any]) -> dict[str, Any]:
+    """Dispatch `gse_audit_kalkhoven_bounded_telemetry_decoy_rmst_v69` against BK-610."""
+    from intelligence.kernels.sovereign_v69_sportrxiv17_gravity_rotation_conformal_decoy_engine import (
+        bk610_kalkhoven_bounded_telemetry_decoy_and_stsg_rmst,
+    )
+
+    return {
+        "ok": True,
+        **bk610_kalkhoven_bounded_telemetry_decoy_and_stsg_rmst(
+            declared_active=bool(arguments.get("declared_active", True)),
+            practice_participation_codes=list(arguments.get("practice_participation_codes") or ["LP", "LP", "FP"]),
+            weekly_contact_loads=list(arguments.get("weekly_contact_loads") or [420.0, 460.0, 445.0, 610.0]),
+            within_person_soreness_scores=list(arguments.get("within_person_soreness_scores") or [3.0, 3.2, 3.1, 5.4]),
+            prior_speed_drop_pct=float(arguments.get("prior_speed_drop_pct", 0.0)),
+        ),
+    }
+
+
 SOVEREIGN_KERNEL_CATALOG: tuple[KernelSurfaceSpec, ...] = (
     KernelSurfaceSpec(
         surface_id="v62_tan_ids",
@@ -410,6 +457,45 @@ SOVEREIGN_KERNEL_CATALOG: tuple[KernelSurfaceSpec, ...] = (
                 callable_name="dispatch_v68_best_execution_venue",
                 description="Route best execution across Sportsbook, Kalshi, Novig ($0 pregame), and ProphetX via BK-604.",
                 default_args={"fair_win_prob": 0.56, "sportsbook_american_odds": -110, "novig_american_odds": -102},
+                arg_mode="dict_passthrough",
+            ),
+        ),
+    ),
+    KernelSurfaceSpec(
+        surface_id="v69_sportrxiv17_gravity_rotation_decoy",
+        engine_tag="GSE_SOVEREIGN_MASTER_ENGINE_V69",
+        bk_range="BK-605..BK-612",
+        declared_bk_ids=_bk_seq("BK-", 605, 612),
+        kernel_count=8,
+        module_path="intelligence.kernels.sovereign_v69_sportrxiv17_gravity_rotation_conformal_decoy_engine",
+        showcase_callable="evaluate_sovereign_v69_sportrxiv17_suite",
+        proof_artifacts=(
+            "docs/arxiv-program/research/2026-11-26/SPORTRXIV_17_TARGET_PREPRINTS_RESOLVED_2026_11_26.json",
+            "docs/engine/research/2026-11-26/SOVEREIGN-V69-SPORTRXIV17-MAGNET-GRAVITY-ROTATION-CONFORMAL-AND-DECOY-RMST-2026-11-26.md",
+        ),
+        tools=(
+            CatalogToolSpec(
+                tool_name="gse_evaluate_v69_sportrxiv17_gravity_rotation_conformal_decoy",
+                module_path="intelligence.kernels.sovereign_v69_sportrxiv17_gravity_rotation_conformal_decoy_engine",
+                callable_name="evaluate_sovereign_v69_sportrxiv17_suite",
+                description="Evaluate Sovereign V69 SportRxiv-17 Magnet Gravity, Short-Rest Rotation, Mondrian Conformal Translation, Wellock Continuity Gate, MCIM Burst & Decoy RMST (BK-605..BK-610).",
+                default_args={"seed": 20261126},
+                arg_mode="seed_only",
+            ),
+            CatalogToolSpec(
+                tool_name="gse_compute_magnet_gravity_and_short_rest_rotation_v69",
+                module_path="intelligence.sovereign_kernel_catalog",
+                callable_name="dispatch_v69_magnet_and_short_rest",
+                description="Compute BK-605 LOO compactness off-ball gravity spillover & BK-606 short-rest 29.2% rotation surge.",
+                default_args={"rest_days": 4.0, "sport": "NFL"},
+                arg_mode="dict_passthrough",
+            ),
+            CatalogToolSpec(
+                tool_name="gse_audit_kalkhoven_bounded_telemetry_decoy_rmst_v69",
+                module_path="intelligence.sovereign_kernel_catalog",
+                callable_name="dispatch_v69_kalkhoven_decoy_rmst",
+                description="Audit BK-610 non-clinical structural tissue capacity vs active status & 4-quarter RMST snap retention.",
+                default_args={"declared_active": True},
                 arg_mode="dict_passthrough",
             ),
         ),

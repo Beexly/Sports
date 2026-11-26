@@ -306,25 +306,82 @@ def _strip_jats_xml(raw_abstract: str) -> str:
     return clean
 
 
+SPORTRXIV_TARGET_PREPRINTS: tuple[dict[str, Any], ...] = (
+    {"id": 1062, "doi": "10.51224/sportrxiv.1062", "kernel_or_lane": "BK-605", "tag": "magnet_player_offball_gravity_loo_compactness"},
+    {"id": 474, "doi": "10.51224/srxiv.474", "kernel_or_lane": "BK-610", "tag": "kalkhoven_tissue_damage_vs_availability_disentangle"},
+    {"id": 1059, "doi": "10.51224/sportrxiv.1059", "kernel_or_lane": "BK-606", "tag": "rai_leagues_are_leagues_short_rest_rotation_asymmetry"},
+    {"id": 953, "doi": "10.51224/sportrxiv.953", "kernel_or_lane": "BK-607", "tag": "shaikh_hierarchical_bayesian_lkj_cross_league_translation"},
+    {"id": 945, "doi": "10.51224/sportrxiv.945", "kernel_or_lane": "BK-608", "tag": "wellock_continuity_baseline_divergence_audit"},
+    {"id": 959, "doi": "10.51224/sportrxiv.959", "kernel_or_lane": "BK-607", "tag": "shaikh_log_ratio_mondrian_conformal_translation"},
+    {"id": 935, "doi": "10.51224/sportrxiv.935", "kernel_or_lane": "BK-609", "tag": "tian_mcim_morphological_residual_sprint_cdes"},
+    {"id": 670, "doi": "10.51224/srxiv.670", "kernel_or_lane": "BK-609", "tag": "philipp_american_football_2_1x_bw_speed_changepoint"},
+    {"id": 986, "doi": "10.51224/sportrxiv.986", "kernel_or_lane": "BK-609", "tag": "ceccanti_rmeq_circadian_typology_high_risk_sport"},
+    {"id": 777, "doi": "10.51224/sportrxiv.777", "kernel_or_lane": "BK-609", "tag": "nuzzo_pinto_allometric_strength_body_mass_meta_122k"},
+    {"id": 500, "doi": "10.51224/srxiv.500", "kernel_or_lane": "BK-610", "tag": "tasinafo_american_football_stsg_monotony_strain"},
+    {"id": 842, "doi": "10.51224/sportrxiv.842", "kernel_or_lane": "GOVERNANCE_DATA_CAPS", "tag": "bezodis_data_caps_4stage_10component_governance"},
+    {"id": 1060, "doi": "10.51224/sportrxiv.1060", "kernel_or_lane": "BK-610", "tag": "fails_bounded_telemetry_rmst_structural_load_nonclinical"},
+    {"id": 1056, "doi": "10.51224/sportrxiv.1056", "kernel_or_lane": "FIREWALL_MEDIA_NARRATIVE", "tag": "melville_champion_mindset_media_narrative_zero_weight"},
+    {"id": 580, "doi": "10.51224/srxiv.580", "kernel_or_lane": "BK-610", "tag": "bernard_within_person_stress_coping_injury_mediation"},
+    {"id": 1036, "doi": "10.51224/sportrxiv.1036", "kernel_or_lane": "GOVERNANCE_RCT_SHRINKAGE", "tag": "marvin_fransen_small_sample_rct_power_shrinkage"},
+    {"id": 753, "doi": "10.51224/sportrxiv.753", "kernel_or_lane": "BK-607", "tag": "butcher_fransen_maturity_bias_bio_banding_pathway"},
+)
+
+
+def extract_sportrxiv_preprint_id(url_or_doi_or_id: str | int) -> int:
+    """Extract canonical integer SportRxiv preprint ID from a view URL, DOI, or integer."""
+    if isinstance(url_or_doi_or_id, int):
+        if url_or_doi_or_id <= 0:
+            raise ValueError("SportRxiv preprint ID must be positive")
+        return url_or_doi_or_id
+    s = str(url_or_doi_or_id or "").strip()
+    m = re.search(r"(?:/preprint/(?:view|download)/|10\.51224/(?:sportrxiv|srxiv)\.|^)(\d+)(?:[/?#]|$)", s, re.I)
+    if not m:
+        raise ValueError(f"Cannot extract SportRxiv preprint ID from: {s!r}")
+    return int(m.group(1))
+
+
+def _extract_crossref_year(item: Mapping[str, Any]) -> int | None:
+    """Extract publication/posted year across Crossref posted-content & journal fields, skipping [None]."""
+    for field in ("posted", "published", "published-online", "published-print", "accepted", "issued", "created"):
+        block = item.get(field)
+        if not isinstance(block, Mapping):
+            continue
+        dp = block.get("date-parts")
+        if isinstance(dp, list) and dp and isinstance(dp[0], list) and dp[0]:
+            yr = dp[0][0]
+            if isinstance(yr, int) and 1900 <= yr <= 2100:
+                return yr
+    return None
+
+
 def _normalize_crossref_item(item: Mapping[str, Any], *, server: str, tag: str = "") -> dict[str, Any]:
     doi = str(item.get("DOI") or "").strip()
     titles = item.get("title") or [""]
-    title_c, inj1 = sanitize_untrusted_text(str(titles[0] if titles else ""), max_len=240)
+    subtitles = item.get("subtitle") or []
+    raw_title = str(titles[0] if titles else "")
+    if subtitles and isinstance(subtitles, list) and subtitles[0]:
+        raw_title = f"{raw_title}: {subtitles[0]}"
+    title_c, inj1 = sanitize_untrusted_text(raw_title, max_len=280)
     abs_clean = _strip_jats_xml(str(item.get("abstract") or ""))
-    date_parts = ((item.get("published") or item.get("issued") or {}).get("date-parts") or [[]])[0]
-    pub_year = int(date_parts[0]) if date_parts and isinstance(date_parts[0], int) else None
+    pub_year = _extract_crossref_year(item)
     authors = [
         f"{str(a.get('given') or '').strip()} {str(a.get('family') or '').strip()}".strip()
         for a in (item.get("author") or [])[:8]
         if isinstance(a, Mapping)
     ]
     authors_clean = [sanitize_untrusted_text(a, 80)[0] for a in authors if a]
+    licenses = [
+        str(lic.get("URL") or "").strip()
+        for lic in (item.get("license") or [])
+        if isinstance(lic, Mapping) and lic.get("URL")
+    ]
     return {
         "doi": doi,
         "title": title_c,
         "authors": authors_clean,
         "publication_year": pub_year,
         "abstract_excerpt": abs_clean,
+        "licenses": licenses,
         "publisher": sanitize_untrusted_text(str(item.get("publisher") or server), 100)[0],
         "is_referenced_by_count": int(item.get("is-referenced-by-count") or 0),
         "url": f"https://doi.org/{doi}" if doi else str(item.get("URL") or ""),
@@ -335,9 +392,17 @@ def _normalize_crossref_item(item: Mapping[str, Any], *, server: str, tag: str =
     }
 
 
-def _enrich_with_openalex_abstracts(works: list[dict[str, Any]], max_enrich: int = 125) -> int:
-    """Enrich top/recent Crossref items missing abstracts via OpenAlex batch DOI resolution."""
-    targets = [w for w in works if not w.get("abstract_excerpt") and w.get("doi")][:max_enrich]
+def _enrich_with_openalex_abstracts(works: list[dict[str, Any]], max_enrich: int = 150) -> int:
+    """Enrich target + newest Crossref items missing abstracts via OpenAlex batch DOI resolution."""
+    priority_dois = {d["doi"].lower() for d in SPORTRXIV_TARGET_PREPRINTS}
+    missing = [w for w in works if not w.get("abstract_excerpt") and w.get("doi")]
+    missing.sort(
+        key=lambda w: (
+            0 if w["doi"].lower() in priority_dois else 1,
+            -(int(w.get("publication_year") or 0)),
+        )
+    )
+    targets = missing[:max_enrich]
     enriched = 0
     for i in range(0, len(targets), 25):
         batch = targets[i : i + 25]
@@ -353,6 +418,10 @@ def _enrich_with_openalex_abstracts(works: list[dict[str, Any]], max_enrich: int
                 if hit.get("abstract_excerpt") and not w.get("abstract_excerpt"):
                     w["abstract_excerpt"] = hit["abstract_excerpt"]
                     enriched += 1
+                if hit.get("publication_year") and not w.get("publication_year"):
+                    w["publication_year"] = int(hit["publication_year"])
+                if hit.get("short_id") or hit.get("openalex_id"):
+                    w["openalex_id"] = str(hit.get("short_id") or hit.get("openalex_id") or "")
                 if hit.get("topics"):
                     w["topics"] = hit["topics"]
                 if hit.get("oa_pdf_url"):
@@ -360,6 +429,50 @@ def _enrich_with_openalex_abstracts(works: list[dict[str, Any]], max_enrich: int
                 if hit.get("cited_by_count") is not None:
                     w["openalex_cited_by_count"] = int(hit["cited_by_count"])
     return enriched
+
+
+def resolve_sportrxiv_target_preprints(
+    targets: Sequence[Mapping[str, Any]] = SPORTRXIV_TARGET_PREPRINTS,
+    *,
+    pause_sec: float = 0.05,
+) -> dict[str, Any]:
+    """Deterministically resolve explicit SportRxiv preprint IDs via Crossref + OpenAlex."""
+    load_gse_env(REPO_ROOT)
+    resolved: list[dict[str, Any]] = []
+    for spec in targets:
+        sid = extract_sportrxiv_preprint_id(spec.get("id") or spec.get("doi") or "")
+        candidates = (
+            [normalize_bare_doi(str(spec["doi"]))]
+            if spec.get("doi")
+            else [f"10.51224/sportrxiv.{sid}", f"10.51224/srxiv.{sid}"]
+        )
+        norm: dict[str, Any] | None = None
+        for cand_doi in candidates:
+            url = f"https://api.crossref.org/works/{urllib.parse.quote(cand_doi, safe='')}?mailto=research@galaxysportsedge.com"
+            code, data, _ = _http_get_json_clean(url, timeout=12.0)
+            if code == 200 and isinstance(data, Mapping) and isinstance(data.get("message"), Mapping):
+                norm = _normalize_crossref_item(
+                    data["message"],
+                    server="sportrxiv",
+                    tag=str(spec.get("tag") or f"sportrxiv_{sid}"),
+                )
+                break
+        if norm is not None:
+            norm["sportrxiv_id"] = sid
+            norm["sportrxiv_view_url"] = f"https://sportrxiv.org/index.php/server/preprint/view/{sid}"
+            norm["kernel_or_lane"] = str(spec.get("kernel_or_lane") or "UNASSIGNED")
+            resolved.append(norm)
+        if pause_sec > 0:
+            time.sleep(pause_sec)
+
+    enriched = _enrich_with_openalex_abstracts(resolved, max_enrich=max(25, len(resolved)))
+    return {
+        "ok": len(resolved) == len(targets),
+        "requested_count": len(targets),
+        "resolved_count": len(resolved),
+        "enriched_abstracts": enriched,
+        "records": resolved,
+    }
 
 
 def harvest_sportrxiv_complete(

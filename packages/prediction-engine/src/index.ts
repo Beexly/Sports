@@ -6372,5 +6372,7 @@ export * from "./nfl/sovereign-v66-venn-abers-beta-fwl-snaptiming.js";
 export * from "./nfl/sovereign-v66-props-calibrator.js";
 export * from "./nfl/sovereign-v67-flame-regin-trap-radar.js";
 export * from "./nfl/sovereign-v68-slpo-marl-exchange-router.js";
+export * from "./nfl/sovereign-v69-sportrxiv17-gravity-rotation-decoy.js";
+
 
 

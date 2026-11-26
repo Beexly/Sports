@@ -719,6 +719,50 @@ class GSESovereignMasterEngine:
 
         return evaluate_sovereign_v68_smoke_suite(seed=seed)
 
+    def system_readiness_snapshot_v69(self) -> Dict[str, Any]:
+        """Return Sovereign V69 readiness snapshot: 17/17 SportRxiv preprints resolved & wired,
+        BK-605..BK-610 (Magnet Gravity, Short-Rest 29.2% Rotation Surge, Mondrian Cross-League
+        Conformal Translation, Wellock Continuity-Baseline Shrinkage, MCIM Morphological-Residual
+        Sprint CDES + 2.1x-BW Plateau, and Kalkhoven/Fails Bounded-Telemetry Decoy RMST),
+        totaling 637 active kernels across 31 surfaces.
+        """
+        base68 = self.system_readiness_snapshot_v68()
+        v69_path = (
+            REPO_ROOT
+            / "intelligence"
+            / "kernels"
+            / "sovereign_v69_sportrxiv17_gravity_rotation_conformal_decoy_engine.py"
+        )
+        srx17_index = (
+            REPO_ROOT
+            / "docs"
+            / "arxiv-program"
+            / "research"
+            / "2026-11-26"
+            / "SPORTRXIV_17_TARGET_PREPRINTS_RESOLVED_2026_11_26.json"
+        )
+        return {
+            **base68,
+            "engine_v69": "GSE_SOVEREIGN_MASTER_ENGINE_V69",
+            "active_kernels_through_v69": 639,
+            "surfaces_exposed_count": 31,
+            "v69_kernel_module_present": v69_path.is_file(),
+            "sportrxiv_17_target_index_present": srx17_index.is_file(),
+        }
+
+    def evaluate_v69_sportrxiv17_gravity_rotation_conformal_decoy(
+        self,
+        seed: int = 20261126,
+    ) -> Dict[str, Any]:
+        """Surface 31: Sovereign V69 SportRxiv-17 Magnet Gravity, Short-Rest Rotation,
+        Mondrian Conformal Translation, Wellock Continuity Gate, MCIM Burst & Decoy RMST (BK-605..BK-610).
+        """
+        from intelligence.kernels.sovereign_v69_sportrxiv17_gravity_rotation_conformal_decoy_engine import (
+            evaluate_sovereign_v69_sportrxiv17_suite,
+        )
+
+        return evaluate_sovereign_v69_sportrxiv17_suite(seed=seed)
+
 
     def evaluate_v59_out_of_box_multisport_and_22x8(self) -> Dict[str, Any]:
         """Surface 19: Sovereign V59 Out-of-the-Box NFL Mechanisms (Split-EPA Kill-Line -186.4 bps,

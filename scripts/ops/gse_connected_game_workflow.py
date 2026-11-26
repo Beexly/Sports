@@ -536,11 +536,52 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
         "bk588_fla_regime_readout": v67_fla["pregame_predictions_gated_delta"][-1],
         "bk588_betas_used": v67_fla["betas_used"],
     }
+    from intelligence.kernels.sovereign_v69_sportrxiv17_gravity_rotation_conformal_decoy_engine import (
+        bk605_magnet_player_offball_gravity_and_spillover,
+        bk609_mcim_morphological_burst_changepoint_and_circadian,
+        bk610_kalkhoven_bounded_telemetry_decoy_and_stsg_rmst,
+    )
+
+    v69_gravity = bk605_magnet_player_offball_gravity_and_spillover(
+        defender_distances_yards=[
+            [1.6, 2.3, 6.4, 8.1],
+            [4.7, 6.1, 7.5, 9.0],
+            [5.0, 6.6, 8.1, 9.3],
+        ],
+        base_target_shares=[0.36, 0.34, 0.30],
+        validation_tier="convergent_verified",
+    )
+    v69_burst = bk609_mcim_morphological_burst_changepoint_and_circadian(
+        morphology_matrix=[
+            [0.92, 0.44, 0.38],
+            [0.95, 0.46, 0.41],
+            [0.89, 0.42, 0.36],
+            [1.00, 0.48, 0.46],
+            [0.97, 0.47, 0.44],
+        ],
+        raw_burst_scores=[8.42, 8.12, 8.51, 7.95, 8.02],
+        query_athlete_index=0,
+        relative_squat_bw=2.15,
+    )
+    v69_rmst = bk610_kalkhoven_bounded_telemetry_decoy_and_stsg_rmst(
+        declared_active=True,
+        practice_participation_codes=["FP", "FP", "FP"],
+        weekly_contact_loads=[420.0, 440.0, 430.0, 450.0],
+        within_person_soreness_scores=[3.0, 3.0, 3.1, 3.1],
+    )
+    bridge_payload["modules_invoked"].append("sovereign_v69_sportrxiv17_gravity_burst_and_decoy_rmst")
     bridge_payload["v68_stage2"] = {
         "bk601_saddle_point_epa": v68_coma["saddle_point_epa"],
         "bk601_coma_advantage_epa": v68_coma["coma_counterfactual_advantage_epa"],
         "bk602_synergy_vaf": v68_nmf["variance_accounted_for_vaf"],
         "bk602_compensatory_decel_flag": v68_nmf["compensatory_decel_flag"],
+    }
+    bridge_payload["v69_stage2"] = {
+        "bk605_magnet_gravity_z": v69_gravity["magnet_gravity_z"],
+        "bk605_share_conservation_error": v69_gravity["share_conservation_error"],
+        "bk609_cdes_score": v69_burst["cdes_score"],
+        "bk609_composite_explosive_index": v69_burst["composite_explosive_index"],
+        "bk610_rmst_retained_snap_fraction": v69_rmst["rmst_retained_snap_fraction"],
     }
     assert_zero_bookmaker_contamination_pre_stage5(bridge_payload)
     return bridge_payload
@@ -575,7 +616,7 @@ def _build_sovereign_execution_receipt(
         raise RuntimeError(f"SOVEREIGN_5GATE_VERIFIER_FAIL: {verifier_report}")
 
     if _CACHED_SOVEREIGN_V61_SNAPSHOT is None:
-        _CACHED_SOVEREIGN_V61_SNAPSHOT = GSESovereignMasterEngine().system_readiness_snapshot_v68()
+        _CACHED_SOVEREIGN_V61_SNAPSHOT = GSESovereignMasterEngine().system_readiness_snapshot_v69()
     snap = _CACHED_SOVEREIGN_V61_SNAPSHOT
 
     engine_commit = "unknown"
@@ -607,19 +648,23 @@ def _build_sovereign_execution_receipt(
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "engine_commit": engine_commit,
         "engine_version": str(
-            snap.get("engine_v67")
+            snap.get("engine_v69")
+            or snap.get("engine_v68")
+            or snap.get("engine_v67")
             or snap.get("engine_v66")
             or snap.get("engine_v65")
-            or "GSE_SOVEREIGN_MASTER_ENGINE_V67"
+            or "GSE_SOVEREIGN_MASTER_ENGINE_V69"
         ),
         "sovereign_unified_engine_wired": True,
         "five_gate_verifier_module": "scripts/ops/gse_v50_5gate_continuous_verifier.py",
         "dag_stages_executed": list(CANONICAL_9_STAGE_DAG),
         "dag_stages_count": len(CANONICAL_9_STAGE_DAG),
         "kernels_invoked_count": int(
-            snap.get("active_kernels_through_v67")
+            snap.get("active_kernels_through_v69")
+            or snap.get("active_kernels_through_v68")
+            or snap.get("active_kernels_through_v67")
             or snap.get("active_kernels_through_v66")
-            or 613
+            or 639
         ),
         "verified_kernels_registry_count": int(snap.get("verified_kernels_count") or 540),
         "thousand_equation_matrix_count": int(snap.get("thousand_equation_matrix_count") or 10414),

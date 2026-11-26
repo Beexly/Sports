@@ -5,6 +5,23 @@ next role must do.
 
 ---
 
+## 2026-11-26 (Sovereign V69: 17/17 SportRxiv Preprints Resolved & Wired -- Magnet Gravity, Short-Rest 29.2% Rotation Surge, Mondrian Cross-League Conformal Translation & Kalkhoven/Fails Decoy RMST -- BK-605..BK-612, 639 Kernels, 128 MCP Tools + 14/14 Google Drive PDF SHA-256 Audit)
+
+- **What changed**:
+  - Resolved **`17/17` target SportRxiv preprints** (`1062, 474, 1059, 953, 945, 959, 935, 670, 986, 777, 500, 842, 1060, 1056, 580, 1036, 753`) with `100%` publication years, OpenAlex `W...` IDs, licenses (`CC-BY-4.0`), and full sanitized abstracts in `docs/arxiv-program/research/2026-11-26/SPORTRXIV_17_TARGET_PREPRINTS_RESOLVED_2026_11_26.json` + updated `SPORTRXIV_COMPLETE_CORPUS_2026_11_26.json`. Fixed Crossref `posted-content` year shadowing (`issued: [[null]]`) and OpenAlex priority ordering in `scripts/ops/gse_kaggle_openreview_sportrxiv_techrxiv_harvester.py`.
+  - Compiled **Sovereign V69** (`BK-605..BK-612`, `639` active kernels, `31` surfaces, `128` MCP tools, `Stream 15U`) in `intelligence/kernels/sovereign_v69_sportrxiv17_gravity_rotation_conformal_decoy_engine.py` + client-safe TS mirror `packages/prediction-engine/src/nfl/sovereign-v69-sportrxiv17-gravity-rotation-decoy.ts`:
+    - `BK-605` (`SportRxiv 1062`): Leave-One-Out compactness-normalized off-ball offensive gravity ("Magnet Player") & volume-conserving target spillover.
+    - `BK-606` (`SportRxiv 1059`): Short-rest hidden `29.2%` vs `15.3%` (`1.91x`) lineup-rotation downgrade redistribution, headline rest game-line neutrality firewall & penultimate sequential-kickoff stakes asymmetry.
+    - `BK-607` (`SportRxiv 953, 959, 753`): Hierarchical Bayesian log-ratio cross-tier rate translation + finite-sample Mondrian `90%` conformal intervals + biological maturity/age selection-bias adjustment.
+    - `BK-608` (`SportRxiv 945, 1056, 1036`): Wellock continuity-baseline divergence shrinkage (`44-43` departure benchmark), small-sample RCT power prior $n/(n+n_0)$ & qualitative "champion mindset" media-narrative zero-weight guard (`evaluate_sportrxiv_data_caps_and_evidence_gate` in `research_governance.py` for `SportRxiv 842`).
+    - `BK-609` (`SportRxiv 935, 670, 777, 986`): MCIM morphological-residual sprint acceleration `CDES`, Collegiate American Football `2.1x BW` relative-strength change-point plateau, `122,434`-athlete cohort allometric scaling & evening-typology (`rMEQ`) early-kickoff circadian drag.
+    - `BK-610` (`SportRxiv 474, 1060, 500, 580`): Strictly non-clinical Kalkhoven structural tissue-capacity vs roster availability disentangler, American Football STSG monotony/strain & bounded-telemetry (`DNP/LP/FP`) 4-quarter RMST retained-snap horizon + Stage-5 `kalkhoven_structural_decoy_over_veto` in `compile_official_confidence_card.py`.
+- **What was proven**: Verified `< 1e-7` Python-to-TypeScript parity across `BK-605..BK-610`, `0` TypeScript `noUncheckedIndexedAccess` errors on V69, Pytest, Vitest, `6/6` structure consistency checks, and `39/39` pre-push guardrails.
+- **What was NOT done**: Zero clinical/medical claims on consumer GSE surfaces (`AGENTS.md` Rule 7); sacred files and public feature gates untouched.
+- **Next role must do**: Evaluate `BK-605` Magnet Gravity spillover and `BK-610` RMST decoy-over veto walk-forward on Thanksgiving / Black Friday Week 13 NFL prop boards once games settle.
+
+---
+
 ## 2026-11-26 (Sovereign V68: 15/15 IEEE TechRxiv DOIs, 8/8 OpenReview Repos, Stage-5 Venn-Abers/SmoothECE Green Compiler, SGP/Shin Remediation & CFTC Best-Execution Router -- BK-599..BK-604, 625 Kernels, 123 MCP Tools)
 
 - **What changed**:

@@ -70,6 +70,10 @@ def test_catalog_dispatch_and_mcp_server_tool_parity() -> None:
     assert out_v68_slpo["ok"] is True
     assert out_v68_slpo["kernels_verified"] == ["BK-599", "BK-600", "BK-601", "BK-602", "BK-603", "BK-604"]
 
+    out_v69 = dispatch_catalog_tool("gse_evaluate_v69_sportrxiv17_gravity_rotation_conformal_decoy", {"seed": 20261126})
+    assert out_v69["ok"] is True
+    assert out_v69["kernels_verified"] == ["BK-605", "BK-606", "BK-607", "BK-608", "BK-609", "BK-610", "BK-611", "BK-612"]
+
     with pytest.raises(KeyError, match="Unknown catalog tool"):
         dispatch_catalog_tool("non_existent_tool_xyz")
 
@@ -89,6 +93,7 @@ def test_catalog_dispatch_and_mcp_server_tool_parity() -> None:
             include_v68_trap_radar_extensions=True,
             include_v68_verification_extensions=True,
             include_v68_slpo_exchange_extensions=True,
+            include_v69_sportrxiv17_extensions=True,
         )
     }
     catalog_names = {t["name"] for t in list_catalog_mcp_tools()}

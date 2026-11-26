@@ -160,6 +160,7 @@ class GSEIntelligenceMCPServer:
         include_v68_trap_radar_extensions: bool = False,
         include_v68_verification_extensions: bool = False,
         include_v68_slpo_exchange_extensions: bool = False,
+        include_v69_sportrxiv17_extensions: bool = False,
     ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {
@@ -1616,6 +1617,54 @@ class GSEIntelligenceMCPServer:
                                 "novig_american_odds": {"type": "integer", "default": -102},
                                 "prophetx_american_odds": {"type": "integer", "default": -101},
                                 "is_live_in_game": {"type": "boolean", "default": False},
+                            },
+                        },
+                    },
+                ]
+            )
+        if include_v69_sportrxiv17_extensions:
+            tools.extend(
+                [
+                    {
+                        "name": "gse_evaluate_v69_sportrxiv17_gravity_rotation_conformal_decoy",
+                        "description": "Execute Sovereign V69 SportRxiv-17 showcase across BK-605..BK-610 (Magnet Gravity, Short-Rest 29.2% Rotation Surge, Mondrian Cross-League Conformal Translation, Wellock Continuity Gate, MCIM Sprint CDES & Kalkhoven/Fails Decoy RMST).",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "seed": {"type": "integer", "default": 20261126},
+                            },
+                        },
+                    },
+                    {
+                        "name": "gse_compute_magnet_gravity_and_short_rest_rotation_v69",
+                        "description": "Compute BK-605 LOO compactness off-ball offensive gravity spillover (SportRxiv 1062) & BK-606 short-rest hidden rotation surge (SportRxiv 1059).",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "defender_distances_yards": {
+                                    "type": "array",
+                                    "items": {"type": "array", "items": {"type": "number"}},
+                                },
+                                "base_target_shares": {"type": "array", "items": {"type": "number"}},
+                                "validation_tier": {"type": "string", "default": "convergent_verified"},
+                                "rest_days": {"type": "number", "default": 4.0},
+                                "sport": {"type": "string", "default": "NFL"},
+                                "claimed_rest_only_game_edge": {"type": "number", "default": 0.0},
+                                "unpriced_injury_or_qb_catalyst": {"type": "boolean", "default": False},
+                            },
+                        },
+                    },
+                    {
+                        "name": "gse_audit_kalkhoven_bounded_telemetry_decoy_rmst_v69",
+                        "description": "Audit BK-610 non-clinical structural tissue capacity vs active status, STSG strain & 4-quarter RMST snap retention (SportRxiv 474, 1060, 500, 580).",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "declared_active": {"type": "boolean", "default": True},
+                                "practice_participation_codes": {"type": "array", "items": {"type": "string"}},
+                                "weekly_contact_loads": {"type": "array", "items": {"type": "number"}},
+                                "within_person_soreness_scores": {"type": "array", "items": {"type": "number"}},
+                                "prior_speed_drop_pct": {"type": "number", "default": 0.0},
                             },
                         },
                     },
@@ -3497,6 +3546,25 @@ class GSEIntelligenceMCPServer:
             )
 
             res = dispatch_v68_best_execution_venue(arguments)
+        elif name == "gse_evaluate_v69_sportrxiv17_gravity_rotation_conformal_decoy":
+            from intelligence.kernels.sovereign_v69_sportrxiv17_gravity_rotation_conformal_decoy_engine import (
+                evaluate_sovereign_v69_sportrxiv17_suite,
+            )
+
+            sd = int(arguments.get("seed", 20261126))
+            res = {"ok": True, **evaluate_sovereign_v69_sportrxiv17_suite(seed=sd)}
+        elif name == "gse_compute_magnet_gravity_and_short_rest_rotation_v69":
+            from intelligence.sovereign_kernel_catalog import (
+                dispatch_v69_magnet_and_short_rest,
+            )
+
+            res = dispatch_v69_magnet_and_short_rest(arguments)
+        elif name == "gse_audit_kalkhoven_bounded_telemetry_decoy_rmst_v69":
+            from intelligence.sovereign_kernel_catalog import (
+                dispatch_v69_kalkhoven_decoy_rmst,
+            )
+
+            res = dispatch_v69_kalkhoven_decoy_rmst(arguments)
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 

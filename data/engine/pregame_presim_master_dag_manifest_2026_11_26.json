@@ -1,15 +1,15 @@
 {
   "schema": "gse_pregame_presim_master_dag_manifest_v3",
   "generated_date": "2026-11-26",
-  "sovereign_version": "GSE_SOVEREIGN_MASTER_ENGINE_V68",
+  "sovereign_version": "GSE_SOVEREIGN_MASTER_ENGINE_V69",
   "counts": {
     "dag_stages": 8,
     "dag_edges": 12,
-    "active_sovereign_kernels": 625,
+    "active_sovereign_kernels": 639,
     "coaching_python_modules": 78,
     "ts_expected_metrics_modules": 68,
-    "ts_nfl_situational_modules": 85,
-    "sovereign_kernel_python_modules": 55,
+    "ts_nfl_situational_modules": 86,
+    "sovereign_kernel_python_modules": 56,
     "reasoning_layer_modules_l01_l25": 25,
     "live_breaking_news_radar_signals": 37,
     "foundational_books_and_scans": 21,
@@ -2336,6 +2336,7 @@
       "packages/prediction-engine/src/nfl/sovereign-v66-venn-abers-beta-fwl-snaptiming.ts",
       "packages/prediction-engine/src/nfl/sovereign-v67-flame-regin-trap-radar.ts",
       "packages/prediction-engine/src/nfl/sovereign-v68-slpo-marl-exchange-router.ts",
+      "packages/prediction-engine/src/nfl/sovereign-v69-sportrxiv17-gravity-rotation-decoy.ts",
       "packages/prediction-engine/src/nfl/stadium-coordinates-c33.ts",
       "packages/prediction-engine/src/nfl/tackle-probability.ts",
       "packages/prediction-engine/src/nfl/teb-avalanche-braid-overlay.ts",
@@ -2401,6 +2402,7 @@
       "intelligence/kernels/sovereign_v67_hodgerank_blacklitterman_shin_tweedie_copula_frechet.py",
       "intelligence/kernels/sovereign_v68_techrxiv15_slpo_marl_synergy_exchange_engine.py",
       "intelligence/kernels/sovereign_v68_verification_csp_yates_siegert_travel.py",
+      "intelligence/kernels/sovereign_v69_sportrxiv17_gravity_rotation_conformal_decoy_engine.py",
       "intelligence/kernels/spatial_opportunity_alpha_kernels_v5.py",
       "intelligence/kernels/spearman_epv_cqr_qrf_bytetrack_statsbomb_v41.py",
       "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py",
@@ -2633,5 +2635,5 @@
       "name": "PRISMA 2026 Bibliography, Clearance & Walk-Forward Calibration Governance"
     }
   ],
-  "manifest_sha256": "1ddcb502178975a6845a507c4e514ed53c4f6687165c9f6aae90357e7df24e8f"
+  "manifest_sha256": "8a86bf09eaa45ad62e79ff8b0fd23c9efc55d2a1bb28ece369dbf1b546139f2d"
 }

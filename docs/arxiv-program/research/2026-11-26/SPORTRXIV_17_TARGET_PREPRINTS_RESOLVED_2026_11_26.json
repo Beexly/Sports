@@ -1,0 +1,722 @@
+{
+  "schema": "gse_sportrxiv_17_target_preprints_v1",
+  "generated_at_utc": "2026-11-26T10:12:00Z",
+  "requested_count": 17,
+  "resolved_count": 17,
+  "with_abstracts_count": 17,
+  "with_years_count": 17,
+  "non_clinical_gse_scope_enforced": true,
+  "sovereign_v69_reference_outputs": {
+    "engine_tag": "GSE_SOVEREIGN_MASTER_ENGINE_V69",
+    "sportrxiv_preprints_synthesized": 17,
+    "gdrive_verification_pdfs_audited": 14,
+    "kernels_verified": [
+      "BK-605",
+      "BK-606",
+      "BK-607",
+      "BK-608",
+      "BK-609",
+      "BK-610",
+      "BK-611",
+      "BK-612"
+    ],
+    "bk605_magnet_gravity": {
+      "kernel_id": "BK-605",
+      "source_doi": "10.51224/sportrxiv.1062",
+      "magnet_receiver_index": 0,
+      "magnet_gravity_z": 1.67559,
+      "loo_compactness_yards": [
+        6.85,
+        6.05,
+        5.9,
+        6.25
+      ],
+      "gravity_scores_loo": [
+        1.55112,
+        0.81118,
+        0.730054,
+        0.95727
+      ],
+      "gravity_z_scores": [
+        1.67559,
+        -0.625883,
+        -0.878214,
+        -0.171493
+      ],
+      "circularity_shift_pct": 2.8825,
+      "validity_tier": "convergent_verified",
+      "validity_shrinkage_kappa": 0.65,
+      "base_target_shares": [
+        0.32,
+        0.24,
+        0.22,
+        0.22
+      ],
+      "adjusted_target_shares": [
+        0.299216,
+        0.247123,
+        0.227855,
+        0.225806
+      ],
+      "target_share_deltas": [
+        -0.020784,
+        0.007123,
+        0.007855,
+        0.005806
+      ],
+      "share_conservation_error": 0.0,
+      "alpha_self_yardage_suppression_bps": -207.84
+    },
+    "bk606_short_rest_rotation": {
+      "kernel_id": "BK-606",
+      "source_doi": "10.51224/sportrxiv.1059",
+      "sport": "NFL",
+      "is_short_rest": true,
+      "baseline_rotation_prob": 0.153,
+      "mass_rotation_prob": 0.245667,
+      "rotation_lift_multiple": 1.6057,
+      "squad_change_direction": "DOWNGRADE_ROTATION",
+      "sequential_kickoff_state": "SIMULTANEOUS_OR_LIVE_STAKES",
+      "headline_rest_already_priced_by_market": true,
+      "headline_rest_firewall_triggered": true,
+      "permitted_rest_game_edge": 0.0,
+      "starter_snap_share_adjusted": 0.749642,
+      "backup_snap_share_adjusted": 0.250358,
+      "conserved_snap_transfer": 0.030358
+    },
+    "bk607_mondrian_translation": {
+      "kernel_id": "BK-607",
+      "source_dois": [
+        "10.51224/sportrxiv.953",
+        "10.51224/sportrxiv.959",
+        "10.51224/sportrxiv.753"
+      ],
+      "mondrian_mode": "pooled_bridge",
+      "query_stratum": "attacking_skill",
+      "predicted_log_ratio": -0.13945,
+      "age_maturity_log_adjustment": 0.0225,
+      "conformal_q_hat_log": 0.044439,
+      "translated_point_rate": 2.305067,
+      "conformal_lower_90": 2.204876,
+      "conformal_upper_90": 2.409811,
+      "nominal_coverage_target": 0.9
+    },
+    "bk608_continuity_gate": {
+      "kernel_id": "BK-608",
+      "source_dois": [
+        "10.51224/sportrxiv.945",
+        "10.51224/sportrxiv.1056",
+        "10.51224/sportrxiv.1036"
+      ],
+      "continuity_prob": 0.52,
+      "challenger_prob": 0.63,
+      "audited_posterior_prob": 0.52,
+      "departure_trust_weight": 0.0,
+      "power_shrinkage_factor": 0.75,
+      "diverged_historical_rows": 0,
+      "diverged_challenger_win_rate": 0.5,
+      "qualitative_media_narratives_zeroed": [
+        "Champion Mindset playoff DNA"
+      ],
+      "narrative_firewall_triggered": true
+    },
+    "bk609_mcim_burst_circadian": {
+      "kernel_id": "BK-609",
+      "source_dois": [
+        "10.51224/sportrxiv.935",
+        "10.51224/srxiv.670",
+        "10.51224/sportrxiv.777",
+        "10.51224/sportrxiv.986"
+      ],
+      "morphology_r2": 0.972025,
+      "morphology_constrained": true,
+      "cdes_score": 1.391596,
+      "normalized_relative_strength_bw": 2.25,
+      "above_2_1x_bw_plateau": true,
+      "strength_speed_lift_z": 0.19875,
+      "evening_chronotype_flag": true,
+      "circadian_early_kickoff_drag_z": -0.060938,
+      "composite_explosive_index": 1.529408
+    },
+    "bk610_kalkhoven_decoy_rmst": {
+      "kernel_id": "BK-610",
+      "source_dois": [
+        "10.51224/srxiv.474",
+        "10.51224/sportrxiv.1060",
+        "10.51224/srxiv.500",
+        "10.51224/srxiv.580"
+      ],
+      "non_clinical_sports_scope_only": true,
+      "declared_active": true,
+      "bounded_practice_score": 0.427778,
+      "latent_tissue_capacity": 0.463189,
+      "stsg_monotony": 4.0,
+      "stsg_acute_strain": 2480.0,
+      "strain_surge_ratio": 1.47619,
+      "within_person_stress_z": 2.305189,
+      "quarter_survival_curve": [
+        0.776012,
+        0.602194,
+        0.46731,
+        0.362638
+      ],
+      "rmst_retained_quarters": 2.208153,
+      "rmst_retained_snap_fraction": 0.552038,
+      "structural_decoy_prob": 0.902568,
+      "decoy_over_veto": true
+    },
+    "bk611_economic_cost_loss_fair_brier": {
+      "kernel_id": "BK-611",
+      "cost_loss_alpha": 0.52380952,
+      "base_rate": 0.5,
+      "hit_rate_at_alpha": 1.0,
+      "false_alarm_rate_at_alpha": 0.25,
+      "economic_relative_value": 0.725,
+      "positive_economic_value_at_price": true,
+      "raw_brier_score": 0.175675,
+      "ferro_fair_brier_score": 0.1747239,
+      "finite_ensemble_brier_bias": 0.0009511
+    },
+    "bk612_armstrong_damped_ruiz_mos": {
+      "kernel_id": "BK-612",
+      "damped_point_forecast": 87.56557,
+      "undamped_linear_forecast": 89.76655,
+      "mos_postprocessed_forecast": 86.228896,
+      "damping_streak_reduction": 2.20098,
+      "ruiz_regime_mode": "regime_specific",
+      "interval_lower_90": 71.972265,
+      "interval_upper_90": 100.485526,
+      "interval_half_width": 14.25663
+    }
+  },
+  "records": [
+    {
+      "doi": "10.51224/sportrxiv.1062",
+      "title": "The Magnet Player: a geometric proxy for off-the-ball offensive gravity in football, from optical tracking data",
+      "authors": [
+        "Jos Mara Garca de Marina Lpez"
+      ],
+      "publication_year": 2026,
+      "abstract_excerpt": "Football analytics is good at measuring on-ball value (expected goals, expected threat, packing) and poor at measuring value off it. This work introduces a geometric proxy for the defensive attraction a player generates through positioning, computed frame by frame from 10 Hz optical tracking data: the proximity of each opponent to a player, relative to a compactness baseline that gets recalculated at every instant of the match, instead of a fixed marking radius. The idea is inspired by the shooting \"gravity\" popularized in NBA basketball with Second Spectrum's optical tracking in the mid-2010s, with a direct academic antecedent in the statistical characterization of defensive skill via spatial tracking by Franks et al. (2015). The full formula is documented and subjected to four empirical ",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/sportrxiv.1062",
+      "source_server": "sportrxiv",
+      "tag": "magnet_player_offball_gravity_loo_compactness",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 1062,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/1062",
+      "kernel_or_lane": "BK-605",
+      "openalex_id": "W7213256388",
+      "topics": [
+        "Sports Performance and Training",
+        "Sports Analytics and Performance",
+        "Sport Psychology and Performance"
+      ],
+      "oa_pdf_url": "https://sportrxiv.org/index.php/server/preprint/download/1062/2292/2167",
+      "openalex_cited_by_count": 0
+    },
+    {
+      "doi": "10.51224/srxiv.474",
+      "title": "Developing a Fundamental Theoretical Definition for Athletic Injury: Metaphysics, Logic, and Mathematics",
+      "authors": [
+        "Judd Kalkhoven"
+      ],
+      "publication_year": 2026,
+      "abstract_excerpt": "Athletic injury remains inadequately conceptualised and poorly defined. Existing definitions lack the conceptual clarity and logical coherence required to support its maturation into a scientifically meaningful and reliably investigable concept. Related constructs that are often integrated into various operational definitions, such as pain and athlete availability, are frequently conflated as fundamental criteria, producing conceptual instability through semantic vagueness, category conflation, and logical contradiction. These deficiencies in conceptual understanding have hindered the development of precise theoretical and operational frameworks capable of supporting formalisation and have, more broadly, undermined the critical scientific principles of predictability, testability, falsifiability, and reproducibility. To address this, this article employs a systematic process of metaphysical analysis and Carnapian explication, grounded in Aristotelian essentialism and classical logic, to develop a new, scientifically robust theoretical definition of athletic injury. This approach utilises well-established logico-philosophical tools such as thought experiments, boundary tests, and de",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/srxiv.474",
+      "source_server": "sportrxiv",
+      "tag": "kalkhoven_tissue_damage_vs_availability_disentangle",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 474,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/474",
+      "kernel_or_lane": "BK-610",
+      "openalex_id": "W7159959683",
+      "oa_pdf_url": "https://link.springer.com/content/pdf/10.1007/s40279-026-02418-3.pdf"
+    },
+    {
+      "doi": "10.51224/sportrxiv.1059",
+      "title": "Leagues Are Leagues: Fixture Curation and the Unauthored Calendar in the English Premier League",
+      "authors": [
+        "Sandeep Rai"
+      ],
+      "publication_year": 2026,
+      "abstract_excerpt": "Leagues derive their legitimacy from calendars that are given rather than decided: everyone plays everyone twice, and the schedule falls upon all parties alike, authored by chance and constrained only by necessity. In this paper I present what I believe to be the first systematic measurement of how far the English Premier League's calendar has departed from that principle. Diffing release-day fixture lists against as-played dates across five seasons (2021/22 to 2025/26, 1,900 matches), we find that 41.4% of fixtures were played on a different date than published, whilst the composition of that movement reveals design rather than misfortune, for unplanned rescheduling collapses from 36 to 3 per season whilst deliberate broadcast movement rises from 138 to 154. Displacement and exposure are ",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/sportrxiv.1059",
+      "source_server": "sportrxiv",
+      "tag": "rai_leagues_are_leagues_short_rest_rotation_asymmetry",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 1059,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/1059",
+      "kernel_or_lane": "BK-606",
+      "openalex_id": "W7213972175",
+      "topics": [
+        "Sports Analytics and Performance",
+        "Sociology, History and Politics of Sport",
+        "Sports, Gender, and Society"
+      ],
+      "oa_pdf_url": "https://sportrxiv.org/index.php/server/preprint/download/1059/2284/2184",
+      "openalex_cited_by_count": 0
+    },
+    {
+      "doi": "10.51224/sportrxiv.953",
+      "title": "Hierarchical Bayesian Modeling of Cross-League Performance Translation in Elite Football",
+      "authors": [
+        "Mohammad Arshan Shaikh"
+      ],
+      "publication_year": 2026,
+      "abstract_excerpt": "Predicting footballer performance following cross-league transfers is challenging when statistics derive from distinct tactical and competitive environments. We introduce a hierarchical Bayesian framework for quantifying league translation effects separately for attacking/midfield and defensive player roles. Using bridge datasets of 174 attacking and midfield transfers and 106 defensive transfers from the four major European feeder leagues (La Liga, Bundesliga, Serie A, Ligue 1) and within-Premier League transfers as a domestic baseline (2017/182022/23), we fit joint multivariate Bayesian models decomposing translation effects into league, team, and age components while capturing metric correlations via LKJ covariance structures. The primary contribution is calibrated uncertainty quantification: 90% highest density intervals enabling principled probabilistic reasoning in recruitment decision-making. Validation on two held-out, strictly cross-league transfer cohorts (attacking and midfield n = 45, defensive n = 35) demonstrates near-nominal interval coverage on attacking metrics and excellent convergence diagnostics (zero divergences, R ^ 1.005, where R ^ is the GelmanRubin potentia",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/sportrxiv.953",
+      "source_server": "sportrxiv",
+      "tag": "shaikh_hierarchical_bayesian_lkj_cross_league_translation",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 953,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/953",
+      "kernel_or_lane": "BK-607",
+      "openalex_id": "W7165168329"
+    },
+    {
+      "doi": "10.51224/sportrxiv.945",
+      "title": "Modest Judgement, High Consequence: Auditable Forecasting, Continuity Baselines, and Opportunity-Cost Risk in Elite Sport",
+      "authors": [
+        "Tyson Wellock"
+      ],
+      "publication_year": 2026,
+      "abstract_excerpt": "Sport leaders routinely make future-facing judgments. Selection, funding, retention, roster access, coaching support, and international competition starts all depend on predictions about future performance. Forecast accuracy is not the same as decision quality, but it is one auditable component of judgment quality. This Hypothesis and Theory article develops a continuity-baseline approach for benchmarking public sport forecasts and uses available forecast records to examine when expert and coach-consensus judgments add value beyond prior-season continuity. Evidence from biathlon, National Collegiate Athletic Association (NCAA) football, NCAA womens volleyball, National Basketball Association (NBA) general manager surveys, and National Football League (NFL) quarterback tiers shows a task-st",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/sportrxiv.945",
+      "source_server": "sportrxiv",
+      "tag": "wellock_continuity_baseline_divergence_audit",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 945,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/945",
+      "kernel_or_lane": "BK-608",
+      "openalex_id": "W7165966760",
+      "topics": [
+        "Sports Analytics and Performance",
+        "Sport Psychology and Performance",
+        "Forecasting Techniques and Applications"
+      ],
+      "oa_pdf_url": "https://doi.org/10.51224/sportrxiv.945",
+      "openalex_cited_by_count": 0
+    },
+    {
+      "doi": "10.51224/sportrxiv.959",
+      "title": "A Machine Learning Framework for Cross-League Per-90 Statistic Translation in Elite Football: A Comparative Model Zoo with Conformal Prediction",
+      "authors": [
+        "Mohammad Arshan Shaikh"
+      ],
+      "publication_year": 2026,
+      "abstract_excerpt": "Predicting how a footballer's per-90-minute statistics change upon transferring between leagues is a distribution shift problem: the available data for most of the 25 directional pairs among the Big Five European leagues are too sparse to support asymptotic interval estimation. We address this through two statistical contributions. First, we construct matched player bridges across seven seasons (2017/182023/24) and model the log-ratio of per-90 rates between destination and source seasons as a regression target. Second, we introduce a diagnostic-driven conformal prediction workflow in which each of three pipeline stages is motivated by quantitative diagnostics from the previous stage, including an empirical procedure for selecting the Mondrian stratification variable per statistic that gen",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/sportrxiv.959",
+      "source_server": "sportrxiv",
+      "tag": "shaikh_log_ratio_mondrian_conformal_translation",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 959,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/959",
+      "kernel_or_lane": "BK-607",
+      "openalex_id": "W7167835215",
+      "topics": [
+        "Sports Analytics and Performance",
+        "Sports Performance and Training",
+        "Forecasting Techniques and Applications"
+      ],
+      "oa_pdf_url": "https://doi.org/10.51224/sportrxiv.959",
+      "openalex_cited_by_count": 0
+    },
+    {
+      "doi": "10.51224/sportrxiv.935",
+      "title": "Residual-Based Morphological Decoupling for Individualized Kinematic Assessment in Sprint Acceleration",
+      "authors": [
+        "Wenbo Tian",
+        "Yubo Wang",
+        "Ruting Lin",
+        "Hongxian Zheng",
+        "Yaodong Yang",
+        "Wenqiang Wu"
+      ],
+      "publication_year": 2026,
+      "abstract_excerpt": "Background : Current approaches to evaluating sprint acceleration technique typically do not incorporate individual morphological characteristics, which may limit assessment accuracy across athletes with different body sizes. This study aimed to develop a morphology-adjusted framework to isolate technical execution from lower-limb morphological influences during the first five steps of sprinting. Methods : Seventy-one male 100-m sprinters performed maximal sprints while sagittal-plane kinematics were recorded using 2D videography. Three morphological predictors (absolute leg length, calf index, and lower-limb mass index) were used in ordinary least squares regression to classify 58 kinematic variables according to morphological dependency via the Morphological-Kinematic Decoupling Indicato",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/sportrxiv.935",
+      "source_server": "sportrxiv",
+      "tag": "tian_mcim_morphological_residual_sprint_cdes",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 935,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/935",
+      "kernel_or_lane": "BK-609",
+      "openalex_id": "W7165557554",
+      "topics": [
+        "Sports Performance and Training",
+        "Sports Dynamics and Biomechanics",
+        "Lower Extremity Biomechanics and Pathologies"
+      ],
+      "oa_pdf_url": "https://doi.org/10.51224/sportrxiv.935",
+      "openalex_cited_by_count": 0
+    },
+    {
+      "doi": "10.51224/srxiv.670",
+      "title": "Associations Between Dynamic Maximal Strength and Power and Linear Speed in Collegiate American Football Players: A Technical Note on Threshold Detection to Set Actionable Training Targets",
+      "authors": [
+        "Nicolas Philipp",
+        "Shayne Vial",
+        "Andrew Fry",
+        "Derek Crawford"
+      ],
+      "publication_year": 2025,
+      "abstract_excerpt": "The present technical note used novel statistical techniques to shine light on the relationship between linear speed performance and multiple predictors such as assessment highlighting lower body strength and power. Authors performed a re-analysis of a previously published dataset, comparing the statistical approaches. In previous works, a receiver operator curve analysis was performed to determine cut-off scores (i.e., thresholds) that were able to separate faster from slower athletes. In the updated statistical approach, authors performed random forest regressions followed up by partial dependence plots (PDP) to visualize the relationship between selected strength and power assessments and linear speed as the dependent variable, while holding all other predictors constant. The PDPs were ",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/srxiv.670",
+      "source_server": "sportrxiv",
+      "tag": "philipp_american_football_2_1x_bw_speed_changepoint",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 670,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/670",
+      "kernel_or_lane": "BK-609",
+      "openalex_id": "W4417005273",
+      "topics": [
+        "Sports Performance and Training",
+        "Sports Dynamics and Biomechanics",
+        "Sports injuries and prevention"
+      ],
+      "oa_pdf_url": "https://sportrxiv.org/index.php/server/preprint/download/670/1452/1366",
+      "openalex_cited_by_count": 0
+    },
+    {
+      "doi": "10.51224/sportrxiv.986",
+      "title": "Evaluating vs. Choosing Sport Risk: The Role of Traits and Circadian Typology",
+      "authors": [
+        "Serena Ceccanti",
+        "Simone Bruno",
+        "Giuseppe Peretto",
+        "Matteo Meli",
+        "Andrea Bazzani",
+        "Francy Cruz Sanabria",
+        "Ugo Faraguna"
+      ],
+      "publication_year": 2026,
+      "abstract_excerpt": "Objective: Risk perception and risk-taking propensity are primary determinants of sport participation, yet how individual differences shape sport-specific risk evaluation remains under-explored. This study developed an epidemiologically informed classification of 46 sports into low-, medium-, and high-risk tiers and examined how individuals perceive sport-related risk and whether circadian typology influences risk perception and sport participation. Methods: A cohort of 136 participants (67 males; age = 30 12) completed the Domain-Specific Risk-Taking (DOSPERT) Scale, the reduced MorningnessEveningness Questionnaire (rMEQ), and subjective risk ratings for the 46 classified sports. Results: Subjective risk assessments showed high concordance with the objective classification (Spearman's = 0",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/sportrxiv.986",
+      "source_server": "sportrxiv",
+      "tag": "ceccanti_rmeq_circadian_typology_high_risk_sport",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 986,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/986",
+      "kernel_or_lane": "BK-609",
+      "openalex_id": "W7169883570",
+      "topics": [
+        "Adventure Sports and Sensation Seeking",
+        "Recreation, Leisure, Wilderness Management",
+        "Sport Psychology and Performance"
+      ],
+      "oa_pdf_url": "https://doi.org/10.51224/sportrxiv.986",
+      "openalex_cited_by_count": 0
+    },
+    {
+      "doi": "10.51224/sportrxiv.777",
+      "title": "Sex difference in muscle strength relative to body mass: a meta-analysis",
+      "authors": [
+        "James Nuzzo",
+        "Matheus Pinto"
+      ],
+      "publication_year": 2026,
+      "abstract_excerpt": "On average, human males have greater body masses and generate more muscle force than human females, and body mass and muscle strength correlate. Normalizing muscle strength to body mass (strength-to-body mass ratio) might mathematically eliminate the sex difference in strength, but this has not been examined on a large scale. Here, we conducted a meta-analysis to determine if a sex difference exists in the strength-to-body mass ratio. We identified 78 studies that reported a total 352 effects comparing mean strength-to-body mass ratios in males and females. The total sample was 122,434 (61,042 males, 61,392 females). Grip strength was the most common test (21.9% of effects). The strength-to-body mass ratio was 25% greater in males than females (response ratio = 1.25 (95% prediction interva",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 1,
+      "url": "https://doi.org/10.51224/sportrxiv.777",
+      "source_server": "sportrxiv",
+      "tag": "nuzzo_pinto_allometric_strength_body_mass_meta_122k",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 777,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/777",
+      "kernel_or_lane": "BK-609",
+      "openalex_id": "W7139981475",
+      "topics": [
+        "Sports Performance and Training",
+        "Sex and Gender in Healthcare",
+        "Muscle Physiology and Disorders"
+      ],
+      "oa_pdf_url": "https://doi.org/10.51224/sportrxiv.777",
+      "openalex_cited_by_count": 2
+    },
+    {
+      "doi": "10.51224/srxiv.500",
+      "title": "Validity evidence of sample time series graphs for American Football athletes",
+      "authors": [
+        "Mrcio Fernando Tasinafo Jnior",
+        "Leonardo Santos Lopes Da Silva",
+        "Leonardo da Silva Gonalves",
+        "Andr Pereira Dos Santos",
+        "Pedro Pugliesi Abdalla",
+        "Dalmo Roberto Lopes Machado"
+      ],
+      "publication_year": 2025,
+      "abstract_excerpt": "American football is a high-contact sport characterized by intermittent bouts of intense physical activities. Effective monitoring of training stress is critical for optimizing athletic performance and minimizing injury risk in this demanding sport. Our objective in this observational study was to investigate the validity of evidence of Sample Time Series Graphs (STSG) as a multifactorial stress monitoring tool in Brazilian American football athletes. Thirty-eight athletes underwent anthropometric evaluations, and pre- and post-competition assessments, including STSG, Daily Analysis of Life Demands for Athletes (DALDA), Session Rating of Perceived Exertion (sRPE-TL), and motor performance tests. STSG's internal structure was verified through exploratory factor analysis and Cronbach's alpha",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/srxiv.500",
+      "source_server": "sportrxiv",
+      "tag": "tasinafo_american_football_stsg_monotony_strain",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 500,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/500",
+      "kernel_or_lane": "BK-610",
+      "openalex_id": "W4406057342",
+      "topics": [
+        "Sports Performance and Training",
+        "Sport Psychology and Performance",
+        "Sports injuries and prevention"
+      ],
+      "oa_pdf_url": "https://doi.org/10.51224/srxiv.500",
+      "openalex_cited_by_count": 0
+    },
+    {
+      "doi": "10.51224/sportrxiv.842",
+      "title": "Data rich but knowledge poor? The Data-CAPS framework to support data-informed practice and research in high-performance sport",
+      "authors": [
+        "Neil Bezodis",
+        "Sam Jones",
+        "Julia Powles",
+        "Liam Kilduff",
+        "Jocelyn Mara",
+        "Daniel Farmer",
+        "Dave Thomas",
+        "Helen Bayne"
+      ],
+      "publication_year": 2026,
+      "abstract_excerpt": "The collection and analysis of data continues to be increasingly prevalent in high-performance sport. However, the transformation of data into valuable knowledge that informs performance decisions can be limited for many reasons. We therefore present the Data Collection and Analysis for Performance in Sport (Data-CAPS) framework to support the adoption of a data-informed approach to improving athlete performance. The Data-CAPS framework is the first to span the entire data lifecycle in sporting applications and is underpinned by four fundamental considerations throughout: 1) athlete-centred design, 2) being data-informed, not data-driven, 3) the need to integrate expertise from sports and data domains, and 4) ensuring validity. The framework therefore considers the importance of conditions",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/sportrxiv.842",
+      "source_server": "sportrxiv",
+      "tag": "bezodis_data_caps_4stage_10component_governance",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 842,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/842",
+      "kernel_or_lane": "GOVERNANCE_DATA_CAPS",
+      "openalex_id": "W7159868427",
+      "topics": [
+        "Sport Psychology and Performance",
+        "Sports Performance and Training",
+        "Sports Analytics and Performance"
+      ],
+      "oa_pdf_url": "https://sportrxiv.org/index.php/server/preprint/download/842/1796/1717",
+      "openalex_cited_by_count": 0
+    },
+    {
+      "doi": "10.51224/sportrxiv.1060",
+      "title": "Deterministic Human Structural-Health Monitoring Under Bounded-Telemetry Release: A simulated multi-cohort pathway evaluation of retained time, burden reallocation, and evidence-governed safety inference",
+      "authors": [
+        "Martaize Fails"
+      ],
+      "publication_year": 2026,
+      "abstract_excerpt": "Background. Human safety systems in sport and load-bearing work face a paradox. The more a system can observe bodily state, the more it may also expose the person being protected. Current evaluation habits often emphasize external load, internal load, readiness scores, or post-event reporting, while leaving three scientific questions under-tested: whether a system changes the pathway of structural-load accumulation, whether it makes managed burden visible rather than hidden, and whether public review can occur without raw trajectory exposure. Objective. This study evaluates LAKANA Sovereign Structural Intelligence (SSI) as a deterministic structural-load inference framework. The aim is not to claim clinical validation or field injury prevention. The aim is to test, inside a declared simula",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/sportrxiv.1060",
+      "source_server": "sportrxiv",
+      "tag": "fails_bounded_telemetry_rmst_structural_load_nonclinical",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 1060,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/1060",
+      "kernel_or_lane": "BK-610",
+      "openalex_id": "W7212021563",
+      "topics": [
+        "Sports injuries and prevention",
+        "Physical Activity and Health",
+        "Sports Performance and Training"
+      ],
+      "oa_pdf_url": "https://sportrxiv.org/index.php/server/preprint/download/1060/2285/2160",
+      "openalex_cited_by_count": 0
+    },
+    {
+      "doi": "10.51224/sportrxiv.1056",
+      "title": "\"Once You Get a Taste of Greatness, It's an Unquenchable Desire\": A Reflexive Thematic Analysis of Elite Champion Mindset in Digital Sports Media Discourse",
+      "authors": [
+        "Marlon Melville"
+      ],
+      "publication_year": 2026,
+      "abstract_excerpt": "Background and Aim: The psychological architecture of elite athletic excellence has been examined extensively through interview-based methodologies; however, the use of long-form digital media interviews as qualitative data sources in sport psychology remains underexplored. This study aimed to examine the psychological mindset constructs that elite, multi-championship professional athletes retrospectively identify as central to their performance excellence, as expressed in public digital media discourse. Methods: A reflexive thematic analysis (Braun & Clarke, 2006, 2019) was applied to transcripts from four episodes of the Champion Mindset YouTube series. Purposive sampling yielded four male elite champions: Tom Brady (NFL; seven Super Bowl championships), Shannon Sharpe (NFL; three Super ",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/sportrxiv.1056",
+      "source_server": "sportrxiv",
+      "tag": "melville_champion_mindset_media_narrative_zero_weight",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 1056,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/1056",
+      "kernel_or_lane": "FIREWALL_MEDIA_NARRATIVE",
+      "openalex_id": "W7205708146",
+      "topics": [
+        "Sport Psychology and Performance",
+        "Grit, Self-Efficacy, and Motivation",
+        "Motivation and Self-Concept in Sports"
+      ],
+      "oa_pdf_url": "https://doi.org/10.51224/sportrxiv.1056",
+      "openalex_cited_by_count": 0
+    },
+    {
+      "doi": "10.51224/srxiv.580",
+      "title": "Exploring within-person relationships of stress, anxiety, individual and communal coping in injury prevention: A longitudinal study in young elite male rugby union players",
+      "authors": [
+        "Ocane Bernard",
+        "Christophe Angot",
+        "Guillaume Martinent",
+        "Emilie Pt"
+      ],
+      "publication_year": 2026,
+      "abstract_excerpt": "Objectives Sports injuries have significant physical and psychological impacts on elite athletes. While individual coping strategies have been linked to injury risk, the role of communal coping within teams remains understudied. The aim of the study was to examine how perceived stress, trait anxiety, and individual and communal coping strategies predict sports injuries in young elite rugby union players over a competitive half-season. Methods 148 French elite male rugby union players ( M age = 19.14 years, SD age = 0.98 years), from eight rugby union training centres, completed an online questionnaire once a month over a four-month period (i.e., February-May 2024) measuring perceived stress, anxiety intensity, and individual and communal coping. Sports injuries were tracked throughout the period based on the player's ratio of time lost due to injury. Results Results of the multilevel analyses showed that perceived stress and anxiety intensity were associated to individual (i.e., disengagement-oriented coping) and communal coping (i.e., problem-focused communal efforts, communal management of emotions, communal-goal withdrawal). Disengagement-oriented coping mediated the relationshi",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/srxiv.580",
+      "source_server": "sportrxiv",
+      "tag": "bernard_within_person_stress_coping_injury_mediation",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 580,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/580",
+      "kernel_or_lane": "BK-610",
+      "openalex_id": "W7160063432",
+      "oa_pdf_url": "https://sportrxiv.org/index.php/server/preprint/download/580/1242/1160"
+    },
+    {
+      "doi": "10.51224/sportrxiv.1036",
+      "title": "Experiences Conducting Randomised Controlled Trials in Sport &amp; Exercise Science as an Early Career Researcher: An Opinion Paper",
+      "authors": [
+        "Louise Marvin",
+        "Russell Rayner",
+        "Carissa Gardiner",
+        "Emma Petancevski",
+        "Job Fransen"
+      ],
+      "publication_year": 2026,
+      "abstract_excerpt": "Randomised controlled trials (RCTs) are regarded as the gold standard for evaluating interventions in sport and exercise science, yet conducting adequately powered trials remains a persistent challenge, particularly for early career researchers (ECRs). Difficulties recruiting and retaining participants frequently compromise statistical power, threaten study validity, and contribute to research waste. While these challenges are well recognised, relatively little attention has been given to the practical realities of conducting RCTs from the perspective of ECRs. This current opinion combines a narrative review of the existing literature with reflections from four contrasting RCTs undertaken by ECRs to examine the practical, methodological and institutional barriers to successful trial delive",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/sportrxiv.1036",
+      "source_server": "sportrxiv",
+      "tag": "marvin_fransen_small_sample_rct_power_shrinkage",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 1036,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/1036",
+      "kernel_or_lane": "GOVERNANCE_RCT_SHRINKAGE",
+      "openalex_id": "W7203910415",
+      "topics": [
+        "Meta-analysis and systematic reviews",
+        "Ethics in Clinical Research",
+        "Statistical Methods in Clinical Trials"
+      ],
+      "oa_pdf_url": "https://sportrxiv.org/index.php/server/preprint/download/1036/2214/2098",
+      "openalex_cited_by_count": 0
+    },
+    {
+      "doi": "10.51224/sportrxiv.753",
+      "title": "Understanding Basketball Practitioners Perspectives on Maturity Bias and the Selection of Youth Players in the Early Stages of the Talent Pathway",
+      "authors": [
+        "Corey Butcher",
+        "Job Fransen",
+        "Frederick Rohan Walker",
+        "Mitchell Smith"
+      ],
+      "publication_year": 2026,
+      "abstract_excerpt": "Objectives : This study aimed to apply the key considerations of the theory of planned behaviour (TPB) to better understand Australian youth basketball practitioners awareness and perspectives on the potential inclusion of strategies such as bio-banding and player labelling within their selection processes. Methods : 77 Australian local and regional youth basketball practitioners completed an anonymous online survey via QuestionPro. The survey contained 30 items across ten blocks, aligned with TPB constructs. Quantitative data were summarised using descriptive statistics and consistency of key constructs was assessed using Cronbachs alpha. Qualitative responses from the open-ended items were analysed using conventional content analysis. Results : Most participants agreed that biological ma",
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "publisher": "University of Ottawa Library",
+      "is_referenced_by_count": 0,
+      "url": "https://doi.org/10.51224/sportrxiv.753",
+      "source_server": "sportrxiv",
+      "tag": "butcher_fransen_maturity_bias_bio_banding_pathway",
+      "prompt_injection_stripped": false,
+      "learn_and_reason_only": true,
+      "sportrxiv_id": 753,
+      "sportrxiv_view_url": "https://sportrxiv.org/index.php/server/preprint/view/753",
+      "kernel_or_lane": "BK-607",
+      "openalex_id": "W7133296243",
+      "topics": [
+        "Sport Psychology and Performance",
+        "Sports Performance and Training",
+        "Recreational Sport and Physical Activity"
+      ],
+      "oa_pdf_url": "https://doi.org/10.51224/sportrxiv.753",
+      "openalex_cited_by_count": 1
+    }
+  ]
+}

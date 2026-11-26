@@ -524,3 +524,69 @@ def write_trainer_feed_jsonl(
         "records_written": len(lines),
         "file_sha256": hashlib.sha256(payload.encode("ascii")).hexdigest(),
     }
+
+
+def evaluate_sportrxiv_data_caps_and_evidence_gate(
+    *,
+    feature_id: str,
+    athlete_centred_context: bool = True,
+    domain_football_mechanism_documented: bool = True,
+    cross_domain_math_paired: bool = True,
+    validity_tier: str = "construct_only",
+    study_sample_size: int = 100,
+    rct_prior_n0: int = 40,
+    qualitative_media_narrative_only: bool = False,
+) -> dict[str, Any]:
+    """Evaluate SportRxiv 842 Data-CAPS lifecycle readiness, SportRxiv 1036 small-N RCT shrinkage,
+    and SportRxiv 1056 qualitative media-narrative zero-weight guard.
+    """
+    fid, _ = sanitize_untrusted_text(str(feature_id or "unnamed_feature"), max_len=120)
+    pillars = {
+        "athlete_centred_context": bool(athlete_centred_context),
+        "data_informed_not_blind_data_driven": bool(domain_football_mechanism_documented),
+        "sports_and_data_expertise_integrated": bool(cross_domain_math_paired),
+        "validity_explicitly_tiered": str(validity_tier or "").strip().lower()
+        in {"construct_only", "convergent_verified", "predictive_oos_calibrated"},
+    }
+    pillars_passed = sum(1 for v in pillars.values() if v)
+    tier_norm = str(validity_tier or "construct_only").strip().lower()
+    validity_mult = {
+        "construct_only": 0.35,
+        "convergent_verified": 0.65,
+        "predictive_oos_calibrated": 1.00,
+    }.get(tier_norm, 0.0)
+
+    n_eff = max(0, int(study_sample_size))
+    n0 = max(1, int(rct_prior_n0))
+    power_shrinkage = n_eff / (n_eff + n0)
+
+    if qualitative_media_narrative_only or pillars_passed < 4:
+        effective_weight_cap = 0.0
+        status = (
+            "ZERO_WEIGHT_QUALITATIVE_MEDIA_NARRATIVE"
+            if qualitative_media_narrative_only
+            else "HOLD_DATA_CAPS_INCOMPLETE"
+        )
+    else:
+        effective_weight_cap = round(validity_mult * power_shrinkage, 6)
+        status = (
+            "STAGE5_ELIGIBLE"
+            if tier_norm == "predictive_oos_calibrated" and n_eff >= 40
+            else "SHADOW_OR_SHRUNK_PRIOR"
+        )
+
+    return {
+        "feature_id": fid,
+        "source_dois": [
+            "10.51224/sportrxiv.842",
+            "10.51224/sportrxiv.1036",
+            "10.51224/sportrxiv.1056",
+        ],
+        "data_caps_pillars": pillars,
+        "data_caps_pillars_passed": pillars_passed,
+        "validity_tier": tier_norm,
+        "rct_power_shrinkage": round(power_shrinkage, 6),
+        "effective_weight_cap": effective_weight_cap,
+        "governance_status": status,
+    }
+

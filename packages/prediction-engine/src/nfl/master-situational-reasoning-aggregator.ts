@@ -156,6 +156,11 @@ import {
   type SovereignV68BundleSummary,
   type SovereignV68Input,
 } from "./sovereign-v68-slpo-marl-exchange-router.js";
+import {
+  evaluateSovereignV69Bundle,
+  type SovereignV69OverlayBundleResult,
+  type SovereignV69OverlayInput,
+} from "./sovereign-v69-sportrxiv17-gravity-rotation-decoy.js";
 
 export const FAMILY_NAMES = [
   "pressure",
@@ -708,6 +713,8 @@ export interface OverlayInput {
   sovereignV67Input?: SovereignV67Input;
   /** Optional Stream 15T Sovereign V68 Pinsker Vig Floor, SLPO Abstain, COMA MARL, NMF Synergy & Exchange Router input. */
   sovereignV68Input?: SovereignV68Input;
+  /** Optional Stream 15U Sovereign V69 SportRxiv-17 Magnet Gravity, Short-Rest Rotation, Continuity & Decoy RMST input. */
+  sovereignV69Input?: SovereignV69OverlayInput;
 }
 
 export interface OverlayResult {
@@ -744,6 +751,7 @@ export interface OverlayResult {
   sovereignV66PropsResult?: SovereignV66PropsBundleSummary;
   sovereignV67Result?: ReturnType<typeof evaluateSovereignV67Bundle>;
   sovereignV68Result?: SovereignV68BundleSummary;
+  sovereignV69Result?: SovereignV69OverlayBundleResult;
   orthogonalization: OrthogonalizationResult;
   independentEdgeDecision: "SPEAK" | "PASS";
   publishAllowed: boolean;
@@ -969,7 +977,20 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
   const radarBlocked = liveBreakingNewsRadar?.blockBackingTeam === true;
   const v63DagBlocked = sovereignV63Result?.dagHalted === true;
   const v64JanusBlocked = sovereignV64Result?.janusDivergenceHalt === true;
+  const sovereignV69Result = input.sovereignV69Input
+    ? evaluateSovereignV69Bundle(input.sovereignV69Input)
+    : undefined;
+  if (sovereignV69Result && !sovereignV69Result.decoyOverVetoTriggered) {
+    familyDeltas = {
+      ...familyDeltas,
+      restFatigue: addFamily(
+        familyDeltas.restFatigue,
+        sovereignV69Result.netProbabilityDelta * 0.25,
+      ),
+    };
+  }
   const v68AutoBlocked = sovereignV68Result?.automationBiasQuarantined === true;
+  const v69DecoyBlocked = sovereignV69Result?.decoyOverVetoTriggered === true;
   const result: OverlayResult = {
     streamCalls: calls,
     universal360AndDeepKernels: evaluateUniversalNfl360MetricAndSituationalDossier(
@@ -988,6 +1009,7 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
     ...(sovereignV66PropsResult ? { sovereignV66PropsResult } : {}),
     ...(sovereignV67Result ? { sovereignV67Result } : {}),
     ...(sovereignV68Result ? { sovereignV68Result } : {}),
+    ...(sovereignV69Result ? { sovereignV69Result } : {}),
     orthogonalization: orthogonalizeAndShrink(familyDeltas, input.marketAnchorProb, {
       correlationMatrix:
         input.correlationMatrix ?? CORPUS_REGULARIZED_SIX_FAMILY_CORRELATION_MATRIX,
@@ -1003,7 +1025,8 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
       !radarBlocked &&
       !v63DagBlocked &&
       !v64JanusBlocked &&
-      !v68AutoBlocked,
+      !v68AutoBlocked &&
+      !v69DecoyBlocked,
     feedRecord: { feedPath: "", lineBytes: 0, inputHash: "", streamId: "", scrubbed: false },
   };
 
@@ -1251,6 +1274,15 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
     );
   } else {
     mark("15T:evaluateSovereignV68Bundle", false, "no sovereignV68Input supplied");
+  }
+  if (sovereignV69Result) {
+    mark(
+      "15U:evaluateSovereignV69Bundle",
+      true,
+      `rot=${sovereignV69Result.shortRestRotation.massRotationProb.toFixed(3)} rmst=${sovereignV69Result.decoyRmst.rmstRetainedSnapFraction.toFixed(3)} decoyVeto=${sovereignV69Result.decoyOverVetoTriggered}`,
+    );
+  } else {
+    mark("15U:evaluateSovereignV69Bundle", false, "no sovereignV69Input supplied");
   }
 
   const canonicalInputs = {
