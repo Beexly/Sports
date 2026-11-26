@@ -36,7 +36,12 @@ export async function GET(request: Request): Promise<NextResponse> {
   const live = await Promise.all(
     ALL_SPORTS.map(async (sport) => {
       try {
-        const r = await fetchScoresMultiSource(sport);
+        const r = await Promise.race([
+          fetchScoresMultiSource(sport),
+          new Promise<never>((_, reject) =>
+            setTimeout(() => reject(new Error(`probe timeout 25s: ${sport}`)), 25_000),
+          ),
+        ]);
         return {
           sport,
           chain: [...scoreSourceChain(sport)],
