@@ -633,6 +633,49 @@ class GSESovereignMasterEngine:
 
         return run_v66_props_engine_showcase(seed=seed)
 
+    def system_readiness_snapshot_v67(self) -> Dict[str, Any]:
+        """Return extended Sovereign V67 FLAME Incremental Cholesky, FLA Gated Delta-Rule Regime Memory,
+        YARA-AST Bookmaker Trap Radar, Regin TreeNav Anti-Skip & Rounds-to-Done, Cryptographic Stage
+        Provenance Drift Chain & Pro LTV / Non-Dilutive Funding Optimizer (613 kernels, Surfaces 1..28).
+        """
+        base66p = self.system_readiness_snapshot_v66_props()
+        v67_path = (
+            REPO_ROOT
+            / "intelligence"
+            / "kernels"
+            / "sovereign_v67_flame_regin_yara_trap_radar_engine.py"
+        )
+        v67_quarantine_path = (
+            REPO_ROOT
+            / "docs"
+            / "data-sources"
+            / "research"
+            / "2026-11-26"
+            / "sovereign_v67_26url_disambiguation_and_quarantine_2026_11_26.json"
+        )
+        return {
+            **base66p,
+            "engine_v67": "GSE_SOVEREIGN_MASTER_ENGINE_V67",
+            "active_kernels_through_v67": 619,
+            "surfaces_exposed_count": 28,
+            "v67_kernel_module_present": v67_path.is_file(),
+            "v67_26url_quarantine_present": v67_quarantine_path.is_file(),
+        }
+
+    def evaluate_v67_flame_regin_trap_radar(
+        self,
+        seed: int = 20261126,
+    ) -> Dict[str, Any]:
+        """Surface 28: Sovereign V67 FLAME Incremental Cholesky, FLA Gated Delta-Rule Subspace Erasure,
+        YARA-AST Bookmaker Trap Radar, Regin TreeNav Anti-Skip / Rounds-to-Done, Cryptographic Stage
+        Provenance Drift Chain & Pro Retention LTV / Non-Dilutive Grant Scorer (BK-587..BK-592).
+        """
+        from intelligence.kernels.sovereign_v67_flame_regin_yara_trap_radar_engine import (
+            run_v67_flame_regin_trap_radar_showcase,
+        )
+
+        return run_v67_flame_regin_trap_radar_showcase(seed=seed)
+
 
     def evaluate_v59_out_of_box_multisport_and_22x8(self) -> Dict[str, Any]:
         """Surface 19: Sovereign V59 Out-of-the-Box NFL Mechanisms (Split-EPA Kill-Line -186.4 bps,

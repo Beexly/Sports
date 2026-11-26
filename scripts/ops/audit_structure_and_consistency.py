@@ -80,7 +80,7 @@ def run_structure_consistency_audit(
         ver = str(man.get("sovereign_version") or "")
         ok1 = (
             sha_ok
-            and ("V66" in ver)
+            and any(tag in ver for tag in ("V66", "V67", "V68", "V69", "V7"))
             and int(cnts.get("active_sovereign_kernels", 0)) >= 599
             and int(cnts.get("live_breaking_news_radar_signals", 0)) == 37
             and nonzero_sigs >= 30

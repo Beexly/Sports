@@ -1,0 +1,93 @@
+{
+  "schema": "gse_sovereign_v67_26url_disambiguation_and_quarantine_v1",
+  "date": "2026-11-26",
+  "engine_version": "GSE_SOVEREIGN_MASTER_ENGINE_V67",
+  "kernels_synthesized": "BK-587..BK-592",
+  "total_urls_submitted": 26,
+  "tier_counts": {
+    "TIER_1_PERMISSIVE_OPEN_SOURCE_CONSTRUCTIVE_GEMS": 6,
+    "TIER_2_DEFENSIVE_DETECTION_TAXONOMY_ONLY": 4,
+    "TIER_3_HARD_QUARANTINED_OFFENSIVE_OR_DEAD": 16
+  },
+  "tier_1_constructive_permissive_sources": [
+    {
+      "url": "https://github.com/flame",
+      "identity": "Science of High-Performance Computing (FLAME Group, UT Austin - libflame / BLIS)",
+      "license": "BSD-3-Clause",
+      "kernel_wired": "BK-587",
+      "synthesis": "2x2 partitioned formal loop-invariant incremental Cholesky update and hyperbolic Givens LOWO downdate (O(k * p^2) weekly walk-forward ridge with machine-epsilon 2.22e-16 parity)."
+    },
+    {
+      "url": "https://github.com/fla-org/flame",
+      "identity": "Flame: Flash Linear Attention Model Training Framework (Zhang & Yang 2025)",
+      "license": "MIT",
+      "kernel_wired": "BK-588",
+      "synthesis": "Linear-time O(T) Gated Delta-Rule Householder subspace erasure (S_t = alpha_t * S_{t-1} * (I - beta_t * k_t * k_t^T) + beta_t * v_t * k_t^T) + Warmup-Stable-Decay (WSD) seasonal schedule (-96.73% post-shock MSE vs scalar EWMA)."
+    },
+    {
+      "url": "https://github.com/caiuswang/regin",
+      "identity": "Regin v0.4.0 Agent Harness Workbench (Spec -> Run -> Watch -> Count)",
+      "license": "MIT",
+      "kernel_wired": "BK-590 / BK-591",
+      "synthesis": "4-tier task triage router (Visual/Small/Normal/Large), Rounds-to-Done (RtD = 1 + walkbacks) defect ledger, 5-section formal spec notation, and topic-graph source-hash drift detection."
+    },
+    {
+      "url": "https://github.com/caiuswang/regin/blob/master/regin-plugin/plugins/regin-agents/skills/goal-verified-treenav/SKILL.md",
+      "identity": "Regin Goal-Verified TreeNav Skill",
+      "license": "MIT",
+      "kernel_wired": "BK-590",
+      "synthesis": "Hierarchical subsystem lesson tree navigation (stage0..stage5 + storefront) with non-forgeable trace-span Anti-Skip Recall Receipt verification (PASS / FAIL / INCONCLUSIVE)."
+    },
+    {
+      "url": "https://github.com/pawelmalak/flame",
+      "identity": "Flame Self-Hosted Operator Startpage & Application Hub",
+      "license": "MIT",
+      "kernel_wired": "Operator Command Surface",
+      "synthesis": "Single-pane health/grant-deadline hub & _FILE secret-precedence hygiene."
+    },
+    {
+      "url": "https://github.com/ritua2/greyfish",
+      "identity": "Greyfish Portable Cloud Storage",
+      "license": "BSD-3-Clause",
+      "kernel_wired": "Multi-Region Volume Sync",
+      "synthesis": "Content-addressed checkpoint synchronization across Runpod 100 GB free global volume and Cloudflare R2."
+    }
+  ],
+  "tier_2_defensive_blue_team_taxonomy_abstractions": [
+    {
+      "url": "https://github.com/Yara-Rules/rules/blob/master/malware/APT_Equation.yar",
+      "abstraction": "Deterministic multi-predicate boolean signature matching (k of ($ind_*) and not $exempt_*) re-applied as BK-589 Bookmaker Trap Radar over sportsbook market anomalies."
+    },
+    {
+      "url": "https://attack.mitre.org/techniques/T1056/001/",
+      "abstraction": "Structured Tactic -> Technique -> Indicator -> Mitigation taxonomy (TRAP-T1001..T1006) plus strict defensive credential hygiene (zero CLI argv / plaintext repo keys)."
+    },
+    {
+      "url": "https://www.securityweek.com/researchers-detail-regin-attack-platform-modules/",
+      "abstraction": "Blue-team defensive lesson: enforce cryptographic SHA-256 stage-to-stage manifest chaining (BK-591) so tampered or stale upstream artifacts never enter Stage 5."
+    },
+    {
+      "url": "https://www.huntress.com/threat-library/malware/duqu",
+      "abstraction": "Blue-team defensive lesson: zero-persistence secret handling (0600 untracked .env.local / KMS only; rotate any unencrypted cloud env vars)."
+    }
+  ],
+  "tier_3_hard_quarantined_offensive_or_dead_urls": [
+    "https://github.com/fortra/impacket/blob/master/examples/mimikatz.py",
+    "https://github.com/cobalt-strike",
+    "https://github.com/topics/cobaltstrike-cna?l=c&o=desc&s=updated",
+    "https://cobalt-strike.github.io/community_kit/",
+    "https://github.com/topics/cobaltstrike?o=desc&s=updated",
+    "https://github.com/rapid7/metasploit-framework",
+    "https://github.com/topics/metasploit-framework",
+    "https://github.com/topics/metasploit-termux-installer",
+    "https://github.com/jaredxx1/grayfish",
+    "https://github.com/grey-fish",
+    "https://github.com/loneicewolf/fanny.bmp/",
+    "https://github.com/loneicewolf/KernelMode-Code/blob/master/README.md",
+    "https://github.com/LycaonIndustries/Regin",
+    "https://github.com/ohjeongwook/Publications/blob/master/Duqu%202.0%20Win32k%20Exploit%20Analysis.pdf",
+    "https://github.com/loneicewolf/DUQU",
+    "https://github.com/mstfknn/malware-sample-library"
+  ],
+  "quarantine_enforcement": "HARD_QUARANTINE_OFFENSIVE_EXCLUDED: Zero bytes cloned, downloaded, imported, or executed from any Tier-3 offensive/phishing/exploit/malware repository."
+}

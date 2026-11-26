@@ -157,6 +157,7 @@ class GSEIntelligenceMCPServer:
         include_openalex_extensions: bool = False,
         include_v67_extensions: bool = False,
         include_v68_research_extensions: bool = False,
+        include_v68_trap_radar_extensions: bool = False,
     ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {
@@ -1507,6 +1508,38 @@ class GSEIntelligenceMCPServer:
                             "properties": {
                                 "query": {"type": "string", "default": "nfl"},
                                 "limit": {"type": "integer", "default": 5},
+                            },
+                        },
+                    },
+                ]
+            )
+        if include_v68_trap_radar_extensions:
+            tools.extend(
+                [
+                    {
+                        "name": "gse_evaluate_v67_flame_regin_trap_radar",
+                        "description": "Execute Sovereign FLAME Partitioned Incremental Cholesky, FLA Gated Delta-Rule Regime Memory, YARA-AST Bookmaker Trap Radar, Regin TreeNav Anti-Skip / Rounds-to-Done, Cryptographic Stage Provenance Chain & Pro LTV / Non-Dilutive Grant Scorer.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "seed": {"type": "integer", "default": 20261126},
+                            },
+                        },
+                    },
+                    {
+                        "name": "gse_scan_candidate_trap_radar_v67",
+                        "description": "Scan a sportsbook game or player prop candidate against the 6-Technique YARA-AST Bookmaker Trap Radar (TRAP-T1001..T1006) and emit human-safe customer football badges.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "side": {"type": "string", "default": "OVER"},
+                                "american_odds": {"type": "integer", "default": -115},
+                                "is_moneyline": {"type": "boolean", "default": False},
+                                "is_questionable": {"type": "boolean", "default": False},
+                                "limited_or_dnp_practice": {"type": "boolean", "default": False},
+                                "line_shaded_below_l4_pct": {"type": "number", "default": 0.0},
+                                "public_ticket_pct": {"type": "number", "default": 0.50},
+                                "line_move_toward_side": {"type": "number", "default": 0.0},
                             },
                         },
                     },
@@ -3343,6 +3376,19 @@ class GSEIntelligenceMCPServer:
                 str(arguments.get("query") or "nfl"),
                 limit=int(arguments.get("limit", 5)),
             )
+        elif name == "gse_evaluate_v67_flame_regin_trap_radar":
+            from intelligence.kernels.sovereign_v67_flame_regin_yara_trap_radar_engine import (
+                run_v67_flame_regin_trap_radar_showcase,
+            )
+
+            sd = int(arguments.get("seed", 20261126))
+            res = {"ok": True, **run_v67_flame_regin_trap_radar_showcase(seed=sd)}
+        elif name == "gse_scan_candidate_trap_radar_v67":
+            from intelligence.kernels.sovereign_v67_flame_regin_yara_trap_radar_engine import (
+                bk589_yara_ast_bookmaker_trap_radar,
+            )
+
+            res = {"ok": True, **bk589_yara_ast_bookmaker_trap_radar(arguments)}
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 

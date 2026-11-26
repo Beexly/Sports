@@ -1,9 +1,9 @@
 {
   "schema": "gse.master_presim_graph_audit.v2",
-  "generated_at_utc": "2026-11-26T06:39:51.709097+00:00",
+  "generated_at_utc": "2026-11-26T08:33:41.972806+00:00",
   "equations_and_kernels": {
-    "max_bk_id": 586,
-    "distinct_bk_ids_count": 262,
+    "max_bk_id": 592,
+    "distinct_bk_ids_count": 268,
     "ts_thousand_equation_total": 10414,
     "ts_load_bearing_count": 8242,
     "ts_categories": {
@@ -644,14 +644,15 @@
     "15P:evaluateSovereignV64SurvivalMurphyDcBtUkf",
     "15Q:evaluateSovereignV66VennAbersBetaFwlBundle",
     "15R:evaluateSovereignV66PropsBundle",
+    "15S:evaluateSovereignV67Bundle",
     "14E:emitMindFeedRecord"
   ],
   "python_tier_summary": {
     "intelligence.kernels": {
-      "total": 51,
-      "RECEIPT_OR_OFFLINE_ONLY": 29,
+      "total": 53,
+      "RECEIPT_OR_OFFLINE_ONLY": 30,
       "ACTIVE_V61": 9,
-      "ACTIVE_STAGE0_5": 12,
+      "ACTIVE_STAGE0_5": 13,
       "ORPHAN_QUEUE": 1
     },
     "intelligence.coaching": {
@@ -683,8 +684,8 @@
   },
   "ts_summary": {
     "nfl": {
-      "total": 86,
-      "ACTIVE_TS_RUNNER": 25,
+      "total": 87,
+      "ACTIVE_TS_RUNNER": 26,
       "REGISTERED_BRIDGE_ONLY": 58,
       "STANDALONE_OR_INTERNAL": 3
     },
@@ -823,8 +824,8 @@
     },
     "corpus": {
       "path": "data/corpus",
-      "files": 143,
-      "total_mb": 75.93,
+      "files": 155,
+      "total_mb": 76.18,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/corpus/dfs_lineup_optimization_5000_page_corpus_2026_11_07.json",
@@ -873,8 +874,8 @@
     },
     "engine": {
       "path": "data/engine",
-      "files": 808,
-      "total_mb": 258.77,
+      "files": 809,
+      "total_mb": 258.87,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/engine/2026-11-02-MNF-CHI-SEA-SETTLEMENT-AND-LEDGER.md",
@@ -2238,6 +2239,47 @@
           "bk585_dynamic_bivariate_count_and_ewma_bt",
           "bk586_weighted_adaptive_conformal_interval",
           "run_v66_venn_abers_beta_fwl_smoothece_showcase"
+        ]
+      },
+      {
+        "path": "intelligence/kernels/sovereign_v67_flame_regin_yara_trap_radar_engine.py",
+        "module": "intelligence.kernels.sovereign_v67_flame_regin_yara_trap_radar_engine",
+        "stem": "sovereign_v67_flame_regin_yara_trap_radar_engine",
+        "tier": "ACTIVE_STAGE0_5",
+        "importer_count": 3,
+        "bytes": 28790,
+        "bk_min": 587,
+        "bk_max": 592,
+        "bk_count": 6,
+        "exports": [
+          "bk587_flame_incremental_cholesky_ridge_updater",
+          "bk588_wsd_seasonal_schedule",
+          "bk588_fla_gated_delta_rule_regime_memory",
+          "bk589_yara_ast_bookmaker_trap_radar",
+          "bk590_regin_treenav_antiskip_and_rounds_to_done",
+          "bk591_cryptographic_stage_provenance_drift_chain",
+          "bk592_pro_retention_ltv_and_nondilutive_grant_scorer",
+          "run_v67_flame_regin_trap_radar_showcase"
+        ]
+      },
+      {
+        "path": "intelligence/kernels/sovereign_v67_hodgerank_blacklitterman_shin_tweedie_copula_frechet.py",
+        "module": "intelligence.kernels.sovereign_v67_hodgerank_blacklitterman_shin_tweedie_copula_frechet",
+        "stem": "sovereign_v67_hodgerank_blacklitterman_shin_tweedie_copula_frechet",
+        "tier": "RECEIPT_OR_OFFLINE_ONLY",
+        "importer_count": 1,
+        "bytes": 20637,
+        "bk_min": 587,
+        "bk_max": 592,
+        "bk_count": 6,
+        "exports": [
+          "bk587_hodgerank_pairwise_intransitivity",
+          "bk588_black_litterman_stack_posterior",
+          "bk589_shin_insider_devig",
+          "bk590_tweedie_empirical_bayes_selection_debias",
+          "bk591_frechet_hoeffding_clayton_sgp_bounds",
+          "bk592_anytime_valid_grow_eprocess_drift_guard",
+          "run_v67_frontier_kernel_showcase"
         ]
       },
       {
@@ -6520,7 +6562,7 @@
         "path": "packages/prediction-engine/src/nfl/master-situational-reasoning-aggregator.ts",
         "stem": "master-situational-reasoning-aggregator",
         "status": "ACTIVE_TS_RUNNER",
-        "bytes": 64312
+        "bytes": 65350
       },
       {
         "path": "packages/prediction-engine/src/nfl/mega-sweep-2026-11-06-reasoning-engine.ts",
@@ -6763,6 +6805,12 @@
         "bytes": 29267
       },
       {
+        "path": "packages/prediction-engine/src/nfl/sovereign-v67-flame-regin-trap-radar.ts",
+        "stem": "sovereign-v67-flame-regin-trap-radar",
+        "status": "ACTIVE_TS_RUNNER",
+        "bytes": 22160
+      },
+      {
         "path": "packages/prediction-engine/src/nfl/stadium-coordinates-c33.ts",
         "stem": "stadium-coordinates-c33",
         "status": "REGISTERED_BRIDGE_ONLY",
@@ -6850,7 +6898,7 @@
         "path": "packages/prediction-engine/src/nfl/zero-orphan-expected-metrics-bridge.ts",
         "stem": "zero-orphan-expected-metrics-bridge",
         "status": "ACTIVE_TS_RUNNER",
-        "bytes": 45413
+        "bytes": 45662
       }
     ],
     "expected-metrics": [

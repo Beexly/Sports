@@ -275,6 +275,25 @@ def _check_v63_harvester_and_presim_dag_wiring(errors: list[str]) -> None:
     if "evaluateSovereignV66PropsBundle" not in ts_agg_src:
         errors.append("master-situational-reasoning-aggregator.ts must wire evaluateSovereignV66PropsBundle")
 
+    v67_py_path = (
+        REPO_ROOT / "intelligence" / "kernels" / "sovereign_v67_flame_regin_yara_trap_radar_engine.py"
+    )
+    if not v67_py_path.is_file():
+        errors.append("missing sovereign_v67_flame_regin_yara_trap_radar_engine.py")
+    v67_ts_path = (
+        REPO_ROOT / "packages" / "prediction-engine" / "src" / "nfl" / "sovereign-v67-flame-regin-trap-radar.ts"
+    )
+    if not v67_ts_path.is_file():
+        errors.append("missing sovereign-v67-flame-regin-trap-radar.ts")
+    if "system_readiness_snapshot_v67" not in eng_src:
+        errors.append("gse_unified_sovereign_engine.py missing system_readiness_snapshot_v67")
+    if "sovereign-v67-flame-regin-trap-radar.js" not in ts_idx_src:
+        errors.append("packages/prediction-engine/src/index.ts missing sovereign-v67 export")
+    if "gse_evaluate_v67_flame_regin_trap_radar" not in mcp_src:
+        errors.append("gse_intelligence_mcp_server.py missing gse_evaluate_v67_flame_regin_trap_radar")
+    if "evaluateSovereignV67Bundle" not in ts_agg_src:
+        errors.append("master-situational-reasoning-aggregator.ts must wire evaluateSovereignV67Bundle")
+
 
 def _check_fail_closed_card_cadence_and_manifest_consistency(errors: list[str]) -> None:
     import json as _json

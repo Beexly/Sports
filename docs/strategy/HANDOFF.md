@@ -5,6 +5,23 @@ next role must do.
 
 ---
 
+## 2026-11-26 (Sovereign V67: FLAME Incremental Cholesky, FLA Gated Delta-Rule, YARA-AST Trap Radar, Regin TreeNav & 26-URL Quarantine -- BK-587..BK-592, 613 Kernels)
+
+- **What changed**:
+  - Disambiguated and classified the 26-URL batch in `docs/data-sources/research/2026-11-26/sovereign_v67_26url_disambiguation_and_quarantine_2026_11_26.json`: extracted 6 permissive MIT/BSD-3-Clause gems (`UT Austin FLAME`, `fla-org/flame`, `caiuswang/regin` + `goal-verified-treenav`, `pawelmalak/flame`, `ritua2/greyfish`) and 4 blue-team detection/taxonomy abstractions (`YARA` boolean ASTs, `MITRE ATT&CK` matrices, stage-manifest signing), while hard-quarantining all 16 offensive/phishing/exploit/malware URLs (`HARD_QUARANTINE_OFFENSIVE_EXCLUDED`, zero bytes cloned or executed).
+  - Compiled **Sovereign V67** (`BK-587..BK-592`, `613` active kernels, `Surface 28`, `115` MCP tools) in `intelligence/kernels/sovereign_v67_flame_regin_yara_trap_radar_engine.py` + client-safe TypeScript mirror `packages/prediction-engine/src/nfl/sovereign-v67-flame-regin-trap-radar.ts` (zero Node builtins, pure FIPS 180-4 SHA-256):
+    1. `BK-587`: UT Austin FLAME Givens incremental Cholesky update + hyperbolic LOWO downdate (`2.22e-16` machine-epsilon parity).
+    2. `BK-588`: `fla-org/flame` Gated Delta-Rule Householder subspace erasure + 18-week NFL `WSD` schedule (`-96.73%` post-shock MSE vs scalar EWMA when LT1 goes down, zero orthogonal subspace corruption).
+    3. `BK-589`: 6-Technique YARA-AST Bookmaker Trap Radar (`TRAP-T1001..T1006`) emitting 100% jargon-free customer badges (`Snap-Cap Decoy Risk`, `Heavy-Juice Tax Warning`, `Sharp Resistance Alert`, `Late-Script Inflated Stat`, `Trench & Weather Disruption`, `Line Already Steamed`).
+    4. `BK-590` & `BK-591`: `caiuswang/regin` Goal-Verified TreeNav + Anti-Skip Recall Receipt (`PASS/FAIL/INCONCLUSIVE`) + `Rounds-to-Done` (`RtD`) + Stage 0..5 SHA-256 provenance drift chain.
+    5. `BK-592`: Cox-PH subscriber churn-hazard LTV optimizer (`+33.60%` GSE Pro LTV lift from Trap-Saved proof) + `$650,365` zero-equity/zero-debt non-dilutive credit readiness scorer.
+  - Wired V67 end-to-end across `intelligence/gse_unified_sovereign_engine.py` (`Surface 28`), `intelligence/mcp/gse_intelligence_mcp_server.py` (`include_v67_extensions`), `scripts/ops/gse_connected_game_workflow.py` (Stage-2 `v67_stage2`, Stage-5 `v67_trap_radar`, and `execution_receipt.v67_stage_provenance_chain`), `packages/prediction-engine/src/nfl/master-situational-reasoning-aggregator.ts` (`Stream 15S`), `packages/prediction-engine/src/nfl/zero-orphan-expected-metrics-bridge.ts`, and `packages/prediction-engine/src/index.ts`.
+- **What was proven**: Verified via `tests/test_sovereign_v67_flame_regin_trap_radar_and_parity.py` (`< 1e-10` Python-to-TS numerical parity + exact 64-hex SHA-256 chain root match), `sovereign-v67-flame-regin-trap-radar.test.ts`, `zero-orphan-engine-audit.test.ts`, `client-safe-barrel-imports.test.ts`, and all guardrails.
+- **What was NOT done**: Sacred files (`brain/mind.jsonl`, `pbp_2026_w1_w10.parquet`, `pbp_2026_w1_w11.parquet`, `active_sniper_card.json`) and public feature flags left untouched.
+- **Next role must do**: Surface `v67_trap_radar.customer_badges` on `/ev` and `/picks` passed-play explainers to convert free visitors into `$29/mo` Whop Pro members.
+
+---
+
 ## 2026-11-26 (OpenAlex Official CLI v0.3.2, Streamable HTTP MCP Connector, Credential Scrub & V66 Resolve-First Harvest)
 
 - **What changed**:

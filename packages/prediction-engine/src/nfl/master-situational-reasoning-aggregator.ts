@@ -147,6 +147,10 @@ import {
   type SovereignV66PropsBundleSummary,
   type SovereignV66PropsInteractionInput,
 } from "./sovereign-v66-props-calibrator.js";
+import {
+  evaluateSovereignV67Bundle,
+  type SovereignV67Input,
+} from "./sovereign-v67-flame-regin-trap-radar.js";
 
 export const FAMILY_NAMES = [
   "pressure",
@@ -695,6 +699,8 @@ export interface OverlayInput {
   sovereignV66InteractionInput?: SovereignV66RegimeInteractionInput;
   /** Optional Stream 15R Sovereign V66-Props 4-Block FWL, CVAP+Beta, Gamma Snap-Timing & Bivariate Count input. */
   sovereignV66PropsInput?: SovereignV66PropsInteractionInput;
+  /** Optional Stream 15S Sovereign V67 FLAME Cholesky, FLA Gated Delta-Rule & YARA-AST Trap Radar input. */
+  sovereignV67Input?: SovereignV67Input;
 }
 
 export interface OverlayResult {
@@ -729,6 +735,7 @@ export interface OverlayResult {
   sovereignV64Result?: SovereignV64Result;
   sovereignV66Result?: SovereignV66BundleSummary;
   sovereignV66PropsResult?: SovereignV66PropsBundleSummary;
+  sovereignV67Result?: ReturnType<typeof evaluateSovereignV67Bundle>;
   orthogonalization: OrthogonalizationResult;
   independentEdgeDecision: "SPEAK" | "PASS";
   publishAllowed: boolean;
@@ -930,6 +937,15 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
       ),
     };
   }
+  const sovereignV67Result = input.sovereignV67Input
+    ? evaluateSovereignV67Bundle(input.sovereignV67Input)
+    : undefined;
+  if (sovereignV67Result) {
+    familyDeltas = {
+      ...familyDeltas,
+      pressure: addFamily(familyDeltas.pressure, sovereignV67Result.homeMinusAwayRegimeDelta * 0.2),
+    };
+  }
   const radarBlocked = liveBreakingNewsRadar?.blockBackingTeam === true;
   const v63DagBlocked = sovereignV63Result?.dagHalted === true;
   const v64JanusBlocked = sovereignV64Result?.janusDivergenceHalt === true;
@@ -949,6 +965,7 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
     ...(sovereignV64Result ? { sovereignV64Result } : {}),
     ...(sovereignV66Result ? { sovereignV66Result } : {}),
     ...(sovereignV66PropsResult ? { sovereignV66PropsResult } : {}),
+    ...(sovereignV67Result ? { sovereignV67Result } : {}),
     orthogonalization: orthogonalizeAndShrink(familyDeltas, input.marketAnchorProb, {
       correlationMatrix:
         input.correlationMatrix ?? CORPUS_REGULARIZED_SIX_FAMILY_CORRELATION_MATRIX,
@@ -1193,6 +1210,15 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
     );
   } else {
     mark("15R:evaluateSovereignV66PropsBundle", false, "no sovereignV66PropsInput supplied");
+  }
+  if (sovereignV67Result) {
+    mark(
+      "15S:evaluateSovereignV67Bundle",
+      true,
+      `regimeDelta=${sovereignV67Result.homeMinusAwayRegimeDelta.toFixed(5)} trap=${sovereignV67Result.trapAudit?.action ?? "NONE"}`,
+    );
+  } else {
+    mark("15S:evaluateSovereignV67Bundle", false, "no sovereignV67Input supplied");
   }
 
   const canonicalInputs = {

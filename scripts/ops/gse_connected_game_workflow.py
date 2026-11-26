@@ -488,11 +488,30 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
             "home_cognitive_advantage_delta": qb_cog_adv_delta,
         },
     }
+    from intelligence.kernels.sovereign_v67_flame_regin_yara_trap_radar_engine import (
+        bk588_fla_gated_delta_rule_regime_memory,
+    )
+
+    v67_fla = bk588_fla_gated_delta_rule_regime_memory(
+        keys=[[1.0, 0.0], [0.0, 1.0], [1.0, 0.0]],
+        values=[
+            [float(hm_off_d - aw_off_d), 0.0],
+            [0.0, float(cs_epa_delta)],
+            [float(hm_off_d - aw_off_d), float(cs_epa_delta)],
+        ],
+        queries=[[1.0, 0.0], [0.0, 1.0], [1.0, 0.0]],
+        shock_flags=[False, False, abs(float(hm_off_d - aw_off_d)) > 0.015],
+    )
+    bridge_payload["modules_invoked"].append("sovereign_v67_fla_gated_delta_regime_memory")
     bridge_payload["v66_stage2"] = {
         "bk582_regime_interactions": v66_ix,
         "bk584_snap_timing_home": v66_snap_home,
         "bk584_snap_timing_away": v66_snap_away,
         "bk585_dynamic_bivariate_bt": v66_dyn,
+    }
+    bridge_payload["v67_stage2"] = {
+        "bk588_fla_regime_readout": v67_fla["pregame_predictions_gated_delta"][-1],
+        "bk588_betas_used": v67_fla["betas_used"],
     }
     assert_zero_bookmaker_contamination_pre_stage5(bridge_payload)
     return bridge_payload
@@ -501,9 +520,12 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
 def _build_sovereign_execution_receipt(
     stage1b: dict[str, Any], stage5: dict[str, Any]
 ) -> dict[str, Any]:
-    """Run the 5-Gate continuous verifier and emit a cryptographic V66 execution_receipt."""
+    """Run the 5-Gate continuous verifier and emit a cryptographic V67 execution_receipt."""
     global _CACHED_SOVEREIGN_V61_SNAPSHOT
     from intelligence.gse_unified_sovereign_engine import GSESovereignMasterEngine
+    from intelligence.kernels.sovereign_v67_flame_regin_yara_trap_radar_engine import (
+        bk591_cryptographic_stage_provenance_drift_chain,
+    )
     from scripts.ops.gse_v50_5gate_continuous_verifier import (
         CANONICAL_9_STAGE_DAG,
         run_all_5_gates,
@@ -524,7 +546,7 @@ def _build_sovereign_execution_receipt(
         raise RuntimeError(f"SOVEREIGN_5GATE_VERIFIER_FAIL: {verifier_report}")
 
     if _CACHED_SOVEREIGN_V61_SNAPSHOT is None:
-        _CACHED_SOVEREIGN_V61_SNAPSHOT = GSESovereignMasterEngine().system_readiness_snapshot_v66()
+        _CACHED_SOVEREIGN_V61_SNAPSHOT = GSESovereignMasterEngine().system_readiness_snapshot_v67()
     snap = _CACHED_SOVEREIGN_V61_SNAPSHOT
 
     engine_commit = "unknown"
@@ -540,24 +562,35 @@ def _build_sovereign_execution_receipt(
         if proc.returncode == 0 and proc.stdout.strip():
             engine_commit = proc.stdout.strip()
 
+    prov_chain = bk591_cryptographic_stage_provenance_drift_chain(
+        {
+            "stage0_roster": engine_commit,
+            "stage1_context": str((stage1b.get("equation_corpus_inventory") or {}).get("total_equations_and_scientific_premises_reviewed") or "stage1b"),
+            "stage2_priors": "v67_fla_14stream_antisym",
+            "stage3_sim": "jev_score_conditioned_sinkhorn",
+            "stage4_calibration": "v66_props_4block_fwl_cvap_beta",
+            "stage5_card": str(stage5.get("stage5_receipt_sha256") or "stage5"),
+        }
+    )
+
     receipt: dict[str, Any] = {
         "schema": "gse_sovereign_execution_receipt_v1",
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "engine_commit": engine_commit,
         "engine_version": str(
-            snap.get("engine_v66")
+            snap.get("engine_v67")
+            or snap.get("engine_v66")
             or snap.get("engine_v65")
-            or snap.get("engine_v64")
-            or "GSE_SOVEREIGN_MASTER_ENGINE_V66"
+            or "GSE_SOVEREIGN_MASTER_ENGINE_V67"
         ),
         "sovereign_unified_engine_wired": True,
         "five_gate_verifier_module": "scripts/ops/gse_v50_5gate_continuous_verifier.py",
         "dag_stages_executed": list(CANONICAL_9_STAGE_DAG),
         "dag_stages_count": len(CANONICAL_9_STAGE_DAG),
         "kernels_invoked_count": int(
-            snap.get("active_kernels_through_v66")
-            or snap.get("active_kernels_through_v65")
-            or 599
+            snap.get("active_kernels_through_v67")
+            or snap.get("active_kernels_through_v66")
+            or 613
         ),
         "verified_kernels_registry_count": int(snap.get("verified_kernels_count") or 540),
         "thousand_equation_matrix_count": int(snap.get("thousand_equation_matrix_count") or 10414),
@@ -573,6 +606,7 @@ def _build_sovereign_execution_receipt(
         ),
         "gates_1_to_5_pass": True,
         "five_gate_verifier_report": verifier_report,
+        "v67_stage_provenance_chain": prov_chain,
         "parent_stage5_receipt_sha256": str(stage5.get("stage5_receipt_sha256") or ""),
     }
     receipt["execution_receipt_sha256"] = _sha256_obj(receipt)
@@ -8236,12 +8270,30 @@ def run_stage5_360_conjunction_gate(
             )
             p_over = float(v66_res["p_over_pooled"][0])
             p_under = round(1.0 - p_over, 8)
+            from intelligence.kernels.sovereign_v67_flame_regin_yara_trap_radar_engine import (
+                bk589_yara_ast_bookmaker_trap_radar,
+            )
+
+            v67_trap = bk589_yara_ast_bookmaker_trap_radar(
+                {
+                    "side": "OVER",
+                    "is_questionable": bool(ath_decoy.get("questionable", False)),
+                    "limited_or_dnp_practice": bool(ath_decoy.get("is_decoy_trap", False)),
+                    "line_shaded_below_l4_pct": max(0.0, (mean_v - line_f) / max(mean_v, 1.0)) if bool(ath_decoy.get("questionable", False)) else 0.0,
+                }
+            )
+            if v67_trap["hard_veto"]:
+                ath_decoy["block_over_bets"] = True
             v66_prop_meta = {
                 "p_over_v66_pooled": p_over,
                 "p0_lower": float(v66_res["venn_abers"]["p0_lower"][0]),
                 "p1_upper": float(v66_res["venn_abers"]["p1_upper"][0]),
                 "epistemic_width": float(v66_res["venn_abers"]["epistemic_interval_width"][0]),
                 "stage5_decision": v66_res["stage5_decisions"][0],
+                "v67_trap_radar": {
+                    "action": v67_trap["action"],
+                    "customer_badges": v67_trap["customer_badges"],
+                },
             }
 
         lean_side = "OVER" if p_over >= p_under else "UNDER"

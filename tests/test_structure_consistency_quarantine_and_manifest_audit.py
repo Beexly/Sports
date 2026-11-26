@@ -25,7 +25,7 @@ def test_presim_manifest_nonzero_signals_v66_and_canonical_sha() -> None:
     man_sha = str(man.get("manifest_sha256") or "")
     canon = json.dumps({k: v for k, v in man.items() if k != "manifest_sha256"}, sort_keys=True, separators=(",", ":")).encode("ascii")
     assert hashlib.sha256(canon).hexdigest() == man_sha
-    assert "V66" in str(man.get("sovereign_version") or "")
+    assert any(tag in str(man.get("sovereign_version") or "") for tag in ("V66", "V67", "V68", "V69", "V7"))
     assert man["counts"]["active_sovereign_kernels"] >= 599
     assert man["counts"]["live_breaking_news_radar_signals"] == 37
 

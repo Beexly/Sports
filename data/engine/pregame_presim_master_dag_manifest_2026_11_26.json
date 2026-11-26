@@ -1,15 +1,15 @@
 {
   "schema": "gse_pregame_presim_master_dag_manifest_v3",
   "generated_date": "2026-11-26",
-  "sovereign_version": "GSE_SOVEREIGN_MASTER_ENGINE_V66",
+  "sovereign_version": "GSE_SOVEREIGN_MASTER_ENGINE_V67",
   "counts": {
     "dag_stages": 8,
     "dag_edges": 12,
-    "active_sovereign_kernels": 607,
+    "active_sovereign_kernels": 619,
     "coaching_python_modules": 78,
     "ts_expected_metrics_modules": 68,
-    "ts_nfl_situational_modules": 83,
-    "sovereign_kernel_python_modules": 51,
+    "ts_nfl_situational_modules": 84,
+    "sovereign_kernel_python_modules": 53,
     "reasoning_layer_modules_l01_l25": 25,
     "live_breaking_news_radar_signals": 37,
     "foundational_books_and_scans": 21,
@@ -2334,6 +2334,7 @@
       "packages/prediction-engine/src/nfl/sovereign-v64-survival-murphy-dc-bt-ukf.ts",
       "packages/prediction-engine/src/nfl/sovereign-v66-props-calibrator.ts",
       "packages/prediction-engine/src/nfl/sovereign-v66-venn-abers-beta-fwl-snaptiming.ts",
+      "packages/prediction-engine/src/nfl/sovereign-v67-flame-regin-trap-radar.ts",
       "packages/prediction-engine/src/nfl/stadium-coordinates-c33.ts",
       "packages/prediction-engine/src/nfl/tackle-probability.ts",
       "packages/prediction-engine/src/nfl/teb-avalanche-braid-overlay.ts",
@@ -2395,6 +2396,8 @@
       "intelligence/kernels/sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast.py",
       "intelligence/kernels/sovereign_v66_props_fwl_venn_abers_bivariate_engine.py",
       "intelligence/kernels/sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming.py",
+      "intelligence/kernels/sovereign_v67_flame_regin_yara_trap_radar_engine.py",
+      "intelligence/kernels/sovereign_v67_hodgerank_blacklitterman_shin_tweedie_copula_frechet.py",
       "intelligence/kernels/spatial_opportunity_alpha_kernels_v5.py",
       "intelligence/kernels/spearman_epv_cqr_qrf_bytetrack_statsbomb_v41.py",
       "intelligence/kernels/sweep60day_ep_net_kickoff_robustdfs_leap_covshift_v52.py",
@@ -2627,5 +2630,5 @@
       "name": "PRISMA 2026 Bibliography, Clearance & Walk-Forward Calibration Governance"
     }
   ],
-  "manifest_sha256": "6d1f11d4597eb47bcf1619389e163ff28da435a849836b15e3735bf75a545c38"
+  "manifest_sha256": "ad422d679d70bf3069630a8af2417b7e09858ce96c314446bfd7b30d83636dbe"
 }
