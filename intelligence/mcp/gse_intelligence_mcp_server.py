@@ -154,6 +154,7 @@ class GSEIntelligenceMCPServer:
         include_v65_extensions: bool = False,
         include_v66_extensions: bool = False,
         include_v66_props_extensions: bool = False,
+        include_openalex_extensions: bool = False,
     ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {
@@ -1334,6 +1335,94 @@ class GSEIntelligenceMCPServer:
                                 "market_implied_breakeven": {"type": "number", "default": 0.5238},
                                 "is_questionable": {"type": "boolean", "default": False},
                                 "is_surging_role_takeover": {"type": "boolean", "default": False},
+                            },
+                        },
+                    },
+                ]
+            )
+        if include_openalex_extensions:
+            tools.extend(
+                [
+                    {
+                        "name": "gse_openalex_search_works",
+                        "description": "Search OpenAlex scholarly works via keyword, filter, or OQL with automatic pulled/retracted exclusion and abstract reconstruction.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "query": {"type": "string", "default": ""},
+                                "filter_expr": {"type": "string", "default": ""},
+                                "oql": {"type": "string", "default": ""},
+                                "include_pulled": {"type": "boolean", "default": False},
+                                "per_page": {"type": "integer", "default": 5},
+                            },
+                        },
+                    },
+                    {
+                        "name": "gse_openalex_get_work",
+                        "description": "Fetch full metadata for one OpenAlex work by ID or DOI (free lookup; flags retracted/pulled works).",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {"work_id_or_doi": {"type": "string"}},
+                            "required": ["work_id_or_doi"],
+                        },
+                    },
+                    {
+                        "name": "gse_openalex_read_reviews",
+                        "description": "Retrieve peer reviews citing a target work with third-party data isolation.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "work_id_or_doi": {"type": "string"},
+                                "limit": {"type": "integer", "default": 5},
+                            },
+                            "required": ["work_id_or_doi"],
+                        },
+                    },
+                    {
+                        "name": "gse_openalex_resolve_references",
+                        "description": "Verify up to 25 DOIs in one OpenAlex call to catch fabricated references and enrich IDs.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "dois": {"type": "array", "items": {"type": "string"}},
+                            },
+                            "required": ["dois"],
+                        },
+                    },
+                    {
+                        "name": "gse_openalex_expand_citations",
+                        "description": "Traverse citing, referenced, or related OpenAlex works from a seed work ID.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "work_id": {"type": "string"},
+                                "direction": {"type": "string", "enum": ["citing", "referenced", "related"], "default": "citing"},
+                                "limit": {"type": "integer", "default": 5},
+                            },
+                            "required": ["work_id"],
+                        },
+                    },
+                    {
+                        "name": "gse_openalex_search_entities",
+                        "description": "Search OpenAlex authors, institutions, sources, topics, funders, or publishers.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "entity_type": {"type": "string"},
+                                "query": {"type": "string", "default": ""},
+                                "per_page": {"type": "integer", "default": 10},
+                            },
+                            "required": ["entity_type"],
+                        },
+                    },
+                    {
+                        "name": "gse_openalex_analyze_works",
+                        "description": "One-call OpenAlex landscape profile: OA share, year trend, top topics, keywords, and venues.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "query": {"type": "string", "default": ""},
+                                "filter_expr": {"type": "string", "default": ""},
                             },
                         },
                     },
@@ -3026,6 +3115,54 @@ class GSEIntelligenceMCPServer:
                 is_surging_role_takeover=is_surge,
             )
             res = {"ok": True, **out_c}
+        elif name == "gse_openalex_search_works":
+            from scripts.ops.gse_openalex_client import search_openalex_works
+
+            res = search_openalex_works(
+                str(arguments.get("query") or ""),
+                filter_expr=str(arguments.get("filter_expr") or ""),
+                oql=str(arguments.get("oql") or ""),
+                include_pulled=bool(arguments.get("include_pulled", False)),
+                per_page=int(arguments.get("per_page", 5)),
+            )
+        elif name == "gse_openalex_get_work":
+            from scripts.ops.gse_openalex_client import get_openalex_work
+
+            res = get_openalex_work(str(arguments.get("work_id_or_doi") or ""))
+        elif name == "gse_openalex_read_reviews":
+            from scripts.ops.gse_openalex_client import read_openalex_reviews
+
+            res = read_openalex_reviews(
+                str(arguments.get("work_id_or_doi") or ""),
+                limit=int(arguments.get("limit", 5)),
+            )
+        elif name == "gse_openalex_resolve_references":
+            from scripts.ops.gse_openalex_client import resolve_openalex_references
+
+            res = resolve_openalex_references(list(arguments.get("dois") or []))
+        elif name == "gse_openalex_expand_citations":
+            from scripts.ops.gse_openalex_client import expand_openalex_citations
+
+            res = expand_openalex_citations(
+                str(arguments.get("work_id") or ""),
+                direction=str(arguments.get("direction") or "citing"),
+                limit=int(arguments.get("limit", 5)),
+            )
+        elif name == "gse_openalex_search_entities":
+            from scripts.ops.gse_openalex_client import search_openalex_entities
+
+            res = search_openalex_entities(
+                str(arguments.get("entity_type") or "authors"),
+                query=str(arguments.get("query") or ""),
+                per_page=int(arguments.get("per_page", 10)),
+            )
+        elif name == "gse_openalex_analyze_works":
+            from scripts.ops.gse_openalex_client import analyze_openalex_works
+
+            res = analyze_openalex_works(
+                query=str(arguments.get("query") or ""),
+                filter_expr=str(arguments.get("filter_expr") or ""),
+            )
         else:
             raise KeyError(f"Unknown MCP tool: {name}")
 

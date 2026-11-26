@@ -83,6 +83,7 @@ CLI_TOOLCHAIN: tuple[str, ...] = (
     "modal",
     "ngrok",
     "coderabbit",
+    "openalex",
 )
 
 ACTIVE_SESSION_MCP_SERVERS: tuple[str, ...] = (
@@ -159,6 +160,7 @@ TRACKED_ENV_KEYS: tuple[str, ...] = (
     "NVIDIA_API_KEY",
     "HF_TOKEN",
     "ARIZE_API_KEY",
+    "OPENALEX_API_KEY",
     "CRON_SECRET",
     "CALIBRATION_ADJUSTMENTS_ENABLED",
 )
@@ -547,6 +549,12 @@ def build_clouds_databases_and_partners_snapshot(
             },
             "railway": {"mcp_active": True, "cli_installed": bool(shutil.which("railway"))},
             "netlify": {"mcp_active": True},
+            "openalex": {
+                "mcp_endpoint": "https://mcp.openalex.org/mcp",
+                "cli_installed": bool(shutil.which("openalex")),
+                "daily_free_tier_usd": 1.0,
+                "license": "CC0-1.0",
+            },
         },
         "databases_and_stores": {
             "neon_pg17": {
