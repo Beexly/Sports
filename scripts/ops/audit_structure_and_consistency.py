@@ -210,6 +210,19 @@ def run_structure_consistency_audit(
         except Exception:
             pass
 
+    large_blobs: list[dict[str, Any]] = []
+    for folder_rel in (("data", "engine"), ("data", "audits")):
+        folder_p = repo_root.joinpath(*folder_rel)
+        if not folder_p.is_dir():
+            continue
+        for fp in sorted(folder_p.glob("*.json")):
+            try:
+                sz = fp.stat().st_size
+            except OSError:
+                continue
+            if sz > 5_000_000:
+                large_blobs.append({"path": fp.relative_to(repo_root).as_posix(), "size_bytes": int(sz)})
+
     all_passed = all(bool(c.get("passed")) for c in checks.values())
     report: dict[str, Any] = {
         "schema": "gse_structure_consistency_audit_v1",
@@ -219,6 +232,10 @@ def run_structure_consistency_audit(
         "checks_total": len(checks),
         "checks": checks,
         "advisories": advisories,
+        "telemetry": {
+            "large_json_blobs_gt_5mb_count": len(large_blobs),
+            "large_json_blobs_gt_5mb": large_blobs,
+        },
     }
     if write_output:
         out_p = repo_root / "data" / "audits" / "structure_consistency_latest.json"

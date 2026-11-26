@@ -69,6 +69,9 @@ def test_structure_consistency_audit_and_connector_doctor_offline() -> None:
     audit = run_structure_consistency_audit(REPO_ROOT, write_output=False)
     assert audit["all_passed"] is True, audit
     assert audit["checks_passed"] == audit["checks_total"] == 6
+    assert "telemetry" in audit
+    assert isinstance(audit["telemetry"]["large_json_blobs_gt_5mb"], list)
+    assert audit["telemetry"]["large_json_blobs_gt_5mb_count"] == len(audit["telemetry"]["large_json_blobs_gt_5mb"])
 
     doc = run_doctor(REPO_ROOT, offline=True)
     assert doc["wiring_integrity_guard"]["ok"] is True
