@@ -29,6 +29,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -37,6 +38,11 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from scripts.ops.gse_env_loader import load_gse_env  # noqa: E402
+from scripts.ops.gse_openalex_client import search_openalex_works  # noqa: E402
 FEED_OUT_PATH = REPO_ROOT / "brain" / "feeds" / "2026-11-25" / "autonomous_frontier_research_harvest.jsonl"
 AUDIT_OUT_PATH = REPO_ROOT / "data" / "audits" / "autonomous_frontier_harvester_latest.json"
 
@@ -521,44 +527,46 @@ def _http_get_text(url: str, timeout: float = 12.0) -> str | None:
 def harvest_openalex_frontier(max_items: int, existing_symbols: set[str], dry_run: bool = False) -> list[dict[str, Any]]:
     if dry_run:
         return []
+    load_gse_env(REPO_ROOT)
     out: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
-    api_key = os.environ.get("OPENALEX_API_KEY", "").strip()
     for q in OPENALEX_FRONTIER_QUERIES:
         if len(out) >= max_items:
             break
-        url = f"https://api.openalex.org/works?search={urllib.parse.quote(q)}&per-page={min(5, max_items)}"
-        if api_key:
-            url += f"&api_key={urllib.parse.quote(api_key)}"
-        raw = _http_get_text(url)
-        if not raw:
+        res = search_openalex_works(q, per_page=min(5, max_items))
+        if not res.get("ok"):
             continue
-        try:
-            data = json.loads(raw)
-        except Exception:
-            continue
-        for w in data.get("results") or []:
+        for w in res.get("items") or []:
             if len(out) >= max_items:
                 break
-            wid = str(w.get("id") or "").strip()
-            title = str(w.get("display_name") or "").strip()
+            wid = str(w.get("openalex_id") or "").strip()
+            title = str(w.get("title") or "").strip()
             if not wid or wid in seen_ids or not title:
                 continue
             seen_ids.add(wid)
-            lic_info = classify_spdx_license("CLEAN_ROOM_RESEARCH_PAPER")
-            prims = [str(c.get("display_name") or "") for c in (w.get("concepts") or [])[:6]]
+            lic_info = classify_spdx_license("CC0-1.0")
+            topics = [str(t) for t in (w.get("topics") or []) if str(t).strip()]
+            keywords = [str(k) for k in (w.get("keywords") or []) if str(k).strip()]
+            prims = topics[:5] + [k for k in keywords[:5] if k not in topics]
+            abstract_txt = str(w.get("abstract_excerpt") or "")
+            summary_txt = abstract_txt or ", ".join(prims)
             out.append(
                 {
                     "id": f"openalex:{wid.rsplit('/', 1)[-1]}",
                     "source": "openalex",
                     "title": title,
                     "url": wid,
+                    "doi": str(w.get("doi") or ""),
                     "year": w.get("publication_year"),
                     "cited_by_count": int(w.get("cited_by_count") or 0),
-                    "summary": ", ".join(prims),
+                    "is_oa": bool(w.get("is_oa", False)),
+                    "oa_pdf_url": str(w.get("oa_pdf_url") or ""),
+                    "topics": topics,
+                    "keywords": keywords,
+                    "summary": summary_txt[:400],
                     "extracted_primitives": prims,
                     "license": lic_info,
-                    "novelty_score": score_candidate_novelty(title, ", ".join(prims), prims, existing_symbols, lic_info),
+                    "novelty_score": score_candidate_novelty(title, summary_txt, prims, existing_symbols, lic_info),
                 }
             )
     return out
@@ -851,6 +859,7 @@ def run_autonomous_frontier_harvest(
     write_outputs: bool = True,
 ) -> dict[str, Any]:
     """Run unified multi-source frontier sweep and emit trainer-ready feed + audit JSON."""
+    load_gse_env(REPO_ROOT)
     existing_symbols = _collect_existing_gse_symbols()
     all_items: list[dict[str, Any]] = []
     quarantined: list[dict[str, str]] = []

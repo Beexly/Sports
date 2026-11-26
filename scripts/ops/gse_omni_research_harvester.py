@@ -576,18 +576,16 @@ def search_osf_zenodo_crossref_openalex(
             cr_items.append({"doi": str(w.get("DOI") or ""), "title": t_c})
     out["crossref"] = {"ok": c_cr == 200, "items": cr_items, "error": e_cr}
 
-    # 4. OpenAlex (uses OPENALEX_API_KEY when hydrated via gse_env_loader, else polite pool with explicit rate-limit reporting)
-    oa_key = os.environ.get("OPENALEX_API_KEY", "").strip()
-    oa_url = f"https://api.openalex.org/works?search={cr_enc}&per_page={int(limit)}&mailto=research@galaxysportsedge.com"
-    if oa_key:
-        oa_url += f"&api_key={urllib.parse.quote(oa_key, safe='')}"
-    c_oa, d_oa, e_oa = _http_get_json(oa_url)
-    oa_items = []
-    if c_oa == 200 and isinstance(d_oa, dict):
-        for w in (d_oa.get("results") or [])[:limit]:
-            t_c, _ = sanitize_untrusted_text(str(w.get("display_name") or ""), 200)
-            oa_items.append({"openalex_id": str(w.get("id") or ""), "doi": str(w.get("doi") or ""), "title": t_c})
-    out["openalex"] = {"ok": c_oa == 200, "items": oa_items, "status_note": e_oa or "OK"}
+    # 4. OpenAlex (delegates to gse_openalex_client for authenticated key hydration, retracted filtering & abstracts)
+    from scripts.ops.gse_openalex_client import search_openalex_works
+
+    oa_res = search_openalex_works(crossref_q, per_page=int(limit))
+    out["openalex"] = {
+        "ok": oa_res["ok"],
+        "authenticated": oa_res["authenticated"],
+        "items": oa_res["items"],
+        "status_note": oa_res["status_note"],
+    }
 
     # 5. alphaXiv trending/search endpoint (`alphaxiv.org`)
     c_axv, d_axv, e_axv = _http_get_json(f"https://api.alphaxiv.org/papers/v2/search?q={cr_enc}&limit={int(limit)}", timeout=6.0)
