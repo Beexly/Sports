@@ -67,6 +67,8 @@ BRIDGED_STAGE2_5_STEMS: frozenset[str] = frozenset(
         "schedule_cleaned_epa",
         "pgwe_luck_audit",
         "drive_dire_situations",
+        "coach_speak_emotional_deflection_probe",
+        "qb_visual_cognitive_load",
     }
 )
 

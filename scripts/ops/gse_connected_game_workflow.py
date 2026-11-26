@@ -214,6 +214,12 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
     from intelligence.kernels.sovereign_v61_true_coach_first_zero_book_sim_engine import (
         assert_zero_bookmaker_contamination_pre_stage5,
     )
+    from intelligence.coaching.coach_speak_emotional_deflection_probe import (
+        extract_coach_emotional_deflection,
+    )
+    from intelligence.coaching.qb_visual_cognitive_load import (
+        compute_qb_visual_cognitive_load,
+    )
     from intelligence.kernels.sovereign_v64_survival_murphy_dc_bt_ukf_and_podcast import (
         bk575_ukf_imm_regime_state_filter,
         bk577_media_transcript_turbulence_and_janus_cross_exam,
@@ -350,7 +356,58 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
         bull_evidence=[max(0.0, net_home_edge)],
         bear_evidence=[min(0.0, hm_off_d - aw_off_d)],
     )
-    bridge_payload["modules_invoked"].extend(["bk575_ukf_imm", "bk577_media_janus"])
+    away_presser_txt = " | ".join(str(h) for h in ((turb_block.get("away") or {}).get("headlines") or []))
+    home_presser_txt = " | ".join(str(h) for h in ((turb_block.get("home") or {}).get("headlines") or []))
+    cs_away_raw = extract_coach_emotional_deflection(away_presser_txt, speaker=f"{away}_HC", role="HEAD_COACH")
+    cs_home_raw = extract_coach_emotional_deflection(home_presser_txt, speaker=f"{home}_HC", role="HEAD_COACH")
+    cs_logit_diff = float(cs_home_raw["stage4_situational_log_odds"]) - float(cs_away_raw["stage4_situational_log_odds"])
+    cs_epa_delta = float(np.clip(cs_logit_diff * 0.02, -0.004, 0.004))
+    net_home_edge += cs_epa_delta
+
+    def _sanitize_cs(raw: Mapping[str, Any]) -> dict[str, Any]:
+        return {
+            "speaker": raw["speaker"],
+            "role": raw["role"],
+            "deflection_score": raw["deflection_score"],
+            "accountability_score": raw["accountability_score"],
+            "injury_concealment_stress": raw["injury_concealment_stress"],
+            "stage4_situational_logit_delta": raw["stage4_situational_log_odds"],
+            "deflection_cues_found": raw["deflection_cues_found"],
+            "accountability_cues_found": raw["accountability_cues_found"],
+        }
+
+    # Diagnostic QB Visual/Cognitive Load telemetry (weight_on_win_prob == 0.0; research telemetry only)
+    s15q = float(feat_map.get("s15q_scheme_hazard", 0.0) or 0.0)
+    s15y = float(feat_map.get("s15y_box_chart", 0.0) or 0.0)
+    s16b = float(feat_map.get("s16b_seq_trench_punt", 0.0) or 0.0)
+    aw_disguise = float(np.clip(0.28 + 0.15 * np.tanh(s15q * 1.5), 0.05, 0.70))
+    hm_disguise = float(np.clip(0.28 - 0.15 * np.tanh(s15q * 1.5), 0.05, 0.70))
+    aw_pocket = float(np.clip(5.60 - 1.10 * np.tanh(s16b * 1.5), 3.0, 8.5))
+    hm_pocket = float(np.clip(5.60 + 1.10 * np.tanh(s16b * 1.5), 3.0, 8.5))
+    aw_targets = int(np.clip(round(5.0 + np.tanh(s15y * 1.5)), 4, 6))
+    hm_targets = int(np.clip(round(5.0 - np.tanh(s15y * 1.5)), 4, 6))
+    qb_load_away = compute_qb_visual_cognitive_load(
+        active_mot_targets=aw_targets,
+        disguise_rate=aw_disguise,
+        pocket_voronoi_sq_yds=aw_pocket,
+        target_closing_speed_ms=6.5,
+        throwing_window_yds=1.8,
+    )
+    qb_load_home = compute_qb_visual_cognitive_load(
+        active_mot_targets=hm_targets,
+        disguise_rate=hm_disguise,
+        pocket_voronoi_sq_yds=hm_pocket,
+        target_closing_speed_ms=6.5,
+        throwing_window_yds=1.8,
+    )
+    qb_cog_adv_delta = round(
+        float(qb_load_away["visual_cognitive_load_index"]) - float(qb_load_home["visual_cognitive_load_index"]),
+        5,
+    )
+
+    bridge_payload["modules_invoked"].extend(
+        ["bk575_ukf_imm", "bk577_media_janus", "coach_speak_emotional_deflection_probe", "qb_visual_cognitive_load"]
+    )
     net_home_edge += float(np.clip(v64_ukf["filtered_mean"] * 0.02, -0.01, 0.01))
 
     bridge_payload["net_home_epa_delta"] = round(float(np.clip(net_home_edge, -0.03, 0.03)), 5)
@@ -359,6 +416,19 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
         "bk574_davidson_bt": v64_bt,
         "bk575_ukf_imm": v64_ukf,
         "bk577_media_janus": v64_media,
+        "coach_speak_deflection": {
+            "away": _sanitize_cs(cs_away_raw),
+            "home": _sanitize_cs(cs_home_raw),
+            "home_minus_away_logit_delta": round(cs_logit_diff, 5),
+            "bounded_epa_shift": round(cs_epa_delta, 6),
+        },
+        "qb_visual_cognitive_load_diagnostic": {
+            "mode": "DIAGNOSTIC_RESEARCH_TELEMETRY_ONLY",
+            "weight_on_win_prob": 0.0,
+            "away_qb": qb_load_away,
+            "home_qb": qb_load_home,
+            "home_cognitive_advantage_delta": qb_cog_adv_delta,
+        },
     }
     assert_zero_bookmaker_contamination_pre_stage5(bridge_payload)
     return bridge_payload

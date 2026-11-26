@@ -100,7 +100,14 @@ def _compute_ol_continuity(snaps_path: Path) -> pd.DataFrame:
         prev = ol_wk[(ol_wk["team"] == tm) & (ol_wk["week"] == int(wk) - 1)]
         if prev.empty:
             continue
-        merged = g.merge(prev, on="player", how="outer", suffixes=("_cur", "_prev")).fillna(0.0)
+        merged = g.merge(
+            prev[["player", "offense_pct"]],
+            on="player",
+            how="outer",
+            suffixes=("_cur", "_prev"),
+        )
+        merged["offense_pct_cur"] = pd.to_numeric(merged["offense_pct_cur"], errors="coerce").fillna(0.0)
+        merged["offense_pct_prev"] = pd.to_numeric(merged["offense_pct_prev"], errors="coerce").fillna(0.0)
         shared = float(np.minimum(merged["offense_pct_cur"], merged["offense_pct_prev"]).sum()) / 5.0
         rows.append({"week": int(wk), "team": str(tm), "ol_shared_prev_wk": _clamp(shared, 0.0, 1.0)})
     return pd.DataFrame(rows)

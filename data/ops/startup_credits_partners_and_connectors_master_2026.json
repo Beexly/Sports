@@ -1,0 +1,1973 @@
+{
+  "schema_version": "2026-11-25.ecosystem_master.v1",
+  "as_of_date": "2026-11-25",
+  "generated_at_utc": "2026-11-26T05:10:52.758621+00:00",
+  "skills": {
+    "total_skill_manifests": 1741,
+    "unique_skill_names": 1427,
+    "duplicate_skill_name_count": 208,
+    "top_duplicated_skills": {
+      "3d-website-architect": [
+        "agents_skills",
+        "gemini_skills"
+      ],
+      "60fps-animation": [
+        "agents_skills",
+        "gemini_skills"
+      ],
+      "academic-paper-search": [
+        "agents_skills",
+        "gemini_skills"
+      ],
+      "accessible-animation": [
+        "agents_skills",
+        "gemini_skills"
+      ],
+      "advisor-orchestrator-worker": [
+        "agents_skills",
+        "gemini_skills"
+      ],
+      "agents-sdk": [
+        "agents_skills",
+        "gemini_plugins",
+        "gemini_skills"
+      ],
+      "antigravity-skills-manager": [
+        "gemini_plugins",
+        "gemini_plugins"
+      ],
+      "apply-design-system": [
+        "gemini_plugins",
+        "gemini_plugins",
+        "gemini_plugins",
+        "gemini_plugins"
+      ],
+      "ascii-animation": [
+        "agents_skills",
+        "gemini_skills"
+      ],
+      "ask-matt": [
+        "agents_skills",
+        "gemini_skills"
+      ],
+      "autonomy-kernel": [
+        "gemini_skills",
+        "main_claude_skills",
+        "worktree_claude_skills"
+      ],
+      "basin": [
+        "agents_skills",
+        "gemini_plugins",
+        "gemini_skills"
+      ],
+      "brainstorming": [
+        "gemini_plugins",
+        "gemini_skills"
+      ],
+      "browse": [
+        "gemini_plugins",
+        "gemini_plugins"
+      ],
+      "build-website": [
+        "gemini_plugins",
+        "gemini_plugins",
+        "gemini_plugins",
+        "gemini_plugins"
+      ],
+      "calibration-pipeline": [
+        "gemini_skills",
+        "main_claude_skills",
+        "worktree_claude_skills"
+      ],
+      "checkout-attempt": [
+        "gemini_skills",
+        "main_claude_skills",
+        "worktree_claude_skills"
+      ],
+      "chief-of-staff": [
+        "agents_skills",
+        "gemini_skills"
+      ],
+      "cinematic-scroll": [
+        "agents_skills",
+        "agents_skills",
+        "agents_skills",
+        "agents_skills",
+        "gemini_skills"
+      ],
+      "cinematic-ui": [
+        "agents_skills",
+        "gemini_skills"
+      ]
+    },
+    "per_registry": {
+      "agents_skills": {
+        "root": "C:\\Users\\Garrett\\.agents\\skills",
+        "exists": true,
+        "count": 345,
+        "unique_names": 341
+      },
+      "gemini_skills": {
+        "root": "C:\\Users\\Garrett\\.gemini\\config\\skills",
+        "exists": true,
+        "count": 186,
+        "unique_names": 186
+      },
+      "gemini_plugins": {
+        "root": "C:\\Users\\Garrett\\.gemini\\config\\plugins",
+        "exists": true,
+        "count": 1167,
+        "unique_names": 1042
+      },
+      "main_claude_skills": {
+        "root": "C:\\Users\\Garrett\\Sports\\.claude\\skills",
+        "exists": true,
+        "count": 17,
+        "unique_names": 17
+      },
+      "worktree_claude_skills": {
+        "root": "C:\\Users\\Garrett\\Sports-worktrees\\overnight-goal-2026-11-21\\.claude\\skills",
+        "exists": true,
+        "count": 19,
+        "unique_names": 19
+      },
+      "hermes_root": {
+        "root": "C:\\Users\\Garrett\\.hermes",
+        "exists": true,
+        "count": 7,
+        "unique_names": 7
+      }
+    },
+    "claude_skills_drift": {
+      "main_count": 17,
+      "worktree_count": 19,
+      "only_in_worktree": [
+        "neon",
+        "neon-postgres"
+      ],
+      "only_in_main": []
+    }
+  },
+  "cli_toolchain": {
+    "total_checked": 27,
+    "installed_count": 15,
+    "missing_count": 12,
+    "installed": [
+      "aws",
+      "gcloud",
+      "vercel",
+      "gh",
+      "stripe",
+      "docker",
+      "katana",
+      "uv",
+      "hermes",
+      "node",
+      "python",
+      "pnpm",
+      "cloudflared",
+      "tailscale",
+      "qodo"
+    ],
+    "missing": [
+      "wrangler",
+      "railway",
+      "supabase",
+      "ollama",
+      "nvidia-smi",
+      "psql",
+      "duckdb",
+      "bun",
+      "flyctl",
+      "modal",
+      "ngrok",
+      "coderabbit"
+    ]
+  },
+  "mcp_and_hooks": {
+    "schema_dirs_total": 51,
+    "active_session_servers_count": 31,
+    "active_session_servers": [
+      "arize-skills_ax",
+      "context7_context7",
+      "data-agent-kit-plugin_dak-alloydb",
+      "data-agent-kit-plugin_dak-bigquery",
+      "data-agent-kit-plugin_dak-bigtable",
+      "data-agent-kit-plugin_dak-bigtable-data",
+      "data-agent-kit-plugin_dak-cloudsql",
+      "data-agent-kit-plugin_dak-data-agent-kit",
+      "data-agent-kit-plugin_dak-firestore",
+      "data-agent-kit-plugin_dak-gcs",
+      "data-agent-kit-plugin_dak-kc",
+      "data-agent-kit-plugin_dak-notebook",
+      "data-agent-kit-plugin_dak-spanner",
+      "data-agent-kit-plugin_dak-spark",
+      "dropbox_dropbox",
+      "figma_figma",
+      "google-cloud-developer_developer-knowledge",
+      "keenable_keenable",
+      "keenable-select_keenable-select",
+      "leapwork-play_play",
+      "monday_mcp",
+      "netlify_netlify",
+      "notion_notion",
+      "parallel_parallel-search",
+      "railway_mcp",
+      "sentry_sentry",
+      "stripe_stripe",
+      "supabase_mcp",
+      "wispr-flow_wispr-flow",
+      "wordpress_mcp",
+      "zoho-bigin_api"
+    ],
+    "dormant_schema_dirs_count": 20,
+    "high_value_dormant_mcp_dirs": [
+      "cloudflare_cloudflare",
+      "vercel-plugin_vercel",
+      "mongodb-atlas_mongodb-atlas",
+      "kaggle-mcp",
+      "alphaxiv",
+      "omniroute",
+      "postman_postman",
+      "zapier_zapier",
+      "virustotal_virustotal",
+      "semrush_mcp",
+      "pandadoc_pandadoc",
+      "cloudrun"
+    ],
+    "hook_files_scanned": 11,
+    "hook_blockers": [
+      {
+        "file": "C:\\Users\\Garrett\\.gemini\\config\\plugins\\soc\\hooks.json",
+        "blocker_id": "CRITICAL_WINDOWS_MCP_HOOK_BLOCKER",
+        "hook_name": "jsonhook__soc-gate_PreToolUse_0_0",
+        "failure_mode": "POSIX `_in=$(cat)` fails under Windows cmd.exe (exit 255), blocking all 21 active MCP servers.",
+        "remediation_note": "Read-only finding: founder must patch or disable soc/hooks.json in plugin config (do not bypass autonomously)."
+      }
+    ],
+    "clean_hook_files": [
+      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\data-agent-kit-plugin\\hooks.json",
+      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\endor-labs-agent-kit\\hooks.json",
+      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\zoho-bigin\\hooks.json",
+      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\pandadoc\\hooks\\hooks.json",
+      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\postman\\hooks\\hooks.json",
+      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\railway\\hooks\\hooks.json",
+      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\soc\\hooks\\hooks.json",
+      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\spacefast\\hooks\\hooks.json",
+      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\superpowers\\hooks\\hooks.json",
+      "C:\\Users\\Garrett\\.gemini\\config\\plugins\\vercel-plugin\\hooks\\hooks.json"
+    ]
+  },
+  "env_hygiene": {
+    "files_checked": {
+      "main_env_local": {
+        "path": "C:\\Users\\Garrett\\Sports\\.env.local",
+        "exists": true,
+        "key_count": 108
+      },
+      "main_env_prod_local": {
+        "path": "C:\\Users\\Garrett\\Sports\\.env.production.local",
+        "exists": true,
+        "key_count": 160
+      },
+      "wt_env_local": {
+        "path": "C:\\Users\\Garrett\\Sports-worktrees\\overnight-goal-2026-11-21\\.env.local",
+        "exists": true,
+        "key_count": 1
+      },
+      "wt_env_prod_local": {
+        "path": "C:\\Users\\Garrett\\Sports-worktrees\\overnight-goal-2026-11-21\\.env.production.local",
+        "exists": false,
+        "key_count": 0
+      }
+    },
+    "key_status_matrix": {
+      "DATABASE_URL": {
+        "main_env_local": "SET",
+        "main_env_prod_local": "SET",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "DIRECT_URL": {
+        "main_env_local": "SET",
+        "main_env_prod_local": "SET",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "NEXT_PUBLIC_POSTHOG_KEY": {
+        "main_env_local": "SET",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "SENTRY_DSN": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "EMPTY",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "NEXT_PUBLIC_SENTRY_DSN": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "EMPTY",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "SENTRY_AUTH_TOKEN": {
+        "main_env_local": "SET",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "STRIPE_SECRET_KEY": {
+        "main_env_local": "SET",
+        "main_env_prod_local": "EMPTY",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "STRIPE_WEBHOOK_SECRET": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "EMPTY",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "WHOP_API_KEY": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "WHOP_WEBHOOK_SECRET": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "WHOP_COMPANY_ID": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "RESEND_API_KEY": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "CLOUDFLARE_R2_BUCKET": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "CLOUDFLARE_API_TOKEN": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "THE_ODDS_API_KEY": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "EMPTY",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "GEMINI_API_KEY": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "EMPTY",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "ANTHROPIC_API_KEY": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "EMPTY",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "OPENROUTER_API_KEY": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "TOGETHER_API_KEY": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "SET",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "ELEVENLABS_API_KEY": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "FISH_AUDIO_API_KEY": {
+        "main_env_local": "SET",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "NVIDIA_API_KEY": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "HF_TOKEN": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "ARIZE_API_KEY": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "MISSING",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "CRON_SECRET": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "EMPTY",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      },
+      "CALIBRATION_ADJUSTMENTS_ENABLED": {
+        "main_env_local": "MISSING",
+        "main_env_prod_local": "EMPTY",
+        "wt_env_local": "MISSING",
+        "wt_env_prod_local": "MISSING"
+      }
+    },
+    "verified_vercel_production_findings_2026_11_25": {
+      "project": "pick-pilot-s-projects/sports-web",
+      "account": "beexly",
+      "total_env_entries_observed": 168,
+      "critical_findings": [
+        {
+          "key": "TOGETHER_API_KEY",
+          "severity": "HIGH_SECURITY",
+          "finding": "Stored unencrypted (plaintext visible in `vercel env ls`) in Preview and Production.",
+          "action": "Rotate Together AI key and re-add encrypted in Vercel Production & Preview."
+        },
+        {
+          "key": "NEXT_PUBLIC_POSTHOG_KEY",
+          "severity": "HIGH_GRANT_UTILIZATION",
+          "finding": "MISSING in Vercel Production despite $50,000 PostHog grant APPROVED_LIVE and key SET in main .env.local.",
+          "action": "Add NEXT_PUBLIC_POSTHOG_KEY cleanly to Vercel Production and wire instrumentation before Amplitude/Mixpanel clocks."
+        },
+        {
+          "key": "RESEND_API_KEY, CLOUDFLARE_R2_BUCKET, CLOUDFLARE_API_TOKEN, ELEVENLABS_API_KEY",
+          "severity": "MEDIUM_MISSING_PROD",
+          "finding": "All 4 missing from Vercel Production (note: ELEVENLABS_GRANT_APPROVED & NEXT_PUBLIC_ELEVENLABS_GRANT_BADGE_ENABLED are set in Prod).",
+          "action": "Provision only when R2/Resend/ElevenLabs lanes go live."
+        },
+        {
+          "key": "DEV_FAKE_ADMIN & DEMO_PICKS_ENABLED",
+          "severity": "AUDIT_CHECK",
+          "finding": "Encrypted entries exist in Vercel Production/Preview (189d ago); verify both resolve strictly to 'false' in Production.",
+          "action": "Confirm disabled or remove from Production environment."
+        },
+        {
+          "key": "DATABASE_URL (local vs Prod drift)",
+          "severity": "MEDIUM_LOCAL_SYNC",
+          "finding": "Vercel Production Neon URL refreshed 7d ago; local C:/Users/Garrett/Sports/.env.local fails auth for user neondb_owner.",
+          "action": "Run `vercel env pull` when DB admin access is needed locally; never print URI."
+        }
+      ]
+    }
+  },
+  "clouds_databases_partners": {
+    "live_probe": {
+      "live_probe_executed": true,
+      "aws_sts": {
+        "UserId": "AROAQP55NFMWWCYDKUAMO:64583488-2021-70cc-f28a-3a7ba3f5e7cb",
+        "Account": "034220092205",
+        "Arn": "arn:aws:sts::034220092205:assumed-role/AccountFullAccessRole/64583488-2021-70cc-f28a-3a7ba3f5e7cb"
+      },
+      "aws_s3_bucket_count": 0,
+      "gcp_active_project": "galaxysportsedge"
+    },
+    "clouds": {
+      "aws": {
+        "account_id": "034220092205",
+        "identity": "AccountFullAccessRole",
+        "credits_remaining_usd": 199.94,
+        "credits_expiry": "2027-05-10",
+        "monthly_budget": "GSE-monthly-budget ($20.00 limit, $0.069 actual spend = 0.35%)",
+        "s3_buckets": 0,
+        "org_scp_restriction": "Org SCP o-1x2tqxhman denies lambda:ListFunctions (hold-my-coffee sandbox org policy)."
+      },
+      "gcp": {
+        "active_project": "galaxysportsedge",
+        "project_number": "401722503155",
+        "billing_account": "0189D2-25EC7A-569654",
+        "credits_remaining_usd": 118.33,
+        "startups_case": "Case 00318218 resubmitted 2026-11-20",
+        "google_skills_pro_cancel_deadline": "2026-12-14"
+      },
+      "vercel": {
+        "team": "pick-pilot-s-projects",
+        "project": "sports-web",
+        "auth_user": "beexly",
+        "production_url": "https://www.galaxysportsedge.com",
+        "env_entries_total": 168
+      },
+      "cloudflare": {
+        "workers_present": 8,
+        "cli_wrangler_installed": false,
+        "cf_beacon_prod": true,
+        "r2_prod_configured": false,
+        "startups_tier3_usd": 10000.0,
+        "status": "BLOCKED on Google 2-Step verification tap"
+      },
+      "railway": {
+        "mcp_active": true,
+        "cli_installed": false
+      },
+      "netlify": {
+        "mcp_active": true
+      }
+    },
+    "databases_and_stores": {
+      "neon_pg17": {
+        "host": "ep-summer-moon-apv5ccys-pooler.c-7.us-east-1.aws.neon.tech",
+        "db": "neondb",
+        "vercel_prod_status": "CONFIGURED (rotated 7d ago)",
+        "local_env_status": "STALE_PASSWORD (password authentication failed for neondb_owner; refresh via vercel env pull)"
+      },
+      "vercel_kv_redis": {
+        "status": "CONFIGURED_IN_VERCEL_PROD"
+      },
+      "pinecone": {
+        "standard_trial_usd": 300.0,
+        "expires": "2026-11-27",
+        "startups_app": "SUBMITTED"
+      },
+      "mongodb_atlas": {
+        "worker_store": "apps/web/lib/data-sources/mongo-atlas-store.ts",
+        "startups_app": "SUBMITTED"
+      },
+      "supabase_bigquery_gcs_alloydb": {
+        "mcp_connectors_present": true,
+        "blocked_on_windows_hook": true
+      }
+    },
+    "observability_and_comms": {
+      "posthog": {
+        "grant_usd": 50000.0,
+        "project_id": "516325",
+        "prod_env_wired": false
+      },
+      "sentry": {
+        "org": "galaxy-sports-edge",
+        "grant_usd": 5000.0,
+        "expires": "~2027-11-03",
+        "prod_env_wired": true
+      },
+      "arize_ax": {
+        "mcp_active": true,
+        "local_api_key": "MISSING"
+      },
+      "telegram": {
+        "prod_env_wired": true,
+        "handle_var": "GSN_TELEGRAM_BOT_HANDLE"
+      },
+      "resend": {
+        "prod_env_wired": false,
+        "local_env_wired": false
+      }
+    },
+    "partners_and_storefronts": [
+      {
+        "name": "Own Storefront (/packages + /fantasy/dfs)",
+        "status": "LIVE",
+        "channel": "Stripe + Paywall"
+      },
+      {
+        "name": "Whop Storefront (biz_jzvuDvevsatKWi)",
+        "status": "LIVE",
+        "channel": "3 recurring ($39/$79/$149) + 9 packs; 30%/40% affiliates"
+      },
+      {
+        "name": "CapperTek",
+        "status": "LIVE",
+        "channel": "1-Day $39 / 7-Day $49, 0% commission"
+      },
+      {
+        "name": "Impact.com Publisher (8111208)",
+        "status": "ACTIVE",
+        "channel": "Affiliate network"
+      },
+      {
+        "name": "OddsJam Affiliate",
+        "status": "ACTIVE",
+        "channel": "50% lifetime rev-share (ref=zwniodg)"
+      },
+      {
+        "name": "Dabble Affiliate",
+        "status": "CREATED",
+        "channel": "GalaxySportsEdge partner"
+      },
+      {
+        "name": "Betr Partner",
+        "status": "SUBMITTED",
+        "channel": "Application pending"
+      },
+      {
+        "name": "PrizePicks Partner",
+        "status": "SUBMITTED",
+        "channel": "Application pending"
+      }
+    ]
+  },
+  "startup_funds": {
+    "as_of_date": "2026-11-25",
+    "entity": {
+      "legal_name": "GALAXY SPORTS NETWORK LLC",
+      "dba_brand": "Galaxy Sports Edge (GSE)",
+      "nonprofit_arm": "Galaxy Sports Institute (GSI)",
+      "jurisdiction": "Texas",
+      "sos_file_number": "0806617184",
+      "headquarters": "Kingwood, TX",
+      "founded_year": 2026,
+      "founder": "Garrett Baxley",
+      "ownership_pct": 100.0,
+      "stage": "Bootstrapped, $0 raised, pre-revenue",
+      "company_linkedin_url": "https://www.linkedin.com/company/galaxy-sports-edge",
+      "contact_email": "hq@galaxysportsedge.com"
+    },
+    "founder_financing_rules_validation": {
+      "rules_checked": [
+        "zero_loans",
+        "zero_equity_dilution",
+        "clock_protection",
+        "fee_trap_guard"
+      ],
+      "all_rules_respected": true,
+      "violations": []
+    },
+    "total_programs": 129,
+    "bucket_counts": {
+      "APPROVED_LIVE": 10,
+      "BLOCKED": 9,
+      "DEAD": 40,
+      "DRAFTED_READY": 26,
+      "HELD": 4,
+      "HOLD_CLOCK_PROTECTION": 2,
+      "PARKED_NO_EQUITY": 3,
+      "STORE_PARTNER": 8,
+      "SUBMITTED": 26,
+      "VC_GATED_INELIGIBLE_BOOTSTRAPPED": 1
+    },
+    "bucket_stated_usd": {
+      "APPROVED_LIVE": 55656.31,
+      "BLOCKED": 81500.0,
+      "DEAD": 15000.0,
+      "DRAFTED_READY": 1440000.0,
+      "HELD": 65000.0,
+      "HOLD_CLOCK_PROTECTION": 205000.0,
+      "PARKED_NO_EQUITY": 770000.0,
+      "STORE_PARTNER": 0.0,
+      "SUBMITTED": 612000.0,
+      "VC_GATED_INELIGIBLE_BOOTSTRAPPED": 0.0
+    },
+    "approved_live_including_aws_usd": 55856.25,
+    "gsi_501c3_chain_stated_usd": 488000.0,
+    "urgent_actions_queue": [
+      {
+        "date": "2026-11-26",
+        "days_until": 1,
+        "program": "Scaleway Startup Program",
+        "kind": "SUBMITTED",
+        "detail": "21-day decision window (EUR 1k-36k tiered)"
+      },
+      {
+        "date": "2026-11-27",
+        "days_until": 2,
+        "program": "Pinecone Standard Trial ($300)",
+        "kind": "EXPIRING_CREDIT",
+        "detail": "21-day $300 trial credit expires; verify Pinecone for Startups decision"
+      },
+      {
+        "date": "2026-11-28",
+        "days_until": 3,
+        "program": "Coach K Legacy Grant ($1,000)",
+        "kind": "DECISION_WATCH",
+        "detail": "Winner announced 7:30 PM EST"
+      },
+      {
+        "date": "2026-11-30",
+        "days_until": 5,
+        "program": "EDDIE Awards 2027 ($10,000)",
+        "kind": "SUBMITTED_CUTOFF",
+        "detail": "Techpreneur entry cutoff (judged Jan 2027)"
+      },
+      {
+        "date": "2026-11-30",
+        "days_until": 5,
+        "program": "Fish Audio s2.1-pro-free TTS",
+        "kind": "EXPIRING_FREE_LANE",
+        "detail": "Free gse-nova-s21 TTS tier expires"
+      },
+      {
+        "date": "2026-11-30",
+        "days_until": 5,
+        "program": "Shophand Round 2 ($5,000) & Freed Fellowship ($3,000)",
+        "kind": "HARD_DEADLINE",
+        "detail": "Shophand needs founder social follows; Freed needs $19 fee decision"
+      },
+      {
+        "date": "2026-12-01",
+        "days_until": 6,
+        "program": "Latitude Prompt Eval (19,997 credits)",
+        "kind": "QUOTA_RESET",
+        "detail": "Monthly free quota resets"
+      },
+      {
+        "date": "2026-12-05",
+        "days_until": 10,
+        "program": "NVIDIA Inception DLI Course Codes (14 remaining)",
+        "kind": "EXPIRING_PERK",
+        "detail": "14 remaining NVIDIA DLI course codes expire"
+      },
+      {
+        "date": "2026-12-07",
+        "days_until": 12,
+        "program": "Anthropic AI for Science ($50k) & Ext Researcher ($1k)",
+        "kind": "DECISION_WATCH",
+        "detail": "Monthly review window"
+      },
+      {
+        "date": "2026-12-14",
+        "days_until": 19,
+        "program": "Google Skills Pro Subscription Cancel Guard",
+        "kind": "COST_GUARD",
+        "detail": "Cancel before renewal charge on 2026-12-14"
+      },
+      {
+        "date": "2026-12-21",
+        "days_until": 26,
+        "program": "Metaculus Market Pulse 26Q4 ($58,500 pool)",
+        "kind": "HARD_DEADLINE",
+        "detail": "Blocked on setting account password via Secure Vault"
+      },
+      {
+        "date": "2027-01-06",
+        "days_until": 42,
+        "program": "NFL Big Data Bowl 2027 Open Track ($45,000)",
+        "kind": "SUBMISSION_DEADLINE",
+        "detail": "Draft scaffolded in research/nfl_big_data_bowl_2027/"
+      }
+    ],
+    "zero_cost_high_leverage_unblocks": [
+      {
+        "priority": 1,
+        "action": "Wire NEXT_PUBLIC_POSTHOG_KEY to Vercel Prod (unlocks live $50,000 credit usage)",
+        "usd_impact": 50000.0
+      },
+      {
+        "priority": 2,
+        "action": "Rotate & re-encrypt TOGETHER_API_KEY in Vercel Preview/Production",
+        "usd_impact": 0.0
+      },
+      {
+        "priority": 3,
+        "action": "Patch/disable soc/hooks.json Windows POSIX _in=$(cat) bug so all 21 MCP servers operate on Windows",
+        "usd_impact": 0.0
+      },
+      {
+        "priority": 4,
+        "action": "Complete Google 2-Step tap for Cloudflare for Startups Tier 3",
+        "usd_impact": 10000.0
+      },
+      {
+        "priority": 5,
+        "action": "Use NVIDIA Inception Org ID for AWS Activate ($100k) + Datadog ($100k) + DGX Cloud ($100k)",
+        "usd_impact": 300000.0
+      },
+      {
+        "priority": 6,
+        "action": "Complete federal EIN -> SAM.gov UEI (unlocks NSF SBIR $305k + NIDILRR $100k + Mercury)",
+        "usd_impact": 405000.0
+      },
+      {
+        "priority": 7,
+        "action": "Execute GSI 501(c)(3) chain (EIN -> Form 1023 -> Determination -> TechSoup FIRST)",
+        "usd_impact": 488000.0
+      }
+    ],
+    "programs": [
+      {
+        "id": "prog-001",
+        "name": "PostHog Startup Program",
+        "provider": "PostHog",
+        "bucket": "APPROVED_LIVE",
+        "amount_usd": 50000.0,
+        "status_date": "2026-11-03",
+        "notes": "Org Galaxy Sports Network, Project ID 516325, $50,000 credits live."
+      },
+      {
+        "id": "prog-002",
+        "name": "Sentry for Startups",
+        "provider": "Sentry",
+        "bucket": "APPROVED_LIVE",
+        "amount_usd": 5000.0,
+        "status_date": "2026-11-03",
+        "notes": "Expires ~Nov 3, 2027 in galaxy-sports-edge org."
+      },
+      {
+        "id": "prog-003",
+        "name": "Pinecone Standard Trial",
+        "provider": "Pinecone",
+        "bucket": "APPROVED_LIVE",
+        "amount_usd": 300.0,
+        "status_date": "2026-11-06",
+        "notes": "Live Nov 6 through Nov 27, 2026 (21-day window), Developer support, all clouds/regions/models, $1/GB bulk import, index snapshots/backups, RBAC under GALAXY SPORTS NETWORK LLC."
+      },
+      {
+        "id": "prog-004",
+        "name": "Deepgram account credit",
+        "provider": "Deepgram",
+        "bucket": "APPROVED_LIVE",
+        "amount_usd": 200.0,
+        "status_date": "2026-11-03",
+        "notes": "Pay As You Go signup credit in console."
+      },
+      {
+        "id": "prog-005",
+        "name": "Google Cloud credits (incl. $100 AI Studio redemption)",
+        "provider": "Google",
+        "bucket": "APPROVED_LIVE",
+        "amount_usd": 118.33,
+        "status_date": "2026-11-06",
+        "notes": "$100 + $10 + $8.33 on billing 0189D2-25EC7A-569654."
+      },
+      {
+        "id": "xai-grok-console-credits-live",
+        "name": "xAI Grok API Console Credits",
+        "provider": "xAI",
+        "status": "APPROVED_LIVE",
+        "amount_usd": 37.98,
+        "status_date": "2026-11-06",
+        "notes": "Live XAI_API_KEY active in .env.local with $37.98 remaining balance; separate Grok for Startups application in SUBMITTED.",
+        "bucket": "APPROVED_LIVE"
+      },
+      {
+        "id": "prog-006",
+        "name": "NVIDIA Inception",
+        "provider": "NVIDIA",
+        "bucket": "APPROVED_LIVE",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-05",
+        "notes": "Membership active; 6 DLI codes claimed (14 remain); INCEPTION50 code."
+      },
+      {
+        "id": "prog-007",
+        "name": "NVIDIA NIM / Developer free tier",
+        "provider": "NVIDIA",
+        "bucket": "APPROVED_LIVE",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-05",
+        "notes": "45 free endpoints at 40 rpm; expires Nov 5, 2027."
+      },
+      {
+        "id": "prog-008",
+        "name": "Google AI Ultra",
+        "provider": "Google",
+        "bucket": "APPROVED_LIVE",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-06",
+        "notes": "Paid 20x subscription on baxley.garrett@gmail.com."
+      },
+      {
+        "id": "prog-009",
+        "name": "Azure App Service promo",
+        "provider": "Microsoft",
+        "bucket": "APPROVED_LIVE",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-05",
+        "notes": "20% off Basic through Feb 5, 2027."
+      },
+      {
+        "id": "prog-010",
+        "name": "Pinecone for Startups",
+        "provider": "Pinecone",
+        "bucket": "SUBMITTED",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-06",
+        "notes": "Submission successful Nov 6, Bootstrap stage, LinkedIn https://www.linkedin.com/company/galaxy-sports-edge, contact hq@galaxysportsedge.com."
+      },
+      {
+        "id": "prog-011",
+        "name": "Verizon Small Business Grant (via LISC)",
+        "provider": "Verizon / LISC",
+        "bucket": "SUBMITTED",
+        "amount_usd": 10000.0,
+        "status_date": "2026-11-06",
+        "notes": "Both gate courses completed; finalists picked monthly through Dec 2026."
+      },
+      {
+        "id": "prog-012",
+        "name": "EDDIE Awards 2027",
+        "provider": "Synergies Work",
+        "bucket": "SUBMITTED",
+        "amount_usd": 10000.0,
+        "status_date": "2026-11-06",
+        "notes": "Techpreneur category; judged Jan 2027, notified Feb 2027."
+      },
+      {
+        "id": "prog-013",
+        "name": "Anthropic Fellows",
+        "provider": "Anthropic",
+        "bucket": "SUBMITTED",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-06",
+        "notes": "Greenhouse job 5183053008, Jan 2027 cohort."
+      },
+      {
+        "id": "prog-014",
+        "name": "MongoDB for Startups",
+        "provider": "MongoDB",
+        "bucket": "SUBMITTED",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-06",
+        "notes": "Bootstrapped Inspire tier; reply in 3-5 business days."
+      },
+      {
+        "id": "prog-015",
+        "name": "Grok for Startups",
+        "provider": "xAI",
+        "bucket": "SUBMITTED",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-06",
+        "notes": "Rolling review by email to hq@galaxysportsedge.com."
+      },
+      {
+        "id": "prog-016",
+        "name": "Google for Startups Cloud Program",
+        "provider": "Google",
+        "bucket": "SUBMITTED",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Case 00318218; billing 0189D2-25EC7A-569654."
+      },
+      {
+        "id": "prog-017",
+        "name": "Anthropic AI for Science",
+        "provider": "Anthropic",
+        "bucket": "SUBMITTED",
+        "amount_usd": 50000.0,
+        "status_date": "2026-11-03",
+        "notes": "Calibrated Machines proposal; monthly review Dec 7, 2026."
+      },
+      {
+        "id": "prog-018",
+        "name": "Anthropic External Researcher Access",
+        "provider": "Anthropic",
+        "bucket": "SUBMITTED",
+        "amount_usd": 1000.0,
+        "status_date": "2026-11-03",
+        "notes": "Review Dec 7, 2026."
+      },
+      {
+        "id": "prog-019",
+        "name": "OpenAI Researcher Access",
+        "provider": "OpenAI",
+        "bucket": "SUBMITTED",
+        "amount_usd": 1000.0,
+        "status_date": "2026-11-03",
+        "notes": "Application ID 0000055819; quarterly review Dec 2026."
+      },
+      {
+        "id": "prog-020",
+        "name": "EA Funds \u2014 Transformative AI Fund",
+        "provider": "EA Funds",
+        "bucket": "SUBMITTED",
+        "amount_usd": 50000.0,
+        "status_date": "2026-11-03",
+        "notes": "Calibrated Machines 12-month proposal."
+      },
+      {
+        "id": "prog-021",
+        "name": "Databricks Startup Program (Neon tier)",
+        "provider": "Databricks / Neon",
+        "bucket": "SUBMITTED",
+        "amount_usd": 100000.0,
+        "status_date": "2026-11-03",
+        "notes": "Filed truthfully as bootstrapped."
+      },
+      {
+        "id": "prog-022",
+        "name": "Together AI Startup Accelerator (Build tier)",
+        "provider": "Together AI",
+        "bucket": "SUBMITTED",
+        "amount_usd": 15000.0,
+        "status_date": "2026-11-03",
+        "notes": "Confirmation received Nov 3."
+      },
+      {
+        "id": "prog-023",
+        "name": "Lambda Research Grant",
+        "provider": "Lambda",
+        "bucket": "SUBMITTED",
+        "amount_usd": 5000.0,
+        "status_date": "2026-11-03",
+        "notes": "100 H100 hours requested for Calibrated Machines."
+      },
+      {
+        "id": "prog-024",
+        "name": "RunPod Starter",
+        "provider": "RunPod",
+        "bucket": "SUBMITTED",
+        "amount_usd": 1000.0,
+        "status_date": "2026-11-03",
+        "notes": "Expected ~Nov 12-17, 2026."
+      },
+      {
+        "id": "prog-025",
+        "name": "Deepgram Startup Program",
+        "provider": "Deepgram",
+        "bucket": "SUBMITTED",
+        "amount_usd": 1000.0,
+        "status_date": "2026-11-03",
+        "notes": "Usable after $200 signup credit is spent."
+      },
+      {
+        "id": "prog-026",
+        "name": "Awesome Foundation \u2014 Disability Chapter",
+        "provider": "Awesome Foundation",
+        "bucket": "SUBMITTED",
+        "amount_usd": 1000.0,
+        "status_date": "2026-11-03",
+        "notes": "Public Open Forecasting Science project."
+      },
+      {
+        "id": "prog-027",
+        "name": "Coach K Legacy Grant",
+        "provider": "Coach K Legacy",
+        "bucket": "SUBMITTED",
+        "amount_usd": 1000.0,
+        "status_date": "2026-11-03",
+        "notes": "Winner announced Nov 28, 2026."
+      },
+      {
+        "id": "prog-028",
+        "name": "2Gether-International Venture Labs",
+        "provider": "2Gether-International",
+        "bucket": "SUBMITTED",
+        "amount_usd": 10000.0,
+        "status_date": "2026-11-03",
+        "notes": "Disabled-founder cohort."
+      },
+      {
+        "id": "prog-029",
+        "name": "TWC Vocational Rehabilitation referral",
+        "provider": "Texas Workforce Commission",
+        "bucket": "SUBMITTED",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Self-employment equipment/support services."
+      },
+      {
+        "id": "prog-030",
+        "name": "Hello Alice",
+        "provider": "Hello Alice",
+        "bucket": "SUBMITTED",
+        "amount_usd": 0.0,
+        "status_date": "2026-10-28",
+        "notes": "Submitted Oct 28, 2026."
+      },
+      {
+        "id": "prog-031",
+        "name": "Scaleway Startup Program",
+        "provider": "Scaleway",
+        "bucket": "SUBMITTED",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-05",
+        "notes": "EUR 1,000-36,000 tiered; decision within 21 days (~Nov 26)."
+      },
+      {
+        "id": "prog-032",
+        "name": "fal.ai Research Grant",
+        "provider": "fal.ai",
+        "bucket": "SUBMITTED",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-05",
+        "notes": "Emailed grants@fal.ai from hq@galaxysportsedge.com."
+      },
+      {
+        "id": "prog-033",
+        "name": "Airtable for Startups",
+        "provider": "Airtable",
+        "bucket": "SUBMITTED",
+        "amount_usd": 500.0,
+        "status_date": "2026-11-05",
+        "notes": "Workspace wspVs7xfI19wWFd8a."
+      },
+      {
+        "id": "prog-034",
+        "name": "Manifund",
+        "provider": "Manifund",
+        "bucket": "HELD",
+        "amount_usd": 15000.0,
+        "status_date": "2026-11-03",
+        "notes": "galaxy-conformal-ot in FAST-GRANTS-PACK-CORRECTED-2026-11-03.md."
+      },
+      {
+        "id": "prog-035",
+        "name": "SFF Speculation Grant",
+        "provider": "Survival and Flourishing Fund",
+        "bucket": "HELD",
+        "amount_usd": 25000.0,
+        "status_date": "2026-11-03",
+        "notes": "Corrected abstract ready in Fast-Grants pack."
+      },
+      {
+        "id": "prog-036",
+        "name": "Cosmos Institute Grant",
+        "provider": "Cosmos Institute",
+        "bucket": "HELD",
+        "amount_usd": 25000.0,
+        "status_date": "2026-11-03",
+        "notes": "Mission-alignment draft ready in Fast-Grants pack."
+      },
+      {
+        "id": "prog-037",
+        "name": "Emergent Ventures",
+        "provider": "Mercatus Center",
+        "bucket": "HELD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-06",
+        "notes": "Requires Garrett's own non-AI prose."
+      },
+      {
+        "id": "prog-038",
+        "name": "Techstars Spring 2027 (Sports / Anywhere)",
+        "provider": "Techstars",
+        "bucket": "PARKED_NO_EQUITY",
+        "amount_usd": 220000.0,
+        "status_date": "2026-11-06",
+        "notes": "5% equity + $200K SAFE \u2014 parked by Founder No-Equity Order (0% dilution)."
+      },
+      {
+        "id": "prog-039",
+        "name": "Comcast NBCUniversal SportsTech",
+        "provider": "Comcast",
+        "bucket": "PARKED_NO_EQUITY",
+        "amount_usd": 50000.0,
+        "status_date": "2026-11-06",
+        "notes": "$50K equity \u2014 parked by Founder No-Equity Order (0% dilution)."
+      },
+      {
+        "id": "prog-040",
+        "name": "YC W27 (late application)",
+        "provider": "Y Combinator",
+        "bucket": "PARKED_NO_EQUITY",
+        "amount_usd": 500000.0,
+        "status_date": "2026-11-06",
+        "notes": "Standard equity deal \u2014 parked by Founder No-Equity Order (0% dilution)."
+      },
+      {
+        "id": "prog-041",
+        "name": "Cloudflare for Startups (Tier 3, bootstrapped)",
+        "provider": "Cloudflare",
+        "bucket": "BLOCKED",
+        "amount_usd": 10000.0,
+        "status_date": "2026-11-06",
+        "notes": "Blocked on Google 2-Step verification tap."
+      },
+      {
+        "id": "prog-042",
+        "name": "ElevenLabs Startup Grant",
+        "provider": "ElevenLabs",
+        "bucket": "SUBMITTED",
+        "amount_usd": 5500.0,
+        "status_date": "2026-11-06",
+        "notes": "Submitted Nov 2026 rolling review; ELEVENLABS_GRANT_APPROVED & footer badge flag added in Vercel Prod."
+      },
+      {
+        "id": "prog-043",
+        "name": "Metaculus \u2014 Fall 2026 FutureEval + MiniBench + Market Pulse 26Q4",
+        "provider": "Metaculus",
+        "bucket": "BLOCKED",
+        "amount_usd": 58500.0,
+        "status_date": "2026-11-06",
+        "notes": "Blocked on setting account password via Secure Vault."
+      },
+      {
+        "id": "prog-044",
+        "name": "Microsoft Founders Hub",
+        "provider": "Microsoft",
+        "bucket": "BLOCKED",
+        "amount_usd": 5000.0,
+        "status_date": "2026-11-06",
+        "notes": "Blocked on portal redirect loop; needs founder browser."
+      },
+      {
+        "id": "prog-045",
+        "name": "Google AdSense",
+        "provider": "Google",
+        "bucket": "BLOCKED",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Account pub-8151105906877749; needs payments/tax profile."
+      },
+      {
+        "id": "prog-046",
+        "name": "AWS Activate",
+        "provider": "Amazon",
+        "bucket": "BLOCKED",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Legacy AWS account 034220092205 holds $199.94 live credits (exp 2027-05-10); self-serve Activate parked, escalate via NVIDIA Inception Org ID."
+      },
+      {
+        "id": "prog-047",
+        "name": "SAM.gov entity registration",
+        "provider": "SAM.gov",
+        "bucket": "BLOCKED",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-06",
+        "notes": "Paused pending federal EIN and entity-structure confirmation."
+      },
+      {
+        "id": "prog-048",
+        "name": "Shophand Small Business Boost Grant, Round 2",
+        "provider": "Shophand",
+        "bucket": "BLOCKED",
+        "amount_usd": 5000.0,
+        "status_date": "2026-11-06",
+        "notes": "Needs founder social follows before Nov 30, 2026."
+      },
+      {
+        "id": "prog-049",
+        "name": "Freed Fellowship",
+        "provider": "Freed Fellowship",
+        "bucket": "BLOCKED",
+        "amount_usd": 3000.0,
+        "status_date": "2026-11-06",
+        "notes": "Needs founder approval of $19 application fee before Nov 30, 2026."
+      },
+      {
+        "id": "prog-050",
+        "name": "Mercury business banking + perks bundle",
+        "provider": "Mercury",
+        "bucket": "BLOCKED",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-06",
+        "notes": "Needs EIN, formation docs, and government ID."
+      },
+      {
+        "id": "prog-051",
+        "name": "Own storefront \u2014 /packages + /fantasy/dfs",
+        "provider": "galaxysportsedge.com",
+        "bucket": "STORE_PARTNER",
+        "amount_usd": 0.0,
+        "status_date": "2026-10-29",
+        "notes": "Live paywall storefront ($29-$49 packs)."
+      },
+      {
+        "id": "prog-052",
+        "name": "CapperTek",
+        "provider": "CapperTek",
+        "bucket": "STORE_PARTNER",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "1-Day $39 / 7-Day $49, 0% commission."
+      },
+      {
+        "id": "prog-053",
+        "name": "Whop",
+        "provider": "Whop",
+        "bucket": "STORE_PARTNER",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "$49 / $39 / $29 / $39.99 tiers live."
+      },
+      {
+        "id": "prog-054",
+        "name": "Impact.com publisher account",
+        "provider": "Impact.com",
+        "bucket": "STORE_PARTNER",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Publisher 8111208 (hq@galaxysportsedge.com)."
+      },
+      {
+        "id": "prog-055",
+        "name": "OddsJam affiliate",
+        "provider": "OddsJam",
+        "bucket": "STORE_PARTNER",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "50% lifetime rev-share; oddsjam.com/?ref=zwniodg."
+      },
+      {
+        "id": "prog-056",
+        "name": "Dabble affiliate",
+        "provider": "Dabble",
+        "bucket": "STORE_PARTNER",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Account GalaxySportsEdge created Nov 3."
+      },
+      {
+        "id": "prog-057",
+        "name": "Betr Partner",
+        "provider": "Betr",
+        "bucket": "STORE_PARTNER",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Application submitted Nov 3."
+      },
+      {
+        "id": "prog-058",
+        "name": "PrizePicks Partner",
+        "provider": "PrizePicks",
+        "bucket": "STORE_PARTNER",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Application submitted Nov 3."
+      },
+      {
+        "id": "prog-059",
+        "name": "NSF SBIR Project Pitch",
+        "provider": "NSF",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 305000.0,
+        "status_date": "2026-11-03",
+        "notes": "NSF 26-510 Phase I pitch ready; needs founder attestation + SAM.gov/UEI."
+      },
+      {
+        "id": "prog-060",
+        "name": "NFL Big Data Bowl 2027 \u2014 Open Track",
+        "provider": "NFL / Kaggle",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 45000.0,
+        "status_date": "2026-11-06",
+        "notes": "Deadline Jan 6, 2027; scaffolded in research/nfl_big_data_bowl_2027/."
+      },
+      {
+        "id": "prog-061",
+        "name": "Amplitude Startup Scholarship",
+        "provider": "Amplitude",
+        "bucket": "HOLD_CLOCK_PROTECTION",
+        "amount_usd": 60000.0,
+        "status_date": "2026-11-06",
+        "notes": "CLOCK-PROTECTION RULE: Do NOT sign up before site instrumentation ships."
+      },
+      {
+        "id": "prog-062",
+        "name": "Mixpanel for Startups",
+        "provider": "Mixpanel",
+        "bucket": "HOLD_CLOCK_PROTECTION",
+        "amount_usd": 145000.0,
+        "status_date": "2026-11-06",
+        "notes": "CLOCK-PROTECTION RULE: Do NOT sign up before site instrumentation ships (90-day ingestion rule)."
+      },
+      {
+        "id": "prog-063",
+        "name": "Datadog for Startups",
+        "provider": "Datadog",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 100000.0,
+        "status_date": "2026-11-06",
+        "notes": "Gated on partner referral confirmation (NVIDIA Inception / Google for Startups)."
+      },
+      {
+        "id": "prog-064",
+        "name": "Notion for Startups",
+        "provider": "Notion",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-05",
+        "notes": "Parked at founder order Nov 5; needs hq@ work email route."
+      },
+      {
+        "id": "prog-065",
+        "name": "NIDILRR SBIR Phase I",
+        "provider": "ACL / HHS",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 100000.0,
+        "status_date": "2026-11-06",
+        "notes": "FY2027 call expected ~Dec 2026 + SAM.gov."
+      },
+      {
+        "id": "prog-066",
+        "name": "Google Ad Grants + Google for Nonprofits",
+        "provider": "Google",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 120000.0,
+        "status_date": "2026-11-06",
+        "notes": "Staged on GSI 501(c)(3) chain (EIN -> Form 1023 -> Determination Letter -> TechSoup FIRST)."
+      },
+      {
+        "id": "prog-067",
+        "name": "Microsoft for Nonprofits",
+        "provider": "Microsoft",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 2000.0,
+        "status_date": "2026-11-06",
+        "notes": "Staged on GSI 501(c)(3) chain."
+      },
+      {
+        "id": "prog-068",
+        "name": "TechSoup validation",
+        "provider": "TechSoup",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-06",
+        "notes": "Execute FIRST immediately after IRS 501(c)(3) Determination Letter."
+      },
+      {
+        "id": "prog-069",
+        "name": "Salesforce Power of Us",
+        "provider": "Salesforce",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 15000.0,
+        "status_date": "2026-11-06",
+        "notes": "Staged on GSI 501(c)(3) chain."
+      },
+      {
+        "id": "prog-070",
+        "name": "Canva for Nonprofits",
+        "provider": "Canva",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-06",
+        "notes": "Staged on GSI 501(c)(3) chain."
+      },
+      {
+        "id": "prog-071",
+        "name": "Slack for Nonprofits",
+        "provider": "Slack",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-06",
+        "notes": "Staged on GSI 501(c)(3) chain via TechSoup."
+      },
+      {
+        "id": "prog-072",
+        "name": "GitHub for Nonprofits",
+        "provider": "GitHub",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-06",
+        "notes": "Staged on GSI 501(c)(3) chain."
+      },
+      {
+        "id": "prog-073",
+        "name": "AWS Imagine Grant",
+        "provider": "AWS",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 300000.0,
+        "status_date": "2026-11-06",
+        "notes": "Staged on GSI 501(c)(3) chain."
+      },
+      {
+        "id": "prog-074",
+        "name": "AWS Nonprofit Credit Program",
+        "provider": "AWS via TechSoup",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 1000.0,
+        "status_date": "2026-11-06",
+        "notes": "Staged on GSI 501(c)(3) chain + $95 TechSoup fee."
+      },
+      {
+        "id": "prog-075",
+        "name": "Sloan Foundation \u2014 Letter of Inquiry",
+        "provider": "Alfred P. Sloan Foundation",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 50000.0,
+        "status_date": "2026-11-06",
+        "notes": "Staged on GSI 501(c)(3) chain."
+      },
+      {
+        "id": "prog-076",
+        "name": "Templeton Foundation \u2014 Online Funding Inquiry",
+        "provider": "John Templeton Foundation",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-06",
+        "notes": "Staged on GSI 501(c)(3) chain."
+      },
+      {
+        "id": "prog-077",
+        "name": "Benevity causes listing",
+        "provider": "Benevity",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-06",
+        "notes": "Staged on GSI 501(c)(3) chain."
+      },
+      {
+        "id": "prog-078",
+        "name": "Synergies Work \u2014 Igniting Ideas accelerator",
+        "provider": "Synergies Work",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-06",
+        "notes": "Scholarship cohort watched; SEED loan fund closed by no-loans rule."
+      },
+      {
+        "id": "prog-079",
+        "name": "IBM Sports Tech Startup Challenge",
+        "provider": "IBM / Web Summit",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 100000.0,
+        "status_date": "2026-11-06",
+        "notes": "Watch only via Web Summit showcase."
+      },
+      {
+        "id": "prog-080",
+        "name": "TWC Skills for Small Business",
+        "provider": "Texas Workforce Commission",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 2000.0,
+        "status_date": "2026-11-06",
+        "notes": "Activates upon first W-2 hire."
+      },
+      {
+        "id": "prog-081",
+        "name": "GitHub for Startups",
+        "provider": "GitHub",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Requires partner affiliation + outside equity."
+      },
+      {
+        "id": "prog-082",
+        "name": "Vercel for Startups",
+        "provider": "Vercel",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Requires partner proof + funding round within 12 months."
+      },
+      {
+        "id": "prog-083",
+        "name": "HubSpot for Startups",
+        "provider": "HubSpot",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Requires VC funding or partner org."
+      },
+      {
+        "id": "prog-084",
+        "name": "Supabase (direct)",
+        "provider": "Supabase",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Public startup form removed mid-2026."
+      },
+      {
+        "id": "prog-085",
+        "name": "Snowflake for Startups",
+        "provider": "Snowflake",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "VC-gated and wrong stack."
+      },
+      {
+        "id": "prog-086",
+        "name": "IBM for Startups (general cloud)",
+        "provider": "IBM",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "No self-serve program live."
+      },
+      {
+        "id": "prog-087",
+        "name": "Replicate",
+        "provider": "Replicate",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "replicate.com/startups is 404."
+      },
+      {
+        "id": "prog-088",
+        "name": "LangChain / LangSmith",
+        "provider": "LangChain",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Requires >=$25K raised or VC partner."
+      },
+      {
+        "id": "prog-089",
+        "name": "Modal",
+        "provider": "Modal",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Requires partner VC or >$1M raised."
+      },
+      {
+        "id": "prog-090",
+        "name": "Hugging Face",
+        "provider": "Hugging Face",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "No startup program; free credit ended Oct 7, 2026."
+      },
+      {
+        "id": "prog-091",
+        "name": "Weights & Biases startup program",
+        "provider": "Weights & Biases",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Foundation-model builders only."
+      },
+      {
+        "id": "prog-092",
+        "name": "Groq for Startups",
+        "provider": "Groq",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Closed; intake redirects to homepage."
+      },
+      {
+        "id": "prog-093",
+        "name": "Mistral Mistralship",
+        "provider": "Mistral",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Program page 404."
+      },
+      {
+        "id": "prog-094",
+        "name": "Nebius",
+        "provider": "Nebius",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "$5M+ venture backing required."
+      },
+      {
+        "id": "prog-095",
+        "name": "Stripe Atlas",
+        "provider": "Stripe",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "$500 paid formation; already a Texas LLC."
+      },
+      {
+        "id": "prog-096",
+        "name": "Stripe Startups Program",
+        "provider": "Stripe",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Institutional funding required."
+      },
+      {
+        "id": "prog-097",
+        "name": "Linear for Startups",
+        "provider": "Linear",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Partner-only."
+      },
+      {
+        "id": "prog-098",
+        "name": "Deel / Gusto (standalone)",
+        "provider": "Deel / Gusto",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Partner marketplaces only."
+      },
+      {
+        "id": "prog-099",
+        "name": "Microsoft for Startups (self-serve)",
+        "provider": "Microsoft",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Existing Azure subscription disqualified self-serve route."
+      },
+      {
+        "id": "prog-100",
+        "name": "DigitalOcean Hatch",
+        "provider": "DigitalOcean",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Applications paused until early 2027."
+      },
+      {
+        "id": "prog-101",
+        "name": "Kessler Foundation",
+        "provider": "Kessler Foundation",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Requires >$3M nonprofit or NJ entity."
+      },
+      {
+        "id": "prog-102",
+        "name": "National Disability Institute Empowerment Fund",
+        "provider": "NDI",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Unverified on NDI site."
+      },
+      {
+        "id": "prog-103",
+        "name": "Fast Grants",
+        "provider": "Fast Grants",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Paused/dormant."
+      },
+      {
+        "id": "prog-104",
+        "name": "ACX Grants",
+        "provider": "ACX",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "No open 2026 round; adjacent mini-grants via Manifund."
+      },
+      {
+        "id": "prog-105",
+        "name": "Open Philanthropy / Coefficient Giving forecasting RFP",
+        "provider": "Coefficient Giving",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Closed Jan 30, 2026."
+      },
+      {
+        "id": "prog-106",
+        "name": "Longview Philanthropy",
+        "provider": "Longview Philanthropy",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "No open portal for independents."
+      },
+      {
+        "id": "prog-107",
+        "name": "Forecasting Research Institute",
+        "provider": "FRI",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Grantee, not grantmaker."
+      },
+      {
+        "id": "prog-108",
+        "name": "Sportradar Acceleradar",
+        "provider": "Sportradar",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Discontinued post-2018."
+      },
+      {
+        "id": "prog-109",
+        "name": "Stats Perform",
+        "provider": "Stats Perform",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "No startup program verified."
+      },
+      {
+        "id": "prog-110",
+        "name": "beehiiv creator fund",
+        "provider": "beehiiv",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "No grant fund exists."
+      },
+      {
+        "id": "prog-111",
+        "name": "Substack Creator Accelerator",
+        "provider": "Substack",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Gated on existing MRR / Bestseller status."
+      },
+      {
+        "id": "prog-112",
+        "name": "City of Houston Neighborhood Matching Grant",
+        "provider": "City of Houston",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Wrong applicant type."
+      },
+      {
+        "id": "prog-113",
+        "name": "Harris County Beryl CDBG-DR",
+        "provider": "Harris County",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Requires pre-July 8, 2024 operation (and Hello Alice Houston Pitch Oct 28 deadline passed)."
+      },
+      {
+        "id": "prog-114",
+        "name": "Harris County Opportunity Fund (PeopleFund)",
+        "provider": "PeopleFund",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Loan program; closed by Founder No-Loans Order."
+      },
+      {
+        "id": "prog-115",
+        "name": "Kiva U.S.",
+        "provider": "Kiva",
+        "bucket": "DEAD",
+        "amount_usd": 15000.0,
+        "status_date": "2026-11-03",
+        "notes": "0% loan class; closed by Founder No-Loans Order (Nov 3)."
+      },
+      {
+        "id": "prog-116",
+        "name": "SBA general grants",
+        "provider": "SBA",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "SBA does not grant funds to start/expand a general business."
+      },
+      {
+        "id": "prog-117",
+        "name": "NASE Growth Grants",
+        "provider": "NASE",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Requires paid membership + 90-day hold + prior tax return (plus Disability:IN DOBE $300 non-refundable fee trap guard requires 3 yrs tax returns)."
+      },
+      {
+        "id": "prog-118",
+        "name": "LiftFund",
+        "provider": "LiftFund",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Loan program; closed by Founder No-Loans Order."
+      },
+      {
+        "id": "prog-119",
+        "name": "BCL of Texas",
+        "provider": "BCL of Texas",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Loan program; closed by Founder No-Loans Order."
+      },
+      {
+        "id": "prog-120",
+        "name": "DreamSpring",
+        "provider": "DreamSpring",
+        "bucket": "DEAD",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-03",
+        "notes": "Loan program; closed by Founder No-Loans Order."
+      },
+      {
+        "id": "supp-2026-nv-aws-activate",
+        "name": "AWS Activate via NVIDIA Inception Org ID Escalation",
+        "provider": "Amazon / NVIDIA Inception",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 100000.0,
+        "status_date": "2026-11-25",
+        "eligibility_note": "Bootstrapped eligible via active NVIDIA Inception membership Org ID (up to $100k vs $1k self-serve tier).",
+        "notes": "Requires founder check of Inception Portal for partner Org ID; supersedes dead self-serve route ($199.94 legacy credit active through 2027-05-10)."
+      },
+      {
+        "id": "supp-2026-nv-dgx-cloud",
+        "name": "NVIDIA DGX Cloud Startup Credits (Inception)",
+        "provider": "NVIDIA",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 100000.0,
+        "status_date": "2026-11-25",
+        "eligibility_note": "Bootstrapped eligible via NVIDIA Inception Portal.",
+        "notes": "Up to $100,000 DGX Cloud compute credits + preferred GPU instance pricing."
+      },
+      {
+        "id": "supp-2026-nv-datadog",
+        "name": "Datadog for Startups (NVIDIA Inception Partner Track)",
+        "provider": "Datadog / NVIDIA Inception",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 100000.0,
+        "status_date": "2026-11-25",
+        "eligibility_note": "Bootstrapped eligible via NVIDIA Inception partner referral.",
+        "notes": "Apply using NVIDIA Inception Org ID (up to $100k 12-month observability credits)."
+      },
+      {
+        "id": "supp-2026-gcp-ai-350k",
+        "name": "Google for Startups Cloud Program - AI Startup Tier Upgrade",
+        "provider": "Google Cloud",
+        "bucket": "SUBMITTED",
+        "amount_usd": 350000.0,
+        "status_date": "2026-11-20",
+        "eligibility_note": "Resubmitted Nov 20, 2026 under Case 00318218 (AI track up to $350k over 2 years if institutional/AI-verified; standard bootstrapped tier $2k).",
+        "notes": "Billing account 0189D2-25EC7A-569654 currently holds $118.33 live credits."
+      },
+      {
+        "id": "supp-2026-railway-startup",
+        "name": "Railway Startup Program (Non-Dilutive Cloud Credits)",
+        "provider": "Railway",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-25",
+        "eligibility_note": "Bootstrapped eligible; railway_mcp already connected in session.",
+        "notes": "Hosted worker/Python service offloading complement to Vercel."
+      },
+      {
+        "id": "supp-2026-upstash-credits",
+        "name": "Upstash Startup Credits (Serverless Redis / QStash)",
+        "provider": "Upstash",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-25",
+        "eligibility_note": "Bootstrapped eligible (Vercel KV / REDIS_URL already provisioned in Production).",
+        "notes": "Offset Redis / rate-limit / queue spend during live traffic growth."
+      },
+      {
+        "id": "supp-2026-resend-startup",
+        "name": "Resend Startup Program (Transactional Email)",
+        "provider": "Resend",
+        "bucket": "DRAFTED_READY",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-25",
+        "eligibility_note": "Bootstrapped eligible; RESEND_API_KEY missing in Vercel Production and .env.local.",
+        "notes": "Pair startup credit request when provisioning live RESEND_API_KEY."
+      },
+      {
+        "id": "supp-2026-cerebras-vc-gated",
+        "name": "Cerebras Startup Inference Credits (VC-Gated Verification)",
+        "provider": "Cerebras",
+        "bucket": "VC_GATED_INELIGIBLE_BOOTSTRAPPED",
+        "amount_usd": 0.0,
+        "status_date": "2026-11-25",
+        "eligibility_note": "VC-gated / accelerator-backed; use free developer tier only, zero equity chase.",
+        "notes": "Marked VC_GATED_INELIGIBLE_BOOTSTRAPPED per Founder No-Equity Order."
+      }
+    ]
+  }
+}

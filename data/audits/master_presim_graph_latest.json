@@ -1,6 +1,6 @@
 {
   "schema": "gse.master_presim_graph_audit.v2",
-  "generated_at_utc": "2026-11-26T04:24:44.681235+00:00",
+  "generated_at_utc": "2026-11-26T05:11:32.793389+00:00",
   "equations_and_kernels": {
     "max_bk_id": 578,
     "distinct_bk_ids_count": 254,
@@ -655,11 +655,11 @@
     "intelligence.coaching": {
       "total": 81,
       "BRIDGED_STAGE2": 18,
-      "ORPHAN_QUEUE": 23,
+      "ORPHAN_QUEUE": 21,
       "LEGACY_PRE_W12": 10,
       "STAGE5_MARKET_AUDIT_ONLY": 1,
       "RECEIPT_OR_OFFLINE_ONLY": 16,
-      "ACTIVE_STAGE0_5": 8,
+      "ACTIVE_STAGE0_5": 10,
       "ACTIVE_V61": 5
     },
     "intelligence.models": {
@@ -719,7 +719,7 @@
     "audits": {
       "path": "data/audits",
       "files": 81,
-      "total_mb": 8.5,
+      "total_mb": 8.52,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/audits/__pycache__/doctrine.cpython-313.pyc",
@@ -871,8 +871,8 @@
     },
     "engine": {
       "path": "data/engine",
-      "files": 733,
-      "total_mb": 312.73,
+      "files": 735,
+      "total_mb": 312.12,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/engine/2026-11-02-MNF-CHI-SEA-SETTLEMENT-AND-LEDGER.md",
@@ -1011,7 +1011,7 @@
     "live": {
       "path": "data/live",
       "files": 3,
-      "total_mb": 0.25,
+      "total_mb": 0.26,
       "stage_role": "ACTIVE_PIPELINE",
       "samples": [
         "data/live/auto_daily_funnel_drafts.json",
@@ -1117,14 +1117,15 @@
     },
     "ops": {
       "path": "data/ops",
-      "files": 4,
-      "total_mb": 0.05,
+      "files": 5,
+      "total_mb": 0.12,
       "stage_role": "RESEARCH_OR_AUXILIARY",
       "samples": [
         "data/ops/daily_multisport_audio_and_telegram_receipt_2026.json",
         "data/ops/decision_ontology_ledger.jsonl",
         "data/ops/enterprise_credit_and_autonomy_status_2026.json",
-        "data/ops/funding_inventory_2026_11_06.json"
+        "data/ops/funding_inventory_2026_11_06.json",
+        "data/ops/startup_credits_partners_and_connectors_master_2026.json"
       ]
     },
     "outbox": {
@@ -2488,7 +2489,7 @@
         "stem": "causal_ol_continuity_and_half_splits_engine",
         "tier": "BRIDGED_STAGE2",
         "importer_count": 2,
-        "bytes": 18056,
+        "bytes": 18344,
         "bk_min": null,
         "bk_max": null,
         "bk_count": 0,
@@ -2647,8 +2648,8 @@
         "path": "intelligence/coaching/coach_speak_emotional_deflection_probe.py",
         "module": "intelligence.coaching.coach_speak_emotional_deflection_probe",
         "stem": "coach_speak_emotional_deflection_probe",
-        "tier": "ORPHAN_QUEUE",
-        "importer_count": 0,
+        "tier": "ACTIVE_STAGE0_5",
+        "importer_count": 1,
         "bytes": 3211,
         "bk_min": null,
         "bk_max": null,
@@ -3338,8 +3339,8 @@
         "path": "intelligence/coaching/qb_visual_cognitive_load.py",
         "module": "intelligence.coaching.qb_visual_cognitive_load",
         "stem": "qb_visual_cognitive_load",
-        "tier": "ORPHAN_QUEUE",
-        "importer_count": 0,
+        "tier": "ACTIVE_STAGE0_5",
+        "importer_count": 1,
         "bytes": 5336,
         "bk_min": null,
         "bk_max": null,

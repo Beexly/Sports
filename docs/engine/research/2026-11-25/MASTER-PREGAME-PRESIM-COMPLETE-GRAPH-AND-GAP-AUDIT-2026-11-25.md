@@ -1,10 +1,10 @@
 # GSE MASTER PRE-GAME & PRE-SIMULATION COMPLETE GRAPH, EQUATION INVENTORY & GAP AUDIT (2026-11-25)
 
-- **Generated (UTC):** `2026-11-26T04:24:44.681235+00:00`
+- **Generated (UTC):** `2026-11-26T05:11:32.793389+00:00`
 - **Sovereign Kernels Indexed:** `BK-01 .. BK-578` (`254` distinct BK tags on disk; includes **V62 `BK-557..562`**, **V63 `BK-563..570`**, **V64 `BK-571..578`**)
 - **Equation Matrices:** Python `12304` (`equation_executable_catalog_12304.json`) + TS `10414` (`8242` load-bearing across `288`-bit router)
 - **Live Situational Radar & Rules:** `37` signals (`9` families, Py+TS 1:1 parity) + `81` anti-misleading-stat rules (`x-situational-80-rules.ts`) + `31` TS Aggregator Streams (`15A..15P`) + `26` Reasoning Layers (`L01..L26`)
-- **Data Lake (`data/*`):** `54` top-level directories across `77533` files (`11900.16 MB`)
+- **Data Lake (`data/*`):** `54` top-level directories across `77536` files (`11899.65 MB`)
 
 ---
 
@@ -355,7 +355,7 @@ flowchart LR
 | Directory | Files | Total MB | Stage Role | Representative Files |
 |---|---:|---:|---|---|
 | `data/arxiv_2026_11_alphaxiv` | 4 | 0.13 | `RESEARCH_OR_AUXILIARY` | `alphaxiv_28paper_dfl_causal_sports_integrity_and_rg_vault_2026.json`, `alphaxiv_31paper_frontier_and_arithmetic_audit_vault_2026.json`, `alphaxiv_66paper_persistent_memory_durable_ci_governance_and_spec_ledger_vault_2026.json`, `alphaxiv_78paper_conformal_copula_dfs_parlay_nfl_and_referee_vault_2026.json` |
-| `data/audits` | 81 | 8.5 | `ACTIVE_PIPELINE` | `doctrine.cpython-313.pyc`, `adversarial_reaudit_2026_11_06.md`, `antigravity_portal_workspace_and_posthog_pr1243_receipt_2026_11_06.json`, `autonomous_frontier_harvester_latest.json` |
+| `data/audits` | 81 | 8.52 | `ACTIVE_PIPELINE` | `doctrine.cpython-313.pyc`, `adversarial_reaudit_2026_11_06.md`, `antigravity_portal_workspace_and_posthog_pr1243_receipt_2026_11_06.json`, `autonomous_frontier_harvester_latest.json` |
 | `data/backtest` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `.gitignore` |
 | `data/beex-picks` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `2026-09-18-texans-bengals-week2.md` |
 | `data/bundles` | 1 | 0.23 | `RESEARCH_OR_AUXILIARY` | `2026-10-25-week7-sunday-master.json` |
@@ -368,7 +368,7 @@ flowchart LR
 | `data/corpus_parsed_full` | 3 | 1.28 | `RESEARCH_OR_AUXILIARY` | `extracted_theorems_lemmas_algorithms_2026_11_06.jsonl`, `page_by_page_zero_skip_audit_2026_11_06.json`, `parsed_877_papers_index.json` |
 | `data/decision-time-prices` | 7 | 0.01 | `RESEARCH_OR_AUXILIARY` | `2026-10-21.jsonl`, `2026-10-22.jsonl`, `2026-10-25.jsonl`, `2026-11-02.jsonl` |
 | `data/dfs` | 62 | 2.14 | `RESEARCH_OR_AUXILIARY` | `Dad_Top20_DK_Upload_FullSlate_Week9_2026_11_08.csv`, `Dad_Top20_DK_Upload_MainSlate_Week9_2026_11_08.csv`, `deep_research_12_domain_dfs_corpus_2026_11_07.json`, `deep_research_12_domain_empirical_dfs_dataset_2026_11_07.json` |
-| `data/engine` | 733 | 312.73 | `ACTIVE_PIPELINE` | `2026-11-02-MNF-CHI-SEA-SETTLEMENT-AND-LEDGER.md`, `2026-11-09-WEEK9-SUNDAY-SETTLEMENT-AND-LEDGER.md`, `_espn_week9_scoreboard.json`, `2026_10_HOU_CLE.sim.json` |
+| `data/engine` | 735 | 312.12 | `ACTIVE_PIPELINE` | `2026-11-02-MNF-CHI-SEA-SETTLEMENT-AND-LEDGER.md`, `2026-11-09-WEEK9-SUNDAY-SETTLEMENT-AND-LEDGER.md`, `_espn_week9_scoreboard.json`, `2026_10_HOU_CLE.sim.json` |
 | `data/equations` | 2 | 63.18 | `ACTIVE_PIPELINE` | `equation_executable_catalog_12304.json`, `equation_execution_registry.jsonl` |
 | `data/ev` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `live_ev_board.json` |
 | `data/eval` | 52 | 1.63 | `RESEARCH_OR_AUXILIARY` | `cycle17_vs_cycle16_oos_nov22_comparison_2026_11_23.json`, `dark_intelligence_bakeoff_leaderboard_2026_11_18.json`, `intelligence_overhaul_ablation_2026_11_23.json`, `intelligence_v2_ablation_2026_11_23.json` |
@@ -380,7 +380,7 @@ flowchart LR
 | `data/grok-export` | 1 | 0.0 | `RESEARCH_OR_AUXILIARY` | `.gitignore` |
 | `data/gse-dataset` | 61 | 511.72 | `RESEARCH_OR_AUXILIARY` | `bridge-premises.jsonl`, `contracts.jsonl`, `airwave-edges.jsonl`, `airwave-week3.jsonl` |
 | `data/identity` | 2 | 3.53 | `RESEARCH_OR_AUXILIARY` | `canonical_entities.jsonl`, `player_tenure_map.jsonl` |
-| `data/live` | 3 | 0.25 | `ACTIVE_PIPELINE` | `auto_daily_funnel_drafts.json`, `current_breaking_news_turbulence.json`, `current_nfl_context_snapshot.json` |
+| `data/live` | 3 | 0.26 | `ACTIVE_PIPELINE` | `auto_daily_funnel_drafts.json`, `current_breaking_news_turbulence.json`, `current_nfl_context_snapshot.json` |
 | `data/llm` | 2 | 8.94 | `RESEARCH_OR_AUXILIARY` | `gse-coach-brain-v1-sft.jsonl`, `gse_gsi_rlvr_220_curriculum_2026.jsonl` |
 | `data/metrics` | 4 | 1.33 | `RESEARCH_OR_AUXILIARY` | `cfbd_opponent_adjusted_line_yards_2026_11_10.json`, `intel_loop_q52_q54_and_nov7_9_research_signals_2026_11_09.json`, `week9_book_equations_compiled_stats_2026.json`, `week9_competitor_floor_and_front_office_micro_metrics_2026.json` |
 | `data/mimic_iv_demo` | 5 | 5.39 | `RESEARCH_OR_AUXILIARY` | `hosp_admissions.csv.gz`, `hosp_diagnoses_icd.csv.gz`, `icu_chartevents.csv.gz`, `icu_d_items.csv.gz` |
@@ -389,7 +389,7 @@ flowchart LR
 | `data/multisport` | 2 | 0.82 | `RESEARCH_OR_AUXILIARY` | `nhl_moneypuck_2024_2026_games.json`, `universal_sports_baseline_stats_vault_2026.json` |
 | `data/nflverse` | 39382 | 9019.21 | `ACTIVE_PIPELINE` | `.gitignore`, `advstats_season_def.parquet`, `advstats_season_pass.parquet`, `advstats_season_rec.parquet` |
 | `data/nova` | 4 | 0.06 | `RESEARCH_OR_AUXILIARY` | `ai-capability-inventory-2026-07-21.json`, `ai-capability-inventory-additions-2026-07-21.json`, `capability-governance-2026-07-22.json`, `official-source-registry.json` |
-| `data/ops` | 4 | 0.05 | `RESEARCH_OR_AUXILIARY` | `daily_multisport_audio_and_telegram_receipt_2026.json`, `decision_ontology_ledger.jsonl`, `enterprise_credit_and_autonomy_status_2026.json`, `funding_inventory_2026_11_06.json` |
+| `data/ops` | 5 | 0.12 | `RESEARCH_OR_AUXILIARY` | `daily_multisport_audio_and_telegram_receipt_2026.json`, `decision_ontology_ledger.jsonl`, `enterprise_credit_and_autonomy_status_2026.json`, `funding_inventory_2026_11_06.json` |
 | `data/outbox` | 1 | 0.02 | `RESEARCH_OR_AUXILIARY` | `morning_report_0730_cst_2026_11_08.eml` |
 | `data/packages` | 2 | 0.12 | `RESEARCH_OR_AUXILIARY` | `2026-10-28-commercial-packages.json`, `live-slate-writeups.json` |
 | `data/pfr` | 1 | 1.3 | `RESEARCH_OR_AUXILIARY` | `gse_2026_nfl_postgame_master_leak_cleaned_2026_11_24.json` |
@@ -418,7 +418,7 @@ flowchart LR
 | Package | Total | ACTIVE_V61 | ACTIVE_STAGE0_5 | BRIDGED_STAGE2 | ACTIVE_REASONING_LAYER | STAGE5_MARKET_AUDIT_ONLY | LEGACY_PRE_W12 | RECEIPT_OR_OFFLINE_ONLY | ORPHAN_QUEUE |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `intelligence.kernels` | 49 | 9 | 10 | 0 | 0 | 0 | 0 | 29 | 1 |
-| `intelligence.coaching` | 81 | 5 | 8 | 18 | 0 | 1 | 10 | 16 | 23 |
+| `intelligence.coaching` | 81 | 5 | 10 | 18 | 0 | 1 | 10 | 16 | 21 |
 | `intelligence.models` | 90 | 1 | 4 | 0 | 0 | 0 | 1 | 57 | 27 |
 | `intelligence.reasoning` | 59 | 2 | 10 | 0 | 26 | 0 | 0 | 14 | 7 |
 
@@ -434,7 +434,7 @@ flowchart LR
 ### 8.3 Remaining Unwired Local Python Queue (`ORPHAN_QUEUE` Explicit Audit List)
 
 - **`intelligence.kernels` (1):** `three.py`
-- **`intelligence.coaching` (23):** `adjustments.py`, `base_data.py`, `behavior.py`, `build_pressure_answer.py`, `build_tables.py`, `coach_audit.py`, `coach_speak_emotional_deflection_probe.py`, `coach_tenures.py`, `downloads_architecture_and_whitening_kernels.py`, `downloads_social_radio_and_dfs_signals.py`, `emit_last_game.py`, `fingerprint.py`, `identity_join.py`, `intent_beliefs.py`, `pre_kickoff_refit_tau.py`, `from_seed.py`, `qb_visual_cognitive_load.py`, `refit_tau.py`, `sequencing.py`, `spatial_ghosts_and_step_turn_evaluator.py`, `tenures.py`, `walkforward_tau.py`, `x_sweep_production_signals.py`
+- **`intelligence.coaching` (21):** `adjustments.py`, `base_data.py`, `behavior.py`, `build_pressure_answer.py`, `build_tables.py`, `coach_audit.py`, `coach_tenures.py`, `downloads_architecture_and_whitening_kernels.py`, `downloads_social_radio_and_dfs_signals.py`, `emit_last_game.py`, `fingerprint.py`, `identity_join.py`, `intent_beliefs.py`, `pre_kickoff_refit_tau.py`, `from_seed.py`, `refit_tau.py`, `sequencing.py`, `spatial_ghosts_and_step_turn_evaluator.py`, `tenures.py`, `walkforward_tau.py`, `x_sweep_production_signals.py`
 - **`intelligence.models` (27):** `bk291_306_v45_omega_v4_universe_reconciliation.py`, `cross_repo_master_validation_v10.py`, `game_confluence_v5_zero_book_sniper.py`, `game_confluence_v6_80pct_sniper.py`, `phase101_v46_universal_coupled_master_retraining.py`, `phase128_v56_w11_oos_and_week12_16game_5surface_board.py`, `phase130_v56_master_promotion_and_feed_emitter.py`, `phase134_v57_hand_in_hand_jacobian_and_22pillar_retraining.py`, `phase135_v57_master_promotion_and_feed_emitter.py`, `phase139_v58_18x8_jacobian_and_23pillar_retraining.py`, `phase140_v58_master_promotion_and_feed_emitter.py`, `phase144_v59_stage0_w12_lancedb_22x8_jacobian_and_24pillar.py`, `phase145_v59_master_promotion_and_feed_emitter.py`, `phase42_osf10_and_drive_books_validation_v13.py`, `phase43_interception_smartfootball_taleb_validation_v14.py`, `phase44_drive_150k_vault_validation_v15.py`, `phase45_all_leverage_v16_unified_nfl_trainer.py`, `phase47_gse_omega_v3_foundry_causal_proof_v18.py`, `phase48_live_2026_week12_cards_v19.py`, `phase52_314k_complete_coverage_and_v20_master_blueprint.py`, `phase66_motif_6item_synthesis_falsifier_lab.py`, `phase74_75_v35_credal_blackwell_master_retraining.py`, `phase85_v40_google_research_tbr_fedjax_dopamine_retraining.py`, `phase89_v42_pfr_ftn_qrf_cqr_nflseedr_master_retraining.py`, `phase96_v44_coupled_equilibrium_master_retraining.py`, `player_linear_model.py`, `ultra_sniper_80pct_engine.py`
 - **`intelligence.reasoning` (7):** `analyst.py`, `critique.py`, `engine_plan_recovered_equations.py`, `market_priors.py`, `mind_eq_recovered_functions.py`, `precedents.py`, `schemes.py`
 
