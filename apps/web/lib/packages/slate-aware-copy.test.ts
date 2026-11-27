@@ -74,6 +74,8 @@ describe("slate-aware storefront copy", () => {
     const resolvedDfs = resolveStorefrontPackCopy(dfs, STARTED);
     expect(resolvedDfs.description).toContain("has kicked off");
     expect(resolvedDfs.highlights[0]).not.toContain("Black Friday");
+    expect(resolvedDfs.title).not.toContain("Black Friday");
+    expect(resolvedDfs.subtitle).not.toContain("Black Friday");
   });
 
   it("keeps price and identity fields untouched in both phases", () => {

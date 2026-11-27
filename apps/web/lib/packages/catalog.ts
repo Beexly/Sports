@@ -347,6 +347,8 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     ],
     badge: "REDZONE STANDALONE DFS - $39.99",
     postKickoff: {
+      title: "RedZone Standalone Week 12 Sunday DFS Pro Pack",
+      subtitle: "Week 12 Sunday Classic Optimal Lineups + Core Pool",
       description:
         "Complete Week 12 Sunday Daily Fantasy (DFS) package for the Sunday Main builds (Sun Nov 29 - Mon Nov 30). Includes Optimal Cash and GPP lineups plus our injury-audited active player pool. Black Friday DEN @ PIT has kicked off, so its Showdown slate is no longer part of this pack.",
       highlights: [
