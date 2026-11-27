@@ -8,6 +8,7 @@ One row per price level. Re-runnable; rows are appended with a ts so a later run
   python3 ladders.py --sport all --venue both
 """
 import argparse, gzip, json, pathlib, re, sqlite3, sys, time, urllib.request
+import pinnacle as PN
 
 KS = "https://api.elections.kalshi.com/trade-api/v2"
 GAMMA = "https://gamma-api.polymarket.com"
@@ -163,10 +164,34 @@ def poly(db, sport, max_markets):
     return n
 
 
+def pinnacle(db, sport, max_markets):
+    """Pinnacle publishes one price per side, no depth, so each side is a single level."""
+    n = 0
+    for m in PN.matchups(sport):
+        fx = None
+        try:
+            rows = PN.book(m["id"])
+        except Exception:
+            continue
+        ts = int(time.time())
+        eid = f"PIN-{m['id']}"
+        for i, r in enumerate(rows):
+            if i >= max_markets * 2:
+                break
+            if not (0 < r["implied"] < 1):
+                continue
+            db.execute("INSERT INTO ladder VALUES('pinnacle',?,?,?,?,?,?,?,?,?,?)",
+                       (sport, eid, r["market"], r["line"], round(r["implied"], 4), round(r["implied"], 4), None, None, ts, fx))
+            n += 1
+        db.commit()
+        print(f"  {eid} {m['away'][:12]} at {m['home'][:12]} rows={n}", flush=True)
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sport", default="nfl", choices=list(SERIES) + ["all"])
-    ap.add_argument("--venue", default="both", choices=["kalshi", "polymarket", "both"])
+    ap.add_argument("--sport", default="nfl", choices=list(SERIES) + ["all", "ncaaf"])
+    ap.add_argument("--venue", default="both", choices=["kalshi", "polymarket", "pinnacle", "both", "pin"])
     ap.add_argument("--max-markets", type=int, default=40)
     a = ap.parse_args()
     db = sqlite3.connect(DB)
@@ -178,6 +203,8 @@ def main():
             total += kalshi(db, sp, a.max_markets)
         if a.venue in ("polymarket", "both"):
             total += poly(db, sp, a.max_markets)
+        if a.venue in ("pinnacle", "both"):
+            total += pinnacle(db, sp, a.max_markets)
     print(f"rows={total} db={DB}")
 
 
