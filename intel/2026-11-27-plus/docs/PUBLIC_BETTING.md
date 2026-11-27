@@ -5,16 +5,19 @@ share. Tickets-heavy with money-light is the crowd on one side and the sharps on
 only free public read of positioning available anywhere in this set. `engines/actionnetwork.py` harvests 12
 books per fixture and `public_betting_divergence.py` ranks the gaps.
 
-Current board, 2026-11-29, gap ≥ 15 points of tickets over money:
+Corpus, 42 dates, 7,370 sides: median gap **0.0 pts**, **672** sides at ≥10 pts, **247** at ≥20, **95** at ≥30,
+**42** at ≥40. The signal is rare by construction — most sides carry tickets and money in the same proportion.
 
 | event | market | side | tickets | money | price |
 |---|---|---|---|---|---|
-| Raiders at Browns | moneyline | home | 78.0 % | 58.0 % | −233 |
-| Warriors at Trail Blazers | spread | home | 77.0 % | 59.0 % | −109 |
-| Patriots at Chargers | moneyline | away | 70.0 % | 55.0 % | −133 |
+| Oilers at Maple Leafs | moneyline | — | 85.7 pt gap | — | — |
+| Wild at Maple Leafs | moneyline | — | 84.0 pt gap | — | — |
+| Penguins at Sabres | moneyline | — | 82.9 pt gap | — | — |
 
-Three of 1,050 rows clear the 15-point bar, so the signal is rare rather than constant — which is what a real
-positioning gap looks like. Follow-through needs a second day of prices and fills in as the harvest grows.
+Top 60 with prices: `public_betting.csv`.
+
+Follow-through is not computable from this corpus: Action Network keys an event to one game date, so there is no
+later price to compare against within an event. It needs intraday captures, not more dates.
 
 ## Method
 
