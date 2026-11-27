@@ -40,7 +40,7 @@ def test_detector_respects_cooldown():
 def test_calibrate_returns_grid():
     pts = [(t, "m", 0.4) for t in range(0, 60, 5)] + [(t, "m", 0.5) for t in range(60, 120, 5)]
     grid = move_detect_v2.calibrate(tape_db(pts))
-    assert len(grid) == 12 and "mean_ft60" in grid[0]
+    assert len(grid) == 36 and "mean_ft60" in grid[0]
 
 
 def test_steam_needs_min_markets():
