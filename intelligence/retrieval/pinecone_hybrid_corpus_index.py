@@ -34,6 +34,36 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 TOKEN_PATTERN = re.compile(r"[a-z0-9_+#.\-]+")
 
 
+class PineconeHTTPStatusError(RuntimeError):
+    """Structured HTTP status exception raised on Pinecone control/data plane errors."""
+
+    def __init__(self, status_code: int, method: str, url: str, body_excerpt: str = "") -> None:
+        self.status_code = int(status_code)
+        self.method = str(method).upper()
+        self.url = str(url)
+        self.body_excerpt = str(body_excerpt)[:400]
+        super().__init__(f"Pinecone HTTP {self.status_code} on {self.method} {self.url}: {self.body_excerpt}")
+
+
+def is_pinecone_paused_or_billing_error(exc: Exception) -> bool:
+    """Return True when Pinecone fails due to trial pause, billing, quota, or forbidden access."""
+    if isinstance(exc, PineconeHTTPStatusError) and exc.status_code in (402, 403, 429):
+        return True
+    msg = str(exc).lower()
+    pause_tokens = (
+        "http 402",
+        "http 403",
+        "http 429",
+        "trial",
+        "paused",
+        "payment required",
+        "billing",
+        "quota",
+        "account is on pause",
+    )
+    return any(tok in msg for tok in pause_tokens)
+
+
 def load_env_local_secrets(env_path: Optional[Path] = None) -> Dict[str, str]:
     """Read key-value pairs from .env.local and persistent secret stores without exposing raw secrets."""
     candidates: List[Path] = []
@@ -541,14 +571,135 @@ class PineconeBM25HybridCorpusRetriever:
                     return json.loads(raw) if raw.strip() else {}
             except urllib.error.HTTPError as exc:
                 err_body = exc.read().decode("utf-8", errors="replace")
-                last_err = RuntimeError(f"Pinecone HTTP {exc.code} on {method} {url}: {err_body[:400]}")
+                last_err = PineconeHTTPStatusError(exc.code, method, url, err_body[:400])
                 if exc.code in (401, 403) and not use_fb and self._fallback_api_key:
                     continue
                 break
             except Exception as exc:
                 last_err = exc
                 break
+        if isinstance(last_err, PineconeHTTPStatusError):
+            raise last_err
         raise RuntimeError(str(last_err) if last_err else "Pinecone request failed")
+
+    def _offline_index_fallback(
+        self,
+        dimension: int = 1024,
+        metric: str = "dotproduct",
+        exc: Optional[Exception] = None,
+    ) -> Dict[str, Any]:
+        paused = is_pinecone_paused_or_billing_error(exc) if exc is not None else False
+        payload: Dict[str, Any] = {
+            "name": self.index_name,
+            "dimension": dimension,
+            "metric": metric,
+            "host": self.index_host or "offline-local-bm25-plus",
+            "status": {
+                "ready": True,
+                "state": "OfflineFallbackAccountPaused" if paused else "OfflineFallback",
+            },
+        }
+        if exc is not None:
+            payload["fallback_reason"] = str(exc)[:300]
+        return payload
+
+    @staticmethod
+    def _coerce_year(val: Any, default: int = 2026) -> int:
+        try:
+            return int(float(val))
+        except (TypeError, ValueError):
+            return default
+
+    @staticmethod
+    def load_documents_from_snapshot_jsonl(
+        jsonl_path: Path,
+        namespace: Optional[str] = None,
+    ) -> List[CorpusDocument]:
+        """Hydrate CorpusDocument records from a local JSONL backup without contacting Pinecone."""
+        path = Path(jsonl_path)
+        if not path.is_file():
+            raise FileNotFoundError(f"Snapshot JSONL not found: {path}")
+        docs: List[CorpusDocument] = []
+        for raw_line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            rec = json.loads(line)
+            ns = str(rec.get("namespace") or "gse-200-book-corpus")
+            if namespace and ns != namespace:
+                continue
+            meta = dict(rec.get("metadata") or {})
+            doc_id = str(rec.get("id") or "")
+            if not doc_id:
+                continue
+            title = str(meta.get("title") or doc_id)
+            text = str(meta.get("text") or title)
+            docs.append(
+                CorpusDocument(
+                    doc_id=doc_id,
+                    title=title,
+                    text=text,
+                    namespace=ns,
+                    category=str(meta.get("category") or "corpus_snapshot"),
+                    lane=str(meta.get("lane") or "A"),
+                    source_url=str(meta.get("source_url") or ""),
+                    authors=str(meta.get("authors") or ""),
+                    year=PineconeBM25HybridCorpusRetriever._coerce_year(meta.get("year"), 2026),
+                    metadata=meta,
+                )
+            )
+        return docs
+
+    @staticmethod
+    def load_documents_from_snapshot_manifest(
+        manifest_path: Path,
+        namespace: Optional[str] = None,
+    ) -> List[CorpusDocument]:
+        """Hydrate CorpusDocument records from a compact snapshot manifest JSON."""
+        path = Path(manifest_path)
+        if not path.is_file():
+            raise FileNotFoundError(f"Snapshot manifest not found: {path}")
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        namespaces_block = manifest.get("namespaces") or {}
+        docs: List[CorpusDocument] = []
+        for ns, ns_info in sorted(namespaces_block.items()):
+            if namespace and ns != namespace:
+                continue
+            for item in ns_info.get("records_summary") or []:
+                doc_id = str(item.get("id") or "")
+                if not doc_id:
+                    continue
+                title = str(item.get("title") or doc_id)
+                category = str(item.get("category") or "corpus_snapshot")
+                meta_keys = [str(k) for k in (item.get("metadata_keys") or [])]
+                searchable_summary = f"{title} ({doc_id}) namespace {ns} category {category}"
+                if meta_keys:
+                    searchable_summary = f"{searchable_summary} fields {' '.join(meta_keys)}"
+                docs.append(
+                    CorpusDocument(
+                        doc_id=doc_id,
+                        title=title,
+                        text=searchable_summary,
+                        namespace=str(ns),
+                        category=category,
+                        lane="A",
+                        metadata={"snapshot_source": path.name, "metadata_keys": meta_keys},
+                    )
+                )
+        return docs
+
+    def load_local_snapshot_corpus(
+        self,
+        snapshot_path: Path,
+        namespace: Optional[str] = None,
+    ) -> int:
+        """Load and locally index documents from either a snapshot JSONL or compact manifest JSON."""
+        path = Path(snapshot_path)
+        if path.suffix.lower() == ".jsonl":
+            docs = self.load_documents_from_snapshot_jsonl(path, namespace=namespace)
+        else:
+            docs = self.load_documents_from_snapshot_manifest(path, namespace=namespace)
+        return self.index_local_corpus(docs)
 
     def index_local_corpus(self, documents: Sequence[CorpusDocument]) -> int:
         """Index documents into the local BM25+ engine and optional MongoDB dossier mirror."""
@@ -734,19 +885,18 @@ class PineconeBM25HybridCorpusRetriever:
     ) -> Dict[str, Any]:
         """Provision or describe serverless index gse-200-book-hybrid-index via 2025-04 control plane."""
         if not self.has_live_api_key:
-            return {
-                "name": self.index_name,
-                "dimension": dimension,
-                "metric": metric,
-                "host": self.index_host or "offline-local-bm25-plus",
-                "status": {"ready": True, "state": "OfflineFallback"},
-            }
+            return self._offline_index_fallback(dimension=dimension, metric=metric)
         try:
             existing = self._request_json("GET", f"{self.CONTROL_PLANE_BASE}/indexes/{self.index_name}")
             if existing.get("host"):
                 self.index_host = str(existing["host"])
             return existing
-        except Exception:
+        except Exception as exc:
+            is_not_found = (isinstance(exc, PineconeHTTPStatusError) and exc.status_code == 404) or (
+                "http 404" in str(exc).lower()
+            )
+            if not is_not_found:
+                return self._offline_index_fallback(dimension=dimension, metric=metric, exc=exc)
             create_payload = {
                 "name": self.index_name,
                 "dimension": dimension,
@@ -754,10 +904,13 @@ class PineconeBM25HybridCorpusRetriever:
                 "spec": {"serverless": {"cloud": cloud, "region": region}},
                 "deletion_protection": "disabled",
             }
-            created = self._request_json("POST", f"{self.CONTROL_PLANE_BASE}/indexes", payload=create_payload)
-            if created.get("host"):
-                self.index_host = str(created["host"])
-            return created
+            try:
+                created = self._request_json("POST", f"{self.CONTROL_PLANE_BASE}/indexes", payload=create_payload)
+                if created.get("host"):
+                    self.index_host = str(created["host"])
+                return created
+            except Exception as create_exc:
+                return self._offline_index_fallback(dimension=dimension, metric=metric, exc=create_exc)
 
     def list_or_create_backup(
         self,
@@ -780,9 +933,22 @@ class PineconeBM25HybridCorpusRetriever:
                 )
                 return {"mode": "created", "backup": created}
             except Exception as exc:
-                return {"mode": "create_attempted", "note": str(exc)}
-        listed = self._request_json("GET", f"{self.CONTROL_PLANE_BASE}/backups")
-        return {"mode": "listed", "backups": listed.get("data", [])}
+                return {
+                    "mode": "create_attempted",
+                    "backups": [],
+                    "paused_fallback": is_pinecone_paused_or_billing_error(exc),
+                    "note": str(exc)[:300],
+                }
+        try:
+            listed = self._request_json("GET", f"{self.CONTROL_PLANE_BASE}/backups")
+            return {"mode": "listed", "backups": listed.get("data", [])}
+        except Exception as exc:
+            return {
+                "mode": "offline_fallback_paused" if is_pinecone_paused_or_billing_error(exc) else "offline_fallback_error",
+                "index_name": self.index_name,
+                "backups": [],
+                "note": str(exc)[:300],
+            }
 
     def search(
         self,

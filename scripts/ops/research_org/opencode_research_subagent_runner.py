@@ -7,7 +7,7 @@ Automated Subagent Orchestrator for Galaxy Research Labs & Galaxy Science Instit
 Leverages local OpenCode credentials (~/.local/share/opencode/auth.json) to dispatch
 background research tasks (arXiv mining, OpenAlex academic PI mapping, grant proposal
 expansion, and Hugging Face dataset documentation) through low-cost/free models
-(e.g., deepseek/deepseek-chat, qwen3.8-flash, meta/llama-3.3-70b-instruct).
+(e.g., deepseek/deepseek-chat, qwen3.8-flash, nvidia/nemotron-3.5-lightning-30b-a3b).
 
 Zero Gemini subscription token consumption.
 """
@@ -47,7 +47,7 @@ def dispatch_subagent_query(prompt: str, model: str = "deepseek/deepseek-chat", 
     # Priority list of endpoints & providers
     providers = [
         ("openrouter", "https://openrouter.ai/api/v1/chat/completions", model),
-        ("nvidia", "https://integrate.api.nvidia.com/v1/chat/completions", "meta/llama-3.3-70b-instruct"),
+        ("nvidia", "https://integrate.api.nvidia.com/v1/chat/completions", "nvidia/nemotron-3.5-lightning-30b-a3b"),
         ("aimlapi", "https://api.aimlapi.com/v1/chat/completions", "deepseek/deepseek-chat")
     ]
     

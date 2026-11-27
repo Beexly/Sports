@@ -5,6 +5,20 @@ next role must do.
 
 ---
 
+## 2026-11-27 (Cloud Quad Audit, Pinecone Post-Expiry Offline Fallback, 748-Vector Manifest & Live NVIDIA NIM 30-Model Catalog Alignment)
+
+- **What changed**:
+  - Audited MongoDB Atlas (`org 6af23c6a4b0ddc92393b827f` / `project 6af23d2bfdbda62efc136f07` signed out, env URI unset), Pinecone (`app.pinecone.io` Standard Trial expired at `2026-11-27T00:00:00Z` / account paused; full `748/748` vector backup captured 36 min earlier at `23:24:29Z`), NVIDIA NIM (`30` live models at `https://integrate.api.nvidia.com/v1/models`), and AWS (`034220092205` console Activate live / billing SPAs unhydrated / `.env.local` IAM `InvalidClientTokenId` / expired CLI SSO) alongside supporting read-only sweeps of GCP, PostHog, Whop, Vercel, Runpod, DraftKings Week 12, GBP, and Google Ads.
+  - Hardened `intelligence/retrieval/pinecone_hybrid_corpus_index.py` with `PineconeHTTPStatusError`, `is_pinecone_paused_or_billing_error()`, safe `402/403/429` offline degradation in `ensure_serverless_index()` and `list_or_create_backup()` (never issuing paid `POST /indexes` unless HTTP `404`), plus offline JSONL/manifest hydration (`load_local_snapshot_corpus`).
+  - Added reusable read-only exporter and integrity verifier `scripts/ops/pinecone_zero_cost_snapshot_backup.py` and promoted compact manifest `data/engine/pinecone_pre_cliff_snapshot_manifest_2026_11_26.json` (`748` vectors across `8` namespaces, SHA-256 `4a5b67bddf5d83008a445b99b7fa70ffa70c63feea5c5007fe27f28dbaf09bbe`, `11,689,475`-byte JSONL kept local outside git).
+  - Audited and replaced 5 retired NVIDIA NIM model IDs across `intelligence/routing/zero_waste_model_router.py`, `intelligence/providers/enterprise_ecosystem_and_cloud_router.py`, and `scripts/ops/research_org/opencode_research_subagent_runner.py` with verified live catalog entries in `data/engine/nvidia_nim_live_models_2026_11_26.json` (`nvidia/nemotron-3.5-lightning-30b-a3b`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/ising-calibration-1.5-31b`, `moonshotai/kimi-k3.1-pro`, `nvidia/nemotron-3.5-embed-8b`).
+  - Published `docs/engine/research/2026-11-26/CLOUD-QUAD-AUDIT-MONGODB-PINECONE-NVIDIA-AWS-2026-11-26.md`, `brain/feeds/2026-11-26/cloud_quad_audit_mongodb_pinecone_nvidia_aws.jsonl`, and `tests/test_pinecone_zero_cost_snapshot_and_fallback.py`.
+- **What was proven**: `pytest` (`19 passed` in `test_pinecone_zero_cost_snapshot_and_fallback.py` + `test_pinecone_posthog_inbox_zero_and_funding.py` + `test_stealth_skeleton_and_muse_gap_closure.py`; plus `test_11_runpod_live_graphql_orchestrator_and_zero_waste_router` passed), `trust-gate.mjs` (`4925` files OK), `connected-workflow-dossier-guard.py` (`PASS`), `audit_structure_and_consistency.py --no-write` (`10/10`), and `verify_snapshot_manifest` (`748/748` exact SHA-256 match).
+- **What was NOT done**: Zero browser mutations, zero secret reveals, zero >2 MB float blobs committed, zero public feature gates flipped.
+- **Next role must do**: Founder console clicks -- downgrade Pinecone to Starter Free (`10M` embed tokens/mo through Dec 31), run `aws login` and rotate `.env.local` IAM keys for AWS `034220092205`, sign in to MongoDB Atlas / NVIDIA Inception (before Dec 5 DLI expiry), and wire `NEXT_PUBLIC_POSTHOG_KEY` + rotate `TOGETHER_API_KEY` on Vercel.
+
+---
+
 ## 2026-11-26 (PostHog SPA Funnel `$pageview` Fix, DraftKings CSV BOM/Showdown `CPT` Normalization & Cloud/R2/Storefront Reconciliation)
 
 - **What changed**:

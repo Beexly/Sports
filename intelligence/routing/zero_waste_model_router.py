@@ -43,7 +43,7 @@ class TaskTier(str, Enum):
 TIER_DEFAULT_ENDPOINTS: Dict[TaskTier, str] = {
     TaskTier.TIER_0_LOCAL_VECTOR: "local_numpy_duckdb_sinkhorn",
     TaskTier.TIER_1_FREE_OR_LOCAL: "openrouter:omniroute/auto/coding:free",
-    TaskTier.TIER_1B_NVIDIA_NIM_GOVERNED: "nvidia_nim:https://integrate.api.nvidia.com/v1/meta/llama-3.1-70b-instruct",
+    TaskTier.TIER_1B_NVIDIA_NIM_GOVERNED: "nvidia_nim:https://integrate.api.nvidia.com/v1/nvidia/nemotron-3.5-lightning-30b-a3b",
     TaskTier.TIER_1C_SCALEWAY_CREDIT_POOL: "scaleway:https://api.scaleway.ai/v1/llama-3.3-70b-instruct",
     TaskTier.TIER_1D_ALIBABA_MODEL_STUDIO: "alibaba_dashscope:https://dashscope-intl.aliyuncs.com/compatible-mode/v1/qwen-2.5-coder-32b-instruct",
     TaskTier.TIER_1E_DEEPINFRA_COACH_BRAIN: "deepinfra:https://api.deepinfra.com/v1/openai/deepseek-ai/DeepSeek-R1",
@@ -78,6 +78,14 @@ class NvidiaNimTokenBucketGovernor:
             "rpm_limit": self.rpm_limit,
             "min_interval_ms": self.min_interval_ms,
             "recommended_backoff_ms": round(wait_ms, 2),
+            "catalog_verified_date": "2026-11-26",
+            "live_verified_models": [
+                "nvidia/nemotron-3.5-lightning-30b-a3b",
+                "nvidia/nemotron-3-ultra-550b-a55b",
+                "nvidia/ising-calibration-1.5-31b",
+                "moonshotai/kimi-k3.1-pro",
+                "nvidia/nemotron-3.5-embed-8b",
+            ],
         }
 
 
