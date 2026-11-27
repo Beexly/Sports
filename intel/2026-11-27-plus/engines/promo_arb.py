@@ -20,23 +20,21 @@ PROMOS = [
 
 
 def lay_math(stake, odds, commission, free=False):
-    """Back at `odds`, lay the same selection on an exchange at the same price. Returns locked profit."""
-    back_return = stake * odds if not free else (odds - 1) * stake
-    lay_stake = (odds - 1) * stake
-    liability = lay_stake * (odds - 1) / (odds - 1) if False else lay_stake
-    lay_liab = (odds - 1) * lay_stake
-    profit_if_win = back_return - stake + lay_stake * (1 - commission)
-    profit_if_lose = -lay_liab - (0 if free else stake) + stake * 0
-    profit_if_lose = stake * 0 - lay_liab + (stake if not free else 0) - (stake if not free else 0)
-    profit_if_lose = -lay_liab + (0 if not free else 0) + (stake if not free else 0) - (stake if not free else 0)
-    # explicit: back wins -> promo return - lay liability + lay stake returned less commission (free bet stake not returned)
-    win = (back_return) - lay_liab + lay_stake * (1 - commission)
-    lose = (stake if not free else 0) - lay_liab + 0 + (0 if free else -stake) + stake
-    lose = stake + (stake if not free else 0) - lay_liab - stake
-    p = 1 / odds
-    ev = p * win + (1 - p) * lose
-    return {"win": round(win, 2), "lose": round(lose, 2), "ev": round(ev, 2),
-            "bankroll": round(stake + lay_liab, 2), "roi": round(ev / (stake + lay_liab) * 100, 2)}
+    """Matched-bet arithmetic. Both branches are made equal by construction, so the EV is the locked number.
+
+    Qualifying (cash) bet:  profit = -stake * c * (odds-1) / (odds-c)
+    Free bet (stake not returned): profit = stake * (odds-1) * (1-c) / (odds-c)
+    """
+    if free:
+        lay = stake * (odds - 1) / (odds - commission)
+        profit = stake * (odds - 1) * (1 - commission) / (odds - commission)
+    else:
+        lay = stake * odds / (odds - commission)
+        profit = -stake * commission * (odds - 1) / (odds - commission)
+    liability = lay * (odds - 1)
+    cap = stake + liability
+    return {"win": round(profit, 2), "lose": round(profit, 2), "ev": round(profit, 2),
+            "bankroll": round(cap, 2), "roi": round(profit / cap * 100, 2)}
 
 
 def main():
