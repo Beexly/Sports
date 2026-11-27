@@ -1,0 +1,10 @@
+wall,mechanism,working_technique,result,status,attempts
+fanduel api,akamai _abck,warm jar + region header,200,VERIFIED,1 plain curl 403|2 UA only 403|3 jar+region 200|4 price POST 200
+draftkings api,akamai bot manager,in-page fetch only,200 in page,BLOCKED for curl,1 plain 403|2 UA 403|3 full sec-ch 403|4 curl-impersonate 403|5 in-page 200|6 new profile 403 8min
+caesars tab,aws waf token,stale token returns html,200 html,WORKED-ONCE,1 plain 404|2 accept json 200 html|3 token from page 200 json|4 token expired html again
+betus html,cf managed challenge,sec-ch-ua trio,200 644KB,VERIFIED,1 plain 403|2 UA 403|3 accept+lang 403|4 sec-ch-ua trio 200|5 apk host unchecked
+underdog pick-em,session 404,app bundle route,200 11935 lines,VERIFIED,1 /pick-em/slates 404|2 cookies 404|3 sardine 401|4 bundle strings|5 /v1/over_under_lines 200
+kalshi orderbook,rate limit 429,backoff + fewer consumers,200,VERIFIED,1 burst 429|2 backoff 1s 429|3 5s ok|4 parallel consumers starve|5 single consumer stable
+pfr html,cloudflare just a moment,real browser,200 469 rows,BLOCKED for curl,1 plain 403|2 full sec-ch 403|3 accept-lang 403|4 browser 200|5 r.jina unchecked
+ahrefs api,plan gate,none (paid),n/a,BLOCKED,1 domain_rating Insufficient plan|2 pages-by-backlinks same|3 metrics same|4 doc tool|5 no fallback key
+apkpure api,404 path,correct package name from site,200 111MB,VERIFIED,1 guessed package 404|2 search page 403|3 play 404|4 site banner gives package|5 correct pkg 200
