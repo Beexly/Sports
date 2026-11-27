@@ -28,6 +28,10 @@ export async function GET(request: Request) {
         ? GSE_BRAND_TOKENS.gold
         : GSE_BRAND_TOKENS.muted;
 
+  // Satori (the @vercel/og renderer) rejects any element with more than one
+  // child that does not declare an explicit display. Every text line below is a
+  // single string child. When adding text, keep it one template literal (or set
+  // display: "flex" on the element), or the route 500s on every valid receipt.
   const img = new ImageResponse(
     (
       <div
@@ -78,7 +82,7 @@ export async function GET(request: Request) {
                 letterSpacing: "0.1em",
               }}
             >
-              POST-GAME VERIFIED RECEIPT · {receipt.statusLabel}
+              {`POST-GAME VERIFIED RECEIPT · ${receipt.statusLabel}`}
             </div>
           </div>
 
@@ -89,7 +93,7 @@ export async function GET(request: Request) {
               letterSpacing: "0.08em",
             }}
           >
-            {receipt.sportName.toUpperCase()} · {receipt.settledDateIso}
+            {`${receipt.sportName.toUpperCase()} · ${receipt.settledDateIso}`}
           </div>
         </div>
 
@@ -113,7 +117,7 @@ export async function GET(request: Request) {
             }}
           >
             <div style={{ fontSize: "40px", fontWeight: 800, color: GSE_BRAND_TOKENS.white }}>
-              {receipt.awayTeam} @ {receipt.homeTeam}
+              {`${receipt.awayTeam} @ ${receipt.homeTeam}`}
             </div>
             <div
               style={{
@@ -122,7 +126,7 @@ export async function GET(request: Request) {
                 color: GSE_BRAND_TOKENS.gold,
               }}
             >
-              FINAL {receipt.awayScore} - {receipt.homeScore}
+              {`FINAL ${receipt.awayScore} - ${receipt.homeScore}`}
             </div>
           </div>
 
@@ -143,7 +147,7 @@ export async function GET(request: Request) {
                   letterSpacing: "0.14em",
                 }}
               >
-                {receipt.pickType} · LINE {receipt.lineLabel} · SCORE {receipt.confidenceLabel}
+                {`${receipt.pickType} · LINE ${receipt.lineLabel} · SCORE ${receipt.confidenceLabel}`}
               </span>
               <span style={{ fontSize: "34px", fontWeight: 800, color: GSE_BRAND_TOKENS.white }}>
                 {receipt.selection}
@@ -177,11 +181,12 @@ export async function GET(request: Request) {
           }}
         >
           <span style={{ color: GSE_BRAND_TOKENS.cyan, fontWeight: 700 }}>
-            galaxysportsedge.com
-            {receipt.receiptHashShort ? ` · SHA256:${receipt.receiptHashShort}` : ""}
+            {receipt.receiptHashShort
+              ? `galaxysportsedge.com · SHA256:${receipt.receiptHashShort}`
+              : "galaxysportsedge.com"}
           </span>
           <span style={{ color: GSE_BRAND_TOKENS.muted }}>
-            {CLOSING_LINE} · 1-800-GAMBLER
+            {`${CLOSING_LINE} · 1-800-GAMBLER`}
           </span>
         </div>
       </div>
