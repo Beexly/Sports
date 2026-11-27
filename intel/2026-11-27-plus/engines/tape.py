@@ -7,7 +7,8 @@ walks the market list and comes back round.
 
   python3 tape.py --interval 5 --batch 40 --minutes 240
 """
-import argparse, json, pathlib, sqlite3, time, urllib.request
+import argparse, concurrent.futures as cf, json, pathlib, sqlite3, time, urllib.request
+import pinnacle as PN
 
 KS = "https://api.elections.kalshi.com/trade-api/v2"
 CLOB = "https://clob.polymarket.com"
@@ -20,6 +21,46 @@ def get(url, timeout=12):
     req = urllib.request.Request(url, headers={"accept": "application/json", "user-agent": UA})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.load(r)
+
+
+def pin_markets(limit=1200):
+    out = []
+    for sport in ("nfl", "nba", "nhl"):
+        try:
+            for m in PN.matchups(sport)[:limit // 3]:
+                out.append(("pinnacle", m["id"], m["id"]))
+        except Exception:
+            continue
+    return out
+
+
+def poll_pin(db, mid):
+    try:
+        rows = PN.book(mid, calc=True)
+    except Exception:
+        return 0
+    ts = int(time.time())
+    n = 0
+    for r in rows:
+        db.execute("INSERT INTO tape VALUES(?,?,?,?,?,?,?,?,?)",
+                   (ts, "pinnacle", f"PIN-{mid}", f"{mid}-{r['market']}-{r['line']}-{r['designation']}",
+                    r["designation"], r["implied"], r["implied"], None, None))
+        n += 1
+    return n
+
+
+_local = None
+
+
+def tdb():
+    """Thread-local connection; sqlite objects are not shareable across threads."""
+    global _local
+    import threading
+    if _local is None:
+        _local = threading.local()
+    if not getattr(_local, "db", None):
+        _local.db = sqlite3.connect(DB, timeout=30)
+    return _local.db
 
 
 def schema(db):
@@ -99,25 +140,49 @@ def poll_kalshi(db, mk):
     return 1
 
 
+def _w(fn, *args):
+    d = tdb()
+    n = fn(d, *args)
+    d.commit()
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser(description="price tape poller")
     ap.add_argument("--interval", type=float, default=5.0)
     ap.add_argument("--batch", type=int, default=40)
     ap.add_argument("--minutes", type=float, default=60)
+    ap.add_argument("--only", choices=["kalshi", "polymarket", "pinnacle", "all"], default="all")
+    ap.add_argument("--workers", type=int, default=8)
     a = ap.parse_args()
     db = sqlite3.connect(DB)
     schema(db)
-    markets = kalshi_markets() + poly_markets()
+    markets = []
+    if a.only in ("all", "kalshi"):
+        markets += kalshi_markets()
+    if a.only in ("all", "polymarket"):
+        markets += poly_markets()
+    if a.only in ("all", "pinnacle"):
+        markets += pin_markets()
     print(f"tracking {len(markets)} markets, interval {a.interval}s", flush=True)
     end = time.time() + a.minutes * 60
     i = rows = 0
+    pool = cf.ThreadPoolExecutor(max_workers=a.workers)
     while time.time() < end and markets:
         chunk = [markets[(i + k) % len(markets)] for k in range(a.batch)]
+        futs = []
         for venue, ev, mk in chunk:
             if venue == "kalshi":
-                rows += poll_kalshi(db, mk)
+                futs.append(pool.submit(_w, poll_kalshi, mk))
             elif venue == "polymarket":
-                rows += poll_poly(db, mk, ev)
+                futs.append(pool.submit(_w, poll_poly, mk, ev))
+            elif venue == "pinnacle":
+                futs.append(pool.submit(_w, poll_pin, mk))
+        for f in futs:
+            try:
+                rows += f.result(timeout=30)
+            except Exception:
+                pass
         db.commit()
         i = (i + a.batch) % len(markets)
         print(f"t={int(time.time())} rows={rows}", flush=True)
