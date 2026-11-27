@@ -30,8 +30,11 @@ export { BedrockConfigError, BedrockMessagesError };
 
 type Env = Record<string, string | undefined>;
 
-/** Bedrock request/response uses this fixed anthropic version string. */
+/** Bedrock request/response uses this fixed anthropic version string for InvokeModel. */
 const BEDROCK_ANTHROPIC_VERSION = "bedrock-2023-05-31";
+const BEDROCK_RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
+
+export type BedrockApiMode = "converse" | "invoke";
 
 // Config resolution lives outside `providers/` so routing code can read
 // "is this provider configured?" without importing a raw provider client.
@@ -112,7 +115,31 @@ interface AnthropicTextBlock {
 }
 interface BedrockInvokeResponse {
   readonly content?: readonly AnthropicTextBlock[];
-  readonly usage?: { readonly input_tokens?: number; readonly output_tokens?: number };
+  readonly usage?: {
+    readonly input_tokens?: number;
+    readonly output_tokens?: number;
+    readonly cache_read_input_tokens?: number;
+    readonly cache_creation_input_tokens?: number;
+  };
+}
+interface BedrockConverseContentBlock {
+  readonly text?: string;
+}
+interface BedrockConverseResponse {
+  readonly output?: {
+    readonly message?: {
+      readonly role?: string;
+      readonly content?: readonly BedrockConverseContentBlock[];
+    };
+  };
+  readonly usage?: {
+    readonly inputTokens?: number;
+    readonly outputTokens?: number;
+    readonly totalTokens?: number;
+    readonly cacheReadInputTokens?: number;
+    readonly cacheWriteInputTokens?: number;
+  };
+  readonly stopReason?: string;
 }
 
 export interface BedrockMessagesRequest {
@@ -123,47 +150,133 @@ export interface BedrockMessagesRequest {
   readonly maxTokens: number;
   readonly temperature?: number;
   readonly fetchImpl?: typeof fetch;
-  /** Opt-in prompt caching on the system prompt (Bedrock supports cache_control). */
-  readonly cache?: { readonly system?: boolean };
+  /** Opt-in prompt caching on the system prompt (5m default or 1h TTL on supported models). */
+  readonly cache?: { readonly system?: boolean; readonly ttl?: "5m" | "1h" };
+  /** Bedrock transport surface: "invoke" (default for legacy parity) or "converse" (recommended). */
+  readonly apiMode?: BedrockApiMode;
+  /** Bounded retries for transient 429/5xx responses (never retries 400/403). Defaults to 0 (or BEDROCK_MAX_RETRIES). */
+  readonly maxRetries?: number;
+  /** Injectable sleep helper for deterministic retry tests. */
+  readonly sleepImpl?: (ms: number) => Promise<void>;
   /** Injected clock for deterministic signing in tests. Defaults to now. */
   readonly now?: Date;
 }
 
+export function resolveBedrockApiMode(
+  env: Env = process.env,
+  override?: BedrockApiMode,
+): BedrockApiMode {
+  if (override === "converse" || override === "invoke") return override;
+  const raw = env["BEDROCK_API_MODE"]?.trim().toLowerCase();
+  if (raw === "converse") return "converse";
+  return "invoke";
+}
+
+export function assertValidMaxTokens(maxTokens: number): void {
+  if (!Number.isFinite(maxTokens) || !Number.isInteger(maxTokens) || maxTokens < 1) {
+    throw new BedrockConfigError(
+      `Invalid Bedrock maxTokens (${String(maxTokens)}). Always pass a positive integer maxTokens to prevent silent 64K TPM quota over-reservation.`,
+    );
+  }
+}
+
+function resolveMaxRetries(requestMaxRetries: number | undefined, env: Env): number {
+  const raw =
+    requestMaxRetries !== undefined
+      ? requestMaxRetries
+      : env["BEDROCK_MAX_RETRIES"] !== undefined
+        ? Number(env["BEDROCK_MAX_RETRIES"])
+        : 0;
+  if (!Number.isFinite(raw) || raw <= 0) return 0;
+  return Math.min(5, Math.floor(raw));
+}
+
+function retryDelayMs(response: Response, attempt: number): number {
+  const rawHeader = typeof response.headers?.get === "function" ? response.headers.get("retry-after") : null;
+  if (rawHeader) {
+    const secs = Number(rawHeader.trim());
+    if (Number.isFinite(secs) && secs >= 0) {
+      return Math.min(secs * 1000, 10_000);
+    }
+  }
+  return Math.min(250 * 2 ** attempt, 4000);
+}
+
+async function defaultSleep(ms: number): Promise<void> {
+  if (ms <= 0) return;
+  await new Promise<void>((resolve) => setTimeout(resolve, ms));
+}
+
 /**
- * Invoke Claude on Bedrock via the InvokeModel API, SigV4-signed. Returns the same
- * result shape as callClaudeMessages. `modelName` on the result is the Bedrock id,
- * so the cost/usage ledger records that this spend hit credits (observability: a
- * silent fallback to Anthropic shows an Anthropic id instead).
+ * Invoke Claude on Bedrock via Converse or InvokeModel API, SigV4-signed. Returns
+ * the same result shape as callClaudeMessages. `modelName` on the result is the
+ * Bedrock id or inference profile id, so the cost/usage ledger records credit burn.
  */
 export async function callBedrockClaudeMessages(
   request: BedrockMessagesRequest,
   env: Env = process.env,
 ): Promise<ClaudeMessagesResult> {
   assertStartupAwsAccountIsolation(env);
+  assertValidMaxTokens(request.maxTokens);
   const config = bedrockConfig(env);
   if (!config) throw new BedrockConfigError("AWS credentials/region not configured for Bedrock.");
 
   const bedrockModelId = resolveBedrockModelId(request.anthropicModelId, env);
+  const apiMode = resolveBedrockApiMode(env, request.apiMode);
+  const maxRetries = resolveMaxRetries(request.maxRetries, env);
   const fetchImpl = request.fetchImpl ?? fetch;
+  const sleepImpl = request.sleepImpl ?? defaultSleep;
   const now = request.now ?? new Date();
 
   const host = `bedrock-runtime.${config.region}.amazonaws.com`;
   // Model id contains ':' which must be percent-encoded in the path — both on the
   // wire and in the signature — so we encode once and use the same string for both.
-  const canonicalUri = `/model/${awsUriEncode(bedrockModelId, true)}/invoke`;
+  const actionPath = apiMode === "converse" ? "converse" : "invoke";
+  const canonicalUri = `/model/${awsUriEncode(bedrockModelId, true)}/${actionPath}`;
   const endpoint = `https://${host}${canonicalUri}`;
 
-  const systemField = request.cache?.system
-    ? [{ type: "text" as const, text: request.system, cache_control: { type: "ephemeral" as const } }]
-    : request.system;
-
-  const body = JSON.stringify({
-    anthropic_version: BEDROCK_ANTHROPIC_VERSION,
-    max_tokens: request.maxTokens,
-    temperature: request.temperature,
-    system: systemField,
-    messages: [{ role: "user", content: request.user }],
-  });
+  const body =
+    apiMode === "converse"
+      ? JSON.stringify({
+          messages: [{ role: "user", content: [{ text: request.user }] }],
+          ...(request.system.trim()
+            ? {
+                system: request.cache?.system
+                  ? [
+                      { text: request.system },
+                      {
+                        cachePoint: {
+                          type: "default",
+                          ...(request.cache.ttl === "1h" ? { ttl: "1h" } : {}),
+                        },
+                      },
+                    ]
+                  : [{ text: request.system }],
+              }
+            : {}),
+          inferenceConfig: {
+            maxTokens: request.maxTokens,
+            ...(request.temperature !== undefined ? { temperature: request.temperature } : {}),
+          },
+        })
+      : JSON.stringify({
+          anthropic_version: BEDROCK_ANTHROPIC_VERSION,
+          max_tokens: request.maxTokens,
+          temperature: request.temperature,
+          system: request.cache?.system
+            ? [
+                {
+                  type: "text" as const,
+                  text: request.system,
+                  cache_control: {
+                    type: "ephemeral" as const,
+                    ...(request.cache.ttl === "1h" ? { ttl: "1h" as const } : {}),
+                  },
+                },
+              ]
+            : request.system,
+          messages: [{ role: "user", content: request.user }],
+        });
 
   const signed = signRequest({
     method: "POST",
@@ -180,20 +293,55 @@ export async function callBedrockClaudeMessages(
   });
 
   const startedAt = Date.now();
-  const response = await fetchImpl(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...signed },
-    body,
-  });
+  let response: Response | null = null;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    response = await fetchImpl(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...signed },
+      body,
+    });
+    if (response.ok || !BEDROCK_RETRYABLE_STATUSES.has(response.status) || attempt === maxRetries) {
+      break;
+    }
+    await sleepImpl(retryDelayMs(response, attempt));
+  }
   const durationMs = Date.now() - startedAt;
 
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new BedrockMessagesError(`Bedrock API error: ${response.status} - ${errorText}`, {
-      status: response.status,
+  if (!response || !response.ok) {
+    const status = response?.status ?? 500;
+    const errorText = response ? await response.text() : "No HTTP response";
+    throw new BedrockMessagesError(`Bedrock API error: ${status} - ${errorText}`, {
+      status,
       durationMs,
       modelName: bedrockModelId,
     });
+  }
+
+  if (apiMode === "converse") {
+    const payload = (await response.json()) as BedrockConverseResponse;
+    const text = payload.output?.message?.content?.find(
+      (b) => typeof b.text === "string" && b.text.trim().length > 0,
+    )?.text;
+    if (!text?.trim()) {
+      throw new BedrockMessagesError("Bedrock Converse response did not include text content.", {
+        status: response.status,
+        durationMs,
+        modelName: bedrockModelId,
+      });
+    }
+    return {
+      text: text.trim(),
+      modelName: bedrockModelId,
+      inputTokens: payload.usage?.inputTokens ?? 0,
+      outputTokens: payload.usage?.outputTokens ?? 0,
+      durationMs,
+      ...(payload.usage?.cacheReadInputTokens !== undefined
+        ? { cacheReadInputTokens: payload.usage.cacheReadInputTokens }
+        : {}),
+      ...(payload.usage?.cacheWriteInputTokens !== undefined
+        ? { cacheWriteInputTokens: payload.usage.cacheWriteInputTokens }
+        : {}),
+    };
   }
 
   const payload = (await response.json()) as BedrockInvokeResponse;
@@ -212,5 +360,19 @@ export async function callBedrockClaudeMessages(
     inputTokens: payload.usage?.input_tokens ?? 0,
     outputTokens: payload.usage?.output_tokens ?? 0,
     durationMs,
+    ...(payload.usage?.cache_read_input_tokens !== undefined
+      ? { cacheReadInputTokens: payload.usage.cache_read_input_tokens }
+      : {}),
+    ...(payload.usage?.cache_creation_input_tokens !== undefined
+      ? { cacheWriteInputTokens: payload.usage.cache_creation_input_tokens }
+      : {}),
   };
+}
+
+/** Explicit Converse API entrypoint on Bedrock (`bedrock-runtime` `/converse`). */
+export async function callBedrockConverse(
+  request: Omit<BedrockMessagesRequest, "apiMode">,
+  env: Env = process.env,
+): Promise<ClaudeMessagesResult> {
+  return callBedrockClaudeMessages({ ...request, apiMode: "converse" }, env);
 }

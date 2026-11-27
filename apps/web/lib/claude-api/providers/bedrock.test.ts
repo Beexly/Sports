@@ -4,7 +4,9 @@ import {
   isBedrockConfigured,
   isBedrockProviderSelected,
   resolveBedrockModelId,
+  resolveBedrockApiMode,
   callBedrockClaudeMessages,
+  callBedrockConverse,
   BedrockConfigError,
   BedrockMessagesError,
 } from "./bedrock";
@@ -156,5 +158,139 @@ describe("callBedrockClaudeMessages", () => {
         AWS_ROLE_ARN: "arn:aws:iam::999999999999:role/PersonalRole",
       }),
     ).toThrow(BedrockConfigError);
+  });
+});
+
+describe("Bedrock Converse API, maxTokens guard & retry", () => {
+  const converseEnv = {
+    ...CREDS,
+    BEDROCK_MODEL_MAP: JSON.stringify({ "claude-sonnet-4-6": "us.anthropic.claude-sonnet-4-6" }),
+  };
+
+  it("resolveBedrockApiMode defaults to invoke and enables converse via env or override", () => {
+    expect(resolveBedrockApiMode({})).toBe("invoke");
+    expect(resolveBedrockApiMode({ BEDROCK_API_MODE: "converse" })).toBe("converse");
+    expect(resolveBedrockApiMode({ BEDROCK_API_MODE: "invoke" }, "converse")).toBe("converse");
+  });
+
+  it("callBedrockConverse posts to /converse with inferenceConfig.maxTokens, cachePoint & cache metrics", async () => {
+    const fetchImpl = vi.fn(async () =>
+      jsonResponse({
+        output: { message: { role: "assistant", content: [{ text: " OK " }] } },
+        usage: {
+          inputTokens: 10,
+          outputTokens: 2,
+          cacheReadInputTokens: 2048,
+          cacheWriteInputTokens: 0,
+        },
+        stopReason: "end_turn",
+      }),
+    );
+
+    const res = await callBedrockConverse(
+      {
+        anthropicModelId: "claude-sonnet-4-6",
+        system: "Large GSE system prompt",
+        user: "Reply OK",
+        maxTokens: 128,
+        temperature: 0,
+        cache: { system: true, ttl: "1h" },
+        fetchImpl: fetchImpl as unknown as typeof fetch,
+        now: new Date("2026-11-27T00:00:00Z"),
+      },
+      converseEnv,
+    );
+
+    const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe(
+      "https://bedrock-runtime.us-east-1.amazonaws.com/model/us.anthropic.claude-sonnet-4-6/converse",
+    );
+    const body = JSON.parse(init.body as string);
+    expect(body.inferenceConfig).toEqual({ maxTokens: 128, temperature: 0 });
+    expect(body.system).toEqual([
+      { text: "Large GSE system prompt" },
+      { cachePoint: { type: "default", ttl: "1h" } },
+    ]);
+    expect(body.messages).toEqual([{ role: "user", content: [{ text: "Reply OK" }] }]);
+    expect(res).toMatchObject({
+      text: "OK",
+      modelName: "us.anthropic.claude-sonnet-4-6",
+      inputTokens: 10,
+      outputTokens: 2,
+      cacheReadInputTokens: 2048,
+      cacheWriteInputTokens: 0,
+    });
+  });
+
+  it("rejects non-positive or non-finite maxTokens before any network call", async () => {
+    const fetchImpl = vi.fn();
+    for (const bad of [0, -10, Number.NaN]) {
+      await expect(
+        callBedrockConverse(
+          {
+            anthropicModelId: "claude-sonnet-4-6",
+            system: "S",
+            user: "U",
+            maxTokens: bad,
+            fetchImpl: fetchImpl as unknown as typeof fetch,
+          },
+          converseEnv,
+        ),
+      ).rejects.toBeInstanceOf(BedrockConfigError);
+    }
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it("retries 429/503 when maxRetries > 0 and never retries 400 or 403", async () => {
+    const sleepCalls: number[] = [];
+    const fetchRetry = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse({ message: "throttled" }, { ok: false, status: 429 }))
+      .mockResolvedValueOnce(jsonResponse({ message: "unavailable" }, { ok: false, status: 503 }))
+      .mockResolvedValueOnce(
+        jsonResponse({
+          output: { message: { role: "assistant", content: [{ text: "recovered" }] } },
+          usage: { inputTokens: 5, outputTokens: 3 },
+        }),
+      );
+
+    const res = await callBedrockConverse(
+      {
+        anthropicModelId: "claude-sonnet-4-6",
+        system: "S",
+        user: "U",
+        maxTokens: 64,
+        maxRetries: 2,
+        sleepImpl: async (ms) => {
+          sleepCalls.push(ms);
+        },
+        fetchImpl: fetchRetry as unknown as typeof fetch,
+      },
+      converseEnv,
+    );
+    expect(res.text).toBe("recovered");
+    expect(fetchRetry).toHaveBeenCalledTimes(3);
+    expect(sleepCalls).toHaveLength(2);
+
+    for (const nonRetryStatus of [400, 403]) {
+      const fetchFail = vi.fn(async () =>
+        jsonResponse({ message: "denied" }, { ok: false, status: nonRetryStatus }),
+      );
+      await expect(
+        callBedrockConverse(
+          {
+            anthropicModelId: "claude-sonnet-4-6",
+            system: "S",
+            user: "U",
+            maxTokens: 64,
+            maxRetries: 3,
+            sleepImpl: async () => {},
+            fetchImpl: fetchFail as unknown as typeof fetch,
+          },
+          converseEnv,
+        ),
+      ).rejects.toBeInstanceOf(BedrockMessagesError);
+      expect(fetchFail).toHaveBeenCalledTimes(1);
+    }
   });
 });

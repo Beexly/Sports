@@ -2,9 +2,16 @@ import { describe, expect, it } from "vitest";
 import { creditPoolForModel, rollupByCreditPool, CREDIT_POOL_META } from "./credit-pool";
 
 describe("creditPoolForModel", () => {
-  it("attributes Bedrock ids to AWS Activate", () => {
+  it("attributes Bedrock ids (including global.*, us-gov.*, and ARNs) to AWS Activate", () => {
     expect(creditPoolForModel("anthropic.claude-3-5-sonnet-20241022-v2:0")).toBe("aws_activate");
     expect(creditPoolForModel("us.anthropic.claude-3-5-sonnet-20241022-v2:0")).toBe("aws_activate");
+    expect(creditPoolForModel("global.anthropic.claude-sonnet-4-6")).toBe("aws_activate");
+    expect(creditPoolForModel("us-gov.anthropic.claude-sonnet-4-6")).toBe("aws_activate");
+    expect(
+      creditPoolForModel(
+        "arn:aws:bedrock:us-east-1:034220092205:inference-profile/us.anthropic.claude-sonnet-4-6",
+      ),
+    ).toBe("aws_activate");
   });
 
   it("attributes Vertex @version ids to vertex_partner", () => {

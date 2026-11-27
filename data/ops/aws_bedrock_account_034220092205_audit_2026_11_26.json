@@ -1,0 +1,90 @@
+{
+  "schema_version": "2026-11-26.aws-bedrock-account-audit.v1",
+  "audited_at_utc": "2026-11-27T00:46:40Z",
+  "aws_account_id": "034220092205",
+  "account_owner_email": "hq@galaxysportsedge.com",
+  "org_id": "o-1x2tqxhman",
+  "org_master_account": "979179610522",
+  "scp_policy_id": "p-tc2pk760",
+  "cli_identity": {
+    "role": "AccountFullAccessRole",
+    "arn": "arn:aws:sts::034220092205:assumed-role/AccountFullAccessRole",
+    "iam_users_count": 0,
+    "iam_oidc_providers_count": 0
+  },
+  "live_converse_smoke_test": {
+    "region": "us-east-1",
+    "models_tested": [
+      "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "us.anthropic.claude-sonnet-4-6"
+    ],
+    "max_tokens": 16,
+    "exit_code": 254,
+    "error_type": "AccessDeniedException",
+    "observed_blocker": "AWS_ACCOUNT_VERIFICATION_HOLD",
+    "error_message": "Your account is currently being verified. Verification normally takes less than 2 hours. Until your account is verified, you may not have access to this operation. If you are still receiving this message after more than 2 hours, please let us know by writing to aws-verification@amazon.com.",
+    "scp_blocked_inference": false
+  },
+  "scp_p_tc2pk760_denied_control_plane_operations": [
+    "bedrock:GetModelInvocationLoggingConfiguration",
+    "bedrock:ListGuardrails",
+    "bedrock:ListKnowledgeBases"
+  ],
+  "budgets_and_cost_explorer_mtd_nov_2026": {
+    "budgets": [
+      {
+        "name": "GSE-monthly-budget",
+        "limit_usd": 20.0,
+        "actual_spend_usd": 0.069,
+        "health_status": "HEALTHY"
+      },
+      {
+        "name": "gse-zero-spend-excl-credits",
+        "limit_usd": 1.0,
+        "actual_spend_usd": 0.069,
+        "health_status": "HEALTHY"
+      }
+    ],
+    "amazon_bedrock_mtd_spend_usd": 0.0,
+    "cloudwatch_aws_bedrock_metrics_24h_count": 0
+  },
+  "active_claude_foundation_models_us_east_1_count": 14,
+  "active_claude_inference_profiles_us_east_1_count": 33,
+  "active_claude_inference_profiles_us_east_2_count": 33,
+  "verified_us_east_1_quotas_summary": {
+    "ready_with_positive_tpm": {
+      "us.anthropic.claude-sonnet-4-6": { "tpm": 6000000, "rpm": 50 },
+      "global.anthropic.claude-sonnet-4-6": { "tpm": 6000000, "rpm": 50 },
+      "us.anthropic.claude-haiku-4-5-20251001-v1:0": { "tpm": 5000000, "rpm": 50 },
+      "global.anthropic.claude-haiku-4-5-20251001-v1:0": { "tpm": 5000000, "rpm": 50 },
+      "us.anthropic.claude-sonnet-4-5-20250929-v1:0": { "tpm": 5000000, "rpm": 50 },
+      "global.anthropic.claude-sonnet-4-5-20250929-v1:0": { "tpm": 5000000, "rpm": 50 },
+      "us.anthropic.claude-opus-4-6-v1": { "tpm": 3000000, "rpm": 25 },
+      "global.anthropic.claude-opus-4-6-v1": { "tpm": 3000000, "rpm": 25 },
+      "us.anthropic.claude-opus-4-5-20251101-v1:0": { "tpm": 2000000, "rpm": 25 },
+      "global.anthropic.claude-opus-4-5-20251101-v1:0": { "tpm": 2000000, "rpm": 25 }
+    },
+    "zero_tpm_on_bedrock_runtime_us_east_1": [
+      "claude-opus-4-7",
+      "claude-opus-4-8",
+      "claude-sonnet-5",
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ],
+    "bedrock_mantle_positive_tpm_note": "Opus 4.7 and 4.8 have 20M input / 4M output TPM quotas under [bedrock-mantle endpoint], while bedrock-runtime quotas show 0.0 TPM"
+  },
+  "vercel_production_bedrock_env_gap": {
+    "CLAUDE_PROVIDER": true,
+    "BEDROCK_MODEL_MAP": true,
+    "AWS_ACCESS_KEY_ID": false,
+    "AWS_SECRET_ACCESS_KEY": false,
+    "AWS_REGION": false,
+    "AWS_BEDROCK_REGION": false
+  },
+  "recommended_verified_bedrock_model_map": {
+    "claude-haiku-4-5-20251001": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "claude-sonnet-4-6": "us.anthropic.claude-sonnet-4-6",
+    "claude-opus-4-6": "us.anthropic.claude-opus-4-6-v1",
+    "claude-opus-4-8": "us.anthropic.claude-opus-4-6-v1"
+  }
+}

@@ -29,7 +29,7 @@ export interface ClaudeMessagesRequest {
    * an ephemeral cache_control block so repeated calls reuse it at ~0.1× input
    * cost. Off by default — the request body is then byte-identical to before.
    */
-  readonly cache?: { readonly system?: boolean };
+  readonly cache?: { readonly system?: boolean; readonly ttl?: "5m" | "1h" };
 }
 
 export interface ClaudeMessagesResult {
@@ -38,6 +38,8 @@ export interface ClaudeMessagesResult {
   readonly inputTokens: number;
   readonly outputTokens: number;
   readonly durationMs: number;
+  readonly cacheReadInputTokens?: number;
+  readonly cacheWriteInputTokens?: number;
 }
 
 export class ClaudeMessagesError extends Error {

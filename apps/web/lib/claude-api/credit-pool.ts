@@ -30,7 +30,7 @@ export const CREDIT_POOL_META: Record<CreditPool, CreditPoolMeta> = {
     label: "AWS Activate (Bedrock)",
     provider: "bedrock",
     creditEligible: true,
-    note: "Claude via Bedrock InvokeModel — billable to AWS Activate GenAI credits.",
+    note: "Claude via Bedrock Converse/InvokeModel — billable to AWS Activate GenAI credits.",
   },
   vertex_partner: {
     label: "Google Vertex partner credit",
@@ -72,7 +72,12 @@ export function creditPoolForModel(modelName: string): CreditPool {
   const id = modelName.trim();
   if (id.startsWith("azure-foundry/")) return "azure_foundry";
   if (id.includes("@")) return "vertex_partner";
-  if (/^(?:[a-z]{2,4}\.)?anthropic\./.test(id)) return "aws_activate";
+  if (
+    /^(?:(?:global|us-gov|[a-z]{2,4})\.)?anthropic\./.test(id) ||
+    /^arn:aws:bedrock:[a-z0-9-]+:[0-9]*:(?:inference-profile|foundation-model)\//.test(id)
+  ) {
+    return "aws_activate";
+  }
   if (id.startsWith("alibaba-qwen/") || id.startsWith("dashscope/") || /^qwen/i.test(id) || /^qwq/i.test(id)) {
     return "alibaba_credits";
   }
