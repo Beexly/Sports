@@ -699,7 +699,7 @@ def run(slot: str, week: int, season: int, kickoff_filter: str,
 
     output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / f"cadence_v30_overlay_{slot.lower()}_w{week}.json"
-    target.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    target.write_text(json.dumps(report, indent=2), encoding="utf-8", newline="\n")
     print(f"wrote {target}")
     print(f"seal unchanged: {seal['unchanged']} | merkle {seal['sealed_center_merkle'][:16]}... | tau {seal['tau']}")
     print(f"games {len([g for g in games if 'error' not in g])} | tickets {len(tickets)} | set merkle {report['ticket_set_merkle'][:16]}...")

@@ -58,7 +58,9 @@ baseline, EPA dropoff table hash `9b8c701c...f00938`, QB_QUESTIONABLE dropoff
 - No prop tickets: the pack carries projection-only prop markets with no priced
   two-sided lines for this slot.
 - Ticket-set merkle `850f8b6e63513241351006cabb3b718cc660e216be1c8f046100336d37b4a5ef`.
-- Report sha256 `e9657e9e2893c557b9a5929fc017260003fb477ba30e3a34b5242767858b9246`.
+- Writeup set sha256 `c6af5e36edaa3cf3ea76da9209bba987c0155289bc1fdba30207c55a658eb652`
+  (LF bytes of the committed file, matching the report's `inputs.writeups_sha256`).
+- Report sha256 `aac562868cc04f36b0e68cad6b7d17871dae1208790c345f47bd96da973c6dac`.
 
 ## Publication
 
