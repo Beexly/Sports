@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { sendTelegramMessage } from "@/lib/integrations/telegram";
 import { LIVE_PACKAGE_CATALOG } from "@/lib/packages/catalog";
@@ -14,7 +15,29 @@ export function isTelegramChatUnlocked(chatId: string): boolean {
   return VERIFIED_VIP_CHAT_IDS.has(String(chatId));
 }
 
+function constantTimeDigestEquals(a: string, b: string): boolean {
+  const digestA = createHash("sha256").update(a, "utf8").digest();
+  const digestB = createHash("sha256").update(b, "utf8").digest();
+  return timingSafeEqual(digestA, digestB);
+}
+
 export async function POST(req: Request) {
+  const configuredSecret = process.env["TELEGRAM_WEBHOOK_SECRET"]?.trim();
+  if (!configuredSecret) {
+    return NextResponse.json(
+      { ok: false, error: "TELEGRAM_WEBHOOK_SECRET is not configured." },
+      { status: 503 },
+    );
+  }
+
+  const secretHeader = (req.headers.get("x-telegram-bot-api-secret-token") ?? "").trim();
+  if (!secretHeader || !constantTimeDigestEquals(secretHeader, configuredSecret)) {
+    return NextResponse.json(
+      { ok: false, error: "Invalid Telegram webhook secret token." },
+      { status: 401 },
+    );
+  }
+
   try {
     const update = await req.json().catch(() => ({}));
     const message = update.message || update.edited_message;
@@ -56,11 +79,11 @@ export async function POST(req: Request) {
             [
               `🏈 *${w.matchup}* (${w.windowSlot})`,
               `• Posted: *${w.postedDetails}* · Total *${w.postedTotal}*`,
-              `• 🔒 *[LOCKED — Official 10,000-Sim Side & Total Calls]*`,
+              `• 🔒 *[LOCKED — Official Side & Total Calls]*`,
             ].join("\n"),
           ).join("\n\n");
           reply = [
-            `🎯 *Week 8 Game Environment Teaser (LOCKED)*`,
+            `🎯 *Live Slate Game Environment Teaser (LOCKED)*`,
             ``,
             teaserList,
             ``,
@@ -77,7 +100,7 @@ export async function POST(req: Request) {
             ].join("\n"),
           ).join("\n\n");
           reply = [
-            `🔓 *VIP UNLOCKED — Official 2026 Week 8 10,000-Sim Game Picks*`,
+            `🔓 *VIP UNLOCKED — Official Live Slate Game Picks*`,
             ``,
             vipList,
           ].join("\n");
@@ -88,8 +111,8 @@ export async function POST(req: Request) {
       case "/props": {
         if (!vipUnlocked) {
           reply = [
-            `🎯 *Week 8 N_eff Player Props Teaser (LOCKED)*`,
-            `• 42 Calibrated Receiving, Rushing & Passing Props across 14 Week 8 Games`,
+            `🎯 *Live Slate N_eff Player Props Teaser (LOCKED)*`,
+            `• Calibrated Receiving, Rushing & Passing Props across Active Slate Games`,
             `• 🔒 *[LOCKED — Verify with /unlock or purchase at https://www.galaxysportsedge.com/packages]*`,
           ].join("\n");
         } else {
@@ -154,7 +177,7 @@ export async function POST(req: Request) {
           reply = [
             `🔓 *VIP Access Verified (${check.authSource.toUpperCase()})!*`,
             `Your chat is now unlocked. Type \`/picks\`, \`/props\`, \`/parlays\`, or \`/dfs\` to view all unlocked plays directly in this chat, or open on web:`,
-            `👉 https://www.galaxysportsedge.com/packages/tnf-all-in-prime-pack?session_id=${encodeURIComponent(token)}`,
+            `👉 https://www.galaxysportsedge.com/packages/${encodeURIComponent(LIVE_PACKAGE_CATALOG[0]?.slug ?? "primetime-showdown-pack")}?session_id=${encodeURIComponent(token)}`,
           ].join("\n");
         } else {
           reply = `❌ Token or Session ID could not be verified as paid. Complete checkout at https://www.galaxysportsedge.com/packages first.`;

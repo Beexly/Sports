@@ -22,7 +22,7 @@ function fmtAmerican(a: number): string {
 }
 
 /**
- * Odds Converter — tiny, pure-presentational client component. All math
+ * Odds Converter - tiny, pure-presentational client component. All math
  * comes from @/lib/tools/betting-math; this component only owns the single
  * input field's state and formatting.
  */
@@ -86,7 +86,7 @@ export function OddsConverterClient(): JSX.Element {
           </>
         ) : (
           <p className="text-sm text-ion-1">
-            Enter a valid price — American odds need magnitude 100 or more
+            Enter a valid price: American odds need magnitude 100 or more
             (e.g. -110, +150); decimal odds need to be greater than 1 (e.g. 1.91).
           </p>
         )}

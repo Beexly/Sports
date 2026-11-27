@@ -10,6 +10,8 @@ import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta"
 import { ParlayCalculatorClient } from "./parlay-calculator-client";
 import { PARLAY_CORRELATION_CAVEAT } from "@/lib/tools/betting-math";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Parlay Calculator: Combined Odds & Implied Probability",
   description:
@@ -38,7 +40,7 @@ export default function ParlayCalculatorPage(): JSX.Element {
             <Reveal delay={150}>
               <p className="mt-4 max-w-2xl text-base leading-7 text-ion-1">
                 Combine two or more legs into a single parlay price. This
-                assumes independent legs — read the honest note below before
+                assumes independent legs; read the honest note below before
                 you use it on a same-game parlay.
               </p>
             </Reveal>

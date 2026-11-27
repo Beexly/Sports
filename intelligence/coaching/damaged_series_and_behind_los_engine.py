@@ -74,7 +74,7 @@ TEAM_NICKNAME_MAP = {
 
 TEAM_QB1_SWEEP_KEY = {
     "DEN": "NIX",
-    "PIT": "RODGERS",
+    "PIT": "RUDOLPH",
     "KC": "MAHOMES",
     "BUF": "ALLEN",
     "DET": "GOFF",
@@ -229,7 +229,7 @@ def _team_damaged_series_stats(team: str, as_of_week: int) -> dict[str, Any]:
             (
                 (grp["yards_gained"].fillna(0) < 0)
                 | (grp["sack"].fillna(0) == 1)
-                | ((grp["penalty"].fillna(0) == 1) & (grp["ydstogo"].fillna(10) >= 11))
+                | (grp["ydstogo"].fillna(10) >= 11)
             ).any()
         )
         ok = bool((grp["series_success"].fillna(0) == 1).any())
@@ -250,7 +250,7 @@ def _team_damaged_series_stats(team: str, as_of_week: int) -> dict[str, Any]:
             (
                 (grp["yards_gained"].fillna(0) < 0)
                 | (grp["sack"].fillna(0) == 1)
-                | ((grp["penalty"].fillna(0) == 1) & (grp["ydstogo"].fillna(10) >= 11))
+                | (grp["ydstogo"].fillna(10) >= 11)
             ).any()
         )
         if damaged:

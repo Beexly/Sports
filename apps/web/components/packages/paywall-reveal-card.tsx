@@ -207,7 +207,7 @@ export function PaywallRevealCard({
         window.location.href = data.url;
         return;
       }
-      setErrorMsg(data.error || "Unable to start checkout.");
+      setErrorMsg(data.message || data.reason || data.error || "Unable to start checkout.");
     } catch {
       setErrorMsg("Checkout connection error.");
     } finally {
@@ -245,7 +245,7 @@ export function PaywallRevealCard({
             data-testid="whats-inside-checklist"
             className="mt-6 max-w-[60ch] text-[15px] leading-relaxed text-ion-white"
           >
-            <span className="rl-eyebrow mr-3">What’s inside</span>
+            <span className="rl-eyebrow mr-3">What's inside</span>
             {inside.join(" · ")}
           </p>
           <Link href={`/packages/${pkg.slug}`} className="rl-link mt-6 inline-block text-sm">

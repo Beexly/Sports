@@ -24,7 +24,7 @@ function fmtPct(p: number): string {
 }
 
 /**
- * No-Vig Calculator — tiny, pure-presentational client component. All math
+ * No-Vig Calculator - tiny, pure-presentational client component. All math
  * comes from @/lib/tools/betting-math; this component only owns the list of
  * outcome inputs and formatting.
  */
@@ -125,7 +125,7 @@ export function NoVigCalculatorClient(): JSX.Element {
           <p className="text-sm text-ion-1">
             Enter a valid price for every outcome to see the fair, no-vig
             split. (The market&apos;s combined implied probability has to be
-            over 100% — a real book always charges some vig; under 100% means
+            over 100% - a real book always charges some vig; under 100% means
             the prices are crossed or stale.)
           </p>
         )}

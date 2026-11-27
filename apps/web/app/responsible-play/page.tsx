@@ -29,7 +29,7 @@ const RESOURCES = [
   },
   {
     name: "Self-exclusion (state-by-state)",
-    href: "https://www.ncpgambling.org/state-resources/",
+    href: HELPLINE.href,
     body: "Many US states maintain self-exclusion lists you can join to block yourself from sportsbooks for a fixed term.",
   },
 ];

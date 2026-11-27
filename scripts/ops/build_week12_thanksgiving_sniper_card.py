@@ -448,6 +448,16 @@ def _build_thanksgiving_prop_projections(
     snaps = build_asof_player_and_defense_snapshots(REPO_ROOT, season=2026, as_of_week=11)
 
     excluded_by_team: Dict[str, set[str]] = {}
+    s0_roster_path = REPO_ROOT / "data" / "nflverse" / "week12_live_roster_transactions_and_starters_2026.json"
+    if s0_roster_path.is_file():
+        try:
+            s0_doc = json.loads(s0_roster_path.read_text(encoding="utf-8"))
+            for ex in s0_doc.get("excluded_players") or []:
+                if isinstance(ex, dict) and str(ex.get("name") or "").strip():
+                    ex_tm = norm_team(str(ex.get("team") or ""))
+                    excluded_by_team.setdefault(ex_tm, set()).add(norm_player(str(ex["name"])))
+        except Exception:
+            pass
     game_ctx_by_team: Dict[str, Dict[str, Any]] = {}
     for g in w12_slate:
         ht = norm_team(str(g["home_team"]))
@@ -1069,7 +1079,7 @@ def build_week12_thanksgiving_sniper_card(
         "games": evaluations,
     }
     card_out_path.parent.mkdir(parents=True, exist_ok=True)
-    if sniper_card or not card_out_path.is_file():
+    if pre_kickoff_sniper_items or not card_out_path.is_file():
         card_out_path.write_text(json.dumps(card_doc, indent=2) + "\n", encoding="utf-8")
 
     pack_doc = {
@@ -1128,7 +1138,8 @@ def build_week12_thanksgiving_sniper_card(
                 continue
             try:
                 ct_dt = datetime.fromisoformat(ct.replace("Z", "+00:00"))
-                if ct_dt > now:
+                res_str = str(p.get("result") or "PENDING").upper()
+                if ct_dt > now or res_str in ("WIN", "LOSS", "PUSH"):
                     receipt = dict(p.get("fiveStageReceipt") or {})
                     if pid in pre_ids:
                         receipt["merkleCommittedAt"] = frozen_at_utc

@@ -53,7 +53,11 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
         <strong className="text-gse-cyan">$149 Rest-of-Season + Playoffs</strong>, or enter our Free Whop War Room.
       </p>
 
-      <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+      <div
+        className={`mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 ${
+          blackFridayOpen ? "lg:grid-cols-5" : "lg:grid-cols-4"
+        }`}
+      >
         {blackFridayOpen ? (
           <a
             href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"

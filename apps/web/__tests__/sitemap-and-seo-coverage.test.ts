@@ -39,7 +39,7 @@ function isPureAscii(text: string): boolean {
 }
 
 describe("Task 5: Sitemap, llms.txt, OG images, and revenue operating ledger", () => {
-  it("emits all core conversion, tool, and Week 11/12 NFL preview routes without /tools/parlay-mri", async () => {
+  it("emits all core conversion, tool, and Week 12 NFL preview routes without /tools/parlay-mri", async () => {
     const { default: sitemap } = await import("@/app/sitemap");
     const entries = await sitemap();
     const urls = entries.map((e) => e.url);
@@ -60,7 +60,7 @@ describe("Task 5: Sitemap, llms.txt, OG images, and revenue operating ledger", (
       "/tools/odds-converter",
       "/tools/parlay-calculator",
       "/tools/line-movement",
-      "/preview/nfl/indianapolis-colts-vs-houston-texans",
+      "/tools/sgp-hidden-vig-calculator",
       "/preview/nfl/green-bay-packers-vs-los-angeles-rams",
       "/preview/nfl/chicago-bears-vs-detroit-lions",
       "/preview/nfl/philadelphia-eagles-vs-dallas-cowboys",

@@ -324,6 +324,7 @@ def _eval_vec_against_line(
     market_family: str | None = None,
     alignment_signals_count: int | None = None,
     calibration_heads: dict[str, Any] | None = None,
+    player_position: str = "",
 ) -> dict[str, Any]:
     if stat_type == "period_ml_2way":
         n_decided = int(np.sum(np.abs(vec) > 0.5))
@@ -380,7 +381,22 @@ def _eval_vec_against_line(
         ev_units = w_prob * prof - (1.0 - w_prob)
         edge_vs_mkt = w_prob - mkt_p
         w_lb = wilson_lower_bound(w_prob * n_eff, n_eff)
-        if not bool(cal_res.get("eligible_for_play", True)):
+        is_binary_int = (stat_type == "interceptions") or ("interception" in str(market_family or "").lower())
+        is_qb_micro_under = (
+            str(player_position or "").strip().upper() == "QB"
+            and ("rushing" in str(market_family or stat_type).lower() or stat_type == "rush_yds")
+            and lean == "UNDER"
+            and float(line) <= 6.5
+        )
+        if is_binary_int:
+            decision = "PASS_BINARY_INT_BAN"
+            publish_allowed = False
+            reason = "PASS_BINARY_INT_BAN: Binary interception props disabled per Stage-5 firewall."
+        elif is_qb_micro_under:
+            decision = "PASS_QB_RUSH_MICRO_UNDER_BAN"
+            publish_allowed = False
+            reason = f"PASS_QB_RUSH_MICRO_UNDER_BAN: QB rush UNDER {line} <= 6.5 yds disabled."
+        elif not bool(cal_res.get("eligible_for_play", True)):
             decision = "PASS_QUARANTINED_UNCALIBRATED_FAMILY"
             publish_allowed = False
             reason = f"PASS_QUARANTINED_UNCALIBRATED_FAMILY: {cal_res['market_family']} quarantined by walk-forward calibration"
@@ -473,21 +489,31 @@ def evaluate_slate_360_markets(
     priors["jev_state_tensor"] = jev_tensor
     env_cfg = _get_matchup_env(away_u, home_u, week)
 
-    sim_a = simulate_matchup_pbp(
-        away=away_u,
-        home=home_u,
-        away_inj=[],
-        home_inj=[],
-        sealed_state=sealed_obj,
-        expected_hash=sealed_hash,
-        n_sims=n_sims,
-        seed=seed,
-        w1_w7_override=priors,
-        return_vectors=True,
-        jev_state_tensor=jev_tensor,
-        posted_home_spread=float(env_cfg["posted_home_spread"]),
-        posted_total=float(env_cfg["posted_total"]),
-    )
+    if bool(s2.get("pure_coach_first_mode")) and isinstance(s2.get("v61_tensor_coach_first"), dict):
+        from intelligence.kernels.sovereign_v61_true_coach_first_zero_book_sim_engine import (
+            simulate_pure_coach_first_matchup,
+        )
+
+        sim_a = simulate_pure_coach_first_matchup(
+            s2["v61_tensor_coach_first"],
+            n_sims=n_sims,
+            seed=20261125,
+        )
+    else:
+        sim_a = simulate_matchup_pbp(
+            away=away_u,
+            home=home_u,
+            away_inj=[],
+            home_inj=[],
+            sealed_state=sealed_obj,
+            expected_hash=sealed_hash,
+            n_sims=n_sims,
+            seed=seed,
+            w1_w7_override=priors,
+            return_vectors=True,
+            jev_state_tensor=jev_tensor,
+            pure_coach_first=True,
+        )
     vecs = sim_a["vectors"]
     actual_n = len(vecs["away_score"])
     emp_priors = _compute_empirical_quarter_and_longest_priors(away_u, home_u)
@@ -733,8 +759,9 @@ def evaluate_slate_360_markets(
         elif mkt == "Team 1st Half Total Points" and tm in (away_u, home_u):
             vec = aw_1h if tm == away_u else hm_1h
         elif mkt == "Team Total Touchdowns" and tm in (away_u, home_u):
-            tm_pts = np.asarray(vecs["away_score"] if tm == away_u else vecs["home_score"], dtype=np.float64)
-            vec = np.clip(tm_pts / 9.2 + rng.normal(0.0, 0.35, size=actual_n), 0.0, 8.0)
+            p_tds = np.asarray(vecs["away_pass_tds"] if tm == away_u else vecs["home_pass_tds"], dtype=np.float64)
+            r_tds = np.asarray(vecs["away_rush_tds"] if tm == away_u else vecs["home_rush_tds"], dtype=np.float64)
+            vec = np.clip(p_tds + r_tds, 0.0, 8.0)
         elif mkt in ("1st Quarter Spread", "2nd Quarter Spread", "3rd Quarter Spread", "4th Quarter Spread", "1st Half Spread") and tm in (away_u, home_u):
             q_pair = {
                 "1st Quarter Spread": (aw_1q, hm_1q),
@@ -794,6 +821,7 @@ def evaluate_slate_360_markets(
                 vec = dm.get("interceptions")
             elif "rushing yards" in ml:
                 vec = dm.get("rush_yds")
+                st_type = "rush_yds"
             elif "carries" in ml or "rushing attempts" in ml:
                 vec = dm.get("carries")
             elif "receiving yards" in ml:
@@ -849,6 +877,7 @@ def evaluate_slate_360_markets(
             over_odds=o_odds,
             under_odds=u_odds,
             market_family=mkt,
+            player_position=str((ath_projs.get(ath) or {}).get("position") or ""),
         )
         if ath in ath_projs and st_type in ("tackles_plus_assists", "solo_tackles", "assist_tackles"):
             ap_info = ath_projs[ath]
@@ -895,6 +924,32 @@ def evaluate_slate_360_markets(
     if max_p > 0.780 + 1e-6:
         raise RuntimeError(f"Probability cap violated: max_p={max_p}")
 
+    hm_margin_v = np.asarray(vecs["home_score"], dtype=np.float64) - np.asarray(vecs["away_score"], dtype=np.float64)
+    tot_v = np.asarray(vecs["away_score"], dtype=np.float64) + np.asarray(vecs["home_score"], dtype=np.float64)
+    gl_sp = float(env_cfg.get("posted_home_spread", 0.0))
+    gl_tot = float(env_cfg.get("posted_total", 42.0))
+    unified_game_lines = [
+        {
+            "market": "Away Spread",
+            "line": round(gl_sp, 1),
+            "model_prob": round(float(np.mean((-hm_margin_v) > gl_sp)), 4),
+            "sim_fair_margin": round(float(np.mean(hm_margin_v)), 2),
+        },
+        {
+            "market": "Home Spread",
+            "line": round(-gl_sp, 1),
+            "model_prob": round(float(np.mean(hm_margin_v > -gl_sp)), 4),
+            "sim_fair_margin": round(float(np.mean(hm_margin_v)), 2),
+        },
+        {
+            "market": "Game Total",
+            "line": round(gl_tot, 1),
+            "over_prob": round(float(np.mean(tot_v > gl_tot)), 4),
+            "under_prob": round(float(np.mean(tot_v < gl_tot)), 4),
+            "sim_fair_total": round(float(np.mean(tot_v)), 2),
+        },
+    ]
+
     cleared = [x for x in evaluated_items if x["publishAllowed"]]
     out_eval = {
         "schema": "gse_slate_360_full_markets_eval_v2",
@@ -922,6 +977,7 @@ def evaluate_slate_360_markets(
             "OT_prob": round(float(np.mean(np.abs(np.rint(vecs["away_score"]) - np.rint(vecs["home_score"])) < 0.5)), 4),
         },
         "game_line_evaluations": s5["game_line_evaluations"],
+        "unified_sim_game_line_check": unified_game_lines,
         "items": evaluated_items,
     }
     target_out = out_path or (REPO_ROOT / "data" / "engine" / f"slate_{aw_l}_{hm_l}_week{week}_360_full_markets_eval.json")

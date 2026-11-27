@@ -6,6 +6,22 @@ import {
 
 export interface Env extends AirwaveLegalGates {
   AIRWAVE_OPERATOR_STATUS?: string;
+  AIRWAVE_INGEST_SECRET?: string;
+}
+
+async function constantTimeSecretEquals(a: string, b: string): Promise<boolean> {
+  const enc = new TextEncoder();
+  const [hashA, hashB] = await Promise.all([
+    crypto.subtle.digest("SHA-256", enc.encode(a)),
+    crypto.subtle.digest("SHA-256", enc.encode(b)),
+  ]);
+  const bytesA = new Uint8Array(hashA);
+  const bytesB = new Uint8Array(hashB);
+  let diff = bytesA.length ^ bytesB.length;
+  for (let i = 0; i < bytesA.length; i += 1) {
+    diff |= (bytesA[i] ?? 0) ^ (bytesB[i] ?? 0);
+  }
+  return diff === 0;
 }
 
 export function isChicagoNeonSleepWindow(now: Date = new Date()): boolean {
@@ -39,6 +55,19 @@ export default {
     }
     if (request.method === "POST" && url.pathname === "/ingest-paraphrase") {
       try {
+        const configuredSecret = env.AIRWAVE_INGEST_SECRET?.trim();
+        if (configuredSecret) {
+          const authHeader = (request.headers.get("Authorization") ?? "").trim();
+          const authorized = await constantTimeSecretEquals(authHeader, `Bearer ${configuredSecret}`);
+          if (!authorized) {
+            return Response.json({ error: "Unauthorized airwave ingest bearer token." }, { status: 401 });
+          }
+        } else if (env.AIRWAVE_ENABLED === "true" && env.AIRWAVE_SIRIUSXM_LEGAL_ACK === "true") {
+          return Response.json(
+            { error: "AIRWAVE_INGEST_SECRET must be configured when airwave ingestion is enabled." },
+            { status: 503 },
+          );
+        }
         assertAirwaveLegalGatesOpen(env);
         const bytes = new Uint8Array(await request.arrayBuffer());
         const result = await transcribeEphemeralAudio(bytes, env);

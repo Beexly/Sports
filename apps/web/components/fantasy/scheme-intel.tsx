@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * SchemeIntel — pick a coaching/scheme change, watch the cascade.
+ * SchemeIntel - pick a coaching/scheme change, watch the cascade.
  *
  * Each scenario re-prices a whole offense: the gainers, the faders, the delta,
  * the reason, and the confidence from the source tier. Illustrative.
@@ -56,7 +56,7 @@ export function SchemeIntel({ pool }: { pool?: readonly Player[] }) {
           <div className="mt-3 flex flex-wrap items-center gap-4 text-xs">
             <span style={{ color: BRAND_COLORS.orbitalCyan }}>{cascade.gainers} gain</span>
             <span style={{ color: BRAND_COLORS.ionMagenta }}>{cascade.faders} fade</span>
-            <span className="ml-auto text-ink-500">Source confidence <strong className="text-white">{Math.round(cascade.confidence * 100)}%</strong> ({scenario.tier})</span>
+            <span className="ml-auto text-ink-500">Source confidence <strong className="text-white">{Math.round(cascade.confidence * 100)}/100</strong> ({scenario.tier})</span>
           </div>
         </div>
 

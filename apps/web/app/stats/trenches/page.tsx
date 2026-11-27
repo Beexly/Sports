@@ -50,7 +50,7 @@ export default function Page() {
             protection_proxy: Number(t.offensive_environment ?? 0),
             pressure_proxy: Number(t.defensive_environment ?? 0),
             pace: Number(t.pace_proxy ?? 0),
-            confidence: String(t.data_confidence ?? 0) + "%"
+            confidence: String(t.data_confidence ?? 0) + "/100"
           }))}
           maxRows={32}
         />

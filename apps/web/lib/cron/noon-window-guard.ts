@@ -46,7 +46,7 @@ export function chicagoWallClock(now: Date): ChicagoClockParts {
 const CANONICAL_WINDOWS_CT: Readonly<Record<string, readonly number[]>> = {
   Wed: [12 * 60], // 12:00 CT Noon Master Window #1
   Thu: [17 * 60 + 45], // 17:45 CT TNF T-90m
-  Fri: [12 * 60], // 12:00 CT Noon Master Window #2
+  Fri: [12 * 60, 12 * 60 + 30], // 12:00 & 12:30 CT Black Friday / Noon Master Window #2
   Sun: [
     7 * 60, // 07:00 CT International T-90m
     10 * 60 + 30, // 10:30 CT Sunday Early T-90m

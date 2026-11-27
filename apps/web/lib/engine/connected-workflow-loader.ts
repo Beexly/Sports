@@ -158,14 +158,13 @@ function resolveRepoRoot(): string {
 
 export function loadVerifiedConnectedWorkflowBundle(): ConnectedWorkflowApiSummary {
   const repoRoot = resolveRepoRoot();
-  const masterPath = path.join(
-    repoRoot,
-    "data",
-    "engine",
-    "tnf_jax_bal_connected_workflow_master_2026_11_05.json",
-  );
-  if (!fs.existsSync(masterPath)) {
-    throw new Error(`CONNECTED_WORKFLOW_MISSING: ${masterPath}`);
+  const candidates = [
+    path.join(repoRoot, "data", "engine", "connected_workflow_dossier_den_pit_week12.json"),
+    path.join(repoRoot, "data", "engine", "tnf_jax_bal_connected_workflow_master_2026_11_05.json"),
+  ];
+  const masterPath = candidates.find((cand) => fs.existsSync(cand));
+  if (!masterPath) {
+    throw new Error(`CONNECTED_WORKFLOW_MISSING: ${candidates[0]}`);
   }
 
   const rawText = fs.readFileSync(masterPath, "utf-8");
@@ -188,7 +187,7 @@ export function loadVerifiedConnectedWorkflowBundle(): ConnectedWorkflowApiSumma
 
   const s0 = bundle.stage0_roster_and_board_allowlist ?? {};
   const s1a = bundle.stage1a_coaching_mind_and_schemes ?? {};
-  const s1b = bundle.stage1b_12304_equations_pre_sim_review ?? bundle.stage1b_5367_equations_pre_sim_review ?? {}; // legacy key replaced by 12,304 catalog
+  const s1b = bundle.stage1b_12304_equations_pre_sim_review ?? bundle.stage1b_5367_equations_pre_sim_review ?? {};
   const s2 = bundle.stage2_jev_spine_and_10k_simulation ?? {};
   const s34 = bundle.stage3_4_conserved_post_sim_projections ?? {};
   const s5 = bundle.stage5_360_conjunction_gate ?? {};
@@ -220,8 +219,8 @@ export function loadVerifiedConnectedWorkflowBundle(): ConnectedWorkflowApiSumma
 
   return {
     status: "CONNECTED_WORKFLOW_VERIFIED",
-    matchup: String(bundle.matchup ?? "WSH @ NYG"),
-    week: Number(bundle.week ?? 9),
+    matchup: String(bundle.matchup ?? "DEN @ PIT"),
+    week: Number(bundle.week ?? 12),
     generatedAtUtc: String(bundle.generated_at_utc ?? ""),
     masterBundleSha256: String(bundle.master_bundle_sha256 ?? ""),
     cryptographicReceiptChain: chain,

@@ -83,6 +83,9 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       where: {
         pick: {
           result: { not: "PENDING" },
+          isPublished: true,
+          isBootstrap: false,
+          NOT: { modelVersion: "v5.0.0-seed" },
           game: { commenceTime: { lte: now } },
         },
       },

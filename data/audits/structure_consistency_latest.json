@@ -1,6 +1,6 @@
 {
   "schema": "gse_structure_consistency_audit_v1",
-  "generated_utc": "2026-11-26T21:30:10Z",
+  "generated_utc": "2026-11-27T19:49:59Z",
   "all_passed": true,
   "checks_passed": 10,
   "checks_total": 10,
@@ -47,7 +47,7 @@
       "merkle_root_match": true,
       "pick_ids_match": true,
       "merkle_timestamps_match": true,
-      "committed_count": 2
+      "committed_count": 1
     },
     "storefront_checkout_cta_and_forsale_integrity": {
       "passed": true,
@@ -63,8 +63,8 @@
     },
     "permanent_lessons_ledger_freshness_and_schema": {
       "passed": true,
-      "lesson_count": 76,
-      "max_rule_number": 75,
+      "lesson_count": 81,
+      "max_rule_number": 80,
       "duplicate_ids": []
     }
   },

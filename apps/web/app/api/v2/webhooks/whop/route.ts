@@ -6,6 +6,7 @@ import {
   resolveWhopSubscriptionTier,
   WHOP_PLAN_ID_TO_PACK_SLUG,
   WHOP_PRODUCT_ID_TO_PACK_SLUG,
+  WHOP_SLUG_ALLOWLIST,
 } from "@/lib/integrations/whop-v1-entitlements";
 import {
   recordPurchaseLedgerEntry,
@@ -69,11 +70,13 @@ export function verifyWhopV2LiteralSecretHmac(params: {
   }
 
   const signedPayload = `${webhookId}.${webhookTimestamp}.${rawBody}`;
-  const expectedB64 = crypto
-    .createHmac("sha256", Buffer.from(secret, "utf8"))
-    .update(signedPayload, "utf8")
-    .digest("base64");
-  const expectedBuf = Buffer.from(expectedB64, "utf8");
+  const keyCandidates: Buffer[] = [Buffer.from(secret, "utf8")];
+  if (secret.startsWith("whsec_")) {
+    const decoded = Buffer.from(secret.slice(6), "base64");
+    if (decoded.length > 0) {
+      keyCandidates.push(decoded);
+    }
+  }
 
   const sigTokens = webhookSignature
     .split(" ")
@@ -84,12 +87,20 @@ export function verifyWhopV2LiteralSecretHmac(params: {
   }
 
   let matched = false;
-  for (const tok of sigTokens) {
-    const actualBuf = Buffer.from(tok.slice(3), "utf8");
-    if (expectedBuf.length === actualBuf.length && crypto.timingSafeEqual(expectedBuf, actualBuf)) {
-      matched = true;
-      break;
+  for (const keyBuf of keyCandidates) {
+    const expectedB64 = crypto
+      .createHmac("sha256", keyBuf)
+      .update(signedPayload, "utf8")
+      .digest("base64");
+    const expectedBuf = Buffer.from(expectedB64, "utf8");
+    for (const tok of sigTokens) {
+      const actualBuf = Buffer.from(tok.slice(3), "utf8");
+      if (expectedBuf.length === actualBuf.length && crypto.timingSafeEqual(expectedBuf, actualBuf)) {
+        matched = true;
+        break;
+      }
     }
+    if (matched) break;
   }
   if (!matched) {
     throw new Error("Invalid Whop webhook signature");
@@ -162,12 +173,17 @@ export async function POST(req: Request): Promise<NextResponse> {
     extractedUserId ||
     (email ? email.trim().toLowerCase() : null) ||
     String(data.id ?? envelope.id);
-  const packageSlug =
+  const rawSlug =
     (typeof metadata.gse_pack_slug === "string" ? metadata.gse_pack_slug : null) ??
     (planId ? WHOP_PLAN_ID_TO_PACK_SLUG[planId] ?? null : null) ??
-    (productId ? WHOP_PRODUCT_ID_TO_PACK_SLUG[productId] ?? null : null) ??
-    "global-multisport-pro";
-  const mappedTier = resolveWhopSubscriptionTier(planId, productId, metadata, packageSlug);
+    (productId ? WHOP_PRODUCT_ID_TO_PACK_SLUG[productId] ?? null : null);
+  const packageSlug =
+    rawSlug && (WHOP_SLUG_ALLOWLIST.has(rawSlug) || rawSlug === "open-field-pass")
+      ? rawSlug
+      : null;
+  const mappedTier = packageSlug
+    ? resolveWhopSubscriptionTier(planId, productId, metadata, packageSlug)
+    : "FREE";
 
   let nextStatus: "ACTIVE" | "PAST_DUE_GRACE" | "CANCELED" | "REVOKED" | "FREE_IGNORED" | "IGNORED" = "IGNORED";
   if (
@@ -175,6 +191,20 @@ export async function POST(req: Request): Promise<NextResponse> {
     envelope.type === "membership.went_valid" ||
     envelope.type === "payment.succeeded"
   ) {
+    if (!packageSlug) {
+      return NextResponse.json(
+        {
+          received: true,
+          pinnedApiVersionDate: WHOP_V2_PINNED_API_VERSION_DATE,
+          accountOrCompanyId,
+          eventType: envelope.type,
+          planId,
+          productId,
+          status: "UNMAPPED_PRODUCT_IGNORED",
+        },
+        { status: 202 },
+      );
+    }
     if (mappedTier === "FREE" || packageSlug === "free-proof-room" || packageSlug === "open-field-pass") {
       nextStatus = "FREE_IGNORED";
       return NextResponse.json({

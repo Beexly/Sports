@@ -85,7 +85,7 @@ export const THALER_SEGREGATED_BUNDLE_VALUATION = {
     { label: "Week 11 Sunday Main Slate & MNF Best Bets Pack (#sunday-nfl-5pct-slate)", standaloneUsd: 39 },
     { label: "Week 11 Player Props, Anytime TD, Defense/IDP & Correlated Parlay/SGP Pack (#sgp-correlation-basket)", standaloneUsd: 29 },
     { label: "RedZone Standalone Week 11 Sunday & MNF DFS Pro Pack (#redzone-dfs-pro-pack)", standaloneUsd: 40 },
-    { label: "Week 11 TNF IND @ HOU Showdown & Conserved Box-Score Packet ($9 Impulse Door)", standaloneUsd: 9 },
+    { label: "Week 11 TNF IND @ HOU Showdown & Conserved Box-Score Packet ($19 Standard Door)", standaloneUsd: 19 },
   ],
 } as const;
 
@@ -111,7 +111,7 @@ export function liveThalerItemizedGains(
       standaloneUsd: 29,
     },
     { label: `RedZone Standalone ${slate} DFS Pro Pack (#redzone-dfs-pro-pack)`, standaloneUsd: 40 },
-    { label: `${slate} Showdown & Conserved Box-Score Packet ($9 Impulse Door)`, standaloneUsd: 9 },
+    { label: `${slate} Showdown & Conserved Box-Score Packet ($19 Standard Door)`, standaloneUsd: 19 },
   ];
 }
 

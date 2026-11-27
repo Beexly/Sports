@@ -1,6 +1,6 @@
 {
   "schema_version": "gse_python_intelligence_and_datasets_v2.1",
-  "generated_at_utc": "2026-11-26T15:49:05.226755+00:00",
+  "generated_at_utc": "2026-11-27T19:25:06.002003+00:00",
   "datasets_connected_count": 33,
   "datasets_report": {
     "ftn_charting_2026": {
@@ -1692,8 +1692,8 @@
     }
   },
   "intelligence_31_subpackages": {
-    "subpackages_connected_count": 93,
-    "total_intelligence_python_files": 1073,
+    "subpackages_connected_count": 95,
+    "total_intelligence_python_files": 1083,
     "subpackage_inventory": {
       "adjustment-layer": {
         "python_files": 5,
@@ -1713,6 +1713,12 @@
         "top_level_classes": 1,
         "status": "CONNECTED_AND_AUDITED"
       },
+      "biomechanics": {
+        "python_files": 2,
+        "top_level_functions": 11,
+        "top_level_classes": 0,
+        "status": "CONNECTED_AND_AUDITED"
+      },
       "calibration": {
         "python_files": 7,
         "top_level_functions": 62,
@@ -1726,8 +1732,8 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "coaching": {
-        "python_files": 91,
-        "top_level_functions": 586,
+        "python_files": 92,
+        "top_level_functions": 596,
         "top_level_classes": 29,
         "status": "CONNECTED_AND_AUDITED"
       },
@@ -1780,8 +1786,8 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "data": {
-        "python_files": 2,
-        "top_level_functions": 0,
+        "python_files": 4,
+        "top_level_functions": 3,
         "top_level_classes": 1,
         "status": "CONNECTED_AND_AUDITED"
       },
@@ -1936,8 +1942,8 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "kernels": {
-        "python_files": 57,
-        "top_level_functions": 548,
+        "python_files": 58,
+        "top_level_functions": 554,
         "top_level_classes": 9,
         "status": "CONNECTED_AND_AUDITED"
       },
@@ -1966,9 +1972,9 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "mcp": {
-        "python_files": 3,
-        "top_level_functions": 9,
-        "top_level_classes": 2,
+        "python_files": 4,
+        "top_level_functions": 23,
+        "top_level_classes": 5,
         "status": "CONNECTED_AND_AUDITED"
       },
       "memory": {
@@ -2026,9 +2032,9 @@
         "status": "CONNECTED_AND_AUDITED"
       },
       "ops": {
-        "python_files": 16,
-        "top_level_functions": 94,
-        "top_level_classes": 9,
+        "python_files": 17,
+        "top_level_functions": 101,
+        "top_level_classes": 10,
         "status": "CONNECTED_AND_AUDITED"
       },
       "optimizer": {
@@ -2129,8 +2135,14 @@
       },
       "retrieval": {
         "python_files": 2,
-        "top_level_functions": 3,
-        "top_level_classes": 5,
+        "top_level_functions": 4,
+        "top_level_classes": 6,
+        "status": "CONNECTED_AND_AUDITED"
+      },
+      "rlvr": {
+        "python_files": 2,
+        "top_level_functions": 12,
+        "top_level_classes": 0,
         "status": "CONNECTED_AND_AUDITED"
       },
       "roster": {

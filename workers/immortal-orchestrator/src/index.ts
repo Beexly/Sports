@@ -3,7 +3,7 @@
  *
  * Implements Stream 13 of the Sovereign GSE & GSI Execution Directive:
  *   1. `ImmortalControlAgent`: Durable Object SQLite state machine managing autonomous worker
- *      heartbeats (`Metamus`, `Hermes`, `OpenDots` at `http://127.0.0.1:5173`, `OpenBot`,
+ *      heartbeats (`Metamus`, `Hermes`, `OpenDots`, `OpenBot`,
  *      `OpenTag`, `OpenMuse`, `Google Jules`) and zero-waste API credit routing across
  *      NVIDIA NIM (45 free endpoints @ 40 RPM), Alibaba Cloud Model Studio, DeepInfra,
  *      RunPod FlashBoot, Google Cloud Vertex, xAI Grok, and OpenRouter free lanes.
@@ -76,7 +76,7 @@ export const AUTONOMOUS_FLEET_DEFAULT_NODES: readonly WorkerHeartbeatRecord[] = 
   {
     worker_id: "opendots_local_5173",
     universe: "SHARED_AUTONOMOUS_BUS",
-    endpoint_or_port: "http://127.0.0.1:5173",
+    endpoint_or_port: "local://opendots-agent",
     compute_lane: "alibaba_dashscope:qwen-2.5-coder-32b + deepinfra:deepseek-r1",
     status: "ACTIVE",
     last_heartbeat_iso: "2026-11-06T22:00:00Z",
@@ -136,7 +136,7 @@ export const WEEKLY_NFL_LIFECYCLE_PHASES: ReadonlyArray<{
     schedule_ct: "Tuesday 04:00 CT",
     prerequisite: null,
     description:
-      "Advance canonical NFL week, snapshot opening lines, and lock official 79-46-0 (+81.47u) verified recomputed ledger (win rate locked until 200 CLV-backed settled plays).",
+      "Advance canonical NFL week, snapshot opening lines, and synchronize the live proof-of-record settlement ledger via /record.",
   },
   {
     phase: "PHASE_2_STAGE_1_2_SITUATIONAL_FIRST",
@@ -188,6 +188,7 @@ export function verifyX402UsdcMicropayment(params: {
   readonly authorizationHeader?: string | null;
   readonly x402ReceiptHeader?: string | null;
   readonly validSyndicateSeatKey?: string;
+  readonly allowHexStub?: boolean;
 }): {
   readonly authorized: boolean;
   readonly mode: "SYNDICATE_SEAT_499" | "X402_USDC_MICROPAYMENT" | "CHALLENGE_REQUIRED";
@@ -206,8 +207,12 @@ export function verifyX402UsdcMicropayment(params: {
     };
   }
 
+  const allowHexStub =
+    params.allowHexStub === true ||
+    (typeof process !== "undefined" &&
+      process.env?.IMMORTAL_X402_DEV_ALLOW_HEX_STUB === "true");
   const receipt = (params.x402ReceiptHeader ?? "").trim();
-  if (/^0x[a-fA-F0-9]{64}$/.test(receipt)) {
+  if (allowHexStub && /^0x[a-fA-F0-9]{64}$/.test(receipt)) {
     return {
       authorized: true,
       mode: "X402_USDC_MICROPAYMENT",
@@ -347,9 +352,16 @@ export function isChicagoNeonSleepWindow(now: Date = new Date()): boolean {
   return minuteOfDay >= 150 && minuteOfDay < 390; // 02:30 - 06:30 CT
 }
 
+export interface ImmortalOrchestratorEnv {
+  readonly SYNDICATE_SEAT_API_KEY?: string;
+  readonly IMMORTAL_X402_DEV_ALLOW_HEX_STUB?: string;
+  readonly ORIGIN_URL?: string;
+  readonly CRON_SECRET?: string;
+}
+
 export async function handleImmortalOrchestratorRequest(
   request: Request,
-  env: { readonly SYNDICATE_SEAT_API_KEY?: string } = {}
+  env: ImmortalOrchestratorEnv = {}
 ): Promise<Response> {
   const url = new URL(request.url);
 
@@ -378,6 +390,7 @@ export async function handleImmortalOrchestratorRequest(
       authorizationHeader: request.headers.get("Authorization"),
       x402ReceiptHeader: request.headers.get("X-Payment-Receipt"),
       validSyndicateSeatKey: env.SYNDICATE_SEAT_API_KEY,
+      allowHexStub: env.IMMORTAL_X402_DEV_ALLOW_HEX_STUB === "true",
     });
     if (!gate.authorized) {
       return Response.json(gate.challenge, { status: 402 });
@@ -385,13 +398,33 @@ export async function handleImmortalOrchestratorRequest(
     return Response.json({
       status: "authorized",
       auth_mode: gate.mode,
-      official_record: "79-46-0 (+81.47u) verified recomputed ledger (win rate locked until 200 CLV-backed settled plays)",
+      ledger_surface: "https://www.galaxysportsedge.com/record",
     });
   }
 
   return Response.json({ error: "Not Found", path: url.pathname }, { status: 404 });
 }
 
+export async function runImmortalScheduledTick(
+  _controller: { readonly cron?: string } = {},
+  env: ImmortalOrchestratorEnv = {}
+): Promise<{ skipped: boolean; reason?: string; fleetNodes: number }> {
+  const agent = new ImmortalControlAgent();
+  if (isChicagoNeonSleepWindow()) {
+    console.log("[gse-immortal-orchestrator] skipped scheduled tick inside 02:30-06:30 CT Neon sleep window");
+    return { skipped: true, reason: "neon_sleep_window_0230_0630_ct", fleetNodes: agent.listHeartbeats().length };
+  }
+  const origin = (env.ORIGIN_URL ?? "https://www.galaxysportsedge.com").replace(/\/+$/, "");
+  if (env.CRON_SECRET) {
+    await fetch(`${origin}/api/ops/daily-truth`, {
+      method: "GET",
+      headers: { Authorization: `Bearer ${env.CRON_SECRET}` },
+    }).catch(() => undefined);
+  }
+  return { skipped: false, fleetNodes: agent.listHeartbeats().length };
+}
+
 export default {
   fetch: handleImmortalOrchestratorRequest,
+  scheduled: runImmortalScheduledTick,
 };

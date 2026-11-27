@@ -129,12 +129,14 @@ const nextConfig = {
         "../../data/published/active_member_delivery_manifest.json",
         "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
         "../../data/engine/week12_thanksgiving_merkle_commitment.json",
+        "../../data/engine/sniper_merkle_commitment_latest.json",
       ],
       "/picks": [
         "../../data/published/active_sniper_card.json",
         "../../data/published/active_member_delivery_manifest.json",
         "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
         "../../data/engine/week12_thanksgiving_merkle_commitment.json",
+        "../../data/engine/sniper_merkle_commitment_latest.json",
       ],
       "/pricing": ["../../data/published/active_sniper_card.json"],
       "/api/packages/checkout": ["../../data/published/active_sniper_card.json"],
@@ -142,6 +144,10 @@ const nextConfig = {
         "../../data/published/active_member_delivery_manifest.json",
         "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
         "../../data/engine/week12_thanksgiving_merkle_commitment.json",
+        "../../data/engine/sniper_merkle_commitment_latest.json",
+      ],
+      "/api/engine/connected-workflow": [
+        "../../data/engine/connected_workflow_dossier_den_pit_week12.json",
       ],
     },
   },
@@ -195,6 +201,9 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     domains: ["avatars.githubusercontent.com", "lh3.googleusercontent.com"],
+    dangerouslyAllowSVG: true,
+    contentDispositionType: "attachment",
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   async rewrites() {
     return [
@@ -220,6 +229,11 @@ const nextConfig = {
       { source: "/checkout", destination: "/pricing", permanent: false },
       { source: "/subscribe", destination: "/pricing", permanent: false },
       { source: "/dfs", destination: "/fantasy/dfs", permanent: true },
+      { source: "/injuries", destination: "/stats/injuries", permanent: false },
+      { source: "/injury-report", destination: "/stats/injuries", permanent: false },
+      { source: "/depth-chart", destination: "/stats/depth", permanent: false },
+      { source: "/movement", destination: "/tools/line-movement", permanent: false },
+      { source: "/boosts", destination: "/promotions", permanent: false },
       // C-329: the ten legacy player-lab aliases live here so they are REAL HTTP
       // redirects. They already had `redirect()` stubs in app/players/<view>/page.tsx,
       // but `app/players/loading.tsx` exists — the segment needs it for the hub's own

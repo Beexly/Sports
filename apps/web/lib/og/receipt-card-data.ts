@@ -109,16 +109,33 @@ export async function loadVerifiedFinalReceipt(params: {
   if (
     !isStatusFinalGame(pick.game.status) ||
     pick.game.homeScore === null ||
-    pick.game.awayScore === null ||
-    !pick.isPublished ||
-    pick.isBootstrap ||
-    !GRADED_PICK_RESULTS.has(pick.result) ||
-    !pick.settledAt
+    pick.game.awayScore === null
   ) {
     return {
       ok: false,
       status: 403,
       error: "Receipt cards are strictly restricted to STATUS_FINAL settled games.",
+    };
+  }
+  if (!pick.isPublished) {
+    return {
+      ok: false,
+      status: 403,
+      error: "Receipt cards are restricted to published picks.",
+    };
+  }
+  if (pick.isBootstrap) {
+    return {
+      ok: false,
+      status: 403,
+      error: "Bootstrap seed picks are excluded from verified receipt cards.",
+    };
+  }
+  if (!GRADED_PICK_RESULTS.has(pick.result) || !pick.settledAt) {
+    return {
+      ok: false,
+      status: 403,
+      error: "Receipt cards require a graded settled outcome.",
     };
   }
 

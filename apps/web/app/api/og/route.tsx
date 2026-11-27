@@ -50,7 +50,14 @@ const DEFAULT_COPY = {
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const pageKey = (searchParams.get("page") || "home").toLowerCase();
+  const rawPage = searchParams.get("page");
+  const pageKey = (rawPage || "home").trim().toLowerCase();
+  if (rawPage !== null && !(pageKey in SURFACE_COPY)) {
+    return Response.json(
+      { error: "Unknown OG surface" },
+      { status: 404, headers: { "Cache-Control": "public, max-age=60" } },
+    );
+  }
   const copy = SURFACE_COPY[pageKey] ?? DEFAULT_COPY;
 
   return new ImageResponse(
@@ -121,6 +128,12 @@ export async function GET(request: Request) {
         </div>
       </div>
     ),
-    { width: 1200, height: 630 },
+    {
+      width: 1200,
+      height: 630,
+      headers: {
+        "Cache-Control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
+      },
+    },
   );
 }

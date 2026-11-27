@@ -97,7 +97,7 @@ describe("single-slate offers", () => {
     for (const offer of TWO_DOOR_PACK_OFFERS) {
       expect(offer.stripePriceId).toBe("");
       expect(offer.stripeProductId).toBe("");
-      expect(offer.forSale).toBe(true);
+      expect(offer.forSale).toBe(offer.slug !== "primetime-showdown-pack");
       expect(isSingleSlateOfferSlug(offer.slug)).toBe(true);
       expect(getPackageBySlug(offer.slug)?.slug).toBe(offer.slug);
     }

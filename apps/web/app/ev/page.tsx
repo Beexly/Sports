@@ -123,7 +123,7 @@ export default async function EvScannerPage({
                       <td className="px-4 py-3 font-mono font-semibold text-[#FF4D2E]">{row.sport}</td>
                       <td className="px-4 py-3">
                         <div className="font-semibold text-white">{row.player_name}</div>
-                        <div className="text-[11px] text-[#8F8A82]">{row.team || "—"}</div>
+                        <div className="text-[11px] text-[#8F8A82]">{row.team || "-"}</div>
                       </td>
                       <td className="px-4 py-3 text-[#C4BFB6]">{row.stat_display}</td>
                       <td className="px-4 py-3">
@@ -166,7 +166,7 @@ export default async function EvScannerPage({
                   href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
                   className="inline-flex min-h-[46px] items-center justify-center rounded border border-[#FF4D2E] px-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#FF4D2E]/20"
                 >
-                  Thanksgiving 5-Game · $14
+                  Black Friday DEN @ PIT · $14
                 </a>
                 <a
                   href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"

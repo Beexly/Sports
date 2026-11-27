@@ -11,6 +11,7 @@
  */
 import { NextResponse } from "next/server";
 import { cronAuthError } from "@/lib/cron/authorize";
+import { canMintSignalPicksNow } from "@/lib/cron/noon-window-guard";
 import { ALL_SPORTS, freeCoverageMatrix, redundancyGaps } from "@/lib/data-sources/source-router";
 import { fetchScoresMultiSource, scoreSourceChain } from "@/lib/data-sources/multi-source-scores";
 import { buildWorldClassReadiness } from "@/lib/platform/world-class-readiness";
@@ -151,13 +152,18 @@ export async function GET(request: Request): Promise<NextResponse> {
     });
   }
 
-    // Autonomous board fill when quote keys exist (no founder click; same process).
+  const mintGate = canMintSignalPicksNow(request);
+  // Autonomous board fill when quote keys exist (no founder click; same process).
   let boardFill: Awaited<ReturnType<typeof runBoardFillPipeline>> | null = null;
   try {
     const hasOdds = Boolean(resolveOddsApiKey()) || Boolean(resolveRundownApiKey());
     if (hasOdds || true /* always attempt signal path */) {
-      // Always attempt signal slate; odds path no-ops honestly when keys absent.
-      boardFill = await runBoardFillPipeline({ logPrefix: "[cron:free-spine:board-fill]" });
+      // Always attempt board fill; signal minting stays gated to canonical Noon/T-90m cadence.
+      boardFill = await runBoardFillPipeline({
+        logPrefix: "[cron:free-spine:board-fill]",
+        skipSignals: !mintGate.allowed,
+        skipSignalsReason: mintGate.reason,
+      });
     }
   } catch (bfErr) {
     captureError(bfErr, { path: "free-spine-health", stage: "board-fill" });

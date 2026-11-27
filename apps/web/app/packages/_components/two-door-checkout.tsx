@@ -137,12 +137,12 @@ export function SingleSlateCard({
   const priceCents = tier === "credit-back" ? offer.creditBackPriceCents : offer.standardPriceCents;
   const tierConfigured = tier === "credit-back" ? creditBackConfigured : standardConfigured;
   const windowOpen = isPackWindowOpen(offer.windowSlot);
-  const checkoutOpen = gate.checkoutEnabled && tierConfigured && windowOpen;
+  const checkoutOpen = offer.forSale !== false && gate.checkoutEnabled && tierConfigured && windowOpen;
   const slateLabel =
     offer.slateKey === "primetime-showdown"
       ? "this primetime showdown slate"
       : offer.slateKey === "thanksgiving-slate"
-        ? "today's Thanksgiving tripleheader slate"
+        ? "today's Black Friday slate"
         : "this Sunday slate";
 
   return (

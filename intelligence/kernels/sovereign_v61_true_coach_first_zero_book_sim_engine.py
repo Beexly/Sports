@@ -2972,13 +2972,29 @@ def evaluate_books_last_and_anchor_parlays(
             model_win_prob=p_win,
             devig_market_prob=devig_p,
         )
-        # Stage-5 Quarantine status (`+3.5%..+12.0%` vs devig & `p_low_90 >= raw_be + 0.015`)
-        ag_ok = bool(audit.get("all_8_passed", audit.get("all_8_gates_passed", False)))
+        # Stage-5 Quarantine & Anti-Grift Gate: enforce walk-forward quarantined prop families
+        # and QB rush micro-UNDER ban directly upstream before any dossier emission.
+        from scripts.calibration.calibrate_360_prop_families_walkforward import (
+            calibrate_prop_probability,
+        )
+
+        cal_res = calibrate_prop_probability(
+            raw_sim_prob=p_win,
+            market_fair_prob=devig_p,
+            market_family=sk,
+            lean=lean,
+        )
+        fam_eligible = bool(cal_res.get("eligible_for_play", True))
+        ath_pos = str(p_sums[ath].get("position") or "").strip().upper()
+        qb_micro_under = (ath_pos == "QB" and lean == "UNDER" and sk == "rush_yds" and ln_f <= 6.5)
+
+        ag_ok = bool(audit.get("all_8_passed", audit.get("all_8_gates_passed", False))) and not qb_micro_under
         sniper_eligible = (
             ag_ok
+            and fam_eligible
             and (0.035 <= edge_devig <= 0.120)
             and (p_low_90 >= raw_be + 0.015)
-            and sk not in {"pass_yds", "pass_attempts", "fg_made"}
+            and sk not in {"pass_yds", "pass_attempts", "rec_yds", "receptions", "longest_comp", "longest_rec", "anytime_td", "fg_made"}
         )
         entry = {
             "athlete": ath,

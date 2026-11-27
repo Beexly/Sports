@@ -29,7 +29,7 @@ describe("assessSchedulerLiveness", () => {
     const result = await assessSchedulerLiveness(NOW);
     expect(result.status).toBe("healthy");
     expect(result.ageMinutes).toBe(5);
-    expect(result.tightestExpectedGapMinutes).toBe(15);
+    expect(result.tightestExpectedGapMinutes).toBe(315);
   });
 
   it("degraded: past the tightest cadence but not yet conclusive", async () => {

@@ -9,12 +9,12 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: { absolute: "Provider & Platform Status | Galaxy Sports Edge" },
   description:
-    "Live operational status for Galaxy Sports Edge Stealth-Skeleton v2.4.0 OpenRouter inference endpoints.",
+    "Live operational status for Galaxy Sports Edge v2.4.0 OpenRouter inference endpoints.",
   alternates: { canonical: "/status" },
 };
 
 export default function StatusPage(): JSX.Element {
-  const sinkhorn = computeLiveSinkhornKnoppTransport(40, 0.15);
+  const routingProbe = computeLiveSinkhornKnoppTransport(40, 0.15);
   return (
     <div className="min-h-screen w-full bg-[#08090C] text-[#EDE8E0]">
       <Nav />
@@ -24,11 +24,11 @@ export default function StatusPage(): JSX.Element {
             All Systems Operational · Zero Data Retention Active
           </span>
           <h1 className="mt-4 font-display text-3xl uppercase tracking-tight text-white sm:text-4xl">
-            Stealth-Skeleton v2.4.0 Provider Status
+            GSE Inference Provider v2.4.0 Status
           </h1>
           <p className="mt-2 text-xs text-[#8F8A82]">
-            Live telemetry for OpenRouter Provider Integration v2.4 (<code>stealth-skeleton</code>)
-            and Galaxy Sports Edge production endpoints.
+            Live telemetry for OpenRouter Provider Integration v2.4 and Galaxy Sports Edge
+            production endpoints.
           </p>
         </header>
 
@@ -49,13 +49,13 @@ export default function StatusPage(): JSX.Element {
           </div>
           <div className="rounded-2xl border border-[#252833] bg-[#0E1015] p-5">
             <p className="font-mono text-[10px] uppercase tracking-widest text-[#8F8A82]">
-              Routing Convergence Probe
+              Routing Balance Probe
             </p>
             <p className="mt-1 font-mono text-xl font-bold text-white">
-              {sinkhorn.l1MarginalResidual.toExponential(2)} L1
+              {routingProbe.l1MarginalResidual.toExponential(2)} residual
             </p>
             <p className="mt-1 text-xs text-[#C4BFB6]">
-              {sinkhorn.iterations} iterations · Converged: {String(sinkhorn.converged)}
+              {routingProbe.iterations} iterations · Converged: {String(routingProbe.converged)}
             </p>
           </div>
         </div>

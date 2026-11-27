@@ -8,17 +8,19 @@ import { FormulaPlaque } from "@/components/tools/formula-plaque";
 import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 
 /**
- * /tools — the free public calculators hub.
+ * /tools - the free public calculators hub.
  *
  * Rules for this surface (do not relax without a founder ruling):
  *   - Every calculator is free, with no paywall, account, or email gate.
- *   - Every result renders its formula in plain math notation next to it —
+ *   - Every result renders its formula in plain math notation next to it -
  *     transparent quantitative modeling, made literal, not just a brand line.
  *   - Zero performance claims, zero certainty-implying vocabulary (the
  *     trust-gate guardrail enforces this), zero affiliate links, and
  *     nothing implying our own picks' results. These are generic tools
  *     any bettor could reproduce with a calculator.
  */
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Free Betting Calculators: EV, No-Vig, Odds, Parlay",
@@ -123,14 +125,14 @@ export default function ToolsHubPage(): JSX.Element {
             </Reveal>
             <Reveal delay={90}>
               <h1 className="mt-4 font-display text-display-xl text-balance tracking-tight text-ion-white">
-                Six tools. The formula on every result.
+                Seven tools. The formula on every result.
               </h1>
             </Reveal>
             <Reveal delay={180}>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-ion-1">
-                Six free tools for the math behind a bet: expected value, fair
+                Seven free tools for the math behind a bet: expected value, fair
                 odds without the bookmaker margin, odds conversion, parlay combining,
-                line movement, and closing-line value. No account, no email, no
+                SGP hidden-vig checking, line movement, and closing-line value. No account, no email, no
                 affiliate link, every result shows the formula and the moment
                 you&apos;d actually reach for it.
               </p>

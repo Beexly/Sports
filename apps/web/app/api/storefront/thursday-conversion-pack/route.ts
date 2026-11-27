@@ -28,16 +28,21 @@ export async function GET() {
   const slate = getActiveSlateMeta();
   const slateLabel = slate.slateLabel;
 
-  const hedonicFraming = computeThalerHedonicBundleFraming(
+  const rawHedonicFraming = computeThalerHedonicBundleFraming(
     [
-      { label: `${slateLabel} Single-Slate Pack & Full Market Board`, standaloneValueUsd: 39 },
-      { label: `${slateLabel} Primetime Core Packet`, standaloneValueUsd: 19 },
+      { label: `${slateLabel} Black Friday & Holiday Pack ($14)`, standaloneValueUsd: 14 },
+      { label: `${slateLabel} Sunday Full-Slate Pack ($29)`, standaloneValueUsd: 29 },
+      { label: "GSE Pro Founding Membership ($39/mo)", standaloneValueUsd: 39 },
       { label: "Rest-of-Season All-Access Upgrade Credit ($149 Pass)", standaloneValueUsd: 49 },
-      { label: "Stage-5 Discipline & Active Roster Exclusions", standaloneValueUsd: 12 },
     ],
-    9.0,
+    14.0,
     49.0,
   );
+
+  const hedonicFraming = {
+    ...rawHedonicFraming,
+    prospectTheoryLossAvoidanceHeadline: `Stage-5 Pass Discipline on ${slate.tnfMatchup}: skip divergence traps and inactive-roster mispricing ahead of kickoff.`,
+  };
 
   const upliftDefault = computeXLearnerPromoUpliftScore({
     priorFreeViews: 3,
@@ -46,12 +51,19 @@ export async function GET() {
     priceSensitivityScore: 0.62,
   });
 
-  const emailDispatch = buildSahniPersonalizedEmailDispatch(
+  const rawEmailDispatch = buildSahniPersonalizedEmailDispatch(
     "Member",
     slate.matchupsSummary,
     PUBLIC_RECORD_LINE,
-    `${slateLabel} free game-environment read + locked member board`,
+    `${slateLabel} free game-environment read + sealed member board`,
   );
+
+  const emailDispatch = {
+    ...rawEmailDispatch,
+    subjectLine: `Member, ${slateLabel} active board: why our ${PUBLIC_RECORD_LINE} ledger stays selective on ${slate.tnfMatchup}`,
+    previewText: `Stage-0 roster exclusions verified on ${slate.tnfMatchup} plus Sunday Main Slate pricing at /packages and /record.`,
+    bodyMarkdown: `Hey Member,\n\nActive slate window: **${slateLabel}** (${slate.matchupsSummary}).\n\nOfficial settled record: **${PUBLIC_RECORD_LINE}** (recomputed at /record).\n\nCurrent live storefront offers:\n- **$14 Black Friday DEN @ PIT & Holiday Pack** (plus Thanksgiving 2-0 Merkle Sniper recap on /record)\n- **$29 Sunday Full-Slate Pack** (3-8 selective Sniper plays max)\n- **$39/mo GSE Pro Founding Membership** (+EV Scanner, Sniper 5 & DK DFS)\n\nInspect passed markets and sealed member cards at /packages before kickoff.`,
+  };
 
   return NextResponse.json({
     status: "FRAMING_ONLY",

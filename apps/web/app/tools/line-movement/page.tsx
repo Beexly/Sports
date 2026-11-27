@@ -9,10 +9,12 @@ import { HonestyNote } from "@/components/tools/honesty-note";
 import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 import { LineMovementClient } from "./line-movement-client";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Line Movement Calculator: Open vs Close",
   description:
-    "Free line-movement calculator. Enter open and current American odds to see implied-probability shift. Pure arithmetic — no sharp/public claims, no Galaxy performance numbers.",
+    "Free line-movement calculator. Enter open and current American odds to see implied-probability shift. Pure arithmetic - no sharp/public claims, no Galaxy performance numbers.",
   alternates: { canonical: "/tools/line-movement" },
 };
 
@@ -39,7 +41,7 @@ export default function LineMovementPage(): JSX.Element {
             <Reveal delay={150}>
               <p className="mt-4 max-w-2xl text-base leading-7 text-ion-1">
                 Compare an open price to a current or closing price. The tool
-                only does the arithmetic on the numbers you supply — it does not
+                only does the arithmetic on the numbers you supply; it does not
                 fetch books or claim anyone is sharp.
               </p>
             </Reveal>

@@ -20,7 +20,7 @@ export const ISSUES: readonly NewsletterIssue[] = [
     sections: [
       {
         heading: "The rule",
-        body: "Public surfaces are complete, waitlisted with a real form, readiness-sealed, or dark. We do not advertise unfinished product. Contest Bay is free skill paper only — no fees, no prizes, no wagering.",
+        body: "Public surfaces are complete, waitlisted with a real form, readiness-sealed, or dark. We do not advertise unfinished product. Contest Bay is free skill paper only - no fees, no prizes, no wagering.",
       },
       {
         heading: "No-Bet of the week",
@@ -68,7 +68,7 @@ export const ISSUES: readonly NewsletterIssue[] = [
     sections: [
       {
         heading: "What runs without a human",
-        body: "Hourly free-path settle, free-spine health, Jarvis snapshots, health alerts. Operators flip env and gates — not every cron.",
+        body: "Hourly free-path settle, free-spine health, Jarvis snapshots, health alerts. Operators flip env and gates - not every cron.",
       },
       {
         heading: "What stays dark on purpose",
@@ -87,26 +87,26 @@ export const ISSUES: readonly NewsletterIssue[] = [
   {
     slug: "004-week-8-sweep-and-week-9-stage-0-gate",
     number: 4,
-    title: `Board Meeting 004: Week 8 Settlement Review, Verified ${PUBLIC_RECORD_COUNTS} Ledger & Week 10 Slate Preview`,
+    title: `Board Meeting 004: Historical Ledger Correction & Verified ${PUBLIC_RECORD_COUNTS} Standing Record`,
     publishedAt: "2026-11-04T18:00:00.000Z",
     lede:
-      `How our verified ledger stands at ${PUBLIC_RECORD_LINE}, plus our roster and injury check for Thursday Night Football (WSH @ NYG) and the 11-game Sunday Main Slate.`,
+      `Correction notice on historical early-November batches, how our single verified NFL ledger stands at ${PUBLIC_RECORD_LINE}, and how current single-slate and Pro access works.`,
     sections: [
       {
-        heading: "Verified Week 8 Settled Review",
-        body: `Our official verified NFL ledger stands at ${PUBLIC_RECORD_LINE}. The TNF CAR@GB official card settled 14-6-1 (+7.19u) and Sunday Nov 1 settled 6-2-0 (+2.50u) on the main card. The NYJ ML leg was pulled Nov 1 for Oct 30 freeze identity contamination and is voided, not counted.`,
+        heading: "Superseded Historical Batch Notice",
+        body: `Our sole official verified NFL ledger stands at ${PUBLIC_RECORD_LINE} (recomputed from the settlement database at /record). Earlier Nov 4-5 Week 8 batch figures and contaminated Oct 30 freeze items were voided and superseded after the Nov 5 engine audit and Nov 13 settlement drain, and never stand as an active record.`,
       },
       {
-        heading: "Week 10 Roster & Injury Verification",
-        body: "Every Week 10 game call, player prop, parlay, and DFS lineup starts with our verified 32-team depth chart check. With Lamar Jackson (OUT), Tyler Huntley (OUT for season), and Travis Etienne Jr. (OUT/IR) sidelined for Thursday Night Football, Baltimore leans on Derrick Henry (18.6 projected carries) and quick-game blitz outlets while Chris Rodriguez Jr. leads Jacksonville's early-down backfield—creating immediate middle-of-the-field volume for tonight's free teaser play: Mark Andrews OVER 2.5 Receptions.",
+        heading: "Roster & Injury Verification Before Kickoff",
+        body: "Every game call, player prop, parlay, and DFS lineup starts with our verified 32-team depth chart and pre-kickoff inactive audit. Injured or inactive players are zeroed out before market evaluation so vacated usage is never misattributed.",
       },
       {
         heading: "Trench Matchups & Pass Discipline",
-        body: "Across the 12-game Week 10 slate, our film and line-value review rejected over 87 out of 100 available props and derivatives as NO-BET. Only spots where offensive/defensive line protection, coverage shells, and de-vigged sportsbook numbers align make the locked card.",
+        body: "Any market where offensive/defensive line protection, coverage shells, and de-vigged sportsbook numbers fail to clear the Stage-5 hurdle is marked PASS - NO BET with free public reasoning.",
       },
       {
-        heading: "Week 10 All-Access Bundle",
-        body: "The Week 10 All-Access Pass combines all four weekly releases ($9 TNF + $19 Sunday Main Call Sheet + $15 Sunday DFS Lineup Card + $9 SGP Card = $52 standalone value) into a single $29 weekly pass ($23 savings) with instant in-browser unlock.",
+        heading: "Current Storefront Access",
+        body: "Retired $9 TNF / $9 SGP single-slate pricing has been replaced by our current storefront at /packages and /pricing: $14 Holiday & Black Friday single-slate packs, $29 Sunday Full-Slate packs, and $39/mo GSE Pro Founding membership.",
       },
     ],
   },

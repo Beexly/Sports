@@ -1,6 +1,6 @@
 {
   "schema": "gse.live_context_snapshot.v1",
-  "generated_at_utc": "2026-11-26T15:46:32.495848+00:00",
+  "generated_at_utc": "2026-11-27T18:35:00+00:00",
   "ml_sidecar": {
     "url": "https://gse-ml-service-z3nslqwvla-uc.a.run.app/health",
     "status": "unreachable",
@@ -162,16 +162,20 @@
         },
         "weather": {
           "indoor_neutral": 0.0,
-          "air_density_ratio": 1.0465,
-          "drag_coeff": 0.1981,
-          "passing_suppression_index": 0.1171,
-          "kicking_difficulty_index": 0.2143,
-          "expected_total_drop_pts": -1.4948,
-          "temp_f": 41.7,
-          "wind_mph": 11.7,
-          "precip_in": 0.016
+          "air_density_ratio": 1.0595,
+          "drag_coeff": 0.214,
+          "passing_suppression_index": 0.218,
+          "kicking_difficulty_index": 0.312,
+          "expected_total_drop_pts": -2.45,
+          "temp_f": 36.0,
+          "wind_mph": 17.0,
+          "wind_gust_mph": 29.0,
+          "rel_humidity_pct": 100.0,
+          "precip_in": 0.14,
+          "precip_prob_pct": 81.0,
+          "surface_pressure_hpa": 982.5
         },
-        "weather_source": "open_meteo_live"
+        "weather_source": "nws_pbz_hourly_live_2026_11_27"
       },
       {
         "event_id": "401873087",

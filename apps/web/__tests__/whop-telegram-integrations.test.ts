@@ -141,13 +141,13 @@ describe("Whop & Telegram Integrations Suite", () => {
       expect(empty.valid).toBe(false);
     });
 
-    it("POST /api/webhooks/whop processes payment.succeeded and membership.went_valid events", async () => {
+    it("POST /api/webhooks/whop processes payment.succeeded and membership.went_valid events for allowlisted products and ignores unmapped products", async () => {
       const paymentEvent = {
         action: "payment.succeeded",
         data: {
           user_id: "user_whop_99",
           email: "buyer@example.com",
-          product_id: "prod_whop_tnf",
+          product_id: "prod_gaOKwBQQcPLi2",
           amount: 2500,
         },
       };
@@ -170,7 +170,7 @@ describe("Whop & Telegram Integrations Suite", () => {
         data: {
           id: "mem_100",
           user_id: "user_whop_99",
-          plan_id: "plan_vip",
+          plan_id: "plan_38ybjdK4BU88I",
         },
       };
 
@@ -185,6 +185,20 @@ describe("Whop & Telegram Integrations Suite", () => {
       const dataMem = await resMem.json();
       expect(dataMem.action).toBe("membership.granted");
       expect(dataMem.membershipId).toBe("mem_100");
+
+      const unknownProductRes = await whopWebhookRoute(
+        new Request("http://localhost/api/webhooks/whop", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "membership.went_valid",
+            data: { id: "mem_unknown", user_id: "attacker_1", plan_id: "plan_unknown_product" },
+          }),
+        }),
+      );
+      expect(unknownProductRes.status).toBe(202);
+      const unknownBody = await unknownProductRes.json();
+      expect(unknownBody.action).toBe("unmapped_product_ignored");
     });
   });
 
@@ -226,119 +240,160 @@ describe("Whop & Telegram Integrations Suite", () => {
       expect(res.messageId).toBeDefined();
     });
 
-    it("POST /api/webhooks/telegram strictly gates /picks, /props, /parlays, /dfs until /unlock is verified", async () => {
+    it("POST /api/webhooks/telegram fails closed without secret/token and gates /picks, /props, /parlays, /dfs until /unlock is verified", async () => {
       const chatId = 987654321;
+      const prevTgSecret = process.env.TELEGRAM_WEBHOOK_SECRET;
+      delete process.env.TELEGRAM_WEBHOOK_SECRET;
 
-      // /start
-      const resStart = await telegramWebhookRoute(
-        new Request("http://localhost/api/webhooks/telegram", {
-          method: "POST",
-          body: JSON.stringify({
-            update_id: 1,
-            message: { chat: { id: chatId }, text: "/start" },
+      try {
+        const resNoConfig = await telegramWebhookRoute(
+          new Request("http://localhost/api/webhooks/telegram", {
+            method: "POST",
+            body: JSON.stringify({
+              update_id: 0,
+              message: { chat: { id: chatId }, text: "/start" },
+            }),
           }),
-        }),
-      );
-      expect(resStart.status).toBe(200);
-      const dataStart = await resStart.json();
-      expect(dataStart.command).toBe("/start");
-      expect(dataStart.vipUnlocked).toBe(false);
+        );
+        expect(resNoConfig.status).toBe(503);
 
-      // /picks BEFORE unlock -> MUST BE LOCKED (no sideSelection leaked)
-      const resPicksLocked = await telegramWebhookRoute(
-        new Request("http://localhost/api/webhooks/telegram", {
-          method: "POST",
-          body: JSON.stringify({
-            update_id: 2,
-            message: { chat: { id: chatId }, text: "/picks" },
-          }),
-        }),
-      );
-      expect(resPicksLocked.status).toBe(200);
-      const dataPicksLocked = await resPicksLocked.json();
-      expect(dataPicksLocked.command).toBe("/picks");
-      expect(dataPicksLocked.vipUnlocked).toBe(false);
-      expect(dataPicksLocked.previewReply).toContain("LOCKED");
-      expect(dataPicksLocked.previewReply).toContain("https://www.galaxysportsedge.com/packages");
-      expect(dataPicksLocked.previewReply).toContain(LOCKED_MATCHUP);
-      expect(dataPicksLocked.previewReply).not.toContain(UNLOCKED_SIDE);
+        const tgSecret = "tg_test_webhook_secret_token";
+        process.env.TELEGRAM_WEBHOOK_SECRET = tgSecret;
+        const tgHeaders = { "x-telegram-bot-api-secret-token": tgSecret };
 
-      // /props BEFORE unlock -> MUST BE LOCKED (no playerName leaked)
-      const resPropsLocked = await telegramWebhookRoute(
-        new Request("http://localhost/api/webhooks/telegram", {
-          method: "POST",
-          body: JSON.stringify({
-            update_id: 3,
-            message: { chat: { id: chatId }, text: "/props" },
+        const resBadSecret = await telegramWebhookRoute(
+          new Request("http://localhost/api/webhooks/telegram", {
+            method: "POST",
+            headers: { "x-telegram-bot-api-secret-token": "wrong_secret" },
+            body: JSON.stringify({
+              update_id: 0,
+              message: { chat: { id: chatId }, text: "/start" },
+            }),
           }),
-        }),
-      );
-      expect(resPropsLocked.status).toBe(200);
-      const dataPropsLocked = await resPropsLocked.json();
-      expect(dataPropsLocked.command).toBe("/props");
-      expect(dataPropsLocked.vipUnlocked).toBe(false);
-      expect(dataPropsLocked.previewReply).toContain("LOCKED");
-      expect(dataPropsLocked.previewReply).not.toContain(writeup.topProps[0]!.playerName);
+        );
+        expect(resBadSecret.status).toBe(401);
 
-      // /packages
-      const resPackages = await telegramWebhookRoute(
-        new Request("http://localhost/api/webhooks/telegram", {
-          method: "POST",
-          body: JSON.stringify({
-            update_id: 4,
-            message: { chat: { id: chatId }, text: "/packages" },
+        // /start
+        const resStart = await telegramWebhookRoute(
+          new Request("http://localhost/api/webhooks/telegram", {
+            method: "POST",
+            headers: tgHeaders,
+            body: JSON.stringify({
+              update_id: 1,
+              message: { chat: { id: chatId }, text: "/start" },
+            }),
           }),
-        }),
-      );
-      expect(resPackages.status).toBe(200);
-      const dataPackages = await resPackages.json();
-      expect(dataPackages.command).toBe("/packages");
-      expect(dataPackages.previewReply).toContain("https://www.galaxysportsedge.com/packages");
+        );
+        expect(resStart.status).toBe(200);
+        const dataStart = await resStart.json();
+        expect(dataStart.command).toBe("/start");
+        expect(dataStart.vipUnlocked).toBe(false);
 
-      // /unlock with invalid token -> REJECTED
-      const resUnlockBad = await telegramWebhookRoute(
-        new Request("http://localhost/api/webhooks/telegram", {
-          method: "POST",
-          body: JSON.stringify({
-            update_id: 5,
-            message: { chat: { id: chatId }, text: "/unlock fake_token_999" },
+        // /picks BEFORE unlock -> MUST BE LOCKED (no sideSelection leaked)
+        const resPicksLocked = await telegramWebhookRoute(
+          new Request("http://localhost/api/webhooks/telegram", {
+            method: "POST",
+            headers: tgHeaders,
+            body: JSON.stringify({
+              update_id: 2,
+              message: { chat: { id: chatId }, text: "/picks" },
+            }),
           }),
-        }),
-      );
-      expect(resUnlockBad.status).toBe(200);
-      const dataUnlockBad = await resUnlockBad.json();
-      expect(dataUnlockBad.vipUnlocked).toBe(false);
+        );
+        expect(resPicksLocked.status).toBe(200);
+        const dataPicksLocked = await resPicksLocked.json();
+        expect(dataPicksLocked.command).toBe("/picks");
+        expect(dataPicksLocked.vipUnlocked).toBe(false);
+        expect(dataPicksLocked.previewReply).toContain("LOCKED");
+        expect(dataPicksLocked.previewReply).toContain("https://www.galaxysportsedge.com/packages");
+        expect(dataPicksLocked.previewReply).toContain(LOCKED_MATCHUP);
+        expect(dataPicksLocked.previewReply).not.toContain(UNLOCKED_SIDE);
 
-      // /unlock with verified token -> UNLOCKS VIP
-      const resUnlock = await telegramWebhookRoute(
-        new Request("http://localhost/api/webhooks/telegram", {
-          method: "POST",
-          body: JSON.stringify({
-            update_id: 6,
-            message: { chat: { id: chatId }, text: "/unlock cs_test_mock_123" },
+        // /props BEFORE unlock -> MUST BE LOCKED (no playerName leaked)
+        const resPropsLocked = await telegramWebhookRoute(
+          new Request("http://localhost/api/webhooks/telegram", {
+            method: "POST",
+            headers: tgHeaders,
+            body: JSON.stringify({
+              update_id: 3,
+              message: { chat: { id: chatId }, text: "/props" },
+            }),
           }),
-        }),
-      );
-      expect(resUnlock.status).toBe(200);
-      const dataUnlock = await resUnlock.json();
-      expect(dataUnlock.command).toBe("/unlock");
-      expect(dataUnlock.vipUnlocked).toBe(true);
+        );
+        expect(resPropsLocked.status).toBe(200);
+        const dataPropsLocked = await resPropsLocked.json();
+        expect(dataPropsLocked.command).toBe("/props");
+        expect(dataPropsLocked.vipUnlocked).toBe(false);
+        expect(dataPropsLocked.previewReply).toContain("LOCKED");
+        expect(dataPropsLocked.previewReply).not.toContain(writeup.topProps[0]!.playerName);
 
-      // /picks AFTER unlock -> UNLOCKED
-      const resPicksUnlocked = await telegramWebhookRoute(
-        new Request("http://localhost/api/webhooks/telegram", {
-          method: "POST",
-          body: JSON.stringify({
-            update_id: 7,
-            message: { chat: { id: chatId }, text: "/picks" },
+        // /packages
+        const resPackages = await telegramWebhookRoute(
+          new Request("http://localhost/api/webhooks/telegram", {
+            method: "POST",
+            headers: tgHeaders,
+            body: JSON.stringify({
+              update_id: 4,
+              message: { chat: { id: chatId }, text: "/packages" },
+            }),
           }),
-        }),
-      );
-      const dataPicksUnlocked = await resPicksUnlocked.json();
-      expect(dataPicksUnlocked.vipUnlocked).toBe(true);
-      expect(dataPicksUnlocked.previewReply).toContain("VIP UNLOCKED");
-      expect(dataPicksUnlocked.previewReply).toContain(UNLOCKED_MATCHUP);
-      expect(dataPicksUnlocked.previewReply).toContain(UNLOCKED_SIDE);
+        );
+        expect(resPackages.status).toBe(200);
+        const dataPackages = await resPackages.json();
+        expect(dataPackages.command).toBe("/packages");
+        expect(dataPackages.previewReply).toContain("https://www.galaxysportsedge.com/packages");
+
+        // /unlock with invalid token -> REJECTED
+        const resUnlockBad = await telegramWebhookRoute(
+          new Request("http://localhost/api/webhooks/telegram", {
+            method: "POST",
+            headers: tgHeaders,
+            body: JSON.stringify({
+              update_id: 5,
+              message: { chat: { id: chatId }, text: "/unlock fake_token_999" },
+            }),
+          }),
+        );
+        expect(resUnlockBad.status).toBe(200);
+        const dataUnlockBad = await resUnlockBad.json();
+        expect(dataUnlockBad.vipUnlocked).toBe(false);
+
+        // /unlock with verified token -> UNLOCKS VIP
+        const resUnlock = await telegramWebhookRoute(
+          new Request("http://localhost/api/webhooks/telegram", {
+            method: "POST",
+            headers: tgHeaders,
+            body: JSON.stringify({
+              update_id: 6,
+              message: { chat: { id: chatId }, text: "/unlock cs_test_mock_123" },
+            }),
+          }),
+        );
+        expect(resUnlock.status).toBe(200);
+        const dataUnlock = await resUnlock.json();
+        expect(dataUnlock.command).toBe("/unlock");
+        expect(dataUnlock.vipUnlocked).toBe(true);
+
+        // /picks AFTER unlock -> UNLOCKED
+        const resPicksUnlocked = await telegramWebhookRoute(
+          new Request("http://localhost/api/webhooks/telegram", {
+            method: "POST",
+            headers: tgHeaders,
+            body: JSON.stringify({
+              update_id: 7,
+              message: { chat: { id: chatId }, text: "/picks" },
+            }),
+          }),
+        );
+        const dataPicksUnlocked = await resPicksUnlocked.json();
+        expect(dataPicksUnlocked.vipUnlocked).toBe(true);
+        expect(dataPicksUnlocked.previewReply).toContain("VIP UNLOCKED");
+        expect(dataPicksUnlocked.previewReply).toContain(UNLOCKED_MATCHUP);
+        expect(dataPicksUnlocked.previewReply).toContain(UNLOCKED_SIDE);
+      } finally {
+        if (prevTgSecret === undefined) delete process.env.TELEGRAM_WEBHOOK_SECRET;
+        else process.env.TELEGRAM_WEBHOOK_SECRET = prevTgSecret;
+      }
     });
   });
 });

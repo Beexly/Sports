@@ -374,7 +374,7 @@ _QB_RELEASE_TX_RE = re.compile(
 )
 _SUSPENDED_TX_RE = re.compile(
     r"(?:placed|suspended)\s+(?:([A-Z]{1,4})\s+)?([A-Z][A-Za-z'.-]+(?:\s+[A-Z][A-Za-z'.-]+){0,3})\s+on\s+(?:the\s+)?reserve/suspended|"
-    r"suspended\s+(?:([A-Z]{1,4})\s+)?([A-Z][A-Za-z'.-]+(?:\s+[A-Z][A-Za-z'.-]+){0,3})\b",
+    r"suspended\s+(?:([A-Z]{1,4})\s+)?([A-Z][A-Za-z'.-]+(?:\s+[A-Z][A-Za-z'.-]+){0,3}?)(?=\s+(?:one\s+game|1\s+game|two\s+games|four\s+games|for|from|and|without|indefinitely)\b|[.,;:]|$)",
     re.IGNORECASE,
 )
 _CONDUCT_DETRIMENTAL_RE = re.compile(
@@ -386,7 +386,7 @@ _LEAGUE_SUSPENSION_RE = re.compile(
     re.IGNORECASE,
 )
 _REINSTATED_TX_RE = re.compile(
-    r"reinstated\s+(?:([A-Z]{1,4})\s+)?([A-Z][A-Za-z'.-]+(?:\s+[A-Z][A-Za-z'.-]+){0,3})\s+from\s+(?:the\s+)?(?:physically unable|pup|injured reserve|ir)",
+    r"(?:reinstated|activated)\s+(?:([A-Z]{1,4})\s+)?([A-Z][A-Za-z'.-]+(?:\s+[A-Z][A-Za-z'.-]+){0,3})\s+from\s+(?:the\s+)?(?:physically unable|pup|injured reserve|ir)",
     re.IGNORECASE,
 )
 _DESIGNATED_RETURN_TX_RE = re.compile(
@@ -1391,7 +1391,23 @@ def score_team_turbulence_signals(
     elif short_wk and sched and not sched.get("is_home") and float(sched.get("rest_days", 7.0)) <= 4.5:
         _trigger("SHORT_WEEK_COMPOUNDING", evidence="Road 4-day short week physical deficit", scale=0.55)
 
-    # 7. Aggregate Asymmetric Physics Across Off / Def / ST / Conformal CQR
+    # 7. Deduplicate overlapping QB-shock headline stacking, then Aggregate Asymmetric Physics
+    qb_hierarchy = (
+        "QB1_RELEASED_OR_CUT_MIDWEEK",
+        "QB1_OUT_OR_IR_MULTI_WEEK",
+        "QB1_BENCHED_TRANSITION",
+        "QB1_CONCUSSION_OR_DNP_MIDWEEK",
+    )
+    seen_primary_qb = False
+    for qb_sig in qb_hierarchy:
+        if qb_sig in triggered:
+            if seen_primary_qb:
+                triggered.pop(qb_sig, None)
+            else:
+                seen_primary_qb = True
+    if "QB1_RELEASED_OR_CUT_MIDWEEK" in triggered and "COACHING_LOCKER_ROOM_TURBULENCE" in triggered:
+        triggered.pop("COACHING_LOCKER_ROOM_TURBULENCE", None)
+
     raw_disruption_sum = sum(max(0.0, float(t["weight"])) for t in triggered.values())
     raw_net_sum = sum(float(t["weight"]) for t in triggered.values())
     turbulence_score = min(1.0, round(raw_disruption_sum, 4))

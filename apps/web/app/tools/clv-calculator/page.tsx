@@ -9,10 +9,12 @@ import { HonestyNote } from "@/components/tools/honesty-note";
 import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 import { ClvCalculatorClient } from "./clv-calculator-client";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "CLV Calculator: Closing Line Value in Basis Points",
   description:
-    "Free CLV calculator. Enter your decision price and the close to see closing-line value in basis points. Your numbers only — not a Galaxy Sports Edge track record.",
+    "Free CLV calculator. Enter your decision price and the close to see closing-line value in basis points. Your numbers only - not a Galaxy Sports Edge track record.",
   alternates: { canonical: "/tools/clv-calculator" },
 };
 
@@ -39,7 +41,7 @@ export default function ClvCalculatorPage(): JSX.Element {
             <Reveal delay={150}>
               <p className="mt-4 max-w-2xl text-base leading-7 text-ion-1">
                 Closing-line value measures price quality vs the close. This tool
-                only converts the two prices you enter into basis points — it
+                only converts the two prices you enter into basis points; it
                 does not load Galaxy picks or publish a track record.
               </p>
             </Reveal>

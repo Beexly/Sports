@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * GmAutopilot — the delegation dial and the glass-box action queue.
+ * GmAutopilot - the delegation dial and the glass-box action queue.
  *
  * Choose how much to delegate (Manual → Full remote). At every level the moves
- * are explained before they happen, marked reversible or not, and — at acting
- * levels — gated behind your approval and a clear consent/compliance notice.
+ * are explained before they happen, marked reversible or not, and - at acting
+ * levels - gated behind your approval and a clear consent/compliance notice.
  * Nothing here executes on a real account; this is the proposal-and-approval
  * layer, illustrative.
  */
@@ -109,7 +109,7 @@ export function GmAutopilot({ pool }: { pool?: readonly Player[] }) {
                     <span className="rounded-full px-2 py-0.5 text-[9px] uppercase tracking-wider" style={{ background: a.reversible ? "rgba(255,77,46,0.12)" : "rgba(255,77,46,0.12)", color: a.reversible ? BRAND_COLORS.orbitalCyan : BRAND_COLORS.ionMagenta }}>
                       {a.reversible ? "reversible" : "commits FAAB"}
                     </span>
-                    <span className="ml-auto font-mono text-[11px] text-ink-500">{Math.round(a.confidence * 100)}% conf</span>
+                    <span className="ml-auto font-mono text-[11px] text-ink-500">{Math.round(a.confidence * 100)}/100 conf</span>
                   </div>
                   <p className="mt-1.5 text-xs text-ink-300">{a.detail}</p>
                   <p className="mt-1 text-[12px] text-ink-400"><span style={{ color: hex }}>▸ </span>{a.rationale}</p>

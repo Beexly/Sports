@@ -106,8 +106,8 @@ export default function RecordPage(): JSX.Element {
             />
             <StatCard
               label="Week 12 markets audited"
-              value={String(week12Sovereign?.counts.evaluated ?? 72)}
-              sub={`${week12Sovereign?.counts.sealed_member_plays ?? 10} member plays sealed behind pre-kickoff receipt; ${week12Sovereign?.counts.documented_passes ?? 4} matchup passes published free.`}
+              value={String(week12Sovereign?.counts.evaluated ?? 76)}
+              sub={`${week12Sovereign?.counts.sealed_member_plays ?? 3} member plays sealed behind pre-kickoff receipt; ${week12Sovereign?.counts.documented_passes ?? 4} matchup passes published free.`}
             />
             <StatCard
               label="Pre-kickoff SHA-256"
@@ -221,7 +221,7 @@ export default function RecordPage(): JSX.Element {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/packages" className="btn btn-primary">
-              Week 12 Thanksgiving Packs
+              Week 12 Black Friday &amp; Sunday Packs
             </Link>
             <Link href="/calibration" className="btn btn-ghost">
               Calibration progress

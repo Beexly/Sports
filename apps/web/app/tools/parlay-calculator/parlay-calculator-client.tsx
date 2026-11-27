@@ -27,7 +27,7 @@ function fmtAmerican(a: number): string {
 }
 
 /**
- * Parlay Calculator — tiny, pure-presentational client component. All math
+ * Parlay Calculator - tiny, pure-presentational client component. All math
  * comes from @/lib/tools/betting-math; this component only owns the list of
  * leg inputs and formatting.
  */
@@ -105,7 +105,7 @@ export function ParlayCalculatorClient(): JSX.Element {
               <div className="rounded-lg border border-mineral bg-carbon/40 px-4 py-3">
                 <span className="font-mono text-xs uppercase tracking-[0.14em] text-ion-2">American</span>
                 <p className={`mt-1 text-2xl font-bold text-ion-white ${NUMERIC_TEXT_CLASS}`}>
-                  {result.combinedAmerican !== null ? fmtAmerican(result.combinedAmerican) : "—"}
+                  {result.combinedAmerican !== null ? fmtAmerican(result.combinedAmerican) : "-"}
                 </p>
               </div>
               <div className="rounded-lg border border-mineral bg-carbon/40 px-4 py-3">

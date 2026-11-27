@@ -64,6 +64,9 @@ function isAllAccessBundleSlug(slug: string): boolean {
 
 function tierForPackageSlug(slug: string): SubscriptionTier {
   if (!slug || slug === "unmapped-pack" || slug === "free-proof-room") return "FREE";
+  if (slug === "primetime-showdown-pack" || slug === "thanksgiving-5game-pack") {
+    return "FREE";
+  }
   if (
     slug === "vip-season-pass" ||
     slug === "week8-all-access" ||
@@ -366,12 +369,13 @@ export async function resolvePackEntitlementTier(params: {
     db as unknown as {
       revenueEvent?: {
         findMany?: (args: {
-          where: { kind: string; OR?: Array<Record<string, unknown>> };
+          where: { kind: string | { in: string[] }; OR?: Array<Record<string, unknown>> };
           orderBy: { at: "desc" };
           take: number;
         }) => Promise<
           Array<{
             id: string;
+            kind?: string;
             at: Date;
             userId: string | null;
             amountCents: number;
@@ -385,16 +389,34 @@ export async function resolvePackEntitlementTier(params: {
 
   if (typeof revenueEvents?.findMany === "function") {
     const events = await revenueEvents.findMany({
-      where: { kind: "one_time_pack" },
+      where: { kind: { in: ["one_time_pack", "one_time_pack_revoked"] } },
       orderBy: { at: "desc" },
       take: LEDGER_QUERY_TAKE,
     });
+    let latestRevokeMs = -1;
     for (const ev of events) {
+      if (ev.kind !== "one_time_pack_revoked") continue;
       const meta = (ev.meta as Record<string, unknown>) || {};
+      const metaEmail = typeof meta.customerEmail === "string" ? meta.customerEmail.trim().toLowerCase() : null;
+      const matchesIdentity = Boolean((userId && ev.userId === userId) || (email && metaEmail === email));
+      if (matchesIdentity) {
+        latestRevokeMs = Math.max(latestRevokeMs, ev.at.getTime());
+      }
+    }
+    for (const ev of events) {
+      if (ev.kind === "one_time_pack_revoked") continue;
+      const meta = (ev.meta as Record<string, unknown>) || {};
+      if (meta.revoked === true) continue;
       const metaSlug = typeof meta.packageSlug === "string" ? meta.packageSlug : "";
       const metaEmail = typeof meta.customerEmail === "string" ? meta.customerEmail.trim().toLowerCase() : null;
       const matchesIdentity = Boolean((userId && ev.userId === userId) || (email && metaEmail === email));
       if (!matchesIdentity) continue;
+      if (latestRevokeMs >= 0 && ev.at.getTime() <= latestRevokeMs) continue;
+      const metaSessionId = typeof meta.sessionId === "string" ? meta.sessionId : null;
+      if (metaSessionId && IN_MEMORY_REVOKED_AT_MS.has(metaSessionId)) {
+        const revMs = IN_MEMORY_REVOKED_AT_MS.get(metaSessionId)!;
+        if (ev.at.getTime() <= revMs) continue;
+      }
       if (!isPurchaseActiveAt(ev.at.toISOString(), metaSlug, nowMs)) continue;
       bestTier = higherEntitlementTier(bestTier, tierForPackageSlug(metaSlug));
     }

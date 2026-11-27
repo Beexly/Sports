@@ -76,7 +76,7 @@ describe("cronEntry", () => {
 
 describe("findCronEntry", () => {
   it("finds a declared cron by path", () => {
-    expect(findCronEntry("/api/cron/free-spine-health")?.expectedMaxGapMinutes).toBe(120);
+    expect(findCronEntry("/api/cron/free-spine-health")?.expectedMaxGapMinutes).toBe(480);
   });
 
   it("returns null for an undeclared path", () => {

@@ -1,6 +1,6 @@
 {
   "schema": "gse.sniper_card.v1",
-  "generated_at_utc": "2026-11-26T15:53:00.968639+00:00",
+  "generated_at_utc": "2026-11-27T19:44:00.143384+00:00",
   "status": "ACTIVE",
   "unlocked": true,
   "max_plays_per_week": 5,
@@ -16,31 +16,17 @@
   },
   "plays": [
     {
-      "id": "w12_tday_2026_12_chi_det_spread",
-      "gameId": "2026_12_CHI_DET",
-      "market": "SPREAD",
+      "id": "w12_bf_2026_12_den_pit_total_under_37_5",
+      "gameId": "2026_12_DEN_PIT",
+      "market": "TOTAL",
       "isPublished": true,
-      "result": "WIN",
-      "commenceTime": "2026-11-26T18:00:00Z",
+      "result": "PENDING",
+      "commenceTime": "2026-11-27T20:00:00Z",
       "fiveStageReceipt": {
         "schemaVersion": "2026-11-13-v1",
         "gatePassed": true,
         "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-11-26T15:53:00Z"
-      }
-    },
-    {
-      "id": "w12_tday_2026_12_phi_dal_spread",
-      "gameId": "2026_12_PHI_DAL",
-      "market": "SPREAD",
-      "isPublished": true,
-      "result": "WIN",
-      "commenceTime": "2026-11-26T21:30:00Z",
-      "fiveStageReceipt": {
-        "schemaVersion": "2026-11-13-v1",
-        "gatePassed": true,
-        "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-11-26T15:53:00Z"
+        "merkleCommittedAt": "2026-11-27T19:44:00Z"
       }
     }
   ]

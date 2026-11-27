@@ -1,41 +1,17 @@
 {
   "schema": "gse_merkle_slate_commitment_v1",
-  "slateKey": "w11_mnf_cin_was_sniper",
-  "frozenAtUtc": "2026-11-24T00:44:55Z",
-  "committed_count": 4,
-  "merkle_root": "b64823b1a97cb63e39c744a7d37734b9e2a2ae877215e1213534049431ed1d91",
+  "slateKey": "w12_thanksgiving_5game_sniper",
+  "frozenAtUtc": "2026-11-27T19:44:00Z",
+  "committed_count": 1,
+  "merkle_root": "b5a267341669192d0b119e4c283d2ec30c2117cbd29f937aacad94bfc30df13c",
   "leaves": [
     {
-      "pickId": "w11_mnf_jaydendaniels_rush_yds",
-      "canonicalPayload": "2026_11_CIN_WAS|RUSH_YDS|Jayden Daniels UNDER 41.5|41.5|-110|STRONG_PLAY|2026-11-24T01:15:00Z",
-      "contentHash": "b8a451c04a8d329efe74600445e92fd808963b30d411835dcb742a596698aaac",
-      "frozenAt": "2026-11-24T00:44:55Z",
-      "kickoffAt": "2026-11-24T01:15:00Z",
+      "pickId": "w12_bf_2026_12_den_pit_total_under_37_5",
+      "canonicalPayload": "2026_12_DEN_PIT|TOTAL|Under 37.5|37.5|-121|STRONG_PLAY|2026-11-27T20:00:00Z",
+      "contentHash": "b5a267341669192d0b119e4c283d2ec30c2117cbd29f937aacad94bfc30df13c",
+      "frozenAt": "2026-11-27T19:44:00Z",
+      "kickoffAt": "2026-11-27T20:00:00Z",
       "grade": "STRONG_PLAY"
-    },
-    {
-      "pickId": "w11_mnf_chasebrown_rec_yds",
-      "canonicalPayload": "2026_11_CIN_WAS|REC_YDS|Chase Brown UNDER 26.5|26.5|-110|STRONG_PLAY|2026-11-24T01:15:00Z",
-      "contentHash": "554e7b96331460d8d5fe3413a5c5867f90e671989f910929a01b606cf69977db",
-      "frozenAt": "2026-11-24T00:44:55Z",
-      "kickoffAt": "2026-11-24T01:15:00Z",
-      "grade": "STRONG_PLAY"
-    },
-    {
-      "pickId": "w11_mnf_joeburrow_pass_tds",
-      "canonicalPayload": "2026_11_CIN_WAS|PASS_TDS|Joe Burrow UNDER 2.5|2.5|-110|STRONG_PLAY|2026-11-24T01:15:00Z",
-      "contentHash": "83ee76a20a8abd69176dbed63527581e947ee0047cda408af5988f6b88e32143",
-      "frozenAt": "2026-11-24T00:44:55Z",
-      "kickoffAt": "2026-11-24T01:15:00Z",
-      "grade": "STRONG_PLAY"
-    },
-    {
-      "pickId": "w11_mnf_evanmcpherson_fg_made",
-      "canonicalPayload": "2026_11_CIN_WAS|FG_MADE|Evan McPherson UNDER 2.5|2.5|-110|ELITE_PLAY|2026-11-24T01:15:00Z",
-      "contentHash": "49ad9b3eddc02e8dceb08fbed1eeeea2d105f25b75ce70b9f6f2dd3333a22fd0",
-      "frozenAt": "2026-11-24T00:44:55Z",
-      "kickoffAt": "2026-11-24T01:15:00Z",
-      "grade": "ELITE_PLAY"
     }
   ],
   "targets": {

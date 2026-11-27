@@ -254,6 +254,7 @@ export function resolveWhopSubscriptionTier(
   ) {
     return "FREE";
   }
+  const hasAllowlistedSlug = Boolean(gsePackSlug && WHOP_SLUG_ALLOWLIST.has(gsePackSlug));
   const metaTier = typeof metadata.tier === "string" ? metadata.tier.trim().toUpperCase() : "";
   if (
     planId === "plan_RfS7KJHdLIbA3" ||
@@ -263,8 +264,7 @@ export function resolveWhopSubscriptionTier(
     productId === "prod_AMfKV7HsjETHF" ||
     gsePackSlug === "week8-all-access" ||
     gsePackSlug === "season-membership" ||
-    metaTier === "ELITE" ||
-    metaTier === "GSE_ELITE"
+    (hasAllowlistedSlug && (metaTier === "ELITE" || metaTier === "GSE_ELITE"))
   ) {
     return "ELITE";
   }
@@ -274,12 +274,11 @@ export function resolveWhopSubscriptionTier(
     planId === "plan_sJD1XkNEFaPS4" ||
     planId === "plan_kwZsIGavKmNNQ" ||
     productId === "prod_UpMpbWPaiv0eo" ||
-    metaTier === "GSE_PRO" ||
-    metaTier === "PRO"
+    (hasAllowlistedSlug && (metaTier === "GSE_PRO" || metaTier === "PRO"))
   ) {
     return "PRO";
   }
-  if (gsePackSlug && WHOP_SLUG_ALLOWLIST.has(gsePackSlug)) {
+  if (hasAllowlistedSlug) {
     return "PRO";
   }
   return "FREE";
@@ -332,7 +331,10 @@ export function mapWhopEventToGseEntitlement(envelope: WhopWebhookEnvelope): Gse
     envelope.type === "membership.activated" ||
     envelope.type === "membership.went_valid"
   ) {
-    action = "GRANT";
+    action =
+      gsePackSlug && gsePackSlug !== "free-proof-room" && subscriptionTier !== "FREE"
+        ? "GRANT"
+        : "IGNORE";
   } else if (
     envelope.type === "refund.created" ||
     envelope.type === "dispute.created" ||

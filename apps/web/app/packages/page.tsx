@@ -16,7 +16,7 @@ import {
   SUNDAY_CREDIT_BACK_WHOP_URL,
 } from "@/lib/conversion/week12-primetime-config";
 import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
-import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
+import { getActiveSlateMeta, isPackWindowOpen } from "@/lib/packages/current-slate-meta";
 import {
   buildRouteJsonLdGraph,
   serializeJsonLdForScriptTag,
@@ -82,6 +82,8 @@ const FIVE_STAGES: readonly { readonly title: string; readonly body: string }[] 
 export default async function PackagesPage(): Promise<JSX.Element> {
   const gate = await getStage5GateStatus();
   const activeSlate = getActiveSlateMeta();
+  const blackFridayOffer = TWO_DOOR_PACK_OFFERS.find((o) => o.slug === "thanksgiving-5game-pack");
+  const blackFridayOpen = isPackWindowOpen("THANKSGIVING_SLATE") && blackFridayOffer?.forSale !== false;
   const slateAvailability = singleSlateCheckoutAvailability();
   const membershipAvailability = membershipCheckoutAvailability();
   const packagesJsonLd = serializeJsonLdForScriptTag(buildRouteJsonLdGraph("/packages"));
@@ -139,13 +141,15 @@ export default async function PackagesPage(): Promise<JSX.Element> {
               </span>
             </div>
             <div className="flex flex-wrap gap-2.5">
-              <a
-                href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
-                data-whop-plan="plan_7PAdKsKwd0I4e"
-                className="inline-flex min-h-[44px] items-center bg-gse-gold px-4 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-gse-obsidian hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-plasma"
-              >
-                Black Friday DEN @ PIT - $14
-              </a>
+              {blackFridayOpen ? (
+                <a
+                  href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+                  data-whop-plan="plan_7PAdKsKwd0I4e"
+                  className="inline-flex min-h-[44px] items-center bg-gse-gold px-4 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-gse-obsidian hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-plasma"
+                >
+                  Black Friday DEN @ PIT - $14
+                </a>
+              ) : null}
               <a
                 href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
                 data-whop-plan="plan_sJD1XkNEFaPS4"
@@ -238,13 +242,13 @@ export default async function PackagesPage(): Promise<JSX.Element> {
                 <p className="text-base leading-7 text-ion-1">
                   Year-round sports market data and edge software: live PrizePicks &amp; Underdog +EV
                   edges across NFL, NBA, NHL, and CFB, the strict Sniper 5 NFL desk, and DraftKings
-                  DFS cores with zero stale placeholder data.
+                  DFS cores verified against live market and injury feeds.
                 </p>
                 <ul className="mt-6 space-y-2.5 text-sm leading-6 text-ion-1">
                   <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>Real-time Multi-Sport +EV &amp; Correlated Pick&apos;em Slip Builder</li>
                   <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>All single-slate Sniper 5 packs included automatically</li>
                   <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>DraftKings Classic &amp; Showdown optimal cores</li>
-                  <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>30-Day Positive-CLV Pledge; cancel anytime</li>
+                  <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>30-Day Closing-Line Benchmark Pledge; cancel anytime</li>
                 </ul>
               </div>
               <div className="p-6 sm:p-8">
@@ -273,7 +277,7 @@ export default async function PackagesPage(): Promise<JSX.Element> {
           <div>
             <p className={`${eyebrow} text-ion-2`}>Door 2 · Single-Slate Packs</p>
             <h2 id="door-2-heading" className="mt-2 font-display text-3xl text-ion-white sm:text-4xl">
-              Single-Slate Packs ({activeSlate.slateLabel})
+              Choose Your Football Pack ({activeSlate.slateLabel})
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-7 text-ion-1">
               One-time Whop checkout with 72-hour $9 upgrade credit toward Pro. Pack checkout opens

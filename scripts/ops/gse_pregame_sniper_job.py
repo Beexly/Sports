@@ -20,10 +20,9 @@ from intelligence.props.full_market_scanner import (
     resolve_latest_depth_chart_path,
     resolve_latest_injuries_paths,
 )
-from scripts.ops.gse_sniper_card import ACTIVE_CARD_PATH, build_sniper_card
+from scripts.ops.gse_sniper_card import ACTIVE_CARD_PATH
 from scripts.ops.verify_sniper_walkforward_2026 import (
     PBP_2026_PATH,
-    REPORT_OUT_PATH,
     run_walkforward_verification,
 )
 
@@ -42,32 +41,23 @@ def main() -> int:
     depth_path = resolve_latest_depth_chart_path()
     inj_path, live_tx_path, csv_path = resolve_latest_injuries_paths()
 
-    if PBP_2026_PATH.is_file():
-        report = run_walkforward_verification(write_outputs=True)
-    elif REPORT_OUT_PATH.is_file():
-        report = json.loads(REPORT_OUT_PATH.read_text(encoding="utf-8"))
-        sniper_wf = report.get("sniper5_filtered") or {}
-        verified_pos = bool(sniper_wf.get("walkforward_verified_positive"))
-        build_sniper_card(
-            candidates=[],
-            walkforward_verified=verified_pos,
-            walkforward_summary={
-                "oos_weeks": report.get("oos_weeks_evaluated", "4-11"),
-                "record": f"{sniper_wf.get('wins', 0)}-{sniper_wf.get('losses', 0)}-{sniper_wf.get('pushes', 0)}",
-                "win_rate": sniper_wf.get("win_rate", 0.0),
-                "net_units": sniper_wf.get("net_units_at_minus_110", 0.0),
-                "roi": sniper_wf.get("roi", 0.0),
-                "verified_positive": verified_pos,
-            },
-            output_path=ACTIVE_CARD_PATH,
+    if not PBP_2026_PATH.is_file():
+        print(
+            json.dumps(
+                {
+                    "ok": False,
+                    "job": "gse-pregame-sniper-job",
+                    "executed_utc": datetime.now(timezone.utc).isoformat(),
+                    "error": "pbp_2026_missing_fail_closed",
+                    "pbp_path": str(PBP_2026_PATH),
+                    "active_card_preserved": ACTIVE_CARD_PATH.is_file(),
+                },
+                indent=2,
+            )
         )
-    else:
-        report = {
-            "oos_graded_games": 0,
-            "overall_brier_model": None,
-            "sniper5_filtered": {"walkforward_verified_positive": False, "bets_placed": 0, "net_units_at_minus_110": 0.0, "roi": 0.0},
-        }
-        build_sniper_card(candidates=[], walkforward_verified=False, walkforward_summary={"verified_positive": False}, output_path=ACTIVE_CARD_PATH)
+        return 1
+
+    report = run_walkforward_verification(write_outputs=True)
 
     payload = {
         "ok": True,

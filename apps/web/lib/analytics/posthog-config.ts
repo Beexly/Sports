@@ -24,6 +24,10 @@
 export const POSTHOG_FALLBACK_PROJECT_TOKEN =
   "phc_AohQmcGuJoe7FxGD4y4wqWoyGBoMoiaJDRxsaBMuyP2k";
 
+/** Known 1-character typo (`Fx6D4y` vs `FxGD4y`) seen in stale env configs. */
+const POSTHOG_KNOWN_TYPO_PROJECT_TOKEN =
+  "phc_AohQmcGuJoe7Fx6D4y4wqWoyGBoMoiaJDRxsaBMuyP2k";
+
 export const POSTHOG_DEFAULT_HOST = "https://us.i.posthog.com";
 
 function trimmed(value: string | undefined): string | undefined {
@@ -41,11 +45,13 @@ export function resolvePostHogToken(env: {
   NEXT_PUBLIC_POSTHOG_KEY?: string | undefined;
   NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN?: string | undefined;
 }): string {
-  return (
+  const token =
     trimmed(env.NEXT_PUBLIC_POSTHOG_KEY) ??
     trimmed(env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN) ??
-    POSTHOG_FALLBACK_PROJECT_TOKEN
-  );
+    POSTHOG_FALLBACK_PROJECT_TOKEN;
+  return token === POSTHOG_KNOWN_TYPO_PROJECT_TOKEN
+    ? POSTHOG_FALLBACK_PROJECT_TOKEN
+    : token;
 }
 
 /** Host override with the US-cloud default; trailing slashes are stripped. */

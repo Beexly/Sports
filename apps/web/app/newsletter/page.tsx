@@ -28,7 +28,7 @@ export default function NewsletterPage() {
             </h1>
             <p className="mt-5 max-w-3xl text-lg text-ion-1">
               Board notes, market lessons, loss autopsies, and build updates. Every issue is
-              operator-reviewed for claim safety before it ships. Subscribe with the form — leads
+              operator-reviewed for claim safety before it ships. Subscribe with the form - leads
               are stored for owner review (no silent third-party blast).
             </p>
           </div>
@@ -53,7 +53,7 @@ export default function NewsletterPage() {
                         Was a bare `toLocaleDateString()` during SERVER render:
                         no locale AND no timeZone, so the whole archive carried
                         the server's calendar dates. Issue 003 publishes at
-                        16:00Z, which is already the NEXT day in Tokyo — every
+                        16:00Z, which is already the NEXT day in Tokyo - every
                         reader east of UTC was shown the wrong day.
                       */}
                       <LocalTime

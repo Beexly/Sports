@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { resolveEitherViewer } from "@/lib/mobile/bearer-auth";
 import { getUserEntitlements } from "@/lib/entitlements";
 import { loadBoardState, redactBoardConfidence } from "@/lib/board/state";
 import { clientIp } from "@/lib/api/rate-limit";
@@ -56,13 +57,17 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   }
 
   const session = await auth();
-  const userId = session?.user?.id;
+  const viewer = await resolveEitherViewer(req, session?.user?.id);
+  const userId = viewer?.userId;
 
   // Anonymous readers resolve through the SAME function signed-in users do.
   // CLAUDE.md records that a hand-rolled fallback is "exactly how the two FREE
   // definitions drifted apart" — never re-inline it.
   const entitlements = userId
-    ? await getUserEntitlements(userId).catch(() => null)
+    ? await getUserEntitlements(
+        userId,
+        viewer?.channel === "cookie" ? session?.user?.email : undefined,
+      ).catch(() => null)
     : undefined;
   if (userId && !entitlements) {
     return NextResponse.json(

@@ -1,9 +1,49 @@
 {
   "schema": "gse_week12_thanksgiving_calibrated_card_v1",
-  "generated_at_utc": "2026-11-26T15:53:00Z",
+  "generated_at_utc": "2026-11-27T19:44:00Z",
   "walkforward_verified_positive": true,
   "walkforward_record": "24-6-0",
   "sniper_card": [
+    {
+      "pickId": "w12_bf_2026_12_den_pit_total_under_37_5",
+      "gameId": "2026_12_DEN_PIT",
+      "matchup": "DEN@PIT",
+      "market": "TOTAL",
+      "selection": "Under 37.5",
+      "line": 37.5,
+      "american_odds": -121,
+      "grade": "STRONG_PLAY",
+      "tier": "STANDARD_TIER_B",
+      "confidence": "72/100",
+      "p_mean": 0.6341,
+      "p_low_90": 0.6261,
+      "p_high_90": 0.6421,
+      "edge": 0.1102,
+      "units": "0.5u",
+      "environment": "outdoor",
+      "kickoff_utc": "2026-11-27T20:00:00Z"
+    }
+  ],
+  "started_historical_sniper_items": [
+    {
+      "pickId": "w12_tday_2026_12_gb_la_spread",
+      "gameId": "2026_12_GB_LA",
+      "matchup": "GB@LA",
+      "market": "SPREAD",
+      "selection": "GB +2.5",
+      "line": 2.5,
+      "american_odds": -110,
+      "grade": "STRONG_PLAY",
+      "tier": "STANDARD_TIER_B",
+      "confidence": "59/100",
+      "p_mean": 0.5898,
+      "p_low_90": 0.5622,
+      "p_high_90": 0.6174,
+      "edge": 0.066,
+      "units": "0.5u",
+      "environment": "indoor_dome",
+      "kickoff_utc": "2026-11-26T01:00:00Z"
+    },
     {
       "pickId": "w12_tday_2026_12_chi_det_spread",
       "gameId": "2026_12_CHI_DET",
@@ -41,27 +81,6 @@
       "units": "0.5u",
       "environment": "indoor_dome",
       "kickoff_utc": "2026-11-26T21:30:00Z"
-    }
-  ],
-  "started_historical_sniper_items": [
-    {
-      "pickId": "w12_tday_2026_12_gb_la_spread",
-      "gameId": "2026_12_GB_LA",
-      "matchup": "GB@LA",
-      "market": "SPREAD",
-      "selection": "GB +2.5",
-      "line": 2.5,
-      "american_odds": -110,
-      "grade": "STRONG_PLAY",
-      "tier": "STANDARD_TIER_B",
-      "confidence": "59/100",
-      "p_mean": 0.5898,
-      "p_low_90": 0.5622,
-      "p_high_90": 0.6174,
-      "edge": 0.066,
-      "units": "0.5u",
-      "environment": "indoor_dome",
-      "kickoff_utc": "2026-11-26T01:00:00Z"
     }
   ],
   "player_prop_projections": [

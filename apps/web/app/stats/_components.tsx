@@ -6,7 +6,7 @@ import { Footer } from "@/components/ui/footer";
 export function Shell({ title, eyebrow, children }: { title: string; eyebrow?: string; children: React.ReactNode }) {
   // Wrap the stats surface in the site chrome. Without Nav + Footer every /stats
   // page was a dead-end (no way back into the app) and shipped without the footer's
-  // risk-disclosure/helpline — an orphaned, chrome-less tree on a trust-first product.
+  // risk-disclosure/helpline - an orphaned, chrome-less tree on a trust-first product.
   return (
     <div className="flex min-h-screen flex-col bg-carbon">
       <Nav />
@@ -55,7 +55,7 @@ export function PlayerTable({ players }: { players: StatKingPlayer[] }) {
         <td className="p-3 text-right font-mono tabular-nums text-ion-1">{p.efficiency_score}</td>
         <td className="p-3 text-right font-mono tabular-nums text-ion-1">{p.fantasy_edge}</td>
         <td className="p-3 text-right font-mono tabular-nums text-ion-1">{p.volatility_score}</td>
-        <td className="p-3 text-right font-mono tabular-nums text-ion-1">{p.data_confidence}%</td>
+        <td className="p-3 text-right font-mono tabular-nums text-ion-1">{p.data_confidence}/100</td>
       </tr>)}</tbody>
     </table>
   </div>;
@@ -72,9 +72,9 @@ export function SimpleTable({ rows, caption = "Data table" }: { rows: Array<Reco
       </thead>
       <tbody>{rows.map((r, i) => <tr key={i} className="border-t border-mineral hover:bg-eclipse/60 transition-colors">{keys.map((k, ki) => {
         const v = r[k];
-        const s = Array.isArray(v) ? v.join(", ") : String(v ?? "—");
+        const s = Array.isArray(v) ? v.join(", ") : String(v ?? "-");
         const num = ki > 0 && isNum(v);
-        return <td key={k} className={`p-3${ki === 0 ? " font-semibold text-ion-white" : num ? " text-right font-mono tabular-nums text-ion-1" : " text-ion-1"}`}>{s === "" ? "—" : s}</td>;
+        return <td key={k} className={`p-3${ki === 0 ? " font-semibold text-ion-white" : num ? " text-right font-mono tabular-nums text-ion-1" : " text-ion-1"}`}>{s === "" ? "-" : s}</td>;
       })}</tr>)}</tbody>
     </table>
   </div>;
@@ -86,7 +86,7 @@ export function HeroStat({ label, value, delta, sublabel, tone = "cyan" }: { lab
   return <div className="border border-mineral bg-eclipse p-6 flex flex-col gap-1"><p className="font-mono text-xs uppercase tracking-[0.2em] text-ion-2">{label}</p><p className={`font-numerals text-5xl font-bold tabular-nums ${vc}`}>{value}</p>{delta && <p className={`text-sm font-medium ${dc}`}>{delta}</p>}{sublabel && <p className="mt-1 text-sm text-ion-1">{sublabel}</p>}</div>;
 }
 
-// "neutral" (ion silver) is the non-semantic comparison tone — use it for the
+// "neutral" (ion silver) is the non-semantic comparison tone - use it for the
 // non-leading side of a comparison or a secondary metric. "amber"/"alert" stay
 // reserved for genuine caution/alert semantics.
 export function BarChart({ items }: { items: Array<{ label: string; value: number; max: number; tone?: "cyan" | "amber" | "alert" | "neutral" }> }) {
@@ -100,11 +100,11 @@ export function BarChart({ items }: { items: Array<{ label: string; value: numbe
 // `notMeasured` renders an explicit no-value treatment instead of a colored
 // percentage ring: a neutral dashed outline, an em dash instead of a number,
 // and no tone (a ring color at 0-100% would otherwise imply a real reading).
-// Existing callers that only pass `score` are unaffected — this is additive.
+// Existing callers that only pass `score` are unaffected - this is additive.
 export function ScoreRing({ score, label, size = 120, notMeasured = false }: { score: number; label?: string; size?: number; notMeasured?: boolean }) {
   const inner = Math.round(size * 0.74);
   if (notMeasured) {
-    return <div className="flex flex-col items-center gap-2"><div className="relative flex items-center justify-center rounded-full border-2 border-dashed border-mineral" style={{ width: size, height: size }}><div className="absolute flex items-center justify-center rounded-full bg-carbon" style={{ width: inner, height: inner }}><span className="text-2xl font-bold text-ion-2" aria-hidden="true">—</span></div></div>{label && <p className="font-mono text-xs uppercase tracking-[0.2em] text-ion-2 text-center">{label} <span className="text-ion-3">(unmeasured)</span></p>}</div>;
+    return <div className="flex flex-col items-center gap-2"><div className="relative flex items-center justify-center rounded-full border-2 border-dashed border-mineral" style={{ width: size, height: size }}><div className="absolute flex items-center justify-center rounded-full bg-carbon" style={{ width: inner, height: inner }}><span className="text-2xl font-bold text-ion-2" aria-hidden="true">-</span></div></div>{label && <p className="font-mono text-xs uppercase tracking-[0.2em] text-ion-2 text-center">{label} <span className="text-ion-3">(unmeasured)</span></p>}</div>;
   }
   const pct = Math.min(100, Math.max(0, score));
   const color = pct >= 70 ? "var(--orbital-cyan)" : pct >= 40 ? "var(--caution)" : "var(--alert)";
@@ -125,8 +125,8 @@ export function DataTable({ rows, maxRows = 200, caption = "Data table" }: { row
   const keys = Object.keys(rows[0] ?? {}).slice(0, 8);
   const isNum = (v: unknown) => typeof v === "number" || (typeof v === "string" && v !== "" && !isNaN(Number(v)));
   const display = (v: unknown): string => {
-    const s = Array.isArray(v) ? (v as unknown[]).join(", ") : String(v ?? "—");
-    if (s === "") return "—";
+    const s = Array.isArray(v) ? (v as unknown[]).join(", ") : String(v ?? "-");
+    if (s === "") return "-";
     return s.length > 40 ? s.slice(0, 38) + "…" : s;
   };
   if (!rows.length) return <p className="border border-mineral bg-eclipse/40 px-4 py-4 text-sm text-ion-1">No rows in this snapshot.</p>;

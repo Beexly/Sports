@@ -130,7 +130,7 @@ describe("the schedule is declared in both places", () => {
   it("the manifest carries the arbiter cron with its real gap", () => {
     const entry = findCronEntry(ROUTE_PATH);
     expect(entry).not.toBeNull();
-    expect(entry?.expectedMaxGapMinutes).toBe(60);
+    expect(entry?.expectedMaxGapMinutes).toBe(360);
   });
 
   it("vercel.json declares the same path and schedule", () => {

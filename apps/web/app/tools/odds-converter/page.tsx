@@ -8,6 +8,8 @@ import { FormulaPlaque } from "@/components/tools/formula-plaque";
 import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 import { OddsConverterClient } from "./odds-converter-client";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Odds Converter: American, Decimal & Implied Probability",
   description:

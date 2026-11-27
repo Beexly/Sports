@@ -31,8 +31,10 @@ describe("Airwave control surfaces", () => {
     expect(publicPage).toMatch(/Ingestion status/);
     expect(publicPage).toMatch(/Transcript intake proof/);
     expect(publicPage).toMatch(/pretending the media engine is already running/);
-    expect(publicPage).toMatch(/href="\/api\/airwave\/readiness"/);
-    expect(publicPage).toMatch(/href="\/api\/airwave\/intake-readiness"/);
+    expect(publicPage).not.toMatch(/href="\/api\/airwave\/readiness"/);
+    expect(publicPage).not.toMatch(/href="\/api\/airwave\/intake-readiness"/);
+    expect(publicPage).toMatch(/<code>\/api\/airwave\/readiness<\/code>/);
+    expect(publicPage).toMatch(/<code>\/api\/airwave\/intake-readiness<\/code>/);
   });
 
   it("models transcript, public feed, beat, and studio lanes with policy holds", () => {

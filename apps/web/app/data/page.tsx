@@ -73,7 +73,7 @@ export default function DataSourcingPage(): JSX.Element {
             refused for ingestion, its terms restrict use to personal, non-commercial access. The{" "}
             <span className="font-semibold text-ion-white">public logged-off scores API</span>{" "}
             (site.api.espn.com) is currently used as a score fallback in the live product for
-            derived analytics, with the attribution “Scores data via ESPN” rendered wherever it
+            derived analytics, with the attribution "Scores data via ESPN" rendered wherever it
             appears. Its commercial display rights are{" "}
             <span className="font-semibold text-caution">UNVERIFIED, pending legal review</span>.
             Until that review closes, ESPN data is treated as internal signal, not a licensed

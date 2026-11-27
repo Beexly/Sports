@@ -7,7 +7,7 @@ import { getUserEntitlements } from "@/lib/entitlements";
 import { loadDoctrineBoard } from "@/lib/board/doctrine-loader";
 import { DoctrineBoardView } from "@/components/board/doctrine-board";
 import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
-import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
+import { getActiveSlateMeta, isPackWindowOpen } from "@/lib/packages/current-slate-meta";
 import { loadActiveSealedSlate } from "@/lib/slate/sealed-slate-store";
 import {
   formatUnits,
@@ -63,16 +63,21 @@ export default async function PicksPage(): Promise<JSX.Element> {
     const userId = session?.user?.id ?? null;
     const userEmail = session?.user?.email ?? null;
     if (userId || userEmail) {
-      const [entitlements, ledger] = await Promise.all([
+      const [entitlements, tgLedger, sunLedger] = await Promise.all([
         userId ? getUserEntitlements(userId, userEmail) : Promise.resolve(undefined),
         checkPurchaseLedgerAccess({
           slug: "thanksgiving-5game-pack",
           email: userEmail,
           userId,
         }),
+        checkPurchaseLedgerAccess({
+          slug: "sunday-full-slate-pack",
+          email: userEmail,
+          userId,
+        }),
       ]);
       viewerEntitlements = entitlements;
-      ledgerUnlocked = ledger.unlocked;
+      ledgerUnlocked = tgLedger.unlocked || sunLedger.unlocked;
     }
   } catch {
     viewerEntitlements = undefined;
@@ -91,6 +96,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
     getStage5GateStatus(),
     loadActiveSealedSlate(),
   ]);
+  const blackFridayOpen = isPackWindowOpen("THANKSGIVING_SLATE") && gateStatus.checkoutEnabled;
   const week12Sovereign = (() => {
     try {
       return loadVerifiedWeek12SovereignSlate();
@@ -251,12 +257,14 @@ export default async function PicksPage(): Promise<JSX.Element> {
         </div>
 
         <section className="mt-10 flex flex-wrap gap-3">
-          <a
-            href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
-            className="btn btn-primary min-h-11"
-          >
-            Black Friday DEN @ PIT · $14
-          </a>
+          {blackFridayOpen ? (
+            <a
+              href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+              className="btn btn-primary min-h-11"
+            >
+              Black Friday DEN @ PIT · $14
+            </a>
+          ) : null}
           <Link href="/packages" className="btn btn-primary min-h-11">
             Sunday Slate &amp; Packs ({ACTIVE_PRE_KICKOFF_PROMO_CODE})
           </Link>

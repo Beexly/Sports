@@ -415,11 +415,19 @@ def solve_dk_showdown_portfolio_milp(
     max_exposure: float = 0.80,
     salary_cap: int = 50000,
     min_salary: int = 42000,
+    player_max_exposures: Mapping[str, float] | None = None,
 ) -> dict[str, Any]:
     """Generate a multi-lineup Showdown GPP/Cash portfolio with Hamming `min_uniques` and `max_exposure` bounds."""
     enriched = [_enrich_player_decoy_and_objectives(p) for p in players]
     n = len(enriched)
-    max_count = max(1, int(np.ceil(float(max_exposure) * max(1, n_lineups))))
+    default_max_count = max(1, int(np.ceil(float(max_exposure) * max(1, n_lineups))))
+    exp_map = {str(k).strip().lower(): float(v) for k, v in (player_max_exposures or {}).items()}
+    per_player_max_counts = [
+        max(0, int(np.floor(exp_map[p["name"].strip().lower()] * max(1, n_lineups))))
+        if p["name"].strip().lower() in exp_map
+        else default_max_count
+        for p in enriched
+    ]
     exposure_counts = np.zeros(n, dtype=int)
     prior_binary_vectors: list[np.ndarray] = []
     lineups: list[dict[str, Any]] = []
@@ -429,7 +437,7 @@ def solve_dk_showdown_portfolio_milp(
         capped_pool = []
         for i, p in enumerate(enriched):
             p_copy = dict(p)
-            if exposure_counts[i] >= max_count:
+            if exposure_counts[i] >= per_player_max_counts[i]:
                 p_copy["is_out"] = True
             capped_pool.append(p_copy)
         # Solve single Showdown with iterative uniqueness penalty if prior lineups exist

@@ -1139,6 +1139,37 @@ def load_stage0_game_roster_allowlist(
                 elif pos_r in ("LB", "S", "DE") and n_tkl >= 20:
                     def_cands[tm_r].append((n_tkl, fn, pos_r))
 
+            # Ensure newly activated IR returnees (e.g. Michael Pittman Jr., Tyler Badie) on away/home are retained in verified athletes
+            for rfi_name, rfi_meta in (stage0_cfg.get("return_from_ir") or {}).items():
+                if not isinstance(rfi_meta, dict):
+                    continue
+                r_tm = _normalize_team_abbr(str(rfi_meta.get("team") or ""), away, home)
+                if not r_tm or r_tm not in (away, home):
+                    continue
+                r_low = str(rfi_name).strip().lower()
+                r_strp = _strip_name_suffix(r_low)
+                if (
+                    not r_low
+                    or r_low in ath_lower_keys
+                    or r_strp in ath_stripped_keys
+                    or r_low in excluded_names_lower
+                    or r_strp in excl_stripped
+                    or r_low in matchup_denylist
+                    or r_strp in deny_stripped
+                ):
+                    continue
+                r_pos = str(rfi_meta.get("position") or "WR").strip().upper()
+                athletes[str(rfi_name).strip()] = {
+                    "athlete": str(rfi_name).strip(),
+                    "team": r_tm,
+                    "position": r_pos,
+                    "prop_count": 0,
+                    "core_lines": {},
+                    "open_lines": {},
+                }
+                ath_lower_keys.add(r_low)
+                ath_stripped_keys[r_strp] = str(rfi_name).strip()
+
             for tm_r in (away, home):
                 has_pk = any(v["team"] == tm_r and v["position"] == "PK" for v in athletes.values())
                 if not has_pk and pk_cands[tm_r]:

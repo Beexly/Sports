@@ -14,13 +14,14 @@ import {
   readAirwaveControlPlane,
   readAirwaveIntakeReadiness,
 } from "@/lib/airwave";
+import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "The Airwave Ledger: Pundits, On the Record",
   description:
-    "Sports takes, held to an outcome. The Airwave Ledger turns what pundits say on air into a paraphrased, timestamped, graded record — the same glass-box standard the engine holds itself to. Public demo uses illustrative personas only.",
+    "Sports takes, held to an outcome. The Airwave Ledger turns what pundits say on air into a paraphrased, timestamped, graded record: the same glass-box standard the engine holds itself to. Public demo uses illustrative personas only.",
   alternates: { canonical: "/airwave" },
 };
 
@@ -100,17 +101,16 @@ export default async function AirwavePage() {
                 <div>
                   <h2 className="text-lg font-semibold text-ion-white">Ingestion status</h2>
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ion-1">
-                    The board below is an illustrative ledger demo: real intake stays operator-reviewed before any public grade lands.
+                    The board below is an illustrative ledger demo: real intake stays operator-reviewed before any public grade lands on
                     transcript rows. Today this page exposes the gate state honestly instead of
                     pretending the media engine is already running.
                   </p>
                 </div>
-                <Link href="/api/airwave/readiness" className="btn btn-ghost text-xs">
-                  JSON readiness
-                </Link>
-                <Link href="/api/airwave/intake-readiness" className="btn btn-ghost text-xs">
-                  Intake JSON
-                </Link>
+                <div className="flex flex-wrap items-center gap-2 text-xs text-ion-1">
+                  <span>Operator feeds:</span>
+                  <code>/api/airwave/readiness</code>
+                  <code>/api/airwave/intake-readiness</code>
+                </div>
               </div>
               <div className="mt-5 grid gap-3 sm:grid-cols-5">
                 <StatusMetric label="Input lanes" value={String(control.summary.lanes)} />
@@ -190,7 +190,9 @@ export default async function AirwavePage() {
                 </p>
               </div>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <Link href="/methodology" className="btn btn-ghost">Inside the engine</Link>
+                {isPagePublic("/methodology") ? (
+                  <Link href="/methodology" className="btn btn-ghost">Inside the engine</Link>
+                ) : null}
                 <Link href="/academy" className="btn btn-ghost">The Academy</Link>
                 <Link href="/ledger" className="btn btn-ghost">Trust Ledger</Link>
               </div>

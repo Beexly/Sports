@@ -9,6 +9,8 @@ import { HonestyNote } from "@/components/tools/honesty-note";
 import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 import { EvCalculatorClient } from "./ev-calculator-client";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "EV Calculator: Expected Value Per Dollar Staked",
   description:
@@ -38,7 +40,7 @@ export default function EvCalculatorPage(): JSX.Element {
               <p className="mt-4 max-w-2xl text-base leading-7 text-ion-1">
                 Expected value tells you what a bet is worth on average, per
                 dollar staked, given your own estimate of the true win
-                probability. Enter a probability and a price — the tool does
+                probability. Enter a probability and a price - the tool does
                 no probability estimation of its own; that part is on you.
               </p>
             </Reveal>
@@ -54,7 +56,7 @@ export default function EvCalculatorPage(): JSX.Element {
               <HonestyNote className="mt-4">
                 EV is only as good as the probability you put in. This tool does
                 not estimate that probability for you and does not claim to
-                predict any outcome — it just does the arithmetic once you supply
+                predict any outcome - it just does the arithmetic once you supply
                 a number.
               </HonestyNote>
             </Reveal>
@@ -78,7 +80,7 @@ export default function EvCalculatorPage(): JSX.Element {
               />
               <p className="mt-4 text-sm leading-6 text-ion-1">
                 EV is exactly zero when your probability equals the price&apos;s
-                own implied probability (1/<em>d</em>) — that&apos;s the
+                own implied probability (1/<em>d</em>); that&apos;s the
                 breakeven point the calculator shows next to the result.
               </p>
             </Reveal>

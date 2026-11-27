@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -35,15 +36,31 @@ function resolveOpenRouterKey(): string | undefined {
  *   - Service tier echoing (`service_tier`, Section 7 Option 2).
  *   - 3-Class Crown IP Firewall (`PUBLIC` / `INTERNAL` / `CROWN`) + `CROWD_RLHF_QUEUE` DPO/GRPO compiler.
  */
+function constantTimeDigestEquals(a: string, b: string): boolean {
+  const digestA = createHash("sha256").update(a, "utf8").digest();
+  const digestB = createHash("sha256").update(b, "utf8").digest();
+  return timingSafeEqual(digestA, digestB);
+}
+
+function getConfiguredProviderKey(): string {
+  return process.env["OPENROUTER_PROVIDER_API_KEY"]?.trim() ?? "";
+}
+
 function verifyApiKey(request: Request): boolean {
-  const configuredKey = process.env["OPENROUTER_PROVIDER_API_KEY"]?.trim();
-  if (!configuredKey) return true;
-  const auth = request.headers.get("authorization") ?? "";
-  return auth === `Bearer ${configuredKey}`;
+  const configuredKey = getConfiguredProviderKey();
+  if (!configuredKey) return false;
+  const auth = (request.headers.get("authorization") ?? "").trim();
+  return constantTimeDigestEquals(auth, `Bearer ${configuredKey}`);
 }
 
 export async function POST(request: Request) {
   const requestId = request.headers.get("x-request-id") ?? `req_gse_${Date.now()}`;
+  if (!getConfiguredProviderKey()) {
+    return NextResponse.json(
+      { error: { message: "OPENROUTER_PROVIDER_API_KEY is not configured", code: 503 } },
+      { status: 503, headers: { "x-request-id": requestId } }
+    );
+  }
   if (!verifyApiKey(request)) {
     return NextResponse.json(
       { error: { message: "Invalid OpenRouter provider API key", code: 401 } },

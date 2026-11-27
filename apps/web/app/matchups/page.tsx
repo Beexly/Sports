@@ -10,8 +10,23 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: { absolute: "2026 NFL Matchups & Scores | Galaxy Sports Edge" },
   description:
-    "2026 NFL Week 11 completed scores, Monday Night Football slate status, and the upcoming Week 12 Thanksgiving and Holiday schedule.",
+    "2026 NFL Week 12 Thanksgiving completed finals, Black Friday DEN @ PIT slate, Sunday schedule, and archived Week 11 results.",
   alternates: { canonical: "/matchups" },
+};
+
+const WEEK12_FINAL_SCORES: Readonly<
+  Record<
+    string,
+    {
+      readonly scoreLine: string;
+      readonly margin: string;
+    }
+  >
+> = {
+  "GB @ LAR": { scoreLine: "GB 13 @ LAR 26", margin: "Los Angeles Rams +13" },
+  "CHI @ DET": { scoreLine: "CHI 39 @ DET 35", margin: "Chicago Bears +4" },
+  "PHI @ DAL": { scoreLine: "PHI 39 @ DAL 38", margin: "Philadelphia Eagles +1" },
+  "KC @ BUF": { scoreLine: "KC 10 @ BUF 13", margin: "Buffalo Bills +3" },
 };
 
 export default async function MatchupsPage(): Promise<JSX.Element> {
@@ -22,7 +37,7 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
   const isMnfPhase = feed.activeSlate.phase === "WEEK_11_MNF";
   const heroSubtitle = isMnfPhase
     ? "Official Week 11 completed finals, the Monday Night Football matchup, and the upcoming Week 12 Holiday & Thanksgiving schedule."
-    : "Official Week 11 completed finals and the Week 12 Holiday & Thanksgiving schedule.";
+    : "Week 12 Thanksgiving final scores (GB 13 @ LAR 26, CHI 39 @ DET 35, PHI 39 @ DAL 38, KC 10 @ BUF 13), today's Black Friday DEN @ PIT matchup, and archived Week 11 finals.";
 
   return (
     <div className="min-h-screen bg-carbon text-ion-white">
@@ -30,7 +45,7 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
       <main id="main-content" className="mx-auto max-w-6xl space-y-10 px-5 py-12 sm:px-8">
         <header className="border-b border-mineral pb-8">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-plasma">
-            {feed.season} NFL Slate · Schedule &amp; Finals
+            {feed.season} NFL Slate · Week 12 Board &amp; Finals
           </p>
           <h1 className="mt-3 font-display text-4xl uppercase tracking-tight sm:text-5xl">
             NFL Matchups &amp; Post-Game Board
@@ -42,7 +57,11 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
           <div className="mt-4 flex flex-wrap items-center gap-3 font-mono text-[11px] text-ion-2">
             <span>Updated: {feed.asOf}</span>
             <span>·</span>
-            <span>{completedCount} Week 11 finals recorded</span>
+            <span>
+              {isMnfPhase
+                ? `${completedCount} Week 11 finals recorded`
+                : "4 Week 12 Thanksgiving finals · DEN @ PIT Black Friday"}
+            </span>
             <span>·</span>
             <Link href="/standings" className="text-plasma hover:text-ion-white">
               View AFC &amp; NFC standings →
@@ -70,34 +89,95 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
             {feed.activeSlate.summary}
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {feed.activeSlate.games.map((game) => (
-              <div
-                key={`${game.date}-${game.matchup}`}
-                className="border border-mineral bg-carbon/80 p-4"
-              >
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-ion-2">
-                  <span>{game.label}</span>
-                  <span>
-                    {game.day} {game.date}
-                  </span>
+            {feed.activeSlate.games.map((game) => {
+              const completed = !isMnfPhase ? WEEK12_FINAL_SCORES[game.matchup] : undefined;
+              return (
+                <div
+                  key={`${game.date}-${game.matchup}`}
+                  className="border border-mineral bg-carbon/80 p-4"
+                >
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-ion-2">
+                    <span>{game.label}</span>
+                    <span>
+                      {game.day} {game.date}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-base font-semibold text-ion-white">
+                    {game.away} @ {game.home}
+                  </p>
+                  {completed ? (
+                    <p className="mt-1 font-mono text-xs text-verify">
+                      FINAL · {completed.scoreLine} ({completed.margin})
+                    </p>
+                  ) : (
+                    <p className="mt-1 font-mono text-xs text-plasma">
+                      {game.matchup} · {game.timeEt}
+                    </p>
+                  )}
                 </div>
-                <p className="mt-2 text-base font-semibold text-ion-white">
-                  {game.away} @ {game.home}
-                </p>
-                <p className="mt-1 font-mono text-xs text-plasma">
-                  {game.matchup} · {game.timeEt}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
-        {/* Week 11 Completed Finals + MNF */}
+        {/* Week 12 Thanksgiving Finals & Black Friday Schedule */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-mineral pb-3">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-plasma">
-                Week 11 Scoreboard
+                Week 12 Scoreboard
+              </p>
+              <h2 className="mt-1 font-display text-2xl uppercase tracking-tight text-ion-white">
+                Week 12 Thanksgiving Finals &amp; Black Friday Schedule
+              </h2>
+            </div>
+            <span className="font-mono text-[11px] text-ion-2">Nov 25 - Nov 27, 2026</span>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {feed.week12HolidayGames.map((game) => {
+              const completed = !isMnfPhase ? WEEK12_FINAL_SCORES[game.matchup] : undefined;
+              return (
+                <div
+                  key={`w12-${game.date}-${game.matchup}`}
+                  className="border border-mineral bg-eclipse/60 p-5"
+                >
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-plasma">
+                    <span>{game.label}</span>
+                    <span
+                      className={`inline-flex rounded border px-1.5 py-0.5 ${
+                        completed
+                          ? "border-verify/40 bg-verify/10 text-verify"
+                          : "border-plasma/40 bg-plasma/10 text-plasma"
+                      }`}
+                    >
+                      {completed ? "FINAL" : `${game.day} · ${game.date}`}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-lg font-semibold text-ion-white">
+                    {game.away} @ {game.home}
+                  </p>
+                  {completed ? (
+                    <p className="mt-1 font-mono text-xs text-verify">
+                      {completed.scoreLine} · {completed.margin}
+                    </p>
+                  ) : (
+                    <p className="mt-1 font-mono text-xs text-ion-2">
+                      {game.matchup} · {game.timeEt}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Week 11 Completed Finals Archive */}
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-mineral pb-3">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ion-2">
+                {isMnfPhase ? "Week 11 Active" : "Week 11 Archive"}
               </p>
               <h2 className="mt-1 font-display text-2xl uppercase tracking-tight text-ion-white">
                 Week 11 Finals &amp; Monday Night Football
@@ -175,43 +255,6 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
                 })}
               </tbody>
             </table>
-          </div>
-        </section>
-
-        {/* Week 12 Thanksgiving & Holiday Schedule */}
-        <section className="space-y-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-mineral pb-3">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-plasma">
-                Week 12 Preview
-              </p>
-              <h2 className="mt-1 font-display text-2xl uppercase tracking-tight text-ion-white">
-                Week 12 Thanksgiving &amp; Holiday Schedule
-              </h2>
-            </div>
-            <span className="font-mono text-[11px] text-ion-2">Nov 25 - Nov 27, 2026</span>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {feed.week12HolidayGames.map((game) => (
-              <div
-                key={`w12-${game.date}-${game.matchup}`}
-                className="border border-mineral bg-eclipse/60 p-5"
-              >
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-plasma">
-                  <span>{game.label}</span>
-                  <span>
-                    {game.day} · {game.date}
-                  </span>
-                </div>
-                <p className="mt-2 text-lg font-semibold text-ion-white">
-                  {game.away} @ {game.home}
-                </p>
-                <p className="mt-1 font-mono text-xs text-ion-2">
-                  {game.matchup} · {game.timeEt}
-                </p>
-              </div>
-            ))}
           </div>
         </section>
 

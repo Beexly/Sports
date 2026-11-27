@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import {
   OUR_STEALTH_SKELETON_MODELS,
@@ -20,11 +21,21 @@ function resolveOpenRouterModelToInternal(requestedModel: string): StealthSkelet
   return "gse/skeleton-stealth";
 }
 
+function constantTimeDigestEquals(a: string, b: string): boolean {
+  const digestA = createHash("sha256").update(a, "utf8").digest();
+  const digestB = createHash("sha256").update(b, "utf8").digest();
+  return timingSafeEqual(digestA, digestB);
+}
+
+function getConfiguredProviderKey(): string {
+  return process.env["OPENROUTER_PROVIDER_API_KEY"]?.trim() ?? "";
+}
+
 function verifyApiKey(req: Request): boolean {
-  const configuredKey = process.env["OPENROUTER_PROVIDER_API_KEY"];
-  if (!configuredKey) return true;
-  const authHeader = req.headers.get("authorization") ?? "";
-  return authHeader === `Bearer ${configuredKey}`;
+  const configuredKey = getConfiguredProviderKey();
+  if (!configuredKey) return false;
+  const authHeader = (req.headers.get("authorization") ?? "").trim();
+  return constantTimeDigestEquals(authHeader, `Bearer ${configuredKey}`);
 }
 
 export async function GET(req: Request): Promise<NextResponse> {
@@ -54,6 +65,12 @@ export async function GET(req: Request): Promise<NextResponse> {
 }
 
 export async function POST(req: Request): Promise<NextResponse | Response> {
+  if (!getConfiguredProviderKey()) {
+    return NextResponse.json(
+      { error: { message: "OPENROUTER_PROVIDER_API_KEY is not configured", type: "configuration_error", code: 503 } },
+      { status: 503 },
+    );
+  }
   if (!verifyApiKey(req)) {
     return NextResponse.json(
       { error: { message: "Invalid API key", type: "authentication_error", code: 401 } },

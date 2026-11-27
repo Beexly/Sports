@@ -56,7 +56,7 @@ const OPENROUTER_8SUITE_AND_LIVEBENCH_SUITES = [
     mechanism: "Deterministic grader: programmatic_score 1.0 in raw JSONL",
   },
   {
-    suite: "7. Humanity's Last Exam (HLE: Frontier Math, Cohomology & Information Theory)",
+    suite: "7. Humanity's Last Exam (HLE: Frontier Math & Information Theory)",
     category: "OpenRouter 8-Suite",
     items: "1 recorded item",
     score: "100.00 / 100",
@@ -130,7 +130,7 @@ const REGISTRY_INVENTORY = [
     status: "EXECUTED",
   },
   {
-    component: "4. Stage 1B scheme-family diversity",
+    component: "4. Scheme-family coverage diversity",
     verified: "Uniformity fixed: families 259-277 per dossier; legacy constants removed",
     status: "FIXED",
   },
@@ -146,6 +146,17 @@ const REGISTRY_INVENTORY = [
   },
 ] as const;
 
+
+const PUBLIC_PILLAR_ROLES: Readonly<Record<string, string>> = {
+  "google/gemini-4-argon":
+    "Long-context corpus, 21,419-equation catalog, and 26-layer situational synthesis",
+  "anthropic/claude-opus-5.5":
+    "Adversarial theorem verification and deterministic kernel validation",
+  "anthropic/claude-fable-5":
+    "Multi-model consensus orchestration and structured decision synthesis",
+  "openai/astra":
+    "Compute-optimal test-time scaling (N = 4 to 64) and calibrated interval validation",
+};
 
 export default function BenchmarksPage(): JSX.Element {
   return (
@@ -207,22 +218,22 @@ export default function BenchmarksPage(): JSX.Element {
           </div>
         </header>
 
-        {/* Quad-Frontier Sovereign Spine 4-Pillar Section */}
+        {/* Independent Multi-Model Evaluation 4-Pillar Section */}
         <section className="mt-10 rounded-3xl border border-[#252833] bg-[#0E1015] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-2xl uppercase tracking-wide text-white">
-              1. Quad-Frontier Sovereign Spine Architecture (4 Frontier Pillars)
+              1. Independent Multi-Model Evaluation Architecture (4 Frontier Pillars)
             </h2>
             <span className="font-mono text-xs text-verify">
-              Theorem 7 Cellular Sheaf Consensus · Snell Compute-Optimal Rollouts (N = 4 → 16 → 64)
+              Independent multi-model evaluation · Compute-optimal rollouts (N = 4 to 64)
             </span>
           </div>
           <p className="mt-1 text-xs text-[#C4BFB6]">
-            Every stage of the GSE &amp; GSI engine routes across our stealth-skeleton reasoning
-            pillars and merges log-odds updates via Cellular Sheaf Laplacian cohomology and
-            Positive-Part James-Stein shrinkage capped at |Δ log-odds| ≤ 0.35. Pillar routing
-            labels are descriptive; only the deterministic grader outputs in Section 2 and the
-            re-counted registry in Section 3 are scored.
+            Every stage of the GSE &amp; GSI engine routes across independent multi-model evaluation
+            pillars and merges probability updates via spatial coverage alignment and regularized
+            adjustment shrinkage capped at |Δ log-odds| &lt;= 0.35. Pillar routing labels are
+            descriptive; only the deterministic grader outputs in Section 2 and the re-counted
+            registry in Section 3 are scored.
           </p>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -243,7 +254,9 @@ export default function BenchmarksPage(): JSX.Element {
                 <p className="mt-1 font-mono text-xs text-caution">
                   Context Window: {(pillar.contextWindow / 1000).toLocaleString()}K Tokens
                 </p>
-                <p className="mt-2 text-xs leading-relaxed text-[#C4BFB6]">{pillar.role}</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#C4BFB6]">
+                  {PUBLIC_PILLAR_ROLES[pillar.pillarId] ?? "Independent multi-model evaluation pillar"}
+                </p>
               </div>
             ))}
           </div>
@@ -260,12 +273,9 @@ export default function BenchmarksPage(): JSX.Element {
             </span>
           </div>
           <p className="mt-1 text-xs text-[#8F8A82]">
-            Item-by-item deterministic evaluation backed by raw prompt/completion JSONL records (
-            <code className="text-verify">
-              data/audits/stealth_skeleton_openrouter_8suite_livebench_raw_completions_2026_11_07.jsonl
-            </code>
-            ): 14 rows (8 OpenRouter suites + 6 LiveBench categories), programmatic_score 1.0 on every
-            row: smoke coverage (N=1 per suite), not a sized benchmark. Composite{" "}
+            Item-by-item deterministic evaluation backed by archived raw prompt/completion JSONL
+            records: 14 rows (8 OpenRouter suites + 6 LiveBench categories), programmatic_score 1.0
+            on every row: smoke coverage (N=1 per suite), not a sized benchmark. Composite{" "}
             <strong className="text-verify">100.00 / 100</strong>.
           </p>
 
@@ -300,7 +310,7 @@ export default function BenchmarksPage(): JSX.Element {
                   <td className="py-4 pr-4 font-bold text-verify">14 JSONL Rows</td>
                   <td className="py-4 pr-4 text-base font-bold text-verify">100.00 / 100</td>
                   <td className="py-4 text-verify">
-                    stealth-skeleton/skeleton-alpha (HF &amp; OpenRouter Ready)
+                    Independent multi-model evaluation (OpenRouter Ready)
                   </td>
                 </tr>
               </tbody>
@@ -351,40 +361,39 @@ export default function BenchmarksPage(): JSX.Element {
                 <strong className="text-white">
                   1. 21,419-Equation Registry Across 26 Reasoning Layers (L01..L26):
                 </strong>{" "}
-                Maps all 8 equation catalogs into 26 deterministic reasoning layers, orthogonalizes
-                collinear clusters via Stage C spectral decomposition, and bounds log-odds updates
-                via Stage D Positive-Part James-Stein shrinkage (|Δ log-odds| ≤ 0.35).
+                Maps all 8 equation catalogs into 26 deterministic reasoning layers, decorrelates
+                overlapping feature clusters, and bounds probability updates with regularized
+                adjustment shrinkage (|Δ log-odds| &lt;= 0.35).
               </li>
               <li>
                 <strong className="text-white">
-                  2. Sovereign Spine Routing &amp; Cellular Sheaf Cohomology:
+                  2. Independent Multi-Model Routing &amp; Spatial Coverage Alignment:
                 </strong>{" "}
-                Routes across our stealth-skeleton reasoning pillars (see Section 1; pillar model
-                identities are unverified routing labels) and enforces Cellular Sheaf
-                global-section consistency before any recommendation clears the Stage 5
-                Conjunction Gate.
+                Routes across independent multi-model evaluation pillars (see Section 1; pillar model
+                identities are descriptive routing labels) and enforces cross-model consensus
+                alignment before any recommendation clears the final verification gate.
               </li>
               <li>
                 <strong className="text-white">
-                  3. VectifyAI/PageIndex Vectorless Hierarchical Tree RAG:
+                  3. Hierarchical Document-Tree Retrieval:
                 </strong>{" "}
-                Navigates document AST hierarchies across the research PDF corpus and graduate
-                monographs (BK-01..BK-25 + GAP-01..08) without chunk-boundary loss.
+                Navigates document structures across the research PDF corpus and reference monographs
+                without chunk-boundary loss.
               </li>
               <li>
                 <strong className="text-white">
-                  4. Barber Weighted Conformal Bounds &amp; P(IK) Abstention:
+                  4. Calibrated Interval Validation &amp; Selective Abstention:
                 </strong>{" "}
                 Calibrates predictive intervals across market and prop resolutions and enforces
-                strict PASS discipline when epistemic certainty falls below the de-vigged market
-                hurdle. Coverage re-measurement is pending.
+                strict PASS discipline when certainty falls below the de-vigged market hurdle.
+                Coverage re-measurement is pending.
               </li>
               <li>
                 <strong className="text-white">
-                  5. GSI Bare-Metal C++20 STM32H7 Clinical Biomechanics Kernels:
+                  5. Embedded Biomechanics Verification Kernels:
                 </strong>{" "}
-                Executes corpus callosum strain, head-injury, and viscoelastic braiding models on
-                embedded targets. Lab latency figures are pending re-benchmark on-device.
+                Executes strain, head-injury, and tissue-mechanics models on embedded targets. Lab
+                latency figures are pending re-benchmark on-device.
               </li>
             </ul>
           </div>
@@ -394,14 +403,6 @@ export default function BenchmarksPage(): JSX.Element {
               5. Live Multi-Platform Endpoints &amp; Verification Links
             </h2>
             <div className="mt-4 space-y-3 font-mono text-xs">
-              <div className="rounded-xl border border-[#252833] bg-[#08090C] p-3">
-                <p className="text-[10px] uppercase text-[#8F8A82]">
-                  Cloudflare Global Edge Worker (Primary OpenRouter Gateway)
-                </p>
-                <p className="mt-1 text-verify">
-                  https://gse-stealth-skeleton-provider.baxley-garrett.workers.dev/v1
-                </p>
-              </div>
               <div className="rounded-xl border border-[#252833] bg-[#08090C] p-3">
                 <p className="text-[10px] uppercase text-[#8F8A82]">
                   Vercel Production Edge OpenAI-Compatible Base URL
@@ -421,7 +422,7 @@ export default function BenchmarksPage(): JSX.Element {
               </div>
               <div className="rounded-xl border border-[#252833] bg-[#08090C] p-3">
                 <p className="text-[10px] uppercase text-[#8F8A82]">
-                  Interactive Ask-the-Edge Quad-Frontier Analyst API
+                  Interactive Ask-the-Edge Analyst API
                 </p>
                 <Link href="/api/ask-edge" className="mt-1 block text-verify underline">
                   https://www.galaxysportsedge.com/api/ask-edge

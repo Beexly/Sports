@@ -41,11 +41,24 @@ describe("workers/immortal-orchestrator", () => {
     assert.equal(body.network, "eip155:8453");
     assert.equal(body.amount_usdc, "0.15");
 
-    const usdcCheck = verifyX402UsdcMicropayment({
+    const blockedHexStub = verifyX402UsdcMicropayment({
       x402ReceiptHeader: "0x" + "a".repeat(64),
     });
-    assert.equal(usdcCheck.authorized, true);
-    assert.equal(usdcCheck.mode, "X402_USDC_MICROPAYMENT");
+    assert.equal(blockedHexStub.authorized, false);
+    assert.equal(blockedHexStub.mode, "CHALLENGE_REQUIRED");
+
+    const prevEnv = process.env.IMMORTAL_X402_DEV_ALLOW_HEX_STUB;
+    process.env.IMMORTAL_X402_DEV_ALLOW_HEX_STUB = "true";
+    try {
+      const usdcCheck = verifyX402UsdcMicropayment({
+        x402ReceiptHeader: "0x" + "a".repeat(64),
+      });
+      assert.equal(usdcCheck.authorized, true);
+      assert.equal(usdcCheck.mode, "X402_USDC_MICROPAYMENT");
+    } finally {
+      if (prevEnv === undefined) delete process.env.IMMORTAL_X402_DEV_ALLOW_HEX_STUB;
+      else process.env.IMMORTAL_X402_DEV_ALLOW_HEX_STUB = prevEnv;
+    }
   });
 
   it("builds Google Jules v1alpha autonomous self-healing dispatch payloads", () => {

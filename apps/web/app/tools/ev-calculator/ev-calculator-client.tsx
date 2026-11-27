@@ -23,7 +23,7 @@ function fmtUsd(n: number): string {
 }
 
 /**
- * EV Calculator — tiny, pure-presentational client component. All math
+ * EV Calculator - tiny, pure-presentational client component. All math
  * comes from @/lib/tools/betting-math; this component only owns form state
  * and formatting.
  */
@@ -99,7 +99,7 @@ export function EvCalculatorClient(): JSX.Element {
             <p className="mt-2 text-sm text-ion-1">
               <span className={NUMERIC_TEXT_CLASS}>{fmtUsd(ev! * 100)}</span> per $100 staked. Breakeven
               probability at this price is{" "}
-              <span className={NUMERIC_TEXT_CLASS}>{breakeven !== null ? fmtPct(breakeven) : "—"}</span>.
+              <span className={NUMERIC_TEXT_CLASS}>{breakeven !== null ? fmtPct(breakeven) : "-"}</span>.
             </p>
 
             <FormulaPlaque

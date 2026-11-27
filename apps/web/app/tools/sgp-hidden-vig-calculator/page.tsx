@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { SgpHiddenVigCalculatorClient } from "./sgp-hidden-vig-calculator-client";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "SGP Hidden-Vig & Correlation Bounds Calculator",
   description:

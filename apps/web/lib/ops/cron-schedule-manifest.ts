@@ -143,24 +143,24 @@ export function cronEntry(path: string, schedule: string): CronManifestEntry {
  * platform without becoming visible to liveness assessment.
  */
 export const CRON_MANIFEST: readonly CronManifestEntry[] = [
-  cronEntry("/api/cron/refresh-odds", "*/15 * * * *"),
-  cronEntry("/api/cron/board-fill", "2,17,32,47 * * * *"),
-  cronEntry("/api/cron/settle-picks", "20 * * * *"),
-  cronEntry("/api/cron/deliver-settlement-alerts", "15 */3 * * *"),
-  cronEntry("/api/cron/generate-signal-slate", "5,20,35,50 * * * *"),
-  cronEntry("/api/cron/reconcile-entitlements", "45 * * * *"),
+  cronEntry("/api/cron/refresh-odds", "*/15 0-7,13-23 * * *"),
+  cronEntry("/api/cron/board-fill", "2,17,32,47 0-7,13-23 * * *"),
+  cronEntry("/api/cron/settle-picks", "20 0-7,13-23 * * *"),
+  cronEntry("/api/cron/deliver-settlement-alerts", "15 0,3,6,15,18,21 * * *"),
+  cronEntry("/api/cron/generate-signal-slate", "5,20,35,50 0-7,13-23 * * *"),
+  cronEntry("/api/cron/reconcile-entitlements", "45 0-7,13-23 * * *"),
   cronEntry("/api/cron/prune-rate-limits", "30 6 * * *"),
-  cronEntry("/api/cron/repair-checkout-attempts", "50 * * * *"),
-  cronEntry("/api/cron/free-spine-health", "0 */2 * * *"),
-  cronEntry("/api/cron/health-alert", "*/15 * * * *"),
-  cronEntry("/api/cron/autonomy-cycle", "7,22,37,52 * * * *"),
-  cronEntry("/api/cron/calibration-metrics", "40 */6 * * *"),
-  cronEntry("/api/cron/refresh-player-stats", "0,30 * * * *"),
+  cronEntry("/api/cron/repair-checkout-attempts", "50 0-7,13-23 * * *"),
+  cronEntry("/api/cron/free-spine-health", "0 0,2,4,6,14,16,18,20,22 * * *"),
+  cronEntry("/api/cron/health-alert", "*/15 0-7,13-23 * * *"),
+  cronEntry("/api/cron/autonomy-cycle", "7,22,37,52 0-7,13-23 * * *"),
+  cronEntry("/api/cron/calibration-metrics", "40 0,6,14,20 * * *"),
+  cronEntry("/api/cron/refresh-player-stats", "0,30 0-7,13-23 * * *"),
   // Read-only 24h rollup (settlement, CLV coverage, calibration, canonical
   // sample, scheduler liveness). Bearer CRON_SECRET like every cron.
-  cronEntry("/api/ops/daily-truth", "5 12 * * *"),
+  cronEntry("/api/ops/daily-truth", "5 13 * * *"),
   // Path-disagreement arbitration (Opus tier) at :41, off board/slate ticks.
-  cronEntry("/api/cron/arbiter-adjudication", "41 * * * *"),
+  cronEntry("/api/cron/arbiter-adjudication", "41 0-7,13-23 * * *"),
   // Site-wide autonomous workflow & multi-council fabric (outside 08:30-12:30 UTC Neon quiet window).
   cronEntry("/api/cron/site-wide-workflows", "12 0,3,6,13,16,19,22 * * *"),
 ];

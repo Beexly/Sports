@@ -85,9 +85,12 @@ export async function transcribeEphemeralAudio(
 
     const gcpToken = env.GCP_STT_ACCESS_TOKEN?.trim();
     if (gcpToken) {
-      let binary = "";
-      for (let i = 0; i < copy.length; i++) binary += String.fromCharCode(copy[i]);
-      const contentB64 = btoa(binary);
+      const CHUNK_SIZE = 0x8000;
+      const binaryChunks: string[] = [];
+      for (let i = 0; i < copy.length; i += CHUNK_SIZE) {
+        binaryChunks.push(String.fromCharCode(...copy.subarray(i, i + CHUNK_SIZE)));
+      }
+      const contentB64 = btoa(binaryChunks.join(""));
       const res = await fetchImpl("https://speech.googleapis.com/v1/speech:recognize", {
         method: "POST",
         headers: {

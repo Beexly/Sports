@@ -67,7 +67,7 @@ const SEALED_SGPS = [
 
 const DFS_CORE_POOL = STAGE0_VERIFIED_DFS_CORE_POOL;
 
-const WEEK11_FREE_GAME_ENVIRONMENT_ANALYTICS = [
+const ACTIVE_FREE_GAME_ENVIRONMENT_ANALYTICS = [
   {
     metric: "Public Record & Pass Discipline",
     breakdown: "Every graded play, loss, and pass is published on /record - single-slate checkout opens only when plays clear all five Sniper checks.",
@@ -419,8 +419,8 @@ export function RedlineWorld({
             </p>
             <div className="plate-actions">
               <button type="button" className="plate-go" onClick={() => goProgress(0.5)}>Enter the field →</button>
-              <a href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack" className="plate-ghost">Black Friday DEN @ PIT · $14</a>
               <a href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true" className="plate-ghost">Credit-Back Sunday · $39</a>
+              <Link href="/packages" className="plate-ghost">All Slate Packs →</Link>
             </div>
           </div>
 
@@ -445,7 +445,7 @@ export function RedlineWorld({
               </div>
               <span className="sr-only">Free Matchup &amp; Game-Environment Analytics: {ACTIVE_SLATE_META.matchupsSummary}</span>
               <div style={{ display: "grid", gap: 6, fontSize: 12, color: "#EDE8E0" }}>
-                {WEEK11_FREE_GAME_ENVIRONMENT_ANALYTICS.map((row) => (
+                {ACTIVE_FREE_GAME_ENVIRONMENT_ANALYTICS.map((row) => (
                   <div key={row.metric} style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     <strong style={{ color: "#FFFFFF" }}>{row.metric}:</strong>
                     <span style={{ color: "#C4BFB6" }}>{row.breakdown}</span>
@@ -483,7 +483,7 @@ export function RedlineWorld({
               }}
             >
               <a
-                href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+                href="/packages#sunday-full-slate-pack"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -498,7 +498,7 @@ export function RedlineWorld({
                   textDecoration: "none",
                 }}
               >
-                Black Friday DEN @ PIT · $14 →
+                Active Slate Packs &amp; Gate →
               </a>
               <a
                 href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
@@ -669,7 +669,7 @@ export function RedlineWorld({
         {panel === "dfs" && (
           <PanelFrame eyebrow="RedZone Standalone DFS Pro Pack · $39.99" title={`${ACTIVE_SLATE_META.slateLabel} DFS Lineups`} close={closePanel} className="dfs-panel">
             <p className="panel-intro">
-              Integrated directly into the unified RedZone site. Includes Thanksgiving 3-Game Classic optimal lineups (Cash High-Floor &amp; GPP Stack), Sunday Main builds, and our active player pool with coaching and injury replacement notes.
+              Integrated directly into the unified RedZone site. Includes Black Friday &amp; Sunday Main optimal lineups (Cash High-Floor &amp; GPP Stack) plus our active player pool with coaching and injury replacement notes.
             </p>
 
             <h3 className="sub-heading">Free {ACTIVE_SLATE_META.slateLabel} Matchup Environment Setup</h3>
@@ -776,7 +776,7 @@ export function RedlineWorld({
                   </tr>
                 </thead>
                 <tbody>
-                  {WEEK11_FREE_GAME_ENVIRONMENT_ANALYTICS.map((row) => (
+                  {ACTIVE_FREE_GAME_ENVIRONMENT_ANALYTICS.map((row) => (
                     <tr key={row.metric}>
                       <th scope="row">{row.metric}</th>
                       <td>{row.breakdown}</td>
@@ -849,14 +849,14 @@ export function RedlineWorld({
               <div className="locked-paywall-modal">
                 <h4>🔒 Official Sealed Board</h4>
                 <p>
-                  Every graded play and pass is sealed in the public ledger at <Link href="/record">/record</Link> - unlock {ACTIVE_SLATE_META.slateLabel} ({ACTIVE_SLATE_META.matchupsSummary}) sides, totals, player props, and correlated 2-leg parlays starting at $14.
+                  Every graded play and pass is sealed in the public ledger at <Link href="/record">/record</Link> - unlock {ACTIVE_SLATE_META.slateLabel} ({ACTIVE_SLATE_META.matchupsSummary}) sides, totals, player props, and correlated 2-leg parlays when Stage-5 gates clear.
                 </p>
                 <a
-                  href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+                  href="/packages#sunday-full-slate-pack"
                   className="unlock-action-btn"
                   style={{ display: "inline-block", textDecoration: "none" }}
                 >
-                  Unlock Thanksgiving Slate · From $14 →
+                  Open Active Slate Packs →
                 </a>
               </div>
             </div>

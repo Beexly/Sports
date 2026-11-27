@@ -16,7 +16,7 @@ import {
   SUNDAY_CREDIT_BACK_WHOP_URL,
 } from "@/lib/conversion/week12-primetime-config";
 import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
-import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
+import { getActiveSlateMeta, isPackWindowOpen } from "@/lib/packages/current-slate-meta";
 import { verifiedLedger, formatWlp, formatUnits } from "@/lib/ledger/verified-ledger-view";
 import { PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS } from "@/lib/ledger/public-record";
 import { SingleSlateCard, MembershipPlans } from "@/app/packages/_components/two-door-checkout";
@@ -73,6 +73,8 @@ export default async function PricingPage(): Promise<JSX.Element> {
   }
 
   const activeSlate = getActiveSlateMeta();
+  const blackFridayOffer = TWO_DOOR_PACK_OFFERS.find((o) => o.slug === "thanksgiving-5game-pack");
+  const blackFridayOpen = isPackWindowOpen("THANKSGIVING_SLATE") && blackFridayOffer?.forSale !== false;
   const gate = await getStage5GateStatus();
   const slateAvailability = singleSlateCheckoutAvailability();
   const membershipAvailability = membershipCheckoutAvailability();
@@ -104,7 +106,9 @@ export default async function PricingPage(): Promise<JSX.Element> {
           >
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-gse-cyan">
-                Featured Revenue Path · Black Friday DEN @ PIT ($14) &amp; $39 Credit-Back Sunday -&gt; $149 Rest-of-Season
+                {blackFridayOpen
+                  ? "Featured Revenue Path · Black Friday DEN @ PIT ($14) & $39 Credit-Back Sunday -> $149 Rest-of-Season"
+                  : "Featured Revenue Path · $39 Credit-Back Sunday Slate -> $149 Rest-of-Season + Playoffs"}
               </span>
               <span
                 data-testid="pricing-sharp20-badge"
@@ -114,13 +118,15 @@ export default async function PricingPage(): Promise<JSX.Element> {
               </span>
             </div>
             <div className="flex flex-wrap justify-center gap-2.5">
-              <a
-                href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
-                data-whop-plan="plan_7PAdKsKwd0I4e"
-                className="inline-flex min-h-[44px] items-center justify-center rounded bg-gse-gold px-4 text-xs font-bold uppercase tracking-wider text-gse-obsidian hover:opacity-90"
-              >
-                Black Friday DEN @ PIT · $14
-              </a>
+              {blackFridayOpen ? (
+                <a
+                  href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+                  data-whop-plan="plan_7PAdKsKwd0I4e"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded bg-gse-gold px-4 text-xs font-bold uppercase tracking-wider text-gse-obsidian hover:opacity-90"
+                >
+                  Black Friday DEN @ PIT · $14
+                </a>
+              ) : null}
               <a
                 href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
                 data-whop-plan="plan_sJD1XkNEFaPS4"

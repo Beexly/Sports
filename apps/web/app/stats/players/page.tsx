@@ -17,10 +17,10 @@ export default function Page({ searchParams }: { searchParams?: { filter?: strin
   const top3 = filtered.slice(0, 3);
   // An empty snapshot divides by zero and renders the literal string "NaN%" in
   // a customer-facing stat card. Missing data takes the em-dash placeholder
-  // (lib/format/stat.ts doctrine) — never "NaN", never a fabricated 0%.
+  // (lib/format/stat.ts doctrine) - never "NaN", never a fabricated 0%.
   const avgConfidence =
     all.length > 0
-      ? `${Math.round(all.reduce((a, p) => a + p.data_confidence, 0) / all.length)}%`
+      ? `${Math.round(all.reduce((a, p) => a + p.data_confidence, 0) / all.length)}/100`
       : STAT_PLACEHOLDER;
 
   return (
@@ -107,7 +107,7 @@ export default function Page({ searchParams }: { searchParams?: { filter?: strin
                     </div>
                     <span className="text-xs font-mono text-ion-white tabular-nums w-8 text-right">{p.galaxy_player_index}</span>
                   </div>
-                  <span className="text-xs text-ion-1 tabular-nums">{p.data_confidence}% confidence</span>
+                  <span className="text-xs text-ion-1 tabular-nums">{p.data_confidence}/100 confidence</span>
                 </div>
               </Link>
             );

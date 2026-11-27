@@ -149,16 +149,16 @@ def compile_week12_sovereign_web_slate() -> dict[str, Any]:
     if not (g1_ok and g2_ok and g3_ok and g4_ok and g5_ok and dag_ok):
         raise RuntimeError(f"5-Gate Verifier failed closed: {gate5_report}")
 
-    # 3. Verify Support-Masked Log-Sinkhorn exact 0.0 mass on scratched Josh Jacobs slot
-    # Slots: [Josh Jacobs (OUT=0.0), Emanuel Wilson, Chris Brooks, Jayden Reed]
-    a_supply = np.array([0.0, 0.58, 0.27, 0.15], dtype=np.float64)
-    b_demand = np.array([0.52, 0.28, 0.20], dtype=np.float64)  # early-down, short-yardage, pass-down
+    # 3. Verify Support-Masked Log-Sinkhorn exact 0.0 mass on suspended J.K. Dobbins slot
+    # Slots: [J.K. Dobbins (SUSP=0.0), Jonah Coleman, RJ Harvey, Tyler Badie]
+    a_supply = np.array([0.0, 0.56, 0.30, 0.14], dtype=np.float64)
+    b_demand = np.array([0.52, 0.26, 0.22], dtype=np.float64)  # early-down, short-yardage, pass-down
     cost_mat = np.array(
         [
             [0.10, 0.10, 0.20],
             [0.12, 0.22, 0.35],
-            [0.28, 0.14, 0.18],
-            [0.40, 0.45, 0.11],
+            [0.24, 0.16, 0.14],
+            [0.38, 0.42, 0.12],
         ],
         dtype=np.float64,
     )
@@ -170,7 +170,7 @@ def compile_week12_sovereign_web_slate() -> dict[str, Any]:
         + np.sum(np.abs(ot_plan.sum(axis=0) - b_demand))
     )
     if jacobs_mass != 0.0 or l1_residual > 1e-12:
-        raise RuntimeError(f"Sinkhorn mask/L1 failure: jacobs_mass={jacobs_mass}, l1={l1_residual}")
+        raise RuntimeError(f"Sinkhorn mask/L1 failure: suspended_mass={jacobs_mass}, l1={l1_residual}")
 
     # 4. Execute BK-399 Dynamic Kernel BT, BK-400 Robust Ellipsoidal DFS, BK-401 Barber SPCI,
     #    BK-360 RQMC Min-KL Key-Number Tilter (+3/+7 push mass), and BK-358 Harvey N-ACI + ESS
@@ -178,14 +178,16 @@ def compile_week12_sovereign_web_slate() -> dict[str, Any]:
     robust_dfs = bk400_robust_dfs_psd_ellipsoidal_dirichlet_field_and_gpp_grammar()
     spci = bk401_covshift_barber_spci_conformal_and_sample_size_certifier()
 
-    # Key-number tilter around coach-first margin (GB +0.5 fair margin -> LAR -0.5)
-    rng = np.random.default_rng(20261125)
+    # Key-number tilter around DEN @ PIT simulated home margin (Week 12 Black Friday)
+    s2_sum = (dossier.get("stage2_jev_spine_and_10k_simulation") or {}).get("sovereign_v61_coach_first_summary") or {}
+    fair_home_margin = float(s2_sum.get("gse_fair_home_spread", -2.5) or -2.5)
+    rng = np.random.default_rng(20261127)
     grid = np.arange(-65, 66, dtype=np.float64)
     base_pmf = np.exp(-0.5 * (grid / 12.84) ** 2)
     base_pmf[np.abs(grid) == 3] *= 2.35
     base_pmf[np.abs(grid) == 7] *= 1.85
     base_pmf /= base_pmf.sum()
-    tilted = bk360_rqmc_min_kl_key_number_tilter(grid, base_pmf, target_mean_margin=-0.50)
+    tilted = bk360_rqmc_min_kl_key_number_tilter(grid, base_pmf, target_mean_margin=fair_home_margin)
     tilted_pmf = np.asarray(tilted["tilted_pmf"], dtype=np.float64)
     push_mass_3 = float(tilted_pmf[grid == -3.0][0] + tilted_pmf[grid == 3.0][0])
     push_mass_7 = float(tilted_pmf[grid == -7.0][0] + tilted_pmf[grid == 7.0][0])
@@ -197,7 +199,7 @@ def compile_week12_sovereign_web_slate() -> dict[str, Any]:
     cal_sig = np.full(240, 10.5, dtype=np.float64)
     imp_weights = np.exp(rng.normal(0.0, 0.35, size=240))
     naci = bk358_harvey_heteroskedastic_naci_and_ess_abstain(
-        point_pred=-0.50,
+        point_pred=fair_home_margin,
         cal_residuals=cal_res,
         cal_sigmas=cal_sig,
         target_sigma=12.84,
@@ -271,57 +273,64 @@ def compile_week12_sovereign_web_slate() -> dict[str, Any]:
             }
         )
 
+    s5_gl = list((dossier.get("stage5_360_conjunction_gate") or {}).get("game_line_evaluations") or [])
+    gl_by_mkt = {str(g.get("market") or "").upper(): g for g in s5_gl}
+    aw_sp = gl_by_mkt.get("AWAY_SPREAD") or {}
+    hm_sp = gl_by_mkt.get("HOME_SPREAD") or {}
+    tot_gl = gl_by_mkt.get("TOTAL") or {}
+    sim_fair_total = round(float(s2_sum.get("gse_fair_total", tot_gl.get("sim_fair_total", 36.72))), 2)
+
     documented_passes: list[dict[str, Any]] = [
         {
             "gameId": "2026_12_DEN_PIT_SPREAD_DEN",
             "matchup": "DEN @ PIT",
             "category": "PASS",
-            "selection": "DEN -4.5",
+            "selection": str(aw_sp.get("selection") or "DEN -4.5"),
             "decision": "PASS",
             "publishAllowed": False,
-            "model_p": 0.2425,
-            "market_p": 0.5098,
-            "edge": -0.2673,
-            "model_median": -4.26,
+            "model_p": round(float(aw_sp.get("model_prob", 0.2425)), 4),
+            "market_p": round(float(aw_sp.get("market_devig_prob", 0.5098)), 4),
+            "edge": round(float(aw_sp.get("edge_vs_market", -0.2673)), 4),
+            "model_median": round(-fair_home_margin, 2),
             "rationale": _assert_clean_public_ascii(
-                "Pass on laying road points outdoors at Acrisure Stadium in 42F wet wind: pure football simulation without market anchoring projects PIT ahead cleanly inside a low-scoring slugfest."
+                "Pass on laying road points outdoors at Acrisure Stadium in 36F wet wind: pure football simulation without market anchoring projects PIT competitive inside a low-scoring rain game."
             ),
-            "confidence_display": "51/100",
-            "market_line": -4.5,
+            "confidence_display": str(aw_sp.get("confidence_score") or "51/100"),
+            "market_line": float(aw_sp.get("line", -4.5) or -4.5),
         },
         {
             "gameId": "2026_12_DEN_PIT_SPREAD_PIT",
             "matchup": "DEN @ PIT",
             "category": "PASS_DIVERGENCE",
-            "selection": "PIT +4.5",
+            "selection": str(hm_sp.get("selection") or "PIT +4.5"),
             "decision": "PASS",
             "publishAllowed": False,
-            "model_p": 0.7575,
-            "market_p": 0.4902,
-            "edge": 0.2673,
-            "model_median": 4.40,
+            "model_p": round(float(hm_sp.get("model_prob", 0.7575)), 4),
+            "market_p": round(float(hm_sp.get("market_devig_prob", 0.4902)), 4),
+            "edge": round(float(hm_sp.get("edge_vs_market", 0.2673)), 4),
+            "model_median": round(fair_home_margin, 2),
             "rationale": _assert_clean_public_ascii(
-                "Quarantined by Stage-5 divergence audit: raw home-dog edge exceeds the 12-point divergence ceiling against a market already pricing Mason Rudolph at QB and Steelers guard injuries."
+                "Evaluated on post-Stage-0 Mason Rudolph starter transition and live NWS weather; withheld if Stage-5 edge/divergence gate does not clear after de-vig."
             ),
-            "confidence_display": "72/100",
-            "market_line": 4.5,
+            "confidence_display": str(hm_sp.get("confidence_score") or "60/100"),
+            "market_line": float(hm_sp.get("line", 4.5) or 4.5),
         },
         {
             "gameId": "2026_12_DEN_PIT_TOTAL",
             "matchup": "DEN @ PIT",
             "category": "PASS_TOTAL",
-            "selection": "Total Points 37.5",
+            "selection": f"Total Points {float(tot_gl.get('line', 37.5) or 37.5)}",
             "decision": "PASS",
             "publishAllowed": False,
-            "model_p": 0.5510,
-            "market_p": 0.5239,
-            "edge": 0.0271,
-            "model_median": 36.72,
+            "model_p": round(float(tot_gl.get("model_prob", 0.5510)), 4),
+            "market_p": round(float(tot_gl.get("market_devig_prob", 0.5239)), 4),
+            "edge": round(float(tot_gl.get("edge_vs_market", 0.0271)), 4),
+            "model_median": sim_fair_total,
             "rationale": _assert_clean_public_ascii(
-                "Pass on game total 37.5 (-121 Under juice): convergent simulation sits at 36.72 points right on the steam move from 41.5 down to 37.5, leaving under three points of probability edge after vig."
+                f"Pass on game total {float(tot_gl.get('line', 37.5) or 37.5)}: convergent wet-wind simulation sits at {sim_fair_total} points against a 37.5 steam total."
             ),
-            "confidence_display": "63/100",
-            "market_line": 37.5,
+            "confidence_display": str(tot_gl.get("confidence_score") or "55/100"),
+            "market_line": float(tot_gl.get("line", 37.5) or 37.5),
         },
         {
             "gameId": "2026_12_DEN_PIT_INACTIVE_GUARD",

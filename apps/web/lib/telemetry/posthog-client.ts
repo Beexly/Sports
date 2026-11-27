@@ -46,7 +46,7 @@ export function initPostHogClient(): boolean {
     NEXT_PUBLIC_POSTHOG_KEY: process.env["NEXT_PUBLIC_POSTHOG_KEY"],
     NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: process.env["NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN"],
   });
-  const host = resolvePostHogHost(process.env["NEXT_PUBLIC_POSTHOG_HOST"]);
+  const host = resolvePostHogHost(process.env["NEXT_PUBLIC_POSTHOG_HOST"]?.trim() || "/ingest");
   if (!shouldInitPostHogClient(process.env["NEXT_PUBLIC_ANALYTICS_ENABLED"], token)) {
     return false;
   }

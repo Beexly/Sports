@@ -47,6 +47,16 @@ describe("resolvePostHogToken", () => {
   it("trims surrounding whitespace from a configured key", () => {
     expect(resolvePostHogToken({ NEXT_PUBLIC_POSTHOG_KEY: "  phc_x  " })).toBe("phc_x");
   });
+
+  it("normalizes the legacy Fx6D4y typo token to POSTHOG_FALLBACK_PROJECT_TOKEN", () => {
+    const typoToken = "phc_AohQmcGuJoe7Fx6D4y4wqWoyGBoMoiaJDRxsaBMuyP2k";
+    expect(resolvePostHogToken({ NEXT_PUBLIC_POSTHOG_KEY: typoToken })).toBe(
+      POSTHOG_FALLBACK_PROJECT_TOKEN,
+    );
+    expect(
+      resolvePostHogToken({ NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: `  ${typoToken}  ` }),
+    ).toBe(POSTHOG_FALLBACK_PROJECT_TOKEN);
+  });
 });
 
 describe("resolvePostHogHost", () => {

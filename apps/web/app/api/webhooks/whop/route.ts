@@ -7,6 +7,7 @@ import {
   verifyWhopStandardWebhook,
   WHOP_PLAN_ID_TO_PACK_SLUG,
   WHOP_PRODUCT_ID_TO_PACK_SLUG,
+  WHOP_SLUG_ALLOWLIST,
 } from "@/lib/integrations/whop-v1-entitlements";
 import {
   recordPurchaseLedgerEntry,
@@ -151,7 +152,7 @@ export async function POST(req: Request) {
     // Fail closed when signature verification fails in production (or whenever configured).
     if (isProd || configuredSecret) {
       const isValid = verifyWhopWebhookSignature(rawBody, signature, webhookSecret);
-      if (!isValid && isProd) {
+      if (!isValid) {
         return NextResponse.json(
           { error: "Invalid Whop webhook signature." },
           { status: 401 },
@@ -169,19 +170,32 @@ export async function POST(req: Request) {
         const email = data.email || data.user?.email || null;
         const planId = data.plan_id || data.plan?.id || null;
         const productId = data.product_id || data.product?.id || "unknown_product";
-        const packageSlug =
+        const rawSlug =
           data.metadata?.gse_pack_slug ||
           data.metadata?.packageSlug ||
           data.metadata?.slug ||
           data.product?.slug ||
           (planId ? WHOP_PLAN_ID_TO_PACK_SLUG[String(planId)] : undefined) ||
           (productId ? WHOP_PRODUCT_ID_TO_PACK_SLUG[String(productId)] : undefined) ||
-          "primetime-showdown-pack";
+          null;
+        const packageSlug =
+          rawSlug && WHOP_SLUG_ALLOWLIST.has(String(rawSlug)) ? String(rawSlug) : null;
+        if (!packageSlug) {
+          return NextResponse.json(
+            {
+              received: true,
+              action: "unmapped_product_ignored",
+              productId,
+              planId,
+            },
+            { status: 202 },
+          );
+        }
         const resolvedTier = resolveWhopSubscriptionTier(
           planId ? String(planId) : null,
           productId ? String(productId) : null,
           (data.metadata as Record<string, unknown>) || {},
-          String(packageSlug),
+          packageSlug,
         );
         if (packageSlug === "free-proof-room" || resolvedTier === "FREE") {
           return NextResponse.json({
@@ -224,13 +238,26 @@ export async function POST(req: Request) {
           : null;
         const planId = data.plan_id || data.plan?.id || null;
         const productId = data.product_id || data.product?.id || null;
-        const packageSlug = String(
+        const rawSlug =
           data.metadata?.gse_pack_slug ||
           data.metadata?.packageSlug ||
           (planId ? WHOP_PLAN_ID_TO_PACK_SLUG[String(planId)] : undefined) ||
           (productId ? WHOP_PRODUCT_ID_TO_PACK_SLUG[String(productId)] : undefined) ||
-          "global-multisport-pro",
-        );
+          null;
+        const packageSlug =
+          rawSlug && WHOP_SLUG_ALLOWLIST.has(String(rawSlug)) ? String(rawSlug) : null;
+        if (!packageSlug) {
+          return NextResponse.json(
+            {
+              received: true,
+              action: "unmapped_product_ignored",
+              membershipId,
+              planId,
+              productId,
+            },
+            { status: 202 },
+          );
+        }
         const resolvedTier = resolveWhopSubscriptionTier(
           planId ? String(planId) : null,
           productId ? String(productId) : null,

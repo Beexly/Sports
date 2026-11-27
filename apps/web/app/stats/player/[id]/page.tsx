@@ -27,8 +27,8 @@ export default function Page({ params }: { params: { id: string } }) {
   // Commercial-display rights gate (docs/ops/GATE_MATRIX_2026-09-08.md §2):
   // derived scores and the raw source list only render when every real
   // (non-fixture) source in this player's lineage is registry-cleared for
-  // commercial display. No-op today — current snapshots carry only fixture
-  // sentinel source ids — and starts redacting the moment real ingestion
+  // commercial display. No-op today - current snapshots carry only fixture
+  // sentinel source ids - and starts redacting the moment real ingestion
   // writes an uncleared source id into a player's lineage.
   const sourcesCleared = isLineageClearedForDisplay(p.source_lineage);
   const blockedSources = unclearedSourcesIn(p.source_lineage);
@@ -43,7 +43,7 @@ export default function Page({ params }: { params: { id: string } }) {
             { label: "Galaxy Player Index", value: p.galaxy_player_index },
             { label: "Fantasy Edge", value: p.fantasy_edge },
             { label: "Usage", value: p.usage_score },
-            { label: "Confidence", value: p.data_confidence + "%" }
+            { label: "Confidence", value: p.data_confidence + "/100" }
           ]} />
           <div className="grid gap-4 md:grid-cols-2">
             <div className="border border-mineral bg-eclipse p-4">
@@ -90,7 +90,7 @@ export default function Page({ params }: { params: { id: string } }) {
             hasMissingData
               ? `Missing ${p.missing_data.length} data point(s). Confidence is capped until these are resolved.`
               : sourcesCleared
-                ? `Sources: ${Array.isArray(p.source_lineage) && p.source_lineage.length > 0 ? p.source_lineage.join(", ") : "—"}`
+                ? `Sources: ${Array.isArray(p.source_lineage) && p.source_lineage.length > 0 ? p.source_lineage.join(", ") : "-"}`
                 : "Source list withheld: includes a source not cleared for public commercial display."
           }
           tone={hasMissingData ? "warn" : sourcesCleared ? "good" : "warn"}
@@ -103,7 +103,7 @@ export default function Page({ params }: { params: { id: string } }) {
                 ))}
               </div>
               {sourcesCleared && (
-                <p className="text-sm text-ion-1 mt-2">Sources: {Array.isArray(p.source_lineage) && p.source_lineage.length > 0 ? p.source_lineage.join(", ") : "—"}</p>
+                <p className="text-sm text-ion-1 mt-2">Sources: {Array.isArray(p.source_lineage) && p.source_lineage.length > 0 ? p.source_lineage.join(", ") : "-"}</p>
               )}
             </div>
           )}
@@ -139,7 +139,7 @@ export default function Page({ params }: { params: { id: string } }) {
             rows={comps.map((c: Record<string, unknown>) => ({
               player: String(c.name ?? ""),
               similarity: Number(c.similarity_score ?? 0),
-              shared: Array.isArray(c.shared_features) ? (c.shared_features as unknown[]).join(", ") : "—"
+              shared: Array.isArray(c.shared_features) ? (c.shared_features as unknown[]).join(", ") : "-"
             }))}
             maxRows={10}
             caption={`Closest statistical comparables for ${p.name} with similarity score and shared features`}

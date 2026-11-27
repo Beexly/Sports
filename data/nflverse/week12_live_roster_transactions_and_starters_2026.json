@@ -2,7 +2,7 @@
   "schema": "gse.preflight_roster_gate.v1",
   "week": 12,
   "as_of": "2026-11-27",
-  "generated_utc": "2026-11-27T16:22:53.090262+00:00",
+  "generated_utc": "2026-11-27T18:35:00+00:00",
   "verified_by": "build_live_stage0_truth (ADR-0007 / ADR-0008 unified truth v2)",
   "note": "Synced from gse-unified-stage0-truth-v2",
   "max_age_days": 3,
@@ -228,12 +228,6 @@
       "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
     },
     {
-      "name": "J.K. Dobbins one game",
-      "team": "DEN",
-      "position": "RB",
-      "reason": "MIDWEEK_RELEASED_OR_SUSPENDED_LIVE_RADAR (SUSPENDED)"
-    },
-    {
       "name": "Jonah Elliss",
       "team": "DEN",
       "position": "LB",
@@ -253,13 +247,6 @@
       "position": "S",
       "reason": "ESPN_LIVE_GAME_STATUS_OUT: Quadriceps",
       "status": "Out"
-    },
-    {
-      "name": "Tyler Badie",
-      "team": "DEN",
-      "position": "RB",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Thumb",
-      "status": "IR"
     },
     {
       "name": "Cade Mays",
@@ -1296,13 +1283,6 @@
       "status": "IR"
     },
     {
-      "name": "Michael Pittman Jr.",
-      "team": "PIT",
-      "position": "WR",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Foot",
-      "status": "IR"
-    },
-    {
       "name": "Abraham Lucas",
       "team": "SEA",
       "position": "OT",
@@ -2207,24 +2187,6 @@
       "source": "espn_live_summary"
     },
     {
-      "name": "DeShon Elliott",
-      "team": "PIT",
-      "position": "S",
-      "report_status": "Questionable",
-      "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Nick Herbig",
-      "team": "PIT",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Hip",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
       "name": "Drew Lock",
       "team": "SEA",
       "position": "QB",
@@ -2367,6 +2329,24 @@
       "injury": "Foot",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
+    },
+    {
+      "name": "Tyler Badie",
+      "team": "DEN",
+      "position": "RB",
+      "report_status": "Questionable",
+      "injury": "Thumb - Fracture (Activated from IR 2026-11-26)",
+      "practice_status": "FULL",
+      "source": "espn_live_summary_2026_11_27"
+    },
+    {
+      "name": "Pat Bryant",
+      "team": "DEN",
+      "position": "WR",
+      "report_status": "Questionable",
+      "injury": "Day-To-Day (ESPN Roster Status 2026-11-27)",
+      "practice_status": "LIMITED",
+      "source": "espn_live_roster_2026_11_27"
     }
   ],
   "traded_players": [
@@ -2580,6 +2560,28 @@
         "espn_live_transactions_reinstated"
       ],
       "status": "REINSTATED_FROM_IR_PUP_LIVE"
+    },
+    "Michael Pittman Jr.": {
+      "name": "Michael Pittman Jr.",
+      "team": "PIT",
+      "position": "WR",
+      "ramp_factor": 0.9,
+      "consensus_sources": [
+        "espn_live_transactions_activated",
+        "espn_live_roster_active"
+      ],
+      "status": "ACTIVATED_FROM_IR_LIVE"
+    },
+    "Tyler Badie": {
+      "name": "Tyler Badie",
+      "team": "DEN",
+      "position": "RB",
+      "ramp_factor": 0.8,
+      "consensus_sources": [
+        "espn_live_transactions_activated",
+        "espn_summary_questionable"
+      ],
+      "status": "ACTIVATED_FROM_IR_LIVE_QUESTIONABLE"
     }
   },
   "effective_role_snap_share": {

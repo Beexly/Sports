@@ -1,100 +1,78 @@
 # Week 12 Black Friday DEN @ PIT 360 Dossier & Engagement Pack (2026-11-27)
 
-## 1. Pregame Environment, Live NWS Acrisure Weather & Stage-0 Roster Truth
+## 1. Verified Pregame Environment, NWS Acrisure Weather & Official 90-Min Gameday Inactives (13:30 CT)
 
-- **Matchup:** Denver Broncos (`8-2-0`, `PF 236 / PA 210`, sole #1 AFC West following Buffalo's `13-10` Thanksgiving win over KC) at Pittsburgh Steelers (`6-4-0`, `PF 214 / PA 202`, AFC North)
+- **Matchup:** Denver Broncos (`8-2-0`, `PF 236 / PA 210`) at Pittsburgh Steelers (`6-4-0`, `PF 214 / PA 202`)
 - **Kickoff & Venue:** Friday, Nov 27, 2026, `2:00 PM CT / 3:00 PM ET` on Prime Video at **Acrisure Stadium** (outdoor grass, Pittsburgh, PA)
-- **Live NWS Hourly Weather (`PBZ` Grid):** `42F` dropping to `41F`, sustained **`17 mph SW` wind**, **`83% -> 93%` Light Rain probability** across the kickoff window.
-- **Line Movement (Stage 5 Benchmark):**
-  - Opening Spread `DEN -1.5` steamed to `DEN -4.5` (`-114` / `PIT +4.5 -105`); Moneyline `DEN -237 / PIT +196`.
-  - Opening Total `41.5` steamed hard down to **`37.5`** (`Over +101 / Under -121`).
-- **Verified Starters & Stage-0 Exclusions (`as_of: 2026-11-27`, `230` league exclusions):**
-  - **Starting QBs:** `Bo Nix` (`DEN`) vs `Mason Rudolph` (`PIT`). `Aaron Rodgers` (`PIT`) midweek release excluded with zero snaps.
-  - **DEN Out / IR / Suspension:** `J.K. Dobbins` (`RB`, Suspension), `Taylor Rapp` (`S`, Out), `Sai'vion Jones` (`DE`, Out/IR), `Jonah Elliss` (`LB`, IR), `Caleb Lohner` (`TE`, IR), `Tyler Badie` (`RB`, Questionable / Stage-0 IR guard kept excluded in primary build).
-  - **PIT Out / IR:** **`Alex Highsmith` (`LB`, Out)** (live Nov 27 ESPN override vs season PFR defense totals), `Mason McCormick` (`G`, IR - Dislocated), `Gennings Dunker` (`G`, IR), `Ben Skowronek` (`WR`, IR), `Michael Pittman Jr.` (`WR`, IR).
-  - **Questionable Monitored:** `Cole Holcomb` (`PIT LB`), `DeShon Elliott` (`PIT S`), `Nick Herbig` (`PIT LB`).
+- **Live NWS Hourly Weather (`PBZ/77,66` Grid):** `36°F`, sustained **`17 mph SW` wind**, **`84%` Rain Showers** at `14:00 ET`, holding `16 mph / 71%` through `18:00 ET`.
+- **Closing Market Tape (Frozen `19:29:24Z`):**
+  - **Caesars / Sportsbook Board:** Spread `DEN -4.5 (-114)` / `PIT +4.5 (-105)`; Moneyline `DEN 1.4167 (70.59% implied, -237)` / `PIT 2.98 (+196)`; Total `37.5` (`Over +101 / Under -121`).
+  - **Exchange Microstructure (Compliance Hold / Research Only):** Kalshi `DEN` mid `0.685 (0.68/0.69)`, book imbalance `-0.800` (ask-heavy ~12:1); Polymarket `DEN` `0.685` (`2,143,822` bid depth). Both venues agree two percentage points below Caesars' `0.7059` implied ML, alongside a `3.0`-point internal ML-vs-spread split on `DEN` vs Caesars `-4.5`. Covers public consensus sits `67% PIT / 33% DEN`.
+- **Verified Official Gameday Status (`ESPN event=401873083` + `teams/{7,23}/roster`, `13:28 CT`):**
+  - **Starting QBs:** `Bo Nix` (`DEN`) vs `Mason Rudolph` (`PIT`). (`Aaron Rodgers` midweek PIT release excluded with zero snaps.)
+  - **Confirmed OUT / SUSP / IR (Zero Snaps):**
+    - **DEN:** `J.K. Dobbins` (**SUSP**), `Taylor Rapp` (**OUT** — Quadriceps, official 90-min gameday inactive), `Jonah Elliss` (**IR**), `Sai'vion Jones` (**IR**), plus healthy scratches (`Sam Ehlinger`, `Gavin Ortega`, `Kage Casey`, `Lil'Jordan Humphrey`).
+    - **PIT:** `Alex Highsmith` (**OUT**, `2026-11-26T22:46Z`), **`Cole Holcomb` (OUT, `2026-11-27T01:54Z`)**, `Mason McCormick` (**IR**), `Gennings Dunker` (**IR**), `Ben Skowronek` (**IR**), plus healthy scratches (`Drew Allar`, `Kaden Wetjen`, `Gabriel Rubio`, `Sean Murphy-Bunting`, `Eli Heidenreich`).
+  - **Confirmed ACTIVE (Cleared to Play):**
+    - **DEN:** `Tyler Badie` (`RB`, returned from IR), `Pat Bryant` (`WR`), `Courtland Sutton`, `Jaylen Waddle`, `Evan Engram`, `Jonah Coleman`.
+    - **PIT:** `Michael Pittman Jr.` (`WR`), `DeShon Elliott` (`S`), `Nick Herbig` (`LB`), `DK Metcalf`, `Jaylen Warren`, `Rico Dowdle`, `Pat Freiermuth`.
 
 ---
 
 ## 2. Football Film, Behind-the-Line Passing & Damaged-Series Matchup Read
 
-- **Short-Pass & Screen Volume vs Wet Wind (`Behind-LOS Profile`):**
-  - Denver attempts **`27.18%` of all passes behind the line of scrimmage (`78 / 287`)**, completing `65.39%` for `10.10` YAC per catch (`-0.174` EPA/play) against a Steelers defense that allows only `19.44%` behind-LOS volume with tight underneath tackling (`-0.319` EPA allowed).
-  - Pittsburgh throws behind the line at **`22.67%` (`73 / 322`)** (`75.34%` comp, `9.16` YAC/rec) and shifts sharply into heavy early-down rushing with backup QB `Mason Rudolph` and interior offensive line guards `Mason McCormick` + `Gennings Dunker` sidelined.
-- **Series Recovery After Negative Plays (`Damaged-Series Conversion`):**
-  - Denver converts **`21.43%`** of damaged series after a sack, TFL, or setback penalty (`6 / 28`, down from `71.83%` on clean series), facing a Steelers front that forces damaged series on `50` drives even before `Highsmith`'s absence shifts pressure duties to `T.J. Watt`, `Nick Herbig`, and interior push.
-  - Pittsburgh converts **`22.4%`** of its own damaged series, placing a premium on staying ahead of the chains with `Jaylen Warren` and `Rico Dowdle` in slick rain conditions.
-- **Personnel & Red-Zone Script Highlights:**
-  - `Jonah Coleman` carries Denver's lead backfield load with `J.K. Dobbins` suspended; `Bo Nix` relies on short rhythm throws to `Courtland Sutton`, `Pat Bryant`, `Jaylen Waddle`, and `Evan Engram`.
-  - Pittsburgh counters with heavy run cadence (`Jaylen Warren` + `Rico Dowdle` committee) and quick-release targeting toward `DK Metcalf` and `Pat Freiermuth` (`Darnell Washington` inline blocking heavy behind backup guards).
+- **Short-Pass & Screen Volume vs Wet Wind:**
+  - Denver attempts **`27.18%` of passes behind the line of scrimmage (`78 / 287`)**, gaining `10.10` YAC per catch (`-0.174` EPA/play) against a Steelers defense yielding `-0.319` EPA/play behind the line on just `19.44%` screen/short share.
+  - Pittsburgh leans heavily on early-down rushing (`Jaylen Warren` + `Rico Dowdle`) with `Mason Rudolph` under center and interior guards `Mason McCormick` + `Gennings Dunker` on IR, while `Michael Pittman Jr.` and `DK Metcalf` anchor short-to-intermediate targets in slick `36°F / 17 mph` rain.
+- **Damaged-Series Conversion & Red-Zone Suppression:**
+  - Denver converts **`21.43%`** of drives damaged by a sack, TFL, or penalty setback (down from `71.83%` on clean series), while Pittsburgh converts **`22.4%`** of damaged series. Missing `Alex Highsmith` + `Cole Holcomb` shifts Pittsburgh's edge pressure burden to `T.J. Watt` and `Nick Herbig`, while `Taylor Rapp` out softens Denver's back-end safety rotation.
 
 ---
 
-## 3. Converged Simulation Summary & Pass Discipline (Internal Research Log)
+## 3. Converged 60,000-World Engine Read & Stage-5 Discipline (Internal Research Log)
 
-- **13-Round Continuous Simulation Marathon (`130,000` worlds / `17,744,908` snaps):**
-  - Unmarket-anchored Coach-First baseline: **`PIT 20.49` vs `DEN 16.23`** (`PIT +4.40` mean margin, `PIT 63.55%` win prob, Welford win-prob SE **`0.001335`**, `Total 36.72`, `cross_round_total_sd = 0.1057`).
-  - Book-anchored sensitivity (`DEN -4.5`, `37.5`): `DEN 20.77` vs `PIT 14.80`, `Total 35.57` (`Under 37.5` `62.48%`); pushing Acrisure gusts to `22 mph` rain compresses passing variance and boosts `PIT +4.5` cover probability `+2.74` points (`45.68% -> 48.42%`) with `Total 35.55`.
-- **Game-Line Pass Discipline (All 6 Main Sides/Totals = `PASS`):**
-  - `DEN -4.5 (-114)`: `PASS` (`24.25%` unanchored cover vs `50.98%` market).
-  - `PIT +4.5 (-105)` & `PIT ML (+196)`: Quarantined as `PASS` because raw spread (`+26.73` points) and ML (`+30.88` points) exceed the `+12`-point Stage-5 divergence audit ceiling.
-  - `Total Under 37.5 (-121)`: `PASS` (`55.10%` vs `52.39%` implied = `+2.71` points net edge on a `41.5 -> 37.5` steamed number).
-- **7-Suite `360` Full-Market Scan & Compiled Card:**
-  - Evaluated `76 / 76` market types (`1,438` unique prop evaluations, `118` two-sided live Bovada/DK lines).
-  - Compiled `week12_den_pit_official_confidence_card_2026_11_27.json`: **`4` official singles** (`62/100` max confidence, strictly behind member paywall) + **`3` GAME_ENV research anchor parlays**.
-  - Sealed web delivery (`week12-sovereign-sealed-slate.json`) exposes `3` redacted `>= 57/100` member stubs + `4` public documented `PASS` cards under `GSE_SOVEREIGN_MASTER_ENGINE_V69` (`639` kernels).
-- **DK Showdown `#157076` MILP Portfolio (`data/engine/week12_den_pit_dk_showdown_157076_optimal_2026_11_27.json`):**
-  - Cash Optimal Captain: `Mason Rudolph` CPT + `Jaylen Warren`, `Jonah Coleman`, `Chris Boswell`, `Jaylen Waddle`, `Pat Bryant` (`70.05` projected median DK pts, `$50k` cap).
-  - GPP 20-Max Portfolio Lead Captain: `Jaylen Warren` CPT + `Jonah Coleman`, `Rico Dowdle`, `Chris Boswell`, `Pat Bryant`, `Roman Wilson` (`70.04` pts).
-  - **0.0% exposure** across all 21 Cash+GPP lineups to `J.K. Dobbins`, `Alex Highsmith`, `Taylor Rapp`, `Mason McCormick`, and `Aaron Rodgers`.
+- **6-Round Marathon Convergence (`60,000` worlds / `8,021,814` snaps, `black_friday_den_pit_continuous_sim_marathon_2026_11_27.json`):**
+  - Unanchored baseline: **`Total 34.43` points** (`cross_round_total_sd = 0.0941`), **`PIT +7.01`** projected home margin (`cross_round_margin_sd = 0.0815`), `PIT 71.42% / DEN 28.58%` (`MC SE = 0.001845`).
+  - **Game-Line Stage-5 Verdict (`week12_den_pit_official_confidence_card_2026_11_27.json`):**
+    - **`Total Under 37.5 (-121)`:** **`PLAY` (`72/100`)** — `63.41%` post-engine probability vs `52.39%` de-vigged market (`+11.02%` net edge, `0.141u` fractional Kelly, Stage-5 conjunction cleared behind paywall).
+    - **Spread / Moneyline (`DEN -4.5` / `PIT +4.5` / MLs):** **`PASS`** across all sides (quarantined by Stage-5 divergence audit; Kalshi/Polymarket `DEN 0.685` vs Caesars `0.7059` confirms book shades favorite ML).
+    - **Player Props / SGP:** `55` market evaluations screened cleanly; `2` `Jonah Coleman` under legs passed individual raw checks (`Carries U 19.5` `59.8%` / `Rush Yds U 74.5` `55.9%`) before Stage-5 team-implied-points divergence and golden-band vetoes honestly held official tracked prop singles/SGPs at `0`.
 
 ---
 
-## 4. Ready-to-Deploy Engagement & Pack Conversion Copy (Public-Safe, Zero Leaked Picks)
+## 4. Public-Safe Engagement & Pack Conversion Copy (Zero Leaked Paid Picks)
 
-> Copy rules verified: Zero specific official pick legs, prop lines, or DFS Captain prescriptions exposed in public posts; zero banned jargon; zero percentage confidence strings; clear direct links to `/packages`, `/ev`, `/tools`, `/record`, and `/standings`.
+> Public copy checks: zero leaked paid picks/totals/props/Captains; zero `%` confidence strings (`XX/100` only); honest `2-1` settled Thanksgiving record (`CHI -1.5 WIN`, `PHI +8.5 WIN`, `GB +2.5 LOSS`); exact `SHARP20` terms (`20%` off -> `\$31.20` on the `\$39` Credit-Back Sunday Slate); canonical `#anchor` pack links.
 
-### A. X Thread (5 Posts - Black Friday Pregame Film + Pack Funnel)
+### A. X Thread (Public Environment + Ledger + Pack Funnel)
 
-- **Post 1 (Hook + Receipts):**
-  Yesterday's Thanksgiving Merkle Sniper went `2-0 (+0.91u)`: `CHI -1.5` (`39-35`) & `PHI +8.5` (`39-38`) sealed pre-kickoff and settled clean.
+1. **Hook & Honest Holiday Ledger:**
+   Week 12 Thanksgiving Sniper posted **`2-1` (`CHI -1.5 WIN` `39-35` & `PHI +8.5 WIN` `39-38`, `GB +2.5 LOSS`)** — every release and pass logged transparently at `https://www.galaxysportsedge.com/record`.
+   Next up: **DEN (`8-2`) @ PIT (`6-4`)** at `2:00 PM CT` (`3:00 PM ET`, Prime Video).
+2. **Confirmed Gameday Weather & Inactives (`1:30 PM CT`):**
+   - Acrisure Stadium right now: **`36°F`, `17 mph SW` wind, `84%` rain showers** on grass.
+   - Confirmed **OUT/SUSP/IR**: `Taylor Rapp` (DEN S - OUT), `J.K. Dobbins` (DEN RB - SUSP), `Alex Highsmith` (PIT LB - OUT), `Cole Holcomb` (PIT LB - OUT), `Mason McCormick` (PIT G - IR).
+   - Confirmed **ACTIVE**: `Tyler Badie`, `Pat Bryant`, `Michael Pittman Jr.`, `DeShon Elliott`, `Nick Herbig`, `Bo Nix`, `Mason Rudolph`.
+3. **Football Film & Market Gap:**
+   Denver throws `27.2%` of passes behind the line of scrimmage (`10.1` YAC/catch) straight into Pittsburgh's underneath swarm (`-0.319` EPA/play allowed behind the line) in cold wet wind, while Caesars sits `2` cents tighter on `DEN` moneyline (`70.6%` implied) than consensus exchange pricing (`68.5%`). We passed all spreads cleanly.
+4. **Free Tools & Live Scanners:**
+   - Check live `+EV` discrepancies free: `https://www.galaxysportsedge.com/ev`
+   - Strip hold & compare parlay vig: `https://www.galaxysportsedge.com/tools`
+   - Full public graded receipts: `https://www.galaxysportsedge.com/record`
+5. **Pack Access (Before 2:00 PM CT Kickoff):**
+   - **\$14 Black Friday DEN @ PIT & Holiday Pack:** `https://www.galaxysportsedge.com/packages#thanksgiving-5game-pack`
+   - **\$39 Credit-Back Sunday Slate (code `SHARP20` for 20% off -> \$31.20):** `https://www.galaxysportsedge.com/packages#sunday-full-slate-pack`
+   - **\$39/mo Pro Founding / \$149 Rest-of-Season:** `https://www.galaxysportsedge.com/packages#season-membership`
+   - **\$0 Free Whop War Room:** `https://whop.com/joined/galaxysportsedge/`
 
-  Now Week 12 rolls into Black Friday `DEN (8-2) @ PIT (6-4)` at 2:00 PM CT.
+---
 
-  Before touching a wet-weather 37.5 total at Acrisure, look at what 17.7M simulated football snaps just flagged:
-- **Post 2 (Weather + Trench Reality):**
-  Pittsburgh kickoff weather right now: `42F`, `17 mph SW wind`, `83-93% light rain` on grass.
+## 5. Sunday Week 12 Research Watch & House-Rules Benchmark (`deep/B`)
 
-  Meanwhile:
-  - `Alex Highsmith` ruled OUT for Pittsburgh (big edge-rush hit vs season box score stats)
-  - `J.K. Dobbins` SUSP for Denver -> `Jonah Coleman` carries backfield volume
-  - `Mason Rudolph` starts behind two Steelers backup guards (`Mason McCormick` & `Gennings Dunker` IR)
-- **Post 3 (Film Signal):**
-  Underneath separation decides rainy games.
-
-  Denver throws `27.2%` of all passes behind the line of scrimmage (`10.1` YAC/catch), running straight into a Pittsburgh defense suffocating screen games (`-0.319` EPA/play allowed behind the line).
-
-  We passed ALL 6 main spreads & totals on strict discipline. The real mispricings sit in player & environment splits.
-- **Post 4 (Free Tools & Public Ledger):**
-  Never bet blind juice on a holiday slate:
-  - Check live `+EV` fair odds free at https://www.galaxysportsedge.com/ev
-  - Strip sportsbook hold on `/tools/no-vig-calculator` & `/tools/parlay-calculator`
-  - Audit every win, loss, and pass publicly at https://www.galaxysportsedge.com/record
-- **Post 5 (Direct Pack Sales CTA):**
-  Ready for the Black Friday card + Sunday Week 12 unlock?
-
-  - **$14 Black Friday DEN @ PIT & Holiday Pack** (instant access): https://www.galaxysportsedge.com/packages?pack=thanksgiving-5game-pack
-  - **$39 Credit-Back Sunday Main Slate** (use code `SHARP20` for $20 off - credited if Sunday misses +EV): https://www.galaxysportsedge.com/packages?pack=sunday-credit-back
-  - **$0 Free Whop War Room** (injury wire + public passes): https://whop.com/joined/galaxysportsedge/
-
-### B. Whop / Discord Countdown Broadcasts
-
-- **T-3 Hours (`11:00 AM CT` Morning Push):**
-  Black Friday War Room is LIVE for **DEN @ PIT (2:00 PM CT, Prime Video)**.
-  Live Acrisure Stadium NWS feed shows **42F, 17 mph SW wind, 83% light rain** after this total steamed from **41.5 -> 37.5** and spread moved **DEN -1.5 -> -4.5**.
-  We checked every injury override (`Alex Highsmith OUT`, `J.K. Dobbins SUSP`, `Taylor Rapp OUT`, `Mason McCormick IR`, `Mason Rudolph` at QB) and passed the bloated game lines cleanly while isolating 4 sharp player execution mismatches + 20-max Showdown constructions behind the member gate.
-  Grab the **$14 Black Friday Pack** now at `galaxysportsedge.com/packages?pack=thanksgiving-5game-pack` or claim the full **$39 Sunday Credit-Back Slate** with **`SHARP20`** (`$19` after code). Free injury drops stay live in the **$0 Whop War Room**.
-- **T-90 Minutes (`12:30 PM CT` Official Inactives Check):**
-  Official 90-minute NFL inactive list drops now - monitoring `Cole Holcomb (PIT LB - Q)` and `Tyler Badie (DEN RB - Q)` against our final weather/pressure sensitivity sweeps. Every line is already stress-tested for wet-wind drive compression before cutoff. Unlock the sealed card at `galaxysportsedge.com/packages`.
-- **T-30 Minutes (`1:30 PM CT` Final Kickoff Call):**
-  30 minutes to kickoff at Acrisure. Thanksgiving Merkle Sniper hit `2-0 (+0.91u)` cleanly yesterday, and our sealed `DEN @ PIT` card closes at `2:00 PM CT`. Grab instant member access (`$14` Black Friday or `$39` Sunday Credit-Back w/ code `SHARP20`) before kick: `galaxysportsedge.com/packages`.
+- **Sunday Research Watch (`research-only / compliance-hold`, not official Stage-5 plays):**
+  - `TB -2.5`: `55.00%` exchange depth-weighted fair vs `51.69%` Caesars posted (`+6.40%` gross gap over `4.5%` two-way hold).
+  - `SF -2.5`: `52.50%` fair vs `50.50%` posted (`+3.97%`).
+  - `MIN -6.5`: `52.50%` fair vs `50.74%` posted (`+3.47%`).
+  - Internal ML-vs-spread splits to monitor: `CIN` (`5.5` pts), `WAS` (`4.5` pts), `HOU` (`4.0` pts), `NYG` (`3.5` pts), `MIN` (`3.5` pts), `CLE` (`3.0` pts).
+- **House-Rules Asymmetry (`deep/B/TERMS.md`, customer-safe):**
+  - Payout ceilings: FanDuel `\$1M` (pays then trims overage), DraftKings `\$1.65M` (voids ticket over ceiling), Caesars `\$3M` max aggregate / no published per-bet cap, BetUS `\$200k` parlay ceiling with no cash-out, universal `"no liability"` cash-out disclaimer across books.

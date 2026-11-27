@@ -70,13 +70,20 @@ export async function verifyPackagePurchase(params: {
           const purchasedSlug = data.metadata?.packageSlug;
           const slugMatches =
             !params.slug ||
-            !purchasedSlug ||
-            purchasedSlug === params.slug ||
-            purchasedSlug === "week8-all-access" ||
-            purchasedSlug === "vip-season-pass";
-          if (data.payment_status === "paid" && slugMatches) {
+            (Boolean(purchasedSlug) &&
+              (purchasedSlug === params.slug ||
+                purchasedSlug === "week8-all-access" ||
+                purchasedSlug === "vip-season-pass"));
+          const sessionOwnerId = (data.metadata?.userId || "").trim();
+          const sessionOwnerEmail = (data.customer_details?.email || data.customer_email || "").trim().toLowerCase();
+          const requesterId = (params.userId || "").trim();
+          const requesterEmail = (params.email || "").trim().toLowerCase();
+          const ownerMatches =
+            (!sessionOwnerId || !requesterId || sessionOwnerId === requesterId) &&
+            (!sessionOwnerEmail || !requesterEmail || sessionOwnerEmail === requesterEmail);
+          if (data.payment_status === "paid" && slugMatches && ownerMatches) {
             // Persist to durable ledger so tab reloads and future visits remain unlocked
-            void recordPurchaseLedgerEntry({
+            await recordPurchaseLedgerEntry({
               sessionId,
               packageSlug: purchasedSlug || params.slug || "week8-all-access",
               customerEmail: data.customer_details?.email || data.customer_email,

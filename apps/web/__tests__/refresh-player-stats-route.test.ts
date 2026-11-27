@@ -261,7 +261,7 @@ describe("GET /api/cron/refresh-player-stats", () => {
       expect(
         e.schedule,
         `${e.path} no longer fires at :00/:30 - re-derive the window in lib/ingestion/satellite-window.ts`,
-      ).toBe("0,30 * * * *"),
+      ).toBe("0,30 0-7,13-23 * * *"),
     );
   });
 

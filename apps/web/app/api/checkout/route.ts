@@ -16,7 +16,10 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const tier = searchParams.get("tier");
   if (tier) {
-    return subscriptionCheckoutPost(req);
+    return NextResponse.json(
+      { error: "Method Not Allowed. Use POST /api/checkout for subscription sessions." },
+      { status: 405, headers: { ...CORS_HEADERS, Allow: "POST" } },
+    );
   }
   return packageCheckoutGet(req);
 }

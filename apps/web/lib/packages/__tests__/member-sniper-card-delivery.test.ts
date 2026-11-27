@@ -23,9 +23,12 @@ describe("member-sniper-card-server — fail-closed Thanksgiving delivery", () =
     const raw = fs.readFileSync(manifestPath!, "utf-8");
     expect(raw).not.toContain("CHI -1.5");
     expect(raw).not.toContain("PHI +8.5");
+    expect(raw).not.toContain("Under 37.5");
     const manifest = JSON.parse(raw);
     expect(manifest.schema).toBe("gse.member_delivery_manifest.v1");
-    expect(manifest.expected_merkle_root).toMatch(/^efc819cd/);
+    expect(manifest.expected_merkle_root).toMatch(/^[0-9a-f]{64}$/);
+    expect(Array.isArray(manifest.committed_pick_ids)).toBe(true);
+    expect(manifest.committed_pick_ids.length).toBeGreaterThanOrEqual(1);
   });
 
   it("returns zero plays and zero leaked selections when unlocked is false", () => {
@@ -37,18 +40,18 @@ describe("member-sniper-card-server — fail-closed Thanksgiving delivery", () =
     const serialized = JSON.stringify(res);
     expect(serialized).not.toContain("CHI -1.5");
     expect(serialized).not.toContain("PHI +8.5");
+    expect(serialized).not.toContain("Under 37.5");
   });
 
-  it("delivers the 2 verified Thanksgiving sniper plays when unlocked is true", () => {
+  it("delivers verified active Week 12 sniper plays when unlocked is true", () => {
     const res = loadVerifiedMemberSniperCard(true);
     expect(res.unlocked).toBe(true);
-    expect(res.sniperPlays).toHaveLength(2);
-    expect(res.sniperCard).toHaveLength(2);
-    expect(res.merkleRoot).toMatch(/^efc819cd/);
+    expect(res.sniperPlays.length).toBeGreaterThanOrEqual(1);
+    expect(res.sniperCard.length).toBe(res.sniperPlays.length);
+    expect(res.merkleRoot).toMatch(/^[0-9a-f]{64}$/);
 
     const selections = res.sniperPlays.map((p) => p.selection);
-    expect(selections).toContain("CHI -1.5");
-    expect(selections).toContain("PHI +8.5");
+    expect(selections).toContain("Under 37.5");
 
     for (const play of res.sniperPlays) {
       expect(play.confidence).toMatch(/^\d{1,2}\/100$/);
@@ -64,6 +67,7 @@ describe("member-sniper-card-server — fail-closed Thanksgiving delivery", () =
     const bodyText = await res.text();
     expect(bodyText).not.toContain("CHI -1.5");
     expect(bodyText).not.toContain("PHI +8.5");
+    expect(bodyText).not.toContain("Under 37.5");
   });
 
   it("GET /api/packages/unlock returns unlocked memberSlate for verified purchase", async () => {
@@ -76,6 +80,6 @@ describe("member-sniper-card-server — fail-closed Thanksgiving delivery", () =
     const data = await res.json();
     expect(data.unlocked).toBe(true);
     expect(data.memberSlate?.unlocked).toBe(true);
-    expect(data.memberSlate?.sniperPlays).toHaveLength(2);
+    expect(data.memberSlate?.sniperPlays?.length).toBeGreaterThanOrEqual(1);
   });
 });

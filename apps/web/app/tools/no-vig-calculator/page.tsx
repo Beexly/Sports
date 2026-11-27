@@ -8,6 +8,8 @@ import { FormulaPlaque } from "@/components/tools/formula-plaque";
 import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 import { NoVigCalculatorClient } from "./no-vig-calculator-client";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "No-Vig Calculator: Fair Odds & Hold Percentage",
   description:
@@ -36,7 +38,7 @@ export default function NoVigCalculatorPage(): JSX.Element {
             <Reveal delay={150}>
               <p className="mt-4 max-w-2xl text-base leading-7 text-ion-1">
                 A bookmaker's quoted prices always add up to more than 100%
-                implied probability — that extra margin is the vig. This
+                implied probability; that extra margin is the vig. This
                 strips it back out, proportionally, to estimate the market's
                 fair probability on each side.
               </p>
@@ -70,7 +72,7 @@ export default function NoVigCalculatorPage(): JSX.Element {
               />
               <p className="mt-4 text-sm leading-6 text-ion-1">
                 This is the same proportional convention the pick engine
-                itself uses as its house default for de-vigging a market —
+                itself uses as its house default for de-vigging a market:
                 see{" "}
                 <Link href="/methodology" className="underline">
                   the methodology page

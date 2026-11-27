@@ -103,7 +103,10 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
       singleSlateOffer.slug === "sunday-full-slate-pack"
         ? "sunday-nfl-5pct-slate"
         : "sgp-correlation-basket";
-    const fallbackRawPkg = !hasWhopCheckout ? getPackageBySlug(fallbackSlug) : undefined;
+    const fallbackRawPkg =
+      !hasWhopCheckout && singleSlateOffer.forSale !== false
+        ? getPackageBySlug(fallbackSlug)
+        : undefined;
     const fallbackCleanPkg = fallbackRawPkg ? scrubOfferingCopy(fallbackRawPkg) : undefined;
     const fallbackTeasers = fallbackCleanPkg ? getRedactedTeasersForWindowSlot(fallbackCleanPkg.windowSlot) : [];
     return (
@@ -163,7 +166,7 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
                   Open Full +EV Scanner →
                 </Link>
                 <Link
-                  href="/account"
+                  href="/dashboard"
                   className="border border-mineral px-4 py-2 font-numerals text-xs uppercase tracking-[0.16em] text-ion-1"
                 >
                   Manage Access

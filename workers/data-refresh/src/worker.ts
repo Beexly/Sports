@@ -13,7 +13,13 @@ export interface Env {
   GSE_REVALIDATE_SECRET?: string;
   GITHUB_FEED_TOKEN?: string;
   PICK_REFRESH_QUEUE?: { send(msg: unknown): Promise<void> };
+  FEED_DISPATCH_CACHE?: {
+    get(key: string): Promise<string | null>;
+    put(key: string, value: string, opts?: { expirationTtl?: number }): Promise<void>;
+  };
 }
+
+const DISPATCHED_FINAL_FEED_KEYS = new Set<string>();
 
 const ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
 
@@ -49,6 +55,7 @@ async function readEspnScoreboardSummary(): Promise<{
   week: number | null;
   totalGames: number;
   finalGames: number;
+  finalEventIds: string[];
   liveGames: number;
   scheduledGames: number;
 }> {
@@ -58,32 +65,40 @@ async function readEspnScoreboardSummary(): Promise<{
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) {
-      return { ok: false, week: null, totalGames: 0, finalGames: 0, liveGames: 0, scheduledGames: 0 };
+      return { ok: false, week: null, totalGames: 0, finalGames: 0, finalEventIds: [], liveGames: 0, scheduledGames: 0 };
     }
     const json = (await res.json()) as {
       week?: { number?: number };
-      events?: Array<{ competitions?: Array<{ status?: { type?: { name?: string } } }> }>;
+      events?: Array<{ id?: string; competitions?: Array<{ status?: { type?: { name?: string } } }> }>;
     };
     let finalGames = 0;
+    const finalEventIds: string[] = [];
     let liveGames = 0;
     let scheduledGames = 0;
     const events = json.events ?? [];
     for (const ev of events) {
       const st = ev.competitions?.[0]?.status?.type?.name ?? "";
-      if (st === "STATUS_FINAL") finalGames += 1;
+      if (st === "STATUS_FINAL") {
+        finalGames += 1;
+        if (typeof ev.id === "string" && ev.id.trim().length > 0) {
+          finalEventIds.push(ev.id.trim());
+        }
+      }
       else if (st === "STATUS_IN_PROGRESS" || st === "STATUS_HALFTIME") liveGames += 1;
       else if (st === "STATUS_SCHEDULED") scheduledGames += 1;
     }
+    finalEventIds.sort();
     return {
       ok: true,
       week: typeof json.week?.number === "number" ? json.week.number : null,
       totalGames: events.length,
       finalGames,
+      finalEventIds,
       liveGames,
       scheduledGames,
     };
   } catch {
-    return { ok: false, week: null, totalGames: 0, finalGames: 0, liveGames: 0, scheduledGames: 0 };
+    return { ok: false, week: null, totalGames: 0, finalGames: 0, finalEventIds: [], liveGames: 0, scheduledGames: 0 };
   }
 }
 
@@ -172,34 +187,71 @@ export default {
     ]);
 
     if (sb.finalGames > 0) {
-      if (env.GSE_REVALIDATE_SECRET) {
-        await fetch(`${origin}/api/revalidate`, {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${env.GSE_REVALIDATE_SECRET}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ tags: ["nfl-stats", "nfl-standings", "nfl-active-slate"] }),
-        }).catch(() => undefined);
-      }
-      if (env.GITHUB_FEED_TOKEN) {
-        await fetch("https://api.github.com/repos/Beexly/gse-public-nfl-feed/dispatches", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${env.GITHUB_FEED_TOKEN}`,
-            Accept: "application/vnd.github+json",
-            "User-Agent": "gse-edge-watchdog/1.0",
-          },
-          body: JSON.stringify({ event_type: "nfl-game-final", client_payload: { finalGames: sb.finalGames, week: sb.week } }),
-        }).catch(() => undefined);
+      const dispatchKey = `nfl-final:${sb.week ?? "na"}:${
+        sb.finalEventIds.length > 0 ? sb.finalEventIds.join(",") : String(sb.finalGames)
+      }`;
+      const alreadyDispatchedMem = DISPATCHED_FINAL_FEED_KEYS.has(dispatchKey);
+      const alreadyDispatchedKv =
+        !alreadyDispatchedMem && env.FEED_DISPATCH_CACHE
+          ? Boolean(await env.FEED_DISPATCH_CACHE.get(dispatchKey).catch(() => null))
+          : false;
+
+      if (!alreadyDispatchedMem && !alreadyDispatchedKv) {
+        if (env.GSE_REVALIDATE_SECRET) {
+          await fetch(`${origin}/api/revalidate`, {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${env.GSE_REVALIDATE_SECRET}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ tags: ["nfl-stats", "nfl-standings", "nfl-active-slate"] }),
+          }).catch(() => undefined);
+        }
+        if (env.GITHUB_FEED_TOKEN) {
+          const dispatchRes = await fetch("https://api.github.com/repos/Beexly/gse-public-nfl-feed/dispatches", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${env.GITHUB_FEED_TOKEN}`,
+              Accept: "application/vnd.github+json",
+              "User-Agent": "gse-edge-watchdog/1.0",
+            },
+            body: JSON.stringify({
+              event_type: "nfl-game-final",
+              client_payload: {
+                finalGames: sb.finalGames,
+                finalEventIds: sb.finalEventIds,
+                week: sb.week,
+              },
+            }),
+          }).catch(() => null);
+          if (dispatchRes?.ok) {
+            if (DISPATCHED_FINAL_FEED_KEYS.size >= 128) {
+              const oldest = DISPATCHED_FINAL_FEED_KEYS.values().next().value;
+              if (oldest) DISPATCHED_FINAL_FEED_KEYS.delete(oldest);
+            }
+            DISPATCHED_FINAL_FEED_KEYS.add(dispatchKey);
+            if (env.FEED_DISPATCH_CACHE) {
+              await env.FEED_DISPATCH_CACHE.put(dispatchKey, new Date().toISOString(), {
+                expirationTtl: 7 * 24 * 3600,
+              }).catch(() => undefined);
+            }
+          } else if (dispatchRes) {
+            console.error(`[gse-data-refresh] github dispatch failed: HTTP ${dispatchRes.status}`);
+          }
+        }
       }
     }
 
     if (env.CRON_SECRET) {
-      await fetch(`${origin}/api/cron/refresh-odds`, {
-        method: "POST",
+      const refreshRes = await fetch(`${origin}/api/cron/refresh-odds`, {
+        method: "GET",
         headers: { Authorization: `Bearer ${env.CRON_SECRET}` },
-      }).catch(() => undefined);
+      }).catch(() => null);
+      if (!refreshRes || !refreshRes.ok) {
+        console.error(
+          `[gse-data-refresh] refresh-odds failed: ${refreshRes ? `HTTP ${refreshRes.status}` : "network error"}`,
+        );
+      }
     }
   },
 };

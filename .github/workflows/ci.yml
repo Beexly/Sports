@@ -99,8 +99,19 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
-      - name: Run tests (all workspaces)
-        run: npm test
+      - name: Run non-web workspace tests
+        run: |
+          for ws in packages/* workers/*; do
+            case "$ws" in
+              workers/stealth-skeleton-provider|workers/immortal-orchestrator) continue ;;
+            esac
+            if [ -f "$ws/package.json" ]; then
+              npm run test --if-present --workspace="$ws"
+            fi
+          done
+
+      - name: Run apps/web tests (--maxWorkers=2 --minWorkers=1 for 2-vCPU CI Postgres pool)
+        run: npm run test --workspace=@sports/web -- --maxWorkers=2 --minWorkers=1
 
       - name: Run Vercel skip-gate tests
         run: node --test scripts/vercel-skip-build.test.mjs

@@ -14,10 +14,10 @@ export default function Page() {
   // literal string "NaN%" in a customer-facing stat card, and the leader notes
   // captioned a missing team with a fabricated "env: 0". Missing data takes the
   // em-dash placeholder and drops the note entirely (lib/format/stat.ts
-  // doctrine) — never "NaN", never an invented zero.
+  // doctrine) - never "NaN", never an invented zero.
   const avgConfidence =
     teams.length > 0
-      ? `${Math.round(teams.reduce((a, t) => a + t.data_confidence, 0) / teams.length)}%`
+      ? `${Math.round(teams.reduce((a, t) => a + t.data_confidence, 0) / teams.length)}/100`
       : STAT_PLACEHOLDER;
 
   return (
@@ -38,7 +38,7 @@ export default function Page() {
           data-testid="stats-teams-empty"
           className="border border-mineral bg-eclipse/40 px-4 py-4 text-sm text-ion-1"
         >
-          The team-environment snapshot is empty — no teams have loaded yet.
+          The team-environment snapshot is empty: no teams have loaded yet.
           Nothing is broken; this page fills in on the next sync cycle.
         </p>
       )}
@@ -75,7 +75,7 @@ export default function Page() {
               { label: "Defensive env", value: Number(team.defensive_environment ?? 0), max: 100, tone: "neutral" },
               { label: "Fantasy env", value: Number(team.fantasy_environment ?? 0), max: 100, tone: "cyan" }
             ]} />
-            <p className="mt-3 text-xs text-ion-2 tabular-nums">Confidence: {String(team.data_confidence ?? 0)}%</p>
+            <p className="mt-3 text-xs text-ion-2 tabular-nums">Confidence: {String(team.data_confidence ?? 0)}/100</p>
           </div>
         ))}
       </div>
@@ -88,7 +88,7 @@ export default function Page() {
             defensive_env: Number(t.defensive_environment ?? 0),
             fantasy_env: Number(t.fantasy_environment ?? 0),
             pace_proxy: Number(t.pace_proxy ?? 0),
-            confidence: String(t.data_confidence ?? 0) + "%"
+            confidence: String(t.data_confidence ?? 0) + "/100"
           }))}
           maxRows={32}
           caption="Offensive, defensive, and fantasy environment scores with pace proxy and data confidence per team"

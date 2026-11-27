@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import {
@@ -18,18 +18,41 @@ import {
 import { isPackWindowOpen } from "@/lib/packages/current-slate-meta";
 import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
 import { trackConversionFunnelEvent } from "@/lib/packages/member-delivery";
-
-const CORS_HEADERS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
-};
+import { clientIp } from "@/lib/api/rate-limit";
 
 const CANONICAL_ORIGIN = "https://www.galaxysportsedge.com";
 const ALLOWED_ORIGINS = new Set([
   "https://www.galaxysportsedge.com",
   "https://galaxysportsedge.com",
 ]);
+
+function parseAllowedOrigin(raw: string | null): string | null {
+  if (!raw) return null;
+  try {
+    const parsed = new URL(raw);
+    if (ALLOWED_ORIGINS.has(parsed.origin)) return parsed.origin;
+    if (
+      process.env.NODE_ENV !== "production" &&
+      (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1") &&
+      (parsed.protocol === "http:" || parsed.protocol === "https:")
+    ) {
+      return parsed.origin;
+    }
+  } catch {
+    // Ignore malformed origin or host headers
+  }
+  return null;
+}
+
+function buildCorsHeaders(req: Request): Record<string, string> {
+  const allowedOrigin = parseAllowedOrigin(req.headers.get("origin")) ?? CANONICAL_ORIGIN;
+  return {
+    "Access-Control-Allow-Origin": allowedOrigin,
+    Vary: "Origin",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+  };
+}
 
 function resolveSafeOrigin(req: Request): string {
   const candidates = [
@@ -44,30 +67,52 @@ function resolveSafeOrigin(req: Request): string {
     })(),
   ];
   for (const raw of candidates) {
-    if (!raw) continue;
-    try {
-      const parsed = new URL(raw);
-      if (ALLOWED_ORIGINS.has(parsed.origin)) return parsed.origin;
-      if (
-        process.env.NODE_ENV !== "production" &&
-        (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1") &&
-        (parsed.protocol === "http:" || parsed.protocol === "https:")
-      ) {
-        return parsed.origin;
-      }
-    } catch {
-      // Ignore malformed origin or host headers
-    }
+    const allowed = parseAllowedOrigin(raw);
+    if (allowed) return allowed;
   }
   return CANONICAL_ORIGIN;
 }
 
-export async function OPTIONS() {
-  return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
+const CHECKOUT_RATE_WINDOW_MS = 60_000;
+const CHECKOUT_RATE_MAX_REQUESTS = 20;
+const CHECKOUT_RATE_MAX_TRACKED_IPS = 2_000;
+const checkoutRateHits = new Map<string, number[]>();
+
+function isCheckoutRateLimited(ip: string, now = Date.now()): boolean {
+  const cutoff = now - CHECKOUT_RATE_WINDOW_MS;
+  if (checkoutRateHits.size >= CHECKOUT_RATE_MAX_TRACKED_IPS && !checkoutRateHits.has(ip)) {
+    for (const [key, timestamps] of checkoutRateHits) {
+      if (timestamps.every((ts) => ts <= cutoff)) {
+        checkoutRateHits.delete(key);
+      }
+    }
+    while (checkoutRateHits.size >= CHECKOUT_RATE_MAX_TRACKED_IPS) {
+      const oldestKey = checkoutRateHits.keys().next().value;
+      if (oldestKey === undefined) break;
+      checkoutRateHits.delete(oldestKey);
+    }
+  }
+
+  const existing = checkoutRateHits.get(ip);
+  const recent = existing ? existing.filter((ts) => ts > cutoff) : [];
+  if (recent.length >= CHECKOUT_RATE_MAX_REQUESTS) {
+    checkoutRateHits.delete(ip);
+    checkoutRateHits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  checkoutRateHits.delete(ip);
+  checkoutRateHits.set(ip, recent);
+  return false;
+}
+
+export async function OPTIONS(req: Request) {
+  return new NextResponse(null, { status: 204, headers: buildCorsHeaders(req) });
 }
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
+  const corsHeaders = buildCorsHeaders(req);
 
   // Read-only storefront status: Stage-5 gate + Whop configuration booleans.
   // Never exposes checkout URLs or keys; used to render honest disabled states.
@@ -82,7 +127,7 @@ export async function GET(req: Request) {
         singleSlateOffers: singleSlateCheckoutAvailability(),
         membershipPlans: membershipCheckoutAvailability(),
       },
-      { headers: CORS_HEADERS },
+      { headers: corsHeaders },
     );
   }
 
@@ -112,6 +157,15 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  const corsHeaders = buildCorsHeaders(req);
+  const ip = clientIp(req);
+  if (ip !== "anon" && isCheckoutRateLimited(ip)) {
+    return NextResponse.json(
+      { error: "Too many checkout requests. Please wait a minute and try again." },
+      { status: 429, headers: { ...corsHeaders, "Retry-After": "60" } },
+    );
+  }
+
   try {
     const contentType = req.headers.get("content-type") || "";
     const isFormSubmit =
@@ -150,7 +204,7 @@ export async function POST(req: Request) {
     if (!packageSlug || typeof packageSlug !== "string") {
       return NextResponse.json(
         { error: "Missing or invalid 'packageSlug'" },
-        { status: 400 },
+        { status: 400, headers: corsHeaders },
       );
     }
     void trackConversionFunnelEvent("checkout_started", { packageSlug, creditBack, plan });
@@ -174,7 +228,7 @@ export async function POST(req: Request) {
           offerSlug: "free-proof-room",
           tier: "free",
         },
-        { headers: CORS_HEADERS },
+        { headers: corsHeaders },
       );
     }
 
@@ -213,6 +267,7 @@ export async function POST(req: Request) {
         plan: resolvedPlan,
         isFormSubmit,
         origin,
+        corsHeaders,
       });
     }
     if (isSingleSlateOfferSlug(resolvedSingleSlateSlug)) {
@@ -221,6 +276,7 @@ export async function POST(req: Request) {
         creditBack,
         isFormSubmit,
         origin,
+        corsHeaders,
       });
     }
 
@@ -228,7 +284,7 @@ export async function POST(req: Request) {
     if (!pkg) {
       return NextResponse.json(
         { error: `Package with slug '${packageSlug}' not found in catalog.` },
-        { status: 404 },
+        { status: 404, headers: corsHeaders },
       );
     }
 
@@ -245,8 +301,30 @@ export async function POST(req: Request) {
           error: `Package '${pkg.slug}' is closed and no longer for sale.`,
           reason: "This slate window is final and closed. Active Thanksgiving, Sunday, and Pro passes remain open.",
         },
-        { status: 410, headers: CORS_HEADERS },
+        { status: 410, headers: corsHeaders },
       );
+    }
+
+    const isProd = process.env.NODE_ENV === "production";
+    if (isProd && pkg.includesProps) {
+      const stage5Gate = await getStage5GateStatus();
+      if (!stage5Gate.checkoutEnabled) {
+        if (isFormSubmit) {
+          return NextResponse.redirect(
+            `${origin}/packages?checkout=closed#${pkg.slug}`,
+            303,
+          );
+        }
+        return NextResponse.json(
+          {
+            checkoutEnabled: false,
+            officialPlayCount: stage5Gate.officialPlayCount,
+            error: "Stage-5 gate is closed; prop-bearing pack checkout is paused on PASS.",
+            reason: stage5Gate.reason,
+          },
+          { status: 503, headers: corsHeaders },
+        );
+      }
     }
 
     const payload = buildStripePackageCheckoutPayload(
@@ -258,13 +336,12 @@ export async function POST(req: Request) {
     );
 
     const stripeKey = process.env.STRIPE_SECRET_KEY;
-    const isProd = process.env.NODE_ENV === "production";
 
     if (!stripeKey || stripeKey.startsWith("sk_test_dummy")) {
       if (isProd) {
         return NextResponse.json(
           { error: "Live Stripe checkout is initializing. Please try again momentarily or unlock via Whop." },
-          { status: 503 },
+          { status: 503, headers: corsHeaders },
         );
       }
       // In offline / test / dev mode without live Stripe credentials, generate deterministic mock session
@@ -275,14 +352,17 @@ export async function POST(req: Request) {
       if (isFormSubmit) {
         return NextResponse.redirect(mockUrl, 303);
       }
-      return NextResponse.json({
-        sessionId: mockSessionId,
-        url: mockUrl,
-        stripeProductId: pkg.stripeProductId,
-        stripePriceId: pkg.stripePriceId,
-        mode: "mock",
-        payload,
-      });
+      return NextResponse.json(
+        {
+          sessionId: mockSessionId,
+          url: mockUrl,
+          stripeProductId: pkg.stripeProductId,
+          stripePriceId: pkg.stripePriceId,
+          mode: "mock",
+          payload,
+        },
+        { headers: corsHeaders },
+      );
     }
 
     try {
@@ -300,16 +380,19 @@ export async function POST(req: Request) {
           quantity: li.quantity,
         })),
         metadata: payload.metadata,
+        allow_promotion_codes: true,
         success_url: payload.success_url,
         cancel_url: payload.cancel_url,
         ...(payload.customer_email ? { customer_email: payload.customer_email } : {}),
       };
 
       const idempotencyWindowBucket = Math.floor(Date.now() / 600_000);
-      const idempotencyKey = `pkg_${createHash("sha256")
-        .update(`${pkg.slug}|${creditBack ? 1 : 0}|${payload.customer_email ?? "anon"}|${returnToStorefront ? 1 : 0}|${idempotencyWindowBucket}`)
-        .digest("hex")
-        .slice(0, 32)}`;
+      const idempotencyKey = payload.customer_email
+        ? `pkg_${createHash("sha256")
+            .update(`${pkg.slug}|${creditBack ? 1 : 0}|${payload.customer_email}|${returnToStorefront ? 1 : 0}|${idempotencyWindowBucket}`)
+            .digest("hex")
+            .slice(0, 32)}`
+        : `pkg_${pkg.slug}_${randomUUID()}`;
       const session = await stripe.checkout.sessions.create(
         stripeSessionCreateParams,
         { idempotencyKey },
@@ -330,7 +413,7 @@ export async function POST(req: Request) {
           stripeProductId: pkg.stripeProductId,
           stripePriceId: pkg.stripePriceId,
         },
-        { headers: CORS_HEADERS },
+        { headers: corsHeaders },
       );
     } catch (stripeErr) {
       if (!isProd && (stripeKey.includes("test") || stripeKey.includes("dummy") || !process.env.CI)) {
@@ -341,21 +424,24 @@ export async function POST(req: Request) {
         if (isFormSubmit) {
           return NextResponse.redirect(fallbackUrl, 303);
         }
-        return NextResponse.json({
-          sessionId: fallbackSessionId,
-          url: fallbackUrl,
-          stripeProductId: pkg.stripeProductId,
-          stripePriceId: pkg.stripePriceId,
-          fallback: true,
-          error: stripeErr instanceof Error ? stripeErr.message : "Stripe checkout failed",
-        });
+        return NextResponse.json(
+          {
+            sessionId: fallbackSessionId,
+            url: fallbackUrl,
+            stripeProductId: pkg.stripeProductId,
+            stripePriceId: pkg.stripePriceId,
+            fallback: true,
+            error: stripeErr instanceof Error ? stripeErr.message : "Stripe checkout failed",
+          },
+          { headers: corsHeaders },
+        );
       }
       throw stripeErr;
     }
   } catch (error) {
     return NextResponse.json(
       { error: error instanceof Error ? error.message : "Failed to create checkout session" },
-      { status: 400 },
+      { status: 400, headers: corsHeaders },
     );
   }
 }
@@ -370,6 +456,7 @@ const WHOP_NOT_CONFIGURED_REASON =
 interface WhopCheckoutContext {
   readonly isFormSubmit: boolean;
   readonly origin: string;
+  readonly corsHeaders: Record<string, string>;
 }
 
 /**
@@ -398,9 +485,10 @@ async function respondWhopCheckout(
       {
         checkoutEnabled: false,
         officialPlayCount: gate.officialPlayCount,
+        error: gate.reason,
         reason: gate.reason,
       },
-      { status: 503, headers: CORS_HEADERS },
+      { status: 503, headers: ctx.corsHeaders },
     );
   }
 
@@ -416,10 +504,11 @@ async function respondWhopCheckout(
       {
         checkoutEnabled: false,
         officialPlayCount: gate.officialPlayCount,
+        error: WHOP_NOT_CONFIGURED_REASON,
         reason: "whop_not_configured",
         message: WHOP_NOT_CONFIGURED_REASON,
       },
-      { status: 503, headers: CORS_HEADERS },
+      { status: 503, headers: ctx.corsHeaders },
     );
   }
 
@@ -435,7 +524,7 @@ async function respondWhopCheckout(
       tier: ctx.tier,
       officialPlayCount: gate.officialPlayCount,
     },
-    { headers: CORS_HEADERS },
+    { headers: ctx.corsHeaders },
   );
 }
 
@@ -448,7 +537,7 @@ async function handleMembershipCheckout(
   if (!plan) {
     return NextResponse.json(
       { error: `Unknown membership plan '${ctx.plan}'.` },
-      { status: 400, headers: CORS_HEADERS },
+      { status: 400, headers: ctx.corsHeaders },
     );
   }
   return respondWhopCheckout({
@@ -469,23 +558,28 @@ async function handleSingleSlateCheckout(
   if (!offer) {
     return NextResponse.json(
       { error: `Package with slug '${ctx.packageSlug}' not found in catalog.` },
-      { status: 404, headers: CORS_HEADERS },
+      { status: 404, headers: ctx.corsHeaders },
     );
   }
-  if (!isPackWindowOpen(offer.windowSlot)) {
+  if (offer.forSale === false || !isPackWindowOpen(offer.windowSlot)) {
     if (ctx.isFormSubmit) {
       return NextResponse.redirect(
         `${ctx.origin}/packages?checkout=closed#${offer.slug}`,
         303,
       );
     }
+    const closedReason =
+      offer.forSale === false
+        ? "This single-slate offer is closed because no plays cleared our pre-kickoff discipline gate."
+        : "This single-slate window has kicked off or closed. Active Thanksgiving and Pro passes remain open.";
     return NextResponse.json(
       {
         checkoutEnabled: false,
         officialPlayCount: 0,
-        reason: "This single-slate window has kicked off or closed. Active Thanksgiving and Pro passes remain open.",
+        error: closedReason,
+        reason: closedReason,
       },
-      { status: 503, headers: CORS_HEADERS },
+      { status: 503, headers: ctx.corsHeaders },
     );
   }
   const tier = ctx.creditBack ? "credit-back" : "standard";

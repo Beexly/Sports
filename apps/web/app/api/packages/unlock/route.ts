@@ -8,6 +8,47 @@ import {
 import { verifyPackagePurchase } from "@/lib/packages/verify-purchase";
 import { signUnlockCookie, verifyUnlockCookie } from "@/lib/packages/unlock-cookie";
 import { loadVerifiedMemberSniperCard } from "@/lib/packages/member-sniper-card-server";
+import { auth } from "@/lib/auth";
+
+const CANONICAL_ORIGIN = "https://www.galaxysportsedge.com";
+const ALLOWED_ORIGINS = new Set([
+  "https://www.galaxysportsedge.com",
+  "https://galaxysportsedge.com",
+]);
+
+function resolveUnlockCorsOrigin(req: Request): string {
+  const raw = req.headers.get("origin");
+  if (raw) {
+    try {
+      const parsed = new URL(raw);
+      if (ALLOWED_ORIGINS.has(parsed.origin)) return parsed.origin;
+      if (
+        process.env.NODE_ENV !== "production" &&
+        (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1") &&
+        (parsed.protocol === "http:" || parsed.protocol === "https:")
+      ) {
+        return parsed.origin;
+      }
+    } catch {
+      // Ignore malformed Origin header
+    }
+  }
+  return CANONICAL_ORIGIN;
+}
+
+function buildUnlockCorsHeaders(req: Request): Record<string, string> {
+  return {
+    "Access-Control-Allow-Origin": resolveUnlockCorsOrigin(req),
+    "Access-Control-Allow-Credentials": "true",
+    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    Vary: "Origin, Cookie",
+  };
+}
+
+export async function OPTIONS(req: Request) {
+  return new NextResponse(null, { status: 204, headers: buildUnlockCorsHeaders(req) });
+}
 
 function extractCookieValue(cookieHeader: string, cookieName: string): string | null {
   if (!cookieHeader || !cookieName) return null;
@@ -28,6 +69,7 @@ function extractCookieValue(cookieHeader: string, cookieName: string): string | 
 }
 
 export async function GET(req: Request) {
+  const corsHeaders = buildUnlockCorsHeaders(req);
   try {
     const { searchParams } = new URL(req.url);
     const slug = searchParams.get("package") || searchParams.get("slug");
@@ -42,7 +84,7 @@ export async function GET(req: Request) {
     if (!slug) {
       return NextResponse.json(
         { unlocked: false, error: "Missing required 'package' parameter." },
-        { status: 400 },
+        { status: 400, headers: corsHeaders },
       );
     }
 
@@ -50,14 +92,17 @@ export async function GET(req: Request) {
     if (!pkg) {
       return NextResponse.json(
         { unlocked: false, error: `Package '${slug}' not found.` },
-        { status: 404 },
+        { status: 404, headers: corsHeaders },
       );
     }
 
+    const session = await auth().catch(() => null);
     const verification = await verifyPackagePurchase({
       sessionId: effectiveSessionId,
       whopToken,
       slug: pkg.slug,
+      email: session?.user?.email ?? null,
+      userId: session?.user?.id ?? null,
     });
 
     if (!verification.authorized) {
@@ -66,7 +111,7 @@ export async function GET(req: Request) {
           unlocked: false,
           error: "Unauthorized. A verified paid Stripe session_id or active Whop membership token is required.",
         },
-        { status: 401 },
+        { status: 401, headers: corsHeaders },
       );
     }
 
@@ -77,13 +122,16 @@ export async function GET(req: Request) {
     );
     const memberSlate = loadVerifiedMemberSniperCard(true);
 
-    const res = NextResponse.json({
-      unlocked: true,
-      authSource: verification.authSource,
-      package: pkg,
-      writeups,
-      memberSlate,
-    });
+    const res = NextResponse.json(
+      {
+        unlocked: true,
+        authSource: verification.authSource,
+        package: pkg,
+        writeups,
+        memberSlate,
+      },
+      { headers: corsHeaders },
+    );
 
     if (effectiveSessionId) {
       const signedCookieVal = signUnlockCookie({
@@ -108,7 +156,7 @@ export async function GET(req: Request) {
     // deliberately generic: a public unlock endpoint does not echo internals.
     return NextResponse.json(
       { unlocked: false, error: "Internal server error" },
-      { status: 500 },
+      { status: 500, headers: corsHeaders },
     );
   }
 }

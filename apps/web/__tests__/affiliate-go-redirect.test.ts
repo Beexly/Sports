@@ -89,4 +89,37 @@ describe("GET /go/[slug]", () => {
     const res = await GET(req("x"), { params: { slug: "x" } });
     expect(res.headers.get("location")).toContain("/promotions");
   });
+
+  it("normalizes uppercase /go/DK-BONUS to lowercase 'dk-bonus' when querying DB", async () => {
+    mocks.findUnique.mockResolvedValue({
+      slug: "dk-bonus",
+      sportsbookKey: "draftkings",
+      affiliateUrl: "https://sportsbook.draftkings.com/promo?aff=123",
+    });
+    const res = await GET(req("DK-BONUS"), { params: { slug: "DK-BONUS" } });
+    expect(mocks.findUnique).toHaveBeenCalledWith({ where: { slug: "dk-bonus" } });
+    expect(res.status).toBe(302);
+    const loc = res.headers.get("location")!;
+    expect(loc).toContain("sportsbook.draftkings.com");
+    expect(loc).toContain("subid=gse");
+  });
+
+  it("forwards ?src=footer&utm_source=x onto the affiliate redirect URL", async () => {
+    mocks.findUnique.mockResolvedValue({
+      slug: "dk-bonus",
+      sportsbookKey: "draftkings",
+      affiliateUrl: "https://sportsbook.draftkings.com/promo?aff=123",
+    });
+    const res = await GET(req("DK-BONUS", "?src=footer&utm_source=x"), {
+      params: { slug: "DK-BONUS" },
+    });
+    expect(mocks.findUnique).toHaveBeenCalledWith({ where: { slug: "dk-bonus" } });
+    expect(res.status).toBe(302);
+    const loc = new URL(res.headers.get("location")!);
+    expect(loc.hostname).toBe("sportsbook.draftkings.com");
+    expect(loc.searchParams.get("aff")).toBe("123");
+    expect(loc.searchParams.get("subid")).toBe("gse");
+    expect(loc.searchParams.get("src")).toBe("footer");
+    expect(loc.searchParams.get("utm_source")).toBe("x");
+  });
 });

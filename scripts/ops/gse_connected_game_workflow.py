@@ -4328,11 +4328,22 @@ def compile_stage1_to_stage2_simulation_priors(
     if (_qb_shock_flags & set(away_turb.get("flags") or [])) and away_qb_tier in ("QB1", "QB1_STARTER"):
         away_qb_tier = "QB2_BACKUP"
         away_qb_adj = compute_qb_tier_adjusted_epa(away_off_epa, away_qb_tier)
+        away_off_epa = float(away_qb_adj["adjusted_off_epa"])
+        away_off_epa_adj = round(away_off_epa + away_off_epa_delta_sit, 4)
     if (_qb_shock_flags & set(home_turb.get("flags") or [])) and home_qb_tier in ("QB1", "QB1_STARTER"):
         home_qb_tier = "QB2_BACKUP"
         home_qb_adj = compute_qb_tier_adjusted_epa(home_off_epa, home_qb_tier)
-    away_off_epa_adj = round(away_off_epa_adj + float(away_turb.get("off_epa_delta", away_turb.get("off_epa_penalty", 0.0))), 4)
-    home_off_epa_adj = round(home_off_epa_adj + float(home_turb.get("off_epa_delta", home_turb.get("off_epa_penalty", 0.0))), 4)
+        home_off_epa = float(home_qb_adj["adjusted_off_epa"])
+        home_off_epa_adj = round(home_off_epa + home_off_epa_delta_sit, 4)
+    # Prevent double-counting QB2_BACKUP (-0.18) on top of raw QB_AVAILABILITY headline deltas
+    _aw_turb_epa = float(away_turb.get("off_epa_delta", away_turb.get("off_epa_penalty", 0.0)))
+    _hm_turb_epa = float(home_turb.get("off_epa_delta", home_turb.get("off_epa_penalty", 0.0)))
+    if away_qb_tier == "QB2_BACKUP":
+        _aw_turb_epa = float(np.clip(_aw_turb_epa + 0.050, -0.045, 0.025))
+    if home_qb_tier == "QB2_BACKUP":
+        _hm_turb_epa = float(np.clip(_hm_turb_epa + 0.050, -0.045, 0.025))
+    away_off_epa_adj = round(away_off_epa_adj + _aw_turb_epa, 4)
+    home_off_epa_adj = round(home_off_epa_adj + _hm_turb_epa, 4)
 
     jax_blitz = float(
         jax_vs_bal.get(
@@ -5483,6 +5494,16 @@ def run_stage2_jev_spine_and_10k_world_simulation(
                 _side_d = v61_tensor[_side_key]
                 _off_d = float(_tsig.get("off_epa_delta", _tsig.get("off_epa_penalty", 0.0)) or 0.0)
                 _opp_def_d = float(_osig.get("def_epa_delta", 0.0) or 0.0)
+                # Offset/cap QB availability turbulence when QB2_BACKUP is already active in Stage 1/V61 causal logs
+                _qb_shock_flags_s2 = {
+                    "QB1_RELEASED_OR_CUT_MIDWEEK",
+                    "QB1_OUT_OR_IR_MULTI_WEEK",
+                    "QB1_BENCHED_TRANSITION",
+                }
+                _has_qb_shock = bool(_qb_shock_flags_s2 & set(_tsig.get("flags") or []))
+                if _has_qb_shock:
+                    _off_d = float(np.clip(_off_d + 0.050, -0.035, 0.025))
+                    _tscore = min(_tscore, 0.45)
                 _side_d["holistic_epa_shift"] = round(
                     float(_side_d.get("holistic_epa_shift", 0.0)) + _off_d + 0.65 * _opp_def_d, 5
                 )
@@ -5613,6 +5634,7 @@ def run_stage2_jev_spine_and_10k_world_simulation(
         "zero_bookmaker_pre_stage5_seal_sha256": v61_zero_book_seal,
         "l01_to_l25_pure_coach_first_layers": l01_l25_coach_first_audit,
         "sovereign_v61_coach_first_summary": v61_summary_meta,
+        "v61_tensor_coach_first": (sim_branch_a.get("_v61_tensor") if is_cf_s2 else None),
         "sovereign_v63_frontier_receipt": sim_branch_a.get("sovereign_v63_frontier_receipt"),
         "stage1_and_v63_coupling_receipt": (sim_branch_a.get("_v61_tensor") or {}).get("stage1_and_v63_coupling_receipt"),
         "parent_stage1b_receipt_sha256": stage1b_receipt["stage1b_receipt_sha256"],
@@ -5925,12 +5947,44 @@ def _run_pure_coach_first_stage3_4_projections(
         ],
     }
 
+    # Explicitly conserve every non-boarded / OTHER_DEPTH yard so sum(boarded_athletes) + other_depth == team_projection (0.00 discrepancy)
+    conservation_audit: dict[str, Any] = {}
+    for _side_k, _side_tm in (("away", away), ("home", home)):
+        _boarded_rec_vec = np.zeros(n_sims, dtype=np.float64)
+        _boarded_rush_vec = np.zeros(n_sims, dtype=np.float64)
+        for _nm, _pentry in player_projections.items():
+            if str(_pentry.get("team", "")).upper() != _side_tm:
+                continue
+            if (_nm, "rec_yds") in local_emp_vectors:
+                _boarded_rec_vec += np.asarray(local_emp_vectors[(_nm, "rec_yds")], dtype=np.float64)
+            if (_nm, "rush_yds") in local_emp_vectors:
+                _boarded_rush_vec += np.asarray(local_emp_vectors[(_nm, "rush_yds")], dtype=np.float64)
+        _tm_pass_vec = np.asarray(vecs_a[f"{_side_k}_pass_yds"], dtype=np.float64)
+        _tm_rush_vec = np.asarray(vecs_a[f"{_side_k}_rush_yds"], dtype=np.float64)
+        _depth_rec_vec = np.maximum(0.0, _tm_pass_vec - _boarded_rec_vec)
+        _depth_rush_vec = np.maximum(0.0, _tm_rush_vec - _boarded_rush_vec)
+        team_projections[_side_tm]["other_depth_rec_yds"] = _quantiles_from_vec(_depth_rec_vec, cqr_mult)
+        team_projections[_side_tm]["other_depth_rush_yds"] = _quantiles_from_vec(_depth_rush_vec, cqr_mult)
+        _rec_gap = round(float(np.mean(_tm_pass_vec)) - (float(np.mean(_boarded_rec_vec)) + float(np.mean(_depth_rec_vec))), 4)
+        _rush_gap = round(float(np.mean(_tm_rush_vec)) - (float(np.mean(_boarded_rush_vec)) + float(np.mean(_depth_rush_vec))), 4)
+        conservation_audit[_side_tm] = {
+            "team_pass_yds_mean": round(float(np.mean(_tm_pass_vec)), 2),
+            "boarded_rec_yds_sum": round(float(np.mean(_boarded_rec_vec)), 2),
+            "other_depth_rec_yds_mean": round(float(np.mean(_depth_rec_vec)), 2),
+            "rec_conservation_gap_yds": _rec_gap,
+            "team_rush_yds_mean": round(float(np.mean(_tm_rush_vec)), 2),
+            "boarded_rush_yds_sum": round(float(np.mean(_boarded_rush_vec)), 2),
+            "other_depth_rush_yds_mean": round(float(np.mean(_depth_rush_vec)), 2),
+            "rush_conservation_gap_yds": _rush_gap,
+        }
+
     stage3_4_receipt = {
         "schema": "gse_stage3_4_conserved_post_sim_projections_v2",
         "pure_coach_first_mode": True,
         "zero_bookmaker_verified": True,
         "parent_stage2_receipt_sha256": stage2_receipt["stage2_receipt_sha256"],
         "pbp_conservation_verified": True,
+        "conservation_audit": conservation_audit,
         "load_bearing_priors_applied": {
             "cqr_interval_width_mult": cqr_mult,
             "pure_coach_first_2band_adot_ypr": True,

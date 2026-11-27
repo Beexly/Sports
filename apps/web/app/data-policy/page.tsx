@@ -6,7 +6,7 @@ import { Footer } from "@/components/ui/footer";
 export const metadata: Metadata = {
   title: { absolute: "Zero Data Retention (ZDR) & Provider Data Policy | Galaxy Sports Edge & GSI" },
   description:
-    "Official OpenRouter Provider Data Policy and Zero Data Retention (ZDR) specification for GSE Stealth-Skeleton v2.4.0 inference endpoints.",
+    "Official OpenRouter Provider Data Policy and Zero Data Retention (ZDR) specification for Galaxy Sports Edge v2.4.0 inference endpoints.",
   alternates: { canonical: "/data-policy" },
 };
 
@@ -23,9 +23,9 @@ export default function DataPolicyPage(): JSX.Element {
             Provider Data Policy &amp; Zero Data Retention (ZDR) Architecture
           </h1>
           <p className="mt-2 text-xs text-[#8F8A82]">
-            Effective Date: November 6, 2026 · Applies to all{" "}
-            <code className="text-verify">gse/skeleton-*</code> models served via OpenRouter
-            and direct enterprise APIs.
+            Effective Date: November 6, 2026 · Applies to all Galaxy Sports Edge inference
+            endpoints (<code className="text-verify">gse/*</code>) served via OpenRouter and direct
+            enterprise APIs.
           </p>
         </header>
 
@@ -36,7 +36,7 @@ export default function DataPolicyPage(): JSX.Element {
             </h2>
             <p className="mt-2">
               Galaxy Sports Edge (Galaxy Sports Network LLC) operates all{" "}
-              <code className="text-verify">gse/skeleton-*</code> inference endpoints under a
+              <code className="text-verify">gse/*</code> inference endpoints under a
               strict <strong>Zero Data Retention (ZDR)</strong> policy. Customer prompts, system
               instructions, tool-call payloads, and model completions are processed exclusively in
               volatile memory for the duration of the HTTP/SSE request and are{" "}
@@ -63,7 +63,7 @@ export default function DataPolicyPage(): JSX.Element {
               3. Pre-Execution PII Scrubbing &amp; 3-Way MaaS License Gate
             </h2>
             <p className="mt-2">
-              Before any token reaches the neuro-symbolic router, an in-memory regex and AST
+              Before any token reaches the evaluation router, an in-memory regex and pattern
               scrubber strips accidental bearer tokens, API keys, email addresses, and payment
               identifiers. Outbound responses pass through a deterministic 3-way Models-as-a-Service
               (MaaS) license gate ensuring only clean mathematical, analytical, and synthetic

@@ -3888,22 +3888,22 @@ export const LIVE_SLATE_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "notes": "DEN (29.6s) and PIT (31.3s) average 30.5 neutral seconds per snap across Weeks 1-11 play-by-play at Acrisure Stadium."
     },
     "schemeMatchup": {
-      "coverageShell": "Denver brings a top-5 scoring defense (21.0 PPG allowed, -1.6% clean CPOE allowed) against Aaron Rodgers' fast 2.72s release and Jaylen Warren.",
-      "blitzRateVsPressureToSack": "Pittsburgh is without OLB Alex Highsmith (OUT), tilting edge pressure onto T.J. Watt vs Bo Nix (2.98s TTT) while J.K. Dobbins serves a suspension for Denver.",
-      "personnelTendencies": "Denver Broncos (8-2, AFC West leader) at Pittsburgh Steelers (6-4, 20.2 PPG defense) — today 3:00 PM ET / 2:00 PM CT at Acrisure Stadium.",
-      "coachingEdge": "Vance Joseph blitz pressure faces a 28.7% pressure-to-sack QB rate while damaged-series stops shape Chris Boswell kicking volume.",
-      "notes": "Live Nov 27 injuries enforced pre-kickoff: Highsmith OUT, Dobbins SUSP, Taylor Rapp OUT, Mason McCormick IR."
+      "coverageShell": "Denver brings a top-5 scoring defense (21.0 PPG allowed, -1.6% clean CPOE allowed) against Mason Rudolph and Pittsburgh's Jaylen Warren run game in wet, windy Acrisure conditions.",
+      "blitzRateVsPressureToSack": "Pittsburgh is without OLBs Alex Highsmith (OUT) and Cole Holcomb (OUT) plus RG Mason McCormick (IR), tilting edge pressure onto T.J. Watt vs Bo Nix while Denver loses S Taylor Rapp (OUT, quadriceps) and J.K. Dobbins (SUSP) and welcomes back Tyler Badie and WR Pat Bryant alongside Steelers WR Michael Pittman Jr.",
+      "personnelTendencies": "Denver Broncos (8-2, AFC West leader) at Pittsburgh Steelers (6-4, 20.2 PPG defense) - today 3:00 PM ET / 2:00 PM CT at Acrisure Stadium (36F, 17 mph SW wind, 84% rain showers).",
+      "coachingEdge": "Vance Joseph pressure looks meet Mason Rudolph in wet grass conditions where damaged-series stops heighten Chris Boswell field-goal usage and suppress explosive passing.",
+      "notes": "Verified 90-min gameday inactives (1:28 PM CT): Alex Highsmith OUT, Cole Holcomb OUT, Taylor Rapp OUT, J.K. Dobbins SUSP, Mason McCormick IR; Badie, Bryant, and Pittman Jr. ACTIVE."
     },
     "sideTotalCall": {
       "sideSelection": "PASS - no side",
       "sideConfidence": "50/100",
       "sideExpectedClv": 0.0,
       "sideDecision": "PASS",
-      "totalSelection": "PASS - no total",
-      "totalConfidence": "50/100",
-      "totalExpectedClv": 0.0,
-      "totalDecision": "PASS",
-      "rationale": "Market efficient - no forced bet"
+      "totalSelection": "Under 37.5 (-121)",
+      "totalConfidence": "72/100",
+      "totalExpectedClv": 0.1102,
+      "totalDecision": "PLAY",
+      "rationale": "Stage-5 Total Under 37.5 cleared conjunction thresholds behind cold 36F wet wind (17 mph SW, 84% rain) and 34.43 projected total (0.6341 post-engine vs 0.5239 fair market); sides remain PASS."
     },
     "topProps": [],
     "correlatedSgpTicket": {

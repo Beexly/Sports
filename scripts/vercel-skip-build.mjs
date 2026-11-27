@@ -44,6 +44,7 @@ const BUILD_PATH_PREFIXES = [
   "workers/",
   "scripts/deploy/",
   "data/published/",
+  "data/engine/",
 ];
 const BUILD_PATH_EXACT = [
   "package.json",

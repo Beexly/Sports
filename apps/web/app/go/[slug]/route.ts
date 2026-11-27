@@ -42,11 +42,13 @@ export async function GET(
 ): Promise<NextResponse> {
   const origin = request.nextUrl.origin;
   const fallback = new URL("/promotions", origin);
-  const slug = context.params.slug;
+  const rawSlug = context.params.slug;
+  const slug = typeof rawSlug === "string" ? rawSlug.trim().toLowerCase() : "";
 
-  if (!slug || typeof slug !== "string") {
+  if (!slug) {
     return NextResponse.redirect(fallback, 302);
   }
+  fallback.searchParams.set("from", slug);
 
   let promo: Awaited<ReturnType<typeof db.promotion.findUnique>>;
   try {
@@ -78,6 +80,12 @@ export async function GET(
   const subid = process.env["AFFILIATE_SUBID"] ?? "gse";
   if (!destination.searchParams.has("subid")) {
     destination.searchParams.set("subid", subid);
+  }
+  for (const attrKey of ["src", "utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
+    const val = request.nextUrl.searchParams.get(attrKey);
+    if (val && !destination.searchParams.has(attrKey)) {
+      destination.searchParams.set(attrKey, val.slice(0, 64));
+    }
   }
 
   // Observability seam — replace with a durable PromoClick sink when wanted.
