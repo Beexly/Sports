@@ -72,11 +72,13 @@ def poll_poly(db, tok, market):
     if not bids and not asks:
         return 0
     ts = int(time.time())
-    bid = float(bids[0]["price"]) if bids else None
-    ask = float(asks[0]["price"]) if asks else None
+    bids = sorted(bids, key=lambda b: float(b["price"]))
+    ask_list = sorted(asks, key=lambda a: float(a["price"]))
+    bid = float(bids[-1]["price"]) if bids else None
+    ask = float(ask_list[0]["price"]) if ask_list else None
     db.execute("INSERT INTO tape VALUES(?,?,?,?,?,?,?,?,?)",
                (ts, "polymarket", market, market, "yes", bid, ask,
-                float(bids[0]["size"]) if bids else None, float(asks[0]["size"]) if asks else None))
+                float(bids[-1]["size"]) if bids else None, float(ask_list[0]["size"]) if ask_list else None))
     return 1
 
 
