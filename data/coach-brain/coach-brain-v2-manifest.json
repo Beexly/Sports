@@ -1,0 +1,39 @@
+{
+  "schema_version": "gse.coach_brain_sft_v2.2026_11_26",
+  "generated_at_utc": "2026-11-27T02:51:13Z",
+  "system_prompt_sha256": "38499db2ce4667095a226aa847a38c9ac76be32b3ebb28d984707752aee805e2",
+  "merkle_root": "3a73f0a01a023607162cc33f1aa6a1eb01a107d9433b51072c4fa90f93b30cd6",
+  "total_collected_before_dedup": 6522,
+  "total_deduped": 6522,
+  "train_count": 6196,
+  "val_count": 326,
+  "clarusc64_null_rows_dropped": 80,
+  "source_counts": {
+    "MIND_CORPUS_3000": 5303,
+    "X_SITUATIONAL_CORPUS": 80,
+    "SUNDAY_45_EQUATIONS": 50,
+    "HF_ULTRASCALE_PLAYBOOK": 50,
+    "OPENALEX_ARXIV_COACHING_SCHEME_FIT": 761,
+    "KAGGLE_BDB_PHYSICS": 31,
+    "HF_34_DATASETS_EMPIRICAL": 34,
+    "CLARUSC64_8_COHERENCE_SUITES": 80,
+    "NOV26_MCP_GUARD": 8,
+    "NOV26_V70_CONFORMAL": 10,
+    "NOV26_LESSONS_LEARNED": 7,
+    "NOV26_VERIFIED_KERNELS": 6,
+    "NOV26_OPENALEX_V66": 67,
+    "NOV26_SPORTRXIV17": 17,
+    "NOV26_V68_MATH": 7,
+    "NOV26_THANKSGIVING_AUTOPSY": 5,
+    "NOV26_AWS_USE2_HARDENING": 3,
+    "NOV26_AWS_BEDROCK_AUDIT": 3
+  },
+  "openai_verl_strict_messages_only": true,
+  "pure_7bit_ascii": true,
+  "stale_5_2pt_purged": true,
+  "outputs": {
+    "full_sft": "data/llm/gse-coach-brain-v1-sft.jsonl",
+    "train": "data/coach-brain/coach-brain-train.jsonl",
+    "val": "data/coach-brain/coach-brain-val.jsonl"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BedrockBatchReadInputBucketPrefix",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::gse-bedrock-batch-034220092205-use2",
+        "arn:aws:s3:::gse-bedrock-batch-034220092205-use2/input/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "034220092205"
+        }
+      }
+    },
+    {
+      "Sid": "BedrockBatchWriteOutputBucketPrefix",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:AbortMultipartUpload"
+      ],
+      "Resource": [
+        "arn:aws:s3:::gse-bedrock-batch-034220092205-use2/output/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "034220092205"
+        }
+      }
+    }
+  ]
+}

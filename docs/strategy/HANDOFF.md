@@ -5,6 +5,25 @@ next role must do.
 
 ---
 
+## 2026-11-27 (Wave 1 Coach-Brain v2 + 3-Suite NFL RLVR + Chronos-2 OOS Benchmark + AWS `us-east-2` Wire-Up Prep)
+
+- **What changed**:
+  - Diagnosed `[WinError 2]` on `data/nflverse/play_by_play_2026.parquet` (absent on `origin/main`; canonical `26,246`-row / `372`-col W1-W10 parquet lives at `data/nflverse/pbp_2026_w1_w10.parquet` and `intelligence/coaching/data/play_by_play_2026.parquet`) and added `intelligence/data/pbp_resolver.py` + `tests/unit/test_pbp_2026_resolver.py`.
+  - Upgraded `scripts/build-gse-coach-brain-sft-corpus.py`: purged stale `-5.2pt isotonic curve` / `GSE-COACH-BRAIN-V1` prompt, dropped `80` null-label ClarusC64 test rows, ingested Nov 26 verified feeds, and emitted strict `{"messages": [...]}` pure 7-bit ASCII OpenAI/Verl JSONL (`6,522` full, `6,196` train, `326` val, manifest `data/coach-brain/coach-brain-v2-manifest.json`).
+  - Built GSE's 3-Suite Verifiable NFL RLVR dataset (`scripts/build_gse_nfl_rlvr_3suites.py` -> `data/rlvr/gse_nfl_rlvr_{train,val,test}.jsonl`, `12,164 / 1,558 / 1,558` rows, strict chronological splits, Shin de-vig) and deterministic Lambda reward function `intelligence/rlvr/gse_calibration_reward.py` (`[-1.0, 1.0]`, `<10ms` p99, `PASS` abstention & anti-gaming checks).
+  - Executed `$0` CPU out-of-sample benchmark `scripts/calibration/benchmark_chronos2_tabpfn_oos.py` (`data/calibration/chronos2_tabpfn_oos_benchmark_2026_11_26.json`, `docs/engine/research/2026-11-26/CHRONOS2-TABPFN-V2-OOS-BENCHMARK-2026-11-26.md`).
+  - Prepared Wave 2 declarative IAM/OIDC/S3 templates (`infra/aws/us-east-2/*.json`), `scripts/ops/bedrock_batch_pipeline.py` (`100`-record `--dry-run` verified), `docs/ops/AWS-USE2-BEDROCK-PRODUCTION-WIREUP-PLAN-2026-11-26.md`, and `docs/ops/AWS-PROJECT-034220092205-OPERATING-RULES.md`.
+- **What was proven**:
+  - `pytest` unit suites for PBP resolver, Coach-Brain v2 SFT, 3-Suite RLVR, RLVR Lambda reward, and Bedrock Batch dry-run all passed locally.
+  - Chronos-2 (120M) on 2024-2025 games beat GSE negative-skill baselines (`0.22743` vs `0.2296` ML; `0.27321` vs `0.2767` Spread) but failed to beat Sharp Shin Close (`0.20590` ML, `0.25035` Spread, `0.25010` Total) and was falsified (`FALSIFIED_DO_NOT_PROMOTE`); LightGBM beat Chronos-2 across all 4 player weekly 2024 tasks. `TabPFN v2` reported `TabPFNLicenseError` (`UNVERIFIED_BLOCKED`).
+  - `aws freetier get-account-plan-state --profile gse` confirmed `PAID / ACTIVE`, `$199.93 USD` remaining credits.
+- **What was NOT done**:
+  - Zero AWS IAM/S3/Bedrock Batch mutations and zero Vercel Production env var changes executed (held pending founder approval).
+- **Next role must do**:
+  - Obtain founder approval for AWS New Experience `help_level`, GitHub OIDC + `GSEBedrockBatchRole` + `gse-bedrock-batch-034220092205-use2` S3 creation in `us-east-2`, and Vercel Production env vars (`AWS_BEDROCK_REGION=us-east-2`, `BEDROCK_API_MODE=converse`, `BEDROCK_MAX_RETRIES=2`, quota-safe `BEDROCK_MODEL_MAP`).
+
+---
+
 ## 2026-11-27 (AWS `034220092205` Phase 1 Hardening + Live `us-east-2` Bedrock Converse Proof)
 
 - **What changed**:

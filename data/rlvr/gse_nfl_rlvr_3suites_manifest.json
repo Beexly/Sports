@@ -1,0 +1,66 @@
+{
+  "schema_version": "gse.nfl_rlvr_3suites.2026_11_26",
+  "generated_at_utc": "2026-11-27T02:51:18Z",
+  "full_export": false,
+  "pure_7bit_ascii": true,
+  "chronological_split_contract": {
+    "suite_a": "train<=2022, val=2023, test=2024-2025",
+    "suite_b": "train<=2022, val=2023, test=2024-2025",
+    "suite_c_coherence": "80 verified labeled rows stratified across all 8 suites (80 unlabeled rows excluded)",
+    "suite_c_pbp_norm": "train=2019-2021, val=2022_first_half, test=2022_second_half"
+  },
+  "source_corpus_inventory": {
+    "hf_4th_downs_1999_2025_rows": 113156,
+    "games_harness_rows": 6967,
+    "clarusc64_rows": 160,
+    "hf_adamroch_rows": 25000,
+    "player_stats_weekly_archive_rows": 134470,
+    "aggregate_local_pool_rows_exceeds_345k": true
+  },
+  "suite_stats": {
+    "suite_a": {
+      "raw_rows": 113156,
+      "labeled_rows": 107107,
+      "empirical_state_action_cells": 1026,
+      "emitted": {
+        "train": 4000,
+        "val": 500,
+        "test": 500
+      }
+    },
+    "suite_b": {
+      "raw_games": 6967,
+      "emitted": {
+        "train": 4500,
+        "val": 600,
+        "test": 600
+      }
+    },
+    "suite_c": {
+      "clarusc64_raw": 160,
+      "clarusc64_labeled_kept": 80,
+      "clarusc64_null_dropped": 80,
+      "adamroch_raw": 25000,
+      "adamroch_emitted": {
+        "train": 3600,
+        "val": 450,
+        "test": 450
+      }
+    }
+  },
+  "emitted_counts": {
+    "train": 12164,
+    "val": 1558,
+    "test": 1558
+  },
+  "sha256": {
+    "train": "d75cd1efdfb2f57e0a30e83ae7adf52766f22c32c3e0af604cfc3ee65c9c8fda",
+    "val": "ae90cebf146d28450252ab34f81ea71aba4d95855d81a4b2f89086924d56dcfb",
+    "test": "2feec3907d325b2b173d25dd1ffd3cc9bfb5bc800020b8423e2e1a0ed08b7aa3"
+  },
+  "size_bytes": {
+    "train": 11551241,
+    "val": 1479998,
+    "test": 1481738
+  }
+}

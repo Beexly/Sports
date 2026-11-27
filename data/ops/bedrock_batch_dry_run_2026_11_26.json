@@ -1,0 +1,20 @@
+{
+  "schema_version": "gse.bedrock_batch_dry_run.2026_11_26",
+  "generated_at_utc": "2026-11-27T02:53:36Z",
+  "aws_project_id": "034220092205",
+  "selected_region": "us-east-2",
+  "dry_run_only": true,
+  "cloud_mutations_executed": false,
+  "model_key": "claude-haiku-4-5",
+  "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "batch_discount_note": "50% Bedrock Batch token discount vs On-Demand; requires S3 bucket + service role approval.",
+  "payload_path": "data/ops/bedrock_batch_dry_run_claude-haiku-4-5_100.jsonl",
+  "validation": {
+    "valid": true,
+    "record_count": 100,
+    "size_bytes": 72305,
+    "estimated_input_tokens": 18051,
+    "sha256": "ba32827b39779fc1c1b016418f58bacf5cfc851acb0906a64079da88a935ca91"
+  },
+  "cli_command_preview": "aws bedrock create-model-invocation-job --profile gse --region us-east-2 --job-name gse-batch-claude-haiku-4-5-dryrun --model-id us.anthropic.claude-haiku-4-5-20251001-v1:0 --role-arn arn:aws:iam::034220092205:role/GSEBedrockBatchRole --input-data-config 's3InputDataConfig={s3Uri=s3://gse-bedrock-batch-034220092205-use2/input/bedrock_batch_dry_run_claude-haiku-4-5_100.jsonl}' --output-data-config 's3OutputDataConfig={s3Uri=s3://gse-bedrock-batch-034220092205-use2/output/gse-batch-claude-haiku-4-5-dryrun/}' --tags key=Project,value=GSE key=Owner,value=Garrett key=CostCenter,value=GSE-Core"
+}

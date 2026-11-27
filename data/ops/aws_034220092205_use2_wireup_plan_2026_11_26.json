@@ -1,0 +1,42 @@
+{
+  "schema_version": "gse.aws_034220092205_use2_wireup_plan.2026_11_26",
+  "audited_at_utc": "2026-11-27T02:53:40Z",
+  "aws_project_id": "034220092205",
+  "owner_email": "hq@galaxysportsedge.com",
+  "selected_region": "us-east-2",
+  "scp_policy_id": "p-tc2pk760",
+  "account_plan_state": {
+    "accountPlanType": "PAID",
+    "accountPlanStatus": "ACTIVE",
+    "accountPlanRemainingCredits": {
+      "amount": 199.93,
+      "unit": "USD"
+    }
+  },
+  "current_iam_oidc_providers": [],
+  "current_s3_buckets": [],
+  "cloud_mutations_executed": false,
+  "prepared_declarative_policies": [
+    "infra/aws/us-east-2/github-oidc-sports-main-trust.json",
+    "infra/aws/us-east-2/bedrock-caller-policy.json",
+    "infra/aws/us-east-2/bedrock-batch-service-role-trust.json",
+    "infra/aws/us-east-2/bedrock-batch-s3-policy.json"
+  ],
+  "planned_vercel_production_env": {
+    "AWS_BEDROCK_REGION": "us-east-2",
+    "BEDROCK_API_MODE": "converse",
+    "BEDROCK_MAX_RETRIES": "2",
+    "BEDROCK_MODEL_MAP": {
+      "claude-haiku-4-5-20251001": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "claude-sonnet-4-6": "us.anthropic.claude-sonnet-4-6",
+      "claude-opus-4-6": "us.anthropic.claude-opus-4-6-v1",
+      "claude-opus-4-8": "us.anthropic.claude-opus-4-6-v1"
+    }
+  },
+  "landmines": {
+    "preserve_env_local_neon_s3_keys": true,
+    "gsi_501c3_requires_separate_standalone_project": true,
+    "no_glacier_30d_small_churned_files": true,
+    "no_24x7_sagemaker_gpu_endpoints": true
+  }
+}
