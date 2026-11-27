@@ -1,16 +1,16 @@
 # Prop model, fitted, with the holdout the first run never had
 
 One paragraph: 1,200 settled player-prop markets were pulled with outcomes and 573 with a market price. A
-beta-smoothed base-rate model fitted on a 60 % split scores **Brier 0.187 vs the market's 0.0002 on the test
+beta-smoothed base-rate model fitted on a 60 % split scores **Brier 0.159 vs the market's 0.0024 on the test
 split** — the base-rate model loses, decisively, which is the honest starting point. The reason is in the
 price distribution: the sampled ladder legs sit at extremes (0.01-0.05 or 0.95-0.99), where the market is
-nearly always right and a bucket average cannot compete. Only 2 of 197 test rows fall in the contested
+nearly always right and a bucket average cannot compete. Splits are crc32 over the ticker, so all three populate; only a handful of test rows fall in the contested
 0.15-0.85 band, and there the model turns positive.
 
 | split | n | model Brier | market Brier | model logloss | market logloss | ECE |
 |---|---|---|---|---|---|---|
-| val | 262 | 0.1546 | 0.0058 | 0.4681 | 0.0307 | 0.0458 |
-| test | 197 | 0.1867 | 0.0002 | 0.5532 | 0.0129 | 0.0572 |
+| val | 245 | 0.1588 | 0.0012 | 0.4800 | 0.0197 | 0.0606 |
+| test | 225 | 0.1590 | 0.0024 | 0.4881 | 0.0225 | 0.0726 |
 
 Correlation is the part that did fit: 8 leg pairs, top `pass%+rush%` at phi **+0.369** and `ast+pts` at
 **+0.266** — enough to move an SGP price materially off the independence product.
