@@ -8,7 +8,7 @@ It will lose to the market in most buckets — that is the honest starting point
   python3 props_model_v2.py fit --data holdout.jsonl
   python3 props_model_v2.py score --data holdout.jsonl --split test
 """
-import argparse, json, math, pathlib, statistics, sys
+import argparse, json, math, pathlib, statistics, sys, zlib
 
 PARAMS = pathlib.Path(__file__).with_name("props_params.json")
 TRAIN_END = "2024-09-01"
@@ -25,7 +25,7 @@ def split_of(close, ticker=""):
         return "train"
     if close < VAL_END:
         return "val"
-    h = sum(ord(c) for c in ticker) % 100
+    h = zlib.crc32(ticker.encode()) % 100
     return "train" if h < 60 else "val" if h < 80 else "test"
 
 
