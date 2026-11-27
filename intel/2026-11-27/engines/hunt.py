@@ -15,6 +15,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import pathlib
 import datetime
 import json
 import re
@@ -72,8 +73,9 @@ def fair_total(ev: str, question_prefix: str, line: float, over: bool) -> float 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--book", required=True)
-    ap.add_argument("--covers", required=True)
+    fx = pathlib.Path(__file__).parent / "fixtures"
+    ap.add_argument("--book", default=str(fx / "czr_tab.json"))
+    ap.add_argument("--covers", default=str(fx / "covers.json"))
     ap.add_argument("--min-edge", type=float, default=0.03)
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--internal", type=float, default=1.5)
