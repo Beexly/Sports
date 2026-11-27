@@ -14,10 +14,14 @@ def rows(n, hits, price=0.5, series="KXNFLTD", line=1.0, close="2023-10-01"):
              "result": 1 if i < hits else 0, "price": price, "close": close} for i in range(n)]
 
 
-def test_split_boundaries():
-    assert props_model_v2.split_of("2023-10-01") == "train"
-    assert props_model_v2.split_of("2024-12-01") == "val"
-    assert props_model_v2.split_of("2025-12-01") == "test"
+def test_split_dates_win_over_hash():
+    assert props_model_v2.split_of("2023-10-01", "KXNFLTD-zzz") == "train"
+    assert props_model_v2.split_of("2024-12-01", "KXNFLTD-zzz") == "val"
+
+
+def test_split_hash_is_deterministic_and_covers_all_three():
+    seen = {props_model_v2.split_of("2025-12-01", f"KX-{i}") for i in range(60)}
+    assert seen == {"train", "val", "test"}
 
 
 def test_fit_learns_high_rate():
