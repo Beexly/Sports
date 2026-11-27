@@ -1294,3 +1294,24 @@ items present. Running corpus total: 14,613 records.
   spot-verified: 66 lines, 16 keys in canonical order,
   0 em/en dashes, headline items present. Running corpus
   total: 14,869 records.
+
+## Delta 2026-11-26 IG PM (landed 2026-11-26 evening CT)
+
+- File: delta-2026-11-26-ig-pm.jsonl (56 records, 37,679 B)
+- Lane: ig-for-you. Source report:
+  ig-for-you-sweep/reports/2026-11-26-PM.md.
+- All 56 shortcode-keyed; 0 duplicates skipped.
+- Verdicts: CONTEXT-ONLY 53, LEARN-ONLY 2, WATCH 1.
+- Thin Thanksgiving run: 17 of 20 selected posts are
+  holiday/weather/sports context. Substance: SpaceX
+  Starmind FCC authorization (@abc7chicago, LEARN-ONLY;
+  distinct post from the AM @nbcnews item, not a
+  duplicate); CapCut Web Design Studio paid-partnership
+  comparator for Kit/SMB product shots (WATCH, claim
+  unverified); free River Oaks Christmas-lights cruise
+  (LEARN-ONLY, Houston local).
+- Zero inventory loss: all 35 inventoried-only posts
+  saved with codes. True unique after this delta:
+  14,924. Motif spot-verified: 56 lines, 16 keys in
+  canonical order, 0 em/en dashes, headline items
+  present. Running corpus total: 14,925 records.
