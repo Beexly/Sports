@@ -1354,3 +1354,22 @@ items present. Running corpus total: 14,613 records.
   spot-verified: 32 lines, 16 keys in canonical order,
   0 em/en dashes, headline items present. Running
   corpus total: 15,032 records.
+
+## Delta 2026-11-27 IG AM (landed 2026-11-27 morning CT)
+
+- File: delta-2026-11-27-ig-am.jsonl (55 records, 40,986 B)
+- Lane: ig-for-you. Source report:
+  ig-for-you-sweep/reports/2026-11-27-AM.md.
+- All 55 shortcode-keyed; 0 duplicates skipped.
+- Verdicts: CONTEXT-ONLY 53, LEARN-ONLY 2.
+- Thin holiday feed (weather + Rodgers waivers
+  clusters). Substance is inventoried: Swiss NCSC
+  confirmed AI-agent breaches of critical
+  infrastructure (@thehackernews, LEARN-ONLY as
+  printed; Family Shield / fleet security). Selected
+  01: gated Claude prompt pack (@seb.ai, LEARN-ONLY,
+  no primary source). Zero inventory loss. True
+  unique after this delta: 15,086. Motif spot-verified:
+  55 lines, 16 keys in canonical order, 0 em/en
+  dashes, headline items present. Running corpus
+  total: 15,087 records.
