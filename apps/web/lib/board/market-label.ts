@@ -46,9 +46,10 @@ export function publishedTickerLine(matchup: string, market: string | null | und
 }
 
 /**
- * One ticker line for a held row. The reason is already plain-English customer
- * copy (lib/board/pass-reason.ts on the fallback path, the real decision reason
- * on the decision path), so it is shown verbatim rather than re-summarised.
+ * One ticker line for a held row. Callers must pass a PUBLIC-safe reason:
+ * lib/board/pass-reason.ts `publicGateReason` for decision-backed rows, and
+ * `unevaluatedPassReason` on the fallback path. Both return customer copy;
+ * raw `decision.reason` is operator text and can carry the sealed selection.
  *
  * "Held", not "passed": on the fallback path these rows were never evaluated,
  * and pass-reason.ts says so in its own doc. Calling that a pass asserts a

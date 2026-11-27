@@ -2,7 +2,7 @@ import { db, isDemoPicksEnabled, isStubMode } from "@sports/db";
 import { getReadinessGates, toEdgeIndex } from "@sports/prediction-engine";
 import { isPublicPicksSurfaceStale } from "@/lib/data-reliability/public-freshness-gate";
 import { resolveSlateWindow } from "@/lib/picks/slate-window";
-import { unevaluatedPassReason } from "./pass-reason";
+import { publicGateReason, unevaluatedPassReason } from "./pass-reason";
 import { collapseGameRowsToFixtures } from "@sports/ingestion-pipeline";
 
 /** Rows read before the per-fixture collapse. Bounds the SCAN, not the list. */
@@ -299,7 +299,7 @@ export async function loadBoardPasses(
             matchup: `${decision.game.awayTeamName} @ ${decision.game.homeTeamName}`,
             sport: decision.game.sport.name,
             edgeIndex: toEdgeIndex(decision.edgeIndex ?? decision.game.currentEdgeIndex),
-            reason: decision.reason,
+            reason: publicGateReason(decision.reason),
             evaluatedAt: decision.evaluatedAt.toISOString(),
             // Server-side redaction: an unentitled caller's payload never
             // contains `detail` at all, so there is nothing to leak in the

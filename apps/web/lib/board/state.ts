@@ -15,7 +15,7 @@ import {
 import { classifyDegradationCharacter, type DegradationCharacter } from "@/lib/board/degradation-character";
 import { isPublicPicksSurfaceStale } from "@/lib/data-reliability/public-freshness-gate";
 import { assessSchedulerLiveness } from "@/lib/ops/scheduler-liveness";
-import { unevaluatedPassReason } from "./pass-reason";
+import { publicGateReason, unevaluatedPassReason } from "./pass-reason";
 import {
   classifyBoardState,
   type ClassifiedBoardState,
@@ -617,7 +617,7 @@ async function loadBoardStateInner(
           edgeIndex: toEdgeIndex(decision.edgeIndex ?? decision.game.currentEdgeIndex),
           confidence: decision.confidence ?? decision.pick?.confidence ?? null,
           ...extractRankingFromFb(decision.pick?.factorBreakdown, isPremiumViewer),
-          gateReason: decision.status === "PUBLISHED" ? null : decision.reason,
+          gateReason: decision.status === "PUBLISHED" ? null : publicGateReason(decision.reason),
           updatedAt: decision.evaluatedAt.toISOString(),
         },
       }));

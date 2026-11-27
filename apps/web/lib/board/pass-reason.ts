@@ -46,9 +46,10 @@
  * the game was considered and declined.
  *
  * NOT for rows backed by a real `gateDecision`. Those carry `decision.reason`,
- * which IS a genuine judgement, and must pass through verbatim — softening a
- * real refusal into "not evaluated" would discard the product's best evidence
- * and under-claim exactly as badly as the original over-claimed.
+ * which IS a genuine judgement — but it is OPERATOR text, written by the
+ * ingestion publisher, and it embeds the held selection and internal flag
+ * names. It must never be rendered verbatim on a public surface; see
+ * `publicGateReason` below, which keeps the judgement and removes the leak.
  */
 
 /** Market depth below which no honest two-sided price can be formed. */
@@ -56,6 +57,58 @@ export const MIN_BOOKMAKER_COVERAGE = 3;
 
 /** Evidence-health floor, matching the publish pipeline's own threshold. */
 export const MIN_DATA_QUALITY_SCORE = 70;
+
+/**
+ * What a PUBLIC board row may say about a held market — ONE definition, every
+ * public lane.
+ *
+ * `decision.reason` is written by the ingestion publisher, not by this app:
+ * `packages/ingestion-pipeline/src/process-sport.ts` stores
+ * `Pick held unpublished (SPREAD <team> <line>): PUBLIC_PICKS_ENABLED gate
+ * closed; ... fiveStageReceipt.schemaVersion must be ...` and truncates it at
+ * 240 characters. That string was rendered verbatim on /picks, /board and
+ * /api/board/state, which published three things nobody meant to publish:
+ *
+ *   1. the sealed member selection and line, inside the parentheses;
+ *   2. internal gate variable names (`PUBLIC_PICKS_ENABLED`, `schemaVersion`);
+ *   3. a sentence cut mid-token (`... schemaVersion m`), because the writer's
+ *      240-char bound is length-, not word-aware.
+ *
+ * AGENTS.md bans internal flags and leaked paid picks on public surfaces, and
+ * the two-doctrines board promises Zone 2 carries the reason "in plain
+ * language". This function is that promise: it keeps the fact ("held before
+ * publication") and the most specific honest cause, and drops everything that is
+ * operator vocabulary or paid content.
+ *
+ * NOT a silent rewrite of genuine plain-English refusals. A reason with none
+ * of the internal markers (e.g. "Line within market efficiency band; model
+ * conviction below publishing threshold") passes through verbatim, because
+ * that IS a real judgement rendered in customer words.
+ */
+const INTERNAL_REASON_MARKERS =
+  /pick held unpublished|publication blocked|PUBLIC_PICKS_ENABLED|fiveStageReceipt|schemaVersion|emission gate|sealed pregame verdict|walk-forward/i;
+
+export function publicGateReason(raw: string | null | undefined): string {
+  const text = (raw ?? "").trim();
+  if (!text) return "We haven't scored this game yet.";
+  if (!INTERNAL_REASON_MARKERS.test(text)) return text;
+
+  // First matching cause wins; the order runs most specific -> most generic.
+  // None of these branches may reconstruct the selection or the raw gate text.
+  if (/no sealed pregame verdict/i.test(text)) {
+    return "Held before publication: we don't have a final pregame call on this game yet.";
+  }
+  if (/emission gate/i.test(text)) {
+    return "Held before publication: this market hasn't cleared our final release check.";
+  }
+  if (/fiveStageReceipt|schemaVersion/i.test(text)) {
+    return "Held before publication: the pregame receipt for this market isn't finalized.";
+  }
+  if (/PUBLIC_PICKS_ENABLED/i.test(text)) {
+    return "Held before publication: public release is paused right now.";
+  }
+  return "Held before publication: it did not clear every publish gate.";
+}
 
 export function unevaluatedPassReason(
   bookmakerCoverageMax: number,
