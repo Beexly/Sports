@@ -1,0 +1,18 @@
+synthetic tape: 14748 quotes, 15 injected moves, 8 markets, 28 min
+        ts  market  dir      mid      z   bps/s    imb   sev  reasons
+1700000116  MKT003   up   27.373  +9.18  +29.94  +0.36  91.6  z=+9.2,vel=+29.94bps/s,bid-heavy
+1700000256  MKT003 down   26.493  -4.53  -21.32  -0.45  77.4  z=-4.5,vel=-21.32bps/s,ask-heavy
+1700000357  MKT005   up   26.161 +19.30  +27.25  +0.46  93.4  z=+19.3,vel=+27.25bps/s,bid-heavy
+1700000521  MKT002   up   35.379 +15.36  +39.75  +0.86  89.2  z=+15.4,vel=+39.75bps/s,bid-heavy
+1700000543  MKT007 down   50.536 -11.77  -46.96  -0.34  91.4  z=-11.8,vel=-46.96bps/s,ask-heavy
+1700000580  MKT004   up   47.261 +17.87  +35.19  +0.32  93.6  z=+17.9,vel=+35.19bps/s,bid-heavy
+1700000612  MKT001   up   58.970 +10.36  +29.74  +0.30  92.4  z=+10.4,vel=+29.74bps/s,bid-heavy
+1700001071  MKT006 down   37.466  -9.37  -47.37  -0.60  89.6  z=-9.4,vel=-47.37bps/s,ask-heavy
+1700001088  MKT007   up   49.385  +7.68  +40.10  +0.49  91.9  z=+7.7,vel=+40.10bps/s,bid-heavy
+1700001091  MKT002   up   38.978  +9.09  +26.12  +0.49  93.2  z=+9.1,vel=+26.12bps/s,bid-heavy
+1700001276  MKT004 down   44.612 -10.77  -45.22  -0.54  91.1  z=-10.8,vel=-45.22bps/s,ask-heavy
+1700001286  MKT000   up   65.653 +17.14  +55.38  +0.88  91.1  z=+17.1,vel=+55.38bps/s,bid-heavy
+... 2 more
+
+scored: {'injected': 15, 'fired': 14, 'tp': 14, 'fp': 0, 'fn': 1, 'precision': 1.0, 'recall': 0.933, 'f1': 0.966}
+follow-through @60s: n=14 mean=+280.0bps hit_rate=0.857
