@@ -1,6 +1,6 @@
 {
   "schema": "gse.sniper_card.v1",
-  "generated_at_utc": "2026-11-27T19:44:00.143384+00:00",
+  "generated_at_utc": "2026-11-27T20:12:16.685398+00:00",
   "status": "ACTIVE",
   "unlocked": true,
   "max_plays_per_week": 5,
@@ -16,17 +16,73 @@
   },
   "plays": [
     {
-      "id": "w12_bf_2026_12_den_pit_total_under_37_5",
-      "gameId": "2026_12_DEN_PIT",
-      "market": "TOTAL",
+      "id": "w12_sun_2026_12_ne_lac_spread",
+      "gameId": "2026_12_NE_LAC",
+      "market": "SPREAD",
       "isPublished": true,
       "result": "PENDING",
-      "commenceTime": "2026-11-27T20:00:00Z",
+      "commenceTime": "2026-11-29T21:05:00Z",
       "fiveStageReceipt": {
         "schemaVersion": "2026-11-13-v1",
         "gatePassed": true,
         "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-11-27T19:44:00Z"
+        "merkleCommittedAt": "2026-11-27T20:12:16Z"
+      }
+    },
+    {
+      "id": "w12_sun_2026_12_nyg_ind_spread",
+      "gameId": "2026_12_NYG_IND",
+      "market": "SPREAD",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-29T18:00:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-27T20:12:16Z"
+      }
+    },
+    {
+      "id": "w12_sun_2026_12_atl_min_spread",
+      "gameId": "2026_12_ATL_MIN",
+      "market": "SPREAD",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-29T18:00:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-27T20:12:16Z"
+      }
+    },
+    {
+      "id": "w12_sun_2026_12_was_ari_spread",
+      "gameId": "2026_12_WAS_ARI",
+      "market": "SPREAD",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-29T21:25:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-27T20:12:16Z"
+      }
+    },
+    {
+      "id": "w12_sun_2026_12_bal_hou_spread",
+      "gameId": "2026_12_BAL_HOU",
+      "market": "SPREAD",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-11-29T18:00:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-11-27T20:12:16Z"
       }
     }
   ]

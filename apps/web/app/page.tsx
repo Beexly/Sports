@@ -13,31 +13,31 @@ import { TonightPrimetimeFastDoors } from "@/components/conversion/TonightPrimet
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: { absolute: "Galaxy Sports Edge | Week 12 Black Friday DEN @ PIT & +EV Scanner" },
+  title: { absolute: "Galaxy Sports Edge | Week 12 Sunday NFL Board & +EV Scanner" },
   description:
-    "Week 12 Black Friday DEN @ PIT (Today 3:00 PM ET Prime Video) & Sunday NFL slate, live multi-sport +EV discrepancy scanner, and plain-English pass discipline.",
+    "Week 12 Sunday Main Slate (Sun Nov 29) & MNF CAR @ TB Sniper card, live multi-sport +EV discrepancy scanner, $0 Free Whop War Room, and public graded ledger.",
   openGraph: {
-    title: "Galaxy Sports Edge | Week 12 Black Friday DEN @ PIT & +EV Scanner",
+    title: "Galaxy Sports Edge | Week 12 Sunday NFL Board & +EV Scanner",
     description:
-      "Black Friday DEN @ PIT Pack ($14), Credit-Back Sunday Slate ($39 with code SHARP20), Rest-of-Season ($149), and free top-3 live Pick'em discrepancies on /ev.",
+      "Credit-Back Sunday Slate ($39, drops to $31.20 with code SHARP20), Rest-of-Season ($149), $0 Free Whop War Room, and live Pick'em discrepancies on /ev.",
     url: "https://www.galaxysportsedge.com",
     siteName: "Galaxy Sports Edge",
     type: "website",
     images: [
       {
-        url: "https://www.galaxysportsedge.com/api/og?page=home&v=20261127-bf",
+        url: "https://www.galaxysportsedge.com/api/og?page=home&v=20261129-sun",
         width: 1200,
         height: 630,
-        alt: "Galaxy Sports Edge Black Friday & Sunday Board",
+        alt: "Galaxy Sports Edge Week 12 Sunday NFL Board",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Galaxy Sports Edge | Week 12 Black Friday DEN @ PIT & +EV Scanner",
+    title: "Galaxy Sports Edge | Week 12 Sunday NFL Board & +EV Scanner",
     description:
-      "Black Friday DEN @ PIT ($14), Credit-Back Sunday Slate ($39, code SHARP20), Pro Founding ($39/mo), and free live +EV discrepancies on /ev.",
-    images: ["https://www.galaxysportsedge.com/api/og?page=home&v=20261127-bf"],
+      "Credit-Back Sunday Slate ($39, code SHARP20 -> $31.20), Pro Founding ($39/mo), $0 Free Whop War Room, and free live +EV discrepancies on /ev.",
+    images: ["https://www.galaxysportsedge.com/api/og?page=home&v=20261129-sun"],
   },
 };
 
@@ -70,12 +70,35 @@ export default async function HomePage(): Promise<JSX.Element> {
         Skip to board &amp; slate packs
       </a>
       <main id="main-content" className="relative min-h-screen">
-        <RedlineWorld packs={packs} writeups={writeups} initialStage={2} />
-        <div className="relative z-10 border-t border-mineral bg-carbon px-6 pt-10">
+        {/* Above-the-fold Week 12 Sunday Conversion Bar: eliminates homepage -> /packages funnel drop-off */}
+        <div
+          data-testid="homepage-above-fold-conversion"
+          className="relative z-20 border-b border-mineral bg-carbon px-4 pb-5 pt-4 sm:px-6"
+        >
           <div className="mx-auto max-w-5xl">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-mono uppercase tracking-[0.18em] text-gse-cyan">
+                Galaxy Sports Edge · Week 12 Sunday Desk
+              </span>
+              <nav aria-label="Primary conversion shortcuts" className="flex flex-wrap items-center gap-4 font-mono uppercase tracking-[0.14em]">
+                <a href="/packages#sunday-full-slate-pack" className="font-semibold text-gse-gold hover:text-ion-white">
+                  Sunday Packs
+                </a>
+                <a href="/record" className="text-ion-2 hover:text-ion-white">
+                  Verified Record
+                </a>
+                <a href="/ev" className="text-ion-2 hover:text-ion-white">
+                  Free +EV Scanner
+                </a>
+                <a href="/pricing" className="text-ion-2 hover:text-ion-white">
+                  Pricing
+                </a>
+              </nav>
+            </div>
             <TonightPrimetimeFastDoors surface="home" />
           </div>
         </div>
+        <RedlineWorld packs={packs} writeups={writeups} initialStage={2} />
         <section
           id="doctrine-board"
           data-testid="homepage-doctrine-board"

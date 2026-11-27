@@ -19,6 +19,7 @@ import type {
 } from "@/lib/packages/two-door-offers";
 import { MEMBERSHIP_PLANS } from "@/lib/packages/two-door-offers";
 import { isPackWindowOpen } from "@/lib/packages/current-slate-meta";
+import { capturePostHogEvent } from "@/lib/telemetry/posthog-client";
 
 type CheckoutState = "idle" | "loading" | "error";
 
@@ -29,6 +30,12 @@ function useWhopCheckout() {
   async function startCheckout(payload: Record<string, unknown>) {
     setState("loading");
     setMessage(null);
+    capturePostHogEvent("checkout_cta_clicked", {
+      surface: "packages_card",
+      package_slug: typeof payload.packageSlug === "string" ? payload.packageSlug : null,
+      plan: typeof payload.plan === "string" ? payload.plan : null,
+      credit_back: payload.creditBack === true,
+    });
     try {
       const res = await fetch("/api/packages/checkout", {
         method: "POST",
@@ -43,6 +50,12 @@ function useWhopCheckout() {
         error?: string;
       };
       if (res.ok && data.checkoutEnabled && typeof data.url === "string" && data.url) {
+        capturePostHogEvent("checkout_redirect_ready", {
+          surface: "packages_card",
+          package_slug: typeof payload.packageSlug === "string" ? payload.packageSlug : null,
+          plan: typeof payload.plan === "string" ? payload.plan : null,
+          credit_back: payload.creditBack === true,
+        });
         // Real provider URL only - never a mock.
         window.location.assign(data.url);
         return;
@@ -260,7 +273,9 @@ export function SingleSlateCard({
             {state === "loading"
               ? "Opening checkout…"
               : checkoutOpen
-                ? `Get ${offer.title} · $${(priceCents / 100).toFixed(0)}`
+                ? isSundayFeatured && tier === "credit-back"
+                  ? "Unlock Sunday Credit-Back · $39 (SHARP20 -> $31.20)"
+                  : `Get ${offer.title} · $${(priceCents / 100).toFixed(0)}`
                 : "Checkout closed"}
           </button>
 
@@ -275,9 +290,9 @@ export function SingleSlateCard({
               Checkout for this tier is not open yet: our payment provider is still being
               set up. Nothing has been charged.
             </DisabledNote>
-          ) : !windowOpen ? (
+          ) : !windowOpen || offer.forSale === false ? (
             <DisabledNote>
-              This primetime window has kicked off or closed. Active Thanksgiving ($14), Sunday ($29),
+              This slate window has kicked off or closed. Active Sunday ($29 / $39 Credit-Back)
               and Pro ($39/mo) doors are open.
             </DisabledNote>
           ) : null}

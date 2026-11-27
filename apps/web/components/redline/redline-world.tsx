@@ -24,6 +24,7 @@ import {
 } from "@/lib/writeups/coach-writeup-engine";
 import { PaywallRevealCard } from "@/components/packages/paywall-reveal-card";
 import { STAGE0_VERIFIED_DFS_CORE_POOL } from "@/lib/engine/engine-live-bridge";
+import { capturePostHogEvent } from "@/lib/telemetry/posthog-client";
 import "./redline-world.css";
 
 type Panel = "packs" | "compare" | "board" | "detail" | "purchase" | "dfs" | "slate" | null;
@@ -45,24 +46,24 @@ const LEDGER_LINE = `${LEDGER.verifiedRecord} (${LEDGER.verifiedUnits} - see /re
 const SLATE_WINDOW_LINE = `${ACTIVE_SLATE_META.slateLabel.toUpperCase()} · ${ACTIVE_SLATE_META.matchupsSummary}`;
 
 const SEALED_MAIN_CALLS = [
-  { matchup: "DEN @ PIT", selection: "[SEALED - MEMBER ACCESS] Black Friday Main Line & Totals Review", market: "Black Friday", conf: "68/100", freeTeaser: false },
-  { matchup: "DEN @ PIT", selection: "[SEALED - MEMBER ACCESS] Active Slate Trench & Pace Read", market: "1Q / 1H", conf: "66/100", freeTeaser: false },
-  { matchup: "WEEK 12 SUN", selection: "[SEALED - MEMBER ACCESS] Sunday Main Division Matchup Read", market: "Spread", conf: "70/100", freeTeaser: false },
-  { matchup: "WEEK 12 SUN", selection: "[SEALED - MEMBER ACCESS] Sunday AFC/NFC Total Read", market: "Total", conf: "67/100", freeTeaser: false },
-  { matchup: "DEN @ PIT", selection: "[SEALED - MEMBER ACCESS] Acrisure Weather & Kicking Read", market: "Kicking", conf: "65/100", freeTeaser: false },
+  { matchup: "WEEK 12 SUN", selection: "[SEALED - MEMBER ACCESS] Sunday Main Early Window Spread Read", market: "Spread", conf: "68/100", freeTeaser: false },
+  { matchup: "WEEK 12 SUN", selection: "[SEALED - MEMBER ACCESS] Sunday Main Early Trench & Pace Read", market: "1Q / 1H", conf: "66/100", freeTeaser: false },
+  { matchup: "WEEK 12 SUN", selection: "[SEALED - MEMBER ACCESS] Sunday Afternoon Division Matchup Read", market: "Spread", conf: "70/100", freeTeaser: false },
+  { matchup: "WEEK 12 SUN", selection: "[SEALED - MEMBER ACCESS] Sunday AFC/NFC Weather & Total Read", market: "Total", conf: "67/100", freeTeaser: false },
+  { matchup: "MNF CAR @ TB", selection: "[SEALED - MEMBER ACCESS] Monday Night Primetime Matchup Read", market: "Primetime", conf: "65/100", freeTeaser: false },
 ] as const;
 
 const SEALED_PROPS = [
-  { matchup: "DEN @ PIT", player: "Active Slate Prop #1 (Lead RB Rush Volume, Dobbins OUT)", prop: "[SEALED - MEMBER ACCESS]", conf: "68/100", freeTeaser: false },
-  { matchup: "DEN @ PIT", player: "Active Slate Prop #2 (Primary WR Target Share)", prop: "[SEALED - MEMBER ACCESS]", conf: "67/100", freeTeaser: false },
-  { matchup: "DEN @ PIT", player: "Active Slate Prop #3 (QB Quick-Release Completion Rate)", prop: "[SEALED - MEMBER ACCESS]", conf: "66/100", freeTeaser: false },
-  { matchup: "DEN @ PIT", player: "Active Slate Prop #4 (Edge Pressure Read, Highsmith OUT)", prop: "[SEALED - MEMBER ACCESS]", conf: "69/100", freeTeaser: false },
-  { matchup: "DEN @ PIT", player: "Active Slate Prop #5 (Kicker Outdoor Field Goals Made)", prop: "[SEALED - MEMBER ACCESS]", conf: "65/100", freeTeaser: false },
+  { matchup: "WEEK 12 SUN", player: "Active Slate Prop #1 (Lead RB Rush Volume & Box Count)", prop: "[SEALED - MEMBER ACCESS]", conf: "68/100", freeTeaser: false },
+  { matchup: "WEEK 12 SUN", player: "Active Slate Prop #2 (Primary WR Target Share vs Zone)", prop: "[SEALED - MEMBER ACCESS]", conf: "67/100", freeTeaser: false },
+  { matchup: "WEEK 12 SUN", player: "Active Slate Prop #3 (QB Quick-Release Completion Rate)", prop: "[SEALED - MEMBER ACCESS]", conf: "66/100", freeTeaser: false },
+  { matchup: "WEEK 12 SUN", player: "Active Slate Prop #4 (Edge Pressure & Trench Mismatch)", prop: "[SEALED - MEMBER ACCESS]", conf: "69/100", freeTeaser: false },
+  { matchup: "MNF CAR @ TB", player: "Active Slate Prop #5 (Kicker Outdoor Field Goals Made)", prop: "[SEALED - MEMBER ACCESS]", conf: "65/100", freeTeaser: false },
 ] as const;
 
 const SEALED_SGPS = [
-  { matchup: "Black Friday DEN @ PIT", legs: "[SEALED - MEMBER ACCESS · PICK'EM +EV SLIP BUILDER ON /EV]", odds: "Member Portal" },
-  { matchup: "Week 12 Sunday", legs: "[SEALED - MEMBER ACCESS · CORRELATED GAME-SCRIPT VIEW]", odds: "Member Portal" },
+  { matchup: "Week 12 Sunday Main", legs: "[SEALED - MEMBER ACCESS · PICK'EM +EV SLIP BUILDER ON /EV]", odds: "Member Portal" },
+  { matchup: "MNF CAR @ TB", legs: "[SEALED - MEMBER ACCESS · CORRELATED GAME-SCRIPT VIEW]", odds: "Member Portal" },
 ] as const;
 
 const DFS_CORE_POOL = STAGE0_VERIFIED_DFS_CORE_POOL;
@@ -323,7 +324,14 @@ export function RedlineWorld({
   }, [panel, closePanel]);
 
   const openPurchase = (pack?: PickPackageOffering) => {
-    if (pack) setSelectedSlug(pack.slug);
+    if (pack) {
+      setSelectedSlug(pack.slug);
+      capturePostHogEvent("checkout_cta_clicked", {
+        surface: "redline_gate_card",
+        package_slug: pack.slug,
+        cta_label: "open_pack_drawer",
+      });
+    }
     setPanel("purchase");
   };
   const openFixture = (fixture: CoachGameWriteup) => {
@@ -412,15 +420,39 @@ export function RedlineWorld({
           </div>
 
           <div className="plate-copy plate-a" data-active={stage === 0} data-no-camera>
-            <p className="plate-kicker">REDZONE · WEEK 12 NFL DESK · BLACK FRIDAY DEN @ PIT TODAY</p>
+            <p className="plate-kicker">REDZONE · WEEK 12 NFL DESK · SUNDAY MAIN SLATE (SUN NOV 29)</p>
             <h1>Leave the noise.<br /><em>Enter the field.</em></h1>
             <p>
-              Plain-English NFL picks, player props, Same-Game Parlays, and Black Friday &amp; Sunday DFS cores - all in one unified board.
+              Plain-English NFL picks, player props, Same-Game Parlays, and Sunday DraftKings DFS cores - all in one unified board.
             </p>
             <div className="plate-actions">
-              <button type="button" className="plate-go" onClick={() => goProgress(0.5)}>Enter the field →</button>
-              <a href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true" className="plate-ghost">Credit-Back Sunday · $39</a>
-              <Link href="/packages" className="plate-ghost">All Slate Packs →</Link>
+              <button type="button" className="plate-go" onClick={() => goProgress(0.5)}>Enter the field -&gt;</button>
+              <a
+                href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
+                className="plate-ghost"
+                onClick={() =>
+                  capturePostHogEvent("checkout_cta_clicked", {
+                    surface: "redline_plate_a",
+                    package_slug: "sunday-full-slate-pack",
+                    plan: "credit-back",
+                    cta_label: "credit_back_sunday_39",
+                  })
+                }
+              >
+                Credit-Back Sunday · $39 (SHARP20)
+              </a>
+              <Link
+                href="/packages#sunday-full-slate-pack"
+                className="plate-ghost"
+                onClick={() =>
+                  capturePostHogEvent("packages_funnel_clicked", {
+                    surface: "redline_plate_a",
+                    cta_label: "all_slate_packs",
+                  })
+                }
+              >
+                All Slate Packs -&gt;
+              </Link>
             </div>
           </div>
 
@@ -465,12 +497,23 @@ export function RedlineWorld({
               <div>
                 <p className="plate-kicker">REDZONE STOREFRONT · PUBLIC LEDGER {LEDGER_LINE} · {ACTIVE_SLATE_META.slateLabel.toUpperCase()}</p>
                 <h1>Pick your gate.</h1>
-                <p className="plate-deck">Week 12 Black Friday (DEN @ PIT Today 3:00 PM ET) &amp; Sunday Slate - unlock in one click via Whop or pick a full-slate bundle below.</p>
+                <p className="plate-deck">Week 12 Sunday Main Slate (Sun Nov 29) &amp; MNF CAR @ TB - unlock in one click via Whop or pick a full-slate bundle below.</p>
               </div>
               <div className="overhead-quick-links">
                 <button type="button" className="plate-ghost" onClick={() => setPanel("dfs")}>Preview DFS Lineups &amp; Pool</button>
                 <button type="button" className="plate-ghost" onClick={() => setPanel("slate")}>Preview Sealed Calls &amp; Props</button>
-                <Link href="/packages" className="plate-ghost">Full Pack Catalog →</Link>
+                <Link
+                  href="/packages#sunday-full-slate-pack"
+                  className="plate-ghost"
+                  onClick={() =>
+                    capturePostHogEvent("packages_funnel_clicked", {
+                      surface: "redline_plate_c",
+                      cta_label: "full_pack_catalog",
+                    })
+                  }
+                >
+                  Full Pack Catalog -&gt;
+                </Link>
               </div>
             </div>
             <div
@@ -483,7 +526,15 @@ export function RedlineWorld({
               }}
             >
               <a
-                href="/packages#sunday-full-slate-pack"
+                href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
+                onClick={() =>
+                  capturePostHogEvent("checkout_cta_clicked", {
+                    surface: "redline_plate_c",
+                    package_slug: "sunday-full-slate-pack",
+                    plan: "credit-back",
+                    cta_label: "credit_back_sunday_39_sharp20",
+                  })
+                }
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -498,10 +549,16 @@ export function RedlineWorld({
                   textDecoration: "none",
                 }}
               >
-                Active Slate Packs &amp; Gate →
+                Unlock Sunday Credit-Back · $39 (SHARP20 -&gt; $31.20) -&gt;
               </a>
               <a
-                href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
+                href="/packages#sunday-full-slate-pack"
+                onClick={() =>
+                  capturePostHogEvent("packages_funnel_clicked", {
+                    surface: "redline_plate_c",
+                    cta_label: "active_slate_packs_and_gate",
+                  })
+                }
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -517,10 +574,18 @@ export function RedlineWorld({
                   textDecoration: "none",
                 }}
               >
-                Credit-Back Sunday Slate · $39 (SHARP20) →
+                Active Slate Packs &amp; Gate -&gt;
               </a>
               <a
                 href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                onClick={() =>
+                  capturePostHogEvent("checkout_cta_clicked", {
+                    surface: "redline_plate_c",
+                    package_slug: "season-membership",
+                    plan: "founding-monthly",
+                    cta_label: "pro_founding_39_mo",
+                  })
+                }
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -536,7 +601,7 @@ export function RedlineWorld({
                   textDecoration: "none",
                 }}
               >
-                GSE Pro Founding · $39/mo (NFL + Live /ev) →
+                GSE Pro Founding · $39/mo (NFL + Live /ev) -&gt;
               </a>
             </div>
             <div className="gate-row">

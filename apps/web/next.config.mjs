@@ -129,6 +129,8 @@ const nextConfig = {
         "../../data/published/active_member_delivery_manifest.json",
         "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
         "../../data/engine/week12_thanksgiving_merkle_commitment.json",
+        "../../data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json",
+        "../../data/engine/week12_sunday_merkle_commitment.json",
         "../../data/engine/sniper_merkle_commitment_latest.json",
       ],
       "/picks": [
@@ -136,6 +138,8 @@ const nextConfig = {
         "../../data/published/active_member_delivery_manifest.json",
         "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
         "../../data/engine/week12_thanksgiving_merkle_commitment.json",
+        "../../data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json",
+        "../../data/engine/week12_sunday_merkle_commitment.json",
         "../../data/engine/sniper_merkle_commitment_latest.json",
       ],
       "/pricing": ["../../data/published/active_sniper_card.json"],
@@ -144,6 +148,8 @@ const nextConfig = {
         "../../data/published/active_member_delivery_manifest.json",
         "../../data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
         "../../data/engine/week12_thanksgiving_merkle_commitment.json",
+        "../../data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json",
+        "../../data/engine/week12_sunday_merkle_commitment.json",
         "../../data/engine/sniper_merkle_commitment_latest.json",
       ],
       "/api/engine/connected-workflow": [

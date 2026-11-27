@@ -16,11 +16,12 @@ import {
   SUNDAY_CREDIT_BACK_WHOP_URL,
 } from "@/lib/conversion/week12-primetime-config";
 import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
-import { getActiveSlateMeta, isPackWindowOpen } from "@/lib/packages/current-slate-meta";
+import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 import {
   buildRouteJsonLdGraph,
   serializeJsonLdForScriptTag,
 } from "@/lib/governance/gse_seo_wcag22_and_posthog_516325_pack";
+import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 import { SingleSlateCard, MembershipPlans } from "./_components/two-door-checkout";
 
 export const dynamic = "force-dynamic";
@@ -82,8 +83,9 @@ const FIVE_STAGES: readonly { readonly title: string; readonly body: string }[] 
 export default async function PackagesPage(): Promise<JSX.Element> {
   const gate = await getStage5GateStatus();
   const activeSlate = getActiveSlateMeta();
-  const blackFridayOffer = TWO_DOOR_PACK_OFFERS.find((o) => o.slug === "thanksgiving-5game-pack");
-  const blackFridayOpen = isPackWindowOpen("THANKSGIVING_SLATE") && blackFridayOffer?.forSale !== false;
+  const orderedOffers = [...TWO_DOOR_PACK_OFFERS].sort((a, b) =>
+    a.slug === "sunday-full-slate-pack" ? -1 : b.slug === "sunday-full-slate-pack" ? 1 : 0,
+  );
   const slateAvailability = singleSlateCheckoutAvailability();
   const membershipAvailability = membershipCheckoutAvailability();
   const packagesJsonLd = serializeJsonLdForScriptTag(buildRouteJsonLdGraph("/packages"));
@@ -95,29 +97,35 @@ export default async function PackagesPage(): Promise<JSX.Element> {
         dangerouslySetInnerHTML={{ __html: packagesJsonLd }}
       />
       <Nav />
-      <main id="main-content" className="mx-auto w-full max-w-6xl px-4 pb-24 pt-14 sm:px-6">
+      <main id="main-content" className="mx-auto w-full max-w-6xl px-4 pb-24 pt-12 sm:px-6">
         <header className="border-b border-gse-border pb-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className={`${eyebrow} text-gse-cyan`}>{activeSlate.headerLabel}</p>
-            <a
+            <TrackedCheckoutLink
               href={FREE_WAR_ROOM_WHOP_URL}
               target="_blank"
               rel="noopener noreferrer"
+              eventName="free_war_room_clicked"
+              surface="packages_header"
+              packageSlug="free-war-room"
+              plan="free"
+              ctaLabel="join_free_whop_war_room_header"
               data-testid="free-war-room-cta"
               className="inline-flex min-h-[44px] items-center gap-2 border border-gse-cyan bg-gse-cyan/10 px-4 py-2 font-numerals text-xs font-semibold uppercase tracking-[0.16em] text-gse-cyan transition-colors hover:bg-gse-cyan hover:text-gse-obsidian"
             >
               Join Free Whop War Room · $0
-            </a>
+            </TrackedCheckoutLink>
           </div>
           <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] text-gse-white sm:text-6xl">
             Two doors. One standard.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-ion-1 sm:text-lg">
-            Start free inside the Whop War Room, unlock the featured{" "}
-            <strong className="text-gse-white">$39 Credit-Back Sunday Slate</strong> with code{" "}
-            <strong className="text-gse-gold">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong>, or apply full
-            credit toward the <strong className="text-gse-cyan">$149 Rest-of-Season Pass</strong>{" "}
-            for year-round multi-sport +EV scanning and DraftKings DFS cores.
+            Unlock the featured{" "}
+            <strong className="text-gse-white">$39 Credit-Back Sunday Slate</strong> for{" "}
+            <strong className="text-gse-gold">$31.20</strong> with code{" "}
+            <strong className="text-gse-gold">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong>, start free
+            inside our <strong className="text-gse-cyan">$0 Whop War Room</strong>, or apply full
+            credit toward the <strong className="text-gse-white">$149 Rest-of-Season Pass</strong>.
           </p>
 
           <div
@@ -133,59 +141,80 @@ export default async function PackagesPage(): Promise<JSX.Element> {
                   data-testid="packages-sharp20-badge"
                   className={`${eyebrow} border border-gse-gold bg-gse-gold/15 px-2.5 py-1 font-semibold text-gse-gold`}
                 >
-                  Promo {ACTIVE_PRE_KICKOFF_PROMO_CODE} · Instant Whop Savings
+                  Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} · Drops $39 to $31.20
                 </span>
               </div>
               <span className="font-numerals text-[11px] uppercase tracking-[0.14em] text-ion-1">
-                Upgrade Path: $39 Credit-Back Sunday -&gt; $149 Rest-of-Season + Playoffs
+                Full Sunday credit applies toward $149 Rest-of-Season + Playoffs
               </span>
             </div>
-            <div className="flex flex-wrap gap-2.5">
-              {blackFridayOpen ? (
-                <a
-                  href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
-                  data-whop-plan="plan_7PAdKsKwd0I4e"
-                  className="inline-flex min-h-[44px] items-center bg-gse-gold px-4 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-gse-obsidian hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-plasma"
-                >
-                  Black Friday DEN @ PIT - $14
-                </a>
-              ) : null}
-              <a
+
+            {/* Two clear focal doors: zero competing button wall */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <TrackedCheckoutLink
                 href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
                 data-whop-plan="plan_sJD1XkNEFaPS4"
                 data-whop-url={SUNDAY_CREDIT_BACK_WHOP_URL}
-                className="inline-flex min-h-[44px] items-center bg-gse-cyan px-4 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-gse-obsidian hover:opacity-90"
+                surface="packages_hero"
+                packageSlug="sunday-full-slate-pack"
+                plan="credit-back"
+                ctaLabel="unlock_sunday_credit_back_hero"
+                className="flex min-h-[52px] items-center justify-between bg-gse-gold px-5 py-3 font-numerals text-xs font-bold uppercase tracking-[0.14em] text-gse-obsidian transition hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-plasma"
               >
-                $39 Credit-Back Sunday Slate
-              </a>
-              <a
-                href="/api/packages/checkout?packageSlug=season-membership&plan=rest-of-season"
-                data-whop-plan="plan_uQBNjfb1VOsWu"
-                data-whop-url={REST_OF_SEASON_WHOP_URL}
-                className="inline-flex min-h-[44px] items-center border border-gse-gold bg-gse-gold/15 px-4 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-gse-gold hover:bg-gse-gold hover:text-gse-obsidian"
-              >
-                Upgrade: $149 Rest-of-Season
-              </a>
-              <a
-                href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
-                className="inline-flex min-h-[44px] items-center border border-gse-border px-4 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-gse-white hover:border-gse-cyan"
-              >
-                Pro Founding · $39/mo
-              </a>
-              <Link
-                href="/ev"
-                className="inline-flex min-h-[44px] items-center border border-gse-border px-4 py-2.5 font-numerals text-xs uppercase tracking-[0.14em] text-ion-2 hover:border-gse-cyan hover:text-gse-white"
-              >
-                Free Live /ev
-              </Link>
-              <a
+                <span>Unlock Sunday Credit-Back Pack</span>
+                <span className="ml-3 rounded bg-gse-obsidian/15 px-2 py-0.5 text-[11px] font-bold">
+                  $39 -&gt; $31.20 ({ACTIVE_PRE_KICKOFF_PROMO_CODE})
+                </span>
+              </TrackedCheckoutLink>
+
+              <TrackedCheckoutLink
                 href={FREE_WAR_ROOM_WHOP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center border border-gse-cyan/60 px-4 py-2.5 font-numerals text-xs uppercase tracking-[0.14em] text-gse-cyan hover:bg-gse-cyan/10"
+                eventName="free_war_room_clicked"
+                surface="packages_hero"
+                packageSlug="free-war-room"
+                plan="free"
+                ctaLabel="join_free_whop_war_room_hero"
+                className="flex min-h-[52px] items-center justify-between border border-gse-cyan bg-gse-cyan/15 px-5 py-3 font-numerals text-xs font-bold uppercase tracking-[0.14em] text-gse-cyan transition hover:bg-gse-cyan hover:text-gse-obsidian"
               >
-                $0 Free Whop War Room
-              </a>
+                <span>Join Free Whop War Room</span>
+                <span className="ml-3 text-[11px] font-semibold">
+                  $0 Live Drops &amp; Receipts -&gt;
+                </span>
+              </TrackedCheckoutLink>
+            </div>
+
+            {/* Compact secondary routes */}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-gse-border/70 pt-3 font-numerals text-xs uppercase tracking-[0.12em]">
+              <TrackedCheckoutLink
+                href="/api/packages/checkout?packageSlug=season-membership&plan=rest-of-season"
+                data-whop-plan="plan_uQBNjfb1VOsWu"
+                data-whop-url={REST_OF_SEASON_WHOP_URL}
+                surface="packages_hero_secondary"
+                packageSlug="season-membership"
+                plan="rest-of-season"
+                ctaLabel="rest_of_season_149_hero"
+                className="font-semibold text-gse-gold hover:text-gse-white"
+              >
+                Upgrade: $149 Rest-of-Season -&gt;
+              </TrackedCheckoutLink>
+              <TrackedCheckoutLink
+                href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                surface="packages_hero_secondary"
+                packageSlug="season-membership"
+                plan="founding-monthly"
+                ctaLabel="pro_founding_39_hero"
+                className="font-semibold text-gse-cyan hover:text-gse-white"
+              >
+                Pro Founding · $39/mo -&gt;
+              </TrackedCheckoutLink>
+              <Link href="/record" className="text-ion-2 underline underline-offset-4 hover:text-gse-white">
+                Inspect Public /record
+              </Link>
+              <Link href="/ev" className="text-ion-2 underline underline-offset-4 hover:text-gse-white">
+                Free Live /ev Scanner
+              </Link>
             </div>
           </div>
 
@@ -222,8 +251,37 @@ export default async function PackagesPage(): Promise<JSX.Element> {
           </div>
         </header>
 
+        {/* Door 2 first: Featured Single-Slate Packs right above the fold */}
+        <section id="pack-cards" aria-labelledby="door-2-heading" className="mt-12">
+          <div>
+            <p className={`${eyebrow} text-gse-gold`}>Door 2 · Single-Slate Packs (Featured First)</p>
+            <h2 id="door-2-heading" className="mt-2 font-display text-3xl text-ion-white sm:text-4xl">
+              Choose Your Football Pack ({activeSlate.slateLabel})
+            </h2>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-ion-1">
+              One-time Whop checkout with full upgrade credit toward Rest-of-Season or Pro. Pack
+              checkout opens only when at least one Sniper play clears all five verification stages.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+            {orderedOffers.map((offer) => {
+              const availability = slateAvailability.find((a) => a.offerSlug === offer.slug);
+              return (
+                <SingleSlateCard
+                  key={offer.slug}
+                  offer={offer}
+                  gate={gate}
+                  standardConfigured={availability?.standardConfigured ?? false}
+                  creditBackConfigured={availability?.creditBackConfigured ?? false}
+                />
+              );
+            })}
+          </div>
+        </section>
+
         {/* Door 1: Membership */}
-        <section id="season-membership" aria-labelledby="door-1-heading" className="mt-14">
+        <section id="season-membership" aria-labelledby="door-1-heading" className="mt-16">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div>
               <p className={`${eyebrow} text-ion-2`}>Door 1 · Daily +EV &amp; Full Card</p>
@@ -269,35 +327,6 @@ export default async function PackagesPage(): Promise<JSX.Element> {
             <div className="border-t border-mineral p-6 sm:p-8">
               <MembershipPlans gate={gate} availability={membershipAvailability} />
             </div>
-          </div>
-        </section>
-
-        {/* Door 2: Single-Slate Auto-Rotating Packs (Unified Whop Checkout) */}
-        <section id="pack-cards" aria-labelledby="door-2-heading" className="mt-16">
-          <div>
-            <p className={`${eyebrow} text-ion-2`}>Door 2 · Single-Slate Packs</p>
-            <h2 id="door-2-heading" className="mt-2 font-display text-3xl text-ion-white sm:text-4xl">
-              Choose Your Football Pack ({activeSlate.slateLabel})
-            </h2>
-            <p className="mt-3 max-w-2xl text-base leading-7 text-ion-1">
-              One-time Whop checkout with 72-hour $9 upgrade credit toward Pro. Pack checkout opens
-              only when at least one Sniper play clears all five verification stages.
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-6 lg:grid-cols-3">
-            {TWO_DOOR_PACK_OFFERS.map((offer) => {
-              const availability = slateAvailability.find((a) => a.offerSlug === offer.slug);
-              return (
-                <SingleSlateCard
-                  key={offer.slug}
-                  offer={offer}
-                  gate={gate}
-                  standardConfigured={availability?.standardConfigured ?? false}
-                  creditBackConfigured={availability?.creditBackConfigured ?? false}
-                />
-              );
-            })}
           </div>
         </section>
 

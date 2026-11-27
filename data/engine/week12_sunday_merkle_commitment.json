@@ -1,0 +1,53 @@
+{
+  "schema": "gse_merkle_slate_commitment_v1",
+  "slateKey": "w12_sunday_11game_sniper",
+  "frozenAtUtc": "2026-11-27T20:12:16Z",
+  "committed_count": 5,
+  "merkle_root": "0bb37e67b856174e5800361af633e177b6c65cb0bb5d467dba03be08caaf830e",
+  "leaves": [
+    {
+      "pickId": "w12_sun_2026_12_ne_lac_spread",
+      "canonicalPayload": "2026_12_NE_LAC|SPREAD|NE -2.5|-2.5|-110|STRONG_PLAY|2026-11-29T21:05:00Z",
+      "contentHash": "444711aa0188ae646fe55a3619ca05c54d69c50515dd55f1b6a6667b43b02c2c",
+      "frozenAt": "2026-11-27T20:12:16Z",
+      "kickoffAt": "2026-11-29T21:05:00Z",
+      "grade": "STRONG_PLAY"
+    },
+    {
+      "pickId": "w12_sun_2026_12_nyg_ind_spread",
+      "canonicalPayload": "2026_12_NYG_IND|SPREAD|NYG -6|-6.0|-110|STRONG_PLAY|2026-11-29T18:00:00Z",
+      "contentHash": "ec453b6efa2d8e5a569eafc2ce260a05478dc183f605efe162d4c11178eab799",
+      "frozenAt": "2026-11-27T20:12:16Z",
+      "kickoffAt": "2026-11-29T18:00:00Z",
+      "grade": "STRONG_PLAY"
+    },
+    {
+      "pickId": "w12_sun_2026_12_atl_min_spread",
+      "canonicalPayload": "2026_12_ATL_MIN|SPREAD|ATL +7|7.0|-110|STRONG_PLAY|2026-11-29T18:00:00Z",
+      "contentHash": "991568de922883e8871d35b080235669c7d3a2d3604a10006bb53e3c23967bec",
+      "frozenAt": "2026-11-27T20:12:16Z",
+      "kickoffAt": "2026-11-29T18:00:00Z",
+      "grade": "STRONG_PLAY"
+    },
+    {
+      "pickId": "w12_sun_2026_12_was_ari_spread",
+      "canonicalPayload": "2026_12_WAS_ARI|SPREAD|WAS -6.5|-6.5|-110|STRONG_PLAY|2026-11-29T21:25:00Z",
+      "contentHash": "9fd2dd8d5e46db746f11d2294e36943c3d13e021973914b1088f9f9717d45148",
+      "frozenAt": "2026-11-27T20:12:16Z",
+      "kickoffAt": "2026-11-29T21:25:00Z",
+      "grade": "STRONG_PLAY"
+    },
+    {
+      "pickId": "w12_sun_2026_12_bal_hou_spread",
+      "canonicalPayload": "2026_12_BAL_HOU|SPREAD|BAL +6.5|6.5|-110|STRONG_PLAY|2026-11-29T18:00:00Z",
+      "contentHash": "0881a0824d7c5cb6c040183b7053e1447725aea74deff868c34cfbbaed830e93",
+      "frozenAt": "2026-11-27T20:12:16Z",
+      "kickoffAt": "2026-11-29T18:00:00Z",
+      "grade": "STRONG_PLAY"
+    }
+  ],
+  "targets": {
+    "neon_configured": false,
+    "r2_configured": false
+  }
+}
