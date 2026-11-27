@@ -1315,3 +1315,23 @@ items present. Running corpus total: 14,613 records.
   14,924. Motif spot-verified: 56 lines, 16 keys in
   canonical order, 0 em/en dashes, headline items
   present. Running corpus total: 14,925 records.
+
+## Delta 2026-11-26 X PM (landed 2026-11-26 evening CT)
+
+- File: delta-2026-11-26-x-pm.jsonl (75 records, 64,307 B)
+- Lane: x-for-you. Source report:
+  x-for-you-sweep/reports/2026-11-26-PM.md.
+- All 75 ID-keyed; 0 duplicates skipped.
+- Verdicts: TEST 6, LEARN-ONLY 8, CONTEXT-ONLY 6,
+  WATCH 2, ADOPT 1, INVENTORIED 52.
+- Strongest: GUARD self-improving harness framework;
+  PBP-reproducible behind-LOS throw-rate method
+  (answers the Mahomes 33.6% claim from data);
+  damaged-series conversion feature; Lakens free
+  statistics textbook (ADOPT as reference). One
+  sportsbook-promo inventoried item excluded.
+  Named loss: 95 feed rows author+text only, no
+  status IDs. True unique after this delta: 14,999.
+  Motif spot-verified: 75 lines, 16 keys in canonical
+  order, 0 em/en dashes, headline items present.
+  Running corpus total: 15,000 records.
