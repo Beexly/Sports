@@ -1335,3 +1335,22 @@ items present. Running corpus total: 14,613 records.
   Motif spot-verified: 75 lines, 16 keys in canonical
   order, 0 em/en dashes, headline items present.
   Running corpus total: 15,000 records.
+
+## Delta 2026-11-27 X analytics AM (landed 2026-11-27 morning CT)
+
+- File: delta-2026-11-27-x-analytics-am.jsonl (32 records,
+  30,221 B)
+- Lane: x-analytics. Source: gse-analytics-sweep section-27
+  (2026-11-27 AM; Sports main caabcf1, 21 CSVs).
+- 20 ID-keyed, 12 slug-keyed; 9 duplicates skipped (gap-
+  resolution items already captured by the X lanes:
+  Evans SumerStar values, Composite QB, CIN-WAS recap,
+  Thanksgiving Pie Chart, Flores blitz chart, others).
+- All verdicts INVENTORIED. New: Gridiron Geeks
+  (gridirongeeks.io) free public endpoint with printed
+  EPA/SR/CPOE definitions on nflverse/FTN data; nflmcp
+  CPOE-allowed update; Time To Throw full 32 (NGS).
+  True unique after this delta: 15,031. Motif
+  spot-verified: 32 lines, 16 keys in canonical order,
+  0 em/en dashes, headline items present. Running
+  corpus total: 15,032 records.
