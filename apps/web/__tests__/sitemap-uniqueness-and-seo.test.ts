@@ -33,16 +33,34 @@ function isPureAscii(text: string): boolean {
 }
 
 describe("Wave 5 SEO & Sitemap uniqueness integrity", () => {
-  it("emits zero duplicate URLs in sitemap() and includes /picks, /pricing, /dfs, and /fantasy/dfs exactly once", async () => {
+  it("emits zero duplicate URLs in sitemap() and includes /picks, /pricing, and /fantasy/dfs exactly once", async () => {
     const { default: sitemap } = await import("@/app/sitemap");
     const entries = await sitemap();
     const urls = entries.map((e) => e.url);
 
     expect(new Set(urls).size).toBe(urls.length);
-    for (const route of ["/picks", "/pricing", "/dfs", "/fantasy/dfs"]) {
+    for (const route of ["/picks", "/pricing", "/fantasy/dfs"]) {
       const target = `${SITE_URL}${route}`;
       expect(urls.filter((u) => u === target)).toHaveLength(1);
     }
+  });
+
+  it("lists no URL that next.config redirects (a sitemap entry for a redirect is a crawl error)", async () => {
+    const { default: sitemap } = await import("@/app/sitemap");
+    const { default: nextConfig } = (await import("../../next.config.mjs")) as {
+      default: { redirects: () => Promise<Array<{ source: string; permanent: boolean }>> };
+    };
+    const redirects = await nextConfig.redirects();
+    // Only literal paths can collide with a sitemap URL; skip the legacy
+    // dynamic aliases (":slug", ":path*") that never appear in ROUTES.
+    const literalSources = new Set(
+      redirects.map((r) => r.source).filter((s) => !s.includes(":") && !s.includes("*")),
+    );
+    const urls = (await sitemap()).map((e) => new URL(e.url).pathname);
+    const listed = urls.filter((p) => literalSources.has(p));
+    expect(listed, `sitemap lists redirecting URLs: ${listed.join(", ")}`).toEqual([]);
+    // The retired-intelligence hub is gone from the product entirely.
+    expect(urls.some((p) => p === "/intelligence" || p.startsWith("/intelligence/"))).toBe(false);
   });
 
   it("buildGlobalSearchAndAiJsonLd() defaults to canonical www SITE_URL and valid breadcrumb routes", () => {

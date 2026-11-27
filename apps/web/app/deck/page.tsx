@@ -255,10 +255,10 @@ export default function DeckPage(): JSX.Element {
                   Hear The Beat
                 </Link>
                 <Link
-                  href="/intelligence"
+                  href="/methodology"
                   className="inline-flex items-center gap-2 rounded-xl border border-mineral px-5 py-2.5 text-sm font-semibold text-ion-1 transition-colors hover:border-orbital-cyan hover:text-ion-white"
                 >
-                  Intelligence docs
+                  Methodology docs
                 </Link>
               </div>
             </div>

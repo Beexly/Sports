@@ -48,7 +48,7 @@ describe("Task 5: Sitemap, llms.txt, OG images, and revenue operating ledger", (
       "/packages",
       "/record",
       "/props",
-      "/dfs",
+      "/fantasy/dfs",
       "/partners",
       "/media-kit",
       "/parlay-mri",

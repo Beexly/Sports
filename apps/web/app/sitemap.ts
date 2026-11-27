@@ -56,7 +56,10 @@ const ROUTES: ReadonlyArray<{
   { path: "/packages", priority: 0.85, changeFrequency: "daily" },
   { path: "/record", priority: 0.85, changeFrequency: "daily" },
   { path: "/picks", priority: 0.8, changeFrequency: "daily" },
-  { path: "/dfs", priority: 0.75, changeFrequency: "daily" },
+  // /dfs is a permanent 308 to /fantasy/dfs (the canonical, listed surface) and
+  // /observatory is a retired surface that 307s to /board: a sitemap entry for
+  // either is a "Page with redirect" error in Search Console, so neither is
+  // listed. /fantasy/dfs below is the one canonical DFS URL.
   { path: "/fantasy/dfs", priority: 0.75, changeFrequency: "daily" },
   { path: "/props", priority: 0.75, changeFrequency: "daily" },
   { path: "/standings", priority: 0.75, changeFrequency: "daily" },
@@ -70,7 +73,8 @@ const ROUTES: ReadonlyArray<{
   { path: "/performance", priority: 0.7, changeFrequency: "daily" },
   { path: "/journal", priority: 0.7, changeFrequency: "weekly" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
-  { path: "/observatory", priority: 0.6, changeFrequency: "weekly" },
+  // /observatory is retired from the product (C-332): next.config 307s it to
+  // /board, which is listed below. Listing the redirect wastes crawl budget.
   { path: "/airwave", priority: 0.6, changeFrequency: "weekly" },
   { path: "/vault", priority: 0.6, changeFrequency: "weekly" },
   { path: "/about", priority: 0.5, changeFrequency: "monthly" },
@@ -113,9 +117,11 @@ const ROUTES: ReadonlyArray<{
   { path: "/trends", priority: 0.6, changeFrequency: "daily" },
   { path: "/parlay-mri", priority: 0.7, changeFrequency: "weekly" },
   { path: "/academy", priority: 0.7, changeFrequency: "weekly" },
-  { path: "/intelligence", priority: 0.7, changeFrequency: "weekly" },
-  { path: "/intelligence/engines", priority: 0.5, changeFrequency: "monthly" },
-  { path: "/intelligence/metrics", priority: 0.5, changeFrequency: "monthly" },
+  // The /intelligence hub was removed from the product (Garrett-ordered,
+  // 239fb0143). Its surviving children are gated internal surfaces
+  // (/intelligence/metrics behind METRICS_PUBLIC) or an under-construction
+  // placeholder (/intelligence/engines), so none of them belongs in a public
+  // sitemap -- a flag flip would turn a listed URL into a 404.
   { path: "/optimizer", priority: 0.5, changeFrequency: "weekly" },
   { path: "/players", priority: 0.7, changeFrequency: "daily" },
   { path: "/nflverse", priority: 0.6, changeFrequency: "weekly" },

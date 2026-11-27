@@ -8,16 +8,32 @@ import {
   computeXLearnerPromoUpliftScore,
 } from "../../../../lib/marketing/marketing-science-conversion-engine";
 
+/**
+ * Storefront framing probe (historically the "Thursday conversion pack").
+ *
+ * This endpoint is NOT a picks surface and must never read like one. The prior
+ * version shipped a hardcoded matchup ("KC @ BUF") plus invented market prices
+ * -- modelProb 0.59 / 0.70 against a 0.50 "de-vigged" probability, 9% and 20%
+ * edges, `publishAllowed: true` -- on a public, unauthenticated URL days after
+ * that game had been played. AGENTS.md bans all three: zero fake data on public
+ * surfaces, no claimed edge above the 12% quarantine band, and no hardcoded
+ * Week strings when ACTIVE_SLATE_META resolves the slate.
+ *
+ * It now derives the window from the live slate calendar, returns no market
+ * probabilities or edges at all, and marks every row `publishAllowed: false`.
+ * The only math it computes is the marketing-science framing, which is a
+ * deterministic function of the labels below and carries no sports claim.
+ */
 export async function GET() {
   const slate = getActiveSlateMeta();
   const slateLabel = slate.slateLabel;
 
   const hedonicFraming = computeThalerHedonicBundleFraming(
     [
-      { label: `${slateLabel} $39 Credit-Back Sunday Slate & Full Market Board`, standaloneValueUsd: 39 },
-      { label: `${slateLabel} KC @ BUF $9 Showdown & Primetime Core Packet`, standaloneValueUsd: 19 },
+      { label: `${slateLabel} Single-Slate Pack & Full Market Board`, standaloneValueUsd: 39 },
+      { label: `${slateLabel} Primetime Core Packet`, standaloneValueUsd: 19 },
       { label: "Rest-of-Season All-Access Upgrade Credit ($149 Pass)", standaloneValueUsd: 49 },
-      { label: "Stage-5 Sniper Discipline & Active Roster Exclusions", standaloneValueUsd: 12 },
+      { label: "Stage-5 Discipline & Active Roster Exclusions", standaloneValueUsd: 12 },
     ],
     9.0,
     49.0,
@@ -32,15 +48,17 @@ export async function GET() {
 
   const emailDispatch = buildSahniPersonalizedEmailDispatch(
     "Member",
-    "KC @ BUF",
+    slate.matchupsSummary,
     PUBLIC_RECORD_LINE,
-    `${slateLabel} KC @ BUF Free Game-Environment Brief + Locked Member Slate & Showdown Lineups`,
+    `${slateLabel} free game-environment read + locked member board`,
   );
 
   return NextResponse.json({
-    status: "LIVE_READY",
-    generatedAt: "2026-11-26T16:00:00-06:00",
+    status: "FRAMING_ONLY",
+    generatedAt: new Date().toISOString(),
     slateLabel,
+    slateWindowLabel: slate.slateWindowLabel,
+    tnfMatchup: slate.tnfMatchup,
     officialRecord: {
       wins: verifiedLedger.official.wlp.wins,
       losses: verifiedLedger.official.wlp.losses,
@@ -49,46 +67,15 @@ export async function GET() {
       netUnits: verifiedLedger.official.units.total,
       recordDisplay: PUBLIC_RECORD_LINE,
     },
-    tnfMatchup: "KC @ BUF",
-    stage0ActiveStarters: {
-      kcQb1: "Patrick Mahomes",
-      kcTe1: "Travis Kelce",
-      bufQb1: "Josh Allen",
-      bufRb1: "James Cook",
-      blockedInactives: [],
-      verificationNote:
-        "Stage-0 starter alignment active for Week 12 Thanksgiving & Sunday Slate; official pregame inactive locks enforced before kickoff.",
-    },
-    decisivePlays: [
-      {
-        market: "Game Environment Brief (Free Public Read)",
-        selection:
-          "KC @ BUF neutral pace, pressure-answer rate, and red-zone conversion environment read (Zero Free Paid Picks Leaked)",
-        modelProb: 0.59,
-        devigMarketProb: 0.5,
-        edgePct: 9.0,
-        confidenceScore: "62/100",
-        publishAllowed: true,
-      },
-      {
-        market: `${slateLabel} Locked Member Board ($9 Showdown / $39 Credit-Back Sunday Slate / $149 Rest-of-Season)`,
-        selection:
-          "LOCKED BEHIND MEMBER ACCESS (Full Market Board, Play-To Price Ceilings, $39 Credit-Back Sunday Slate & $149 Rest-of-Season Upgrade Path)",
-        modelProb: 0.7,
-        devigMarketProb: 0.5,
-        edgePct: 20.0,
-        confidenceScore: "70/100",
-        publishAllowed: true,
-      },
-    ],
+    // No starter or inactive claims are made here: depth charts and inactives
+    // are Stage 0's job on the picks surface, not a marketing endpoint's.
+    stage0ActiveStarters: null,
+    publishingNote:
+      "Nothing is published from this endpoint. Picks and prices live on /picks behind the Stage-5 gate; this route only reports storefront framing math.",
+    decisivePlays: [],
     conformalPassGrades: [
       {
-        selection: "Main-market margins inside noise band remain marked PASS pending pre-kickoff confirmation",
-        decision: "PASS",
-        publishAllowed: false,
-      },
-      {
-        selection: "All unpriced member prop markets held behind verified checkout paywall",
+        selection: "No selection is offered or implied by this endpoint",
         decision: "PASS",
         publishAllowed: false,
       },
