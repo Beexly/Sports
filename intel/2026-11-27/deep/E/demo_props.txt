@@ -1,0 +1,24 @@
+league priors: points=15.76, rebounds=7.67
+A Reese shrunk rebound rate: 8.882/g (raw 10.871, prior 7.667)
+A Reese / rebounds  lam=10.630 (negbin alpha=0.06) mult=1.197
+  line  P(over)  P(push)         book         fair  edge o/u        EV o/u  kelly  bet
+   7.5   0.7625   0.0000          -/-    -321/+321 +0.000/+0.000 +0.000/+0.000  0.000  pass
+   8.5   0.6711   0.0000    -190/+165    -177/+177 +0.032/-0.032 +0.024/-0.128  0.012  over
+   9.5   0.5734   0.0000    +105/-125    +115/-115 +0.107/-0.107 +0.176/-0.232  0.042  over
+  10.5   0.4759   0.0000    -130/+110    -120/+120 -0.069/+0.069 -0.158/+0.101  0.023  under
+  11.5   0.3838   0.0000    +150/-175    +162/-162 +0.002/-0.002 -0.041/-0.032  0.000  pass
+
+best: line 9.5 over EV +0.1756 kelly 0.0418
+
+-- fit on 60-game history drawn from a known NB(8.5, alpha=0.30) --
+true lam=8.500 alpha=0.3000 | recovered lam=8.817 se=0.675 alpha=0.2380 p(alpha>0)=3.89e-15 overdispersed=True
+variance: obs=29.88 model=27.32 poisson=8.82
+P(over 8.5)=0.4576 under the fitted negative binomial
+
+-- calibration on a synthetic holdout --
+ bucket    pred     n     obs     gap
+   0.35   0.393     1   0.000  -0.393
+   0.45   0.473   275   0.476  +0.003
+   0.55   0.550  1033   0.553  +0.003
+   0.65   0.623   191   0.565  -0.057
+Brier=0.24852 logloss=0.69025 ECE=0.01025
