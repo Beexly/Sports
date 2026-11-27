@@ -30,7 +30,7 @@ def schema(db):
     db.commit()
 
 
-def kalshi_markets(limit=400):
+def kalshi_markets(limit=150):
     out = []
     for series in ("KXNFLSPREAD", "KXNFLTOTAL", "KXNBASPREAD", "KXNBATOTAL", "KXNHLSPREAD", "KXNHLTOTAL"):
         try:
@@ -47,6 +47,37 @@ def kalshi_markets(limit=400):
                 if len(out) >= limit:
                     return out
     return out
+
+
+def poly_markets(limit=150):
+    """Resolve Polymarket CLOB token ids for recent markets we already hold prices for."""
+    out = []
+    try:
+        rows = get(f"{GAMMA}/markets?limit={limit}&closed=false&order=volume24hr&ascending=false")
+    except Exception:
+        return out
+    for m in rows or []:
+        toks = json.loads(m.get("clobTokenIds") or "[]")
+        if toks:
+            out.append(("polymarket", m["id"], toks[0]))
+    return out
+
+
+def poll_poly(db, tok, market):
+    try:
+        b = get(f"{CLOB}/book?token_id={tok}")
+    except Exception:
+        return 0
+    bids, asks = b.get("bids") or [], b.get("asks") or []
+    if not bids and not asks:
+        return 0
+    ts = int(time.time())
+    bid = float(bids[0]["price"]) if bids else None
+    ask = float(asks[0]["price"]) if asks else None
+    db.execute("INSERT INTO tape VALUES(?,?,?,?,?,?,?,?,?)",
+               (ts, "polymarket", market, market, "yes", bid, ask,
+                float(bids[0]["size"]) if bids else None, float(asks[0]["size"]) if asks else None))
+    return 1
 
 
 def poll_kalshi(db, mk):
@@ -74,7 +105,7 @@ def main():
     a = ap.parse_args()
     db = sqlite3.connect(DB)
     schema(db)
-    markets = kalshi_markets()
+    markets = kalshi_markets() + poly_markets()
     print(f"tracking {len(markets)} markets, interval {a.interval}s", flush=True)
     end = time.time() + a.minutes * 60
     i = rows = 0
@@ -83,6 +114,8 @@ def main():
         for venue, ev, mk in chunk:
             if venue == "kalshi":
                 rows += poll_kalshi(db, mk)
+            elif venue == "polymarket":
+                rows += poll_poly(db, mk, ev)
         db.commit()
         i = (i + a.batch) % len(markets)
         print(f"t={int(time.time())} rows={rows}", flush=True)
