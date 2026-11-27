@@ -256,3 +256,41 @@ class TestSqliteSteamDetector:
         assert res_floored["precision"] >= 0.85
         assert res_floored["recall"] >= 0.70
         assert res_floored["precision"] > res_unfloored["precision"]
+
+
+class TestLearningLoopAndPackageContracts:
+    def test_package_exports_canonical_market_api(self):
+        from intelligence.markets import (
+            CountingPropPricer as PkgPricer,
+            SqliteSteamDetector as PkgDetector,
+            fit_overdispersion_lrt as pkg_fit_lrt,
+            shin_devig as pkg_shin,
+        )
+
+        assert PkgPricer is CountingPropPricer
+        assert PkgDetector is SqliteSteamDetector
+        assert pkg_fit_lrt is fit_overdispersion_lrt
+        assert pkg_shin is shin_devig
+
+    def test_permanent_lessons_ledger_includes_2026_11_27_rules(self):
+        import json
+        from pathlib import Path
+
+        ledger_path = Path(__file__).resolve().parents[3] / "data" / "engine" / "lessons_learned_permanent_ledger.jsonl"
+        assert ledger_path.is_file()
+        rows = [json.loads(line) for line in ledger_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        required_keys = {"lesson_id", "rule_number", "discovered_date", "title", "root_cause", "permanent_fix", "severity"}
+        by_rule = {}
+        seen_ids = set()
+        for r in rows:
+            lid = r["lesson_id"]
+            assert lid not in seen_ids
+            seen_ids.add(lid)
+            rn = int(r.get("rule_number") or 0)
+            if rn >= 81:
+                assert required_keys.issubset(r.keys())
+                by_rule[rn] = r
+        for rn in range(81, 87):
+            assert rn in by_rule
+            assert by_rule[rn]["discovered_date"] == "2026-11-27"
+            assert by_rule[rn]["lesson_id"] == f"LL-2026-11-27-{rn:03d}"

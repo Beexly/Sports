@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -75,6 +75,8 @@ class SniperCandidate:
     catalyzed_under: bool = False
     roster_fresh_verified: bool = True
     environment: str = "outdoor"
+    lesson_vetoes: Tuple[str, ...] = ()
+    cross_layer_ci_penalty: float = 0.0
 
 
 def evaluate_sniper_candidate(
@@ -87,20 +89,29 @@ def evaluate_sniper_candidate(
     if not cand.roster_fresh_verified:
         reasons.append("QUARANTINE_STALE_ROSTER")
 
+    for veto in cand.lesson_vetoes or ():
+        v_clean = str(veto).strip()
+        if v_clean:
+            reasons.append(f"VETO_LESSON_FIREWALL:{v_clean}")
+
     claimed_edge = cand.p_mean - cand.market_fair_prob
     if claimed_edge > max_claimed_edge:
         reasons.append(f"QUARANTINE_EXTREME_DIVERGENCE:{claimed_edge:.4f}>{max_claimed_edge:.4f}")
 
     breakeven = american_odds_to_breakeven(cand.american_odds)
-    conservative_edge_vs_vig = cand.p_low_90 - breakeven
+    ci_penalty = max(0.0, float(cand.cross_layer_ci_penalty or 0.0))
+    effective_p_low_90 = max(0.0, cand.p_low_90 - ci_penalty)
+    conservative_edge_vs_vig = effective_p_low_90 - breakeven
     if conservative_edge_vs_vig < min_low_ci_edge:
-        reasons.append(f"FAIL_DROPCONNECT_CI_GATE:{cand.p_low_90:.4f}<{breakeven + min_low_ci_edge:.4f}")
+        reasons.append(f"FAIL_DROPCONNECT_CI_GATE:{effective_p_low_90:.4f}<{breakeven + min_low_ci_edge:.4f}")
 
     return {
         "approved": len(reasons) == 0,
         "reasons": reasons,
         "claimed_edge": round(claimed_edge, 4),
         "breakeven_prob": round(breakeven, 4),
+        "effective_p_low_90": round(effective_p_low_90, 4),
+        "cross_layer_ci_penalty": round(ci_penalty, 4),
         "conservative_edge_vs_vig": round(conservative_edge_vs_vig, 4),
     }
 

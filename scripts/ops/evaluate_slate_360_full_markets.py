@@ -36,6 +36,10 @@ from scripts.calibration.calibrate_360_prop_families_walkforward import (  # noq
 from intelligence.portfolio.correlated_card_optimizer import (  # noqa: E402
     construct_uncorrelated_game_card,
 )
+from intelligence.markets.nb2_prop_pricing_and_steam_detector import (  # noqa: E402
+    american_to_decimal as _mkt_american_to_decimal,
+    shin_devig as _mkt_shin_devig,
+)
 from scripts.ops.enforce_stage0_roster_and_board_allowlist import (  # noqa: E402
     assert_zero_roster_contamination,
 )
@@ -98,7 +102,13 @@ def _devig_two_way(over_odds: Any, under_odds: Any) -> tuple[float, float] | Non
     tot = p_o + p_u
     if tot <= 0.0:
         return None
-    return (p_o / tot, p_u / tot)
+    try:
+        dec_o = _mkt_american_to_decimal(float(over_odds))
+        dec_u = _mkt_american_to_decimal(float(under_odds))
+        res = _mkt_shin_devig(dec_o, dec_u)
+        return (float(res["p_a"]), float(res["p_b"]))
+    except Exception:
+        return (p_o / tot, p_u / tot)
 
 
 def _to_playable_american(prob: float) -> int:
