@@ -29,13 +29,13 @@
       "id": "cron-health-alert-scheduled",
       "type": "file_contains",
       "path": "vercel.json",
-      "mustInclude": ["/api/cron/health-alert", "*/15 * * * *"]
+      "mustInclude": ["/api/cron/health-alert", "*/15 0-7,13-23 * * *"]
     },
     {
       "id": "cron-refresh-player-stats-scheduled",
       "type": "file_contains",
       "path": "vercel.json",
-      "mustInclude": ["/api/cron/refresh-player-stats", "0,30 * * * *"]
+      "mustInclude": ["/api/cron/refresh-player-stats", "0,30 0-7,13-23 * * *"]
     },
     {
       "id": "vercel-embed-frame-ancestors",

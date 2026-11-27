@@ -26,7 +26,12 @@ import { db } from "@sports/db";
 import {
   supersedeUnpublishedPendingPick,
 } from "./supersede-unpublished-pick.js";
-import { publicationAllowed, futurePickPublishable } from "./publication-gate.js";
+import {
+  evaluateFuturePickPublication,
+  evaluatePublication,
+  futurePickPublishable,
+  publicationAllowed,
+} from "./publication-gate.js";
 import {
   OddsApiClient,
   DataNormalizer,
@@ -1446,6 +1451,7 @@ export async function processSport(
     const scoredPicks = scoreGames(oddsInputs, fetchedAt);
     let picksGenerated = 0;
     const publishedGameIds = new Set<string>();
+    const evaluatedPickGameIds = new Set<string>();
 
     // WP-0 hard write gate: DB game id -> kickoff, so the future-pick receipt
     // rule can prove the Q3a historical exemption per row.
@@ -1572,6 +1578,25 @@ export async function processSport(
         );
       }
 
+      const pubDecision = evaluatePublication();
+      const futureDecision = evaluateFuturePickPublication({
+        factorBreakdown: pick.factorBreakdown,
+        generatedAt: new Date(),
+        gameDataFreshnessAt: pick.dataFreshnessAt,
+        gameCommenceTime: kickoffByGameId.get(pick.gameId),
+      });
+      const createIsPublished =
+        isPublic === true &&
+        publicationAllowed() &&
+        pubDecision.allowed &&
+        futurePickPublishable({
+          factorBreakdown: pick.factorBreakdown,
+          generatedAt: new Date(),
+          gameDataFreshnessAt: pick.dataFreshnessAt,
+          gameCommenceTime: kickoffByGameId.get(pick.gameId),
+        }) &&
+        futureDecision.allowed;
+
       // The CREATE payload — shared by both fresh-mint paths below: the normal
       // empty-slot create, and the supersede create (an unpublished PENDING
       // slot-holder was voided through the settlement outbox and the slot is
@@ -1590,15 +1615,7 @@ export async function processSport(
         // reads passed:false today, so this is false in production until the
         // owner opens it. Previously this line omitted the flag entirely and
         // the schema default (true) published every pick.
-        isPublished:
-          isPublic === true &&
-          publicationAllowed() &&
-          futurePickPublishable({
-            factorBreakdown: pick.factorBreakdown,
-            generatedAt: new Date(),
-            gameDataFreshnessAt: pick.dataFreshnessAt,
-            gameCommenceTime: kickoffByGameId.get(pick.gameId),
-          }),
+        isPublished: createIsPublished,
         // CLV lock snapshot — the line/price we ACTUALLY published at, captured
         // once at creation. Absent from the updateMany above, so the refresh
         // cycle can never overwrite it. `Pick.line` is now frozen alongside it
@@ -1624,6 +1641,7 @@ export async function processSport(
       };
 
       let upsertedPick: { id: string };
+      let persistedIsPublished = createPickData.isPublished;
       if (
         existingPick &&
         existingPick.result === "PENDING" &&
@@ -1670,6 +1688,7 @@ export async function processSport(
               },
             });
           }
+          persistedIsPublished = createPickData.isPublished;
         } else {
           // Lost the race: the row left the PENDING+unpublished state before
           // our scoped void could take it — a settle/void lane now owns it and
@@ -1681,10 +1700,12 @@ export async function processSport(
               `the void; keeping it this cycle`
           );
           upsertedPick = { id: existingPick.id };
+          persistedIsPublished = existingPick.isPublished;
         }
       } else if (existingPick && existingPick.result !== "PENDING") {
         // Frozen — leave the settled pick exactly as graded.
         upsertedPick = { id: existingPick.id };
+        persistedIsPublished = existingPick.isPublished;
       } else if (
         existingPick &&
         pickSelectionSide(pick.pickType, existingPick.selection) !==
@@ -1703,6 +1724,7 @@ export async function processSport(
             "Published picks are never silently reversed."
         );
         upsertedPick = { id: existingPick.id };
+        persistedIsPublished = existingPick.isPublished;
       } else {
         // Race-safe upsert (GSE-SEC-043): scope the UPDATE to result:"PENDING"
         // so a concurrent settle cannot have its freshly-graded result overwritten
@@ -1731,52 +1753,86 @@ export async function processSport(
           // Updated an existing PENDING pick — resolve its id for the snapshot
           // below. existingPick came from the findUnique above; if a concurrent
           // refresh created the row between findUnique and updateMany, re-fetch.
-          upsertedPick = existingPick
-            ? { id: existingPick.id }
-            : {
-                id: (
-                  await db.pick.findUnique({
-                    where: {
-                      gameId_pickType: {
-                        gameId: pick.gameId,
-                        pickType: pick.pickType,
-                      },
-                    },
-                    select: { id: true },
-                  })
-                )!.id,
-              };
+          if (existingPick) {
+            upsertedPick = { id: existingPick.id };
+            persistedIsPublished = existingPick.isPublished;
+          } else {
+            const refetched = await db.pick.findUnique({
+              where: {
+                gameId_pickType: {
+                  gameId: pick.gameId,
+                  pickType: pick.pickType,
+                },
+              },
+              select: { id: true, isPublished: true },
+            });
+            upsertedPick = { id: refetched!.id };
+            persistedIsPublished = refetched?.isPublished ?? false;
+          }
         } else if (existingPick && existingPick.result !== "PENDING") {
           // Frozen by settlement between our findUnique and here — leave it graded.
           // (The skip at the top of the loop handles the common path; this guards the race.)
           upsertedPick = { id: existingPick.id };
+          persistedIsPublished = existingPick.isPublished;
         } else {
           // No existing PENDING pick — create one. Create sets origin fields
           // (ingestionRunId, isBootstrap, isFeatured) and write-once locks.
           upsertedPick = await db.pick.create({ data: createPickData });
+          persistedIsPublished = createPickData.isPublished;
         }
       }
       picksGenerated++;
-      publishedGameIds.add(pick.gameId);
-      gateDecisionsToPersist.push({
-        gameId: pick.gameId,
-        pickId: upsertedPick.id,
-        status: "PUBLISHED",
-        reasonCode: "PUBLISHED",
-        reason: `Published ${pick.pickType} pick (${pick.selection} ${pick.line > 0 ? `+${pick.line}` : pick.line}) with confidence ${pick.confidence}`,
-        confidence: pick.confidence,
-        edgeIndex: pick.edgeScore,
-        modelVersion: pick.modelVersion,
-        isBootstrap,
-        evaluatedAt: fetchedAt,
-        evidenceRefs: {
-          pickType: pick.pickType,
-          selection: pick.selection,
-          line: pick.line,
-          bookmakerCount: pick.bookmakerCount,
-          pickGrade: pick.pickGrade,
-        },
-      });
+      if (persistedIsPublished === true) {
+        publishedGameIds.add(pick.gameId);
+        gateDecisionsToPersist.push({
+          gameId: pick.gameId,
+          pickId: upsertedPick.id,
+          status: "PUBLISHED",
+          reasonCode: "PUBLISHED",
+          reason: `Published ${pick.pickType} pick (${pick.selection} ${pick.line > 0 ? `+${pick.line}` : pick.line}) with confidence ${pick.confidence}`,
+          confidence: pick.confidence,
+          edgeIndex: pick.edgeScore,
+          modelVersion: pick.modelVersion,
+          isBootstrap,
+          evaluatedAt: fetchedAt,
+          evidenceRefs: {
+            pickType: pick.pickType,
+            selection: pick.selection,
+            line: pick.line,
+            bookmakerCount: pick.bookmakerCount,
+            pickGrade: pick.pickGrade,
+            isPublished: true,
+          },
+        });
+      } else {
+        evaluatedPickGameIds.add(pick.gameId);
+        const blockedBy = [
+          ...(isPublic !== true ? ["PUBLIC_PICKS_ENABLED gate closed"] : []),
+          ...pubDecision.blockedBy,
+          ...futureDecision.blockedBy,
+        ];
+        gateDecisionsToPersist.push({
+          gameId: pick.gameId,
+          pickId: upsertedPick.id,
+          status: "GATED",
+          reasonCode: "PUBLICATION_GATE_HELD",
+          reason: `Pick held unpublished (${pick.pickType} ${pick.selection}): ${blockedBy.join("; ") || "publication gate closed"}`.slice(0, 240),
+          confidence: pick.confidence,
+          edgeIndex: pick.edgeScore,
+          modelVersion: pick.modelVersion,
+          isBootstrap,
+          evaluatedAt: fetchedAt,
+          evidenceRefs: {
+            pickType: pick.pickType,
+            selection: pick.selection,
+            line: pick.line,
+            bookmakerCount: pick.bookmakerCount,
+            pickGrade: pick.pickGrade,
+            isPublished: false,
+            blockedBy,
+          },
+        });
+      }
 
       // Capture PickSignalSnapshot — immutable record of signal state at prediction time.
       // Created ONCE (update:{} ensures existing snapshots are never overwritten).
@@ -1927,9 +1983,9 @@ export async function processSport(
       }
     }
 
-    // Record audit decisions for games evaluated in oddsInputs that produced no published pick
+    // Record audit decisions for games evaluated in oddsInputs that produced no pick decision
     for (const input of oddsInputs) {
-      if (!publishedGameIds.has(input.gameId)) {
+      if (!publishedGameIds.has(input.gameId) && !evaluatedPickGameIds.has(input.gameId)) {
         const isThin = (input.bookmakerOdds?.length ?? 0) < 2;
         gateDecisionsToPersist.push({
           gameId: input.gameId,

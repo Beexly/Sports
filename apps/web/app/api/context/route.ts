@@ -122,7 +122,7 @@ async function fetchEspnLiveFallback(): Promise<RawContextSnapshot> {
     if (st in statusCounts) {
       statusCounts[st] = (statusCounts[st] ?? 0) + 1;
     } else {
-      statusCounts.OTHER += 1;
+      statusCounts.OTHER = (statusCounts.OTHER ?? 0) + 1;
     }
     const indoor = Boolean(comp?.venue?.indoor);
     return {

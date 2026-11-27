@@ -82,6 +82,15 @@ const config: Config = {
         "alarm-on-light":        "#9A4D00",
         "caution-on-light":      "#9A4D00",
 
+        gse: {
+          obsidian: "#0B0F19",
+          cyan: "#00E5FF",
+          gold: "#F5B700",
+          white: "#F8FAFC",
+          surface: "#121826",
+          border: "#1E293B",
+        },
+
         // ── FIELD EMBER — the single action accent ──────
         plasma: {
           DEFAULT: "#FF4D2E",

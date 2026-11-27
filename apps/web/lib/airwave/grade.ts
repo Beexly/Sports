@@ -13,13 +13,26 @@
  * never technically "wrong".
  */
 
-import { wilsonInterval } from "@sports/prediction-engine";
 import type {
   ConfidenceBand,
   Pundit,
   PunditClaim,
   PunditScorecard,
 } from "./types";
+
+function clamp01(x: number): number {
+  return Math.max(0, Math.min(1, x));
+}
+
+function wilsonInterval(p: number, n: number, z = 1.96): { low: number; high: number } {
+  if (n <= 0) return { low: 0, high: 1 };
+  const pp = clamp01(p);
+  const z2 = z * z;
+  const denom = 1 + z2 / n;
+  const center = (pp + z2 / (2 * n)) / denom;
+  const margin = (z / denom) * Math.sqrt((pp * (1 - pp)) / n + z2 / (4 * n * n));
+  return { low: clamp01(center - margin), high: clamp01(center + margin) };
+}
 
 /**
  * Minimum DECIDED calls (hits + misses) before a hit rate may be published as

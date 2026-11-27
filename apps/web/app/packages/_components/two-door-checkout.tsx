@@ -128,7 +128,10 @@ export function SingleSlateCard({
   standardConfigured,
   creditBackConfigured,
 }: SingleSlateCardProps) {
-  const [tier, setTier] = useState<"standard" | "credit-back">("standard");
+  const isSundayFeatured = offer.slateKey === "sunday-full-slate";
+  const [tier, setTier] = useState<"standard" | "credit-back">(
+    isSundayFeatured ? "credit-back" : "standard",
+  );
   const { state, message, startCheckout } = useWhopCheckout();
 
   const priceCents = tier === "credit-back" ? offer.creditBackPriceCents : offer.standardPriceCents;
@@ -150,8 +153,17 @@ export function SingleSlateCard({
     >
       <header className="border-b border-mineral p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className={`${eyebrow} text-plasma`}>{offer.badge}</span>
-          <span className={`${eyebrow} text-ion-2`}>Door 2 · Single slate</span>
+          <span className={`${eyebrow} text-gse-cyan`}>{offer.badge}</span>
+          {isSundayFeatured ? (
+            <span
+              data-testid="sharp20-promo-badge"
+              className={`${eyebrow} border border-gse-gold bg-gse-gold/10 px-2 py-0.5 font-semibold text-gse-gold`}
+            >
+              Code SHARP20
+            </span>
+          ) : (
+            <span className={`${eyebrow} text-ion-2`}>Door 2 · Single slate</span>
+          )}
         </div>
         <h3 className="mt-3 font-display text-2xl text-ion-white sm:text-3xl">
           {offer.title}
@@ -196,7 +208,11 @@ export function SingleSlateCard({
 
         {/* Plain-language protection terms */}
         <div className="mt-4 border border-mineral bg-obsidian p-4">
-          <p className={`${eyebrow} text-ion-white`}>Store-credit protection · credit-back tier</p>
+          <p className={`${eyebrow} text-ion-white`}>
+            {isSundayFeatured
+              ? "Credit-Back Sunday Slate · Full $39 upgrade path to $149 Rest-of-Season"
+              : "Store-credit protection · credit-back tier"}
+          </p>
           <p className="mt-2 text-sm leading-6 text-ion-1">{offer.protectionCopy}</p>
         </div>
 
@@ -319,7 +335,7 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
                   ? "Founding rate · Pro"
                   : plan.id === "standard-monthly"
                     ? "Elite full suite"
-                    : "Rest of season"}
+                    : "Rest of season · Best upgrade"}
               </span>
               <span className="mt-1.5 block font-numerals text-2xl font-semibold tabular-nums">
                 ${(plan.priceCents / 100).toFixed(2).replace(/\.00$/, "")}
@@ -332,7 +348,7 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
                   ? "Live +EV Scanner + Sniper 5 + DK DFS"
                   : plan.id === "standard-monthly"
                     ? "Full +EV board + Correlated Slips + MME"
-                    : "Rest of season + NFL Playoffs"}
+                    : "One-time + Playoffs · Apply $39 Sunday Credit-Back"}
               </span>
               {state === "loading" && activePlan === plan.id && (
                 <span className="mt-1 block text-xs">Opening checkout…</span>

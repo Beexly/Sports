@@ -28,6 +28,12 @@ export const WHOP_CHECKOUT_PLAN_MAP: Record<
     priceLabel: "$29",
     title: "Week 12 Sunday Main Slate Pack",
   },
+  "sunday-full-slate-credit-back": {
+    planId: "plan_sJD1XkNEFaPS4",
+    checkoutUrl: "https://whop.com/checkout/plan_sJD1XkNEFaPS4",
+    priceLabel: "$39",
+    title: "Sunday Full Slate Pack Credit-Back ($39)",
+  },
   "gse-pro-founding": {
     planId: "plan_38ybjdK4BU88I",
     checkoutUrl: "https://whop.com/checkout/plan_38ybjdK4BU88I",
@@ -67,6 +73,9 @@ export const WHOP_CHECKOUT_PLAN_MAP: Record<
 };
 
 export const FREE_PROOF_ROOM_WHOP_URL = "https://whop.com/checkout/plan_vrJX4trKVp9Qs";
+export const FREE_WAR_ROOM_WHOP_URL = FREE_PROOF_ROOM_WHOP_URL;
+export const SUNDAY_CREDIT_BACK_WHOP_URL = "https://whop.com/checkout/plan_sJD1XkNEFaPS4";
+export const REST_OF_SEASON_WHOP_URL = "https://whop.com/checkout/plan_uQBNjfb1VOsWu";
 export const ACTIVE_PRE_KICKOFF_PROMO_CODE = "SHARP20";
 
 export function resolveWhopCheckoutTarget(

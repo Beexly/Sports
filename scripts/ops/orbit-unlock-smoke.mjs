@@ -69,12 +69,12 @@ const cronMap = Object.fromEntries(
 // hourly (#300, 2026-08-06) and free-spine-health from daily to every 2h; the
 // old values here made this smoke cry wolf on two intentional cadences.
 const required = {
-  "/api/cron/settle-picks": "20 * * * *",
-  "/api/cron/health-alert": "*/15 * * * *",
-  "/api/cron/refresh-player-stats": "0,30 * * * *",
-  "/api/cron/free-spine-health": "0 */2 * * *",
-  "/api/cron/reconcile-entitlements": "45 * * * *",
-  "/api/cron/repair-checkout-attempts": "50 * * * *",
+  "/api/cron/settle-picks": "20 0-7,13-23 * * *",
+  "/api/cron/health-alert": "*/15 0-7,13-23 * * *",
+  "/api/cron/refresh-player-stats": "0,30 0-7,13-23 * * *",
+  "/api/cron/free-spine-health": "0 0,2,4,6,14,16,18,20,22 * * *",
+  "/api/cron/reconcile-entitlements": "45 0-7,13-23 * * *",
+  "/api/cron/repair-checkout-attempts": "50 0-7,13-23 * * *",
 };
 for (const [path, schedule] of Object.entries(required)) {
   if (cronMap[path] !== schedule) {

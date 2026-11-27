@@ -242,6 +242,17 @@ export const BRAND_COLORS = {
   steelGray: "#191C23",       // panels → panel-2
 } as const;
 
+/** Centralized canonical GSE revenue, OG & brand-enforcement tokens. */
+export const GSE_BRAND_TOKENS = {
+  obsidian: "#0B0F19",
+  cyan: "#00E5FF",
+  gold: "#F5B700",
+  white: "#F8FAFC",
+  surface: "#121826",
+  border: "#1E293B",
+  muted: "#94A3B8",
+} as const;
+
 /** Flat ember rule — the retired gradient's replacement. */
 export const SIGNAL_FADE = "linear-gradient(90deg, #FF4D2E 0%, #FF4D2E 100%)";
 

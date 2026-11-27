@@ -59,6 +59,7 @@ const mocks = vi.hoisted(() => ({
   // Mint-side supersede of an unpublished PENDING slot-holder (lane B).
   supersedeUnpublished: vi.fn<(db: unknown, args: unknown) => Promise<boolean>>(),
   snapshotUpsert: vi.fn<(args: unknown) => Promise<unknown>>(),
+  gateDecisionCreateMany: vi.fn<(args: unknown) => Promise<{ count: number }>>(),
   resolveRundownApiKey: vi.fn<() => string>(),
   // Mirrors RundownFetchResult: `error` is the human note and `rateLimited`
   // the structured 429 signal the cooldown reads (C-278a); `complete` /
@@ -100,7 +101,7 @@ vi.mock("@sports/db", () => ({
     odds: { createMany: mocks.oddsCreateMany },
     pick: { upsert: mocks.pickUpsert, findUnique: mocks.pickFindUnique, updateMany: mocks.pickUpdateMany, create: mocks.pickCreate },
     pickSignalSnapshot: { upsert: mocks.snapshotUpsert },
-    gateDecision: { createMany: vi.fn().mockResolvedValue({ count: 1 }) },
+    gateDecision: { createMany: mocks.gateDecisionCreateMany },
   },
 }));
 
@@ -373,6 +374,7 @@ describe("processSport", () => {
     mocks.supersedeUnpublished.mockResolvedValue(true);
     mocks.buildPickSignalSnapshot.mockReturnValue({ pickId: "pick-1" });
     mocks.snapshotUpsert.mockResolvedValue({});
+    mocks.gateDecisionCreateMany.mockResolvedValue({ count: 1 });
     mocks.circuitState.mockReturnValue("closed");
     mocks.createGalaxySecondBook.mockReturnValue(undefined);
     mocks.resolveRundownApiKey.mockReturnValue("");
@@ -935,6 +937,13 @@ describe("processSport", () => {
       // and the schema default (true) published every pick.
       expect("isPublished" in created.data).toBe(true);
       expect(created.data.isPublished).toBe(false);
+
+      // Gate decision audit must match pick.isPublished (never PUBLISHED when held dark).
+      const gdCall = mocks.gateDecisionCreateMany.mock.calls[0]?.[0] as
+        | { data: Array<{ status: string; reasonCode: string }> }
+        | undefined;
+      expect(gdCall?.data?.[0]?.status).toBe("GATED");
+      expect(gdCall?.data?.[0]?.reasonCode).toBe("PUBLICATION_GATE_HELD");
     });
 
     it("mints nothing when the supersede loses the race (row left PENDING+unpublished before the void)", async () => {
@@ -2412,6 +2421,7 @@ describe("published bet terms are write-once (Finding 2 — display must equal t
     mocks.oddsCreateMany.mockResolvedValue({ count: 0 });
     mocks.buildPickSignalSnapshot.mockReturnValue({ pickId: "pick-1" });
     mocks.snapshotUpsert.mockResolvedValue({});
+    mocks.gateDecisionCreateMany.mockResolvedValue({ count: 1 });
     mocks.resolveRundownApiKey.mockReturnValue("");
     mocks.fetchRundownEventsForSport.mockResolvedValue({ events: [], remaining: null, complete: true, failedDays: [] });
     // The reset above also wipes the C-111 confirmer stub the main describe

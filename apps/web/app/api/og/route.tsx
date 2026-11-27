@@ -1,34 +1,35 @@
 import { ImageResponse } from "next/og";
+import { BRAND_MONOGRAM, CLOSING_LINE, GSE_BRAND_TOKENS } from "@/lib/brand";
 
 export const runtime = "edge";
 
 const SURFACE_COPY: Record<string, { badge: string; headline: string; subline: string }> = {
   home: {
-    badge: "THANKSGIVING TRIPLEHEADER · CHI @ DET · PHI @ DAL · KC @ BUF",
+    badge: "WEEKLY NFL & MULTI-SPORT BOARD · CODE SHARP20 FOR 20% OFF",
     headline: "Galaxy Sports Edge · Live NFL & Multi-Sport Board",
     subline:
-      "$14 Thanksgiving 5-Game · $9 Showdown (+$9 Pro Credit) · $39/mo Pro Founding · Free /ev Scanner",
+      "$39 Credit-Back Sunday Slate · $149 Rest-of-Season Pass · $39/mo Pro Founding · Free Whop War Room",
   },
   ev: {
-    badge: "LIVE MULTI-SPORT SCANNER · 3 OPEN PREVIEW EDGES",
+    badge: "LIVE MULTI-SPORT SCANNER · OPEN PREVIEW EDGES",
     headline: "Real-Time Market Discrepancy & Matchup Scanner",
     subline:
-      "Scored strictly out of 100 · Thanksgiving Slate ($14) & Pro Founding ($39/mo) Available Now",
+      "Scored strictly out of 100 · $39 Credit-Back Sunday Slate & Pro Founding ($39/mo) Available Now",
   },
   packages: {
     badge: "INSTANT WHOP ACCESS · CODE SHARP20 FOR 20% OFF",
-    headline: "Thanksgiving Tripleheader ($14) & Founding Pro ($39/mo)",
+    headline: "$39 Credit-Back Sunday Slate & $149 Rest-of-Season",
     subline:
-      "Includes 72-hour upgrade credit toward $39/mo Pro Founding · Public ledger at /record",
+      "Upgrade credit toward $149 Rest-of-Season + Playoffs · Public graded ledger at /record",
   },
   pricing: {
-    badge: "FOUNDING MEMBERSHIP & SINGLE-SLATE PASSES",
-    headline: "Pro Founding ($39/mo) · Elite ($79/mo) · Rest of Season ($149)",
+    badge: "FOUNDING MEMBERSHIP · CODE SHARP20 · FREE WAR ROOM",
+    headline: "$39 Credit-Back Sunday Slate · $149 Rest-of-Season Pass",
     subline:
-      "72h $9 Pack Upgrade Credit · 40% Member Referral Share · $0 Free Proof Room Available",
+      "Pro Founding ($39/mo) · Elite ($79/mo) · Rest-of-Season ($149) · $0 Free Whop War Room",
   },
   picks: {
-    badge: "WEEK 12 HOLIDAY SLATE · FIVE-STAGE VERIFIED DESK",
+    badge: "FIVE-STAGE VERIFIED DESK · SNIPER 5",
     headline: "Official Sniper Card & Documented Pass Log",
     subline:
       "Every play scored out of 100 · Every pass published free · Settled ledger at /record",
@@ -40,10 +41,17 @@ const SURFACE_COPY: Record<string, { badge: string; headline: string; subline: s
   },
 };
 
+const DEFAULT_COPY = {
+  badge: "WEEKLY NFL & MULTI-SPORT BOARD · CODE SHARP20 FOR 20% OFF",
+  headline: "Galaxy Sports Edge · Live NFL & Multi-Sport Board",
+  subline:
+    "$39 Credit-Back Sunday Slate · $149 Rest-of-Season Pass · $39/mo Pro Founding · Free Whop War Room",
+} as const;
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const pageKey = (searchParams.get("page") || "home").toLowerCase();
-  const copy = SURFACE_COPY[pageKey] || SURFACE_COPY.home;
+  const copy = SURFACE_COPY[pageKey] ?? DEFAULT_COPY;
 
   return new ImageResponse(
     (
@@ -55,31 +63,45 @@ export async function GET(request: Request) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "60px",
-          backgroundColor: "#070b14",
-          color: "#f8fafc",
+          backgroundColor: GSE_BRAND_TOKENS.obsidian,
+          color: GSE_BRAND_TOKENS.white,
           fontFamily: "sans-serif",
-          border: "2px solid #1e293b",
+          border: `2px solid ${GSE_BRAND_TOKENS.border}`,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px" }}>
           <div
             style={{
               padding: "8px 18px",
               borderRadius: "999px",
-              backgroundColor: "rgba(16, 185, 129, 0.18)",
-              color: "#6ee7b7",
+              backgroundColor: "rgba(0, 229, 255, 0.14)",
+              border: `1px solid ${GSE_BRAND_TOKENS.cyan}`,
+              color: GSE_BRAND_TOKENS.cyan,
               fontSize: "20px",
               fontWeight: 700,
             }}
           >
             {copy.badge}
           </div>
+          <div
+            style={{
+              padding: "8px 16px",
+              borderRadius: "8px",
+              border: `1px solid ${GSE_BRAND_TOKENS.gold}`,
+              color: GSE_BRAND_TOKENS.gold,
+              fontSize: "20px",
+              fontWeight: 800,
+              letterSpacing: "0.14em",
+            }}
+          >
+            {BRAND_MONOGRAM}
+          </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-          <div style={{ fontSize: "60px", fontWeight: 800, lineHeight: 1.1, color: "#ffffff" }}>
+          <div style={{ fontSize: "56px", fontWeight: 800, lineHeight: 1.1, color: GSE_BRAND_TOKENS.white }}>
             {copy.headline}
           </div>
-          <div style={{ fontSize: "28px", lineHeight: 1.35, color: "#94a3b8" }}>
+          <div style={{ fontSize: "26px", lineHeight: 1.35, color: GSE_BRAND_TOKENS.muted }}>
             {copy.subline}
           </div>
         </div>
@@ -88,14 +110,14 @@ export async function GET(request: Request) {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid #1e293b",
+            borderTop: `1px solid ${GSE_BRAND_TOKENS.border}`,
             paddingTop: "24px",
             fontSize: "22px",
-            color: "#38bdf8",
+            color: GSE_BRAND_TOKENS.cyan,
           }}
         >
           <span>galaxysportsedge.com</span>
-          <span style={{ color: "#cbd5e1" }}>We detect. You decide. · 1-800-GAMBLER</span>
+          <span style={{ color: GSE_BRAND_TOKENS.white }}>{CLOSING_LINE} · 1-800-GAMBLER</span>
         </div>
       </div>
     ),

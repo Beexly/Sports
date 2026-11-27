@@ -122,6 +122,41 @@ const BANNED_PHRASES = [
   // the verified education / glossary / internal / labelled-demo files above.
   { phrase: "sharp money", wordBoundary: false, claim: "banned.sharp-money", allowFiles: SHARP_MONEY_ALLOW },
   { phrase: "smart money", wordBoundary: false, claim: "banned.smart-money", allowFiles: SHARP_MONEY_ALLOW },
+  // Brand voice tout hype (public customer UI only)
+  { phrase: "hammer the", wordBoundary: false, publicCustomerUiOnly: true, claim: "banned.brand-voice.hammer" },
+  { phrase: "mortgage the house", wordBoundary: false, publicCustomerUiOnly: true, claim: "banned.brand-voice.mortgage" },
+  { phrase: "smash play", wordBoundary: false, publicCustomerUiOnly: true, claim: "banned.brand-voice.smash-play" },
+  { phrase: "max unit lock", wordBoundary: false, publicCustomerUiOnly: true, claim: "banned.brand-voice.max-unit" },
+  { phrase: "free cash", wordBoundary: false, publicCustomerUiOnly: true, claim: "banned.brand-voice.free-cash" },
+  { phrase: "guaranteed cash", wordBoundary: false, publicCustomerUiOnly: true, claim: "banned.brand-voice.guaranteed-cash" },
+  // Zero internal math jargon on public customer UI (CLAUDE.md Rule 8 / AGENTS.md §4)
+  { phrase: "Sinkhorn", wordBoundary: true, caseSensitive: true, publicCustomerUiOnly: true, claim: "banned.jargon.sinkhorn" },
+  { phrase: "Cholesky", wordBoundary: true, caseSensitive: true, publicCustomerUiOnly: true, claim: "banned.jargon.cholesky" },
+  { phrase: "HMNN", wordBoundary: true, caseSensitive: true, publicCustomerUiOnly: true, claim: "banned.jargon.hmnn" },
+  { phrase: "DropConnect", wordBoundary: true, caseSensitive: true, publicCustomerUiOnly: true, claim: "banned.jargon.dropconnect" },
+  { phrase: "tau_hat", wordBoundary: true, caseSensitive: false, publicCustomerUiOnly: true, claim: "banned.jargon.tau-hat" },
+  { phrase: "Romano CQR", wordBoundary: false, caseSensitive: false, publicCustomerUiOnly: true, claim: "banned.jargon.romano-cqr" },
+  { phrase: "10,000 worlds", wordBoundary: false, caseSensitive: false, publicCustomerUiOnly: true, claim: "banned.jargon.10k-worlds" },
+  { phrase: "Optimal Transport", wordBoundary: false, caseSensitive: true, publicCustomerUiOnly: true, claim: "banned.jargon.optimal-transport" },
+  { phrase: "JEV", wordBoundary: true, caseSensitive: true, publicCustomerUiOnly: true, claim: "banned.jargon.jev" },
+  // Zero voided historical records on public customer UI (AGENTS.md §3.3 / §4)
+  { phrase: "62-23-1", wordBoundary: false, publicCustomerUiOnly: true, claim: "banned.voided-record.62-23-1" },
+  { phrase: "+26.50u", wordBoundary: false, publicCustomerUiOnly: true, claim: "banned.voided-record.plus-2650u" },
+  { phrase: "31-11 banner", wordBoundary: false, publicCustomerUiOnly: true, claim: "banned.voided-record.31-11" },
+  { phrase: "TNF card 14-6", wordBoundary: false, publicCustomerUiOnly: true, claim: "banned.voided-record.14-6" },
+  // Zero free paid-pick leaks on /packages and /pricing storefronts
+  { phrase: "BET THIS:", wordBoundary: false, storefrontOnly: true, claim: "banned.storefront.paid-pick-leak" },
+  { phrase: "Side Confidence", wordBoundary: false, storefrontOnly: true, claim: "banned.storefront.paid-pick-leak" },
+  { phrase: "Total Confidence", wordBoundary: false, storefrontOnly: true, claim: "banned.storefront.paid-pick-leak" },
+  { phrase: "Take Green Bay", wordBoundary: false, storefrontOnly: true, claim: "banned.storefront.paid-pick-leak" },
+  { phrase: "Green Bay Packers -3.5", wordBoundary: false, storefrontOnly: true, claim: "banned.storefront.paid-pick-leak" },
+  { phrase: "Detroit Lions -3", wordBoundary: false, storefrontOnly: true, claim: "banned.storefront.paid-pick-leak" },
+  { phrase: "Chicago Bears +3", wordBoundary: false, storefrontOnly: true, claim: "banned.storefront.paid-pick-leak" },
+  // Zero stale-week copy or retired pack slugs on /packages and /pricing storefronts
+  { phrase: "stale week 1-11", rawPattern: "\\bWeek\\s+(?:[1-9]|10|11)\\b", storefrontOnly: true, claim: "banned.storefront.stale-week-copy" },
+  { phrase: "Panthers @ Packers", wordBoundary: false, storefrontOnly: true, claim: "banned.storefront.stale-week-copy" },
+  { phrase: "packageSlug=tnf-all-in-pack", wordBoundary: false, storefrontOnly: true, claim: "banned.storefront.stale-week-copy" },
+  { phrase: "packageSlug=primetime-showdown-pack", wordBoundary: false, storefrontOnly: true, claim: "banned.storefront.stale-week-copy" },
 ];
 
 // ── BS-004 positioning vocabulary (the REST of it) ──────────────────────
@@ -209,6 +244,30 @@ function isWithinPositioningScope(relNorm) {
   if (SCAN_FILES.includes(relNorm)) return true;
   return POSITIONING_SCAN_DIRS.some(
     (dir) => relNorm === dir || relNorm.startsWith(dir + "/"),
+  );
+}
+
+const INTERNAL_UI_PREFIXES = [
+  "apps/web/app/cockpit/",
+  "apps/web/app/admin/",
+  "apps/web/app/api/cron/",
+  "apps/web/app/api/ops/",
+  "apps/web/components/cockpit/",
+  "apps/web/components/admin/",
+];
+
+function isPublicCustomerUi(relNorm) {
+  const inUiRoot = POSITIONING_SCAN_DIRS.some(
+    (dir) => relNorm === dir || relNorm.startsWith(dir + "/"),
+  );
+  if (!inUiRoot) return false;
+  return !INTERNAL_UI_PREFIXES.some((prefix) => relNorm.startsWith(prefix));
+}
+
+function isStorefrontPage(relNorm) {
+  return (
+    relNorm.startsWith("apps/web/app/packages/") ||
+    relNorm.startsWith("apps/web/app/pricing/")
   );
 }
 
@@ -685,10 +744,15 @@ function buildRegex(entry) {
   // as positioning-vocab.ts's buildPositioningRegex — "AI-powered" and
   // "AI powered" hit the same rule.
   if (entry.hyphenSpaceTolerant) return buildPositioningPhraseRegex(entry.phrase);
+  const flags = entry.caseSensitive ? "" : "i";
+  if (entry.rawPattern) {
+    // eslint-disable-next-line -- static guardrail regex defined in BANNED_PHRASES
+    return new RegExp(entry.rawPattern, flags); // nosemgrep
+  }
   const escaped = entry.phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return entry.wordBoundary
-    ? new RegExp("\\b" + escaped + "\\b", "i")
-    : new RegExp(escaped, "i");
+    ? new RegExp("\\b" + escaped + "\\b", flags)
+    : new RegExp(escaped, flags);
 }
 
 function lineIsCommentOnly(line, isMarkdown) {
@@ -740,6 +804,8 @@ function scanText(text, relPath) {
     // picks" family entries above have no restrictedScope and keep applying
     // everywhere, unchanged.
     if (entry.restrictedScope && !isWithinPositioningScope(relNorm)) continue;
+    if (entry.publicCustomerUiOnly && !isPublicCustomerUi(relNorm)) continue;
+    if (entry.storefrontOnly && !isStorefrontPage(relNorm)) continue;
     const re = buildRegex(entry);
     for (let i = 0; i < lines.length; i++) {
       if (allowedDefinitions.has(i)) continue;

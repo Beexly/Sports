@@ -36,8 +36,11 @@ export async function monitorOddsFetchedAt(
   now: Date = new Date(),
 ): Promise<MonitorFetchedAtResult> {
   try {
-    const agg = await db.odds.aggregate({ _max: { fetchedAt: true } });
-    const maxFetchedAt = agg._max.fetchedAt ?? null;
+    const latest = await db.odds.findFirst({
+      select: { fetchedAt: true },
+      orderBy: { fetchedAt: "desc" },
+    });
+    const maxFetchedAt = latest?.fetchedAt ?? null;
     const freshness = classifyGlobalMaxFetchedAt(maxFetchedAt, now);
 
     if (!pingUrl) return { freshness, pinged: "none" };

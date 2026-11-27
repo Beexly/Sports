@@ -18,8 +18,7 @@
  */
 
 import { useEffect, useState } from "react";
-import type { Broadcast } from "@/lib/fantasy/host";
-import { SCENES } from "@/lib/fantasy/host";
+import { SCENES, type Broadcast } from "@/lib/fantasy/broadcast-scenes";
 import { BRAND_COLORS } from "@/lib/brand";
 import { GsnLockup } from "@/components/brand/gsn-lockup";
 import { nextTransmission, formatCountdown, type NextTransmission } from "@/lib/broadcast/schedule";

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { PUBLIC_RECORD_LINE } from "@/lib/ledger/public-record";
 import { verifiedLedger } from "@/lib/ledger/verified-ledger-view";
+import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 import {
   computeThalerHedonicBundleFraming,
   buildSahniPersonalizedEmailDispatch,
@@ -8,14 +9,17 @@ import {
 } from "../../../../lib/marketing/marketing-science-conversion-engine";
 
 export async function GET() {
+  const slate = getActiveSlateMeta();
+  const slateLabel = slate.slateLabel;
+
   const hedonicFraming = computeThalerHedonicBundleFraming(
     [
-      { label: "Week 11 TNF (IND @ HOU) Full 77-Market Board & Play-To Price Sheet", standaloneValueUsd: 29 },
-      { label: "Trench Protection, Blitz & 5:45 PM CT Inactive Pivot Breakdown", standaloneValueUsd: 19 },
-      { label: "DraftKings Showdown Cash & GPP Optimal Lineup Packet", standaloneValueUsd: 15 },
-      { label: "Strict Stage-5 Pass Discipline & Active Injury Exclusions", standaloneValueUsd: 12 },
+      { label: `${slateLabel} $39 Credit-Back Sunday Slate & Full Market Board`, standaloneValueUsd: 39 },
+      { label: `${slateLabel} KC @ BUF $9 Showdown & Primetime Core Packet`, standaloneValueUsd: 19 },
+      { label: "Rest-of-Season All-Access Upgrade Credit ($149 Pass)", standaloneValueUsd: 49 },
+      { label: "Stage-5 Sniper Discipline & Active Roster Exclusions", standaloneValueUsd: 12 },
     ],
-    9.99,
+    9.0,
     49.0,
   );
 
@@ -28,14 +32,15 @@ export async function GET() {
 
   const emailDispatch = buildSahniPersonalizedEmailDispatch(
     "Member",
-    "IND @ HOU",
+    "KC @ BUF",
     PUBLIC_RECORD_LINE,
-    "Week 11 TNF IND @ HOU Free Trench Brief + Locked 77-Market Board & Showdown Lineups",
+    `${slateLabel} KC @ BUF Free Game-Environment Brief + Locked Member Slate & Showdown Lineups`,
   );
 
   return NextResponse.json({
     status: "LIVE_READY",
-    generatedAt: "2026-11-19T16:15:00-06:00",
+    generatedAt: "2026-11-26T16:00:00-06:00",
+    slateLabel,
     officialRecord: {
       wins: verifiedLedger.official.wlp.wins,
       losses: verifiedLedger.official.wlp.losses,
@@ -44,59 +49,46 @@ export async function GET() {
       netUnits: verifiedLedger.official.units.total,
       recordDisplay: PUBLIC_RECORD_LINE,
     },
-    tnfMatchup: "IND @ HOU",
+    tnfMatchup: "KC @ BUF",
     stage0ActiveStarters: {
-      indQb1: "Daniel Jones",
-      indRb1: "Jonathan Taylor",
-      houQb1: "C.J. Stroud",
-      houRb1: "David Montgomery",
-      blockedInactives: [
-        "Danielle Hunter (Out)",
-        "Charvarius Ward (Out)",
-        "Jalen Travis (Out)",
-        "Jerry Tillery (Out)",
-        "Brevin Jordan (Out)",
-      ],
-      watchAt1745Ct: [
-        "Sauce Gardner (Questionable - Calf)",
-        "Jaylin Smith (Questionable - Hamstring)",
-      ],
+      kcQb1: "Patrick Mahomes",
+      kcTe1: "Travis Kelce",
+      bufQb1: "Josh Allen",
+      bufRb1: "James Cook",
+      blockedInactives: [],
+      verificationNote:
+        "Stage-0 starter alignment active for Week 12 Thanksgiving & Sunday Slate; official pregame inactive locks enforced before kickoff.",
     },
     decisivePlays: [
       {
         market: "Game Environment Brief (Free Public Read)",
         selection:
-          "IND OL 17.8 percent QB hit/sack rate vs HOU D 9.2 percent sack rate & 25.1 percent blitz; 5:45 PM CT Sauce Gardner watch (Zero Free Picks Leaked)",
-        modelProb: 0.5943,
-        devigMarketProb: 0.4913,
-        edgePct: 10.3,
+          "KC @ BUF neutral pace, pressure-answer rate, and red-zone conversion environment read (Zero Free Paid Picks Leaked)",
+        modelProb: 0.59,
+        devigMarketProb: 0.5,
+        edgePct: 9.0,
         confidenceScore: "62/100",
         publishAllowed: true,
       },
       {
-        market: "Week 11 TNF Locked 77-Market Board & Showdown Pack",
+        market: `${slateLabel} Locked Member Board ($9 Showdown / $39 Credit-Back Sunday Slate / $149 Rest-of-Season)`,
         selection:
-          "LOCKED BEHIND TNF PACK (77 DraftKings Markets, Play-To Odds Limits, 5:45 PM CT Pivot & Showdown Lineups)",
-        modelProb: 0.697,
+          "LOCKED BEHIND MEMBER ACCESS (Full Market Board, Play-To Price Ceilings, $39 Credit-Back Sunday Slate & $149 Rest-of-Season Upgrade Path)",
+        modelProb: 0.7,
         devigMarketProb: 0.5,
-        edgePct: 19.7,
+        edgePct: 20.0,
         confidenceScore: "70/100",
         publishAllowed: true,
       },
     ],
     conformalPassGrades: [
       {
-        selection: "IND @ HOU Main Spread HOU -12.5 (-106) PASS (62/100 below 65/100 gate)",
+        selection: "Main-market margins inside noise band remain marked PASS pending pre-kickoff confirmation",
         decision: "PASS",
         publishAllowed: false,
       },
       {
-        selection: "IND @ HOU Full-Game Total Over 44.5 (-104) PASS (53/100)",
-        decision: "PASS",
-        publishAllowed: false,
-      },
-      {
-        selection: "All 77 Unpriced ESPN Core DK Props PASS (Live Play-To Odds Ceilings Inside Member Pack)",
+        selection: "All unpriced member prop markets held behind verified checkout paywall",
         decision: "PASS",
         publishAllowed: false,
       },

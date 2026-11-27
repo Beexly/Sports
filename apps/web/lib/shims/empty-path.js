@@ -16,11 +16,15 @@ export function extname(p = "") {
   const idx = b.lastIndexOf(".");
   return idx > 0 ? b.slice(idx) : "";
 }
+export function isAbsolute(p = "") {
+  return String(p).startsWith("/");
+}
 const emptyPath = {
   resolve,
   join,
   dirname,
   basename,
   extname,
+  isAbsolute,
 };
 export default emptyPath;

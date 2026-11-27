@@ -18,19 +18,22 @@
 import { rankWire, type NewsItem, type SignalType } from "../news/impact";
 import { generateWeeklyBrief } from "./studio";
 import { scanText, type SafetyVerdict } from "../safety/content-safety";
+import {
+  SCENES,
+  type Broadcast,
+  type Persona,
+  type ReporterTag,
+  type Scene,
+  type Segment,
+} from "./broadcast-scenes";
 
-export type Persona = {
-  readonly name: string;
-  readonly handle: string;
-  readonly role: string;
-  readonly tagline: string;
-  /** how she sounds. The voice rules that drive every script */
-  readonly voice: readonly string[];
-  readonly values: readonly string[];
-  /** the AI tells the writing must never have */
-  readonly avoids: readonly string[];
-  readonly signOn: string;
-  readonly signOff: string;
+export {
+  SCENES,
+  type Broadcast,
+  type Persona,
+  type ReporterTag,
+  type Scene,
+  type Segment,
 };
 
 /** The default brand persona. Swappable. The brand owns the bible. */
@@ -91,18 +94,6 @@ export const ORION: Persona = {
   signOff: "That's the read from the desk. I'm Orion. Nova, bring us home.",
 };
 
-export type Scene = "studio" | "sideline" | "practice" | "clubhouse" | "draft" | "community" | "office";
-
-export const SCENES: Record<Scene, { readonly label: string; readonly setting: string; readonly accent: string }> = {
-  studio: { label: "Studio desk", setting: "the Galaxy Studios desk", accent: "#FF4D2E" },
-  sideline: { label: "Sideline", setting: "field level, warmups behind her", accent: "#FF7A5C" },
-  practice: { label: "Practice facility", setting: "the practice facility", accent: "#C9D4CE" },
-  clubhouse: { label: "Clubhouse", setting: "the clubhouse", accent: "#EDE8E0" },
-  draft: { label: "Draft floor", setting: "the draft floor", accent: "#FF4D2E" },
-  community: { label: "In the community", setting: "out with the fans", accent: "#C9D4CE" },
-  office: { label: "Front office", setting: "the front office", accent: "#9fb3c8" },
-};
-
 /** Where the top story is reported FROM, by what kind of news it is. */
 function sceneForSignal(signal: SignalType): Scene {
   switch (signal) {
@@ -112,40 +103,9 @@ function sceneForSignal(signal: SignalType): Scene {
   }
 }
 
-/** A minimal, serializable reporter tag for a segment (who delivers it). */
-export type ReporterTag = {
-  readonly name: string;
-  readonly role: string;
-  /** Single-letter mark for the on-stage avatar. */
-  readonly initial: string;
-};
-
-export type Segment = {
-  readonly id: string;
-  readonly scene: Scene;
-  readonly kicker: string;
-  /** the host's spoken script for this segment */
-  readonly script: string;
-  /** production note for what's on screen */
-  readonly broll: string;
-  /** which reporter delivers this segment (Nova in the field, Orion at the desk) */
-  readonly reporter: ReporterTag;
-};
-
 function reporterTag(p: Persona): ReporterTag {
   return { name: p.name, role: p.role, initial: p.name.charAt(0).toUpperCase() };
 }
-
-export type Broadcast = {
-  readonly persona: Persona;
-  readonly week: number;
-  readonly title: string;
-  readonly coldOpen: string;
-  readonly segments: readonly Segment[];
-  readonly signOff: string;
-  readonly disclosure: string;
-  readonly plaintext: string;
-};
 
 // Honest and brand-safe. These scripts are composed deterministically from the
 // illustrative SAMPLE_BROADCAST_WIRE and the illustrative roster in lib/fantasy/studio.ts:

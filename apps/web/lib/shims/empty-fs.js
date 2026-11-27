@@ -9,6 +9,7 @@ export function readFileSync() {
   return "";
 }
 export function writeFileSync() {}
+export function appendFileSync() {}
 export function mkdirSync() {}
 export function statSync() {
   return { size: 0, mtimeMs: 0, isFile: () => false, isDirectory: () => false };
@@ -69,6 +70,7 @@ const emptyFs = {
   readdirSync,
   readFileSync,
   writeFileSync,
+  appendFileSync,
   mkdirSync,
   statSync,
   readFile,

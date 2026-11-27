@@ -251,6 +251,10 @@ describe("Packages Storefront & Paywall Reveal Vault", () => {
     expect(pkgText).toContain("Two doors. One standard.");
     expect(pkgText).toContain("Single-Slate Packs");
     expect(pkgText).toContain("Five stages. No forced action.");
+    expect(pkgText).toContain("$39 Credit-Back Sunday Slate");
+    expect(pkgText).toContain("SHARP20");
+    expect(pkgText).toContain("$149 Rest-of-Season");
+    expect(pkgText).toContain("Free Whop War Room");
     expect(pkgText).not.toContain("Sunday Spotlight Game Pack (Panthers @ Packers)");
     expect(pkgText).not.toMatch(/TONIGHT\s*·\s*TNF/i);
     expect(pkgText).not.toMatch(

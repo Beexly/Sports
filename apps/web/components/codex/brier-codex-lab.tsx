@@ -53,7 +53,7 @@ export function BrierCodexLab(): JSX.Element {
 
   const breakdown = useMemo(() => {
     const items = WEEK11_EXERCISES.map((game, idx) => {
-      const pct = probs[idx];
+      const pct = probs[idx] ?? game.defaultProb;
       const f = Number((pct / 100).toFixed(2));
       const penalty = computePlayPenalty(pct, game.outcome);
       return { game, pct, f, penalty };

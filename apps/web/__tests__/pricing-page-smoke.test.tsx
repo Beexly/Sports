@@ -69,6 +69,10 @@ describe("/pricing smoke", () => {
     const text = container.textContent ?? "";
     expect(text).toMatch(/Founding monthly rate/i);
     expect(text).toMatch(/\$39\/mo/);
+    expect(text).toMatch(/\$39 Credit-Back Sunday Slate/i);
+    expect(text).toMatch(/SHARP20/);
+    expect(text).toMatch(/\$149 Rest-of-Season/i);
+    expect(text).toMatch(/Free Whop War Room/i);
     expect(text).toMatch(/30-Day Closing-Line Audit Pledge/i);
     expect(text).toMatch(/Single-Slate NFL Packs/i);
     // One level-3 heading per Two-Door Single-Slate pack offer.

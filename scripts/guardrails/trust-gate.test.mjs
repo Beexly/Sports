@@ -273,3 +273,50 @@ test("the 2026-11-20 sweep's parenthetical padlock annotation is a UI glyph, not
   assert.equal(elsewhere.code, 1, elsewhere.out);
   assert.match(elsewhere.out, /banned\.lock/);
 });
+
+test("enforces brand voice, zero internal math jargon, and zero voided records on public UI while sparing cockpit telemetry", () => {
+  const jargonHit = scan({
+    "apps/web/app/picks/page.tsx": 'export const note = "Computed via Sinkhorn and JEV in 10,000 worlds";\n',
+  });
+  assert.equal(jargonHit.code, 1, jargonHit.out);
+  assert.match(jargonHit.out, /banned\.jargon\.sinkhorn/);
+  assert.match(jargonHit.out, /banned\.jargon\.jev/);
+  assert.match(jargonHit.out, /banned\.jargon\.10k-worlds/);
+
+  const voidedHit = scan({
+    "apps/web/components/marketing/hero.tsx": 'export const banner = "Verified 62-23-1 (+26.50u)!";\n',
+  });
+  assert.equal(voidedHit.code, 1, voidedHit.out);
+  assert.match(voidedHit.out, /banned\.voided-record\.62-23-1/);
+  assert.match(voidedHit.out, /banned\.voided-record\.plus-2650u/);
+
+  const brandVoiceHit = scan({
+    "apps/web/app/packages/page.tsx": 'export const cta = "Hammer the Sunday card now";\n',
+  });
+  assert.equal(brandVoiceHit.code, 1, brandVoiceHit.out);
+  assert.match(brandVoiceHit.out, /banned\.brand-voice\.hammer/);
+
+  const cockpitOk = scan({
+    "apps/web/app/cockpit/page.tsx": 'export const debug = "Sinkhorn L1=1.39e-16 via JEV 10,000 worlds";\n',
+  });
+  assert.equal(cockpitOk.code, 0, cockpitOk.out);
+});
+
+test("enforces zero free paid-pick leaks and zero stale-week copy on /packages and /pricing", () => {
+  const leakHit = scan({
+    "apps/web/app/packages/page.tsx": 'export const teaser = "BET THIS: Side Confidence 72/100";\n',
+  });
+  assert.equal(leakHit.code, 1, leakHit.out);
+  assert.match(leakHit.out, /banned\.storefront\.paid-pick-leak/);
+
+  const staleWeekHit = scan({
+    "apps/web/app/pricing/page.tsx": 'export const h = "Week 10 Sunday Slate — packageSlug=tnf-all-in-pack";\n',
+  });
+  assert.equal(staleWeekHit.code, 1, staleWeekHit.out);
+  assert.match(staleWeekHit.out, /banned\.storefront\.stale-week-copy/);
+
+  const cleanStorefront = scan({
+    "apps/web/app/packages/page.tsx": 'export const headline = "$39 Credit-Back Sunday Slate with SHARP20 -> $149 Rest-of-Season";\n',
+  });
+  assert.equal(cleanStorefront.code, 0, cleanStorefront.out);
+});

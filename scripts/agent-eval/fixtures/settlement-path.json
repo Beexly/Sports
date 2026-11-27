@@ -19,7 +19,7 @@
       "id": "cron-hourly",
       "type": "file_contains",
       "path": "vercel.json",
-      "mustInclude": ["/api/cron/settle-picks", "20 * * * *"]
+      "mustInclude": ["/api/cron/settle-picks", "20 0-7,13-23 * * *"]
     },
     {
       "id": "path-select-module",

@@ -9,6 +9,12 @@ import {
   singleSlateCheckoutAvailability,
   membershipCheckoutAvailability,
 } from "@/lib/packages/two-door-offers";
+import {
+  ACTIVE_PRE_KICKOFF_PROMO_CODE,
+  FREE_WAR_ROOM_WHOP_URL,
+  REST_OF_SEASON_WHOP_URL,
+  SUNDAY_CREDIT_BACK_WHOP_URL,
+} from "@/lib/conversion/week12-primetime-config";
 import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
 import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 import { verifiedLedger, formatWlp, formatUnits } from "@/lib/ledger/verified-ledger-view";
@@ -23,37 +29,37 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: { absolute: "Pricing & Plans | Galaxy Sports Edge" },
   description:
-    "Unified Galaxy Sports Edge Whop checkout: GSE Pro Founding ($39/mo) for the live multi-sport price-gap scanner, Sniper 5 NFL desk, and DraftKings DFS cores, or auto-rotating single-slate NFL packs.",
+    "Unified Galaxy Sports Edge Whop checkout: $39 Credit-Back Sunday Slate with SHARP20, clear upgrade path to $149 Rest-of-Season Pass, Pro Founding ($39/mo), or Free Whop War Room.",
   alternates: { canonical: "/pricing" },
   openGraph: {
-    title: "GSE Plans: $14 Thanksgiving Tripleheader, $9 Showdown, $39/mo Pro | Galaxy Sports Edge",
+    title: "GSE Plans: $39 Credit-Back Sunday Slate & $149 Rest-of-Season | Galaxy Sports Edge",
     description:
-      "72-hour upgrade credit toward $39/mo Pro Founding plus live multi-sport +EV Scanner & DraftKings DFS cores. Start free in the $0 Proof Room.",
+      "Use code SHARP20 for 20% off, apply full Sunday Credit-Back toward $149 Rest-of-Season + Playoffs, or start free in the Whop War Room.",
     url: "https://www.galaxysportsedge.com/pricing",
     siteName: "Galaxy Sports Edge",
     type: "website",
     images: [
       {
-        url: "https://www.galaxysportsedge.com/api/og?page=pricing&v=20261126-w12",
+        url: "https://www.galaxysportsedge.com/api/og?page=pricing",
         width: 1200,
         height: 630,
-        alt: "GSE Plans & Single-Slate Passes",
+        alt: "GSE Plans & $39 Credit-Back Sunday Slate",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "GSE Plans: $14 Thanksgiving Tripleheader, $9 Showdown, $39/mo Pro",
+    title: "GSE Plans: $39 Credit-Back Sunday Slate & $149 Rest-of-Season",
     description:
-      "1-click Whop access with 72h Pro upgrade credit and public graded ledger at /record.",
-    images: ["https://www.galaxysportsedge.com/api/og?page=pricing&v=20261126-w12"],
+      "1-click Whop access with code SHARP20, clear $149 Rest-of-Season upgrade, and public graded ledger at /record.",
+    images: ["https://www.galaxysportsedge.com/api/og?page=pricing"],
   },
 };
 
 export default async function PricingPage(): Promise<JSX.Element> {
   if (isTerminalV2PricingEnabled()) {
     return (
-      <div className="relative min-h-screen w-full bg-[#08090C] text-[#EDE8E0]">
+      <div className="relative min-h-screen w-full bg-gse-obsidian text-gse-white">
         <Nav />
         <main id="main-content">
           <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
@@ -72,58 +78,72 @@ export default async function PricingPage(): Promise<JSX.Element> {
   const membershipAvailability = membershipCheckoutAvailability();
 
   return (
-    <div className="relative min-h-screen w-full bg-[#08090C] text-[#EDE8E0]">
+    <div className="relative min-h-screen w-full bg-gse-obsidian text-gse-white">
       <Nav />
       <main id="main-content" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-        <header className="border-b border-[#252833] pb-10 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FF4D2E]">
+        <header className="border-b border-gse-border pb-10 text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gse-cyan">
             {activeSlate.slateLabel} Active · Official Ledger {formatWlp(verifiedLedger.official.wlp)} ·{" "}
             {PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS} flat 1u ({formatUnits(verifiedLedger.official.units.total)} weighted) ·{" "}
-            <Link href="/record" className="underline underline-offset-2 hover:text-white">
+            <Link href="/record" className="underline underline-offset-2 hover:text-gse-white">
               Inspect Ledger at /record
             </Link>
           </p>
-          <h1 className="mt-3 font-display text-4xl uppercase tracking-tight text-white sm:text-6xl">
+          <h1 className="mt-3 font-display text-4xl uppercase tracking-tight text-gse-white sm:text-6xl">
             Sports Market Data, Live Price-Gap Software &amp; Sniper Desk
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-[#C4BFB6] sm:text-lg">
-            One unified Whop checkout. Start with continuous Pro access to our live multi-sport
-            PrizePicks &amp; Underdog market-gap scanner, Sniper 5 NFL card, and DraftKings DFS cores,
-            or pick up an auto-rotating single-slate pass.
+          <p className="mx-auto mt-4 max-w-2xl text-base text-ion-1 sm:text-lg">
+            Start free in the Whop War Room, unlock the{" "}
+            <strong className="text-gse-white">$39 Credit-Back Sunday Slate</strong> with code{" "}
+            <strong className="text-gse-gold">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong>, or upgrade to
+            the <strong className="text-gse-cyan">$149 Rest-of-Season Pass</strong> + Playoffs.
           </p>
           <div
             data-testid="tonight-pricing-urgent-bar"
-            className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-3 border border-[#FF4D2E]/50 bg-[#0E1015] p-4"
+            className="mx-auto mt-6 flex max-w-5xl flex-col gap-3 border border-gse-gold/60 bg-gse-surface p-5"
           >
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF4D2E]">
-              Thanksgiving Tripleheader Today (CHI @ DET, PHI @ DAL, KC @ BUF) · 72h Credit Toward Pro
-            </span>
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-gse-cyan">
+                Featured Revenue Path · $39 Credit-Back Sunday -&gt; $149 Rest-of-Season
+              </span>
+              <span
+                data-testid="pricing-sharp20-badge"
+                className="border border-gse-gold bg-gse-gold/15 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-gse-gold"
+              >
+                Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} · 20% Off
+              </span>
+            </div>
             <div className="flex flex-wrap justify-center gap-2.5">
               <a
-                href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
-                className="inline-flex min-h-[44px] items-center justify-center rounded bg-[#FF4D2E] px-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
+                href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
+                data-whop-plan="plan_sJD1XkNEFaPS4"
+                data-whop-url={SUNDAY_CREDIT_BACK_WHOP_URL}
+                className="inline-flex min-h-[44px] items-center justify-center rounded bg-gse-cyan px-4 text-xs font-bold uppercase tracking-wider text-gse-obsidian hover:opacity-90"
               >
-                Thanksgiving Slate · $14
+                $39 Credit-Back Sunday Slate
               </a>
               <a
-                href="/api/packages/checkout?packageSlug=sunday-full-slate-pack"
-                className="inline-flex min-h-[44px] items-center justify-center rounded border border-[#FF4D2E]/70 px-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#FF4D2E]/15"
+                href="/api/packages/checkout?packageSlug=season-membership&plan=rest-of-season"
+                data-whop-plan="plan_uQBNjfb1VOsWu"
+                data-whop-url={REST_OF_SEASON_WHOP_URL}
+                className="inline-flex min-h-[44px] items-center justify-center rounded border border-gse-gold bg-gse-gold/15 px-4 text-xs font-bold uppercase tracking-wider text-gse-gold hover:bg-gse-gold hover:text-gse-obsidian"
               >
-                Sunday Full-Slate · $29
+                Upgrade: $149 Rest-of-Season
               </a>
               <a
                 href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
-                className="inline-flex min-h-[44px] items-center justify-center rounded border border-[#EDE8E0]/40 px-4 text-xs font-bold uppercase tracking-wider text-[#EDE8E0] hover:border-[#FF4D2E]"
+                className="inline-flex min-h-[44px] items-center justify-center rounded border border-gse-border px-4 text-xs font-bold uppercase tracking-wider text-gse-white hover:border-gse-cyan"
               >
                 Pro Founding · $39/mo
               </a>
               <a
-                href="https://whop.com/checkout/plan_vrJX4trKVp9Qs"
+                href={FREE_WAR_ROOM_WHOP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center rounded border border-[#252833] px-4 text-xs font-semibold uppercase tracking-wider text-[#C4BFB6] hover:border-[#FF4D2E] hover:text-white"
+                data-testid="pricing-free-war-room-cta"
+                className="inline-flex min-h-[44px] items-center justify-center rounded border border-gse-cyan/60 px-4 text-xs font-semibold uppercase tracking-wider text-gse-cyan hover:bg-gse-cyan/10"
               >
-                $0 Free Proof Room
+                $0 Free Whop War Room
               </a>
             </div>
           </div>

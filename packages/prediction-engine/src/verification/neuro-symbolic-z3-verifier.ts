@@ -1,5 +1,3 @@
-import { createHash, generateKeyPairSync, sign } from "node:crypto";
-
 /**
  * Fail-closed neuro-symbolic verifier.
  *
@@ -65,7 +63,48 @@ export type AuthorizedPublishReceipt = BrandedPipelineArtifact<
   "AuthorizedPublishReceipt"
 >;
 
-const { privateKey } = generateKeyPairSync("ed25519");
+type OpaqueEd25519Key = object;
+
+interface NodeCryptoSigning {
+  readonly createHash: (algorithm: string) => {
+    update: (data: string) => { digest: (encoding: "hex") => string };
+  };
+  readonly sign: (algorithm: null, data: Uint8Array, key: OpaqueEd25519Key) => Buffer;
+  readonly privateKey: OpaqueEd25519Key;
+}
+
+let cachedSigning: NodeCryptoSigning | null = null;
+
+async function loadNodeCryptoSigning(): Promise<NodeCryptoSigning> {
+  if (cachedSigning) return cachedSigning;
+  if (typeof process === "undefined" || !process.versions?.node) {
+    throw new Error(
+      "[FAIL-CLOSED] verifyAndBrandCausalReceipt requires a Node.js server runtime",
+    );
+  }
+  const modName = "node:crypto";
+  const cryptoMod = (await import(/* webpackIgnore: true */ /* @vite-ignore */ modName)) as {
+    createHash?: NodeCryptoSigning["createHash"];
+    generateKeyPairSync?: (type: "ed25519") => { privateKey: OpaqueEd25519Key };
+    sign?: NodeCryptoSigning["sign"];
+  };
+  if (
+    typeof cryptoMod.createHash !== "function" ||
+    typeof cryptoMod.generateKeyPairSync !== "function" ||
+    typeof cryptoMod.sign !== "function"
+  ) {
+    throw new Error(
+      "[FAIL-CLOSED] node:crypto Ed25519 signing primitives are unavailable in this runtime",
+    );
+  }
+  const { privateKey } = cryptoMod.generateKeyPairSync("ed25519");
+  cachedSigning = {
+    createHash: cryptoMod.createHash,
+    sign: cryptoMod.sign,
+    privateKey,
+  };
+  return cachedSigning;
+}
 
 export class NeuroSymbolicVetoError extends Error {
   readonly unsatCore: readonly string[];
@@ -189,6 +228,7 @@ export async function verifyAndBrandCausalReceipt(
     throw new NeuroSymbolicVetoError(payload.gameId, "unsat", ["Z3_NUMERIC_AXIOMS"]);
   }
   const verifier = z3 === "sat" ? "z3-solver" : "qf-lra-axiom-checker";
+  const { createHash, sign, privateKey } = await loadNodeCryptoSigning();
   const body = JSON.stringify({ payload, verifiedAtIso, z3SolverStatus: "sat", verifier });
   const receiptSha256 = createHash("sha256").update(body).digest("hex");
   const ed25519SignatureHex = sign(null, Buffer.from(receiptSha256), privateKey).toString("hex");

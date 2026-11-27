@@ -43,7 +43,8 @@ export interface PickPackageOffering {
     | "WEEKEND_PASS"
     | "WEEKLY_PASS"
     | "PRIMETIME"
-    | "SUNDAY_FULL";
+    | "SUNDAY_FULL"
+    | "THANKSGIVING_SLATE";
   standardPriceCents: number;
   creditBackPriceCents: number | null;
   stripeProductId: string;
