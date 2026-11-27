@@ -15,6 +15,7 @@ weighted). `edge_engine.py scan` consumes this file directly.
 from __future__ import annotations
 
 import argparse
+import pathlib
 import json
 import sys
 
@@ -66,7 +67,7 @@ def poly_board() -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--covers", required=True)
+    ap.add_argument("--covers", default=str(pathlib.Path(__file__).parent / "fixtures" / "covers.json"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--min-agree", type=float, default=0.05, help="max delta before SPLIT")
     a = ap.parse_args()
