@@ -59,15 +59,26 @@ def main():
     ap.add_argument("--min-markets", type=int, default=3)
     ap.add_argument("--min-delta", type=float, default=0.005)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--db", default="steam.db", help="persist events here")
     a = ap.parse_args()
     db = sqlite3.connect(DB)
     evs = cluster(moves(db, a.window, a.min_delta), a.window, a.min_markets)
     for e in evs:
         e["ft120"] = outcome(db, e)
+    if a.db:
+        import sqlite3 as sq
+        sdb = sq.connect(a.db)
+        sdb.execute("""CREATE TABLE IF NOT EXISTS steam(ts INTEGER, direction INTEGER, markets INTEGER,
+                        total_delta REAL, follow_through_120s REAL, created INTEGER)""")
+        for e in evs:
+            sdb.execute("INSERT INTO steam VALUES(?,?,?,?,?,strftime('%s','now'))",
+                        (e["ts"], e["dir"], e["markets"], e["total"], e["ft120"]))
+        sdb.commit()
     real = [e for e in evs if (e["ft120"] or 0) > 0]
     if a.json:
         print(json.dumps(evs, indent=1))
         return
+    print(f"persisted {len(evs)} -> {a.db}")
     print(f"{len(evs)} steam events, {len(real)} with same-direction follow-through at 120 s")
     for e in evs[:12]:
         print(f"  t={e['ts']} dir {'+' if e['dir']>0 else '-'} markets {e['markets']:3} ft120 {e['ft120']}")
