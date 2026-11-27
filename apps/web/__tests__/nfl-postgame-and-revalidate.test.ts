@@ -73,6 +73,19 @@ describe("resolveActiveNflSlateBanner", () => {
     expect(banner.week).toBe(12);
     expect(banner.games).toHaveLength(5);
   });
+
+  it("stops calling the Black Friday game Today once it kicks off", () => {
+    const pregame = resolveActiveNflSlateBanner(new Date("2026-11-27T19:00:00Z"), false);
+    expect(pregame.headline).toContain("Today");
+
+    const live = resolveActiveNflSlateBanner(new Date("2026-11-27T20:40:00Z"), false);
+    expect(live.headline).toBe("Black Friday Live: Denver Broncos @ Pittsburgh Steelers");
+    expect(live.summary).not.toContain("Today 3:00 PM ET");
+
+    const finished = resolveActiveNflSlateBanner(new Date("2026-11-28T02:00:00Z"), false);
+    expect(finished.headline).toBe("Black Friday Final: Denver Broncos @ Pittsburgh Steelers");
+    expect(finished.summary).toContain("is final");
+  });
 });
 
 describe("loadPublicNflPostgameFeed", () => {

@@ -463,19 +463,39 @@ export function inNeonSleepWindow(now: Date = new Date()): boolean {
  * Week 12 Holiday & Thanksgiving Slate.
  */
 export const BLACK_FRIDAY_BANNER_UTC_MS = Date.parse("2026-11-27T06:00:00Z");
+export const BLACK_FRIDAY_KICKOFF_UTC_MS = Date.parse("2026-11-27T20:00:00Z");
+/** Kickoff + 4h30m: past this the banner stops calling the game live (covers overtime). */
+export const BLACK_FRIDAY_FINAL_UTC_MS = Date.parse("2026-11-28T00:30:00Z");
+
+const BLACK_FRIDAY_TEAMS = "Denver Broncos @ Pittsburgh Steelers";
+const BLACK_FRIDAY_THANKSGIVING_FINALS =
+  "Thanksgiving Finals: CHI 39 @ DET 35, PHI 39 @ DAL 38, BUF 13 vs KC 10, LAR 26 vs GB 13.";
 
 export function resolveActiveNflSlateBanner(
   now: Date = new Date(),
   mnfFinal = false,
 ): ActiveNflSlateBanner {
   if (now.getTime() >= BLACK_FRIDAY_BANNER_UTC_MS) {
+    // Never call a kicked-off game "Today" or a finished game "Live": the
+    // banner is read on the public /matchups page for the rest of the weekend.
+    const kickedOff = now.getTime() >= BLACK_FRIDAY_KICKOFF_UTC_MS;
+    const finished = now.getTime() >= BLACK_FRIDAY_FINAL_UTC_MS;
+    const headline = finished
+      ? `Black Friday Final: ${BLACK_FRIDAY_TEAMS}`
+      : kickedOff
+        ? `Black Friday Live: ${BLACK_FRIDAY_TEAMS}`
+        : `Black Friday Today: ${BLACK_FRIDAY_TEAMS} (3:00 PM ET)`;
+    const summary = finished
+      ? `${BLACK_FRIDAY_THANKSGIVING_FINALS} The Black Friday DEN @ PIT game is final; Week 12 Sunday (10 games) and MNF CAR @ TB are next.`
+      : kickedOff
+        ? `${BLACK_FRIDAY_THANKSGIVING_FINALS} Denver (8-2) @ Pittsburgh (6-4) kicked off at 3:00 PM ET on Prime Video; Week 12 Sunday follows.`
+        : `${BLACK_FRIDAY_THANKSGIVING_FINALS} Today 3:00 PM ET Prime Video: DEN (8-2) @ PIT (6-4), followed by Sunday Week 12.`;
     return {
       phase: "WEEK_12_THANKSGIVING",
       week: 12,
       eyebrow: "Active NFL Slate · Week 12 Black Friday & Sunday",
-      headline: "Black Friday Today: Denver Broncos @ Pittsburgh Steelers (3:00 PM ET)",
-      summary:
-        "Thanksgiving Finals: CHI 39 @ DET 35, PHI 39 @ DAL 38, BUF 13 vs KC 10, LAR 26 vs GB 13. Today 3:00 PM ET Prime Video: DEN (8-2) @ PIT (6-4), followed by Sunday Week 12.",
+      headline,
+      summary,
       games: WEEK12_HOLIDAY_SCHEDULE,
     };
   }

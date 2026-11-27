@@ -37,7 +37,7 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
   const isMnfPhase = feed.activeSlate.phase === "WEEK_11_MNF";
   const heroSubtitle = isMnfPhase
     ? "Official Week 11 completed finals, the Monday Night Football matchup, and the upcoming Week 12 Holiday & Thanksgiving schedule."
-    : "Week 12 Thanksgiving final scores (GB 13 @ LAR 26, CHI 39 @ DET 35, PHI 39 @ DAL 38, KC 10 @ BUF 13), today's Black Friday DEN @ PIT matchup, and archived Week 11 finals.";
+    : "Week 12 Thanksgiving final scores (GB 13 @ LAR 26, CHI 39 @ DET 35, PHI 39 @ DAL 38, KC 10 @ BUF 13), the Black Friday DEN @ PIT matchup, and archived Week 11 finals.";
 
   return (
     <div className="min-h-screen bg-carbon text-ion-white">
