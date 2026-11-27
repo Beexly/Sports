@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """
-GSE Non-Bypassable 10-Invariant Pre-Game Consistency Gate.
+GSE Non-Bypassable 14-Invariant Pre-Game Consistency Gate.
 
 Single deterministic enforcement entrypoint run across every pre-game cadence
 window (pre_slate, t24h, t4h, t90m_lock, t15m_close) so Stage 0-5 checks,
 Shin de-vig & ML-origin skew, regime-drift clustering detection, 1-QB1
 conservation, cross-surface coherence, paywall leak scans, Merkle Check-7
-parity, and pre-kickoff CLV snapshotting never fragment across ad-hoc scripts.
+parity, pre-kickoff CLV snapshotting, dual-entrypoint AST spine reachability,
+271-AST equation OOS ablation truth, 100% 21,419-equation accountability, and
+100% 1,102+ module accountability never fragment across ad-hoc scripts.
 """
 from __future__ import annotations
 
 import argparse
+import ast
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -720,6 +723,228 @@ def inv_10_weekly_regress_kill_switch_status(repo_root: Path, season: int) -> Di
     }
 
 
+def _check_ast_requirements(file_path: Path, required_modules: Dict[str, Tuple[str, ...]]) -> Tuple[List[str], List[str]]:
+    src = file_path.read_text(encoding="utf-8", errors="ignore")
+    tree = ast.parse(src, filename=str(file_path))
+    imported_names_by_mod: Dict[str, set[str]] = {}
+    called_names: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.module:
+            mod = str(node.module)
+            imported_names_by_mod.setdefault(mod, set()).update(alias.name for alias in node.names)
+        elif isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Name):
+                called_names.add(node.func.id)
+            elif isinstance(node.func, ast.Attribute):
+                called_names.add(node.func.attr)
+
+    missing_imports: List[str] = []
+    uncalled_symbols: List[str] = []
+    for mod, req_syms in required_modules.items():
+        imp_syms = imported_names_by_mod.get(mod, set())
+        if not imp_syms:
+            missing_imports.append(mod)
+            continue
+        for sym in req_syms:
+            if sym not in imp_syms:
+                missing_imports.append(f"{mod}.{sym}")
+            elif sym not in called_names:
+                uncalled_symbols.append(f"{mod}.{sym}")
+    return missing_imports, uncalled_symbols
+
+
+def inv_11_live_spine_callgraph_reachability(repo_root: Path) -> Dict[str, Any]:
+    """Invariant 11: AST-verify both Engine 1 (Sunday Sniper) and Engine 2 (Connected Workflow) call the shared canonical spine."""
+    sniper_p = repo_root / "scripts" / "ops" / "build_week12_sunday_sniper_card.py"
+    conn_p = repo_root / "scripts" / "ops" / "gse_connected_game_workflow.py"
+    if not sniper_p.is_file() or not conn_p.is_file():
+        return {
+            "id": "inv_11_live_spine_callgraph_reachability",
+            "passed": False,
+            "blocking": True,
+            "advisories": ["LIVE_OR_CONNECTED_ENTRYPOINT_MISSING"],
+            "details": {"missing_imports": [], "uncalled_symbols": []},
+        }
+
+    sniper_req: Dict[str, Tuple[str, ...]] = {
+        "intelligence.engine.canonical_unified_engine": (
+            "evaluate_game_on_canonical_unified_spine",
+            "get_canonical_unified_spine_status",
+        ),
+        "intelligence.equations.orthogonal_equation_pruner": (
+            "compute_promoted_orthogonal_residual",
+            "get_orthogonal_spine_summary",
+        ),
+        "intelligence.markets.cross_venue_ladder_join": ("canonicalize_fixture_key",),
+        "intelligence.markets.hurdle_yardage_and_sgp_copula": (
+            "HurdleYardageSpec",
+            "price_hurdle_yardage_prop",
+            "evaluate_sgp_student_t_copula",
+        ),
+        "intelligence.markets.nb2_prop_pricing_and_steam_detector": ("evaluate_action_network_split_signal",),
+    }
+    conn_req: Dict[str, Tuple[str, ...]] = {
+        "intelligence.engine.canonical_unified_engine": ("reconcile_three_engine_verdicts",),
+        "intelligence.markets.cross_venue_ladder_join": ("canonicalize_fixture_key",),
+        "intelligence.markets.hurdle_yardage_and_sgp_copula": (
+            "price_hurdle_yardage_prop",
+            "evaluate_sgp_student_t_copula",
+        ),
+        "intelligence.markets.nb2_prop_pricing_and_steam_detector": ("shin_devig",),
+    }
+
+    m1, u1 = _check_ast_requirements(sniper_p, sniper_req)
+    m2, u2 = _check_ast_requirements(conn_p, conn_req)
+    missing_imports = [f"sniper:{x}" for x in m1] + [f"connected:{x}" for x in m2]
+    uncalled_symbols = [f"sniper:{x}" for x in u1] + [f"connected:{x}" for x in u2]
+
+    passed = (len(missing_imports) == 0) and (len(uncalled_symbols) == 0)
+    advisories: List[str] = []
+    if not passed:
+        advisories.append("RULE_094_LIVE_SPINE_DEAD_CODE_THEATER")
+
+    return {
+        "id": "inv_11_live_spine_callgraph_reachability",
+        "passed": passed,
+        "blocking": True,
+        "advisories": advisories,
+        "details": {
+            "entrypoints": [
+                "scripts/ops/build_week12_sunday_sniper_card.py",
+                "scripts/ops/gse_connected_game_workflow.py",
+            ],
+            "required_modules_count": len(sniper_req) + len(conn_req),
+            "missing_imports": missing_imports,
+            "uncalled_symbols": uncalled_symbols,
+        },
+    }
+
+
+def inv_12_equation_dedup_and_oos_truth_audit(repo_root: Path) -> Dict[str, Any]:
+    """Invariant 12: Require honest 271-AST equation OOS ablation & >=1,000-leg multi-season Hurdle proof."""
+    ab_p = repo_root / "data" / "calibration" / "orthogonal_271_equation_oos_ablation_2026.json"
+    hp_p = repo_root / "data" / "calibration" / "hurdle_props_oos_backtest_2022_2026.json"
+    advisories: List[str] = []
+
+    if not ab_p.is_file() or not hp_p.is_file():
+        missing = [p.name for p in (ab_p, hp_p) if not p.is_file()]
+        return {
+            "id": "inv_12_equation_dedup_and_oos_truth_audit",
+            "passed": False,
+            "blocking": True,
+            "advisories": [f"MISSING_OOS_TRUTH_ARTIFACT:{','.join(missing)}"],
+            "details": {"missing": missing},
+        }
+
+    ab_doc = json.loads(ab_p.read_text(encoding="utf-8"))
+    hp_doc = json.loads(hp_p.read_text(encoding="utf-8"))
+    dedup = ab_doc.get("dedup_audit") or {}
+    unique_shapes = int(dedup.get("registry_unique_ast_shapes") or 0)
+    promoted_cnt = int(ab_doc.get("promoted_count") or 0)
+    quarantined_cnt = int(ab_doc.get("quarantined_count") or 0)
+    total_mechs = int(ab_doc.get("total_mechanisms_tested") or 0)
+    oos_legs = int(hp_doc.get("oos_legs_evaluated") or 0)
+    hurdle_wins_brier = bool(hp_doc.get("hurdle_beats_gaussian_overall_brier"))
+
+    checks_ok = (
+        0 < unique_shapes <= 500
+        and total_mechs > 0
+        and (promoted_cnt + quarantined_cnt == total_mechs)
+        and oos_legs >= 1000
+        and hurdle_wins_brier
+    )
+    if not checks_ok:
+        advisories.append("RULE_093_OR_096_OOS_TRUTH_AUDIT_FAILED")
+
+    return {
+        "id": "inv_12_equation_dedup_and_oos_truth_audit",
+        "passed": checks_ok,
+        "blocking": True,
+        "advisories": advisories,
+        "details": {
+            "registry_jsonl_rows": int(dedup.get("registry_jsonl_rows") or 0),
+            "registry_unique_ast_shapes": unique_shapes,
+            "catalog_12304_unique_ast_shapes": int(dedup.get("catalog_12304_unique_ast_shapes") or 0),
+            "promoted_orthogonal_mechanisms": promoted_cnt,
+            "quarantined_mechanisms": quarantined_cnt,
+            "hurdle_oos_legs_evaluated": oos_legs,
+            "hurdle_brier_delta": (hp_doc.get("overall") or {}).get("brier_delta"),
+            "hurdle_beats_gaussian_overall_brier": hurdle_wins_brier,
+        },
+    }
+
+
+def inv_13_full_21419_equation_accountability(repo_root: Path) -> Dict[str, Any]:
+    """Invariant 13: Verify 100.0% (21,419/21,419) equation mapping & real FTN/NGS 271-shape OOS eval."""
+    map_p = repo_root / "data" / "calibration" / "full_21419_equation_canonical_map_2026.json"
+    eval_p = repo_root / "data" / "calibration" / "all_271_ast_shapes_real_ftn_ngs_oos_eval_2026.json"
+    if not map_p.is_file() or not eval_p.is_file():
+        missing = [p.name for p in (map_p, eval_p) if not p.is_file()]
+        return {
+            "id": "inv_13_full_21419_equation_accountability",
+            "passed": False,
+            "blocking": True,
+            "advisories": [f"MISSING_21419_ACCOUNTABILITY:{','.join(missing)}"],
+            "details": {"missing": missing},
+        }
+    m_doc = json.loads(map_p.read_text(encoding="utf-8"))
+    e_doc = json.loads(eval_p.read_text(encoding="utf-8"))
+    tot = int(m_doc.get("total_registry_rows") or 0)
+    acc = int(m_doc.get("accounted_registry_rows") or 0)
+    uncl = int(m_doc.get("unclassified_shapes") or 0)
+    dom_a = int(e_doc.get("domain_a_shapes_evaluated") or 0)
+    oos_g = int(e_doc.get("oos_games_evaluated") or 0)
+    passed = (tot >= 21419) and (acc == tot) and (uncl == 0) and (dom_a >= 100) and (oos_g >= 500)
+    return {
+        "id": "inv_13_full_21419_equation_accountability",
+        "passed": passed,
+        "blocking": True,
+        "advisories": [] if passed else ["RULE_099_21419_EQUATION_GAP"],
+        "details": {
+            "total_registry_rows": tot,
+            "accounted_registry_rows": acc,
+            "unique_canonical_shapes": int(m_doc.get("unique_canonical_shapes") or 0),
+            "unclassified_shapes": uncl,
+            "domain_a_shapes_evaluated": dom_a,
+            "oos_games_evaluated": oos_g,
+        },
+    }
+
+
+def inv_14_full_1102_module_accountability_and_zero_syntax_errors(repo_root: Path) -> Dict[str, Any]:
+    """Invariant 14: Verify 100.0% intelligence/*.py ledger accountability, 0 syntax errors & >=15 rescued modules."""
+    led_p = repo_root / "data" / "engine" / "master_1102_module_accountability_ledger_2026.json"
+    if not led_p.is_file():
+        return {
+            "id": "inv_14_full_1102_module_accountability_and_zero_syntax_errors",
+            "passed": False,
+            "blocking": True,
+            "advisories": ["MISSING_1102_MODULE_LEDGER"],
+            "details": {"missing": [led_p.name]},
+        }
+    doc = json.loads(led_p.read_text(encoding="utf-8"))
+    tot = int(doc.get("total_intelligence_modules") or 0)
+    acc = int(doc.get("accounted_modules") or 0)
+    uncl = int(doc.get("unclassified_modules") or 0)
+    syn_err = int(doc.get("syntax_errors_count") or 0)
+    bridged = int((doc.get("reachability_counts") or {}).get("dynamic_bridge_loaded") or 0)
+    passed = (tot >= 1100) and (acc == tot) and (uncl == 0) and (syn_err == 0) and (bridged >= 15)
+    return {
+        "id": "inv_14_full_1102_module_accountability_and_zero_syntax_errors",
+        "passed": passed,
+        "blocking": True,
+        "advisories": [] if passed else ["RULE_100_1102_MODULE_LEDGER_GAP"],
+        "details": {
+            "total_intelligence_modules": tot,
+            "accounted_modules": acc,
+            "unclassified_modules": uncl,
+            "syntax_errors_count": syn_err,
+            "dynamic_bridge_loaded": bridged,
+            "lane_counts": doc.get("lane_counts"),
+        },
+    }
+
+
 def run_pregame_consistency_gate(
     repo_root: Path = REPO_ROOT,
     *,
@@ -732,7 +957,7 @@ def run_pregame_consistency_gate(
     output_path: Optional[Path] = None,
     now_utc: Optional[datetime] = None,
 ) -> Dict[str, Any]:
-    """Execute all 10 pre-game consistency invariants and write cryptographic audit receipt."""
+    """Execute all 14 pre-game consistency invariants and write cryptographic audit receipt."""
     manifest_doc, card_doc = load_active_card_and_manifest(repo_root)
     active_matchups = [
         str(sp.get("matchup") or "")
@@ -760,8 +985,12 @@ def run_pregame_consistency_gate(
         repo_root, season, week, phase, card_doc, ml_by_matchup, write_clv_snapshot, now_utc=now_utc
     )
     r10 = inv_10_weekly_regress_kill_switch_status(repo_root, season)
+    r11 = inv_11_live_spine_callgraph_reachability(repo_root)
+    r12 = inv_12_equation_dedup_and_oos_truth_audit(repo_root)
+    r13 = inv_13_full_21419_equation_accountability(repo_root)
+    r14 = inv_14_full_1102_module_accountability_and_zero_syntax_errors(repo_root)
 
-    invariants = [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10]
+    invariants = [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14]
     blocking_failures = [inv["id"] for inv in invariants if (not inv["passed"]) and inv["blocking"]]
     nonblocking_warnings = [inv["id"] for inv in invariants if (not inv["passed"]) and (not inv["blocking"])]
     all_advisories = [adv for inv in invariants for adv in (inv.get("advisories") or [])]

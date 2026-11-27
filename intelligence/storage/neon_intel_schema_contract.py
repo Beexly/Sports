@@ -30,8 +30,50 @@ NEON_INTEL_ROLLUP_TABLES: Tuple[str, ...] = (
     "clv_prekick_snapshots",
 )
 
+HERMES_LIVE_NEON_INTEL_TABLES: Dict[str, Dict[str, Any]] = {
+    "intel.splits": {"live_rows": 111954, "books": 12, "status": "MIRRORED_BY_HERMES_PLUS"},
+    "intel.rule": {"live_rows": 154, "target_rows": 3000, "status": "MIRRORED_5PCT_JS_RENDERED_GAP"},
+    "intel.ladder": {"live_rows": 228677, "total_sqlite_rows": 285252, "status": "MIRRORED_SNAPSHOT"},
+}
+
+HERMES_PLUS_PR1310_HYGIENE_BLOCKERS: Tuple[Dict[str, str], ...] = (
+    {
+        "path": "intel/2026-11-27-plus/engines/ud_cookies.txt",
+        "severity": "BLOCKING_SECURITY",
+        "rule": "RULE_097_ZERO_COOKIES_IN_GIT",
+        "action": "Remove session cookies file and scrub git history before merging PR #1310",
+    },
+    {
+        "path": "intel/2026-11-27-plus/engines/tape.db-journal",
+        "severity": "BLOCKING_HYGIENE",
+        "rule": "RULE_097_NO_SQLITE_JOURNAL_OR_WAL",
+        "action": "Remove sqlite rollback journal artifact before merging PR #1310",
+    },
+)
+
+UNDERDOG_PICKEM_RESEARCH_FEED: Dict[str, Any] = {
+    "endpoint": "GET /v1/over_under_lines",
+    "discovery_method": "APK RN bundle inspection (web route 404s)",
+    "priced_lines_observed": 11935,
+    "source_router_clearance": "TIER3_RESEARCH_LEARN_ONLY_CLEARANCE_FALSE",
+    "credentials_in_repo_permitted": False,
+}
+
+PINNACLE_GUEST_BENCHMARK: Dict[str, Any] = {
+    "endpoint": "Undocumented guest API (public key)",
+    "matchup_payload_mb": 57.0,
+    "moneyline_hold_pct": 5.0,
+    "steam_regime": "sharp_reference_spreadless_0.001_tick",
+}
+
+NJ_DGE107_REVENUE_BENCHMARK: Dict[str, Any] = {
+    "brand_months": 90,
+    "draftkings_ytd_millions_usd": 225.6,
+    "source": "NJ DGE-107 regulatory filings",
+}
+
 SURFACE_ACCESS_POLICY: Dict[str, Any] = {
-    "audit_sample": {"total_surfaces": 232, "http_200": 94, "http_403": 119, "http_429": 10},
+    "audit_sample": {"total_surfaces": 232, "plus_total_surfaces": 462, "http_200": 94, "http_403": 119, "http_429": 10},
     "blocked_403_respect_never_bypass": ["fanduel", "caesars"],
     "rate_governed_429_token_bucket": {
         "max_rps_per_host": 1.0,

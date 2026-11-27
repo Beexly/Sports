@@ -1,6 +1,6 @@
 {
   "schema": "gse_structure_consistency_audit_v1",
-  "generated_utc": "2026-11-27T22:00:40Z",
+  "generated_utc": "2026-11-27T22:53:59Z",
   "all_passed": true,
   "checks_passed": 10,
   "checks_total": 10,
@@ -30,7 +30,7 @@
       "passed": true,
       "active_kernels_through_v66": 599,
       "active_kernels_through_v69": 639,
-      "mcp_tools_count": 136
+      "mcp_tools_count": 140
     },
     "fail_closed_card_compiler_and_guard": {
       "passed": true
@@ -63,8 +63,8 @@
     },
     "permanent_lessons_ledger_freshness_and_schema": {
       "passed": true,
-      "lesson_count": 93,
-      "max_rule_number": 92,
+      "lesson_count": 103,
+      "max_rule_number": 102,
       "duplicate_ids": []
     }
   },

@@ -1,10 +1,20 @@
 {
   "schema": "gse.master_cross_stack_alignment_manifest.v1",
-  "generated_at_utc": "2026-11-27T21:58:30Z",
+  "generated_at_utc": "2026-11-27T22:50:46Z",
   "equations_and_books_alignment": {
     "registered_total_matrix_equations": 10414,
     "citable_verified_count": 2883,
     "computed_count": 5359,
+    "registry_jsonl_rows": 21419,
+    "full_21419_equations_accounted": 21419,
+    "deduplicated_ast_shapes_registry_jsonl": 271,
+    "deduplicated_ast_shapes_catalog_12304": 180,
+    "domain_a_shapes_ftn_ngs_evaluated": 212,
+    "oos_promoted_orthogonal_mechanisms": 0,
+    "oos_quarantined_mechanisms": 12,
+    "hurdle_oos_multi_season_legs": 21902,
+    "hurdle_oos_brier_delta": -0.008314,
+    "live_selling_entrypoint_spine_wired": true,
     "active_sovereign_kernels": 639,
     "pdfs_extracted": 223,
     "lancedb_total_docs": 13170,
@@ -92,20 +102,168 @@
         "module": "intelligence/storage/neon_intel_schema_contract.py",
         "rules": [
           86,
-          92
+          92,
+          97,
+          98
         ],
         "bk_kernels": [
           "BK-069"
         ]
+      },
+      {
+        "primitive": "cross_venue_ladder_join_and_push_mass",
+        "module": "intelligence/markets/cross_venue_ladder_join.py",
+        "rules": [
+          84,
+          95
+        ],
+        "bk_kernels": [
+          "BK-057",
+          "BK-093"
+        ]
+      },
+      {
+        "primitive": "orthogonal_271_equation_oos_pruner",
+        "module": "intelligence/equations/orthogonal_equation_pruner.py",
+        "rules": [
+          93,
+          94
+        ],
+        "bk_kernels": [
+          "BK-044",
+          "BK-079",
+          "BK-100"
+        ]
+      }
+    ]
+  },
+  "full_1102_module_accountability_and_3engine_spine": {
+    "total_intelligence_modules": 1106,
+    "accounted_modules": 1106,
+    "unclassified_modules": 0,
+    "syntax_errors_count": 0,
+    "reachability_counts": {
+      "live_spine": 203,
+      "connected_workflow": 250,
+      "mcp_server": 201,
+      "combined_static_ast": 270,
+      "dynamic_bridge_loaded": 30
+    },
+    "lane_counts": {
+      "LANE_1_LIVE_SPINE_ACTIVE": 203,
+      "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM": 67,
+      "LANE_4_BRIDGED_SIGNAL_MODULES": 347,
+      "LANE_5_OFFLINE_VISION_INGESTION_WAREHOUSE": 139,
+      "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 350
+    },
+    "canonical_unified_spine_status": {
+      "schema": "gse.canonical_unified_spine_status.v1",
+      "equation_accountability": {
+        "available": true,
+        "total_registry_equations_accounted": 21419,
+        "unique_canonical_shapes": 271,
+        "unclassified_shapes": 0,
+        "domain_a_shapes_evaluated": 212,
+        "domain_a_non_constant_shapes": 209,
+        "oos_games_evaluated": 966,
+        "promoted_count": 0,
+        "watch_situational_overlay_count": 10,
+        "orthogonal_ridge_meta_ensemble": {
+          "ats": {
+            "oos_n": 941,
+            "orthogonal_columns_retained": 35,
+            "oos_brier_baseline": 0.25,
+            "oos_brier_model": 0.256418,
+            "oos_brier_delta": 0.006418,
+            "hlz_t_stat": -3.28
+          },
+          "totals": {
+            "oos_n": 961,
+            "orthogonal_columns_retained": 35,
+            "oos_brier_baseline": 0.25,
+            "oos_brier_model": 0.254764,
+            "oos_brier_delta": 0.004764,
+            "hlz_t_stat": -2.0644
+          },
+          "moneyline": {
+            "oos_n": 966,
+            "orthogonal_columns_retained": 35,
+            "oos_brier_baseline": 0.210531,
+            "oos_brier_model": 0.210727,
+            "oos_brier_delta": 0.000196,
+            "hlz_t_stat": -0.2096
+          }
+        }
+      },
+      "rescued_bridge_counts": {
+        "discovered": 30,
+        "importable": 30,
+        "errors": 0
+      },
+      "steam_execution_role": "WATCH_SIGNAL_ONLY_NOT_ENTRY"
+    }
+  },
+  "hermes_intel_plus_pr1310_alignment": {
+    "branch": "intel/2026-11-27-plus",
+    "pr_number": 1310,
+    "neon_intel_live_tables": {
+      "intel.splits": {
+        "live_rows": 111954,
+        "books": 12,
+        "status": "MIRRORED_BY_HERMES_PLUS"
+      },
+      "intel.rule": {
+        "live_rows": 154,
+        "target_rows": 3000,
+        "status": "MIRRORED_5PCT_JS_RENDERED_GAP"
+      },
+      "intel.ladder": {
+        "live_rows": 228677,
+        "total_sqlite_rows": 285252,
+        "status": "MIRRORED_SNAPSHOT"
+      }
+    },
+    "leadlag_gap_resolved_by": "intelligence/markets/cross_venue_ladder_join.py",
+    "props_holdout_gap_resolved_by": "scripts/ops/backtest_hurdle_props_oos_2022_2026.py",
+    "underdog_research_feed": {
+      "endpoint": "GET /v1/over_under_lines",
+      "discovery_method": "APK RN bundle inspection (web route 404s)",
+      "priced_lines_observed": 11935,
+      "source_router_clearance": "TIER3_RESEARCH_LEARN_ONLY_CLEARANCE_FALSE",
+      "credentials_in_repo_permitted": false
+    },
+    "pinnacle_guest_benchmark": {
+      "endpoint": "Undocumented guest API (public key)",
+      "matchup_payload_mb": 57.0,
+      "moneyline_hold_pct": 5.0,
+      "steam_regime": "sharp_reference_spreadless_0.001_tick"
+    },
+    "nj_dge107_revenue_benchmark": {
+      "brand_months": 90,
+      "draftkings_ytd_millions_usd": 225.6,
+      "source": "NJ DGE-107 regulatory filings"
+    },
+    "pr1310_blocking_hygiene_alerts": [
+      {
+        "path": "intel/2026-11-27-plus/engines/ud_cookies.txt",
+        "severity": "BLOCKING_SECURITY",
+        "rule": "RULE_097_ZERO_COOKIES_IN_GIT",
+        "action": "Remove session cookies file and scrub git history before merging PR #1310"
+      },
+      {
+        "path": "intel/2026-11-27-plus/engines/tape.db-journal",
+        "severity": "BLOCKING_HYGIENE",
+        "rule": "RULE_097_NO_SQLITE_JOURNAL_OR_WAL",
+        "action": "Remove sqlite rollback journal artifact before merging PR #1310"
       }
     ]
   },
   "python_and_ts_surface_alignment": {
-    "python_intelligence_files": 1100,
-    "python_scripts_files": 599,
-    "python_test_files": 417,
+    "python_intelligence_files": 1106,
+    "python_scripts_files": 600,
+    "python_test_files": 419,
     "ts_web_files": 3838,
-    "ts_package_files": 5587,
+    "ts_package_files": 5588,
     "github_workflows": 17
   },
   "systems_clouds_and_platforms_12": [
@@ -182,6 +340,7 @@
     "surface_access_policy": {
       "audit_sample": {
         "total_surfaces": 232,
+        "plus_total_surfaces": 462,
         "http_200": 94,
         "http_403": 119,
         "http_429": 10
@@ -221,11 +380,11 @@
     }
   },
   "rules_firewall_alignment": {
-    "lesson_count": 93,
-    "max_rule_number": 92
+    "lesson_count": 103,
+    "max_rule_number": 102
   },
   "skills_and_mcp_alignment": {
-    "mcp_tools_count": 136,
+    "mcp_tools_count": 140,
     "claude_skills_count": 19,
     "agents_skills_count": 55,
     "claude_skills": [
@@ -250,5 +409,5 @@
       "stripe-webhook"
     ]
   },
-  "manifest_sha256": "cab9848ee608a7f7712409cef12224064acdcf6c9c94b4422abd716b38198422"
+  "manifest_sha256": "51cd6b5cebcfce7ece9894f1a82d7566665d2f4dd1decffc6e21c511885c74a3"
 }

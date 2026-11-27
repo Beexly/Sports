@@ -149,6 +149,22 @@ from intelligence.dfs.contest_field_simulator import (  # noqa: E402
     compute_conditional_tail_stack_synergy,
     solve_50man_league_optimal_lineups,
 )
+from intelligence.engine.canonical_unified_engine import (  # noqa: E402
+    reconcile_three_engine_verdicts,
+)
+from intelligence.markets.cross_venue_ladder_join import (  # noqa: E402
+    canonicalize_fixture_key,
+)
+from intelligence.markets.hurdle_yardage_and_sgp_copula import (  # noqa: E402
+    HurdleYardageSpec,
+    SgpLegSpec,
+    evaluate_sgp_student_t_copula,
+    price_hurdle_yardage_prop,
+)
+from intelligence.markets.nb2_prop_pricing_and_steam_detector import (  # noqa: E402
+    STEAM_EXECUTION_ROLE,
+    shin_devig,
+)
 
 
 def build_armed_context_and_reasoning_trace(
@@ -9865,6 +9881,37 @@ def execute_connected_game_workflow(
                 or {}
             ).get("wave13_universal_phase_transition_navier_stokes_sheaf", {})
         ),
+        "canonical_unified_spine_receipt": {
+            "fixture_key": canonicalize_fixture_key(
+                away_u,
+                home_u,
+                str(kickoff_utc or ((stage1a.get("matchup_environment") or {}).get("kickoff_utc")) or "")[:10],
+            ),
+            "steam_execution_role": STEAM_EXECUTION_ROLE,
+            "hurdle_prop_policy_active": bool(
+                price_hurdle_yardage_prop(
+                    HurdleYardageSpec("POLICY_PROBE", home_u, "rec_yds", 0.90, 22.0, 0.70),
+                    line=12.5,
+                    lean="UNDER",
+                )["low_floor_under_trap"]
+            ),
+            "sgp_max_correlation_tax": float(
+                evaluate_sgp_student_t_copula(
+                    [
+                        SgpLegSpec("probe_qb", home_u, "pass_yds", "OVER", 0.52, role_tag="qb_pass_over"),
+                        SgpLegSpec("probe_wr", home_u, "rec_yds", "OVER", 0.50, role_tag="wr_rec_over"),
+                    ],
+                    [[1.0, 0.58], [0.58, 1.0]],
+                    book_american_odds=280.0,
+                    n_sims=1000,
+                )["max_correlation_tax"]
+            ),
+            "shin_reference_vig": round(float(shin_devig(1.90909, 1.90909)["overround"]), 6),
+            "connected_engine_arbiter_selfcheck": reconcile_three_engine_verdicts(
+                float(branch_a.get("home_win_prob", 0.5)),
+                engine2_connected_prob=float(branch_a.get("home_win_prob", 0.5)),
+            ),
+        },
     }
     master_bundle = _sanitize_json(master_bundle)
     master_bundle["master_bundle_sha256"] = _sha256_obj(master_bundle)

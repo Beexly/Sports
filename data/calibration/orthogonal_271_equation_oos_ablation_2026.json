@@ -1,0 +1,464 @@
+{
+  "schema": "gse.orthogonal_271_equation_oos_ablation.v1",
+  "generated_at_utc": "2026-11-27T22:35:13Z",
+  "eval_seasons": [
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "dedup_audit": {
+    "schema": "gse.equation_ast_dedup_audit.v1",
+    "registry_jsonl_rows": 21419,
+    "registry_unique_code_strings": 19764,
+    "registry_unique_ast_shapes": 271,
+    "registry_sub_threshold_zeroed": 1400,
+    "registry_inflation_factor": 79.04,
+    "registry_top_repeated_shapes": [
+      {
+        "shape": "N * (logit_inv(N*x_primary + N*x_secondary + N*x_interaction) - N)",
+        "count": 1644
+      },
+      {
+        "shape": "N*epa_per_play + -N*proe + N*(epa_per_play*proe) + N*N*(proe*pressure_rate)",
+        "count": 1543
+      },
+      {
+        "shape": "N*epa_per_play + -N*proe + -N*(epa_per_play*proe) + N*-N*(proe*pressure_rate)",
+        "count": 1533
+      },
+      {
+        "shape": "N*epa_per_play + N*proe + -N*(epa_per_play*proe) + N*-N*(proe*pressure_rate)",
+        "count": 1152
+      },
+      {
+        "shape": "N*epa_per_play + N*proe + N*(epa_per_play*proe) + N*N*(proe*pressure_rate)",
+        "count": 1135
+      }
+    ],
+    "catalog_12304_rows": 12304,
+    "catalog_12304_unique_ast_shapes": 180,
+    "catalog_12304_inflation_factor": 68.36,
+    "matrix_10414_rows": 10414,
+    "matrix_10414_unique_latex": 7729,
+    "matrix_10414_unique_raw_log_odds_deltas": 154,
+    "matrix_10414_load_bearing_rows": 8242,
+    "matrix_10414_verification_status": {
+      "CITABLE_VERIFIED": 2883,
+      "COMPUTED": 5359,
+      "INFERENCE": 2172
+    }
+  },
+  "promotion_gates": {
+    "min_oos_n": 200,
+    "max_oos_brier_delta": -0.0005,
+    "min_hlz_t_stat": 3.0,
+    "max_corr_with_promoted": 0.7
+  },
+  "total_mechanisms_tested": 12,
+  "promoted_count": 0,
+  "quarantined_count": 12,
+  "promoted_ids": [],
+  "watch_tier_t_gt_1_5": [],
+  "mechanisms": [
+    {
+      "mechanism_id": "mech_total_weather_interaction",
+      "features": [
+        "total_line_norm",
+        "total_weather_interaction"
+      ],
+      "description": "Market total x outdoor wind drag interaction",
+      "oos_n": 941,
+      "oos_brier_baseline": 0.25,
+      "oos_brier_model": 0.249384,
+      "oos_brier_delta": -0.000616,
+      "oos_logloss_delta": -0.001234,
+      "oos_ats_win_rate": 0.517535,
+      "oos_roi_minus_110": -0.01198,
+      "hlz_t_stat": 0.8814,
+      "scaler_mean": [
+        0.0796144578313253,
+        -0.0015968289156626507
+      ],
+      "scaler_scale": [
+        0.4493972893180296,
+        0.036882719750381585
+      ],
+      "l2_coef": [
+        -0.09069196946343132,
+        0.0245029010031466
+      ],
+      "l2_intercept": -0.053086,
+      "max_corr_with_promoted": 0.0,
+      "status": "RESEARCH_ONLY_QUARANTINED",
+      "effective_weight": 0.0,
+      "quarantine_reasons": [
+        "BELOW_HLZ_T3_HURDLE"
+      ]
+    },
+    {
+      "mechanism_id": "mech_spread_x_net_eff_interaction",
+      "features": [
+        "spread_net_interaction"
+      ],
+      "description": "Nonlinear spread x lagged net efficiency coupling",
+      "oos_n": 941,
+      "oos_brier_baseline": 0.25,
+      "oos_brier_model": 0.249923,
+      "oos_brier_delta": -7.7e-05,
+      "oos_logloss_delta": -0.000154,
+      "oos_ats_win_rate": 0.516472,
+      "oos_roi_minus_110": -0.014008,
+      "hlz_t_stat": 0.1063,
+      "scaler_mean": [
+        0.11491851074813718
+      ],
+      "scaler_scale": [
+        0.18802835747417343
+      ],
+      "l2_coef": [
+        0.06672279731646258
+      ],
+      "l2_intercept": -0.053003,
+      "max_corr_with_promoted": 0.0,
+      "status": "RESEARCH_ONLY_QUARANTINED",
+      "effective_weight": 0.0,
+      "quarantine_reasons": [
+        "NO_OOS_BRIER_LIFT_VS_CLOSE",
+        "BELOW_HLZ_T3_HURDLE"
+      ]
+    },
+    {
+      "mechanism_id": "mech_spread_magnitude_tail",
+      "features": [
+        "spread_magnitude"
+      ],
+      "description": "Heavy favorite / underdog spread magnitude",
+      "oos_n": 941,
+      "oos_brier_baseline": 0.25,
+      "oos_brier_model": 0.249929,
+      "oos_brier_delta": -7.1e-05,
+      "oos_logloss_delta": -0.000142,
+      "oos_ats_win_rate": 0.515409,
+      "oos_roi_minus_110": -0.016037,
+      "hlz_t_stat": 0.1039,
+      "scaler_mean": [
+        0.3832013769363167
+      ],
+      "scaler_scale": [
+        0.2551526144660657
+      ],
+      "l2_coef": [
+        0.05410354800572292
+      ],
+      "l2_intercept": -0.053042,
+      "max_corr_with_promoted": 0.0,
+      "status": "RESEARCH_ONLY_QUARANTINED",
+      "effective_weight": 0.0,
+      "quarantine_reasons": [
+        "NO_OOS_BRIER_LIFT_VS_CLOSE",
+        "BELOW_HLZ_T3_HURDLE"
+      ]
+    },
+    {
+      "mechanism_id": "mech_aerodynamic_weather_drag",
+      "features": [
+        "weather_suppression"
+      ],
+      "description": "Alam aerodynamic drag + temp/wind passing suppression",
+      "oos_n": 941,
+      "oos_brier_baseline": 0.25,
+      "oos_brier_model": 0.250048,
+      "oos_brier_delta": 4.8e-05,
+      "oos_logloss_delta": 9.6e-05,
+      "oos_ats_win_rate": 0.511158,
+      "oos_roi_minus_110": -0.024152,
+      "hlz_t_stat": -0.0772,
+      "scaler_mean": [
+        0.032309734939759034
+      ],
+      "scaler_scale": [
+        0.07342653610259801
+      ],
+      "l2_coef": [
+        0.0039819241495147204
+      ],
+      "l2_intercept": -0.053024,
+      "max_corr_with_promoted": 0.0,
+      "status": "RESEARCH_ONLY_QUARANTINED",
+      "effective_weight": 0.0,
+      "quarantine_reasons": [
+        "NO_OOS_BRIER_LIFT_VS_CLOSE",
+        "BELOW_HLZ_T3_HURDLE"
+      ]
+    },
+    {
+      "mechanism_id": "mech_indoor_dome_regime",
+      "features": [
+        "is_dome"
+      ],
+      "description": "Indoor dome/closed-roof home cover intercept",
+      "oos_n": 941,
+      "oos_brier_baseline": 0.25,
+      "oos_brier_model": 0.250056,
+      "oos_brier_delta": 5.6e-05,
+      "oos_logloss_delta": 0.000112,
+      "oos_ats_win_rate": 0.512221,
+      "oos_roi_minus_110": -0.022123,
+      "hlz_t_stat": -0.0914,
+      "scaler_mean": [
+        0.3036144578313253
+      ],
+      "scaler_scale": [
+        0.4598181366878819
+      ],
+      "l2_coef": [
+        -0.0026242609426352878
+      ],
+      "l2_intercept": -0.053024,
+      "max_corr_with_promoted": 0.0,
+      "status": "RESEARCH_ONLY_QUARANTINED",
+      "effective_weight": 0.0,
+      "quarantine_reasons": [
+        "NO_OOS_BRIER_LIFT_VS_CLOSE",
+        "BELOW_HLZ_T3_HURDLE"
+      ]
+    },
+    {
+      "mechanism_id": "mech_lagged_net_efficiency_diff",
+      "features": [
+        "lagged_pt_diff_net"
+      ],
+      "description": "Shrunk lagged net point differential",
+      "oos_n": 941,
+      "oos_brier_baseline": 0.25,
+      "oos_brier_model": 0.250509,
+      "oos_brier_delta": 0.000509,
+      "oos_logloss_delta": 0.001025,
+      "oos_ats_win_rate": 0.523911,
+      "oos_roi_minus_110": 0.000193,
+      "hlz_t_stat": -0.6228,
+      "scaler_mean": [
+        -0.005692653528350593
+      ],
+      "scaler_scale": [
+        0.441234535143511
+      ],
+      "l2_coef": [
+        -0.0488005169692026
+      ],
+      "l2_intercept": -0.053054,
+      "max_corr_with_promoted": 0.0,
+      "status": "RESEARCH_ONLY_QUARANTINED",
+      "effective_weight": 0.0,
+      "quarantine_reasons": [
+        "NO_OOS_BRIER_LIFT_VS_CLOSE",
+        "BELOW_HLZ_T3_HURDLE"
+      ]
+    },
+    {
+      "mechanism_id": "mech_prony_rest_fatigue_decay",
+      "features": [
+        "prony_rest_fatigue",
+        "rest_diff"
+      ],
+      "description": "3-mode Prony neuromuscular recovery asymmetry",
+      "oos_n": 941,
+      "oos_brier_baseline": 0.25,
+      "oos_brier_model": 0.250439,
+      "oos_brier_delta": 0.000439,
+      "oos_logloss_delta": 0.00088,
+      "oos_ats_win_rate": 0.506908,
+      "oos_roi_minus_110": -0.032267,
+      "hlz_t_stat": -0.6405,
+      "scaler_mean": [
+        -0.00064928578313253,
+        -0.010327022375215147
+      ],
+      "scaler_scale": [
+        0.015244522401407093,
+        0.3424719096021535
+      ],
+      "l2_coef": [
+        -0.028568343677898313,
+        -0.0046038322955817956
+      ],
+      "l2_intercept": -0.053405,
+      "max_corr_with_promoted": 0.0,
+      "status": "RESEARCH_ONLY_QUARANTINED",
+      "effective_weight": 0.0,
+      "quarantine_reasons": [
+        "NO_OOS_BRIER_LIFT_VS_CLOSE",
+        "BELOW_HLZ_T3_HURDLE"
+      ]
+    },
+    {
+      "mechanism_id": "mech_spread_vs_lagged_eff_residual",
+      "features": [
+        "market_vs_lagged_pt_residual"
+      ],
+      "description": "Closing spread vs shrunk lagged net margin residual",
+      "oos_n": 941,
+      "oos_brier_baseline": 0.25,
+      "oos_brier_model": 0.250463,
+      "oos_brier_delta": 0.000463,
+      "oos_logloss_delta": 0.00093,
+      "oos_ats_win_rate": 0.512221,
+      "oos_roi_minus_110": -0.022123,
+      "hlz_t_stat": -0.6869,
+      "scaler_mean": [
+        0.12002616555934628
+      ],
+      "scaler_scale": [
+        0.25122859606398484
+      ],
+      "l2_coef": [
+        -0.020986860016992372
+      ],
+      "l2_intercept": -0.053037,
+      "max_corr_with_promoted": 0.0,
+      "status": "RESEARCH_ONLY_QUARANTINED",
+      "effective_weight": 0.0,
+      "quarantine_reasons": [
+        "NO_OOS_BRIER_LIFT_VS_CLOSE",
+        "BELOW_HLZ_T3_HURDLE"
+      ]
+    },
+    {
+      "mechanism_id": "mech_lagged_off_def_split",
+      "features": [
+        "lagged_pf_diff",
+        "lagged_pa_diff"
+      ],
+      "description": "Lagged scoring offense vs defense differential",
+      "oos_n": 941,
+      "oos_brier_baseline": 0.25,
+      "oos_brier_model": 0.250731,
+      "oos_brier_delta": 0.000731,
+      "oos_logloss_delta": 0.001473,
+      "oos_ats_win_rate": 0.503719,
+      "oos_roi_minus_110": -0.038354,
+      "hlz_t_stat": -0.8074,
+      "scaler_mean": [
+        -0.005240431125399447,
+        -0.002768936007385142
+      ],
+      "scaler_scale": [
+        0.443815732758485,
+        0.36432827306659155
+      ],
+      "l2_coef": [
+        -0.006460244164829876,
+        -0.06035258092455915
+      ],
+      "l2_intercept": -0.053133,
+      "max_corr_with_promoted": 0.0,
+      "status": "RESEARCH_ONLY_QUARANTINED",
+      "effective_weight": 0.0,
+      "quarantine_reasons": [
+        "NO_OOS_BRIER_LIFT_VS_CLOSE",
+        "BELOW_HLZ_T3_HURDLE"
+      ]
+    },
+    {
+      "mechanism_id": "mech_key_number_3_or_7_prox",
+      "features": [
+        "key_num_3_or_7_prox"
+      ],
+      "description": "Closing line proximity to key NFL numbers 3 or 7",
+      "oos_n": 941,
+      "oos_brier_baseline": 0.25,
+      "oos_brier_model": 0.250591,
+      "oos_brier_delta": 0.000591,
+      "oos_logloss_delta": 0.001185,
+      "oos_ats_win_rate": 0.512221,
+      "oos_roi_minus_110": -0.022123,
+      "hlz_t_stat": -0.8916,
+      "scaler_mean": [
+        0.4939759036144578
+      ],
+      "scaler_scale": [
+        0.4999637089456971
+      ],
+      "l2_coef": [
+        -0.014530174867038302
+      ],
+      "l2_intercept": -0.053031,
+      "max_corr_with_promoted": 0.0,
+      "status": "RESEARCH_ONLY_QUARANTINED",
+      "effective_weight": 0.0,
+      "quarantine_reasons": [
+        "NO_OOS_BRIER_LIFT_VS_CLOSE",
+        "BELOW_HLZ_T3_HURDLE"
+      ]
+    },
+    {
+      "mechanism_id": "mech_lagged_ats_mean_reversion",
+      "features": [
+        "lagged_ats_momentum"
+      ],
+      "description": "Lagged home-vs-away ATS cover momentum",
+      "oos_n": 941,
+      "oos_brier_baseline": 0.25,
+      "oos_brier_model": 0.251449,
+      "oos_brier_delta": 0.001449,
+      "oos_logloss_delta": 0.002958,
+      "oos_ats_win_rate": 0.524973,
+      "oos_roi_minus_110": 0.002222,
+      "hlz_t_stat": -1.1453,
+      "scaler_mean": [
+        0.0018584617665150338
+      ],
+      "scaler_scale": [
+        0.12000171422937841
+      ],
+      "l2_coef": [
+        -0.09496138020067413
+      ],
+      "l2_intercept": -0.053106,
+      "max_corr_with_promoted": 0.0,
+      "status": "RESEARCH_ONLY_QUARANTINED",
+      "effective_weight": 0.0,
+      "quarantine_reasons": [
+        "NO_OOS_BRIER_LIFT_VS_CLOSE",
+        "BELOW_HLZ_T3_HURDLE"
+      ]
+    },
+    {
+      "mechanism_id": "mech_divisional_home_underdog",
+      "features": [
+        "div_home_dog",
+        "home_dog_flag"
+      ],
+      "description": "Divisional + home underdog spread asymmetry",
+      "oos_n": 941,
+      "oos_brier_baseline": 0.25,
+      "oos_brier_model": 0.252111,
+      "oos_brier_delta": 0.002111,
+      "oos_logloss_delta": 0.004234,
+      "oos_ats_win_rate": 0.477152,
+      "oos_roi_minus_110": -0.089074,
+      "hlz_t_stat": -1.9919,
+      "scaler_mean": [
+        0.14795180722891565,
+        0.39759036144578314
+      ],
+      "scaler_scale": [
+        0.35505220738169396,
+        0.48939990389373245
+      ],
+      "l2_coef": [
+        -0.00022363958695552355,
+        0.07021279586507802
+      ],
+      "l2_intercept": -0.053024,
+      "max_corr_with_promoted": 0.0,
+      "status": "RESEARCH_ONLY_QUARANTINED",
+      "effective_weight": 0.0,
+      "quarantine_reasons": [
+        "NO_OOS_BRIER_LIFT_VS_CLOSE",
+        "BELOW_HLZ_T3_HURDLE"
+      ]
+    }
+  ]
+}

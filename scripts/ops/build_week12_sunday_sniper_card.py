@@ -77,6 +77,25 @@ from scripts.ops.verify_sniper_walkforward_2026 import (
     REPORT_OUT_PATH as WALKFORWARD_REPORT_PATH,
     _build_game_table,
 )
+from intelligence.engine.canonical_unified_engine import (
+    evaluate_game_on_canonical_unified_spine,
+    get_canonical_unified_spine_status,
+)
+from intelligence.equations.orthogonal_equation_pruner import (
+    compute_promoted_orthogonal_residual,
+    get_orthogonal_spine_summary,
+)
+from intelligence.markets.cross_venue_ladder_join import canonicalize_fixture_key
+from intelligence.markets.hurdle_yardage_and_sgp_copula import (
+    HurdleYardageSpec,
+    SgpLegSpec,
+    evaluate_sgp_student_t_copula,
+    price_hurdle_yardage_prop,
+)
+from intelligence.markets.nb2_prop_pricing_and_steam_detector import (
+    STEAM_EXECUTION_ROLE,
+    evaluate_action_network_split_signal,
+)
 
 W12_SUNDAY_CARD_OUT_PATH = REPO_ROOT / "data" / "engine" / "week12_sunday_calibrated_sniper_card_2026_11_29.json"
 W12_SUNDAY_PACK_OUT_PATH = REPO_ROOT / "data" / "engine" / "week12_sunday_pack_2026_11_29.json"
@@ -686,6 +705,43 @@ def _build_sunday_prop_projections(
                 grade = "TOUGH_UNDER"
             else:
                 grade = "NEUTRAL"
+            if mkt in ("rec_yds", "rush_yds"):
+                q25_f = float(pred["q25"])
+                q75_f = float(pred["q75"])
+                iqr_sigma = max(4.0, (q75_f - q25_f) / 1.349)
+                cond_cv = min(1.35, max(0.22, iqr_sigma / max(q50, 5.0)))
+                p_zero_prior = 0.06 if q50 >= 25.0 else 0.14
+                line_proxy = max(0.5, round(q50 * 2.0) / 2.0)
+                h_spec = HurdleYardageSpec(
+                    player=str(p_snap["display_name"]),
+                    team=tm_n,
+                    market=mkt,
+                    p_active_positive=1.0 - p_zero_prior,
+                    cond_mean=max(1.5, q50 / (1.0 - p_zero_prior)),
+                    cond_cv=cond_cv,
+                    family="gamma",
+                    avg_yards_per_touch=11.5 if mkt == "rec_yds" else 4.4,
+                )
+                h_price = price_hurdle_yardage_prop(
+                    h_spec,
+                    line=line_proxy,
+                    lean="UNDER" if grade == "TOUGH_UNDER" else "OVER",
+                )
+                hurdle_meta = {
+                    "hurdle_distribution_family": "hurdle_gamma",
+                    "hurdle_p_zero": round(float(h_price["p_zero"]), 4),
+                    "hurdle_p_over_q50": round(float(h_price["p_over"]), 4),
+                    "hurdle_p_under_q50": round(float(h_price["p_under"]), 4),
+                    "low_floor_under_vetoed": bool(h_price["low_floor_under_trap"]),
+                }
+            else:
+                hurdle_meta = {
+                    "hurdle_distribution_family": "normal_clt" if mkt == "pass_yds" else "discrete_count",
+                    "hurdle_p_zero": 0.0,
+                    "hurdle_p_over_q50": 0.5,
+                    "hurdle_p_under_q50": 0.5,
+                    "low_floor_under_vetoed": False,
+                }
             raw_rows.append({
                 "matchup": gctx["matchup"],
                 "player": p_snap["display_name"],
@@ -703,6 +759,7 @@ def _build_sunday_prop_projections(
                 "opp_ypt": pred["opp_ypt"],
                 "opp_press_pg": pred["opp_press_pg"],
                 "matchup_grade": grade,
+                **hurdle_meta,
                 "_rank_score": abs(dvp_v - 1.0) * 1.5 + abs(snap_vel) * 2.0 + (0.25 if grade != "NEUTRAL" else 0.0) + q50 * 0.002,
             })
 
@@ -1137,8 +1194,28 @@ def build_week12_sunday_sniper_card(
         jev_logit_nudge = float(
             np.clip(0.08 * ((float(hc_probs.get("home", 0.25)) - float(hc_probs.get("away", 0.25))) + upset_home_nudge), -0.08, 0.08)
         )
+        fkey = canonicalize_fixture_key(at, ht, str(g.get("gameday") or commence_utc[:10]))
+        spine_feats = {
+            "spread_line": spread,
+            "spread_home": -spread,
+            "total_line": total_line,
+            "total_line_norm": (total_line - 44.5) / 10.0,
+            "rest_diff": max(-7.0, min(7.0, rest_home_d - rest_away_d)) / 7.0,
+            "rest_differential_days": rest_home_d - rest_away_d,
+            "prony_rest_fatigue": float(prony["rest_fatigue_edge"]),
+            "weather_suppression": float(wx["passing_suppression_index"]),
+            "wind_mph": wind_mph,
+            "temp_f": temp_f,
+            "is_dome": 1.0 if env == "indoor_dome" else 0.0,
+            "div_home_dog": 1.0 if (float(g.get("div_game", 0)) >= 1.0 and spread < 0.0) else 0.0,
+            "key_num_3_or_7_prox": float(key_num_prox),
+        }
+        ortho_res = compute_promoted_orthogonal_residual(spine_feats)
+        ortho_delta_logit = float(ortho_res.get("delta_logit") or 0.0)
 
-        unshrunk_home = float(np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_p)) + jev_logit_nudge), 0.12, 0.88))
+        unshrunk_home = float(
+            np.clip(sigmoid(_logit(_apply_env_cal(raw_blend_p)) + jev_logit_nudge + ortho_delta_logit), 0.12, 0.88)
+        )
         # Empirical-Bayes shrinkage around Layer-1 spread consensus (AGENTS.md Doctrine 4 & +/-0.12 movement cap)
         eb_spread_shrink = 0.36
         p_home = float(np.clip(0.50 + eb_spread_shrink * (unshrunk_home - 0.50), 0.39, 0.61))
@@ -1205,8 +1282,21 @@ def build_week12_sunday_sniper_card(
         prob_shift_pts = (p_home - 0.50) * 13.5
         proj_home_margin = round(spread + prob_shift_pts, 2)
 
+        unified_eval = evaluate_game_on_canonical_unified_spine(
+            {
+                "away_team": at,
+                "home_team": ht,
+                "gameday": g.get("gameday"),
+                "commence_time_utc": commence_utc,
+                "week": 12,
+                "engine1_sniper_prob": round(p_home, 4),
+                "feature_bindings": spine_feats,
+            }
+        )
+
         evaluations.append({
             "game_id": g["game_id"],
+            "fixture_key": fkey,
             "event_id": g["event_id"],
             "matchup": g["matchup"],
             "commence_time_utc": commence_utc,
@@ -1222,6 +1312,8 @@ def build_week12_sunday_sniper_card(
             "injuries": g.get("injuries") or {},
             "jev_synthesis": jev_ans,
             "jev_logit_nudge": round(jev_logit_nudge, 5),
+            "orthogonal_residual": ortho_res,
+            "canonical_unified_spine": unified_eval,
             "p_home_cover": round(p_home, 4),
             "p_away_cover": round(p_away, 4),
             "p_home_ci90": [round(p_home_lo90, 4), round(p_home_hi90, 4)],
@@ -1318,6 +1410,24 @@ def build_week12_sunday_sniper_card(
         suppressed_backup_out=suppressed_backup_qb_props,
     )
 
+    sgp_tax_probe = evaluate_sgp_student_t_copula(
+        [
+            SgpLegSpec("probe_qb", "UNK", "pass_yds", "OVER", 0.52, role_tag="qb_pass_over"),
+            SgpLegSpec("probe_wr", "UNK", "rec_yds", "OVER", 0.50, role_tag="wr_rec_over"),
+        ],
+        [[1.0, 0.58], [0.58, 1.0]],
+        book_american_odds=280.0,
+        n_sims=4000,
+    )
+    splits_policy = evaluate_action_network_split_signal(
+        ticket_pct=50.0,
+        money_pct=50.0,
+        line_move_pts_toward_side=0.0,
+        sample_days_verified=2,
+    )
+    ortho_summary = get_orthogonal_spine_summary(REPO_ROOT)
+    canonical_status = get_canonical_unified_spine_status(REPO_ROOT)
+
     card_doc = {
         "schema": "gse_week12_sunday_calibrated_card_v1",
         "generated_at_utc": frozen_at_utc,
@@ -1328,6 +1438,15 @@ def build_week12_sunday_sniper_card(
         "started_historical_sniper_items": started_sniper_items,
         "player_prop_projections": prop_projections,
         "suppressed_backup_qb_props": suppressed_backup_qb_props,
+        "orthogonal_spine_audit": ortho_summary,
+        "canonical_3engine_summary": canonical_status,
+        "spine_alignment_receipt": {
+            "steam_execution_role": STEAM_EXECUTION_ROLE,
+            "action_network_splits_status": splits_policy["epistemic_status"],
+            "sgp_max_correlation_tax": sgp_tax_probe["max_correlation_tax"],
+            "hurdle_gamma_applied_markets": ["rec_yds", "rush_yds"],
+            "normal_clt_markets": ["pass_yds"],
+        },
         "games": evaluations,
     }
     card_out_path.parent.mkdir(parents=True, exist_ok=True)

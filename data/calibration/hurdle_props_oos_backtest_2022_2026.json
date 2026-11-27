@@ -1,0 +1,130 @@
+{
+  "schema": "gse.hurdle_props_oos_backtest.v1",
+  "generated_at_utc": "2026-11-27T22:34:04Z",
+  "eval_seasons": [
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "oos_legs_evaluated": 21902,
+  "empirical_zero_yard_rate": 0.103141,
+  "overall": {
+    "n_legs": 21902,
+    "empirical_over_rate": 0.469957,
+    "brier_gaussian": 0.252565,
+    "brier_hurdle": 0.244251,
+    "brier_delta": -0.008314,
+    "logloss_gaussian": 0.698539,
+    "logloss_hurdle": 0.68152,
+    "logloss_delta": -0.017018,
+    "ece_4bin_gaussian": 0.091348,
+    "ece_4bin_hurdle": 0.014824
+  },
+  "by_market": {
+    "pass_yds": {
+      "n_legs": 1842,
+      "empirical_over_rate": 0.490228,
+      "brier_gaussian": 0.246214,
+      "brier_hurdle": 0.247747,
+      "brier_delta": 0.001533,
+      "logloss_gaussian": 0.685497,
+      "logloss_hurdle": 0.688665,
+      "logloss_delta": 0.003168,
+      "ece_4bin_gaussian": 0.016237,
+      "ece_4bin_hurdle": 0.04203
+    },
+    "rec_yds": {
+      "n_legs": 13594,
+      "empirical_over_rate": 0.472414,
+      "brier_gaussian": 0.252798,
+      "brier_hurdle": 0.244044,
+      "brier_delta": -0.008754,
+      "logloss_gaussian": 0.698991,
+      "logloss_hurdle": 0.681123,
+      "logloss_delta": -0.017868,
+      "ece_4bin_gaussian": 0.095336,
+      "ece_4bin_hurdle": 0.015852
+    },
+    "rush_yds": {
+      "n_legs": 6466,
+      "empirical_over_rate": 0.459016,
+      "brier_gaussian": 0.253885,
+      "brier_hurdle": 0.24369,
+      "brier_delta": -0.010195,
+      "logloss_gaussian": 0.701303,
+      "logloss_hurdle": 0.680319,
+      "logloss_delta": -0.020983,
+      "ece_4bin_gaussian": 0.106271,
+      "ece_4bin_hurdle": 0.028856
+    }
+  },
+  "by_season": {
+    "2023": {
+      "n_legs": 6204,
+      "empirical_over_rate": 0.464539,
+      "brier_gaussian": 0.251932,
+      "brier_hurdle": 0.243246,
+      "brier_delta": -0.008686,
+      "logloss_gaussian": 0.697174,
+      "logloss_hurdle": 0.679426,
+      "logloss_delta": -0.017748,
+      "ece_4bin_gaussian": 0.096365,
+      "ece_4bin_hurdle": 0.01998
+    },
+    "2024": {
+      "n_legs": 6229,
+      "empirical_over_rate": 0.482421,
+      "brier_gaussian": 0.251292,
+      "brier_hurdle": 0.245078,
+      "brier_delta": -0.006213,
+      "logloss_gaussian": 0.695891,
+      "logloss_hurdle": 0.683228,
+      "logloss_delta": -0.012662,
+      "ece_4bin_gaussian": 0.078306,
+      "ece_4bin_hurdle": 0.006798
+    },
+    "2025": {
+      "n_legs": 6154,
+      "empirical_over_rate": 0.460513,
+      "brier_gaussian": 0.254793,
+      "brier_hurdle": 0.244556,
+      "brier_delta": -0.010237,
+      "logloss_gaussian": 0.703192,
+      "logloss_hurdle": 0.68214,
+      "logloss_delta": -0.021052,
+      "ece_4bin_gaussian": 0.102037,
+      "ece_4bin_hurdle": 0.025865
+    },
+    "2026": {
+      "n_legs": 3315,
+      "empirical_over_rate": 0.474208,
+      "brier_gaussian": 0.252008,
+      "brier_hurdle": 0.244012,
+      "brier_delta": -0.007996,
+      "logloss_gaussian": 0.697429,
+      "logloss_hurdle": 0.681079,
+      "logloss_delta": -0.01635,
+      "ece_4bin_gaussian": 0.086785,
+      "ece_4bin_hurdle": 0.010655
+    }
+  },
+  "rule87_low_floor_le_16_5": {
+    "n_legs": 8219,
+    "empirical_over_rate": 0.514296,
+    "brier_gaussian": 0.252827,
+    "brier_hurdle": 0.246168,
+    "brier_delta": -0.006659,
+    "logloss_gaussian": 0.699213,
+    "logloss_hurdle": 0.685409,
+    "logloss_delta": -0.013804,
+    "ece_4bin_gaussian": 0.086652,
+    "ece_4bin_hurdle": 0.011305,
+    "gaussian_under_trap_n": 684,
+    "gaussian_under_trap_empirical_over_rate": 0.399123,
+    "gaussian_under_trap_brier_delta": -0.004478
+  },
+  "hurdle_beats_gaussian_overall_brier": true,
+  "hurdle_beats_gaussian_overall_logloss": true,
+  "benchmark_caveat": "Lines are causal trailing-median .5 proxies built strictly from prior games (not historical sportsbook closing prop lines). This validates distributional shape calibration (Two-Stage Hurdle-Gamma vs Gaussian) across multi-season 2023-2026 NFL box scores, not closing-line arbitrage."
+}

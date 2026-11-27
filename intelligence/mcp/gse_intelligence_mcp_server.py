@@ -1771,7 +1771,7 @@ class GSEIntelligenceMCPServer:
                 [
                     {
                         "name": "gse_run_pregame_consistency_gate_v70",
-                        "description": "Execute the 10-invariant fail-closed pre-game consistency gate across structure/Merkle, T-90 inactives, Shin ML-vs-spread origin, dome clustering, 1-QB1 conservation, Unified 5-Layer Stack, cross-surface dossiers, paywall leaks, CLV snapshots, and weekly kill switch.",
+                        "description": "Execute the 12-invariant fail-closed pre-game consistency gate across structure/Merkle, T-90 inactives, Shin ML-vs-spread origin, dome clustering, 1-QB1 conservation, Unified 5-Layer Stack, cross-surface dossiers, paywall leaks, CLV snapshots, weekly kill switch, live-entrypoint AST spine reachability, and 271-AST OOS ablation truth.",
                         "inputSchema": {
                             "type": "object",
                             "properties": {
@@ -1825,10 +1825,56 @@ class GSEIntelligenceMCPServer:
                     },
                     {
                         "name": "gse_get_master_cross_stack_alignment_v70",
-                        "description": "Compute and return the SHA-256-signed Master Cross-Stack Alignment Manifest unifying all equations, Sovereign kernels, extracted PDFs, Python/TS modules, 12 cloud/system platforms, Neon intel isolation, Firewall Rules 1..92+, and skills.",
+                        "description": "Compute and return the SHA-256-signed Master Cross-Stack Alignment Manifest unifying all equations, Sovereign kernels, extracted PDFs, Python/TS modules, 12 cloud/system platforms, Neon intel isolation, Firewall Rules 1..98+, and skills.",
                         "inputSchema": {
                             "type": "object",
                             "properties": {},
+                        },
+                    },
+                    {
+                        "name": "gse_match_cross_venue_ladder_rungs",
+                        "description": "Join Kalshi integer team-keyed spread rungs and Polymarket half-point favorite-keyed rungs onto signed home spread with NFL key-number push-mass adjustment and Kalshi taker fee deduction.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "kalshi_quotes": {"type": "array"},
+                                "poly_quotes": {"type": "array"},
+                                "max_rung_tol": {"type": "number", "default": 0.5},
+                                "max_time_diff_s": {"type": "number", "default": 30.0},
+                            },
+                            "required": ["kalshi_quotes", "poly_quotes"],
+                        },
+                    },
+                    {
+                        "name": "gse_get_orthogonal_equation_spine_audit",
+                        "description": "Return AST-deduplicated equation counts (21,419 -> 271 unique shapes) and 2023-2026 Harvey-Liu-Zhu t>=3.0 OOS ablation promotion/quarantine ledger.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                        },
+                    },
+                    {
+                        "name": "gse_get_full_21419_equation_and_1102_module_accountability",
+                        "description": "Return 100.0% accountability across all 21,419 equations (canonical 271 AST shapes, FTN/NGS OOS eval across ATS/Totals/ML) and all 1,102+ intelligence Python modules (6 non-overlapping lanes, zero deletions).",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                        },
+                    },
+                    {
+                        "name": "gse_evaluate_canonical_unified_3engine_spine",
+                        "description": "Run unified 3-engine canonical spine evaluation (Engine 1 Calibrated Sniper + Engine 2 Connected Workflow dossier + Engine 3 Signal Slate arbiter, 271 AST equations, rescued modules & microstructure policy).",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "away_team": {"type": "string", "default": "DEN"},
+                                "home_team": {"type": "string", "default": "PIT"},
+                                "gameday": {"type": "string", "default": "2026-11-27"},
+                                "week": {"type": "integer", "default": 12},
+                                "engine1_sniper_prob": {"type": "number", "default": 0.54},
+                                "engine2_connected_prob": {"type": "number"},
+                                "engine3_web_signal_prob": {"type": "number"},
+                            },
                         },
                     },
                 ]
@@ -3817,6 +3863,50 @@ class GSEIntelligenceMCPServer:
             )
 
             res = build_master_cross_stack_alignment_manifest(write_path=None)
+        elif name == "gse_match_cross_venue_ladder_rungs":
+            from intelligence.markets.cross_venue_ladder_join import (
+                match_cross_venue_ladder_pairs,
+            )
+
+            res = match_cross_venue_ladder_pairs(
+                kalshi_quotes=list(arguments.get("kalshi_quotes") or []),
+                poly_quotes=list(arguments.get("poly_quotes") or []),
+                max_rung_tol=float(arguments.get("max_rung_tol", 0.5)),
+                max_time_diff_s=float(arguments.get("max_time_diff_s", 30.0)),
+            )
+        elif name == "gse_get_orthogonal_equation_spine_audit":
+            from intelligence.equations.orthogonal_equation_pruner import (
+                get_orthogonal_spine_summary,
+            )
+
+            res = get_orthogonal_spine_summary(REPO_ROOT)
+        elif name == "gse_get_full_21419_equation_and_1102_module_accountability":
+            from intelligence.engine.master_module_accountability_registry import (
+                DEFAULT_LEDGER_OUT_PATH,
+            )
+            from intelligence.equations.full_21419_equation_accountability_engine import (
+                get_full_21419_accountability_summary,
+            )
+
+            led_doc = json.loads(DEFAULT_LEDGER_OUT_PATH.read_text(encoding="utf-8")) if DEFAULT_LEDGER_OUT_PATH.is_file() else {}
+            res = {
+                "schema": "gse.full_accountability_audit.v1",
+                "equations_21419": get_full_21419_accountability_summary(REPO_ROOT),
+                "modules_1102_ledger": {
+                    "total_intelligence_modules": led_doc.get("total_intelligence_modules"),
+                    "accounted_modules": led_doc.get("accounted_modules"),
+                    "unclassified_modules": led_doc.get("unclassified_modules"),
+                    "syntax_errors_count": led_doc.get("syntax_errors_count"),
+                    "reachability_counts": led_doc.get("reachability_counts"),
+                    "lane_counts": led_doc.get("lane_counts"),
+                },
+            }
+        elif name == "gse_evaluate_canonical_unified_3engine_spine":
+            from intelligence.engine.canonical_unified_engine import (
+                evaluate_game_on_canonical_unified_spine,
+            )
+
+            res = evaluate_game_on_canonical_unified_spine(arguments, repo_root=REPO_ROOT)
         elif name == "gse_code_mode_search_tools":
             from intelligence.mcp.mcp_v70_code_mode_epistemic_gateway import (
                 gse_code_mode_search_tools,

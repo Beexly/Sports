@@ -60,8 +60,30 @@ def build_master_cross_stack_alignment_manifest(
             if rn > max_rule:
                 max_rule = rn
 
+    from intelligence.engine.canonical_unified_engine import get_canonical_unified_spine_status
+    from intelligence.equations.full_21419_equation_accountability_engine import (
+        get_full_21419_accountability_summary,
+    )
+    from intelligence.equations.orthogonal_equation_pruner import get_orthogonal_spine_summary
     from intelligence.mcp.gse_intelligence_mcp_server import GSEIntelligenceMCPServer
-    from intelligence.storage.neon_intel_schema_contract import NEON_INTEL_ROLLUP_TABLES, SURFACE_ACCESS_POLICY
+    from intelligence.storage.neon_intel_schema_contract import (
+        HERMES_LIVE_NEON_INTEL_TABLES,
+        HERMES_PLUS_PR1310_HYGIENE_BLOCKERS,
+        NEON_INTEL_ROLLUP_TABLES,
+        NJ_DGE107_REVENUE_BENCHMARK,
+        PINNACLE_GUEST_BENCHMARK,
+        SURFACE_ACCESS_POLICY,
+        UNDERDOG_PICKEM_RESEARCH_FEED,
+    )
+    from scripts.ops.run_pregame_consistency_gate import inv_11_live_spine_callgraph_reachability
+
+    ortho_summary = get_orthogonal_spine_summary(repo_root)
+    dedup = ortho_summary.get("dedup_audit") or {}
+    full_eq_summary = get_full_21419_accountability_summary(repo_root)
+    mod_ledger = _read_json_safe(repo_root / "data" / "engine" / "master_1102_module_accountability_ledger_2026.json")
+    canonical_status = get_canonical_unified_spine_status(repo_root)
+    hurdle_oos = _read_json_safe(repo_root / "data" / "calibration" / "hurdle_props_oos_backtest_2022_2026.json")
+    live_spine_check = inv_11_live_spine_callgraph_reachability(repo_root)
 
     sig = inspect.signature(GSEIntelligenceMCPServer.list_tools)
     kw = {k: True for k in sig.parameters if k.startswith("include_")}
@@ -132,8 +154,20 @@ def build_master_cross_stack_alignment_manifest(
         {
             "primitive": "neon_intel_schema_isolation_and_rate_policy",
             "module": "intelligence/storage/neon_intel_schema_contract.py",
-            "rules": [86, 92],
+            "rules": [86, 92, 97, 98],
             "bk_kernels": ["BK-069"],
+        },
+        {
+            "primitive": "cross_venue_ladder_join_and_push_mass",
+            "module": "intelligence/markets/cross_venue_ladder_join.py",
+            "rules": [84, 95],
+            "bk_kernels": ["BK-057", "BK-093"],
+        },
+        {
+            "primitive": "orthogonal_271_equation_oos_pruner",
+            "module": "intelligence/equations/orthogonal_equation_pruner.py",
+            "rules": [93, 94],
+            "bk_kernels": ["BK-044", "BK-079", "BK-100"],
         },
     ]
 
@@ -144,10 +178,40 @@ def build_master_cross_stack_alignment_manifest(
             "registered_total_matrix_equations": int(eq_doc.get("total_equations") or 0),
             "citable_verified_count": int(eq_doc.get("citable_verified_count") or 0),
             "computed_count": int(eq_doc.get("computed_count") or 0),
+            "registry_jsonl_rows": int(dedup.get("registry_jsonl_rows") or 0),
+            "full_21419_equations_accounted": int(full_eq_summary.get("total_registry_equations_accounted") or 0),
+            "deduplicated_ast_shapes_registry_jsonl": int(dedup.get("registry_unique_ast_shapes") or 0),
+            "deduplicated_ast_shapes_catalog_12304": int(dedup.get("catalog_12304_unique_ast_shapes") or 0),
+            "domain_a_shapes_ftn_ngs_evaluated": int(full_eq_summary.get("domain_a_shapes_evaluated") or 0),
+            "oos_promoted_orthogonal_mechanisms": int(ortho_summary.get("promoted_count") or 0),
+            "oos_quarantined_mechanisms": int(ortho_summary.get("quarantined_count") or 0),
+            "hurdle_oos_multi_season_legs": int(hurdle_oos.get("oos_legs_evaluated") or 0),
+            "hurdle_oos_brier_delta": (hurdle_oos.get("overall") or {}).get("brier_delta"),
+            "live_selling_entrypoint_spine_wired": bool(live_spine_check.get("passed")),
             "active_sovereign_kernels": int((dag_doc.get("counts") or {}).get("active_sovereign_kernels") or 0),
             "pdfs_extracted": int(books_doc.get("pdfs_extracted") or 0),
             "lancedb_total_docs": int(books_doc.get("lancedb_total_docs") or 0),
             "aligned_primitives": primitives_alignment,
+        },
+        "full_1102_module_accountability_and_3engine_spine": {
+            "total_intelligence_modules": int(mod_ledger.get("total_intelligence_modules") or 0),
+            "accounted_modules": int(mod_ledger.get("accounted_modules") or 0),
+            "unclassified_modules": int(mod_ledger.get("unclassified_modules") or 0),
+            "syntax_errors_count": int(mod_ledger.get("syntax_errors_count") or 0),
+            "reachability_counts": mod_ledger.get("reachability_counts") or {},
+            "lane_counts": mod_ledger.get("lane_counts") or {},
+            "canonical_unified_spine_status": canonical_status,
+        },
+        "hermes_intel_plus_pr1310_alignment": {
+            "branch": "intel/2026-11-27-plus",
+            "pr_number": 1310,
+            "neon_intel_live_tables": HERMES_LIVE_NEON_INTEL_TABLES,
+            "leadlag_gap_resolved_by": "intelligence/markets/cross_venue_ladder_join.py",
+            "props_holdout_gap_resolved_by": "scripts/ops/backtest_hurdle_props_oos_2022_2026.py",
+            "underdog_research_feed": UNDERDOG_PICKEM_RESEARCH_FEED,
+            "pinnacle_guest_benchmark": PINNACLE_GUEST_BENCHMARK,
+            "nj_dge107_revenue_benchmark": NJ_DGE107_REVENUE_BENCHMARK,
+            "pr1310_blocking_hygiene_alerts": list(HERMES_PLUS_PR1310_HYGIENE_BLOCKERS),
         },
         "python_and_ts_surface_alignment": {
             "python_intelligence_files": py_intel,

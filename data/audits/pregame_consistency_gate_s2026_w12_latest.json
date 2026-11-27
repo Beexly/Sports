@@ -1,24 +1,25 @@
 {
   "schema": "gse.pregame_consistency_gate.v1",
-  "generated_at_utc": "2026-11-27T22:08:52Z",
+  "generated_at_utc": "2026-11-27T22:54:06Z",
   "season": 2026,
   "week": 12,
   "phase": "pre_slate",
-  "offline": false,
+  "offline": true,
   "strict": false,
   "passed": true,
-  "invariants_passed": 8,
-  "invariants_total": 10,
+  "invariants_passed": 11,
+  "invariants_total": 14,
   "blocking_failures": [],
   "nonblocking_advisory_flags": [
+    "inv_02_live_roster_and_t90_inactives",
     "inv_04_regime_drift_and_intercept_clustering",
     "inv_05_prop_conservation_1qb_per_team"
   ],
   "advisories": [
-    "KEY_INACTIVE_EXPOSURE:13",
+    "INACTIVES_STALE_OR_MISSING:age=1867.5451724000002,max=1440.0,phase=pre_slate",
     "REGIME_DRIFT_INTERCEPT_CLUSTER_DETECTED:5/5_indoor_dome_p_span=0.0042",
     "DUPLICATE_QB1_CONSERVATION_VIOLATION:{'BAL@HOU:BAL': ['Jacoby Brissett', 'Tyler Huntley'], 'NYG@IND:NYG': ['J.J. McCarthy', 'Jameis Winston']}",
-    "MARKET_ORIGIN_CONFLICTS:BAL@HOU:BAL +6.5"
+    "MARKET_ORIGIN_CONFLICTS:ATL@MIN:ATL +7,BAL@HOU:BAL +6.5"
   ],
   "expected_merkle_root": "0bb37e67b856174e5800361af633e177b6c65cb0bb5d467dba03be08caaf830e",
   "invariants": {
@@ -34,31 +35,17 @@
     },
     "inv_02_live_roster_and_t90_inactives": {
       "id": "inv_02_live_roster_and_t90_inactives",
-      "passed": true,
+      "passed": false,
       "blocking": false,
       "advisories": [
-        "KEY_INACTIVE_EXPOSURE:13"
+        "INACTIVES_STALE_OR_MISSING:age=1867.5451724000002,max=1440.0,phase=pre_slate"
       ],
       "details": {
-        "source": "live_espn_summary",
-        "age_minutes": 0.0,
+        "source": "local_snapshot:stage0_truth_s2026_w12.json",
+        "age_minutes": 1867.55,
         "max_allowed_minutes": 1440.0,
-        "matchups_checked": 5,
-        "key_out_alerts": [
-          "NYG@IND:IND:Jalen Travis(OT)=Out",
-          "NYG@IND:IND:Charvarius Ward(CB)=Out",
-          "ATL@MIN:MIN:Isaiah Rodgers(CB)=Out",
-          "ATL@MIN:MIN:Christian Darrisaw(OT)=Out",
-          "ATL@MIN:MIN:Jordan Addison(WR)=Out",
-          "ATL@MIN:ATL:Zachariah Branch(WR)=Out",
-          "ATL@MIN:ATL:Jahan Dotson(WR)=Out",
-          "ATL@MIN:ATL:Billy Bowman Jr.(CB)=Out",
-          "BAL@HOU:HOU:Kayshon Boutte(WR)=Out",
-          "NE@LAC:NE:Carlton Davis III(CB)=Out",
-          "NE@LAC:NE:A.J. Brown(WR)=Out",
-          "WAS@ARI:ARI:Carson Beck(QB)=Out",
-          "WAS@ARI:WAS:Amik Robertson(CB)=Out"
-        ]
+        "matchups_checked": 0,
+        "key_out_alerts": []
       }
     },
     "inv_03_live_ml_spread_shin_origin": {
@@ -67,10 +54,10 @@
       "blocking": false,
       "advisories": [],
       "details": {
-        "source": "live_espn_pickcenter",
+        "source": "cached_audit:week12_sunday_unified_stack_audit_2026_11_27.json",
         "card_matchups_count": 5,
         "card_matchups_with_ml": 5,
-        "total_games_quoted": 5
+        "total_games_quoted": 11
       }
     },
     "inv_04_regime_drift_and_intercept_clustering": {
@@ -115,12 +102,13 @@
       "passed": true,
       "blocking": false,
       "advisories": [
-        "MARKET_ORIGIN_CONFLICTS:BAL@HOU:BAL +6.5"
+        "MARKET_ORIGIN_CONFLICTS:ATL@MIN:ATL +7,BAL@HOU:BAL +6.5"
       ],
       "details": {
         "evaluated_count": 5,
         "approved_count": 5,
         "market_origin_conflicts": [
+          "ATL@MIN:ATL +7",
           "BAL@HOU:BAL +6.5"
         ],
         "demoted_to_pass": [],
@@ -131,12 +119,12 @@
             "selection": "NE -2.5",
             "decision": "APPROVED",
             "confidence_100": "59/100",
-            "kelly_fraction": 0.0338,
+            "kelly_fraction": 0.033,
             "coherence_status": "SITUATIONAL_ONLY",
             "vetoes": [],
             "warnings": [],
             "effective_p_low_90": 0.5729,
-            "ml_vs_spread_gap_pts": 0.0
+            "ml_vs_spread_gap_pts": -0.5
           },
           {
             "pickId": "w12_sun_2026_12_nyg_ind_spread",
@@ -144,7 +132,7 @@
             "selection": "NYG -6",
             "decision": "APPROVED",
             "confidence_100": "59/100",
-            "kelly_fraction": 0.0338,
+            "kelly_fraction": 0.033,
             "coherence_status": "SITUATIONAL_ONLY",
             "vetoes": [],
             "warnings": [
@@ -158,21 +146,23 @@
             "matchup": "ATL@MIN",
             "selection": "ATL +7",
             "decision": "APPROVED",
-            "confidence_100": "60/100",
-            "kelly_fraction": 0.0306,
-            "coherence_status": "SITUATIONAL_ONLY",
+            "confidence_100": "59/100",
+            "kelly_fraction": 0.033,
+            "coherence_status": "SITUATIONAL_ONLY+MARKET_ORIGIN_CONFLICT",
             "vetoes": [],
-            "warnings": [],
-            "effective_p_low_90": 0.5717,
-            "ml_vs_spread_gap_pts": -2.0
+            "warnings": [
+              "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
+            ],
+            "effective_p_low_90": 0.5567,
+            "ml_vs_spread_gap_pts": -2.5
           },
           {
             "pickId": "w12_sun_2026_12_was_ari_spread",
             "matchup": "WAS@ARI",
             "selection": "WAS -6.5",
             "decision": "APPROVED",
-            "confidence_100": "60/100",
-            "kelly_fraction": 0.0304,
+            "confidence_100": "59/100",
+            "kelly_fraction": 0.033,
             "coherence_status": "SITUATIONAL_ONLY",
             "vetoes": [],
             "warnings": [
@@ -186,15 +176,15 @@
             "matchup": "BAL@HOU",
             "selection": "BAL +6.5",
             "decision": "APPROVED",
-            "confidence_100": "58/100",
-            "kelly_fraction": 0.0332,
+            "confidence_100": "59/100",
+            "kelly_fraction": 0.033,
             "coherence_status": "SITUATIONAL_ONLY+MARKET_ORIGIN_CONFLICT",
             "vetoes": [],
             "warnings": [
               "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
             ],
             "effective_p_low_90": 0.5537,
-            "ml_vs_spread_gap_pts": -3.5
+            "ml_vs_spread_gap_pts": -3.0
           }
         ]
       }
@@ -226,7 +216,7 @@
       "advisories": [],
       "details": {
         "snapshot_path": "data/audits/clv_prekick_snapshots_2026.jsonl",
-        "write_enabled": true,
+        "write_enabled": false,
         "new_snapshots_captured": 0,
         "rows_written": 0,
         "total_snapshot_rows": 5
@@ -245,7 +235,72 @@
         "clv_30d": 0.0,
         "unit_floor": -5.0
       }
+    },
+    "inv_11_live_spine_callgraph_reachability": {
+      "id": "inv_11_live_spine_callgraph_reachability",
+      "passed": true,
+      "blocking": true,
+      "advisories": [],
+      "details": {
+        "entrypoints": [
+          "scripts/ops/build_week12_sunday_sniper_card.py",
+          "scripts/ops/gse_connected_game_workflow.py"
+        ],
+        "required_modules_count": 9,
+        "missing_imports": [],
+        "uncalled_symbols": []
+      }
+    },
+    "inv_12_equation_dedup_and_oos_truth_audit": {
+      "id": "inv_12_equation_dedup_and_oos_truth_audit",
+      "passed": true,
+      "blocking": true,
+      "advisories": [],
+      "details": {
+        "registry_jsonl_rows": 21419,
+        "registry_unique_ast_shapes": 271,
+        "catalog_12304_unique_ast_shapes": 180,
+        "promoted_orthogonal_mechanisms": 0,
+        "quarantined_mechanisms": 12,
+        "hurdle_oos_legs_evaluated": 21902,
+        "hurdle_brier_delta": -0.008314,
+        "hurdle_beats_gaussian_overall_brier": true
+      }
+    },
+    "inv_13_full_21419_equation_accountability": {
+      "id": "inv_13_full_21419_equation_accountability",
+      "passed": true,
+      "blocking": true,
+      "advisories": [],
+      "details": {
+        "total_registry_rows": 21419,
+        "accounted_registry_rows": 21419,
+        "unique_canonical_shapes": 271,
+        "unclassified_shapes": 0,
+        "domain_a_shapes_evaluated": 212,
+        "oos_games_evaluated": 966
+      }
+    },
+    "inv_14_full_1102_module_accountability_and_zero_syntax_errors": {
+      "id": "inv_14_full_1102_module_accountability_and_zero_syntax_errors",
+      "passed": true,
+      "blocking": true,
+      "advisories": [],
+      "details": {
+        "total_intelligence_modules": 1106,
+        "accounted_modules": 1106,
+        "unclassified_modules": 0,
+        "syntax_errors_count": 0,
+        "dynamic_bridge_loaded": 30,
+        "lane_counts": {
+          "LANE_1_LIVE_SPINE_ACTIVE": 203,
+          "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM": 67,
+          "LANE_4_BRIDGED_SIGNAL_MODULES": 347,
+          "LANE_5_OFFLINE_VISION_INGESTION_WAREHOUSE": 139,
+          "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 350
+        }
+      }
     }
   },
-  "gate_receipt_sha256": "a33e64a17f8b33f3b38e38a5af38f1e5090bb3fcb81f4dd67149522d0427fb6c"
+  "gate_receipt_sha256": "368b9d153ea1f8bc98ce1c0d703eb6d0a63d5783a0d83f49c15264f53bb62e43"
 }
