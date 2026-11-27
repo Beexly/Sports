@@ -1,0 +1,237 @@
+{
+  "schema": "gse.cadence_sealed_writeups.v1",
+  "generatedAt": "2026-11-25T15:44:58Z",
+  "assembled_at_utc": "2026-11-27T22:52:09.219394+00:00",
+  "season": 2026,
+  "week": 12,
+  "slot": "SUN_EARLY",
+  "note": "Assembled for the Friday 16:30 CT cadence v3.0 overlay from the sealed W12 sovereign master pack. Side calls verbatim from the pack. The pack carries no sealed total call and no priced prop lines for this slot, so totals are withheld and no prop tickets are minted.",
+  "provenance": {
+    "master_pack": {
+      "path": "data/engine/week12_2026_v59_thanksgiving_16games_5surface_master_pack.json",
+      "sha256": "5d759c6dfd97f224fb6ce724fac2fe75793a09543fc235dc558795b03d984be6",
+      "generated_utc": "2026-11-25T15:44:58Z",
+      "schema": "WEEK12_2026_V59_THANKSGIVING_24PILLAR_16GAME_5SURFACE_SOVEREIGN_PACK",
+      "kernel_id": "BK-466"
+    },
+    "sovereign_sealed_slate": {
+      "path": "apps/web/lib/slate/week12-sovereign-sealed-slate.json",
+      "sha256": "43973dbae9da95aec9114579d72c35ecdd2b8941e33aa5787814863120c12b42",
+      "seal_digest": "0cffe0d454e66227424dcdcdeebac17cee57e75a51b3d81ecea6206919dfffef"
+    },
+    "espn_scoreboard_date": "20261129"
+  },
+  "writeupCount": 6,
+  "writeups": [
+    {
+      "windowSlot": "SUN_EARLY",
+      "gameId": "401873087",
+      "matchup": "NO@CIN",
+      "awayTeam": "New Orleans Saints",
+      "homeTeam": "Cincinnati Bengals",
+      "sideTotalCall": {
+        "sideSelection": "NO +10",
+        "sideConfidence": "54/100",
+        "sideExpectedClv": null,
+        "sideDecision": "PASS",
+        "totalSelection": "",
+        "totalConfidence": null,
+        "totalExpectedClv": null,
+        "totalDecision": "PASS",
+        "totalCallStatus": "NO_SEALED_TOTAL_CALL_IN_W12_V59_PACK"
+      },
+      "topProps": [],
+      "sealedProvenance": {
+        "master_pack_game_id": "2026_12_NO_CIN",
+        "stage5_gate_status": "PASS_BELOW_CONJUNCTION_FLOOR",
+        "conviction": "54/100",
+        "p_side_mean": 0.5366,
+        "p_side_ci90": [
+          0.4886,
+          0.5846
+        ],
+        "edge_vs_devig": 0.0366,
+        "market_home_spread_fav": 10.0,
+        "market_total": 50.5,
+        "projected_away_pts": 20.7,
+        "projected_home_pts": 29.8,
+        "kickoff_utc": "2026-11-29T18:00Z"
+      }
+    },
+    {
+      "windowSlot": "SUN_EARLY",
+      "gameId": "401873088",
+      "matchup": "NYG@IND",
+      "awayTeam": "New York Giants",
+      "homeTeam": "Indianapolis Colts",
+      "sideTotalCall": {
+        "sideSelection": "IND +6.5",
+        "sideConfidence": "58/100",
+        "sideExpectedClv": null,
+        "sideDecision": "PLAY",
+        "totalSelection": "",
+        "totalConfidence": null,
+        "totalExpectedClv": null,
+        "totalDecision": "PASS",
+        "totalCallStatus": "NO_SEALED_TOTAL_CALL_IN_W12_V59_PACK"
+      },
+      "topProps": [],
+      "sealedProvenance": {
+        "master_pack_game_id": "2026_12_NYG_IND",
+        "stage5_gate_status": "SNIPER_ELIGIBLE",
+        "conviction": "58/100",
+        "p_side_mean": 0.5817,
+        "p_side_ci90": [
+          0.5397,
+          0.6237
+        ],
+        "edge_vs_devig": 0.0817,
+        "market_home_spread_fav": -6.5,
+        "market_total": 41.5,
+        "projected_away_pts": 22.98,
+        "projected_home_pts": 18.52,
+        "kickoff_utc": "2026-11-29T18:00Z"
+      }
+    },
+    {
+      "windowSlot": "SUN_EARLY",
+      "gameId": "401873089",
+      "matchup": "NYJ@MIA",
+      "awayTeam": "New York Jets",
+      "homeTeam": "Miami Dolphins",
+      "sideTotalCall": {
+        "sideSelection": "MIA +3.5",
+        "sideConfidence": "57/100",
+        "sideExpectedClv": null,
+        "sideDecision": "PASS",
+        "totalSelection": "",
+        "totalConfidence": null,
+        "totalExpectedClv": null,
+        "totalDecision": "PASS",
+        "totalCallStatus": "NO_SEALED_TOTAL_CALL_IN_W12_V59_PACK"
+      },
+      "topProps": [],
+      "sealedProvenance": {
+        "master_pack_game_id": "2026_12_NYJ_MIA",
+        "stage5_gate_status": "PASS_BELOW_CONJUNCTION_FLOOR",
+        "conviction": "57/100",
+        "p_side_mean": 0.5725,
+        "p_side_ci90": [
+          0.5245,
+          0.6205
+        ],
+        "edge_vs_devig": 0.0725,
+        "market_home_spread_fav": -3.5,
+        "market_total": 40.5,
+        "projected_away_pts": 21.09,
+        "projected_home_pts": 19.41,
+        "kickoff_utc": "2026-11-29T18:00Z"
+      }
+    },
+    {
+      "windowSlot": "SUN_EARLY",
+      "gameId": "401873084",
+      "matchup": "ATL@MIN",
+      "awayTeam": "Atlanta Falcons",
+      "homeTeam": "Minnesota Vikings",
+      "sideTotalCall": {
+        "sideSelection": "ATL +7",
+        "sideConfidence": "51/100",
+        "sideExpectedClv": null,
+        "sideDecision": "PASS",
+        "totalSelection": "",
+        "totalConfidence": null,
+        "totalExpectedClv": null,
+        "totalDecision": "PASS",
+        "totalCallStatus": "NO_SEALED_TOTAL_CALL_IN_W12_V59_PACK"
+      },
+      "topProps": [],
+      "sealedProvenance": {
+        "master_pack_game_id": "2026_12_ATL_MIN",
+        "stage5_gate_status": "PASS_BELOW_CONJUNCTION_FLOOR",
+        "conviction": "51/100",
+        "p_side_mean": 0.5093,
+        "p_side_ci90": [
+          0.4673,
+          0.5513
+        ],
+        "edge_vs_devig": 0.0093,
+        "market_home_spread_fav": 7.0,
+        "market_total": 41.5,
+        "projected_away_pts": 17.37,
+        "projected_home_pts": 24.13,
+        "kickoff_utc": "2026-11-29T18:00Z"
+      }
+    },
+    {
+      "windowSlot": "SUN_EARLY",
+      "gameId": "401873090",
+      "matchup": "TEN@JAX",
+      "awayTeam": "Tennessee Titans",
+      "homeTeam": "Jacksonville Jaguars",
+      "sideTotalCall": {
+        "sideSelection": "TEN +14.5",
+        "sideConfidence": "54/100",
+        "sideExpectedClv": null,
+        "sideDecision": "PASS",
+        "totalSelection": "",
+        "totalConfidence": null,
+        "totalExpectedClv": null,
+        "totalDecision": "PASS",
+        "totalCallStatus": "NO_SEALED_TOTAL_CALL_IN_W12_V59_PACK"
+      },
+      "topProps": [],
+      "sealedProvenance": {
+        "master_pack_game_id": "2026_12_TEN_JAX",
+        "stage5_gate_status": "PASS_BELOW_CONJUNCTION_FLOOR",
+        "conviction": "54/100",
+        "p_side_mean": 0.5412,
+        "p_side_ci90": [
+          0.4932,
+          0.5892
+        ],
+        "edge_vs_devig": 0.0412,
+        "market_home_spread_fav": 14.5,
+        "market_total": 48.5,
+        "projected_away_pts": 17.51,
+        "projected_home_pts": 30.99,
+        "kickoff_utc": "2026-11-29T18:00Z"
+      }
+    },
+    {
+      "windowSlot": "SUN_EARLY",
+      "gameId": "401873085",
+      "matchup": "BAL@HOU",
+      "awayTeam": "Baltimore Ravens",
+      "homeTeam": "Houston Texans",
+      "sideTotalCall": {
+        "sideSelection": "BAL +7",
+        "sideConfidence": "54/100",
+        "sideExpectedClv": null,
+        "sideDecision": "PASS",
+        "totalSelection": "",
+        "totalConfidence": null,
+        "totalExpectedClv": null,
+        "totalDecision": "PASS",
+        "totalCallStatus": "NO_SEALED_TOTAL_CALL_IN_W12_V59_PACK"
+      },
+      "topProps": [],
+      "sealedProvenance": {
+        "master_pack_game_id": "2026_12_BAL_HOU",
+        "stage5_gate_status": "PASS_BELOW_CONJUNCTION_FLOOR",
+        "conviction": "54/100",
+        "p_side_mean": 0.5375,
+        "p_side_ci90": [
+          0.4955,
+          0.5795
+        ],
+        "edge_vs_devig": 0.0375,
+        "market_home_spread_fav": 7.0,
+        "market_total": 47.5,
+        "projected_away_pts": 20.72,
+        "projected_home_pts": 26.78,
+        "kickoff_utc": "2026-11-29T18:00Z"
+      }
+    }
+  ]
+}

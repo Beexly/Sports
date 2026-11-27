@@ -1,0 +1,1786 @@
+{
+  "report_type": "CADENCE_V3_0_PRE_KICKOFF_OVERLAY_AND_TICKET_MINT",
+  "summary": {
+    "games_in_slot": 6,
+    "tickets_minted": 12,
+    "mint_status_counts": {
+      "PLAY": 1,
+      "WITHHELD_PASS": 11
+    },
+    "playable_rows": {
+      "side": 1,
+      "total": 0,
+      "prop": 0
+    },
+    "max_abs_overlay_points_delta": 0.0121,
+    "weather_flagged_games": 1,
+    "espn_designations_applied": 41,
+    "unpriced_designation_counts": {
+      "LT": 9,
+      "CB1": 5,
+      "EDGE1": 3
+    },
+    "findings": [
+      "The nflverse injuries feed carried 0 game-status rows for the 12 teams in this slot at mint time (303 Week-12 rows on file). Practice status alone is not a game designation and was not promoted, so the ESPN public summary endpoint supplied every designation used here.",
+      "The sealed epaDropoffTable keys are {QB1, QB_QUESTIONABLE, OL, SKILL, DEF}; the designation mapping emits {WR1, WR2, WR3, TE1, RB1, QB1, QB_QUESTIONABLE, LT, CB1, EDGE1}. Only the QB keys intersect, and no QB is designated in this slot, so OL/LT, CB1 and EDGE1 designations carry zero engine weight. This reconfirms the v2.5 finding across the 6 games in this slot; the fix is a mapping change, which is model behavior and was not made on a game day.",
+      "Because Sinkhorn reallocates rather than deletes target-share mass, and the sealed multipliers apply to the small residual, the measured overlay effect is under 0.1 points on every game in the slot (max |delta| 0.012). The overlay is inert for this card, and the tickets are minted on the sealed calls unchanged.",
+      "Weather is reported as flags only. No points coefficient was applied, by doctrine."
+    ]
+  },
+  "version": "v3.0",
+  "phase": "INJURY_WEATHER_OVERLAY",
+  "slot": "SUN_EARLY",
+  "week": 12,
+  "season": 2026,
+  "cadence_window": {
+    "day": "Fri",
+    "ct_time": "16:30",
+    "label": "final pre-kickoff overlay + sealed ticket minting"
+  },
+  "generated_at_utc": "2026-11-27T22:54:25.768977+00:00",
+  "inputs": {
+    "writeups_path": "data/packages/w12_sun_early_sealed_writeups_2026-11-27.json",
+    "writeups_generated_at": "2026-11-25T15:44:58Z",
+    "writeups_sha256": "439a5e4e8df3eb66b71ae6776786e882ce0d37a1991d13cf9c7ccc050e95babb",
+    "injuries_csv_sha256": "11aa335bfc1275f24c696a8151c3fbd3136175921c23fa7c603fac90610602b1",
+    "espn_scoreboard_status": 200,
+    "espn_scoreboard_date": "20261129",
+    "sinkhorn_eps_used": 0.1
+  },
+  "seal": {
+    "sealed_center_path": "candidates/sealed-center.json",
+    "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+    "authoritative_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+    "sealed_at": "2026-10-25T04:00:00-05:00",
+    "tau": 0.42,
+    "candidate_parent_seal_hash": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+    "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+    "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+    "checks": {
+      "sealed_center_merkle_matches_recorded": true,
+      "candidate_parent_seal_hash_matches_center": true,
+      "candidate_tau_rating_recorded": true,
+      "coach_mind_tau_is_0_42": true,
+      "epa_dropoff_table_unmodified": true,
+      "qb_questionable_ev_dropoff_is_0_0947": true
+    },
+    "unchanged": true,
+    "provenance_caveat": "candidates/ is quarantined per artifacts/CANONICAL-ENVIRONMENT-2026-10-27.md D1: the parent seal hash is documented as sequential hex. 'unchanged' asserts byte-identity with the active seal center, not that the seal is independently reproducible."
+  },
+  "no_reestimation": {
+    "tau": 0.42,
+    "cost_matrix_reestimated": false,
+    "team_ratings_reestimated": false,
+    "epa_table_reestimated": false,
+    "repaired": false,
+    "resimulated": false,
+    "note": "Sealed inputs read verbatim; overlay applies multipliers only."
+  },
+  "games": [
+    {
+      "game_id": "401873087",
+      "matchup": "NO@CIN",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "Paycor Stadium",
+      "indoor": false,
+      "slot": "SUN_EARLY",
+      "week": 12,
+      "season": 2026,
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "overlay": {
+        "espn_designations": {
+          "NO": {
+            "applied": [
+              {
+                "player": "Noah Fant",
+                "position": "TE",
+                "status": "Questionable",
+                "role_key": "TE1",
+                "sealed_table_match": true
+              },
+              {
+                "player": "Juwan Johnson",
+                "position": "TE",
+                "status": "Out",
+                "role_key": "",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Asim Richards",
+                "position": "OT",
+                "status": "Questionable",
+                "role_key": "LT",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Taliese Fuaga",
+                "position": "OT",
+                "status": "Questionable",
+                "role_key": "",
+                "sealed_table_match": false
+              }
+            ],
+            "not_applied": [
+              {
+                "player": "Christen Miller",
+                "position": "DT",
+                "status": "Injured Reserve"
+              }
+            ]
+          },
+          "CIN": {
+            "applied": [
+              {
+                "player": "Tee Higgins",
+                "position": "WR",
+                "status": "Questionable",
+                "role_key": "WR1",
+                "sealed_table_match": true
+              },
+              {
+                "player": "Dalton Risner",
+                "position": "G",
+                "status": "Out",
+                "role_key": "LT",
+                "sealed_table_match": false
+              }
+            ],
+            "not_applied": [
+              {
+                "player": "Andrei Iosivas",
+                "position": "WR",
+                "status": "Injured Reserve"
+              },
+              {
+                "player": "Jalen Davis",
+                "position": "CB",
+                "status": "Injured Reserve"
+              },
+              {
+                "player": "Oren Burks",
+                "position": "LB",
+                "status": "Injured Reserve"
+              }
+            ]
+          }
+        },
+        "nflverse_report_status_rows": {
+          "NO": [],
+          "CIN": []
+        },
+        "team_effects": {
+          "NO": {
+            "team": "NO",
+            "epa_table_keys_applied": [],
+            "epa_table_drop_per_play": 0.0,
+            "epa_table_unreachable_keys_seen": [],
+            "execution_points_delta": -0.0,
+            "epa_table_points_delta": 0.0,
+            "scratched_skill_roles": [
+              "TE1"
+            ],
+            "unmapped_role_keys": [
+              "LT"
+            ],
+            "unpriced_designation_counts": {
+              "skill_roles_priced_by_multiplier_only": [
+                "TE1"
+              ],
+              "ol_lt_unreachable": 1,
+              "cb1_unreachable": 0,
+              "edge1_unreachable": 0
+            },
+            "feasible_shares": {
+              "WR1": 0.3209876543,
+              "WR2": 0.2592592593,
+              "WR3": 0.2098765432,
+              "TE1": 0.012345679,
+              "RB1": 0.1975308642
+            },
+            "execution_multipliers": {
+              "WR1": 1.0,
+              "WR2": 1.0,
+              "WR3": 1.0,
+              "TE1": 0.84,
+              "RB1": 1.0
+            },
+            "total_mass_before": 1.0,
+            "total_mass_after": 0.9980246914,
+            "mass_delta": -0.0019753086,
+            "mass_moved": 0.187654321,
+            "off_epa_per_play": 0.0,
+            "pace_sec_per_play": 27.0,
+            "plays_derived": 67,
+            "points_delta": 0.0,
+            "derivation": "points_delta = execution_points + epa_table_points, where execution_points = (sum_i feasible_i * sealed multiplier_i - 1.0) * sealed off_epa * round(1800 / sealed pace_sec), and epa_table_points = sum(sealed epaDropoffTable[k] for applied QB keys) * plays. Even possession split (1800 s per team). No parameter re-estimated.",
+            "sign_note": null
+          },
+          "CIN": {
+            "team": "CIN",
+            "epa_table_keys_applied": [],
+            "epa_table_drop_per_play": 0.0,
+            "epa_table_unreachable_keys_seen": [],
+            "execution_points_delta": -0.0121,
+            "epa_table_points_delta": 0.0,
+            "scratched_skill_roles": [
+              "WR1"
+            ],
+            "unmapped_role_keys": [
+              "LT"
+            ],
+            "unpriced_designation_counts": {
+              "skill_roles_priced_by_multiplier_only": [
+                "WR1"
+              ],
+              "ol_lt_unreachable": 1,
+              "cb1_unreachable": 0,
+              "edge1_unreachable": 0
+            },
+            "feasible_shares": {
+              "WR1": 0.0133333333,
+              "WR2": 0.28,
+              "WR3": 0.2266666667,
+              "TE1": 0.2666666667,
+              "RB1": 0.2133333333
+            },
+            "execution_multipliers": {
+              "WR1": 0.82,
+              "WR2": 1.0,
+              "WR3": 1.0,
+              "TE1": 1.0,
+              "RB1": 1.0
+            },
+            "total_mass_before": 1.0,
+            "total_mass_after": 0.9976,
+            "mass_delta": -0.0024,
+            "mass_moved": 0.2466666667,
+            "off_epa_per_play": 0.074,
+            "pace_sec_per_play": 26.4,
+            "plays_derived": 68,
+            "points_delta": -0.0121,
+            "derivation": "points_delta = execution_points + epa_table_points, where execution_points = (sum_i feasible_i * sealed multiplier_i - 1.0) * sealed off_epa * round(1800 / sealed pace_sec), and epa_table_points = sum(sealed epaDropoffTable[k] for applied QB keys) * plays. Even possession split (1800 s per team). No parameter re-estimated.",
+            "sign_note": null
+          }
+        },
+        "total_points_delta": -0.0121,
+        "home_margin_delta": -0.0121,
+        "weather": {
+          "source": "open-meteo",
+          "http_status": 200,
+          "hour_matched": "2026-11-29T18:00",
+          "attribution": "Weather data by Open-Meteo.com (CC-BY-4.0)",
+          "wind_mph": 12.4,
+          "gust_mph": 35.0,
+          "precip_prob_pct": 70.0,
+          "temp_f": 52.5,
+          "flags": [
+            "GUSTS",
+            "PRECIP"
+          ],
+          "points_adjustment": 0.0,
+          "rule": "WIND>=15.0mph, GUSTS>=25.0mph, PRECIP>=40.0%, COLD<=35.0F. Flags are advisory; no numeric points coefficient is applied."
+        }
+      },
+      "away": "NO",
+      "home": "CIN",
+      "side_call": {
+        "selection": "NO +10",
+        "confidence": "54/100",
+        "expected_clv": null,
+        "sealed_decision": "PASS",
+        "overlay_points_delta": 0.0121,
+        "disposition": "SEALED_HOLDS"
+      },
+      "total_call": {
+        "selection": "",
+        "confidence": null,
+        "expected_clv": null,
+        "sealed_decision": "PASS",
+        "overlay_points_delta": -0.0121,
+        "disposition": "SEALED_HOLDS"
+      },
+      "props_in_writeup": 0
+    },
+    {
+      "game_id": "401873088",
+      "matchup": "NYG@IND",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "Lucas Oil Stadium",
+      "indoor": true,
+      "slot": "SUN_EARLY",
+      "week": 12,
+      "season": 2026,
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "overlay": {
+        "espn_designations": {
+          "NYG": {
+            "applied": [
+              {
+                "player": "Shelby Harris",
+                "position": "DT",
+                "status": "Out",
+                "role_key": "",
+                "sealed_table_match": false
+              }
+            ],
+            "not_applied": [
+              {
+                "player": "Greg Newsome II",
+                "position": "CB",
+                "status": "Injured Reserve"
+              },
+              {
+                "player": "Tyrone Tracy Jr.",
+                "position": "RB",
+                "status": "Injured Reserve"
+              },
+              {
+                "player": "Tremaine Edmunds",
+                "position": "LB",
+                "status": "Injured Reserve"
+              },
+              {
+                "player": "Braxton Berrios",
+                "position": "WR",
+                "status": "Injured Reserve"
+              }
+            ]
+          },
+          "IND": {
+            "applied": [
+              {
+                "player": "Seth McGowan",
+                "position": "RB",
+                "status": "Out",
+                "role_key": "RB1",
+                "sealed_table_match": true
+              },
+              {
+                "player": "Jerry Tillery",
+                "position": "DT",
+                "status": "Out",
+                "role_key": "",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Jalen Travis",
+                "position": "OT",
+                "status": "Out",
+                "role_key": "LT",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Charvarius Ward",
+                "position": "CB",
+                "status": "Out",
+                "role_key": "CB1",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Will Mallory",
+                "position": "TE",
+                "status": "Out",
+                "role_key": "TE1",
+                "sealed_table_match": true
+              }
+            ],
+            "not_applied": []
+          }
+        },
+        "nflverse_report_status_rows": {
+          "NYG": [],
+          "IND": []
+        },
+        "team_effects": {
+          "NYG": {
+            "team": "NYG",
+            "epa_table_keys_applied": [],
+            "epa_table_drop_per_play": 0.0,
+            "epa_table_unreachable_keys_seen": [],
+            "execution_points_delta": 0.0,
+            "epa_table_points_delta": 0.0,
+            "scratched_skill_roles": [],
+            "unmapped_role_keys": [],
+            "unpriced_designation_counts": {
+              "skill_roles_priced_by_multiplier_only": [],
+              "ol_lt_unreachable": 0,
+              "cb1_unreachable": 0,
+              "edge1_unreachable": 0
+            },
+            "feasible_shares": {
+              "WR1": 0.26,
+              "WR2": 0.21,
+              "WR3": 0.17,
+              "TE1": 0.2,
+              "RB1": 0.16
+            },
+            "execution_multipliers": {
+              "WR1": 1.0,
+              "WR2": 1.0,
+              "WR3": 1.0,
+              "TE1": 1.0,
+              "RB1": 1.0
+            },
+            "total_mass_before": 1.0,
+            "total_mass_after": 1.0,
+            "mass_delta": 0.0,
+            "mass_moved": 0.0,
+            "off_epa_per_play": 0.0,
+            "pace_sec_per_play": 27.0,
+            "plays_derived": 67,
+            "points_delta": 0.0,
+            "derivation": "points_delta = execution_points + epa_table_points, where execution_points = (sum_i feasible_i * sealed multiplier_i - 1.0) * sealed off_epa * round(1800 / sealed pace_sec), and epa_table_points = sum(sealed epaDropoffTable[k] for applied QB keys) * plays. Even possession split (1800 s per team). No parameter re-estimated.",
+            "sign_note": null
+          },
+          "IND": {
+            "team": "IND",
+            "epa_table_keys_applied": [],
+            "epa_table_drop_per_play": 0.0,
+            "epa_table_unreachable_keys_seen": [],
+            "execution_points_delta": -0.0,
+            "epa_table_points_delta": 0.0,
+            "scratched_skill_roles": [
+              "RB1",
+              "TE1"
+            ],
+            "unmapped_role_keys": [
+              "LT",
+              "CB1"
+            ],
+            "unpriced_designation_counts": {
+              "skill_roles_priced_by_multiplier_only": [
+                "RB1",
+                "TE1"
+              ],
+              "ol_lt_unreachable": 1,
+              "cb1_unreachable": 1,
+              "edge1_unreachable": 0
+            },
+            "feasible_shares": {
+              "WR1": 0.3939393939,
+              "WR2": 0.3181818182,
+              "WR3": 0.2575757576,
+              "TE1": 0.0151515152,
+              "RB1": 0.0151515152
+            },
+            "execution_multipliers": {
+              "WR1": 1.0,
+              "WR2": 1.0,
+              "WR3": 1.0,
+              "TE1": 0.84,
+              "RB1": 0.85
+            },
+            "total_mass_before": 1.0,
+            "total_mass_after": 0.9953030303,
+            "mass_delta": -0.0046969697,
+            "mass_moved": 0.3296969697,
+            "off_epa_per_play": 0.0,
+            "pace_sec_per_play": 27.0,
+            "plays_derived": 67,
+            "points_delta": 0.0,
+            "derivation": "points_delta = execution_points + epa_table_points, where execution_points = (sum_i feasible_i * sealed multiplier_i - 1.0) * sealed off_epa * round(1800 / sealed pace_sec), and epa_table_points = sum(sealed epaDropoffTable[k] for applied QB keys) * plays. Even possession split (1800 s per team). No parameter re-estimated.",
+            "sign_note": null
+          }
+        },
+        "total_points_delta": 0.0,
+        "home_margin_delta": 0.0,
+        "weather": {
+          "source": "espn-venue",
+          "indoor": true,
+          "points_adjustment": 0.0,
+          "flags": [],
+          "note": "roofed venue; no weather effect modeled"
+        }
+      },
+      "away": "NYG",
+      "home": "IND",
+      "side_call": {
+        "selection": "IND +6.5",
+        "confidence": "58/100",
+        "expected_clv": null,
+        "sealed_decision": "PLAY",
+        "overlay_points_delta": 0.0,
+        "disposition": "SEALED_HOLDS"
+      },
+      "total_call": {
+        "selection": "",
+        "confidence": null,
+        "expected_clv": null,
+        "sealed_decision": "PASS",
+        "overlay_points_delta": 0.0,
+        "disposition": "SEALED_HOLDS"
+      },
+      "props_in_writeup": 0
+    },
+    {
+      "game_id": "401873089",
+      "matchup": "NYJ@MIA",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "Hard Rock Stadium",
+      "indoor": false,
+      "slot": "SUN_EARLY",
+      "week": 12,
+      "season": 2026,
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "overlay": {
+        "espn_designations": {
+          "NYJ": {
+            "applied": [
+              {
+                "player": "Omar Cooper Jr.",
+                "position": "WR",
+                "status": "Out",
+                "role_key": "WR1",
+                "sealed_table_match": true
+              },
+              {
+                "player": "Harrison Phillips",
+                "position": "DT",
+                "status": "Questionable",
+                "role_key": "",
+                "sealed_table_match": false
+              }
+            ],
+            "not_applied": [
+              {
+                "player": "David Onyemata",
+                "position": "DT",
+                "status": "Injured Reserve"
+              },
+              {
+                "player": "T'Vondre Sweat",
+                "position": "DT",
+                "status": "Injured Reserve"
+              },
+              {
+                "player": "Max Mitchell",
+                "position": "OT",
+                "status": "Injured Reserve"
+              }
+            ]
+          },
+          "MIA": {
+            "applied": [
+              {
+                "player": "Bradley Pinion",
+                "position": "P",
+                "status": "Out",
+                "role_key": "",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Jared Wayne",
+                "position": "WR",
+                "status": "Out",
+                "role_key": "WR1",
+                "sealed_table_match": true
+              },
+              {
+                "player": "JuJu Brents",
+                "position": "CB",
+                "status": "Out",
+                "role_key": "CB1",
+                "sealed_table_match": false
+              }
+            ],
+            "not_applied": [
+              {
+                "player": "Ronnie Harrison Jr.",
+                "position": "LB",
+                "status": "Injured Reserve"
+              },
+              {
+                "player": "Malik Willis",
+                "position": "QB",
+                "status": "Injured Reserve"
+              }
+            ]
+          }
+        },
+        "nflverse_report_status_rows": {
+          "NYJ": [],
+          "MIA": []
+        },
+        "team_effects": {
+          "NYJ": {
+            "team": "NYJ",
+            "epa_table_keys_applied": [],
+            "epa_table_drop_per_play": 0.0,
+            "epa_table_unreachable_keys_seen": [],
+            "execution_points_delta": 0.0095,
+            "epa_table_points_delta": 0.0,
+            "scratched_skill_roles": [
+              "WR1"
+            ],
+            "unmapped_role_keys": [],
+            "unpriced_designation_counts": {
+              "skill_roles_priced_by_multiplier_only": [
+                "WR1"
+              ],
+              "ol_lt_unreachable": 0,
+              "cb1_unreachable": 0,
+              "edge1_unreachable": 0
+            },
+            "feasible_shares": {
+              "WR1": 0.0133333333,
+              "WR2": 0.28,
+              "WR3": 0.2266666667,
+              "TE1": 0.2666666667,
+              "RB1": 0.2133333333
+            },
+            "execution_multipliers": {
+              "WR1": 0.82,
+              "WR2": 1.0,
+              "WR3": 1.0,
+              "TE1": 1.0,
+              "RB1": 1.0
+            },
+            "total_mass_before": 1.0,
+            "total_mass_after": 0.9976,
+            "mass_delta": -0.0024,
+            "mass_moved": 0.2466666667,
+            "off_epa_per_play": -0.062,
+            "pace_sec_per_play": 28.1,
+            "plays_derived": 64,
+            "points_delta": 0.0095,
+            "derivation": "points_delta = execution_points + epa_table_points, where execution_points = (sum_i feasible_i * sealed multiplier_i - 1.0) * sealed off_epa * round(1800 / sealed pace_sec), and epa_table_points = sum(sealed epaDropoffTable[k] for applied QB keys) * plays. Even possession split (1800 s per team). No parameter re-estimated.",
+            "sign_note": "off_epa is negative for this team, so a negative mass delta multiplies to a small positive points figure; the magnitude is inside the noise band either way."
+          },
+          "MIA": {
+            "team": "MIA",
+            "epa_table_keys_applied": [],
+            "epa_table_drop_per_play": 0.0,
+            "epa_table_unreachable_keys_seen": [],
+            "execution_points_delta": -0.0,
+            "epa_table_points_delta": 0.0,
+            "scratched_skill_roles": [
+              "WR1"
+            ],
+            "unmapped_role_keys": [
+              "CB1"
+            ],
+            "unpriced_designation_counts": {
+              "skill_roles_priced_by_multiplier_only": [
+                "WR1"
+              ],
+              "ol_lt_unreachable": 0,
+              "cb1_unreachable": 1,
+              "edge1_unreachable": 0
+            },
+            "feasible_shares": {
+              "WR1": 0.0133333333,
+              "WR2": 0.28,
+              "WR3": 0.2266666667,
+              "TE1": 0.2666666667,
+              "RB1": 0.2133333333
+            },
+            "execution_multipliers": {
+              "WR1": 0.82,
+              "WR2": 1.0,
+              "WR3": 1.0,
+              "TE1": 1.0,
+              "RB1": 1.0
+            },
+            "total_mass_before": 1.0,
+            "total_mass_after": 0.9976,
+            "mass_delta": -0.0024,
+            "mass_moved": 0.2466666667,
+            "off_epa_per_play": 0.0,
+            "pace_sec_per_play": 27.0,
+            "plays_derived": 67,
+            "points_delta": 0.0,
+            "derivation": "points_delta = execution_points + epa_table_points, where execution_points = (sum_i feasible_i * sealed multiplier_i - 1.0) * sealed off_epa * round(1800 / sealed pace_sec), and epa_table_points = sum(sealed epaDropoffTable[k] for applied QB keys) * plays. Even possession split (1800 s per team). No parameter re-estimated.",
+            "sign_note": null
+          }
+        },
+        "total_points_delta": 0.0095,
+        "home_margin_delta": -0.0095,
+        "weather": {
+          "source": "open-meteo",
+          "http_status": 200,
+          "hour_matched": "2026-11-29T18:00",
+          "attribution": "Weather data by Open-Meteo.com (CC-BY-4.0)",
+          "wind_mph": 8.2,
+          "gust_mph": 10.1,
+          "precip_prob_pct": 1.0,
+          "temp_f": 75.6,
+          "flags": [],
+          "points_adjustment": 0.0,
+          "rule": "WIND>=15.0mph, GUSTS>=25.0mph, PRECIP>=40.0%, COLD<=35.0F. Flags are advisory; no numeric points coefficient is applied."
+        }
+      },
+      "away": "NYJ",
+      "home": "MIA",
+      "side_call": {
+        "selection": "MIA +3.5",
+        "confidence": "57/100",
+        "expected_clv": null,
+        "sealed_decision": "PASS",
+        "overlay_points_delta": -0.0095,
+        "disposition": "SEALED_HOLDS"
+      },
+      "total_call": {
+        "selection": "",
+        "confidence": null,
+        "expected_clv": null,
+        "sealed_decision": "PASS",
+        "overlay_points_delta": 0.0095,
+        "disposition": "SEALED_HOLDS"
+      },
+      "props_in_writeup": 0
+    },
+    {
+      "game_id": "401873084",
+      "matchup": "ATL@MIN",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "U.S. Bank Stadium",
+      "indoor": true,
+      "slot": "SUN_EARLY",
+      "week": 12,
+      "season": 2026,
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "overlay": {
+        "espn_designations": {
+          "ATL": {
+            "applied": [
+              {
+                "player": "Zachariah Branch",
+                "position": "WR",
+                "status": "Out",
+                "role_key": "WR1",
+                "sealed_table_match": true
+              },
+              {
+                "player": "Jahan Dotson",
+                "position": "WR",
+                "status": "Out",
+                "role_key": "WR2",
+                "sealed_table_match": true
+              },
+              {
+                "player": "DeMarcco Hellams",
+                "position": "S",
+                "status": "Out",
+                "role_key": "",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Matthew Bergeron",
+                "position": "G",
+                "status": "Out",
+                "role_key": "LT",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Billy Bowman Jr.",
+                "position": "CB",
+                "status": "Out",
+                "role_key": "CB1",
+                "sealed_table_match": false
+              }
+            ],
+            "not_applied": []
+          },
+          "MIN": {
+            "applied": [
+              {
+                "player": "Isaiah Rodgers",
+                "position": "CB",
+                "status": "Out",
+                "role_key": "CB1",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Christian Darrisaw",
+                "position": "OT",
+                "status": "Out",
+                "role_key": "LT",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Jordan Addison",
+                "position": "WR",
+                "status": "Out",
+                "role_key": "WR1",
+                "sealed_table_match": true
+              },
+              {
+                "player": "Harrison Smith",
+                "position": "S",
+                "status": "Questionable",
+                "role_key": "",
+                "sealed_table_match": false
+              }
+            ],
+            "not_applied": [
+              {
+                "player": "Bo Richter",
+                "position": "LB",
+                "status": "Injured Reserve"
+              }
+            ]
+          }
+        },
+        "nflverse_report_status_rows": {
+          "ATL": [],
+          "MIN": []
+        },
+        "team_effects": {
+          "ATL": {
+            "team": "ATL",
+            "epa_table_keys_applied": [],
+            "epa_table_drop_per_play": 0.0,
+            "epa_table_unreachable_keys_seen": [],
+            "execution_points_delta": -0.0,
+            "epa_table_points_delta": 0.0,
+            "scratched_skill_roles": [
+              "WR1",
+              "WR2"
+            ],
+            "unmapped_role_keys": [
+              "LT",
+              "CB1"
+            ],
+            "unpriced_designation_counts": {
+              "skill_roles_priced_by_multiplier_only": [
+                "WR1",
+                "WR2"
+              ],
+              "ol_lt_unreachable": 1,
+              "cb1_unreachable": 1,
+              "edge1_unreachable": 0
+            },
+            "feasible_shares": {
+              "WR1": 0.0181818182,
+              "WR2": 0.0181818182,
+              "WR3": 0.3090909091,
+              "TE1": 0.3636363636,
+              "RB1": 0.2909090909
+            },
+            "execution_multipliers": {
+              "WR1": 0.82,
+              "WR2": 0.88,
+              "WR3": 1.0,
+              "TE1": 1.0,
+              "RB1": 1.0
+            },
+            "total_mass_before": 1.0,
+            "total_mass_after": 0.9945454545,
+            "mass_delta": -0.0054545455,
+            "mass_moved": 0.4336363636,
+            "off_epa_per_play": 0.0,
+            "pace_sec_per_play": 27.0,
+            "plays_derived": 67,
+            "points_delta": 0.0,
+            "derivation": "points_delta = execution_points + epa_table_points, where execution_points = (sum_i feasible_i * sealed multiplier_i - 1.0) * sealed off_epa * round(1800 / sealed pace_sec), and epa_table_points = sum(sealed epaDropoffTable[k] for applied QB keys) * plays. Even possession split (1800 s per team). No parameter re-estimated.",
+            "sign_note": null
+          },
+          "MIN": {
+            "team": "MIN",
+            "epa_table_keys_applied": [],
+            "epa_table_drop_per_play": 0.0,
+            "epa_table_unreachable_keys_seen": [],
+            "execution_points_delta": -0.0055,
+            "epa_table_points_delta": 0.0,
+            "scratched_skill_roles": [
+              "WR1"
+            ],
+            "unmapped_role_keys": [
+              "CB1",
+              "LT"
+            ],
+            "unpriced_designation_counts": {
+              "skill_roles_priced_by_multiplier_only": [
+                "WR1"
+              ],
+              "ol_lt_unreachable": 1,
+              "cb1_unreachable": 1,
+              "edge1_unreachable": 0
+            },
+            "feasible_shares": {
+              "WR1": 0.0133333333,
+              "WR2": 0.28,
+              "WR3": 0.2266666667,
+              "TE1": 0.2666666667,
+              "RB1": 0.2133333333
+            },
+            "execution_multipliers": {
+              "WR1": 0.82,
+              "WR2": 1.0,
+              "WR3": 1.0,
+              "TE1": 1.0,
+              "RB1": 1.0
+            },
+            "total_mass_before": 1.0,
+            "total_mass_after": 0.9976,
+            "mass_delta": -0.0024,
+            "mass_moved": 0.2466666667,
+            "off_epa_per_play": 0.035,
+            "pace_sec_per_play": 27.2,
+            "plays_derived": 66,
+            "points_delta": -0.0055,
+            "derivation": "points_delta = execution_points + epa_table_points, where execution_points = (sum_i feasible_i * sealed multiplier_i - 1.0) * sealed off_epa * round(1800 / sealed pace_sec), and epa_table_points = sum(sealed epaDropoffTable[k] for applied QB keys) * plays. Even possession split (1800 s per team). No parameter re-estimated.",
+            "sign_note": null
+          }
+        },
+        "total_points_delta": -0.0055,
+        "home_margin_delta": -0.0055,
+        "weather": {
+          "source": "espn-venue",
+          "indoor": true,
+          "points_adjustment": 0.0,
+          "flags": [],
+          "note": "roofed venue; no weather effect modeled"
+        }
+      },
+      "away": "ATL",
+      "home": "MIN",
+      "side_call": {
+        "selection": "ATL +7",
+        "confidence": "51/100",
+        "expected_clv": null,
+        "sealed_decision": "PASS",
+        "overlay_points_delta": 0.0055,
+        "disposition": "SEALED_HOLDS"
+      },
+      "total_call": {
+        "selection": "",
+        "confidence": null,
+        "expected_clv": null,
+        "sealed_decision": "PASS",
+        "overlay_points_delta": -0.0055,
+        "disposition": "SEALED_HOLDS"
+      },
+      "props_in_writeup": 0
+    },
+    {
+      "game_id": "401873090",
+      "matchup": "TEN@JAX",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "EverBank Stadium",
+      "indoor": false,
+      "slot": "SUN_EARLY",
+      "week": 12,
+      "season": 2026,
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "overlay": {
+        "espn_designations": {
+          "TEN": {
+            "applied": [
+              {
+                "player": "Cor'Dale Flott",
+                "position": "CB",
+                "status": "Out",
+                "role_key": "CB1",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Terrell Burgess",
+                "position": "S",
+                "status": "Out",
+                "role_key": "",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Dan Moore Jr.",
+                "position": "OT",
+                "status": "Questionable",
+                "role_key": "LT",
+                "sealed_table_match": false
+              }
+            ],
+            "not_applied": [
+              {
+                "player": "Jaylen Harrell",
+                "position": "LB",
+                "status": "Injured Reserve"
+              },
+              {
+                "player": "Tyjae Spears",
+                "position": "RB",
+                "status": "Injured Reserve"
+              }
+            ]
+          },
+          "JAX": {
+            "applied": [
+              {
+                "player": "Bhayshul Tuten",
+                "position": "RB",
+                "status": "Out",
+                "role_key": "RB1",
+                "sealed_table_match": true
+              },
+              {
+                "player": "Parker Washington",
+                "position": "WR",
+                "status": "Out",
+                "role_key": "WR1",
+                "sealed_table_match": true
+              },
+              {
+                "player": "Robert Hainsey",
+                "position": "C",
+                "status": "Questionable",
+                "role_key": "LT",
+                "sealed_table_match": false
+              }
+            ],
+            "not_applied": [
+              {
+                "player": "Patrick Mekari",
+                "position": "G",
+                "status": "Injured Reserve"
+              },
+              {
+                "player": "B.J. Green II",
+                "position": "DE",
+                "status": "Injured Reserve"
+              }
+            ]
+          }
+        },
+        "nflverse_report_status_rows": {
+          "TEN": [],
+          "JAX": []
+        },
+        "team_effects": {
+          "TEN": {
+            "team": "TEN",
+            "epa_table_keys_applied": [],
+            "epa_table_drop_per_play": 0.0,
+            "epa_table_unreachable_keys_seen": [],
+            "execution_points_delta": -0.0,
+            "epa_table_points_delta": 0.0,
+            "scratched_skill_roles": [],
+            "unmapped_role_keys": [
+              "CB1",
+              "LT"
+            ],
+            "unpriced_designation_counts": {
+              "skill_roles_priced_by_multiplier_only": [],
+              "ol_lt_unreachable": 1,
+              "cb1_unreachable": 1,
+              "edge1_unreachable": 0
+            },
+            "feasible_shares": {
+              "WR1": 0.26,
+              "WR2": 0.21,
+              "WR3": 0.17,
+              "TE1": 0.2,
+              "RB1": 0.16
+            },
+            "execution_multipliers": {
+              "WR1": 1.0,
+              "WR2": 1.0,
+              "WR3": 1.0,
+              "TE1": 1.0,
+              "RB1": 1.0
+            },
+            "total_mass_before": 1.0,
+            "total_mass_after": 1.0,
+            "mass_delta": 0.0,
+            "mass_moved": 0.0,
+            "off_epa_per_play": -0.082,
+            "pace_sec_per_play": 28.3,
+            "plays_derived": 64,
+            "points_delta": -0.0,
+            "derivation": "points_delta = execution_points + epa_table_points, where execution_points = (sum_i feasible_i * sealed multiplier_i - 1.0) * sealed off_epa * round(1800 / sealed pace_sec), and epa_table_points = sum(sealed epaDropoffTable[k] for applied QB keys) * plays. Even possession split (1800 s per team). No parameter re-estimated.",
+            "sign_note": null
+          },
+          "JAX": {
+            "team": "JAX",
+            "epa_table_keys_applied": [],
+            "epa_table_drop_per_play": 0.0,
+            "epa_table_unreachable_keys_seen": [],
+            "execution_points_delta": -0.0,
+            "epa_table_points_delta": 0.0,
+            "scratched_skill_roles": [
+              "RB1",
+              "WR1"
+            ],
+            "unmapped_role_keys": [
+              "LT"
+            ],
+            "unpriced_designation_counts": {
+              "skill_roles_priced_by_multiplier_only": [
+                "RB1",
+                "WR1"
+              ],
+              "ol_lt_unreachable": 1,
+              "cb1_unreachable": 0,
+              "edge1_unreachable": 0
+            },
+            "feasible_shares": {
+              "WR1": 0.0166666667,
+              "WR2": 0.35,
+              "WR3": 0.2833333333,
+              "TE1": 0.3333333333,
+              "RB1": 0.0166666667
+            },
+            "execution_multipliers": {
+              "WR1": 0.82,
+              "WR2": 1.0,
+              "WR3": 1.0,
+              "TE1": 1.0,
+              "RB1": 0.85
+            },
+            "total_mass_before": 1.0,
+            "total_mass_after": 0.9945,
+            "mass_delta": -0.0055,
+            "mass_moved": 0.3866666667,
+            "off_epa_per_play": 0.0,
+            "pace_sec_per_play": 27.0,
+            "plays_derived": 67,
+            "points_delta": 0.0,
+            "derivation": "points_delta = execution_points + epa_table_points, where execution_points = (sum_i feasible_i * sealed multiplier_i - 1.0) * sealed off_epa * round(1800 / sealed pace_sec), and epa_table_points = sum(sealed epaDropoffTable[k] for applied QB keys) * plays. Even possession split (1800 s per team). No parameter re-estimated.",
+            "sign_note": null
+          }
+        },
+        "total_points_delta": 0.0,
+        "home_margin_delta": 0.0,
+        "weather": {
+          "source": "open-meteo",
+          "http_status": 200,
+          "hour_matched": "2026-11-29T18:00",
+          "attribution": "Weather data by Open-Meteo.com (CC-BY-4.0)",
+          "wind_mph": 6.8,
+          "gust_mph": 11.4,
+          "precip_prob_pct": 3.0,
+          "temp_f": 68.1,
+          "flags": [],
+          "points_adjustment": 0.0,
+          "rule": "WIND>=15.0mph, GUSTS>=25.0mph, PRECIP>=40.0%, COLD<=35.0F. Flags are advisory; no numeric points coefficient is applied."
+        }
+      },
+      "away": "TEN",
+      "home": "JAX",
+      "side_call": {
+        "selection": "TEN +14.5",
+        "confidence": "54/100",
+        "expected_clv": null,
+        "sealed_decision": "PASS",
+        "overlay_points_delta": -0.0,
+        "disposition": "SEALED_HOLDS"
+      },
+      "total_call": {
+        "selection": "",
+        "confidence": null,
+        "expected_clv": null,
+        "sealed_decision": "PASS",
+        "overlay_points_delta": 0.0,
+        "disposition": "SEALED_HOLDS"
+      },
+      "props_in_writeup": 0
+    },
+    {
+      "game_id": "401873085",
+      "matchup": "BAL@HOU",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "Reliant Stadium",
+      "indoor": true,
+      "slot": "SUN_EARLY",
+      "week": 12,
+      "season": 2026,
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "overlay": {
+        "espn_designations": {
+          "BAL": {
+            "applied": [
+              {
+                "player": "Nnamdi Madubuike",
+                "position": "DT",
+                "status": "Out",
+                "role_key": "",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Olaivavega Ioane",
+                "position": "G",
+                "status": "Out",
+                "role_key": "LT",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Jaylinn Hawkins",
+                "position": "S",
+                "status": "Out",
+                "role_key": "",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Adisa Isaac",
+                "position": "LB",
+                "status": "Questionable",
+                "role_key": "EDGE1",
+                "sealed_table_match": false
+              }
+            ],
+            "not_applied": [
+              {
+                "player": "Lamar Jackson",
+                "position": "QB",
+                "status": "Injured Reserve"
+              }
+            ]
+          },
+          "HOU": {
+            "applied": [
+              {
+                "player": "Kayshon Boutte",
+                "position": "WR",
+                "status": "Out",
+                "role_key": "WR1",
+                "sealed_table_match": true
+              },
+              {
+                "player": "Keylan Rutledge",
+                "position": "G",
+                "status": "Out",
+                "role_key": "LT",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Jake Hummel",
+                "position": "LB",
+                "status": "Questionable",
+                "role_key": "EDGE1",
+                "sealed_table_match": false
+              },
+              {
+                "player": "Brevin Jordan",
+                "position": "TE",
+                "status": "Out",
+                "role_key": "TE1",
+                "sealed_table_match": true
+              },
+              {
+                "player": "Danielle Hunter",
+                "position": "DE",
+                "status": "Out",
+                "role_key": "EDGE1",
+                "sealed_table_match": false
+              }
+            ],
+            "not_applied": []
+          }
+        },
+        "nflverse_report_status_rows": {
+          "BAL": [],
+          "HOU": []
+        },
+        "team_effects": {
+          "BAL": {
+            "team": "BAL",
+            "epa_table_keys_applied": [],
+            "epa_table_drop_per_play": 0.0,
+            "epa_table_unreachable_keys_seen": [],
+            "execution_points_delta": 0.0,
+            "epa_table_points_delta": 0.0,
+            "scratched_skill_roles": [],
+            "unmapped_role_keys": [
+              "LT",
+              "EDGE1"
+            ],
+            "unpriced_designation_counts": {
+              "skill_roles_priced_by_multiplier_only": [],
+              "ol_lt_unreachable": 1,
+              "cb1_unreachable": 0,
+              "edge1_unreachable": 1
+            },
+            "feasible_shares": {
+              "WR1": 0.26,
+              "WR2": 0.21,
+              "WR3": 0.17,
+              "TE1": 0.2,
+              "RB1": 0.16
+            },
+            "execution_multipliers": {
+              "WR1": 1.0,
+              "WR2": 1.0,
+              "WR3": 1.0,
+              "TE1": 1.0,
+              "RB1": 1.0
+            },
+            "total_mass_before": 1.0,
+            "total_mass_after": 1.0,
+            "mass_delta": 0.0,
+            "mass_moved": 0.0,
+            "off_epa_per_play": 0.134,
+            "pace_sec_per_play": 27.5,
+            "plays_derived": 65,
+            "points_delta": 0.0,
+            "derivation": "points_delta = execution_points + epa_table_points, where execution_points = (sum_i feasible_i * sealed multiplier_i - 1.0) * sealed off_epa * round(1800 / sealed pace_sec), and epa_table_points = sum(sealed epaDropoffTable[k] for applied QB keys) * plays. Even possession split (1800 s per team). No parameter re-estimated.",
+            "sign_note": null
+          },
+          "HOU": {
+            "team": "HOU",
+            "epa_table_keys_applied": [],
+            "epa_table_drop_per_play": 0.0,
+            "epa_table_unreachable_keys_seen": [],
+            "execution_points_delta": -0.0,
+            "epa_table_points_delta": 0.0,
+            "scratched_skill_roles": [
+              "WR1",
+              "TE1"
+            ],
+            "unmapped_role_keys": [
+              "LT",
+              "EDGE1",
+              "EDGE1"
+            ],
+            "unpriced_designation_counts": {
+              "skill_roles_priced_by_multiplier_only": [
+                "WR1",
+                "TE1"
+              ],
+              "ol_lt_unreachable": 1,
+              "cb1_unreachable": 0,
+              "edge1_unreachable": 2
+            },
+            "feasible_shares": {
+              "WR1": 0.0178571429,
+              "WR2": 0.375,
+              "WR3": 0.3035714286,
+              "TE1": 0.0178571429,
+              "RB1": 0.2857142857
+            },
+            "execution_multipliers": {
+              "WR1": 0.82,
+              "WR2": 1.0,
+              "WR3": 1.0,
+              "TE1": 0.84,
+              "RB1": 1.0
+            },
+            "total_mass_before": 1.0,
+            "total_mass_after": 0.9939285714,
+            "mass_delta": -0.0060714286,
+            "mass_moved": 0.4242857143,
+            "off_epa_per_play": 0.0,
+            "pace_sec_per_play": 27.0,
+            "plays_derived": 67,
+            "points_delta": 0.0,
+            "derivation": "points_delta = execution_points + epa_table_points, where execution_points = (sum_i feasible_i * sealed multiplier_i - 1.0) * sealed off_epa * round(1800 / sealed pace_sec), and epa_table_points = sum(sealed epaDropoffTable[k] for applied QB keys) * plays. Even possession split (1800 s per team). No parameter re-estimated.",
+            "sign_note": null
+          }
+        },
+        "total_points_delta": 0.0,
+        "home_margin_delta": 0.0,
+        "weather": {
+          "source": "espn-venue",
+          "indoor": true,
+          "points_adjustment": 0.0,
+          "flags": [],
+          "note": "roofed venue; no weather effect modeled"
+        }
+      },
+      "away": "BAL",
+      "home": "HOU",
+      "side_call": {
+        "selection": "BAL +7",
+        "confidence": "54/100",
+        "expected_clv": null,
+        "sealed_decision": "PASS",
+        "overlay_points_delta": -0.0,
+        "disposition": "SEALED_HOLDS"
+      },
+      "total_call": {
+        "selection": "",
+        "confidence": null,
+        "expected_clv": null,
+        "sealed_decision": "PASS",
+        "overlay_points_delta": 0.0,
+        "disposition": "SEALED_HOLDS"
+      },
+      "props_in_writeup": 0
+    }
+  ],
+  "tickets": [
+    {
+      "ticket_id": "TICK-2026-W12-401873087-SIDE",
+      "kind": "side",
+      "selection": "NO +10",
+      "sealed_confidence": "54/100",
+      "sealed_expected_clv": null,
+      "sealed_decision": "PASS",
+      "mint_status": "WITHHELD_PASS",
+      "overlay_points_delta": 0.0121,
+      "disposition": "SEALED_HOLDS",
+      "disposition_reason": "injury overlay moves this side +0.01 pts (inside 1.5)",
+      "repriced": false,
+      "game_id": "401873087",
+      "matchup": "NO@CIN",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "Paycor Stadium",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "week": 12,
+      "season": 2026,
+      "slot": "SUN_EARLY"
+    },
+    {
+      "ticket_id": "TICK-2026-W12-401873087-TOTAL",
+      "kind": "total",
+      "selection": "",
+      "sealed_confidence": null,
+      "sealed_expected_clv": null,
+      "sealed_decision": "PASS",
+      "mint_status": "WITHHELD_PASS",
+      "overlay_points_delta": -0.0121,
+      "disposition": "SEALED_HOLDS",
+      "disposition_reason": "injury overlay moves game total -0.01 pts",
+      "repriced": false,
+      "game_id": "401873087",
+      "matchup": "NO@CIN",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "Paycor Stadium",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "week": 12,
+      "season": 2026,
+      "slot": "SUN_EARLY"
+    },
+    {
+      "ticket_id": "TICK-2026-W12-401873088-SIDE",
+      "kind": "side",
+      "selection": "IND +6.5",
+      "sealed_confidence": "58/100",
+      "sealed_expected_clv": null,
+      "sealed_decision": "PLAY",
+      "mint_status": "PLAY",
+      "overlay_points_delta": 0.0,
+      "disposition": "SEALED_HOLDS",
+      "disposition_reason": "injury overlay moves this side +0.00 pts (inside 1.5)",
+      "repriced": false,
+      "game_id": "401873088",
+      "matchup": "NYG@IND",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "Lucas Oil Stadium",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "week": 12,
+      "season": 2026,
+      "slot": "SUN_EARLY"
+    },
+    {
+      "ticket_id": "TICK-2026-W12-401873088-TOTAL",
+      "kind": "total",
+      "selection": "",
+      "sealed_confidence": null,
+      "sealed_expected_clv": null,
+      "sealed_decision": "PASS",
+      "mint_status": "WITHHELD_PASS",
+      "overlay_points_delta": 0.0,
+      "disposition": "SEALED_HOLDS",
+      "disposition_reason": "injury overlay moves game total +0.00 pts",
+      "repriced": false,
+      "game_id": "401873088",
+      "matchup": "NYG@IND",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "Lucas Oil Stadium",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "week": 12,
+      "season": 2026,
+      "slot": "SUN_EARLY"
+    },
+    {
+      "ticket_id": "TICK-2026-W12-401873089-SIDE",
+      "kind": "side",
+      "selection": "MIA +3.5",
+      "sealed_confidence": "57/100",
+      "sealed_expected_clv": null,
+      "sealed_decision": "PASS",
+      "mint_status": "WITHHELD_PASS",
+      "overlay_points_delta": -0.0095,
+      "disposition": "SEALED_HOLDS",
+      "disposition_reason": "injury overlay moves this side -0.01 pts (inside 1.5)",
+      "repriced": false,
+      "game_id": "401873089",
+      "matchup": "NYJ@MIA",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "Hard Rock Stadium",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "week": 12,
+      "season": 2026,
+      "slot": "SUN_EARLY"
+    },
+    {
+      "ticket_id": "TICK-2026-W12-401873089-TOTAL",
+      "kind": "total",
+      "selection": "",
+      "sealed_confidence": null,
+      "sealed_expected_clv": null,
+      "sealed_decision": "PASS",
+      "mint_status": "WITHHELD_PASS",
+      "overlay_points_delta": 0.0095,
+      "disposition": "SEALED_HOLDS",
+      "disposition_reason": "injury overlay moves game total +0.01 pts",
+      "repriced": false,
+      "game_id": "401873089",
+      "matchup": "NYJ@MIA",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "Hard Rock Stadium",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "week": 12,
+      "season": 2026,
+      "slot": "SUN_EARLY"
+    },
+    {
+      "ticket_id": "TICK-2026-W12-401873084-SIDE",
+      "kind": "side",
+      "selection": "ATL +7",
+      "sealed_confidence": "51/100",
+      "sealed_expected_clv": null,
+      "sealed_decision": "PASS",
+      "mint_status": "WITHHELD_PASS",
+      "overlay_points_delta": 0.0055,
+      "disposition": "SEALED_HOLDS",
+      "disposition_reason": "injury overlay moves this side +0.01 pts (inside 1.5)",
+      "repriced": false,
+      "game_id": "401873084",
+      "matchup": "ATL@MIN",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "U.S. Bank Stadium",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "week": 12,
+      "season": 2026,
+      "slot": "SUN_EARLY"
+    },
+    {
+      "ticket_id": "TICK-2026-W12-401873084-TOTAL",
+      "kind": "total",
+      "selection": "",
+      "sealed_confidence": null,
+      "sealed_expected_clv": null,
+      "sealed_decision": "PASS",
+      "mint_status": "WITHHELD_PASS",
+      "overlay_points_delta": -0.0055,
+      "disposition": "SEALED_HOLDS",
+      "disposition_reason": "injury overlay moves game total -0.01 pts",
+      "repriced": false,
+      "game_id": "401873084",
+      "matchup": "ATL@MIN",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "U.S. Bank Stadium",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "week": 12,
+      "season": 2026,
+      "slot": "SUN_EARLY"
+    },
+    {
+      "ticket_id": "TICK-2026-W12-401873090-SIDE",
+      "kind": "side",
+      "selection": "TEN +14.5",
+      "sealed_confidence": "54/100",
+      "sealed_expected_clv": null,
+      "sealed_decision": "PASS",
+      "mint_status": "WITHHELD_PASS",
+      "overlay_points_delta": -0.0,
+      "disposition": "SEALED_HOLDS",
+      "disposition_reason": "injury overlay moves this side -0.00 pts (inside 1.5)",
+      "repriced": false,
+      "game_id": "401873090",
+      "matchup": "TEN@JAX",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "EverBank Stadium",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "week": 12,
+      "season": 2026,
+      "slot": "SUN_EARLY"
+    },
+    {
+      "ticket_id": "TICK-2026-W12-401873090-TOTAL",
+      "kind": "total",
+      "selection": "",
+      "sealed_confidence": null,
+      "sealed_expected_clv": null,
+      "sealed_decision": "PASS",
+      "mint_status": "WITHHELD_PASS",
+      "overlay_points_delta": 0.0,
+      "disposition": "SEALED_HOLDS",
+      "disposition_reason": "injury overlay moves game total +0.00 pts",
+      "repriced": false,
+      "game_id": "401873090",
+      "matchup": "TEN@JAX",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "EverBank Stadium",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "week": 12,
+      "season": 2026,
+      "slot": "SUN_EARLY"
+    },
+    {
+      "ticket_id": "TICK-2026-W12-401873085-SIDE",
+      "kind": "side",
+      "selection": "BAL +7",
+      "sealed_confidence": "54/100",
+      "sealed_expected_clv": null,
+      "sealed_decision": "PASS",
+      "mint_status": "WITHHELD_PASS",
+      "overlay_points_delta": -0.0,
+      "disposition": "SEALED_HOLDS",
+      "disposition_reason": "injury overlay moves this side -0.00 pts (inside 1.5)",
+      "repriced": false,
+      "game_id": "401873085",
+      "matchup": "BAL@HOU",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "Reliant Stadium",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "week": 12,
+      "season": 2026,
+      "slot": "SUN_EARLY"
+    },
+    {
+      "ticket_id": "TICK-2026-W12-401873085-TOTAL",
+      "kind": "total",
+      "selection": "",
+      "sealed_confidence": null,
+      "sealed_expected_clv": null,
+      "sealed_decision": "PASS",
+      "mint_status": "WITHHELD_PASS",
+      "overlay_points_delta": 0.0,
+      "disposition": "SEALED_HOLDS",
+      "disposition_reason": "injury overlay moves game total +0.00 pts",
+      "repriced": false,
+      "game_id": "401873085",
+      "matchup": "BAL@HOU",
+      "kickoff_utc": "2026-11-29T18:00Z",
+      "venue": "Reliant Stadium",
+      "seal": {
+        "sealed_center_merkle": "23245bcbba04f1470c5b0f60b83358c6af44c2b20c70e244d8b7a1a0eb686e8b",
+        "tau": 0.42,
+        "coach_mind_canonical_digest": "354b4c132e200657fa2bfb9f3235680a249d8a7d28cf3fb64cdd65c165022599",
+        "epa_dropoff_table_sha256": "9b8c701c162efa8513b2c900474c0a4351b34be6f024ef7fc424677466f00938",
+        "unchanged": true
+      },
+      "sealed_build_generated_at": "2026-11-25T15:44:58Z",
+      "week": 12,
+      "season": 2026,
+      "slot": "SUN_EARLY"
+    }
+  ],
+  "ticket_count": 12,
+  "publication": {
+    "published": false,
+    "reason": "Internal sealed artifacts. Class B conjunction gate (stage 5) not run; nothing here is a publication."
+  },
+  "ticket_set_merkle": "850f8b6e63513241351006cabb3b718cc660e216be1c8f046100336d37b4a5ef",
+  "report_sha256_pre_merkle": null,
+  "sha256_merkle": "fa16d4a3e7b06767bd02ffe66d388f072394c9814b7e1822f9e9db3442806183"
+}

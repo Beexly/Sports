@@ -587,9 +587,11 @@ def run(slot: str, week: int, season: int, kickoff_filter: str,
     applied_total = 0
     weather_flagged = 0
     max_abs_delta = 0.0
+    slot_teams: set[str] = set()
     for g in games:
         if "error" in g:
             continue
+        slot_teams.update((g["away"], g["home"]))
         for _ab, eff in g["overlay"]["team_effects"].items():
             counts = eff["unpriced_designation_counts"]
             unpriced["LT"] += counts["ol_lt_unreachable"]
@@ -604,6 +606,23 @@ def run(slot: str, week: int, season: int, kickoff_filter: str,
             abs(g["side_call"]["overlay_points_delta"]),
             abs(g["total_call"]["overlay_points_delta"]),
         )
+
+    # Measured nflverse coverage for THIS week/slot, so the findings text is never
+    # inherited from an earlier week's run.
+    week_rows = 0
+    week_rows_with_status = 0
+    if injuries_csv.is_file():
+        with open(injuries_csv, encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                if str(row.get("week")) != str(week):
+                    continue
+                week_rows += 1
+                team = str(row.get("team", "")).strip()
+                if team == "LA":
+                    team = "LAR"
+                if team in slot_teams and str(row.get("report_status", "")).strip() in (
+                        "Out", "Doubtful", "Questionable"):
+                    week_rows_with_status += 1
 
     report = {
         "report_type": "CADENCE_V3_0_PRE_KICKOFF_OVERLAY_AND_TICKET_MINT",
@@ -623,14 +642,15 @@ def run(slot: str, week: int, season: int, kickoff_filter: str,
             "espn_designations_applied": applied_total,
             "unpriced_designation_counts": unpriced,
             "findings": [
-                "The nflverse injuries feed carried NO report_status for any of the 16 Sunday teams at "
-                "mint time (163 Week-8 rows, all blank). Practice status alone is not a game designation "
-                "and was not promoted, so the ESPN public summary endpoint supplied every designation used here.",
+                f"The nflverse injuries feed carried {week_rows_with_status} game-status rows for the "
+                f"{len(slot_teams)} teams in this slot at mint time ({week_rows} Week-{week} rows on file). "
+                "Practice status alone is not a game designation and was not promoted, so the ESPN public "
+                "summary endpoint supplied every designation used here.",
                 "The sealed epaDropoffTable keys are {QB1, QB_QUESTIONABLE, OL, SKILL, DEF}; the designation "
                 "mapping emits {WR1, WR2, WR3, TE1, RB1, QB1, QB_QUESTIONABLE, LT, CB1, EDGE1}. Only the QB keys "
                 "intersect, and no QB is designated in this slot, so OL/LT, CB1 and EDGE1 designations carry zero "
-                "engine weight. This reconfirms the v2.5 finding on 8 games; the fix is a mapping change, which is "
-                "model behavior and was not made on a game day.",
+                f"engine weight. This reconfirms the v2.5 finding across the {len([g for g in games if 'error' not in g])} "
+                "games in this slot; the fix is a mapping change, which is model behavior and was not made on a game day.",
                 "Because Sinkhorn reallocates rather than deletes target-share mass, and the sealed multipliers "
                 "apply to the small residual, the measured overlay effect is under 0.1 points on every game in "
                 f"the slot (max |delta| {max_abs_delta:.3f}). The overlay is inert for this card, and the tickets "
