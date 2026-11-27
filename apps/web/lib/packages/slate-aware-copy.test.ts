@@ -5,13 +5,14 @@
  * deliverable once the primetime game has kicked off.
  */
 import { describe, it, expect } from "vitest";
-import { LIVE_PACKAGE_CATALOG } from "./catalog";
+import { LIVE_PACKAGE_CATALOG, WEEK8_SPECIALTY_PACK_TIERS } from "./catalog";
 import {
   PRIMETIME_KICKOFF_TOKEN,
   applyStorefrontPackCopy,
   formatPrimetimeKickoffEt,
   resolvePrimetimePhase,
   resolveStorefrontPackCopy,
+  scrubPrimetimePromises,
 } from "./slate-aware-copy";
 
 const PREGAME = new Date("2026-11-27T19:00:00Z"); // one hour before DEN @ PIT
@@ -98,5 +99,58 @@ describe("slate-aware storefront copy", () => {
     expect(
       LIVE_PACKAGE_CATALOG.find((p) => p.slug === "week8-all-access")!.highlights,
     ).not.toContain("injected");
+  });
+});
+
+describe("specialty packs after kickoff", () => {
+  const ALL_FOR_SALE = [
+    ...LIVE_PACKAGE_CATALOG.filter((p) => p.forSale !== false),
+    ...WEEK8_SPECIALTY_PACK_TIERS.filter((p) => p.forSale !== false),
+  ];
+
+  it("no for-sale pack advertises a DEN @ PIT deliverable once the game has started", () => {
+    for (const resolved of applyStorefrontPackCopy(ALL_FOR_SALE, STARTED)) {
+      const fields = [
+        resolved.title,
+        resolved.subtitle,
+        resolved.description,
+        ...resolved.highlights,
+        resolved.badge ?? "",
+      ];
+      for (const field of fields) {
+        if (!field.includes("Black Friday")) continue;
+        // The only acceptable mention is the honest "it already kicked off" note.
+        expect(field).toMatch(/kicked off|is final|no longer covered/);
+      }
+      expect(resolved.title).not.toContain("DEN @ PIT Showdown");
+    }
+  });
+
+  it("rewrites the specialty-pack phrasings cleanly", () => {
+    expect(
+      scrubPrimetimePromises("Week 12 Defense & IDP Tackle/Sack Pack (Black Friday & Sunday Slate)"),
+    ).toBe("Week 12 Defense & IDP Tackle/Sack Pack (Sunday Slate)");
+    expect(
+      scrubPrimetimePromises(
+        "Dedicated Defense, Special Teams & Individual Defensive Player (IDP) pack across Black Friday (DEN @ PIT) and the Sunday Slate.",
+      ),
+    ).toBe(
+      "Dedicated Defense, Special Teams & Individual Defensive Player (IDP) pack across the Sunday Slate.",
+    );
+    expect(
+      scrubPrimetimePromises("RedZone Expanded Week 12 DFS Pack (Black Friday Showdown + Sunday Optimal)"),
+    ).toBe("RedZone Expanded Week 12 DFS Pack (Sunday Classic Optimal)");
+    expect(
+      scrubPrimetimePromises("Week 12 All-Access Game-Day Pass (Black Friday + Sunday - All Packs Included)"),
+    ).toBe("Week 12 All-Access Game-Day Pass (Sunday - All Packs Included)");
+  });
+
+  it("leaves pregame specialty copy untouched", () => {
+    const resolved = applyStorefrontPackCopy(WEEK8_SPECIALTY_PACK_TIERS, PREGAME);
+    for (const pack of resolved) {
+      const original = WEEK8_SPECIALTY_PACK_TIERS.find((p) => p.slug === pack.slug)!;
+      expect(pack.title).toBe(original.title);
+      expect(pack.subtitle).toBe(original.subtitle);
+    }
   });
 });

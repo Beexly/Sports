@@ -66,6 +66,39 @@ function fillToken(text: string, label: string | null): string {
 }
 
 /**
+ * Copy rewrite for packs with no hand-written `postKickoff` variant. Applied
+ * only after the primetime game has started, so no public pack page can keep
+ * offering a "Black Friday (DEN @ PIT)" deliverable for a live game.
+ * Ordered longest-first so the specific phrasings win over the generic ones.
+ */
+const PRIMETIME_PROMISE_REWRITES: ReadonlyArray<readonly [RegExp, string]> = [
+  [/Black Friday Showdown \+ Sunday Optimal/g, "Sunday Classic Optimal"],
+  [/Black Friday Showdown \(DEN @ PIT\) and /g, ""],
+  [/Black Friday Showdown & /g, ""],
+  [/Black Friday \(DEN @ PIT\) and the /g, "the "],
+  [/Black Friday \(DEN @ PIT\) & /g, ""],
+  [/Black Friday \(DEN @ PIT\) \+ /g, ""],
+  [/Black Friday \(DEN @ PIT\)/g, "Denver @ Pittsburgh"],
+  [/Black Friday & Sunday/g, "Sunday"],
+  [/Black Friday \+ Sunday/g, "Sunday"],
+  [/Black Friday & /g, ""],
+  [/DEN @ PIT & /g, ""],
+];
+
+export function scrubPrimetimePromises(text: string): string {
+  let out = text;
+  for (const [pattern, replacement] of PRIMETIME_PROMISE_REWRITES) {
+    out = out.replace(pattern, replacement);
+  }
+  return out
+    .replace(/\s{2,}/g, " ")
+    .replace(/\s+\)/g, ")")
+    .replace(/\(\s+/g, "(")
+    .replace(/\(\s*\)/g, "")
+    .trim();
+}
+
+/**
  * One pack's display copy for the given moment. Pregame: tokens resolved from
  * the calendar. After kickoff: the pack's `postKickoff` override, so nothing
  * on a public surface promises coverage of a game that has already started.
@@ -87,6 +120,19 @@ export function resolveStorefrontPackCopy<T extends PickPackageOffering>(
     } as T;
   }
   const label = formatPrimetimeKickoffEt(resolveActiveNflSlate(now).tnfKickoffIso);
+  if (phase === "started" && !override) {
+    // No hand-written variant: scrub the primetime promise out of the live copy.
+    return {
+      ...pack,
+      title: scrubPrimetimePromises(fillToken(pack.title, label)),
+      subtitle: scrubPrimetimePromises(fillToken(pack.subtitle, label)),
+      description: scrubPrimetimePromises(fillToken(pack.description, label)),
+      highlights: pack.highlights.map((highlight) =>
+        scrubPrimetimePromises(fillToken(highlight, label)),
+      ),
+      badge: pack.badge ? scrubPrimetimePromises(fillToken(pack.badge, label)) : pack.badge,
+    } as T;
+  }
   return {
     ...pack,
     title: fillToken(pack.title, label),
