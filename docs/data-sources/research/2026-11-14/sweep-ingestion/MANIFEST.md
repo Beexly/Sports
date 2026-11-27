@@ -1373,3 +1373,25 @@ items present. Running corpus total: 14,613 records.
   55 lines, 16 keys in canonical order, 0 em/en
   dashes, headline items present. Running corpus
   total: 15,087 records.
+
+## Delta 2026-11-27 X AM (landed 2026-11-27 morning CT)
+
+- File: delta-2026-11-27-x-am.jsonl (48 records, 44,475 B)
+- Lane: x-for-you. Source report:
+  x-for-you-sweep/reports/2026-11-27-AM.md.
+- All 48 ID-keyed; 8 duplicates skipped (cross-lane
+  overlap with the same morning's x-analytics delta).
+- Verdicts: TEST 10, LEARN-ONLY 4, WATCH 2, ADOPT 1,
+  CONTEXT-ONLY 2, INVENTORIED 29.
+- Strongest: special teams converged across four
+  sources as an engine gap (season ST EPA, preview
+  split, PGWE/ST recaps); performance-divided-by-
+  difficulty splits (QB EPA by defense tier, passer
+  rating allowed, playoff DvP, stuffed rate vs box
+  rate). Integrity flag: @nfl_simulator KC@BUF DTW
+  appears as both 50/50 and 78/22, both UNVERIFIED.
+  Named loss: 110 feed rows text-only, no status IDs;
+  WalrusQuant post lost. True unique after this
+  delta: 15,134. Motif spot-verified: 48 lines, 16
+  keys in canonical order, 0 em/en dashes, headline
+  items present. Running corpus total: 15,135 records.
