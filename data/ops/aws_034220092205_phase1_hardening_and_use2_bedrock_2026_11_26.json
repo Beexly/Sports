@@ -1,0 +1,92 @@
+{
+  "schema_version": "2026-11-26.aws-034220092205-phase1-hardening.v1",
+  "executed_at_utc": "2026-11-27T01:53:15Z",
+  "aws_account_id": "034220092205",
+  "account_email": "hq@galaxysportsedge.com",
+  "org_id": "o-1x2tqxhman",
+  "org_master_account": "979179610522",
+  "scp_policy_id": "p-tc2pk760",
+  "credits_and_mtd_spend": {
+    "mtd_window": "2026-11-01 to 2026-11-27",
+    "unblended_usage_usd": 0.0691088629,
+    "unblended_credit_usd": -0.0691088636,
+    "net_cash_spend_usd": 0.0,
+    "active_credit_pool_note": "$100 AWS credit active on hq@galaxysportsedge.com / 034220092205"
+  },
+  "scp_region_lock_breakthrough": {
+    "denied_regions_probed": ["us-east-1", "us-west-2"],
+    "allowed_region": "us-east-2",
+    "finding": "Org SCP p-tc2pk760 locks account 034220092205 to us-east-2. Bedrock Converse (us-east-2) has NO verification hold and is live right now.",
+    "live_converse_tests_us_east_2": [
+      {
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "latency_ms": 547,
+        "output_tokens": 8,
+        "status": "OK"
+      },
+      {
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "latency_ms": 769,
+        "output_tokens": 8,
+        "status": "OK"
+      },
+      {
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "latency_ms": 660,
+        "output_tokens": 8,
+        "status": "OK"
+      },
+      {
+        "model_id": "us.amazon.nova-micro-v1:0",
+        "latency_ms": 408,
+        "output_tokens": 8,
+        "status": "OK"
+      }
+    ],
+    "recommended_vercel_bedrock_region": "us-east-2",
+    "sagemaker_serverless_customization_note": "SageMaker Serverless Model Customization requires us-east-1/us-west-2/ap-northeast-1/eu-west-1, so us-east-2 stays inference/standard-SageMaker unless p-tc2pk760 is scoped in org-master 979179610522."
+  },
+  "phase1_hardening_before_after": {
+    "security_group_sg_089ff4f4e811b7bc8": {
+      "before": "launch-wizard-1 allowed 0.0.0.0/0 tcp/22 SSH (sgr-0f43326c39e99c22a)",
+      "after": "Revoked 0.0.0.0/0 tcp/22 rule; 0 open (22/3389/5432) rules across us-east-2; tagged Project=GSE, Owner=Garrett, CostCenter=GSE-Core"
+    },
+    "account_s3_block_public_access": {
+      "before": "NoSuchPublicAccessBlockConfiguration",
+      "after": "BlockPublicAcls=true, IgnorePublicAcls=true, BlockPublicPolicy=true, RestrictPublicBuckets=true"
+    },
+    "lambda_gse_web_app_us_east_2": {
+      "before": "Public FunctionUrl (AuthType=NONE) + 2 public Principal='*' resource policy statements, x86_64, no reserved concurrency cap, untagged Project",
+      "after": "Deleted public FunctionUrl, removed FunctionURLAllowInvokeAction & FunctionURLAllowPublicAccess policies, set ReservedConcurrentExecutions=5, migrated to arm64 (LastUpdateStatus=Successful, verified 0 native binaries), tagged Project=GSE, Owner=Garrett, CostCenter=GSE-Core"
+    },
+    "cloudwatch_log_group_lambda_gse_web_app": {
+      "before": "retentionInDays=null (Never Expire), untagged",
+      "after": "retentionInDays=14, tagged Project=GSE, Owner=Garrett, CostCenter=GSE-Core"
+    },
+    "dynamodb_gse_table_us_east_2": {
+      "before": "PAY_PER_REQUEST (0 items), untagged",
+      "after": "PAY_PER_REQUEST preserved, tagged Project=GSE, Owner=Garrett, CostCenter=GSE-Core"
+    },
+    "aws_budgets_us_east_1_global": {
+      "GSE-monthly-budget_20usd": {
+        "before_thresholds": ["ACTUAL 85%", "ACTUAL 100%", "FORECASTED 100%"],
+        "after_thresholds": ["ACTUAL 50%", "ACTUAL 80%", "ACTUAL 95%", "ACTUAL 100%", "FORECASTED 100%"],
+        "subscriber": "hq@galaxysportsedge.com"
+      },
+      "gse-zero-spend-excl-credits_1usd": {
+        "before_thresholds": ["ACTUAL 80%"],
+        "after_thresholds": ["ACTUAL 50%", "ACTUAL 80%", "ACTUAL 95%"],
+        "subscribers": ["hq@galaxysportsedge.com", "baxley.garrett@gmail.com"]
+      },
+      "cost_anomaly_monitor": "gse-all-services-monitor + daily $5 gse-anomaly-email verified live"
+    }
+  },
+  "governance_and_security_notes": {
+    "env_local_s3_keys_preserved": "AWS_ENDPOINT_URL_S3 in .env.local points to Neon S3 storage (*.storage.c-7.us-east-1.aws.neon.tech) and must NOT be removed as IAM keys; 034220092205 has 0 IAM users and 0 static keys.",
+    "gse_vs_gsi_legal_separation": "Keep Project=GSE tags within 034220092205 for Galaxy Sports Network LLC only. Do NOT commingle GSI 501(c)(3) Nonprofit workloads or credits with GSE via tags alone; provision a separate standalone AWS account (outside credit sharing) for GSI to avoid IRS private inurement and preserve TechSoup Nonprofit eligibility."
+  },
+  "remaining_founder_only_actions": [
+    "Enable Root MFA on account 034220092205 (AccountMFAEnabled is currently 0).",
+    "Sign directly into baxley.garrett@gmail.com AWS account 183295455211 in Billing Console to kill active >$50.27 cash bleed and settle the legacy owed balance so AWS Activate unblocks."
+  ]
+}

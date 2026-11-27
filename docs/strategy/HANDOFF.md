@@ -5,6 +5,18 @@ next role must do.
 
 ---
 
+## 2026-11-27 (AWS `034220092205` Phase 1 Hardening + Live `us-east-2` Bedrock Converse Proof)
+
+- **What changed**:
+  - Identified Org SCP `p-tc2pk760` as a `us-east-2` region lock on AWS account `034220092205` (`hq@galaxysportsedge.com`, `$100` active credit, `$0.00` net MTD spend) and verified live `us-east-2` Bedrock Converse inference with zero verification hold (`us.anthropic.claude-haiku-4-5-20251001-v1:0` 547ms, `us.anthropic.claude-sonnet-4-6` 769ms, `us.amazon.nova-2-lite-v1:0` 660ms, `us.amazon.nova-micro-v1:0` 408ms).
+  - Executed Phase 1 + 1A live AWS hardening in `us-east-2`: revoked `0.0.0.0/0` `tcp/22` ingress on `sg-089ff4f4e811b7bc8`; enabled account-wide S3 Block Public Access; deleted public `AuthType=NONE` Function URL and removed `Principal="*"` policies (`FunctionURLAllowInvokeAction`, `FunctionURLAllowPublicAccess`), capped `ReservedConcurrentExecutions=5`, and migrated `gse-web-app` `x86_64 -> arm64`; set `/aws/lambda/gse-web-app` CloudWatch log retention to `14` days; tagged all 4 live resources (`Project=GSE`, `Owner=Garrett`, `CostCenter=GSE-Core`); expanded `GSE-monthly-budget` (`$20`) and `gse-zero-spend-excl-credits` (`$1`) notifications to `50% / 80% / 95%`; documented `.env.local` Neon S3 key preservation and standalone AWS account separation for GSI 501(c)(3).
+  - Published `data/ops/aws_034220092205_phase1_hardening_and_use2_bedrock_2026_11_26.json`, appended the `us-east-2` addendum in `docs/engine/research/2026-11-26/AWS-BEDROCK-034220092205-CONVERSE-QUOTAS-AND-CREDITS-AUDIT-2026-11-26.md`, and added trainer feed `brain/feeds/2026-11-26/aws_034220092205_use2_hardening.jsonl`.
+- **What was proven**: Live AWS CLI post-edit checks (`open_bad=0`, account S3 BPA all `true`, `gse-web-app` `arm64`/`ReservedConcurrentExecutions=5`/`FunctionUrlConfigs=[]`, log retention `14`, 4/4 tagged resources, 5/5 & 3/3 budget notifications), pure 7-bit ASCII check, `trust-gate.mjs`, `apps/mobile/scripts/lint-rules.js`, `connected-workflow-dossier-guard.py`, and `audit_structure_and_consistency.py`.
+- **What was NOT done**: Legacy account `183295455211` (`baxley.garrett@gmail.com` owed balance) and Org Master `979179610522` remain founder-console authenticated only; Root MFA (`AccountMFAEnabled=0`) remains a founder root action on `034220092205`.
+- **Next role must do**: Enable Root MFA on `034220092205`, sign into `baxley.garrett@gmail.com` (`183295455211`) in AWS Billing Console to stop the active cash bleed and settle the legacy owed balance, and configure `AWS_BEDROCK_REGION=us-east-2` once Vercel Bedrock IAM/OIDC credentials are provisioned.
+
+---
+
 ## 2026-11-27 (AWS Bedrock Account `034220092205` Converse/Quota Audit + `bedrock.ts` Converse API, `maxTokens` Guard, Prompt Caching & `credit-pool.ts` Fix + Cloud Quad Wave)
 
 - **What changed**:
