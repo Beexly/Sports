@@ -83,7 +83,7 @@ const LAUNCH_PAGES: readonly LaunchPage[] = [
     // the grading discipline and the pack terms.
     requiredCopy: [
       "Sports Market Data, Live Price-Gap Software",
-      "Thanksgiving Tripleheader Today",
+      "Credit-Back Sunday Slate",
       "Inspect Ledger at /record",
       "Open Live Edge Scanner",
       "View Stage-5 Gate Status",

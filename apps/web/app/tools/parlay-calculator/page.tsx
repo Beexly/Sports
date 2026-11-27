@@ -6,6 +6,7 @@ import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { Reveal } from "@/components/motion/reveal";
 import { FormulaPlaque } from "@/components/tools/formula-plaque";
 import { HonestyNote } from "@/components/tools/honesty-note";
+import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 import { ParlayCalculatorClient } from "./parlay-calculator-client";
 import { PARLAY_CORRELATION_CAVEAT } from "@/lib/tools/betting-math";
 
@@ -88,6 +89,7 @@ export default function ParlayCalculatorPage(): JSX.Element {
                   Parlay MRI (Pro)
                 </Link>
               </div>
+              <CalculatorUpgradeCta className="mt-6" />
               <RiskDisclosure variant="compact" className="mt-8" />
             </Reveal>
           </div>

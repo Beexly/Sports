@@ -542,6 +542,31 @@ def verify_layer_7_nov13_super_engines() -> Dict[str, Any]:
     }
 
 
+def verify_layer_8_v71_damaged_series_behind_los_and_nov27_sweep() -> Dict[str, Any]:
+    from intelligence.coaching.damaged_series_and_behind_los_engine import (
+        evaluate_v71_damaged_series_behind_los_and_sweep,
+    )
+    from intelligence.kernels.sovereign_v61_true_coach_first_zero_book_sim_engine import (
+        assert_zero_bookmaker_contamination_pre_stage5,
+    )
+
+    res_ab = evaluate_v71_damaged_series_behind_los_and_sweep("DEN", "PIT", as_of_week=12)
+    res_ba = evaluate_v71_damaged_series_behind_los_and_sweep("PIT", "DEN", as_of_week=12)
+    assert_zero_bookmaker_contamination_pre_stage5(res_ab)
+    if abs(float(res_ab["net_home_v71_epa_delta"]) + float(res_ba["net_home_v71_epa_delta"])) > 1e-6:
+        raise RuntimeError("LAYER8_V71_ANTISYMMETRY_VIOLATED")
+    return {
+        "verified": True,
+        "layer": "layer_8_v71_damaged_series_behind_los_and_nov27_sweep",
+        "csv_files_indexed": res_ab["nov27_morning_sweep_priors"]["csv_files_indexed"],
+        "den_blos_rate": res_ab["behind_los_throw_profile"]["away"]["behind_los_rate"],
+        "pit_blos_rate": res_ab["behind_los_throw_profile"]["home"]["behind_los_rate"],
+        "den_damaged_conv": res_ab["damaged_series_conversion_profile"]["away"]["off_damaged_conversion_rate"],
+        "pit_damaged_conv": res_ab["damaged_series_conversion_profile"]["home"]["off_damaged_conversion_rate"],
+        "simulations_executed": 0,
+    }
+
+
 def assert_all_layers_wired_before_simulation() -> Dict[str, Any]:
     layers = {
         "layer_1_coaching": verify_layer_1_coaching(),
@@ -551,6 +576,7 @@ def assert_all_layers_wired_before_simulation() -> Dict[str, Any]:
         "layer_5_situational_overlay": verify_layer_5_situational_overlay(),
         "layer_6_corpus_streams_15l_15m_and_data_freshness": verify_layer_6_corpus_streams_15l_15m_and_data_freshness(),
         "layer_7_nov13_super_engines": verify_layer_7_nov13_super_engines(),
+        "layer_8_v71_damaged_series_behind_los_and_nov27_sweep": verify_layer_8_v71_damaged_series_behind_los_and_nov27_sweep(),
     }
     for name, res in layers.items():
         if not res or not res.get("verified"):

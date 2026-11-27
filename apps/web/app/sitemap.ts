@@ -23,26 +23,24 @@ const CANONICAL_UPCOMING_NFL_PREVIEWS: ReadonlyArray<{
   awayTeam: string;
   homeTeam: string;
 }> = [
-  // Week 11 Sunday-Monday active slate (Nov 22-23, 2026)
-  { awayTeam: "Miami Dolphins", homeTeam: "Buffalo Bills" },
-  { awayTeam: "New Orleans Saints", homeTeam: "Chicago Bears" },
-  { awayTeam: "Tennessee Titans", homeTeam: "Dallas Cowboys" },
-  { awayTeam: "Tampa Bay Buccaneers", homeTeam: "Detroit Lions" },
-  { awayTeam: "Arizona Cardinals", homeTeam: "Kansas City Chiefs" },
-  { awayTeam: "Pittsburgh Steelers", homeTeam: "Philadelphia Eagles" },
-  { awayTeam: "Baltimore Ravens", homeTeam: "Carolina Panthers" },
-  { awayTeam: "New York Jets", homeTeam: "Los Angeles Chargers" },
-  { awayTeam: "Las Vegas Raiders", homeTeam: "Denver Broncos" },
-  { awayTeam: "Jacksonville Jaguars", homeTeam: "New York Giants" },
-  { awayTeam: "Minnesota Vikings", homeTeam: "San Francisco 49ers" },
-  { awayTeam: "Cincinnati Bengals", homeTeam: "Washington Commanders" },
-  // Week 11 TNF & Week 12 Thanksgiving 5-game canonical slate
+  // Week 12 Active Black Friday, Sunday & Monday Slate (Nov 27-30, 2026) + Holiday Canonical
+  { awayTeam: "Denver Broncos", homeTeam: "Pittsburgh Steelers" },
+  { awayTeam: "New Orleans Saints", homeTeam: "Cincinnati Bengals" },
+  { awayTeam: "New York Giants", homeTeam: "Indianapolis Colts" },
+  { awayTeam: "New York Jets", homeTeam: "Miami Dolphins" },
+  { awayTeam: "Atlanta Falcons", homeTeam: "Minnesota Vikings" },
+  { awayTeam: "Tennessee Titans", homeTeam: "Jacksonville Jaguars" },
+  { awayTeam: "Baltimore Ravens", homeTeam: "Houston Texans" },
+  { awayTeam: "New England Patriots", homeTeam: "Los Angeles Chargers" },
+  { awayTeam: "Washington Commanders", homeTeam: "Arizona Cardinals" },
+  { awayTeam: "Seattle Seahawks", homeTeam: "San Francisco 49ers" },
+  { awayTeam: "Las Vegas Raiders", homeTeam: "Cleveland Browns" },
+  { awayTeam: "Carolina Panthers", homeTeam: "Tampa Bay Buccaneers" },
   { awayTeam: "Indianapolis Colts", homeTeam: "Houston Texans" },
   { awayTeam: "Green Bay Packers", homeTeam: "Los Angeles Rams" },
   { awayTeam: "Chicago Bears", homeTeam: "Detroit Lions" },
   { awayTeam: "Philadelphia Eagles", homeTeam: "Dallas Cowboys" },
   { awayTeam: "Kansas City Chiefs", homeTeam: "Buffalo Bills" },
-  { awayTeam: "Denver Broncos", homeTeam: "Pittsburgh Steelers" },
 ];
 
 const ROUTES: ReadonlyArray<{
@@ -192,9 +190,10 @@ async function loadPreviewGames(): Promise<MetadataRoute.Sitemap> {
       return dbEntries;
     }
 
-    const merged = [...dbEntries];
-    const seenUrls = new Set(merged.map((item) => item.url));
-    for (const previewItem of buildCanonicalNflPreviews(baseUrl)) {
+    // Reserve active-week NFL previews first so high-volume NBA/NCAAB schedules never evict them.
+    const merged: MetadataRoute.Sitemap = [];
+    const seenUrls = new Set<string>();
+    for (const previewItem of [...buildCanonicalNflPreviews(baseUrl), ...dbEntries]) {
       if (!seenUrls.has(previewItem.url) && merged.length < SITEMAP_PREVIEW_CAP) {
         seenUrls.add(previewItem.url);
         merged.push(previewItem);

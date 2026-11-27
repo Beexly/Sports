@@ -59,7 +59,6 @@ beforeAll(() => {
 });
 
 import PricingPage from "@/app/pricing/page";
-import { LIVE_PACKAGE_CATALOG } from "@/lib/packages/catalog";
 import { PricingPlans, type PlanView } from "@/components/pricing/pricing-plans";
 
 const PLAN_FIXTURE: PlanView[] = [

@@ -6,6 +6,7 @@ import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { Reveal } from "@/components/motion/reveal";
 import { FormulaPlaque } from "@/components/tools/formula-plaque";
 import { HonestyNote } from "@/components/tools/honesty-note";
+import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 import { ClvCalculatorClient } from "./clv-calculator-client";
 
 export const metadata: Metadata = {
@@ -64,6 +65,7 @@ export default function ClvCalculatorPage(): JSX.Element {
               label="CLV (bps)"
               formula={"CLV bps = 10000 × (1/closeDecimal − 1/decisionDecimal)"}
             />
+            <CalculatorUpgradeCta className="mt-8" />
           </div>
         </section>
       </main>

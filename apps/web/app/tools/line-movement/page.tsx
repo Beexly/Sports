@@ -6,6 +6,7 @@ import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { Reveal } from "@/components/motion/reveal";
 import { FormulaPlaque } from "@/components/tools/formula-plaque";
 import { HonestyNote } from "@/components/tools/honesty-note";
+import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 import { LineMovementClient } from "./line-movement-client";
 
 export const metadata: Metadata = {
@@ -63,6 +64,7 @@ export default function LineMovementPage(): JSX.Element {
               label="Moneyline move"
               formula={"impl = 1 / decimal(odds)\nΔimpl = impl(close) − impl(open)"}
             />
+            <CalculatorUpgradeCta className="mt-8" />
           </div>
         </section>
       </main>

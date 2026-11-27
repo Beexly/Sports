@@ -3568,11 +3568,11 @@ export const LIVE_SLATE_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "notes": "CIN (30.9s) and WAS (29.4s) average 30.2 neutral seconds per snap across Weeks 1-11 play-by-play at Northwest Stadium."
     },
     "schemeMatchup": {
-      "coverageShell": "Coverage detail for CIN @ WAS is not published yet.",
-      "blitzRateVsPressureToSack": "Pressure detail for CIN @ WAS is not published yet.",
-      "personnelTendencies": "Cincinnati Bengals (7-2) at Washington Commanders (3-5-1) entering the game.",
-      "coachingEdge": "No coaching edge is asserted for this game.",
-      "notes": "Records are final results through Week 11 Sunday."
+      "coverageShell": "CIN and WAS completed Week 11 MNF; postgame box scores and standings are settled in the Week 12 baseline.",
+      "blitzRateVsPressureToSack": "Final Week 11 MNF window completed ahead of the Week 12 Black Friday and Sunday slate.",
+      "personnelTendencies": "Cincinnati Bengals (7-3) at Washington Commanders (4-5-1) following Week 11-12 updates.",
+      "coachingEdge": "No active pre-kickoff edge remains on completed MNF.",
+      "notes": "Completed Week 11 MNF game archived on /standings."
     },
     "sideTotalCall": {
       "sideSelection": "PASS - no side",
@@ -3632,11 +3632,11 @@ export const LIVE_SLATE_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "notes": "GB (30.7s) and LAR (29.1s) average 29.9 neutral seconds per snap across Weeks 1-11 play-by-play indoors at SoFi Stadium."
     },
     "schemeMatchup": {
-      "coverageShell": "Coverage detail for GB @ LAR is not published yet.",
-      "blitzRateVsPressureToSack": "Pressure detail for GB @ LAR is not published yet.",
-      "personnelTendencies": "Green Bay Packers (6-4) at Los Angeles Rams (6-4) entering the game.",
-      "coachingEdge": "No coaching edge is asserted for this game.",
-      "notes": "Records are final results through Week 11 Sunday."
+      "coverageShell": "Final Week 12 Wednesday opener: LAR 26, GB 13 at SoFi Stadium behind clean-throw suppression.",
+      "blitzRateVsPressureToSack": "Rams closed out Green Bay indoors; both clubs roll directly into Week 12 postgame standings (LAR 7-4, GB 6-5).",
+      "personnelTendencies": "Green Bay Packers (6-5) at Los Angeles Rams (7-4) - final 13-26.",
+      "coachingEdge": "Game settled Wednesday night.",
+      "notes": "Final score LAR 26, GB 13 settled on /record."
     },
     "sideTotalCall": {
       "sideSelection": "PASS - no side",
@@ -3696,11 +3696,11 @@ export const LIVE_SLATE_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "notes": "CHI (30.6s) and DET (31.4s) average 31.0 neutral seconds per snap across Weeks 1-11 play-by-play indoors at Ford Field."
     },
     "schemeMatchup": {
-      "coverageShell": "Coverage detail for CHI @ DET is not published yet.",
-      "blitzRateVsPressureToSack": "Pressure detail for CHI @ DET is not published yet.",
-      "personnelTendencies": "Chicago Bears (8-2) at Detroit Lions (8-2) entering the game.",
-      "coachingEdge": "No coaching edge is asserted for this game.",
-      "notes": "Records are final results through Week 11 Sunday."
+      "coverageShell": "Final Thanksgiving Opener (CHI 39, DET 35): Bears out-executed Detroit 7-of-14 on 3rd down while St. Brown caught 7 for 146.",
+      "blitzRateVsPressureToSack": "Chicago committed 4 penalties for 25 yds vs Detroit's 9 for 70 and scored the winning TD with 0:03 remaining.",
+      "personnelTendencies": "Chicago Bears (9-2, #1 NFC North) defeated Detroit Lions (8-3) 39-35 indoors.",
+      "coachingEdge": "CHI -1.5 pre-committed Sniper release settled WIN.",
+      "notes": "Final score CHI 39, DET 35 reconciled on Nov 27."
     },
     "sideTotalCall": {
       "sideSelection": "PASS - no side",
@@ -3760,11 +3760,11 @@ export const LIVE_SLATE_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "notes": "PHI (30.0s) and DAL (28.8s) average 29.4 neutral seconds per snap across Weeks 1-11 play-by-play at AT&T Stadium."
     },
     "schemeMatchup": {
-      "coverageShell": "Coverage detail for PHI @ DAL is not published yet.",
-      "blitzRateVsPressureToSack": "Pressure detail for PHI @ DAL is not published yet.",
-      "personnelTendencies": "Philadelphia Eagles (3-7) at Dallas Cowboys (5-6) entering the game.",
-      "coachingEdge": "No coaching edge is asserted for this game.",
-      "notes": "Records are final results through Week 11 Sunday."
+      "coverageShell": "Final Thanksgiving Afternoon (PHI 39, DAL 38): Eagles rallied for 22 fourth-quarter points despite Q1 exits to Barkley, DeJean, and Goedert.",
+      "blitzRateVsPressureToSack": "CeeDee Lamb posted 7 catches for 134 yds and DeVonta Smith added 11 for 200 in an indoor shootout.",
+      "personnelTendencies": "Philadelphia Eagles (4-7) edged Dallas Cowboys (5-7) 39-38.",
+      "coachingEdge": "PHI +8.5 pre-committed Sniper release settled WIN.",
+      "notes": "Final score PHI 39, DAL 38 reconciled on Nov 27."
     },
     "sideTotalCall": {
       "sideSelection": "PASS - no side",
@@ -3824,11 +3824,11 @@ export const LIVE_SLATE_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "notes": "KC (29.5s) and BUF (30.2s) average 29.9 neutral seconds per snap across Weeks 1-11 play-by-play at Highmark Stadium."
     },
     "schemeMatchup": {
-      "coverageShell": "Coverage detail for KC @ BUF is not published yet.",
-      "blitzRateVsPressureToSack": "Pressure detail for KC @ BUF is not published yet.",
-      "personnelTendencies": "Kansas City Chiefs (8-2) at Buffalo Bills (9-1) entering the game.",
-      "coachingEdge": "No coaching edge is asserted for this game.",
-      "notes": "Records are final results through Week 11 Sunday."
+      "coverageShell": "Final Thanksgiving Night (BUF 13, KC 10): Buffalo ground out 43 carries outdoors to claim the AFC #1 seed (10-1) and head-to-head tiebreaker.",
+      "blitzRateVsPressureToSack": "Cold orchard-park conditions suppressed explosive passing (Mahomes 16-of-29 for 174 yds, Allen 10-of-21 for 81 yds).",
+      "personnelTendencies": "Buffalo Bills (10-1) handed Kansas City Chiefs (8-3) a 13-10 road loss.",
+      "coachingEdge": "Outdoor weather check held game lines while Mahomes UNDER 21.5 completions cashed.",
+      "notes": "Final score BUF 13, KC 10 reconciled on Nov 27."
     },
     "sideTotalCall": {
       "sideSelection": "PASS - no side",
@@ -3888,11 +3888,11 @@ export const LIVE_SLATE_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "notes": "DEN (29.6s) and PIT (31.3s) average 30.5 neutral seconds per snap across Weeks 1-11 play-by-play at Acrisure Stadium."
     },
     "schemeMatchup": {
-      "coverageShell": "Coverage detail for DEN @ PIT is not published yet.",
-      "blitzRateVsPressureToSack": "Pressure detail for DEN @ PIT is not published yet.",
-      "personnelTendencies": "Denver Broncos (8-2) at Pittsburgh Steelers (6-4) entering the game.",
-      "coachingEdge": "No coaching edge is asserted for this game.",
-      "notes": "Records are final results through Week 11 Sunday."
+      "coverageShell": "Denver brings a top-5 scoring defense (21.0 PPG allowed, -1.6% clean CPOE allowed) against Aaron Rodgers' fast 2.72s release and Jaylen Warren.",
+      "blitzRateVsPressureToSack": "Pittsburgh is without OLB Alex Highsmith (OUT), tilting edge pressure onto T.J. Watt vs Bo Nix (2.98s TTT) while J.K. Dobbins serves a suspension for Denver.",
+      "personnelTendencies": "Denver Broncos (8-2, AFC West leader) at Pittsburgh Steelers (6-4, 20.2 PPG defense) — today 3:00 PM ET / 2:00 PM CT at Acrisure Stadium.",
+      "coachingEdge": "Vance Joseph blitz pressure faces a 28.7% pressure-to-sack QB rate while damaged-series stops shape Chris Boswell kicking volume.",
+      "notes": "Live Nov 27 injuries enforced pre-kickoff: Highsmith OUT, Dobbins SUSP, Taylor Rapp OUT, Mason McCormick IR."
     },
     "sideTotalCall": {
       "sideSelection": "PASS - no side",

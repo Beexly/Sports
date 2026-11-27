@@ -297,12 +297,52 @@ def fetch_live_w12_thanksgiving_slate() -> List[Dict[str, Any]]:
     return list(by_matchup.values())
 
 
+def _parse_nws_wind_mph(raw_wind: str) -> float:
+    nums = [int(x) for x in re.findall(r"\d+", str(raw_wind or ""))]
+    if not nums:
+        return 8.0
+    return float(sum(nums) / len(nums))
+
+
 def fetch_outdoor_weather_for_team(home_team: str, commence_time_utc: str) -> Tuple[float, float]:
-    """Fetch live Open-Meteo temperature (F) and wind speed (mph) at kickoff hour for outdoor stadiums."""
+    """Fetch public-domain US NWS (api.weather.gov) kickoff-hour temp (F) & wind (mph), failing over to Open-Meteo."""
     coords = OUTDOOR_COORDS.get(home_team.upper())
     if not coords:
         return 70.0, 0.0
     lat, lon = coords
+    try:
+        pt_url = f"https://api.weather.gov/points/{lat:.4f},{lon:.4f}"
+        pt_req = urllib.request.Request(
+            pt_url,
+            headers={"User-Agent": "GalaxySportsEdge/1.0 (ops@galaxysportsedge.com)", "Accept": "application/geo+json"},
+        )
+        with urllib.request.urlopen(pt_req, timeout=6.0) as resp:
+            pt_doc = json.loads(resp.read().decode("utf-8", errors="ignore"))
+        hourly_url = str((pt_doc.get("properties") or {}).get("forecastHourly") or "").strip()
+        if hourly_url.startswith("https://api.weather.gov/"):
+            hr_req = urllib.request.Request(
+                hourly_url,
+                headers={"User-Agent": "GalaxySportsEdge/1.0 (ops@galaxysportsedge.com)", "Accept": "application/geo+json"},
+            )
+            with urllib.request.urlopen(hr_req, timeout=6.0) as hresp:
+                hr_doc = json.loads(hresp.read().decode("utf-8", errors="ignore"))
+            periods = (hr_doc.get("properties") or {}).get("periods") or []
+            target_dt = datetime.fromisoformat(str(commence_time_utc).replace("Z", "+00:00"))
+            best_p = None
+            best_diff = float("inf")
+            for p in periods:
+                st_raw = str(p.get("startTime") or "")
+                if not st_raw:
+                    continue
+                p_dt = datetime.fromisoformat(st_raw).astimezone(timezone.utc)
+                diff = abs((p_dt - target_dt).total_seconds())
+                if diff < best_diff:
+                    best_diff = diff
+                    best_p = p
+            if best_p is not None and best_p.get("temperature") is not None:
+                return float(best_p["temperature"]), _parse_nws_wind_mph(str(best_p.get("windSpeed") or "8 mph"))
+    except Exception:
+        pass
     try:
         target_day = commence_time_utc[:10]
         target_hr = int(commence_time_utc[11:13])
@@ -1029,7 +1069,8 @@ def build_week12_thanksgiving_sniper_card(
         "games": evaluations,
     }
     card_out_path.parent.mkdir(parents=True, exist_ok=True)
-    card_out_path.write_text(json.dumps(card_doc, indent=2) + "\n", encoding="utf-8")
+    if sniper_card or not card_out_path.is_file():
+        card_out_path.write_text(json.dumps(card_doc, indent=2) + "\n", encoding="utf-8")
 
     pack_doc = {
         "schema": "gse_week12_thanksgiving_pack_v1",

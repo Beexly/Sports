@@ -332,6 +332,21 @@ export class ImmortalControlAgent {
   }
 }
 
+export function isChicagoNeonSleepWindow(now: Date = new Date()): boolean {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(now);
+  const byType = new Map(parts.map((p) => [p.type, p.value]));
+  const rawHour = Number.parseInt(byType.get("hour") ?? "0", 10);
+  const hour = rawHour === 24 ? 0 : rawHour;
+  const minute = Number.parseInt(byType.get("minute") ?? "0", 10);
+  const minuteOfDay = hour * 60 + minute;
+  return minuteOfDay >= 150 && minuteOfDay < 390; // 02:30 - 06:30 CT
+}
+
 export async function handleImmortalOrchestratorRequest(
   request: Request,
   env: { readonly SYNDICATE_SEAT_API_KEY?: string } = {}
@@ -343,6 +358,7 @@ export async function handleImmortalOrchestratorRequest(
     return Response.json({
       status: "ok",
       service: "gse-immortal-orchestrator",
+      neon_sleep_window_active: isChicagoNeonSleepWindow(),
       fleet_nodes: agent.listHeartbeats().length,
       lifecycle_phases: WEEKLY_NFL_LIFECYCLE_PHASES.length,
     });
@@ -351,6 +367,7 @@ export async function handleImmortalOrchestratorRequest(
   if (request.method === "GET" && url.pathname === "/fleet/status") {
     const agent = new ImmortalControlAgent();
     return Response.json({
+      neon_sleep_window_active: isChicagoNeonSleepWindow(),
       heartbeats: agent.listHeartbeats(),
       lifecycle_phases: WEEKLY_NFL_LIFECYCLE_PHASES,
     });

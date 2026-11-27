@@ -5,7 +5,7 @@ import {
   SUNDAY_CREDIT_BACK_WHOP_URL,
   REST_OF_SEASON_WHOP_URL,
 } from "../../lib/conversion/week12-primetime-config";
-import { getActiveSlateMeta } from "../../lib/packages/current-slate-meta";
+import { getActiveSlateMeta, isPackWindowOpen } from "../../lib/packages/current-slate-meta";
 
 export interface TonightPrimetimeFastDoorsProps {
   surface: "home" | "pricing" | "packages" | "ev";
@@ -19,6 +19,7 @@ export interface TonightPrimetimeFastDoorsProps {
  */
 export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoorsProps): JSX.Element {
   const activeSlate = getActiveSlateMeta();
+  const blackFridayOpen = isPackWindowOpen("THANKSGIVING_SLATE");
   return (
     <section
       id="tonight-whop-fast-doors"
@@ -52,7 +53,18 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
         <strong className="text-gse-cyan">$149 Rest-of-Season + Playoffs</strong>, or enter our Free Whop War Room.
       </p>
 
-      <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+        {blackFridayOpen ? (
+          <a
+            href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+            className="flex min-h-[48px] w-full items-center justify-between rounded-xl bg-gse-gold px-4 py-2.5 text-sm font-bold text-gse-obsidian transition hover:opacity-90"
+          >
+            <span>Black Friday DEN @ PIT</span>
+            <span className="rounded-md bg-gse-obsidian/20 px-2 py-0.5 text-xs font-semibold">
+              $14
+            </span>
+          </a>
+        ) : null}
         <a
           href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
           data-whop-url={SUNDAY_CREDIT_BACK_WHOP_URL}

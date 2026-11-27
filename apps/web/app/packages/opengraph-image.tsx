@@ -44,7 +44,7 @@ export default async function Image() {
               textTransform: "uppercase",
             }}
           >
-            {BRAND_MONOGRAM} · {BRAND_NAME.toUpperCase()}
+            {BRAND_MONOGRAM} - {BRAND_NAME.toUpperCase()}
           </span>
           <span
             style={{
@@ -54,7 +54,7 @@ export default async function Image() {
               textTransform: "uppercase",
             }}
           >
-            {getActiveSlateMeta().slateLabel.toUpperCase()} · CODE SHARP20
+            {getActiveSlateMeta().slateLabel.toUpperCase()} - CODE SHARP20
           </span>
         </div>
 
@@ -78,7 +78,7 @@ export default async function Image() {
               maxWidth: "980px",
             }}
           >
-            $39 Credit-Back Sunday Slate · $149 Rest-of-Season All-Access · $39/mo Pro Founding · Free Whop War Room
+            $39 Credit-Back Sunday Slate - $149 Rest-of-Season All-Access - $39/mo Pro Founding - Free Whop War Room
           </div>
         </div>
 

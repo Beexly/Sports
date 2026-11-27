@@ -18,6 +18,10 @@ import { PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS } from "@/lib/ledger/public-record
 import { loadVerifiedWeek12SovereignSlate } from "@/lib/slate/sovereign-week12-loader";
 import { checkPurchaseLedgerAccess } from "@/lib/packages/purchase-ledger";
 import { loadVerifiedMemberSniperCard } from "@/lib/packages/member-sniper-card-server";
+import {
+  ACTIVE_PRE_KICKOFF_PROMO_CODE,
+  FREE_WAR_ROOM_WHOP_URL,
+} from "@/lib/conversion/week12-primetime-config";
 
 export const dynamic = "force-dynamic";
 
@@ -210,7 +214,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-verify">
-                Unlocked Member Sniper Card · Week 12 Thanksgiving
+                Unlocked Member Sniper Card · Week 12 Black Friday & Holiday
               </p>
               {memberDelivery.merkleRoot ? (
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-verify">
@@ -247,9 +251,23 @@ export default async function PicksPage(): Promise<JSX.Element> {
         </div>
 
         <section className="mt-10 flex flex-wrap gap-3">
+          <a
+            href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+            className="btn btn-primary min-h-11"
+          >
+            Black Friday DEN @ PIT · $14
+          </a>
           <Link href="/packages" className="btn btn-primary min-h-11">
-            Plans and packs
+            Sunday Slate &amp; Packs ({ACTIVE_PRE_KICKOFF_PROMO_CODE})
           </Link>
+          <a
+            href={FREE_WAR_ROOM_WHOP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-ghost min-h-11"
+          >
+            $0 Free Whop War Room
+          </a>
           <Link href="/props" className="btn btn-ghost min-h-11">
             Props and watchlist
           </Link>

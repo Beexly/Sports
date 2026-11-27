@@ -1,0 +1,1038 @@
+{
+  "schema": "gse_thanksgiving_continuous_sim_marathon_v1",
+  "season": 2026,
+  "week": 12,
+  "started_at_utc": "2026-11-27T16:27:32Z",
+  "updated_at_utc": "2026-11-27T16:30:36Z",
+  "target_finalize_utc": null,
+  "rounds_completed": 13,
+  "n_sims_per_round_per_game": 10000,
+  "total_worlds_all_games": 130000,
+  "total_snaps_all_games": 17744908,
+  "live_scoreboard_refresh": {
+    "ok": true,
+    "events_count": 16,
+    "fetched_at_utc": "2026-11-27T16:30:28Z"
+  },
+  "compiled_official_cards": [
+    {
+      "matchup": "DEN @ PIT",
+      "schema": "gse_official_tracked_confidence_card_v2",
+      "singles_count": 4,
+      "parlays_count": 3,
+      "compiler_card_sha256": "4a95230e1b8b0589"
+    }
+  ],
+  "games_convergence_summary": {
+    "DEN @ PIT": {
+      "matchup": "DEN @ PIT",
+      "rounds_completed": 13,
+      "total_worlds_accumulated": 130000,
+      "total_snaps_accumulated": 17744908,
+      "mean_home_win_prob": 0.635515,
+      "mean_away_win_prob": 0.364485,
+      "mc_standard_error_win_prob": 0.001335,
+      "mean_projected_home_margin": 4.3985,
+      "cross_round_margin_sd": 0.1187,
+      "mean_projected_total_points": 36.7169,
+      "cross_round_total_sd": 0.1057,
+      "latest_round": {
+        "matchup": "DEN @ PIT",
+        "n_sims": 10000,
+        "snaps_simulated": 1364952,
+        "seed_offset": 0,
+        "home_win_prob": 0.6338,
+        "away_win_prob": 0.358,
+        "projected_home_margin": 4.26,
+        "projected_total_points": 36.72,
+        "book_home_spread": 4.5,
+        "book_total": 37.5,
+        "gse_fair_home_spread": -4.26,
+        "gse_fair_total": 36.72,
+        "ranked_props_count": 55,
+        "stage5_eligible_props_count": 7,
+        "max_prop_win_prob": 0.6872,
+        "top_stage5_eligible": [
+          {
+            "athlete": "Rico Dowdle",
+            "team": "PIT",
+            "market": "Total Carries (incl. overtime)",
+            "lean": "OVER",
+            "line": 8.5,
+            "american_odds": 105,
+            "win_prob": 0.5719,
+            "edge_vs_devig": 0.1127
+          },
+          {
+            "athlete": "Jaylen Warren",
+            "team": "PIT",
+            "market": "Total Receiving Yards (incl. overtime)",
+            "lean": "UNDER",
+            "line": 18.5,
+            "american_odds": -110,
+            "win_prob": 0.5994,
+            "edge_vs_devig": 0.1095
+          },
+          {
+            "athlete": "Pat Bryant",
+            "team": "DEN",
+            "market": "Total Receptions (incl. overtime)",
+            "lean": "UNDER",
+            "line": 2.5,
+            "american_odds": -125,
+            "win_prob": 0.618,
+            "edge_vs_devig": 0.0977
+          },
+          {
+            "athlete": "Mason Rudolph",
+            "team": "PIT",
+            "market": "Total Pass Completions (incl. overtime)",
+            "lean": "UNDER",
+            "line": 18.5,
+            "american_odds": -130,
+            "win_prob": 0.6154,
+            "edge_vs_devig": 0.0848
+          },
+          {
+            "athlete": "Bo Nix",
+            "team": "DEN",
+            "market": "Total Pass Completions (incl. overtime)",
+            "lean": "OVER",
+            "line": 20.5,
+            "american_odds": 100,
+            "win_prob": 0.5492,
+            "edge_vs_devig": 0.0798
+          }
+        ],
+        "master_bundle_sha256": "46cf7cb708d284a2"
+      }
+    }
+  },
+  "recent_rounds": [
+    {
+      "round_idx": 2,
+      "completed_at_utc": "2026-11-27T16:29:11Z",
+      "persisted_dossiers": false,
+      "games": [
+        {
+          "matchup": "DEN @ PIT",
+          "n_sims": 10000,
+          "snaps_simulated": 1364878,
+          "seed_offset": 2000,
+          "home_win_prob": 0.6404,
+          "away_win_prob": 0.3513,
+          "projected_home_margin": 4.52,
+          "projected_total_points": 36.77,
+          "book_home_spread": 4.5,
+          "book_total": 37.5,
+          "gse_fair_home_spread": -4.52,
+          "gse_fair_total": 36.77,
+          "ranked_props_count": 55,
+          "stage5_eligible_props_count": 6,
+          "max_prop_win_prob": 0.6873,
+          "top_stage5_eligible": [
+            {
+              "athlete": "Jaylen Warren",
+              "team": "PIT",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -110,
+              "win_prob": 0.6062,
+              "edge_vs_devig": 0.1163
+            },
+            {
+              "athlete": "Pat Bryant",
+              "team": "DEN",
+              "market": "Total Receptions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 2.5,
+              "american_odds": -125,
+              "win_prob": 0.6077,
+              "edge_vs_devig": 0.0874
+            },
+            {
+              "athlete": "Bo Nix",
+              "team": "DEN",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "OVER",
+              "line": 20.5,
+              "american_odds": 100,
+              "win_prob": 0.5518,
+              "edge_vs_devig": 0.0824
+            },
+            {
+              "athlete": "Mason Rudolph",
+              "team": "PIT",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -130,
+              "win_prob": 0.6142,
+              "edge_vs_devig": 0.0836
+            },
+            {
+              "athlete": "Courtland Sutton",
+              "team": "DEN",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "OVER",
+              "line": 25.5,
+              "american_odds": -115,
+              "win_prob": 0.5619,
+              "edge_vs_devig": 0.0619
+            }
+          ],
+          "master_bundle_sha256": ""
+        }
+      ]
+    },
+    {
+      "round_idx": 3,
+      "completed_at_utc": "2026-11-27T16:29:19Z",
+      "persisted_dossiers": false,
+      "games": [
+        {
+          "matchup": "DEN @ PIT",
+          "n_sims": 10000,
+          "snaps_simulated": 1365514,
+          "seed_offset": 3000,
+          "home_win_prob": 0.6375,
+          "away_win_prob": 0.3524,
+          "projected_home_margin": 4.46,
+          "projected_total_points": 36.65,
+          "book_home_spread": 4.5,
+          "book_total": 37.5,
+          "gse_fair_home_spread": -4.46,
+          "gse_fair_total": 36.65,
+          "ranked_props_count": 55,
+          "stage5_eligible_props_count": 5,
+          "max_prop_win_prob": 0.6873,
+          "top_stage5_eligible": [
+            {
+              "athlete": "Jaylen Warren",
+              "team": "PIT",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -110,
+              "win_prob": 0.5977,
+              "edge_vs_devig": 0.1078
+            },
+            {
+              "athlete": "Pat Bryant",
+              "team": "DEN",
+              "market": "Total Receptions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 2.5,
+              "american_odds": -125,
+              "win_prob": 0.6102,
+              "edge_vs_devig": 0.0899
+            },
+            {
+              "athlete": "Mason Rudolph",
+              "team": "PIT",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -130,
+              "win_prob": 0.6193,
+              "edge_vs_devig": 0.0887
+            },
+            {
+              "athlete": "Bo Nix",
+              "team": "DEN",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "OVER",
+              "line": 20.5,
+              "american_odds": 100,
+              "win_prob": 0.5525,
+              "edge_vs_devig": 0.0831
+            },
+            {
+              "athlete": "Darnell Washington",
+              "team": "PIT",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "UNDER",
+              "line": 16.5,
+              "american_odds": -120,
+              "win_prob": 0.5766,
+              "edge_vs_devig": 0.0665
+            }
+          ],
+          "master_bundle_sha256": ""
+        }
+      ]
+    },
+    {
+      "round_idx": 4,
+      "completed_at_utc": "2026-11-27T16:29:27Z",
+      "persisted_dossiers": false,
+      "games": [
+        {
+          "matchup": "DEN @ PIT",
+          "n_sims": 10000,
+          "snaps_simulated": 1365591,
+          "seed_offset": 4000,
+          "home_win_prob": 0.6345,
+          "away_win_prob": 0.3565,
+          "projected_home_margin": 4.54,
+          "projected_total_points": 36.94,
+          "book_home_spread": 4.5,
+          "book_total": 37.5,
+          "gse_fair_home_spread": -4.54,
+          "gse_fair_total": 36.94,
+          "ranked_props_count": 55,
+          "stage5_eligible_props_count": 6,
+          "max_prop_win_prob": 0.6862,
+          "top_stage5_eligible": [
+            {
+              "athlete": "Rico Dowdle",
+              "team": "PIT",
+              "market": "Total Carries (incl. overtime)",
+              "lean": "OVER",
+              "line": 8.5,
+              "american_odds": 105,
+              "win_prob": 0.5784,
+              "edge_vs_devig": 0.1192
+            },
+            {
+              "athlete": "Jaylen Warren",
+              "team": "PIT",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -110,
+              "win_prob": 0.6035,
+              "edge_vs_devig": 0.1136
+            },
+            {
+              "athlete": "Pat Bryant",
+              "team": "DEN",
+              "market": "Total Receptions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 2.5,
+              "american_odds": -125,
+              "win_prob": 0.6159,
+              "edge_vs_devig": 0.0956
+            },
+            {
+              "athlete": "Bo Nix",
+              "team": "DEN",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "OVER",
+              "line": 20.5,
+              "american_odds": 100,
+              "win_prob": 0.5511,
+              "edge_vs_devig": 0.0817
+            },
+            {
+              "athlete": "Mason Rudolph",
+              "team": "PIT",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -130,
+              "win_prob": 0.611,
+              "edge_vs_devig": 0.0804
+            }
+          ],
+          "master_bundle_sha256": ""
+        }
+      ]
+    },
+    {
+      "round_idx": 5,
+      "completed_at_utc": "2026-11-27T16:29:34Z",
+      "persisted_dossiers": false,
+      "games": [
+        {
+          "matchup": "DEN @ PIT",
+          "n_sims": 10000,
+          "snaps_simulated": 1364216,
+          "seed_offset": 5000,
+          "home_win_prob": 0.6415,
+          "away_win_prob": 0.3499,
+          "projected_home_margin": 4.55,
+          "projected_total_points": 36.56,
+          "book_home_spread": 4.5,
+          "book_total": 37.5,
+          "gse_fair_home_spread": -4.55,
+          "gse_fair_total": 36.56,
+          "ranked_props_count": 55,
+          "stage5_eligible_props_count": 6,
+          "max_prop_win_prob": 0.6867,
+          "top_stage5_eligible": [
+            {
+              "athlete": "Jaylen Warren",
+              "team": "PIT",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -110,
+              "win_prob": 0.597,
+              "edge_vs_devig": 0.1071
+            },
+            {
+              "athlete": "Pat Bryant",
+              "team": "DEN",
+              "market": "Total Receptions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 2.5,
+              "american_odds": -125,
+              "win_prob": 0.6166,
+              "edge_vs_devig": 0.0963
+            },
+            {
+              "athlete": "Bo Nix",
+              "team": "DEN",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "OVER",
+              "line": 20.5,
+              "american_odds": 100,
+              "win_prob": 0.5493,
+              "edge_vs_devig": 0.0799
+            },
+            {
+              "athlete": "Mason Rudolph",
+              "team": "PIT",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -130,
+              "win_prob": 0.6139,
+              "edge_vs_devig": 0.0833
+            },
+            {
+              "athlete": "Courtland Sutton",
+              "team": "DEN",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "OVER",
+              "line": 25.5,
+              "american_odds": -115,
+              "win_prob": 0.5624,
+              "edge_vs_devig": 0.0624
+            }
+          ],
+          "master_bundle_sha256": ""
+        }
+      ]
+    },
+    {
+      "round_idx": 6,
+      "completed_at_utc": "2026-11-27T16:29:42Z",
+      "persisted_dossiers": false,
+      "games": [
+        {
+          "matchup": "DEN @ PIT",
+          "n_sims": 10000,
+          "snaps_simulated": 1365407,
+          "seed_offset": 6000,
+          "home_win_prob": 0.6378,
+          "away_win_prob": 0.3527,
+          "projected_home_margin": 4.52,
+          "projected_total_points": 36.59,
+          "book_home_spread": 4.5,
+          "book_total": 37.5,
+          "gse_fair_home_spread": -4.52,
+          "gse_fair_total": 36.59,
+          "ranked_props_count": 55,
+          "stage5_eligible_props_count": 7,
+          "max_prop_win_prob": 0.6861,
+          "top_stage5_eligible": [
+            {
+              "athlete": "Rico Dowdle",
+              "team": "PIT",
+              "market": "Total Carries (incl. overtime)",
+              "lean": "OVER",
+              "line": 8.5,
+              "american_odds": 105,
+              "win_prob": 0.5747,
+              "edge_vs_devig": 0.1155
+            },
+            {
+              "athlete": "Jaylen Warren",
+              "team": "PIT",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -110,
+              "win_prob": 0.6018,
+              "edge_vs_devig": 0.1119
+            },
+            {
+              "athlete": "Pat Bryant",
+              "team": "DEN",
+              "market": "Total Receptions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 2.5,
+              "american_odds": -125,
+              "win_prob": 0.6147,
+              "edge_vs_devig": 0.0944
+            },
+            {
+              "athlete": "Bo Nix",
+              "team": "DEN",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "OVER",
+              "line": 20.5,
+              "american_odds": 100,
+              "win_prob": 0.5522,
+              "edge_vs_devig": 0.0828
+            },
+            {
+              "athlete": "Mason Rudolph",
+              "team": "PIT",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -130,
+              "win_prob": 0.6118,
+              "edge_vs_devig": 0.0812
+            }
+          ],
+          "master_bundle_sha256": ""
+        }
+      ]
+    },
+    {
+      "round_idx": 7,
+      "completed_at_utc": "2026-11-27T16:29:50Z",
+      "persisted_dossiers": false,
+      "games": [
+        {
+          "matchup": "DEN @ PIT",
+          "n_sims": 10000,
+          "snaps_simulated": 1364992,
+          "seed_offset": 7000,
+          "home_win_prob": 0.64,
+          "away_win_prob": 0.3521,
+          "projected_home_margin": 4.5,
+          "projected_total_points": 36.71,
+          "book_home_spread": 4.5,
+          "book_total": 37.5,
+          "gse_fair_home_spread": -4.5,
+          "gse_fair_total": 36.71,
+          "ranked_props_count": 55,
+          "stage5_eligible_props_count": 6,
+          "max_prop_win_prob": 0.6877,
+          "top_stage5_eligible": [
+            {
+              "athlete": "Rico Dowdle",
+              "team": "PIT",
+              "market": "Total Carries (incl. overtime)",
+              "lean": "OVER",
+              "line": 8.5,
+              "american_odds": 105,
+              "win_prob": 0.5788,
+              "edge_vs_devig": 0.1196
+            },
+            {
+              "athlete": "Jaylen Warren",
+              "team": "PIT",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -110,
+              "win_prob": 0.5885,
+              "edge_vs_devig": 0.0986
+            },
+            {
+              "athlete": "Pat Bryant",
+              "team": "DEN",
+              "market": "Total Receptions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 2.5,
+              "american_odds": -125,
+              "win_prob": 0.6181,
+              "edge_vs_devig": 0.0978
+            },
+            {
+              "athlete": "Bo Nix",
+              "team": "DEN",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "OVER",
+              "line": 20.5,
+              "american_odds": 100,
+              "win_prob": 0.5558,
+              "edge_vs_devig": 0.0864
+            },
+            {
+              "athlete": "Mason Rudolph",
+              "team": "PIT",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -130,
+              "win_prob": 0.6146,
+              "edge_vs_devig": 0.084
+            }
+          ],
+          "master_bundle_sha256": ""
+        }
+      ]
+    },
+    {
+      "round_idx": 8,
+      "completed_at_utc": "2026-11-27T16:29:57Z",
+      "persisted_dossiers": false,
+      "games": [
+        {
+          "matchup": "DEN @ PIT",
+          "n_sims": 10000,
+          "snaps_simulated": 1364979,
+          "seed_offset": 8000,
+          "home_win_prob": 0.6301,
+          "away_win_prob": 0.3611,
+          "projected_home_margin": 4.3,
+          "projected_total_points": 36.81,
+          "book_home_spread": 4.5,
+          "book_total": 37.5,
+          "gse_fair_home_spread": -4.3,
+          "gse_fair_total": 36.81,
+          "ranked_props_count": 55,
+          "stage5_eligible_props_count": 7,
+          "max_prop_win_prob": 0.6873,
+          "top_stage5_eligible": [
+            {
+              "athlete": "Rico Dowdle",
+              "team": "PIT",
+              "market": "Total Carries (incl. overtime)",
+              "lean": "OVER",
+              "line": 8.5,
+              "american_odds": 105,
+              "win_prob": 0.5747,
+              "edge_vs_devig": 0.1155
+            },
+            {
+              "athlete": "Jaylen Warren",
+              "team": "PIT",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -110,
+              "win_prob": 0.6018,
+              "edge_vs_devig": 0.1119
+            },
+            {
+              "athlete": "Mason Rudolph",
+              "team": "PIT",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -130,
+              "win_prob": 0.6217,
+              "edge_vs_devig": 0.0911
+            },
+            {
+              "athlete": "Bo Nix",
+              "team": "DEN",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "OVER",
+              "line": 20.5,
+              "american_odds": 100,
+              "win_prob": 0.5541,
+              "edge_vs_devig": 0.0847
+            },
+            {
+              "athlete": "Pat Bryant",
+              "team": "DEN",
+              "market": "Total Receptions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 2.5,
+              "american_odds": -125,
+              "win_prob": 0.6058,
+              "edge_vs_devig": 0.0855
+            }
+          ],
+          "master_bundle_sha256": ""
+        }
+      ]
+    },
+    {
+      "round_idx": 9,
+      "completed_at_utc": "2026-11-27T16:30:05Z",
+      "persisted_dossiers": false,
+      "games": [
+        {
+          "matchup": "DEN @ PIT",
+          "n_sims": 10000,
+          "snaps_simulated": 1364733,
+          "seed_offset": 9000,
+          "home_win_prob": 0.6361,
+          "away_win_prob": 0.3558,
+          "projected_home_margin": 4.27,
+          "projected_total_points": 36.67,
+          "book_home_spread": 4.5,
+          "book_total": 37.5,
+          "gse_fair_home_spread": -4.27,
+          "gse_fair_total": 36.67,
+          "ranked_props_count": 55,
+          "stage5_eligible_props_count": 6,
+          "max_prop_win_prob": 0.6877,
+          "top_stage5_eligible": [
+            {
+              "athlete": "Jaylen Warren",
+              "team": "PIT",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -110,
+              "win_prob": 0.6087,
+              "edge_vs_devig": 0.1188
+            },
+            {
+              "athlete": "Mason Rudolph",
+              "team": "PIT",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -130,
+              "win_prob": 0.6227,
+              "edge_vs_devig": 0.0921
+            },
+            {
+              "athlete": "Pat Bryant",
+              "team": "DEN",
+              "market": "Total Receptions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 2.5,
+              "american_odds": -125,
+              "win_prob": 0.6116,
+              "edge_vs_devig": 0.0913
+            },
+            {
+              "athlete": "Bo Nix",
+              "team": "DEN",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "OVER",
+              "line": 20.5,
+              "american_odds": 100,
+              "win_prob": 0.5541,
+              "edge_vs_devig": 0.0847
+            },
+            {
+              "athlete": "Courtland Sutton",
+              "team": "DEN",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "OVER",
+              "line": 25.5,
+              "american_odds": -115,
+              "win_prob": 0.5674,
+              "edge_vs_devig": 0.0674
+            }
+          ],
+          "master_bundle_sha256": ""
+        }
+      ]
+    },
+    {
+      "round_idx": 10,
+      "completed_at_utc": "2026-11-27T16:30:13Z",
+      "persisted_dossiers": false,
+      "games": [
+        {
+          "matchup": "DEN @ PIT",
+          "n_sims": 10000,
+          "snaps_simulated": 1364042,
+          "seed_offset": 10000,
+          "home_win_prob": 0.6262,
+          "away_win_prob": 0.3652,
+          "projected_home_margin": 4.32,
+          "projected_total_points": 36.83,
+          "book_home_spread": 4.5,
+          "book_total": 37.5,
+          "gse_fair_home_spread": -4.32,
+          "gse_fair_total": 36.83,
+          "ranked_props_count": 55,
+          "stage5_eligible_props_count": 5,
+          "max_prop_win_prob": 0.6865,
+          "top_stage5_eligible": [
+            {
+              "athlete": "Jaylen Warren",
+              "team": "PIT",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -110,
+              "win_prob": 0.6063,
+              "edge_vs_devig": 0.1164
+            },
+            {
+              "athlete": "Pat Bryant",
+              "team": "DEN",
+              "market": "Total Receptions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 2.5,
+              "american_odds": -125,
+              "win_prob": 0.6196,
+              "edge_vs_devig": 0.0993
+            },
+            {
+              "athlete": "Mason Rudolph",
+              "team": "PIT",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -130,
+              "win_prob": 0.6216,
+              "edge_vs_devig": 0.091
+            },
+            {
+              "athlete": "Bo Nix",
+              "team": "DEN",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "OVER",
+              "line": 20.5,
+              "american_odds": 100,
+              "win_prob": 0.5514,
+              "edge_vs_devig": 0.082
+            },
+            {
+              "athlete": "Darnell Washington",
+              "team": "PIT",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "UNDER",
+              "line": 16.5,
+              "american_odds": -120,
+              "win_prob": 0.5725,
+              "edge_vs_devig": 0.0624
+            }
+          ],
+          "master_bundle_sha256": ""
+        }
+      ]
+    },
+    {
+      "round_idx": 11,
+      "completed_at_utc": "2026-11-27T16:30:20Z",
+      "persisted_dossiers": false,
+      "games": [
+        {
+          "matchup": "DEN @ PIT",
+          "n_sims": 10000,
+          "snaps_simulated": 1364667,
+          "seed_offset": 11000,
+          "home_win_prob": 0.638,
+          "away_win_prob": 0.3521,
+          "projected_home_margin": 4.39,
+          "projected_total_points": 36.63,
+          "book_home_spread": 4.5,
+          "book_total": 37.5,
+          "gse_fair_home_spread": -4.39,
+          "gse_fair_total": 36.63,
+          "ranked_props_count": 55,
+          "stage5_eligible_props_count": 6,
+          "max_prop_win_prob": 0.6879,
+          "top_stage5_eligible": [
+            {
+              "athlete": "Jaylen Warren",
+              "team": "PIT",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -110,
+              "win_prob": 0.6034,
+              "edge_vs_devig": 0.1135
+            },
+            {
+              "athlete": "Bo Nix",
+              "team": "DEN",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "OVER",
+              "line": 20.5,
+              "american_odds": 100,
+              "win_prob": 0.5595,
+              "edge_vs_devig": 0.0901
+            },
+            {
+              "athlete": "Pat Bryant",
+              "team": "DEN",
+              "market": "Total Receptions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 2.5,
+              "american_odds": -125,
+              "win_prob": 0.6086,
+              "edge_vs_devig": 0.0883
+            },
+            {
+              "athlete": "Mason Rudolph",
+              "team": "PIT",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -130,
+              "win_prob": 0.6129,
+              "edge_vs_devig": 0.0823
+            },
+            {
+              "athlete": "Courtland Sutton",
+              "team": "DEN",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "OVER",
+              "line": 25.5,
+              "american_odds": -115,
+              "win_prob": 0.561,
+              "edge_vs_devig": 0.061
+            }
+          ],
+          "master_bundle_sha256": ""
+        }
+      ]
+    },
+    {
+      "round_idx": 12,
+      "completed_at_utc": "2026-11-27T16:30:28Z",
+      "persisted_dossiers": false,
+      "games": [
+        {
+          "matchup": "DEN @ PIT",
+          "n_sims": 10000,
+          "snaps_simulated": 1365968,
+          "seed_offset": 12000,
+          "home_win_prob": 0.6337,
+          "away_win_prob": 0.3564,
+          "projected_home_margin": 4.19,
+          "projected_total_points": 36.81,
+          "book_home_spread": 4.5,
+          "book_total": 37.5,
+          "gse_fair_home_spread": -4.19,
+          "gse_fair_total": 36.81,
+          "ranked_props_count": 55,
+          "stage5_eligible_props_count": 7,
+          "max_prop_win_prob": 0.6865,
+          "top_stage5_eligible": [
+            {
+              "athlete": "Rico Dowdle",
+              "team": "PIT",
+              "market": "Total Carries (incl. overtime)",
+              "lean": "OVER",
+              "line": 8.5,
+              "american_odds": 105,
+              "win_prob": 0.5767,
+              "edge_vs_devig": 0.1175
+            },
+            {
+              "athlete": "Jaylen Warren",
+              "team": "PIT",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -110,
+              "win_prob": 0.5992,
+              "edge_vs_devig": 0.1093
+            },
+            {
+              "athlete": "Bo Nix",
+              "team": "DEN",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "OVER",
+              "line": 20.5,
+              "american_odds": 100,
+              "win_prob": 0.5586,
+              "edge_vs_devig": 0.0892
+            },
+            {
+              "athlete": "Pat Bryant",
+              "team": "DEN",
+              "market": "Total Receptions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 2.5,
+              "american_odds": -125,
+              "win_prob": 0.6123,
+              "edge_vs_devig": 0.092
+            },
+            {
+              "athlete": "Mason Rudolph",
+              "team": "PIT",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -130,
+              "win_prob": 0.6201,
+              "edge_vs_devig": 0.0895
+            }
+          ],
+          "master_bundle_sha256": ""
+        }
+      ]
+    },
+    {
+      "round_idx": 13,
+      "completed_at_utc": "2026-11-27T16:30:36Z",
+      "persisted_dossiers": true,
+      "finalized": true,
+      "games": [
+        {
+          "matchup": "DEN @ PIT",
+          "n_sims": 10000,
+          "snaps_simulated": 1364952,
+          "seed_offset": 0,
+          "home_win_prob": 0.6338,
+          "away_win_prob": 0.358,
+          "projected_home_margin": 4.26,
+          "projected_total_points": 36.72,
+          "book_home_spread": 4.5,
+          "book_total": 37.5,
+          "gse_fair_home_spread": -4.26,
+          "gse_fair_total": 36.72,
+          "ranked_props_count": 55,
+          "stage5_eligible_props_count": 7,
+          "max_prop_win_prob": 0.6872,
+          "top_stage5_eligible": [
+            {
+              "athlete": "Rico Dowdle",
+              "team": "PIT",
+              "market": "Total Carries (incl. overtime)",
+              "lean": "OVER",
+              "line": 8.5,
+              "american_odds": 105,
+              "win_prob": 0.5719,
+              "edge_vs_devig": 0.1127
+            },
+            {
+              "athlete": "Jaylen Warren",
+              "team": "PIT",
+              "market": "Total Receiving Yards (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -110,
+              "win_prob": 0.5994,
+              "edge_vs_devig": 0.1095
+            },
+            {
+              "athlete": "Pat Bryant",
+              "team": "DEN",
+              "market": "Total Receptions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 2.5,
+              "american_odds": -125,
+              "win_prob": 0.618,
+              "edge_vs_devig": 0.0977
+            },
+            {
+              "athlete": "Mason Rudolph",
+              "team": "PIT",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "UNDER",
+              "line": 18.5,
+              "american_odds": -130,
+              "win_prob": 0.6154,
+              "edge_vs_devig": 0.0848
+            },
+            {
+              "athlete": "Bo Nix",
+              "team": "DEN",
+              "market": "Total Pass Completions (incl. overtime)",
+              "lean": "OVER",
+              "line": 20.5,
+              "american_odds": 100,
+              "win_prob": 0.5492,
+              "edge_vs_devig": 0.0798
+            }
+          ],
+          "master_bundle_sha256": "46cf7cb708d284a2"
+        }
+      ]
+    }
+  ]
+}

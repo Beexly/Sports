@@ -1,0 +1,287 @@
+{
+  "schema": "gse.postgame_settlement_and_autopsy.v1",
+  "settled_at_utc": "2026-11-27T15:51:19Z",
+  "season": 2026,
+  "week": 12,
+  "event_id": "401873082",
+  "matchup": "KC @ BUF",
+  "venue": "Highmark Stadium (outdoors, Orchard Park)",
+  "closing_market": {
+    "provider": "DraftKings",
+    "home_spread": -3.0,
+    "away_spread": 3.0,
+    "total": 46.5,
+    "away_ml": 137,
+    "home_ml": -163
+  },
+  "final_score": {
+    "KC": 10,
+    "BUF": 13,
+    "total": 23,
+    "margin_home": 3,
+    "quarters": {
+      "BUF": [
+        0,
+        7,
+        0,
+        6
+      ],
+      "KC": [
+        0,
+        3,
+        7,
+        0
+      ]
+    }
+  },
+  "merkle_commitment_integrity": {
+    "verified": true,
+    "merkle_sniper_side": "PASS",
+    "merkle_root": "efc819cd0843deaf96e42a8b7ff9d5101e1f2bf6482c9f26f4c6bac740a9b6df",
+    "frozen_at_utc": null
+  },
+  "pregame_model_surfaces": {
+    "coach_first_10k_dossier": {
+      "source": "data/engine/connected_workflow_dossier_kc_buf_week12.json",
+      "team_post_sim_projections": {
+        "KC": {
+          "pass_yds": {
+            "mean": 227.19,
+            "std": 60.21,
+            "p10": 94.32,
+            "p25": 156.13,
+            "p50": 225.0,
+            "p75": 299.17,
+            "p90": 366.28,
+            "cqr_interval_width_mult": 1.766
+          },
+          "rush_yds": {
+            "mean": 151.28,
+            "std": 41.48,
+            "p10": 60.7,
+            "p25": 101.32,
+            "p50": 149.0,
+            "p75": 200.21,
+            "p90": 249.66,
+            "cqr_interval_width_mult": 1.766
+          },
+          "pass_tds": {
+            "mean": 1.39,
+            "std": 1.03,
+            "p10": 0.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 2.77,
+            "p90": 4.53,
+            "cqr_interval_width_mult": 1.766
+          },
+          "rush_tds": {
+            "mean": 0.84,
+            "std": 0.88,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "p90": 2.77,
+            "cqr_interval_width_mult": 1.766
+          }
+        },
+        "BUF": {
+          "pass_yds": {
+            "mean": 203.77,
+            "std": 60.74,
+            "p10": 69.55,
+            "p25": 129.59,
+            "p50": 202.0,
+            "p75": 276.17,
+            "p90": 345.05,
+            "cqr_interval_width_mult": 1.766
+          },
+          "rush_yds": {
+            "mean": 172.65,
+            "std": 42.65,
+            "p10": 79.17,
+            "p25": 121.55,
+            "p50": 171.0,
+            "p75": 222.21,
+            "p90": 273.43,
+            "cqr_interval_width_mult": 1.766
+          },
+          "pass_tds": {
+            "mean": 1.28,
+            "std": 1.02,
+            "p10": 0.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 2.77,
+            "p90": 4.53,
+            "cqr_interval_width_mult": 1.766
+          },
+          "rush_tds": {
+            "mean": 0.95,
+            "std": 0.92,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "p90": 2.77,
+            "cqr_interval_width_mult": 1.766
+          }
+        }
+      },
+      "game_line_card_verdict": "PASS"
+    },
+    "calibrated_sniper_card": {
+      "source": "data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
+      "projected_home_margin": 3.11,
+      "projected_total": 41.01,
+      "approved_side": "PASS"
+    }
+  },
+  "graded_surfaces": {
+    "merkle_sniper_card": {
+      "record": "0-0-0",
+      "risked_units": 0.0,
+      "net_units": 0.0,
+      "roi": 0.0,
+      "plays": []
+    },
+    "official_tracked_singles": {
+      "source": "data/engine/week12_kc_buf_official_confidence_card_2026_11_27.json",
+      "record": "1-2-0",
+      "risked_units": 1.86,
+      "net_units": -0.7454,
+      "roi": -0.4008,
+      "plays": [
+        {
+          "pick_id": "W12_KC_BUF_S5_01",
+          "athlete": "Patrick Mahomes",
+          "team": "KC",
+          "market": "Total Pass Completions (incl. overtime)",
+          "selection": "UNDER 21.5",
+          "line": 21.5,
+          "american_odds": -130,
+          "confidence": "64/100",
+          "risk_units": 0.63,
+          "actual": 16,
+          "status": "WIN",
+          "profit_units": 0.4846
+        },
+        {
+          "pick_id": "W12_KC_BUF_S5_02",
+          "athlete": "Cyrus Allen",
+          "team": "KC",
+          "market": "Total Receiving Yards (incl. overtime)",
+          "selection": "UNDER 11.5",
+          "line": 11.5,
+          "american_odds": -110,
+          "confidence": "60/100",
+          "risk_units": 0.62,
+          "actual": 19,
+          "status": "LOSS",
+          "profit_units": -0.62
+        },
+        {
+          "pick_id": "W12_KC_BUF_S5_03",
+          "athlete": "Khalil Shakir",
+          "team": "BUF",
+          "market": "Total Receiving Yards (incl. overtime)",
+          "selection": "OVER 35.5",
+          "line": 35.5,
+          "american_odds": -150,
+          "confidence": "67/100",
+          "risk_units": 0.61,
+          "actual": 33,
+          "status": "LOSS",
+          "profit_units": -0.61
+        }
+      ]
+    },
+    "research_anchor_parlays": {
+      "operator_research_only": true,
+      "record": "1-0-0",
+      "risked_units": 0.64,
+      "net_units": 0.8768,
+      "roi": 1.37,
+      "plays": [
+        {
+          "parlay_id": "W12_KC_BUF_PARLAY_02",
+          "anchor_leg": "Alt Total Under 53.5",
+          "anchor_result": "WIN (actual total 23)",
+          "edge_leg": "Patrick Mahomes UNDER 21.5 pass_completions",
+          "edge_result": "WIN (actual 16)",
+          "american_odds": 137,
+          "risk_units": 0.64,
+          "status": "WIN",
+          "profit_units": 0.8768
+        }
+      ]
+    }
+  },
+  "calibrated_quantile_audit": {
+    "iqr_hit_count": 2,
+    "iqr_total": 5,
+    "rows": [
+      {
+        "player": "James Cook",
+        "team": "BUF",
+        "market": "rush_yds",
+        "q25": 53.16,
+        "q50": 81.7,
+        "q75": 111.56,
+        "actual": 117,
+        "in_iqr": false,
+        "matchup_grade": "TOUGH_UNDER"
+      },
+      {
+        "player": "James Cook",
+        "team": "BUF",
+        "market": "rush_att",
+        "q25": 12.82,
+        "q50": 17.6,
+        "q75": 19.43,
+        "actual": 32,
+        "in_iqr": false,
+        "matchup_grade": "TOUGH_UNDER"
+      },
+      {
+        "player": "Khalil Shakir",
+        "team": "BUF",
+        "market": "rec_yds",
+        "q25": 18.22,
+        "q50": 36.79,
+        "q75": 59.75,
+        "actual": 33,
+        "in_iqr": true,
+        "matchup_grade": "TOUGH_UNDER"
+      },
+      {
+        "player": "Keon Coleman",
+        "team": "BUF",
+        "market": "rec_yds",
+        "q25": 9.89,
+        "q50": 28.1,
+        "q75": 42.84,
+        "actual": 0,
+        "in_iqr": false,
+        "matchup_grade": "TOUGH_UNDER"
+      },
+      {
+        "player": "Dalton Kincaid",
+        "team": "BUF",
+        "market": "rec_yds",
+        "q25": 12.65,
+        "q50": 27.38,
+        "q75": 43.56,
+        "actual": 13,
+        "in_iqr": true,
+        "matchup_grade": "NEUTRAL"
+      }
+    ]
+  },
+  "autopsy_lessons": [
+    "Stage-5 Under 45.5 lean (post_sim 66.13%) correctly identified Highmark Stadium outdoor weather suppression (23 actual points vs 46.5 closing total) and Patrick Mahomes UNDER 21.5 Pass Completions cashed easily (16/29) alongside research parlay W12_KC_BUF_PARLAY_02 (+0.8768u).",
+    "WR3/WR4 explosive single-target variance bit Cyrus Allen UNDER 11.5 rec yds on 1 catch for 19 yds despite only 1 target, while Khalil Shakir saw 6 targets in a 13-10 slugfest and finished 2.5 yds short (33 yds vs 35.5) because Josh Allen threw for only 81 yds while James Cook III carried 32 times.",
+    "Actionable lesson for DEN @ PIT outdoors: low-threshold single-catch WR UNDERs (<14.5 rec_yds) remain high-variance vs one busted tackle unless route share is structurally suppressed, and outdoor cold/wind totals amplify RB carry concentration."
+  ]
+}

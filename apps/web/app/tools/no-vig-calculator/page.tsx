@@ -5,6 +5,7 @@ import { Footer } from "@/components/ui/footer";
 import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { Reveal } from "@/components/motion/reveal";
 import { FormulaPlaque } from "@/components/tools/formula-plaque";
+import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 import { NoVigCalculatorClient } from "./no-vig-calculator-client";
 
 export const metadata: Metadata = {
@@ -98,6 +99,7 @@ export default function NoVigCalculatorPage(): JSX.Element {
                   Parlay calculator
                 </Link>
               </div>
+              <CalculatorUpgradeCta className="mt-6" />
               <RiskDisclosure variant="compact" className="mt-8" />
             </Reveal>
           </div>

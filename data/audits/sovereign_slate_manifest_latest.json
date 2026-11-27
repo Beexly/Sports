@@ -1,6 +1,6 @@
 {
   "schema": "gse.sovereign_slate_manifest.v1",
-  "generated_at_utc": "2026-11-26T15:53:47Z",
+  "generated_at_utc": "2026-11-27T16:39:08Z",
   "active_week": 12,
   "games_discovered": 5,
   "all_gates_1_to_5_pass": true,
@@ -20,12 +20,12 @@
       "file": "connected_workflow_dossier_den_pit_week12.json",
       "matchup": "DEN @ PIT",
       "week": 12,
-      "master_bundle_sha256": "a3d733e678249d27c9be3ea4e2ba53adf8f51d7594cd7d1a35b7f0d3948643ad",
-      "execution_receipt_sha256": "15d41f74f9e9cae46ff68b631029dfcfab5abb1ef9b4ee922b3640b3b34a30de",
+      "master_bundle_sha256": "46cf7cb708d284a2a3ee293acbea58c093e0094451e6a1f9dbd11d1d6096da40",
+      "execution_receipt_sha256": "44bf6fd0a77b71e776ca634e778f493d51a0686f6b04375029533b9de00dc0a2",
       "gates_1_to_5_pass": true,
-      "kernels_invoked_count": 556,
+      "kernels_invoked_count": 639,
       "trap_firewall_active": true,
-      "stage5_published_count": 0
+      "stage5_published_count": 7
     },
     {
       "file": "connected_workflow_dossier_gb_lar_week12.json",
@@ -61,6 +61,6 @@
       "stage5_published_count": 1
     }
   ],
-  "primary_receipt_sha256": "ac22f9f1a7fe75f88fefe0bd1ef9d8be0eedb758fd16f28a14ace707e23de614",
-  "manifest_sha256": "fb81a2399a7e3a8ac577ca2a0904a57214d28f21acb84e1f0759fae839629666"
+  "primary_receipt_sha256": "9dad36723582fdacc2d171c08300f07add190ced62ba11bebbd57c10e70f2d20",
+  "manifest_sha256": "0938e9deb7e3a0616ed3aebcfd9be8f44f2402b426c82cb16b08e1f7fc098ff5"
 }

@@ -14,6 +14,7 @@ const nextConfig = {
   // Do not advertise the framework identity to attackers (drops the
   // `X-Powered-By: Next.js` header). Security hardening, P13-05.
   poweredByHeader: false,
+  skipTrailingSlashRedirect: true,
   transpilePackages: [
     "@sports/ai-council",
     "@sports/compliance",
@@ -194,6 +195,18 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     domains: ["avatars.githubusercontent.com", "lh3.googleusercontent.com"],
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/ingest/static/:path*",
+        destination: "https://us-assets.i.posthog.com/static/:path*",
+      },
+      {
+        source: "/ingest/:path*",
+        destination: "https://us.i.posthog.com/:path*",
+      },
+    ];
   },
   async redirects() {
     // Common auth aliases → NextAuth sign-in (preserves ?callbackUrl when present)

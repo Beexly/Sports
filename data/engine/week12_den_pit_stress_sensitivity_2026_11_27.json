@@ -1,0 +1,51 @@
+{
+  "schema": "gse_stress_sensitivity_v1",
+  "matchup": "DEN @ PIT",
+  "week": 12,
+  "scenarios": {
+    "baseline_live": {
+      "n_sims": 5000,
+      "away_score_mean": 20.77,
+      "home_score_mean": 14.8,
+      "total_mean": 35.57,
+      "home_margin_mean": -5.98,
+      "home_win_prob": 0.3374,
+      "away_win_prob": 0.6626,
+      "pit_plus_4_5_cover_prob": 0.4568,
+      "under_37_5_prob": 0.6248
+    },
+    "acrisure_22mph_rain_gusts": {
+      "n_sims": 5000,
+      "away_score_mean": 20.69,
+      "home_score_mean": 14.86,
+      "total_mean": 35.55,
+      "home_margin_mean": -5.82,
+      "home_win_prob": 0.3294,
+      "away_win_prob": 0.6706,
+      "pit_plus_4_5_cover_prob": 0.4842,
+      "under_37_5_prob": 0.561
+    },
+    "holcomb_active_lb_defense_boost": {
+      "n_sims": 5000,
+      "away_score_mean": 20.7,
+      "home_score_mean": 14.88,
+      "total_mean": 35.58,
+      "home_margin_mean": -5.82,
+      "home_win_prob": 0.3244,
+      "away_win_prob": 0.6756,
+      "pit_plus_4_5_cover_prob": 0.479,
+      "under_37_5_prob": 0.524
+    },
+    "tyler_badie_active_den_rb2_depth": {
+      "n_sims": 5000,
+      "away_score_mean": 20.8,
+      "home_score_mean": 14.79,
+      "total_mean": 35.6,
+      "home_margin_mean": -6.01,
+      "home_win_prob": 0.311,
+      "away_win_prob": 0.689,
+      "pit_plus_4_5_cover_prob": 0.4194,
+      "under_37_5_prob": 0.6172
+    }
+  }
+}

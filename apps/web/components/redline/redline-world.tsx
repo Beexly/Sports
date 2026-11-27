@@ -45,24 +45,24 @@ const LEDGER_LINE = `${LEDGER.verifiedRecord} (${LEDGER.verifiedUnits} - see /re
 const SLATE_WINDOW_LINE = `${ACTIVE_SLATE_META.slateLabel.toUpperCase()} · ${ACTIVE_SLATE_META.matchupsSummary}`;
 
 const SEALED_MAIN_CALLS = [
-  { matchup: "KC @ BUF", selection: "[SEALED - MEMBER ACCESS] Active Slate Spread & Totals Review", market: "Thanksgiving", conf: "82/100", freeTeaser: false },
-  { matchup: "CHI @ DET", selection: "[SEALED - MEMBER ACCESS] Active Slate Trench & Pace Read", market: "Total", conf: "80/100", freeTeaser: false },
-  { matchup: "PHI @ DAL", selection: "[SEALED - MEMBER ACCESS] Active Slate Division Matchup Read", market: "Spread", conf: "81/100", freeTeaser: false },
-  { matchup: "KC @ BUF", selection: "[SEALED - MEMBER ACCESS] Active Slate Primetime Read", market: "Main Line", conf: "82/100", freeTeaser: false },
-  { matchup: "DEN @ PIT", selection: "[SEALED - MEMBER ACCESS] Active Slate Trench Protection Read", market: "Total", conf: "79/100", freeTeaser: false },
+  { matchup: "DEN @ PIT", selection: "[SEALED - MEMBER ACCESS] Black Friday Main Line & Totals Review", market: "Black Friday", conf: "68/100", freeTeaser: false },
+  { matchup: "DEN @ PIT", selection: "[SEALED - MEMBER ACCESS] Active Slate Trench & Pace Read", market: "1Q / 1H", conf: "66/100", freeTeaser: false },
+  { matchup: "WEEK 12 SUN", selection: "[SEALED - MEMBER ACCESS] Sunday Main Division Matchup Read", market: "Spread", conf: "70/100", freeTeaser: false },
+  { matchup: "WEEK 12 SUN", selection: "[SEALED - MEMBER ACCESS] Sunday AFC/NFC Total Read", market: "Total", conf: "67/100", freeTeaser: false },
+  { matchup: "DEN @ PIT", selection: "[SEALED - MEMBER ACCESS] Acrisure Weather & Kicking Read", market: "Kicking", conf: "65/100", freeTeaser: false },
 ] as const;
 
 const SEALED_PROPS = [
-  { matchup: "KC @ BUF", player: "Active Slate Prop #1 (Workhorse Rush Volume)", prop: "[SEALED - MEMBER ACCESS]", conf: "81/100", freeTeaser: false },
-  { matchup: "CHI @ DET", player: "Active Slate Prop #2 (Primary WR Target Share)", prop: "[SEALED - MEMBER ACCESS]", conf: "80/100", freeTeaser: false },
-  { matchup: "PHI @ DAL", player: "Active Slate Prop #3 (QB Completion Rate)", prop: "[SEALED - MEMBER ACCESS]", conf: "79/100", freeTeaser: false },
-  { matchup: "KC @ BUF", player: "Active Slate Prop #4 (TE Red-Zone Targets)", prop: "[SEALED - MEMBER ACCESS]", conf: "82/100", freeTeaser: false },
-  { matchup: "DEN @ PIT", player: "Active Slate Prop #5 (QB Interception Risk)", prop: "[SEALED - MEMBER ACCESS]", conf: "80/100", freeTeaser: false },
+  { matchup: "DEN @ PIT", player: "Active Slate Prop #1 (Lead RB Rush Volume, Dobbins OUT)", prop: "[SEALED - MEMBER ACCESS]", conf: "68/100", freeTeaser: false },
+  { matchup: "DEN @ PIT", player: "Active Slate Prop #2 (Primary WR Target Share)", prop: "[SEALED - MEMBER ACCESS]", conf: "67/100", freeTeaser: false },
+  { matchup: "DEN @ PIT", player: "Active Slate Prop #3 (QB Quick-Release Completion Rate)", prop: "[SEALED - MEMBER ACCESS]", conf: "66/100", freeTeaser: false },
+  { matchup: "DEN @ PIT", player: "Active Slate Prop #4 (Edge Pressure Read, Highsmith OUT)", prop: "[SEALED - MEMBER ACCESS]", conf: "69/100", freeTeaser: false },
+  { matchup: "DEN @ PIT", player: "Active Slate Prop #5 (Kicker Outdoor Field Goals Made)", prop: "[SEALED - MEMBER ACCESS]", conf: "65/100", freeTeaser: false },
 ] as const;
 
 const SEALED_SGPS = [
-  { matchup: "Thanksgiving", legs: "[SEALED - MEMBER ACCESS · PICK'EM +EV SLIP BUILDER ON /EV]", odds: "Member Portal" },
-  { matchup: "KC @ BUF", legs: "[SEALED - MEMBER ACCESS · CORRELATED GAME-SCRIPT VIEW]", odds: "Member Portal" },
+  { matchup: "Black Friday DEN @ PIT", legs: "[SEALED - MEMBER ACCESS · PICK'EM +EV SLIP BUILDER ON /EV]", odds: "Member Portal" },
+  { matchup: "Week 12 Sunday", legs: "[SEALED - MEMBER ACCESS · CORRELATED GAME-SCRIPT VIEW]", odds: "Member Portal" },
 ] as const;
 
 const DFS_CORE_POOL = STAGE0_VERIFIED_DFS_CORE_POOL;
@@ -412,15 +412,15 @@ export function RedlineWorld({
           </div>
 
           <div className="plate-copy plate-a" data-active={stage === 0} data-no-camera>
-            <p className="plate-kicker">REDZONE · {ACTIVE_SLATE_META.slateLabel.toUpperCase()} · THANKSGIVING TRIPLEHEADER</p>
+            <p className="plate-kicker">REDZONE · WEEK 12 NFL DESK · BLACK FRIDAY DEN @ PIT TODAY</p>
             <h1>Leave the noise.<br /><em>Enter the field.</em></h1>
             <p>
-              Plain-English NFL picks, player props, Same-Game Parlays, and Thanksgiving DFS cores — all in one unified board.
+              Plain-English NFL picks, player props, Same-Game Parlays, and Black Friday &amp; Sunday DFS cores - all in one unified board.
             </p>
             <div className="plate-actions">
               <button type="button" className="plate-go" onClick={() => goProgress(0.5)}>Enter the field →</button>
-              <a href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack" className="plate-ghost">Thanksgiving 5-Game · $14</a>
-              <a href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly" className="plate-ghost">Pro Founding · $39/mo</a>
+              <a href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack" className="plate-ghost">Black Friday DEN @ PIT · $14</a>
+              <a href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true" className="plate-ghost">Credit-Back Sunday · $39</a>
             </div>
           </div>
 
@@ -465,7 +465,7 @@ export function RedlineWorld({
               <div>
                 <p className="plate-kicker">REDZONE STOREFRONT · PUBLIC LEDGER {LEDGER_LINE} · {ACTIVE_SLATE_META.slateLabel.toUpperCase()}</p>
                 <h1>Pick your gate.</h1>
-                <p className="plate-deck">Week 12 Thanksgiving Tripleheader &amp; Sunday Slate — unlock in one click via Whop or pick a full-slate bundle below.</p>
+                <p className="plate-deck">Week 12 Black Friday (DEN @ PIT Today 3:00 PM ET) &amp; Sunday Slate - unlock in one click via Whop or pick a full-slate bundle below.</p>
               </div>
               <div className="overhead-quick-links">
                 <button type="button" className="plate-ghost" onClick={() => setPanel("dfs")}>Preview DFS Lineups &amp; Pool</button>
@@ -498,10 +498,10 @@ export function RedlineWorld({
                   textDecoration: "none",
                 }}
               >
-                Thanksgiving 5-Game Pack · $14 →
+                Black Friday DEN @ PIT · $14 →
               </a>
               <a
-                href="/api/packages/checkout?packageSlug=sunday-full-slate-pack"
+                href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -517,7 +517,7 @@ export function RedlineWorld({
                   textDecoration: "none",
                 }}
               >
-                Sunday Full-Slate Pack · $29 →
+                Credit-Back Sunday Slate · $39 (SHARP20) →
               </a>
               <a
                 href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"

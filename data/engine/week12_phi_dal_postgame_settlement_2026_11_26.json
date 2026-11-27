@@ -1,0 +1,237 @@
+{
+  "schema": "gse.postgame_settlement_and_autopsy.v1",
+  "settled_at_utc": "2026-11-27T15:51:19Z",
+  "season": 2026,
+  "week": 12,
+  "event_id": "401873080",
+  "matchup": "PHI @ DAL",
+  "venue": "AT&T Stadium (indoor dome, turf)",
+  "closing_market": {
+    "provider": "DraftKings",
+    "home_spread": -9.5,
+    "away_spread": 9.5,
+    "total": 49.5,
+    "away_ml": 391,
+    "home_ml": -512
+  },
+  "final_score": {
+    "PHI": 39,
+    "DAL": 38,
+    "total": 77,
+    "margin_home": -1,
+    "quarters": {
+      "DAL": [
+        14,
+        14,
+        3,
+        7
+      ],
+      "PHI": [
+        0,
+        10,
+        7,
+        22
+      ]
+    }
+  },
+  "merkle_commitment_integrity": {
+    "verified": true,
+    "committed_count": 2,
+    "merkle_root": "efc819cd0843deaf96e42a8b7ff9d5101e1f2bf6482c9f26f4c6bac740a9b6df",
+    "frozen_at_utc": null
+  },
+  "pregame_model_surfaces": {
+    "coach_first_10k_dossier": {
+      "source": "data/engine/connected_workflow_dossier_phi_dal_week12.json",
+      "team_post_sim_projections": {
+        "PHI": {
+          "pass_yds": {
+            "mean": 205.85,
+            "std": 57.6,
+            "p10": 96.06,
+            "p25": 146.23,
+            "p50": 204.0,
+            "p75": 263.29,
+            "p90": 321.06,
+            "cqr_interval_width_mult": 1.5203
+          },
+          "rush_yds": {
+            "mean": 151.24,
+            "std": 41.61,
+            "p10": 72.98,
+            "p25": 107.95,
+            "p50": 149.0,
+            "p75": 193.09,
+            "p90": 235.66,
+            "cqr_interval_width_mult": 1.5203
+          },
+          "pass_tds": {
+            "mean": 1.13,
+            "std": 0.97,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 2.52,
+            "p90": 2.52,
+            "cqr_interval_width_mult": 1.5203
+          },
+          "rush_tds": {
+            "mean": 0.74,
+            "std": 0.83,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "p90": 2.52,
+            "cqr_interval_width_mult": 1.5203
+          }
+        },
+        "DAL": {
+          "pass_yds": {
+            "mean": 196.13,
+            "std": 56.24,
+            "p10": 90.62,
+            "p25": 137.75,
+            "p50": 194.0,
+            "p75": 251.77,
+            "p90": 309.54,
+            "cqr_interval_width_mult": 1.5203
+          },
+          "rush_yds": {
+            "mean": 164.89,
+            "std": 43.49,
+            "p10": 82.42,
+            "p25": 118.91,
+            "p50": 163.0,
+            "p75": 208.61,
+            "p90": 252.7,
+            "cqr_interval_width_mult": 1.5203
+          },
+          "pass_tds": {
+            "mean": 1.18,
+            "std": 0.97,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 2.52,
+            "p90": 2.52,
+            "cqr_interval_width_mult": 1.5203
+          },
+          "rush_tds": {
+            "mean": 0.9,
+            "std": 0.9,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "p90": 2.52,
+            "cqr_interval_width_mult": 1.5203
+          }
+        }
+      },
+      "game_line_card_verdict": "PASS"
+    },
+    "calibrated_sniper_card": {
+      "source": "data/engine/week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
+      "projected_home_margin": 7.33,
+      "projected_total": 49.79,
+      "approved_side": "PHI +8.5"
+    }
+  },
+  "graded_surfaces": {
+    "merkle_sniper_card": {
+      "record": "1-0-0",
+      "risked_units": 0.5,
+      "net_units": 0.4545,
+      "roi": 0.909,
+      "plays": [
+        {
+          "pick_id": "w12_tday_2026_12_phi_dal_spread",
+          "market": "SPREAD",
+          "selection": "PHI +8.5",
+          "line": 8.5,
+          "american_odds": -110,
+          "risk_units": 0.5,
+          "actual_margin_away": 1,
+          "status": "WIN",
+          "profit_units": 0.4545
+        }
+      ]
+    },
+    "official_tracked_singles": {
+      "source": "data/engine/week12_phi_dal_official_confidence_card_2026_11_26.json",
+      "record": "0-1-0",
+      "risked_units": 0.63,
+      "net_units": -0.63,
+      "roi": -1.0,
+      "plays": [
+        {
+          "pick_id": "W12_PHI_DAL_S5_01",
+          "athlete": "Makai Lemon",
+          "team": "PHI",
+          "market": "Total Receptions (incl. overtime)",
+          "selection": "UNDER 3.5",
+          "line": 3.5,
+          "american_odds": -150,
+          "confidence": "67/100",
+          "risk_units": 0.63,
+          "actual": 5,
+          "status": "LOSS",
+          "profit_units": -0.63,
+          "notes": "Makai Lemon saw 6 targets and posted 5 rec / 51 yds / 1 TD as PHI trailed 28-10 at halftime and rallied 22 fourth-quarter pts."
+        }
+      ]
+    },
+    "research_anchor_parlays": {
+      "operator_research_only": true,
+      "record": "0-0-0",
+      "risked_units": 0.0,
+      "net_units": 0.0,
+      "roi": 0.0,
+      "plays": []
+    }
+  },
+  "calibrated_quantile_audit": {
+    "iqr_hit_count": 0,
+    "iqr_total": 3,
+    "rows": [
+      {
+        "player": "CeeDee Lamb",
+        "team": "DAL",
+        "market": "rec_yds",
+        "q25": 51.18,
+        "q50": 82.55,
+        "q75": 102.79,
+        "actual": 134,
+        "in_iqr": false,
+        "matchup_grade": "FAVORABLE_OVER"
+      },
+      {
+        "player": "Ryan Flournoy",
+        "team": "DAL",
+        "market": "rec_yds",
+        "q25": 20.52,
+        "q50": 38.78,
+        "q75": 57.74,
+        "actual": 0,
+        "in_iqr": false,
+        "matchup_grade": "FAVORABLE_OVER"
+      },
+      {
+        "player": "Will Shipley",
+        "team": "PHI",
+        "market": "rush_att",
+        "q25": 2.52,
+        "q50": 4.78,
+        "q75": 9.36,
+        "actual": 10,
+        "in_iqr": false,
+        "matchup_grade": "FAVORABLE_OVER"
+      }
+    ]
+  },
+  "autopsy_lessons": [
+    "PHI +8.5 Merkle Sniper spread (+0.4545u) closed at PHI +9.5 and won outright PHI 39, DAL 38: pregame coach-first simulation saw PHI upset/cover resilience indoors despite heavy Dallas favorite juice.",
+    "Game environment swung shootouts again in an indoor dome (77 actual vs 49.5 closing total): trailing pass script drove 22 Q4 PHI points and 6 targets / 5 receptions for WR Makai Lemon, beating the UNDER 3.5 line."
+  ]
+}

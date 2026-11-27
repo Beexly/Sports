@@ -462,10 +462,23 @@ export function inNeonSleepWindow(now: Date = new Date()): boolean {
  * until MNF finishes or `now >= 2026-11-24T05:00:00Z`, then auto-advances to the
  * Week 12 Holiday & Thanksgiving Slate.
  */
+export const BLACK_FRIDAY_BANNER_UTC_MS = Date.parse("2026-11-27T06:00:00Z");
+
 export function resolveActiveNflSlateBanner(
   now: Date = new Date(),
   mnfFinal = false,
 ): ActiveNflSlateBanner {
+  if (now.getTime() >= BLACK_FRIDAY_BANNER_UTC_MS) {
+    return {
+      phase: "WEEK_12_THANKSGIVING",
+      week: 12,
+      eyebrow: "Active NFL Slate · Week 12 Black Friday & Sunday",
+      headline: "Black Friday Today: Denver Broncos @ Pittsburgh Steelers (3:00 PM ET)",
+      summary:
+        "Thanksgiving Finals: CHI 39 @ DET 35, PHI 39 @ DAL 38, BUF 13 vs KC 10, LAR 26 vs GB 13. Today 3:00 PM ET Prime Video: DEN (8-2) @ PIT (6-4), followed by Sunday Week 12.",
+      games: WEEK12_HOLIDAY_SCHEDULE,
+    };
+  }
   if (mnfFinal || now.getTime() >= WEEK12_TRANSITION_UTC_MS) {
     return {
       phase: "WEEK_12_THANKSGIVING",

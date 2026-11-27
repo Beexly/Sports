@@ -6,6 +6,7 @@ import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { Reveal } from "@/components/motion/reveal";
 import { FormulaPlaque } from "@/components/tools/formula-plaque";
 import { HonestyNote } from "@/components/tools/honesty-note";
+import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 import { EvCalculatorClient } from "./ev-calculator-client";
 
 export const metadata: Metadata = {
@@ -98,6 +99,7 @@ export default function EvCalculatorPage(): JSX.Element {
                   Parlay calculator
                 </Link>
               </div>
+              <CalculatorUpgradeCta className="mt-6" />
               <RiskDisclosure variant="compact" className="mt-8" />
             </Reveal>
           </div>

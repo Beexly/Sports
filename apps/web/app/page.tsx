@@ -13,31 +13,31 @@ import { TonightPrimetimeFastDoors } from "@/components/conversion/TonightPrimet
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: { absolute: "Galaxy Sports Edge | Live NFL Slate, Player Props & +EV Scanner" },
+  title: { absolute: "Galaxy Sports Edge | Week 12 Black Friday DEN @ PIT & +EV Scanner" },
   description:
-    "Week 12 NFL Thanksgiving Tripleheader (CHI @ DET, PHI @ DAL, KC @ BUF) & Sunday slate, live multi-sport +EV discrepancy scanner, and plain-English pass discipline.",
+    "Week 12 Black Friday DEN @ PIT (Today 3:00 PM ET Prime Video) & Sunday NFL slate, live multi-sport +EV discrepancy scanner, and plain-English pass discipline.",
   openGraph: {
-    title: "Galaxy Sports Edge | Week 12 NFL Thanksgiving & +EV Scanner",
+    title: "Galaxy Sports Edge | Week 12 Black Friday DEN @ PIT & +EV Scanner",
     description:
-      "Thanksgiving Tripleheader ($14), Primetime Showdown ($9 with 72h Pro credit), Pro Founding ($39/mo), and free top-3 live Pick'em discrepancies on /ev.",
+      "Black Friday DEN @ PIT Pack ($14), Credit-Back Sunday Slate ($39 with code SHARP20), Rest-of-Season ($149), and free top-3 live Pick'em discrepancies on /ev.",
     url: "https://www.galaxysportsedge.com",
     siteName: "Galaxy Sports Edge",
     type: "website",
     images: [
       {
-        url: "https://www.galaxysportsedge.com/api/og?page=home&v=20261125-w12",
+        url: "https://www.galaxysportsedge.com/api/og?page=home&v=20261127-bf",
         width: 1200,
         height: 630,
-        alt: "Galaxy Sports Edge Live Board",
+        alt: "Galaxy Sports Edge Black Friday & Sunday Board",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Galaxy Sports Edge | Week 12 NFL Thanksgiving & +EV Scanner",
+    title: "Galaxy Sports Edge | Week 12 Black Friday DEN @ PIT & +EV Scanner",
     description:
-      "Thanksgiving Tripleheader ($14), Primetime Showdown ($9), Pro Founding ($39/mo), and free live +EV discrepancies on /ev.",
-    images: ["https://www.galaxysportsedge.com/api/og?page=home&v=20261126-w12"],
+      "Black Friday DEN @ PIT ($14), Credit-Back Sunday Slate ($39, code SHARP20), Pro Founding ($39/mo), and free live +EV discrepancies on /ev.",
+    images: ["https://www.galaxysportsedge.com/api/og?page=home&v=20261127-bf"],
   },
 };
 

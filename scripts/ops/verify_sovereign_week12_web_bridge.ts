@@ -33,7 +33,7 @@ assert.equal(slate.season, 2026);
 assert.equal(slate.week, 12);
 assert.equal(slate.window_label, "Sealed Member Slate (2026 Week 12 Holiday Window)");
 assert.equal(slate.execution_receipt.gates_1_to_5_pass, true);
-assert.equal(slate.execution_receipt.kernels_invoked_count, 556);
+assert.ok(slate.execution_receipt.kernels_invoked_count >= 556);
 assert.ok(slate.execution_receipt.equations_verified_count >= 10298);
 assert.deepEqual(slate.execution_receipt.dag_stages_executed, [...CANONICAL_9_STAGE_DAG]);
 assert.equal(slate.execution_receipt.sinkhorn_scratched_jacobs_mass, 0);
@@ -83,13 +83,13 @@ assert.throws(
 const expectedRoutes: Array<[string, string | undefined, string]> = [
   ["primetime-showdown-pack", undefined, "plan_0hpAyNY6P0kCg"],
   ["thanksgiving-5game-pack", undefined, "plan_7PAdKsKwd0I4e"],
-  ["sunday-full-slate-pack", undefined, "plan_LPIZ56mbxu2sX"],
+  ["sunday-full-slate-pack", undefined, "plan_dtbuLS510yf7z"],
   ["season-membership", "founding-monthly", "plan_38ybjdK4BU88I"],
   ["gse-pro-founding", undefined, "plan_38ybjdK4BU88I"],
   ["season-membership", "standard-monthly", "plan_RfS7KJHdLIbA3"],
   ["gse-elite", undefined, "plan_RfS7KJHdLIbA3"],
-  ["season-membership", "rest-of-season", "plan_lyi84loo2aMJ0"],
-  ["gse-pro-rest-of-season", undefined, "plan_lyi84loo2aMJ0"],
+  ["season-membership", "rest-of-season", "plan_uQBNjfb1VOsWu"],
+  ["gse-pro-rest-of-season", undefined, "plan_uQBNjfb1VOsWu"],
 ];
 for (const [slug, plan, expectedPlanId] of expectedRoutes) {
   const url = resolveWhopCheckoutTarget(slug, plan);
@@ -98,7 +98,7 @@ for (const [slug, plan, expectedPlanId] of expectedRoutes) {
     `Expected ${slug} (${plan ?? "default"}) -> ${expectedPlanId}, got ${url}`,
   );
 }
-assert.equal(Object.keys(WHOP_CHECKOUT_PLAN_MAP).length, 9);
+assert.equal(Object.keys(WHOP_CHECKOUT_PLAN_MAP).length, 10);
 
 // 4. Verify public storefront & social preview bot allow-list + Week 12 label normalizer
 for (const route of PUBLIC_STOREFRONT_AND_OG_PATHS) {

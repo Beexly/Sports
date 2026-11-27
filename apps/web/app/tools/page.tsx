@@ -5,6 +5,7 @@ import { Footer } from "@/components/ui/footer";
 import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { Reveal, Stagger } from "@/components/motion/reveal";
 import { FormulaPlaque } from "@/components/tools/formula-plaque";
+import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 
 /**
  * /tools — the free public calculators hub.
@@ -203,6 +204,7 @@ export default function ToolsHubPage(): JSX.Element {
                   Today&apos;s board
                 </Link>
               </div>
+              <CalculatorUpgradeCta className="mt-6 w-full text-left" />
               <RiskDisclosure variant="compact" className="text-center" />
             </div>
           </Reveal>

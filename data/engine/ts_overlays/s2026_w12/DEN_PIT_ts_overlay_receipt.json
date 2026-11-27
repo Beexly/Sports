@@ -1,5 +1,6 @@
 {
   "schema": "gse-game-ts-overlay-receipt-v1",
+  "coachFirstMode": true,
   "season": 2026,
   "week": 12,
   "matchup": "DEN@PIT",
@@ -20,27 +21,27 @@
   },
   "mcpCognitiveRouter": {
     "contextMaskWords": [
-      255,
+      16781567,
+      65536,
+      1073741825,
+      4194304,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+      65537,
+      262144,
+      1073807360,
+      276824064
     ],
     "stageCSelectedCount": 20,
     "jamesSteinShrinkage": 0,
     "clampedLogOddsDelta": 0.0036,
     "clamped": false,
-    "mpRankShrinkage": 0.97443
+    "mpRankShrinkage": 0.95531
   },
   "masterSituationalOverlay": {
-    "streamsExecutedCount": 15,
-    "streamsTotalCount": 21,
+    "streamsExecutedCount": 18,
+    "streamsTotalCount": 30,
     "situational80EvaluatedCount": 72,
-    "zeroOrphanModulesCount": 146,
+    "zeroOrphanModulesCount": 154,
     "conformalAbstentionVerdict": "ABSTAIN_CONFORMAL"
   },
   "corpusGrounding": {
@@ -139,6 +140,6 @@
       "adjustmentUtc": "2026-11-27T18:30:00.000Z"
     }
   },
-  "generatedUtc": "2026-11-26T01:21:41.693Z",
-  "merkleHash": "bbf42ea29c81009848794d3342d818f9cfd44a5e3c6868b7b84e1ce4936c7ad3"
+  "generatedUtc": "2026-11-27T16:25:33.813Z",
+  "merkleHash": "58b8040c4dd37c7d03329c9172572c7a0020ae2758db29a5e8aff67ef703aa70"
 }

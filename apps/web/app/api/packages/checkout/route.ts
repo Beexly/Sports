@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import {
@@ -304,7 +305,15 @@ export async function POST(req: Request) {
         ...(payload.customer_email ? { customer_email: payload.customer_email } : {}),
       };
 
-      const session = await stripe.checkout.sessions.create(stripeSessionCreateParams);
+      const idempotencyWindowBucket = Math.floor(Date.now() / 600_000);
+      const idempotencyKey = `pkg_${createHash("sha256")
+        .update(`${pkg.slug}|${creditBack ? 1 : 0}|${payload.customer_email ?? "anon"}|${returnToStorefront ? 1 : 0}|${idempotencyWindowBucket}`)
+        .digest("hex")
+        .slice(0, 32)}`;
+      const session = await stripe.checkout.sessions.create(
+        stripeSessionCreateParams,
+        { idempotencyKey },
+      );
       const targetUrl =
         session.url ||
         (returnToStorefront

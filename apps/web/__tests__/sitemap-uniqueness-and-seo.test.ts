@@ -47,7 +47,7 @@ describe("Wave 5 SEO & Sitemap uniqueness integrity", () => {
 
   it("lists no URL that next.config redirects (a sitemap entry for a redirect is a crawl error)", async () => {
     const { default: sitemap } = await import("@/app/sitemap");
-    const { default: nextConfig } = (await import("../../next.config.mjs")) as {
+    const { default: nextConfig } = (await import("../next.config.mjs")) as {
       default: { redirects: () => Promise<Array<{ source: string; permanent: boolean }>> };
     };
     const redirects = await nextConfig.redirects();

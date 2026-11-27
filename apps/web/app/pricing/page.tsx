@@ -104,7 +104,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
           >
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-gse-cyan">
-                Featured Revenue Path · $39 Credit-Back Sunday -&gt; $149 Rest-of-Season
+                Featured Revenue Path · Black Friday DEN @ PIT ($14) &amp; $39 Credit-Back Sunday -&gt; $149 Rest-of-Season
               </span>
               <span
                 data-testid="pricing-sharp20-badge"
@@ -114,6 +114,13 @@ export default async function PricingPage(): Promise<JSX.Element> {
               </span>
             </div>
             <div className="flex flex-wrap justify-center gap-2.5">
+              <a
+                href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+                data-whop-plan="plan_7PAdKsKwd0I4e"
+                className="inline-flex min-h-[44px] items-center justify-center rounded bg-gse-gold px-4 text-xs font-bold uppercase tracking-wider text-gse-obsidian hover:opacity-90"
+              >
+                Black Friday DEN @ PIT · $14
+              </a>
               <a
                 href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
                 data-whop-plan="plan_sJD1XkNEFaPS4"

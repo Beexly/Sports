@@ -569,7 +569,18 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
         weekly_contact_loads=[420.0, 440.0, 430.0, 450.0],
         within_person_soreness_scores=[3.0, 3.0, 3.1, 3.1],
     )
-    bridge_payload["modules_invoked"].append("sovereign_v69_sportrxiv17_gravity_burst_and_decoy_rmst")
+    from intelligence.coaching.damaged_series_and_behind_los_engine import (
+        evaluate_v71_damaged_series_behind_los_and_sweep,
+    )
+
+    v71_eval = evaluate_v71_damaged_series_behind_los_and_sweep(away, home, as_of_week=as_of_w)
+    net_home_edge += float(np.clip(float(v71_eval["net_home_v71_epa_delta"]), -0.015, 0.015))
+    bridge_payload["modules_invoked"].extend(
+        [
+            "sovereign_v69_sportrxiv17_gravity_burst_and_decoy_rmst",
+            "v71_damaged_series_behind_los_nov27_sweep",
+        ]
+    )
     bridge_payload["v68_stage2"] = {
         "bk601_saddle_point_epa": v68_coma["saddle_point_epa"],
         "bk601_coma_advantage_epa": v68_coma["coma_counterfactual_advantage_epa"],
@@ -583,6 +594,7 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
         "bk609_composite_explosive_index": v69_burst["composite_explosive_index"],
         "bk610_rmst_retained_snap_fraction": v69_rmst["rmst_retained_snap_fraction"],
     }
+    bridge_payload["v71_stage2"] = v71_eval
     assert_zero_bookmaker_contamination_pre_stage5(bridge_payload)
     return bridge_payload
 
@@ -3251,6 +3263,14 @@ def run_stage1a_all_38_coaching_and_scheme_layers(
             away,
             home,
             {"wind_mph": env_cfg.get("wind_mph", 6.5), "is_indoor": env_cfg.get("is_indoor", False)},
+        ),
+        "v71_damaged_series_behind_los_and_sweep": __import__(
+            "intelligence.coaching.damaged_series_and_behind_los_engine",
+            fromlist=["evaluate_v71_damaged_series_behind_los_and_sweep"],
+        ).evaluate_v71_damaged_series_behind_los_and_sweep(
+            away,
+            home,
+            as_of_week=max(2, min(18, int(stage0_allowlist.get("week") or 12))),
         ),
         "pbp_reproductions_2026_summary": pbp_repro.get("reproductions")
         or {

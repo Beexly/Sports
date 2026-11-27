@@ -1,0 +1,210 @@
+{
+  "fetched_utc": "2026-11-27T16:17:02.545485+00:00",
+  "stadium": "Acrisure Stadium, Pittsburgh, PA",
+  "lat": 40.4468,
+  "lon": -80.0158,
+  "grid_office": "PBZ",
+  "kickoff_window_periods_et": [
+    {
+      "number": 5,
+      "name": "",
+      "startTime": "2026-11-27T14:00:00-05:00",
+      "endTime": "2026-11-27T15:00:00-05:00",
+      "isDaytime": true,
+      "temperature": 42,
+      "temperatureUnit": "F",
+      "temperatureTrend": null,
+      "probabilityOfPrecipitation": {
+        "unitCode": "wmoUnit:percent",
+        "value": 83
+      },
+      "dewpoint": {
+        "unitCode": "wmoUnit:degC",
+        "value": 5
+      },
+      "relativeHumidity": {
+        "unitCode": "wmoUnit:percent",
+        "value": 98
+      },
+      "windSpeed": "17 mph",
+      "windDirection": "SW",
+      "icon": "https://api.weather.gov/icons/land/day/rain,80?size=small",
+      "shortForecast": "Light Rain",
+      "detailedForecast": ""
+    },
+    {
+      "number": 6,
+      "name": "",
+      "startTime": "2026-11-27T15:00:00-05:00",
+      "endTime": "2026-11-27T16:00:00-05:00",
+      "isDaytime": true,
+      "temperature": 41,
+      "temperatureUnit": "F",
+      "temperatureTrend": null,
+      "probabilityOfPrecipitation": {
+        "unitCode": "wmoUnit:percent",
+        "value": 93
+      },
+      "dewpoint": {
+        "unitCode": "wmoUnit:degC",
+        "value": 5
+      },
+      "relativeHumidity": {
+        "unitCode": "wmoUnit:percent",
+        "value": 98
+      },
+      "windSpeed": "17 mph",
+      "windDirection": "SW",
+      "icon": "https://api.weather.gov/icons/land/day/rain,90?size=small",
+      "shortForecast": "Light Rain",
+      "detailedForecast": ""
+    },
+    {
+      "number": 7,
+      "name": "",
+      "startTime": "2026-11-27T16:00:00-05:00",
+      "endTime": "2026-11-27T17:00:00-05:00",
+      "isDaytime": true,
+      "temperature": 41,
+      "temperatureUnit": "F",
+      "temperatureTrend": null,
+      "probabilityOfPrecipitation": {
+        "unitCode": "wmoUnit:percent",
+        "value": 74
+      },
+      "dewpoint": {
+        "unitCode": "wmoUnit:degC",
+        "value": 5
+      },
+      "relativeHumidity": {
+        "unitCode": "wmoUnit:percent",
+        "value": 98
+      },
+      "windSpeed": "16 mph",
+      "windDirection": "SW",
+      "icon": "https://api.weather.gov/icons/land/day/rain,70?size=small",
+      "shortForecast": "Light Rain Likely",
+      "detailedForecast": ""
+    },
+    {
+      "number": 8,
+      "name": "",
+      "startTime": "2026-11-27T17:00:00-05:00",
+      "endTime": "2026-11-27T18:00:00-05:00",
+      "isDaytime": true,
+      "temperature": 41,
+      "temperatureUnit": "F",
+      "temperatureTrend": null,
+      "probabilityOfPrecipitation": {
+        "unitCode": "wmoUnit:percent",
+        "value": 67
+      },
+      "dewpoint": {
+        "unitCode": "wmoUnit:degC",
+        "value": 5
+      },
+      "relativeHumidity": {
+        "unitCode": "wmoUnit:percent",
+        "value": 100
+      },
+      "windSpeed": "17 mph",
+      "windDirection": "W",
+      "icon": "https://api.weather.gov/icons/land/day/rain,70?size=small",
+      "shortForecast": "Light Rain Likely",
+      "detailedForecast": ""
+    },
+    {
+      "number": 9,
+      "name": "",
+      "startTime": "2026-11-27T18:00:00-05:00",
+      "endTime": "2026-11-27T19:00:00-05:00",
+      "isDaytime": false,
+      "temperature": 41,
+      "temperatureUnit": "F",
+      "temperatureTrend": null,
+      "probabilityOfPrecipitation": {
+        "unitCode": "wmoUnit:percent",
+        "value": 59
+      },
+      "dewpoint": {
+        "unitCode": "wmoUnit:degC",
+        "value": 4.444444444444445
+      },
+      "relativeHumidity": {
+        "unitCode": "wmoUnit:percent",
+        "value": 99
+      },
+      "windSpeed": "16 mph",
+      "windDirection": "W",
+      "icon": "https://api.weather.gov/icons/land/night/rain,60?size=small",
+      "shortForecast": "Light Rain Likely",
+      "detailedForecast": ""
+    }
+  ],
+  "live_injuries": {
+    "PIT": [
+      {
+        "player": "Cole Holcomb",
+        "position": "LB",
+        "status": "Questionable",
+        "detail": ""
+      },
+      {
+        "player": "Gennings Dunker",
+        "position": "G",
+        "status": "Injured Reserve",
+        "detail": "Not Specified"
+      },
+      {
+        "player": "Alex Highsmith",
+        "position": "LB",
+        "status": "Out",
+        "detail": "Not Specified"
+      },
+      {
+        "player": "Ben Skowronek",
+        "position": "WR",
+        "status": "Injured Reserve",
+        "detail": "Not Specified"
+      },
+      {
+        "player": "Mason McCormick",
+        "position": "G",
+        "status": "Injured Reserve",
+        "detail": "Dislocated"
+      }
+    ],
+    "DEN": [
+      {
+        "player": "Sai'vion Jones",
+        "position": "DE",
+        "status": "Injured Reserve",
+        "detail": "Not Specified"
+      },
+      {
+        "player": "Caleb Lohner",
+        "position": "TE",
+        "status": "Injured Reserve",
+        "detail": "Surgery"
+      },
+      {
+        "player": "Tyler Badie",
+        "position": "RB",
+        "status": "Questionable",
+        "detail": "Fracture"
+      },
+      {
+        "player": "Taylor Rapp",
+        "position": "S",
+        "status": "Out",
+        "detail": "Not Specified"
+      },
+      {
+        "player": "J.K. Dobbins",
+        "position": "RB",
+        "status": "Suspension",
+        "detail": "Not Specified"
+      }
+    ]
+  }
+}

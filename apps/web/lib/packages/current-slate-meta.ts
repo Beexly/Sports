@@ -43,14 +43,14 @@ export const NFL_2026_SCHEDULE_WINDOWS: readonly ScheduledSlateWindow[] = [
     season: 2026,
     week: 12,
     slateKey: "week-12-thanksgiving",
-    slateLabel: "Week 12 Thanksgiving",
-    primetimeLabel: "Thanksgiving Day Tripleheader + DEN @ PIT",
-    tnfMatchup: "CHI @ DET (1:00 PM ET) | PHI @ DAL (4:30 PM ET) | KC @ BUF (8:20 PM ET)",
-    tnfKickoffIso: "2026-11-26T01:00:00Z",
-    sundayMainDateLabel: "Thu Nov 26 - Sun Nov 29",
-    mnfMatchup: "Week 12 MNF",
+    slateLabel: "Week 12 Black Friday & Sunday",
+    primetimeLabel: "Black Friday DEN @ PIT (3:00 PM ET Prime Video) + Sunday Main",
+    tnfMatchup: "DEN @ PIT (Fri 3:00 PM ET / 2:00 PM CT Prime Video)",
+    tnfKickoffIso: "2026-11-27T20:00:00Z",
+    sundayMainDateLabel: "Fri Nov 27 - Mon Nov 30",
+    mnfMatchup: "CAR @ TB (MNF Nov 30)",
     mnfCutoffIso: "2026-12-01T04:30:00Z",
-    matchupsSummary: "Thu CHI @ DET (1:00 PM ET), PHI @ DAL (4:30 PM ET), KC @ BUF (8:20 PM ET) | Fri DEN @ PIT",
+    matchupsSummary: "Black Friday Today: DEN @ PIT (3:00 PM ET / 2:00 PM CT Prime Video) | Sun Nov 29 Full Main Slate",
     startsAtIso: "2026-11-24T04:30:00Z",
     endsAtIso: "2026-12-01T04:30:00Z",
   },
@@ -215,7 +215,7 @@ export function isPackWindowOpen(windowSlot: PackWindowSlot | string, now: Date 
     return now.getTime() < Date.parse(active.tnfKickoffIso);
   }
   if (windowSlot === "THANKSGIVING_SLATE") {
-    return now.getTime() < Date.parse("2026-11-28T05:00:00Z");
+    return now.getTime() < Date.parse("2026-11-27T20:00:00Z");
   }
   if (!Number.isFinite(cutoffMs)) return true;
   return now.getTime() < cutoffMs;

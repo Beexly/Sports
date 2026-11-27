@@ -1,8 +1,8 @@
 {
   "schema": "gse.preflight_roster_gate.v1",
   "week": 12,
-  "as_of": "2026-11-26",
-  "generated_utc": "2026-11-26T15:46:32.969774+00:00",
+  "as_of": "2026-11-27",
+  "generated_utc": "2026-11-27T16:22:53.090262+00:00",
   "verified_by": "build_live_stage0_truth (ADR-0007 / ADR-0008 unified truth v2)",
   "note": "Synced from gse-unified-stage0-truth-v2",
   "max_age_days": 3,
@@ -1435,6 +1435,27 @@
       "team": "WAS",
       "position": "WR",
       "reason": "IR - Season-ending ACL tear / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "Mason McCormick",
+      "team": "PIT",
+      "position": "G",
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Dislocated (2026-11-27)",
+      "status": "IR"
+    },
+    {
+      "name": "Ben Skowronek",
+      "team": "PIT",
+      "position": "WR",
+      "reason": "ESPN_LIVE_GAME_STATUS_IR (2026-11-27)",
+      "status": "IR"
+    },
+    {
+      "name": "Caleb Lohner",
+      "team": "DEN",
+      "position": "TE",
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Surgery (2026-11-27)",
+      "status": "IR"
     }
   ],
   "questionable_players": [
