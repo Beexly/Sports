@@ -3,12 +3,67 @@ import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { PartnerLink } from "@/components/ui/partner-link-disclosure";
+import { OfferEmailCaptureBar } from "@/components/conversion/offer-email-capture-bar";
+import { TonightPrimetimeFastDoors } from "@/components/conversion/TonightPrimetimeFastDoors";
 import { db } from "@sports/db";
 import {
   buildPublicPromotionsResponse,
   PUBLIC_PROMOTIONS_NOTICE,
   type PublicPromotion,
 } from "@/lib/promotions/public-payload";
+
+interface OperatorHouseRuleRow {
+  readonly operator: string;
+  readonly payoutCapAndBreach: string;
+  readonly cashOutFinality: string;
+  readonly withdrawalFriction: string;
+  readonly vipTiers: string;
+}
+
+const HOUSE_RULES_COMPARISON: readonly OperatorHouseRuleRow[] = [
+  {
+    operator: "FanDuel",
+    payoutCapAndBreach: "$1M/bet; trimmed after the fact",
+    cashOutFinality: "May reverse cash-out settled in error",
+    withdrawalFriction: "3 business days published, no fee",
+    vipTiers: "L2 1,000 / L3 8,000 / L4 28,000 pts + invite VIP",
+  },
+  {
+    operator: "DraftKings",
+    payoutCapAndBreach: "$1.65M; net payout breach voided; duplicate bets voided",
+    cashOutFinality: "May reverse cash-out settled in error",
+    withdrawalFriction: "Standard verification",
+    vipTiers: "Silver 5,000 / Gold 25,000 / Diamond 90,000 / Onyx 175,000",
+  },
+  {
+    operator: "Caesars",
+    payoutCapAndBreach: "$3M/customer/day; must pay published amount",
+    cashOutFinality: "Barred during palpable error; reversible on error",
+    withdrawalFriction: "May refuse withdrawals 14 days after card deposit; $10k/day wall",
+    vipTiers: "Gold 0 / Platinum 5,000 / Diamond 15,000 / Seven Stars 150,000",
+  },
+  {
+    operator: "BetUS",
+    payoutCapAndBreach: "$200k parlay cap; singles discretionary",
+    cashOutFinality: "Discretionary; 10-25x bonus rollover (5x free-play cap)",
+    withdrawalFriction: "72h hold + method fees",
+    vipTiers: "Volume tiers (public referral outlier)",
+  },
+  {
+    operator: "Underdog",
+    payoutCapAndBreach: "5,000x multiplier; truncates payouts instead of rounding",
+    cashOutFinality: "Reversible on settlement error",
+    withdrawalFriction: "$4/mo dormancy fee after 18 months",
+    vipTiers: "No public loyalty program",
+  },
+  {
+    operator: "Kalshi (Exchange contrast)",
+    payoutCapAndBreach: "Position-limit capped only",
+    cashOutFinality: "Final exchange exit trade",
+    withdrawalFriction: "10-day deposit hold; 90-day single-bank payout pin",
+    vipTiers: "Fee-schedule / LIP institutional model",
+  },
+];
 
 export const metadata: Metadata = {
   title: "Promotions",
@@ -118,6 +173,76 @@ export default async function PromotionsPage({
               ))}
             </ul>
           )}
+
+          {/* Informational House-Rules, Payout Ceilings & Withdrawal-Friction Audit */}
+          <div className="mt-12 space-y-6">
+            <div>
+              <p className="eyebrow mb-2 text-orbital-cyan">
+                Published Operator Rules Reference
+              </p>
+              <h2 className="font-display text-2xl font-bold text-ion-white sm:text-3xl">
+                Sportsbook house-rules, payout ceilings, and withdrawal friction
+              </h2>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ion-2">
+                An informational side-by-side comparison compiled from published and
+                regulator-filed house rules as of November 2026. This table is provided solely
+                for transparency and is not an endorsement or recommendation of any operator.
+                State-specific terms apply.
+              </p>
+            </div>
+
+            <div className="overflow-x-auto rounded-xl border border-titanium bg-carbon/40">
+              <table className="w-full min-w-[760px] text-left text-xs sm:text-sm">
+                <caption className="sr-only">
+                  Sportsbook house-rules comparison across FanDuel, DraftKings, Caesars, BetUS,
+                  Underdog, and Kalshi
+                </caption>
+                <thead className="border-b border-titanium bg-eclipse/80 text-[11px] uppercase tracking-[0.16em] text-ion-2">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-mono font-semibold">
+                      Operator
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-mono font-semibold">
+                      Payout Ceiling &amp; Breach Rule
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-mono font-semibold">
+                      Cash-Out Finality
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-mono font-semibold">
+                      Withdrawal Friction
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-mono font-semibold">
+                      Published VIP Tiers
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-titanium/70 text-ion-1">
+                  {HOUSE_RULES_COMPARISON.map((row) => (
+                    <tr key={row.operator} className="transition-colors hover:bg-eclipse/40">
+                      <th scope="row" className="px-4 py-3.5 font-semibold text-ion-white">
+                        {row.operator}
+                      </th>
+                      <td className="px-4 py-3.5">{row.payoutCapAndBreach}</td>
+                      <td className="px-4 py-3.5">{row.cashOutFinality}</td>
+                      <td className="px-4 py-3.5">{row.withdrawalFriction}</td>
+                      <td className="px-4 py-3.5 text-ion-2">{row.vipTiers}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p className="text-xs leading-relaxed text-ion-3">
+              Informational summary only. Verify current payout caps, rollover requirements,
+              cash-out finality rules, and withdrawal timelines directly inside your state-licensed
+              operator&apos;s published terms before wagering. 21+ where applicable.
+            </p>
+          </div>
+
+          <div className="mt-10 space-y-6">
+            <OfferEmailCaptureBar surface="promotions" />
+            <TonightPrimetimeFastDoors surface="pricing" />
+          </div>
 
           <div className="mt-10 space-y-4">
             <p

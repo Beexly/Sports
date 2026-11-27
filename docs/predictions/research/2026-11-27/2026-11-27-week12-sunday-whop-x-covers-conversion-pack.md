@@ -172,3 +172,52 @@ https://whop.com/checkout/plan_uQBNjfb1VOsWu
 Inspect every timestamped release and public pass on /record before spending a dollar:
 https://www.galaxysportsedge.com/record
 ```
+
+---
+
+## Blast 6: Weekend X / IG House-Rules Transparency Post (Peeling Off Caesars & High-Friction Book Bettors)
+
+**Angle:** Informational house-rules transparency contrasting published payout ceilings, withdrawal friction, and cash-out reversal clauses across major operators, routing frustrated recreational and Caesars bettors into `/promotions`, `/ev`, and the `$0` Free Whop War Room.
+
+**X / IG Copy:**
+```text
+Most NFL bettors compare spreads by half a point and never once read the sportsbook house rules they agreed to before depositing.
+
+A few clauses sitting in plain sight inside published and regulator-filed rules:
+
+- Caesars: May refuse withdrawals for 14 days after a card deposit, enforces a $10k/day deposit + withdrawal wall, and bars cash-out during palpable errors (reversible on error).
+- DraftKings: $1.65M payout ceiling where a net payout breach or duplicate ticket can be VOIDED rather than trimmed.
+- FanDuel, DraftKings, Caesars & Underdog: Published cash-out clauses reserve the right to reverse a cash-out settled in error.
+
+Know the rules before Sunday kickoff. We put the full side-by-side house-rules, payout ceiling, and withdrawal-friction table online for free:
+https://www.galaxysportsedge.com/promotions
+
+If you want to shop lines before kickoff without getting burned by bad pricing, check our free live multi-sport +EV discrepancy scanner:
+https://www.galaxysportsedge.com/ev
+
+And join our $0 Free Whop War Room for pre-inactives Week 12 Sunday injury alerts, Book Consensus Lines, and timestamped public receipts:
+https://whop.com/galaxy-sports-edge/free-war-room/
+```
+
+---
+
+## Blast 7: Settlement-Transparency & North Carolina Pick'em Transition Post (X / Covers / Reddit)
+
+**Angle (Zero Leaked Picks, Zero Fake Banners, Pure Structural Proof):**
+```text
+Two facts most sports bettors only discover AFTER they hit a big ticket:
+
+1) Across hundreds of audited market series, roughly 3 in 5 settlement sources are paywalled, dead, or ambiguous.
+2) If you're in North Carolina playing pick'em ahead of the December 17 Underdog NC exit, shopping regulated books and comparing house rules (payout caps, withdrawal holds, and cash-out reversal clauses) matters more than ever.
+
+We built two free public tools so you never fly blind:
+- Sportsbook House-Rules, Payout-Cap & Withdrawal-Friction Matrix:
+  https://www.galaxysportsedge.com/promotions
+- Live Multi-Sport +EV & Pick'em Discrepancy Scanner (free preview):
+  https://www.galaxysportsedge.com/ev
+- Zero-paywall Merkle-timestamped public ledger (verify every pick & pass yourself):
+  https://www.galaxysportsedge.com/record
+
+Jump into the $0 Free Whop War Room for Week 12 Sunday injury alerts and pre-kickoff receipts:
+https://whop.com/galaxy-sports-edge/free-war-room/
+```

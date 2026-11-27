@@ -22,6 +22,7 @@ import {
   serializeJsonLdForScriptTag,
 } from "@/lib/governance/gse_seo_wcag22_and_posthog_516325_pack";
 import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
+import { OfferEmailCaptureBar } from "@/components/conversion/offer-email-capture-bar";
 import { SingleSlateCard, MembershipPlans } from "./_components/two-door-checkout";
 
 export const dynamic = "force-dynamic";
@@ -350,6 +351,8 @@ export default async function PackagesPage(): Promise<JSX.Element> {
             ))}
           </ol>
         </section>
+
+        <OfferEmailCaptureBar surface="packages" className="mt-12" />
 
         {/* Record link */}
         <section className="mt-16 border border-mineral bg-eclipse p-6 sm:p-8">

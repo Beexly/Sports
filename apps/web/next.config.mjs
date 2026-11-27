@@ -102,6 +102,14 @@ const nextConfig = {
     outputFileTracingIncludes: {
       "/sgp-projections": ["./data/sgp-projections.json"],
       "/stats/**": ["../../data/statking/**/*", "../../data/source-atlas/**/*"],
+      "/stats/injuries": [
+        "../../data/statking/**/*",
+        "../../data/source-atlas/**/*",
+        "../../data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json",
+      ],
+      "/tools/line-movement": [
+        "../../data/engine/week12_sunday_calibrated_sniper_card_2026_11_29.json",
+      ],
       "/admin/statking/**": ["../../data/statking/**/*", "../../data/source-atlas/**/*"],
       "/fable": ["../../docs/fable/**/*"],
       // MEASURED 2026-09-27 on dpl_DU9K91tetxKe8oa5YdLvKBaBRJd7 (the deploy

@@ -1,16 +1,112 @@
 import Link from "next/link";
 import { Shell, Cards, Badge, DataTable, StatusRibbon, BarChart, SectionHeader } from "../_components";
 import { loadPlayers } from "@/lib/statking/product";
+import { loadPublicWeek12Board } from "@/lib/slate/week12-public-board-loader";
+import { OfferEmailCaptureBar } from "@/components/conversion/offer-email-capture-bar";
+
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Player Status & Movement: Injuries, Roles & Trends",
-  description: "Current injury/role status mapped to fantasy impact, plus the players whose usage, role, or trend is moving most: one place for what changed.",
+  description: "Current injury/role status mapped to fantasy impact, live Week 12 Sunday and MNF injury designations, plus the players whose usage, role, or trend is moving most: one place for what changed.",
   alternates: { canonical: "/stats/injuries" },
 };
+
+interface ParsedInjuryEntry {
+  readonly player: string;
+  readonly position: string;
+  readonly status: string;
+}
+
+function parseInjuryLine(raw: string): ParsedInjuryEntry {
+  const match = raw.match(/^(.+?)\s*\(([^)]+)\)\s*:\s*(.+)$/);
+  if (match) {
+    return {
+      player: (match[1] ?? "").trim(),
+      position: (match[2] ?? "").trim().toUpperCase(),
+      status: (match[3] ?? "").trim(),
+    };
+  }
+  const colonIdx = raw.indexOf(":");
+  if (colonIdx !== -1) {
+    return {
+      player: raw.slice(0, colonIdx).trim(),
+      position: "",
+      status: raw.slice(colonIdx + 1).trim(),
+    };
+  }
+  return { player: raw.trim(), position: "", status: "Listed" };
+}
+
+function statusPillClass(status: string): string {
+  const lower = status.toLowerCase();
+  if (lower.includes("out")) return "border-alert/50 bg-alert/15 text-alert";
+  if (lower.includes("injured reserve") || lower === "ir") {
+    return "border-alert/40 bg-eclipse text-ion-1";
+  }
+  if (lower.includes("doubtful")) return "border-caution/60 bg-caution/15 text-caution";
+  return "border-orbital-cyan/40 bg-orbital-cyan/10 text-orbital-cyan";
+}
+
+function summarizeAffectedMarkets(entries: readonly ParsedInjuryEntry[]): string {
+  const groups = new Set<string>();
+  for (const entry of entries) {
+    const pos = entry.position;
+    if (pos === "QB") groups.add("QB passing & team totals");
+    else if (pos === "RB" || pos === "FB") groups.add("RB rushing & receiving shares");
+    else if (pos === "WR" || pos === "TE") groups.add("WR/TE target share & receiving props");
+    else if (pos === "OT" || pos === "G" || pos === "C" || pos === "OL") {
+      groups.add("O-line pass protection & rush lanes");
+    } else if (pos === "CB" || pos === "S") groups.add("Secondary coverage & passing ceilings");
+    else if (pos === "DE" || pos === "DT" || pos === "LB" || pos === "DL") {
+      groups.add("Front-seven pressure & rush defense");
+    }
+  }
+  if (groups.size === 0) return "General roster depth & snap rotation";
+  return Array.from(groups).slice(0, 3).join("; ");
+}
+
+function formatKickoffEt(iso: string, fallbackWeekday: string): string {
+  if (!iso) return fallbackWeekday || "Upcoming";
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return fallbackWeekday || "Upcoming";
+  try {
+    return `${new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    }).format(dt)} ET`;
+  } catch {
+    return fallbackWeekday || iso;
+  }
+}
+
 export default function Page() {
   const players = loadPlayers();
   const flagged = players.filter(p => p.status !== "Active");
   const active = players.filter(p => p.status === "Active");
   const risers = [...players].sort((a, b) => b.trend_score - a.trend_score).slice(0, 15);
+  const week12Board = loadPublicWeek12Board();
+
+  let week12OutCount = 0;
+  let week12DoubtfulCount = 0;
+  let week12QuestionableCount = 0;
+  let week12IrCount = 0;
+
+  for (const game of week12Board.games) {
+    for (const list of Object.values(game.injuries)) {
+      for (const line of list) {
+        const lower = parseInjuryLine(line).status.toLowerCase();
+        if (lower.includes("out")) week12OutCount += 1;
+        else if (lower.includes("doubtful")) week12DoubtfulCount += 1;
+        else if (lower.includes("injured reserve") || lower === "ir") week12IrCount += 1;
+        else week12QuestionableCount += 1;
+      }
+    }
+  }
 
   return (
     <Shell title="Player Status & Movement" eyebrow="What changed">
@@ -21,6 +117,148 @@ export default function Page() {
         { label: "Active", value: active.length },
         { label: "High volatility", value: players.filter(p => p.volatility_score >= 60).length }
       ]} />
+
+      {/* Live Week 12 Sunday & MNF Public Injury Board */}
+      <SectionHeader
+        eyebrow="Live NFL Week 12 Board"
+        title="Live Week 12 Sunday & MNF Injury Report"
+        action={{ label: "Open Free +EV Scanner", href: "/ev" }}
+      />
+      <div className="-mt-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="max-w-3xl text-sm text-ion-1">
+          Team-sorted Out, Doubtful, Questionable, and Injured Reserve designations across all{" "}
+          {week12Board.games.length} upcoming Week 12 Sunday and Monday Night matchups, paired
+          with the position groups and prop markets most exposed to pre-inactives status swings.
+        </p>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <Link
+            href="/packages#sunday-full-slate-pack"
+            className="inline-flex min-h-[38px] items-center rounded-lg border border-gse-gold/60 bg-gse-gold/10 px-3 py-1.5 font-semibold text-gse-gold transition hover:bg-gse-gold hover:text-gse-obsidian"
+          >
+            Sunday Slate Pack ($31.20 w/ SHARP20) -&gt;
+          </Link>
+          <Link
+            href="/ev"
+            className="inline-flex min-h-[38px] items-center rounded-lg border border-orbital-cyan/50 bg-orbital-cyan/10 px-3 py-1.5 font-semibold text-orbital-cyan transition hover:bg-orbital-cyan hover:text-obsidian"
+          >
+            Free Live /ev Scanner -&gt;
+          </Link>
+        </div>
+      </div>
+
+      {week12Board.games.length > 0 ? (
+        <>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="border border-mineral bg-eclipse p-3.5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ion-2">Matchups Tracked</p>
+              <p className="mt-1 font-numerals text-2xl font-bold tabular-nums text-ion-white">{week12Board.games.length}</p>
+            </div>
+            <div className="border border-alert/40 bg-eclipse p-3.5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-alert">Out / Injured Reserve</p>
+              <p className="mt-1 font-numerals text-2xl font-bold tabular-nums text-ion-white">
+                {week12OutCount} Out / {week12IrCount} IR
+              </p>
+            </div>
+            <div className="border border-orbital-cyan/40 bg-eclipse p-3.5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-orbital-cyan">Questionable / Doubtful</p>
+              <p className="mt-1 font-numerals text-2xl font-bold tabular-nums text-ion-white">
+                {week12QuestionableCount} Q / {week12DoubtfulCount} D
+              </p>
+            </div>
+            <div className="border border-mineral bg-eclipse p-3.5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ion-2">Board Snapshot (UTC)</p>
+              <p className="mt-1 font-mono text-xs font-semibold text-ion-1">
+                {week12Board.generatedAtUtc ?? "Current Week 12 feed"}
+              </p>
+            </div>
+          </div>
+
+          <div
+            data-testid="week12-live-injury-board"
+            className="grid gap-4 lg:grid-cols-2"
+          >
+            {week12Board.games.map((game) => {
+              const teamKeys = Object.keys(game.injuries).sort((a, b) => {
+                if (a === game.awayTeam) return -1;
+                if (b === game.awayTeam) return 1;
+                return a.localeCompare(b);
+              });
+              const allParsed = teamKeys.flatMap((team) =>
+                (game.injuries[team] ?? []).map(parseInjuryLine),
+              );
+              const marketExposure = summarizeAffectedMarkets(allParsed);
+
+              return (
+                <article
+                  key={game.matchup}
+                  className="flex flex-col gap-3 rounded-lg border border-mineral bg-eclipse p-4"
+                >
+                  <header className="flex flex-wrap items-center justify-between gap-2 border-b border-mineral/80 pb-2.5">
+                    <div>
+                      <h3 className="font-display text-lg font-bold text-ion-white">
+                        {game.awayTeam} @ {game.homeTeam}
+                      </h3>
+                      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ion-2">
+                        {formatKickoffEt(game.commenceTimeUtc, game.weekday)} ·{" "}
+                        {game.environment === "indoor_dome" ? "Indoor Dome" : "Outdoors"}
+                      </p>
+                    </div>
+                    <span className="rounded border border-mineral bg-carbon px-2 py-1 font-mono text-[11px] text-ion-1">
+                      {allParsed.length} listed
+                    </span>
+                  </header>
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {teamKeys.map((team) => {
+                      const items = (game.injuries[team] ?? []).map(parseInjuryLine);
+                      return (
+                        <div key={team} className="space-y-2">
+                          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-orbital-cyan">
+                            {team} ({items.length})
+                          </p>
+                          <ul className="space-y-1.5">
+                            {items.map((entry, idx) => (
+                              <li
+                                key={`${team}-${entry.player}-${idx}`}
+                                className="flex items-center justify-between gap-2 rounded border border-mineral/70 bg-carbon/60 px-2.5 py-1.5 text-xs"
+                              >
+                                <span className="min-w-0 truncate text-ion-white">
+                                  {entry.player}
+                                  {entry.position ? (
+                                    <span className="ml-1 font-mono text-[11px] text-ion-2">
+                                      ({entry.position})
+                                    </span>
+                                  ) : null}
+                                </span>
+                                <span
+                                  className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${statusPillClass(entry.status)}`}
+                                >
+                                  {entry.status}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <p className="mt-auto border-t border-mineral/70 pt-2.5 text-xs text-ion-2">
+                    <span className="font-semibold text-ion-1">Position &amp; prop exposure:</span>{" "}
+                    {marketExposure}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </>
+      ) : (
+        <p className="border border-mineral bg-eclipse/40 px-4 py-4 text-sm text-ion-1">
+          Live Week 12 injury designations are refreshing. Check back ahead of Sunday inactives.
+        </p>
+      )}
+
+      <OfferEmailCaptureBar surface="injuries" />
 
       <SectionHeader eyebrow="Status" title="Injury &amp; role status" />
       <p className="-mt-4 text-sm text-ion-1">
@@ -34,7 +272,7 @@ export default function Page() {
               <p className="text-alert font-semibold text-sm mb-1">{String(p.status ?? "")}</p>
               <p className="text-ion-white font-semibold">{p.name}</p>
               <p className="text-xs text-ion-2 mb-2">{p.team} · {p.position}</p>
-              {/* Bars measure magnitude, not danger — neutral fill; the alert
+              {/* Bars measure magnitude, not danger - neutral fill; the alert
                   tone stays on the status label and card border, where the
                   semantics actually live. */}
               <BarChart items={[

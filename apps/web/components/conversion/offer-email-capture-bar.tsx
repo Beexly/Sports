@@ -1,0 +1,173 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { capturePostHogEvent } from "@/lib/telemetry/posthog-client";
+
+export interface OfferEmailCaptureBarProps {
+  readonly surface: string;
+  readonly className?: string;
+}
+
+/**
+ * Single-field offer-driven email capture wired to POST /api/email-capture.
+ * Concrete value framing (injury alerts + SHARP20 offer + live +EV drops),
+ * >=44px touch targets, accessible labels, zero percentages, zero em-dashes.
+ */
+export function OfferEmailCaptureBar({
+  surface,
+  className = "",
+}: OfferEmailCaptureBarProps): JSX.Element {
+  const [email, setEmail] = useState("");
+  const [consented, setConsented] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [captured, setCaptured] = useState(false);
+
+  const emailId = `offer-email-${surface}`;
+  const consentId = `offer-consent-${surface}`;
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>): Promise<void> {
+    e.preventDefault();
+    setErrorMsg(null);
+
+    const trimmed = email.trim().toLowerCase();
+    if (!trimmed || !trimmed.includes("@") || !trimmed.includes(".")) {
+      setErrorMsg("Enter a valid email address to receive alerts and offers.");
+      return;
+    }
+    if (!consented) {
+      setErrorMsg("Please check the consent box so we can send alerts and offer notices.");
+      return;
+    }
+
+    setSubmitting(true);
+    capturePostHogEvent("offer_email_submitted", { surface });
+
+    try {
+      const res = await fetch("/api/email-capture", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: trimmed }),
+      });
+      const data = (await res.json().catch(() => null)) as
+        | { ok?: boolean; error?: string }
+        | null;
+
+      if (!res.ok || !data?.ok) {
+        setErrorMsg(data?.error || "Could not save your email right now. Please try again.");
+        setSubmitting(false);
+        return;
+      }
+
+      capturePostHogEvent("offer_email_captured", { surface });
+      setCaptured(true);
+      setEmail("");
+    } catch {
+      setErrorMsg("Network error while saving your email. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <section
+      data-testid={`offer-email-capture-bar-${surface}`}
+      aria-label="Week 12 Injury Alerts and Offer Sign-Up"
+      className={`w-full rounded-2xl border border-gse-gold/45 bg-gse-obsidian p-5 text-gse-white shadow-xl sm:p-6 ${className}`.trim()}
+    >
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="max-w-xl">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-gse-cyan">
+            Pre-Inactives Alerts &amp; Instant Offer Access
+          </p>
+          <p className="mt-1.5 text-sm font-medium leading-6 text-gse-white sm:text-base">
+            Get Week 12 Sunday pre-inactives injury alerts + instant{" "}
+            <strong className="text-gse-gold">SHARP20</strong> ($31.20 Sunday Pack) &amp; live +EV
+            drop notifications.
+          </p>
+        </div>
+
+        {captured ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex flex-col gap-2 rounded-xl border border-gse-cyan/50 bg-gse-cyan/10 px-4 py-3 text-sm text-gse-white lg:max-w-md"
+          >
+            <p className="font-semibold text-gse-cyan">
+              You are on the Week 12 alert list.
+            </p>
+            <p className="text-xs leading-5 text-ion-1">
+              Use code <strong className="text-gse-gold">SHARP20</strong> at checkout to drop the
+              $39 Credit-Back Sunday Pack to $31.20, or inspect free live edges now.
+            </p>
+            <div className="mt-1 flex flex-wrap gap-3 text-xs font-semibold">
+              <Link
+                href="/packages#sunday-full-slate-pack"
+                className="inline-flex min-h-[36px] items-center text-gse-gold underline underline-offset-4 hover:text-gse-white"
+              >
+                Open Sunday Pack ($31.20) -&gt;
+              </Link>
+              <Link
+                href="/ev"
+                className="inline-flex min-h-[36px] items-center text-gse-cyan underline underline-offset-4 hover:text-gse-white"
+              >
+                Open Free /ev Scanner -&gt;
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} noValidate className="w-full max-w-xl space-y-3">
+            <div className="flex flex-col gap-2.5 sm:flex-row">
+              <label htmlFor={emailId} className="sr-only">
+                Email address for Week 12 injury alerts and SHARP20 offer
+              </label>
+              <input
+                id={emailId}
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@domain.com"
+                className="min-h-[46px] flex-1 rounded-xl border border-gse-border bg-gse-surface px-4 py-2.5 text-sm text-gse-white placeholder:text-ion-3 focus:border-gse-cyan focus:outline-none focus:ring-2 focus:ring-gse-cyan/40"
+              />
+              <button
+                type="submit"
+                disabled={submitting}
+                className="inline-flex min-h-[46px] shrink-0 items-center justify-center rounded-xl bg-gse-gold px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-gse-obsidian transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {submitting ? "Sending..." : "Get Alerts + SHARP20"}
+              </button>
+            </div>
+
+            <label
+              htmlFor={consentId}
+              className="flex min-h-[44px] cursor-pointer items-start gap-2.5 text-xs leading-5 text-ion-2"
+            >
+              <input
+                id={consentId}
+                name="offerConsent"
+                type="checkbox"
+                checked={consented}
+                onChange={(e) => setConsented(e.target.checked)}
+                className="mt-0.5 h-5 w-5 shrink-0 rounded border-gse-border bg-gse-surface accent-gse-gold"
+              />
+              <span>
+                Yes, email me Week 12 pre-inactives injury alerts, SHARP20 Sunday Pack offers, and
+                live +EV scanner notifications. Unsubscribe anytime.
+              </span>
+            </label>
+
+            {errorMsg ? (
+              <p role="alert" aria-live="polite" className="text-xs font-medium text-alert">
+                {errorMsg}
+              </p>
+            ) : null}
+          </form>
+        )}
+      </div>
+    </section>
+  );
+}

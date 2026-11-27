@@ -45,7 +45,7 @@ export const NFL_2026_SCHEDULE_WINDOWS: readonly ScheduledSlateWindow[] = [
     slateKey: "week-12-sunday",
     slateLabel: "Week 12 Sunday Main Slate",
     primetimeLabel: "Sunday Nov 29 Full Board (10 Games) + MNF CAR @ TB",
-    tnfMatchup: "DEN @ PIT (Black Friday - In Progress)",
+    tnfMatchup: "DEN @ PIT (Black Friday)",
     tnfKickoffIso: "2026-11-27T20:00:00Z",
     sundayMainDateLabel: "Sun Nov 29 - Mon Nov 30",
     mnfMatchup: "CAR @ TB (MNF Nov 30)",

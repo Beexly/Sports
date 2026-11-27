@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import { getPackageBySlug } from "@/lib/packages/catalog";
+import { resolveStorefrontPackCopy } from "@/lib/packages/slate-aware-copy";
 import { getSingleSlateOffer, singleSlateCheckoutAvailability } from "@/lib/packages/two-door-offers";
 import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
 import { scrubOfferingCopy } from "@/lib/packages/copy-fence";
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!rawPkg) {
     return { title: { absolute: "Package Not Found | Galaxy Sports Edge" } };
   }
-  const pkg = scrubOfferingCopy(rawPkg);
+  const pkg = scrubOfferingCopy(resolveStorefrontPackCopy(rawPkg));
   return {
     title: `${pkg.title} | GSE Pick Packages`,
     description: pkg.description,
@@ -228,7 +229,7 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
 
   // ── Legacy catalog / specialty packs: existing Stripe unlock flow,
   //    with record banners scrubbed from every rendered surface. ──
-  const pkg = scrubOfferingCopy(rawPkg);
+  const pkg = scrubOfferingCopy(resolveStorefrontPackCopy(rawPkg));
   const sessionId = typeof searchParams.session_id === "string" ? searchParams.session_id : undefined;
   const whopToken = typeof searchParams.whop_token === "string" ? searchParams.whop_token : undefined;
 

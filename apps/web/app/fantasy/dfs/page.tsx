@@ -5,6 +5,7 @@ import { loadDfsSalaries } from "@/lib/dfs/salaries";
 import { loadCurrentDfsSlate } from "@/lib/fantasy/dfs-current-slate";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 import { LIVE_PACKAGE_CATALOG, getPackageBySlug } from "@/lib/packages/catalog";
+import { applyStorefrontPackCopy } from "@/lib/packages/slate-aware-copy";
 import {
   formatWindowSlotLabel,
   getActiveUpcomingWriteups,
@@ -60,11 +61,15 @@ export default async function DfsSuitePage() {
       ? `No licensed salary feed is connected. Role shares and slate projections are active below with availability verified ahead of kickoff. ${measuredCopy}`
       : `DFS salary board pricing is gated to active Fantasy, Pro, and DFS Pack members. ${measuredCopy}`;
 
-  const dfsPackage = getPackageBySlug("week8-all-access") ?? LIVE_PACKAGE_CATALOG[4]!;
-  const standaloneDfsPackage =
+  const dfsPackage =
+    applyStorefrontPackCopy([
+      getPackageBySlug("week8-all-access") ?? LIVE_PACKAGE_CATALOG[4]!,
+    ])[0]!;
+  const standaloneDfsPackage = applyStorefrontPackCopy([
     LIVE_PACKAGE_CATALOG.find((p) => p.slug === "redzone-dfs-pro-pack") ??
-    getPackageBySlug("sgp-correlation-basket") ??
-    LIVE_PACKAGE_CATALOG[2]!;
+      getPackageBySlug("sgp-correlation-basket") ??
+      LIVE_PACKAGE_CATALOG[2]!,
+  ])[0]!;
   const expandedSunMonDfsPackage = getPackageBySlug("week8-sun-mon-dfs-expanded-pack");
 
   return (

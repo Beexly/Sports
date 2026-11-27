@@ -59,6 +59,19 @@ export interface PickPackageOffering {
   forSale?: boolean;
   whopProductId?: string;
   telegramChannelId?: string;
+  /**
+   * Copy used once the slate's primetime kickoff has passed. Any public
+   * surface must stop promising pregame deliverables for a started game, so a
+   * pack that borders the primetime game carries an honest post-kickoff
+   * variant. Resolved by `applyStorefrontPackCopy` in slate-aware-copy.ts.
+   */
+  postKickoff?: {
+    readonly title?: string;
+    readonly subtitle?: string;
+    readonly description?: string;
+    readonly highlights?: readonly string[];
+    readonly badge?: string;
+  };
 }
 
 export interface SpecialtyPackTier extends PickPackageOffering {
@@ -77,7 +90,7 @@ export interface SpecialtyPackTier extends PickPackageOffering {
 }
 
 const WEEK11_SLATE_WINDOW_LABEL =
-  "Week 12 Black Friday & Sunday - DEN @ PIT Today 2:00 PM CT + Thanksgiving Recap + Sunday Main";
+  "Week 12 Black Friday & Sunday - DEN @ PIT + Thanksgiving Recap + Sunday Main";
 
 export const WEEK8_GAME_DAY_CATALOG_METADATA = {
   asOfCt: "2026-11-27T10:15:00-06:00",
@@ -167,7 +180,7 @@ export const WEEK11_WHOP_SKU_LADDER: readonly WhopLadderSku[] = [
     cadence: "one-time",
     badge: "Black Friday DEN @ PIT",
     summary:
-      "Black Friday DEN @ PIT (Today 3:00 PM ET Prime Video) Stage-5 Sniper, 360 props & DraftKings Showdown core, with verified Thanksgiving 2-0 Merkle Sniper results on /record.",
+      "Black Friday DEN @ PIT Stage-5 Sniper, 360 props & DraftKings Showdown core, with verified Thanksgiving 2-0 Merkle Sniper results on /record.",
   },
   {
     slug: "sunday-full-slate-pack",
@@ -241,7 +254,7 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     subtitle:
       "Week 12 Black Friday DEN @ PIT & Sunday Main Slate Spread, Moneyline, 1Q/1H Script & Kicking FGM Calls",
     description:
-      "Complete Week 12 NFL card covering Black Friday DEN @ PIT (Today 3:00 PM ET) and Sunday Main Slate matchups, aligned with the 30-Day Positive-CLV Pledge. The verified record is recomputed from the settlement database and lives at /record.",
+      "Complete Week 12 NFL card covering Black Friday DEN @ PIT ({{PRIMETIME}}) and Sunday Main Slate matchups, aligned with the 30-Day Positive-CLV Pledge. The verified record is recomputed from the settlement database and lives at /record.",
     windowSlot: "SUN_MAIN",
     standardPriceCents: 3900,
     creditBackPriceCents: null,
@@ -250,11 +263,24 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     stripeLookupKey: "gse-pack-sunday-nfl-5pct-slate",
     gamesCount: 13,
     highlights: [
-      "Black Friday DEN @ PIT (Today 3:00 PM ET) & Week 12 Sunday Game Calls",
+      "Black Friday DEN @ PIT ({{PRIMETIME}}) & Week 12 Sunday Game Calls",
       "1Q / 1H / 2Q Opening Script Derivatives + Team Total Over/Under Calls",
       "Kicking & Special Teams Suite: Red-Zone Stall Field Goals Made Reads",
     ],
     badge: "WEEK 12 BLACK FRIDAY & SUNDAY - $39",
+    postKickoff: {
+      title: "Week 12 Sunday Slate Best Bets Pack (10 Games + MNF CAR @ TB)",
+      subtitle:
+        "Week 12 Sunday Main Slate Spread, Moneyline, 1Q/1H Script & Kicking FGM Calls",
+      description:
+        "Complete Week 12 Sunday NFL card (Sun Nov 29 - Mon Nov 30), aligned with the 30-Day Positive-CLV Pledge. Black Friday DEN @ PIT has kicked off and is no longer covered by this pack. The verified record is recomputed from the settlement database and lives at /record.",
+      highlights: [
+        "Week 12 Sunday Nov 29 Game Calls (10 Games) + MNF CAR @ TB",
+        "1Q / 1H / 2Q Opening Script Derivatives + Team Total Over/Under Calls",
+        "Kicking & Special Teams Suite: Red-Zone Stall Field Goals Made Reads",
+      ],
+      badge: "WEEK 12 SUNDAY MAIN SLATE - $39",
+    },
     includesProps: true,
     includesSgp: false,
     includesDfs: false,
@@ -268,7 +294,7 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     subtitle:
       "Black Friday DEN @ PIT & Week 12 Sunday Skill/QB Props, Anytime TDs, IDP & 2-Leg Parlays",
     description:
-      "Built for Week 12 Black Friday DEN @ PIT (Today 3:00 PM ET) and Sunday Main Slate (following Thanksgiving holiday coverage). Unlocks top-rated Skill and QB Player Props, Giveaway-Anchor + High-Confidence 2-Leg Plus-Money Parlays, Anytime TDs, and IDP reads.",
+      "Built for Week 12 Black Friday DEN @ PIT ({{PRIMETIME}}) and Sunday Main Slate (following Thanksgiving holiday coverage). Unlocks top-rated Skill and QB Player Props, Giveaway-Anchor + High-Confidence 2-Leg Plus-Money Parlays, Anytime TDs, and IDP reads.",
     windowSlot: "SUN_MAIN",
     standardPriceCents: 2900,
     creditBackPriceCents: null,
@@ -283,6 +309,17 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
       "Pre-Kickoff Inactive Pivots + Killed-Trap Exclusions Listed Clearly",
     ],
     badge: "PROPS - ANYTIME TD - PARLAYS - $29",
+    postKickoff: {
+      subtitle: "Week 12 Sunday Skill/QB Props, Anytime TDs, IDP & 2-Leg Parlays",
+      description:
+        "Built for the Week 12 Sunday Main Slate (Sun Nov 29 - Mon Nov 30). Black Friday DEN @ PIT has kicked off and is no longer covered by this pack. Unlocks top-rated Skill and QB Player Props, Giveaway-Anchor + High-Confidence 2-Leg Plus-Money Parlays, Anytime TDs, and IDP reads.",
+      highlights: [
+        "Sunday Skill, QB & Role Replacement Player Props",
+        "Giveaway-Anchor x High-Confidence Plus-Money 2-Leg Parlay Baskets",
+        "Defense & IDP Pack: Linebacker Tackle-Funnel & Edge Rush Sack Props",
+        "Pre-Kickoff Inactive Pivots + Killed-Trap Exclusions Listed Clearly",
+      ],
+    },
     includesProps: true,
     includesSgp: true,
     includesDfs: false,
@@ -309,6 +346,15 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
       "Complete Active-Player Pool with OUT/IR Exclusions Verified Pre-Kickoff",
     ],
     badge: "REDZONE STANDALONE DFS - $39.99",
+    postKickoff: {
+      description:
+        "Complete Week 12 Sunday Daily Fantasy (DFS) package for the Sunday Main builds (Sun Nov 29 - Mon Nov 30). Includes Optimal Cash and GPP lineups plus our injury-audited active player pool. Black Friday DEN @ PIT has kicked off, so its Showdown slate is no longer part of this pack.",
+      highlights: [
+        "Sunday Classic Optimal Lineups (Cash + GPP)",
+        "14-Player Position Core Pool with Active Snap-Share & Role Audits",
+        "Complete Active-Player Pool with OUT/IR Exclusions Verified Pre-Kickoff",
+      ],
+    },
     includesProps: false,
     includesSgp: false,
     includesDfs: true,
@@ -322,7 +368,7 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     subtitle:
       "Every Week 12 Pack Included + 30-Day Positive-CLV Pledge Alignment",
     description:
-      "Unlock every active Week 12 pack in one click covering Black Friday DEN @ PIT (Today 3:00 PM ET) and the Sunday Main Slate (building on our Week 12 Thanksgiving holiday slate): Props, Plus-Money Parlays, Defense/IDP, Anytime TDs, Kicking/1Q/1H, and full RedZone DFS. Verified record lives at /record.",
+      "Unlock every active Week 12 pack in one click covering Black Friday DEN @ PIT ({{PRIMETIME}}) and the Sunday Main Slate (building on our Week 12 Thanksgiving holiday slate): Props, Plus-Money Parlays, Defense/IDP, Anytime TDs, Kicking/1Q/1H, and full RedZone DFS. Verified record lives at /record.",
     windowSlot: "WEEKLY_PASS",
     standardPriceCents: 4900,
     creditBackPriceCents: null,
@@ -331,11 +377,21 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     stripeLookupKey: "gse-pack-week8-all-access",
     gamesCount: 13,
     highlights: [
-      "Active Week 12 Slate: Black Friday DEN @ PIT (Today 3:00 PM ET) + Sunday Main",
+      "Active Week 12 Slate: Black Friday DEN @ PIT ({{PRIMETIME}}) + Sunday Main",
       "Every Pack Included: Main Lines, Skill/QB Props, 2-Leg Parlays, IDP, Anytime TD & 1Q/1H",
       "Full RedZone DFS Included: Black Friday Showdown (#157076) + Sunday Optimal Lineups",
     ],
     badge: "WEEK 12 ALL-ACCESS VIP - FULL SLATE + DFS",
+    postKickoff: {
+      title: "Week 12 Sunday All-Access Bundle (Sunday Card + DFS + Every Pack)",
+      description:
+        "Unlock every active Week 12 Sunday pack in one click, covering the Sunday Main Slate (Sun Nov 29 - Mon Nov 30) and MNF CAR @ TB: Props, Plus-Money Parlays, Defense/IDP, Anytime TDs, Kicking/1Q/1H, and full RedZone DFS. Black Friday DEN @ PIT has kicked off and is no longer covered. Verified record lives at /record.",
+      highlights: [
+        "Active Week 12 Slate: Sunday Nov 29 Main (10 Games) + MNF CAR @ TB",
+        "Every Pack Included: Main Lines, Skill/QB Props, 2-Leg Parlays, IDP, Anytime TD & 1Q/1H",
+        "Full RedZone DFS Included: Sunday Optimal Lineups + Core Pool",
+      ],
+    },
     includesProps: true,
     includesSgp: true,
     includesDfs: true,

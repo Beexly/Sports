@@ -2,6 +2,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { sendTelegramMessage } from "@/lib/integrations/telegram";
 import { LIVE_PACKAGE_CATALOG } from "@/lib/packages/catalog";
+import { applyStorefrontPackCopy } from "@/lib/packages/slate-aware-copy";
 import { LIVE_SLATE_COACH_WRITEUPS, LIVE_WEEK8_2026_BOARD } from "@/lib/writeups/coach-writeup-engine";
 import { verifyPackagePurchase } from "@/lib/packages/verify-purchase";
 
@@ -147,7 +148,7 @@ export async function POST(req: Request) {
       }
 
       case "/packages": {
-        const packageList = LIVE_PACKAGE_CATALOG.map((p) => {
+        const packageList = applyStorefrontPackCopy(LIVE_PACKAGE_CATALOG).map((p) => {
           const price = (p.standardPriceCents / 100).toFixed(2);
           return `• *${p.title}* ($${price})\n  ${p.description}\n  👉 https://www.galaxysportsedge.com/packages/${p.slug}`;
         }).join("\n\n");

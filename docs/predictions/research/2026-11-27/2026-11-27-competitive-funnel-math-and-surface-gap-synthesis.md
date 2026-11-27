@@ -66,3 +66,20 @@ Per Task 8's backlog audit and GSE's Uncompressed-Intelligence Zero-Waste Doctri
 | **Kalshi** (Exchange contrast) | Position-limit capped only | Final exchange exit trade | `10-day` deposit lock; `90-day` single-bank payout pin | Fee-schedule / LIP institutional model |
 
 *(All terms cited from public regulator-filed or published operator rules as of Nov 2026; state-specific variants apply.)*
+
+---
+
+## 4. Addendum: PR #1310 Clean Scientific & Commercial Takeaways (2026-11-27)
+
+> **Governance Decision:** Keep `PR #1310` (`intel/2026-11-27-plus`) **unmerged** as an external archive because it contains WAF-bypass scripts (`waf_bypass`, `caesars_break`, `underdog_pickem`), Polymarket rebate modules (`polymarket-hold`), and 19 MB binary SQLite databases. Extract strictly the verified empirical findings below:
+
+1. **Empirical Vindication of GSE's Reasoning Doctrine (Static Prop Formula vs Correlation):**
+   - On `n = 225` crc32-split out-of-sample holdout legs (`1,200` settled props, `573` priced), standalone static prop pricing lost cleanly to the market (`Brier 0.159` vs market `0.0024`). This confirms why GSE keeps standalone normal yardage models strictly gated (`RD_ONLY_NEEDS_HOLDOUT`) and refuses to price straight single-leg props off naive mean formulas.
+   - By contrast, **game-script correlation (`pass% + rush%` `phi = +0.369`)** and **market hold dispersion (`4.44%` median vs `2.02%` p10)** confirm exactly where structural edge lives: **correlated SGP/script modeling, soft-book/line-shopping discrepancy scanning (`/ev`), and pass discipline**.
+2. **Settlement-Source Transparency Wedge:**
+   - Across `560` audited market series, only `41.4%` of settlement sources are publicly fetchable (`28.4%` paywalled, `14.1%` dead, `44.6%` ambiguous by construction).
+   - GSE's public, zero-paywall Merkle commitment (`/record` + `/api/proof/receipts` with self-verifiable `sha256("leaf:" + pickId + ":" + payload)`) is a stark trust differentiator — highlight this directly on X, Covers, and Whop.
+3. **Time-Bound Audience Acquisition Window (`2026-12-17` Underdog North Carolina Exit):**
+   - Displaced North Carolina pick'em players ahead of Underdog's scheduled `2026-12-17` NC exit are actively looking for alternative multi-book +EV scanning and transparent NFL boards. Target NC football forums/X with `/ev` + `/promotions` (house-rules matrix) + `$0` Free Whop War Room.
+4. **Promo-Math Realism:**
+   - A nominal free bet at evens clears `-0.5%` after `2%` exchange commission; market-making LIP incentives tested negative EV at `6%` adverse selection across `186` markets. Focus GSE engineering capital strictly on customer-converting surfaces, live +EV discrepancy detection, correlated SGP/game-script reasoning, and verified Merkle settlement receipts.

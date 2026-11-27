@@ -4,6 +4,7 @@ import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { Footer } from "@/components/ui/footer";
 import { orderPacksForStorefront, upcomingOnly } from "@/components/packages/storefront-order";
 import { LIVE_PACKAGE_CATALOG } from "@/lib/packages/catalog";
+import { applyStorefrontPackCopy } from "@/lib/packages/slate-aware-copy";
 import { getActiveUpcomingWriteups } from "@/lib/writeups/coach-writeup-engine";
 import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 import { loadDoctrineBoard } from "@/lib/board/doctrine-loader";
@@ -56,7 +57,7 @@ const TRUST_LINKS = [
 ] as const;
 
 export default async function HomePage(): Promise<JSX.Element> {
-  const packs = orderPacksForStorefront(LIVE_PACKAGE_CATALOG);
+  const packs = applyStorefrontPackCopy(orderPacksForStorefront(LIVE_PACKAGE_CATALOG));
   const writeups = upcomingOnly(getActiveUpcomingWriteups());
   // STALENESS_LAW (WP-5): the front door carries the same two-doctrines board
   // as /board and /picks. PASS-only is a proud state, never an error page.
