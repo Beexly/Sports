@@ -1,0 +1,251 @@
+{
+  "schema": "gse.pregame_consistency_gate.v1",
+  "generated_at_utc": "2026-11-27T22:08:52Z",
+  "season": 2026,
+  "week": 12,
+  "phase": "pre_slate",
+  "offline": false,
+  "strict": false,
+  "passed": true,
+  "invariants_passed": 8,
+  "invariants_total": 10,
+  "blocking_failures": [],
+  "nonblocking_advisory_flags": [
+    "inv_04_regime_drift_and_intercept_clustering",
+    "inv_05_prop_conservation_1qb_per_team"
+  ],
+  "advisories": [
+    "KEY_INACTIVE_EXPOSURE:13",
+    "REGIME_DRIFT_INTERCEPT_CLUSTER_DETECTED:5/5_indoor_dome_p_span=0.0042",
+    "DUPLICATE_QB1_CONSERVATION_VIOLATION:{'BAL@HOU:BAL': ['Jacoby Brissett', 'Tyler Huntley'], 'NYG@IND:NYG': ['J.J. McCarthy', 'Jameis Winston']}",
+    "MARKET_ORIGIN_CONFLICTS:BAL@HOU:BAL +6.5"
+  ],
+  "expected_merkle_root": "0bb37e67b856174e5800361af633e177b6c65cb0bb5d467dba03be08caaf830e",
+  "invariants": {
+    "inv_01_structure_and_merkle_parity": {
+      "id": "inv_01_structure_and_merkle_parity",
+      "passed": true,
+      "blocking": true,
+      "advisories": [],
+      "details": {
+        "checks_passed": 10,
+        "checks_total": 10
+      }
+    },
+    "inv_02_live_roster_and_t90_inactives": {
+      "id": "inv_02_live_roster_and_t90_inactives",
+      "passed": true,
+      "blocking": false,
+      "advisories": [
+        "KEY_INACTIVE_EXPOSURE:13"
+      ],
+      "details": {
+        "source": "live_espn_summary",
+        "age_minutes": 0.0,
+        "max_allowed_minutes": 1440.0,
+        "matchups_checked": 5,
+        "key_out_alerts": [
+          "NYG@IND:IND:Jalen Travis(OT)=Out",
+          "NYG@IND:IND:Charvarius Ward(CB)=Out",
+          "ATL@MIN:MIN:Isaiah Rodgers(CB)=Out",
+          "ATL@MIN:MIN:Christian Darrisaw(OT)=Out",
+          "ATL@MIN:MIN:Jordan Addison(WR)=Out",
+          "ATL@MIN:ATL:Zachariah Branch(WR)=Out",
+          "ATL@MIN:ATL:Jahan Dotson(WR)=Out",
+          "ATL@MIN:ATL:Billy Bowman Jr.(CB)=Out",
+          "BAL@HOU:HOU:Kayshon Boutte(WR)=Out",
+          "NE@LAC:NE:Carlton Davis III(CB)=Out",
+          "NE@LAC:NE:A.J. Brown(WR)=Out",
+          "WAS@ARI:ARI:Carson Beck(QB)=Out",
+          "WAS@ARI:WAS:Amik Robertson(CB)=Out"
+        ]
+      }
+    },
+    "inv_03_live_ml_spread_shin_origin": {
+      "id": "inv_03_live_ml_spread_shin_origin",
+      "passed": true,
+      "blocking": false,
+      "advisories": [],
+      "details": {
+        "source": "live_espn_pickcenter",
+        "card_matchups_count": 5,
+        "card_matchups_with_ml": 5,
+        "total_games_quoted": 5
+      }
+    },
+    "inv_04_regime_drift_and_intercept_clustering": {
+      "id": "inv_04_regime_drift_and_intercept_clustering",
+      "passed": false,
+      "blocking": false,
+      "advisories": [
+        "REGIME_DRIFT_INTERCEPT_CLUSTER_DETECTED:5/5_indoor_dome_p_span=0.0042"
+      ],
+      "details": {
+        "plays_count": 5,
+        "dominant_env": "indoor_dome",
+        "dominant_env_share": 1.0,
+        "p_mean_span": 0.0042,
+        "clustered": true
+      }
+    },
+    "inv_05_prop_conservation_1qb_per_team": {
+      "id": "inv_05_prop_conservation_1qb_per_team",
+      "passed": false,
+      "blocking": false,
+      "advisories": [
+        "DUPLICATE_QB1_CONSERVATION_VIOLATION:{'BAL@HOU:BAL': ['Jacoby Brissett', 'Tyler Huntley'], 'NYG@IND:NYG': ['J.J. McCarthy', 'Jameis Winston']}"
+      ],
+      "details": {
+        "prop_rows": 55,
+        "duplicate_qb1_teams": {
+          "BAL@HOU:BAL": [
+            "Jacoby Brissett",
+            "Tyler Huntley"
+          ],
+          "NYG@IND:NYG": [
+            "J.J. McCarthy",
+            "Jameis Winston"
+          ]
+        },
+        "quantile_errors": []
+      }
+    },
+    "inv_06_unified_5layer_stack_evaluation": {
+      "id": "inv_06_unified_5layer_stack_evaluation",
+      "passed": true,
+      "blocking": false,
+      "advisories": [
+        "MARKET_ORIGIN_CONFLICTS:BAL@HOU:BAL +6.5"
+      ],
+      "details": {
+        "evaluated_count": 5,
+        "approved_count": 5,
+        "market_origin_conflicts": [
+          "BAL@HOU:BAL +6.5"
+        ],
+        "demoted_to_pass": [],
+        "receipts": [
+          {
+            "pickId": "w12_sun_2026_12_ne_lac_spread",
+            "matchup": "NE@LAC",
+            "selection": "NE -2.5",
+            "decision": "APPROVED",
+            "confidence_100": "59/100",
+            "kelly_fraction": 0.0338,
+            "coherence_status": "SITUATIONAL_ONLY",
+            "vetoes": [],
+            "warnings": [],
+            "effective_p_low_90": 0.5729,
+            "ml_vs_spread_gap_pts": 0.0
+          },
+          {
+            "pickId": "w12_sun_2026_12_nyg_ind_spread",
+            "matchup": "NYG@IND",
+            "selection": "NYG -6",
+            "decision": "APPROVED",
+            "confidence_100": "59/100",
+            "kelly_fraction": 0.0338,
+            "coherence_status": "SITUATIONAL_ONLY",
+            "vetoes": [],
+            "warnings": [
+              "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
+            ],
+            "effective_p_low_90": 0.5718,
+            "ml_vs_spread_gap_pts": 2.5
+          },
+          {
+            "pickId": "w12_sun_2026_12_atl_min_spread",
+            "matchup": "ATL@MIN",
+            "selection": "ATL +7",
+            "decision": "APPROVED",
+            "confidence_100": "60/100",
+            "kelly_fraction": 0.0306,
+            "coherence_status": "SITUATIONAL_ONLY",
+            "vetoes": [],
+            "warnings": [],
+            "effective_p_low_90": 0.5717,
+            "ml_vs_spread_gap_pts": -2.0
+          },
+          {
+            "pickId": "w12_sun_2026_12_was_ari_spread",
+            "matchup": "WAS@ARI",
+            "selection": "WAS -6.5",
+            "decision": "APPROVED",
+            "confidence_100": "60/100",
+            "kelly_fraction": 0.0304,
+            "coherence_status": "SITUATIONAL_ONLY",
+            "vetoes": [],
+            "warnings": [
+              "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
+            ],
+            "effective_p_low_90": 0.5695,
+            "ml_vs_spread_gap_pts": 3.5
+          },
+          {
+            "pickId": "w12_sun_2026_12_bal_hou_spread",
+            "matchup": "BAL@HOU",
+            "selection": "BAL +6.5",
+            "decision": "APPROVED",
+            "confidence_100": "58/100",
+            "kelly_fraction": 0.0332,
+            "coherence_status": "SITUATIONAL_ONLY+MARKET_ORIGIN_CONFLICT",
+            "vetoes": [],
+            "warnings": [
+              "RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG"
+            ],
+            "effective_p_low_90": 0.5537,
+            "ml_vs_spread_gap_pts": -3.5
+          }
+        ]
+      }
+    },
+    "inv_07_cross_surface_zero_contradiction": {
+      "id": "inv_07_cross_surface_zero_contradiction",
+      "passed": true,
+      "blocking": true,
+      "advisories": [],
+      "details": {
+        "dossiers_scanned": 5,
+        "contradictions": []
+      }
+    },
+    "inv_08_paywall_and_bundle_zero_leak": {
+      "id": "inv_08_paywall_and_bundle_zero_leak",
+      "passed": true,
+      "blocking": true,
+      "advisories": [],
+      "details": {
+        "leaked": [],
+        "traced_ok": true
+      }
+    },
+    "inv_09_prekick_clv_snapshot_capture": {
+      "id": "inv_09_prekick_clv_snapshot_capture",
+      "passed": true,
+      "blocking": false,
+      "advisories": [],
+      "details": {
+        "snapshot_path": "data/audits/clv_prekick_snapshots_2026.jsonl",
+        "write_enabled": true,
+        "new_snapshots_captured": 0,
+        "rows_written": 0,
+        "total_snapshot_rows": 5
+      }
+    },
+    "inv_10_weekly_regress_kill_switch_status": {
+      "id": "inv_10_weekly_regress_kill_switch_status",
+      "passed": true,
+      "blocking": false,
+      "advisories": [],
+      "details": {
+        "settled_sniper_records": 0,
+        "triggered": false,
+        "breaches": [],
+        "rolling_units": 0.0,
+        "clv_30d": 0.0,
+        "unit_floor": -5.0
+      }
+    }
+  },
+  "gate_receipt_sha256": "a33e64a17f8b33f3b38e38a5af38f1e5090bb3fcb81f4dd67149522d0427fb6c"
+}

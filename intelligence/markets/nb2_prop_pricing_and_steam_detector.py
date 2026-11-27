@@ -103,6 +103,116 @@ def shin_devig(decimal_a: float, decimal_b: float) -> Dict[str, float]:
     }
 
 
+def kalshi_taker_fee(p: float, contracts: int = 1, multiplier: float = 1.0) -> float:
+    """Kalshi quadratic taker fee: ceil_cent(multiplier * 0.07 * contracts * p * (1 - p))."""
+    p_c = min(0.999, max(0.001, float(p)))
+    c_i = max(1, int(contracts))
+    m_f = max(0.0, float(multiplier))
+    raw_dollars = m_f * 0.07 * c_i * p_c * (1.0 - p_c)
+    return float(math.ceil(raw_dollars * 100.0 - 1e-12) / 100.0)
+
+
+def kalshi_fee_drag_bps(p: float) -> float:
+    """Return single-contract Kalshi taker fee converted to probability basis points (1 cent = 100 bps)."""
+    return round(kalshi_taker_fee(p, contracts=1, multiplier=1.0) * 10_000.0, 2)
+
+
+STEAM_EXECUTION_ROLE = "WATCH_SIGNAL_ONLY_NOT_ENTRY"
+
+
+def cashout_reversal_breakeven_premium(p_reverse: float) -> float:
+    """Exact hidden breakeven fair-value premium 1/(1 - p_reverse) - 1 for reversible cash-out clauses."""
+    p = min(0.95, max(0.0, float(p_reverse)))
+    return round((1.0 / (1.0 - p)) - 1.0, 6)
+
+
+VENUE_REGIME_DEFAULTS: Dict[str, Dict[str, Any]] = {
+    "retail_two_way": {
+        "z_threshold": 4.0,
+        "vel_bps_threshold": 12.0,
+        "severity_threshold": 70.0,
+        "sigma_floor_mult": 0.8,
+        "default_spread": 0.0040,
+        "fee_model": "retail_hold",
+        "calibration_tag": "VERIFIED_SYNTHETIC_5SEED",
+    },
+    "sharp_reference_spreadless": {
+        "z_threshold": 2.0,
+        "vel_bps_threshold": 2.0,
+        "severity_threshold": 55.0,
+        "sigma_floor_mult": 0.8,
+        "default_spread": 0.0010,
+        "fee_model": "pinnacle_sharp_ref",
+        "calibration_tag": "PINNACLE_001_TICK_REGIME",
+    },
+    "exchange_thin_ladder": {
+        "z_threshold": 2.0,
+        "vel_bps_threshold": 2.0,
+        "severity_threshold": 55.0,
+        "sigma_floor_mult": 0.8,
+        "default_spread": 0.0100,
+        "fee_model": "kalshi_quadratic",
+        "calibration_tag": "CALIBRATION_SHAPE_ONLY_RECALIBRATE_AT_1M_MIXED_TAPE",
+    },
+}
+
+
+@dataclass(frozen=True)
+class ActionNetworkSplitSignal:
+    """Structured crowd ticket% vs capital handle% divergence signal."""
+
+    matchup: str
+    market: str
+    side: str
+    ticket_pct: float
+    money_pct: float
+    line_move_pts_toward_side: float
+    handle_volume_tier: str = "main_nfl"
+    sample_days_verified: int = 2
+
+
+def evaluate_action_network_split_signal(
+    ticket_pct: float,
+    money_pct: float,
+    line_move_pts_toward_side: float,
+    *,
+    handle_volume_tier: str = "main_nfl",
+    sample_days_verified: int = 2,
+) -> Dict[str, Any]:
+    """
+    Evaluate Action Network ticket-vs-handle splits using strict Double-Confirmation RLM rules.
+    Remains gated RD_UNTIL_21D_OOS_VERIFIED until >= 21 days of multi-sport history pass OOS CLV validation.
+    """
+    t_pct = float(ticket_pct)
+    m_pct = float(money_pct)
+    lm = float(line_move_pts_toward_side)
+    tier = str(handle_volume_tier or "main_nfl").strip().lower()
+    days = int(sample_days_verified)
+
+    div_pp = round(m_pct - t_pct, 2)
+    double_rlm = bool(
+        t_pct < 35.0
+        and m_pct > 50.0
+        and div_pp >= 15.0
+        and lm > 0.0
+        and tier == "main_nfl"
+    )
+    verified = days >= 21
+    epistemic_status = "OOS_21D_VERIFIED" if verified else "RD_UNTIL_21D_OOS_VERIFIED"
+    return {
+        "schema": "gse.action_network_split_signal.v1",
+        "ticket_pct": t_pct,
+        "money_pct": m_pct,
+        "handle_ticket_divergence_pp": div_pp,
+        "line_move_pts_toward_side": lm,
+        "handle_volume_tier": tier,
+        "double_confirmation_rlm": double_rlm,
+        "sample_days_verified": days,
+        "epistemic_status": epistemic_status,
+        "gate_weight_active": bool(verified and double_rlm),
+    }
+
+
 def fractional_kelly(
     p_win: float,
     decimal_odds: float,
@@ -461,16 +571,26 @@ class SteamAlert:
     severity: float
     displacement_bps: float
     escalated: bool
+    venue_regime: str = "retail_two_way"
+    vel_logit_per_s: float = 0.0
+    estimated_fee_bps: float = 0.0
+    net_displacement_after_fee_bps: float = 0.0
+    tradable_after_fees: bool = True
+    calibration_tag: str = "VERIFIED_SYNTHETIC_5SEED"
+    execution_role: str = STEAM_EXECUTION_ROLE
 
 
 class SqliteSteamDetector:
     """
-    Prior-window z-score & 0.8x median-spread sigma-floor line-movement detector over SQLite.
+    Prior-window z-score & venue-regime sigma-floor line-movement detector over SQLite.
 
     Key design invariant:
     - Baseline mean and std are computed strictly on `[now - vel_window - baseline_window, now - vel_window)`
       (BEHIND the active velocity window) so an in-progress steam move never contaminates its own baseline.
-    - Sigma is floored at `0.8 * median_spread` so micro tick jitter cannot trigger false steam alerts.
+    - Sigma floor adapts by `venue_regime`:
+        * retail_two_way: 0.8 * median_spread (default_spread=0.0040, z=4.0, vel=12 bps/s)
+        * sharp_reference_spreadless: Pinnacle 0.001-step floor (z=2.0, vel=2 bps/s)
+        * exchange_thin_ladder: Kalshi 0.01-step + quadratic 0.07*P*(1-P) fee-drag evaluation
     """
 
     def __init__(
@@ -480,14 +600,22 @@ class SqliteSteamDetector:
         baseline_window_s: float = 120.0,
         vel_window_s: float = 15.0,
         min_baseline_ticks: int = 12,
-        z_threshold: float = 4.0,
-        vel_bps_threshold: float = 12.0,
-        severity_threshold: float = 70.0,
+        z_threshold: Optional[float] = None,
+        vel_bps_threshold: Optional[float] = None,
+        severity_threshold: Optional[float] = None,
         cooldown_s: float = 90.0,
-        sigma_floor_mult: float = 0.8,
+        sigma_floor_mult: Optional[float] = None,
         use_sigma_floor: bool = True,
-        default_spread: float = 0.0040,
+        default_spread: Optional[float] = None,
+        venue_regime: str = "retail_two_way",
     ) -> None:
+        if venue_regime not in VENUE_REGIME_DEFAULTS:
+            raise ValueError(f"Unsupported venue_regime '{venue_regime}'; expected one of {tuple(VENUE_REGIME_DEFAULTS)}")
+        reg = VENUE_REGIME_DEFAULTS[venue_regime]
+        self.venue_regime = venue_regime
+        self.fee_model = str(reg["fee_model"])
+        self.calibration_tag = str(reg["calibration_tag"])
+
         self.conn = sqlite3.connect(db_path)
         self.conn.execute(
             """
@@ -509,13 +637,13 @@ class SqliteSteamDetector:
         self.baseline_window_s = float(baseline_window_s)
         self.vel_window_s = float(vel_window_s)
         self.min_baseline_ticks = int(min_baseline_ticks)
-        self.z_threshold = float(z_threshold)
-        self.vel_bps_threshold = float(vel_bps_threshold)
-        self.severity_threshold = float(severity_threshold)
+        self.z_threshold = float(reg["z_threshold"] if z_threshold is None else z_threshold)
+        self.vel_bps_threshold = float(reg["vel_bps_threshold"] if vel_bps_threshold is None else vel_bps_threshold)
+        self.severity_threshold = float(reg["severity_threshold"] if severity_threshold is None else severity_threshold)
         self.cooldown_s = float(cooldown_s)
-        self.sigma_floor_mult = float(sigma_floor_mult)
+        self.sigma_floor_mult = float(reg["sigma_floor_mult"] if sigma_floor_mult is None else sigma_floor_mult)
         self.use_sigma_floor = bool(use_sigma_floor)
-        self.default_spread = float(default_spread)
+        self.default_spread = float(reg["default_spread"] if default_spread is None else default_spread)
         self._last_alert: Dict[Tuple[str, str], SteamAlert] = {}
 
     def close(self) -> None:
@@ -574,7 +702,9 @@ class SqliteSteamDetector:
         base_std = float(np.std(base_prices, ddof=1)) if len(base_prices) > 1 else 0.0
 
         # Estimate spread from explicit feed spread or baseline micro-jitter proxy
-        if median_spread is not None and median_spread > 0:
+        if self.venue_regime == "sharp_reference_spreadless":
+            est_spread = self.default_spread
+        elif median_spread is not None and median_spread > 0:
             est_spread = float(median_spread)
         else:
             diffs = np.abs(np.diff(base_prices))
@@ -592,6 +722,19 @@ class SqliteSteamDetector:
         displacement_bps = displacement * 10_000.0
         z_score = displacement / sigma
         vel_bps_per_s = ((cur_price - first_vel_price) * 10_000.0) / dt
+
+        p_c = min(0.995, max(0.005, cur_price))
+        p_0 = min(0.995, max(0.005, first_vel_price))
+        vel_logit_per_s = (math.log(p_c / (1.0 - p_c)) - math.log(p_0 / (1.0 - p_0))) / dt
+
+        if self.fee_model == "kalshi_quadratic":
+            est_fee_bps = kalshi_fee_drag_bps(p_c)
+        elif self.fee_model == "pinnacle_sharp_ref":
+            est_fee_bps = 200.0
+        else:
+            est_fee_bps = 0.0
+        net_disp_after_fee = abs(displacement_bps) - est_fee_bps
+        tradable_after_fees = (est_fee_bps == 0.0) or (net_disp_after_fee >= 25.0)
 
         # Directional size-weighted imbalance across active velocity window
         signed_vol = 0.0
@@ -648,6 +791,12 @@ class SqliteSteamDetector:
             severity=round(severity, 2),
             displacement_bps=round(displacement_bps, 2),
             escalated=escalated,
+            venue_regime=self.venue_regime,
+            vel_logit_per_s=round(vel_logit_per_s, 5),
+            estimated_fee_bps=round(est_fee_bps, 2),
+            net_displacement_after_fee_bps=round(net_disp_after_fee, 2),
+            tradable_after_fees=tradable_after_fees,
+            calibration_tag=self.calibration_tag,
         )
         self._last_alert[key] = alert
         return alert

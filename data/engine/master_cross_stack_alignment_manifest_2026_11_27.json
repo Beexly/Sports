@@ -1,0 +1,254 @@
+{
+  "schema": "gse.master_cross_stack_alignment_manifest.v1",
+  "generated_at_utc": "2026-11-27T21:58:30Z",
+  "equations_and_books_alignment": {
+    "registered_total_matrix_equations": 10414,
+    "citable_verified_count": 2883,
+    "computed_count": 5359,
+    "active_sovereign_kernels": 639,
+    "pdfs_extracted": 223,
+    "lancedb_total_docs": 13170,
+    "aligned_primitives": [
+      {
+        "primitive": "hurdle_gamma_lognormal_yardage",
+        "module": "intelligence/markets/hurdle_yardage_and_sgp_copula.py",
+        "rules": [
+          81,
+          87
+        ],
+        "bk_kernels": [
+          "BK-035",
+          "BK-072",
+          "BK-140",
+          "BK-213"
+        ]
+      },
+      {
+        "primitive": "student_t_sgp_copula_and_tax",
+        "module": "intelligence/markets/hurdle_yardage_and_sgp_copula.py",
+        "rules": [
+          80,
+          88
+        ],
+        "bk_kernels": [
+          "BK-038",
+          "BK-054",
+          "BK-114",
+          "BK-145"
+        ]
+      },
+      {
+        "primitive": "venue_regime_steam_and_kalshi_fee",
+        "module": "intelligence/markets/nb2_prop_pricing_and_steam_detector.py",
+        "rules": [
+          82,
+          91
+        ],
+        "bk_kernels": [
+          "BK-051",
+          "BK-073",
+          "BK-189"
+        ]
+      },
+      {
+        "primitive": "action_network_double_rlm_splits",
+        "module": "intelligence/markets/nb2_prop_pricing_and_steam_detector.py",
+        "rules": [
+          83,
+          84
+        ],
+        "bk_kernels": [
+          "BK-066",
+          "BK-100"
+        ]
+      },
+      {
+        "primitive": "hierarchical_dome_shrinkage_and_1qb1",
+        "module": "scripts/ops/build_week12_sunday_sniper_card.py",
+        "rules": [
+          89
+        ],
+        "bk_kernels": [
+          "BK-079",
+          "BK-541",
+          "BK-605"
+        ]
+      },
+      {
+        "primitive": "ten_invariant_pregame_gate_and_clv",
+        "module": "scripts/ops/run_pregame_consistency_gate.py",
+        "rules": [
+          85,
+          90
+        ],
+        "bk_kernels": [
+          "BK-044",
+          "BK-096",
+          "BK-255"
+        ]
+      },
+      {
+        "primitive": "neon_intel_schema_isolation_and_rate_policy",
+        "module": "intelligence/storage/neon_intel_schema_contract.py",
+        "rules": [
+          86,
+          92
+        ],
+        "bk_kernels": [
+          "BK-069"
+        ]
+      }
+    ]
+  },
+  "python_and_ts_surface_alignment": {
+    "python_intelligence_files": 1100,
+    "python_scripts_files": 599,
+    "python_test_files": 417,
+    "ts_web_files": 3838,
+    "ts_package_files": 5587,
+    "github_workflows": 17
+  },
+  "systems_clouds_and_platforms_12": [
+    {
+      "id": "01_local_windows_cadence",
+      "role": "Primary execution, vectorized 10k-world sims, Windows Task Scheduler T-85m/T-15m gates, Windows mind trainer",
+      "key_artifact": "scripts/ops/register_gameday_cadence_tasks.ps1"
+    },
+    {
+      "id": "02_remote_research_box",
+      "role": "High-rate Pinnacle/Kalshi/Action Network tape polling, offline calibration grids, psycopg pg_load",
+      "key_artifact": "intelligence/markets/nb2_prop_pricing_and_steam_detector.py"
+    },
+    {
+      "id": "03_neon_postgres_17",
+      "role": "Production OLTP Prisma 5.22 (`public`) isolated strictly from research mirrors (`intel` schema)",
+      "key_artifact": "intelligence/storage/neon_intel_schema_contract.py"
+    },
+    {
+      "id": "04_vercel_iad1_and_16_crons",
+      "role": "Live storefront, paywall redaction, checkout/unlock routes, settlement alert crons",
+      "key_artifact": "apps/web/vercel.json"
+    },
+    {
+      "id": "05_github_repos_and_bus",
+      "role": "Beexly/Sports CI/code, Beexly/gse-public-nfl-feed mirror, Beexly/agent-bus coordination",
+      "key_artifact": ".github/workflows/gse-connected-5stage-gameday-orchestrator.yml"
+    },
+    {
+      "id": "06_whop_and_stripe_commerce",
+      "role": "Two-door packages, SHARP20 conversion, Stripe checkout + Whop VIP/Discord onboarding",
+      "key_artifact": "apps/web/app/api/email-capture/route.ts"
+    },
+    {
+      "id": "07_typesafe_jev_snap_brain",
+      "role": "Live snap-by-snap transition probabilities & Sunday situational tilt synthesis (`~typesafe/jev-latest`)",
+      "key_artifact": "scripts/ops/build_week12_sunday_sniper_card.py"
+    },
+    {
+      "id": "08_sentry_and_posthog_telemetry",
+      "role": "0.1 production span sampling (grant preservation) & package CTA funnel conversion tracking",
+      "key_artifact": "apps/web/components/analytics/tracked-checkout-link.tsx"
+    },
+    {
+      "id": "09_local_knowledge_and_feeds",
+      "role": "LanceDB hybrid RAG, DuckDB/Parquet PBP, SQLite tape, trainer_feed.jsonl (`brain/feeds/`)",
+      "key_artifact": "brain/feeds/append_day_feed.py"
+    },
+    {
+      "id": "10_python_sovereign_engine",
+      "role": "Stage 0-5 connected spine, Hurdle Gamma/Lognormal, Student-t SGP copula, 10-invariant Pre-Game Gate",
+      "key_artifact": "scripts/ops/run_pregame_consistency_gate.py"
+    },
+    {
+      "id": "11_ts_monorepo_and_expo_ios",
+      "role": "Web app + packages/prediction-engine (288-bit Cognitive Router, 80 rules) + apps/mobile iOS mirror",
+      "key_artifact": "packages/mcp-equations-server/src/mcp-cognitive-router.ts"
+    },
+    {
+      "id": "12_mcp_server_and_skills",
+      "role": "136-tool GSE JSON-RPC MCP server + repo `.claude/skills` and `.agents/skills` contracts",
+      "key_artifact": "intelligence/mcp/gse_intelligence_mcp_server.py"
+    }
+  ],
+  "neon_intel_isolation": {
+    "rollup_tables": [
+      "tape_ohlc_1m",
+      "steam_events",
+      "ladder_snapshots_summary",
+      "action_network_splits",
+      "sportsbook_rules_matrix",
+      "clv_prekick_snapshots"
+    ],
+    "surface_access_policy": {
+      "audit_sample": {
+        "total_surfaces": 232,
+        "http_200": 94,
+        "http_403": 119,
+        "http_429": 10
+      },
+      "blocked_403_respect_never_bypass": [
+        "fanduel",
+        "caesars"
+      ],
+      "rate_governed_429_token_bucket": {
+        "max_rps_per_host": 1.0,
+        "backoff_base_s": 2.0,
+        "backoff_max_s": 60.0
+      },
+      "tier1_cleared_production": [
+        "espn_public_scoreboard",
+        "espn_public_summary_pickcenter",
+        "nws_weather",
+        "open_meteo",
+        "nflverse_parquet"
+      ],
+      "tier3_research_learn_only_source_router_false": [
+        "kalshi_public_tape",
+        "polymarket_compliance_hold",
+        "action_network_splits_21d",
+        "sportsbook_house_rules_matrix"
+      ],
+      "espn_injury_endpoint_rule": "USE_LEAGUE_WIDE_INJURIES_OR_EVENT_SUMMARY_ONLY_PER_TEAM_RETURNS_EMPTY",
+      "steam_120s_empirical_rule": "44/83 (53.0%) follow-through -> WATCH_SIGNAL_ONLY_NOT_ENTRY",
+      "action_network_15pp_selectivity": "3/1050 (0.29%) sides clear 15pp divergence",
+      "seo_crawl_depth_backlog": {
+        "gse_sitemap_urls": 210,
+        "caesars_sitemap_urls": 3667,
+        "gse_homepage_links": 52,
+        "covers_homepage_links": 1065,
+        "target_wave4": "programmatic_game_team_promo_pages"
+      }
+    }
+  },
+  "rules_firewall_alignment": {
+    "lesson_count": 93,
+    "max_rule_number": 92
+  },
+  "skills_and_mcp_alignment": {
+    "mcp_tools_count": 136,
+    "claude_skills_count": 19,
+    "agents_skills_count": 55,
+    "claude_skills": [
+      "autonomy-kernel",
+      "calibration-pipeline",
+      "checkout-attempt",
+      "claude-delegate",
+      "clearance",
+      "clearance-registry",
+      "coding-agent",
+      "deploy-readiness",
+      "dspy-gepa",
+      "grok-delegate",
+      "gse-connected-game-workflow",
+      "inference-routing",
+      "max-leverage",
+      "model-promotion-gate",
+      "neon",
+      "neon-postgres",
+      "polymarket-hold",
+      "settlement-free-path",
+      "stripe-webhook"
+    ]
+  },
+  "manifest_sha256": "cab9848ee608a7f7712409cef12224064acdcf6c9c94b4422abd716b38198422"
+}

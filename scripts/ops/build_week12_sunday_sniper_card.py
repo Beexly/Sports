@@ -591,6 +591,7 @@ def _extract_inactive_player_keys(injuries_map: Dict[str, List[str]]) -> set[str
 def _build_sunday_prop_projections(
     w12_slate: List[Dict[str, Any]],
     weather_by_matchup: Dict[str, Tuple[float, float]],
+    suppressed_backup_out: Optional[List[Dict[str, Any]]] = None,
 ) -> List[Dict[str, Any]]:
     """Build Wave J multi-season Quantile-50 Sunday/MNF player prop projections (live-inactive scrubbed)."""
     if not (REPO_ROOT / "data" / "nflverse" / "stats_player_week_2026_w1_w10.parquet").is_file():
@@ -705,8 +706,38 @@ def _build_sunday_prop_projections(
                 "_rank_score": abs(dvp_v - 1.0) * 1.5 + abs(snap_vel) * 2.0 + (0.25 if grade != "NEUTRAL" else 0.0) + q50 * 0.002,
             })
 
-    raw_rows.sort(key=lambda r: float(r.pop("_rank_score", 0.0)), reverse=True)
-    return raw_rows[:55]
+    # Enforce 1-QB1-per-team conservation across passing markets before ranking/truncating
+    primary_qb_by_team: Dict[Tuple[str, str], Tuple[float, float, str]] = {}
+    for r in raw_rows:
+        if r.get("position") != "QB":
+            continue
+        k_tm = (str(r.get("matchup") or ""), str(r.get("team") or ""))
+        cand_key = (
+            float(r.get("snap_pct_l3") or 0.0),
+            float(r.get("q50") or 0.0),
+            str(r.get("player") or ""),
+        )
+        # Prefer pass_yds q50 scale when choosing primary QB1
+        cur = primary_qb_by_team.get(k_tm)
+        if cur is None or (r.get("market") == "pass_yds" and cand_key[:2] > cur[:2]):
+            primary_qb_by_team[k_tm] = cand_key
+
+    conserved_rows: List[Dict[str, Any]] = []
+    for r in raw_rows:
+        if r.get("position") == "QB":
+            k_tm = (str(r.get("matchup") or ""), str(r.get("team") or ""))
+            chosen = primary_qb_by_team.get(k_tm)
+            if chosen is not None and str(r.get("player") or "") != chosen[2]:
+                if suppressed_backup_out is not None:
+                    sup_row = dict(r)
+                    sup_row.pop("_rank_score", None)
+                    sup_row["suppressed_reason"] = f"1_QB1_CONSERVATION_PRIMARY:{chosen[2]}"
+                    suppressed_backup_out.append(sup_row)
+                continue
+        conserved_rows.append(r)
+
+    conserved_rows.sort(key=lambda r: float(r.pop("_rank_score", 0.0)), reverse=True)
+    return conserved_rows[:55]
 
 
 def _overlay_week11_settled_game_dates(team_last_game_date: Dict[str, pd.Timestamp]) -> None:
@@ -947,7 +978,8 @@ def build_week12_sunday_sniper_card(
         if env_key == "outdoor":
             alpha_env, p0_env, slope_floor = 120.0, float(multi_season_priors["outdoor_home_cover_rate"]), 0.0
         else:
-            alpha_env, p0_env, slope_floor = 6.0, float(multi_season_priors["dome_home_cover_rate"]), 0.08
+            # Hierarchical shrinkage (alpha=45.0) prevents ~45 within-season dome games from overriding matchup signals
+            alpha_env, p0_env, slope_floor = 45.0, float(multi_season_priors["dome_home_cover_rate"]), 0.08
         base_p_env = (sum(y for _, y in ehist) + alpha_env * p0_env) / (len(ehist) + alpha_env)
         base_logit_env = _logit(base_p_env)
         slope_env, mean_raw_logit_env = slope_floor, 0.0
@@ -971,6 +1003,7 @@ def build_week12_sunday_sniper_card(
             "clf": clf_e,
             "boots": boots,
             "base_logit": base_logit_env,
+            "base_p_env": round(float(base_p_env), 4),
             "slope": slope_env,
             "mean_raw_logit": mean_raw_logit_env,
             "beta_se": beta_se,
@@ -1278,7 +1311,12 @@ def build_week12_sunday_sniper_card(
         latest_merkle_out_path.parent.mkdir(parents=True, exist_ok=True)
         latest_merkle_out_path.write_text(json.dumps(merkle_doc, indent=2) + "\n", encoding="utf-8")
 
-    prop_projections = _build_sunday_prop_projections(w12_slate, weather_by_matchup)
+    suppressed_backup_qb_props: List[Dict[str, Any]] = []
+    prop_projections = _build_sunday_prop_projections(
+        w12_slate,
+        weather_by_matchup,
+        suppressed_backup_out=suppressed_backup_qb_props,
+    )
 
     card_doc = {
         "schema": "gse_week12_sunday_calibrated_card_v1",
@@ -1289,6 +1327,7 @@ def build_week12_sunday_sniper_card(
         "sniper_card": pre_kickoff_sniper_items,
         "started_historical_sniper_items": started_sniper_items,
         "player_prop_projections": prop_projections,
+        "suppressed_backup_qb_props": suppressed_backup_qb_props,
         "games": evaluations,
     }
     card_out_path.parent.mkdir(parents=True, exist_ok=True)

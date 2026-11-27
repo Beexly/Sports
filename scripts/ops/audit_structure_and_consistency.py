@@ -202,11 +202,11 @@ def run_structure_consistency_audit(
     active_card_p = repo_root / "data" / "published" / "active_sniper_card.json"
     ok7 = False
     chk7: dict[str, Any] = {"passed": False}
+    expected_card_trace = "week12_thanksgiving_calibrated_sniper_card_2026_11_26.json"
+    expected_comm_trace = "week12_thanksgiving_merkle_commitment.json"
     if manifest_p.is_file() and active_card_p.is_file():
         m_raw = manifest_p.read_text(encoding="utf-8")
         a_raw = active_card_p.read_text(encoding="utf-8")
-        no_leak_manifest = not any(tok in m_raw for tok in ("CHI -1.5", "PHI +8.5", '"selection"'))
-        no_leak_active = not any(tok in a_raw for tok in ("CHI -1.5", "PHI +8.5", '"selection"'))
         m_doc = json.loads(m_raw)
         a_doc = json.loads(a_raw)
         card_rel = str(m_doc.get("calibrated_card_relpath") or "")
@@ -214,8 +214,18 @@ def run_structure_consistency_audit(
         card_p = repo_root / card_rel if card_rel.startswith("data/") and ".." not in card_rel else None
         comm_p = repo_root / comm_rel if comm_rel.startswith("data/") and ".." not in comm_rel else None
         if card_p and card_p.is_file() and comm_p and comm_p.is_file():
+            expected_card_trace = card_p.name
+            expected_comm_trace = comm_p.name
             c_doc = json.loads(card_p.read_text(encoding="utf-8"))
             k_doc = json.loads(comm_p.read_text(encoding="utf-8"))
+            live_selections = {
+                str(sp.get("selection") or "").strip()
+                for sp in (c_doc.get("sniper_card") or [])
+                if str(sp.get("selection") or "").strip()
+            }
+            leak_tokens = ('"selection"', "CHI -1.5", "PHI +8.5", *sorted(live_selections))
+            no_leak_manifest = not any(tok in m_raw for tok in leak_tokens)
+            no_leak_active = not any(tok in a_raw for tok in leak_tokens)
             expected_root = str(m_doc.get("expected_merkle_root") or "")
             actual_root = str(k_doc.get("merkle_root") or "")
             frozen_utc = str(k_doc.get("frozenAtUtc") or "")
@@ -271,8 +281,8 @@ def run_structure_consistency_audit(
         for tok in (
             "active_member_delivery_manifest.json",
             "active_sniper_card.json",
-            "week12_thanksgiving_calibrated_sniper_card_2026_11_26.json",
-            "week12_thanksgiving_merkle_commitment.json",
+            expected_card_trace,
+            expected_comm_trace,
         )
     )
     ok8 = (len(stale_cta_hits) == 0) and forsale_gated and traced_all

@@ -582,6 +582,130 @@ def _sync_deduped_grading_corpus(
     return len(by_gid)
 
 
+def grade_sealed_sniper_card_and_clv(
+    repo_root: Path,
+    season: int,
+    week: int,
+    completed_games: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Grade sealed Sniper card plays against completed games and compute realized open->close CLV."""
+    manifest_p = repo_root / "data" / "published" / "active_member_delivery_manifest.json"
+    if not manifest_p.is_file():
+        return {"available": False, "reason": "missing_manifest", "graded_plays": []}
+    try:
+        m_doc = json.loads(manifest_p.read_text(encoding="utf-8"))
+        card_rel = str(m_doc.get("calibrated_card_relpath") or "")
+        card_p = repo_root / card_rel if card_rel.startswith("data/") and ".." not in card_rel else None
+        if not (card_p and card_p.is_file()):
+            return {"available": False, "reason": "missing_calibrated_card", "graded_plays": []}
+        c_doc = json.loads(card_p.read_text(encoding="utf-8"))
+    except Exception:
+        return {"available": False, "reason": "unreadable_manifest_or_card", "graded_plays": []}
+
+    snap_path = repo_root / "data" / "audits" / f"clv_prekick_snapshots_{int(season)}.jsonl"
+    snaps_by_pick: Dict[str, Dict[str, Dict[str, Any]]] = {}
+    if snap_path.is_file():
+        for ln in snap_path.read_text(encoding="utf-8").splitlines():
+            s = ln.strip()
+            if not s:
+                continue
+            try:
+                obj = json.loads(s)
+            except Exception:
+                continue
+            pid = str(obj.get("pick_id") or "")
+            ph = str(obj.get("phase") or "")
+            if pid and ph:
+                snaps_by_pick.setdefault(pid, {})[ph] = obj
+
+    games_by_matchup = {
+        str(g.get("matchup") or "").upper(): g
+        for g in completed_games
+        if g.get("is_completed")
+    }
+    graded_plays: List[Dict[str, Any]] = []
+    wins, losses, pushes = 0, 0, 0
+    net_units = 0.0
+    brier_vals: List[float] = []
+    clv_vals: List[float] = []
+
+    for sp in c_doc.get("sniper_card") or []:
+        m_key = str(sp.get("matchup") or "").upper()
+        gm = games_by_matchup.get(m_key)
+        if not gm:
+            continue
+        sel = str(sp.get("selection") or "").strip().upper()
+        mkt = str(sp.get("market") or "SPREAD").upper()
+        pick_id = str(sp.get("pickId") or "")
+        line = float(sp.get("line") or 0.0)
+        odds = float(sp.get("american_odds") or -110.0)
+        p_mean = float(sp.get("p_mean") or 0.5)
+        units = float(str(sp.get("units") or "0.5").rstrip("u") or 0.5)
+
+        aw, hm = gm["away_team"], gm["home_team"]
+        outcome: Optional[str] = None
+        if mkt == "SPREAD":
+            sel_team = sel.split()[0] if sel else ""
+            if sel_team == hm:
+                diff = (gm["home_score"] - gm["away_score"]) + line
+            elif sel_team == aw:
+                diff = (gm["away_score"] - gm["home_score"]) + line
+            else:
+                diff = 0.0
+            outcome = "WIN" if diff > 0 else ("LOSS" if diff < 0 else "PUSH")
+        elif mkt == "TOTAL":
+            tot = gm["home_score"] + gm["away_score"]
+            if "OVER" in sel:
+                outcome = "WIN" if tot > line else ("LOSS" if tot < line else "PUSH")
+            elif "UNDER" in sel:
+                outcome = "WIN" if tot < line else ("LOSS" if tot > line else "PUSH")
+
+        if outcome == "WIN":
+            wins += 1
+            mult = (odds / 100.0) if odds > 0 else (100.0 / abs(odds))
+            u_delta = units * mult
+            brier_vals.append((p_mean - 1.0) ** 2)
+        elif outcome == "LOSS":
+            losses += 1
+            u_delta = -units
+            brier_vals.append((p_mean - 0.0) ** 2)
+        else:
+            pushes += 1
+            u_delta = 0.0
+        net_units += u_delta
+
+        pick_snaps = snaps_by_pick.get(pick_id, {})
+        open_snap = pick_snaps.get("pre_slate") or pick_snaps.get("t24h") or pick_snaps.get("t90m_lock")
+        close_snap = pick_snaps.get("t15m_close")
+        realized_clv: Optional[float] = None
+        if open_snap and close_snap and open_snap.get("shin_p_fair") is not None and close_snap.get("shin_p_fair") is not None:
+            realized_clv = round(float(close_snap["shin_p_fair"]) - float(open_snap["shin_p_fair"]), 6)
+            clv_vals.append(realized_clv)
+
+        graded_plays.append({
+            "pick_id": pick_id,
+            "matchup": m_key,
+            "market": mkt,
+            "selection": sp.get("selection"),
+            "line": line,
+            "outcome": outcome,
+            "units_delta": round(u_delta, 4),
+            "p_mean": p_mean,
+            "realized_clv": realized_clv,
+        })
+
+    return {
+        "available": True,
+        "season": int(season),
+        "week": int(week),
+        "record": f"{wins}-{losses}-{pushes}",
+        "net_units": round(net_units, 4),
+        "mean_brier": round(sum(brier_vals) / len(brier_vals), 6) if brier_vals else None,
+        "mean_realized_clv": round(sum(clv_vals) / len(clv_vals), 6) if clv_vals else None,
+        "graded_plays": graded_plays,
+    }
+
+
 def run_post_window_settlement_and_autopsy(
     *,
     season: int = 2026,
@@ -668,6 +792,11 @@ def run_post_window_settlement_and_autopsy(
             fh.write(json.dumps(rec, separators=(",", ":")) + "\n")
 
     corpus_count = _sync_deduped_grading_corpus(repo_root, records) if do_sync_corpus and completed_count > 0 else None
+    sniper_settlement = (
+        grade_sealed_sniper_card_and_clv(repo_root, season, week, [gm for gm in window_games if gm.get("is_completed")])
+        if completed_count > 0
+        else {"available": False, "reason": "no_completed_games", "graded_plays": []}
+    )
 
     autopsy_games = [r["projection_autopsy"] for r in records if isinstance(r.get("projection_autopsy"), dict)]
     summary = {
@@ -682,6 +811,7 @@ def run_post_window_settlement_and_autopsy(
         "feed_output_path": str(out_file),
         "records_written": len(records),
         "deduped_grading_corpus_rows": corpus_count,
+        "sniper_card_settlement": sniper_settlement,
         "mean_team_points_mae": (
             round(sum(a["team_points_mae"] for a in autopsy_games) / len(autopsy_games), 2)
             if autopsy_games

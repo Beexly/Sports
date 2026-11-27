@@ -60,7 +60,7 @@ jobs:
     timeout-minutes: 30
     env:
       PYTHONPATH: "${{ github.workspace }}/src:${{ github.workspace }}"
-      GSE_OPERATOR_APPROVED_SIM_WEEKS: "11"
+      GSE_OPERATOR_APPROVED_SIM_WEEKS: "${{ github.event.inputs.week != 'auto' && github.event.inputs.week || '12' }}"
       PUBLIC_PICKS_ENABLED: "false"
       LIVE_STAKE_FRACTION: "0.0"
     steps:
@@ -115,8 +115,10 @@ jobs:
           python scripts/guardrails/connected-workflow-dossier-guard.py
           python -m unittest tests/unit/test_unified_5000eq_mnf_projections_and_storefront.py tests/unit/test_intel_loop_q52_q54_and_research_consolidation.py tests/unit/test_no_fake_projections_or_ir_players.py
 
-      - name: Run Trust Gate Guardrail
+      - name: Run Trust Gate & 10-Invariant Pre-Game Consistency Gate
         run: |
+          python scripts/ops/audit_structure_and_consistency.py --no-write
+          python scripts/ops/run_pregame_consistency_gate.py --season 2026 --week 12 --phase pre_slate --offline
           node scripts/trust-gate.mjs
           node scripts/guardrails/trust-gate.mjs
 
@@ -188,7 +190,7 @@ jobs:
     timeout-minutes: 30
     env:
       PYTHONPATH: "${{ github.workspace }}/src:${{ github.workspace }}"
-      GSE_OPERATOR_APPROVED_SIM_WEEKS: "11"
+      GSE_OPERATOR_APPROVED_SIM_WEEKS: "${{ github.event.inputs.week != 'auto' && github.event.inputs.week || '12' }}"
       PUBLIC_PICKS_ENABLED: "false"
       LIVE_STAKE_FRACTION: "0.0"
     steps:

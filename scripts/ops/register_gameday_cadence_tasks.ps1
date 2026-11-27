@@ -1,7 +1,8 @@
 param(
     [switch]$Execute,
     [int]$Season = 2026,
-    [int]$Week = 12
+    [int]$Week = 12,
+    [bool]$IncludePreGameGate = $true
 )
 
 $ErrorActionPreference = "Stop"
@@ -29,5 +30,19 @@ foreach ($win in $Plan.windows) {
         $Trigger = New-ScheduledTaskTrigger -Once -At $TriggerUtc
         $Settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable
         Register-ScheduledTask -TaskName $TaskName -Action $Action -Trigger $Trigger -Settings $Settings -Force | Out-Null
+    }
+
+    if ($IncludePreGameGate) {
+        $GateTaskName = "GSE-PreGameGate-T15m-S${Season}-W${Week}-$($win.window_id)"
+        $KoLocal = [DateTime]::Parse($win.kickoff_utc).ToLocalTime()
+        $CloseGateLocal = $KoLocal.AddMinutes(-15)
+        $CloseGateArgs = "scripts\ops\run_pregame_consistency_gate.py --season $Season --week $Week --phase t15m_close --write-clv-snapshot"
+        Write-Host " - $GateTaskName | TriggerLocal=$($CloseGateLocal.ToString('yyyy-MM-dd HH:mm')) | T-15m Closing CLV + Gate"
+        if ($Execute) {
+            $GateAction = New-ScheduledTaskAction -Execute "python" -Argument $CloseGateArgs -WorkingDirectory $RepoRoot
+            $GateTrigger = New-ScheduledTaskTrigger -Once -At $CloseGateLocal
+            $GateSettings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable
+            Register-ScheduledTask -TaskName $GateTaskName -Action $GateAction -Trigger $GateTrigger -Settings $GateSettings -Force | Out-Null
+        }
     }
 }

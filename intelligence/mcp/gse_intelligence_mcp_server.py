@@ -182,6 +182,7 @@ class GSEIntelligenceMCPServer:
             include_v68_verification_extensions=True,
             include_v68_slpo_exchange_extensions=True,
             include_v69_sportrxiv17_extensions=True,
+            include_v70_alignment_extensions=True,
         )
 
     @staticmethod
@@ -201,6 +202,7 @@ class GSEIntelligenceMCPServer:
         include_v68_slpo_exchange_extensions: bool = False,
         include_v69_sportrxiv17_extensions: bool = False,
         include_v70_mcp_gateway_extensions: bool = False,
+        include_v70_alignment_extensions: bool = True,
     ) -> List[Dict[str, Any]]:
         tools: List[Dict[str, Any]] = [
             {
@@ -1760,6 +1762,73 @@ class GSEIntelligenceMCPServer:
                             "type": "object",
                             "properties": {"task_id": {"type": "string"}},
                             "required": ["task_id"],
+                        },
+                    },
+                ]
+            )
+        if include_v70_alignment_extensions:
+            tools.extend(
+                [
+                    {
+                        "name": "gse_run_pregame_consistency_gate_v70",
+                        "description": "Execute the 10-invariant fail-closed pre-game consistency gate across structure/Merkle, T-90 inactives, Shin ML-vs-spread origin, dome clustering, 1-QB1 conservation, Unified 5-Layer Stack, cross-surface dossiers, paywall leaks, CLV snapshots, and weekly kill switch.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "season": {"type": "integer", "default": 2026},
+                                "week": {"type": "integer", "default": 12},
+                                "phase": {"type": "string", "default": "pre_slate"},
+                                "offline": {"type": "boolean", "default": True},
+                            },
+                        },
+                    },
+                    {
+                        "name": "gse_price_hurdle_yardage_and_sgp_copula_v70",
+                        "description": "Price continuous NFL yardage props via Two-Stage Hurdle Gamma/Lognormal (Rule 87 low-floor trap) or audit multi-leg SGPs via Student-t vs Gaussian copula & 18% correlation tax cap (Rule 88).",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "mode": {"type": "string", "enum": ["hurdle_yardage", "sgp_copula"], "default": "hurdle_yardage"},
+                                "player": {"type": "string", "default": "WR"},
+                                "team": {"type": "string", "default": "DET"},
+                                "market": {"type": "string", "default": "rec_yds"},
+                                "p_active_positive": {"type": "number", "default": 0.9},
+                                "cond_mean": {"type": "number", "default": 42.0},
+                                "cond_cv": {"type": "number", "default": 0.6},
+                                "family": {"type": "string", "default": "gamma"},
+                                "line": {"type": "number", "default": 36.5},
+                                "over_american": {"type": "number", "default": -110.0},
+                                "under_american": {"type": "number", "default": -110.0},
+                                "lean": {"type": "string", "default": "AUTO"},
+                                "legs": {"type": "array"},
+                                "corr_matrix": {"type": "array"},
+                                "book_american_odds": {"type": "number", "default": 350.0},
+                                "environment": {"type": "string", "default": "outdoor"},
+                                "closing_total": {"type": "number", "default": 44.0},
+                            },
+                        },
+                    },
+                    {
+                        "name": "gse_evaluate_venue_regime_steam_and_splits_v70",
+                        "description": "Return Kalshi 0.07*P*(1-P) quadratic taker fee drag, venue-regime steam detector thresholds, and Action Network Double-Confirmation RLM split evaluation (RD_UNTIL_21D_OOS_VERIFIED).",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                                "contract_price": {"type": "number", "default": 0.50},
+                                "ticket_pct": {"type": "number", "default": 28.0},
+                                "money_pct": {"type": "number", "default": 64.0},
+                                "line_move_pts_toward_side": {"type": "number", "default": 1.0},
+                                "handle_volume_tier": {"type": "string", "default": "main_nfl"},
+                                "sample_days_verified": {"type": "integer", "default": 2},
+                            },
+                        },
+                    },
+                    {
+                        "name": "gse_get_master_cross_stack_alignment_v70",
+                        "description": "Compute and return the SHA-256-signed Master Cross-Stack Alignment Manifest unifying all equations, Sovereign kernels, extracted PDFs, Python/TS modules, 12 cloud/system platforms, Neon intel isolation, Firewall Rules 1..92+, and skills.",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {},
                         },
                     },
                 ]
@@ -3659,6 +3728,95 @@ class GSEIntelligenceMCPServer:
             )
 
             res = dispatch_v69_kalkhoven_decoy_rmst(arguments)
+        elif name == "gse_run_pregame_consistency_gate_v70":
+            from scripts.ops.run_pregame_consistency_gate import run_pregame_consistency_gate
+
+            res = run_pregame_consistency_gate(
+                season=int(arguments.get("season", 2026)),
+                week=int(arguments.get("week", 12)),
+                phase=str(arguments.get("phase", "pre_slate")),
+                offline=bool(arguments.get("offline", True)),
+                write_clv_snapshot=False,
+            )
+        elif name == "gse_price_hurdle_yardage_and_sgp_copula_v70":
+            from intelligence.markets.hurdle_yardage_and_sgp_copula import (
+                HurdleYardageSpec,
+                SgpLegSpec,
+                evaluate_sgp_student_t_copula,
+                price_hurdle_yardage_prop,
+            )
+
+            mode = str(arguments.get("mode", "hurdle_yardage"))
+            if mode == "sgp_copula":
+                raw_legs = arguments.get("legs") or [
+                    {"leg_id": "qb", "team": "CIN", "market": "pass_yds", "side": "OVER", "p_marginal": 0.55, "role_tag": "qb_pass_over"},
+                    {"leg_id": "wr1", "team": "CIN", "market": "rec_yds", "side": "OVER", "p_marginal": 0.52, "role_tag": "wr_rec_over"},
+                ]
+                legs = [
+                    SgpLegSpec(
+                        leg_id=str(lg.get("leg_id", "leg")),
+                        team=str(lg.get("team", "UNK")),
+                        market=str(lg.get("market", "rec_yds")),
+                        side=str(lg.get("side", "OVER")),
+                        p_marginal=float(lg.get("p_marginal", 0.5)),
+                        role_tag=str(lg.get("role_tag", "")),
+                    )
+                    for lg in raw_legs
+                ]
+                corr = arguments.get("corr_matrix") or [[1.0, 0.6], [0.6, 1.0]]
+                res = evaluate_sgp_student_t_copula(
+                    legs,
+                    corr,
+                    book_american_odds=float(arguments.get("book_american_odds", 350.0)),
+                    environment=str(arguments.get("environment", "outdoor")),
+                    closing_total=float(arguments.get("closing_total", 44.0)),
+                )
+            else:
+                spec = HurdleYardageSpec(
+                    player=str(arguments.get("player", "WR")),
+                    team=str(arguments.get("team", "DET")),
+                    market=str(arguments.get("market", "rec_yds")),
+                    p_active_positive=float(arguments.get("p_active_positive", 0.90)),
+                    cond_mean=float(arguments.get("cond_mean", 42.0)),
+                    cond_cv=float(arguments.get("cond_cv", 0.60)),
+                    family=str(arguments.get("family", "gamma")),
+                )
+                res = price_hurdle_yardage_prop(
+                    spec,
+                    line=float(arguments.get("line", 36.5)),
+                    over_american=float(arguments.get("over_american", -110.0)),
+                    under_american=float(arguments.get("under_american", -110.0)),
+                    lean=str(arguments.get("lean", "AUTO")),
+                )
+        elif name == "gse_evaluate_venue_regime_steam_and_splits_v70":
+            from intelligence.markets.nb2_prop_pricing_and_steam_detector import (
+                VENUE_REGIME_DEFAULTS,
+                evaluate_action_network_split_signal,
+                kalshi_fee_drag_bps,
+                kalshi_taker_fee,
+            )
+
+            p_c = float(arguments.get("contract_price", 0.50))
+            res = {
+                "schema": "gse.venue_regime_steam_and_splits.v1",
+                "contract_price": p_c,
+                "kalshi_taker_fee_usd": kalshi_taker_fee(p_c),
+                "kalshi_fee_drag_bps": kalshi_fee_drag_bps(p_c),
+                "venue_regimes": VENUE_REGIME_DEFAULTS,
+                "action_network_split": evaluate_action_network_split_signal(
+                    ticket_pct=float(arguments.get("ticket_pct", 28.0)),
+                    money_pct=float(arguments.get("money_pct", 64.0)),
+                    line_move_pts_toward_side=float(arguments.get("line_move_pts_toward_side", 1.0)),
+                    handle_volume_tier=str(arguments.get("handle_volume_tier", "main_nfl")),
+                    sample_days_verified=int(arguments.get("sample_days_verified", 2)),
+                ),
+            }
+        elif name == "gse_get_master_cross_stack_alignment_v70":
+            from intelligence.engine.master_alignment_registry import (
+                build_master_cross_stack_alignment_manifest,
+            )
+
+            res = build_master_cross_stack_alignment_manifest(write_path=None)
         elif name == "gse_code_mode_search_tools":
             from intelligence.mcp.mcp_v70_code_mode_epistemic_gateway import (
                 gse_code_mode_search_tools,

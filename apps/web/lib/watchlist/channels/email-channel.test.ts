@@ -124,6 +124,26 @@ describe("sendAlertEmail", () => {
     expect(listUnsubscribe).not.toContain("https://");
   });
 
+  it("uses honest board-update copy and mailto opt-out for teaser-signup context", async () => {
+    await sendAlertEmail(
+      "reader@example.com",
+      "Galaxy Sports Edge: Live NFL Board Links",
+      "Board links unlocked.",
+      FULL_ENV,
+      "teaser-signup",
+    );
+    const sent = mocks.send.mock.calls[0]?.[0] as {
+      text: string;
+      headers?: Record<string, string>;
+    };
+    expect(sent.text).toMatch(/live NFL board notes/i);
+    expect(sent.text).not.toMatch(/follow this team/i);
+    expect(sent.text).not.toContain("/watchlist");
+    const listUnsubscribe = sent.headers?.["List-Unsubscribe"] ?? "";
+    expect(listUnsubscribe).toContain("mailto:");
+    expect(listUnsubscribe).not.toContain("https://");
+  });
+
   it("fail-isolated: an SDK-reported error response is honestly not-sent, never throws", async () => {
     mocks.send.mockResolvedValue({ data: null, error: { message: "invalid from address" } });
     await expect(

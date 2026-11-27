@@ -47,6 +47,10 @@ Each stage cryptographically hashes its parent SHA-256 receipt so no stage can b
 - Derives standing ledger banners strictly from `apps/web/lib/ledger/public-record.ts` / `/record` (`verifiedLedger`). Never cite voided historical batches, pre-Week-8 subsets, or un-anchored legacy snapshots as an active standing record.
 - Verified at commit time by `scripts/guardrails/connected-workflow-dossier-guard.py`.
 
+### Stage 5B — Non-Bypassable 10-Invariant Pre-Game Consistency Gate & Rules 77–92
+- Every pre-game window (`pre_slate`, `t24h`, `t4h`, `t90m_lock`, `t15m_close`) MUST pass `python scripts/ops/run_pregame_consistency_gate.py --season 2026 --week <WEEK> --phase t90m_lock --write-clv-snapshot`.
+- Enforces: Stage-0 <=30m T-90 inactive freshness (Rule 90), Hurdle Gamma/Lognormal yardage + Rule 87 low-floor `<=16.5` Under trap, Student-t copula SGP + Rule 88 `<=18%` correlation-tax cap, Venue-Regime Steam (`sharp_reference_spreadless` 0.001 tick vs `exchange_thin_ladder` logit velocity + `0.07*P*(1-P)` fee drag, Rule 91), Action Network splits (`RD_UNTIL_21D_OOS_VERIFIED`), hierarchical `alpha_env=45.0` dome shrinkage + 1-QB1 conservation (Rule 89), Check-7 Merkle/leak parity, and deduped pre-kick CLV snapshots graded by `scripts/ops/run_post_window_settlement_and_autopsy.py`.
+
 ### Stage 6 — Customer-Facing Web, Social & Live Production Gate
 - Plain-English football film/matchup prose on public surfaces (`apps/web/`, X/IG) with zero internal pipeline jargon and zero leaked paywalled picks/legs.
 - Verify `node scripts/guardrails/trust-gate.mjs`, `node apps/mobile/scripts/lint-rules.js`, and `python scripts/guardrails/connected-workflow-dossier-guard.py` before pushing live to `origin/main`.

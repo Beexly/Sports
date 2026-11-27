@@ -99,28 +99,30 @@ def build_gameday_cadence_schedule(
     windows: list[dict[str, Any]] = []
     known_matchups: set[tuple[str, str]] = set()
 
-    for w_cfg in CANONICAL_WEEK12_WINDOWS:
-        ko_dt = _iso_to_dt(w_cfg["kickoff_utc"])
-        cadence_dt = ko_dt - timedelta(minutes=lead_minutes)
-        m_list = [dict(m) for m in (w_cfg.get("matchups") or [])]
-        for m in m_list:
-            known_matchups.add((str(m["away"]).upper(), str(m["home"]).upper()))
-        windows.append({
-            "window_id": w_cfg["window_id"],
-            "slate_label": w_cfg["slate_label"],
-            "kickoff_utc": ko_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "kickoff_ct": _format_ct(ko_dt),
-            "cadence_t_minus_min": lead_minutes,
-            "cadence_trigger_utc": cadence_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "cadence_trigger_ct": _format_ct(cadence_dt),
-            "matchups": m_list,
-            "steps": [
-                f"scripts/ops/build_live_stage0_truth.py --season {season} --week {week}",
-                f"scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week {week} --coach-first",
-                "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
-                "scripts/guardrails/connected-workflow-dossier-guard.py",
-            ],
-        })
+    if int(week) == 12:
+        for w_cfg in CANONICAL_WEEK12_WINDOWS:
+            ko_dt = _iso_to_dt(w_cfg["kickoff_utc"])
+            cadence_dt = ko_dt - timedelta(minutes=lead_minutes)
+            m_list = [dict(m) for m in (w_cfg.get("matchups") or [])]
+            for m in m_list:
+                known_matchups.add((str(m["away"]).upper(), str(m["home"]).upper()))
+            windows.append({
+                "window_id": w_cfg["window_id"],
+                "slate_label": w_cfg["slate_label"],
+                "kickoff_utc": ko_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "kickoff_ct": _format_ct(ko_dt),
+                "cadence_t_minus_min": lead_minutes,
+                "cadence_trigger_utc": cadence_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "cadence_trigger_ct": _format_ct(cadence_dt),
+                "matchups": m_list,
+                "steps": [
+                    f"scripts/ops/build_live_stage0_truth.py --season {season} --week {week}",
+                    f"scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week {week} --coach-first",
+                    "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
+                    "scripts/guardrails/connected-workflow-dossier-guard.py",
+                    f"scripts/ops/run_pregame_consistency_gate.py --season {season} --week {week} --phase t90m_lock --write-clv-snapshot",
+                ],
+            })
 
     stage0_path = REPO_ROOT / "data" / "nflverse" / f"stage0_truth_s{season}_w{week}.json"
     if stage0_path.is_file():
@@ -128,6 +130,7 @@ def build_gameday_cadence_schedule(
             s0 = json.loads(stage0_path.read_text(encoding="utf-8"))
         except Exception:
             s0 = {}
+        dynamic_buckets: dict[str, list[tuple[datetime, str, str]]] = {}
         for ev in (s0.get("events") or []):
             if not isinstance(ev, dict):
                 continue
@@ -147,7 +150,11 @@ def build_gameday_cadence_schedule(
                 continue
             dt_ct = ev_dt.astimezone(timezone(timedelta(hours=-6)))
             target_id = None
-            if dt_ct.weekday() == 6 and dt_ct.hour < 14:
+            if dt_ct.weekday() == 3:
+                target_id = f"W{week}_TNF"
+            elif dt_ct.weekday() == 4:
+                target_id = f"W{week}_BLACK_FRIDAY"
+            elif dt_ct.weekday() == 6 and dt_ct.hour < 14:
                 target_id = f"W{week}_SUNDAY_EARLY"
             elif dt_ct.weekday() == 6 and 14 <= dt_ct.hour < 18:
                 target_id = f"W{week}_SUNDAY_LATE"
@@ -156,11 +163,36 @@ def build_gameday_cadence_schedule(
             elif dt_ct.weekday() == 0:
                 target_id = f"W{week}_MONDAY_MNF"
             if target_id:
+                placed = False
                 for win in windows:
                     if win["window_id"] == target_id:
                         win["matchups"].append({"away": aw, "home": hm})
                         known_matchups.add((aw, hm))
+                        placed = True
                         break
+                if not placed:
+                    dynamic_buckets.setdefault(target_id, []).append((ev_dt, aw, hm))
+                    known_matchups.add((aw, hm))
+        for wid, items in sorted(dynamic_buckets.items(), key=lambda kv: min(x[0] for x in kv[1])):
+            ko_dt = min(x[0] for x in items)
+            cadence_dt = ko_dt - timedelta(minutes=lead_minutes)
+            windows.append({
+                "window_id": wid,
+                "slate_label": wid.replace("_", " "),
+                "kickoff_utc": ko_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "kickoff_ct": _format_ct(ko_dt),
+                "cadence_t_minus_min": lead_minutes,
+                "cadence_trigger_utc": cadence_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "cadence_trigger_ct": _format_ct(cadence_dt),
+                "matchups": [{"away": aw, "home": hm} for _, aw, hm in items],
+                "steps": [
+                    f"scripts/ops/build_live_stage0_truth.py --season {season} --week {week}",
+                    f"scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week {week} --coach-first",
+                    "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
+                    "scripts/guardrails/connected-workflow-dossier-guard.py",
+                    f"scripts/ops/run_pregame_consistency_gate.py --season {season} --week {week} --phase t90m_lock --write-clv-snapshot",
+                ],
+            })
 
     return {
         "schema": "gse_gameday_cadence_schedule_v1",
@@ -252,6 +284,19 @@ def run_fail_closed_window_cadence(
         for cmd in chain[1:]:
             executed.append(_run_cmd_step(step_num, cmd, dry_run=dry_run))
             step_num += 1
+
+    gate_cmd = [
+        python_exe,
+        "scripts/ops/run_pregame_consistency_gate.py",
+        "--season",
+        str(season),
+        "--week",
+        str(week),
+        "--phase",
+        "t90m_lock",
+        "--write-clv-snapshot",
+    ]
+    executed.append(_run_cmd_step(step_num, gate_cmd, dry_run=dry_run))
 
     return {
         "window_id": window_id,

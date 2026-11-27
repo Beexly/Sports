@@ -17,7 +17,10 @@ import warnings
 import cv2
 import numpy as np
 from sklearn.cluster import KMeans
-import supervision as sv
+try:
+    import supervision as sv
+except ImportError:  # pragma: no cover - optional CV helper in minimal CI envs
+    sv = None  # type: ignore[assignment]
 
 from intelligence.features.spatial_tracking_graph_physics import (
     compute_velocity_weighted_field_control,
@@ -149,7 +152,7 @@ class SupervisionByteTrackNFLTracker:
     def __init__(self, fps: float = 30.0) -> None:
         self.fps = max(1.0, float(fps))
         self._native_sv_tracker: Any = None
-        if hasattr(sv, "ByteTrack"):
+        if sv is not None and hasattr(sv, "ByteTrack"):
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore", FutureWarning)
                 self._native_sv_tracker = sv.ByteTrack(frame_rate=int(round(self.fps)))
@@ -196,8 +199,13 @@ class SupervisionByteTrackNFLTracker:
             tr_boxes = np.asarray([t["xyxy"] for t in self._active_byte_tracks], dtype=np.float32)
             tids = np.asarray([int(t["track_id"]) for t in self._active_byte_tracks], dtype=int)
             out_cids = np.asarray([int(t.get("class_id", 0)) for t in self._active_byte_tracks], dtype=int)
-            dets_tr = sv.Detections(xyxy=tr_boxes, class_id=out_cids, tracker_id=tids)
-            anchors_px = dets_tr.get_anchors_coordinates(sv.Position.BOTTOM_CENTER)
+            if sv is not None:
+                dets_tr = sv.Detections(xyxy=tr_boxes, class_id=out_cids, tracker_id=tids)
+                anchors_px = dets_tr.get_anchors_coordinates(sv.Position.BOTTOM_CENTER)
+            else:
+                anchors_px = np.column_stack(
+                    ((tr_boxes[:, 0] + tr_boxes[:, 2]) * 0.5, tr_boxes[:, 3])
+                ).astype(np.float32)
 
         field_pts = (
             view_transformer.transform_points(anchors_px)

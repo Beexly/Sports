@@ -17,7 +17,7 @@ Conjunction Gate operate hand-in-hand on every decision:
       uncertainty buffer automatically when Layer-2, Coach-Mind, or sharp ML/steam
       origin signals conflict (`cross_layer_ci_penalty`).
   Layer 4 — Executable Permanent Lessons Firewall (`evaluate_permanent_lessons_firewall`):
-      Enforces Rules 77, 78, 79, 80, 81, and 84 programmatically (never advisory).
+      Enforces Rules 77, 78, 79, 80, 81, 84, 87, 88, 89, and 90 programmatically (never advisory).
   Layer 5 — Stage-5 Sniper Conjunction Gate & Kelly Sizing (`evaluate_unified_stack_play`):
       Evaluates through `scripts.ops.gse_sniper_card.evaluate_sniper_candidate`,
       applies fractional Kelly (0.25x, max 5%, 0.0 on PASS), formats `XX/100`
@@ -92,6 +92,7 @@ def build_layer1_book_baseline(
     steam_alert: Optional[SteamAlert] = None,
     counting_ctx: Optional[CountingPropContext] = None,
     prop_line: Optional[float] = None,
+    action_network_split: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Build Layer-1 baseline: Shin fair probability, ML-vs-spread gap, steam & NB2 prior."""
     dec_a = american_to_decimal(side_american)
@@ -159,6 +160,7 @@ def build_layer1_book_baseline(
         "steam_alert": steam_meta,
         "steam_against_candidate": steam_against_candidate,
         "nb2_counting_prior": nb2_prior,
+        "action_network_split": action_network_split,
     }
 
 
@@ -250,8 +252,16 @@ def evaluate_permanent_lessons_firewall(
     is_alt_total_under_parlay_anchor: bool = False,
     is_static_normal_yardage_rd_only: bool = False,
     ml_spread_skew_flag: bool = False,
+    low_floor_right_tail_under_trap: bool = False,
+    sgp_script_or_tax_veto: bool = False,
+    env_base_rate: Optional[float] = None,
+    p_situational_raw: Optional[float] = None,
+    min_matchup_feature_lift: float = 0.015,
+    inactives_age_minutes: Optional[float] = None,
+    enforce_t90_freshness: bool = False,
+    steam_untradable_after_fees: bool = False,
 ) -> Dict[str, Any]:
-    """Executable Permanent Lessons Firewall enforcing Rules 77-86 programmatically."""
+    """Executable Permanent Lessons Firewall enforcing Rules 77-90 programmatically."""
     vetoes: List[str] = []
     warnings: List[str] = []
     mkt_u = str(market or "").strip().upper()
@@ -299,6 +309,31 @@ def evaluate_permanent_lessons_firewall(
     if ml_spread_skew_flag:
         warnings.append("RULE_084_INTRA_BOOK_ML_VS_SPREAD_SPLIT_FLAG")
 
+    # Rule 87: Two-stage Hurdle Gamma/Lognormal right-tail low-floor Under trap
+    if low_floor_right_tail_under_trap:
+        vetoes.append("RULE_087_LOW_FLOOR_RIGHT_TAIL_UNDER_TRAP")
+
+    # Rule 88: SGP script contradiction or excessive (>18%) sportsbook correlation tax
+    if sgp_script_or_tax_veto:
+        vetoes.append("RULE_088_SGP_SCRIPT_CONTRADICTION_OR_TAX_OVER_18PCT")
+
+    # Rule 89: Venue/dome intercept cannot carry a play without genuine matchup feature lift
+    if (
+        env_base_rate is not None
+        and p_situational_raw is not None
+        and float(p_situational_raw) > 0.50
+        and (float(p_situational_raw) - float(env_base_rate)) < float(min_matchup_feature_lift)
+    ):
+        vetoes.append("RULE_089_VENUE_INTERCEPT_WITHOUT_MATCHUP_EDGE")
+
+    # Rule 90: Require live T-90 official inactive verification (<= 30m old) when gate is active
+    if enforce_t90_freshness and (inactives_age_minutes is None or float(inactives_age_minutes) > 30.0):
+        vetoes.append("RULE_090_T90_STALE_OR_MISSING_INACTIVE_CHECK")
+
+    # Rule 91: Exchange steam warning when displacement does not clear venue fees
+    if steam_untradable_after_fees:
+        warnings.append("RULE_091_STEAM_UNTRADABLE_AFTER_VENUE_FEES")
+
     return {
         "vetoes": tuple(vetoes),
         "warnings": tuple(warnings),
@@ -330,6 +365,12 @@ def evaluate_unified_stack_play(
     steam_alert: Optional[SteamAlert] = None,
     counting_ctx: Optional[CountingPropContext] = None,
     prop_line: Optional[float] = None,
+    hurdle_prop_result: Optional[Dict[str, Any]] = None,
+    sgp_copula_result: Optional[Dict[str, Any]] = None,
+    env_base_rate: Optional[float] = None,
+    inactives_age_minutes: Optional[float] = None,
+    enforce_t90_freshness: bool = False,
+    action_network_split: Optional[Dict[str, Any]] = None,
     is_revenge_game: bool = False,
     snap_velocity: float = 0.0,
     calibrated_q50: Optional[float] = None,
@@ -352,7 +393,12 @@ def evaluate_unified_stack_play(
         steam_alert=steam_alert,
         counting_ctx=counting_ctx,
         prop_line=prop_line,
+        action_network_split=action_network_split,
     )
+    if hurdle_prop_result is not None:
+        layer1["hurdle_yardage_prior"] = hurdle_prop_result
+    if sgp_copula_result is not None:
+        layer1["sgp_copula_audit"] = sgp_copula_result
 
     layer2 = compute_layer2_situational_overlay(
         p_market_fair=layer1["shin_p_fair"],
@@ -377,6 +423,20 @@ def evaluate_unified_stack_play(
     lean_dir = "UNDER" if "UNDER" in selection.upper() or candidate_side.upper() == "UNDER" else (
         "OVER" if "OVER" in selection.upper() or candidate_side.upper() == "OVER" else candidate_side.upper()
     )
+    hurdle_trap = bool(
+        hurdle_prop_result is not None
+        and (
+            hurdle_prop_result.get("low_floor_under_trap") is True
+            or "RULE_087_LOW_FLOOR_RIGHT_TAIL_UNDER_TRAP" in (hurdle_prop_result.get("vetoes") or [])
+        )
+    )
+    sgp_veto = bool(
+        sgp_copula_result is not None
+        and (
+            sgp_copula_result.get("approved") is False
+            or "RULE_088_SGP_SCRIPT_CONTRADICTION_OR_TAX_OVER_18PCT" in (sgp_copula_result.get("vetoes") or [])
+        )
+    )
     layer4 = evaluate_permanent_lessons_firewall(
         market=market,
         lean=lean_dir,
@@ -392,6 +452,15 @@ def evaluate_unified_stack_play(
         is_alt_total_under_parlay_anchor=is_alt_total_under_parlay_anchor,
         is_static_normal_yardage_rd_only=is_static_normal_yardage_rd_only,
         ml_spread_skew_flag=bool(layer1["ml_spread_skew_flag"]),
+        low_floor_right_tail_under_trap=hurdle_trap,
+        sgp_script_or_tax_veto=sgp_veto,
+        env_base_rate=env_base_rate,
+        p_situational_raw=p_situational_raw,
+        inactives_age_minutes=inactives_age_minutes,
+        enforce_t90_freshness=enforce_t90_freshness,
+        steam_untradable_after_fees=bool(
+            steam_alert is not None and not getattr(steam_alert, "tradable_after_fees", True)
+        ),
     )
 
     cand = SniperCandidate(

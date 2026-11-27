@@ -85,7 +85,7 @@ type EmailEnv = Record<string, string | undefined>;
 /** Which relationship the message is being sent under. Determines the
  *  footer wording and the unsubscribe routes advertised — both of which
  *  must be true for THIS recipient, not merely true somewhere. */
-export type EmailOptOutContext = "watchlist-alert" | "waitlist";
+export type EmailOptOutContext = "watchlist-alert" | "waitlist" | "teaser-signup";
 
 interface OptOutRoutes {
   /** RFC 2369 https route: a page where this recipient can actually stop
@@ -97,6 +97,16 @@ interface OptOutRoutes {
 }
 
 function optOutRoutes(context: EmailOptOutContext): OptOutRoutes {
+  if (context === "teaser-signup") {
+    return {
+      manageUrl: null,
+      mailtoSubject: "Unsubscribe from Galaxy Sports Edge board updates",
+      footerLines: [
+        "You're receiving this because you unlocked live NFL board notes on Galaxy Sports Edge.",
+        `To opt out anytime, email ${SUPPORT_EMAIL} with "unsubscribe" and we'll remove your address.`,
+      ],
+    };
+  }
   if (context === "waitlist") {
     // No self-service unsubscribe surface exists for the founding-list
     // leads, so none is advertised. The mailto is real: a human at
