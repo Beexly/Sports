@@ -85,7 +85,7 @@ VERIFIED (we hold it), MEASURED (we have the numbers), PARTIAL, and BLOCKED (wit
 
 | # | process | status | artefact |
 |---|---|---|---|
-| 8.1 | WAF vendor and technique that passes | VERIFIED — 9 walls, technique per book | `HARDENING.md`, `walls.csv` |
+| 8.1 | WAF vendor and technique that passes | VERIFIED — 9 walls, technique per book | `WALLS.md` |
 | 8.2 | app-bundle API surface | VERIFIED — Underdog `/v1/over_under_lines`, 11,935 lines | `UNDERDOG_BREAK.md` |
 | 8.3 | session/token lifecycles | PARTIAL — Underdog cookies, DK blocked by IP | `UNDERDOG_BREAK.md` |
 | 8.4 | rate limits and IP reputation thresholds | MEASURED — Caesars 429 at the 18th rapid post, DK ban cycle | `WALLS.md` |
