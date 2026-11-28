@@ -17,6 +17,14 @@ def imp(a):
     return 100 / (a + 100) if a > 0 else -a / (-a + 100)
 
 
+def norm_inj(v):
+    if v is None:
+        return None
+    if isinstance(v, dict):
+        return str(v.get("status") or v.get("description") or v)[:40]
+    return str(v)[:40]
+
+
 def load(path):
     rows = []
     for ev in json.load(open(path)):
@@ -27,7 +35,7 @@ def load(path):
                                  "player": p.get("playerName"), "team": p.get("team"),
                                  "pos": p.get("positionAbrv"), "stat": stat,
                                  "minutes": p.get("riMinutes"), "b2b": p.get("isB2B"),
-                                 "injury": p.get("injuryStatus"), "book": play.get("source"),
+                                 "injury": norm_inj(p.get("injuryStatus")), "book": play.get("source"),
                                  "line": play.get("line"), "over": play.get("over"), "under": play.get("under"),
                                  "def_rank": s.get("defRank")})
     return rows
