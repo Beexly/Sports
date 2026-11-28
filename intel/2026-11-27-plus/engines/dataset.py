@@ -69,11 +69,17 @@ def main():
     ap.add_argument("--out", default="train.jsonl")
     ap.add_argument("--sports", nargs="+", default=["nba", "nfl", "nhl", "ncaaf", "ncaab"])
     ap.add_argument("--min-books", type=int, default=2)
+    ap.add_argument("--book", type=int, help="restrict to one book id and one price per side")
     a = ap.parse_args()
     db = sqlite3.connect("odds.db")
-    rows = db.execute("""SELECT sport, date, event, market, side, AVG(line), AVG(odds),
+    db.execute("PRAGMA busy_timeout=20000")
+    db.execute("PRAGMA journal_mode=WAL")
+    where = "WHERE market IN ('moneyline','spread','total')"
+    if a.book:
+        where += f" AND book_id = {int(a.book)}"
+    rows = db.execute(f"""SELECT sport, date, event, market, side, AVG(line), AVG(odds),
                                 AVG(money_pct), AVG(ticket_pct), COUNT(*)
-                         FROM splits WHERE market IN ('moneyline','spread','total')
+                         FROM splits {where}
                          GROUP BY sport, date, event, market, side""").fetchall()
     cache = {}
     n = kept = 0
@@ -86,7 +92,6 @@ def main():
                 cache[(sport, date)] = finals(sport, date)
             home_raw = event.split(" at ")[-1]
             home = home_raw.split()[-1].lower()
-            side = None
             m_cache = cache[(sport, date)]
             match = m_cache.get(home) or m_cache.get(home_raw.split()[0].lower().strip("()"))
             y = label({"market": market, "side": side, "line": line}, match)
