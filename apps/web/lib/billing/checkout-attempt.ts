@@ -303,7 +303,9 @@ export function stripeIdempotencyKeyForAttempt(userId: string, attemptId: string
 }
 
 export interface GetOrCreateCheckoutAttemptInput {
-  userId: string;
+  userId: string | null;
+  /** Durable subject identifier when userId is null (e.g. guest/package email). */
+  subjectUserId?: string;
   clientIntentId: string | null;
   /** Immutable subject snapshot (retention: survives user deletion). */
   subjectEmail: string | null;
@@ -390,6 +392,7 @@ export async function getOrCreateCheckoutAttempt(
 ): Promise<GetOrCreateCheckoutAttemptResult> {
   const now = input.now ?? new Date();
   const quantity = input.quantity ?? 1;
+  const subjectUserId = input.subjectUserId ?? input.userId ?? "anonymous";
 
   const buildCreateData = (): Record<string, unknown> => {
     const id = mintCheckoutAttemptId();
@@ -398,7 +401,7 @@ export async function getOrCreateCheckoutAttempt(
       originalClientIntentId: input.clientIntentId,
       activeClientIntentId: input.clientIntentId,
       userId: input.userId,
-      subjectUserId: input.userId,
+      subjectUserId,
       subjectEmail: input.subjectEmail,
       customerId: input.customerId,
       tier: input.tier,
@@ -409,22 +412,26 @@ export async function getOrCreateCheckoutAttempt(
       requestFingerprint: input.requestFingerprint,
       fingerprintVersion: REQUEST_FINGERPRINT_VERSION,
       status: "CREATED",
-      stripeIdempotencyKey: stripeIdempotencyKeyForAttempt(input.userId, id),
+      stripeIdempotencyKey: stripeIdempotencyKeyForAttempt(subjectUserId, id),
       expiresAt: new Date(now.getTime() + CHECKOUT_ATTEMPT_TTL_MS),
     };
   };
 
-  // Token-less request: each one is its own intent; no constraint to race on.
-  if (!input.clientIntentId) {
-    const data = buildCreateData();
-    const created = await dbc.checkoutAttempt.create({ data });
-    return { attempt: assertDurablyCreated(created, data), reused: false };
-  }
-
-  if (!isValidClientIntentId(input.clientIntentId)) {
+  if (input.clientIntentId && !isValidClientIntentId(input.clientIntentId)) {
     throw new CheckoutAttemptIdError(
       "clientIntentId must be a UUID (as minted by crypto.randomUUID).",
     );
+  }
+
+  // Token-less or anonymous (userId === null) request: each one is its own intent;
+  // Postgres treats NULLs in @@unique([userId, activeClientIntentId]) as distinct.
+  if (!input.clientIntentId || !input.userId) {
+    const data = {
+      ...buildCreateData(),
+      activeClientIntentId: null,
+    };
+    const created = await dbc.checkoutAttempt.create({ data });
+    return { attempt: assertDurablyCreated(created, data), reused: false };
   }
 
   // Bounded convergence loop: each iteration either creates the row, returns

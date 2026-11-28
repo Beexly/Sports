@@ -1,4 +1,43 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({
+  sessionsCreate: vi.fn<
+    (params: Record<string, unknown>, opts?: { idempotencyKey?: string }) => Promise<Record<string, unknown>>
+  >(),
+  checkoutAttemptCreate: vi.fn<(args: { data: Record<string, unknown> }) => Promise<Record<string, unknown>>>(),
+  checkoutAttemptFindUnique: vi.fn<(args: unknown) => Promise<unknown>>(),
+  checkoutAttemptUpdateMany: vi.fn<(args: { where: Record<string, unknown>; data: Record<string, unknown> }) => Promise<{ count: number }>>(),
+  requireDurableWriteStore: vi.fn<(capability: string) => void>(),
+  DurableWriteStoreUnavailableError: class extends Error {
+    readonly kind = "durable_write_store_unavailable" as const;
+    readonly httpStatus = 503 as const;
+  },
+}));
+
+vi.mock("stripe", () => {
+  return {
+    default: class MockStripe {
+      checkout = {
+        sessions: {
+          create: mocks.sessionsCreate,
+        },
+      };
+    },
+  };
+});
+
+vi.mock("@sports/db", () => ({
+  requireDurableWriteStore: mocks.requireDurableWriteStore,
+  DurableWriteStoreUnavailableError: mocks.DurableWriteStoreUnavailableError,
+  db: {
+    checkoutAttempt: {
+      create: mocks.checkoutAttemptCreate,
+      findUnique: mocks.checkoutAttemptFindUnique,
+      updateMany: mocks.checkoutAttemptUpdateMany,
+    },
+  },
+}));
+
 import {
   GET as packagesCheckoutGet,
   POST as packagesCheckoutPost,
@@ -9,6 +48,17 @@ import {
 } from "@/lib/billing/stripe-outcome";
 
 const savedStripeKey = process.env.STRIPE_SECRET_KEY;
+
+beforeEach(() => {
+  mocks.sessionsCreate.mockReset();
+  mocks.checkoutAttemptCreate.mockReset();
+  mocks.checkoutAttemptFindUnique.mockReset();
+  mocks.checkoutAttemptUpdateMany.mockReset();
+  mocks.requireDurableWriteStore.mockReset();
+
+  mocks.checkoutAttemptCreate.mockImplementation(async ({ data }) => ({ ...data }));
+  mocks.checkoutAttemptUpdateMany.mockResolvedValue({ count: 1 });
+});
 
 afterEach(() => {
   if (savedStripeKey === undefined) {
@@ -68,5 +118,65 @@ describe("Stage-1 CF-32 checkout guards: /api/packages/checkout & CheckoutAttemp
     const rateOutcome = classifyStripeSessionCreateError({ type: "StripeRateLimitError" });
     expect(rateOutcome).toBe("RETRIABLE_NO_REQUEST_SENT");
     expect(transitionForOutcome(rateOutcome).releasesActiveKey).toBe(false);
+  });
+
+  it("persists a durable CheckoutAttempt, stamps checkoutAttemptId metadata, passes idempotencyKey, and binds SESSION_CREATED", async () => {
+    process.env.STRIPE_SECRET_KEY = "sk_test_durable_attempt_key_12345";
+    mocks.sessionsCreate.mockResolvedValue({
+      id: "cs_test_pkg_901",
+      url: "https://checkout.stripe.com/c/pay/cs_test_pkg_901",
+    });
+
+    const req = new Request("https://www.galaxysportsedge.com/api/packages/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        packageSlug: "sunday-nfl-5pct-slate",
+        email: "buyer@example.com",
+      }),
+    });
+    const res = await packagesCheckoutPost(req);
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { sessionId: string; checkoutAttemptId?: string };
+    expect(body.sessionId).toBe("cs_test_pkg_901");
+    expect(body.checkoutAttemptId).toMatch(/^ca_/);
+
+    expect(mocks.checkoutAttemptCreate).toHaveBeenCalledTimes(1);
+    const createdData = mocks.checkoutAttemptCreate.mock.calls[0]![0].data;
+    expect(createdData.userId).toBeNull();
+    expect(createdData.subjectUserId).toBe("buyer@example.com");
+    expect(createdData.status).toBe("CREATED");
+
+    expect(mocks.checkoutAttemptUpdateMany).toHaveBeenCalledTimes(2);
+    expect(mocks.checkoutAttemptUpdateMany.mock.calls[0]![0].data.status).toBe("REQUEST_IN_FLIGHT");
+    expect(mocks.checkoutAttemptUpdateMany.mock.calls[1]![0].data.status).toBe("SESSION_CREATED");
+    expect(mocks.checkoutAttemptUpdateMany.mock.calls[1]![0].data.stripeSessionId).toBe("cs_test_pkg_901");
+
+    expect(mocks.sessionsCreate).toHaveBeenCalledTimes(1);
+    const [stripeParams, stripeOpts] = mocks.sessionsCreate.mock.calls[0]!;
+    expect((stripeParams.metadata as Record<string, string>).checkoutAttemptId).toBe(body.checkoutAttemptId);
+    expect(stripeOpts?.idempotencyKey).toBe(createdData.stripeIdempotencyKey);
+  });
+
+  it("retains the active intent key and transitions to AMBIGUOUS on ambiguous Stripe network error", async () => {
+    process.env.STRIPE_SECRET_KEY = "sk_test_durable_attempt_key_12345";
+    mocks.sessionsCreate.mockRejectedValue({ type: "StripeConnectionError", message: "network timeout" });
+
+    const req = new Request("https://www.galaxysportsedge.com/api/packages/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        packageSlug: "sunday-nfl-5pct-slate",
+        email: "buyer@example.com",
+      }),
+    });
+    const res = await packagesCheckoutPost(req);
+    expect(res.status).toBe(200); // non-prod fallback response after recording AMBIGUOUS outcome
+
+    expect(mocks.checkoutAttemptUpdateMany).toHaveBeenCalledTimes(2);
+    const outcomeUpdate = mocks.checkoutAttemptUpdateMany.mock.calls[1]![0].data;
+    expect(outcomeUpdate.status).toBe("AMBIGUOUS");
+    expect(outcomeUpdate.lastOutcomeClass).toBe("AMBIGUOUS_NETWORK_OUTCOME");
+    expect(outcomeUpdate).not.toHaveProperty("activeClientIntentId");
   });
 });

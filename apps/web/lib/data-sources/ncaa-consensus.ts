@@ -37,6 +37,36 @@ export function normAbbr(s: string): string {
   return (s ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 }
 
+/**
+ * Normalize a school display name for fallback matching when two independent sources
+ * disagree on team abbreviations (e.g. ESPN "NCSU"/"HALL"/"IUC" vs henrygd "NCST"/"SETON"/"").
+ */
+export function normSchoolName(s: string | undefined | null): string {
+  const cleaned = (s ?? "")
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/&/g, " and ")
+    .replace(/\bst\.?(?=\s|$)/g, "state")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+  return cleaned;
+}
+
+/**
+ * Whole-word prefix or exact school-name match so short names like "nc state",
+ * "seton hall", "st thomas", "indiana state" match ESPN mascot names like
+ * "nc state wolfpack", "seton hall pirates", "st thomas tommies", "indiana state sycamores".
+ */
+export function schoolNamesMatch(a: string, b: string): boolean {
+  const na = normSchoolName(a);
+  const nb = normSchoolName(b);
+  if (!na || !nb) return false;
+  if (na === nb) return true;
+  const [shorter, longer] = na.length <= nb.length ? [na, nb] : [nb, na];
+  if (shorter.length < 4) return false;
+  return longer.startsWith(`${shorter} `);
+}
+
 /** Orientation-independent key for a matchup: sorted, normalized abbreviation pair. */
 export function matchupKey(g: ComparableGame): string {
   return [normAbbr(g.home.abbr), normAbbr(g.away.abbr)].sort().join("|");
@@ -143,12 +173,63 @@ export function crossCheckNcaaScores(
   const agreements: ScoreCheck[] = [];
   const disagreements: ScoreCheck[] = [];
   const pending: ScoreCheck[] = [];
-  const primaryOnly: string[] = [];
+  const unmatchedPrimary: ComparableGame[] = [];
 
+  const evaluateMatchedPair = (
+    pg: ComparableGame,
+    best: ComparableGame,
+    key: string,
+    matchedByAbbr: boolean,
+    reversedOrientation: boolean,
+  ) => {
+    const c = check(key, pg, best);
+    if (!pg.completed || !best.completed) {
+      pending.push(c);
+      return;
+    }
+    let allMatch = false;
+    if (matchedByAbbr && !reversedOrientation) {
+      const ps = scoreByAbbr(pg);
+      const ss = scoreByAbbr(best);
+      if (ps.get(normAbbr(pg.home.abbr)) !== null && ps.get(normAbbr(pg.away.abbr)) !== null) {
+        allMatch = true;
+        for (const [abbr, score] of ps) {
+          if (!ss.has(abbr) || ss.get(abbr) !== score || score === null) allMatch = false;
+        }
+        // Handle empty-abbr team fallback where abbreviation match collides on ""
+        if (
+          normAbbr(pg.home.abbr) === "" ||
+          normAbbr(pg.away.abbr) === "" ||
+          normAbbr(best.home.abbr) === "" ||
+          normAbbr(best.away.abbr) === ""
+        ) {
+          allMatch =
+            pg.home.score !== null &&
+            pg.away.score !== null &&
+            pg.home.score === best.home.score &&
+            pg.away.score === best.away.score;
+        }
+      }
+    } else if (!reversedOrientation) {
+      allMatch =
+        pg.home.score !== null &&
+        pg.away.score !== null &&
+        pg.home.score === best.home.score &&
+        pg.away.score === best.away.score;
+    } else {
+      allMatch =
+        pg.home.score !== null &&
+        pg.away.score !== null &&
+        pg.home.score === best.away.score &&
+        pg.away.score === best.home.score;
+    }
+    (allMatch ? agreements : disagreements).push(c);
+  };
+
+  // Pass 1: Exact normalized team-abbreviation matchup key within date tolerance.
   for (const pg of primary) {
     const key = matchupKey(pg);
     const candidates = (secondaryGroups.get(key) ?? []).filter((c) => !usedSecondary.has(c));
-    // Pick the date-closest candidate within tolerance.
     let best: ComparableGame | undefined;
     let bestGap = Infinity;
     for (const c of candidates) {
@@ -159,22 +240,43 @@ export function crossCheckNcaaScores(
       }
     }
     if (!best) {
-      primaryOnly.push(key);
+      unmatchedPrimary.push(pg);
       continue;
     }
     usedSecondary.add(best);
-    const c = check(key, pg, best);
-    if (!pg.completed || !best.completed) {
-      pending.push(c);
+    evaluateMatchedPair(pg, best, key, true, false);
+  }
+
+  // Pass 2: Deterministic school-name fallback within date tolerance for sources
+  // that differ in abbreviation conventions (e.g. NCSU vs NCST, HALL vs SETON).
+  const primaryOnly: string[] = [];
+  for (const pg of unmatchedPrimary) {
+    let best: ComparableGame | undefined;
+    let bestGap = Infinity;
+    let bestFlipped = false;
+    for (const c of secondary) {
+      if (usedSecondary.has(c)) continue;
+      const gap = daysApart(pg.date, c.date);
+      if (gap > dateToleranceDays || gap >= bestGap) continue;
+      const directMatch =
+        schoolNamesMatch(pg.home.name, c.home.name) && schoolNamesMatch(pg.away.name, c.away.name);
+      const flippedMatch =
+        !directMatch &&
+        schoolNamesMatch(pg.home.name, c.away.name) &&
+        schoolNamesMatch(pg.away.name, c.home.name);
+      if (directMatch || flippedMatch) {
+        best = c;
+        bestGap = gap;
+        bestFlipped = flippedMatch;
+      }
+    }
+    if (!best) {
+      primaryOnly.push(matchupKey(pg));
       continue;
     }
-    const ps = scoreByAbbr(pg);
-    const ss = scoreByAbbr(best);
-    let allMatch = true;
-    for (const [abbr, score] of ps) {
-      if (!ss.has(abbr) || ss.get(abbr) !== score || score === null) allMatch = false;
-    }
-    (allMatch ? agreements : disagreements).push(c);
+    usedSecondary.add(best);
+    const fallbackKey = `${normSchoolName(pg.away.name)}|${normSchoolName(pg.home.name)}`;
+    evaluateMatchedPair(pg, best, matchupKey(pg) || fallbackKey, false, bestFlipped);
   }
 
   const secondaryOnly = secondary.filter((g) => !usedSecondary.has(g)).map(matchupKey);

@@ -1,6 +1,25 @@
 import { createHash, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { db, DurableWriteStoreUnavailableError, requireDurableWriteStore } from "@sports/db";
+import {
+  CheckoutAttemptIdError,
+  CheckoutAttemptPersistenceError,
+  CheckoutAttemptUnresolvedError,
+  CheckoutIntentConflictError,
+  bindCheckoutSessionToAttempt,
+  claimCheckoutAttemptForStripeRequest,
+  computeRequestFingerprint,
+  currentCheckoutCommercialParams,
+  getOrCreateCheckoutAttempt,
+  recordCheckoutAttemptOutcome,
+  type CheckoutAttemptDb,
+  type CheckoutAttemptRecord,
+} from "@/lib/billing/checkout-attempt";
+import {
+  classifyStripeSessionCreateError,
+  transitionForOutcome,
+} from "@/lib/billing/stripe-outcome";
 import {
   getPackageBySlug,
   buildStripePackageCheckoutPayload,
@@ -231,6 +250,7 @@ export async function POST(req: Request) {
     let email: string | undefined;
     let returnToStorefront = false;
     let plan: string | undefined;
+    let clientIntentId: string | null = req.headers.get("x-client-intent-id")?.trim() || null;
 
     if (isFormSubmit) {
       const formData = await req.formData().catch(() => null);
@@ -244,6 +264,8 @@ export async function POST(req: Request) {
         email = typeof eVal === "string" && eVal.trim() ? eVal.trim() : undefined;
         const pVal = formData.get("plan") || formData.get("planId");
         plan = typeof pVal === "string" && pVal.trim() ? pVal.trim() : undefined;
+        const cVal = formData.get("clientIntentId");
+        if (typeof cVal === "string" && cVal.trim()) clientIntentId = cVal.trim();
       }
     } else {
       const body = await req.json().catch(() => ({}));
@@ -253,6 +275,9 @@ export async function POST(req: Request) {
       email = typeof body.email === "string" ? body.email : undefined;
       const rawPlan = body.plan ?? body.planId;
       plan = typeof rawPlan === "string" && rawPlan.trim() ? rawPlan.trim() : undefined;
+      if (typeof body.clientIntentId === "string" && body.clientIntentId.trim()) {
+        clientIntentId = body.clientIntentId.trim();
+      }
     }
 
     if (!packageSlug || typeof packageSlug !== "string") {
@@ -396,6 +421,82 @@ export async function POST(req: Request) {
       );
     }
 
+    const subjectUserId = payload.customer_email || `pkg_ip:${ip}`;
+    const commercialParams = {
+      ...currentCheckoutCommercialParams({
+        userId: subjectUserId,
+        tier: "PRO",
+        interval: "one_time",
+        priceId: pkg.stripePriceId || pkg.slug,
+        currency: "usd",
+      }),
+      promotionPolicy: (creditBack ? "codes-allowed" : "none") as "codes-allowed" | "none",
+      termsVersion: "packages-v1",
+    };
+    const requestFingerprint = computeRequestFingerprint(commercialParams);
+
+    let attempt: CheckoutAttemptRecord | null = null;
+    try {
+      if (isProd) {
+        requireDurableWriteStore("stripe-checkout");
+      }
+      const attemptResult = await getOrCreateCheckoutAttempt(db as unknown as CheckoutAttemptDb, {
+        userId: null,
+        subjectUserId,
+        clientIntentId,
+        subjectEmail: payload.customer_email ?? null,
+        customerId: null,
+        tier: "PRO",
+        interval: "one_time",
+        priceId: pkg.stripePriceId || pkg.slug,
+        currency: "usd",
+        requestFingerprint,
+      });
+      attempt = attemptResult.attempt;
+      const claimed = await claimCheckoutAttemptForStripeRequest(
+        db as unknown as CheckoutAttemptDb,
+        attempt.id,
+      );
+      if (!claimed) {
+        return NextResponse.json(
+          {
+            error: "This checkout is already being started. Please retry in a moment.",
+            code: "checkout_attempt_in_progress",
+          },
+          { status: 409, headers: corsHeaders },
+        );
+      }
+    } catch (attemptErr) {
+      if (attemptErr instanceof CheckoutAttemptIdError) {
+        return NextResponse.json(
+          { error: attemptErr.message, code: attemptErr.kind },
+          { status: 400, headers: corsHeaders },
+        );
+      }
+      if (
+        attemptErr instanceof CheckoutIntentConflictError ||
+        attemptErr instanceof CheckoutAttemptUnresolvedError
+      ) {
+        return NextResponse.json(
+          { error: attemptErr.message, code: attemptErr.kind },
+          { status: 409, headers: corsHeaders },
+        );
+      }
+      if (
+        isProd &&
+        (attemptErr instanceof CheckoutAttemptPersistenceError ||
+          attemptErr instanceof DurableWriteStoreUnavailableError)
+      ) {
+        return NextResponse.json(
+          { error: "Checkout persistence is temporarily unavailable. Please try again shortly." },
+          { status: 503, headers: corsHeaders },
+        );
+      }
+      // In non-production stub/local dev mode without DATABASE_URL, keep deterministic
+      // single-attempt fallback without minting bogus production charges.
+      attempt = null;
+    }
+
     try {
       const stripe = new Stripe(stripeKey, {
         apiVersion: "2024-06-20",
@@ -410,7 +511,10 @@ export async function POST(req: Request) {
           price_data: li.price_data,
           quantity: li.quantity,
         })),
-        metadata: payload.metadata,
+        metadata: {
+          ...payload.metadata,
+          ...(attempt ? { checkoutAttemptId: attempt.id } : {}),
+        },
         allow_promotion_codes: true,
         success_url: payload.success_url,
         cancel_url: payload.cancel_url,
@@ -418,16 +522,26 @@ export async function POST(req: Request) {
       };
 
       const idempotencyWindowBucket = Math.floor(Date.now() / 600_000);
-      const idempotencyKey = payload.customer_email
-        ? `pkg_${createHash("sha256")
-            .update(`${pkg.slug}|${creditBack ? 1 : 0}|${payload.customer_email}|${returnToStorefront ? 1 : 0}|${idempotencyWindowBucket}`)
-            .digest("hex")
-            .slice(0, 32)}`
-        : `pkg_${pkg.slug}_${randomUUID()}`;
+      const idempotencyKey =
+        attempt?.stripeIdempotencyKey ??
+        (payload.customer_email
+          ? `pkg_${createHash("sha256")
+              .update(`${pkg.slug}|${creditBack ? 1 : 0}|${payload.customer_email}|${returnToStorefront ? 1 : 0}|${idempotencyWindowBucket}`)
+              .digest("hex")
+              .slice(0, 32)}`
+          : `pkg_${pkg.slug}_${randomUUID()}`);
       const session = await stripe.checkout.sessions.create(
         stripeSessionCreateParams,
         { idempotencyKey },
       );
+      if (attempt) {
+        await bindCheckoutSessionToAttempt(
+          db as unknown as CheckoutAttemptDb,
+          attempt.id,
+          session.id,
+          null,
+        ).catch(() => false);
+      }
       const targetUrl =
         session.url ||
         (returnToStorefront
@@ -443,10 +557,33 @@ export async function POST(req: Request) {
           url: targetUrl,
           stripeProductId: pkg.stripeProductId,
           stripePriceId: pkg.stripePriceId,
+          ...(attempt ? { checkoutAttemptId: attempt.id } : {}),
         },
         { headers: corsHeaders },
       );
     } catch (stripeErr) {
+      const outcomeClass = classifyStripeSessionCreateError(stripeErr);
+      const transition = transitionForOutcome(outcomeClass);
+      if (attempt) {
+        await recordCheckoutAttemptOutcome(db as unknown as CheckoutAttemptDb, attempt.id, {
+          status: transition.status,
+          releasesActiveKey: transition.releasesActiveKey,
+          outcomeClass,
+          errorKind: "stripe_session_create_failed",
+        }).catch(() => undefined);
+      }
+      if (isProd) {
+        return NextResponse.json(
+          {
+            error:
+              outcomeClass === "AMBIGUOUS_NETWORK_OUTCOME"
+                ? "We could not confirm your checkout with the payment provider. It is safe to retry — you will never be double-charged."
+                : "Checkout could not be started. Please try again shortly.",
+            code: transition.errorCode,
+          },
+          { status: transition.httpStatus, headers: corsHeaders },
+        );
+      }
       if (!isProd && (stripeKey.includes("test") || stripeKey.includes("dummy") || !process.env.CI)) {
         const fallbackSessionId = `cs_test_mock_${pkg.slug}_${Date.now()}`;
         const fallbackUrl = returnToStorefront
