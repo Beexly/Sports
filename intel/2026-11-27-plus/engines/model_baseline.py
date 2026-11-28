@@ -44,6 +44,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="train.jsonl")
     ap.add_argument("--holdout-after", default="20261115")
+    ap.add_argument("--baseline", default="implied", choices=["implied", "fair"])
     a = ap.parse_args()
     rows = load(a.data)
     tr = [r for r in rows if r["date"] <= a.holdout_after]
@@ -52,7 +53,7 @@ def main():
         sys.exit(f"not enough rows: train {len(tr)} / test {len(te)}")
     w = fit(tr)
     brier = lambda ps, ys: statistics.mean((p - y) ** 2 for p, y in zip(ps, ys))
-    mp = [r["implied"] for r in te]
+    mp = [(r.get(a.baseline) if r.get(a.baseline) is not None else r["implied"]) for r in te]
     op = [sigmoid(sum(wi * xi for wi, xi in zip(w, r["x"]))) for r in te]
     ys = [r["y"] for r in te]
     print(f"weights {[round(x,3) for x in w]}")
