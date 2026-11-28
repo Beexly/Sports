@@ -1,6 +1,6 @@
 {
   "schema": "gse_enterprise_autonomy_flywheel_v1",
-  "generated_at_utc": "2026-11-20T22:19:39.265571+00:00",
+  "generated_at_utc": "2026-11-28T01:49:23.797049+00:00",
   "stage1_credit_lanes": {
     "total_platforms_audited": 21,
     "lanes_configured": {
@@ -17,7 +17,7 @@
       "posthog_50k_grant": false,
       "sentry_5k_grant": false,
       "elevenlabs_tts": false,
-      "fish_audio_tts": true,
+      "fish_audio_tts": false,
       "deepgram_200_stt": false,
       "latitude_prompt_eval": true,
       "pinecone_300_vectors": false,
@@ -26,9 +26,9 @@
       "whop_storefront": true,
       "telegram_gsn_bot": true
     },
-    "nous_qwen4_max_hours_remaining": 64.67,
+    "nous_qwen4_max_hours_remaining": -106.82,
     "nous_cliff_failover_ready": true,
-    "fish_audio_free_s21_window_active": true,
+    "fish_audio_free_s21_window_active": false,
     "aws_spend_traps_blocked": true,
     "motif_nov20_closeout": {
       "source_commit": "7bb51ef",
@@ -56,26 +56,26 @@
   },
   "stage2_multisport_calibration": {
     "nfl_eligible_families": [
-      "pass_attempts",
+      "pass_completions",
       "passing_tds",
       "rushing_yards",
+      "carries",
       "longest_rush",
-      "receptions",
       "tackles_plus_assists",
-      "solo_tackles"
+      "solo_tackles",
+      "sacks"
     ],
     "nfl_quarantined_families": [
       "passing_yards",
-      "pass_completions",
+      "pass_attempts",
       "longest_comp",
       "1q_pass_yds",
-      "carries",
       "1q_rush_yds",
       "receiving_yards",
+      "receptions",
       "longest_rec",
       "1q_rec_yds",
-      "anytime_td",
-      "sacks"
+      "anytime_td"
     ],
     "sports_readiness": [
       {
@@ -102,10 +102,10 @@
           ]
         },
         "observed": {
-          "n_oos": 182,
-          "walkforward_brier": 0.23299,
+          "n_oos": 190,
+          "walkforward_brier": 0.2372,
           "market_baseline_brier": 0.25,
-          "walkforward_accuracy": 0.6319,
+          "walkforward_accuracy": 0.6316,
           "strictly_causal": true,
           "spine_age_hours": 1.5
         },
@@ -272,11 +272,11 @@
   },
   "stage3_whop_and_financial_funnel": {
     "schema": "gse_multisport_whop_community_plan_v1",
-    "date": "2026-11-20",
+    "date": "2026-11-28",
     "whop_account_id": "biz_jzvuDvevsatKWi",
     "storefront_url": "https://galaxy-sports-edge.whop.site",
-    "recurring_membership_count": 3,
-    "one_time_pack_count": 9,
+    "recurring_membership_count": 4,
+    "one_time_pack_count": 12,
     "recurring_plans_summary": [
       {
         "key": "pro_founding_monthly",
@@ -292,6 +292,11 @@
         "key": "global_multisport_vip",
         "priceUsd": 149,
         "variantId": "plan_lyi84loo2aMJ0"
+      },
+      {
+        "key": "sunday_full_slate_monthly",
+        "priceUsd": 29.99,
+        "variantId": "plan_kwZsIGavKmNNQ"
       }
     ],
     "affiliate_flywheel": {

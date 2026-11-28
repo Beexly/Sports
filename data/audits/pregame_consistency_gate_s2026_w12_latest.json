@@ -1,18 +1,18 @@
 {
   "schema": "gse.pregame_consistency_gate.v1",
-  "generated_at_utc": "2026-11-28T00:59:24Z",
+  "generated_at_utc": "2026-11-28T01:56:58Z",
   "season": 2026,
   "week": 12,
   "phase": "pre_slate",
   "offline": false,
   "strict": true,
   "passed": true,
-  "invariants_passed": 16,
-  "invariants_total": 16,
+  "invariants_passed": 17,
+  "invariants_total": 17,
   "blocking_failures": [],
   "nonblocking_advisory_flags": [],
   "advisories": [
-    "KEY_INACTIVE_EXPOSURE:4"
+    "KEY_INACTIVE_EXPOSURE:3"
   ],
   "expected_merkle_root": "d1fb79a9bedb23768ecbd3816856e35ecd95dbc71115602ef93f7c9448fbedb0",
   "invariants": {
@@ -31,7 +31,7 @@
       "passed": true,
       "blocking": false,
       "advisories": [
-        "KEY_INACTIVE_EXPOSURE:4"
+        "KEY_INACTIVE_EXPOSURE:3"
       ],
       "details": {
         "source": "live_espn_summary",
@@ -40,7 +40,6 @@
         "matchups_checked": 1,
         "key_out_alerts": [
           "NE@LAC:LAC:Brenen Thompson(WR)=Doubtful",
-          "NE@LAC:LAC:Justin Herbert(QB)=Out",
           "NE@LAC:NE:Carlton Davis III(CB)=Out",
           "NE@LAC:NE:A.J. Brown(WR)=Out"
         ]
@@ -134,7 +133,7 @@
       "advisories": [],
       "details": {
         "snapshot_path": "data/audits/clv_prekick_snapshots_2026.jsonl",
-        "write_enabled": true,
+        "write_enabled": false,
         "new_snapshots_captured": 0,
         "rows_written": 0,
         "total_snapshot_rows": 5
@@ -205,17 +204,17 @@
       "blocking": true,
       "advisories": [],
       "details": {
-        "total_intelligence_modules": 1151,
-        "accounted_modules": 1151,
+        "total_intelligence_modules": 1175,
+        "accounted_modules": 1175,
         "unclassified_modules": 0,
         "syntax_errors_count": 0,
         "dynamic_bridge_loaded": 33,
         "lane_counts": {
-          "LANE_1_LIVE_SPINE_ACTIVE": 207,
+          "LANE_1_LIVE_SPINE_ACTIVE": 208,
           "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM": 66,
-          "LANE_4_BRIDGED_SIGNAL_MODULES": 340,
+          "LANE_4_BRIDGED_SIGNAL_MODULES": 361,
           "LANE_5_OFFLINE_VISION_INGESTION_WAREHOUSE": 139,
-          "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 399
+          "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 401
         }
       }
     },
@@ -246,9 +245,23 @@
         "settlement_series_count": 560,
         "divergence_rules_count": 24,
         "xsweep_teams_count": 32,
-        "lessons_max_rule_number": 112
+        "lessons_max_rule_number": 116
+      }
+    },
+    "inv_17_pinnacle_limits_devig_persport_and_dfs_portfolio_laws": {
+      "id": "inv_17_pinnacle_limits_devig_persport_and_dfs_portfolio_laws",
+      "passed": true,
+      "blocking": true,
+      "advisories": [],
+      "details": {
+        "tight_prop_max_kelly": 0.0125,
+        "wide_prop_max_kelly": 0.05,
+        "nhl_single_book_blocked": true,
+        "ncaaf_single_book_blocked": false,
+        "dfs_overlap_gate_active": true,
+        "mind_feed_present": true
       }
     }
   },
-  "gate_receipt_sha256": "765cadbb42e54e01e49c22d84bca314ff2dfb609bb58eb478ac3fcbc5e958dde"
+  "gate_receipt_sha256": "0a2815712d2807e6f011757253f76d8147208f67f2433bb96174f28fb07fa071"
 }

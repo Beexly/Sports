@@ -308,6 +308,11 @@ def evaluate_play_on_canonical_spine(
         misleading_stat_violation=bool(play_ctx.get("misleading_stat_violation", False)),
         decoy_or_qb3_trap_veto=bool(play_ctx.get("decoy_or_qb3_trap_veto", False)),
         referee_or_rule_divergence_flag=bool(play_ctx.get("referee_or_rule_divergence_flag", False)),
+        prop_edge_inside_sharp_hold_veto=bool(play_ctx.get("prop_edge_inside_sharp_hold_veto", False)),
+        raw_implied_or_blended_sport_violation=bool(play_ctx.get("raw_implied_or_blended_sport_violation", False)),
+        dfs_portfolio_overlap_violation=bool(play_ctx.get("dfs_portfolio_overlap_violation", False)),
+        single_book_unshopped_nhl_nba_veto=bool(play_ctx.get("single_book_unshopped_nhl_nba_veto", False)),
+        prop_limit_usd=play_ctx.get("prop_limit_usd"),
     )
 
     l3 = play_eval.get("layer3_coach_mind_fusion") or {}

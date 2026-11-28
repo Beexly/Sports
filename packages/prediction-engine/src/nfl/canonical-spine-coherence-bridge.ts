@@ -103,6 +103,10 @@ export interface Rules106To112GuardrailInput {
   readonly misleadingStatViolation?: boolean;
   readonly decoyOrQb3TrapVeto?: boolean;
   readonly refereeOrRuleDivergenceFlag?: boolean;
+  readonly propEdgeInsideSharpHoldVeto?: boolean;
+  readonly rawImpliedOrBlendedSportViolation?: boolean;
+  readonly dfsPortfolioOverlapViolation?: boolean;
+  readonly singleBookUnshoppedNhlNbaVeto?: boolean;
 }
 
 export interface Rules106To112GuardrailResult {
@@ -140,6 +144,18 @@ export function evaluateRules106To112Guardrails(
   }
   if (input.refereeOrRuleDivergenceFlag) {
     warnings.push("RULE_112_REFEREE_CREW_AND_HOUSE_RULE_DIVERGENCE_WARNING");
+  }
+  if (input.propEdgeInsideSharpHoldVeto) {
+    vetoes.push("RULE_113_PINNACLE_PROP_HOLD_409_AND_MAX_RISK_STAKE_VETO");
+  }
+  if (input.rawImpliedOrBlendedSportViolation) {
+    vetoes.push("RULE_114_DEVIGGED_FAIR_ATTRIBUTION_AND_PERSPORT_CALIBRATION_VETO");
+  }
+  if (input.dfsPortfolioOverlapViolation) {
+    vetoes.push("RULE_115_DFS_PORTFOLIO_MAX_OVERLAP_EXCEEDED_VETO");
+  }
+  if (input.singleBookUnshoppedNhlNbaVeto) {
+    vetoes.push("RULE_116_SINGLE_BOOK_UNSHOPPED_NHL_NBA_VETO");
   }
   return { blocked: vetoes.length > 0, vetoes, warnings };
 }

@@ -269,6 +269,10 @@ def evaluate_permanent_lessons_firewall(
     misleading_stat_violation: bool = False,
     decoy_or_qb3_trap_veto: bool = False,
     referee_or_rule_divergence_flag: bool = False,
+    prop_edge_inside_sharp_hold_veto: bool = False,
+    raw_implied_or_blended_sport_violation: bool = False,
+    dfs_portfolio_overlap_violation: bool = False,
+    single_book_unshopped_nhl_nba_veto: bool = False,
 ) -> Dict[str, Any]:
     """Executable Permanent Lessons Firewall enforcing Rules 77-91 and Rule 103 programmatically."""
     vetoes: List[str] = []
@@ -378,6 +382,22 @@ def evaluate_permanent_lessons_firewall(
     if bool(referee_or_rule_divergence_flag):
         warnings.append("RULE_112_REFEREE_CREW_AND_HOUSE_RULE_DIVERGENCE_WARNING")
 
+    # Rule 113: Veto player prop edges sitting inside Pinnacle's 4.09% sharp two-way hold floor
+    if bool(prop_edge_inside_sharp_hold_veto):
+        vetoes.append("RULE_113_PINNACLE_PROP_HOLD_409_AND_MAX_RISK_STAKE_VETO")
+
+    # Rule 114: Reject model edges scored against vigged implied probability or cross-sport blended calibration
+    if bool(raw_implied_or_blended_sport_violation):
+        vetoes.append("RULE_114_DEVIGGED_FAIR_ATTRIBUTION_AND_PERSPORT_CALIBRATION_VETO")
+
+    # Rule 115: Reject tournament DFS portfolios violating max-overlap diversification cap
+    if bool(dfs_portfolio_overlap_violation):
+        vetoes.append("RULE_115_DFS_PORTFOLIO_MAX_OVERLAP_EXCEEDED_VETO")
+
+    # Rule 116: Reject unshopped single-book NBA/NHL automated moneyline bets
+    if bool(single_book_unshopped_nhl_nba_veto):
+        vetoes.append("RULE_116_SINGLE_BOOK_UNSHOPPED_NHL_NBA_VETO")
+
     return {
         "vetoes": tuple(vetoes),
         "warnings": tuple(warnings),
@@ -432,6 +452,11 @@ def evaluate_unified_stack_play(
     misleading_stat_violation: bool = False,
     decoy_or_qb3_trap_veto: bool = False,
     referee_or_rule_divergence_flag: bool = False,
+    prop_edge_inside_sharp_hold_veto: bool = False,
+    raw_implied_or_blended_sport_violation: bool = False,
+    dfs_portfolio_overlap_violation: bool = False,
+    single_book_unshopped_nhl_nba_veto: bool = False,
+    prop_limit_usd: Optional[float] = None,
 ) -> Dict[str, Any]:
     """Execute Layers 1 -> 5 end-to-end and emit the auditable Stage-5 receipt."""
     layer1 = build_layer1_book_baseline(
@@ -522,6 +547,10 @@ def evaluate_unified_stack_play(
         misleading_stat_violation=misleading_stat_violation,
         decoy_or_qb3_trap_veto=decoy_or_qb3_trap_veto,
         referee_or_rule_divergence_flag=referee_or_rule_divergence_flag,
+        prop_edge_inside_sharp_hold_veto=prop_edge_inside_sharp_hold_veto,
+        raw_implied_or_blended_sport_violation=raw_implied_or_blended_sport_violation,
+        dfs_portfolio_overlap_violation=dfs_portfolio_overlap_violation,
+        single_book_unshopped_nhl_nba_veto=single_book_unshopped_nhl_nba_veto,
     )
 
     cand = SniperCandidate(
@@ -547,7 +576,10 @@ def evaluate_unified_stack_play(
 
     approved = bool(gate["approved"])
     dec_odds = american_to_decimal(side_american)
-    kelly_stake = fractional_kelly(layer3["p_mean"], dec_odds, fraction=0.25, max_stake=0.05) if approved else 0.0
+    max_stake_cap = 0.05
+    if prop_limit_usd is not None and float(prop_limit_usd) > 0:
+        max_stake_cap = round(0.05 * min(1.0, max(0.25, float(prop_limit_usd) / 1000.0)), 5)
+    kelly_stake = fractional_kelly(layer3["p_mean"], dec_odds, fraction=0.25, max_stake=max_stake_cap) if approved else 0.0
     conf_int = min(78, max(50, int(round(layer3["p_mean"] * 100.0))))
 
     return {

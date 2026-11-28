@@ -5,6 +5,22 @@ next role must do.
 
 ---
 
+## 2026-11-28 (TASK-108 Audit, Sanitized `intel/2026-11-27-plus` `9de7e9bab` Sync, Rules 113-116 Pinnacle Limits / De-Vig / DFS / Shopping Laws, 17-Invariant Strict Gate)
+
+- **What changed**:
+  - Completed the 8-check falsifiable bundle audit (`AGENT_BRIEF.md` Part 1) and both open PR test suite audits (`Beexly/gse-ml-service#1` `10/10` passed; `Beexly/Sports#1311` `5/6` failed on `6f6da2012` before fix) and recorded exact empirical outputs in `docs/data-sources/research/2026-11-28/AUDIT_AGENT.md`.
+  - Synced `150` sanitized text/code/doc artifacts from `origin/intel/2026-11-27-plus` (`9de7e9bab`, blocking `10` SQLite/cookie/binary blobs and preserving our `engines/leadlag.py` causal LOCF fix) via `scripts/ops/import_sanitized_intel_plus_2026_11_27.py`.
+  - Built `intelligence/markets/pinnacle_prop_limits_and_offer_ev.py` and wired **Rules 113-116** (`RULE_113` Pinnacle `4.09%` prop hold & `$250` vs `$1,000` `maxRiskStake` Kelly liquidity cap; `RULE_114` two-way de-vigged fair attribution + per-sport calibration heads; `RULE_115` DFS 99th-pct ceiling + ownership product duplication + `max_overlap <= 6`; `RULE_116` NHL multi-book line-shopping requirement + single-book NBA exclusion) across `intelligence/engine/unified_stack_orchestrator.py`, `canonical_unified_engine.py`, `packages/prediction-engine/src/nfl/canonical-spine-coherence-bridge.ts`, `data/engine/lessons_learned_permanent_ledger.jsonl` (`max_rule_number: 116`), `brain/feeds/2026-11-28/hermes_pricing_desk_pinnacle_limits_and_offer_ev_2026.jsonl`, and blocking `inv_17` in `scripts/ops/run_pregame_consistency_gate.py`.
+  - On branch `feat/offer-economics` (`Beexly/Sports#1311`, unmerged pending Motif review per `TASK-108`), fixed all 5 bugs in `apps/web/lib/promotions/economics.ts`, wired `/api/intel/edge`, `/api/intel/[sport]`, server-rendered `MarketFairEdgePanel`, and `GSE_FIXES` `S1`/`S2`/`S4`.
+- **What was proven**:
+  - Strict 17-invariant pre-game consistency gate (`--strict`), Python pytest suites (including `test_rules_113_115_pinnacle_limits_devig_and_offer_ev.py`), Vitest suites on both `main` and `feat/offer-economics`, `tsc --noEmit`, `trust-gate.mjs`, and `apps/mobile/scripts/lint-rules.js` all passed cleanly.
+- **What was NOT done**:
+  - `Beexly/Sports#1311` and `Beexly/gse-ml-service#1` were NOT merged to `main` per `TASK-108` (`no merge to main without Motif`).
+- **Next role must do**:
+  - Motif reviews `Beexly/Sports#1311` and `Beexly/gse-ml-service#1` (`apply_hold` normalization note in `AUDIT_AGENT.md`) and merges when ready.
+
+---
+
 ## 2026-11-28 (32-Team PBP+FTN Backfill, 271-Shape 5-Domain Runtime, X-Situational 80-Rule + Settlement Bridge, Lead-Lag Fix, 16-Invariant Gate)
 
 - **What changed**:
