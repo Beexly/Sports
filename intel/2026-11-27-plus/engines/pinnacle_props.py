@@ -43,8 +43,21 @@ def main():
         except Exception as e:
             print(sport, "feed failed", e)
             continue
+        # parentId -> (start, away, home) so every prop row carries the fixture it belongs to; without this a
+        # price can never be settled against a box score, which is the whole point of capturing it
+        info = {}
+        for m in feed:
+            parts = [q.get("name", "") for q in (m.get("participants") or [])]
+            if len(parts) >= 2:
+                info[m["id"]] = (str(m.get("startTime", ""))[:10], parts[0], parts[1])
         specs = [x for x in feed if x.get("type") == "special"
                  and (x.get("special") or {}).get("category") in CATS][:a.max]
+        # parentId -> (date, away, home): a prop price that cannot be tied to a fixture can never be settled
+        info = {}
+        for m in feed:
+            parts = [q.get("name", "") for q in (m.get("participants") or [])]
+            if len(parts) >= 2:
+                info[m["id"]] = (str(m.get("startTime", ""))[:10], parts[0], parts[1])
         print(sport, len(specs), "specials")
         for sp in specs:
             desc = (sp.get("special") or {}).get("description") or ""
@@ -65,11 +78,13 @@ def main():
                 fair = devig(prices)
                 lim = (m.get("limits") or [{}])[0].get("amount")
                 pts = (m.get("prices") or [{}])[0].get("points")
+                d0, away, home = info.get(sp.get("parentId"), ("", "", ""))
                 for d, p in prices:
                     db.execute("INSERT OR REPLACE INTO pin_props VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                                (int(time.time()), sport, sp.get("parentId"), sp["id"], player.strip() or desc,
                                 market, m.get("period"), pts, d, p, fair.get(d), lim))
-                    rows.append({"sport": sport, "matchup": sp.get("parentId"), "player": player.strip(),
+                    rows.append({"sport": sport, "date": d0, "away": away, "home": home,
+                                 "matchup": sp.get("parentId"), "player": player.strip(),
                                  "market": market, "period": m.get("period"), "line": pts, "side": d,
                                  "price": p, "fair": round(fair.get(d, 0), 5), "limit": lim})
             db.commit()
