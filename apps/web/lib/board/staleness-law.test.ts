@@ -188,4 +188,29 @@ describe("composeDoctrineBoard", () => {
     });
     expect(board.zone2[0]?.reason).toBe("We haven't scored this game yet.");
   });
+
+  it("carries the row's sport so the NFL page can label other leagues", () => {
+    const board = composeDoctrineBoard({
+      state: stateFixture({
+        gatedTodayRows: [
+          { gameId: "g1", matchup: "DEN @ PIT", sport: "NFL", gateReason: "gap" },
+        ],
+      }),
+      passes: passesFixture([
+        { gameId: "g2", matchup: "Chicago Fire FC @ Charlotte FC", sport: "MLS", reason: "held" },
+        { gameId: "g3", matchup: "Utah Mammoth @ Dallas Stars", sport: "NHL", reason: "held" },
+      ]),
+      viewerCanSeeSelection: false,
+    });
+    expect(board.zone2.map((row) => row.sport)).toEqual(["NFL", "MLS", "NHL"]);
+  });
+
+  it("tolerates a pass row that carries no sport", () => {
+    const board = composeDoctrineBoard({
+      state: null,
+      passes: passesFixture([{ gameId: "g1", matchup: "A @ B", reason: "held" }]),
+      viewerCanSeeSelection: false,
+    });
+    expect(board.zone2[0]?.sport).toBeNull();
+  });
 });

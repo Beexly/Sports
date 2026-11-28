@@ -40,6 +40,14 @@ export interface DoctrinePlayRow {
 export interface DoctrinePassRow {
   readonly gameId: string;
   readonly matchup: string;
+  /**
+   * Sport name as the loader resolved it ("NFL", "NBA", "NHL", "MLS"...).
+   * Null only when the row carries no sport (sealed-card passes that were
+   * minted outside a league join). /picks is an NFL page whose pass lane also
+   * carries the other leagues the board evaluated, so a reader has to be able
+   * to see which sport a row belongs to without opening it.
+   */
+  readonly sport: string | null;
   readonly reason: string;
 }
 
@@ -115,16 +123,26 @@ export function composeDoctrineBoard(input: ComposeDoctrineInput): DoctrineBoard
   // Zone 2: gated rows from the state loader + the pass list, deduped by game.
   const zone2: DoctrinePassRow[] = [];
   const zone2Games = new Set<string>();
-  const pushPass = (gameId: string, matchup: string, reason: string): void => {
+  const pushPass = (
+    gameId: string,
+    matchup: string,
+    reason: string,
+    sport: string | null = null,
+  ): void => {
     if (zone1Games.has(gameId) || zone2Games.has(gameId)) return;
     zone2Games.add(gameId);
-    zone2.push({ gameId, matchup, reason });
+    zone2.push({ gameId, matchup, sport, reason });
   };
   for (const row of input.state?.data.gatedTodayRows ?? []) {
-    pushPass(row.gameId, row.matchup, row.gateReason ?? "We haven't scored this game yet.");
+    pushPass(
+      row.gameId,
+      row.matchup,
+      row.gateReason ?? "We haven't scored this game yet.",
+      row.sport ?? null,
+    );
   }
   for (const row of input.passes?.data.passes ?? []) {
-    pushPass(row.gameId, row.matchup, row.reason);
+    pushPass(row.gameId, row.matchup, row.reason, row.sport ?? null);
   }
 
   const boardClass = input.state?.meta.boardClass.state ?? "PASS_DOCTRINE";
