@@ -31,8 +31,11 @@ Consequences to respect:
 - **Do not stack these against a raw-model edge** without re-deriving: both would carry the same under-lean and would
   double-count it.
 
-## The test this needs next
+## The test this needs next, and that the feed will support
 
-Does the under lean actually cash? That needs settled book props, which the feed does not carry — so the next capture
-must record today's lines and reconcile them against results, then score the scan's hit rate at each gate. Until that
-runs, the list is a well-founded hypothesis, not a record.
+Does the under lean actually cash? The feed carries no result field — but it **does** serve past dates (2026-11-25
+returned 4 events, 63 players, 484 KB), so historical prices are retrievable and can be graded against box scores
+afterwards. That is the loop: capture a past date, pull the player box score from ESPN, settle each side, score the
+scan's hit rate per gate.
+
+Until that runs, the list is a well-founded hypothesis, not a record.
