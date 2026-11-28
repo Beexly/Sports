@@ -14,6 +14,7 @@ to earn its place.
 import argparse, math, statistics, sys
 
 import model_baseline as M
+import model_v2 as V2
 
 MIN_ROWS = 150
 ECE = {"ncaaf": 0.0091, "nhl": 0.02, "nfl": 0.02, "nba": 0.02, "ncaab": 0.02}   # measured where it exists
@@ -49,7 +50,7 @@ def brier(pairs):
     return statistics.mean((p - y) ** 2 for p, y in pairs)
 
 
-def choose_settings(train_rows, rows_by_sport, models, sizes):
+def choose_settings(train_rows, rows_by_sport, models, sizes, use_v2=False):
     """Pick (tau, weight) per sport on an inner validation slice, not on the test slice."""
     dates = sorted({r["date"] for r in train_rows})
     cut = dates[int(0.7 * len(dates))] if len(dates) > 5 else dates[-1]
@@ -62,7 +63,7 @@ def choose_settings(train_rows, rows_by_sport, models, sizes):
         if len(fit) < MIN_ROWS or len(val) < 40:
             out[sport] = (0.0, 1.0)
             continue
-        w = M.fit(fit)
+        w = V2.fit(fit) if use_v2 else M.fit(fit)
         best = None
         for tau in TAUS:
             for ws in WEIGHTS:
@@ -79,8 +80,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="train_devig.jsonl")
     ap.add_argument("--holdout-after", default="20261101")
+    ap.add_argument("--model", choices=["v1", "v2"], default="v1")
+    ap.add_argument("--trust-model-where-it-wins", action="store_true",
+                    help="set tau 0 and full weight for sports where the model beat the market on validation")
     a = ap.parse_args()
     rows = [r for r in M.load(a.data) if r.get("fair") is not None and r.get("odds")]
+    if a.model == "v2":
+        for r in rows:
+            r["x"] = V2.feats(r)
     train = [r for r in rows if r["date"] <= a.holdout_after]
     test = [r for r in rows if r["date"] > a.holdout_after]
     if not test:
@@ -90,7 +97,7 @@ def main():
     for sport in {r["sport"] for r in rows}:
         sub = [r for r in train if r["sport"] == sport]
         if len(sub) >= MIN_ROWS:
-            models[sport] = M.fit(sub)
+            models[sport] = V2.fit(sub) if a.model == "v2" else M.fit(sub)
             sizes[sport] = len(sub)
     if not models:
         sys.exit("no sport had enough training rows")
@@ -113,7 +120,7 @@ def main():
         for wscale in WEIGHTS:
             pairs = []
             for r, pm in scored:
-                w = model_weight(r["sport"], sizes.get(r["sport"], 0)) * wscale
+                w = 1.0 if wscale >= 1.0 else model_weight(r["sport"], sizes.get(r["sport"], 0)) * wscale
                 pairs.append((fused(pm, r["fair"], w, tau), r["y"]))
             b = brier(pairs)
             if best is None or b < best[0]:
@@ -128,7 +135,17 @@ def main():
     for b, tau, ws in sorted(grid)[:3]:
         print(f"  tau {tau:.2f}  weight x{ws:.2f}  brier {b:.4f}")
     ap2 = argparse.Namespace()
-    settings = choose_settings(train, None, models, sizes)
+    settings = choose_settings(train, None, models, sizes, a.model == "v2")
+    if a.trust_model_where_it_wins:
+        for sp in list(settings):
+            val = [r for r in train if r["sport"] == sp and r["date"] > sorted({x["date"] for x in train})[int(0.7 * len({x["date"] for x in train}))]]
+            if len(val) < 40 or sp not in models:
+                continue
+            w = models[sp]
+            mp = [(M.sigmoid(sum(x * y for x, y in zip(w, r["x"]))), r["y"]) for r in val]
+            if brier([(p_, y) for p_, y in mp]) < brier([(r["fair"], r["y"]) for r in val]):
+                settings[sp] = (0.0, 1.0)
+
     print("\nper-sport settings chosen on an inner validation slice:")
     for sp, (t, wsc) in sorted(settings.items()):
         print(f"  {sp:8} tau {t:.2f} weight x{wsc:.2f}")
@@ -148,7 +165,8 @@ def main():
         if len(sub) < 40:
             continue
         t, wsc = settings.get(sport, (0.0, 0.0))
-        fp = [(fused(pm, r["fair"], model_weight(sport, sizes.get(sport, 0)) * wsc, t), r["y"]) for r, pm in sub]
+        w_eff = 1.0 if wsc >= 1.0 else model_weight(sport, sizes.get(sport, 0)) * wsc
+        fp = [(fused(pm, r["fair"], w_eff, t), r["y"]) for r, pm in sub]
         print(f"  {sport:8} n={len(sub):5} fused {brier(fp):.4f} market "
               f"{brier([(r['fair'], r['y']) for r, _ in sub]):.4f} model {brier([(p, r['y']) for r, p in sub]):.4f} "
               f"(tau {t:.2f} w x{wsc:.2f})")
