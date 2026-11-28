@@ -1,0 +1,2116 @@
+{
+  "schema": "gse.x_sweep_and_referee_profiles.v1",
+  "generated_at_utc": "2026-11-28T00:53:42Z",
+  "source_pbp": "pbp_2026_w1_w10.parquet",
+  "source_ftn": "ftn_charting_2026_w1_w10.parquet",
+  "teams_count": 32,
+  "referees_count": 19,
+  "teams": {
+    "ARI": {
+      "team": "ARI",
+      "scrimmage_plays": 704,
+      "raw_epa_per_play": -0.05764,
+      "leverage_adjusted_non_garbage_epa": -0.14301,
+      "garbage_plays_excluded": 153,
+      "hidden_yardage_and_penalties": {
+        "team": "ARI",
+        "penalty_yards_conceded": 649,
+        "first_downs_donated": 24,
+        "defensive_dpi_yards_conceded": 206,
+        "offensive_dpi_yards_drawn": 160,
+        "net_penalty_differential": -695
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 322,
+        "pressured_dropbacks": 84,
+        "pressure_rate": 0.2608695652173913,
+        "clean_epa_per_db": 0.07311656463583723,
+        "pressured_epa_per_db": -0.4428386106091139,
+        "pressure_epa_cost": 0.5159551752449512,
+        "self_invited_pressure_pct": 0.4523809523809524,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 322,
+        "completions": 193,
+        "completion_pct": 0.5993788819875776,
+        "sack_pct": 0.059006211180124224,
+        "scramble_pct": 0.0,
+        "int_pct": 0.021739130434782608,
+        "incompletion_pct": 0.3198757763975155,
+        "middle_of_field_targets": 60,
+        "middle_of_field_comp_pct": 0.65
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 94,
+        "explosive_12plus_count": 4,
+        "explosive_12plus_rate": 0.0425531914893617,
+        "explosive_15plus_rate": 0.0425531914893617,
+        "stuffed_count": 15,
+        "stuffed_rate": 0.1595744680851064,
+        "rushing_epa_per_att": -0.09464383774726355
+      },
+      "wr_regression_matrix": {
+        "targets": 99,
+        "receptions": 78,
+        "catch_rate": 0.7878787878787878,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 5,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.5341,
+        "play_action_rate": 0.17,
+        "rpo_rate": 0.0099,
+        "screen_rate": 0.0625,
+        "qb_fault_sack_rate": 0.0075,
+        "avg_defense_box": 5.656
+      }
+    },
+    "ATL": {
+      "team": "ATL",
+      "scrimmage_plays": 646,
+      "raw_epa_per_play": -0.09302,
+      "leverage_adjusted_non_garbage_epa": -0.11244,
+      "garbage_plays_excluded": 168,
+      "hidden_yardage_and_penalties": {
+        "team": "ATL",
+        "penalty_yards_conceded": 603,
+        "first_downs_donated": 17,
+        "defensive_dpi_yards_conceded": 169,
+        "offensive_dpi_yards_drawn": 85,
+        "net_penalty_differential": -687
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 253,
+        "pressured_dropbacks": 40,
+        "pressure_rate": 0.15810276679841898,
+        "clean_epa_per_db": 0.05022076526929933,
+        "pressured_epa_per_db": -0.715887934678155,
+        "pressure_epa_cost": 0.7661086999474543,
+        "self_invited_pressure_pct": 0.65,
+        "blitz_epa_per_db": -0.5003169332190333
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 253,
+        "completions": 147,
+        "completion_pct": 0.5810276679841897,
+        "sack_pct": 0.04743083003952569,
+        "scramble_pct": 0.0,
+        "int_pct": 0.02766798418972332,
+        "incompletion_pct": 0.3438735177865613,
+        "middle_of_field_targets": 46,
+        "middle_of_field_comp_pct": 0.5434782608695652
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 185,
+        "explosive_12plus_count": 15,
+        "explosive_12plus_rate": 0.08108108108108109,
+        "explosive_15plus_rate": 0.06486486486486487,
+        "stuffed_count": 26,
+        "stuffed_rate": 0.14054054054054055,
+        "rushing_epa_per_att": -0.012626668260990676
+      },
+      "wr_regression_matrix": {
+        "targets": 79,
+        "receptions": 50,
+        "catch_rate": 0.6329113924050633,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 1,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.5124,
+        "play_action_rate": 0.183,
+        "rpo_rate": 0.0248,
+        "screen_rate": 0.123,
+        "qb_fault_sack_rate": 0.0126,
+        "avg_defense_box": 5.865
+      }
+    },
+    "BAL": {
+      "team": "BAL",
+      "scrimmage_plays": 655,
+      "raw_epa_per_play": -0.01258,
+      "leverage_adjusted_non_garbage_epa": 0.03191,
+      "garbage_plays_excluded": 116,
+      "hidden_yardage_and_penalties": {
+        "team": "BAL",
+        "penalty_yards_conceded": 584,
+        "first_downs_donated": 20,
+        "defensive_dpi_yards_conceded": 92,
+        "offensive_dpi_yards_drawn": 111,
+        "net_penalty_differential": -565
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 121,
+        "pressured_dropbacks": 43,
+        "pressure_rate": 0.35537190082644626,
+        "clean_epa_per_db": 0.0249558545136702,
+        "pressured_epa_per_db": -0.06147754032591145,
+        "pressure_epa_cost": 0.08643339483958165,
+        "self_invited_pressure_pct": 0.627906976744186,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 121,
+        "completions": 76,
+        "completion_pct": 0.628099173553719,
+        "sack_pct": 0.09090909090909091,
+        "scramble_pct": 0.0,
+        "int_pct": 0.008264462809917356,
+        "incompletion_pct": 0.2727272727272727,
+        "middle_of_field_targets": 28,
+        "middle_of_field_comp_pct": 0.5
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 185,
+        "explosive_12plus_count": 7,
+        "explosive_12plus_rate": 0.03783783783783784,
+        "explosive_15plus_rate": 0.021621621621621623,
+        "stuffed_count": 37,
+        "stuffed_rate": 0.2,
+        "rushing_epa_per_att": -0.08961338584024124
+      },
+      "wr_regression_matrix": {
+        "targets": 71,
+        "receptions": 49,
+        "catch_rate": 0.6901408450704225,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 3,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.5883,
+        "play_action_rate": 0.2351,
+        "rpo_rate": 0.0429,
+        "screen_rate": 0.0858,
+        "qb_fault_sack_rate": 0.0187,
+        "avg_defense_box": 5.844
+      }
+    },
+    "BUF": {
+      "team": "BUF",
+      "scrimmage_plays": 593,
+      "raw_epa_per_play": 0.14144,
+      "leverage_adjusted_non_garbage_epa": 0.16664,
+      "garbage_plays_excluded": 79,
+      "hidden_yardage_and_penalties": {
+        "team": "BUF",
+        "penalty_yards_conceded": 618,
+        "first_downs_donated": 24,
+        "defensive_dpi_yards_conceded": 108,
+        "offensive_dpi_yards_drawn": 107,
+        "net_penalty_differential": -619
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 275,
+        "pressured_dropbacks": 91,
+        "pressure_rate": 0.33090909090909093,
+        "clean_epa_per_db": 0.26465371074441063,
+        "pressured_epa_per_db": -0.04150637882007032,
+        "pressure_epa_cost": 0.30616008956448093,
+        "self_invited_pressure_pct": 0.6813186813186813,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 275,
+        "completions": 167,
+        "completion_pct": 0.6072727272727273,
+        "sack_pct": 0.06545454545454546,
+        "scramble_pct": 0.0,
+        "int_pct": 0.025454545454545455,
+        "incompletion_pct": 0.3018181818181818,
+        "middle_of_field_targets": 58,
+        "middle_of_field_comp_pct": 0.6379310344827587
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 187,
+        "explosive_12plus_count": 17,
+        "explosive_12plus_rate": 0.09090909090909091,
+        "explosive_15plus_rate": 0.0748663101604278,
+        "stuffed_count": 17,
+        "stuffed_rate": 0.09090909090909091,
+        "rushing_epa_per_att": 0.05140846516719642
+      },
+      "wr_regression_matrix": {
+        "targets": 45,
+        "receptions": 33,
+        "catch_rate": 0.7333333333333333,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 1,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.602,
+        "play_action_rate": 0.2727,
+        "rpo_rate": 0.0607,
+        "screen_rate": 0.1091,
+        "qb_fault_sack_rate": 0.0182,
+        "avg_defense_box": 6.074
+      }
+    },
+    "CAR": {
+      "team": "CAR",
+      "scrimmage_plays": 635,
+      "raw_epa_per_play": 0.03425,
+      "leverage_adjusted_non_garbage_epa": 0.03503,
+      "garbage_plays_excluded": 153,
+      "hidden_yardage_and_penalties": {
+        "team": "CAR",
+        "penalty_yards_conceded": 787,
+        "first_downs_donated": 24,
+        "defensive_dpi_yards_conceded": 181,
+        "offensive_dpi_yards_drawn": 92,
+        "net_penalty_differential": -876
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 365,
+        "pressured_dropbacks": 109,
+        "pressure_rate": 0.29863013698630136,
+        "clean_epa_per_db": 0.23250049469066672,
+        "pressured_epa_per_db": -0.42182246666214657,
+        "pressure_epa_cost": 0.6543229613528133,
+        "self_invited_pressure_pct": 0.5779816513761468,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 365,
+        "completions": 203,
+        "completion_pct": 0.5561643835616439,
+        "sack_pct": 0.07945205479452055,
+        "scramble_pct": 0.0,
+        "int_pct": 0.01643835616438356,
+        "incompletion_pct": 0.34794520547945207,
+        "middle_of_field_targets": 79,
+        "middle_of_field_comp_pct": 0.7341772151898734
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 161,
+        "explosive_12plus_count": 13,
+        "explosive_12plus_rate": 0.08074534161490683,
+        "explosive_15plus_rate": 0.049689440993788817,
+        "stuffed_count": 21,
+        "stuffed_rate": 0.13043478260869565,
+        "rushing_epa_per_att": 0.07388195500556177
+      },
+      "wr_regression_matrix": {
+        "targets": 78,
+        "receptions": 49,
+        "catch_rate": 0.6282051282051282,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 3,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.515,
+        "play_action_rate": 0.2568,
+        "rpo_rate": 0.1228,
+        "screen_rate": 0.0459,
+        "qb_fault_sack_rate": 0.0027,
+        "avg_defense_box": 5.888
+      }
+    },
+    "CHI": {
+      "team": "CHI",
+      "scrimmage_plays": 669,
+      "raw_epa_per_play": 0.04511,
+      "leverage_adjusted_non_garbage_epa": 0.14286,
+      "garbage_plays_excluded": 159,
+      "hidden_yardage_and_penalties": {
+        "team": "CHI",
+        "penalty_yards_conceded": 570,
+        "first_downs_donated": 17,
+        "defensive_dpi_yards_conceded": 117,
+        "offensive_dpi_yards_drawn": 10,
+        "net_penalty_differential": -677
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 209,
+        "pressured_dropbacks": 70,
+        "pressure_rate": 0.3349282296650718,
+        "clean_epa_per_db": 0.19650503506756653,
+        "pressured_epa_per_db": -0.011131068287825925,
+        "pressure_epa_cost": 0.20763610335539245,
+        "self_invited_pressure_pct": 0.7285714285714285,
+        "blitz_epa_per_db": -1.1691619343975765
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 209,
+        "completions": 134,
+        "completion_pct": 0.6411483253588517,
+        "sack_pct": 0.06698564593301436,
+        "scramble_pct": 0.0,
+        "int_pct": 0.023923444976076555,
+        "incompletion_pct": 0.2679425837320574,
+        "middle_of_field_targets": 44,
+        "middle_of_field_comp_pct": 0.6818181818181818
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 155,
+        "explosive_12plus_count": 7,
+        "explosive_12plus_rate": 0.04516129032258064,
+        "explosive_15plus_rate": 0.01935483870967742,
+        "stuffed_count": 26,
+        "stuffed_rate": 0.16774193548387098,
+        "rushing_epa_per_att": -0.03516739011063135
+      },
+      "wr_regression_matrix": {
+        "targets": 65,
+        "receptions": 49,
+        "catch_rate": 0.7538461538461538,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 4,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.5142,
+        "play_action_rate": 0.3414,
+        "rpo_rate": 0.0404,
+        "screen_rate": 0.1118,
+        "qb_fault_sack_rate": 0.003,
+        "avg_defense_box": 6.015
+      }
+    },
+    "CIN": {
+      "team": "CIN",
+      "scrimmage_plays": 586,
+      "raw_epa_per_play": 0.15662,
+      "leverage_adjusted_non_garbage_epa": 0.2075,
+      "garbage_plays_excluded": 125,
+      "hidden_yardage_and_penalties": {
+        "team": "CIN",
+        "penalty_yards_conceded": 517,
+        "first_downs_donated": 22,
+        "defensive_dpi_yards_conceded": 77,
+        "offensive_dpi_yards_drawn": 50,
+        "net_penalty_differential": -544
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 354,
+        "pressured_dropbacks": 84,
+        "pressure_rate": 0.23728813559322035,
+        "clean_epa_per_db": 0.3735730477545475,
+        "pressured_epa_per_db": -0.08870111857469055,
+        "pressure_epa_cost": 0.46227416632923807,
+        "self_invited_pressure_pct": 0.44047619047619047,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 354,
+        "completions": 254,
+        "completion_pct": 0.7175141242937854,
+        "sack_pct": 0.04519774011299435,
+        "scramble_pct": 0.0,
+        "int_pct": 0.01694915254237288,
+        "incompletion_pct": 0.22033898305084745,
+        "middle_of_field_targets": 74,
+        "middle_of_field_comp_pct": 0.7702702702702703
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 113,
+        "explosive_12plus_count": 6,
+        "explosive_12plus_rate": 0.05309734513274336,
+        "explosive_15plus_rate": 0.017699115044247787,
+        "stuffed_count": 19,
+        "stuffed_rate": 0.168141592920354,
+        "rushing_epa_per_att": -0.11504870505917535
+      },
+      "wr_regression_matrix": {
+        "targets": 87,
+        "receptions": 64,
+        "catch_rate": 0.735632183908046,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 7,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.4846,
+        "play_action_rate": 0.1271,
+        "rpo_rate": 0.0819,
+        "screen_rate": 0.0621,
+        "qb_fault_sack_rate": 0.0085,
+        "avg_defense_box": 5.833
+      }
+    },
+    "CLE": {
+      "team": "CLE",
+      "scrimmage_plays": 683,
+      "raw_epa_per_play": -0.03391,
+      "leverage_adjusted_non_garbage_epa": -0.06223,
+      "garbage_plays_excluded": 89,
+      "hidden_yardage_and_penalties": {
+        "team": "CLE",
+        "penalty_yards_conceded": 610,
+        "first_downs_donated": 18,
+        "defensive_dpi_yards_conceded": 53,
+        "offensive_dpi_yards_drawn": 35,
+        "net_penalty_differential": -628
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 326,
+        "pressured_dropbacks": 103,
+        "pressure_rate": 0.3159509202453988,
+        "clean_epa_per_db": 0.25505703179997086,
+        "pressured_epa_per_db": -0.622071698653018,
+        "pressure_epa_cost": 0.8771287304529889,
+        "self_invited_pressure_pct": 0.5533980582524272,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 326,
+        "completions": 188,
+        "completion_pct": 0.5766871165644172,
+        "sack_pct": 0.11349693251533742,
+        "scramble_pct": 0.0,
+        "int_pct": 0.012269938650306749,
+        "incompletion_pct": 0.29754601226993865,
+        "middle_of_field_targets": 57,
+        "middle_of_field_comp_pct": 0.6140350877192983
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 126,
+        "explosive_12plus_count": 4,
+        "explosive_12plus_rate": 0.031746031746031744,
+        "explosive_15plus_rate": 0.015873015873015872,
+        "stuffed_count": 26,
+        "stuffed_rate": 0.20634920634920634,
+        "rushing_epa_per_att": -0.1776009595181091
+      },
+      "wr_regression_matrix": {
+        "targets": 63,
+        "receptions": 40,
+        "catch_rate": 0.6349206349206349,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 1,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.5256,
+        "play_action_rate": 0.1703,
+        "rpo_rate": 0.0542,
+        "screen_rate": 0.1209,
+        "qb_fault_sack_rate": 0.0137,
+        "avg_defense_box": 5.647
+      }
+    },
+    "DAL": {
+      "team": "DAL",
+      "scrimmage_plays": 706,
+      "raw_epa_per_play": 0.08298,
+      "leverage_adjusted_non_garbage_epa": 0.07993,
+      "garbage_plays_excluded": 163,
+      "hidden_yardage_and_penalties": {
+        "team": "DAL",
+        "penalty_yards_conceded": 702,
+        "first_downs_donated": 26,
+        "defensive_dpi_yards_conceded": 175,
+        "offensive_dpi_yards_drawn": 188,
+        "net_penalty_differential": -689
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 402,
+        "pressured_dropbacks": 113,
+        "pressure_rate": 0.2810945273631841,
+        "clean_epa_per_db": 0.34630154281533293,
+        "pressured_epa_per_db": -0.37679832898511906,
+        "pressure_epa_cost": 0.723099871800452,
+        "self_invited_pressure_pct": 0.6106194690265486,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 402,
+        "completions": 248,
+        "completion_pct": 0.6169154228855721,
+        "sack_pct": 0.03731343283582089,
+        "scramble_pct": 0.0,
+        "int_pct": 0.014925373134328358,
+        "incompletion_pct": 0.3308457711442786,
+        "middle_of_field_targets": 74,
+        "middle_of_field_comp_pct": 0.6216216216216216
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 170,
+        "explosive_12plus_count": 11,
+        "explosive_12plus_rate": 0.06470588235294118,
+        "explosive_15plus_rate": 0.041176470588235294,
+        "stuffed_count": 26,
+        "stuffed_rate": 0.15294117647058825,
+        "rushing_epa_per_att": 0.00331368307914982
+      },
+      "wr_regression_matrix": {
+        "targets": 121,
+        "receptions": 77,
+        "catch_rate": 0.6363636363636364,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 8,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.4334,
+        "play_action_rate": 0.2164,
+        "rpo_rate": 0.0425,
+        "screen_rate": 0.0522,
+        "qb_fault_sack_rate": 0.0124,
+        "avg_defense_box": 6.0
+      }
+    },
+    "DEN": {
+      "team": "DEN",
+      "scrimmage_plays": 575,
+      "raw_epa_per_play": -0.00577,
+      "leverage_adjusted_non_garbage_epa": 0.01129,
+      "garbage_plays_excluded": 74,
+      "hidden_yardage_and_penalties": {
+        "team": "DEN",
+        "penalty_yards_conceded": 478,
+        "first_downs_donated": 24,
+        "defensive_dpi_yards_conceded": 90,
+        "offensive_dpi_yards_drawn": 212,
+        "net_penalty_differential": -356
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 298,
+        "pressured_dropbacks": 101,
+        "pressure_rate": 0.3389261744966443,
+        "clean_epa_per_db": 0.06135196585678502,
+        "pressured_epa_per_db": -0.08421359589223008,
+        "pressure_epa_cost": 0.1455655617490151,
+        "self_invited_pressure_pct": 0.7821782178217822,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 298,
+        "completions": 174,
+        "completion_pct": 0.5838926174496645,
+        "sack_pct": 0.03691275167785235,
+        "scramble_pct": 0.0,
+        "int_pct": 0.013422818791946308,
+        "incompletion_pct": 0.36577181208053694,
+        "middle_of_field_targets": 28,
+        "middle_of_field_comp_pct": 0.39285714285714285
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 98,
+        "explosive_12plus_count": 5,
+        "explosive_12plus_rate": 0.05102040816326531,
+        "explosive_15plus_rate": 0.030612244897959183,
+        "stuffed_count": 17,
+        "stuffed_rate": 0.17346938775510204,
+        "rushing_epa_per_att": -0.15488535263372719
+      },
+      "wr_regression_matrix": {
+        "targets": 52,
+        "receptions": 30,
+        "catch_rate": 0.5769230769230769,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 2,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.5409,
+        "play_action_rate": 0.2248,
+        "rpo_rate": 0.073,
+        "screen_rate": 0.1074,
+        "qb_fault_sack_rate": 0.0067,
+        "avg_defense_box": 5.626
+      }
+    },
+    "DET": {
+      "team": "DET",
+      "scrimmage_plays": 628,
+      "raw_epa_per_play": 0.10746,
+      "leverage_adjusted_non_garbage_epa": 0.10147,
+      "garbage_plays_excluded": 141,
+      "hidden_yardage_and_penalties": {
+        "team": "DET",
+        "penalty_yards_conceded": 522,
+        "first_downs_donated": 16,
+        "defensive_dpi_yards_conceded": 150,
+        "offensive_dpi_yards_drawn": 48,
+        "net_penalty_differential": -624
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 325,
+        "pressured_dropbacks": 76,
+        "pressure_rate": 0.23384615384615384,
+        "clean_epa_per_db": 0.33708056860584773,
+        "pressured_epa_per_db": -0.30879330830655616,
+        "pressure_epa_cost": 0.6458738769124039,
+        "self_invited_pressure_pct": 0.3815789473684211,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 325,
+        "completions": 205,
+        "completion_pct": 0.6307692307692307,
+        "sack_pct": 0.06461538461538462,
+        "scramble_pct": 0.0,
+        "int_pct": 0.012307692307692308,
+        "incompletion_pct": 0.2923076923076923,
+        "middle_of_field_targets": 82,
+        "middle_of_field_comp_pct": 0.6707317073170732
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 199,
+        "explosive_12plus_count": 23,
+        "explosive_12plus_rate": 0.11557788944723618,
+        "explosive_15plus_rate": 0.08040201005025126,
+        "stuffed_count": 43,
+        "stuffed_rate": 0.21608040201005024,
+        "rushing_epa_per_att": 0.03498901042582554
+      },
+      "wr_regression_matrix": {
+        "targets": 91,
+        "receptions": 65,
+        "catch_rate": 0.7142857142857143,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 7,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.5032,
+        "play_action_rate": 0.3089,
+        "rpo_rate": 0.0159,
+        "screen_rate": 0.0856,
+        "qb_fault_sack_rate": 0.0153,
+        "avg_defense_box": 5.887
+      }
+    },
+    "GB": {
+      "team": "GB",
+      "scrimmage_plays": 668,
+      "raw_epa_per_play": -0.00479,
+      "leverage_adjusted_non_garbage_epa": 0.05286,
+      "garbage_plays_excluded": 173,
+      "hidden_yardage_and_penalties": {
+        "team": "GB",
+        "penalty_yards_conceded": 650,
+        "first_downs_donated": 24,
+        "defensive_dpi_yards_conceded": 46,
+        "offensive_dpi_yards_drawn": 183,
+        "net_penalty_differential": -513
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 393,
+        "pressured_dropbacks": 106,
+        "pressure_rate": 0.2697201017811705,
+        "clean_epa_per_db": 0.24471712013909863,
+        "pressured_epa_per_db": -0.21308951722133543,
+        "pressure_epa_cost": 0.45780663736043403,
+        "self_invited_pressure_pct": 0.4339622641509434,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 393,
+        "completions": 232,
+        "completion_pct": 0.5903307888040712,
+        "sack_pct": 0.06361323155216285,
+        "scramble_pct": 0.0,
+        "int_pct": 0.017811704834605598,
+        "incompletion_pct": 0.3282442748091603,
+        "middle_of_field_targets": 98,
+        "middle_of_field_comp_pct": 0.6530612244897959
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 61,
+        "explosive_12plus_count": 1,
+        "explosive_12plus_rate": 0.01639344262295082,
+        "explosive_15plus_rate": 0.0,
+        "stuffed_count": 11,
+        "stuffed_rate": 0.18032786885245902,
+        "rushing_epa_per_att": -0.28233228366564167
+      },
+      "wr_regression_matrix": {
+        "targets": 101,
+        "receptions": 58,
+        "catch_rate": 0.5742574257425742,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 5,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.5359,
+        "play_action_rate": 0.1722,
+        "rpo_rate": 0.0704,
+        "screen_rate": 0.0886,
+        "qb_fault_sack_rate": 0.0152,
+        "avg_defense_box": 5.817
+      }
+    },
+    "HOU": {
+      "team": "HOU",
+      "scrimmage_plays": 610,
+      "raw_epa_per_play": 0.04883,
+      "leverage_adjusted_non_garbage_epa": 0.07955,
+      "garbage_plays_excluded": 77,
+      "hidden_yardage_and_penalties": {
+        "team": "HOU",
+        "penalty_yards_conceded": 656,
+        "first_downs_donated": 15,
+        "defensive_dpi_yards_conceded": 63,
+        "offensive_dpi_yards_drawn": 161,
+        "net_penalty_differential": -558
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 333,
+        "pressured_dropbacks": 92,
+        "pressure_rate": 0.27627627627627627,
+        "clean_epa_per_db": 0.25618325867264263,
+        "pressured_epa_per_db": -0.19237303246900564,
+        "pressure_epa_cost": 0.4485562911416483,
+        "self_invited_pressure_pct": 0.7065217391304348,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 333,
+        "completions": 201,
+        "completion_pct": 0.6036036036036037,
+        "sack_pct": 0.05105105105105105,
+        "scramble_pct": 0.0,
+        "int_pct": 0.009009009009009009,
+        "incompletion_pct": 0.33633633633633636,
+        "middle_of_field_targets": 83,
+        "middle_of_field_comp_pct": 0.6746987951807228
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 107,
+        "explosive_12plus_count": 6,
+        "explosive_12plus_rate": 0.056074766355140186,
+        "explosive_15plus_rate": 0.0,
+        "stuffed_count": 22,
+        "stuffed_rate": 0.205607476635514,
+        "rushing_epa_per_att": -0.10716375363937682
+      },
+      "wr_regression_matrix": {
+        "targets": 55,
+        "receptions": 37,
+        "catch_rate": 0.6727272727272727,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 5,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.5,
+        "play_action_rate": 0.1964,
+        "rpo_rate": 0.0344,
+        "screen_rate": 0.0565,
+        "qb_fault_sack_rate": 0.003,
+        "avg_defense_box": 5.785
+      }
+    },
+    "IND": {
+      "team": "IND",
+      "scrimmage_plays": 690,
+      "raw_epa_per_play": -0.08747,
+      "leverage_adjusted_non_garbage_epa": -0.04507,
+      "garbage_plays_excluded": 85,
+      "hidden_yardage_and_penalties": {
+        "team": "IND",
+        "penalty_yards_conceded": 475,
+        "first_downs_donated": 18,
+        "defensive_dpi_yards_conceded": 128,
+        "offensive_dpi_yards_drawn": 110,
+        "net_penalty_differential": -493
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 348,
+        "pressured_dropbacks": 89,
+        "pressure_rate": 0.2557471264367816,
+        "clean_epa_per_db": 0.04355474580177732,
+        "pressured_epa_per_db": -0.8503692754687144,
+        "pressure_epa_cost": 0.8939240212704918,
+        "self_invited_pressure_pct": 0.39325842696629215,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 348,
+        "completions": 193,
+        "completion_pct": 0.5545977011494253,
+        "sack_pct": 0.07183908045977011,
+        "scramble_pct": 0.0,
+        "int_pct": 0.034482758620689655,
+        "incompletion_pct": 0.3390804597701149,
+        "middle_of_field_targets": 65,
+        "middle_of_field_comp_pct": 0.5846153846153846
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 177,
+        "explosive_12plus_count": 16,
+        "explosive_12plus_rate": 0.0903954802259887,
+        "explosive_15plus_rate": 0.04519774011299435,
+        "stuffed_count": 33,
+        "stuffed_rate": 0.1864406779661017,
+        "rushing_epa_per_att": -0.06662662035418859
+      },
+      "wr_regression_matrix": {
+        "targets": 58,
+        "receptions": 40,
+        "catch_rate": 0.6896551724137931,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 1,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.5536,
+        "play_action_rate": 0.2821,
+        "rpo_rate": 0.0464,
+        "screen_rate": 0.0798,
+        "qb_fault_sack_rate": 0.0057,
+        "avg_defense_box": 5.761
+      }
+    },
+    "JAX": {
+      "team": "JAX",
+      "scrimmage_plays": 582,
+      "raw_epa_per_play": 0.15334,
+      "leverage_adjusted_non_garbage_epa": 0.21694,
+      "garbage_plays_excluded": 119,
+      "hidden_yardage_and_penalties": {
+        "team": "JAX",
+        "penalty_yards_conceded": 499,
+        "first_downs_donated": 17,
+        "defensive_dpi_yards_conceded": 85,
+        "offensive_dpi_yards_drawn": 29,
+        "net_penalty_differential": -555
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 271,
+        "pressured_dropbacks": 65,
+        "pressure_rate": 0.23985239852398524,
+        "clean_epa_per_db": 0.410960579273441,
+        "pressured_epa_per_db": -0.11702739923579795,
+        "pressure_epa_cost": 0.527987978509239,
+        "self_invited_pressure_pct": 0.46153846153846156,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 271,
+        "completions": 171,
+        "completion_pct": 0.6309963099630996,
+        "sack_pct": 0.05166051660516605,
+        "scramble_pct": 0.0,
+        "int_pct": 0.01845018450184502,
+        "incompletion_pct": 0.2988929889298893,
+        "middle_of_field_targets": 52,
+        "middle_of_field_comp_pct": 0.6730769230769231
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 148,
+        "explosive_12plus_count": 11,
+        "explosive_12plus_rate": 0.07432432432432433,
+        "explosive_15plus_rate": 0.033783783783783786,
+        "stuffed_count": 26,
+        "stuffed_rate": 0.17567567567567569,
+        "rushing_epa_per_att": -0.05388294683116826
+      },
+      "wr_regression_matrix": {
+        "targets": 64,
+        "receptions": 36,
+        "catch_rate": 0.5625,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 6,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.61,
+        "play_action_rate": 0.2555,
+        "rpo_rate": 0.0223,
+        "screen_rate": 0.0876,
+        "qb_fault_sack_rate": 0.0109,
+        "avg_defense_box": 5.799
+      }
+    },
+    "KC": {
+      "team": "KC",
+      "scrimmage_plays": 598,
+      "raw_epa_per_play": 0.08698,
+      "leverage_adjusted_non_garbage_epa": 0.17257,
+      "garbage_plays_excluded": 126,
+      "hidden_yardage_and_penalties": {
+        "team": "KC",
+        "penalty_yards_conceded": 545,
+        "first_downs_donated": 21,
+        "defensive_dpi_yards_conceded": 132,
+        "offensive_dpi_yards_drawn": 20,
+        "net_penalty_differential": -657
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 310,
+        "pressured_dropbacks": 115,
+        "pressure_rate": 0.3709677419354839,
+        "clean_epa_per_db": 0.19865063226507215,
+        "pressured_epa_per_db": 0.08894208454343383,
+        "pressure_epa_cost": 0.10970854772163832,
+        "self_invited_pressure_pct": 0.7043478260869566,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 310,
+        "completions": 199,
+        "completion_pct": 0.6419354838709678,
+        "sack_pct": 0.03870967741935484,
+        "scramble_pct": 0.0,
+        "int_pct": 0.012903225806451613,
+        "incompletion_pct": 0.3064516129032258,
+        "middle_of_field_targets": 68,
+        "middle_of_field_comp_pct": 0.6323529411764706
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 159,
+        "explosive_12plus_count": 16,
+        "explosive_12plus_rate": 0.10062893081761007,
+        "explosive_15plus_rate": 0.06289308176100629,
+        "stuffed_count": 23,
+        "stuffed_rate": 0.14465408805031446,
+        "rushing_epa_per_att": 0.07492911606106101
+      },
+      "wr_regression_matrix": {
+        "targets": 50,
+        "receptions": 35,
+        "catch_rate": 0.7,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 2,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.5268,
+        "play_action_rate": 0.3065,
+        "rpo_rate": 0.0936,
+        "screen_rate": 0.1742,
+        "qb_fault_sack_rate": 0.0032,
+        "avg_defense_box": 5.819
+      }
+    },
+    "LAC": {
+      "team": "LAC",
+      "scrimmage_plays": 610,
+      "raw_epa_per_play": -0.16713,
+      "leverage_adjusted_non_garbage_epa": -0.25342,
+      "garbage_plays_excluded": 142,
+      "hidden_yardage_and_penalties": {
+        "team": "LAC",
+        "penalty_yards_conceded": 570,
+        "first_downs_donated": 21,
+        "defensive_dpi_yards_conceded": 100,
+        "offensive_dpi_yards_drawn": 108,
+        "net_penalty_differential": -562
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 284,
+        "pressured_dropbacks": 121,
+        "pressure_rate": 0.426056338028169,
+        "clean_epa_per_db": -0.13711895450602918,
+        "pressured_epa_per_db": -0.3047861582515849,
+        "pressure_epa_cost": 0.16766720374555572,
+        "self_invited_pressure_pct": 0.6942148760330579,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 284,
+        "completions": 156,
+        "completion_pct": 0.5492957746478874,
+        "sack_pct": 0.11619718309859155,
+        "scramble_pct": 0.0,
+        "int_pct": 0.03873239436619718,
+        "incompletion_pct": 0.29577464788732394,
+        "middle_of_field_targets": 50,
+        "middle_of_field_comp_pct": 0.68
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 124,
+        "explosive_12plus_count": 7,
+        "explosive_12plus_rate": 0.056451612903225805,
+        "explosive_15plus_rate": 0.04032258064516129,
+        "stuffed_count": 26,
+        "stuffed_rate": 0.20967741935483872,
+        "rushing_epa_per_att": -0.17343397987351802
+      },
+      "wr_regression_matrix": {
+        "targets": 40,
+        "receptions": 26,
+        "catch_rate": 0.65,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 0,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.66,
+        "play_action_rate": 0.239,
+        "rpo_rate": 0.0256,
+        "screen_rate": 0.114,
+        "qb_fault_sack_rate": 0.0221,
+        "avg_defense_box": 5.841
+      }
+    },
+    "LAR": {
+      "team": "LAR",
+      "scrimmage_plays": 712,
+      "raw_epa_per_play": 0.04569,
+      "leverage_adjusted_non_garbage_epa": 0.0776,
+      "garbage_plays_excluded": 138,
+      "hidden_yardage_and_penalties": {
+        "team": "LAR",
+        "penalty_yards_conceded": 614,
+        "first_downs_donated": 21,
+        "defensive_dpi_yards_conceded": 121,
+        "offensive_dpi_yards_drawn": 145,
+        "net_penalty_differential": -590
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 383,
+        "pressured_dropbacks": 96,
+        "pressure_rate": 0.2506527415143603,
+        "clean_epa_per_db": 0.1902769836208578,
+        "pressured_epa_per_db": -0.17824626946707478,
+        "pressure_epa_cost": 0.36852325308793255,
+        "self_invited_pressure_pct": 0.5,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 383,
+        "completions": 248,
+        "completion_pct": 0.6475195822454308,
+        "sack_pct": 0.0391644908616188,
+        "scramble_pct": 0.0,
+        "int_pct": 0.02610966057441253,
+        "incompletion_pct": 0.28720626631853785,
+        "middle_of_field_targets": 74,
+        "middle_of_field_comp_pct": 0.6621621621621622
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 139,
+        "explosive_12plus_count": 9,
+        "explosive_12plus_rate": 0.06474820143884892,
+        "explosive_15plus_rate": 0.03597122302158273,
+        "stuffed_count": 16,
+        "stuffed_rate": 0.11510791366906475,
+        "rushing_epa_per_att": -0.024510328743485986
+      },
+      "wr_regression_matrix": {
+        "targets": 93,
+        "receptions": 70,
+        "catch_rate": 0.7526881720430108,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 4,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.6447,
+        "play_action_rate": 0.2461,
+        "rpo_rate": 0.0042,
+        "screen_rate": 0.0933,
+        "qb_fault_sack_rate": 0.0026,
+        "avg_defense_box": 6.125
+      }
+    },
+    "LV": {
+      "team": "LV",
+      "scrimmage_plays": 660,
+      "raw_epa_per_play": -0.01539,
+      "leverage_adjusted_non_garbage_epa": 0.0007,
+      "garbage_plays_excluded": 155,
+      "hidden_yardage_and_penalties": {
+        "team": "LV",
+        "penalty_yards_conceded": 413,
+        "first_downs_donated": 22,
+        "defensive_dpi_yards_conceded": 154,
+        "offensive_dpi_yards_drawn": 140,
+        "net_penalty_differential": -427
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 323,
+        "pressured_dropbacks": 80,
+        "pressure_rate": 0.2476780185758514,
+        "clean_epa_per_db": 0.24510977744503412,
+        "pressured_epa_per_db": -0.2715139379681928,
+        "pressure_epa_cost": 0.5166237154132269,
+        "self_invited_pressure_pct": 0.4375,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 323,
+        "completions": 202,
+        "completion_pct": 0.6253869969040248,
+        "sack_pct": 0.034055727554179564,
+        "scramble_pct": 0.0,
+        "int_pct": 0.02476780185758514,
+        "incompletion_pct": 0.3157894736842105,
+        "middle_of_field_targets": 89,
+        "middle_of_field_comp_pct": 0.6179775280898876
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 123,
+        "explosive_12plus_count": 3,
+        "explosive_12plus_rate": 0.024390243902439025,
+        "explosive_15plus_rate": 0.016260162601626018,
+        "stuffed_count": 31,
+        "stuffed_rate": 0.25203252032520324,
+        "rushing_epa_per_att": -0.25165622774644497
+      },
+      "wr_regression_matrix": {
+        "targets": 71,
+        "receptions": 50,
+        "catch_rate": 0.704225352112676,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 6,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.5545,
+        "play_action_rate": 0.2452,
+        "rpo_rate": 0.0303,
+        "screen_rate": 0.0954,
+        "qb_fault_sack_rate": 0.0109,
+        "avg_defense_box": 5.892
+      }
+    },
+    "MIA": {
+      "team": "MIA",
+      "scrimmage_plays": 555,
+      "raw_epa_per_play": -0.08659,
+      "leverage_adjusted_non_garbage_epa": -0.11393,
+      "garbage_plays_excluded": 92,
+      "hidden_yardage_and_penalties": {
+        "team": "MIA",
+        "penalty_yards_conceded": 453,
+        "first_downs_donated": 12,
+        "defensive_dpi_yards_conceded": 43,
+        "offensive_dpi_yards_drawn": 40,
+        "net_penalty_differential": -456
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 230,
+        "pressured_dropbacks": 77,
+        "pressure_rate": 0.3347826086956522,
+        "clean_epa_per_db": 0.1530026199587132,
+        "pressured_epa_per_db": -0.5549556486401223,
+        "pressure_epa_cost": 0.7079582685988355,
+        "self_invited_pressure_pct": 0.6623376623376623,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 230,
+        "completions": 121,
+        "completion_pct": 0.5260869565217391,
+        "sack_pct": 0.10434782608695652,
+        "scramble_pct": 0.0,
+        "int_pct": 0.02608695652173913,
+        "incompletion_pct": 0.34347826086956523,
+        "middle_of_field_targets": 38,
+        "middle_of_field_comp_pct": 0.631578947368421
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 127,
+        "explosive_12plus_count": 10,
+        "explosive_12plus_rate": 0.07874015748031496,
+        "explosive_15plus_rate": 0.047244094488188976,
+        "stuffed_count": 22,
+        "stuffed_rate": 0.1732283464566929,
+        "rushing_epa_per_att": -0.05070158536498222
+      },
+      "wr_regression_matrix": {
+        "targets": 51,
+        "receptions": 36,
+        "catch_rate": 0.7058823529411765,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 1,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.645,
+        "play_action_rate": 0.236,
+        "rpo_rate": 0.0288,
+        "screen_rate": 0.0936,
+        "qb_fault_sack_rate": 0.0187,
+        "avg_defense_box": 5.863
+      }
+    },
+    "MIN": {
+      "team": "MIN",
+      "scrimmage_plays": 574,
+      "raw_epa_per_play": -0.08852,
+      "leverage_adjusted_non_garbage_epa": -0.12752,
+      "garbage_plays_excluded": 68,
+      "hidden_yardage_and_penalties": {
+        "team": "MIN",
+        "penalty_yards_conceded": 409,
+        "first_downs_donated": 8,
+        "defensive_dpi_yards_conceded": 0,
+        "offensive_dpi_yards_drawn": 52,
+        "net_penalty_differential": -357
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 168,
+        "pressured_dropbacks": 46,
+        "pressure_rate": 0.27380952380952384,
+        "clean_epa_per_db": 0.04888776714460793,
+        "pressured_epa_per_db": -0.4849758584211816,
+        "pressure_epa_cost": 0.5338636255657896,
+        "self_invited_pressure_pct": 0.6304347826086957,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 168,
+        "completions": 100,
+        "completion_pct": 0.5952380952380952,
+        "sack_pct": 0.08928571428571429,
+        "scramble_pct": 0.0,
+        "int_pct": 0.017857142857142856,
+        "incompletion_pct": 0.2976190476190476,
+        "middle_of_field_targets": 25,
+        "middle_of_field_comp_pct": 0.72
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 126,
+        "explosive_12plus_count": 10,
+        "explosive_12plus_rate": 0.07936507936507936,
+        "explosive_15plus_rate": 0.06349206349206349,
+        "stuffed_count": 20,
+        "stuffed_rate": 0.15873015873015872,
+        "rushing_epa_per_att": -0.13935490577320805
+      },
+      "wr_regression_matrix": {
+        "targets": 64,
+        "receptions": 40,
+        "catch_rate": 0.625,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 4,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.4477,
+        "play_action_rate": 0.3179,
+        "rpo_rate": 0.054,
+        "screen_rate": 0.1143,
+        "qb_fault_sack_rate": 0.0214,
+        "avg_defense_box": 5.699
+      }
+    },
+    "NE": {
+      "team": "NE",
+      "scrimmage_plays": 651,
+      "raw_epa_per_play": 0.00942,
+      "leverage_adjusted_non_garbage_epa": 0.03627,
+      "garbage_plays_excluded": 171,
+      "hidden_yardage_and_penalties": {
+        "team": "NE",
+        "penalty_yards_conceded": 545,
+        "first_downs_donated": 18,
+        "defensive_dpi_yards_conceded": 67,
+        "offensive_dpi_yards_drawn": 194,
+        "net_penalty_differential": -418
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 296,
+        "pressured_dropbacks": 94,
+        "pressure_rate": 0.31756756756756754,
+        "clean_epa_per_db": 0.2217099328149751,
+        "pressured_epa_per_db": -0.1664734507042504,
+        "pressure_epa_cost": 0.38818338351922554,
+        "self_invited_pressure_pct": 0.6063829787234043,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 296,
+        "completions": 181,
+        "completion_pct": 0.6114864864864865,
+        "sack_pct": 0.07094594594594594,
+        "scramble_pct": 0.0,
+        "int_pct": 0.037162162162162164,
+        "incompletion_pct": 0.28040540540540543,
+        "middle_of_field_targets": 42,
+        "middle_of_field_comp_pct": 0.7380952380952381
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 108,
+        "explosive_12plus_count": 8,
+        "explosive_12plus_rate": 0.07407407407407407,
+        "explosive_15plus_rate": 0.027777777777777776,
+        "stuffed_count": 17,
+        "stuffed_rate": 0.1574074074074074,
+        "rushing_epa_per_att": -0.05976522748473313
+      },
+      "wr_regression_matrix": {
+        "targets": 49,
+        "receptions": 32,
+        "catch_rate": 0.6530612244897959,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 4,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.51,
+        "play_action_rate": 0.2012,
+        "rpo_rate": 0.0215,
+        "screen_rate": 0.0691,
+        "qb_fault_sack_rate": 0.006,
+        "avg_defense_box": 5.96
+      }
+    },
+    "NO": {
+      "team": "NO",
+      "scrimmage_plays": 640,
+      "raw_epa_per_play": -0.0557,
+      "leverage_adjusted_non_garbage_epa": -0.07649,
+      "garbage_plays_excluded": 91,
+      "hidden_yardage_and_penalties": {
+        "team": "NO",
+        "penalty_yards_conceded": 376,
+        "first_downs_donated": 15,
+        "defensive_dpi_yards_conceded": 75,
+        "offensive_dpi_yards_drawn": 81,
+        "net_penalty_differential": -370
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 365,
+        "pressured_dropbacks": 93,
+        "pressure_rate": 0.2547945205479452,
+        "clean_epa_per_db": 0.14849494958108453,
+        "pressured_epa_per_db": -0.4318020401437275,
+        "pressure_epa_cost": 0.580296989724812,
+        "self_invited_pressure_pct": 0.5483870967741935,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 365,
+        "completions": 229,
+        "completion_pct": 0.6273972602739726,
+        "sack_pct": 0.06301369863013699,
+        "scramble_pct": 0.0,
+        "int_pct": 0.019178082191780823,
+        "incompletion_pct": 0.29041095890410956,
+        "middle_of_field_targets": 50,
+        "middle_of_field_comp_pct": 0.68
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 57,
+        "explosive_12plus_count": 0,
+        "explosive_12plus_rate": 0.0,
+        "explosive_15plus_rate": 0.0,
+        "stuffed_count": 12,
+        "stuffed_rate": 0.21052631578947367,
+        "rushing_epa_per_att": -0.22289299110458347
+      },
+      "wr_regression_matrix": {
+        "targets": 87,
+        "receptions": 59,
+        "catch_rate": 0.6781609195402298,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 2,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.5734,
+        "play_action_rate": 0.1534,
+        "rpo_rate": 0.0391,
+        "screen_rate": 0.0466,
+        "qb_fault_sack_rate": 0.011,
+        "avg_defense_box": 5.867
+      }
+    },
+    "NYG": {
+      "team": "NYG",
+      "scrimmage_plays": 639,
+      "raw_epa_per_play": 0.01343,
+      "leverage_adjusted_non_garbage_epa": 0.01548,
+      "garbage_plays_excluded": 95,
+      "hidden_yardage_and_penalties": {
+        "team": "NYG",
+        "penalty_yards_conceded": 572,
+        "first_downs_donated": 19,
+        "defensive_dpi_yards_conceded": 202,
+        "offensive_dpi_yards_drawn": 25,
+        "net_penalty_differential": -749
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 182,
+        "pressured_dropbacks": 50,
+        "pressure_rate": 0.27472527472527475,
+        "clean_epa_per_db": -0.013657130451386378,
+        "pressured_epa_per_db": -0.14647373395146168,
+        "pressure_epa_cost": 0.1328166035000753,
+        "self_invited_pressure_pct": 0.48,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 182,
+        "completions": 96,
+        "completion_pct": 0.5274725274725275,
+        "sack_pct": 0.08791208791208792,
+        "scramble_pct": 0.0,
+        "int_pct": 0.027472527472527472,
+        "incompletion_pct": 0.35714285714285715,
+        "middle_of_field_targets": 42,
+        "middle_of_field_comp_pct": 0.47619047619047616
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 116,
+        "explosive_12plus_count": 8,
+        "explosive_12plus_rate": 0.06896551724137931,
+        "explosive_15plus_rate": 0.034482758620689655,
+        "stuffed_count": 16,
+        "stuffed_rate": 0.13793103448275862,
+        "rushing_epa_per_att": -0.060285004217037204
+      },
+      "wr_regression_matrix": {
+        "targets": 85,
+        "receptions": 58,
+        "catch_rate": 0.6823529411764706,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 2,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.4507,
+        "play_action_rate": 0.1988,
+        "rpo_rate": 0.0438,
+        "screen_rate": 0.0642,
+        "qb_fault_sack_rate": 0.0275,
+        "avg_defense_box": 5.77
+      }
+    },
+    "NYJ": {
+      "team": "NYJ",
+      "scrimmage_plays": 656,
+      "raw_epa_per_play": -0.00877,
+      "leverage_adjusted_non_garbage_epa": -0.02921,
+      "garbage_plays_excluded": 99,
+      "hidden_yardage_and_penalties": {
+        "team": "NYJ",
+        "penalty_yards_conceded": 625,
+        "first_downs_donated": 26,
+        "defensive_dpi_yards_conceded": 107,
+        "offensive_dpi_yards_drawn": 103,
+        "net_penalty_differential": -629
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 320,
+        "pressured_dropbacks": 80,
+        "pressure_rate": 0.25,
+        "clean_epa_per_db": 0.2282301639926428,
+        "pressured_epa_per_db": -0.4835429993952716,
+        "pressure_epa_cost": 0.7117731633879144,
+        "self_invited_pressure_pct": 0.375,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 320,
+        "completions": 196,
+        "completion_pct": 0.6125,
+        "sack_pct": 0.090625,
+        "scramble_pct": 0.0,
+        "int_pct": 0.009375,
+        "incompletion_pct": 0.2875,
+        "middle_of_field_targets": 39,
+        "middle_of_field_comp_pct": 0.6410256410256411
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 128,
+        "explosive_12plus_count": 13,
+        "explosive_12plus_rate": 0.1015625,
+        "explosive_15plus_rate": 0.0859375,
+        "stuffed_count": 22,
+        "stuffed_rate": 0.171875,
+        "rushing_epa_per_att": -0.029707289977545213
+      },
+      "wr_regression_matrix": {
+        "targets": 77,
+        "receptions": 50,
+        "catch_rate": 0.6493506493506493,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 3,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.4604,
+        "play_action_rate": 0.2041,
+        "rpo_rate": 0.0457,
+        "screen_rate": 0.0991,
+        "qb_fault_sack_rate": 0.0029,
+        "avg_defense_box": 5.77
+      }
+    },
+    "PHI": {
+      "team": "PHI",
+      "scrimmage_plays": 600,
+      "raw_epa_per_play": -0.08359,
+      "leverage_adjusted_non_garbage_epa": -0.0677,
+      "garbage_plays_excluded": 79,
+      "hidden_yardage_and_penalties": {
+        "team": "PHI",
+        "penalty_yards_conceded": 451,
+        "first_downs_donated": 16,
+        "defensive_dpi_yards_conceded": 31,
+        "offensive_dpi_yards_drawn": 151,
+        "net_penalty_differential": -331
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 167,
+        "pressured_dropbacks": 50,
+        "pressure_rate": 0.2994011976047904,
+        "clean_epa_per_db": 0.19390941050053298,
+        "pressured_epa_per_db": -0.5510952205335722,
+        "pressure_epa_cost": 0.7450046310341052,
+        "self_invited_pressure_pct": 0.66,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 167,
+        "completions": 89,
+        "completion_pct": 0.5329341317365269,
+        "sack_pct": 0.07784431137724551,
+        "scramble_pct": 0.0,
+        "int_pct": 0.017964071856287425,
+        "incompletion_pct": 0.3712574850299401,
+        "middle_of_field_targets": 28,
+        "middle_of_field_comp_pct": 0.5357142857142857
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 69,
+        "explosive_12plus_count": 6,
+        "explosive_12plus_rate": 0.08695652173913043,
+        "explosive_15plus_rate": 0.043478260869565216,
+        "stuffed_count": 15,
+        "stuffed_rate": 0.21739130434782608,
+        "rushing_epa_per_att": -0.04111714162544548
+      },
+      "wr_regression_matrix": {
+        "targets": 54,
+        "receptions": 37,
+        "catch_rate": 0.6851851851851852,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 1,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.51,
+        "play_action_rate": 0.1747,
+        "rpo_rate": 0.055,
+        "screen_rate": 0.0542,
+        "qb_fault_sack_rate": 0.0301,
+        "avg_defense_box": 5.655
+      }
+    },
+    "PIT": {
+      "team": "PIT",
+      "scrimmage_plays": 610,
+      "raw_epa_per_play": -0.0064,
+      "leverage_adjusted_non_garbage_epa": -0.00576,
+      "garbage_plays_excluded": 125,
+      "hidden_yardage_and_penalties": {
+        "team": "PIT",
+        "penalty_yards_conceded": 460,
+        "first_downs_donated": 12,
+        "defensive_dpi_yards_conceded": 48,
+        "offensive_dpi_yards_drawn": 99,
+        "net_penalty_differential": -409
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 339,
+        "pressured_dropbacks": 105,
+        "pressure_rate": 0.30973451327433627,
+        "clean_epa_per_db": 0.032000211481776716,
+        "pressured_epa_per_db": -0.27032690790878333,
+        "pressure_epa_cost": 0.30232711939056006,
+        "self_invited_pressure_pct": 0.580952380952381,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 339,
+        "completions": 190,
+        "completion_pct": 0.56047197640118,
+        "sack_pct": 0.07669616519174041,
+        "scramble_pct": 0.0,
+        "int_pct": 0.017699115044247787,
+        "incompletion_pct": 0.34513274336283184,
+        "middle_of_field_targets": 67,
+        "middle_of_field_comp_pct": 0.7014925373134329
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 126,
+        "explosive_12plus_count": 14,
+        "explosive_12plus_rate": 0.1111111111111111,
+        "explosive_15plus_rate": 0.0873015873015873,
+        "stuffed_count": 21,
+        "stuffed_rate": 0.16666666666666666,
+        "rushing_epa_per_att": 0.0704917379887752
+      },
+      "wr_regression_matrix": {
+        "targets": 70,
+        "receptions": 35,
+        "catch_rate": 0.5,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 2,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.4197,
+        "play_action_rate": 0.1628,
+        "rpo_rate": 0.0934,
+        "screen_rate": 0.1366,
+        "qb_fault_sack_rate": 0.0262,
+        "avg_defense_box": 5.692
+      }
+    },
+    "SEA": {
+      "team": "SEA",
+      "scrimmage_plays": 668,
+      "raw_epa_per_play": -0.00039,
+      "leverage_adjusted_non_garbage_epa": -0.01839,
+      "garbage_plays_excluded": 139,
+      "hidden_yardage_and_penalties": {
+        "team": "SEA",
+        "penalty_yards_conceded": 609,
+        "first_downs_donated": 18,
+        "defensive_dpi_yards_conceded": 112,
+        "offensive_dpi_yards_drawn": 109,
+        "net_penalty_differential": -612
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 226,
+        "pressured_dropbacks": 80,
+        "pressure_rate": 0.35398230088495575,
+        "clean_epa_per_db": 0.21905155207079055,
+        "pressured_epa_per_db": -0.5551262782856259,
+        "pressure_epa_cost": 0.7741778303564164,
+        "self_invited_pressure_pct": 0.5875,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 226,
+        "completions": 127,
+        "completion_pct": 0.5619469026548672,
+        "sack_pct": 0.0752212389380531,
+        "scramble_pct": 0.0,
+        "int_pct": 0.03982300884955752,
+        "incompletion_pct": 0.3230088495575221,
+        "middle_of_field_targets": 48,
+        "middle_of_field_comp_pct": 0.6041666666666666
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 111,
+        "explosive_12plus_count": 4,
+        "explosive_12plus_rate": 0.036036036036036036,
+        "explosive_15plus_rate": 0.036036036036036036,
+        "stuffed_count": 17,
+        "stuffed_rate": 0.15315315315315314,
+        "rushing_epa_per_att": -0.11782548235517752
+      },
+      "wr_regression_matrix": {
+        "targets": 109,
+        "receptions": 79,
+        "catch_rate": 0.7247706422018348,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 10,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.479,
+        "play_action_rate": 0.2677,
+        "rpo_rate": 0.0509,
+        "screen_rate": 0.1262,
+        "qb_fault_sack_rate": 0.0277,
+        "avg_defense_box": 5.943
+      }
+    },
+    "SF": {
+      "team": "SF",
+      "scrimmage_plays": 564,
+      "raw_epa_per_play": 0.17713,
+      "leverage_adjusted_non_garbage_epa": 0.24345,
+      "garbage_plays_excluded": 131,
+      "hidden_yardage_and_penalties": {
+        "team": "SF",
+        "penalty_yards_conceded": 545,
+        "first_downs_donated": 20,
+        "defensive_dpi_yards_conceded": 113,
+        "offensive_dpi_yards_drawn": 30,
+        "net_penalty_differential": -628
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 275,
+        "pressured_dropbacks": 78,
+        "pressure_rate": 0.28363636363636363,
+        "clean_epa_per_db": 0.3205142608216471,
+        "pressured_epa_per_db": 0.13576778687717472,
+        "pressure_epa_cost": 0.18474647394447236,
+        "self_invited_pressure_pct": 0.6666666666666666,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 275,
+        "completions": 185,
+        "completion_pct": 0.6727272727272727,
+        "sack_pct": 0.04727272727272727,
+        "scramble_pct": 0.0,
+        "int_pct": 0.01818181818181818,
+        "incompletion_pct": 0.26181818181818184,
+        "middle_of_field_targets": 64,
+        "middle_of_field_comp_pct": 0.734375
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 115,
+        "explosive_12plus_count": 10,
+        "explosive_12plus_rate": 0.08695652173913043,
+        "explosive_15plus_rate": 0.02608695652173913,
+        "stuffed_count": 13,
+        "stuffed_rate": 0.11304347826086956,
+        "rushing_epa_per_att": 0.09833946119614172
+      },
+      "wr_regression_matrix": {
+        "targets": 62,
+        "receptions": 44,
+        "catch_rate": 0.7096774193548387,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 5,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.7092,
+        "play_action_rate": 0.2291,
+        "rpo_rate": 0.016,
+        "screen_rate": 0.0909,
+        "qb_fault_sack_rate": 0.0145,
+        "avg_defense_box": 6.071
+      }
+    },
+    "TB": {
+      "team": "TB",
+      "scrimmage_plays": 618,
+      "raw_epa_per_play": -0.06611,
+      "leverage_adjusted_non_garbage_epa": -0.12819,
+      "garbage_plays_excluded": 105,
+      "hidden_yardage_and_penalties": {
+        "team": "TB",
+        "penalty_yards_conceded": 449,
+        "first_downs_donated": 12,
+        "defensive_dpi_yards_conceded": 27,
+        "offensive_dpi_yards_drawn": 66,
+        "net_penalty_differential": -410
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 160,
+        "pressured_dropbacks": 43,
+        "pressure_rate": 0.26875,
+        "clean_epa_per_db": -0.053468884321595585,
+        "pressured_epa_per_db": -0.7076135677918375,
+        "pressure_epa_cost": 0.6541446834702419,
+        "self_invited_pressure_pct": 0.5813953488372093,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 160,
+        "completions": 86,
+        "completion_pct": 0.5375,
+        "sack_pct": 0.1125,
+        "scramble_pct": 0.0,
+        "int_pct": 0.025,
+        "incompletion_pct": 0.325,
+        "middle_of_field_targets": 22,
+        "middle_of_field_comp_pct": 0.5454545454545454
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 167,
+        "explosive_12plus_count": 13,
+        "explosive_12plus_rate": 0.07784431137724551,
+        "explosive_15plus_rate": 0.041916167664670656,
+        "stuffed_count": 22,
+        "stuffed_rate": 0.1317365269461078,
+        "rushing_epa_per_att": 0.013985589700482881
+      },
+      "wr_regression_matrix": {
+        "targets": 54,
+        "receptions": 31,
+        "catch_rate": 0.5740740740740741,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 2,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.623,
+        "play_action_rate": 0.2172,
+        "rpo_rate": 0.0615,
+        "screen_rate": 0.1049,
+        "qb_fault_sack_rate": 0.0262,
+        "avg_defense_box": 5.762
+      }
+    },
+    "TEN": {
+      "team": "TEN",
+      "scrimmage_plays": 558,
+      "raw_epa_per_play": -0.05999,
+      "leverage_adjusted_non_garbage_epa": -0.10404,
+      "garbage_plays_excluded": 122,
+      "hidden_yardage_and_penalties": {
+        "team": "TEN",
+        "penalty_yards_conceded": 437,
+        "first_downs_donated": 11,
+        "defensive_dpi_yards_conceded": 41,
+        "offensive_dpi_yards_drawn": 133,
+        "net_penalty_differential": -345
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 301,
+        "pressured_dropbacks": 81,
+        "pressure_rate": 0.2691029900332226,
+        "clean_epa_per_db": 0.03102784135978529,
+        "pressured_epa_per_db": -0.47910204606997,
+        "pressure_epa_cost": 0.5101298874297553,
+        "self_invited_pressure_pct": 0.6419753086419753,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 301,
+        "completions": 183,
+        "completion_pct": 0.6079734219269103,
+        "sack_pct": 0.046511627906976744,
+        "scramble_pct": 0.0,
+        "int_pct": 0.019933554817275746,
+        "incompletion_pct": 0.32558139534883723,
+        "middle_of_field_targets": 49,
+        "middle_of_field_comp_pct": 0.5918367346938775
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 142,
+        "explosive_12plus_count": 13,
+        "explosive_12plus_rate": 0.09154929577464789,
+        "explosive_15plus_rate": 0.056338028169014086,
+        "stuffed_count": 23,
+        "stuffed_rate": 0.1619718309859155,
+        "rushing_epa_per_att": -0.055646055564973415
+      },
+      "wr_regression_matrix": {
+        "targets": 54,
+        "receptions": 38,
+        "catch_rate": 0.7037037037037037,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 3,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.4606,
+        "play_action_rate": 0.2326,
+        "rpo_rate": 0.1039,
+        "screen_rate": 0.0864,
+        "qb_fault_sack_rate": 0.0133,
+        "avg_defense_box": 5.728
+      }
+    },
+    "WAS": {
+      "team": "WAS",
+      "scrimmage_plays": 613,
+      "raw_epa_per_play": -0.01135,
+      "leverage_adjusted_non_garbage_epa": -0.06464,
+      "garbage_plays_excluded": 83,
+      "hidden_yardage_and_penalties": {
+        "team": "WAS",
+        "penalty_yards_conceded": 485,
+        "first_downs_donated": 14,
+        "defensive_dpi_yards_conceded": 29,
+        "offensive_dpi_yards_drawn": 65,
+        "net_penalty_differential": -449
+      },
+      "qb_pressure_matrix": {
+        "dropbacks": 227,
+        "pressured_dropbacks": 65,
+        "pressure_rate": 0.28634361233480177,
+        "clean_epa_per_db": 0.13199237136524994,
+        "pressured_epa_per_db": -0.32154224241004337,
+        "pressure_epa_cost": 0.4535346137752933,
+        "self_invited_pressure_pct": 0.6,
+        "blitz_epa_per_db": 0.0
+      },
+      "qb_field_zones": {
+        "total_dropbacks": 227,
+        "completions": 138,
+        "completion_pct": 0.6079295154185022,
+        "sack_pct": 0.07488986784140969,
+        "scramble_pct": 0.0,
+        "int_pct": 0.00881057268722467,
+        "incompletion_pct": 0.30837004405286345,
+        "middle_of_field_targets": 54,
+        "middle_of_field_comp_pct": 0.6481481481481481
+      },
+      "rb_explosive_vs_stuffed": {
+        "carries": 67,
+        "explosive_12plus_count": 2,
+        "explosive_12plus_rate": 0.029850746268656716,
+        "explosive_15plus_rate": 0.029850746268656716,
+        "stuffed_count": 11,
+        "stuffed_rate": 0.16417910447761194,
+        "rushing_epa_per_att": -0.08087552456337906
+      },
+      "wr_regression_matrix": {
+        "targets": 59,
+        "receptions": 36,
+        "catch_rate": 0.6101694915254238,
+        "explosive_receptions_15plus": 0,
+        "touchdowns": 6,
+        "td_positive_regression_candidate": false
+      },
+      "ftn_charting": {
+        "motion_rate": 0.4927,
+        "play_action_rate": 0.1987,
+        "rpo_rate": 0.0506,
+        "screen_rate": 0.041,
+        "qb_fault_sack_rate": 0.0158,
+        "avg_defense_box": 5.591
+      }
+    }
+  },
+  "referees": {
+    "Adrian Hill": {
+      "games_officiated": 67,
+      "avg_total_points": 45.03,
+      "avg_market_total": 44.81,
+      "over_rate": 0.4925,
+      "home_cover_rate": 0.4478,
+      "points_above_market": 0.22
+    },
+    "Alan Eck": {
+      "games_officiated": 53,
+      "avg_total_points": 44.49,
+      "avg_market_total": 43.63,
+      "over_rate": 0.4528,
+      "home_cover_rate": 0.566,
+      "points_above_market": 0.86
+    },
+    "Alex Kemp": {
+      "games_officiated": 68,
+      "avg_total_points": 44.38,
+      "avg_market_total": 44.62,
+      "over_rate": 0.4706,
+      "home_cover_rate": 0.4706,
+      "points_above_market": -0.24
+    },
+    "Alex Moore": {
+      "games_officiated": 21,
+      "avg_total_points": 48.95,
+      "avg_market_total": 45.02,
+      "over_rate": 0.5238,
+      "home_cover_rate": 0.4762,
+      "points_above_market": 3.93
+    },
+    "Bill Vinovich": {
+      "games_officiated": 68,
+      "avg_total_points": 46.31,
+      "avg_market_total": 43.95,
+      "over_rate": 0.5147,
+      "home_cover_rate": 0.3529,
+      "points_above_market": 2.36
+    },
+    "Brad Allen": {
+      "games_officiated": 66,
+      "avg_total_points": 45.77,
+      "avg_market_total": 43.78,
+      "over_rate": 0.5,
+      "home_cover_rate": 0.4242,
+      "points_above_market": 1.99
+    },
+    "Brad Rogers": {
+      "games_officiated": 68,
+      "avg_total_points": 43.12,
+      "avg_market_total": 43.87,
+      "over_rate": 0.4559,
+      "home_cover_rate": 0.5294,
+      "points_above_market": -0.75
+    },
+    "Carl Cheffers": {
+      "games_officiated": 67,
+      "avg_total_points": 44.4,
+      "avg_market_total": 44.4,
+      "over_rate": 0.5075,
+      "home_cover_rate": 0.5821,
+      "points_above_market": 0.01
+    },
+    "Clay Martin": {
+      "games_officiated": 68,
+      "avg_total_points": 46.12,
+      "avg_market_total": 44.19,
+      "over_rate": 0.5441,
+      "home_cover_rate": 0.4853,
+      "points_above_market": 1.93
+    },
+    "Clete Blakeman": {
+      "games_officiated": 68,
+      "avg_total_points": 43.41,
+      "avg_market_total": 43.85,
+      "over_rate": 0.4559,
+      "home_cover_rate": 0.5147,
+      "points_above_market": -0.43
+    },
+    "Craig Wrolstad": {
+      "games_officiated": 69,
+      "avg_total_points": 45.0,
+      "avg_market_total": 44.13,
+      "over_rate": 0.5217,
+      "home_cover_rate": 0.4928,
+      "points_above_market": 0.87
+    },
+    "Jerome Boger": {
+      "games_officiated": 16,
+      "avg_total_points": 44.38,
+      "avg_market_total": 43.78,
+      "over_rate": 0.375,
+      "home_cover_rate": 0.5,
+      "points_above_market": 0.59
+    },
+    "John Hussey": {
+      "games_officiated": 67,
+      "avg_total_points": 46.21,
+      "avg_market_total": 45.25,
+      "over_rate": 0.5075,
+      "home_cover_rate": 0.5821,
+      "points_above_market": 0.96
+    },
+    "Land Clark": {
+      "games_officiated": 68,
+      "avg_total_points": 45.04,
+      "avg_market_total": 43.7,
+      "over_rate": 0.5147,
+      "home_cover_rate": 0.3824,
+      "points_above_market": 1.35
+    },
+    "Ron Torbert": {
+      "games_officiated": 68,
+      "avg_total_points": 44.41,
+      "avg_market_total": 43.68,
+      "over_rate": 0.4559,
+      "home_cover_rate": 0.4853,
+      "points_above_market": 0.73
+    },
+    "Scott Novak": {
+      "games_officiated": 69,
+      "avg_total_points": 43.74,
+      "avg_market_total": 44.28,
+      "over_rate": 0.4783,
+      "home_cover_rate": 0.4203,
+      "points_above_market": -0.54
+    },
+    "Shawn Hochuli": {
+      "games_officiated": 68,
+      "avg_total_points": 43.66,
+      "avg_market_total": 43.71,
+      "over_rate": 0.4265,
+      "home_cover_rate": 0.5,
+      "points_above_market": -0.04
+    },
+    "Shawn Smith": {
+      "games_officiated": 65,
+      "avg_total_points": 45.94,
+      "avg_market_total": 44.13,
+      "over_rate": 0.4615,
+      "home_cover_rate": 0.5846,
+      "points_above_market": 1.81
+    },
+    "Tra Blake": {
+      "games_officiated": 48,
+      "avg_total_points": 44.38,
+      "avg_market_total": 43.75,
+      "over_rate": 0.5625,
+      "home_cover_rate": 0.4375,
+      "points_above_market": 0.62
+    }
+  }
+}

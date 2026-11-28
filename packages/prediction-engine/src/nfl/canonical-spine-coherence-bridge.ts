@@ -94,6 +94,56 @@ export function evaluateCrossEngineSignalCoherence(
   };
 }
 
+export interface Rules106To112GuardrailInput {
+  readonly market: string;
+  readonly lean: string;
+  readonly mlOriginAgainstCandidate?: boolean;
+  readonly settlementSeriesRiskVeto?: boolean;
+  readonly olStartersOut?: number;
+  readonly misleadingStatViolation?: boolean;
+  readonly decoyOrQb3TrapVeto?: boolean;
+  readonly refereeOrRuleDivergenceFlag?: boolean;
+}
+
+export interface Rules106To112GuardrailResult {
+  readonly blocked: boolean;
+  readonly vetoes: readonly string[];
+  readonly warnings: readonly string[];
+}
+
+export function evaluateRules106To112Guardrails(
+  input: Rules106To112GuardrailInput,
+): Rules106To112GuardrailResult {
+  const mkt = String(input.market || "").trim().toUpperCase();
+  const lean = String(input.lean || "").trim().toUpperCase();
+  const vetoes: string[] = [];
+  const warnings: string[] = [];
+
+  if (input.mlOriginAgainstCandidate && ["SPREAD", "ATS", "POINT_SPREAD"].includes(mkt)) {
+    vetoes.push("RULE_106_ML_ORIGIN_CONFLICT_ON_SPREAD_VETO");
+  }
+  if (input.settlementSeriesRiskVeto) {
+    vetoes.push("RULE_108_SETTLEMENT_SOURCE_DEAD_PAYWALLED_OR_MULTISOURCE_VETO");
+  }
+  if (
+    Number(input.olStartersOut ?? 0) >= 2 &&
+    ["PASS_YDS", "PASS_TD", "PASS_COMP", "LONGEST_COMP", "QB_PASS_YDS", "REC_YDS"].includes(mkt) &&
+    lean === "OVER"
+  ) {
+    vetoes.push("RULE_109_OL_ATTRITION_CLUSTER_PASS_OVER_VETO");
+  }
+  if (input.misleadingStatViolation) {
+    vetoes.push("RULE_110_MISLEADING_RAW_STAT_WITHOUT_NEUTRAL_LEVERAGE_FILTER_VETO");
+  }
+  if (input.decoyOrQb3TrapVeto) {
+    vetoes.push("RULE_111_DECOY_PITCH_COUNT_AND_EMERGENCY_QB3_TRAP_VETO");
+  }
+  if (input.refereeOrRuleDivergenceFlag) {
+    warnings.push("RULE_112_REFEREE_CREW_AND_HOUSE_RULE_DIVERGENCE_WARNING");
+  }
+  return { blocked: vetoes.length > 0, vetoes, warnings };
+}
+
 /**
  * Fail-closed parser for `data/audits/pregame_consistency_gate_s*_w*_latest.json`.
  */

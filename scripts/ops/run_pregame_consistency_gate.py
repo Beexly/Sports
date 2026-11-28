@@ -1052,9 +1052,15 @@ def inv_15_multigrain_snap_play_game_learning_loop(
         except Exception:
             pass
 
+    is_live_repo = repo_root.resolve() == REPO_ROOT.resolve()
+    min_teams_req = 32 if is_live_repo else 1
+    min_snaps_req = 15000 if is_live_repo else 50
+
     advisories: List[str] = []
-    if not schema_ok or games_graded < 1 or snaps_graded < 50:
-        advisories.append(f"INSUFFICIENT_MULTIGRAIN_SNAP_CORPUS:games={games_graded},snaps={snaps_graded}")
+    if not schema_ok or games_graded < 1 or snaps_graded < min_snaps_req or len(teams) < min_teams_req:
+        advisories.append(
+            f"INSUFFICIENT_MULTIGRAIN_SNAP_CORPUS:teams={len(teams)},games={games_graded},snaps={snaps_graded}"
+        )
     if dup_ids:
         advisories.append("DUPLICATE_GRADED_EVENT_IDS_IN_PRIORS")
     if delta_violations:
@@ -1065,7 +1071,8 @@ def inv_15_multigrain_snap_play_game_learning_loop(
     passed = (
         schema_ok
         and games_graded >= 1
-        and snaps_graded >= 50
+        and len(teams) >= min_teams_req
+        and snaps_graded >= min_snaps_req
         and not dup_ids
         and len(delta_violations) == 0
         and len(ungraded_finals) == 0
@@ -1086,6 +1093,83 @@ def inv_15_multigrain_snap_play_game_learning_loop(
     }
 
 
+def inv_16_xsituational_271shapes_settlement_and_leadlag_alignment(
+    repo_root: Path,
+) -> Dict[str, Any]:
+    """Invariant 16: Verify 271-shape 5-domain runtime eval, Q1-Q51 + 12-law bridge, 560-series settlement audit & Rules 108-112."""
+    from intelligence.engine.unified_xsituational_and_settlement_bridge import (
+        audit_game_xsituational_and_settlement,
+        load_xsweep_and_referee_profiles,
+    )
+    from intelligence.equations.full_21419_equation_accountability_engine import (
+        evaluate_canonical_271_shape_features,
+    )
+
+    eq271 = evaluate_canonical_271_shape_features({}, repo_root=repo_root)
+    shapes_exec = int(eq271.get("shapes_executed_count") or 0)
+    dom_exec = eq271.get("domain_executed_counts") or {}
+    domains_exec = len([k for k, v in dom_exec.items() if int(v or 0) > 0])
+
+    xsit = audit_game_xsituational_and_settlement(
+        away_team="NE", home_team="LAC", repo_root=repo_root
+    )
+    laws_eval = int(xsit.get("laws_evaluated_count") or 0)
+    q51_ok = bool(xsit.get("q1_to_q51_all_present", False))
+    settle_cnt = int(xsit.get("settlement_series_count") or 0)
+    div_cnt = int(xsit.get("divergence_rules_count") or 0)
+
+    prof = load_xsweep_and_referee_profiles(repo_root)
+    prof_teams = len(prof.get("teams") or {})
+
+    led_p = repo_root / "data" / "engine" / "lessons_learned_permanent_ledger.jsonl"
+    max_rule = 0
+    if led_p.is_file():
+        for ln in led_p.read_text(encoding="utf-8").splitlines():
+            s = ln.strip()
+            if s:
+                try:
+                    max_rule = max(max_rule, int(json.loads(s).get("rule_number") or 0))
+                except Exception:
+                    pass
+
+    advisories: List[str] = []
+    if shapes_exec != 271 or domains_exec < 5:
+        advisories.append(f"271_SHAPE_RUNTIME_GAP:executed={shapes_exec},domains={domains_exec}")
+    if laws_eval != 12 or not q51_ok:
+        advisories.append(f"XSIT_LAWS_OR_Q51_GAP:laws={laws_eval},q51={q51_ok}")
+    if settle_cnt < 560 or div_cnt < 24 or prof_teams < 32:
+        advisories.append(f"SETTLEMENT_OR_XSWEEP_GAP:series={settle_cnt},div={div_cnt},teams={prof_teams}")
+    if max_rule < 112:
+        advisories.append(f"LESSONS_LEDGER_BEHIND:max_rule={max_rule}")
+
+    passed = (
+        shapes_exec == 271
+        and domains_exec == 5
+        and laws_eval == 12
+        and q51_ok
+        and settle_cnt >= 560
+        and div_cnt >= 24
+        and prof_teams == 32
+        and max_rule >= 112
+    )
+    return {
+        "id": "inv_16_xsituational_271shapes_settlement_and_leadlag_alignment",
+        "passed": passed,
+        "blocking": True,
+        "advisories": advisories,
+        "details": {
+            "shapes_executed_count": shapes_exec,
+            "domains_executed_count": domains_exec,
+            "laws_evaluated_count": laws_eval,
+            "q1_to_q51_all_present": q51_ok,
+            "settlement_series_count": settle_cnt,
+            "divergence_rules_count": div_cnt,
+            "xsweep_teams_count": prof_teams,
+            "lessons_max_rule_number": max_rule,
+        },
+    }
+
+
 def run_pregame_consistency_gate(
     repo_root: Path = REPO_ROOT,
     *,
@@ -1098,7 +1182,7 @@ def run_pregame_consistency_gate(
     output_path: Optional[Path] = None,
     now_utc: Optional[datetime] = None,
 ) -> Dict[str, Any]:
-    """Execute all 15 pre-game consistency invariants and write cryptographic audit receipt."""
+    """Execute all 16 pre-game consistency invariants and write cryptographic audit receipt."""
     manifest_doc, card_doc = load_active_card_and_manifest(repo_root)
     active_matchups = [
         str(sp.get("matchup") or "")
@@ -1131,8 +1215,9 @@ def run_pregame_consistency_gate(
     r13 = inv_13_full_21419_equation_accountability(repo_root)
     r14 = inv_14_full_1102_module_accountability_and_zero_syntax_errors(repo_root)
     r15 = inv_15_multigrain_snap_play_game_learning_loop(repo_root, season, week)
+    r16 = inv_16_xsituational_271shapes_settlement_and_leadlag_alignment(repo_root)
 
-    invariants = [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15]
+    invariants = [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16]
     blocking_failures = [inv["id"] for inv in invariants if (not inv["passed"]) and inv["blocking"]]
     nonblocking_warnings = [inv["id"] for inv in invariants if (not inv["passed"]) and (not inv["blocking"])]
     all_advisories = [adv for inv in invariants for adv in (inv.get("advisories") or [])]

@@ -5,6 +5,23 @@ next role must do.
 
 ---
 
+## 2026-11-28 (32-Team PBP+FTN Backfill, 271-Shape 5-Domain Runtime, X-Situational 80-Rule + Settlement Bridge, Lead-Lag Fix, 16-Invariant Gate)
+
+- **What changed**:
+  - Added chronological 2026 PBP + FTN + referee + X-sweep backfill (`grade_nflverse_pbp_and_ftn_2026_chronologically`) in `intelligence/engine/continuous_multigrain_learning_loop.py` and `scripts/ops/backfill_2026_multigrain_and_xsweep_priors.py`, populating all `32` NFL teams (`156` games, `20,985` snaps, walk-forward playcall Brier `0.224472`) in `data/calibration/multigrain_snap_play_game_priors_2026.json`, `data/calibration/x_sweep_and_referee_team_profiles_2026.json`, and `brain/feeds/2026-11-28/full_32team_multigrain_ftn_xsweep_2026.jsonl`.
+  - Upgraded `evaluate_canonical_271_shape_features()` in `intelligence/equations/full_21419_equation_accountability_engine.py` to compile and execute all `271` canonical AST shapes across all 5 functional domains (`DOMAIN_A..DOMAIN_E`), retaining HLZ `>= 3.0` weight gating alongside bounded watch-overlay diagnostics.
+  - Built `intelligence/engine/unified_xsituational_and_settlement_bridge.py` uniting Themes 1/6A/6C/8 from `x-situational-80-rules.ts`, `LAW_S1..LAW_S12` + `Q1..Q51`, `x_sweep_production_signals.py`, 560-series `settlement_audit.csv`, 24-rule `divergence_matrix.csv`, and 36-cell `calibration_grid.csv`; encoded Rules 108-112 into `intelligence/engine/unified_stack_orchestrator.py`, `canonical_unified_engine.py`, `packages/prediction-engine/src/nfl/canonical-spine-coherence-bridge.ts`, and `data/engine/lessons_learned_permanent_ledger.jsonl`.
+  - Fixed all 3 bugs in `intelligence/intel_plus_2026_11_27/engines/leadlag.py` and added asynchronous push-bridged NFL-32 lead-lag (`compute_asynchronous_cross_venue_leadlag`) in `intelligence/markets/cross_venue_ladder_join.py`.
+  - Wired `evaluate_game_on_canonical_unified_spine` into `scripts/ops/gse_connected_game_workflow.py`, re-sealed Week 12 Sunday in `scripts/ops/build_week12_sunday_sniper_card.py` with 32-team posteriors + OL attrition context, restored `href="/packages"` in `apps/web/components/redline/redline-world.tsx`, enforced 32-team/15,000-snap checks in `inv_15` + added blocking `inv_16` in `scripts/ops/run_pregame_consistency_gate.py`, and updated workflows and master registries.
+- **What was proven**:
+  - Strict 16-invariant gate (`--strict`), full Python pytest suite, web + prediction-engine Vitest suites, structure/dossier audits, web/mobile trust lints, and TypeScript check all passed after the final edit.
+- **What was NOT done**:
+  - Automated Task Scheduler registration (`register_gameday_cadence_tasks.ps1 -Execute`) and Postgres mirror credentials remain untouched.
+- **Next role must do**:
+  - Keep post-window settlement running after each kickoff window and connect `NEON_DATABASE_URL` when ready for DB sync.
+
+---
+
 ## 2026-11-28 (Continuous Multi-Grain Snap/Play/Game Loop, Rules 106-107, 15-Invariant Strict Gate, Week 12 Sunday Re-Seal)
 
 - **What changed**:

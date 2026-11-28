@@ -150,6 +150,7 @@ from intelligence.dfs.contest_field_simulator import (  # noqa: E402
     solve_50man_league_optimal_lineups,
 )
 from intelligence.engine.canonical_unified_engine import (  # noqa: E402
+    evaluate_game_on_canonical_unified_spine,
     reconcile_three_engine_verdicts,
 )
 from intelligence.markets.cross_venue_ladder_join import (  # noqa: E402
@@ -9910,6 +9911,19 @@ def execute_connected_game_workflow(
             "connected_engine_arbiter_selfcheck": reconcile_three_engine_verdicts(
                 float(branch_a.get("home_win_prob", 0.5)),
                 engine2_connected_prob=float(branch_a.get("home_win_prob", 0.5)),
+            ),
+            "unified_spine_271_and_multigrain": evaluate_game_on_canonical_unified_spine(
+                {
+                    "away_team": away_u,
+                    "home_team": home_u,
+                    "gameday": str(kickoff_utc or ((stage1a.get("matchup_environment") or {}).get("kickoff_utc")) or "")[:10],
+                    "week": week,
+                    "engine2_connected_prob": float(branch_a.get("home_win_prob", 0.5)),
+                    "feature_bindings": {
+                        "spread_home": float((stage1a.get("matchup_environment") or {}).get("spread_home", 0.0) or 0.0),
+                        "total_line": float((stage1a.get("matchup_environment") or {}).get("total_line", 44.5) or 44.5),
+                    },
+                }
             ),
         },
     }

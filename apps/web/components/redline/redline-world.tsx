@@ -442,7 +442,7 @@ export function RedlineWorld({
                 Credit-Back Sunday · $39 (SHARP20)
               </a>
               <Link
-                href="/packages#sunday-full-slate-pack"
+                href="/packages"
                 className="plate-ghost"
                 onClick={() =>
                   capturePostHogEvent("packages_funnel_clicked", {

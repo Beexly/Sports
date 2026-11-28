@@ -15,8 +15,9 @@ equality tolerances, and accounts for exact Kalshi quadratic taker fees.
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import bisect
 import math
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from intelligence.audit.multi_season_walkforward_harness import norm_team
 from intelligence.markets.nb2_prop_pricing_and_steam_detector import (
@@ -332,4 +333,133 @@ def match_cross_venue_ladder_pairs(
         "tradable_after_fee_count": tradable_count,
         "avg_rung_delta_pts": round(sum(rung_deltas) / len(rung_deltas), 4) if rung_deltas else 0.0,
         "pairs": matched,
+    }
+
+
+def _build_home_cover_series_at_spread(
+    quotes: Sequence[Dict[str, Any]],
+    *,
+    away_team: str,
+    home_team: str,
+    target_home_spread: float,
+    max_days_to_kickoff: Optional[float],
+    reference_ts: Optional[float],
+) -> Tuple[str, List[Tuple[float, float]]]:
+    """Convert raw quotes from one venue (half-point or integer) into (ts, p_home_cover) series."""
+    venue_name = "unknown"
+    by_ts: Dict[float, Dict[float, float]] = {}
+    for q in quotes:
+        if not _within_kickoff_horizon(q, reference_ts=reference_ts, max_days_to_kickoff=max_days_to_kickoff):
+            continue
+        venue_name = str(q.get("venue") or venue_name).strip().lower()
+        norm = normalize_venue_rung_to_home_spread(
+            venue=venue_name,
+            quoted_team=q["quoted_team"],
+            quoted_line=float(q["quoted_line"]),
+            home_team=home_team,
+            away_team=away_team,
+            p_yes=float(q["p_yes"]),
+        )
+        t_sec = _to_epoch_seconds(q.get("ts"))
+        by_ts.setdefault(t_sec, {})[float(norm["home_spread"])] = float(norm["p_home_cover"])
+
+    target_is_int = abs(target_home_spread - round(target_home_spread)) < 1e-6
+    series: List[Tuple[float, float]] = []
+    for t_sec in sorted(by_ts.keys()):
+        rungs = by_ts[t_sec]
+        if round(float(target_home_spread), 3) in rungs:
+            series.append((t_sec, float(rungs[round(float(target_home_spread), 3)])))
+        elif target_is_int:
+            interp = interpolate_integer_rung_from_half_points(rungs, target_home_spread, strictly_greater=True)
+            if interp.get("available"):
+                series.append((t_sec, float(interp["p_home_cover_adj"])))
+        else:
+            near = min(rungs.keys(), key=lambda h: abs(h - target_home_spread))
+            if abs(near - target_home_spread) <= 0.5 + 1e-6:
+                series.append((t_sec, float(rungs[near])))
+    return venue_name, series
+
+
+def compute_asynchronous_cross_venue_leadlag(
+    quotes_a: Sequence[Dict[str, Any]],
+    quotes_b: Sequence[Dict[str, Any]],
+    *,
+    away_team: str,
+    home_team: str,
+    game_date_utc: str,
+    target_home_spread: float,
+    max_lag_sec: int = 120,
+    max_staleness_sec: float = 15.0,
+    max_days_to_kickoff: Optional[float] = 4.0,
+    reference_ts: Optional[float] = None,
+) -> Dict[str, Any]:
+    """Compute push-mass-bridged causal lead-lag across asynchronous venue quote streams."""
+    if not _is_nfl_fixture(away_team, home_team):
+        return {"available": False, "reason": "NON_NFL_32_FIXTURE"}
+    fkey = canonicalize_fixture_key(away_team, home_team, game_date_utc)
+    va, sa = _build_home_cover_series_at_spread(
+        quotes_a,
+        away_team=away_team,
+        home_team=home_team,
+        target_home_spread=target_home_spread,
+        max_days_to_kickoff=max_days_to_kickoff,
+        reference_ts=reference_ts,
+    )
+    vb, sb = _build_home_cover_series_at_spread(
+        quotes_b,
+        away_team=away_team,
+        home_team=home_team,
+        target_home_spread=target_home_spread,
+        max_days_to_kickoff=max_days_to_kickoff,
+        reference_ts=reference_ts,
+    )
+    if len(sa) < 6 or len(sb) < 6:
+        return {"available": False, "fixture_key": fkey, "reason": "INSUFFICIENT_QUOTES", "len_a": len(sa), "len_b": len(sb)}
+
+    tb_ts = [t for t, _ in sb]
+    tb_vals = [v for _, v in sb]
+    best_lag = 0
+    best_r = 0.0
+    best_n = 0
+    for lag in range(-int(max_lag_sec), int(max_lag_sec) + 1):
+        xs: List[float] = []
+        ys: List[float] = []
+        for t_a, pa in sa:
+            idx = bisect.bisect_right(tb_ts, t_a + lag) - 1
+            if idx < 0 or ((t_a + lag) - tb_ts[idx]) > float(max_staleness_sec):
+                continue
+            xs.append(pa)
+            ys.append(tb_vals[idx])
+        if len(xs) < 5:
+            continue
+        ma = sum(xs) / len(xs)
+        mb = sum(ys) / len(ys)
+        num = sum((x - ma) * (y - mb) for x, y in zip(xs, ys))
+        da = math.sqrt(sum((x - ma) ** 2 for x in xs))
+        db_ = math.sqrt(sum((y - mb) ** 2 for y in ys))
+        r = num / (da * db_) if (da > 1e-12 and db_ > 1e-12) else 0.0
+        if (abs(r) > abs(best_r) + 1e-9) or (abs(abs(r) - abs(best_r)) <= 1e-9 and abs(lag) < abs(best_lag) and lag != 0):
+            best_r = r
+            best_lag = lag
+            best_n = len(xs)
+
+    lead_venue = va if best_lag > 0 else (vb if best_lag < 0 else "simultaneous")
+    lag_venue = vb if best_lag > 0 else (va if best_lag < 0 else "simultaneous")
+    last_p = sb[-1][1]
+    fee_bps = kalshi_fee_drag_bps(last_p)
+    return {
+        "schema": "gse.async_cross_venue_leadlag.v1",
+        "available": best_n >= 5,
+        "fixture_key": fkey,
+        "target_home_spread": float(target_home_spread),
+        "venue_a": va,
+        "venue_b": vb,
+        "optimal_lag_sec": int(best_lag),
+        "peak_corr": round(best_r, 6),
+        "abs_corr": round(abs(best_r), 6),
+        "n_aligned": int(best_n),
+        "leading_venue": lead_venue,
+        "lagging_venue": lag_venue,
+        "kalshi_fee_drag_bps": fee_bps,
+        "tradable_signal": bool(best_n >= 5 and abs(best_r) >= 0.50),
     }

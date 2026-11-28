@@ -162,7 +162,7 @@ def test_12_invariant_gate_hermes_contract_and_138_mcp_tools(tmp_path: Path) -> 
     gate = run_pregame_consistency_gate(
         REPO_ROOT, season=2026, week=12, phase="pre_slate", offline=True, output_path=tmp_path / "gate.json"
     )
-    assert gate["invariants_total"] == 15
+    assert gate["invariants_total"] == 16
     assert gate["invariants"]["inv_11_live_spine_callgraph_reachability"]["passed"] is True
     assert gate["invariants"]["inv_12_equation_dedup_and_oos_truth_audit"]["passed"] is True
     assert gate["invariants"]["inv_13_full_21419_equation_accountability"]["passed"] is True

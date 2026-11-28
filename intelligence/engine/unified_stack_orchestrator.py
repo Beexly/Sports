@@ -264,6 +264,11 @@ def evaluate_permanent_lessons_firewall(
     precipitation_active: bool = False,
     home_rush_script_lean: bool = False,
     ml_origin_against_candidate: bool = False,
+    ol_starters_out: int = 0,
+    settlement_series_risk_veto: bool = False,
+    misleading_stat_violation: bool = False,
+    decoy_or_qb3_trap_veto: bool = False,
+    referee_or_rule_divergence_flag: bool = False,
 ) -> Dict[str, Any]:
     """Executable Permanent Lessons Firewall enforcing Rules 77-91 and Rule 103 programmatically."""
     vetoes: List[str] = []
@@ -353,6 +358,26 @@ def evaluate_permanent_lessons_firewall(
     if bool(ml_origin_against_candidate) and mkt_u in ("SPREAD", "ATS", "POINT_SPREAD"):
         vetoes.append("RULE_106_ML_ORIGIN_CONFLICT_ON_SPREAD_VETO")
 
+    # Rule 108: Veto exchange positions tied to dead, paywalled, or unresolved multi-source settlement sources
+    if bool(settlement_series_risk_veto):
+        vetoes.append("RULE_108_SETTLEMENT_SOURCE_DEAD_PAYWALLED_OR_MULTISOURCE_VETO")
+
+    # Rule 109: Veto passing/deep overs when >= 2 OL starters are Out/Doubtful (Theme 6C OL attrition cluster)
+    if int(ol_starters_out) >= 2 and mkt_u in ("PASS_YDS", "PASS_TD", "PASS_COMP", "LONGEST_COMP", "QB_PASS_YDS", "REC_YDS") and lean_u == "OVER":
+        vetoes.append("RULE_109_OL_ATTRITION_CLUSTER_PASS_OVER_VETO")
+
+    # Rule 110: Reject plays built on unadjusted raw sacks / garbage-time stats / stale full-season DVP
+    if bool(misleading_stat_violation):
+        vetoes.append("RULE_110_MISLEADING_RAW_STAT_WITHOUT_NEUTRAL_LEVERAGE_FILTER_VETO")
+
+    # Rule 111: Veto injured decoy receivers or emergency QB3 white-flag script spots
+    if bool(decoy_or_qb3_trap_veto):
+        vetoes.append("RULE_111_DECOY_PITCH_COUNT_AND_EMERGENCY_QB3_TRAP_VETO")
+
+    # Rule 112: Flag extreme referee crew pace/penalty tilt or cross-book house-rule push/void divergence
+    if bool(referee_or_rule_divergence_flag):
+        warnings.append("RULE_112_REFEREE_CREW_AND_HOUSE_RULE_DIVERGENCE_WARNING")
+
     return {
         "vetoes": tuple(vetoes),
         "warnings": tuple(warnings),
@@ -402,6 +427,11 @@ def evaluate_unified_stack_play(
     wind_mph: float = 0.0,
     precipitation_active: bool = False,
     home_rush_script_lean: bool = False,
+    ol_starters_out: int = 0,
+    settlement_series_risk_veto: bool = False,
+    misleading_stat_violation: bool = False,
+    decoy_or_qb3_trap_veto: bool = False,
+    referee_or_rule_divergence_flag: bool = False,
 ) -> Dict[str, Any]:
     """Execute Layers 1 -> 5 end-to-end and emit the auditable Stage-5 receipt."""
     layer1 = build_layer1_book_baseline(
@@ -487,6 +517,11 @@ def evaluate_unified_stack_play(
         precipitation_active=precipitation_active,
         home_rush_script_lean=home_rush_script_lean,
         ml_origin_against_candidate=bool(layer1["ml_origin_against_candidate"]),
+        ol_starters_out=ol_starters_out,
+        settlement_series_risk_veto=settlement_series_risk_veto,
+        misleading_stat_violation=misleading_stat_violation,
+        decoy_or_qb3_trap_veto=decoy_or_qb3_trap_veto,
+        referee_or_rule_divergence_flag=referee_or_rule_divergence_flag,
     )
 
     cand = SniperCandidate(
