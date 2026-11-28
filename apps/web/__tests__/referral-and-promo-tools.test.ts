@@ -144,6 +144,35 @@ describe("Double-opt-in referral ladder & anti-fraud gates", () => {
         occurredAtMs: now + 10_010,
       }).reason,
     ).toBe("ip_velocity_cap_exceeded");
+
+    // Multi-day (>24h) backdate attack after a single seed at now: monotonic per-IP clock caps at 3 total
+    const deepBackdateReg = new InMemoryReferralRegistry({ maxPerIp24h: 3 });
+    const dayMs = 86_400_000;
+    expect(
+      deepBackdateReg.recordAttempt({
+        referrerEmail: "host_deep@example.com",
+        refereeEmail: "seed0@example.com",
+        emailVerified: true,
+        ipHash: "ip_deep_backdate",
+        occurredAtMs: now,
+      }).counted,
+    ).toBe(true);
+    let deepRejected = 0;
+    for (let b = 1; b <= 10; b++) {
+      const deepRes = deepBackdateReg.recordAttempt({
+        referrerEmail: "host_deep@example.com",
+        refereeEmail: `backdated_${b}@example.com`,
+        emailVerified: true,
+        ipHash: "ip_deep_backdate",
+        occurredAtMs: now - 2 * dayMs - b * 1000,
+      });
+      if (!deepRes.counted) {
+        expect(deepRes.reason).toBe("ip_velocity_cap_exceeded");
+        deepRejected += 1;
+      }
+    }
+    expect(deepBackdateReg.verifiedCountFor("host_deep@example.com")).toBe(3);
+    expect(deepRejected).toBe(8);
   });
 
   it("places FTC 16 CFR 255 material-connection disclosure BEFORE the referral URL and falls back to demo on whitespace", () => {

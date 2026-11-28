@@ -376,14 +376,15 @@ def evaluate_play_on_canonical_spine(
     resolved_p_hi = float(l3["p_high_90"]) if l3.get("p_high_90") is not None else (eff_p_hi if eff_p_hi is not None else resolved_p_mean)
 
     if v6_guard is None:
+        resolved_p_mean = round(resolved_p_mean, 6)
         v6_guard = {
             "schema": "gse.v6_calibration_fusion_guard.v1",
             "rules_enforced": ["RULE_117", "RULE_118", "RULE_119"],
             "market_family": fam,
             "prop_calibration_mode": "SITUATIONAL_LAYER3_BOUNDED_PASSTHROUGH",
-            "p_dist_raw": round(resolved_p_mean, 6),
-            "p_dist_cal": round(resolved_p_mean, 6),
-            "p_fused": round(resolved_p_mean, 6),
+            "p_dist_raw": resolved_p_mean,
+            "p_dist_cal": resolved_p_mean,
+            "p_fused": resolved_p_mean,
             "w_eff": 0.0,
             "injury_shock_triggered": False,
             "guard_reason": "NO_GENERATIVE_DIST_SUPPLIED_LAYER3_AUTHORITATIVE",
@@ -392,24 +393,59 @@ def evaluate_play_on_canonical_spine(
             "warnings": (),
             "blocked": False,
         }
-    elif play_ctx.get("p_coach_sim") is not None:
-        # Coach-Mind simulation fused with v6 probability in Layer 3 (preserving CONFLICT_WIDENED_CI)
-        v6_guard = {
-            **v6_guard,
-            "p_fused_pre_coach": v6_guard["p_fused"],
-            "p_fused": round(resolved_p_mean, 6),
-        }
-    elif abs(resolved_p_mean - float(v6_guard["p_fused"])) > 1e-4:
-        # Un-coached explicit v6 fusion exceeded Layer-2 +-0.35 logit cap: evaluate Stage-5 & Kelly directly on p_fused
+    else:
+        from intelligence.engine.unified_stack_orchestrator import fuse_coach_mind_and_situational
         from intelligence.markets.nb2_prop_pricing_and_steam_detector import (
             american_to_decimal,
             fractional_kelly,
         )
         from scripts.ops.gse_sniper_card import SniperCandidate, evaluate_sniper_candidate
 
-        resolved_p_mean = round(float(v6_guard["p_fused"]), 6)
-        resolved_p_lo = min(resolved_p_mean, eff_p_lo if eff_p_lo is not None else resolved_p_mean - 0.025)
-        resolved_p_hi = max(resolved_p_mean, eff_p_hi if eff_p_hi is not None else resolved_p_mean + 0.025)
+        p_v6_exact = float(v6_guard["p_fused"])
+        lo_in = eff_p_lo if eff_p_lo is not None else max(0.01, p_v6_exact - 0.025)
+        hi_in = eff_p_hi if eff_p_hi is not None else min(0.99, p_v6_exact + 0.025)
+        if play_ctx.get("p_coach_sim") is not None:
+            # Fuse un-clamped v6 probability directly with Coach-Mind simulation (preserving CONFLICT_WIDENED_CI)
+            l3_v6 = fuse_coach_mind_and_situational(
+                p_situational=p_v6_exact,
+                p_sit_low_90=lo_in,
+                p_sit_high_90=hi_in,
+                p_coach_sim=play_ctx.get("p_coach_sim"),
+                p_coach_low_90=play_ctx.get("p_coach_low_90"),
+                p_coach_high_90=play_ctx.get("p_coach_high_90"),
+                ml_origin_against_candidate=bool(l1.get("ml_origin_against_candidate", False)),
+                steam_against_candidate=bool(l1.get("steam_against_candidate", False)),
+            )
+            resolved_p_mean = round(0.55 * p_v6_exact + 0.45 * float(play_ctx["p_coach_sim"]), 6)
+            resolved_p_lo = min(resolved_p_mean, float(l3_v6["p_low_90"]))
+            resolved_p_hi = max(resolved_p_mean, float(l3_v6["p_high_90"]))
+            ci_penalty = float(l3_v6.get("cross_layer_ci_penalty") or 0.0)
+            l3_out = {
+                **l3_v6,
+                "p_mean": resolved_p_mean,
+                "p_low_90": round(resolved_p_lo, 6),
+                "p_high_90": round(resolved_p_hi, 6),
+            }
+            v6_guard = {
+                **v6_guard,
+                "p_fused_pre_coach": p_v6_exact,
+                "p_fused": resolved_p_mean,
+            }
+        else:
+            resolved_p_mean = p_v6_exact
+            resolved_p_lo = min(resolved_p_mean, lo_in)
+            resolved_p_hi = max(resolved_p_mean, hi_in)
+            ci_penalty = float(l3.get("cross_layer_ci_penalty") or 0.0)
+            l3_out = {
+                **l3,
+                "p_mean": resolved_p_mean,
+                "p_low_90": round(resolved_p_lo, 6),
+                "p_high_90": round(resolved_p_hi, 6),
+            }
+
+        combined_lesson_vetoes = tuple(
+            dict.fromkeys(list(l4.get("vetoes") or []) + list(v6_guard["vetoes"]))
+        )
         re_cand = SniperCandidate(
             game_id=str(play_ctx.get("game_id") or ""),
             matchup=str(play_ctx.get("matchup") or ""),
@@ -422,8 +458,8 @@ def evaluate_play_on_canonical_spine(
             market_fair_prob=float(l1.get("shin_p_fair") or 0.5238),
             roster_fresh_verified=bool(play_ctx.get("roster_fresh_verified", True)),
             environment=str(play_ctx.get("environment") or "outdoor"),
-            lesson_vetoes=tuple(l4.get("vetoes") or ()),
-            cross_layer_ci_penalty=float(l3.get("cross_layer_ci_penalty") or 0.0),
+            lesson_vetoes=combined_lesson_vetoes,
+            cross_layer_ci_penalty=ci_penalty,
         )
         re_gate = evaluate_sniper_candidate(
             re_cand,
@@ -440,11 +476,14 @@ def evaluate_play_on_canonical_spine(
             if (re_approved and max_cap > 0.0)
             else 0.0
         )
+        conf_int = min(78, max(50, int(round(resolved_p_mean * 100.0))))
         play_eval = {
             **play_eval,
             "approved": re_approved,
             "decision": "APPROVED" if re_approved else "PASS",
+            "confidence_100": f"{conf_int}/100",
             "kelly_fraction": re_kelly,
+            "layer3_coach_mind_fusion": l3_out,
             "layer5_stage5_gate": re_gate,
         }
 

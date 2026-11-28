@@ -301,17 +301,15 @@ export class InMemoryReferralRegistry {
 
     const priorIp = this.ipTimestamps.get(cleanIpHash) ?? [];
     const frontierMs = priorIp.reduce((mx, ts) => (ts > mx ? ts : mx), attempt.occurredAtMs);
-    const windowFloorMs = frontierMs - DAY_MS;
+    const effectiveTs = Math.max(attempt.occurredAtMs, frontierMs);
+    const windowFloorMs = effectiveTs - DAY_MS;
     const retainedIp = priorIp.filter((ts) => ts >= windowFloorMs);
-    const within24hOfAttempt = retainedIp.filter(
-      (ts) => Math.abs(attempt.occurredAtMs - ts) <= DAY_MS,
-    );
-    if (within24hOfAttempt.length >= this.maxPerIp24h) {
+    if (retainedIp.length >= this.maxPerIp24h) {
       this.ipTimestamps.set(cleanIpHash, retainedIp);
       return this.snapshot(referrerNorm.canonicalEmail, false, "ip_velocity_cap_exceeded");
     }
 
-    retainedIp.push(attempt.occurredAtMs);
+    retainedIp.push(effectiveTs);
     this.ipTimestamps.set(cleanIpHash, retainedIp);
     this.refereeSeen.add(refereeNorm.canonicalEmail);
     for (const [k, entry] of this.pendingInvites.entries()) {

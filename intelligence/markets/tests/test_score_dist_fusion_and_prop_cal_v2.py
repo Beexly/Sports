@@ -590,7 +590,7 @@ def test_8_redteam_regression_guards_nba_grid_prop_sum_push_and_spine_vetoes() -
         }
     )
     assert fused_spine["p_low_90"] <= fused_spine["p_mean"] <= fused_spine["p_high_90"]
-    assert abs(fused_spine["p_mean"] - fused_spine["p_fused_v6"]) < 1e-4
+    assert fused_spine["p_mean"] == fused_spine["p_fused_v6"]
 
     extreme_dist_spine = evaluate_play_on_canonical_spine(
         {
@@ -610,7 +610,7 @@ def test_8_redteam_regression_guards_nba_grid_prop_sum_push_and_spine_vetoes() -
             "starter_confirmed": True,
         }
     )
-    assert abs(extreme_dist_spine["p_mean"] - extreme_dist_spine["p_fused_v6"]) < 1e-4
+    assert extreme_dist_spine["p_mean"] == extreme_dist_spine["p_fused_v6"]
     assert extreme_dist_spine["approved"] is False  # >12% Edge Quarantine fires on p_fused ~0.702!
     assert extreme_dist_spine["kelly_fraction"] == 0.0
 
@@ -637,7 +637,30 @@ def test_8_redteam_regression_guards_nba_grid_prop_sum_push_and_spine_vetoes() -
     )
     assert coached_conflict_spine["approved"] is False
     assert coached_conflict_spine["kelly_fraction"] == 0.0
-    assert abs(coached_conflict_spine["p_mean"] - coached_conflict_spine["p_fused_v6"]) < 1e-4
+    assert coached_conflict_spine["p_mean"] == coached_conflict_spine["p_fused_v6"]
+
+    coached_extreme_spine = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_DET_CHI",
+            "away_team": "DET",
+            "home_team": "CHI",
+            "gameday": "2026-11-29",
+            "matchup": "DET@CHI",
+            "market": "SPREAD",
+            "selection": "DET -7.0",
+            "candidate_side": "AWAY",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.60,
+            "p_coach_sim": 0.72,
+            "p_dist_raw": 0.92,
+            "fusion_weight": 0.45,
+            "starter_confirmed": True,
+        }
+    )
+    assert coached_extreme_spine["p_mean"] == coached_extreme_spine["p_fused_v6"]
+    assert coached_extreme_spine["p_mean"] > 0.68  # Not pre-clamped to +-0.35 logit (~0.5866) before Coach fusion
+    assert coached_extreme_spine["approved"] is False  # >12% Edge Quarantine fires on un-clamped coached fusion!
 
     zero_limit_spine = evaluate_play_on_canonical_spine(
         {
@@ -659,6 +682,7 @@ def test_8_redteam_regression_guards_nba_grid_prop_sum_push_and_spine_vetoes() -
         }
     )
     assert zero_limit_spine["kelly_fraction"] == 0.0
+    assert zero_limit_spine["p_mean"] == zero_limit_spine["p_fused_v6"]
 
     sit_only_spine = evaluate_play_on_canonical_spine(
         {
@@ -678,7 +702,7 @@ def test_8_redteam_regression_guards_nba_grid_prop_sum_push_and_spine_vetoes() -
             "starter_confirmed": True,
         }
     )
-    assert abs(sit_only_spine["p_mean"] - sit_only_spine["p_fused_v6"]) < 1e-4
+    assert sit_only_spine["p_mean"] == sit_only_spine["p_fused_v6"]
 
     sit_unconfirmed_shock = evaluate_play_on_canonical_spine(
         {
@@ -698,7 +722,7 @@ def test_8_redteam_regression_guards_nba_grid_prop_sum_push_and_spine_vetoes() -
     )
     assert sit_unconfirmed_shock["approved"] is False
     assert sit_unconfirmed_shock["kelly_fraction"] == 0.0
-    assert abs(sit_unconfirmed_shock["p_mean"] - sit_unconfirmed_shock["p_fused_v6"]) < 1e-4
+    assert sit_unconfirmed_shock["p_mean"] == sit_unconfirmed_shock["p_fused_v6"]
 
     multi_sport_audit = run_three_ledger_epoch_audit(
         [

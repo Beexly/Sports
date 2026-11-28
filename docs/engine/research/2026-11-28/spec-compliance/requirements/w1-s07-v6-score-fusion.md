@@ -6,7 +6,7 @@ Code & Evidence Read:
 - `intelligence/markets/score_dist_v2.py:1-827`
 - `intelligence/markets/market_fusion_v2.py:1-391`
 - `intelligence/calibration/oof_logit_temp_calibration.py:1-240` (`LogitTempCalibrator.__init__` at `109-136`)
-- `intelligence/markets/tests/test_score_dist_fusion_and_prop_cal_v2.py:1-738`
+- `intelligence/markets/tests/test_score_dist_fusion_and_prop_cal_v2.py:1-761`
 
 Searches Run:
 - `rg -n "def fit_weighted_glm_ratings|def nhl_regulation_ot_eng_matrix|def football_key_number_dist|def nba_pace_ot_dist|def mlb_nb2_dist|def murphy_brier_decomposition|def calibrate_score_dist_oof" intelligence/markets/score_dist_v2.py`
