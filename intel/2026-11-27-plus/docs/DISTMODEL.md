@@ -53,3 +53,26 @@ market down, so it is a **tilt, not a co-equal source**: keep it at 0.2 on hocke
 near totals until the dispersion problem is actually solved.
 
 That 0.001 is real but thin, and it is the honest size of what rate-based pricing adds over the market on this sport.
+
+## Step 3 done — opponent quality, and what it did
+
+Rates now multiply through the opponent: `λ_home = league × attack(home) × defence(away)`, both relative to the
+league mean, so a team's rate is no longer averaged over whoever happened to be on its schedule.
+
+Standalone it **sharpens and miscalibrates**: spread accuracy 0.572 → **0.583**, but spread Brier 0.2512 → 0.2529 and
+totals 0.2611 → 0.2654. It moves probabilities further from 0.5, which is right on direction and too confident on
+magnitude.
+
+In the fusion — the only place that matters — it **helped**:
+
+| weight | before opponent adjustment | after |
+|---|---|---|
+| 0.10 | — | 0.2306 |
+| 0.20 | 0.2307 | **0.2303** |
+| 0.30 | — | 0.2310 |
+| pure market | 0.2317 | 0.2317 |
+
+The optimum stays at 0.2 and improves by 0.0004, which is roughly the size of effect a real but small signal should
+have here. Standalone Brier is the wrong score for this component; fused-at-a-light-weight is the right one.
+
+Dispersion `r` stays 6 for totals — 4, 6 and 10 move accuracy inside noise and 6 was best on Brier.
