@@ -77,3 +77,5 @@ output or reference text, **BLOCKED** = cannot run from this box and the reason 
 ## Tests
 
 `tests/test_{books,dfs,ladders,movement,props,surfaces,fixtures}.py` — all pass, no network required.
+
+- `SESSION_LOG_2026-11-27.md` — verbatim session transcript, raw evidence for every claim in this bundle.
