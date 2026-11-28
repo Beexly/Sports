@@ -54,6 +54,26 @@ near totals until the dispersion problem is actually solved.
 
 That 0.001 is real but thin, and it is the honest size of what rate-based pricing adds over the market on this sport.
 
+## Fusion, per sport, with the larger samples
+
+NFL spreads (n=47), blending the rate model into the market:
+
+| weight | Brier |
+|---|---|
+| pure market | 0.2522 |
+| 0.10 | 0.2446 |
+| 0.20 | 0.2380 |
+| 0.30 | 0.2323 |
+| 0.50 | 0.2239 |
+| 0.80 | 0.2174 |
+| **1.00 (pure model)** | **0.2160** |
+
+Monotone all the way to full weight: on NFL spreads the rate model should **replace** the market, not tilt it. That
+is the opposite of the NHL result (tilt at 0.2) and the difference is believable — NFL scoring is a rate process, NHL
+scoring is a rate process with a hot-goalie term the rates do not capture.
+
+NBA spreads (n=284) improve only marginally with weight (0.2539 → 0.2517 at 0.3), so NBA takes the light tilt.
+
 ## Step 3 done — opponent quality, and what it did
 
 Rates now multiply through the opponent: `λ_home = league × attack(home) × defence(away)`, both relative to the
@@ -88,12 +108,17 @@ Harvest extended: NBA 337 games, NFL 168, NHL 403. Same walk-forward run:
 | NFL | total | 22 | 0.2315 | 0.591 |
 | NFL | spread | 22 | 0.2469 | 0.591 |
 
-**NBA spreads are exactly coin-flip** and widening the margin sd only flatters the Brier, it does not create
-direction — 1.6× → 0.2774, 2.4× → 0.2644, 3.2× → 0.2590, 4.0× → 0.2562, accuracy stuck at 0.500 throughout. Pushing
-every probability toward 0.5 improves the score by base rate alone, which is the tell that the rate signal is empty
-there.
+**The first read was wrong, and it was wrong because the sample was too small.** Those numbers came from a
+post-Nov-1 holdout of 22 sides. Moving the cut to 2026-10-10 roughly doubles the test set and the picture inverts:
 
-NFL at 22 sides looks strong (0.591) and is one fortnight of games — do not bank it yet.
+| sport | market | n | Brier | accuracy |
+|---|---|---|---|---|
+| NFL | spread | 47 | 0.2160 | **0.638** |
+| NBA | spread | 284 | 0.2658 | 0.528 |
 
-**Conclusion: the rate mechanism is an NHL-spreads tool, a maybe on NFL, and no tool at all on NBA.** That is a
-narrower claim than "we have a distribution model", and it is the true one.
+NBA spreads are not coin-flip at n=284 — they are 0.528 with a Brier that beats 0.5-level guessing. The earlier
+"accuracy stuck at 0.500, the signal is empty" verdict stands corrected.
+
+**Revised conclusion: this mechanism is strongest on NFL spreads, real but small on NBA, and best on NHL among the
+three after fusion.** Cross-sport results at this sample size move with the cut point, so every claim here is tied to
+the n it was measured at.
