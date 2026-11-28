@@ -21,6 +21,7 @@ import {
   resolveActiveNflSlateBanner,
   WEEK12_FINAL_RESULTS,
   WEEK12_HOLIDAY_SCHEDULE,
+  WEEK12_SUNDAY_ONLY_GAMES,
   WEEK12_SUNDAY_SCHEDULE,
 } from "@/lib/nfl-postgame/public-feed";
 import { POST as revalidatePost } from "@/app/api/revalidate/route";
@@ -139,6 +140,18 @@ describe("Week 12 holiday finals integrity", () => {
     const src = readFileSync(join(__dirname, "..", "app", "matchups", "page.tsx"), "utf8");
     expect(src).toContain("feed.week12SundayGames");
     expect(src).toContain("WEEK12_FINAL_RESULTS");
+  });
+
+  it("counts Sunday games and MNF separately on the header", () => {
+    // The header once said "Week 12 Sunday: 11 games" because it counted the
+    // Monday game, while the summary line below said 10. Both numbers now
+    // derive from WEEK12_SUNDAY_ONLY_GAMES.
+    expect(WEEK12_SUNDAY_ONLY_GAMES).toHaveLength(10);
+    expect(WEEK12_SUNDAY_SCHEDULE).toHaveLength(11);
+    expect(WEEK12_SUNDAY_ONLY_GAMES.every((game) => game.day === "Sun")).toBe(true);
+    const src = readFileSync(join(__dirname, "..", "app", "matchups", "page.tsx"), "utf8");
+    expect(src).toContain("WEEK12_SUNDAY_ONLY_GAMES.length");
+    expect(src).not.toContain("Week 12 Sunday: ${feed.week12SundayGames.length} games");
   });
 });
 
