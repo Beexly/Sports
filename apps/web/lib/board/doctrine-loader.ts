@@ -16,6 +16,7 @@ import { loadBoardState, type BoardStatePayload, type BoardStateRow } from "./st
 import { loadBoardPasses, type BoardPassesPayload, type PassListRow } from "./passes";
 import { composeDoctrineBoard, type DoctrineBoard } from "./staleness-law";
 import { loadVerifiedWeek12SovereignSlate } from "@/lib/slate/sovereign-week12-loader";
+import { sealedPacketState } from "@/lib/slate/sealed-pack-freshness";
 
 /**
  * Chow/ESS & Sovereign 5-Gate Zone-1 Filter:
@@ -81,10 +82,16 @@ export async function loadDoctrineBoard(
   const sanitizedState = quarantineUngatedFillerFromState(state);
 
   // Merge verified Sovereign V61 Week 12 documented passes when execution_receipt passes G1..G5
+  // AND the packet is still pre-kickoff. A pass row for a game that has already
+  // kicked off is history, not a current evaluation, and the staleness law says
+  // stale rows leave the board rather than sit in the live pass lane.
   let mergedPasses: BoardPassesPayload | null = passes;
   try {
     const sovereignSlate = loadVerifiedWeek12SovereignSlate();
-    if (sovereignSlate && sovereignSlate.documented_passes.length > 0) {
+    const packetLive =
+      sovereignSlate !== null &&
+      sealedPacketState(sovereignSlate.execution_receipt.primary_matchup) === "PRE_KICKOFF";
+    if (sovereignSlate && packetLive && sovereignSlate.documented_passes.length > 0) {
       const sovereignPassRows: PassListRow[] = sovereignSlate.documented_passes.map((p) => ({
         id: p.gameId,
         gameId: p.gameId,

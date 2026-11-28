@@ -180,7 +180,9 @@ export default async function DfsSuitePage() {
               Game-by-Game Matchup &amp; Pace Preview (Free)
             </p>
             <h2 className="mt-1 font-display text-2xl font-semibold text-ion-white">
-              Every Slate Game Previewed: Tempo, Trench Notes &amp; Stack Setup
+              {upcomingPreviews.length > 0
+                ? "Every Slate Game Previewed: Tempo, Trench Notes & Stack Setup"
+                : "Slate Previews Publish After the Availability Check"}
             </h2>
           </div>
           <span className="border border-plasma/40 bg-plasma/10 px-3 py-1 font-mono text-xs text-plasma">

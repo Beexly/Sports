@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import { RiskDisclosure } from "@/components/ui/risk-disclosure";
-import { loadPublicNflPostgameFeed, WEEK12_FINAL_RESULTS } from "@/lib/nfl-postgame/public-feed";
+import { loadPublicNflPostgameFeed, WEEK12_FINAL_RESULTS, WEEK12_SUNDAY_ONLY_GAMES } from "@/lib/nfl-postgame/public-feed";
 
 export const revalidate = 300;
 
@@ -48,7 +48,7 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
             <span>
               {isMnfPhase
                 ? `${completedCount} Week 11 finals recorded`
-                : `${Object.keys(WEEK12_FINAL_SCORES).length} Week 12 holiday finals recorded · Week 12 Sunday: ${feed.week12SundayGames.length} games`}
+                : `${Object.keys(WEEK12_FINAL_SCORES).length} Week 12 holiday finals recorded · Week 12 Sunday: ${WEEK12_SUNDAY_ONLY_GAMES.length} games · MNF CAR @ TB`}
             </span>
             <span>·</span>
             <Link href="/standings" className="text-plasma hover:text-ion-white">

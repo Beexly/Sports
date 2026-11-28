@@ -88,7 +88,14 @@ export function DoctrineBoardView({
                 className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-mineral bg-eclipse/50 px-4 py-3"
                 data-testid="pass-row"
               >
-                <span className="text-sm font-semibold text-ion-white">{row.matchup}</span>
+                <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  {row.sport ? (
+                    <span className="rounded border border-mineral px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-ion-2">
+                      {row.sport}
+                    </span>
+                  ) : null}
+                  <span className="text-sm font-semibold text-ion-white">{row.matchup}</span>
+                </span>
                 <span className="text-xs leading-relaxed text-ion-2">{row.reason}</span>
               </div>
             ))}
