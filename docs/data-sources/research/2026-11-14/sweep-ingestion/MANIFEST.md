@@ -1413,3 +1413,24 @@ items present. Running corpus total: 14,613 records.
   16 keys in canonical order, 0 em/en dashes,
   headline items present. Running corpus total:
   15,189 records.
+
+## Delta 2026-11-27 X PM (landed 2026-11-27 evening CT)
+
+- File: delta-2026-11-27-x-pm.jsonl (87 records, 77,359 B)
+- Lane: x-for-you. Source report:
+  x-for-you-sweep/reports/2026-11-27-PM.md.
+- All 87 ID-keyed; 0 duplicates skipped.
+- Verdicts: TEST 14, LEARN-ONLY 6, WATCH 2, ADOPT 1,
+  CONTEXT-ONLY 2, INVENTORIED 62.
+- Strongest: special-teams trilogy completes (returner
+  decision rule, drive-start economy, ST EPA) -
+  everything-else layer underweights ST and field
+  position; cheapest fix is one nflverse pass.
+  Patton neutral-situation band and Puckett leave-
+  one-out Rank Tax head the test queue. Knowledge-
+  graph blueprint is the meta-find. Named loss: 96
+  unopened feed rows without IDs. True unique after
+  this delta: 15,275. Motif spot-verified: 87 lines,
+  16 keys in canonical order, 0 em/en dashes,
+  headline items present. Running corpus total:
+  15,276 records.
