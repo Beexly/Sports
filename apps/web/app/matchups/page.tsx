@@ -10,7 +10,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: { absolute: "2026 NFL Matchups & Scores | Galaxy Sports Edge" },
   description:
-    "2026 NFL Week 12 Thanksgiving completed finals, Black Friday DEN @ PIT slate, Sunday schedule, and archived Week 11 results.",
+    "2026 NFL Week 12 Thanksgiving completed finals, Black Friday DEN @ PIT final, Sunday schedule, and archived Week 11 results.",
   alternates: { canonical: "/matchups" },
 };
 
