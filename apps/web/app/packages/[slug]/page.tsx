@@ -108,7 +108,9 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
       !hasWhopCheckout && singleSlateOffer.forSale !== false
         ? getPackageBySlug(fallbackSlug)
         : undefined;
-    const fallbackCleanPkg = fallbackRawPkg ? scrubOfferingCopy(fallbackRawPkg) : undefined;
+    const fallbackCleanPkg = fallbackRawPkg
+      ? scrubOfferingCopy(resolveStorefrontPackCopy(fallbackRawPkg))
+      : undefined;
     const fallbackTeasers = fallbackCleanPkg ? getRedactedTeasersForWindowSlot(fallbackCleanPkg.windowSlot) : [];
     return (
       <div className="min-h-screen bg-obsidian text-ion-white">

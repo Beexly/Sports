@@ -78,7 +78,16 @@ export default async function DfsSuitePage() {
       getPackageBySlug("sgp-correlation-basket") ??
       LIVE_PACKAGE_CATALOG[2]!,
   ])[0]!;
-  const expandedSunMonDfsPackage = getPackageBySlug("week8-sun-mon-dfs-expanded-pack");
+  // Sibling-lane fix (2026-11-28): the two cards above went through
+  // applyStorefrontPackCopy and this one did not, so on a Saturday afternoon
+  // /fantasy/dfs still sold "RedZone Expanded Week 12 DFS Pack (Black Friday
+  // Showdown + Sunday Optimal)" - a DEN @ PIT deliverable for a game that
+  // finished Friday - while the card directly above it said Black Friday "has
+  // kicked off and is no longer covered". One resolver, three cards.
+  const expandedSunMonDfsPackageRaw = getPackageBySlug("week8-sun-mon-dfs-expanded-pack");
+  const expandedSunMonDfsPackage = expandedSunMonDfsPackageRaw
+    ? applyStorefrontPackCopy([expandedSunMonDfsPackageRaw])[0]!
+    : null;
 
   return (
     <FantasyShell

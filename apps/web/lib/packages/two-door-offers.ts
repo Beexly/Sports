@@ -192,7 +192,7 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
       standard: "WHOP_CHECKOUT_SUNDAY_STANDARD",
       creditBack: "WHOP_CHECKOUT_SUNDAY_CREDIT_BACK",
     },
-    gamesCount: 13,
+    gamesCount: 11,
     includesProps: true,
     includesSgp: true,
     includesDfs: true,
