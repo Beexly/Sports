@@ -3,60 +3,26 @@
   "season": 2026,
   "week": 12,
   "season_type": "REG",
-  "generated_utc": "2026-11-26T15:46:32.969774+00:00",
+  "generated_utc": "2026-11-28T00:26:15.009828+00:00",
   "mode": "live-consensus",
   "scoreboard_source": "espn_api_and_repo_artifacts",
   "events_count": 16,
   "events": [
     {
-      "matchup": "CHI@DET",
-      "espn_event_id": "401873081",
-      "kickoff_utc": "2026-11-26T18:00Z",
-      "status": "STATUS_SCHEDULED",
-      "state": "pre",
-      "venue": "Ford Field",
-      "city": "Detroit",
-      "state_loc": "MI",
-      "country": "USA",
-      "is_indoor": true,
-      "neutral_site": false,
-      "teams": [
-        "DET",
-        "CHI"
-      ]
-    },
-    {
-      "matchup": "PHI@DAL",
-      "espn_event_id": "401873080",
-      "kickoff_utc": "2026-11-26T21:30Z",
-      "status": "STATUS_SCHEDULED",
-      "state": "pre",
-      "venue": "AT&T Stadium",
-      "city": "Arlington",
-      "state_loc": "TX",
-      "country": "USA",
-      "is_indoor": true,
-      "neutral_site": false,
-      "teams": [
-        "DAL",
-        "PHI"
-      ]
-    },
-    {
-      "matchup": "KC@BUF",
-      "espn_event_id": "401873082",
-      "kickoff_utc": "2026-11-27T01:20Z",
-      "status": "STATUS_SCHEDULED",
-      "state": "pre",
-      "venue": "Highmark Stadium",
-      "city": "Orchard Park",
-      "state_loc": "NY",
+      "matchup": "DEN@PIT",
+      "espn_event_id": "401873083",
+      "kickoff_utc": "2026-11-27T20:00Z",
+      "status": "STATUS_FINAL",
+      "state": "post",
+      "venue": "Acrisure Stadium",
+      "city": "Pittsburgh",
+      "state_loc": "PA",
       "country": "USA",
       "is_indoor": false,
       "neutral_site": false,
       "teams": [
-        "BUF",
-        "KC"
+        "PIT",
+        "DEN"
       ]
     },
     {
@@ -77,20 +43,54 @@
       ]
     },
     {
-      "matchup": "DEN@PIT",
-      "espn_event_id": "401873083",
-      "kickoff_utc": "2026-11-27T20:00Z",
-      "status": "STATUS_SCHEDULED",
-      "state": "pre",
-      "venue": "Acrisure Stadium",
-      "city": "Pittsburgh",
-      "state_loc": "PA",
+      "matchup": "CHI@DET",
+      "espn_event_id": "401873081",
+      "kickoff_utc": "2026-11-26T18:00Z",
+      "status": "STATUS_FINAL",
+      "state": "post",
+      "venue": "Ford Field",
+      "city": "Detroit",
+      "state_loc": "MI",
+      "country": "USA",
+      "is_indoor": true,
+      "neutral_site": false,
+      "teams": [
+        "DET",
+        "CHI"
+      ]
+    },
+    {
+      "matchup": "PHI@DAL",
+      "espn_event_id": "401873080",
+      "kickoff_utc": "2026-11-26T21:30Z",
+      "status": "STATUS_FINAL",
+      "state": "post",
+      "venue": "AT&T Stadium",
+      "city": "Arlington",
+      "state_loc": "TX",
+      "country": "USA",
+      "is_indoor": true,
+      "neutral_site": false,
+      "teams": [
+        "DAL",
+        "PHI"
+      ]
+    },
+    {
+      "matchup": "KC@BUF",
+      "espn_event_id": "401873082",
+      "kickoff_utc": "2026-11-27T01:20Z",
+      "status": "STATUS_FINAL",
+      "state": "post",
+      "venue": "Highmark Stadium",
+      "city": "Orchard Park",
+      "state_loc": "NY",
       "country": "USA",
       "is_indoor": false,
       "neutral_site": false,
       "teams": [
-        "PIT",
-        "DEN"
+        "BUF",
+        "KC"
       ]
     },
     {
@@ -282,25 +282,27 @@
     }
   ],
   "sealed_started_teams": [
+    "BUF",
+    "CHI",
+    "DAL",
+    "DEN",
+    "DET",
     "GB",
-    "LAR"
+    "KC",
+    "LAR",
+    "PHI",
+    "PIT"
   ],
   "unstarted_pre_teams": [
     "ARI",
     "ATL",
     "BAL",
-    "BUF",
     "CAR",
-    "CHI",
     "CIN",
     "CLE",
-    "DAL",
-    "DEN",
-    "DET",
     "HOU",
     "IND",
     "JAX",
-    "KC",
     "LAC",
     "LV",
     "MIA",
@@ -309,8 +311,6 @@
     "NO",
     "NYG",
     "NYJ",
-    "PHI",
-    "PIT",
     "SEA",
     "SF",
     "TB",
@@ -318,7 +318,7 @@
     "WAS"
   ],
   "confirmed_qb1": {
-    "ARI": "Carson Beck",
+    "ARI": "Jacoby Brissett",
     "ATL": "Michael Penix Jr.",
     "BAL": "Jacoby Brissett",
     "BUF": "Josh Allen",
@@ -342,7 +342,7 @@
     "NYJ": "Geno Smith",
     "PIT": "Mason Rudolph",
     "SEA": "Sam Darnold",
-    "SF": "Brock Purdy",
+    "SF": "Mac Jones",
     "TEN": "Cam Ward",
     "CHI": "Caleb Williams",
     "DEN": "Bo Nix",
@@ -352,7 +352,7 @@
     "WAS": "Jayden Daniels"
   },
   "confirmed_qb1_simulation": {
-    "ARI": "Carson Beck",
+    "ARI": "Jacoby Brissett",
     "ATL": "Michael Penix Jr.",
     "BAL": "Jacoby Brissett",
     "BUF": "Josh Allen",
@@ -376,7 +376,7 @@
     "NYJ": "Geno Smith",
     "PIT": "Mason Rudolph",
     "SEA": "Sam Darnold",
-    "SF": "Brock Purdy",
+    "SF": "Mac Jones",
     "TEN": "Cam Ward",
     "CHI": "Caleb Williams",
     "DEN": "Bo Nix",
@@ -386,7 +386,7 @@
     "WAS": "Jayden Daniels"
   },
   "confirmed_qb1_dfs_config": {
-    "ARI": "Carson Beck",
+    "ARI": "Jacoby Brissett",
     "ATL": "Michael Penix Jr.",
     "BAL": "Jacoby Brissett",
     "BUF": "Josh Allen",
@@ -410,7 +410,7 @@
     "NYJ": "Geno Smith",
     "PIT": "Mason Rudolph",
     "SEA": "Sam Darnold",
-    "SF": "Brock Purdy",
+    "SF": "Mac Jones",
     "TEN": "Cam Ward",
     "CHI": "Caleb Williams",
     "DEN": "Bo Nix",
@@ -421,11 +421,25 @@
   },
   "excluded_players": [
     {
+      "name": "Carson Beck",
+      "team": "ARI",
+      "position": "QB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Back",
+      "status": "Out"
+    },
+    {
       "name": "Jeremiyah Love",
       "team": "ARI",
       "position": "RB",
       "reason": "ESPN_LIVE_GAME_STATUS_IR: Ankle",
       "status": "IR"
+    },
+    {
+      "name": "Jon Gaines II",
+      "team": "ARI",
+      "position": "G",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Ankle",
+      "status": "Out"
     },
     {
       "name": "Michael Wilson",
@@ -437,8 +451,7 @@
       "name": "Zachary Carter",
       "team": "ARI",
       "position": "DT",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Knee",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Knee"
     },
     {
       "name": "Anterio Thompson",
@@ -447,10 +460,38 @@
       "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
     },
     {
+      "name": "Billy Bowman Jr.",
+      "team": "ATL",
+      "position": "CB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Hamstring",
+      "status": "Out"
+    },
+    {
       "name": "Brian Robinson Jr.",
       "team": "ATL",
       "position": "RB",
       "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+    },
+    {
+      "name": "DeMarcco Hellams",
+      "team": "ATL",
+      "position": "S",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Foot",
+      "status": "Out"
+    },
+    {
+      "name": "Jahan Dotson",
+      "team": "ATL",
+      "position": "WR",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Hamstring",
+      "status": "Out"
+    },
+    {
+      "name": "Matthew Bergeron",
+      "team": "ATL",
+      "position": "G",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Back",
+      "status": "Out"
     },
     {
       "name": "Samson Ebukam",
@@ -459,17 +500,80 @@
       "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
     },
     {
+      "name": "Zachariah Branch",
+      "team": "ATL",
+      "position": "WR",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Hamstring",
+      "status": "Out"
+    },
+    {
+      "name": "Jaylinn Hawkins",
+      "team": "BAL",
+      "position": "S",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Knee",
+      "status": "Out"
+    },
+    {
       "name": "Lamar Jackson",
       "team": "BAL",
       "position": "QB",
-      "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Thumb",
+      "status": "IR"
+    },
+    {
+      "name": "Nnamdi Madubuike",
+      "team": "BAL",
+      "position": "DT",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Hamstring",
+      "status": "Out"
+    },
+    {
+      "name": "Olaivavega Ioane",
+      "team": "BAL",
+      "position": "G",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Hand",
+      "status": "Out"
+    },
+    {
+      "name": "Christian Benford",
+      "team": "BUF",
+      "position": "CB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Groin",
+      "status": "Out"
+    },
+    {
+      "name": "Greg Gaines",
+      "team": "BUF",
+      "position": "DT",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
+    },
+    {
+      "name": "Jalon Kilgore",
+      "team": "BUF",
+      "position": "S",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
+    },
+    {
+      "name": "Jude Bowry",
+      "team": "BUF",
+      "position": "OT",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
+    },
+    {
+      "name": "Mike Danna",
+      "team": "BUF",
+      "position": "DE",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
     },
     {
       "name": "Brady Christensen",
       "team": "CAR",
       "position": "G",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Hamstring",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Hamstring"
     },
     {
       "name": "Isaiah Simmons",
@@ -494,8 +598,21 @@
       "name": "Thomas Incoom",
       "team": "CAR",
       "position": "LB",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Calf",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Calf"
+    },
+    {
+      "name": "Case Keenum",
+      "team": "CHI",
+      "position": "QB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
+    },
+    {
+      "name": "Colston Loveland",
+      "team": "CHI",
+      "position": "TE",
+      "reason": "ESPN_LIVE_GAME_STATUS_DOUBTFUL: Knee",
+      "status": "Doubtful"
     },
     {
       "name": "D.J. Moore",
@@ -507,7 +624,20 @@
       "name": "Elijah Hicks",
       "team": "CHI",
       "position": "S",
-      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Concussion",
+      "reason": "Out - Concussion (nflverse w12)"
+    },
+    {
+      "name": "Isaac Yiadom",
+      "team": "CHI",
+      "position": "CB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
+    },
+    {
+      "name": "Jayden Loving",
+      "team": "CHI",
+      "position": "DT",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
       "status": "Out"
     },
     {
@@ -520,15 +650,13 @@
       "name": "Kyler Gordon",
       "team": "CHI",
       "position": "CB",
-      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Shoulder",
-      "status": "Out"
+      "reason": "Out - Shoulder (nflverse w12)"
     },
     {
       "name": "Roschon Johnson",
       "team": "CHI",
       "position": "RB",
-      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Ankle",
-      "status": "Out"
+      "reason": "Out - Ankle (nflverse w12)"
     },
     {
       "name": "Zavier Scott",
@@ -547,8 +675,14 @@
       "name": "Cashius Howell",
       "team": "CIN",
       "position": "DE",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Wrist",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Wrist"
+    },
+    {
+      "name": "Dalton Risner",
+      "team": "CIN",
+      "position": "G",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Knee",
+      "status": "Out"
     },
     {
       "name": "Jalen Davis",
@@ -571,6 +705,13 @@
       "reason": "IR - Neck injury / Master-Plan Stage 0 Ban"
     },
     {
+      "name": "Derek Barnett",
+      "team": "CLE",
+      "position": "DE",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Hamstring",
+      "status": "Out"
+    },
+    {
       "name": "Deshaun Watson",
       "team": "CLE",
       "position": "QB",
@@ -586,7 +727,8 @@
       "name": "Michael Burton",
       "team": "CLE",
       "position": "FB",
-      "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Calf",
+      "status": "IR"
     },
     {
       "name": "Raheim Sanders",
@@ -610,27 +752,46 @@
       "status": "Out"
     },
     {
+      "name": "Jonathan Bullard",
+      "team": "DAL",
+      "position": "DT",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
+    },
+    {
       "name": "Jonathan Mingo",
       "team": "DAL",
       "position": "WR",
-      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Ankle",
-      "status": "Out"
+      "reason": "Out - Ankle (nflverse w12)"
     },
     {
       "name": "P.J. Locke",
       "team": "DAL",
       "position": "S",
-      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Concussion",
+      "reason": "Out - Concussion (nflverse w12)"
+    },
+    {
+      "name": "Tyler Booker",
+      "team": "DAL",
+      "position": "G",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Ankle",
+      "status": "Out"
+    },
+    {
+      "name": "Caleb Lohner",
+      "team": "DEN",
+      "position": "TE",
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Surgery (2026-11-27)"
+    },
+    {
+      "name": "Gavin Ortega",
+      "team": "DEN",
+      "position": "OT",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
       "status": "Out"
     },
     {
       "name": "J.K. Dobbins",
-      "team": "DEN",
-      "position": "RB",
-      "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
-    },
-    {
-      "name": "J.K. Dobbins one game",
       "team": "DEN",
       "position": "RB",
       "reason": "MIDWEEK_RELEASED_OR_SUSPENDED_LIVE_RADAR (SUSPENDED)"
@@ -639,14 +800,33 @@
       "name": "Jonah Elliss",
       "team": "DEN",
       "position": "LB",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Ankle",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Ankle"
+    },
+    {
+      "name": "Kage Casey",
+      "team": "DEN",
+      "position": "OT",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
+    },
+    {
+      "name": "Lil'Jordan Humphrey",
+      "team": "DEN",
+      "position": "WR",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
     },
     {
       "name": "Sai'vion Jones",
       "team": "DEN",
       "position": "DE",
-      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Hamstring",
+      "reason": "Out - Hamstring (nflverse w12)"
+    },
+    {
+      "name": "Sam Ehlinger",
+      "team": "DEN",
+      "position": "QB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
       "status": "Out"
     },
     {
@@ -657,18 +837,24 @@
       "status": "Out"
     },
     {
-      "name": "Tyler Badie",
-      "team": "DEN",
-      "position": "RB",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Thumb",
-      "status": "IR"
-    },
-    {
       "name": "Cade Mays",
       "team": "DET",
       "position": "C",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Ankle",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Ankle"
+    },
+    {
+      "name": "Chuck Clark",
+      "team": "DET",
+      "position": "S",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Hamstring",
+      "status": "Out"
+    },
+    {
+      "name": "DJ Wonnum",
+      "team": "DET",
+      "position": "LB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Back",
+      "status": "Out"
     },
     {
       "name": "Ennis Rakestraw Jr.",
@@ -678,11 +864,24 @@
       "status": "Out"
     },
     {
+      "name": "Keith Abney II",
+      "team": "DET",
+      "position": "CB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
+    },
+    {
       "name": "Skyler Gill-Howard",
       "team": "DET",
       "position": "DT",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Knee",
-      "status": "IR"
+      "reason": "Out - Knee (nflverse w12)"
+    },
+    {
+      "name": "Tyrus Wheat",
+      "team": "DET",
+      "position": "LB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
     },
     {
       "name": "Arron Mosby",
@@ -895,7 +1094,8 @@
       "name": "Brevin Jordan",
       "team": "HOU",
       "position": "TE",
-      "reason": "ESPN W11 live injury report Out (Foot)"
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Foot",
+      "status": "Out"
     },
     {
       "name": "British Brooks",
@@ -931,7 +1131,8 @@
       "name": "Danielle Hunter",
       "team": "HOU",
       "position": "DE",
-      "reason": "ESPN W11 live injury report Out (Hamstring)"
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Hamstring",
+      "status": "Out"
     },
     {
       "name": "Dylan Horton",
@@ -1012,6 +1213,20 @@
       "reason": "INJURED RESERVE - ESPN roster injury (ESPN T-90m live)"
     },
     {
+      "name": "Kayshon Boutte",
+      "team": "HOU",
+      "position": "WR",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Hip",
+      "status": "Out"
+    },
+    {
+      "name": "Keylan Rutledge",
+      "team": "HOU",
+      "position": "G",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Undisclosed",
+      "status": "Out"
+    },
+    {
       "name": "Mario Edwards",
       "team": "HOU",
       "position": "DL",
@@ -1075,22 +1290,19 @@
       "name": "Alec Pierce",
       "team": "IND",
       "position": "WR",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Heel",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Heel"
     },
     {
       "name": "Caden Curry",
       "team": "IND",
       "position": "LB",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Wrist",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Wrist"
     },
     {
       "name": "Cam Taylor-Britt",
       "team": "IND",
       "position": "CB",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Groin",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Groin"
     },
     {
       "name": "Cameron Ball",
@@ -1120,7 +1332,8 @@
       "name": "Charvarius Ward",
       "team": "IND",
       "position": "CB",
-      "reason": "ESPN W11 live injury report Out (Knee)"
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Knee",
+      "status": "Out"
     },
     {
       "name": "D.J. Montgomery",
@@ -1156,7 +1369,8 @@
       "name": "Jalen Travis",
       "team": "IND",
       "position": "OT",
-      "reason": "ESPN W11 live injury report Out (Knee)"
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Knee",
+      "status": "Out"
     },
     {
       "name": "Jaylon Carlies",
@@ -1168,7 +1382,8 @@
       "name": "Jerry Tillery",
       "team": "IND",
       "position": "DT",
-      "reason": "ESPN W11 live injury report Out (Calf)"
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Calf",
+      "status": "Out"
     },
     {
       "name": "Josh Downs",
@@ -1243,6 +1458,13 @@
       "reason": "PRACTICE-SQUAD - ESPN roster status (ESPN T-90m live)"
     },
     {
+      "name": "Seth McGowan",
+      "team": "IND",
+      "position": "RB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Hamstring",
+      "status": "Out"
+    },
+    {
       "name": "Shemar Bartholomew",
       "team": "IND",
       "position": "CB",
@@ -1252,13 +1474,29 @@
       "name": "Will Mallory",
       "team": "IND",
       "position": "TE",
-      "reason": "OUT - Hamstring (ESPN T-90m live)"
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Hamstring",
+      "status": "Out"
+    },
+    {
+      "name": "B.J. Green II",
+      "team": "JAX",
+      "position": "DE",
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Forearm",
+      "status": "IR"
     },
     {
       "name": "Bhayshul Tuten",
       "team": "JAX",
       "position": "RB",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Ankle",
+      "status": "Out"
+    },
+    {
+      "name": "Parker Washington",
+      "team": "JAX",
+      "position": "WR",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Shoulder",
+      "status": "Out"
     },
     {
       "name": "Patrick Mekari",
@@ -1274,31 +1512,63 @@
       "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
     },
     {
-      "name": "Jaylon Moore",
+      "name": "Diego Pounds",
       "team": "KC",
       "position": "OT",
-      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Ankle",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
       "status": "Out"
+    },
+    {
+      "name": "Garrett Nussmeier",
+      "team": "KC",
+      "position": "QB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
+    },
+    {
+      "name": "Jaylon Moore",
+      "team": "KC",
+      "position": "T",
+      "reason": "Out - Ankle (nflverse w12)"
     },
     {
       "name": "Kenneth Walker III",
       "team": "KC",
       "position": "RB",
-      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Groin",
+      "reason": "Out - Groin (nflverse w12)"
+    },
+    {
+      "name": "Melvin Smith Jr.",
+      "team": "KC",
+      "position": "CB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
       "status": "Out"
     },
     {
       "name": "Omarr Norman-Lott",
       "team": "KC",
       "position": "DT",
-      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Knee",
-      "status": "Out"
+      "reason": "Out - Knee (nflverse w12)"
     },
     {
       "name": "Rashee Rice",
       "team": "KC",
       "position": "WR",
       "reason": "IR - Season-ending LCL/knee surgery / Master-Plan Stage 0 Ban"
+    },
+    {
+      "name": "Akheem Mesidor",
+      "team": "LAC",
+      "position": "LB",
+      "reason": "ESPN_LIVE_GAME_STATUS_DOUBTFUL: Ankle",
+      "status": "Doubtful"
+    },
+    {
+      "name": "Brenen Thompson",
+      "team": "LAC",
+      "position": "WR",
+      "reason": "ESPN_LIVE_GAME_STATUS_DOUBTFUL: Hamstring",
+      "status": "Doubtful"
     },
     {
       "name": "Charlie Kolar",
@@ -1310,7 +1580,15 @@
       "name": "Justin Herbert",
       "team": "LAC",
       "position": "QB",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Concussion",
+      "status": "Out"
+    },
+    {
+      "name": "Keaton Mitchell",
+      "team": "LAC",
+      "position": "RB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Knee",
+      "status": "Out"
     },
     {
       "name": "Ladd McConkey",
@@ -1378,6 +1656,13 @@
       "team": "LAR",
       "position": "CB",
       "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+    },
+    {
+      "name": "Davis Allen",
+      "team": "LAR",
+      "position": "TE",
+      "reason": "ESPN_LIVE_GAME_STATUS_DOUBTFUL: Ankle",
+      "status": "Doubtful"
     },
     {
       "name": "Dean Connors",
@@ -1513,35 +1798,94 @@
       "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
     },
     {
+      "name": "Adam Butler",
+      "team": "LV",
+      "position": "DT",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Concussion",
+      "status": "Out"
+    },
+    {
+      "name": "Jackson Powers-Johnson",
+      "team": "LV",
+      "position": "G",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Achilles",
+      "status": "Out"
+    },
+    {
       "name": "Patrick Johnson",
       "team": "LV",
       "position": "DE",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Neck",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Neck"
+    },
+    {
+      "name": "Tim Keenan III",
+      "team": "LV",
+      "position": "DT",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Knee",
+      "status": "Out"
+    },
+    {
+      "name": "Bradley Pinion",
+      "team": "MIA",
+      "position": "P",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Groin",
+      "status": "Out"
+    },
+    {
+      "name": "Jared Wayne",
+      "team": "MIA",
+      "position": "WR",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Quadriceps",
+      "status": "Out"
+    },
+    {
+      "name": "JuJu Brents",
+      "team": "MIA",
+      "position": "CB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Neck",
+      "status": "Out"
     },
     {
       "name": "Malik Willis",
       "team": "MIA",
       "position": "QB",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Abdomen",
+      "status": "IR"
     },
     {
       "name": "Ronnie Harrison Jr.",
       "team": "MIA",
       "position": "LB",
-      "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Hamstring",
+      "status": "IR"
     },
     {
       "name": "Bo Richter",
       "team": "MIN",
       "position": "LB",
-      "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Foot",
+      "status": "IR"
+    },
+    {
+      "name": "Christian Darrisaw",
+      "team": "MIN",
+      "position": "OT",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Shoulder",
+      "status": "Out"
+    },
+    {
+      "name": "Isaiah Rodgers",
+      "team": "MIN",
+      "position": "CB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Quadriceps",
+      "status": "Out"
     },
     {
       "name": "Jordan Addison",
       "team": "MIN",
       "position": "WR",
-      "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Thumb",
+      "status": "Out"
     },
     {
       "name": "Kyler Murray",
@@ -1553,8 +1897,15 @@
       "name": "A.J. Brown",
       "team": "NE",
       "position": "WR",
-      "reason": "ESPN_LIVE_GAME_STATUS_DOUBTFUL: Hamstring",
-      "status": "Doubtful"
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Hamstring",
+      "status": "Out"
+    },
+    {
+      "name": "Carlton Davis III",
+      "team": "NE",
+      "position": "CB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Knee",
+      "status": "Out"
     },
     {
       "name": "Drake Maye",
@@ -1582,16 +1933,25 @@
       "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
     },
     {
+      "name": "Christen Miller",
+      "team": "NO",
+      "position": "DT",
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Knee",
+      "status": "IR"
+    },
+    {
       "name": "Juwan Johnson",
       "team": "NO",
       "position": "TE",
-      "reason": "0 live props on active DK/sportsbook board despite #1 depth rank (Josh Jacobs Rule)"
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Hamstring",
+      "status": "Out"
     },
     {
       "name": "Braxton Berrios",
       "team": "NYG",
       "position": "WR",
-      "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Foot",
+      "status": "IR"
     },
     {
       "name": "Chauncey Golston",
@@ -1603,19 +1963,29 @@
       "name": "Greg Newsome II",
       "team": "NYG",
       "position": "CB",
-      "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Ankle",
+      "status": "IR"
+    },
+    {
+      "name": "Shelby Harris",
+      "team": "NYG",
+      "position": "DT",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Illness",
+      "status": "Out"
     },
     {
       "name": "Tremaine Edmunds",
       "team": "NYG",
       "position": "LB",
-      "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Chest",
+      "status": "IR"
     },
     {
       "name": "Tyrone Tracy Jr.",
       "team": "NYG",
       "position": "RB",
-      "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Hamstring",
+      "status": "IR"
     },
     {
       "name": "David Onyemata",
@@ -1628,7 +1998,15 @@
       "name": "Max Mitchell",
       "team": "NYJ",
       "position": "OT",
-      "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Concussion",
+      "status": "IR"
+    },
+    {
+      "name": "Omar Cooper Jr.",
+      "team": "NYJ",
+      "position": "WR",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Ankle",
+      "status": "Out"
     },
     {
       "name": "T'Vondre Sweat",
@@ -1641,29 +2019,25 @@
       "name": "Arnold Ebiketie",
       "team": "PHI",
       "position": "LB",
-      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Oblique",
-      "status": "Out"
+      "reason": "Out - Oblique (nflverse w12)"
     },
     {
       "name": "Dontayvion Wicks",
       "team": "PHI",
       "position": "WR",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Ankle",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Ankle"
     },
     {
       "name": "Jalen Hurts",
       "team": "PHI",
       "position": "QB",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Calf",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Calf"
     },
     {
       "name": "Jonathan Jones",
       "team": "PHI",
       "position": "CB",
-      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Ankle",
-      "status": "Out"
+      "reason": "Out - Ankle (nflverse w12)"
     },
     {
       "name": "Tanner McKee",
@@ -1675,8 +2049,7 @@
       "name": "Zack Baun",
       "team": "PHI",
       "position": "LB",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Back",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Back"
     },
     {
       "name": "Aaron Rodgers",
@@ -1691,18 +2064,43 @@
       "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
     },
     {
+      "name": "Ben Skowronek",
+      "team": "PIT",
+      "position": "WR",
+      "reason": "ESPN_LIVE_GAME_STATUS_IR (2026-11-27)"
+    },
+    {
+      "name": "Cole Holcomb",
+      "team": "PIT",
+      "position": "LB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Heel",
+      "status": "Out"
+    },
+    {
+      "name": "Drew Allar",
+      "team": "PIT",
+      "position": "QB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
+    },
+    {
       "name": "Gennings Dunker",
       "team": "PIT",
       "position": "G",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Knee",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Knee"
     },
     {
-      "name": "Michael Pittman Jr.",
+      "name": "Kaden Wetjen",
       "team": "PIT",
       "position": "WR",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Foot",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Coach's Decision",
+      "status": "Out"
+    },
+    {
+      "name": "Mason McCormick",
+      "team": "PIT",
+      "position": "G",
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Dislocated (2026-11-27)"
     },
     {
       "name": "Abraham Lucas",
@@ -1718,6 +2116,13 @@
       "reason": "OUT / Reserve-IR / Master-Plan Stage 0 Ban"
     },
     {
+      "name": "Elijah Arroyo",
+      "team": "SEA",
+      "position": "TE",
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Shoulder",
+      "status": "IR"
+    },
+    {
       "name": "Emanuel Wilson",
       "team": "SEA",
       "position": "RB",
@@ -1727,7 +2132,15 @@
       "name": "George Holani",
       "team": "SEA",
       "position": "RB",
-      "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Knee - MCL",
+      "status": "IR"
+    },
+    {
+      "name": "Jarran Reed",
+      "team": "SEA",
+      "position": "DT",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Toe",
+      "status": "Out"
     },
     {
       "name": "Quenton Nelson",
@@ -1750,6 +2163,13 @@
       "reason": "IR - Season-ending ACL/MCL tear / Master-Plan Stage 0 Ban"
     },
     {
+      "name": "Brock Purdy",
+      "team": "SF",
+      "position": "QB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Ankle",
+      "status": "Out"
+    },
+    {
       "name": "Christian Kirk",
       "team": "SF",
       "position": "WR",
@@ -1761,6 +2181,13 @@
       "position": "OT",
       "reason": "ESPN_LIVE_GAME_STATUS_IR: Ankle",
       "status": "IR"
+    },
+    {
+      "name": "Jordan Watkins",
+      "team": "SF",
+      "position": "WR",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Groin",
+      "status": "Out"
     },
     {
       "name": "Nate Hobbs",
@@ -1778,8 +2205,7 @@
       "name": "Christian Rozeboom",
       "team": "TB",
       "position": "LB",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Finger",
-      "status": "IR"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Finger"
     },
     {
       "name": "Jalen McMillan",
@@ -1789,10 +2215,31 @@
       "status": "IR"
     },
     {
+      "name": "Cor'Dale Flott",
+      "team": "TEN",
+      "position": "CB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Neck",
+      "status": "Out"
+    },
+    {
       "name": "Jaylen Harrell",
       "team": "TEN",
       "position": "LB",
       "reason": "ESPN_LIVE_GAME_STATUS_IR: Knee - ACL",
+      "status": "IR"
+    },
+    {
+      "name": "Terrell Burgess",
+      "team": "TEN",
+      "position": "S",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Knee",
+      "status": "Out"
+    },
+    {
+      "name": "Tyjae Spears",
+      "team": "TEN",
+      "position": "RB",
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Knee",
       "status": "IR"
     },
     {
@@ -1802,22 +2249,50 @@
       "reason": "OUT / Master-Plan Stage 0 Ban"
     },
     {
+      "name": "J.K. Dobbins one game",
+      "team": "UNKNOWN",
+      "position": "UNKNOWN",
+      "reason": "Baseline verified Stage 0 exclusion (w12)"
+    },
+    {
+      "name": "Michael Pittman Jr.",
+      "team": "UNKNOWN",
+      "position": "UNKNOWN",
+      "reason": "Baseline verified Stage 0 exclusion (w12)"
+    },
+    {
+      "name": "Tyler Badie",
+      "team": "UNKNOWN",
+      "position": "UNKNOWN",
+      "reason": "Baseline verified Stage 0 exclusion (w12)"
+    },
+    {
+      "name": "Amik Robertson",
+      "team": "WAS",
+      "position": "CB",
+      "reason": "ESPN_LIVE_GAME_STATUS_OUT: Ankle",
+      "status": "Out"
+    },
+    {
       "name": "Daron Payne",
       "team": "WAS",
       "position": "DT",
-      "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Foot",
+      "status": "IR"
     },
     {
       "name": "Dyami Brown",
       "team": "WAS",
       "position": "WR",
-      "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Calf",
+      "status": "IR"
     },
     {
       "name": "Jeremy McNichols",
       "team": "WAS",
       "position": "RB",
-      "reason": "Live Neon/ESPN Stage 0 exclusion (w12)"
+      "reason": "ESPN_LIVE_GAME_STATUS_IR: Foot",
+      "status": "IR"
     },
     {
       "name": "Laremy Tunsil",
@@ -1840,46 +2315,76 @@
     }
   ],
   "excluded_players_union": [
+    "Carson Beck",
     "Jeremiyah Love",
+    "Jon Gaines II",
     "Michael Wilson",
     "Zachary Carter",
     "Anterio Thompson",
+    "Billy Bowman Jr.",
     "Brian Robinson Jr.",
+    "DeMarcco Hellams",
+    "Jahan Dotson",
+    "Matthew Bergeron",
     "Samson Ebukam",
+    "Zachariah Branch",
+    "Jaylinn Hawkins",
     "Lamar Jackson",
+    "Nnamdi Madubuike",
+    "Olaivavega Ioane",
+    "Christian Benford",
+    "Greg Gaines",
+    "Jalon Kilgore",
+    "Jude Bowry",
+    "Mike Danna",
     "Brady Christensen",
     "Isaiah Simmons",
     "Jaycee Horn",
     "Jonathon Brooks",
     "Thomas Incoom",
+    "Case Keenum",
+    "Colston Loveland",
     "D.J. Moore",
     "Elijah Hicks",
+    "Isaac Yiadom",
+    "Jayden Loving",
     "Kentavius Street",
     "Kyler Gordon",
     "Roschon Johnson",
     "Zavier Scott",
     "Andrei Iosivas",
     "Cashius Howell",
+    "Dalton Risner",
     "Jalen Davis",
     "Oren Burks",
     "Zack Moss",
+    "Derek Barnett",
     "Deshaun Watson",
     "Kalia Davis",
     "Michael Burton",
     "Raheim Sanders",
     "Devin Moore",
     "Jake Ferguson",
+    "Jonathan Bullard",
     "Jonathan Mingo",
     "P.J. Locke",
+    "Tyler Booker",
+    "Caleb Lohner",
+    "Gavin Ortega",
     "J.K. Dobbins",
-    "J.K. Dobbins one game",
     "Jonah Elliss",
+    "Kage Casey",
+    "Lil'Jordan Humphrey",
     "Sai'vion Jones",
+    "Sam Ehlinger",
     "Taylor Rapp",
-    "Tyler Badie",
     "Cade Mays",
+    "Chuck Clark",
+    "DJ Wonnum",
     "Ennis Rakestraw Jr.",
+    "Keith Abney II",
     "Skyler Gill-Howard",
+    "Tyrus Wheat",
     "Arron Mosby",
     "Cam Miller",
     "Coleman Owen",
@@ -1934,6 +2439,8 @@
     "Josh Pitsenberger",
     "Junior Tafuna",
     "K.C. Ossai",
+    "Kayshon Boutte",
+    "Keylan Rutledge",
     "Mario Edwards",
     "Mario Edwards Jr.",
     "Marvin Harrison Jr.",
@@ -1972,17 +2479,26 @@
     "Nolan Rucci",
     "Reid Holskey",
     "Roy Mbaeteka",
+    "Seth McGowan",
     "Shemar Bartholomew",
     "Will Mallory",
+    "B.J. Green II",
     "Bhayshul Tuten",
+    "Parker Washington",
     "Patrick Mekari",
     "Ben VanSumeren",
+    "Diego Pounds",
+    "Garrett Nussmeier",
     "Jaylon Moore",
     "Kenneth Walker III",
+    "Melvin Smith Jr.",
     "Omarr Norman-Lott",
     "Rashee Rice",
+    "Akheem Mesidor",
+    "Brenen Thompson",
     "Charlie Kolar",
     "Justin Herbert",
+    "Keaton Mitchell",
     "Ladd McConkey",
     "Bill Norton",
     "Blake Grupe",
@@ -1994,6 +2510,7 @@
     "Darryl Peterson III",
     "Davante Adams",
     "David Long Jr.",
+    "Davis Allen",
     "Dean Connors",
     "Dylan McMahon",
     "Eddie Walls III",
@@ -2016,25 +2533,37 @@
     "Terrance Ferguson",
     "Ty Simpson",
     "Tyler Scott",
+    "Adam Butler",
+    "Jackson Powers-Johnson",
     "Patrick Johnson",
+    "Tim Keenan III",
+    "Bradley Pinion",
+    "Jared Wayne",
+    "JuJu Brents",
     "Malik Willis",
     "Ronnie Harrison Jr.",
     "Bo Richter",
+    "Christian Darrisaw",
+    "Isaiah Rodgers",
     "Jordan Addison",
     "Kyler Murray",
     "A.J. Brown",
+    "Carlton Davis III",
     "Drake Maye",
     "Romeo Doubs",
     "Alvin Kamara",
     "Asim Richards",
+    "Christen Miller",
     "Juwan Johnson",
     "Braxton Berrios",
     "Chauncey Golston",
     "Greg Newsome II",
+    "Shelby Harris",
     "Tremaine Edmunds",
     "Tyrone Tracy Jr.",
     "David Onyemata",
     "Max Mitchell",
+    "Omar Cooper Jr.",
     "T'Vondre Sweat",
     "Arnold Ebiketie",
     "Dontayvion Wicks",
@@ -2044,23 +2573,38 @@
     "Zack Baun",
     "Aaron Rodgers",
     "Alex Highsmith",
+    "Ben Skowronek",
+    "Cole Holcomb",
+    "Drew Allar",
     "Gennings Dunker",
-    "Michael Pittman Jr.",
+    "Kaden Wetjen",
+    "Mason McCormick",
     "Abraham Lucas",
     "Cooper Kupp",
+    "Elijah Arroyo",
     "Emanuel Wilson",
     "George Holani",
+    "Jarran Reed",
     "Quenton Nelson",
     "Austen Pleasants",
     "Brandon Aiyuk",
+    "Brock Purdy",
     "Christian Kirk",
     "Colton McKivitz",
+    "Jordan Watkins",
     "Nate Hobbs",
     "Chris Godwin",
     "Christian Rozeboom",
     "Jalen McMillan",
+    "Cor'Dale Flott",
     "Jaylen Harrell",
+    "Terrell Burgess",
+    "Tyjae Spears",
     "Will Levis",
+    "J.K. Dobbins one game",
+    "Michael Pittman Jr.",
+    "Tyler Badie",
+    "Amik Robertson",
     "Daron Payne",
     "Dyami Brown",
     "Jeremy McNichols",
@@ -2070,128 +2614,29 @@
   ],
   "questionable_players": [
     {
-      "name": "Carson Beck",
+      "name": "Hunter Long",
       "team": "ARI",
-      "position": "QB",
-      "report_status": "Questionable",
-      "injury": "Back",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Cody Simon",
-      "team": "ARI",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Calf",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Jon Gaines II",
-      "team": "ARI",
-      "position": "G",
+      "position": "TE",
       "report_status": "Questionable",
       "injury": "Ankle",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
     {
-      "name": "DeMarcco Hellams",
-      "team": "ATL",
-      "position": "S",
-      "report_status": "Questionable",
-      "injury": "Foot",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Jahan Dotson",
-      "team": "ATL",
-      "position": "WR",
-      "report_status": "Questionable",
-      "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "James Pearce Jr.",
-      "team": "ATL",
+      "name": "Karson Sharar",
+      "team": "ARI",
       "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Back",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Matthew Bergeron",
-      "team": "ATL",
-      "position": "G",
-      "report_status": "Questionable",
-      "injury": "Back",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Zachariah Branch",
-      "team": "ATL",
-      "position": "WR",
-      "report_status": "Questionable",
-      "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Jaylinn Hawkins",
-      "team": "BAL",
-      "position": "S",
-      "report_status": "Questionable",
-      "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Mike Green",
-      "team": "BAL",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Nnamdi Madubuike",
-      "team": "BAL",
-      "position": "DT",
-      "report_status": "Questionable",
-      "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Rashod Bateman",
-      "team": "BAL",
-      "position": "WR",
       "report_status": "Questionable",
       "injury": "Groin",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
     {
-      "name": "Zay Flowers",
+      "name": "Adisa Isaac",
       "team": "BAL",
-      "position": "WR",
+      "position": "LB",
       "report_status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Christian Benford",
-      "team": "BUF",
-      "position": "CB",
-      "report_status": "Questionable",
-      "injury": "Groin",
+      "injury": "Hamstring",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
@@ -2201,8 +2646,8 @@
       "position": "TE",
       "report_status": "Questionable",
       "injury": "Thumb",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
+      "practice_status": "Limited Participation in Practice",
+      "source": "nflverse_or_espn"
     },
     {
       "name": "Dorian Williams",
@@ -2210,8 +2655,8 @@
       "position": "LB",
       "report_status": "Questionable",
       "injury": "Calf",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
+      "practice_status": "Limited Participation in Practice",
+      "source": "nflverse_or_espn"
     },
     {
       "name": "O'Cyrus Torrence",
@@ -2219,17 +2664,17 @@
       "position": "G",
       "report_status": "Questionable",
       "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
+      "practice_status": "Limited Participation in Practice",
+      "source": "nflverse_or_espn"
     },
     {
       "name": "T.J. Sanders",
       "team": "BUF",
-      "position": "DT",
+      "position": "DE",
       "report_status": "Questionable",
       "injury": "Shoulder",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
+      "practice_status": "Limited Participation in Practice",
+      "source": "nflverse_or_espn"
     },
     {
       "name": "Bobby Okereke",
@@ -2241,11 +2686,38 @@
       "source": "espn_live_summary"
     },
     {
-      "name": "Tetairoa McMillan",
+      "name": "Feleipe Franks",
       "team": "CAR",
-      "position": "WR",
+      "position": "TE",
       "report_status": "Questionable",
-      "injury": "Foot",
+      "injury": "Wrist",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary"
+    },
+    {
+      "name": "Mitchell Evans",
+      "team": "CAR",
+      "position": "TE",
+      "report_status": "Questionable",
+      "injury": "Achilles",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary"
+    },
+    {
+      "name": "Tommy Tremble",
+      "team": "CAR",
+      "position": "TE",
+      "report_status": "Questionable",
+      "injury": "Knee",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary"
+    },
+    {
+      "name": "Caleb Williams",
+      "team": "CHI",
+      "position": "QB",
+      "report_status": "Questionable",
+      "injury": "Abdomen",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
@@ -2255,60 +2727,42 @@
       "position": "LB",
       "report_status": "Questionable",
       "injury": "Elbow",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
+      "practice_status": "Full Participation in Practice",
+      "source": "nflverse_or_espn"
     },
     {
-      "name": "Tyrique Stevenson Sr.",
+      "name": "Tyrique Stevenson",
       "team": "CHI",
       "position": "CB",
       "report_status": "Questionable",
       "injury": "Groin",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
+      "practice_status": "Limited Participation in Practice",
+      "source": "nflverse_or_espn"
     },
     {
-      "name": "Dalton Risner",
+      "name": "Tee Higgins",
       "team": "CIN",
-      "position": "G",
+      "position": "WR",
+      "report_status": "Questionable",
+      "injury": "Hamstring",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary"
+    },
+    {
+      "name": "Austin Barber",
+      "team": "CLE",
+      "position": "OT",
       "report_status": "Questionable",
       "injury": "Knee",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
     {
-      "name": "Blake Whiteheart",
+      "name": "Denzel Boston",
       "team": "CLE",
-      "position": "TE",
+      "position": "WR",
       "report_status": "Questionable",
-      "injury": "Hip",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Isaiah McGuire",
-      "team": "CLE",
-      "position": "DE",
-      "report_status": "Questionable",
-      "injury": "Calf",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Quincy Williams",
-      "team": "CLE",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Ronnie Hickman",
-      "team": "CLE",
-      "position": "S",
-      "report_status": "Questionable",
-      "injury": "Concussion",
+      "injury": "Quadriceps",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
@@ -2318,22 +2772,13 @@
       "position": "S",
       "report_status": "Questionable",
       "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
+      "practice_status": "Full Participation in Practice",
+      "source": "nflverse_or_espn"
     },
     {
-      "name": "Chuck Clark",
-      "team": "DET",
-      "position": "S",
-      "report_status": "Questionable",
-      "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "DJ Wonnum",
-      "team": "DET",
-      "position": "LB",
+      "name": "Quinnen Williams",
+      "team": "DAL",
+      "position": "DT",
       "report_status": "Questionable",
       "injury": "Back",
       "practice_status": "QUESTIONABLE",
@@ -2412,56 +2857,29 @@
       "source": "nflverse_or_espn"
     },
     {
-      "name": "Kayshon Boutte",
+      "name": "Jake Hummel",
       "team": "HOU",
-      "position": "WR",
+      "position": "LB",
       "report_status": "Questionable",
-      "injury": "Hip",
+      "injury": "Abdomen",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
     {
-      "name": "Sheldon Rankins",
-      "team": "HOU",
-      "position": "DT",
-      "report_status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Drew Ogletree",
-      "team": "IND",
-      "position": "TE",
+      "name": "Robert Hainsey",
+      "team": "JAX",
+      "position": "C",
       "report_status": "Questionable",
       "injury": "Knee",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
     {
-      "name": "Cole Van Lanen",
-      "team": "JAX",
-      "position": "OT",
-      "report_status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Jakobi Meyers",
-      "team": "JAX",
+      "name": "Jalen Royals",
+      "team": "KC",
       "position": "WR",
       "report_status": "Questionable",
       "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Jonah Monheim",
-      "team": "JAX",
-      "position": "C",
-      "report_status": "Questionable",
-      "injury": "",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
@@ -2470,9 +2888,9 @@
       "team": "KC",
       "position": "TE",
       "report_status": "Questionable",
-      "injury": "Ribs",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
+      "injury": "Rib",
+      "practice_status": "Full Participation in Practice",
+      "source": "nflverse_or_espn"
     },
     {
       "name": "Peter Woods",
@@ -2480,51 +2898,24 @@
       "position": "DT",
       "report_status": "Questionable",
       "injury": "Neck",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
+      "practice_status": "Full Participation in Practice",
+      "source": "nflverse_or_espn"
     },
     {
-      "name": "Akheem Mesidor",
-      "team": "LAC",
-      "position": "LB",
+      "name": "Trey Smith",
+      "team": "KC",
+      "position": "G",
       "report_status": "Questionable",
       "injury": "Ankle",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
     {
-      "name": "Brenen Thompson",
+      "name": "David Njoku",
       "team": "LAC",
-      "position": "WR",
+      "position": "TE",
       "report_status": "Questionable",
-      "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Dalvin Tomlinson",
-      "team": "LAC",
-      "position": "DT",
-      "report_status": "Questionable",
-      "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Tarheeb Still",
-      "team": "LAC",
-      "position": "CB",
-      "report_status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Tuli Tuipulotu",
-      "team": "LAC",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Ankle",
+      "injury": "Shoulder",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
@@ -2538,15 +2929,6 @@
       "source": "espn_live_summary"
     },
     {
-      "name": "Davis Allen",
-      "team": "LAR",
-      "position": "TE",
-      "report_status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
       "name": "Tyler Higbee",
       "team": "LAR",
       "position": "TE",
@@ -2556,92 +2938,20 @@
       "source": "espn_live_summary"
     },
     {
-      "name": "Adam Butler",
+      "name": "Darrell Luter Jr.",
       "team": "LV",
-      "position": "DT",
-      "report_status": "Questionable",
-      "injury": "Concussion",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Brock Bowers",
-      "team": "LV",
-      "position": "TE",
-      "report_status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Tim Keenan III",
-      "team": "LV",
-      "position": "DT",
+      "position": "CB",
       "report_status": "Questionable",
       "injury": "Knee",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
     {
-      "name": "Tonka Hemingway",
+      "name": "JJ Pegues",
       "team": "LV",
       "position": "DT",
       "report_status": "Questionable",
-      "injury": "Upper Body",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Austin Jackson",
-      "team": "MIA",
-      "position": "OT",
-      "report_status": "Questionable",
       "injury": "Elbow",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Jackson Woodard",
-      "team": "MIA",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Hand",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Jared Wayne",
-      "team": "MIA",
-      "position": "WR",
-      "report_status": "Questionable",
-      "injury": "Quadriceps",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "JuJu Brents",
-      "team": "MIA",
-      "position": "CB",
-      "report_status": "Questionable",
-      "injury": "Neck",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Rodney McGraw",
-      "team": "MIA",
-      "position": "DE",
-      "report_status": "Questionable",
-      "injury": "Shoulder",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Christian Darrisaw",
-      "team": "MIN",
-      "position": "OT",
-      "report_status": "Questionable",
-      "injury": "Shoulder",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
@@ -2651,42 +2961,6 @@
       "position": "S",
       "report_status": "Questionable",
       "injury": "Thigh",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Isaiah Rodgers",
-      "team": "MIN",
-      "position": "CB",
-      "report_status": "Questionable",
-      "injury": "Quadriceps",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Jalen Redmond",
-      "team": "MIN",
-      "position": "DT",
-      "report_status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Myles Price",
-      "team": "MIN",
-      "position": "WR",
-      "report_status": "Questionable",
-      "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Carlton Davis III",
-      "team": "NE",
-      "position": "CB",
-      "report_status": "Questionable",
-      "injury": "Knee",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
@@ -2709,74 +2983,20 @@
       "source": "espn_live_summary"
     },
     {
-      "name": "David Edwards",
+      "name": "Noah Fant",
       "team": "NO",
-      "position": "G",
-      "report_status": "Questionable",
-      "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Martin Emerson Jr.",
-      "team": "NO",
-      "position": "CB",
-      "report_status": "Questionable",
-      "injury": "Concussion",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Pete Werner",
-      "team": "NO",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Abdul Carter",
-      "team": "NYG",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Arvell Reese",
-      "team": "NYG",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Back",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Dru Phillips",
-      "team": "NYG",
-      "position": "CB",
-      "report_status": "Questionable",
-      "injury": "Illness",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Isaiah Likely",
-      "team": "NYG",
       "position": "TE",
       "report_status": "Questionable",
-      "injury": "Groin",
+      "injury": "Calf",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
     {
-      "name": "Shelby Harris",
-      "team": "NYG",
-      "position": "DT",
+      "name": "Taliese Fuaga",
+      "team": "NO",
+      "position": "OT",
       "report_status": "Questionable",
-      "injury": "Illness",
+      "injury": "Knee",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
@@ -2790,101 +3010,74 @@
       "source": "espn_live_summary"
     },
     {
-      "name": "Isaiah Williams",
-      "team": "NYJ",
-      "position": "WR",
-      "report_status": "Questionable",
-      "injury": "Ribs",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Joseph Ossai",
-      "team": "NYJ",
-      "position": "DE",
-      "report_status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Cole Holcomb",
-      "team": "PIT",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Heel",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "DeShon Elliott",
-      "team": "PIT",
-      "position": "S",
-      "report_status": "Questionable",
-      "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Nick Herbig",
-      "team": "PIT",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Hip",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Drew Lock",
-      "team": "SEA",
-      "position": "QB",
-      "report_status": "Questionable",
-      "injury": "Elbow",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Ernest Jones IV",
-      "team": "SEA",
-      "position": "LB",
-      "report_status": "Questionable",
-      "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Nick Kallerup",
-      "team": "SEA",
+      "name": "Dallas Goedert",
+      "team": "PHI",
       "position": "TE",
       "report_status": "Questionable",
-      "injury": "Ankle",
+      "injury": "Shoulder",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
     {
-      "name": "Deommodore Lenoir",
-      "team": "SF",
-      "position": "CB",
+      "name": "DeVonta Smith",
+      "team": "PHI",
+      "position": "WR",
+      "report_status": "Questionable",
+      "injury": "Back",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary"
+    },
+    {
+      "name": "Gabe Hall",
+      "team": "PHI",
+      "position": "DT",
+      "report_status": "Questionable",
+      "injury": "Wrist",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary"
+    },
+    {
+      "name": "Marcus Epps",
+      "team": "PHI",
+      "position": "S",
       "report_status": "Questionable",
       "injury": "Foot",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
     {
-      "name": "Dre Greenlaw",
-      "team": "SF",
-      "position": "LB",
+      "name": "Saquon Barkley",
+      "team": "PHI",
+      "position": "RB",
       "report_status": "Questionable",
       "injury": "Neck",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
     {
-      "name": "Jordan Watkins",
+      "name": "Brandin Echols",
+      "team": "PIT",
+      "position": "CB",
+      "report_status": "Questionable",
+      "injury": "Quadriceps",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary"
+    },
+    {
+      "name": "Jack Sawyer",
+      "team": "PIT",
+      "position": "LB",
+      "report_status": "Questionable",
+      "injury": "Knee",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary"
+    },
+    {
+      "name": "Mike Evans",
       "team": "SF",
       "position": "WR",
       "report_status": "Questionable",
-      "injury": "Groin",
+      "injury": "Achilles",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
@@ -2898,29 +3091,29 @@
       "source": "espn_live_summary"
     },
     {
-      "name": "Benjamin Morrison",
+      "name": "Josiah Trotter",
       "team": "TB",
-      "position": "CB",
+      "position": "LB",
       "report_status": "Questionable",
-      "injury": "Hamstring",
+      "injury": "Oblique",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
     {
-      "name": "Elijah Simmons",
+      "name": "SirVocea Dennis",
       "team": "TB",
-      "position": "DT",
+      "position": "LB",
       "report_status": "Questionable",
-      "injury": "Concussion",
+      "injury": "Back",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
     {
-      "name": "Cor'Dale Flott",
-      "team": "TEN",
-      "position": "CB",
+      "name": "Tez Johnson",
+      "team": "TB",
+      "position": "WR",
       "report_status": "Questionable",
-      "injury": "Neck",
+      "injury": "Illness",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
     },
@@ -2932,51 +3125,6 @@
       "injury": "Knee",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary"
-    },
-    {
-      "name": "John Franklin-Myers",
-      "team": "TEN",
-      "position": "DE",
-      "report_status": "Questionable",
-      "injury": "Back",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Terrell Burgess",
-      "team": "TEN",
-      "position": "S",
-      "report_status": "Questionable",
-      "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Amik Robertson",
-      "team": "WAS",
-      "position": "CB",
-      "report_status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Charles Omenihu",
-      "team": "WAS",
-      "position": "DE",
-      "report_status": "Questionable",
-      "injury": "Ribs",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
-    },
-    {
-      "name": "Treylon Burks",
-      "team": "WAS",
-      "position": "WR",
-      "report_status": "Questionable",
-      "injury": "Foot",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary"
     }
   ],
   "espn_live_injuries": [
@@ -2985,22 +3133,22 @@
       "name": "Carson Beck",
       "team": "ARI",
       "position": "QB",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Back",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Cody Simon",
-      "name": "Cody Simon",
+      "full_name": "Hunter Long",
+      "name": "Hunter Long",
       "team": "ARI",
-      "position": "LB",
+      "position": "TE",
       "report_status": "Questionable",
       "status": "Questionable",
-      "injury": "Calf",
+      "injury": "Ankle",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary",
       "week": 12,
@@ -3024,23 +3172,36 @@
       "name": "Jon Gaines II",
       "team": "ARI",
       "position": "G",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "OUT",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Karson Sharar",
+      "name": "Karson Sharar",
+      "team": "ARI",
+      "position": "LB",
       "report_status": "Questionable",
       "status": "Questionable",
-      "injury": "Ankle",
+      "injury": "Groin",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Zachary Carter",
-      "name": "Zachary Carter",
-      "team": "ARI",
-      "position": "DT",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Knee",
-      "practice_status": "IR-R",
+      "full_name": "Billy Bowman Jr.",
+      "name": "Billy Bowman Jr.",
+      "team": "ATL",
+      "position": "CB",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Hamstring",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3050,10 +3211,10 @@
       "name": "DeMarcco Hellams",
       "team": "ATL",
       "position": "S",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Foot",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3063,23 +3224,10 @@
       "name": "Jahan Dotson",
       "team": "ATL",
       "position": "WR",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "James Pearce Jr.",
-      "name": "James Pearce Jr.",
-      "team": "ATL",
-      "position": "LB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Back",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3089,10 +3237,10 @@
       "name": "Matthew Bergeron",
       "team": "ATL",
       "position": "G",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Back",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3102,6 +3250,19 @@
       "name": "Zachariah Branch",
       "team": "ATL",
       "position": "WR",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Hamstring",
+      "practice_status": "OUT",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Adisa Isaac",
+      "name": "Adisa Isaac",
+      "team": "BAL",
+      "position": "LB",
       "report_status": "Questionable",
       "status": "Questionable",
       "injury": "Hamstring",
@@ -3115,23 +3276,23 @@
       "name": "Jaylinn Hawkins",
       "team": "BAL",
       "position": "S",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Mike Green",
-      "name": "Mike Green",
+      "full_name": "Lamar Jackson",
+      "name": "Lamar Jackson",
       "team": "BAL",
-      "position": "LB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
+      "position": "QB",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Thumb",
+      "practice_status": "IR",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3141,36 +3302,23 @@
       "name": "Nnamdi Madubuike",
       "team": "BAL",
       "position": "DT",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Rashod Bateman",
-      "name": "Rashod Bateman",
+      "full_name": "Olaivavega Ioane",
+      "name": "Olaivavega Ioane",
       "team": "BAL",
-      "position": "WR",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Groin",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Zay Flowers",
-      "name": "Zay Flowers",
-      "team": "BAL",
-      "position": "WR",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
+      "position": "G",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Hand",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3180,62 +3328,62 @@
       "name": "Christian Benford",
       "team": "BUF",
       "position": "CB",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Groin",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Dalton Kincaid",
-      "name": "Dalton Kincaid",
-      "team": "BUF",
-      "position": "TE",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Thumb",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Dorian Williams",
-      "name": "Dorian Williams",
-      "team": "BUF",
-      "position": "LB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Calf",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "O'Cyrus Torrence",
-      "name": "O'Cyrus Torrence",
-      "team": "BUF",
-      "position": "G",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "T.J. Sanders",
-      "name": "T.J. Sanders",
+      "full_name": "Greg Gaines",
+      "name": "Greg Gaines",
       "team": "BUF",
       "position": "DT",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Shoulder",
-      "practice_status": "QUESTIONABLE",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Jalon Kilgore",
+      "name": "Jalon Kilgore",
+      "team": "BUF",
+      "position": "S",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Jude Bowry",
+      "name": "Jude Bowry",
+      "team": "BUF",
+      "position": "OT",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Mike Danna",
+      "name": "Mike Danna",
+      "team": "BUF",
+      "position": "DE",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3254,14 +3402,14 @@
       "season": 2026
     },
     {
-      "full_name": "Brady Christensen",
-      "name": "Brady Christensen",
+      "full_name": "Feleipe Franks",
+      "name": "Feleipe Franks",
       "team": "CAR",
-      "position": "G",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Hamstring",
-      "practice_status": "IR",
+      "position": "TE",
+      "report_status": "Questionable",
+      "status": "Questionable",
+      "injury": "Wrist",
+      "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3280,92 +3428,92 @@
       "season": 2026
     },
     {
-      "full_name": "Tetairoa McMillan",
-      "name": "Tetairoa McMillan",
+      "full_name": "Mitchell Evans",
+      "name": "Mitchell Evans",
       "team": "CAR",
-      "position": "WR",
+      "position": "TE",
       "report_status": "Questionable",
       "status": "Questionable",
-      "injury": "Foot",
+      "injury": "Achilles",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Thomas Incoom",
-      "name": "Thomas Incoom",
+      "full_name": "Tommy Tremble",
+      "name": "Tommy Tremble",
       "team": "CAR",
-      "position": "LB",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Calf",
-      "practice_status": "IR-R",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "D'Marco Jackson",
-      "name": "D'Marco Jackson",
-      "team": "CHI",
-      "position": "LB",
+      "position": "TE",
       "report_status": "Questionable",
       "status": "Questionable",
-      "injury": "Elbow",
+      "injury": "Knee",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Elijah Hicks",
-      "name": "Elijah Hicks",
+      "full_name": "Caleb Williams",
+      "name": "Caleb Williams",
       "team": "CHI",
-      "position": "S",
+      "position": "QB",
+      "report_status": "Questionable",
+      "status": "Questionable",
+      "injury": "Abdomen",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Case Keenum",
+      "name": "Case Keenum",
+      "team": "CHI",
+      "position": "QB",
       "report_status": "Out",
       "status": "Out",
-      "injury": "Concussion",
-      "practice_status": "OUT",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Kyler Gordon",
-      "name": "Kyler Gordon",
+      "full_name": "Colston Loveland",
+      "name": "Colston Loveland",
+      "team": "CHI",
+      "position": "TE",
+      "report_status": "Doubtful",
+      "status": "Doubtful",
+      "injury": "Knee",
+      "practice_status": "DOUBTFUL",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Isaac Yiadom",
+      "name": "Isaac Yiadom",
       "team": "CHI",
       "position": "CB",
       "report_status": "Out",
       "status": "Out",
-      "injury": "Shoulder",
-      "practice_status": "OUT",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Roschon Johnson",
-      "name": "Roschon Johnson",
+      "full_name": "Jayden Loving",
+      "name": "Jayden Loving",
       "team": "CHI",
-      "position": "RB",
+      "position": "DT",
       "report_status": "Out",
       "status": "Out",
-      "injury": "Ankle",
-      "practice_status": "OUT",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Tyrique Stevenson Sr.",
-      "name": "Tyrique Stevenson Sr.",
-      "team": "CHI",
-      "position": "CB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Groin",
-      "practice_status": "QUESTIONABLE",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3384,27 +3532,14 @@
       "season": 2026
     },
     {
-      "full_name": "Cashius Howell",
-      "name": "Cashius Howell",
-      "team": "CIN",
-      "position": "DE",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Wrist",
-      "practice_status": "IR",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
       "full_name": "Dalton Risner",
       "name": "Dalton Risner",
       "team": "CIN",
       "position": "G",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3436,40 +3571,66 @@
       "season": 2026
     },
     {
-      "full_name": "Blake Whiteheart",
-      "name": "Blake Whiteheart",
-      "team": "CLE",
-      "position": "TE",
+      "full_name": "Tee Higgins",
+      "name": "Tee Higgins",
+      "team": "CIN",
+      "position": "WR",
       "report_status": "Questionable",
       "status": "Questionable",
-      "injury": "Hip",
+      "injury": "Hamstring",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Isaiah McGuire",
-      "name": "Isaiah McGuire",
+      "full_name": "Austin Barber",
+      "name": "Austin Barber",
       "team": "CLE",
-      "position": "DE",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Calf",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Quincy Williams",
-      "name": "Quincy Williams",
-      "team": "CLE",
-      "position": "LB",
+      "position": "OT",
       "report_status": "Questionable",
       "status": "Questionable",
       "injury": "Knee",
       "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Denzel Boston",
+      "name": "Denzel Boston",
+      "team": "CLE",
+      "position": "WR",
+      "report_status": "Questionable",
+      "status": "Questionable",
+      "injury": "Quadriceps",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Derek Barnett",
+      "name": "Derek Barnett",
+      "team": "CLE",
+      "position": "DE",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Hamstring",
+      "practice_status": "OUT",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Michael Burton",
+      "name": "Michael Burton",
+      "team": "CLE",
+      "position": "FB",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Calf",
+      "practice_status": "IR",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3483,19 +3644,6 @@
       "status": "IR",
       "injury": "Hip",
       "practice_status": "IR-R",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Ronnie Hickman",
-      "name": "Ronnie Hickman",
-      "team": "CLE",
-      "position": "S",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Concussion",
-      "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3521,85 +3669,98 @@
       "report_status": "Out",
       "status": "Out",
       "injury": "Knee",
-      "practice_status": "OUT",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Jalen Thompson",
-      "name": "Jalen Thompson",
+      "full_name": "Jonathan Bullard",
+      "name": "Jonathan Bullard",
       "team": "DAL",
-      "position": "S",
+      "position": "DT",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Quinnen Williams",
+      "name": "Quinnen Williams",
+      "team": "DAL",
+      "position": "DT",
       "report_status": "Questionable",
       "status": "Questionable",
-      "injury": "Hamstring",
+      "injury": "Back",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Jonathan Mingo",
-      "name": "Jonathan Mingo",
+      "full_name": "Tyler Booker",
+      "name": "Tyler Booker",
       "team": "DAL",
+      "position": "G",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "INACTIVE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Gavin Ortega",
+      "name": "Gavin Ortega",
+      "team": "DEN",
+      "position": "OT",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Kage Casey",
+      "name": "Kage Casey",
+      "team": "DEN",
+      "position": "OT",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Lil'Jordan Humphrey",
+      "name": "Lil'Jordan Humphrey",
+      "team": "DEN",
       "position": "WR",
       "report_status": "Out",
       "status": "Out",
-      "injury": "Ankle",
-      "practice_status": "OUT",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "P.J. Locke",
-      "name": "P.J. Locke",
-      "team": "DAL",
-      "position": "S",
+      "full_name": "Sam Ehlinger",
+      "name": "Sam Ehlinger",
+      "team": "DEN",
+      "position": "QB",
       "report_status": "Out",
       "status": "Out",
-      "injury": "Concussion",
-      "practice_status": "OUT",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "J.K. Dobbins",
-      "name": "J.K. Dobbins",
-      "team": "DEN",
-      "position": "RB",
-      "report_status": "Suspended",
-      "status": "Suspended",
-      "injury": "Suspension",
-      "practice_status": "RESERVE-SUS",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Jonah Elliss",
-      "name": "Jonah Elliss",
-      "team": "DEN",
-      "position": "LB",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Ankle",
-      "practice_status": "IR",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Sai'vion Jones",
-      "name": "Sai'vion Jones",
-      "team": "DEN",
-      "position": "DE",
-      "report_status": "Out",
-      "status": "Out",
-      "injury": "Hamstring",
-      "practice_status": "OUT",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3612,33 +3773,7 @@
       "report_status": "Out",
       "status": "Out",
       "injury": "Quadriceps",
-      "practice_status": "OUT",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Tyler Badie",
-      "name": "Tyler Badie",
-      "team": "DEN",
-      "position": "RB",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Thumb",
-      "practice_status": "IR-R",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Cade Mays",
-      "name": "Cade Mays",
-      "team": "DET",
-      "position": "C",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Ankle",
-      "practice_status": "IR",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3648,10 +3783,10 @@
       "name": "Chuck Clark",
       "team": "DET",
       "position": "S",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3661,10 +3796,10 @@
       "name": "DJ Wonnum",
       "team": "DET",
       "position": "LB",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Back",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3677,20 +3812,33 @@
       "report_status": "Out",
       "status": "Out",
       "injury": "Shoulder",
-      "practice_status": "OUT",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Skyler Gill-Howard",
-      "name": "Skyler Gill-Howard",
+      "full_name": "Keith Abney II",
+      "name": "Keith Abney II",
       "team": "DET",
-      "position": "DT",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Knee",
-      "practice_status": "IR",
+      "position": "CB",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Tyrus Wheat",
+      "name": "Tyrus Wheat",
+      "team": "DET",
+      "position": "LB",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3761,13 +3909,39 @@
       "season": 2026
     },
     {
+      "full_name": "Brevin Jordan",
+      "name": "Brevin Jordan",
+      "team": "HOU",
+      "position": "TE",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Foot",
+      "practice_status": "OUT",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
       "full_name": "Danielle Hunter",
       "name": "Danielle Hunter",
       "team": "HOU",
       "position": "DE",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Hamstring",
+      "practice_status": "OUT",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Jake Hummel",
+      "name": "Jake Hummel",
+      "team": "HOU",
+      "position": "LB",
       "report_status": "Questionable",
       "status": "Questionable",
-      "injury": "Hamstring",
+      "injury": "Abdomen",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary",
       "week": 12,
@@ -3778,88 +3952,23 @@
       "name": "Kayshon Boutte",
       "team": "HOU",
       "position": "WR",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Hip",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Marvin Harrison Jr.",
-      "name": "Marvin Harrison Jr.",
+      "full_name": "Keylan Rutledge",
+      "name": "Keylan Rutledge",
       "team": "HOU",
-      "position": "WR",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Sheldon Rankins",
-      "name": "Sheldon Rankins",
-      "team": "HOU",
-      "position": "DT",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Woody Marks",
-      "name": "Woody Marks",
-      "team": "HOU",
-      "position": "RB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Concussion",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Alec Pierce",
-      "name": "Alec Pierce",
-      "team": "IND",
-      "position": "WR",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Heel",
-      "practice_status": "IR",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Caden Curry",
-      "name": "Caden Curry",
-      "team": "IND",
-      "position": "LB",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Wrist",
-      "practice_status": "IR",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Cam Taylor-Britt",
-      "name": "Cam Taylor-Britt",
-      "team": "IND",
-      "position": "CB",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Groin",
-      "practice_status": "IR-R",
+      "position": "G",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Undisclosed",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3869,23 +3978,75 @@
       "name": "Charvarius Ward",
       "team": "IND",
       "position": "CB",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Drew Ogletree",
-      "name": "Drew Ogletree",
+      "full_name": "Jalen Travis",
+      "name": "Jalen Travis",
+      "team": "IND",
+      "position": "OT",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Knee",
+      "practice_status": "OUT",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Jerry Tillery",
+      "name": "Jerry Tillery",
+      "team": "IND",
+      "position": "DT",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Calf",
+      "practice_status": "OUT",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Seth McGowan",
+      "name": "Seth McGowan",
+      "team": "IND",
+      "position": "RB",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Hamstring",
+      "practice_status": "OUT",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Will Mallory",
+      "name": "Will Mallory",
       "team": "IND",
       "position": "TE",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Hamstring",
+      "practice_status": "OUT",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "B.J. Green II",
+      "name": "B.J. Green II",
+      "team": "JAX",
+      "position": "DE",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Forearm",
+      "practice_status": "IR-R",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3895,49 +4056,23 @@
       "name": "Bhayshul Tuten",
       "team": "JAX",
       "position": "RB",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Cole Van Lanen",
-      "name": "Cole Van Lanen",
-      "team": "JAX",
-      "position": "OT",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Jakobi Meyers",
-      "name": "Jakobi Meyers",
+      "full_name": "Parker Washington",
+      "name": "Parker Washington",
       "team": "JAX",
       "position": "WR",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Jonah Monheim",
-      "name": "Jonah Monheim",
-      "team": "JAX",
-      "position": "C",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "",
-      "practice_status": "QUESTIONABLE",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Shoulder",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -3956,65 +4091,78 @@
       "season": 2026
     },
     {
-      "full_name": "Jaylon Moore",
-      "name": "Jaylon Moore",
-      "team": "KC",
-      "position": "OT",
-      "report_status": "Out",
-      "status": "Out",
-      "injury": "Ankle",
-      "practice_status": "OUT",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Kenneth Walker III",
-      "name": "Kenneth Walker III",
-      "team": "KC",
-      "position": "RB",
-      "report_status": "Out",
-      "status": "Out",
-      "injury": "Groin",
-      "practice_status": "OUT",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Noah Gray",
-      "name": "Noah Gray",
-      "team": "KC",
-      "position": "TE",
+      "full_name": "Robert Hainsey",
+      "name": "Robert Hainsey",
+      "team": "JAX",
+      "position": "C",
       "report_status": "Questionable",
       "status": "Questionable",
-      "injury": "Ribs",
+      "injury": "Knee",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Omarr Norman-Lott",
-      "name": "Omarr Norman-Lott",
+      "full_name": "Diego Pounds",
+      "name": "Diego Pounds",
       "team": "KC",
-      "position": "DT",
+      "position": "OT",
       "report_status": "Out",
       "status": "Out",
-      "injury": "Knee",
-      "practice_status": "OUT",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Peter Woods",
-      "name": "Peter Woods",
+      "full_name": "Garrett Nussmeier",
+      "name": "Garrett Nussmeier",
       "team": "KC",
-      "position": "DT",
+      "position": "QB",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Jalen Royals",
+      "name": "Jalen Royals",
+      "team": "KC",
+      "position": "WR",
       "report_status": "Questionable",
       "status": "Questionable",
-      "injury": "Neck",
+      "injury": "Ankle",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Melvin Smith Jr.",
+      "name": "Melvin Smith Jr.",
+      "team": "KC",
+      "position": "CB",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Trey Smith",
+      "name": "Trey Smith",
+      "team": "KC",
+      "position": "G",
+      "report_status": "Questionable",
+      "status": "Questionable",
+      "injury": "Ankle",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary",
       "week": 12,
@@ -4025,10 +4173,10 @@
       "name": "Akheem Mesidor",
       "team": "LAC",
       "position": "LB",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Doubtful",
+      "status": "Doubtful",
       "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "DOUBTFUL",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4038,49 +4186,49 @@
       "name": "Brenen Thompson",
       "team": "LAC",
       "position": "WR",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Doubtful",
+      "status": "Doubtful",
       "injury": "Hamstring",
+      "practice_status": "DOUBTFUL",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "David Njoku",
+      "name": "David Njoku",
+      "team": "LAC",
+      "position": "TE",
+      "report_status": "Questionable",
+      "status": "Questionable",
+      "injury": "Shoulder",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Dalvin Tomlinson",
-      "name": "Dalvin Tomlinson",
+      "full_name": "Justin Herbert",
+      "name": "Justin Herbert",
       "team": "LAC",
-      "position": "DT",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "position": "QB",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Concussion",
+      "practice_status": "OUT",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Keaton Mitchell",
+      "name": "Keaton Mitchell",
+      "team": "LAC",
+      "position": "RB",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Tarheeb Still",
-      "name": "Tarheeb Still",
-      "team": "LAC",
-      "position": "CB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Tuli Tuipulotu",
-      "name": "Tuli Tuipulotu",
-      "team": "LAC",
-      "position": "LB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4116,10 +4264,10 @@
       "name": "Davis Allen",
       "team": "LAR",
       "position": "TE",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Doubtful",
+      "status": "Doubtful",
       "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "DOUBTFUL",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4155,45 +4303,19 @@
       "name": "Adam Butler",
       "team": "LV",
       "position": "DT",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Concussion",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Brock Bowers",
-      "name": "Brock Bowers",
+      "full_name": "Darrell Luter Jr.",
+      "name": "Darrell Luter Jr.",
       "team": "LV",
-      "position": "TE",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Patrick Johnson",
-      "name": "Patrick Johnson",
-      "team": "LV",
-      "position": "DE",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Neck",
-      "practice_status": "IR-R",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Tim Keenan III",
-      "name": "Tim Keenan III",
-      "team": "LV",
-      "position": "DT",
+      "position": "CB",
       "report_status": "Questionable",
       "status": "Questionable",
       "injury": "Knee",
@@ -4203,23 +4325,10 @@
       "season": 2026
     },
     {
-      "full_name": "Tonka Hemingway",
-      "name": "Tonka Hemingway",
+      "full_name": "JJ Pegues",
+      "name": "JJ Pegues",
       "team": "LV",
       "position": "DT",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Upper Body",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Austin Jackson",
-      "name": "Austin Jackson",
-      "team": "MIA",
-      "position": "OT",
       "report_status": "Questionable",
       "status": "Questionable",
       "injury": "Elbow",
@@ -4229,14 +4338,40 @@
       "season": 2026
     },
     {
-      "full_name": "Jackson Woodard",
-      "name": "Jackson Woodard",
+      "full_name": "Jackson Powers-Johnson",
+      "name": "Jackson Powers-Johnson",
+      "team": "LV",
+      "position": "G",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Achilles",
+      "practice_status": "OUT",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Tim Keenan III",
+      "name": "Tim Keenan III",
+      "team": "LV",
+      "position": "DT",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Knee",
+      "practice_status": "OUT",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Bradley Pinion",
+      "name": "Bradley Pinion",
       "team": "MIA",
-      "position": "LB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Hand",
-      "practice_status": "QUESTIONABLE",
+      "position": "P",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Groin",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4246,10 +4381,10 @@
       "name": "Jared Wayne",
       "team": "MIA",
       "position": "WR",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Quadriceps",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4259,23 +4394,49 @@
       "name": "JuJu Brents",
       "team": "MIA",
       "position": "CB",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Neck",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Rodney McGraw",
-      "name": "Rodney McGraw",
+      "full_name": "Malik Willis",
+      "name": "Malik Willis",
       "team": "MIA",
-      "position": "DE",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Shoulder",
-      "practice_status": "QUESTIONABLE",
+      "position": "QB",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Abdomen",
+      "practice_status": "IR",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Ronnie Harrison Jr.",
+      "name": "Ronnie Harrison Jr.",
+      "team": "MIA",
+      "position": "LB",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Hamstring",
+      "practice_status": "IR-R",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Bo Richter",
+      "name": "Bo Richter",
+      "team": "MIN",
+      "position": "LB",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Foot",
+      "practice_status": "IR",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4285,10 +4446,10 @@
       "name": "Christian Darrisaw",
       "team": "MIN",
       "position": "OT",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Shoulder",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4311,36 +4472,23 @@
       "name": "Isaiah Rodgers",
       "team": "MIN",
       "position": "CB",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Quadriceps",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Jalen Redmond",
-      "name": "Jalen Redmond",
-      "team": "MIN",
-      "position": "DT",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Myles Price",
-      "name": "Myles Price",
+      "full_name": "Jordan Addison",
+      "name": "Jordan Addison",
       "team": "MIN",
       "position": "WR",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Thumb",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4350,10 +4498,10 @@
       "name": "A.J. Brown",
       "team": "NE",
       "position": "WR",
-      "report_status": "Doubtful",
-      "status": "Doubtful",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Hamstring",
-      "practice_status": "DOUBTFUL",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4363,10 +4511,10 @@
       "name": "Carlton Davis III",
       "team": "NE",
       "position": "CB",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4424,14 +4572,14 @@
       "season": 2026
     },
     {
-      "full_name": "David Edwards",
-      "name": "David Edwards",
+      "full_name": "Christen Miller",
+      "name": "Christen Miller",
       "team": "NO",
-      "position": "G",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
+      "position": "DT",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Knee",
+      "practice_status": "IR",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4441,88 +4589,62 @@
       "name": "Juwan Johnson",
       "team": "NO",
       "position": "TE",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Martin Emerson Jr.",
-      "name": "Martin Emerson Jr.",
+      "full_name": "Noah Fant",
+      "name": "Noah Fant",
       "team": "NO",
-      "position": "CB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Concussion",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Pete Werner",
-      "name": "Pete Werner",
-      "team": "NO",
-      "position": "LB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Abdul Carter",
-      "name": "Abdul Carter",
-      "team": "NYG",
-      "position": "LB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Arvell Reese",
-      "name": "Arvell Reese",
-      "team": "NYG",
-      "position": "LB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Back",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Dru Phillips",
-      "name": "Dru Phillips",
-      "team": "NYG",
-      "position": "CB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Illness",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Isaiah Likely",
-      "name": "Isaiah Likely",
-      "team": "NYG",
       "position": "TE",
       "report_status": "Questionable",
       "status": "Questionable",
-      "injury": "Groin",
+      "injury": "Calf",
       "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Taliese Fuaga",
+      "name": "Taliese Fuaga",
+      "team": "NO",
+      "position": "OT",
+      "report_status": "Questionable",
+      "status": "Questionable",
+      "injury": "Knee",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Braxton Berrios",
+      "name": "Braxton Berrios",
+      "team": "NYG",
+      "position": "WR",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Foot",
+      "practice_status": "IR",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Greg Newsome II",
+      "name": "Greg Newsome II",
+      "team": "NYG",
+      "position": "CB",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Ankle",
+      "practice_status": "IR",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4532,10 +4654,36 @@
       "name": "Shelby Harris",
       "team": "NYG",
       "position": "DT",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Illness",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Tremaine Edmunds",
+      "name": "Tremaine Edmunds",
+      "team": "NYG",
+      "position": "LB",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Chest",
+      "practice_status": "IR",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Tyrone Tracy Jr.",
+      "name": "Tyrone Tracy Jr.",
+      "team": "NYG",
+      "position": "RB",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Hamstring",
+      "practice_status": "IR",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4567,27 +4715,27 @@
       "season": 2026
     },
     {
-      "full_name": "Isaiah Williams",
-      "name": "Isaiah Williams",
+      "full_name": "Max Mitchell",
+      "name": "Max Mitchell",
       "team": "NYJ",
-      "position": "WR",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Ribs",
-      "practice_status": "QUESTIONABLE",
+      "position": "OT",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Concussion",
+      "practice_status": "IR",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Joseph Ossai",
-      "name": "Joseph Ossai",
+      "full_name": "Omar Cooper Jr.",
+      "name": "Omar Cooper Jr.",
       "team": "NYJ",
-      "position": "DE",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "position": "WR",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4606,66 +4754,79 @@
       "season": 2026
     },
     {
-      "full_name": "Arnold Ebiketie",
-      "name": "Arnold Ebiketie",
+      "full_name": "Dallas Goedert",
+      "name": "Dallas Goedert",
       "team": "PHI",
-      "position": "LB",
-      "report_status": "Out",
-      "status": "Out",
-      "injury": "Oblique",
-      "practice_status": "OUT",
+      "position": "TE",
+      "report_status": "Questionable",
+      "status": "Questionable",
+      "injury": "Shoulder",
+      "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Dontayvion Wicks",
-      "name": "Dontayvion Wicks",
+      "full_name": "DeVonta Smith",
+      "name": "DeVonta Smith",
       "team": "PHI",
       "position": "WR",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Ankle",
-      "practice_status": "IR",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Jalen Hurts",
-      "name": "Jalen Hurts",
-      "team": "PHI",
-      "position": "QB",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Calf",
-      "practice_status": "IR",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Jonathan Jones",
-      "name": "Jonathan Jones",
-      "team": "PHI",
-      "position": "CB",
-      "report_status": "Out",
-      "status": "Out",
-      "injury": "Ankle",
-      "practice_status": "OUT",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Zack Baun",
-      "name": "Zack Baun",
-      "team": "PHI",
-      "position": "LB",
-      "report_status": "IR",
-      "status": "IR",
+      "report_status": "Questionable",
+      "status": "Questionable",
       "injury": "Back",
-      "practice_status": "IR",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Gabe Hall",
+      "name": "Gabe Hall",
+      "team": "PHI",
+      "position": "DT",
+      "report_status": "Questionable",
+      "status": "Questionable",
+      "injury": "Wrist",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Marcus Epps",
+      "name": "Marcus Epps",
+      "team": "PHI",
+      "position": "S",
+      "report_status": "Questionable",
+      "status": "Questionable",
+      "injury": "Foot",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Saquon Barkley",
+      "name": "Saquon Barkley",
+      "team": "PHI",
+      "position": "RB",
+      "report_status": "Questionable",
+      "status": "Questionable",
+      "injury": "Neck",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Brandin Echols",
+      "name": "Brandin Echols",
+      "team": "PIT",
+      "position": "CB",
+      "report_status": "Questionable",
+      "status": "Questionable",
+      "injury": "Quadriceps",
+      "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4675,62 +4836,49 @@
       "name": "Cole Holcomb",
       "team": "PIT",
       "position": "LB",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Heel",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "DeShon Elliott",
-      "name": "DeShon Elliott",
+      "full_name": "Drew Allar",
+      "name": "Drew Allar",
       "team": "PIT",
-      "position": "S",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
+      "position": "QB",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Gennings Dunker",
-      "name": "Gennings Dunker",
-      "team": "PIT",
-      "position": "G",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Knee",
-      "practice_status": "IR-R",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Michael Pittman Jr.",
-      "name": "Michael Pittman Jr.",
-      "team": "PIT",
-      "position": "WR",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Foot",
-      "practice_status": "IR-R",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Nick Herbig",
-      "name": "Nick Herbig",
+      "full_name": "Jack Sawyer",
+      "name": "Jack Sawyer",
       "team": "PIT",
       "position": "LB",
       "report_status": "Questionable",
       "status": "Questionable",
-      "injury": "Hip",
+      "injury": "Knee",
       "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Kaden Wetjen",
+      "name": "Kaden Wetjen",
+      "team": "PIT",
+      "position": "WR",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Coach's Decision",
+      "practice_status": "INACTIVE",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4749,40 +4897,40 @@
       "season": 2026
     },
     {
-      "full_name": "Drew Lock",
-      "name": "Drew Lock",
-      "team": "SEA",
-      "position": "QB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Elbow",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Ernest Jones IV",
-      "name": "Ernest Jones IV",
-      "team": "SEA",
-      "position": "LB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Nick Kallerup",
-      "name": "Nick Kallerup",
+      "full_name": "Elijah Arroyo",
+      "name": "Elijah Arroyo",
       "team": "SEA",
       "position": "TE",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Shoulder",
+      "practice_status": "IR",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "George Holani",
+      "name": "George Holani",
+      "team": "SEA",
+      "position": "RB",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Knee - MCL",
+      "practice_status": "IR",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Jarran Reed",
+      "name": "Jarran Reed",
+      "team": "SEA",
+      "position": "DT",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Toe",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4814,6 +4962,19 @@
       "season": 2026
     },
     {
+      "full_name": "Brock Purdy",
+      "name": "Brock Purdy",
+      "team": "SF",
+      "position": "QB",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Ankle",
+      "practice_status": "OUT",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
       "full_name": "Colton McKivitz",
       "name": "Colton McKivitz",
       "team": "SF",
@@ -4827,39 +4988,26 @@
       "season": 2026
     },
     {
-      "full_name": "Deommodore Lenoir",
-      "name": "Deommodore Lenoir",
-      "team": "SF",
-      "position": "CB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Foot",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Dre Greenlaw",
-      "name": "Dre Greenlaw",
-      "team": "SF",
-      "position": "LB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Neck",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
       "full_name": "Jordan Watkins",
       "name": "Jordan Watkins",
       "team": "SF",
       "position": "WR",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Groin",
+      "practice_status": "OUT",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Mike Evans",
+      "name": "Mike Evans",
+      "team": "SF",
+      "position": "WR",
       "report_status": "Questionable",
       "status": "Questionable",
-      "injury": "Groin",
+      "injury": "Achilles",
       "practice_status": "QUESTIONABLE",
       "source": "espn_live_summary",
       "week": 12,
@@ -4879,45 +5027,6 @@
       "season": 2026
     },
     {
-      "full_name": "Benjamin Morrison",
-      "name": "Benjamin Morrison",
-      "team": "TB",
-      "position": "CB",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Hamstring",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Christian Rozeboom",
-      "name": "Christian Rozeboom",
-      "team": "TB",
-      "position": "LB",
-      "report_status": "IR",
-      "status": "IR",
-      "injury": "Finger",
-      "practice_status": "IR-R",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Elijah Simmons",
-      "name": "Elijah Simmons",
-      "team": "TB",
-      "position": "DT",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Concussion",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
       "full_name": "Jalen McMillan",
       "name": "Jalen McMillan",
       "team": "TB",
@@ -4931,14 +5040,53 @@
       "season": 2026
     },
     {
+      "full_name": "Josiah Trotter",
+      "name": "Josiah Trotter",
+      "team": "TB",
+      "position": "LB",
+      "report_status": "Questionable",
+      "status": "Questionable",
+      "injury": "Oblique",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "SirVocea Dennis",
+      "name": "SirVocea Dennis",
+      "team": "TB",
+      "position": "LB",
+      "report_status": "Questionable",
+      "status": "Questionable",
+      "injury": "Back",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Tez Johnson",
+      "name": "Tez Johnson",
+      "team": "TB",
+      "position": "WR",
+      "report_status": "Questionable",
+      "status": "Questionable",
+      "injury": "Illness",
+      "practice_status": "QUESTIONABLE",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
       "full_name": "Cor'Dale Flott",
       "name": "Cor'Dale Flott",
       "team": "TEN",
       "position": "CB",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Neck",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -4970,27 +5118,27 @@
       "season": 2026
     },
     {
-      "full_name": "John Franklin-Myers",
-      "name": "John Franklin-Myers",
+      "full_name": "Terrell Burgess",
+      "name": "Terrell Burgess",
       "team": "TEN",
-      "position": "DE",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Back",
-      "practice_status": "QUESTIONABLE",
+      "position": "S",
+      "report_status": "Out",
+      "status": "Out",
+      "injury": "Knee",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Terrell Burgess",
-      "name": "Terrell Burgess",
+      "full_name": "Tyjae Spears",
+      "name": "Tyjae Spears",
       "team": "TEN",
-      "position": "S",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "position": "RB",
+      "report_status": "IR",
+      "status": "IR",
       "injury": "Knee",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "IR",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -5000,23 +5148,49 @@
       "name": "Amik Robertson",
       "team": "WAS",
       "position": "CB",
-      "report_status": "Questionable",
-      "status": "Questionable",
+      "report_status": "Out",
+      "status": "Out",
       "injury": "Ankle",
-      "practice_status": "QUESTIONABLE",
+      "practice_status": "OUT",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
     },
     {
-      "full_name": "Charles Omenihu",
-      "name": "Charles Omenihu",
+      "full_name": "Daron Payne",
+      "name": "Daron Payne",
       "team": "WAS",
-      "position": "DE",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Ribs",
-      "practice_status": "QUESTIONABLE",
+      "position": "DT",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Foot",
+      "practice_status": "IR",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Dyami Brown",
+      "name": "Dyami Brown",
+      "team": "WAS",
+      "position": "WR",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Calf",
+      "practice_status": "IR",
+      "source": "espn_live_summary",
+      "week": 12,
+      "season": 2026
+    },
+    {
+      "full_name": "Jeremy McNichols",
+      "name": "Jeremy McNichols",
+      "team": "WAS",
+      "position": "RB",
+      "report_status": "IR",
+      "status": "IR",
+      "injury": "Foot",
+      "practice_status": "IR",
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
@@ -5033,35 +5207,9 @@
       "source": "espn_live_summary",
       "week": 12,
       "season": 2026
-    },
-    {
-      "full_name": "Stefon Diggs",
-      "name": "Stefon Diggs",
-      "team": "WAS",
-      "position": "WR",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Personal",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
-    },
-    {
-      "full_name": "Treylon Burks",
-      "name": "Treylon Burks",
-      "team": "WAS",
-      "position": "WR",
-      "report_status": "Questionable",
-      "status": "Questionable",
-      "injury": "Foot",
-      "practice_status": "QUESTIONABLE",
-      "source": "espn_live_summary",
-      "week": 12,
-      "season": 2026
     }
   ],
-  "espn_live_inactives_count": 56,
+  "espn_live_inactives_count": 117,
   "return_from_ir": {
     "Tank Dell": {
       "name": "Tank Dell",
@@ -5100,7 +5248,7 @@
     "added_exclusions_count": 2,
     "added_exclusions": [
       {
-        "name": "J.K. Dobbins one game",
+        "name": "J.K. Dobbins",
         "team": "DEN",
         "position": "RB",
         "reason": "MIDWEEK_RELEASED_OR_SUSPENDED_LIVE_RADAR (SUSPENDED)"
@@ -5141,8 +5289,10 @@
     "Kendrick Bourne": 0.82,
     "Tyler Allgeier": 0.68,
     "Khalil Shakir": 0.82,
+    "Sam Roush": 0.75,
     "Brevyn Spann-Ford": 0.75,
     "MarShawn Lloyd": 0.68,
+    "Jakobi Meyers": 0.82,
     "Chris Rodriguez Jr.": 0.68,
     "Xavier Worthy": 0.82,
     "Emmett Johnson": 0.68,
@@ -5303,55 +5453,21 @@
     }
   ],
   "venues": {
-    "CHI@DET": {
-      "matchup": "CHI@DET",
-      "espn_event_id": "401873081",
-      "kickoff_utc": "2026-11-26T18:00Z",
-      "status": "STATUS_SCHEDULED",
-      "state": "pre",
-      "venue": "Ford Field",
-      "city": "Detroit",
-      "state_loc": "MI",
-      "country": "USA",
-      "is_indoor": true,
-      "neutral_site": false,
-      "teams": [
-        "DET",
-        "CHI"
-      ]
-    },
-    "PHI@DAL": {
-      "matchup": "PHI@DAL",
-      "espn_event_id": "401873080",
-      "kickoff_utc": "2026-11-26T21:30Z",
-      "status": "STATUS_SCHEDULED",
-      "state": "pre",
-      "venue": "AT&T Stadium",
-      "city": "Arlington",
-      "state_loc": "TX",
-      "country": "USA",
-      "is_indoor": true,
-      "neutral_site": false,
-      "teams": [
-        "DAL",
-        "PHI"
-      ]
-    },
-    "KC@BUF": {
-      "matchup": "KC@BUF",
-      "espn_event_id": "401873082",
-      "kickoff_utc": "2026-11-27T01:20Z",
-      "status": "STATUS_SCHEDULED",
-      "state": "pre",
-      "venue": "Highmark Stadium",
-      "city": "Orchard Park",
-      "state_loc": "NY",
+    "DEN@PIT": {
+      "matchup": "DEN@PIT",
+      "espn_event_id": "401873083",
+      "kickoff_utc": "2026-11-27T20:00Z",
+      "status": "STATUS_FINAL",
+      "state": "post",
+      "venue": "Acrisure Stadium",
+      "city": "Pittsburgh",
+      "state_loc": "PA",
       "country": "USA",
       "is_indoor": false,
       "neutral_site": false,
       "teams": [
-        "BUF",
-        "KC"
+        "PIT",
+        "DEN"
       ]
     },
     "GB@LAR": {
@@ -5371,21 +5487,55 @@
         "GB"
       ]
     },
-    "DEN@PIT": {
-      "matchup": "DEN@PIT",
-      "espn_event_id": "401873083",
-      "kickoff_utc": "2026-11-27T20:00Z",
-      "status": "STATUS_SCHEDULED",
-      "state": "pre",
-      "venue": "Acrisure Stadium",
-      "city": "Pittsburgh",
-      "state_loc": "PA",
+    "CHI@DET": {
+      "matchup": "CHI@DET",
+      "espn_event_id": "401873081",
+      "kickoff_utc": "2026-11-26T18:00Z",
+      "status": "STATUS_FINAL",
+      "state": "post",
+      "venue": "Ford Field",
+      "city": "Detroit",
+      "state_loc": "MI",
+      "country": "USA",
+      "is_indoor": true,
+      "neutral_site": false,
+      "teams": [
+        "DET",
+        "CHI"
+      ]
+    },
+    "PHI@DAL": {
+      "matchup": "PHI@DAL",
+      "espn_event_id": "401873080",
+      "kickoff_utc": "2026-11-26T21:30Z",
+      "status": "STATUS_FINAL",
+      "state": "post",
+      "venue": "AT&T Stadium",
+      "city": "Arlington",
+      "state_loc": "TX",
+      "country": "USA",
+      "is_indoor": true,
+      "neutral_site": false,
+      "teams": [
+        "DAL",
+        "PHI"
+      ]
+    },
+    "KC@BUF": {
+      "matchup": "KC@BUF",
+      "espn_event_id": "401873082",
+      "kickoff_utc": "2026-11-27T01:20Z",
+      "status": "STATUS_FINAL",
+      "state": "post",
+      "venue": "Highmark Stadium",
+      "city": "Orchard Park",
+      "state_loc": "NY",
       "country": "USA",
       "is_indoor": false,
       "neutral_site": false,
       "teams": [
-        "PIT",
-        "DEN"
+        "BUF",
+        "KC"
       ]
     },
     "NO@CIN": {

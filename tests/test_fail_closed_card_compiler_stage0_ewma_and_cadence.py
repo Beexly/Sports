@@ -383,16 +383,18 @@ def test_pillar6_gameday_cadence_schedule_and_command_chain():
     dry = run_fail_closed_matchup_cadence("CHI", "DET", season=2026, week=12, dry_run=True)
     assert dry["status"] == "DRY_RUN_PLANNED"
     joined = [" ".join(s["command"]) for s in dry["steps"]]
-    assert len(joined) == 4
+    assert len(joined) == 5
     assert "build_live_stage0_truth.py" in joined[0]
     assert "gse_connected_game_workflow.py" in joined[1]
     assert "--season" not in joined[1]
     assert "--week 12" in joined[1] and "--coach-first" in joined[1]
     assert "compile_official_confidence_card.py" in joined[2]
     assert "connected-workflow-dossier-guard.py" in joined[3]
+    assert "run_pregame_consistency_gate.py" in joined[4] and "--strict" in joined[4]
 
     win_dry = run_fail_closed_window_cadence("W12_SUNDAY_EARLY", season=2026, week=12, dry_run=True)
     assert win_dry["status"] == "DRY_RUN_PLANNED"
     assert win_dry["matchups_count"] == len(by_id["W12_SUNDAY_EARLY"]["matchups"])
+    assert "run_pregame_consistency_gate.py" in " ".join((win_dry.get("window_gate_step") or {}).get("command") or [])
     if win_dry["matchups_count"] > 0:
         assert len(win_dry["steps"]) == 1 + 3 * win_dry["matchups_count"]

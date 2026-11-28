@@ -79,6 +79,7 @@ from scripts.ops.verify_sniper_walkforward_2026 import (
 )
 from intelligence.engine.canonical_unified_engine import (
     evaluate_game_on_canonical_unified_spine,
+    evaluate_play_on_canonical_spine,
     get_canonical_unified_spine_status,
 )
 from intelligence.equations.orthogonal_equation_pruner import (
@@ -423,18 +424,44 @@ def fetch_live_w12_sunday_slate() -> List[Dict[str, Any]]:
             )
             if odds.get("overUnder") is not None:
                 row["total_line"] = float(odds["overUnder"])
+            sb_home_odds = odds.get("homeTeamOdds") or {}
+            sb_away_odds = odds.get("awayTeamOdds") or {}
+            if sb_home_odds.get("moneyLine") is not None:
+                row["ml_home_american"] = float(sb_home_odds["moneyLine"])
+            if sb_away_odds.get("moneyLine") is not None:
+                row["ml_away_american"] = float(sb_away_odds["moneyLine"])
+            if sb_home_odds.get("spreadOdds") is not None:
+                row["spread_home_american"] = float(sb_home_odds["spreadOdds"])
+            if sb_away_odds.get("spreadOdds") is not None:
+                row["spread_away_american"] = float(sb_away_odds["spreadOdds"])
             venue = comp.get("venue") or {}
             venue_indoor = bool(venue.get("indoor"))
             row["roof"] = "dome" if (venue_indoor or ht in INDOOR_DOME_TEAMS) else "outdoors"
             row["venue_name"] = str(venue.get("fullName") or "")
             row["div_game"] = 1 if frozenset({ht, at}) in DIVISIONAL_PAIRS else 0
 
-            # Pull live ESPN summary injury report per game
+            # Pull live ESPN summary injury report + DraftKings pickcenter ML/spread odds per game
             try:
                 s_url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={row['event_id']}"
                 req2 = urllib.request.Request(s_url, headers={"User-Agent": "Mozilla/5.0 GSE-Week12-Sunday/1.0"})
                 with urllib.request.urlopen(req2, timeout=8.0) as r2:
                     summ = json.loads(r2.read().decode("utf-8", errors="ignore"))
+                pc_list = summ.get("pickcenter") or []
+                pc = next(
+                    (p for p in pc_list if "draftkings" in str((p.get("provider") or {}).get("name") or "").lower()),
+                    pc_list[0] if pc_list else {},
+                )
+                if isinstance(pc, dict) and pc:
+                    pc_h = pc.get("homeTeamOdds") or {}
+                    pc_a = pc.get("awayTeamOdds") or {}
+                    if pc_h.get("moneyLine") is not None:
+                        row["ml_home_american"] = float(pc_h["moneyLine"])
+                    if pc_a.get("moneyLine") is not None:
+                        row["ml_away_american"] = float(pc_a["moneyLine"])
+                    if pc_h.get("spreadOdds") is not None:
+                        row["spread_home_american"] = float(pc_h["spreadOdds"])
+                    if pc_a.get("spreadOdds") is not None:
+                        row["spread_away_american"] = float(pc_a["spreadOdds"])
                 inj_map: Dict[str, List[str]] = {at: [], ht: []}
                 for blk in summ.get("injuries") or []:
                     tm_abbr = _norm_team((blk.get("team") or {}).get("abbreviation", ""))
@@ -622,6 +649,20 @@ def _build_sunday_prop_projections(
     snaps = build_asof_player_and_defense_snapshots(REPO_ROOT, season=2026, as_of_week=11)
 
     excluded_by_team: Dict[str, set[str]] = {}
+    confirmed_qb1_by_team: Dict[str, str] = {}
+    s0_truth_path = REPO_ROOT / "data" / "nflverse" / "stage0_truth_s2026_w12.json"
+    if s0_truth_path.is_file():
+        try:
+            s0_truth = json.loads(s0_truth_path.read_text(encoding="utf-8"))
+            for tm_raw, qb_nm in (s0_truth.get("confirmed_qb1") or {}).items():
+                if str(qb_nm or "").strip():
+                    confirmed_qb1_by_team[norm_team(str(tm_raw))] = norm_player(str(qb_nm))
+            for ex in s0_truth.get("excluded_players") or []:
+                if isinstance(ex, dict) and str(ex.get("name") or "").strip():
+                    ex_tm = norm_team(str(ex.get("team") or ""))
+                    excluded_by_team.setdefault(ex_tm, set()).add(norm_player(str(ex["name"])))
+        except Exception:
+            pass
     s0_roster_path = REPO_ROOT / "data" / "nflverse" / "week12_live_roster_transactions_and_starters_2026.json"
     if s0_roster_path.is_file():
         try:
@@ -685,6 +726,9 @@ def _build_sunday_prop_projections(
         if l3_snap is not None and not np.isnan(l3_snap) and float(l3_snap) < 0.30:
             continue
         pos = str(p_snap.get("pos") or "")
+        if pos == "QB" and tm_n in confirmed_qb1_by_team:
+            if norm_player(str(p_snap.get("display_name") or "")) != confirmed_qb1_by_team[tm_n]:
+                continue
         mkts = markets_by_pos.get(pos, ())
         gctx = game_ctx_by_team[tm_n]
         opp_n = gctx["opp"]
@@ -764,19 +808,25 @@ def _build_sunday_prop_projections(
             })
 
     # Enforce 1-QB1-per-team conservation across passing markets before ranking/truncating
-    primary_qb_by_team: Dict[Tuple[str, str], Tuple[float, float, str]] = {}
+    primary_qb_by_team: Dict[Tuple[str, str], Tuple[int, int, float, float, str]] = {}
     for r in raw_rows:
         if r.get("position") != "QB":
             continue
         k_tm = (str(r.get("matchup") or ""), str(r.get("team") or ""))
+        is_s0_qb1 = 1 if (
+            k_tm[1] in confirmed_qb1_by_team
+            and norm_player(str(r.get("player") or "")) == confirmed_qb1_by_team[k_tm[1]]
+        ) else 0
+        has_pass_yds = 1 if r.get("market") == "pass_yds" else 0
         cand_key = (
+            is_s0_qb1,
+            has_pass_yds,
             float(r.get("snap_pct_l3") or 0.0),
             float(r.get("q50") or 0.0),
             str(r.get("player") or ""),
         )
-        # Prefer pass_yds q50 scale when choosing primary QB1
         cur = primary_qb_by_team.get(k_tm)
-        if cur is None or (r.get("market") == "pass_yds" and cand_key[:2] > cur[:2]):
+        if cur is None or cand_key[:4] > cur[:4]:
             primary_qb_by_team[k_tm] = cand_key
 
     conserved_rows: List[Dict[str, Any]] = []
@@ -784,11 +834,11 @@ def _build_sunday_prop_projections(
         if r.get("position") == "QB":
             k_tm = (str(r.get("matchup") or ""), str(r.get("team") or ""))
             chosen = primary_qb_by_team.get(k_tm)
-            if chosen is not None and str(r.get("player") or "") != chosen[2]:
+            if chosen is not None and str(r.get("player") or "") != chosen[4]:
                 if suppressed_backup_out is not None:
                     sup_row = dict(r)
                     sup_row.pop("_rank_score", None)
-                    sup_row["suppressed_reason"] = f"1_QB1_CONSERVATION_PRIMARY:{chosen[2]}"
+                    sup_row["suppressed_reason"] = f"1_QB1_CONSERVATION_PRIMARY:{chosen[4]}"
                     suppressed_backup_out.append(sup_row)
                 continue
         conserved_rows.append(r)
@@ -1230,6 +1280,20 @@ def build_week12_sunday_sniper_card(
         p_away_lo90 = float(np.clip(1.0 - p_home_hi90, 0.35, p_away))
         p_away_hi90 = float(np.clip(1.0 - p_home_lo90, p_away, 0.65))
 
+        unified_eval = evaluate_game_on_canonical_unified_spine(
+            {
+                "away_team": at,
+                "home_team": ht,
+                "gameday": g.get("gameday"),
+                "commence_time_utc": commence_utc,
+                "week": 12,
+                "engine1_sniper_prob": round(p_home, 4),
+                "feature_bindings": spine_feats,
+            }
+        )
+        env_base_rate_est = round(float(sigmoid(base_logit_env)), 4)
+        p_coach_home = (unified_eval.get("connected_dossier_crosscheck") or {}).get("connected_home_cover_prob")
+
         home_line_label = f"{-spread:+g}"
         away_line_label = f"{spread:+g}"
         side_checks = []
@@ -1238,19 +1302,61 @@ def build_week12_sunday_sniper_card(
             ("HOME", ht, home_line_label, -spread, p_home, p_home_lo90, p_home_hi90),
             ("AWAY", at, away_line_label, spread, p_away, p_away_lo90, p_away_hi90),
         ):
+            side_am = float(
+                g.get("spread_home_american" if side_lbl == "HOME" else "spread_away_american")
+                or -110.0
+            )
+            opp_am = float(
+                g.get("spread_away_american" if side_lbl == "HOME" else "spread_home_american")
+                or -110.0
+            )
+            p_coach_side = (
+                (float(p_coach_home) if side_lbl == "HOME" else (1.0 - float(p_coach_home)))
+                if p_coach_home is not None
+                else None
+            )
+            play_spine = evaluate_play_on_canonical_spine(
+                {
+                    "game_id": str(g["game_id"]),
+                    "matchup": str(g["matchup"]),
+                    "away_team": at,
+                    "home_team": ht,
+                    "gameday": g.get("gameday"),
+                    "commence_time_utc": commence_utc,
+                    "week": 12,
+                    "market": "SPREAD",
+                    "selection": f"{tm_lbl} {ln_lbl}",
+                    "candidate_side": side_lbl,
+                    "side_american": side_am,
+                    "opp_american": opp_am,
+                    "posted_home_spread": -spread,
+                    "market_total": total_line,
+                    "ml_home_american": g.get("ml_home_american"),
+                    "ml_away_american": g.get("ml_away_american"),
+                    "p_situational_raw": round(p_m, 4),
+                    "p_sit_low_90": round(p_lo, 4),
+                    "p_sit_high_90": round(p_hi, 4),
+                    "p_coach_sim": p_coach_side,
+                    "environment": env,
+                    "env_base_rate": env_base_rate_est,
+                    "wind_mph": wind_mph,
+                    "game_spine": unified_eval,
+                }
+            )
             cand = SniperCandidate(
                 game_id=str(g["game_id"]),
                 matchup=str(g["matchup"]),
                 market="SPREAD",
                 selection=f"{tm_lbl} {ln_lbl}",
-                american_odds=-110.0,
-                p_mean=round(p_m, 4),
-                p_low_90=round(p_lo, 4),
-                p_high_90=round(p_hi, 4),
-                market_fair_prob=0.5238,
+                american_odds=side_am,
+                p_mean=round(float(play_spine["p_mean"]), 4),
+                p_low_90=round(float(play_spine["p_low_90"]), 4),
+                p_high_90=round(float(play_spine["p_high_90"]), 4),
+                market_fair_prob=round(float(play_spine["market_fair_prob"]), 4),
                 environment=env,
             )
             verdict = evaluate_sniper_candidate(cand, max_claimed_edge=0.12, min_low_ci_edge=0.015)
+            both_ok = bool(verdict["approved"] and play_spine["approved"])
             side_checks.append({
                 "side": side_lbl,
                 "selection": cand.selection,
@@ -1259,13 +1365,18 @@ def build_week12_sunday_sniper_card(
                 "p_low_90": cand.p_low_90,
                 "p_high_90": cand.p_high_90,
                 **verdict,
+                "approved": both_ok,
+                "canonical_spine_decision": play_spine["decision"],
+                "canonical_spine_vetoes": play_spine["vetoes"],
+                "ml_origin_against_candidate": play_spine["ml_origin_against_candidate"],
             })
-            if verdict["approved"]:
+            if both_ok:
                 if game_approved is None or cand.p_low_90 > game_approved[0].p_low_90:
                     game_approved = (
                         cand,
                         {
                             "line": line_val,
+                            "american_odds": side_am,
                             "commence_time_utc": commence_utc,
                             "environment": env,
                             "jev_status": jev_ans.get("status"),
@@ -1281,18 +1392,6 @@ def build_week12_sunday_sniper_card(
         proj_total = round(total_line + float(wx["expected_total_drop_pts"]) + jev_tot_delta, 2)
         prob_shift_pts = (p_home - 0.50) * 13.5
         proj_home_margin = round(spread + prob_shift_pts, 2)
-
-        unified_eval = evaluate_game_on_canonical_unified_spine(
-            {
-                "away_team": at,
-                "home_team": ht,
-                "gameday": g.get("gameday"),
-                "commence_time_utc": commence_utc,
-                "week": 12,
-                "engine1_sniper_prob": round(p_home, 4),
-                "feature_bindings": spine_feats,
-            }
-        )
 
         evaluations.append({
             "game_id": g["game_id"],
@@ -1364,7 +1463,7 @@ def build_week12_sunday_sniper_card(
             "market": "SPREAD",
             "selection": cand.selection,
             "line": meta["line"],
-            "american_odds": -110,
+            "american_odds": int(round(float(meta.get("american_odds") or -110))),
             "grade": grade,
             "tier": tier,
             "confidence": f"{conf_int}/100",

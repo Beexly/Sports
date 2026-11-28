@@ -5,6 +5,23 @@ next role must do.
 
 ---
 
+## 2026-11-28 (Continuous Multi-Grain Snap/Play/Game Loop, Rules 106-107, 15-Invariant Strict Gate, Week 12 Sunday Re-Seal)
+
+- **What changed**:
+  - Built `intelligence/engine/continuous_multigrain_learning_loop.py` (`predict_presnap_state_distribution`, chronological `grade_completed_game_snaps_and_plays`, bounded `+/-0.08` idempotent Empirical-Bayes updates via `update_multigrain_empirical_bayes_priors`, and `load_team_multigrain_posterior`) with zero hindsight leakage.
+  - Wired Friday afternoon `black_friday` / `sat` window classification and chronological snap/play/game grading into `scripts/ops/run_post_window_settlement_and_autopsy.py`; ran live on Week 12 (`season=2026 week=12 window=all`), grading 5 completed games (`703` snaps) into `data/calibration/multigrain_snap_play_game_priors_2026.json` and `brain/feeds/2026-11-28/post_window_autopsy_2026_w12_all.jsonl`.
+  - Encoded Rule 106 (`RULE_106_ML_ORIGIN_CONFLICT_ON_SPREAD_VETO`) in `intelligence/engine/unified_stack_orchestrator.py`, wired `multigrain_team_posteriors` and `evaluate_play_on_canonical_spine()` in `intelligence/engine/canonical_unified_engine.py`, and updated `scripts/ops/build_week12_sunday_sniper_card.py` with live ESPN `pickcenter` DraftKings ML/spread quotes, Stage-0 `confirmed_qb1` filtering, and canonical spine gating.
+  - Updated `scripts/ops/run_gameday_cadence_pipeline.py` (scoreboard fallback, `post_window_trigger_utc`/`post_window_steps`, Step 5 `--strict` gate, `--post-window` CLI mode), `scripts/ops/register_gameday_cadence_tasks.ps1` (`Kickoff + 240m` post-window autopsy tasks + `--strict` closing gate), `scripts/ops/run_pregame_consistency_gate.py` (blocking `inv_15_multigrain_snap_play_game_learning_loop`), `data/engine/lessons_learned_permanent_ledger.jsonl` (Rules 106-107), `data/ops/gameday_cadence_schedule_s2026_w12.json` (`8` windows), `master_module_accountability_registry.py` (`1,149/1,149`), and `master_alignment_registry.py`.
+- **What was proven**:
+  - Live Week 12 Sunday sniper re-seal approved `NE -3` (`-101`, `p_mean=0.5636`, `p_low_90=0.5403`, `p_high_90=0.5871`, `edge=0.083`, `10 PASS`) and cleared strict pre-game gate invariants with zero duplicate QB1 violations and zero ungraded completed events.
+  - Verified full 15-invariant strict gate, full Python test suite, structure/dossier consistency audits, web/mobile trust gates, and TypeScript check cleanly on `main`.
+- **What was NOT done**:
+  - Scheduled Tasks registration (`register_gameday_cadence_tasks.ps1 -Execute`) was left in dry-run safe mode in code without modifying Windows Task Scheduler state directly from CLI.
+- **Next role must do**:
+  - Keep post-window settlement (`run_gameday_cadence_pipeline.py --post-window <win>`) firing after each kickoff window so `inv_15` stays satisfied across Sunday Early, Sunday Late, SNF, and MNF.
+
+---
+
 ## 2026-11-28 (Sanitized `intel/2026-11-27-plus` Import, Rules 103-105, Crawl Hub + `gse_quality.csv`, Workflow Consolidation)
 
 - **What changed**:

@@ -990,6 +990,102 @@ def inv_14_full_1102_module_accountability_and_zero_syntax_errors(repo_root: Pat
     }
 
 
+def inv_15_multigrain_snap_play_game_learning_loop(
+    repo_root: Path,
+    season: int,
+    week: int,
+) -> Dict[str, Any]:
+    """Invariant 15: Verify continuous snap/play/game Empirical-Bayes priors and zero ungraded finals."""
+    priors_p = repo_root / "data" / "calibration" / f"multigrain_snap_play_game_priors_{int(season)}.json"
+    if not priors_p.is_file():
+        return {
+            "id": "inv_15_multigrain_snap_play_game_learning_loop",
+            "passed": False,
+            "blocking": True,
+            "advisories": ["MISSING_MULTIGRAIN_PRIORS"],
+            "details": {"missing": [priors_p.name]},
+        }
+    try:
+        doc = json.loads(priors_p.read_text(encoding="utf-8"))
+    except Exception:
+        return {
+            "id": "inv_15_multigrain_snap_play_game_learning_loop",
+            "passed": False,
+            "blocking": True,
+            "advisories": ["CORRUPT_MULTIGRAIN_PRIORS_JSON"],
+            "details": {"path": priors_p.name},
+        }
+
+    schema_ok = str(doc.get("schema") or "") == "gse.multigrain_snap_play_game_priors.v1"
+    games_graded = int(doc.get("games_graded") or 0)
+    snaps_graded = int(doc.get("total_snaps_graded") or 0)
+    graded_ids = [str(x) for x in (doc.get("graded_event_ids") or [])]
+    dup_ids = len(graded_ids) != len(set(graded_ids))
+
+    delta_violations: List[str] = []
+    teams = doc.get("teams") or {}
+    for tm, row in teams.items():
+        if not isinstance(row, dict):
+            continue
+        for k in (
+            "pass_rate_delta",
+            "explosive_delta",
+            "disruption_delta",
+            "fourth_down_aggression_delta",
+            "game_residual_shrinkage",
+        ):
+            val = float(row.get(k) or 0.0)
+            if abs(val) > 0.08 + 1e-6:
+                delta_violations.append(f"{tm}:{k}={val}")
+
+    ungraded_finals: List[str] = []
+    sb_p = repo_root / "data" / "engine" / f"espn_{int(season)}_week{int(week)}_scoreboard.json"
+    if sb_p.is_file():
+        try:
+            sb_doc = json.loads(sb_p.read_text(encoding="utf-8"))
+            graded_set = set(graded_ids)
+            for ev in (sb_doc.get("events") or []):
+                st_name = str(((ev.get("status") or {}).get("type") or {}).get("name") or "")
+                ev_id = str(ev.get("id") or "").strip()
+                if st_name == "STATUS_FINAL" and ev_id and ev_id not in graded_set:
+                    ungraded_finals.append(ev_id)
+        except Exception:
+            pass
+
+    advisories: List[str] = []
+    if not schema_ok or games_graded < 1 or snaps_graded < 50:
+        advisories.append(f"INSUFFICIENT_MULTIGRAIN_SNAP_CORPUS:games={games_graded},snaps={snaps_graded}")
+    if dup_ids:
+        advisories.append("DUPLICATE_GRADED_EVENT_IDS_IN_PRIORS")
+    if delta_violations:
+        advisories.append(f"UNBOUNDED_MULTIGRAIN_POSTERIOR:{delta_violations[:5]}")
+    if ungraded_finals:
+        advisories.append(f"UNGRADED_COMPLETED_EVENTS_NEED_AUTOPSY:{ungraded_finals[:10]}")
+
+    passed = (
+        schema_ok
+        and games_graded >= 1
+        and snaps_graded >= 50
+        and not dup_ids
+        and len(delta_violations) == 0
+        and len(ungraded_finals) == 0
+    )
+    return {
+        "id": "inv_15_multigrain_snap_play_game_learning_loop",
+        "passed": passed,
+        "blocking": True,
+        "advisories": advisories,
+        "details": {
+            "games_graded": games_graded,
+            "total_snaps_graded": snaps_graded,
+            "teams_count": len(teams),
+            "duplicate_event_ids": dup_ids,
+            "delta_violations": delta_violations,
+            "ungraded_completed_events": ungraded_finals,
+        },
+    }
+
+
 def run_pregame_consistency_gate(
     repo_root: Path = REPO_ROOT,
     *,
@@ -1002,7 +1098,7 @@ def run_pregame_consistency_gate(
     output_path: Optional[Path] = None,
     now_utc: Optional[datetime] = None,
 ) -> Dict[str, Any]:
-    """Execute all 14 pre-game consistency invariants and write cryptographic audit receipt."""
+    """Execute all 15 pre-game consistency invariants and write cryptographic audit receipt."""
     manifest_doc, card_doc = load_active_card_and_manifest(repo_root)
     active_matchups = [
         str(sp.get("matchup") or "")
@@ -1034,8 +1130,9 @@ def run_pregame_consistency_gate(
     r12 = inv_12_equation_dedup_and_oos_truth_audit(repo_root)
     r13 = inv_13_full_21419_equation_accountability(repo_root)
     r14 = inv_14_full_1102_module_accountability_and_zero_syntax_errors(repo_root)
+    r15 = inv_15_multigrain_snap_play_game_learning_loop(repo_root, season, week)
 
-    invariants = [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14]
+    invariants = [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15]
     blocking_failures = [inv["id"] for inv in invariants if (not inv["passed"]) and inv["blocking"]]
     nonblocking_warnings = [inv["id"] for inv in invariants if (not inv["passed"]) and (not inv["blocking"])]
     all_advisories = [adv for inv in invariants for adv in (inv.get("advisories") or [])]

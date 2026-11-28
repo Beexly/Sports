@@ -20,8 +20,14 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from intelligence.engine.continuous_multigrain_learning_loop import (
+    load_team_multigrain_posterior,
+)
 from intelligence.engine.stranded_modules_dynamic_bridge import (
     evaluate_rescued_signal_modules,
+)
+from intelligence.engine.unified_stack_orchestrator import (
+    evaluate_unified_stack_play,
 )
 from intelligence.equations.full_21419_equation_accountability_engine import (
     evaluate_canonical_271_shape_features,
@@ -167,6 +173,23 @@ def evaluate_game_on_canonical_unified_spine(
     rescued_res = evaluate_rescued_signal_modules(game_ctx, repo_root=repo_root)
     dossier_probe = _lookup_connected_dossier_prob(away, home, week, repo_root=repo_root)
 
+    priors_path = repo_root / "data" / "calibration" / "multigrain_snap_play_game_priors_2026.json"
+    aw_mg = load_team_multigrain_posterior(away, priors_path=priors_path)
+    hm_mg = load_team_multigrain_posterior(home, priors_path=priors_path)
+    mg_home_nudge = round(
+        max(
+            -0.03,
+            min(
+                0.03,
+                0.15 * (hm_mg["pass_rate_delta"] - aw_mg["pass_rate_delta"])
+                + 0.25 * (hm_mg["explosive_delta"] - aw_mg["explosive_delta"])
+                - 0.20 * (hm_mg["disruption_delta"] - aw_mg["disruption_delta"])
+                + 0.50 * (hm_mg["game_residual_shrinkage"] - aw_mg["game_residual_shrinkage"]),
+            ),
+        ),
+        6,
+    )
+
     p1 = float(game_ctx.get("engine1_sniper_prob", 0.52) or 0.52)
     p2 = dossier_probe.get("connected_home_cover_prob") if game_ctx.get("engine2_connected_prob") is None else game_ctx.get("engine2_connected_prob")
     p3 = game_ctx.get("engine3_web_signal_prob")
@@ -202,11 +225,90 @@ def evaluate_game_on_canonical_unified_spine(
         "rescued_modules": rescued_res,
         "connected_dossier_crosscheck": dossier_probe,
         "three_engine_arbiter": arbiter,
+        "multigrain_team_posteriors": {
+            "away": aw_mg,
+            "home": hm_mg,
+            "net_home_prob_nudge": mg_home_nudge,
+        },
         "microstructure_policy": {
             "steam_execution_role": STEAM_EXECUTION_ROLE,
             "action_network_splits_status": splits_policy["epistemic_status"],
             "sgp_max_correlation_tax": sgp_policy["max_correlation_tax"],
         },
+    }
+
+
+def evaluate_play_on_canonical_spine(
+    play_ctx: Dict[str, Any],
+    *,
+    repo_root: Path = REPO_ROOT,
+) -> Dict[str, Any]:
+    """Evaluate a candidate side/play end-to-end through canonical spine, multigrain priors, and Rules firewall."""
+    game_spine = play_ctx.get("game_spine")
+    if not isinstance(game_spine, dict):
+        game_spine = evaluate_game_on_canonical_unified_spine(play_ctx, repo_root=repo_root)
+
+    cand_side = str(play_ctx.get("candidate_side") or "HOME").upper()
+    mg_info = game_spine.get("multigrain_team_posteriors") or {}
+    mg_home_nudge = float(mg_info.get("net_home_prob_nudge") or 0.0)
+    side_mg_nudge = mg_home_nudge if cand_side == "HOME" else (-mg_home_nudge if cand_side == "AWAY" else 0.0)
+
+    p_raw = _clamp_p(float(play_ctx.get("p_situational_raw", 0.52)) + side_mg_nudge)
+    p_lo = play_ctx.get("p_sit_low_90")
+    p_hi = play_ctx.get("p_sit_high_90")
+    if p_lo is not None:
+        p_lo = _clamp_p(float(p_lo) + side_mg_nudge)
+    if p_hi is not None:
+        p_hi = _clamp_p(float(p_hi) + side_mg_nudge)
+
+    play_eval = evaluate_unified_stack_play(
+        game_id=str(play_ctx.get("game_id") or ""),
+        matchup=str(play_ctx.get("matchup") or ""),
+        market=str(play_ctx.get("market") or "SPREAD"),
+        selection=str(play_ctx.get("selection") or ""),
+        candidate_side=cand_side,
+        side_american=float(play_ctx.get("side_american") or -110.0),
+        opp_american=float(play_ctx.get("opp_american") or -110.0),
+        p_situational_raw=p_raw,
+        p_sit_low_90=p_lo,
+        p_sit_high_90=p_hi,
+        p_coach_sim=play_ctx.get("p_coach_sim"),
+        p_coach_low_90=play_ctx.get("p_coach_low_90"),
+        p_coach_high_90=play_ctx.get("p_coach_high_90"),
+        posted_home_spread=play_ctx.get("posted_home_spread"),
+        market_total=float(play_ctx.get("market_total") or 44.0),
+        ml_home_american=play_ctx.get("ml_home_american"),
+        ml_away_american=play_ctx.get("ml_away_american"),
+        environment=str(play_ctx.get("environment") or "outdoor"),
+        roster_fresh_verified=bool(play_ctx.get("roster_fresh_verified", True)),
+        env_base_rate=play_ctx.get("env_base_rate"),
+        inactives_age_minutes=play_ctx.get("inactives_age_minutes"),
+        enforce_t90_freshness=bool(play_ctx.get("enforce_t90_freshness", False)),
+        wind_mph=float(play_ctx.get("wind_mph") or 0.0),
+        precipitation_active=bool(play_ctx.get("precipitation_active", False)),
+        home_rush_script_lean=bool(play_ctx.get("home_rush_script_lean", False)),
+        max_claimed_edge=float(play_ctx.get("max_claimed_edge", 0.12)),
+        min_low_ci_edge=float(play_ctx.get("min_low_ci_edge", 0.015)),
+    )
+
+    l3 = play_eval.get("layer3_coach_mind_fusion") or {}
+    l1 = play_eval.get("layer1_book_baseline") or {}
+    l4 = play_eval.get("layer4_lessons_firewall") or {}
+    return {
+        "schema": "gse.canonical_play_spine.v1",
+        "approved": bool(play_eval.get("approved", False)),
+        "decision": play_eval.get("decision"),
+        "p_mean": float(l3["p_mean"]) if l3.get("p_mean") is not None else p_raw,
+        "p_low_90": float(l3["p_low_90"]) if l3.get("p_low_90") is not None else p_raw,
+        "p_high_90": float(l3["p_high_90"]) if l3.get("p_high_90") is not None else p_raw,
+        "market_fair_prob": float(l1.get("shin_p_fair") or 0.5238),
+        "kelly_fraction": float(play_eval.get("kelly_fraction") or 0.0),
+        "vetoes": list(l4.get("vetoes") or []),
+        "warnings": list(l4.get("warnings") or []),
+        "ml_origin_against_candidate": bool(l1.get("ml_origin_against_candidate", False)),
+        "multigrain_team_posteriors": mg_info,
+        "unified_play_eval": play_eval,
+        "game_spine": game_spine,
     }
 
 

@@ -3,7 +3,7 @@
   "season": 2026,
   "week": 12,
   "cadence_lead_minutes": 85,
-  "generated_utc": "2026-11-26T06:04:05Z",
+  "generated_utc": "2026-11-28T00:30:34Z",
   "windows_count": 8,
   "windows": [
     {
@@ -14,6 +14,8 @@
       "cadence_t_minus_min": 85,
       "cadence_trigger_utc": "2026-11-26T16:05:00Z",
       "cadence_trigger_ct": "2026-11-26 10:05 CT",
+      "post_window_trigger_utc": "2026-11-26T21:30:00Z",
+      "post_window_trigger_ct": "2026-11-26 15:30 CT",
       "matchups": [
         {
           "away": "CHI",
@@ -24,7 +26,11 @@
         "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
         "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
         "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
-        "scripts/guardrails/connected-workflow-dossier-guard.py"
+        "scripts/guardrails/connected-workflow-dossier-guard.py",
+        "scripts/ops/run_pregame_consistency_gate.py --season 2026 --week 12 --phase t90m_lock --write-clv-snapshot --strict"
+      ],
+      "post_window_steps": [
+        "scripts/ops/run_post_window_settlement_and_autopsy.py --season 2026 --week 12 --window all"
       ]
     },
     {
@@ -35,6 +41,8 @@
       "cadence_t_minus_min": 85,
       "cadence_trigger_utc": "2026-11-26T20:05:00Z",
       "cadence_trigger_ct": "2026-11-26 14:05 CT",
+      "post_window_trigger_utc": "2026-11-27T01:30:00Z",
+      "post_window_trigger_ct": "2026-11-26 19:30 CT",
       "matchups": [
         {
           "away": "PHI",
@@ -45,7 +53,11 @@
         "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
         "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
         "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
-        "scripts/guardrails/connected-workflow-dossier-guard.py"
+        "scripts/guardrails/connected-workflow-dossier-guard.py",
+        "scripts/ops/run_pregame_consistency_gate.py --season 2026 --week 12 --phase t90m_lock --write-clv-snapshot --strict"
+      ],
+      "post_window_steps": [
+        "scripts/ops/run_post_window_settlement_and_autopsy.py --season 2026 --week 12 --window all"
       ]
     },
     {
@@ -56,6 +68,8 @@
       "cadence_t_minus_min": 85,
       "cadence_trigger_utc": "2026-11-26T23:55:00Z",
       "cadence_trigger_ct": "2026-11-26 17:55 CT",
+      "post_window_trigger_utc": "2026-11-27T05:20:00Z",
+      "post_window_trigger_ct": "2026-11-26 23:20 CT",
       "matchups": [
         {
           "away": "KC",
@@ -66,7 +80,11 @@
         "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
         "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
         "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
-        "scripts/guardrails/connected-workflow-dossier-guard.py"
+        "scripts/guardrails/connected-workflow-dossier-guard.py",
+        "scripts/ops/run_pregame_consistency_gate.py --season 2026 --week 12 --phase t90m_lock --write-clv-snapshot --strict"
+      ],
+      "post_window_steps": [
+        "scripts/ops/run_post_window_settlement_and_autopsy.py --season 2026 --week 12 --window all"
       ]
     },
     {
@@ -77,6 +95,8 @@
       "cadence_t_minus_min": 85,
       "cadence_trigger_utc": "2026-11-27T18:35:00Z",
       "cadence_trigger_ct": "2026-11-27 12:35 CT",
+      "post_window_trigger_utc": "2026-11-28T00:00:00Z",
+      "post_window_trigger_ct": "2026-11-27 18:00 CT",
       "matchups": [
         {
           "away": "DEN",
@@ -87,7 +107,11 @@
         "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
         "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
         "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
-        "scripts/guardrails/connected-workflow-dossier-guard.py"
+        "scripts/guardrails/connected-workflow-dossier-guard.py",
+        "scripts/ops/run_pregame_consistency_gate.py --season 2026 --week 12 --phase t90m_lock --write-clv-snapshot --strict"
+      ],
+      "post_window_steps": [
+        "scripts/ops/run_post_window_settlement_and_autopsy.py --season 2026 --week 12 --window black_friday"
       ]
     },
     {
@@ -98,6 +122,8 @@
       "cadence_t_minus_min": 85,
       "cadence_trigger_utc": "2026-11-29T16:35:00Z",
       "cadence_trigger_ct": "2026-11-29 10:35 CT",
+      "post_window_trigger_utc": "2026-11-29T22:00:00Z",
+      "post_window_trigger_ct": "2026-11-29 16:00 CT",
       "matchups": [
         {
           "away": "NO",
@@ -128,7 +154,11 @@
         "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
         "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
         "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
-        "scripts/guardrails/connected-workflow-dossier-guard.py"
+        "scripts/guardrails/connected-workflow-dossier-guard.py",
+        "scripts/ops/run_pregame_consistency_gate.py --season 2026 --week 12 --phase t90m_lock --write-clv-snapshot --strict"
+      ],
+      "post_window_steps": [
+        "scripts/ops/run_post_window_settlement_and_autopsy.py --season 2026 --week 12 --window sun_early"
       ]
     },
     {
@@ -139,6 +169,8 @@
       "cadence_t_minus_min": 85,
       "cadence_trigger_utc": "2026-11-29T19:40:00Z",
       "cadence_trigger_ct": "2026-11-29 13:40 CT",
+      "post_window_trigger_utc": "2026-11-30T01:05:00Z",
+      "post_window_trigger_ct": "2026-11-29 19:05 CT",
       "matchups": [
         {
           "away": "NE",
@@ -157,7 +189,11 @@
         "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
         "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
         "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
-        "scripts/guardrails/connected-workflow-dossier-guard.py"
+        "scripts/guardrails/connected-workflow-dossier-guard.py",
+        "scripts/ops/run_pregame_consistency_gate.py --season 2026 --week 12 --phase t90m_lock --write-clv-snapshot --strict"
+      ],
+      "post_window_steps": [
+        "scripts/ops/run_post_window_settlement_and_autopsy.py --season 2026 --week 12 --window sun_late"
       ]
     },
     {
@@ -168,6 +204,8 @@
       "cadence_t_minus_min": 85,
       "cadence_trigger_utc": "2026-11-29T23:55:00Z",
       "cadence_trigger_ct": "2026-11-29 17:55 CT",
+      "post_window_trigger_utc": "2026-11-30T05:20:00Z",
+      "post_window_trigger_ct": "2026-11-29 23:20 CT",
       "matchups": [
         {
           "away": "LV",
@@ -178,7 +216,11 @@
         "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
         "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
         "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
-        "scripts/guardrails/connected-workflow-dossier-guard.py"
+        "scripts/guardrails/connected-workflow-dossier-guard.py",
+        "scripts/ops/run_pregame_consistency_gate.py --season 2026 --week 12 --phase t90m_lock --write-clv-snapshot --strict"
+      ],
+      "post_window_steps": [
+        "scripts/ops/run_post_window_settlement_and_autopsy.py --season 2026 --week 12 --window snf"
       ]
     },
     {
@@ -189,6 +231,8 @@
       "cadence_t_minus_min": 85,
       "cadence_trigger_utc": "2026-11-30T23:50:00Z",
       "cadence_trigger_ct": "2026-11-30 17:50 CT",
+      "post_window_trigger_utc": "2026-12-01T05:15:00Z",
+      "post_window_trigger_ct": "2026-11-30 23:15 CT",
       "matchups": [
         {
           "away": "CAR",
@@ -199,7 +243,11 @@
         "scripts/ops/build_live_stage0_truth.py --season 2026 --week 12",
         "scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week 12 --coach-first",
         "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
-        "scripts/guardrails/connected-workflow-dossier-guard.py"
+        "scripts/guardrails/connected-workflow-dossier-guard.py",
+        "scripts/ops/run_pregame_consistency_gate.py --season 2026 --week 12 --phase t90m_lock --write-clv-snapshot --strict"
+      ],
+      "post_window_steps": [
+        "scripts/ops/run_post_window_settlement_and_autopsy.py --season 2026 --week 12 --window mnf"
       ]
     }
   ]

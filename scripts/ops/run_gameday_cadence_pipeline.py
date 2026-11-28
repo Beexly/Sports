@@ -89,6 +89,27 @@ def _format_ct(dt_utc: datetime) -> str:
     return dt_ct.strftime("%Y-%m-%d %H:%M CT")
 
 
+def _window_id_to_autopsy_window(wid: str) -> str:
+    w = str(wid or "").upper()
+    if "TNF" in w:
+        return "tnf"
+    if "BLACK_FRIDAY" in w:
+        return "black_friday"
+    if "SAT" in w:
+        return "sat"
+    if "INTL" in w:
+        return "sun_intl"
+    if "SUNDAY_EARLY" in w:
+        return "sun_early"
+    if "SUNDAY_LATE" in w:
+        return "sun_late"
+    if "SNF" in w:
+        return "snf"
+    if "MNF" in w:
+        return "mnf"
+    return "all"
+
+
 def build_gameday_cadence_schedule(
     season: int = 2026,
     week: int = 12,
@@ -103,9 +124,11 @@ def build_gameday_cadence_schedule(
         for w_cfg in CANONICAL_WEEK12_WINDOWS:
             ko_dt = _iso_to_dt(w_cfg["kickoff_utc"])
             cadence_dt = ko_dt - timedelta(minutes=lead_minutes)
+            post_dt = ko_dt + timedelta(minutes=240)
             m_list = [dict(m) for m in (w_cfg.get("matchups") or [])]
             for m in m_list:
                 known_matchups.add((str(m["away"]).upper(), str(m["home"]).upper()))
+            autopsy_win = _window_id_to_autopsy_window(w_cfg["window_id"])
             windows.append({
                 "window_id": w_cfg["window_id"],
                 "slate_label": w_cfg["slate_label"],
@@ -114,28 +137,63 @@ def build_gameday_cadence_schedule(
                 "cadence_t_minus_min": lead_minutes,
                 "cadence_trigger_utc": cadence_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "cadence_trigger_ct": _format_ct(cadence_dt),
+                "post_window_trigger_utc": post_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "post_window_trigger_ct": _format_ct(post_dt),
                 "matchups": m_list,
                 "steps": [
                     f"scripts/ops/build_live_stage0_truth.py --season {season} --week {week}",
                     f"scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week {week} --coach-first",
                     "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
                     "scripts/guardrails/connected-workflow-dossier-guard.py",
-                    f"scripts/ops/run_pregame_consistency_gate.py --season {season} --week {week} --phase t90m_lock --write-clv-snapshot",
+                    f"scripts/ops/run_pregame_consistency_gate.py --season {season} --week {week} --phase t90m_lock --write-clv-snapshot --strict",
+                ],
+                "post_window_steps": [
+                    f"scripts/ops/run_post_window_settlement_and_autopsy.py --season {season} --week {week} --window {autopsy_win}",
                 ],
             })
 
+    stage0_events: list[tuple[str, str]] = []
     stage0_path = REPO_ROOT / "data" / "nflverse" / f"stage0_truth_s{season}_w{week}.json"
     if stage0_path.is_file():
         try:
             s0 = json.loads(stage0_path.read_text(encoding="utf-8"))
         except Exception:
             s0 = {}
-        dynamic_buckets: dict[str, list[tuple[datetime, str, str]]] = {}
         for ev in (s0.get("events") or []):
             if not isinstance(ev, dict):
                 continue
-            matchup_s = str(ev.get("matchup") or "").strip()
-            ko_raw = str(ev.get("kickoff_utc") or "").strip()
+            stage0_events.append((str(ev.get("matchup") or "").strip(), str(ev.get("kickoff_utc") or "").strip()))
+
+    sb_path = REPO_ROOT / "data" / "engine" / f"espn_{season}_week{week}_scoreboard.json"
+    if sb_path.is_file():
+        try:
+            sb_doc = json.loads(sb_path.read_text(encoding="utf-8"))
+        except Exception:
+            sb_doc = {}
+        for ev in (sb_doc.get("events") or []):
+            if not isinstance(ev, dict):
+                continue
+            ko_raw = str(ev.get("date") or "").strip()
+            comp = (ev.get("competitions") or [{}])[0]
+            aw, hm = "", ""
+            for c in (comp.get("competitors") or []):
+                ab = str((c.get("team") or {}).get("abbreviation") or "").strip().upper()
+                if ab == "LA":
+                    ab = "LAR"
+                elif ab == "WSH":
+                    ab = "WAS"
+                elif ab == "JAC":
+                    ab = "JAX"
+                if c.get("homeAway") == "home":
+                    hm = ab
+                else:
+                    aw = ab
+            if aw and hm and ko_raw:
+                stage0_events.append((f"{aw}@{hm}", ko_raw))
+
+    if stage0_events:
+        dynamic_buckets: dict[str, list[tuple[datetime, str, str]]] = {}
+        for matchup_s, ko_raw in stage0_events:
             if "@" not in matchup_s or not ko_raw:
                 continue
             parts = [p.strip().upper() for p in matchup_s.split("@", 1)]
@@ -154,6 +212,8 @@ def build_gameday_cadence_schedule(
                 target_id = f"W{week}_TNF"
             elif dt_ct.weekday() == 4:
                 target_id = f"W{week}_BLACK_FRIDAY"
+            elif dt_ct.weekday() == 5:
+                target_id = f"W{week}_SATURDAY"
             elif dt_ct.weekday() == 6 and dt_ct.hour < 14:
                 target_id = f"W{week}_SUNDAY_EARLY"
             elif dt_ct.weekday() == 6 and 14 <= dt_ct.hour < 18:
@@ -176,6 +236,8 @@ def build_gameday_cadence_schedule(
         for wid, items in sorted(dynamic_buckets.items(), key=lambda kv: min(x[0] for x in kv[1])):
             ko_dt = min(x[0] for x in items)
             cadence_dt = ko_dt - timedelta(minutes=lead_minutes)
+            post_dt = ko_dt + timedelta(minutes=240)
+            autopsy_win = _window_id_to_autopsy_window(wid)
             windows.append({
                 "window_id": wid,
                 "slate_label": wid.replace("_", " "),
@@ -184,13 +246,18 @@ def build_gameday_cadence_schedule(
                 "cadence_t_minus_min": lead_minutes,
                 "cadence_trigger_utc": cadence_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "cadence_trigger_ct": _format_ct(cadence_dt),
+                "post_window_trigger_utc": post_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "post_window_trigger_ct": _format_ct(post_dt),
                 "matchups": [{"away": aw, "home": hm} for _, aw, hm in items],
                 "steps": [
                     f"scripts/ops/build_live_stage0_truth.py --season {season} --week {week}",
                     f"scripts/ops/gse_connected_game_workflow.py --away <AWAY> --home <HOME> --week {week} --coach-first",
                     "scripts/ops/compile_official_confidence_card.py --dossier <DOSSIER_PATH>",
                     "scripts/guardrails/connected-workflow-dossier-guard.py",
-                    f"scripts/ops/run_pregame_consistency_gate.py --season {season} --week {week} --phase t90m_lock --write-clv-snapshot",
+                    f"scripts/ops/run_pregame_consistency_gate.py --season {season} --week {week} --phase t90m_lock --write-clv-snapshot --strict",
+                ],
+                "post_window_steps": [
+                    f"scripts/ops/run_post_window_settlement_and_autopsy.py --season {season} --week {week} --window {autopsy_win}",
                 ],
             })
 
@@ -213,7 +280,7 @@ def build_matchup_command_chain(
     week: int = 12,
     python_exe: str = sys.executable,
 ) -> list[list[str]]:
-    """Return the exact 4-step fail-closed command sequence for one NFL matchup."""
+    """Return the exact 5-step fail-closed command sequence for one NFL matchup."""
     aw = away.strip().upper()
     hm = home.strip().upper()
     dossier_rel = f"data/engine/connected_workflow_dossier_{aw.lower()}_{hm.lower()}_week{week}.json"
@@ -222,6 +289,7 @@ def build_matchup_command_chain(
         [python_exe, "scripts/ops/gse_connected_game_workflow.py", "--away", aw, "--home", hm, "--week", str(week), "--coach-first"],
         [python_exe, "scripts/ops/compile_official_confidence_card.py", "--dossier", dossier_rel],
         [python_exe, "scripts/guardrails/connected-workflow-dossier-guard.py"],
+        [python_exe, "scripts/ops/run_pregame_consistency_gate.py", "--season", str(season), "--week", str(week), "--phase", "t90m_lock", "--write-clv-snapshot", "--strict"],
     ]
 
 
@@ -281,7 +349,7 @@ def run_fail_closed_window_cadence(
         aw = str(m["away"]).strip().upper()
         hm = str(m["home"]).strip().upper()
         chain = build_matchup_command_chain(aw, hm, season=season, week=week, python_exe=python_exe)
-        for cmd in chain[1:]:
+        for cmd in chain[1:4]:
             executed.append(_run_cmd_step(step_num, cmd, dry_run=dry_run))
             step_num += 1
 
@@ -295,8 +363,9 @@ def run_fail_closed_window_cadence(
         "--phase",
         "t90m_lock",
         "--write-clv-snapshot",
+        "--strict",
     ]
-    executed.append(_run_cmd_step(step_num, gate_cmd, dry_run=dry_run))
+    window_gate_step = _run_cmd_step(step_num, gate_cmd, dry_run=dry_run)
 
     return {
         "window_id": window_id,
@@ -306,6 +375,36 @@ def run_fail_closed_window_cadence(
         "matchups": [f"{m['away']} @ {m['home']}" for m in matchups],
         "status": "DRY_RUN_PLANNED" if dry_run else "PASS_WINDOW_FAIL_CLOSED",
         "steps": executed,
+        "window_gate_step": window_gate_step,
+    }
+
+
+def run_post_window_autopsy_cadence(
+    post_window: str,
+    *,
+    season: int = 2026,
+    week: int = 12,
+    dry_run: bool = False,
+    python_exe: str = sys.executable,
+) -> dict[str, Any]:
+    """Run post-window snap/play/game settlement and Empirical-Bayes prior updates cleanly."""
+    cmd = [
+        python_exe,
+        "scripts/ops/run_post_window_settlement_and_autopsy.py",
+        "--season",
+        str(season),
+        "--week",
+        str(week),
+        "--window",
+        str(post_window).strip(),
+    ]
+    step = _run_cmd_step(1, cmd, dry_run=dry_run)
+    return {
+        "season": season,
+        "week": week,
+        "post_window": str(post_window).strip(),
+        "status": "DRY_RUN_PLANNED" if dry_run else "PASS_POST_WINDOW_AUTOPSY",
+        "steps": [step],
     }
 
 
@@ -316,10 +415,21 @@ def main() -> int:
     parser.add_argument("--away", default="", help="Away team abbreviation (e.g. CHI)")
     parser.add_argument("--home", default="", help="Home team abbreviation (e.g. DET)")
     parser.add_argument("--window-id", default="", help="Cadence window ID to run all matchups in window")
+    parser.add_argument("--post-window", default="", help="Run post-window settlement + snap/play/game learning autopsy (e.g. sun_early, all)")
     parser.add_argument("--schedule-plan", action="store_true", help="Build T-85m schedule plan JSON")
     parser.add_argument("--write-plan", action="store_true", help="Write data/ops/gameday_cadence_schedule_s{season}_w{week}.json")
     parser.add_argument("--dry-run", action="store_true", help="Plan commands without executing subprocesses")
     args = parser.parse_args()
+
+    if args.post_window:
+        res = run_post_window_autopsy_cadence(
+            args.post_window,
+            season=args.season,
+            week=args.week,
+            dry_run=args.dry_run,
+        )
+        print(json.dumps(res, indent=2, ensure_ascii=True))
+        return 0
 
     if args.schedule_plan or (not args.away and not args.home and not args.window_id):
         sched = build_gameday_cadence_schedule(season=args.season, week=args.week)

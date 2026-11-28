@@ -2,7 +2,8 @@ param(
     [switch]$Execute,
     [int]$Season = 2026,
     [int]$Week = 12,
-    [bool]$IncludePreGameGate = $true
+    [bool]$IncludePreGameGate = $true,
+    [bool]$IncludePostWindowAutopsy = $true
 )
 
 $ErrorActionPreference = "Stop"
@@ -36,13 +37,37 @@ foreach ($win in $Plan.windows) {
         $GateTaskName = "GSE-PreGameGate-T15m-S${Season}-W${Week}-$($win.window_id)"
         $KoLocal = [DateTime]::Parse($win.kickoff_utc).ToLocalTime()
         $CloseGateLocal = $KoLocal.AddMinutes(-15)
-        $CloseGateArgs = "scripts\ops\run_pregame_consistency_gate.py --season $Season --week $Week --phase t15m_close --write-clv-snapshot"
+        $CloseGateArgs = "scripts\ops\run_pregame_consistency_gate.py --season $Season --week $Week --phase t15m_close --write-clv-snapshot --strict"
         Write-Host " - $GateTaskName | TriggerLocal=$($CloseGateLocal.ToString('yyyy-MM-dd HH:mm')) | T-15m Closing CLV + Gate"
         if ($Execute) {
             $GateAction = New-ScheduledTaskAction -Execute "python" -Argument $CloseGateArgs -WorkingDirectory $RepoRoot
             $GateTrigger = New-ScheduledTaskTrigger -Once -At $CloseGateLocal
             $GateSettings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable
             Register-ScheduledTask -TaskName $GateTaskName -Action $GateAction -Trigger $GateTrigger -Settings $GateSettings -Force | Out-Null
+        }
+    }
+
+    if ($IncludePostWindowAutopsy) {
+        $PostTaskName = "GSE-PostWindowAutopsy-T240m-S${Season}-W${Week}-$($win.window_id)"
+        $KoLocal = [DateTime]::Parse($win.kickoff_utc).ToLocalTime()
+        $PostLocal = $KoLocal.AddMinutes(240)
+        $WidUpper = "$($win.window_id)".ToUpper()
+        $AutopsyWindow = if ($WidUpper -like "*TNF*") { "tnf" }
+            elseif ($WidUpper -like "*BLACK_FRIDAY*") { "black_friday" }
+            elseif ($WidUpper -like "*SAT*") { "sat" }
+            elseif ($WidUpper -like "*INTL*") { "sun_intl" }
+            elseif ($WidUpper -like "*SUNDAY_EARLY*") { "sun_early" }
+            elseif ($WidUpper -like "*SUNDAY_LATE*") { "sun_late" }
+            elseif ($WidUpper -like "*SNF*") { "snf" }
+            elseif ($WidUpper -like "*MNF*") { "mnf" }
+            else { "all" }
+        $PostArgs = "scripts\ops\run_post_window_settlement_and_autopsy.py --season $Season --week $Week --window $AutopsyWindow"
+        Write-Host " - $PostTaskName | TriggerLocal=$($PostLocal.ToString('yyyy-MM-dd HH:mm')) | Kickoff+240m Snap/Play/Game Autopsy ($AutopsyWindow)"
+        if ($Execute) {
+            $PostAction = New-ScheduledTaskAction -Execute "python" -Argument $PostArgs -WorkingDirectory $RepoRoot
+            $PostTrigger = New-ScheduledTaskTrigger -Once -At $PostLocal
+            $PostSettings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable
+            Register-ScheduledTask -TaskName $PostTaskName -Action $PostAction -Trigger $PostTrigger -Settings $PostSettings -Force | Out-Null
         }
     }
 }

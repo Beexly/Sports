@@ -23,12 +23,21 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from intelligence.engine.continuous_multigrain_learning_loop import (
+    DEFAULT_MULTIGRAIN_PRIORS_PATH,
+    grade_completed_game_snaps_and_plays,
+    update_multigrain_empirical_bayes_priors,
+)
+
 ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
 ESPN_SUMMARY_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary"
 
 
 def resolve_window_for_event(event: Dict[str, Any]) -> str:
-    """Classify ESPN event into canonical window: tnf, sun_intl, sun_early, sun_late, snf, mnf."""
+    """Classify ESPN event into canonical window: tnf, black_friday, sat, sun_intl, sun_early, sun_late, snf, mnf."""
     date_str = str(event.get("date") or "")
     if not date_str:
         return "sun_early"
@@ -42,8 +51,12 @@ def resolve_window_for_event(event: Dict[str, Any]) -> str:
 
     if weekday == 3:  # Thursday evening / Friday early UTC
         return "tnf"
-    elif weekday == 4 and hour_utc < 6.0:  # Thursday night game spilling into Friday 01:15 UTC
-        return "tnf"
+    elif weekday == 4:
+        if hour_utc < 6.0:  # Thursday night game spilling into Friday 01:15 UTC
+            return "tnf"
+        return "black_friday"
+    elif weekday == 5:  # Saturday slate
+        return "sat"
     elif weekday == 6:  # Sunday
         if hour_utc < 16.0:  # 9:30 AM EST (14:30 UTC) Munich / London
             return "sun_intl"
@@ -259,12 +272,39 @@ def _parse_espn_summary_boxscore(summary_json: Dict[str, Any]) -> Dict[str, Any]
     return {"teams": teams_out, "players": players_out}
 
 
+def _fetch_espn_summary_safe(event_id: str, timeout: float = 10.0) -> Optional[Dict[str, Any]]:
+    if not event_id:
+        return None
+    try:
+        url = f"{ESPN_SUMMARY_URL}?event={event_id}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 GSE-Autopsy/1.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return None
+
+
+def _extract_summary_weather(sum_json: Dict[str, Any]) -> Tuple[float, bool, bool]:
+    gi = sum_json.get("gameInfo") or {}
+    venue = gi.get("venue") or {}
+    is_dome = bool(venue.get("indoor", False))
+    wx = gi.get("weather") or {}
+    disp = str(wx.get("displayValue") or "").lower()
+    wind = 0.0
+    m = re.search(r"(\d+)\s*mph", disp)
+    if m:
+        wind = float(m.group(1))
+    precip = any(tok in disp for tok in ("rain", "snow", "shower", "sleet", "storm"))
+    return (0.0 if is_dome else wind), (False if is_dome else precip), is_dome
+
+
 def compare_game_against_dossier(
     game: Dict[str, Any],
     *,
     week: int,
     repo_root: Path = REPO_ROOT,
     fetch_boxscore: bool = True,
+    summary_json: Optional[Dict[str, Any]] = None,
 ) -> Optional[Dict[str, Any]]:
     """Compare completed game actuals (team + boxscore players) vs pregame dossier projections."""
     if not game.get("is_completed"):
@@ -309,15 +349,12 @@ def compare_game_against_dossier(
     proj_total = hm_pts_proj + aw_pts_proj
 
     box_parsed: Dict[str, Any] = {"teams": {}, "players": {}}
-    if fetch_boxscore and game.get("event_id"):
-        try:
-            url = f"{ESPN_SUMMARY_URL}?event={game['event_id']}"
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 GSE-Autopsy/1.0"})
-            with urllib.request.urlopen(req, timeout=10.0) as resp:
-                sum_json = json.loads(resp.read().decode("utf-8"))
-            box_parsed = _parse_espn_summary_boxscore(sum_json)
-        except Exception:
-            box_parsed = {"teams": {}, "players": {}}
+    if isinstance(summary_json, dict) and summary_json:
+        box_parsed = _parse_espn_summary_boxscore(summary_json)
+    elif fetch_boxscore and game.get("event_id"):
+        fetched_sum = _fetch_espn_summary_safe(str(game["event_id"]))
+        if fetched_sum:
+            box_parsed = _parse_espn_summary_boxscore(fetched_sum)
 
     tm_box = box_parsed.get("teams") or {}
     aw_act_box = tm_box.get(away) or {}
@@ -459,6 +496,7 @@ def synthesize_autopsy_learning_record(
     week: int,
     window: str,
     projection_autopsy: Optional[Dict[str, Any]] = None,
+    multigrain_snap_autopsy: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Generate a clean, structured trainer-ready learning loop record."""
     matchup = game["matchup"]
@@ -525,6 +563,8 @@ def synthesize_autopsy_learning_record(
     }
     if projection_autopsy is not None:
         rec_out["projection_autopsy"] = projection_autopsy
+    if multigrain_snap_autopsy is not None:
+        rec_out["multigrain_snap_autopsy"] = multigrain_snap_autopsy
     return rec_out
 
 
@@ -765,16 +805,52 @@ def run_post_window_settlement_and_autopsy(
     records: List[Dict[str, Any]] = []
     completed_count = 0
     pending_count = 0
+    priors_path = (
+        repo_root / "data" / "calibration" / f"multigrain_snap_play_game_priors_{int(season)}.json"
+        if repo_root != REPO_ROOT
+        else DEFAULT_MULTIGRAIN_PRIORS_PATH
+    )
+    total_snaps_graded_run = 0
+    snap_games_graded_run = 0
+    latest_priors_doc: Optional[Dict[str, Any]] = None
 
     out_file.parent.mkdir(parents=True, exist_ok=True)
     with out_file.open("w", encoding="utf-8") as fh:
         for gm in window_games:
             grading = grade_completed_game(gm)
+            sum_json: Optional[Dict[str, Any]] = None
+            mg_autopsy: Optional[Dict[str, Any]] = None
+            if gm.get("is_completed") and do_box and gm.get("event_id"):
+                sum_json = _fetch_espn_summary_safe(str(gm["event_id"]))
+                if sum_json:
+                    w_mph, precip, dome = _extract_summary_weather(sum_json)
+                    existing_teams = (
+                        json.loads(priors_path.read_text(encoding="utf-8")).get("teams")
+                        if priors_path.is_file()
+                        else None
+                    )
+                    mg_autopsy = grade_completed_game_snaps_and_plays(
+                        str(gm["event_id"]),
+                        sum_json,
+                        home_team=gm.get("home_team") or "",
+                        away_team=gm.get("away_team") or "",
+                        wind_mph=w_mph,
+                        precipitation_active=precip,
+                        is_dome=dome,
+                        team_priors=existing_teams,
+                    )
+                    total_snaps_graded_run += int(mg_autopsy.get("total_snaps_graded") or 0)
+                    if int(mg_autopsy.get("total_snaps_graded") or 0) > 0:
+                        snap_games_graded_run += 1
+                        if do_sync_corpus:
+                            latest_priors_doc = update_multigrain_empirical_bayes_priors(priors_path, mg_autopsy)
+
             proj_autopsy = compare_game_against_dossier(
                 gm,
                 week=week,
                 repo_root=repo_root,
                 fetch_boxscore=do_box,
+                summary_json=sum_json,
             )
             if gm["is_completed"]:
                 completed_count += 1
@@ -787,6 +863,7 @@ def run_post_window_settlement_and_autopsy(
                 week,
                 gm.get("detected_window") or window,
                 projection_autopsy=proj_autopsy,
+                multigrain_snap_autopsy=mg_autopsy,
             )
             records.append(rec)
             fh.write(json.dumps(rec, separators=(",", ":")) + "\n")
@@ -811,6 +888,13 @@ def run_post_window_settlement_and_autopsy(
         "feed_output_path": str(out_file),
         "records_written": len(records),
         "deduped_grading_corpus_rows": corpus_count,
+        "multigrain_snap_learning": {
+            "games_graded_in_run": snap_games_graded_run,
+            "snaps_graded_in_run": total_snaps_graded_run,
+            "priors_path": str(priors_path),
+            "total_games_in_priors": int((latest_priors_doc or {}).get("games_graded") or 0) if latest_priors_doc else None,
+            "total_snaps_in_priors": int((latest_priors_doc or {}).get("total_snaps_graded") or 0) if latest_priors_doc else None,
+        },
         "sniper_card_settlement": sniper_settlement,
         "mean_team_points_mae": (
             round(sum(a["team_points_mae"] for a in autopsy_games) / len(autopsy_games), 2)
@@ -847,7 +931,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument(
         "--window",
         default="sun_early",
-        choices=("tnf", "sun_intl", "sun_early", "sun_late", "snf", "mnf", "all"),
+        choices=("tnf", "black_friday", "sat", "sun_intl", "sun_early", "sun_late", "snf", "mnf", "all"),
         help="Target NFL kickoff window",
     )
     parser.add_argument("--scoreboard-path", default=None)

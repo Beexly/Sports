@@ -263,6 +263,7 @@ def evaluate_permanent_lessons_firewall(
     wind_mph: float = 0.0,
     precipitation_active: bool = False,
     home_rush_script_lean: bool = False,
+    ml_origin_against_candidate: bool = False,
 ) -> Dict[str, Any]:
     """Executable Permanent Lessons Firewall enforcing Rules 77-91 and Rule 103 programmatically."""
     vetoes: List[str] = []
@@ -347,6 +348,10 @@ def evaluate_permanent_lessons_firewall(
         and bool(home_rush_script_lean)
     ):
         vetoes.append("RULE_103_WEATHER_RUSH_SCRIPT_OVER_CONTRADICTION")
+
+    # Rule 106 (ML-origin vs spread alignment): Veto spread candidates fighting moneyline favorite/origin
+    if bool(ml_origin_against_candidate) and mkt_u in ("SPREAD", "ATS", "POINT_SPREAD"):
+        vetoes.append("RULE_106_ML_ORIGIN_CONFLICT_ON_SPREAD_VETO")
 
     return {
         "vetoes": tuple(vetoes),
@@ -481,6 +486,7 @@ def evaluate_unified_stack_play(
         wind_mph=wind_mph,
         precipitation_active=precipitation_active,
         home_rush_script_lean=home_rush_script_lean,
+        ml_origin_against_candidate=bool(layer1["ml_origin_against_candidate"]),
     )
 
     cand = SniperCandidate(

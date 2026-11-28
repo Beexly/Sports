@@ -1,20 +1,20 @@
 {
   "schema": "gse.master_1102_module_accountability_ledger.v1",
-  "generated_at_utc": "2026-11-28T00:01:48Z",
-  "total_intelligence_modules": 1148,
-  "accounted_modules": 1148,
+  "generated_at_utc": "2026-11-28T00:30:48Z",
+  "total_intelligence_modules": 1149,
+  "accounted_modules": 1149,
   "unclassified_modules": 0,
   "syntax_errors_count": 0,
   "syntax_errors": [],
   "reachability_counts": {
-    "live_spine": 203,
-    "connected_workflow": 250,
-    "mcp_server": 201,
-    "combined_static_ast": 270,
+    "live_spine": 204,
+    "connected_workflow": 252,
+    "mcp_server": 202,
+    "combined_static_ast": 271,
     "dynamic_bridge_loaded": 30
   },
   "lane_counts": {
-    "LANE_1_LIVE_SPINE_ACTIVE": 203,
+    "LANE_1_LIVE_SPINE_ACTIVE": 204,
     "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM": 67,
     "LANE_4_BRIDGED_SIGNAL_MODULES": 341,
     "LANE_5_OFFLINE_VISION_INGESTION_WAREHOUSE": 139,
@@ -1832,6 +1832,15 @@
       "bridged_dynamic": false
     },
     {
+      "path": "intelligence/engine/continuous_multigrain_learning_loop.py",
+      "lane": "LANE_1_LIVE_SPINE_ACTIVE",
+      "syntax_ok": true,
+      "reachable_live_spine": true,
+      "reachable_connected": true,
+      "reachable_mcp": true,
+      "bridged_dynamic": false
+    },
+    {
       "path": "intelligence/engine/master_alignment_registry.py",
       "lane": "LANE_1_LIVE_SPINE_ACTIVE",
       "syntax_ok": true,
@@ -1881,7 +1890,7 @@
       "lane": "LANE_1_LIVE_SPINE_ACTIVE",
       "syntax_ok": true,
       "reachable_live_spine": true,
-      "reachable_connected": false,
+      "reachable_connected": true,
       "reachable_mcp": true,
       "bridged_dynamic": false
     },
@@ -10355,5 +10364,5 @@
       "bridged_dynamic": false
     }
   ],
-  "ledger_sha256": "3a2de7b7fc3f25e0e245a09f54764d19accc76ff344cbe8fed30a3cfcbb35618"
+  "ledger_sha256": "4c418bd4c0ad0b8f14d6badc9a2835319bd483cae7e5ce5be60bf6b61a5a6bd6"
 }
