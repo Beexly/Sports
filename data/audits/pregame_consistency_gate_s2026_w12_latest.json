@@ -1,6 +1,6 @@
 {
   "schema": "gse.pregame_consistency_gate.v1",
-  "generated_at_utc": "2026-11-28T18:28:57Z",
+  "generated_at_utc": "2026-11-28T22:32:41Z",
   "season": 2026,
   "week": 12,
   "phase": "pre_slate",
@@ -12,7 +12,7 @@
   "blocking_failures": [],
   "nonblocking_advisory_flags": [],
   "advisories": [
-    "KEY_INACTIVE_EXPOSURE:2"
+    "KEY_INACTIVE_EXPOSURE:1"
   ],
   "expected_merkle_root": "d1fb79a9bedb23768ecbd3816856e35ecd95dbc71115602ef93f7c9448fbedb0",
   "invariants": {
@@ -31,7 +31,7 @@
       "passed": true,
       "blocking": false,
       "advisories": [
-        "KEY_INACTIVE_EXPOSURE:2"
+        "KEY_INACTIVE_EXPOSURE:1"
       ],
       "details": {
         "source": "live_espn_summary",
@@ -39,8 +39,7 @@
         "max_allowed_minutes": 1440.0,
         "matchups_checked": 1,
         "key_out_alerts": [
-          "NE@LAC:LAC:Brenen Thompson(WR)=Doubtful",
-          "NE@LAC:NE:Carlton Davis III(CB)=Out"
+          "NE@LAC:LAC:Brenen Thompson(WR)=Doubtful"
         ]
       }
     },
@@ -266,5 +265,5 @@
       }
     }
   },
-  "gate_receipt_sha256": "7151debb45a070b5ca53a17201de57f3ea9331a546c4f6aa98e95d856b844de7"
+  "gate_receipt_sha256": "306b87dc295de7683f14120a671cdaadd0f65275f0c773db639284a9d9e601c9"
 }

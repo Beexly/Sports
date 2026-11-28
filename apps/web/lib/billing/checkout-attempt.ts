@@ -113,6 +113,7 @@ export interface CheckoutAttemptDb {
         userId_activeClientIntentId: { userId: string; activeClientIntentId: string };
       };
     }): Promise<unknown>;
+    findFirst?(args: Record<string, unknown>): Promise<unknown>;
     updateMany(args: {
       where: Record<string, unknown>;
       data: Record<string, unknown>;
@@ -423,9 +424,10 @@ export async function getOrCreateCheckoutAttempt(
     );
   }
 
-  // Token-less or anonymous (userId === null) request: each one is its own intent;
-  // Postgres treats NULLs in @@unique([userId, activeClientIntentId]) as distinct.
-  if (!input.clientIntentId || !input.userId) {
+  // Token-less request (or anonymous store without findFirst support): each one
+  // is its own intent. When userId is null WITH clientIntentId and findFirst is
+  // available, dedup/conflict-check via (subjectUserId, activeClientIntentId).
+  if (!input.clientIntentId || (!input.userId && !dbc.checkoutAttempt.findFirst)) {
     const data = {
       ...buildCreateData(),
       activeClientIntentId: null,
@@ -444,24 +446,39 @@ export async function getOrCreateCheckoutAttempt(
     const data = buildCreateData();
     let created: unknown;
     let createdOk = false;
-    try {
-      created = await dbc.checkoutAttempt.create({ data });
-      createdOk = true;
-    } catch (err) {
-      if (!isUniqueConstraintViolation(err)) throw err;
+    let existingBeforeAnonymousInsert: unknown = null;
+    if (!input.userId && dbc.checkoutAttempt.findFirst) {
+      existingBeforeAnonymousInsert = await dbc.checkoutAttempt.findFirst({
+        where: {
+          subjectUserId,
+          activeClientIntentId: input.clientIntentId,
+        },
+      });
+    }
+    if (!existingBeforeAnonymousInsert) {
+      try {
+        created = await dbc.checkoutAttempt.create({ data });
+        createdOk = true;
+      } catch (err) {
+        if (!isUniqueConstraintViolation(err)) throw err;
+      }
     }
     if (createdOk) {
       return { attempt: assertDurablyCreated(created, data), reused: false };
     }
 
-    const existingRaw = await dbc.checkoutAttempt.findUnique({
-      where: {
-        userId_activeClientIntentId: {
-          userId: input.userId,
-          activeClientIntentId: input.clientIntentId,
-        },
-      },
-    });
+    const existingRaw =
+      existingBeforeAnonymousInsert ??
+      (input.userId
+        ? await dbc.checkoutAttempt.findUnique({
+            where: {
+              userId_activeClientIntentId: {
+                userId: input.userId,
+                activeClientIntentId: input.clientIntentId,
+              },
+            },
+          })
+        : null);
     if (!existingRaw) {
       // The competing row vanished between our create and fetch (e.g. it was
       // released by another expired-retry) — try to create again.

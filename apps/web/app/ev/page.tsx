@@ -167,7 +167,7 @@ export default async function EvScannerPage({
                   href="/packages"
                   className="inline-flex min-h-[46px] items-center justify-center rounded border border-[#FF4D2E] px-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#FF4D2E]/20"
                 >
-                  Sunday &amp; Slate Packs · $9–$39
+                  Sunday &amp; Slate Packs - $9-$39
                 </Link>
                 <Link
                   href="/pricing"

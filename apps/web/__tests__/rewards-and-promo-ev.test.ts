@@ -558,6 +558,35 @@ describe("HTTP routes: /api/rewards/referral & /api/rewards/credit-back", () => 
     expect(getText).not.toContain("friend.alpha@example.com");
     expect(getText).not.toContain("referrerone@gmail.com");
     expect(getText).toContain("f***@example.com");
+
+    // When GSE_REWARDS_API_KEY is configured, /api/rewards/referral enforces Bearer / x-api-key fail-closed
+    const prevRewardsKey = process.env["GSE_REWARDS_API_KEY"];
+    process.env["GSE_REWARDS_API_KEY"] = "test-rewards-key-99";
+    try {
+      const noAuthGet = await referralGet(
+        new Request(`http://localhost/api/rewards/referral?code=${regJson.code}`),
+      );
+      expect(noAuthGet.status).toBe(401);
+
+      const badAuthPost = await referralPost(
+        new Request("http://localhost/api/rewards/referral", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-api-key": "wrong-key" },
+          body: JSON.stringify({ action: "register", email: "authcheck@example.com" }),
+        }),
+      );
+      expect(badAuthPost.status).toBe(401);
+
+      const goodAuthGet = await referralGet(
+        new Request(`http://localhost/api/rewards/referral?code=${regJson.code}`, {
+          headers: { Authorization: "Bearer test-rewards-key-99" },
+        }),
+      );
+      expect(goodAuthGet.status).toBe(200);
+    } finally {
+      if (prevRewardsKey === undefined) delete process.env["GSE_REWARDS_API_KEY"];
+      else process.env["GSE_REWARDS_API_KEY"] = prevRewardsKey;
+    }
   });
 
   it("enforces fail-closed auth (503 unconfigured, 401 bad/missing bearer, IAP first) and idempotent credit-back mints", async () => {

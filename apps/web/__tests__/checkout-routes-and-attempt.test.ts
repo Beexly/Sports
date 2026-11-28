@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   >(),
   checkoutAttemptCreate: vi.fn<(args: { data: Record<string, unknown> }) => Promise<Record<string, unknown>>>(),
   checkoutAttemptFindUnique: vi.fn<(args: unknown) => Promise<unknown>>(),
+  checkoutAttemptFindFirst: vi.fn<(args: { where: Record<string, unknown> }) => Promise<unknown>>(),
   checkoutAttemptUpdateMany: vi.fn<(args: { where: Record<string, unknown>; data: Record<string, unknown> }) => Promise<{ count: number }>>(),
   requireDurableWriteStore: vi.fn<(capability: string) => void>(),
   DurableWriteStoreUnavailableError: class extends Error {
@@ -33,6 +34,7 @@ vi.mock("@sports/db", () => ({
     checkoutAttempt: {
       create: mocks.checkoutAttemptCreate,
       findUnique: mocks.checkoutAttemptFindUnique,
+      findFirst: mocks.checkoutAttemptFindFirst,
       updateMany: mocks.checkoutAttemptUpdateMany,
     },
   },
@@ -53,10 +55,25 @@ beforeEach(() => {
   mocks.sessionsCreate.mockReset();
   mocks.checkoutAttemptCreate.mockReset();
   mocks.checkoutAttemptFindUnique.mockReset();
+  mocks.checkoutAttemptFindFirst.mockReset();
   mocks.checkoutAttemptUpdateMany.mockReset();
   mocks.requireDurableWriteStore.mockReset();
 
-  mocks.checkoutAttemptCreate.mockImplementation(async ({ data }) => ({ ...data }));
+  const storedRows: Record<string, unknown>[] = [];
+  mocks.checkoutAttemptCreate.mockImplementation(async ({ data }) => {
+    const row = { ...data, updatedAt: new Date() };
+    storedRows.push(row);
+    return row;
+  });
+  mocks.checkoutAttemptFindFirst.mockImplementation(async ({ where }) => {
+    return (
+      storedRows.find(
+        (r) =>
+          r.subjectUserId === where.subjectUserId &&
+          r.activeClientIntentId === where.activeClientIntentId,
+      ) ?? null
+    );
+  });
   mocks.checkoutAttemptUpdateMany.mockResolvedValue({ count: 1 });
 });
 
@@ -178,5 +195,60 @@ describe("Stage-1 CF-32 checkout guards: /api/packages/checkout & CheckoutAttemp
     expect(outcomeUpdate.status).toBe("AMBIGUOUS");
     expect(outcomeUpdate.lastOutcomeClass).toBe("AMBIGUOUS_NETWORK_OUTCOME");
     expect(outcomeUpdate).not.toHaveProperty("activeClientIntentId");
+  });
+
+  it("reuses the existing CheckoutAttempt and Stripe idempotencyKey on duplicate clientIntentId retries and rejects changed params with 409", async () => {
+    process.env.STRIPE_SECRET_KEY = "sk_test_durable_attempt_key_12345";
+    mocks.sessionsCreate.mockResolvedValue({
+      id: "cs_test_pkg_dup_1",
+      url: "https://checkout.stripe.com/c/pay/cs_test_pkg_dup_1",
+    });
+    const intentUuid = "11111111-2222-4333-8444-555555555555";
+
+    const firstRes = await packagesCheckoutPost(
+      new Request("https://www.galaxysportsedge.com/api/packages/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          packageSlug: "sunday-nfl-5pct-slate",
+          email: "repeat-buyer@example.com",
+          clientIntentId: intentUuid,
+        }),
+      }),
+    );
+    expect(firstRes.status).toBe(200);
+    const firstBody = (await firstRes.json()) as { checkoutAttemptId: string };
+
+    const retryRes = await packagesCheckoutPost(
+      new Request("https://www.galaxysportsedge.com/api/packages/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          packageSlug: "sunday-nfl-5pct-slate",
+          email: "repeat-buyer@example.com",
+          clientIntentId: intentUuid,
+        }),
+      }),
+    );
+    expect(retryRes.status).toBe(200);
+    const retryBody = (await retryRes.json()) as { checkoutAttemptId: string };
+    expect(retryBody.checkoutAttemptId).toBe(firstBody.checkoutAttemptId);
+    expect(mocks.checkoutAttemptCreate).toHaveBeenCalledTimes(1);
+    expect(mocks.sessionsCreate.mock.calls[1]![1]?.idempotencyKey).toBe(
+      mocks.sessionsCreate.mock.calls[0]![1]?.idempotencyKey,
+    );
+
+    const changedRes = await packagesCheckoutPost(
+      new Request("https://www.galaxysportsedge.com/api/packages/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          packageSlug: "sgp-correlation-basket",
+          email: "repeat-buyer@example.com",
+          clientIntentId: intentUuid,
+        }),
+      }),
+    );
+    expect(changedRes.status).toBe(409);
   });
 });

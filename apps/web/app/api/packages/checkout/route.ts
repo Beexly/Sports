@@ -535,12 +535,25 @@ export async function POST(req: Request) {
         { idempotencyKey },
       );
       if (attempt) {
-        await bindCheckoutSessionToAttempt(
+        const bound = await bindCheckoutSessionToAttempt(
           db as unknown as CheckoutAttemptDb,
           attempt.id,
           session.id,
           null,
-        ).catch(() => false);
+        ).catch((bindErr: unknown) => {
+          const message = bindErr instanceof Error ? bindErr.message : "unknown";
+          console.error(
+            `[INCIDENT][packages-checkout] failed to bind session ${session.id} to attempt ` +
+              `${attempt.id} — repair job will reconcile: ${message}`,
+          );
+          return false;
+        });
+        if (!bound) {
+          console.warn(
+            `[packages-checkout] session ${session.id} not bound to attempt ${attempt.id} ` +
+              `(repair/webhook reconciliation owns it)`,
+          );
+        }
       }
       const targetUrl =
         session.url ||
