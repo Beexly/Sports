@@ -1457,3 +1457,25 @@ items present. Running corpus total: 14,613 records.
   Motif spot-verified: 10 lines, 16 keys in canonical
   order, 0 em/en dashes, headline items present.
   Running corpus total: 15,286 records.
+
+## Delta 2026-11-28 X AM (landed 2026-11-28 morning CT)
+
+- File: delta-2026-11-28-x-am.jsonl (40 records, 45,148 B)
+- Lane: x-for-you. Source report:
+  x-for-you-sweep/reports/2026-11-28-AM.md.
+- All 40 ID-keyed; 39 duplicates skipped - every one
+  already landed by the 2026-11-27 X PM conversion
+  (the AM run's prose-based dedup universe missed
+  them; process gap flagged to Garrett).
+- Verdicts: TEST 17, INVENTORIED 14, LEARN-ONLY 6,
+  WATCH 1, plus 2 compound verdicts as printed.
+- Strongest: K-Dense scientific-agent-skills repo
+  (MIT, 58,789 stars, GitHub-API verified); QB-
+  behavior cluster (14-metric panel, drop/penalty-
+  adjusted production, quick-throw share, Nix
+  splits); explosive-pass matchup JAX/TEN (Sunday
+  deadline test); MatchQuarters Under Front scheme-
+  drift. True unique after this delta: 15,325. Motif
+  spot-verified: 40 lines, 16 keys in canonical
+  order, 0 em/en dashes, headline items present.
+  Running corpus total: 15,326 records.
