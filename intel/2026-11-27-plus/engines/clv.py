@@ -54,6 +54,12 @@ def record(args):
     kept = 0
     with open(OPEN, "a") as f:
         for r in bet:
+            # record the best price available right now, so take and close share one basis
+            try:
+                cur = fetch_current(r["sport"], r["date"], r["event"])
+            except Exception:
+                cur = {}
+            r["odds"] = cur.get((r["market"], r["side"]), r["odds"])
             f.write(json.dumps({"sport": r["sport"], "date": r["date"], "event": r["event"],
                                 "market": r["market"], "side": r["side"], "taken": r["odds"],
                                 "fair_at_take": r.get("fair"), "stamp": int(time.time())}) + "\n")
