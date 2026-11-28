@@ -77,3 +77,24 @@ beat it. That inverts the deployment order: play the model on NCAAF, keep NBA on
 single blended number as if it applied to both.
 
 ECE 0.0186; skill still concentrates at the extremes (0.0–0.2: 0.2411 vs 0.3058; 0.8–1.0: 0.2282 vs 0.2828).
+
+## Per-sport fits — the blend was the problem
+
+Fitting one model per sport on the same rows, same holdout, removes the cancellation:
+
+| sport | n | model Brier | market Brier | hit | verdict |
+|---|---|---|---|---|---|
+| NBA | 882 | **0.2358** | 0.2370 | 0.544 | play |
+| NCAAF | 714 | **0.2504** | 0.2667 | 0.536 | play |
+| NFL | 132 | **0.2434** | 0.2460 | **0.621** | play |
+| NHL | 894 | **0.2450** | 0.2486 | 0.563 | play |
+
+Every sport now beats the market — including the NBA, which the blend lost. The blended model is worse than the sum
+of its parts in all four, because one set of weights is being asked to describe four different markets. **Ship
+per-sport models with a blend fallback**, and read the earlier single-blend numbers as an artefact of the blend, not
+as a property of the corpus.
+
+NFL's 0.621 hit on 132 rows is the standout and the least trustworthy: 132 rows is one fortnight of games, and hit
+rate that high is usually a good run rather than a signal. The Brier gap there is small (0.0026).
+
+`model_persport.py` runs the comparison and prints the weights per sport so drift is visible between rebuilds.
