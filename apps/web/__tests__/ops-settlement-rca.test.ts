@@ -20,7 +20,8 @@ vi.mock("@/lib/data-sources/multi-source-scores", () => ({
   fetchScoresMultiSource: mocks.fetchScores,
 }));
 
-import { GET, candidateFinalsFor } from "@/app/api/ops/settlement-rca/route";
+import { GET } from "@/app/api/ops/settlement-rca/route";
+import { candidateFinalsFor } from "@/lib/settlement/settlement-rca-candidates";
 
 const NOW_ISH = new Date();
 const hoursAgo = (h: number) => new Date(NOW_ISH.getTime() - h * 60 * 60 * 1000);

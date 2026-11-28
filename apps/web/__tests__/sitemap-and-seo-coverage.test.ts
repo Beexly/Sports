@@ -96,7 +96,7 @@ describe("Task 5: Sitemap, llms.txt, OG images, and revenue operating ledger", (
     expect(body).toContain("/props");
     expect(body).toContain("/parlay-mri");
     expect(body).toContain("/tools");
-    expect(body).not.toContain("62-23-1");
+    expect(body).not.toContain("62-23-1"); // never cite voided_nov_5_batch
     expect(body).not.toMatch(/%/);
     expect(isPureAscii(body)).toBe(true);
   });
@@ -114,7 +114,7 @@ describe("Task 5: Sitemap, llms.txt, OG images, and revenue operating ledger", (
       expect(src).not.toMatch(new RegExp("Users/" + "Garrett", "i"));
       expect(src).not.toMatch(/\b(calibrated|brier-scored|proven)\b/i);
       expect(src).not.toMatch(/\bverified\s+(?:public\s+|track\s+)?record\b/i);
-      expect(src).not.toContain("62-23-1");
+      expect(src).not.toContain("62-23-1"); // never cite voided_nov_5_batch
       expect(src).not.toMatch(/%/);
     }
 
@@ -161,7 +161,7 @@ describe("Task 5: Sitemap, llms.txt, OG images, and revenue operating ledger", (
       const content = fs.readFileSync(path.join(WEB_ROOT, rel), "utf-8");
       expect(isPureAscii(content), `${rel} must be pure 7-bit ASCII`).toBe(true);
       expect(content).not.toMatch(new RegExp("Users/" + "Garrett", "i"));
-      expect(content).not.toContain("62-23-1");
+      expect(content).not.toContain("62-23-1"); // never cite voided_nov_5_batch
     }
   });
 });

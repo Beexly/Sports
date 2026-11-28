@@ -45,12 +45,22 @@ vi.mock("@/components/ui/footer", () => ({ Footer: (): null => null }));
 vi.mock("@/components/ui/risk-disclosure", () => ({
   RiskDisclosure: (): null => null,
 }));
+const clvMocks = vi.hoisted(() => ({
+  loadPublicClvPolicy: vi.fn(),
+}));
+vi.mock("@/lib/performance/public-clv-policy", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/performance/public-clv-policy")>();
+  return {
+    ...actual,
+    loadPublicClvPolicy: clvMocks.loadPublicClvPolicy,
+  };
+});
 vi.mock("@/lib/performance/clv-coverage", () => ({
   loadClvCoverage: async () => null,
 }));
 
 import { CalibrationPanel } from "@/components/performance/calibration-panel";
-import { ClvScoreboard } from "@/app/clv/page";
+import ClvPage from "@/app/clv/page";
 
 function picks(confidence: number, count: number): CalibrationPickInput[] {
   return Array.from({ length: count }, (_, i) => ({
@@ -95,11 +105,12 @@ function clvPolicy(inPlayExcluded: number) {
 
 describe("C-350 — in-play exclusion count renders on the surfaces it changes", () => {
   describe("/clv ClvScoreboard", () => {
-    it("shows the excluded count and inPlayNote beside the beat-close rate when inPlayExcluded > 0", () => {
+    it("shows the excluded count and inPlayNote beside the beat-close rate when inPlayExcluded > 0", async () => {
       const policy = clvPolicy(10);
       expect(policy.canExposeClv).toBe(true);
+      clvMocks.loadPublicClvPolicy.mockResolvedValueOnce(policy);
 
-      render(<ClvScoreboard policy={policy} coverage={null} />);
+      render(await ClvPage());
 
       const note = screen.getByTestId("clv-in-play-exclusion");
       expect(note).toBeInTheDocument();
@@ -111,8 +122,9 @@ describe("C-350 — in-play exclusion count renders on the surfaces it changes",
       expect(screen.getByTestId("clv-scoreboard").textContent).toContain("60%");
     });
 
-    it("omits the note when nothing was excluded (no phantom 0-count noise)", () => {
-      render(<ClvScoreboard policy={clvPolicy(0)} coverage={null} />);
+    it("omits the note when nothing was excluded (no phantom 0-count noise)", async () => {
+      clvMocks.loadPublicClvPolicy.mockResolvedValueOnce(clvPolicy(0));
+      render(await ClvPage());
       expect(screen.queryByTestId("clv-in-play-exclusion")).not.toBeInTheDocument();
     });
   });

@@ -11,6 +11,8 @@ import {
 import { PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS } from "@/lib/ledger/public-record";
 import { loadVerifiedWeek12SovereignSlate } from "@/lib/slate/sovereign-week12-loader";
 import { buildConversionSocialMetadata } from "@/lib/conversion/page-social-metadata";
+import { loadThreeLedgerEpochs } from "@/lib/proof/three-ledger-epochs";
+import { ThreeLedgerEpochPanel } from "@/components/proof/three-ledger-epoch-panel";
 
 export const dynamic = "force-dynamic";
 
@@ -52,6 +54,7 @@ export default function RecordPage(): JSX.Element {
       return null;
     }
   })();
+  const threeLedgerEpochs = loadThreeLedgerEpochs();
 
   return (
     <div className="min-h-screen bg-obsidian text-ion-white">
@@ -121,6 +124,9 @@ export default function RecordPage(): JSX.Element {
             />
           </div>
         </section>
+
+        {/* Three-Ledger Versioned Epoch Architecture & OpenTimestamps Proof */}
+        <ThreeLedgerEpochPanel epochs={threeLedgerEpochs} />
 
         {/* Zone 2: Official Published Premium Record + the 200-bet law */}
         <section className="mt-10 grid gap-6 lg:grid-cols-2" data-testid="official-published-record">

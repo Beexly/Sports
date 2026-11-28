@@ -2,12 +2,21 @@ export * from "./fixture-key";
 export * from "./pricing-math";
 export * from "./injury-trigger";
 export * from "./daemon";
+export * from "./feed-adapters";
 
 import {
+  type DaemonTickResult,
   type DaemonTickSnapshot,
   LivePricingDeskDaemon,
   type LivePricingDeskConfig,
 } from "./daemon";
+import {
+  dispatchPricingEdgesToIngest,
+  type FeedAdapterOptions,
+  fetchLivePinnacleGuestQuotes,
+  type IngestDispatchResult,
+  loadOnDiskPricingDeskSnapshot,
+} from "./feed-adapters";
 
 export interface DaemonLoopHandle {
   stop: () => void;
@@ -33,6 +42,9 @@ export function startDaemonLoop(
     try {
       const snapshot = await snapshotProvider();
       const result = await daemon.runTick(snapshot);
+      await dispatchPricingEdgesToIngest(result.emittedAlerts, {
+        nowUtc: result.tickAtUtc,
+      });
       scheduleNext(result.pollingWindow.pollIntervalMs);
     } catch (err) {
       console.error("[live-pricing-desk] tick error:", err);
@@ -52,13 +64,34 @@ export function startDaemonLoop(
   };
 }
 
+export async function runSinglePricingDeskCycle(
+  adapterOptions: FeedAdapterOptions & {
+    enableLivePinnacleGuest?: boolean;
+    pinnacleFetchImpl?: typeof fetch;
+  } = {},
+  daemonConfig: LivePricingDeskConfig = {},
+): Promise<{ tick: DaemonTickResult; ingest: IngestDispatchResult }> {
+  const daemon = new LivePricingDeskDaemon(daemonConfig);
+  const snapshot = loadOnDiskPricingDeskSnapshot(adapterOptions);
+  if (adapterOptions.enableLivePinnacleGuest) {
+    const livePinQuotes = await fetchLivePinnacleGuestQuotes({
+      league: "NFL",
+      nowUtc: snapshot.nowUtc,
+      fetchImpl: adapterOptions.pinnacleFetchImpl,
+    });
+    snapshot.quotes.push(...livePinQuotes);
+  }
+  const tick = await daemon.runTick(snapshot);
+  const ingest = await dispatchPricingEdgesToIngest(tick.emittedAlerts, {
+    nowUtc: tick.tickAtUtc,
+  });
+  return { tick, ingest };
+}
+
 export async function main(): Promise<void> {
-  const handle = startDaemonLoop(() => ({
-    nowUtc: new Date(),
-    fixtures: [],
-    quotes: [],
-    injuryAlerts: [],
-  }));
+  const handle = startDaemonLoop(() =>
+    loadOnDiskPricingDeskSnapshot({ nowUtc: new Date() }),
+  );
 
   const shutdown = () => {
     handle.stop();

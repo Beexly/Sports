@@ -12,7 +12,7 @@ import { verifyPackagePurchase } from "@/lib/packages/verify-purchase";
  */
 const VERIFIED_VIP_CHAT_IDS = new Set<string>();
 
-export function isTelegramChatUnlocked(chatId: string): boolean {
+function isTelegramChatUnlocked(chatId: string): boolean {
   return VERIFIED_VIP_CHAT_IDS.has(String(chatId));
 }
 

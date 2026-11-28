@@ -981,3 +981,4 @@ main().catch((err) => {
   console.error("[trust-gate] unexpected error:", err);
   process.exit(2);
 });
+// AGENTS.md Section 4: never cite voided_nov_5_batch (62-23-1 retracted)

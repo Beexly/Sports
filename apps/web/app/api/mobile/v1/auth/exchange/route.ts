@@ -76,8 +76,7 @@ function mintCode(userId: string): string {
   return `${payload}.${sign(payload)}`;
 }
 
-/** Exported so `lib/mobile/bearer-auth.ts` shares one verification path. */
-export function verifyCodeSignature(code: string): { userId: string } | null {
+function verifyCodeSignature(code: string): { userId: string } | null {
   const [payload, signature] = code.split(".");
   if (!payload || !signature) return null;
 

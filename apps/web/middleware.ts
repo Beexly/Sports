@@ -19,7 +19,7 @@ import { isPublicStorefrontOrPreviewRoute } from "@/lib/conversion/week12-primet
  */
 
 // Routes that require authentication (401 + WWW-Authenticate if no session cookie)
-const PROTECTED_ROUTES = ["/dashboard", "/admin", "/cockpit", "/account"];
+export const PROTECTED_ROUTES = ["/dashboard", "/admin", "/cockpit", "/account"] as const;
 
 // Auth cookie name (NextAuth.js v5)
 const AUTH_COOKIE_NAMES = [

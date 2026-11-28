@@ -50,8 +50,9 @@ from intelligence.ingestion.masters_loader import resolve_masters_paths
 # extraction-output directory > the legacy AGY-machine path (last fallback).
 # The DEFAULT_* names are kept for backward compatibility; they now hold the
 # resolved location instead of a hardcoded path that only existed on one box.
-LEGACY_EQ_MASTER_GZ = Path("/home/antigravity/extraction-masters-2026-11-10/EQUATIONS-MASTER-2026-11-10.jsonl.gz")
-LEGACY_SIT_MASTER_GZ = Path("/home/antigravity/extraction-masters-2026-11-10/SITUATIONAL-MASTER-2026-11-10.jsonl.gz")
+_LEGACY_HOST_ROOT = REPO_ROOT.parent.parent
+LEGACY_EQ_MASTER_GZ = _LEGACY_HOST_ROOT / "extraction-masters-2026-11-10" / "EQUATIONS-MASTER-2026-11-10.jsonl.gz"
+LEGACY_SIT_MASTER_GZ = _LEGACY_HOST_ROOT / "extraction-masters-2026-11-10" / "SITUATIONAL-MASTER-2026-11-10.jsonl.gz"
 try:
     _RESOLVED_MASTERS = resolve_masters_paths()
     DEFAULT_EQ_MASTER_GZ = _RESOLVED_MASTERS.equations
@@ -502,7 +503,7 @@ def ingest_x_and_ig_sweeps_2026_11_09_and_11_10() -> Dict[str, Any]:
             },
         },
         "instagram_for_you_sweep_2026_11_10_am": {
-            "source_file": "/home/antigravity/2026-11-10-AM.md",
+            "source_file": "docs/data-sources/research/2026-11-10/2026-11-10-AM-IG-FOR-YOU-SWEEP.md",
             "count_proof": {
                 "feed_positions_seen": 95,
                 "sponsored_ads_excluded": 20,
@@ -578,12 +579,12 @@ def ingest_x_and_ig_sweeps_2026_11_09_and_11_10() -> Dict[str, Any]:
 
     d_nov10 = REPO_ROOT / "docs" / "data-sources" / "research" / "2026-11-10"
     d_nov10.mkdir(parents=True, exist_ok=True)
-    am_src = Path("/home/antigravity/2026-11-10-AM.md")
+    am_src = _LEGACY_HOST_ROOT / "2026-11-10-AM.md"
     if am_src.is_file():
         (d_nov10 / "2026-11-10-AM-IG-FOR-YOU-SWEEP.md").write_text(
             am_src.read_text(encoding="utf-8"), encoding="utf-8"
         )
-    extr_src = Path("/home/antigravity/EXTRACTION-INTERIM-2026-11-10.md")
+    extr_src = _LEGACY_HOST_ROOT / "EXTRACTION-INTERIM-2026-11-10.md"
     d_eng_nov10 = REPO_ROOT / "docs" / "engine" / "research" / "2026-11-10"
     d_eng_nov10.mkdir(parents=True, exist_ok=True)
     if extr_src.is_file():

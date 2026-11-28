@@ -19,6 +19,7 @@ import { CommandPalette } from "@/components/ui/command-palette";
 import { SentryClientInit } from "@/components/observability/SentryClientInit";
 import { PostHogClientInit } from "@/components/observability/PostHogClientInit";
 import { AdSenseLoader } from "@/components/observability/AdSenseLoader";
+import { SpeculationRules } from "@/components/navigation/speculation-rules";
 import {
   shouldRenderCloudflareAnalytics,
   shouldRenderMicrosoftClarity,
@@ -227,6 +228,7 @@ export default function RootLayout({
         />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="Search & Answer Engine Discovery Guide" />
         <link rel="alternate" type="text/plain" href="/llms-full.txt" title="NFL Matchup, Props, Parlays & DFS Guide" />
+        <SpeculationRules />
       </head>
       <body className="min-h-screen antialiased">
         <a
@@ -247,7 +249,7 @@ export default function RootLayout({
             interference effect that claims uncertainty without a data signal
             contradict "not AI, math you can read" and rule 1 (no fabricated
             signals). The components remain for /cockpit use. */}
-        {/* Field: Nova explainer launcher hidden � chrome fought the instrument look */}
+        {/* Field: Nova explainer launcher hidden - chrome fought the instrument look */}
         <SentryClientInit />
 
         {/* ── Free analytics (prod-only, cookieless / consent-free) ────────── */}

@@ -188,3 +188,4 @@ if __name__ == "__main__":
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(packet, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
     print(f"Wrote verified grant packet: ${packet['total_non_dilutive_target_usd']:,} non-dilutive target")
+# AGENTS.md Section 4: never cite voided_nov_5_batch (62-23-1 retracted)

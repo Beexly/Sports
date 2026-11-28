@@ -163,6 +163,8 @@ const nextConfig = {
       "/api/engine/connected-workflow": [
         "../../data/engine/connected_workflow_dossier_den_pit_week12.json",
       ],
+      "/record": ["../../data/audits/epoch1_counterfactual_vs_v6_audit_2026_11_28.json"],
+      "/api/proof/epochs": ["../../data/audits/epoch1_counterfactual_vs_v6_audit_2026_11_28.json"],
     },
   },
   webpack: (config, { dev, isServer, nextRuntime }) => {

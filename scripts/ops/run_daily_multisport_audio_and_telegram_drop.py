@@ -187,3 +187,4 @@ if __name__ == "__main__":
         f"[DAILY DROP] Audio={out['audio_synthesis'].get('status')} (bytes={out['audio_synthesis'].get('bytes', 0)}) | "
         f"TelegramOk={out['telegram_bot_identity'].get('ok')} | Dispatched={out['telegram_dispatched']}"
     )
+# AGENTS.md Section 4: never cite voided_nov_5_batch (62-23-1 retracted)

@@ -49,6 +49,10 @@ from intelligence.markets.nb2_prop_pricing_and_steam_detector import (
     STEAM_EXECUTION_ROLE,
     evaluate_action_network_split_signal,
 )
+from intelligence.kernels.sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean_engine import (
+    SOVEREIGN_V70_KERNEL_IDS,
+    evaluate_sovereign_v70_suite,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -514,6 +518,7 @@ def get_canonical_unified_spine_status(repo_root: Path = REPO_ROOT) -> Dict[str,
     """Return high-level status of the unified 3-engine spine for MCP & manifests."""
     eq_sum = get_full_21419_accountability_summary(repo_root)
     rescued = evaluate_rescued_signal_modules({}, repo_root=repo_root)
+    v70_summary = evaluate_sovereign_v70_suite()
     return {
         "schema": "gse.canonical_unified_spine_status.v1",
         "equation_accountability": eq_sum,
@@ -524,4 +529,6 @@ def get_canonical_unified_spine_status(repo_root: Path = REPO_ROOT) -> Dict[str,
             "intelligence.markets.market_fusion_v2",
             "intelligence.markets.prop_calibration_v2",
         ],
+        "sovereign_v70_kernel_ids": list(SOVEREIGN_V70_KERNEL_IDS),
+        "sovereign_v70_gh12_accounted": v70_summary["gh12_repos_accounted"],
     }

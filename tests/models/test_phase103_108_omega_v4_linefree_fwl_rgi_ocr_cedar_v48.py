@@ -193,6 +193,11 @@ def test_phase106_ocr_delegate_cedar_sympy_modelopt_openalex_and_alphaxiv_airgap
         )
         assert clean_title in synth_md
     assert p106["bk334_bdb2027_clean_room_isolation"]["clean_room_isolation_verified"] is True
+    assert p106["cf17_cf18_cf21_reconciliation"]["cf17_rules_ringfenced"] is True
+    assert p106["cf17_cf18_cf21_reconciliation"]["cf18_archive_and_non_clinical_kinematics_verified"] is True
+    assert p106["cf17_cf18_cf21_reconciliation"]["cf21_services_verified_count"] == 10
+    assert p106["cf17_cf18_cf21_reconciliation"]["cf21_gitea_schema_isolated"] is True
+    assert p106["cf17_cf18_cf21_reconciliation"]["cf21_secret_scan_zero_hits"] is True
     dec, _ = evaluate_cedar_policy_decision("serve_commercial_gse", {"dataset": "nfl_bdb_2027_kaggle"})
     assert dec == "DENY"
 

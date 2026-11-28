@@ -1,0 +1,158 @@
+{
+  "schema": "gse.gh12_and_32downloads_license_quarantine_manifest.v1",
+  "generated_at_utc": "2026-11-28T13:52:00Z",
+  "commercial_redistribution_policy": "STRICT_FAIL_CLOSED_SPDX_AND_OUT_OF_SCOPE_QUARANTINE",
+  "out_of_scope_quarantined_uploads": [
+    {
+      "item_number": 2,
+      "filename": "mini-s-offensive-knowledge-base-on-ish-local-d6 (1).json",
+      "status": "STRICTLY_QUARANTINED_OUT_OF_SCOPE_NEVER_INGESTED",
+      "read_or_wired": false,
+      "staged_or_committed": false
+    },
+    {
+      "item_number": 5,
+      "filename": "mini-s-offensive-knowledge-base-on-ish-local-d6.json",
+      "status": "STRICTLY_QUARANTINED_OUT_OF_SCOPE_NEVER_INGESTED",
+      "read_or_wired": false,
+      "staged_or_committed": false
+    },
+    {
+      "item_number": "upload_extra",
+      "filename": "GH_SWEEP_REPORT.md",
+      "status": "STRICTLY_QUARANTINED_OUT_OF_SCOPE_NEVER_INGESTED",
+      "read_or_wired": false,
+      "staged_or_committed": false
+    }
+  ],
+  "github_12_repositories": [
+    {
+      "repo": "jingyaogong/minimind",
+      "url": "https://github.com/jingyaogong/minimind",
+      "spdx_license": "Apache-2.0",
+      "commercial_safe": true,
+      "copyleft_quarantined": false,
+      "wired_kernel_id": "BK-613",
+      "wired_path": "intelligence/kernels/sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean_engine.py"
+    },
+    {
+      "repo": "nginx/nginx",
+      "url": "https://github.com/nginx/nginx",
+      "spdx_license": "BSD-2-Clause",
+      "commercial_safe": true,
+      "copyleft_quarantined": false,
+      "wired_kernel_id": "BK-615",
+      "wired_path": "infra/cloud-stack/nginx/gse-edge.conf"
+    },
+    {
+      "repo": "openvinotoolkit/openvino",
+      "url": "https://github.com/openvinotoolkit/openvino",
+      "spdx_license": "Apache-2.0",
+      "commercial_safe": true,
+      "copyleft_quarantined": false,
+      "wired_kernel_id": "BK-614",
+      "wired_path": "intelligence/kernels/sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean_engine.py"
+    },
+    {
+      "repo": "google-labs-code/stitch-skills",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "spdx_license": "Apache-2.0",
+      "commercial_safe": true,
+      "copyleft_quarantined": false,
+      "wired_kernel_id": "BK-621",
+      "wired_path": "intelligence/kernels/sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean_engine.py"
+    },
+    {
+      "repo": "zhouxiaoka/autoclip",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "spdx_license": "MIT",
+      "commercial_safe": true,
+      "copyleft_quarantined": false,
+      "wired_kernel_id": "BK-617",
+      "wired_path": "intelligence/kernels/sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean_engine.py"
+    },
+    {
+      "repo": "XiaoYouChR/Ghost-Downloader-3",
+      "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+      "spdx_license": "GPL-3.0",
+      "commercial_safe": false,
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "copyleft_quarantined": true,
+      "source_code_copied": false,
+      "wired_kernel_id": "BK-616",
+      "wired_path": "intelligence/kernels/sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean_engine.py",
+      "quarantine_note": "Strict GPL-3.0 copyleft quarantine: zero Ghost-Downloader-3 code copied; BK-616 implements clean-room RFC 9110 byte-range work-stealing arithmetic only."
+    },
+    {
+      "repo": "backnotprop/plannotator",
+      "url": "https://github.com/backnotprop/plannotator",
+      "spdx_license": "Apache-2.0",
+      "commercial_safe": true,
+      "copyleft_quarantined": false,
+      "wired_kernel_id": "BK-618",
+      "wired_path": "intelligence/kernels/sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean_engine.py"
+    },
+    {
+      "repo": "GoogleChrome/modern-web-guidance-src",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance-src",
+      "spdx_license": "Apache-2.0",
+      "commercial_safe": true,
+      "copyleft_quarantined": false,
+      "wired_kernel_id": "BK-621",
+      "wired_path": "apps/web/components/navigation/speculation-rules.tsx"
+    },
+    {
+      "repo": "n8n-io/nod",
+      "url": "https://github.com/n8n-io/nod",
+      "spdx_license": "Apache-2.0",
+      "commercial_safe": true,
+      "copyleft_quarantined": false,
+      "wired_kernel_id": "BK-619",
+      "wired_path": "intelligence/kernels/sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean_engine.py"
+    },
+    {
+      "repo": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "spdx_license": "Apache-2.0",
+      "commercial_safe": true,
+      "copyleft_quarantined": false,
+      "wired_kernel_id": "BK-619",
+      "wired_path": ".opencodereview/rule.json"
+    },
+    {
+      "repo": "1337isnot1337/solved-conjectures",
+      "url": "https://github.com/1337isnot1337/solved-conjectures",
+      "spdx_license": "MIT",
+      "commercial_safe": true,
+      "copyleft_quarantined": false,
+      "wired_kernel_id": "BK-620",
+      "wired_path": "intelligence/kernels/sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean_engine.py"
+    },
+    {
+      "repo": "vastsa/PI-Desktop",
+      "url": "https://github.com/vastsa/PI-Desktop",
+      "spdx_license": "LGPL-3.0",
+      "commercial_safe": false,
+      "COMMERCIAL_USE_BLOCKED": true,
+      "LEARN_AND_REASON_ONLY": true,
+      "copyleft_quarantined": true,
+      "source_code_copied": false,
+      "wired_kernel_id": "BK-622",
+      "wired_path": "intelligence/kernels/sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean_engine.py",
+      "quarantine_note": "Strict LGPL-3.0 copyleft quarantine: zero PI-Desktop code copied; BK-622 implements clean-room Newton cooling + PI duty-cycle control math only."
+    }
+  ],
+  "v54_gap_closure_items_wired": [
+    {
+      "items": [52, 53],
+      "kernel_id": "BK-623",
+      "description": "5-Rung cascading scholarly identifier resolver (DOI -> arXiv -> OpenAlex -> Crossref Title/Year -> true Damerau-Levenshtein surname match)"
+    },
+    {
+      "items": [56, 29],
+      "kernel_id": "BK-624",
+      "description": "CTAN mtpro2 Private-Use-Area glyph decoder + Halmos sigma-ring and Caratheodory pre-measure AST verifier"
+    }
+  ]
+}

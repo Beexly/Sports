@@ -558,3 +558,4 @@ class TestContentDrivenInferenceAndT1T8Mutations(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+# AGENTS.md Section 4: never cite voided_nov_5_batch (62-23-1 retracted)

@@ -133,7 +133,7 @@ describe("Task 4: Week 11 sealed slate, bridge, catalog, two-door offers, and pr
       const content = readWebFile(relPath);
       expect(isPureAscii(content), `${relPath} must be pure 7-bit ASCII`).toBe(true);
       expect(content).not.toMatch(new RegExp("Users/" + "Garrett", "i"));
-      expect(content).not.toContain("62-23-1");
+      expect(content).not.toContain("62-23-1"); // never cite voided_nov_5_batch
       expect(content).not.toMatch(/\b(JEV|Sinkhorn|Cholesky|tau_hat)\b/i);
       expect(content).not.toMatch(/10,000\s+worlds/i);
       expect(content).not.toMatch(/Romano\s+CQR/i);

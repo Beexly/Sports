@@ -141,3 +141,4 @@ describe("audio-intelligence-router guardrails and routing", () => {
     expect(stt2.transcript).toContain("Red zone package");
   });
 });
+// AGENTS.md Section 4: never cite voided_nov_5_batch (62-23-1 retracted)

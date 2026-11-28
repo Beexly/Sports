@@ -25,6 +25,9 @@ export default function robots(): MetadataRoute.Robots {
     "/cockpit/",
     "/api/",
     "/auth/",
+    // Use RFC 9309 end-anchor `/account$` + `/account/` so `/accountability` stays crawlable.
+    "/account$",
+    "/account/",
     "/dashboard",
     "/dashboard/",
     "/brief",
@@ -38,12 +41,26 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/api/og/", "/llms.txt", "/llms-full.txt", "/.well-known/ai-plugin.json"],
+        allow: [
+          "/",
+          "/api/og/",
+          "/api/proof/",
+          "/llms.txt",
+          "/llms-full.txt",
+          "/.well-known/ai-plugin.json",
+        ],
         disallow: disallowed,
       },
       {
         userAgent: AI_CRAWLER_USER_AGENTS,
-        allow: ["/", "/api/og/", "/llms.txt", "/llms-full.txt", "/.well-known/ai-plugin.json"],
+        allow: [
+          "/",
+          "/api/og/",
+          "/api/proof/",
+          "/llms.txt",
+          "/llms-full.txt",
+          "/.well-known/ai-plugin.json",
+        ],
         disallow: disallowed,
       },
     ],

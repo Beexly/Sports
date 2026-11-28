@@ -681,4 +681,189 @@ describe("LivePricingDeskDaemon: end-to-end ticks, CLV, dedup, and webhook safet
     expect(result.webhookDispatch.statusCode).toBe(200);
     expect(receivedBodies).toHaveLength(1);
   });
+
+  it("loads real on-disk Pinnacle (periods+props), crossbook, DK, Kalshi & ESPN/nflverse injury feeds, supports live Pinnacle guest API, keeps 15s baseline polling, and enforces DST-aware America/Chicago Bearer ?pack=intel ingest", async () => {
+    const {
+      dispatchPricingEdgesToIngest,
+      fetchLivePinnacleGuestQuotes,
+      isNeonSleepWindowChicago,
+      isNeonSleepWindowUtc,
+      LivePricingDeskDaemon,
+      loadEspnInjuryAlerts,
+      loadOnDiskPricingDeskSnapshot,
+      loadPinnacleCsvSummaries,
+      runSinglePricingDeskCycle,
+      verifyVenueClearedOrThrow,
+    } = await import("../index");
+
+    const pinSummary = loadPinnacleCsvSummaries();
+    expect(pinSummary.pinPeriodsRows).toBe(7618);
+    expect(pinSummary.pinPropsRows).toBe(2876);
+    expect(pinSummary.sportsCovered).toEqual(
+      expect.arrayContaining(["NBA", "NFL", "NHL"]),
+    );
+
+    expect(() => verifyVenueClearedOrThrow("polymarket")).toThrow(
+      /Compliance hold blocked/,
+    );
+    expect(verifyVenueClearedOrThrow("kalshi")).toBe("kalshi");
+
+    // Verify ESPN injury loader reads true upstream report timestamps (never nowIso)
+    const espnAlerts = loadEspnInjuryAlerts();
+    expect(espnAlerts.length).toBeGreaterThan(0);
+    expect(espnAlerts[0]!.reportedAtUtc).toContain("2026-11-");
+
+    // Verify live Pinnacle Arcadia Guest API client parses matchups & straight markets cleanly
+    const mockGuestQuotes = await fetchLivePinnacleGuestQuotes({
+      league: "NFL",
+      nowUtc: "2026-11-28T14:00:00Z",
+      fetchImpl: (async (url: string | URL) => {
+        const u = String(url);
+        if (u.endsWith("/sports/15/matchups")) {
+          return new Response(
+            JSON.stringify([
+              {
+                id: 991001,
+                type: "matchup",
+                hasMarkets: true,
+                startTime: "2026-11-29T18:00:00Z",
+                league: { name: "NFL" },
+                participants: [
+                  { name: "New Orleans Saints", alignment: "away" },
+                  { name: "Cincinnati Bengals", alignment: "home" },
+                ],
+              },
+            ]),
+            { status: 200 },
+          );
+        }
+        return new Response(
+          JSON.stringify([
+            {
+              type: "moneyline",
+              period: 0,
+              isAlternate: false,
+              limits: [{ amount: 2000 }],
+              prices: [
+                { designation: "away", price: 420 },
+                { designation: "home", price: -540 },
+              ],
+            },
+          ]),
+          { status: 200 },
+        );
+      }) as typeof fetch,
+    });
+    expect(mockGuestQuotes).toHaveLength(2);
+    expect(mockGuestQuotes[0]!.venue).toBe("pinnacle");
+
+    // Load full on-disk snapshot outside any T-90m kickoff window -> must remain in 15,000ms baseline polling!
+    const snap = loadOnDiskPricingDeskSnapshot({
+      nowUtc: "2026-11-28T14:00:00Z",
+    });
+    expect(snap.fixtures.length).toBeGreaterThanOrEqual(20);
+    expect(snap.quotes.length).toBeGreaterThanOrEqual(400);
+    expect(snap.injuryAlerts?.length ?? 0).toBeGreaterThan(0);
+    expect(
+      snap.quotes.some((q) => String(q.rawId ?? "").startsWith("pin_periods_")),
+    ).toBe(true);
+    expect(
+      snap.quotes.some((q) => String(q.rawId ?? "").startsWith("pin_props_")),
+    ).toBe(true);
+
+    const inspectDaemon = new LivePricingDeskDaemon({ minEdgeBps: 50 });
+    const tick = await inspectDaemon.runTick(snap);
+    expect(tick.pollingWindow.mode).toBe("baseline");
+    expect(tick.pollingWindow.pollIntervalMs).toBe(15_000);
+    expect(tick.joinedMarketsCount).toBeGreaterThan(20);
+    expect(tick.edgesEvaluated).toBeGreaterThan(30);
+    expect(tick.emittedAlerts.length).toBeGreaterThan(0);
+    expect(tick.complianceHeldVenues).not.toContain("kalshi");
+
+    const clvSnaps = inspectDaemon.getClvSnapshots();
+    const dkEvaluated = clvSnaps.filter((s) => s.venue === "draftkings");
+    const kalshiEvaluated = clvSnaps.filter((s) => s.venue === "kalshi");
+    const propEvaluated = clvSnaps.filter((s) => s.marketKey.startsWith("prop_"));
+    expect(dkEvaluated.length).toBeGreaterThan(0);
+    expect(kalshiEvaluated.length).toBeGreaterThan(0);
+    expect(propEvaluated.length).toBeGreaterThan(0);
+
+    // Verify zero away-spread sign inversion and zero >12% probEdgeBps unquarantined alerts
+    for (const alert of tick.emittedAlerts) {
+      expect(alert.probEdgeBps).toBeLessThanOrEqual(1_200);
+      if (
+        (alert.marketKey === "spread" || alert.marketKey.endsWith("_spread")) &&
+        alert.line !== null
+      ) {
+        const parsedFx = alert.fixtureKey.split("|");
+        const awayIso = parsedFx[2];
+        const bucketLine = Number(alert.lineKey);
+        if (alert.selectionKey === awayIso) {
+          expect(alert.line).toBeCloseTo(-bucketLine, 4);
+        } else {
+          expect(alert.line).toBeCloseTo(bucketLine, 4);
+        }
+      }
+    }
+
+    // Verify directional NCAA programs ("W. Kentucky" -> "WKU") never collide with flagship ("Kentucky" -> "UK")
+    expect(
+      buildFixtureKey({
+        league: "NCAAF",
+        startTimeUtc: "2026-11-28T18:00:00Z",
+        awayTeam: "W. Kentucky",
+        homeTeam: "Kentucky",
+      }),
+    ).toBe("NCAAF|2026-11-28|WKU|UK");
+
+    const cycle = await runSinglePricingDeskCycle(
+      { nowUtc: "2026-11-28T14:00:00Z" },
+      { minEdgeBps: 50 },
+    );
+    expect(cycle.tick.edgesEvaluated).toBeGreaterThan(30);
+
+    // Verify DST-aware 02:30-06:30 America/Chicago Neon sleep window (CST in Nov = 08:30-12:30 UTC; CDT in Jul = 07:30-11:30 UTC)
+    expect(isNeonSleepWindowUtc("2026-11-28T09:15:00Z")).toBe(true);
+    expect(isNeonSleepWindowUtc("2026-11-28T07:45:00Z")).toBe(false);
+    expect(isNeonSleepWindowChicago("2026-07-15T07:45:00Z")).toBe(true); // 02:45 CDT
+    expect(isNeonSleepWindowChicago("2026-07-15T12:00:00Z")).toBe(false); // 07:00 CDT
+
+    const sleepBlocked = await dispatchPricingEdgesToIngest(
+      cycle.tick.emittedAlerts,
+      {
+        nowUtc: "2026-11-28T10:00:00Z",
+        ingestUrl: "http://127.0.0.1:9999/api/ingest",
+      },
+    );
+    expect(sleepBlocked.dispatched).toBe(false);
+    expect(sleepBlocked.skippedSleepWindow).toBe(true);
+    expect(sleepBlocked.reason).toBe(
+      "NEON_SLEEP_WINDOW_AMERICA_CHICAGO_0230_0630",
+    );
+
+    // Verify awake dispatch sends Authorization: Bearer <token> and appends ?pack=intel
+    let capturedUrl = "";
+    let capturedAuth = "";
+    const awakeDispatched = await dispatchPricingEdgesToIngest(
+      cycle.tick.emittedAlerts,
+      {
+        nowUtc: "2026-11-28T15:00:00Z",
+        ingestUrl: "https://www.galaxysportsedge.com/api/ingest",
+        apiKey: "test-ingest-bearer-token",
+        fetchImpl: (async (url: string | URL, init?: RequestInit) => {
+          capturedUrl = String(url);
+          const hdrs = (init?.headers ?? {}) as Record<string, string>;
+          capturedAuth = hdrs["authorization"] ?? "";
+          return new Response(JSON.stringify({ ok: true }), { status: 200 });
+        }) as typeof fetch,
+      },
+    );
+    expect(awakeDispatched.dispatched).toBe(true);
+    expect(capturedUrl).toBe(
+      "https://www.galaxysportsedge.com/api/ingest?pack=intel",
+    );
+    expect(capturedAuth).toBe("Bearer test-ingest-bearer-token");
+  });
 });
+
+

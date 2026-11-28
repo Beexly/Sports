@@ -141,6 +141,7 @@ import * as ns_nfl_ats_ablation_harness from "./ats-ablation-harness.js";
 import * as ns_nfl_belichick_ten_metrics from "./belichick-ten-metrics.js";
 import * as ns_nfl_block_poisson from "./block-poisson.js";
 import * as ns_nfl_calibration_map from "./calibration-map.js";
+import * as ns_nfl_canonical_spine_coherence_bridge from "./canonical-spine-coherence-bridge.js";
 import * as ns_nfl_contract_value from "./contract-value.js";
 import * as ns_nfl_coordinator_psychology_tensor from "./coordinator-psychology-tensor.js";
 import * as ns_nfl_coverage_db_metrics from "./coverage-db-metrics.js";
@@ -289,6 +290,7 @@ export const REGISTERED_NFL_AND_EXPECTED_METRIC_MODULES: readonly string[] = [
   "nfl/belichick-ten-metrics.ts",
   "nfl/block-poisson.ts",
   "nfl/calibration-map.ts",
+  "nfl/canonical-spine-coherence-bridge.ts",
   "nfl/contract-value.ts",
   "nfl/coordinator-psychology-tensor.ts",
   "nfl/coverage-db-metrics.ts",
@@ -456,6 +458,7 @@ export const MODULE_NAMESPACE_REGISTRY: Readonly<Record<string, Record<string, u
   "nfl/belichick-ten-metrics.ts": ns_nfl_belichick_ten_metrics,
   "nfl/block-poisson.ts": ns_nfl_block_poisson,
   "nfl/calibration-map.ts": ns_nfl_calibration_map,
+  "nfl/canonical-spine-coherence-bridge.ts": ns_nfl_canonical_spine_coherence_bridge,
   "nfl/contract-value.ts": ns_nfl_contract_value,
   "nfl/coordinator-psychology-tensor.ts": ns_nfl_coordinator_psychology_tensor,
   "nfl/coverage-db-metrics.ts": ns_nfl_coverage_db_metrics,

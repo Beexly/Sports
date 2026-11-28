@@ -19,7 +19,10 @@ import type {
 } from "@/lib/packages/two-door-offers";
 import { MEMBERSHIP_PLANS } from "@/lib/packages/two-door-offers";
 import { isPackWindowOpen } from "@/lib/packages/current-slate-meta";
-import { capturePostHogEvent } from "@/lib/telemetry/posthog-client";
+import {
+  capturePostHogEvent,
+  capturePostHogFunnelEvent,
+} from "@/lib/telemetry/posthog-client";
 
 type CheckoutState = "idle" | "loading" | "error";
 
@@ -30,6 +33,14 @@ function useWhopCheckout() {
   async function startCheckout(payload: Record<string, unknown>) {
     setState("loading");
     setMessage(null);
+    const pkgSlug = typeof payload.packageSlug === "string" ? payload.packageSlug : "unknown";
+    const planId = typeof payload.plan === "string" ? payload.plan : "single-slate";
+    capturePostHogFunnelEvent("checkout_initiated", {
+      surface: "packages_card",
+      package_slug: pkgSlug,
+      plan: planId,
+      credit_back: payload.creditBack === true,
+    });
     capturePostHogEvent("checkout_cta_clicked", {
       surface: "packages_card",
       package_slug: typeof payload.packageSlug === "string" ? payload.packageSlug : null,
@@ -190,7 +201,14 @@ export function SingleSlateCard({
           <button
             type="button"
             aria-pressed={tier === "standard"}
-            onClick={() => setTier("standard")}
+            onClick={() => {
+              setTier("standard");
+              capturePostHogFunnelEvent("package_selected", {
+                package_slug: offer.slug,
+                tier: "standard",
+                price_cents: offer.standardPriceCents,
+              });
+            }}
             className={`border px-3 py-3 text-left transition-colors ${
               tier === "standard"
                 ? "border-plasma bg-obsidian text-ion-white"
@@ -205,7 +223,14 @@ export function SingleSlateCard({
           <button
             type="button"
             aria-pressed={tier === "credit-back"}
-            onClick={() => setTier("credit-back")}
+            onClick={() => {
+              setTier("credit-back");
+              capturePostHogFunnelEvent("package_selected", {
+                package_slug: offer.slug,
+                tier: "credit-back",
+                price_cents: offer.creditBackPriceCents,
+              });
+            }}
             className={`border px-3 py-3 text-left transition-colors ${
               tier === "credit-back"
                 ? "border-plasma bg-obsidian text-ion-white"
@@ -335,6 +360,11 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
               disabled={!enabled || state === "loading"}
               onClick={() => {
                 setActivePlan(plan.id);
+                capturePostHogFunnelEvent("package_selected", {
+                  package_slug: "season-membership",
+                  plan: plan.id,
+                  price_cents: plan.priceCents,
+                });
                 startCheckout({ packageSlug: "season-membership", plan: plan.id });
               }}
               className={`border px-4 py-4 text-left transition-colors ${

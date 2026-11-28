@@ -218,9 +218,7 @@ function ClvGatedState({
   );
 }
 
-// Named export so the surface test can render the scoreboard in isolation
-// (the page's module-level db/Nav/Footer imports are stubbed there).
-export function ClvScoreboard({ policy, coverage }: { policy: PublicClvPolicy; coverage: ClvCoverage | null }) {
+function ClvScoreboard({ policy, coverage }: { policy: PublicClvPolicy; coverage: ClvCoverage | null }) {
   return (
     <section data-testid="clv-scoreboard">
       <div className="overflow-hidden rounded-2xl border border-mineral bg-gradient-to-br from-eclipse to-carbon">

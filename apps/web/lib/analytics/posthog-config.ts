@@ -122,3 +122,121 @@ export function buildPostHogZeroWasteInitOptions(
     respect_dnt: false,
   };
 }
+
+/**
+ * Canonical 9-step PostHog conversion & proof-discovery funnel (zero PII).
+ * Maps landing -> live +EV preview -> sealed ledger -> calibration -> free
+ * Promo EV calculator -> package selection -> checkout start -> checkout
+ * completion -> member referral share.
+ */
+export const POSTHOG_9_FUNNEL_EVENTS = [
+  "landing_viewed",
+  "ev_scanner_opened",
+  "record_ledger_inspected",
+  "calibration_proof_viewed",
+  "promo_ev_calculated",
+  "package_selected",
+  "checkout_initiated",
+  "checkout_completed",
+  "referral_reward_shared",
+] as const;
+
+export type PostHogFunnelEvent = (typeof POSTHOG_9_FUNNEL_EVENTS)[number];
+
+const FORBIDDEN_PII_PROP_KEYS = new Set([
+  "email",
+  "phone",
+  "ip",
+  "ip_address",
+  "name",
+  "full_name",
+  "address",
+]);
+
+export function isPostHogFunnelEvent(name: string): name is PostHogFunnelEvent {
+  return (POSTHOG_9_FUNNEL_EVENTS as readonly string[]).includes(name);
+}
+
+export function sanitizePostHogFunnelProps(
+  raw: Readonly<Record<string, unknown>> = {},
+): Record<string, string | number | boolean> {
+  const clean: Record<string, string | number | boolean> = {};
+  for (const [k, v] of Object.entries(raw)) {
+    if (FORBIDDEN_PII_PROP_KEYS.has(k.trim().toLowerCase())) continue;
+    if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") {
+      clean[k] = v;
+    }
+  }
+  return clean;
+}
+
+/**
+ * Resolve automatic zero-PII route-entry funnel events from a URL pathname +
+ * query string (`landing_viewed`, `ev_scanner_opened`, `record_ledger_inspected`,
+ * `calibration_proof_viewed`, and `checkout_completed` on Whop/Stripe return).
+ */
+export function resolveRouteFunnelEvents(
+  pathname: string,
+  search = "",
+): PostHogFunnelEvent[] {
+  const events: PostHogFunnelEvent[] = [];
+  const cleanPath = (pathname || "/").replace(/\/+$/, "") || "/";
+
+  if (cleanPath === "/") {
+    events.push("landing_viewed");
+  } else if (cleanPath === "/ev" || cleanPath.startsWith("/ev/")) {
+    events.push("ev_scanner_opened");
+  } else if (cleanPath === "/record") {
+    events.push("record_ledger_inspected");
+  } else if (cleanPath === "/calibration") {
+    events.push("calibration_proof_viewed");
+  } else if (cleanPath === "/checkout/success" || cleanPath === "/packages/unlock") {
+    events.push("checkout_completed");
+  }
+
+  const params = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
+  if (
+    !events.includes("checkout_completed") &&
+    (params.get("checkout") === "success" ||
+      params.get("status") === "completed" ||
+      params.get("unlocked") === "1")
+  ) {
+    events.push("checkout_completed");
+  }
+
+  return events;
+}
+
+export interface RouteFunnelTracker {
+  onRouteChange: (pathname: string, search?: string) => PostHogFunnelEvent[];
+}
+
+/**
+ * Stateful deduplicating SPA route-funnel tracker for Next.js App Router.
+ * Emits route-entry funnel events whenever `(pathname, search)` transitions to a
+ * new route key, and suppresses duplicate fires on identical consecutive keys.
+ */
+export function createRouteFunnelTracker(
+  emit: (
+    event: PostHogFunnelEvent,
+    props: Record<string, string | number | boolean>,
+  ) => void,
+): RouteFunnelTracker {
+  let lastRouteKey: string | null = null;
+  return {
+    onRouteChange(pathname: string, search = ""): PostHogFunnelEvent[] {
+      const cleanPath = (pathname || "/").replace(/\/+$/, "") || "/";
+      const cleanSearch = search.startsWith("?") ? search.slice(1) : search;
+      const routeKey = `${cleanPath}?${cleanSearch}`;
+      if (routeKey === lastRouteKey) {
+        return [];
+      }
+      lastRouteKey = routeKey;
+      const matched = resolveRouteFunnelEvents(cleanPath, cleanSearch);
+      for (const ev of matched) {
+        emit(ev, { path: cleanPath });
+      }
+      return matched;
+    },
+  };
+}

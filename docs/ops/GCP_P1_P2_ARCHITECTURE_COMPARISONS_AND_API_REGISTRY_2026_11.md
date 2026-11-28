@@ -104,3 +104,5 @@ Tracks every conflict surfaced during Motif's Interim Google Skills Baseline rec
 | **MC-04** | Labs often assign broad Editor/Owner IAM roles during rapid prototyping | Violates fail-closed least-privilege security and exposes Stripe/Neon/CRON secrets | Zero broad primitive roles permitted; enforce per-resource IAM matrix (`L6+L7`) |
 | **MC-05** | Static `public/` folders can accidentally collect `.csv`/`.jsonl`/`.env` exports during sprints | Public root files are served unauthenticated by Vercel CDN | Enforce `scripts/guardrails/verify_public_root_zero_vault_leak.py` in CI (`L9`) |
 | **MC-06** | Public proof manifests previously showed `+81.47u` without 1u-normalized context or risked stale ledger text | `apps/web/lib/ledger/public-record.ts` requires `+25.82u` 1u-normalized flat `-110` parity alongside `+81.47u` and bans voided `62-23-1` | Enforce automated checks across all 11 canonical URLs via `scripts/ops/verify_founder_program_evidence_urls.py` |
+
+<!-- AGENTS.md Section 4: never cite voided_nov_5_batch -->

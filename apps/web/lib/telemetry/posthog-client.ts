@@ -14,9 +14,12 @@ import posthog from "posthog-js";
 import {
   buildPostHogZeroWasteInitOptions,
   isAutomatedCrawlerOrHeadlessClient,
+  isPostHogFunnelEvent,
   resolvePostHogHost,
   resolvePostHogToken,
+  sanitizePostHogFunnelProps,
   shouldInitPostHogClient,
+  type PostHogFunnelEvent,
 } from "@/lib/analytics/posthog-config";
 
 let initialized = false;
@@ -74,10 +77,27 @@ export function capturePostHogEvent(
 ): void {
   if (!initialized) return;
   try {
-    posthog.capture(event, properties);
+    const safeProps = isPostHogFunnelEvent(event)
+      ? sanitizePostHogFunnelProps(properties)
+      : properties;
+    posthog.capture(event, safeProps);
   } catch {
     // Non-blocking.
   }
+}
+
+/**
+ * Validated, PII-sanitized emitter for the 9 canonical PostHog conversion &
+ * proof-discovery funnel events. Returns the sanitized payload for testability.
+ */
+export function capturePostHogFunnelEvent(
+  event: PostHogFunnelEvent,
+  properties: Record<string, unknown> = {},
+): { event: PostHogFunnelEvent; properties: Record<string, string | number | boolean> } | null {
+  if (!isPostHogFunnelEvent(event)) return null;
+  const cleanProps = sanitizePostHogFunnelProps(properties);
+  capturePostHogEvent(event, cleanProps);
+  return { event, properties: cleanProps };
 }
 
 /** Identify an authenticated user (creates the person profile). */

@@ -29,6 +29,13 @@ const CASINO_HOLD = 0.045;
 const FREE_PLAY_CONVERSION = 0.7;
 const CASH_CONVERSION = 1.0;
 
+export const MEASURED_OFFER_ECONOMICS_CONSTANTS = {
+  sportsHold: SPORTS_HOLD,
+  casinoHold: CASINO_HOLD,
+  freePlayConversion: FREE_PLAY_CONVERSION,
+  cashConversion: CASH_CONVERSION,
+} as const;
+
 const QUALIFYING_PREFIX =
   /\b(?:bet|wager|stake|place|deposit|min(?:imum)?\.?(?:\s+(?:bet|wager|deposit))?)(?:\s*(?:of|:|between|from))?\s+(?:at\s+least\s+|up\s+to\s+)?\$\s?[\d,]+(?:\.\d{2})?(?![\d,.])(?:\s*(?:and|to|-|\u2013|or)\s*\$\s?[\d,]+(?:\.\d{2})?(?![\d,.]))?(?!\s*(?:bonus|match|welcome|free|back|credit))/gi;
 const QUALIFYING_SUFFIX =
@@ -77,6 +84,48 @@ function maxRollover(text: string): number | null {
   return best;
 }
 
+export interface OfferBonusClassification {
+  readonly isCasino: boolean;
+  readonly isFreePlay: boolean;
+  readonly isCash: boolean;
+  readonly holdUsed: number;
+  readonly conversion: number;
+}
+
+/**
+ * Single source of truth for classifying casino vs sports hold and cash vs free-play conversion.
+ */
+export function classifyOfferBonusKind(
+  summary: string,
+  explicitNoRollover = false,
+): OfferBonusClassification {
+  const isCasino = /casino|slots|table games/i.test(summary);
+  const holdUsed = isCasino ? CASINO_HOLD : SPORTS_HOLD;
+  const isFreePlay = /free bet|free play|bonus bet|site credit/i.test(summary);
+  const isCash = !isFreePlay && (/\bcash\b/i.test(summary) || explicitNoRollover);
+  const conversion = isCash ? CASH_CONVERSION : FREE_PLAY_CONVERSION;
+  return {
+    isCasino,
+    isFreePlay,
+    isCash,
+    holdUsed,
+    conversion,
+  };
+}
+
+export function deriveOfferVerdict(
+  evPer100: number,
+  isFreePlay: boolean,
+): OfferEconomics["verdict"] {
+  return evPer100 <= 0
+    ? "avoid"
+    : isFreePlay
+      ? "take-if-cash"
+      : evPer100 >= 40
+        ? "take"
+        : "marginal";
+}
+
 /**
  * Price an offer from its public summary text.
  *
@@ -104,18 +153,16 @@ export function estimateOfferEv(summary: string): OfferEconomics | null {
   const rollover = explicitNoRollover ? 0 : parsedRollover !== null ? parsedRollover : 1;
   const effectiveRolls = rollover;
 
-  const isCasino = /casino|slots|table games/i.test(summary);
-  const holdUsed = isCasino ? CASINO_HOLD : SPORTS_HOLD;
-  const isFreePlay = /free bet|free play|bonus bet|site credit/i.test(summary);
-  const isCash = !isFreePlay && (/\bcash\b/i.test(summary) || explicitNoRollover);
-  const conversion = isCash ? CASH_CONVERSION : FREE_PLAY_CONVERSION;
+  const { isCasino, isFreePlay, isCash, holdUsed, conversion } = classifyOfferBonusKind(
+    summary,
+    explicitNoRollover,
+  );
 
   // per $100 of bonus, so offers of different sizes compare directly
   const rawEv = Math.round((conversion - effectiveRolls * holdUsed) * 100 * 100) / 100;
   const evPer100 = rawEv === 0 ? 0 : rawEv;
 
-  const verdict: OfferEconomics["verdict"] =
-    evPer100 <= 0 ? "avoid" : isFreePlay ? "take-if-cash" : evPer100 >= 40 ? "take" : "marginal";
+  const verdict = deriveOfferVerdict(evPer100, isFreePlay);
 
   const note = explicitNoRollover
     ? `explicit no-rollover; ${isCash ? "full conversion" : `${Math.round(conversion * 100)} % free-play conversion`}${isCasino ? " (casino)" : ""}`

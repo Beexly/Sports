@@ -1,14 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { estimateOfferEv } from "@/lib/promotions/economics";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { parseOddsInputToDecimal, type OddsFormat } from "@/lib/tools/betting-math";
 import {
+  bridgeOfferSummaryToPromoEv,
   calculateBonusBetSnr,
   calculateDepositMatchRollover,
   calculateProfitBoost,
   calculateSecondChanceBet,
+  depositMatchToOfferEconomics,
   PROMO_EV_METHOD_NOTE,
+  type PromoCalculatorPreset,
   type PromoMode,
   type RolloverBasis,
 } from "@/lib/tools/promo-ev";
@@ -16,6 +18,7 @@ import { FormulaPlaque } from "@/components/tools/formula-plaque";
 import { HonestyNote } from "@/components/tools/honesty-note";
 import { OddsFormatToggle } from "@/components/tools/odds-format-toggle";
 import { NUMERIC_TEXT_CLASS } from "@/lib/format/stat";
+import { capturePostHogFunnelEvent } from "@/lib/telemetry/posthog-client";
 
 const INPUT_CLASS = `w-full rounded-lg border border-mineral bg-eclipse/60 px-3 py-2 text-sm text-ion transition-colors placeholder:text-ion-3 hover:border-mineral-hi focus:border-orbital-cyan ${NUMERIC_TEXT_CLASS}`;
 
@@ -62,15 +65,28 @@ function parseOptionalPositive(raw: string): number | null {
   return Number.isFinite(n) && n > 0 ? n : NaN;
 }
 
-export function PromoEvClient(): JSX.Element {
+export function PromoEvClient(props: {
+  onApplyPreset?: (preset: PromoCalculatorPreset) => void;
+} = {}): JSX.Element {
   const [summary, setSummary] = useState<string>(SUMMARY_PRESETS[0].text);
+  const lastTrackedSummaryRef = useRef<string>(SUMMARY_PRESETS[0].text);
 
-  const result = useMemo(() => estimateOfferEv(summary), [summary]);
+  const bridged = useMemo(() => bridgeOfferSummaryToPromoEv(summary), [summary]);
+  const result = bridged?.economics ?? null;
+  const totalDollarEv = bridged?.reconciledTotalEvUsd ?? null;
 
-  const totalDollarEv = useMemo(() => {
-    if (!result) return null;
-    return Math.round(((result.bonusUsd * result.evPer100) / 100) * 100) / 100;
-  }, [result]);
+  function emitSummaryPromoCalculated(rawSummary: string, source: string): void {
+    const evaluated = bridgeOfferSummaryToPromoEv(rawSummary);
+    if (!evaluated) return;
+    lastTrackedSummaryRef.current = rawSummary;
+    capturePostHogFunnelEvent("promo_ev_calculated", {
+      surface: source,
+      hold_used: evaluated.economics.holdUsed,
+      rollover_x: evaluated.economics.rollover,
+      ev_per_100: evaluated.economics.evPer100,
+      verdict: evaluated.economics.verdict,
+    });
+  }
 
   return (
     <div className="surface-card p-6 sm:p-8">
@@ -82,6 +98,11 @@ export function PromoEvClient(): JSX.Element {
           rows={3}
           value={summary}
           onChange={(e) => setSummary(e.target.value)}
+          onBlur={() => {
+            if (summary !== lastTrackedSummaryRef.current) {
+              emitSummaryPromoCalculated(summary, "summary_blur");
+            }
+          }}
           aria-label="Promotion offer summary text"
           placeholder="Example: Deposit $500, get a $500 bonus with 10x rollover"
           className="mt-2 w-full rounded-lg border border-mineral bg-eclipse/60 px-3 py-2.5 text-sm text-ion transition-colors placeholder:text-ion-3 hover:border-mineral-hi focus:border-orbital-cyan"
@@ -93,7 +114,10 @@ export function PromoEvClient(): JSX.Element {
           <button
             key={preset.label}
             type="button"
-            onClick={() => setSummary(preset.text)}
+            onClick={() => {
+              setSummary(preset.text);
+              emitSummaryPromoCalculated(preset.text, "summary_preset");
+            }}
             className="rounded-md border border-mineral bg-obsidian/70 px-2.5 py-1 font-mono text-xs text-ion-1 transition-colors hover:border-orbital-cyan hover:text-ion-white"
           >
             {preset.label}
@@ -143,10 +167,25 @@ export function PromoEvClient(): JSX.Element {
         </div>
       )}
 
-      {result ? (
-        <p className="mt-4 text-xs text-ion-2">
-          Parsed ceiling: ${result.bonusUsd.toLocaleString()} - {result.note}.
-        </p>
+      {result && bridged ? (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-ion-2">
+            Parsed ceiling: ${result.bonusUsd.toLocaleString()} - {result.note}.
+          </p>
+          {props.onApplyPreset ? (
+            <button
+              type="button"
+              data-testid="load-summary-into-calculator"
+              onClick={() => {
+                emitSummaryPromoCalculated(summary, "load_into_calculator");
+                props.onApplyPreset?.(bridged.preset);
+              }}
+              className="rounded-md border border-orbital-cyan/60 bg-obsidian/80 px-3 py-1.5 font-mono text-xs font-semibold text-orbital-cyan transition-colors hover:bg-orbital-cyan hover:text-ion-blue-ink"
+            >
+              Load into structured calculator
+            </button>
+          ) : null}
+        </div>
       ) : null}
 
       <FormulaPlaque
@@ -158,7 +197,9 @@ export function PromoEvClient(): JSX.Element {
   );
 }
 
-export function PromoEvCalculatorClient(): JSX.Element {
+export function PromoEvCalculatorClient(props: {
+  externalPreset?: { preset: PromoCalculatorPreset; nonce: number } | null;
+} = {}): JSX.Element {
   const [mode, setMode] = useState<PromoMode>("bonus-bet-snr");
   const [oddsFormat, setOddsFormat] = useState<OddsFormat>("american");
 
@@ -185,7 +226,30 @@ export function PromoEvCalculatorClient(): JSX.Element {
   const [dmMaxBonus, setDmMaxBonus] = useState("250");
   const [dmRollover, setDmRollover] = useState("5");
   const [dmHoldDrag, setDmHoldDrag] = useState("4.5");
+  const [dmConversionPct, setDmConversionPct] = useState("100");
+  const [dmIsFreePlay, setDmIsFreePlay] = useState(false);
   const [dmBasis, setDmBasis] = useState<RolloverBasis>("deposit-plus-bonus");
+
+  useEffect(() => {
+    if (!props.externalPreset) return;
+    const p = props.externalPreset.preset;
+    setMode(p.targetMode);
+    setSnrStake(String(p.snrStake));
+    if (p.targetMode === "bonus-bet-snr") {
+      setOddsFormat("american");
+      setSnrOdds(p.snrOddsAmerican);
+      setSnrOppOdds("");
+      setSnrManualProb(p.snrManualFairProbPct);
+    }
+    setDmDeposit(String(p.depositAmount));
+    setDmMatchPct(String(p.matchPct));
+    setDmMaxBonus(String(p.maxBonusCap));
+    setDmRollover(String(p.rolloverMultiple));
+    setDmHoldDrag(String(p.avgHoldDragPct));
+    setDmConversionPct(String(p.bonusConversionPct));
+    setDmIsFreePlay(p.isFreePlayCredit);
+    setDmBasis(p.rolloverBasis);
+  }, [props.externalPreset]);
 
   const snrResult = useMemo(() => {
     const stake = Number(snrStake.trim());
@@ -252,6 +316,7 @@ export function PromoEvCalculatorClient(): JSX.Element {
     const maxBonus = dmMaxBonus.trim() ? Number(dmMaxBonus.trim()) : null;
     const rollover = Number(dmRollover.trim());
     const holdDrag = Number(dmHoldDrag.trim());
+    const conversionPct = dmConversionPct.trim() ? Number(dmConversionPct.trim()) : 100;
     if (dmMaxBonus.trim() && (maxBonus === null || !Number.isFinite(maxBonus) || maxBonus < 0)) {
       return null;
     }
@@ -262,11 +327,40 @@ export function PromoEvCalculatorClient(): JSX.Element {
       rolloverMultiple: rollover,
       avgHoldDragPct: holdDrag,
       rolloverBasis: dmBasis,
+      bonusConversionPct: conversionPct,
+      isFreePlayCredit: dmIsFreePlay,
     });
-  }, [dmDeposit, dmMatchPct, dmMaxBonus, dmRollover, dmHoldDrag, dmBasis]);
+  }, [dmDeposit, dmMatchPct, dmMaxBonus, dmRollover, dmHoldDrag, dmConversionPct, dmIsFreePlay, dmBasis]);
+
+  const calculatorInteractedRef = useRef(false);
+
+  const activeCalculatorEv = useMemo(() => {
+    if (mode === "bonus-bet-snr") return snrResult ? snrResult.expectedCashValue : null;
+    if (mode === "profit-boost") return boostResult ? boostResult.expectedValue : null;
+    if (mode === "second-chance") return scResult ? scResult.expectedValue : null;
+    return dmResult ? dmResult.expectedNetValue : null;
+  }, [mode, snrResult, boostResult, scResult, dmResult]);
+
+  useEffect(() => {
+    if (!calculatorInteractedRef.current || activeCalculatorEv === null) return;
+    const timer = setTimeout(() => {
+      capturePostHogFunnelEvent("promo_ev_calculated", {
+        surface: "structured_calculator",
+        mode,
+        expected_ev_usd: Number(activeCalculatorEv.toFixed(2)),
+        positive_ev: activeCalculatorEv > 0,
+      });
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [mode, activeCalculatorEv]);
 
   return (
-    <div className="surface-card p-6 sm:p-8">
+    <div
+      className="surface-card p-6 sm:p-8"
+      onChangeCapture={() => {
+        calculatorInteractedRef.current = true;
+      }}
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div role="tablist" aria-label="Promo type" className="flex flex-wrap gap-2">
           {PROMO_TABS.map((tab) => {
@@ -277,7 +371,10 @@ export function PromoEvCalculatorClient(): JSX.Element {
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setMode(tab.id)}
+                onClick={() => {
+                  calculatorInteractedRef.current = true;
+                  setMode(tab.id);
+                }}
                 className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
                     ? "border-orbital-cyan bg-orbital-cyan text-ion-blue-ink"
@@ -290,7 +387,13 @@ export function PromoEvCalculatorClient(): JSX.Element {
           })}
         </div>
         {mode !== "deposit-match" ? (
-          <OddsFormatToggle format={oddsFormat} onChange={setOddsFormat} />
+          <OddsFormatToggle
+            format={oddsFormat}
+            onChange={(nextFmt) => {
+              calculatorInteractedRef.current = true;
+              setOddsFormat(nextFmt);
+            }}
+          />
         ) : null}
       </div>
 
@@ -631,6 +734,23 @@ export function PromoEvCalculatorClient(): JSX.Element {
               <option value="bonus-only">Bonus Only</option>
             </select>
           </label>
+
+          <label className="block sm:col-span-2">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-ion-2">
+              Bonus Credit Conversion (%)
+            </span>
+            <input
+              type="number"
+              inputMode="decimal"
+              value={dmConversionPct}
+              onChange={(e) => setDmConversionPct(e.target.value)}
+              className={`${INPUT_CLASS} mt-2`}
+              aria-label="Bonus credit conversion percentage"
+              min={1}
+              max={100}
+              step="1"
+            />
+          </label>
         </div>
       ) : null}
 
@@ -785,6 +905,21 @@ export function PromoEvCalculatorClient(): JSX.Element {
                   </p>
                 </div>
               </div>
+              {(() => {
+                const reverseEcon = depositMatchToOfferEconomics(dmResult);
+                return (
+                  <p
+                    data-testid="reverse-offer-economics-verdict"
+                    className="mt-3 font-mono text-xs text-ion-1"
+                  >
+                    Normalized Offer EV per $100 bonus:{" "}
+                    <span className={`font-semibold text-ion-white ${NUMERIC_TEXT_CLASS}`}>
+                      {fmtSignedSummaryUsd(reverseEcon.evPer100)}
+                    </span>{" "}
+                    ({reverseEcon.verdict} - {reverseEcon.note}).
+                  </p>
+                );
+              })()}
               <FormulaPlaque className="mt-5" formula={dmResult.formula} />
             </>
           ) : (
@@ -796,6 +931,27 @@ export function PromoEvCalculatorClient(): JSX.Element {
 
         <HonestyNote className="mt-4">{PROMO_EV_METHOD_NOTE}</HonestyNote>
       </div>
+    </div>
+  );
+}
+
+export function PromoEvUnifiedWorkbench(): JSX.Element {
+  const [externalPreset, setExternalPreset] = useState<{
+    preset: PromoCalculatorPreset;
+    nonce: number;
+  } | null>(null);
+
+  return (
+    <div className="space-y-6">
+      <PromoEvCalculatorClient externalPreset={externalPreset} />
+      <PromoEvClient
+        onApplyPreset={(preset) =>
+          setExternalPreset((prev) => ({
+            preset,
+            nonce: (prev?.nonce ?? 0) + 1,
+          }))
+        }
+      />
     </div>
   );
 }

@@ -567,6 +567,26 @@ def verify_layer_8_v71_damaged_series_behind_los_and_nov27_sweep() -> Dict[str, 
     }
 
 
+def verify_layer_9_sovereign_v70_gh12_and_v54_gap_closure() -> Dict[str, Any]:
+    from intelligence.kernels.sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean_engine import (
+        evaluate_sovereign_v70_suite,
+    )
+
+    suite = evaluate_sovereign_v70_suite()
+    if suite.get("gh12_repos_accounted") != 12 or len(suite.get("kernel_ids", ())) != 12:
+        raise RuntimeError("LAYER9_V70_GH12_SUITE_INCOMPLETE")
+    if not suite["results"]["BK-624"]["is_halmos_sigma_ring"]:
+        raise RuntimeError("LAYER9_V70_SIGMA_RING_INVALID")
+    return {
+        "verified": True,
+        "layer": "layer_9_sovereign_v70_gh12_and_v54_gap_closure",
+        "gh12_repos_accounted": suite["gh12_repos_accounted"],
+        "copyleft_quarantined_repos": suite["copyleft_quarantined_repos"],
+        "kernel_count": len(suite["kernel_ids"]),
+        "simulations_executed": 0,
+    }
+
+
 def assert_all_layers_wired_before_simulation() -> Dict[str, Any]:
     layers = {
         "layer_1_coaching": verify_layer_1_coaching(),
@@ -577,6 +597,7 @@ def assert_all_layers_wired_before_simulation() -> Dict[str, Any]:
         "layer_6_corpus_streams_15l_15m_and_data_freshness": verify_layer_6_corpus_streams_15l_15m_and_data_freshness(),
         "layer_7_nov13_super_engines": verify_layer_7_nov13_super_engines(),
         "layer_8_v71_damaged_series_behind_los_and_nov27_sweep": verify_layer_8_v71_damaged_series_behind_los_and_nov27_sweep(),
+        "layer_9_sovereign_v70_gh12_and_v54_gap_closure": verify_layer_9_sovereign_v70_gh12_and_v54_gap_closure(),
     }
     for name, res in layers.items():
         if not res or not res.get("verified"):

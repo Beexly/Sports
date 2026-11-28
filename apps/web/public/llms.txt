@@ -6,10 +6,15 @@
 
 - [/](https://www.galaxysportsedge.com/): Home platform overview, live NFL boards, and matchup breakdowns.
 - [/ev](https://www.galaxysportsedge.com/ev): Live multi-sport +EV and Pick'em market-discrepancy scanner (3 free top plays daily).
-- [/record](https://www.galaxysportsedge.com/record): Timestamped public settlement ledger with pre-kickoff cryptographic receipts and CLV audit tracking.
-- [/board](https://www.galaxysportsedge.com/board): Official NFL Board (recomputed ledger at /record; win rate locked until 200 CLV-backed plays) with XX/100 conviction scores and pass discipline notes.
+- [/record](https://www.galaxysportsedge.com/record): Timestamped public settlement ledger with Three-Ledger Epoch disclosure, OpenTimestamps commitments, and CLV audit tracking.
+- [/calibration](https://www.galaxysportsedge.com/calibration): Out-of-sample walk-forward calibration diagnostics and indoor/outdoor ECE monitoring.
+- [/board](https://www.galaxysportsedge.com/board): Official NFL Board (recomputed ledger at /record; win rate gated until 200 CLV-backed plays) with XX/100 conviction scores and pass discipline notes.
 - [/packages](https://www.galaxysportsedge.com/packages): Galaxy Picks Whop storefront providing plain-English NFL game breakdowns, side/total picks, and player props.
+- [/tools](https://www.galaxysportsedge.com/tools): Free sports betting math calculators including EV, no-vig, CLV, odds conversion, and parlay hold.
+- [/tools/promo-ev](https://www.galaxysportsedge.com/tools/promo-ev): Sportsbook and casino promotion EV calculator pricing bonus conversion, rollover multiplier, and house hold.
+- [/rewards](https://www.galaxysportsedge.com/rewards): Affiliate-free member referral and loyalty credit program.
 - [/research](https://www.galaxysportsedge.com/research): Football Film, Coaching Scheme & Sports Science Research hub.
 - [/fantasy/dfs](https://www.galaxysportsedge.com/fantasy/dfs): DraftKings NFL DFS Lineup Builder with game-script stacking.
 - [/resources/card-supplies](https://www.galaxysportsedge.com/resources/card-supplies): Pro Card Supplies & Operator Resources directory for grading protection, vault storage, studio desk hardware, and film study.
+- [/api/proof/epochs](https://www.galaxysportsedge.com/api/proof/epochs): Machine-verifiable Three-Ledger Epoch JSON and binary OpenTimestamps commitment envelope.
 - [/api/content-os/packet](https://www.galaxysportsedge.com/api/content-os/packet): Live Content OS daily fuel packet API serving daily boards, visual packs, attribution partner kits, and creator workflows.

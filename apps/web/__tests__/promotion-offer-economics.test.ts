@@ -224,4 +224,57 @@ describe("toPublicPromotion offerEconomics shape (TASK-108 Step 2)", () => {
     );
     expect(dropped).toBeNull();
   });
+
+  it("bridges estimateOfferEv <-> calculateDepositMatchRollover two-way while preserving exact bonusUsd and rolloverMultiple", async () => {
+    const { bridgeOfferSummaryToPromoEv, depositMatchToOfferEconomics } = await import(
+      "@/lib/tools/promo-ev"
+    );
+
+    const exact500 = bridgeOfferSummaryToPromoEv("$500 bonus, 10x rollover");
+    expect(exact500).not.toBeNull();
+    expect(exact500!.depositRolloverBreakdown.bonusAmount).toBe(500);
+    expect(exact500!.depositRolloverBreakdown.rolloverMultiple).toBe(10);
+    expect(exact500!.depositRolloverBreakdown.requiredHandle).toBe(5000);
+    expect(exact500!.preset.bonusUsd).toBe(500);
+    expect(exact500!.preset.rolloverMultiple).toBe(10);
+    expect((exact500!.reconciledTotalEvUsd / 500) * 100).toBeCloseTo(
+      exact500!.economics.evPer100,
+      2,
+    );
+
+    for (const summary of [
+      "$1,000 welcome bonus, no rollover",
+      "$1,500 bonus, 14x rollover",
+      "$2,000 casino bonus, 35x rollover",
+      "$100 free bet, no rollover",
+      "$100 bonus bet",
+      "Deposit $500 to get a $100 bonus",
+    ]) {
+      const bridged = bridgeOfferSummaryToPromoEv(summary);
+      expect(bridged).not.toBeNull();
+      expect(bridged!.depositRolloverBreakdown.bonusAmount).toBe(
+        bridged!.economics.bonusUsd,
+      );
+      expect(bridged!.depositRolloverBreakdown.rolloverMultiple).toBe(
+        bridged!.economics.rollover,
+      );
+      const netPer100 =
+        (bridged!.reconciledTotalEvUsd / bridged!.economics.bonusUsd) * 100;
+      expect(netPer100).toBeCloseTo(bridged!.economics.evPer100, 2);
+
+      // Reverse bridge must produce exact evPer100 AND verdict parity across ALL bonus types!
+      const reverse = depositMatchToOfferEconomics(bridged!.depositRolloverBreakdown);
+      expect(reverse.evPer100).toBeCloseTo(bridged!.economics.evPer100, 2);
+      expect(reverse.verdict).toBe(bridged!.economics.verdict);
+    }
+
+    // Qualifying deposit ("Deposit $500 to get a $100 bonus") preserves $500 deposit & 20% matchPct
+    const qual500 = bridgeOfferSummaryToPromoEv("Deposit $500 to get a $100 bonus")!;
+    expect(qual500.preset.depositAmount).toBe(500);
+    expect(qual500.preset.matchPct).toBe(20);
+    expect(qual500.preset.bonusUsd).toBe(100);
+    expect(qual500.reconciledTotalEvUsd).toBe(65);
+  });
 });
+
+

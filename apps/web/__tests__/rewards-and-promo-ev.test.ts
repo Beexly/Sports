@@ -274,6 +274,31 @@ describe("Promo EV pure formulas", () => {
 
     fireEvent.click(screen.getByRole("tab", { name: "Deposit Match" }));
     expect(await screen.findByTestId("promo-ev-result")).toHaveTextContent("+$55.00");
+    expect(screen.getByTestId("reverse-offer-economics-verdict")).toHaveTextContent(
+      "+$55.00",
+    );
+
+    // Click "Load into structured calculator" on all 4 presets -> exact dollar EV & verdict parity across both panels!
+    fireEvent.click(screen.getByTestId("load-summary-into-calculator"));
+    expect(await screen.findByTestId("promo-ev-result")).toHaveTextContent("+$1000.00");
+    expect(screen.getByTestId("reverse-offer-economics-verdict")).toHaveTextContent("take");
+
+    fireEvent.click(screen.getByRole("button", { name: "$1,500 at 14x rollover" }));
+    fireEvent.click(screen.getByTestId("load-summary-into-calculator"));
+    expect(await screen.findByTestId("promo-ev-result")).toHaveTextContent("+$0.00");
+    expect(screen.getByTestId("reverse-offer-economics-verdict")).toHaveTextContent("avoid");
+
+    fireEvent.click(screen.getByRole("button", { name: "$2,000 casino at 35x rollover" }));
+    fireEvent.click(screen.getByTestId("load-summary-into-calculator"));
+    expect(await screen.findByTestId("promo-ev-result")).toHaveTextContent("-$1750.00");
+    expect(screen.getByTestId("reverse-offer-economics-verdict")).toHaveTextContent("avoid");
+
+    fireEvent.click(screen.getByRole("button", { name: "$100 bonus bet" }));
+    fireEvent.click(screen.getByTestId("load-summary-into-calculator"));
+    expect(await screen.findByTestId("promo-ev-result")).toHaveTextContent("+$65.00");
+    expect(screen.getByTestId("reverse-offer-economics-verdict")).toHaveTextContent(
+      "take-if-cash",
+    );
   });
 });
 

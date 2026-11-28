@@ -611,6 +611,28 @@ def _collect_coach_safe_legacy_causal_and_kernel_priors(
         "bk609_composite_explosive_index": v69_burst["composite_explosive_index"],
         "bk610_rmst_retained_snap_fraction": v69_rmst["rmst_retained_snap_fraction"],
     }
+    from intelligence.kernels.sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean_engine import (
+        bk613_minimind_rope_swiglu_distiller,
+        bk624_mtpro2_pua_decoder_and_halmos_sigma_ring_verifier,
+    )
+
+    v70_distill = bk613_minimind_rope_swiglu_distiller(
+        [[0.4, -0.2, 0.7, 0.1], [0.8, 0.3, -0.5, 0.6], [0.2, 0.9, 0.4, -0.3]],
+        teacher_logits=[0.35, -0.15, 0.25],
+    )
+    v70_sigma = bk624_mtpro2_pua_decoder_and_halmos_sigma_ring_verifier(
+        "\ue010(A \ue004 B) = \ue000 f d_mu",
+        [1, 2],
+        [[], [1], [2], [1, 2]],
+        {1: 0.4, 2: 0.6},
+    )
+    bridge_payload["modules_invoked"].append("sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean")
+    bridge_payload["v70_stage2"] = {
+        "bk613_rope_norm_max_error": v70_distill["rope_norm_preservation_error"],
+        "bk613_bounded_drive_delta_logit": v70_distill["bounded_logit_delta"],
+        "bk624_is_halmos_sigma_ring": v70_sigma["is_halmos_sigma_ring"],
+        "bk624_pure_7bit_ascii_verified": v70_sigma["pure_7bit_ascii_verified"],
+    }
     bridge_payload["v71_stage2"] = v71_eval
     assert_zero_bookmaker_contamination_pre_stage5(bridge_payload)
     return bridge_payload

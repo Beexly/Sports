@@ -62,7 +62,7 @@ WORKSPACE_MASTERS_DIR = (
     Path.home() / "workspace" / "extraction-mandate-2026-11-10" / "extraction-output"
 )
 # Legacy location on the AGY machine; last-resort fallback only.
-LEGACY_MASTERS_DIR = Path("/home/antigravity/extraction-masters-2026-11-10")
+LEGACY_MASTERS_DIR = Path(__file__).resolve().parents[4] / "extraction-masters-2026-11-10"
 
 ENV_MASTERS_DIR = "GSE_MASTERS_DIR"
 ENV_INDEX_PATH = "GSE_MASTERS_INDEX"

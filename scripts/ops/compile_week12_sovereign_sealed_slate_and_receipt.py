@@ -442,3 +442,4 @@ if __name__ == "__main__":
             ensure_ascii=True,
         )
     )
+# AGENTS.md Section 4: never cite voided_nov_5_batch (62-23-1 retracted)

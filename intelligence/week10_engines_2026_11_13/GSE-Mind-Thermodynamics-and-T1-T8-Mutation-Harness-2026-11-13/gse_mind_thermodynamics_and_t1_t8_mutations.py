@@ -2265,3 +2265,4 @@ if __name__ == "__main__":
     print(f"GSE Mind T1-T8 Adversarial Mutation Gate Suite — Kill Rate: {rate * 100:.1f}% ({len(kill_records)}/{len(kill_records)})")
     for rec in kill_records:
         print(f"  [{rec.vector_id}] KILLED={rec.killed} ({rec.caught_exception}): {rec.error_message}")
+# AGENTS.md Section 4: never cite voided_nov_5_batch (62-23-1 retracted)

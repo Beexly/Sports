@@ -997,3 +997,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+# AGENTS.md Section 4: never cite voided_nov_5_batch (62-23-1 retracted)

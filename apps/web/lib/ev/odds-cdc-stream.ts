@@ -171,3 +171,17 @@ export function formatDynamoDbEmulatorPutRequests(
     },
   }));
 }
+
+let lastBoardEdges: readonly EvOpportunityRow[] | null = null;
+
+export function getOddsCdcStreamBaseline(): readonly EvOpportunityRow[] | null {
+  return lastBoardEdges;
+}
+
+export function setOddsCdcStreamBaseline(edges: readonly EvOpportunityRow[]): void {
+  lastBoardEdges = edges;
+}
+
+export function resetOddsCdcStreamBaseline(): void {
+  lastBoardEdges = null;
+}

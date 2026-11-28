@@ -174,7 +174,7 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
     slug: "sunday-full-slate-pack",
     windowSlot: "SUNDAY_FULL",
     title: "Weekly Sunday Full-Slate Pack",
-    subtitle: "Sun Nov 29 Main Slate (10 Games) + MNF CAR @ TB · Code SHARP20 ($31.20 Credit-Back)",
+    subtitle: "Sun Nov 29 Main Slate (10 Games) + MNF CAR @ TB - Code SHARP20 ($31.20 Credit-Back)",
     badge: "Featured Sunday Slate - $29 / $39",
     description:
       "Complete weekly Sunday NFL coverage across early, late, and SNF windows. Delivers 3-8 ultra-selective Sniper releases (strict <= 1 play per game), live PrizePicks/Underdog +EV edges, and DraftKings Main Classic DFS cores while publishing honest pass reasoning.",

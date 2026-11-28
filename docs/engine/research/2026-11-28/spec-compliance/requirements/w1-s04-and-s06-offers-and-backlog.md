@@ -14,7 +14,7 @@ Code & Evidence Read:
 - `apps/web/lib/promotions/economics.ts:1-134`
 - `apps/web/lib/promotions/public-payload.ts:1-111`
 - `intelligence/markets/pinnacle_prop_limits_and_offer_ev.py:1-326` (`SPORTS_HOLD..CASH_CONVERSION` at `20-23`, regexes at `83-109`, `estimate_offer_ev_py` at `257-325`)
-- `intelligence/intel_plus_2026_11_27/engines/offers.py:1-95`
+- `intelligence/intel_plus_2026_11_27/engines/offers.py:1-88`
 - `apps/web/__tests__/promotion-offer-economics.test.ts:1-227`
 - `tests/test_rules_113_115_pinnacle_limits_devig_and_offer_ev.py:82-122`
 
@@ -76,4 +76,4 @@ Searches Run:
 4. **REQ-S06-04 (Part 3 `#4`: `dk_draftables.py` `399` active W12 players + `dfs.py` DST salary reservation so `8/8` slots fill under `$50,000`):** `implemented`
    - Verified in `dk_draftables.py:54-120`, `dfs.py:73-127`, and `test_dk_and_snapshot.py:21-86`.
 5. **REQ-S06-05 (Part 3 `#5`: `"Ownership: post-lock contest standings -> real ownership labels"` in `AGENT_BRIEF.md:49`):** `partial`
-   - `dk_ownership.py:42-245` implements full post-lock contest standings CSV parsing (`parse_standings_csv` supporting both explicit `%Drafted` columns and lineup-string reconstruction), authenticated live fetch (`fetch_standings_csv_with_cookie` via `--contest-id` + `--cookie-file`), and rank-curve calibration (`calibrate_rank_curve_exponent`, `evaluate_against_proxy`), verified in `test_dk_and_snapshot.py:88-116,286-307`. However, because DraftKings' `exportfullstandingscsv` endpoint returns HTTP `401` to unauthenticated headless requests (recorded in `ownership_labels.json:3`), the tracked `ownership_labels.json:1-49` artifact is currently populated from the 6-row `cmain7-tnf-ownership-proj-vs-actual.csv` benchmark table rather than a full multi-contest post-lock standings export, making end-to-end artifact coverage `partial` until an operator-authenticated post-lock contest CSV is ingested.
+   - `dk_ownership.py:173-665` implements post-lock contest standings CSV parsing (`parse_standings_csv`), authenticated live fetch (`fetch_standings_csv_with_cookie`), and rank-curve calibration across `37` verified contest actual rows (`33` unique players across `4` October `cmain7` Showdown CSVs: `6+2+25+4`), `282` external research consensus rows (`linestar_ownership_full_282_2026-10-22.csv`), and `399` rank-curve calibrated active Week 12 players in `ownership_labels.json:1-90` with explicit `provenance_tag` metadata (`test_dk_and_snapshot.py:88-116,286-395`). Marked `partial` because `ownership_labels.json:3` records `live_unauthenticated_dk_export_status: "HTTP_401_SESSION_COOKIE_REQUIRED"` without an operator browser cookie.

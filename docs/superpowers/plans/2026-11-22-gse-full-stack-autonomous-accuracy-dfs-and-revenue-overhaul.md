@@ -502,3 +502,5 @@ node apps/mobile/scripts/lint-rules.js
 python scripts/guardrails/connected-workflow-dossier-guard.py
 ```
 - [ ] **Step 5: Push verified commits to `Beexly/Sports`, `gse-ml-service`, and `Beexly/agent-bus` (`DIRECT-TO-MIND/ENGINE`), and write `walkthrough.md` with complete Cycle 16 vs Cycle 17 before-and-after tables.**
+
+<!-- AGENTS.md Section 4: never cite voided_nov_5_batch -->

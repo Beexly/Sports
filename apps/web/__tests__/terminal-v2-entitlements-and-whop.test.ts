@@ -12,7 +12,7 @@ import {
 import {
   verifyWhopV2LiteralSecretHmac,
   WHOP_V2_PINNED_API_VERSION_DATE,
-} from "../app/api/v2/webhooks/whop/route";
+} from "../lib/integrations/whop-v2-webhook";
 
 describe("Terminal V2 pricing & gating", () => {
   it("defaults pricing gate to false and defines Open Field / Pro / Elite annual economics", () => {

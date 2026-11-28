@@ -1,4 +1,11 @@
 import {
+  classifyOfferBonusKind,
+  deriveOfferVerdict,
+  estimateOfferEv,
+  MEASURED_OFFER_ECONOMICS_CONSTANTS,
+  type OfferEconomics,
+} from "../promotions/economics";
+import {
   isValidDecimalOdds,
   noVigFairProbabilities,
   vigPercentage,
@@ -292,11 +299,18 @@ export interface DepositMatchInput {
   readonly avgHoldDragPct: number;
   readonly maxBonusCap?: number | null;
   readonly rolloverBasis?: RolloverBasis;
+  /** Cash conversion percentage of bonus credit before rollover hold drag (default 100 for cash, 70 for site credit / free play). */
+  readonly bonusConversionPct?: number;
+  /** True when the bonus is issued as free-play / bonus-bet credit (`take-if-cash` verdict semantics). */
+  readonly isFreePlayCredit?: boolean;
 }
 
 export interface DepositMatchResult {
   readonly depositAmount: number;
   readonly bonusAmount: number;
+  readonly bonusConversionPct: number;
+  readonly convertedBonusValue: number;
+  readonly isFreePlayCredit: boolean;
   readonly bonusCapped: boolean;
   readonly rolloverBasis: RolloverBasis;
   readonly rolloverMultiple: number;
@@ -314,11 +328,16 @@ export function calculateDepositMatchRollover(
 ): DepositMatchResult | null {
   const { depositAmount, matchPct, rolloverMultiple, avgHoldDragPct, maxBonusCap } = input;
   const rolloverBasis: RolloverBasis = input.rolloverBasis ?? "deposit-plus-bonus";
+  const bonusConversionPct = input.bonusConversionPct ?? 100;
+  const isFreePlayCredit = input.isFreePlayCredit ?? false;
 
   if (!Number.isFinite(depositAmount) || depositAmount <= 0) return null;
   if (!Number.isFinite(matchPct) || matchPct < 0) return null;
   if (!Number.isFinite(rolloverMultiple) || rolloverMultiple < 0) return null;
   if (!Number.isFinite(avgHoldDragPct) || avgHoldDragPct < 0 || avgHoldDragPct >= 100) {
+    return null;
+  }
+  if (!Number.isFinite(bonusConversionPct) || bonusConversionPct <= 0 || bonusConversionPct > 100) {
     return null;
   }
   if (
@@ -333,26 +352,34 @@ export function calculateDepositMatchRollover(
   const bonusCapped = maxBonusCap !== undefined && maxBonusCap !== null && rawBonus > maxBonusCap;
   const bonusAmount =
     maxBonusCap !== undefined && maxBonusCap !== null ? Math.min(rawBonus, maxBonusCap) : rawBonus;
+  const convertedBonusValue = bonusAmount * (bonusConversionPct / 100);
 
   const rolloverBase = rolloverBasis === "bonus-only" ? bonusAmount : depositAmount + bonusAmount;
   const requiredHandle = rolloverMultiple * rolloverBase;
   const expectedHoldDrag = requiredHandle * (avgHoldDragPct / 100);
-  const expectedNetValue = bonusAmount - expectedHoldDrag;
+  const expectedNetValue = convertedBonusValue - expectedHoldDrag;
   const effectiveRoiOnDepositPct = (expectedNetValue / depositAmount) * 100;
-  const breakevenHoldPct = requiredHandle > 0 ? (bonusAmount / requiredHandle) * 100 : null;
+  const breakevenHoldPct = requiredHandle > 0 ? (convertedBonusValue / requiredHandle) * 100 : null;
 
   const basisLabel =
     rolloverBasis === "bonus-only"
       ? `$${bonusAmount.toFixed(2)}`
       : `($${depositAmount.toFixed(2)} + $${bonusAmount.toFixed(2)})`;
+  const bonusValueLabel =
+    bonusConversionPct < 100
+      ? `($${bonusAmount.toFixed(2)} * ${(bonusConversionPct / 100).toFixed(2)} = $${convertedBonusValue.toFixed(2)})`
+      : `$${bonusAmount.toFixed(2)}`;
   const formula =
-    `bonus = $${bonusAmount.toFixed(2)}${bonusCapped ? " (capped)" : ""}\n` +
+    `bonus = $${bonusAmount.toFixed(2)}${bonusCapped ? " (capped)" : ""}${bonusConversionPct < 100 ? ` @ ${bonusConversionPct.toFixed(0)}% credit conversion` : ""}\n` +
     `handle = ${rolloverMultiple}x * ${basisLabel} = $${requiredHandle.toFixed(2)}\n` +
-    `EV_net = $${bonusAmount.toFixed(2)} - ($${requiredHandle.toFixed(2)} * ${(avgHoldDragPct / 100).toFixed(4)}) = $${expectedNetValue.toFixed(2)}`;
+    `EV_net = ${bonusValueLabel} - ($${requiredHandle.toFixed(2)} * ${(avgHoldDragPct / 100).toFixed(4)}) = $${expectedNetValue.toFixed(2)}`;
 
   return {
     depositAmount: roundTo(depositAmount, 2),
     bonusAmount: roundTo(bonusAmount, 4),
+    bonusConversionPct: roundTo(bonusConversionPct, 4),
+    convertedBonusValue: roundTo(convertedBonusValue, 4),
+    isFreePlayCredit,
     bonusCapped,
     rolloverBasis,
     rolloverMultiple: roundTo(rolloverMultiple, 4),
@@ -365,3 +392,145 @@ export function calculateDepositMatchRollover(
     formula,
   };
 }
+
+export interface PromoCalculatorPreset {
+  readonly targetMode: "bonus-bet-snr" | "deposit-match";
+  readonly bonusUsd: number;
+  readonly depositAmount: number;
+  readonly matchPct: number;
+  readonly maxBonusCap: number;
+  readonly rolloverMultiple: number;
+  readonly avgHoldDragPct: number;
+  readonly rolloverBasis: RolloverBasis;
+  readonly bonusConversionPct: number;
+  readonly isFreePlayCredit: boolean;
+  readonly snrStake: number;
+  readonly snrOddsAmerican: string;
+  readonly snrManualFairProbPct: string;
+  readonly conversionRate: number;
+}
+
+export interface BridgedOfferSummaryResult {
+  readonly economics: OfferEconomics;
+  readonly preset: PromoCalculatorPreset;
+  readonly depositRolloverBreakdown: DepositMatchResult;
+  readonly nonCashConversionHaircutUsd: number;
+  readonly reconciledTotalEvUsd: number;
+  readonly measuredConstants: typeof MEASURED_OFFER_ECONOMICS_CONSTANTS;
+}
+
+function parseQualifyingDepositUsd(summary: string): number | null {
+  const prefixMatch =
+    /\bdeposit(?:\s+of)?\s+(?:at\s+least\s+)?\$\s?([\d,]+(?:\.\d{2})?)(?![\d,.])(?!\s*(?:match|bonus|welcome|free|back|credit))/i.exec(
+      summary,
+    );
+  if (prefixMatch?.[1]) {
+    const val = Number(prefixMatch[1].replace(/,/g, ""));
+    if (Number.isFinite(val) && val > 0) return val;
+  }
+  const suffixMatch =
+    /\$\s?([\d,]+(?:\.\d{2})?)(?![\d,.])\s+(?:min(?:imum)?\.?\s+|qualifying\s+|initial\s+|first\s+)?deposit\b(?!\s*(?:match|bonus|welcome|free|back|credit))/i.exec(
+      summary,
+    );
+  if (suffixMatch?.[1]) {
+    const val = Number(suffixMatch[1].replace(/,/g, ""));
+    if (Number.isFinite(val) && val > 0) return val;
+  }
+  return null;
+}
+
+/**
+ * Bridges public promotion text (`estimateOfferEv` + `classifyOfferBonusKind`) directly into
+ * structured `/tools/promo-ev` calculator inputs & rollover breakdown (`calculateDepositMatchRollover`),
+ * preserving exact stated `bonusUsd`, qualifying deposit (when stated), conversion rate, and rollover multiple.
+ */
+export function bridgeOfferSummaryToPromoEv(
+  summary: string,
+): BridgedOfferSummaryResult | null {
+  const economics = estimateOfferEv(summary);
+  if (!economics) return null;
+
+  const explicitNoRollover = economics.note.startsWith("explicit no-rollover");
+  const kind = classifyOfferBonusKind(summary, explicitNoRollover);
+  const qualifyingDeposit = parseQualifyingDepositUsd(summary);
+  const depositAmount = qualifyingDeposit !== null ? qualifyingDeposit : economics.bonusUsd;
+  const matchPct = roundTo((economics.bonusUsd / depositAmount) * 100, 4);
+  const bonusConversionPct = roundTo(kind.conversion * 100, 2);
+
+  const depositRolloverBreakdown = calculateDepositMatchRollover({
+    depositAmount,
+    matchPct,
+    maxBonusCap: economics.bonusUsd,
+    rolloverMultiple: economics.rollover,
+    avgHoldDragPct: economics.holdUsed * 100,
+    rolloverBasis: "bonus-only",
+    bonusConversionPct,
+    isFreePlayCredit: kind.isFreePlay,
+  })!;
+
+  const nonCashConversionHaircutUsd = roundTo(
+    economics.bonusUsd * (1 - kind.conversion),
+    4,
+  );
+  const reconciledTotalEvUsd = roundTo(depositRolloverBreakdown.expectedNetValue, 2);
+
+  const preset: PromoCalculatorPreset = {
+    targetMode:
+      kind.isFreePlay && explicitNoRollover
+        ? "bonus-bet-snr"
+        : "deposit-match",
+    bonusUsd: economics.bonusUsd,
+    depositAmount,
+    matchPct,
+    maxBonusCap: economics.bonusUsd,
+    rolloverMultiple: economics.rollover,
+    avgHoldDragPct: roundTo(economics.holdUsed * 100, 2),
+    rolloverBasis: "bonus-only",
+    bonusConversionPct,
+    isFreePlayCredit: kind.isFreePlay,
+    snrStake: economics.bonusUsd,
+    snrOddsAmerican: "+250",
+    snrManualFairProbPct: String(roundTo((kind.conversion / 2.5) * 100, 4)),
+    conversionRate: kind.conversion,
+  };
+
+  return {
+    economics,
+    preset,
+    depositRolloverBreakdown,
+    nonCashConversionHaircutUsd,
+    reconciledTotalEvUsd,
+    measuredConstants: MEASURED_OFFER_ECONOMICS_CONSTANTS,
+  };
+}
+
+/**
+ * Reverse bridge: maps a structured `DepositMatchResult` from `/tools/promo-ev` back into
+ * the canonical `OfferEconomics` shape (`evPer100`, `verdict`, `note`) used on `/promotions`.
+ */
+export function depositMatchToOfferEconomics(
+  result: DepositMatchResult,
+): OfferEconomics {
+  const bonusUsd = result.bonusAmount;
+  const holdUsed = roundTo(result.avgHoldDragPct / 100, 4);
+  const effectiveRollsOnBonus =
+    bonusUsd > 0 ? roundTo(result.requiredHandle / bonusUsd, 4) : 0;
+  const evPer100 =
+    bonusUsd > 0 ? roundTo((result.expectedNetValue / bonusUsd) * 100, 2) : 0;
+  const verdict = deriveOfferVerdict(evPer100, result.isFreePlayCredit);
+  const note =
+    effectiveRollsOnBonus === 0
+      ? `explicit no-rollover; ${result.bonusConversionPct >= 100 ? "full conversion" : `${Math.round(result.bonusConversionPct)} % free-play conversion`}`
+      : `${effectiveRollsOnBonus}x effective bonus rollover at ${result.avgHoldDragPct.toFixed(1)} % hold consumes ${(effectiveRollsOnBonus * holdUsed * 100).toFixed(0)} % of the bonus`;
+
+  return {
+    evPer100: evPer100 === 0 ? 0 : evPer100,
+    bonusUsd: roundTo(bonusUsd, 2),
+    rollover: effectiveRollsOnBonus,
+    holdUsed,
+    verdict,
+    note,
+  };
+}
+
+

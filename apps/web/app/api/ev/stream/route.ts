@@ -1,21 +1,26 @@
 import { NextRequest, NextResponse } from "next/server";
-import { loadEvBoard, type EvOpportunityRow } from "@/app/api/ev/route";
-import { computeOddsCdcDeltas } from "@/lib/ev/odds-cdc-stream";
+import { loadEvBoard } from "@/app/api/ev/route";
+import {
+  computeOddsCdcDeltas,
+  getOddsCdcStreamBaseline,
+  setOddsCdcStreamBaseline,
+} from "@/lib/ev/odds-cdc-stream";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 
 export const dynamic = "force-dynamic";
 
-let lastBoardEdges: readonly EvOpportunityRow[] | null = null;
-
-export function resetOddsCdcStreamBaseline(): void {
-  lastBoardEdges = null;
-}
-
+export function GET(request?: NextRequest): Promise<Response>;
+export function GET(request: NextRequest): Promise<Response>;
 export async function GET(request?: NextRequest): Promise<Response> {
   const [board, viewer] = await Promise.all([loadEvBoard(), getViewerEntitlements()]);
   const isPro = Boolean(viewer.canSeePremiumPicks || viewer.canUseFantasyFull);
-  const deltaPayload = computeOddsCdcDeltas(lastBoardEdges, board.edges, board.generated_at, 40);
-  lastBoardEdges = board.edges;
+  const deltaPayload = computeOddsCdcDeltas(
+    getOddsCdcStreamBaseline(),
+    board.edges,
+    board.generated_at,
+    40,
+  );
+  setOddsCdcStreamBaseline(board.edges);
 
   const responseBody = {
     ok: true,

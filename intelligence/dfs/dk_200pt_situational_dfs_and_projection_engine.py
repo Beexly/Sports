@@ -1661,6 +1661,18 @@ def run_complete_omniverse_reasoning_simulation_projection_and_200pt_dfs_suite(
             "variance_reduced_200pt_dfs_simulation": packt_95_suite["pillar8_simulation_variance_reduction_fem_graphrag_and_drl"],
             "digest_sha256": packt_95_suite["digest_sha256"],
         },
+        "sovereign_v70_gh12_and_v54_suite": (lambda _s: {
+            "schema": _s["schema"],
+            "gh12_repos_accounted": _s["gh12_repos_accounted"],
+            "copyleft_quarantined_repos": _s["copyleft_quarantined_repos"],
+            "bk617_selected_count": _s["results"]["BK-617"]["selected_count"],
+            "bk618_execution_permitted": _s["results"]["BK-618"]["execution_permitted"],
+        })(
+            __import__(
+                "intelligence.kernels.sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean_engine",
+                fromlist=["evaluate_sovereign_v70_suite"],
+            ).evaluate_sovereign_v70_suite()
+        ),
     }
     receipt["digest_sha256"] = hashlib.sha256(
         json.dumps(receipt, sort_keys=True, default=str).encode("utf-8")

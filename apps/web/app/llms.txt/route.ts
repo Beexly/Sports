@@ -38,8 +38,11 @@ export async function GET() {
 - [DraftKings NFL DFS Hub](${siteUrl}/fantasy/dfs): DraftKings Cash-game cores and tournament stacks.
 - [Parlay X-Ray & Hold Calculator](${siteUrl}/parlay-mri): Free structural audit showing book hold and correlated leg risk.
 - [Sports Betting Calculators & Tools](${siteUrl}/tools): CLV calculator, EV calculator, no-vig calculator, odds converter, and parlay X-Ray.
+- [Bonus & Rollover Promo EV Calculator](${siteUrl}/tools/promo-ev): Evaluates sportsbook and casino offers by bonus conversion, rollover requirement, and house hold.
+- [Member Referral & Rewards Program](${siteUrl}/rewards): Affiliate-free member credit and referral program.
 - [GSE Math Codex 01-06](${siteUrl}/codex): Interactive Guided Learning labs for Brier score, Sobol sequences, key-number lattices, Rule 4 kneeldowns, copula bounds, and SHA-256 commit seals.
 - [Calibration Proof Room](${siteUrl}/calibration): Causal out-of-sample walk-forward calibration diagnostics and indoor/outdoor ECE monitoring.
+- [Three-Ledger Epoch & OpenTimestamps Proof JSON](${siteUrl}/api/proof/epochs): Machine-verifiable Epoch 1 archive, non-live walk-forward filter audit, and Epoch 2 Merkle + OpenTimestamps commitment proof.
 - [Live NFL Weather & Injury Context Feed](${siteUrl}/api/context): Read-only JSON endpoint exposing NFL slate status, outdoor passing suppression, and 32-team ESPN injury counts.
 - [Live Odds Change-Data-Capture Stream (JSON/SSE)](${siteUrl}/api/ev/stream): Real-time INSERT/MODIFY soft-book pricing delta stream with sport velocity telemetry and fail-closed Pro redaction.
 - [Extended Football Guide](${siteUrl}/llms-full.txt): Complete overview of our 5-step grading workflow.

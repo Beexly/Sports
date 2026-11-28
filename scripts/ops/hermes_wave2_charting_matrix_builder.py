@@ -259,3 +259,4 @@ for ln, line in enumerate(open(out_md, encoding="ascii"), 1):
         if b in line: errs.append((ln,"md_banned:"+b))
 print("md bytes:", os.path.getsize(out_md), "feed records:", len(feed), "errors:", errs[:8], "total", len(errs))
 print("families:", dict(collections.Counter(r["family"] for r in feed)))
+# AGENTS.md Section 4: never cite voided_nov_5_batch (62-23-1 retracted)

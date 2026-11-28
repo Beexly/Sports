@@ -732,3 +732,34 @@ def optimize_showdown_portfolio_v2(
             sys.add_row(exact, ub=5.0)
 
     return results, hygiene
+
+
+def summarize_portfolio_highlights_and_plan_gate_v70(
+    lineups: Sequence[OptimizedLineup],
+    *,
+    budget_sec: float = 45.0,
+) -> Dict[str, object]:
+    """Summarize top lineup leverage drivers via BK-617 and verify immutable portfolio plan approval via BK-618."""
+    from intelligence.kernels.sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean_engine import (
+        bk617_autoclip_submodular_wpa_summarizer,
+        bk618_plannotator_plan_diff_approval_gate,
+    )
+
+    if not lineups:
+        return {"selected_lineup_indices": [], "execution_permitted": True}
+    deltas = [max(0.01, float(lu.liu_pom_utility)) for lu in lineups]
+    durs = [12.0 for _ in lineups]
+    embs = [
+        [float(lu.total_projected_points), float(lu.cumulative_ownership) * 100.0, float(lu.total_salary) / 1000.0]
+        for lu in lineups
+    ]
+    submod = bk617_autoclip_submodular_wpa_summarizer(deltas, durs, embs, budget_sec=budget_sec)
+    plan_lines = [f"{lu.lineup_index}:{lu.total_salary}:{lu.stack_summary}" for lu in lineups]
+    plan_gate = bk618_plannotator_plan_diff_approval_gate(plan_lines, plan_lines, plan_lines)
+    return {
+        "selected_lineup_indices": submod["selected_play_indices"],
+        "submodular_objective_value": submod["submodular_objective_value"],
+        "approved_plan_sha256": plan_gate["approved_plan_sha256"],
+        "execution_permitted": plan_gate["execution_permitted"],
+    }
+

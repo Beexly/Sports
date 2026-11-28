@@ -8,7 +8,7 @@ import { FormulaPlaque } from "@/components/tools/formula-plaque";
 import { HonestyNote } from "@/components/tools/honesty-note";
 import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 import { PROMO_EV_FORMULAS } from "@/lib/tools/promo-ev";
-import { PromoEvCalculatorClient, PromoEvClient } from "./promo-ev-client";
+import { PromoEvUnifiedWorkbench } from "./promo-ev-client";
 
 export const dynamic = "force-dynamic";
 
@@ -54,10 +54,7 @@ export default function PromoEvCalculatorPage(): JSX.Element {
         <section className="px-4 pb-8 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl space-y-6">
             <Reveal>
-              <PromoEvCalculatorClient />
-            </Reveal>
-            <Reveal delay={60}>
-              <PromoEvClient />
+              <PromoEvUnifiedWorkbench />
             </Reveal>
             <Reveal delay={80}>
               <HonestyNote className="mt-4">

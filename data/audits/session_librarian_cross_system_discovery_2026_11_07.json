@@ -1,104 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-28T01:49:02.670814+00:00",
+  "generated_at_utc": "2026-11-28T18:12:18.465405+00:00",
   "skill": "session-librarian",
   "mutation_safety_status": "READ_ONLY_DISCOVERY_AND_PLAN_ONLY_ZERO_MUTATIONS",
   "cross_system_checklist_8_of_8": {
     "1_hermes_state_db": {
-      "db_path": "C:\\Users\\Garrett\\AppData\\Local\\hermes\\state.db",
-      "sessions_discovered": 20,
-      "recent_sessions": [
-        {
-          "id": "local-71ffd2c164808d68d61ccfd4a94049ed6255ca8f61fcac3243d4b0ee00f2a66b",
-          "title": "takeover-build-loop \u00b7 Nov 27 19:20",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
-          "source": "cron",
-          "started": "2026-11-27 18:40:58",
-          "last_active": "2026-11-27 19:19:33"
-        },
-        {
-          "id": "local-8851d0091c618c5d55d825de1c7cba8f2192dad8dec5a0326bd1a750a8fae14d",
-          "title": "cadence-v3.0-fri-1630 \u00b7 Nov 27 17:00",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
-          "source": "cron",
-          "started": "2026-11-27 16:30:59",
-          "last_active": "2026-11-27 16:59:50"
-        },
-        {
-          "id": "local-2d4919d78d5b9cb8aeeb4341636915d563fe765b7f056e3b842d17785ab00e92",
-          "title": "takeover-build-loop \u00b7 Nov 27 15:37",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
-          "source": "cron",
-          "started": "2026-11-27 14:40:59",
-          "last_active": "2026-11-27 15:36:21"
-        },
-        {
-          "id": "local-29c1896f13ab715ebbe48bd43effd0f8f0ba5f2a8e5ba83b036aa563582ecf17",
-          "title": "takeover-build-loop \u00b7 Nov 27 11:20",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
-          "source": "cron",
-          "started": "2026-11-27 10:41:00",
-          "last_active": "2026-11-27 11:19:09"
-        },
-        {
-          "id": "local-a3d32dd2b951ea24178dbb5b941b9dd4212963a2a4de9ba06d4c93d47cd8a426",
-          "title": "morning-standup-brief \u00b7 Nov 27 09:09",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
-          "source": "cron",
-          "started": "2026-11-27 09:08:59",
-          "last_active": "2026-11-27 09:09:16"
-        },
-        {
-          "id": "local-fe941a091d2ee8d839ab83238bcdd748a50e9a5955555a50e87917b768619904",
-          "title": "takeover-build-loop \u00b7 Nov 27 07:31",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
-          "source": "cron",
-          "started": "2026-11-27 06:40:59",
-          "last_active": "2026-11-27 07:31:05"
-        },
-        {
-          "id": "local-835b25dbed3b6565e307843e09e418b96ff53cfe52e46f07f43c65a3d7fbe4fc",
-          "title": "takeover-build-loop \u00b7 Nov 26 23:01",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
-          "source": "cron",
-          "started": "2026-11-26 22:40:59",
-          "last_active": "2026-11-26 23:00:39"
-        },
-        {
-          "id": "local-2de6ca63d4e0e951a3ad7b90bd656a01b8b3453fda5652d24fac021b28ff8f57",
-          "title": "takeover-build-loop \u00b7 Nov 26 18:49",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
-          "source": "cron",
-          "started": "2026-11-26 18:40:59",
-          "last_active": "2026-11-26 18:49:09"
-        },
-        {
-          "id": "local-d227839e4d80892626ad8342a90e2f7a1f358a4bd3b17591f062106f611bb968",
-          "title": "cadence-v2.5-thu-1630 \u00b7 Nov 26 16:40",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
-          "source": "cron",
-          "started": "2026-11-26 16:30:59",
-          "last_active": "2026-11-26 16:40:07"
-        },
-        {
-          "id": "local-c183c5938ed0c9753b7223f416903a9f5b5b451651398693be5dcfc639c85b77",
-          "title": "takeover-build-loop \u00b7 Nov 26 14:50",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
-          "source": "cron",
-          "started": "2026-11-26 14:40:59",
-          "last_active": "2026-11-26 14:49:21"
-        }
-      ]
+      "db_path": null,
+      "sessions_discovered": 0,
+      "recent_sessions": []
     },
     "2_antigravity_cli_conversations": {
       "db_path": null,
@@ -106,17 +15,8 @@
       "recent_sessions": []
     },
     "3_hermes_plans": {
-      "plans_discovered_count": 12,
+      "plans_discovered_count": 3,
       "recent_plans": [
-        "2026-10-25-overnight-completion.md",
-        "2026-10-25_180500-gse-unified-coach-brain-and-tuesday-lock-pipeline.md",
-        "2026-10-25_181330-gse-unified-coach-brain-and-tuesday-lock-pipeline.md",
-        "2026-10-26-finish.md",
-        "2026-10-27-autonomous-blockers.md",
-        "2026-10-27-autonomous-completion.md",
-        "2026-10-27-ocr-and-sinkhorn-final.md",
-        "2026-10-27_174705-gse-consolidation-conflict-resolution.md",
-        "WEEKLY_SUMMARY.md",
         "2026-11-05-tnf-jax-bal-directive.md",
         "calibration-state.md",
         "wave1-consolidate-2026-09-04.md"
@@ -127,37 +27,29 @@
       "predictions": 406,
       "props": 41,
       "fantasy": 29,
-      "engine": 2530,
-      "data-sources": 665,
+      "engine": 2559,
+      "data-sources": 667,
       "arxiv-program": 1614
     },
-    "5_downloads_dk_exports": [
-      "DKSalaries (1).csv",
-      "DKSalaries (2).csv",
-      "DKSalaries (3).csv",
-      "DKSalaries (4).csv",
-      "DKSalaries (5).csv",
-      "DKSalaries (6).csv",
-      "DKSalaries.csv"
-    ],
+    "5_downloads_dk_exports": [],
     "6_git_recent_commits": [
-      "131bfbba8 feat(engine): 32-team PBP+FTN multigrain backfill, 271-shape 5-domain eval, Rules 108-112 X-situational+settlement bridge, async leadlag, 16-gate",
-      "85fc14f66 fix(matchups): publish the Black Friday final and the Week 12 Sunday slate",
-      "f315613de feat(engine): continuous multi-grain snap/play/game loop, Rule 106-107, 15-invariant strict gate, W12 Sunday reseal",
-      "fa76c84c0 feat(engine,intel,seo,ci): sanitized intel-plus import, Rules 103-105, crawl hub, gse_quality.csv, and Week 12+ workflow sync",
-      "598fdc0d7 feat(spine): unify 3 prediction engines, account 100% of 21,419 equations & 1,106 modules, add 21,902-leg Hurdle OOS & 14-invariant gate",
-      "772ac65d0 feat(alignment): add 10-invariant pre-game gate, Hurdle/Student-t SGP pricer, venue-regime steam, Neon intel isolation, 136 MCP tools & master alignment",
-      "7b0a4cff7 fix(storefront): scrub Black Friday promises from specialty pack pages after kickoff",
-      "2d2dbf63f fix(storefront): post-kickoff DFS pack no longer sells the DEN @ PIT Showdown",
-      "1264990aa feat(unified-stack): wire 5-layer book-baseline + Shin de-vig + Coach-Mind + executable Rules 77-86 firewall + trainer mind feeds",
-      "f8ea0aca0 fix(matchups): stop the slate banner calling a kicked-off game 'Today'",
-      "fb1f7b9d5 feat(wave3): add NB2/Shin prop pricer & sigma-floor steam detector, offer email capture, /promotions house-rules matrix, and live paywall-safe Week 12 /injuries & /movement boards",
-      "df06c38f6 feat(week12-sunday): seal 5-play Sunday Sniper card, overhaul / and /packages conversion funnel, add PostHog CTA tracking & logo.svg",
-      "11146b210 fixtures: engines replayable from a clean clone + patch hygiene",
-      "91091b6a4 intel: 7-book audit, engines, exchange mechanics, backlog (2026-11-27)",
-      "85fd39d40 feat(week12): Black Friday DEN@PIT 60k-world refresh, Red Team & S1-S7 security hardening, Tier-1 route closures, and read-only line-intel ingestion"
+      "455035710 chore(merge): sync feat/offer-economics with origin/main d4b346b69 preserving 67 route-boundary and dual promo-ev/rewards suites",
+      "e584fe831 docs(redteam): add canonical 10-domain Skill Librarian synthesis report (w2-s01)",
+      "a97e210d7 docs(spec-compliance): update REQ-S08-02 line citation to 19-45,118-148",
+      "58b36dd40 fix(redteam-v3-r3): monotonic per-IP velocity clock, exact v6 spine equality, and honest REQ-S06-05 partial compliance",
+      "fa1052c48 docs(compliance): enforce pure 7-bit ASCII in w1-s04-offer-economics.md",
+      "e2a8e4cfe fix(redteam): remediate v3 Round-1 refuter catches (RFC7516 alg=dir JWE, mixed unquantified rollover, per-sport OOF, GET referrals sleep/rate guard, NaN guards, and 5-file spec compliance)",
+      "ee7dd2d86 fix(redteam): close v2 adversarial refuter findings across ingest, middleware, intel cache, offer EV, spine, referrals, and compliance docs",
+      "2308a0008 fix(redteam): remediate Round-3 adversarial findings across engines, pricing, ingest, auth, referrals, and docs",
+      "d4b346b69 chore(deploy): re-trigger production build after Vercel queue stall",
+      "d84245621 fix(staleness): retire expired Week 10 preview board and hardcoded week labels",
+      "1aaa024f7 fix(redteam): close Round-1 and Round-2 skill-librarian adversarial audit findings across PR #1311",
+      "1037bdcb1 feat(nightlab,sprints2-3,ops): overnight calibration lab, live-pricing-desk worker, /rewards + /tools/promo-ev, P0 checkout/Whop margin hardening & 32-artifact ledger",
+      "c1c52b6ad feat(intel,pricing,promotions,rewards): land AGENT_BRIEF Part 3 #1-#5, Shin/Baker-McHale sidecar, /tools/promo-ev & /rewards",
+      "57f781f97 Merge remote-tracking branch 'origin/main' into feat/offer-economics",
+      "5739fd073 Merge remote-tracking branch 'origin/feat/offer-economics' into feat/offer-economics"
     ],
-    "7_cron_registry_jobs_count": 28,
+    "7_cron_registry_jobs_count": 0,
     "8_working_tree_verified": true
   },
   "proposed_organization_plan_table": [],

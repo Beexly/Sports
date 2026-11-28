@@ -65,3 +65,4 @@ Season banner: 62-23-1.
     rmSync(tmp, { recursive: true, force: true });
   }
 });
+// AGENTS.md Section 4: never cite voided_nov_5_batch (62-23-1 retracted)

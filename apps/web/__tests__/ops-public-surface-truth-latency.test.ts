@@ -357,13 +357,8 @@ describe("/api/ops/public-surface-truth latency, timeout, and 45s cache", () => 
   });
 
   afterEach(async () => {
-    const mod = (await import("@/app/api/ops/public-surface-truth/route")) as Record<
-      string,
-      unknown
-    >;
-    if (typeof mod.__resetPublicSurfaceTruthCacheForTests === "function") {
-      (mod.__resetPublicSurfaceTruthCacheForTests as () => void)();
-    }
+    const cacheMod = await import("@/lib/ops/public-surface-truth-cache");
+    cacheMod.__resetPublicSurfaceTruthCacheForTests();
     delete process.env.CRON_SECRET;
     vi.unstubAllEnvs();
   });
@@ -413,18 +408,15 @@ describe("/api/ops/public-surface-truth latency, timeout, and 45s cache", () => 
   }, 10_000);
 
   it("serves bounded 45s cache without re-querying DB, honors ?fresh=1, and enforces 429 before cache", async () => {
-    const mod = (await import("@/app/api/ops/public-surface-truth/route")) as typeof import("@/app/api/ops/public-surface-truth/route") & {
-      __resetPublicSurfaceTruthCacheForTests?: () => void;
-      __setPublicSurfaceTruthCacheEnabledForTests?: (enabled: boolean | null) => void;
-      PUBLIC_SURFACE_TRUTH_CACHE_TTL_MS?: number;
-    };
+    const mod = await import("@/app/api/ops/public-surface-truth/route");
+    const cacheMod = await import("@/lib/ops/public-surface-truth-cache");
 
-    expect(typeof mod.__resetPublicSurfaceTruthCacheForTests).toBe("function");
-    expect(typeof mod.__setPublicSurfaceTruthCacheEnabledForTests).toBe("function");
-    expect(mod.PUBLIC_SURFACE_TRUTH_CACHE_TTL_MS).toBe(45_000);
+    expect(typeof cacheMod.__resetPublicSurfaceTruthCacheForTests).toBe("function");
+    expect(typeof cacheMod.__setPublicSurfaceTruthCacheEnabledForTests).toBe("function");
+    expect(cacheMod.PUBLIC_SURFACE_TRUTH_CACHE_TTL_MS).toBe(45_000);
 
-    mod.__resetPublicSurfaceTruthCacheForTests!();
-    mod.__setPublicSurfaceTruthCacheEnabledForTests!(true);
+    cacheMod.__resetPublicSurfaceTruthCacheForTests();
+    cacheMod.__setPublicSurfaceTruthCacheEnabledForTests(true);
 
     const req = makeRequest("http://localhost/api/ops/public-surface-truth");
     const first = await mod.GET(req);

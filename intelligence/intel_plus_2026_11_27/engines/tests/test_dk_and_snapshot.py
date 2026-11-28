@@ -304,6 +304,37 @@ def test_dk_ownership_preserves_middle_initial_k_and_supports_cookie_file_flag()
     assert {r["player"]: r["ownership_pct"] for r in labels_doc["labels"]} == {
         k: v["ownership_pct"] for k, v in parsed_csv.items()
     }
+    assert all(r["provenance_tag"] == "CONTEST_ACTUAL_BENCHMARK" for r in labels_doc["labels"])
+    assert labels_doc["multi_source_contest_actuals_count"] == 37
+    assert labels_doc["unique_contest_actual_players_count"] == 33
+    assert len(labels_doc["multi_source_contest_actuals"]) == 37
+    assert all(
+        r["provenance_tag"] == "CONTEST_ACTUAL_BENCHMARK"
+        and r["contest_format"] == "SHOWDOWN_CPT_FLEX"
+        for r in labels_doc["multi_source_contest_actuals"]
+    )
+    res_cap = labels_doc["research_consensus_capture"]
+    assert res_cap["slate_player_rows_count"] == 282
+    assert res_cap["preserved_rows_count"] == 282
+    assert len(res_cap["all_slate_player_rows"]) == 282
+    assert res_cap["unique_players_count"] == 61
+    assert res_cap["classic_9slot_rows_count"] == 162
+    assert res_cap["showdown_cpt_flex_rows_count"] == 120
+    assert res_cap["classic_9slot_rows_count"] + res_cap["showdown_cpt_flex_rows_count"] == 282
+    assert res_cap["provenance_tag"] == "RESEARCH_CONSENSUS_OWNERSHIP_CAPTURE"
+
+    w12_slate = labels_doc["w12_rank_curve_calibrated_slate"]
+    assert w12_slate["active_draftables_count"] == 399
+    assert w12_slate["persisted_calibrated_players_count"] == 399
+    assert len(w12_slate["all_calibrated_players"]) == 399
+    assert w12_slate["provenance_tag"] == "RANK_CURVE_CALIBRATED_SLATE"
+    assert w12_slate["contest_format"] == "CLASSIC_9SLOT"
+    assert w12_slate["calibrated_against_contest_format"] == "CLASSIC_9SLOT"
+    assert w12_slate["showdown_cpt_flex_excluded_from_fit"] is True
+    assert w12_slate["classic_9slot_calibration_evaluation"]["boundary_clamped"] is False
+    assert 0.25 < w12_slate["fitted_within_slate_alpha"] < 1.45
+    assert 15.0 <= w12_slate["max_calibrated_ownership_pct"] <= 42.0
+    assert w12_slate["classic_9slot_calibration_evaluation"]["matched_classic_players"] >= 20
 
     assert pinnacle_periods.norm_type("team_total") == "teamtotal"
     assert pinnacle_periods.norm_type("total") == "total"

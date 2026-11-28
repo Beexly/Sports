@@ -18,6 +18,7 @@ import {
   POSITIVE_CLV_PLEDGE,
   MEMBERSHIP_PLANS,
 } from "./two-door-offers";
+import { getActiveSlateMeta } from "./current-slate-meta";
 import { scrubPackageCopy } from "./copy-fence";
 import { verifiedLedger, formatWlp, formatUnits } from "@/lib/ledger/verified-ledger-view";
 
@@ -89,8 +90,7 @@ export interface SpecialtyPackTier extends PickPackageOffering {
   dfsCoreSummary?: string;
 }
 
-const WEEK11_SLATE_WINDOW_LABEL =
-  "Week 12 Black Friday & Sunday - DEN @ PIT + Thanksgiving Recap + Sunday Main";
+const WEEK11_SLATE_WINDOW_LABEL = getActiveSlateMeta().slateLabel;
 
 export const WEEK8_GAME_DAY_CATALOG_METADATA = {
   asOfCt: "2026-11-27T10:15:00-06:00",

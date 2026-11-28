@@ -5,6 +5,8 @@ import { activeSlateWeek, priorWeekMatchers, slateWeekToken } from "@/lib/storef
 
 export const dynamic = "force-dynamic";
 
+export function POST(request?: Request): Promise<NextResponse>;
+export function POST(request: Request): Promise<NextResponse>;
 export async function POST(request?: Request) {
   const operatorKey =
     request?.headers?.get("x-gse-operator-key") ||

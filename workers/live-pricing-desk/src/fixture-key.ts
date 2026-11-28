@@ -875,6 +875,70 @@ const NCAA_ALIASES: Record<string, string> = {
   "BYU COUGARS": "BYU",
   TCU: "TCU",
   "TCU HORNED FROGS": "TCU",
+  WKU: "WKU",
+  "W KENTUCKY": "WKU",
+  "WESTERN KENTUCKY": "WKU",
+  "WESTERN KENTUCKY HILLTOPPERS": "WKU",
+  EKU: "EKU",
+  "E KENTUCKY": "EKU",
+  "EASTERN KENTUCKY": "EKU",
+  NKU: "NKU",
+  "N KENTUCKY": "NKU",
+  "NORTHERN KENTUCKY": "NKU",
+  EMU: "EMU",
+  "E MICHIGAN": "EMU",
+  "EASTERN MICHIGAN": "EMU",
+  CMU: "CMU",
+  "C MICHIGAN": "CMU",
+  "CENTRAL MICHIGAN": "CMU",
+  WMU: "WMU",
+  "W MICHIGAN": "WMU",
+  "WESTERN MICHIGAN": "WMU",
+  NIU: "NIU",
+  "N ILLINOIS": "NIU",
+  "NORTHERN ILLINOIS": "NIU",
+  SIU: "SIU",
+  "S ILLINOIS": "SIU",
+  "SOUTHERN ILLINOIS": "SIU",
+  EIU: "EIU",
+  "E ILLINOIS": "EIU",
+  "EASTERN ILLINOIS": "EIU",
+  WIU: "WIU",
+  "W ILLINOIS": "WIU",
+  "WESTERN ILLINOIS": "WIU",
+  WVU: "WVU",
+  "W VIRGINIA": "WVU",
+  "WEST VIRGINIA": "WVU",
+  "WEST VIRGINIA MOUNTAINEERS": "WVU",
+  ECU: "ECU",
+  "E CAROLINA": "ECU",
+  "EAST CAROLINA": "ECU",
+  WCU: "WCU",
+  "W CAROLINA": "WCU",
+  "WESTERN CAROLINA": "WCU",
+  CCU: "CCU",
+  "COASTAL CAROLINA": "CCU",
+  USF: "USF",
+  "S FLORIDA": "USF",
+  "SOUTH FLORIDA": "USF",
+  UCF: "UCF",
+  "CENTRAL FLORIDA": "UCF",
+  UNT: "UNT",
+  "N TEXAS": "UNT",
+  "NORTH TEXAS": "UNT",
+  TXST: "TXST",
+  "TEXAS ST": "TXST",
+  "TEXAS STATE": "TXST",
+  MTSU: "MTSU",
+  "MIDDLE TENNESSEE": "MTSU",
+  ETSU: "ETSU",
+  "E TENNESSEE ST": "ETSU",
+  "EAST TENNESSEE STATE": "ETSU",
+  GASO: "GASO",
+  "GEORGIA SOUTHERN": "GASO",
+  GAST: "GAST",
+  "GEORGIA ST": "GAST",
+  "GEORGIA STATE": "GAST",
 };
 
 const LEAGUE_ALIAS_MAPS: Record<SupportedLeague, Record<string, string>> = {
@@ -962,6 +1026,25 @@ function extractVenueTeamCandidates(rawTeam: string): string[] {
   return Array.from(new Set(candidates.filter((c) => c.length > 0)));
 }
 
+const NCAA_DIRECTIONAL_PREFIXES = new Set([
+  "N",
+  "S",
+  "E",
+  "W",
+  "C",
+  "NORTH",
+  "SOUTH",
+  "EAST",
+  "WEST",
+  "NORTHERN",
+  "SOUTHERN",
+  "EASTERN",
+  "WESTERN",
+  "CENTRAL",
+  "MIDDLE",
+  "COASTAL",
+]);
+
 export function normalizeTeamIso(leagueRaw: string, rawTeam: string): string {
   const league = normalizeLeague(leagueRaw);
   const map = LEAGUE_ALIAS_MAPS[league];
@@ -972,12 +1055,21 @@ export function normalizeTeamIso(leagueRaw: string, rawTeam: string): string {
     if (direct) return direct;
   }
 
-  // Try matching last token or prefix tokens (e.g. "KC Chiefs" or "BUF Bills")
+  const isNcaa = league === "NCAAF" || league === "NCAAB";
+
+  // Try matching last token or prefix tokens (e.g. "KC Chiefs" or "BUF Bills"),
+  // never collapsing directional NCAA names (e.g. "W. Kentucky") onto the bare state flagship ("UK").
   for (const candidate of candidates) {
     const words = candidate.split(" ").filter((w) => w.length > 0);
     if (words.length >= 2) {
       const first = words[0];
       const last = words[words.length - 1];
+      if (isNcaa && first && NCAA_DIRECTIONAL_PREFIXES.has(first)) {
+        continue;
+      }
+      if (isNcaa && (last === "ST" || last === "STATE" || last === "TECH")) {
+        continue;
+      }
       if (first && map[first]) return map[first];
       if (last && map[last]) return map[last];
     }

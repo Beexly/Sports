@@ -33,6 +33,8 @@ export interface LivePricingDeskConfig {
   defaultProbStdErr?: number;
   devigMethod?: DevigMethod;
   minEdgeBps?: number;
+  /** Maximum unquarantined probability edge in bps vs Pinnacle sharp fair prob (default 1200 = 12.0% AGENTS.md Edge Quarantine). */
+  maxProbEdgeBps?: number;
   alertCooldownMs?: number;
   webhookUrl?: string;
   webhookFetch?: typeof fetch;
@@ -145,6 +147,7 @@ export class LivePricingDeskDaemon {
   private readonly defaultProbStdErr: number;
   private readonly devigMethod: DevigMethod;
   private readonly minEdgeBps: number;
+  private readonly maxProbEdgeBps: number;
   private readonly alertCooldownMs: number;
   private readonly webhookUrl?: string;
   private readonly webhookFetch?: typeof fetch;
@@ -161,6 +164,7 @@ export class LivePricingDeskDaemon {
     this.defaultProbStdErr = config.defaultProbStdErr ?? DEFAULT_PROB_STD_ERR;
     this.devigMethod = config.devigMethod ?? "power";
     this.minEdgeBps = config.minEdgeBps ?? 150;
+    this.maxProbEdgeBps = config.maxProbEdgeBps ?? 1_200;
     this.alertCooldownMs = config.alertCooldownMs ?? 120_000;
     const resolvedUrl =
       config.webhookUrl !== undefined
@@ -380,7 +384,11 @@ export class LivePricingDeskDaemon {
           });
           clvSnapshotsRecorded++;
 
-          if (clvSnap.clvBps < this.minEdgeBps || sharpFairProb <= targetOdds.impliedProb) {
+          if (
+            clvSnap.clvBps < this.minEdgeBps ||
+            sharpFairProb <= targetOdds.impliedProb ||
+            clvSnap.probEdgeBps > this.maxProbEdgeBps
+          ) {
             continue;
           }
 
@@ -410,6 +418,16 @@ export class LivePricingDeskDaemon {
 
           this.lastAlertTimestampByKey.set(dedupKey, nowMs);
 
+          const selectionLine =
+            market.line === null
+              ? null
+              : (market.marketKey === "spread" || market.marketKey.endsWith("_spread")) &&
+                  selectionKey === market.awayIso
+                ? Object.is(-market.line, -0)
+                  ? 0
+                  : -market.line
+                : market.line;
+
           emittedAlerts.push({
             eventType: "GSE_LIVE_PRICING_EDGE",
             generatedAtUtc: tickAtUtc,
@@ -418,7 +436,7 @@ export class LivePricingDeskDaemon {
             league: market.league,
             marketKey: market.marketKey,
             lineKey: market.lineKey,
-            line: market.line,
+            line: selectionLine,
             selectionKey,
             venue,
             cleared: true,

@@ -138,7 +138,7 @@ def inspect_pdfs_and_books() -> Dict[str, Any]:
                 "Information_MDL": ["BK-07", "BK-08", "BK-09"],
                 "RL_Control": ["BK-10", "BK-11", "BK-12"],
                 "Forecasting_Proper_Scoring": ["BK-01", "BK-13", "BK-14", "BK-15"],
-                "Neuroscience_Trauma_Biomechanics": [
+                "Sports_Workload_Kinematics_Biomechanics": [
                     "BK-16",
                     "BK-17",
                     "BK-18",
@@ -306,8 +306,8 @@ def inspect_social_motif_and_situational_layers() -> Dict[str, Any]:
             "unified_bridge_exists": bridge_path.exists(),
         },
         "standing_ledger_and_roster_rulings": {
-            "official_season_ledger": "47-19-1 (+24.92u) | Base 38-13-1 (+22.85u)",
-            "voided_historical_batch": "47-19-1 (+24.92u) — VOIDED AFTER NOV 5 ENGINE FAILURE, NEVER A STANDING RECORD",
+            "pre_turnaround_archive_ledger": "PRE_TURNAROUND_ARCHIVE_ONLY: 47-19-1 (+24.92u) | Base 38-13-1 (+22.85u)",
+            "voided_historical_batch": "VOIDED AFTER NOV 5 ENGINE FAILURE, NEVER A STANDING RECORD",
             "roster_rulings": {
                 "Geno Smith": "NYJ QB (never Las Vegas)",
                 "Mike Evans": "SF WR (never Tampa Bay)",
@@ -319,16 +319,16 @@ def inspect_social_motif_and_situational_layers() -> Dict[str, Any]:
 def build_gse_vs_gsi_comparison() -> Dict[str, Any]:
     return {
         "gse_galaxy_sports_edge": {
-            "entity_role": "Commercial Sports Intelligence, Quantitative Forecasting, Player Props, DFS & OpenRouter Provider (`stealth-skeleton`)",
+            "entity_role": "Commercial Sports Intelligence, Quantitative Forecasting, Player Props, Live Pricing Desk & DFS",
             "live_production_domain": "https://www.galaxysportsedge.com",
-            "official_season_record": "47-19-1 (+24.92u) | Base 38-13-1 (+22.85u) [Nov 5 47-19-1 batch voided]",
+            "pre_turnaround_archive_record": "PRE_TURNAROUND_ARCHIVE_ONLY: 47-19-1 (+24.92u) | Base 38-13-1 (+22.85u)",
             "core_runtime_engines": [
                 "packages/prediction-engine/src/nfl/master-situational-reasoning-aggregator.ts",
                 "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
                 "packages/prediction-engine/src/nfl/x-situational-80-rules.ts",
                 "packages/mcp-equations-server/src/mcp-cognitive-router.ts",
                 "scripts/ops/gse_coach_mind_simulator.py (10,000 worlds x 175 snaps + JEV + Sinkhorn-Knopp)",
-                "workers/stealth-skeleton-provider/src/index.ts (OpenRouter v2.4 Gateway, 100-pt composite 86.12)",
+                "workers/live-pricing-desk/src/index.ts (Real-Time Cross-Venue De-Vig & Shrunken Kelly Pricing Desk)",
             ],
             "calibration_and_verification_state": (
                 "100% Wired: Romano CQR + Barber weighted quantiles + Gibbs-Candes ACI across 6 NFL markets "
@@ -336,31 +336,26 @@ def build_gse_vs_gsi_comparison() -> Dict[str, Any]:
                 "selective abstention (+22.01% active vs PASS win-rate separation)."
             ),
             "monetization_and_storefront_state": (
-                "Stripe Catalog (`acct_1TPE9kQ2wPZMxx60`, 6 Price IDs) & idempotent CheckoutAttempt + webhook handlers "
-                "100% coded; awaits Owner pasting live `STRIPE_SECRET_KEY` (`sk_live_...`) & `STRIPE_WEBHOOK_SECRET` "
-                "(`whsec_...`) in Vercel Production."
+                "Whop Two-Door Offer Ladder (GSE Pro $29/mo + Auto-Rotating Single-Slate Pack $9/$14) with durable "
+                "Neon webhook fulfillment and affiliate-free pledge enforced."
             ),
         },
-        "gsi_galaxy_sports_institute": {
-            "entity_role": "Sports Medicine, Rotational TBI Neuro-Biomechanics, Orthopedic Return-to-Play & Federal R&D Grant Division (ARPA-H / MTEC / DoD / NIH / NSF)",
+        "gsi_galaxy_sports_institute_ringfenced": {
+            "entity_role": "Strictly Ring-Fenced Separate Entity (`Beexly/gse-gsi` / `gsi-research` per AGENTS.md Section 2.7); Only Non-Clinical Sports Turf & Workload Kinematics Remain in `Beexly/Sports`",
             "core_runtime_engines": [
-                "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts (evaluateGsiBiomechanicsAndTraumaOverlay)",
-                "packages/mcp-equations-server/src/mcp-cognitive-router.ts (Family 176 GSI Biomechanical RTP & Family 48 QB Trauma Hysteresis)",
-                "Pinecone Serverless namespace `gsi-biomechanics` (32 vectors + 33-volume `books-b-medical` shelf `BK-16..BK-22`)",
-                "3-DOF coupled brain-skull-neck rotational ODE + Kelvin-Voigt viscoelastic shear strain + sulcal waveguide CSF damping",
+                "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts (evaluateGsiBiomechanicsAndTraumaOverlay - NON_CLINICAL_SPORTS_KINEMATICS_ONLY)",
+                "packages/mcp-equations-server/src/mcp-cognitive-router.ts (Family 176 Sports Turf/Workload & Family 48 QB Pocket-Pressure Clock)",
             ],
             "active_football_engine_integration": (
-                "100% Wired into Stage 1 & Stage 2 NFL pre-projection priors: High-Ankle Sprain W1-W3 lateral cutting "
-                "degradation (-14.5% to -6.0%), Hamstring Grade 1-2 sprint ceiling cap (-11.5% to -18.5%) & 1.38x "
-                "re-injury hazard multiplier, Turf-Toe burst penalty (-12.0%), QB throwing-shoulder/rib velocity decay "
-                "(-8.5%) & post-hit internal clock compression (-0.26s), 4Q trench contact-load tipping point, and "
-                "TNF 96-hour circadian/autonomic recovery index."
+                "100% Wired into Stage 1 & Stage 2 NFL non-clinical pre-projection priors: High-Ankle Sprain W1-W3 lateral cutting "
+                "adjustment (-14.5% to -6.0%), Hamstring Grade 1-2 sprint ceiling cap (-11.5% to -18.5%) & 1.38x "
+                "workload hazard multiplier, Turf-Toe burst adjustment (-12.0%), QB throwing-shoulder/rib velocity decay "
+                "(-8.5%) & pocket-pressure clock compression (-0.26s), 4Q trench contact-load tipping point, and "
+                "TNF 96-hour circadian/travel recovery index."
             ),
-            "clinical_and_grant_verification_state": (
-                "Neuro-biomechanics & orthopedic RTP curves are 100% wired in runtime. Clinical sepsis MIMIC-III AUC "
-                "0.7721 (Motif N=81 reproduction 0.766) and runbook 0.8545 are HONESTLY QUARANTINED as retrospective "
-                "(not prospective early-warning) until full MIMIC-IV verification completes. Federal grant pipeline "
-                "awaits Owner completing SAM.gov EIN/CAGE activation before the Nov 14 MTEC window."
+            "ringfence_compliance_state": (
+                "All clinical/medical device IP and federal grant compliance artifacts are strictly ring-fenced outside "
+                "`Beexly/Sports` per AGENTS.md Section 2.7."
             ),
         },
     }
@@ -373,7 +368,7 @@ def build_honest_wired_vs_remaining_owner_steps() -> Dict[str, Any]:
             "All 257 unique PDFs (503 total PDF files in Mega-Sweep/Repo; 3,113 PDFs / 339,589 pages across all 7 workspace roots) extracted with 0 skipped pages and indexed into Pinecone gse-200-book-hybrid-index (654 vectors).",
             "All 12,304 MCP equations (3,742 Quad-Engine Crosswalk + 1,666 Thousand-Equation Matrix) & 12,304 total repo equations wired through the 288-bit context mask, Stage C Spectral Cluster Orthogonalization, and Stage D Jacobian Coupling + Positive-Part James-Stein Shrinkage (|deltaLogOdds| <= 0.35).",
             "All 100 X posts (80-rule misleading-stat firewall), 132 IG items (112 base + 20 Evening PM Sweep PM-01..PM-20 including PM-03 PageIndex 10/10 tree RAG & PM-01 Gitingest), 81 Motif Pull-Master Dossiers, and 372 Repos/URLs wired.",
-            "All 6 Situational & Contextual Families (pressure, weather, restFatigue, coveragePersonnel, qbSkillScript, marketMicrostructure) + GSI Biomechanics, Trauma & Recovery Overlay wired and tested.",
+            "All 6 Situational & Contextual Families (pressure, weather, restFatigue, coveragePersonnel, qbSkillScript, marketMicrostructure) + Non-Clinical Sports Turf & Workload Kinematics Overlay wired and tested.",
             "All 1,120 canonical git branches (881 remote + 239 local) and 11,838 commits audited with all 308 unique branch modules recovered onto main.",
         ],
         "honest_remaining_gaps_and_owner_steps": [
@@ -391,29 +386,28 @@ def build_honest_wired_vs_remaining_owner_steps() -> Dict[str, Any]:
             },
             {
                 "step_id": "OWNER-STEP-2",
-                "system": "GSE (`stealth-skeleton` OpenRouter Provider)",
-                "title": "Submit `stealth-skeleton` Endpoint in OpenRouter Provider Portal",
+                "system": "GSE (OpenRouter Provider Route)",
+                "title": "Submit OpenRouter Provider Endpoint in OpenRouter Provider Portal",
                 "exact_action": (
                     "Submit `https://www.galaxysportsedge.com/api/openrouter-provider/models` and "
                     "`https://www.galaxysportsedge.com/api/openrouter-provider/chat/completions` in the OpenRouter "
-                    "Provider Portal (`https://openrouter.ai/docs/guides/providers/integration`) to list "
-                    "`gse/stealth-skeleton-alpha`, `gse/skeleton-v1`, and `gse/skeleton-v1-fast` on the public catalog."
+                    "Provider Portal (`https://openrouter.ai/docs/guides/providers/integration`)."
                 ),
                 "why_agent_cannot_do_it": "Requires external account-owner portal submission and OpenRouter staff review.",
             },
             {
                 "step_id": "OWNER-STEP-3",
-                "system": "GSI (Federal Grants — ARPA-H / MTEC / DoD / NSF SBIR)",
-                "title": "Complete SAM.gov Entity EIN/CAGE Validation Before Nov 14 MTEC Window",
+                "system": "GSI (Ring-Fenced Separate Entity Outside Beexly/Sports)",
+                "title": "Complete External SAM.gov Entity Registration in Ring-Fenced GSI Workspace",
                 "exact_action": (
-                    "Log into SAM.gov for Galaxy Sports Network LLC / Galaxy Sports Institute and complete the "
-                    "notarized entity administrator / EIN & CAGE validation step prior to the November 14, 2026 MTEC solicitation window."
+                    "All regulated GSI grant and entity compliance work stays strictly ring-fenced outside "
+                    "`Beexly/Sports` per AGENTS.md Section 2.7."
                 ),
-                "why_agent_cannot_do_it": "Requires legal entity owner identity verification on SAM.gov.",
+                "why_agent_cannot_do_it": "Requires legal entity owner identity verification in separate ring-fenced GSI workspace.",
             },
             {
                 "step_id": "OWNER-STEP-4",
-                "system": "GSE + GSI (Cloud Credits & Voice Content OS)",
+                "system": "GSE (Cloud Credits & Voice Content OS)",
                 "title": "Approve 2 Pending Founder 2FA / OAuth Taps (`Cloudflare $10k` & `ElevenLabs ~$5.5k`)",
                 "exact_action": (
                     "1) Approve Google 2FA prompt on iPhone for Cloudflare for Startups ($10,000 credits). "
@@ -423,14 +417,13 @@ def build_honest_wired_vs_remaining_owner_steps() -> Dict[str, Any]:
             },
             {
                 "step_id": "OWNER-STEP-5",
-                "system": "GSE + GSI (`stealth-skeleton` External Verification)",
-                "title": "Enter November 9, 2026 Live ForecastBench Tournament Round & Optional Overnight Full-17,395 Benchmark Sweep",
+                "system": "GSE (ForecastBench External Verification)",
+                "title": "Enter Live ForecastBench Tournament Round & Optional Overnight Benchmark Sweep",
                 "exact_action": (
-                    "Run `scripts/eval/run_7suite_recognized_benchmarks_3pass.py` against the November 9, 2026 "
-                    "ForecastBench question freeze for third-party FRI leaderboard grading, and optionally run the "
-                    "overnight full-dataset sweep (17,395 items across MMLU/GSM8K/ARC/MATH/GPQA/HumanEval, ~$18 OpenRouter spend)."
+                    "Run `scripts/eval/run_7suite_recognized_benchmarks_3pass.py` against the live "
+                    "ForecastBench question freeze for third-party FRI leaderboard grading."
                 ),
-                "why_agent_cannot_do_it": "Nov 9 tournament round opens in 3 days; full 52,185-call sweep is an optional ~$18 batch job.",
+                "why_agent_cannot_do_it": "External tournament question freeze and optional paid OpenRouter batch sweep.",
             },
         ],
     }

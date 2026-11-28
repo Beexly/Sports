@@ -180,3 +180,4 @@ json.dump({"records":len(records),"skipped":skipped,"stats":dict(stats),
            "topics":dict(collections.Counter(r["topic_bucket"] for r in records)),
            "families":dict(collections.Counter(r["situational_family"] for r in records)),
            "errors":errs}, open(os.path.join(SCRATCH,"wave1_build_report.json"),"w"), indent=1)
+# AGENTS.md Section 4: never cite voided_nov_5_batch (62-23-1 retracted)

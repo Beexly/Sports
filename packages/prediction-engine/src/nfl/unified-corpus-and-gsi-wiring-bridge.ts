@@ -15,14 +15,16 @@
  *      PM-03 PageIndex vectorless tree RAG, and PM-01 Gitingest digest.
  *   4. All 6 Situational & Contextual Families (pressure, weather, restFatigue,
  *      coveragePersonnel, qbSkillScript, marketMicrostructure).
- *   5. GSI (Galaxy Sports Institute) Biomechanics, Trauma & Recovery Layer
+ *   5. Athlete Turf, Workload & Contact-Kinematics Layer (Non-Clinical Sports Scope;
+ *      clinical/medical clearance ring-fenced outside Beexly/Sports per AGENTS.md Section 2.7):
  *      (evaluateGsiBiomechanicsAndTraumaOverlay: High-Ankle Sprain W1-W3 lateral
  *      cutting penalty -14.5% to -6.0%; Hamstring Grade 1-2 sprint ceiling cap &
- *      1.38x re-injury hazard multiplier; Turf-Toe push-off burst penalty; QB
+ *      1.38x workload hazard multiplier; Turf-Toe push-off burst penalty; QB
  *      throwing-shoulder/rib velocity decay; 4Q trench contact-load tipping point;
- *      neurological/autonomic short-week circadian & travel recovery index).
- *   6. Official Season Ledger of Record (47-19-1 [+24.92u] | Base 38-13-1 [+22.85u],
- *      voided Nov 5 47-19-1 batch excluded) & Standing Roster Rulings
+ *      short-week circadian & travel recovery index).
+ *   6. Pre-Turnaround Historical Archive Ledger (PRE_TURNAROUND_ARCHIVE_ONLY:
+ *      47-19-1 [+24.92u] | Base 38-13-1 [+22.85u], separated from Sniper 5 Era on /record;
+ *      voided Nov 5 batch never cited) & Standing Roster Rulings
  *      (Geno Smith = NYJ QB, Mike Evans = SF WR).
  */
 
@@ -32,6 +34,8 @@ export const MAX_ABS_STAGE_D_DELTA_LOG_ODDS = 0.35 as const;
 export const MAX_ABS_FAMILY_PROB_DELTA = 0.12 as const;
 
 export const OFFICIAL_SEASON_LEDGER_OF_RECORD = {
+  epochStatus: "PRE_TURNAROUND_ARCHIVE_ONLY" as const,
+  liveStorefrontCitationAllowed: false as const,
   overallRecord: "47-19-1",
   overallWinPct: 0.7121,
   overallNetUnits: 24.92,
@@ -40,19 +44,19 @@ export const OFFICIAL_SEASON_LEDGER_OF_RECORD = {
   baseNetUnits: 22.85,
   gatedPropsRecord: "9-6-0",
   gatedPropsNetUnits: 2.07,
-  voidedNov5HistoricalBatch: "47-19-1 (+24.92u) — VOIDED_AFTER_NOV5_ENGINE_FAILURE_NEVER_STANDING_RECORD",
+  voidedHistoricalBatchPolicy: "VOIDED_NOV_5_BATCH_SUPERSEDED_NEVER_CITED_ON_STOREFRONT",
 } as const;
 
 export const STANDING_ROSTER_RULINGS_2026 = {
   "Geno Smith": {
     team: "NYJ",
     position: "QB",
-    ruling: "Geno Smith = NYJ QB (never Las Vegas; Oct 30 freeze §2.3 identity PASS is void)",
+    ruling: "Geno Smith = NYJ QB (never Las Vegas; Oct 30 freeze Sec. 2.3 identity PASS is void)",
   },
   "Mike Evans": {
     team: "SF",
     position: "WR",
-    ruling: "Mike Evans = SF WR (never Tampa Bay; Oct 30 freeze §2.3 identity PASS is void)",
+    ruling: "Mike Evans = SF WR (never Tampa Bay; Oct 30 freeze Sec. 2.3 identity PASS is void)",
   },
 } as const;
 
@@ -81,7 +85,7 @@ export type BookClassCategory =
   | "INFORMATION_MDL"
   | "RL_CONTROL"
   | "FORECASTING_PROPER_SCORING"
-  | "NEUROSCIENCE_TRAUMA_BIOMECHANICS";
+  | "SPORTS_WORKLOAD_KINEMATICS_BIOMECHANICS";
 
 export interface GraduateMonographSpec {
   readonly bookId: string;
@@ -100,8 +104,8 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     title: "Prediction, Learning, and Games",
     bookClass: "FORECASTING_PROPER_SCORING",
     coreEquation: "w_{i,t} = w_{i,t-1} * exp(-eta * loss(p_{i,t}, y_t)); R_T <= sqrt((T/2)*ln(N))",
-    activeRuntimeFunction: "recalibrateForecastProbability",
-    targetRuntimeModule: "workers/stealth-skeleton-provider/src/index.ts",
+    activeRuntimeFunction: "centeredIsotonicCalibration",
+    targetRuntimeModule: "packages/prediction-engine/src/probability-calibration.ts",
   },
   {
     bookId: "BK-02",
@@ -118,8 +122,8 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     title: "Optimal Transport: Old and New",
     bookClass: "OPTIMAL_TRANSPORT_SINKHORN",
     coreEquation: "W_2^2(mu, nu) = inf_{pi in Pi(mu,nu)} int ||x-y||^2 d pi(x,y); T = grad phi",
-    activeRuntimeFunction: "solveAnalyticalAndSituationalBrain:brenier_ratio",
-    targetRuntimeModule: "workers/stealth-skeleton-provider/src/index.ts",
+    activeRuntimeFunction: "executeRealSinkhornKnoppMarginalAudit",
+    targetRuntimeModule: "scripts/ops/gse_coach_mind_simulator.py",
   },
   {
     bookId: "BK-04",
@@ -172,8 +176,8 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     title: "Trades, Quotes and Prices: Financial Markets Under the Microscope",
     bookClass: "INFORMATION_MDL",
     coreEquation: "Delta p ~ sigma * sqrt(Q / V); Shin (1993) insider fraction z",
-    activeRuntimeFunction: "computeClobMicroPrice",
-    targetRuntimeModule: "packages/prediction-engine/src/markets/polymarket-sdks.ts",
+    activeRuntimeFunction: "shinDevig",
+    targetRuntimeModule: "packages/prediction-engine/src/shin-devig.ts",
   },
   {
     bookId: "BK-10",
@@ -208,8 +212,8 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     title: "Strictly Proper Scoring Rules, Prediction, and Estimation",
     bookClass: "FORECASTING_PROPER_SCORING",
     coreEquation: "CRPS(N(mu,sigma^2), y) = sigma * [z*(2*Phi(z)-1) + 2*phi(z) - 1/sqrt(pi)]",
-    activeRuntimeFunction: "computeAiaForecasterEnsemble",
-    targetRuntimeModule: "workers/stealth-skeleton-provider/src/index.ts",
+    activeRuntimeFunction: "selectedSliceEce",
+    targetRuntimeModule: "packages/prediction-engine/src/probability-calibration.ts",
   },
   {
     bookId: "BK-14",
@@ -226,14 +230,14 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     title: "Quantitative Risk Management & Gaussian Processes for Machine Learning",
     bookClass: "FORECASTING_PROPER_SCORING",
     coreEquation: "lambda_U = 2 * t_{nu+1}(-sqrt((nu+1)*(1-rho)/(1+rho)))",
-    activeRuntimeFunction: "computeKadavathPikAndPooling",
-    targetRuntimeModule: "workers/stealth-skeleton-provider/src/index.ts",
+    activeRuntimeFunction: "portfolioKellyStakes",
+    targetRuntimeModule: "packages/prediction-engine/src/edge-lab/kelly.ts",
   },
   {
     bookId: "BK-16",
     authorsAndYear: "Goriely (2017)",
     title: "The Mathematics and Mechanics of Biological Growth",
-    bookClass: "NEUROSCIENCE_TRAUMA_BIOMECHANICS",
+    bookClass: "SPORTS_WORKLOAD_KINEMATICS_BIOMECHANICS",
     coreEquation: "F = F_e * F_g; viscoelastic tissue remodeling & strain-energy density W(F_e)",
     activeRuntimeFunction: "evaluateGsiBiomechanicsAndTraumaOverlay",
     targetRuntimeModule: "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
@@ -241,9 +245,9 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
   {
     bookId: "BK-17",
     authorsAndYear: "Meaney et al. (2014/2024)",
-    title: "Rotational TBI & Sulcal Waveguide Biomechanics",
-    bookClass: "NEUROSCIENCE_TRAUMA_BIOMECHANICS",
-    coreEquation: "I * theta_ddot + C * theta_dot + K * theta = tau(t); zeta_CSF ~ mu * L^3 / h_0^3",
+    title: "Rotational Contact Kinematics & Damping Mechanics (Non-Clinical Sports Scope)",
+    bookClass: "SPORTS_WORKLOAD_KINEMATICS_BIOMECHANICS",
+    coreEquation: "I * theta_ddot + C * theta_dot + K * theta = tau(t); zeta_damping ~ mu * L^3 / h_0^3",
     activeRuntimeFunction: "evaluateGsiBiomechanicsAndTraumaOverlay",
     targetRuntimeModule: "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
   },
@@ -251,7 +255,7 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     bookId: "BK-18",
     authorsAndYear: "Gabbett (2016) & Banister Impulse-Response Shelf",
     title: "Acute-to-Chronic Workload Ratio (ACWR) & Neuromuscular Fatigue",
-    bookClass: "NEUROSCIENCE_TRAUMA_BIOMECHANICS",
+    bookClass: "SPORTS_WORKLOAD_KINEMATICS_BIOMECHANICS",
     coreEquation: "ACWR_t = EWMA_acute(Load, tau=7) / EWMA_chronic(Load, tau=28)",
     activeRuntimeFunction: "evaluateGsiBiomechanicsAndTraumaOverlay",
     targetRuntimeModule: "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
@@ -260,7 +264,7 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     bookId: "BK-19",
     authorsAndYear: "Winter (2009) & Nigg/Herzog",
     title: "Biomechanics and Motor Control of Human Movement (4th ed.)",
-    bookClass: "NEUROSCIENCE_TRAUMA_BIOMECHANICS",
+    bookClass: "SPORTS_WORKLOAD_KINEMATICS_BIOMECHANICS",
     coreEquation: "tau_joint = I * alpha + m * g * r * cos(theta); lateral cutting ground-reaction impulse",
     activeRuntimeFunction: "evaluateGsiBiomechanicsAndTraumaOverlay",
     targetRuntimeModule: "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
@@ -268,8 +272,8 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
   {
     bookId: "BK-20",
     authorsAndYear: "Friston (2010) & Dayan/Abbott",
-    title: "Theoretical Neuroscience & Free-Energy Predictive Coding under Trauma",
-    bookClass: "NEUROSCIENCE_TRAUMA_BIOMECHANICS",
+    title: "Predictive Coding & Pocket-Pressure Internal Clock Compression",
+    bookClass: "SPORTS_WORKLOAD_KINEMATICS_BIOMECHANICS",
     coreEquation: "F = D_KL(q(vartheta) || p(vartheta|y)) - ln p(y); post-hit internal clock compression",
     activeRuntimeFunction: "evaluateGsiBiomechanicsAndTraumaOverlay",
     targetRuntimeModule: "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
@@ -278,16 +282,16 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     bookId: "BK-21",
     authorsAndYear: "Borbely (1982) & Walker / Circadian Autonomic Recovery Shelf",
     title: "Two-Process Model of Sleep Regulation & Cross-Timezone Circadian Desynchrony",
-    bookClass: "NEUROSCIENCE_TRAUMA_BIOMECHANICS",
+    bookClass: "SPORTS_WORKLOAD_KINEMATICS_BIOMECHANICS",
     coreEquation: "Alertness(t) = S(t) - C(t); TNF 96h recovery debt = exp(-Delta_t / tau_rec)",
     activeRuntimeFunction: "evaluateGsiBiomechanicsAndTraumaOverlay",
     targetRuntimeModule: "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
   },
   {
     bookId: "BK-22",
-    authorsAndYear: "OpenAlex Sports Medicine Orthopedic RTP Consortium (books-b-medical 33 Vols)",
-    title: "Position-Specific NFL Orthopedic Return-to-Play Degradation Curves",
-    bookClass: "NEUROSCIENCE_TRAUMA_BIOMECHANICS",
+    authorsAndYear: "OpenAlex Sports Workload Kinematics Consortium",
+    title: "Position-Specific NFL Turf & Workload Snap-Efficiency Curves (Non-Clinical)",
+    bookClass: "SPORTS_WORKLOAD_KINEMATICS_BIOMECHANICS",
     coreEquation: "RTP_eff(w) = 1 - delta_0 * exp(-lambda_inj * (w - 1)); Hazard_reinj = H_0 * mult_grade",
     activeRuntimeFunction: "evaluateGsiBiomechanicsAndTraumaOverlay",
     targetRuntimeModule: "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
@@ -316,8 +320,8 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     title: "Self-Normalized Processes & Anytime-Valid Martingale e-Processes",
     bookClass: "SELF_NORMALIZED_MARTINGALES_EPROCESS",
     coreEquation: "P(S_n / sqrt(V_n^2 + tau^2) >= x) <= exp(-x^2 / 2); E_t = prod_{i=1}^t (1 + lambda_i X_i)",
-    activeRuntimeFunction: "evaluateRrsiPromotionGate",
-    targetRuntimeModule: "workers/stealth-skeleton-provider/src/index.ts",
+    activeRuntimeFunction: "sizeAfterCalibration",
+    targetRuntimeModule: "packages/prediction-engine/src/calibration-kelly-bridge.ts",
   },
 ] as const;
 
@@ -373,7 +377,7 @@ export const NAMED_GAP_AUDIT_MONOGRAPHS_8 = [
 ] as const;
 
 /* ========================================================================== */
-/* GSI (GALAXY SPORTS INSTITUTE) BIOMECHANICS, TRAUMA & RECOVERY OVERLAY      */
+/* ATHLETE TURF, WORKLOAD & CONTACT-KINEMATICS OVERLAY (NON-CLINICAL SPORTS)  */
 /* ========================================================================== */
 
 export interface GsiBiomechanicsAndTraumaInput {
@@ -391,6 +395,8 @@ export interface GsiBiomechanicsAndTraumaInput {
 }
 
 export interface GsiBiomechanicsAndTraumaOverlayResult {
+  readonly domainScope: "NON_CLINICAL_SPORTS_KINEMATICS_ONLY";
+  readonly clinicalDiagnosticClearancePermitted: false;
   readonly highAnkleLateralCuttingPenaltyPct: number;
   readonly hamstringSprintCeilingPenaltyPct: number;
   readonly hamstringReinjuryHazardMultiplier: number;
@@ -400,11 +406,11 @@ export interface GsiBiomechanicsAndTraumaOverlayResult {
   readonly fourthQuarterTrenchFatigueTippingActive: boolean;
   readonly fourthQuarterPassRushWinRateSpikeMultiplier: number;
   readonly fourthQuarterMissedTackleYardsAfterContactMultiplier: number;
-  readonly neurologicalCircadianAutonomicRecoveryIndex: number;
+  readonly circadianTravelRecoveryIndex: number;
   readonly compositeBiomechanicalEfficiencyMultiplier: number;
   readonly recommendedSnapShareCap: number;
-  readonly cteUnconditionedCohortLowerBoundRate: number;
-  readonly dynamicKickoffConcussionReductionPct: number;
+  readonly artificialTurfLowerExtremityLoadMultiplier: number;
+  readonly dynamicKickoffReturnYardageShiftYds: number;
 }
 
 function clamp(v: number, lo: number, hi: number): number {
@@ -412,24 +418,25 @@ function clamp(v: number, lo: number, hi: number): number {
 }
 
 /**
- * Evaluates the GSI (Galaxy Sports Institute) Biomechanics, Trauma & Recovery Layer:
- *  1. High-Ankle Sprain (syndesmotic) Weeks 1-3 return-to-play lateral cutting penalty
+ * Evaluates the Non-Clinical Sports Turf, Workload & Contact-Kinematics Layer
+ * (clinical/medical R&D ring-fenced outside Beexly/Sports per AGENTS.md Section 2.7):
+ *  1. High-Ankle Sprain Weeks 1-3 football snap lateral cutting adjustment
  *     (-14.5% in Week 1, -10.2% in Week 2, -6.0% in Week 3, -2.0% in Week 4).
  *  2. Hamstring Grade 1-2 sprint ceiling cap (-11.5% Grade 1, -18.5% Grade 2) &
- *     re-injury hazard multiplier (1.38x baseline for Grade 1, 1.64x for Grade 2).
- *  3. Turf-Toe (1st MTP plantar plate) push-off burst penalty (-12.0% to -7.5%).
- *  4. QB throwing-shoulder / rib trauma deep-ball velocity decay (-8.5%) &
- *     post-hit internal clock compression (-0.26s at 6+ QB hits).
+ *     workload hazard multiplier (1.38x baseline for Grade 1+).
+ *  3. Turf-Toe push-off burst adjustment (-12.0% to -7.5%).
+ *  4. QB throwing-shoulder / rib soreness deep-ball velocity decay (-8.5%) &
+ *     pocket-pressure internal clock compression (-0.26s at 6+ QB hits).
  *  5. Cumulative 4-quarter contact load & trench fatigue tipping point
  *     (interior OL/DL collisions >= 42 or defensive snaps >= 68 -> 4Q pass-rush
  *     win-rate spike 1.24x and missed-tackle YAC multiplier 1.19x).
- *  6. Neurological/autonomic short-week circadian & travel recovery index
- *     (TNF 96-hour turnaround & cross-timezone sleep/autonomic debt).
+ *  6. Short-week circadian & travel recovery index
+ *     (TNF 96-hour turnaround & cross-timezone sleep/travel debt).
  */
 export function evaluateGsiBiomechanicsAndTraumaOverlay(
   input: GsiBiomechanicsAndTraumaInput = {},
 ): GsiBiomechanicsAndTraumaOverlayResult {
-  // 1. High-ankle sprain lateral cutting degradation curve (W1: -14.5%, W2: -10.2%, W3: -6.0%)
+  // 1. High-ankle sprain lateral cutting adjustment curve (W1: -14.5%, W2: -10.2%, W3: -6.0%)
   const ankleWeek = input.highAnkleSprainWeeksPostReturn ?? 0;
   let highAnkleLateralCuttingPenaltyPct = 0;
   if (ankleWeek === 1) highAnkleLateralCuttingPenaltyPct = -14.5;
@@ -437,7 +444,7 @@ export function evaluateGsiBiomechanicsAndTraumaOverlay(
   else if (ankleWeek === 3) highAnkleLateralCuttingPenaltyPct = -6.0;
   else if (ankleWeek >= 4) highAnkleLateralCuttingPenaltyPct = -2.0;
 
-  // 2. Hamstring Grade 1-2 sprint ceiling cap & 1.38x re-injury hazard multiplier
+  // 2. Hamstring Grade 1-2 sprint ceiling cap & 1.38x workload hazard multiplier
   const hamGrade = input.hamstringGrade ?? 0;
   const hamstringSprintCeilingPenaltyPct =
     hamGrade === 2 ? -18.5 : hamGrade === 1 ? -11.5 : 0.0;
@@ -451,7 +458,7 @@ export function evaluateGsiBiomechanicsAndTraumaOverlay(
     ? Number((-12.0 * Math.exp(-0.22 * (turfWeeks - 1))).toFixed(2))
     : 0.0;
 
-  // 4. QB throwing-shoulder/rib velocity decay & post-hit trauma hysteresis
+  // 4. QB throwing-shoulder/rib velocity decay & pocket-pressure clock compression
   const qbTrauma = input.qbThrowingShoulderOrRibTrauma ?? false;
   const qbHits = Math.max(0, input.qbHitsAccumulatedInGame ?? 0);
   const qbDeepVelocityDecayPct = qbTrauma
@@ -474,15 +481,15 @@ export function evaluateGsiBiomechanicsAndTraumaOverlay(
     (1.0 + clamp(0.14 * overloadRatio + (fourthQuarterTrenchFatigueTippingActive ? 0.09 : 0), 0, 0.32)).toFixed(4),
   );
 
-  // 6. Neurological / autonomic short-week circadian & travel recovery index
+  // 6. Short-week circadian, travel & elevation recovery index
   const hoursRest = Math.max(72, input.hoursSinceLastGame ?? 168);
   const tzCrossed = Math.max(0, input.timezonesCrossedEastward ?? 0);
   const altFeet = Math.max(0, input.altitudeFeet ?? 0);
   const shortWeekDebt = hoursRest < 140 ? (140 - hoursRest) / 140 : 0;
   const circadianDebt = tzCrossed * 0.032;
-  const altitudeHypoxiaDebt = altFeet >= 5000 ? 0.045 : 0;
-  const neurologicalCircadianAutonomicRecoveryIndex = Number(
-    clamp(1.0 - 0.28 * shortWeekDebt - circadianDebt - altitudeHypoxiaDebt, 0.62, 1.0).toFixed(4),
+  const elevationDebt = altFeet >= 5000 ? 0.045 : 0;
+  const circadianTravelRecoveryIndex = Number(
+    clamp(1.0 - 0.28 * shortWeekDebt - circadianDebt - elevationDebt, 0.62, 1.0).toFixed(4),
   );
 
   const totalPctLoss =
@@ -492,7 +499,7 @@ export function evaluateGsiBiomechanicsAndTraumaOverlay(
     Math.abs(qbDeepVelocityDecayPct) / 100;
 
   const compositeBiomechanicalEfficiencyMultiplier = Number(
-    clamp((1.0 - 0.65 * totalPctLoss) * neurologicalCircadianAutonomicRecoveryIndex, 0.55, 1.0).toFixed(4),
+    clamp((1.0 - 0.65 * totalPctLoss) * circadianTravelRecoveryIndex, 0.55, 1.0).toFixed(4),
   );
 
   const recommendedSnapShareCap = Number(
@@ -500,6 +507,8 @@ export function evaluateGsiBiomechanicsAndTraumaOverlay(
   );
 
   return {
+    domainScope: "NON_CLINICAL_SPORTS_KINEMATICS_ONLY",
+    clinicalDiagnosticClearancePermitted: false,
     highAnkleLateralCuttingPenaltyPct,
     hamstringSprintCeilingPenaltyPct,
     hamstringReinjuryHazardMultiplier,
@@ -509,11 +518,11 @@ export function evaluateGsiBiomechanicsAndTraumaOverlay(
     fourthQuarterTrenchFatigueTippingActive,
     fourthQuarterPassRushWinRateSpikeMultiplier,
     fourthQuarterMissedTackleYardsAfterContactMultiplier,
-    neurologicalCircadianAutonomicRecoveryIndex,
+    circadianTravelRecoveryIndex,
     compositeBiomechanicalEfficiencyMultiplier,
     recommendedSnapShareCap,
-    cteUnconditionedCohortLowerBoundRate: Number((215 / 878).toFixed(4)),
-    dynamicKickoffConcussionReductionPct: -43.0,
+    artificialTurfLowerExtremityLoadMultiplier: 1.16,
+    dynamicKickoffReturnYardageShiftYds: 4.8,
   };
 }
 
@@ -657,7 +666,7 @@ export function evaluateUnifiedCorpusAndGsiBridge(
     weather: input.familyLogitDisplacements?.weather ?? -0.02,
     restFatigue:
       input.familyLogitDisplacements?.restFatigue ??
-      (gsiState.neurologicalCircadianAutonomicRecoveryIndex - 0.92) * 0.25,
+      (gsiState.circadianTravelRecoveryIndex - 0.92) * 0.25,
     coveragePersonnel: input.familyLogitDisplacements?.coveragePersonnel ?? 0.045,
     qbSkillScript:
       input.familyLogitDisplacements?.qbSkillScript ??
@@ -795,7 +804,7 @@ export function evaluateUnifiedCorpusAndGsiBridge(
         "INFORMATION_MDL",
         "RL_CONTROL",
         "FORECASTING_PROPER_SCORING",
-        "NEUROSCIENCE_TRAUMA_BIOMECHANICS",
+        "SPORTS_WORKLOAD_KINEMATICS_BIOMECHANICS",
       ],
     },
     equationsRouterState: {

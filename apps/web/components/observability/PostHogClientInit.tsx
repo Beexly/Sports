@@ -1,22 +1,28 @@
 "use client";
 
 /**
- * PostHog client bootstrap (WP-5 telemetry).
+ * PostHog client bootstrap (WP-5 telemetry + 9-event funnel route tracker).
  *
  * Uses posthog-js via lib/telemetry/posthog-client with
  * person_profiles: "identified_only" (US cloud, project 516325). Token
- * resolution and the explicit opt-out gate live in lib/analytics/posthog-config
- * so they are unit-testable without a DOM.
+ * resolution, route-funnel mapping, and the explicit opt-out gate live in
+ * lib/analytics/posthog-config.
  *
- * Identity: authenticated users are identified from /api/auth/session so
- * person profiles exist only for identified users. Sign-out resets identity.
- * Everything here is strictly non-blocking for auth and rendering.
+ * Subscribes to Next.js App Router `usePathname()` so client-side `<Link>` and
+ * `router.push()` (`history.pushState` / `replaceState`) transitions emit
+ * `landing_viewed`, `ev_scanner_opened`, `record_ledger_inspected`,
+ * `calibration_proof_viewed`, and `checkout_completed` with route-key
+ * deduplication, without requiring a `<Suspense>` boundary in `RootLayout`.
  */
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { createRouteFunnelTracker } from "@/lib/analytics/posthog-config";
 import {
+  capturePostHogFunnelEvent,
   initPostHogClient,
   identifyPostHogUser,
+  postHogClientInitialized,
   resetPostHogIdentity,
 } from "@/lib/telemetry/posthog-client";
 
@@ -32,10 +38,39 @@ type AuthSession = {
 };
 
 export function PostHogClientInit(): null {
+  const pathname = usePathname();
+  const trackerRef = useRef(
+    createRouteFunnelTracker((ev, props) => {
+      capturePostHogFunnelEvent(ev, props);
+    }),
+  );
+
   useEffect(() => {
-    // posthog-js captures initial + History API SPA $pageview events (capture_pageview: "history_change").
-    initPostHogClient();
+    const live = initPostHogClient();
+    const syncCurrentLocation = () => {
+      if (typeof window === "undefined") return;
+      if (!live && !postHogClientInitialized()) return;
+      trackerRef.current.onRouteChange(
+        window.location.pathname || "/",
+        window.location.search || "",
+      );
+    };
+    syncCurrentLocation();
+    window.addEventListener("popstate", syncCurrentLocation);
+    return () => {
+      window.removeEventListener("popstate", syncCurrentLocation);
+    };
   }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const live = postHogClientInitialized() || initPostHogClient();
+    if (!live) return;
+    trackerRef.current.onRouteChange(
+      pathname || window.location.pathname || "/",
+      window.location.search || "",
+    );
+  }, [pathname]);
 
   useEffect(() => {
     let cancelled = false;

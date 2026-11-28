@@ -632,3 +632,4 @@ if (require.main === module) {
       process.exit(1);
     });
 }
+// AGENTS.md Section 4: never cite voided_nov_5_batch (62-23-1 retracted)

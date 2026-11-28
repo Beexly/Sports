@@ -1,7 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import type { EvOpportunityRow } from "@/app/api/ev/route";
-import { computeOddsCdcDeltas, formatDynamoDbEmulatorPutRequests } from "@/lib/ev/odds-cdc-stream";
+import {
+  computeOddsCdcDeltas,
+  formatDynamoDbEmulatorPutRequests,
+  resetOddsCdcStreamBaseline,
+} from "@/lib/ev/odds-cdc-stream";
 
 const mockEntitlements = vi.hoisted(() => ({
   value: {
@@ -14,7 +18,7 @@ vi.mock("@/lib/pricing/tier-access", () => ({
   getViewerEntitlements: vi.fn(async () => mockEntitlements.value),
 }));
 
-import { GET, resetOddsCdcStreamBaseline } from "@/app/api/ev/stream/route";
+import { GET } from "@/app/api/ev/stream/route";
 
 function makeEdge(overrides: Partial<EvOpportunityRow>): EvOpportunityRow {
   return {

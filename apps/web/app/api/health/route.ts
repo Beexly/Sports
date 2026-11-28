@@ -72,6 +72,8 @@ async function isOperatorCaller(request?: Request | null): Promise<boolean> {
   }
 }
 
+export function GET(request?: Request): Promise<NextResponse>;
+export function GET(request: Request): Promise<NextResponse>;
 export async function GET(request?: Request): Promise<NextResponse> {
   // `?strict=1` is for external uptime monitors (UptimeRobot / Better Stack /
   // Cronitor) that can only alert on the HTTP status: in strict mode a

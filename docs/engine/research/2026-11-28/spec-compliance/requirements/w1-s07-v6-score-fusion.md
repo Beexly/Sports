@@ -23,7 +23,7 @@ Searches Run:
 4. **REQ-S07-04 (NBA pace x efficiency + intentional-foul `+1.8` & `~6%` `+14.5` OT right-tail mixture on offset `100..340` integer grid + MLB NB2 kernel with `math.isfinite` guards):** `implemented`
    - Verified in `score_dist_v2.py:557-712` and `test_score_dist_fusion_and_prop_cal_v2.py:455-459,565-566`.
 5. **REQ-S07-05 (Exact Murphy 1973 Brier decomposition `Brier = Reliability - Resolution + Uncertainty` & purged OOF `LogitTempCalibrator` with `math.isfinite` parameter guards on `a_0, b_0, b_min, b_max`):** `implemented`
-   - Verified in `score_dist_v2.py:715-827`, `oof_logit_temp_calibration.py:109-136`, and `test_score_dist_fusion_and_prop_cal_v2.py:117-157,559-562`.
+   - Verified in `score_dist_v2.py:715-827`, `intelligence/calibration/oof_logit_temp_calibration.py:109-136`, and `test_score_dist_fusion_and_prop_cal_v2.py:117-157,559-562`.
 6. **REQ-S07-06 (Offset log-odds fusion `offset_logit_fuse` with `1.0 * logit(p_market_shin)`, `w_eff <= 0.45` pro cap, and `math.isfinite` validation):** `implemented`
    - Verified in `market_fusion_v2.py:42-105` and `test_score_dist_fusion_and_prop_cal_v2.py:200-212,555-558`.
 7. **REQ-S07-07 (Unconfirmed-starter Injury Shock Guard collapsing `w_eff -> 0.0` when `starter_confirmed == False` and `|delta_logit| >= 0.65`, plus purged nested walk-forward & 3-leg promotion gate):** `implemented`

@@ -12,11 +12,11 @@ vi.mock("@/components/ui/footer", () => ({
   Footer: () => <footer data-testid="footer-mock">Footer</footer>,
 }));
 
-import ResourcesCardSuppliesPage, {
+import ResourcesCardSuppliesPage, { metadata } from "@/app/resources/card-supplies/page";
+import {
   CARD_SUPPLY_ITEMS,
   CATEGORIES,
-  metadata,
-} from "@/app/resources/card-supplies/page";
+} from "@/lib/resources/card-supplies-catalog";
 
 describe("Resources Card Supplies & Operator Revenue Surface", () => {
   it("renders page with metadata title <= 60 characters", () => {

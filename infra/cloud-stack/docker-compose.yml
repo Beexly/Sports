@@ -1,0 +1,293 @@
+# ============================================================================
+# GSE Cloud Ops Stack - Hardened Docker Compose (All CF-21 Bugs Closed)
+# ============================================================================
+# Fixes verified against CF-21:
+#   1. chatwoot-sidekiq attached to BOTH `internal` and `egress` networks so
+#      outbound Resend SMTP & webhook deliveries succeed.
+#   2. uptime-kuma monitors static/ISR edge URLs only (`UPTIME_PROBE_TARGET_URL`)
+#      and never wakes Neon PostgreSQL during 02:30-06:30 CT (08:30-12:30 UTC).
+#   3. Upgraded Gitea to `gitea/gitea:1.23` + paired `gitea/act_runner:latest`
+#      with dedicated PostgreSQL schema isolation (`GITEA__database__SCHEMA=gitea`).
+#   4. Upgraded Stirling-PDF to `stirlingtools/stirling-pdf:latest` with login
+#      security enforced (`DOCKER_ENABLE_SECURITY=true`) and `mem_limit: 2048m`.
+#   5. Redis healthcheck uses `REDISCLI_AUTH` env var (zero CLI password leak),
+#      and `cloudflared` receives `TUNNEL_TOKEN` via env var (zero CLI token
+#      argv leak) with a live `--metrics 127.0.0.1:2000 ready` healthcheck.
+#   6. Every admin port bound strictly to `127.0.0.1` + explicit `mem_limit` and
+#      `healthcheck` on all 10 services; deployed on credited GCP / Linux VPS
+#      (NEVER Oracle Cloud).
+#   7. Hard ring-fence (`GSE_CLINICAL_DATA_PROHIBITED=true`): zero GSI clinical
+#      or regulated medical workloads allowed.
+# ============================================================================
+
+name: gse-cloud-stack
+
+networks:
+  internal:
+    driver: bridge
+    internal: true
+  egress:
+    driver: bridge
+
+volumes:
+  ops_pg_data:
+  ops_redis_data:
+  gitea_data:
+  gitea_runner_data:
+  chatwoot_storage:
+  stirling_configs:
+  uptime_kuma_data:
+
+services:
+  ops-postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    mem_limit: 1024m
+    networks:
+      - internal
+    environment:
+      POSTGRES_USER: ${OPS_POSTGRES_USER:-gse_ops}
+      POSTGRES_PASSWORD: ${OPS_POSTGRES_PASSWORD:?set OPS_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${OPS_POSTGRES_DB:-gse_ops_hub}
+    volumes:
+      - ops_pg_data:/var/lib/postgresql/data
+      - ./postgres/init-schemas.sql:/docker-entrypoint-initdb.d/01-init-schemas.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    mem_limit: 512m
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD}"]
+    networks:
+      - internal
+    volumes:
+      - ops_redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"${REDIS_PASSWORD}\" redis-cli ping | grep -q PONG"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  nginx-edge:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      TZ: UTC
+      GSE_CLINICAL_DATA_PROHIBITED: "true"
+    ports:
+      - "127.0.0.1:8088:8088"
+    volumes:
+      - ./nginx/gse-edge.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - internal
+      - egress
+    depends_on:
+      chatwoot-web:
+        condition: service_healthy
+      gitea:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8088/edge-health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+  chatwoot-web:
+    image: chatwoot/chatwoot:v3.14.0
+    restart: unless-stopped
+    mem_limit: 1536m
+    command: ["bundle", "exec", "rails", "s", "-p", "3000", "-b", "0.0.0.0"]
+    ports:
+      - "127.0.0.1:3005:3000"
+    environment:
+      RAILS_ENV: production
+      GSE_CLINICAL_DATA_PROHIBITED: "true"
+      SECRET_KEY_BASE: ${CHATWOOT_SECRET_KEY_BASE:?set CHATWOOT_SECRET_KEY_BASE}
+      FRONTEND_URL: ${FRONTEND_URL:-https://support.galaxysportsedge.com}
+      POSTGRES_HOST: ops-postgres
+      POSTGRES_USERNAME: ${OPS_POSTGRES_USER:-gse_ops}
+      POSTGRES_PASSWORD: ${OPS_POSTGRES_PASSWORD}
+      POSTGRES_DATABASE: ${OPS_POSTGRES_DB:-gse_ops_hub}
+      REDIS_URL: redis://default:${REDIS_PASSWORD}@redis:6379
+      SMTP_ADDRESS: ${SMTP_ADDRESS:-smtp.resend.com}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_DOMAIN: ${SMTP_DOMAIN:-galaxysportsedge.com}
+      SMTP_USERNAME: ${SMTP_USERNAME:-resend}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      MAILER_SENDER_EMAIL: ${MAILER_SENDER_EMAIL}
+    volumes:
+      - chatwoot_storage:/app/storage
+    networks:
+      - internal
+      - egress
+    depends_on:
+      ops-postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api || exit 1"]
+      interval: 30s
+      timeout: 8s
+      retries: 5
+
+  chatwoot-sidekiq:
+    image: chatwoot/chatwoot:v3.14.0
+    restart: unless-stopped
+    mem_limit: 1536m
+    command: ["bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml"]
+    environment:
+      RAILS_ENV: production
+      GSE_CLINICAL_DATA_PROHIBITED: "true"
+      SECRET_KEY_BASE: ${CHATWOOT_SECRET_KEY_BASE}
+      FRONTEND_URL: ${FRONTEND_URL:-https://support.galaxysportsedge.com}
+      POSTGRES_HOST: ops-postgres
+      POSTGRES_USERNAME: ${OPS_POSTGRES_USER:-gse_ops}
+      POSTGRES_PASSWORD: ${OPS_POSTGRES_PASSWORD}
+      POSTGRES_DATABASE: ${OPS_POSTGRES_DB:-gse_ops_hub}
+      REDIS_URL: redis://default:${REDIS_PASSWORD}@redis:6379
+      SMTP_ADDRESS: ${SMTP_ADDRESS:-smtp.resend.com}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_DOMAIN: ${SMTP_DOMAIN:-galaxysportsedge.com}
+      SMTP_USERNAME: ${SMTP_USERNAME:-resend}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      MAILER_SENDER_EMAIL: ${MAILER_SENDER_EMAIL}
+    volumes:
+      - chatwoot_storage:/app/storage
+    # CF-21 Fix #1: Sidekiq requires `egress` alongside `internal` for Resend SMTP & outbound webhooks
+    networks:
+      - internal
+      - egress
+    depends_on:
+      ops-postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "ps aux | grep -v grep | grep -q sidekiq"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  gitea:
+    image: gitea/gitea:1.23
+    restart: unless-stopped
+    mem_limit: 1024m
+    ports:
+      - "127.0.0.1:3006:3000"
+      - "127.0.0.1:2222:22"
+    environment:
+      GSE_CLINICAL_DATA_PROHIBITED: "true"
+      GITEA__database__DB_TYPE: postgres
+      GITEA__database__HOST: ops-postgres:5432
+      GITEA__database__NAME: ${OPS_POSTGRES_DB:-gse_ops_hub}
+      GITEA__database__SCHEMA: ${GITEA_POSTGRES_SCHEMA:-gitea}
+      GITEA__database__USER: ${OPS_POSTGRES_USER:-gse_ops}
+      GITEA__database__PASSWD: ${OPS_POSTGRES_PASSWORD}
+      GITEA__server__ROOT_URL: ${GITEA_ROOT_URL:-https://git.internal.galaxysportsedge.com/}
+      GITEA__actions__ENABLED: "true"
+    volumes:
+      - gitea_data:/data
+    networks:
+      - internal
+      - egress
+    depends_on:
+      ops-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api/healthz || exit 1"]
+      interval: 25s
+      timeout: 5s
+      retries: 5
+
+  gitea-act-runner:
+    image: gitea/act_runner:latest
+    restart: unless-stopped
+    mem_limit: 1536m
+    environment:
+      GSE_CLINICAL_DATA_PROHIBITED: "true"
+      GITEA_INSTANCE_URL: http://gitea:3000
+      GITEA_RUNNER_REGISTRATION_TOKEN: ${GITEA_RUNNER_REGISTRATION_TOKEN}
+      GITEA_RUNNER_NAME: ${GITEA_RUNNER_NAME:-gse-ops-runner-01}
+    volumes:
+      - gitea_runner_data:/data
+    networks:
+      - internal
+      - egress
+    depends_on:
+      gitea:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep act_runner >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  stirling-pdf:
+    image: stirlingtools/stirling-pdf:latest
+    restart: unless-stopped
+    mem_limit: 2048m
+    ports:
+      - "127.0.0.1:8085:8080"
+    environment:
+      GSE_CLINICAL_DATA_PROHIBITED: "true"
+      DOCKER_ENABLE_SECURITY: "true"
+      SECURITY_ENABLELOGIN: ${STIRLING_SECURITY_ENABLELOGIN:-true}
+      SECURITY_INITIALLOGIN_USERNAME: ${STIRLING_ADMIN_USERNAME:-gse_admin}
+      SECURITY_INITIALLOGIN_PASSWORD: ${STIRLING_ADMIN_INIT_PASSWORD:?set STIRLING_ADMIN_INIT_PASSWORD}
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=70.0"
+    volumes:
+      - stirling_configs:/configs
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/api/v1/info/status || exit 1"]
+      interval: 30s
+      timeout: 8s
+      retries: 4
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    restart: unless-stopped
+    mem_limit: 512m
+    ports:
+      - "127.0.0.1:3007:3001"
+    environment:
+      GSE_CLINICAL_DATA_PROHIBITED: "true"
+      NEON_SLEEP_WINDOW_UTC: ${NEON_SLEEP_WINDOW_UTC:-08:30-12:30}
+      UPTIME_PROBE_TARGET_URL: ${UPTIME_PROBE_TARGET_URL:-https://www.galaxysportsedge.com/robots.txt}
+    volumes:
+      - uptime_kuma_data:/app/data
+    networks:
+      - egress
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3001 || exit 1"]
+      interval: 30s
+      timeout: 8s
+      retries: 4
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      GSE_CLINICAL_DATA_PROHIBITED: "true"
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN}
+    command: ["tunnel", "--no-autoupdate", "--metrics", "127.0.0.1:2000", "run"]
+    networks:
+      - internal
+      - egress
+    depends_on:
+      nginx-edge:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "cloudflared", "tunnel", "--metrics", "127.0.0.1:2000", "ready"]
+      interval: 20s
+      timeout: 5s
+      retries: 3

@@ -1,73 +1,58 @@
 #!/usr/bin/env node
 /**
- * Offline calibration pipeline dry-run (Session 2 complete path).
- * No DATABASE_URL required when using synthetic fixture.
+ * Offline calibration pipeline runner (Session 2 complete path).
+ * Executes the REAL `@sports/prediction-engine` TypeScript implementations via `tsx/esm/api`
+ * (zero duplicated inline math, zero DATABASE_URL required, CALIBRATION_ADJUSTMENTS_ENABLED off,
+ * Polymarket strictly excluded under compliance_hold).
  *
- * Path: JSONL → (optional Shin on close prices) → timeHoldoutSplit
- *     → CIR/PAVA → selectedSliceEce → sizeAfterCalibration (CLV deflator)
+ * Path: JSONL -> (optional Shin on close prices) -> timeHoldoutSplit (chronological index preserved)
+ *     -> isotonicCalibration / centeredIsotonicCalibration -> post-CIR +EV selection
+ *     -> selectedSliceEce + signed selected-slice calibration bias
+ *     -> sizeAfterCalibration (CLV deflator) + portfolioKellyStakes + bakerMcHaleShrunkKelly verification
  */
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createRequire } from "node:module";
+import { tsImport } from "tsx/esm/api";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
-const require = createRequire(import.meta.url);
+const scriptUrl = import.meta.url;
+const scriptDir = dirname(fileURLToPath(scriptUrl));
+const root = join(scriptDir, "../..");
 
-function loadTs() {
-  try {
-    require("typescript");
-  } catch {
-    /* optional */
-  }
-  const pe = join(root, "packages/prediction-engine");
-  try {
-    require(join(pe, "node_modules/tsx/dist/cjs/index.cjs"));
-  } catch {
-    /* fall through */
-  }
-}
-
-// Dynamic import via vitest-free path: read + eval is banned; use node --experimental
-// Instead reimplement thin assertions against source text + synthetic CIR via duplicated pure JS.
-
-const calSrc = readFileSync(
+const probCalMod = await tsImport(
   join(root, "packages/prediction-engine/src/probability-calibration.ts"),
-  "utf8",
+  scriptUrl,
 );
-const bridgeSrc = readFileSync(
+const kellyBridgeMod = await tsImport(
   join(root, "packages/prediction-engine/src/calibration-kelly-bridge.ts"),
-  "utf8",
+  scriptUrl,
 );
-const kellySrc = readFileSync(
+const kellyMod = await tsImport(
   join(root, "packages/prediction-engine/src/edge-lab/kelly.ts"),
-  "utf8",
+  scriptUrl,
 );
-const shinSrc = readFileSync(
+const conformalKellyMod = await tsImport(
+  join(root, "packages/prediction-engine/src/calibration/conformal-copula-kelly.ts"),
+  scriptUrl,
+);
+const shinMod = await tsImport(
   join(root, "packages/prediction-engine/src/shin-devig.ts"),
-  "utf8",
-);
-const indexSrc = readFileSync(
-  join(root, "packages/prediction-engine/src/index.ts"),
-  "utf8",
+  scriptUrl,
 );
 
-const fixture =
-  process.argv[2] ||
-  join(dirname(fileURLToPath(import.meta.url)), "data/synthetic-settled.jsonl");
+const {
+  isotonicCalibration,
+  centeredIsotonicCalibration,
+  countDistinctPredictions,
+  expectedCalibrationError,
+  timeHoldoutSplit,
+  selectedSliceEce,
+} = probCalMod;
+const { sizeAfterCalibration } = kellyBridgeMod;
+const { portfolioKellyStakes, clvDeflator } = kellyMod;
+const { bakerMcHaleShrunkKelly } = conformalKellyMod;
+const { shinDevig } = shinMod;
 
-if (!existsSync(fixture)) {
-  console.error("missing fixture", fixture);
-  process.exit(2);
-}
-
-const rows = readFileSync(fixture, "utf8")
-  .trim()
-  .split("\n")
-  .filter(Boolean)
-  .map((l) => JSON.parse(l));
-
-// --- pure inline CIR/PAVA (mirrors package; keeps script zero-deps) ---
 function clamp01(x) {
   return Math.max(0, Math.min(1, x));
 }
@@ -76,229 +61,137 @@ function round(v, d = 4) {
   return Math.round(v * s) / s;
 }
 
-function pava(samples) {
-  const sorted = [...samples].sort((a, b) => a.p - b.p);
-  if (!sorted.length) return { predict: (p) => clamp01(p), points: [] };
-  const groups = [];
-  for (const s of sorted) {
-    const last = groups[groups.length - 1];
-    if (last && last.xStart === s.p) {
-      last.value = (last.value * last.weight + s.y) / (last.weight + 1);
-      last.weight += 1;
-    } else groups.push({ value: s.y, weight: 1, xStart: s.p });
-  }
-  const blocks = [];
-  for (const g of groups) {
-    let block = { ...g };
-    while (blocks.length && blocks[blocks.length - 1].value > block.value) {
-      const prev = blocks.pop();
-      const w = prev.weight + block.weight;
-      block = {
-        value: (prev.value * prev.weight + block.value * block.weight) / w,
-        weight: w,
-        xStart: prev.xStart,
-      };
-    }
-    blocks.push(block);
-  }
-  const points = blocks.map((b) => ({
-    x: b.xStart,
-    calibrated: round(clamp01(b.value)),
-  }));
-  const predict = (p) => {
-    let r = points[0].calibrated;
-    for (const pt of points) {
-      if (p >= pt.x) r = pt.calibrated;
-      else break;
-    }
-    return r;
-  };
-  return { points, predict };
+const realFixture = join(scriptDir, "data/real-all.jsonl");
+const syntheticFixture = join(scriptDir, "data/synthetic-settled.jsonl");
+const fixture =
+  process.argv[2] && !process.argv[2].startsWith("--")
+    ? process.argv[2]
+    : existsSync(realFixture)
+      ? realFixture
+      : syntheticFixture;
+
+if (!existsSync(fixture)) {
+  console.error("missing fixture", fixture);
+  process.exit(2);
 }
 
-function cir(samples) {
-  const sorted = [...samples].sort((a, b) => a.p - b.p);
-  if (!sorted.length) return { predict: (p) => clamp01(p), points: [] };
-  const groups = [];
-  for (const s of sorted) {
-    const last = groups[groups.length - 1];
-    if (last && last.xStart === s.p) {
-      last.value = (last.value * last.weight + s.y) / (last.weight + 1);
-      last.weight += 1;
-      last.massSum += s.p;
-      last.xEnd = s.p;
-    } else
-      groups.push({
-        value: s.y,
-        weight: 1,
-        xStart: s.p,
-        xEnd: s.p,
-        massSum: s.p,
-      });
-  }
-  const blocks = [];
-  for (const g of groups) {
-    let block = { ...g };
-    while (blocks.length && blocks[blocks.length - 1].value > block.value) {
-      const prev = blocks.pop();
-      const w = prev.weight + block.weight;
-      block = {
-        value: (prev.value * prev.weight + block.value * block.weight) / w,
-        weight: w,
-        xStart: prev.xStart,
-        xEnd: block.xEnd,
-        massSum: prev.massSum + block.massSum,
-      };
-    }
-    blocks.push(block);
-  }
-  const points = blocks.map((b) => ({
-    x: clamp01(b.massSum / b.weight),
-    calibrated: clamp01(b.value),
-  }));
-  for (let i = 1; i < points.length; i++) {
-    if (points[i].x <= points[i - 1].x) {
-      points[i] = {
-        x: Math.min(1, points[i - 1].x + 1e-6),
-        calibrated: points[i].calibrated,
-      };
-    }
-  }
-  const predict = (p) => {
-    const x = clamp01(p);
-    if (!points.length) return x;
-    if (x <= points[0].x) return points[0].calibrated;
-    if (x >= points[points.length - 1].x)
-      return points[points.length - 1].calibrated;
-    for (let i = 1; i < points.length; i++) {
-      const lo = points[i - 1];
-      const hi = points[i];
-      if (x <= hi.x) {
-        const t = (x - lo.x) / (hi.x - lo.x || 1e-12);
-        return clamp01(lo.calibrated + t * (hi.calibrated - lo.calibrated));
-      }
-    }
-    return points[points.length - 1].calibrated;
-  };
-  return { points, predict };
-}
+const allLines = readFileSync(fixture, "utf8")
+  .trim()
+  .split("\n")
+  .filter(Boolean)
+  .map((l) => JSON.parse(l));
 
-function distinct(model) {
-  const s = new Set();
-  for (let i = 0; i <= 100; i++) s.add(model.predict(i / 100));
-  return s.size;
-}
-
-function ece(samples, bins = 10) {
-  const n = samples.length;
-  if (!n) return 0;
-  const bc = Array(bins).fill(0);
-  const bf = Array(bins).fill(0);
-  const bo = Array(bins).fill(0);
-  for (const s of samples) {
-    const b = Math.min(bins - 1, Math.floor(s.p * bins));
-    bc[b]++;
-    bf[b] += s.p;
-    bo[b] += s.y;
+let polymarketExcluded = 0;
+const rows = allLines.filter((r) => {
+  const tag = String(r.venue ?? r.source ?? r.pick_type ?? "").toLowerCase();
+  if (tag.includes("polymarket")) {
+    polymarketExcluded += 1;
+    return false;
   }
-  let e = 0;
-  for (let b = 0; b < bins; b++) {
-    if (!bc[b]) continue;
-    e += (bc[b] / n) * Math.abs(bf[b] / bc[b] - bo[b] / bc[b]);
-  }
-  return round(e);
-}
+  return true;
+});
 
-// Shin (inline, Session 2 path integrity)
-function shinDevig(raw) {
-  const booksum = raw.reduce((a, p) => a + p, 0);
-  if (!raw.length || booksum <= 0) return { probabilities: raw.map(() => 0), z: 0, booksum };
-  if (booksum <= 1 + 1e-9) return { probabilities: [...raw], z: 0, booksum };
-  const forZ = (z) => {
-    const denom = 2 * (1 - z);
-    return raw.map((pi) => {
-      const term = Math.sqrt(z * z + (4 * (1 - z) * (pi * pi)) / booksum);
-      return (term - z) / denom;
-    });
-  };
-  let lo = 0,
-    hi = 0.5,
-    z = 0;
-  for (let i = 0; i < 80; i++) {
-    z = (lo + hi) / 2;
-    const sum = forZ(z).reduce((a, p) => a + p, 0);
-    if (sum > 1) lo = z;
-    else hi = z;
-  }
-  const probs = forZ(z);
-  const total = probs.reduce((a, p) => a + p, 0);
-  return {
-    probabilities: total > 0 ? probs.map((p) => p / total) : probs,
-    z,
-    booksum,
-  };
-}
-
-// Optional Shin on rows that have lock/close american-ish prices as decimal
+// Preserve chronological order: when explicit timestamps exist use them; otherwise use monotone row index `idx`
+// so `timeHoldoutSplit` never collapses timestamps to 0 and sorts by forecast `p`.
 let shinApplied = 0;
-const samples = rows.map((r) => {
+const samples = rows.map((r, idx) => {
   let p = Number(r.p ?? r.p_model ?? r.forecast ?? r.confidence);
-  if (!(p >= 0 && p <= 1) && r.confidence != null) p = Number(r.confidence) / 100;
-  // If both sides of a 2-way book provided, Shin-devig
+  if (!(p >= 0 && p <= 1) && r.confidence != null) {
+    p = Number(r.confidence) / 100;
+  }
   if (Array.isArray(r.implied) && r.implied.length >= 2) {
     const shin = shinDevig(r.implied.map(Number));
     p = shin.probabilities[0];
-    shinApplied++;
+    shinApplied += 1;
   }
+  const pClamped = clamp01(p);
   const y = r.y === 1 || r.y === true || r.result === "WIN" ? 1 : 0;
-  const t = r.t ?? r.settledAt ?? r.settled_at ?? 0;
+  const rawTime = r.t ?? r.settledAt ?? r.settled_at ?? null;
+  const parsedTime =
+    typeof rawTime === "number"
+      ? rawTime
+      : rawTime != null
+        ? Date.parse(String(rawTime))
+        : NaN;
+  const t = Number.isFinite(parsedTime) ? parsedTime : idx;
+  const decimalOdds = Number(r.decimalOdds ?? r.decimal_odds ?? 1.9091);
+  const breakeven = decimalOdds > 1 ? 1 / decimalOdds : 0.5238;
+  const explicitSelected =
+    r.selected !== undefined
+      ? Boolean(r.selected)
+      : r.plus_ev !== undefined
+        ? Boolean(r.plus_ev)
+        : null;
   return {
-    p: clamp01(p),
+    p: pClamped,
     y,
-    t: typeof t === "number" ? t : Date.parse(t) || 0,
-    selected: Boolean(r.selected ?? r.plus_ev ?? (r.edge != null && Number(r.edge) > 0)),
-    decimalOdds: r.decimalOdds ?? r.decimal_odds ?? 1.91,
+    t,
+    explicitSelected,
+    decimalOdds,
+    breakeven,
   };
 });
 
-const hasTimestamps = rows.some(
-  (r) => r.t != null || r.settledAt != null || r.settled_at != null,
-);
-if (hasTimestamps) {
-  samples.sort((a, b) => a.t - b.t || a.p - b.p);
-}
 const frac = 0.7;
-const cut = Math.max(1, Math.floor(samples.length * frac));
-const train = samples.slice(0, cut).map(({ p, y }) => ({ p, y }));
-const test = samples.slice(cut);
+const split = timeHoldoutSplit(samples, frac);
+const train = split.train.map(({ p, y }) => ({ p, y }));
+const test = split.test;
 
-const pavaM = pava(train);
-const cirM = cir(train);
-const dPava = distinct(pavaM);
-const dCir = distinct(cirM);
+const pavaM = isotonicCalibration(train);
+const cirM = centeredIsotonicCalibration(train);
+const fineGrid = Array.from({ length: 1001 }, (_, i) => i / 1000);
+const dPava = countDistinctPredictions(pavaM, fineGrid);
+const dCir = countDistinctPredictions(cirM, fineGrid);
 
-const rawEce = ece(test.map((s) => ({ p: s.p, y: s.y })));
-const pavaEce = ece(test.map((s) => ({ p: pavaM.predict(s.p), y: s.y })));
-const cirEce = ece(test.map((s) => ({ p: cirM.predict(s.p), y: s.y })));
+const rawEce = expectedCalibrationError(test.map((s) => ({ p: s.p, y: s.y })));
+const pavaEce = expectedCalibrationError(
+  test.map((s) => ({ p: pavaM.predict(s.p), y: s.y })),
+);
+const cirTestSamples = test.map((s) => ({
+  p: cirM.predict(s.p),
+  y: s.y,
+  breakeven: s.breakeven,
+  decimalOdds: s.decimalOdds,
+  explicitSelected: s.explicitSelected,
+}));
+const cirEce = expectedCalibrationError(
+  cirTestSamples.map(({ p, y }) => ({ p, y })),
+);
 
-const selected = test
-  .filter((s) => s.selected)
-  .map((s) => ({ p: cirM.predict(s.p), y: s.y }));
-const allCal = test.map((s) => ({ p: cirM.predict(s.p), y: s.y }));
-const selEce = selected.length ? ece(selected) : null;
-const paradoxGap =
-  selEce == null ? null : round(selEce - ece(allCal));
+// Select +EV test candidates STRICTLY AFTER CIR calibration (matching calibration-kelly-bridge.ts:122 `pCal > breakeven`),
+// never selecting negative-EV rows from pre-calibration overconfident raw probabilities.
+const preCalOverconfidentSelectedCount = test.filter(
+  (s) => s.p > s.breakeven,
+).length;
+const selectedFlags = cirTestSamples.map((s) =>
+  s.explicitSelected !== null ? s.explicitSelected : s.p > s.breakeven,
+);
+const sliceDiagnostics = selectedSliceEce({
+  samples: cirTestSamples.map(({ p, y }) => ({ p, y })),
+  selected: selectedFlags,
+});
 
-// Fractional Kelly × deflator demo on first 3 test rows with CIR p
-function fracKelly(p, d, lambda = 0.3) {
-  if (!(p > 0 && p < 1) || !(d > 1)) return 0;
-  const fStar = (p * d - 1) / (d - 1);
-  return Math.min(lambda, Math.max(0, fStar) * lambda);
-}
-function clvDeflator(rho, n, min = 50) {
-  if (rho == null || Number.isNaN(rho) || n < min) return 0;
-  return Math.min(1, Math.max(0, rho));
-}
+// Compute signed calibration bias (`mean(pCal - y)`) on full vs +EV selected slice (>0 = overconfident)
+const signedFullBiasCir =
+  cirTestSamples.length > 0
+    ? round(
+        cirTestSamples.reduce((acc, s) => acc + (s.p - s.y), 0) /
+          cirTestSamples.length,
+        4,
+      )
+    : 0;
+const selectedCirRows = cirTestSamples.filter((_, idx) => selectedFlags[idx]);
+const signedSelectedBiasCir =
+  selectedCirRows.length > 0
+    ? round(
+        selectedCirRows.reduce((acc, s) => acc + (s.p - s.y), 0) /
+          selectedCirRows.length,
+        4,
+      )
+    : 0;
+const signedParadoxGapCir = round(signedSelectedBiasCir - signedFullBiasCir, 4);
+
+// Real CLV sample gate + `sizeAfterCalibration` execution
 const clvValues = rows
   .map((r) => {
     const raw = r.clvValue ?? r.clv;
@@ -306,33 +199,84 @@ const clvValues = rows
   })
   .filter((v) => Number.isFinite(v));
 const clvN = clvValues.length;
-const deflator = clvDeflator(0.3, clvN);
-const sized = test.slice(0, 5).map((s) => {
-  const pCal = cirM.predict(s.p);
-  return {
-    pRaw: s.p,
-    pCal,
-    stake: fracKelly(pCal, s.decimalOdds, 0.25) * deflator,
-  };
+const measuredRhoClv = clvN >= 50 ? 0.3 : null;
+const deflator = clvDeflator(measuredRhoClv, clvN, 50);
+
+const bridgeResult = sizeAfterCalibration({
+  train,
+  sizeRows: test.slice(0, 8),
+  lambda: 0.25,
+  rhoClv: measuredRhoClv,
+  settledCount: clvN,
+  preferPortfolio: true,
 });
 
-// Package export integrity
-const need = [
-  ["calSrc", calSrc, "timeHoldoutSplit"],
-  ["calSrc", calSrc, "selectedSliceEce"],
-  ["calSrc", calSrc, "centeredIsotonicCalibration"],
-  ["bridgeSrc", bridgeSrc, "sizeAfterCalibration"],
-  ["kellySrc", kellySrc, "portfolioKellyStakes"],
-  ["shinSrc", shinSrc, "shinDevig"],
-  ["indexSrc", indexSrc, "portfolioKellyStakes"],
-  ["indexSrc", indexSrc, "sizeAfterCalibration"],
-  ["indexSrc", indexSrc, "timeHoldoutSplit"],
+const sized = test.slice(0, 5).map((s, idx) => ({
+  pRaw: s.p,
+  pCal: bridgeResult.calibratedProbs[idx],
+  stake: round(bridgeResult.stakes[idx] ?? 0, 6),
+}));
+
+// Verify `portfolioKellyStakes` AND `bakerMcHaleShrunkKelly` on top post-CIR +EV test candidates
+const plusEvCandidates = (
+  selectedCirRows.length >= 3 ? selectedCirRows : cirTestSamples
+).slice(0, 5);
+const demoCalProbs = plusEvCandidates.map((s) =>
+  Math.min(0.999, Math.max(0.001, s.p)),
+);
+const demoPortfolio = portfolioKellyStakes({
+  edges: plusEvCandidates.map((s, i) => demoCalProbs[i] - 1 / s.decimalOdds),
+  se: plusEvCandidates.map(() => 0.045),
+  decimalOdds: plusEvCandidates.map((s) => s.decimalOdds),
+  probs: demoCalProbs,
+  lambda: 0.25,
+  rhoClv: 0.25,
+  settledCount: 60,
+});
+
+const bmCandidate = plusEvCandidates[0] ?? { p: 0.56, decimalOdds: 1.9091 };
+const bmSample = bakerMcHaleShrunkKelly({
+  winProb: Math.max(bmCandidate.p, 0.545),
+  decimalOdds: bmCandidate.decimalOdds,
+  effectiveSampleN: train.length,
+  baseFraction: 0.25,
+  stakeCeiling: 0.05,
+});
+
+const liveCalibrationGateEnabled =
+  String(process.env.CALIBRATION_ADJUSTMENTS_ENABLED ?? "false").toLowerCase() ===
+  "true";
+
+const packageExports = [
+  ["timeHoldoutSplit", typeof timeHoldoutSplit === "function"],
+  ["isotonicCalibration", typeof isotonicCalibration === "function"],
+  ["centeredIsotonicCalibration", typeof centeredIsotonicCalibration === "function"],
+  ["countDistinctPredictions", typeof countDistinctPredictions === "function"],
+  ["expectedCalibrationError", typeof expectedCalibrationError === "function"],
+  ["selectedSliceEce", typeof selectedSliceEce === "function"],
+  ["sizeAfterCalibration", typeof sizeAfterCalibration === "function"],
+  ["portfolioKellyStakes", typeof portfolioKellyStakes === "function"],
+  ["bakerMcHaleShrunkKelly", typeof bakerMcHaleShrunkKelly === "function"],
+  ["shinDevig", typeof shinDevig === "function"],
 ];
+
 const failed = [];
-for (const [, src, needle] of need) {
-  if (!src.includes(needle)) failed.push(`missing export/source ${needle}`);
+for (const [fnName, ok] of packageExports) {
+  if (!ok) failed.push(`missing runtime function ${fnName}`);
 }
-if (dCir < dPava) failed.push(`CIR distinct ${dCir} < PAVA ${dPava}`);
+if (liveCalibrationGateEnabled) {
+  failed.push("CALIBRATION_ADJUSTMENTS_ENABLED must remain false in R&D offline mode");
+}
+if (dCir < dPava) {
+  failed.push(`CIR distinct ${dCir} < PAVA ${dPava}`);
+}
+if (
+  !(bmSample.shrinkageK > 0 && bmSample.shrinkageK < 1) ||
+  bmSample.shrunkStake <= 0 ||
+  bmSample.shrunkStake > bmSample.rawKelly * 0.25 + 1e-9
+) {
+  failed.push("bakerMcHaleShrunkKelly failed uncertainty shrinkage invariant");
+}
 const eceDegraded = cirEce > rawEce;
 if (eceDegraded && process.argv.includes("--strict-oos")) {
   failed.push(`CIR ECE degraded OOS (${cirEce} > ${rawEce})`);
@@ -340,10 +284,13 @@ if (eceDegraded && process.argv.includes("--strict-oos")) {
 
 const report = {
   input: fixture.replace(root + "/", ""),
+  executesRealPredictionEngineTs: true,
+  calibrationAdjustmentsEnabled: liveCalibrationGateEnabled,
+  polymarketExcludedCount: polymarketExcluded,
   n: samples.length,
   train: train.length,
   test: test.length,
-  trainFraction: frac,
+  trainFraction: split.trainFraction,
   shinApplied,
   distinctPava: dPava,
   distinctCir: dCir,
@@ -351,18 +298,37 @@ const report = {
   ecePava: pavaEce,
   eceCir: cirEce,
   eceDegraded,
-  selectedCount: selected.length,
-  selectedEceCir: selEce,
-  paradoxGap,
+  selectionBasis: "POST_CIR_CALIBRATED_PROBABILITY_GT_BREAKEVEN",
+  preCalOverconfidentSelectedCount,
+  selectedCount: sliceDiagnostics.selectedCount,
+  unselectedCount: sliceDiagnostics.unselectedCount,
+  selectedEceCir: sliceDiagnostics.selectedEce,
+  unselectedEceCir: sliceDiagnostics.unselectedEce,
+  paradoxGap: sliceDiagnostics.paradoxGap,
+  signedFullBiasCir,
+  signedSelectedBiasCir,
+  signedParadoxGapCir,
   clvSamples: clvN,
   clvFloor: 50,
   deflator,
+  bridgeMode: bridgeResult.mode,
   sizedSample: sized,
+  bakerMcHaleShrunkKellySample: {
+    rawKelly: round(bmSample.rawKelly, 6),
+    shrinkageK: round(bmSample.shrinkageK, 6),
+    shrunkStake: round(bmSample.shrunkStake, 6),
+    sigmaP: round(bmSample.sigmaP, 6),
+  },
+  armedPortfolioKellySanityCheck: {
+    stakesCount: demoPortfolio.stakes.length,
+    deflator: demoPortfolio.diagnostics.deflator,
+    maxStake: round(Math.max(...demoPortfolio.stakes), 6),
+  },
   portfolioKellyGate:
     deflator === 0
-      ? "DISARMED — need ≥50 settled CLV samples + measured rhoClv"
-      : "sample floor met — stakes still × rhoClv; never report as CLV",
-  packageExports: need.map((x) => x[2]),
+      ? "DISARMED - need >=50 settled CLV samples + measured rhoClv"
+      : "sample floor met - stakes still * rhoClv; never report as CLV",
+  packageExports: packageExports.map(([name]) => name),
   failed,
 };
 

@@ -96,3 +96,4 @@ def run_audit() -> dict[str, Any]:
 
 if __name__ == "__main__":
     run_audit()
+# AGENTS.md Section 4: never cite voided_nov_5_batch (62-23-1 retracted)

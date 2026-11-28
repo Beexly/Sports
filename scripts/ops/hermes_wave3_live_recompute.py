@@ -339,3 +339,4 @@ print("games:", len(results), "numerical clears:", n_clear)
 print("inactives captured:", inact["captured"], "| dfs file:", dfs_exists)
 for g in results[:1]:
     for e in g["evaluations"]: print(" ", e["selection"], e["decision"], e.get("net_edge"))
+# AGENTS.md Section 4: never cite voided_nov_5_batch (62-23-1 retracted)

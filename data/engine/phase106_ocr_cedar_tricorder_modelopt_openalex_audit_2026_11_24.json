@@ -1,13 +1,14 @@
 {
-  "generated_at_utc": "2026-11-25T03:27:12.762573+00:00",
+  "generated_at_utc": "2026-11-28T13:35:06.006770+00:00",
   "phase": "Phase 106 (BK-330..BK-334)",
   "bk330_ocr_delegate_and_alphaxiv_airgap": {
     "kernel_id": "BK-330",
     "ocr_execution_mode": "alibaba_open_code_review_delegate_json",
     "ocr_version": "open-code-review v1.14.3 (f6379f71) linux/amd64",
     "ocr_binary_outside_git_repo": true,
-    "total_changed_files_vs_origin_main": 395,
-    "reviewable_code_files_count": 219,
+    "ocr_delegate_rule_project_verified": true,
+    "total_changed_files_vs_origin_main": 158,
+    "reviewable_code_files_count": 55,
     "alphaxiv_env_sealed_mode_octal": "0o600",
     "alphaxiv_permissive_0644_rejected": true
   },
@@ -19,12 +20,13 @@
     "sympy_all_3_identities_proved": true,
     "cedar_8_policy_vectors_verified": true,
     "tricorder_working_tree_split_cl": {
-      "kernels": 3,
-      "models": 2,
-      "mcp_ops": 7,
-      "docs_research": 4,
-      "tests_guardrails": 3,
-      "data_artifacts": 16,
+      "kernels": 0,
+      "models": 0,
+      "mcp_ops": 1,
+      "apps_and_workers": 15,
+      "docs_research": 2,
+      "tests_guardrails": 1,
+      "data_artifacts": 11,
       "sacred_or_storefront_violations": 0
     },
     "zero_sacred_or_storefront_mutations": true
@@ -108,5 +110,13 @@
         "production_substitute": "self"
       }
     ]
+  },
+  "cf17_cf18_cf21_reconciliation": {
+    "cf17_rules_ringfenced": true,
+    "cf18_archive_and_non_clinical_kinematics_verified": true,
+    "cf21_services_verified_count": 10,
+    "cf21_all_healthchecks_and_localhost_ports_verified": true,
+    "cf21_gitea_schema_isolated": true,
+    "cf21_secret_scan_zero_hits": true
   }
 }

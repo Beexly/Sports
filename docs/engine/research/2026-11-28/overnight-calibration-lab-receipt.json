@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-28T13:36:25Z",
+  "mode": "live_cycle",
+  "calibration_adjustments_enabled": "false",
+  "license_and_provenance_quarantine": {
+    "COMMERCIAL_USE_BLOCKED": true,
+    "LEARN_AND_REASON_ONLY": true,
+    "polymarket_excluded": true,
+    "sacred_files_untouched": true,
+    "sources": [
+      "data/external_verified_2026_11_06/firstandthirty_*.csv",
+      "data/step-n-market/hf_tipsaudit_closing_odds_margins_step_n.parquet",
+      "data/step-n-market/minmaxxxer_nfl_*_step_n.parquet",
+      "intelligence/intel_plus_2026_11_27/engines/{pin_props.csv,holdout.jsonl,train_devig.jsonl,period_train.jsonl,clv.csv}"
+    ]
+  },
+  "capture": {
+    "capture_status": "skipped_no_pinnacle_key+on_disk_verified_datasets",
+    "captured_rows": 2876,
+    "live_pinnacle": {
+      "capture_status": "skipped_no_pinnacle_key",
+      "captured_rows": 0,
+      "sports_attempted": [
+        "nhl",
+        "nba",
+        "nfl"
+      ]
+    },
+    "on_disk_ingest": {
+      "settled_upserts": 7291,
+      "pin_props_ingested": 2876,
+      "history_snaps_ingested": 3000,
+      "total_settled_in_db": 6885,
+      "total_snaps_in_db": 5876,
+      "source_counts": {
+        "firstandthirty_merged_props_with_context.csv": 6224,
+        "firstandthirty_pass_yds_dataset_sigma.csv": 393,
+        "firstandthirty_reception_yds_backtest_rows.csv": 659,
+        "firstandthirty_rush_yds_backtest_rows.csv": 15,
+        "firstandthirty_fanduel_receptions_history.csv": 1500,
+        "firstandthirty_fanduel_pass_yds_history.csv": 1500,
+        "pin_props.csv": 2876
+      }
+    },
+    "espn_settlement": {
+      "checked_levels": 3931,
+      "fixtures_probed": 12,
+      "graded_new": 0
+    }
+  },
+  "espn_probe": {
+    "nhl": {
+      "ok": true,
+      "events": 15,
+      "completed": 15
+    },
+    "nba": {
+      "ok": true,
+      "events": 11,
+      "completed": 11
+    },
+    "nfl": {
+      "ok": true,
+      "events": 16,
+      "completed": 5
+    }
+  },
+  "track1": {
+    "status": "OK",
+    "settled_n": 6885,
+    "train_n": 4819,
+    "test_n": 2066,
+    "a_sb": 0.9249439092595633,
+    "temperature_slope_positive": true,
+    "effective_b": -0.07974031214666069,
+    "mode": "FULL_LOGIT_TEMP_INTERCEPT",
+    "oos_strictly_improved": false,
+    "promotion_status": "SHADOW_HOLD_OOS_NON_IMPROVEMENT",
+    "two_way_max_sum_error": 0.0,
+    "murphy_before": {
+      "brier": 0.2485333241639605,
+      "reliability": 0.0001294292951037324,
+      "resolution": 0.0015201976857473591,
+      "uncertainty": 0.24992409255460413,
+      "raw_brier": 0.24812028805314418,
+      "ece": 0.004532177648995558,
+      "log_loss": 0.6893431102125004,
+      "n": 2066.0
+    },
+    "murphy_after": {
+      "brier": 0.24905968140667253,
+      "reliability": 0.0002991643457189816,
+      "resolution": 0.001163575493650639,
+      "uncertainty": 0.24992409255460413,
+      "raw_brier": 0.2483736612288675,
+      "ece": 0.015761889596829084,
+      "log_loss": 0.6898528959570518,
+      "n": 2066.0
+    },
+    "selected_slice": {
+      "selected_n": 0,
+      "selected_slice_signed_gap": 0.0,
+      "selected_slice_abs_ece": 0.0,
+      "population_mean_p": 0.4759017123681915,
+      "population_mean_y": 0.4912875121006776
+    },
+    "kalshi_holdout": {
+      "status": "OK",
+      "market_family": "KALSHI_BINARY",
+      "total_settled_rows": 1200,
+      "settled_n": 573,
+      "untraded_null_price_skipped": 627,
+      "train_n": 401,
+      "test_n": 172,
+      "fitted_on_train_split": true,
+      "series_count": 8,
+      "series_breakdown": {
+        "KXNFLTD": 150,
+        "KXNFLREC": 150,
+        "KXNFLPASSYDS": 150,
+        "KXNFLRSHYDS": 150,
+        "KXNBAPTS": 150,
+        "KXNBAREB": 150,
+        "KXNBAAST": 150,
+        "KXMLBHR": 150
+      },
+      "kalshi_a": 1.0,
+      "kalshi_b": -0.522336,
+      "murphy_before_brier": 0.00221,
+      "murphy_after_brier": 0.001004,
+      "decoupled_from_sportsbook_two_way": true
+    },
+    "settled_clv_sample_count_used": 0,
+    "sample_kelly_zero_clv": {
+      "full_kelly_fraction": 0.11800000000000002,
+      "clv_deflator": 0.0,
+      "effective_fraction": 0.0,
+      "uncapped_usd": 0.0,
+      "capped_usd": 0.0,
+      "limit_usd": 250.0,
+      "inside_sharp_hold_veto": false
+    },
+    "sample_kelly": {
+      "full_kelly_fraction": 0.0,
+      "clv_deflator": 0.0,
+      "effective_fraction": 0.0,
+      "uncapped_usd": 0.0,
+      "capped_usd": 0.0,
+      "limit_usd": 500.0,
+      "inside_sharp_hold_veto": true
+    },
+    "polymarket_excluded": true
+  },
+  "track2": {
+    "nfl_completed_games_used": 448,
+    "glm_rated_teams": 32,
+    "glm_sample_rates": {
+      "lam_home": 22.7593,
+      "lam_away": 22.1414
+    },
+    "nhl_p_home_ml": 0.565,
+    "nfl_p_home_cover_minus_3": 0.417,
+    "nba_p_home_ml": 0.6314,
+    "mlb_p_home_ml": 0.532,
+    "rule_114_per_sport_isolation": true,
+    "train_devig_total_rows": 6504,
+    "per_sport_calibration": {
+      "nba": {
+        "n_total": 1706,
+        "n_train": 1194,
+        "n_test": 512,
+        "a_slope": 0.93769,
+        "effective_b": -0.01631,
+        "mode": "FULL_LOGIT_TEMP_INTERCEPT",
+        "brier_before": 0.242613,
+        "brier_after": 0.242454,
+        "selected_slice_ece": 0.042071
+      },
+      "ncaab": {
+        "n_total": 690,
+        "n_train": 482,
+        "n_test": 208,
+        "a_slope": 0.97138,
+        "effective_b": 0.0,
+        "mode": "SYMMETRIC_TEMP_ONLY",
+        "brier_before": 0.188702,
+        "brier_after": 0.188962,
+        "selected_slice_ece": 0.11513
+      },
+      "ncaaf": {
+        "n_total": 2034,
+        "n_train": 1423,
+        "n_test": 611,
+        "a_slope": 0.29993,
+        "effective_b": -0.00098,
+        "mode": "FULL_LOGIT_TEMP_INTERCEPT",
+        "brier_before": 0.266924,
+        "brier_after": 0.248809,
+        "selected_slice_ece": 0.040818
+      },
+      "nfl": {
+        "n_total": 432,
+        "n_train": 302,
+        "n_test": 130,
+        "a_slope": 0.71045,
+        "effective_b": 0.0,
+        "mode": "SYMMETRIC_TEMP_ONLY",
+        "brier_before": 0.245964,
+        "brier_after": 0.248898,
+        "selected_slice_ece": 0.024827
+      },
+      "nhl": {
+        "n_total": 1642,
+        "n_train": 1149,
+        "n_test": 493,
+        "a_slope": 0.55765,
+        "effective_b": 0.00191,
+        "mode": "FULL_LOGIT_TEMP_INTERCEPT",
+        "brier_before": 0.258344,
+        "brier_after": 0.252964,
+        "selected_slice_ece": 0.026808
+      }
+    },
+    "per_sport_fusion": {
+      "nba": {
+        "n_rows": 1706,
+        "n_oof_evaluated": 1421,
+        "model_source": "causal_pregame_moneyline_elo+order_flow",
+        "uses_vigged_implied_odds": false,
+        "elo_updated_strictly_from_moneyline_only": true,
+        "oof_model_murphy_after_brier": 0.249625,
+        "fusion_final_weight": 0.1321,
+        "oof_market_brier": 0.235337,
+        "oof_fused_brier": 0.235644,
+        "promotion_eligible": false,
+        "blocking_reasons": [
+          "BOOTSTRAP_95_CI_NOT_STRICTLY_POSITIVE (ci=[-0.000083, 0.000282], mean=0.000093)",
+          "DIEBOLD_MARIANO_NOT_SIGNIFICANT (dm_z=1.0112, p_two=0.3119)"
+        ]
+      },
+      "ncaab": {
+        "n_rows": 690,
+        "n_oof_evaluated": 575,
+        "model_source": "causal_pregame_moneyline_elo+order_flow",
+        "uses_vigged_implied_odds": false,
+        "elo_updated_strictly_from_moneyline_only": true,
+        "oof_model_murphy_after_brier": 0.247274,
+        "fusion_final_weight": 0.0,
+        "oof_market_brier": 0.200341,
+        "oof_fused_brier": 0.200402,
+        "promotion_eligible": false,
+        "blocking_reasons": [
+          "BOOTSTRAP_95_CI_NOT_STRICTLY_POSITIVE (ci=[-0.012445, -0.001739], mean=-0.006034)",
+          "DIEBOLD_MARIANO_NOT_SIGNIFICANT (dm_z=-2.2603, p_two=0.0238)",
+          "FUSED_BRIER_NOT_IMPROVED (0.203053 >= 0.200770)",
+          "FUSED_ECE_ABOVE_0.03 (0.04386 > 0.03)"
+        ]
+      },
+      "ncaaf": {
+        "n_rows": 2034,
+        "n_oof_evaluated": 1695,
+        "model_source": "causal_pregame_moneyline_elo+order_flow",
+        "uses_vigged_implied_odds": false,
+        "elo_updated_strictly_from_moneyline_only": true,
+        "oof_model_murphy_after_brier": 0.233462,
+        "fusion_final_weight": 0.45,
+        "oof_market_brier": 0.262716,
+        "oof_fused_brier": 0.243666,
+        "promotion_eligible": true,
+        "blocking_reasons": []
+      },
+      "nfl": {
+        "n_rows": 432,
+        "n_oof_evaluated": 360,
+        "model_source": "score_dist_v2_glm_key_numbers+order_flow",
+        "uses_vigged_implied_odds": false,
+        "elo_updated_strictly_from_moneyline_only": true,
+        "oof_model_murphy_after_brier": 0.249448,
+        "fusion_final_weight": 0.0,
+        "oof_market_brier": 0.24397,
+        "oof_fused_brier": 0.24356,
+        "promotion_eligible": false,
+        "blocking_reasons": [
+          "BOOTSTRAP_95_CI_NOT_STRICTLY_POSITIVE (ci=[-0.000000, 0.000000], mean=0.000000)",
+          "DIEBOLD_MARIANO_NOT_SIGNIFICANT (dm_z=1.3224, p_two=0.1860)",
+          "FUSED_ECE_ABOVE_0.03 (0.08157 > 0.03)"
+        ]
+      },
+      "nhl": {
+        "n_rows": 1642,
+        "n_oof_evaluated": 1368,
+        "model_source": "causal_pregame_moneyline_elo+order_flow",
+        "uses_vigged_implied_odds": false,
+        "elo_updated_strictly_from_moneyline_only": true,
+        "oof_model_murphy_after_brier": 0.24983,
+        "fusion_final_weight": 0.45,
+        "oof_market_brier": 0.248274,
+        "oof_fused_brier": 0.24681,
+        "promotion_eligible": true,
+        "blocking_reasons": []
+      }
+    },
+    "period_train_summary": {
+      "n_total": 6491,
+      "n_train": 4543,
+      "n_test": 1948,
+      "is_sorted_by_close_ts": true,
+      "fitted_on_train_split": true,
+      "kalshi_period_a": 0.796488,
+      "kalshi_period_b": -0.363666,
+      "brier_before_kalshi_cal": 0.163764,
+      "brier_after_kalshi_cal": 0.16269
+    },
+    "fusion_final_weight": 0.45,
+    "fusion_promotion_eligible": true,
+    "fusion_blocking_reasons": [],
+    "injury_shock_w_eff": 0.0,
+    "kalshi_p": 0.4817,
+    "sportsbook_two_way": {
+      "p_over": 0.6065326886314671,
+      "p_under": 0.39346731136853286,
+      "a": 0.884,
+      "effective_b": 0.0,
+      "mode": "SYMMETRIC_TEMP_ONLY"
+    },
+    "nhl_routing_softest": [
+      "Hard Rock",
+      "ESPN"
+    ],
+    "conformal_gate_passed": false,
+    "clv_csv_total_rows": 192,
+    "clv_csv_settled_rows": 0,
+    "clv_csv_open_rows": 192,
+    "clv_deflator": 0.0,
+    "period_nonzero_clv_moves_n": 6195,
+    "pregame_pinnacle_open_close_total_n": 6778,
+    "pregame_pinnacle_open_close_oos_n": 2034,
+    "pregame_nfl_open_close_total_n": 296,
+    "nfl_placebo_passed": true,
+    "nfl_placebo_abs_mean_clv": 0.000918,
+    "zero_demeaning_applied": true,
+    "leaked_signal_unshuffled_clv": 0.028281,
+    "placebo_abs_mean_clv": 1.6e-05,
+    "placebo_std_clv": 0.000813,
+    "placebo_passed": true
+  }
+}

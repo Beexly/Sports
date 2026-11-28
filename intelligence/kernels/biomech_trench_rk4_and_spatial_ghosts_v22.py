@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-STADIUM_BEARINGS_PATH = Path("/home/antigravity/Beexly/nfl-farm/data/stadium_bearings.json")
+STADIUM_BEARINGS_PATH = REPO_ROOT.parent / "nfl-farm" / "data" / "stadium_bearings.json"
 
 DEFAULT_STADIUM_BEARINGS: Dict[str, float] = {
     "ARI": 72.5, "ATL": 57.4, "BAL": 142.4, "BUF": 8.2, "CAR": 146.0, "CHI": 167.1,

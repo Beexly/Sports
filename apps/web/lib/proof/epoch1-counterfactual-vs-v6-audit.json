@@ -1,0 +1,343 @@
+{
+  "schema": "gse.three_ledger_epoch_audit.v1",
+  "epoch_cut_date": "2026-11-28",
+  "ledger_1_epoch1_legacy_archive": {
+    "status": "FROZEN_AND_ARCHIVED_READ_ONLY",
+    "immutable_archive_sha256": "c15e000848c9d6812fec47b082371cbbaaeb4e445962e1c9b311f6ffcab5174d",
+    "n_settled": 1255,
+    "wins": 557,
+    "losses": 698,
+    "pushes": 0,
+    "net_units": 450.2967,
+    "murphy": {
+      "brier": 0.2422620560108512,
+      "reliability": 0.0017605791131251574,
+      "resolution": 0.006342858906467551,
+      "uncertainty": 0.24684433580419357,
+      "raw_brier": 0.24137322068778844,
+      "ece": 0.036553990973169415,
+      "log_loss": 0.6756309255284517,
+      "n": 1255.0
+    },
+    "murphy_de_vigged_market": {
+      "brier": 0.24295228520711826,
+      "reliability": 0.004754859948390336,
+      "resolution": 0.008646910545465632,
+      "uncertainty": 0.24684433580419357,
+      "raw_brier": 0.24327501051792827,
+      "ece": 0.04072812749003981,
+      "log_loss": 0.6857448879972649,
+      "n": 1255.0
+    }
+  },
+  "ledger_2_v6_counterfactual_backtest": {
+    "label": "HYPOTHETICAL_WALK_FORWARD_BACKTEST_NOT_LIVE",
+    "merged_into_live_record": false,
+    "n_evaluated": 1255,
+    "n_approved": 67,
+    "v6_wins": 33,
+    "v6_pushes": 0,
+    "v6_net_units": 218.5822,
+    "gate_killed_total": 1188,
+    "gate_killed_losses": 664,
+    "gate_killed_wins": 524,
+    "gate_killed_pushes": 0,
+    "avoided_loss_rate": 0.951289,
+    "murphy": {
+      "brier": 0.24254495368062012,
+      "reliability": 0.0036370311283000726,
+      "resolution": 0.00793641325187353,
+      "uncertainty": 0.24684433580419357,
+      "raw_brier": 0.24225218249190825,
+      "ece": 0.0288528737469795,
+      "log_loss": 0.6804712334746509,
+      "n": 1255.0
+    },
+    "three_leg_promotion_gate": {
+      "promotion_eligible": false,
+      "status": "EXPERIMENTAL_SHADOW",
+      "rule_114_no_cross_sport_pooling": true,
+      "evaluated_sports": [
+        "NBA",
+        "NCAAB",
+        "NCAAF",
+        "NFL",
+        "NHL"
+      ],
+      "promoted_sports": [],
+      "shadow_sports": [
+        "NBA",
+        "NCAAB",
+        "NCAAF",
+        "NFL",
+        "NHL"
+      ]
+    },
+    "per_sport_promotion_gates": {
+      "NBA": {
+        "status": "EXPERIMENTAL_SHADOW",
+        "promotion_eligible": false,
+        "sport": "NBA",
+        "n_samples": 350,
+        "min_oos_samples": 150,
+        "n_date_clusters": 15,
+        "mean_log_loss_improvement": 0.0007885527902273149,
+        "dm_z": 0.6052976703082551,
+        "dm_se": 0.001302752065484962,
+        "dm_p_two_sided": 0.5449812290966514,
+        "dm_p_one_sided": 0.2724906145483257,
+        "bootstrap_ci_95": [
+          -0.0015701402760733018,
+          0.0030606344721568423
+        ],
+        "murphy_market": {
+          "brier": 0.2422543921950045,
+          "reliability": 0.00235818028558322,
+          "resolution": 0.007744604417109311,
+          "uncertainty": 0.24764081632653062,
+          "raw_brier": 0.2416160732857143,
+          "ece": 0.03814942857142857,
+          "log_loss": 0.6759987242492761,
+          "n": 350.0
+        },
+        "murphy_fused": {
+          "brier": 0.24128449175433134,
+          "reliability": 0.002007287083509656,
+          "resolution": 0.008363611655708921,
+          "uncertainty": 0.24764081632653062,
+          "raw_brier": 0.24136571909684387,
+          "ece": 0.031588896552755305,
+          "log_loss": 0.6752101714590487,
+          "n": 350.0
+        },
+        "mean_clv": null,
+        "blocking_reasons": [
+          "BOOTSTRAP_95_CI_NOT_STRICTLY_POSITIVE (ci=[-0.001570, 0.003061], mean=0.000789)",
+          "DIEBOLD_MARIANO_NOT_SIGNIFICANT (dm_z=0.6053, p_two=0.5450)",
+          "FUSED_ECE_ABOVE_0.03 (0.03159 > 0.03)"
+        ]
+      },
+      "NCAAB": {
+        "status": "EXPERIMENTAL_SHADOW",
+        "promotion_eligible": false,
+        "sport": "NCAAB",
+        "n_samples": 225,
+        "min_oos_samples": 150,
+        "n_date_clusters": 17,
+        "mean_log_loss_improvement": -0.002057689400923838,
+        "dm_z": -1.2370201829474197,
+        "dm_se": 0.0016634242749548587,
+        "dm_p_two_sided": 0.21607958977385372,
+        "dm_p_one_sided": 0.8919602051130731,
+        "bootstrap_ci_95": [
+          -0.004955945768012165,
+          0.0017168992662048453
+        ],
+        "murphy_market": {
+          "brier": 0.2011545968484017,
+          "reliability": 0.0034966599633144426,
+          "resolution": 0.041433421139604146,
+          "uncertainty": 0.23909135802469136,
+          "raw_brier": 0.2012218113333333,
+          "ece": 0.04776933333333333,
+          "log_loss": 0.5729872894816259,
+          "n": 225.0
+        },
+        "murphy_fused": {
+          "brier": 0.20244604904919983,
+          "reliability": 0.0011388341643767345,
+          "resolution": 0.03778414313986833,
+          "uncertainty": 0.23909135802469136,
+          "raw_brier": 0.20172530671504282,
+          "ece": 0.019330069964325687,
+          "log_loss": 0.5750449788825498,
+          "n": 225.0
+        },
+        "mean_clv": null,
+        "blocking_reasons": [
+          "BOOTSTRAP_95_CI_NOT_STRICTLY_POSITIVE (ci=[-0.004956, 0.001717], mean=-0.002058)",
+          "DIEBOLD_MARIANO_NOT_SIGNIFICANT (dm_z=-1.2370, p_two=0.2161)",
+          "FUSED_BRIER_NOT_IMPROVED (0.201725 >= 0.201222)"
+        ]
+      },
+      "NCAAF": {
+        "status": "EXPERIMENTAL_SHADOW",
+        "promotion_eligible": false,
+        "sport": "NCAAF",
+        "n_samples": 265,
+        "min_oos_samples": 150,
+        "n_date_clusters": 8,
+        "mean_log_loss_improvement": 0.014260739387225559,
+        "dm_z": 8.93047649381184,
+        "dm_se": 0.001596862093204903,
+        "dm_p_two_sided": 4.2417779140261784e-19,
+        "dm_p_one_sided": 2.1208889570130892e-19,
+        "bootstrap_ci_95": [
+          0.009692619188434686,
+          0.017243760508190518
+        ],
+        "murphy_market": {
+          "brier": 0.2674690671483666,
+          "reliability": 0.02588590032301453,
+          "resolution": 0.007815195581198251,
+          "uncertainty": 0.24939836240655036,
+          "raw_brier": 0.26792627735849056,
+          "ece": 0.1224354716981132,
+          "log_loss": 0.7556215214027578,
+          "n": 265.0
+        },
+        "murphy_fused": {
+          "brier": 0.26551212499100607,
+          "reliability": 0.018668412115398447,
+          "resolution": 0.00255464953094283,
+          "uncertainty": 0.24939836240655036,
+          "raw_brier": 0.2651998063237679,
+          "ece": 0.09313261005482074,
+          "log_loss": 0.7413607820155323,
+          "n": 265.0
+        },
+        "mean_clv": null,
+        "blocking_reasons": [
+          "FUSED_ECE_ABOVE_0.03 (0.09313 > 0.03)"
+        ]
+      },
+      "NFL": {
+        "status": "EXPERIMENTAL_SHADOW",
+        "promotion_eligible": false,
+        "sport": "NFL",
+        "n_samples": 60,
+        "min_oos_samples": 120,
+        "n_date_clusters": 6,
+        "mean_log_loss_improvement": 0.0007589341548944963,
+        "dm_z": 0.4043039478242068,
+        "dm_se": 0.0018771376311776315,
+        "dm_p_two_sided": 0.6859892227797811,
+        "dm_p_one_sided": 0.34299461138989057,
+        "bootstrap_ci_95": [
+          -0.0028524240776590056,
+          0.004969621894873047
+        ],
+        "murphy_market": {
+          "brier": 0.24228618453214287,
+          "reliability": 0.004032216278174604,
+          "resolution": 0.007301587301587302,
+          "uncertainty": 0.24555555555555555,
+          "raw_brier": 0.2440684708333333,
+          "ece": 0.04313166666666665,
+          "log_loss": 0.6818850414285215,
+          "n": 60.0
+        },
+        "murphy_fused": {
+          "brier": 0.24523167417709263,
+          "reliability": 0.008742312474964986,
+          "resolution": 0.009066193853427896,
+          "uncertainty": 0.24555555555555555,
+          "raw_brier": 0.24387072697174914,
+          "ece": 0.07715678667805423,
+          "log_loss": 0.681126107273627,
+          "n": 60.0
+        },
+        "mean_clv": null,
+        "blocking_reasons": [
+          "INSUFFICIENT_OOS_SAMPLES (60 < 120 for NFL)",
+          "BOOTSTRAP_95_CI_NOT_STRICTLY_POSITIVE (ci=[-0.002852, 0.004970], mean=0.000759)",
+          "DIEBOLD_MARIANO_NOT_SIGNIFICANT (dm_z=0.4043, p_two=0.6860)",
+          "FUSED_ECE_ABOVE_0.03 (0.07716 > 0.03)"
+        ]
+      },
+      "NHL": {
+        "status": "EXPERIMENTAL_SHADOW",
+        "promotion_eligible": false,
+        "sport": "NHL",
+        "n_samples": 355,
+        "min_oos_samples": 150,
+        "n_date_clusters": 15,
+        "mean_log_loss_improvement": 0.008396594584790012,
+        "dm_z": 2.7267477052002596,
+        "dm_se": 0.0030793441464263905,
+        "dm_p_two_sided": 0.006396192412761743,
+        "dm_p_one_sided": 0.0031980962063808717,
+        "bootstrap_ci_95": [
+          0.003294241488967369,
+          0.015094261854132629
+        ],
+        "murphy_market": {
+          "brier": 0.253798334680022,
+          "reliability": 0.015630723855089408,
+          "resolution": 0.008815130694607211,
+          "uncertainty": 0.24698274151953975,
+          "raw_brier": 0.2530282626760563,
+          "ece": 0.07029830985915492,
+          "log_loss": 0.7153108032634165,
+          "n": 355.0
+        },
+        "murphy_fused": {
+          "brier": 0.25212997757083183,
+          "reliability": 0.018348287429986784,
+          "resolution": 0.013201051378694708,
+          "uncertainty": 0.24698274151953975,
+          "raw_brier": 0.25140873531960967,
+          "ece": 0.08677579904827744,
+          "log_loss": 0.7069142086786264,
+          "n": 355.0
+        },
+        "mean_clv": null,
+        "blocking_reasons": [
+          "FUSED_ECE_ABOVE_0.03 (0.08678 > 0.03)"
+        ]
+      }
+    }
+  },
+  "ledger_3_epoch2_live_schema": {
+    "epoch_id": "epoch_2_v6_0",
+    "starting_record": "0-0-0",
+    "tier_a_leagues": [
+      "NCAAF",
+      "NFL",
+      "NHL"
+    ],
+    "requires_pregame_merkle_seal": true,
+    "requires_pinnacle_clv_receipt": true,
+    "quarantined_leagues": [
+      "MLB",
+      "NBA",
+      "NCAAB"
+    ]
+  },
+  "corpus_provenance": {
+    "paired_oos_source": "intelligence/intel_plus_2026_11_27/engines/train_devig.jsonl",
+    "holdout_cutoff": "date > 20261110",
+    "n_train": 4118,
+    "n_holdout_raw_sides": 2386,
+    "n_oos_holdout": 1255,
+    "one_candidate_per_game_market": true,
+    "sign_crossing_odds_converted_from_implied": 173,
+    "zero_synthetic_market_fair_or_dates": true
+  },
+  "legacy_unpaired_calibration_slice": {
+    "source": "scripts/calibration-offline/data/real-all.jsonl",
+    "n_rows": 2662,
+    "promotion_eligible": false,
+    "ineligibility_reason": "UNPAIRED_LEGACY_PROBS_WITHOUT_MARKET_FAIR_OR_EVENT_DATE",
+    "murphy_raw": {
+      "brier": 0.259508794290766,
+      "reliability": 0.014065118099321707,
+      "resolution": 0.0010778943330818237,
+      "uncertainty": 0.2465215705245261,
+      "raw_brier": 0.26079391435011273,
+      "ece": 0.08766341096919612,
+      "log_loss": 0.7279405751394713,
+      "n": 2662.0
+    },
+    "murphy_logit_temp_prior": {
+      "brier": 0.25339614253227755,
+      "reliability": 0.007586825331549447,
+      "resolution": 0.0007122533237979959,
+      "uncertainty": 0.2465215705245261,
+      "raw_brier": 0.2543325949595564,
+      "ece": 0.05946618655244622,
+      "log_loss": 0.7082412900318148,
+      "n": 2662.0
+    }
+  }
+}

@@ -115,18 +115,39 @@ export const PUBLIC_STOREFRONT_AND_OG_PATHS: readonly string[] = [
   "/ev",
   "/picks",
   "/record",
+  "/calibration",
+  "/tools",
+  "/rewards",
   "/stats",
   "/board",
   "/props",
   "/accountability",
   "/llms.txt",
+  "/llms-full.txt",
   "/api/og",
+  "/api/proof",
   "/api/health",
   "/api/packages/checkout",
   "/api/webhooks/whop",
 ];
 
+const NEVER_PUBLIC_OPERATOR_PREFIXES = [
+  "/admin",
+  "/dashboard",
+  "/cockpit",
+  "/account",
+  "/waitlist",
+  "/auth",
+] as const;
+
 export function isPublicStorefrontOrPreviewRoute(pathname: string): boolean {
+  if (
+    NEVER_PUBLIC_OPERATOR_PREFIXES.some(
+      (p) => pathname === p || pathname.startsWith(`${p}/`),
+    )
+  ) {
+    return false;
+  }
   if (pathname === "/") return true;
   return PUBLIC_STOREFRONT_AND_OG_PATHS.some(
     (prefix) => prefix !== "/" && (pathname === prefix || pathname.startsWith(`${prefix}/`)),

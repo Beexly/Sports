@@ -6,6 +6,7 @@ import {
   FTC_REFERRAL_DISCLOSURE,
   REFERRAL_LADDER_TIERS,
 } from "@/lib/rewards/referral-ladder";
+import { capturePostHogFunnelEvent } from "@/lib/telemetry/posthog-client";
 
 interface LadderSummaryView {
   readonly code: string;
@@ -116,6 +117,10 @@ export function RewardsClient({
     setInviteCode(data.code);
     setLookupCode(data.code);
     setRegisterMsg(`Referral link ready: ${data.referralPath ?? `/rewards?ref=${data.code}`}`);
+    capturePostHogFunnelEvent("referral_reward_shared", {
+      action: "register_link_ready",
+      has_code: true,
+    });
     await fetchLadder(data.code);
   }
 
@@ -139,6 +144,10 @@ export function RewardsClient({
     }
     setFriendEmail("");
     setInviteMsg(data.message ?? "Verification request recorded if eligible.");
+    capturePostHogFunnelEvent("referral_reward_shared", {
+      action: "double_opt_in_invite_queued",
+      has_code: Boolean(inviteCode.trim()),
+    });
   }
 
   async function handleVerify(e: FormEvent): Promise<void> {

@@ -8,7 +8,7 @@ Code & Evidence Read:
 - `apps/web/lib/promotions/economics.ts:1-134`
 - `apps/web/lib/promotions/public-payload.ts:1-111`
 - `intelligence/markets/pinnacle_prop_limits_and_offer_ev.py:1-326` (`SPORTS_HOLD..CASH_CONVERSION` at `20-23`, regexes at `83-109`, `estimate_offer_ev_py` at `257-325`)
-- `intelligence/intel_plus_2026_11_27/engines/offers.py:1-95`
+- `intelligence/intel_plus_2026_11_27/engines/offers.py:1-88`
 - `apps/web/__tests__/promotion-offer-economics.test.ts:1-227`
 - `tests/test_rules_113_115_pinnacle_limits_devig_and_offer_ev.py:82-122`
 

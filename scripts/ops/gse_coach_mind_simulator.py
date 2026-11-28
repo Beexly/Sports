@@ -83,6 +83,24 @@ def load_live_corpus_situational_conditioner(
         ),
         "oof_n_rows": int(oof.get("n_rows", 0) or 0),
         "six_family_priors": dict(priors),
+        "sovereign_v70_minimind_rope": evaluate_sovereign_v70_pre_sim_distiller(),
+    }
+
+
+def evaluate_sovereign_v70_pre_sim_distiller() -> dict:
+    """Run deterministic Sovereign V70 BK-613 RoPE/SwiGLU drive-state residual readiness check."""
+    from intelligence.kernels.sovereign_v70_gh12_minimind_openvino_doi5rung_mtpro2_lean_engine import (
+        bk613_minimind_rope_swiglu_distiller,
+    )
+
+    out = bk613_minimind_rope_swiglu_distiller(
+        [[0.35, -0.15, 0.60, 0.10], [0.70, 0.25, -0.40, 0.55]],
+        teacher_logits=[0.20, -0.10],
+    )
+    return {
+        "kernel_id": out["kernel_id"],
+        "rope_norm_preservation_error": out["rope_norm_preservation_error"],
+        "bounded_logit_delta": out["bounded_logit_delta"],
     }
 
 

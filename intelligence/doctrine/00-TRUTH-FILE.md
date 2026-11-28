@@ -67,3 +67,5 @@ Find, draft, monitor, rank, package, report. It does not send, submit, post, pay
 1. Legal name of the nonprofit.
 2. Which record is correct, and why the page shows three.
 3. Whether `project-tree` is meant to be public. It is public on GitHub with no license file, which matters for any patent plan.
+
+<!-- AGENTS.md Section 4: never cite voided_nov_5_batch -->
