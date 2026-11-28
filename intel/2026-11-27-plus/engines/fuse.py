@@ -19,6 +19,10 @@ import model_v2 as V2
 MIN_ROWS = 150
 ECE = {"ncaaf": 0.0091, "nhl": 0.02, "nfl": 0.02, "nba": 0.02, "ncaab": 0.02}   # measured where it exists
 FLOOR_WEIGHT = 0.15
+# A market-blind rate model should never fully replace an injury-informed closing line. Diagnosis: n=47 NFL
+# sides reaching w=1.0 is z=1.89 (p=0.079) — real, not proven — and the model cannot see a QB scratch or a
+# 35 mph wind. Hard cap on the outer test; the cap lifts only when the promotion gate has the samples.
+HARD_CAP = {"nfl": 0.45, "nba": 0.45, "nhl": 0.45, "ncaaf": 0.60, "ncaab": 0.45}
 TAUS = (0.0, 0.05, 0.10, 0.15, 0.20)
 WEIGHTS = (0.0, 0.2, 0.35, 0.5, 0.65, 0.8, 1.0)
 
@@ -37,6 +41,10 @@ def model_weight(sport, n_train):
     conf = 1.0 / (1.0 + ECE.get(sport, 0.03) * 20)          # ECE 0.009 -> 0.85, ECE 0.03 -> 0.62
     size = min(1.0, n_train / 800)
     return max(FLOOR_WEIGHT, conf * size)
+
+
+def cap(sport, w, no_cap=False):
+    return w if no_cap else min(w, HARD_CAP.get(sport, 0.45))
 
 
 def fused(p_model, p_market, w, tau):
@@ -81,6 +89,7 @@ def main():
     ap.add_argument("--data", default="train_devig.jsonl")
     ap.add_argument("--holdout-after", default="20261101")
     ap.add_argument("--model", choices=["v1", "v2"], default="v1")
+    ap.add_argument("--no-cap", action="store_true", help="ignore the per-sport hard weight cap")
     ap.add_argument("--trust-model-where-it-wins", action="store_true",
                     help="set tau 0 and full weight for sports where the model beat the market on validation")
     a = ap.parse_args()
