@@ -55,6 +55,7 @@ export interface PublicNflPostgameFeed {
   readonly nfcStandings: readonly StandingsTeamRow[];
   readonly week11Games: readonly Week11GameRow[];
   readonly week12HolidayGames: readonly SlateGameItem[];
+  readonly week12SundayGames: readonly SlateGameItem[];
   readonly activeSlate: ActiveNflSlateBanner;
 }
 
@@ -119,6 +120,45 @@ export const WEEK12_HOLIDAY_SCHEDULE: readonly SlateGameItem[] = [
     home: "Pittsburgh Steelers",
     label: "Black Friday Matchup",
   },
+] as const;
+
+export interface Week12FinalResult {
+  readonly scoreLine: string;
+  readonly margin: string;
+}
+
+/**
+ * Completed Week 12 holiday-slate finals, verified against the committed ESPN
+ * scoreboard artifact `data/engine/espn_2026_week12_scoreboard.json`
+ * (STATUS_FINAL + completed=true) on 2026-11-27. Values are the real game
+ * scores, not projections; adding a game here requires a final score.
+ */
+export const WEEK12_FINAL_RESULTS: Readonly<Record<string, Week12FinalResult>> = {
+  "GB @ LAR": { scoreLine: "GB 13 @ LAR 26", margin: "Los Angeles Rams +13" },
+  "CHI @ DET": { scoreLine: "CHI 39 @ DET 35", margin: "Chicago Bears +4" },
+  "PHI @ DAL": { scoreLine: "PHI 39 @ DAL 38", margin: "Philadelphia Eagles +1" },
+  "KC @ BUF": { scoreLine: "KC 10 @ BUF 13", margin: "Buffalo Bills +3" },
+  "DEN @ PIT": { scoreLine: "DEN 5 @ PIT 27", margin: "Pittsburgh Steelers +22" },
+};
+
+/**
+ * Week 12 Sunday + Monday Night Football schedule, the games that follow the
+ * holiday slate. Kickoffs are taken from the same ESPN artifact
+ * (`data/engine/espn_2026_week12_scoreboard.json`), which reports them in UTC;
+ * 18:00Z = 1:00 PM ET in late November.
+ */
+export const WEEK12_SUNDAY_SCHEDULE: readonly SlateGameItem[] = [
+  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "NYJ @ MIA", away: "New York Jets", home: "Miami Dolphins", label: "Sunday Early" },
+  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "NO @ CIN", away: "New Orleans Saints", home: "Cincinnati Bengals", label: "Sunday Early" },
+  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "NYG @ IND", away: "New York Giants", home: "Indianapolis Colts", label: "Sunday Early" },
+  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "TEN @ JAX", away: "Tennessee Titans", home: "Jacksonville Jaguars", label: "Sunday Early" },
+  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "BAL @ HOU", away: "Baltimore Ravens", home: "Houston Texans", label: "Sunday Early" },
+  { day: "Sun", date: "2026-11-29", timeEt: "1:00 PM ET", matchup: "ATL @ MIN", away: "Atlanta Falcons", home: "Minnesota Vikings", label: "Sunday Early" },
+  { day: "Sun", date: "2026-11-29", timeEt: "4:05 PM ET", matchup: "NE @ LAC", away: "New England Patriots", home: "Los Angeles Chargers", label: "Sunday Late" },
+  { day: "Sun", date: "2026-11-29", timeEt: "4:25 PM ET", matchup: "WAS @ ARI", away: "Washington Commanders", home: "Arizona Cardinals", label: "Sunday Late" },
+  { day: "Sun", date: "2026-11-29", timeEt: "4:25 PM ET", matchup: "SEA @ SF", away: "Seattle Seahawks", home: "San Francisco 49ers", label: "Sunday Late" },
+  { day: "Sun", date: "2026-11-29", timeEt: "8:20 PM ET", matchup: "LV @ CLE", away: "Las Vegas Raiders", home: "Cleveland Browns", label: "Sunday Night" },
+  { day: "Mon", date: "2026-11-30", timeEt: "8:15 PM ET", matchup: "CAR @ TB", away: "Carolina Panthers", home: "Tampa Bay Buccaneers", label: "Monday Night Football" },
 ] as const;
 
 type RawStandingsTuple = readonly [
@@ -480,13 +520,14 @@ export function resolveActiveNflSlateBanner(
     // banner is read on the public /matchups page for the rest of the weekend.
     const kickedOff = now.getTime() >= BLACK_FRIDAY_KICKOFF_UTC_MS;
     const finished = now.getTime() >= BLACK_FRIDAY_FINAL_UTC_MS;
+    const blackFridayFinal = WEEK12_FINAL_RESULTS["DEN @ PIT"]?.scoreLine ?? `${BLACK_FRIDAY_TEAMS}`;
     const headline = finished
-      ? `Black Friday Final: ${BLACK_FRIDAY_TEAMS}`
+      ? `Black Friday Final: ${blackFridayFinal}`
       : kickedOff
         ? `Black Friday Live: ${BLACK_FRIDAY_TEAMS}`
         : `Black Friday Today: ${BLACK_FRIDAY_TEAMS} (3:00 PM ET)`;
     const summary = finished
-      ? `${BLACK_FRIDAY_THANKSGIVING_FINALS} The Black Friday DEN @ PIT game is final; Week 12 Sunday (10 games) and MNF CAR @ TB are next.`
+      ? `${BLACK_FRIDAY_THANKSGIVING_FINALS} Black Friday final: ${blackFridayFinal}. Week 12 Sunday (10 games) kicks off Sun Nov 29 at 1:00 PM ET; MNF CAR @ TB follows Mon Nov 30 at 8:15 PM ET.`
       : kickedOff
         ? `${BLACK_FRIDAY_THANKSGIVING_FINALS} Denver (8-2) @ Pittsburgh (6-4) kicked off at 3:00 PM ET on Prime Video; Week 12 Sunday follows.`
         : `${BLACK_FRIDAY_THANKSGIVING_FINALS} Today 3:00 PM ET Prime Video: DEN (8-2) @ PIT (6-4), followed by Sunday Week 12.`;
@@ -587,6 +628,7 @@ function buildStaticFeed(
     nfcStandings: mapStandingsRows(STATIC_NFC_ROWS, "NFC"),
     week11Games,
     week12HolidayGames: WEEK12_HOLIDAY_SCHEDULE,
+    week12SundayGames: WEEK12_SUNDAY_SCHEDULE,
     activeSlate: resolveActiveNflSlateBanner(now, mnfFinal),
   };
 }
@@ -707,6 +749,7 @@ export async function loadPublicNflPostgameFeed(options?: {
       nfcStandings: resolved.nfc,
       week11Games,
       week12HolidayGames: resolved.week12Games,
+      week12SundayGames: WEEK12_SUNDAY_SCHEDULE,
       activeSlate,
     };
   } catch {

@@ -14,10 +14,14 @@ vi.mock("next/cache", () => ({
 }));
 
 import {
+  BLACK_FRIDAY_FINAL_UTC_MS,
   inNeonSleepWindow,
   loadPublicNflPostgameFeed,
   normaliseWeek11Games,
   resolveActiveNflSlateBanner,
+  WEEK12_FINAL_RESULTS,
+  WEEK12_HOLIDAY_SCHEDULE,
+  WEEK12_SUNDAY_SCHEDULE,
 } from "@/lib/nfl-postgame/public-feed";
 import { POST as revalidatePost } from "@/app/api/revalidate/route";
 
@@ -83,8 +87,58 @@ describe("resolveActiveNflSlateBanner", () => {
     expect(live.summary).not.toContain("Today 3:00 PM ET");
 
     const finished = resolveActiveNflSlateBanner(new Date("2026-11-28T02:00:00Z"), false);
-    expect(finished.headline).toBe("Black Friday Final: Denver Broncos @ Pittsburgh Steelers");
-    expect(finished.summary).toContain("is final");
+    expect(finished.headline).toBe("Black Friday Final: DEN 5 @ PIT 27");
+    expect(finished.summary).toContain("Black Friday final: DEN 5 @ PIT 27");
+    expect(finished.summary).toContain("Sunday");
+  });
+
+  it("never calls a finished holiday game Today or Live, and always reports its final score", () => {
+    const finished = resolveActiveNflSlateBanner(new Date("2026-11-28T02:00:00Z"), false);
+    expect(finished.headline).not.toContain("Today");
+    expect(finished.headline).not.toContain("Live");
+    expect(finished.summary).not.toContain("Today 3:00 PM ET");
+  });
+});
+
+describe("Week 12 holiday finals integrity", () => {
+  it("records a real final score for DEN @ PIT (Pittsburgh 27, Denver 5)", () => {
+    expect(WEEK12_FINAL_RESULTS["DEN @ PIT"]).toEqual({
+      scoreLine: "DEN 5 @ PIT 27",
+      margin: "Pittsburgh Steelers +22",
+    });
+  });
+
+  it("has a final for every holiday game once the Black Friday window closes", () => {
+    // Invariant: a game whose kickoff has passed must never render as upcoming.
+    const now = new Date("2026-11-28T02:00:00Z");
+    expect(now.getTime()).toBeGreaterThanOrEqual(BLACK_FRIDAY_FINAL_UTC_MS);
+    for (const game of WEEK12_HOLIDAY_SCHEDULE) {
+      expect(WEEK12_FINAL_RESULTS[game.matchup], `${game.matchup} missing a final`).toBeDefined();
+    }
+    expect(Object.keys(WEEK12_FINAL_RESULTS)).toHaveLength(WEEK12_HOLIDAY_SCHEDULE.length);
+  });
+
+  it("keeps the Week 12 Sunday slate complete: 10 Sunday games plus MNF", () => {
+    const sunday = WEEK12_SUNDAY_SCHEDULE.filter((g) => g.day === "Sun");
+    const monday = WEEK12_SUNDAY_SCHEDULE.filter((g) => g.day === "Mon");
+    expect(sunday).toHaveLength(10);
+    expect(monday).toHaveLength(1);
+    expect(monday[0]?.matchup).toBe("CAR @ TB");
+    expect(monday[0]?.date).toBe("2026-11-30");
+    // Sunday games are not yet played, so they must never carry a final score.
+    for (const game of WEEK12_SUNDAY_SCHEDULE) {
+      expect(WEEK12_FINAL_RESULTS[game.matchup]).toBeUndefined();
+    }
+  });
+
+  it("exposes the Sunday slate on the feed and renders it on /matchups", async () => {
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("offline"));
+    const feed = await loadPublicNflPostgameFeed({ now: new Date("2026-11-27T23:00:00Z") });
+    expect(feed.week12SundayGames).toHaveLength(11);
+    vi.restoreAllMocks();
+    const src = readFileSync(join(__dirname, "..", "app", "matchups", "page.tsx"), "utf8");
+    expect(src).toContain("feed.week12SundayGames");
+    expect(src).toContain("WEEK12_FINAL_RESULTS");
   });
 });
 
