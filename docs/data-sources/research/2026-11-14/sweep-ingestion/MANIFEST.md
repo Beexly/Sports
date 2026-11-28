@@ -1395,3 +1395,21 @@ items present. Running corpus total: 14,613 records.
   delta: 15,134. Motif spot-verified: 48 lines, 16
   keys in canonical order, 0 em/en dashes, headline
   items present. Running corpus total: 15,135 records.
+
+## Delta 2026-11-27 IG PM (landed 2026-11-27 evening CT)
+
+- File: delta-2026-11-27-ig-pm.jsonl (54 records, 37,884 B)
+- Lane: ig-for-you. Source report:
+  ig-for-you-sweep/reports/2026-11-27-PM.md.
+- All 54 shortcode-keyed; 0 duplicates skipped.
+- Verdicts: CONTEXT-ONLY 51, LEARN-ONLY 3.
+- Third thin holiday feed on tools; substance is
+  security news: USAF Cloud One breach (Reuters-
+  verified core, control-plane flaw), Nvidia / Super
+  Micro $510M diversion (WSJ/DOJ core; Puri and Chen
+  uncharged), SAP GitHub-token incident (SAP-
+  confirmed). Zero inventory loss. True unique after
+  this delta: 15,188. Motif spot-verified: 54 lines,
+  16 keys in canonical order, 0 em/en dashes,
+  headline items present. Running corpus total:
+  15,189 records.
