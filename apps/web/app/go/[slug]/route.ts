@@ -46,7 +46,10 @@ export async function GET(
   const slug = typeof rawSlug === "string" ? rawSlug.trim().toLowerCase() : "";
 
   if (!slug) {
-    return NextResponse.redirect(fallback, 302);
+    return NextResponse.json(
+      { error: "Unknown partner link" },
+      { status: 404, headers: { "Cache-Control": "no-store" } },
+    );
   }
   fallback.searchParams.set("from", slug);
 
@@ -57,7 +60,10 @@ export async function GET(
     return NextResponse.redirect(fallback, 302);
   }
   if (!promo || !promo.affiliateUrl) {
-    return NextResponse.redirect(fallback, 302);
+    return NextResponse.json(
+      { error: "Unknown partner link" },
+      { status: 404, headers: { "Cache-Control": "no-store" } },
+    );
   }
 
   // Compliance re-check at click time — never forward a non-publishable promo.

@@ -5,10 +5,10 @@ export const runtime = "edge";
 
 const SURFACE_COPY: Record<string, { badge: string; headline: string; subline: string }> = {
   home: {
-    badge: "WEEKLY NFL & MULTI-SPORT BOARD · CODE SHARP20 FOR 20% OFF",
+    badge: "WEEKLY NFL & MULTI-SPORT BOARD · PRO FOUNDING ($39/MO)",
     headline: "Galaxy Sports Edge · Live NFL & Multi-Sport Board",
     subline:
-      "$39 Credit-Back Sunday Slate · $149 Rest-of-Season Pass · $39/mo Pro Founding · Free Whop War Room",
+      "$29 Sunday Standard & $39 Credit-Back Slate · $149 Rest-of-Season · $39/mo Pro Founding (SHARP20 on memberships) · Free War Room",
   },
   ev: {
     badge: "LIVE MULTI-SPORT SCANNER · OPEN PREVIEW EDGES",
@@ -17,13 +17,13 @@ const SURFACE_COPY: Record<string, { badge: string; headline: string; subline: s
       "Scored strictly out of 100 · $39 Credit-Back Sunday Slate & Pro Founding ($39/mo) Available Now",
   },
   packages: {
-    badge: "INSTANT WHOP ACCESS · CODE SHARP20 FOR 20% OFF",
-    headline: "$39 Credit-Back Sunday Slate & $149 Rest-of-Season",
+    badge: "INSTANT WHOP ACCESS · CODE SHARP20 ON MEMBERSHIPS",
+    headline: "$29 Standard & $39 Credit-Back Slate · $149 Rest-of-Season",
     subline:
       "Upgrade credit toward $149 Rest-of-Season + Playoffs · Public graded ledger at /record",
   },
   pricing: {
-    badge: "FOUNDING MEMBERSHIP · CODE SHARP20 · FREE WAR ROOM",
+    badge: "FOUNDING MEMBERSHIP · CODE SHARP20 (NON-STACKABLE) · FREE WAR ROOM",
     headline: "$39 Credit-Back Sunday Slate · $149 Rest-of-Season Pass",
     subline:
       "Pro Founding ($39/mo) · Elite ($79/mo) · Rest-of-Season ($149) · $0 Free Whop War Room",
@@ -42,10 +42,10 @@ const SURFACE_COPY: Record<string, { badge: string; headline: string; subline: s
 };
 
 const DEFAULT_COPY = {
-  badge: "WEEKLY NFL & MULTI-SPORT BOARD · CODE SHARP20 FOR 20% OFF",
+  badge: "WEEKLY NFL & MULTI-SPORT BOARD · PRO FOUNDING ($39/MO)",
   headline: "Galaxy Sports Edge · Live NFL & Multi-Sport Board",
   subline:
-    "$39 Credit-Back Sunday Slate · $149 Rest-of-Season Pass · $39/mo Pro Founding · Free Whop War Room",
+    "$29 Sunday Standard & $39 Credit-Back Slate · $149 Rest-of-Season Pass · $39/mo Pro Founding · Free Whop War Room",
 } as const;
 
 export async function GET(request: Request) {

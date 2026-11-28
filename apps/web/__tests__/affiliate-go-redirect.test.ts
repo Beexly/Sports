@@ -62,16 +62,16 @@ describe("GET /go/[slug]", () => {
     expect(res.headers.get("location")).toContain("/promotions");
   });
 
-  it("falls back when the promo is missing", async () => {
+  it("returns 404 when the promo is missing", async () => {
     mocks.findUnique.mockResolvedValue(null);
     const res = await GET(req("nope"), { params: { slug: "nope" } });
-    expect(res.headers.get("location")).toContain("/promotions");
+    expect(res.status).toBe(404);
   });
 
-  it("falls back when there is no affiliate URL", async () => {
+  it("returns 404 when there is no affiliate URL", async () => {
     mocks.findUnique.mockResolvedValue({ slug: "x", sportsbookKey: "draftkings", affiliateUrl: null });
     const res = await GET(req("x"), { params: { slug: "x" } });
-    expect(res.headers.get("location")).toContain("/promotions");
+    expect(res.status).toBe(404);
   });
 
   it("refuses a non-http affiliate URL (no javascript: forwarding)", async () => {

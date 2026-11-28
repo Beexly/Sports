@@ -1,7 +1,7 @@
 # Spec-to-Code Compliance Master Report (2026-11-28)
 
 Methodology: `spec-to-code-compliance` (`SKILL.md` six-verdict taxonomy: `implemented`, `partial`, `contradicted`, `stronger-than-spec`, `absent`, `undecidable`).
-Target Repository: `Beexly/Sports` (`feat/offer-economics`, PR `#1311` synced with `origin/main` `a3b722489`).
+Target Repository: `Beexly/Sports` (`feat/offer-economics`, PR `#1311` synced with `origin/main` `d4b346b69`).
 
 ---
 

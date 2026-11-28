@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Galaxy Sports Edge | Week 12 Sunday NFL Board & +EV Scanner",
     description:
-      "Credit-Back Sunday Slate ($39, drops to $31.20 with code SHARP20), Rest-of-Season ($149), $0 Free Whop War Room, and live Pick'em discrepancies on /ev.",
+      "$29 Standard & $39 Credit-Back Sunday Slate, $149 Rest-of-Season, $39/mo Pro Founding (code SHARP20 on memberships), $0 Free Whop War Room, and live Pick'em discrepancies on /ev.",
     url: "https://www.galaxysportsedge.com",
     siteName: "Galaxy Sports Edge",
     type: "website",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Galaxy Sports Edge | Week 12 Sunday NFL Board & +EV Scanner",
     description:
-      "Credit-Back Sunday Slate ($39, code SHARP20 -> $31.20), Pro Founding ($39/mo), $0 Free Whop War Room, and free live +EV discrepancies on /ev.",
+      "$29 Standard & $39 Credit-Back Sunday Slate, Pro Founding ($39/mo, code SHARP20 on memberships), $0 Free Whop War Room, and free live +EV discrepancies on /ev.",
     images: ["https://www.galaxysportsedge.com/api/og?page=home&v=20261129-sun"],
   },
 };

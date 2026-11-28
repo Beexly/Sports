@@ -53,7 +53,7 @@ export function DossierLedger({ writeups, entries = 3, unlockHref }: DossierLedg
       >
         <header className="lg:col-span-7">
           <p className="rl-eyebrow rl-figure">
-            {formatWindowSlotLabel(featured.windowSlot, featured.matchup)}
+            {formatWindowSlotLabel(featured.windowSlot, featured.matchup, featured.kickoff)}
           </p>
           <h3 className="rl-display mt-6 text-[length:clamp(2.75rem,8vw,6rem)]">
             <span className="block">{featured.awayTeam}</span>{" "}
@@ -102,7 +102,7 @@ export function DossierLedger({ writeups, entries = 3, unlockHref }: DossierLedg
                 data-od-id={`dossier-entry-${w.gameId}`}
                 className="group grid gap-x-8 gap-y-2 py-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ion-white sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_auto] sm:items-baseline"
               >
-                <span className="rl-eyebrow rl-figure">{formatWindowSlotLabel(w.windowSlot, w.matchup)}</span>
+                <span className="rl-eyebrow rl-figure">{formatWindowSlotLabel(w.windowSlot, w.matchup, w.kickoff)}</span>
                 <span className="rl-display text-2xl sm:text-3xl">{w.matchup}</span>
                 <span className="text-sm font-semibold text-ion-1 underline decoration-ion-2 underline-offset-[6px] transition-colors group-hover:text-ion-white group-hover:decoration-plasma">
                   Read preview

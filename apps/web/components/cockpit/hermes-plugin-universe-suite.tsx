@@ -164,7 +164,7 @@ export const BLINKENBAR_CHANNELS: readonly BlinkenbarChannel[] = [
   },
   {
     channel: 7,
-    code: "BOARD-47-19-1",
+    code: "BOARD-LEDGER",
     state: "GREEN",
     metric: PUBLIC_RECORD_UNITS,
     subsystem: `Official Season Ledger ${PUBLIC_RECORD_LINE}`,

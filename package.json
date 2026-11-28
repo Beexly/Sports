@@ -27,7 +27,7 @@
     "db:disposable": "bash scripts/dev/disposable-postgres.sh",
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "free:doctor": "npx tsx scripts/free-ingest-smoke.mjs",
+    "free:doctor": "npx tsx --tsconfig apps/web/tsconfig.json scripts/free-ingest-smoke.mjs",
     "eval:prompts": "npx promptfoo@0.122.0 eval -c eval/promptfoo/promptfooconfig.yaml",
     "db:generate": "npm run db:generate --workspace=packages/db",
     "db:push": "echo 'DANGER: db:push is disabled. Use db:migrate or db:migrate:status.' && exit 1",

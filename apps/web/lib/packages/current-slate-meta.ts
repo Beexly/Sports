@@ -16,7 +16,9 @@ export interface ScheduledSlateWindow {
   readonly tnfMatchup: string;
   readonly tnfKickoffIso: string;
   readonly sundayMainDateLabel: string;
+  readonly sundayKickoffIso?: string;
   readonly mnfMatchup: string;
+  readonly mnfKickoffIso?: string;
   readonly mnfCutoffIso: string;
   readonly matchupsSummary: string;
   readonly startsAtIso: string;
@@ -48,7 +50,9 @@ export const NFL_2026_SCHEDULE_WINDOWS: readonly ScheduledSlateWindow[] = [
     tnfMatchup: "DEN @ PIT (Black Friday)",
     tnfKickoffIso: "2026-11-27T20:00:00Z",
     sundayMainDateLabel: "Sun Nov 29 - Mon Nov 30",
+    sundayKickoffIso: "2026-11-29T18:00:00Z",
     mnfMatchup: "CAR @ TB (MNF Nov 30)",
+    mnfKickoffIso: "2026-12-01T01:15:00Z",
     mnfCutoffIso: "2026-12-01T04:30:00Z",
     matchupsSummary: "Sun Nov 29 Main Slate (10 Games) + MNF CAR @ TB",
     startsAtIso: "2026-11-24T04:30:00Z",
@@ -210,13 +214,22 @@ export const ACTIVE_SLATE_META: ActiveSlateMeta = getActiveSlateMeta();
  */
 export function isPackWindowOpen(windowSlot: PackWindowSlot | string, now: Date = new Date()): boolean {
   const active = resolveActiveNflSlate(now);
+  const nowMs = now.getTime();
   const cutoffMs = Date.parse(active.mnfCutoffIso);
   if (windowSlot === "TNF" || windowSlot === "PRIMETIME") {
-    return now.getTime() < Date.parse(active.tnfKickoffIso);
+    return nowMs < Date.parse(active.tnfKickoffIso);
   }
   if (windowSlot === "THANKSGIVING_SLATE") {
-    return now.getTime() < Date.parse("2026-11-27T20:00:00Z");
+    return nowMs < Date.parse("2026-11-27T20:00:00Z");
+  }
+  if (windowSlot === "SUN_MAIN" || windowSlot === "SUNDAY_FULL" || windowSlot === "SUN_EARLY") {
+    const sunCutoff = active.sundayKickoffIso ? Date.parse(active.sundayKickoffIso) : cutoffMs;
+    if (Number.isFinite(sunCutoff)) return nowMs < sunCutoff;
+  }
+  if (windowSlot === "MNF") {
+    const mnfStart = active.mnfKickoffIso ? Date.parse(active.mnfKickoffIso) : cutoffMs;
+    if (Number.isFinite(mnfStart)) return nowMs < mnfStart;
   }
   if (!Number.isFinite(cutoffMs)) return true;
-  return now.getTime() < cutoffMs;
+  return nowMs < cutoffMs;
 }

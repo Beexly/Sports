@@ -30,7 +30,7 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center rounded-full bg-gse-gold/20 px-2.5 py-1 text-xs font-semibold text-gse-gold">
-            {activeSlate.slateLabel.toUpperCase()} · CODE {ACTIVE_PRE_KICKOFF_PROMO_CODE} ($31.20)
+            {activeSlate.slateLabel.toUpperCase()} · CODE {ACTIVE_PRE_KICKOFF_PROMO_CODE} ON PRO
           </span>
           <span className="text-xs font-semibold tracking-wide text-gse-cyan sm:text-sm">
             {activeSlate.matchupsSummary}
@@ -48,13 +48,13 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
       </div>
 
       <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
-        Unlock the sealed <strong className="text-gse-white">$39 Credit-Back Sunday Slate</strong> for{" "}
-        <strong className="text-gse-gold">$31.20</strong> with code{" "}
+        Unlock the sealed <strong className="text-gse-white">$39 Credit-Back Sunday Slate</strong>{" "}
+        (full credit applies toward{" "}
+        <strong className="text-gse-cyan">$149 Rest-of-Season + Playoffs</strong>), use code{" "}
         <code className="rounded bg-gse-surface px-1.5 py-0.5 font-mono text-gse-gold">
           {ACTIVE_PRE_KICKOFF_PROMO_CODE}
         </code>{" "}
-        (full credit applies toward{" "}
-        <strong className="text-gse-cyan">$149 Rest-of-Season + Playoffs</strong>), or jump into our{" "}
+        on <strong className="text-gse-gold">$39/mo Pro Founding</strong>, or jump into our{" "}
         <strong className="text-gse-white">$0 Free Whop War Room</strong> for live drops and public receipts.
       </p>
 
@@ -66,12 +66,12 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
           surface={`fast_doors_${surface}`}
           packageSlug="sunday-full-slate-pack"
           plan="credit-back"
-          ctaLabel="unlock_sunday_credit_back_39_sharp20"
+          ctaLabel="unlock_sunday_credit_back_39"
           className="flex min-h-[52px] w-full items-center justify-between rounded-xl bg-gse-gold px-4 py-3 text-sm font-bold text-gse-obsidian transition hover:opacity-90"
         >
           <span>Unlock Sunday Credit-Back Slate</span>
           <span className="rounded-md bg-gse-obsidian/15 px-2.5 py-0.5 text-xs font-bold">
-            $39 -&gt; $31.20 ({ACTIVE_PRE_KICKOFF_PROMO_CODE})
+            $39 Full Upgrade Credit
           </span>
         </TrackedCheckoutLink>
 

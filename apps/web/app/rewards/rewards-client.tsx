@@ -1,285 +1,423 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
+import { buildFtcCompliantShareCopy } from "@/lib/referrals/referral-ladder";
 import {
-  buildFtcCompliantShareCopy,
-  normalizeReferralEmail,
-  REFERRAL_MILESTONE_LADDER,
-  UPGRADE_CREDIT_CENTS,
-} from "@/lib/referrals/referral-ladder";
-import { packNetUnits, type PackPlayOutcome } from "@/lib/billing/store-credit-ledger";
-import { FormulaPlaque } from "@/components/tools/formula-plaque";
-import { NUMERIC_TEXT_CLASS } from "@/lib/format/stat";
+  FTC_REFERRAL_DISCLOSURE,
+  REFERRAL_LADDER_TIERS,
+} from "@/lib/rewards/referral-ladder";
 
-const SCENARIOS: ReadonlyArray<{
-  readonly label: string;
-  readonly packPriceCents: number;
-  readonly plays: readonly PackPlayOutcome[];
-}> = [
-  {
-    label: "1W - 2L slate (-1.09u net)",
-    packPriceCents: 1400,
-    plays: [
-      { pickId: "p1", result: "WIN", americanPrice: -110 },
-      { pickId: "p2", result: "LOSS", americanPrice: -110 },
-      { pickId: "p3", result: "LOSS", americanPrice: -110 },
-    ],
-  },
-  {
-    label: "1W - 1L at -110 (-0.09u net)",
-    packPriceCents: 1400,
-    plays: [
-      { pickId: "p1", result: "WIN", americanPrice: -110 },
-      { pickId: "p2", result: "LOSS", americanPrice: -110 },
-    ],
-  },
-  {
-    label: "2W - 1L slate (+0.82u net)",
-    packPriceCents: 1400,
-    plays: [
-      { pickId: "p1", result: "WIN", americanPrice: -110 },
-      { pickId: "p2", result: "WIN", americanPrice: -110 },
-      { pickId: "p3", result: "LOSS", americanPrice: -110 },
-    ],
-  },
-];
+interface LadderSummaryView {
+  readonly code: string;
+  readonly verifiedCount: number;
+  readonly pendingCount: number;
+  readonly currentTier: {
+    readonly tierKey: string;
+    readonly title: string;
+    readonly rewardLabel: string;
+  };
+  readonly nextTier: {
+    readonly minVerifiedFriends: number;
+    readonly title: string;
+    readonly rewardLabel: string;
+  } | null;
+  readonly tiers: ReadonlyArray<{
+    readonly minVerifiedFriends: number;
+    readonly tierKey: string;
+    readonly title: string;
+    readonly rewardLabel: string;
+    readonly unlocked: boolean;
+  }>;
+  readonly redactedReferees: ReadonlyArray<{
+    readonly hint: string;
+    readonly status: "PENDING" | "VERIFIED";
+    readonly createdAt: string;
+  }>;
+}
+
+export interface RewardsClientProps {
+  readonly initialRefCode?: string;
+  readonly initialReferredBy?: string;
+  readonly initialVerifyToken?: string;
+}
+
+const INPUT_CLASS =
+  "w-full rounded-lg border border-mineral bg-eclipse/60 px-3 py-2 text-sm text-ion transition-colors placeholder:text-ion-3 hover:border-mineral-hi focus:border-orbital-cyan";
 
 export function RewardsClient({
+  initialRefCode = "",
   initialReferredBy,
-}: {
-  initialReferredBy?: string;
-} = {}): JSX.Element {
-  const [handle, setHandle] = useState("member01");
-  const [candidateEmail, setCandidateEmail] = useState("");
-  const [inviteStatus, setInviteStatus] = useState<string | null>(null);
-  const [scenarioIdx, setScenarioIdx] = useState(0);
-  const [copied, setCopied] = useState(false);
+  initialVerifyToken = "",
+}: RewardsClientProps = {}): JSX.Element {
+  const effectiveInitialRef = (initialReferredBy ?? initialRefCode).trim();
+  const [ownerEmail, setOwnerEmail] = useState("");
+  const [registerCode, setRegisterCode] = useState(effectiveInitialRef);
+  const [registerMsg, setRegisterMsg] = useState<string | null>(null);
+  const [registerErr, setRegisterErr] = useState<string | null>(null);
 
-  const shareText = useMemo(() => buildFtcCompliantShareCopy(handle), [handle]);
-  const emailCheck = useMemo(
-    () => (candidateEmail.trim() ? normalizeReferralEmail(candidateEmail) : null),
-    [candidateEmail],
+  const [inviteCode, setInviteCode] = useState(effectiveInitialRef);
+  const [friendEmail, setFriendEmail] = useState("");
+  const [inviteMsg, setInviteMsg] = useState<string | null>(null);
+  const [inviteErr, setInviteErr] = useState<string | null>(null);
+
+  const [verifyToken, setVerifyToken] = useState(initialVerifyToken);
+  const [verifyMsg, setVerifyMsg] = useState<string | null>(null);
+  const [verifyErr, setVerifyErr] = useState<string | null>(null);
+
+  const [lookupCode, setLookupCode] = useState(effectiveInitialRef);
+  const [ladder, setLadder] = useState<LadderSummaryView | null>(null);
+  const [lookupErr, setLookupErr] = useState<string | null>(null);
+
+  const shareText = useMemo(
+    () => buildFtcCompliantShareCopy(registerCode || effectiveInitialRef || "demo"),
+    [registerCode, effectiveInitialRef],
   );
-  const scenario = SCENARIOS[scenarioIdx] ?? SCENARIOS[0]!;
-  const netUnits = useMemo(() => packNetUnits(scenario.plays), [scenario]);
-  const qualifiesForCredit = netUnits <= 0;
 
-  async function handleCopy(): Promise<void> {
-    try {
-      await navigator.clipboard.writeText(shareText);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
-    }
-  }
-
-  async function handleSubmitInvite(): Promise<void> {
-    if (!emailCheck?.ok) {
-      setInviteStatus("Enter a valid non-disposable email address first.");
+  async function fetchLadder(code: string): Promise<void> {
+    setLookupErr(null);
+    const trimmed = code.trim();
+    if (!trimmed) {
+      setLookupErr("Enter a referral code to check progress.");
       return;
     }
-    try {
-      const res = await fetch("/api/referrals", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ refereeEmail: candidateEmail }),
-      });
-      if (res.status === 401) {
-        setInviteStatus(
-          "Sign in to queue a live double-opt-in referral invite (canonical check passed).",
-        );
-        return;
-      }
-      const data = (await res.json()) as { reason?: string };
-      setInviteStatus(
-        data.reason === "email_unverified_pending_double_opt_in"
-          ? "Pending double-opt-in inbox confirmation."
-          : `Recorded status: ${data.reason ?? "submitted"}`,
-      );
-    } catch {
-      setInviteStatus("Unable to reach /api/referrals right now.");
+    const res = await fetch(
+      `/api/rewards/referral?code=${encodeURIComponent(trimmed)}`,
+      { cache: "no-store" },
+    );
+    const data = (await res.json()) as LadderSummaryView & { ok?: boolean; error?: string };
+    if (!res.ok || !data.ok) {
+      setLadder(null);
+      setLookupErr(data.error ?? "Could not load referral progress.");
+      return;
+    }
+    setLadder(data);
+  }
+
+  async function handleRegister(e: FormEvent): Promise<void> {
+    e.preventDefault();
+    setRegisterErr(null);
+    setRegisterMsg(null);
+    const res = await fetch("/api/rewards/referral", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "register", email: ownerEmail }),
+    });
+    const data = (await res.json()) as {
+      ok?: boolean;
+      code?: string;
+      referralPath?: string;
+      error?: string;
+    };
+    if (!res.ok || !data.ok || !data.code) {
+      setRegisterErr(data.error ?? "Could not activate referral code.");
+      return;
+    }
+    setRegisterCode(data.code);
+    setInviteCode(data.code);
+    setLookupCode(data.code);
+    setRegisterMsg(`Referral link ready: ${data.referralPath ?? `/rewards?ref=${data.code}`}`);
+    await fetchLadder(data.code);
+  }
+
+  async function handleInvite(e: FormEvent): Promise<void> {
+    e.preventDefault();
+    setInviteErr(null);
+    setInviteMsg(null);
+    const res = await fetch("/api/rewards/referral", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "invite",
+        referrerCode: inviteCode,
+        refereeEmail: friendEmail,
+      }),
+    });
+    const data = (await res.json()) as { ok?: boolean; message?: string; error?: string };
+    if (!res.ok || !data.ok) {
+      setInviteErr(data.error ?? "Could not record referral invite.");
+      return;
+    }
+    setFriendEmail("");
+    setInviteMsg(data.message ?? "Verification request recorded if eligible.");
+  }
+
+  async function handleVerify(e: FormEvent): Promise<void> {
+    e.preventDefault();
+    setVerifyErr(null);
+    setVerifyMsg(null);
+    const res = await fetch("/api/rewards/referral", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "verify", token: verifyToken }),
+    });
+    const data = (await res.json()) as {
+      ok?: boolean;
+      referrerCode?: string;
+      verifiedCount?: number;
+      error?: string;
+    };
+    if (!res.ok || !data.ok) {
+      setVerifyErr(data.error ?? "Could not verify opt-in token.");
+      return;
+    }
+    setVerifyMsg(
+      `Verified opt-in recorded for code ${data.referrerCode ?? ""} (verified friends: ${data.verifiedCount ?? 0}).`,
+    );
+    if (data.referrerCode) {
+      setLookupCode(data.referrerCode);
+      await fetchLadder(data.referrerCode);
     }
   }
 
+  const verifiedCount = ladder?.verifiedCount ?? 0;
+
   return (
-    <div className="space-y-8">
-      {initialReferredBy ? (
+    <div className="space-y-10">
+      {effectiveInitialRef ? (
         <div className="rounded-lg border border-orbital-cyan/50 bg-eclipse/80 p-4 text-sm text-ion-white">
           <span className="font-mono text-xs uppercase tracking-[0.16em] text-orbital-cyan">
             Referral link detected
           </span>
           <p className="mt-1 text-ion-1">
-            Invited via code <code className="font-mono text-ion-white">{initialReferredBy}</code>.
+            Invited via code <code className="font-mono text-ion-white">{effectiveInitialRef}</code>.
             Referral credit unlocks only after double-opt-in email confirmation.
           </p>
         </div>
       ) : null}
 
-      <div className="surface-card p-6 sm:p-8">
-        <h2 className="font-display text-2xl tracking-tight text-ion-white">
-          Double-opt-in milestone ladder
+      {/* Referral Ladder Milestones */}
+      <section aria-labelledby="ladder-heading" className="surface-card p-6 sm:p-8">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-orbital-cyan">
+          Referral Milestone Ladder
+        </p>
+        <h2 id="ladder-heading" className="mt-2 font-display text-2xl text-ion-white sm:text-3xl">
+          Verified friend milestones
         </h2>
-        <p className="mt-2 text-sm text-ion-1">
-          A referral counts only after your friend verifies their email inbox.
-          Disposable domains, plus-aliases, and self-referrals are filtered
-          automatically.
+        <p className="mt-2 text-sm leading-6 text-ion-1">
+          Only friends who complete double-opt-in verification with a valid, non-disposable email
+          count toward your tier. Self-referrals and alias duplicates are filtered out automatically.
         </p>
 
-        <div className="mt-6 space-y-3">
-          {REFERRAL_MILESTONE_LADDER.map((item) => (
-            <div
-              key={item.code}
-              className="rounded-lg border border-mineral bg-obsidian/60 p-4"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-orbital-cyan">
-                  {item.title}
-                </span>
-                <span className={`font-mono text-xs text-ion-2 ${NUMERIC_TEXT_CLASS}`}>
-                  {item.requiredVerifiedReferrals} verified
-                </span>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {REFERRAL_LADDER_TIERS.map((tier) => {
+            const unlocked = verifiedCount >= tier.minVerifiedFriends;
+            return (
+              <div
+                key={tier.tierKey}
+                data-testid={`ladder-tier-${tier.minVerifiedFriends}`}
+                className={`rounded-lg border p-4 ${
+                  unlocked
+                    ? "border-orbital-cyan/70 bg-orbital-cyan/10"
+                    : "border-mineral bg-carbon/50"
+                }`}
+              >
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ion-2">
+                  {tier.minVerifiedFriends} Verified
+                </p>
+                <p className="mt-1.5 text-base font-semibold text-ion-white">
+                  {tier.rewardLabel}
+                </p>
+                <p className="mt-2 text-xs leading-5 text-ion-1">{tier.description}</p>
               </div>
-              <p className="mt-1.5 text-sm leading-6 text-ion-1">
-                {item.rewardSummary}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
+      </section>
+
+      {/* Invite link generator & double-opt-in forms */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="surface-card p-6">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-orbital-cyan">
+            Step 1: Activate Your Invite Link
+          </p>
+          <h3 className="mt-2 text-xl font-semibold text-ion-white">
+            Generate your personal referral code
+          </h3>
+          <form onSubmit={handleRegister} className="mt-4 space-y-4">
+            <label className="block">
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-ion-2">
+                Your Email
+              </span>
+              <input
+                type="email"
+                required
+                value={ownerEmail}
+                onChange={(e) => setOwnerEmail(e.target.value)}
+                placeholder="you@example.com"
+                className={`${INPUT_CLASS} mt-2`}
+                aria-label="Your email for referral code"
+              />
+            </label>
+            <button type="submit" className="btn btn-primary w-full">
+              Get My Referral Link
+            </button>
+          </form>
+          {registerErr ? (
+            <p className="mt-3 text-xs text-alert" role="alert">
+              {registerErr}
+            </p>
+          ) : null}
+          {registerMsg ? (
+            <div className="mt-4 rounded-lg border border-orbital-cyan/50 bg-carbon/60 p-3 text-xs text-ion-white">
+              <p className="font-mono text-orbital-cyan">{registerMsg}</p>
+              <p className="mt-1 text-ion-1">Code: {registerCode}</p>
+            </div>
+          ) : null}
+          <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-lg border border-mineral bg-obsidian/70 p-3 font-mono text-xs text-ion-1">
+            {shareText}
+          </pre>
+        </section>
+
+        <section className="surface-card p-6">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-plasma-glow">
+            Step 2: Double-Opt-In Friend Referral
+          </p>
+          <h3 className="mt-2 text-xl font-semibold text-ion-white">
+            Invite or verify a friend
+          </h3>
+          <form onSubmit={handleInvite} className="mt-4 space-y-3">
+            <label className="block">
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-ion-2">
+                Referral Code
+              </span>
+              <input
+                type="text"
+                required
+                value={inviteCode}
+                onChange={(e) => setInviteCode(e.target.value)}
+                placeholder="GSE-XXXXXXXXXX"
+                className={`${INPUT_CLASS} mt-1.5`}
+                aria-label="Referral code for invite"
+              />
+            </label>
+            <label className="block">
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-ion-2">
+                Friend Email (Double-Opt-In Required)
+              </span>
+              <input
+                type="email"
+                required
+                value={friendEmail}
+                onChange={(e) => setFriendEmail(e.target.value)}
+                placeholder="friend@example.com"
+                className={`${INPUT_CLASS} mt-1.5`}
+                aria-label="Friend email for invite"
+              />
+            </label>
+            <button type="submit" className="btn btn-ghost w-full">
+              Queue Friend Verification
+            </button>
+          </form>
+          {inviteErr ? (
+            <p className="mt-3 text-xs text-alert" role="alert">
+              {inviteErr}
+            </p>
+          ) : null}
+          {inviteMsg ? (
+            <p className="mt-3 text-xs text-verify">{inviteMsg}</p>
+          ) : null}
+
+          <form onSubmit={handleVerify} className="mt-6 space-y-3 border-t border-mineral pt-4">
+            <label className="block">
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-ion-2">
+                Confirm Opt-In Token
+              </span>
+              <input
+                type="text"
+                required
+                value={verifyToken}
+                onChange={(e) => setVerifyToken(e.target.value)}
+                placeholder="Paste verification token"
+                className={`${INPUT_CLASS} mt-1.5`}
+                aria-label="Double-opt-in verification token"
+              />
+            </label>
+            <button type="submit" className="btn btn-primary w-full">
+              Complete Verification
+            </button>
+          </form>
+          {verifyErr ? (
+            <p className="mt-3 text-xs text-alert" role="alert">
+              {verifyErr}
+            </p>
+          ) : null}
+          {verifyMsg ? (
+            <p className="mt-3 text-xs text-verify">{verifyMsg}</p>
+          ) : null}
+        </section>
       </div>
 
-      <div className="surface-card p-6 sm:p-8">
-        <h2 className="font-display text-2xl tracking-tight text-ion-white">
-          Compliant share text (16 CFR Part 255) &amp; invite check
-        </h2>
-        <p className="mt-2 text-sm text-ion-1">
-          Material-connection disclosure is placed before the referral link automatically.
-        </p>
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <input
-            type="text"
-            value={handle}
-            onChange={(e) => setHandle(e.target.value)}
-            aria-label="Your referral code"
-            className="rounded-lg border border-mineral bg-eclipse/60 px-3 py-2 font-mono text-sm text-ion focus:border-orbital-cyan"
-            placeholder="your-code"
-          />
+      {/* Ladder Lookup */}
+      <section className="surface-card p-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex-1">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-ion-2">
+              Ladder Status Check
+            </p>
+            <label className="mt-2 block">
+              <span className="sr-only">Lookup referral code</span>
+              <input
+                type="text"
+                value={lookupCode}
+                onChange={(e) => setLookupCode(e.target.value)}
+                placeholder="Enter your referral code (e.g. GSE-A1B2C3D4E5)"
+                className={INPUT_CLASS}
+                aria-label="Lookup referral code"
+              />
+            </label>
+          </div>
           <button
             type="button"
-            onClick={() => void handleCopy()}
-            className="btn btn-ghost font-mono text-xs uppercase tracking-wider"
+            onClick={() => void fetchLadder(lookupCode)}
+            className="btn btn-ghost"
           >
-            {copied ? "Copied" : "Copy share message"}
+            Check Ladder Progress
           </button>
         </div>
-        <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-lg border border-mineral bg-obsidian/70 p-3.5 font-mono text-xs text-ion-1">
-          {shareText}
-        </pre>
 
-        <div className="mt-5 border-t border-mineral pt-5">
-          <label
-            htmlFor="referee-email-input"
-            className="font-mono text-xs uppercase tracking-[0.16em] text-ion-2"
-          >
-            Verify friend email eligibility (anti-alias &amp; disposable check)
-          </label>
-          <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <input
-              id="referee-email-input"
-              type="email"
-              value={candidateEmail}
-              onChange={(e) => {
-                setCandidateEmail(e.target.value);
-                setInviteStatus(null);
-              }}
-              placeholder="friend@example.com"
-              className="flex-1 rounded-lg border border-mineral bg-eclipse/60 px-3 py-2 text-sm text-ion focus:border-orbital-cyan"
-            />
-            <button
-              type="button"
-              onClick={() => void handleSubmitInvite()}
-              className="btn btn-ghost font-mono text-xs uppercase tracking-wider"
-            >
-              Queue double-opt-in invite
-            </button>
+        {lookupErr ? (
+          <p className="mt-3 text-xs text-alert" role="alert">
+            {lookupErr}
+          </p>
+        ) : null}
+
+        {ladder ? (
+          <div className="mt-5 grid gap-4 border-t border-mineral pt-4 sm:grid-cols-3">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ion-2">
+                Verified Friends
+              </p>
+              <p className="mt-1 text-2xl font-bold text-ion-white">
+                {ladder.verifiedCount}
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ion-2">
+                Current Tier
+              </p>
+              <p className="mt-1 text-lg font-semibold text-orbital-cyan">
+                {ladder.currentTier.rewardLabel}
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ion-2">
+                Pending Invites
+              </p>
+              <p className="mt-1 text-2xl font-bold text-ion-white">
+                {ladder.pendingCount}
+              </p>
+            </div>
           </div>
-          {emailCheck ? (
-            <p className="mt-2 font-mono text-xs text-ion-2">
-              {emailCheck.ok
-                ? `Canonical inbox: ${emailCheck.canonicalEmail}`
-                : `Rejected: ${emailCheck.reason}`}
-            </p>
-          ) : null}
-          {inviteStatus ? (
-            <p className="mt-1 text-xs text-orbital-cyan">{inviteStatus}</p>
-          ) : null}
-        </div>
-      </div>
+        ) : null}
+      </section>
 
-      <div className="surface-card p-6 sm:p-8">
-        <h2 className="font-display text-2xl tracking-tight text-ion-white">
-          Credit-Back Replacement Slate Pass settlement math
-        </h2>
-        <p className="mt-2 text-sm text-ion-1">
-          Select a sample slate outcome below to inspect how the 5-referral
-          Credit-Back Replacement Slate Pass grades flat 1u plays at published
-          American prices.
-        </p>
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          {SCENARIOS.map((sc, idx) => (
-            <button
-              key={sc.label}
-              type="button"
-              onClick={() => setScenarioIdx(idx)}
-              className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
-                idx === scenarioIdx
-                  ? "border-orbital-cyan bg-eclipse text-ion-white"
-                  : "border-mineral bg-obsidian/70 text-ion-1 hover:border-orbital-cyan"
-              }`}
-            >
-              {sc.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-5 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-lg border border-mineral bg-obsidian/60 p-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ion-2">
-              Settled net units
-            </p>
-            <p className={`mt-1 text-xl font-bold text-ion-white ${NUMERIC_TEXT_CLASS}`}>
-              {netUnits > 0 ? `+${netUnits.toFixed(2)}u` : `${netUnits.toFixed(2)}u`}
-            </p>
-          </div>
-          <div className="rounded-lg border border-mineral bg-obsidian/60 p-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ion-2">
-              Option A: Replacement credit
-            </p>
-            <p className={`mt-1 text-xl font-bold text-ion-white ${NUMERIC_TEXT_CLASS}`}>
-              {qualifiesForCredit
-                ? `$${(scenario.packPriceCents / 100).toFixed(2)} (100%)`
-                : "$0.00 (positive slate)"}
-            </p>
-          </div>
-          <div className="rounded-lg border border-mineral bg-obsidian/60 p-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ion-2">
-              Option B: Membership credit
-            </p>
-            <p className={`mt-1 text-xl font-bold text-ion-white ${NUMERIC_TEXT_CLASS}`}>
-              {qualifiesForCredit
-                ? `$${(UPGRADE_CREDIT_CENTS / 100).toFixed(2)}`
-                : "$0.00 (positive slate)"}
-            </p>
-          </div>
-        </div>
-
-        <FormulaPlaque
-          className="mt-6"
-          label="Credit-back settlement rule"
-          formula={"net_u = sum_i(WIN ? (decimal_i - 1) : LOSS ? -1 : 0)\nif net_u <= 0.0000: mint 100% pack credit OR $35.00 upgrade credit"}
-        />
-      </div>
+      {/* FTC 16 CFR 255 Disclosure */}
+      <aside
+        data-testid="ftc-referral-disclosure"
+        className="rounded-lg border border-mineral bg-carbon/60 p-4 text-xs leading-5 text-ion-1"
+      >
+        {FTC_REFERRAL_DISCLOSURE}
+      </aside>
     </div>
   );
 }

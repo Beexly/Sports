@@ -24,20 +24,15 @@ export function lowestPriceDollars(packs: readonly PickPackageOffering[]): strin
 }
 
 /**
- * Games that have not kicked off. getActiveUpcomingWriteups() falls back to
- * the whole slate when nothing is upcoming; a public dossier must never
- * feature a started or finished game next to an unlock link.
+ * Games that have not kicked off. Never fall back to expired historical slates
+ * so finished past-week matchups cannot leak onto live public cards.
  */
 export function upcomingOnly(
   writeups: readonly CoachGameWriteup[],
   now: Date = new Date(),
 ): CoachGameWriteup[] {
-  const upcoming = writeups.filter((w) => {
+  return writeups.filter((w) => {
     const kickoff = Date.parse(w.kickoff);
     return !Number.isNaN(kickoff) && kickoff > now.getTime();
   });
-  if (upcoming.length === 0) {
-    return [...writeups];
-  }
-  return upcoming;
 }

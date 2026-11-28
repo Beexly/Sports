@@ -394,7 +394,7 @@ export function PaywallRevealCard({
                 <li key={w.id} className="grid gap-6 border-t border-mineral py-8 lg:grid-cols-12 lg:gap-12">
                   <div className="lg:col-span-4">
                     <h4 className="rl-display text-3xl">{w.matchup}</h4>
-                    <p className="rl-eyebrow rl-figure mt-3">{formatWindowSlotLabel(w.windowSlot, w.matchup)}</p>
+                    <p className="rl-eyebrow rl-figure mt-3">{formatWindowSlotLabel(w.windowSlot, w.matchup, w.kickoff)}</p>
                   </div>
 
                   <div className="lg:col-span-8">

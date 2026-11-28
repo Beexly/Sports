@@ -458,7 +458,7 @@ export function RedlineWorld({
 
           <div className="plate-copy plate-b" data-active={stage === 1} data-no-camera>
             <p className="plate-kicker">LINE OF SCRIMMAGE · {SLATE_WINDOW_LINE}</p>
-            <h1>{headline?.matchup ?? ACTIVE_SLATE_META.tnfMatchup}</h1>
+            <h1>{headline?.matchup ?? ACTIVE_SLATE_META.slateLabel}</h1>
             <p>{headline ? sanitizePlainFootballText(headline.schemeMatchup.coverageShell) : "Official game calls, player props, Same-Game Parlays, and optimal DFS lineups."}</p>
             <div className="scrimmage-rule"><span>LINE OF SCRIMMAGE</span><b /></div>
             <div
@@ -712,8 +712,8 @@ export function RedlineWorld({
         </button>
 
         {panel === "packs" && (
-          <PanelFrame eyebrow="RedZone Storefront · One-time purchase" title="Choose your pack" close={closePanel} className="pack-panel">
-            <p className="panel-intro">Unified {ACTIVE_SLATE_META.slateLabel} Thanksgiving &amp; Sunday packs, including the $14 5-game holiday pass, $29 Sunday slate, and $39.99 RedZone DFS Pro Pack.</p>
+          <PanelFrame eyebrow="Two-Door Storefront · Direct Access" title="Choose your pack" close={closePanel} className="pack-panel">
+            <p className="panel-intro">Unified {ACTIVE_SLATE_META.slateLabel} offers: $29 Sunday Full-Slate Standard, $39 Credit-Back Sunday Slate, $39/mo Pro Founding, $79/mo Elite + DFS, and $149 Rest-of-Season.</p>
             <div className="edition-list">
               {activePacks.map((pack, index) => (
                 <div className={`edition-row${selectedSlug === pack.slug ? " selected" : ""}`} key={pack.slug}>
@@ -732,9 +732,9 @@ export function RedlineWorld({
         )}
 
         {panel === "dfs" && (
-          <PanelFrame eyebrow="RedZone Standalone DFS Pro Pack · $39.99" title={`${ACTIVE_SLATE_META.slateLabel} DFS Lineups`} close={closePanel} className="dfs-panel">
+          <PanelFrame eyebrow="Pro & Elite DFS Desk · $39/mo Founding" title={`${ACTIVE_SLATE_META.slateLabel} DFS Lineups`} close={closePanel} className="dfs-panel">
             <p className="panel-intro">
-              Integrated directly into the unified RedZone site. Includes Black Friday &amp; Sunday Main optimal lineups (Cash High-Floor &amp; GPP Stack) plus our active player pool with coaching and injury replacement notes.
+              Included in GSE Pro ($39/mo) and Elite ($79/mo): Week 12 Sunday Main &amp; MNF CAR @ TB Cash High-Floor &amp; GPP Stack optimal lineups plus injury replacement notes.
             </p>
 
             <h3 className="sub-heading">Free {ACTIVE_SLATE_META.slateLabel} Matchup Environment Setup</h3>
@@ -957,7 +957,7 @@ export function RedlineWorld({
 
         {panel === "detail" && selectedFixture && (
           <PanelFrame
-            eyebrow={formatWindowSlotLabel(selectedFixture.windowSlot, selectedFixture.matchup)}
+            eyebrow={formatWindowSlotLabel(selectedFixture.windowSlot, selectedFixture.matchup, selectedFixture.kickoff)}
             title={selectedFixture.matchup}
             close={() => setPanel("board")}
             className="detail-panel"
@@ -984,7 +984,7 @@ export function RedlineWorld({
             <div className="fixture-list" data-no-camera role="region" aria-label="Upcoming matchups">
               {filteredFixtures.map((fixture) => (
                 <div className="fixture-row" key={fixture.id}>
-                  <span className="fixture-week">{formatWindowSlotLabel(fixture.windowSlot, fixture.matchup)}</span>
+                  <span className="fixture-week">{formatWindowSlotLabel(fixture.windowSlot, fixture.matchup, fixture.kickoff)}</span>
                   <div className="fixture-match">{fixture.matchup}</div>
                   <span className="fixture-angle">{sanitizePlainFootballText(fixture.schemeMatchup.coverageShell)}</span>
                   <button type="button" className="view-fixture" onClick={() => openFixture(fixture)}>VIEW <span>→</span></button>
