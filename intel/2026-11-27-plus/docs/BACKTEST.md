@@ -62,3 +62,29 @@ spread rather than the model.
 
 The headline to quote now: **NCAAF at a single book, +236 % on 124 bets, and everything else is either marginal or
 needs shopping.**
+
+## Second book — the picture is consistent, and NBA is the loser
+
+Book 69, same gate, 231 bets: **+93.3 % ROI, hit 0.494, drawdown −80.**
+
+| sport | bets | ROI |
+|---|---|---|
+| NCAAF | 126 | **+170.3 %** |
+| NHL | 67 | +5.0 % |
+| NFL | 19 | +5.3 % |
+| NBA | 19 | **−17.9 %** |
+
+Across two independent books, at two different price sets: **NCAAF wins big both times (+236 %, +170 %) and NBA loses
+both times (−100 % on 2 bets, −17.9 % on 19).** NHL flips between −22.9 % and +5.0 %, which brackets "needs shopping,
+not worth a single-account stake". NFL sits ~+5 % on nineteen bets and is noise.
+
+### The operating decision this supports
+
+1. **Stake NCAAF.** It is the only market that survived both books and it survived by a margin no drawdown in this
+   sample can explain away.
+2. **Exclude NBA from the automated book.** Twenty-one bets across two books, negative on both, and the widest
+   market coverage — the market is simply better there.
+3. **Treat NHL as a shopping market.** Positive only where the best price is available.
+4. NFL: leave on, size small, revisit when the sample is a season.
+
+Caveat that has not moved: two months, one autumn, no CLV.
