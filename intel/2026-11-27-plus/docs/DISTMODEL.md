@@ -76,3 +76,24 @@ The optimum stays at 0.2 and improves by 0.0004, which is roughly the size of ef
 have here. Standalone Brier is the wrong score for this component; fused-at-a-light-weight is the right one.
 
 Dispersion `r` stays 6 for totals — 4, 6 and 10 move accuracy inside noise and 6 was best on Brier.
+
+## Cross-sport — the mechanism is not universal
+
+Harvest extended: NBA 337 games, NFL 168, NHL 403. Same walk-forward run:
+
+| sport | market | n | Brier | accuracy |
+|---|---|---|---|---|
+| NBA | total | 178 | 0.2530 | 0.511 |
+| NBA | spread | 178 | 0.2774 | **0.500** |
+| NFL | total | 22 | 0.2315 | 0.591 |
+| NFL | spread | 22 | 0.2469 | 0.591 |
+
+**NBA spreads are exactly coin-flip** and widening the margin sd only flatters the Brier, it does not create
+direction — 1.6× → 0.2774, 2.4× → 0.2644, 3.2× → 0.2590, 4.0× → 0.2562, accuracy stuck at 0.500 throughout. Pushing
+every probability toward 0.5 improves the score by base rate alone, which is the tell that the rate signal is empty
+there.
+
+NFL at 22 sides looks strong (0.591) and is one fortnight of games — do not bank it yet.
+
+**Conclusion: the rate mechanism is an NHL-spreads tool, a maybe on NFL, and no tool at all on NBA.** That is a
+narrower claim than "we have a distribution model", and it is the true one.
