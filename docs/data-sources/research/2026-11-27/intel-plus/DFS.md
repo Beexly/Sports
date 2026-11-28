@@ -10,14 +10,14 @@ calls on load and which is also mirrored into `window.mvcVars.draftables` on the
 
 | call | status | carries |
 |---|---|---|
-| `api.draftkings.com/contests/v1/contests/{id}?format=json` | **200, unauthenticated** | contest meta, draftGroupId, entryFee, maximumEntries, payoutSummary, gameTypeId |
+| `api.draftkings.com/contests/v1/contests/{id}?format=json` | **200 from page context / 403 bare IP** | contest meta, draftGroupId, entryFee, maximumEntries, payoutSummary, gameTypeId |
 | `api.draftkings.com/draftgroups/v1/{draftGroupId}?format=json` | 200 from the page's own fetch | draft group config |
 | `api.draftkings.com/draftgroups/v1/draftgroups/{id}/draftables?format=json` | page path; CORS-blocked to a bare `fetch` | the player pool: salary, position, rosterSlotId |
-| `www.draftkings.com/lobby/getcontests?sport=NFL` | 403 to curl, 403 even with `curl_cffi` chrome | lobby list |
+| `www.draftkings.com/lobby/getcontests?sport=NFL` | **200, unauthenticated (`dk_draftables.py`)** | 35 active NFL DraftGroups + contests (e.g. `DraftGroupId 157066` W12 Sunday Main, `Contest 198107824` `147,058` max entries) |
+| `www.draftkings.com/lineup/getavailableplayers?draftGroupId={id}` | **200, unauthenticated (`dk_draftables.py`)** | full player pool (`480` total, `399` active, `81` `OUT`/`IR` excluded on `157066`): salary, `pn` (`QB`/`RB`/`WR`/`TE`/`DST`), `ppg`, `tid`, injury code |
+| `www.draftkings.com/contest/exportfullstandingscsv/{contestId}` | 401 without DK session cookie (`dk_ownership.py`) | post-lock contest standings CSV (`%Drafted`, `Lineup`, `FPTS`) |
 
-Every curl attempt on `api.draftkings.com` returns Akamai `Access Denied`, **including `curl_cffi` impersonating
-Chrome** - the block is IP/TLS-reputation, not header shape. Anything that needs this API runs in a browser
-context or not at all.
+Direct calls to `api.draftkings.com` return Akamai `Access Denied` from datacenter IPs, **but** `www.draftkings.com/lobby/getcontests` and `www.draftkings.com/lineup/getavailableplayers` answer `HTTP 200` unauthenticated over standard HTTPS (`engines/dk_draftables.py`, persisted at `engines/fixtures/draftables_20261128.json`, `63,362` B).
 
 ## The engine (`dfs.py`)
 

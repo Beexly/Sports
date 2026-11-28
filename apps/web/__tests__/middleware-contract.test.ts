@@ -53,8 +53,8 @@ function isAuthBlockedOrRedirected(
 }
 
 describe("middleware route protection", () => {
-  it("answers 401 with WWW-Authenticate on an unauthenticated request to /dashboard, /admin, and /cockpit (S2)", () => {
-    for (const path of ["/dashboard", "/admin", "/cockpit"]) {
+  it("answers 401 with WWW-Authenticate on an unauthenticated request to /dashboard, /admin, /cockpit, and /account (S2)", () => {
+    for (const path of ["/dashboard", "/admin", "/cockpit", "/account"]) {
       const res = middleware(reqTo(path));
       expect(
         isUnauthorizedChallenge(res),

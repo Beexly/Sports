@@ -54,6 +54,26 @@ describe("estimateOfferEv", () => {
     const result = estimateOfferEv("Deposit $500 to get a $100 bonus");
     expect(result).not.toBeNull();
     expect(result!.bonusUsd).toBe(100);
+
+    const depositGet = estimateOfferEv("Deposit $1,000, get a $500 bonus");
+    expect(depositGet!.bonusUsd).toBe(500);
+
+    const suffixDeposit = estimateOfferEv("$50 bonus with a $100 deposit");
+    expect(suffixDeposit!.bonusUsd).toBe(50);
+
+    const depositMatch = estimateOfferEv("$250 deposit match");
+    expect(depositMatch!.bonusUsd).toBe(250);
+
+    expect(estimateOfferEv("Deposit $100, get a bonus")).toBeNull();
+  });
+
+  it("parses reversed rollover syntax ('rollover 35x') and rejects unquantified rollover clauses", () => {
+    const reversed = estimateOfferEv("$1,000 cash bonus, rollover 35x");
+    expect(reversed).not.toBeNull();
+    expect(reversed!.rollover).toBe(35);
+    expect(reversed!.verdict).toBe("avoid");
+
+    expect(estimateOfferEv("$500 bonus, rollover applies")).toBeNull();
   });
 });
 

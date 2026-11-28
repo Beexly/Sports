@@ -69,7 +69,7 @@ the same applies to the four content routes that mask their status this way.
 | `S1` `POST /api/ingest?pack=core` (Bearer `INGEST_TOKEN`) | `404 text/html` | `200 application/json` `{"pack":"core","rows":1260,"ms":10}` (`maxDuration = 60`) |
 | `S4` `GET /api/health` (default anonymous) | `200` leaking `lastSuccessAt`, `ageMinutes`, `observedAt` | `200` (`detail: "public"`, statuses only; zero `lastSuccessAt`, `ageMinutes`, or `observedAt` fields) |
 | `S4` `GET /api/health?detail=full` | n/a | `200` (`detail: "full"`, scalar freshness timestamps included; zero free-text operator secrets leaked) |
-| `S2` `GET /admin`, `/dashboard`, `/cockpit` (anon) | `307 text/plain` (`15` B `Redirecting...`) | `401 application/json` + `WWW-Authenticate: Bearer realm="GSE Protected Surface"` + `Cache-Control: no-store` |
+| `S2` `GET /admin`, `/dashboard`, `/cockpit`, `/account` (anon) | `307 text/plain` (`15` B `Redirecting...`) | `401 application/json` + `WWW-Authenticate: Bearer realm="GSE Protected Surface"` + `Cache-Control: no-store` |
 | `GET /api/intel/nba?limit=2` | absent | `200 application/json` (`Cache-Control: public, s-maxage=60, stale-while-revalidate=120`, `maxRows: 200`, real `fair`/`posted`/`hold`/`edge`/`staleness`) |
 | `GET /api/intel/edge?sport=nba&limit=2` (sidecar UP) | absent | `200 application/json` (`s-maxage=60`, `maxRows: 50`, `{edge, ev, kelly, verdict}` per book via `POST /price/quote`) |
 | `GET /api/intel/edge?sport=nba&limit=2` (sidecar STOPPED) | absent | `503 application/json` (`Cache-Control: no-store`, `{"error":"pricing_sidecar_unavailable"}` - zero fabricated verdicts) |

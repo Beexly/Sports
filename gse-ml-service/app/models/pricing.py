@@ -71,6 +71,79 @@ def devig_two_way(side_odds: int, opposite_odds: int) -> Tuple[float, float]:
     return ia / overround, overround - 1.0
 
 
+def devig_power(side_odds: int, opposite_odds: int) -> Tuple[float, float]:
+    """Clarke, Kovalchik & Ingram (2017) Power de-vig solving qa^k + qb^k = 1.0."""
+    ia = american_to_implied(_validate_american(side_odds, "two_way_odds[0]"))
+    ib = american_to_implied(_validate_american(opposite_odds, "two_way_odds[1]"))
+    booksum = ia + ib
+    if booksum <= 1.0 + 1e-12:
+        return ia / max(1e-12, booksum), max(0.0, booksum - 1.0)
+    lo, hi = 1.0, 20.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if (ia ** mid) + (ib ** mid) > 1.0:
+            lo = mid
+        else:
+            hi = mid
+    k = 0.5 * (lo + hi)
+    pa = ia ** k
+    pb = ib ** k
+    return pa / (pa + pb), booksum - 1.0
+
+
+def devig_shin(side_odds: int, opposite_odds: int) -> Tuple[float, float]:
+    """Shin (1992) two-way de-vig solving for insider proportion z in [0, 1)."""
+    ia = american_to_implied(_validate_american(side_odds, "two_way_odds[0]"))
+    ib = american_to_implied(_validate_american(opposite_odds, "two_way_odds[1]"))
+    booksum = ia + ib
+    if booksum <= 1.0 + 1e-12:
+        return ia / max(1e-12, booksum), max(0.0, booksum - 1.0)
+
+    def _shin_p(q: float, z: float) -> float:
+        disc = max(0.0, (z * z) + 4.0 * (1.0 - z) * (q * q / booksum))
+        return (math.sqrt(disc) - z) / (2.0 * (1.0 - z))
+
+    lo, hi = 0.0, 1.0 - 1e-9
+    for _ in range(90):
+        mid = 0.5 * (lo + hi)
+        if _shin_p(ia, mid) + _shin_p(ib, mid) > 1.0:
+            lo = mid
+        else:
+            hi = mid
+    z_star = 0.5 * (lo + hi)
+    pa = _shin_p(ia, z_star)
+    pb = _shin_p(ib, z_star)
+    return pa / (pa + pb), booksum - 1.0
+
+
+def baker_mchale_kelly(
+    prob: float,
+    decimal_odds: float,
+    *,
+    prob_se: float = 0.0,
+    kelly_scale: float = DEFAULT_KELLY_SCALE,
+    kelly_cap: float = DEFAULT_KELLY_CAP,
+    limit_usd: Optional[float] = None,
+) -> float:
+    """Baker & McHale (2013) estimation-uncertainty shrunken Kelly + Pinnacle limit_usd cap."""
+    ev = prob * decimal_odds - 1.0
+    if ev <= 0.0 or decimal_odds <= 1.0:
+        return 0.0
+    full_kelly = ev / (decimal_odds - 1.0)
+    se = max(0.0, float(prob_se))
+    # Baker & McHale (2013): shrink factor = edge^2 / (edge^2 + d^2 * Var(p_hat))
+    var_payoff = (decimal_odds * se) ** 2
+    bm_shrink = (ev * ev) / (ev * ev + var_payoff) if var_payoff > 0.0 else 1.0
+
+    effective_cap = float(kelly_cap)
+    if limit_usd is not None and float(limit_usd) > 0.0:
+        # Scale cap relative to Pinnacle $1,000 wide-limit prop benchmark (clamped 0.25x..1.0x)
+        liq_scalar = min(1.0, max(0.25, float(limit_usd) / 1000.0))
+        effective_cap *= liq_scalar
+
+    return min(effective_cap, full_kelly * float(kelly_scale) * bm_shrink)
+
+
 def quote_market(
     *,
     fair_prob: Optional[float] = None,
@@ -81,6 +154,9 @@ def quote_market(
     skew_slope: float = DEFAULT_PROB_SKEW_SLOPE,
     kelly_scale: float = DEFAULT_KELLY_SCALE,
     kelly_cap: float = DEFAULT_KELLY_CAP,
+    devig_method: str = "shin",
+    prob_se: float = 0.0,
+    limit_usd: Optional[float] = None,
 ) -> Dict[str, Any]:
     """Quote two-way book prices from fair value, hold, and liability skew, and grade posted_odds."""
     if fair_prob is None and two_way_odds is None:
@@ -97,13 +173,23 @@ def quote_market(
         raise ValueError("kelly_scale must be finite in [0.0, 1.0]")
     if not math.isfinite(kelly_cap) or kelly_cap < 0.0 or kelly_cap > 1.0:
         raise ValueError("kelly_cap must be finite in [0.0, 1.0]")
+    if not math.isfinite(prob_se) or prob_se < 0.0 or prob_se > 0.50:
+        raise ValueError("prob_se must be finite in [0.0, 0.50]")
+    method_norm = (devig_method or "shin").strip().lower()
+    if method_norm not in ("shin", "power", "multiplicative"):
+        raise ValueError(f"unsupported devig_method '{devig_method}'")
 
     source_hold: Optional[float] = None
     if fair_prob is not None:
         fair = float(fair_prob)
     else:
         assert two_way_odds is not None
-        fair, raw_hold = devig_two_way(two_way_odds[0], two_way_odds[1])
+        if method_norm == "power":
+            fair, raw_hold = devig_power(two_way_odds[0], two_way_odds[1])
+        elif method_norm == "multiplicative":
+            fair, raw_hold = devig_two_way(two_way_odds[0], two_way_odds[1])
+        else:
+            fair, raw_hold = devig_shin(two_way_odds[0], two_way_odds[1])
         source_hold = round(raw_hold, 6)
 
     skewed_prob = min(0.99, max(0.01, fair + skew_slope * money_gap))
@@ -118,6 +204,7 @@ def quote_market(
             "skewed_prob": round(skewed_prob, 6),
             "hold": round(hold, 6),
             "source_hold": source_hold,
+            "devig_method": method_norm,
             "quote_odds": quote_odds,
             "opposite_quote_odds": opposite_quote_odds,
             "posted_odds": None,
@@ -136,14 +223,25 @@ def quote_market(
     edge = fair - posted_imp
     ev = fair * dec - 1.0
     verdict = "bet" if ev > 0.0 else "pass"
-    full_kelly = max(0.0, ev / (dec - 1.0)) if ev > 0.0 and dec > 1.0 else 0.0
-    capped_kelly = min(kelly_cap, full_kelly * kelly_scale) if verdict == "bet" else 0.0
+    capped_kelly = (
+        baker_mchale_kelly(
+            fair,
+            dec,
+            prob_se=prob_se,
+            kelly_scale=kelly_scale,
+            kelly_cap=kelly_cap,
+            limit_usd=limit_usd,
+        )
+        if verdict == "bet"
+        else 0.0
+    )
 
     return {
         "fair_prob": round(fair, 6),
         "skewed_prob": round(skewed_prob, 6),
         "hold": round(hold, 6),
         "source_hold": source_hold,
+        "devig_method": method_norm,
         "quote_odds": quote_odds,
         "opposite_quote_odds": opposite_quote_odds,
         "posted_odds": posted_odds,

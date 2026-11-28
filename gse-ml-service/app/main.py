@@ -1319,21 +1319,31 @@ def optimize_dfs_contest_aware(request: DfsOptimizeRequest) -> DfsOptimizeRespon
 class PriceQuoteRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    fair: Optional[float] = Field(default=None)
     fair_prob: Optional[float] = Field(default=None)
+    two_way_prices: Optional[Tuple[int, int]] = Field(default=None)
     two_way_odds: Optional[Tuple[int, int]] = Field(default=None)
+    book_price: Optional[int] = Field(default=None)
     posted_odds: Optional[int] = Field(default=None)
+    money_pct: Optional[float] = Field(default=None, ge=0.0, le=100.0)
+    ticket_pct: Optional[float] = Field(default=None, ge=0.0, le=100.0)
     money_gap: float = Field(default=0.0, ge=-100.0, le=100.0)
     hold: float = Field(default=0.05, ge=0.0, le=0.30)
     skew_slope: float = Field(default=-0.0015, ge=-0.05, le=0.05)
     kelly_scale: float = Field(default=0.25, ge=0.0, le=1.0)
     kelly_cap: float = Field(default=0.05, ge=0.0, le=1.0)
+    devig_method: str = Field(default="shin")
+    prob_se: float = Field(default=0.0, ge=0.0, le=0.50)
+    limit_usd: Optional[float] = Field(default=None, gt=0.0)
 
 
 class PriceQuoteResponse(BaseModel):
+    fair: float
     fair_prob: float
     skewed_prob: float
     hold: float
     source_hold: Optional[float] = None
+    devig_method: str = "shin"
     quote_odds: int
     opposite_quote_odds: int
     posted_odds: Optional[int] = None
@@ -1341,6 +1351,7 @@ class PriceQuoteResponse(BaseModel):
     edge: Optional[float] = None
     ev: Optional[float] = None
     kelly: float
+    kelly_fraction: float
     verdict: str
 
 
@@ -1371,20 +1382,37 @@ def price_quote(request: PriceQuoteRequest) -> PriceQuoteResponse:
             status_code=503,
             detail=f"pricing unavailable: {_IMPORT_ERRORS.get('pricing', 'import failed')}",
         )
+    resolved_fair = request.fair if request.fair is not None else request.fair_prob
+    resolved_two_way = (
+        request.two_way_prices if request.two_way_prices is not None else request.two_way_odds
+    )
+    resolved_posted = request.book_price if request.book_price is not None else request.posted_odds
+    resolved_gap = (
+        float(request.money_pct) - float(request.ticket_pct)
+        if request.money_pct is not None and request.ticket_pct is not None
+        else request.money_gap
+    )
     try:
         result = pricing_module.quote_market(
-            fair_prob=request.fair_prob,
-            two_way_odds=request.two_way_odds,
-            posted_odds=request.posted_odds,
-            money_gap=request.money_gap,
+            fair_prob=resolved_fair,
+            two_way_odds=resolved_two_way,
+            posted_odds=resolved_posted,
+            money_gap=resolved_gap,
             hold=request.hold,
             skew_slope=request.skew_slope,
             kelly_scale=request.kelly_scale,
             kelly_cap=request.kelly_cap,
+            devig_method=request.devig_method,
+            prob_se=request.prob_se,
+            limit_usd=request.limit_usd,
         )
     except ValueError as exc:
         raise _bad_request(exc) from exc
-    return PriceQuoteResponse(**result)
+    return PriceQuoteResponse(
+        fair=result["fair_prob"],
+        kelly_fraction=result["kelly"],
+        **result,
+    )
 
 
 @app.post("/price/period-line", response_model=PeriodLineResponse, tags=["pricing"])

@@ -18,8 +18,8 @@ import { isPublicStorefrontOrPreviewRoute } from "@/lib/conversion/week12-primet
  * Credentials live in server-side env vars only and are never exposed to the client.
  */
 
-// Routes that require authentication (redirect to signin if no cookie)
-const PROTECTED_ROUTES = ["/dashboard", "/admin", "/cockpit"];
+// Routes that require authentication (401 + WWW-Authenticate if no session cookie)
+const PROTECTED_ROUTES = ["/dashboard", "/admin", "/cockpit", "/account"];
 
 // Auth cookie name (NextAuth.js v5)
 const AUTH_COOKIE_NAMES = [
@@ -144,6 +144,7 @@ export const config = {
     "/dashboard/:path*",
     "/admin/:path*",
     "/cockpit/:path*",
+    "/account/:path*",
     "/waitlist/:path*",
   ],
 };

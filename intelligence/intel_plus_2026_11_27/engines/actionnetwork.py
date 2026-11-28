@@ -14,9 +14,13 @@ BOOKS = "15,30,68,69,71,75,76,123,1006,1005,972,1903"
 DB = pathlib.Path(__file__).with_name("odds.db")
 
 
+DIVISION_PARAM = {"ncaaf": "&division=FBS", "ncaab": "&division=D1"}
+
+
 def fetch(sport, date):
+    div = DIVISION_PARAM.get(sport, "")
     url = (f"https://api.actionnetwork.com/web/v2/scoreboard/{sport}"
-           f"?bookIds={BOOKS}&periods=event&date={date}")
+           f"?bookIds={BOOKS}&periods=event{div}&date={date}")
     r = subprocess.run(["curl", "-s", "-m", "40", "-A", UA, "-H", "accept: application/json", url],
                        capture_output=True, text=True)
     try:

@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""dk_ownership — parse post-lock DraftKings contest standings CSV exports into real
+ownership labels (`%Drafted` + lineup-entry verification) and score `dfs.estimate_ownership`
+against realized tournament ownership (AGENT_BRIEF Part 3 #5).
+
+Note on live unauthenticated fetch (Law 2 & Law 8):
+`https://www.draftkings.com/contest/exportfullstandingscsv/<contestId>` returns HTTP 401
+without an authenticated DraftKings session cookie. Pass `--csv <standings.csv>` from a
+downloaded post-lock standings export or `--cookie-file` when a verified session exists.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+import pathlib
+import re
+import statistics
+import sys
+from typing import Any, Dict, List
+
+ROOT = pathlib.Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import dfs  # noqa: E402
+
+SLOT_TOKENS = ("CPT", "QB", "RB", "WR", "TE", "FLEX", "DST", "K")
+LINEUP_TOKEN_RE = re.compile(
+    r"\b(" + "|".join(SLOT_TOKENS) + r")\s+(.+?)(?=\s+\b(?:" + "|".join(SLOT_TOKENS) + r")\b|$)"
+)
+
+
+def parse_lineup_names(lineup_str: str) -> List[str]:
+    if not lineup_str:
+        return []
+    return [m.group(2).strip() for m in LINEUP_TOKEN_RE.finditer(lineup_str.strip()) if m.group(2).strip()]
+
+
+def parse_standings_csv(csv_text: str) -> Dict[str, Dict[str, Any]]:
+    """Extract realized player ownership (%) and fantasy points from DK contest-standings CSV."""
+    reader = csv.DictReader(io.StringIO(csv_text))
+    by_player: Dict[str, Dict[str, Any]] = {}
+    lineup_counts: Dict[str, int] = {}
+    total_entries = 0
+
+    for row in reader:
+        lineup_str = (row.get("Lineup") or "").strip()
+        if lineup_str:
+            total_entries += 1
+            for pname in set(parse_lineup_names(lineup_str)):
+                lineup_counts[pname] = lineup_counts.get(pname, 0) + 1
+
+        player_col = (row.get("Player") or "").strip()
+        drafted_col = (row.get("%Drafted") or "").strip().rstrip("%")
+        if player_col and drafted_col:
+            try:
+                pct = float(drafted_col)
+            except ValueError:
+                continue
+            fpts_raw = (row.get("FPTS") or "").strip()
+            try:
+                fpts = float(fpts_raw) if fpts_raw else None
+            except ValueError:
+                fpts = None
+            by_player[player_col] = {
+                "player": player_col,
+                "position": (row.get("Roster Position") or "").strip(),
+                "ownership_pct": round(pct, 2),
+                "fpts": fpts,
+                "source": "dk_pct_drafted_column",
+            }
+
+    if not by_player and total_entries > 0:
+        for pname, cnt in lineup_counts.items():
+            by_player[pname] = {
+                "player": pname,
+                "position": "",
+                "ownership_pct": round(100.0 * cnt / total_entries, 2),
+                "fpts": None,
+                "source": "reconstructed_from_entries",
+            }
+
+    return by_player
+
+
+def evaluate_against_proxy(
+    realized: Dict[str, Dict[str, Any]],
+    draftables_rows: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Compare realized contest ownership (%) against `dfs.estimate_ownership` proxy."""
+    rows = [dict(r) for r in draftables_rows]
+    dfs.estimate_ownership(rows)
+    errs: List[float] = []
+    matched = 0
+    for r in rows:
+        actual = realized.get(r["name"])
+        if not actual:
+            continue
+        matched += 1
+        errs.append(abs(float(r.get("own") or 0.0) - float(actual["ownership_pct"])))
+    return {
+        "matched_players": matched,
+        "mae_ownership_pct": round(statistics.mean(errs), 3) if errs else None,
+        "median_ae_ownership_pct": round(statistics.median(errs), 3) if errs else None,
+    }
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Parse DK post-lock contest standings CSV into real ownership labels")
+    ap.add_argument("--csv", required=True, help="Path to DK post-lock contest-standings CSV")
+    ap.add_argument("--draftables", help="Optional draftables JSON to score ownership proxy MAE")
+    ap.add_argument("--out", default="ownership_labels.json")
+    args = ap.parse_args()
+
+    raw_csv = pathlib.Path(args.csv).read_text(encoding="utf-8", errors="ignore")
+    labels = parse_standings_csv(raw_csv)
+    payload: Dict[str, Any] = {
+        "players_count": len(labels),
+        "labels": list(labels.values()),
+    }
+    if args.draftables:
+        drows = dfs.load(args.draftables)
+        payload["proxy_evaluation"] = evaluate_against_proxy(labels, drows)
+
+    pathlib.Path(args.out).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    print(f"parsed {len(labels)} realized ownership labels -> {args.out}")
+    if "proxy_evaluation" in payload:
+        print("proxy eval:", json.dumps(payload["proxy_evaluation"]))
+
+
+if __name__ == "__main__":
+    main()

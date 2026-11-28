@@ -1,0 +1,271 @@
+/**
+ * Double-Opt-In Referral Ladder & Credit-Back Replacement Slate Pass Engine.
+ *
+ * Pure domain logic + injectable in-memory adapter wired directly to
+ * `@/lib/billing/store-credit-ledger` (`settlePack`, `UPGRADE_CREDIT_CENTS`).
+ *
+ * Compliance guarantees:
+ * 1. FTC 16 CFR Part 255 (§ 255.5 Material Connections): `buildFtcCompliantShareCopy`
+ *    places an explicit material-connection disclosure BEFORE the referral link.
+ * 2. Zero win-rate or outcome claims: the 5-referral milestone awards a contractual
+ *    Credit-Back Replacement Slate Pass (`<= 0.00u` net -> 100% replacement slate
+ *    credit or $35 Season Membership upgrade credit via `store-credit-ledger.ts`).
+ * 3. Strict anti-fraud gate: double-opt-in email verification required, Gmail/Googlemail
+ *    dot and `+alias` canonicalization, disposable-domain blocklist, self-referral block,
+ *    and per-IP 24-hour velocity cap.
+ */
+
+import {
+  settlePack,
+  UPGRADE_CREDIT_CENTS,
+  type CreditChoice,
+  type PackPlayOutcome,
+  type SettlePackResult,
+  type StoreCreditStore,
+} from "@/lib/billing/store-credit-ledger";
+
+export const DISPOSABLE_EMAIL_DOMAINS: ReadonlySet<string> = new Set([
+  "mailinator.com",
+  "tempmail.com",
+  "temp-mail.org",
+  "10minutemail.com",
+  "guerrillamail.com",
+  "yopmail.com",
+  "trashmail.com",
+  "sharklasers.com",
+  "dispostable.com",
+  "maildrop.cc",
+]);
+
+export interface ReferralMilestone {
+  readonly requiredVerifiedReferrals: 0 | 1 | 3 | 5 | 10;
+  readonly code:
+    | "TIER_0_TOOLS_AND_BRIEF"
+    | "TIER_1_SEVEN_DAY_SCREENS"
+    | "TIER_3_SINGLE_SLATE_PASS"
+    | "TIER_5_CREDIT_BACK_SLATE_PASS"
+    | "TIER_10_PRO_30_DAY";
+  readonly title: string;
+  readonly rewardSummary: string;
+}
+
+export const REFERRAL_MILESTONE_LADDER: readonly ReferralMilestone[] = [
+  {
+    requiredVerifiedReferrals: 0,
+    code: "TIER_0_TOOLS_AND_BRIEF",
+    title: "Instant Signup (0 Referrals)",
+    rewardSummary:
+      "Open access to the Promo EV Calculator and the 3x/week Morning Market Brief (holds, injury triggers, and line-shopping dispersion).",
+  },
+  {
+    requiredVerifiedReferrals: 1,
+    code: "TIER_1_SEVEN_DAY_SCREENS",
+    title: "1 Verified Friend",
+    rewardSummary:
+      "7-day access to the SGP Hidden-Vig Screen and Live Fair-vs-Hold Comparison Desk.",
+  },
+  {
+    requiredVerifiedReferrals: 3,
+    code: "TIER_3_SINGLE_SLATE_PASS",
+    title: "3 Verified Friends",
+    rewardSummary: "1x Standard Single-Slate Pass on the next scheduled NFL or college slate.",
+  },
+  {
+    requiredVerifiedReferrals: 5,
+    code: "TIER_5_CREDIT_BACK_SLATE_PASS",
+    title: "5 Verified Friends",
+    rewardSummary:
+      "1x Credit-Back Replacement Slate Pass: if the official slate settles at or below 0.00u net at published prices, receive 100% replacement slate store credit or $35 toward Season Membership.",
+  },
+  {
+    requiredVerifiedReferrals: 10,
+    code: "TIER_10_PRO_30_DAY",
+    title: "10 Verified Friends",
+    rewardSummary: "30-Day GSE Pro Membership access.",
+  },
+] as const;
+
+export interface CanonicalEmailResult {
+  readonly ok: boolean;
+  readonly canonicalEmail: string | null;
+  readonly reason?:
+    | "invalid_email"
+    | "disposable_domain_blocked";
+}
+
+const GMAIL_DOMAINS = new Set(["gmail.com", "googlemail.com"]);
+const BASIC_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/**
+ * Canonicalize an email address so `alice+1@gmail.com` and `a.l.i.c.e@googlemail.com`
+ * map to `alice@gmail.com`, and reject disposable inbox providers.
+ */
+export function normalizeReferralEmail(rawEmail: string): CanonicalEmailResult {
+  const trimmed = (rawEmail ?? "").trim().toLowerCase();
+  if (!BASIC_EMAIL_RE.test(trimmed)) {
+    return { ok: false, canonicalEmail: null, reason: "invalid_email" };
+  }
+  const atIdx = trimmed.lastIndexOf("@");
+  let local = trimmed.slice(0, atIdx);
+  let domain = trimmed.slice(atIdx + 1);
+  if (!local || !domain || DISPOSABLE_EMAIL_DOMAINS.has(domain)) {
+    return {
+      ok: false,
+      canonicalEmail: null,
+      reason: DISPOSABLE_EMAIL_DOMAINS.has(domain) ? "disposable_domain_blocked" : "invalid_email",
+    };
+  }
+  const plusIdx = local.indexOf("+");
+  if (plusIdx > 0) {
+    local = local.slice(0, plusIdx);
+  }
+  if (GMAIL_DOMAINS.has(domain)) {
+    local = local.replace(/\./g, "");
+    domain = "gmail.com";
+  }
+  if (!local) {
+    return { ok: false, canonicalEmail: null, reason: "invalid_email" };
+  }
+  return { ok: true, canonicalEmail: `${local}@${domain}` };
+}
+
+export interface ReferralConversionAttempt {
+  readonly referrerEmail: string;
+  readonly refereeEmail: string;
+  readonly emailVerified: boolean;
+  readonly ipHash: string;
+  readonly occurredAtMs: number;
+}
+
+export interface ReferralEvaluationResult {
+  readonly counted: boolean;
+  readonly reason:
+    | "counted"
+    | "email_unverified_pending_double_opt_in"
+    | "invalid_referrer_email"
+    | "invalid_or_disposable_referee_email"
+    | "self_referral_blocked"
+    | "duplicate_referee_blocked"
+    | "ip_velocity_cap_exceeded";
+  readonly verifiedCount: number;
+  readonly unlockedMilestones: readonly ReferralMilestone[];
+}
+
+const DAY_MS = 86_400_000;
+
+export class InMemoryReferralRegistry {
+  private readonly refereeSeen = new Set<string>();
+  private readonly byReferrer = new Map<string, Set<string>>();
+  private readonly ipTimestamps = new Map<string, number[]>();
+  private readonly maxPerIp24h: number;
+
+  constructor(opts: { maxPerIp24h?: number } = {}) {
+    this.maxPerIp24h = opts.maxPerIp24h ?? 3;
+  }
+
+  recordAttempt(attempt: ReferralConversionAttempt): ReferralEvaluationResult {
+    const referrerNorm = normalizeReferralEmail(attempt.referrerEmail);
+    if (!referrerNorm.ok || !referrerNorm.canonicalEmail) {
+      return this.snapshot(null, false, "invalid_referrer_email");
+    }
+    const refereeNorm = normalizeReferralEmail(attempt.refereeEmail);
+    if (!refereeNorm.ok || !refereeNorm.canonicalEmail) {
+      return this.snapshot(
+        referrerNorm.canonicalEmail,
+        false,
+        "invalid_or_disposable_referee_email",
+      );
+    }
+    if (referrerNorm.canonicalEmail === refereeNorm.canonicalEmail) {
+      return this.snapshot(referrerNorm.canonicalEmail, false, "self_referral_blocked");
+    }
+    if (!attempt.emailVerified) {
+      return this.snapshot(
+        referrerNorm.canonicalEmail,
+        false,
+        "email_unverified_pending_double_opt_in",
+      );
+    }
+    if (this.refereeSeen.has(refereeNorm.canonicalEmail)) {
+      return this.snapshot(referrerNorm.canonicalEmail, false, "duplicate_referee_blocked");
+    }
+
+    const cutoff = attempt.occurredAtMs - DAY_MS;
+    const recentIp = (this.ipTimestamps.get(attempt.ipHash) ?? []).filter((ts) => ts >= cutoff);
+    if (recentIp.length >= this.maxPerIp24h) {
+      this.ipTimestamps.set(attempt.ipHash, recentIp);
+      return this.snapshot(referrerNorm.canonicalEmail, false, "ip_velocity_cap_exceeded");
+    }
+
+    recentIp.push(attempt.occurredAtMs);
+    this.ipTimestamps.set(attempt.ipHash, recentIp);
+    this.refereeSeen.add(refereeNorm.canonicalEmail);
+    const set = this.byReferrer.get(referrerNorm.canonicalEmail) ?? new Set<string>();
+    set.add(refereeNorm.canonicalEmail);
+    this.byReferrer.set(referrerNorm.canonicalEmail, set);
+
+    return this.snapshot(referrerNorm.canonicalEmail, true, "counted");
+  }
+
+  verifiedCountFor(referrerEmail: string): number {
+    const norm = normalizeReferralEmail(referrerEmail);
+    if (!norm.ok || !norm.canonicalEmail) return 0;
+    return this.byReferrer.get(norm.canonicalEmail)?.size ?? 0;
+  }
+
+  private snapshot(
+    canonicalReferrer: string | null,
+    counted: boolean,
+    reason: ReferralEvaluationResult["reason"],
+  ): ReferralEvaluationResult {
+    const verifiedCount = canonicalReferrer
+      ? (this.byReferrer.get(canonicalReferrer)?.size ?? 0)
+      : 0;
+    const unlockedMilestones = REFERRAL_MILESTONE_LADDER.filter(
+      (m) => verifiedCount >= m.requiredVerifiedReferrals,
+    );
+    return { counted, reason, verifiedCount, unlockedMilestones };
+  }
+}
+
+/**
+ * FTC 16 CFR § 255.5 compliant share copy: explicit material-connection disclosure
+ * appears BEFORE the referral URL so recipients read the incentive upfront.
+ */
+export function buildFtcCompliantShareCopy(
+  referralCode: string,
+  origin = "https://www.galaxysportsedge.com",
+): string {
+  const cleanCode = encodeURIComponent((referralCode || "demo").trim());
+  const cleanOrigin = origin.replace(/\/+$/, "");
+  return `I use Galaxy Sports Edge's free Promo EV and No-Vig math calculators (full disclosure: if 5 friends verify their email through my link, I earn a replacement-credit slate pass): ${cleanOrigin}/rewards?ref=${cleanCode}`;
+}
+
+/**
+ * Settle a 5-referral Credit-Back Replacement Slate Pass through the canonical
+ * `store-credit-ledger.ts` engine (`<= 0.00u` net -> 100% replacement credit or $35 upgrade credit).
+ */
+export async function settleReferralCreditBackPass(params: {
+  readonly referralAwardId: string;
+  readonly slateKey: string;
+  readonly equivalentPackPriceCents: number;
+  readonly choice: CreditChoice;
+  readonly plays: readonly PackPlayOutcome[];
+  readonly store: StoreCreditStore;
+  readonly now?: Date;
+}): Promise<SettlePackResult> {
+  return settlePack(
+    {
+      purchaseId: `referral_award_${params.referralAwardId}`,
+      slateKey: params.slateKey,
+      packPriceCents: params.equivalentPackPriceCents,
+      tier: "credit-back",
+      choice: params.choice,
+      plays: params.plays,
+      now: params.now,
+    },
+    params.store,
+  );
+}
+
+export { UPGRADE_CREDIT_CENTS };

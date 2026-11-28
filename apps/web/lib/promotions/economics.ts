@@ -29,17 +29,20 @@ const CASINO_HOLD = 0.045;
 const FREE_PLAY_CONVERSION = 0.7;
 const CASH_CONVERSION = 1.0;
 
-const QUALIFYING_AMOUNT =
-  /\b(?:bet|wager|stake|min(?:imum)?(?:\s+(?:bet|wager|deposit))?)\s+\$\s?[\d,]+(?:\.\d{2})?(?!\s*(?:bonus|match|welcome|free|back|credit))/gi;
-const QUALIFYING_DEPOSIT =
-  /\bdeposit\s+(?:at\s+least\s+)?\$\s?[\d,]+(?:\.\d{2})?\s*(?:,|\s+to\b|\s+and\b|\s+for\b|\s+get\b)/gi;
+const QUALIFYING_PREFIX =
+  /\b(?:bet|wager|stake|deposit|min(?:imum)?(?:\s+(?:bet|wager|deposit))?)\s+(?:at\s+least\s+)?\$\s?[\d,]+(?:\.\d{2})?(?!\s*(?:bonus|match|welcome|free|back|credit))/gi;
+const QUALIFYING_SUFFIX =
+  /\$\s?[\d,]+(?:\.\d{2})?\s+(?:min(?:imum)?\s+|qualifying\s+|initial\s+|first\s+)?(?:deposit|wager|bet|stake)\b(?!\s*(?:match|bonus|welcome|free|back|credit))/gi;
 const AMOUNT = /\$\s?([\d,]+(?:\.\d{2})?)/g;
-const ROLLOVER = /(\d{1,3})\s*(?:x|×|\*)\s*(?:rollover|playthrough|wagering|wager)/i;
-const NO_ROLLOVER = /\bno\s*(?:rollover|playthrough|wagering|wager)\b/i;
+const ROLLOVER_BEFORE = /(\d{1,3})\s*(?:x|×|\*)\s*(?:rollover|playthrough|wagering|wager)/i;
+const ROLLOVER_AFTER =
+  /\b(?:rollover|playthrough|wagering(?:\s+requirement)?)(?:\s*(?:of|:|is))?\s*(\d{1,3})\s*(?:x|×|\*)\b/i;
+const NO_ROLLOVER = /\b(?:no|zero|0x)\s*(?:rollover|playthrough|wagering|wager)\b/i;
+const MENTIONS_ROLLOVER = /\b(?:rollover|playthrough|wagering\s+requirement)\b/i;
 const UP_TO = /up to/i;
 
 function maxAmount(text: string): number | null {
-  const cleaned = text.replace(QUALIFYING_DEPOSIT, " ").replace(QUALIFYING_AMOUNT, " ");
+  const cleaned = text.replace(QUALIFYING_PREFIX, " ").replace(QUALIFYING_SUFFIX, " ");
   let best: number | null = null;
   for (const match of cleaned.matchAll(AMOUNT)) {
     const rawGroup = match[1];
@@ -54,9 +57,9 @@ function maxAmount(text: string): number | null {
 /**
  * Price an offer from its public summary text.
  *
- * Returns `null` when no bonus dollar amount is stated (qualifying wagers like "Bet $5" or "(min $10)" do not count
- * as bonus value). Constants match `docs/OFFERS.md` (`SPORTS_HOLD = 0.05`, `CASINO_HOLD = 0.045`, non-cash bonus
- * conversion `0.70`).
+ * Returns `null` when no bonus dollar amount is stated (qualifying wagers/deposits like "Bet $5", "$100 deposit", or
+ * "(min $10)" do not count as bonus value) or when rollover is mentioned without a parseable multiplier. Constants
+ * match `docs/OFFERS.md` (`SPORTS_HOLD = 0.05`, `CASINO_HOLD = 0.045`, non-cash bonus conversion `0.70`).
  */
 export function estimateOfferEv(summary: string): OfferEconomics | null {
   if (!summary || summary.trim().length === 0) return null;
@@ -64,9 +67,12 @@ export function estimateOfferEv(summary: string): OfferEconomics | null {
   const bonusUsd = maxAmount(summary);
   if (bonusUsd === null) return null;
 
-  const rolloverMatch = summary.match(ROLLOVER);
-  const explicitNoRollover = NO_ROLLOVER.test(summary) && !rolloverMatch;
-  const rollover = rolloverMatch?.[1] ? Math.max(1, Number(rolloverMatch[1])) : 1;
+  const rolloverRaw = summary.match(ROLLOVER_BEFORE)?.[1] ?? summary.match(ROLLOVER_AFTER)?.[1];
+  const explicitNoRollover = NO_ROLLOVER.test(summary) && !rolloverRaw;
+  if (!rolloverRaw && !explicitNoRollover && MENTIONS_ROLLOVER.test(summary)) {
+    return null;
+  }
+  const rollover = rolloverRaw ? Math.max(1, Number(rolloverRaw)) : 1;
   const effectiveRolls = explicitNoRollover ? 0 : rollover;
 
   const isCasino = /casino|slots|table games/i.test(summary);

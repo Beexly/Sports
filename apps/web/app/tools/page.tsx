@@ -93,6 +93,15 @@ const CALCULATORS = [
     accentBar: "bg-plasma",
     accentText: "text-plasma-glow",
   },
+  {
+    title: "Promo EV Calculator",
+    href: "/tools/promo-ev",
+    body: "Paste any bonus offer summary to compute expected value per $100 after subtracting playthrough hold across every rollover pass.",
+    when: "Before opting into a deposit bonus or rollover offer with fine-print wagering multiples.",
+    formula: "EV₁₀₀ = 100 × (conv − rolls × hold)",
+    accentBar: "bg-orbital-cyan",
+    accentText: "text-orbital-cyan",
+  },
 ] as const;
 
 const PRINCIPLES = [
@@ -125,7 +134,7 @@ export default function ToolsHubPage(): JSX.Element {
             </Reveal>
             <Reveal delay={90}>
               <h1 className="mt-4 font-display text-display-xl text-balance tracking-tight text-ion-white">
-                Seven tools. The formula on every result.
+                Eight tools. The formula on every result.
               </h1>
             </Reveal>
             <Reveal delay={180}>

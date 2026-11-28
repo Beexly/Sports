@@ -241,3 +241,32 @@ $ gh api repos/Beexly/gse-ml-service/pulls/1
 $ cd gse-ml-service && python3 -m pytest app/tests/test_pricing_api.py
 ERROR: file or directory not found: app/tests/test_pricing_api.py
 ```
+
+---
+
+## 5. WHAT CHANGED (`feat/offer-economics`, PR `#1311`)
+
+1. **Offer Economics (`apps/web/lib/promotions/economics.ts`, `apps/web/__tests__/promotion-offer-economics.test.ts`):**
+   - Excluded prefix/suffix qualifying stakes and deposits (`"Bet $5"`, `"Deposit $1,000, get a $500 bonus"`, `"$50 bonus with a $100 deposit"`, `"(min $10)"`), priced explicit `"no rollover"` at `0` rolls (`evPer100 = 100`), parsed bidirectional rollover clauses (`"35x rollover"` and `"rollover 35x"`), rejected unquantified rollover mentions (`null`), preserved `"take-if-cash"` on positive free-play offers, and matched `docs/OFFERS.md` holds (`0.05` sports, `0.045` casino, `0.70` non-cash conversion). `9/9` Vitest green.
+2. **Stateless Pricing Desk (`gse-ml-service/app/models/pricing.py`, `gse-ml-service/app/main.py`, `gse-ml-service/app/tests/test_pricing_api.py`):**
+   - Implemented `POST /price/quote` and `POST /price/period-line` (`0.500` ratio, `[0.481, 0.508]` band, EV-driven verdict, capped quarter-Kelly, no top-level `probability` key). `12/12` `pytest` green.
+3. **GSE Production Routes & Surface Fixes (`AGENT_BRIEF.md` Part 2 + `TASK-108`):**
+   - `S1`: Added token-gated `POST /api/ingest?pack=...` (`apps/web/app/api/ingest/route.ts`, `maxDuration = 60`, `{pack, rows, ms}`).
+   - `S2`: Updated `apps/web/middleware.ts` (`PROTECTED_ROUTES`: `/dashboard`, `/admin`, `/cockpit`, `/account`) to return `401` + `WWW-Authenticate` + `Cache-Control: no-store` to anonymous requests instead of `307`.
+   - `S4`: Redacted `lastSuccessAt`, `ageMinutes`, and `observedAt` on anonymous `GET /api/health`, moving scalar freshness timestamps behind `GET /api/health?detail=full` (`apps/web/app/api/health/route.ts`).
+   - `Feed & Panel`: Added `GET /api/intel/[sport]` (`60 s` cache, `200`-row cap), `GET /api/intel/edge` (`60 s` cache, `50`-row cap, fail-closed `503` when sidecar unavailable), and server-rendered `SharpHoldComparisonPanel` on `/ev`.
+4. **Bundle Repairs & Part 3 Capture Extensions (`intelligence/intel_plus_2026_11_27/engines/`):**
+   - Fixed `dataset.py` (`side = None` corruption removed; exact spread/total landings emit `"push"` class; `model_baseline.py` excludes `"push"` from binary Brier).
+   - Fixed inverted `home`/`away` participant alignment in `pinnacle.py` (`participants[0]['alignment'] == 'home'`), added `ncaaf`, `ncaab`, `soccer` league filters, excluded `(Bookings)`/`(Corners)` prop matchups, excluded `book_id = '15'` in `manufacture.py` (Law 4), and fit OLS skew + 95% CIs across `n = 238` (`moneyline`: `-0.1043`), `n = 244` (`spread`: `-0.0538`), and `n = 244` (`total`: `-0.0003`) game-sides (`engines/skew_fit_summary.json`, `LINE_MANUFACTURE.md`).
+   - Ran 6-snapshot 60 s Pinnacle loop (`pinnacle_snapshot_loop.py` -> `engines/pin_movement_summary.json`: `19,456` rows, `811` series `>= 6` snapshots, `0.493%` moved `>= 1` prob pt, `0.247%` moved `>= 3` prob pts).
+   - Extended `kalshi_periods.py` across `1Q-4Q`, `1I`, `F5` (`6,491` settled rows across `191` series in `period_train_summary.json`; `1,139` Q/inning sample in `engines/period_train.jsonl`; `DATA_TRAINING.md` updated).
+   - Built `dk_draftables.py` against unblocked `www.draftkings.com/lineup/getavailableplayers?draftGroupId=157066` (`399` active NFL Week 12 players in `fixtures/draftables_20261128.json`), fixed remaining-slot salary reservation in `dfs.py` so all 8/9 Classic slots (`DST` included) fill cleanly, added `dk_ownership.py` post-lock CSV parser, and added offline suites (`10/10` `tests/test_*.py` green).
+
+---
+
+## 6. WHAT IS STILL BROKEN (With Exact Reasons)
+
+1. **Standalone `Beexly/gse-ml-service` repo push (`HTTP 403`):** Standalone repository `Beexly/gse-ml-service` is outside this VM's attached GitHub App `<project_resources>` token scope (`403 Resource not accessible by integration`); identical verified code + `12/12` `pytest` tests are landed in monorepo `Beexly/Sports/gse-ml-service/`.
+2. **Unauthenticated DraftKings post-lock standings download (`HTTP 401`):** `https://www.draftkings.com/contest/exportfullstandingscsv/{contestId}` requires an authenticated DraftKings session cookie (`HTTP 401` anonymously); `dk_ownership.py` parses downloaded post-lock CSVs offline (`%Drafted` + `Lineup` reconstruction).
+3. **Live `https://www.galaxysportsedge.com` deployment awaits PR `#1311` merge:** Per `TASK-108` and `AGENTS.md` (`no merge to main without Motif`), changes remain on `feat/offer-economics` (`PR #1311`) until Motif/Garrett merges.
+

@@ -5,20 +5,21 @@ next role must do.
 
 ---
 
-## 2026-11-28 (`TASK-108` + `AGENT_BRIEF` Audit, Offer Economics Repair, Pricing Desk Sidecar, `/api/intel/edge`, & `GSE_FIXES` `S1`/`S2`/`S4`)
+## 2026-11-28 (`TASK-108` + `AGENT_BRIEF` Parts 1-3, Unified v6 Sync, Shin/Baker-McHale Sidecar, `/tools/promo-ev` & `/rewards`)
 
 - **What changed**:
   - Wrote and committed `docs/data-sources/research/2026-11-27/intel-plus/AUDIT_AGENT.md` BEFORE any code edits (`7ddd7bebd`), verifying all 8 falsifiable bundle checks plus `TASK-108` Step 1 suite outputs (`PR #1311` pre-fix `5 failed | 1 passed (6)`).
-  - Repaired `apps/web/lib/promotions/economics.ts` and `apps/web/__tests__/promotion-offer-economics.test.ts` on `feat/offer-economics` (`PR #1311`) to match `docs/OFFERS.md` (`0.05` sports hold, `0.045` casino hold, `0.70` non-cash conversion, qualifying-wager exclusion, explicit no-rollover handling, and compliance-dropped omission), bringing Vitest to `9/9` green with zero `tsc` errors.
-  - Added stateless pricing desk `gse-ml-service/app/models/pricing.py`, `POST /price/quote` + `POST /price/period-line` in `gse-ml-service/app/main.py`, and `gse-ml-service/app/tests/test_pricing_api.py`.
-  - Fixed `dataset.py` (`side=None` bug + Law-5 `"push"` class), fixed `pinnacle.py` `home`/`away` alignment, fit OLS 95% CI across `n=238..244` in `manufacture.py`, ran 6x60s Pinnacle snapshot loop (`pinnacle_snapshot_loop.py`), captured `6,491` settled period rows in `kalshi_periods.py`, built `dk_draftables.py` (`399` active W12 players) + `dk_ownership.py`, and added offline suites (`10/10` green).
-  - Landed `GSE_FIXES.md` `S1` (`apps/web/app/api/ingest/route.ts`), `S4` (`/api/health` timestamp redaction unless `?detail=full`), `S2` (`401` + `WWW-Authenticate` on unauthenticated `/admin`, `/dashboard`, `/cockpit`, `/account` in `apps/web/middleware.ts`), `/api/intel/edge`, `/api/intel/[sport]`, and server-rendered `SharpHoldComparisonPanel` on `/ev`.
+  - Synced `origin/feat/offer-economics` (`47d04a0e0`) and `origin/main` (`a3b722489` — Unified Engine v6 `score_dist_v2.py`, `market_fusion_v2.py`, `prop_calibration_v2.py`, `noon-window-guard.ts`, and `audit_epoch1_counterfactual_vs_v6.py`) cleanly into `feat/offer-economics`.
+  - Completed `apps/web/lib/promotions/economics.ts` and `apps/web/__tests__/promotion-offer-economics.test.ts` (`10/10` green) covering prefix/suffix qualifying deposits (`"Deposit $500 to get a $100 bonus"`, `"$50 bonus with a $100 deposit"`), reversed rollover (`"rollover 35x"`), unquantified rollover (`null`), explicit no-rollover (`0` rolls), and measured `0.05` / `0.045` holds.
+  - Extended `gse-ml-service/app/models/pricing.py` and `app/main.py` with Shin (1992) + Clarke-Kovalchik-Ingram (2017) Power de-vig, Baker-McHale (2013) estimation-uncertainty Kelly shrinkage, Pinnacle `limit_usd` liquidity cap, and native dual wire contract (`fair`/`two_way_prices`/`book_price`/`money_pct`/`ticket_pct` + `fair_prob`/`two_way_odds`/`posted_odds`) (`15/15` pytest green).
+  - Completed `AGENT_BRIEF.md` Part 3 `#1`-`#5`: `pinnacle_snapshot_loop.py` (`19,456` rows, `811` series `>= 6` snapshots, `0.493%` moved `>= 1` prob pt), `pinnacle.py` `home`/`away` alignment fix + `manufacture.py` OLS 95% CIs across `n=238..244`, `kalshi_periods.py` (`6,491` settled period rows across `191` series), `dfs.py` `DST` salary reservation + `dk_draftables.py` (`399` active W12 players) + `dk_ownership.py`, and updated `intel-plus` research docs (`10/10` offline suites green).
+  - Shipped Sprint 3 public `/tools/promo-ev` (`apps/web/app/tools/promo-ev/`), `/rewards` (`apps/web/app/rewards/`), double-opt-in FTC 16 CFR Part 255 referral engine (`apps/web/lib/referrals/referral-ladder.ts`) wired to `store-credit-ledger.ts`, and `/account` `401` + `WWW-Authenticate` in `apps/web/middleware.ts`.
 - **What was proven**:
-  - `promotion-offer-economics.test.ts` (`9/9`), `gse-ml-service/app/tests/test_pricing_api.py` (`12/12`), web Vitest suites, 10 offline `intel-plus` Python suites, strict 17-invariant pregame consistency gate, and 39/39 repo guardrails.
+  - `gse-ml-service/app/tests/test_pricing_api.py` (`15/15`), `intelligence/markets/tests/test_score_dist_fusion_and_prop_cal_v2.py`, 10 offline `intel-plus` suites, all web Vitest suites (`tsc --noEmit` 0 errors), strict 17-invariant pregame consistency gate, and 39/39 repo guardrails.
 - **What was NOT done**:
-  - Did NOT merge `PR #1311` (`Beexly/Sports`) to `main` per `TASK-108` ("Do not merge #1311 or #1 to main without Motif").
+  - Did NOT merge `PR #1311` (`Beexly/Sports`) or `PR #12` (`Beexly/agent-bus`) to `main` per `TASK-108` ("Do not merge #1311 or #1 to main without Motif").
 - **Next role must do**:
-  - Have Motif review and merge `PR #1311` (`feat/offer-economics`) when ready.
+  - Have Motif review and merge `PR #1311` (`feat/offer-economics`) and `Beexly/agent-bus#12` (`feat/skill-librarian-waves`) when ready.
 
 ---
 

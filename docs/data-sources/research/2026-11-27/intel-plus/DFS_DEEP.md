@@ -34,16 +34,21 @@ crude band-credit approximation, not a real rank simulation. It is labelled crud
 
 ## Where the real data still is
 
-- **Ownership before lock is inference.** DK publishes after lock. The correct source is post-lock contest
-  standings: pull them, parse the lineups, and ownership becomes a **label** instead of a salary proxy. That is the
-  single highest-value DFS capture outstanding.
-- **Projections.** DK ships a projection per draftable in some payloads; when absent, the draftables feed still gives
-  salary, position, team and roster slot, which is enough to model ownership from salary rank and team total.
-- **The draft pool itself** (`draftgroups/v1/{id}/draftables`) is CORS-blocked to a bare page fetch but present in
-  `window.mvcVars.draftables` on the draft route, so a browser-context read is the working path.
+- **Ownership before lock is inference.** DK publishes after lock. `engines/dk_ownership.py` parses post-lock contest
+  standings CSV exports (`%Drafted` column + `Lineup` slot fallback) and evaluates `dfs.estimate_ownership` MAE;
+  `www.draftkings.com/contest/exportfullstandingscsv/{id}` returns `HTTP 401` without an authenticated DK session
+  cookie, so post-lock CSV ingestion runs from an authenticated export.
+- **Projections & live Week 12 pool (`DraftGroupId 157066`).** `engines/dk_draftables.py` pulls the real unblocked
+  9-game NFL Week 12 Sunday Main Slate pool from `www.draftkings.com/lineup/getavailableplayers?draftGroupId=157066`
+  (`480` raw players -> `399` active draftables after excluding `81` `OUT`/`IR`/disabled entries -> saved to
+  `engines/fixtures/draftables_20261128.json`, `63,362` B).
 
 ## Honest state of this engine
 
-Runs and is tested (4 tests) on a fixture pool. It has not yet been driven by a real draftable payload, so the
-volatility constants are conventional rather than fitted, and `roi()` is approximate. Both are named here so nobody
-quotes its output as settled.
+Runs and is tested offline (`test_dfs.py` 6, `test_dfs_metrics.py` 4, `test_dk_and_snapshot.py` 5) and executed over
+the real Week 12 `DraftGroupId 157066` pool (`max_per_team=3`, `$50,000` cap):
+- `dfs.py` 8-slot (`QB,RB,RB,WR,WR,TE,FLEX,DST`): `$49,900/$50,000`, `proj 144.1`, `est-own 10.9%`, `lev 0.99`.
+- `dfs.py` 9-slot DK Classic (`QB,RB,RB,WR,WR,WR,TE,FLEX,DST`): `$50,000/$50,000`, `proj 138.3`, `est-own 10.2%`.
+- `dfs_metrics.py` (`10` lineups, `2,000` sims, `field 147,058` matching Contest `198107824`): median 99th-percentile
+  ceiling `283.3`, best `300.8`. Volatility constants remain conventional (`VOL`) and `roi()` remains a band-credit
+  approximation.

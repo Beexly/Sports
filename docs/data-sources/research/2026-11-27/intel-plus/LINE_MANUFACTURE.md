@@ -35,8 +35,15 @@ This is the step the public never sees and the one that makes the line move. A b
 needs equal *money*, so it shades toward the side that money is on. Ticket share and money share diverge, and the
 divergence is the skew instruction: 42 sides in the capture carry a >=40-point money-over-ticket gap.
 
-Fitted on the joinable sample, a 10-point money-over-ticket gap moves the posted line **~1.6 points away from
-fair** (`manufacture.py --fit`, slope -0.167; n=8, thin - the join needs more same-day overlap to tighten it).
+Fitted across **238-244 distinct same-window game-sides** (`manufacture.py --fit --reproduce`, `book_id != '15'` so
+fair value never comes from the book being beaten, after fixing an inverted `participants[0]`/`participants[1]`
+`home`/`away` alignment in `pinnacle.py` that previously restricted the join to `n=8` rematch collisions):
+
+| market | joinable game-sides (`n`) | OLS slope per gap pt | 95% CI on slope | intercept | median repro AE | read for a +10 pt money-over-ticket gap |
+|---|---|---|---|---|---|---|
+| `moneyline` | `238` | `-0.1043` prob pts | `[-0.2088, +0.0002]` | `+2.614` prob pts | `3.332` prob pts | `~1.04` prob pts vs fair (`+2.61` intercept = soft-book half-hold) |
+| `spread` | `244` | `-0.0538` pts | `[-0.1096, +0.0020]` | `-0.002` pts | `0.748` pts | `~0.54` pts shade on the spread (`~1/3` of the noisy `n=8` `-0.167` fit) |
+| `total` | `244` | `-0.0003` pts | `[-0.0473, +0.0467]` | `-0.693` pts | `0.893` pts | `~0.00` pts (totals move on sharp steam, not public ticket/money splits) |
 
 Skew is bounded. It runs until the liability the book is willing to carry is full, then the number is pulled or the
 limits are cut - which is why the biggest gaps sit on the least liquid markets.
@@ -60,14 +67,20 @@ The correlation surface is implicit in the simulator. See `ENGINES_PATENTS.md`.
 ## What this gives us
 
 1. Reproduce the whole stack in code instead of guessing: `manufacture.py` computes fair -> hold -> skew and reports
-   its error against the real posted line.
+   its error against the real posted line (`engines/skew_fit_summary.json`).
 2. Attack where the constant is thinnest: periods inherit a 0.500 scaling error.
 3. Read the skew as intent, not as information: a 40-point money gap is liability, and fading it is fading a book
    balancing a book, not a book that knows something.
 
 ## 6. How often the sharp number actually moves
 
-Two snapshots of the Pinnacle board **327 s apart**: 7,504 series with >=2 observations, **41** moved >=1 probability
-point, **8** moved >=3, median absolute move **0.00**. Sharp prices are event-driven, not clock-driven - a static
-number is the normal state, and a 3-point move inside six minutes is the tail worth reacting to. That is the base
-rate any steam model has to beat before its alarms mean anything.
+- **Original 2-snapshot baseline (`327 s` apart):** `7,504` series with `>= 2` observations, **41** moved `>= 1`
+  probability point (`0.546 %`), **8** moved `>= 3` (`0.107 %`), median absolute move **0.00**.
+- **Extended 6-snapshot 60 s loop (`pinnacle_snapshot_loop.py --snapshots 6 --interval 60`, `engines/pin_movement_summary.json`):**
+  `19,456` rows across `6` timestamps (`318 s` median span) and **811** series with all `>= 6` snapshots across `nba`,
+  `nfl`, and `nhl`: **4** moved `>= 1` probability point (**0.493 %**), **2** moved `>= 3` (**0.247 %**), median and p90
+  net absolute move **0.0000** prob pts.
+
+Sharp prices are event-driven, not clock-driven - a static number is the normal state across six 1-minute polls, and a
+3-point move inside six minutes (`~0.25 %` of series) is the tail worth reacting to. That is the base rate any steam
+model has to beat before its alarms mean anything.

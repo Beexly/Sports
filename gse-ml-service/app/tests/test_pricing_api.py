@@ -108,3 +108,52 @@ def test_pricing_endpoints_return_503_when_module_unavailable(monkeypatch: pytes
     monkeypatch.setitem(main._IMPORT_ERRORS, "pricing", "pricing import disabled")
     assert client.post("/price/quote", json={"fair_prob": 0.5}).status_code == 503
     assert client.post("/price/period-line", json={"full_game_line": 44.0}).status_code == 503
+
+
+def test_quote_shin_and_power_devig_handle_favorite_longshot_asymmetry() -> None:
+    mult = client.post("/price/quote", json={"two_way_odds": [-300, 240], "devig_method": "multiplicative"}).json()
+    shin = client.post("/price/quote", json={"two_way_odds": [-300, 240], "devig_method": "shin"}).json()
+    power = client.post("/price/quote", json={"two_way_odds": [-300, 240], "devig_method": "power"}).json()
+    # Shin and Power assign more overround to the +240 longshot than linear multiplicative devig,
+    # so the heavy favorite (-300) fair probability is slightly higher under Shin/Power.
+    assert shin["fair_prob"] > mult["fair_prob"]
+    assert power["fair_prob"] > mult["fair_prob"]
+    assert shin["devig_method"] == "shin"
+    assert power["devig_method"] == "power"
+
+
+def test_quote_baker_mchale_shrinkage_and_pinnacle_limit_cap() -> None:
+    certain = client.post("/price/quote", json={"fair_prob": 0.60, "posted_odds": -110, "prob_se": 0.0}).json()
+    uncertain = client.post("/price/quote", json={"fair_prob": 0.60, "posted_odds": -110, "prob_se": 0.08}).json()
+    assert 0.0 < uncertain["kelly"] < certain["kelly"]
+
+    wide_limit = client.post(
+        "/price/quote",
+        json={"fair_prob": 0.80, "posted_odds": 120, "kelly_cap": 0.05, "limit_usd": 1000.0},
+    ).json()
+    tight_limit = client.post(
+        "/price/quote",
+        json={"fair_prob": 0.80, "posted_odds": 120, "kelly_cap": 0.05, "limit_usd": 250.0},
+    ).json()
+    assert wide_limit["kelly"] == 0.05
+    assert tight_limit["kelly"] == pytest.approx(0.0125, abs=1e-6)
+
+
+def test_quote_canonical_wire_contract_fields() -> None:
+    resp = client.post(
+        "/price/quote",
+        json={
+            "fair": 0.58,
+            "book_price": -102,
+            "hold": 0.045,
+            "money_pct": 65.0,
+            "ticket_pct": 45.0,
+        },
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["fair"] == pytest.approx(0.58, abs=1e-6)
+    assert body["fair_prob"] == pytest.approx(0.58, abs=1e-6)
+    assert body["verdict"] == "bet"
+    assert body["kelly_fraction"] == body["kelly"] > 0.0
+
