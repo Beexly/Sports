@@ -39,6 +39,18 @@ output or reference text, **BLOCKED** = cannot run from this box and the reason 
 | `parlay_corr.py` | realised joint vs independence per leg pair | RUNS |
 | `model_baseline.py` | logistic baseline scored against the market | RUNS |
 | `dfs.py` | DFS optimiser, ranked leverage, exposure cap | RUNS |
+| `dfs_metrics.py` | ceilings, duplication, portfolio spread | RUNS |
+| `playerprops.py` | nine-book prop capture + per-book softness | RUNS |
+| `props_scan.py` | calibrated prop edge list, any league | RUNS |
+| `prop_calib.py` | prop reliability, ECE, Platt fit | RUNS |
+| `prop_price.py` | apply the prop correction to a price | RUNS |
+| `distmodel.py`, `games.py` | rate-based pricing from harvested scores | RUNS |
+| `fuse.py` | per-sport model/market fusion, validated settings | RUNS |
+| `model_v2.py`, `model_permarket.py`, `model_persport.py` | richer features, per-markets, per-sport | RUNS |
+| `backtest.py`, `folds.py`, `staking.py`, `ruin.py` | money tests: ROI, stability, sizing, ruin | RUNS |
+| `clv.py`, `clv_loop.py` | closing-line value, scheduled | RUNS |
+| `pipeline.py` | one entry point, run manifest, per-stage exit codes | RUNS |
+| `offers.py`, `customers.py`, `opens.py`, `bettingpros.py` | promos, install base, opens, external models | RUNS |
 | `move_detect_v2.py` | steam detection + calibration | RUNS |
 | `arb.py`, `caesars_break.py`, `lip_optimize.py`, `poly_rebate_optimize.py` | edge scanners | RUNS |
 | `waf_bypass.py` | per-book working invocation | RUNS |
