@@ -48,3 +48,32 @@ The model's advantage over the market collapses from **0.0145 Brier points to 0.
 like skill was vig removal. It is still ahead, and the gap weights stay negative (−0.83), so the signal is real — but
 this is the number to quote, not 0.0145. A model that cannot beat 0.2448 is not beating the market, it is
 rediscovering it.
+
+## Corpus 5,852 — the edge is college, and the gap sign flips
+
+Backfill took the corpus from 3,510 to **5,852 labelled rows** (splits 607,218; balance 2,933/2,919). Re-scored
+against de-vigged fair on a 2,658-row holdout:
+
+| | market | model |
+|---|---|---|
+| Brier | 0.2486 | **0.2449** |
+| hit | **0.563** | 0.556 |
+
+Brier edge widened to **0.0037**, but directional hit is now *below* the market — the model is better calibrated and
+no better at picking. And the money-gap weight **flipped from −0.83 to +0.15**: the "fade the money" read was an
+NBA/NHL artefact, not a law. College money behaves the other way.
+
+Per sport, same fit, same holdout:
+
+| sport | n | model Brier | market Brier | verdict |
+|---|---|---|---|---|
+| NCAAF | 714 | 0.2531 | 0.2667 | model wins by **0.0136** |
+| NHL | 894 | 0.2459 | 0.2486 | model wins by 0.0027 |
+| NFL | 132 | 0.2463 | 0.2460 | level |
+| NBA | 882 | 0.2386 | 0.2370 | model **loses** by 0.0016 |
+
+**College football is where the whole edge lives.** NBA is the sharpest market on the board and the model does not
+beat it. That inverts the deployment order: play the model on NCAAF, keep NBA on the market, and stop quoting a
+single blended number as if it applied to both.
+
+ECE 0.0186; skill still concentrates at the extremes (0.0–0.2: 0.2411 vs 0.3058; 0.8–1.0: 0.2282 vs 0.2828).
