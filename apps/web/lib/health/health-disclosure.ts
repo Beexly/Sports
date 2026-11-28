@@ -39,15 +39,13 @@
  *     (post-deploy-smoke.mjs, synthetic-monitoring-runner.mjs, Sentinel).
  *   • `deployment.sha` — already public in `/api/ops/public-surface-truth`'s
  *     anonymous branch, and launch-preflight/impeccable-probe compare against it.
- *   • `checks[].status` / `.ageMinutes` / `.lastSuccessAt` — the black-box
- *     freshness contract `scripts/prod-probe.mjs`'s `validateIngestionFreshness`
- *     asserts (`status === "ok"`, numeric `ageMinutes`, string `lastSuccessAt`)
- *     and `scripts/ops/impeccable-probe.mjs`'s ingestion-age invariant. These
- *     are bounded scalars, not free text.
- *   • `capabilities[].status` / `.observedAt` / `.evidence` — `launch-preflight.mjs`
- *     reads the settlement capability's status anonymously. A bare enum is a far
- *     smaller disclosure than the sentence explaining it, and it keeps the
- *     existing external contract intact.
+ *   • `checks[].status` and `capabilities[].status` / `.evidence` — bare health
+ *     enums stay public (`detail: "public"`) for `launch-preflight.mjs` and
+ *     anonymous synthetic monitors. Scalar freshness timestamps (`ageMinutes`,
+ *     `lastSuccessAt`, `observedAt`) are omitted on anonymous requests (S4) so
+ *     unauthenticated scrapers cannot time cache refreshes, and are returned only
+ *     when `?detail=full` is authenticated via `INGEST_TOKEN`, `CRON_SECRET`, or
+ *     an operator session (`scripts/prod-probe.mjs`, `scripts/ops/impeccable-probe.mjs`).
  *
  * ALLOWLIST, NOT DENYLIST. Both functions rebuild the object field by field
  * from a fixed list of known-safe keys. A field added to `HealthCheck` or

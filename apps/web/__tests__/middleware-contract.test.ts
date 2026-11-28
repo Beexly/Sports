@@ -26,10 +26,15 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-function reqTo(path: string, opts: { cookie?: string } = {}): NextRequest {
-  return new NextRequest(`https://gse.test${path}`, {
-    headers: opts.cookie ? { cookie: opts.cookie } : {},
-  });
+function reqTo(
+  path: string,
+  opts: { cookie?: string; accept?: string; secFetchMode?: string } = {},
+): NextRequest {
+  const headers: Record<string, string> = {};
+  if (opts.cookie) headers["cookie"] = opts.cookie;
+  if (opts.accept) headers["accept"] = opts.accept;
+  if (opts.secFetchMode) headers["sec-fetch-mode"] = opts.secFetchMode;
+  return new NextRequest(`https://gse.test${path}`, { headers });
 }
 
 function isUnauthorizedChallenge(
@@ -53,13 +58,22 @@ function isAuthBlockedOrRedirected(
 }
 
 describe("middleware route protection", () => {
-  it("answers 401 with WWW-Authenticate on an unauthenticated request to /dashboard, /admin, /cockpit, and /account (S2)", () => {
+  it("answers 401 with WWW-Authenticate on unauthenticated non-HTML requests while preserving 307 redirect on HTML browser navigations (S2)", () => {
     for (const path of ["/dashboard", "/admin", "/cockpit", "/account"]) {
-      const res = middleware(reqTo(path));
+      const probeRes = middleware(reqTo(path, { accept: "application/json" }));
       expect(
-        isUnauthorizedChallenge(res),
-        `${path} must answer 401 with WWW-Authenticate instead of a blind 307`,
+        isUnauthorizedChallenge(probeRes),
+        `${path} non-HTML probe must answer 401 with WWW-Authenticate`,
       ).toBe(true);
+
+      const htmlRes = middleware(
+        reqTo(path, { accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" }),
+      );
+      expect(htmlRes.status, `${path} HTML browser navigation must 307 redirect`).toBe(307);
+      const location = htmlRes.headers.get("location") ?? "";
+      const locUrl = new URL(location);
+      expect(locUrl.pathname).toBe("/auth/signin");
+      expect(locUrl.searchParams.get("callbackUrl")).toBe(path);
     }
   });
 

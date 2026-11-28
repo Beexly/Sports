@@ -5,7 +5,7 @@ Every number in this pack traces to a live response captured on 2026-11-27 betwe
 | artefact | source |
 |---|---|
 | `settlement_audit.csv` | `api.elections.kalshi.com/trade-api/v2/series?status=open` + `/series/{ticker}` `settlement_sources`, each URL probed once |
-| `ladders.db` | `…/events/{ticker}?with_nested_markets=true` + `…/markets/{ticker}/orderbook`; Polymarket `clob.polymarket.com/book` |
+| `ladders.db` | `.../events/{ticker}?with_nested_markets=true` + `.../markets/{ticker}/orderbook`; Polymarket `clob.polymarket.com/book` |
 | `odds.db` | `www.betus.com.pa/sportsbook/{sport}/` rendered HTML |
 | `tape.db` | same endpoints at 4-5 s cadence |
 | `hold.csv` | derived from `tape.db` bid/ask per market |

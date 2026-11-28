@@ -157,3 +157,42 @@ def test_quote_canonical_wire_contract_fields() -> None:
     assert body["verdict"] == "bet"
     assert body["kelly_fraction"] == body["kelly"] > 0.0
 
+
+def test_fair_and_prices_together_are_rejected_with_422() -> None:
+    res = client.post(
+        "/price/quote",
+        json={"fair": 0.55, "two_way_prices": [-110, -110], "book_price": -105},
+    )
+    assert res.status_code == 422
+    res_legacy = client.post(
+        "/price/quote",
+        json={"fair_prob": 0.55, "two_way_odds": [-110, -110], "posted_odds": -105},
+    )
+    assert res_legacy.status_code == 422
+
+
+def test_health_reports_pricing_desk_without_admitting_to_consensus(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    ok_body = client.get("/health").json()
+    assert ok_body["status"] == "ok"
+    assert "pricing" in ok_body["desks"]
+    assert ok_body["desks"]["pricing"]["importable"] is True
+    assert ok_body["desks"]["pricing"]["returns_probability"] is False
+    assert "pricing" not in ok_body["consensus_eligible"]
+
+    monkeypatch.setattr(main, "pricing_module", None)
+    monkeypatch.setitem(main._IMPORT_ERRORS, "pricing", "pricing import disabled")
+    deg_body = client.get("/health").json()
+    assert deg_body["status"] == "degraded"
+    assert deg_body["desks"]["pricing"]["importable"] is False
+    assert "pricing import disabled" in deg_body["desks"]["pricing"]["import_error"]
+
+
+def test_non_positive_limit_usd_zeroes_kelly_and_rejects_invalid_quote() -> None:
+    from app.models.pricing import baker_mchale_kelly, quote_market
+
+    assert baker_mchale_kelly(0.60, 2.0, limit_usd=0.0) == 0.0
+    assert baker_mchale_kelly(0.60, 2.0, limit_usd=-50.0) == 0.0
+    with pytest.raises(ValueError, match="limit_usd"):
+        quote_market(fair_prob=0.55, posted_odds=-105, limit_usd=0.0)

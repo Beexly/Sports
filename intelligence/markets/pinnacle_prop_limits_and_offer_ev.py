@@ -18,7 +18,7 @@ PINNACLE_SCORING_PROP_LIMIT_USD = 250.0
 PINNACLE_VOLUME_PROP_LIMIT_USD = 1000.0
 
 SPORTS_HOLD = 0.05
-CASINO_HOLD = 0.065
+CASINO_HOLD = 0.045
 BONUS_CONVERSION = 0.70
 CASH_CONVERSION = 1.00
 
@@ -81,17 +81,28 @@ PER_SPORT_EMPIRICAL_REGIME: Dict[str, Dict[str, Any]] = {
 }
 
 _AMOUNT_RE = re.compile(r"\$\s?([\d,]+(?:\.\d{2})?)")
-_QUAL_STAKE_RE = re.compile(
-    r"\b(?:bet|wager|stake|place|min(?:imum)?(?:\s+deposit|\s+bet|\s+wager)?)\s+\$\s?[\d,]+(?:\.\d{2})?",
+_QUAL_PREFIX_RE = re.compile(
+    r"\b(?:bet|wager|stake|place|deposit|min(?:imum)?\.?(?:\s+(?:bet|wager|deposit))?)(?:\s*(?:of|:))?\s+(?:at\s+least\s+)?\$\s?[\d,]+(?:\.\d{2})?(?!\s*(?:bonus|match|welcome|free|back|credit))",
     re.I,
 )
-_QUAL_DEP_RE = re.compile(
-    r"\bdeposit\s+(?:at\s+least\s+)?\$\s?[\d,]+(?:\.\d{2})?\s*(?:,|\s+to\b|\s+and\b|\s+for\b|\s+get\b)",
+_QUAL_SUFFIX_RE = re.compile(
+    r"\$\s?[\d,]+(?:\.\d{2})?\s+(?:min(?:imum)?\.?\s+|qualifying\s+|initial\s+|first\s+)?(?:deposit|wager|bet|stake)\b(?!\s*(?:match|bonus|welcome|free|back|credit))",
     re.I,
 )
-_ROLLOVER_RE = re.compile(r"(\d{1,3})\s*(?:x|\*)\s*(?:rollover|playthrough|wagering|wager)", re.I)
+_ROLLOVER_BEFORE_RE = re.compile(
+    r"(?<![\d.])(\d{1,5}(?:\.\d+)?)\s*(?:x|\u00d7|\*)\s*(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?)\b",
+    re.I,
+)
+_ROLLOVER_AFTER_RE = re.compile(
+    r"\b(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?)(?:\s*(?:of|:|is))?\s*(?<![\d.])(\d{1,5}(?:\.\d+)?)\s*(?:x|\u00d7|\*)(?!\w)",
+    re.I,
+)
 _NO_ROLLOVER_RE = re.compile(
-    r"\b(?:no|zero|0\s*(?:x|\*)?)\s+(?:rollover|playthrough|wagering|wager)\b",
+    r"\b(?:no|zero|(?<![\d.])0(?:\.0+)?\s*(?:x|\u00d7|\*))\s*(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?)\b",
+    re.I,
+)
+_MENTIONS_ROLLOVER_RE = re.compile(
+    r"\b(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?)\b",
     re.I,
 )
 
@@ -245,7 +256,7 @@ def estimate_offer_ev_py(summary: str) -> Optional[Dict[str, Any]]:
     """Python parity twin of `apps/web/lib/promotions/economics.ts` (`estimateOfferEv`)."""
     if not summary or not summary.strip():
         return None
-    cleaned = _QUAL_STAKE_RE.sub(" ", _QUAL_DEP_RE.sub(" ", summary))
+    cleaned = _QUAL_SUFFIX_RE.sub(" ", _QUAL_PREFIX_RE.sub(" ", summary))
     amounts = [
         float(m.group(1).replace(",", ""))
         for m in _AMOUNT_RE.finditer(cleaned)
@@ -255,17 +266,24 @@ def estimate_offer_ev_py(summary: str) -> Optional[Dict[str, Any]]:
         return None
     bonus_usd = max(amounts)
 
-    explicit_no_roll = bool(_NO_ROLLOVER_RE.search(summary))
-    roll_match = None if explicit_no_roll else _ROLLOVER_RE.search(summary)
-    parsed_roll = int(roll_match.group(1)) if roll_match else None
-    zero_roll = explicit_no_roll or (parsed_roll == 0)
-    rollover = parsed_roll if (parsed_roll is not None and parsed_roll > 0) else 1
-    eff_rolls = 0 if zero_roll else rollover
+    roll_match = _ROLLOVER_BEFORE_RE.search(summary) or _ROLLOVER_AFTER_RE.search(summary)
+    parsed_raw = float(roll_match.group(1)) if roll_match else None
+    parsed_roll: Optional[Any] = (
+        int(parsed_raw) if (parsed_raw is not None and parsed_raw.is_integer()) else parsed_raw
+    )
+    explicit_no_roll = (parsed_roll == 0) or (
+        parsed_roll is None and bool(_NO_ROLLOVER_RE.search(summary))
+    )
+    if parsed_roll is None and not explicit_no_roll and _MENTIONS_ROLLOVER_RE.search(summary):
+        return None
+
+    rollover: Any = 0 if explicit_no_roll else (parsed_roll if parsed_roll is not None else 1)
+    eff_rolls = float(rollover)
 
     is_casino = bool(re.search(r"casino|slots|table games", summary, re.I))
     hold_used = CASINO_HOLD if is_casino else SPORTS_HOLD
     is_free_play = bool(re.search(r"free bet|free play|bonus bet|site credit", summary, re.I))
-    is_cash = (not is_free_play) and (bool(re.search(r"\bcash\b", summary, re.I)) or zero_roll)
+    is_cash = bool(re.search(r"\bcash\b", summary, re.I)) or (explicit_no_roll and not is_free_play)
     conv = CASH_CONVERSION if is_cash else BONUS_CONVERSION
 
     ev_per_100 = round((conv - eff_rolls * hold_used) * 100.0, 2)

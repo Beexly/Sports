@@ -445,3 +445,109 @@ def test_7_unified_spine_rules_117_to_119_integration() -> None:
     )
     assert "v6_calibration_and_fusion_guard" in play
     assert play["v6_calibration_and_fusion_guard"]["schema"] == "gse.v6_calibration_fusion_guard.v1"
+
+
+def test_8_redteam_regression_guards_nba_grid_prop_sum_push_and_spine_vetoes() -> None:
+    """Regression suite locking in all Round-1 Blind Refuter mathematical & spine fixes."""
+    from intelligence.engine.canonical_unified_engine import evaluate_play_on_canonical_spine
+    from scripts.ops.audit_epoch1_counterfactual_vs_v6 import run_three_ledger_epoch_audit
+
+    # 1. NBA total grid offset (totals=100..340): expected_total ~ 226.97 vs line 226.0 must sit near ~0.52, not 7e-11
+    nba = nba_pace_ot_dist(mu_margin=3.0, mu_total=224.0, home_spread=-3.5, total_line=226.0)
+    assert 0.45 < nba["p_over"] < 0.60
+    assert abs((nba["p_over"] + nba["p_under"]) - 1.0) < 1e-12
+
+    # 2. SportsbookTwoWayPropCalibrator two-way sum == 1.0 even when settled_boxscore_n >= 1000 unlocks b != 0
+    sb_unlocked = SportsbookTwoWayPropCalibrator(
+        a=0.884, b=-0.25, settled_boxscore_n=1500, min_settled_for_intercept=1000
+    )
+    assert sb_unlocked.mode == "FULL_LOGIT_TEMP_INTERCEPT"
+    pair_unlocked = sb_unlocked.calibrate_two_way(0.62, 0.38, market_family="SPORTSBOOK_TWO_WAY")
+    assert abs((pair_unlocked["p_over"] + pair_unlocked["p_under"]) - 1.0) < 1e-12
+
+    # 3. fit_from_settled_boxscores with n < 1000 fits b=0 in every OOF fold (0.50 input -> exact 0.2500 OOF Brier)
+    n_small = 240
+    probs_half = np.full(n_small, 0.50, dtype=np.float64)
+    outcomes_imb = np.array([1 if i % 4 == 0 else 0 for i in range(n_small)], dtype=np.int64)
+    dates_iso = [(date(2026, 9, 1) + timedelta(days=i // 4)).isoformat() for i in range(n_small)]
+    fitted_sb = SportsbookTwoWayPropCalibrator(min_settled_for_intercept=1000)
+    meta = fitted_sb.fit_from_settled_boxscores(probs_half, outcomes_imb, dates_iso)
+    assert fitted_sb.effective_b == 0.0
+    assert abs(meta["oof_brier"] - 0.25) < 1e-9
+
+    # 4. purge_days=0.0 strictly excludes same-day boundary games from training fold
+    base_d = date(2026, 10, 1)
+    boundary_recs = []
+    for k in range(60):
+        d_str = (base_d + timedelta(days=k // 2)).isoformat()
+        boundary_recs.append(
+            {
+                "date_iso": d_str,
+                "p_market_shin": 0.50,
+                "p_dist_cal": 0.65,
+                "outcome": 1 if k >= 40 else 0,
+                "starter_confirmed": True,
+            }
+        )
+    wf_zero_purge = fit_nested_walkforward_fusion(boundary_recs, sport="NHL", purge_days=0.0)
+    assert wf_zero_purge["n_oof"] > 0
+
+    # 5. Law-5 push settles at 0.0u (never -1.0u loss) in Three-Ledger Epoch Audit
+    push_audit = run_three_ledger_epoch_audit(
+        [
+            {
+                "game_id": "G_PUSH",
+                "date_iso": "2026-10-18",
+                "sport": "NFL",
+                "matchup": "KC@BUF",
+                "market": "SPREAD",
+                "selection": "KC -3.0",
+                "american_odds": -110.0,
+                "p_raw": 0.62,
+                "market_fair_prob": 0.54,
+                "outcome": "push",
+                "result": "PUSH",
+                "starter_confirmed": True,
+            },
+            {
+                "game_id": "G_WIN",
+                "date_iso": "2026-10-25",
+                "sport": "NFL",
+                "matchup": "DET@GB",
+                "market": "SPREAD",
+                "selection": "DET -2.5",
+                "american_odds": 100.0,
+                "p_raw": 0.60,
+                "market_fair_prob": 0.53,
+                "outcome": 1,
+                "starter_confirmed": True,
+            },
+        ],
+        n_bootstrap=50,
+    )
+    assert push_audit["ledger_1_epoch1_legacy_archive"]["pushes"] == 1
+    assert push_audit["ledger_1_epoch1_legacy_archive"]["losses"] == 0
+    assert push_audit["ledger_1_epoch1_legacy_archive"]["net_units"] == 1.0
+
+    # 6. Canonical spine blocks unconfirmed-starter injury shock & inside-4.09%-hold props via vetoes
+    shocked_play = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_NYG_DAL",
+            "away_team": "NYG",
+            "home_team": "DAL",
+            "gameday": "2026-11-29",
+            "matchup": "NYG@DAL",
+            "market": "SPREAD",
+            "selection": "NYG +6.5",
+            "candidate_side": "AWAY",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.72,
+            "p_dist_raw": 0.74,
+            "fusion_weight": 0.40,
+            "starter_confirmed": False,
+        }
+    )
+    assert shocked_play["approved"] is False
+    assert "RULE_118_UNCONFIRMED_STARTER_INJURY_SHOCK_SHRINK_TO_MARKET" in shocked_play["v6_calibration_and_fusion_guard"]["vetoes"]
+

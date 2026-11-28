@@ -5,14 +5,14 @@
  * `@/lib/billing/store-credit-ledger` (`settlePack`, `UPGRADE_CREDIT_CENTS`).
  *
  * Compliance guarantees:
- * 1. FTC 16 CFR Part 255 (§ 255.5 Material Connections): `buildFtcCompliantShareCopy`
+ * 1. FTC 16 CFR Part 255 (Section 255.5 Material Connections): `buildFtcCompliantShareCopy`
  *    places an explicit material-connection disclosure BEFORE the referral link.
  * 2. Zero win-rate or outcome claims: the 5-referral milestone awards a contractual
  *    Credit-Back Replacement Slate Pass (`<= 0.00u` net -> 100% replacement slate
  *    credit or $35 Season Membership upgrade credit via `store-credit-ledger.ts`).
  * 3. Strict anti-fraud gate: double-opt-in email verification required, Gmail/Googlemail
- *    dot and `+alias` canonicalization, disposable-domain blocklist, self-referral block,
- *    and per-IP 24-hour velocity cap.
+ *    dot and `+alias` canonicalization, disposable-domain + subdomain blocklist,
+ *    trailing DNS dot stripping, self-referral block, and monotonic per-IP 24-hour velocity cap.
  */
 
 import {
@@ -88,35 +88,47 @@ export const REFERRAL_MILESTONE_LADDER: readonly ReferralMilestone[] = [
 export interface CanonicalEmailResult {
   readonly ok: boolean;
   readonly canonicalEmail: string | null;
-  readonly reason?:
-    | "invalid_email"
-    | "disposable_domain_blocked";
+  readonly reason?: "invalid_email" | "disposable_domain_blocked";
 }
 
 const GMAIL_DOMAINS = new Set(["gmail.com", "googlemail.com"]);
 const BASIC_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function isDisposableEmailDomain(domain: string): boolean {
+  if (DISPOSABLE_EMAIL_DOMAINS.has(domain)) return true;
+  for (const blocked of DISPOSABLE_EMAIL_DOMAINS) {
+    if (domain.endsWith(`.${blocked}`)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /**
- * Canonicalize an email address so `alice+1@gmail.com` and `a.l.i.c.e@googlemail.com`
- * map to `alice@gmail.com`, and reject disposable inbox providers.
+ * Canonicalize an email address so `alice+1@gmail.com` and `a.l.i.c.e@googlemail.com.`
+ * map to `alice@gmail.com`, reject leading `+` local parts, and block disposable domains
+ * and their subdomains.
  */
 export function normalizeReferralEmail(rawEmail: string): CanonicalEmailResult {
-  const trimmed = (rawEmail ?? "").trim().toLowerCase();
+  const trimmed = (rawEmail ?? "").trim().toLowerCase().replace(/\.+$/, "");
   if (!BASIC_EMAIL_RE.test(trimmed)) {
     return { ok: false, canonicalEmail: null, reason: "invalid_email" };
   }
   const atIdx = trimmed.lastIndexOf("@");
   let local = trimmed.slice(0, atIdx);
-  let domain = trimmed.slice(atIdx + 1);
-  if (!local || !domain || DISPOSABLE_EMAIL_DOMAINS.has(domain)) {
+  let domain = trimmed.slice(atIdx + 1).replace(/\.+$/, "");
+  if (!local || !domain || !domain.includes(".")) {
+    return { ok: false, canonicalEmail: null, reason: "invalid_email" };
+  }
+  if (isDisposableEmailDomain(domain)) {
     return {
       ok: false,
       canonicalEmail: null,
-      reason: DISPOSABLE_EMAIL_DOMAINS.has(domain) ? "disposable_domain_blocked" : "invalid_email",
+      reason: "disposable_domain_blocked",
     };
   }
   const plusIdx = local.indexOf("+");
-  if (plusIdx > 0) {
+  if (plusIdx >= 0) {
     local = local.slice(0, plusIdx);
   }
   if (GMAIL_DOMAINS.has(domain)) {
@@ -144,6 +156,7 @@ export interface ReferralEvaluationResult {
     | "email_unverified_pending_double_opt_in"
     | "invalid_referrer_email"
     | "invalid_or_disposable_referee_email"
+    | "invalid_attempt_metadata"
     | "self_referral_blocked"
     | "duplicate_referee_blocked"
     | "ip_velocity_cap_exceeded";
@@ -157,16 +170,30 @@ export class InMemoryReferralRegistry {
   private readonly refereeSeen = new Set<string>();
   private readonly byReferrer = new Map<string, Set<string>>();
   private readonly ipTimestamps = new Map<string, number[]>();
+  private readonly pendingInvites = new Map<
+    string,
+    { referrerEmail: string; ipHash: string; invitedAtMs: number }
+  >();
   private readonly maxPerIp24h: number;
 
   constructor(opts: { maxPerIp24h?: number } = {}) {
-    this.maxPerIp24h = opts.maxPerIp24h ?? 3;
+    this.maxPerIp24h = Math.max(1, Math.floor(opts.maxPerIp24h ?? 3));
+  }
+
+  pendingIpHashFor(refereeEmail: string): string | null {
+    const norm = normalizeReferralEmail(refereeEmail);
+    if (!norm.ok || !norm.canonicalEmail) return null;
+    return this.pendingInvites.get(norm.canonicalEmail)?.ipHash ?? null;
   }
 
   recordAttempt(attempt: ReferralConversionAttempt): ReferralEvaluationResult {
     const referrerNorm = normalizeReferralEmail(attempt.referrerEmail);
     if (!referrerNorm.ok || !referrerNorm.canonicalEmail) {
       return this.snapshot(null, false, "invalid_referrer_email");
+    }
+    const cleanIpHash = (attempt.ipHash ?? "").trim();
+    if (!cleanIpHash || !Number.isFinite(attempt.occurredAtMs) || attempt.occurredAtMs <= 0) {
+      return this.snapshot(referrerNorm.canonicalEmail, false, "invalid_attempt_metadata");
     }
     const refereeNorm = normalizeReferralEmail(attempt.refereeEmail);
     if (!refereeNorm.ok || !refereeNorm.canonicalEmail) {
@@ -180,6 +207,11 @@ export class InMemoryReferralRegistry {
       return this.snapshot(referrerNorm.canonicalEmail, false, "self_referral_blocked");
     }
     if (!attempt.emailVerified) {
+      this.pendingInvites.set(refereeNorm.canonicalEmail, {
+        referrerEmail: referrerNorm.canonicalEmail,
+        ipHash: cleanIpHash,
+        invitedAtMs: attempt.occurredAtMs,
+      });
       return this.snapshot(
         referrerNorm.canonicalEmail,
         false,
@@ -190,16 +222,22 @@ export class InMemoryReferralRegistry {
       return this.snapshot(referrerNorm.canonicalEmail, false, "duplicate_referee_blocked");
     }
 
-    const cutoff = attempt.occurredAtMs - DAY_MS;
-    const recentIp = (this.ipTimestamps.get(attempt.ipHash) ?? []).filter((ts) => ts >= cutoff);
-    if (recentIp.length >= this.maxPerIp24h) {
-      this.ipTimestamps.set(attempt.ipHash, recentIp);
+    const priorIp = this.ipTimestamps.get(cleanIpHash) ?? [];
+    const frontierMs = priorIp.reduce((mx, ts) => (ts > mx ? ts : mx), attempt.occurredAtMs);
+    const windowFloorMs = frontierMs - DAY_MS;
+    const retainedIp = priorIp.filter((ts) => ts >= windowFloorMs);
+    const within24hOfAttempt = retainedIp.filter(
+      (ts) => Math.abs(attempt.occurredAtMs - ts) <= DAY_MS,
+    );
+    if (within24hOfAttempt.length >= this.maxPerIp24h) {
+      this.ipTimestamps.set(cleanIpHash, retainedIp);
       return this.snapshot(referrerNorm.canonicalEmail, false, "ip_velocity_cap_exceeded");
     }
 
-    recentIp.push(attempt.occurredAtMs);
-    this.ipTimestamps.set(attempt.ipHash, recentIp);
+    retainedIp.push(attempt.occurredAtMs);
+    this.ipTimestamps.set(cleanIpHash, retainedIp);
     this.refereeSeen.add(refereeNorm.canonicalEmail);
+    this.pendingInvites.delete(refereeNorm.canonicalEmail);
     const set = this.byReferrer.get(referrerNorm.canonicalEmail) ?? new Set<string>();
     set.add(refereeNorm.canonicalEmail);
     this.byReferrer.set(referrerNorm.canonicalEmail, set);
@@ -211,6 +249,14 @@ export class InMemoryReferralRegistry {
     const norm = normalizeReferralEmail(referrerEmail);
     if (!norm.ok || !norm.canonicalEmail) return 0;
     return this.byReferrer.get(norm.canonicalEmail)?.size ?? 0;
+  }
+
+  snapshotFor(referrerEmail: string): ReferralEvaluationResult {
+    const norm = normalizeReferralEmail(referrerEmail);
+    if (!norm.ok || !norm.canonicalEmail) {
+      return this.snapshot(null, false, "invalid_referrer_email");
+    }
+    return this.snapshot(norm.canonicalEmail, false, "counted");
   }
 
   private snapshot(
@@ -228,15 +274,18 @@ export class InMemoryReferralRegistry {
   }
 }
 
+export const defaultReferralRegistry = new InMemoryReferralRegistry();
+
 /**
- * FTC 16 CFR § 255.5 compliant share copy: explicit material-connection disclosure
+ * FTC 16 CFR Section 255.5 compliant share copy: explicit material-connection disclosure
  * appears BEFORE the referral URL so recipients read the incentive upfront.
  */
 export function buildFtcCompliantShareCopy(
   referralCode: string,
   origin = "https://www.galaxysportsedge.com",
 ): string {
-  const cleanCode = encodeURIComponent((referralCode || "demo").trim());
+  const normalizedCode = (referralCode ?? "").trim() || "demo";
+  const cleanCode = encodeURIComponent(normalizedCode);
   const cleanOrigin = origin.replace(/\/+$/, "");
   return `I use Galaxy Sports Edge's free Promo EV and No-Vig math calculators (full disclosure: if 5 friends verify their email through my link, I earn a replacement-credit slate pass): ${cleanOrigin}/rewards?ref=${cleanCode}`;
 }

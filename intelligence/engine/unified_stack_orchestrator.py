@@ -643,6 +643,7 @@ def evaluate_v6_calibrated_fusion_and_prop_guard(
         prop_cal_mode = sb_cal.mode
         if prop_hold is not None and float(prop_hold) > 0.0 and abs(p_dist_cal - float(p_market_shin)) < 0.0409:
             warnings.append("RULE_113_PROP_EDGE_INSIDE_PINNACLE_409_HOLD")
+            vetoes.append("RULE_113_PROP_EDGE_INSIDE_PINNACLE_409_HOLD")
         if include_raw_model_edge:
             warnings.append("RULE_119_ANTI_DOUBLE_COUNT_RAW_MODEL_PROP_WARNING")
     else:
@@ -666,6 +667,7 @@ def evaluate_v6_calibrated_fusion_and_prop_guard(
         warnings.append("RULE_118_FUSION_WEIGHT_CAPPED_AT_045")
     if fusion["injury_shock_triggered"]:
         warnings.append("RULE_118_UNCONFIRMED_STARTER_INJURY_SHOCK_SHRINK_TO_MARKET")
+        vetoes.append("RULE_118_UNCONFIRMED_STARTER_INJURY_SHOCK_SHRINK_TO_MARKET")
 
     return {
         "schema": "gse.v6_calibration_fusion_guard.v1",

@@ -2,7 +2,7 @@
 
 One paragraph: the betting public concentrates in a very small number of places and the books' own servers are
 the biggest of them. r/sportsbook alone carries **634,573 members** against a 17-member r/Caesars, and the
-Covers forum holds 810,221 lifetime accounts — more than every book-branded subreddit combined.
+Covers forum holds 810,221 lifetime accounts - more than every book-branded subreddit combined.
 
 | platform | community | size | evidence |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Covers forum holds 810,221 lifetime accounts — more than every book-branded su
 
 ## What it says
 
-Brand subreddits are dead ends — people talk in the general venues and in Discords, not under a book's name.
+Brand subreddits are dead ends - people talk in the general venues and in Discords, not under a book's name.
 A competitor who wants an audience does not start a subreddit; they colonise r/sportsbook and the Covers forum,
 which is exactly what the affiliate codes in dossier A are placed to do.
 

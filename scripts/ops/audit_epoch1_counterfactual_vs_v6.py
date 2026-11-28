@@ -33,12 +33,12 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence
 from intelligence.calibration.multi_sport_readiness_and_quarantine_gate import (
     SPORT_CALIBRATION_POLICIES,
 )
-from intelligence.markets.market_fusion_v2 import evaluate_fusion_promotion_gate
+from intelligence.calibration.oof_logit_temp_calibration import logit, sigmoid
+from intelligence.markets.market_fusion_v2 import evaluate_fusion_promotion_gate, offset_logit_fuse
 from intelligence.markets.nb2_prop_pricing_and_steam_detector import american_to_decimal
 from intelligence.markets.pinnacle_prop_limits_and_offer_ev import PINNACLE_MEDIAN_PROP_HOLD
 from intelligence.markets.prop_calibration_v2 import SportsbookTwoWayPropCalibrator
-from intelligence.markets.score_dist_v2 import murphy_brier_decomposition
-from intelligence.markets.market_fusion_v2 import offset_logit_fuse
+from intelligence.markets.score_dist_v2 import calibrate_score_dist_oof, murphy_brier_decomposition
 from scripts.ops.gse_sniper_card import SniperCandidate, evaluate_sniper_candidate
 
 
@@ -51,10 +51,31 @@ def _sha256_canonical(obj: Any) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def _unit_pnl(outcome: int, american_odds: float) -> float:
-    if int(outcome) == 1:
+def _classify_outcome(row: Mapping[str, Any]) -> str:
+    res = str(row.get("result") or "").strip().upper()
+    if res in ("PUSH", "VOID"):
+        return "PUSH"
+    raw_y = row.get("outcome")
+    if raw_y is None or (isinstance(raw_y, str) and raw_y.strip().lower() in ("push", "void", "")):
+        return "PUSH"
+    val = float(raw_y)
+    if abs(val - 0.5) < 1e-9:
+        return "PUSH"
+    return "WIN" if int(round(val)) == 1 else "LOSS"
+
+
+def _unit_pnl_from_class(cls: str, american_odds: float) -> float:
+    if cls == "PUSH":
+        return 0.0
+    if cls == "WIN":
         return american_to_decimal(float(american_odds)) - 1.0
     return -1.0
+
+
+def _iso_date_to_epoch(date_iso: str) -> float:
+    norm = str(date_iso).strip()[:10]
+    dt = datetime.strptime(norm, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    return dt.timestamp()
 
 
 def _merkle_root(leaf_hashes: Sequence[str]) -> str:
@@ -91,49 +112,99 @@ def run_three_ledger_epoch_audit(
     frozen_rows = deepcopy(list(epoch1_rows))
     archive_sha256 = _sha256_canonical(frozen_rows)
 
+    for idx, row in enumerate(frozen_rows):
+        if "market_fair_prob" not in row or row["market_fair_prob"] is None:
+            raise ValueError(f"Row {idx} missing required real 'market_fair_prob' (refusing synthetic 0.50 fallback).")
+        pm = float(row["market_fair_prob"])
+        if not math.isfinite(pm) or pm <= 0.0 or pm >= 1.0:
+            raise ValueError(f"Row {idx} has invalid market_fair_prob={pm!r}.")
+        if not str(row.get("date_iso") or "").strip():
+            raise ValueError(f"Row {idx} missing required real 'date_iso' (refusing synthetic index date).")
+
+    # Rule 117: Purged chronological OOF Logit-Temperature calibration on non-prop markets
+    non_prop_indices: List[int] = []
+    non_prop_raw: List[float] = []
+    non_prop_y: List[int] = []
+    non_prop_ts: List[float] = []
+    for idx, row in enumerate(frozen_rows):
+        mkt_u = str(row.get("market", "SPREAD")).upper()
+        is_prop = "PROP" in mkt_u or row.get("market_family") == "SPORTSBOOK_TWO_WAY"
+        cls = _classify_outcome(row)
+        if not is_prop and cls != "PUSH":
+            non_prop_indices.append(idx)
+            non_prop_raw.append(float(row["p_raw"]))
+            non_prop_y.append(1 if cls == "WIN" else 0)
+            non_prop_ts.append(_iso_date_to_epoch(str(row["date_iso"])))
+
+    oof_cal_by_row_idx: Dict[int, float] = {}
+    distinct_ts_count = len(set(non_prop_ts))
+    if len(non_prop_indices) >= 30 and distinct_ts_count >= 4:
+        oof_res = calibrate_score_dist_oof(
+            raw_probs=non_prop_raw,
+            outcomes=non_prop_y,
+            timestamps=non_prop_ts,
+            purge_days=2.0,
+            embargo_days=1.0,
+            lambda_ridge=25.0,
+            a_0=0.0,
+            b_0=0.78,
+        )
+        cal_arr = oof_res["calibrated_probs"]
+        fit_mask = oof_res["fitted_mask"]
+        for pos, r_idx in enumerate(non_prop_indices):
+            if bool(fit_mask[pos]):
+                oof_cal_by_row_idx[r_idx] = float(cal_arr[pos])
+            else:
+                oof_cal_by_row_idx[r_idx] = float(sigmoid(0.78 * logit(non_prop_raw[pos])))
+
     e1_probs: List[float] = []
     e1_outcomes: List[int] = []
     e1_units = 0.0
     e1_losses = 0
     e1_wins = 0
+    e1_pushes = 0
 
     v6_probs: List[float] = []
     v6_market_probs: List[float] = []
     v6_dates: List[str] = []
+    by_sport_slices: Dict[str, Dict[str, List[Any]]] = {}
     v6_kept_units = 0.0
     v6_kept_count = 0
     v6_kept_wins = 0
+    v6_kept_pushes = 0
     gate_killed_count = 0
     gate_killed_losses = 0
     gate_killed_wins = 0
+    gate_killed_pushes = 0
 
     sb_prop_cal = SportsbookTwoWayPropCalibrator(a=0.884, b=0.0, settled_boxscore_n=0)
 
-    for row in frozen_rows:
+    for idx, row in enumerate(frozen_rows):
         p_raw = float(row["p_raw"])
         p_mkt = float(row["market_fair_prob"])
-        y = 1 if int(row["outcome"]) == 1 else 0
+        cls = _classify_outcome(row)
         odds = float(row.get("american_odds", -110.0))
-        dt = str(row.get("date_iso", epoch_cut_date))[:10]
+        dt = str(row["date_iso"]).strip()[:10]
+        sp = str(row.get("sport", "NFL")).strip().upper()
         mkt = str(row.get("market", "SPREAD")).upper()
         starter_ok = bool(row.get("starter_confirmed", True))
         p_lo_raw = row.get("p_low_90")
 
-        e1_probs.append(p_raw)
-        e1_outcomes.append(y)
-        pnl = _unit_pnl(y, odds)
+        pnl = _unit_pnl_from_class(cls, odds)
         e1_units += pnl
-        if y == 1:
+        if cls == "WIN":
             e1_wins += 1
-        else:
+        elif cls == "LOSS":
             e1_losses += 1
+        else:
+            e1_pushes += 1
 
-        # Replay v6 counterfactual calibration + injury-guarded fusion
+        # Replay v6 counterfactual Rule 117 calibration + Rule 118 injury-guarded fusion
         if "PROP" in mkt or row.get("market_family") == "SPORTSBOOK_TWO_WAY":
             p_cal = sb_prop_cal.calibrate(p_raw, market_family="SPORTSBOOK_TWO_WAY")
             veto_hold = abs(p_cal - p_mkt) < float(prop_hold_floor)
         else:
-            p_cal = p_raw
+            p_cal = oof_cal_by_row_idx.get(idx, float(sigmoid(0.78 * logit(p_raw))))
             veto_hold = False
 
         fused = offset_logit_fuse(
@@ -143,11 +214,22 @@ def run_three_ledger_epoch_audit(
             starter_confirmed=starter_ok,
         )
         p_v6 = float(fused["p_fused"])
-        v6_probs.append(p_v6)
-        v6_market_probs.append(p_mkt)
-        v6_dates.append(dt)
 
-        # Conservative CI check reuses historical CI spread shrunk consistently
+        if cls != "PUSH":
+            y_bin = 1 if cls == "WIN" else 0
+            e1_probs.append(p_raw)
+            e1_outcomes.append(y_bin)
+            v6_probs.append(p_v6)
+            v6_market_probs.append(p_mkt)
+            v6_dates.append(dt)
+            sp_bucket = by_sport_slices.setdefault(
+                sp, {"mkt": [], "v6": [], "y": [], "dt": []}
+            )
+            sp_bucket["mkt"].append(p_mkt)
+            sp_bucket["v6"].append(p_v6)
+            sp_bucket["y"].append(y_bin)
+            sp_bucket["dt"].append(dt)
+
         if p_lo_raw is not None:
             half_width = max(0.015, p_raw - float(p_lo_raw))
         else:
@@ -182,29 +264,57 @@ def run_three_ledger_epoch_audit(
         if gate["approved"]:
             v6_kept_count += 1
             v6_kept_units += pnl
-            if y == 1:
+            if cls == "WIN":
                 v6_kept_wins += 1
+            elif cls == "PUSH":
+                v6_kept_pushes += 1
         else:
             gate_killed_count += 1
-            if y == 0:
+            if cls == "LOSS":
                 gate_killed_losses += 1
-            else:
+            elif cls == "WIN":
                 gate_killed_wins += 1
+            else:
+                gate_killed_pushes += 1
 
-    murphy_e1 = murphy_brier_decomposition(e1_probs, e1_outcomes)
-    murphy_v6 = murphy_brier_decomposition(v6_probs, e1_outcomes)
+    murphy_e1 = murphy_brier_decomposition(e1_probs, e1_outcomes) if e1_outcomes else {}
+    murphy_v6 = murphy_brier_decomposition(v6_probs, e1_outcomes) if e1_outcomes else {}
+    murphy_mkt = murphy_brier_decomposition(v6_market_probs, e1_outcomes) if e1_outcomes else {}
     avoided_loss_rate = (gate_killed_losses / e1_losses) if e1_losses > 0 else 0.0
 
-    # Promotion readiness check over the full paired counterfactual universe
-    primary_sport = str(frozen_rows[0].get("sport", "NFL")).upper()
-    promo_gate = evaluate_fusion_promotion_gate(
-        v6_market_probs,
-        v6_probs,
-        e1_outcomes,
-        v6_dates,
-        sport=primary_sport,
-        n_bootstrap=n_bootstrap,
-        seed=seed,
+    per_sport_gates: Dict[str, Any] = {}
+    for sp, sdata in sorted(by_sport_slices.items()):
+        per_sport_gates[sp] = evaluate_fusion_promotion_gate(
+            sdata["mkt"],
+            sdata["v6"],
+            sdata["y"],
+            sdata["dt"],
+            sport=sp,
+            n_bootstrap=n_bootstrap,
+            seed=seed,
+        )
+
+    dominant_sport = (
+        max(by_sport_slices.items(), key=lambda kv: len(kv[1]["y"]))[0]
+        if by_sport_slices
+        else str(frozen_rows[0].get("sport", "NFL")).upper()
+    )
+    promo_gate = (
+        per_sport_gates[dominant_sport]
+        if len(per_sport_gates) == 1
+        else (
+            evaluate_fusion_promotion_gate(
+                v6_market_probs,
+                v6_probs,
+                e1_outcomes,
+                v6_dates,
+                sport=dominant_sport,
+                n_bootstrap=n_bootstrap,
+                seed=seed,
+            )
+            if e1_outcomes
+            else {"promotion_eligible": False, "status": "EXPERIMENTAL_SHADOW", "reason": "NO_NON_PUSH_OUTCOMES"}
+        )
     )
 
     return {
@@ -216,8 +326,10 @@ def run_three_ledger_epoch_audit(
             "n_settled": len(frozen_rows),
             "wins": e1_wins,
             "losses": e1_losses,
+            "pushes": e1_pushes,
             "net_units": round(e1_units, 4),
             "murphy": murphy_e1,
+            "murphy_de_vigged_market": murphy_mkt,
         },
         "ledger_2_v6_counterfactual_backtest": {
             "label": HYPOTHETICAL_BACKTEST_LABEL,
@@ -225,13 +337,16 @@ def run_three_ledger_epoch_audit(
             "n_evaluated": len(frozen_rows),
             "n_approved": v6_kept_count,
             "v6_wins": v6_kept_wins,
+            "v6_pushes": v6_kept_pushes,
             "v6_net_units": round(v6_kept_units, 4),
             "gate_killed_total": gate_killed_count,
             "gate_killed_losses": gate_killed_losses,
             "gate_killed_wins": gate_killed_wins,
+            "gate_killed_pushes": gate_killed_pushes,
             "avoided_loss_rate": round(avoided_loss_rate, 6),
             "murphy": murphy_v6,
             "three_leg_promotion_gate": promo_gate,
+            "per_sport_promotion_gates": per_sport_gates,
         },
         "ledger_3_epoch2_live_schema": {
             "epoch_id": "epoch_2_v6_0",
@@ -301,3 +416,108 @@ def seal_epoch2_slate(
         "merkle_root": root,
         "plays": sealed_plays,
     }
+
+
+def main() -> int:
+    from pathlib import Path
+    import sys
+
+    repo_root = Path(__file__).resolve().parents[2]
+    engines_dir = repo_root / "intelligence" / "intel_plus_2026_11_27" / "engines"
+    if str(engines_dir) not in sys.path:
+        sys.path.insert(0, str(engines_dir))
+    import model_baseline as MB  # type: ignore[import-not-found]
+
+    paired_corpus = engines_dir / "train_devig.jsonl"
+    if not paired_corpus.is_file():
+        raise RuntimeError(f"Missing real dated de-vigged corpus at {paired_corpus}")
+
+    all_corpus_rows = MB.load(str(paired_corpus))
+    train_slice = [r for r in all_corpus_rows if str(r["date"]) <= "20261110"]
+    holdout_slice = [r for r in all_corpus_rows if str(r["date"]) > "20261110"]
+    if not train_slice or not holdout_slice:
+        raise RuntimeError("Empty train or holdout slice in train_devig.jsonl")
+
+    weights = MB.fit(train_slice)
+    paired_oos_rows: List[Dict[str, Any]] = []
+    for idx, r in enumerate(holdout_slice):
+        raw_dt = str(r["date"]).strip()
+        date_iso = f"{raw_dt[:4]}-{raw_dt[4:6]}-{raw_dt[6:8]}"
+        p_raw = float(MB.sigmoid(sum(wi * xi for wi, xi in zip(weights, r["x"]))))
+        p_fair = float(r["fair"])
+        paired_oos_rows.append(
+            {
+                "game_id": f"{r['sport']}_{raw_dt}_{idx}",
+                "sport": str(r["sport"]).upper(),
+                "date_iso": date_iso,
+                "matchup": str(r["event"]),
+                "market": str(r["market"]).upper(),
+                "selection": str(r["side"]),
+                "american_odds": float(r["odds"]),
+                "p_raw": p_raw,
+                "market_fair_prob": p_fair,
+                "outcome": r["y"],
+                "starter_confirmed": True,
+            }
+        )
+
+    report = run_three_ledger_epoch_audit(
+        paired_oos_rows, epoch_cut_date="2026-11-28", n_bootstrap=200, seed=42
+    )
+    report["corpus_provenance"] = {
+        "paired_oos_source": "intelligence/intel_plus_2026_11_27/engines/train_devig.jsonl",
+        "holdout_cutoff": "date > 20261110",
+        "n_train": len(train_slice),
+        "n_oos_holdout": len(paired_oos_rows),
+        "zero_synthetic_market_fair_or_dates": True,
+    }
+
+    # Also record the unpaired legacy calibration slice (real-all.jsonl) transparently without inventing market_fair_prob
+    unpaired_path = repo_root / "scripts" / "calibration-offline" / "data" / "real-all.jsonl"
+    if unpaired_path.is_file():
+        unp_raw: List[float] = []
+        unp_prior: List[float] = []
+        unp_y: List[int] = []
+        for raw_line in unpaired_path.read_text(encoding="utf-8").splitlines():
+            if not raw_line.strip():
+                continue
+            obj = json.loads(raw_line)
+            if obj.get("p") is None or obj.get("y") not in (0, 1):
+                continue
+            p_val = float(obj["p"])
+            unp_raw.append(p_val)
+            unp_prior.append(float(sigmoid(0.78 * logit(p_val))))
+            unp_y.append(int(obj["y"]))
+        if unp_y:
+            report["legacy_unpaired_calibration_slice"] = {
+                "source": "scripts/calibration-offline/data/real-all.jsonl",
+                "n_rows": len(unp_y),
+                "promotion_eligible": False,
+                "ineligibility_reason": "UNPAIRED_LEGACY_PROBS_WITHOUT_MARKET_FAIR_OR_EVENT_DATE",
+                "murphy_raw": murphy_brier_decomposition(unp_raw, unp_y),
+                "murphy_logit_temp_prior": murphy_brier_decomposition(unp_prior, unp_y),
+            }
+
+    out_path = repo_root / "data" / "audits" / "epoch1_counterfactual_vs_v6_audit_2026_11_28.json"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(report, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+    print(
+        json.dumps(
+            {
+                "output_path": str(out_path.relative_to(repo_root)),
+                "n_settled": report["ledger_1_epoch1_legacy_archive"]["n_settled"],
+                "avoided_loss_rate": report["ledger_2_v6_counterfactual_backtest"]["avoided_loss_rate"],
+                "epoch1_brier": report["ledger_1_epoch1_legacy_archive"]["murphy"]["brier"],
+                "market_fair_brier": report["ledger_1_epoch1_legacy_archive"]["murphy_de_vigged_market"]["brier"],
+                "v6_brier": report["ledger_2_v6_counterfactual_backtest"]["murphy"]["brier"],
+                "merged_into_live_record": report["ledger_2_v6_counterfactual_backtest"]["merged_into_live_record"],
+            },
+            ensure_ascii=True,
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

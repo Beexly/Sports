@@ -23,9 +23,9 @@ import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta"
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Free Betting Calculators: EV, No-Vig, Odds, Parlay",
+  title: "Free Betting Calculators: EV, No-Vig, Odds, Parlay, Promo EV",
   description:
-    "Free calculators: EV, no-vig, odds converter, parlay, line movement, and CLV. No account, no paywall, no affiliate links, no track-record claims, every result shows its formula.",
+    "Eight free calculators: EV, no-vig, odds converter, parlay, SGP hidden-vig, promo EV, line movement, and CLV. No account, no paywall, no affiliate links, every result shows its formula.",
   alternates: { canonical: "/tools" },
 };
 
@@ -139,9 +139,9 @@ export default function ToolsHubPage(): JSX.Element {
             </Reveal>
             <Reveal delay={180}>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-ion-1">
-                Seven free tools for the math behind a bet: expected value, fair
+                Eight free tools for the math behind a bet: expected value, fair
                 odds without the bookmaker margin, odds conversion, parlay combining,
-                SGP hidden-vig checking, line movement, and closing-line value. No account, no email, no
+                SGP hidden-vig checking, promo rollover EV, line movement, and closing-line value. No account, no email, no
                 affiliate link, every result shows the formula and the moment
                 you&apos;d actually reach for it.
               </p>

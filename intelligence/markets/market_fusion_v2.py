@@ -172,7 +172,11 @@ def fit_nested_walkforward_fusion(
         cutoff_dt = t_test_start - purge_delta
         train_candidates = np.concatenate(blocks[:fold_idx])
         train_idx = np.array(
-            [i for i in train_candidates if dates_obj[int(i)] <= cutoff_dt],
+            [
+                i
+                for i in train_candidates
+                if dates_obj[int(i)] < t_test_start and dates_obj[int(i)] <= cutoff_dt
+            ],
             dtype=np.int64,
         )
         if train_idx.size == 0:

@@ -27,8 +27,9 @@ if str(ROOT) not in sys.path:
 import dfs  # noqa: E402
 
 SLOT_TOKENS = ("CPT", "QB", "RB", "WR", "TE", "FLEX", "DST", "K")
+SLOT_BOUNDARY = r"\b(?:" + "|".join(SLOT_TOKENS) + r")(?!\.)\b"
 LINEUP_TOKEN_RE = re.compile(
-    r"\b(" + "|".join(SLOT_TOKENS) + r")\s+(.+?)(?=\s+\b(?:" + "|".join(SLOT_TOKENS) + r")\b|$)"
+    r"\b(" + "|".join(SLOT_TOKENS) + r")(?!\.)\b\s+(.+?)(?=\s+" + SLOT_BOUNDARY + r"|$)"
 )
 
 
@@ -36,6 +37,43 @@ def parse_lineup_names(lineup_str: str) -> List[str]:
     if not lineup_str:
         return []
     return [m.group(2).strip() for m in LINEUP_TOKEN_RE.finditer(lineup_str.strip()) if m.group(2).strip()]
+
+
+def load_cookie_header(cookie_file: str) -> str:
+    """Parse either Netscape cookies.txt or raw Cookie: header key=value pairs."""
+    raw = pathlib.Path(cookie_file).read_text(encoding="utf-8", errors="ignore").strip()
+    if not raw:
+        return ""
+    pairs: List[str] = []
+    for line in raw.splitlines():
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        parts = s.split("\t")
+        if len(parts) >= 7:
+            pairs.append(f"{parts[5]}={parts[6]}")
+        elif "=" in s:
+            pairs.append(s.removeprefix("Cookie:").strip())
+    return "; ".join(pairs)
+
+
+def fetch_standings_csv_with_cookie(contest_id: str, cookie_file: str) -> str:
+    import urllib.request
+
+    cookie_hdr = load_cookie_header(cookie_file)
+    if not cookie_hdr:
+        raise ValueError(f"cookie file {cookie_file} contained no usable session cookies")
+    url = f"https://www.draftkings.com/contest/exportfullstandingscsv/{contest_id}"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "Cookie": cookie_hdr,
+            "User-Agent": "Mozilla/5.0",
+            "Accept": "text/csv,*/*",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return resp.read().decode("utf-8", errors="ignore")
 
 
 def parse_standings_csv(csv_text: str) -> Dict[str, Dict[str, Any]]:
@@ -107,14 +145,28 @@ def evaluate_against_proxy(
     }
 
 
-def main() -> None:
+def build_arg_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description="Parse DK post-lock contest standings CSV into real ownership labels")
-    ap.add_argument("--csv", required=True, help="Path to DK post-lock contest-standings CSV")
+    ap.add_argument("--csv", help="Path to downloaded DK post-lock contest-standings CSV")
+    ap.add_argument("--contest-id", help="Optional DK contestId to download when --cookie-file is provided")
+    ap.add_argument("--cookie-file", help="Authenticated DK Netscape/header cookie file for live standings download")
     ap.add_argument("--draftables", help="Optional draftables JSON to score ownership proxy MAE")
     ap.add_argument("--out", default="ownership_labels.json")
+    return ap
+
+
+def main() -> None:
+    ap = build_arg_parser()
     args = ap.parse_args()
 
-    raw_csv = pathlib.Path(args.csv).read_text(encoding="utf-8", errors="ignore")
+    if args.csv:
+        raw_csv = pathlib.Path(args.csv).read_text(encoding="utf-8", errors="ignore")
+    elif args.contest_id and args.cookie_file:
+        raw_csv = fetch_standings_csv_with_cookie(args.contest_id, args.cookie_file)
+    else:
+        ap.error("provide either --csv <standings.csv> or both --contest-id and --cookie-file")
+        return
+
     labels = parse_standings_csv(raw_csv)
     payload: Dict[str, Any] = {
         "players_count": len(labels),

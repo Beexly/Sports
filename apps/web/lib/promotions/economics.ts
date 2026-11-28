@@ -17,7 +17,7 @@ export interface OfferEconomics {
   readonly evPer100: number;
   /** Advertised ceiling, in dollars, as parsed. */
   readonly bonusUsd: number;
-  /** Rollover multiplier; 1 means no rollover was stated. */
+  /** Rollover multiplier; 0 means explicit no-rollover, 1 means no rollover was stated. */
   readonly rollover: number;
   readonly holdUsed: number;
   readonly verdict: "take" | "take-if-cash" | "marginal" | "avoid";
@@ -30,16 +30,17 @@ const FREE_PLAY_CONVERSION = 0.7;
 const CASH_CONVERSION = 1.0;
 
 const QUALIFYING_PREFIX =
-  /\b(?:bet|wager|stake|deposit|min(?:imum)?(?:\s+(?:bet|wager|deposit))?)\s+(?:at\s+least\s+)?\$\s?[\d,]+(?:\.\d{2})?(?!\s*(?:bonus|match|welcome|free|back|credit))/gi;
+  /\b(?:bet|wager|stake|place|deposit|min(?:imum)?\.?(?:\s+(?:bet|wager|deposit))?)(?:\s*(?:of|:))?\s+(?:at\s+least\s+)?\$\s?[\d,]+(?:\.\d{2})?(?!\s*(?:bonus|match|welcome|free|back|credit))/gi;
 const QUALIFYING_SUFFIX =
-  /\$\s?[\d,]+(?:\.\d{2})?\s+(?:min(?:imum)?\s+|qualifying\s+|initial\s+|first\s+)?(?:deposit|wager|bet|stake)\b(?!\s*(?:match|bonus|welcome|free|back|credit))/gi;
+  /\$\s?[\d,]+(?:\.\d{2})?\s+(?:min(?:imum)?\.?\s+|qualifying\s+|initial\s+|first\s+)?(?:deposit|wager|bet|stake)\b(?!\s*(?:match|bonus|welcome|free|back|credit))/gi;
 const AMOUNT = /\$\s?([\d,]+(?:\.\d{2})?)/g;
-const ROLLOVER_BEFORE = /(\d{1,3})\s*(?:x|×|\*)\s*(?:rollover|playthrough|wagering|wager)/i;
+const ROLLOVER_BEFORE =
+  /(?<![\d.])(\d{1,5}(?:\.\d+)?)\s*(?:x|\u00d7|\*)\s*(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?)\b/i;
 const ROLLOVER_AFTER =
-  /\b(?:rollover|playthrough|wagering(?:\s+requirement)?)(?:\s*(?:of|:|is))?\s*(\d{1,3})\s*(?:x|×|\*)\b/i;
-const NO_ROLLOVER = /\b(?:no|zero|0x)\s*(?:rollover|playthrough|wagering|wager)\b/i;
-const MENTIONS_ROLLOVER = /\b(?:rollover|playthrough|wagering\s+requirement)\b/i;
-const UP_TO = /up to/i;
+  /\b(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?)(?:\s*(?:of|:|is))?\s*(?<![\d.])(\d{1,5}(?:\.\d+)?)\s*(?:x|\u00d7|\*)(?!\w)/i;
+const NO_ROLLOVER =
+  /\b(?:no|zero|(?<![\d.])0(?:\.0+)?\s*(?:x|\u00d7|\*))\s*(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?)\b/i;
+const MENTIONS_ROLLOVER = /\b(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?)\b/i;
 
 function maxAmount(text: string): number | null {
   const cleaned = text.replace(QUALIFYING_PREFIX, " ").replace(QUALIFYING_SUFFIX, " ");
@@ -68,12 +69,15 @@ export function estimateOfferEv(summary: string): OfferEconomics | null {
   if (bonusUsd === null) return null;
 
   const rolloverRaw = summary.match(ROLLOVER_BEFORE)?.[1] ?? summary.match(ROLLOVER_AFTER)?.[1];
-  const explicitNoRollover = NO_ROLLOVER.test(summary) && !rolloverRaw;
-  if (!rolloverRaw && !explicitNoRollover && MENTIONS_ROLLOVER.test(summary)) {
+  const parsedRollover =
+    rolloverRaw !== undefined && Number.isFinite(Number(rolloverRaw)) ? Number(rolloverRaw) : null;
+  const explicitNoRollover =
+    parsedRollover === 0 || (NO_ROLLOVER.test(summary) && parsedRollover === null);
+  if (parsedRollover === null && !explicitNoRollover && MENTIONS_ROLLOVER.test(summary)) {
     return null;
   }
-  const rollover = rolloverRaw ? Math.max(1, Number(rolloverRaw)) : 1;
-  const effectiveRolls = explicitNoRollover ? 0 : rollover;
+  const rollover = explicitNoRollover ? 0 : parsedRollover !== null ? parsedRollover : 1;
+  const effectiveRolls = rollover;
 
   const isCasino = /casino|slots|table games/i.test(summary);
   const holdUsed = isCasino ? CASINO_HOLD : SPORTS_HOLD;
@@ -82,20 +86,21 @@ export function estimateOfferEv(summary: string): OfferEconomics | null {
   const conversion = isCash ? CASH_CONVERSION : FREE_PLAY_CONVERSION;
 
   // per $100 of bonus, so offers of different sizes compare directly
-  const evPer100 = Math.round((conversion - effectiveRolls * holdUsed) * 100 * 100) / 100;
+  const rawEv = Math.round((conversion - effectiveRolls * holdUsed) * 100 * 100) / 100;
+  const evPer100 = rawEv === 0 ? 0 : rawEv;
 
   const verdict: OfferEconomics["verdict"] =
     evPer100 <= 0 ? "avoid" : isFreePlay ? "take-if-cash" : evPer100 >= 40 ? "take" : "marginal";
 
   const note = explicitNoRollover
-    ? `explicit no-rollover; full conversion${isCasino ? " (casino)" : ""}`
-    : rollover === 1
+    ? `explicit no-rollover; ${isCash ? "full conversion" : `${Math.round(conversion * 100)} % free-play conversion`}${isCasino ? " (casino)" : ""}`
+    : parsedRollover === null
       ? `no rollover stated; priced as one roll${isCasino ? " (casino hold)" : ""}`
       : `${rollover}x rollover at ${(holdUsed * 100).toFixed(1)} % hold consumes ${(rollover * holdUsed * 100).toFixed(0)} % of the bonus`;
 
   return {
     evPer100,
-    bonusUsd: UP_TO.test(summary) ? bonusUsd : bonusUsd,
+    bonusUsd,
     rollover,
     holdUsed,
     verdict,

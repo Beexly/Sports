@@ -91,7 +91,8 @@ export function PromoEvClient(): JSX.Element {
               Rollover &amp; hold
             </p>
             <p className={`mt-1 text-xl font-bold text-ion-white ${NUMERIC_TEXT_CLASS}`}>
-              {result.rollover}x @ {(result.holdUsed * 100).toFixed(1)}%
+              {result.note.startsWith("explicit no-rollover") ? 0 : result.rollover}x @{" "}
+              {(result.holdUsed * 100).toFixed(1)}%
             </p>
           </div>
           <div className="rounded-lg border border-mineral bg-obsidian/60 p-4">

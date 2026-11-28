@@ -8,9 +8,9 @@ public too, per brand, by month.
 
 ## The revenue
 
-New Jersey DGE-107 returns, Jan–Oct 2026: **90 brand-months**, DraftKings **$225.6 m** gross, Fanatics $66.6 m,
+New Jersey DGE-107 returns, Jan-Oct 2026: **90 brand-months**, DraftKings **$225.6 m** gross, Fanatics $66.6 m,
 theScore $14.5 m, Bally Bet $8.7 m, Sporttrade $6.2 m (`revenue.csv`, `REVENUE.md`). A one-point hold change on
-DraftKings' NJ book is ~$2.3 m a year — that is the size of the rules argument.
+DraftKings' NJ book is ~$2.3 m a year - that is the size of the rules argument.
 
 ## The rails
 
@@ -19,11 +19,11 @@ DraftKings' NJ book is ~$2.3 m a year — that is the size of the rules argument
 | FanDuel | ACH, PayPal, card, retail | 1-3 business days, no fee | none | $1 m per bet, trimmed |
 | DraftKings | ACH, PayPal, card, retail | 1-3 business days, no fee | none | $1.65 m, voided |
 | Caesars | ACH, card, retail | up to 14 days post-card, $10k/day | 14 days | $3 m, paid in full |
-| BetUS | crypto, card, wire | 72 h + method fees | rollover 10-25× | $200 k parlay |
+| BetUS | crypto, card, wire | 72 h + method fees | rollover 10-25x | $200 k parlay |
 | Kalshi | bank, one pinned account | 1-2 days, 10-day deposit lock | 10 days | uncapped |
 
 PSP identification method: checkout iframe origin, payment-host CNAME, TLS cert org, PaymentRequest
-supported-methods. `pay.kalshi.com` → Stripe is the clean template; the books hide theirs behind a cashier iframe.
+supported-methods. `pay.kalshi.com` -> Stripe is the clean template; the books hide theirs behind a cashier iframe.
 
 ## Tax
 
@@ -33,5 +33,5 @@ no book leads with it.
 
 ## Cash-out
 
-Reversible at four of five books with identical "settled in error" wording; breakeven demands a 1/(1−p) premium
+Reversible at four of five books with identical "settled in error" wording; breakeven demands a 1/(1-p) premium
 the books do not publish (`cashout_analysis.md`).

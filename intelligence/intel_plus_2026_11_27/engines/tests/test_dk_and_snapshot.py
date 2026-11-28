@@ -139,11 +139,78 @@ def test_pinnacle_snapshot_loop_movement_base_rate_offline():
             "INSERT INTO pin_hist VALUES (?,?,?,?,?,?,?,?,?)",
             (1795900000 + step * 60, "nhl", "e4", "event", "moneyline", "away", None, 120, 0.45 + 0.05 * step),
         )
+    # Series E: 6 duplicate rows at the SAME timestamp must NOT qualify as 6 snapshots!
+    for alt_idx in range(6):
+        con.execute(
+            "INSERT INTO pin_hist VALUES (?,?,?,?,?,?,?,?,?)",
+            (1795900000, "nba", "e_dup_ts", "event", "total", "over", 220.5 + alt_idx, -110, 0.50 + 0.02 * alt_idx),
+        )
     summary = pinnacle_snapshot_loop.compute_movement_base_rate(con, min_snapshots=6)
     assert summary["series_ge_min_snapshots"] == 3
     assert summary["moved_ge_1_prob_pt"] == 2
     assert summary["moved_ge_3_prob_pt"] == 1
     assert summary["window_span_median_sec"] == 300
+
+    # Also test snapshot_once() directly: skips isAlternate and separates home/away team_total
+    orig_matchups = pinnacle_snapshot_loop.P.matchups
+    orig_get = pinnacle_snapshot_loop.P.get
+    try:
+        pinnacle_snapshot_loop.P.matchups = lambda sp: [{"id": 777}] if sp == "nba" else []
+        pinnacle_snapshot_loop.P.get = lambda _path: [
+            {
+                "type": "total",
+                "period": 0,
+                "isAlternate": False,
+                "prices": [
+                    {"designation": "over", "points": 225.5, "price": -110},
+                    {"designation": "under", "points": 225.5, "price": -110},
+                ],
+            },
+            {
+                "type": "total",
+                "period": 0,
+                "isAlternate": True,
+                "prices": [
+                    {"designation": "over", "points": 240.5, "price": 320},
+                    {"designation": "under", "points": 240.5, "price": -450},
+                ],
+            },
+            {
+                "type": "team_total",
+                "period": 0,
+                "isAlternate": False,
+                "team": "home",
+                "prices": [
+                    {"designation": "over", "points": 114.5, "price": -108},
+                    {"designation": "under", "points": 114.5, "price": -112},
+                ],
+            },
+            {
+                "type": "team_total",
+                "period": 0,
+                "isAlternate": False,
+                "team": "away",
+                "prices": [
+                    {"designation": "over", "points": 111.0, "price": -115},
+                    {"designation": "under", "points": 111.0, "price": -105},
+                ],
+            },
+        ]
+        snap_con = pinnacle_snapshot_loop.init_db(":memory:")
+        inserted = pinnacle_snapshot_loop.snapshot_once(snap_con, ["nba"])
+        assert inserted == 6  # 2 main total + 2 teamtotal_home + 2 teamtotal_away (0 alternates)
+        markets = {
+            r[0]: r[1]
+            for r in snap_con.execute(
+                "SELECT market || ':' || side, line FROM pin_hist"
+            ).fetchall()
+        }
+        assert markets["total:over"] == 225.5
+        assert markets["teamtotal_home:over"] == 114.5
+        assert markets["teamtotal_away:over"] == 111.0
+    finally:
+        pinnacle_snapshot_loop.P.matchups = orig_matchups
+        pinnacle_snapshot_loop.P.get = orig_get
 
 
 def test_manufacture_team_keys_and_moneyline_skew_ci_offline():
@@ -180,8 +247,56 @@ def test_manufacture_team_keys_and_moneyline_skew_ci_offline():
     assert res["ci95"][0] <= res["slope"] <= res["ci95"][1]
 
 
+def test_dk_ownership_preserves_middle_initial_k_and_supports_cookie_file_flag():
+    names = dk_ownership.parse_lineup_names(
+        "QB Patrick K. Mahomes RB Kenneth Walker III K Brandon Aubrey DST Saints"
+    )
+    assert names == ["Patrick K. Mahomes", "Kenneth Walker III", "Brandon Aubrey", "Saints"]
+
+    parser = dk_ownership.build_arg_parser()
+    parsed = parser.parse_args(["--contest-id", "198107824", "--cookie-file", "cookies.txt"])
+    assert parsed.contest_id == "198107824"
+    assert parsed.cookie_file == "cookies.txt"
+
+
+def test_period_train_close_ts_and_dfs_metrics_hashseed_determinism():
+    import json
+    import random
+    import dfs_metrics
+    import kalshi_periods
+
+    assert kalshi_periods.resolve_close_ts({"close_time": "2026-11-27T20:00:00Z"}) == 1795809600
+    pt_file = ROOT / "period_train.jsonl"
+    pt_summary = json.loads((ROOT / "period_train_summary.json").read_text(encoding="utf-8"))
+    rows = [json.loads(line) for line in pt_file.read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert len(rows) == 6491
+    assert len(rows) == pt_summary["total_rows"]
+    assert all(isinstance(r.get("close_ts"), int) and r["close_ts"] > 0 for r in rows)
+
+    pool_a = [
+        {"id": 1, "name": "QB1", "pos": "QB", "team": "CIN", "salary": 7500, "proj": 24.0},
+        {"id": 2, "name": "RB1", "pos": "RB", "team": "ATL", "salary": 7000, "proj": 19.0},
+        {"id": 3, "name": "RB2", "pos": "RB", "team": "SF", "salary": 6800, "proj": 18.5},
+        {"id": 4, "name": "WR1", "pos": "WR", "team": "SEA", "salary": 7200, "proj": 21.0},
+        {"id": 5, "name": "WR2", "pos": "WR", "team": "CIN", "salary": 6000, "proj": 16.0},
+        {"id": 6, "name": "TE1", "pos": "TE", "team": "MIN", "salary": 5000, "proj": 13.0},
+        {"id": 7, "name": "RB3", "pos": "RB", "team": "NO", "salary": 4800, "proj": 12.0},
+        {"id": 8, "name": "DST1", "pos": "DST", "team": "MIN", "salary": 2800, "proj": 7.0},
+    ]
+    pool_b = list(reversed([dict(r) for r in pool_a]))
+    dfs.estimate_ownership(pool_a)
+    dfs.estimate_ownership(pool_b)
+    # Reorder back to identical row order while teams set insertion order differed
+    pool_b_ordered = sorted(pool_b, key=lambda x: x["id"])
+    slots = ["QB", "RB", "RB", "WR", "WR", "TE", "FLEX", "DST"]
+    p1 = dfs_metrics.build_portfolio(pool_a, slots, 50000, 2, 200, "gpp", 3, 7, random.Random(11))
+    p2 = dfs_metrics.build_portfolio(pool_b_ordered, slots, 50000, 2, 200, "gpp", 3, 7, random.Random(11))
+    assert [round(x["ceiling"], 4) for x in p1] == [round(x["ceiling"], 4) for x in p2]
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):
             fn()
             print("ok  ", name)
+

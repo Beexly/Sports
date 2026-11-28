@@ -16,7 +16,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/rewards" },
 };
 
-export default function RewardsPage(): JSX.Element {
+export default function RewardsPage({
+  searchParams,
+}: {
+  searchParams?: { ref?: string };
+}): JSX.Element {
+  const incomingRef =
+    typeof searchParams?.ref === "string" && searchParams.ref.trim().length > 0
+      ? searchParams.ref.trim().slice(0, 64)
+      : undefined;
+
   return (
     <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-obsidian">
       <Nav />
@@ -50,7 +59,7 @@ export default function RewardsPage(): JSX.Element {
         <section className="px-4 pb-20 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl">
             <Reveal>
-              <RewardsClient />
+              <RewardsClient initialReferredBy={incomingRef} />
             </Reveal>
             <Reveal delay={80}>
               <HonestyNote className="mt-6">

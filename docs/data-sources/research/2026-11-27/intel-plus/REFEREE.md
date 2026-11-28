@@ -4,7 +4,7 @@ One paragraph: officials are published in ESPN's summary payload, so a crew's ho
 over rate can be tallied directly. `referee_bias.py` does that per official and writes `referee_bias.csv`.
 
 Early output (8 days, minimum 2 games): crews cluster at a +3 yard home differential and a 100 % over rate in
-this short window — both need a full season to be credible.
+this short window - both need a full season to be credible.
 
 ## Method
 
@@ -14,5 +14,5 @@ mean home-minus-away penalty yards, over rate, mean total.
 
 ## Confidence
 
-Low at this sample. The known failure mode is confounding — good crews get good games — so a referee signal
+Low at this sample. The known failure mode is confounding - good crews get good games - so a referee signal
 should be read against the matchup, never alone.

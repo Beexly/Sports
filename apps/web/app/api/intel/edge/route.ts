@@ -1,4 +1,11 @@
+/**
+ * Public-by-design stateless pricing desk route (TASK-108 Step 3).
+ * Zero DB reads/writes, zero paid pick exposure; abuse-bounded via clientIp rate limiting
+ * (120/min GET with 60s CDN cache; 20/min POST), 50-row x 25-book input cap, 8x max
+ * sidecar concurrency, 5s AbortController timeout, and strict 503 fail-closed liveness.
+ */
 import { NextRequest, NextResponse } from "next/server";
+import { clientIp, consumeRateLimit } from "@/lib/api/rate-limit";
 import {
   loadDefaultEdgeSlateInputs,
   normalizeIntelSport,
@@ -9,12 +16,16 @@ export const maxDuration = 30;
 
 const MAX_EDGE_ROWS = 50;
 const SIDECAR_TIMEOUT_MS = 5_000;
-const CACHE_HEADER = "public, s-maxage=60, stale-while-revalidate=120";
+const MAX_CONCURRENT_QUOTES = 8;
+const GET_CACHE_HEADER = "public, s-maxage=60, stale-while-revalidate=120";
+
+type DevigMethod = "shin" | "power" | "multiplicative";
 
 interface BookInputItem {
   book: string;
   postedOdds: number;
   line?: number | null;
+  limitUsd?: number;
 }
 
 interface NormalizedEdgeRequestRow {
@@ -27,6 +38,11 @@ interface NormalizedEdgeRequestRow {
   twoWayOdds?: [number, number];
   hold: number;
   moneyGap: number;
+  moneyPct?: number;
+  ticketPct?: number;
+  devigMethod?: DevigMethod;
+  probSe?: number;
+  limitUsd?: number;
   books: BookInputItem[];
 }
 
@@ -71,6 +87,34 @@ function validateAmericanOdds(value: unknown, field: string): number {
   return value;
 }
 
+function parseOptionalDevigMethod(raw: unknown, field: string): DevigMethod | undefined {
+  if (raw === undefined || raw === null) return undefined;
+  const norm = String(raw).trim().toLowerCase();
+  if (norm === "shin" || norm === "power" || norm === "multiplicative") {
+    return norm;
+  }
+  throw new InvalidQuoteInputError(`${field} must be 'shin', 'power', or 'multiplicative'`);
+}
+
+function parseOptionalBoundedFloat(
+  raw: unknown,
+  field: string,
+  min: number,
+  max: number,
+  strictPositive = false,
+): number | undefined {
+  if (raw === undefined || raw === null) return undefined;
+  if (
+    typeof raw !== "number" ||
+    !Number.isFinite(raw) ||
+    (strictPositive ? raw <= min : raw < min) ||
+    raw > max
+  ) {
+    throw new InvalidQuoteInputError(`${field} must be finite within bounds`);
+  }
+  return raw;
+}
+
 function parseRequestRows(payload: unknown): NormalizedEdgeRequestRow[] {
   if (!payload || typeof payload !== "object") {
     throw new InvalidQuoteInputError("JSON object body required");
@@ -97,9 +141,15 @@ function parseRequestRows(payload: unknown): NormalizedEdgeRequestRow[] {
     }
 
     const fairRaw = r["fairProb"] ?? r["fair_prob"] ?? r["fair"];
-    const twoWayRaw = r["twoWayOdds"] ?? r["two_way_odds"];
+    const twoWayRaw = r["twoWayOdds"] ?? r["two_way_odds"] ?? r["two_way_prices"];
     let fairProb: number | undefined;
     let twoWayOdds: [number, number] | undefined;
+
+    if (fairRaw !== undefined && fairRaw !== null && twoWayRaw !== undefined && twoWayRaw !== null) {
+      throw new InvalidQuoteInputError(
+        `Row ${idx} cannot specify both fairProb and twoWayOdds/two_way_prices`,
+      );
+    }
 
     if (fairRaw !== undefined && fairRaw !== null) {
       if (typeof fairRaw !== "number" || !Number.isFinite(fairRaw) || fairRaw <= 0 || fairRaw >= 1) {
@@ -115,6 +165,24 @@ function parseRequestRows(payload: unknown): NormalizedEdgeRequestRow[] {
       throw new InvalidQuoteInputError(`Row ${idx} requires fairProb or twoWayOdds`);
     }
 
+    const devigMethod = parseOptionalDevigMethod(
+      r["devigMethod"] ?? r["devig_method"],
+      `row[${idx}].devigMethod`,
+    );
+    const probSe = parseOptionalBoundedFloat(
+      r["probSe"] ?? r["prob_se"],
+      `row[${idx}].probSe`,
+      0,
+      0.5,
+    );
+    const rowLimitUsd = parseOptionalBoundedFloat(
+      r["limitUsd"] ?? r["limit_usd"],
+      `row[${idx}].limitUsd`,
+      0,
+      1_000_000,
+      true,
+    );
+
     const booksRaw = r["books"];
     if (!Array.isArray(booksRaw) || booksRaw.length === 0 || booksRaw.length > 25) {
       throw new InvalidQuoteInputError(`Row ${idx} requires 1..25 books entries`);
@@ -129,20 +197,59 @@ function parseRequestRows(payload: unknown): NormalizedEdgeRequestRow[] {
         throw new InvalidQuoteInputError(`Row ${idx} book ${bIdx} requires book name`);
       }
       const postedOdds = validateAmericanOdds(
-        bo["postedOdds"] ?? bo["posted_odds"] ?? bo["price"],
+        bo["postedOdds"] ?? bo["posted_odds"] ?? bo["book_price"] ?? bo["price"],
         `row[${idx}].books[${bIdx}].postedOdds`,
       );
       const lineVal =
         typeof bo["line"] === "number" && Number.isFinite(bo["line"]) ? bo["line"] : null;
-      return { book: bookName, postedOdds, line: lineVal };
+      const bookLimitUsd = parseOptionalBoundedFloat(
+        bo["limitUsd"] ?? bo["limit_usd"],
+        `row[${idx}].books[${bIdx}].limitUsd`,
+        0,
+        1_000_000,
+        true,
+      );
+      return {
+        book: bookName,
+        postedOdds,
+        line: lineVal,
+        ...(bookLimitUsd !== undefined ? { limitUsd: bookLimitUsd } : {}),
+      };
     });
 
     const hold =
       typeof r["hold"] === "number" && Number.isFinite(r["hold"]) && r["hold"] >= 0 && r["hold"] <= 0.3
         ? r["hold"]
         : 0.05;
-    const moneyGap =
-      typeof r["moneyGap"] === "number" && Number.isFinite(r["moneyGap"]) ? r["moneyGap"] : 0;
+
+    const moneyPct = parseOptionalBoundedFloat(
+      r["moneyPct"] ?? r["money_pct"],
+      `row[${idx}].moneyPct`,
+      0,
+      100,
+    );
+    const ticketPct = parseOptionalBoundedFloat(
+      r["ticketPct"] ?? r["ticket_pct"],
+      `row[${idx}].ticketPct`,
+      0,
+      100,
+    );
+    if ((moneyPct !== undefined) !== (ticketPct !== undefined)) {
+      throw new InvalidQuoteInputError(
+        `Row ${idx} must provide both money_pct and ticket_pct when specifying split shares`,
+      );
+    }
+
+    const moneyGapRaw = r["moneyGap"] ?? r["money_gap"];
+    let moneyGap = 0;
+    if (moneyGapRaw !== undefined && moneyGapRaw !== null) {
+      if (typeof moneyGapRaw !== "number" || !Number.isFinite(moneyGapRaw) || Math.abs(moneyGapRaw) > 100) {
+        throw new InvalidQuoteInputError(`Row ${idx} moneyGap must be finite within [-100, 100]`);
+      }
+      moneyGap = moneyGapRaw;
+    } else if (moneyPct !== undefined && ticketPct !== undefined) {
+      moneyGap = moneyPct - ticketPct;
+    }
 
     return {
       sport: sport.toUpperCase(),
@@ -152,6 +259,11 @@ function parseRequestRows(payload: unknown): NormalizedEdgeRequestRow[] {
       line: typeof r["line"] === "number" && Number.isFinite(r["line"]) ? r["line"] : null,
       ...(fairProb !== undefined ? { fairProb } : {}),
       ...(twoWayOdds !== undefined ? { twoWayOdds } : {}),
+      ...(devigMethod !== undefined ? { devigMethod } : {}),
+      ...(probSe !== undefined ? { probSe } : {}),
+      ...(rowLimitUsd !== undefined ? { limitUsd: rowLimitUsd } : {}),
+      ...(moneyPct !== undefined ? { moneyPct } : {}),
+      ...(ticketPct !== undefined ? { ticketPct } : {}),
       hold,
       moneyGap,
       books,
@@ -163,24 +275,37 @@ async function postSidecarQuoteWithTimeout(
   url: string,
   payload: Record<string, unknown>,
 ): Promise<Response> {
-  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => {
+    controller.abort(new Error(`pricing sidecar timed out after ${SIDECAR_TIMEOUT_MS}ms`));
+  }, SIDECAR_TIMEOUT_MS);
   try {
-    const timeoutPromise = new Promise<never>((_, reject) => {
-      timeoutId = setTimeout(
-        () => reject(new Error(`pricing sidecar timed out after ${SIDECAR_TIMEOUT_MS}ms`)),
-        SIDECAR_TIMEOUT_MS,
-      );
+    return await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
     });
-    return await Promise.race([
-      fetch(url, {
-        method: "POST",
-        headers: { "content-type": "application/json", accept: "application/json" },
-        body: JSON.stringify(payload),
-      }),
-      timeoutPromise,
-    ]);
   } finally {
-    if (timeoutId !== undefined) clearTimeout(timeoutId);
+    clearTimeout(timeoutId);
+  }
+}
+
+async function probeSidecarAliveOrFailClosed(sidecarBaseUrl: string): Promise<void> {
+  let res: Response;
+  try {
+    res = await postSidecarQuoteWithTimeout(`${sidecarBaseUrl}/price/quote`, {
+      fair: 0.5,
+      book_price: -110,
+      hold: 0.05,
+    });
+  } catch (err) {
+    throw new SidecarUnavailableError(
+      err instanceof Error ? err.message : "pricing sidecar unreachable",
+    );
+  }
+  if (!res.ok) {
+    throw new SidecarUnavailableError(`pricing sidecar HTTP ${res.status}`);
   }
 }
 
@@ -201,18 +326,25 @@ async function quoteBookViaSidecar(
   bookEntry: BookInputItem,
 ): Promise<BookEdgeVerdict> {
   const endpoint = `${sidecarBaseUrl}/price/quote`;
-  // Canonical Beexly/gse-ml-service#1 (`PriceQuoteRequest`, ConfigDict(extra="forbid")) wire contract
+  const resolvedLimitUsd = bookEntry.limitUsd ?? row.limitUsd;
+  const splitPayload =
+    row.moneyPct !== undefined && row.ticketPct !== undefined
+      ? { money_pct: row.moneyPct, ticket_pct: row.ticketPct }
+      : row.moneyGap !== 0
+        ? {
+            money_pct: 50 + row.moneyGap / 2,
+            ticket_pct: 50 - row.moneyGap / 2,
+          }
+        : {};
   const canonicalPayload: Record<string, unknown> = {
     ...(row.fairProb !== undefined ? { fair: row.fairProb } : {}),
     ...(row.twoWayOdds !== undefined ? { two_way_prices: row.twoWayOdds } : {}),
     book_price: bookEntry.postedOdds,
     hold: row.hold,
-    ...(row.moneyGap !== 0
-      ? {
-          money_pct: Math.min(100, Math.max(0, 50 + row.moneyGap / 2)),
-          ticket_pct: Math.min(100, Math.max(0, 50 - row.moneyGap / 2)),
-        }
-      : {}),
+    ...(row.devigMethod !== undefined ? { devig_method: row.devigMethod } : {}),
+    ...(row.probSe !== undefined ? { prob_se: row.probSe } : {}),
+    ...(resolvedLimitUsd !== undefined ? { limit_usd: resolvedLimitUsd } : {}),
+    ...splitPayload,
   };
 
   let res: Response;
@@ -299,19 +431,59 @@ async function quoteBookViaSidecar(
   };
 }
 
+async function mapWithBoundedConcurrency<T, R>(
+  items: readonly T[],
+  limit: number,
+  worker: (item: T, index: number) => Promise<R>,
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let nextIndex = 0;
+  const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (nextIndex < items.length) {
+      const idx = nextIndex++;
+      const current = items[idx];
+      if (current !== undefined) {
+        results[idx] = await worker(current, idx);
+      }
+    }
+  });
+  await Promise.all(runners);
+  return results;
+}
+
 async function priceRowsOrFailClosed(rows: readonly NormalizedEdgeRequestRow[]) {
   const sidecarBaseUrl = resolveMlSidecarBaseUrl();
   if (!sidecarBaseUrl) {
     throw new SidecarUnavailableError("GSE_ML_SERVICE_URL is not configured");
   }
 
-  const results = [];
-  for (const row of rows.slice(0, MAX_EDGE_ROWS)) {
-    const books: BookEdgeVerdict[] = [];
-    for (const b of row.books) {
-      books.push(await quoteBookViaSidecar(sidecarBaseUrl, row, b));
+  const cappedRows = rows.slice(0, MAX_EDGE_ROWS);
+  const tasks: { rowIdx: number; bookIdx: number; row: NormalizedEdgeRequestRow; book: BookInputItem }[] = [];
+  for (let rIdx = 0; rIdx < cappedRows.length; rIdx++) {
+    const row = cappedRows[rIdx]!;
+    for (let bIdx = 0; bIdx < row.books.length; bIdx++) {
+      tasks.push({ rowIdx: rIdx, bookIdx: bIdx, row, book: row.books[bIdx]! });
     }
-    results.push({
+  }
+
+  if (tasks.length === 0) {
+    await probeSidecarAliveOrFailClosed(sidecarBaseUrl);
+    return [];
+  }
+
+  const verdicts = await mapWithBoundedConcurrency(tasks, MAX_CONCURRENT_QUOTES, async (t) =>
+    quoteBookViaSidecar(sidecarBaseUrl, t.row, t.book),
+  );
+
+  const byRow: BookEdgeVerdict[][] = cappedRows.map((r) => new Array<BookEdgeVerdict>(r.books.length));
+  for (let i = 0; i < tasks.length; i++) {
+    const t = tasks[i]!;
+    byRow[t.rowIdx]![t.bookIdx] = verdicts[i]!;
+  }
+
+  return cappedRows.map((row, idx) => {
+    const books = byRow[idx] ?? [];
+    return {
       sport: row.sport,
       event: row.event,
       market: row.market,
@@ -320,9 +492,8 @@ async function priceRowsOrFailClosed(rows: readonly NormalizedEdgeRequestRow[]) 
       fairProb: books[0]?.fairProb ?? row.fairProb ?? null,
       hold: row.hold,
       books,
-    });
-  }
-  return results;
+    };
+  });
 }
 
 function toNormalizedFromSlate(inputs: readonly IntelSlateBookInput[]): NormalizedEdgeRequestRow[] {
@@ -334,12 +505,23 @@ function toNormalizedFromSlate(inputs: readonly IntelSlateBookInput[]): Normaliz
     line: r.line,
     fairProb: r.fairProb,
     hold: r.hold,
-    moneyGap: 0,
+    moneyGap: r.moneyGap,
     books: r.books.map((b) => ({ book: b.book, postedOdds: b.postedOdds, line: r.line })),
   }));
 }
 
 export async function GET(req: NextRequest): Promise<NextResponse> {
+  const rl = consumeRateLimit("api:intel:edge:get", clientIp(req), 120, 60_000);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: "rate_limited" },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rl.retryAfterSec), "Cache-Control": "no-store" },
+      },
+    );
+  }
+
   const sportRaw = req.nextUrl.searchParams.get("sport") ?? "all";
   const sport = normalizeIntelSport(sportRaw);
   if (!sport) {
@@ -363,7 +545,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       },
       {
         status: 200,
-        headers: { "Cache-Control": CACHE_HEADER },
+        headers: { "Cache-Control": GET_CACHE_HEADER },
       },
     );
   } catch (err) {
@@ -381,6 +563,17 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
 }
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
+  const rl = consumeRateLimit("api:intel:edge:post", clientIp(req), 20, 60_000);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: "rate_limited" },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rl.retryAfterSec), "Cache-Control": "no-store" },
+      },
+    );
+  }
+
   let payload: unknown;
   try {
     payload = await req.json();
@@ -408,12 +601,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       {
         count: priced.length,
         maxRows: MAX_EDGE_ROWS,
-        cachedSeconds: 60,
+        cachedSeconds: 0,
         rows: priced,
       },
       {
         status: 200,
-        headers: { "Cache-Control": CACHE_HEADER },
+        headers: { "Cache-Control": "no-store" },
       },
     );
   } catch (err) {

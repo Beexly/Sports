@@ -3,7 +3,7 @@
 One paragraph: the corpora now mirror into Neon so they survive the box and are queryable from anywhere.
 `engines/pg_load.py` writes the schema from the SQLite source, COPYs the rows, and indexes the join keys;
 the loader runs from `/opt/data/pgvenv/bin/python` because the Hermes runtime venv has no pip. SQLite stays
-the write source — the pollers keep writing locally — and the mirror is a snapshot, refreshed on demand.
+the write source - the pollers keep writing locally - and the mirror is a snapshot, refreshed on demand.
 
 ## Verified loads, 2026-11-27
 
@@ -18,12 +18,12 @@ Database size 49 MB. Counts confirmed by `select count(*)` on Neon, not from the
 ## Use
 
 ```sh
-export DATABASE_URL=postgresql://…@ep-…-pooler.c-7.us-east-1.aws.neon.tech/neondb
+export DATABASE_URL=postgresql://...@ep-...-pooler.c-7.us-east-1.aws.neon.tech/neondb
 /opt/data/pgvenv/bin/python engines/pg_load.py --db engines/ladders.db --tables ladder --schema intel --replace
 ```
 
 `NEON_DATABASE_URL` is set in `/opt/data/.env`, so `pg_load.py` picks it up with no arguments. Schema is
-`intel` — `public` is left alone on both projects.
+`intel` - `public` is left alone on both projects.
 
 ## Why not write straight to Postgres
 

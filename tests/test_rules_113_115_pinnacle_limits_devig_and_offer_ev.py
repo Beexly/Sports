@@ -81,12 +81,17 @@ def test_rule_115_dfs_tournament_portfolio_overlap_and_duplication():
 
 def test_offer_ev_python_ts_parity_and_canonical_spine_rules_113_116():
     assert estimate_offer_ev_py("Bet $5, get a bonus") is None
+    assert estimate_offer_ev_py("$500 bonus, rollover applies") is None
     welcome = estimate_offer_ev_py("$1,000 welcome bonus, no rollover")
-    assert welcome is not None and welcome["ev_per_100"] == 100.0 and welcome["verdict"] == "take"
-    roll14 = estimate_offer_ev_py("$500 bonus, 14x rollover")
-    assert roll14 is not None and roll14["ev_per_100"] <= 0.0 and roll14["verdict"] == "avoid"
+    assert welcome is not None and welcome["rollover"] == 0 and welcome["ev_per_100"] == 100.0 and welcome["verdict"] == "take"
+    roll14 = estimate_offer_ev_py("$500 bonus, 14.0x rollover")
+    assert roll14 is not None and roll14["rollover"] == 14 and roll14["ev_per_100"] <= 0.0 and roll14["verdict"] == "avoid"
+    casino35 = estimate_offer_ev_py("$2,000 casino bonus, rollover 35x")
+    assert casino35 is not None and casino35["hold_used"] == 0.045 and casino35["ev_per_100"] == -87.5
     dep_qual = estimate_offer_ev_py("Deposit $500 to get a $100 bonus")
     assert dep_qual is not None and dep_qual["bonus_usd"] == 100.0
+    suffix_qual = estimate_offer_ev_py("$50 bonus with a $100 deposit")
+    assert suffix_qual is not None and suffix_qual["bonus_usd"] == 50.0
 
     blocked = evaluate_play_on_canonical_spine({
         "game_id": "2026_12_NE_LAC",

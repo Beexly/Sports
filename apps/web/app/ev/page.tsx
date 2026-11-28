@@ -159,22 +159,22 @@ export default async function EvScannerPage({
                   Unlock the full real-time Multi-Sport +EV Board &amp; Pick&apos;em Slip Builder
                 </h2>
                 <p className="mt-1 text-xs text-[#C4BFB6]">
-                  Included with GSE Pro Founding Membership ($39/mo) alongside Sniper 5 NFL plays and DraftKings DFS cores.
+                  Included with GSE Pro ($29/mo) alongside Sniper 5 NFL plays and DraftKings DFS cores, or unlock the active slate pack ($9/$14).
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <a
-                  href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+                <Link
+                  href="/packages"
                   className="inline-flex min-h-[46px] items-center justify-center rounded border border-[#FF4D2E] px-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#FF4D2E]/20"
                 >
-                  Black Friday DEN @ PIT · $14
-                </a>
-                <a
-                  href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                  Single-Slate Pack · $9/$14
+                </Link>
+                <Link
+                  href="/pricing"
                   className="inline-flex min-h-[46px] items-center justify-center rounded bg-[#FF4D2E] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
                 >
-                  Open All {matching.length} Live Edges · $39/mo →
-                </a>
+                  Open All {matching.length} Live Edges · $29/mo →
+                </Link>
                 <a
                   href="https://whop.com/checkout/plan_vrJX4trKVp9Qs"
                   target="_blank"
@@ -254,12 +254,12 @@ export default async function EvScannerPage({
                 >
                   How Stack Pairing Works
                 </Link>
-                <a
-                  href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                <Link
+                  href="/pricing"
                   className="inline-flex min-h-[42px] items-center justify-center rounded bg-[#FF4D2E] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
                 >
-                  Unlock Pro Stacks · $39/mo →
-                </a>
+                  Unlock Pro Stacks · $29/mo →
+                </Link>
               </div>
             </div>
           )}

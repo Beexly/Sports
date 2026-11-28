@@ -136,9 +136,14 @@ def baker_mchale_kelly(
     bm_shrink = (ev * ev) / (ev * ev + var_payoff) if var_payoff > 0.0 else 1.0
 
     effective_cap = float(kelly_cap)
-    if limit_usd is not None and float(limit_usd) > 0.0:
+    if limit_usd is not None:
+        lim = float(limit_usd)
+        if not math.isfinite(lim):
+            raise ValueError("limit_usd must be finite")
+        if lim <= 0.0:
+            return 0.0
         # Scale cap relative to Pinnacle $1,000 wide-limit prop benchmark (clamped 0.25x..1.0x)
-        liq_scalar = min(1.0, max(0.25, float(limit_usd) / 1000.0))
+        liq_scalar = min(1.0, max(0.25, lim / 1000.0))
         effective_cap *= liq_scalar
 
     return min(effective_cap, full_kelly * float(kelly_scale) * bm_shrink)
@@ -161,6 +166,8 @@ def quote_market(
     """Quote two-way book prices from fair value, hold, and liability skew, and grade posted_odds."""
     if fair_prob is None and two_way_odds is None:
         raise ValueError("either fair_prob or two_way_odds is required")
+    if fair_prob is not None and two_way_odds is not None:
+        raise ValueError("provide either fair_prob or two_way_odds, not both")
     if fair_prob is not None and (not math.isfinite(fair_prob) or fair_prob <= 0.0 or fair_prob >= 1.0):
         raise ValueError("fair_prob must be finite in (0, 1)")
     if not math.isfinite(money_gap) or abs(money_gap) > 100.0:
@@ -171,6 +178,8 @@ def quote_market(
         raise ValueError("skew_slope must be finite in [-0.05, 0.05]")
     if not math.isfinite(kelly_scale) or kelly_scale < 0.0 or kelly_scale > 1.0:
         raise ValueError("kelly_scale must be finite in [0.0, 1.0]")
+    if limit_usd is not None and (not math.isfinite(limit_usd) or float(limit_usd) <= 0.0):
+        raise ValueError("limit_usd must be finite and > 0")
     if not math.isfinite(kelly_cap) or kelly_cap < 0.0 or kelly_cap > 1.0:
         raise ValueError("kelly_cap must be finite in [0.0, 1.0]")
     if not math.isfinite(prob_se) or prob_se < 0.0 or prob_se > 0.50:

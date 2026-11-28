@@ -1,7 +1,12 @@
-import { timingSafeEqual } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { authorizeCronRequest } from "@/lib/cron/authorize";
-import { ALLOWED_INGEST_PACKS, runPack, UnknownIngestPackError } from "@/lib/ingest";
+import {
+  ALLOWED_INGEST_PACKS,
+  isNeonSleepWindowUtc,
+  runPack,
+  UnknownIngestPackError,
+} from "@/lib/ingest";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -13,13 +18,20 @@ function extractBearer(req: NextRequest): string | null {
   return match?.[1]?.trim() || null;
 }
 
+function hasAnyConfiguredIngestSecret(): boolean {
+  return Boolean(
+    process.env["INGEST_TOKEN"]?.trim() ||
+      process.env["CRON_SECRET"]?.trim() ||
+      process.env["CRON_SECRET_PREVIOUS"]?.trim(),
+  );
+}
+
 function matchesIngestToken(presented: string | null): boolean {
   const configured = process.env["INGEST_TOKEN"]?.trim();
   if (!configured || !presented) return false;
-  const a = Buffer.from(presented, "utf8");
-  const b = Buffer.from(configured, "utf8");
-  if (a.length !== b.length) return false;
-  return timingSafeEqual(a, b);
+  const digestA = createHash("sha256").update(presented, "utf8").digest();
+  const digestB = createHash("sha256").update(configured, "utf8").digest();
+  return timingSafeEqual(digestA, digestB);
 }
 
 function isAuthorizedIngestCaller(req: NextRequest): boolean {
@@ -34,6 +46,13 @@ function isAuthorizedIngestCaller(req: NextRequest): boolean {
 }
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
+  if (!hasAnyConfiguredIngestSecret()) {
+    return NextResponse.json(
+      { error: "ingest_not_configured" },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   if (!isAuthorizedIngestCaller(req)) {
     return NextResponse.json(
       { error: "unauthorized" },
@@ -47,9 +66,19 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     );
   }
 
+  if (isNeonSleepWindowUtc() && req.nextUrl.searchParams.get("force") !== "1") {
+    return NextResponse.json(
+      { error: "neon_sleep_window_active" },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   const pack = req.nextUrl.searchParams.get("pack");
   if (!pack || pack.trim().length === 0) {
-    return NextResponse.json({ error: "pack required" }, { status: 400 });
+    return NextResponse.json(
+      { error: "pack required", allowedPacks: ALLOWED_INGEST_PACKS },
+      { status: 422, headers: { "Cache-Control": "no-store" } },
+    );
   }
 
   try {
@@ -62,9 +91,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     if (err instanceof UnknownIngestPackError) {
       return NextResponse.json(
         { error: err.message, allowedPacks: ALLOWED_INGEST_PACKS },
-        { status: 400 },
+        { status: 422, headers: { "Cache-Control": "no-store" } },
       );
     }
-    return NextResponse.json({ error: "ingest pack failed" }, { status: 500 });
+    return NextResponse.json(
+      { error: "ingest pack failed" },
+      { status: 500, headers: { "Cache-Control": "no-store" } },
+    );
   }
 }

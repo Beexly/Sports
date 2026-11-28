@@ -7,8 +7,8 @@
  *   - `SharpHoldComparisonPanel` (server-rendered fair vs posted comparison on `/ev`)
  *   - `lib/ingest` pack verification (`core`, `props`, `offers`, `intel`)
  *
- * Law 1: Fair value comes strictly from the sharp reference (`pin_props.csv` de-vigged fair or
- * paired sharp consensus), never from de-vigging a single target soft book against itself.
+ * Law 1: Fair value comes strictly from the sharp reference (`crossbook_edges.csv` Pinnacle
+ * `book_id = '15'` two-way de-vigged fair), NEVER from the US soft book being beaten.
  */
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
@@ -21,6 +21,7 @@ export interface IntelFeedRow {
   readonly sport: string;
   readonly event: string;
   readonly player: string | null;
+  readonly book: string;
   readonly market: string;
   readonly period: string;
   readonly side: string;
@@ -31,6 +32,7 @@ export interface IntelFeedRow {
   readonly hold: number;
   readonly edge: number;
   readonly edgeOverHold: boolean;
+  readonly moneyGap?: number;
   readonly limit: number | null;
   readonly staleness: string;
 }
@@ -43,6 +45,7 @@ export interface IntelSlateBookInput {
   readonly line: number | null;
   readonly fairProb: number;
   readonly hold: number;
+  readonly moneyGap: number;
   readonly books: readonly {
     readonly book: string;
     readonly postedOdds: number;
@@ -104,9 +107,10 @@ export function normalizeIntelSport(raw: string): SupportedIntelSport | null {
 }
 
 /**
- * Load sharp de-vigged Pinnacle prop & period rows from `pin_props.csv`, computing
- * exact paired two-way hold where both sides of `(sport, matchup, player, market, period, line)`
- * are present.
+ * Load Law-1 cross-book rows from `crossbook_edges.csv` where `fair` and `hold` are measured
+ * strictly on Pinnacle's two-way market (`book_id = '15'`) and `posted` is the US soft book
+ * price (`draftkings`, `fanduel`, `betmgm`, `caesars`, `betrivers`, `espnbet`), quarantined
+ * against `> 12%` live-state mismatches and free of raw numeric matchup IDs.
  */
 export function loadIntelFeedRows(
   sport: SupportedIntelSport = "all",
@@ -114,96 +118,74 @@ export function loadIntelFeedRows(
 ): { rows: IntelFeedRow[]; staleness: string; sourceCount: number } {
   const cap = Math.max(1, Math.min(200, Math.floor(maxRows)));
   const engineDir = resolveBundleEngineDir();
-  const csvPath = resolve(engineDir, "pin_props.csv");
-  const staleness = fileStalenessIso(csvPath);
+  const crossbookPath = resolve(engineDir, "crossbook_edges.csv");
+  const staleness = fileStalenessIso(crossbookPath);
 
-  if (!existsSync(csvPath)) {
+  if (!existsSync(crossbookPath)) {
     return { rows: [], staleness, sourceCount: 0 };
   }
 
-  const rawText = readFileSync(csvPath, "utf8");
+  const rawText = readFileSync(crossbookPath, "utf8");
   const lines = rawText.split(/\r?\n/).filter((l) => l.trim().length > 0);
   if (lines.length <= 1) {
     return { rows: [], staleness, sourceCount: 0 };
   }
 
-  // Header: sport,matchup,player,market,period,line,side,price,fair,limit
-  interface RawPropRow {
-    sport: string;
-    matchup: string;
-    player: string;
-    market: string;
-    period: string;
-    line: number | null;
-    side: string;
-    price: number;
-    fair: number;
-    limit: number | null;
-  }
-
-  const parsed: RawPropRow[] = [];
-  const pairImpliedSum = new Map<string, number>();
-
+  // Header: sport,date,event,market,side,line,book,posted,pin_odds,fair,hold,edge,money_gap
+  const fullRows: IntelFeedRow[] = [];
   for (let i = 1; i < lines.length; i++) {
     const rawLine = lines[i];
     if (!rawLine) continue;
     const cols = parseSimpleCsvLine(rawLine);
-    if (cols.length < 9) continue;
+    if (cols.length < 12) continue;
     const sp = (cols[0] ?? "").trim().toLowerCase();
     if (sport !== "all" && sp !== sport) continue;
-    const price = Number(cols[7] ?? "");
-    const fair = Number(cols[8] ?? "");
-    if (!Number.isFinite(price) || !Number.isFinite(fair) || fair <= 0 || fair >= 1) continue;
-    if (price > -100 && price < 100) continue;
+    const event = (cols[2] ?? "").trim();
+    if (!event || /^\d+$/.test(event)) continue;
+    const market = (cols[3] ?? "").trim();
+    const side = (cols[4] ?? "").trim();
     const lineCell = (cols[5] ?? "").trim();
     const lineVal = lineCell === "" ? null : Number(lineCell);
-    const limitCell = (cols[9] ?? "").trim();
-    const limitVal = limitCell !== "" ? Number(limitCell) : null;
-    const row: RawPropRow = {
-      sport: sp,
-      matchup: (cols[1] ?? "").trim(),
-      player: (cols[2] ?? "").trim(),
-      market: (cols[3] ?? "").trim(),
-      period: (cols[4] ?? "").trim() || "event",
-      line: lineVal !== null && Number.isFinite(lineVal) ? lineVal : null,
-      side: (cols[6] ?? "").trim(),
-      price: Math.trunc(price),
-      fair,
-      limit: limitVal !== null && Number.isFinite(limitVal) ? limitVal : null,
-    };
-    parsed.push(row);
-    const key = `${row.sport}|${row.matchup}|${row.player}|${row.market}|${row.period}|${row.line ?? ""}`;
-    pairImpliedSum.set(key, (pairImpliedSum.get(key) ?? 0) + americanToImplied(row.price));
-  }
+    const book = (cols[6] ?? "").trim() || "softbook";
+    const posted = Number(cols[7] ?? "");
+    const fair = Number(cols[9] ?? "");
+    const hold = Number(cols[10] ?? "");
+    if (!Number.isFinite(posted) || (posted > -100 && posted < 100)) continue;
+    if (!Number.isFinite(fair) || fair <= 0 || fair >= 1) continue;
+    if (!Number.isFinite(hold) || hold < 0 || hold > 0.3) continue;
 
-  const fullRows: IntelFeedRow[] = parsed.map((r, idx) => {
-    const key = `${r.sport}|${r.matchup}|${r.player}|${r.market}|${r.period}|${r.line ?? ""}`;
-    const impSum = pairImpliedSum.get(key) ?? 1.05;
-    const postedImplied = americanToImplied(r.price);
-    const hold = impSum > 1 ? impSum - 1 : Math.max(0, postedImplied - r.fair);
-    const edge = r.fair - postedImplied;
-    return {
-      id: `intel_${r.sport}_${idx}`,
-      sport: r.sport.toUpperCase(),
-      event: r.matchup,
-      player: r.player || null,
-      market: r.market,
-      period: r.period,
-      side: r.side,
-      line: r.line,
-      posted: r.price,
+    const postedInt = Math.trunc(posted);
+    const postedImplied = americanToImplied(postedInt);
+    const edge = fair - postedImplied;
+    if (Math.abs(edge) > 0.12) continue;
+    const rawGap = cols.length >= 13 && (cols[12] ?? "").trim() !== "" ? Number(cols[12]) : 0;
+    const moneyGap =
+      Number.isFinite(rawGap) && Math.abs(rawGap) <= 100 ? Number(rawGap.toFixed(2)) : 0;
+
+    fullRows.push({
+      id: `intel_${sp}_${fullRows.length}`,
+      sport: sp.toUpperCase(),
+      event,
+      player: null,
+      book,
+      market,
+      period: "event",
+      side,
+      line: lineVal !== null && Number.isFinite(lineVal) ? lineVal : null,
+      posted: postedInt,
       postedImplied: Number(postedImplied.toFixed(4)),
-      fair: Number(r.fair.toFixed(4)),
+      fair: Number(fair.toFixed(4)),
       hold: Number(hold.toFixed(4)),
       edge: Number(edge.toFixed(4)),
       edgeOverHold: edge > hold,
-      limit: r.limit,
+      moneyGap,
+      limit: null,
       staleness,
-    };
-  });
+    });
+  }
 
-  // Sort by highest edge relative to hold so the tightest/positive pricing rows lead.
-  fullRows.sort((a, b) => b.edge - b.hold - (a.edge - a.hold));
+  // Sort by highest soft-vs-sharp edge descending so real positive edges lead.
+  fullRows.sort((a, b) => b.edge - a.edge || a.event.localeCompare(b.event));
 
   return {
     rows: fullRows.slice(0, cap),
@@ -213,30 +195,53 @@ export function loadIntelFeedRows(
 }
 
 /**
- * Build up to `maxRows` (<= 50) multi-book quote inputs from the bundle's sharp rows
- * for `GET /api/intel/edge`.
+ * Group Law-1 cross-book rows by `(sport, event, market, side, line)` into up to `maxRows`
+ * (`<= 50`) multi-book quote inputs for `GET /api/intel/edge`.
  */
 export function loadDefaultEdgeSlateInputs(
   sport: SupportedIntelSport = "all",
   maxRows = 25,
 ): IntelSlateBookInput[] {
   const cap = Math.max(1, Math.min(50, Math.floor(maxRows)));
-  const { rows } = loadIntelFeedRows(sport, cap);
-  return rows.map((row) => ({
-    sport: row.sport,
-    event: row.player ? `${row.event} - ${row.player}` : row.event,
-    market: row.market,
-    side: row.side,
-    line: row.line,
-    fairProb: row.fair,
-    hold: row.hold > 0 && row.hold <= 0.3 ? row.hold : 0.05,
-    books: [
-      {
-        book: "sharp_posted",
-        postedOdds: row.posted,
-      },
-    ],
-  }));
+  const { rows } = loadIntelFeedRows(sport, 200);
+  const grouped = new Map<
+    string,
+    {
+      sport: string;
+      event: string;
+      market: string;
+      side: string;
+      line: number | null;
+      fairProb: number;
+      hold: number;
+      moneyGap: number;
+      books: { book: string; postedOdds: number }[];
+    }
+  >();
+
+  for (const row of rows) {
+    const key = `${row.sport}|${row.event}|${row.market}|${row.side}|${row.line ?? ""}`;
+    let entry = grouped.get(key);
+    if (!entry) {
+      entry = {
+        sport: row.sport,
+        event: row.event,
+        market: row.market,
+        side: row.side,
+        line: row.line,
+        fairProb: row.fair,
+        hold: row.hold > 0 && row.hold <= 0.3 ? row.hold : 0.05,
+        moneyGap: row.moneyGap ?? 0,
+        books: [],
+      };
+      grouped.set(key, entry);
+    }
+    if (entry.books.length < 12 && !entry.books.some((b) => b.book === row.book)) {
+      entry.books.push({ book: row.book, postedOdds: row.posted });
+    }
+  }
+
+  return Array.from(grouped.values()).slice(0, cap);
 }
 
 export function countBundleArtefactRows(fileName: string): number {

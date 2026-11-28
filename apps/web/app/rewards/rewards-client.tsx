@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import {
   buildFtcCompliantShareCopy,
+  normalizeReferralEmail,
   REFERRAL_MILESTONE_LADDER,
   UPGRADE_CREDIT_CENTS,
 } from "@/lib/referrals/referral-ladder";
@@ -43,12 +44,22 @@ const SCENARIOS: ReadonlyArray<{
   },
 ];
 
-export function RewardsClient(): JSX.Element {
+export function RewardsClient({
+  initialReferredBy,
+}: {
+  initialReferredBy?: string;
+} = {}): JSX.Element {
   const [handle, setHandle] = useState("member01");
+  const [candidateEmail, setCandidateEmail] = useState("");
+  const [inviteStatus, setInviteStatus] = useState<string | null>(null);
   const [scenarioIdx, setScenarioIdx] = useState(0);
   const [copied, setCopied] = useState(false);
 
   const shareText = useMemo(() => buildFtcCompliantShareCopy(handle), [handle]);
+  const emailCheck = useMemo(
+    () => (candidateEmail.trim() ? normalizeReferralEmail(candidateEmail) : null),
+    [candidateEmail],
+  );
   const scenario = SCENARIOS[scenarioIdx] ?? SCENARIOS[0]!;
   const netUnits = useMemo(() => packNetUnits(scenario.plays), [scenario]);
   const qualifiesForCredit = netUnits <= 0;
@@ -63,8 +74,48 @@ export function RewardsClient(): JSX.Element {
     }
   }
 
+  async function handleSubmitInvite(): Promise<void> {
+    if (!emailCheck?.ok) {
+      setInviteStatus("Enter a valid non-disposable email address first.");
+      return;
+    }
+    try {
+      const res = await fetch("/api/referrals", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ refereeEmail: candidateEmail }),
+      });
+      if (res.status === 401) {
+        setInviteStatus(
+          "Sign in to queue a live double-opt-in referral invite (canonical check passed).",
+        );
+        return;
+      }
+      const data = (await res.json()) as { reason?: string };
+      setInviteStatus(
+        data.reason === "email_unverified_pending_double_opt_in"
+          ? "Pending double-opt-in inbox confirmation."
+          : `Recorded status: ${data.reason ?? "submitted"}`,
+      );
+    } catch {
+      setInviteStatus("Unable to reach /api/referrals right now.");
+    }
+  }
+
   return (
     <div className="space-y-8">
+      {initialReferredBy ? (
+        <div className="rounded-lg border border-orbital-cyan/50 bg-eclipse/80 p-4 text-sm text-ion-white">
+          <span className="font-mono text-xs uppercase tracking-[0.16em] text-orbital-cyan">
+            Referral link detected
+          </span>
+          <p className="mt-1 text-ion-1">
+            Invited via code <code className="font-mono text-ion-white">{initialReferredBy}</code>.
+            Referral credit unlocks only after double-opt-in email confirmation.
+          </p>
+        </div>
+      ) : null}
+
       <div className="surface-card p-6 sm:p-8">
         <h2 className="font-display text-2xl tracking-tight text-ion-white">
           Double-opt-in milestone ladder
@@ -99,7 +150,7 @@ export function RewardsClient(): JSX.Element {
 
       <div className="surface-card p-6 sm:p-8">
         <h2 className="font-display text-2xl tracking-tight text-ion-white">
-          Compliant share text (16 CFR Part 255)
+          Compliant share text (16 CFR Part 255) &amp; invite check
         </h2>
         <p className="mt-2 text-sm text-ion-1">
           Material-connection disclosure is placed before the referral link automatically.
@@ -124,6 +175,45 @@ export function RewardsClient(): JSX.Element {
         <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-lg border border-mineral bg-obsidian/70 p-3.5 font-mono text-xs text-ion-1">
           {shareText}
         </pre>
+
+        <div className="mt-5 border-t border-mineral pt-5">
+          <label
+            htmlFor="referee-email-input"
+            className="font-mono text-xs uppercase tracking-[0.16em] text-ion-2"
+          >
+            Verify friend email eligibility (anti-alias &amp; disposable check)
+          </label>
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <input
+              id="referee-email-input"
+              type="email"
+              value={candidateEmail}
+              onChange={(e) => {
+                setCandidateEmail(e.target.value);
+                setInviteStatus(null);
+              }}
+              placeholder="friend@example.com"
+              className="flex-1 rounded-lg border border-mineral bg-eclipse/60 px-3 py-2 text-sm text-ion focus:border-orbital-cyan"
+            />
+            <button
+              type="button"
+              onClick={() => void handleSubmitInvite()}
+              className="btn btn-ghost font-mono text-xs uppercase tracking-wider"
+            >
+              Queue double-opt-in invite
+            </button>
+          </div>
+          {emailCheck ? (
+            <p className="mt-2 font-mono text-xs text-ion-2">
+              {emailCheck.ok
+                ? `Canonical inbox: ${emailCheck.canonicalEmail}`
+                : `Rejected: ${emailCheck.reason}`}
+            </p>
+          ) : null}
+          {inviteStatus ? (
+            <p className="mt-1 text-xs text-orbital-cyan">{inviteStatus}</p>
+          ) : null}
+        </div>
       </div>
 
       <div className="surface-card p-6 sm:p-8">

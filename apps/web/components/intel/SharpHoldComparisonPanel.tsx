@@ -40,8 +40,8 @@ export function SharpHoldComparisonPanel({
       </div>
 
       <p className="mt-3 max-w-3xl text-xs leading-5 text-[#C4BFB6]">
-        Server-rendered read from the sharp reference feed (`/api/intel/{normalized}`). Rows where
-        the pricing gap clears the two-way market hold are flagged directly below.
+        Server-rendered read from the sharp reference feed (<code>{`/api/intel/${normalized}`}</code>). Rows where
+        the soft-book pricing gap clears the two-way sharp hold are flagged directly below.
       </p>
 
       <div className="mt-4 overflow-x-auto border border-[#252833]">
@@ -49,9 +49,9 @@ export function SharpHoldComparisonPanel({
           <thead className="border-b border-[#252833] bg-[#12141C] font-mono text-[10px] uppercase tracking-wider text-[#8F8A82]">
             <tr>
               <th className="px-3 py-2.5">Sport</th>
-              <th className="px-3 py-2.5">Matchup / Player</th>
+              <th className="px-3 py-2.5">Matchup</th>
               <th className="px-3 py-2.5">Market</th>
-              <th className="px-3 py-2.5">Posted</th>
+              <th className="px-3 py-2.5">Posted (Book)</th>
               <th className="px-3 py-2.5">Fair Prob</th>
               <th className="px-3 py-2.5">Hold</th>
               <th className="px-3 py-2.5">Gap</th>
@@ -72,7 +72,10 @@ export function SharpHoldComparisonPanel({
                   {row.market} {row.side}
                   {row.line !== null ? ` ${row.line}` : ""}
                 </td>
-                <td className="px-3 py-2.5 text-white">{formatOdds(row.posted)}</td>
+                <td className="px-3 py-2.5 text-white">
+                  {formatOdds(row.posted)}{" "}
+                  <span className="text-[10px] uppercase text-[#8F8A82]">({row.book})</span>
+                </td>
                 <td className="px-3 py-2.5 text-[#EDE8E0]">{row.fair.toFixed(3)}</td>
                 <td className="px-3 py-2.5 text-[#C4BFB6]">{row.hold.toFixed(3)}</td>
                 <td

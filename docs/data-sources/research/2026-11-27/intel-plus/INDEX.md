@@ -53,16 +53,17 @@ output or reference text, **BLOCKED** = cannot run from this box and the reason 
 
 | table / file | rows | note |
 |---|---|---|
-| `odds.db:splits` | 111,954+ | 42+ dates, 12 books |
-| `odds.db:pin_periods` / `pin_hist` | 7,618+ / 53,556+ | sharp fair + `pin_movement_summary.json` (`6x60s` loop) |
-| `odds.db:period_train` / `period_train_summary.json` | 5,477+ | settled period/prop labels (`1H`, quarters, `1I`/`F5`) with balance reported |
+| `odds.db:splits` | 151,105+ (`112,799` initial snapshot) | 42+ dates, 12 books (`nfl`, `ncaaf`, `nba`, `ncaab`, `nhl`, `soccer`) |
+| `odds.db:pin_periods` / `pin_hist` | 7,618+ / 57,090+ (`53,556` initial + `3,534` clean main-line loop) | sharp fair + `pin_movement_summary.json` (`574` series `>= 6` snapshots) |
+| `odds.db:period_train` / `period_train_summary.json` | 6,491 (`191` series; all `6,491` rows in `period_train.jsonl`) | settled period/prop labels (`1H`, `1Q-4Q`, `1I`/`F5`) with non-null `close_ts` |
 | `odds.db:underdog_props` | 11,935 | priced lines |
 | `ladders.db:ladder` | 286,010 | depth, both venues |
 | `tape.db:tape` | 2.29 M | 5 s capture |
-| `train.jsonl` / `train_devig.jsonl` | 3,474 / 3,508 | labelled, de-vigged fair, balance reported |
+| `train_devig.jsonl` (`train.jsonl`) | 3,508 (`8a2dc66cd`) -> 6,504 (`origin/intel/2026-11-27-plus`) | two-way de-vigged fair (`4.92%` initial / `4.78%` expanded median hold) |
+| `crossbook_edges.csv` | 534 | Law-1 US soft-book prices vs Pinnacle (`book_id='15'`) fair (`<= 12%` pregame bound) |
 | `fixtures/draftables_20261128.json` | 399 | live NFL Week 12 (`DraftGroupId 157066`) active pool (`81` `OUT`/`IR` excluded) |
 | `hold.csv`, `surfaces.csv`, `parlay_corr.csv`, `periods_pin.csv`, `skew_fit_summary.json` | - | derived tables & OLS CI summary |
 
 ## Tests
 
-`tests/test_{books,dataset_and_periods,dfs,dfs_metrics,dk_and_snapshot,ladders,leadlag_fixed,movement,props,surfaces}.py` - all 10 suites pass offline, no network required.
+`tests/test_{books,brief_audit,dataset_and_periods,dfs,dfs_metrics,dk_and_snapshot,ladders,leadlag_fixed,movement,props,surfaces}.py` - all 11 suites pass offline, no network required.

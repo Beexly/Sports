@@ -251,9 +251,24 @@ describe("/api/health — anonymous caller", () => {
     }
   });
 
-  it("exposes scalar freshness timestamps behind ?detail=full without leaking free-text secrets", async () => {
-    const { body, text } = await callHealth(
+  it("refuses anonymous ?detail=full and only exposes scalar freshness timestamps when authenticated (S4)", async () => {
+    vi.stubEnv("INGEST_TOKEN", "detail-monitor-token");
+
+    // 1. Anonymous ?detail=full MUST stay public and withhold timestamps
+    const anonFull = await callHealth(
       new Request("http://localhost/api/health?detail=full"),
+    );
+    expect(anonFull.body["detail"]).toBe("public");
+    const anonIngest = (anonFull.body["checks"] as Record<string, Record<string, unknown>>)["ingestion"];
+    expect(anonIngest).not.toHaveProperty("ageMinutes");
+    expect(anonIngest).not.toHaveProperty("lastSuccessAt");
+    expect(anonFull.body["deployment"] as Record<string, unknown>).not.toHaveProperty("observedAt");
+
+    // 2. Authenticated monitor bearer (?detail=full + INGEST_TOKEN) receives scalar timestamps without free-text secrets
+    const { body, text } = await callHealth(
+      new Request("http://localhost/api/health?detail=full", {
+        headers: { authorization: "Bearer detail-monitor-token" },
+      }),
     );
 
     expect(body["detail"]).toBe("full");

@@ -112,6 +112,14 @@ export function middleware(req: NextRequest): NextResponse {
     if (!hasSession) {
       const signinUrl = new URL("/auth/signin", req.url);
       signinUrl.searchParams.set("callbackUrl", pathname);
+      const accept = (req.headers.get("accept") ?? "").toLowerCase();
+      const secFetchMode = (req.headers.get("sec-fetch-mode") ?? "").toLowerCase();
+      if (accept.includes("text/html") || secFetchMode === "navigate") {
+        return NextResponse.redirect(signinUrl, {
+          status: 307,
+          headers: { "Cache-Control": "no-store" },
+        });
+      }
       return NextResponse.json(
         {
           error: "Authentication required",

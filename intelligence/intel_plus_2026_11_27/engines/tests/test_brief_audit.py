@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Executable unittest suite verifying all 8 falsifiable checks in AGENT_BRIEF.md Part 1
+against live on-disk corpus files, pre-code git ancestry (7ddd7bebd -> 5ed8f34ad), and live
+galaxysportsedge.com S7/S1 probes (skipped cleanly when HTTP_PROXY=http://127.0.0.1:1).
+"""
+from __future__ import annotations
+
+import csv
+import json
+import os
+import pathlib
+import statistics
+import subprocess
+import sys
+import tempfile
+import unittest
+import urllib.error
+import urllib.request
+
+ENGINES_DIR = pathlib.Path(__file__).resolve().parent.parent
+REPO_ROOT = ENGINES_DIR.parents[2]
+if str(ENGINES_DIR) not in sys.path:
+    sys.path.insert(0, str(ENGINES_DIR))
+
+import dataset as D  # noqa: E402
+import dfs  # noqa: E402
+
+AUDIT_DOC = REPO_ROOT / "docs/data-sources/research/2026-11-27/intel-plus/AUDIT_AGENT.md"
+
+
+class TestAgentBriefPart1Audit(unittest.TestCase):
+    """Falsifiable checks #1-#8 from AGENT_BRIEF.md Part 1."""
+
+    def test_check1_offline_sibling_suites_and_precode_commit_ancestry(self) -> None:
+        self.assertTrue(AUDIT_DOC.is_file(), "AUDIT_AGENT.md must exist")
+        # Verify 7ddd7bebd touched ONLY AUDIT_AGENT.md (zero code files) and precedes 5ed8f34ad
+        changed = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "diff-tree", "--no-commit-id", "--name-only", "-r", "7ddd7bebd"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if changed.returncode == 0:
+            files = [ln.strip() for ln in changed.stdout.splitlines() if ln.strip()]
+            self.assertEqual(
+                files,
+                ["docs/data-sources/research/2026-11-27/intel-plus/AUDIT_AGENT.md"],
+            )
+            anc = subprocess.run(
+                ["git", "-C", str(REPO_ROOT), "merge-base", "--is-ancestor", "7ddd7bebd", "5ed8f34ad"],
+                capture_output=True,
+                check=False,
+            )
+            self.assertEqual(anc.returncode, 0, "7ddd7bebd must be a strict ancestor of code commit 5ed8f34ad")
+
+        # Check 1: execute all sibling offline test_*.py suites with proxy blackholed
+        if os.environ.get("BRIEF_AUDIT_SKIP_SUBSUITE") != "1":
+            env = dict(os.environ)
+            env["HTTP_PROXY"] = "http://127.0.0.1:1"
+            env["HTTPS_PROXY"] = "http://127.0.0.1:1"
+            env["BRIEF_AUDIT_SKIP_SUBSUITE"] = "1"
+            tests_dir = ENGINES_DIR / "tests"
+            ran = 0
+            for tpath in sorted(tests_dir.glob("test_*.py")):
+                if tpath.name == "test_brief_audit.py":
+                    continue
+                res = subprocess.run([sys.executable, str(tpath)], env=env, capture_output=True, text=True, check=False)
+                self.assertEqual(res.returncode, 0, f"{tpath.name} failed:\n{res.stdout}\n{res.stderr}")
+                ran += 1
+            self.assertGreaterEqual(ran, 10)
+
+    def test_check2_live_on_disk_corpora_five_espn_finals_and_law5_push(self) -> None:
+        live_raw = ENGINES_DIR / "train.jsonl"
+        live_devig = ENGINES_DIR / "train_devig.jsonl"
+        init_devig = ENGINES_DIR / "train_devig_initial_3508.jsonl"
+        self.assertTrue(live_raw.is_file(), "live train.jsonl must exist on disk")
+        self.assertTrue(live_devig.is_file(), "live train_devig.jsonl must exist on disk")
+        self.assertTrue(init_devig.is_file(), "train_devig_initial_3508.jsonl must exist on disk")
+
+        rows_3508 = [json.loads(ln) for ln in init_devig.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        rows_6504 = [json.loads(ln) for ln in live_devig.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        self.assertEqual(len(rows_3508), 3508)
+        self.assertEqual(len(rows_6504), 6504)
+
+        espn_cases = [
+            ("20261020", "76ers at Knicks", (100, 106, "Knicks"), "away", 1),
+            ("20261020", "Celtics at Pistons", (121, 113, "Pistons"), "away", 0),
+            ("20261020", "Thunder at Spurs", (104, 116, "Spurs"), "away", 1),
+            ("20261021", "Bucks at Wizards", (128, 116, "Wizards"), "away", 0),
+            ("20261021", "Bulls at Raptors", (135, 92, "Raptors"), "away", 0),
+        ]
+        by_key_3508 = {(r["date"], r["event"], r["market"], r["side"]): r["y"] for r in rows_3508}
+        by_key_6504 = {(r["date"], r["event"], r["market"], r["side"]): r["y"] for r in rows_6504}
+        for dt, ev, match, side, expected in espn_cases:
+            self.assertEqual(D.label({"market": "moneyline", "side": side, "line": 0.0}, match), expected)
+            self.assertEqual(by_key_3508[(dt, ev, "moneyline", side)], expected)
+            self.assertEqual(by_key_6504[(dt, ev, "moneyline", side)], expected)
+
+        # Law 5: exact spread/total landing must emit "push", never 0 (loss)
+        self.assertEqual(D.label({"market": "spread", "side": "home", "line": -3.0}, (24, 21, "Chiefs")), "push")
+        self.assertEqual(D.label({"market": "total", "side": "over", "line": 45.0}, (24, 21, "Chiefs")), "push")
+
+    def test_check3_half_line_derivation_ratio_0500_band_from_disk_csv(self) -> None:
+        pin_csv = ENGINES_DIR / "pin_periods.csv"
+        self.assertTrue(pin_csv.is_file(), "live pin_periods.csv must exist on disk")
+        by_event_period: dict[tuple[str, str, str], float] = {}
+        with pin_csv.open(encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                if row.get("market") == "total" and row.get("side") == "over" and row.get("line"):
+                    val = float(row["line"])
+                    if val > 0:
+                        by_event_period[(row["sport"], row["event"], row["period"])] = val
+
+        nba_ratios: list[float] = []
+        for (sp, ev, per), h1_line in by_event_period.items():
+            if per == "1h" and sp == "nba":
+                full_line = by_event_period.get((sp, ev, "event"))
+                if full_line and full_line > 0:
+                    nba_ratios.append(h1_line / full_line)
+        nba_ratios.sort()
+        self.assertEqual(len(nba_ratios), 181)
+        self.assertAlmostEqual(statistics.median(nba_ratios), 0.5000, places=3)
+        self.assertAlmostEqual(nba_ratios[int(0.1 * len(nba_ratios))], 0.481, places=3)
+        self.assertAlmostEqual(nba_ratios[int(0.9 * len(nba_ratios))], 0.508, places=3)
+
+    def test_check4_check5_check7_fair_brier_ece_and_devig_hold_on_live_disk_files(self) -> None:
+        p_3508 = ENGINES_DIR / "train_devig_initial_3508.jsonl"
+        p_6504 = ENGINES_DIR / "train_devig.jsonl"
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = pathlib.Path(td)
+
+            # Check 4: 0.0019 Brier delta vs fair on initial 3,508 corpus (0.2448 -> 0.2429), 0.0028 on expanded 6,504 (0.2429 -> 0.2401)
+            out_3508 = subprocess.check_output(
+                [sys.executable, str(ENGINES_DIR / "model_baseline.py"), "--data", str(p_3508), "--holdout-after", "20261110", "--baseline", "fair"],
+                text=True,
+            )
+            self.assertIn("market Brier 0.2448", out_3508)
+            self.assertIn("model Brier 0.2429", out_3508)
+
+            out_6504 = subprocess.check_output(
+                [sys.executable, str(ENGINES_DIR / "model_baseline.py"), "--data", str(p_6504), "--holdout-after", "20261110", "--baseline", "fair"],
+                text=True,
+            )
+            self.assertIn("market Brier 0.2429", out_6504)
+            self.assertIn("model Brier 0.2401", out_6504)
+
+            # Check 5: AGENT_BRIEF.md Check 5 specifies ECE ~ 0.02 and 0.6-0.7 over-confident bin.
+            # Exact reproduced ECEs: 0.0185 on 3,508-row corpus (pinned fair weights: 0.0189) and 0.0230 on 6,504-row corpus
+            # (reconciling and refuting the pre-redteam walkthrough typo '0.0320->0.0449').
+            cal_3508 = subprocess.check_output(
+                [sys.executable, str(ENGINES_DIR / "calibration.py"), "--data", str(p_3508), "--holdout-after", "20261110"],
+                text=True,
+            )
+            self.assertIn("ECE 0.0185", cal_3508)
+            self.assertIn("0.6-0.7", cal_3508)
+
+            cal_6504 = subprocess.check_output(
+                [sys.executable, str(ENGINES_DIR / "calibration.py"), "--data", str(p_6504), "--holdout-after", "20261110"],
+                text=True,
+            )
+            self.assertIn("ECE 0.0230", cal_6504)
+            self.assertIn("0.6-0.7", cal_6504)
+
+            # Check 7: devig.py median hold ~ 4.92% initial, 4.78% expanded
+            devig_3508 = subprocess.check_output(
+                [sys.executable, str(ENGINES_DIR / "devig.py"), "--data", str(p_3508), "--out", str(td_path / "d1.json")],
+                text=True,
+            )
+            self.assertIn("median hold 4.92 %", devig_3508)
+            devig_6504 = subprocess.check_output(
+                [sys.executable, str(ENGINES_DIR / "devig.py"), "--data", str(p_6504), "--out", str(td_path / "d2.json")],
+                text=True,
+            )
+            self.assertIn("median hold 4.78 %", devig_6504)
+
+    def test_check6_and_check8_dfs_cap_and_live_s7_s1_probe(self) -> None:
+        pool = dfs.load(str(ENGINES_DIR / "fixtures/draftables_20261128.json"))
+        self.assertEqual(len(pool), 399)
+        dfs.estimate_ownership(pool)
+        slots = ["QB", "RB", "RB", "WR", "WR", "TE", "FLEX", "DST"]
+        lineup, spend = dfs.build(pool, slots, 50000, "gpp", max_per_team=3)
+        self.assertEqual(len(lineup), 8)
+        self.assertLessEqual(spend, 50000)
+        team_counts: dict[str, int] = {}
+        for _, p in lineup:
+            team_counts[p["team"]] = team_counts.get(p["team"], 0) + 1
+        self.assertTrue(all(c <= 3 for c in team_counts.values()))
+
+        # Check 8: Live S7 (200 SVG) and S1 (404 pre-PR-#1311-merge) probes against galaxysportsedge.com
+        proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY") or ""
+        if "127.0.0.1:1" in proxy:
+            return
+
+        req_s7 = urllib.request.Request(
+            "https://www.galaxysportsedge.com/_next/image?url=%2Flogo.svg&w=64&q=75",
+            headers={"User-Agent": "gse-brief-audit/1.0"},
+        )
+        with urllib.request.urlopen(req_s7, timeout=15) as resp_s7:
+            s7_status = resp_s7.status
+            s7_ctype = resp_s7.headers.get("Content-Type", "")
+        self.assertEqual(s7_status, 200)
+        self.assertIn("svg", s7_ctype.lower())
+
+        req_s1 = urllib.request.Request(
+            "https://www.galaxysportsedge.com/api/ingest?pack=core",
+            data=b"{}",
+            method="POST",
+            headers={"User-Agent": "gse-brief-audit/1.0", "Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req_s1, timeout=15) as resp_s1:
+                s1_status = resp_s1.status
+        except urllib.error.HTTPError as err:
+            s1_status = err.code
+        # Pre-merge live production returns 404; once Motif merges PR #1311 it returns 401/503
+        self.assertIn(s1_status, (404, 401, 503))
+        print(f"\n[LIVE PROBE] S7={s7_status} ({s7_ctype}) | S1={s1_status}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

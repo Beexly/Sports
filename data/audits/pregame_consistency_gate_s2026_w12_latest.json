@@ -1,6 +1,6 @@
 {
   "schema": "gse.pregame_consistency_gate.v1",
-  "generated_at_utc": "2026-11-28T03:06:06Z",
+  "generated_at_utc": "2026-11-28T05:45:32Z",
   "season": 2026,
   "week": 12,
   "phase": "pre_slate",
@@ -31,7 +31,7 @@
       "advisories": [],
       "details": {
         "source": "local_snapshot:stage0_truth_s2026_w12.json",
-        "age_minutes": 159.83,
+        "age_minutes": 319.24,
         "max_allowed_minutes": 1440.0,
         "matchups_checked": 0,
         "key_out_alerts": []
@@ -196,17 +196,17 @@
       "blocking": true,
       "advisories": [],
       "details": {
-        "total_intelligence_modules": 1184,
-        "accounted_modules": 1184,
+        "total_intelligence_modules": 1185,
+        "accounted_modules": 1185,
         "unclassified_modules": 0,
         "syntax_errors_count": 0,
         "dynamic_bridge_loaded": 33,
         "lane_counts": {
-          "LANE_1_LIVE_SPINE_ACTIVE": 212,
+          "LANE_1_LIVE_SPINE_ACTIVE": 213,
           "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM": 66,
-          "LANE_4_BRIDGED_SIGNAL_MODULES": 364,
+          "LANE_4_BRIDGED_SIGNAL_MODULES": 363,
           "LANE_5_OFFLINE_VISION_INGESTION_WAREHOUSE": 139,
-          "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 403
+          "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 404
         }
       }
     },
@@ -251,9 +251,13 @@
         "nhl_single_book_blocked": true,
         "ncaaf_single_book_blocked": false,
         "dfs_overlap_gate_active": true,
-        "mind_feed_present": true
+        "mind_feed_present": true,
+        "epoch1_audit_present": true,
+        "v6_rules_117_119_verified": true,
+        "sacred_files_unmodified": true,
+        "docs_7bit_ascii_verified": true
       }
     }
   },
-  "gate_receipt_sha256": "875545d9e765ff207007fe0dc5d9bffbf8bd9b10866a957f020c3854d654283c"
+  "gate_receipt_sha256": "6094478c4c2e48694b3cb9098fd165b3ddcf2b1a5ec3f21c89f40eca842223ca"
 }

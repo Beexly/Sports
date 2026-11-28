@@ -1,24 +1,24 @@
 {
   "schema": "gse.master_1102_module_accountability_ledger.v1",
-  "generated_at_utc": "2026-11-28T03:06:00Z",
-  "total_intelligence_modules": 1184,
-  "accounted_modules": 1184,
+  "generated_at_utc": "2026-11-28T05:33:36Z",
+  "total_intelligence_modules": 1185,
+  "accounted_modules": 1185,
   "unclassified_modules": 0,
   "syntax_errors_count": 0,
   "syntax_errors": [],
   "reachability_counts": {
-    "live_spine": 212,
+    "live_spine": 213,
     "connected_workflow": 259,
-    "mcp_server": 210,
-    "combined_static_ast": 278,
+    "mcp_server": 211,
+    "combined_static_ast": 279,
     "dynamic_bridge_loaded": 33
   },
   "lane_counts": {
-    "LANE_1_LIVE_SPINE_ACTIVE": 212,
+    "LANE_1_LIVE_SPINE_ACTIVE": 213,
     "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM": 66,
-    "LANE_4_BRIDGED_SIGNAL_MODULES": 364,
+    "LANE_4_BRIDGED_SIGNAL_MODULES": 363,
     "LANE_5_OFFLINE_VISION_INGESTION_WAREHOUSE": 139,
-    "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 403
+    "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 404
   },
   "zero_deletion_policy": true,
   "modules": [
@@ -1815,11 +1815,11 @@
     },
     {
       "path": "intelligence/engine/__init__.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_1_LIVE_SPINE_ACTIVE",
       "syntax_ok": true,
-      "reachable_live_spine": false,
+      "reachable_live_spine": true,
       "reachable_connected": false,
-      "reachable_mcp": false,
+      "reachable_mcp": true,
       "bridged_dynamic": false
     },
     {
@@ -3723,6 +3723,15 @@
     },
     {
       "path": "intelligence/intel_plus_2026_11_27/engines/tests/test_books.py",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/tests/test_brief_audit.py",
       "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
@@ -10679,5 +10688,5 @@
       "bridged_dynamic": false
     }
   ],
-  "ledger_sha256": "3e72ea1237947c6c622b6c752ef6e938ea2628bd5f0ecb85d5b1a9fe28e22b95"
+  "ledger_sha256": "103ab99f9303d1dc44df85233de9008923ce17fbeb6b97d792b82962014913a1"
 }

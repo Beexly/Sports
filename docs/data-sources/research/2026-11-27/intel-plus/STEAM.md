@@ -15,8 +15,8 @@ Schema: `steam.db(ts, direction, markets, total_delta, follow_through_120s, crea
 
 ## Method
 
-A move is any mid change ≥ 0.3 ¢ between consecutive samples. Events cluster those moves inside 30 s in one
-direction across ≥ 3 distinct markets, deduplicated so one burst logs once. Follow-through is the mean mid drift
+A move is any mid change >= 0.3 ? between consecutive samples. Events cluster those moves inside 30 s in one
+direction across >= 3 distinct markets, deduplicated so one burst logs once. Follow-through is the mean mid drift
 over the next 120 s, signed by direction.
 
 ## Reading

@@ -319,21 +319,31 @@ def evaluate_play_on_canonical_spine(
     l3 = play_eval.get("layer3_coach_mind_fusion") or {}
     l1 = play_eval.get("layer1_book_baseline") or {}
     l4 = play_eval.get("layer4_lessons_firewall") or {}
+    has_explicit_dist = "p_dist_raw" in play_ctx and play_ctx.get("p_dist_raw") is not None
     v6_guard = evaluate_v6_calibrated_fusion_and_prop_guard(
         p_market_shin=float(l1.get("shin_p_fair") or 0.5238),
-        p_dist_raw=float(play_ctx.get("p_dist_raw", l3.get("p_mean") or p_raw)),
+        p_dist_raw=float(play_ctx["p_dist_raw"]) if has_explicit_dist else float(l3.get("p_mean") or p_raw),
         fusion_weight=float(play_ctx.get("fusion_weight", 0.20)),
-        starter_confirmed=bool(play_ctx.get("roster_fresh_verified", True)),
+        starter_confirmed=bool(play_ctx.get("starter_confirmed", True))
+        and bool(play_ctx.get("roster_fresh_verified", True)),
         market_family=str(play_ctx.get("market_family") or "GAME_LINE"),
         settled_boxscore_n=int(play_ctx.get("settled_boxscore_n", 0) or 0),
         prop_hold=l1.get("overround"),
         include_raw_model_edge=bool(play_ctx.get("include_raw_model_edge", False)),
+        historical_probs=play_ctx.get("historical_probs"),
+        historical_outcomes=play_ctx.get("historical_outcomes"),
+    )
+    resolved_p_mean = (
+        float(v6_guard["p_fused"])
+        if has_explicit_dist
+        else (float(l3["p_mean"]) if l3.get("p_mean") is not None else p_raw)
     )
     return {
         "schema": "gse.canonical_play_spine.v1",
         "approved": bool(play_eval.get("approved", False)) and not bool(v6_guard["blocked"]),
         "decision": play_eval.get("decision") if not v6_guard["blocked"] else "PASS",
-        "p_mean": float(l3["p_mean"]) if l3.get("p_mean") is not None else p_raw,
+        "p_mean": resolved_p_mean,
+        "p_fused_v6": float(v6_guard["p_fused"]),
         "p_low_90": float(l3["p_low_90"]) if l3.get("p_low_90") is not None else p_raw,
         "p_high_90": float(l3["p_high_90"]) if l3.get("p_high_90") is not None else p_raw,
         "market_fair_prob": float(l1.get("shin_p_fair") or 0.5238),

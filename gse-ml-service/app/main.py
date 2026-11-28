@@ -326,12 +326,50 @@ class ModelHealth(BaseModel):
     import_error: Optional[str] = None
 
 
+DESK_CARDS: Dict[str, Dict[str, Any]] = {
+    "pricing": {
+        "endpoint": "/price/quote",
+        "kind": "pricing_desk",
+        "returns_probability": False,
+        "usable_as_predictor": False,
+        "signal": "measured_constants",
+        "summary": (
+            "Stateless two-way de-vig (Shin/Power/multiplicative), liability skew, "
+            "0.500 first-half derivation, and Baker-McHale Kelly sizing. Omits top-level "
+            "probability so remote-model-client never admits quotes into ensemble consensus."
+        ),
+    },
+    "dfs_v2": {
+        "endpoint": "/dfs/optimize-v2",
+        "kind": "optimizer_desk",
+        "returns_probability": False,
+        "usable_as_predictor": False,
+        "signal": "combinatorial_optimizer",
+        "summary": (
+            "Seeded DraftKings Classic/Showdown portfolio optimizer with strict inactive "
+            "and bye-team exclusions. Not a game win-probability predictor."
+        ),
+    },
+}
+
+
+def _desk_module_for(name: str) -> Any:
+    return {
+        "pricing": pricing_module,
+        "dfs_v2": dfs_v2_module,
+    }[name]
+
+
 class HealthResponse(BaseModel):
-    status: str = Field(description="'ok' when every model imported, else 'degraded'")
+    status: str = Field(description="'ok' when every model and desk imported, else 'degraded'")
     service: str
     version: str
     python: str
     models: Dict[str, ModelHealth]
+    desks: Dict[str, ModelHealth] = Field(
+        default_factory=dict,
+        description="Stateless non-predictor desks (/price/*, /dfs/*) excluded from ensemble consensus.",
+    )
     consensus_eligible: List[str] = Field(
         description=(
             "Models whose response carries a numeric probability, i.e. the only ones "
@@ -690,13 +728,25 @@ def health() -> HealthResponse:
             **card,
         )
 
-    all_up = all(entry.importable for entry in models.values())
+    desks: Dict[str, ModelHealth] = {}
+    for name, card in DESK_CARDS.items():
+        importable = _desk_module_for(name) is not None
+        desks[name] = ModelHealth(
+            importable=importable,
+            import_error=None if importable else _IMPORT_ERRORS.get(name, "import failed"),
+            **card,
+        )
+
+    all_up = all(entry.importable for entry in models.values()) and all(
+        entry.importable for entry in desks.values()
+    )
     return HealthResponse(
         status="ok" if all_up else "degraded",
         service=SERVICE_NAME,
         version=SERVICE_VERSION,
         python=sys.version.split()[0],
         models=models,
+        desks=desks,
         consensus_eligible=[
             name
             for name, card in MODEL_CARDS.items()
@@ -1382,10 +1432,20 @@ def price_quote(request: PriceQuoteRequest) -> PriceQuoteResponse:
             status_code=503,
             detail=f"pricing unavailable: {_IMPORT_ERRORS.get('pricing', 'import failed')}",
         )
+    if request.fair is not None and request.fair_prob is not None and abs(request.fair - request.fair_prob) > 1e-9:
+        raise _bad_request(ValueError("conflicting fair and fair_prob supplied"))
+    if (
+        request.two_way_prices is not None
+        and request.two_way_odds is not None
+        and request.two_way_prices != request.two_way_odds
+    ):
+        raise _bad_request(ValueError("conflicting two_way_prices and two_way_odds supplied"))
     resolved_fair = request.fair if request.fair is not None else request.fair_prob
     resolved_two_way = (
         request.two_way_prices if request.two_way_prices is not None else request.two_way_odds
     )
+    if resolved_fair is not None and resolved_two_way is not None:
+        raise _bad_request(ValueError("provide either fair/fair_prob or two_way_prices/two_way_odds, not both"))
     resolved_posted = request.book_price if request.book_price is not None else request.posted_odds
     resolved_gap = (
         float(request.money_pct) - float(request.ticket_pct)

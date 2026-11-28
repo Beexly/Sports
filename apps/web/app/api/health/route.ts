@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { deploymentSha } from "@/lib/health/capability-state";
 import { computeLiveCapabilityProbes } from "@/lib/health/live-capability-probes";
@@ -16,6 +17,18 @@ import { isAdminSession } from "@/lib/auth/require-admin";
 // which served hours-old "healthy" snapshots from the Vercel edge (observed
 // x-vercel-cache: HIT, age ~3h). A health check must reflect live state.
 export const dynamic = "force-dynamic";
+
+function hasAuthorizedDetailToken(request?: Request | null): boolean {
+  if (!request) return false;
+  const configured = process.env["INGEST_TOKEN"]?.trim();
+  const rawAuth = request.headers.get("authorization");
+  const match = rawAuth?.match(/^Bearer\s+(.+)$/i);
+  const presented = match?.[1]?.trim();
+  if (!configured || !presented) return false;
+  const a = createHash("sha256").update(presented, "utf8").digest();
+  const b = createHash("sha256").update(configured, "utf8").digest();
+  return timingSafeEqual(a, b);
+}
 
 /**
  * Is this caller entitled to the OPERATOR payload (free-text probe details,
@@ -91,9 +104,10 @@ export async function GET(request?: Request): Promise<NextResponse> {
   const { checks, capabilities } = await computeLiveCapabilityProbes();
 
   const operator = await isOperatorCaller(request);
+  const detailFullAuthorized = detailFullRequested && (operator || hasAuthorizedDetailToken(request));
   const detail: HealthDisclosureLevel = operator
     ? "operator"
-    : detailFullRequested
+    : detailFullAuthorized
       ? "full"
       : "public";
 
@@ -162,16 +176,16 @@ export async function GET(request?: Request): Promise<NextResponse> {
       detail,
       checks: operator
         ? checks
-        : redactHealthChecks(checks, { includeTimestamps: detailFullRequested }),
+        : redactHealthChecks(checks, { includeTimestamps: detailFullAuthorized }),
       capabilities: operator
         ? capabilities
-        : redactCapabilities(capabilities, { includeTimestamps: detailFullRequested }),
+        : redactCapabilities(capabilities, { includeTimestamps: detailFullAuthorized }),
       // Absent, not null, for public callers: an omitted key asserts less than a
       // null one. Both consumers already tolerate absence
       // (`Array.isArray(H.capabilityGraph) ? … : []` in impeccable-probe.mjs).
       ...(operator ? { capabilityGraph, schedulerLiveness } : {}),
       deployment:
-        operator || detailFullRequested
+        operator || detailFullAuthorized
           ? { sha: deploymentSha(), observedAt: new Date().toISOString() }
           : { sha: deploymentSha() },
     },

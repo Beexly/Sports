@@ -1,7 +1,7 @@
-# Revenue — the numbers the state publishes for them
+# Revenue - the numbers the state publishes for them
 
 One paragraph: no book publishes hold or handle; New Jersey publishes both, per licence and per brand, monthly.
-Ten DGE-107 returns (Jan–Oct 2026) yield **90 brand-months** of online sportsbook gross revenue — DraftKings
+Ten DGE-107 returns (Jan-Oct 2026) yield **90 brand-months** of online sportsbook gross revenue - DraftKings
 **$225.6 m** year to date, Fanatics **$66.6 m**, with the rest of the licensed skins an order of magnitude below.
 This is audited revenue, not the marketing-site kind.
 
@@ -30,6 +30,6 @@ A block is skipped when name and value counts still disagree.
 ## Caveats
 
 Two labels are imperfect: one skin renders as "Sportsbook", and skins absent from a month's return are absent
-rather than zero. Amounts are gross of promotional deductions — the net line and the tax line are on the same PDF
+rather than zero. Amounts are gross of promotional deductions - the net line and the tax line are on the same PDF
 and are not yet parsed. Only NJ is covered; PA, MI, CO, IL and AZ publish equivalents and are the next four
 fetches.

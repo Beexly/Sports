@@ -1,4 +1,4 @@
-# Backlog — 50 items
+# Backlog - 50 items
 
 Effort S/M/L, impact 1-10. Ordered by impact then effort.
 

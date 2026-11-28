@@ -21,6 +21,7 @@
 
 const APP_URL = process.env.APP_URL;
 const ADMIN_COOKIE = process.env.ADMIN_COOKIE ?? "";
+const HEALTH_DETAIL_TOKEN = (process.env.INGEST_TOKEN ?? process.env.CRON_SECRET ?? "").trim();
 const PROD_PROBE_JSON = process.env.PROD_PROBE_JSON === "1";
 const generatedAtIso = new Date().toISOString();
 
@@ -29,12 +30,17 @@ if (!APP_URL) {
   process.exit(2);
 }
 
-async function probe(path, { admin = false } = {}) {
+async function probe(path, { admin = false, detailAuth = false } = {}) {
   const url = `${APP_URL}${path}`;
   const t0 = Date.now();
   try {
     const headers = { Accept: "application/json" };
     if (admin && ADMIN_COOKIE) headers.Cookie = ADMIN_COOKIE;
+    if (detailAuth && HEALTH_DETAIL_TOKEN) {
+      headers.Authorization = `Bearer ${HEALTH_DETAIL_TOKEN}`;
+    } else if (detailAuth && ADMIN_COOKIE) {
+      headers.Cookie = ADMIN_COOKIE;
+    }
     const res = await fetch(url, { headers });
     const ms = Date.now() - t0;
     let bodyText = "";
@@ -197,7 +203,8 @@ for (const route of PUBLIC_ROUTE_PROBES) {
   });
 }
 for (const route of API_SHAPE_PROBES) {
-  results.push(await probeJsonShape(route.path, route.label, route.validate));
+  const opts = route.path.startsWith("/api/health?detail=full") ? { detailAuth: true } : {};
+  results.push(await probeJsonShape(route.path, route.label, route.validate, opts));
 }
 for (const route of TEXT_SHAPE_PROBES) {
   results.push(await probeTextShape(route.path, route.label, route.validate));
@@ -335,6 +342,10 @@ function validateBookDepth(json) {
 
 function validateIngestionFreshness(json) {
   if (json?.checks?.ingestion?.status !== "ok") return "Ingestion health is not ok.";
+  const hasDetailAuth = Boolean(HEALTH_DETAIL_TOKEN || ADMIN_COOKIE);
+  if (!hasDetailAuth && json?.detail === "public") {
+    return "";
+  }
   if (typeof json.checks.ingestion.ageMinutes !== "number") {
     return "Missing checks.ingestion.ageMinutes number.";
   }

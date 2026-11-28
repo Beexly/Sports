@@ -77,10 +77,12 @@ The correlation surface is implicit in the simulator. See `ENGINES_PATENTS.md`.
 - **Original 2-snapshot baseline (`327 s` apart):** `7,504` series with `>= 2` observations, **41** moved `>= 1`
   probability point (`0.546 %`), **8** moved `>= 3` (`0.107 %`), median absolute move **0.00**.
 - **Extended 6-snapshot 60 s loop (`pinnacle_snapshot_loop.py --snapshots 6 --interval 60`, `engines/pin_movement_summary.json`):**
-  `19,456` rows across `6` timestamps (`318 s` median span) and **811** series with all `>= 6` snapshots across `nba`,
-  `nfl`, and `nhl`: **4** moved `>= 1` probability point (**0.493 %**), **2** moved `>= 3` (**0.247 %**), median and p90
-  net absolute move **0.0000** prob pts.
+  `3,534` main-line rows across `6` timestamps (`300 s` median span, `592` series total) and **574** series with all
+  `>= 6` distinct snapshots across `nba`, `nfl`, and `nhl` (after excluding `isAlternate` rungs and separating
+  `teamtotal_home` / `teamtotal_away`): **0** moved `>= 1` probability point (**0.0 %**), **0** moved `>= 3` (**0.0 %**),
+  median and p90 net absolute move **0.0000** prob pts during the overnight off-slate window (confirming the pre-filter
+  `19,456`-row / `0.493 %` count was an alternate-line overwrite artifact).
 
-Sharp prices are event-driven, not clock-driven - a static number is the normal state across six 1-minute polls, and a
-3-point move inside six minutes (`~0.25 %` of series) is the tail worth reacting to. That is the base rate any steam
-model has to beat before its alarms mean anything.
+Sharp prices are event-driven, not clock-driven - a static number is the normal state across six 1-minute polls (~`0.0 %`
+overnight to `~0.55 %` active-window move rate), and a 3-point move inside six minutes (`~0.11 %` of active series) is
+the tail worth reacting to. That is the base rate any steam model has to beat before its alarms mean anything.

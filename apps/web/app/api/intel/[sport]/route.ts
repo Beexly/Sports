@@ -1,4 +1,10 @@
+/**
+ * Public-by-design read-only cross-book hold & fair-value feed (AGENT_BRIEF Part 2 #4).
+ * GET-only, zero DB reads/writes, zero paid pick exposure; backed by tracked
+ * crossbook_edges.csv with a 200-row cap, 60s CDN cache, and clientIp rate limiting.
+ */
 import { NextRequest, NextResponse } from "next/server";
+import { clientIp, consumeRateLimit } from "@/lib/api/rate-limit";
 import {
   loadIntelFeedRows,
   normalizeIntelSport,
@@ -12,6 +18,17 @@ export async function GET(
   req: NextRequest,
   context: { params: { sport: string } },
 ): Promise<NextResponse> {
+  const rl = consumeRateLimit("api:intel:sport:get", clientIp(req), 120, 60_000);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: "rate_limited" },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rl.retryAfterSec), "Cache-Control": "no-store" },
+      },
+    );
+  }
+
   const sport = normalizeIntelSport(context.params.sport);
   if (!sport) {
     return NextResponse.json(

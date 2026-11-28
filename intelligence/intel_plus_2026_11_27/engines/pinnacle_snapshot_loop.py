@@ -65,15 +65,30 @@ def snapshot_once(con: sqlite3.Connection, sports: Sequence[str], max_matchups_p
                 continue
             by_key: Dict[Tuple[str, str], List[Tuple[str, int, Any]]] = {}
             for mk in raw if isinstance(raw, list) else []:
+                if mk.get("isAlternate"):
+                    continue
                 t = PP.norm_type(mk.get("type"))
                 if not t:
                     continue
+                if t == "teamtotal":
+                    team_side = str(mk.get("team") or mk.get("side") or "").strip().lower()
+                    if not team_side:
+                        continue
+                    t = f"teamtotal_{team_side}"
                 per = PP.PERIOD.get(mk.get("period"), str(mk.get("period")))
+                sides_here: List[Tuple[str, int, Any]] = []
+                seen_desig: set[str] = set()
                 for pr in mk.get("prices", []):
                     d, p = pr.get("designation"), pr.get("price")
                     if p is None or d is None:
                         continue
-                    by_key.setdefault((per, t), []).append((str(d), int(p), pr.get("points")))
+                    d_str = str(d)
+                    if d_str in seen_desig:
+                        continue
+                    seen_desig.add(d_str)
+                    sides_here.append((d_str, int(p), pr.get("points")))
+                if len(sides_here) == 2 and (per, t) not in by_key:
+                    by_key[(per, t)] = sides_here
             for (per, t), sides in by_key.items():
                 fair = PP.devig([(d, p) for d, p, _ in sides])
                 for d, p, pts in sides:
@@ -93,7 +108,7 @@ def compute_movement_base_rate(
     con: sqlite3.Connection,
     min_snapshots: int = 6,
 ) -> Dict[str, Any]:
-    """Compute movement base rates across series with >= min_snapshots observations."""
+    """Compute movement base rates across series with >= min_snapshots distinct timestamps."""
     rows = con.execute(
         """SELECT sport, event, period, market, side, ts, fair, line, price
            FROM pin_hist
@@ -101,14 +116,18 @@ def compute_movement_base_rate(
            ORDER BY sport, event, period, market, side, ts ASC"""
     ).fetchall()
 
-    by_series: Dict[Tuple[str, str, str, str, str], List[Tuple[int, float, Any, int]]] = {}
+    by_series_ts: Dict[Tuple[str, str, str, str, str], Dict[int, Tuple[int, float, Any, int]]] = {}
     all_ts: set[int] = set()
     for sport, event, period, market, side, ts, fair, line, price in rows:
-        all_ts.add(int(ts))
-        by_series.setdefault((sport, str(event), period, market, side), []).append(
-            (int(ts), float(fair), line, int(price))
-        )
+        ts_i = int(ts)
+        all_ts.add(ts_i)
+        s_map = by_series_ts.setdefault((sport, str(event), period, market, side), {})
+        if ts_i not in s_map:
+            s_map[ts_i] = (ts_i, float(fair), line, int(price))
 
+    by_series: Dict[Tuple[str, str, str, str, str], List[Tuple[int, float, Any, int]]] = {
+        k: [s_map[t] for t in sorted(s_map)] for k, s_map in by_series_ts.items()
+    }
     qualifying = {k: v for k, v in by_series.items() if len(v) >= min_snapshots}
     net_abs_moves_pct: List[float] = []
     max_step_moves_pct: List[float] = []

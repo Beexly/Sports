@@ -14,8 +14,8 @@ PERIOD = {0: "event", 1: "1h", 2: "2h", 3: "1q", 4: "2q", 5: "3q", 6: "4q", 7: "
 
 
 def norm_type(t):
-    t = str(t).lower()
-    for k in ("moneyline", "spread", "total", "teamtotal"):
+    t = str(t).lower().replace("_", "").replace("-", "")
+    for k in ("moneyline", "spread", "teamtotal", "total"):
         if k in t:
             return k
     return None

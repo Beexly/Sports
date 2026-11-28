@@ -309,13 +309,15 @@ def fit_weighted_glm_ratings(
 def _whole_or_half_over_under(
     total_probs: np.ndarray,
     line: float,
+    grid_offset: int = 0,
 ) -> Dict[str, float]:
     """Compute exact push-conditional Over/Under probabilities on discrete integer total PMF."""
-    totals = np.arange(total_probs.shape[0], dtype=np.int64)
+    totals = np.arange(grid_offset, grid_offset + total_probs.shape[0], dtype=np.int64)
     is_whole = abs(float(line) - round(float(line))) < 1e-9
     if is_whole:
         L = int(round(float(line)))
-        p_push = float(total_probs[L]) if 0 <= L < total_probs.shape[0] else 0.0
+        idx_l = L - int(grid_offset)
+        p_push = float(total_probs[idx_l]) if 0 <= idx_l < total_probs.shape[0] else 0.0
         p_over_uncond = float(np.sum(total_probs[totals > L]))
         p_under_uncond = float(np.sum(total_probs[totals < L]))
         denom = max(1e-12, 1.0 - p_push)
@@ -585,7 +587,7 @@ def nba_pace_ot_dist(
             t_probs[idx] = max(0.0, p_reg)
     t_probs /= np.sum(t_probs)
 
-    tot_ou = _whole_or_half_over_under(t_probs, total_line)
+    tot_ou = _whole_or_half_over_under(t_probs, total_line, grid_offset=100)
 
     return {
         "sigma_eff": sigma_eff,
