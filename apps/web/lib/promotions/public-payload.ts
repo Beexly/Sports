@@ -12,6 +12,7 @@
 
 import type { Promotion } from "@prisma/client";
 import { evaluatePromotionForPublish, parseStateList } from "./guards";
+import { estimateOfferEv, type OfferEconomics } from "./economics";
 
 export interface PublicPromotion {
   readonly id: string;
@@ -30,6 +31,11 @@ export interface PublicPromotion {
   readonly disclosureText: string;
   readonly responsibleGamingText: string;
   readonly expiresAt: string | null;
+  /**
+   * Priced offer economics, parsed from `offerSummary`. Absent when the summary states no dollar amount — never
+   * guessed, so a missing block means "not enough terms published", not "no value".
+   */
+  readonly offerEconomics?: OfferEconomics;
 }
 
 export interface PublicPromotionsResponse {
@@ -59,6 +65,7 @@ export function toPublicPromotion(
   const verdict = evaluatePromotionForPublish(promo, options);
   if (!verdict.publishable) return null;
 
+  const economics = estimateOfferEv(promo.offerSummary);
   // The non-null assertions are safe because the gate verified each field.
   return {
     id: promo.id,
@@ -76,6 +83,7 @@ export function toPublicPromotion(
     disclosureText: promo.disclosureText!,
     responsibleGamingText: promo.responsibleGamingText!,
     expiresAt: promo.expiresAt ? promo.expiresAt.toISOString() : null,
+    ...(economics ? { offerEconomics: economics } : {}),
   };
 }
 
