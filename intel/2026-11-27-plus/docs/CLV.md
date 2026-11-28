@@ -11,19 +11,19 @@ python3 clv.py --record --after 20261127     # snapshot bets
 python3 clv.py --settle                      # re-probe, write clv.csv
 ```
 
-## What it produced immediately
+## Calibrating the instrument itself
 
-192 bets recorded, 192 re-priced, **164 beat the close, mean CLV +0.0364 probability points**, none left unscored.
+First run recorded the *average* price and settled against the *best* price, so 164 of 192 "beat the close" and the
+mean was +0.0364 — almost all of it basis error. Recording the best available price at take time fixes it: re-run
+immediately and the mean CLV is **+0.0000 on 192 bets**.
 
-## Why not to quote that yet
+That zero is the useful result. Take and close now share one basis, so **any nonzero CLV from here is real movement**,
+not a measurement artefact.
 
-The settle ran **seconds** after the record. Beating a close by 3.6 probability points in the same minute is mostly
-best-price selection, not market movement: the recorder stores the average across books and the settler takes the best
-single price, so the two are not measuring the same thing. Book the number as "the mechanism runs end to end", not as
-a CLV result.
+## What is still needed
 
-The real read needs the settle hours later, once the line has actually moved — and the honest design for that is a
-scheduled settle, not an operator remembering to run one.
+The settle must run hours later, once the line has actually moved, on a schedule rather than by hand. Until then the
+tracker is correct and empty of signal — which is the right state for an instrument that has just been zeroed.
 
 ## What is already correct in it
 
