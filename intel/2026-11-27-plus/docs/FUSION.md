@@ -72,3 +72,34 @@ sports where the market is the better prior, which is where the gate earns its k
 Trust the source that has earned it per sport: the model on NCAAF, the market on NBA and NHL, and a guarded blend on
 NFL until its sample grows. That is what "hand in hand" has to mean — a measured division of labour, not a single
 average.
+
+## Round 3 — richer features, and what they do to the fusion
+
+A ten-feature model (`model_v2.py`: line magnitude, absolute money and ticket shares, market dummies, a
+money-gap × moneyline interaction) replaces the four-feature one. It is better where the model already won and no
+better where it did not:
+
+| sport | v1 model | v2 model | market |
+|---|---|---|---|
+| NCAAF | 0.2497 | **0.2466** | 0.2631 |
+| NFL | 0.2429 | **0.2365** | 0.2454 |
+| NBA | 0.2350 | 0.2355 | 0.2342 |
+| NHL | 0.2415 | 0.2431 | 0.2392 |
+
+Fusion on the v2 model, settings chosen on validation, scores **0.2398** overall — better than v1's 0.2407 and both
+pure sources (market 0.2436, model 0.2410). The richer features are a real gain on the two sports the model owns and
+noise on the two it does not.
+
+### One plumbing correction worth recording
+
+A weight of "×1.00" was still being multiplied by the confidence factor, so "full model weight" was really 0.85 and
+fusion kept dragging NCAAF down to 0.2481 even at τ 0. With ×1.00 now meaning literally 1.0, τ 0 ×1.00 reproduces the
+pure model exactly (NCAAF 0.2466). A "trust the model" setting has to actually trust it.
+
+### Where it lands
+
+- Validation-chosen settings remain the best overall policy (0.2398), and they still route NHL to the market.
+- Forcing the model wherever it wins on validation is *worse* (0.2405) only because NHL's model is genuinely behind
+  the market and gets forced in. NCAAF, forced, is exactly its own number.
+- So: NCAAF τ 0 full weight, NFL guarded blend, NBA and NHL market. The division of labour is per sport because the
+  evidence is.
