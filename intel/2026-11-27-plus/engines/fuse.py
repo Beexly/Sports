@@ -49,6 +49,32 @@ def brier(pairs):
     return statistics.mean((p - y) ** 2 for p, y in pairs)
 
 
+def choose_settings(train_rows, rows_by_sport, models, sizes):
+    """Pick (tau, weight) per sport on an inner validation slice, not on the test slice."""
+    dates = sorted({r["date"] for r in train_rows})
+    cut = dates[int(0.7 * len(dates))] if len(dates) > 5 else dates[-1]
+    fit_rows = [r for r in train_rows if r["date"] <= cut]
+    val_rows = [r for r in train_rows if r["date"] > cut]
+    out = {}
+    for sport in models:
+        val = [r for r in val_rows if r["sport"] == sport]
+        fit = [r for r in fit_rows if r["sport"] == sport]
+        if len(fit) < MIN_ROWS or len(val) < 40:
+            out[sport] = (0.0, 1.0)
+            continue
+        w = M.fit(fit)
+        best = None
+        for tau in TAUS:
+            for ws in WEIGHTS:
+                pairs = [(fused(M.sigmoid(sum(a * b for a, b in zip(w, r["x"]))), r["fair"],
+                                model_weight(sport, sizes.get(sport, 0)) * ws, tau), r["y"]) for r in val]
+                b = brier(pairs)
+                if best is None or b < best[0]:
+                    best = (b, tau, ws)
+        out[sport] = (best[1], best[2])
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="train_devig.jsonl")
@@ -101,10 +127,33 @@ def main():
             grid.append((brier(pairs), tau, wscale))
     for b, tau, ws in sorted(grid)[:3]:
         print(f"  tau {tau:.2f}  weight x{ws:.2f}  brier {b:.4f}")
+    ap2 = argparse.Namespace()
+    settings = choose_settings(train, None, models, sizes)
+    print("\nper-sport settings chosen on an inner validation slice:")
+    for sp, (t, wsc) in sorted(settings.items()):
+        print(f"  {sp:8} tau {t:.2f} weight x{wsc:.2f}")
+
     b, tau, ws = best
     print(f"\nbest: tau {tau:.2f} weight x{ws:.2f} brier {b:.4f} "
           f"({'beats' if b < brier([(r['fair'], r['y']) for r, _ in scored]) else 'loses to'} the market)")
-    print("\nper sport at best setting:")
+    total_pairs = []
+    for r, pm in scored:
+        t, wsc = settings.get(r["sport"], (0.0, 0.0))
+        total_pairs.append((fused(pm, r["fair"], model_weight(r["sport"], sizes.get(r["sport"], 0)) * wsc, t), r["y"]))
+    print(f"\noverall with validation-chosen settings: brier {brier(total_pairs):.4f}")
+
+    print("\nper sport with validation-chosen settings:")
+    for sport in sorted({r["sport"] for r, _ in scored}):
+        sub = [(r, pm) for r, pm in scored if r["sport"] == sport]
+        if len(sub) < 40:
+            continue
+        t, wsc = settings.get(sport, (0.0, 0.0))
+        fp = [(fused(pm, r["fair"], model_weight(sport, sizes.get(sport, 0)) * wsc, t), r["y"]) for r, pm in sub]
+        print(f"  {sport:8} n={len(sub):5} fused {brier(fp):.4f} market "
+              f"{brier([(r['fair'], r['y']) for r, _ in sub]):.4f} model {brier([(p, r['y']) for r, p in sub]):.4f} "
+              f"(tau {t:.2f} w x{wsc:.2f})")
+
+    print("\nper sport at best global setting:")
     for sport in sorted({r["sport"] for r, _ in scored}):
         sub = [(r, pm) for r, pm in scored if r["sport"] == sport]
         if len(sub) < 40:
