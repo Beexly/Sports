@@ -32,3 +32,19 @@ printed the money side is paying a price that the shade created.
    feature is rare but should be loud when present.
 3. Add period rows (`period_train`) as a second task; the 0.500 half-derivation means period error is inherited,
    so a period model should be scored against the period's own fair, not the full game's.
+
+## De-vigged baseline — the edge shrinks to the truth
+
+Scored against the two-way de-vigged fair price (`devig.py`, median hold 4.92 % across the corpus) instead of raw
+implied:
+
+| baseline | Brier | hit |
+|---|---|---|
+| raw implied | 0.2637 | 0.518 |
+| **de-vigged fair** | **0.2448** | **0.569** |
+| model | 0.2429 | 0.574 |
+
+The model's advantage over the market collapses from **0.0145 Brier points to 0.0019**. Roughly 87 % of what looked
+like skill was vig removal. It is still ahead, and the gap weights stay negative (−0.83), so the signal is real — but
+this is the number to quote, not 0.0145. A model that cannot beat 0.2448 is not beating the market, it is
+rediscovering it.
