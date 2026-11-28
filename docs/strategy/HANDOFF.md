@@ -9,16 +9,32 @@ next role must do.
 
 - **What changed**:
   - Wrote and committed `docs/data-sources/research/2026-11-27/intel-plus/AUDIT_AGENT.md` BEFORE any code edits (`7ddd7bebd`), verifying all 8 falsifiable bundle checks plus `TASK-108` Step 1 suite outputs (`PR #1311` pre-fix `5 failed | 1 passed (6)`).
-  - Repaired `apps/web/lib/promotions/economics.ts` and `apps/web/__tests__/promotion-offer-economics.test.ts` on `feat/offer-economics` (`PR #1311`) to match `docs/OFFERS.md` (`0.05` sports hold, `0.045` casino hold, `0.70` non-cash conversion, qualifying-wager exclusion, explicit no-rollover handling, and compliance-dropped omission), bringing Vitest to `8/8` green with zero `tsc` errors.
-  - Added stateless pricing desk `gse-ml-service/app/models/pricing.py`, `POST /price/quote` + `POST /price/period-line` in `gse-ml-service/app/main.py`, and `gse-ml-service/app/tests/test_pricing_api.py` (`12/12` pytest green).
-  - Synced latest sanitized `intel/2026-11-27-plus` modules/docs (7-bit ASCII normalized, `1,169/1,169` modules accounted), fixed `dataset.py` (`side=None` bug + Law-5 `"push"` class), added OLS 95% CI to `manufacture.py`, added `1I`/`F5`/quarter patterns + `--append` to `kalshi_periods.py`, and added offline `test_dataset_and_periods.py` (`9/9` offline test files green).
-  - Landed `GSE_FIXES.md` `S1` (`apps/web/app/api/ingest/route.ts` + `apps/web/lib/ingest/index.ts`), `S4` (`/api/health` timestamp redaction unless `?detail=full` + probe updates), `S2` (`401` + `WWW-Authenticate` on unauthenticated `/admin`, `/dashboard`, `/cockpit` in `apps/web/middleware.ts`), `/api/intel/edge` (60s cache, 50-row cap, fail-closed `503` when sidecar down), `/api/intel/[sport]` (200-row cap, 60s cache), and server-rendered `SharpHoldComparisonPanel` on `/ev`.
+  - Repaired `apps/web/lib/promotions/economics.ts` and `apps/web/__tests__/promotion-offer-economics.test.ts` on `feat/offer-economics` (`PR #1311`) to match `docs/OFFERS.md` (`0.05` sports hold, `0.045` casino hold, `0.70` non-cash conversion, qualifying-wager exclusion, explicit no-rollover handling, and compliance-dropped omission), bringing Vitest to `9/9` green with zero `tsc` errors.
+  - Added stateless pricing desk `gse-ml-service/app/models/pricing.py`, `POST /price/quote` + `POST /price/period-line` in `gse-ml-service/app/main.py`, and `gse-ml-service/app/tests/test_pricing_api.py`.
+  - Fixed `dataset.py` (`side=None` bug + Law-5 `"push"` class), fixed `pinnacle.py` `home`/`away` alignment, fit OLS 95% CI across `n=238..244` in `manufacture.py`, ran 6x60s Pinnacle snapshot loop (`pinnacle_snapshot_loop.py`), captured `6,491` settled period rows in `kalshi_periods.py`, built `dk_draftables.py` (`399` active W12 players) + `dk_ownership.py`, and added offline suites (`10/10` green).
+  - Landed `GSE_FIXES.md` `S1` (`apps/web/app/api/ingest/route.ts`), `S4` (`/api/health` timestamp redaction unless `?detail=full`), `S2` (`401` + `WWW-Authenticate` on unauthenticated `/admin`, `/dashboard`, `/cockpit`, `/account` in `apps/web/middleware.ts`), `/api/intel/edge`, `/api/intel/[sport]`, and server-rendered `SharpHoldComparisonPanel` on `/ev`.
 - **What was proven**:
-  - `promotion-offer-economics.test.ts` (`8/8`), `gse-ml-service/app/tests/test_pricing_api.py` (`12/12`), 7 web Vitest suites (`98/98`), 9 offline `intel-plus` Python suites (`68/68`), 16/16 pregame consistency gate invariants, 39/39 repo guardrails, and live `curl` verification with `gse-ml-service` up (`200`) and stopped (`503`).
+  - `promotion-offer-economics.test.ts` (`9/9`), `gse-ml-service/app/tests/test_pricing_api.py` (`12/12`), web Vitest suites, 10 offline `intel-plus` Python suites, strict 17-invariant pregame consistency gate, and 39/39 repo guardrails.
 - **What was NOT done**:
-  - Did NOT merge `PR #1311` (`Beexly/Sports`) to `main` per `TASK-108` ("Do not merge #1311 or #1 to main without Motif"). Standalone repo `Beexly/gse-ml-service` returned `HTTP 403` (outside VM `<project_resources>` GitHub token scope); pricing desk is verified in monorepo `Beexly/Sports/gse-ml-service/`. DraftKings `window.mvcVars.draftables` capture remains queued (IP-reputation `403`, never faked).
+  - Did NOT merge `PR #1311` (`Beexly/Sports`) to `main` per `TASK-108` ("Do not merge #1311 or #1 to main without Motif").
 - **Next role must do**:
-  - Have Motif review and merge `PR #1311` (`feat/offer-economics`) and `Beexly/gse-ml-service#1`, then run live post-merge verification on `https://www.galaxysportsedge.com`.
+  - Have Motif review and merge `PR #1311` (`feat/offer-economics`) when ready.
+
+---
+
+## 2026-11-28 (TASK-108 Audit, Sanitized `intel/2026-11-27-plus` `9de7e9bab` Sync, Rules 113-116 Pinnacle Limits / De-Vig / DFS / Shopping Laws, 17-Invariant Strict Gate)
+
+- **What changed**:
+  - Completed the 8-check falsifiable bundle audit (`AGENT_BRIEF.md` Part 1) and both open PR test suite audits (`Beexly/gse-ml-service#1` `10/10` passed; `Beexly/Sports#1311` `5/6` failed on `6f6da2012` before fix) and recorded exact empirical outputs in `docs/data-sources/research/2026-11-28/AUDIT_AGENT.md`.
+  - Synced `150` sanitized text/code/doc artifacts from `origin/intel/2026-11-27-plus` (`9de7e9bab`, blocking `10` SQLite/cookie/binary blobs and preserving our `engines/leadlag.py` causal LOCF fix) via `scripts/ops/import_sanitized_intel_plus_2026_11_27.py`.
+  - Built `intelligence/markets/pinnacle_prop_limits_and_offer_ev.py` and wired **Rules 113-116** (`RULE_113` Pinnacle `4.09%` prop hold & `$250` vs `$1,000` `maxRiskStake` Kelly liquidity cap; `RULE_114` two-way de-vigged fair attribution + per-sport calibration heads; `RULE_115` DFS 99th-pct ceiling + ownership product duplication + `max_overlap <= 6`; `RULE_116` NHL multi-book line-shopping requirement + single-book NBA exclusion) across `intelligence/engine/unified_stack_orchestrator.py`, `canonical_unified_engine.py`, `packages/prediction-engine/src/nfl/canonical-spine-coherence-bridge.ts`, `data/engine/lessons_learned_permanent_ledger.jsonl` (`max_rule_number: 116`), `brain/feeds/2026-11-28/hermes_pricing_desk_pinnacle_limits_and_offer_ev_2026.jsonl`, and blocking `inv_17` in `scripts/ops/run_pregame_consistency_gate.py`.
+  - On branch `feat/offer-economics` (`Beexly/Sports#1311`, unmerged pending Motif review per `TASK-108`), fixed all 5 bugs in `apps/web/lib/promotions/economics.ts`, wired `/api/intel/edge`, `/api/intel/[sport]`, server-rendered `MarketFairEdgePanel`, and `GSE_FIXES` `S1`/`S2`/`S4`.
+- **What was proven**:
+  - Strict 17-invariant pre-game consistency gate (`--strict`), Python pytest suites (including `test_rules_113_115_pinnacle_limits_devig_and_offer_ev.py`), Vitest suites on both `main` and `feat/offer-economics`, `tsc --noEmit`, `trust-gate.mjs`, and `apps/mobile/scripts/lint-rules.js` all passed cleanly.
+- **What was NOT done**:
+  - `Beexly/Sports#1311` and `Beexly/gse-ml-service#1` were NOT merged to `main` per `TASK-108` (`no merge to main without Motif`).
+- **Next role must do**:
+  - Motif reviews `Beexly/Sports#1311` and `Beexly/gse-ml-service#1` (`apply_hold` normalization note in `AUDIT_AGENT.md`) and merges when ready.
 
 ---
 

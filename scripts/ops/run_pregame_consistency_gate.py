@@ -1150,7 +1150,7 @@ def inv_16_xsituational_271shapes_settlement_and_leadlag_alignment(
         and settle_cnt >= 560
         and div_cnt >= 24
         and prof_teams == 32
-        and max_rule >= 112
+        and max_rule >= 116
     )
     return {
         "id": "inv_16_xsituational_271shapes_settlement_and_leadlag_alignment",
@@ -1166,6 +1166,61 @@ def inv_16_xsituational_271shapes_settlement_and_leadlag_alignment(
             "divergence_rules_count": div_cnt,
             "xsweep_teams_count": prof_teams,
             "lessons_max_rule_number": max_rule,
+        },
+    }
+
+
+def inv_17_pinnacle_limits_devig_persport_and_dfs_portfolio_laws(
+    repo_root: Path,
+) -> Dict[str, Any]:
+    """Invariant 17: Verify Rules 113-116 Pinnacle prop limit caps, two-way devig, per-sport regime, and DFS overlap laws."""
+    from intelligence.markets.pinnacle_prop_limits_and_offer_ev import (
+        compute_prop_limit_aware_kelly_cap,
+        devig_two_way_proportional,
+        estimate_offer_ev_py,
+        evaluate_dfs_tournament_portfolio_metrics,
+        evaluate_sport_calibration_and_shopping_law,
+    )
+
+    dv = devig_two_way_proportional(-110, -110)
+    tight = compute_prop_limit_aware_kelly_cap("TOTAL_POINTS", raw_edge=0.06)
+    wide = compute_prop_limit_aware_kelly_cap("TOTAL_REBOUNDS", raw_edge=0.06)
+    inside_hold = compute_prop_limit_aware_kelly_cap("TOTAL_POINTS", raw_edge=0.025)
+    nhl_single = evaluate_sport_calibration_and_shopping_law("NHL", books_shopped_count=1)
+    ncaaf_single = evaluate_sport_calibration_and_shopping_law("NCAAF", books_shopped_count=1)
+    dfs_bad = evaluate_dfs_tournament_portfolio_metrics(
+        [[{"id": str(i), "proj": 15.0, "own": 12.0} for i in range(8)] for _ in range(2)],
+        max_allowed_overlap=6,
+    )
+    offer_14x = estimate_offer_ev_py("$500 bonus, 14x rollover")
+    feed_p = repo_root / "brain" / "feeds" / "2026-11-28" / "hermes_pricing_desk_pinnacle_limits_and_offer_ev_2026.jsonl"
+    is_live_repo = repo_root.resolve() == REPO_ROOT.resolve()
+    feed_ok = (not is_live_repo) or feed_p.is_file()
+
+    passed = (
+        abs(dv["fair"] - 0.5) < 1e-6
+        and inside_hold["inside_sharp_hold_veto"] is True
+        and tight["effective_max_kelly"] < wide["effective_max_kelly"]
+        and nhl_single["blocked"] is True
+        and ncaaf_single["blocked"] is False
+        and dfs_bad["overlap_compliant"] is False
+        and offer_14x is not None
+        and offer_14x["verdict"] == "avoid"
+        and feed_ok
+    )
+    advisories: List[str] = [] if passed else ["RULE_113_116_PRICING_OR_PORTFOLIO_LAW_FAILURE"]
+    return {
+        "id": "inv_17_pinnacle_limits_devig_persport_and_dfs_portfolio_laws",
+        "passed": passed,
+        "blocking": True,
+        "advisories": advisories,
+        "details": {
+            "tight_prop_max_kelly": tight["effective_max_kelly"],
+            "wide_prop_max_kelly": wide["effective_max_kelly"],
+            "nhl_single_book_blocked": nhl_single["blocked"],
+            "ncaaf_single_book_blocked": ncaaf_single["blocked"],
+            "dfs_overlap_gate_active": not dfs_bad["overlap_compliant"],
+            "mind_feed_present": feed_ok,
         },
     }
 
@@ -1216,8 +1271,9 @@ def run_pregame_consistency_gate(
     r14 = inv_14_full_1102_module_accountability_and_zero_syntax_errors(repo_root)
     r15 = inv_15_multigrain_snap_play_game_learning_loop(repo_root, season, week)
     r16 = inv_16_xsituational_271shapes_settlement_and_leadlag_alignment(repo_root)
+    r17 = inv_17_pinnacle_limits_devig_persport_and_dfs_portfolio_laws(repo_root)
 
-    invariants = [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16]
+    invariants = [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16, r17]
     blocking_failures = [inv["id"] for inv in invariants if (not inv["passed"]) and inv["blocking"]]
     nonblocking_warnings = [inv["id"] for inv in invariants if (not inv["passed"]) and (not inv["blocking"])]
     all_advisories = [adv for inv in invariants for adv in (inv.get("advisories") or [])]

@@ -22,6 +22,9 @@ BANNED_FILENAMES = frozenset({
     "cookies.txt",
     "cookies.json",
 })
+PRESERVED_LOCAL_PATHS = frozenset({
+    "engines/leadlag.py",
+})
 BANNED_SUFFIXES = (
     "_cookies.txt",
     ".db",
@@ -104,6 +107,10 @@ def import_sanitized_tree(
     skipped: List[Dict[str, Any]] = []
 
     for rel, size_val in entries:
+        norm_rel = str(rel or "").strip().replace("\\", "/")
+        if norm_rel in PRESERVED_LOCAL_PATHS and (resolve_sanitized_target_path(repo_root, norm_rel)).exists():
+            skipped.append({"path": rel, "size_bytes": size_val, "reason": "PRESERVED_LOCAL_BUGFIX"})
+            continue
         if not is_allowed_intel_blob(rel, size_val):
             skipped.append({"path": rel, "size_bytes": size_val, "reason": "RULE_097_OR_BINARY_EXCLUSION"})
             continue

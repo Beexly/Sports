@@ -125,7 +125,7 @@ def test_14_invariant_gate_and_140_mcp_tools(tmp_path: Path) -> None:
     gate = run_pregame_consistency_gate(
         REPO_ROOT, season=2026, week=12, phase="pre_slate", offline=True, output_path=tmp_path / "gate14.json"
     )
-    assert gate["invariants_total"] == 14
+    assert gate["invariants_total"] >= 17
     assert gate["invariants"]["inv_13_full_21419_equation_accountability"]["passed"] is True
     assert gate["invariants"]["inv_14_full_1102_module_accountability_and_zero_syntax_errors"]["passed"] is True
 

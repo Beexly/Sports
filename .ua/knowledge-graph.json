@@ -18,8 +18,8 @@
       "Bazel",
       "NumPy/SciPy"
     ],
-    "analyzedAt": "2026-11-22T08:25:39.162074+00:00",
-    "gitCommitHash": "a5b2d50232504225b918df9ecfb3b88045ec748b",
+    "analyzedAt": "2026-11-28T01:49:03.061775+00:00",
+    "gitCommitHash": "131bfbba8c71a2a84fef7065b71711ab46309820",
     "figmaTokenConfigured": false
   },
   "nodes": [
@@ -485,8 +485,8 @@
       "type": "file",
       "name": "master-situational-reasoning-aggregator.ts",
       "filePath": "packages/prediction-engine/src/nfl/master-situational-reasoning-aggregator.ts",
-      "sizeLines": 1238,
-      "summary": "master-situational-reasoning-aggregator.ts (1238 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.",
+      "sizeLines": 1558,
+      "summary": "master-situational-reasoning-aggregator.ts (1558 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.",
       "tags": [
         "ts",
         "situational-and-coaching-intelligence"
@@ -524,8 +524,8 @@
       "type": "file",
       "name": "gse_connected_game_workflow.py",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "sizeLines": 7742,
-      "summary": "gse_connected_game_workflow.py (7742 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.",
+      "sizeLines": 10055,
+      "summary": "gse_connected_game_workflow.py (10055 lines) in Stage 1 & 2 Coaching Tendencies & Situational Reasoning Layer.",
       "tags": [
         "py",
         "situational-and-coaching-intelligence"
@@ -537,8 +537,8 @@
       "type": "function",
       "name": "build_armed_context_and_reasoning_trace",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 129,
-      "lineEnd": 138,
+      "lineStart": 171,
+      "lineEnd": 180,
       "summary": "Build a point-in-time ContextPacket and execute the 26-layer ReasoningTrace workflow.",
       "tags": [
         "python",
@@ -548,12 +548,72 @@
       "complexity": "moderate"
     },
     {
+      "id": "function:scripts/ops/gse_connected_game_workflow.py:_load_2026_settled_nonmarket_games_cached",
+      "type": "function",
+      "name": "_load_2026_settled_nonmarket_games_cached",
+      "filePath": "scripts/ops/gse_connected_game_workflow.py",
+      "lineStart": 188,
+      "lineEnd": 194,
+      "summary": "Delegate strictly non-market 2026 game outcomes to the shared walk-forward loader.",
+      "tags": [
+        "python",
+        "function",
+        "gse_connected_game_workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/ops/gse_connected_game_workflow.py:_load_sovereign_v65_walkforward_weights",
+      "type": "function",
+      "name": "_load_sovereign_v65_walkforward_weights",
+      "filePath": "scripts/ops/gse_connected_game_workflow.py",
+      "lineStart": 197,
+      "lineEnd": 230,
+      "summary": "Load OOS-calibrated Stage-2 production weights keyed by (path, mtime_ns, size).",
+      "tags": [
+        "python",
+        "function",
+        "gse_connected_game_workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/ops/gse_connected_game_workflow.py:_collect_coach_safe_legacy_causal_and_kernel_priors",
+      "type": "function",
+      "name": "_collect_coach_safe_legacy_causal_and_kernel_priors",
+      "filePath": "scripts/ops/gse_connected_game_workflow.py",
+      "lineStart": 233,
+      "lineEnd": 616,
+      "summary": "Bridge all 14 zero-bookmaker causal streams (15o..16d, excl. 15w), 3 PBP modules & V63/V64/V65 kernels into Stage 2.",
+      "tags": [
+        "python",
+        "function",
+        "gse_connected_game_workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/ops/gse_connected_game_workflow.py:_build_sovereign_execution_receipt",
+      "type": "function",
+      "name": "_build_sovereign_execution_receipt",
+      "filePath": "scripts/ops/gse_connected_game_workflow.py",
+      "lineStart": 619,
+      "lineEnd": 716,
+      "summary": "Run the 5-Gate continuous verifier and emit a cryptographic V68 execution_receipt.",
+      "tags": [
+        "python",
+        "function",
+        "gse_connected_game_workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
       "id": "function:scripts/ops/gse_connected_game_workflow.py:_is_week10_corpus_wire_first_ready",
       "type": "function",
       "name": "_is_week10_corpus_wire_first_ready",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 143,
-      "lineEnd": 170,
+      "lineStart": 719,
+      "lineEnd": 746,
       "summary": "Release Week 10+ hold once 07_corpus_wired receipt shows drain complete and corpus priors ran.",
       "tags": [
         "python",
@@ -567,23 +627,23 @@
       "type": "function",
       "name": "calibrate_qb_rush_distribution",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 226,
-      "lineEnd": 284,
+      "lineStart": 802,
+      "lineEnd": 864,
       "summary": "Calibrate per-world QB scramble carries and rushing yards preserving zero/negative kneeldowns.",
       "tags": [
         "python",
         "function",
         "gse_connected_game_workflow"
       ],
-      "complexity": "moderate"
+      "complexity": "complex"
     },
     {
       "id": "function:scripts/ops/gse_connected_game_workflow.py:enforce_joint_qb_pass_coherence",
       "type": "function",
       "name": "enforce_joint_qb_pass_coherence",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 287,
-      "lineEnd": 336,
+      "lineStart": 867,
+      "lineEnd": 920,
       "summary": "Enforce physically coherent (pass_yds, pass_att, pass_comp) trajectories per world.",
       "tags": [
         "python",
@@ -597,8 +657,8 @@
       "type": "function",
       "name": "veto_contradictory_same_qb_props",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 339,
-      "lineEnd": 376,
+      "lineStart": 923,
+      "lineEnd": 960,
       "summary": "Block contradictory same-QB passing volume bets (e.g. UNDER comp + OVER att or OVER TDs + UNDER yds).",
       "tags": [
         "python",
@@ -612,8 +672,8 @@
       "type": "function",
       "name": "allocate_conserved_receptions",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 379,
-      "lineEnd": 430,
+      "lineStart": 963,
+      "lineEnd": 1015,
       "summary": "Allocate conserved per-world receptions summing identically to team completions.",
       "tags": [
         "python",
@@ -627,8 +687,8 @@
       "type": "function",
       "name": "redistribute_vacated_team_volume",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 433,
-      "lineEnd": 524,
+      "lineStart": 1018,
+      "lineEnd": 1109,
       "summary": "Vacated-volume conservation using Sinkhorn-style proportional reallocation and role caps.",
       "tags": [
         "python",
@@ -642,8 +702,8 @@
       "type": "function",
       "name": "assert_pbp_conservation",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 527,
-      "lineEnd": 553,
+      "lineStart": 1112,
+      "lineEnd": 1138,
       "summary": "Tightened PBP conservation assert ensuring exact world-level conservation",
       "tags": [
         "python",
@@ -657,8 +717,8 @@
       "type": "function",
       "name": "_lookup_espn_scoreboard_kickoff",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 969,
-      "lineEnd": 999,
+      "lineStart": 1554,
+      "lineEnd": 1584,
       "summary": "Resolve the real kickoff from the repo's ESPN week scoreboard (no fabrication).",
       "tags": [
         "python",
@@ -672,8 +732,8 @@
       "type": "function",
       "name": "_parse_american_int",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1002,
-      "lineEnd": 1013,
+      "lineStart": 1587,
+      "lineEnd": 1598,
       "summary": "Function `_parse_american_int` in `scripts/ops/gse_connected_game_workflow.py`.",
       "tags": [
         "python",
@@ -687,8 +747,8 @@
       "type": "function",
       "name": "_get_espn_scoreboard_odds_lookup",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1016,
-      "lineEnd": 1086,
+      "lineStart": 1601,
+      "lineEnd": 1713,
       "summary": "Function `_get_espn_scoreboard_odds_lookup` in `scripts/ops/gse_connected_game_workflow.py`.",
       "tags": [
         "python",
@@ -702,8 +762,8 @@
       "type": "function",
       "name": "_get_espn_week9_odds_lookup",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1089,
-      "lineEnd": 1090,
+      "lineStart": 1716,
+      "lineEnd": 1717,
       "summary": "Function `_get_espn_week9_odds_lookup` in `scripts/ops/gse_connected_game_workflow.py`.",
       "tags": [
         "python",
@@ -717,8 +777,8 @@
       "type": "function",
       "name": "_get_espn_week10_odds_lookup",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1093,
-      "lineEnd": 1094,
+      "lineStart": 1720,
+      "lineEnd": 1721,
       "summary": "Function `_get_espn_week10_odds_lookup` in `scripts/ops/gse_connected_game_workflow.py`.",
       "tags": [
         "python",
@@ -732,8 +792,8 @@
       "type": "function",
       "name": "_norm_qb_pbp_abbr",
       "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1097,
-      "lineEnd": 1106,
+      "lineStart": 1724,
+      "lineEnd": 1733,
       "summary": "Convert full player name (e.g. 'Tommy DeVito', 'C.J. Stroud') to nflverse PBP form ('T.DeVito', 'C.Stroud').",
       "tags": [
         "python",
@@ -741,66 +801,6 @@
         "gse_connected_game_workflow"
       ],
       "complexity": "moderate"
-    },
-    {
-      "id": "function:scripts/ops/gse_connected_game_workflow.py:_verify_parquet_magic_or_raise",
-      "type": "function",
-      "name": "_verify_parquet_magic_or_raise",
-      "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1109,
-      "lineEnd": 1117,
-      "summary": "Fail closed via feed_guard before reading Parquet feeds.",
-      "tags": [
-        "python",
-        "function",
-        "gse_connected_game_workflow"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:scripts/ops/gse_connected_game_workflow.py:_get_2026_pbp_team_rates_and_qb_attempts",
-      "type": "function",
-      "name": "_get_2026_pbp_team_rates_and_qb_attempts",
-      "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1120,
-      "lineEnd": 1265,
-      "summary": "Return cached pre-cutoff (<=max_week) 2026 PBP team off/def rates + 2024-2026 career QB dropbacks.",
-      "tags": [
-        "python",
-        "function",
-        "gse_connected_game_workflow"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "function:scripts/ops/gse_connected_game_workflow.py:_infer_week_qb_tier",
-      "type": "function",
-      "name": "_infer_week_qb_tier",
-      "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1268,
-      "lineEnd": 1294,
-      "summary": "Infer ('QB1' | 'QB2_BACKUP' | 'EMERGENCY_QB3_UDFA', starter_name) from Week Stage-0 config & 2026 PBP.",
-      "tags": [
-        "python",
-        "function",
-        "gse_connected_game_workflow"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:scripts/ops/gse_connected_game_workflow.py:_get_matchup_env",
-      "type": "function",
-      "name": "_get_matchup_env",
-      "filePath": "scripts/ops/gse_connected_game_workflow.py",
-      "lineStart": 1297,
-      "lineEnd": 1417,
-      "summary": "Function `_get_matchup_env` in `scripts/ops/gse_connected_game_workflow.py`.",
-      "tags": [
-        "python",
-        "function",
-        "gse_connected_game_workflow"
-      ],
-      "complexity": "complex"
     },
     {
       "id": "file:intelligence/native_kernels/native_bridge.py",
@@ -2251,8 +2251,8 @@
       "type": "file",
       "name": "dfs_stochastic_milp_optimizer.py",
       "filePath": "scripts/ops/dfs_stochastic_milp_optimizer.py",
-      "sizeLines": 924,
-      "summary": "dfs_stochastic_milp_optimizer.py (924 lines) in Two-Stage Sim-to-DFS Player Pool, 19-Equation Frontier & MILP Layer.",
+      "sizeLines": 927,
+      "summary": "dfs_stochastic_milp_optimizer.py (927 lines) in Two-Stage Sim-to-DFS Player Pool, 19-Equation Frontier & MILP Layer.",
       "tags": [
         "py",
         "dfs-stochastic-milp-and-19-equations"
@@ -2265,7 +2265,7 @@
       "name": "build_default_covariance_bonus_matrix",
       "filePath": "scripts/ops/dfs_stochastic_milp_optimizer.py",
       "lineStart": 47,
-      "lineEnd": 83,
+      "lineEnd": 86,
       "summary": "Construct sparse pairwise covariance bonus/penalty dictionary Omega_{ij} (i < j)",
       "tags": [
         "python",
@@ -2279,8 +2279,8 @@
       "type": "function",
       "name": "optimize_dfs_portfolio",
       "filePath": "scripts/ops/dfs_stochastic_milp_optimizer.py",
-      "lineStart": 86,
-      "lineEnd": 480,
+      "lineStart": 89,
+      "lineEnd": 483,
       "summary": "Optimize a portfolio of K distinct, covariance-aware DraftKings Classic lineups",
       "tags": [
         "python",
@@ -2294,8 +2294,8 @@
       "type": "function",
       "name": "evaluate_newell_tiered_gpp_expected_payout",
       "filePath": "scripts/ops/dfs_stochastic_milp_optimizer.py",
-      "lineStart": 483,
-      "lineEnd": 507,
+      "lineStart": 486,
+      "lineEnd": 510,
       "summary": "Sarah Newell (2017, Kansas State Univ. M.S. Thesis \u2014 `SarahNewell2017.pdf`):",
       "tags": [
         "python",
@@ -2309,8 +2309,8 @@
       "type": "function",
       "name": "select_submodular_marginal_win_portfolio",
       "filePath": "scripts/ops/dfs_stochastic_milp_optimizer.py",
-      "lineStart": 510,
-      "lineEnd": 555,
+      "lineStart": 513,
+      "lineEnd": 558,
       "summary": "Hunter, Vielma & Zaman (2019, *Operations Research* / `Picking-Winners (1).pdf`):",
       "tags": [
         "python",
@@ -2324,8 +2324,8 @@
       "type": "class",
       "name": "GSEFullSlateSimulator",
       "filePath": "scripts/ops/dfs_stochastic_milp_optimizer.py",
-      "lineStart": 558,
-      "lineEnd": 733,
+      "lineStart": 561,
+      "lineEnd": 736,
       "summary": "`gpp_architecture.py` & `Quantitative Bitemporal Simulation Architectures for DraftKings NFL Optimization.docx`:",
       "tags": [
         "python",
@@ -2339,8 +2339,8 @@
       "type": "function",
       "name": "simulate_dirichlet_multinomial_field",
       "filePath": "scripts/ops/dfs_stochastic_milp_optimizer.py",
-      "lineStart": 736,
-      "lineEnd": 830,
+      "lineStart": 739,
+      "lineEnd": 833,
       "summary": "Hierarchical Dirichlet-Multinomial adversarial field simulator (`gpp_architecture.py` Module 2).",
       "tags": [
         "python",
@@ -2354,8 +2354,8 @@
       "type": "function",
       "name": "verify_dk_salaries_slate_identity",
       "filePath": "scripts/ops/dfs_stochastic_milp_optimizer.py",
-      "lineStart": 835,
-      "lineEnd": 851,
+      "lineStart": 838,
+      "lineEnd": 854,
       "summary": "Inspect a DraftKings `DKSalaries.csv` file's `Game Info` column to determine whether",
       "tags": [
         "python",
@@ -2369,8 +2369,8 @@
       "type": "function",
       "name": "build_sample_week9_dfs_slate_pool",
       "filePath": "scripts/ops/dfs_stochastic_milp_optimizer.py",
-      "lineStart": 854,
-      "lineEnd": 880,
+      "lineStart": 857,
+      "lineEnd": 883,
       "summary": "Construct a canonical 2026 Week 9 multi-team NFL DFS slate pool (with Marvin Harrison Jr. EB prior",
       "tags": [
         "python",
@@ -2384,8 +2384,8 @@
       "type": "function",
       "name": "solve_k22_milp_lineup",
       "filePath": "scripts/ops/dfs_stochastic_milp_optimizer.py",
-      "lineStart": 883,
-      "lineEnd": 912,
+      "lineStart": 886,
+      "lineEnd": 915,
       "summary": "Delegate K22 Cash DRO+CVaR or GPP DPP+ROV_FLEX MILP solver cleanly.",
       "tags": [
         "python",
@@ -2412,8 +2412,8 @@
       "type": "file",
       "name": "enterprise_ecosystem_and_cloud_router.py",
       "filePath": "intelligence/providers/enterprise_ecosystem_and_cloud_router.py",
-      "sizeLines": 169,
-      "summary": "enterprise_ecosystem_and_cloud_router.py (169 lines) in Cloudflare Edge Worker (`stealth-skeleton-provider`) & Telemetry Layer.",
+      "sizeLines": 174,
+      "summary": "enterprise_ecosystem_and_cloud_router.py (174 lines) in Cloudflare Edge Worker (`stealth-skeleton-provider`) & Telemetry Layer.",
       "tags": [
         "py",
         "stealth-skeleton-worker-and-eval-suite"
@@ -2425,8 +2425,8 @@
       "type": "function",
       "name": "verify_enterprise_programs_and_services",
       "filePath": "intelligence/providers/enterprise_ecosystem_and_cloud_router.py",
-      "lineStart": 40,
-      "lineEnd": 109,
+      "lineStart": 41,
+      "lineEnd": 114,
       "summary": "Audit and verify all enterprise programs, cloud compute, and telemetry integrations.",
       "tags": [
         "python",
@@ -2440,8 +2440,8 @@
       "type": "function",
       "name": "record_and_learn_from_engine_run",
       "filePath": "intelligence/providers/enterprise_ecosystem_and_cloud_router.py",
-      "lineStart": 112,
-      "lineEnd": 169,
+      "lineStart": 117,
+      "lineEnd": 174,
       "summary": "Append a structured self-improvement record to `continuous_run_improvement_ledger.jsonl`",
       "tags": [
         "python",
@@ -2455,8 +2455,8 @@
       "type": "file",
       "name": "sgp-copula.ts",
       "filePath": "packages/prediction-engine/src/nfl/sgp-copula.ts",
-      "sizeLines": 326,
-      "summary": "sgp-copula.ts (326 lines) in Cloudflare Edge Worker (`stealth-skeleton-provider`) & Telemetry Layer.",
+      "sizeLines": 393,
+      "summary": "sgp-copula.ts (393 lines) in Cloudflare Edge Worker (`stealth-skeleton-provider`) & Telemetry Layer.",
       "tags": [
         "ts",
         "stealth-skeleton-worker-and-eval-suite"
@@ -2481,8 +2481,8 @@
       "type": "file",
       "name": "coach-writeup-engine.ts",
       "filePath": "apps/web/lib/writeups/coach-writeup-engine.ts",
-      "sizeLines": 3670,
-      "summary": "coach-writeup-engine.ts (3670 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.",
+      "sizeLines": 4071,
+      "summary": "coach-writeup-engine.ts (4071 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.",
       "tags": [
         "ts",
         "web-mobile-and-seo-surfaces"
@@ -2494,8 +2494,8 @@
       "type": "file",
       "name": "redline-world.tsx",
       "filePath": "apps/web/components/redline/redline-world.tsx",
-      "sizeLines": 873,
-      "summary": "redline-world.tsx (873 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.",
+      "sizeLines": 1002,
+      "summary": "redline-world.tsx (1002 lines) in Next.js Web Storefront, Mobile Client, Performance & 8-Skill SEO/LCP Layer.",
       "tags": [
         "tsx",
         "web-mobile-and-seo-surfaces"
@@ -3116,6 +3116,34 @@
     },
     {
       "source": "file:scripts/ops/gse_connected_game_workflow.py",
+      "target": "function:scripts/ops/gse_connected_game_workflow.py:_load_2026_settled_nonmarket_games_cached",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/ops/gse_connected_game_workflow.py",
+      "target": "function:scripts/ops/gse_connected_game_workflow.py:_load_sovereign_v65_walkforward_weights",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/ops/gse_connected_game_workflow.py",
+      "target": "function:scripts/ops/gse_connected_game_workflow.py:_collect_coach_safe_legacy_causal_and_kernel_priors",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/ops/gse_connected_game_workflow.py",
+      "target": "function:scripts/ops/gse_connected_game_workflow.py:_build_sovereign_execution_receipt",
+      "type": "contains",
+      "direction": "directed",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/ops/gse_connected_game_workflow.py",
       "target": "function:scripts/ops/gse_connected_game_workflow.py:_is_week10_corpus_wire_first_ready",
       "type": "contains",
       "direction": "directed",
@@ -3201,34 +3229,6 @@
     {
       "source": "file:scripts/ops/gse_connected_game_workflow.py",
       "target": "function:scripts/ops/gse_connected_game_workflow.py:_norm_qb_pbp_abbr",
-      "type": "contains",
-      "direction": "directed",
-      "weight": 1.0
-    },
-    {
-      "source": "file:scripts/ops/gse_connected_game_workflow.py",
-      "target": "function:scripts/ops/gse_connected_game_workflow.py:_verify_parquet_magic_or_raise",
-      "type": "contains",
-      "direction": "directed",
-      "weight": 1.0
-    },
-    {
-      "source": "file:scripts/ops/gse_connected_game_workflow.py",
-      "target": "function:scripts/ops/gse_connected_game_workflow.py:_get_2026_pbp_team_rates_and_qb_attempts",
-      "type": "contains",
-      "direction": "directed",
-      "weight": 1.0
-    },
-    {
-      "source": "file:scripts/ops/gse_connected_game_workflow.py",
-      "target": "function:scripts/ops/gse_connected_game_workflow.py:_infer_week_qb_tier",
-      "type": "contains",
-      "direction": "directed",
-      "weight": 1.0
-    },
-    {
-      "source": "file:scripts/ops/gse_connected_game_workflow.py",
-      "target": "function:scripts/ops/gse_connected_game_workflow.py:_get_matchup_env",
       "type": "contains",
       "direction": "directed",
       "weight": 1.0

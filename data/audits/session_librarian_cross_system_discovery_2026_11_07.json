@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-27T19:02:03.237709+00:00",
+  "generated_at_utc": "2026-11-28T01:49:02.670814+00:00",
   "skill": "session-librarian",
   "mutation_safety_status": "READ_ONLY_DISCOVERY_AND_PLAN_ONLY_ZERO_MUTATIONS",
   "cross_system_checklist_8_of_8": {
@@ -8,6 +8,33 @@
       "db_path": "C:\\Users\\Garrett\\AppData\\Local\\hermes\\state.db",
       "sessions_discovered": 20,
       "recent_sessions": [
+        {
+          "id": "local-71ffd2c164808d68d61ccfd4a94049ed6255ca8f61fcac3243d4b0ee00f2a66b",
+          "title": "takeover-build-loop \u00b7 Nov 27 19:20",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "billing_provider": "openrouter",
+          "source": "cron",
+          "started": "2026-11-27 18:40:58",
+          "last_active": "2026-11-27 19:19:33"
+        },
+        {
+          "id": "local-8851d0091c618c5d55d825de1c7cba8f2192dad8dec5a0326bd1a750a8fae14d",
+          "title": "cadence-v3.0-fri-1630 \u00b7 Nov 27 17:00",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "billing_provider": "openrouter",
+          "source": "cron",
+          "started": "2026-11-27 16:30:59",
+          "last_active": "2026-11-27 16:59:50"
+        },
+        {
+          "id": "local-2d4919d78d5b9cb8aeeb4341636915d563fe765b7f056e3b842d17785ab00e92",
+          "title": "takeover-build-loop \u00b7 Nov 27 15:37",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "billing_provider": "openrouter",
+          "source": "cron",
+          "started": "2026-11-27 14:40:59",
+          "last_active": "2026-11-27 15:36:21"
+        },
         {
           "id": "local-29c1896f13ab715ebbe48bd43effd0f8f0ba5f2a8e5ba83b036aa563582ecf17",
           "title": "takeover-build-loop \u00b7 Nov 27 11:20",
@@ -70,33 +97,6 @@
           "source": "cron",
           "started": "2026-11-26 14:40:59",
           "last_active": "2026-11-26 14:49:21"
-        },
-        {
-          "id": "local-05e7bf43a0058b92182eae91f4ece53741e9363e9a543d5b8d1b9c36dc4d706f",
-          "title": "Set up anisette service for GrandSlam auth",
-          "model": "glm-5.3-uncensored",
-          "billing_provider": "custom",
-          "source": "local",
-          "started": "2026-11-25 12:38:54",
-          "last_active": "2026-11-26 12:50:06"
-        },
-        {
-          "id": "local-eea15c7bdb529668325220029366d0f4b163cbf8e2d1cbad8eba799b1871dc44",
-          "title": "takeover-build-loop \u00b7 Nov 26 11:09",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
-          "source": "cron",
-          "started": "2026-11-26 10:40:59",
-          "last_active": "2026-11-26 11:09:53"
-        },
-        {
-          "id": "local-1d0414dd100d7ae784d7ed9ef88e72d5865d5802317bc18a14b1e0c72c51e1c3",
-          "title": "morning-standup-brief \u00b7 Nov 26 09:09",
-          "model": "deepseek/deepseek-v4.1-flash",
-          "billing_provider": "openrouter",
-          "source": "cron",
-          "started": "2026-11-26 09:08:59",
-          "last_active": "2026-11-26 09:09:21"
         }
       ]
     },
@@ -124,11 +124,11 @@
     },
     "4_docs_7_buckets": {
       "dfs": 134,
-      "predictions": 404,
+      "predictions": 406,
       "props": 41,
       "fantasy": 29,
-      "engine": 2522,
-      "data-sources": 606,
+      "engine": 2530,
+      "data-sources": 665,
       "arxiv-program": 1614
     },
     "5_downloads_dk_exports": [
@@ -141,21 +141,21 @@
       "DKSalaries.csv"
     ],
     "6_git_recent_commits": [
-      "0ae576c98 Ship Week 12 Black Friday DEN @ PIT V71 engine, 130k-world JEV sims, Thanksgiving settlements, and live storefront updates",
-      "1d25aaca5 fix(public-surfaces): retire dead /intelligence links, prune redirecting sitemap URLs, and stop the storefront framing route serving invented edges",
-      "caabcf1e2 Nov 27 09:08 CT morning analytics sweep (window through 2126330957926224005), filed in docs/archive/AGENTS_HISTORY_2026_11.md: NEW ENDPOINT Gridiron Geeks gridirongeeks.io (free web app, nflverse/FTN data, printed EPA/SR/CPOE definitions, no public API advertised); nflmcp CPOE allowed update (Rams -6.1, Love -9.9 clean-throw CPOE Wk12, NFL MCP); sfdata Passer Rating Allowed (PARTIAL logo-only), Thanksgiving Game Recaps full 8, PGWE Thanksgiving full 4, Thanksgiving QB Performances full 8, Missed Tackle Rates (PARTIAL, FantasyPtsData), EPA/DB blitz vs no blitz (PARTIAL approx); Gridiron Time To Throw full 32 (NGS), Thanksgiving Pie Chart 31 records, KC-BUF recap 4 slides, Receiving Leaders (PARTIAL); Sumer Allen-Mahomes combined EPA history 11 meetings; ScottBarrett expected championship win rate by draft slot; PFF most points allowed 3 seasons. Gaps resolved: Evans SumerStar card values read; sfdata Composite QB full 28, First Downs per Target 29 rows, Net Rest Days sequence; Gridiron CIN-WAS slide 1; Patton Flores charts PARTIAL. PFF sacks chart / O-line, Patton Play Caller/Boom-or-bust, RyanPaganetti/statyxio Nov 26 morning posts, Young/Allen PRWR not located. 21 CSVs under docs/research/2026-11-27/full-tables/.",
-      "330868b4f fix(board): stop publishing the sealed selection in public pass reasons",
-      "b433ebb8f fix(og,web): repair /api/og/receipt Satori 500 so verified receipt cards render",
-      "e12509bf8 fix(prod,web,ops): odds findFirst, gate_decisions dedupe, GSE-WEB-8 & client bundle shims, 0-error web tsc, OG receipt, storefront conversion, CI ledger/cron parity, Neon archive & AWS audit",
-      "fd1723a58 feat(coach-brain,rlvr,aws): add pbp resolver, Coach-Brain v2 SFT, 3-suite NFL RLVR, Chronos-2 OOS benchmark, and us-east-2 wire-up prep",
-      "a3693a347 ops(aws): execute Phase 1+1A hardening on 034220092205 (us-east-2) & verify live us-east-2 Bedrock Converse",
-      "b0e8651c1 feat(bedrock,jynx): add Converse API, maxTokens guard, prompt-caching metrics & retry to bedrock.ts, fix global.* credit-pool attribution & publish 034220092205 audit",
-      "4a29f7181 docs(record): flag stale hardcoded 0-0-0 release baseline vs settled CHI@DET WIN",
-      "19a2ab512 feat(cloud-quad,pinecone,nvidia): harden Pinecone post-expiry offline fallback & 748-vector manifest, align NVIDIA NIM routers to live 30-model catalog & publish Cloud Quad audit",
-      "741a35b69 fix(whop,storefront): map Nov 26 Whop plans & nested v1 payloads, fix $149 one-time checkout link, close Wed GB@LAR in products.json & remove stray injuries .bak",
-      "b2b28480c cadence v2.5 Thu 2026-11-26: week 12 TNF KC@BUF injury overlay",
-      "db25885dc feat(engine): wire 6 post-CHI@DET Stage-5 compiler & guard gates, recompile KC@BUF card & restore MCP tools/list legacy_only parity",
-      "697a25a76 feat(postgame): grade CHI@DET Week 12 Thanksgiving (39-35), forensic autopsy, lessons LL-076..080 & mind feed"
+      "131bfbba8 feat(engine): 32-team PBP+FTN multigrain backfill, 271-shape 5-domain eval, Rules 108-112 X-situational+settlement bridge, async leadlag, 16-gate",
+      "85fc14f66 fix(matchups): publish the Black Friday final and the Week 12 Sunday slate",
+      "f315613de feat(engine): continuous multi-grain snap/play/game loop, Rule 106-107, 15-invariant strict gate, W12 Sunday reseal",
+      "fa76c84c0 feat(engine,intel,seo,ci): sanitized intel-plus import, Rules 103-105, crawl hub, gse_quality.csv, and Week 12+ workflow sync",
+      "598fdc0d7 feat(spine): unify 3 prediction engines, account 100% of 21,419 equations & 1,106 modules, add 21,902-leg Hurdle OOS & 14-invariant gate",
+      "772ac65d0 feat(alignment): add 10-invariant pre-game gate, Hurdle/Student-t SGP pricer, venue-regime steam, Neon intel isolation, 136 MCP tools & master alignment",
+      "7b0a4cff7 fix(storefront): scrub Black Friday promises from specialty pack pages after kickoff",
+      "2d2dbf63f fix(storefront): post-kickoff DFS pack no longer sells the DEN @ PIT Showdown",
+      "1264990aa feat(unified-stack): wire 5-layer book-baseline + Shin de-vig + Coach-Mind + executable Rules 77-86 firewall + trainer mind feeds",
+      "f8ea0aca0 fix(matchups): stop the slate banner calling a kicked-off game 'Today'",
+      "fb1f7b9d5 feat(wave3): add NB2/Shin prop pricer & sigma-floor steam detector, offer email capture, /promotions house-rules matrix, and live paywall-safe Week 12 /injuries & /movement boards",
+      "df06c38f6 feat(week12-sunday): seal 5-play Sunday Sniper card, overhaul / and /packages conversion funnel, add PostHog CTA tracking & logo.svg",
+      "11146b210 fixtures: engines replayable from a clean clone + patch hygiene",
+      "91091b6a4 intel: 7-book audit, engines, exchange mechanics, backlog (2026-11-27)",
+      "85fd39d40 feat(week12): Black Friday DEN@PIT 60k-world refresh, Red Team & S1-S7 security hardening, Tier-1 route closures, and read-only line-intel ingestion"
     ],
     "7_cron_registry_jobs_count": 28,
     "8_working_tree_verified": true
