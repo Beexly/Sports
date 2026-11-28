@@ -3,306 +3,287 @@
   "epoch_cut_date": "2026-11-28",
   "ledger_1_epoch1_legacy_archive": {
     "status": "FROZEN_AND_ARCHIVED_READ_ONLY",
-    "immutable_archive_sha256": "ae811aa7ac904afb4fcb30f6f5b20ad07eb1bf22b00a78b8ca22244c28c2373d",
-    "n_settled": 2386,
-    "wins": 1192,
-    "losses": 1194,
+    "immutable_archive_sha256": "c15e000848c9d6812fec47b082371cbbaaeb4e445962e1c9b311f6ffcab5174d",
+    "n_settled": 1255,
+    "wins": 557,
+    "losses": 698,
     "pushes": 0,
-    "net_units": 359.4963,
+    "net_units": 450.2967,
     "murphy": {
-      "brier": 0.24172041972248146,
-      "reliability": 0.0006307539688592881,
-      "resolution": 0.008910158591942139,
-      "uncertainty": 0.2499998243455643,
-      "raw_brier": 0.24005535885663742,
-      "ece": 0.02295818314745922,
-      "log_loss": 0.6726060867291624,
-      "n": 2386.0
+      "brier": 0.2422620560108512,
+      "reliability": 0.0017605791131251574,
+      "resolution": 0.006342858906467551,
+      "uncertainty": 0.24684433580419357,
+      "raw_brier": 0.24137322068778844,
+      "ece": 0.036553990973169415,
+      "log_loss": 0.6756309255284517,
+      "n": 1255.0
     },
     "murphy_de_vigged_market": {
-      "brier": 0.2423901325586833,
-      "reliability": 0.0045197521428424975,
-      "resolution": 0.012129443929723503,
-      "uncertainty": 0.2499998243455643,
-      "raw_brier": 0.2428620491198659,
-      "ece": 0.04075238893545684,
-      "log_loss": 0.6852335674569286,
-      "n": 2386.0
+      "brier": 0.24295228520711826,
+      "reliability": 0.004754859948390336,
+      "resolution": 0.008646910545465632,
+      "uncertainty": 0.24684433580419357,
+      "raw_brier": 0.24327501051792827,
+      "ece": 0.04072812749003981,
+      "log_loss": 0.6857448879972649,
+      "n": 1255.0
     }
   },
   "ledger_2_v6_counterfactual_backtest": {
     "label": "HYPOTHETICAL_WALK_FORWARD_BACKTEST_NOT_LIVE",
     "merged_into_live_record": false,
-    "n_evaluated": 2386,
-    "n_approved": 136,
-    "v6_wins": 68,
+    "n_evaluated": 1255,
+    "n_approved": 63,
+    "v6_wins": 30,
     "v6_pushes": 0,
-    "v6_net_units": 179.7096,
-    "gate_killed_total": 2250,
-    "gate_killed_losses": 1126,
-    "gate_killed_wins": 1124,
+    "v6_net_units": 186.4369,
+    "gate_killed_total": 1192,
+    "gate_killed_losses": 665,
+    "gate_killed_wins": 527,
     "gate_killed_pushes": 0,
-    "avoided_loss_rate": 0.943049,
+    "avoided_loss_rate": 0.952722,
     "murphy": {
-      "brier": 0.2412128007873254,
-      "reliability": 0.0031172834727379037,
-      "resolution": 0.011904307030976804,
-      "uncertainty": 0.2499998243455643,
-      "raw_brier": 0.24174355967208827,
-      "ece": 0.029158633577179478,
-      "log_loss": 0.6795177233065168,
-      "n": 2386.0
+      "brier": 0.2424724277781994,
+      "reliability": 0.0031292775320533157,
+      "resolution": 0.007501185558047498,
+      "uncertainty": 0.24684433580419357,
+      "raw_brier": 0.24237840709679123,
+      "ece": 0.028228235022108458,
+      "log_loss": 0.6811093080845259,
+      "n": 1255.0
     },
     "three_leg_promotion_gate": {
-      "status": "PROMOTION_ELIGIBLE",
-      "promotion_eligible": true,
-      "sport": "NHL",
-      "n_samples": 2386,
-      "min_oos_samples": 150,
-      "n_date_clusters": 17,
-      "mean_log_loss_improvement": 0.005715844150411782,
-      "dm_z": 4.576447842468912,
-      "dm_se": 0.0012489695823405661,
-      "dm_p_two_sided": 4.729375511579255e-06,
-      "dm_p_one_sided": 2.3646877557896276e-06,
-      "bootstrap_ci_95": [
-        0.0021778645528680316,
-        0.008283526273801238
+      "promotion_eligible": false,
+      "status": "EXPERIMENTAL_SHADOW",
+      "rule_114_no_cross_sport_pooling": true,
+      "evaluated_sports": [
+        "NBA",
+        "NCAAB",
+        "NCAAF",
+        "NFL",
+        "NHL"
       ],
-      "murphy_market": {
-        "brier": 0.2423901325586833,
-        "reliability": 0.0045197521428424975,
-        "resolution": 0.012129443929723503,
-        "uncertainty": 0.2499998243455643,
-        "raw_brier": 0.2428620491198659,
-        "ece": 0.04075238893545684,
-        "log_loss": 0.6852335674569286,
-        "n": 2386.0
-      },
-      "murphy_fused": {
-        "brier": 0.2412128007873254,
-        "reliability": 0.0031172834727379037,
-        "resolution": 0.011904307030976804,
-        "uncertainty": 0.2499998243455643,
-        "raw_brier": 0.24174355967208827,
-        "ece": 0.029158633577179478,
-        "log_loss": 0.6795177233065168,
-        "n": 2386.0
-      },
-      "mean_clv": null,
-      "blocking_reasons": []
+      "promoted_sports": [],
+      "shadow_sports": [
+        "NBA",
+        "NCAAB",
+        "NCAAF",
+        "NFL",
+        "NHL"
+      ]
     },
     "per_sport_promotion_gates": {
       "NBA": {
         "status": "EXPERIMENTAL_SHADOW",
         "promotion_eligible": false,
         "sport": "NBA",
-        "n_samples": 660,
+        "n_samples": 350,
         "min_oos_samples": 150,
         "n_date_clusters": 15,
-        "mean_log_loss_improvement": 0.0015354863902372435,
-        "dm_z": 1.0924651485088737,
-        "dm_se": 0.0014055243705788309,
-        "dm_p_two_sided": 0.27462870107310017,
-        "dm_p_one_sided": 0.13731435053655008,
+        "mean_log_loss_improvement": 0.0008371125079899649,
+        "dm_z": 0.6540837989494193,
+        "dm_se": 0.0012798245566310064,
+        "dm_p_two_sided": 0.5130578185907605,
+        "dm_p_one_sided": 0.25652890929538025,
         "bootstrap_ci_95": [
-          -0.0007683675215510329,
-          0.0038629029397749255
+          -0.0014205817941564465,
+          0.0030028826306015173
         ],
         "murphy_market": {
-          "brier": 0.2418266156102152,
-          "reliability": 0.001838384801671879,
-          "resolution": 0.010009473507342824,
-          "uncertainty": 0.2499977043158861,
-          "raw_brier": 0.2411242479393939,
-          "ece": 0.0316151515151515,
-          "log_loss": 0.6749917329537549,
-          "n": 660.0
+          "brier": 0.2422543921950045,
+          "reliability": 0.00235818028558322,
+          "resolution": 0.007744604417109311,
+          "uncertainty": 0.24764081632653062,
+          "raw_brier": 0.2416160732857143,
+          "ece": 0.03814942857142857,
+          "log_loss": 0.6759987242492761,
+          "n": 350.0
         },
         "murphy_fused": {
-          "brier": 0.24116953038370872,
-          "reliability": 0.0014535250764753204,
-          "resolution": 0.010281699008652757,
-          "uncertainty": 0.2499977043158861,
-          "raw_brier": 0.24057979045388478,
-          "ece": 0.030086619396977012,
-          "log_loss": 0.6734562465635178,
-          "n": 660.0
+          "brier": 0.24054768691072273,
+          "reliability": 0.0014550952139017852,
+          "resolution": 0.008548224629709672,
+          "uncertainty": 0.24764081632653062,
+          "raw_brier": 0.24134597796906873,
+          "ece": 0.02073355512809724,
+          "log_loss": 0.6751616117412861,
+          "n": 350.0
         },
         "mean_clv": null,
         "blocking_reasons": [
-          "BOOTSTRAP_95_CI_NOT_STRICTLY_POSITIVE (ci=[-0.000768, 0.003863], mean=0.001535)",
-          "DIEBOLD_MARIANO_NOT_SIGNIFICANT (dm_z=1.0925, p_two=0.2746)",
-          "FUSED_ECE_ABOVE_0.03 (0.03009 > 0.03)"
+          "BOOTSTRAP_95_CI_NOT_STRICTLY_POSITIVE (ci=[-0.001421, 0.003003], mean=0.000837)",
+          "DIEBOLD_MARIANO_NOT_SIGNIFICANT (dm_z=0.6541, p_two=0.5131)"
         ]
       },
       "NCAAB": {
         "status": "EXPERIMENTAL_SHADOW",
         "promotion_eligible": false,
         "sport": "NCAAB",
-        "n_samples": 430,
+        "n_samples": 225,
         "min_oos_samples": 150,
         "n_date_clusters": 17,
-        "mean_log_loss_improvement": -0.0022948481979927844,
-        "dm_z": -1.2756798993498168,
-        "dm_se": 0.0017989216567278461,
-        "dm_p_two_sided": 0.20206869692963714,
-        "dm_p_one_sided": 0.8989656515351814,
+        "mean_log_loss_improvement": -0.0022344359498130905,
+        "dm_z": -1.2546819404250413,
+        "dm_se": 0.0017808783866420709,
+        "dm_p_two_sided": 0.20959424424706685,
+        "dm_p_one_sided": 0.8952028778764666,
         "bootstrap_ci_95": [
-          -0.005220062902321934,
-          0.0018134571191822898
+          -0.005157286137764385,
+          0.0018899615192351452
         ],
         "murphy_market": {
-          "brier": 0.19875045603815059,
-          "reliability": 0.0032613456653193067,
-          "resolution": 0.05451088962716869,
-          "uncertainty": 0.25,
-          "raw_brier": 0.1988404855813953,
-          "ece": 0.050248372093023276,
-          "log_loss": 0.5671727656234044,
-          "n": 430.0
+          "brier": 0.2011545968484017,
+          "reliability": 0.0034966599633144426,
+          "resolution": 0.041433421139604146,
+          "uncertainty": 0.23909135802469136,
+          "raw_brier": 0.2012218113333333,
+          "ece": 0.04776933333333333,
+          "log_loss": 0.5729872894816259,
+          "n": 225.0
         },
         "murphy_fused": {
-          "brier": 0.2000020353073708,
-          "reliability": 0.0014824384684634213,
-          "resolution": 0.05148040316109261,
-          "uncertainty": 0.25,
-          "raw_brier": 0.19934521841482186,
-          "ece": 0.02942324325926217,
-          "log_loss": 0.5694676138213971,
-          "n": 430.0
+          "brier": 0.20226718099080235,
+          "reliability": 0.002105215010654601,
+          "resolution": 0.038929392044543557,
+          "uncertainty": 0.23909135802469136,
+          "raw_brier": 0.20169836022540089,
+          "ece": 0.032002742370291,
+          "log_loss": 0.575221725431439,
+          "n": 225.0
         },
         "mean_clv": null,
         "blocking_reasons": [
-          "BOOTSTRAP_95_CI_NOT_STRICTLY_POSITIVE (ci=[-0.005220, 0.001813], mean=-0.002295)",
-          "DIEBOLD_MARIANO_NOT_SIGNIFICANT (dm_z=-1.2757, p_two=0.2021)",
-          "FUSED_BRIER_NOT_IMPROVED (0.199345 >= 0.198840)"
+          "BOOTSTRAP_95_CI_NOT_STRICTLY_POSITIVE (ci=[-0.005157, 0.001890], mean=-0.002234)",
+          "DIEBOLD_MARIANO_NOT_SIGNIFICANT (dm_z=-1.2547, p_two=0.2096)",
+          "FUSED_BRIER_NOT_IMPROVED (0.201698 >= 0.201222)",
+          "FUSED_ECE_ABOVE_0.03 (0.03200 > 0.03)"
         ]
       },
       "NCAAF": {
         "status": "EXPERIMENTAL_SHADOW",
         "promotion_eligible": false,
         "sport": "NCAAF",
-        "n_samples": 486,
+        "n_samples": 265,
         "min_oos_samples": 150,
         "n_date_clusters": 8,
-        "mean_log_loss_improvement": 0.014512007458293178,
-        "dm_z": 7.714961701013725,
-        "dm_se": 0.0018810213220353822,
-        "dm_p_two_sided": 1.2101856795688161e-14,
-        "dm_p_one_sided": 6.0509283978440804e-15,
+        "mean_log_loss_improvement": 0.012180274298279723,
+        "dm_z": 7.730774898969327,
+        "dm_se": 0.0015755567142310156,
+        "dm_p_two_sided": 1.0689389263563743e-14,
+        "dm_p_one_sided": 5.3446946317818716e-15,
         "bootstrap_ci_95": [
-          0.009145110626986792,
-          0.018059308133734006
+          0.0078065467995432295,
+          0.015156878565480078
         ],
         "murphy_market": {
-          "brier": 0.2689871998948612,
-          "reliability": 0.02907155863571951,
-          "resolution": 0.010084358740858378,
-          "uncertainty": 0.25,
-          "raw_brier": 0.2690377747325102,
-          "ece": 0.13457942386831276,
-          "log_loss": 0.7602522206620339,
-          "n": 486.0
+          "brier": 0.2674690671483666,
+          "reliability": 0.02588590032301453,
+          "resolution": 0.007815195581198251,
+          "uncertainty": 0.24939836240655036,
+          "raw_brier": 0.26792627735849056,
+          "ece": 0.1224354716981132,
+          "log_loss": 0.7556215214027578,
+          "n": 265.0
         },
         "murphy_fused": {
-          "brier": 0.2653240341174597,
-          "reliability": 0.02286152542322386,
-          "resolution": 0.00753749130576411,
-          "uncertainty": 0.25,
-          "raw_brier": 0.2662673786632186,
-          "ece": 0.12248243736659918,
-          "log_loss": 0.7457402132037406,
-          "n": 486.0
+          "brier": 0.267018542751253,
+          "reliability": 0.018417761264911472,
+          "resolution": 0.0007975809202088755,
+          "uncertainty": 0.24939836240655036,
+          "raw_brier": 0.2657196521918306,
+          "ece": 0.08059439120931347,
+          "log_loss": 0.7434412471044782,
+          "n": 265.0
         },
         "mean_clv": null,
         "blocking_reasons": [
-          "FUSED_ECE_ABOVE_0.03 (0.12248 > 0.03)"
+          "FUSED_ECE_ABOVE_0.03 (0.08059 > 0.03)"
         ]
       },
       "NFL": {
         "status": "EXPERIMENTAL_SHADOW",
         "promotion_eligible": false,
         "sport": "NFL",
-        "n_samples": 102,
+        "n_samples": 60,
         "min_oos_samples": 120,
         "n_date_clusters": 6,
-        "mean_log_loss_improvement": 0.000836123347498378,
-        "dm_z": 0.3718626663012696,
-        "dm_se": 0.002248473491073668,
-        "dm_p_two_sided": 0.7099951029405095,
-        "dm_p_one_sided": 0.35499755147025475,
+        "mean_log_loss_improvement": 0.0016167034997571989,
+        "dm_z": 0.7145722114027289,
+        "dm_se": 0.0022624774290950335,
+        "dm_p_two_sided": 0.4748734208302176,
+        "dm_p_one_sided": 0.2374367104151088,
         "bootstrap_ci_95": [
-          -0.005153976876569187,
-          0.005697497287334291
+          -0.004111242350767048,
+          0.006010861036555817
         ],
         "murphy_market": {
-          "brier": 0.24085930578049775,
-          "reliability": 0.005203884191572283,
-          "resolution": 0.014344578411074576,
-          "uncertainty": 0.25,
-          "raw_brier": 0.2429116541176471,
-          "ece": 0.05941176470588237,
-          "log_loss": 0.6796772453693587,
-          "n": 102.0
+          "brier": 0.24228618453214287,
+          "reliability": 0.004032216278174604,
+          "resolution": 0.007301587301587302,
+          "uncertainty": 0.24555555555555555,
+          "raw_brier": 0.2440684708333333,
+          "ece": 0.04313166666666665,
+          "log_loss": 0.6818850414285215,
+          "n": 60.0
         },
         "murphy_fused": {
-          "brier": 0.24510258851480585,
-          "reliability": 0.004161211964185671,
-          "resolution": 0.009058623449379752,
-          "uncertainty": 0.25,
-          "raw_brier": 0.24268452938605511,
-          "ece": 0.053811929484882504,
-          "log_loss": 0.6788411220218601,
-          "n": 102.0
+          "brier": 0.24497738994249849,
+          "reliability": 0.001458871423979945,
+          "resolution": 0.0020370370370370373,
+          "uncertainty": 0.24555555555555555,
+          "raw_brier": 0.24341602398292447,
+          "ece": 0.03435891807993021,
+          "log_loss": 0.6802683379287642,
+          "n": 60.0
         },
         "mean_clv": null,
         "blocking_reasons": [
-          "INSUFFICIENT_OOS_SAMPLES (102 < 120 for NFL)",
-          "BOOTSTRAP_95_CI_NOT_STRICTLY_POSITIVE (ci=[-0.005154, 0.005697], mean=0.000836)",
-          "DIEBOLD_MARIANO_NOT_SIGNIFICANT (dm_z=0.3719, p_two=0.7100)",
-          "FUSED_ECE_ABOVE_0.03 (0.05381 > 0.03)"
+          "INSUFFICIENT_OOS_SAMPLES (60 < 120 for NFL)",
+          "BOOTSTRAP_95_CI_NOT_STRICTLY_POSITIVE (ci=[-0.004111, 0.006011], mean=0.001617)",
+          "DIEBOLD_MARIANO_NOT_SIGNIFICANT (dm_z=0.7146, p_two=0.4749)",
+          "FUSED_ECE_ABOVE_0.03 (0.03436 > 0.03)"
         ]
       },
       "NHL": {
         "status": "EXPERIMENTAL_SHADOW",
         "promotion_eligible": false,
         "sport": "NHL",
-        "n_samples": 708,
+        "n_samples": 355,
         "min_oos_samples": 150,
         "n_date_clusters": 15,
-        "mean_log_loss_improvement": 0.00914300514729874,
-        "dm_z": 2.3407528854852715,
-        "dm_se": 0.00390601041399689,
-        "dm_p_two_sided": 0.019244900267422094,
-        "dm_p_one_sided": 0.009622450133711047,
+        "mean_log_loss_improvement": 0.007613060851744503,
+        "dm_z": 2.8383888826192787,
+        "dm_se": 0.0026821768145875538,
+        "dm_p_two_sided": 0.004534190339423767,
+        "dm_p_one_sided": 0.0022670951697118837,
         "bootstrap_ci_95": [
-          0.0023467373594114153,
-          0.01681838051122005
+          0.0030283262800381693,
+          0.01326385147545745
         ],
         "murphy_market": {
-          "brier": 0.25386977459388577,
-          "reliability": 0.015782931473176855,
-          "resolution": 0.01191315687929107,
-          "uncertainty": 0.25,
-          "raw_brier": 0.25324306429378535,
-          "ece": 0.07168531073446326,
-          "log_loss": 0.7157892665469866,
-          "n": 708.0
+          "brier": 0.253798334680022,
+          "reliability": 0.015630723855089408,
+          "resolution": 0.008815130694607211,
+          "uncertainty": 0.24698274151953975,
+          "raw_brier": 0.2530282626760563,
+          "ece": 0.07029830985915492,
+          "log_loss": 0.7153108032634165,
+          "n": 355.0
         },
         "murphy_fused": {
-          "brier": 0.25090560069591744,
-          "reliability": 0.016708831789370958,
-          "resolution": 0.01580323109345347,
-          "uncertainty": 0.25,
-          "raw_brier": 0.2516091239152026,
-          "ece": 0.08771758903795451,
-          "log_loss": 0.7066462613996879,
-          "n": 708.0
+          "brier": 0.25192995474864943,
+          "reliability": 0.01786396219520953,
+          "resolution": 0.01291674896609987,
+          "uncertainty": 0.24698274151953975,
+          "raw_brier": 0.2515803050613328,
+          "ece": 0.08531614763079523,
+          "log_loss": 0.7076977424116719,
+          "n": 355.0
         },
         "mean_clv": null,
         "blocking_reasons": [
-          "FUSED_ECE_ABOVE_0.03 (0.08772 > 0.03)"
+          "FUSED_ECE_ABOVE_0.03 (0.08532 > 0.03)"
         ]
       }
     }
@@ -327,7 +308,10 @@
     "paired_oos_source": "intelligence/intel_plus_2026_11_27/engines/train_devig.jsonl",
     "holdout_cutoff": "date > 20261110",
     "n_train": 4118,
-    "n_oos_holdout": 2386,
+    "n_holdout_raw_sides": 2386,
+    "n_oos_holdout": 1255,
+    "one_candidate_per_game_market": true,
+    "sign_crossing_odds_converted_from_implied": 173,
     "zero_synthetic_market_fair_or_dates": true
   },
   "legacy_unpaired_calibration_slice": {

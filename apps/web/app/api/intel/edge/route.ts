@@ -4,6 +4,7 @@
  * (120/min GET with 60s CDN cache; 20/min POST), 50-row x 25-book input cap, 8x max
  * sidecar concurrency, 5s AbortController timeout, and strict 503 fail-closed liveness.
  */
+import { createHash, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { clientIp, consumeRateLimit } from "@/lib/api/rate-limit";
 import {
@@ -18,6 +19,34 @@ const MAX_EDGE_ROWS = 50;
 const SIDECAR_TIMEOUT_MS = 5_000;
 const MAX_CONCURRENT_QUOTES = 8;
 const GET_CACHE_HEADER = "public, s-maxage=60, stale-while-revalidate=120";
+
+function timingSafeMatches(presented: string, expected: string): boolean {
+  const a = createHash("sha256").update(presented, "utf8").digest();
+  const b = createHash("sha256").update(expected, "utf8").digest();
+  return timingSafeEqual(a, b);
+}
+
+function verifyApiKey(req: NextRequest): { ok: true; authenticated: boolean } | { ok: false } {
+  const headerKey = req.headers.get("x-api-key")?.trim() ?? null;
+  const authHeader = req.headers.get("authorization");
+  const bearerKey = authHeader?.match(/^Bearer\s+(.+)$/i)?.[1]?.trim() ?? null;
+  const presented = headerKey || bearerKey;
+  const requireKey = process.env["GSE_INTEL_REQUIRE_API_KEY"] === "true";
+  const secrets = [
+    process.env["GSE_INTEL_API_KEY"]?.trim(),
+    process.env["CRON_SECRET"]?.trim(),
+    process.env["CRON_SECRET_PREVIOUS"]?.trim(),
+  ].filter((s): s is string => Boolean(s));
+
+  if (!presented) {
+    return requireKey ? { ok: false } : { ok: true, authenticated: false };
+  }
+  if (secrets.length === 0) {
+    return { ok: false };
+  }
+  const matched = secrets.some((s) => timingSafeMatches(presented, s));
+  return matched ? { ok: true, authenticated: true } : { ok: false };
+}
 
 type DevigMethod = "shin" | "power" | "multiplicative";
 
@@ -79,9 +108,14 @@ function resolveMlSidecarBaseUrl(): string | null {
 }
 
 function validateAmericanOdds(value: unknown, field: string): number {
-  if (typeof value !== "number" || !Number.isInteger(value) || (value > -100 && value < 100)) {
+  if (
+    typeof value !== "number" ||
+    !Number.isInteger(value) ||
+    (value > -100 && value < 100) ||
+    Math.abs(value) > 100_000
+  ) {
     throw new InvalidQuoteInputError(
-      `${field} must be an integer American price <= -100 or >= +100`,
+      `${field} must be an integer American price in [-100000, -100] or [100, 100000]`,
     );
   }
   return value;
@@ -217,10 +251,7 @@ function parseRequestRows(payload: unknown): NormalizedEdgeRequestRow[] {
       };
     });
 
-    const hold =
-      typeof r["hold"] === "number" && Number.isFinite(r["hold"]) && r["hold"] >= 0 && r["hold"] <= 0.3
-        ? r["hold"]
-        : 0.05;
+    const hold = parseOptionalBoundedFloat(r["hold"], `row[${idx}].hold`, 0, 0.3) ?? 0.05;
 
     const moneyPct = parseOptionalBoundedFloat(
       r["moneyPct"] ?? r["money_pct"],
@@ -245,6 +276,15 @@ function parseRequestRows(payload: unknown): NormalizedEdgeRequestRow[] {
     if (moneyGapRaw !== undefined && moneyGapRaw !== null) {
       if (typeof moneyGapRaw !== "number" || !Number.isFinite(moneyGapRaw) || Math.abs(moneyGapRaw) > 100) {
         throw new InvalidQuoteInputError(`Row ${idx} moneyGap must be finite within [-100, 100]`);
+      }
+      if (
+        moneyPct !== undefined &&
+        ticketPct !== undefined &&
+        Math.abs(moneyPct - ticketPct - moneyGapRaw) > 1e-6
+      ) {
+        throw new InvalidQuoteInputError(
+          `Row ${idx} conflicting money_pct - ticket_pct vs moneyGap`,
+        );
       }
       moneyGap = moneyGapRaw;
     } else if (moneyPct !== undefined && ticketPct !== undefined) {
@@ -356,45 +396,15 @@ async function quoteBookViaSidecar(
     );
   }
 
-  let body: SidecarQuoteBody | null = null;
-  if (res.ok) {
-    body = (await res.json().catch(() => null)) as SidecarQuoteBody | null;
-  }
-
-  // Fallback for legacy sidecar schema (`fair_prob` / `posted_odds`) when canonical fields are unparsed
-  if (
-    res.status === 422 ||
-    (res.ok && (!body || typeof body.edge !== "number" || typeof body.ev !== "number"))
-  ) {
-    const legacyPayload: Record<string, unknown> = {
-      ...(row.fairProb !== undefined ? { fair_prob: row.fairProb } : {}),
-      ...(row.twoWayOdds !== undefined ? { two_way_odds: row.twoWayOdds } : {}),
-      posted_odds: bookEntry.postedOdds,
-      hold: row.hold,
-      money_gap: row.moneyGap,
-    };
-    let fallbackRes: Response;
-    try {
-      fallbackRes = await postSidecarQuoteWithTimeout(endpoint, legacyPayload);
-    } catch (err) {
-      throw new SidecarUnavailableError(
-        err instanceof Error ? err.message : "pricing sidecar unreachable",
-      );
-    }
-    if (fallbackRes.status === 422 || fallbackRes.status === 400) {
-      const detail = await fallbackRes.text().catch(() => "invalid quote parameters");
-      throw new InvalidQuoteInputError(detail);
-    }
-    if (!fallbackRes.ok) {
-      throw new SidecarUnavailableError(`pricing sidecar HTTP ${fallbackRes.status}`);
-    }
-    body = (await fallbackRes.json().catch(() => null)) as SidecarQuoteBody | null;
-  } else if (res.status === 400) {
+  if (res.status === 422 || res.status === 400) {
     const detail = await res.text().catch(() => "invalid quote parameters");
     throw new InvalidQuoteInputError(detail);
-  } else if (!res.ok) {
+  }
+  if (!res.ok) {
     throw new SidecarUnavailableError(`pricing sidecar HTTP ${res.status}`);
   }
+
+  const body = (await res.json().catch(() => null)) as SidecarQuoteBody | null;
 
   if (
     !body ||
@@ -511,15 +521,30 @@ function toNormalizedFromSlate(inputs: readonly IntelSlateBookInput[]): Normaliz
 }
 
 export async function GET(req: NextRequest): Promise<NextResponse> {
-  const rl = consumeRateLimit("api:intel:edge:get", clientIp(req), 120, 60_000);
-  if (!rl.ok) {
+  const apiKeyAuth = verifyApiKey(req);
+  if (!apiKeyAuth.ok) {
     return NextResponse.json(
-      { error: "rate_limited" },
+      { error: "unauthorized" },
       {
-        status: 429,
-        headers: { "Retry-After": String(rl.retryAfterSec), "Cache-Control": "no-store" },
+        status: 401,
+        headers: {
+          "WWW-Authenticate": 'Bearer realm="GSE Intel API"',
+          "Cache-Control": "no-store",
+        },
       },
     );
+  }
+  if (!apiKeyAuth.authenticated) {
+    const rl = consumeRateLimit("api:intel:edge:get", clientIp(req), 120, 60_000);
+    if (!rl.ok) {
+      return NextResponse.json(
+        { error: "rate_limited" },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rl.retryAfterSec), "Cache-Control": "no-store" },
+        },
+      );
+    }
   }
 
   const sportRaw = req.nextUrl.searchParams.get("sport") ?? "all";
@@ -563,15 +588,30 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
 }
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
-  const rl = consumeRateLimit("api:intel:edge:post", clientIp(req), 20, 60_000);
-  if (!rl.ok) {
+  const apiKeyAuth = verifyApiKey(req);
+  if (!apiKeyAuth.ok) {
     return NextResponse.json(
-      { error: "rate_limited" },
+      { error: "unauthorized" },
       {
-        status: 429,
-        headers: { "Retry-After": String(rl.retryAfterSec), "Cache-Control": "no-store" },
+        status: 401,
+        headers: {
+          "WWW-Authenticate": 'Bearer realm="GSE Intel API"',
+          "Cache-Control": "no-store",
+        },
       },
     );
+  }
+  if (!apiKeyAuth.authenticated) {
+    const rl = consumeRateLimit("api:intel:edge:post", clientIp(req), 20, 60_000);
+    if (!rl.ok) {
+      return NextResponse.json(
+        { error: "rate_limited" },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rl.retryAfterSec), "Cache-Control": "no-store" },
+        },
+      );
+    }
   }
 
   let payload: unknown;

@@ -50,7 +50,7 @@ Executed via [orthogonal_equation_pruner.py](file:///C:/Users/Garrett/Sports-wor
 - **Result:** **`promoted_count = 0`**, **`quarantined_count = 12`**, **`watch_tier_t_gt_1_5 = []`**.
   - Top mechanism (`mech_total_weather_interaction`): `oos_brier_delta = -0.000616`, `hlz_t_stat = +0.8814`, `51.75%` ATS (`-1.20%` ROI at `-110`).
   - All other 11 static mechanism groups range from `hlz_t_stat = +0.1063` down to `-1.9919`.
-- **Runtime Enforcement:** Because `0` static box-score equation groups clear `t >= 3.0` over closing spreads, `compute_promoted_orthogonal_residual()` returns **`delta_logit = 0.0`** cleanly while exposing audited diagnostics inside `build_week12_sunday_sniper_card.py` — proving AGENTS.md's *REASONING DOCTRINE* mathematically.
+- **Runtime Enforcement:** Because `0` static box-score equation groups clear `t >= 3.0` over closing spreads, `compute_promoted_orthogonal_residual()` returns **`delta_logit = 0.0`** cleanly while exposing audited diagnostics inside `build_week12_sunday_sniper_card.py` - proving AGENTS.md's *REASONING DOCTRINE* mathematically.
 
 ---
 
@@ -61,8 +61,8 @@ Hermes's live run on `intel/2026-11-27-plus` (`110` changed files, `+10,058/-0`)
 1. **`LEADLAG` Gap Closed (`cross_venue_ladder_join.py`):** Resolves all 9 failed join attempts by canonicalizing `YYYY-MM-DD|AWAY@HOME` team aliases (`LA/LAR`, `WSH/WAS`), mapping both Kalshi integer team-keyed rungs and Polymarket half-point favorite rungs onto unified signed home spread `h`, applying key-number push mass (`3`: `9.2%`, `7`: `6.4%`), and deducting Kalshi `ceil(0.07*P*(1-P))` fees.
 2. **1-Week Prop Holdout Gap Closed:** Replaced by `21,902`-leg `2023-2026` real NFLverse Hurdle-Gamma OOS backtest above.
 3. **BLOCKING PR #1310 HYGIENE ALERTS (DO NOT MERGE UNTIL CLEANED):**
-   - `intel/2026-11-27-plus/engines/ud_cookies.txt` — live session cookie file tracked in PR #1310 (`Rule 97` violation).
-   - `intel/2026-11-27-plus/engines/tape.db-journal` — uncleaned SQLite rollback journal tracked in PR #1310 (`Rule 97` violation).
+   - `intel/2026-11-27-plus/engines/ud_cookies.txt` - live session cookie file tracked in PR #1310 (`Rule 97` violation).
+   - `intel/2026-11-27-plus/engines/tape.db-journal` - uncleaned SQLite rollback journal tracked in PR #1310 (`Rule 97` violation).
 
 ---
 

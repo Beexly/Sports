@@ -286,5 +286,21 @@ describe("Double-opt-in referral ladder & anti-fraud gates", () => {
         expect(confirmBody.reason).toBe("ip_velocity_cap_exceeded");
       }
     }
+
+    // 5. Unattributed CRON_SECRET callback (no prior pending invite for that referrer/referee pair and no refereeIp) returns 422
+    const unattributedCron = await POST(
+      new NextRequest("http://localhost/api/referrals", {
+        method: "POST",
+        headers: { authorization: "Bearer ref-cron-secret" },
+        body: JSON.stringify({
+          referrerEmail: "wrong_referrer@example.com",
+          refereeEmail: "friend_pending@example.com",
+          emailVerified: true,
+        }),
+      }),
+    );
+    expect(unattributedCron.status).toBe(422);
+    const unattrBody = await unattributedCron.json();
+    expect(unattrBody.reason).toBe("missing_referee_ip_attribution");
   });
 });

@@ -59,7 +59,7 @@ describe("POST /api/ingest (GSE_FIXES S1)", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-11-28T09:15:00Z"));
     const sleepBlocked = await POST(
-      new NextRequest("http://localhost/api/ingest?pack=core", {
+      new NextRequest("http://localhost/api/ingest?pack=core&force=1", {
         method: "POST",
         headers: { authorization: "Bearer ingest-secret-token" },
       }),
@@ -95,6 +95,7 @@ describe("POST /api/ingest (GSE_FIXES S1)", () => {
     expect(body.pack).toBe("core");
     expect(body.rows).toBeGreaterThan(0);
     expect(typeof body.ms).toBe("number");
+    expect(body.manifestSha256).toMatch(/^[a-f0-9]{64}$/);
   });
 });
 
@@ -285,6 +286,46 @@ describe("/api/intel/edge (TASK-108 Step 3)", () => {
       }),
     );
     expect(capRes.status).toBe(400);
+
+    const invalidHold = await POST(
+      new NextRequest("http://localhost/api/intel/edge", {
+        method: "POST",
+        body: JSON.stringify({
+          sport: "nba",
+          market: "moneyline",
+          side: "home",
+          fair: 0.55,
+          hold: 0.85,
+          books: [{ book: "b", postedOdds: -105 }],
+        }),
+      }),
+    );
+    expect(invalidHold.status).toBe(400);
+
+    const conflictingSplitGap = await POST(
+      new NextRequest("http://localhost/api/intel/edge", {
+        method: "POST",
+        body: JSON.stringify({
+          sport: "nba",
+          market: "moneyline",
+          side: "home",
+          fair: 0.55,
+          money_pct: 70,
+          ticket_pct: 40,
+          moneyGap: -10,
+          books: [{ book: "b", postedOdds: -105 }],
+        }),
+      }),
+    );
+    expect(conflictingSplitGap.status).toBe(400);
+
+    vi.stubEnv("GSE_INTEL_API_KEY", "valid-intel-key");
+    const badApiKey = await GET(
+      new NextRequest("http://localhost/api/intel/edge?sport=nba", {
+        headers: { "x-api-key": "wrong-key" },
+      }),
+    );
+    expect(badApiKey.status).toBe(401);
   });
 });
 

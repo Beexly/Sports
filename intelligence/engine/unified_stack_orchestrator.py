@@ -641,7 +641,7 @@ def evaluate_v6_calibrated_fusion_and_prop_guard(
         sb_cal = SportsbookTwoWayPropCalibrator(settled_boxscore_n=int(settled_boxscore_n))
         p_dist_cal = sb_cal.calibrate(p_dist_raw, market_family="SPORTSBOOK_TWO_WAY")
         prop_cal_mode = sb_cal.mode
-        if prop_hold is not None and float(prop_hold) > 0.0 and abs(p_dist_cal - float(p_market_shin)) < 0.0409:
+        if prop_hold is not None and float(prop_hold) > 0.0 and (p_dist_cal - float(p_market_shin)) < 0.0409:
             warnings.append("RULE_113_PROP_EDGE_INSIDE_PINNACLE_409_HOLD")
             vetoes.append("RULE_113_PROP_EDGE_INSIDE_PINNACLE_409_HOLD")
         if include_raw_model_edge:

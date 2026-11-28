@@ -90,8 +90,27 @@ def test_offer_ev_python_ts_parity_and_canonical_spine_rules_113_116():
     assert casino35 is not None and casino35["hold_used"] == 0.045 and casino35["ev_per_100"] == -87.5
     dep_qual = estimate_offer_ev_py("Deposit $500 to get a $100 bonus")
     assert dep_qual is not None and dep_qual["bonus_usd"] == 100.0
+    dep_range = estimate_offer_ev_py("Deposit between $10 and $1,000 to get a $100 bonus")
+    assert dep_range is not None and dep_range["bonus_usd"] == 100.0
+    wager_after = estimate_offer_ev_py("$500 bonus, wager 35x")
+    assert wager_after is not None and wager_after["rollover"] == 35 and wager_after["verdict"] == "avoid"
+    multi_roll = estimate_offer_ev_py("$500 bonus: deposit 0x rollover, bonus 20x rollover")
+    assert multi_roll is not None and multi_roll["rollover"] == 20 and multi_roll["verdict"] == "avoid"
     suffix_qual = estimate_offer_ev_py("$50 bonus with a $100 deposit")
     assert suffix_qual is not None and suffix_qual["bonus_usd"] == 50.0
+
+    from intelligence.engine import evaluate_v6_calibrated_fusion_and_prop_guard
+
+    neg_edge_prop = evaluate_v6_calibrated_fusion_and_prop_guard(
+        p_market_shin=0.58,
+        p_dist_raw=0.45,
+        fusion_weight=0.35,
+        starter_confirmed=True,
+        market_family="SPORTSBOOK_TWO_WAY",
+        settled_boxscore_n=100,
+        prop_hold=0.045,
+    )
+    assert "RULE_113_PROP_EDGE_INSIDE_PINNACLE_409_HOLD" in neg_edge_prop["vetoes"]
 
     blocked = evaluate_play_on_canonical_spine({
         "game_id": "2026_12_NE_LAC",
@@ -113,3 +132,4 @@ def test_offer_ev_python_ts_parity_and_canonical_spine_rules_113_116():
     assert "RULE_114_DEVIGGED_FAIR_ATTRIBUTION_AND_PERSPORT_CALIBRATION_VETO" in vetoes
     assert "RULE_115_DFS_PORTFOLIO_MAX_OVERLAP_EXCEEDED_VETO" in vetoes
     assert "RULE_116_SINGLE_BOOK_UNSHOPPED_NHL_NBA_VETO" in vetoes
+

@@ -1,4 +1,6 @@
-# AUDIT_AGENT - Falsifiable Bundle & Pricing Desk Verification (2026-11-28)
+# AUDIT_AGENT - Wave-C Open PR & 5,852-Snapshot Verification Addendum (2026-11-28)
+
+> **Scope Note:** The canonical pre-code `AGENT_BRIEF.md` Part-1 bundle audit committed prior to any code edits (`7ddd7bebd`) lives at `docs/data-sources/research/2026-11-27/intel-plus/AUDIT_AGENT.md` (`3,508` initial / `6,504` expanded de-vigged corpora). This `2026-11-28` addendum records the intermediate `5,852`-row corpus check and the `TASK-108` Step-1 open-PR suite verification (`Beexly/gse-ml-service#1` @ `e288bd6` and `Beexly/Sports#1311` @ `6f6da2012`).
 
 Audited `origin/intel/2026-11-27-plus` (`63d2209d3`), `Beexly/Sports#1311` (`6f6da2012` on `feat/offer-economics`), and `Beexly/gse-ml-service#1` (`e288bd6` on `feat/pricing-desk`) prior to code modifications.
 

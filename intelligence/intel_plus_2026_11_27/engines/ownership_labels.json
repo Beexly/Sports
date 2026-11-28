@@ -1,49 +1,49 @@
 {
-  "source_provenance": "docs/dfs/research/2026-10-01/full-tables/cmain7-tnf-ownership-proj-vs-actual.csv",
+  "source_csv": "docs/dfs/research/2026-10-01/full-tables/cmain7-tnf-ownership-proj-vs-actual.csv",
   "live_unauthenticated_dk_export_status": "HTTP_401_SESSION_COOKIE_REQUIRED",
-  "player_count": 6,
-  "players": {
-    "Harold Fannin": {
+  "players_count": 6,
+  "labels": [
+    {
       "player": "Harold Fannin",
-      "position": "FLEX",
+      "position": "",
       "ownership_pct": 55.5,
       "fpts": null,
-      "source": "dk_pct_drafted_column"
+      "source": "actual_ownership_pct_column"
     },
-    "Denzel Boston": {
+    {
       "player": "Denzel Boston",
-      "position": "FLEX",
+      "position": "",
       "ownership_pct": 31.9,
       "fpts": null,
-      "source": "dk_pct_drafted_column"
+      "source": "actual_ownership_pct_column"
     },
-    "Deshaun Watson": {
+    {
       "player": "Deshaun Watson",
-      "position": "FLEX",
+      "position": "",
       "ownership_pct": 70.5,
       "fpts": null,
-      "source": "dk_pct_drafted_column"
+      "source": "actual_ownership_pct_column"
     },
-    "DK Metcalf": {
+    {
       "player": "DK Metcalf",
-      "position": "FLEX",
+      "position": "",
       "ownership_pct": 33.7,
       "fpts": null,
-      "source": "dk_pct_drafted_column"
+      "source": "actual_ownership_pct_column"
     },
-    "Michael Pittman": {
+    {
       "player": "Michael Pittman",
-      "position": "FLEX",
+      "position": "",
       "ownership_pct": 19.5,
       "fpts": null,
-      "source": "dk_pct_drafted_column"
+      "source": "actual_ownership_pct_column"
     },
-    "Andre Szmyt": {
+    {
       "player": "Andre Szmyt",
-      "position": "FLEX",
+      "position": "",
       "ownership_pct": 21.5,
       "fpts": null,
-      "source": "dk_pct_drafted_column"
+      "source": "actual_ownership_pct_column"
     }
-  }
+  ]
 }

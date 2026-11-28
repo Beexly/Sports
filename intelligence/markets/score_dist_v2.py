@@ -343,8 +343,8 @@ def nhl_regulation_ot_eng_matrix(
     lam_away: float,
     alpha_nb: float = 0.08,
     rho: float = -0.05,
-    p_eng_lead1: float = 0.30,
-    p_tie_lead1: float = 0.15,
+    p_eng_lead1: float = 0.28,
+    p_tie_lead1: float = 0.24,
     p_eng_lead2: float = 0.12,
     goalie_gsax_home: float = 0.0,
     goalie_gsax_away: float = 0.0,
@@ -364,7 +364,8 @@ def nhl_regulation_ot_eng_matrix(
     eff_lam_home = max(0.40, float(lam_home) - gsax_a)
     eff_lam_away = max(0.40, float(lam_away) - gsax_h)
 
-    # Stage A: Regulation joint matrix with NB2 marginals and Dixon-Coles low-score rho
+    # Stage A: Pre-pull regulation joint matrix with NB2 marginals, Dixon-Coles low-score rho,
+    # and NHL 5v5 score-effects parity compression on multi-goal ties (2-2..5-5).
     pmf_h = np.array([nb2_pmf(k, eff_lam_home, alpha_nb) for k in range(max_goals + 1)], dtype=np.float64)
     pmf_a = np.array([nb2_pmf(k, eff_lam_away, alpha_nb) for k in range(max_goals + 1)], dtype=np.float64)
     pmf_h /= np.sum(pmf_h)
@@ -375,14 +376,20 @@ def nhl_regulation_ot_eng_matrix(
     reg[1, 0] *= max(0.0, 1.0 + eff_lam_away * float(rho))
     reg[0, 1] *= max(0.0, 1.0 + eff_lam_home * float(rho))
     reg[1, 1] *= max(0.0, 1.0 - float(rho))
+    for k_tie in range(2, min(6, max_goals + 1)):
+        reg[k_tie, k_tie] *= 1.18
     reg /= np.sum(reg)
 
+    # Stage B: Exact Game-End Transition Operator T_end on [0..max_goals+3, 0..max_goals+3].
+    # Note: 6v5 goalie-pull tying goals (p_tie_lead1 on |diff| == 1) occur BEFORE 60:00 expires,
+    # converting regulation 1-goal leads into 60-minute regulation draws (OT/SO)!
     r_idx, c_idx = np.indices(reg.shape)
-    p_reg_home = float(np.sum(reg[r_idx > c_idx]))
-    p_reg_draw = float(np.sum(reg[r_idx == c_idx]))
-    p_reg_away = float(np.sum(reg[r_idx < c_idx]))
+    reg_diff = r_idx - c_idx
+    tie_pull = float(p_tie_lead1)
+    p_reg_home = float(np.sum(reg[reg_diff >= 2]) + (1.0 - tie_pull) * np.sum(reg[reg_diff == 1]))
+    p_reg_draw = float(np.sum(reg[reg_diff == 0]) + tie_pull * np.sum(reg[np.abs(reg_diff) == 1]))
+    p_reg_away = float(np.sum(reg[reg_diff <= -2]) + (1.0 - tie_pull) * np.sum(reg[reg_diff == -1]))
 
-    # Stage B: Exact Game-End Transition Operator T_end on [0..max_goals+3, 0..max_goals+3]
     g_dim = max_goals + 4
     final_matrix = np.zeros((g_dim, g_dim), dtype=np.float64)
     p_ot_h = _sigmoid(0.35 * (eff_lam_home - eff_lam_away))
@@ -563,13 +570,13 @@ def nba_pace_ot_dist(
 
     p_home_ml = float(np.sum(m_probs[margins > 0]))
 
-    # Close-game late-foul (+1.8) + OT (p_ot_close * 19.5) total tail adjustment
+    # Close-game late-foul (+1.8) + OT (p_ot_close * 14.5) total tail adjustment
     is_close = abs(float(mu_margin)) <= 6.0
     late_foul_bump = 1.8 if is_close else 0.0
     p_ot_eff = float(p_ot_close) if is_close else 0.0
 
     mu_reg_tot = float(mu_total) + late_foul_bump
-    mu_ot_tot = mu_reg_tot + 19.5
+    mu_ot_tot = mu_reg_tot + 14.5
     sigma_ot_tot = math.sqrt(sigma_eff ** 2 + 6.0 ** 2)
 
     totals = np.arange(100, 341, dtype=np.int64)

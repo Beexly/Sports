@@ -24,7 +24,7 @@ Per `.gemini/config/skills/polymarket-hold/SKILL.md` and `.gemini/config/skills/
 
 ---
 
-## 2. Live 13:20 Board & `DEN @ PIT` Convergence (13:16–13:19 CT Snapshot)
+## 2. Live 13:20 Board & `DEN @ PIT` Convergence (13:16-13:19 CT Snapshot)
 
 ### 2.1 Exchange-Ladder Spread Divergences (`hunt.py` vs Caesars Board)
 
@@ -68,9 +68,9 @@ Lopsided Covers consensus splits (`>= 65%` on one side): `ATL +6.5` (`73%`), `IN
 
 ---
 
-## 3. Workstream A–H Synthesis
+## 3. Workstream A-H Synthesis
 
-### Workstream G — Kalshi vs Polymarket Exchange Mechanics (Finished, Delivered)
+### Workstream G - Kalshi vs Polymarket Exchange Mechanics (Finished, Delivered)
 
 Full reference in extracted `EXCHANGE_MECHANICS.md` (37 KB) and `taxonomy.csv` (`17,186` series across `20` categories).
 
@@ -81,11 +81,11 @@ Full reference in extracted `EXCHANGE_MECHANICS.md` (37 KB) and `taxonomy.csv` (
 | **Rounding** | Per-order rounding accumulator (`aligned_change = floor_precision`), rebates excess in target balance increments (`$0.0001` direct / `$0.01` non-direct) | Flat 5 dp per fill, dust `< 0.00001` rounds to zero |
 | **Ticks** | 4 structures (`linear_cent` 1c, `deci_cent` 0.1c, `tapered_deci_cent` 0.1c tails / 1c mid, `center_deci_edge_centi_cent` 0.01c edge / 0.1c body) | Flat per market (`0.001` on `286/300` live sampled, `0.01` on `14/300`; `0.0025` for World Cup) |
 | **Min Size** | `1` contract (`0.01` via `count_fp`), no USD floor | `5` shares (`orderMinSize`) |
-| **Liquidity Incentives** | **LIP** (CFTC filed): pays for **displayed depth share** (`DF^ticks * Size`, normalized per side, two-sided Target Size gate `100 < T < 20,000`, `DF <= 1.00`, `<= $1,000/day`, random 1s snapshots; live sample `$60/7d`, `target_size_fp=1000.00`, `DF=0.5`) | Dual wV rebates (`wV = C * p * (1 - p)`): Maker `3%–15%` (`>=$200k` 30d wV), Taker `10%–60%` (`>=$200k` 30d wV), plus flat daily `clobRewards[]` (`rewardsMinSize=200`, `rewardsMaxSpread=1.5c`) |
+| **Liquidity Incentives** | **LIP** (CFTC filed): pays for **displayed depth share** (`DF^ticks * Size`, normalized per side, two-sided Target Size gate `100 < T < 20,000`, `DF <= 1.00`, `<= $1,000/day`, random 1s snapshots; live sample `$60/7d`, `target_size_fp=1000.00`, `DF=0.5`) | Dual wV rebates (`wV = C * p * (1 - p)`): Maker `3%-15%` (`>=$200k` 30d wV), Taker `10%-60%` (`>=$200k` 30d wV), plus flat daily `clobRewards[]` (`rewardsMinSize=200`, `rewardsMaxSpread=1.5c`) |
 | **Settlement & Disputes** | Structured `settlement_sources[]{name, url}` (`17,173/17,186` series) + falsifiable `rules_primary` + decoy-ruling `rules_secondary` + `contract_terms_url`; per-market `settlement_timer_seconds` (`5s` NBA vs `500s` Fed) + `disputed`/`amended` states | UMA Optimistic Oracle (`$750 pUSD` typical bond, 2h challenge -> DVM token vote) or Chainlink TWAP; `resolutionSource` URL empty on `228/300` live sampled markets |
 | **Taxonomy & Leaked Priors** | `17,186` series (`Sports 4,331`, `Entertainment 2,660`, `Elections 2,652`, `Politics 2,646`, `Financials 1,592`); `100%` binary observed (`scalar` enum unconfirmed live). Public `/series/fee_changes`, `/incentive_programs`, `price_level_structure`, and strike ladders expose CDF & demand maps without auth | Gamma `feeSchedule {exponent, rate, takerOnly, rebateRate}` (`exponent=1` unexercised); `clob.polymarket.com/rebates/current` |
 
-### Workstreams F & H — DraftKings Public JSON Schema & Product Gaps
+### Workstreams F & H - DraftKings Public JSON Schema & Product Gaps
 
 - **F (Public Market Endpoint Observed in Browser Context):**
   - DraftKings live market JSON endpoint captured from page context:
@@ -97,31 +97,31 @@ Full reference in extracted `EXCHANGE_MECHANICS.md` (37 KB) and `taxonomy.csv` (
   - DraftKings DEN@PIT event page includes `Alternate Spread` (text index `8538`), `SGP` (`2065`), `Popular` (`2117`), and a multi-TD scorer ladder (`Nate Adkins 2 TD +14000`, `3 TD +4500`, `4 TD +16000`).
   - Scraped GSE's live sitemap route inventory (`206+` URLs in `H/routes.txt`) and probed 32 target surface paths (`grab.py`: `/props`, `/track`, `/trends`, `/parlay-mri`, `/sgp-projections`, `/optimizer`, `/weather`, `/clv`, `/calibration`, `/bookgrade`, `/vault`, `/stats/compare`, etc.) for competitive feature gap mapping.
 
-### Workstream A — Affiliates & Acquisition Windows
+### Workstream A - Affiliates & Acquisition Windows
 
 - `caesars.com/myrewards/tiers` and `/program/` return HTTP `200` with reachable loyalty tier structure.
-- `underdogsports.com/partner`, `/affiliate`, and `underdogfantasy.com/partners` all return `404` — Underdog manages affiliate acquisition off-platform.
+- `underdogsports.com/partner`, `/affiliate`, and `underdogfantasy.com/partners` all return `404` - Underdog manages affiliate acquisition off-platform.
 - **Dated NC Acquisition Window:** Underdog's own site banner announces **exit from North Carolina sportsbook markets on `2026-12-17`** (`media@underdogsports.com`; Covers commercial desk `advertising@coversmedia.com`, `press@covers.com`).
 
-### Workstream B — House Rules & Cash-Out Disclaimers
+### Workstream B - House Rules & Cash-Out Disclaimers
 
 - Captured 80 KB of **DraftKings Massachusetts House Rules** (last updated `2026-11-18`) containing verbatim cash-out disclaimer:
-  > *"…does not acknowledge or accept any liability whatsoever if the Cash Out functionality is not available"*
+  > *"...does not acknowledge or accept any liability whatsoever if the Cash Out functionality is not available"*
 - FanDuel withdrawal/verification and Caesars T&C pulls were in flight at the 13:19 snapshot.
 
-### Workstream C — Certificate Transparency, DNS & HTTP/WAF Map
+### Workstream C - Certificate Transparency, DNS & HTTP/WAF Map
 
 - Collected CT logs (`crt.sh`, 4.7 MB across 7 apexes: `betus.com.pa`, `covers.com`, `draftkings.com`, `kalshi.com`, `underdogsports.com`, `caesars.com`, `fanduel.com`), DoH DNS (`cloudflare-dns.com`), and response headers:
   - **Caesars (`hz.txt`):** `AmazonS3` + `CloudFront`, HSTS (`max-age=31536000; includeSubDomains; preload`), CSP referencing `*.americanwagering.com`, `*.czrs.io`, `*.awswaf.com`, `*.geocomply.com`, `*.sportradar.com`, `*.betgenius.com`, `*.geniussports.com`.
   - **Covers (`covers_hdrs.txt`):** `Kestrel` + `CloudFront`, CSP explicitly permitting `widgets.kalshi.com/js/kalshi-embed-event.js` and `widgets.polymarket.com/` embeds alongside Sportradar widgets.
   - **BetUS:** Main web sits behind Cloudflare interactive/client-hint challenge (`HTTP/2 403` with `accept-ch:`), confirming intentional WAF enforcement rather than origin misconfiguration.
 
-### Workstream D — Instagram Audience Benchmarks
+### Workstream D - Instagram Audience Benchmarks
 
 - Captured IG meta descriptions: **DraftKings `420K` followers**, **FanDuel `268K` followers**; Covers and BetUS handles resolved.
 - Brand-hygiene gap: `caesarssportsbook` on IG is an inactive `0`-follower shell; Caesars routes active brand presence through `caesarsentertainment`.
 
-### Workstream E — Prop Pricing & Causal Steam Engines (`intelligence/markets/`)
+### Workstream E - Prop Pricing & Causal Steam Engines (`intelligence/markets/`)
 
 - **`props_model.py`** (stdlib-only):
   - Three nested/matched families: `Poisson` (counts), `NegBin` (`Var = lam + alpha * lam^2`, nested Poisson via boundary LRT `fit()`), `NormalDist` (yardage with hard `sd_floor = 8.0`).
@@ -129,15 +129,15 @@ Full reference in extracted `EXCHANGE_MECHANICS.md` (37 KB) and `taxonomy.csv` (
   - Conditional no-push probabilities (`p_over`, `p_under`, `p_push`), four de-vig methods (`shin_devig` default, `multiplicative_devig`, `additive_devig`, `power_devig`), Brier / LogLoss / 10-bin ECE calibration (`calibrate`), and fractional Kelly capped staking (`kelly_stake`).
 - **`move_detect.py`** (stdlib-only + SQLite `quotes`):
   - Causal rolling window (`window_s = 120s`, `vel_window_s = 20s` strictly excluded from baseline so moves do not dilute their own baseline).
-  - Spread-coupled noise floor (`sigma = max(sd, 0.8 * median_spread)`), OLS velocity in bps/sec, order-book imbalance, bounded `0–100` `severity_of` composition, sign + book-side agreement, and per-`(market, direction)` cooldown with `severity_override` for genuine multi-leg steam.
+  - Spread-coupled noise floor (`sigma = max(sd, 0.8 * median_spread)`), OLS velocity in bps/sec, order-book imbalance, bounded `0-100` `severity_of` composition, sign + book-side agreement, and per-`(market, direction)` cooldown with `severity_override` for genuine multi-leg steam.
 - **Provenance & Verification Note:** `https://x0.at/tplk.zip` was refused on local DNS (`192.168.4.1`), so extraction fell back to the 9-part `sourceb.in` bundle, which trimmed `props_model.py` (`22,457` chars), `move_detect.py` (`5,355` chars), and `tests_props.py` (`253` chars in `main()`, while preserving all 47 closed-form `test_*` functions intact). The trimmed tails were reconstructed cleanly in `intelligence/markets/` and verified with `pytest -v intelligence/markets/` (**52 passed**: all 47 intact `tests_props.py` assertions + 5 `move_detect.py` tests) plus `move_detect.py selftest` (`precision=1.0`, `recall=0.8`, `f1=0.8889`). Upstream live full-archive pytest reported `68 passed, 0 failed`.
 
 ---
 
-## 4. Late-Landing A–H Synthesis (`103`-File Benchmark Archive, `13:34 CT`)
+## 4. Late-Landing A-H Synthesis (`103`-File Benchmark Archive, `13:34 CT`)
 
 1. **Caesars vs DraftKings & Covers Acquisition Funnel (`A`, `D`):**
-   - **Caesars:** `128K` Instagram, `63K` X, `17`-member subreddit, no Discord, and an email-capture gate requiring a Caesars Rewards account first — contrasted with **DraftKings' `998K` Discord** and **Covers' `810,221` forum accounts (`123,451,020` posts)** (`r/fanduel`, `r/sportsbook`, `r/draftkingsbets`).
+   - **Caesars:** `128K` Instagram, `63K` X, `17`-member subreddit, no Discord, and an email-capture gate requiring a Caesars Rewards account first - contrasted with **DraftKings' `998K` Discord** and **Covers' `810,221` forum accounts (`123,451,020` posts)** (`r/fanduel`, `r/sportsbook`, `r/draftkingsbets`).
    - **Affiliate Portal Hygiene & Promos:** `BetUS` offers `100%` up to `\$2,000` on each of three deposits (`\$6,000` total, `15`-day cookie); `FanDuel` caps rev-share at `730` days (`partners.fanduel.com` failing TLS, `affiliates.fanduel.com` NXDOMAIN); `Caesars` holds commission `90` days (`unrecognized_name` on portal); `DraftKings` (`25-40%` rev-share) serves affiliate T&Cs via Google Form. Zero canonical live promo-code directory exists across operators (`COVERS350`, `CBSSPORTS2`, `FOXDYW`, `MAX60`, `UDPROMO` remain fragmented per affiliate).
 2. **Payout Ceilings, Cash-Out & Vendor Single Point of Failure (`B`, `C`, `F`):**
    - **Payout Limits (`deep/B/TERMS.md`, customer-safe):** Caesars `\$3M`/day mandatory published payout (`"must pay the published amount regardless of the stated maximum"`), FanDuel `\$1M` (pays then trims overage), DraftKings `\$1.65M` (voids bet at ceiling), BetUS `\$200k` parlay ceiling with no cash-out mechanism. Cash-out is reversible at 4 of 5 sportsbooks; only Kalshi's exit is an irrevocable exchange trade.
@@ -146,4 +146,4 @@ Full reference in extracted `EXCHANGE_MECHANICS.md` (37 KB) and `taxonomy.csv` (
 3. **Model & Exchange Product Constraints (`E`, `G`, `DEN @ PIT` Prop Check):**
    - **Publish Safety (`E`):** NB2 counting model (fitted `alpha`, Poisson nested via boundary LRT) + Shin de-vig is publish-safe; Normal yardage (`sd_floor = 8.0`, prior weight heuristics) and `1 Hz` synthetic detector thresholds require strict empirical holdout validation before live deployment.
    - **Exchange Product (`G`):** `17,023` Kalshi series carry zero maker fee (`M = 0`), Polymarket makers are never charged, and Kalshi's strike ladders form a published CDF suited for a unified `/implied_distribution` research view (strictly offline until rights clearance).
-   - **Black Friday `DEN @ PIT` Kalshi TD Board & DK SGP Check:** Kalshi anytime-TD mids (`Coleman 1+ 0.565`, `1.8%` hold on `724k` vol; `Warren 1+ 0.335`, `3.0%` hold on `354k`; `Waddle 1+ 0.225`, `4.4%` hold) multiply under independence to `0.565 * 0.335 * 0.225 = 4.26%` (**`+2248`** fair odds). DraftKings' `"Anytime TD Superstars"` SGP at **`+2000`** (`4.76%` implied) offers **`-10.6%` EV** relative to `+2248` even before any positive correlation — pass cleanly.
+   - **Black Friday `DEN @ PIT` Kalshi TD Board & DK SGP Check:** Kalshi anytime-TD mids (`Coleman 1+ 0.565`, `1.8%` hold on `724k` vol; `Warren 1+ 0.335`, `3.0%` hold on `354k`; `Waddle 1+ 0.225`, `4.4%` hold) multiply under independence to `0.565 * 0.335 * 0.225 = 4.26%` (**`+2248`** fair odds). DraftKings' `"Anytime TD Superstars"` SGP at **`+2000`** (`4.76%` implied) offers **`-10.6%` EV** relative to `+2248` even before any positive correlation - pass cleanly.

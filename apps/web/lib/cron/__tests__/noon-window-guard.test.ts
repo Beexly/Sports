@@ -52,12 +52,32 @@ describe("noon-window-guard cadence, Neon sleep window, and conjunction event-al
   });
 
   it("blocks 02:30-06:30 CT Neon Sleep Window unconditionally and requires BOTH GSE_ENABLE_EVENT_DRIVEN_ALERTS=true AND ?eventAlert=1 outside sleep hours", () => {
-    // 1. Tuesday 03:15 CT == 09:15Z (inside 02:30-06:30 CT Neon Sleep Window): always blocked
+    // 1. Tuesday 03:15 CT == 09:15Z (inside 02:30-06:30 CT Neon Sleep Window): always blocked across ALL overrides
     const tueSleepWindow = new Date("2026-11-17T09:15:00.000Z");
     expect(chicagoWallClock(tueSleepWindow)).toEqual({ weekday: "Tue", hour: 3, minute: 15 });
     expect(canMintSignalPicksNow(baseReq, tueSleepWindow, prodEnv)).toEqual({
       allowed: false,
       reason: "outside_canonical_noon_or_t90_window",
+    });
+    expect(
+      canMintSignalPicksNow(
+        baseReq,
+        tueSleepWindow,
+        { NODE_ENV: "production", GSE_ALLOW_OFF_CADENCE_MINT: "true" } as unknown as NodeJS.ProcessEnv,
+      ),
+    ).toEqual({
+      allowed: false,
+      reason: "neon_sleep_window_active",
+    });
+    expect(
+      canMintSignalPicksNow(
+        new Request("https://www.galaxysportsedge.com/api/cron/generate-signal-slate?sealWindow=1"),
+        tueSleepWindow,
+        prodEnv,
+      ),
+    ).toEqual({
+      allowed: false,
+      reason: "neon_sleep_window_active",
     });
     expect(canMintSignalPicksNow(eventAlertReq, tueSleepWindow, eventAlertEnabledEnv)).toEqual({
       allowed: false,

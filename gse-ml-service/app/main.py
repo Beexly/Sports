@@ -1446,12 +1446,24 @@ def price_quote(request: PriceQuoteRequest) -> PriceQuoteResponse:
     )
     if resolved_fair is not None and resolved_two_way is not None:
         raise _bad_request(ValueError("provide either fair/fair_prob or two_way_prices/two_way_odds, not both"))
+    if (
+        request.book_price is not None
+        and request.posted_odds is not None
+        and request.book_price != request.posted_odds
+    ):
+        raise _bad_request(ValueError("conflicting book_price and posted_odds supplied"))
     resolved_posted = request.book_price if request.book_price is not None else request.posted_odds
-    resolved_gap = (
-        float(request.money_pct) - float(request.ticket_pct)
-        if request.money_pct is not None and request.ticket_pct is not None
-        else request.money_gap
-    )
+    if (request.money_pct is None) != (request.ticket_pct is None):
+        raise _bad_request(ValueError("money_pct and ticket_pct must both be supplied together"))
+    if request.money_pct is not None and request.ticket_pct is not None:
+        computed_gap = float(request.money_pct) - float(request.ticket_pct)
+        if "money_gap" in request.model_fields_set and abs(computed_gap - float(request.money_gap)) > 1e-6:
+            raise _bad_request(
+                ValueError("conflicting money_pct/ticket_pct and explicit money_gap supplied")
+            )
+        resolved_gap = computed_gap
+    else:
+        resolved_gap = request.money_gap
     try:
         result = pricing_module.quote_market(
             fair_prob=resolved_fair,

@@ -10,8 +10,21 @@
  * Law 1: Fair value comes strictly from the sharp reference (`crossbook_edges.csv` Pinnacle
  * `book_id = '15'` two-way de-vigged fair), NEVER from the US soft book being beaten.
  */
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
+
+let bundleCacheEpoch = 0;
+const feedMemoCache = new Map<
+  string,
+  { epoch: number; mtimeMs: number; rows: IntelFeedRow[]; staleness: string }
+>();
+
+export function invalidateBundleDataCache(): number {
+  bundleCacheEpoch += 1;
+  feedMemoCache.clear();
+  return bundleCacheEpoch;
+}
 
 export const SUPPORTED_INTEL_SPORTS = ["nfl", "nba", "nhl", "ncaaf", "ncaab", "mlb", "all"] as const;
 export type SupportedIntelSport = (typeof SUPPORTED_INTEL_SPORTS)[number];
@@ -125,6 +138,21 @@ export function loadIntelFeedRows(
     return { rows: [], staleness, sourceCount: 0 };
   }
 
+  let mtimeMs = 0;
+  try {
+    mtimeMs = statSync(crossbookPath).mtimeMs;
+  } catch {
+    mtimeMs = 0;
+  }
+  const memo = feedMemoCache.get(sport);
+  if (memo && memo.epoch === bundleCacheEpoch && memo.mtimeMs === mtimeMs) {
+    return {
+      rows: memo.rows.slice(0, cap),
+      staleness: memo.staleness,
+      sourceCount: memo.rows.length,
+    };
+  }
+
   const rawText = readFileSync(crossbookPath, "utf8");
   const lines = rawText.split(/\r?\n/).filter((l) => l.trim().length > 0);
   if (lines.length <= 1) {
@@ -186,6 +214,7 @@ export function loadIntelFeedRows(
 
   // Sort by highest soft-vs-sharp edge descending so real positive edges lead.
   fullRows.sort((a, b) => b.edge - a.edge || a.event.localeCompare(b.event));
+  feedMemoCache.set(sport, { epoch: bundleCacheEpoch, mtimeMs, rows: fullRows, staleness });
 
   return {
     rows: fullRows.slice(0, cap),
@@ -244,15 +273,63 @@ export function loadDefaultEdgeSlateInputs(
   return Array.from(grouped.values()).slice(0, cap);
 }
 
-export function countBundleArtefactRows(fileName: string): number {
+export interface BundleArtefactDigest {
+  readonly fileName: string;
+  readonly rows: number;
+  readonly bytes: number;
+  readonly sha256: string;
+  readonly mtimeIso: string;
+}
+
+export function digestBundleArtefact(fileName: string): BundleArtefactDigest {
   const engineDir = resolveBundleEngineDir();
   const fullPath = resolve(engineDir, fileName);
-  if (!existsSync(fullPath)) return 0;
-  const lines = readFileSync(fullPath, "utf8")
+  if (!existsSync(fullPath)) {
+    return {
+      fileName,
+      rows: 0,
+      bytes: 0,
+      sha256: createHash("sha256").update("", "utf8").digest("hex"),
+      mtimeIso: new Date(0).toISOString(),
+    };
+  }
+  const rawBuf = readFileSync(fullPath);
+  const sha256 = createHash("sha256").update(rawBuf).digest("hex");
+  const mtimeIso = fileStalenessIso(fullPath);
+  const lines = rawBuf
+    .toString("utf8")
     .split(/\r?\n/)
     .filter((l) => l.trim().length > 0);
-  if (fileName.endsWith(".csv")) {
-    return Math.max(0, lines.length - 1);
+
+  let validRows = 0;
+  if (fileName.endsWith(".jsonl")) {
+    for (const ln of lines) {
+      const parsed: unknown = JSON.parse(ln);
+      if (parsed && typeof parsed === "object") validRows += 1;
+    }
+  } else if (fileName.endsWith(".csv")) {
+    if (lines.length > 1) {
+      const headerCols = parseSimpleCsvLine(lines[0] ?? "").length;
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseSimpleCsvLine(lines[i] ?? "");
+        if (headerCols === 0 || cols.length >= Math.min(2, headerCols)) {
+          validRows += 1;
+        }
+      }
+    }
+  } else {
+    validRows = lines.length;
   }
-  return lines.length;
+
+  return {
+    fileName,
+    rows: validRows,
+    bytes: rawBuf.byteLength,
+    sha256,
+    mtimeIso,
+  };
+}
+
+export function countBundleArtefactRows(fileName: string): number {
+  return digestBundleArtefact(fileName).rows;
 }

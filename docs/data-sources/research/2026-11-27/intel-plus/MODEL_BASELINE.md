@@ -77,3 +77,25 @@ beat it. That inverts the deployment order: play the model on NCAAF, keep NBA on
 single blended number as if it applied to both.
 
 ECE 0.0186; skill still concentrates at the extremes (0.0-0.2: 0.2411 vs 0.3058; 0.8-1.0: 0.2282 vs 0.2828).
+
+## Corpus 6,504 - expanded five-sport holdout (`n=2,386`)
+
+Subsequent harvest expanded raw `train.jsonl` to **6,517 rows** (`0` null `side`) and two-way de-vigged `train_devig.jsonl` to **6,504 rows** (`13` unpaired rows dropped; `median hold 4.78 %`, `p10 -0.59 %`). Scored on the `--holdout-after 20261110` split (`train 4,118`, `test 2,386`):
+
+| | market (fair) | model |
+|---|---|---|
+| Brier | 0.2429 | **0.2401** |
+| hit | 0.567 | **0.571** |
+| ECE | - | **0.0230** (`0.6-0.7` over-confident bin: `mean_p 0.635 > obs_rate 0.546`) |
+
+Per-sport fits (`model_persport.py --data train_devig.jsonl --holdout-after 20261110`):
+
+| sport | n | model Brier | market Brier | verdict |
+|---|---|---|---|---|
+| NCAAF | 486 | 0.2518 | 0.2690 | model wins by **0.0172** (`play`) |
+| NHL | 708 | 0.2451 | 0.2532 | model wins by **0.0081** (`play`) |
+| NFL | 102 | 0.2419 | 0.2429 | model wins by 0.0010 (`play`) |
+| NBA | 660 | 0.2408 | 0.2411 | near-tie (`0.0003`; sharp market) |
+| NCAAB | 430 | 0.2000 | 0.1988 | model **loses** by 0.0012 (`market`) |
+
+Initial `3,508`-row de-vigged snapshot (`train_devig_initial_3508.jsonl`) remains preserved on disk for exact reproduction of the original `0.2448 -> 0.2429` (`0.0019` Brier, `ECE 0.0185`, `4.92 %` median hold) benchmark.

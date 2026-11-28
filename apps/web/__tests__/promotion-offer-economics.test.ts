@@ -119,6 +119,20 @@ describe("estimateOfferEv", () => {
     expect(pluralQuantified).not.toBeNull();
     expect(pluralQuantified!.rollover).toBe(20);
 
+    const wagerAfter = estimateOfferEv("$500 bonus, wager 35x");
+    expect(wagerAfter).not.toBeNull();
+    expect(wagerAfter!.rollover).toBe(35);
+    expect(wagerAfter!.verdict).toBe("avoid");
+
+    const multiClauseRoll = estimateOfferEv("$500 bonus: deposit 0x rollover, bonus 20x rollover");
+    expect(multiClauseRoll).not.toBeNull();
+    expect(multiClauseRoll!.rollover).toBe(20);
+    expect(multiClauseRoll!.verdict).toBe("avoid");
+
+    const depositRange = estimateOfferEv("Deposit between $10 and $1,000 to get a $100 bonus");
+    expect(depositRange).not.toBeNull();
+    expect(depositRange!.bonusUsd).toBe(100);
+
     expect(estimateOfferEv("$500 bonus, rollover applies")).toBeNull();
     expect(estimateOfferEv("$500 bonus, wagering requirements apply")).toBeNull();
   });

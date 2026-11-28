@@ -66,7 +66,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     );
   }
 
-  if (isNeonSleepWindowUtc() && req.nextUrl.searchParams.get("force") !== "1") {
+  if (isNeonSleepWindowUtc()) {
     return NextResponse.json(
       { error: "neon_sleep_window_active" },
       { status: 503, headers: { "Cache-Control": "no-store" } },

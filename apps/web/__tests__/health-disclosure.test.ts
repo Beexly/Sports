@@ -281,6 +281,17 @@ describe("/api/health — anonymous caller", () => {
     expect(text).not.toContain(RAW_PROBE_ERROR);
     expect(body).not.toHaveProperty("capabilityGraph");
     expect(body).not.toHaveProperty("schedulerLiveness");
+
+    // 3. Operator bearer explicitly requesting ?detail=full ALSO gets sanitized detail='full' (zero free-text leaks)
+    const cronDetailFull = await callHealth(
+      new Request("http://localhost/api/health?detail=full", {
+        headers: { authorization: `Bearer ${CRON_SECRET}` },
+      }),
+    );
+    expect(cronDetailFull.body["detail"]).toBe("full");
+    expect(cronDetailFull.text).not.toContain(STRIPE_WEBHOOK_LEAK);
+    expect(cronDetailFull.text).not.toContain(RAW_PROBE_ERROR);
+    expect(cronDetailFull.body).not.toHaveProperty("capabilityGraph");
   });
 
   it("keeps capability status enums (launch-preflight reads settlement anonymously)", async () => {

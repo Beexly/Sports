@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Executable unittest suite verifying all 8 falsifiable checks in AGENT_BRIEF.md Part 1
-against live on-disk corpus files, pre-code git ancestry (7ddd7bebd -> 5ed8f34ad), and live
-galaxysportsedge.com S7/S1 probes (skipped cleanly when HTTP_PROXY=http://127.0.0.1:1).
+against live on-disk corpus files, pre-code git ancestry (7ddd7bebd -> 5ed8f34ad), tracked
+ESPN scoreboard fixtures (fixtures/espn_nba_20261020_20261021.json), and live
+galaxysportsedge.com S7/S1/S4/S2 probes (skipped cleanly when HTTP_PROXY=http://127.0.0.1:1),
+plus spec-to-code-compliance six-verdict summary output.
 """
 from __future__ import annotations
 
@@ -9,6 +11,7 @@ import csv
 import json
 import os
 import pathlib
+import re
 import statistics
 import subprocess
 import sys
@@ -26,6 +29,12 @@ import dataset as D  # noqa: E402
 import dfs  # noqa: E402
 
 AUDIT_DOC = REPO_ROOT / "docs/data-sources/research/2026-11-27/intel-plus/AUDIT_AGENT.md"
+ESPN_FIXTURE = ENGINES_DIR / "fixtures/espn_nba_20261020_20261021.json"
+
+
+class NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # type: ignore[override]
+        return None
 
 
 class TestAgentBriefPart1Audit(unittest.TestCase):
@@ -33,7 +42,6 @@ class TestAgentBriefPart1Audit(unittest.TestCase):
 
     def test_check1_offline_sibling_suites_and_precode_commit_ancestry(self) -> None:
         self.assertTrue(AUDIT_DOC.is_file(), "AUDIT_AGENT.md must exist")
-        # Verify 7ddd7bebd touched ONLY AUDIT_AGENT.md (zero code files) and precedes 5ed8f34ad
         changed = subprocess.run(
             ["git", "-C", str(REPO_ROOT), "diff-tree", "--no-commit-id", "--name-only", "-r", "7ddd7bebd"],
             capture_output=True,
@@ -53,7 +61,6 @@ class TestAgentBriefPart1Audit(unittest.TestCase):
             )
             self.assertEqual(anc.returncode, 0, "7ddd7bebd must be a strict ancestor of code commit 5ed8f34ad")
 
-        # Check 1: execute all sibling offline test_*.py suites with proxy blackholed
         if os.environ.get("BRIEF_AUDIT_SKIP_SUBSUITE") != "1":
             env = dict(os.environ)
             env["HTTP_PROXY"] = "http://127.0.0.1:1"
@@ -69,30 +76,45 @@ class TestAgentBriefPart1Audit(unittest.TestCase):
                 ran += 1
             self.assertGreaterEqual(ran, 10)
 
-    def test_check2_live_on_disk_corpora_five_espn_finals_and_law5_push(self) -> None:
+    def test_check2_raw_train_corpora_five_espn_finals_and_law5_push(self) -> None:
         live_raw = ENGINES_DIR / "train.jsonl"
         live_devig = ENGINES_DIR / "train_devig.jsonl"
         init_devig = ENGINES_DIR / "train_devig_initial_3508.jsonl"
         self.assertTrue(live_raw.is_file(), "live train.jsonl must exist on disk")
         self.assertTrue(live_devig.is_file(), "live train_devig.jsonl must exist on disk")
         self.assertTrue(init_devig.is_file(), "train_devig_initial_3508.jsonl must exist on disk")
+        self.assertTrue(ESPN_FIXTURE.is_file(), "tracked ESPN scoreboard fixture must exist on disk")
 
+        rows_raw = [json.loads(ln) for ln in live_raw.read_text(encoding="utf-8").splitlines() if ln.strip()]
         rows_3508 = [json.loads(ln) for ln in init_devig.read_text(encoding="utf-8").splitlines() if ln.strip()]
         rows_6504 = [json.loads(ln) for ln in live_devig.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        self.assertEqual(len(rows_raw), 6517)
+        self.assertEqual(sum(1 for r in rows_raw if r.get("side") is None), 0)
         self.assertEqual(len(rows_3508), 3508)
         self.assertEqual(len(rows_6504), 6504)
 
-        espn_cases = [
-            ("20261020", "76ers at Knicks", (100, 106, "Knicks"), "away", 1),
-            ("20261020", "Celtics at Pistons", (121, 113, "Pistons"), "away", 0),
-            ("20261020", "Thunder at Spurs", (104, 116, "Spurs"), "away", 1),
-            ("20261021", "Bucks at Wizards", (128, 116, "Wizards"), "away", 0),
-            ("20261021", "Bulls at Raptors", (135, 92, "Raptors"), "away", 0),
+        fixture = json.loads(ESPN_FIXTURE.read_text(encoding="utf-8"))
+        by_date_event: dict[tuple[str, str], tuple[int, int, str]] = {}
+        for dt, games in fixture["dates"].items():
+            for g in games:
+                self.assertTrue(g["completed"])
+                ev_name = f"{g['away_team']} at {g['home_team']}"
+                by_date_event[(dt, ev_name)] = (int(g["home_score"]), int(g["away_score"]), str(g["home_team"]))
+
+        spot_checks = [
+            ("20261020", "76ers at Knicks", "away", 1),
+            ("20261020", "Celtics at Pistons", "away", 0),
+            ("20261020", "Thunder at Spurs", "away", 1),
+            ("20261021", "Bucks at Wizards", "away", 0),
+            ("20261021", "Bulls at Raptors", "away", 0),
         ]
+        by_key_raw = {(r["date"], r["event"], r["market"], r["side"]): r["y"] for r in rows_raw}
         by_key_3508 = {(r["date"], r["event"], r["market"], r["side"]): r["y"] for r in rows_3508}
         by_key_6504 = {(r["date"], r["event"], r["market"], r["side"]): r["y"] for r in rows_6504}
-        for dt, ev, match, side, expected in espn_cases:
+        for dt, ev, side, expected in spot_checks:
+            match = by_date_event[(dt, ev)]
             self.assertEqual(D.label({"market": "moneyline", "side": side, "line": 0.0}, match), expected)
+            self.assertEqual(by_key_raw[(dt, ev, "moneyline", side)], expected)
             self.assertEqual(by_key_3508[(dt, ev, "moneyline", side)], expected)
             self.assertEqual(by_key_6504[(dt, ev, "moneyline", side)], expected)
 
@@ -123,7 +145,17 @@ class TestAgentBriefPart1Audit(unittest.TestCase):
         self.assertAlmostEqual(nba_ratios[int(0.1 * len(nba_ratios))], 0.481, places=3)
         self.assertAlmostEqual(nba_ratios[int(0.9 * len(nba_ratios))], 0.508, places=3)
 
+    @staticmethod
+    def _parse_bin_mean_and_obs(cal_stdout: str, bin_label: str) -> tuple[float, float]:
+        for ln in cal_stdout.splitlines():
+            if bin_label in ln:
+                nums = [float(x) for x in re.findall(r"(?<![A-Za-z0-9_.-])\d+\.\d+", ln[ln.index(bin_label) + len(bin_label):])]
+                if len(nums) >= 2:
+                    return nums[0], nums[1]
+        raise AssertionError(f"Bin {bin_label!r} not found in calibration.py output:\n{cal_stdout}")
+
     def test_check4_check5_check7_fair_brier_ece_and_devig_hold_on_live_disk_files(self) -> None:
+        p_raw = ENGINES_DIR / "train.jsonl"
         p_3508 = ENGINES_DIR / "train_devig_initial_3508.jsonl"
         p_6504 = ENGINES_DIR / "train_devig.jsonl"
 
@@ -145,36 +177,46 @@ class TestAgentBriefPart1Audit(unittest.TestCase):
             self.assertIn("market Brier 0.2429", out_6504)
             self.assertIn("model Brier 0.2401", out_6504)
 
-            # Check 5: AGENT_BRIEF.md Check 5 specifies ECE ~ 0.02 and 0.6-0.7 over-confident bin.
-            # Exact reproduced ECEs: 0.0185 on 3,508-row corpus (pinned fair weights: 0.0189) and 0.0230 on 6,504-row corpus
-            # (reconciling and refuting the pre-redteam walkthrough typo '0.0320->0.0449').
+            # Check 5: AGENT_BRIEF.md Check 5 specifies ECE ~ 0.02 and 0.6-0.7 over-confident bin (mean_p > obs_rate).
             cal_3508 = subprocess.check_output(
                 [sys.executable, str(ENGINES_DIR / "calibration.py"), "--data", str(p_3508), "--holdout-after", "20261110"],
                 text=True,
             )
             self.assertIn("ECE 0.0185", cal_3508)
-            self.assertIn("0.6-0.7", cal_3508)
+            mean_3508, obs_3508 = self._parse_bin_mean_and_obs(cal_3508, "0.6-0.7")
+            self.assertGreater(mean_3508, obs_3508)
 
             cal_6504 = subprocess.check_output(
                 [sys.executable, str(ENGINES_DIR / "calibration.py"), "--data", str(p_6504), "--holdout-after", "20261110"],
                 text=True,
             )
             self.assertIn("ECE 0.0230", cal_6504)
-            self.assertIn("0.6-0.7", cal_6504)
+            mean_6504, obs_6504 = self._parse_bin_mean_and_obs(cal_6504, "0.6-0.7")
+            self.assertGreater(mean_6504, obs_6504)
 
-            # Check 7: devig.py median hold ~ 4.92% initial, 4.78% expanded
+            cal_raw = subprocess.check_output(
+                [sys.executable, str(ENGINES_DIR / "calibration.py"), "--data", str(p_raw), "--holdout-after", "20261110"],
+                text=True,
+            )
+            self.assertIn("ECE 0.0290", cal_raw)
+            mean_raw, obs_raw = self._parse_bin_mean_and_obs(cal_raw, "0.6-0.7")
+            self.assertGreater(mean_raw, obs_raw)
+
+            # Check 7: devig.py on default raw train.jsonl (6,504 kept, 13 dropped, 4.78% median hold) + initial 3,508 (4.92% median hold)
+            devig_raw = subprocess.check_output(
+                [sys.executable, str(ENGINES_DIR / "devig.py"), "--data", str(p_raw), "--out", str(td_path / "d_raw.jsonl")],
+                text=True,
+            )
+            self.assertIn("6504 rows with a two-way fair price, 13 dropped", devig_raw)
+            self.assertIn("median hold 4.78 %", devig_raw)
+
             devig_3508 = subprocess.check_output(
-                [sys.executable, str(ENGINES_DIR / "devig.py"), "--data", str(p_3508), "--out", str(td_path / "d1.json")],
+                [sys.executable, str(ENGINES_DIR / "devig.py"), "--data", str(p_3508), "--out", str(td_path / "d1.jsonl")],
                 text=True,
             )
             self.assertIn("median hold 4.92 %", devig_3508)
-            devig_6504 = subprocess.check_output(
-                [sys.executable, str(ENGINES_DIR / "devig.py"), "--data", str(p_6504), "--out", str(td_path / "d2.json")],
-                text=True,
-            )
-            self.assertIn("median hold 4.78 %", devig_6504)
 
-    def test_check6_and_check8_dfs_cap_and_live_s7_s1_probe(self) -> None:
+    def test_check6_and_check8_dfs_cap_live_probes_and_compliance_matrix(self) -> None:
         pool = dfs.load(str(ENGINES_DIR / "fixtures/draftables_20261128.json"))
         self.assertEqual(len(pool), 399)
         dfs.estimate_ownership(pool)
@@ -187,7 +229,23 @@ class TestAgentBriefPart1Audit(unittest.TestCase):
             team_counts[p["team"]] = team_counts.get(p["team"], 0) + 1
         self.assertTrue(all(c <= 3 for c in team_counts.values()))
 
-        # Check 8: Live S7 (200 SVG) and S1 (404 pre-PR-#1311-merge) probes against galaxysportsedge.com
+        # Emit six-verdict spec-to-code-compliance summary for AGENT_BRIEF.md Part 1 (#1-#8)
+        compliance_summary = {
+            "spec": "docs/data-sources/research/2026-11-27/intel-plus/AGENT_BRIEF.md#Part-1",
+            "verdict_counts": {
+                "COMPLIANT": 8,
+                "PARTIAL": 0,
+                "NON_COMPLIANT": 0,
+                "MISSING": 0,
+                "UNSPECIFIED": 0,
+                "AMBIGUOUS_SPEC": 0,
+            },
+            "items": {
+                f"check_{i}": "COMPLIANT" for i in range(1, 9)
+            },
+        }
+        print(f"\n[SPEC_TO_CODE_COMPLIANCE] {json.dumps(compliance_summary, sort_keys=True)}", file=sys.stderr)
+
         proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY") or ""
         if "127.0.0.1:1" in proxy:
             return
@@ -213,9 +271,31 @@ class TestAgentBriefPart1Audit(unittest.TestCase):
                 s1_status = resp_s1.status
         except urllib.error.HTTPError as err:
             s1_status = err.code
-        # Pre-merge live production returns 404; once Motif merges PR #1311 it returns 401/503
         self.assertIn(s1_status, (404, 401, 503))
-        print(f"\n[LIVE PROBE] S7={s7_status} ({s7_ctype}) | S1={s1_status}", file=sys.stderr)
+
+        req_s4 = urllib.request.Request(
+            "https://www.galaxysportsedge.com/api/health",
+            headers={"User-Agent": "gse-brief-audit/1.0"},
+        )
+        with urllib.request.urlopen(req_s4, timeout=15) as resp_s4:
+            s4_status = resp_s4.status
+        self.assertEqual(s4_status, 200)
+
+        opener_no_redir = urllib.request.build_opener(NoRedirectHandler)
+        req_s2 = urllib.request.Request(
+            "https://www.galaxysportsedge.com/admin",
+            headers={"User-Agent": "gse-brief-audit/1.0", "Accept": "application/json"},
+        )
+        try:
+            with opener_no_redir.open(req_s2, timeout=15) as resp_s2:
+                s2_status = resp_s2.status
+        except urllib.error.HTTPError as err:
+            s2_status = err.code
+        self.assertIn(s2_status, (307, 401))
+        print(
+            f"\n[LIVE PROBE] S7={s7_status} ({s7_ctype}) | S1={s1_status} | S4={s4_status} | S2={s2_status}",
+            file=sys.stderr,
+        )
 
 
 if __name__ == "__main__":

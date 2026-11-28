@@ -29,6 +29,40 @@ const AUTH_COOKIE_NAMES = [
   "__Secure-next-auth.session-token",
 ];
 
+const BOGUS_COOKIE_VALUES = new Set([
+  "bogus",
+  "invalid",
+  "fake",
+  "null",
+  "undefined",
+  "none",
+  "false",
+  "true",
+  "0",
+  "deleted",
+  "expired",
+]);
+
+function isPlausibleSessionCookie(raw: string | undefined): boolean {
+  const val = raw?.trim() ?? "";
+  if (val.length === 0) return false;
+  if (BOGUS_COOKIE_VALUES.has(val.toLowerCase())) return false;
+
+  const strictTokenFormat =
+    process.env["NODE_ENV"] === "production" ||
+    Boolean(process.env["AUTH_SECRET"]?.trim() || process.env["NEXTAUTH_SECRET"]?.trim());
+
+  if (!strictTokenFormat) {
+    return /^[A-Za-z0-9._~+/-]+=*$/.test(val);
+  }
+
+  const parts = val.split(".");
+  if ((parts.length === 3 || parts.length === 5) && val.length >= 24) {
+    return parts.every((seg) => seg.length > 0 && /^[A-Za-z0-9_-]+$/.test(seg));
+  }
+  return val.length >= 24 && /^[A-Za-z0-9._~+/-]+=*$/.test(val);
+}
+
 export function middleware(req: NextRequest): NextResponse {
   const { pathname } = req.nextUrl;
 
@@ -104,10 +138,9 @@ export function middleware(req: NextRequest): NextResponse {
     }
 
     // Check for session cookie (lightweight — actual auth + role validation happens at page level)
-    const hasSession = AUTH_COOKIE_NAMES.some((name) => {
-      const val = req.cookies.get(name)?.value;
-      return Boolean(val && val.trim().length > 0);
-    });
+    const hasSession = AUTH_COOKIE_NAMES.some((name) =>
+      isPlausibleSessionCookie(req.cookies.get(name)?.value),
+    );
 
     if (!hasSession) {
       const signinUrl = new URL("/auth/signin", req.url);

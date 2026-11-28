@@ -15,11 +15,11 @@
 
 | Functional Domain | Canonical Shapes | Registry Rows | Execution Role |
 |---|---:|---:|---|
-| `DOMAIN_A_PREGAME_TEAM_MATCHUP_NFL` | `212` | — | Compiled via `compile_formula_spec_ast` & walk-forward OOS evaluated across ATS, Totals, Moneyline (`2023-2026`) |
-| `DOMAIN_B_MARKET_MICROSTRUCTURE_AND_COPULA` | `3` | — | Routed through Shin de-vig, Kalshi taker fees & Student-$t$ copula (`hurdle_yardage_and_sgp_copula.py`, `nb2_prop_pricing_and_steam_detector.py`) |
-| `DOMAIN_C_CONFORMAL_CALIBRATION_AND_TRANSPORT` | `32` | — | Barber conformal calibration, ESS abstention & Sinkhorn/Wasserstein transport |
-| `DOMAIN_D_TRACKING_KINEMATICS_AND_NGS_BIOMECH` | `8` | — | Tracking kinematics, route spacing & defensive closing velocity layer |
-| `DOMAIN_E_INJURY_HAZARD_LANE_B_AND_THEORY` | `16` | — | GSI biomechanics (`LANE_B_MEDICAL_SPORTS_SPINE_WEIGHT = 0.0`) & continuum theory |
+| `DOMAIN_A_PREGAME_TEAM_MATCHUP_NFL` | `212` | - | Compiled via `compile_formula_spec_ast` & walk-forward OOS evaluated across ATS, Totals, Moneyline (`2023-2026`) |
+| `DOMAIN_B_MARKET_MICROSTRUCTURE_AND_COPULA` | `3` | - | Routed through Shin de-vig, Kalshi taker fees & Student-$t$ copula (`hurdle_yardage_and_sgp_copula.py`, `nb2_prop_pricing_and_steam_detector.py`) |
+| `DOMAIN_C_CONFORMAL_CALIBRATION_AND_TRANSPORT` | `32` | - | Barber conformal calibration, ESS abstention & Sinkhorn/Wasserstein transport |
+| `DOMAIN_D_TRACKING_KINEMATICS_AND_NGS_BIOMECH` | `8` | - | Tracking kinematics, route spacing & defensive closing velocity layer |
+| `DOMAIN_E_INJURY_HAZARD_LANE_B_AND_THEORY` | `16` | - | GSI biomechanics (`LANE_B_MEDICAL_SPORTS_SPINE_WEIGHT = 0.0`) & continuum theory |
 
 ### Real FTN/NGS/Schedule 3-Market OOS Evaluation (`2023-2026`, train `< eval_season`)
 - Joined real `schedules_2026.csv` (`2022-2026`), lagged `coaching_ftn_ngs_team_week_2022_2026.parquet` (`2,586` team-weeks), lagged `stats_team_week`, and OL injuries (`injuries_2024..2026.csv`):

@@ -55,12 +55,25 @@ def run(sports, out_path, db_path="odds.db"):
                 t = norm_type(mk.get("type"))
                 if not t:
                     continue
+                if t == "teamtotal":
+                    team_side = str(mk.get("team") or mk.get("side") or "").strip().lower()
+                    if not team_side:
+                        continue
+                    t = f"teamtotal_{team_side}"
                 per = PERIOD.get(mk.get("period"), str(mk.get("period")))
+                sides_here = []
+                seen_desig = set()
                 for pr in mk.get("prices", []):
                     d, p = pr.get("designation"), pr.get("price")
                     if p is None or d is None:
                         continue
-                    by_key.setdefault((per, t), []).append((d, p, pr.get("points")))
+                    d_str = str(d)
+                    if d_str in seen_desig:
+                        continue
+                    seen_desig.add(d_str)
+                    sides_here.append((d_str, int(p), pr.get("points")))
+                if len(sides_here) == 2 and (per, t) not in by_key:
+                    by_key[(per, t)] = sides_here
             for (per, t), sides in by_key.items():
                 fair = devig([(d, p) for d, p, _ in sides])
                 for d, p, pts in sides:

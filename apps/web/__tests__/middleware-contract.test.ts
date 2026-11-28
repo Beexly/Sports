@@ -74,7 +74,29 @@ describe("middleware route protection", () => {
       const locUrl = new URL(location);
       expect(locUrl.pathname).toBe("/auth/signin");
       expect(locUrl.searchParams.get("callbackUrl")).toBe(path);
+
+      const bogusCookieRes = middleware(
+        reqTo(path, { cookie: "next-auth.session-token=bogus", accept: "application/json" }),
+      );
+      expect(
+        isUnauthorizedChallenge(bogusCookieRes),
+        `${path} bogus cookie probe must still answer 401 with WWW-Authenticate`,
+      ).toBe(true);
     }
+
+    vi.stubEnv("NODE_ENV", "production");
+    const shortProdCookie = middleware(
+      reqTo("/admin", { cookie: "authjs.session-token=short", accept: "application/json" }),
+    );
+    expect(isUnauthorizedChallenge(shortProdCookie)).toBe(true);
+
+    const plausibleJws = middleware(
+      reqTo("/admin", {
+        cookie: "authjs.session-token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyXzEifQ.c2lnbmF0dXJlX2Jhc2U2NHVybA",
+        accept: "application/json",
+      }),
+    );
+    expect(isUnauthorizedChallenge(plausibleJws)).toBe(false);
   });
 
   it("lets a request to a protected route's sub-path through when it carries a session cookie", () => {

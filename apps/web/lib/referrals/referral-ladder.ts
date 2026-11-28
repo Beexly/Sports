@@ -165,6 +165,8 @@ export interface ReferralEvaluationResult {
 }
 
 const DAY_MS = 86_400_000;
+const PENDING_TTL_MS = 7 * DAY_MS;
+const MAX_PENDING_INVITES = 10_000;
 
 export class InMemoryReferralRegistry {
   private readonly refereeSeen = new Set<string>();
@@ -172,18 +174,67 @@ export class InMemoryReferralRegistry {
   private readonly ipTimestamps = new Map<string, number[]>();
   private readonly pendingInvites = new Map<
     string,
-    { referrerEmail: string; ipHash: string; invitedAtMs: number }
+    { referrerEmail: string; refereeEmail: string; ipHash: string; invitedAtMs: number }
   >();
   private readonly maxPerIp24h: number;
+  private readonly maxPendingInvites: number;
 
-  constructor(opts: { maxPerIp24h?: number } = {}) {
+  constructor(opts: { maxPerIp24h?: number; maxPendingInvites?: number } = {}) {
     this.maxPerIp24h = Math.max(1, Math.floor(opts.maxPerIp24h ?? 3));
+    this.maxPendingInvites = Math.max(16, Math.floor(opts.maxPendingInvites ?? MAX_PENDING_INVITES));
   }
 
-  pendingIpHashFor(refereeEmail: string): string | null {
-    const norm = normalizeReferralEmail(refereeEmail);
-    if (!norm.ok || !norm.canonicalEmail) return null;
-    return this.pendingInvites.get(norm.canonicalEmail)?.ipHash ?? null;
+  private static pairKey(canonicalReferrer: string, canonicalReferee: string): string {
+    return `${canonicalReferrer}::${canonicalReferee}`;
+  }
+
+  private prunePendingInvites(nowMs: number): void {
+    const cutoff = nowMs - PENDING_TTL_MS;
+    for (const [key, entry] of this.pendingInvites.entries()) {
+      if (entry.invitedAtMs < cutoff) {
+        this.pendingInvites.delete(key);
+      }
+    }
+    while (this.pendingInvites.size >= this.maxPendingInvites) {
+      const oldestKey = this.pendingInvites.keys().next().value;
+      if (oldestKey === undefined) break;
+      this.pendingInvites.delete(oldestKey);
+    }
+  }
+
+  pendingIpHashFor(
+    referrerOrRefereeEmail: string,
+    maybeRefereeEmail?: string,
+    nowMs: number = Date.now(),
+  ): string | null {
+    if (maybeRefereeEmail !== undefined) {
+      const refNorm = normalizeReferralEmail(referrerOrRefereeEmail);
+      const eeNorm = normalizeReferralEmail(maybeRefereeEmail);
+      if (!refNorm.ok || !refNorm.canonicalEmail || !eeNorm.ok || !eeNorm.canonicalEmail) {
+        return null;
+      }
+      const key = InMemoryReferralRegistry.pairKey(refNorm.canonicalEmail, eeNorm.canonicalEmail);
+      const entry = this.pendingInvites.get(key);
+      if (!entry) return null;
+      if (nowMs - entry.invitedAtMs > PENDING_TTL_MS) {
+        this.pendingInvites.delete(key);
+        return null;
+      }
+      return entry.ipHash;
+    }
+
+    const eeNorm = normalizeReferralEmail(referrerOrRefereeEmail);
+    if (!eeNorm.ok || !eeNorm.canonicalEmail) return null;
+    for (const [key, entry] of this.pendingInvites.entries()) {
+      if (entry.refereeEmail === eeNorm.canonicalEmail) {
+        if (nowMs - entry.invitedAtMs > PENDING_TTL_MS) {
+          this.pendingInvites.delete(key);
+          continue;
+        }
+        return entry.ipHash;
+      }
+    }
+    return null;
   }
 
   recordAttempt(attempt: ReferralConversionAttempt): ReferralEvaluationResult {
@@ -206,20 +257,29 @@ export class InMemoryReferralRegistry {
     if (referrerNorm.canonicalEmail === refereeNorm.canonicalEmail) {
       return this.snapshot(referrerNorm.canonicalEmail, false, "self_referral_blocked");
     }
+    if (this.refereeSeen.has(refereeNorm.canonicalEmail)) {
+      return this.snapshot(referrerNorm.canonicalEmail, false, "duplicate_referee_blocked");
+    }
+
+    const pairKey = InMemoryReferralRegistry.pairKey(
+      referrerNorm.canonicalEmail,
+      refereeNorm.canonicalEmail,
+    );
     if (!attempt.emailVerified) {
-      this.pendingInvites.set(refereeNorm.canonicalEmail, {
-        referrerEmail: referrerNorm.canonicalEmail,
-        ipHash: cleanIpHash,
-        invitedAtMs: attempt.occurredAtMs,
-      });
+      this.prunePendingInvites(attempt.occurredAtMs);
+      if (!this.pendingInvites.has(pairKey)) {
+        this.pendingInvites.set(pairKey, {
+          referrerEmail: referrerNorm.canonicalEmail,
+          refereeEmail: refereeNorm.canonicalEmail,
+          ipHash: cleanIpHash,
+          invitedAtMs: attempt.occurredAtMs,
+        });
+      }
       return this.snapshot(
         referrerNorm.canonicalEmail,
         false,
         "email_unverified_pending_double_opt_in",
       );
-    }
-    if (this.refereeSeen.has(refereeNorm.canonicalEmail)) {
-      return this.snapshot(referrerNorm.canonicalEmail, false, "duplicate_referee_blocked");
     }
 
     const priorIp = this.ipTimestamps.get(cleanIpHash) ?? [];
@@ -237,7 +297,11 @@ export class InMemoryReferralRegistry {
     retainedIp.push(attempt.occurredAtMs);
     this.ipTimestamps.set(cleanIpHash, retainedIp);
     this.refereeSeen.add(refereeNorm.canonicalEmail);
-    this.pendingInvites.delete(refereeNorm.canonicalEmail);
+    for (const [k, entry] of this.pendingInvites.entries()) {
+      if (entry.refereeEmail === refereeNorm.canonicalEmail) {
+        this.pendingInvites.delete(k);
+      }
+    }
     const set = this.byReferrer.get(referrerNorm.canonicalEmail) ?? new Set<string>();
     set.add(refereeNorm.canonicalEmail);
     this.byReferrer.set(referrerNorm.canonicalEmail, set);

@@ -196,3 +196,28 @@ def test_non_positive_limit_usd_zeroes_kelly_and_rejects_invalid_quote() -> None
     assert baker_mchale_kelly(0.60, 2.0, limit_usd=-50.0) == 0.0
     with pytest.raises(ValueError, match="limit_usd"):
         quote_market(fair_prob=0.55, posted_odds=-105, limit_usd=0.0)
+
+
+def test_conflicting_book_price_and_posted_odds_rejected_with_422() -> None:
+    res = client.post(
+        "/price/quote",
+        json={"fair": 0.55, "book_price": -105, "posted_odds": 115},
+    )
+    assert res.status_code == 422
+
+
+def test_single_sided_split_rejected_with_422() -> None:
+    res = client.post(
+        "/price/quote",
+        json={"fair": 0.55, "book_price": -105, "money_pct": 68.0},
+    )
+    assert res.status_code == 422
+
+
+def test_conflicting_split_and_money_gap_rejected_with_422() -> None:
+    res = client.post(
+        "/price/quote",
+        json={"fair": 0.55, "book_price": -105, "money_pct": 70.0, "ticket_pct": 40.0, "money_gap": -15.0},
+    )
+    assert res.status_code == 422
+

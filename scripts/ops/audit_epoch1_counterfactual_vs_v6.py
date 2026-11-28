@@ -28,7 +28,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import math
-from typing import Any, Dict, List, Mapping, Optional, Sequence
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from intelligence.calibration.multi_sport_readiness_and_quarantine_gate import (
     SPORT_CALIBRATION_POLICIES,
@@ -64,11 +64,23 @@ def _classify_outcome(row: Mapping[str, Any]) -> str:
     return "WIN" if int(round(val)) == 1 else "LOSS"
 
 
+def _implied_to_valid_american(implied_prob: float) -> float:
+    p = max(1e-4, min(1.0 - 1e-4, float(implied_prob)))
+    if p >= 0.5:
+        return -round(100.0 * p / (1.0 - p), 2)
+    return round(100.0 * (1.0 - p) / p, 2)
+
+
 def _unit_pnl_from_class(cls: str, american_odds: float) -> float:
+    odds = float(american_odds)
+    if abs(odds) < 100.0:
+        raise ValueError(
+            f"Invalid American odds {odds} (|odds| < 100); convert sign-crossing averaged odds from implied probability first"
+        )
     if cls == "PUSH":
         return 0.0
     if cls == "WIN":
-        return american_to_decimal(float(american_odds)) - 1.0
+        return american_to_decimal(odds) - 1.0
     return -1.0
 
 
@@ -202,7 +214,7 @@ def run_three_ledger_epoch_audit(
         # Replay v6 counterfactual Rule 117 calibration + Rule 118 injury-guarded fusion
         if "PROP" in mkt or row.get("market_family") == "SPORTSBOOK_TWO_WAY":
             p_cal = sb_prop_cal.calibrate(p_raw, market_family="SPORTSBOOK_TWO_WAY")
-            veto_hold = abs(p_cal - p_mkt) < float(prop_hold_floor)
+            veto_hold = (p_cal - p_mkt) < float(prop_hold_floor)
         else:
             p_cal = oof_cal_by_row_idx.get(idx, float(sigmoid(0.78 * logit(p_raw))))
             veto_hold = False
@@ -299,23 +311,30 @@ def run_three_ledger_epoch_audit(
         if by_sport_slices
         else str(frozen_rows[0].get("sport", "NFL")).upper()
     )
-    promo_gate = (
-        per_sport_gates[dominant_sport]
-        if len(per_sport_gates) == 1
-        else (
-            evaluate_fusion_promotion_gate(
-                v6_market_probs,
-                v6_probs,
-                e1_outcomes,
-                v6_dates,
-                sport=dominant_sport,
-                n_bootstrap=n_bootstrap,
-                seed=seed,
-            )
-            if e1_outcomes
-            else {"promotion_eligible": False, "status": "EXPERIMENTAL_SHADOW", "reason": "NO_NON_PUSH_OUTCOMES"}
-        )
-    )
+    if not per_sport_gates:
+        promo_gate: Dict[str, Any] = {
+            "promotion_eligible": False,
+            "status": "EXPERIMENTAL_SHADOW",
+            "reason": "NO_NON_PUSH_OUTCOMES",
+            "rule_114_no_cross_sport_pooling": True,
+        }
+    elif len(per_sport_gates) == 1:
+        promo_gate = dict(per_sport_gates[dominant_sport])
+        promo_gate["rule_114_no_cross_sport_pooling"] = True
+    else:
+        all_sports_eligible = all(bool(g.get("promotion_eligible")) for g in per_sport_gates.values())
+        promo_gate = {
+            "promotion_eligible": all_sports_eligible,
+            "status": "PROMOTED_LIVE" if all_sports_eligible else "EXPERIMENTAL_SHADOW",
+            "rule_114_no_cross_sport_pooling": True,
+            "evaluated_sports": sorted(per_sport_gates.keys()),
+            "promoted_sports": sorted(
+                sp for sp, g in per_sport_gates.items() if g.get("promotion_eligible")
+            ),
+            "shadow_sports": sorted(
+                sp for sp, g in per_sport_gates.items() if not g.get("promotion_eligible")
+            ),
+        }
 
     return {
         "schema": "gse.three_ledger_epoch_audit.v1",
@@ -439,21 +458,43 @@ def main() -> int:
         raise RuntimeError("Empty train or holdout slice in train_devig.jsonl")
 
     weights = MB.fit(train_slice)
-    paired_oos_rows: List[Dict[str, Any]] = []
-    for idx, r in enumerate(holdout_slice):
+    grouped_holdout: Dict[Tuple[str, str, str, str, str], List[Tuple[float, float, Dict[str, Any]]]] = {}
+    for r in holdout_slice:
         raw_dt = str(r["date"]).strip()
-        date_iso = f"{raw_dt[:4]}-{raw_dt[4:6]}-{raw_dt[6:8]}"
+        sp_key = str(r["sport"]).upper()
+        ev_key = str(r["event"]).strip()
+        mkt_key = str(r["market"]).upper()
+        line_key = str(abs(float(r["line"]))) if r.get("line") is not None else ""
         p_raw = float(MB.sigmoid(sum(wi * xi for wi, xi in zip(weights, r["x"]))))
         p_fair = float(r["fair"])
+        grouped_holdout.setdefault((sp_key, raw_dt, ev_key, mkt_key, line_key), []).append(
+            (p_raw, p_fair, r)
+        )
+
+    paired_oos_rows: List[Dict[str, Any]] = []
+    converted_odds_count = 0
+    for idx, ((sp_key, raw_dt, ev_key, mkt_key, _line_key), candidates) in enumerate(
+        sorted(grouped_holdout.items(), key=lambda kv: (kv[0][1], kv[0][0], kv[0][2], kv[0][3], kv[0][4]))
+    ):
+        p_raw, p_fair, r = max(
+            candidates, key=lambda item: (round(item[0] - item[1], 12), round(item[0], 12), str(item[2]["side"]))
+        )
+        date_iso = f"{raw_dt[:4]}-{raw_dt[4:6]}-{raw_dt[6:8]}"
+        raw_odds = float(r["odds"])
+        if abs(raw_odds) < 100.0:
+            valid_odds = _implied_to_valid_american(float(r["implied"]))
+            converted_odds_count += 1
+        else:
+            valid_odds = raw_odds
         paired_oos_rows.append(
             {
-                "game_id": f"{r['sport']}_{raw_dt}_{idx}",
-                "sport": str(r["sport"]).upper(),
+                "game_id": f"{sp_key}_{raw_dt}_{idx}",
+                "sport": sp_key,
                 "date_iso": date_iso,
-                "matchup": str(r["event"]),
-                "market": str(r["market"]).upper(),
+                "matchup": ev_key,
+                "market": mkt_key,
                 "selection": str(r["side"]),
-                "american_odds": float(r["odds"]),
+                "american_odds": valid_odds,
                 "p_raw": p_raw,
                 "market_fair_prob": p_fair,
                 "outcome": r["y"],
@@ -468,7 +509,10 @@ def main() -> int:
         "paired_oos_source": "intelligence/intel_plus_2026_11_27/engines/train_devig.jsonl",
         "holdout_cutoff": "date > 20261110",
         "n_train": len(train_slice),
+        "n_holdout_raw_sides": len(holdout_slice),
         "n_oos_holdout": len(paired_oos_rows),
+        "one_candidate_per_game_market": True,
+        "sign_crossing_odds_converted_from_implied": converted_odds_count,
         "zero_synthetic_market_fair_or_dates": True,
     }
 

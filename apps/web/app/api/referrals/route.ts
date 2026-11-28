@@ -121,6 +121,15 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   }
 
   const referrerCheck = normalizeReferralEmail(referrerEmail);
+  if (!referrerCheck.ok) {
+    return NextResponse.json(
+      {
+        counted: false,
+        reason: "invalid_referrer_email",
+      },
+      { status: 422, headers: { "Cache-Control": "no-store" } },
+    );
+  }
   const explicitRefereeIpHash =
     typeof body["refereeIpHash"] === "string" && body["refereeIpHash"].trim().length > 0
       ? body["refereeIpHash"].trim()
@@ -130,9 +139,18 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
   const resolvedIpHash = operatorCallback
     ? (explicitRefereeIpHash ??
-      defaultReferralRegistry.pendingIpHashFor(refereeEmail) ??
-      sha256Short(`referrer:${referrerCheck.canonicalEmail ?? referrerEmail}`))
+      defaultReferralRegistry.pendingIpHashFor(referrerEmail, refereeEmail))
     : sha256Short(clientIp(req));
+
+  if (!resolvedIpHash) {
+    return NextResponse.json(
+      {
+        counted: false,
+        reason: "missing_referee_ip_attribution",
+      },
+      { status: 422, headers: { "Cache-Control": "no-store" } },
+    );
+  }
 
   const evaluation = defaultReferralRegistry.recordAttempt({
     referrerEmail,

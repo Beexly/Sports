@@ -551,3 +551,71 @@ def test_8_redteam_regression_guards_nba_grid_prop_sum_push_and_spine_vetoes() -
     assert shocked_play["approved"] is False
     assert "RULE_118_UNCONFIRMED_STARTER_INJURY_SHOCK_SHRINK_TO_MARKET" in shocked_play["v6_calibration_and_fusion_guard"]["vetoes"]
 
+    # 7. NaN weight / b0 / injury_divergence_threshold rejected; NHL 3-way/2-way coherent; Stage-5 runs on p_fused; Rule 114 never pools sports
+    with pytest.raises(ValueError, match="weight"):
+        offset_logit_fuse(0.50, 0.58, weight=float("nan"))
+    with pytest.raises(ValueError, match="injury_divergence_threshold"):
+        offset_logit_fuse(0.50, 0.72, weight=0.35, starter_confirmed=False, injury_divergence_threshold=float("nan"))
+
+    nhl_dist = nhl_regulation_ot_eng_matrix(3.05, 2.95)
+    assert abs((nhl_dist["p_reg_home"] + nhl_dist["p_reg_draw"] + nhl_dist["p_reg_away"]) - 1.0) < 1e-12
+    assert 0.21 <= nhl_dist["p_reg_draw"] <= 0.30
+    p_ot_implied = (nhl_dist["p_home_ml"] - nhl_dist["p_reg_home"]) / nhl_dist["p_reg_draw"]
+    assert 0.45 <= p_ot_implied <= 0.56
+
+    fused_spine = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_CIN_NO",
+            "away_team": "CIN",
+            "home_team": "NO",
+            "gameday": "2026-11-29",
+            "matchup": "CIN@NO",
+            "market": "SPREAD",
+            "selection": "CIN -3.0",
+            "candidate_side": "AWAY",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.68,
+            "p_dist_raw": 0.51,
+            "fusion_weight": 0.45,
+            "starter_confirmed": True,
+        }
+    )
+    assert fused_spine["p_low_90"] <= fused_spine["p_mean"] <= fused_spine["p_high_90"]
+
+    multi_sport_audit = run_three_ledger_epoch_audit(
+        [
+            {
+                "game_id": "MS_1",
+                "date_iso": "2026-10-18",
+                "sport": "NCAAF",
+                "matchup": "OSU@PSU",
+                "market": "SPREAD",
+                "selection": "OSU -3.5",
+                "american_odds": -110.0,
+                "p_raw": 0.58,
+                "market_fair_prob": 0.52,
+                "outcome": 1,
+                "starter_confirmed": True,
+            },
+            {
+                "game_id": "MS_2",
+                "date_iso": "2026-10-19",
+                "sport": "NHL",
+                "matchup": "BOS@TOR",
+                "market": "MONEYLINE",
+                "selection": "BOS",
+                "american_odds": -115.0,
+                "p_raw": 0.56,
+                "market_fair_prob": 0.52,
+                "outcome": 0,
+                "starter_confirmed": True,
+            },
+        ],
+        n_bootstrap=25,
+    )
+    pg = multi_sport_audit["ledger_2_v6_counterfactual_backtest"]["three_leg_promotion_gate"]
+    assert pg["rule_114_no_cross_sport_pooling"] is True
+    assert pg["evaluated_sports"] == ["NCAAF", "NHL"]
+
+

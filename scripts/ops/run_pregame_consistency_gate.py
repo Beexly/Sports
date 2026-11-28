@@ -1230,32 +1230,41 @@ def inv_17_pinnacle_limits_devig_persport_and_dfs_portfolio_laws(
     sacred_ok = True
     ascii_ok = True
     if is_live_repo:
+        sacred_paths = [
+            "data/nflverse/pbp_2026_w1_w10.parquet",
+            "data/nflverse/pbp_2026_w1_w11.parquet",
+            "brain/mind.jsonl",
+        ]
         gstatus = subprocess.run(
-            [
-                "git",
-                "-C",
-                str(repo_root),
-                "status",
-                "--porcelain",
-                "--",
-                "data/nflverse/pbp_2026_w1_w10.parquet",
-                "data/nflverse/pbp_2026_w1_w11.parquet",
-                "brain/mind.jsonl",
-            ],
+            ["git", "-C", str(repo_root), "status", "--porcelain", "--", *sacred_paths],
             capture_output=True,
             text=True,
             check=False,
         )
-        sacred_ok = gstatus.returncode == 0 and gstatus.stdout.strip() == ""
+        gdiff = subprocess.run(
+            ["git", "-C", str(repo_root), "diff", "--name-only", "origin/main...HEAD", "--", *sacred_paths],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        sacred_ok = (
+            gstatus.returncode == 0
+            and gstatus.stdout.strip() == ""
+            and (gdiff.returncode != 0 or gdiff.stdout.strip() == "")
+        )
         for doc_glob in (
-            "docs/data-sources/research/2026-11-27/intel-plus/**/*.md",
-            "docs/engine/research/2026-11-28/**/*.md",
+            "docs/**/2026-11-27/**/*.md",
+            "docs/**/2026-11-27/**/*.txt",
+            "docs/**/2026-11-28/**/*.md",
+            "docs/**/2026-11-28/**/*.txt",
         ):
             for md_p in repo_root.glob(doc_glob):
                 raw_b = md_p.read_bytes()
                 if any(b > 127 for b in raw_b):
                     ascii_ok = False
                     break
+            if not ascii_ok:
+                break
 
     passed = (
         abs(dv["fair"] - 0.5) < 1e-6

@@ -7,6 +7,7 @@ import sqlite3
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+REPO_ROOT = ROOT.parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -248,6 +249,9 @@ def test_manufacture_team_keys_and_moneyline_skew_ci_offline():
 
 
 def test_dk_ownership_preserves_middle_initial_k_and_supports_cookie_file_flag():
+    import json
+    import pinnacle_periods
+
     names = dk_ownership.parse_lineup_names(
         "QB Patrick K. Mahomes RB Kenneth Walker III K Brandon Aubrey DST Saints"
     )
@@ -257,6 +261,60 @@ def test_dk_ownership_preserves_middle_initial_k_and_supports_cookie_file_flag()
     parsed = parser.parse_args(["--contest-id", "198107824", "--cookie-file", "cookies.txt"])
     assert parsed.contest_id == "198107824"
     assert parsed.cookie_file == "cookies.txt"
+
+    csv_path = REPO_ROOT / "docs/dfs/research/2026-10-01/full-tables/cmain7-tnf-ownership-proj-vs-actual.csv"
+    parsed_csv = dk_ownership.parse_standings_csv(csv_path.read_text(encoding="utf-8"))
+    labels_doc = json.loads((ROOT / "ownership_labels.json").read_text(encoding="utf-8"))
+    assert len(parsed_csv) == labels_doc["players_count"] == 6
+    assert {r["player"]: r["ownership_pct"] for r in labels_doc["labels"]} == {
+        k: v["ownership_pct"] for k, v in parsed_csv.items()
+    }
+
+    assert pinnacle_periods.norm_type("team_total") == "teamtotal"
+    assert pinnacle_periods.norm_type("total") == "total"
+    import tempfile
+
+    orig_pm = pinnacle_periods.P.matchups
+    orig_pg = pinnacle_periods.P.get
+    try:
+        pinnacle_periods.P.matchups = lambda sp: [{"id": 888}]
+        pinnacle_periods.P.get = lambda path: [
+            {
+                "type": "team_total",
+                "period": 0,
+                "isAlternate": False,
+                "team": "home",
+                "prices": [
+                    {"designation": "over", "points": 115.5, "price": -110},
+                    {"designation": "over", "points": 116.5, "price": 105},
+                    {"designation": "under", "points": 115.5, "price": -110},
+                ],
+            },
+            {
+                "type": "team_total",
+                "period": 0,
+                "isAlternate": False,
+                "team": "away",
+                "prices": [
+                    {"designation": "over", "points": 109.5, "price": -110},
+                    {"designation": "under", "points": 109.5, "price": -110},
+                ],
+            },
+        ]
+        with tempfile.TemporaryDirectory() as td_pp:
+            out_csv = str(pathlib.Path(td_pp) / "pp.csv")
+            db_pp = str(pathlib.Path(td_pp) / "pp.db")
+            pinnacle_periods.run(["nba"], out_csv, db_path=db_pp)
+            con_pp = sqlite3.connect(db_pp)
+            pp_rows = dict(
+                con_pp.execute("SELECT market || ':' || side, line FROM pin_periods").fetchall()
+            )
+            con_pp.close()
+            assert pp_rows["teamtotal_home:over"] == 115.5
+            assert pp_rows["teamtotal_away:over"] == 109.5
+    finally:
+        pinnacle_periods.P.matchups = orig_pm
+        pinnacle_periods.P.get = orig_pg
 
 
 def test_period_train_close_ts_and_dfs_metrics_hashseed_determinism():

@@ -276,20 +276,60 @@ def evaluate_play_on_canonical_spine(
     if p_hi is not None:
         p_hi = _clamp_p(float(p_hi) + side_mg_nudge)
 
+    has_explicit_dist = "p_dist_raw" in play_ctx and play_ctx.get("p_dist_raw") is not None
+    side_am = float(play_ctx.get("side_american") or -110.0)
+    opp_am = float(play_ctx.get("opp_american") or -110.0)
+    if has_explicit_dist:
+        from intelligence.engine.unified_stack_orchestrator import build_layer1_book_baseline
+
+        pre_l1 = build_layer1_book_baseline(
+            side_american=side_am,
+            opp_american=opp_am,
+            candidate_side=cand_side,
+            posted_home_spread=play_ctx.get("posted_home_spread"),
+            market_total=float(play_ctx.get("market_total") or 44.0),
+            ml_home_american=play_ctx.get("ml_home_american"),
+            ml_away_american=play_ctx.get("ml_away_american"),
+        )
+        v6_guard = evaluate_v6_calibrated_fusion_and_prop_guard(
+            p_market_shin=float(pre_l1.get("shin_p_fair") or 0.5238),
+            p_dist_raw=float(play_ctx["p_dist_raw"]),
+            fusion_weight=float(play_ctx.get("fusion_weight", 0.20)),
+            starter_confirmed=bool(play_ctx.get("starter_confirmed", True))
+            and bool(play_ctx.get("roster_fresh_verified", True)),
+            market_family=str(play_ctx.get("market_family") or "GAME_LINE"),
+            settled_boxscore_n=int(play_ctx.get("settled_boxscore_n", 0) or 0),
+            prop_hold=pre_l1.get("overround"),
+            include_raw_model_edge=bool(play_ctx.get("include_raw_model_edge", False)),
+            historical_probs=play_ctx.get("historical_probs"),
+            historical_outcomes=play_ctx.get("historical_outcomes"),
+        )
+        p_fused_in = _clamp_p(float(v6_guard["p_fused"]))
+        half_lo = max(0.015, p_raw - float(p_lo)) if p_lo is not None else 0.025
+        half_hi = max(0.015, float(p_hi) - p_raw) if p_hi is not None else 0.025
+        eff_p_raw = p_fused_in
+        eff_p_lo = _clamp_p(min(p_fused_in, p_fused_in - half_lo))
+        eff_p_hi = _clamp_p(max(p_fused_in, p_fused_in + half_hi))
+    else:
+        v6_guard = None
+        eff_p_raw = p_raw
+        eff_p_lo = p_lo
+        eff_p_hi = p_hi
+
     play_eval = evaluate_unified_stack_play(
         game_id=str(play_ctx.get("game_id") or ""),
         matchup=str(play_ctx.get("matchup") or ""),
         market=str(play_ctx.get("market") or "SPREAD"),
         selection=str(play_ctx.get("selection") or ""),
         candidate_side=cand_side,
-        side_american=float(play_ctx.get("side_american") or -110.0),
-        opp_american=float(play_ctx.get("opp_american") or -110.0),
-        p_situational_raw=p_raw,
-        p_sit_low_90=p_lo,
-        p_sit_high_90=p_hi,
-        p_coach_sim=play_ctx.get("p_coach_sim"),
-        p_coach_low_90=play_ctx.get("p_coach_low_90"),
-        p_coach_high_90=play_ctx.get("p_coach_high_90"),
+        side_american=side_am,
+        opp_american=opp_am,
+        p_situational_raw=eff_p_raw,
+        p_sit_low_90=eff_p_lo,
+        p_sit_high_90=eff_p_hi,
+        p_coach_sim=None if has_explicit_dist else play_ctx.get("p_coach_sim"),
+        p_coach_low_90=None if has_explicit_dist else play_ctx.get("p_coach_low_90"),
+        p_coach_high_90=None if has_explicit_dist else play_ctx.get("p_coach_high_90"),
         posted_home_spread=play_ctx.get("posted_home_spread"),
         market_total=float(play_ctx.get("market_total") or 44.0),
         ml_home_american=play_ctx.get("ml_home_american"),
@@ -309,7 +349,8 @@ def evaluate_play_on_canonical_spine(
         misleading_stat_violation=bool(play_ctx.get("misleading_stat_violation", False)),
         decoy_or_qb3_trap_veto=bool(play_ctx.get("decoy_or_qb3_trap_veto", False)),
         referee_or_rule_divergence_flag=bool(play_ctx.get("referee_or_rule_divergence_flag", False)),
-        prop_edge_inside_sharp_hold_veto=bool(play_ctx.get("prop_edge_inside_sharp_hold_veto", False)),
+        prop_edge_inside_sharp_hold_veto=bool(play_ctx.get("prop_edge_inside_sharp_hold_veto", False))
+        or bool(v6_guard and v6_guard["blocked"]),
         raw_implied_or_blended_sport_violation=bool(play_ctx.get("raw_implied_or_blended_sport_violation", False)),
         dfs_portfolio_overlap_violation=bool(play_ctx.get("dfs_portfolio_overlap_violation", False)),
         single_book_unshopped_nhl_nba_veto=bool(play_ctx.get("single_book_unshopped_nhl_nba_veto", False)),
@@ -319,37 +360,38 @@ def evaluate_play_on_canonical_spine(
     l3 = play_eval.get("layer3_coach_mind_fusion") or {}
     l1 = play_eval.get("layer1_book_baseline") or {}
     l4 = play_eval.get("layer4_lessons_firewall") or {}
-    has_explicit_dist = "p_dist_raw" in play_ctx and play_ctx.get("p_dist_raw") is not None
-    v6_guard = evaluate_v6_calibrated_fusion_and_prop_guard(
-        p_market_shin=float(l1.get("shin_p_fair") or 0.5238),
-        p_dist_raw=float(play_ctx["p_dist_raw"]) if has_explicit_dist else float(l3.get("p_mean") or p_raw),
-        fusion_weight=float(play_ctx.get("fusion_weight", 0.20)),
-        starter_confirmed=bool(play_ctx.get("starter_confirmed", True))
-        and bool(play_ctx.get("roster_fresh_verified", True)),
-        market_family=str(play_ctx.get("market_family") or "GAME_LINE"),
-        settled_boxscore_n=int(play_ctx.get("settled_boxscore_n", 0) or 0),
-        prop_hold=l1.get("overround"),
-        include_raw_model_edge=bool(play_ctx.get("include_raw_model_edge", False)),
-        historical_probs=play_ctx.get("historical_probs"),
-        historical_outcomes=play_ctx.get("historical_outcomes"),
-    )
-    resolved_p_mean = (
-        float(v6_guard["p_fused"])
-        if has_explicit_dist
-        else (float(l3["p_mean"]) if l3.get("p_mean") is not None else p_raw)
-    )
+    if v6_guard is None:
+        v6_guard = evaluate_v6_calibrated_fusion_and_prop_guard(
+            p_market_shin=float(l1.get("shin_p_fair") or 0.5238),
+            p_dist_raw=float(l3.get("p_mean") or p_raw),
+            fusion_weight=float(play_ctx.get("fusion_weight", 0.20)),
+            starter_confirmed=bool(play_ctx.get("starter_confirmed", True))
+            and bool(play_ctx.get("roster_fresh_verified", True)),
+            market_family=str(play_ctx.get("market_family") or "GAME_LINE"),
+            settled_boxscore_n=int(play_ctx.get("settled_boxscore_n", 0) or 0),
+            prop_hold=l1.get("overround"),
+            include_raw_model_edge=bool(play_ctx.get("include_raw_model_edge", False)),
+            historical_probs=play_ctx.get("historical_probs"),
+            historical_outcomes=play_ctx.get("historical_outcomes"),
+        )
+    resolved_p_mean = float(l3["p_mean"]) if l3.get("p_mean") is not None else eff_p_raw
+    resolved_p_lo = float(l3["p_low_90"]) if l3.get("p_low_90") is not None else (eff_p_lo if eff_p_lo is not None else resolved_p_mean)
+    resolved_p_hi = float(l3["p_high_90"]) if l3.get("p_high_90") is not None else (eff_p_hi if eff_p_hi is not None else resolved_p_mean)
+    merged_vetoes = list(dict.fromkeys(list(l4.get("vetoes") or []) + list(v6_guard["vetoes"])))
+    merged_warnings = list(dict.fromkeys(list(l4.get("warnings") or []) + list(v6_guard["warnings"])))
+    is_approved = bool(play_eval.get("approved", False)) and not bool(v6_guard["blocked"])
     return {
         "schema": "gse.canonical_play_spine.v1",
-        "approved": bool(play_eval.get("approved", False)) and not bool(v6_guard["blocked"]),
-        "decision": play_eval.get("decision") if not v6_guard["blocked"] else "PASS",
+        "approved": is_approved,
+        "decision": play_eval.get("decision") if is_approved else "PASS",
         "p_mean": resolved_p_mean,
         "p_fused_v6": float(v6_guard["p_fused"]),
-        "p_low_90": float(l3["p_low_90"]) if l3.get("p_low_90") is not None else p_raw,
-        "p_high_90": float(l3["p_high_90"]) if l3.get("p_high_90") is not None else p_raw,
+        "p_low_90": min(resolved_p_lo, resolved_p_mean),
+        "p_high_90": max(resolved_p_hi, resolved_p_mean),
         "market_fair_prob": float(l1.get("shin_p_fair") or 0.5238),
-        "kelly_fraction": float(play_eval.get("kelly_fraction") or 0.0) if not v6_guard["blocked"] else 0.0,
-        "vetoes": list(l4.get("vetoes") or []) + list(v6_guard["vetoes"]),
-        "warnings": list(l4.get("warnings") or []) + list(v6_guard["warnings"]),
+        "kelly_fraction": float(play_eval.get("kelly_fraction") or 0.0) if is_approved else 0.0,
+        "vetoes": merged_vetoes,
+        "warnings": merged_warnings,
         "ml_origin_against_candidate": bool(l1.get("ml_origin_against_candidate", False)),
         "multigrain_team_posteriors": mg_info,
         "unified_play_eval": play_eval,

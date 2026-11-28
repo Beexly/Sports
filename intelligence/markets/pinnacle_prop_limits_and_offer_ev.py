@@ -82,11 +82,11 @@ PER_SPORT_EMPIRICAL_REGIME: Dict[str, Dict[str, Any]] = {
 
 _AMOUNT_RE = re.compile(r"\$\s?([\d,]+(?:\.\d{2})?)")
 _QUAL_PREFIX_RE = re.compile(
-    r"\b(?:bet|wager|stake|place|deposit|min(?:imum)?\.?(?:\s+(?:bet|wager|deposit))?)(?:\s*(?:of|:))?\s+(?:at\s+least\s+)?\$\s?[\d,]+(?:\.\d{2})?(?!\s*(?:bonus|match|welcome|free|back|credit))",
+    r"\b(?:bet|wager|stake|place|deposit|min(?:imum)?\.?(?:\s+(?:bet|wager|deposit))?)(?:\s*(?:of|:|between|from))?\s+(?:at\s+least\s+|up\s+to\s+)?\$\s?[\d,]+(?:\.\d{2})?(?![\d,.])(?:\s*(?:and|to|-|\u2013|or)\s*\$\s?[\d,]+(?:\.\d{2})?(?![\d,.]))?(?!\s*(?:bonus|match|welcome|free|back|credit))",
     re.I,
 )
 _QUAL_SUFFIX_RE = re.compile(
-    r"\$\s?[\d,]+(?:\.\d{2})?\s+(?:min(?:imum)?\.?\s+|qualifying\s+|initial\s+|first\s+)?(?:deposit|wager|bet|stake)\b(?!\s*(?:match|bonus|welcome|free|back|credit))",
+    r"\$\s?[\d,]+(?:\.\d{2})?(?![\d,.])\s+(?:min(?:imum)?\.?\s+|qualifying\s+|initial\s+|first\s+)?(?:deposit|wager|bet|stake)\b(?!\s*(?:match|bonus|welcome|free|back|credit))",
     re.I,
 )
 _ROLLOVER_BEFORE_RE = re.compile(
@@ -94,7 +94,7 @@ _ROLLOVER_BEFORE_RE = re.compile(
     re.I,
 )
 _ROLLOVER_AFTER_RE = re.compile(
-    r"\b(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?)(?:\s*(?:of|:|is))?\s*(?<![\d.])(\d{1,5}(?:\.\d+)?)\s*(?:x|\u00d7|\*)(?!\w)",
+    r"\b(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?)(?:\s*(?:of|:|is))?\s*(?<![\d.])(\d{1,5}(?:\.\d+)?)\s*(?:x|\u00d7|\*)(?!\w)",
     re.I,
 )
 _NO_ROLLOVER_RE = re.compile(
@@ -102,7 +102,7 @@ _NO_ROLLOVER_RE = re.compile(
     re.I,
 )
 _MENTIONS_ROLLOVER_RE = re.compile(
-    r"\b(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?)\b",
+    r"\b(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?\s+(?:requirements?|applies|required|before\s+withdrawal))\b",
     re.I,
 )
 
@@ -266,8 +266,13 @@ def estimate_offer_ev_py(summary: str) -> Optional[Dict[str, Any]]:
         return None
     bonus_usd = max(amounts)
 
-    roll_match = _ROLLOVER_BEFORE_RE.search(summary) or _ROLLOVER_AFTER_RE.search(summary)
-    parsed_raw = float(roll_match.group(1)) if roll_match else None
+    roll_vals = [
+        float(m.group(1))
+        for rx in (_ROLLOVER_BEFORE_RE, _ROLLOVER_AFTER_RE)
+        for m in rx.finditer(summary)
+        if m.group(1) is not None
+    ]
+    parsed_raw = max(roll_vals) if roll_vals else None
     parsed_roll: Optional[Any] = (
         int(parsed_raw) if (parsed_raw is not None and parsed_raw.is_integer()) else parsed_raw
     )

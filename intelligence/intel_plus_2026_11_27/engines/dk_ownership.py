@@ -90,11 +90,13 @@ def parse_standings_csv(csv_text: str) -> Dict[str, Dict[str, Any]]:
             for pname in set(parse_lineup_names(lineup_str)):
                 lineup_counts[pname] = lineup_counts.get(pname, 0) + 1
 
-        player_col = (row.get("Player") or "").strip()
+        player_col = (row.get("Player") or row.get("PLAYER") or "").strip()
         drafted_col = (row.get("%Drafted") or "").strip().rstrip("%")
-        if player_col and drafted_col:
+        actual_own_col = (row.get("ACTUAL_OWNERSHIP_PCT") or row.get("actual_ownership_pct") or "").strip().rstrip("%")
+        if player_col and (drafted_col or actual_own_col):
+            raw_pct = drafted_col if drafted_col else actual_own_col
             try:
-                pct = float(drafted_col)
+                pct = float(raw_pct)
             except ValueError:
                 continue
             fpts_raw = (row.get("FPTS") or "").strip()
@@ -104,10 +106,10 @@ def parse_standings_csv(csv_text: str) -> Dict[str, Dict[str, Any]]:
                 fpts = None
             by_player[player_col] = {
                 "player": player_col,
-                "position": (row.get("Roster Position") or "").strip(),
+                "position": (row.get("Roster Position") or row.get("POS") or "").strip(),
                 "ownership_pct": round(pct, 2),
                 "fpts": fpts,
-                "source": "dk_pct_drafted_column",
+                "source": "dk_pct_drafted_column" if drafted_col else "actual_ownership_pct_column",
             }
 
     if not by_player and total_entries > 0:
@@ -147,7 +149,7 @@ def evaluate_against_proxy(
 
 def build_arg_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description="Parse DK post-lock contest standings CSV into real ownership labels")
-    ap.add_argument("--csv", help="Path to downloaded DK post-lock contest-standings CSV")
+    ap.add_argument("--csv", help="Path to downloaded DK post-lock contest-standings or benchmark ownership CSV")
     ap.add_argument("--contest-id", help="Optional DK contestId to download when --cookie-file is provided")
     ap.add_argument("--cookie-file", help="Authenticated DK Netscape/header cookie file for live standings download")
     ap.add_argument("--draftables", help="Optional draftables JSON to score ownership proxy MAE")
@@ -159,16 +161,26 @@ def main() -> None:
     ap = build_arg_parser()
     args = ap.parse_args()
 
+    source_desc = ""
     if args.csv:
-        raw_csv = pathlib.Path(args.csv).read_text(encoding="utf-8", errors="ignore")
+        csv_path = pathlib.Path(args.csv).resolve()
+        raw_csv = csv_path.read_text(encoding="utf-8", errors="ignore")
+        repo_root = ROOT.parents[2]
+        try:
+            source_desc = csv_path.relative_to(repo_root).as_posix()
+        except ValueError:
+            source_desc = csv_path.name
     elif args.contest_id and args.cookie_file:
         raw_csv = fetch_standings_csv_with_cookie(args.contest_id, args.cookie_file)
+        source_desc = f"draftkings_contest:{args.contest_id}"
     else:
         ap.error("provide either --csv <standings.csv> or both --contest-id and --cookie-file")
         return
 
     labels = parse_standings_csv(raw_csv)
     payload: Dict[str, Any] = {
+        "source_csv": source_desc,
+        "live_unauthenticated_dk_export_status": "HTTP_401_SESSION_COOKIE_REQUIRED",
         "players_count": len(labels),
         "labels": list(labels.values()),
     }

@@ -95,6 +95,9 @@ export function canMintSignalPicksNow(
     currentMinutes < NEON_SLEEP_END_CT_MINUTES;
 
   if (env["GSE_ALLOW_OFF_CADENCE_MINT"] === "true") {
+    if (inNeonSleepWindow) {
+      return { allowed: false, reason: "neon_sleep_window_active" };
+    }
     return { allowed: true, reason: "env_override_off_cadence" };
   }
 
@@ -103,13 +106,21 @@ export function canMintSignalPicksNow(
     const hasEventAlert =
       env["GSE_ENABLE_EVENT_DRIVEN_ALERTS"] === "true" &&
       parsedUrl.searchParams.get("eventAlert") === "1";
-    const hasQueryWindowOverride =
+    const hasAutomatedWindowOverride =
       parsedUrl.searchParams.get("sealWindow") === "1" ||
-      parsedUrl.searchParams.get("forceWindow") === "true" ||
+      parsedUrl.searchParams.get("forceWindow") === "true";
+    // Explicit manual operator lockWindow override preserved per lib/packages/__tests__/unlock-cookie.test.ts:60-67
+    const hasManualLockOverride =
       parsedUrl.searchParams.get("lockWindow") === "1" ||
       parsedUrl.searchParams.get("forceLockWindow") === "true";
 
-    if (hasQueryWindowOverride) {
+    if (hasManualLockOverride) {
+      return { allowed: true, reason: "query_window_override" };
+    }
+    if (hasAutomatedWindowOverride) {
+      if (inNeonSleepWindow) {
+        return { allowed: false, reason: "neon_sleep_window_active" };
+      }
       return { allowed: true, reason: "query_window_override" };
     }
     if (hasEventAlert) {

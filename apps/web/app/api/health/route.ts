@@ -105,10 +105,13 @@ export async function GET(request?: Request): Promise<NextResponse> {
 
   const operator = await isOperatorCaller(request);
   const detailFullAuthorized = detailFullRequested && (operator || hasAuthorizedDetailToken(request));
-  const detail: HealthDisclosureLevel = operator
-    ? "operator"
-    : detailFullAuthorized
+  const effectiveOperator = operator && !detailFullRequested;
+  const detail: HealthDisclosureLevel = detailFullRequested
+    ? detailFullAuthorized
       ? "full"
+      : "public"
+    : effectiveOperator
+      ? "operator"
       : "public";
 
   // Readiness (DB + ingestion) — Sentinel / uptime still use ok + HTTP.
@@ -141,7 +144,7 @@ export async function GET(request?: Request): Promise<NextResponse> {
   // so this array republishes every free-text string the capability redaction
   // strips. Not computed at all for a public caller — nothing to leak, and the
   // composition work is skipped on the hot anonymous path.
-  const capabilityGraph = operator
+  const capabilityGraph = effectiveOperator
     ? projectCapabilityGraph(composeCapabilityGraph(capabilities))
     : null;
 
@@ -155,7 +158,7 @@ export async function GET(request?: Request): Promise<NextResponse> {
   // `operatorHint` is exactly the window an attacker wants and no uptime
   // monitor needs. Skipping it for public callers also drops a DB read from
   // every anonymous hit.
-  const schedulerLiveness = operator
+  const schedulerLiveness = effectiveOperator
     ? await assessSchedulerLiveness().catch(() => null)
     : null;
 
@@ -174,18 +177,18 @@ export async function GET(request?: Request): Promise<NextResponse> {
       status,
       strict,
       detail,
-      checks: operator
+      checks: effectiveOperator
         ? checks
         : redactHealthChecks(checks, { includeTimestamps: detailFullAuthorized }),
-      capabilities: operator
+      capabilities: effectiveOperator
         ? capabilities
         : redactCapabilities(capabilities, { includeTimestamps: detailFullAuthorized }),
       // Absent, not null, for public callers: an omitted key asserts less than a
       // null one. Both consumers already tolerate absence
       // (`Array.isArray(H.capabilityGraph) ? … : []` in impeccable-probe.mjs).
-      ...(operator ? { capabilityGraph, schedulerLiveness } : {}),
+      ...(effectiveOperator ? { capabilityGraph, schedulerLiveness } : {}),
       deployment:
-        operator || detailFullAuthorized
+        effectiveOperator || detailFullAuthorized
           ? { sha: deploymentSha(), observedAt: new Date().toISOString() }
           : { sha: deploymentSha() },
     },

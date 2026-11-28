@@ -30,17 +30,18 @@ const FREE_PLAY_CONVERSION = 0.7;
 const CASH_CONVERSION = 1.0;
 
 const QUALIFYING_PREFIX =
-  /\b(?:bet|wager|stake|place|deposit|min(?:imum)?\.?(?:\s+(?:bet|wager|deposit))?)(?:\s*(?:of|:))?\s+(?:at\s+least\s+)?\$\s?[\d,]+(?:\.\d{2})?(?!\s*(?:bonus|match|welcome|free|back|credit))/gi;
+  /\b(?:bet|wager|stake|place|deposit|min(?:imum)?\.?(?:\s+(?:bet|wager|deposit))?)(?:\s*(?:of|:|between|from))?\s+(?:at\s+least\s+|up\s+to\s+)?\$\s?[\d,]+(?:\.\d{2})?(?![\d,.])(?:\s*(?:and|to|-|\u2013|or)\s*\$\s?[\d,]+(?:\.\d{2})?(?![\d,.]))?(?!\s*(?:bonus|match|welcome|free|back|credit))/gi;
 const QUALIFYING_SUFFIX =
-  /\$\s?[\d,]+(?:\.\d{2})?\s+(?:min(?:imum)?\.?\s+|qualifying\s+|initial\s+|first\s+)?(?:deposit|wager|bet|stake)\b(?!\s*(?:match|bonus|welcome|free|back|credit))/gi;
+  /\$\s?[\d,]+(?:\.\d{2})?(?![\d,.])\s+(?:min(?:imum)?\.?\s+|qualifying\s+|initial\s+|first\s+)?(?:deposit|wager|bet|stake)\b(?!\s*(?:match|bonus|welcome|free|back|credit))/gi;
 const AMOUNT = /\$\s?([\d,]+(?:\.\d{2})?)/g;
 const ROLLOVER_BEFORE =
-  /(?<![\d.])(\d{1,5}(?:\.\d+)?)\s*(?:x|\u00d7|\*)\s*(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?)\b/i;
+  /(?<![\d.])(\d{1,5}(?:\.\d+)?)\s*(?:x|\u00d7|\*)\s*(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?)\b/gi;
 const ROLLOVER_AFTER =
-  /\b(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?)(?:\s*(?:of|:|is))?\s*(?<![\d.])(\d{1,5}(?:\.\d+)?)\s*(?:x|\u00d7|\*)(?!\w)/i;
+  /\b(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?)(?:\s*(?:of|:|is))?\s*(?<![\d.])(\d{1,5}(?:\.\d+)?)\s*(?:x|\u00d7|\*)(?!\w)/gi;
 const NO_ROLLOVER =
   /\b(?:no|zero|(?<![\d.])0(?:\.0+)?\s*(?:x|\u00d7|\*))\s*(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?)\b/i;
-const MENTIONS_ROLLOVER = /\b(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?)\b/i;
+const MENTIONS_ROLLOVER =
+  /\b(?:rollovers?|playthroughs?|wagering(?:\s+requirements?)?|wagers?\s+(?:requirements?|applies|required|before\s+withdrawal))\b/i;
 
 function maxAmount(text: string): number | null {
   const cleaned = text.replace(QUALIFYING_PREFIX, " ").replace(QUALIFYING_SUFFIX, " ");
@@ -51,6 +52,20 @@ function maxAmount(text: string): number | null {
     const value = Number(rawGroup.replace(/,/g, ""));
     if (!Number.isFinite(value) || value <= 0) continue;
     if (best === null || value > best) best = value;
+  }
+  return best;
+}
+
+function maxRollover(text: string): number | null {
+  let best: number | null = null;
+  for (const rx of [ROLLOVER_BEFORE, ROLLOVER_AFTER]) {
+    for (const match of text.matchAll(rx)) {
+      const rawGroup = match[1];
+      if (rawGroup === undefined) continue;
+      const value = Number(rawGroup);
+      if (!Number.isFinite(value) || value < 0) continue;
+      if (best === null || value > best) best = value;
+    }
   }
   return best;
 }
@@ -68,9 +83,7 @@ export function estimateOfferEv(summary: string): OfferEconomics | null {
   const bonusUsd = maxAmount(summary);
   if (bonusUsd === null) return null;
 
-  const rolloverRaw = summary.match(ROLLOVER_BEFORE)?.[1] ?? summary.match(ROLLOVER_AFTER)?.[1];
-  const parsedRollover =
-    rolloverRaw !== undefined && Number.isFinite(Number(rolloverRaw)) ? Number(rolloverRaw) : null;
+  const parsedRollover = maxRollover(summary);
   const explicitNoRollover =
     parsedRollover === 0 || (NO_ROLLOVER.test(summary) && parsedRollover === null);
   if (parsedRollover === null && !explicitNoRollover && MENTIONS_ROLLOVER.test(summary)) {
