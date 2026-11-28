@@ -31,13 +31,15 @@ const CASH_CONVERSION = 1.0;
 
 const QUALIFYING_AMOUNT =
   /\b(?:bet|wager|stake|min(?:imum)?(?:\s+(?:bet|wager|deposit))?)\s+\$\s?[\d,]+(?:\.\d{2})?(?!\s*(?:bonus|match|welcome|free|back|credit))/gi;
+const QUALIFYING_DEPOSIT =
+  /\bdeposit\s+(?:at\s+least\s+)?\$\s?[\d,]+(?:\.\d{2})?\s*(?:,|\s+to\b|\s+and\b|\s+for\b|\s+get\b)/gi;
 const AMOUNT = /\$\s?([\d,]+(?:\.\d{2})?)/g;
 const ROLLOVER = /(\d{1,3})\s*(?:x|×|\*)\s*(?:rollover|playthrough|wagering|wager)/i;
 const NO_ROLLOVER = /\bno\s*(?:rollover|playthrough|wagering|wager)\b/i;
 const UP_TO = /up to/i;
 
 function maxAmount(text: string): number | null {
-  const cleaned = text.replace(QUALIFYING_AMOUNT, " ");
+  const cleaned = text.replace(QUALIFYING_DEPOSIT, " ").replace(QUALIFYING_AMOUNT, " ");
   let best: number | null = null;
   for (const match of cleaned.matchAll(AMOUNT)) {
     const rawGroup = match[1];
