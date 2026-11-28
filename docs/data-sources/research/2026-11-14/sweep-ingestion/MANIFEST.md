@@ -1434,3 +1434,26 @@ items present. Running corpus total: 14,613 records.
   16 keys in canonical order, 0 em/en dashes,
   headline items present. Running corpus total:
   15,276 records.
+
+## Delta 2026-11-28 X analytics AM (landed 2026-11-28 morning CT)
+
+- File: delta-2026-11-28-x-analytics-am.jsonl
+  (10 records, 10,615 B)
+- Lane: x-analytics. Source: 2026-11-28 section of
+  docs/archive/AGENTS_HISTORY_2026_11.md (Sports main
+  a1d082d); window after 2126330957926224005, new
+  watermark 2126688366959681611.
+- All 10 ID-keyed, verdict INVENTORIED; 11 duplicates
+  skipped (mostly posts already landed by the
+  2026-11-27 X PM lane).
+- New: sfdata YAC/reception + 3rd-down receiver
+  success + total QB EPA; Gridiron Aggressiveness +
+  Passer Rating (NGS); PFF Air Yards Pct (Milton
+  80.8%); sharpshotcalc schedule-adjusted defensive
+  EPA/play; hawkblogger playoff odds (simulator
+  probability, not bookmaker pricing). Gridiron
+  NO-CIN matchup card has no ID - flagged for the
+  next run. True unique after this delta: 15,285.
+  Motif spot-verified: 10 lines, 16 keys in canonical
+  order, 0 em/en dashes, headline items present.
+  Running corpus total: 15,286 records.
