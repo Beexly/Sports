@@ -27,7 +27,7 @@ def main():
     a = ap.parse_args()
 
     db = sqlite3.connect(a.db)
-    where = "WHERE fair_over IS NOT NULL" + (f" AND league='{a.league}'" if a.league else "")
+    where = "WHERE fair_over IS NOT NULL" + (f" AND upper(league)=upper('{a.league}')" if a.league else "")
     rows = db.execute(f"""SELECT player, team, stat, line, book, over, under, fair_over, minutes, b2b, injury
                           FROM book_props {where}""").fetchall()
     if not rows:
