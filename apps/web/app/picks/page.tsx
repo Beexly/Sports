@@ -16,6 +16,7 @@ import {
 } from "@/lib/ledger/verified-ledger-view";
 import { PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS } from "@/lib/ledger/public-record";
 import { loadVerifiedWeek12SovereignSlate } from "@/lib/slate/sovereign-week12-loader";
+import { sealedPacketState } from "@/lib/slate/sealed-pack-freshness";
 import { checkPurchaseLedgerAccess } from "@/lib/packages/purchase-ledger";
 import { loadVerifiedMemberSniperCard } from "@/lib/packages/member-sniper-card-server";
 import {
@@ -120,6 +121,10 @@ export default async function PicksPage(): Promise<JSX.Element> {
     : sealedSlate.board.counts.evaluated;
 
   const activeSlate = getActiveSlateMeta();
+  const sealedPacket = week12Sovereign
+    ? sealedPacketState(week12Sovereign.execution_receipt.primary_matchup)
+    : null;
+  const sealedPacketKickedOff = sealedPacket === "KICKED_OFF";
   const sealedWeek = sealedSlate.board.week ?? 0;
   const displaySlateTitle = week12Sovereign
     ? `2026 Week ${week12Sovereign.week} Holiday Window`
@@ -201,14 +206,30 @@ export default async function PicksPage(): Promise<JSX.Element> {
             <div className="mt-1 font-display text-2xl text-ion-white">
               {sealedSlatePlaysCount} member markets sealed ({evaluatedMarketsCount} evaluated)
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-ion-2">
-              Member packs on /packages open the full pre-kickoff packet (game lines, player props,
-              plus-money pairings, and DraftKings cores) verified against active injury rulings.
-            </p>
-            {week12Sovereign && (
-              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-verify">
-                Pre-kickoff receipt {week12Sovereign.execution_receipt.receipt_sha256.slice(0, 12)} · 5/5 verification gates passed
-              </p>
+            {sealedPacketKickedOff ? (
+              <>
+                <p className="mt-2 text-xs leading-relaxed text-ion-2">
+                  This packet is complete. Its game kicked off, so the card is archived rather than
+                  repriced: nothing here is a live ticket any more. The open door is the Sunday
+                  Main Slate on /packages.
+                </p>
+                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ion-1">
+                  Archived packet {week12Sovereign ? week12Sovereign.execution_receipt.receipt_sha256.slice(0, 12) : ""} · sealed pre-kickoff with 5/5 verification gates passed
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="mt-2 text-xs leading-relaxed text-ion-2">
+                  Member packs on /packages open the full pre-kickoff packet (game lines, player
+                  props, plus-money pairings, and DraftKings cores) verified against active injury
+                  rulings.
+                </p>
+                {week12Sovereign && (
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-verify">
+                    Pre-kickoff receipt {week12Sovereign.execution_receipt.receipt_sha256.slice(0, 12)} · 5/5 verification gates passed
+                  </p>
+                )}
+              </>
             )}
           </div>
         </section>
