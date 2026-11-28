@@ -21,7 +21,7 @@ Searches Run:
    - Verified in `economics.ts:27-30` and `pinnacle_prop_limits_and_offer_ev.py:20-23`.
 2. **REQ-S04-02 (Omit `offerEconomics` when no bonus dollar amount is stated or promo is compliance-dropped):** `implemented`
    - Verified in `economics.ts:90-91`, `public-payload.ts:61-88`, and `promotion-offer-economics.test.ts:9-12,170-226`.
-3. **REQ-S04-03 (Explicit no-rollover / `0x` rollover = `0` effective rolls; unstated rollover = `1` roll; any unquantified rollover clause — including mixed `no deposit rollover, wagering requirements apply to bonus` — returns `null`):** `implemented`
+3. **REQ-S04-03 (Explicit no-rollover / `0x` rollover = `0` effective rolls; unstated rollover = `1` roll; any unquantified rollover clause - including mixed `no deposit rollover, wagering requirements apply to bonus` - returns `null`):** `implemented`
    - Verified via `unquantifiedRemainder` stripping in `economics.ts:93-105`, `pinnacle_prop_limits_and_offer_ev.py:271-285`, `promotion-offer-economics.test.ts:159-167`, and `test_rules_113_115_pinnacle_limits_devig_and_offer_ev.py:84-86`.
 4. **REQ-S04-04 (Bidirectional, decimal, plural, multi-clause max, and adjective-qualified rollovers e.g. `rollover 35x`, `wager 35x`, `35x casino rollover`, `deposit 0x rollover, 20x bonus rollover` -> `20`):** `implemented`
    - Verified in `economics.ts:37-49,66-78`, `pinnacle_prop_limits_and_offer_ev.py:92-109,277-284`, and `promotion-offer-economics.test.ts:76-143`.
