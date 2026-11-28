@@ -10,6 +10,15 @@ a caller can see how far it moved.
 """
 import argparse, math, sqlite3, statistics
 
+# Two calibrators, and they must not be mixed. The Kalshi pair was fitted on binary YES/NO milestone
+# contracts whose base rate is ~0.47 and whose YES side is retail-heavy; a two-way sportsbook over/under
+# is symmetric and centred near 0.50, so carrying the Kalshi intercept (-0.461) onto a book stamps a
+# phantom UNDER lean of ~9-14 points on every leg.
+PRESETS = {
+    "kalshi": (0.792, -0.461),   # binary YES/NO, fitted, date-split
+    "book": (0.792, 0.0),        # two-way O/U: temperature only, so over + under stay exactly 1.0
+    "raw": (1.0, 0.0),           # no correction
+}
 DEFAULT_A = 0.792
 DEFAULT_B = -0.461
 
@@ -48,6 +57,7 @@ def fit(db_path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--price", type=float)
+    ap.add_argument("--preset", choices=list(PRESETS), default="kalshi")
     ap.add_argument("--fit", action="store_true")
     ap.add_argument("--db", default="odds.db")
     a = ap.parse_args()
@@ -59,8 +69,9 @@ def main():
         return
     if a.price is None:
         raise SystemExit("give --price or --fit")
-    out = correct(a.price)
-    print(f"{a.price:.4f} -> {out:.4f}  ({100 * (out - a.price):+.2f} prob pts)")
+    slope, icpt = PRESETS[a.preset]
+    out = correct(a.price, slope, icpt)
+    print(f"[{a.preset} a={slope} b={icpt}] {a.price:.4f} -> {out:.4f}  ({100 * (out - a.price):+.2f} prob pts)")
 
 
 if __name__ == "__main__":
