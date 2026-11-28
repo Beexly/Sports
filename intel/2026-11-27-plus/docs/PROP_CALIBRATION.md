@@ -46,3 +46,26 @@ Fit the pair on a trailing slice and re-fit as it drifts; do not hard-code these
   source before applying it there.
 - Half-split, not by date. A date split is the honest next run and would answer whether the miscalibration is stable
   or a property of this window.
+
+## The caveat is closed — date split, and the correction holds
+
+Re-run split by date instead of at random (train before 2024-11-26, test after): **ECE raw 0.0557 → corrected
+0.0299**, Brier 0.1725 → 0.1711, with a fitted **a = 0.792**, even further below 1 than the random split gave. The
+miscalibration is a property of the market, not of one window.
+
+## How aggressive it is, in numbers
+
+`prop_price.py` applies the map and prints the shift:
+
+| raw price | corrected | shift |
+|---|---|---|
+| 0.35 | 0.279 | −7.1 pts |
+| 0.62 | 0.482 | **−13.8 pts** |
+| 0.85 | 0.714 | −13.6 pts |
+
+A 0.62 that corrects to 0.48 is a *pass*, not a bet — that is how much of a prop favourite is the market's own
+optimism. It is a big move, and it is supported by both splits, but it should be re-fit per venue: a book that prices
+props well would need a slope closer to 1, and applying 0.792 to a sharp book would over-correct into value that is
+not there.
+
+**Usage rule: fit the pair on trailing data from the source being priced, apply only to that source.**
