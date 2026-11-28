@@ -29,6 +29,8 @@ from __future__ import annotations
 import math
 from typing import Any, Dict, List, Optional, Tuple
 
+from intelligence.calibration.oof_logit_temp_calibration import LogitTempCalibrator
+from intelligence.markets.market_fusion_v2 import offset_logit_fuse
 from intelligence.markets.nb2_prop_pricing_and_steam_detector import (
     CountingPropContext,
     CountingPropPricer,
@@ -37,6 +39,11 @@ from intelligence.markets.nb2_prop_pricing_and_steam_detector import (
     fractional_kelly,
     shin_devig,
 )
+from intelligence.markets.prop_calibration_v2 import (
+    KalshiBinaryCalibrator,
+    SportsbookTwoWayPropCalibrator,
+)
+from intelligence.markets.score_dist_v2 import murphy_brier_decomposition
 from scripts.ops.gse_sniper_card import SniperCandidate, evaluate_sniper_candidate
 
 
@@ -602,4 +609,77 @@ def evaluate_unified_stack_play(
             "blocked": layer4["blocked"],
         },
         "layer5_stage5_gate": gate,
+    }
+
+
+def evaluate_v6_calibrated_fusion_and_prop_guard(
+    *,
+    p_market_shin: float,
+    p_dist_raw: float,
+    fusion_weight: float = 0.20,
+    starter_confirmed: bool = True,
+    market_family: str = "GAME_LINE",
+    settled_boxscore_n: int = 0,
+    prop_hold: Optional[float] = None,
+    include_raw_model_edge: bool = False,
+    cal_a: float = 0.0,
+    cal_b: float = 0.78,
+    historical_probs: Optional[Sequence[float]] = None,
+    historical_outcomes: Optional[Sequence[int]] = None,
+) -> Dict[str, Any]:
+    """Enforce Rules 117-119: OOF Logit-Temp calibration + Murphy check, injury-guarded
+    offset log-odds fusion (w_eff <= 0.45), and Two-Calibrator prop anti-contamination.
+    """
+    vetoes: List[str] = []
+    warnings: List[str] = []
+    fam = str(market_family or "GAME_LINE").strip().upper()
+
+    if fam == "KALSHI_BINARY":
+        p_dist_cal = KalshiBinaryCalibrator().calibrate(p_dist_raw, market_family="KALSHI_BINARY")
+        prop_cal_mode = "KALSHI_BINARY_PLATT"
+    elif fam == "SPORTSBOOK_TWO_WAY":
+        sb_cal = SportsbookTwoWayPropCalibrator(settled_boxscore_n=int(settled_boxscore_n))
+        p_dist_cal = sb_cal.calibrate(p_dist_raw, market_family="SPORTSBOOK_TWO_WAY")
+        prop_cal_mode = sb_cal.mode
+        if prop_hold is not None and float(prop_hold) > 0.0 and abs(p_dist_cal - float(p_market_shin)) < 0.0409:
+            warnings.append("RULE_113_PROP_EDGE_INSIDE_PINNACLE_409_HOLD")
+        if include_raw_model_edge:
+            warnings.append("RULE_119_ANTI_DOUBLE_COUNT_RAW_MODEL_PROP_WARNING")
+    else:
+        calibrator = LogitTempCalibrator(a_0=float(cal_a), b_0=float(cal_b))
+        p_dist_cal = float(calibrator.predict_proba(float(p_dist_raw)))
+        prop_cal_mode = "OOF_LOGIT_TEMP_PRIOR"
+
+    murphy_stats: Optional[Dict[str, float]] = None
+    if historical_probs is not None and historical_outcomes is not None and len(historical_probs) > 0:
+        murphy_stats = murphy_brier_decomposition(historical_probs, historical_outcomes)
+        if murphy_stats["reliability"] > 0.035:
+            vetoes.append("RULE_117_UNCALIBRATED_RAW_DISTRIBUTION_RELIABILITY_EXCEEDED")
+
+    fusion = offset_logit_fuse(
+        p_market_shin=float(p_market_shin),
+        p_dist_cal=float(p_dist_cal),
+        weight=float(fusion_weight),
+        starter_confirmed=bool(starter_confirmed),
+    )
+    if float(fusion_weight) > fusion["max_weight_cap"] + 1e-12:
+        warnings.append("RULE_118_FUSION_WEIGHT_CAPPED_AT_045")
+    if fusion["injury_shock_triggered"]:
+        warnings.append("RULE_118_UNCONFIRMED_STARTER_INJURY_SHOCK_SHRINK_TO_MARKET")
+
+    return {
+        "schema": "gse.v6_calibration_fusion_guard.v1",
+        "rules_enforced": ["RULE_117", "RULE_118", "RULE_119"],
+        "market_family": fam,
+        "prop_calibration_mode": prop_cal_mode,
+        "p_dist_raw": round(float(p_dist_raw), 6),
+        "p_dist_cal": round(float(p_dist_cal), 6),
+        "p_fused": round(float(fusion["p_fused"]), 6),
+        "w_eff": float(fusion["w_eff"]),
+        "injury_shock_triggered": bool(fusion["injury_shock_triggered"]),
+        "guard_reason": fusion["guard_reason"],
+        "murphy_stats": murphy_stats,
+        "vetoes": tuple(vetoes),
+        "warnings": tuple(warnings),
+        "blocked": len(vetoes) > 0,
     }
