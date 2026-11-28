@@ -36,3 +36,20 @@ has the weighting harness to prove or disprove that on a validation slice.
    features rather than relying on the raw rate alone.
 3. **Add opponent quality**: rates currently average over whoever the team played. A strength-of-schedule adjustment
    (opponent's conceded rate) is the obvious missing term and is cheap.
+
+## Step 1 done — the fusion, measured
+
+NHL spreads, 275 graded sides, market fair as the prior and the rate model as the tilt:
+
+| blend weight on the model | Brier |
+|---|---|
+| 0.00 (pure market) | 0.2317 |
+| **0.20** | **0.2307** |
+| 0.35 | 0.2318 |
+| 0.50 | 0.2349 |
+
+It helps — by 0.001, and only at a light weight. Past a fifth of the weight the mechanism view starts dragging the
+market down, so it is a **tilt, not a co-equal source**: keep it at 0.2 on hockey spreads, and do not let it anywhere
+near totals until the dispersion problem is actually solved.
+
+That 0.001 is real but thin, and it is the honest size of what rate-based pricing adds over the market on this sport.
