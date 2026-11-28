@@ -21,11 +21,13 @@ def main():
     ap.add_argument("--min-edge", type=float, default=0.04)
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--raw", action="store_true", help="skip the calibration correction")
+    ap.add_argument("--league", help="restrict to one league (NBA, NHL, CFB, CBB, NFL)")
     a = ap.parse_args()
 
     db = sqlite3.connect(a.db)
-    rows = db.execute("""SELECT player, team, stat, line, book, over, under, fair_over, minutes, b2b, injury
-                         FROM book_props WHERE fair_over IS NOT NULL""").fetchall()
+    where = "WHERE fair_over IS NOT NULL" + (f" AND league='{a.league}'" if a.league else "")
+    rows = db.execute(f"""SELECT player, team, stat, line, book, over, under, fair_over, minutes, b2b, injury
+                          FROM book_props {where}""").fetchall()
     if not rows:
         raise SystemExit("no captured props with a fair price")
 
