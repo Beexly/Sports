@@ -47,14 +47,23 @@ const CANONICAL_WINDOWS_CT: Readonly<Record<string, readonly number[]>> = {
   Wed: [12 * 60], // 12:00 CT Noon Master Window #1
   Thu: [17 * 60 + 45], // 17:45 CT TNF T-90m
   Fri: [12 * 60, 12 * 60 + 30], // 12:00 & 12:30 CT Black Friday / Noon Master Window #2
+  Sat: [
+    9 * 60, // 09:00 CT Saturday NCAAF Early T-90m / Slate
+    11 * 60, // 11:00 CT Saturday NCAAF Noon Slate
+    14 * 60, // 14:00 CT Saturday NCAAF Afternoon Slate
+  ],
   Sun: [
     7 * 60, // 07:00 CT International T-90m
     10 * 60 + 30, // 10:30 CT Sunday Early T-90m
     12 * 60, // 12:00 CT Noon Master Window #3
     13 * 60 + 55, // 13:55 CT Sunday Late T-90m
     17 * 60 + 50, // 17:50 CT SNF T-90m
+    18 * 60 + 30, // 18:30 CT NCAAF Sunday Opener window
   ],
-  Mon: [17 * 60 + 45], // 17:45 CT MNF T-90m
+  Mon: [
+    8 * 60 + 30, // 08:30 CT NFL Monday Opener window
+    17 * 60 + 45, // 17:45 CT MNF T-90m
+  ],
 };
 
 const WINDOW_HALF_WIDTH_MINUTES = 30;
@@ -77,8 +86,15 @@ export function canMintSignalPicksNow(
     return { allowed: true, reason: "env_override_off_cadence" };
   }
 
+  if (env["GSE_ENABLE_EVENT_DRIVEN_ALERTS"] === "true") {
+    return { allowed: true, reason: "event_driven_alert_override" };
+  }
+
   try {
     const parsedUrl = new URL(request.url);
+    if (parsedUrl.searchParams.get("eventAlert") === "1") {
+      return { allowed: true, reason: "event_driven_alert_override" };
+    }
     if (
       parsedUrl.searchParams.get("sealWindow") === "1" ||
       parsedUrl.searchParams.get("forceWindow") === "true" ||

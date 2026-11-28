@@ -13,6 +13,7 @@ from intelligence.engine.unified_stack_orchestrator import (  # noqa: E402
     compute_layer2_situational_overlay,
     evaluate_permanent_lessons_firewall,
     evaluate_unified_stack_play,
+    evaluate_v6_calibrated_fusion_and_prop_guard,
     fuse_coach_mind_and_situational,
     spread_implied_by_win_prob,
 )
@@ -23,6 +24,7 @@ __all__ = [
     "compute_layer2_situational_overlay",
     "evaluate_permanent_lessons_firewall",
     "evaluate_unified_stack_play",
+    "evaluate_v6_calibrated_fusion_and_prop_guard",
     "fuse_coach_mind_and_situational",
     "spread_implied_by_win_prob",
 ]
