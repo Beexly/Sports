@@ -53,6 +53,45 @@ def epoch(iso):
         return None
 
 
+def ticker_close_epoch(ticker):
+    """Fallback close epoch parsed from Kalshi YYMMMDD[HHMM] ticker token when close_time is absent."""
+    import re
+
+    m = re.search(
+        r"-(\d{2})(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(\d{2})(\d{4})?",
+        (ticker or "").upper(),
+    )
+    if not m:
+        return None
+    yy, mon, dd, hhmm = m.groups()
+    hh = hhmm[:2] if hhmm else "23"
+    mm = hhmm[2:] if hhmm else "59"
+    try:
+        dt = datetime.strptime(f"20{yy}-{mon}-{dd}T{hh}:{mm}:00+00:00", "%Y-%b-%dT%H:%M:%S%z")
+        return int(dt.timestamp())
+    except Exception:
+        return None
+
+
+def resolve_close_ts(market, candles_list=None):
+    """Extract integer UTC close timestamp from Kalshi v2 market dict or candle/ticker fallback."""
+    m = market or {}
+    raw = m.get("close_ts")
+    if isinstance(raw, (int, float)) and raw > 0:
+        return int(raw)
+    for key in ("close_time", "expiration_time", "latest_expiration_time", "settlement_ts"):
+        val = m.get(key)
+        if isinstance(val, (int, float)) and val > 0:
+            return int(val)
+        if isinstance(val, str) and val:
+            ep = epoch(val)
+            if ep:
+                return ep
+    if candles_list and isinstance(candles_list[-1].get("ts"), (int, float)):
+        return int(candles_list[-1]["ts"])
+    return ticker_close_epoch(m.get("ticker") or "")
+
+
 def candles(series, ticker, market=None):
     """Kalshi caps the requested span, so the window is derived from the market's own open/close times."""
     start = epoch((market or {}).get("open_time") or "") or 1790000000
@@ -71,22 +110,36 @@ def candles(series, ticker, market=None):
     return out
 
 
+DEFAULT_PERIOD_PATTERNS = ("1H", "2H", "1Q", "2Q", "3Q", "4Q", "Q1", "Q2", "Q3", "Q4", "1I", "F5")
+
+
+def match_period_series(series_list, pattern_spec):
+    """Filter Kalshi series tickers by comma-separated period patterns (1H, 1Q..4Q, 1I, F5, or ALL)."""
+    spec = (pattern_spec or "1H").strip().upper()
+    tokens = DEFAULT_PERIOD_PATTERNS if spec == "ALL" else tuple(t.strip() for t in spec.split(",") if t.strip())
+    return [s for s in series_list if any(tok in s.upper() for tok in tokens)]
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--series-pattern", default="1H")
+    ap.add_argument("--series-pattern", default="1H", help="Comma-separated tokens (e.g. 1H,1Q,2Q,3Q,4Q,1I,F5 or ALL)")
     ap.add_argument("--limit-series", type=int, default=40)
     ap.add_argument("--per-series", type=int, default=60)
     ap.add_argument("--out", default="period_train.jsonl")
+    ap.add_argument("--append", action="store_true", help="Append to --out instead of truncating")
     ap.add_argument("--db", default="odds.db")
     a = ap.parse_args()
-    catalog = [s for s in series_catalog() if a.series_pattern.upper() in s.upper()][:a.limit_series]
+    catalog = match_period_series(series_catalog(), a.series_pattern)[:a.limit_series]
     print("series", len(catalog))
-    db = sqlite3.connect(a.db)
+    db = sqlite3.connect(a.db, timeout=20.0)
+    db.execute("PRAGMA journal_mode=WAL")
+    db.execute("PRAGMA busy_timeout=20000")
     db.execute("""CREATE TABLE IF NOT EXISTS period_train (
         series TEXT, ticker TEXT, strike REAL, side TEXT, close_ts INTEGER, first_mid REAL, last_mid REAL,
         n_obs INTEGER, result REAL, PRIMARY KEY (ticker))""")
     n = 0
-    with open(a.out, "w") as f:
+    mode = "a" if a.append else "w"
+    with open(a.out, mode) as f:
         for s in catalog:
             for m in settled_markets(s, a.per_series):
                 cs = candles(s, m["ticker"], m)
@@ -96,8 +149,9 @@ def main():
                 if res not in ("yes", "no"):
                     continue
                 y = 1.0 if res == "yes" else 0.0
+                close_ts = resolve_close_ts(m, cs)
                 rec = {"series": s, "ticker": m["ticker"], "strike": m.get("floor_strike"),
-                       "side": m.get("yes_sub_title") or "", "close_ts": m.get("close_ts"),
+                       "side": m.get("yes_sub_title") or "", "close_ts": close_ts,
                        "first_mid": cs[0]["mid"], "last_mid": cs[-1]["mid"], "n_obs": len(cs), "y": y}
                 f.write(json.dumps(rec) + "\n")
                 db.execute("INSERT OR REPLACE INTO period_train VALUES (?,?,?,?,?,?,?,?,?)",

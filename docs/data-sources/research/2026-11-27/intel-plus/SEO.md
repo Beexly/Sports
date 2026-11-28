@@ -1,7 +1,7 @@
 # Crawl surface
 
 One paragraph: Ahrefs is connected but returns `{"error": "Insufficient plan"}` on every Site Explorer call, so
-this measures what is free — robots rules, sitemap size, homepage link shape — and the shape is damning for
+this measures what is free - robots rules, sitemap size, homepage link shape - and the shape is damning for
 content depth: Caesars publishes a 3,667-URL sitemap and Covers 1,065 internal links from its homepage, against
 **GSE's 210** and 52.
 
@@ -19,7 +19,7 @@ content depth: Caesars publishes a 3,667-URL sitemap and Covers 1,065 internal l
 
 Caesars indexes breadth (thousands of event pages); Covers indexes internally (a hub that links itself hard);
 GSE does neither at scale. The cheapest crawl-side move for GSE is internal linking from the board into team
-and player pages — 52 links is a hub that does not distribute.
+and player pages - 52 links is a hub that does not distribute.
 
 ## The wall, recorded
 

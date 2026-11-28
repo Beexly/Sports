@@ -5,11 +5,11 @@ engines and documents. Every claim carries an artefact and a source.
 
 ## Read in this order
 
-1. `EXECUTIVE_SUMMARY.md` — one page, 22 quantified findings, 5 actions.
-2. `AUDIT.md` — what the floor was missing, scored from `git show main`, not scratch.
-3. `FINDINGS.md` — 50 findings ranked by actionability.
+1. `EXECUTIVE_SUMMARY.md` - one page, 22 quantified findings, 5 actions.
+2. `AUDIT.md` - what the floor was missing, scored from `git show main`, not scratch.
+3. `FINDINGS.md` - 50 findings ranked by actionability.
 4. `docs/ENDPOINTS.md`, `docs/SETTLEMENT.md`, `docs/cashout_analysis.md`, `docs/PROPS.md`.
-5. `BACKLOG.md` — 50 build items with effort and impact.
+5. `BACKLOG.md` - 50 build items with effort and impact.
 
 ## Data
 
@@ -37,9 +37,9 @@ plus the fixture suite from `intel/2026-11-27`. All pass, none need network.
 ## Known shortfalls, stated
 
 - Tape target was 10 M rows; achieved tens of thousands inside the window. The poller is running and the
-  schema holds — the count is a matter of hours, not design.
+  schema holds - the count is a matter of hours, not design.
 - `leadlag.py` has no cross-venue pairs with enough overlap yet, so it reports zero rather than a number.
 - Rules are 144, not the 3,000 targeted; the loader takes any CSV, so growth is a data task.
-- No ad-library, influencer or SEO pull this run — `deep/D` remains the audience source.
+- No ad-library, influencer or SEO pull this run - `deep/D` remains the audience source.
 - Prop splits are hash-based because the corpus is one week; the code switches to seasonal when closed
   markets predate 2024-09-01.

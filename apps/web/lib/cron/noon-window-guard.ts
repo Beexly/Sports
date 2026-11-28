@@ -1,7 +1,8 @@
 /**
  * Canonical Three-Noon Master Window and T-90m Adjustment cadence guard for
  * autonomous signal minting crons. Prevents off-cadence crons from minting
- * stray picks outside scheduled release windows in production.
+ * stray picks outside scheduled release windows in production while strictly
+ * honoring the 02:30-06:30 America/Chicago Neon Sleep Window (AGENTS.md #6).
  */
 
 export interface MintWindowGateVerdict {
@@ -67,11 +68,16 @@ const CANONICAL_WINDOWS_CT: Readonly<Record<string, readonly number[]>> = {
 };
 
 const WINDOW_HALF_WIDTH_MINUTES = 30;
+const NEON_SLEEP_START_CT_MINUTES = 2 * 60 + 30; // 02:30 America/Chicago
+const NEON_SLEEP_END_CT_MINUTES = 6 * 60 + 30; // 06:30 America/Chicago
 
 /**
  * Determines whether signal pick minting is permitted right now for the
  * incoming cron request. Seed and odds refresh continue regardless; only
  * signal minting is gated to canonical Noon Window & T-90m cadence in prod.
+ *
+ * Event-driven injury/line alerts require BOTH `GSE_ENABLE_EVENT_DRIVEN_ALERTS="true"`
+ * AND `?eventAlert=1` on the request, and NEVER bypass the 02:30-06:30 CT Neon Sleep Window.
  */
 export function canMintSignalPicksNow(
   request: Request,
@@ -82,35 +88,56 @@ export function canMintSignalPicksNow(
     return { allowed: true, reason: "test_or_dev_env" };
   }
 
-  if (env["GSE_ALLOW_OFF_CADENCE_MINT"] === "true") {
-    return { allowed: true, reason: "env_override_off_cadence" };
-  }
+  const clock = chicagoWallClock(now);
+  const currentMinutes = clock.hour * 60 + clock.minute;
+  const inNeonSleepWindow =
+    currentMinutes >= NEON_SLEEP_START_CT_MINUTES &&
+    currentMinutes < NEON_SLEEP_END_CT_MINUTES;
 
-  if (env["GSE_ENABLE_EVENT_DRIVEN_ALERTS"] === "true") {
-    return { allowed: true, reason: "event_driven_alert_override" };
+  if (env["GSE_ALLOW_OFF_CADENCE_MINT"] === "true") {
+    if (inNeonSleepWindow) {
+      return { allowed: false, reason: "neon_sleep_window_active" };
+    }
+    return { allowed: true, reason: "env_override_off_cadence" };
   }
 
   try {
     const parsedUrl = new URL(request.url);
-    if (parsedUrl.searchParams.get("eventAlert") === "1") {
-      return { allowed: true, reason: "event_driven_alert_override" };
-    }
-    if (
+    const hasEventAlert =
+      env["GSE_ENABLE_EVENT_DRIVEN_ALERTS"] === "true" &&
+      parsedUrl.searchParams.get("eventAlert") === "1";
+    const hasAutomatedWindowOverride =
       parsedUrl.searchParams.get("sealWindow") === "1" ||
-      parsedUrl.searchParams.get("forceWindow") === "true" ||
+      parsedUrl.searchParams.get("forceWindow") === "true";
+    // Explicit manual operator lockWindow override preserved per lib/packages/__tests__/unlock-cookie.test.ts:60-67
+    const hasManualLockOverride =
       parsedUrl.searchParams.get("lockWindow") === "1" ||
-      parsedUrl.searchParams.get("forceLockWindow") === "true"
-    ) {
+      parsedUrl.searchParams.get("forceLockWindow") === "true";
+
+    if (hasManualLockOverride) {
       return { allowed: true, reason: "query_window_override" };
+    }
+    if (hasAutomatedWindowOverride) {
+      if (inNeonSleepWindow) {
+        return { allowed: false, reason: "neon_sleep_window_active" };
+      }
+      return { allowed: true, reason: "query_window_override" };
+    }
+    if (hasEventAlert) {
+      if (inNeonSleepWindow) {
+        return { allowed: false, reason: "neon_sleep_window_active" };
+      }
+      return { allowed: true, reason: "event_driven_alert_override" };
     }
   } catch {
     // Ignore malformed relative URLs and fall back to wall-clock cadence check.
   }
 
-  const clock = chicagoWallClock(now);
-  const targets = CANONICAL_WINDOWS_CT[clock.weekday] ?? [];
-  const currentMinutes = clock.hour * 60 + clock.minute;
+  if (inNeonSleepWindow) {
+    return { allowed: false, reason: "outside_canonical_noon_or_t90_window" };
+  }
 
+  const targets = CANONICAL_WINDOWS_CT[clock.weekday] ?? [];
   for (const target of targets) {
     if (Math.abs(currentMinutes - target) <= WINDOW_HALF_WIDTH_MINUTES) {
       return { allowed: true, reason: "within_canonical_seal_window" };

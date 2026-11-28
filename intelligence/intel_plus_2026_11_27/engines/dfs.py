@@ -79,10 +79,19 @@ def build(rows, slots, cap, mode, max_per_team=8, iters=4000):
     def score(r):
         return r["proj"] * (1 + ((r.get("lev") or 0) / 100 if mode == "gpp" else 0))
 
+    min_slot_sal = {
+        s: min((r["salary"] for r in pool if eligible(r, s)), default=0)
+        for s in set(slots)
+    }
+
     lineup, used, spend, teams = [], set(), 0, {}
-    for slot in slots:
+    for idx, slot in enumerate(slots):
+        rem_reserve = sum(min_slot_sal[s] for s in slots[idx + 1 :])
         cands = [r for r in pool if r["id"] not in used and eligible(r, slot)
-                 and spend + r["salary"] <= cap and teams.get(r["team"], 0) < max_per_team]
+                 and spend + r["salary"] + rem_reserve <= cap and teams.get(r["team"], 0) < max_per_team]
+        if not cands:
+            cands = [r for r in pool if r["id"] not in used and eligible(r, slot)
+                     and spend + r["salary"] <= cap and teams.get(r["team"], 0) < max_per_team]
         if not cands:
             continue
         r = max(cands, key=lambda x: score(x) / max(1, x["salary"]))

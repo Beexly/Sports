@@ -2,7 +2,7 @@
 
 One paragraph: a market naming one healthy source settles itself; one naming four dead ones can be argued
 into whichever reading favours the position. The audit's 560 series are scored on source count, source health
-and whether the deciding text is a human call. Top of the list is `KXUSVIGOV` — five sources, all dead.
+and whether the deciding text is a human call. Top of the list is `KXUSVIGOV` - five sources, all dead.
 
 | score | sources | grade | flag | series |
 |---|---|---|---|---|

@@ -1,7 +1,8 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { consumePublicFormRateLimit } from "@/lib/api/public-form-rate-limit";
-import { clientIp } from "@/lib/api/rate-limit";
+import { clientIp, consumeRateLimit } from "@/lib/api/rate-limit";
 import {
   DEFAULT_VERIFICATION_TTL_MS,
   deriveReferralCode,
@@ -20,6 +21,33 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const CODE_REGEX = /^[A-Za-z0-9_-]{4,32}$/;
+
+function timingSafeMatches(presented: string, expected: string): boolean {
+  const a = createHash("sha256").update(presented, "utf8").digest();
+  const b = createHash("sha256").update(expected, "utf8").digest();
+  return timingSafeEqual(a, b);
+}
+
+function verifyApiKey(req: Request): boolean {
+  const headerKey = req.headers.get("x-api-key")?.trim() ?? null;
+  const authHeader = req.headers.get("authorization");
+  const bearerKey = authHeader?.match(/^Bearer\s+(.+)$/i)?.[1]?.trim() ?? null;
+  const presented = headerKey || bearerKey;
+  const requireKey = process.env["GSE_REWARDS_REQUIRE_API_KEY"] === "true";
+  const secrets = [
+    process.env["GSE_REWARDS_API_KEY"]?.trim(),
+    process.env["GSE_REWARDS_ADMIN_SECRET"]?.trim(),
+    process.env["CRON_SECRET"]?.trim(),
+  ].filter((s): s is string => Boolean(s));
+
+  if (!presented) {
+    return !requireKey;
+  }
+  if (secrets.length === 0) {
+    return false;
+  }
+  return secrets.some((s) => timingSafeMatches(presented, s));
+}
 
 const registerSchema = z.object({
   action: z.literal("register"),
@@ -52,6 +80,9 @@ function noStoreJson(body: unknown, status: number): NextResponse {
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
+  if (!verifyApiKey(request)) {
+    return noStoreJson({ ok: false, error: "Unauthorized API key" }, 401);
+  }
   const rl = await consumePublicFormRateLimit(
     "rewards_referral",
     clientIp(request),
@@ -269,6 +300,22 @@ export async function POST(request: Request): Promise<NextResponse> {
 }
 
 export async function GET(request: Request): Promise<NextResponse> {
+  if (!verifyApiKey(request)) {
+    return noStoreJson({ ok: false, error: "Unauthorized API key" }, 401);
+  }
+  const rl = consumeRateLimit("rewards_referral_get", clientIp(request), 60, 60_000);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests" },
+      {
+        status: 429,
+        headers: {
+          "retry-after": String(rl.retryAfterSec),
+          "Cache-Control": "no-store",
+        },
+      },
+    );
+  }
   const { searchParams } = new URL(request.url);
   const code = searchParams.get("code")?.trim() ?? "";
   if (!CODE_REGEX.test(code)) {

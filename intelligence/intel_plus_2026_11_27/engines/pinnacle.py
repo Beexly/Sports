@@ -13,7 +13,29 @@ import argparse, json, sys, urllib.request
 GUEST = "https://guest.api.arcadia.pinnacle.com/0.1"
 KEY = "CmX2KcMrXuFmNg6YFbmTxE0y9CIrOi0R"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0 Safari/537.36"
-SPORTS = {"nfl": 15, "nba": 4, "nhl": 19, "mlb": 3}
+SPORTS = {"nfl": 15, "ncaaf": 15, "nba": 4, "ncaab": 4, "nhl": 19, "mlb": 3, "soccer": 29}
+LEAGUE_FILTERS = {
+    "nfl": ("nfl",),
+    "ncaaf": ("ncaa",),
+    "nba": ("nba",),
+    "ncaab": ("ncaa",),
+    "nhl": ("nhl",),
+    "mlb": ("mlb", "major league baseball"),
+    "soccer": (
+        "england - premier league",
+        "england - championship",
+        "spain - la liga",
+        "italy - serie a",
+        "germany - bundesliga",
+        "france - ligue 1",
+        "uefa - champions league",
+        "uefa - europa",
+        "usa - major league soccer",
+        "netherlands - eredivisie",
+        "portugal - primeira liga",
+        "mexico - liga mx",
+    ),
+}
 TYPES = {"moneyline": "ml", "spread": "spread", "total": "total"}
 
 
@@ -25,13 +47,23 @@ def get(path, timeout=25):
 
 def matchups(sport):
     out = []
+    allowed = LEAGUE_FILTERS.get(sport)
     for m in get(f"/sports/{SPORTS[sport]}/matchups"):
         if m.get("type") != "matchup" or not m.get("hasMarkets"):
             continue
+        if allowed:
+            lname = ((m.get("league") or {}).get("name") or "").strip().lower()
+            if lname and not any(tok in lname for tok in allowed):
+                continue
+        by_align = {p.get("alignment"): p.get("name", "") for p in m.get("participants", []) if p.get("alignment")}
         parts = [p.get("name", "") for p in m.get("participants", [])]
         if len(parts) < 2:
             continue
-        out.append({"id": m["id"], "start": m.get("startTime", ""), "away": parts[0], "home": parts[1],
+        if any(tag in nm.lower() for nm in parts for tag in ("(bookings)", "(corners)", "total corners", "total bookings")):
+            continue
+        away = by_align.get("away") or parts[1]
+        home = by_align.get("home") or parts[0]
+        out.append({"id": m["id"], "start": m.get("startTime", ""), "away": away, "home": home,
                     "live": m.get("isLive", False)})
     return out
 

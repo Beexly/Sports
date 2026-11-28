@@ -7,7 +7,7 @@ tape pollers were saturating Kalshi's rate limit at the same time.
 
 ## What exists
 
-- Engine works end to end: category → series → markets → orderbook → CDF via the same code path as sports.
+- Engine works end to end: category -> series -> markets -> orderbook -> CDF via the same code path as sports.
 - Strike ladders on non-sports are structurally identical, so `ladder_cdf`, `arb` and `implied_distribution` all
   apply unchanged.
 - Politeness matters: Kalshi 429s at roughly 15 rapid orderbook calls, and three concurrent consumers is enough
@@ -16,7 +16,7 @@ tape pollers were saturating Kalshi's rate limit at the same time.
 ## Biggest divergence, measured elsewhere in this run
 
 The settlement audit found the non-sports end of the book is where sources are worst: of 560 series probed,
-`KXUSVIGOV` (5 sources, all dead) is the least verifiable contract on the exchange — a politics-adjacent series
+`KXUSVIGOV` (5 sources, all dead) is the least verifiable contract on the exchange - a politics-adjacent series
 scored 8.5 on the gameability index, the top of 560.
 
 ## What to do next

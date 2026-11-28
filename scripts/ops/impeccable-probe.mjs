@@ -48,7 +48,9 @@ const maxIngestionAge = Number(arg("--max-ingestion-age") ?? process.env.GSE_MAX
 
 async function getJson(path, { operator = false } = {}) {
   const url = `${base}${path}`;
-  const secret = operator ? process.env.CRON_SECRET?.trim() : "";
+  const secret = operator
+    ? (process.env.CRON_SECRET?.trim() || process.env.INGEST_TOKEN?.trim() || "")
+    : "";
   const res = await fetch(url, {
     headers: {
       accept: "application/json",
@@ -77,14 +79,11 @@ let picksStatus;
 
 try {
   const [h, t, p] = await Promise.all([
-    // /api/health now grades its disclosure — capabilityGraph (which this
-    // script's money-leaf invariant reads) is operator-only, since each entry's
-    // reasons[] republished the leaf probe reason verbatim, including live
-    // Stripe misconfiguration text and raw probe errors. Pass CRON_SECRET when
-    // the operator has it so the money-leaf check keeps running; without it the
-    // graph is simply absent and that check self-skips, exactly as it already
-    // did before the graph shipped.
-    getJson("/api/health", { operator: true }),
+    // /api/health grades its disclosure (S4): anonymous callers receive
+    // detail="public" (statuses only, zero timestamps), while authenticated
+    // callers (CRON_SECRET or INGEST_TOKEN) receive ageMinutes/lastSuccessAt
+    // (and capabilityGraph for CRON_SECRET operators).
+    getJson("/api/health?detail=full", { operator: true }),
     // Deliberately left ANONYMOUS. public-surface-truth's operator branch adds
     // stripeWebhookHosts, which would newly arm a HARD check here and could
     // flip this script's exit code — a change to the go/no-go verdict that has
@@ -151,10 +150,17 @@ check(
   `health.status=${H.status} db=${H.checks?.database?.status ?? "?"}`,
 );
 
+const hasDetailCallerAuth = Boolean(
+  process.env.CRON_SECRET?.trim() || process.env.INGEST_TOKEN?.trim(),
+);
 check(
   "ingestion age within hard max",
-  typeof age === "number" && age <= maxIngestionAge,
-  `ageMinutes=${age} max=${maxIngestionAge}`,
+  !hasDetailCallerAuth && H.detail === "public"
+    ? H.checks?.ingestion?.status === "ok"
+    : typeof age === "number" && age <= maxIngestionAge,
+  !hasDetailCallerAuth && H.detail === "public"
+    ? `status=${H.checks?.ingestion?.status ?? "?"} (S4 public tier omits ageMinutes anonymously)`
+    : `ageMinutes=${age} max=${maxIngestionAge}`,
 );
 
 check(

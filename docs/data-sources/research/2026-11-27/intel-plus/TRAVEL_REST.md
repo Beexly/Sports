@@ -1,7 +1,7 @@
 # Rest and travel
 
 One paragraph: the market prices back-to-backs and is slower on the compound case. `travel_rest.py` builds the
-feature table from ESPN schedules — rest days per team, b2b flag, opponent — so the effect can be measured
+feature table from ESPN schedules - rest days per team, b2b flag, opponent - so the effect can be measured
 instead of asserted.
 
 Current NBA sample, 10 days: 142 team-games, 22 with a posted total, mean 224.0. Teams on 3+ days rest show

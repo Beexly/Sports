@@ -50,17 +50,28 @@ def implied(american):
 def label(row, match):
     if match is None:
         return None
-    home_s, away_s, home_name = match
-    side_is_home = row["side"] == "home"
-    diff = (home_s - away_s) if side_is_home else (away_s - home_s)
-    if row["market"] == "moneyline":
-        return int(diff > 0)
-    if row["market"] == "spread" and row["line"] is not None:
-        return int(diff + row["line"] > 0) if diff + row["line"] != 0 else 0   # 0 = push
-    if row["market"] == "total" and row["line"] is not None:
-        total, line = home_s + away_s, row["line"]
-        over = (total > line) if row["side"] == "over" else (total < line)
-        return int(over) if total != line else 0
+    home_s, away_s, _away_name = match
+    market = row.get("market")
+    side = row.get("side")
+    line = row.get("line")
+    if market in ("moneyline", "spread"):
+        if side not in ("home", "away"):
+            return None
+        diff = (home_s - away_s) if side == "home" else (away_s - home_s)
+        if market == "moneyline":
+            return "push" if diff == 0 else int(diff > 0)
+        if line is not None:
+            margin = diff + line
+            return "push" if margin == 0 else int(margin > 0)
+        return None
+    if market == "total" and line is not None:
+        if side not in ("over", "under"):
+            return None
+        total = home_s + away_s
+        if total == line:
+            return "push"
+        over = (total > line) if side == "over" else (total < line)
+        return int(over)
     return None
 
 
@@ -69,20 +80,14 @@ def main():
     ap.add_argument("--out", default="train.jsonl")
     ap.add_argument("--sports", nargs="+", default=["nba", "nfl", "nhl", "ncaaf", "ncaab"])
     ap.add_argument("--min-books", type=int, default=2)
-    ap.add_argument("--book", type=int, help="restrict to one book id and one price per side")
     a = ap.parse_args()
     db = sqlite3.connect("odds.db")
-    db.execute("PRAGMA busy_timeout=20000")
-    db.execute("PRAGMA journal_mode=WAL")
-    where = "WHERE market IN ('moneyline','spread','total')"
-    if a.book:
-        where += f" AND book_id = {int(a.book)}"
-    rows = db.execute(f"""SELECT sport, date, event, market, side, AVG(line), AVG(odds),
+    rows = db.execute("""SELECT sport, date, event, market, side, AVG(line), AVG(odds),
                                 AVG(money_pct), AVG(ticket_pct), COUNT(*)
-                         FROM splits {where}
+                         FROM splits WHERE market IN ('moneyline','spread','total')
                          GROUP BY sport, date, event, market, side""").fetchall()
     cache = {}
-    n = kept = 0
+    n = kept = pushes = 0
     with open(a.out, "w") as f:
         for sport, date, event, market, side, line, odds, money, tickets, books in rows:
             if sport not in a.sports or books < a.min_books or date > datetime.date.today().strftime("%Y%m%d"):
@@ -97,6 +102,8 @@ def main():
             y = label({"market": market, "side": side, "line": line}, match)
             if y is None:
                 continue
+            if y == "push":
+                pushes += 1
             rec = {"sport": sport, "date": date, "event": event, "market": market, "side": side,
                    "line": line, "odds": round(odds) if odds else None, "implied": round(implied(odds), 4) if odds else None,
                    "money_pct": round(money, 1) if money is not None else None,
@@ -104,7 +111,7 @@ def main():
                    "books": books, "y": y}
             f.write(json.dumps(rec) + "\n")
             kept += 1
-    print(f"{kept} rows written of {n} candidates -> {a.out}")
+    print(f"{kept} rows written ({pushes} push) of {n} candidates -> {a.out}")
 
 
 def side_of(rows, event):

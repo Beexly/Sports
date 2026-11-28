@@ -23,9 +23,9 @@ import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta"
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Free Betting Calculators: EV, No-Vig, Odds, Parlay",
+  title: "Free Betting Calculators: EV, No-Vig, Odds, Parlay, Promo EV",
   description:
-    "Free calculators: EV, no-vig, odds converter, parlay, line movement, and CLV. No account, no paywall, no affiliate links, no track-record claims, every result shows its formula.",
+    "Eight free calculators: EV, no-vig, odds converter, parlay, SGP hidden-vig, promo EV, line movement, and CLV. No account, no paywall, no affiliate links, every result shows its formula.",
   alternates: { canonical: "/tools" },
 };
 
@@ -96,7 +96,7 @@ const CALCULATORS = [
   {
     title: "Promo EV Calculator",
     href: "/tools/promo-ev",
-    body: "Evaluate sportsbook promos: Bonus Bets (SNR), Profit Boosts, Second-Chance bets, and Deposit Match rollovers with exact cash conversion math.",
+    body: "Evaluate sportsbook promos: Bonus Bets (SNR), Profit Boosts, Second-Chance bets, Deposit Match rollovers, and pasted offer summaries with exact cash conversion math.",
     when: "Before opting into a sportsbook promo, boost cap, or deposit rollover requirement.",
     formula: "EV_cash = (odds - 1) * q_fair * stake",
     accentBar: "bg-orbital-cyan",

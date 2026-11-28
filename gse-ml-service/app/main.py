@@ -116,6 +116,12 @@ except Exception as exc:  # pragma: no cover
     dfs_v2_module = None  # type: ignore[assignment]
     _IMPORT_ERRORS["dfs_v2"] = f"{type(exc).__name__}: {exc}"
 
+try:
+    from app.models import pricing as pricing_module
+except Exception as exc:  # pragma: no cover
+    pricing_module = None  # type: ignore[assignment]
+    _IMPORT_ERRORS["pricing"] = f"{type(exc).__name__}: {exc}"
+
 try:  # torch is needed directly for seeding and tensor construction
     import torch
 except Exception as exc:  # pragma: no cover
@@ -320,12 +326,50 @@ class ModelHealth(BaseModel):
     import_error: Optional[str] = None
 
 
+DESK_CARDS: Dict[str, Dict[str, Any]] = {
+    "pricing": {
+        "endpoint": "/price/quote",
+        "kind": "pricing_desk",
+        "returns_probability": False,
+        "usable_as_predictor": False,
+        "signal": "measured_constants",
+        "summary": (
+            "Stateless two-way de-vig (Shin/Power/multiplicative), liability skew, "
+            "0.500 first-half derivation, and Baker-McHale Kelly sizing. Omits top-level "
+            "probability so remote-model-client never admits quotes into ensemble consensus."
+        ),
+    },
+    "dfs_v2": {
+        "endpoint": "/dfs/optimize-v2",
+        "kind": "optimizer_desk",
+        "returns_probability": False,
+        "usable_as_predictor": False,
+        "signal": "combinatorial_optimizer",
+        "summary": (
+            "Seeded DraftKings Classic/Showdown portfolio optimizer with strict inactive "
+            "and bye-team exclusions. Not a game win-probability predictor."
+        ),
+    },
+}
+
+
+def _desk_module_for(name: str) -> Any:
+    return {
+        "pricing": pricing_module,
+        "dfs_v2": dfs_v2_module,
+    }[name]
+
+
 class HealthResponse(BaseModel):
-    status: str = Field(description="'ok' when every model imported, else 'degraded'")
+    status: str = Field(description="'ok' when every model and desk imported, else 'degraded'")
     service: str
     version: str
     python: str
     models: Dict[str, ModelHealth]
+    desks: Dict[str, ModelHealth] = Field(
+        default_factory=dict,
+        description="Stateless non-predictor desks (/price/*, /dfs/*) excluded from ensemble consensus.",
+    )
     consensus_eligible: List[str] = Field(
         description=(
             "Models whose response carries a numeric probability, i.e. the only ones "
@@ -684,13 +728,25 @@ def health() -> HealthResponse:
             **card,
         )
 
-    all_up = all(entry.importable for entry in models.values())
+    desks: Dict[str, ModelHealth] = {}
+    for name, card in DESK_CARDS.items():
+        importable = _desk_module_for(name) is not None
+        desks[name] = ModelHealth(
+            importable=importable,
+            import_error=None if importable else _IMPORT_ERRORS.get(name, "import failed"),
+            **card,
+        )
+
+    all_up = all(entry.importable for entry in models.values()) and all(
+        entry.importable for entry in desks.values()
+    )
     return HealthResponse(
         status="ok" if all_up else "degraded",
         service=SERVICE_NAME,
         version=SERVICE_VERSION,
         python=sys.version.split()[0],
         models=models,
+        desks=desks,
         consensus_eligible=[
             name
             for name, card in MODEL_CARDS.items()
@@ -1308,3 +1364,144 @@ def optimize_dfs_contest_aware(request: DfsOptimizeRequest) -> DfsOptimizeRespon
         seed=result["seed"],
         lineups=result["lineups"],
     )
+
+
+class PriceQuoteRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    fair: Optional[float] = Field(default=None)
+    fair_prob: Optional[float] = Field(default=None)
+    two_way_prices: Optional[Tuple[int, int]] = Field(default=None)
+    two_way_odds: Optional[Tuple[int, int]] = Field(default=None)
+    book_price: Optional[int] = Field(default=None)
+    posted_odds: Optional[int] = Field(default=None)
+    money_pct: Optional[float] = Field(default=None, ge=0.0, le=100.0)
+    ticket_pct: Optional[float] = Field(default=None, ge=0.0, le=100.0)
+    money_gap: float = Field(default=0.0, ge=-100.0, le=100.0)
+    hold: float = Field(default=0.05, ge=0.0, le=0.30)
+    skew_slope: float = Field(default=-0.0015, ge=-0.05, le=0.05)
+    kelly_scale: float = Field(default=0.25, ge=0.0, le=1.0)
+    kelly_cap: float = Field(default=0.05, ge=0.0, le=1.0)
+    devig_method: str = Field(default="shin")
+    prob_se: float = Field(default=0.0, ge=0.0, le=0.50)
+    limit_usd: Optional[float] = Field(default=None, gt=0.0)
+
+
+class PriceQuoteResponse(BaseModel):
+    fair: float
+    fair_prob: float
+    skewed_prob: float
+    hold: float
+    source_hold: Optional[float] = None
+    devig_method: str = "shin"
+    quote_odds: int
+    opposite_quote_odds: int
+    posted_odds: Optional[int] = None
+    posted_implied: Optional[float] = None
+    edge: Optional[float] = None
+    ev: Optional[float] = None
+    kelly: float
+    kelly_fraction: float
+    verdict: str
+
+
+class PeriodLineRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    full_game_line: float = Field(..., ge=-500.0, le=500.0)
+    period: str = Field(default="1h")
+    hold: float = Field(default=0.05, ge=0.0, le=0.30)
+
+
+class PeriodLineResponse(BaseModel):
+    period: str
+    full_game_line: float
+    ratio: float
+    derived_line: float
+    band_p10: float
+    band_p90: float
+    hold: float
+    standard_juice_odds: int
+
+
+@app.post("/price/quote", response_model=PriceQuoteResponse, tags=["pricing"])
+def price_quote(request: PriceQuoteRequest) -> PriceQuoteResponse:
+    """De-vig, skew toward liability, apply hold, and grade a posted price (stateless, no probability key)."""
+    if pricing_module is None:  # pragma: no cover
+        raise HTTPException(
+            status_code=503,
+            detail=f"pricing unavailable: {_IMPORT_ERRORS.get('pricing', 'import failed')}",
+        )
+    if request.fair is not None and request.fair_prob is not None and abs(request.fair - request.fair_prob) > 1e-9:
+        raise _bad_request(ValueError("conflicting fair and fair_prob supplied"))
+    if (
+        request.two_way_prices is not None
+        and request.two_way_odds is not None
+        and request.two_way_prices != request.two_way_odds
+    ):
+        raise _bad_request(ValueError("conflicting two_way_prices and two_way_odds supplied"))
+    resolved_fair = request.fair if request.fair is not None else request.fair_prob
+    resolved_two_way = (
+        request.two_way_prices if request.two_way_prices is not None else request.two_way_odds
+    )
+    if resolved_fair is not None and resolved_two_way is not None:
+        raise _bad_request(ValueError("provide either fair/fair_prob or two_way_prices/two_way_odds, not both"))
+    if (
+        request.book_price is not None
+        and request.posted_odds is not None
+        and request.book_price != request.posted_odds
+    ):
+        raise _bad_request(ValueError("conflicting book_price and posted_odds supplied"))
+    resolved_posted = request.book_price if request.book_price is not None else request.posted_odds
+    if (request.money_pct is None) != (request.ticket_pct is None):
+        raise _bad_request(ValueError("money_pct and ticket_pct must both be supplied together"))
+    if request.money_pct is not None and request.ticket_pct is not None:
+        computed_gap = float(request.money_pct) - float(request.ticket_pct)
+        if "money_gap" in request.model_fields_set and abs(computed_gap - float(request.money_gap)) > 1e-6:
+            raise _bad_request(
+                ValueError("conflicting money_pct/ticket_pct and explicit money_gap supplied")
+            )
+        resolved_gap = computed_gap
+    else:
+        resolved_gap = request.money_gap
+    try:
+        result = pricing_module.quote_market(
+            fair_prob=resolved_fair,
+            two_way_odds=resolved_two_way,
+            posted_odds=resolved_posted,
+            money_gap=resolved_gap,
+            hold=request.hold,
+            skew_slope=request.skew_slope,
+            kelly_scale=request.kelly_scale,
+            kelly_cap=request.kelly_cap,
+            devig_method=request.devig_method,
+            prob_se=request.prob_se,
+            limit_usd=request.limit_usd,
+        )
+    except ValueError as exc:
+        raise _bad_request(exc) from exc
+    return PriceQuoteResponse(
+        fair=result["fair_prob"],
+        kelly_fraction=result["kelly"],
+        **result,
+    )
+
+
+@app.post("/price/period-line", response_model=PeriodLineResponse, tags=["pricing"])
+def price_period_line(request: PeriodLineRequest) -> PeriodLineResponse:
+    """Derive a first-half line at the measured 0.500 ratio with [0.481, 0.508] empirical band."""
+    if pricing_module is None:  # pragma: no cover
+        raise HTTPException(
+            status_code=503,
+            detail=f"pricing unavailable: {_IMPORT_ERRORS.get('pricing', 'import failed')}",
+        )
+    try:
+        result = pricing_module.derive_period_line(
+            full_game_line=request.full_game_line,
+            period=request.period,
+            hold=request.hold,
+        )
+    except ValueError as exc:
+        raise _bad_request(exc) from exc
+    return PeriodLineResponse(**result)
+

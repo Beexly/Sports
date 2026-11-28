@@ -57,9 +57,18 @@ def offset_logit_fuse(
         raise ValueError(f"p_dist_cal must lie in [0.0, 1.0], got {p_dist_cal!r}.")
     if max_weight < 0.0 or not math.isfinite(max_weight):
         raise ValueError(f"max_weight must be finite >= 0.0, got {max_weight!r}.")
+    w_val = float(weight)
+    b0_val = float(b0)
+    inj_thr = float(injury_divergence_threshold)
+    if not math.isfinite(w_val):
+        raise ValueError(f"weight must be finite, got {weight!r}.")
+    if not math.isfinite(b0_val):
+        raise ValueError(f"b0 must be finite, got {b0!r}.")
+    if not math.isfinite(inj_thr) or inj_thr < 0.0:
+        raise ValueError(f"injury_divergence_threshold must be finite >= 0.0, got {injury_divergence_threshold!r}.")
 
     cap = min(_MAX_HARD_WEIGHT, float(max_weight))
-    w_req = max(0.0, min(cap, float(weight)))
+    w_req = max(0.0, min(cap, w_val))
 
     logit_mkt = float(logit(pm))
     logit_dist = float(logit(pd))
@@ -172,7 +181,11 @@ def fit_nested_walkforward_fusion(
         cutoff_dt = t_test_start - purge_delta
         train_candidates = np.concatenate(blocks[:fold_idx])
         train_idx = np.array(
-            [i for i in train_candidates if dates_obj[int(i)] <= cutoff_dt],
+            [
+                i
+                for i in train_candidates
+                if dates_obj[int(i)] < t_test_start and dates_obj[int(i)] <= cutoff_dt
+            ],
             dtype=np.int64,
         )
         if train_idx.size == 0:

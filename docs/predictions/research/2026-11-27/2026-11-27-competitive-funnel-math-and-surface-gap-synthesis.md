@@ -11,26 +11,26 @@
 
 ## 1. Highest-ROI Product & Acquisition Decisions (Ranked by Speed-to-Revenue)
 
-### Decision A — Ship Live Public `/injuries` and `/movement` SEO Acquisition Pages (Replace `307` Redirects)
+### Decision A - Ship Live Public `/injuries` and `/movement` SEO Acquisition Pages (Replace `307` Redirects)
 **Evidence (Task 8 Surface Audit):**
 - GSE already outperforms Caesars on correlation (`/sgp-projections`, `/parlay-mri`) and every surveyed book on public weather (`/api/weather/game` with precip). The primary gap is **top-of-funnel distribution surfaces**, not modeling depth.
 - `/injuries` (team-sorted injury & prop-invalidation board using already-ingested live Week 12 feeds) and `/movement` (public open-to-current line movement board) are the two highest-intent organic acquisition surfaces in the category, requiring **zero new data vendors**.
 - **Action:** Replace the temporary `/injuries` and `/movement` `307` redirects with live, server-rendered, paywall-clean public pages featuring:
   1. Team-sorted Week 12 live `Out` / `Doubtful` / `Questionable` / `IR` designations linked directly to affected player-prop markets (`/injuries`).
-  2. Open-vs-current spread and total line-movement table with weather flags and honest book-consensus framing — never "public money" (`/movement`).
+  2. Open-vs-current spread and total line-movement table with weather flags and honest book-consensus framing - never "public money" (`/movement`).
   3. Above-the-fold conversion bar into the `$0` Free Whop War Room and `$39` Credit-Back Sunday Pack (`SHARP20` -> `$31.20`), plus a FanDuel-style 1-field offer email capture.
 
-### Decision B — Add a 1-Field Offer-Driven Email Capture (FanDuel Mechanic) + Peel Off Caesars' Unheld Audience
+### Decision B - Add a 1-Field Offer-Driven Email Capture (FanDuel Mechanic) + Peel Off Caesars' Unheld Audience
 **Evidence (Tasks 2 & 4 Audience + House-Rules Audits):**
-- **Audience Map:** DraftKings (`3.38M` owned / `998K` Discord), Kalshi (`2.38M` owned / `848K` IG / `909K` TikTok), FanDuel (`1.86M` owned / `2.72M` store ratings), Underdog (`1.42M`), Covers (`1.02M` owned + `810,221` lifetime forum accounts — the #1 live message board), **Caesars (`194K` owned, `128K` IG, `63K` X, `17`-member subreddit, ZERO Discord, friction-heavy Rewards capture)**.
-- **Softest Audience to Peel Off:** **Caesars bettors** — large bought reach, zero community retention, and brutal house-rule friction (`14-day` withdrawal hold after card deposits, `$10k/day` deposit+withdrawal wall, cash-out barred during palpable errors).
+- **Audience Map:** DraftKings (`3.38M` owned / `998K` Discord), Kalshi (`2.38M` owned / `848K` IG / `909K` TikTok), FanDuel (`1.86M` owned / `2.72M` store ratings), Underdog (`1.42M`), Covers (`1.02M` owned + `810,221` lifetime forum accounts - the #1 live message board), **Caesars (`194K` owned, `128K` IG, `63K` X, `17`-member subreddit, ZERO Discord, friction-heavy Rewards capture)**.
+- **Softest Audience to Peel Off:** **Caesars bettors** - large bought reach, zero community retention, and brutal house-rule friction (`14-day` withdrawal hold after card deposits, `$10k/day` deposit+withdrawal wall, cash-out barred during palpable errors).
 - **Highest-Converting Capture Mechanic:** FanDuel's single-field email input + single checkbox promising **concrete offers + alerts** (not vague "newsletter updates").
 - **Action:**
   1. Deploy a reusable `OfferEmailCaptureBar` wired to `/api/email-capture` on `/packages`, `/injuries`, `/movement`, and `/ev` promising concrete value: *"Get Week 12 pre-inactives injury alerts + instant `SHARP20` ($31.20 Sunday Pack) & live +EV drop notifications."*
-  2. Add a **Sportsbook House-Rules & Payout-Friction Comparison Table** on `/promotions` (unclaimed SEO territory from Tasks 1 & 2: payout ceilings, cash-out finality, withdrawal holds, promo rollover, and public VIP thresholds across FanDuel, DraftKings, Caesars, BetUS, Underdog, and Kalshi — strictly cited from public rules).
+  2. Add a **Sportsbook House-Rules & Payout-Friction Comparison Table** on `/promotions` (unclaimed SEO territory from Tasks 1 & 2: payout ceilings, cash-out finality, withdrawal holds, promo rollover, and public VIP thresholds across FanDuel, DraftKings, Caesars, BetUS, Underdog, and Kalshi - strictly cited from public rules).
   3. Target Covers Forum (`810K` accounts) and Caesars-heavy X/IG football circles with free sharp line-shopping & house-rules transparency threads funneling to the `$0` Free Whop War Room.
 
-### Decision C — Port Verified Mathematical Primitives to `intelligence/markets/` (R&D + Counting-Prop Upgrade)
+### Decision C - Port Verified Mathematical Primitives to `intelligence/markets/` (R&D + Counting-Prop Upgrade)
 **Evidence (Task 5 Pricing & Steam Engine + Task 7 Exchange Mechanics):**
 1. **Counting-Prop Negative Binomial (`NB2`) + Poisson Boundary LRT + Shin (1992) De-Vig:**
    - Rate -> Empirical-Bayes shrinkage (`kappa = 6` toward market league prior) -> multiplicative opponent/pace/venue/rest adjustments -> `Poisson` vs `NB2` (`Var = lam + alpha * lam^2`) selected by boundary likelihood-ratio test (falling back to `alpha = 0` when Poisson suffices).
@@ -38,7 +38,7 @@
    - Default de-vig upgraded to **Shin (1992)** exact favorite-longshot bias removal (alongside power/multiplicative/additive references).
    - **Calibration Guardrail (HARD):** Safe to use immediately for counting markets (`receptions`, `rush_att`, `pass_td`, `fg_made`, `sacks`) once fitted on historical counts; continuous right-skewed yardage normal models remain **R&D-only** until out-of-sample holdout calibration (`>= 1,000` legs, `ECE < 0.02`, beating de-vigged book Brier).
 2. **Line-Movement / Steam Detector Sigma-Floor Fix:**
-   - Scoring `z` against the **prior baseline window behind the velocity window** (instead of the active moving window) and enforcing a **`0.8x` median-spread sigma floor** prevents normal tick jitter from triggering false steam alerts (synthetic precision improved from `0.23` -> `0.893–1.00`).
+   - Scoring `z` against the **prior baseline window behind the velocity window** (instead of the active moving window) and enforcing a **`0.8x` median-spread sigma floor** prevents normal tick jitter from triggering false steam alerts (synthetic precision improved from `0.23` -> `0.893-1.00`).
    - Fire criteria: `|z| >= 4`, `|vel| >= 12 bps/s`, sign & imbalance agreement, `severity >= 70`, `90s` cooldown with displacement/severity escalation. Holdout-validate thresholds on live Odds-API tick history before gating live bets.
 3. **Implied-CDF Representation (Task 7 Math Takeaway):**
    - Representing alternate prop ladders as a single unified **implied distribution (CDF)** rather than disconnected single-line rows directly solves Task 8's prop-ladder gap once alternate-line odds feeds are available via licensed providers.
@@ -78,7 +78,7 @@ Per Task 8's backlog audit and GSE's Uncompressed-Intelligence Zero-Waste Doctri
    - By contrast, **game-script correlation (`pass% + rush%` `phi = +0.369`)** and **market hold dispersion (`4.44%` median vs `2.02%` p10)** confirm exactly where structural edge lives: **correlated SGP/script modeling, soft-book/line-shopping discrepancy scanning (`/ev`), and pass discipline**.
 2. **Settlement-Source Transparency Wedge:**
    - Across `560` audited market series, only `41.4%` of settlement sources are publicly fetchable (`28.4%` paywalled, `14.1%` dead, `44.6%` ambiguous by construction).
-   - GSE's public, zero-paywall Merkle commitment (`/record` + `/api/proof/receipts` with self-verifiable `sha256("leaf:" + pickId + ":" + payload)`) is a stark trust differentiator — highlight this directly on X, Covers, and Whop.
+   - GSE's public, zero-paywall Merkle commitment (`/record` + `/api/proof/receipts` with self-verifiable `sha256("leaf:" + pickId + ":" + payload)`) is a stark trust differentiator - highlight this directly on X, Covers, and Whop.
 3. **Time-Bound Audience Acquisition Window (`2026-12-17` Underdog North Carolina Exit):**
    - Displaced North Carolina pick'em players ahead of Underdog's scheduled `2026-12-17` NC exit are actively looking for alternative multi-book +EV scanning and transparent NFL boards. Target NC football forums/X with `/ev` + `/promotions` (house-rules matrix) + `$0` Free Whop War Room.
 4. **Promo-Math Realism:**

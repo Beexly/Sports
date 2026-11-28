@@ -46,7 +46,7 @@ def simulate(lineup, sims, rng, team_totals):
 
 
 def build_portfolio(rows, slots, cap, n, sims, mode, max_per_team, max_overlap, rng):
-    teams = {r["team"] for r in rows}
+    teams = sorted({r["team"] for r in rows})
     team_totals = {t: rng.uniform(0.85, 1.25) for t in teams}
     seen, out = [], []
     for _ in range(n):

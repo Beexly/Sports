@@ -5,14 +5,14 @@ share. Tickets-heavy with money-light is the crowd on one side and the sharps on
 only free public read of positioning available anywhere in this set. `engines/actionnetwork.py` harvests 12
 books per fixture and `public_betting_divergence.py` ranks the gaps.
 
-Corpus, 42 dates, 7,370 sides: median gap **0.0 pts**, **672** sides at ≥10 pts, **247** at ≥20, **95** at ≥30,
-**42** at ≥40. The signal is rare by construction — most sides carry tickets and money in the same proportion.
+Corpus, 42 dates, 7,370 sides: median gap **0.0 pts**, **672** sides at >=10 pts, **247** at >=20, **95** at >=30,
+**42** at >=40. The signal is rare by construction - most sides carry tickets and money in the same proportion.
 
 | event | market | side | tickets | money | price |
 |---|---|---|---|---|---|
-| Oilers at Maple Leafs | moneyline | — | 85.7 pt gap | — | — |
-| Wild at Maple Leafs | moneyline | — | 84.0 pt gap | — | — |
-| Penguins at Sabres | moneyline | — | 82.9 pt gap | — | — |
+| Oilers at Maple Leafs | moneyline | - | 85.7 pt gap | - | - |
+| Wild at Maple Leafs | moneyline | - | 84.0 pt gap | - | - |
+| Penguins at Sabres | moneyline | - | 82.9 pt gap | - | - |
 
 Top 60 with prices: `public_betting.csv`.
 
@@ -22,7 +22,7 @@ later price to compare against within an event. It needs intraday captures, not 
 ## Method
 
 `bet_info.money.percent` and `bet_info.tickets.percent` are averaged per event/side/date across books; the
-gap is `tickets − money`. `follow()` compares the side's implied probability a day later: a positive drift
+gap is `tickets - money`. `follow()` compares the side's implied probability a day later: a positive drift
 means the fade was right, negative means the crowd won.
 
 ## Confidence

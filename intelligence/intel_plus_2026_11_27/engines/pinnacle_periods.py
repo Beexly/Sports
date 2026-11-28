@@ -14,8 +14,8 @@ PERIOD = {0: "event", 1: "1h", 2: "2h", 3: "1q", 4: "2q", 5: "3q", 6: "4q", 7: "
 
 
 def norm_type(t):
-    t = str(t).lower()
-    for k in ("moneyline", "spread", "total", "teamtotal"):
+    t = str(t).lower().replace("_", "").replace("-", "")
+    for k in ("moneyline", "spread", "teamtotal", "total"):
         if k in t:
             return k
     return None
@@ -28,8 +28,10 @@ def devig(pairs):
     return {d: v / s for d, v in imp.items()} if s else {}
 
 
-def run(sports, out_path):
-    db = sqlite3.connect("odds.db")
+def run(sports, out_path, db_path="odds.db"):
+    db = sqlite3.connect(db_path, timeout=20.0)
+    db.execute("PRAGMA journal_mode=WAL")
+    db.execute("PRAGMA busy_timeout=20000")
     db.execute("""CREATE TABLE IF NOT EXISTS pin_periods (
         ts INTEGER, sport TEXT, event TEXT, period TEXT, market TEXT, side TEXT, line REAL, price INTEGER,
         fair REAL, PRIMARY KEY (event, period, market, side))""")
@@ -40,7 +42,7 @@ def run(sports, out_path):
         except Exception as e:
             print(sport, "matchups failed:", e)
             continue
-        print(sport, len(ms), "matchups")
+        print(sport, len(ms), "matchups", flush=True)
         for m in ms:
             try:
                 raw = P.get(f"/matchups/{m['id']}/markets/related/straight")
@@ -48,15 +50,30 @@ def run(sports, out_path):
                 continue
             by_key = {}
             for mk in raw:
+                if mk.get("isAlternate"):
+                    continue
                 t = norm_type(mk.get("type"))
                 if not t:
                     continue
+                if t == "teamtotal":
+                    team_side = str(mk.get("team") or mk.get("side") or "").strip().lower()
+                    if not team_side:
+                        continue
+                    t = f"teamtotal_{team_side}"
                 per = PERIOD.get(mk.get("period"), str(mk.get("period")))
+                sides_here = []
+                seen_desig = set()
                 for pr in mk.get("prices", []):
                     d, p = pr.get("designation"), pr.get("price")
                     if p is None or d is None:
                         continue
-                    by_key.setdefault((per, t), []).append((d, p, pr.get("points")))
+                    d_str = str(d)
+                    if d_str in seen_desig:
+                        continue
+                    seen_desig.add(d_str)
+                    sides_here.append((d_str, int(p), pr.get("points")))
+                if len(sides_here) == 2 and (per, t) not in by_key:
+                    by_key[(per, t)] = sides_here
             for (per, t), sides in by_key.items():
                 fair = devig([(d, p) for d, p, _ in sides])
                 for d, p, pts in sides:
@@ -65,7 +82,7 @@ def run(sports, out_path):
                     rows.append({"sport": sport, "event": m["id"], "period": per, "market": t, "side": d,
                                  "line": pts, "price": p, "fair": round(fair.get(d, 0), 5)})
             db.commit()
-            time.sleep(0.15)
+            time.sleep(0.1)
     db.commit()
     if out_path:
         with open(out_path, "w", newline="") as f:
@@ -79,8 +96,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sports", nargs="+", default=["nba", "nfl", "nhl"])
     ap.add_argument("--out", default="periods_pin.csv")
+    ap.add_argument("--db", default="odds.db")
     a = ap.parse_args()
-    run(a.sports, a.out)
+    run(a.sports, a.out, a.db)
 
 
 if __name__ == "__main__":

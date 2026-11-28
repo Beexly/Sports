@@ -1,4 +1,4 @@
-# Underdog pick-em — the wall, broken
+# Underdog pick-em - the wall, broken
 
 One paragraph: the web app 404s `/pick-em/*` and the API 401s `/v1/sardine/session`, so the bundle was the way
 in. The React Native build ships one unsplit `assets/index.android.bundle`; its strings name the real routes, and
@@ -15,17 +15,17 @@ in. The React Native build ships one unsplit `assets/index.android.bundle`; its 
 
 ## How it was found
 
-1. Package name from the site's smart banner: `com.underdogsports.fantasy` (not `…underdog`).
+1. Package name from the site's smart banner: `com.underdogsports.fantasy` (not `...underdog`).
 2. APK via the APKPure direct endpoint, 111 MB, 2,609 entries.
 3. `strings` over `assets/index.android.bundle` (37 MB Hermes): 106 hosts, then the path grep.
-4. Probe each recovered path once — one 200 is all it takes.
+4. Probe each recovered path once - one 200 is all it takes.
 
 Recovered alongside the routes: `api.underdogsports.com` alternates, `x-algolia-*`, braintree/venmo/apple-pay
 deposit paths, `sift`, `datadog`, `amplitude`, `radar.io`, and the `ud_sardine_session_key` header name.
 
 ## What it changes
 
-The pick-em wall is no longer a session break — it is a cookie replay against an open endpoint. `underdog.py`
+The pick-em wall is no longer a session break - it is a cookie replay against an open endpoint. `underdog.py`
 captures 11,935 priced lines per pull. The player/game join is still open: the payload ships `players` and
 `games` as separate arrays with no `appearance_id` on the options, so names need a second join (the raw payload
 is kept in `underdog_raw.json` for it).

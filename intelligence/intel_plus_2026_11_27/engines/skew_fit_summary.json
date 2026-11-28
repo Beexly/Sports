@@ -1,0 +1,78 @@
+{
+  "sports": [
+    "nba",
+    "nfl",
+    "nhl",
+    "ncaaf",
+    "ncaab",
+    "soccer"
+  ],
+  "markets": {
+    "moneyline": {
+      "n": 238,
+      "unit": "prob pts",
+      "slope": -0.104306,
+      "intercept": 2.613926,
+      "se": 0.053329,
+      "ci95": [
+        -0.20883,
+        0.000218
+      ],
+      "reproduce": {
+        "n": 238,
+        "unit": "prob pts",
+        "mae": 9.5242,
+        "median": 3.332,
+        "p90": 28.8528
+      },
+      "prob_reproduce": {
+        "n": 238,
+        "mae_prob_pts": 10.297
+      }
+    },
+    "spread": {
+      "n": 244,
+      "unit": "pts",
+      "slope": -0.053781,
+      "intercept": -0.001817,
+      "se": 0.028478,
+      "ci95": [
+        -0.109597,
+        0.002036
+      ],
+      "reproduce": {
+        "n": 244,
+        "unit": "pts",
+        "mae": 1.4266,
+        "median": 0.7482,
+        "p90": 2.8768
+      },
+      "prob_reproduce": {
+        "n": 244,
+        "mae_prob_pts": 8.579
+      }
+    },
+    "total": {
+      "n": 244,
+      "unit": "pts",
+      "slope": -0.000334,
+      "intercept": -0.693356,
+      "se": 0.023973,
+      "ci95": [
+        -0.047322,
+        0.046653
+      ],
+      "reproduce": {
+        "n": 244,
+        "unit": "pts",
+        "mae": 2.1225,
+        "median": 0.8934,
+        "p90": 5.8063
+      },
+      "prob_reproduce": {
+        "n": 244,
+        "mae_prob_pts": 5.958
+      }
+    }
+  }
+}

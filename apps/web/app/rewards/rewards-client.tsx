@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
+import { buildFtcCompliantShareCopy } from "@/lib/referrals/referral-ladder";
 import {
   FTC_REFERRAL_DISCLOSURE,
   REFERRAL_LADDER_TIERS,
@@ -36,6 +37,7 @@ interface LadderSummaryView {
 
 export interface RewardsClientProps {
   readonly initialRefCode?: string;
+  readonly initialReferredBy?: string;
   readonly initialVerifyToken?: string;
 }
 
@@ -44,14 +46,16 @@ const INPUT_CLASS =
 
 export function RewardsClient({
   initialRefCode = "",
+  initialReferredBy,
   initialVerifyToken = "",
-}: RewardsClientProps): JSX.Element {
+}: RewardsClientProps = {}): JSX.Element {
+  const effectiveInitialRef = (initialReferredBy ?? initialRefCode).trim();
   const [ownerEmail, setOwnerEmail] = useState("");
-  const [registerCode, setRegisterCode] = useState(initialRefCode);
+  const [registerCode, setRegisterCode] = useState(effectiveInitialRef);
   const [registerMsg, setRegisterMsg] = useState<string | null>(null);
   const [registerErr, setRegisterErr] = useState<string | null>(null);
 
-  const [inviteCode, setInviteCode] = useState(initialRefCode);
+  const [inviteCode, setInviteCode] = useState(effectiveInitialRef);
   const [friendEmail, setFriendEmail] = useState("");
   const [inviteMsg, setInviteMsg] = useState<string | null>(null);
   const [inviteErr, setInviteErr] = useState<string | null>(null);
@@ -60,9 +64,14 @@ export function RewardsClient({
   const [verifyMsg, setVerifyMsg] = useState<string | null>(null);
   const [verifyErr, setVerifyErr] = useState<string | null>(null);
 
-  const [lookupCode, setLookupCode] = useState(initialRefCode);
+  const [lookupCode, setLookupCode] = useState(effectiveInitialRef);
   const [ladder, setLadder] = useState<LadderSummaryView | null>(null);
   const [lookupErr, setLookupErr] = useState<string | null>(null);
+
+  const shareText = useMemo(
+    () => buildFtcCompliantShareCopy(registerCode || effectiveInitialRef || "demo"),
+    [registerCode, effectiveInitialRef],
+  );
 
   async function fetchLadder(code: string): Promise<void> {
     setLookupErr(null);
@@ -164,6 +173,18 @@ export function RewardsClient({
 
   return (
     <div className="space-y-10">
+      {effectiveInitialRef ? (
+        <div className="rounded-lg border border-orbital-cyan/50 bg-eclipse/80 p-4 text-sm text-ion-white">
+          <span className="font-mono text-xs uppercase tracking-[0.16em] text-orbital-cyan">
+            Referral link detected
+          </span>
+          <p className="mt-1 text-ion-1">
+            Invited via code <code className="font-mono text-ion-white">{effectiveInitialRef}</code>.
+            Referral credit unlocks only after double-opt-in email confirmation.
+          </p>
+        </div>
+      ) : null}
+
       {/* Referral Ladder Milestones */}
       <section aria-labelledby="ladder-heading" className="surface-card p-6 sm:p-8">
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-orbital-cyan">
@@ -242,6 +263,9 @@ export function RewardsClient({
               <p className="mt-1 text-ion-1">Code: {registerCode}</p>
             </div>
           ) : null}
+          <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-lg border border-mineral bg-obsidian/70 p-3 font-mono text-xs text-ion-1">
+            {shareText}
+          </pre>
         </section>
 
         <section className="surface-card p-6">

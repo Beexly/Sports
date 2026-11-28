@@ -14,7 +14,7 @@ def load(path):
     rows = []
     for line in open(path):
         r = json.loads(line)
-        if r.get("implied") is None:
+        if r.get("implied") is None or r.get("y") not in (0, 1):
             continue
         r["x"] = [1.0, r["implied"], ((r.get("money_pct") or 0) - (r.get("ticket_pct") or 0)) / 100.0,
                   min(12, r.get("books") or 0) / 12.0]

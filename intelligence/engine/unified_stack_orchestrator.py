@@ -584,9 +584,16 @@ def evaluate_unified_stack_play(
     approved = bool(gate["approved"])
     dec_odds = american_to_decimal(side_american)
     max_stake_cap = 0.05
-    if prop_limit_usd is not None and float(prop_limit_usd) > 0:
-        max_stake_cap = round(0.05 * min(1.0, max(0.25, float(prop_limit_usd) / 1000.0)), 5)
-    kelly_stake = fractional_kelly(layer3["p_mean"], dec_odds, fraction=0.25, max_stake=max_stake_cap) if approved else 0.0
+    if prop_limit_usd is not None:
+        if float(prop_limit_usd) <= 0.0:
+            max_stake_cap = 0.0
+        else:
+            max_stake_cap = round(0.05 * min(1.0, max(0.25, float(prop_limit_usd) / 1000.0)), 5)
+    kelly_stake = (
+        fractional_kelly(layer3["p_mean"], dec_odds, fraction=0.25, max_stake=max_stake_cap)
+        if (approved and max_stake_cap > 0.0)
+        else 0.0
+    )
     conf_int = min(78, max(50, int(round(layer3["p_mean"] * 100.0))))
 
     return {
@@ -641,8 +648,9 @@ def evaluate_v6_calibrated_fusion_and_prop_guard(
         sb_cal = SportsbookTwoWayPropCalibrator(settled_boxscore_n=int(settled_boxscore_n))
         p_dist_cal = sb_cal.calibrate(p_dist_raw, market_family="SPORTSBOOK_TWO_WAY")
         prop_cal_mode = sb_cal.mode
-        if prop_hold is not None and float(prop_hold) > 0.0 and abs(p_dist_cal - float(p_market_shin)) < 0.0409:
+        if prop_hold is not None and float(prop_hold) > 0.0 and (p_dist_cal - float(p_market_shin)) < 0.0409:
             warnings.append("RULE_113_PROP_EDGE_INSIDE_PINNACLE_409_HOLD")
+            vetoes.append("RULE_113_PROP_EDGE_INSIDE_PINNACLE_409_HOLD")
         if include_raw_model_edge:
             warnings.append("RULE_119_ANTI_DOUBLE_COUNT_RAW_MODEL_PROP_WARNING")
     else:
@@ -666,6 +674,7 @@ def evaluate_v6_calibrated_fusion_and_prop_guard(
         warnings.append("RULE_118_FUSION_WEIGHT_CAPPED_AT_045")
     if fusion["injury_shock_triggered"]:
         warnings.append("RULE_118_UNCONFIRMED_STARTER_INJURY_SHOCK_SHRINK_TO_MARKET")
+        vetoes.append("RULE_118_UNCONFIRMED_STARTER_INJURY_SHOCK_SHRINK_TO_MARKET")
 
     return {
         "schema": "gse.v6_calibration_fusion_guard.v1",

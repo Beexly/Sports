@@ -1,8 +1,8 @@
-# House rules — the top divergences
+# House rules - the top divergences
 
 One paragraph: 154 rules across six books, each with a verbatim quote and the page it came from. The
 stake-weighted divergence matrix ranks where books disagree on money that matters, and the answer is payout
-caps first, then void and abandoned-event clauses — the two rules that decide whether a winning bet is paid.
+caps first, then void and abandoned-event clauses - the two rules that decide whether a winning bet is paid.
 Rules capture is the least automatable part of this bundle: the terms pages are JS-rendered, so the corpus
 grew by direct fetch and manual read, not by crawl.
 
@@ -29,5 +29,5 @@ Full matrix with every quote: `divergence_matrix.csv` and `rules.db` (`SELECT * 
 
 ## Coverage, stated
 
-144 rows came from the structured capture (24 categories × 6 books, 18 explicit NOT PUBLISHED); 10 more came
+144 rows came from the structured capture (24 categories x 6 books, 18 explicit NOT PUBLISHED); 10 more came
 from the fetch pass. Against a 3,000-row target that is 5 %. The gap is real and the loader takes any CSV.

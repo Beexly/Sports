@@ -1139,7 +1139,7 @@ def inv_16_xsituational_271shapes_settlement_and_leadlag_alignment(
         advisories.append(f"XSIT_LAWS_OR_Q51_GAP:laws={laws_eval},q51={q51_ok}")
     if settle_cnt < 560 or div_cnt < 24 or prof_teams < 32:
         advisories.append(f"SETTLEMENT_OR_XSWEEP_GAP:series={settle_cnt},div={div_cnt},teams={prof_teams}")
-    if max_rule < 112:
+    if max_rule < 116:
         advisories.append(f"LESSONS_LEDGER_BEHIND:max_rule={max_rule}")
 
     passed = (
@@ -1173,7 +1173,9 @@ def inv_16_xsituational_271shapes_settlement_and_leadlag_alignment(
 def inv_17_pinnacle_limits_devig_persport_and_dfs_portfolio_laws(
     repo_root: Path,
 ) -> Dict[str, Any]:
-    """Invariant 17: Verify Rules 113-116 Pinnacle prop limit caps, two-way devig, per-sport regime, and DFS overlap laws."""
+    """Invariant 17: Verify Rules 113-119 pricing/fusion/prop-decoupling laws, Epoch-1 audit receipt, sacred-file immutability, and 7-bit ASCII research docs."""
+    import subprocess
+    from intelligence.engine import evaluate_v6_calibrated_fusion_and_prop_guard
     from intelligence.markets.pinnacle_prop_limits_and_offer_ev import (
         compute_prop_limit_aware_kelly_cap,
         devig_two_way_proportional,
@@ -1181,6 +1183,8 @@ def inv_17_pinnacle_limits_devig_persport_and_dfs_portfolio_laws(
         evaluate_dfs_tournament_portfolio_metrics,
         evaluate_sport_calibration_and_shopping_law,
     )
+    from intelligence.markets.prop_calibration_v2 import SportsbookTwoWayPropCalibrator
+    from intelligence.markets.score_dist_v2 import nba_pace_ot_dist
 
     dv = devig_two_way_proportional(-110, -110)
     tight = compute_prop_limit_aware_kelly_cap("TOTAL_POINTS", raw_edge=0.06)
@@ -1194,8 +1198,73 @@ def inv_17_pinnacle_limits_devig_persport_and_dfs_portfolio_laws(
     )
     offer_14x = estimate_offer_ev_py("$500 bonus, 14x rollover")
     feed_p = repo_root / "brain" / "feeds" / "2026-11-28" / "hermes_pricing_desk_pinnacle_limits_and_offer_ev_2026.jsonl"
+    epoch1_p = repo_root / "data" / "audits" / "epoch1_counterfactual_vs_v6_audit_2026_11_28.json"
     is_live_repo = repo_root.resolve() == REPO_ROOT.resolve()
     feed_ok = (not is_live_repo) or feed_p.is_file()
+    epoch1_ok = (not is_live_repo) or epoch1_p.is_file()
+
+    # Rules 117-119 runtime checks (NBA offset grid, two-way prop sum == 1.0, injury-shock veto)
+    nba_dist = nba_pace_ot_dist(mu_margin=3.0, mu_total=224.0, home_spread=-3.5, total_line=226.0)
+    sb_cal = SportsbookTwoWayPropCalibrator(
+        a=0.884, b=-0.25, settled_boxscore_n=1500, min_settled_for_intercept=1000
+    )
+    sb_pair = sb_cal.calibrate_two_way(0.62, 0.38, market_family="SPORTSBOOK_TWO_WAY")
+    v6_shock = evaluate_v6_calibrated_fusion_and_prop_guard(
+        p_market_shin=0.50,
+        p_dist_raw=0.75,
+        fusion_weight=0.90,
+        starter_confirmed=False,
+        market_family="SPORTSBOOK_TWO_WAY",
+        settled_boxscore_n=120,
+        prop_hold=0.045,
+        include_raw_model_edge=False,
+    )
+    v6_rules_ok = (
+        0.45 < nba_dist["p_over"] < 0.60
+        and abs((sb_pair["p_over"] + sb_pair["p_under"]) - 1.0) < 1e-12
+        and v6_shock["w_eff"] == 0.0
+        and "RULE_118_UNCONFIRMED_STARTER_INJURY_SHOCK_SHRINK_TO_MARKET" in v6_shock["vetoes"]
+    )
+
+    # Sacred files & 7-bit ASCII research docs check (live repo only)
+    sacred_ok = True
+    ascii_ok = True
+    if is_live_repo:
+        sacred_paths = [
+            "data/nflverse/pbp_2026_w1_w10.parquet",
+            "data/nflverse/pbp_2026_w1_w11.parquet",
+            "brain/mind.jsonl",
+        ]
+        gstatus = subprocess.run(
+            ["git", "-C", str(repo_root), "status", "--porcelain", "--", *sacred_paths],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        gdiff = subprocess.run(
+            ["git", "-C", str(repo_root), "diff", "--name-only", "origin/main...HEAD", "--", *sacred_paths],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        sacred_ok = (
+            gstatus.returncode == 0
+            and gstatus.stdout.strip() == ""
+            and (gdiff.returncode != 0 or gdiff.stdout.strip() == "")
+        )
+        for doc_glob in (
+            "docs/**/2026-11-27/**/*.md",
+            "docs/**/2026-11-27/**/*.txt",
+            "docs/**/2026-11-28/**/*.md",
+            "docs/**/2026-11-28/**/*.txt",
+        ):
+            for md_p in repo_root.glob(doc_glob):
+                raw_b = md_p.read_bytes()
+                if any(b > 127 for b in raw_b):
+                    ascii_ok = False
+                    break
+            if not ascii_ok:
+                break
 
     passed = (
         abs(dv["fair"] - 0.5) < 1e-6
@@ -1207,8 +1276,12 @@ def inv_17_pinnacle_limits_devig_persport_and_dfs_portfolio_laws(
         and offer_14x is not None
         and offer_14x["verdict"] == "avoid"
         and feed_ok
+        and epoch1_ok
+        and v6_rules_ok
+        and sacred_ok
+        and ascii_ok
     )
-    advisories: List[str] = [] if passed else ["RULE_113_116_PRICING_OR_PORTFOLIO_LAW_FAILURE"]
+    advisories: List[str] = [] if passed else ["RULE_113_119_PRICING_FUSION_OR_ASCII_FAILURE"]
     return {
         "id": "inv_17_pinnacle_limits_devig_persport_and_dfs_portfolio_laws",
         "passed": passed,
@@ -1221,6 +1294,10 @@ def inv_17_pinnacle_limits_devig_persport_and_dfs_portfolio_laws(
             "ncaaf_single_book_blocked": ncaaf_single["blocked"],
             "dfs_overlap_gate_active": not dfs_bad["overlap_compliant"],
             "mind_feed_present": feed_ok,
+            "epoch1_audit_present": epoch1_ok,
+            "v6_rules_117_119_verified": v6_rules_ok,
+            "sacred_files_unmodified": sacred_ok,
+            "docs_7bit_ascii_verified": ascii_ok,
         },
     }
 

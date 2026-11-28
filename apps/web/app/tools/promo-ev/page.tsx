@@ -8,14 +8,14 @@ import { FormulaPlaque } from "@/components/tools/formula-plaque";
 import { HonestyNote } from "@/components/tools/honesty-note";
 import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 import { PROMO_EV_FORMULAS } from "@/lib/tools/promo-ev";
-import { PromoEvCalculatorClient } from "./promo-ev-client";
+import { PromoEvCalculatorClient, PromoEvClient } from "./promo-ev-client";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Promo EV Calculator: Bonus Bets, Profit Boosts & Rollover",
   description:
-    "Free deterministic promo expected-value calculator for Bonus Bets (SNR), Profit Boosts, Second-Chance bets, and Deposit Match rollovers. No account, no paywall, no affiliate links.",
+    "Free deterministic promo expected-value calculator for Bonus Bets (SNR), Profit Boosts, Second-Chance bets, Deposit Match rollovers, and pasted offer summaries. No account, no paywall, no affiliate links.",
   alternates: { canonical: "/tools/promo-ev" },
 };
 
@@ -43,17 +43,21 @@ export default function PromoEvCalculatorPage(): JSX.Element {
               <p className="mt-4 max-w-2xl text-base leading-7 text-ion-1">
                 Sportsbook promos carry different rules: stake-not-returned bonus
                 bets, capped profit boosts, bonus-bet refunds on loss, and
-                rollover handle requirements. Switch between all four modes to
-                see exact expected cash value and the formula behind it.
+                rollover handle requirements. Switch between all four modes or
+                paste an offer summary below to see exact expected cash value and
+                the formula behind it.
               </p>
             </Reveal>
           </div>
         </section>
 
         <section className="px-4 pb-8 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl">
+          <div className="mx-auto max-w-3xl space-y-6">
             <Reveal>
               <PromoEvCalculatorClient />
+            </Reveal>
+            <Reveal delay={60}>
+              <PromoEvClient />
             </Reveal>
             <Reveal delay={80}>
               <HonestyNote className="mt-4">
@@ -103,6 +107,9 @@ export default function PromoEvCalculatorPage(): JSX.Element {
                 </Link>
                 <Link href="/tools/parlay-calculator" className="btn btn-ghost">
                   Parlay calculator
+                </Link>
+                <Link href="/rewards" className="btn btn-ghost">
+                  Referral milestones
                 </Link>
               </div>
               <CalculatorUpgradeCta className="mt-6" />

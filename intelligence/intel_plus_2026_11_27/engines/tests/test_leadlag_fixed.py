@@ -1,7 +1,13 @@
 from __future__ import annotations
 
 import sqlite3
+import sys
+import tempfile
 from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parents[4]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 from intelligence.intel_plus_2026_11_27.engines.leadlag import pairs, xcorr
 
@@ -41,3 +47,11 @@ def test_xcorr_async_locf_identifies_cross_venue_lead_without_autocorrelation() 
     assert best_r >= 0.85
     assert best_n >= 5
     assert best_lag != 0
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as td:
+        test_pairs_yields_all_when_mtype_filter_is_none(Path(td))
+        print("ok   test_pairs_yields_all_when_mtype_filter_is_none")
+    test_xcorr_async_locf_identifies_cross_venue_lead_without_autocorrelation()
+    print("ok   test_xcorr_async_locf_identifies_cross_venue_lead_without_autocorrelation")

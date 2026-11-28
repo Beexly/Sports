@@ -18,8 +18,8 @@ import { isPublicStorefrontOrPreviewRoute } from "@/lib/conversion/week12-primet
  * Credentials live in server-side env vars only and are never exposed to the client.
  */
 
-// Routes that require authentication (redirect to signin if no cookie)
-const PROTECTED_ROUTES = ["/dashboard", "/admin", "/cockpit"];
+// Routes that require authentication (401 + WWW-Authenticate if no session cookie)
+const PROTECTED_ROUTES = ["/dashboard", "/admin", "/cockpit", "/account"];
 
 // Auth cookie name (NextAuth.js v5)
 const AUTH_COOKIE_NAMES = [
@@ -28,6 +28,63 @@ const AUTH_COOKIE_NAMES = [
   "next-auth.session-token",
   "__Secure-next-auth.session-token",
 ];
+
+const BOGUS_COOKIE_VALUES = new Set([
+  "bogus",
+  "invalid",
+  "fake",
+  "null",
+  "undefined",
+  "none",
+  "false",
+  "true",
+  "0",
+  "deleted",
+  "expired",
+]);
+
+const BOGUS_TOKEN_SUBSTRING_RE =
+  /(?:^|[^a-z0-9])(?:bogus|invalid|fake|dummy|placeholder|null|undefined|expired|deleted)(?:$|[^a-z0-9])/i;
+const UUID_V4_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function isPlausibleJoseJwt(val: string): boolean {
+  if (val.length < 36) return false;
+  const parts = val.split(".");
+  if (!parts[0]?.startsWith("eyJ")) return false;
+  if (parts.length === 3) {
+    return parts.every((seg) => seg.length > 0 && /^[A-Za-z0-9_-]+$/.test(seg));
+  }
+  if (parts.length === 5) {
+    // RFC 7516 Section 3.1: Direct Encryption ("alg": "dir", used by NextAuth v5 @auth/core/jwt)
+    // has an empty JWE Encrypted Key in parts[1], while header, IV, ciphertext, and tag are non-empty.
+    const [hdr, encKey, iv, ciphertext, tag] = parts as [string, string, string, string, string];
+    const validKey = encKey.length === 0 || /^[A-Za-z0-9_-]+$/.test(encKey);
+    return (
+      validKey &&
+      [hdr, iv, ciphertext, tag].every((seg) => seg.length > 0 && /^[A-Za-z0-9_-]+$/.test(seg))
+    );
+  }
+  return false;
+}
+
+function isPlausibleSessionCookie(raw: string | undefined): boolean {
+  const val = raw?.trim() ?? "";
+  if (val.length === 0) return false;
+  if (isPlausibleJoseJwt(val)) return true;
+  if (BOGUS_COOKIE_VALUES.has(val.toLowerCase())) return false;
+  if (BOGUS_TOKEN_SUBSTRING_RE.test(val)) return false;
+
+  const strictTokenFormat =
+    process.env["NODE_ENV"] === "production" ||
+    Boolean(process.env["AUTH_SECRET"]?.trim() || process.env["NEXTAUTH_SECRET"]?.trim());
+
+  if (!strictTokenFormat) {
+    return /^[A-Za-z0-9._~+/-]+=*$/.test(val);
+  }
+
+  return UUID_V4_RE.test(val);
+}
 
 export function middleware(req: NextRequest): NextResponse {
   const { pathname } = req.nextUrl;
@@ -103,15 +160,35 @@ export function middleware(req: NextRequest): NextResponse {
       return NextResponse.next();
     }
 
-    // Check for session cookie (lightweight — actual auth validation happens in pages)
-    const hasSession = AUTH_COOKIE_NAMES.some(
-      (name) => req.cookies.has(name)
+    // Check for session cookie (lightweight — actual auth + role validation happens at page level)
+    const hasSession = AUTH_COOKIE_NAMES.some((name) =>
+      isPlausibleSessionCookie(req.cookies.get(name)?.value),
     );
 
     if (!hasSession) {
       const signinUrl = new URL("/auth/signin", req.url);
       signinUrl.searchParams.set("callbackUrl", pathname);
-      return NextResponse.redirect(signinUrl);
+      const accept = (req.headers.get("accept") ?? "").toLowerCase();
+      const secFetchMode = (req.headers.get("sec-fetch-mode") ?? "").toLowerCase();
+      if (accept.includes("text/html") || secFetchMode === "navigate") {
+        return NextResponse.redirect(signinUrl, {
+          status: 307,
+          headers: { "Cache-Control": "no-store" },
+        });
+      }
+      return NextResponse.json(
+        {
+          error: "Authentication required",
+          signinUrl: `${signinUrl.pathname}${signinUrl.search}`,
+        },
+        {
+          status: 401,
+          headers: {
+            "WWW-Authenticate": 'Bearer realm="GSE Protected Surface"',
+            "Cache-Control": "no-store",
+          },
+        },
+      );
     }
   }
 
@@ -131,6 +208,7 @@ export const config = {
     "/dashboard/:path*",
     "/admin/:path*",
     "/cockpit/:path*",
+    "/account/:path*",
     "/waitlist/:path*",
   ],
 };

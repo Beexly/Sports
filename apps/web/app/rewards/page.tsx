@@ -27,7 +27,8 @@ interface RewardsPageProps {
 }
 
 export default function RewardsPage({ searchParams }: RewardsPageProps): JSX.Element {
-  const initialRefCode = typeof searchParams?.ref === "string" ? searchParams.ref : "";
+  const initialRefCode =
+    typeof searchParams?.ref === "string" ? searchParams.ref.trim().slice(0, 64) : "";
   const initialVerifyToken =
     typeof searchParams?.token === "string" ? searchParams.token : "";
 
@@ -61,6 +62,7 @@ export default function RewardsPage({ searchParams }: RewardsPageProps): JSX.Ele
           <div className="mx-auto max-w-5xl">
             <RewardsClient
               initialRefCode={initialRefCode}
+              initialReferredBy={initialRefCode || undefined}
               initialVerifyToken={initialVerifyToken}
             />
           </div>

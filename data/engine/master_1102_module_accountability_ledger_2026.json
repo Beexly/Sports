@@ -1,24 +1,24 @@
 {
   "schema": "gse.master_1102_module_accountability_ledger.v1",
-  "generated_at_utc": "2026-11-28T01:44:21Z",
-  "total_intelligence_modules": 1175,
-  "accounted_modules": 1175,
+  "generated_at_utc": "2026-11-28T05:33:36Z",
+  "total_intelligence_modules": 1185,
+  "accounted_modules": 1185,
   "unclassified_modules": 0,
   "syntax_errors_count": 0,
   "syntax_errors": [],
   "reachability_counts": {
-    "live_spine": 208,
-    "connected_workflow": 254,
-    "mcp_server": 206,
-    "combined_static_ast": 274,
+    "live_spine": 213,
+    "connected_workflow": 259,
+    "mcp_server": 211,
+    "combined_static_ast": 279,
     "dynamic_bridge_loaded": 33
   },
   "lane_counts": {
-    "LANE_1_LIVE_SPINE_ACTIVE": 208,
+    "LANE_1_LIVE_SPINE_ACTIVE": 213,
     "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM": 66,
-    "LANE_4_BRIDGED_SIGNAL_MODULES": 361,
+    "LANE_4_BRIDGED_SIGNAL_MODULES": 363,
     "LANE_5_OFFLINE_VISION_INGESTION_WAREHOUSE": 139,
-    "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 401
+    "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 404
   },
   "zero_deletion_policy": true,
   "modules": [
@@ -267,11 +267,11 @@
     },
     {
       "path": "intelligence/calibration/multi_sport_readiness_and_quarantine_gate.py",
-      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
+      "lane": "LANE_1_LIVE_SPINE_ACTIVE",
       "syntax_ok": true,
-      "reachable_live_spine": false,
-      "reachable_connected": false,
-      "reachable_mcp": false,
+      "reachable_live_spine": true,
+      "reachable_connected": true,
+      "reachable_mcp": true,
       "bridged_dynamic": false
     },
     {
@@ -1815,11 +1815,11 @@
     },
     {
       "path": "intelligence/engine/__init__.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_1_LIVE_SPINE_ACTIVE",
       "syntax_ok": true,
-      "reachable_live_spine": false,
+      "reachable_live_spine": true,
       "reachable_connected": false,
-      "reachable_mcp": false,
+      "reachable_mcp": true,
       "bridged_dynamic": false
     },
     {
@@ -3371,6 +3371,24 @@
       "bridged_dynamic": false
     },
     {
+      "path": "intelligence/intel_plus_2026_11_27/engines/dk_draftables.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/dk_ownership.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
       "path": "intelligence/intel_plus_2026_11_27/engines/folds.py",
       "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
       "syntax_ok": true,
@@ -3542,6 +3560,15 @@
       "bridged_dynamic": false
     },
     {
+      "path": "intelligence/intel_plus_2026_11_27/engines/pinnacle_snapshot_loop.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
       "path": "intelligence/intel_plus_2026_11_27/engines/poly_rebate_optimize.py",
       "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
       "syntax_ok": true,
@@ -3704,6 +3731,24 @@
       "bridged_dynamic": false
     },
     {
+      "path": "intelligence/intel_plus_2026_11_27/engines/tests/test_brief_audit.py",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/tests/test_dataset_and_periods.py",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
       "path": "intelligence/intel_plus_2026_11_27/engines/tests/test_dfs.py",
       "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
@@ -3714,6 +3759,15 @@
     },
     {
       "path": "intelligence/intel_plus_2026_11_27/engines/tests/test_dfs_metrics.py",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/tests/test_dk_and_snapshot.py",
       "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
@@ -4766,6 +4820,15 @@
       "bridged_dynamic": false
     },
     {
+      "path": "intelligence/markets/market_fusion_v2.py",
+      "lane": "LANE_1_LIVE_SPINE_ACTIVE",
+      "syntax_ok": true,
+      "reachable_live_spine": true,
+      "reachable_connected": true,
+      "reachable_mcp": true,
+      "bridged_dynamic": false
+    },
+    {
       "path": "intelligence/markets/marketing_science_clv_mmm_uplift.py",
       "lane": "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM",
       "syntax_ok": true,
@@ -4797,7 +4860,16 @@
       "lane": "LANE_1_LIVE_SPINE_ACTIVE",
       "syntax_ok": true,
       "reachable_live_spine": true,
-      "reachable_connected": false,
+      "reachable_connected": true,
+      "reachable_mcp": true,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/markets/prop_calibration_v2.py",
+      "lane": "LANE_1_LIVE_SPINE_ACTIVE",
+      "syntax_ok": true,
+      "reachable_live_spine": true,
+      "reachable_connected": true,
       "reachable_mcp": true,
       "bridged_dynamic": false
     },
@@ -4811,6 +4883,15 @@
       "bridged_dynamic": false
     },
     {
+      "path": "intelligence/markets/score_dist_v2.py",
+      "lane": "LANE_1_LIVE_SPINE_ACTIVE",
+      "syntax_ok": true,
+      "reachable_live_spine": true,
+      "reachable_connected": true,
+      "reachable_mcp": true,
+      "bridged_dynamic": false
+    },
+    {
       "path": "intelligence/markets/test_markets_suite.py",
       "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
       "syntax_ok": true,
@@ -4821,6 +4902,15 @@
     },
     {
       "path": "intelligence/markets/tests/test_nb2_prop_pricing_and_steam_detector.py",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/markets/tests/test_score_dist_fusion_and_prop_cal_v2.py",
       "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
@@ -7295,15 +7385,6 @@
       "bridged_dynamic": false
     },
     {
-      "path": "intelligence/reasoning/layers/__init__.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
-      "syntax_ok": true,
-      "reachable_live_spine": false,
-      "reachable_connected": false,
-      "reachable_mcp": false,
-      "bridged_dynamic": false
-    },
-    {
       "path": "intelligence/reasoning/layers/L01_schedule_and_kickoff.py",
       "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
       "syntax_ok": true,
@@ -7530,6 +7611,15 @@
     },
     {
       "path": "intelligence/reasoning/layers/L26_market_price_check_last.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/reasoning/layers/__init__.py",
       "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
       "syntax_ok": true,
       "reachable_live_spine": false,
@@ -10301,15 +10391,6 @@
       "bridged_dynamic": false
     },
     {
-      "path": "intelligence/week10_engines_2026_11_13/__init__.py",
-      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
-      "syntax_ok": true,
-      "reachable_live_spine": false,
-      "reachable_connected": false,
-      "reachable_mcp": false,
-      "bridged_dynamic": false
-    },
-    {
       "path": "intelligence/week10_engines_2026_11_13/GSE-30TB-Vault-FilmRoom-Bitemporal-and-Revenue-Engine-2026-11-13/__init__.py",
       "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
@@ -10544,6 +10625,15 @@
       "bridged_dynamic": false
     },
     {
+      "path": "intelligence/week10_engines_2026_11_13/__init__.py",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
       "path": "intelligence/week10_engines_2026_11_13/gse_18_master_equations_and_homography.py",
       "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
@@ -10598,5 +10688,5 @@
       "bridged_dynamic": false
     }
   ],
-  "ledger_sha256": "5b298468cc2046a1e222fe18b366c378432e0fca0b51fcee7b7a6533d003c92d"
+  "ledger_sha256": "103ab99f9303d1dc44df85233de9008923ce17fbeb6b97d792b82962014913a1"
 }

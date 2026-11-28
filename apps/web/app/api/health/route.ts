@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { deploymentSha } from "@/lib/health/capability-state";
 import { computeLiveCapabilityProbes } from "@/lib/health/live-capability-probes";
@@ -16,6 +17,18 @@ import { isAdminSession } from "@/lib/auth/require-admin";
 // which served hours-old "healthy" snapshots from the Vercel edge (observed
 // x-vercel-cache: HIT, age ~3h). A health check must reflect live state.
 export const dynamic = "force-dynamic";
+
+function hasAuthorizedDetailToken(request?: Request | null): boolean {
+  if (!request) return false;
+  const configured = process.env["INGEST_TOKEN"]?.trim();
+  const rawAuth = request.headers.get("authorization");
+  const match = rawAuth?.match(/^Bearer\s+(.+)$/i);
+  const presented = match?.[1]?.trim();
+  if (!configured || !presented) return false;
+  const a = createHash("sha256").update(presented, "utf8").digest();
+  const b = createHash("sha256").update(configured, "utf8").digest();
+  return timingSafeEqual(a, b);
+}
 
 /**
  * Is this caller entitled to the OPERATOR payload (free-text probe details,
@@ -74,6 +87,15 @@ export async function GET(request?: Request): Promise<NextResponse> {
     }
   })();
 
+  const detailFullRequested = (() => {
+    try {
+      const v = request ? new URL(request.url).searchParams.get("detail") : null;
+      return v === "full";
+    } catch {
+      return false;
+    }
+  })();
+
   // Probes (DB ping, ingestion freshness, settlement health, nflverse cache
   // stats, money-path env posture) live in live-capability-probes.ts, shared
   // with the epistemic-twin cron/agent guard (capability-graph.ts's
@@ -82,7 +104,15 @@ export async function GET(request?: Request): Promise<NextResponse> {
   const { checks, capabilities } = await computeLiveCapabilityProbes();
 
   const operator = await isOperatorCaller(request);
-  const detail: HealthDisclosureLevel = operator ? "operator" : "public";
+  const detailFullAuthorized = detailFullRequested && (operator || hasAuthorizedDetailToken(request));
+  const effectiveOperator = operator && !detailFullRequested;
+  const detail: HealthDisclosureLevel = detailFullRequested
+    ? detailFullAuthorized
+      ? "full"
+      : "public"
+    : effectiveOperator
+      ? "operator"
+      : "public";
 
   // Readiness (DB + ingestion) — Sentinel / uptime still use ok + HTTP.
   // Computed from the FULL probe result, never the redacted projection: what a
@@ -114,7 +144,7 @@ export async function GET(request?: Request): Promise<NextResponse> {
   // so this array republishes every free-text string the capability redaction
   // strips. Not computed at all for a public caller — nothing to leak, and the
   // composition work is skipped on the hot anonymous path.
-  const capabilityGraph = operator
+  const capabilityGraph = effectiveOperator
     ? projectCapabilityGraph(composeCapabilityGraph(capabilities))
     : null;
 
@@ -128,7 +158,7 @@ export async function GET(request?: Request): Promise<NextResponse> {
   // `operatorHint` is exactly the window an attacker wants and no uptime
   // monitor needs. Skipping it for public callers also drops a DB read from
   // every anonymous hit.
-  const schedulerLiveness = operator
+  const schedulerLiveness = effectiveOperator
     ? await assessSchedulerLiveness().catch(() => null)
     : null;
 
@@ -147,13 +177,20 @@ export async function GET(request?: Request): Promise<NextResponse> {
       status,
       strict,
       detail,
-      checks: operator ? checks : redactHealthChecks(checks),
-      capabilities: operator ? capabilities : redactCapabilities(capabilities),
+      checks: effectiveOperator
+        ? checks
+        : redactHealthChecks(checks, { includeTimestamps: detailFullAuthorized }),
+      capabilities: effectiveOperator
+        ? capabilities
+        : redactCapabilities(capabilities, { includeTimestamps: detailFullAuthorized }),
       // Absent, not null, for public callers: an omitted key asserts less than a
       // null one. Both consumers already tolerate absence
       // (`Array.isArray(H.capabilityGraph) ? … : []` in impeccable-probe.mjs).
-      ...(operator ? { capabilityGraph, schedulerLiveness } : {}),
-      deployment: { sha: deploymentSha(), observedAt: new Date().toISOString() },
+      ...(effectiveOperator ? { capabilityGraph, schedulerLiveness } : {}),
+      deployment:
+        effectiveOperator || detailFullAuthorized
+          ? { sha: deploymentSha(), observedAt: new Date().toISOString() }
+          : { sha: deploymentSha() },
     },
     {
       status: (strict ? strictOk : allOk) ? 200 : 503,

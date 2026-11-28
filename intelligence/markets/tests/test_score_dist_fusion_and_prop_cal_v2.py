@@ -445,3 +445,318 @@ def test_7_unified_spine_rules_117_to_119_integration() -> None:
     )
     assert "v6_calibration_and_fusion_guard" in play
     assert play["v6_calibration_and_fusion_guard"]["schema"] == "gse.v6_calibration_fusion_guard.v1"
+
+
+def test_8_redteam_regression_guards_nba_grid_prop_sum_push_and_spine_vetoes() -> None:
+    from intelligence.calibration.oof_logit_temp_calibration import LogitTempCalibrator  # noqa: F401
+    from intelligence.engine.canonical_unified_engine import evaluate_play_on_canonical_spine
+    from scripts.ops.audit_epoch1_counterfactual_vs_v6 import run_three_ledger_epoch_audit
+
+    # 1. NBA total grid offset (totals=100..340): expected_total ~ 226.97 vs line 226.0 must sit near ~0.52, not 7e-11
+    nba = nba_pace_ot_dist(mu_margin=3.0, mu_total=224.0, home_spread=-3.5, total_line=226.0)
+    assert 0.45 < nba["p_over"] < 0.60
+    assert abs((nba["p_over"] + nba["p_under"]) - 1.0) < 1e-12
+
+    # 2. SportsbookTwoWayPropCalibrator two-way sum == 1.0 even when settled_boxscore_n >= 1000 unlocks b != 0
+    sb_unlocked = SportsbookTwoWayPropCalibrator(
+        a=0.884, b=-0.25, settled_boxscore_n=1500, min_settled_for_intercept=1000
+    )
+    assert sb_unlocked.mode == "FULL_LOGIT_TEMP_INTERCEPT"
+    pair_unlocked = sb_unlocked.calibrate_two_way(0.62, 0.38, market_family="SPORTSBOOK_TWO_WAY")
+    assert abs((pair_unlocked["p_over"] + pair_unlocked["p_under"]) - 1.0) < 1e-12
+
+    # 3. fit_from_settled_boxscores with n < 1000 fits b=0 in every OOF fold (0.50 input -> exact 0.2500 OOF Brier)
+    n_small = 240
+    probs_half = np.full(n_small, 0.50, dtype=np.float64)
+    outcomes_imb = np.array([1 if i % 4 == 0 else 0 for i in range(n_small)], dtype=np.int64)
+    dates_iso = [(date(2026, 9, 1) + timedelta(days=i // 4)).isoformat() for i in range(n_small)]
+    fitted_sb = SportsbookTwoWayPropCalibrator(min_settled_for_intercept=1000)
+    meta = fitted_sb.fit_from_settled_boxscores(probs_half, outcomes_imb, dates_iso)
+    assert fitted_sb.effective_b == 0.0
+    assert abs(meta["oof_brier"] - 0.25) < 1e-9
+
+    # 4. purge_days=0.0 strictly excludes same-day boundary games from training fold
+    base_d = date(2026, 10, 1)
+    boundary_recs = []
+    for k in range(60):
+        d_str = (base_d + timedelta(days=k // 2)).isoformat()
+        boundary_recs.append(
+            {
+                "date_iso": d_str,
+                "p_market_shin": 0.50,
+                "p_dist_cal": 0.65,
+                "outcome": 1 if k >= 40 else 0,
+                "starter_confirmed": True,
+            }
+        )
+    wf_zero_purge = fit_nested_walkforward_fusion(boundary_recs, sport="NHL", purge_days=0.0)
+    assert wf_zero_purge["n_oof"] > 0
+
+    # 5. Law-5 push settles at 0.0u (never -1.0u loss) in Three-Ledger Epoch Audit
+    push_audit = run_three_ledger_epoch_audit(
+        [
+            {
+                "game_id": "G_PUSH",
+                "date_iso": "2026-10-18",
+                "sport": "NFL",
+                "matchup": "KC@BUF",
+                "market": "SPREAD",
+                "selection": "KC -3.0",
+                "american_odds": -110.0,
+                "p_raw": 0.62,
+                "market_fair_prob": 0.54,
+                "outcome": "push",
+                "result": "PUSH",
+                "starter_confirmed": True,
+            },
+            {
+                "game_id": "G_WIN",
+                "date_iso": "2026-10-25",
+                "sport": "NFL",
+                "matchup": "DET@GB",
+                "market": "SPREAD",
+                "selection": "DET -2.5",
+                "american_odds": 100.0,
+                "p_raw": 0.60,
+                "market_fair_prob": 0.53,
+                "outcome": 1,
+                "starter_confirmed": True,
+            },
+        ],
+        n_bootstrap=50,
+    )
+    assert push_audit["ledger_1_epoch1_legacy_archive"]["pushes"] == 1
+    assert push_audit["ledger_1_epoch1_legacy_archive"]["losses"] == 0
+    assert push_audit["ledger_1_epoch1_legacy_archive"]["net_units"] == 1.0
+
+    # 6. Canonical spine blocks unconfirmed-starter injury shock & inside-4.09%-hold props via vetoes
+    shocked_play = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_NYG_DAL",
+            "away_team": "NYG",
+            "home_team": "DAL",
+            "gameday": "2026-11-29",
+            "matchup": "NYG@DAL",
+            "market": "SPREAD",
+            "selection": "NYG +6.5",
+            "candidate_side": "AWAY",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.72,
+            "p_dist_raw": 0.74,
+            "fusion_weight": 0.40,
+            "starter_confirmed": False,
+        }
+    )
+    assert shocked_play["approved"] is False
+    assert "RULE_118_UNCONFIRMED_STARTER_INJURY_SHOCK_SHRINK_TO_MARKET" in shocked_play["v6_calibration_and_fusion_guard"]["vetoes"]
+
+    # 7. NaN weight / b0 / injury_divergence_threshold rejected; NHL 3-way/2-way coherent; Stage-5 runs on p_fused; Rule 114 never pools sports
+    with pytest.raises(ValueError, match="weight"):
+        offset_logit_fuse(0.50, 0.58, weight=float("nan"))
+    with pytest.raises(ValueError, match="injury_divergence_threshold"):
+        offset_logit_fuse(0.50, 0.72, weight=0.35, starter_confirmed=False, injury_divergence_threshold=float("nan"))
+    with pytest.raises(ValueError):
+        LogitTempCalibrator(a_0=float("nan"), b_0=0.78)
+    with pytest.raises(ValueError):
+        LogitTempCalibrator(a_0=float("inf"), b_0=0.78)
+    with pytest.raises(ValueError):
+        nhl_regulation_ot_eng_matrix(float("nan"), 2.8)
+    with pytest.raises(ValueError):
+        mlb_nb2_dist(4.2, float("nan"))
+
+    nhl_dist = nhl_regulation_ot_eng_matrix(3.05, 2.95)
+    assert abs((nhl_dist["p_reg_home"] + nhl_dist["p_reg_draw"] + nhl_dist["p_reg_away"]) - 1.0) < 1e-12
+    assert 0.21 <= nhl_dist["p_reg_draw"] <= 0.30
+    p_ot_implied = (nhl_dist["p_home_ml"] - nhl_dist["p_reg_home"]) / nhl_dist["p_reg_draw"]
+    assert 0.45 <= p_ot_implied <= 0.56
+
+    fused_spine = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_CIN_NO",
+            "away_team": "CIN",
+            "home_team": "NO",
+            "gameday": "2026-11-29",
+            "matchup": "CIN@NO",
+            "market": "SPREAD",
+            "selection": "CIN -3.0",
+            "candidate_side": "AWAY",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.68,
+            "p_dist_raw": 0.51,
+            "fusion_weight": 0.45,
+            "starter_confirmed": True,
+        }
+    )
+    assert fused_spine["p_low_90"] <= fused_spine["p_mean"] <= fused_spine["p_high_90"]
+    assert fused_spine["p_mean"] == fused_spine["p_fused_v6"]
+
+    extreme_dist_spine = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_SF_GB",
+            "away_team": "SF",
+            "home_team": "GB",
+            "gameday": "2026-11-29",
+            "matchup": "SF@GB",
+            "market": "SPREAD",
+            "selection": "GB -3.0",
+            "candidate_side": "HOME",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.60,
+            "p_dist_raw": 0.92,
+            "fusion_weight": 0.45,
+            "starter_confirmed": True,
+        }
+    )
+    assert extreme_dist_spine["p_mean"] == extreme_dist_spine["p_fused_v6"]
+    assert extreme_dist_spine["approved"] is False  # >12% Edge Quarantine fires on p_fused ~0.702!
+    assert extreme_dist_spine["kelly_fraction"] == 0.0
+
+    coached_conflict_spine = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_BAL_LAC",
+            "away_team": "BAL",
+            "home_team": "LAC",
+            "gameday": "2026-11-29",
+            "matchup": "BAL@LAC",
+            "market": "SPREAD",
+            "selection": "BAL -3.0",
+            "candidate_side": "AWAY",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.59,
+            "p_sit_low_90": 0.575,
+            "p_sit_high_90": 0.605,
+            "p_coach_sim": 0.41,
+            "p_dist_raw": 0.68,
+            "fusion_weight": 0.45,
+            "starter_confirmed": True,
+        }
+    )
+    assert coached_conflict_spine["approved"] is False
+    assert coached_conflict_spine["kelly_fraction"] == 0.0
+    assert coached_conflict_spine["p_mean"] == coached_conflict_spine["p_fused_v6"]
+
+    coached_extreme_spine = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_DET_CHI",
+            "away_team": "DET",
+            "home_team": "CHI",
+            "gameday": "2026-11-29",
+            "matchup": "DET@CHI",
+            "market": "SPREAD",
+            "selection": "DET -7.0",
+            "candidate_side": "AWAY",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.60,
+            "p_coach_sim": 0.72,
+            "p_dist_raw": 0.92,
+            "fusion_weight": 0.45,
+            "starter_confirmed": True,
+        }
+    )
+    assert coached_extreme_spine["p_mean"] == coached_extreme_spine["p_fused_v6"]
+    assert coached_extreme_spine["p_mean"] > 0.68  # Not pre-clamped to +-0.35 logit (~0.5866) before Coach fusion
+    assert coached_extreme_spine["approved"] is False  # >12% Edge Quarantine fires on un-clamped coached fusion!
+
+    zero_limit_spine = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_KC_BUF",
+            "away_team": "KC",
+            "home_team": "BUF",
+            "gameday": "2026-11-29",
+            "matchup": "KC@BUF",
+            "market": "SPREAD",
+            "selection": "BUF -2.5",
+            "candidate_side": "HOME",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.58,
+            "p_sit_low_90": 0.555,
+            "p_sit_high_90": 0.605,
+            "prop_limit_usd": 0.0,
+            "starter_confirmed": True,
+        }
+    )
+    assert zero_limit_spine["kelly_fraction"] == 0.0
+    assert zero_limit_spine["p_mean"] == zero_limit_spine["p_fused_v6"]
+
+    sit_only_spine = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_KC_BUF",
+            "away_team": "KC",
+            "home_team": "BUF",
+            "gameday": "2026-11-29",
+            "matchup": "KC@BUF",
+            "market": "SPREAD",
+            "selection": "BUF -2.5",
+            "candidate_side": "HOME",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.58,
+            "p_sit_low_90": 0.555,
+            "p_sit_high_90": 0.605,
+            "starter_confirmed": True,
+        }
+    )
+    assert sit_only_spine["p_mean"] == sit_only_spine["p_fused_v6"]
+
+    sit_unconfirmed_shock = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_NYJ_MIA",
+            "away_team": "NYJ",
+            "home_team": "MIA",
+            "gameday": "2026-11-29",
+            "matchup": "NYJ@MIA",
+            "market": "SPREAD",
+            "selection": "NYJ +6.5",
+            "candidate_side": "AWAY",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.78,
+            "starter_confirmed": False,
+        }
+    )
+    assert sit_unconfirmed_shock["approved"] is False
+    assert sit_unconfirmed_shock["kelly_fraction"] == 0.0
+    assert sit_unconfirmed_shock["p_mean"] == sit_unconfirmed_shock["p_fused_v6"]
+
+    multi_sport_audit = run_three_ledger_epoch_audit(
+        [
+            {
+                "game_id": "MS_1",
+                "date_iso": "2026-10-18",
+                "sport": "NCAAF",
+                "matchup": "OSU@PSU",
+                "market": "SPREAD",
+                "selection": "OSU -3.5",
+                "american_odds": -110.0,
+                "p_raw": 0.58,
+                "market_fair_prob": 0.52,
+                "outcome": 1,
+                "starter_confirmed": True,
+            },
+            {
+                "game_id": "MS_2",
+                "date_iso": "2026-10-19",
+                "sport": "NHL",
+                "matchup": "BOS@TOR",
+                "market": "MONEYLINE",
+                "selection": "BOS",
+                "american_odds": -115.0,
+                "p_raw": 0.56,
+                "market_fair_prob": 0.52,
+                "outcome": 0,
+                "starter_confirmed": True,
+            },
+        ],
+        n_bootstrap=25,
+    )
+    pg = multi_sport_audit["ledger_2_v6_counterfactual_backtest"]["three_leg_promotion_gate"]
+    assert pg["rule_114_no_cross_sport_pooling"] is True
+    assert pg["evaluated_sports"] == ["NCAAF", "NHL"]
+
+

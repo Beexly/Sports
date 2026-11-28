@@ -309,13 +309,15 @@ def fit_weighted_glm_ratings(
 def _whole_or_half_over_under(
     total_probs: np.ndarray,
     line: float,
+    grid_offset: int = 0,
 ) -> Dict[str, float]:
     """Compute exact push-conditional Over/Under probabilities on discrete integer total PMF."""
-    totals = np.arange(total_probs.shape[0], dtype=np.int64)
+    totals = np.arange(grid_offset, grid_offset + total_probs.shape[0], dtype=np.int64)
     is_whole = abs(float(line) - round(float(line))) < 1e-9
     if is_whole:
         L = int(round(float(line)))
-        p_push = float(total_probs[L]) if 0 <= L < total_probs.shape[0] else 0.0
+        idx_l = L - int(grid_offset)
+        p_push = float(total_probs[idx_l]) if 0 <= idx_l < total_probs.shape[0] else 0.0
         p_over_uncond = float(np.sum(total_probs[totals > L]))
         p_under_uncond = float(np.sum(total_probs[totals < L]))
         denom = max(1e-12, 1.0 - p_push)
@@ -341,8 +343,8 @@ def nhl_regulation_ot_eng_matrix(
     lam_away: float,
     alpha_nb: float = 0.08,
     rho: float = -0.05,
-    p_eng_lead1: float = 0.30,
-    p_tie_lead1: float = 0.15,
+    p_eng_lead1: float = 0.28,
+    p_tie_lead1: float = 0.24,
     p_eng_lead2: float = 0.12,
     goalie_gsax_home: float = 0.0,
     goalie_gsax_away: float = 0.0,
@@ -351,6 +353,21 @@ def nhl_regulation_ot_eng_matrix(
     """Two-stage NHL score matrix: NB2 + Dixon-Coles regulation -> exact OT + ENG transition."""
     if max_goals < 4:
         raise ValueError(f"max_goals must be >= 4, got {max_goals}.")
+    for nm, val in (
+        ("lam_home", lam_home),
+        ("lam_away", lam_away),
+        ("alpha_nb", alpha_nb),
+        ("rho", rho),
+        ("p_eng_lead1", p_eng_lead1),
+        ("p_tie_lead1", p_tie_lead1),
+        ("p_eng_lead2", p_eng_lead2),
+        ("goalie_gsax_home", goalie_gsax_home),
+        ("goalie_gsax_away", goalie_gsax_away),
+    ):
+        if not math.isfinite(float(val)):
+            raise ValueError(f"{nm} must be finite, got {val!r}.")
+    if float(lam_home) <= 0.0 or float(lam_away) <= 0.0:
+        raise ValueError(f"lam_home and lam_away must be > 0, got ({lam_home!r}, {lam_away!r}).")
     if p_eng_lead1 < 0.0 or p_tie_lead1 < 0.0 or (p_eng_lead1 + p_tie_lead1) > 1.0 + 1e-12:
         raise ValueError("Require p_eng_lead1 >= 0, p_tie_lead1 >= 0, and sum <= 1.0.")
     if not (0.0 <= p_eng_lead2 <= 1.0):
@@ -362,7 +379,8 @@ def nhl_regulation_ot_eng_matrix(
     eff_lam_home = max(0.40, float(lam_home) - gsax_a)
     eff_lam_away = max(0.40, float(lam_away) - gsax_h)
 
-    # Stage A: Regulation joint matrix with NB2 marginals and Dixon-Coles low-score rho
+    # Stage A: Pre-pull regulation joint matrix with NB2 marginals, Dixon-Coles low-score rho,
+    # and NHL 5v5 score-effects parity compression on multi-goal ties (2-2..5-5).
     pmf_h = np.array([nb2_pmf(k, eff_lam_home, alpha_nb) for k in range(max_goals + 1)], dtype=np.float64)
     pmf_a = np.array([nb2_pmf(k, eff_lam_away, alpha_nb) for k in range(max_goals + 1)], dtype=np.float64)
     pmf_h /= np.sum(pmf_h)
@@ -373,14 +391,20 @@ def nhl_regulation_ot_eng_matrix(
     reg[1, 0] *= max(0.0, 1.0 + eff_lam_away * float(rho))
     reg[0, 1] *= max(0.0, 1.0 + eff_lam_home * float(rho))
     reg[1, 1] *= max(0.0, 1.0 - float(rho))
+    for k_tie in range(2, min(6, max_goals + 1)):
+        reg[k_tie, k_tie] *= 1.18
     reg /= np.sum(reg)
 
+    # Stage B: Exact Game-End Transition Operator T_end on [0..max_goals+3, 0..max_goals+3].
+    # Note: 6v5 goalie-pull tying goals (p_tie_lead1 on |diff| == 1) occur BEFORE 60:00 expires,
+    # converting regulation 1-goal leads into 60-minute regulation draws (OT/SO)!
     r_idx, c_idx = np.indices(reg.shape)
-    p_reg_home = float(np.sum(reg[r_idx > c_idx]))
-    p_reg_draw = float(np.sum(reg[r_idx == c_idx]))
-    p_reg_away = float(np.sum(reg[r_idx < c_idx]))
+    reg_diff = r_idx - c_idx
+    tie_pull = float(p_tie_lead1)
+    p_reg_home = float(np.sum(reg[reg_diff >= 2]) + (1.0 - tie_pull) * np.sum(reg[reg_diff == 1]))
+    p_reg_draw = float(np.sum(reg[reg_diff == 0]) + tie_pull * np.sum(reg[np.abs(reg_diff) == 1]))
+    p_reg_away = float(np.sum(reg[reg_diff <= -2]) + (1.0 - tie_pull) * np.sum(reg[reg_diff == -1]))
 
-    # Stage B: Exact Game-End Transition Operator T_end on [0..max_goals+3, 0..max_goals+3]
     g_dim = max_goals + 4
     final_matrix = np.zeros((g_dim, g_dim), dtype=np.float64)
     p_ot_h = _sigmoid(0.35 * (eff_lam_home - eff_lam_away))
@@ -472,6 +496,15 @@ def football_key_number_dist(
     sp = str(sport or "NFL").strip().upper()
     if sp not in _FOOTBALL_STERN_SD:
         raise ValueError(f"Unsupported football sport {sport!r}; expected 'NFL' or 'NCAAF'.")
+    for nm, val in (
+        ("mu_margin", mu_margin),
+        ("mu_total", mu_total),
+        ("home_spread", home_spread),
+        ("total_line", total_line),
+        ("sigma_param", sigma_param),
+    ):
+        if not math.isfinite(float(val)):
+            raise ValueError(f"{nm} must be finite, got {val!r}.")
 
     sigma_game = _FOOTBALL_STERN_SD[sp]
     sigma_eff = math.sqrt(sigma_game ** 2 + float(sigma_param) ** 2)
@@ -530,6 +563,16 @@ def nba_pace_ot_dist(
     p_ot_close: float = 0.06,
 ) -> Dict[str, float]:
     """NBA Stern/Winston 12.2-SD spread/total distribution with close-game late-foul & OT tail."""
+    for nm, val in (
+        ("mu_margin", mu_margin),
+        ("mu_total", mu_total),
+        ("home_spread", home_spread),
+        ("total_line", total_line),
+        ("sigma_param", sigma_param),
+        ("p_ot_close", p_ot_close),
+    ):
+        if not math.isfinite(float(val)):
+            raise ValueError(f"{nm} must be finite, got {val!r}.")
     if not (0.0 <= p_ot_close <= 1.0):
         raise ValueError(f"p_ot_close must lie in [0.0, 1.0], got {p_ot_close!r}.")
 
@@ -561,13 +604,13 @@ def nba_pace_ot_dist(
 
     p_home_ml = float(np.sum(m_probs[margins > 0]))
 
-    # Close-game late-foul (+1.8) + OT (p_ot_close * 19.5) total tail adjustment
+    # Close-game late-foul (+1.8) + OT (p_ot_close * 14.5) total tail adjustment
     is_close = abs(float(mu_margin)) <= 6.0
     late_foul_bump = 1.8 if is_close else 0.0
     p_ot_eff = float(p_ot_close) if is_close else 0.0
 
     mu_reg_tot = float(mu_total) + late_foul_bump
-    mu_ot_tot = mu_reg_tot + 19.5
+    mu_ot_tot = mu_reg_tot + 14.5
     sigma_ot_tot = math.sqrt(sigma_eff ** 2 + 6.0 ** 2)
 
     totals = np.arange(100, 341, dtype=np.int64)
@@ -585,7 +628,7 @@ def nba_pace_ot_dist(
             t_probs[idx] = max(0.0, p_reg)
     t_probs /= np.sum(t_probs)
 
-    tot_ou = _whole_or_half_over_under(t_probs, total_line)
+    tot_ou = _whole_or_half_over_under(t_probs, total_line, grid_offset=100)
 
     return {
         "sigma_eff": sigma_eff,
@@ -612,6 +655,16 @@ def mlb_nb2_dist(
     """MLB NB2 run convolution + extra-innings tie-break + push-conditional Over/Under & ML."""
     if max_runs < 6:
         raise ValueError(f"max_runs must be >= 6, got {max_runs}.")
+    for nm, val in (
+        ("lam_home", lam_home),
+        ("lam_away", lam_away),
+        ("alpha_nb", alpha_nb),
+        ("total_line", total_line),
+    ):
+        if not math.isfinite(float(val)):
+            raise ValueError(f"{nm} must be finite, got {val!r}.")
+    if float(lam_home) <= 0.0 or float(lam_away) <= 0.0:
+        raise ValueError(f"lam_home and lam_away must be > 0, got ({lam_home!r}, {lam_away!r}).")
     lh = max(0.1, float(lam_home))
     la = max(0.1, float(lam_away))
 

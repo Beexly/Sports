@@ -196,8 +196,15 @@ class SportsbookTwoWayPropCalibrator:
     ) -> Dict[str, Any]:
         p_o = float(p_over_fair)
         p_u = (1.0 - p_o) if p_under_fair is None else float(p_under_fair)
-        p_over_cal = self.calibrate(p_o, market_family=market_family)
-        p_under_cal = self.calibrate(p_u, market_family=market_family)
+        if not (math.isfinite(p_o) and math.isfinite(p_u) and p_o >= 0.0 and p_u >= 0.0):
+            raise ValueError(f"Invalid two-way fair inputs ({p_over_fair!r}, {p_under_fair!r}).")
+        pair_sum = p_o + p_u
+        if pair_sum <= 0.0:
+            raise ValueError("Two-way fair probability sum must be positive.")
+        p_o_norm = min(1.0, max(0.0, p_o / pair_sum))
+        p_over_cal = self.calibrate(p_o_norm, market_family=market_family)
+        # Anti-symmetric opposite side: sigmoid(a * logit(1 - p) - effective_b) == 1 - p_over_cal
+        p_under_cal = 1.0 - p_over_cal
         return {
             "p_over": p_over_cal,
             "p_under": p_under_cal,
@@ -253,27 +260,39 @@ class SportsbookTwoWayPropCalibrator:
             z_arr = np.asarray(logit(fairs), dtype=np.float64)
             a_prior = float(self.a)
 
-            def _sym_loss(a_val: float) -> float:
-                eta = float(a_val) * z_arr
-                softplus = np.maximum(eta, 0.0) + np.log1p(np.exp(-np.abs(eta)))
-                nll = float(np.sum(softplus - y_arr * eta))
-                return nll + 0.5 * float(lambda_ridge) * ((float(a_val) - a_prior) ** 2)
+            def _fit_sym_slope(z_sub: np.ndarray, y_sub: np.ndarray) -> float:
+                def _sym_loss(a_val: float) -> float:
+                    eta = float(a_val) * z_sub
+                    softplus = np.maximum(eta, 0.0) + np.log1p(np.exp(-np.abs(eta)))
+                    nll = float(np.sum(softplus - y_sub * eta))
+                    return nll + 0.5 * float(lambda_ridge) * ((float(a_val) - a_prior) ** 2)
 
-            opt = minimize_scalar(_sym_loss, bounds=(1e-4, 1.0), method="bounded")
-            a_sb = float(np.clip(opt.x, 1e-4, 1.0))
+                opt_sub = minimize_scalar(_sym_loss, bounds=(1e-4, 1.0), method="bounded")
+                return float(np.clip(opt_sub.x, 1e-4, 1.0))
+
+            a_sb = _fit_sym_slope(z_arr, y_arr)
             b_sb = 0.0
             self.a = a_sb
             self.b = 0.0
-            oof_probs, fitted_mask = generate_purged_oof_calibrated_probs(
-                fairs,
-                y_arr,
-                timestamps,
-                purge_days=purge_days,
-                embargo_days=embargo_days,
-                lambda_ridge=lambda_ridge,
-                a_0=0.0,
-                b_0=a_prior,
-            )
+
+            # Chronological purged OOF evaluation strictly enforcing b=0.0 in every fold
+            order = np.argsort(np.array([t.timestamp() for t in timestamps], dtype=np.float64), kind="mergesort")
+            ts_sec = np.array([timestamps[int(i)].timestamp() for i in range(n)], dtype=np.float64)
+            purge_sec = max(0.0, float(purge_days)) * 86400.0
+            n_splits = min(5, max(2, n // 10))
+            blocks = np.array_split(order, n_splits + 1)
+            oof_probs = np.asarray(sigmoid(a_prior * z_arr), dtype=np.float64)
+            fitted_mask = np.zeros(n, dtype=bool)
+            for f_idx in range(1, len(blocks)):
+                te_idx = blocks[f_idx]
+                if te_idx.size == 0:
+                    continue
+                t_start = float(np.min(ts_sec[te_idx]))
+                tr_cand = np.concatenate(blocks[:f_idx])
+                tr_idx = tr_cand[(ts_sec[tr_cand] < t_start) & (ts_sec[tr_cand] <= (t_start - purge_sec))]
+                fold_a = _fit_sym_slope(z_arr[tr_idx], y_arr[tr_idx]) if tr_idx.size >= 5 else a_prior
+                oof_probs[te_idx] = np.asarray(sigmoid(fold_a * z_arr[te_idx]), dtype=np.float64)
+                fitted_mask[te_idx] = tr_idx.size >= 5
 
         eval_mask = fitted_mask if np.any(fitted_mask) else np.ones(n, dtype=bool)
         cal_metrics = evaluate_calibration(
