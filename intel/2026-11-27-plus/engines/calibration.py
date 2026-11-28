@@ -23,10 +23,11 @@ def main():
     ap.add_argument("--holdout-after", default="20261110")
     ap.add_argument("--bins", type=int, default=10)
     ap.add_argument("--weights", help="comma separated 4 weights; omit to refit on the training slice")
+    ap.add_argument("--sport", help="restrict to one sport")
     a = ap.parse_args()
-    allrows = M.load(a.data)
+    allrows = [r for r in M.load(a.data) if not a.sport or r["sport"] == a.sport]
     tr = [r for r in allrows if r["date"] <= a.holdout_after]
-    te = load(a.data, a.holdout_after)
+    te = [r for r in allrows if r["date"] > a.holdout_after]
     if not te:
         sys.exit("empty holdout")
     w = [float(x) for x in a.weights.split(",")] if a.weights else M.fit(tr)
@@ -34,7 +35,7 @@ def main():
     ys = [r["y"] for r in te]
     mk = [r["implied"] for r in te]
 
-    print(f"n={len(te)}  weights={[round(x,3) for x in w]}")
+    print(f"n={len(te)}  sport={a.sport or 'all'}  weights={[round(x,3) for x in w]}")
     logloss = lambda ps: -statistics.mean(y * math.log(max(1e-9, p)) + (1 - y) * math.log(max(1e-9, 1 - p))
                                           for p, y in zip(ps, ys))
     brier = lambda ps: statistics.mean((p - y) ** 2 for p, y in zip(ps, ys))
