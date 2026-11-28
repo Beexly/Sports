@@ -98,3 +98,13 @@ NFL's 0.621 hit on 132 rows is the standout and the least trustworthy: 132 rows 
 rate that high is usually a good run rather than a signal. The Brier gap there is small (0.0026).
 
 `model_persport.py` runs the comparison and prints the weights per sport so drift is visible between rebuilds.
+
+### Re-run on 6,517 rows — all five sports now covered
+
+The same harness on the bigger corpus adds NCAA basketball and covers every row per-sport (3,170 of 3,170 test
+rows). Directionally unchanged: every sport beats the market on Brier, NCAAF still carries the widest gap (0.2667 →
+0.2504) and NHL second (0.2500 → 0.2446). NCAAF is also the softest market on the board by Brier in absolute terms
+(0.2667 worst of the five) — the model earns most where the market is weakest, which is the right way round.
+
+NCAA basketball lands level (0.1996 vs 0.2002) on a 0.20 Brier base, the sharpest number in the corpus; treat it as
+the market until it separates.
