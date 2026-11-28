@@ -103,3 +103,16 @@ pure model exactly (NCAAF 0.2466). A "trust the model" setting has to actually t
   the market and gets forced in. NCAAF, forced, is exactly its own number.
 - So: NCAAF τ 0 full weight, NFL guarded blend, NBA and NHL market. The division of labour is per sport because the
   evidence is.
+
+## The weight cap — a review catch worth taking
+
+Fitting chose weight ×1.00 on NFL and the doc said "replace the market". On n=47 that is **z = 1.89, p = 0.079** —
+real, not proven — and a market-blind rate model cannot see a quarterback scratch, three inactive linemen at T-90, or
+35 mph wind, all of which the closing line prices in seconds.
+
+Hard caps are now enforced on the outer test: **0.45 for NFL/NBA/NHL, 0.60 NCAAF, 0.45 NCAAB** (`--no-cap` to lift).
+Effect on the holdout: **none** — overall 0.2398 capped and uncapped, NFL steady at 0.2429. NCAAF actually improves
+0.2466 → 0.2458, because a 0.60 blend trades a little model skill for market information and wins.
+
+So the cap costs nothing measurable and removes a live-bankroll risk that the Brier table alone could not show.
+Raise a cap only when the promotion gate has the samples, never because one holdout liked the higher weight.
