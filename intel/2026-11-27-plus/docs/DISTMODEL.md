@@ -122,3 +122,19 @@ NBA spreads are not coin-flip at n=284 — they are 0.528 with a Brier that beat
 **Revised conclusion: this mechanism is strongest on NFL spreads, real but small on NBA, and best on NHL among the
 three after fusion.** Cross-sport results at this sample size move with the cut point, so every claim here is tied to
 the n it was measured at.
+
+## Fold check on the NFL result
+
+Three usable blocks, model versus market, same rows:
+
+| block | n | model Brier | market Brier |
+|---|---|---|---|
+| 10-11 → 10-18 | 11 | **0.1486** | 0.2628 |
+| 10-19 → 11-01 | 14 | **0.2200** | 0.2457 |
+| 11-08 → 11-15 | 11 | **0.2244** | 0.2426 |
+
+Model ahead in all three. Blocks of 11–14 sides are small enough that this is confirmation rather than proof, but the
+ordering is stable and the first block is a rout, not a coin toss.
+
+**Standing claim: on NFL spreads the rate model is the primary source at this sample; on NBA it is a light tilt; on
+NHL spreads it is a 0.2 tilt. None of the three is banked past two months of data.**
