@@ -338,9 +338,9 @@ def evaluate_play_on_canonical_spine(
         p_situational_raw=eff_p_raw,
         p_sit_low_90=eff_p_lo,
         p_sit_high_90=eff_p_hi,
-        p_coach_sim=None if needs_pre_v6_fusion else play_ctx.get("p_coach_sim"),
-        p_coach_low_90=None if needs_pre_v6_fusion else play_ctx.get("p_coach_low_90"),
-        p_coach_high_90=None if needs_pre_v6_fusion else play_ctx.get("p_coach_high_90"),
+        p_coach_sim=play_ctx.get("p_coach_sim"),
+        p_coach_low_90=play_ctx.get("p_coach_low_90"),
+        p_coach_high_90=play_ctx.get("p_coach_high_90"),
         posted_home_spread=play_ctx.get("posted_home_spread"),
         market_total=float(play_ctx.get("market_total") or 44.0),
         ml_home_american=play_ctx.get("ml_home_american"),
@@ -374,6 +374,7 @@ def evaluate_play_on_canonical_spine(
     resolved_p_mean = float(l3["p_mean"]) if l3.get("p_mean") is not None else eff_p_raw
     resolved_p_lo = float(l3["p_low_90"]) if l3.get("p_low_90") is not None else (eff_p_lo if eff_p_lo is not None else resolved_p_mean)
     resolved_p_hi = float(l3["p_high_90"]) if l3.get("p_high_90") is not None else (eff_p_hi if eff_p_hi is not None else resolved_p_mean)
+
     if v6_guard is None:
         v6_guard = {
             "schema": "gse.v6_calibration_fusion_guard.v1",
@@ -391,6 +392,62 @@ def evaluate_play_on_canonical_spine(
             "warnings": (),
             "blocked": False,
         }
+    elif play_ctx.get("p_coach_sim") is not None:
+        # Coach-Mind simulation fused with v6 probability in Layer 3 (preserving CONFLICT_WIDENED_CI)
+        v6_guard = {
+            **v6_guard,
+            "p_fused_pre_coach": v6_guard["p_fused"],
+            "p_fused": round(resolved_p_mean, 6),
+        }
+    elif abs(resolved_p_mean - float(v6_guard["p_fused"])) > 1e-4:
+        # Un-coached explicit v6 fusion exceeded Layer-2 +-0.35 logit cap: evaluate Stage-5 & Kelly directly on p_fused
+        from intelligence.markets.nb2_prop_pricing_and_steam_detector import (
+            american_to_decimal,
+            fractional_kelly,
+        )
+        from scripts.ops.gse_sniper_card import SniperCandidate, evaluate_sniper_candidate
+
+        resolved_p_mean = round(float(v6_guard["p_fused"]), 6)
+        resolved_p_lo = min(resolved_p_mean, eff_p_lo if eff_p_lo is not None else resolved_p_mean - 0.025)
+        resolved_p_hi = max(resolved_p_mean, eff_p_hi if eff_p_hi is not None else resolved_p_mean + 0.025)
+        re_cand = SniperCandidate(
+            game_id=str(play_ctx.get("game_id") or ""),
+            matchup=str(play_ctx.get("matchup") or ""),
+            market=str(play_ctx.get("market") or "SPREAD"),
+            selection=str(play_ctx.get("selection") or ""),
+            american_odds=side_am,
+            p_mean=resolved_p_mean,
+            p_low_90=resolved_p_lo,
+            p_high_90=resolved_p_hi,
+            market_fair_prob=float(l1.get("shin_p_fair") or 0.5238),
+            roster_fresh_verified=bool(play_ctx.get("roster_fresh_verified", True)),
+            environment=str(play_ctx.get("environment") or "outdoor"),
+            lesson_vetoes=tuple(l4.get("vetoes") or ()),
+            cross_layer_ci_penalty=float(l3.get("cross_layer_ci_penalty") or 0.0),
+        )
+        re_gate = evaluate_sniper_candidate(
+            re_cand,
+            max_claimed_edge=float(play_ctx.get("max_claimed_edge", 0.12)),
+            min_low_ci_edge=float(play_ctx.get("min_low_ci_edge", 0.015)),
+        )
+        prop_lim = play_ctx.get("prop_limit_usd")
+        max_cap = 0.05
+        if prop_lim is not None:
+            max_cap = 0.0 if float(prop_lim) <= 0.0 else round(0.05 * min(1.0, max(0.25, float(prop_lim) / 1000.0)), 5)
+        re_approved = bool(re_gate["approved"]) and not bool(v6_guard["blocked"])
+        re_kelly = (
+            round(fractional_kelly(resolved_p_mean, american_to_decimal(side_am), fraction=0.25, max_stake=max_cap), 4)
+            if (re_approved and max_cap > 0.0)
+            else 0.0
+        )
+        play_eval = {
+            **play_eval,
+            "approved": re_approved,
+            "decision": "APPROVED" if re_approved else "PASS",
+            "kelly_fraction": re_kelly,
+            "layer5_stage5_gate": re_gate,
+        }
+
     merged_vetoes = list(dict.fromkeys(list(l4.get("vetoes") or []) + list(v6_guard["vetoes"])))
     merged_warnings = list(dict.fromkeys(list(l4.get("warnings") or []) + list(v6_guard["warnings"])))
     is_approved = bool(play_eval.get("approved", False)) and not bool(v6_guard["blocked"])

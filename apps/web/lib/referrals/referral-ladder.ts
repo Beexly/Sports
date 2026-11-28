@@ -221,44 +221,26 @@ export class InMemoryReferralRegistry {
   }
 
   pendingIpHashFor(
-    referrerOrRefereeEmail: string,
-    maybeRefereeEmail?: string,
+    referrerEmail: string,
+    refereeEmail: string,
     nowMs: number = Date.now(),
   ): string | null {
-    if (maybeRefereeEmail !== undefined) {
-      const refNorm = normalizeReferralEmail(referrerOrRefereeEmail);
-      const eeNorm = normalizeReferralEmail(maybeRefereeEmail);
-      if (!refNorm.ok || !refNorm.canonicalEmail || !eeNorm.ok || !eeNorm.canonicalEmail) {
-        return null;
-      }
-      const key = InMemoryReferralRegistry.pairKey(refNorm.canonicalEmail, eeNorm.canonicalEmail);
-      const entry = this.pendingInvites.get(key);
-      if (!entry) return null;
-      if (nowMs - entry.invitedAtMs > PENDING_TTL_MS) {
-        this.pendingInvites.delete(key);
-        return null;
-      }
-      // Refresh LRU recency on lookup hit
+    const refNorm = normalizeReferralEmail(referrerEmail);
+    const eeNorm = normalizeReferralEmail(refereeEmail);
+    if (!refNorm.ok || !refNorm.canonicalEmail || !eeNorm.ok || !eeNorm.canonicalEmail) {
+      return null;
+    }
+    const key = InMemoryReferralRegistry.pairKey(refNorm.canonicalEmail, eeNorm.canonicalEmail);
+    const entry = this.pendingInvites.get(key);
+    if (!entry) return null;
+    if (nowMs - entry.invitedAtMs > PENDING_TTL_MS) {
       this.pendingInvites.delete(key);
-      this.pendingInvites.set(key, entry);
-      return entry.ipHash;
+      return null;
     }
-
-    const eeNorm = normalizeReferralEmail(referrerOrRefereeEmail);
-    if (!eeNorm.ok || !eeNorm.canonicalEmail) return null;
-    for (const [key, entry] of this.pendingInvites.entries()) {
-      if (entry.refereeEmail === eeNorm.canonicalEmail) {
-        if (nowMs - entry.invitedAtMs > PENDING_TTL_MS) {
-          this.pendingInvites.delete(key);
-          continue;
-        }
-        // Refresh LRU recency on lookup hit
-        this.pendingInvites.delete(key);
-        this.pendingInvites.set(key, entry);
-        return entry.ipHash;
-      }
-    }
-    return null;
+    // Refresh LRU recency on lookup hit
+    this.pendingInvites.delete(key);
+    this.pendingInvites.set(key, entry);
+    return entry.ipHash;
   }
 
   recordAttempt(attempt: ReferralConversionAttempt): ReferralEvaluationResult {

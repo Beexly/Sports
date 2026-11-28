@@ -353,6 +353,21 @@ def nhl_regulation_ot_eng_matrix(
     """Two-stage NHL score matrix: NB2 + Dixon-Coles regulation -> exact OT + ENG transition."""
     if max_goals < 4:
         raise ValueError(f"max_goals must be >= 4, got {max_goals}.")
+    for nm, val in (
+        ("lam_home", lam_home),
+        ("lam_away", lam_away),
+        ("alpha_nb", alpha_nb),
+        ("rho", rho),
+        ("p_eng_lead1", p_eng_lead1),
+        ("p_tie_lead1", p_tie_lead1),
+        ("p_eng_lead2", p_eng_lead2),
+        ("goalie_gsax_home", goalie_gsax_home),
+        ("goalie_gsax_away", goalie_gsax_away),
+    ):
+        if not math.isfinite(float(val)):
+            raise ValueError(f"{nm} must be finite, got {val!r}.")
+    if float(lam_home) <= 0.0 or float(lam_away) <= 0.0:
+        raise ValueError(f"lam_home and lam_away must be > 0, got ({lam_home!r}, {lam_away!r}).")
     if p_eng_lead1 < 0.0 or p_tie_lead1 < 0.0 or (p_eng_lead1 + p_tie_lead1) > 1.0 + 1e-12:
         raise ValueError("Require p_eng_lead1 >= 0, p_tie_lead1 >= 0, and sum <= 1.0.")
     if not (0.0 <= p_eng_lead2 <= 1.0):
@@ -481,6 +496,15 @@ def football_key_number_dist(
     sp = str(sport or "NFL").strip().upper()
     if sp not in _FOOTBALL_STERN_SD:
         raise ValueError(f"Unsupported football sport {sport!r}; expected 'NFL' or 'NCAAF'.")
+    for nm, val in (
+        ("mu_margin", mu_margin),
+        ("mu_total", mu_total),
+        ("home_spread", home_spread),
+        ("total_line", total_line),
+        ("sigma_param", sigma_param),
+    ):
+        if not math.isfinite(float(val)):
+            raise ValueError(f"{nm} must be finite, got {val!r}.")
 
     sigma_game = _FOOTBALL_STERN_SD[sp]
     sigma_eff = math.sqrt(sigma_game ** 2 + float(sigma_param) ** 2)
@@ -539,6 +563,16 @@ def nba_pace_ot_dist(
     p_ot_close: float = 0.06,
 ) -> Dict[str, float]:
     """NBA Stern/Winston 12.2-SD spread/total distribution with close-game late-foul & OT tail."""
+    for nm, val in (
+        ("mu_margin", mu_margin),
+        ("mu_total", mu_total),
+        ("home_spread", home_spread),
+        ("total_line", total_line),
+        ("sigma_param", sigma_param),
+        ("p_ot_close", p_ot_close),
+    ):
+        if not math.isfinite(float(val)):
+            raise ValueError(f"{nm} must be finite, got {val!r}.")
     if not (0.0 <= p_ot_close <= 1.0):
         raise ValueError(f"p_ot_close must lie in [0.0, 1.0], got {p_ot_close!r}.")
 
@@ -621,6 +655,16 @@ def mlb_nb2_dist(
     """MLB NB2 run convolution + extra-innings tie-break + push-conditional Over/Under & ML."""
     if max_runs < 6:
         raise ValueError(f"max_runs must be >= 6, got {max_runs}.")
+    for nm, val in (
+        ("lam_home", lam_home),
+        ("lam_away", lam_away),
+        ("alpha_nb", alpha_nb),
+        ("total_line", total_line),
+    ):
+        if not math.isfinite(float(val)):
+            raise ValueError(f"{nm} must be finite, got {val!r}.")
+    if float(lam_home) <= 0.0 or float(lam_away) <= 0.0:
+        raise ValueError(f"lam_home and lam_away must be > 0, got ({lam_home!r}, {lam_away!r}).")
     lh = max(0.1, float(lam_home))
     la = max(0.1, float(lam_away))
 

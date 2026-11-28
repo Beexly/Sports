@@ -125,11 +125,56 @@ def parse_standings_csv(csv_text: str) -> Dict[str, Dict[str, Any]]:
     return by_player
 
 
+def calibrate_rank_curve_exponent(
+    realized: Dict[str, Dict[str, Any]],
+    draftables_rows: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Fit positional rank-curve exponent alpha in w_i = (proj_i / salary_i * 1000) / rank_i^alpha
+    to minimize realized ownership MAE across matched contest players.
+    """
+    by_pos: Dict[str, List[Dict[str, Any]]] = {}
+    for r in draftables_rows:
+        p = str(r.get("pos") or "FLEX")
+        by_pos.setdefault(p, []).append(dict(r))
+    for grp in by_pos.values():
+        grp.sort(key=lambda x: -(float(x.get("proj") or 0.0) / max(1.0, float(x.get("salary") or 1000.0))))
+
+    slot_mult = {"QB": 1, "RB": 2.4, "WR": 3.4, "TE": 1.2, "DST": 1, "K": 1, "FLEX": 1}
+    best_alpha = 0.65
+    best_mae: float | None = None
+    for step in range(25, 205, 5):
+        alpha = round(step / 100.0, 2)
+        errs: List[float] = []
+        for pos, grp in by_pos.items():
+            mult = float(slot_mult.get(pos, 1.0)) * 100.0
+            weights = [
+                max(0.01, float(x.get("proj") or 0.0) / max(1.0, float(x.get("salary") or 1000.0)) * 1000.0)
+                / ((idx + 1) ** alpha)
+                for idx, x in enumerate(grp)
+            ]
+            w_sum = sum(weights) or 1.0
+            for x, w in zip(grp, weights):
+                act = realized.get(str(x.get("name") or ""))
+                if act is not None:
+                    pred_own = mult * (w / w_sum)
+                    errs.append(abs(pred_own - float(act["ownership_pct"])))
+        if errs:
+            mae = statistics.mean(errs)
+            if best_mae is None or mae < best_mae:
+                best_mae = mae
+                best_alpha = alpha
+
+    return {
+        "fitted_rank_exponent_alpha": best_alpha,
+        "fitted_mae_ownership_pct": round(best_mae, 3) if best_mae is not None else None,
+    }
+
+
 def evaluate_against_proxy(
     realized: Dict[str, Dict[str, Any]],
     draftables_rows: List[Dict[str, Any]],
 ) -> Dict[str, Any]:
-    """Compare realized contest ownership (%) against `dfs.estimate_ownership` proxy."""
+    """Compare realized contest ownership (%) against `dfs.estimate_ownership` proxy and fit rank-curve alpha."""
     rows = [dict(r) for r in draftables_rows]
     dfs.estimate_ownership(rows)
     errs: List[float] = []
@@ -140,10 +185,12 @@ def evaluate_against_proxy(
             continue
         matched += 1
         errs.append(abs(float(r.get("own") or 0.0) - float(actual["ownership_pct"])))
+    rank_cal = calibrate_rank_curve_exponent(realized, draftables_rows)
     return {
         "matched_players": matched,
         "mae_ownership_pct": round(statistics.mean(errs), 3) if errs else None,
         "median_ae_ownership_pct": round(statistics.median(errs), 3) if errs else None,
+        **rank_cal,
     }
 
 

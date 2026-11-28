@@ -48,18 +48,22 @@ class TestAgentBriefPart1Audit(unittest.TestCase):
             text=True,
             check=False,
         )
-        if changed.returncode == 0:
-            files = [ln.strip() for ln in changed.stdout.splitlines() if ln.strip()]
-            self.assertEqual(
-                files,
-                ["docs/data-sources/research/2026-11-27/intel-plus/AUDIT_AGENT.md"],
-            )
-            anc = subprocess.run(
-                ["git", "-C", str(REPO_ROOT), "merge-base", "--is-ancestor", "7ddd7bebd", "5ed8f34ad"],
-                capture_output=True,
-                check=False,
-            )
-            self.assertEqual(anc.returncode, 0, "7ddd7bebd must be a strict ancestor of code commit 5ed8f34ad")
+        self.assertEqual(
+            changed.returncode,
+            0,
+            f"git diff-tree on 7ddd7bebd failed: {changed.stderr}",
+        )
+        files = [ln.strip() for ln in changed.stdout.splitlines() if ln.strip()]
+        self.assertEqual(
+            files,
+            ["docs/data-sources/research/2026-11-27/intel-plus/AUDIT_AGENT.md"],
+        )
+        anc = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "merge-base", "--is-ancestor", "7ddd7bebd", "5ed8f34ad"],
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(anc.returncode, 0, "7ddd7bebd must be a strict ancestor of code commit 5ed8f34ad")
 
         if os.environ.get("BRIEF_AUDIT_SKIP_SUBSUITE") != "1":
             env = dict(os.environ)
@@ -169,6 +173,12 @@ class TestAgentBriefPart1Audit(unittest.TestCase):
             )
             self.assertIn("market Brier 0.2448", out_3508)
             self.assertIn("model Brier 0.2429", out_3508)
+            w_match = re.search(r"weights\s+\[([^\]]+)\]", out_3508)
+            self.assertIsNotNone(w_match, f"missing weights line in model_baseline output:\n{out_3508}")
+            weights_3508 = [float(x.strip()) for x in w_match.group(1).split(",")]  # type: ignore[union-attr]
+            self.assertEqual(len(weights_3508), 4)
+            self.assertLess(weights_3508[2], 0.0)
+            self.assertLess(weights_3508[3], 0.0)
 
             out_6504 = subprocess.check_output(
                 [sys.executable, str(ENGINES_DIR / "model_baseline.py"), "--data", str(p_6504), "--holdout-after", "20261110", "--baseline", "fair"],

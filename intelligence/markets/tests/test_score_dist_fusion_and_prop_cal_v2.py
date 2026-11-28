@@ -448,7 +448,7 @@ def test_7_unified_spine_rules_117_to_119_integration() -> None:
 
 
 def test_8_redteam_regression_guards_nba_grid_prop_sum_push_and_spine_vetoes() -> None:
-    """Regression suite locking in all Round-1 Blind Refuter mathematical & spine fixes."""
+    from intelligence.calibration.oof_logit_temp_calibration import LogitTempCalibrator  # noqa: F401
     from intelligence.engine.canonical_unified_engine import evaluate_play_on_canonical_spine
     from scripts.ops.audit_epoch1_counterfactual_vs_v6 import run_three_ledger_epoch_audit
 
@@ -556,6 +556,14 @@ def test_8_redteam_regression_guards_nba_grid_prop_sum_push_and_spine_vetoes() -
         offset_logit_fuse(0.50, 0.58, weight=float("nan"))
     with pytest.raises(ValueError, match="injury_divergence_threshold"):
         offset_logit_fuse(0.50, 0.72, weight=0.35, starter_confirmed=False, injury_divergence_threshold=float("nan"))
+    with pytest.raises(ValueError):
+        LogitTempCalibrator(a_0=float("nan"), b_0=0.78)
+    with pytest.raises(ValueError):
+        LogitTempCalibrator(a_0=float("inf"), b_0=0.78)
+    with pytest.raises(ValueError):
+        nhl_regulation_ot_eng_matrix(float("nan"), 2.8)
+    with pytest.raises(ValueError):
+        mlb_nb2_dist(4.2, float("nan"))
 
     nhl_dist = nhl_regulation_ot_eng_matrix(3.05, 2.95)
     assert abs((nhl_dist["p_reg_home"] + nhl_dist["p_reg_draw"] + nhl_dist["p_reg_away"]) - 1.0) < 1e-12
@@ -583,6 +591,74 @@ def test_8_redteam_regression_guards_nba_grid_prop_sum_push_and_spine_vetoes() -
     )
     assert fused_spine["p_low_90"] <= fused_spine["p_mean"] <= fused_spine["p_high_90"]
     assert abs(fused_spine["p_mean"] - fused_spine["p_fused_v6"]) < 1e-4
+
+    extreme_dist_spine = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_SF_GB",
+            "away_team": "SF",
+            "home_team": "GB",
+            "gameday": "2026-11-29",
+            "matchup": "SF@GB",
+            "market": "SPREAD",
+            "selection": "GB -3.0",
+            "candidate_side": "HOME",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.60,
+            "p_dist_raw": 0.92,
+            "fusion_weight": 0.45,
+            "starter_confirmed": True,
+        }
+    )
+    assert abs(extreme_dist_spine["p_mean"] - extreme_dist_spine["p_fused_v6"]) < 1e-4
+    assert extreme_dist_spine["approved"] is False  # >12% Edge Quarantine fires on p_fused ~0.702!
+    assert extreme_dist_spine["kelly_fraction"] == 0.0
+
+    coached_conflict_spine = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_BAL_LAC",
+            "away_team": "BAL",
+            "home_team": "LAC",
+            "gameday": "2026-11-29",
+            "matchup": "BAL@LAC",
+            "market": "SPREAD",
+            "selection": "BAL -3.0",
+            "candidate_side": "AWAY",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.59,
+            "p_sit_low_90": 0.575,
+            "p_sit_high_90": 0.605,
+            "p_coach_sim": 0.41,
+            "p_dist_raw": 0.68,
+            "fusion_weight": 0.45,
+            "starter_confirmed": True,
+        }
+    )
+    assert coached_conflict_spine["approved"] is False
+    assert coached_conflict_spine["kelly_fraction"] == 0.0
+    assert abs(coached_conflict_spine["p_mean"] - coached_conflict_spine["p_fused_v6"]) < 1e-4
+
+    zero_limit_spine = evaluate_play_on_canonical_spine(
+        {
+            "game_id": "2026_12_KC_BUF",
+            "away_team": "KC",
+            "home_team": "BUF",
+            "gameday": "2026-11-29",
+            "matchup": "KC@BUF",
+            "market": "SPREAD",
+            "selection": "BUF -2.5",
+            "candidate_side": "HOME",
+            "side_american": -110.0,
+            "opp_american": -110.0,
+            "p_situational_raw": 0.58,
+            "p_sit_low_90": 0.555,
+            "p_sit_high_90": 0.605,
+            "prop_limit_usd": 0.0,
+            "starter_confirmed": True,
+        }
+    )
+    assert zero_limit_spine["kelly_fraction"] == 0.0
 
     sit_only_spine = evaluate_play_on_canonical_spine(
         {

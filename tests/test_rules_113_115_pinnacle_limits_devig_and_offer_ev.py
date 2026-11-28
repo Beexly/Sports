@@ -82,6 +82,8 @@ def test_rule_115_dfs_tournament_portfolio_overlap_and_duplication():
 def test_offer_ev_python_ts_parity_and_canonical_spine_rules_113_116():
     assert estimate_offer_ev_py("Bet $5, get a bonus") is None
     assert estimate_offer_ev_py("$500 bonus, rollover applies") is None
+    assert estimate_offer_ev_py("$500 bonus: no deposit rollover, wagering requirements apply to bonus") is None
+    assert estimate_offer_ev_py("$500 bonus: deposit 0x rollover, wagering requirements apply to bonus") is None
     welcome = estimate_offer_ev_py("$1,000 welcome bonus, no rollover")
     assert welcome is not None and welcome["rollover"] == 0 and welcome["ev_per_100"] == 100.0 and welcome["verdict"] == "take"
     roll14 = estimate_offer_ev_py("$500 bonus, 14.0x rollover")

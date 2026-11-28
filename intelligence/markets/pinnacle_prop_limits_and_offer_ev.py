@@ -268,6 +268,12 @@ def estimate_offer_ev_py(summary: str) -> Optional[Dict[str, Any]]:
         return None
     bonus_usd = max(amounts)
 
+    unquant_rem = _NO_ROLLOVER_RE.sub(
+        " ", _ROLLOVER_AFTER_RE.sub(" ", _ROLLOVER_BEFORE_RE.sub(" ", summary))
+    )
+    if _MENTIONS_ROLLOVER_RE.search(unquant_rem):
+        return None
+
     roll_vals = [
         float(m.group(1))
         for rx in (_ROLLOVER_BEFORE_RE, _ROLLOVER_AFTER_RE)
@@ -281,9 +287,6 @@ def estimate_offer_ev_py(summary: str) -> Optional[Dict[str, Any]]:
     explicit_no_roll = (parsed_roll == 0) or (
         parsed_roll is None and bool(_NO_ROLLOVER_RE.search(summary))
     )
-    if parsed_roll is None and not explicit_no_roll and _MENTIONS_ROLLOVER_RE.search(summary):
-        return None
-
     rollover: Any = 0 if explicit_no_roll else (parsed_roll if parsed_roll is not None else 1)
     eff_rolls = float(rollover)
 

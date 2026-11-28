@@ -133,41 +133,43 @@ def run_three_ledger_epoch_audit(
         if not str(row.get("date_iso") or "").strip():
             raise ValueError(f"Row {idx} missing required real 'date_iso' (refusing synthetic index date).")
 
-    # Rule 117: Purged chronological OOF Logit-Temperature calibration on non-prop markets
-    non_prop_indices: List[int] = []
-    non_prop_raw: List[float] = []
-    non_prop_y: List[int] = []
-    non_prop_ts: List[float] = []
+    # Rule 114 & Rule 117: Per-sport purged chronological OOF Logit-Temperature calibration on non-prop markets
+    # (never pool across sports when fitting calibration slopes/intercepts!)
+    non_prop_by_sport: Dict[str, List[int]] = {}
     for idx, row in enumerate(frozen_rows):
         mkt_u = str(row.get("market", "SPREAD")).upper()
         is_prop = "PROP" in mkt_u or row.get("market_family") == "SPORTSBOOK_TWO_WAY"
         cls = _classify_outcome(row)
         if not is_prop and cls != "PUSH":
-            non_prop_indices.append(idx)
-            non_prop_raw.append(float(row["p_raw"]))
-            non_prop_y.append(1 if cls == "WIN" else 0)
-            non_prop_ts.append(_iso_date_to_epoch(str(row["date_iso"])))
+            sp_key = str(row.get("sport") or "NFL").strip().upper()
+            non_prop_by_sport.setdefault(sp_key, []).append(idx)
 
     oof_cal_by_row_idx: Dict[int, float] = {}
-    distinct_ts_count = len(set(non_prop_ts))
-    if len(non_prop_indices) >= 30 and distinct_ts_count >= 4:
-        oof_res = calibrate_score_dist_oof(
-            raw_probs=non_prop_raw,
-            outcomes=non_prop_y,
-            timestamps=non_prop_ts,
-            purge_days=2.0,
-            embargo_days=1.0,
-            lambda_ridge=25.0,
-            a_0=0.0,
-            b_0=0.78,
-        )
-        cal_arr = oof_res["calibrated_probs"]
-        fit_mask = oof_res["fitted_mask"]
-        for pos, r_idx in enumerate(non_prop_indices):
-            if bool(fit_mask[pos]):
-                oof_cal_by_row_idx[r_idx] = float(cal_arr[pos])
-            else:
-                oof_cal_by_row_idx[r_idx] = float(sigmoid(0.78 * logit(non_prop_raw[pos])))
+    for _sp_key, sp_indices in sorted(non_prop_by_sport.items()):
+        sp_raw = [float(frozen_rows[i]["p_raw"]) for i in sp_indices]
+        sp_y = [1 if _classify_outcome(frozen_rows[i]) == "WIN" else 0 for i in sp_indices]
+        sp_ts = [_iso_date_to_epoch(str(frozen_rows[i]["date_iso"])) for i in sp_indices]
+        if len(sp_indices) >= 30 and len(set(sp_ts)) >= 4:
+            oof_res = calibrate_score_dist_oof(
+                raw_probs=sp_raw,
+                outcomes=sp_y,
+                timestamps=sp_ts,
+                purge_days=2.0,
+                embargo_days=1.0,
+                lambda_ridge=25.0,
+                a_0=0.0,
+                b_0=0.78,
+            )
+            cal_arr = oof_res["calibrated_probs"]
+            fit_mask = oof_res["fitted_mask"]
+            for pos, r_idx in enumerate(sp_indices):
+                if bool(fit_mask[pos]):
+                    oof_cal_by_row_idx[r_idx] = float(cal_arr[pos])
+                else:
+                    oof_cal_by_row_idx[r_idx] = float(sigmoid(0.78 * logit(sp_raw[pos])))
+        else:
+            for pos, r_idx in enumerate(sp_indices):
+                oof_cal_by_row_idx[r_idx] = float(sigmoid(0.78 * logit(sp_raw[pos])))
 
     e1_probs: List[float] = []
     e1_outcomes: List[int] = []

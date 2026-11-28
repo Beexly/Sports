@@ -116,6 +116,12 @@ class LogitTempCalibrator:
     ) -> None:
         if lambda_ridge < 0.0 or not math.isfinite(lambda_ridge):
             raise ValueError(f"lambda_ridge must be finite and >= 0, got {lambda_ridge!r}.")
+        if not math.isfinite(a_0):
+            raise ValueError(f"Prior a_0 must be finite, got {a_0!r}.")
+        if not (math.isfinite(b_min) and math.isfinite(b_max) and math.isfinite(b_0)):
+            raise ValueError(
+                f"Slope bounds/prior (b_min, b_max, b_0) must all be finite, got ({b_min!r}, {b_max!r}, {b_0!r})."
+            )
         if not (0.0 < b_min <= b_max <= 1.0):
             raise ValueError(
                 f"Monotonicity bounds require 0 < b_min <= b_max <= 1.0, got ({b_min}, {b_max})."

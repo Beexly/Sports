@@ -17,8 +17,28 @@ function sha256Short(value: string): string {
 
 /**
  * Authenticated milestone snapshot for the signed-in member (`await auth()`).
+ * Checks the Neon Sleep Window (`02:30-06:30 America/Chicago`) and per-IP rate limit
+ * BEFORE calling `auth()` so zero Neon DB queries (`db.user.findUnique`) fire during sleep hours.
  */
-export async function GET(): Promise<NextResponse> {
+export async function GET(req: NextRequest): Promise<NextResponse> {
+  if (isNeonSleepWindowUtc()) {
+    return NextResponse.json(
+      { error: "neon_sleep_window_active" },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  const rl = consumeRateLimit("api:referrals:get", clientIp(req), 60, 60_000);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: "rate_limited" },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rl.retryAfterSec), "Cache-Control": "no-store" },
+      },
+    );
+  }
+
   const session = await auth().catch(() => null);
   const email = session?.user?.email?.trim();
   if (!email) {
@@ -46,9 +66,8 @@ export async function GET(): Promise<NextResponse> {
  *   (`emailVerified` forced `false` so clients can NEVER self-attest inbox verification),
  *   recording the caller's `clientIp(req)` digest under `pendingInvites`.
  * - Verified double-opt-in callback (`authorizeCronRequest` with `CRON_SECRET`) may
- *   record `emailVerified: true` once inbox confirmation completes, using `refereeIpHash`,
- *   `refereeIp`, or the stored pending-invite IP hash (never collapsing global users
- *   onto the cron worker's own server IP).
+ *   record `emailVerified: true` once inbox confirmation completes, using canonical
+ *   24-char hex `refereeIpHash`, `refereeIp`, or the stored pending-invite IP hash.
  */
 export async function POST(req: NextRequest): Promise<NextResponse> {
   if (isNeonSleepWindowUtc()) {
@@ -130,9 +149,20 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       { status: 422, headers: { "Cache-Control": "no-store" } },
     );
   }
+  const rawProvidedIpHash =
+    typeof body["refereeIpHash"] === "string" ? body["refereeIpHash"].trim().toLowerCase() : "";
+  if (operatorCallback && rawProvidedIpHash.length > 0 && !/^[0-9a-f]{24}$/.test(rawProvidedIpHash)) {
+    return NextResponse.json(
+      {
+        counted: false,
+        reason: "invalid_referee_ip_hash",
+      },
+      { status: 422, headers: { "Cache-Control": "no-store" } },
+    );
+  }
   const explicitRefereeIpHash =
-    typeof body["refereeIpHash"] === "string" && body["refereeIpHash"].trim().length > 0
-      ? body["refereeIpHash"].trim()
+    rawProvidedIpHash.length === 24
+      ? rawProvidedIpHash
       : typeof body["refereeIp"] === "string" && body["refereeIp"].trim().length > 0
         ? sha256Short(body["refereeIp"].trim())
         : null;

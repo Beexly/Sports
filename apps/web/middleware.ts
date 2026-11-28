@@ -51,9 +51,21 @@ const UUID_V4_RE =
 function isPlausibleJoseJwt(val: string): boolean {
   if (val.length < 36) return false;
   const parts = val.split(".");
-  if (parts.length !== 3 && parts.length !== 5) return false;
   if (!parts[0]?.startsWith("eyJ")) return false;
-  return parts.every((seg) => seg.length > 0 && /^[A-Za-z0-9_-]+$/.test(seg));
+  if (parts.length === 3) {
+    return parts.every((seg) => seg.length > 0 && /^[A-Za-z0-9_-]+$/.test(seg));
+  }
+  if (parts.length === 5) {
+    // RFC 7516 Section 3.1: Direct Encryption ("alg": "dir", used by NextAuth v5 @auth/core/jwt)
+    // has an empty JWE Encrypted Key in parts[1], while header, IV, ciphertext, and tag are non-empty.
+    const [hdr, encKey, iv, ciphertext, tag] = parts as [string, string, string, string, string];
+    const validKey = encKey.length === 0 || /^[A-Za-z0-9_-]+$/.test(encKey);
+    return (
+      validKey &&
+      [hdr, iv, ciphertext, tag].every((seg) => seg.length > 0 && /^[A-Za-z0-9_-]+$/.test(seg))
+    );
+  }
+  return false;
 }
 
 function isPlausibleSessionCookie(raw: string | undefined): boolean {

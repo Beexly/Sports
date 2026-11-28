@@ -242,10 +242,45 @@ def test_manufacture_team_keys_and_moneyline_skew_ci_offline():
             "INSERT INTO splits VALUES (?,?,?,?,?,?,?,?,?,?)",
             ("68", ev, "moneyline", "home", 0.0, -120 if gap > 0 else -105, 50 + gap / 2, 50 - gap / 2, "nba", "20261128"),
         )
+        # Insert sharp book_id='15' outlier rows that would invert the slope if WHERE s.book_id != '15' were reverted!
+        db.execute(
+            "INSERT INTO splits VALUES (?,?,?,?,?,?,?,?,?,?)",
+            ("15", ev, "moneyline", "home", 0.0, 450 if gap > 0 else -900, 99.0 if gap > 0 else 1.0, 1.0 if gap > 0 else 99.0, "nba", "20261128"),
+        )
+    soft_rows = manufacture.rows(db, ["nba"], "moneyline")
+    assert len(soft_rows) == 10
+    assert all(r["books"] == 1 for r in soft_rows)
     res = manufacture.fit(db, ["nba"], "moneyline", pm=local_pm)
     assert res["n"] == 10
+    assert res["slope"] > 0.0  # Soft-book odds (-120 vs -105) have positive implied-minus-fair slope; book_id='15' (+450 vs -900) would flip it negative!
     assert res["unit"] == "prob pts"
     assert res["ci95"][0] <= res["slope"] <= res["ci95"][1]
+
+    # Verify pinnacle.py by_align maps alignment='away' -> away and alignment='home' -> home regardless of participants[] order
+    import pinnacle as P_mod
+
+    orig_pget = P_mod.get
+    try:
+        P_mod.get = lambda path, timeout=25: [
+            {
+                "id": 4242,
+                "type": "matchup",
+                "hasMarkets": True,
+                "league": {"name": "NBA"},
+                "startTime": "2026-11-28T00:00:00Z",
+                "isLive": False,
+                "participants": [
+                    {"name": "Boston Celtics", "alignment": "away"},
+                    {"name": "New York Knicks", "alignment": "home"},
+                ],
+            }
+        ]
+        m_aligned = P_mod.matchups("nba")
+        assert len(m_aligned) == 1
+        assert m_aligned[0]["away"] == "Boston Celtics"
+        assert m_aligned[0]["home"] == "New York Knicks"
+    finally:
+        P_mod.get = orig_pget
 
 
 def test_dk_ownership_preserves_middle_initial_k_and_supports_cookie_file_flag():

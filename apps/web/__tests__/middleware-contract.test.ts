@@ -116,6 +116,15 @@ describe("middleware route protection", () => {
       }),
     );
     expect(isUnauthorizedChallenge(plausibleJws)).toBe(false);
+
+    const plausibleDirJwe = middleware(
+      reqTo("/admin", {
+        cookie:
+          "__Secure-authjs.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..aXZfMTIzNDU2Nzg5MDEy.Y2lwaGVydGV4dF9wYXlsb2FkX2Jhc2U2NHVybA.YXV0aF90YWdfMTIzNDU2",
+        accept: "application/json",
+      }),
+    );
+    expect(isUnauthorizedChallenge(plausibleDirJwe)).toBe(false);
   });
 
   it("lets a request to a protected route's sub-path through when it carries a session cookie", () => {

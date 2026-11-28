@@ -584,9 +584,16 @@ def evaluate_unified_stack_play(
     approved = bool(gate["approved"])
     dec_odds = american_to_decimal(side_american)
     max_stake_cap = 0.05
-    if prop_limit_usd is not None and float(prop_limit_usd) > 0:
-        max_stake_cap = round(0.05 * min(1.0, max(0.25, float(prop_limit_usd) / 1000.0)), 5)
-    kelly_stake = fractional_kelly(layer3["p_mean"], dec_odds, fraction=0.25, max_stake=max_stake_cap) if approved else 0.0
+    if prop_limit_usd is not None:
+        if float(prop_limit_usd) <= 0.0:
+            max_stake_cap = 0.0
+        else:
+            max_stake_cap = round(0.05 * min(1.0, max(0.25, float(prop_limit_usd) / 1000.0)), 5)
+    kelly_stake = (
+        fractional_kelly(layer3["p_mean"], dec_odds, fraction=0.25, max_stake=max_stake_cap)
+        if (approved and max_stake_cap > 0.0)
+        else 0.0
+    )
     conf_int = min(78, max(50, int(round(layer3["p_mean"] * 100.0))))
 
     return {

@@ -90,12 +90,17 @@ export function estimateOfferEv(summary: string): OfferEconomics | null {
   const bonusUsd = maxAmount(summary);
   if (bonusUsd === null) return null;
 
+  const unquantifiedRemainder = summary
+    .replace(ROLLOVER_BEFORE, " ")
+    .replace(ROLLOVER_AFTER, " ")
+    .replace(new RegExp(NO_ROLLOVER.source, "gi"), " ");
+  if (MENTIONS_ROLLOVER.test(unquantifiedRemainder)) {
+    return null;
+  }
+
   const parsedRollover = maxRollover(summary);
   const explicitNoRollover =
     parsedRollover === 0 || (NO_ROLLOVER.test(summary) && parsedRollover === null);
-  if (parsedRollover === null && !explicitNoRollover && MENTIONS_ROLLOVER.test(summary)) {
-    return null;
-  }
   const rollover = explicitNoRollover ? 0 : parsedRollover !== null ? parsedRollover : 1;
   const effectiveRolls = rollover;
 

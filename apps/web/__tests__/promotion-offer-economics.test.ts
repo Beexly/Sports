@@ -158,6 +158,12 @@ describe("estimateOfferEv", () => {
 
     expect(estimateOfferEv("$500 bonus, rollover applies")).toBeNull();
     expect(estimateOfferEv("$500 bonus, wagering requirements apply")).toBeNull();
+    expect(
+      estimateOfferEv("$500 bonus: no deposit rollover, wagering requirements apply to bonus"),
+    ).toBeNull();
+    expect(
+      estimateOfferEv("$500 bonus: deposit 0x rollover, wagering requirements apply to bonus"),
+    ).toBeNull();
   });
 });
 

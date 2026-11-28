@@ -194,10 +194,22 @@ describe("Double-opt-in referral ladder & anti-fraud gates", () => {
     vi.setSystemTime(new Date("2026-11-28T15:00:00Z"));
     vi.stubEnv("CRON_SECRET", "ref-cron-secret");
 
-    const { POST } = await import("@/app/api/referrals/route");
+    const { GET, POST } = await import("@/app/api/referrals/route");
 
-    // 1. Anonymous caller -> 401
+    // 0. GET /api/referrals enforces 02:30-06:30 CT Neon Sleep Window BEFORE calling auth()
+    authMocks.auth.mockClear();
+    vi.setSystemTime(new Date("2026-11-28T09:15:00Z")); // 03:15 CST
+    const sleepGet = await GET(new NextRequest("http://localhost/api/referrals"));
+    expect(sleepGet.status).toBe(503);
+    expect(authMocks.auth).not.toHaveBeenCalled();
+
+    vi.setSystemTime(new Date("2026-11-28T15:00:00Z"));
+
+    // 1. Anonymous caller -> 401 on both GET and POST
     authMocks.auth.mockResolvedValue(null);
+    const anonGet = await GET(new NextRequest("http://localhost/api/referrals"));
+    expect(anonGet.status).toBe(401);
+
     const anonRes = await POST(
       new NextRequest("http://localhost/api/referrals", {
         method: "POST",
@@ -206,8 +218,12 @@ describe("Double-opt-in referral ladder & anti-fraud gates", () => {
     );
     expect(anonRes.status).toBe(401);
 
-    // 2. Signed-in member passing emailVerified: true is forced to pending double-opt-in (counted: false)
+    // 2. Signed-in member passing emailVerified: true is forced to pending double-opt-in (counted: false), and GET returns snapshot
     authMocks.auth.mockResolvedValue({ user: { email: "member_host@example.com" } });
+    const authedGet = await GET(new NextRequest("http://localhost/api/referrals"));
+    expect(authedGet.status).toBe(200);
+    const authedGetBody = await authedGet.json();
+    expect(authedGetBody.verifiedCount).toBe(0);
     const sessionRes = await POST(
       new NextRequest("http://localhost/api/referrals", {
         method: "POST",
@@ -302,6 +318,45 @@ describe("Double-opt-in referral ladder & anti-fraud gates", () => {
     expect(unattributedCron.status).toBe(422);
     const unattrBody = await unattributedCron.json();
     expect(unattrBody.reason).toBe("missing_referee_ip_attribution");
+
+    // 6. Malformed non-hex refereeIpHash is rejected with 422 invalid_referee_ip_hash, while uppercase 24-char hex is canonicalized to lowercase
+    const badHashCron = await POST(
+      new NextRequest("http://localhost/api/referrals", {
+        method: "POST",
+        headers: { authorization: "Bearer ref-cron-secret" },
+        body: JSON.stringify({
+          referrerEmail: "host_1@example.com",
+          refereeEmail: "bad_hash_ref@example.com",
+          refereeIpHash: "not-a-valid-24-hex-hash!!",
+          emailVerified: true,
+        }),
+      }),
+    );
+    expect(badHashCron.status).toBe(422);
+    expect((await badHashCron.json()).reason).toBe("invalid_referee_ip_hash");
+
+    const upperHex = "ABCDEF0123456789ABCDEF01";
+    for (let c = 1; c <= 4; c++) {
+      const hexRes = await POST(
+        new NextRequest("http://localhost/api/referrals", {
+          method: "POST",
+          headers: { authorization: "Bearer ref-cron-secret" },
+          body: JSON.stringify({
+            referrerEmail: "hex_host@example.com",
+            refereeEmail: `hex_ref_${c}@example.com`,
+            refereeIpHash: c % 2 === 0 ? upperHex : upperHex.toLowerCase(),
+            emailVerified: true,
+          }),
+        }),
+      );
+      const hexBody = await hexRes.json();
+      if (c <= 3) {
+        expect(hexBody.counted).toBe(true);
+      } else {
+        expect(hexBody.counted).toBe(false);
+        expect(hexBody.reason).toBe("ip_velocity_cap_exceeded");
+      }
+    }
   });
 
   it("enforces 7-day pendingInvites TTL expiration, true LRU recency eviction, and per-IP pending flood isolation", () => {
