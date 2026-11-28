@@ -35,6 +35,24 @@ Pattern worth noting: every data path is **state + brand + jurisdiction scoped**
 - Config endpoints are the cheapest liveness and gate read on the whole estate: if `/configs/sportsbook/nj/splash`
   answers, the estate is up and the WAF is passing this client.
 
+## The event endpoint, and the route shape
+
+A public scraper (`declanwalpole/sportsbook-odds-scraper`, found by GitHub code search) confirms the event path and the
+SPA route in one file:
+
+```
+https://api.americanwagering.com/regions/us/locations/{jurisdiction}/brands/czr/sb/v3/events/{event_id}
+https://sportsbook.caesars.com/us/{state}/bet/{...}          # event_id is in the bet URL
+```
+
+Two facts that close earlier guesses:
+
+- The SPA route is **`/us/{state}/bet/…`**, which is why `/us/nj/sports/...` 404'd from a cold load.
+- Event ids come out of bet URLs, so a capture is: list bet links → extract id and jurisdiction → call `v3/events/{id}`.
+
+`fetch` still preflights and fails on that host from page context while `/configs/sportsbook/nj/splash` succeeds, and
+`/us/nj/bet` returns 200 HTML — so the data path needs XHR or a WAF-token curl, not a plain `fetch`.
+
 ## Open items
 
 - The `/us/nj/sports/{sport}` SPA route 404s from a cold load of this bundle, so sport-page paths need to come from
