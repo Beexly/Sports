@@ -74,7 +74,7 @@ def main():
     ap.add_argument("--db", default="odds.db")
     ap.add_argument("--holdout-after", default="20261101")
     ap.add_argument("--min-edge", type=float, default=0.03)
-    ap.add_argument("--dispersion", type=float, default=12.0, help="negative-binomial r; lower = wider")
+    ap.add_argument("--dispersion", type=float, default=6.0, help="negative-binomial r; lower = wider")
     a = ap.parse_args()
     db = sqlite3.connect(a.db)
 
@@ -103,7 +103,9 @@ def main():
             continue
         lh, ah = rates(db, a.sport, home, date, league)
         la, aa = rates(db, a.sport, away, date, league)
-        lam_h, lam_a = (lh + aa) / 2, (la + ah) / 2
+        # opponent quality: multiply own attack by the opponent's defence, both relative to the league mean
+        lam_h = league * (lh / league) * (aa / league)
+        lam_a = league * (la / league) * (ah / league)
         p_over = nb_over_prob(lam_h, lam_a, line_total, a.dispersion)
         sd = math.sqrt(lam_h + lam_a) * 1.6
         p_cover = cover_prob(lam_h - lam_a, sd, line_spread)
