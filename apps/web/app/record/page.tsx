@@ -99,9 +99,9 @@ export default function RecordPage(): JSX.Element {
 
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             <StatCard
-              label="Thanksgiving Sniper Spreads"
-              value="2-0-0 (+0.91u)"
-              sub="Settled pre-kickoff Merkle Sniper releases (CHI -1.5 & PHI +8.5); DEN @ PIT settled PIT 27, DEN 5; Sunday Week 12 active now."
+              label="Verified Official Baseline"
+              value={`${formatWlp(ledger.official.wlp)} (${formatUnits(ledger.official.units.total)})`}
+              sub="Derived dynamically from verifiedLedger; DEN @ PIT settled PIT 27, DEN 5; Sunday Week 12 active now."
               tone="text-verify"
             />
             <StatCard

@@ -16,7 +16,7 @@
  *   4. All 6 Situational & Contextual Families (pressure, weather, restFatigue,
  *      coveragePersonnel, qbSkillScript, marketMicrostructure).
  *   5. GSE Sports Biomechanics & Recovery Layer
- *      (evaluateGsiBiomechanicsAndTraumaOverlay: High-Ankle Sprain W1-W3 lateral
+ *      (evaluateBiomechanicsAndTraumaOverlay: High-Ankle Sprain W1-W3 lateral
  *      cutting penalty -14.5% to -6.0%; Hamstring Grade 1-2 sprint ceiling cap &
  *      1.38x re-injury hazard multiplier; Turf-Toe push-off burst penalty; QB
  *      throwing-shoulder/rib velocity decay; 4Q trench contact-load tipping point;
@@ -236,7 +236,7 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     title: "The Mathematics and Mechanics of Biological Growth",
     bookClass: "NEUROSCIENCE_TRAUMA_BIOMECHANICS",
     coreEquation: "F = F_e * F_g; viscoelastic tissue remodeling & strain-energy density W(F_e)",
-    activeRuntimeFunction: "evaluateGsiBiomechanicsAndTraumaOverlay",
+    activeRuntimeFunction: "evaluateBiomechanicsAndTraumaOverlay",
     targetRuntimeModule: "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
   },
   {
@@ -245,7 +245,7 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     title: "Rotational TBI & Sulcal Waveguide Biomechanics",
     bookClass: "NEUROSCIENCE_TRAUMA_BIOMECHANICS",
     coreEquation: "I * theta_ddot + C * theta_dot + K * theta = tau(t); zeta_CSF ~ mu * L^3 / h_0^3",
-    activeRuntimeFunction: "evaluateGsiBiomechanicsAndTraumaOverlay",
+    activeRuntimeFunction: "evaluateBiomechanicsAndTraumaOverlay",
     targetRuntimeModule: "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
   },
   {
@@ -254,7 +254,7 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     title: "Acute-to-Chronic Workload Ratio (ACWR) & Neuromuscular Fatigue",
     bookClass: "NEUROSCIENCE_TRAUMA_BIOMECHANICS",
     coreEquation: "ACWR_t = EWMA_acute(Load, tau=7) / EWMA_chronic(Load, tau=28)",
-    activeRuntimeFunction: "evaluateGsiBiomechanicsAndTraumaOverlay",
+    activeRuntimeFunction: "evaluateBiomechanicsAndTraumaOverlay",
     targetRuntimeModule: "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
   },
   {
@@ -263,7 +263,7 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     title: "Biomechanics and Motor Control of Human Movement (4th ed.)",
     bookClass: "NEUROSCIENCE_TRAUMA_BIOMECHANICS",
     coreEquation: "tau_joint = I * alpha + m * g * r * cos(theta); lateral cutting ground-reaction impulse",
-    activeRuntimeFunction: "evaluateGsiBiomechanicsAndTraumaOverlay",
+    activeRuntimeFunction: "evaluateBiomechanicsAndTraumaOverlay",
     targetRuntimeModule: "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
   },
   {
@@ -272,7 +272,7 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     title: "Theoretical Neuroscience & Free-Energy Predictive Coding under Trauma",
     bookClass: "NEUROSCIENCE_TRAUMA_BIOMECHANICS",
     coreEquation: "F = D_KL(q(vartheta) || p(vartheta|y)) - ln p(y); post-hit internal clock compression",
-    activeRuntimeFunction: "evaluateGsiBiomechanicsAndTraumaOverlay",
+    activeRuntimeFunction: "evaluateBiomechanicsAndTraumaOverlay",
     targetRuntimeModule: "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
   },
   {
@@ -281,7 +281,7 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     title: "Two-Process Model of Sleep Regulation & Cross-Timezone Circadian Desynchrony",
     bookClass: "NEUROSCIENCE_TRAUMA_BIOMECHANICS",
     coreEquation: "Alertness(t) = S(t) - C(t); TNF 96h recovery debt = exp(-Delta_t / tau_rec)",
-    activeRuntimeFunction: "evaluateGsiBiomechanicsAndTraumaOverlay",
+    activeRuntimeFunction: "evaluateBiomechanicsAndTraumaOverlay",
     targetRuntimeModule: "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
   },
   {
@@ -290,7 +290,7 @@ export const GRADUATE_MONOGRAPHS_BK01_TO_BK25: readonly GraduateMonographSpec[] 
     title: "Position-Specific NFL Orthopedic Return-to-Play Degradation Curves",
     bookClass: "NEUROSCIENCE_TRAUMA_BIOMECHANICS",
     coreEquation: "RTP_eff(w) = 1 - delta_0 * exp(-lambda_inj * (w - 1)); Hazard_reinj = H_0 * mult_grade",
-    activeRuntimeFunction: "evaluateGsiBiomechanicsAndTraumaOverlay",
+    activeRuntimeFunction: "evaluateBiomechanicsAndTraumaOverlay",
     targetRuntimeModule: "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
   },
   {
@@ -374,10 +374,10 @@ export const NAMED_GAP_AUDIT_MONOGRAPHS_8 = [
 ] as const;
 
 /* ========================================================================== */
-/* GSI (GALAXY SPORTS INSTITUTE) BIOMECHANICS, TRAUMA & RECOVERY OVERLAY      */
+/* GSE SPORTS BIOMECHANICS, TRAUMA & RECOVERY OVERLAY                         */
 /* ========================================================================== */
 
-export interface GsiBiomechanicsAndTraumaInput {
+export interface BiomechanicsAndTraumaInput {
   readonly highAnkleSprainWeeksPostReturn?: 0 | 1 | 2 | 3 | 4;
   readonly hamstringGrade?: 0 | 1 | 2;
   readonly turfToeActive?: boolean;
@@ -391,7 +391,7 @@ export interface GsiBiomechanicsAndTraumaInput {
   readonly altitudeFeet?: number;
 }
 
-export interface GsiBiomechanicsAndTraumaOverlayResult {
+export interface BiomechanicsAndTraumaOverlayResult {
   readonly highAnkleLateralCuttingPenaltyPct: number;
   readonly hamstringSprintCeilingPenaltyPct: number;
   readonly hamstringReinjuryHazardMultiplier: number;
@@ -427,9 +427,9 @@ function clamp(v: number, lo: number, hi: number): number {
  *  6. Neurological/autonomic short-week circadian & travel recovery index
  *     (TNF 96-hour turnaround & cross-timezone sleep/autonomic debt).
  */
-export function evaluateGsiBiomechanicsAndTraumaOverlay(
-  input: GsiBiomechanicsAndTraumaInput = {},
-): GsiBiomechanicsAndTraumaOverlayResult {
+export function evaluateBiomechanicsAndTraumaOverlay(
+  input: BiomechanicsAndTraumaInput = {},
+): BiomechanicsAndTraumaOverlayResult {
   // 1. High-ankle sprain lateral cutting degradation curve (W1: -14.5%, W2: -10.2%, W3: -6.0%)
   const ankleWeek = input.highAnkleSprainWeeksPostReturn ?? 0;
   let highAnkleLateralCuttingPenaltyPct = 0;
@@ -564,13 +564,13 @@ export const CORE_NFL_SCHEMES_AND_FOURTH_FILM_TAXONOMY = {
 } as const;
 
 /* ========================================================================== */
-/* UNIFIED CORPUS, EQUATIONS, SOCIAL/MOTIF & GSI BRIDGE                       */
+/* UNIFIED CORPUS, EQUATIONS, SOCIAL/MOTIF & BIOMECHANICS BRIDGE              */
 /* ========================================================================== */
 
-export interface UnifiedCorpusAndGsiBridgeInput {
+export interface UnifiedCorpusAndBiomechanicsBridgeInput {
   readonly marketAnchorProb?: number;
   readonly familyLogitDisplacements?: Partial<Record<SituationalFamilyName, number>>;
-  readonly gsiInput?: GsiBiomechanicsAndTraumaInput;
+  readonly biomechanicsInput?: BiomechanicsAndTraumaInput;
   readonly tauHatCoach?: number;
   readonly rawBoxScoreFeatures?: readonly {
     readonly featureName: string;
@@ -579,7 +579,7 @@ export interface UnifiedCorpusAndGsiBridgeInput {
   }[];
 }
 
-export interface UnifiedCorpusAndGsiBridgeOutput {
+export interface UnifiedCorpusAndBiomechanicsBridgeOutput {
   readonly corpusCoverage: {
     readonly graduateMonographsWired: number;
     readonly namedGapMonographsTracked: number;
@@ -615,7 +615,7 @@ export interface UnifiedCorpusAndGsiBridgeOutput {
     readonly residualizedFamilyDeltas: Record<SituationalFamilyName, number>;
     readonly shrunkCombinedProbabilityDelta: number;
   };
-  readonly gsiBiomechanicsState: GsiBiomechanicsAndTraumaOverlayResult;
+  readonly biomechanicsState: BiomechanicsAndTraumaOverlayResult;
   readonly algorithmicBookOperators: {
     readonly conformalCqrHalfWidth90: number;
     readonly sinkhornMarginalL1Residual: number;
@@ -644,13 +644,13 @@ function logit(p: number): number {
 
 /**
  * Executes the complete Unified Corpus, 12,304-Equation Router, Social/Motif
- * 80-Rule Firewall, 6-Family Situational Aggregator, and GSI Biomechanics Bridge.
+ * 80-Rule Firewall, 6-Family Situational Aggregator, and Sports Biomechanics Bridge.
  */
-export function evaluateUnifiedCorpusAndGsiBridge(
-  input: UnifiedCorpusAndGsiBridgeInput = {},
-): UnifiedCorpusAndGsiBridgeOutput {
+export function evaluateUnifiedCorpusAndBiomechanicsBridge(
+  input: UnifiedCorpusAndBiomechanicsBridgeInput = {},
+): UnifiedCorpusAndBiomechanicsBridgeOutput {
   const marketAnchorProb = clamp(input.marketAnchorProb ?? 0.525, 0.01, 0.99);
-  const gsiState = evaluateGsiBiomechanicsAndTraumaOverlay(input.gsiInput);
+  const gsiState = evaluateBiomechanicsAndTraumaOverlay(input.biomechanicsInput);
 
   // 1. Evaluate 6 Situational & Contextual Families with FWL market residualization (BK-04..06)
   const rawFamilies: Record<SituationalFamilyName, number> = {
@@ -826,7 +826,7 @@ export function evaluateUnifiedCorpusAndGsiBridge(
       residualizedFamilyDeltas,
       shrunkCombinedProbabilityDelta,
     },
-    gsiBiomechanicsState: gsiState,
+    biomechanicsState: gsiState,
     algorithmicBookOperators: {
       conformalCqrHalfWidth90: 13.5,
       sinkhornMarginalL1Residual,

@@ -33,9 +33,11 @@ function verifyApiKey(req: Request): boolean {
   const authHeader = req.headers.get("authorization");
   const bearerKey = authHeader?.match(/^Bearer\s+(.+)$/i)?.[1]?.trim() ?? null;
   const presented = headerKey || bearerKey;
-  const requireKey = process.env["GSE_REWARDS_REQUIRE_API_KEY"] === "true";
+  const configuredApiKey = process.env["GSE_REWARDS_API_KEY"]?.trim();
+  const requireKey =
+    process.env["GSE_REWARDS_REQUIRE_API_KEY"] === "true" || Boolean(configuredApiKey);
   const secrets = [
-    process.env["GSE_REWARDS_API_KEY"]?.trim(),
+    configuredApiKey,
     process.env["GSE_REWARDS_ADMIN_SECRET"]?.trim(),
     process.env["CRON_SECRET"]?.trim(),
   ].filter((s): s is string => Boolean(s));

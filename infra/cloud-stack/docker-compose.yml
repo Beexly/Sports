@@ -9,9 +9,7 @@
 name: gse-cloud-ops
 
 services:
-  # 1. Edge-only Uptime & Health Monitoring
-  # Configure HTTP monitors to probe https://www.galaxysportsedge.com/api/health/edge ONLY
-  # so Neon serverless Postgres can sleep cleanly during 02:30-06:30 CT (08:30-12:30 UTC).
+  # 1. Production Health Monitoring (Uptime Kuma Maintenance Window pauses alerts 02:30-06:30 CT / 08:30-12:30 UTC for Neon sleep)
   uptime-kuma:
     image: louislam/uptime-kuma:1.23.16-alpine
     container_name: uptime-kuma
@@ -19,7 +17,7 @@ services:
     security_opt:
       - no-new-privileges:true
     environment:
-      GSE_PRIMARY_HEALTH_URL: "${GSE_PRIMARY_HEALTH_URL:-https://www.galaxysportsedge.com/api/health/edge}"
+      GSE_PRIMARY_HEALTH_URL: "${GSE_PRIMARY_HEALTH_URL:-https://www.galaxysportsedge.com/api/health}"
       GSE_NEON_SLEEP_WINDOW_UTC: "08:30-12:30"
     ports:
       - "${UPTIME_KUMA_BIND:-127.0.0.1}:3001:3001"

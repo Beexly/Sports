@@ -306,8 +306,8 @@ def inspect_social_motif_and_situational_layers() -> Dict[str, Any]:
             "unified_bridge_exists": bridge_path.exists(),
         },
         "standing_ledger_and_roster_rulings": {
-            "official_season_ledger": "47-19-1 (+24.92u) | Base 38-13-1 (+22.85u)",
-            "voided_historical_batch": "47-19-1 (+24.92u) — VOIDED AFTER NOV 5 ENGINE FAILURE, NEVER A STANDING RECORD",
+            "official_season_ledger": "DYNAMIC_VERIFIED_LEDGER (recomputed via /record verifiedLedger)",
+            "voided_historical_batch": "Nov 5 47-19-1 (+24.92u) batch voided — never an active standing record",
             "roster_rulings": {
                 "Geno Smith": "NYJ QB (never Las Vegas)",
                 "Mike Evans": "SF WR (never Tampa Bay)",
@@ -321,7 +321,7 @@ def build_gse_vs_gsi_comparison() -> Dict[str, Any]:
         "gse_galaxy_sports_edge": {
             "entity_role": "Commercial Sports Intelligence, Quantitative Forecasting, Player Props, DFS & OpenRouter Provider (`stealth-skeleton`)",
             "live_production_domain": "https://www.galaxysportsedge.com",
-            "official_season_record": "47-19-1 (+24.92u) | Base 38-13-1 (+22.85u) [Nov 5 47-19-1 batch voided]",
+            "official_season_record": "DYNAMIC_VERIFIED_LEDGER (recomputed via /record verifiedLedger; legacy Nov 5 batch voided)",
             "core_runtime_engines": [
                 "packages/prediction-engine/src/nfl/master-situational-reasoning-aggregator.ts",
                 "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts",
@@ -344,7 +344,7 @@ def build_gse_vs_gsi_comparison() -> Dict[str, Any]:
         "gsi_galaxy_sports_institute": {
             "entity_role": "Sports Medicine, Rotational TBI Neuro-Biomechanics, Orthopedic Return-to-Play & Federal R&D Grant Division (ARPA-H / MTEC / DoD / NIH / NSF)",
             "core_runtime_engines": [
-                "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts (evaluateGsiBiomechanicsAndTraumaOverlay)",
+                "packages/prediction-engine/src/nfl/unified-corpus-and-gsi-wiring-bridge.ts (evaluateBiomechanicsAndTraumaOverlay)",
                 "packages/mcp-equations-server/src/mcp-cognitive-router.ts (Family 176 GSI Biomechanical RTP & Family 48 QB Trauma Hysteresis)",
                 "Pinecone Serverless namespace `gsi-biomechanics` (32 vectors + 33-volume `books-b-medical` shelf `BK-16..BK-22`)",
                 "3-DOF coupled brain-skull-neck rotational ODE + Kelvin-Voigt viscoelastic shear strain + sulcal waveguide CSF damping",
