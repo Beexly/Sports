@@ -21,6 +21,12 @@ import {
   transitionForOutcome,
 } from "@/lib/billing/stripe-outcome";
 import {
+  reconcileOneCheckoutAttempt,
+  type CheckoutAttemptRepairDb,
+  type RepairableCheckoutAttempt,
+} from "@/lib/billing/checkout-attempt-repair";
+import { stripeCheckoutSessionLookup } from "@/lib/stripe";
+import {
   getPackageBySlug,
   buildStripePackageCheckoutPayload,
 } from "@/lib/packages/catalog";
@@ -451,6 +457,15 @@ export async function POST(req: Request) {
         priceId: pkg.stripePriceId || pkg.slug,
         currency: "usd",
         requestFingerprint,
+        reconcileUnresolved: (unresolved) =>
+          reconcileOneCheckoutAttempt(
+            {
+              db: db as unknown as CheckoutAttemptRepairDb,
+              stripeSessions: stripeCheckoutSessionLookup(),
+            },
+            unresolved as RepairableCheckoutAttempt,
+            new Date(),
+          ).then(() => undefined),
       });
       attempt = attemptResult.attempt;
       const claimed = await claimCheckoutAttemptForStripeRequest(
@@ -482,11 +497,11 @@ export async function POST(req: Request) {
           { status: 409, headers: corsHeaders },
         );
       }
-      if (
-        isProd &&
-        (attemptErr instanceof CheckoutAttemptPersistenceError ||
-          attemptErr instanceof DurableWriteStoreUnavailableError)
-      ) {
+      if (isProd) {
+        const errMsg = attemptErr instanceof Error ? attemptErr.message : "unknown";
+        console.error(
+          `[INCIDENT][packages-checkout] CheckoutAttempt persistence/claim failed in production: ${errMsg}`,
+        );
         return NextResponse.json(
           { error: "Checkout persistence is temporarily unavailable. Please try again shortly." },
           { status: 503, headers: corsHeaders },

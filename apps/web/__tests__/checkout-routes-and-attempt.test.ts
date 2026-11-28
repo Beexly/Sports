@@ -251,4 +251,27 @@ describe("Stage-1 CF-32 checkout guards: /api/packages/checkout & CheckoutAttemp
     );
     expect(changedRes.status).toBe(409);
   });
+
+  it("fails closed (503) with ZERO Stripe calls in production on any CheckoutAttempt DB error", async () => {
+    const prevEnv = process.env.NODE_ENV;
+    (process.env as Record<string, string | undefined>).NODE_ENV = "production";
+    process.env.STRIPE_SECRET_KEY = "sk_test_durable_attempt_key_12345";
+    mocks.checkoutAttemptCreate.mockRejectedValueOnce(new Error("P1001 DB unreachable"));
+    try {
+      const res = await packagesCheckoutPost(
+        new Request("https://www.galaxysportsedge.com/api/packages/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            packageSlug: "sunday-nfl-5pct-slate",
+            email: "prod-buyer@example.com",
+          }),
+        }),
+      );
+      expect(res.status).toBe(503);
+      expect(mocks.sessionsCreate).not.toHaveBeenCalled();
+    } finally {
+      (process.env as Record<string, string | undefined>).NODE_ENV = prevEnv;
+    }
+  });
 });
