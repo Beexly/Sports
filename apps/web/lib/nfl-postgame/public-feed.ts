@@ -161,6 +161,16 @@ export const WEEK12_SUNDAY_SCHEDULE: readonly SlateGameItem[] = [
   { day: "Mon", date: "2026-11-30", timeEt: "8:15 PM ET", matchup: "CAR @ TB", away: "Carolina Panthers", home: "Tampa Bay Buccaneers", label: "Monday Night Football" },
 ] as const;
 
+/**
+ * Sunday-only slice of the Week 12 window. The schedule array also carries the
+ * Monday night game, so counting it as "Sunday" is how the page header came to
+ * say 11 Sunday games while the summary line six inches below said 10. One
+ * array, one count, derived rather than retyped.
+ */
+export const WEEK12_SUNDAY_ONLY_GAMES: readonly SlateGameItem[] = WEEK12_SUNDAY_SCHEDULE.filter(
+  (game) => game.day === "Sun",
+);
+
 type RawStandingsTuple = readonly [
   string,
   string,
@@ -527,7 +537,7 @@ export function resolveActiveNflSlateBanner(
         ? `Black Friday Live: ${BLACK_FRIDAY_TEAMS}`
         : `Black Friday Today: ${BLACK_FRIDAY_TEAMS} (3:00 PM ET)`;
     const summary = finished
-      ? `${BLACK_FRIDAY_THANKSGIVING_FINALS} Black Friday final: ${blackFridayFinal}. Week 12 Sunday (10 games) kicks off Sun Nov 29 at 1:00 PM ET; MNF CAR @ TB follows Mon Nov 30 at 8:15 PM ET.`
+      ? `${BLACK_FRIDAY_THANKSGIVING_FINALS} Black Friday final: ${blackFridayFinal}. Week 12 Sunday (${WEEK12_SUNDAY_ONLY_GAMES.length} games) kicks off Sun Nov 29 at 1:00 PM ET; MNF CAR @ TB follows Mon Nov 30 at 8:15 PM ET.`
       : kickedOff
         ? `${BLACK_FRIDAY_THANKSGIVING_FINALS} Denver (8-2) @ Pittsburgh (6-4) kicked off at 3:00 PM ET on Prime Video; Week 12 Sunday follows.`
         : `${BLACK_FRIDAY_THANKSGIVING_FINALS} Today 3:00 PM ET Prime Video: DEN (8-2) @ PIT (6-4), followed by Sunday Week 12.`;
