@@ -163,10 +163,10 @@ export default async function EvScannerPage({
               </div>
               <div className="flex flex-wrap gap-2">
                 <a
-                  href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+                  href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
                   className="inline-flex min-h-[46px] items-center justify-center rounded border border-[#FF4D2E] px-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#FF4D2E]/20"
                 >
-                  Black Friday DEN @ PIT · $14
+                  Sunday Credit-Back Slate · $39
                 </a>
                 <a
                   href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
