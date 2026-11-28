@@ -64,3 +64,10 @@ The correlation surface is implicit in the simulator. See `ENGINES_PATENTS.md`.
 2. Attack where the constant is thinnest: periods inherit a 0.500 scaling error.
 3. Read the skew as intent, not as information: a 40-point money gap is liability, and fading it is fading a book
    balancing a book, not a book that knows something.
+
+## 6. How often the sharp number actually moves
+
+Two snapshots of the Pinnacle board **327 s apart**: 7,504 series with ≥2 observations, **41** moved ≥1 probability
+point, **8** moved ≥3, median absolute move **0.00**. Sharp prices are event-driven, not clock-driven — a static
+number is the normal state, and a 3-point move inside six minutes is the tail worth reacting to. That is the base
+rate any steam model has to beat before its alarms mean anything.
