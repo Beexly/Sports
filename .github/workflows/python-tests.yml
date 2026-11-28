@@ -93,6 +93,8 @@ jobs:
           tests/test_weather_total_intraday_splits_and_neon_sync.py
           tests/test_cross_venue_nfl32_and_trajectory_sgp.py
           tests/test_gse_surface_quality_and_seo_hub.py
+          tests/test_continuous_multigrain_snap_play_game_loop.py
+          tests/test_32team_multigrain_xsituational_leadlag_and_271shapes.py
           tests/test_workflow_consolidation_invariants.py
           intelligence/intel_plus_2026_11_27/engines/tests
           -v

@@ -7,7 +7,7 @@ If venue A leads venue B by 30 s, B's price at t is A's price at t-30. This is t
   python3 leadlag.py --max-lag 120
   python3 leadlag.py --json
 """
-import argparse, json, pathlib, sqlite3, statistics
+import argparse, bisect, json, pathlib, sqlite3, statistics
 
 DB = pathlib.Path(__file__).with_name("tape.db")
 
@@ -21,7 +21,8 @@ def pairs(db, mtype_filter=None):
             GROUP BY 1,2,3,4,5"""
     for r in db.execute(q):
         if mtype_filter and r[1] != mtype_filter:
-            yield r
+            continue
+        yield r
 
 
 def series(db, fixture, mtype, strike, venue, limit=600):
@@ -32,15 +33,32 @@ def series(db, fixture, mtype, strike, venue, limit=600):
     return rows
 
 
-def xcorr(a, b, max_lag):
+def _locf_lookup(ts_sorted, vals_sorted, target_t, max_staleness_s):
+    idx = bisect.bisect_right(ts_sorted, target_t) - 1
+    if idx < 0:
+        return None
+    if (target_t - ts_sorted[idx]) > max_staleness_s:
+        return None
+    return vals_sorted[idx]
+
+
+def xcorr(a, b, max_lag, max_staleness_s=15.0):
+    """Causal asynchronous cross-correlation comparing a(t) vs LOCF b(t + lag).
+
+    Positive lag > 0 implies venue `a` leads venue `b` by `lag` seconds;
+    negative lag < 0 implies venue `b` leads venue `a`.
+    """
     if len(a) < 6 or len(b) < 6:
         return []
-    ta = dict(a)
+    a_sorted = sorted((float(t), float(v)) for t, v in a)
+    b_sorted = sorted((float(t), float(v)) for t, v in b)
+    tb_ts = [t for t, _ in b_sorted]
+    tb_vals = [v for _, v in b_sorted]
     out = []
-    for lag in range(0, max_lag + 1):
+    for lag in range(-int(max_lag), int(max_lag) + 1):
         xs, ys = [], []
-        for t, pa in a:
-            pb = ta.get(t - lag)
+        for t, pa in a_sorted:
+            pb = _locf_lookup(tb_ts, tb_vals, t + lag, float(max_staleness_s))
             if pb is None:
                 continue
             xs.append(pa)
@@ -49,8 +67,8 @@ def xcorr(a, b, max_lag):
             continue
         ma, mb = statistics.mean(xs), statistics.mean(ys)
         num = sum((x - ma) * (y - mb) for x, y in zip(xs, ys))
-        da = sum((x - ma) ** 2 for x in xs) ** .5
-        db_ = sum((y - mb) ** 2 for y in ys) ** .5
+        da = sum((x - ma) ** 2 for x in xs) ** 0.5
+        db_ = sum((y - mb) ** 2 for y in ys) ** 0.5
         out.append((lag, num / (da * db_) if da and db_ else 0.0, len(xs)))
     return out
 

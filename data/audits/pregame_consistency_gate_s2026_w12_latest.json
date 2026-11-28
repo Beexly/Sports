@@ -1,14 +1,14 @@
 {
   "schema": "gse.pregame_consistency_gate.v1",
-  "generated_at_utc": "2026-11-28T00:34:21Z",
+  "generated_at_utc": "2026-11-28T00:59:24Z",
   "season": 2026,
   "week": 12,
   "phase": "pre_slate",
   "offline": false,
   "strict": true,
   "passed": true,
-  "invariants_passed": 15,
-  "invariants_total": 15,
+  "invariants_passed": 16,
+  "invariants_total": 16,
   "blocking_failures": [],
   "nonblocking_advisory_flags": [],
   "advisories": [
@@ -95,12 +95,12 @@
             "matchup": "NE@LAC",
             "selection": "NE -3",
             "decision": "APPROVED",
-            "confidence_100": "56/100",
-            "kelly_fraction": 0.0307,
+            "confidence_100": "57/100",
+            "kelly_fraction": 0.0328,
             "coherence_status": "SITUATIONAL_ONLY",
             "vetoes": [],
             "warnings": [],
-            "effective_p_low_90": 0.5403,
+            "effective_p_low_90": 0.5538,
             "ml_vs_spread_gap_pts": -0.5
           }
         ]
@@ -205,17 +205,17 @@
       "blocking": true,
       "advisories": [],
       "details": {
-        "total_intelligence_modules": 1149,
-        "accounted_modules": 1149,
+        "total_intelligence_modules": 1151,
+        "accounted_modules": 1151,
         "unclassified_modules": 0,
         "syntax_errors_count": 0,
-        "dynamic_bridge_loaded": 30,
+        "dynamic_bridge_loaded": 33,
         "lane_counts": {
-          "LANE_1_LIVE_SPINE_ACTIVE": 204,
-          "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM": 67,
-          "LANE_4_BRIDGED_SIGNAL_MODULES": 341,
+          "LANE_1_LIVE_SPINE_ACTIVE": 207,
+          "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM": 66,
+          "LANE_4_BRIDGED_SIGNAL_MODULES": 340,
           "LANE_5_OFFLINE_VISION_INGESTION_WAREHOUSE": 139,
-          "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 398
+          "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 399
         }
       }
     },
@@ -225,14 +225,30 @@
       "blocking": true,
       "advisories": [],
       "details": {
-        "games_graded": 5,
-        "total_snaps_graded": 703,
-        "teams_count": 10,
+        "games_graded": 156,
+        "total_snaps_graded": 20985,
+        "teams_count": 32,
         "duplicate_event_ids": false,
         "delta_violations": [],
         "ungraded_completed_events": []
       }
+    },
+    "inv_16_xsituational_271shapes_settlement_and_leadlag_alignment": {
+      "id": "inv_16_xsituational_271shapes_settlement_and_leadlag_alignment",
+      "passed": true,
+      "blocking": true,
+      "advisories": [],
+      "details": {
+        "shapes_executed_count": 271,
+        "domains_executed_count": 5,
+        "laws_evaluated_count": 12,
+        "q1_to_q51_all_present": true,
+        "settlement_series_count": 560,
+        "divergence_rules_count": 24,
+        "xsweep_teams_count": 32,
+        "lessons_max_rule_number": 112
+      }
     }
   },
-  "gate_receipt_sha256": "c2b2f9e8f87e56ae23ed0eddbec2d010b04187aaae7ca7a67959d8f8f568d929"
+  "gate_receipt_sha256": "765cadbb42e54e01e49c22d84bca314ff2dfb609bb58eb478ac3fcbc5e958dde"
 }

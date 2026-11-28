@@ -114,10 +114,19 @@ def discover_and_verify_rescued_modules(repo_root: pathlib.Path = REPO_ROOT) -> 
                 except Exception as exc:
                     errors.append({"module": rel, "error": f"{type(exc).__name__}:{exc}"})
 
-    # 4. `intelligence/coaching/causal_*.py` engines
+    # 4. `intelligence/coaching/causal_*.py` & X-situational production engines
     coach_dir = repo_root / "intelligence" / "coaching"
     if coach_dir.is_dir():
-        for p in sorted(coach_dir.glob("causal_*.py")):
+        coach_files = list(sorted(coach_dir.glob("causal_*.py")))
+        for extra_name in (
+            "x_situational_layer2_compiler.py",
+            "x_sweep_production_signals.py",
+            "qb_visual_cognitive_load.py",
+        ):
+            extra_p = coach_dir / extra_name
+            if extra_p.is_file():
+                coach_files.append(extra_p)
+        for p in coach_files:
             mod_name = f"intelligence.coaching.{p.stem}"
             rel = p.relative_to(repo_root).as_posix()
             try:

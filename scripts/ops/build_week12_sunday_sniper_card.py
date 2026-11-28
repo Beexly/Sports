@@ -1289,8 +1289,11 @@ def build_week12_sunday_sniper_card(
                 "week": 12,
                 "engine1_sniper_prob": round(p_home, 4),
                 "feature_bindings": spine_feats,
+                "injuries": g.get("injuries") or {},
             }
         )
+        xsit_audit = unified_eval.get("xsituational_and_settlement_audit") or {}
+        ol_attr = xsit_audit.get("ol_attrition") or {}
         env_base_rate_est = round(float(sigmoid(base_logit_env)), 4)
         p_coach_home = (unified_eval.get("connected_dossier_crosscheck") or {}).get("connected_home_cover_prob")
 
@@ -1340,6 +1343,7 @@ def build_week12_sunday_sniper_card(
                     "environment": env,
                     "env_base_rate": env_base_rate_est,
                     "wind_mph": wind_mph,
+                    "ol_starters_out": int((ol_attr.get(tm_lbl) or {}).get("ol_starters_out") or 0),
                     "game_spine": unified_eval,
                 }
             )

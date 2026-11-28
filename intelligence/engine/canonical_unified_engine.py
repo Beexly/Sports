@@ -29,6 +29,9 @@ from intelligence.engine.stranded_modules_dynamic_bridge import (
 from intelligence.engine.unified_stack_orchestrator import (
     evaluate_unified_stack_play,
 )
+from intelligence.engine.unified_xsituational_and_settlement_bridge import (
+    audit_game_xsituational_and_settlement,
+)
 from intelligence.equations.full_21419_equation_accountability_engine import (
     evaluate_canonical_271_shape_features,
     get_full_21419_accountability_summary,
@@ -172,6 +175,16 @@ def evaluate_game_on_canonical_unified_spine(
     ortho_res = compute_promoted_orthogonal_residual(feature_bindings, repo_root=repo_root)
     rescued_res = evaluate_rescued_signal_modules(game_ctx, repo_root=repo_root)
     dossier_probe = _lookup_connected_dossier_prob(away, home, week, repo_root=repo_root)
+    xsit_audit = audit_game_xsituational_and_settlement(
+        away_team=away,
+        home_team=home,
+        injuries_by_team=game_ctx.get("injuries"),
+        referee_name=game_ctx.get("referee_name"),
+        q_inputs=game_ctx.get("q_inputs"),
+        layer2_context=game_ctx.get("layer2_context"),
+        series_ticker=game_ctx.get("series_ticker"),
+        repo_root=repo_root,
+    )
 
     priors_path = repo_root / "data" / "calibration" / "multigrain_snap_play_game_priors_2026.json"
     aw_mg = load_team_multigrain_posterior(away, priors_path=priors_path)
@@ -230,6 +243,7 @@ def evaluate_game_on_canonical_unified_spine(
             "home": hm_mg,
             "net_home_prob_nudge": mg_home_nudge,
         },
+        "xsituational_and_settlement_audit": xsit_audit,
         "microstructure_policy": {
             "steam_execution_role": STEAM_EXECUTION_ROLE,
             "action_network_splits_status": splits_policy["epistemic_status"],
@@ -289,6 +303,11 @@ def evaluate_play_on_canonical_spine(
         home_rush_script_lean=bool(play_ctx.get("home_rush_script_lean", False)),
         max_claimed_edge=float(play_ctx.get("max_claimed_edge", 0.12)),
         min_low_ci_edge=float(play_ctx.get("min_low_ci_edge", 0.015)),
+        ol_starters_out=int(play_ctx.get("ol_starters_out", 0) or 0),
+        settlement_series_risk_veto=bool(play_ctx.get("settlement_series_risk_veto", False)),
+        misleading_stat_violation=bool(play_ctx.get("misleading_stat_violation", False)),
+        decoy_or_qb3_trap_veto=bool(play_ctx.get("decoy_or_qb3_trap_veto", False)),
+        referee_or_rule_divergence_flag=bool(play_ctx.get("referee_or_rule_divergence_flag", False)),
     )
 
     l3 = play_eval.get("layer3_coach_mind_fusion") or {}
