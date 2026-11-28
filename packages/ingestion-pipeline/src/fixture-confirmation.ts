@@ -311,6 +311,48 @@ export function formatFixtureLine(probe: FixtureProbe): string {
   );
 }
 
+export type FixtureRefusalCopy = {
+  readonly reasonCode: "UNCONFIRMED_FIXTURE" | "IN_PLAY" | "FIXTURE_CHECK_UNAVAILABLE";
+  readonly reason: string;
+};
+
+/**
+ * What the persisted refusal may CLAIM about ESPN, per real branch.
+ *
+ * The publisher wrote "Fixture unconfirmed on official ESPN scoreboard
+ * schedule" for all three branches, and that sentence asserts a fact:
+ * ESPN was consulted and does not list this contest. It was false for the
+ * branch that fires most on a busy Saturday - `event_already_started`, a game
+ * ESPN lists as In Progress or Final - and false again when the scoreboard
+ * could not be fetched at all. Measured live 2026-11-28 20:51Z: 34 college
+ * football rows carried that sentence in the public pass lane while ESPN
+ * showed every one of them as In Progress or Final.
+ *
+ * Pure and exported so the wording is pinned by a test rather than by a
+ * reviewer's memory of it.
+ */
+export function fixtureRefusalCopy(
+  batchStatus: FixtureBatchResult["status"],
+  confirmation: FixtureConfirmation | null,
+): FixtureRefusalCopy {
+  if (batchStatus !== "ok") {
+    return {
+      reasonCode: "FIXTURE_CHECK_UNAVAILABLE",
+      reason: "Pregame fixture check unavailable this cycle; pre-game scoring locked",
+    };
+  }
+  if (confirmation?.status === "event_already_started") {
+    return {
+      reasonCode: "IN_PLAY",
+      reason: "Game already underway or completed; pre-game scoring locked",
+    };
+  }
+  return {
+    reasonCode: "UNCONFIRMED_FIXTURE",
+    reason: "Fixture unconfirmed on official ESPN scoreboard schedule",
+  };
+}
+
 async function fetchFixtureScoreboardGroup(
   short: ShortSportKey,
   dates: string,

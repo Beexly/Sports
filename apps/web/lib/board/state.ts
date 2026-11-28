@@ -25,6 +25,7 @@ import { publicEdgeScore } from "@/lib/picks/public-edge-score";
 import { dropContradictedModelSignals } from "@/lib/picks/model-signal-coherence";
 import { dropAdverseEdgePicks } from "@/lib/picks/adverse-edge-suppression";
 import { freshPickWhere } from "@/lib/board/stale-pick-policy";
+import { isPreKickoff } from "@/lib/board/pregame-lane";
 import { gameInSlateWindow, resolveSlateWindow } from "@/lib/picks/slate-window";
 
 export type BoardLane = "SCORING_NOW" | "PUBLISHED_TODAY" | "GATED_TODAY";
@@ -581,6 +582,23 @@ async function loadBoardStateInner(
       (decision) => decision.status !== "PUBLISHED" || decision.pick?.isPublished === true,
     );
 
+    // PREGAME LANE LAW (./pregame-lane.ts), the sibling lane.
+    //
+    // The GATED_TODAY fallback query in this file has read `commenceTime > now`
+    // since the started-game defect was fixed there; the DECISION path above it
+    // never did, so a gate decision evaluated at 11:00am kept rendering as "we
+    // held this game" all evening. Measured on production 2026-11-28 20:51Z: 57
+    // of 96 Zone-2 rows were in play or final, and every one of them arrived
+    // through a decision row rather than the fallback. The fallback and its twin
+    // must answer the same question the same way.
+    //
+    // Only GATED rows are filtered. A PUBLISHED row keeps showing after kickoff
+    // (it is the record of a play we committed to), and SCORING_NOW exists for
+    // games that are under way by definition.
+    const pregameDecisions = displayableDecisions.filter(
+      (decision) => decision.status !== "GATED" || isPreKickoff(decision.game.commenceTime, now),
+    );
+
     // Withdrawn publications, newest per fixture. Computed OUTSIDE the decision
     // branch because both paths need it: the branch orders gated rows against it
     // (C-149), and the FALLBACK lane below must not describe one of these
@@ -594,8 +612,8 @@ async function loadBoardStateInner(
       if (seen === undefined || at > seen) newestWithdrawnPublishedAt.set(decision.gameId, at);
     }
 
-    if (displayableDecisions.length > 0) {
-      const decisionEntries = displayableDecisions.map((decision): DedupeEntry => ({
+    if (pregameDecisions.length > 0) {
+      const decisionEntries = pregameDecisions.map((decision): DedupeEntry => ({
         // Key built beside the row it belongs to. A parallel-index lookup
         // into `decisions` would break silently the day anyone filters this
         // list, and the failure would be a silently merged pick.
@@ -717,11 +735,11 @@ async function loadBoardStateInner(
       // The chronology rule is unchanged: superseded rows do not display
       // either way. They simply stop being a reason to answer at all.
       if (dedupedDecisionRows.length > 0) {
-        const modelVersion = displayableDecisions[0]?.modelVersion ?? MODEL_VERSION;
+        const modelVersion = pregameDecisions[0]?.modelVersion ?? MODEL_VERSION;
         return {
           data: {
             sportsWatched: new Set(dedupedDecisionRows.map((row) => row.sport)).size,
-            booksPolled: Math.max(0, ...displayableDecisions.map((decision) => decision.game.bookmakerCoverageMax)),
+            booksPolled: Math.max(0, ...pregameDecisions.map((decision) => decision.game.bookmakerCoverageMax)),
             openPicks: publishedRows.length,
             gatedToday: gatedRows.length,
             lastRefresh: now.toISOString(),
