@@ -35,3 +35,30 @@ exactly as the per-sport Brier table said they would be.
 - Worst drawdown of 3 % of turnover at the 0.03 gate is survivable; at 0.08 it is 2 % on half the turnover.
 
 Next three tests, in order: single-book prices, CLV against the closing number, and a season-to-season split.
+
+## Test 1 done — single book, and the result splits hard
+
+One book id, one price per side, no shopping (`--book 15`, 243 bets):
+
+**+111.0 % ROI, hit 0.428, drawdown −119.** Lower than the multi-book 80.9 %? No — higher on turnover, but the
+composition changes completely:
+
+| sport | bets | profit | ROI | multi-book ROI |
+|---|---|---|---|---|
+| NCAAF | 124 | +2,926 | **+236.0 %** | +159.5 % |
+| NFL | 18 | +18 | +10.2 % | +1.5 % |
+| NBA | 2 | −20 | −100 % | +2.9 % |
+| NHL | 99 | −226 | **−22.9 %** | +62.7 % |
+
+**The NHL edge was entirely line shopping.** Across twelve books the best price made hockey +62.7 %; at one book it
+is −22.9 %. That is not a modelling result, it is an execution requirement: hockey moneylines are beatable only by
+shopping, and a single-account bettor should treat NHL as a value market at best.
+
+College football survives the same treatment (+236 %), so that edge is real at a single book rather than an artefact
+of the price set. It is also the smallest market and the widest Brier gap, which is consistent.
+
+NBA collapses to two qualifying bets at this gate on one book, so its +2.9 % multi-book figure was mostly the book
+spread rather than the model.
+
+The headline to quote now: **NCAAF at a single book, +236 % on 124 bets, and everything else is either marginal or
+needs shopping.**
