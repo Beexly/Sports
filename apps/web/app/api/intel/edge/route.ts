@@ -159,49 +159,113 @@ function parseRequestRows(payload: unknown): NormalizedEdgeRequestRow[] {
   });
 }
 
+async function postSidecarQuoteWithTimeout(
+  url: string,
+  payload: Record<string, unknown>,
+): Promise<Response> {
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const timeoutPromise = new Promise<never>((_, reject) => {
+      timeoutId = setTimeout(
+        () => reject(new Error(`pricing sidecar timed out after ${SIDECAR_TIMEOUT_MS}ms`)),
+        SIDECAR_TIMEOUT_MS,
+      );
+    });
+    return await Promise.race([
+      fetch(url, {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify(payload),
+      }),
+      timeoutPromise,
+    ]);
+  } finally {
+    if (timeoutId !== undefined) clearTimeout(timeoutId);
+  }
+}
+
+interface SidecarQuoteBody {
+  fair?: number;
+  fair_prob?: number;
+  hold?: number;
+  edge?: number | null;
+  ev?: number | null;
+  kelly_fraction?: number | null;
+  kelly?: number | null;
+  verdict?: "bet" | "pass" | "no_price";
+}
+
 async function quoteBookViaSidecar(
   sidecarBaseUrl: string,
   row: NormalizedEdgeRequestRow,
   bookEntry: BookInputItem,
 ): Promise<BookEdgeVerdict> {
+  const endpoint = `${sidecarBaseUrl}/price/quote`;
+  // Canonical Beexly/gse-ml-service#1 (`PriceQuoteRequest`, ConfigDict(extra="forbid")) wire contract
+  const canonicalPayload: Record<string, unknown> = {
+    ...(row.fairProb !== undefined ? { fair: row.fairProb } : {}),
+    ...(row.twoWayOdds !== undefined ? { two_way_prices: row.twoWayOdds } : {}),
+    book_price: bookEntry.postedOdds,
+    hold: row.hold,
+    ...(row.moneyGap !== 0
+      ? {
+          money_pct: Math.min(100, Math.max(0, 50 + row.moneyGap / 2)),
+          ticket_pct: Math.min(100, Math.max(0, 50 - row.moneyGap / 2)),
+        }
+      : {}),
+  };
+
   let res: Response;
   try {
-    res = await fetch(`${sidecarBaseUrl}/price/quote`, {
-      method: "POST",
-      headers: { "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify({
-        ...(row.fairProb !== undefined ? { fair_prob: row.fairProb } : {}),
-        ...(row.twoWayOdds !== undefined ? { two_way_odds: row.twoWayOdds } : {}),
-        posted_odds: bookEntry.postedOdds,
-        hold: row.hold,
-        money_gap: row.moneyGap,
-      }),
-      signal: AbortSignal.timeout(SIDECAR_TIMEOUT_MS),
-    });
+    res = await postSidecarQuoteWithTimeout(endpoint, canonicalPayload);
   } catch (err) {
     throw new SidecarUnavailableError(
       err instanceof Error ? err.message : "pricing sidecar unreachable",
     );
   }
 
-  if (res.status === 422 || res.status === 400) {
+  let body: SidecarQuoteBody | null = null;
+  if (res.ok) {
+    body = (await res.json().catch(() => null)) as SidecarQuoteBody | null;
+  }
+
+  // Fallback for legacy sidecar schema (`fair_prob` / `posted_odds`) when canonical fields are unparsed
+  if (
+    res.status === 422 ||
+    (res.ok && (!body || typeof body.edge !== "number" || typeof body.ev !== "number"))
+  ) {
+    const legacyPayload: Record<string, unknown> = {
+      ...(row.fairProb !== undefined ? { fair_prob: row.fairProb } : {}),
+      ...(row.twoWayOdds !== undefined ? { two_way_odds: row.twoWayOdds } : {}),
+      posted_odds: bookEntry.postedOdds,
+      hold: row.hold,
+      money_gap: row.moneyGap,
+    };
+    let fallbackRes: Response;
+    try {
+      fallbackRes = await postSidecarQuoteWithTimeout(endpoint, legacyPayload);
+    } catch (err) {
+      throw new SidecarUnavailableError(
+        err instanceof Error ? err.message : "pricing sidecar unreachable",
+      );
+    }
+    if (fallbackRes.status === 422 || fallbackRes.status === 400) {
+      const detail = await fallbackRes.text().catch(() => "invalid quote parameters");
+      throw new InvalidQuoteInputError(detail);
+    }
+    if (!fallbackRes.ok) {
+      throw new SidecarUnavailableError(`pricing sidecar HTTP ${fallbackRes.status}`);
+    }
+    body = (await fallbackRes.json().catch(() => null)) as SidecarQuoteBody | null;
+  } else if (res.status === 400) {
     const detail = await res.text().catch(() => "invalid quote parameters");
     throw new InvalidQuoteInputError(detail);
-  }
-  if (!res.ok) {
+  } else if (!res.ok) {
     throw new SidecarUnavailableError(`pricing sidecar HTTP ${res.status}`);
   }
 
-  const body = (await res.json()) as {
-    fair_prob?: number;
-    hold?: number;
-    edge?: number;
-    ev?: number;
-    kelly?: number;
-    verdict?: "bet" | "pass" | "no_price";
-  };
-
   if (
+    !body ||
     typeof body.edge !== "number" ||
     typeof body.ev !== "number" ||
     typeof body.verdict !== "string"
@@ -209,15 +273,28 @@ async function quoteBookViaSidecar(
     throw new SidecarUnavailableError("pricing sidecar returned incomplete quote payload");
   }
 
+  const resolvedFair =
+    typeof body.fair === "number"
+      ? body.fair
+      : typeof body.fair_prob === "number"
+        ? body.fair_prob
+        : (row.fairProb ?? 0.5);
+  const resolvedKelly =
+    typeof body.kelly_fraction === "number"
+      ? body.kelly_fraction
+      : typeof body.kelly === "number"
+        ? body.kelly
+        : 0;
+
   return {
     book: bookEntry.book,
     postedOdds: bookEntry.postedOdds,
     line: bookEntry.line ?? row.line,
-    fairProb: typeof body.fair_prob === "number" ? body.fair_prob : (row.fairProb ?? 0.5),
+    fairProb: resolvedFair,
     hold: typeof body.hold === "number" ? body.hold : row.hold,
     edge: body.edge,
     ev: body.ev,
-    kelly: typeof body.kelly === "number" ? body.kelly : 0,
+    kelly: resolvedKelly,
     verdict: body.verdict,
   };
 }

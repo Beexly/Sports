@@ -49,6 +49,12 @@ describe("estimateOfferEv", () => {
     const result = estimateOfferEv("100% match up to $1,000 (min $10)");
     expect(result!.bonusUsd).toBe(1000);
   });
+
+  it("ignores a larger qualifying deposit when pricing a smaller reward", () => {
+    const result = estimateOfferEv("Deposit $500 to get a $100 bonus");
+    expect(result).not.toBeNull();
+    expect(result!.bonusUsd).toBe(100);
+  });
 });
 
 describe("toPublicPromotion offerEconomics shape (TASK-108 Step 2)", () => {
