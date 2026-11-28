@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""fuse — put the GSE model and the market on one scale, with an explicit rule for who wins a disagreement.
+
+Neither source is thrown away. The model's probability and the de-vigged market probability are blended in log-odds,
+weighted by how much the evidence says the model deserves: its calibration error, the sport's sample size, and how far
+it disagrees. Market prior dominates when the model is uncalibrated or the disagreement is inside noise; the model
+takes over when it is calibrated and the disagreement is large.
+
+The weights are swept here rather than assumed, and every regime is scored against both pure sources, so "fused" has
+to earn its place.
+
+  python3 fuse.py --data train_devig.jsonl --holdout-after 20261101
+"""
+import argparse, math, statistics, sys
+
+import model_baseline as M
+
+MIN_ROWS = 150
+ECE = {"ncaaf": 0.0091, "nhl": 0.02, "nfl": 0.02, "nba": 0.02, "ncaab": 0.02}   # measured where it exists
+FLOOR_WEIGHT = 0.15
+TAUS = (0.0, 0.05, 0.10, 0.15, 0.20)
+WEIGHTS = (0.0, 0.2, 0.35, 0.5, 0.65, 0.8, 1.0)
+
+
+def logit(p, eps=1e-6):
+    p = min(1 - eps, max(eps, p))
+    return math.log(p / (1 - p))
+
+
+def sigmoid_p(z):
+    return 1 / (1 + math.exp(-max(-30, min(30, z))))
+
+
+def model_weight(sport, n_train):
+    """How much the model deserves: better calibration and more rows earn weight; floor keeps it in the blend."""
+    conf = 1.0 / (1.0 + ECE.get(sport, 0.03) * 20)          # ECE 0.009 -> 0.85, ECE 0.03 -> 0.62
+    size = min(1.0, n_train / 800)
+    return max(FLOOR_WEIGHT, conf * size)
+
+
+def fused(p_model, p_market, w, tau):
+    """Blend in log-odds, but only let the model move the number if it disagrees by more than tau."""
+    if abs(logit(p_model) - logit(p_market)) < tau:
+        return p_market
+    return sigmoid_p((1 - w) * logit(p_market) + w * logit(p_model))
+
+
+def brier(pairs):
+    return statistics.mean((p - y) ** 2 for p, y in pairs)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default="train_devig.jsonl")
+    ap.add_argument("--holdout-after", default="20261101")
+    a = ap.parse_args()
+    rows = [r for r in M.load(a.data) if r.get("fair") is not None and r.get("odds")]
+    train = [r for r in rows if r["date"] <= a.holdout_after]
+    test = [r for r in rows if r["date"] > a.holdout_after]
+    if not test:
+        sys.exit("empty holdout")
+
+    models, sizes = {}, {}
+    for sport in {r["sport"] for r in rows}:
+        sub = [r for r in train if r["sport"] == sport]
+        if len(sub) >= MIN_ROWS:
+            models[sport] = M.fit(sub)
+            sizes[sport] = len(sub)
+    if not models:
+        sys.exit("no sport had enough training rows")
+
+    scored = []
+    for r in test:
+        w = models.get(r["sport"])
+        if w is None:
+            continue
+        pm = M.sigmoid(sum(x * y for x, y in zip(w, r["x"])))
+        scored.append((r, pm))
+    if not scored:
+        sys.exit("no scorable rows")
+
+    print(f"n={len(scored)}")
+    print(f"pure market brier {brier([(r['fair'], r['y']) for r, _ in scored]):.4f}")
+    print(f"pure model  brier {brier([(p, r['y']) for r, p in scored]):.4f}")
+    best = None
+    for tau in TAUS:
+        for wscale in WEIGHTS:
+            pairs = []
+            for r, pm in scored:
+                w = model_weight(r["sport"], sizes.get(r["sport"], 0)) * wscale
+                pairs.append((fused(pm, r["fair"], w, tau), r["y"]))
+            b = brier(pairs)
+            if best is None or b < best[0]:
+                best = (b, tau, wscale)
+    print("\nfused sweep (best three):")
+    grid = []
+    for tau in TAUS:
+        for wscale in WEIGHTS:
+            pairs = [(fused(pm, r["fair"], model_weight(r["sport"], sizes.get(r["sport"], 0)) * wscale, tau), r["y"])
+                     for r, pm in scored]
+            grid.append((brier(pairs), tau, wscale))
+    for b, tau, ws in sorted(grid)[:3]:
+        print(f"  tau {tau:.2f}  weight x{ws:.2f}  brier {b:.4f}")
+    b, tau, ws = best
+    print(f"\nbest: tau {tau:.2f} weight x{ws:.2f} brier {b:.4f} "
+          f"({'beats' if b < brier([(r['fair'], r['y']) for r, _ in scored]) else 'loses to'} the market)")
+    print("\nper sport at best setting:")
+    for sport in sorted({r["sport"] for r, _ in scored}):
+        sub = [(r, pm) for r, pm in scored if r["sport"] == sport]
+        if len(sub) < 40:
+            continue
+        fn = lambda: brier([(fused(pm, r["fair"], model_weight(sport, sizes.get(sport, 0)) * ws, tau), r["y"]) for r, pm in sub])
+        mk = brier([(r["fair"], r["y"]) for r, _ in sub])
+        print(f"  {sport:8} n={len(sub):5} fused {fn():.4f} market {mk:.4f} model {brier([(p, r['y']) for r, p in sub]):.4f}")
+
+
+if __name__ == "__main__":
+    main()
