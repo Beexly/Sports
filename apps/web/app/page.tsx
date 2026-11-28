@@ -10,6 +10,7 @@ import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 import { loadDoctrineBoard } from "@/lib/board/doctrine-loader";
 import { DoctrineBoardView } from "@/components/board/doctrine-board";
 import { TonightPrimetimeFastDoors } from "@/components/conversion/TonightPrimetimeFastDoors";
+import { MatchupAndToolDirectory } from "@/components/seo/MatchupAndToolDirectory";
 
 export const revalidate = 300;
 
@@ -145,6 +146,7 @@ export default async function HomePage(): Promise<JSX.Element> {
                 </a>
               ))}
             </nav>
+            <MatchupAndToolDirectory />
           </div>
         </section>
       </main>

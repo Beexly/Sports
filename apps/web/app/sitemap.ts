@@ -104,6 +104,10 @@ const ROUTES: ReadonlyArray<{
   { path: "/board", priority: 0.65, changeFrequency: "daily" },
   { path: "/sgp-projections", priority: 0.6, changeFrequency: "daily" },
   { path: "/slate", priority: 0.65, changeFrequency: "daily" },
+  { path: "/slate/nfl", priority: 0.72, changeFrequency: "daily" },
+  { path: "/slate/nba", priority: 0.65, changeFrequency: "daily" },
+  { path: "/slate/nhl", priority: 0.6, changeFrequency: "daily" },
+  { path: "/slate/mlb", priority: 0.6, changeFrequency: "daily" },
   // /board/gate is deliberately excluded: it ships illustrative demonstration
   // rows by default (LIVE_BOARD_GATE_SLATE unset) and is noindexed in that
   // mode (see its generateMetadata) -- a sitemap entry would tell crawlers to
@@ -126,6 +130,16 @@ const ROUTES: ReadonlyArray<{
   { path: "/nhl", priority: 0.5, changeFrequency: "weekly" },
   { path: "/weather", priority: 0.5, changeFrequency: "daily" },
   { path: "/fantasy", priority: 0.6, changeFrequency: "weekly" },
+  { path: "/fantasy/props", priority: 0.65, changeFrequency: "daily" },
+  { path: "/fantasy/lineup", priority: 0.6, changeFrequency: "weekly" },
+  { path: "/fantasy/waivers", priority: 0.6, changeFrequency: "weekly" },
+  { path: "/fantasy/trade", priority: 0.6, changeFrequency: "weekly" },
+  { path: "/fantasy/showdown", priority: 0.65, changeFrequency: "daily" },
+  { path: "/fantasy/touchdowns", priority: 0.65, changeFrequency: "daily" },
+  { path: "/fantasy/bestball", priority: 0.55, changeFrequency: "weekly" },
+  { path: "/fantasy/academy", priority: 0.55, changeFrequency: "weekly" },
+  { path: "/fantasy/gm-ledger", priority: 0.55, changeFrequency: "weekly" },
+  { path: "/promotions", priority: 0.72, changeFrequency: "weekly" },
   { path: "/the-beat", priority: 0.6, changeFrequency: "weekly" },
   { path: "/gsn", priority: 0.5, changeFrequency: "weekly" },
   { path: "/podcast", priority: 0.6, changeFrequency: "weekly" },

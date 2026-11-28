@@ -6,6 +6,7 @@ import { auth } from "@/lib/auth";
 import { getUserEntitlements } from "@/lib/entitlements";
 import { loadDoctrineBoard } from "@/lib/board/doctrine-loader";
 import { DoctrineBoardView } from "@/components/board/doctrine-board";
+import { MatchupAndToolDirectory } from "@/components/seo/MatchupAndToolDirectory";
 
 export const dynamic = "force-dynamic";
 
@@ -61,6 +62,8 @@ export default async function BoardPage(): Promise<JSX.Element> {
             How the gate decides
           </Link>
         </section>
+
+        <MatchupAndToolDirectory />
       </main>
       <Footer />
     </div>

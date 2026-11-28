@@ -260,8 +260,11 @@ def evaluate_permanent_lessons_firewall(
     inactives_age_minutes: Optional[float] = None,
     enforce_t90_freshness: bool = False,
     steam_untradable_after_fees: bool = False,
+    wind_mph: float = 0.0,
+    precipitation_active: bool = False,
+    home_rush_script_lean: bool = False,
 ) -> Dict[str, Any]:
-    """Executable Permanent Lessons Firewall enforcing Rules 77-90 programmatically."""
+    """Executable Permanent Lessons Firewall enforcing Rules 77-91 and Rule 103 programmatically."""
     vetoes: List[str] = []
     warnings: List[str] = []
     mkt_u = str(market or "").strip().upper()
@@ -334,6 +337,17 @@ def evaluate_permanent_lessons_firewall(
     if steam_untradable_after_fees:
         warnings.append("RULE_091_STEAM_UNTRADABLE_AFTER_VENUE_FEES")
 
+    # Rule 103 (DEN@PIT 27-5 post-game autopsy): Outdoor wind >= 15 mph or rain favoring a home rush
+    # script contradicts playing Game Total OVER on the same matchup.
+    if (
+        env_l not in ("indoor_dome", "dome", "closed")
+        and mkt_u in ("TOTAL", "GAME_TOTAL", "OVER_UNDER")
+        and lean_u == "OVER"
+        and (float(wind_mph) >= 15.0 or bool(precipitation_active))
+        and bool(home_rush_script_lean)
+    ):
+        vetoes.append("RULE_103_WEATHER_RUSH_SCRIPT_OVER_CONTRADICTION")
+
     return {
         "vetoes": tuple(vetoes),
         "warnings": tuple(warnings),
@@ -380,6 +394,9 @@ def evaluate_unified_stack_play(
     is_static_normal_yardage_rd_only: bool = False,
     max_claimed_edge: float = 0.12,
     min_low_ci_edge: float = 0.015,
+    wind_mph: float = 0.0,
+    precipitation_active: bool = False,
+    home_rush_script_lean: bool = False,
 ) -> Dict[str, Any]:
     """Execute Layers 1 -> 5 end-to-end and emit the auditable Stage-5 receipt."""
     layer1 = build_layer1_book_baseline(
@@ -461,6 +478,9 @@ def evaluate_unified_stack_play(
         steam_untradable_after_fees=bool(
             steam_alert is not None and not getattr(steam_alert, "tradable_after_fees", True)
         ),
+        wind_mph=wind_mph,
+        precipitation_active=precipitation_active,
+        home_rush_script_lean=home_rush_script_lean,
     )
 
     cand = SniperCandidate(

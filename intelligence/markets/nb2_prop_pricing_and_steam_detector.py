@@ -157,6 +157,19 @@ VENUE_REGIME_DEFAULTS: Dict[str, Dict[str, Any]] = {
 }
 
 
+ACTION_NETWORK_42D_GAP_DISTRIBUTION: Dict[str, Any] = {
+    "dates": 42,
+    "rows": 111954,
+    "books": 12,
+    "sides": 7370,
+    "median_gap_pts": 0.0,
+    "ge_10pp_sides": 672,
+    "ge_20pp_sides": 247,
+    "ge_30pp_sides": 95,
+    "ge_40pp_sides": 42,
+}
+
+
 @dataclass(frozen=True)
 class ActionNetworkSplitSignal:
     """Structured crowd ticket% vs capital handle% divergence signal."""
@@ -169,6 +182,7 @@ class ActionNetworkSplitSignal:
     line_move_pts_toward_side: float
     handle_volume_tier: str = "main_nfl"
     sample_days_verified: int = 2
+    intraday_snapshots_per_event: Optional[int] = None
 
 
 def evaluate_action_network_split_signal(
@@ -178,16 +192,19 @@ def evaluate_action_network_split_signal(
     *,
     handle_volume_tier: str = "main_nfl",
     sample_days_verified: int = 2,
+    intraday_snapshots_per_event: Optional[int] = None,
 ) -> Dict[str, Any]:
     """
     Evaluate Action Network ticket-vs-handle splits using strict Double-Confirmation RLM rules.
-    Remains gated RD_UNTIL_21D_OOS_VERIFIED until >= 21 days of multi-sport history pass OOS CLV validation.
+    Remains gated until >= 21 days pass OOS CLV validation AND intraday captures (>=2 timestamps
+    per fixture) exist, because single-date harvests yield n/a follow-through by construction.
     """
     t_pct = float(ticket_pct)
     m_pct = float(money_pct)
     lm = float(line_move_pts_toward_side)
     tier = str(handle_volume_tier or "main_nfl").strip().lower()
     days = int(sample_days_verified)
+    effective_intraday = 2 if intraday_snapshots_per_event is None else int(intraday_snapshots_per_event)
 
     div_pp = round(m_pct - t_pct, 2)
     double_rlm = bool(
@@ -197,8 +214,15 @@ def evaluate_action_network_split_signal(
         and lm > 0.0
         and tier == "main_nfl"
     )
-    verified = days >= 21
-    epistemic_status = "OOS_21D_VERIFIED" if verified else "RD_UNTIL_21D_OOS_VERIFIED"
+    intraday_ok = effective_intraday >= 2
+    days_ok = days >= 21
+    verified = days_ok and intraday_ok
+    if not days_ok:
+        epistemic_status = "RD_UNTIL_21D_OOS_VERIFIED"
+    elif not intraday_ok:
+        epistemic_status = "RD_NEEDS_INTRADAY_MULTI_TS"
+    else:
+        epistemic_status = "OOS_21D_VERIFIED"
     return {
         "schema": "gse.action_network_split_signal.v1",
         "ticket_pct": t_pct,
@@ -208,6 +232,8 @@ def evaluate_action_network_split_signal(
         "handle_volume_tier": tier,
         "double_confirmation_rlm": double_rlm,
         "sample_days_verified": days,
+        "intraday_snapshots_per_event": intraday_snapshots_per_event,
+        "intraday_multi_ts_verified": intraday_ok,
         "epistemic_status": epistemic_status,
         "gate_weight_active": bool(verified and double_rlm),
     }

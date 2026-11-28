@@ -5,6 +5,25 @@ next role must do.
 
 ---
 
+## 2026-11-28 (Sanitized `intel/2026-11-27-plus` Import, Rules 103-105, Crawl Hub + `gse_quality.csv`, Workflow Consolidation)
+
+- **What changed**:
+  - Imported 98 clean modules, offline tests, CSV exports, and patent docs (`US20240202391A1.txt`, `US12354446B2.txt`) from `origin/intel/2026-11-27-plus` (`d4e0f90d9`) via `scripts/ops/import_sanitized_intel_plus_2026_11_27.py` into `intelligence/intel_plus_2026_11_27/` and `docs/data-sources/research/2026-11-27/intel-plus/`, blocking 7 cookie, SQLite journal, and `.db` binary files without modifying `origin/intel/2026-11-27-plus` (`PR #1310`).
+  - Added `.gitignore` cookie/journal ignores and wired `scan_repo_hygiene_violations()` into `inv_08_paywall_and_bundle_zero_leak()` in `scripts/ops/run_pregame_consistency_gate.py`.
+  - Encoded Rule 103 (outdoor wind >= 15 mph or rain rush-script vs Total `OVER` contradiction veto in `intelligence/engine/unified_stack_orchestrator.py`), Rule 104 (Action Network intraday `>= 2` timestamp verification in `intelligence/markets/nb2_prop_pricing_and_steam_detector.py`), and Rule 105 (`evaluate_sgp_from_trajectory_worlds()` in `intelligence/markets/hurdle_yardage_and_sgp_copula.py` plus `NFL_32_TEAMS` / 96h horizon filter in `intelligence/markets/cross_venue_ladder_join.py`).
+  - Synced final 6 Neon `intel` schema counts in `intelligence/storage/neon_intel_schema_contract.py` (`intel.ladder` `286,010`, `intel.underdog_props` `11,935`, `intel.steam` `83`, `intel.splits` `111,954`, `intel.rule` `154`, local `intel.tape` `2,292,600`), appended Rules `103-105` to `data/engine/lessons_learned_permanent_ledger.jsonl`, and wrote `brain/feeds/2026-11-27/den_pit_autopsy_and_patents_feed.jsonl`.
+  - Built `apps/web/components/seo/MatchupAndToolDirectory.tsx` mounted on `apps/web/app/page.tsx` and `apps/web/app/board/page.tsx`, expanded `apps/web/app/sitemap.ts`, and generated `data/audits/gse_quality.csv` across 17 public routes (`mean_score=90.94`, `/` `internal_link_count=95`).
+  - Updated `.github/workflows/gse-connected-5stage-gameday-orchestrator.yml` and `.github/workflows/python-tests.yml`, documented all 17 workflows and Harness MCP unavailability in `docs/engine/research/2026-11-27/workflow-and-harness-migration-audit.md`, and refreshed `data/engine/master_1102_module_accountability_ledger_2026.json` (`1,148/1,148`, `0` unclassified, `0` syntax errors) and `data/engine/master_cross_stack_alignment_manifest_2026_11_27.json`.
+- **What was proven**:
+  - `pytest` passed `65` tests across the root alignment, sanitized import + imported offline suites, Rules `103-105`, trajectory SGP, SEO audit CSV, and workflow invariant suites.
+  - `audit_structure_and_consistency.py --no-write` passed `10/10`, `run_pregame_consistency_gate.py --season 2026 --week 12 --phase pre_slate --offline` passed with `blocking_failures: []`, `connected-workflow-dossier-guard.py` and `verify_total_corpus_and_w11_preflight.py` passed, `node scripts/trust-gate.mjs` scanned `4,937` files with `0` violations, `node apps/mobile/scripts/lint-rules.js` scanned `48` files with `0` violations, and `packages/prediction-engine` TypeScript check exited `0`.
+- **What was NOT done**:
+  - Sealed Week 12 Sunday Merkle card (`week12_sunday_calibrated_sniper_card_2026_11_29.json`) was left untouched pending explicit approval to re-seal, and `origin/intel/2026-11-27-plus` (`PR #1310`) was left running remotely.
+- **Next role must do**:
+  - Decide whether to re-seal the Week 12 Sunday card with `alpha_env=45.0` before kickoff, and merge/archive `PR #1310` cleanly once the remote `tape.py` pollers finish.
+
+---
+
 ## 2026-11-27 (Wave 1 Coach-Brain v2 + 3-Suite NFL RLVR + Chronos-2 OOS Benchmark + AWS `us-east-2` Wire-Up Prep)
 
 - **What changed**:

@@ -329,3 +329,86 @@ def evaluate_sgp_student_t_copula(
         "ev_ratio": round(ev_ratio, 6),
         "kelly_fraction": round(float(kelly), 4),
     }
+
+
+def evaluate_sgp_from_trajectory_worlds(
+    legs: Sequence[SgpLegSpec],
+    world_outcomes: np.ndarray,
+    *,
+    book_american_odds: float,
+    corr_floor_matrix: Optional[Sequence[Sequence[float]]] = None,
+    max_correlation_tax: float = 0.18,
+    environment: str = "outdoor",
+    closing_total: float = 44.0,
+) -> Dict[str, Any]:
+    """Price N-leg SGP by counting joint leg occurrences over simulated worlds (US20240202391A1)."""
+    n_legs = len(legs)
+    if n_legs < 2:
+        raise ValueError("Trajectory SGP evaluation requires at least 2 legs")
+
+    arr = np.asarray(world_outcomes, dtype=bool)
+    if arr.ndim != 2 or arr.shape[1] != n_legs or arr.shape[0] < 10:
+        raise ValueError(f"world_outcomes must have shape (N>=10, {n_legs}), got {arr.shape}")
+
+    n_worlds = int(arr.shape[0])
+    joint_hits = np.all(arr, axis=1)
+    p_joint = float(np.mean(joint_hits))
+    se_joint = math.sqrt(max(1e-12, p_joint * (1.0 - p_joint) / n_worlds))
+
+    emp_marginals = np.mean(arr.astype(np.float64), axis=0)
+    p_indep = float(np.prod(np.clip(emp_marginals, 1e-4, 0.999)))
+
+    if corr_floor_matrix is not None:
+        r_mat = np.asarray(corr_floor_matrix, dtype=np.float64)
+    else:
+        arr_f = arr.astype(np.float64)
+        std_c = np.std(arr_f, axis=0)
+        if np.any(std_c < 1e-9):
+            r_mat = np.eye(n_legs, dtype=np.float64)
+        else:
+            r_mat = np.corrcoef(arr_f, rowvar=False)
+            r_mat = np.nan_to_num(r_mat, nan=0.0)
+            np.fill_diagonal(r_mat, 1.0)
+
+    copula_floor = evaluate_sgp_student_t_copula(
+        legs,
+        r_mat,
+        book_american_odds=book_american_odds,
+        max_correlation_tax=max_correlation_tax,
+        environment=environment,
+        closing_total=closing_total,
+    )
+
+    dec_book = american_to_decimal(float(book_american_odds))
+    book_implied_prob = 1.0 / dec_book
+    correlation_tax = (book_implied_prob - p_joint) / max(1e-6, book_implied_prob)
+    ev_ratio = (p_joint * dec_book) - 1.0
+
+    vetoes: List[str] = list(copula_floor["vetoes"])
+    if correlation_tax <= float(max_correlation_tax) and ev_ratio > 0.02 and not copula_floor["contradictions"]:
+        vetoes = [v for v in vetoes if v != "RULE_088_SGP_SCRIPT_CONTRADICTION_OR_TAX_OVER_18PCT"]
+    if copula_floor["contradictions"] or correlation_tax > float(max_correlation_tax) or ev_ratio <= 0.02:
+        if "RULE_088_SGP_SCRIPT_CONTRADICTION_OR_TAX_OVER_18PCT" not in vetoes:
+            vetoes.append("RULE_088_SGP_SCRIPT_CONTRADICTION_OR_TAX_OVER_18PCT")
+
+    approved = len(vetoes) == 0
+    kelly = fractional_kelly(p_joint, dec_book, fraction=0.25, max_stake=0.03) if approved else 0.0
+
+    return {
+        "schema": "gse.sgp_trajectory_pricer.v1",
+        "pricing_mechanism": "MONTE_CARLO_TRAJECTORY_JOINT_COUNT_US20240202391A1",
+        "approved": approved,
+        "vetoes": vetoes,
+        "legs_count": n_legs,
+        "n_worlds": n_worlds,
+        "p_indep": round(p_indep, 6),
+        "p_joint_trajectory": round(p_joint, 6),
+        "p_joint_se": round(se_joint, 6),
+        "tail_lift_vs_indep": round(p_joint - p_indep, 6),
+        "book_american_odds": float(book_american_odds),
+        "book_implied_prob": round(book_implied_prob, 6),
+        "correlation_tax": round(correlation_tax, 6),
+        "ev_ratio": round(ev_ratio, 6),
+        "kelly_fraction": round(float(kelly), 4),
+        "copula_sanity_floor": copula_floor,
+    }

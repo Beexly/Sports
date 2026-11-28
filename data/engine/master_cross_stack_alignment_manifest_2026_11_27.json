@@ -1,6 +1,6 @@
 {
   "schema": "gse.master_cross_stack_alignment_manifest.v1",
-  "generated_at_utc": "2026-11-27T22:50:46Z",
+  "generated_at_utc": "2026-11-28T00:01:54Z",
   "equations_and_books_alignment": {
     "registered_total_matrix_equations": 10414,
     "citable_verified_count": 2883,
@@ -138,8 +138,8 @@
     ]
   },
   "full_1102_module_accountability_and_3engine_spine": {
-    "total_intelligence_modules": 1106,
-    "accounted_modules": 1106,
+    "total_intelligence_modules": 1148,
+    "accounted_modules": 1148,
     "unclassified_modules": 0,
     "syntax_errors_count": 0,
     "reachability_counts": {
@@ -152,9 +152,9 @@
     "lane_counts": {
       "LANE_1_LIVE_SPINE_ACTIVE": 203,
       "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM": 67,
-      "LANE_4_BRIDGED_SIGNAL_MODULES": 347,
+      "LANE_4_BRIDGED_SIGNAL_MODULES": 341,
       "LANE_5_OFFLINE_VISION_INGESTION_WAREHOUSE": 139,
-      "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 350
+      "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 398
     },
     "canonical_unified_spine_status": {
       "schema": "gse.canonical_unified_spine_status.v1",
@@ -207,20 +207,38 @@
     "branch": "intel/2026-11-27-plus",
     "pr_number": 1310,
     "neon_intel_live_tables": {
+      "intel.ladder": {
+        "live_rows": 286010,
+        "previous_snapshot_rows": 228677,
+        "status": "MIRRORED_BY_HERMES_PLUS"
+      },
+      "intel.underdog_props": {
+        "live_rows": 11935,
+        "endpoint": "GET /v1/over_under_lines",
+        "status": "MIRRORED_BY_HERMES_PLUS"
+      },
+      "intel.steam": {
+        "live_rows": 83,
+        "follow_through_rows": 44,
+        "status": "MIRRORED_BY_HERMES_PLUS"
+      },
       "intel.splits": {
         "live_rows": 111954,
         "books": 12,
+        "dates": 42,
+        "sides": 7370,
         "status": "MIRRORED_BY_HERMES_PLUS"
       },
       "intel.rule": {
         "live_rows": 154,
+        "books": 6,
         "target_rows": 3000,
         "status": "MIRRORED_5PCT_JS_RENDERED_GAP"
       },
-      "intel.ladder": {
-        "live_rows": 228677,
-        "total_sqlite_rows": 285252,
-        "status": "MIRRORED_SNAPSHOT"
+      "intel.tape": {
+        "live_rows": 0,
+        "local_sqlite_rows": 2292600,
+        "status": "LOCAL_HOT_BUFFER_ROLLUP_ELIGIBLE"
       }
     },
     "leadlag_gap_resolved_by": "intelligence/markets/cross_venue_ladder_join.py",
@@ -236,6 +254,7 @@
       "endpoint": "Undocumented guest API (public key)",
       "matchup_payload_mb": 57.0,
       "moneyline_hold_pct": 5.0,
+      "spread_hold_pct": 4.7,
       "steam_regime": "sharp_reference_spreadless_0.001_tick"
     },
     "nj_dge107_revenue_benchmark": {
@@ -259,10 +278,10 @@
     ]
   },
   "python_and_ts_surface_alignment": {
-    "python_intelligence_files": 1106,
-    "python_scripts_files": 600,
-    "python_test_files": 419,
-    "ts_web_files": 3838,
+    "python_intelligence_files": 1148,
+    "python_scripts_files": 602,
+    "python_test_files": 424,
+    "ts_web_files": 3839,
     "ts_package_files": 5588,
     "github_workflows": 17
   },
@@ -380,8 +399,8 @@
     }
   },
   "rules_firewall_alignment": {
-    "lesson_count": 103,
-    "max_rule_number": 102
+    "lesson_count": 106,
+    "max_rule_number": 105
   },
   "skills_and_mcp_alignment": {
     "mcp_tools_count": 140,
@@ -409,5 +428,5 @@
       "stripe-webhook"
     ]
   },
-  "manifest_sha256": "51cd6b5cebcfce7ece9894f1a82d7566665d2f4dd1decffc6e21c511885c74a3"
+  "manifest_sha256": "a20d2df082c1819fbd14e34bc0b9dccdd2b20099d317deac022d8d65e75b86e0"
 }

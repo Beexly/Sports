@@ -31,9 +31,12 @@ NEON_INTEL_ROLLUP_TABLES: Tuple[str, ...] = (
 )
 
 HERMES_LIVE_NEON_INTEL_TABLES: Dict[str, Dict[str, Any]] = {
-    "intel.splits": {"live_rows": 111954, "books": 12, "status": "MIRRORED_BY_HERMES_PLUS"},
-    "intel.rule": {"live_rows": 154, "target_rows": 3000, "status": "MIRRORED_5PCT_JS_RENDERED_GAP"},
-    "intel.ladder": {"live_rows": 228677, "total_sqlite_rows": 285252, "status": "MIRRORED_SNAPSHOT"},
+    "intel.ladder": {"live_rows": 286010, "previous_snapshot_rows": 228677, "status": "MIRRORED_BY_HERMES_PLUS"},
+    "intel.underdog_props": {"live_rows": 11935, "endpoint": "GET /v1/over_under_lines", "status": "MIRRORED_BY_HERMES_PLUS"},
+    "intel.steam": {"live_rows": 83, "follow_through_rows": 44, "status": "MIRRORED_BY_HERMES_PLUS"},
+    "intel.splits": {"live_rows": 111954, "books": 12, "dates": 42, "sides": 7370, "status": "MIRRORED_BY_HERMES_PLUS"},
+    "intel.rule": {"live_rows": 154, "books": 6, "target_rows": 3000, "status": "MIRRORED_5PCT_JS_RENDERED_GAP"},
+    "intel.tape": {"live_rows": 0, "local_sqlite_rows": 2292600, "status": "LOCAL_HOT_BUFFER_ROLLUP_ELIGIBLE"},
 }
 
 HERMES_PLUS_PR1310_HYGIENE_BLOCKERS: Tuple[Dict[str, str], ...] = (
@@ -63,6 +66,7 @@ PINNACLE_GUEST_BENCHMARK: Dict[str, Any] = {
     "endpoint": "Undocumented guest API (public key)",
     "matchup_payload_mb": 57.0,
     "moneyline_hold_pct": 5.0,
+    "spread_hold_pct": 4.7,
     "steam_regime": "sharp_reference_spreadless_0.001_tick",
 }
 

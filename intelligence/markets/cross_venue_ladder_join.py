@@ -38,6 +38,13 @@ NFL_KEY_NUMBER_PUSH_MASS: Dict[int, float] = {
     14: 0.036,
 }
 
+NFL_32_TEAMS: frozenset[str] = frozenset({
+    "ARI", "ATL", "BAL", "BUF", "CAR", "CHI", "CIN", "CLE",
+    "DAL", "DEN", "DET", "GB", "HOU", "IND", "JAX", "KC",
+    "LAC", "LAR", "LV", "MIA", "MIN", "NE", "NO", "NYG",
+    "NYJ", "PHI", "PIT", "SEA", "SF", "TB", "TEN", "WAS",
+})
+
 
 def canonicalize_fixture_key(away_team: str, home_team: str, game_date_utc: str) -> str:
     """Canonical cross-venue fixture join key: YYYY-MM-DD|AWAY@HOME."""
@@ -175,19 +182,52 @@ def _to_epoch_seconds(ts: Any) -> float:
     return float(dt.astimezone(timezone.utc).timestamp())
 
 
+def _is_nfl_fixture(away_team: str, home_team: str) -> bool:
+    return norm_team(away_team) in NFL_32_TEAMS and norm_team(home_team) in NFL_32_TEAMS
+
+
+def _within_kickoff_horizon(
+    quote: Dict[str, Any],
+    *,
+    reference_ts: Optional[float],
+    max_days_to_kickoff: Optional[float],
+) -> bool:
+    if reference_ts is None or max_days_to_kickoff is None:
+        return True
+    kickoff_raw = quote.get("kickoff_ts") or quote.get("kickoff_utc")
+    if kickoff_raw is None:
+        return True
+    kick_s = _to_epoch_seconds(kickoff_raw)
+    if kick_s <= 0.0:
+        return True
+    return (kick_s - float(reference_ts)) <= float(max_days_to_kickoff) * 86400.0
+
+
 def match_cross_venue_ladder_pairs(
     kalshi_quotes: Sequence[Dict[str, Any]],
     poly_quotes: Sequence[Dict[str, Any]],
     *,
     max_rung_tol: float = 0.5,
     max_time_diff_s: float = 30.0,
+    enforce_nfl32: bool = True,
+    max_days_to_kickoff: Optional[float] = 4.0,
+    reference_ts: Optional[float] = None,
 ) -> Dict[str, Any]:
     """
     Join Kalshi and Polymarket ladder quotes on canonical fixture_key, +/-0.5 signed
-    home-spread tolerance, push-mass adjustment, and Kalshi taker fee deduction.
+    home-spread tolerance, push-mass adjustment, and Kalshi taker fee deduction, while
+    filtering out non-NFL (NCAAF) teams and fixtures beyond Kalshi's pre-kickoff horizon.
     """
+    rejected_non_nfl_quotes = 0
+    rejected_beyond_kalshi_horizon = 0
     poly_by_fixture: Dict[str, List[Dict[str, Any]]] = {}
     for pq in poly_quotes:
+        if enforce_nfl32 and not _is_nfl_fixture(pq["away_team"], pq["home_team"]):
+            rejected_non_nfl_quotes += 1
+            continue
+        if not _within_kickoff_horizon(pq, reference_ts=reference_ts, max_days_to_kickoff=max_days_to_kickoff):
+            rejected_beyond_kalshi_horizon += 1
+            continue
         fkey = canonicalize_fixture_key(pq["away_team"], pq["home_team"], pq["game_date_utc"])
         norm = normalize_venue_rung_to_home_spread(
             venue="polymarket",
@@ -206,6 +246,12 @@ def match_cross_venue_ladder_pairs(
     rung_deltas: List[float] = []
 
     for kq in kalshi_quotes:
+        if enforce_nfl32 and not _is_nfl_fixture(kq["away_team"], kq["home_team"]):
+            rejected_non_nfl_quotes += 1
+            continue
+        if not _within_kickoff_horizon(kq, reference_ts=reference_ts, max_days_to_kickoff=max_days_to_kickoff):
+            rejected_beyond_kalshi_horizon += 1
+            continue
         fkey = canonicalize_fixture_key(kq["away_team"], kq["home_team"], kq["game_date_utc"])
         k_ts = _to_epoch_seconds(kq.get("ts"))
         knorm = normalize_venue_rung_to_home_spread(
@@ -279,6 +325,8 @@ def match_cross_venue_ladder_pairs(
         "schema": "gse.cross_venue_ladder_join.v1",
         "kalshi_input_count": len(kalshi_quotes),
         "poly_input_count": len(poly_quotes),
+        "rejected_non_nfl_quotes": rejected_non_nfl_quotes,
+        "rejected_beyond_kalshi_horizon": rejected_beyond_kalshi_horizon,
         "matched_pairs_count": len(matched),
         "unmatched_fixture_count": len(unmatched_fixtures),
         "tradable_after_fee_count": tradable_count,

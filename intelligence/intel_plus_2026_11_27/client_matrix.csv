@@ -1,0 +1,43 @@
+target,client,host_or_artefact,status,auth_wall,surfaces_found
+FanDuel,web,www.fanduel.com,403 cf-like,yes,2
+FanDuel,ios,itunes app,store 200,no,2
+FanDuel,android,play + apk,200,no,2
+FanDuel,ws,smp host,n/a,yes,0
+FanDuel,graphql,none found,n/a,n/a,0
+FanDuel,proto,gRPC none,n/a,n/a,0
+DraftKings,web,sportsbook.draftkings.com,403 akamai,yes,3
+DraftKings,ios,app store,200,no,2
+DraftKings,android,play/apk,200,no,2
+DraftKings,ws,none observed,n/a,n/a,0
+DraftKings,graphql,none,n/a,n/a,0
+DraftKings,proto,none,n/a,n/a,0
+Caesars,web,sportsbook.caesars.com,"200 html, json needs token",yes,4
+Caesars,ios,app store,200,no,2
+Caesars,android,play/apk,200,no,2
+Caesars,ws,none,n/a,n/a,0
+Caesars,graphql,none,n/a,n/a,0
+Caesars,proto,none,n/a,n/a,0
+BetUS,web,www.betus.com.pa,200 with sec-ch-ua,yes,3
+BetUS,ios,app store,200,no,2
+BetUS,android,apk,200,no,2
+BetUS,ws,signalr possible,n/a,n/a,1
+BetUS,graphql,none,n/a,n/a,0
+BetUS,proto,none,n/a,n/a,0
+Underdog,web,app.underdogsports.com,200 shell,no,2
+Underdog,ios,store,200,no,1
+Underdog,android,com.underdogsports.fantasy,"torn down, 11935 lines",no,5
+Underdog,ws,none,n/a,n/a,0
+Underdog,graphql,none,n/a,n/a,0
+Underdog,proto,none,n/a,n/a,0
+Kalshi,web,kalshi.com,cloudflare+vercel,",yes",3
+Kalshi,ios,store,200,no,1
+Kalshi,android,play,200,no,1
+Kalshi,ws,orderbook polling only,n/a,n/a,1
+Kalshi,graphql,none,n/a,n/a,0
+Kalshi,proto,none,n/a,n/a,0
+Covers,web,www.covers.com,200 open,no,3
+Covers,ios,store,200,no,0
+Covers,android,play,200,no,0
+Covers,ws,none,n/a,n/a,0
+Covers,graphql,none,n/a,n/a,0
+Covers,proto,none,n/a,n/a,0

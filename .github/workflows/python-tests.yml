@@ -16,12 +16,18 @@ on:
     branches: [main, "claude/*", "sports-intelligence-os-*"]
     paths:
       - "gse-ml-service/**"
+      - "intelligence/**"
+      - "scripts/ops/**"
+      - "tests/**"
       - ".github/workflows/python-tests.yml"
   # No base-branch filter, matching ci.yml: stacked PRs target claude/* bases and must
   # still be tested.
   pull_request:
     paths:
       - "gse-ml-service/**"
+      - "intelligence/**"
+      - "scripts/ops/**"
+      - "tests/**"
       - ".github/workflows/python-tests.yml"
 
 # Same grouping rule as ci.yml: key on the SOURCE branch so the push/PR pair for one
@@ -62,3 +68,31 @@ jobs:
       # __init__.py-free package tree.
       - name: Run tests
         run: python3 -m pytest gse-ml-service/app/tests -q
+
+  root-intelligence-tests:
+    name: pytest (Root Spine & Intel-Plus)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install scientific and test deps
+        run: python -m pip install --upgrade pip && pip install numpy scipy pytest
+
+      - name: Run root intelligence and gate tests
+        run: >-
+          python -m pytest
+          tests/unit/test_master_cross_stack_alignment_and_steam_regimes.py
+          tests/unit/test_spine_unification_and_hermes_alignment.py
+          tests/test_sanitized_intel_plus_import.py
+          tests/test_weather_total_intraday_splits_and_neon_sync.py
+          tests/test_cross_venue_nfl32_and_trajectory_sgp.py
+          tests/test_gse_surface_quality_and_seo_hub.py
+          tests/test_workflow_consolidation_invariants.py
+          intelligence/intel_plus_2026_11_27/engines/tests
+          -v

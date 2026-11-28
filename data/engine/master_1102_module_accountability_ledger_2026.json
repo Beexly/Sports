@@ -1,8 +1,8 @@
 {
   "schema": "gse.master_1102_module_accountability_ledger.v1",
-  "generated_at_utc": "2026-11-27T22:50:39Z",
-  "total_intelligence_modules": 1106,
-  "accounted_modules": 1106,
+  "generated_at_utc": "2026-11-28T00:01:48Z",
+  "total_intelligence_modules": 1148,
+  "accounted_modules": 1148,
   "unclassified_modules": 0,
   "syntax_errors_count": 0,
   "syntax_errors": [],
@@ -16,9 +16,9 @@
   "lane_counts": {
     "LANE_1_LIVE_SPINE_ACTIVE": 203,
     "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM": 67,
-    "LANE_4_BRIDGED_SIGNAL_MODULES": 347,
+    "LANE_4_BRIDGED_SIGNAL_MODULES": 341,
     "LANE_5_OFFLINE_VISION_INGESTION_WAREHOUSE": 139,
-    "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 350
+    "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE": 398
   },
   "zero_deletion_policy": true,
   "modules": [
@@ -1005,7 +1005,7 @@
     },
     {
       "path": "intelligence/coaching/tests/__init__.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -1014,7 +1014,7 @@
     },
     {
       "path": "intelligence/coaching/tests/test_base_data.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -1023,7 +1023,7 @@
     },
     {
       "path": "intelligence/coaching/tests/test_coach_speak_emotional_deflection_probe.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -1032,7 +1032,7 @@
     },
     {
       "path": "intelligence/coaching/tests/test_coaching.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -1041,7 +1041,7 @@
     },
     {
       "path": "intelligence/coaching/tests/test_ol_provider.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -1050,7 +1050,7 @@
     },
     {
       "path": "intelligence/coaching/tests/test_pressure_answer.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -1059,7 +1059,7 @@
     },
     {
       "path": "intelligence/coaching/tests/test_x_sweep_production_signals.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -1869,7 +1869,7 @@
     },
     {
       "path": "intelligence/engine/tests/test_unified_stack_orchestrator.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -1986,7 +1986,7 @@
     },
     {
       "path": "intelligence/engines/ml_service_tests/__init__.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -1995,7 +1995,7 @@
     },
     {
       "path": "intelligence/engines/ml_service_tests/test_etkf.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -2004,7 +2004,7 @@
     },
     {
       "path": "intelligence/engines/ml_service_tests/test_free_energy.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -2013,7 +2013,7 @@
     },
     {
       "path": "intelligence/engines/ml_service_tests/test_irl.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -2022,7 +2022,7 @@
     },
     {
       "path": "intelligence/engines/ml_service_tests/test_main.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -2031,7 +2031,7 @@
     },
     {
       "path": "intelligence/engines/ml_service_tests/test_mps_layer.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -2040,7 +2040,7 @@
     },
     {
       "path": "intelligence/engines/ml_service_tests/test_tda.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -3200,6 +3200,384 @@
       "bridged_dynamic": false
     },
     {
+      "path": "intelligence/intel_plus_2026_11_27/__init__.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/__init__.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/actionnetwork.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/arb.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/betus.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/caesars_break.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/corr_model.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/ladder_cdf.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/ladders.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/leadlag.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/leadlag_probe.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/lip_optimize.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/move_detect_v2.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/news_impact.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/non_sports_ladders.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/pg_load.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/pinnacle.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/poly_rebate_optimize.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/promo_arb.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/props_holdout.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/props_model_v2.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/public_betting_divergence.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/referee_bias.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/revenue.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/rules_db.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/rules_expand.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/seo_scan.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/settlement_audit.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/settlement_source_gameability.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/steam.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/tape.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/tests/__init__.py",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/tests/test_books.py",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/tests/test_ladders.py",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/tests/test_movement.py",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/tests/test_props.py",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/tests/test_surfaces.py",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/travel_rest.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/underdog.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/underdog_pickem.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/waf_bypass.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
+      "path": "intelligence/intel_plus_2026_11_27/engines/weather_impact.py",
+      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "syntax_ok": true,
+      "reachable_live_spine": false,
+      "reachable_connected": false,
+      "reachable_mcp": false,
+      "bridged_dynamic": false
+    },
+    {
       "path": "intelligence/introspection_s0s1/__init__.py",
       "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
@@ -4200,7 +4578,7 @@
     },
     {
       "path": "intelligence/markets/tests/test_nb2_prop_pricing_and_steam_detector.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -5316,7 +5694,7 @@
     },
     {
       "path": "intelligence/newregime/tests/__init__.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -5325,7 +5703,7 @@
     },
     {
       "path": "intelligence/newregime/tests/test_newregime.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6288,7 +6666,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/__init__.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6297,7 +6675,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/fixtures.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6306,7 +6684,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/test_cells.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6315,7 +6693,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/test_core_units.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6324,7 +6702,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/test_eb_ladder.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6333,7 +6711,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/test_engine.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6342,7 +6720,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/test_familiarity.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6351,7 +6729,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/test_form.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6360,7 +6738,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/test_metrics.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6369,7 +6747,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/test_name_map_fix.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6378,7 +6756,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/test_protection.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6387,7 +6765,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/test_provider.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6396,7 +6774,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/test_real_data.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6405,7 +6783,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/test_specs.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6414,7 +6792,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/test_trust.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6423,7 +6801,7 @@
     },
     {
       "path": "intelligence/qb-behavior/tests/test_trust_target.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6495,7 +6873,7 @@
     },
     {
       "path": "intelligence/ratings/tests/__init__.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6504,7 +6882,7 @@
     },
     {
       "path": "intelligence/ratings/tests/conftest.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6513,7 +6891,7 @@
     },
     {
       "path": "intelligence/ratings/tests/test_engine_math.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -6522,7 +6900,7 @@
     },
     {
       "path": "intelligence/ratings/tests/test_ratings.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -7908,7 +8286,7 @@
     },
     {
       "path": "intelligence/sheaf_integrity/tests/__init__.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -7917,7 +8295,7 @@
     },
     {
       "path": "intelligence/sheaf_integrity/tests/test_crc_full.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -7926,7 +8304,7 @@
     },
     {
       "path": "intelligence/sheaf_integrity/tests/test_planted_gap.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -7935,7 +8313,7 @@
     },
     {
       "path": "intelligence/sheaf_integrity/tests/test_surgery_vs_fes.py",
-      "lane": "LANE_4_BRIDGED_SIGNAL_MODULES",
+      "lane": "LANE_6_TESTS_AUDITS_AND_HISTORICAL_LINEAGE",
       "syntax_ok": true,
       "reachable_live_spine": false,
       "reachable_connected": false,
@@ -9977,5 +10355,5 @@
       "bridged_dynamic": false
     }
   ],
-  "ledger_sha256": "26643d3be3db8e665ec7e3ad6946fcafd92d99bb43321c4e926eec7608df0c9f"
+  "ledger_sha256": "3a2de7b7fc3f25e0e245a09f54764d19accc76ff344cbe8fed30a3cfcbb35618"
 }

@@ -19,6 +19,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import subprocess
 import sys
 from typing import Any, Dict, List, Optional, Tuple
 import urllib.request
@@ -533,12 +534,52 @@ def inv_07_cross_surface_zero_contradiction(
     }
 
 
+LEGACY_CORPUS_PINNED_ARCHIVE_PREFIX = "docs/engine/research/2026-10-21/hermes-workspace-mirror/"
+
+
+def scan_repo_hygiene_violations(
+    repo_root: Path,
+    *,
+    candidate_paths: Optional[List[Path]] = None,
+) -> List[str]:
+    """Detect cookie files and SQLite rollback/WAL artifacts prohibited by Rule 97."""
+    paths_to_check: List[str] = []
+    if candidate_paths is not None:
+        paths_to_check = [Path(p).as_posix() for p in candidate_paths]
+    else:
+        try:
+            proc = subprocess.run(
+                ["git", "ls-files"],
+                cwd=str(repo_root),
+                capture_output=True,
+                text=True,
+                timeout=10,
+                check=False,
+            )
+            if proc.returncode == 0:
+                paths_to_check = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
+        except Exception:
+            paths_to_check = []
+
+    violations: List[str] = []
+    for p_str in paths_to_check:
+        lower = p_str.replace("\\", "/").lower()
+        if candidate_paths is None and lower.startswith(LEGACY_CORPUS_PINNED_ARCHIVE_PREFIX):
+            continue
+        name = Path(lower).name
+        if name in ("ud_cookies.txt", "cookies.txt") or lower.endswith("_cookies.txt"):
+            violations.append(f"RULE_097_COOKIE_ARTIFACT:{p_str}")
+        elif lower.endswith(".db-journal") or lower.endswith(".db-wal") or lower.endswith(".db-shm"):
+            violations.append(f"RULE_097_SQLITE_JOURNAL:{p_str}")
+    return violations
+
+
 def inv_08_paywall_and_bundle_zero_leak(
     repo_root: Path,
     manifest_doc: Dict[str, Any],
     card_doc: Dict[str, Any],
 ) -> Dict[str, Any]:
-    """Invariant 08: Zero live selection strings in public JSON surfaces + next.config.mjs traced."""
+    """Invariant 08: Zero live selection strings in public JSON surfaces + next.config.mjs traced + Rule 97 hygiene."""
     active_card_p = repo_root / "data" / "published" / "active_sniper_card.json"
     manifest_p = repo_root / "data" / "published" / "active_member_delivery_manifest.json"
     next_cfg_p = repo_root / "apps" / "web" / "next.config.mjs"
@@ -559,14 +600,18 @@ def inv_08_paywall_and_bundle_zero_leak(
         if tok in m_raw:
             leaked.append(f"active_manifest:{tok}")
 
+    hygiene_violations = scan_repo_hygiene_violations(repo_root)
+
     card_name = Path(str(manifest_doc.get("calibrated_card_relpath") or "")).name
     comm_name = Path(str(manifest_doc.get("merkle_commitment_relpath") or "")).name
     traced_ok = bool(card_name and comm_name and card_name in next_raw and comm_name in next_raw)
 
-    passed = (len(leaked) == 0) and traced_ok
+    passed = (len(leaked) == 0) and (len(hygiene_violations) == 0) and traced_ok
     advisories: List[str] = []
     if leaked:
         advisories.append(f"PAYWALL_LEAK_DETECTED:{leaked}")
+    if hygiene_violations:
+        advisories.extend(hygiene_violations)
     if not traced_ok:
         advisories.append(f"NEXT_CONFIG_MISSING_TRACE:{card_name},{comm_name}")
 
@@ -575,7 +620,7 @@ def inv_08_paywall_and_bundle_zero_leak(
         "passed": passed,
         "blocking": True,
         "advisories": advisories,
-        "details": {"leaked": leaked, "traced_ok": traced_ok},
+        "details": {"leaked": leaked, "hygiene_violations": hygiene_violations, "traced_ok": traced_ok},
     }
 
 

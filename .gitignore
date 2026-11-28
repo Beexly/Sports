@@ -288,3 +288,10 @@ data/nflverse/cache_v6_full_deep/
 
 # Raw bulk OpenAlex CLI work/PDF/TEI-XML caches
 data/corpus/openalex_cli_raw/
+
+# Rule 97: Never track session cookies or SQLite rollback journals/WAL locks or intel binaries
+*_cookies.txt
+ud_cookies.txt
+*.db-journal
+*.db-wal
+intelligence/intel_plus_2026_11_27/**/*.db
