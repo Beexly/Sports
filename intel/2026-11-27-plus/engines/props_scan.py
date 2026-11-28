@@ -20,7 +20,9 @@ def main():
     ap.add_argument("--db", default="odds.db")
     ap.add_argument("--min-edge", type=float, default=0.04)
     ap.add_argument("--top", type=int, default=25)
-    ap.add_argument("--raw", action="store_true", help="skip the calibration correction")
+    ap.add_argument("--raw", action="store_true", help="deprecated alias for --calibrator raw")
+    ap.add_argument("--calibrator", choices=["raw", "book", "kalshi"], default="raw",
+                    help="raw = no correction; book = temperature only (b=0); kalshi = the binary-market pair")
     ap.add_argument("--league", help="restrict to one league (NBA, NHL, CFB, CBB, NFL)")
     a = ap.parse_args()
 
@@ -40,16 +42,17 @@ def main():
             if price is None:
                 continue
             # correct the over once and mirror it, so the two sides still sum to 1
-            p_corr = (prop_price.correct(fair) if not a.raw else fair) if side == "over" else (
-                1 - prop_price.correct(fair) if not a.raw else 1 - fair)
+            mode = "raw" if a.raw else a.calibrator
+            slope, icpt = prop_price.PRESETS[mode]
+            pc = prop_price.correct(fair, slope, icpt)
+            p_corr = pc if side == "over" else 1 - pc
             edge = p_corr - imp(price)
             if edge > (best.get(k + (side,)) or (-9,))[0]:
                 best[k + (side,)] = (edge, book, price, p_corr, minutes, b2b, injury, team)
 
     picks = [(v[0], k, v) for k, v in best.items() if v[0] >= a.min_edge]
     picks.sort(reverse=True)
-    print(f"{len(picks)} sides clear {a.min_edge} against the "
-          f"{'raw' if a.raw else 'calibrated'} fair")
+    print(f"{len(picks)} sides clear {a.min_edge} against the {mode} fair")
     print(f"{'edge':>6}  {'player':22} {'stat':6} {'line':>6} {'side':5} {'book':12} {'price':>6} {'fair':>6}")
     for edge, (player, stat, line, side), (_, book, price, p_corr, minutes, b2b, injury, team) in picks[:a.top]:
         flag = " B2B" if b2b else ""
